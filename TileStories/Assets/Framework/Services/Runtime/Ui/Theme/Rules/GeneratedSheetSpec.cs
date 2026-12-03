@@ -44,7 +44,10 @@ namespace TileStories.Services
     //   4. the cut set: .ts-motion-reduced.ts-reduce-cut {every duration 0 s} (Unity: always written, the root carries ts-reduce-cut
     //      when Under Reduce Motion is Cuts; the Lab writes it only then);
     //   5. each text step: .ts-text-<t> {--ts-text-step}, and when the step is not 1 every --ts-size-* of the shared values times it,
-    //      then .ts-style-<s>.ts-text-<t> {each style's own sizes times it} (USS has no calc(): precomputed).
+    //      then .ts-style-<s>.ts-text-<t> {each style's own sizes times it} (USS has no calc(): precomputed);
+    //   6. each format (FormatRules; a table with formats: the ThemeAsset's): .ts-fmt-<id> {its lengths, --ts-fmt-type}, then per style,
+    //      display voice and text step the entry pages' sizes (--ts-entry-title, -display, -lede, -caption: the Lab's
+    //      calc(size * --ts-fmt-type), precomputed).
     // An empty rule is not written. Lab-only tokens (a shadow's geometry, the layers), the shadows and the gradient are declared
     // (InUss false) so the parity check sees them, but the sheet never writes them: Unity builds those as tinted sprites and C#.
     public static class GeneratedSheetSpec
@@ -115,14 +118,66 @@ namespace TileStories.Services
                 foreach (var o in table.Options("style"))
                     Add(Sizes(root + ".ts-style-" + o.Option + ".ts-text-" + step.Key, o.Shared, step.Value));
             }
+            rules.AddRange(FormatRules(table));
+            return rules;
+        }
+
+        public const string FormatClassPrefix = ".ts-fmt-";
+        public const string DisplayRole = "--ts-display-size";
+        public const string EntryTitle = "--ts-entry-title", EntryDisplay = "--ts-entry-display", EntryLede = "--ts-entry-lede", EntryCaption = "--ts-entry-caption";
+        // Start's title on a landscape phone (the Lab's start.css: the display size x .85, the height is the scarce side)
+        public const double EntryTitleCompact = 0.85;
+
+        // The formats' rules (the Lab's core/theme.js formatClasses and D.theme.formats; screen/start.css's calc(size * --ts-fmt-type)):
+        // each format's tokens on its class, then the entry pages' four sizes for every style, display voice (the knob options that
+        // set --ts-display-size), format and text step, each resolved as the look resolves it and scaled by the format
+        public static List<SheetRule> FormatRules(ThemeTable table)
+        {
+            var rules = new List<SheetRule>();
+            if (table.Formats.Count == 0) return rules;
+            string root = Root(table);
+            foreach (var f in table.Formats)
+            {
+                var r = new SheetRule(root + FormatClassPrefix + f.format);
+                foreach (var t in f.lengths) r.Declarations.Add(new SheetDeclaration(t.name, t.value, t.value, TokenKind.Lengths, true));
+                foreach (var t in f.numbers) r.Declarations.Add(new SheetDeclaration(t.name, t.value, t.value, TokenKind.Numbers, true));
+                rules.Add(r);
+            }
+            string voiceKnob = ThemeTable.KnobOrder.FirstOrDefault(k => k != "style" && table.Options(k).Any(o => o.Shared.Find(DisplayRole) != null));
+            var voices = voiceKnob != null ? table.Options(voiceKnob).Select(o => o.Option).ToList() : new List<string> { "" };
+            foreach (string style in table.Styles)
+            foreach (string voice in voices)
+            foreach (var f in table.Formats)
+            foreach (var step in TextStepRule.Steps)
+            {
+                var picks = new Dictionary<string, string> { ["style"] = style };
+                if (voice != "") picks[voiceKnob] = voice;
+                var look = ThemeTableRule.Resolve(table, table.DefaultMode, picks, step.Key);
+                string sel = root + ".ts-style-" + style + (voice != "" ? ".ts-" + voiceKnob + "-" + voice : "") + FormatClassPrefix + f.format + ".ts-text-" + step.Key;
+                var r = new SheetRule(sel);
+                void Size(string name, string from, double times)
+                {
+                    string v = look[from];
+                    if (string.IsNullOrEmpty(v)) return;
+                    string px = ThemeTableRule.Number(Math.Floor(ThemeTableRule.Leading(v) * times * 10 + 0.5) / 10) + "px";
+                    r.Declarations.Add(new SheetDeclaration(name, px, px, TokenKind.Lengths, true));
+                }
+                double k = ScreenFormatRule.TypeScale(f);
+                Size(EntryTitle, DisplayRole, f.land && !f.wide ? EntryTitleCompact : k);
+                Size(EntryDisplay, "--ts-size-display", k);
+                Size(EntryLede, "--ts-size-lede", k);
+                Size(EntryCaption, "--ts-size-caption", (1 + k) / 2);
+                if (r.Declarations.Count > 0) rules.Add(r);
+            }
             return rules;
         }
 
         // The classes one app root carries (the Lab's themeClasses; ThemeController.Apply): the app, the theme, the mode, one per
         // knob (the motion's is the resolved level, never the pick alone), the light state (sun: normal or bright), the text step, and ts-reduce-cut when Under Reduce Motion
-        // is Cuts. A mode, knob or step change swaps one class; nothing is rebuilt.
+        // is Cuts; the screen's format classes (ScreenFormatRule.Classes) when a format is set. A mode, knob or step change swaps one class;
+        // nothing is rebuilt.
         public static List<string> RootClasses(ThemeTable table, string mode, IReadOnlyDictionary<string, string> picks, MotionLevel motion,
-            string text, bool reduceCut, string sun = "normal")
+            string text, bool reduceCut, string sun = "normal", IReadOnlyList<string> format = null)
         {
             var c = new List<string> { "ts-app", "ts-theme-" + table.Key, "ts-mode-" + mode };
             foreach (var k in ThemeTable.KnobOrder)
@@ -132,6 +187,7 @@ namespace TileStories.Services
             }
             foreach (var s in ThemeTable.StateOrder) c.Add("ts-" + s + "-" + (sun == "bright" ? "bright" : "normal"));
             c.Add("ts-text-" + TextStepRule.TextOf(text));
+            if (format != null) c.AddRange(format);
             if (reduceCut) c.Add(ReduceCutClass);
             return c;
         }

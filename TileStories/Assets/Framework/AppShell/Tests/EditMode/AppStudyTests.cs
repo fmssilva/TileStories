@@ -132,7 +132,7 @@ namespace TileStories.Editor.Tests
             {
                 _now = _now.AddMinutes(12);
                 var cleared = VisitorReset.NewVisitor(AppSaveSlices.Build(), _store, session);
-                CollectionAssert.AreEqual(new[] { "profile", "prefs", "consent", "card", "find" }, cleared);
+                CollectionAssert.AreEqual(new[] { "profile", "prefs", "consent", "card", "find", "guidance" }, cleared);
             }
             finally { VisitorReset.Done -= onDone; }
             Assert.AreEqual(1, done, "one event");

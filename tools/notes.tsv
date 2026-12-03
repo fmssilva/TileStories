@@ -708,3 +708,19 @@ TileStories/Assets/Framework/Wall/Runtime/Words	the domain's interface words, wr
 TileStories/Assets/Framework/Wall/Runtime/Words/Wall.words.json	the domain's interface words (key, owner, where, cells per language and audience); written by Tools > TileStories > Import Lab words
 TileStories/Assets/Framework/WallTime/Runtime/Words	the domain's interface words, written by the words importer
 TileStories/Assets/Framework/WallTime/Runtime/Words/WallTime.words.json	the domain's interface words (key, owner, where, cells per language and audience); written by Tools > TileStories > Import Lab words
+TileStories/Assets/Framework/AppShell/Runtime/Data	AppShell records in TileStories.Data (by .asmref): the screens document
+TileStories/Assets/Framework/AppShell/Runtime/Data/AppShell.Runtime.Data.asmref	joins this folder to TileStories.Data (by GUID)
+TileStories/Assets/Framework/AppShell/Runtime/Format	the screen format host: size, dpi and safe area to the root classes and the panel scale
+TileStories/Assets/Framework/AppShell/Runtime/Rules	pure AppShell rules, one sub-folder per feature
+TileStories/Assets/Framework/AppShell/Runtime/Rules/Router	pure rules: the screen router and the action bar
+TileStories/Assets/Framework/AppShell/Runtime/Rules/Onboarding	pure rules: the launch and the first pages
+TileStories/Assets/Framework/AppShell/Runtime/Router	the app router, the screens host document and its sheet
+TileStories/Assets/Framework/AppShell/Runtime/Router/AppScreens.uss	the screens document: root, layers and the ground that covers the wall
+TileStories/Assets/Framework/AppShell/Runtime/Onboarding	the launch: its preset and its host
+TileStories/Assets/Framework/AppShell/Runtime/Onboarding/Screen	the entry views: Start, the backdrop, the hills, their sheet and ramp sprites
+TileStories/Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss	the entry pages sheet: backdrop, hills and Start on the format classes
+TileStories/Assets/Framework/AppShell/Runtime/Onboarding/Screen/EntryRamp.png	the band ramp sprite: clear to the ground in four eased steps, tinted with --ts-bg
+TileStories/Assets/Framework/AppShell/Runtime/Onboarding/Screen/EntryRampBody.png	the band body sprite under the words, tinted with --ts-bg
+TileStories/Assets/Framework/AppShell/Tests/PlayMode	PlayMode (TileStories.Tests by .asmref): the screens host and Start on the real scene
+TileStories/Assets/Framework/AppShell/Tests/PlayMode/AppShell.Tests.PlayMode.asmref	joins this folder to TileStories.Tests (by GUID)
+TileStories/Assets/Framework/Services/Runtime/Ui/Screens	the screen, overlay, section and foot-control registries and the router port

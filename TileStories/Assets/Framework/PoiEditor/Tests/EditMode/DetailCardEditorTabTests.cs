@@ -2383,7 +2383,7 @@ namespace TileStories.Editor.Tests
                 typeof(POIEditorToolWindow).GetField("_config", Instance).SetValue(window, TwoPoiConfig());
                 PlantAVisitor(store, new CardLocalState(store, "reset_test_" + Guid.NewGuid().ToString("N")));
                 var cleared = window.ForgetVisitor();
-                CollectionAssert.AreEquivalent(new[] { "profile", "prefs", "consent", "card", "find" }, cleared, "the slices New visitor clears");
+                CollectionAssert.AreEquivalent(new[] { "profile", "prefs", "consent", "card", "find", "guidance" }, cleared, "the slices New visitor clears");
                 foreach (string slice in cleared) StringAssert.Contains(slice, EditorNotice.PendingMessage, "the notice names " + slice);
                 string keptPart = EditorNotice.PendingMessage.Substring(EditorNotice.PendingMessage.IndexOf("Kept:", StringComparison.Ordinal));
                 StringAssert.Contains("packs", keptPart);

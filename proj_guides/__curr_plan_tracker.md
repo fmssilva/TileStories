@@ -1,13 +1,28 @@
+# Plan tracker: Unity block M2b1 -- AppShell: formatos, router e Start (branch unity/m2-services; no git)
+
+Brief: `_6.15_Foundation_Review/M2b_brief.md` "And now: Unity block M2b1". Stop order 1 -> 2 -> 3 -> 4 -> 5 -> 7 -> 6. Prints: `TileStories/TestEvidence/AppShell/M2b1_*`.
+
+- [ ] 0 Index: NOT applied (the lock was busy at the close): M2b1..M2b8 in render_index.py; ap:start, its rows and the Formats row retagged M2b1 (script ready: scratchpad m2b1/index0.py)
+- [x] GATE: the wall before at the four frames (M2b1_before_sheet.jpg); the POI Editor's 1.3.2 capture not taken
+- [x] 1 K4 placed (rules, registries, records, 4 kit fixtures)
+- [x] 2 Panel in dp, the format on the root (ThemeAsset formats, the sheet's format rules, SetFormat, AppFormatHost, auto-rotation)
+- [x] 3 Registries, router, the screens' host (AppScreens, AppRouter, ScreenRouter port, AppScreensHost; the card's stop to the router)
+- [x] 4 app/screens.json; the launch (AppLaunchHost, AppLaunch.Preset, the guidance slice's launch keys)
+- [x] 5 Start, the backdrop, the hills (walk: 16 + 16 prints against l2f/start.jpg); open: Start -> wall is a cut, the Playful loader, text XL and the pilot tablet prints
+- [ ] 6 1.3.2 > Start rows by field + the live push (hand-off: M2b2's step 0); builtBlocks / indexParts wait for it
+- [ ] 7 Docs (DOMAIN_TEMPLATE, the kit files' header lines)
+- [x] CORE
+
 # Plan tracker: Unity block M2a3 part 2 -- As palavras da interface: importador, ficheiros por dominio, servico de palavras (branch unity/m2-services; no git)
 
 Brief: `_6.15_Foundation_Review/M2a3_brief.md` Part 2. Stop order 1 -> 2 -> 3 -> 4 (3 finished or reverted). Prints: `TileStories/TestEvidence/Editor/m2a3b_*`, `TileStories/TestEvidence/Card/m2a3b_*`.
 
-- [ ] GATE (MCP, compile, captures; before prints of 8.3 and the Aa panel EN / PT)
-- [ ] 1 The importer, run: split script, seed (Card 28, WallTime 5), WordImportMenu, WordFileSet + Words.asset, 15 files
-- [ ] 2 The word service: WordTable, AppWords, AppWordsHost, words 1 -> 2 (List<WordEntry>), LivingRoom's five words, WordCoverageRule
-- [ ] 3 The readers move: CardStrings on the table, CardContextBuilder, hosts, tour, time control, voice packs, fonts, 8.3 Texts check; tables deleted
-- [ ] 4 No fallback: the proof and the list
-- [ ] CORE: PlayMode Core + full EditMode
+- [x] GATE (MCP, compile, captures; before prints of 8.3 and the Aa panel EN / PT)
+- [x] 1 The importer, run: split script, seed (Card 28, WallTime 5), WordImportMenu, WordFileSet + Words.asset, 15 files
+- [x] 2 The word service: WordTable, AppWords, AppWordsHost, words 1 -> 2 (List<WordEntry>), LivingRoom's five words, WordCoverageRule
+- [x] 3 The readers move: CardStrings on the table, CardContextBuilder, hosts, tour, time control, voice packs, fonts, 8.3 Texts check; tables deleted
+- [x] 4 No fallback: the proof and the list
+- [x] CORE: PlayMode Core 88/88 + full EditMode 2790 passed, 3 ignored, 0 failed
 
 # Plan tracker: Unity block M2a3 part 1 -- O que falta do perfil, versoes por familia, a lingua do visitante (branch unity/m2-services; no git)
 
@@ -63,3 +78,18 @@ Brief: `__AI_worker.md` "And now: Unity block F0b2" + the Architect's GO (decisi
 - [x] 2 Node scope (Node.Scope + Shown read; chip on titles and dimmed lines; probe (title, chip))
 - [x] 3 shown generated (render_index.py derive + --check + counts.shown; EditorShownRule in C#; Outline.IsBuilt merged; parity test)
 - [x] Docs (_6.1 README, EDITOR_INDEX.md regenerated, headers, ctx --check), after captures, one CORE
+
+# Plan tracker: Lab round L3d -- Da entrada a parede, o resto do caminho (branch unity/m2-services; Lab paths only; no git)
+
+Brief: `__AI_worker.md` "And now: Lab round L3d". Prints: `_4.2_TileStories_Lab/design_review/l3d/`; OK page `design_review/l3d_ok.html`. Budget stop order 8 -> 7 -> 6.
+
+- [x] GATE build 0
+- [x] 1 Words: PT in tu (entry, Choose, You, Settings, main, camera); the wall's own words (`D.wall.words`, `wall_words.csv`) over the framework's (no city); the style's words became the audience's cells
+- [x] 2 The rest of the entry: guardian / assent / study / More printed and fixed (buttons never cut, foot pinned, tablet type factor, More as three short groups), Hello and the camera page centred in a landscape, each Choose pick pressed, staggered entrances, the wall's arrival
+- [x] 3 The camera page's demo (a 16:9 viewfinder over the wall's band, three of the wall's markers, one's name opening)
+- [x] 4 The guide's place (bar's middle on the wall; the sheet's foot after Close on the card, Azu yields; Explore's head), the card's foot band the sheet's width, pointers clear of the rail and the cut-out, Explore's Turn on the camera row
+- [x] 5 Offers on the app's panel surface (the pack offer), stepping away over Explore; classes printed
+- [ ] 6 On tap in a landscape phone (not started: budget)
+- [ ] 7 Tablet type scale app-wide (not started: budget; the entry and the consent step with --ts-fmt-type)
+- [ ] 8 Old reds and kit findings (not started: budget; test9l's Hello line updated to tu)
+- [~] Tests: test15q [path] added (+ MUTATE); the plan's files run as the lock allows: results in the report

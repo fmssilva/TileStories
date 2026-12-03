@@ -1,0 +1,87 @@
+/* The entry's pages (AppShell/Runtime/Onboarding/Screen): the backdrop (EntryBackdrop), Playful's hills (EntryHill) and Start
+   (StartView), as the Lab's screen/start.css. Keyed on the root's classes (ts-style-*, ts-voice-*, ts-fmt-*). Tokens only: a
+   multiple of a token is built from token-sized parts (USS has no calc()); the entry's type sizes are the generated sheet's
+   --ts-entry-* (per format and text step). */
+
+/* ----- the backdrop: the picture large and alive ----- */
+.entry-bg { position: absolute; left: 0; top: 0; right: 0; bottom: 0; overflow: hidden; }
+.entry-bg__pic {
+    position: absolute; left: 0; top: 0; right: 0; bottom: 0;
+    background-size: cover; background-position: 30% center;
+    transition-property: scale; transition-duration: var(--ts-duration-drift); transition-timing-function: var(--ts-ease-in-out);
+}
+.entry-bg__pic--far { scale: 1.08 1.08; }
+.entry-bg__veil { position: absolute; left: 0; top: 0; right: 0; bottom: 0; display: none; }
+.entry-bg .entry-hill { display: none; }
+
+/* ----- a hill: an ellipse's top (EntryHill draws it from these) ----- */
+.entry-hill {
+    position: absolute; display: none;
+    --entry-hill-line: var(--ts-outline);
+    --entry-hill-rise-units: 2;
+}
+.entry-hill--back { --entry-hill-fill: var(--ts-accent); }
+.entry-hill--front { --entry-hill-fill: var(--ts-sheet-open); }
+.ts-fmt-land .entry-hill { --entry-hill-rise-units: 1.4; }
+
+/* ----- Start ----- */
+.st { position: absolute; left: 0; top: 0; right: 0; bottom: 0; overflow: hidden; background-color: var(--ts-bg); }
+.st__in { position: absolute; left: 0; right: 0; bottom: 0; flex-direction: column; }
+/* the band's top: 3.5 touch targets of ramp, clear to the ground (the Lab's four eased steps, in the sprite) */
+.st__ramp {
+    flex-direction: column; flex-shrink: 0;
+    background-image: url("/Assets/Framework/AppShell/Runtime/Onboarding/Screen/EntryRamp.png");
+    background-size: 100% 100%;
+    -unity-background-image-tint-color: var(--ts-bg);
+}
+.st__unit { height: var(--ts-touch-target); flex-shrink: 0; }
+.st__half { height: var(--ts-space-5); flex-shrink: 0; }
+.st__more { display: none; flex-shrink: 0; }
+.st__body {
+    flex-direction: column; align-items: center;
+    padding-left: var(--ts-space-5); padding-right: var(--ts-space-5); padding-bottom: var(--ts-space-6);
+    background-image: url("/Assets/Framework/AppShell/Runtime/Onboarding/Screen/EntryRampBody.png");
+    background-size: 100% 100%;
+    -unity-background-image-tint-color: var(--ts-bg);
+}
+.st__safe { width: 100%; flex-direction: column; align-items: center; }
+.st__col { width: 100%; max-width: var(--ts-fmt-column); flex-direction: column; }
+.st__words { flex-direction: column; align-items: center; min-width: 0; margin-bottom: var(--ts-space-5); }
+.st__words > .ts-type { -unity-text-align: upper-center; }
+.st .ts-type--eyebrow { color: var(--ts-ink-2); margin-bottom: var(--ts-space-2); }
+.st .st__title { color: var(--ts-ink); font-size: var(--ts-entry-title); margin-bottom: var(--ts-space-2); }
+.st .st__line { color: var(--ts-ink-2); font-size: var(--ts-entry-lede); }
+.st__act { flex-direction: column; width: 100%; max-width: var(--ts-fmt-search); align-self: center; }
+/* the loader and its line: one quiet row */
+.st__load { flex-direction: row; align-items: center; justify-content: center; min-height: var(--ts-space-5); }
+.st .st__ld { color: var(--ts-ink-2); font-size: var(--ts-entry-caption); -unity-text-align: middle-left; margin-left: var(--ts-space-1); flex-shrink: 1; }
+.st .ts-tiles { flex-shrink: 0; }
+.st__go { margin-top: var(--ts-space-4); }
+
+/* Premium's Editorial voice: the words left-aligned, the loader's row with them */
+.ts-voice-editorial .st__words { align-items: flex-start; }
+.ts-voice-editorial .st__words > .ts-type { -unity-text-align: upper-left; }
+.ts-voice-editorial .st__load { justify-content: flex-start; }
+.ts-voice-editorial .st__act { align-self: flex-start; }
+
+/* a landscape screen: the words left, the loader and Start right, on one line at the foot */
+.ts-fmt-land .st__unit--2 { display: none; }
+.ts-fmt-land .st__body { padding-left: var(--ts-space-6); padding-right: var(--ts-space-6); }
+.ts-fmt-phone-l .st__body { padding-bottom: var(--ts-space-5); }
+.ts-fmt-land .st__col { flex-direction: row; align-items: flex-end; justify-content: space-between; max-width: none; }
+.ts-fmt-land .st__words { flex-grow: 1; flex-shrink: 1; flex-basis: 0; align-items: flex-start; margin-bottom: 0; margin-right: var(--ts-space-6); }
+.ts-fmt-land .st__words > .ts-type { -unity-text-align: upper-left; }
+.ts-fmt-land .st__act { flex-grow: 0; flex-shrink: 0; width: var(--ts-fmt-search); align-self: flex-end; }
+.ts-fmt-land .st__load { justify-content: flex-start; }
+
+/* ----- Playful: two layered hills (the accent behind, tilted; the panel in front, outlined), the words on the panel ----- */
+.ts-style-playful .st__ramp { background-image: none; }
+.ts-style-playful .st__body { background-image: none; }
+.ts-style-playful .st__unit--1, .ts-style-playful .st__unit--2, .ts-style-playful .st__half { display: none; }
+.ts-style-playful .st__more { display: flex; height: var(--ts-space-6); margin-bottom: var(--ts-space-3); }
+.ts-style-playful.ts-fmt-land .st__more { height: var(--ts-space-5); margin-bottom: 0; }
+.ts-style-playful .st__in > .entry-hill { display: flex; left: -18%; right: -18%; }
+.ts-style-playful .st__in > .entry-hill--back { top: 0; bottom: 0; rotate: -3deg; translate: -4% 0; }
+.ts-style-playful .st__in > .entry-hill--front { top: var(--ts-space-5); bottom: 0; }
+.ts-style-playful.ts-fmt-land .st__in > .entry-hill { left: -8%; right: -8%; }
+.ts-style-playful .st .st__title { rotate: -1.2deg; }

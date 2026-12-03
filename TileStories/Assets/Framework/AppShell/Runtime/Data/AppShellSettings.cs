@@ -1,0 +1,103 @@
+using System;
+using System.Collections.Generic;
+using TileStories.Services;
+
+namespace TileStories.Data
+{
+    // The app's screens document: Start, the onboarding, Settings, Explore and the main screen's settings.
+    // Apps/<Wall>/Data/app/screens.json (the family app.screens, AppShellRegistrations.Screens): one record, a field per screen.
+    [Serializable]
+    public class AppScreensSettings
+    {
+        public StartScreenSettings start = new StartScreenSettings();
+        public OnboardingSettings onboarding = new OnboardingSettings();
+        public SettingsScreenSettings settings = new SettingsScreenSettings();
+        public ExploreScreenSettings explore = new ExploreScreenSettings();
+        public MainScreenSettings main = new MainScreenSettings();
+    }
+
+    // The app shell's authored settings (app/screens.json; the Lab's D.app.start, D.app.onboarding, D.app.settings,
+    // D.app.explore, D.app.main.buttons): Data records no rule reads but AppShell's (L15, which sees Data). Defaults = the Lab's.
+
+    // Start (App › 1.3 › Start): shown at every launch; its loading line; a later launch holds this many seconds, then hands over
+    [Serializable]
+    public class StartScreenSettings
+    {
+        public bool on = true;
+        public bool lines = true;
+        public float hold = 2;
+        // The picture Start and the entry pages stand on: a path under the wall's media folder ("" = the framework's stock tile picture)
+        public string picture = "";
+    }
+
+    // Onboarding (App › 1.3.2): where each question is asked, the layout, the questions' order and On (a list over the screens' section
+    // registry, host "onboarding") and the quick icons (an item list over the action registry, scope App)
+    [Serializable]
+    public class OnboardingSettings
+    {
+        // Who's exploring: "start" (Choose asks it) · "card" (the first card asks it) · "never" (the default stands)
+        public string askAudience = "card";
+        public bool askStyle = true;
+        // How long, interests: "start" (Choose) · "tour" (the first route's panel; an in-tour ask) · "never"
+        public string askLength = "tour";
+        public string askInterests = "tour";
+        // "one": one page · "each": one question a page
+        public string layout = "one";
+        public List<SectionItem> questions = new List<SectionItem>
+        {
+            new SectionItem("style"), new SectionItem("aud"), new SectionItem("length"), new SectionItem("interests"),
+        };
+        public List<ItemRef> quickIcons = new List<ItemRef>
+        {
+            new ItemRef("mode", "sun", "settings_mode"), new ItemRef("language", "chat", "language_switch"), new ItemRef("text_size", "lines", "settings_text"),
+        };
+    }
+
+    // Settings (App › 1.3.3): the areas' order and On (host "settings") and the areas' own switches (what the visitor may change)
+    [Serializable]
+    public class SettingsScreenSettings
+    {
+        public List<SectionItem> areas = new List<SectionItem>
+        {
+            new SectionItem("visit"), new SectionItem("look"), new SectionItem("wall"), new SectionItem("sound"), new SectionItem("downloads"),
+            new SectionItem("guide"), new SectionItem("help"),
+        };
+        public bool wall = true;
+        public bool sound = true;
+        public bool help = true;
+        public bool downloads = true;
+        public bool language = true;
+        public bool ambience = true;
+    }
+
+    // One audience's list of a declared list field (Explore's sections vary by Audience: Fun plays first): the cell's key, its items
+    [Serializable]
+    public class SectionCell
+    {
+        public string key = "";
+        public List<SectionItem> items = new List<SectionItem>();
+    }
+
+    // Explore (App › 1.3.6): its parts' switches and its sections' order, one list per audience
+    [Serializable]
+    public class ExploreScreenSettings
+    {
+        public bool places = true;
+        public bool tours = true;
+        public bool search = true;
+        public bool stories = true;
+        public List<SectionCell> sections = new List<SectionCell>();
+    }
+
+    // The main screen's action bar (App › 1.3.4 › Action bar › Buttons): an item list over the action registry (scope App); a phone
+    // without AR: "flat" (the flat wall) or "explore" (as with no camera)
+    [Serializable]
+    public class MainScreenSettings
+    {
+        public List<ItemRef> buttons = new List<ItemRef>
+        {
+            new ItemRef("explore", "list", "explore_open"), new ItemRef("menu", "sparkles", "main_bar_guide"), new ItemRef("you", "user", "main_bar_you"),
+        };
+        public string noAR = "flat";
+    }
+}

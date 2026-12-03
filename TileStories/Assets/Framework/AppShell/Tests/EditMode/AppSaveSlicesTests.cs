@@ -12,9 +12,9 @@ namespace TileStories.Editor.Tests
     public class AppSaveSlicesTests
     {
         [Test]
-        public void TheComposedSlices_AreServicesThenCardThenFind()
+        public void TheComposedSlices_AreServicesThenCardThenFindThenGuide()
         {
-            CollectionAssert.AreEqual(new[] { "profile", "prefs", "consent", "packs", "study", "card", "find" },
+            CollectionAssert.AreEqual(new[] { "profile", "prefs", "consent", "packs", "study", "card", "find", "guidance" },
                 AppSaveSlices.Build().All.Select(s => s.Id).ToList());
         }
 
@@ -26,7 +26,7 @@ namespace TileStories.Editor.Tests
             var study = composed.Of(SaveSlices.Study);
             Assert.AreEqual(("Services", ForgetKind.Keep), (study.Owner, study.Forget), "the study's slice is Services' and kept");
             CollectionAssert.AreEqual(new[] { "packs", "study" }, composed.Forget().Keep, "New visitor keeps the downloads and the study's own");
-            CollectionAssert.AreEqual(new[] { "profile", "prefs", "consent", "card", "find" }, composed.Forget().Clear);
+            CollectionAssert.AreEqual(new[] { "profile", "prefs", "consent", "card", "find", "guidance" }, composed.Forget().Clear);
         }
 
         [Test]

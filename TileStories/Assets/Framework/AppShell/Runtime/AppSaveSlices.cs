@@ -1,5 +1,6 @@
 using TileStories.Card;
 using TileStories.Find;
+using TileStories.Guide;
 using TileStories.Services;
 
 namespace TileStories.AppShell
@@ -16,6 +17,7 @@ namespace TileStories.AppShell
             ServicesRegistrations.Register(slices);
             CardRegistrations.Register(slices);
             FindRegistrations.Register(slices);
+            GuideRegistrations.Register(slices);
             return slices;
         }
 

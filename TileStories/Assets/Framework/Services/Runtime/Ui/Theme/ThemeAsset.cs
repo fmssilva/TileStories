@@ -36,9 +36,17 @@ namespace TileStories.Services
         [Tooltip("The two type roles (display, body): font keys of the font library and the selectors that speak in the display face")]
         [SerializeField] private ThemeType type = new();
 
+        [Tooltip("The four screen formats (phone and tablet, portrait and landscape): each one's root classes and layout tokens (ts-fmt-<id>)")]
+        [SerializeField] private List<ScreenFormat> formats = ScreenFormats.Defaults();
+
+        [Tooltip("The format rule's number: a shortest side of this many dp or more is a tablet")]
+        [SerializeField] private FormatRuleSettings formatRule = new();
+
         public string Key => key;
         public string DefaultMode => defaultMode;
         public ThemeType Type => type;
+        public IReadOnlyList<ScreenFormat> Formats => formats;
+        public FormatRuleSettings FormatRule => formatRule;
         public ThemeTokenSet Shared => shared;
         public ThemeTokenSet Card => card;
         public IReadOnlyList<ThemeMode> Modes => modes;
@@ -93,6 +101,13 @@ namespace TileStories.Services
 #endif
 
         private void OnValidate() => _resolvers = null;
+
+        // The Inspector's Reset: the formats the framework ships
+        private void Reset()
+        {
+            formats = ScreenFormats.Defaults();
+            formatRule = new FormatRuleSettings();
+        }
     }
 
     // One set of values, by kind: each kind is written to USS its own way (ThemeUssGenerator) and read in C# as its own type

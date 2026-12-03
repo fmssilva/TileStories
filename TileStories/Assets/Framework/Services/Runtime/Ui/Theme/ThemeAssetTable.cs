@@ -25,6 +25,8 @@ namespace TileStories.Services
             var type = asset.Type;
             if (type != null)
                 t.Type = new ThemeTypeDef(type.displayFont, type.displayWeight, type.bodyFont, type.bodyMediumFont, type.bodyBoldFont);
+            t.Formats.AddRange(asset.Formats);
+            t.FormatRule = asset.FormatRule ?? new FormatRuleSettings();
             foreach (var k in asset.Knobs)
             {
                 var o = new KnobOptionDef(k.knob, k.option, k.state, k.style ?? "");

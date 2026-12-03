@@ -27,6 +27,11 @@ namespace TileStories.Services
         public static MotionLevel Motion { get; private set; } = MotionLevel.Follow;
         public static bool ReduceCut { get; private set; }
         public static bool SunBright { get; private set; }
+        // The screen's format now (AppFormatHost: the size in dp, the safe insets); null until a host sets one (no format class then)
+        public static ScreenFormatNow Format { get; private set; }
+
+        // Raised after the format changed (a rotation, another size or safe area): a host re-pads its root, a view re-lays what USS cannot
+        public static event System.Action FormatChanged;
 
         // Raised after a change of look that moves colours (mode, style, a knob, bright light): C# that painted a theme colour repaints
         public static event System.Action ModeChanged;
@@ -130,6 +135,18 @@ namespace TileStories.Services
             Remark(Load(DefaultThemeKey), moved);
         }
 
+        // The screen's format: its classes swapped on every marked root (the look's other classes stay)
+        public static void SetFormat(ScreenFormatNow now)
+        {
+            Format = now;
+            Remark(Load(DefaultThemeKey), false);
+            FormatChanged?.Invoke();
+        }
+
+        // The default theme's formats and rule (what a format host picks among); null without a theme
+        public static IReadOnlyList<ScreenFormat> Formats => Load(DefaultThemeKey)?.Formats;
+        public static FormatRuleSettings FormatRule => Load(DefaultThemeKey)?.FormatRule;
+
         // The mode every marked screen shows now: SetMode's choice, else the default theme's own ("" without a theme)
         public static string CurrentMode
         {
@@ -151,6 +168,8 @@ namespace TileStories.Services
             Motion = MotionLevel.Follow;
             ReduceCut = false;
             SunBright = false;
+            Format = null;
+            FormatChanged = null;
             ModeChanged = null;
             Marked.Clear();
             Tables.Clear();
@@ -161,7 +180,7 @@ namespace TileStories.Services
             MotionLevel motion, string text, bool reduceCut, bool sunBright)
         {
             var all = new Dictionary<string, string>(picks ?? new Dictionary<string, string>()) { ["style"] = style };
-            return GeneratedSheetSpec.RootClasses(TableOf(theme), mode, all, motion, text, reduceCut, sunBright ? "bright" : "normal");
+            return GeneratedSheetSpec.RootClasses(TableOf(theme), mode, all, motion, text, reduceCut, sunBright ? "bright" : "normal", Format?.Classes);
         }
 
         // A style's own option of every knob (what its look starts with)

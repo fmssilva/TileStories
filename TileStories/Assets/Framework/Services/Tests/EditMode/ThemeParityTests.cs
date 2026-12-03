@@ -102,7 +102,8 @@ namespace TileStories.Editor.Tests
         [Test]
         public void TheSheet_TheAssetWritesTheLabsRules()
         {
-            List<(string sel, List<string> decls)> Uss(ThemeTable t) => GeneratedSheetSpec.Rules(t)
+            // - the formats' rules are Unity's precomputed calc() (GeneratedSheetSpec.FormatRules): the Lab's sheet has none
+            List<(string sel, List<string> decls)> Uss(ThemeTable t) => GeneratedSheetSpec.Rules(t).Where(r => !r.Selector.Contains(GeneratedSheetSpec.FormatClassPrefix))
                 .Select(r => (r.Selector, r.Declarations.Where(d => d.InUss).Select(d => d.Name + ":" + d.Uss.ToLowerInvariant()).ToList()))
                 .Where(r => r.Item2.Count > 0).ToList();
             var want = Uss(LabWithoutLabOnly(unityKeeps: true));

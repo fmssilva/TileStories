@@ -1,0 +1,57 @@
+using UnityEngine;
+using UnityEngine.UIElements;
+using TileStories.Services;
+
+namespace TileStories.AppShell
+{
+    // The entry pages' backdrop: the wall's picture drifting slowly, a veil of the page's ground, Playful's two hills.
+    // The Lab's entryBgHtml and Start's .st-pic. Kinds: start (the picture alone: Start lays its own band), figure (a clear band for
+    // a figure, Playful's hills) and words (the picture faint behind the words). The drift is a USS transition on scale whose class
+    // flips at each transition's end; the picture is still under Calm and Reduce Motion (the theme's motion level).
+    public sealed class EntryBackdrop : VisualElement
+    {
+        public const string Block = "entry-bg";
+        public const string Start = "start", Figure = "figure", Words = "words";
+        public const string FarClass = Block + "__pic--far";
+
+        private readonly VisualElement _pic;
+
+        public VisualElement Picture => _pic;
+        // The picture drifts now (false under Calm and Reduce Motion)
+        public bool Drifting { get; private set; }
+
+        public EntryBackdrop(string kind, Texture2D picture)
+        {
+            AddToClassList(Block);
+            AddToClassList(Block + "--" + kind);
+            pickingMode = PickingMode.Ignore;
+            _pic = Part("__pic");
+            if (picture != null) _pic.style.backgroundImage = picture;
+            Add(new EntryHill("back"));
+            Add(new EntryHill("front"));
+            Part("__veil");
+            _pic.RegisterCallback<TransitionEndEvent>(_ => Flip());
+            RegisterCallback<AttachToPanelEvent>(_ => schedule.Execute(Flip));
+        }
+
+        private VisualElement Part(string name)
+        {
+            var e = new VisualElement { pickingMode = PickingMode.Ignore };
+            e.AddToClassList(Block + name);
+            Add(e);
+            return e;
+        }
+
+        // The drift's next leg: out to the far scale, or back
+        private void Flip()
+        {
+            Drifting = ThemeController.Motion == MotionLevel.Follow;
+            if (!Drifting)
+            {
+                _pic.RemoveFromClassList(FarClass);
+                return;
+            }
+            _pic.ToggleInClassList(FarClass);
+        }
+    }
+}

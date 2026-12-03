@@ -21,9 +21,10 @@ namespace TileStories.DevTools
         public static readonly (string style, string mode)[] Looks =
             { ("premium", "light"), ("premium", "dark"), ("playful", "light"), ("playful", "dark") };
 
-        // The four formats of every print (pt): phone portrait / landscape, the pilot tablet portrait / landscape
+        // The four formats of every print (dp), the Lab's devices: phone portrait / landscape, tablet portrait / landscape; then the
+        // pilot tablet's own portrait as a fifth
         public static readonly (string name, int w, int h)[] Formats =
-            { ("phone", 390, 844), ("phone_land", 844, 390), ("tablet", 800, 1280), ("tablet_land", 1280, 800) };
+            { ("phone", 390, 844), ("phone_land", 844, 390), ("tablet", 820, 1180), ("tablet_land", 1180, 820), ("pilot_tablet", 800, 1280) };
 
         [SerializeField] private Page page = Page.Kit;
         [Tooltip("-1: the four looks side by side; 0-3: one look (Premium light, Premium dark, Playful light, Playful dark) full screen")]

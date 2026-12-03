@@ -1,0 +1,394 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using TileStories.Data;
+using TileStories.Services;
+
+namespace TileStories.AppShell
+{
+    // Choose's questions as sections of the onboarding host (the Lab's screen/choose.js sectionDef("onboarding", ...), audiences.js's "aud"):
+    // each says when Choose asks it (its Where to ask) and its options come from the profile's dimensions (the styles, the audiences, the
+    // depths) or the wall (its interests). Registered by AppShell at boot; the facts are read at each ask.
+    public sealed class OnboardingFacts
+    {
+        public OnboardingSettings Settings = new OnboardingSettings();
+        // Who's exploring answered (P.profile.asked)
+        public bool Asked;
+        // the wall has interests to pick (wallInterests().length > 0)
+        public bool WallHasInterests;
+    }
+
+    public static class OnboardingQuestions
+    {
+        public const string Style = "style", Audience = "aud", Length = "length", Interests = "interests";
+        public const string AtStart = "start", OnCard = "card", InTour = "tour", Never = "never";
+
+        // The four questions, in the Lab's registration order (style, length, interests, aud)
+        public static void Register(SectionRegistry r, Func<OnboardingFacts> facts)
+        {
+            r.Register(SectionRegistry.Onboarding, new SectionDef(Style, "Pick a look", "Premium or Playful, the page restyling as it is picked",
+                sw: () => facts().Settings.askStyle, owner: "AppShell"));
+            r.Register(SectionRegistry.Onboarding, new SectionDef(Length, "How long", "Quick, Normal or Deep, with their minutes",
+                offers: c => facts().Settings.askLength == AtStart, owner: "AppShell"));
+            r.Register(SectionRegistry.Onboarding, new SectionDef(Interests, "Interests", "Anything you love? The wall's interests as chips",
+                offers: c => facts().Settings.askInterests == AtStart && facts().WallHasInterests, owner: "AppShell"));
+            r.Register(SectionRegistry.Onboarding, new SectionDef(Audience, "Who's exploring", "Expert or Fun, asked here when Where to ask is At the app's start",
+                node: "1.3.2", offers: c => facts().Settings.askAudience == AtStart && (c.All || !facts().Asked), owner: "AppShell"));
+        }
+
+        // A question's options from the profile's dimensions (the styles, the audiences, the depths) and the wall's interests
+        public static IReadOnlyList<string> Options(string question, ScopeDimensions dims, IReadOnlyList<string> wallInterests) =>
+            question == Style ? dims.Options(ScopeDimension.Style) : question == Audience ? dims.Options(ScopeDimension.Audience) :
+            question == Length ? dims.Options(ScopeDimension.Length) :
+            question == Interests ? wallInterests ?? Array.Empty<string>() : (IReadOnlyList<string>)Array.Empty<string>();
+    }
+
+    // Choose (the Lab's chooseQs, chooseRun): the questions it asks now in the author's order, and the run's entries for it: one page
+    // ("pg_choose"), one question a page ("pg_choose:<question>", layout "each" with two or more), or none (no question: Choose is left out)
+    public static class ChooseRule
+    {
+        public const string Page = "pg_choose";
+
+        public static List<string> Questions(OnboardingSettings o, SectionRegistry r, bool all = false) =>
+            SectionRule.Shown(o?.questions, r, SectionRegistry.Onboarding, new SectionContext { All = all });
+
+        public static List<string> Run(OnboardingSettings o, SectionRegistry r, bool all = false)
+        {
+            var q = Questions(o, r, all);
+            if (q.Count == 0) return new List<string>();
+            return o.layout == "each" && q.Count > 1 ? q.Select(k => Page + ":" + k).ToList() : new List<string> { Page };
+        }
+    }
+
+    // Explore's sections for an audience (the Lab's XP_ORDER and D.app.explore.sections, a list per audience: Fun plays first)
+    public static class ExploreSections
+    {
+        public static List<SectionItem> Defaults(string audience) =>
+            (audience == "fun" ? new[] { "mine", "place", "stories", "games", "moments", "tour" } : new[] { "mine", "place", "stories", "tour", "games", "moments" })
+            .Select(k => new SectionItem(k)).ToList();
+
+        // The audience's own list; none written: its default (an unknown audience: Expert's, as the Lab's XP_ORDER[a] || expert)
+        public static List<SectionItem> For(ExploreScreenSettings e, string audience) =>
+            e?.sections.FirstOrDefault(c => c.key == audience)?.items ?? Defaults(audience);
+    }
+
+    // One first page as the guide's catalog has it (the Lab's guidance/catalog.js First pages: pg_hello, pg_choose, pg_camera, pg_wall)
+    public sealed class FirstPage
+    {
+        public readonly string Id, Page;
+        public readonly bool On;
+
+        public FirstPage(string id, string page, bool on = true)
+        {
+            Id = id ?? "";
+            Page = page ?? "";
+            On = on;
+        }
+    }
+
+    // The camera's permission as the phone holds it (Android's Permission.Camera; iOS's AVAuthorizationStatus): not asked yet, allowed, refused
+    public enum CameraPermission
+    {
+        Ask,
+        Allowed,
+        Denied,
+    }
+
+    // The first pages running (the Lab's G.gd.pages): the run's entries, the one showing, Show me how it works, Skip, the camera page's
+    // own step ("" its page, "prompt" the phone's request, "refused", "settings": the phone's Settings), and Choose's questions at the start
+    public sealed class FirstPagesRun
+    {
+        public List<string> Run = new List<string>();
+        public int I;
+        public bool How, Skipped, Preview;
+        public string Cam = "";
+        public List<string> Questions = new List<string>();
+    }
+
+    // The guide's memory of the first pages (GuidanceMemory's pages; the Lab's P.gdVisitor.pages): seen at which visit, how they ended
+    public sealed class PagesMemory
+    {
+        public int Visit;
+        public bool How, Skipped;
+    }
+
+    // The visitor's memory this flow reads (the guide's: visits and pages; Remember across visits Off starts each launch afresh)
+    public sealed class VisitorMemory
+    {
+        public int Visits;
+        public PagesMemory Pages;
+    }
+
+    // Everything the app's launch and first pages decide by (the host builds it at boot from the Data records, Guide's catalog, the device)
+    public sealed class AppFlowConfig
+    {
+        public StartScreenSettings Start = new StartScreenSettings();
+        public OnboardingSettings Onboarding = new OnboardingSettings();
+        public bool PagesOn = true;
+        public List<FirstPage> Pages = new List<FirstPage>
+        {
+            new FirstPage("pg_hello", "hello"), new FirstPage("pg_choose", "choose"), new FirstPage("pg_camera", "camera"), new FirstPage("pg_wall", "wall"),
+        };
+        public bool MetricsOn = true;
+        public bool Remember = true;
+        public string DefaultAudience = "expert", DefaultLength = "normal";
+        // the device can show the wall: a camera, and AR (or a phone without AR whose App › Main AR says "flat")
+        public bool CameraHardware = true;
+        public ScreenRegistry Screens;
+        public OverlayRegistry Overlays;
+        public SectionRegistry Sections;
+    }
+
+    // The app's state across the launch and the first pages
+    public sealed class AppFlowState
+    {
+        public RouterState Router = new RouterState();
+        public FirstPagesRun Pages;
+        public CameraPermission Camera = CameraPermission.Allowed;
+        public bool Asked;
+        public string Audience = "expert", Length = "normal";
+        // the consent's answer ("" not yet, "yes", "no": ConsentRule's) and its page showing (over Hello: the first step after Start)
+        public string Consent = "";
+        public bool ConsentShowing;
+        public VisitorMemory Visitor = new VisitorMemory();
+        // Start: its button (a first run) or a loading screen that hands over after its hold; what runs when it hands over
+        public bool StartFirst = true, StartTimer, StartNext;
+        // what happened (start.shown, start.done, consent, how: the host's events), cleared by the host
+        public List<string> Events = new List<string>();
+        public List<RouterChange> Changes = new List<RouterChange>();
+    }
+
+    // The launch and the first pages (the Lab's guidance/service.js gdLaunch, gdPagesRun ... gdPagesDone, screen/start.js, the consent's
+    // gate in feedback.js; _3.8 §6): pure, one call per thing the visitor or the phone does.
+    //   - Launch: the app opening. A first run (memory without the pages, or Remember across visits Off) asks the audience again and runs
+    //     the pages after Start's button; a later launch shows Start as a loading screen that hands over by itself after its hold. Nothing
+    //     of the screen resumes: Start hands over to the home (the wall with the camera, Explore without it), a new history.
+    //   - Start hands over: the home; the consent's page first when it is due (metrics on, never answered: once, over Hello); then the
+    //     pages: Hello, Choose (its questions, or none), the camera (only while not allowed: its own request even when its page is Off).
+    //   - Skip skips the rest (an unanswered Who's exploring takes the default); the camera's request still comes. Refused: Open Settings,
+    //     Try again, or Explore without the camera (the pages end on Explore, the no-camera home).
+    //   - The pages end on the wall: the memory (the visit, Show me how it works, Skip); then the Opening message or How to use the card.
+    public static class AppFlowRule
+    {
+        public static bool CameraOn(AppFlowState s, AppFlowConfig c) => c.CameraHardware && s.Camera != CameraPermission.Denied;
+
+        public static string CameraWord(CameraPermission p) => p == CameraPermission.Ask ? "ask" : p == CameraPermission.Allowed ? "allowed" : "denied";
+
+        // The consent is due (ConsentRule.Due's gate: the metrics on, never answered)
+        public static bool ConsentDue(AppFlowState s, AppFlowConfig c) => c.MetricsOn && s.Consent == "";
+
+        // phone: the camera permission the phone holds (Unity reads it at launch); none given, a first run starts at Ask (the Lab's new
+        // install) and a later launch keeps the last answer
+        public static void Launch(AppFlowState s, AppFlowConfig c, bool later, CameraPermission? phone = null)
+        {
+            if (s.Pages != null) PagesEnd(s, c, false);
+            foreach (string o in new[] { "settings", "contents", "menu", "ask" })
+                if (c.Overlays?.Find(o) != null) RouterRule.SetOverlay(s.Router, o, false, c.Overlays, s.Changes);
+            bool keep = later && c.Remember;
+            if (keep) s.Visitor.Visits++;
+            else s.Visitor = new VisitorMemory { Visits = 1 };
+            bool first = s.Visitor.Pages == null;
+            if (!later) s.Camera = CameraPermission.Ask;
+            if (phone.HasValue) s.Camera = phone.Value;
+            if (first)
+            {
+                s.Asked = false;
+                s.Audience = c.DefaultAudience;
+                s.Length = c.DefaultLength;
+            }
+            if (c.Start.on)
+            {
+                s.StartNext = first;
+                s.StartFirst = first;
+                s.StartTimer = false;
+                s.Changes.AddRange(RouterRule.CloseAll(s.Router, c.Overlays));
+                s.Changes.AddRange(RouterRule.Go(s.Router, RouterRule.Start, c.Screens, RouterRule.Closed, true));
+                s.Events.Add("start.shown");
+                if (!first) s.StartTimer = true;
+                return;
+            }
+            // Start Off: straight to the home (the Lab goes to the wall even with the camera refused, and keeps the history: README §9.5 F16)
+            s.Changes.AddRange(RouterRule.Go(s.Router, RouterRule.Home(CameraOn(s, c)), c.Screens, RouterRule.Closed, true));
+            if (first) PagesStart(s, c, PagesRun(s, c));
+        }
+
+        // Start's button, or (a later launch) its hold has passed
+        public static void StartGo(AppFlowState s, AppFlowConfig c)
+        {
+            s.StartTimer = false;
+            bool next = s.StartNext;
+            s.StartNext = false;
+            s.Changes.AddRange(RouterRule.Go(s.Router, RouterRule.Home(CameraOn(s, c)), c.Screens, RouterRule.Closed, true));
+            s.Events.Add("start.done");
+            if (ConsentDue(s, c))
+            {
+                s.ConsentShowing = true;
+                s.Events.Add("consent");
+            }
+            if (next) PagesStart(s, c, PagesRun(s, c));
+        }
+
+        // Start's hold ended (a later launch): it hands over when Start still shows
+        public static void Hold(AppFlowState s, AppFlowConfig c)
+        {
+            if (!s.StartTimer) return;
+            s.StartTimer = false;
+            if (s.Router.View == RouterRule.Start) StartGo(s, c);
+        }
+
+        // The consent answered (its steps are ConsentFlowRule's): "yes" or "no"; the page closes
+        public static void ConsentAnswered(AppFlowState s, string answer)
+        {
+            s.Consent = answer ?? "";
+            s.ConsentShowing = false;
+        }
+
+        // The run (the Lab's gdPagesRun): the group's On pages in order (Choose's entries, the camera only while not allowed), and the
+        // camera's own request when its page is Off or the group is
+        public static List<string> PagesRun(AppFlowState s, AppFlowConfig c)
+        {
+            bool need = s.Camera != CameraPermission.Allowed;
+            var run = new List<string>();
+            if (c.PagesOn)
+                foreach (var p in c.Pages)
+                {
+                    if (!p.On || p.Page == "wall") continue;
+                    if (p.Page == "choose") { run.AddRange(ChooseRule.Run(c.Onboarding, c.Sections)); continue; }
+                    if (p.Page == "camera" && !need) continue;
+                    run.Add(p.Id);
+                }
+            if (need && !run.Contains("pg_camera")) run.Add("pg_camera:direct");
+            return run;
+        }
+
+        // The page showing now: its run entry, its page kind, whether it is the camera's request alone, Choose's one question ("" all)
+        public static (string Id, string Page, bool Direct, string Question) PageNow(AppFlowState s, AppFlowConfig c)
+        {
+            var r = s.Pages;
+            if (r == null) return ("", "", false, "");
+            string id = r.I < r.Run.Count ? r.Run[r.I] : "";
+            string bare = id.Split(':')[0];
+            string page = c.Pages.FirstOrDefault(p => p.Id == bare)?.Page ?? "";
+            return (id, page, id.EndsWith(":direct", StringComparison.Ordinal), id.StartsWith(ChooseRule.Page + ":", StringComparison.Ordinal) ? id.Split(':')[1] : "");
+        }
+
+        public static void PagesStart(AppFlowState s, AppFlowConfig c, List<string> run, int i = 0, string cam = "", bool preview = false)
+        {
+            if (run.Count == 0)
+            {
+                PagesDone(s, c, new FirstPagesRun());
+                return;
+            }
+            s.Pages = new FirstPagesRun { Run = run, I = i, Cam = cam ?? "", Preview = preview, Questions = ChooseRule.Questions(c.Onboarding, c.Sections, preview) };
+            if (run[i].EndsWith(":direct", StringComparison.Ordinal)) s.Pages.Cam = "prompt";
+        }
+
+        // Let's go (how: Show me how it works): a Choose page that asked Who's exploring answers it; the next page, or the end on the wall
+        public static void Next(AppFlowState s, AppFlowConfig c, bool how = false)
+        {
+            var r = s.Pages;
+            if (r == null) return;
+            if (how) r.How = true;
+            var n = PageNow(s, c);
+            if (n.Page == "choose" && (n.Question != "" ? n.Question == OnboardingQuestions.Audience : ChooseRule.Questions(c.Onboarding, c.Sections).Contains(OnboardingQuestions.Audience)))
+                s.Asked = true;
+            r.I++;
+            r.Cam = "";
+            if (r.I >= r.Run.Count) { PagesEnd(s, c, true); return; }
+            if (r.Run[r.I].EndsWith(":direct", StringComparison.Ordinal)) r.Cam = "prompt";
+        }
+
+        // A pick on Choose (the same profile field as Settings and the scope bar): Who's exploring picked answers it
+        public static void Pick(AppFlowState s, string question, string value)
+        {
+            if (question == "audience") { s.Asked = true; s.Audience = value; }
+            else if (question == "length") s.Length = value;
+        }
+
+        public static void Skip(AppFlowState s, AppFlowConfig c)
+        {
+            var r = s.Pages;
+            if (r == null) return;
+            var n = PageNow(s, c);
+            r.Skipped = true;
+            if (c.Onboarding.askAudience == OnboardingQuestions.AtStart && !s.Asked && r.Run.Skip(r.I).Any(id => id.StartsWith(ChooseRule.Page, StringComparison.Ordinal)) &&
+                r.Questions.Contains(OnboardingQuestions.Audience))
+                s.Asked = true;
+            if (s.Camera != CameraPermission.Allowed)
+            {
+                string cid = n.Id.StartsWith("pg_camera", StringComparison.Ordinal) ? n.Id : "pg_camera:direct";
+                r.Run = r.Run.Take(r.I).Concat(new[] { cid }).ToList();
+                r.I = r.Run.Count - 1;
+                r.Cam = "prompt";
+                return;
+            }
+            PagesEnd(s, c, true);
+        }
+
+        // The camera page's button: the phone's own request
+        public static void CamAsk(AppFlowState s) { if (s.Pages != null) s.Pages.Cam = "prompt"; }
+
+        // The phone's request answered: allowed goes on; refused shows how to allow it (never the wall without the camera)
+        public static void CamAnswer(AppFlowState s, AppFlowConfig c, bool allowed)
+        {
+            if (s.Pages == null) return;
+            s.Camera = allowed ? CameraPermission.Allowed : CameraPermission.Denied;
+            if (allowed) { Next(s, c); return; }
+            s.Pages.Cam = "refused";
+        }
+
+        // Refused: Open Settings (the phone's Settings for this app)
+        public static void CamSettings(AppFlowState s) { if (s.Pages != null) s.Pages.Cam = "settings"; }
+
+        // (the stand-in of the phone's own switch in its Settings; on a phone the permission changes there)
+        public static void CamSwitch(AppFlowState s)
+        {
+            if (s.Pages == null) return;
+            s.Camera = s.Camera == CameraPermission.Allowed ? CameraPermission.Denied : CameraPermission.Allowed;
+        }
+
+        // Back from the phone's Settings: allowed goes on, else the refusal again
+        public static void CamBack(AppFlowState s, AppFlowConfig c)
+        {
+            if (s.Pages == null) return;
+            if (s.Camera == CameraPermission.Allowed) { Next(s, c); return; }
+            s.Pages.Cam = "refused";
+        }
+
+        // Try again: the phone's request once more
+        public static void CamRetry(AppFlowState s) { if (s.Pages != null) s.Pages.Cam = "prompt"; }
+
+        // Explore without the camera: the pages end, Explore is home (a new history)
+        public static void CamExplore(AppFlowState s, AppFlowConfig c)
+        {
+            if (s.Pages == null) return;
+            bool preview = s.Pages.Preview;
+            PagesEnd(s, c, !preview);
+            s.Changes.AddRange(RouterRule.Go(s.Router, RouterRule.Explore, c.Screens, RouterRule.Closed, true));
+        }
+
+        // Settings › Help and about › See the welcome again: the first pages again, as on a first run (the camera allowed stays allowed)
+        public static void Again(AppFlowState s, AppFlowConfig c)
+        {
+            s.Asked = false;
+            PagesStart(s, c, PagesRun(s, c));
+        }
+
+        // The run ends: on the wall (done: remembered), or closed by a new launch (nothing remembered)
+        public static void PagesEnd(AppFlowState s, AppFlowConfig c, bool done)
+        {
+            var r = s.Pages;
+            if (r == null) return;
+            s.Pages = null;
+            if (!done || r.Preview) return;
+            PagesDone(s, c, r);
+        }
+
+        private static void PagesDone(AppFlowState s, AppFlowConfig c, FirstPagesRun r)
+        {
+            s.Visitor.Pages = new PagesMemory { Visit = s.Visitor.Visits, How = r.How, Skipped = r.Skipped };
+            if (c.Onboarding.askAudience == OnboardingQuestions.AtStart && !s.Asked) s.Asked = true;
+            if (r.How) s.Events.Add("how");
+        }
+    }
+}

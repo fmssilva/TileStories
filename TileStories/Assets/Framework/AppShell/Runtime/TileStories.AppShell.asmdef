@@ -12,7 +12,8 @@
         "TileStories.Services",
         "TileStories.LookKit",
         "Lofelt.NiceVibrations",
-        "Unity.XR.ARFoundation"
+        "Unity.XR.ARFoundation",
+        "Unity.InputSystem"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

@@ -155,6 +155,9 @@ namespace TileStories.Services
         public readonly List<ThemeModeSet> Modes = new List<ThemeModeSet>();
         public readonly List<KnobOptionDef> Knobs = new List<KnobOptionDef>();
         public ThemeTypeDef Type = new ThemeTypeDef("");
+        // The screen's formats and their rule (ScreenFormatRule); none on a table that is not a ThemeAsset's (the Lab's own)
+        public readonly List<ScreenFormat> Formats = new List<ScreenFormat>();
+        public FormatRuleSettings FormatRule = new FormatRuleSettings();
 
         public ThemeTable(string key, string defaultMode)
         {

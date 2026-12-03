@@ -1288,6 +1288,490 @@
     --ts-size-panel-title: 37.4px;
 }
 
+.ts-app.ts-theme-default.ts-fmt-phone-p {
+    --ts-fmt-column: 100%;
+    --ts-fmt-side-sheet: 100%;
+    --ts-fmt-bar-max: 100%;
+    --ts-fmt-col: 100%;
+    --ts-fmt-search: 100%;
+    --ts-fmt-type: 1;
+}
+
+.ts-app.ts-theme-default.ts-fmt-phone-l {
+    --ts-fmt-column: 560px;
+    --ts-fmt-side-sheet: 360px;
+    --ts-fmt-bar-max: 100%;
+    --ts-fmt-col: 50%;
+    --ts-fmt-search: 360px;
+    --ts-fmt-type: 1;
+}
+
+.ts-app.ts-theme-default.ts-fmt-tablet-p {
+    --ts-fmt-column: 640px;
+    --ts-fmt-side-sheet: 100%;
+    --ts-fmt-bar-max: 560px;
+    --ts-fmt-col: 50%;
+    --ts-fmt-search: 480px;
+    --ts-fmt-type: 1.4;
+}
+
+.ts-app.ts-theme-default.ts-fmt-tablet-l {
+    --ts-fmt-column: 880px;
+    --ts-fmt-side-sheet: 440px;
+    --ts-fmt-bar-max: 560px;
+    --ts-fmt-col: 33.333%;
+    --ts-fmt-search: 480px;
+    --ts-fmt-type: 1.4;
+}
+
+.ts-app.ts-theme-default.ts-style-premium.ts-voice-editorial.ts-fmt-phone-p.ts-text-s {
+    --ts-entry-title: 57.6px;
+    --ts-entry-display: 25.2px;
+    --ts-entry-lede: 17.1px;
+    --ts-entry-caption: 13px;
+}
+
+.ts-app.ts-theme-default.ts-style-premium.ts-voice-editorial.ts-fmt-phone-p.ts-text-m {
+    --ts-entry-title: 64px;
+    --ts-entry-display: 28px;
+    --ts-entry-lede: 19px;
+    --ts-entry-caption: 14px;
+}
+
+.ts-app.ts-theme-default.ts-style-premium.ts-voice-editorial.ts-fmt-phone-p.ts-text-l {
+    --ts-entry-title: 76.8px;
+    --ts-entry-display: 33.6px;
+    --ts-entry-lede: 22.8px;
+    --ts-entry-caption: 16.8px;
+}
+
+.ts-app.ts-theme-default.ts-style-premium.ts-voice-editorial.ts-fmt-phone-p.ts-text-xl {
+    --ts-entry-title: 87px;
+    --ts-entry-display: 38.1px;
+    --ts-entry-lede: 25.8px;
+    --ts-entry-caption: 19px;
+}
+
+.ts-app.ts-theme-default.ts-style-premium.ts-voice-editorial.ts-fmt-phone-l.ts-text-s {
+    --ts-entry-title: 49px;
+    --ts-entry-display: 25.2px;
+    --ts-entry-lede: 17.1px;
+    --ts-entry-caption: 13px;
+}
+
+.ts-app.ts-theme-default.ts-style-premium.ts-voice-editorial.ts-fmt-phone-l.ts-text-m {
+    --ts-entry-title: 54.4px;
+    --ts-entry-display: 28px;
+    --ts-entry-lede: 19px;
+    --ts-entry-caption: 14px;
+}
+
+.ts-app.ts-theme-default.ts-style-premium.ts-voice-editorial.ts-fmt-phone-l.ts-text-l {
+    --ts-entry-title: 65.3px;
+    --ts-entry-display: 33.6px;
+    --ts-entry-lede: 22.8px;
+    --ts-entry-caption: 16.8px;
+}
+
+.ts-app.ts-theme-default.ts-style-premium.ts-voice-editorial.ts-fmt-phone-l.ts-text-xl {
+    --ts-entry-title: 74px;
+    --ts-entry-display: 38.1px;
+    --ts-entry-lede: 25.8px;
+    --ts-entry-caption: 19px;
+}
+
+.ts-app.ts-theme-default.ts-style-premium.ts-voice-editorial.ts-fmt-tablet-p.ts-text-s {
+    --ts-entry-title: 80.6px;
+    --ts-entry-display: 35.3px;
+    --ts-entry-lede: 23.9px;
+    --ts-entry-caption: 15.6px;
+}
+
+.ts-app.ts-theme-default.ts-style-premium.ts-voice-editorial.ts-fmt-tablet-p.ts-text-m {
+    --ts-entry-title: 89.6px;
+    --ts-entry-display: 39.2px;
+    --ts-entry-lede: 26.6px;
+    --ts-entry-caption: 16.8px;
+}
+
+.ts-app.ts-theme-default.ts-style-premium.ts-voice-editorial.ts-fmt-tablet-p.ts-text-l {
+    --ts-entry-title: 107.5px;
+    --ts-entry-display: 47px;
+    --ts-entry-lede: 31.9px;
+    --ts-entry-caption: 20.2px;
+}
+
+.ts-app.ts-theme-default.ts-style-premium.ts-voice-editorial.ts-fmt-tablet-p.ts-text-xl {
+    --ts-entry-title: 121.8px;
+    --ts-entry-display: 53.3px;
+    --ts-entry-lede: 36.1px;
+    --ts-entry-caption: 22.8px;
+}
+
+.ts-app.ts-theme-default.ts-style-premium.ts-voice-editorial.ts-fmt-tablet-l.ts-text-s {
+    --ts-entry-title: 80.6px;
+    --ts-entry-display: 35.3px;
+    --ts-entry-lede: 23.9px;
+    --ts-entry-caption: 15.6px;
+}
+
+.ts-app.ts-theme-default.ts-style-premium.ts-voice-editorial.ts-fmt-tablet-l.ts-text-m {
+    --ts-entry-title: 89.6px;
+    --ts-entry-display: 39.2px;
+    --ts-entry-lede: 26.6px;
+    --ts-entry-caption: 16.8px;
+}
+
+.ts-app.ts-theme-default.ts-style-premium.ts-voice-editorial.ts-fmt-tablet-l.ts-text-l {
+    --ts-entry-title: 107.5px;
+    --ts-entry-display: 47px;
+    --ts-entry-lede: 31.9px;
+    --ts-entry-caption: 20.2px;
+}
+
+.ts-app.ts-theme-default.ts-style-premium.ts-voice-editorial.ts-fmt-tablet-l.ts-text-xl {
+    --ts-entry-title: 121.8px;
+    --ts-entry-display: 53.3px;
+    --ts-entry-lede: 36.1px;
+    --ts-entry-caption: 22.8px;
+}
+
+.ts-app.ts-theme-default.ts-style-premium.ts-voice-quiet.ts-fmt-phone-p.ts-text-s {
+    --ts-entry-title: 36px;
+    --ts-entry-display: 25.2px;
+    --ts-entry-lede: 17.1px;
+    --ts-entry-caption: 13px;
+}
+
+.ts-app.ts-theme-default.ts-style-premium.ts-voice-quiet.ts-fmt-phone-p.ts-text-m {
+    --ts-entry-title: 40px;
+    --ts-entry-display: 28px;
+    --ts-entry-lede: 19px;
+    --ts-entry-caption: 14px;
+}
+
+.ts-app.ts-theme-default.ts-style-premium.ts-voice-quiet.ts-fmt-phone-p.ts-text-l {
+    --ts-entry-title: 48px;
+    --ts-entry-display: 33.6px;
+    --ts-entry-lede: 22.8px;
+    --ts-entry-caption: 16.8px;
+}
+
+.ts-app.ts-theme-default.ts-style-premium.ts-voice-quiet.ts-fmt-phone-p.ts-text-xl {
+    --ts-entry-title: 54.4px;
+    --ts-entry-display: 38.1px;
+    --ts-entry-lede: 25.8px;
+    --ts-entry-caption: 19px;
+}
+
+.ts-app.ts-theme-default.ts-style-premium.ts-voice-quiet.ts-fmt-phone-l.ts-text-s {
+    --ts-entry-title: 30.6px;
+    --ts-entry-display: 25.2px;
+    --ts-entry-lede: 17.1px;
+    --ts-entry-caption: 13px;
+}
+
+.ts-app.ts-theme-default.ts-style-premium.ts-voice-quiet.ts-fmt-phone-l.ts-text-m {
+    --ts-entry-title: 34px;
+    --ts-entry-display: 28px;
+    --ts-entry-lede: 19px;
+    --ts-entry-caption: 14px;
+}
+
+.ts-app.ts-theme-default.ts-style-premium.ts-voice-quiet.ts-fmt-phone-l.ts-text-l {
+    --ts-entry-title: 40.8px;
+    --ts-entry-display: 33.6px;
+    --ts-entry-lede: 22.8px;
+    --ts-entry-caption: 16.8px;
+}
+
+.ts-app.ts-theme-default.ts-style-premium.ts-voice-quiet.ts-fmt-phone-l.ts-text-xl {
+    --ts-entry-title: 46.2px;
+    --ts-entry-display: 38.1px;
+    --ts-entry-lede: 25.8px;
+    --ts-entry-caption: 19px;
+}
+
+.ts-app.ts-theme-default.ts-style-premium.ts-voice-quiet.ts-fmt-tablet-p.ts-text-s {
+    --ts-entry-title: 50.4px;
+    --ts-entry-display: 35.3px;
+    --ts-entry-lede: 23.9px;
+    --ts-entry-caption: 15.6px;
+}
+
+.ts-app.ts-theme-default.ts-style-premium.ts-voice-quiet.ts-fmt-tablet-p.ts-text-m {
+    --ts-entry-title: 56px;
+    --ts-entry-display: 39.2px;
+    --ts-entry-lede: 26.6px;
+    --ts-entry-caption: 16.8px;
+}
+
+.ts-app.ts-theme-default.ts-style-premium.ts-voice-quiet.ts-fmt-tablet-p.ts-text-l {
+    --ts-entry-title: 67.2px;
+    --ts-entry-display: 47px;
+    --ts-entry-lede: 31.9px;
+    --ts-entry-caption: 20.2px;
+}
+
+.ts-app.ts-theme-default.ts-style-premium.ts-voice-quiet.ts-fmt-tablet-p.ts-text-xl {
+    --ts-entry-title: 76.2px;
+    --ts-entry-display: 53.3px;
+    --ts-entry-lede: 36.1px;
+    --ts-entry-caption: 22.8px;
+}
+
+.ts-app.ts-theme-default.ts-style-premium.ts-voice-quiet.ts-fmt-tablet-l.ts-text-s {
+    --ts-entry-title: 50.4px;
+    --ts-entry-display: 35.3px;
+    --ts-entry-lede: 23.9px;
+    --ts-entry-caption: 15.6px;
+}
+
+.ts-app.ts-theme-default.ts-style-premium.ts-voice-quiet.ts-fmt-tablet-l.ts-text-m {
+    --ts-entry-title: 56px;
+    --ts-entry-display: 39.2px;
+    --ts-entry-lede: 26.6px;
+    --ts-entry-caption: 16.8px;
+}
+
+.ts-app.ts-theme-default.ts-style-premium.ts-voice-quiet.ts-fmt-tablet-l.ts-text-l {
+    --ts-entry-title: 67.2px;
+    --ts-entry-display: 47px;
+    --ts-entry-lede: 31.9px;
+    --ts-entry-caption: 20.2px;
+}
+
+.ts-app.ts-theme-default.ts-style-premium.ts-voice-quiet.ts-fmt-tablet-l.ts-text-xl {
+    --ts-entry-title: 76.2px;
+    --ts-entry-display: 53.3px;
+    --ts-entry-lede: 36.1px;
+    --ts-entry-caption: 22.8px;
+}
+
+.ts-app.ts-theme-default.ts-style-playful.ts-voice-editorial.ts-fmt-phone-p.ts-text-s {
+    --ts-entry-title: 50.4px;
+    --ts-entry-display: 27px;
+    --ts-entry-lede: 18px;
+    --ts-entry-caption: 13.5px;
+}
+
+.ts-app.ts-theme-default.ts-style-playful.ts-voice-editorial.ts-fmt-phone-p.ts-text-m {
+    --ts-entry-title: 56px;
+    --ts-entry-display: 30px;
+    --ts-entry-lede: 20px;
+    --ts-entry-caption: 15px;
+}
+
+.ts-app.ts-theme-default.ts-style-playful.ts-voice-editorial.ts-fmt-phone-p.ts-text-l {
+    --ts-entry-title: 67.2px;
+    --ts-entry-display: 36px;
+    --ts-entry-lede: 24px;
+    --ts-entry-caption: 18px;
+}
+
+.ts-app.ts-theme-default.ts-style-playful.ts-voice-editorial.ts-fmt-phone-p.ts-text-xl {
+    --ts-entry-title: 76.2px;
+    --ts-entry-display: 40.8px;
+    --ts-entry-lede: 27.2px;
+    --ts-entry-caption: 20.4px;
+}
+
+.ts-app.ts-theme-default.ts-style-playful.ts-voice-editorial.ts-fmt-phone-l.ts-text-s {
+    --ts-entry-title: 42.8px;
+    --ts-entry-display: 27px;
+    --ts-entry-lede: 18px;
+    --ts-entry-caption: 13.5px;
+}
+
+.ts-app.ts-theme-default.ts-style-playful.ts-voice-editorial.ts-fmt-phone-l.ts-text-m {
+    --ts-entry-title: 47.6px;
+    --ts-entry-display: 30px;
+    --ts-entry-lede: 20px;
+    --ts-entry-caption: 15px;
+}
+
+.ts-app.ts-theme-default.ts-style-playful.ts-voice-editorial.ts-fmt-phone-l.ts-text-l {
+    --ts-entry-title: 57.1px;
+    --ts-entry-display: 36px;
+    --ts-entry-lede: 24px;
+    --ts-entry-caption: 18px;
+}
+
+.ts-app.ts-theme-default.ts-style-playful.ts-voice-editorial.ts-fmt-phone-l.ts-text-xl {
+    --ts-entry-title: 64.8px;
+    --ts-entry-display: 40.8px;
+    --ts-entry-lede: 27.2px;
+    --ts-entry-caption: 20.4px;
+}
+
+.ts-app.ts-theme-default.ts-style-playful.ts-voice-editorial.ts-fmt-tablet-p.ts-text-s {
+    --ts-entry-title: 70.6px;
+    --ts-entry-display: 37.8px;
+    --ts-entry-lede: 25.2px;
+    --ts-entry-caption: 16.2px;
+}
+
+.ts-app.ts-theme-default.ts-style-playful.ts-voice-editorial.ts-fmt-tablet-p.ts-text-m {
+    --ts-entry-title: 78.4px;
+    --ts-entry-display: 42px;
+    --ts-entry-lede: 28px;
+    --ts-entry-caption: 18px;
+}
+
+.ts-app.ts-theme-default.ts-style-playful.ts-voice-editorial.ts-fmt-tablet-p.ts-text-l {
+    --ts-entry-title: 94.1px;
+    --ts-entry-display: 50.4px;
+    --ts-entry-lede: 33.6px;
+    --ts-entry-caption: 21.6px;
+}
+
+.ts-app.ts-theme-default.ts-style-playful.ts-voice-editorial.ts-fmt-tablet-p.ts-text-xl {
+    --ts-entry-title: 106.7px;
+    --ts-entry-display: 57.1px;
+    --ts-entry-lede: 38.1px;
+    --ts-entry-caption: 24.5px;
+}
+
+.ts-app.ts-theme-default.ts-style-playful.ts-voice-editorial.ts-fmt-tablet-l.ts-text-s {
+    --ts-entry-title: 70.6px;
+    --ts-entry-display: 37.8px;
+    --ts-entry-lede: 25.2px;
+    --ts-entry-caption: 16.2px;
+}
+
+.ts-app.ts-theme-default.ts-style-playful.ts-voice-editorial.ts-fmt-tablet-l.ts-text-m {
+    --ts-entry-title: 78.4px;
+    --ts-entry-display: 42px;
+    --ts-entry-lede: 28px;
+    --ts-entry-caption: 18px;
+}
+
+.ts-app.ts-theme-default.ts-style-playful.ts-voice-editorial.ts-fmt-tablet-l.ts-text-l {
+    --ts-entry-title: 94.1px;
+    --ts-entry-display: 50.4px;
+    --ts-entry-lede: 33.6px;
+    --ts-entry-caption: 21.6px;
+}
+
+.ts-app.ts-theme-default.ts-style-playful.ts-voice-editorial.ts-fmt-tablet-l.ts-text-xl {
+    --ts-entry-title: 106.7px;
+    --ts-entry-display: 57.1px;
+    --ts-entry-lede: 38.1px;
+    --ts-entry-caption: 24.5px;
+}
+
+.ts-app.ts-theme-default.ts-style-playful.ts-voice-quiet.ts-fmt-phone-p.ts-text-s {
+    --ts-entry-title: 38.3px;
+    --ts-entry-display: 27px;
+    --ts-entry-lede: 18px;
+    --ts-entry-caption: 13.5px;
+}
+
+.ts-app.ts-theme-default.ts-style-playful.ts-voice-quiet.ts-fmt-phone-p.ts-text-m {
+    --ts-entry-title: 42.5px;
+    --ts-entry-display: 30px;
+    --ts-entry-lede: 20px;
+    --ts-entry-caption: 15px;
+}
+
+.ts-app.ts-theme-default.ts-style-playful.ts-voice-quiet.ts-fmt-phone-p.ts-text-l {
+    --ts-entry-title: 51px;
+    --ts-entry-display: 36px;
+    --ts-entry-lede: 24px;
+    --ts-entry-caption: 18px;
+}
+
+.ts-app.ts-theme-default.ts-style-playful.ts-voice-quiet.ts-fmt-phone-p.ts-text-xl {
+    --ts-entry-title: 57.8px;
+    --ts-entry-display: 40.8px;
+    --ts-entry-lede: 27.2px;
+    --ts-entry-caption: 20.4px;
+}
+
+.ts-app.ts-theme-default.ts-style-playful.ts-voice-quiet.ts-fmt-phone-l.ts-text-s {
+    --ts-entry-title: 32.6px;
+    --ts-entry-display: 27px;
+    --ts-entry-lede: 18px;
+    --ts-entry-caption: 13.5px;
+}
+
+.ts-app.ts-theme-default.ts-style-playful.ts-voice-quiet.ts-fmt-phone-l.ts-text-m {
+    --ts-entry-title: 36.1px;
+    --ts-entry-display: 30px;
+    --ts-entry-lede: 20px;
+    --ts-entry-caption: 15px;
+}
+
+.ts-app.ts-theme-default.ts-style-playful.ts-voice-quiet.ts-fmt-phone-l.ts-text-l {
+    --ts-entry-title: 43.4px;
+    --ts-entry-display: 36px;
+    --ts-entry-lede: 24px;
+    --ts-entry-caption: 18px;
+}
+
+.ts-app.ts-theme-default.ts-style-playful.ts-voice-quiet.ts-fmt-phone-l.ts-text-xl {
+    --ts-entry-title: 49.1px;
+    --ts-entry-display: 40.8px;
+    --ts-entry-lede: 27.2px;
+    --ts-entry-caption: 20.4px;
+}
+
+.ts-app.ts-theme-default.ts-style-playful.ts-voice-quiet.ts-fmt-tablet-p.ts-text-s {
+    --ts-entry-title: 53.6px;
+    --ts-entry-display: 37.8px;
+    --ts-entry-lede: 25.2px;
+    --ts-entry-caption: 16.2px;
+}
+
+.ts-app.ts-theme-default.ts-style-playful.ts-voice-quiet.ts-fmt-tablet-p.ts-text-m {
+    --ts-entry-title: 59.5px;
+    --ts-entry-display: 42px;
+    --ts-entry-lede: 28px;
+    --ts-entry-caption: 18px;
+}
+
+.ts-app.ts-theme-default.ts-style-playful.ts-voice-quiet.ts-fmt-tablet-p.ts-text-l {
+    --ts-entry-title: 71.4px;
+    --ts-entry-display: 50.4px;
+    --ts-entry-lede: 33.6px;
+    --ts-entry-caption: 21.6px;
+}
+
+.ts-app.ts-theme-default.ts-style-playful.ts-voice-quiet.ts-fmt-tablet-p.ts-text-xl {
+    --ts-entry-title: 80.9px;
+    --ts-entry-display: 57.1px;
+    --ts-entry-lede: 38.1px;
+    --ts-entry-caption: 24.5px;
+}
+
+.ts-app.ts-theme-default.ts-style-playful.ts-voice-quiet.ts-fmt-tablet-l.ts-text-s {
+    --ts-entry-title: 53.6px;
+    --ts-entry-display: 37.8px;
+    --ts-entry-lede: 25.2px;
+    --ts-entry-caption: 16.2px;
+}
+
+.ts-app.ts-theme-default.ts-style-playful.ts-voice-quiet.ts-fmt-tablet-l.ts-text-m {
+    --ts-entry-title: 59.5px;
+    --ts-entry-display: 42px;
+    --ts-entry-lede: 28px;
+    --ts-entry-caption: 18px;
+}
+
+.ts-app.ts-theme-default.ts-style-playful.ts-voice-quiet.ts-fmt-tablet-l.ts-text-l {
+    --ts-entry-title: 71.4px;
+    --ts-entry-display: 50.4px;
+    --ts-entry-lede: 33.6px;
+    --ts-entry-caption: 21.6px;
+}
+
+.ts-app.ts-theme-default.ts-style-playful.ts-voice-quiet.ts-fmt-tablet-l.ts-text-xl {
+    --ts-entry-title: 80.9px;
+    --ts-entry-display: 57.1px;
+    --ts-entry-lede: 38.1px;
+    --ts-entry-caption: 24.5px;
+}
+
 .ts-app.ts-theme-default .card-header__title,
 .ts-app.ts-theme-default .card-hero__title,
 .ts-app.ts-theme-default .card-facts__value,

@@ -20,12 +20,15 @@ public class FixedFrameForTheRun
     {
         _frame = new CardTestInput.FixedGameViewSize();
         _visitorState = new IsolatedVisitorState();
+        // - every wall scene of the run opens on the wall: no Start, nothing asked (an entry fixture sets the real launch itself)
+        TileStories.AppShell.AppLaunch.Preset = TileStories.AppShell.LaunchPreset.Wall;
     }
 
     // Give the Editor its own Game view size and the app its own store back after the last one
     [OneTimeTearDown]
     public void RestoreTheFrame()
     {
+        TileStories.AppShell.AppLaunch.Preset = TileStories.AppShell.LaunchPreset.Real;
         _frame?.Dispose();
         _frame = null;
         _visitorState?.Dispose();

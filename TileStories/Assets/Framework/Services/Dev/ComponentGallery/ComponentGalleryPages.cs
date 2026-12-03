@@ -288,23 +288,9 @@ namespace TileStories.DevTools
             return page;
         }
 
-        // ----- Start: the wall's picture under a shade, the app's name, the tiles loader, Start -----
-        private static VisualElement Start(Texture2D backdrop)
-        {
-            var page = El("cg-screen cg-start");
-            var pic = El("cg-pic");
-            if (backdrop != null) pic.style.backgroundImage = backdrop;
-            page.Add(pic);
-            page.Add(El("cg-shade"));
-            page.Add(El("cg-start__in",
-                new TsText("Lisbon · before 1755", "eyebrow"),
-                new TsText("TileStories", "display-xl"),
-                new TsText("The city before the earthquake, on twenty metres of tiles.", "body"),
-                new TsTiles(),
-                new TsText("Painting the tiles... mind your head on the 3D.", "caption"),
-                new TsButton("Start", "main", "l") { Full = true, OverMedia = true }));
-            return page;
-        }
+        // ----- Start: the real view (AppShell's StartView) with its words from the word table, a first run -----
+        private static VisualElement Start(Texture2D backdrop) =>
+            new TileStories.AppShell.StartView(new TileStories.Data.StartScreenSettings(), true, backdrop, null);
 
         // ----- Hello: the guide greets (the mascot is the Guide's 3D view: a disc stands in here) -----
         private static VisualElement Hello()

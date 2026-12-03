@@ -6751,3 +6751,78 @@ MonoBehaviour:
     - .ts-type--title
     - .ts-type--stat
     - .ts-type--ornament
+  formats:
+  - format: phone-p
+    name: Phone, portrait
+    land: 0
+    wide: 0
+    lengths:
+    - name: --ts-fmt-column
+      value: 100%
+    - name: --ts-fmt-side-sheet
+      value: 100%
+    - name: --ts-fmt-bar-max
+      value: 100%
+    - name: --ts-fmt-col
+      value: 100%
+    - name: --ts-fmt-search
+      value: 100%
+    numbers:
+    - name: --ts-fmt-type
+      value: 1
+  - format: phone-l
+    name: Phone, landscape
+    land: 1
+    wide: 0
+    lengths:
+    - name: --ts-fmt-column
+      value: 560px
+    - name: --ts-fmt-side-sheet
+      value: 360px
+    - name: --ts-fmt-bar-max
+      value: 100%
+    - name: --ts-fmt-col
+      value: 50%
+    - name: --ts-fmt-search
+      value: 360px
+    numbers:
+    - name: --ts-fmt-type
+      value: 1
+  - format: tablet-p
+    name: Tablet, portrait
+    land: 0
+    wide: 1
+    lengths:
+    - name: --ts-fmt-column
+      value: 640px
+    - name: --ts-fmt-side-sheet
+      value: 100%
+    - name: --ts-fmt-bar-max
+      value: 560px
+    - name: --ts-fmt-col
+      value: 50%
+    - name: --ts-fmt-search
+      value: 480px
+    numbers:
+    - name: --ts-fmt-type
+      value: 1.4
+  - format: tablet-l
+    name: Tablet, landscape
+    land: 1
+    wide: 1
+    lengths:
+    - name: --ts-fmt-column
+      value: 880px
+    - name: --ts-fmt-side-sheet
+      value: 440px
+    - name: --ts-fmt-bar-max
+      value: 560px
+    - name: --ts-fmt-col
+      value: 33.333%
+    - name: --ts-fmt-search
+      value: 480px
+    numbers:
+    - name: --ts-fmt-type
+      value: 1.4
+  formatRule:
+    tabletMinShort: 600
