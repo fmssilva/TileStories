@@ -98,6 +98,14 @@ Worker only. You build one round, as the Architect's subagent. The developer nev
 ---
 
 ## `And now: Lab round L3e -- Fechar o caminho · On tap ao baixo, escala do texto em tablet, prints por ver, testes vermelhos antigos`
+**Hand-off (2026-12-03 morning; it wins over the text below):** step 1 is DONE and committed (test15q green; MUTATE runs to the end). You start at step 2. Facts from the last worker:
+- Fresh prints, never opened, in `design_review/l3e/` (`a_assent`, `a_study`, `a_more`, `f_hello_in`, `f_hello_choose`, `a_refused`, `a_cardfull`, `a_xpcam`, `a_offer_l`, `classes`, and the baselines `tap_land_a`, `tap_xl_a`, `tap_port_a`, `tap_tab_a`, `doors_a`): step 2 = open and judge them (good = nothing cut, foot buttons on screen, one focal point, no pointer under the offer in landscape), fix, reprint.
+- Step 3, the cause is found: `tapBand()` (`world/on-tap.js` ~179) assumes a foot bar; on 844 × 390 it leaves ~198 px, `tapSpotKeep` returns null and the float docks. In landscape the bar is a rail: bound the band by the rail's left edge and the search's bottom (`pointersFit` in `world/pointing.js` detects the rail the same way). Fan-out: a landscape class on the float set from the band's height in `tcpClass`, `.tcp--ly-fan` as a row (picture left, words + the `.tcp-plate--on` row right), `tcpFit` sets the words' padding from the row. Bunch: `tapPaint` forces `o.place="above"` for a balloon: in landscape let it stand beside, with shorter `TAP_DECL.bunch.hand_pt` / `len_pt`.
+- Step 4 proposal (not built): the wall welcome (`world/wall-welcome.js` `wlToast`, `.css`) keeps every door (tests and the 1.3 rows count them): the main door full width, the themed route one soft button, Play / Watch / Just look around as one row of text links.
+- Step 5: `D.theme.formats` (`core/theme.js` ~774) has only `--ts-fmt-type`; add title and body factors there and apply where the text step multiplies `--ts-size-*` (~831).
+- Also: about 135 PT strings in `core/words.js` are still formal (Toque, Escolha, o seu…; `wl_doors` "como quer começar"): convert all visitor words to informal "tu" (a mechanical pass; then `words_csv.js --check`).
+- A test that shows a "once" unprompted record twice in one page must start a new visit first (`ui.unp.visit=null`).
+- Tools to reuse: `…/scratchpad/l3e/` (`run.sh` guarded lock runner, `jobs.py` + `l3e_states.py` + `shots.py` sheets, `probe.py`, `ed.py`). Waiting on the lock: one `run_in_background` job, never foreground sleeps.
 GATE: Lab. `python build.py` at 0. Heavy lock `%TEMP%/ts_heavy.lock` (packet §4 rule: guarded take/release, 10 s wait after releasing). Commit nothing. No plan gate; the developer is asleep: you decide. Design before tests (skill `visual-check` §1).
 Goal: close what L3d left, so the Lab's path from loading to a first tap is finished in the four looks × four formats and its tests are green.
 Read first: L3d's and L3c's open points (below); prints `design_review/l3d/*.jpg`, `_6.14_Design_Research/R3_ontap/prints/lab3/*`; `proj_guides/design_examples/`.
@@ -115,49 +123,16 @@ Stop when: steps 1-4 done and judged, the listed tests green or each red explain
 Out: new features, Unity files (except `EditorIndex.json` rows of step 6), paid media (the guide's PT lines changed to "tu": list the lines to re-render; do not render).
 Report: round-close template + the walk table; the PT-PT OK page updated in visitor order; index rows by id; exact paths; commit message.
 
-## `And now: Unity block M2a2 -- Services · Perfil e barra de âmbito: perfis, a barra de âmbito do Editor, a primeira lista com linhas por item`
-**Part 2 (2026-12-03): the brief is `_6.15_Foundation_Review/M2a2_brief.md`; part 1 is merged (885e2ce: steps 0, 1, 2, 3, 5). This round = steps 4 → 8 → 9 → 7 → 6 → 10, in that order.**
-**Architect facts (2026-12-02 night; they win over the outline below):**
-- This section is an outline, not a full brief: your STEP 1 plan IS the brief. Write it in the M2a1 brief's shape (`_6.15_Foundation_Review/M2a_brief.md`, section M2a1: Replaces with file:line, First open, steps with acceptance, TEST PLAN, stop order) and hand it back at the plan gate.
-- M2a1 is merged (8066be0): `SaveSliceRegistry` + `SliceFileStore`, `AppSaveSlices.Build()`, `StudySession`, `AppMetrics`, `VisitorReset.NewVisitor` / `AppStudy.NewVisitor()`, the dev panel's Study section, `builtBlocks` has M2a1. Read its files before planning; copy its registration idiom.
-- Carried over from M2a1, do them first (small): (1) the POI Editor's Forget (4.8) calls `AppStudy.NewVisitor()`; its three tests rewritten to the new contract (one model for "new visitor"); (2) index: hoist the three `set:help` rows of 1.3.3 to node level (rows only, under the lock, `render_index.py` + `--check` 0) so "What the app remembers" draws; print it; (3) tests that exercise `search use` (text + filter chip) through real input; (4) register the `profile` event (`profile change`) with this round's ProfileService.
-- Kit: re-read `proj_guides/_6.8_M2_Services_Kit/` at STEP 1 (K3 changed it tonight: `ProfilesDefinition.default_length` = `normal`; `Rules/Unprompted/UnpromptedRule.cs` and `Rules/Pacing/OfferPaceRule.cs` in Unity are stale snapshots: leave them, M2a6 replaces them).
-- Index before your first C#: retag this round's rows to `M2a2` as `M2a_brief.md` "Architect, before launch" item 4 lists (0.2 and 1.1, minus the words rows → `M2a3`), under the lock.
-- App documents: AppShell registers Services-owned app files (`AppShellRegistrations.Register(families)`, guarded; descriptor owner "Services"); `app/profiles.json` is its first.
-- Editor principles (the developer's): the scope bar is a mode, never a per-field button; a pick never changes another row by side effect (an impossible option is greyed with its reason); inner things nested in their parent; a list is its accordion directly; each label edited on its element; names not ids; help text app-agnostic.
-- Flow per step: implement → compile → visual walk (skill `visual-check` §1: every control of the scope bar pressed, every row changed and its effect seen, dark skin, 880 + 620 pt, table in the report) → automatic tests. The Lab's scope bar and 1.1 Profiles are the approved look: open the Lab build's Editor (`lab_src`, tab App › 1.1 and the bar on top) and match it.
-- Lanes sharing the heavy lock tonight: a Lab worker (it may write `EditorIndex.json` rows of 1.3.x / 2.7: re-read under the lock before each index write) and a kit worker.
-- No developer tonight: questions take your recommendation; never wait beyond the plan gate.
-**Outline (from the M2a brief):**
-- **Goal:** the visitor's profile is resolved once per change from data (audiences, depths, traits, defaults, style, mode, motion, text step), and every look and shown-rule reads it. The Editor's scope bar (0.2) sets the window's one scope; 1.1 Profiles is drawn from rows.
-- **Replaces:**
-  - `ThemeModeRule.Shown` (`Services/Runtime/Ui/Theme/ThemeModeRule.cs`): **merged** into `ProfileRule.Mode`.
-  - The card's per-wall language + mode picks (`CardLocalState.cs:96-122`, keys `ts.card.<wall>.language` / `.mode`): **migrated** to the `profile` slice (the Lab's `P.profile`). The card reads the ProfileService.
-  - `POIEditorToolWindow.Outline.cs:149` `Dimensions(…, null, null)`: **migrated** (audiences and depths from `app/profiles.json`).
-  - The per-part "Design cells edit …" line (`EditorRowDispatch.cs:53-56`, "until the scope bar shows it"): **deleted**.
-  - `card_settings.default_mode` → Mode's own field in `app/design.json`: **migrated**, with its migration. 4.1's row becomes a reference in M2c.
-- **Steps:**
-  1. Place the part 1 rest (+ `LabScopeFixture`). Fix kit gap 6 first.
-  2. The `app/profiles.json` family (App scope; registered per Architect 12).
-  3. ProfileService + MotionService runners. Each fills `ProfileContext` from data and the device and resolves once per change; `ProfileChanged` event.
-  4. The adaptation switch's effect: off → `ProfileRule.Defaults` for every visitor, the picks ignored, recorded. `profile change` if K3 landed. The session start's aud / len filled.
-  5. `[Scoped(kind)]` on Data fields, read once into `ScopeDeclarations` (kit decision 2).
-  6. 0.2 scope bar: Style · Mode · Language (the first `PickRow`, registry = 8.1's list) · Audience · Depth, writing `IEditorPartHost.Scope` (`EditorPartContext.cs:26`). It also holds:
-     - ⚠ n empty (`ProfileValues.EmptyAll`);
-     - Filling an empty field (`fill`);
-     - the empty-cell choice ("(style's own)" first, back to empty) and the Varies mark;
-     - Text size and Reduce motion passives.
-  7. 1.1:
-     - defaults: two choice rows; two refs, Language with its `shows` once Architect 5 is settled;
-     - The audiences: the first list drawer + per-item rows (an `[EditorRow]` form that takes the item); traits nested;
-     - Depth groups;
-     - the 3 words rows dimmed until M2a3.
-- **Acceptance:**
-  - the kit's ~40 profile / scope / shown tests are green in Unity;
-  - a Fun visitor sees Fun's cells and Expert's hidden blocks stay hidden (PlayMode, LivingRoom);
-  - adaptation off: two different picks give the same resolved profile;
-  - the bar sets one scope that every cell row reads (real window, four Style × Mode × two languages);
-  - Varies shows when cells differ;
-  - `app/design.json` and `card.json` are byte-identical after open + Save, except the migrated field (fixture pair);
-  - the list drawer adds, removes and moves an audience with one Undo each.
-- **Waits on:** M2a1 (slices, the switch). Kit gap 6. Architect 12, 13.
+## `And now: Unity block M2b2 -- AppShell · Consentimento e Olá (continuação)`
+Brief: `_6.15_Foundation_Review/M2b_brief.md`, sections "Shared by every part" and "And now: Unity block M2b2". No plan gate; the developer's decisions there stand. Heavy lock: packet §4 rule. Commit nothing.
+**Hand-off from the last worker (2026-12-03; it wins over the brief's text):** done and committed: the Lab's words re-imported (1828 words), LivingRoom's wall words from `lab_src/wall_words.csv` (`WallWordImportMenu`). No consent, Hello or flow code is in the tree yet. Your steps, in order:
+0. Two real-click POI Editor tests are red only when Unity is behind another window: `NavigationBarEditorTabTests.RaisedDepth_IsASliderUnderRaisedOnly_ARealDragWritesIt_OneUndoStep` (the drag does not lower the depth) and `ProfilesEditorTests.TheAudiences_AddRemoveAndMove_ThroughRealClicks_…` ("Move later" lands wrong). Make them focus-free (skill `unity-playmode-fixture`: events sent to the window, never dependent on focus or on the OS cursor); rerun alone with Unity behind.
+1. Print Start, 4 looks, phone portrait, EN + PT: "Lisbon · before 1755" shows from the wall's words; PT in "tu".
+2. The first pages' frame: drafts are parked in `TileStories/TestEvidence/AppShell/M2b2_handoff/` (never compiled, never viewed: treat as a draft to check, not as truth): `EntryPageView.cs.txt`; `GeneratedSheetSpec_entry_tokens.patch` (adds `--ts-entry-body / -note / -eyebrow / -hello / -line / -figure` to the generated sheet; accepted: apply to `Services/Runtime/Ui/Theme/Rules/GeneratedSheetSpec.cs`, regenerate through `ThemeUssGenerator.Write`, `ThemeUssStaleTests` green); veil sprites `EntryVeil{Figure,FigureLand,Words,WordsLand}{,Dark}.png` + `veils.py` (the Lab's veil with alphas converted for linear blending); `MascotStill.png`. Move what you keep to `AppShell/Runtime/Onboarding/Screen/`; write `.entry-page*`, `.entry-bg--figure` / `--words` in `Entry.uss`.
+3. `ConsentView.cs` + the privacy view over `ConsentFlowRule`; a small `AppConsent` port (ages 18 / 13, metrics On by default; M2a6 feeds it later) in `StaticState.Entries`.
+4. `AppScreensHost` entry-layer show / clear; `AppLaunchHost.Begin` sets `PagesOn = true`, `MetricsOn` from the port, `Consent` from `AppMetrics.Session.Consent`, Choose's page Off (M2b3 builds it).
+5. Hello: `Guide/Runtime/Mascot/Screen/MascotFigureView.cs` with the still picture first (the live 3D model is a later step if budget allows); import its USS in `TileStoriesTheme.tss`.
+6. The gallery's Hello and Consent pages (`ComponentGalleryPages.cs`), the visual walk, the tests, one CORE.
+Traps found: the Lab's final CSS wins over the brief: a figure page's band is 44 % (30 % on a landscape phone); words pages: band 24 %, veil 40 % at the top (82 % on a landscape phone). `--ts-touch-target` is 48 px. The Lab's language chip is an ink-filled pill (`TsSegmented` needs an override in `Entry.uss`). `StudySession.Answer(false)` removes who said yes: Unity needs its own memory of "was a child". No unprompted host exists yet (M2a6): no shown / taken / notnow. `TestWall` is LivingRoom's data: a test over it uses keys the wall does not hold. `rise` and `fade` presets carry no stagger: delay each part by `--ts-stagger`. Unity blends in linear colour, CSS in sRGB: measure the words' contrast on real pixels (≥ 4.5:1).
+Look to match: `_4.2_TileStories_Lab/design_review/l2f/consent.jpg`, `l3d/r2_guardian.jpg`, `r2_more.jpg`, `r2_hello.jpg`, `l2f/f_entry.jpg`; structure and words: `lab_src/src/feedback/feedback.js` + `.css`, `guidance/present.js` at HEAD. Words only through `AppWords`.
+Walk (before tests): Premium light / dark, Playful light / dark × phone portrait, phone landscape, tablet portrait, tablet landscape for consent, More, guardian, assent, Hello; each button pressed; entrance / exit frames at ≤ 60 ms; text XL; side by side with the Lab; the table in the report. Tests: each new one seen red once. Stop order if short: 5's live model → the gallery pages → text XL prints (never 3-4).
