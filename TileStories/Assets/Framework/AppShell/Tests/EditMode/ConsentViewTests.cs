@@ -147,7 +147,9 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("app consent,session start", Pairs(Lines()), "the Yes writes app consent, then session start");
             StringAssert.Contains("guardian + assent", Lines()[0], "who said yes");
             AppLaunchHost.PagesNext(true);
-            Assert.IsNull(AppLaunchHost.State.Pages, "Let's go ends the pages on the wall");
+            Assert.AreEqual(AppLaunchHost.ChoosePage, AppFlowRule.PageNow(AppLaunchHost.State, new AppFlowConfig()).Page, "Hello's Let's go: Choose");
+            AppLaunchHost.PagesNext(false);
+            Assert.IsNull(AppLaunchHost.State.Pages, "Choose's Let's go ends the pages on the wall (the camera allowed)");
             Assert.IsTrue(_store.TryGet(GuideRegistrations.PagesHow, out string how) && how == "1", "Show me how it works remembered");
 
             // - a later launch: the consent was answered, the pages were seen

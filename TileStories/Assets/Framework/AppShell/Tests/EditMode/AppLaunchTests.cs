@@ -43,9 +43,10 @@ namespace TileStories.Editor.Tests
             AppLaunchHost.StartGo();
             Assert.AreEqual(RouterRule.Main, AppScreens.Router.View);
             Assert.IsTrue(AppLaunchHost.State.ConsentShowing, "the metrics on, never answered: the consent's page over the wall");
-            CollectionAssert.AreEqual(new[] { "pg_hello" }, AppLaunchHost.State.Pages.Run, "the run: Hello (Choose off, the camera allowed)");
+            CollectionAssert.AreEqual(new[] { "pg_hello", "pg_choose" }, AppLaunchHost.State.Pages.Run, "the run: Hello, Choose (the look; the camera allowed)");
             Assert.IsFalse(_store.TryGet(GuideRegistrations.PagesVisit, out _), "nothing remembered before the pages end");
             AppLaunchHost.Answer(false, ConsentWho.None);
+            AppLaunchHost.PagesNext(false);
             AppLaunchHost.PagesNext(false);
             Assert.IsTrue(_store.TryGet(GuideRegistrations.PagesVisit, out string visit) && visit == "1", "the run ended and was remembered");
             Assert.IsTrue(_store.TryGet(GuideRegistrations.Visits, out string visits) && visits == "1");
@@ -75,6 +76,7 @@ namespace TileStories.Editor.Tests
             AppLaunchHost.Begin(_store, off);
             Assert.AreEqual(RouterRule.Main, AppScreens.Router.View, "Start Off: straight home");
             Assert.IsNotNull(AppLaunchHost.State.Pages, "and the first pages run (Hello)");
+            AppLaunchHost.PagesNext(false);
             AppLaunchHost.PagesNext(false);
             Assert.IsTrue(_store.TryGet(GuideRegistrations.PagesVisit, out _), "Let's go ends them: remembered");
 

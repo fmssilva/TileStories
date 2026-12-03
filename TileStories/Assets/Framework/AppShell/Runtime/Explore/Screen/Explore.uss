@@ -1,0 +1,36 @@
+/* Explore's head (ExploreView), as the Lab's screen/explore.css: the title, its line, the row "Turn on the camera" while the camera is
+   refused. Its list is M2b6's. Keyed on the root's classes (ts-style-*, ts-mode-*, ts-fmt-*). Tokens only. */
+
+.xp { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: var(--ts-bg); }
+.xp__col {
+    flex-direction: column; width: 100%; align-self: center;
+    margin-top: var(--ts-touch-target); padding-left: var(--ts-space-4); padding-right: var(--ts-space-4);
+}
+.xp__off { display: none; }
+.xp .xp__t { color: var(--ts-ink); font-size: var(--ts-entry-display); }
+.xp .xp__l { color: var(--ts-ink-2); margin-top: var(--ts-space-1); margin-bottom: var(--ts-space-4); white-space: normal; }
+.xp__cam {
+    flex-direction: row; align-items: center; min-height: var(--ts-touch-target);
+    padding: var(--ts-space-3); margin: 0;
+    background-color: var(--ts-tonal); border-width: 0;
+    border-top-left-radius: var(--ts-radius-l); border-top-right-radius: var(--ts-radius-l);
+    border-bottom-left-radius: var(--ts-radius-l); border-bottom-right-radius: var(--ts-radius-l);
+}
+.ts-style-playful .xp__cam {
+    background-color: var(--ts-sheet-open); border-width: var(--ts-outline-width); border-color: var(--ts-ink);
+    border-bottom-width: var(--ts-lip-m);
+}
+.xp__off.xp__cam { display: none; }
+.xp__cam-ic {
+    width: var(--ts-touch-target); height: var(--ts-touch-target); flex-shrink: 0; align-items: center; justify-content: center;
+    margin-right: var(--ts-space-3); background-color: var(--ts-sheet-open); color: var(--ts-accent-text);
+    border-top-left-radius: var(--ts-radius-m); border-top-right-radius: var(--ts-radius-m);
+    border-bottom-left-radius: var(--ts-radius-m); border-bottom-right-radius: var(--ts-radius-m);
+}
+.xp__cam-ic > .ts-icon { color: var(--ts-accent-text); -unity-background-image-tint-color: var(--ts-accent-text); }
+.xp__cam-words { flex-grow: 1; flex-shrink: 1; flex-direction: column; }
+.xp .xp__cam-t { color: var(--ts-ink); -unity-font-style: bold; white-space: normal; }
+.xp .xp__cam-l { color: var(--ts-ink-2); white-space: normal; }
+.xp__chev { flex-shrink: 0; color: var(--ts-ink-2); -unity-background-image-tint-color: var(--ts-ink-2); }
+.ts-fmt-tablet-p .xp__col, .ts-fmt-tablet-l .xp__col { padding-left: var(--ts-space-6); padding-right: var(--ts-space-6); }
+.ts-fmt-land .xp__col { margin-top: var(--ts-space-5); }

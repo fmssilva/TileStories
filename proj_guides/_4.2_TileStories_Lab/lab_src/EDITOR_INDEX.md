@@ -511,7 +511,7 @@ A part one screen alone uses stays on that screen's node (1.3); the card's own p
 
 Each screen's options sit inside the element they configure. On tap also defines its looks [D].
 
-- **Scope:** App · **Owner:** Screens and the phone · **Status:** decided · **Block:** M2.0 · **Shown:** built (part) 4 of 20
+- **Scope:** App · **Owner:** Screens and the phone · **Status:** decided · **Block:** M2.0 · **Shown:** built (part) 5 of 20
 - **Unity:** Runtime/UI/Screen (UI Toolkit screens)
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
 - **Never owns:** the first run's options (→ 1.1, 8.2, 8.1); the mascot's look and tips (→ 7.1, 7.4); tag looks (→ 2.3); the finding parts (→ 1.3.7); the Mini player itself (→ 4.1); the medals (→ 6.2); what an entry opens (→ Experiences, Places)
@@ -535,9 +535,9 @@ One registry: a domain registers its actions; every item list picks from it by s
 
 *Start, and the first run: Choose's questions, who's exploring and where it is asked, the first pages*
 
-- **Scope:** App · **Owner:** Screens and the phone · **Status:** decided · **Block:** M2a · **Shown:** built (part) 1 of 4
+- **Scope:** App · **Owner:** Screens and the phone · **Status:** decided · **Block:** M2a · **Shown:** built (part) 2 of 4
 - **Data:** `D.app.start`, `D.app.onboarding`
-- **Parts, in order:** `ap:start` Start (M2b1) · `ap:onb` Choose (Lab: `ap:onb`, `n:onb`; M2a) · `s8onb` Who's exploring (M2a) · `gd:g:pages` First pages (M2a)
+- **Parts, in order:** `ap:start` Start (M2b1) · `ap:onb` Choose (Lab: `ap:onb`, `n:onb`; M2b3) · `s8onb` Who's exploring (M2b3) · `gd:g:pages` First pages (M2a)
 - **Unity:** Runtime/UI/Screen (UI Toolkit screens)
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
 
@@ -549,14 +549,14 @@ One registry: a domain registers its actions; every item list picks from it by s
 | › Loading lines | decided | `D.app.start.lines` | `ap:start` | On: the loader's line of words shows beside the tiles. Off: the tiles alone. *field app.screens:start.lines; options On · Off; default true.* |
 | › Picture | Unity-only · M2b1 |  | `ap:start` | The picture Start stands on: one of the wall's own pictures (its media folder's images), or the framework's tile picture. *field app.screens:start.picture; source Screens.Pictures; default "".* |
 | **Onboarding** | decided | `D.app.onboarding` | `ap:onb` | The whole first run: its pages, their order, the questions and where each is asked. |
-| › Layout | decided | `D.app.onboarding` | `ap:onb` | The first pages' layout: one page (the default) or one question per page (the quick icons are their own item list). |
+| › Layout | decided | `D.app.onboarding.layout` | `ap:onb` | One page: Choose asks every question on one page (the default). One question per page: each asked question is a page of its own (the dots count them). *field app.screens:onboarding.layout; options One page · One question per page; default "one".* |
+| › Ask the style | decided | `D.app.onboarding.askStyle` | `ap:onb` | Pick a look on the first pages: Premium or Playful, the page restyling as it is picked. Off: the theme's look stands (Settings still has it). *field app.screens:onboarding.askStyle; options On · Off; default true.* |
+| › How long · Where to ask | decided | `D.app.onboarding.askLength` | `ap:onb` | How long: At the start (on Choose) - In the tour (the default: the first route's panel) - Never (the default stands; Settings has it). *field app.screens:onboarding.askLength; options At the start · In the tour · Never; default "tour".* |
+| › Interests · Where to ask | decided | `D.app.onboarding.askInterests` | `ap:onb` | Interests: At the start (on Choose, when the wall has interests) - In the tour (the default) - Never. *field app.screens:onboarding.askInterests; options At the start · In the tour · Never; default "tour".* |
+| › Who's exploring · Where to ask | decided | `D.app.onboarding.askAudience` | `s8onb` | Who's exploring: At the app's start (on Choose; alone, its own page) - On the first card - Never: Expert or Fun; Skip keeps the default. *field app.screens:onboarding.askAudience; options At the app's start · On the first card · Never; default "card".* |
 | › First pages | decided | `D.guidance.kinds` | `gd:g:pages` | The first pages' items, each with its words (the mascot's line on a page is that page's words). |
 | › Onboarding › Questions (item list) | decided | `D.app.onboarding.questions` | `ap:onb` | Choose's questions, in order: each a section of the onboarding screen (Pick a look, Who's exploring, How long, Interests; a domain registers its own), with its own options inside it: Pick a look's On, How long's and Interests' Where to ask; Who's exploring's Where to ask stays the audiences' own (a reference). Choose asks only those its Where to ask puts At the start. *Item list: SectionRegistry, scope onboarding.* |
-| › › Ask the style | decided | `D.app.onboarding` | `ap:onb` | Pick a look: its On (asked on the first pages or not). |
-| › › How long · Where to ask | decided | `D.app.onboarding` | `ap:onb` | How long: At the start · In the tour (the default) · Never. In the tour, How long is the first route's panel. |
-| › › Interests · Where to ask | decided | `D.app.onboarding` | `ap:onb` | Interests: At the start · In the tour (the default) · Never. |
-| › › Exploring together · Where to ask | decided | `D.app.onboarding.askTogether` | `ap:onb` | At the start · In the tour · Never: "Exploring together? Yes, together / Just me". |
-| › › Who's exploring · Where to ask | decided | `D.app.onboarding.askAudience` | `s8onb` | At the app's start · On the first card · Never: Expert or Fun; Skip = the default. |
+| › › Exploring together · Where to ask | decided | `D.app.onboarding.askTogether` | `ap:onb` | At the start · In the tour · Never: "Exploring together? Yes, together / Just me". *options At the start · In the tour · Never; default "never".* |
 | › Onboarding › Quick icons (item list) | decided | `D.app.onboarding.quickIcons` | `ap:onb` | The quick icons' actions, in order: Light or dark, the language, the text size (each an action of the app, its words its state now: Light, EN, Text M); none on: no chips. *Item list: ActionRegistry, scope app.* |
 
 ##### 1.3.3 · Settings and You [D]

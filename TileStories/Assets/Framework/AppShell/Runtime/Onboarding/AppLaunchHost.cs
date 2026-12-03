@@ -18,11 +18,17 @@ namespace TileStories.AppShell
     // the study's session) and applies the rule's changes to the router. A first run shows Start with its button (StartGo); a later
     // launch is the loading screen: it hands over when its hold has passed and the wall's data is read (Hold). Start handing over
     // goes home (the wall), and the entry layer covers it with the consent's page when it is due (the metrics on, never answered),
-    // then the first pages the run names (Hello; Choose is off and the camera counts as allowed until M2b3); the pages' end writes the
-    // memory and the entry layer clears onto the wall. Under the Wall preset nothing shows and nothing is written.
+    // then the first pages the run names: Hello, Choose (its questions), the camera's page while the phone has not allowed it (its
+    // Allow → the phone's request; refused: Open Settings, Try again, Explore without the camera). The pages' end writes the memory and
+    // the entry layer clears onto the wall. The wall scene's AR session (saved disabled: ARFoundation asks for the camera when its
+    // session starts) is enabled once the camera is allowed. Under the Wall preset nothing shows, nothing is written, the AR session runs.
     public static class AppLaunchHost
     {
-        public const string HelloPage = "hello";
+        public const string HelloPage = "hello", ChoosePage = "choose", CameraPage = "camera";
+        // Choose's quick icons as an item list (onboarding.quickIcons)
+        public static readonly ItemListSpec QuickIconsSpec = new ItemListSpec("Quick icons", ActionScope.App, 3, "icon");
+        // The phone's request is out (its answer not back yet)
+        private static bool _asking;
 
         private static AppFlowState _state;
         private static AppFlowConfig _config;
@@ -63,7 +69,10 @@ namespace TileStories.AppShell
             _hold = 0;
             _wasChild = false;
             _privacy = null;
+            _asking = false;
+            _shown = "";
             AppScreens.Views[RouterRule.Start] = MakeStart;
+            AppScreens.Views[RouterRule.Explore] = MakeExplore;
             SceneManager.sceneLoaded -= OnSceneLoaded;
             SceneManager.sceneLoaded += OnSceneLoaded;
         }
@@ -81,7 +90,22 @@ namespace TileStories.AppShell
             _hold = 0;
             _wasChild = false;
             _privacy = null;
+            _asking = false;
+            _shown = "";
         }
+
+        // Choose's facts at each ask: the wall's onboarding settings, Who's exploring answered, the wall's interests (none yet: the
+        // wall's topics are not in Unity's data, so Interests is never offered)
+        public static OnboardingFacts Facts() => new OnboardingFacts
+        {
+            Settings = Settings.onboarding ?? new OnboardingSettings(),
+            Asked = _state != null ? _state.Asked : AppProfile.Service != null && AppProfile.Service.Stored().asked,
+            WallHasInterests = false,
+        };
+
+        // Explore as it shows now: the row "Turn on the camera" while the camera is refused
+        public static UnityEngine.UIElements.VisualElement MakeExplore() =>
+            new ExploreView(CameraAccess.Port.State != CameraPermission.Allowed, TurnOnCamera);
 
         // Start as it shows now: the wall's settings and picture, its button on a first run
         public static UnityEngine.UIElements.VisualElement MakeStart() => new StartView(Settings.start, StartFirst, Picture(), StartGo);
@@ -104,6 +128,7 @@ namespace TileStories.AppShell
             _wall = session;
             _host.UseWall(session);
             var router = AppScreens.Router;
+            StartAr(AppLaunch.Preset == LaunchPreset.Wall || CameraAccess.Port.State == CameraPermission.Allowed);
             if (_launched || AppLaunch.Preset == LaunchPreset.Wall)
             {
                 // - a scene loaded on the wall never keeps an entry page a launch before it left (the host outlives scenes)
@@ -140,15 +165,30 @@ namespace TileStories.AppShell
                 Start = _settings.start, Onboarding = _settings.onboarding, PagesOn = true, MetricsOn = AppConsent.MetricsOn,
                 Screens = set.Screens, Overlays = set.Overlays, Sections = set.Sections,
             };
-            // - Choose is M2b3's: its entry Off (the camera's page is skipped by the phone's Allowed below)
-            int choose = _config.Pages.FindIndex(p => p.Page == "choose");
-            if (choose >= 0) _config.Pages[choose] = new FirstPage(_config.Pages[choose].Id, _config.Pages[choose].Page, false);
+            _asking = false;
             _state = new AppFlowState { Router = AppScreens.Router.State, Visitor = ReadMemory(store), Consent = ConsentWord() };
             bool later = _state.Visitor.Visits > 0;
-            AppFlowRule.Launch(_state, _config, later, CameraPermission.Allowed);
+            // - the phone's own state of the camera (Allowed: no camera page, the AR session at once)
+            AppFlowRule.Launch(_state, _config, later, CameraAccess.Port.State);
             WriteMemory(store, _state.Visitor);
             Flush();
+            StartArWhenAllowed();
         }
+
+        // The wall's AR session starts only once the camera is allowed (ARFoundation asks the phone when its session starts; the scene
+        // saves it disabled). At the scene's load: under the Wall preset, or for a returning visitor with the camera allowed
+        public static void StartArWhenAllowed() => StartAr(CameraAccess.Port.State == CameraPermission.Allowed);
+
+        private static void StartAr(bool now)
+        {
+            if (!now) return;
+            var session = Object.FindFirstObjectByType<UnityEngine.XR.ARFoundation.ARSession>(FindObjectsInactive.Include);
+            if (session != null && !session.enabled) session.enabled = true;
+        }
+
+        // The wall scene's AR session (null when the scene has none) and whether it runs now (a test's proof that it waited for the Allow)
+        public static Behaviour ArSession => Object.FindFirstObjectByType<UnityEngine.XR.ARFoundation.ARSession>(FindObjectsInactive.Include);
+        public static bool ArRunning => ArSession != null && ArSession.enabled;
 
         // Start's button
         public static void StartGo()
@@ -183,9 +223,12 @@ namespace TileStories.AppShell
         public static void UseSettings(AppScreensSettings settings)
         {
             if (_state == null || _config == null || _host == null) return;
+            bool onboarding = JsonUtility.ToJson(Settings.onboarding) != JsonUtility.ToJson((settings ?? new AppScreensSettings()).onboarding);
             _settings = settings ?? new AppScreensSettings();
             _config.Start = _settings.start;
             _config.Onboarding = _settings.onboarding;
+            // - an Onboarding row changed: Choose shows again with its effect (a preview run: nothing remembered)
+            if (onboarding && StartFirstPagesAt(ChooseRule.Page)) return;
             int run = ++_hold;
             if (!_settings.start.on)
             {
@@ -198,6 +241,21 @@ namespace TileStories.AppShell
             if (first || _wall == null) return;
             _state.StartTimer = true;
             _wall.StartCoroutine(HoldThenHandOver(_wall, _settings.start.hold, run));
+        }
+
+        // The first pages again as a preview from the run's first entry starting `entry` (the POI Editor's ▶ and live push: a row's
+        // effect seen at once, nothing remembered); false when the run has no such entry (that page is not asked now)
+        public static bool StartFirstPagesAt(string entry)
+        {
+            if (_state == null || _config == null) return false;
+            var r = AppFlowRule.PagesRun(_state, _config);
+            int i = r.FindIndex(id => id.StartsWith(entry, System.StringComparison.Ordinal));
+            if (i < 0) return false;
+            if (AppScreens.Router.View != RouterRule.Main) AppScreens.Router.Go(RouterRule.Main, RouterRule.Closed, true);
+            AppFlowRule.PagesStart(_state, _config, r, i, "", true);
+            _shown = "";
+            Apply();
+            return true;
         }
 
         private static IEnumerator HoldThenHandOver(WallSession session, float hold, int run)
@@ -224,13 +282,19 @@ namespace TileStories.AppShell
         // The rule moved: the memory saved, the router told, the entry layer drawn as the state says
         private static void Apply()
         {
+            // - Who's exploring answered by the run (Let's go on its page, Skip): the profile hears it once
+            var service = AppProfile.Service;
+            if (_state.Asked && service != null && !service.Stored().asked) service.SetAsked(true);
             WriteMemory(DeviceStateStore.Current, _state.Visitor);
             Flush();
             ShowEntry();
         }
 
-        // The entry layer as the state says: the consent's page while it shows, else the first page the run names, else nothing (the
-        // wall). A page kind this block does not build yet is passed (none is in the run: Choose is off, the camera allowed)
+        // The entry page showing is the run's entry `Shown` (its id and index): a step of the same page redraws it in place
+        private static string _shown = "";
+
+        // The entry layer as the state says: the consent's page while it shows, else the first page the run names (Hello, Choose,
+        // the camera's), else nothing (the wall). The camera page's request goes out once its step is "prompt"
         private static void ShowEntry()
         {
             if (_host == null || _state == null) return;
@@ -239,8 +303,9 @@ namespace TileStories.AppShell
                 if (!(_host.EntryPage is ConsentView)) _host.ShowEntry(MakeConsent(ConsentFlowRule.First));
                 return;
             }
+            // - a page kind no view draws (none today) is passed
             bool moved = false;
-            while (_state.Pages != null && AppFlowRule.PageNow(_state, _config).Page != HelloPage)
+            while (_state.Pages != null && !Drawn(AppFlowRule.PageNow(_state, _config).Page))
             {
                 AppFlowRule.Next(_state, _config);
                 moved = true;
@@ -250,12 +315,193 @@ namespace TileStories.AppShell
                 WriteMemory(DeviceStateStore.Current, _state.Visitor);
                 Flush();
             }
-            if (_state.Pages != null)
+            if (_state.Pages == null)
             {
-                if (!(_host.EntryPage is HelloView)) _host.ShowEntry(MakeHello());
+                _shown = "";
+                _host.ClearEntry();
+                StartArWhenAllowed();
                 return;
             }
-            _host.ClearEntry();
+            var n = AppFlowRule.PageNow(_state, _config);
+            string shown = _state.Pages.I + "|" + n.Id;
+            bool same = shown == _shown && _host.EntryPage != null;
+            _shown = shown;
+            if (n.Page == HelloPage) { if (!same || !(_host.EntryPage is HelloView)) _host.ShowEntry(MakeHello()); }
+            else if (n.Page == ChoosePage) { if (!same || !(_host.EntryPage is ChooseView)) _host.ShowEntry(MakeChoose(n.Question)); }
+            else if (n.Page == CameraPage)
+            {
+                string cam = _state.Pages.Cam ?? "";
+                bool off = cam == "refused" || cam == "settings";
+                if (same && _host.EntryPage is CameraPageView page) page.Show(off, n.Direct);
+                else _host.ShowEntry(MakeCamera(off, n.Direct));
+                // - the phone's own request, once, last (a stand-in answers at once and moves the run on)
+                if (cam == "prompt" && !_asking) Ask();
+            }
+        }
+
+        private static bool Drawn(string page) => page == HelloPage || page == ChoosePage || page == CameraPage;
+
+        // Choose as the run shows it now: one question (one a page) or the run's questions; the quick icons; the profile's options
+        public static ChooseView MakeChoose(string question)
+        {
+            var qs = question != "" ? new List<string> { question } : new List<string>(_state != null && _state.Pages != null ? _state.Pages.Questions : new List<string>());
+            var ctx = AppProfileHost.Context();
+            var options = new ChooseOptions { Styles = ctx.Styles, Audiences = ctx.Audiences, Lengths = ctx.Lengths };
+            bool quick = qs.Count > 1 || Settings.onboarding.layout != "each" || (qs.Count > 0 && qs[0] == OnboardingQuestions.Style);
+            var view = new ChooseView(Picture(), qs, options, quick ? (System.Func<IReadOnlyList<QuickIcon>>)QuickIcons : null, Quick, Pick,
+                () => PagesNext(false), qs.Count == 1 && qs[0] == OnboardingQuestions.Audience ? (System.Action)SkipWho : PagesSkip);
+            var r = _state != null ? _state.Pages : null;
+            if (r != null) view.SetProgress(r.I, r.Run.Count);
+            return view;
+        }
+
+        // The quick icons now: the wall's item list over the app's actions (each offered one; its words the state now)
+        public static IReadOnlyList<QuickIcon> QuickIcons()
+        {
+            var ctx = new ActionContext { Host = "onboarding" };
+            var result = ItemListRule.Resolve(Settings.onboarding.quickIcons, AppActions.Current, QuickIconsSpec, ctx);
+            var list = new List<QuickIcon>();
+            foreach (var it in result.Shown)
+            {
+                var def = AppActions.Current.Find(it.Action);
+                list.Add(new QuickIcon(it.Action, it.Icon, def != null ? ActionRegistry.LabelNow(def, ctx) : "", AppWords.Get(it.Word)));
+            }
+            return list;
+        }
+
+        // A quick icon tapped: its action runs (one tap: the effect at once)
+        public static void Quick(string action) => AppActions.Current.Run(action, new ActionContext { Host = "onboarding" });
+
+        // A pick on Choose: the rule's state and the visitor's profile, in one place (a look, who's exploring, how long)
+        public static void Pick(string question, string value)
+        {
+            var service = AppProfileHost.Service;
+            if (question == OnboardingQuestions.Style) service?.Set(ProfileService.Style, value, ProfileService.SettingsSource);
+            else if (question == OnboardingQuestions.Audience)
+            {
+                if (_state != null) AppFlowRule.Pick(_state, "audience", value);
+                service?.Set(ProfileService.Audience, value, ProfileService.SettingsSource);
+                service?.SetAsked(true);
+            }
+            else if (question == OnboardingQuestions.Length)
+            {
+                if (_state != null) AppFlowRule.Pick(_state, "length", value);
+                service?.Set(ProfileService.Length, value, ProfileService.SettingsSource);
+            }
+        }
+
+        // Who's exploring alone, its Skip: the default stands, answered, and on
+        private static void SkipWho()
+        {
+            AppProfileHost.Service?.SetAsked(true);
+            PagesNext(false);
+        }
+
+        // The camera's page now: the demo's place (the wall's first named point), its buttons wired to the flow
+        public static CameraPageView MakeCamera(bool off, bool direct)
+        {
+            var view = new CameraPageView(Picture(), PlaceName(), CamAllow, PagesSkip, CamSettings, CamRetry, CamExplore);
+            view.Show(off, direct);
+            var r = _state != null ? _state.Pages : null;
+            if (r != null) view.SetProgress(r.I, r.Run.Count);
+            return view;
+        }
+
+        private static string PlaceName()
+        {
+            var pois = _wall != null && _wall.Config != null ? _wall.Config.pois : null;
+            if (pois == null) return "";
+            foreach (var p in pois) if (p != null && !string.IsNullOrEmpty(p.name)) return p.name;
+            return "";
+        }
+
+        // Allow the camera: the phone's own request
+        public static void CamAllow()
+        {
+            if (_state == null || _state.Pages == null) return;
+            AppFlowRule.CamAsk(_state);
+            Apply();
+        }
+
+        // The phone's request out; its answer moves the run (allowed: on, the AR session starts; refused: the off page)
+        private static void Ask()
+        {
+            _asking = true;
+            CameraAccess.Port.Ask(allowed =>
+            {
+                _asking = false;
+                if (_state == null || _state.Pages == null) return;
+                AppFlowRule.CamAnswer(_state, _config, allowed);
+                if (allowed) StartArWhenAllowed();
+                Apply();
+            });
+        }
+
+        // Refused: Open Settings (the phone's, on this app's page); back from it arrives as the app's focus (BackFromSettings)
+        public static void CamSettings()
+        {
+            if (_state == null || _state.Pages == null) return;
+            AppFlowRule.CamSettings(_state);
+            Apply();
+            CameraAccess.Port.OpenSettings();
+        }
+
+        // Refused: Try again (the phone's request once more; a phone that stopped asking opens its Settings instead)
+        public static void CamRetry()
+        {
+            if (_state == null || _state.Pages == null) return;
+            if (CameraAccess.Port.StopsAsking) { CamSettings(); return; }
+            AppFlowRule.CamRetry(_state);
+            Apply();
+        }
+
+        // Refused: Explore without the camera (the pages end, Explore is home)
+        public static void CamExplore()
+        {
+            if (_state == null || _state.Pages == null) return;
+            AppFlowRule.CamExplore(_state, _config);
+            Apply();
+        }
+
+        // The app has the focus again (back from the phone's Settings): the permission read again; on the camera page's Settings
+        // step the run goes on (allowed) or shows the refusal again; on Explore an allowed camera goes home to the wall
+        public static void BackFromSettings()
+        {
+            if (_state == null) return;
+            var now = CameraAccess.Port.State;
+            if (_state.Pages != null && _state.Pages.Cam == "settings")
+            {
+                _state.Camera = now == CameraPermission.Allowed ? CameraPermission.Allowed : CameraPermission.Denied;
+                AppFlowRule.CamBack(_state, _config);
+                StartArWhenAllowed();
+                Apply();
+                return;
+            }
+            if (_state.Pages == null && now == CameraPermission.Allowed && AppScreens.Router.View == RouterRule.Explore) CameraOnFromExplore();
+        }
+
+        // Explore's row "Turn on the camera": the phone's request again (a phone that stopped asking: its Settings)
+        public static void TurnOnCamera()
+        {
+            if (CameraAccess.Port.StopsAsking) { CameraAccess.Port.OpenSettings(); return; }
+            CameraAccess.Port.Ask(allowed => { if (allowed) CameraOnFromExplore(); });
+        }
+
+        private static void CameraOnFromExplore()
+        {
+            if (_state != null) _state.Camera = CameraPermission.Allowed;
+            StartArWhenAllowed();
+            AppScreens.Router.Go(RouterRule.Main, RouterRule.Closed, true);
+        }
+
+        // Settings › Help and about › See the welcome again (M2b5): the first pages again, an allowed camera not asked again
+        public static void Again()
+        {
+            if (_state == null || _config == null) return;
+            _state.Camera = CameraAccess.Port.State;
+            AppFlowRule.Again(_state, _config);
+            _shown = "";
+            Apply();
         }
 
         // The consent's page at `step`: its answer goes to Answer, More opens the privacy sheet

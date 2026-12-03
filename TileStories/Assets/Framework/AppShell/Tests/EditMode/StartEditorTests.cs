@@ -98,9 +98,9 @@ namespace TileStories.Editor.Tests
                     _rows.Single(r => r.Id == Picture).Value), "each shows the record's value");
             Assert.AreEqual((1.0, 4.0, 1.0), (Row(Hold).Range.Min, Row(Hold).Range.Max, Row(Hold).Range.Step), "the hold: 1 to 4 seconds, whole");
 
-            // - the node's other parts wait for their blocks
+            // - the first pages' items wait for their block (Choose and Who's exploring are M2b3's: OnboardingEditorTests)
             CollectionAssert.Contains(EditorIndex.Shared.BuiltBlocks, Node.BlockOf(Node.Parts.Single(p => p.Id == Part)));
-            foreach (var part in Node.Parts.Where(p => p.Id != Part))
+            foreach (var part in Node.Parts.Where(p => p.Id != Part && p.Id != "ap:onb" && p.Id != "s8onb"))
             {
                 Assert.IsFalse(EditorRowDispatch.HasLiveRow(EditorIndex.Shared, Node, part.Id), part.Name + ": no live row yet");
                 CollectionAssert.DoesNotContain(EditorIndex.Shared.BuiltBlocks, Node.BlockOf(part), part.Name + ": its block is not built");

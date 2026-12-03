@@ -1,0 +1,43 @@
+/* Choose (ChooseView), as the Lab's screen/start.css .chs rules: a words page with its top strip (the dots), the head (the quick icons,
+   the eyebrow, the title), the questions as sections, the note; the foot pinned. Who's exploring alone: a centred column. Keyed on the
+   root's classes (ts-style-*, ts-mode-*, ts-fmt-*). Tokens only. */
+
+/* the words page keeps its top strip here (the pages' dots) */
+.chs.entry-page--words .entry-page__top { display: flex; }
+.chs.entry-page--words .entry-page__body { padding-top: var(--ts-space-3); }
+.chs .entry-page__mid .unity-scroll-view__content-container { justify-content: flex-start; }
+.entry-page__chs { flex-direction: column; min-width: 0; padding-bottom: var(--ts-space-3); }
+.entry-page__chs-head { flex-direction: column; margin-bottom: var(--ts-space-2); }
+.entry-page__quick { flex-direction: row; flex-wrap: wrap; margin-bottom: var(--ts-space-3); }
+.entry-page__quick > .ts-chip { margin-right: var(--ts-space-2); margin-bottom: var(--ts-space-1); }
+.chs .entry-page__eyebrow { margin-bottom: var(--ts-space-1); }
+.chs .entry-page__t { margin-bottom: var(--ts-space-2); }
+.entry-page__q { flex-direction: column; margin-top: var(--ts-space-4); }
+.chs .entry-page__q-head { color: var(--ts-ink-2); margin-bottom: var(--ts-space-2); }
+.chs .entry-page__q-note, .chs .entry-page__later { color: var(--ts-ink-2); white-space: normal; margin-top: var(--ts-space-2); }
+.chs .entry-page__later { margin-top: var(--ts-space-5); -unity-text-align: upper-center; }
+.entry-page__choice .ts-choice__sub { white-space: normal; }
+
+/* Playful: the cards lean a little, alternately */
+.ts-style-playful .chs .ts-tilt-a { rotate: -0.8deg; }
+.ts-style-playful .chs .ts-tilt-b { rotate: 0.8deg; }
+.ts-style-playful .chs .ts-tilt-c { rotate: 0.6deg; }
+.ts-style-playful .chs .ts-tilt-d { rotate: -0.6deg; }
+
+/* a tablet: the page's reading column */
+.ts-fmt-tablet-p .chs .entry-page__body, .ts-fmt-tablet-l .chs .entry-page__body { width: 100%; max-width: var(--ts-fmt-column); align-self: center; }
+.ts-fmt-tablet-l .chs .entry-page__body { flex-direction: column; }
+.ts-fmt-tablet-l .chs .entry-page__mid { margin-right: 0; }
+.ts-fmt-tablet-l .chs .entry-page__foot { width: 100%; max-width: var(--ts-fmt-search); margin-top: var(--ts-space-3); }
+/* a landscape phone: the questions scroll in their own column, the foot beside them */
+.ts-fmt-phone-l .chs .entry-page__foot { margin-top: 0; }
+
+/* Who's exploring alone: the title, the list, Skip and the note, centred */
+.chs--alone .entry-page__mid .unity-scroll-view__content-container { justify-content: center; }
+.chs--alone .entry-page__chs { width: 100%; max-width: var(--ts-fmt-search); align-self: center; }
+.chs--alone .entry-page__chs-head { display: none; }
+.chs--alone .entry-page__q-head { color: var(--ts-ink); -unity-text-align: upper-center; font-size: var(--ts-entry-display); white-space: normal; }
+.chs--alone .entry-page__skip { width: auto; align-self: center; margin-top: var(--ts-space-3); }
+.chs--alone .entry-page__foot { display: none; }
+.ts-fmt-phone-l .chs--alone .entry-page__q-head { font-size: var(--ts-size-title); margin-bottom: var(--ts-space-1); }
+.ts-fmt-phone-l .chs--alone .entry-page__later { margin-top: var(--ts-space-2); }

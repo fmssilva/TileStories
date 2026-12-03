@@ -65,6 +65,8 @@ namespace TileStories.Services
         // The one Lab -> Unity option mapping (lab_src/STATE_MAP.md, L2): the Lab keys the Depth's Normal as "classic", Unity as "normal";
         // a Lab cell key or option read into Unity passes here once (the Lab's "length" dimension is Unity's Depth, ScopeDimension.Length)
         public static string FromLab(string option) => option == "classic" ? "normal" : option ?? "";
+        // Back to the Lab's key (a word key that keeps the Lab's name: length_classic)
+        public static string ToLab(string option) => option == "normal" ? "classic" : option ?? "";
 
         // The cell key of a field for some options, or null when an option it needs is missing (the Lab's scopeKey)
         public static string Key(ScopeField field, ScopeOptions options)

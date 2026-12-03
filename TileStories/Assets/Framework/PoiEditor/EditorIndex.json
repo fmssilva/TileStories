@@ -91,7 +91,8 @@
   "M2.0",
   "M2a1",
   "M2a2",
-  "M2b1"
+  "M2b1",
+  "M2b3"
  ],
  "indexParts": [
   "ap:look",
@@ -107,7 +108,9 @@
   "ap:defaults",
   "s8look",
   "ap:time",
-  "ap:start"
+  "ap:start",
+  "ap:onb",
+  "s8onb"
  ],
  "tabs": [
   {
@@ -2469,7 +2472,7 @@
           "ap:onb",
           "n:onb"
          ],
-         "block": "M2a"
+         "block": "M2b3"
         },
         {
          "id": "s8onb",
@@ -2478,7 +2481,7 @@
          "lab": [
           "s8onb"
          ],
-         "block": "M2a"
+         "block": "M2b3"
         },
         {
          "id": "gd:g:pages",
@@ -2595,9 +2598,127 @@
            "name": "Layout",
            "kind": "row",
            "status": "decided",
-           "data": "D.app.onboarding",
+           "data": "D.app.onboarding.layout",
            "part": "ap:onb",
-           "help": "The first pages' layout: one page (the default) or one question per page (the quick icons are their own item list)."
+           "help": "One page: Choose asks every question on one page (the default). One question per page: each asked question is a page of its own (the dots count them).",
+           "field": "app.screens:onboarding.layout",
+           "cell": "none",
+           "options": [
+            {
+             "key": "one",
+             "name": "One page"
+            },
+            {
+             "key": "each",
+             "name": "One question per page"
+            }
+           ],
+           "default": "one",
+           "block": "M2b3"
+          },
+          {
+           "id": "app.screens.onboarding.ask-the-style",
+           "name": "Ask the style",
+           "kind": "row",
+           "status": "decided",
+           "data": "D.app.onboarding.askStyle",
+           "part": "ap:onb",
+           "help": "Pick a look on the first pages: Premium or Playful, the page restyling as it is picked. Off: the theme's look stands (Settings still has it).",
+           "field": "app.screens:onboarding.askStyle",
+           "cell": "none",
+           "options": [
+            {
+             "key": true,
+             "name": "On"
+            },
+            {
+             "key": false,
+             "name": "Off"
+            }
+           ],
+           "default": true,
+           "block": "M2b3"
+          },
+          {
+           "id": "app.screens.onboarding.how-long-where-to-ask",
+           "name": "How long · Where to ask",
+           "kind": "row",
+           "status": "decided",
+           "data": "D.app.onboarding.askLength",
+           "part": "ap:onb",
+           "help": "How long: At the start (on Choose) - In the tour (the default: the first route's panel) - Never (the default stands; Settings has it).",
+           "field": "app.screens:onboarding.askLength",
+           "cell": "none",
+           "options": [
+            {
+             "key": "start",
+             "name": "At the start"
+            },
+            {
+             "key": "tour",
+             "name": "In the tour"
+            },
+            {
+             "key": "never",
+             "name": "Never"
+            }
+           ],
+           "default": "tour",
+           "block": "M2b3"
+          },
+          {
+           "id": "app.screens.onboarding.interests-where-to-ask",
+           "name": "Interests · Where to ask",
+           "kind": "row",
+           "status": "decided",
+           "data": "D.app.onboarding.askInterests",
+           "part": "ap:onb",
+           "help": "Interests: At the start (on Choose, when the wall has interests) - In the tour (the default) - Never.",
+           "field": "app.screens:onboarding.askInterests",
+           "cell": "none",
+           "options": [
+            {
+             "key": "start",
+             "name": "At the start"
+            },
+            {
+             "key": "tour",
+             "name": "In the tour"
+            },
+            {
+             "key": "never",
+             "name": "Never"
+            }
+           ],
+           "default": "tour",
+           "block": "M2b3"
+          },
+          {
+           "id": "app.screens.onboarding.who-s-exploring-where-to-ask",
+           "name": "Who's exploring · Where to ask",
+           "kind": "row",
+           "status": "decided",
+           "data": "D.app.onboarding.askAudience",
+           "part": "s8onb",
+           "help": "Who's exploring: At the app's start (on Choose; alone, its own page) - On the first card - Never: Expert or Fun; Skip keeps the default.",
+           "field": "app.screens:onboarding.askAudience",
+           "cell": "none",
+           "options": [
+            {
+             "key": "start",
+             "name": "At the app's start"
+            },
+            {
+             "key": "card",
+             "name": "On the first card"
+            },
+            {
+             "key": "never",
+             "name": "Never"
+            }
+           ],
+           "default": "card",
+           "block": "M2b3"
           },
           {
            "id": "app.screens.onboarding.first-pages",
@@ -2618,35 +2739,8 @@
            "registry": "SectionRegistry",
            "scope": "onboarding",
            "help": "Choose's questions, in order: each a section of the onboarding screen (Pick a look, Who's exploring, How long, Interests; a domain registers its own), with its own options inside it: Pick a look's On, How long's and Interests' Where to ask; Who's exploring's Where to ask stays the audiences' own (a reference). Choose asks only those its Where to ask puts At the start.",
-           "block": "M2.0",
+           "block": "M2b4",
            "rows": [
-            {
-             "id": "app.screens.onboarding.ask-the-style",
-             "name": "Ask the style",
-             "kind": "row",
-             "status": "decided",
-             "data": "D.app.onboarding",
-             "part": "ap:onb",
-             "help": "Pick a look: its On (asked on the first pages or not)."
-            },
-            {
-             "id": "app.screens.onboarding.how-long-where-to-ask",
-             "name": "How long · Where to ask",
-             "kind": "row",
-             "status": "decided",
-             "data": "D.app.onboarding",
-             "part": "ap:onb",
-             "help": "How long: At the start · In the tour (the default) · Never. In the tour, How long is the first route's panel."
-            },
-            {
-             "id": "app.screens.onboarding.interests-where-to-ask",
-             "name": "Interests · Where to ask",
-             "kind": "row",
-             "status": "decided",
-             "data": "D.app.onboarding",
-             "part": "ap:onb",
-             "help": "Interests: At the start · In the tour (the default) · Never."
-            },
             {
              "id": "app.screens.onboarding.exploring-together-where-to-ask",
              "name": "Exploring together · Where to ask",
@@ -2654,18 +2748,27 @@
              "status": "decided",
              "data": "D.app.onboarding.askTogether",
              "part": "ap:onb",
-             "help": "At the start · In the tour · Never: \"Exploring together? Yes, together / Just me\"."
-            },
-            {
-             "id": "app.screens.onboarding.who-s-exploring-where-to-ask",
-             "name": "Who's exploring · Where to ask",
-             "kind": "row",
-             "status": "decided",
-             "data": "D.app.onboarding.askAudience",
-             "part": "s8onb",
-             "help": "At the app's start · On the first card · Never: Expert or Fun; Skip = the default."
+             "help": "At the start · In the tour · Never: \"Exploring together? Yes, together / Just me\".",
+             "cell": "none",
+             "options": [
+              {
+               "key": "start",
+               "name": "At the start"
+              },
+              {
+               "key": "tour",
+               "name": "In the tour"
+              },
+              {
+               "key": "never",
+               "name": "Never"
+              }
+             ],
+             "block": "M2b4",
+             "default": "never"
             }
-           ]
+           ],
+           "cell": "none"
           },
           {
            "id": "app.screens.onboarding.quick-icons",
@@ -2677,7 +2780,8 @@
            "registry": "ActionRegistry",
            "scope": "app",
            "help": "The quick icons' actions, in order: Light or dark, the language, the text size (each an action of the app, its words its state now: Light, EN, Text M); none on: no chips.",
-           "block": "M2.0"
+           "block": "M2b4",
+           "cell": "none"
           }
          ]
         }

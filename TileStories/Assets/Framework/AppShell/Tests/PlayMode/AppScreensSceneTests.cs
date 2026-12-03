@@ -118,7 +118,11 @@ namespace TileStories.Tests
             Assert.AreEqual(ConsentAnswer.No, AppMetrics.Session.Consent);
             yield return CardTestInput.Tap(hello.panel, hello.GoButton.worldBound.center);
             for (int i = 0; i < 3; i++) yield return null;
-            Assert.IsNull(host.EntryPage, "a real tap on Let's go: the pages end on the wall");
+            var choose = host.EntryPage as ChooseView;
+            Assert.IsNotNull(choose, "a real tap on Let's go: Choose (the look; the Editor's camera is allowed)");
+            yield return CardTestInput.Tap(choose.panel, choose.GoButton.worldBound.center);
+            for (int i = 0; i < 3; i++) yield return null;
+            Assert.IsNull(host.EntryPage, "Choose's Let's go: the pages end on the wall");
 
             AppLaunchHost.Begin(DeviceStateStore.Current, new AppScreensSettings());
             for (int i = 0; i < 3; i++) yield return null;
@@ -165,6 +169,9 @@ namespace TileStories.Tests
             Assert.IsTrue(wordsFirst, "the words had left while the picture still stood");
             yield return null;
             Assert.IsNull(host.Root.Q(className: AppScreensHost.GroundLeavingClass), "and the stand-in ground went with it");
+            // - the first pages end (a No, then Skip; the Editor's camera is allowed): the next launches are later ones
+            AppLaunchHost.Answer(false, ConsentWho.None);
+            AppLaunchHost.PagesSkip();
 
             var (level, cut) = (ThemeController.Motion, ThemeController.ReduceCut);
             try
@@ -206,6 +213,8 @@ namespace TileStories.Tests
             AppLaunchHost.StartGo();
             yield return null;
             Assert.AreEqual(RouterRule.Main, AppScreens.Router.View);
+            AppLaunchHost.Answer(false, ConsentWho.None);
+            AppLaunchHost.PagesSkip();
 
             // - once passed: the loading screen, which holds, then hands over by itself
             float began = Time.realtimeSinceStartup;

@@ -86,14 +86,6 @@ namespace TileStories.AppShell
         }
     }
 
-    // The camera's permission as the phone holds it (Android's Permission.Camera; iOS's AVAuthorizationStatus): not asked yet, allowed, refused
-    public enum CameraPermission
-    {
-        Ask,
-        Allowed,
-        Denied,
-    }
-
     // The first pages running (the Lab's G.gd.pages): the run's entries, the one showing, Show me how it works, Skip, the camera page's
     // own step ("" its page, "prompt" the phone's request, "refused", "settings": the phone's Settings), and Choose's questions at the start
     public sealed class FirstPagesRun

@@ -16,7 +16,7 @@ namespace TileStories.DevTools
             {
                 case ComponentGalleryHarness.Page.Start: return Start(backdrop);
                 case ComponentGalleryHarness.Page.Hello: return Hello(backdrop);
-                case ComponentGalleryHarness.Page.Choose: return Choose();
+                case ComponentGalleryHarness.Page.Choose: return Choose(backdrop);
                 case ComponentGalleryHarness.Page.Consent: return Consent(backdrop);
                 case ComponentGalleryHarness.Page.Settings: return Settings();
                 case ComponentGalleryHarness.Page.Controls: return Controls();
@@ -302,31 +302,17 @@ namespace TileStories.DevTools
             return view;
         }
 
-        // ----- Choose: the quick icons, the welcome, the look and who is exploring -----
-        private static VisualElement Choose()
+        // ----- Choose: the real view (AppShell's ChooseView): the quick icons, the welcome, the look and who is exploring -----
+        private static VisualElement Choose(Texture2D backdrop)
         {
-            var looks = new TsChoice("grid");
-            looks.AddOption("Premium", "Calm and elegant", "spark");
-            looks.AddOption("Playful", "Hand-drawn and fun", "sparkles");
-            looks.Select(0);
-            var who = new TsChoice("list");
-            who.AddOption("Expert", "Dates, sources and the details", "expert");
-            who.AddOption("Fun", "Short stories, games and a playful guide", "people");
-            who.Select(0);
-            var scroll = new ScrollView(ScrollViewMode.Vertical) { verticalScrollerVisibility = ScrollerVisibility.Hidden, horizontalScrollerVisibility = ScrollerVisibility.Hidden };
-            scroll.AddToClassList("cg-screen");
-            scroll.Add(El("cg-flow",
-                El("cg-head", new TsDots(3, 1)),
-                Row(new TsChip("Light", "suggestion") { Icon = "sun" }, new TsChip("EN", "suggestion") { Icon = "chat" }, new TsChip("M", "suggestion") { Icon = "lines" }),
-                new TsText("Welcome to the Grande Panorama", "eyebrow"),
-                new TsText("Make the visit yours", "display"),
-                new TsText("Pick a look", "eyebrow"), looks,
-                new TsText("Who's exploring?", "eyebrow"), who,
-                new TsText("Exploring together? Pick the youngest. You can switch anytime.", "caption"),
-                new TsText("You can change all of this later in Settings.", "caption"),
-                new TsButton("Let's go") { Full = true },
-                new TsButton("Skip", "text")));
-            return scroll;
+            var options = new TileStories.AppShell.ChooseOptions
+            {
+                Styles = new[] { "premium", "playful" }, Audiences = new[] { "expert", "fun" }, Lengths = new[] { "quick", "normal", "deep" },
+            };
+            var view = new TileStories.AppShell.ChooseView(backdrop, new[] { "style", "aud", "length" }, options,
+                TileStories.AppShell.AppLaunchHost.QuickIcons, null, null, null, null);
+            view.SetProgress(1, 3);
+            return view;
         }
 
         // ----- the consent: the real page (AppShell's ConsentView, its adult step) with its words from the word table -----

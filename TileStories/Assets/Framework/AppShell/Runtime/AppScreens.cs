@@ -52,6 +52,7 @@ namespace TileStories.AppShell
             var set = new AppScreenSet();
             AppShellRegistrations.Register(set.Screens);
             AppShellRegistrations.Register(set.Overlays);
+            OnboardingQuestions.Register(set.Sections, AppLaunchHost.Facts);
             return set;
         }
 

@@ -126,6 +126,12 @@ namespace TileStories.AppShell
             if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame && AppScreens.Router.Back() == null) ToBackground();
         }
 
+        // The app has the focus again (back from the phone's Settings): the launch reads the camera's permission again
+        private void OnApplicationFocus(bool focused)
+        {
+            if (focused) AppLaunchHost.BackFromSettings();
+        }
+
         private void HookCard()
         {
             if (_card == null || _card.Sheet == null || _card.Sheet == _sheet) return;

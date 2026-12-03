@@ -1,0 +1,78 @@
+/* The camera's page (CameraPageView), as the Lab's guidance/present.css .gdpg-view / .gdpg-cam: the viewfinder's demo, the camera-off
+   disc, a landscape phone's viewfinder beside the words. Keyed on the root's classes (ts-style-*, ts-mode-*, ts-fmt-*). Tokens only. */
+
+.cam__art { width: 100%; align-items: center; margin-bottom: var(--ts-space-5); }
+.cam-view {
+    width: 92%; max-width: var(--ts-fmt-search); overflow: hidden;
+    border-width: var(--ts-line-width); border-color: var(--ts-ink);
+    border-top-left-radius: var(--ts-radius-l); border-top-right-radius: var(--ts-radius-l);
+    border-bottom-left-radius: var(--ts-radius-l); border-bottom-right-radius: var(--ts-radius-l);
+}
+.ts-style-playful .cam-view { border-width: var(--ts-outline-width); }
+/* the band of the wall's picture: the picture scaled up, a strip of its middle in view */
+.cam-view__pic {
+    position: absolute; left: -40%; top: -60%; width: 230%; height: 230%;
+    background-size: cover; background-position: 30% 50%;
+}
+/* the wall's markers: a filled disc ringed by the page's ground; they pop in one after another */
+.cam-view__mk {
+    position: absolute; width: var(--ts-space-4); height: var(--ts-space-4);
+    border-width: var(--ts-outline-width); border-color: var(--ts-sheet-open); background-color: var(--ts-accent);
+    border-top-left-radius: var(--ts-radius-round); border-top-right-radius: var(--ts-radius-round);
+    border-bottom-left-radius: var(--ts-radius-round); border-bottom-right-radius: var(--ts-radius-round);
+    opacity: 0; scale: 0.4 0.4;
+    transition-property: opacity, scale; transition-duration: var(--ts-duration-slow); transition-timing-function: var(--ts-ease-emphasis);
+}
+.cam-view__mk--a { left: 47%; top: 14%; }
+.cam-view__mk--b { left: 88%; top: 30%; }
+.cam-view__mk--c { left: 6%; top: 76%; }
+.cam-view__mk--on { opacity: 1; scale: 1 1; }
+/* the open marker's name: a pill under the top marker */
+.cam-view__tag {
+    position: absolute; left: 22%; right: 22%; top: 34%; align-items: center; justify-content: center;
+    padding-left: var(--ts-space-3); padding-right: var(--ts-space-3); padding-top: var(--ts-space-1); padding-bottom: var(--ts-space-1);
+    background-color: var(--ts-sheet-open); border-width: var(--ts-line-width); border-color: var(--ts-ink);
+    border-top-left-radius: var(--ts-pill-radius); border-top-right-radius: var(--ts-pill-radius);
+    border-bottom-left-radius: var(--ts-pill-radius); border-bottom-right-radius: var(--ts-pill-radius);
+    opacity: 0; translate: 0 var(--ts-space-2);
+    transition-property: opacity, translate; transition-duration: var(--ts-duration-slow); transition-timing-function: var(--ts-ease);
+}
+.cam-view__tag--on { opacity: 1; translate: 0 0; }
+.cam-view__tag--none { display: none; }
+.cam .cam-view__tag-words { color: var(--ts-ink); -unity-font-style: bold; -unity-text-align: middle-center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* the viewfinder's corners */
+.cam-view__c { position: absolute; width: var(--ts-space-4); height: var(--ts-space-4); border-color: var(--ts-sheet-open); }
+.cam-view__c--tl { left: var(--ts-space-2); top: var(--ts-space-2); border-left-width: var(--ts-outline-width); border-top-width: var(--ts-outline-width); }
+.cam-view__c--tr { right: var(--ts-space-2); top: var(--ts-space-2); border-right-width: var(--ts-outline-width); border-top-width: var(--ts-outline-width); }
+.cam-view__c--bl { left: var(--ts-space-2); bottom: var(--ts-space-2); border-left-width: var(--ts-outline-width); border-bottom-width: var(--ts-outline-width); }
+.cam-view__c--br { right: var(--ts-space-2); bottom: var(--ts-space-2); border-right-width: var(--ts-outline-width); border-bottom-width: var(--ts-outline-width); }
+
+/* refused: the camera-off mark on a rounded disc of the page's ground */
+.cam__off {
+    align-items: center; justify-content: center; padding: var(--ts-space-3);
+    background-color: var(--ts-sheet-open); border-width: var(--ts-line-width); border-color: var(--ts-line); color: var(--ts-ink);
+    border-top-left-radius: var(--ts-radius-l); border-top-right-radius: var(--ts-radius-l);
+    border-bottom-left-radius: var(--ts-radius-l); border-bottom-right-radius: var(--ts-radius-l);
+}
+.ts-style-playful .cam__off { border-width: var(--ts-outline-width); border-color: var(--ts-ink); }
+.cam__off > .ts-icon { width: var(--ts-touch-target); height: var(--ts-touch-target); color: var(--ts-ink); -unity-background-image-tint-color: var(--ts-ink); }
+/* the off page's words sit a little lower: the disc on the band's edge, the title under it (the Lab's figure page) */
+.cam.cam--off .entry-page__fig { padding-top: var(--ts-entry-figure); }
+/* the page's title and line: the words page's sizes (Hello's greeting is larger) */
+.cam .entry-page__hello { font-size: var(--ts-entry-display); }
+.cam .entry-page__line { font-size: var(--ts-entry-body); }
+.entry-page__words-c { flex-direction: column; align-items: center; }
+.entry-page__foot > .entry-page__skip { margin-top: var(--ts-space-3); }
+
+/* a landscape phone: the viewfinder | the words | the buttons */
+.ts-fmt-phone-l .cam .entry-page__fig { flex-direction: row; align-items: center; padding-bottom: 0; }
+.ts-fmt-phone-l .cam .cam__art { width: 32%; margin-bottom: 0; margin-right: var(--ts-space-5); }
+.ts-fmt-phone-l .cam .cam-view { width: 100%; }
+.ts-fmt-phone-l .cam .entry-page__words-c { flex-grow: 1; flex-shrink: 1; flex-basis: 0; align-items: flex-start; }
+.ts-fmt-phone-l .cam .entry-page__hello, .ts-fmt-phone-l .cam .entry-page__line { -unity-text-align: upper-left; }
+.ts-fmt-phone-l .cam .entry-page__hello { font-size: var(--ts-size-title); margin-bottom: var(--ts-space-2); }
+/* a landscape phone, refused: the disc above the words, one centred column beside the buttons */
+.ts-fmt-phone-l .cam.cam--off .entry-page__fig { flex-direction: column; padding-top: 0; }
+.ts-fmt-phone-l .cam.cam--off .cam__art { width: auto; margin-right: 0; margin-bottom: var(--ts-space-3); }
+.ts-fmt-phone-l .cam.cam--off .entry-page__words-c { flex-grow: 0; flex-basis: auto; align-items: center; }
+.ts-fmt-phone-l .cam.cam--off .entry-page__hello, .ts-fmt-phone-l .cam.cam--off .entry-page__line { -unity-text-align: upper-center; }

@@ -21,6 +21,7 @@ namespace TileStories.AppShell
         {
             var registry = new ActionRegistry();
             CardActions.Register(registry);
+            AppShellActions.Register(registry);
             return registry;
         }
 
