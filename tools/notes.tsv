@@ -530,7 +530,7 @@ TileStories/Assets/Framework/Wall/Runtime/Markers/World/Rings	5 contour ring PNG
 TileStories/Assets/Framework/Wall/Runtime/Markers/World/ShapeLibrary.asset	framework default symbol silhouettes
 TileStories/Assets/Framework/Wall/Runtime/Markers/World/Shapes	4 non-circle symbol silhouettes: diamond, hexagon, rounded square, star
 TileStories/Assets/Framework/Wall/Runtime/Markers/World/SymbolCircle.png	the default circular symbol sprite
-TileStories/Assets/Framework/Wall/Runtime/Rules	pure: positions, palettes, hierarchy, orientation, overlap and displacement, visuals, clusters, selection alpha, status ramps, taxonomy names
+TileStories/Assets/Framework/Wall/Runtime/Rules	pure: positions, palettes, hierarchy, orientation, overlap and displacement, visuals, clusters, selection alpha, status ramps, taxonomy names, the wall languages record read (WallLanguageRule)
 TileStories/Assets/Framework/Wall/Runtime/Rules/ClusterGrouping.cs	deterministic grouping of dense markers into cluster aggregates; RepresentativeDistance
 TileStories/Assets/Framework/Wall/Runtime/Rules/DisplacementTieBreakStrategy.cs	decides which marker of an overlapping pair moves
 TileStories/Assets/Framework/Wall/Runtime/Rules/LodStats.cs	Pure: counts one LOD evaluation's final units (shown, shrunk, hidden by crowding / Max markers / out of view, clusters, per band) for the POI
@@ -659,3 +659,5 @@ TileStories/Assets/Framework/Services/Runtime/Ui/Components/Media	the Media fram
 TileStories/Assets/Framework/Services/Runtime/Ui/Components/Media/TsMaskedImage.shadergraph	UI Shader Graph: a cover-fit picture clipped to the motif, scrim, dim, reveal
 TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Ui	the kit's runtime materials: TsMaskedImage.mat (TsMaskedImage loads it)
 TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Ui/TsMaskedImage.mat	the TsMaskedImage base material; each masked picture paints with its own copy
+TileStories/Assets/Framework/Services/Runtime/Rules/Words	pure word rules: the visitor language resolve, a word cell, packs, formats, the word CSV and its importer (M2 kit words part)
+TileStories/Assets/Framework/Services/Editor/Words	Editor words: the importer shell and its owner table, the languages an author may add by their own names

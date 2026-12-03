@@ -34,9 +34,11 @@ namespace TileStories.Data
         public string request_on = "";
 
         // What it says: a content word (Language x Audience cells); empty = its block's or story row's own words
+        [Scoped(ScopeKind.Words)]
         public List<ScopeCell> text = new List<ScopeCell>();
 
         // Tell me more's words (its deep part)
+        [Scoped(ScopeKind.Words)]
         public List<ScopeCell> more = new List<ScopeCell>();
 
         // The line's kind: "" (normal) | "secret" (the Secret line's recipe: whispered EN, soft PT)
@@ -51,6 +53,7 @@ namespace TileStories.Data
         // its index in that version's line})
         public string on_wall = "";
         public string on_wall_at = "start";
+        [Scoped(ScopeKind.Words)]
         public List<ScopeCell> on_wall_word = new List<ScopeCell>();
 
         // Go to a time: a Years stop's id ("" = none: its block's, else home)

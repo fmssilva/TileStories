@@ -8,6 +8,7 @@ using UnityEngine;
 using UnityEngine.TestTools;
 using TileStories.Card;
 using TileStories.Data;
+using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
@@ -274,7 +275,7 @@ namespace TileStories.Editor.Tests
             OpenNavigation();
             yield return Draw();
             var defaults = NavBarRule.DefaultRows(Nav, BlockRegistry.Shared);
-            string language = _window.Config.card_settings.languages.Count > 0 ? _window.Config.card_settings.languages[0] : "en";
+            string language = WallLanguageRule.Codes(_window.Config.card_settings.langs).Count > 0 ? WallLanguageRule.Codes(_window.Config.card_settings.langs)[0] : "en";
             Unfold(defaults[0].key);
             yield return Draw();
             string nameKey = "Bar group name " + language + "#0";

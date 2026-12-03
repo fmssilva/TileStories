@@ -8,31 +8,108 @@ using TileStories.Wall;
 
 namespace TileStories.Editor
 {
-    // The wall data files' version steps (`_6.3_M1_Data_Kit/undo_and_io.md` section 4), Editor only: a file older than its family's
-    // current version runs each step in order, vN -> vN+1, over its tree. The runtime never migrates (the bake refuses an old file).
-    // The steps work on JsonTree, the same tree the split and the canonical writer use, so no JSON library is added (the kit's
-    // Newtonsoft dependency is not needed). M1 ships every family at version 1: the v1 -> v2 step is built and tested from its frozen
-    // fixtures, and M2 turns it on with ProfileValues (Q1 (a)).
-    public static class WallDataMigrator
+    // What a version step may need beyond its file: the wall's languages (wall.json's, read first) and the app's audiences
+    // (app/profiles.json's when the wall has the file); each falls back to the framework's
+    public sealed class MigrationContext
     {
-        // A file of the family from its version up to the family's; a record family has no step yet (its owner's rules bring the first)
-        public static JsonObject Migrate(JsonObject tree, WallDocumentFamily family, int from)
+        // The framework's languages and audiences (a fresh record's)
+        public static IReadOnlyList<string> DefaultLanguages => WallLanguageRule.Codes(new WallLanguages());
+        public static IReadOnlyList<string> DefaultAudiences => new ProfilesDefinition().audiences.Select(a => a.id).ToList();
+        public static MigrationContext Default => new MigrationContext(null, null);
+
+        public readonly IReadOnlyList<string> Languages;
+        public readonly IReadOnlyList<string> Audiences;
+
+        public MigrationContext(IReadOnlyList<string> languages, IReadOnlyList<string> audiences)
         {
-            if (!family.IsConfig) throw new InvalidOperationException("no migration step from version " + from + " for " + family.Id);
-            return Migrate(tree, family.Id, from, family.Version);
+            Languages = languages != null && languages.Count > 0 ? languages : DefaultLanguages;
+            Audiences = audiences != null && audiences.Count > 0 ? audiences : DefaultAudiences;
         }
 
-        // Run the steps from -> to over one file of the family; throws InvalidOperationException when a step is missing
-        public static JsonObject Migrate(JsonObject tree, string family, int from, int to, IReadOnlyList<string> languages = null,
-            IReadOnlyList<string> audiences = null)
+        public MigrationContext WithLanguages(IReadOnlyList<string> languages) => new MigrationContext(languages, Audiences);
+        public MigrationContext WithAudiences(IReadOnlyList<string> audiences) => new MigrationContext(Languages, audiences);
+
+        // wall.json's language codes: `langs.list[].code` (version 2), else `languages` (version 1); none = the framework's
+        public static IReadOnlyList<string> LanguagesOf(JsonObject wall)
         {
+            var list = ((wall?.Get("langs") as JsonObject)?.Get("list") as JsonArray)?.Items
+                .Select(i => ((i as JsonObject)?.Get("code") as JsonString)?.Value).ToList();
+            list ??= (wall?.Get("languages") as JsonArray)?.Items.Select(i => (i as JsonString)?.Value).ToList();
+            return list?.Where(c => !string.IsNullOrEmpty(c)).Distinct().ToList();
+        }
+
+        // app/profiles.json's audience ids, in order (none = the framework's)
+        public static IReadOnlyList<string> AudiencesOf(JsonObject profiles) =>
+            (profiles?.Get("audiences") as JsonArray)?.Items.Select(i => ((i as JsonObject)?.Get("id") as JsonString)?.Value)
+                .Where(id => !string.IsNullOrEmpty(id)).ToList();
+    }
+
+    // One version step of a family: its file at vN -> the same file at vN+1
+    public delegate JsonObject MigrationStep(JsonObject tree, string family, MigrationContext context);
+
+    // The wall data files' version steps (`_6.3_M1_Data_Kit/undo_and_io.md` section 4), Editor only: a file older than its family's
+    // current version runs its family's own steps in order, vN -> vN+1, over its tree. The runtime never migrates (the bake refuses
+    // an old file). Each family has its own version (WallRegistrations.VersionOf, a record family's registration) and its own steps,
+    // registered by (family, from version); a missing step refuses the file, naming the family. The steps work on JsonTree, the same
+    // tree the split and the canonical writer use. M1's v1 -> v2 step (LocalizedListsToCells) is built and tested from its frozen
+    // fixtures and registered for no family yet (M2a3 part 3 turns it on).
+    public static class WallDataMigrator
+    {
+        // The registered steps, by (family id, the version they start from)
+        public static readonly IReadOnlyDictionary<(string Family, int From), MigrationStep> Steps =
+            new Dictionary<(string Family, int From), MigrationStep>
+            {
+                [("wall", 1)] = WallLanguagesToRecord.Apply,
+            };
+
+        // A file of the family from its version up to the family's
+        public static JsonObject Migrate(JsonObject tree, WallDocumentFamily family, int from, MigrationContext context = null,
+            IReadOnlyDictionary<(string Family, int From), MigrationStep> steps = null) =>
+            Migrate(tree, family.Id, from, family.Version, context, steps);
+
+        // Run the family's steps from -> to over one file (the registered ones, or a test's); throws InvalidOperationException naming
+        // the family when a step is missing
+        public static JsonObject Migrate(JsonObject tree, string family, int from, int to, MigrationContext context = null,
+            IReadOnlyDictionary<(string Family, int From), MigrationStep> steps = null)
+        {
+            steps ??= Steps;
+            context ??= MigrationContext.Default;
             var doc = tree;
             for (int v = from; v < to; v++)
             {
-                if (v != 1) throw new InvalidOperationException("no migration step from version " + v + " for " + family);
-                doc = LocalizedListsToCells.Apply(doc, family, languages ?? new CardSettings().languages, audiences ?? LocalizedListsToCells.DefaultAudiences);
+                if (!steps.TryGetValue((family, v), out var step))
+                    throw new InvalidOperationException("no migration step from version " + v + " for " + family);
+                doc = step(doc, family, context);
+                doc.Set("version", new JsonNumber((v + 1).ToString(CultureInfo.InvariantCulture)));
             }
             return doc;
+        }
+    }
+
+    // wall 1 -> 2: the wall's languages become their record (8.1, WallLanguages): `languages: [codes]` -> `langs: {list: [{code,
+    // name}]}` in its place, each name the language's own (LanguageNames; "" for a code the list lacks); a file with no `languages`
+    // gets no `langs` (the framework's two)
+    public static class WallLanguagesToRecord
+    {
+        public static JsonObject Apply(JsonObject doc, string family, MigrationContext context)
+        {
+            var output = new JsonObject();
+            foreach (var member in doc.Members)
+            {
+                if (member.Key != "languages" || !(member.Value is JsonArray codes)) { output.Set(member.Key, member.Value); continue; }
+                var list = new JsonArray();
+                foreach (string code in codes.Items.Select(i => (i as JsonString)?.Value?.Trim()).Where(c => !string.IsNullOrEmpty(c)).Distinct())
+                {
+                    var language = new JsonObject();
+                    language.Set("code", new JsonString(code));
+                    language.Set("name", new JsonString(LanguageNames.Of(code)));
+                    list.Items.Add(language);
+                }
+                var langs = new JsonObject();
+                langs.Set("list", list);
+                output.Set("langs", langs);
+            }
+            return output;
         }
     }
 
@@ -42,9 +119,6 @@ namespace TileStories.Editor
     // summaries stay plain; the design cells (Style x Mode) are a later step.
     public static class LocalizedListsToCells
     {
-        // 1.1 Profiles' audiences (the Lab's D.app.audiences); M2 gives the real list from app/profiles.json
-        public static readonly IReadOnlyList<string> DefaultAudiences = new[] { "expert", "fun" };
-
         // (record type, field) -> true for content words (Language x Audience), false for Language-only lists
         private static readonly Dictionary<(Type, string), bool> CellFields = new Dictionary<(Type, string), bool>
         {
@@ -58,9 +132,12 @@ namespace TileStories.Editor
             [(typeof(CardStringEntry), "text")] = false,
         };
 
-        // One file of the family at v1 -> the same file at v2
-        public static JsonObject Apply(JsonObject doc, string family, IReadOnlyList<string> languages, IReadOnlyList<string> audiences)
+        // One file of the family at v1 -> the same file at v2 (a MigrationStep)
+        public static JsonObject Apply(JsonObject doc, string family, MigrationContext context)
         {
+            context ??= MigrationContext.Default;
+            var languages = context.Languages;
+            var audiences = context.Audiences;
             var row = WallDataFileMap.NodeFiles.FirstOrDefault(f => f.Family == family);
             var output = new JsonObject();
             foreach (var member in doc.Members)

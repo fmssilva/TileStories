@@ -2666,7 +2666,8 @@
          "status": "decided",
          "lab": [
           "s8set"
-         ]
+         ],
+         "block": "M2a3"
         },
         {
          "id": "s5settings",
@@ -2732,7 +2733,7 @@
          "data": "D.words.tx",
          "part": "s8set",
          "help": "Who's exploring, the depth, the theme, light or dark, the text size, motion: their words.",
-         "block": "M2",
+         "block": "M2a3",
          "cell": "language",
          "default": null,
          "keys": [
@@ -12583,7 +12584,7 @@
      "owner": "services",
      "status": "decided",
      "sub": "the wall's languages, for every text",
-     "block": "M2",
+     "block": "M2a3",
      "shown": "planned",
      "data": [
       "D.wall.langs"
@@ -12639,7 +12640,7 @@
        "status": "decided",
        "part": "w1",
        "help": "N of M.",
-       "block": "M2",
+       "block": "M2a5",
        "source": "WordCoverageRule",
        "check": {
         "group": "9.3",
@@ -13003,7 +13004,7 @@
      "status": "decided",
      "sub": "missing a language, empty, new; voice coverage, grammar pack, alt text and captions",
      "help": "Stores nothing: each line is a state, a count and Go to › its home (the home row's check).",
-     "block": "M2",
+     "block": "M2c",
      "shown": "planned",
      "data": [],
      "unity": "PoiEditor/Editor/Publish (generated from the rows' check)",
@@ -13016,7 +13017,7 @@
        "id": "pub:words",
        "name": "Words",
        "status": "decided",
-       "block": "M2"
+       "block": "M2c"
       }
      ],
      "rows": [
@@ -13026,7 +13027,7 @@
        "kind": "view",
        "status": "decided",
        "part": "pub:words",
-       "block": "M2",
+       "block": "M2c",
        "reads": [
         "words.texts-check.every-visitor-word",
         "words.languages.ready-for-visitors",

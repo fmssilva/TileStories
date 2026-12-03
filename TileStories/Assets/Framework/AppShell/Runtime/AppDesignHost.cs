@@ -28,6 +28,7 @@ namespace TileStories.AppShell
         {
             var session = Object.FindFirstObjectByType<WallSession>();
             if (session == null || session.Config == null) return;
+            AppProfileHost.UseWall(session);
             Apply(session.Config.app_design);
             session.StartCoroutine(AppProfileHost.Read(session));
         }

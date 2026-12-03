@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
 using TileStories.Card;
+using TileStories.Wall;
 
 namespace TileStories.Tests
 {
@@ -14,7 +15,7 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator TheLamp_Sources_ListAndVerified_InTheCardsLanguage()
         {
-            LiveSettings.languages = new System.Collections.Generic.List<string> { "pt", "en" };
+            LiveSettings.langs = WallLanguageRule.Of("pt", "en");
             yield return OpenFull("lamp");
             var sources = Sheet.Stack.BoundViews.OfType<SourcesBlockView>().ToList();
             Assert.AreEqual(2, sources.Count, "list and with_confidence");

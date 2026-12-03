@@ -15,6 +15,7 @@ namespace TileStories.Data
         public string kind = TimeAxisKinds.Years;
 
         // The axis's name in every language (common.schema.json T: a list of language cells)
+        [Scoped(ScopeKind.Ui)]
         public List<ScopeCell> name = new();
 
         // The id of the stop the wall rests at (the Years axis: c. 1700 "as painted"; the day: the morning)

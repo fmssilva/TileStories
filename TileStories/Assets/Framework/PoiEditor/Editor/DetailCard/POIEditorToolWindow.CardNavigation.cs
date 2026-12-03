@@ -17,6 +17,7 @@ using UnityEngine;
 using TileStories.Card;
 using TileStories.Data;
 using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Editor
 {
@@ -208,7 +209,7 @@ namespace TileStories.Editor
         private string FamilyWords(FamilyDefinition family)
         {
             var table = FrameworkCardStrings();
-            var languages = _config.card_settings?.languages;
+            var languages = WallLanguageRule.Codes(_config.card_settings?.langs);
             string language = languages != null && languages.Count > 0 ? languages[0] : "en";
             string label = null;
             if (table != null && !string.IsNullOrEmpty(family.LabelKey))

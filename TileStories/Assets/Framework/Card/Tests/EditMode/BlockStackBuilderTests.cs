@@ -91,6 +91,28 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(r.Entries[0].Synthesized);
         }
 
+        // What the visitor is shown (ShownRule over the tags): a block for another audience, or past their Depth, is left out and never
+        // Skipped (no warning); the author's view (no options) keeps every block
+        [Test]
+        public void ABlockTheVisitorIsNotShown_IsLeftOut_NeverSkipped_AndTheAuthorSeesItAll()
+        {
+            var expertOnly = Block("block_1", "fun_fact", title: "For experts");
+            expertOnly.tags = new ShownTags { aud = new List<string> { "expert" } };
+            var deepOnly = Block("block_2", "fun_fact", title: "Deep");
+            deepOnly.tags = new ShownTags { imp = 7 };
+            var never = Block("block_3", "fun_fact", title: "Never");
+            never.tags = new ShownTags { len = ShownRule.Never };
+            var poi = Poi(expertOnly, deepOnly, never, Block("block_4", "fun_fact", title: "Everyone"));
+
+            var fun = BlockStackBuilder.Build(poi, new CardSettings(), Registry(), visitor: new ScopeOptions(lang: "en", audience: "fun", length: "normal"));
+            CollectionAssert.AreEqual(new[] { "header", "block_4" }, fun.Entries.Select(e => e.Synthesized ? "header" : e.Instance.key).ToList());
+            CollectionAssert.IsEmpty(fun.Skipped, "a block left out for the visitor is no warning");
+            var expertDeep = BlockStackBuilder.Build(poi, new CardSettings(), Registry(), visitor: new ScopeOptions(lang: "en", audience: "expert", length: "deep"));
+            CollectionAssert.AreEqual(new[] { "block_1", "block_2", "block_4" }, expertDeep.Entries.Where(e => !e.Synthesized).Select(e => e.Instance.key).ToList());
+            var author = BlockStackBuilder.Build(poi, new CardSettings(), Registry());
+            Assert.AreEqual(4, author.Entries.Count(e => !e.Synthesized), "no options: the author's view, every block (Never too)");
+        }
+
         // The test registry plus two `meta` kinds (Sources and a second one) and one kind of two further families,
         // so Block Order has something to move AND something to group (_3.2 2.3)
         private static BlockRegistry RegistryWithMeta()

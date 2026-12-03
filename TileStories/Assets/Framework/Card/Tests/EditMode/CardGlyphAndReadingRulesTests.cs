@@ -5,6 +5,7 @@ using UnityEngine;
 using TileStories.Card;
 using TileStories.Data;
 using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
@@ -119,16 +120,17 @@ namespace TileStories.Editor.Tests
             Assert.Less(holeRadius, (wheel[0] - centre).magnitude, "inside the wheel");
         }
 
-        // P4.4b part 2: a language in the card's settings is named as its speakers name it; a code with no such row shows the code
+        // A language in the card's settings is named as its speakers name it (the wall's record, 8.1); a code with no name shows the code
         [Test]
-        public void ALanguage_IsNamedByItsNativeName_ACodeWithNoRowShowsTheCode()
+        public void ALanguage_IsNamedByItsNativeName_ACodeWithNoNameShowsTheCode()
         {
-            var strings = new CardStrings(CardStringTableChecks.FrameworkEntries(), null, null, "pt", "en");
-            Assert.AreEqual("English", CardVisitorSettingsView.LanguageLabel("en", strings.Get));
-            Assert.AreEqual("Português", CardVisitorSettingsView.LanguageLabel("pt", strings.Get), "the native name, accent and all");
-            Assert.AreEqual("ES", CardVisitorSettingsView.LanguageLabel("es", strings.Get), "no wall ships Spanish: no row, its code");
-            Assert.AreEqual("FR", CardVisitorSettingsView.LanguageLabel("fr", strings.Get), "no row: the code, never the raw key");
-            Assert.AreEqual("FR", CardVisitorSettingsView.LanguageLabel("fr", null));
+            var langs = new WallLanguages();
+            Assert.AreEqual("English", WallLanguageRule.NameOf(langs, "en"));
+            Assert.AreEqual("Português (Portugal)", WallLanguageRule.NameOf(langs, "pt"), "the native name, accent and all");
+            Assert.AreEqual("ES", WallLanguageRule.NameOf(langs, "es"), "not one of the wall's: its code");
+            langs.list.Add(new WallLanguage { code = "fr" });
+            Assert.AreEqual("FR", WallLanguageRule.NameOf(langs, "fr"), "no name: the code");
+            Assert.AreEqual("FR", WallLanguageRule.NameOf(null, "fr"));
         }
 
         [Test]

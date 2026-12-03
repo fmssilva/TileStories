@@ -29,6 +29,22 @@ namespace TileStories.Services
         public bool PhoneReduce;
     }
 
+    // The wall's side of the visitor's language (Languages > 8.1) and the phone's: what LanguageRule.Resolve reads. The host fills it
+    // from the wall's record (WallLanguageRule) and the device (IDeviceAppearance.Language).
+    public sealed class LanguageContext
+    {
+        public IReadOnlyList<LanguageOption> Languages = new LanguageOption[0];
+        // The wall's fallback code (its first when it names none)
+        public string Fallback = "";
+        public OpensIn OpensIn = OpensIn.Phone;
+        public NearRegion Near = NearRegion.Use;
+        // The phone's language, a BCP-47 tag ("" = none known)
+        public string Phone = "";
+
+        // What a resolve depends on, as one text (a change re-resolves)
+        public string Key() => string.Join(",", Languages.Select(l => l.Code + ":" + l.Locale)) + "|" + Fallback + "|" + OpensIn + "|" + Near + "|" + Phone;
+    }
+
     // The visitor's options resolved: the dimensions only, never a value of a field (the Lab's profileOptions)
     public sealed class ProfileOptions
     {

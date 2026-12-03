@@ -24,7 +24,7 @@ namespace TileStories.Tests
 
         private IEnumerator OpenFullInPortuguese(string poiId)
         {
-            CardHost.Of(Session).CardSettings.languages = new List<string> { "pt", "en" };
+            CardHost.Of(Session).CardSettings.langs = WallLanguageRule.Of("pt", "en");
             SelectionEventBus.Select(poiId);
             yield return CardTestInput.UntilSettled(Card.Sheet);
             Sheet.SetStop(SheetStopRule.Stop.Full);

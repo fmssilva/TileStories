@@ -196,7 +196,7 @@ namespace TileStories.Editor
         // V7: each localized entry's language is one of the wall's languages (named by its place, or its file)
         private static void CheckLanguages(WallConfigData config, SortedDictionary<string, JsonObject> files, List<WallDataFinding> findings)
         {
-            var languages = new HashSet<string>(config.card_settings?.languages ?? new List<string>());
+            var languages = new HashSet<string>(WallLanguageRule.Codes(config.card_settings?.langs));
             foreach (var file in files)
             {
                 var unknown = new SortedSet<string>(StringComparer.Ordinal);

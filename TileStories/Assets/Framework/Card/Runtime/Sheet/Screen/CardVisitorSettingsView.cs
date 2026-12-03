@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine.UIElements;
 using TileStories.Data;
 using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Card
 {
@@ -59,19 +60,19 @@ namespace TileStories.Card
         }
 
         // Show the wall's languages with `language` marked and the modes with `mode` marked, worded through `words` (CardStrings keys)
-        public void Bind(IReadOnlyList<string> languages, string language, string mode, Func<string, string> words)
+        public void Bind(WallLanguages langs, string language, string mode, Func<string, string> words)
         {
             _title.text = words(CardStrings.Keys.VisitorSettings);
             _languageTitle.text = words(CardStrings.Keys.LanguageSwitch);
             _appearanceTitle.text = words(CardStrings.Keys.SettingsAppearance);
 
-            var choices = CardLanguageRule.Choices(languages);
+            var choices = WallLanguageRule.Codes(langs);
             _languageGroup.style.display = choices.Count >= 2 ? DisplayStyle.Flex : DisplayStyle.None;
             _languages.Clear();
-            // - a language's button names it as its speakers do ("English", "Portugues" with its accents: the card texts' language_name_
-            //   rows, P4.4b part 2), so a visitor finds theirs whatever the card is in
+            // - a language's button names it as its speakers do (the wall's record: "English", "Português (Portugal)"), so a visitor
+            //   finds theirs whatever the card is in; a language with no name shows its code
             foreach (string code in choices)
-                _languages.Add(MakeChoice(code, LanguageLabel(code, words), code == language, _languages, v => LanguagePicked?.Invoke(v)));
+                _languages.Add(MakeChoice(code, WallLanguageRule.NameOf(langs, code), code == language, _languages, v => LanguagePicked?.Invoke(v)));
             _modes.Clear();
             for (int i = 0; i < CardOptions.Modes.Length; i++)
             {
@@ -79,17 +80,6 @@ namespace TileStories.Card
                 string word = words(key == CardOptions.ModeLight ? CardStrings.Keys.ModeLight : CardStrings.Keys.ModeDark);
                 _modes.Add(MakeChoice(key, word, key == mode, _modes, v => ModePicked?.Invoke(v)));
             }
-        }
-
-        // The card texts' rows naming a language: this prefix + its code (CardStrings.Keys.LanguageNameEn / Pt are the ones shipped)
-        private const string LanguageNamePrefix = "language_name_";
-
-        // The words for language `code`: its native name from the card texts, else (no row names it: a wall's own language) its code
-        public static string LanguageLabel(string code, Func<string, string> words)
-        {
-            string key = LanguageNamePrefix + code;
-            string name = words?.Invoke(key);
-            return string.IsNullOrEmpty(name) || name == key ? code.ToUpperInvariant() : name;
         }
 
         // The choice button for a language code or a mode key (null when not shown): what a test taps

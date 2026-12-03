@@ -154,7 +154,7 @@ namespace TileStories.Tests
             Assert.IsTrue(Sheet.Settings.Choice("en").ClassListContains(CardVisitorSettingsView.ChosenClass), "the shown language is marked");
             // - P4.4b part 2: each language by its own speakers' name, the same in every card language
             Assert.AreEqual("English", Sheet.Settings.Choice("en").text, "English names itself");
-            Assert.AreEqual("Português", Sheet.Settings.Choice("pt").text, "and Portuguese itself, with its accent");
+            Assert.AreEqual("Português (Portugal)", Sheet.Settings.Choice("pt").text, "and Portuguese itself, with its accent");
             Assert.AreEqual("Card settings", Sheet.Settings.Root.Q<Label>(className: "card-settings__title").text, "the panel's title is the button's name");
             Assert.IsTrue(Sheet.Settings.Choice(ThemeController.CurrentMode).ClassListContains(CardVisitorSettingsView.ChosenClass), "the shown mode is marked");
             foreach (var choice in Sheet.Settings.Root.Query<Button>(className: CardVisitorSettingsView.ChoiceClass).ToList())
@@ -169,7 +169,7 @@ namespace TileStories.Tests
             Assert.AreEqual("Definições do cartão", Sheet.Settings.Root.Q<Label>(className: "card-settings__title").text, "its title too");
             Assert.AreEqual("Definições do cartão", Sheet.SettingsButton.tooltip, "and the settings mark's name");
             Assert.AreEqual("English", Sheet.Settings.Choice("en").text, "a language keeps its own name in a Portuguese card");
-            Assert.AreEqual("Português", Sheet.Settings.Choice("pt").text);
+            Assert.AreEqual("Português (Portugal)", Sheet.Settings.Choice("pt").text);
             yield return TapChoice("en");
             Assert.AreEqual("en", _harness.Language, "and back to English");
             Assert.AreEqual("Close", Sheet.CloseButton.tooltip);
@@ -180,7 +180,7 @@ namespace TileStories.Tests
         {
             var entry = CardGalleryDefinitions.All[IndexOf(HeaderEntryNames[0])];
             var wall = CardGalleryDefinitions.Taxonomy();
-            wall.card_settings.languages = new System.Collections.Generic.List<string> { "en" };
+            wall.card_settings.langs = WallLanguageRule.Of("en");
             _harness.ShowPoi(CardGalleryDefinitions.Poi(entry), wall, entry.Viewer, entry.Stop);
             yield return CardTestInput.Settle();
 
@@ -200,7 +200,7 @@ namespace TileStories.Tests
             foreach (string pick in new[] { "es", "pt", "en" })
             {
                 yield return OpenSettings();
-                CollectionAssert.AreEqual(new[] { "English", "Portugu\u00eas", "ES" },
+                CollectionAssert.AreEqual(new[] { "English", "Portugu\u00eas (Portugal)", "ES" },
                     Sheet.Settings.Choice("en").parent.Children().OfType<Button>().Select(b => b.text), "every language of the wall, in its order");
                 yield return TapChoice(pick);
                 Assert.AreEqual(pick, _harness.Language, "a real tap picks " + pick + " directly (a list, not a chip that steps)");

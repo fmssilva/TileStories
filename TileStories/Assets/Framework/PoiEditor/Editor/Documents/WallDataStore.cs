@@ -43,8 +43,11 @@ namespace TileStories.Editor
     {
         private static readonly UTF8Encoding Utf8 = new UTF8Encoding(false);
 
-        // Load a data folder (the wall's developer switches given, or their defaults; families: the app's, or a test's)
-        public static WallDataLoad LoadAuthoring(string dataFolder, JsonObject developerSwitches, WallDocumentFamilyRegistry families = null)
+        // Load a data folder (the wall's developer switches given, or their defaults; families and version steps: the app's, or a
+        // test's). wall.json is read first (the wall's languages), then app/profiles.json (the app's audiences) when the wall has it,
+        // then every other file: an older file's steps run with that context.
+        public static WallDataLoad LoadAuthoring(string dataFolder, JsonObject developerSwitches, WallDocumentFamilyRegistry families = null,
+            IReadOnlyDictionary<(string Family, int From), MigrationStep> steps = null)
         {
             families ??= AppDocumentFamilies.Build();
             var load = new WallDataLoad();
@@ -55,8 +58,10 @@ namespace TileStories.Editor
             }
 
             var files = new SortedDictionary<string, JsonObject>(StringComparer.Ordinal);
-            foreach (var family in families.All)
-            foreach (string key in family.KeysIn(dataFolder))
+            var context = MigrationContext.Default;
+            var keys = families.All.SelectMany(f => f.KeysIn(dataFolder).Select(k => (Family: f, Key: k)))
+                .OrderBy(x => x.Key == WallDataFileMap.WallFile ? 0 : x.Family.Id == AppShellRegistrations.Profiles.Id ? 1 : 2).ToList();
+            foreach (var (family, key) in keys)
             {
                 string text = File.ReadAllText(Path.Combine(dataFolder, key), Utf8);
                 load.SavedTexts[key] = text;
@@ -76,7 +81,7 @@ namespace TileStories.Editor
                 }
                 if (version < family.Version)
                 {
-                    try { tree = WallDataMigrator.Migrate(tree, family, version); }
+                    try { tree = WallDataMigrator.Migrate(tree, family, version, context, steps); }
                     catch (InvalidOperationException e)
                     {
                         load.Refused.Add(key + " cannot be read: " + e.Message + " (a file needs its header: format and version).");
@@ -85,6 +90,8 @@ namespace TileStories.Editor
                     load.Migrated.Add(key);
                     load.Notices.Add(key + " was updated to version " + family.Version + "; Save to keep it");
                 }
+                if (key == WallDataFileMap.WallFile) context = context.WithLanguages(MigrationContext.LanguagesOf(tree));
+                else if (family.Id == AppShellRegistrations.Profiles.Id) context = context.WithAudiences(MigrationContext.AudiencesOf(tree));
                 if (family.IsConfig) files[key] = tree;
                 else load.Documents.Records[family.Id] = JsonUtility.FromJson(tree.ToCompact(), family.RecordType);
             }

@@ -67,8 +67,10 @@ namespace TileStories.WallTime
             var axis = state?.Rule.Axis(TimeRule.YearsAxisId);
             if (axis == null || _root != null) return;
             _state = state;
-            var languages = wallSession != null && wallSession.Config != null ? wallSession.Config.card_settings.languages : null;
-            _language = CardLanguageRule.Fallback(languages) ?? "en";
+            // - the visitor's language (no profile service: the wall's fallback)
+            _language = AppProfile.Service?.Language.Lang;
+            if (string.IsNullOrEmpty(_language))
+                _language = WallLanguageRule.Fallback(wallSession != null && wallSession.Config != null ? wallSession.Config.card_settings.langs : null);
             _ticks = TimeControlRule.TickIndices(axis, TimeRule.Visible(axis, "", "").Select(s => s.id).ToList());
 
             _root = new VisualElement { name = RootName, pickingMode = PickingMode.Ignore };

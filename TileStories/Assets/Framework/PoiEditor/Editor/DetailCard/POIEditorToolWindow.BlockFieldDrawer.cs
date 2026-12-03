@@ -15,6 +15,7 @@ using UnityEngine;
 using TileStories.Card;
 using TileStories.Data;
 using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Editor
 {
@@ -35,7 +36,7 @@ namespace TileStories.Editor
         // field says where its pick leads from it)
         private void DrawBlockFields(BlockInstanceData block, BlockKindDefinition definition, int blockIndex, POIData poi, BlockStackBuilder.Result built)
         {
-            var languages = _config.card_settings?.languages;
+            var languages = WallLanguageRule.Codes(_config.card_settings?.langs);
             if (languages == null || languages.Count == 0)
             {
                 EditorGUILayout.HelpBox(CardNoLanguageNote, MessageType.Warning);

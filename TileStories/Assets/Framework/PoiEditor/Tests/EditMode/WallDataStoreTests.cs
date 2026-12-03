@@ -49,6 +49,67 @@ namespace TileStories.Editor.Tests
         }
 
         // A byte-for-byte copy of the real LivingRoom's data folder (every family's files)
+        private class PlantedRecord
+        {
+            public string format = "planted";
+            public int version = 2;
+            public string name = "";
+        }
+
+        // A planted family at version 2 with its planted step: only its file migrates, read with wall.json's languages and
+        // app/profiles.json's audiences (read first); a family at version 2 with no step is refused with its name
+        [Test]
+        public void APlantedFamilyAtVersion2_MigratesOnlyItsOwnFile_WithTheWallsLanguagesAndTheAppsAudiences()
+        {
+            var config = TestWall.LoadWithoutSwitches();
+            config.card_settings.langs = WallLanguageRule.Of("pt", "en");
+            Directory.Delete(Data, true);
+            WallDataStore.WriteFolder(Data, config);
+            Directory.CreateDirectory(Path.Combine(Data, "app"));
+            File.WriteAllText(Path.Combine(Data, "app/profiles.json"), "{\"format\": \"app.profiles\", \"version\": 1, \"audiences\": [{\"id\": \"kids\"}]}");
+            File.WriteAllText(Path.Combine(Data, "planted.json"), "{\"format\": \"planted\", \"version\": 1, \"name\": \"old\"}");
+            var families = TileStories.AppShell.AppDocumentFamilies.Build();
+            var planted = new WallDocumentFamily<PlantedRecord>("planted", "planted.json", 2, "Test", WallDocumentScope.Wall);
+            families.Add(planted);
+            var steps = new Dictionary<(string Family, int From), MigrationStep>
+            {
+                [("planted", 1)] = (t, f, c) => { t.Set("name", new JsonString(string.Join(",", c.Languages) + "|" + string.Join(",", c.Audiences))); return t; },
+            };
+
+            var load = WallDataStore.LoadAuthoring(Data, null, families, steps);
+            CollectionAssert.IsEmpty(load.Refused);
+            CollectionAssert.AreEqual(new[] { "planted.json" }, load.Migrated, "only the planted family's file is older than its family");
+            var record = (PlantedRecord)load.Documents.Records["planted"];
+            Assert.AreEqual("pt,en|kids", record.name, "the step saw the wall's languages and the app's audiences");
+            Assert.AreEqual(2, record.version);
+
+            var orphan = TileStories.AppShell.AppDocumentFamilies.Build();
+            orphan.Add(planted);
+            var refused = WallDataStore.LoadAuthoring(Data, null, orphan, new Dictionary<(string Family, int From), MigrationStep>());
+            Assert.AreEqual(1, refused.Refused.Count, string.Join("; ", refused.Refused));
+            StringAssert.Contains("version 1 for planted", refused.Refused[0], "a family with no step is refused with its name");
+        }
+
+        // A v1 wall with languages ["pt", "en"] opens (migrated), its record is pt then en with their names, and Save writes the v2
+        // fixture: `langs`, no `languages`
+        [Test]
+        public void AV1WallWithItsLanguages_Opens_AndSavesTheRecord_NoLanguagesKey()
+        {
+            string copy = CopyOfTheLivingRoom();
+            string fixtures = TestPaths.PoiEditorTestsEditMode + "/Data/Migrations/";
+            File.WriteAllText(Path.Combine(copy, WallDataFileMap.WallFile), File.ReadAllText(fixtures + "wall_v1.json"));
+            var load = WallDataStore.LoadAuthoring(copy, null);
+            CollectionAssert.IsEmpty(load.Refused);
+            CollectionAssert.Contains(load.Migrated, WallDataFileMap.WallFile);
+            var langs = load.Config.card_settings.langs;
+            CollectionAssert.AreEqual(new[] { "pt", "en" }, WallLanguageRule.Codes(langs));
+            Assert.AreEqual("Português (Portugal)", WallLanguageRule.NameOf(langs, "pt"));
+            WallDataStore.Save(copy, load.Documents, load.SavedTexts, out _);
+            string saved = File.ReadAllText(Path.Combine(copy, WallDataFileMap.WallFile));
+            Assert.AreEqual(File.ReadAllText(fixtures + "wall_v2.json"), saved, "the saved file is the v2 fixture");
+            StringAssert.DoesNotContain("\"languages\"", saved);
+        }
+
         private string CopyOfTheLivingRoom()
         {
             string copy = Path.Combine(_dir, "Copy");

@@ -10,7 +10,9 @@ namespace TileStories.Data
     public class TimeHighlight
     {
         public string id = "";
+        [Scoped(ScopeKind.Ui)]
         public List<ScopeCell> name = new();
+        [Scoped(ScopeKind.Ui)]
         public List<ScopeCell> fun = new();
 
         // Its span as two dates read by ParseDate, [from, to] (time.schema.json: an array of two strings); an empty "to" reads as
@@ -44,9 +46,13 @@ namespace TileStories.Data
         public string id = "";
 
         // The clock's words ("09:40", "Noon") and the day's ("1 November 1755")
+        [Scoped(ScopeKind.Ui)]
         public List<ScopeCell> at = new();
+        [Scoped(ScopeKind.Ui)]
         public List<ScopeCell> day = new();
+        [Scoped(ScopeKind.Ui)]
         public List<ScopeCell> name = new();
+        [Scoped(ScopeKind.Ui)]
         public List<ScopeCell> fun = new();
 
         // The scene's still it shows (the earthquake's Calm stills: before, cracks, river, ash) and the act it belongs to

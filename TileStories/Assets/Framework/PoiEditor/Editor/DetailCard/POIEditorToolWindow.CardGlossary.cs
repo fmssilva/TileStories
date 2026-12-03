@@ -9,6 +9,7 @@ using UnityEngine;
 using TileStories.Card;
 using TileStories.Data;
 using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Editor
 {
@@ -19,7 +20,7 @@ namespace TileStories.Editor
         private void DrawCardGlossarySection()
         {
             var s = _config.card_settings;
-            var languages = s.languages;
+            var languages = WallLanguageRule.Codes(s.langs);
             DrawEditorRow(out float titleRow, out _);
             GUILayout.Label("Words a card text can link", EditorStyles.miniBoldLabel, GUILayout.Width(Mathf.Max(40f, titleRow - 36f)), GUILayout.ExpandWidth(false));
             HelpInfoButton.Draw("Glossary", CardGlossaryHelp);

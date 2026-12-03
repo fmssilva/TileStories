@@ -662,20 +662,6 @@ MonoBehaviour:
       value: Language
     - lang: pt
       value: Idioma
-  - key: language_name_en
-    where: 'English as its own speakers name it: a choice in the Language group of the card''s settings (the same word in every column, so a visitor finds their language whatever the card is in).'
-    text:
-    - lang: en
-      value: English
-    - lang: pt
-      value: English
-  - key: language_name_pt
-    where: 'Portuguese as its own speakers name it: a choice in the Language group of the card''s settings (the same word in every column).'
-    text:
-    - lang: en
-      value: Português
-    - lang: pt
-      value: Português
   - key: visitor_settings
     where: 'The name of the gear button in the card''s top bar, beside the close button (its tooltip and accessible name: the gear has no words), and the title of the small settings panel it opens.'
     text:

@@ -42,6 +42,7 @@ namespace TileStories.Services
     public class KnobCells
     {
         public string knob = "";
+        [Scoped(ScopeKind.Design)]
         public List<ScopeCell> cells = new List<ScopeCell>();
     }
 

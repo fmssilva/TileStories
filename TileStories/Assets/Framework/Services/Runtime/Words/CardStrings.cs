@@ -157,10 +157,6 @@ namespace TileStories.Services
             public const string PlaceInArNotLocalised = "place_in_ar_not_localised";
             // The title of the Language group in the card's settings (_3.3 P4.4b; the language chip of 15.3.2 before)
             public const string LanguageSwitch = "language_switch";
-            // A language as its own speakers name it ("English", "Portugues" with its accents) -- the same words in every column, so a visitor
-            // finds their language whatever the card is in (P4.4b part 2). A code with no row shows the code (CardVisitorSettingsView.LanguageLabel)
-            public const string LanguageNameEn = "language_name_en";
-            public const string LanguageNamePt = "language_name_pt";
             // The card's settings (_3.3 P4.4b; the gear since part 2): the button's name and the panel's title, the Appearance group and
             // its two modes
             public const string VisitorSettings = "visitor_settings";
@@ -304,7 +300,7 @@ namespace TileStories.Services
                 AudioPlay, AudioPause, AudioSpeed, AudioCaptions, AudioSeek, AudioQueued, AudioUnavailable, MiniPlayerOpen,
                 MiniPlayerStop, VideoFullScreen, VideoUnavailable, VideoChapters, Model3DHint, Model3DLoading,
                 Panorama360DragHint, Panorama360GyroHint, Panorama360Loading, PlaceInArButton, PlaceInArRemove, PlaceInArPlaced, PlaceInArNotLocalised,
-                LanguageSwitch, LanguageNameEn, LanguageNamePt, VisitorSettings, SettingsAppearance, ModeLight, ModeDark, HeroListen, FactsCategory,
+                LanguageSwitch, VisitorSettings, SettingsAppearance, ModeLight, ModeDark, HeroListen, FactsCategory,
                 FamilyAbout, FamilyMedia, FamilyGuides, FamilyStories, FamilyAr, FamilyPlay, FamilyVisit, FamilyCommunity, FamilyNavigation, FamilyMeta,
                 FormatRead, FormatLook, FormatWatch, FormatListen, FormatModel, FormatInteract,
                 KindHeader, KindStatus, KindQuickFacts, KindRichText, KindFunFact, KindPullQuote, KindProcessSteps, KindSwatches,

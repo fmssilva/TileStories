@@ -10,6 +10,7 @@ using TileStories.AppShell;
 using TileStories.Data;
 using TileStories.Services;
 using TileStories.Tests;
+using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
@@ -124,12 +125,12 @@ namespace TileStories.Editor.Tests
             yield return Open(TestWall.Load());
             CollectionAssert.AreEqual(Table.Styles, OptionsOf("style"), "the theme's styles");
             CollectionAssert.AreEqual(Table.ModeKeys, OptionsOf("mode"), "the theme's modes");
-            CollectionAssert.AreEqual(_window.Config.card_settings.languages, OptionsOf("language"), "the wall's languages");
+            CollectionAssert.AreEqual(WallLanguageRule.Codes(_window.Config.card_settings.langs), OptionsOf("language"), "the wall's languages");
             CollectionAssert.AreEqual(new[] { "expert", "fun" }, OptionsOf("audience"), "the record's audiences");
             CollectionAssert.AreEqual(new[] { "quick", "normal", "deep" }, OptionsOf("depth"), "the record's depths");
             Assert.AreEqual(("Premium", "EN", "Normal"), (_bar["style|premium"].Name, _bar["language|en"].Name, _bar["depth|normal"].Name), "names, never keys");
 
-            var defaults = new[] { "style|premium", "mode|light", "language|" + _window.Config.card_settings.languages[0], "audience|expert", "depth|normal" };
+            var defaults = new[] { "style|premium", "mode|light", "language|" + WallLanguageRule.Codes(_window.Config.card_settings.langs)[0], "audience|expert", "depth|normal" };
             CollectionAssert.AreEquivalent(defaults, _bar.Where(b => b.Value.On && !b.Key.StartsWith("text|") && !b.Key.StartsWith("motion|")
                 && !b.Key.StartsWith("settings|") && !b.Key.StartsWith("fill|")).Select(b => b.Key), "the bar opens on the visitor's defaults");
             CollectionAssert.AreEquivalent(defaults, _bar.Where(b => b.Value.IsDefault).Select(b => b.Key), "each default carries the dot");
@@ -182,7 +183,7 @@ namespace TileStories.Editor.Tests
             int combos = 0;
             foreach (string style in Table.Styles)
                 foreach (string mode in Table.ModeKeys)
-                    foreach (string lang in config.card_settings.languages.Take(2))
+                    foreach (string lang in WallLanguageRule.Codes(config.card_settings.langs).Take(2))
                     {
                         yield return Click("style|" + style);
                         yield return Click("mode|" + mode);

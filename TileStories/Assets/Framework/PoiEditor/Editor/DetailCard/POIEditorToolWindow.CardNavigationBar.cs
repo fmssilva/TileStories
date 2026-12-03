@@ -17,6 +17,8 @@ using UnityEngine;
 using TileStories.Card;
 using TileStories.Data;
 using TileStories.Services;
+using TileStories.Wall;
+using System.Linq;
 
 namespace TileStories.Editor
 {
@@ -310,7 +312,7 @@ namespace TileStories.Editor
         // The wall's languages, the first one first ("en" for a wall that lists none)
         private List<string> WallLanguages()
         {
-            var languages = _config.card_settings?.languages;
+            var languages = WallLanguageRule.Codes(_config.card_settings?.langs);
             return languages != null && languages.Count > 0 ? languages : new List<string> { "en" };
         }
     }

@@ -7,6 +7,7 @@ using TileStories.Find;
 using TileStories.Services;
 using TileStories.Wall;
 using TileStories.WallTime;
+using System.Linq;
 
 namespace TileStories.Card
 {
@@ -198,12 +199,19 @@ namespace TileStories.Card
 
             _tapOutside?.Cancel();
             _owners.PointChosen(poiId);
-            var stack = BlockStackBuilder.Build(poi, settings, BlockRegistry.Shared, FindHost.Of(wallSession).SearchPois);
+            // - the visitor's language, resolved once for the app (no profile service: the wall's fallback)
+            var service = AppProfile.Service;
+            string language = service != null ? service.Language.Lang : "";
+            if (language == "") language = WallLanguageRule.Fallback(settings.langs);
+            _shownLanguage = language;
+            // - what the visitor is shown: their audience and Depth (no profile: every block)
+            var visitor = service?.Resolved.Options.ToScope(language);
+            _shownAudience = visitor?.Audience ?? "";
+            _shownLength = visitor?.Length ?? "";
+            var stack = BlockStackBuilder.Build(poi, settings, BlockRegistry.Shared, FindHost.Of(wallSession).SearchPois, visitor);
             if (Application.isEditor || Debug.isDebugBuild)
                 foreach (var skipped in stack.Skipped) Debug.LogWarning(CardContextBuilder.SkipWarning(poiId, skipped));
 
-            _shownLanguagePick = AppProfile.Service?.Profile.lang ?? "";
-            var (language, _) = CardContextBuilder.Languages(settings, _shownLanguagePick, CardDemoRule.IsAllowed(Application.isEditor, Debug.isDebugBuild));
             if (CardContextBuilder.NeedsMediaSource(Media?.Root, settings)) Media = new ResourcesMediaSource(settings.media_resources_path);
             // - re-resolved every Show so a live edit to the wall's own default library takes effect at once
             Media.FrameworkDefaults = CardMediaLibraryLookup.Framework;
@@ -222,7 +230,6 @@ namespace TileStories.Card
             // - the wall's time under the hero: the chip shows while the wall is away from its home year
             var time = WallTimeHost.Of(wallSession);
             if (time != null && time.IsReady) (_timeChip ??= new CardTimeChip()).Bind(Sheet.Stack, time.State, context.Strings);
-            if (AppMetrics.Session != null) AppMetrics.Session.Lang = language;
             // - a rebind of the open card is not an opening; another place closes the one shown first
             if (ShownPoiId != poiId)
             {
@@ -242,8 +249,8 @@ namespace TileStories.Card
         // The visitor picked a language in the Aa settings: their profile keeps it, and the open card shows again in it (OnProfileChanged)
         private void SwitchLanguage(string code) => AppProfile.Service?.Set(ProfileService.Lang, code, ProfileService.SettingsSource);
 
-        // The language pick and the Reduce motion the open card was bound with
-        private string _shownLanguagePick = "";
+        // The language, the audience, the Depth and the Reduce motion the open card was bound with
+        private string _shownLanguage = "", _shownAudience = "", _shownLength = "";
         private bool _shownReduce;
         // The profile service this host listens to (the app's one, as composed when the host subscribed)
         private ProfileService _profile;
@@ -251,10 +258,13 @@ namespace TileStories.Card
         private static bool ProfileReduce => AppProfile.Service?.Resolved.Motion.Reduce ?? false;
 
         // The visitor's profile changed (an Aa pick, the Editor's scope bar, the researcher's switch): the open card shows again when its
-        // language or its Reduce motion moved (Rebind keeps the sheet's stop and the stack's scroll). The mode is the theme's.
+        // language, its audience, its Depth or its Reduce motion moved (Rebind keeps the sheet's stop and the stack's scroll). The mode
+        // is the theme's.
         private void OnProfileChanged()
         {
-            if ((AppProfile.Service?.Profile.lang ?? "") != _shownLanguagePick || ProfileReduce != _shownReduce) Rebind();
+            var options = AppProfile.Service?.Resolved.Options;
+            if ((AppProfile.Service?.Language.Lang ?? _shownLanguage) != _shownLanguage || ProfileReduce != _shownReduce
+                || (options?.Audience ?? "") != _shownAudience || (options?.Length ?? "") != _shownLength) Rebind();
         }
 
         // The card state of the wall this host shows (rebuilt when the host is bound to a wall with another id)

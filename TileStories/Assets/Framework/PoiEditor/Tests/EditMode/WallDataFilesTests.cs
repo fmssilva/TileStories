@@ -54,6 +54,17 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
+        public void AnOldSwitchFile_WithTheGonePreviewLanguage_Loads_AndTheKeyIsIgnored()
+        {
+            var switches = TestWall.DeveloperSwitches();
+            switches.Set("card_settings.preview_language", new JsonString("pt"));
+            var config = AuthoringWallDataSource.LoadFolder(TestPaths.WallData, switches);
+            Assert.AreEqual("painting", config.card_settings.demo_card.poi_id, "the other switches still apply");
+            var split = WallDataFiles.Split(config);
+            StringAssert.DoesNotContain("preview_language", split.DeveloperSwitches.ToCompact(), "the next save writes no preview");
+        }
+
+        [Test]
         public void SplitThenAssemble_GivesTheSameWall()
         {
             var config = Shipped();

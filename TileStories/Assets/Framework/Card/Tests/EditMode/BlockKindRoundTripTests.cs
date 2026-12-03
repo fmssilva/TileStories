@@ -7,6 +7,7 @@ using UnityEngine;
 using TileStories.Card;
 using TileStories.Data;
 using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
@@ -106,7 +107,7 @@ namespace TileStories.Editor.Tests
             try
             {
                 var config = new WallConfigData { wall_id = "rt" };
-                config.card_settings.languages = new List<string>(Languages);
+                config.card_settings.langs = WallLanguageRule.Of(Languages);
                 config.pois.Add(new POIData { id = "poi_1", name = "North Tower", has_status = true, status_pct = 20f });
                 // - a status on both: kinds that compare the POI with another (poi_2) have something to show
                 config.pois.Add(new POIData { id = "poi_2", name = "South Gate", has_status = true, status_pct = 60f });

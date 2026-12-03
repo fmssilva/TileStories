@@ -16,7 +16,7 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator InPortuguese_TheStoryTurnsOnARealTap_WithThePortugueseCounterAndButtons()
         {
-            LiveSettings.languages = new System.Collections.Generic.List<string> { "pt", "en" };
+            LiveSettings.langs = WallLanguageRule.Of("pt", "en");
             yield return OpenFull("lamp");
             var story = Sheet.Stack.BoundViews.OfType<StoryChaptersBlockView>().Single();
             Assert.AreEqual("Cap\u00edtulo 1 de 3", story.Counter.text, "the framework's Portuguese counter");

@@ -143,24 +143,24 @@ namespace TileStories.Tests
             Assert.AreEqual("", FactsHeading(), "a heading with no text in any language shows nothing, as before");
         }
 
+        // The card opens in the wall's fallback (the stand-in phone has no language); the POI Editor's scope bar picks Portuguese: the open
+        // card moves live; the visitor's Aa tap moves it back and is their pick
         [UnityTest]
-        public IEnumerator PreviewLanguage_MovesTheOpenCardLive_AndAVisitorsOwnPickWins()
+        public IEnumerator TheCard_OpensInTheFallback_TheBarsPickPreviewsLive_AndTheAaTapWins()
         {
             UseMemoryState();
             yield return OpenFull("lamp");
-            Assert.AreEqual("Close", Sheet.CloseButton.tooltip, "precondition: English");
+            Assert.AreEqual("Close", Sheet.CloseButton.tooltip, "precondition: English, the wall's fallback");
+            Assert.AreEqual(("en", LanguageWhy.Fallback), (AppProfile.Service.Language.Lang, AppProfile.Service.Language.Why));
 
-            yield return Push(c => c.card_settings.preview_language = "pt");
-            Assert.AreEqual("Fechar", Sheet.CloseButton.tooltip, "the developer's preview opens the card in Portuguese, live");
-            Assert.AreEqual("pt", Sheet.Context.Language, "the preview's language");
+            AppProfile.Service.Set(ProfileService.Lang, "pt", ProfileService.BarSource);
+            yield return CardTestInput.UntilSettled(Card.Sheet);
+            Assert.AreEqual("Fechar", Sheet.CloseButton.tooltip, "the bar's pick opens the card in Portuguese, live");
+            Assert.AreEqual("pt", Sheet.Context.Language);
 
             yield return TapTheChip();
-            Assert.AreEqual("Close", Sheet.CloseButton.tooltip, "a visitor's tap beats the preview: English");
+            Assert.AreEqual("Close", Sheet.CloseButton.tooltip, "the visitor's tap: English");
             Assert.AreEqual("en", AppProfile.Service.Profile.lang);
-
-            AppProfile.Service.Set(ProfileService.Lang, "", "settings");
-            yield return Push(c => c.card_settings.preview_language = "");
-            Assert.AreEqual("Close", Sheet.CloseButton.tooltip, "the default is back: the wall's first language");
         }
 
         [UnityTest]
@@ -168,14 +168,14 @@ namespace TileStories.Tests
         {
             UseMemoryState();
             yield return OpenFull("lamp");
-            yield return Push(c => c.card_settings.languages = new List<string> { "en" });
+            yield return Push(c => c.card_settings.langs = WallLanguageRule.Of("en"));
             Assert.AreEqual(DisplayStyle.Flex, Sheet.SettingsButton.resolvedStyle.display, "one language: the mode is still a choice, Aa stays");
             yield return CardTestInput.Tap(Sheet.SettingsButton.panel, Sheet.SettingsButton.worldBound.center);
             yield return null;
             Assert.AreEqual(DisplayStyle.None, Sheet.Settings.Choice("en").parent.parent.resolvedStyle.display, "no Language group to choose in");
             Sheet.Overlay.Close();
 
-            yield return Push(c => c.card_settings.languages = new List<string> { "en", "pt" });
+            yield return Push(c => c.card_settings.langs = WallLanguageRule.Of("en", "pt"));
             yield return CardTestInput.TapNextLanguage(Sheet);
             Assert.AreEqual("Fechar", Sheet.CloseButton.tooltip, "two again: the language is a choice again, live");
         }
@@ -185,7 +185,7 @@ namespace TileStories.Tests
         {
             UseMemoryState();
             // - Portuguese first: it is the fallback now, and the chip offers English
-            CardHost.Of(Session).CardSettings.languages = new List<string> { "pt", "en" };
+            CardHost.Of(Session).CardSettings.langs = WallLanguageRule.Of("pt", "en");
             yield return OpenFull("lamp");
             Assert.AreEqual("Fechar", Sheet.CloseButton.tooltip, "precondition: the first language is Portuguese");
             yield return Push(c => SetHeading(Facts(c), ("en", "English only"), ("es", "Solo espanol")));

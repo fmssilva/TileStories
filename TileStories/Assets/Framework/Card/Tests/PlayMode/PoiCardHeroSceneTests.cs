@@ -58,7 +58,7 @@ namespace TileStories.Tests
 
         protected IEnumerator Open(string poi, string language, SheetStopRule.Stop stop)
         {
-            CardHost.Of(Session).CardSettings.languages = new List<string> { language, language == "en" ? "pt" : "en" };
+            CardHost.Of(Session).CardSettings.langs = WallLanguageRule.Of(language, language == "en" ? "pt" : "en");
             CardTestInput.HoldTheWallStill(Sheet);
             SelectionEventBus.Select(poi);
             yield return CardTestInput.UntilSettled(Card.Sheet);

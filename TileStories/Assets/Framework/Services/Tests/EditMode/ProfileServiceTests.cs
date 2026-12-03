@@ -15,6 +15,7 @@ namespace TileStories.Editor.Tests
         private Dictionary<string, string> _knobs;
         private bool _adaptive;
         private List<string> _logged;
+        private LanguageContext _languages;
 
         [SetUp]
         public void SetUp()
@@ -31,11 +32,73 @@ namespace TileStories.Editor.Tests
             _knobs = new Dictionary<string, string> { ["motion"] = "follow" };
             _adaptive = true;
             _logged = new List<string>();
+            _languages = new LanguageContext { Languages = new[] { new LanguageOption("en"), new LanguageOption("pt") }, Fallback = "en" };
         }
 
         // A service over this test's store (a new one = the app relaunched)
         private ProfileService Service() =>
-            new ProfileService(() => _store, () => _context, (style, mode) => _knobs, () => _adaptive, what => _logged.Add(what));
+            new ProfileService(() => _store, () => _context, (style, mode) => _knobs, () => _adaptive, what => _logged.Add(what), () => _languages);
+
+        private LanguagePick LanguageFor(string phone, OpensIn opensIn = OpensIn.Phone, NearRegion near = NearRegion.Use)
+        {
+            (_languages.Phone, _languages.OpensIn, _languages.Near) = (phone, opensIn, near);
+            return Service().Language;
+        }
+
+        // The language, resolved once with the profile: no pick, the phone's language when the wall has it (another region by
+        // Another region), else the fallback; Opens in = Fallback ignores the phone
+        [Test]
+        public void NoPick_ThePhonesLanguage_WhenTheWallHasIt_ElseTheFallback()
+        {
+            Assert.AreEqual(("pt", LanguageWhy.Phone), (LanguageFor("pt-PT").Lang, LanguageFor("pt-PT").Why));
+            Assert.AreEqual(("pt", LanguageWhy.PhoneOtherRegion), (LanguageFor("pt-BR").Lang, LanguageFor("pt-BR").Why));
+            Assert.AreEqual(("en", LanguageWhy.Fallback), (LanguageFor("pt-BR", near: NearRegion.Fallback).Lang, LanguageFor("pt-BR", near: NearRegion.Fallback).Why), "Another region = fallback");
+            Assert.AreEqual("en", LanguageFor("pt-PT", OpensIn.Fallback).Lang, "Opens in = fallback");
+            Assert.AreEqual(("en", LanguageWhy.Fallback), (LanguageFor("").Lang, LanguageFor("").Why), "the phone says nothing (the Editor's stand-in): the fallback");
+            Assert.AreEqual("pt-PT", LanguageFor("pt-PT").Locale, "its locale: the code's default");
+            Assert.AreEqual("en", LanguageFor("pt-PT").Fallback);
+        }
+
+        [Test]
+        public void APick_Wins_APickTheWallDropped_CountsAsNoPick()
+        {
+            _languages.Phone = "pt-PT";
+            var service = Service();
+            service.Set(ProfileService.Lang, "en", ProfileService.SettingsSource);
+            Assert.AreEqual(("en", LanguageWhy.Picked), (service.Language.Lang, service.Language.Why), "a pick wins over the phone");
+            Assert.AreEqual("en", service.Scope.Lang, "the scope carries it");
+            service.Set(ProfileService.Lang, "fr", ProfileService.SettingsSource);
+            Assert.AreEqual(("pt", LanguageWhy.Phone), (service.Language.Lang, service.Language.Why), "a language the wall does not have: no pick");
+        }
+
+        [Test]
+        public void ALanguagePick_ResolvesOnce_RaisesOneChanged_AndNewVisitorGivesThePhonesLanguageAgain()
+        {
+            _languages.Phone = "pt-PT";
+            var service = Service();
+            Assert.AreEqual("pt", service.Language.Lang);
+            int resolves = service.Resolves, changed = 0;
+            service.Changed += () => changed++;
+            service.Set(ProfileService.Lang, "en", ProfileService.SettingsSource);
+            Assert.AreEqual((resolves + 1, 1), (service.Resolves, changed), "one resolve and one event for one pick");
+            Assert.AreEqual("en", service.Language.Lang);
+            Assert.AreEqual(resolves + 1, service.Resolves, "asking again resolves nothing");
+            service.Forget();
+            Assert.AreEqual(("pt", LanguageWhy.Phone), (service.Language.Lang, service.Language.Why), "New visitor: the phone's language again");
+        }
+
+        // The wall's languages changed under the service (a live push): the next ask resolves again, without an event
+        [Test]
+        public void TheWallsLanguagesChangedUnderTheService_AreReadOnTheNextAsk()
+        {
+            var service = Service();
+            Assert.AreEqual("en", service.Language.Lang);
+            int changed = 0;
+            service.Changed += () => changed++;
+            _languages = new LanguageContext { Languages = new[] { new LanguageOption("pt"), new LanguageOption("en") }, Fallback = "pt" };
+            Assert.AreEqual("pt", service.Language.Lang, "the new fallback");
+            Assert.AreEqual(0, changed);
+        }
 
         [Test]
         public void ANewVisitor_HasEachDimensionsDefault_AndNothingIsStored()
@@ -43,7 +106,7 @@ namespace TileStories.Editor.Tests
             var service = Service();
             var o = service.Resolved.Options;
             Assert.AreEqual(("expert", "12+", "normal", "premium", "light", "m"), (o.Audience, o.AgeBand, o.Length, o.Style, o.Mode, o.Text));
-            Assert.AreEqual("phone", service.Profile.lang, "the language follows the phone until the wall's Opens in has its record");
+            Assert.AreEqual("phone", service.Profile.lang, "the language follows the phone (the wall's Opens in: Phone)");
             Assert.IsFalse(service.Resolved.Motion.Reduce);
             CollectionAssert.IsEmpty(_store.Keys, "reading the profile writes nothing");
         }

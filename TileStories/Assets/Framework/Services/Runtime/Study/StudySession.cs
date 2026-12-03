@@ -25,11 +25,13 @@ namespace TileStories.Services
         public string AppVersion { get; }
         public int Build { get; }
 
-        // The profile's fields of every event, set by their owners: the card's shown language, the look (style and mode)
+        // The profile's fields of every event: the visitor's language (the profile service's at the session's start), the look
         public string Lang = "";
         public Func<string> Look;
-        // The resolved profile's options (the session start's audience, depth and style), set by the composition
+        // The resolved profile's options (the session start's audience, depth and style) and the visitor's language, set by the
+        // composition
         public Func<ProfileOptions> Profile;
+        public Func<string> Language;
 
         // Raised after the researcher's adaptation switch was set (the profile service resolves again)
         public event Action AdaptationChanged;
@@ -104,6 +106,7 @@ namespace TileStories.Services
                 store.Set(ServicesSaveKeys.SessionStarted, _now().Ticks.ToString(CultureInfo.InvariantCulture));
                 Log("app", "consent", StudyEventRule.ConsentWhat(who));
                 var profile = Profile?.Invoke();
+                if (Language != null) Lang = Language() ?? Lang;
                 Log("session", "start", StudyEventRule.StartWhat(profile?.Audience, profile?.Length, profile?.Style ?? Look?.Invoke(), Lang));
             }
             Answered?.Invoke(ConsentAnswer.Yes);

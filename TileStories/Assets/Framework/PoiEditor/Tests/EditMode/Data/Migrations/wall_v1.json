@@ -1,0 +1,40 @@
+{
+  "format": "wall",
+  "version": 1,
+  "immersal_map_id": 146267,
+  "languages": [
+    "pt",
+    "en"
+  ],
+  "media_resources_path": "LivingRoom/CardMedia",
+  "place_order": [
+    "lamp",
+    "lamp_religious",
+    "lamp_military",
+    "lamp_residential",
+    "lamp_economic",
+    "lamp_infrastructure",
+    "painting",
+    "painting_religious",
+    "painting_military",
+    "painting_residential",
+    "painting_economic",
+    "painting_infrastructure",
+    "camera",
+    "camera_religious",
+    "camera_military",
+    "camera_residential",
+    "camera_economic",
+    "camera_infrastructure",
+    "dev_disp_eq_royal",
+    "dev_disp_eq_mil",
+    "dev_disp_eq_eco",
+    "dev_disp_singleton",
+    "dev_marker_nostatus",
+    "dev_marker_nobadge",
+    "dev_marker_nolevel",
+    "dev_marker_custom_symbol"
+  ],
+  "wall_id": "living_room",
+  "wall_name": "Living Room (Dev Test)"
+}

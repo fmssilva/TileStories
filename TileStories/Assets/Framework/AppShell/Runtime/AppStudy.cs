@@ -16,6 +16,7 @@ namespace TileStories.AppShell
             {
                 Look = () => ThemeController.Style + " · " + ThemeController.Mode,
                 Profile = () => AppProfileHost.Service.Resolved.Options,
+                Language = () => AppProfileHost.Service.Language.Lang,
             };
             // - the researcher's switch decides whose profile shows: resolve again when it moves
             AppMetrics.Session.AdaptationChanged += () => AppProfile.Service?.Refresh();

@@ -217,7 +217,7 @@ namespace TileStories.Editor.Tests
         private static IEnumerable<Row> CardRows()
         {
             yield return CardRow("card_settings.enabled", c => c.card_settings.enabled = !c.card_settings.enabled);
-            yield return CardRow("card_settings.languages", c => c.card_settings.languages = new List<string> { "pt", "en", "es" });
+            yield return CardRow("card_settings.langs", c => c.card_settings.langs = WallLanguageRule.Of("pt", "en", "es"));
             yield return CardRow("card_settings.media_resources_path", c => c.card_settings.media_resources_path = "LivingRoom/OtherMedia");
             yield return CardRow("card_settings.default_media_library_resources_path", c => c.card_settings.default_media_library_resources_path = "LivingRoom/OtherMediaLibrary");
             yield return CardRow("card_settings.container", c => c.card_settings.container.half_max_ratio = c.card_settings.container.half_max_ratio > 0.3f ? 0.26f : 0.36f);
@@ -233,7 +233,6 @@ namespace TileStories.Editor.Tests
             yield return CardRow("card_settings.glossary", c => c.card_settings.glossary.Add(new GlossaryEntry
                 { term = "keep", definition = new List<LocalizedEntry> { new() { lang = "en", value = "The strongest tower." } } }));
             yield return CardRow("card_settings.demo_card", c => { c.card_settings.demo_card.enabled = true; c.card_settings.demo_card.poi_id = DefaultPoi; });
-            yield return CardRow("card_settings.preview_language", c => c.card_settings.preview_language = "pt");
             // _3.3 S2a: the shared components' wall defaults (the Open Row's emphasis): an open story's row draws the new one
             yield return CardRow("card_settings.components", c => c.card_settings.components.open_row_emphasis = ElementOptions.EmphasisShine);
             // _3.3 P3: the open sections' look (v6's Sections): a live Start reaches the open card's sections

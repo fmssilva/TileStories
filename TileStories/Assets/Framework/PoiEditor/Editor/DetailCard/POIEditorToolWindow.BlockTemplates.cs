@@ -12,6 +12,7 @@ using UnityEditor;
 using UnityEngine;
 using TileStories.Card;
 using TileStories.Data;
+using TileStories.Wall;
 
 namespace TileStories.Editor
 {
@@ -111,7 +112,7 @@ namespace TileStories.Editor
                     continue;
                 }
                 DrawStoryPage(owner, template.block, kind, ElementScope.Of(null, template.block, BlockRegistry.Shared), elements, null,
-                    _config.card_settings?.languages, template: true);
+                    WallLanguageRule.Codes(_config.card_settings?.langs), template: true);
             }
             // - after every line: a row's table edit, else a Duplicate / delete (one click, one edit)
             var edit = _composedEdit ?? after;

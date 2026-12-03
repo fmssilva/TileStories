@@ -132,7 +132,6 @@ namespace TileStories.Editor.Tests
             var config = TestWall.Load();
             config.demo_field.enabled = config.search_demo.enabled = config.displacement_demo.enabled = config.outline_preview.enabled = true;
             config.effect_defaults.preview.enabled = config.card_settings.demo_card.enabled = true;
-            config.card_settings.preview_language = "pt";
             config.orientation_settings.edit_mode_preview_enabled = true;
             foreach (var row in config.category_styles) row.details = "an author's note";
             config.pois[0].card.last_block_number = 99;

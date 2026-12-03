@@ -16,7 +16,9 @@ namespace TileStories.Data
         public string date = "";
 
         // Its name in every language, and Fun's own words where they differ (empty = the name)
+        [Scoped(ScopeKind.Ui)]
         public List<ScopeCell> name = new();
+        [Scoped(ScopeKind.Ui)]
         public List<ScopeCell> fun = new();
 
         // Importance 1-3: a visit sees the stops up to its rank (TimeRule.Visible). 0 (absent) reads as 1 there and is a
@@ -36,6 +38,7 @@ namespace TileStories.Data
         public string moment = "";
 
         // The Day axis: the hour the churches rang (Expert's top bar, "Vespers - Dusk")
+        [Scoped(ScopeKind.Ui)]
         public List<ScopeCell> bell = new();
 
         // Where an accepted proposal came from, "<from>:<src>" ("built:hilltop_convent"); empty for an authored stop

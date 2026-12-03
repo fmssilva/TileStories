@@ -19,7 +19,7 @@ namespace TileStories.Data
         // Master switch: off = selection still works, no card opens
         public bool enabled = true;
         // Language codes every localized field is authored in; the first one is the fallback
-        public List<string> languages = new() { "en", "pt" };
+        public WallLanguages langs = new();
         // Resources-relative folder holding this wall's card media (images, audio...), e.g. "LivingRoom/CardMedia".
         // An Asset field stores a path under it. Empty = the wall has no card media yet.
         public string media_resources_path = "";
@@ -42,10 +42,6 @@ namespace TileStories.Data
         // Developer-only: open one POI's card by itself in Play Mode (Detail Card > Card Container > Test > Show demo card). Off by default,
         // ignored by release builds (CardDemoRule.IsAllowed), registered in DevFeatureBuildGuard
         public CardDemoSettings demo_card = new();
-        // Developer-only: the language the card opens in while the developer tests (Detail Card > Card Container > Test > Preview Language).
-        // "" = the wall's first language, the default. A visitor's own pick on the card wins; release builds ignore it (CardLanguageRule.Shown,
-        // CardDemoRule.IsAllowed) and DevFeatureBuildGuard warns when a value other than the default is left in the config
-        public string preview_language = "";
         // The shared card components' wall defaults (_3.3 R17.5, Detail Card > Card Components): what every block draws unless its own
         // Component Overrides row says otherwise
         public CardComponentSettings components = new();
@@ -405,6 +401,8 @@ namespace TileStories.Data
         // "normal" | "featured" | "quiet" (CardOptions.Emphases): the block frame's variant (Card Content > the block's Emphasis row)
         public string emphasis = CardOptions.EmphasisNormal;
         public List<BlockFieldValue> fields = new();
+        // Who sees it (ShownRule: importance against the visitor's Depth, the audiences, Never); fresh = everyone, never written
+        public ShownTags tags = new();
     }
 
     // One field value of a block. Only the member matching the field's BlockFieldType is read.

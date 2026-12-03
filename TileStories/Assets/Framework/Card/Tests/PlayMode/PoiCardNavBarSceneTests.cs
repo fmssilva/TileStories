@@ -923,7 +923,7 @@ namespace TileStories.Tests
 
             foreach (var (language, words) in new[] { ("pt", "Mostra-me onde fica"), ("en", "Show me where it is") })
             {
-                yield return Open(b => b.sticky_action = CardOptions.NavBarStickyShown, c => c.languages = new List<string> { language, "en" });
+                yield return Open(b => b.sticky_action = CardOptions.NavBarStickyShown, c => c.langs = WallLanguageRule.Of(language, "en"));
                 var footer = Stack.BoundViews.OfType<ActionsBlockView>().Single(v => Stack.SlotOf(v).parent == Stack.Footer);
                 Assert.AreEqual(words, footer.Actions.Single().Label.text, language + ": the pinned footer says the action's words");
                 Assert.AreEqual(words, Stack.BoundViews.OfType<ShowOnWallBlockView>().Single().ButtonLabel.text, language + ": the Show On Wall block the same");

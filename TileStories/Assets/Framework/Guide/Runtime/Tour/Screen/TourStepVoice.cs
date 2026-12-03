@@ -7,7 +7,7 @@ using TileStories.Wall;
 namespace TileStories.Guide
 {
     // The tour's first step, said (M1's walking skeleton; the Guide kit README section 3 "The voice"): the first place with a written
-    // tour, its first step's words in the wall's language and the audience below, the clip from the guide's voice set (Addressables),
+    // tour, its first step's words in the wall's language and the visitor's audience (their profile), the clip from the guide's voice set (Addressables),
     // and the classic caption whose words light as the voice says them. Thin: TourLineRule picks the words, VoicePackLoader the clip,
     // TourStepPlayer the read-along head; this component only mounts the caption and ticks the player.
     // Started from the development build's developer settings (Play the tour's first step) until the hero's tour button is built
@@ -28,8 +28,6 @@ namespace TileStories.Guide
         [SerializeField] private StyleSheet styleSheet;
         [Tooltip("The source the guide's voice plays through.")]
         [SerializeField] private AudioSource voiceSource;
-        [Tooltip("The audience whose version of the step plays. The visitor's own audience (App > Profiles) replaces it in M2.")]
-        [SerializeField] private string audience = "fun";
 
         private IAudioOutput _output;
         private TourStepPlayer _player;
@@ -62,10 +60,12 @@ namespace TileStories.Guide
             if (_player == null) UseOutput(new UnityAudioOutput(voiceSource != null ? voiceSource : gameObject.AddComponent<AudioSource>()));
             _player.Stop();
 
-            string lang = CardLanguageRule.Fallback(config.card_settings.languages) ?? "en";
+            // - the visitor's language (no profile service: the wall's fallback)
+            string lang = AppProfile.Service?.Language.Lang;
+            if (string.IsNullOrEmpty(lang)) lang = WallLanguageRule.Fallback(config.card_settings.langs);
             string name = new CardStrings(words != null ? words.Entries() : null, null, config.card_settings.strings, lang, "en")
                 .Get(CardStrings.Keys.MascotCalled);
-            Line = TourLineRule.Says(place.tour.steps[0], lang, audience, name);
+            Line = TourLineRule.Says(place.tour.steps[0], lang, AppProfile.Service?.Resolved.Options.Audience ?? "", name);
             MountCaption();
             Caption.Show(Line.Split((char[])null, System.StringSplitOptions.RemoveEmptyEntries));
             _endedAt = -1f;

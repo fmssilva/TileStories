@@ -50,11 +50,11 @@ namespace TileStories.Tests
         protected IEnumerator Push(Action<WallConfigData> edit, string language = "en")
         {
             var copy = ConfigCopy();
-            _shippedLanguages ??= new List<string>(copy.card_settings.languages);
+            _shippedLanguages ??= new List<string>(WallLanguageRule.Codes(copy.card_settings.langs));
             copy.card_settings.navigation = JsonUtility.FromJson<CardNavigationSettings>(JsonUtility.ToJson(ShippedNavigation));
             // - the wall's preset rows (its tabs, its Menu); the wall's Navigation Bar is measured by PoiCardNavBarSceneTests
             copy.card_settings.navigation.bar.enabled = false;
-            copy.card_settings.languages = language == "en" ? new List<string>(_shippedLanguages) : new List<string> { language, "en" };
+            copy.card_settings.langs = language == "en" ? WallLanguageRule.Of(_shippedLanguages) : WallLanguageRule.Of(language, "en");
             edit?.Invoke(copy);
             CardHost.Of(Session).ApplyCardSettings(copy);
             yield return CardTestInput.Settle(0.3f);

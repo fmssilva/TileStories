@@ -1709,7 +1709,6 @@ MonoBehaviour:
   words: {fileID: 11400000, guid: d7a0473454ee7e24588c88b2d1b18b1f, type: 2}
   styleSheet: {fileID: 7433441132597879392, guid: c4ee6b71942ebd144af5d515984fc07d, type: 3}
   voiceSource: {fileID: 1604849442}
-  audience: fun
 --- !u!82 &1604849442
 AudioSource:
   m_ObjectHideFlags: 0

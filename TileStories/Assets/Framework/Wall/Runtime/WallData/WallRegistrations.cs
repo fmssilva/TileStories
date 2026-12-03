@@ -9,15 +9,26 @@ namespace TileStories.Wall
     // Wall while the config is one record; each moves to its domain when WallConfigData is split.
     public static class WallRegistrations
     {
-        // The version every family of the wall's config is written at
-        public const int ConfigVersion = 1;
         private const string Owner = "Wall";
+
+        // The version each family of the wall's config is written at (its files' "version"; a bump comes with its step in
+        // WallDataMigrator)
+        private static readonly Dictionary<string, int> Versions = new Dictionary<string, int>
+        {
+            ["wall"] = 2, ["markers"] = 1, ["card"] = 1, ["card-library"] = 1, ["terms"] = 1, ["words"] = 1, ["guide"] = 1,
+            [WallDataFileMap.AppDesignFamily] = 1, [WallDataFileMap.PlaceFamily] = 1,
+        };
+
+        // A config family's version; throws naming a family the table does not hold
+        public static int VersionOf(string family) => Versions.TryGetValue(family ?? "", out int version) ? version
+            : throw new System.ArgumentException("'" + family + "' is no family of the wall's config: it has no version", nameof(family));
 
         // The config's families, in the map's order, then the places
         public static readonly IReadOnlyList<WallDocumentFamily> ConfigFamilies = WallDataFileMap.NodeFiles
-            .Select(file => WallDocumentFamily.ConfigNode(file.Family, file.Path, ConfigVersion, Owner,
+            .Select(file => WallDocumentFamily.ConfigNode(file.Family, file.Path, VersionOf(file.Family), Owner,
                 file.Path == WallDataFileMap.AppDesignFile ? WallDocumentScope.App : WallDocumentScope.Wall))
-            .Append(WallDocumentFamily.ConfigItems(WallDataFileMap.PlaceFamily, WallDataFileMap.PlacesFolder, ConfigVersion, Owner, WallDocumentScope.Wall))
+            .Append(WallDocumentFamily.ConfigItems(WallDataFileMap.PlaceFamily, WallDataFileMap.PlacesFolder, VersionOf(WallDataFileMap.PlaceFamily), Owner,
+                WallDocumentScope.Wall))
             .ToList();
 
         // Register Wall's families

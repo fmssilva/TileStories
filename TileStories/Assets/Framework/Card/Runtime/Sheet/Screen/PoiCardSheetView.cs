@@ -414,7 +414,7 @@ namespace TileStories.Card
             if (_context == null) return;
             if (Overlay.OpenKey == SettingsKey) { Overlay.Close(); return; }
             var strings = _context.Strings;
-            Settings.Bind(_context.Settings?.languages, _context.Language, ThemeController.CurrentMode, key => strings?.Get(key) ?? key);
+            Settings.Bind(_context.Settings?.langs, _context.Language, ThemeController.CurrentMode, key => strings?.Get(key) ?? key);
             Overlay.OpenPopover(SettingsKey, Settings.Root);
             PlaceSettings();
         }

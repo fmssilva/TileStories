@@ -2,7 +2,7 @@ using System.Collections.Generic;
 
 namespace TileStories.Wall
 {
-    // One key of a node file and the WallConfigData path it holds ("languages" <- "card_settings.languages")
+    // One key of a node file and the WallConfigData path it holds ("langs" <- "card_settings.langs")
     public readonly struct WallDataKey
     {
         public readonly string FileKey;
@@ -64,7 +64,7 @@ namespace TileStories.Wall
         {
             new WallDataNodeFile(WallFile, "wall",
                 K("wall_id"), K("wall_name"), K("immersal_map_id"),
-                new WallDataKey("languages", "card_settings.languages"),
+                new WallDataKey("langs", "card_settings.langs"),
                 new WallDataKey("media_resources_path", "card_settings.media_resources_path"),
                 new WallDataKey("default_media_library_resources_path", "card_settings.default_media_library_resources_path")),
             new WallDataNodeFile("markers.json", "markers",
@@ -95,7 +95,7 @@ namespace TileStories.Wall
         public static readonly IReadOnlyList<string> DeveloperSwitchPaths = new[]
         {
             "outline_preview", "demo_field", "displacement_demo", "search_demo", "effect_defaults.preview",
-            "orientation_settings.edit_mode_preview_enabled", "card_settings.demo_card", "card_settings.preview_language",
+            "orientation_settings.edit_mode_preview_enabled", "card_settings.demo_card",
         };
 
         // The developer switches' family name (Editor state, never a file)

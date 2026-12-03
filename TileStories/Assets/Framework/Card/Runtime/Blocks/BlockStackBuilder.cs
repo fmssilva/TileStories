@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using TileStories.Data;
 using TileStories.Services;
+using TileStories.Wall;
+using System.Linq;
 
 namespace TileStories.Card
 {
@@ -67,8 +69,11 @@ namespace TileStories.Card
         public const string HeaderTitleField = "title";
         public const string HeaderSubtitleField = "subtitle";
 
-        // `wallPois`: the wall's POIs, for kinds that point at another POI (compare_points); null = no other POI resolves
-        public static Result Build(POIData poi, CardSettings settings, BlockRegistry registry, IReadOnlyList<POIData> wallPois = null)
+        // `wallPois`: the wall's POIs, for kinds that point at another POI (compare_points); null = no other POI resolves.
+        // `visitor`: the visitor's options (ShownRule); a block they are not shown is left out, never Skipped (no warning). null = the
+        // author's view: every block
+        public static Result Build(POIData poi, CardSettings settings, BlockRegistry registry, IReadOnlyList<POIData> wallPois = null,
+            ScopeOptions visitor = null)
         {
             var result = new Result();
             Entry? header = null;
@@ -80,6 +85,7 @@ namespace TileStories.Card
                 foreach (var instance in blocks)
                 {
                     if (instance == null) continue;
+                    if (visitor != null && !ShownRule.IsShown(instance.tags, visitor)) continue;
                     if (!registry.TryGet(instance.kind, out var definition))
                     {
                         result.Skipped.Add(new Skipped(instance, SkipReason.UnknownKind));
@@ -177,7 +183,7 @@ namespace TileStories.Card
         // The header a POI without an authored one gets: its name as the title, its summary as the subtitle
         public static BlockInstanceData HeaderFromNameAndSummary(POIData poi, CardSettings settings)
         {
-            string lang = settings?.languages != null && settings.languages.Count > 0 ? settings.languages[0] : "";
+            string lang = WallLanguageRule.Codes(settings?.langs).FirstOrDefault() ?? "";
             return new BlockInstanceData
             {
                 key = "",

@@ -3,6 +3,7 @@ using System.Linq;
 using NUnit.Framework;
 using TileStories.AppShell;
 using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
@@ -32,6 +33,7 @@ namespace TileStories.Editor.Tests
             AppProfile.Service.Forget();
             AppProfile.Device = _device;
             AppProfileHost.UseProfiles(null);
+            AppProfileHost.ResetStaticState();
             AppDesignHost.Apply(null);
             ThemeController.SetStyle(_style);
             ThemeController.SetMode(_mode);
@@ -118,6 +120,20 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("light", ThemeController.Mode, "the visitor's pick wins over the start mode");
             AppStudy.NewVisitor();
             Assert.AreEqual("dark", ThemeController.Mode, "New visitor: the start mode again");
+        }
+
+        // The wall's languages handed in and the phone's language: one resolve, the service's Language
+        [Test]
+        public void TheWallsLanguages_AndThePhonesLanguage_GiveTheServicesLanguage()
+        {
+            AppProfileHost.UseLanguages(TileStories.Wall.WallLanguageRule.Of("pt", "en"));
+            Assert.AreEqual("pt", AppProfileHost.Service.Language.Lang, "the stand-in phone says nothing: the wall's fallback, its first");
+            ((StandInDeviceAppearance)AppProfile.Device).Language = "en-GB";
+            AppProfileHost.Service.Refresh();
+            Assert.AreEqual(("en", LanguageWhy.Phone), (AppProfileHost.Service.Language.Lang, AppProfileHost.Service.Language.Why));
+            var langs = new WallLanguages { opens_in = "fallback" };
+            AppProfileHost.UseLanguages(langs);
+            Assert.AreEqual("en", AppProfileHost.Service.Language.Lang, "Opens in = fallback: the framework's first, English");
         }
 
         [Test]

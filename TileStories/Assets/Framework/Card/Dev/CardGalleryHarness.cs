@@ -163,7 +163,7 @@ namespace TileStories.Card
             var entry = entries[Index];
             var wall = CardGalleryDefinitions.Taxonomy();
             entry.WallSetup?.Invoke(wall);
-            if (Languages != null) wall.card_settings.languages = new System.Collections.Generic.List<string>(Languages);
+            if (Languages != null) wall.card_settings.langs = WallLanguageRule.Of(Languages);
             ShowPoi(CardGalleryDefinitions.Poi(entry), wall, entry.Viewer, entry.Stop);
         }
 

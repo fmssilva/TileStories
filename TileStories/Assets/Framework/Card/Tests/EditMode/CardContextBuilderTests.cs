@@ -8,6 +8,7 @@ using TileStories.Tests;
 using TileStories.Card;
 using TileStories.Data;
 using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
@@ -26,25 +27,6 @@ namespace TileStories.Editor.Tests
         // A word of the framework table in one language, as the table itself holds it
         private static string TableWord(string key, string lang) =>
             FrameworkTable().Entries().First(e => e.key == key).text.First(t => t.lang == lang).value;
-
-        [Test]
-        public void Languages_TheVisitorsPickWins_ThenAnAllowedPreview_ThenTheWallsFirst_AndTheFallbackIsAlwaysTheFirst()
-        {
-            var settings = Wall().card_settings;
-            Assert.AreEqual(new[] { "en", "pt" }, settings.languages.ToArray(), "precondition: the shipped wall speaks en then pt");
-
-            Assert.AreEqual(("en", "en"), CardContextBuilder.Languages(settings, "", previewAllowed: true), "no pick, no preview: the first language");
-            Assert.AreEqual(("pt", "en"), CardContextBuilder.Languages(settings, "pt", previewAllowed: true), "a Portuguese pick still falls back to English");
-
-            settings.preview_language = "pt";
-            Assert.AreEqual(("pt", "en"), CardContextBuilder.Languages(settings, "", previewAllowed: true), "the developer's preview");
-            Assert.AreEqual(("en", "en"), CardContextBuilder.Languages(settings, "", previewAllowed: false), "a release build ignores the preview");
-            Assert.AreEqual(("en", "en"), CardContextBuilder.Languages(settings, "en", previewAllowed: true), "the visitor's own pick wins over the preview");
-
-            settings.languages = new System.Collections.Generic.List<string> { "pt", "en" };
-            settings.preview_language = "";
-            Assert.AreEqual(("pt", "pt"), CardContextBuilder.Languages(settings, "", previewAllowed: true), "the fallback follows the Languages order");
-        }
 
         [Test]
         public void NeedsMediaSource_OnlyWithoutOne_OrWhenTheMediaFolderReallyChanged()
@@ -105,7 +87,7 @@ namespace TileStories.Editor.Tests
             var lamp = Wall().pois.First(p => p.id == "lamp");
             var context = CardContextBuilder.Build(null, lamp, null, null, "pt", FrameworkTable().Entries(), null);
             Assert.IsNotNull(context.Settings, "a missing settings object reads as the defaults");
-            Assert.AreEqual(new CardSettings().languages[0], context.FallbackLanguage, "the default wall's first language");
+            Assert.AreEqual(WallLanguageRule.Codes(new WallLanguages())[0], context.FallbackLanguage, "the default wall's first language");
             Assert.IsFalse(context.ReduceMotion);
         }
 

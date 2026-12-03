@@ -12,6 +12,7 @@ using UnityEngine.TestTools;
 using TileStories.Card;
 using TileStories.Data;
 using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
@@ -289,6 +290,7 @@ namespace TileStories.Editor.Tests
                 if (f.FieldType == typeof(bool)) edits.Add((f.Name, s => f.SetValue(s, !(bool)f.GetValue(s))));
                 else if (f.FieldType == typeof(string)) edits.Add((f.Name, s => f.SetValue(s, "Wall/CardMedia")));
                 else if (f.FieldType == typeof(List<string>)) edits.Add((f.Name, s => f.SetValue(s, new List<string> { "pt", "en", "es" })));
+                else if (f.FieldType == typeof(WallLanguages)) edits.Add((f.Name, s => f.SetValue(s, WallLanguageRule.Of("pt", "en", "es"))));
                 else if (f.FieldType == typeof(List<BlockKindSetting>)) edits.Add((f.Name, s => s.kinds.Add(new BlockKindSetting { kind = "header", default_variant = "compact" })));
                 else if (f.FieldType == typeof(List<CardStringEntry>)) edits.Add((f.Name, s => POIEditorToolWindow.SetCardTextOverride(s, CardStrings.Keys.Close, "pt", "Sair")));
                 else if (f.FieldType == typeof(List<GlossaryEntry>)) edits.Add((f.Name, s => s.glossary.Add(new GlossaryEntry { term = "keep" })));
@@ -353,8 +355,8 @@ namespace TileStories.Editor.Tests
                     edits.Add((f.Name, s => s.locate.style = CardOptions.LocateGlassPing));
                 else Assert.Fail("no edit for card_settings field " + f.Name);
             }
-            Assert.AreEqual(11 + 1 + 11 + 20 + 3, edits.Count,
-                "every card_settings field (walked by reflection) has an edit: 11 wall-level (sections the 10th, locate the 11th) + 1 components + 11 container (blocks the 11th) + 20 navigation (bar the 20th) + 3 demo card");
+            Assert.AreEqual(10 + 1 + 11 + 20 + 3, edits.Count,
+                "every card_settings field (walked by reflection) has an edit: 10 wall-level (langs, sections and locate among them) + 1 components + 11 container (blocks the 11th) + 20 navigation (bar the 20th) + 3 demo card");
 
             foreach (var (name, change) in edits)
             {
@@ -510,7 +512,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator EveryLanguage_GetsItsOwnRow()
         {
             var config = TwoPoiConfig();
-            config.card_settings.languages = new List<string> { "en", "pt", "es" };
+            config.card_settings.langs = WallLanguageRule.Of("en", "pt", "es");
             config.pois[0].card.blocks.Add(new BlockInstanceData { key = "block_1", kind = BuiltInBlocks.HeaderKind });
             _window = new PoiEditorWindowHost(config, "_showCardContainer");
             OpenPoiCardContent("poi_1");
@@ -534,7 +536,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator TheHeroMotionRow_ShowsForImageParallaxOnly_WithItsHelp()
         {
             var config = TwoPoiConfig();
-            config.card_settings.languages = new List<string> { "en" };
+            config.card_settings.langs = WallLanguageRule.Of("en");
             config.pois[0].card.blocks.Add(new BlockInstanceData { key = "block_1", kind = BuiltInBlocks.HeaderKind, variant = BuiltInBlocks.HeaderImageParallax });
             _window = new PoiEditorWindowHost(config, "_showCardContainer");
             OpenPoiCardContent("poi_1");
@@ -607,7 +609,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator TheEmphasisRow_IsDrawnOnAnOpenBlock_APickIsAnEdit_AndCtrlZUndoesIt()
         {
             var config = TwoPoiConfig();
-            config.card_settings.languages = new List<string> { "en" };
+            config.card_settings.langs = WallLanguageRule.Of("en");
             config.pois[0].card.blocks.Add(new BlockInstanceData { key = "block_1", kind = BuiltInBlocks.SourcesKind, variant = BuiltInBlocks.SourcesWithConfidence });
             _window = new PoiEditorWindowHost(config, "_showCardContainer");
             OpenPoiCardContent("poi_1");
@@ -635,7 +637,7 @@ namespace TileStories.Editor.Tests
             const string longTitle = "The Royal Ribeira Palace and its Great Earthquake Ruins";
             Assert.GreaterOrEqual(HeroTitleMeasure.Lines(longTitle), HeroTitleFitRule.NoticeAtLines, "precondition: the title needs 3+ lines in the real face");
             var config = TwoPoiConfig();
-            config.card_settings.languages = new List<string> { "en" };
+            config.card_settings.langs = WallLanguageRule.Of("en");
             var header = new BlockInstanceData { key = "block_1", kind = BuiltInBlocks.HeaderKind, variant = BuiltInBlocks.HeaderImageParallax };
             header.fields.Add(new BlockFieldValue { key = BuiltInBlocks.HeaderImageField, asset = "images/castle_hero.png" });
             header.fields.Add(new BlockFieldValue { key = BlockStackBuilder.HeaderTitleField, text = new List<LocalizedEntry> { new() { lang = "en", value = longTitle } } });
@@ -665,7 +667,7 @@ namespace TileStories.Editor.Tests
             var config = TwoPoiConfig();
             config.pois[0].card.blocks.Add(new BlockInstanceData { key = "block_1", kind = BuiltInBlocks.RichTextKind, variant = BuiltInBlocks.RichTextSections });
             // - one language keeps every row inside the host window (rows per language: EveryLanguage_GetsItsOwnRow)
-            config.card_settings.languages = new List<string> { "en" };
+            config.card_settings.langs = WallLanguageRule.Of("en");
             _window = new PoiEditorWindowHost(config, "_showCardContainer");
             OpenPoiCardContent("poi_1");
             var foldouts = (Dictionary<string, bool>)typeof(POIEditorToolWindow).GetField("_cardBlockFoldouts", Instance).GetValue(_window.Editor);
@@ -714,7 +716,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator AChoiceField_IsAPopupOfTheOptionLabels_DrawingNeverWrites_AStaleValueIsKept_AndAPickIsUndoable()
         {
             var config = TwoPoiConfig();
-            config.card_settings.languages = new List<string> { "en" };
+            config.card_settings.langs = WallLanguageRule.Of("en");
             var block = new BlockInstanceData { key = "block_1", kind = BuiltInBlocks.SourcesKind, variant = BuiltInBlocks.SourcesWithConfidence };
             POIEditorToolWindow.SetChoiceValue(block, BuiltInBlocks.SourcesStatusField, "checked");
             config.pois[0].card.blocks.Add(block);
@@ -749,7 +751,7 @@ namespace TileStories.Editor.Tests
             string dir = Path.GetFullPath("Temp/__FieldVisibilityTests");
             Directory.CreateDirectory(dir);
             var config = TwoPoiConfig();
-            config.card_settings.languages = new List<string> { "en" };
+            config.card_settings.langs = WallLanguageRule.Of("en");
             // - a Place In AR block with a Height authored earlier (80 cm) and no Scale Mode: Real Size, the field's default
             var ar = new BlockInstanceData { key = "block_1", kind = BuiltInBlocks.PlaceInArKind, display = CardOptions.DisplayInline };
             ar.fields.Add(new BlockFieldValue { key = BuiltInBlocks.PlaceInArHeightField, number = 80f });
@@ -905,7 +907,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator ACollapsedBlockRow_ShowsItsSummaryInsideTheRow_CutToFit_AtEveryWidth_AndAnOpenRowShowsNone()
         {
             var config = TwoPoiConfig();
-            config.card_settings.languages = new List<string> { "en", "pt" };
+            config.card_settings.langs = WallLanguageRule.Of("en", "pt");
             var shortOne = new BlockInstanceData { key = "block_1", kind = BuiltInBlocks.RichTextKind, display = CardOptions.DisplayInline };
             shortOne.fields.Add(Text(BlockKindDefinition.HeadingField, ("en", "Tiles")));
             var longOne = new BlockInstanceData { key = "block_2", kind = BuiltInBlocks.RichTextKind, display = CardOptions.DisplayInline };
@@ -918,7 +920,7 @@ namespace TileStories.Editor.Tests
             float rightMargin = (float)typeof(POIEditorToolWindow).GetField("AddButtonRowRightMargin", Static).GetRawConstantValue();
             float rowMax = (float)typeof(POIEditorToolWindow).GetField("CardBlockRowMaxWidth", Static).GetRawConstantValue();
             var style = EditorStyles.miniLabel;
-            string first = POIEditorToolWindow.FirstLanguageOf(config.card_settings.languages);
+            string first = POIEditorToolWindow.FirstLanguageOf(WallLanguageRule.Codes(config.card_settings.langs));
 
             // - the widest the screen lets the host be (the OS clamps it), then the default and the narrow window
             foreach (float width in new[] { _window.Width, 880f, 620f })
@@ -985,7 +987,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator AColourField_RealTypingOfAHexCode_TheCardShowsIt_AnInvalidOneIsKeptWithAWarning_AndCtrlZ()
         {
             var config = TwoPoiConfig();
-            config.card_settings.languages = new List<string> { "en" };
+            config.card_settings.langs = WallLanguageRule.Of("en");
             var block = new BlockInstanceData { key = "block_1", kind = BuiltInBlocks.SwatchesKind };
             config.pois[0].card.blocks.Add(block);
             _window = new PoiEditorWindowHost(config, "_showCardContainer");
@@ -1028,7 +1030,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator AToggleField_ARealClickTurnsItOn_TheCardReadsIt_DrawingNeverWrites_AndCtrlZ()
         {
             var config = TwoPoiConfig();
-            config.card_settings.languages = new List<string> { "en" };
+            config.card_settings.langs = WallLanguageRule.Of("en");
             config.pois[0].card.blocks.Add(new BlockInstanceData { key = "block_1", kind = BuiltInBlocks.TimelineKind });
             _window = new PoiEditorWindowHost(config, "_showCardContainer");
             OpenPoiCardContent("poi_1");
@@ -1056,7 +1058,7 @@ namespace TileStories.Editor.Tests
             var config = TwoPoiConfig();
             config.pois[0].has_status = true;
             config.pois[1].has_status = true;
-            config.card_settings.languages = new List<string> { "en" };
+            config.card_settings.langs = WallLanguageRule.Of("en");
             var block = new BlockInstanceData { key = "block_1", kind = BuiltInBlocks.ComparePointsKind };
             POIEditorToolWindow.SetChoiceValue(block, BuiltInBlocks.ComparePointsOtherField, "poi_9");
             config.pois[0].card.blocks.Add(block);
@@ -1105,7 +1107,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator ABlockRefField_ListsTheOtherBlocksByName_AStaleKeyIsKeptAndWarned_APickIsUndoable_AndCtrlZ()
         {
             var config = TwoPoiConfig();
-            config.card_settings.languages = new List<string> { "en" };
+            config.card_settings.langs = WallLanguageRule.Of("en");
             var actions = new BlockInstanceData { key = "block_2", kind = BuiltInBlocks.ActionsKind, variant = BuiltInBlocks.ActionsPillRow, display = CardOptions.DisplayInline };
             var showOnWall = new BlockItemData();
             POIEditorToolWindow.SetItemChoiceValue(showOnWall, BuiltInBlocks.ActionsActionField, BuiltInBlocks.ActionShowOnWall);
@@ -1125,7 +1127,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("block_9", POIEditorToolWindow.ItemChoiceValue(ActionsRowOfPoi1(0), BuiltInBlocks.ActionsTargetField), "the deleted key is kept, never rewritten by drawing");
 
             var poi = _window.Config.pois[0];
-            var stale = POIEditorToolWindow.BlockRefOptions(poi, poi.card.blocks[1], "block_9", config.card_settings.languages);
+            var stale = POIEditorToolWindow.BlockRefOptions(poi, poi.card.blocks[1], "block_9", WallLanguageRule.Codes(config.card_settings.langs));
             CollectionAssert.AreEqual(new[] { "(none)", "1. Rich Text: The story of the keep.", "3. Rich Text: Second text", "(a deleted block)" }, stale.Labels,
                 "the other blocks in Card Content order, by row number, kind and first words; the block itself is not offered; the key never shown");
             Assert.AreEqual(3, stale.SelectedIndex, "the deleted pick stays selected");
@@ -1159,7 +1161,7 @@ namespace TileStories.Editor.Tests
         {
             var config = ShippedConfig();
             var lamp = config.pois.Single(p => p.id == "lamp");
-            var languages = config.card_settings.languages;
+            var languages = WallLanguageRule.Codes(config.card_settings.langs);
             var built = BlockStackBuilder.Build(lamp, config.card_settings, BlockRegistry.Shared, config.pois);
             var holder = lamp.card.blocks.Single(b => b.key == "block_18");
             var label = BuiltInBlocks.Actions.Field(BuiltInBlocks.ActionsItemsField).ItemFields.Single(f => f.Key == BuiltInBlocks.ActionsTargetField).Label;
@@ -1238,7 +1240,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator AnAssetField_ARealDropOfAPictureInTheMediaFolder_StoresItsPathThere_OutsideTheFolderIsKeptWithAReason_AndCtrlZ()
         {
             var config = TwoPoiConfig();
-            config.card_settings.languages = new List<string> { "en" };
+            config.card_settings.langs = WallLanguageRule.Of("en");
             config.card_settings.media_resources_path = MediaFolder;
             var block = new BlockInstanceData { key = "block_1", kind = BuiltInBlocks.ZoomImageKind };
             config.pois[0].card.blocks.Add(block);
@@ -1290,7 +1292,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator AnAssetFieldWithADefault_ClearDefaultSitsInsideTheRow_ARealClickClearsIt_PickDefaultTakesItsPlace_AndCtrlZ()
         {
             var config = TwoPoiConfig();
-            config.card_settings.languages = new List<string> { "en" };
+            config.card_settings.langs = WallLanguageRule.Of("en");
             config.card_settings.media_resources_path = MediaFolder;
             var block = new BlockInstanceData { key = "block_1", kind = BuiltInBlocks.ZoomImageKind };
             block.fields.Add(new BlockFieldValue { key = BuiltInBlocks.ZoomImageImageField, asset = MediaPathRule.PathForDefaultKey("azulejo_detail") });
@@ -1324,7 +1326,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator TheAudioGuideRows_RealDropsOfARealClipAndItsCaptions_StoreTheirPaths_TheWrongKindIsNotTaken_AndCtrlZ()
         {
             var config = TwoPoiConfig();
-            config.card_settings.languages = new List<string> { "en" };
+            config.card_settings.langs = WallLanguageRule.Of("en");
             config.card_settings.media_resources_path = MediaFolder;
             config.pois[0].card.blocks.Add(new BlockInstanceData { key = "block_1", kind = BuiltInBlocks.AudioGuideKind });
             _window = new PoiEditorWindowHost(config, "_showCardContainer");
@@ -1381,7 +1383,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator APerLanguageMediaField_HasARowPerOtherLanguage_ARealDropStoresThatLanguagesFile_AndTheCardReadsIt()
         {
             var config = TwoPoiConfig();
-            config.card_settings.languages = new List<string> { "en", "pt" };
+            config.card_settings.langs = WallLanguageRule.Of("en", "pt");
             config.card_settings.media_resources_path = MediaFolder;
             config.pois[0].card.blocks.Add(new BlockInstanceData { key = "block_1", kind = BuiltInBlocks.AudioGuideKind });
             config.pois[0].card.blocks.Add(new BlockInstanceData { key = "block_2", kind = BuiltInBlocks.VideoKind });
@@ -1647,7 +1649,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator AHotspotSpotsOpensBlock_IsOptional_BlankIsNotWarned_AStaleKeyIs_AndAPickIsUndoneByCtrlZ()
         {
             var config = TwoPoiConfig();
-            config.card_settings.languages = new List<string> { "en" };
+            config.card_settings.langs = WallLanguageRule.Of("en");
             var hotspot = new BlockInstanceData { key = "block_2", kind = BuiltInBlocks.HotspotImageKind, variant = BuiltInBlocks.HotspotNumbered, display = CardOptions.DisplayInline };
             var blank = new BlockItemData();
             var staleRow = new BlockItemData();
@@ -1672,7 +1674,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("block_9", POIEditorToolWindow.ItemChoiceValue(SpotRow(1), BuiltInBlocks.HotspotOpensBlockField), "the deleted key is kept, never rewritten by drawing");
 
             var poi = _window.Config.pois[0];
-            var options = POIEditorToolWindow.BlockRefOptions(poi, poi.card.blocks[1], "block_9", config.card_settings.languages);
+            var options = POIEditorToolWindow.BlockRefOptions(poi, poi.card.blocks[1], "block_9", WallLanguageRule.Codes(config.card_settings.langs));
             CollectionAssert.AreEqual(new[] { "(none)", "1. Rich Text: The story of the keep.", "3. Rich Text: Second text", "(a deleted block)" }, options.Labels,
                 "the same popup as an Open Block action's: the other blocks by row number, kind and first words");
 
@@ -1857,7 +1859,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator ANumberField_ShowsItsDefaultWithoutWriting_ARealSliderClickStoresAValue_AndCtrlZ()
         {
             var config = TwoPoiConfig();
-            config.card_settings.languages = new List<string> { "en" };
+            config.card_settings.langs = WallLanguageRule.Of("en");
             var block = new BlockInstanceData { key = "block_1", kind = BuiltInBlocks.BeforeAfterKind };
             config.pois[0].card.blocks.Add(block);
             _window = new PoiEditorWindowHost(config, "_showCardContainer");
@@ -1888,7 +1890,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator AHotspotSpotRow_AcrossAndDownAreRealSliders_DrawingNeverWrites_AClickPlacesTheSpot_AndCtrlZ()
         {
             var config = TwoPoiConfig();
-            config.card_settings.languages = new List<string> { "en" };
+            config.card_settings.langs = WallLanguageRule.Of("en");
             var block = new BlockInstanceData { key = "block_1", kind = BuiltInBlocks.HotspotImageKind };
             var spots = new BlockFieldValue { key = BuiltInBlocks.HotspotItemsField };
             spots.items.Add(new BlockItemData { fields = new List<BlockItemFieldValue>
@@ -1936,7 +1938,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator TheReadingTimeRow_IsOnATextBlock_NotOnAudioVideoOrTheHeader_AndARealClickIsUndoneByCtrlZ()
         {
             var config = TwoPoiConfig();
-            config.card_settings.languages = new List<string> { "en" };
+            config.card_settings.langs = WallLanguageRule.Of("en");
             var audio = new BlockInstanceData { key = "block_2", kind = BuiltInBlocks.AudioGuideKind, variant = BuiltInBlocks.AudioGuidePlayer, display = CardOptions.DisplayInline };
             var video = new BlockInstanceData { key = "block_3", kind = BuiltInBlocks.VideoKind, variant = BuiltInBlocks.VideoInline, display = CardOptions.DisplayInline };
             var header = new BlockInstanceData { key = "block_4", kind = BuiltInBlocks.HeaderKind, variant = BuiltInBlocks.HeaderTextOnly, display = CardOptions.DisplayInline };
@@ -2002,7 +2004,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator TheRepeatedActionWarning_IsDrawnUnderEveryBlockThatOffersTheAction_RealDeletesClearIt_AndCtrlZBringsItBack()
         {
             var config = TwoPoiConfig();
-            config.card_settings.languages = new List<string> { "en" };
+            config.card_settings.langs = WallLanguageRule.Of("en");
             var blocks = config.pois[0].card.blocks;
             blocks.Add(new BlockInstanceData { key = "block_1", kind = BuiltInBlocks.ShowOnWallKind, display = CardOptions.DisplayInline });
             var circles = ActionsWithRows(BuiltInBlocks.ActionsCircles, 1);
@@ -2046,7 +2048,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator KeepModelOnSwitch_TheBlockRowIsDrawnOff_ARealClickTicksIt_AndUnderALibraryDefaultOnItShowsTicked_ARealClickStoresFalse()
         {
             var config = TwoPoiConfig();
-            config.card_settings.languages = new List<string> { "en" };
+            config.card_settings.langs = WallLanguageRule.Of("en");
             var block = new BlockInstanceData { key = "block_1", kind = BuiltInBlocks.PlaceInArKind, display = CardOptions.DisplayInline };
             config.pois[0].card.blocks.Add(block);
             _window = new PoiEditorWindowHost(config, "_showCardContainer");
@@ -2123,7 +2125,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator TheDialogueWarning_NamesTheHiddenReplyAndTheChoiceToFill_RealTypingInThatChoiceClearsIt_AndCtrlZBringsItBack()
         {
             var config = TwoPoiConfig();
-            config.card_settings.languages = new List<string> { "en" };
+            config.card_settings.langs = WallLanguageRule.Of("en");
             BlockItemFieldValue Text(string key, string value) => new() { key = key, text = new List<LocalizedEntry> { new() { lang = "en", value = value } } };
             var line = new BlockItemData { fields = new List<BlockItemFieldValue>
             {
@@ -2267,51 +2269,21 @@ namespace TileStories.Editor.Tests
             Assert.IsEmpty(DevFeatureBuildGuard.ActiveMessages(_window.Config, developmentBuild: true));
         }
 
+        // The Test foldout has no Preview Language row any more: the scope bar's Language pick previews the running app; the build guard
+        // watches no language
         [UnityTest]
-        public IEnumerator PreviewLanguage_DrawsWithTwoLanguages_StoresOnlyANonDefaultPick_UndoesAndIsSeenByTheBuildGuard()
+        public IEnumerator TheTestFoldout_HasNoPreviewLanguageRow_AndTheBuildGuardWatchesNoLanguage()
         {
             var config = ShippedConfig();
-            config.wall_id = "preview_language_test_" + Guid.NewGuid().ToString("N");
-            var profile = TileStories.AppShell.AppProfileHost.Service;
-            try
-            {
-                config.card_settings.languages = new List<string> { "en", "pt" };
-                _window = new PoiEditorWindowHost(config, "_showCardContainer");
-                OpenTab("card");
-                yield return _window.WaitForRepaint();
-                // - a popup row reports no rect to probe (its native menu cannot be clicked either): the capture of the real window shows the row
-                _window.RectOf("Card state reset#0");
-                Assert.AreEqual("", _window.Config.card_settings.preview_language, "default: the wall's first language, nothing stored");
-                Assert.IsFalse(_window.Unsaved, "drawing the row writes nothing");
-                Assert.IsEmpty(DevFeatureBuildGuard.ActiveMessages(_window.Config, developmentBuild: true));
-
-                // - a visitor tap saved Portuguese earlier: picking the preview forgets it, or the card would keep showing the tap's pick
-                profile.Set(ProfileService.Lang, "pt", ProfileService.SettingsSource);
-                Assert.AreEqual("pt", profile.Profile.lang, "precondition: the visitor's profile holds the tap");
-                InMutationScope(() => _window.Editor.SetCardPreviewLanguage("pt"));
-                yield return _window.WaitForRepaint();
-                Assert.AreEqual("pt", _window.Config.card_settings.preview_language, "a non-default pick is stored");
-                Assert.IsFalse(DeviceStateStore.Current.TryGet(ProfileService.Key(ProfileService.Lang), out _), "the earlier tap's language is forgotten");
-                Assert.AreEqual("pt", CardLanguageRule.Shown(_window.Config.card_settings.languages, profile.Profile.lang, _window.Config.card_settings.preview_language, true),
-                    "the card now opens in the preview language");
-                var guard = DevFeatureBuildGuard.ActiveMessages(_window.Config, developmentBuild: true);
-                Assert.AreEqual(1, guard.Count, "a preview left in the config is a developer view the build guard watches");
-                StringAssert.Contains("Preview Language", guard[0]);
-                Assert.IsEmpty(DevFeatureBuildGuard.ActiveMessages(_window.Config, developmentBuild: false), "a release build ignores it");
-
-                InMutationScope(() => _window.Editor.SetCardPreviewLanguage("en"));
-                Assert.AreEqual("", _window.Config.card_settings.preview_language, "picking the first language again stores the default, not 'en'");
-                Assert.IsEmpty(DevFeatureBuildGuard.ActiveMessages(_window.Config, developmentBuild: true));
-
-                yield return _window.PressUndo();
-                Assert.AreEqual("pt", _window.Config.card_settings.preview_language, "Ctrl+Z: the preview is back");
-                yield return _window.PressUndo();
-                Assert.AreEqual("", _window.Config.card_settings.preview_language, "Ctrl+Z: the default is back");
-            }
-            finally
-            {
-                profile.Set(ProfileService.Lang, "", ProfileService.BarSource);
-            }
+            config.card_settings.langs = WallLanguageRule.Of("en", "pt");
+            _window = new PoiEditorWindowHost(config, "_showCardContainer");
+            OpenTab("card");
+            yield return _window.WaitForRepaint();
+            _window.RectOf("Card state reset#0");
+            Assert.IsNull(typeof(POIEditorToolWindow).GetMethod("SetCardPreviewLanguage", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public),
+                "no preview of its own: the bar's Language pick previews");
+            Assert.IsFalse(_window.Unsaved, "drawing the Test rows writes nothing");
+            Assert.IsEmpty(DevFeatureBuildGuard.ActiveMessages(_window.Config, developmentBuild: true), "no developer language left to warn about");
         }
 
         [Test]
@@ -2475,7 +2447,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator KnowledgeCheckRows_RealClicksAddARowAndTypeItsQuestionAndExplanation_AndTheRowSaysWhatIsMissing()
         {
             var config = TwoPoiConfig();
-            config.card_settings.languages = new List<string> { "en" };
+            config.card_settings.langs = WallLanguageRule.Of("en");
             config.pois[0].card.blocks.Add(new BlockInstanceData { key = "block_1", kind = BuiltInBlocks.KnowledgeCheckKind, variant = BuiltInBlocks.KnowledgeCheckMultipleChoice });
             _window = new PoiEditorWindowHost(config, "_showCardContainer");
             OpenPoiCardContent("poi_1");

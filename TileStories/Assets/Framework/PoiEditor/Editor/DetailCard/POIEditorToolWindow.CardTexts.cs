@@ -8,6 +8,7 @@ using UnityEditor;
 using UnityEngine;
 using TileStories.Data;
 using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Editor
 {
@@ -26,7 +27,7 @@ namespace TileStories.Editor
         {
             var s = _config.card_settings;
             var table = FrameworkCardStrings();
-            var languages = s.languages;
+            var languages = WallLanguageRule.Codes(s.langs);
             if (table == null)
                 EditorGUILayout.HelpBox(CardTextsMissingNote, MessageType.Warning);
             else if (languages == null || languages.Count == 0)

@@ -347,15 +347,19 @@
     margin-bottom: var(--ts-space-1);
 }
 
+/* a choice grows from its own words (a language's own name can be long: "Português (Portugal)"); too long for one row, the
+   choices wrap, each still a full pill */
 .card-settings__row {
     flex-direction: row;
+    flex-wrap: wrap;
 }
 
 .card-settings__choice {
     flex-grow: 1;
-    flex-basis: 0;
+    flex-basis: auto;
     height: var(--ts-touch-target);
-    margin: 0 var(--ts-space-1) 0 0;
+    padding: 0 var(--ts-space-3);
+    margin: 0 var(--ts-space-1) var(--ts-space-1) 0;
     font-size: var(--ts-size-body);
     color: var(--ts-ink);
     background-color: var(--ts-surface-2);

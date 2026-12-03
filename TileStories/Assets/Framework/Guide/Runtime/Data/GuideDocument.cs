@@ -35,6 +35,7 @@ namespace TileStories.Data
         public LiveVoiceSettings live = new LiveVoiceSettings();
 
         // The device voice per language ({key: lang, value: the voice's name}; none = the best for the accent)
+        [Scoped(ScopeDimension.Lang)]
         public List<ScopeCell> device = new List<ScopeCell>();
 
         // A line with no recording (row a-line-with-no-recording): "voice" (live, then the device) | "silent" (the words by time)

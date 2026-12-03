@@ -31,6 +31,8 @@ namespace TileStories.Tests
             Assert.IsNotNull(Session.Config, "precondition: the wall's data loaded");
             _output = new ManualAudioOutput();
             _voice.UseOutput(_output);
+            // - the reference line is Fun's; LivingRoom's visitor starts as Expert (this test's own visitor state)
+            AppProfile.Service.Set(ProfileService.Audience, "fun", ProfileService.StudySource);
         }
 
         private IEnumerator Speak()
@@ -55,6 +57,19 @@ namespace TileStories.Tests
             Assert.AreEqual("Hi!", _voice.Caption.WordLabels[0].text);
             Assert.AreEqual(DisplayStyle.Flex, _voice.Caption.resolvedStyle.display);
             CollectionAssert.IsEmpty(Said(), "nothing is said before the clip moves");
+        }
+
+        // The step says the visitor's audience's cell: Expert's words for an Expert, never Fun's
+        [UnityTest]
+        public IEnumerator TheStep_SaysTheVisitorsAudiencesWords()
+        {
+            AppProfile.Service.Set(ProfileService.Audience, "expert", ProfileService.StudySource);
+            var step = TileStories.Guide.TourLineRule.FirstToured(Session.Config.pois).tour.steps[0];
+            string expert = step.text.FirstOrDefault(c => c.key.EndsWith("|expert"))?.value;
+            Assume.That(!string.IsNullOrEmpty(expert), "the reference step has Expert's words");
+            yield return _voice.PlayFirstStep();
+            Assert.AreNotEqual(FunLine, _voice.Line, "an Expert never hears Fun's line");
+            Assert.AreEqual(expert.Replace(TileStories.Guide.TourLineRule.NameSlot, "Azu").Trim(), _voice.Line, "Expert's cell is said");
         }
 
         [UnityTest]
@@ -90,7 +105,9 @@ namespace TileStories.Tests
             document.rootVisualElement.Add(panel);
             yield return null;
             yield return null;
-            yield return CardTestInput.Tap(panel.panel, panel.TourStepButton.worldBound.center);
+            // - the panel scrolls (its Study section came first in M2a1): the button is brought into the panel's view, as a finger
+            //   scrolls to it, then tapped
+            yield return CardTestInput.TapInView(panel.Q<ScrollView>("dev-settings-scroll"), panel.TourStepButton);
             for (int i = 0; i < 240 && (_voice.Player == null || !_voice.Player.IsSpeaking); i++) yield return null;
             Assert.IsTrue(_voice.Player.IsSpeaking, "a real tap on Play the tour's first step starts the line");
             Assert.AreEqual(FunLine, _voice.Line);

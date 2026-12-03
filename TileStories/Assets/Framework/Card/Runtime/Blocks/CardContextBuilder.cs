@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using TileStories.Data;
 using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Card
 {
@@ -10,14 +11,6 @@ namespace TileStories.Card
     // media source, the visitor's saved state, the audio / video / preview / AR owners) and hands those in.
     public static class CardContextBuilder
     {
-        // The language a wall's card shows (the visitor's pick, else the developer's preview where the build allows it, else the wall's
-        // first language) and the one its missing texts read: always the wall's FIRST language, never the shown one (that is no fallback)
-        public static (string Shown, string Fallback) Languages(CardSettings settings, string visitorPick, bool previewAllowed)
-        {
-            var languages = settings?.languages;
-            return (CardLanguageRule.Shown(languages, visitorPick, settings?.preview_language, previewAllowed), CardLanguageRule.Fallback(languages));
-        }
-
         // Whether a host whose media source reads `currentRoot` (null: none yet) needs a new one for the wall's Media Folder (compared the
         // way ResourcesMediaSource stores it: trimmed, no slashes at the ends)
         public static bool NeedsMediaSource(string currentRoot, CardSettings settings) =>
@@ -31,7 +24,8 @@ namespace TileStories.Card
         {
             var context = hostParts ?? new BlockBindContext();
             settings ??= new CardSettings();
-            string fallback = CardLanguageRule.Fallback(settings.languages);
+            // - the language its missing texts read: the wall's fallback (the resolved pick's), never the shown one
+            string fallback = WallLanguageRule.Fallback(settings.langs);
             context.Poi = poi;
             context.Taxonomy = taxonomy;
             context.Settings = settings;

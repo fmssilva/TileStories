@@ -55,7 +55,7 @@ namespace TileStories.AppShell
             new Entry(typeof(VisitorReset), VisitorReset.ResetStaticState, "Done"),
             // - the visitor's profile service and the device's appearance port (composed at boot), the data it resolves from
             new Entry(typeof(AppProfile), AppProfile.ResetStaticState, "Service", "Device"),
-            new Entry(typeof(AppProfileHost), AppProfileHost.ResetStaticState, "_design", "_profiles"),
+            new Entry(typeof(AppProfileHost), AppProfileHost.ResetStaticState, "_design", "_profiles", "_langs"),
             // - the Editor's voice stand-in and a warn-once flag
             new Entry(typeof(DebugTranscriber), DebugTranscriber.ResetStaticState, "EditorPhrase"),
             new Entry(typeof(VoiceActivityIndicatorView), VoiceActivityIndicatorView.ResetStaticState, "s_unknownStyleLogged"),

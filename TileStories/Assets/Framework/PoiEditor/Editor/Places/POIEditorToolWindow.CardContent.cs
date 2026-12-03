@@ -11,6 +11,8 @@ using UnityEditor;
 using UnityEngine;
 using TileStories.Card;
 using TileStories.Data;
+using TileStories.Wall;
+using System.Linq;
 
 namespace TileStories.Editor
 {
@@ -117,7 +119,7 @@ namespace TileStories.Editor
                         summaryRect = DrawStoryValidationStatus(summaryRect, BlockSurfaces.RowsToValidate(block, definition), i);
                     if (!open && definition != null && Event.current.type == EventType.Repaint)
                     {
-                        string summary = BlockSummaryRule.FirstWords(block, definition, FirstLanguageOf(settings.languages), FirstLanguageOf(settings.languages));
+                        string summary = BlockSummaryRule.FirstWords(block, definition, FirstLanguageOf(WallLanguageRule.Codes(settings.langs)), FirstLanguageOf(WallLanguageRule.Codes(settings.langs)));
                         string shown = FitWithEllipsis(summary, summaryRect.width, EditorStyles.miniLabel);
                         GUI.Label(summaryRect, new GUIContent(shown, summary), EditorStyles.miniLabel);
                         if (shown.Length > 0) ReportTableCellRect("Card block summary", i, summaryRect);
@@ -138,7 +140,7 @@ namespace TileStories.Editor
                         EditorGUILayout.HelpBox(warning, MessageType.Warning);
                         ReportTableCellRect("Card block warning", i);
                     }
-                    foreach (string warning in CardRepeatedActionWarnings(block, repeatedActions, poi, settings.languages))
+                    foreach (string warning in CardRepeatedActionWarnings(block, repeatedActions, poi, WallLanguageRule.Codes(settings.langs)))
                     {
                         EditorGUILayout.HelpBox(warning, MessageType.Warning);
                         ReportTableCellRect("Card repeated action warning", i);
@@ -288,10 +290,10 @@ namespace TileStories.Editor
                 warnings.Add(CardHeaderNeedsPictureText(variant));
             // - a hero title of 3+ lines on a phone, per language (the hero's own face and size; the picture looks only: there the words
             //   sit over the picture and every extra line pushes it out of view at Half)
-            if (definition.Key == BuiltInBlocks.HeaderKind && BuiltInBlocks.HeaderShowsPicture(variant, block) && settings?.languages != null)
-                foreach (string language in settings.languages)
+            if (definition.Key == BuiltInBlocks.HeaderKind && BuiltInBlocks.HeaderShowsPicture(variant, block) && settings != null)
+                foreach (string language in WallLanguageRule.Codes(settings.langs))
                 {
-                    string title = new BlockFieldReader(block, language, FirstLanguageOf(settings.languages)).Text(BlockStackBuilder.HeaderTitleField);
+                    string title = new BlockFieldReader(block, language, FirstLanguageOf(WallLanguageRule.Codes(settings.langs))).Text(BlockStackBuilder.HeaderTitleField);
                     if (title.Length == 0) title = poi?.name ?? "";
                     int lines = HeroTitleMeasure.Lines(title);
                     if (HeroTitleFitRule.NeedsNotice(lines)) warnings.Add(CardHeroTitleLinesText(language, title, lines));

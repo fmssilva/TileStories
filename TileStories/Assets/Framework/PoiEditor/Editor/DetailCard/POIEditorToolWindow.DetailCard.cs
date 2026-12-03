@@ -14,6 +14,8 @@ using UnityEngine;
 using TileStories.Card;
 using TileStories.Data;
 using TileStories.Services;
+using TileStories.Wall;
+using System.Linq;
 
 namespace TileStories.Editor
 {
@@ -144,7 +146,6 @@ namespace TileStories.Editor
         private void DrawCardTestRows()
         {
             DrawCardStateResetRow();
-            DrawCardPreviewLanguageRow();
             DrawCardDemoRows();
         }
 
@@ -171,27 +172,6 @@ namespace TileStories.Editor
             ReportTableCellRect("Card gallery open", 0);
             HelpInfoButton.Draw("Open Gallery", CardGalleryHelp);
             EditorRowEnd();
-        }
-
-        // Developer-only: the language the card opens in while testing. Shown only with two or more languages; the default (the first one)
-        // is stored as "" so an untouched wall carries nothing
-        private void DrawCardPreviewLanguageRow()
-        {
-            var s = _config.card_settings;
-            var choices = CardLanguageRule.Choices(s.languages);
-            if (choices.Count < 2) return;
-            string shown = CardLanguageRule.Shown(s.languages, "", s.preview_language, previewAllowed: true);
-            string picked = DrawPopupField("Preview Language", shown, choices.ToArray(), choices.ToArray(), CardPreviewLanguageHelp, IndentLevel1);
-            if (picked != shown) SetCardPreviewLanguage(picked);
-        }
-
-        // Pick the preview language (the first language = the default, stored as ""), and forget the language an earlier tap on the chip
-        // put in the visitor's profile on this computer, so the card shows the pick at once (the visitor's own pick would win over it)
-        internal void SetCardPreviewLanguage(string language)
-        {
-            var s = _config.card_settings;
-            s.preview_language = language == CardLanguageRule.Fallback(s.languages) ? "" : language ?? "";
-            AppProfileHost.Service.Set(ProfileService.Lang, "", ProfileService.BarSource);
         }
 
         internal void SetCardDemoPoi(string poiId) => _config.card_settings.demo_card.poi_id = poiId ?? "";
@@ -226,19 +206,30 @@ namespace TileStories.Editor
                    ". The consent is asked again, with a new anonymous id. The wall's data is untouched.";
         }
 
-        // Languages: one comma-separated list (the first is the fallback); written only when the text changes
+        // Languages: one comma-separated list of the codes of 8.1's record (the first is the fallback); written only when the text
+        // changes (8.1 from rows replaces it, M2a3 part 4)
         private void DrawCardLanguagesRow(CardSettings s)
         {
-            var current = s.languages ?? new List<string>();
+            var current = WallLanguageRule.Codes(s.langs);
             DrawEditorRow(out float rowWidth, out _);
             EditorGUILayout.PrefixLabel("Languages");
             var edited = DrawKeywordListField(current, GUILayout.Width(Mathf.Max(40f, rowWidth - EditorGUIUtility.labelWidth - 36f)), GUILayout.ExpandWidth(false));
             ReportTableCellRect("Card languages", 0);
             HelpInfoButton.Draw("Languages", CardLanguagesHelp);
             EditorRowEnd();
-            if (!ReferenceEquals(edited, current)) s.languages = edited;
-            if (s.languages == null || s.languages.Count == 0)
+            if (!ReferenceEquals(edited, current)) SetCardLanguageCodes(s, edited);
+            if (WallLanguageRule.Codes(s.langs).Count == 0)
                 EditorGUILayout.HelpBox(CardNoLanguageNote, MessageType.Warning);
+        }
+
+        // The comma row's codes into the record: a kept code keeps its language (name, locale), a new one is named in its own words
+        // (LanguageNames), the order is the row's
+        internal static void SetCardLanguageCodes(CardSettings s, IReadOnlyList<string> codes)
+        {
+            var langs = s.langs ??= new WallLanguages();
+            var kept = langs.list ?? new List<WallLanguage>();
+            langs.list = (codes ?? new List<string>()).Select(c => c?.Trim()).Where(c => !string.IsNullOrEmpty(c)).Distinct()
+                .Select(c => kept.FirstOrDefault(l => l != null && l.code == c) ?? new WallLanguage { code = c, name = LanguageNames.Of(c) }).ToList();
         }
 
         // card_settings.kinds: one row per registered kind (framework and app kinds alike). Drawing never writes:

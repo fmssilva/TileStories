@@ -465,7 +465,7 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator InPortuguese_TheChipThePlayerAndTheMiniPlayerSpeakPortuguese()
         {
-            Live.languages = new List<string> { "pt", "en" };
+            Live.langs = WallLanguageRule.Of("pt", "en");
             yield return Select("lamp");
             // - the chip is the hero's Listen since _3.3 P4.4a: its words are the card's own (Ouvir + the Portuguese guide's length)
             Assert.AreEqual("2:08", Chip.Title.text, "the Portuguese narration's length on the pill");

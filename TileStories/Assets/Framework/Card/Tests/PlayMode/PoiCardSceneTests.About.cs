@@ -42,7 +42,7 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator InPortuguese_TheTextsAndTheGlossaryAreTheWallsPortuguese_AndARealTapOpensTheDefinition()
         {
-            LiveSettings.languages = new System.Collections.Generic.List<string> { "pt", "en" };
+            LiveSettings.langs = WallLanguageRule.Of("pt", "en");
             yield return OpenFull("lamp");
             var plain = Sheet.Stack.BoundViews.OfType<RichTextBlockView>().First();
             var first = plain.Body.Paragraphs[0];

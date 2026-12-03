@@ -19,9 +19,14 @@ namespace TileStories.Editor
 
         private static ThemeTable Table => ThemeController.TableOf(ThemeController.Load(ThemeController.DefaultThemeKey));
 
-        // The theme's knobs that hold a cell are declared fields that are set: the scope bar counts their empty cells
+        // The theme's knobs that hold a cell are declared fields that are set: the scope bar counts their empty cells (this
+        // provider alone: the generic one skips KnobCells)
         [InitializeOnLoadMethod]
-        private static void DeclareTheKnobs() => ScopeBar.FieldSources.Add(KnobFields);
+        private static void DeclareTheKnobs()
+        {
+            ScopeBar.FieldSources.Add(KnobFields);
+            ScopedFields.OwnProvider(typeof(KnobCells));
+        }
 
         public static IEnumerable<ScopeFieldValue> KnobFields(EditorPartContext ctx)
         {

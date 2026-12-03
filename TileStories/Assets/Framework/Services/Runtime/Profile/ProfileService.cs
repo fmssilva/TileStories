@@ -11,6 +11,9 @@ namespace TileStories.Services
     //     plain picks in force) or Resolved (the options, the theme's knobs, the motion); none reads the store.
     //   - The researcher's Adaptive Off gives every visitor the defaults: picks are stored but ignored, and no `profile change`
     //     is written; the switch is read at each resolve.
+    //   - The visitor's language is resolved with the rest (Language: LanguageRule.Resolve over the pick, the wall's languages and
+    //     the phone's, LanguageContext): one path for every domain. A wall whose languages changed under the service (a live push)
+    //     is resolved again on the next ask, without an event, as a swapped store is.
     // Plain C#: the store, the author's and the phone's side (ProfileContext), the theme's knobs and the switch are handed in and
     // read as they are at each resolve. The app's one is AppProfile.Service.
     public sealed class ProfileService
@@ -30,10 +33,13 @@ namespace TileStories.Services
         private readonly Func<string, string, IReadOnlyDictionary<string, string>> _knobsAt;
         private readonly Func<bool> _adaptive;
         private readonly Action<string> _logChange;
+        private readonly Func<LanguageContext> _languages;
 
         private ICardStateStore _resolvedFor;
+        private string _languagesFor;
         private VisitorProfile _profile;
         private ResolvedProfile _resolved;
+        private LanguagePick _language;
 
         // Raised once after each change, with the new result already resolved
         public event Action Changed;
@@ -42,13 +48,15 @@ namespace TileStories.Services
         public int Resolves { get; private set; }
 
         public ProfileService(Func<ICardStateStore> store, Func<ProfileContext> context,
-            Func<string, string, IReadOnlyDictionary<string, string>> knobsAt, Func<bool> adaptive = null, Action<string> logChange = null)
+            Func<string, string, IReadOnlyDictionary<string, string>> knobsAt, Func<bool> adaptive = null, Action<string> logChange = null,
+            Func<LanguageContext> languages = null)
         {
             _store = store ?? throw new ArgumentNullException(nameof(store));
             _context = context ?? throw new ArgumentNullException(nameof(context));
             _knobsAt = knobsAt;
             _adaptive = adaptive ?? (() => true);
             _logChange = logChange;
+            _languages = languages ?? (() => new LanguageContext());
         }
 
         public static string Key(string field) => ServicesSaveKeys.ProfilePrefix + field;
@@ -64,6 +72,16 @@ namespace TileStories.Services
         {
             get { Ensure(); return _resolved; }
         }
+
+        // The visitor's language: their pick when the wall has it, else the phone's when the wall has it (Opens in, Another region),
+        // else the wall's fallback; its locale, the fallback and why
+        public LanguagePick Language
+        {
+            get { Ensure(); return _language; }
+        }
+
+        // The visitor's options with their language: what a cell, a word and ShownRule read
+        public ScopeOptions Scope => Resolved.Options.ToScope(Language.Lang);
 
         // What the visitor picked, whatever the researcher's switch says: the stored fields over a new visitor's defaults
         public VisitorProfile Stored()
@@ -83,8 +101,12 @@ namespace TileStories.Services
             return p;
         }
 
-        // A new visitor's profile: each dimension's default option (the language follows the phone until the wall's Opens in has its record)
-        public VisitorProfile Defaults() => ProfileRule.Defaults(_context(), OpensIn.Phone, "");
+        // A new visitor's profile: each dimension's default option (the language: the phone's, or the fallback, by the wall's Opens in)
+        public VisitorProfile Defaults()
+        {
+            var languages = Languages();
+            return ProfileRule.Defaults(_context(), languages.OpensIn, languages.Fallback);
+        }
 
         // One pick ("" forgets the field: its default again). source says where from (settings, bar, tour, study): written to the
         // study as `profile change`, never for the study's own nor while Adaptive is off
@@ -126,16 +148,21 @@ namespace TileStories.Services
         // - a store swapped under the service (a test's own) is read on the next ask, without an event
         private void Ensure()
         {
-            if (_resolved == null || !ReferenceEquals(_resolvedFor, _store())) Resolve();
+            if (_resolved == null || !ReferenceEquals(_resolvedFor, _store()) || _languagesFor != Languages().Key()) Resolve();
         }
 
         private void Resolve()
         {
+            var languages = Languages();
             _resolvedFor = _store();
+            _languagesFor = languages.Key();
             _profile = _adaptive() ? Stored() : Defaults();
             _resolved = ProfileRule.Resolve(_profile, _context(), _knobsAt);
+            _language = LanguageRule.Resolve(_profile.lang, languages.Languages, languages.Fallback, languages.OpensIn, languages.Near, languages.Phone);
             Resolves++;
         }
+
+        private LanguageContext Languages() => _languages() ?? new LanguageContext();
 
         private static string Read(ICardStateStore store, string field, string fallback) =>
             store.TryGet(Key(field), out string value) && value != "" ? value : fallback;

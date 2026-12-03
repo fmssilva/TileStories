@@ -155,7 +155,7 @@ namespace TileStories.Tests
         public IEnumerator TheOpener_NamesItsFamily_WithItsBlocksAndMinutes_InBothLanguages_ItsWordsOnTheFilledPill(
             [Values("en", "pt")] string language)
         {
-            CardHost.Of(Session).CardSettings.languages = new List<string> { language, language == "en" ? "pt" : "en" };
+            CardHost.Of(Session).CardSettings.langs = WallLanguageRule.Of(language, language == "en" ? "pt" : "en");
             yield return Open("painting");
             var table = AssetDatabase.LoadAssetAtPath<CardStringTable>(FrameworkPaths.CardStrings).Entries();
             var words = new CardStrings(table, null, null, language, "en");
