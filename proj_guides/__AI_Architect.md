@@ -55,7 +55,7 @@ Architect only. Tech lead + the developer's only contact. A worker subagent code
   - Opus: the top rung: foundations others copy, plans, briefs, a new owner, cross-cutting refactor, 3D/AR/math/visual design;
   - Sonnet: pattern-following, fixes, Editor rows on a family drawer, fixtures, docs;
   - Haiku: mechanical, fully specified;
-  - Cost: tight briefs (verified file names, a short read-first list), rounds under ~350 k tokens, at most 2 workers at once, no planner when a brief exists, no idle lock waits; stop a worker that passes ~450 k.
+  - Cost: as much work in parallel as is safe, each piece done the cheapest way that still comes out right (correct, well organised, good design, wow): the lightest model that does it well, tight briefs (verified file names, a short read-first list), rounds under ~350 k tokens, no planner when a brief exists, no idle lock waits (lanes that need the heavy lock are staggered; pixel-free work fills the wait); stop a worker that passes ~450 k.
   - Feedback loop: a round that needed a fix pass for a thinking error → next similar round one rung up; two clean rounds → try one rung down.
   - effort Low mechanical · Medium default · High multi-fixture reds, layout/timing, visual tuning · Max after a failed High.
   - Yours: Opus Medium (reviews); Opus High (domain plans, hard calls).
