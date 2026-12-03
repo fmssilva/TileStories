@@ -3,6 +3,11 @@
 //               state (Start, the first pages, the camera refused, the wall's chrome, Explore, You, Settings, Help and about, the
 //               consent, the card at Half, a notice, the Mini player) carries its format's class; no word outside the screen or clipped
 //               by its box; every control at least 44 px both ways; no control or word under the device's safe area.
+// [entry]       the entry's look (round L2f; screen/start.js, feedback/feedback.js, guidance/present.js): Start's words in the mode's own ink
+//               on a band of the page's ground (light: dark words; dark: light words), the picture clear over at least a third of the
+//               screen; the consent a page of its own covering the screen, on the entry's backdrop, Yes and No the same width and every
+//               button on the screen in the four formats; its four lines short (under 100 characters, EN and PT); Hello, the camera's
+//               page, Choose and Who's exploring on the backdrop; Choose's Let's go on the screen with every question asked.
 // [unprompted]  the one manager (services/unprompted-plan.js, services/unprompted.js): the registry holds J section 9's things, each
 //               with its class, pacing, owner node and Unity owner; a system notice holds every offer back, a safety notice beats it,
 //               one at a time, the visitor's own answer holds them; the burst's order (notice, ask, look, time offer); the dock orders
@@ -16,7 +21,8 @@
 //               real clicks, one test a button: Create wall (disabled until the name is new, then adds the wall to the picker),
 //               Cancel, its X and Esc (nothing added, closed), Enter (Create wall).
 // MUTATE=1: [unprompted] the manager ignores the system notices; [instruments] fbLog writes no line to the session's file;
-//           [formats] the format classes are never put on (every format draws the phone's portrait).
+//           [formats] the format classes are never put on (every format draws the phone's portrait); [entry] no backdrop is drawn, Start's
+//           title is forced white and the consent's foot is pushed off the screen.
 const { chromium, labUrl } = require('./pw');
 (async () => {
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined && !cond ? '  ' + JSON.stringify(info).slice(0, 1600) : '')) };
@@ -53,12 +59,14 @@ const { chromium, labUrl } = require('./pw');
     var vis=function(e){var cs=getComputedStyle(e);if(cs.visibility==="hidden"||cs.display==="none"||+cs.opacity===0)return false;var q=e.getBoundingClientRect();return q.width>0&&q.height>0};
     var box=function(e){var q=e.getBoundingClientRect();return{l:(q.left-r.left)/k,t:(q.top-r.top)/k,r:(q.right-r.left)/k,b:(q.bottom-r.top)/k,w:q.width/k,h:q.height/k}};
     var name=function(e){return(e.className&&e.className.baseVal===undefined?String(e.className):e.tagName).slice(0,90)+":"+(e.textContent||e.getAttribute("aria-label")||"").trim().slice(0,24)};
+    /* the hit area: the control's box, or its unseen hit box when the component grows one (a ::before / ::after of at least the touch target, components/buttons.css) */
+    var hit=function(e,q){var w=q.w,h=q.h;["::before","::after"].forEach(function(p){var cs=getComputedStyle(e,p);if(cs.content==="none"||cs.position!=="absolute"||cs.pointerEvents==="none")return;var pw=parseFloat(cs.width),pH=parseFloat(cs.height);if(pw>0&&pH>0){w=Math.max(w,pw);h=Math.max(h,pH)}});return[w,h]};
     var covered=function(e){var q=e.getBoundingClientRect(),x=q.left+q.width/2,y=q.top+q.height/2,t=document.elementFromPoint(x,y);return!(t&&(t===e||e.contains(t)||t.contains(e)))};
     /* clipped by a scroller (a chip row that scrolls sideways, a sheet scrolled down): out of its box is out of view, never off the screen */
     var scrolledAway=function(e,q){for(var a=e.parentElement;a&&a!==ph;a=a.parentElement){var cs=getComputedStyle(a);if(/(auto|scroll|hidden)/.test(cs.overflowX+cs.overflowY+cs.overflow)){var b=a.getBoundingClientRect();if(q.right<=b.left+1||q.left>=b.right-1||q.bottom<=b.top+1||q.top>=b.bottom-1)return true;
       if(/(auto|scroll)/.test(cs.overflowX)&&(q.left<b.left-1||q.right>b.right+1))return true;if(/(auto|scroll)/.test(cs.overflowY)&&(q.top<b.top-1||q.bottom>b.bottom+1))return true}}return false};
     ph.querySelectorAll("button,a[href],input,select,[role=button],[role=switch],[role=tab]").forEach(function(e){if(!vis(e)||e.disabled||e.closest(".ts-sysdock__item[aria-hidden=true]"))return;var q=box(e);
-      if(q.r<0||q.b<0||q.l>W||q.t>H)return;if(covered(e)||scrolledAway(e,e.getBoundingClientRect()))return;if(Math.min(q.w,q.h)<44-0.5)out.small.push([name(e),Math.round(q.w),Math.round(q.h)]);
+      if(q.r<0||q.b<0||q.l>W||q.t>H)return;if(covered(e)||scrolledAway(e,e.getBoundingClientRect()))return;var hb=hit(e,q);if(Math.min(hb[0],hb[1])<44-0.5)out.small.push([name(e),Math.round(hb[0]),Math.round(hb[1])]);
       if(q.l<S.left-0.5||q.t<S.top-0.5||q.r>W-S.right+0.5||q.b>H-S.bottom+0.5)out.unsafe.push([name(e),Math.round(q.l),Math.round(q.t)])});
     var tw=document.createTreeWalker(ph,NodeFilter.SHOW_TEXT,null);var n;while(n=tw.nextNode()){var t=n.textContent.trim();if(!t)continue;var e=n.parentElement;if(!e||!vis(e)||e.closest(".mn-ptr,.hint,#world,svg"))continue;
       var rg=document.createRange();rg.selectNodeContents(n);var q=rg.getBoundingClientRect();if(!q.width)continue;var b2={l:(q.left-r.left)/k,t:(q.top-r.top)/k,r:(q.right-r.left)/k,b:(q.bottom-r.top)/k};
@@ -79,10 +87,9 @@ const { chromium, labUrl } = require('./pw');
     }
   }
   /* what the components draw in every format (phone portrait too) is theirs, named here with the reason (a component round fixes it): the
-     format layer adds none. ITEM: [class prefix, why] */
-  const KNOWN = [['ts-chip', 'the design system\'s chip: 32 px tall (its hit area to be grown in the component, M2.0b)'], ['ts-recon', 'the Reconstruction label (a label, its tap opens How we know): 21 px tall'],
-    ['ts-ibtn--s', 'the small icon button (36 px): the card\'s close, a row\'s add'], ['ts-seg__item', 'the design system\'s segmented control: 32 px tall'],
-    [/ts-btn--(s|text|quiet)(\s|:|$)/, 'the small and the text button (40 px tall, or one short word): More stories, a notice\'s OK'], ['ts-switch', 'the switch: 32 px tall'],
+     format layer adds none. ITEM: [class prefix, why]. Round L2f: the small controls (chip, segmented, switch, the small, text and icon
+     buttons, the Reconstruction label) grow their hit area in the component layer, so none is listed */
+  const KNOWN = [
     ['ts-type--eyebrow', 'the card\'s eyebrow at its sheet\'s top edge (text, under the status bar only while the side sheet is scrolled to its top)'],
     ['vtry', 'Settings\' Things to try link: drawn above the sheet\'s scroll top']];
   const known = x => KNOWN.some(k => k[0] instanceof RegExp ? k[0].test(x[0]) : String(x[0]).indexOf(k[0]) >= 0);
@@ -99,6 +106,47 @@ const { chromium, labUrl } = require('./pw');
   ok('[formats] the rule as data: 844x390 a landscape phone, 820x1180 a tablet, 1180x820 a landscape tablet, 390x844 a phone', /phone-l\/tablet-p\/tablet-l\/phone-p$/.test(fm), fm);
   await R(base + 'deviceTo("phone_p");renderPhone(false);""');
   tsec('formats');
+
+  // ---------- [entry] (round L2f) ----------
+  if (MUT) await R('entryBgHtml=function(){return""};var ms=document.createElement("style");ms.textContent=".st .st-t{color:rgb(255,255,255)!important}.fb-page__foot{translate:0 600px}";document.head.appendChild(ms);""');
+  const lum = c => { const m = /(\d+)[, ]+(\d+)[, ]+(\d+)/.exec(c) || [0, 0, 0, 0]; return (0.2126 * m[1] + 0.7152 * m[2] + 0.0722 * m[3]) / 255 };
+  const ent = {};
+  for (const dv of Object.keys(FMT)) for (const mode of ['light', 'dark']) {
+    await R(base + 'deviceTo("' + dv + '");setProfile("mode","' + mode + '","settings");renderPhone(false);startShow(null,true);renderPhone(true);""'); await W(250);
+    const st = await J('(function(){var r=ph.getBoundingClientRect(),k=r.width/ph.offsetWidth,t=ph.querySelector(".st .st-t"),band=ph.querySelector(".st-in"),w=ph.querySelector(".st-words"),go=ph.querySelector(".st [data-start]");if(!t||!band||!w||!go)return null;var q=function(e){var b=e.getBoundingClientRect();return{t:(b.top-r.top)/k,b:(b.bottom-r.top)/k,l:(b.left-r.left)/k,r:(b.right-r.left)/k}};' +
+      'return{ink:getComputedStyle(t).color,H:dev().h,W:dev().w,words:q(w),title:q(t),go:q(go),shade:!!ph.querySelector(".st-shade")}})()');
+    await R(light + 'P.fb.consent=null;fbConsentShow();renderPhone(true);""'); await W(250);
+    const co = await J('(function(){var r=ph.getBoundingClientRect(),k=r.width/ph.offsetWidth,c=ph.querySelector(".fb-consent");if(!c)return null;var b=c.getBoundingClientRect(),bs=[].map.call(c.querySelectorAll("button"),function(x){var q=x.getBoundingClientRect();return{w:Math.round(q.width/k),b:Math.round((q.bottom-r.top)/k),r:Math.round((q.right-r.left)/k),k:x.dataset.fbconsent||x.dataset.fbprivacy}});' +
+      'return{cover:Math.abs(b.width-r.width)<2&&Math.abs(b.height-r.height)<2,bg:!!c.querySelector(".ent-pic"),bs:bs,H:dev().h,W:dev().w,panel:c.classList.contains("ts-panel")}})()');
+    await R('ui.fbx.consent=false;fbConsentDraw();""');
+    ent[dv + '/' + mode] = { st, co };
+  }
+  const inkBad = Object.keys(ent).filter(k => { const s = ent[k].st; return !s || s.shade || (/light$/.test(k) ? lum(s.ink) > 0.35 : lum(s.ink) < 0.65) });
+  ok('[entry] Start: its title in the mode\'s own ink (light: dark words on the page\'s ground; dark: light words), no black shade element, in the 4 formats', inkBad.length === 0, inkBad.map(k => [k, ent[k].st && ent[k].st.ink]));
+  const picBad = Object.keys(ent).filter(k => { const s = ent[k].st; return !s || s.words.t < s.H / 3 || s.title.r > s.W + 1 || s.title.l < -1 || s.go.b > s.H + 1 });
+  ok('[entry] Start: the picture clear over at least the top third (the words start below it), the title and Start inside the screen, in the 4 formats', picBad.length === 0, picBad.map(k => [k, ent[k].st && [ent[k].st.words, ent[k].st.title, ent[k].st.go]]));
+  const coBad = Object.keys(ent).filter(k => { const c = ent[k].co; if (!c || !c.cover || !c.bg || c.panel || c.bs.length !== 4) return true; const y = c.bs.filter(x => x.k === 'yes')[0], n = c.bs.filter(x => x.k === 'no')[0]; return !y || !n || Math.abs(y.w - n.w) > 1 || c.bs.some(x => x.b > c.H + 1 || x.r > c.W + 1) });
+  ok('[entry] the consent: a page of its own covering the screen, on the entry\'s backdrop; Yes and No the same width; its 4 buttons on the screen, in the 4 formats', coBad.length === 0, coBad.map(k => [k, ent[k].co]));
+  const entLines = await J('["en","pt"].map(function(l){return fbConsentKeys().map(function(k){return String((D.words.tx[k]||{})[l]||"").replace("{name}","Azu").length})})');
+  ok('[entry] the consent\'s lines: 4, each under 100 characters, EN and PT', entLines.length === 2 && entLines.every(a => a.length === 4 && a.every(n => n > 0 && n < 100)), entLines);
+  await R(base + 'deviceTo("phone_p");renderPhone(false);""');
+  const bgs = {};
+  for (const [k, code] of [['hello', 'gdPagesPreview("pg_hello");'], ['camera', 'gdPagesPreview("pg_camera");'], ['choose', 'gdPagesPreview("pg_choose");'], ['who', 'D.app.onboarding.askAudience="card";P.profile.asked=false;goScreen("main",{stop:"half"});renderPhone(false);']]) {
+    await R(light + code + 'renderPhone(true);""'); await W(250);
+    bgs[k] = await J('(function(){var h=ph.querySelector(".gdpages,.onb");if(!h)return null;var pc=h.querySelector(".ent-pic");return!!pc&&getComputedStyle(pc).display!=="none"&&/url\\(/.test(pc.style.backgroundImage)})()');
+    await R('var ob=ph.querySelector(".onb");if(ob)ob.remove();P.profile.asked=true;""');
+  }
+  ok('[entry] Hello, the camera\'s page, Choose and Who\'s exploring stand on the entry\'s backdrop (the wall\'s picture)', Object.keys(bgs).every(k => bgs[k] === true), bgs);
+  const chs = {};
+  for (const dv of Object.keys(FMT)) {
+    await R(base + 'deviceTo("' + dv + '");renderPhone(false);var O=D.app.onboarding;O.askAudience="start";O.askLength="start";O.askInterests="start";P.profile.asked=false;gdPagesPreview("pg_choose");renderPhone(true);""'); await W(250);
+    chs[dv] = await J('(function(){var r=ph.getBoundingClientRect(),k=r.width/ph.offsetWidth,g=ph.querySelector(\'.gdpages [data-gdpg="next"]\'),c=ph.querySelector(".chs");if(!g||!c)return null;var q=g.getBoundingClientRect();return{b:Math.round((q.bottom-r.top)/k),H:dev().h,qs:c.querySelectorAll("[data-chsq]").length,scroll:c.scrollHeight>c.clientHeight+1}})()');
+    await R('var O=D.app.onboarding;O.askAudience="card";O.askLength="tour";O.askInterests="tour";P.profile.asked=true;gdPagesEnd("t15q",false);""');
+  }
+  const chBad = Object.keys(chs).filter(k => !chs[k] || chs[k].b > chs[k].H + 1 || chs[k].qs < 4);
+  ok('[entry] Choose with its four questions: Let\'s go stays on the screen (the questions scroll above it), in the 4 formats', chBad.length === 0, chs);
+  await R(base + 'deviceTo("phone_p");setProfile("mode","light","settings");renderPhone(false);""');
+  tsec('entry');
 
   // ---------- [unprompted] ----------
   const reg = await J('unpromptedList().map(function(r){return[r.id,r.cls,r.pace,r.node,r.unity,!!r.name]})');

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L2f · Entrada e formatos</title>
+<style>
+/* Uma coluna de leitura: cada ecrã da entrada é um cartão com o que mudou, as impressões (4 looks x 4 formatos), o caminho Unity e o OK. */
+:root{--bg:#F6F5F2;--card:#FFFFFF;--fg:#1B1A18;--muted:#5D5A54;--line:#D8D4CC;--soft:#ECE9E3;--link:#1E4E8C;--ok:#1D6331;--ok-bg:#E2F0E5;--code:#EDEAE4;
+  --f-body:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--f-display:Georgia,"Times New Roman",serif;color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;--ok:#8FD19E;--ok-bg:#1B3122;--code:#292826;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;--ok:#8FD19E;--ok-bg:#1B3122;--code:#292826;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.88em;background:var(--code);padding:0 .3em;border-radius:4px;overflow-wrap:anywhere}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 16px 56px}
+h1{font-family:var(--f-display);font-weight:600;font-size:clamp(26px,5vw,34px);margin:0 0 8px}
+.lede{margin:0;max-width:72ch;color:var(--muted)}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:16px}
+.item h2{font-size:18px;margin:0 0 6px}.item p,.item li{margin:6px 0}
+.u{color:var(--muted);font-size:13px}
+.prints{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+.prints img{width:100%;border-radius:8px;border:1px solid var(--line);display:block}
+.prints figure{margin:0}.prints figcaption{font-size:12px;color:var(--muted);margin-top:2px}
+label.ok{display:inline-flex;gap:8px;align-items:center;margin-top:10px;padding:6px 10px;border-radius:8px;background:var(--ok-bg);color:var(--ok);font-weight:600;cursor:pointer}
+.q{margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--soft)}
+a{color:var(--link)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>L2f · Entrada e formatos</h1>
+<p class="lede">O passeio visual da entrada: Start, consentimento, Olá, quem explora, as perguntas, a câmara e a primeira vista da parede. Cada folha: colunas = telemóvel ao alto, telemóvel deitado, tablet ao alto, tablet deitado; linhas = Premium claro, Premium escuro, Playful claro, Playful escuro. Marca o OK de cada ecrã, ou diz o que mudar.</p>
+
+<section class="item" id="start">
+<h2>1 · Start</h2>
+<ul>
+<li>A imagem da parede fica grande e viva (move-se devagar). O texto assenta numa faixa da cor da página, em rampa suave: no modo claro, papel com texto escuro; no escuro, fundo escuro com texto claro. Já não há mancha preta.</li>
+<li>Playful: duas colinas (a cor de destaque atrás, o papel à frente, com contorno), título arredondado e botão com lábio.</li>
+<li>Deitado: palavras à esquerda, carregador e Começar à direita. Tablet: a letra cresce 1,4x.</li>
+<li>O carregador e a frase de humor são uma só linha discreta.</li>
+</ul>
+<p class="u">Unity: Image + sprite de rampa tingido com <code>--ts-bg</code> (Nativo); colinas = dois sprites (Nativo); o movimento lento = tween de escala (Nativo, parado em Calmo e Reduzir movimento).</p>
+<div class="prints">
+<figure><img src="l2f/start.jpg" alt="Start nos 4 looks e 4 formatos"><figcaption>Start, primeira vez (com botão)</figcaption></figure>
+<figure><img src="l2f/start_later.jpg" alt="Start num lançamento seguinte"><figcaption>Lançamento seguinte: ecrã de carregamento, sem botão</figcaption></figure>
+</div>
+<div class="q">Pergunta: o título em Premium claro fica escuro sobre papel (como a tua referência do mapa em papel). Preferes assim, ou o Premium claro também com fundo escuro como antes?</div>
+<label class="ok"><input type="checkbox"> OK ao Start</label>
+</section>
+
+<section class="item" id="consent">
+<h2>2 · Consentimento</h2>
+<ul>
+<li>É uma página própria e calma, sobre a parede esbatida: já não é um painel por cima do Olá (que tapava o Azu e deixava botões a espreitar).</li>
+<li>Quatro linhas curtas, uma ideia cada, com um símbolo: o que conta o sim; o que nunca é guardado; as perguntas ao Azu; dizer que não é normal. PT com "tu".</li>
+<li>Sim e Não do mesmo tamanho, lado a lado. "Saber mais" e "Uma criança, com um adulto" por baixo, sempre visíveis.</li>
+<li>Telemóvel deitado: palavras à esquerda, botões à direita. Nada cortado.</li>
+<li>Criança: o adulto decide primeiro, depois a criança responde com palavras simples.</li>
+</ul>
+<p class="u">Unity: ConsentView em ecrã inteiro, dois contentores que a classe do formato arruma (Nativo).</p>
+<div class="prints">
+<figure><img src="l2f/consent.jpg" alt="Consentimento"><figcaption>O consentimento (adulto)</figcaption></figure>
+<figure><img src="l2f/consent_more.jpg" alt="Saber mais"><figcaption>Saber mais: a privacidade, com o interruptor</figcaption></figure>
+<figure><img src="l2f/consent_guardian.jpg" alt="O responsável"><figcaption>Uma criança, com um adulto: o responsável</figcaption></figure>
+<figure><img src="l2f/consent_assent.jpg" alt="A criança"><figcaption>Depois, a criança</figcaption></figure>
+</div>
+<label class="ok"><input type="checkbox"> OK ao consentimento</label>
+</section>
+
+<section class="item" id="hello">
+<h2>3 · Olá, quem explora, as perguntas</h2>
+<ul>
+<li>Todos os ecrãs da entrada ficam sobre a imagem da parede (a mesma do Start), em vez de uma cor lisa: no Olá e na câmara vê-se uma faixa clara da parede; nas páginas de texto fica esbatida atrás.</li>
+<li>Olá: o Azu é o modelo 3D ao vivo (antes, uma imagem parada). Playful: as colinas do Start continuam aqui.</li>
+<li>As perguntas: "Vamos" fica sempre no ecrã; as perguntas deslizam por cima. No tablet a letra cresce.</li>
+<li>Telemóvel deitado: o título já não fica debaixo do Azu.</li>
+</ul>
+<p class="u">Unity: um elemento EntryBackdrop (Image + rampa + colinas, Nativo); o Azu = a RenderTexture do modelo, já usada no guia (Nativo, custo: uma câmara).</p>
+<div class="prints">
+<figure><img src="l2f/hello.jpg" alt="Olá"><figcaption>Olá</figcaption></figure>
+<figure><img src="l2f/who.jpg" alt="Quem explora"><figcaption>Quem explora</figcaption></figure>
+<figure><img src="l2f/choose_all.jpg" alt="As perguntas"><figcaption>As perguntas, todas ligadas (o look, quem, quanto tempo, interesses)</figcaption></figure>
+</div>
+<label class="ok"><input type="checkbox"> OK ao Olá e às perguntas</label>
+</section>
+
+<section class="item" id="camera">
+<h2>4 · A câmara e a primeira vista</h2>
+<ul>
+<li>A página da câmara, o pedido do telemóvel, a recusa (Abrir Definições, Tentar de novo, Explorar sem a câmara) e a parede depois de permitir.</li>
+</ul>
+<div class="prints">
+<figure><img src="l2f/camera.jpg" alt="A câmara"><figcaption>A página da câmara</figcaption></figure>
+<figure><img src="l2f/camera_ask.jpg" alt="O pedido"><figcaption>O pedido do telemóvel (simulação no Lab)</figcaption></figure>
+<figure><img src="l2f/camera_refused.jpg" alt="Recusada"><figcaption>Câmara recusada</figcaption></figure>
+<figure><img src="l2f/first_wall.jpg" alt="A parede"><figcaption>A primeira vista da parede</figcaption></figure>
+</div>
+<label class="ok"><input type="checkbox"> OK à câmara</label>
+</section>
+
+<section class="item" id="loading">
+<h2>5 · Carregadores e movimento</h2>
+<ul>
+<li>Azulejos (Start): Premium respira com calma; Playful salta, com contorno e ligeira inclinação. Roda (3D, panorama) e esqueleto (listas) seguem as cores do look.</li>
+<li>Movimento em fotogramas: Start → consentimento (as palavras sobem, o fundo aparece logo, sem piscar a parede); Sim → Olá (desvanece); o Olá a entrar.</li>
+</ul>
+<div class="prints">
+<figure><img src="l2f/loading.jpg" alt="Carregadores"><figcaption>Os carregadores nos 4 looks</figcaption></figure>
+<figure><img src="l2f/f_loading.jpg" alt="Carregadores em movimento"><figcaption>Em movimento: 0, 200, 400, 600, 800 ms</figcaption></figure>
+<figure><img src="l2f/f_entry.jpg" alt="Movimento da entrada"><figcaption>Start → consentimento → Olá, em fotogramas</figcaption></figure>
+</div>
+<label class="ok"><input type="checkbox"> OK aos carregadores e ao movimento</label>
+</section>
+
+<section class="item" id="shell">
+<h2>6 · O resto da app nos quatro formatos</h2>
+<p>Parede, cartão, Explorar, Tu, Definições, Ajuda, avisos, ofertas, mini leitor, pesquisa. Os controlos pequenos (etiqueta, segmentos, interruptor, botões pequenos) passam a ter uma área de toque de 44 pt, sem mudar o desenho.</p>
+<div class="prints">
+<figure><img src="l2f/wall.jpg" alt="A parede"><figcaption>A parede</figcaption></figure>
+<figure><img src="l2f/search.jpg" alt="A pesquisa"><figcaption>A pesquisa</figcaption></figure>
+<figure><img src="l2f/card_half.jpg" alt="O cartão a meio"><figcaption>O cartão a meio</figcaption></figure>
+<figure><img src="l2f/card_full.jpg" alt="O cartão inteiro"><figcaption>O cartão inteiro</figcaption></figure>
+<figure><img src="l2f/explore.jpg" alt="Explorar"><figcaption>Explorar</figcaption></figure>
+<figure><img src="l2f/you.jpg" alt="Tu"><figcaption>Tu</figcaption></figure>
+<figure><img src="l2f/settings.jpg" alt="Definições"><figcaption>Definições</figcaption></figure>
+<figure><img src="l2f/help.jpg" alt="Ajuda e sobre"><figcaption>Ajuda e sobre</figcaption></figure>
+<figure><img src="l2f/notice.jpg" alt="Um aviso"><figcaption>Um aviso</figcaption></figure>
+<figure><img src="l2f/offer.jpg" alt="Uma oferta"><figcaption>Uma oferta</figcaption></figure>
+<figure><img src="l2f/mini.jpg" alt="O mini leitor"><figcaption>O mini leitor</figcaption></figure>
+</div>
+<p>Por resolver (próxima ronda): o botão do guia e o Azu ficam por cima de linhas no Explorar e no cartão a meio; a oferta "Leva a visita contigo?" é uma caixa escura no modo claro; no telemóvel deitado as etiquetas dos lugares ficam debaixo da barra lateral.</p>
+<p class="u">O Editor: <a href="l2f/ed_1_3_2_start.jpg">1.3.2 Start</a> · <a href="l2f/ed_1_7_feedback.jpg">1.7 Feedback (com as idades)</a> · <a href="l2f/ed_rows.jpg">cada linha mudada, antes e depois</a> · <a href="l2f/ed_9_publish.jpg">Publicar</a> · <a href="l2f/ed_new_wall.jpg">+ Nova parede</a></p>
+<label class="ok"><input type="checkbox"> OK ao resto</label>
+</section>
+
+<section class="item" id="video">
+<h2>7 · Vídeo ou 3D na entrada</h2>
+<ul>
+<li>Feito: o Azu em 3D ao vivo no Olá.</li>
+<li>Avaliado e não usado: o vídeo "O cais, vivo" (uma tira de poucos azulejos, baixa resolução) não aguenta sozinho num ecrã de entrada.</li>
+<li>Proposta para a próxima ronda: na página da câmara, um visor com marcadores a aparecer sobre a parede (mostra o que a RA faz, sem média nova).</li>
+</ul>
+<label class="ok"><input type="checkbox"> OK, avançar com a proposta do visor</label>
+</section>
+</div>
+</body>
+</html>

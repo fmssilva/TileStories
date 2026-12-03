@@ -4,7 +4,7 @@
   box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-control-edge);font:500 var(--ts-size-chip)/1 var(--ts-font-body);white-space:nowrap;cursor:pointer;
   transition:background-color var(--ts-duration) var(--ts-ease),color var(--ts-duration) var(--ts-ease)}
 /* the 48 pt target around the 32 pt chip (Unity: the Toggle's own padding) */
-.ts-chip::before{content:"";position:absolute;left:0;right:0;top:50%;height:var(--ts-touch-target);translate:0 -50%}
+.ts-chip::before{content:"";position:absolute;left:50%;top:50%;width:max(100%,var(--ts-touch-target));height:max(100%,var(--ts-touch-target));translate:-50% -50%}
 .ts-chip .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size)}
 .ts-chip__dot{width:var(--ts-dot-size);height:var(--ts-dot-size);border-radius:var(--ts-radius-round);flex:none}
 .ts-chip__value{font-weight:700;color:var(--ts-accent-text)}

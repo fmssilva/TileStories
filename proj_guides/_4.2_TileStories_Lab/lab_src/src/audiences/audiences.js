@@ -44,9 +44,9 @@ var AUDICON={expert:"expert",fun:"people"};
    names each card's hook (this screen's data-onb, Choose's data-chs: screen/choose.js), so the question is defined once */
 function audChoice(hook,enter){return compHtml("choice",{enter:!!enter,items:PROFILE_AUDIENCES.map(function(a){return{text:TXT("aud_"+a),line:TXT("aud_"+a+"_line"),icon:AUDICON[a],attrs:hook(a)}}),sel:PROFILE_AUDIENCES.indexOf(audienceNow())})}
 /* host: the first pages' layer (Where to ask = At the app's start, Choose asking only who): the same screen, drawn there (onb-start) */
-function onbShow(host){ph.querySelectorAll(".onb").forEach(function(o){o.remove()});var d=document.createElement("div");d.className="onb"+(host?" onb-start":"");d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label",TXT("aud_title"));
+function onbShow(host){ph.querySelectorAll(".onb").forEach(function(o){o.remove()});var d=document.createElement("div");d.className="onb ent-words"+(host?" onb-start":"");d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label",TXT("aud_title"));
   /* the registry's parts: the title role, the choice's option cards (an icon tile, the name, its line), Skip a text button, the note a caption */
-  d.innerHTML='<div class="onb-in"><b class="onb-t '+compCls("type",["title"])+'">'+TXH("aud_title")+'</b>'+
+  d.innerHTML=entryBgHtml()+'<div class="onb-in"><b class="onb-t '+compCls("type",["title"])+'">'+TXH("aud_title")+'</b>'+
     audChoice(function(a){return' data-onb="'+a+'"'})+
     pipe("aud.extra","")+compHtml("button",{label:TXT("aud_skip"),kind:"text",attrs:' data-onb="skip"'})+'<small class="onb-note '+compCls("type",["caption"])+'">'+TXH("aud_note")+'</small></div>';d.tabIndex=-1;(host||ph).appendChild(d);d.focus({preventScroll:true})}
 /* an answer: the same P.profile field the bar and Settings write (setProfile), then the point audience.asked */

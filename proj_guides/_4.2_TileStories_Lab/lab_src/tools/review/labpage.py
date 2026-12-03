@@ -54,7 +54,9 @@ def parse_profiles(arg):
 
 
 async def shot(pg, path):
-    await (await pg.query_selector('#ph')).screenshot(path=path)
+    # the phone's frame by its box (a clip: an element screenshot scrolls the page to it, which once moved the frame under the Editor)
+    r = await pg.evaluate('() => { scrollTo(0, 0); const r = document.getElementById("ph").getBoundingClientRect(); return {x: r.x, y: r.y, width: r.width, height: r.height} }')
+    await pg.screenshot(path=path, clip=r)
     return path
 
 

@@ -1,19 +1,68 @@
-/* Start (screen/start.js) and the first pages' Choose page (screen/choose.js), on the tokens. Start's words sit over the wall's picture
-   under the scrim: the on-scrim roles in every style and mode. Unity: UI/Screen/Onboarding (USS on the theme's variables). */
-.st{position:absolute;inset:0;overflow:hidden;color:var(--ts-on-scrim)}
-.st-pic{position:absolute;inset:0;background-size:cover;background-position:30% center}
-.st-shade{position:absolute;inset:0;background:linear-gradient(to top,var(--ts-scrim-hero) 0,var(--ts-scrim-hero) 45%,var(--ts-clear) 92%)   /* unity: ramp (a vertical shade sprite) */}
-.st-in{position:absolute;left:var(--ts-space-5);right:var(--ts-space-5);bottom:calc(var(--ts-space-6) * 2);display:flex;flex-direction:column;align-items:center;gap:var(--ts-space-3);text-align:center}
-.st .ts-type--eyebrow,.st .st-t{color:var(--ts-on-scrim)}
-.st-line{margin:0;max-width:calc(var(--ts-thumb-size) * 5);font:400 var(--ts-size-lede)/1.4 var(--ts-font-body);color:var(--ts-on-scrim-2)}
-.st .st-ld{margin:0;color:var(--ts-on-scrim)}
-.st .ts-state{color:var(--ts-on-scrim)}
-.st-go{align-self:stretch;margin-top:var(--ts-space-4)}
-.ph.on-start,.ph.on-start .scr{background:var(--ts-scrim)}
+/* Start (screen/start.js) and the first pages' Choose page (screen/choose.js), on the tokens. Start's words sit on a band of the page's ground
+   at the foot of the wall's picture (Premium: a soft ramp; Playful: two hills), in the mode's own ink. Unity: UI/Screen/Onboarding (USS on the theme's variables). */
+.st{position:absolute;inset:0;overflow:hidden;color:var(--ts-ink);background:var(--ts-bg)}
+/* the picture: large, alive (tween: a slow scale loop, still under Calm and Reduce Motion: the drift duration is theirs) */
+.st-pic{position:absolute;inset:0;background-size:cover;background-position:30% center;animation:st-drift var(--ts-duration-drift) var(--ts-ease-in-out) infinite alternate}
+/* tween: a scale tween */ @keyframes st-drift{from{scale:1}to{scale:1.08}}
+/* the band at the foot: the page's ground under the words at --ts-scrim-alpha (words 4.5:1 on the picture's worst pixel), ramped to clear
+   over its top padding in four eased steps: the picture is never under a blob */
+.st-in{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;padding:calc(var(--ts-touch-target) * 3.5) var(--ts-space-5) calc(var(--ts-space-6) + var(--ts-safe-bottom, 0px));
+  background:linear-gradient(to top,color-mix(in srgb,var(--ts-bg) 96%,transparent) 0,color-mix(in srgb,var(--ts-bg) calc(var(--ts-scrim-alpha) * 100%),transparent) calc(100% - var(--ts-touch-target) * 3.5),color-mix(in srgb,var(--ts-bg) 62%,transparent) calc(100% - var(--ts-touch-target) * 2.6),color-mix(in srgb,var(--ts-bg) 34%,transparent) calc(100% - var(--ts-touch-target) * 1.6),color-mix(in srgb,var(--ts-bg) 10%,transparent) calc(100% - var(--ts-touch-target) * .6),var(--ts-clear) 100%)   /* unity: ramp (a vertical ramp sprite, 9-sliced: the ramp, then the solid part; tinted --ts-bg) */}
+.st-hill{display:none}
+.st-col{position:relative;display:flex;flex-direction:column;gap:var(--ts-space-5);width:100%;max-width:var(--ts-fmt-column)}
+.st-words{display:flex;flex-direction:column;align-items:center;gap:var(--ts-space-2);text-align:center;min-width:0}
+.st-act{display:flex;flex-direction:column;gap:var(--ts-space-4);width:100%;max-width:var(--ts-fmt-search);align-self:center}
+.st .ts-type--eyebrow{color:var(--ts-ink-2)}
+.st .st-t{color:var(--ts-ink);font-size:calc(var(--ts-display-size) * var(--ts-fmt-type));line-height:1}
+.st-line{margin:0;max-width:calc(var(--ts-thumb-size) * 5 * var(--ts-fmt-type));font:400 calc(var(--ts-size-lede) * var(--ts-fmt-type))/1.35 var(--ts-font-body);color:var(--ts-ink-2)}
+/* the loader and its line: one quiet row */
+.st-load{display:flex;align-items:center;justify-content:center;gap:var(--ts-space-3);min-height:var(--ts-space-5)}
+.st .st-ld{margin:0;color:var(--ts-ink-2);text-align:left;font-size:calc(var(--ts-size-caption) * (1 + var(--ts-fmt-type)) / 2)}
+.st .ts-state{color:var(--ts-accent);flex:none}
+.ph.on-start,.ph.on-start .scr{background:var(--ts-bg)}
 .ph.on-start .scr{overflow:hidden}
+/* Premium's Editorial voice: the words left-aligned, the loader's row with them */
+.ts-voice-editorial .st-words{align-items:flex-start;text-align:left}
+.ts-voice-editorial .st-line{max-width:none}
+.ts-voice-editorial .st-load{justify-content:flex-start}
+.ts-voice-editorial .st-act{align-self:flex-start}
+/* a landscape screen: the words left, the loader and Start right, on one line at the foot (the height is the scarce side) */
+.ph.ts-fmt-land .st-in{padding-top:calc(var(--ts-touch-target) * 2.5);padding-left:calc(var(--ts-space-6) + var(--ts-safe-left));padding-right:calc(var(--ts-space-6) + var(--ts-safe-right))}
+.ph.ts-fmt-phone-l .st-in{padding-bottom:var(--ts-space-5)}
+.ph.ts-fmt-phone-l .st-act{flex-basis:calc(var(--ts-fmt-search) * .75);width:calc(var(--ts-fmt-search) * .75)}
+.ph.ts-fmt-phone-l .st .st-t{font-size:calc(var(--ts-display-size) * .85)}
+.ph.ts-fmt-land .st-col{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:var(--ts-space-6);max-width:none}
+.ph.ts-fmt-land .st-words{flex:1 1 0;align-items:flex-start;text-align:left}
+.ph.ts-fmt-land .st-act{flex:0 0 var(--ts-fmt-search);width:var(--ts-fmt-search);align-self:flex-end}
+.ph.ts-fmt-land .st-load{justify-content:flex-start}
+/* ----- Playful: two layered hills in its own colours (the accent behind, tilted; the panel in front, outlined), the words bold on the panel ----- */
+.ts-style-playful .st-in{background:none;padding-top:calc(var(--ts-touch-target) * 1.9)}
+.ts-style-playful .st-hill{display:block;position:absolute;left:-18%;right:-18%;bottom:calc(-1 * var(--ts-space-5));border-radius:50% 50% 0 0 / calc(var(--ts-touch-target) * 2) calc(var(--ts-touch-target) * 2) 0 0   /* unity: sprite (a hill: an ellipse's top, Painter2D arc) */}
+.ts-style-playful .st-hill--back{top:0;background:var(--ts-accent);border:var(--ts-outline-width) solid var(--ts-outline);rotate:-3deg;translate:-4% 0}
+.ts-style-playful .st-hill--front{top:var(--ts-space-5);background:var(--ts-sheet-open);border:var(--ts-outline-width) solid var(--ts-outline)}
+.ts-style-playful .st .st-t{rotate:calc(-1.5deg * var(--ts-tilt))}
+.ph.ts-fmt-land.ts-style-playful .st-in{padding-top:calc(var(--ts-touch-target) * 1.5)}
+.ph.ts-fmt-land.ts-style-playful .st-hill{left:-8%;right:-8%;border-radius:50% 50% 0 0 / calc(var(--ts-touch-target) * 1.4) calc(var(--ts-touch-target) * 1.4) 0 0}
+/* ----- the entry's backdrop (screen/start.js entryBgHtml): the wall's picture, alive, under a veil of the page's ground. --ent-band: where
+   the veil reaches its full 90 %; --ent-a0: the veil at the very top. A page with a figure (Hello, the camera) keeps a clear band; a page of
+   words keeps the picture faint behind them ----- */
+.ent-pic,.ent-veil{position:absolute;inset:0;pointer-events:none}
+.ent-pic{background-size:cover;background-position:30% 35%;animation:st-drift var(--ts-duration-drift) var(--ts-ease-in-out) infinite alternate}
+.ent-veil{background:linear-gradient(to bottom,color-mix(in srgb,var(--ts-sheet-open) var(--ent-a0,40%),transparent) 0,color-mix(in srgb,var(--ts-sheet-open) calc(var(--ent-a0,40%) + (90% - var(--ent-a0,40%)) * .25),transparent) calc(var(--ent-band,24%) * .4),color-mix(in srgb,var(--ts-sheet-open) calc(var(--ent-a0,40%) + (90% - var(--ent-a0,40%)) * .7),transparent) calc(var(--ent-band,24%) * .75),color-mix(in srgb,var(--ts-sheet-open) 90%,transparent) var(--ent-band,24%),color-mix(in srgb,var(--ts-sheet-open) 90%,transparent) 100%)   /* unity: ramp (a vertical ramp sprite tinted --ts-sheet-open, over the picture) */}
+.ent-hill{display:none;position:absolute;pointer-events:none}
+/* Playful's figure pages: the ground rises as two hills over the picture (the accent behind, tilted; the page's ground in front, outlined) */
+.ts-style-playful .ent-figure > .ent-veil{display:none}
+.ts-style-playful .ent-figure > .ent-pic{bottom:auto;height:calc(var(--ent-band) + var(--ts-touch-target))}
+.ts-style-playful .ent-figure > .ent-hill{display:block;left:-18%;right:-18%;top:calc(var(--ent-band) - var(--ts-touch-target));bottom:0;border:var(--ts-outline-width) solid var(--ts-outline);border-radius:50% 50% 0 0 / calc(var(--ts-touch-target) * 2) calc(var(--ts-touch-target) * 2) 0 0   /* unity: sprite (a hill: an ellipse's top) */}
+.ts-style-playful .ent-figure > .ent-hill--back{background:var(--ts-accent);rotate:-3deg;translate:-3% calc(-1 * var(--ts-space-4))}
+.ts-style-playful .ent-figure > .ent-hill--front{background:var(--ts-sheet-open)}
+/* a landscape phone: the words fill the height, so the picture stays faint all the way; a figure page keeps a shorter band */
+.ph.ts-fmt-phone-l .ent-words{--ent-a0:82%}
 /* Choose: the welcome, the quick icons, each question a section; Let's go and Skip in the pages' foot (guidance/present.css) */
-.gdpg-chs{overflow-y:auto;justify-content:flex-start}
-.chs{display:flex;flex-direction:column;gap:var(--ts-space-5);width:100%;padding:var(--ts-space-2) 0 var(--ts-space-4);text-align:left}
+.gdpg-chs{overflow:hidden;justify-content:flex-start}
+/* the questions scroll in the height left over the foot, centred when they are few (never cut at the top: safe); the foot stays at the thumb */
+.chs{display:flex;flex-direction:column;flex:1 1 0;min-height:0;overflow-y:auto;justify-content:safe center;gap:var(--ts-space-5);width:100%;padding:var(--ts-space-2) 0 var(--ts-space-4);text-align:left}
+.chs-head .ts-type--display{font-size:calc(var(--ts-size-display) * var(--ts-fmt-type))}
 .chs-head{display:flex;flex-direction:column;gap:var(--ts-space-2)}
 .chs-quick{display:flex;flex-wrap:wrap;gap:var(--ts-space-2);margin-bottom:var(--ts-space-2)}
 .chs-q{display:flex;flex-direction:column;gap:var(--ts-space-2)}
@@ -23,8 +72,6 @@
 /* round L1b (R1 §2.8, R2 §2.7): the poster line in the look's Type voice (Editorial: Display XL, left-aligned, tight; Quiet: the hero size,
    centred) and, on the picture, the one loud action white (Premium) or the main with its lip (Playful). Choose's cards rest tilted in
    Playful (a card with words at most 1 degree: --ts-tilt x the place's factor; its pictogram its own --ts-tilt-picture) and enter from alternating sides */
-.ts-voice-editorial .st-in{align-items:flex-start;text-align:left}
-.ts-voice-editorial .st-line{max-width:none}
 .ts-style-playful .chs .ts-choice__opt:nth-child(4n+1){rotate:calc(-1.05deg * var(--ts-tilt))}
 .ts-style-playful .chs .ts-choice__opt:nth-child(4n+2){rotate:calc(1.24deg * var(--ts-tilt))}
 .ts-style-playful .chs .ts-choice__opt:nth-child(4n+3){rotate:calc(-.76deg * var(--ts-tilt))}

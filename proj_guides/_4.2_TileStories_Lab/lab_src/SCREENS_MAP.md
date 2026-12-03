@@ -585,10 +585,10 @@ device's safe area (`--ts-safe-*`). Unity: `FormatRule` sets the same classes on
 
 | Screen | Phone portrait | Phone landscape | Tablet portrait | Tablet landscape |
 |---|---|---|---|---|
-| Start | base | designed: the words in the reading column | designed: the reading column | designed: the reading column |
-| The first pages, Who's exploring | base | designed: split, the picture then the words | designed: the reading column | designed: split |
+| Start | base: the words on a band of the page's ground at the foot, the picture clear above | designed: the words left, the loader row and Start right, on one line at the foot | designed: the reading column, the type at 1.4 | designed: the words left, Start right, the type at 1.4 |
+| The first pages, Who's exploring | base: on the entry's backdrop (Hello and the camera a clear band of the wall's picture, Choose and Who's exploring the picture faint) | designed: split at the foot, the band shorter | designed: the reading column, the foot at the search's width | designed: split at the foot |
 | The camera ask and its refusal | base | designed (the pages' split) | designed | designed |
-| The consent, the guardian, the assent | base | designed: centred, scrolls | designed: centred at the search's width | designed |
+| The consent, the guardian, the assent, the privacy sheet | base: a page of its own on the entry's backdrop, the words then the foot | designed: the words left (they scroll), the foot right | designed: the reading column | designed: the words left, the foot right |
 | The wall: search, notices, mini-map, zoom | base | designed: the search compact at the leading edge, the dock under it | designed: the search and the dock at 480 | designed |
 | The action bar and the ✦ | base | designed: a rail on the trailing edge, the ✦ in its middle | designed: centred at 560 | designed: centred at 560 |
 | The card | base: a bottom sheet | designed: the side sheet (360) | designed: a centred sheet in the column (640) | designed: the side sheet (440) |

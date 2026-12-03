@@ -16,7 +16,11 @@
 .ts-btn--s{height:var(--ts-button-height-s);padding:0 var(--ts-space-4);font-size:var(--ts-size-caption)}
 /* P3.4a2 (the finish): the S button's 40 pt drawing sits in a 48 pt target, as the chip's 32 and the icon button's discs do (the guide's
    toasts, the game row and the tour end's actions use it where they were 44 tall). Unity: the Button's own padding round its drawing */
-.ts-btn--s{position:relative}.ts-btn--s::before{content:"";position:absolute;left:0;right:0;top:50%;height:var(--ts-touch-target);translate:0 -50%}
+/* the hit area (round L2f, a fixed rule: 44 pt both ways): a control drawn smaller than the touch target takes the tap on an unseen box of
+   at least the target, centred on it (Unity: a transparent child of the target's size with the picking; the drawn part keeps its size) */
+.ts-btn--s{position:relative}
+:where(.ts-btn--text,.ts-btn--soft,.ts-ibtn--s){position:relative}   /* :where: a place that positions the control itself wins */
+.ts-btn--s::before,.ts-btn--text::before,.ts-btn--soft::before,.ts-ibtn--s::before{content:"";position:absolute;left:50%;top:50%;width:max(100%,var(--ts-touch-target));height:max(100%,var(--ts-touch-target));translate:-50% -50%}
 .ts-btn--l{height:var(--ts-button-height-l);padding:0 var(--ts-space-6);font-size:var(--ts-size-body-open)}
 .ts-btn--full{display:flex;width:100%}
 /* P3.4a2: a Button's words are never cut. A full-width Button cannot grow sideways, so where its words are longer than its row they wrap

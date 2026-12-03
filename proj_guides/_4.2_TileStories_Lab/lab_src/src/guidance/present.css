@@ -119,32 +119,37 @@
 .gdpages{position:absolute;inset:0;z-index:19;display:flex;flex-direction:column;background:var(--ts-sheet-open);color:var(--ts-ink)}
 .gdpages:focus{outline:none}
 .gdpages.gd-out{opacity:0;transition:opacity var(--ts-duration-fade) var(--ts-ease);pointer-events:none}
-.gdpg-top{position:relative;z-index:32;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin:50px 20px 0}
-.gdpg-dots{display:flex;gap:6px;align-items:center}
+.gdpg-top{position:relative;flex:none;z-index:32;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin:50px 20px 0}
+.gdpg-dots{display:flex;gap:6px;align-items:center;min-height:16px;padding:0 var(--ts-space-2);border-radius:var(--ts-pill-radius);background:var(--ts-sheet-open)}
+.gdpg-dots:empty{visibility:hidden}
 .gdpg-dots i{display:block;width:16px;height:4px;border-radius:2px;background:var(--ts-hair)}
 .gdpg-dots i.done{background:var(--ts-ink-2)}
 .gdpg-dots i.on{width:28px;background:var(--ts-accent)}
-.gdpg-lang{display:flex;border:1.5px solid var(--ts-line);border-radius:999px;padding:2px}
+.gdpg-lang{display:flex;border:1.5px solid var(--ts-line);border-radius:999px;padding:2px;background:var(--ts-sheet-open)}
 .gdpg-lang button{appearance:none;border:0;background:none;color:var(--ts-ink);font:700 calc(14px*var(--ts-text-step,1))/1 var(--body);letter-spacing:.04em;min-width:52px;min-height:44px;border-radius:999px;cursor:pointer}
 .gdpg-lang button[aria-pressed="true"]{background:var(--ts-ink);color:var(--ts-sheet-open)}
-.gdpg-body{flex:1;min-height:0;display:flex;flex-direction:column;padding:0 24px 30px}
+.gdpg-body{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;padding:0 24px 30px}
 .gdpg-mid{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-bottom:12px}
-.gdpg-t{font:600 calc(40px*var(--ts-text-step,1))/1.06 var(--ts-font-display);letter-spacing:-.01em;margin:0 0 12px;color:var(--ts-ink);text-wrap:balance}
-.gdpg-l{font:400 calc(19px*var(--ts-text-step,1))/1.42 var(--body);color:var(--ts-ink-2);margin:0;max-width:310px;text-wrap:balance}
-.gdpages[data-page="camera"] .gdpg-t{font-size:calc(32px*var(--ts-text-step,1))}
-.gdpg-foot{display:flex;flex-direction:column;gap:10px}
+.gdpg-t{font:600 calc(40px*var(--ts-text-step,1)*var(--ts-fmt-type))/1.06 var(--ts-font-display);letter-spacing:-.01em;margin:0 0 12px;color:var(--ts-ink);text-wrap:balance}
+.gdpg-l{font:400 calc(19px*var(--ts-text-step,1)*(1 + var(--ts-fmt-type))/2)/1.42 var(--body);color:var(--ts-ink-2);margin:0;max-width:calc(310px*var(--ts-fmt-type));text-wrap:balance}
+.gdpages[data-page="camera"] .gdpg-t{font-size:calc(32px*var(--ts-text-step,1)*var(--ts-fmt-type))}
+.gdpg-foot{display:flex;flex-direction:column;gap:10px;width:100%;max-width:var(--ts-fmt-search);align-self:center}
+/* round L2f: the pages stand on the entry's backdrop (screen/start.css .ent-*): a figure page (Hello, the camera) a clear band of the
+   wall's picture, a page of words the picture faint behind them */
+.gdpages.ent-figure{--ent-band:44%;--ent-a0:12%}
+.gdpages.ent-words{--ent-band:24%;--ent-a0:40%}
 .gdpg-skip{appearance:none;align-self:center;border:0;background:none;color:var(--ts-ink);font:600 calc(15px*var(--ts-text-step,1))/1 var(--body);min-height:44px;min-width:88px;padding:0 16px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 /* Hello's Azu: the tile it forms from, and Azu (still: no tile) */
-.gdpg-art{position:relative;width:150px;height:150px;margin-bottom:22px}
-.gdpg-tile{position:absolute;inset:18px;color:var(--ts-accent);border-radius:20px;overflow:hidden;background:var(--ts-sheet-open);box-shadow:0 0 0 1.5px var(--ts-line)}
+.gdpg-art{position:relative;flex:none;width:calc(150px*var(--ts-fmt-type));height:calc(150px*var(--ts-fmt-type));margin-bottom:22px}
+.gdpg-tile{position:absolute;inset:12%;color:var(--ts-accent);border-radius:20px;overflow:hidden;background:var(--ts-sheet-open);box-shadow:0 0 0 1.5px var(--ts-line)}
 .gdpg-tile svg{display:block;width:100%;height:100%}
 .gdpg-art.gd-formed .gdpg-tile,.gdpg-art[data-azu="still"] .gdpg-tile,.gdpg-art[data-azu="appear"] .gdpg-tile{opacity:0}
 .gdpg-azu{position:absolute;inset:0;display:grid;place-items:center;transform-origin:50% 90%}
-.gdpg-azu img{display:block;width:142px;height:142px;object-fit:contain}
+.gdpg-azu img{display:block;width:95%;height:95%;object-fit:contain}
 /* the camera's mark: the camera in a soft tile of the accent; refused: crossed, in the second ink */
-.gdpg-cam{width:116px;height:116px;border-radius:30px;background:var(--ts-surface-2);display:grid;place-items:center;margin-bottom:28px}
+.gdpg-cam{flex:none;width:116px;height:116px;border-radius:30px;background:var(--ts-sheet-open);box-shadow:0 0 0 1.5px var(--ts-line);display:grid;place-items:center;margin-bottom:28px}
 .gdpg-cam svg{width:58px;height:58px;fill:none;stroke:var(--ts-accent);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
-.gdpg-cam.off{background:var(--ts-surface-2)}.gdpg-cam.off svg{stroke:var(--ts-ink-2)}
+.gdpg-cam.off{background:var(--ts-sheet-open)}.gdpg-cam.off svg{stroke:var(--ts-ink-2)}
 /* the Who's exploring page: the audiences' own screen in the layer, under the progress */
 .gdpg-stage{position:absolute;inset:0}
 .gdpg-stage .onb{animation:none}

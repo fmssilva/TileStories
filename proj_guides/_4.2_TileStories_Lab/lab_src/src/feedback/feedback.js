@@ -5,7 +5,7 @@
      copy of the events to a Google Sheet through a small Apps Script (one row a visitor, CSV for the thesis). In the Lab nothing leaves
      the page: every send lands in the outbox (LAB.outbox), shown in 1.7's live log, exportable as JSON and as the sheet's CSV.
    - Consent (GDPR): before any metric, once a visit, after Start, the first step over Hello (the developer, 2026-12-01: it stays there,
-     simple and easy to read): a few short lines (one yes covers the metrics and the crash reports; nothing typed or said, no photo; Ask's
+     simple and easy to read; round L2f: its own calm page, never a panel over Hello): a few short lines (one yes covers the metrics and the crash reports; nothing typed or said, no photo; Ask's
      questions go to an AI service; everything works either way), Yes (an anonymous id, never the phone's) or No thanks, and More: the
      privacy sheet with the details and the yes as a switch, changed at any time (also Settings › Help and about › Privacy). Nothing is
      measured before Yes, nothing after No. A correction the visitor sends needs no consent (the visitor writes and sends it).
@@ -49,28 +49,42 @@ function fbConsentShow(){ui.fbx.consent=true;ui.fbx.step="adult";unpromptedAfter
 // The age that may say yes alone (study mode: the study's)
 function fbConsentAge(){var A=fbCfg().ages||{};return+(fbStudyOn()?A.study:A.metrics)||18}
 /* the consent's lines: a few short ones a visitor reads (the study's first in study mode); the details are the privacy sheet's */
-function fbConsentLines(){return(fbStudyOn()?["fb_consent_study_l0"]:[]).concat(["fb_consent_l1","fb_consent_l2","fb_consent_l3","fb_consent_l4"]).map(function(k){return TXT(k)})}
-function fbConsentDraw(){var el=ph.querySelector(".fb-consent");if(!ui.fbx.consent){if(el)el.remove();return}if(el)el.remove();var w=document.createElement("div");
-  var st=ui.fbx.step||"adult";if(st!=="adult"){w.innerHTML=fbConsentChildHtml(st);ph.appendChild(w.firstChild);return}
-  w.innerHTML=compHtml("panel",{kind:"solid",hook:"fb-consent",attrs:' role="dialog" aria-label="'+TXH("fb_consent_title")+'" data-fbstep="adult"',eyebrow:TXT("fb_consent_eye"),title:TXT("fb_consent_title"),
-    html:'<p class="fb-consent__age">'+esc(fmt(TXT("fb_consent_who_adult"),fmtNum(fbConsentAge())))+'</p><ul class="fb-consent__lines">'+fbConsentLines().map(function(t){return'<li>'+esc(t)+'</li>'}).join("")+'</ul>'+
-      '<div class="fb-acts">'+compHtml("button",{label:TXT("fb_consent_yes"),kind:"main",attrs:' data-fbconsent="yes"'})+
+function fbConsentKeys(){return(fbStudyOn()?["fb_consent_study_l0"]:[]).concat(["fb_consent_l1","fb_consent_l2","fb_consent_l3","fb_consent_l4"])}
+function fbConsentLines(){return fbConsentKeys().map(function(k){return TXT(k)})}
+/* each line's mark (a shape, never colour alone): what is counted, what never is, the AI, no is fine */
+var FB_LINE_ICON={fb_consent_study_l0:"people",fb_consent_l1:"list",fb_consent_l2:"close",fb_consent_l3:"sparkle",fb_consent_l4:"check",fb_guardian_line:"people",fb_assent_l1:"list",fb_assent_l2:"close",fb_assent_l3:"check"};
+function fbLinesHtml(keys,texts){return'<ul class="fb-consent__lines">'+texts.map(function(t,i){return'<li><span class="fb-consent__ic">'+uiIcon(FB_LINE_ICON[keys[i]]||"info")+'</span><span>'+esc(t)+'</span></li>'}).join("")+'</ul>'}
+/* the consent's page (round L2f): one calm page in the sheet's ground, never a panel over another screen: the words (eyebrow, title, the
+   age line, the lines) and the foot (Yes and No the same size, side by side; then the links). A landscape screen puts the foot beside
+   the words. Unity: ConsentView, a full-screen view with two containers the format's class lays out */
+function fbPageHtml(o){return'<div class="fb-page ent-words '+o.hook+'" role="dialog" aria-label="'+esc(o.title)+'"'+(o.attrs||"")+'>'+entryBgHtml()+'<div class="fb-page__scroll"><div class="fb-page__in"><div class="fb-page__words">'+
+  (o.eyebrow?'<small class="'+compCls("type",["eyebrow"])+'">'+esc(o.eyebrow)+'</small>':"")+'<h2 class="fb-page__t '+compCls("type",["display"])+'">'+esc(o.title)+'</h2>'+o.html+'</div><div class="fb-page__foot">'+o.foot+'</div></div></div></div>'}
+/* a page leaves by fading (tween: its opacity; cut under Reduce Motion) */
+function fbPageOut(el){if(!el)return;if(motionOf("transition")!=="play"){el.remove();return}el.classList.add("fb-out");setTimeout(function(){el.remove()},motionMs("fade"))}
+function fbConsentDraw(){var el=ph.querySelector(".fb-consent:not(.fb-out)");if(!ui.fbx.consent){fbPageOut(el);return}var w=document.createElement("div");
+  var st=ui.fbx.step||"adult";if(st!=="adult")w.innerHTML=fbConsentChildHtml(st);
+  else w.innerHTML=fbPageHtml({hook:"fb-consent",attrs:' data-fbstep="adult"',eyebrow:TXT("fb_consent_eye"),title:TXT("fb_consent_title"),
+    html:'<p class="fb-consent__age">'+esc(fmt(TXT("fb_consent_who_adult"),fmtNum(fbConsentAge())))+'</p>'+fbLinesHtml(fbConsentKeys(),fbConsentLines()),
+    foot:'<div class="fb-acts">'+compHtml("button",{label:TXT("fb_consent_yes"),kind:"main",attrs:' data-fbconsent="yes"'})+
       compHtml("button",{label:TXT("fb_consent_no"),kind:"outline",attrs:' data-fbconsent="no"'})+'</div>'+
       '<div class="fb-acts fb-acts--links">'+compHtml("button",{label:TXT("fb_consent_more"),kind:"text",attrs:' data-fbprivacy="open"'})+
-      compHtml("button",{label:TXT("fb_consent_who_child"),kind:"text",attrs:' data-fbconsent="child"'})+'</div>'});ph.appendChild(w.firstChild)}
-/* the guardian's consent, then the child's assent: the same panel, its own words */
+      compHtml("button",{label:TXT("fb_consent_who_child"),kind:"text",attrs:' data-fbconsent="child"'})+'</div>'});
+  /* a step replaces the last in place (no second entrance) */
+  if(el){w.firstChild.classList.add("fb-still");el.replaceWith(w.firstChild)}else ph.appendChild(w.firstChild)}
+/* the guardian's consent, then the child's assent: the same page, its own words */
 function fbConsentChildHtml(st){var g=st==="guardian",lines=g?(fbStudyOn()?["fb_consent_study_l0"]:[]).concat(["fb_guardian_line","fb_consent_l1","fb_consent_l2","fb_consent_l3"]):["fb_assent_l1","fb_assent_l2","fb_assent_l3"];
-  return compHtml("panel",{kind:"solid",hook:"fb-consent",attrs:' role="dialog" aria-label="'+TXH(g?"fb_guardian_title":"fb_assent_title")+'" data-fbstep="'+st+'"',eyebrow:TXT(g?"fb_guardian_eye":"fb_assent_eye"),title:TXT(g?"fb_guardian_title":"fb_assent_title"),
-    html:'<ul class="fb-consent__lines">'+lines.map(function(k){return'<li>'+esc(TXT(k))+'</li>'}).join("")+'</ul>'+
-      '<div class="fb-acts">'+compHtml("button",{label:TXT(g?"fb_guardian_yes":"fb_assent_yes"),kind:"main",attrs:' data-fbconsent="'+(g?"guardian":"assent")+'"'})+
+  return fbPageHtml({hook:"fb-consent",attrs:' data-fbstep="'+st+'"',eyebrow:TXT(g?"fb_guardian_eye":"fb_assent_eye"),title:TXT(g?"fb_guardian_title":"fb_assent_title"),
+    html:fbLinesHtml(lines,lines.map(function(k){return TXT(k)})),
+    foot:'<div class="fb-acts">'+compHtml("button",{label:TXT(g?"fb_guardian_yes":"fb_assent_yes"),kind:"main",attrs:' data-fbconsent="'+(g?"guardian":"assent")+'"'})+
       compHtml("button",{label:TXT(g?"fb_consent_no":"fb_assent_no"),kind:"outline",attrs:' data-fbconsent="no"'})+'</div>'})}
 /* the privacy sheet (the consent's More, Settings › Help and about › Privacy): the details, where things go, the camera's line and the
    yes as a switch (the visitor changes their answer at any time: Off stops the counting, On starts it with a new anonymous session) */
-function fbPrivacyDraw(){var el=ph.querySelector(".fb-privacy");if(el)el.remove();if(!ui.fbx.privacy)return;var w=document.createElement("div"),on=P.fb.consent==="yes";
-  w.innerHTML=compHtml("panel",{kind:"solid",hook:"fb-privacy",attrs:' role="dialog" aria-label="'+TXH("fb_privacy_title")+'"',title:TXT("fb_privacy_title"),
-    html:'<p class="fb-privacy__p">'+TXH(fbStudyOn()?"fb_consent_study":"fb_consent_line")+'</p><p class="fb-privacy__p">'+TXH("fb_privacy_where")+'</p><p class="fb-privacy__p">'+TXH("settings_privacy_line")+'.</p>'+
-      (fbMetricsOn()?'<div class="vgrp vswitch fb-privacy__yes"><span>'+TXH("fb_privacy_count")+'</span>'+compHtml("switch",{on:on,label:TXT("fb_privacy_count"),attrs:' data-fbprivacy="'+(on?"no":"yes")+'"'})+'</div>':"")+
-      '<div class="fb-acts">'+compHtml("button",{label:TXT("fb_privacy_close"),kind:"tonal",size:"s",attrs:' data-fbprivacy="close"'})+'</div>'});ph.appendChild(w.firstChild)}
+function fbPrivacyDraw(){var el=ph.querySelector(".fb-privacy:not(.fb-out)");if(!ui.fbx.privacy){fbPageOut(el);return}var w=document.createElement("div"),on=P.fb.consent==="yes";
+  w.innerHTML=fbPageHtml({hook:"fb-privacy",title:TXT("fb_privacy_title"),
+    html:'<p class="fb-privacy__p">'+TXH(fbStudyOn()?"fb_consent_study":"fb_consent_line")+'</p><p class="fb-privacy__p">'+TXH("fb_privacy_where")+'</p><p class="fb-privacy__p">'+TXH("settings_privacy_line")+'.</p>',
+    foot:(fbMetricsOn()?'<div class="vgrp vswitch fb-privacy__yes"><span>'+TXH("fb_privacy_count")+'</span>'+compHtml("switch",{on:on,label:TXT("fb_privacy_count"),attrs:' data-fbprivacy="'+(on?"no":"yes")+'"'})+'</div>':"")+
+      '<div class="fb-acts">'+compHtml("button",{label:TXT("fb_privacy_close"),kind:"tonal",attrs:' data-fbprivacy="close"'})+'</div>'});
+  if(el){w.firstChild.classList.add("fb-still");el.replaceWith(w.firstChild)}else ph.appendChild(w.firstChild)}
 function fbPrivacyOpen(on){ui.fbx.privacy=!!on;fbPrivacyDraw()}
 on("settings.help",function(k){if(k==="privacy")fbPrivacyOpen(true)});
 ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-fbprivacy]");if(!t)return;e.preventDefault();e.stopPropagation();var k=t.dataset.fbprivacy;
@@ -121,6 +135,8 @@ edPart("ap:feedback",function(){var C="D.app.feedback",F=fbCfg();return fo("ap:f
         return row("Compared",pseg(C+".experiments."+i+".on",["false","true"],["Off","On"]),"In study mode each visitor gets one of "+K.names.join(" or ")+" (picked from the anonymous id, kept for the visit) and every event says which.")+
           rowRo("Its options",K.names.join(" · "),"The framework's own options: nothing new to build, the visitor simply gets one.")},3)}).join("")+
     row("Automatic metrics",pseg(C+".metrics",["true","false"],["On, after consent","Off"]),"On: the consent once a visit, the first step after Start, over Hello: a few short lines (one yes covers the metrics and the crash reports; nothing typed or said, no photo; Ask's questions go to an AI service; everything works either way), Yes, No thanks and More (the privacy sheet: the details and the yes as a switch, changed at any time; also Settings › Help and about › Privacy). Off: no consent asked, nothing measured.")+
+    row("Yes alone from (metrics)",pslider(C+".ages.metrics",13,18,1),"The age from which a visitor says yes alone when Study mode is Off (13: Portugal's digital consent age). The consent's first line says it (For people aged 13 or over); younger: A child, with a grown-up (the guardian's consent, then the child's own yes).",true)+
+    row("Yes alone from (study)",pslider(C+".ages.study",13,21,1),"The same age while Study mode is On (18, the research norm; the ethics approval may change it). With Study mode Off this row changes nothing on the phone.",true)+
     rowRo("Without a network","Messages, the opinion and the events wait on the phone, then go","A send with no network waits in the outbox (the live log says waiting for the network) and goes, oldest first, when the network is back (App › 1.5 › Without a network). Unity: FeedbackOutbox's queue, kept on the phone across a restart.")+
     rowRo("The event's fields",FB_EVENT_FIELDS.join(" · "),"One schema for every event: an anonymous id, the session, the event (open, complete, time, error, answer, consent), the feature, the audience, the look, the variant. Never a name or the words typed.")+
     ownbar("ap:feedback")+ownPanels("ap:feedback")+
@@ -132,8 +148,8 @@ ed.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest
 function fbDemoPhone(){if(G.on)stopTour();if(LAB.wall!=="lisbon")setWall("lisbon");if(ui.view!=="main"){goScreen("main",{stop:"closed"});renderPhone(false)}}
 /* what happens at the visit's start and end, not a drawing (M2, 2026-12-01: the self-test's reds): the metrics and the consent, the
    opinion's moment, study mode and its questionnaires, the experiments */
-BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.app\\.feedback\\.(endpoint|experiments\\.\\d+\\.on|ask|study|sus|ueqs|metrics)$|"));
-rowDemos(function(key){if(key==="D.app.feedback.metrics"||/^D\.app\.feedback\.(study|experiments\.\d+\.on)$/.test(key)||/^tx:fb_consent/.test(key))return{wall:true,wait:300,act:function(){P.fb.consent=null;fbDemoPhone();fbConsentShow()},ring:".fb-consent"}});
+BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.app\\.feedback\\.(endpoint|experiments\\.\\d+\\.on|ask|study|sus|ueqs|metrics|ages\\.(study|metrics))$|"));
+rowDemos(function(key){if(key==="D.app.feedback.metrics"||/^D\.app\.feedback\.(study|ages\.(study|metrics)|experiments\.\d+\.on)$/.test(key)||/^tx:fb_consent/.test(key))return{wall:true,wait:300,act:function(){P.fb.consent=null;fbDemoPhone();fbConsentShow()},ring:".fb-consent"}});
 /* without a network (services/offline.js, round L2c): what is sent waits in the outbox */
 offlineFormDef("send",{name:"Messages, the opinion and the metrics",owner:"feedback/feedback.js",screens:["card","settings"],forms:{offline:"Wait on the phone, then go when the network is back",slow:"Wait on the phone, then go"}});
 /* the one unprompted manager's record(s) of this module (services/unprompted.js, round L2e) */

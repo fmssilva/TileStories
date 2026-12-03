@@ -15,9 +15,7 @@
 .ph.ts-fmt-land.on-start .scr,.ph.ts-fmt-land.on-you .scr,.ph.ts-fmt-land.on-album .scr,.ph.ts-fmt-land.on-explore .scr,
 .ph.ts-fmt-wide.on-start .scr,.ph.ts-fmt-wide.on-you .scr,.ph.ts-fmt-wide.on-album .scr,.ph.ts-fmt-wide.on-explore .scr{left:0;right:0;width:auto;translate:none;border-radius:0;box-shadow:none}
 
-/* Start: its words in the reading column, centred */
-.ph.ts-fmt-land .st-in,.ph.ts-fmt-wide .st-in{left:50%;right:auto;width:var(--ts-fmt-column);max-width:calc(100% - var(--ts-space-5) * 2);translate:-50% 0}
-.ph.ts-fmt-land .st-in{bottom:var(--ts-space-6)}
+/* Start's own layout per format: screen/start.css */
 
 /* Explore and You: the safe sides, the head under the safe top; their sections in columns of --ts-fmt-col */
 .ph.ts-fmt-land .xp,.ph.ts-fmt-land .you,.ph.ts-fmt-wide .xp,.ph.ts-fmt-wide .you{padding-left:calc(var(--ts-space-5) + var(--ts-safe-left));padding-right:calc(var(--ts-space-5) + var(--ts-safe-right))}
@@ -63,14 +61,17 @@
 /* ----- the first pages and Who's exploring: the reading column (portrait), split in two (landscape: the picture, then the words) ----- */
 .ph.ts-fmt-land .gdpg-top,.ph.ts-fmt-wide .gdpg-top{margin-top:calc(var(--ts-space-3) + var(--ts-safe-top));margin-left:calc(var(--ts-space-5) + var(--ts-safe-left));margin-right:calc(var(--ts-space-5) + var(--ts-safe-right))}
 .ph.ts-fmt-tablet-p .gdpg-body{align-self:center;width:var(--ts-fmt-column)}
-.ph.ts-fmt-land .gdpg-body{flex-direction:row;align-items:center;gap:var(--ts-space-6);padding-left:calc(var(--ts-space-5) + var(--ts-safe-left));padding-right:calc(var(--ts-space-5) + var(--ts-safe-right));padding-bottom:var(--ts-space-4)}
+.ph.ts-fmt-phone-l .gdpages.ent-figure{--ent-band:30%}
+.ph.ts-fmt-land .gdpg-body{flex-direction:row;align-items:flex-end;gap:var(--ts-space-6);padding-left:calc(var(--ts-space-5) + var(--ts-safe-left));padding-right:calc(var(--ts-space-5) + var(--ts-safe-right));padding-bottom:var(--ts-space-4)}
 .ph.ts-fmt-land .gdpg-mid{flex:1 1 0;padding-bottom:0;overflow-y:auto}
-.ph.ts-fmt-land .gdpg-foot{flex:0 0 var(--ts-fmt-col)}
+/* Choose in a landscape: the questions scroll in their own column, the foot stays beside them */
+.ph.ts-fmt-land .gdpg-chs{align-items:stretch}
+.ph.ts-fmt-land .gdpg-chs .gdpg-foot{align-self:center}
+.ph.ts-fmt-land .gdpg-foot{flex:0 0 var(--ts-fmt-col);max-width:var(--ts-fmt-search);align-self:flex-end}
+.ph.ts-fmt-phone-l .gdpg-cam{width:calc(var(--ts-touch-target) * 1.5);height:calc(var(--ts-touch-target) * 1.5);margin-bottom:var(--ts-space-3)}
 .ph.ts-fmt-phone-l .gdpg-art{width:calc(var(--ts-thumb-size) * 1.5);height:calc(var(--ts-thumb-size) * 1.5);margin-bottom:var(--ts-space-3)}
 .ph.ts-fmt-land .onb-in,.ph.ts-fmt-wide .onb-in{width:var(--ts-fmt-search);max-height:100%;overflow-y:auto}
 
-/* ----- the consent and its sheets: the search's width, centred, over the bottom; scrolls when the height is short (a landscape phone:
-   the reading column, so its lines wrap less) ----- */
-.ph.ts-fmt-land .fb-consent.ts-panel,.ph.ts-fmt-wide .fb-consent.ts-panel,.ph.ts-fmt-land .fb-privacy.ts-panel,.ph.ts-fmt-wide .fb-privacy.ts-panel,
+/* ----- the feedback's sheets (the short form, the opinion): the search's width, centred, over the bottom; they scroll when the height is
+   short. The consent and the privacy sheet are pages of their own (feedback/feedback.css) ----- */
 .ph.ts-fmt-land .fb-form.ts-panel,.ph.ts-fmt-wide .fb-form.ts-panel,.ph.ts-fmt-land .fb-op.ts-panel,.ph.ts-fmt-wide .fb-op.ts-panel{left:50%;right:auto;width:var(--ts-fmt-search);translate:-50% 0;max-height:calc(100% - var(--ts-space-3) * 2 - var(--ts-safe-top));overflow-y:auto}
-.ph.ts-fmt-phone-l .fb-consent.ts-panel,.ph.ts-fmt-phone-l .fb-privacy.ts-panel{width:var(--ts-fmt-column)}

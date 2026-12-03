@@ -12,6 +12,8 @@
 canvas.az3d{pointer-events:none}
 /* call 102 a: the live canvas in the guide panel's avatar at Full while an Expression gesture plays: framed on the head, the shoulders
    and the arms (the canvas drawn larger than the round box, which clips it), so the gesture reads at the avatar's size */
+/* round L2f: Hello's figure (the first pages): the live model at the figure's size */
+.gdpg-azu canvas.az3d{display:block;width:95%;height:95%}
 .gd-av canvas.az3d{display:block;flex:none;width:125%;height:125%;max-width:none;margin-top:22%}
 /* LAB ONLY { the Editor's own chrome (Guide › the mascot › Look's 3D model tools): never on the phone */
 .az3dimp{display:inline-flex;align-items:center;cursor:pointer}

@@ -4,8 +4,11 @@
 .onb{position:absolute;inset:0;z-index:var(--ts-layer-dialog);background:var(--ts-sheet-open);display:flex;align-items:center;justify-content:center;padding:var(--ts-space-5);animation:tsRise var(--ts-duration-slow) var(--ts-ease)}
 /* tween: it rises in */
 
-.onb:focus{outline:none}.onb-in{width:100%;display:flex;flex-direction:column;gap:var(--ts-space-3)}
-.onb-t{margin:0 0 var(--ts-space-2);text-align:center}
+.onb:focus{outline:none}.onb-in{position:relative;width:100%;display:flex;flex-direction:column;gap:var(--ts-space-3)}
+/* in the first pages' layer the layer's own backdrop shows (one picture, never two) */
+.gdpg-stage .onb{background:var(--ts-clear)}
+.gdpg-stage .onb > .ent-pic,.gdpg-stage .onb > .ent-veil,.gdpg-stage .onb > .ent-hill{display:none}
+.onb-t{margin:0 0 var(--ts-space-2);text-align:center;font-size:calc(var(--ts-size-title) * var(--ts-fmt-type))}
 .onb .ts-choice__opt{min-height:calc(var(--ts-touch-target) * 1.5);border-radius:var(--ts-radius-l)}
 .onb .ts-btn--text{align-self:center}
 .onb-note{text-align:center}
