@@ -378,3 +378,51 @@
 @keyframes gd-glint{0%{transform:scale(.3);opacity:0}40%{transform:scale(1.15);opacity:1}100%{transform:scale(1);opacity:1}}   /* tween: MotionService, the found ring's scale .3 -> 1.15 -> 1 and its opacity, twice */
 .mascot.gd-findto{z-index:16;transition:top var(--ts-duration-long) var(--ts-ease-in-out),right var(--ts-duration-long) var(--ts-ease-in-out)!important}
 .ts-motion-reduced .mascot.gd-findto{transition:none!important}
+
+/* ----- round L3g: Azu's welcome's ways in and the camera's panel ----- */
+/* his question over the two ways (choice cards: Guide me with the tour's minutes, On my own) */
+.gdpg-ways{gap:var(--ts-space-3)}
+.gdpg-ask{margin:0;text-align:center;color:var(--ts-ink);font:600 calc(var(--ts-size-lede) * var(--ts-fmt-type))/1.3 var(--ts-font-body);text-wrap:balance}
+.gdpg-ways .ts-choice{width:100%}
+.ts-style-playful .gdpg-ways .ts-choice__opt:nth-child(odd){rotate:calc(-1deg * var(--ts-tilt))}
+.ts-style-playful .gdpg-ways .ts-choice__opt:nth-child(even){rotate:calc(1deg * var(--ts-tilt))}
+.gdpages[data-page="hello"] .gdpg-mid{padding-bottom:var(--ts-space-2)}
+.gdpages[data-page="hello"] .gdpg-art{margin-bottom:var(--ts-space-3)}
+/* a landscape phone: Azu and his words left, the ways right */
+.ph.ts-fmt-phone-l .gdpages[data-page="hello"] .gdpg-body{flex-direction:row;align-items:center;gap:var(--ts-space-5);padding-bottom:var(--ts-space-4)}
+.ph.ts-fmt-phone-l .gdpages[data-page="hello"] .gdpg-mid{flex:1 1 0;padding-bottom:0}
+.ph.ts-fmt-phone-l .gdpages[data-page="hello"] .gdpg-art{width:calc(var(--ts-thumb-size) * 1.6);height:calc(var(--ts-thumb-size) * 1.6);margin-bottom:var(--ts-space-1)}
+.ph.ts-fmt-phone-l .gdpages[data-page="hello"] .gdpg-t{font-size:var(--ts-size-title);margin-bottom:var(--ts-space-1)}
+.ph.ts-fmt-phone-l .gdpages[data-page="hello"] .gdpg-l{font-size:var(--ts-size-caption)}
+.ph.ts-fmt-phone-l .gdpages[data-page="hello"] .gdpg-ways{flex:1 1 0;align-self:center}
+.ph.ts-fmt-tablet-l .gdpages[data-page="hello"] .gdpg-body{flex-direction:row;align-items:center;gap:var(--ts-space-6);padding-inline:var(--ts-space-6)}
+.ph.ts-fmt-tablet-l .gdpages[data-page="hello"] .gdpg-mid{flex:1 1 0}
+.ph.ts-fmt-tablet-l .gdpages[data-page="hello"] .gdpg-ways{flex:1 1 0}
+/* the camera's panel: the wall's photo stays in view above it (the layer clear); a sheet at the foot, the demo, the words, two buttons */
+.gdpages.gdpg-panel{background:none;justify-content:flex-end}
+.gdpg-panel > .gdpg-body{flex:none;margin:0 var(--ts-space-3) calc(var(--ts-space-3) + var(--ts-safe-bottom));padding:var(--ts-space-5);border-radius:var(--ts-radius-xl);background:var(--ts-sheet-open);box-shadow:var(--ts-shadow-floating)}
+.ts-style-playful .gdpg-panel > .gdpg-body{border:var(--ts-outline-width) solid var(--ts-outline);box-shadow:0 var(--ts-lip-m) 0 0 var(--ts-shadow-hard)}
+.gdpg-panel .gdpg-mid{flex:none;padding-bottom:var(--ts-space-4)}
+.gdpg-panel .gdpg-view{width:100%;margin-bottom:var(--ts-space-4)}
+.gdpg-panel .gdpg-cam{width:calc(var(--ts-touch-target) * 1.6);height:calc(var(--ts-touch-target) * 1.6);margin-bottom:var(--ts-space-3)}
+.gdpg-panel .gdpg-cam svg{width:50%;height:50%}
+.gdpages.gdpg-panel[data-page="camera"] .gdpg-t{font-size:calc(var(--ts-size-title) * var(--ts-fmt-type))}
+.gdpg-panel .gdpg-l{font-size:calc(var(--ts-size-body) * var(--ts-fmt-type))}
+.ph.ts-fmt-wide .gdpg-panel > .gdpg-body{align-self:center;width:min(calc(100% - var(--ts-space-6) * 2),calc(var(--ts-fmt-search) * 1.5))}
+.ph.ts-fmt-phone-l .gdpg-panel > .gdpg-body{flex-direction:row;align-items:center;gap:var(--ts-space-4);padding:var(--ts-space-4)}
+.ph.ts-fmt-phone-l .gdpg-panel .gdpg-mid{flex:1 1 0;padding-bottom:0}
+.ph.ts-fmt-phone-l .gdpg-panel .gdpg-foot{flex:0 0 calc(var(--ts-fmt-search) * .7)}
+.ph.ts-fmt-phone-l .gdpg-panel .gdpg-view{width:calc(var(--ts-thumb-size) * 2.4)}
+/* Azu is the welcome's focal point: larger than a page's mark; on a landscape tablet both columns sit under the band (never on the hill's edge) */
+.gdpages[data-page="hello"] .gdpg-art{width:calc(230px*var(--ts-fmt-type));height:calc(230px*var(--ts-fmt-type))}
+.ph.ts-fmt-tablet-l .gdpages[data-page="hello"] .gdpg-body{align-items:flex-end;padding-bottom:calc(var(--ts-space-6) * 1.5)}
+.ph.ts-fmt-tablet-l .gdpages[data-page="hello"] .gdpg-ways{align-self:flex-end}
+/* a landscape tablet: the panel a column, the demo beside its words, the two buttons side by side under them */
+.ph.ts-fmt-tablet-l .gdpg-panel > .gdpg-body{flex-direction:column;align-items:stretch}
+.ph.ts-fmt-tablet-l .gdpg-panel .gdpg-mid{flex-direction:row;align-items:center;gap:var(--ts-space-5);text-align:left}
+.ph.ts-fmt-tablet-l .gdpg-panel .gdpg-view{width:44%;margin-bottom:0}
+.ph.ts-fmt-tablet-l .gdpg-panel .gdpg-words{flex:1 1 0;align-items:flex-start}
+.ph.ts-fmt-tablet-l .gdpg-panel .gdpg-foot{flex-direction:row;max-width:none;width:100%}
+.ph.ts-fmt-tablet-l .gdpg-panel .gdpg-foot .ts-btn{flex:1 1 0}
+.ph.ts-fmt-tablet-l .gdpg-panel .gdpg-mid{flex:none}
+.ph.ts-fmt-tablet-l .gdpg-panel > .gdpg-body{padding:var(--ts-space-5);margin-bottom:calc(var(--ts-space-4) + var(--ts-safe-bottom))}

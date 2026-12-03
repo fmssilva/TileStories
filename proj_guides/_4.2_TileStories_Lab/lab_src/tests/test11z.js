@@ -109,7 +109,7 @@ const { chromium, labUrl } = require('./pw');
   // ---------- [start] ----------
   await home(); await R('if(G.gd.pages)gdPagesEnd("test",false);gdResetVisitor();G.gd.camPerm="allowed";D.app.start.on=true;D.app.start.hold=1.5;gdLaunch("first");""'); await W(500);
   const s1 = await J('[ui.view,!!ph.querySelector(".st [data-start]"),!!ph.querySelector(".st .ts-state")]');
-  ok('[start] a first run shows Start with its button (and the loader)', s1[0] === 'start' && s1[1] && s1[2], s1);
+  ok('[start] a first run shows Start with its loader and no button (round L3g: it hands over by itself)', s1[0] === 'start' && !s1[1] && s1[2], s1);
   await home(); await R('gdLaunch("later");""'); await W(500);
   const s2 = await J('[ui.view,!!ph.querySelector(".st [data-start]"),!!ph.querySelector(".st .ts-state"),!!ph.querySelector(".st .st-t")]'); await W(1600); const s3 = await R('ui.view');
   ok('[start] a later launch shows Start as a loading screen (the name, the loader, no button) that hands over to the wall by itself', s2[0] === 'start' && !s2[1] && s2[2] && s2[3] && s3 === 'main', [s2, s3]);
@@ -134,7 +134,7 @@ const { chromium, labUrl } = require('./pw');
   const o2 = await J('(function(){var n=ed.querySelector(\'[data-node="7.4"]\'),r=n&&[].filter.call(n.querySelectorAll(".row.ref"),function(x){return/First pages/.test(x.textContent)})[0];return[!!ed.querySelector(\'[data-fo="gd:g:pages"]\'),!!r]})()');
   await R('var n=ed.querySelector(\'[data-node="7.4"]\'),r=[].filter.call(n.querySelectorAll(".row.ref"),function(x){return/First pages/.test(x.textContent)})[0];r&&r.querySelector("button").click();""'); await W(500);
   const o3 = await J('[ui.tab,!!ed.querySelector(\'[data-fo="gd:g:pages"]\')]');
-  ok('[onb] the first pages\' foldout (its pages) is on App › 1.3 › Onboarding; Guide › 7.4 has only its link, which opens it there', o1[0] && o1[1] === '1.3' && o1[2] && o1[3] >= 3 && !o2[0] && o2[1] && o3[0] === 'app' && o3[1], [o1, o2, o3]);
+  ok('[onb] the first pages\' foldout (its pages) is on App › 1.3 › Onboarding; Guide › 7.4 has only its link, which opens it there', o1[0] && /^1\.3(\.2)?$/.test(o1[1]) && o1[2] && o1[3] >= 3 && !o2[0] && o2[1] && o3[0] === 'app' && o3[1], [o1, o2, o3]);
 
   ok('no page error', !errs.length, errs.slice(0, 5));
   console.log((fails ? 'FAILED ' + fails : 'ALL PASS') + ' (' + Math.round((Date.now() - T0) / 1000) + ' s)');

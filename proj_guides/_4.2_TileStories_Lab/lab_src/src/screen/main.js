@@ -14,7 +14,7 @@
    Lab only: the preview bar's Phone · Scene switch (LAB.screen): Scene is W's Wall view, the wall without the app's chrome, every
    shape outlined. Unity: one UI Toolkit screen over the camera (UI/Screen/Main, new), NavBarView, MinimapView, SearchUIHost. */
 D.app.main={search:{at:"top",voice:"field",filter:true,suggest:true,finds:"all",recent:true,map:true,filters:"both"},minimap:{at:"lost",dots:true,city:"second"},near:"search",
-  buttons:{items:[{action:"explore",icon:"list",word:"explore_open"},{action:"menu",icon:"sparkles",word:"main_bar_guide"},{action:"you",icon:"user",word:"main_bar_you"}]},hints:{tracking:true},zoom:{buttons:false},noAR:"flat"};
+  buttons:{items:[{action:"explore",icon:"list",word:"explore_open"},{action:"menu",icon:"sparkles",word:"main_bar_guide"},{action:"you",icon:"user",word:"main_bar_you"}]},hints:{tracking:true},zoom:{buttons:false},noAR:"flat",noCam:"flat"};
 /* the action bar's look (M2, 2026-12-01; EDITOR_INDEX 1.2's "The action bar's look"): design cells (Style · Mode), each style's own value
    what an empty cell shows; edited in place on 1.3 › Main AR screen › Action bar (a reference row on 1.2). No current tab: the bar opens a
    place, it is not a tab bar. Unity: NavBarView's classes from the ThemeAsset's cells */

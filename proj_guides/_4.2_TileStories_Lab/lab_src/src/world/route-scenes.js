@@ -187,7 +187,9 @@ AGSCENES.push({id:"wt_lead",where:"wall",label:"You lead, the ambient offer and 
 /* ----- round P10.4 (call 129 d; _4.5 E1): the wall's welcome, by the controls the developer presses: Start the app (a first launch, then
    a later one), Start, the first pages' Skip and the camera's Allow, the welcome's doors, the preview bar's +2 min, Explore › Tours ----- */
 /* the app started as a visitor starts it (guidance/scenes.js gd8Launch: Start's button), the pages skipped and the camera allowed */
-function wwLaunch(k){gd8Launch(k);return gsWait(300).then(function(){var s=ph.querySelector('.gdpages [data-gdpg="skip"]');if(s)gsTouch(s);return gsWait(300)}).then(function(){var a=ph.querySelector('.gdpages [data-gdpg="sys:allow"]');if(a)gsTouch(a);return gsWait(200)})}
+/* round L3g: Skip the choices, Azu's welcome left unanswered (the scene shows the welcome's own doors), the camera allowed */
+function wwLaunch(k){gd8Launch(k);return gsWait(300).then(function(){var s=ph.querySelector('.gdpages [data-gdpg="skip"]');if(s)gsTouch(s);return gsWait(300)}).then(function(){if(gdPageNow()&&gdPageNow().it&&gdPageNow().it.page==="hello")gdPagesNext();var c=ph.querySelector('.gdpages [data-gdpg="camera"]');if(c)gsTouch(c);return gsWait(200)})
+  .then(function(){var a=ph.querySelector('.gdpages [data-gdpg="sys:allow"]');if(a)gsTouch(a);arSet("tracking");LAB.ar.lockAt=-1e9;return gsWait(200)})}
 function wwDoor(k){var b=ph.querySelector('.wl-doors [data-wl="'+k+'"]');return b?gsTouch(b):false}
 function wwPut(r){var k=TWSC.ww||{};wlClose("the scene");if(k.shown)D.wall.games.forEach(function(g,i){if(k.shown[i])g.shown=k.shown[i]});if(G.gd&&G.gd.pages)gdPagesEnd("the scene",false);D.app.welcome.on=k.on;D.wall.routeRules.ambient.on=k.amb;D.app.start.on=k.start;G.gd.camPerm=k.cam||"allowed";TWSC.ww=null;return wlPut(r)}
 AGSCENES.push({id:"wt_welcome",where:"wall",label:"The wall's welcome · Start the app: the wall wakes, the four doors; a route kept: Continue first; a later start says the plan's real minutes; the ambient offer Off",
@@ -439,7 +441,7 @@ AGSCENES.push({id:"vt_rank",where:"wall",label:"The visit's time · a step's imp
     if(d.first0!=="ribeira_palace"||d.first1!=="arched_gate"||d.rank!==1)return Promise.resolve(bad("Detail at Priority 1 did not put the gate's blocks of importance 2 first ("+d.first0+" -> "+d.first1+")"));vtSlide("@D.wall.levels.2.priority",3);
     // ----- 3. Quick at the start: the card holds fewer blocks, a deeper one one tap away
     var shown=function(){return[].filter.call(scr.querySelectorAll('[data-ref^="b:"]'),function(e){return!e.classList.contains("tagout")}).length};
-    pointOpen("painting");goScreen("main",{stop:"full"});renderAll(true);d.normal=shown();D.app.onboarding.layout="one";gdLaunch("first");var go=ph.querySelector('[data-start="go"]');if(go)gsTouch(go);
+    pointOpen("painting");goScreen("main",{stop:"full"});renderAll(true);d.normal=shown();D.app.onboarding.layout="one";gd8Launch("first");
     return twUntil(function(){return!!ph.querySelector('.gdpages [data-gdpg="next"]')},6000).then(function(ok){if(!ok)return bad("the first pages did not open");gsTouch(ph.querySelector('.gdpages [data-gdpg="next"]'));
       return twUntil(function(){return!!ph.querySelector('[data-chs="length|quick"]')},6000)}).then(function(ok){if(Array.isArray(ok))return ok;if(!ok)return bad("Choose shows no Depth question");
       d.lines=[].map.call(ph.querySelectorAll('[data-chsq="length"] .ts-choice__line, [data-chsq="length"] small'),function(e){return e.textContent}).join(" | ");

@@ -22,7 +22,7 @@
    ARSession.notTrackingReason → the reason), ArStateHintView (the record main.hint), ScanFrameView (four UI Toolkit corners, USS
    translate / scale / opacity transitions: Native; the corner's soft shadow a 9-slice sprite: Import), FlatWallView (the photo on a
    quad before an orthographic camera, DevCameraInput's pan and zoom). */
-var AR_RULES={find_words_s:3,lost_fade_s:1,again_words_s:4,lock_ms:700,flat_min:0.45};
+var AR_RULES={find_words_s:3,lost_fade_s:1,again_words_s:4,lock_ms:700,flat_min:0.45,start_ms:1800};
 /* each state: its words (none · after a delay · now · a mark · its owner's), its visual (scan · lock · flat · none), the markers, its
    notice's icon and words, and what Unity reads for it */
 var AR_STATES=[
@@ -36,14 +36,16 @@ var AR_STATES=[
   {id:"nowall",name:"Lost the wall",words:"after",after:"lost_fade_s",visual:"none",markers:"hidden after 1 s",icon:"scan",title:"main_hint",line:"main_hint_line",unity:"ArSessionState Lost, no reason known"},
   {id:"reloc",name:"Finding it again",words:"after",after:"again_words_s",visual:"scan",markers:"ghosted",icon:"scan",title:"ar_again",line:"ar_again_line",unity:"Relocalising"},
   {id:"flat",name:"A phone without AR",words:"mark",visual:"flat",markers:"shown",icon:"grid",title:"main_flat",unity:"ARSession None / Unsupported"},
-  {id:"camoff",name:"The camera off",words:"now",visual:"flat",markers:"shown",icon:"camera",title:"ar_camoff",line:"ar_camoff_line",action:"ar_camoff_on",unity:"CameraUnavailable, permission revoked"}];
+  {id:"camoff",name:"The camera off",words:"now",visual:"flat",markers:"shown",icon:"camera",title:"ar_camoff",line:"ar_camoff_line",action:"ar_camoff_on",unity:"CameraUnavailable, permission revoked"},
+  /* round L3g: the camera not on yet (Continue without camera, or refused at its panel): the wall's photo, one quiet mark with Turn on the camera */
+  {id:"nocam",name:"No camera yet",words:"mark",visual:"flat",markers:"shown",icon:"camera",title:"ar_nocam",action:"ar_nocam_on",unity:"camera permission not granted: the session never started (FlatWallView)"}];
 function arState(id){return AR_STATES.filter(function(s){return s.id===id})[0]||null}
 /* the Lab's stand-in for the device: what the session reports (tracking · finding · dark · fast · far · nowall: lost, no reason · reloc · camoff), since when,
    and the last lock */
 LAB.ar={dev:"tracking",t0:0,lockAt:-1e9};
 var AR_DEVS=["tracking","finding","dark","fast","far","nowall","reloc","camoff"];
 /* the state now ("" = tracking, the wall in view): the camera's, the device's, then the pose's */
-function arNow(){if(!cameraOn())return"";var d=LAB.ar.dev;if(d==="camoff")return"camoff";if(LAB.noAR)return"flat";if(d!=="tracking")return d;
+function arNow(){if(!cameraOn())return"";if(G.gd&&G.gd.camPerm!=="allowed")return"nocam";var d=LAB.ar.dev;if(d==="camoff")return"camoff";if(LAB.noAR)return"flat";if(d!=="tracking")return d;
   if(performance.now()-LAB.ar.lockAt<AR_RULES.lock_ms)return"found";if(ui.ss&&ui.ss.back)return"close";return camAway()?"away":""}
 /* seconds in the device's state */
 function arFor(){return(performance.now()-LAB.ar.t0)/1000}
@@ -62,7 +64,7 @@ function arRefresh(){if(ui.view==="main")mainPaint();arPaint();if(typeof worldKi
 
 /* ----- the words: the hint (main.hint's notice; screen/main.js docks it while the chrome shows) ----- */
 function arHintHtml(){var id=arNow(),s=arState(id);if(!s||s.words==="none"||s.words==="its owner")return["",""];
-  if(s.words==="mark")return[compHtml("message",{form:"system",tone:"info",icon:s.icon,compact:true,text:TXT(s.title)}),"mn-flat ar-hint ar-hint--"+id];
+  if(s.words==="mark"){if(id==="nocam"&&G.gd&&G.gd.pages)return["",""];return[compHtml("message",{form:"system",tone:"info",icon:s.icon,compact:true,text:TXT(s.title),actions:s.action?[{label:TXT(s.action),attrs:' data-ar="cam"'}]:null}),"mn-flat ar-hint ar-hint--"+id]}
   if(id!=="camoff"&&!D.app.main.hints.tracking)return["",""];if(s.words==="after"&&arFor()<AR_RULES[s.after])return["",""];
   return[compHtml("message",{form:"system",tone:id==="camoff"?"warn":"info",icon:s.icon,text:TXT(s.title),sub:TXT(s.line),hook:"mn-hintp",actions:s.action?[{label:TXT(s.action),attrs:' data-ar="on"'}]:null}),
     "mn-hint ar-hint ar-hint--"+id+" ts-sysdock__item--wide"]}
@@ -102,6 +104,11 @@ on("camPaint.after",function(){if(ui.view!=="main"||!arFlat())return;var g=camGe
 
 /* Turn on (the camera off): the phone's own permission screen in the app; the Lab: the camera back, the wall found again */
 ph.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-ar="on"]');if(!b)return;e.stopPropagation();feedback("tap");arSet("reloc")},true);
+/* Turn on the camera (round L3g, the camera not on yet): the camera's panel again over the wall (guidance/service.js gdCamAgain) */
+ph.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-ar="cam"]');if(!b)return;e.stopPropagation();feedback("tap");gdCamAgain("the wall's mark: Turn on the camera")},true);
+/* the session starts at the camera's Allow (round L3g): Finding the wall, then the lock (Wall found) once it is localised. The Lab stands
+   in for the device: AR_RULES.start_ms of finding (Unity: ARSession enabled after the permission, ArSessionRule.Step from its states) */
+function arStartSession(){if(LAB.noAR)return;arSet("finding");clearTimeout(LAB.ar.st);LAB.ar.st=setTimeout(function(){if(LAB.ar.dev==="finding")arSet("tracking")},AR_RULES.start_ms)}
 
 /* ----- Lab only: the Preview strip's AR button (the device's stand-in): each press the next state, Tracking after The camera off ----- */
 on("ptool.html",function(h){var s=arState(LAB.ar.dev);return h+'<button type="button" data-pt="arstate" aria-pressed="'+(LAB.ar.dev!=="tracking")+'" title="'+TXH("pbar_tip_arstate")+'">AR · '+esc(s?s.name:"Tracking")+'</button>'});

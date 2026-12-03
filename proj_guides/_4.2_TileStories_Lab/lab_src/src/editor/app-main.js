@@ -11,6 +11,8 @@ edPart("ap:main",function(){var M="D.app.main";return fo("ap:main",'Main AR scre
     row("Hint when the wall is out of view",pseg(M+".hints.tracking",["true","false"],["On","Off"]),"The AR session's words under the search when the wall is out of view: pointed away (“Point your phone at the tiles”), too dark, moving fast, too far, lost, and after a few seconds finding the wall or finding it again. Off: only the scan frame's corners and the mini-map say it. The camera off and the flat wall's mark always show. Try each: the preview bar's AR menu.")+
     rowRo("The AR states",AR_STATES.map(function(s){return s.name+" ("+(s.words==="none"?"a visual only":s.words==="mark"?"a quiet mark":s.words==="its owner"?"its own pill":s.words==="after"?"words after "+AR_RULES[s.after]+" s":"words")+")"}).join(" · "),"Passive: what each state of the AR session shows on the wall (world/ar-states.js). One notice at a time under the search, never over On tap, a card or a tour; while words show Azu steps back. Unity reads the same list (ArSessionRule's states, the device's reason).")+
     row("A phone without AR",pseg(M+".noAR",["flat","explore"],["The flat wall","Explore"]),"A phone that cannot run AR (or a visitor who prefers not to): The flat wall (the default) shows the wall's flat tiled copy, panned and zoomed by a finger, with every marker, card, tour and story, as offline (all of it is on the phone); a small mark says so. Explore: the list, as with no camera. Try it: the preview bar's No AR. Unity: ARSession.state Unsupported opens the flat wall (the M1 Panorama Dev Wall's view).")+
+    /* round L3g: the camera not on (Continue without camera, or refused): the wall's photo by default */
+    row("Without the camera",pseg(M+".noCam",["flat","explore"],["The flat wall","Explore"]),"The camera not on (the visitor chose Continue without camera on its panel, or refused the phone's request): The flat wall (the default) shows the wall's photo with every marker, card, tour and story, and a quiet mark Turn on the camera that opens the camera's panel again. Explore: the list is home, its first row Turn on the camera.")+
     row("Zoom buttons",pseg(M+".zoom.buttons",["true","false"],["On","Off"]),"+ and − at the screen's edge, beside two fingers' zoom (Unity: the wall's zoom settings, Show On-Screen Buttons).")+appSetRow("wall")+
     fo("ap:bar",'Action bar <span class="sub">· '+esc(mainBarItems().map(function(it){return TXT(it.word||ACTION[it.action].word)}).join(" · "))+'</span>',null,function(){
       return note("The bar at the bottom of the main screen: 2 to "+MAIN_BAR_MAX+" of the app's actions, left to right. The guide's ✦ stands in its slot, raised. Fewer than 2 on: the bar does not show.")+
@@ -34,11 +36,13 @@ edPart("ap:explore",function(){var E="D.app.explore";return fo("ap:explore",'Exp
     row("Search",pseg(E+".search",["true","false"],["On","Off"]),"One field: it filters the places and tours; with the camera, a question no place answers goes to Ask about the view.")+
     rowRo("The shelf now",typeof stShelfLine==="function"?stShelfLine():"","Passive: what the shelf lists (the stories across places of 6.4, every card's Story block, the album's set stories) and how many this visit has heard.")},2)});
 /* each row's demo: the main screen on the Lisbon 1755 wall, the part ringed (the wall turned away for the mini-map and the hint) */
-function amDemoWall(){if(LAB.wall!=="lisbon")setWall("lisbon")}
+function amDemoWall(){if(LAB.wall!=="lisbon")setWall("lisbon");if(G.gd)G.gd.camLater=false}
 rowDemos(function(key){
-  if(key==="D.app.main.minimap.city")return;   // world/city-screen.js shows Today's city
+  if(key==="D.app.main.minimap.city")return;
+  /* round L3g: Without the camera: the wall as a visitor who chose Continue without camera meets it (the flat wall's mark, or Explore) */
+  if(key==="D.app.main.noCam")return{wall:true,wait:0,act:function(){amDemoWall();if(ui.tap)tapClose();G.gd.camLater=true;goScreen(cameraOn()?"main":"explore",{stop:"closed",reset:true});renderPhone(false)},ring:".ar-hint--nocam|.xp-cam|.mainc"};   // world/city-screen.js shows Today's city
   if(/^D\.app\.explore\./.test(key))return{view:"explore",stop:"closed",ring:".xp"};
   var away=/^D\.app\.main\.(minimap\.(at|dots)|hints\.tracking)$/.test(key),ring=/search|near/.test(key)?".mn-search":/minimap/.test(key)?".mn-map":/hints/.test(key)?".mn-hint":/zoom/.test(key)?".mn-zoom":/buttons/.test(key)?".mn-bar":".mn-ptr|.mainc";
   if(/^D\.app\.(main|pointing)\./.test(key))return{wall:true,wait:0,act:function(){amDemoWall();if(ui.tap)tapClose();if(away)camTurn(70,0,0);else if(!camFlat())camTurn(0,0,0);renderPhone(false)},ring:ring}});
 /* A phone without AR changes what a phone without AR opens on (the preview bar's No AR shows it), not a drawing: behaviour for the self-test */
-BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.app\\.main\\.noAR$|"));
+BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.app\\.main\\.no(AR|Cam)$|"));

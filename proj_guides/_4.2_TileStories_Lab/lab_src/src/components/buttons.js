@@ -20,7 +20,7 @@ var COMP_LIP={key:"lip",label:"Lip",values:["under","downright","none"],labels:[
 componentDef("button",{name:"Button",family:"buttons",cls:"ts-btn",unity:"ButtonView (new): a Button + ts-btn--<kind>--<size>; .card-pill folded in",
   options:[{key:"shape",label:"Shape",values:["pill","rounded"],labels:["Pill","Rounded"],def:"pill",
     help:"The corners of every button. Pill: half the height (Unity's --ts-pill-radius 24). Rounded: the theme's medium radius, which follows the wall's Roundness. Playful draws its own frame either way."},COMP_LIP],
-  props:[["kind","main / tonal / glass / outline / text / soft text"],["size","S 40 / M 48 / L 56"],["icon","an icon before the words"],["width","fit its words / full (F1)"],
+  props:[["kind","main / tonal / glass / outline / positive (a yes that agrees, round L3g) / text / soft text"],["size","S 40 / M 48 / L 56"],["icon","an icon before the words"],["width","fit its words / full (F1)"],
     ["state","pressed / disabled / focus / done (F2: the tonal ground, an accent ✓, the done words) / open (round L3b: its group is open or it is the current choice: bolder, a ring)"],["surface","over-media: on a picture (F29), chosen by the host"],["role","story / guide / save / media / play: its action's colour (Button colours)"]],
   // p: {label, kind, size, icon, width, state, over, kit, act (the host's hook: data-act), attrs (the host's data hooks), hook (its class names),
   //    after (the host's live child inside it: a countdown bar)}

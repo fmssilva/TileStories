@@ -48,35 +48,44 @@ on("start.done",function(){if(fbConsentDue())fbConsentShow()});
 function fbConsentShow(){ui.fbx.consent=true;ui.fbx.step="adult";unpromptedAfter("consent","shown");fbConsentDraw()}
 // The age that may say yes alone (study mode: the study's)
 function fbConsentAge(){var A=fbCfg().ages||{};return+(fbStudyOn()?A.study:A.metrics)||18}
-/* the consent's lines: a few short ones a visitor reads (the study's first in study mode); the details are the privacy sheet's */
-function fbConsentKeys(){return(fbStudyOn()?["fb_consent_study_l0"]:[]).concat(["fb_consent_l1","fb_consent_l2","fb_consent_l3","fb_consent_l4"])}
+/* the consent's words (round L3g, the developer: a question, then bullets): what a yes collects, what is never collected, the promise
+   (anonymous, never sold or shared, the app the same either way) and the small print (Ask's questions go to an AI service whatever the
+   answer: so "never your voice" stays true); the study's line first in study mode; the details are the privacy sheet's */
+var FB_YES=["fb_consent_y1","fb_consent_y2","fb_consent_y3"],FB_NEVER=["fb_consent_n1","fb_consent_n2","fb_consent_n3"];
+function fbConsentKeys(){return(fbStudyOn()?["fb_consent_study_l0"]:[]).concat(FB_YES,FB_NEVER,["fb_consent_promise","fb_consent_ai"])}
 function fbConsentLines(){return fbConsentKeys().map(function(k){return TXT(k)})}
-/* each line's mark (a shape, never colour alone): what is counted, what never is, the AI, no is fine */
-var FB_LINE_ICON={fb_consent_study_l0:"people",fb_consent_l1:"list",fb_consent_l2:"close",fb_consent_l3:"sparkle",fb_consent_l4:"check",fb_guardian_line:"people",fb_assent_l1:"list",fb_assent_l2:"close",fb_assent_l3:"check"};
+/* each line's mark (a shape, never colour alone): collected ✓, never ✕; the study, the guardian; the child's lines */
+var FB_LINE_ICON={fb_consent_study_l0:"people",fb_guardian_line:"people",fb_assent_l1:"list",fb_assent_l2:"close",fb_assent_l3:"check"};
+/* the two lists side by side on a wide screen, one under the other on a phone: We collect (✓ on the positive tone), We never collect (✕) */
+function fbGroupHtml(head,keys,yes){return'<section class="fb-consent__g fb-consent__g--'+(yes?"yes":"no")+'"><b class="'+compCls("type",["eyebrow"])+'">'+TXH(head)+'</b><ul class="fb-consent__lines">'+
+  keys.map(function(k){return'<li><span class="fb-consent__ic">'+uiIcon(yes?"check":"close")+'</span><span>'+TXH(k)+'</span></li>'}).join("")+'</ul></section>'}
+function fbListsHtml(){return'<div class="fb-consent__gs">'+fbGroupHtml("fb_consent_h_yes",FB_YES,true)+fbGroupHtml("fb_consent_h_no",FB_NEVER,false)+'</div>'+
+  '<p class="fb-consent__promise">'+TXH("fb_consent_promise")+'</p><p class="fb-consent__ai">'+TXH("fb_consent_ai")+'</p>'}
+/* the answer's two buttons (round L3g, the developer: Yes green and on the right; No on the left, a real button): the same size, side by
+   side, the colour alone saying which is which (a consent freely given: never a bigger Yes, never a faint No) */
+function fbYesNo(no,yes,yesAct){return'<div class="fb-acts fb-acts--yn">'+compHtml("button",{label:TXT(no),kind:"outline",attrs:' data-fbconsent="no"'})+compHtml("button",{label:TXT(yes),kind:"positive",attrs:' data-fbconsent="'+yesAct+'"'})+'</div>'}
 function fbLinesHtml(keys,texts){return'<ul class="fb-consent__lines">'+texts.map(function(t,i){return'<li><span class="fb-consent__ic">'+uiIcon(FB_LINE_ICON[keys[i]]||"info")+'</span><span>'+esc(t)+'</span></li>'}).join("")+'</ul>'}
 /* the consent's page (round L2f): one calm page in the sheet's ground, never a panel over another screen: the words (eyebrow, title, the
    age line, the lines) and the foot (Yes and No the same size, side by side; then the links). A landscape screen puts the foot beside
    the words. Unity: ConsentView, a full-screen view with two containers the format's class lays out */
-function fbPageHtml(o){return'<div class="fb-page ent-words '+o.hook+'" role="dialog" aria-label="'+esc(o.title)+'"'+(o.attrs||"")+'>'+entryBgHtml()+'<div class="fb-page__scroll"><div class="fb-page__in"><div class="fb-page__words">'+
+function fbPageHtml(o){return'<div class="fb-page ent-words '+o.hook+'" role="dialog" aria-label="'+esc(o.title)+'"'+(o.attrs||"")+'>'+entryBgHtml()+'<div class="fb-page__top">'+entryLangHtml()+'</div><div class="fb-page__scroll"><div class="fb-page__in"><div class="fb-page__words">'+
   (o.eyebrow?'<small class="'+compCls("type",["eyebrow"])+'">'+esc(o.eyebrow)+'</small>':"")+'<h2 class="fb-page__t '+compCls("type",["display"])+'">'+esc(o.title)+'</h2>'+o.html+'</div><div class="fb-page__foot">'+o.foot+'</div></div></div></div>'}
 /* a page leaves by fading (tween: its opacity; cut under Reduce Motion) */
 function fbPageOut(el){if(!el)return;if(motionOf("transition")!=="play"){el.remove();return}el.classList.add("fb-out");setTimeout(function(){el.remove()},motionMs("fade"))}
 function fbConsentDraw(){var el=ph.querySelector(".fb-consent:not(.fb-out)");if(!ui.fbx.consent){fbPageOut(el);return}var w=document.createElement("div");
   var st=ui.fbx.step||"adult";if(st!=="adult")w.innerHTML=fbConsentChildHtml(st);
   else w.innerHTML=fbPageHtml({hook:"fb-consent",attrs:' data-fbstep="adult"',eyebrow:TXT("fb_consent_eye"),title:TXT("fb_consent_title"),
-    html:'<p class="fb-consent__age">'+esc(fmt(TXT("fb_consent_who_adult"),fmtNum(fbConsentAge())))+'</p>'+fbLinesHtml(fbConsentKeys(),fbConsentLines()),
-    foot:'<div class="fb-acts">'+compHtml("button",{label:TXT("fb_consent_yes"),kind:"main",attrs:' data-fbconsent="yes"'})+
-      compHtml("button",{label:TXT("fb_consent_no"),kind:"outline",attrs:' data-fbconsent="no"'})+'</div>'+
+    html:'<p class="fb-consent__age">'+esc(fmt(TXT("fb_consent_who_adult"),fmtNum(fbConsentAge())))+'</p>'+(fbStudyOn()?fbLinesHtml(["fb_consent_study_l0"],[TXT("fb_consent_study_l0")]):"")+fbListsHtml(),
+    foot:fbYesNo("fb_consent_no","fb_consent_yes","yes")+
       '<div class="fb-acts fb-acts--links">'+compHtml("button",{label:TXT("fb_consent_more"),kind:"text",attrs:' data-fbprivacy="open"'})+
       compHtml("button",{label:TXT("fb_consent_who_child"),kind:"text",attrs:' data-fbconsent="child"'})+'</div>'});
   /* a step replaces the last in place (no second entrance) */
   if(el){w.firstChild.classList.add("fb-still");el.replaceWith(w.firstChild)}else ph.appendChild(w.firstChild)}
 /* the guardian's consent, then the child's assent: the same page, its own words */
-function fbConsentChildHtml(st){var g=st==="guardian",lines=g?(fbStudyOn()?["fb_consent_study_l0"]:[]).concat(["fb_guardian_line","fb_consent_l1","fb_consent_l2","fb_consent_l3"]):["fb_assent_l1","fb_assent_l2","fb_assent_l3"];
+function fbConsentChildHtml(st){var g=st==="guardian",lines=g?(fbStudyOn()?["fb_consent_study_l0"]:[]).concat(["fb_guardian_line"]):["fb_assent_l1","fb_assent_l2","fb_assent_l3"];
   return fbPageHtml({hook:"fb-consent",attrs:' data-fbstep="'+st+'"',eyebrow:TXT(g?"fb_guardian_eye":"fb_assent_eye"),title:TXT(g?"fb_guardian_title":"fb_assent_title"),
-    html:fbLinesHtml(lines,lines.map(function(k){return TXT(k)})),
-    foot:'<div class="fb-acts">'+compHtml("button",{label:TXT(g?"fb_guardian_yes":"fb_assent_yes"),kind:"main",attrs:' data-fbconsent="'+(g?"guardian":"assent")+'"'})+
-      compHtml("button",{label:TXT(g?"fb_consent_no":"fb_assent_no"),kind:"outline",attrs:' data-fbconsent="no"'})+'</div>'})}
+    html:fbLinesHtml(lines,lines.map(function(k){return TXT(k)}))+(g?fbListsHtml():""),
+    foot:fbYesNo(g?"fb_consent_no":"fb_assent_no",g?"fb_guardian_yes":"fb_assent_yes",g?"guardian":"assent")})}
 /* the privacy sheet (the consent's More, Settings › Help and about › Privacy): the details, where things go, the camera's line and the
    yes as a switch (the visitor changes their answer at any time: Off stops the counting, On starts it with a new anonymous session) */
 /* a group of the privacy sheet (round L3d): its heading, then each sentence of its words on its own marked line (the words stay one
@@ -90,6 +99,8 @@ function fbPrivacyDraw(){var el=ph.querySelector(".fb-privacy:not(.fb-out)");if(
       '<div class="fb-acts">'+compHtml("button",{label:TXT("fb_privacy_close"),kind:"tonal",attrs:' data-fbprivacy="close"'})+'</div>'});
   if(el){w.firstChild.classList.add("fb-still");el.replaceWith(w.firstChild)}else ph.appendChild(w.firstChild)}
 function fbPrivacyOpen(on){ui.fbx.privacy=!!on;fbPrivacyDraw()}
+/* the entry's language chip changed the language: the consent and the privacy sheet in it at once (round L3g) */
+on("entry.lang",function(){if(ui.fbx.consent)fbConsentDraw();if(ui.fbx.privacy)fbPrivacyDraw()});
 on("settings.help",function(k){if(k==="privacy")fbPrivacyOpen(true)});
 ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-fbprivacy]");if(!t)return;e.preventDefault();e.stopPropagation();var k=t.dataset.fbprivacy;
   if(k==="open")fbPrivacyOpen(true);else if(k==="close")fbPrivacyOpen(false);

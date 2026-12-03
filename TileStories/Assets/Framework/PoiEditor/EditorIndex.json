@@ -2523,7 +2523,7 @@
          "status": "decided",
          "data": "D.app.start",
          "part": "ap:start",
-         "help": "The app's first screen, every launch.",
+         "help": "The app's first screen, every launch: a title moment (the wall's picture, its name, the loader), no button (round L3g).",
          "rows": [
           {
            "id": "app.screens.start.show-start",
@@ -2550,21 +2550,21 @@
           },
           {
            "id": "app.screens.start.a-later-launch-holds",
-           "name": "A later launch holds",
+           "name": "Holds at least",
            "kind": "row",
            "status": "decided",
            "data": "D.app.start.hold",
            "part": "ap:start",
-           "help": "How many seconds Start stays on a later launch before it hands over by itself (a first run waits for its Start button).",
+           "help": "The least time Start stays, in seconds: long enough to read the wall's name, never a wait; it stays longer only while the launch is not ready (the wall's records, the theme). It hands over by itself (no button), on a first run to the consent and the first pages, on a later launch to the wall (round L3g).",
            "block": "M2b1",
            "range": {
-            "min": 1,
-            "max": 4,
-            "step": 1,
+            "min": 0.6,
+            "max": 3,
+            "step": 0.2,
             "unit": "s"
            },
            "cell": "none",
-           "default": 2,
+           "default": 1.2,
            "field": "app.screens:start.hold"
           },
           {
@@ -2622,10 +2622,14 @@
            "status": "decided",
            "data": "D.app.onboarding.layout",
            "part": "ap:onb",
-           "help": "One page: Choose asks every question on one page (the default). One question per page: each asked question is a page of its own (the dots count them).",
+           "help": "Two pages (the default, round L3g): the look (the style, light or dark, the text size, with a live preview), then the visit (who's exploring, the language; How long and interests when asked at the start). One page: every question on one page. One question per page: each asked question is a page of its own (the dots count them).",
            "field": "app.screens:onboarding.layout",
            "cell": "none",
            "options": [
+            {
+             "key": "two",
+             "name": "Two pages: the look, the visit"
+            },
             {
              "key": "one",
              "name": "One page"
@@ -2635,7 +2639,7 @@
              "name": "One question per page"
             }
            ],
-           "default": "one",
+           "default": "two",
            "block": "M2b3"
           },
           {
@@ -2647,6 +2651,75 @@
            "part": "ap:onb",
            "help": "Pick a look on the first pages: Premium or Playful, the page restyling as it is picked. Off: the theme's look stands (Settings still has it).",
            "field": "app.screens:onboarding.askStyle",
+           "cell": "none",
+           "options": [
+            {
+             "key": true,
+             "name": "On"
+            },
+            {
+             "key": false,
+             "name": "Off"
+            }
+           ],
+           "default": true,
+           "block": "M2b3"
+          },
+          {
+           "id": "app.screens.onboarding.ask-light-or-dark",
+           "name": "Ask light or dark",
+           "kind": "row",
+           "status": "decided",
+           "data": "D.app.onboarding.askMode",
+           "part": "ap:onb",
+           "help": "Light or dark on the look page (round L3g): two answers, the page changing as it is picked; until then the phone's own. Off: the phone's own stands (Settings has it).",
+           "field": "app.screens:onboarding.askMode",
+           "cell": "none",
+           "options": [
+            {
+             "key": true,
+             "name": "On"
+            },
+            {
+             "key": false,
+             "name": "Off"
+            }
+           ],
+           "default": true,
+           "block": "M2b3"
+          },
+          {
+           "id": "app.screens.onboarding.ask-the-text-size",
+           "name": "Ask the text size",
+           "kind": "row",
+           "status": "decided",
+           "data": "D.app.onboarding.askText",
+           "part": "ap:onb",
+           "help": "The text size on the look page (round L3g): S, M, L, XL, every word on the page at that size at once (the live preview too). Off: the phone's own stands (Settings has it).",
+           "field": "app.screens:onboarding.askText",
+           "cell": "none",
+           "options": [
+            {
+             "key": true,
+             "name": "On"
+            },
+            {
+             "key": false,
+             "name": "Off"
+            }
+           ],
+           "default": true,
+           "block": "M2b3"
+          },
+          {
+           "id": "app.screens.onboarding.ask-the-language",
+           "name": "Ask the language",
+           "kind": "row",
+           "status": "decided",
+           "data": "D.app.onboarding.askLang",
+           "part": "ap:onb",
+           "help": "The language on the visit page (round L3g), when the wall has more than one; the guide speaks it too. The top chip of every entry page switches it as well (one field). Off: the chip alone.",
+           "field": "app.screens:onboarding.askLang",
            "cell": "none",
            "options": [
             {
@@ -2722,7 +2795,7 @@
            "status": "decided",
            "data": "D.app.onboarding.askAudience",
            "part": "s8onb",
-           "help": "Who's exploring: At the app's start (on Choose; alone, its own page) - On the first card - Never: Expert or Fun; Skip keeps the default.",
+           "help": "Who's exploring: At the app's start (the default, round L3g: on Choose's visit page; alone, its own page) - On the first card - Never: Expert or Fun; Skip keeps the default.",
            "field": "app.screens:onboarding.askAudience",
            "cell": "none",
            "options": [
@@ -2739,7 +2812,7 @@
              "name": "Never"
             }
            ],
-           "default": "card",
+           "default": "start",
            "block": "M2b3"
           },
           {
@@ -2749,7 +2822,7 @@
            "status": "decided",
            "data": "D.guidance.kinds",
            "part": "gd:g:pages",
-           "help": "The first pages' items, each with its words (the mascot's line on a page is that page's words)."
+           "help": "The first pages' items, in order (round L3g): the choices (the look, the visit), Azu's welcome (Guide me / On my own), the camera's panel over the wall; each with its words."
           },
           {
            "id": "app.screens.onboarding.questions",
@@ -3460,6 +3533,30 @@
          "cell": "none",
          "default": "flat",
          "field": "app.screens:main.noAR"
+        },
+        {
+         "id": "app.screens.main-ar-screen.without-the-camera",
+         "name": "Without the camera",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.main.noCam",
+         "part": "ap:main",
+         "help": "The camera not on (Continue without camera on its panel, or the phone's request refused): The flat wall (the default: the wall's photo with every marker, card, tour and story, and a quiet mark Turn on the camera that opens the camera's panel again) or Explore (the list is home, its first row Turn on the camera). Round L3g.",
+         "owner": "wall",
+         "block": "M3",
+         "options": [
+          {
+           "key": "flat",
+           "name": "The flat wall"
+          },
+          {
+           "key": "explore",
+           "name": "Explore"
+          }
+         ],
+         "cell": "none",
+         "default": "flat",
+         "field": "app.screens:main.noCam"
         },
         {
          "id": "app.screens.main-ar-screen.zoom-buttons",
@@ -15018,9 +15115,9 @@
  "counts": {
   "tabs": 10,
   "nodes": 98,
-  "rows": 715,
+  "rows": 719,
   "rowsAddedFromLog": 96,
-  "decided": 612,
+  "decided": 616,
   "unityOnly": 34,
   "later": 69,
   "itemLists": 16,

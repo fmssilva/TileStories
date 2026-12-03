@@ -79,7 +79,7 @@ const { chromium, labUrl } = require('./pw');
     dq.gate && dq.prep && dq.domed && !dq.twin && dq.lv === 'level_1,level_2,level_2,level_2,level_3' && dq.ids.indexOf('arched_gate') < 0 && dq.ids.indexOf('domed_church_w') < 0, dq);
   ok('[depth] at Normal it is no longer prepared and keeps its name (' + dn.ids.join(', ') + ')', dn.gate && !dn.prep && dn.ids.indexOf('arched_gate') >= 0, dn);
   // call 145 a: How long is asked in the tour by default; App › Onboarding › How long · Where to ask at At the start puts the Depth on Choose
-  await R('window.__said=[];on("say.after",function(t){window.__said.push(t)});window.__askLen=D.app.onboarding.askLength;D.app.onboarding.askLength="start";D.app.onboarding.layout="one";gdLaunch("first");var go=ph.querySelector(\'[data-start="go"]\');if(go)gsTouch(go);""'); await W(800);
+  await R('window.__said=[];on("say.after",function(t){window.__said.push(t)});window.__askLen=D.app.onboarding.askLength;D.app.onboarding.askLength="start";D.app.onboarding.layout="one";gd8Launch("first");""'); await W(800);
   for (let i = 0; i < 5; i++) { if (await R('!!ph.querySelector(\'[data-chs="length|deep"]\')')) break; await R('var n=ph.querySelector(\'.gdpages [data-gdpg="next"]\');if(n)gsTouch(n);""'); await W(700) }
   const dp = await p.$('[data-chs="length|deep"]'); if (dp) { await dp.scrollIntoViewIfNeeded(); await dp.click(); await W(500) }
   const sd = await J('[P.profile.length,(window.__said||[]).slice(-1)[0]||"",TXT("depth_pick_deep")]');

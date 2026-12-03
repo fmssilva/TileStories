@@ -33,7 +33,11 @@ function wlLine(doors){var c=doors[0];return c.k==="continue"?rtFill(TXT("wl_bac
 function wlDoorLabel(d){var r=wlRoute();if(d.k==="continue"){var of=r&&rtHeldOffer(r.id);return of?of.label:TXT("sv_continue")}if(d.k==="again")return TXT("sv_again");
   if(d.k==="tour")return TXT("wl_d_tour")+" · "+fmt(TXT("guide_duration"),fmtNum(Math.max(1,d.min||1)));return TXT("wl_d_"+d.k)}
 /* the wall is framed: the main screen, the camera on the Lisbon wall and in view, nothing open, nothing playing */
-function wlReady(){return LAB.wall==="lisbon"&&ui.view==="main"&&ui.stop==="closed"&&!(G.gd&&G.gd.pages)&&cameraOn()&&!camAway()&&!G.on&&!ui.route&&rtFree()&&!ph.querySelector(".rt-offer")}
+function wlReady(){return LAB.wall==="lisbon"&&ui.view==="main"&&ui.stop==="closed"&&!(G.gd&&G.gd.pages)&&cameraOn()&&!camAway()&&!G.on&&!ui.route&&rtFree()&&!ph.querySelector(".rt-offer")&&
+  /* round L3g: the AR session's start plays first (Finding the wall, then Wall found) */
+  !(typeof arNow==="function"&&/^(finding|found|reloc)$/.test(arNow()))}
+/* round L3g: the first pages' answer to Azu's welcome (Guide me, On my own), taken once, by this visit's welcome */
+function wlEntry(){var pg=P.gdVisitor&&P.gdVisitor.pages;if(!pg||!pg.entry||pg.entryUsed||pg.visit!==P.gdVisitor.visits)return"";pg.entryUsed=true;return pg.entry}
 
 /* ----- the launch: a new visit's welcome is due; a route playing is held as Stopped (the app closed mid-route, its place kept) ----- */
 on("visit.launch",function(){wlClose("the app started again");var R=ui.route;if(R){R.holdKind="stopped";R.holdWhy="the app started again";if(!G.on)rtSuspend("stopped","the app started again")}
@@ -72,7 +76,9 @@ on("world.drawOver",function(e){var t=wlWakeT();if(t<0||motionCalm()||motionOf("
     x.globalAlpha=(quiet?0.25:0.45)*(1-q);x.fillStyle=c32(WALL_ART.white,1);x.beginPath();x.arc(p.pos.x,p.pos.y,r*0.8,0,7);x.fill()});x.restore()});
 
 /* ----- the doors ----- */
-function wlDoorsShow(){var W=ui.wl;clearTimeout(W.t);if(!W.phase)return;W.phase="doors";var doors=wlDoors(),line=W.soon?TXT("wl_play_soon"):wlLine(doors);W.doors=doors.map(function(d){return d.k});wlToast(doors,line);
+function wlDoorsShow(){var W=ui.wl;clearTimeout(W.t);if(!W.phase)return;W.phase="doors";
+  /* round L3g: the visitor already answered on Azu's welcome: Guide me starts the tour, On my own is Just look around (no second question) */
+  var en=W.soon?"":wlEntry();if(en==="guided"&&wlRoute()){wlDoor("tour");return}if(en==="own"){wlDoor("look");return}var doors=wlDoors(),line=W.soon?TXT("wl_play_soon"):wlLine(doors);W.doors=doors.map(function(d){return d.k});wlToast(doors,line);
   if(W.said!==line){W.said=line;stopSpeech();say(line,function(){},function(){})}emit("welcome.doors",W.doors);if(typeof renderGuide==="function"&&!G.on)renderGuide()}
 function wlToast(doors,line){ph.querySelectorAll(".wl-doors").forEach(function(x){x.remove()});var first=doors.filter(function(d){return d.k==="continue"||d.k==="tour"||d.k==="again"}),rest=doors.filter(function(d){return first.indexOf(d)<0});
   var b=function(d,kind){return{label:wlDoorLabel(d),kind:kind,size:"s",width:d.k==="again"?"":"full",attrs:' data-wl="'+d.k+'"'}};

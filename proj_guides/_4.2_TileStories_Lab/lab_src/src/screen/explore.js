@@ -22,14 +22,16 @@ D.app.explore.sections=scopeFull("D.app.explore.sections",function(c){return(XP_
 /* Explore as actions (the action bar's items): the list, and the list at its tours */
 actionDef("explore",{name:"Open Explore",icon:"list",word:"explore_open",scopes:["app"],run:function(){goScreen("explore");renderPhone(false);return true}});
 actionDef("tours",{name:"Explore's tours",icon:"tour",word:"main_bar_tours",scopes:["app"],run:function(){goScreen("explore");renderPhone(false);return true}});
-/* the camera: the Lab's stand-in (LAB.noCamera), a phone without AR that opens Explore, or the camera refused at the first pages (round L2e) */
-function cameraOn(){return!LAB.noCamera&&!(LAB.noAR&&D.app.main.noAR==="explore")&&!(G.gd&&G.gd.camPerm==="denied")}
+/* the camera: the Lab's stand-in (LAB.noCamera), a phone without AR that opens Explore, or the camera not on (round L3g: refused, or
+   Continue without camera) while App › 1.3.4 › Without the camera says Explore; by default the wall's photo stands in (the flat wall) */
+function camWithout(){return!!(G.gd&&(G.gd.camPerm==="denied"||G.gd.camLater))}
+function cameraOn(){return!LAB.noCamera&&!(LAB.noAR&&D.app.main.noAR==="explore")&&!(camWithout()&&D.app.main.noCam==="explore")}
 /* a phone without AR (the developer's idea, 2026-12-01: the no-network design serves phones without AR support too, an accessibility
    path): the wall is its flat tiled copy, panned and zoomed by a finger, with every marker, card, tour and story (all on the phone, as
    offline); App › 1.3 › Main AR screen › A phone without AR: The flat wall (the default) or Explore (as with no camera). LAB.noAR is the
    preview bar's No AR stand-in (Unity: ARSession.state Unsupported, the M1 Panorama Dev Wall's flat view as the visitor's wall) */
 LAB.noAR=false;
-function arOn(){return cameraOn()&&!LAB.noAR}
+function arOn(){return cameraOn()&&!LAB.noAR&&!(G.gd&&G.gd.camPerm!=="allowed")}
 /* the wall's picture is shown: the camera, or without it the rest view of a tour on the wall (round P9.0, call 106 a: world/world-tour.js
    answers wall.picture; the wall's photo at the place's pose stands in for the live camera) */
 function wallPictureOn(){return cameraOn()||firstAnswer("wall.picture")===true}
@@ -61,10 +63,10 @@ sectionDef("explore","tour",{name:"Tours",line:"the wall's routes, then each pla
 /* the title, the search field with its microphone and Filters, the chips, then the sections in the order of the visitor's audience */
 /* the camera was refused (round L3d, kit finding F15): Explore is the home, and its first row offers the camera again, at every launch
    until it is allowed: the camera's page (its demo), then the phone's request. Unity: ExploreView's first row while the permission is denied */
-function exploreCamRefused(){return!!(G.gd&&G.gd.camPerm==="denied")}
+function exploreCamRefused(){return camWithout()}
 function exploreCamRow(){if(!exploreCamRefused())return"";
   return'<div class="xp-cam">'+compHtml("list",{rows:[{lead:{icon:"camera"},title:TXT("explore_cam"),line:TXT("explore_cam_line"),trail:{chev:1},button:true,attrs:' data-xpcam="1"'}]})+'</div>'}
-function exploreCamOn(){var it=D.guidance.items.pg_camera;G.gd.camPerm="ask";gdLog("event","Explore: Turn on the camera (the camera's page again)");gdPagesStart([it&&it.on!==false?"pg_camera":"pg_camera:direct"])}
+function exploreCamOn(){return gdCamAgain("Explore: Turn on the camera")}
 function exploreScreen(){var E=D.app.explore,lis=LAB.wall==="lisbon";
   return'<div class="xp'+(E.search&&findTyping("explore")&&ui.find.open?" xp--finding":"")+'"><div class="xp-h"><div><b class="'+compCls("type",["display"])+'">'+TXH("explore_title")+'</b><small class="'+compCls("type",["caption"])+'">'+TXH("explore_line")+'</small></div>'+
    (cameraOn()?compHtml("iconButton",{icon:"close",aria:TXT("explore_wall"),attrs:' data-xpwall="1" title="'+TXH("explore_wall")+'"'}):"")+'</div>'+

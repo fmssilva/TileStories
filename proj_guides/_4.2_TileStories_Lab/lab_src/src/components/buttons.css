@@ -11,6 +11,9 @@
 .ts-btn--glass{background:var(--ts-app-glass);color:var(--ts-ink);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-app-glass-edge);
   -webkit-backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px));backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px))   /* unity: camera-glass */}
 .ts-btn--outline{background:var(--ts-clear);color:var(--ts-ink);box-shadow:inset 0 0 0 var(--ts-choice-border) var(--ts-ink)}
+/* round L3g: positive, a yes that agrees (the consent's Yes): the positive fill, the same size as the No beside it (colour, never size,
+   says which is which). Unity: ButtonView ts-btn--positive (Native) */
+.ts-btn--positive{background:var(--ts-positive);color:var(--ts-on-positive)}
 .ts-btn--text,.ts-btn--soft{min-width:0;padding:0 var(--ts-space-2);background:var(--ts-clear);color:var(--ts-accent-text)}
 .ts-btn--soft{color:var(--ts-ink-2)}
 .ts-btn--s{height:var(--ts-button-height-s);padding:0 var(--ts-space-4);font-size:var(--ts-size-caption)}
@@ -126,3 +129,7 @@
 .ts-style-playful .ts-btn--lip-under.ts-btn--main.ts-btn--over-media{border:var(--ts-outline-width) solid var(--ts-outline);border-radius:var(--ts-radius-l) var(--ts-radius-m) var(--ts-radius-l) var(--ts-radius-m);background:var(--ts-accent);color:var(--ts-on-accent);
   box-shadow:0 var(--ts-lip-m) 0 0 var(--ts-shadow-hard),0 var(--ts-lip-m) 0 var(--ts-outline-width) var(--ts-outline);margin-bottom:var(--ts-lip-m)}
 .ts-style-playful .ts-btn--lip-under.ts-btn--main.ts-btn--over-media.ts-btn--l{box-shadow:0 var(--ts-lip-l) 0 0 var(--ts-shadow-hard),0 var(--ts-lip-l) 0 var(--ts-outline-width) var(--ts-outline);margin-bottom:var(--ts-lip-l)}
+/* Playful positive: the positive fill on the outline, its hard lip under it (the lip-under form: no frame image of its own) */
+.ts-style-playful .ts-btn--positive,.ts-style-playful .ts-btn--lip-under.ts-btn--positive{border-image:none;border-color:var(--ts-outline);border-radius:var(--ts-radius-l) var(--ts-radius-m) var(--ts-radius-l) var(--ts-radius-m);background:var(--ts-positive);color:var(--ts-on-positive);box-shadow:0 var(--ts-lip-m) 0 0 var(--ts-shadow-hard)}
+.ts-style-playful .ts-btn--lip-under.ts-btn--positive{box-shadow:0 var(--ts-lip-m) 0 0 var(--ts-shadow-hard),0 var(--ts-lip-m) 0 var(--ts-outline-width) var(--ts-outline)}
+.ts-style-playful .ts-btn--positive:active,.ts-style-playful .ts-btn--positive.ts-btn--pressed{box-shadow:none;translate:0 var(--ts-lip-m)}

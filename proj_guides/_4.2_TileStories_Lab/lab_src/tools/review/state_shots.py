@@ -44,7 +44,7 @@ STATES = {
     'camera_ask': 'gdPagesPreview("pg_camera");gdCamAsk();',
     'camera_refused': 'gdPagesPreview("pg_camera");gdCamAsk();gdCamAnswer(false);',
     'camera_settings': 'gdPagesPreview("pg_camera");gdCamAsk();gdCamAnswer(false);gdCamSettings();',
-    'camera_explore': 'gdPagesPreview("pg_camera");gdCamAsk();gdCamAnswer(false);gdCamExplore();',
+    'camera_explore': 'gdPagesPreview("pg_camera");gdCamAsk();gdCamAnswer(false);gdCamOffGo();',
     'first_wall': 'D.guidance.on=true;gdPagesPreview("pg_camera");G.gd.pages.preview=false;gdCamAsk();gdCamAnswer(true);',
     # the shell
     'search': 'goScreen("main",{stop:"closed"});renderPhone(false);var sb=ph.querySelector(".mn-top [data-act],.mn-top button,.mn-top");if(sb)sb.click();',
@@ -59,10 +59,10 @@ STATES['loading'] = ('goScreen("main",{stop:"closed"});renderPhone(false);var lg
 # motion as frames: [setup, ms to settle, the action (a tap's own call), the frames' ms after it]. Motion follows the phone (not Reduced)
 FRAMES = {
     'start_in': ['', 300, 'startShow(null,true);', [0, 120, 300, 700]],
-    'start_to_consent': ['startShow(null,true);', 700, 'P.fb.consent=null;ph.querySelector("[data-start]").click();', [40, 160, 320, 700]],
+    'start_to_consent': ['P.fb.consent=null;', 300, 'startShow(null,true);', [600, 1200, 1500, 1900]],
     'consent_yes': ['gdPagesPreview("pg_hello");P.fb.consent=null;fbConsentShow();', 900, 'ph.querySelector("[data-fbconsent=yes]").click();', [40, 120, 240, 600]],
     'hello_in': ['', 300, 'gdPagesPreview("pg_hello");', [60, 400, 800, 1300, 2200]],
-    'hello_to_choose': ['gdPagesPreview("pg_hello");', 2400, 'ph.querySelector("[data-gdpg=next]").click();', [40, 160, 320, 700]],
+    'hello_to_choose': ['gdPagesPreview("pg_hello");', 2400, 'ph.querySelector("[data-gdpg=guided]").click();', [40, 160, 320, 700]],
     'pages_out': ['gdPagesPreview("pg_camera");', 900, 'gdPagesEnd("review",false);', [40, 120, 240, 500]],
     'loading': [STATES['loading'], 200, '', [0, 200, 400, 600, 800]],
 }

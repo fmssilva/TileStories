@@ -6,8 +6,16 @@
 // [entry]       the entry's look (round L2f; screen/start.js, feedback/feedback.js, guidance/present.js): Start's words in the mode's own ink
 //               on a band of the page's ground (light: dark words; dark: light words), the picture clear over at least a third of the
 //               screen; the consent a page of its own covering the screen, on the entry's backdrop, Yes and No the same width and every
-//               button on the screen in the four formats; its four lines short (under 100 characters, EN and PT); Hello, the camera's
-//               page, Choose and Who's exploring on the backdrop; Choose's Let's go on the screen with every question asked.
+//               button on the screen in the four formats; its lines short (under 100 characters, EN and PT); Hello, Choose and Who's
+//               exploring on the backdrop, the camera's panel on the wall itself; Choose's Let's go on the screen with every question asked.
+// [flow]        round L3g, the entry rethought, by real taps from Start the app: Start hands over by itself (no button) after its hold and
+//               the launch's readiness; the consent first (the pages wait under it), its question, We collect / We never collect, No left
+//               and Yes right the same width (Yes the positive kind), the language chip changing it at once; the look page (a preview, the
+//               style, light or dark, the text size: each pick at once); the visit page (who's exploring, the language); Azu's welcome
+//               (two ways in, his line and question registered as voice lines); the camera's panel over the wall's photo (no Skip);
+//               Allow: finding the wall, then the lock; Guide me: the wall's tour starts after the welcome's wake; On my own: no doors;
+//               Continue without camera: the flat wall with Turn on the camera, which opens the panel again; Skip on the look page goes to
+//               Azu's welcome (not past it).
 // [unprompted]  the one manager (services/unprompted-plan.js, services/unprompted.js): the registry holds J section 9's things, each
 //               with its class, pacing, owner node and Unity owner; a system notice holds every offer back, a safety notice beats it,
 //               one at a time, the visitor's own answer holds them; the burst's order (notice, ask, look, time offer); the dock orders
@@ -26,6 +34,8 @@
 // MUTATE=1: [unprompted] the manager ignores the system notices; [instruments] fbLog writes no line to the session's file;
 //           [formats] the format classes are never put on (every format draws the phone's portrait); [entry] no backdrop is drawn, Start's
 //           title is forced white and the consent's foot is pushed off the screen.
+//           [flow] Start never hands over by itself, the consent's Yes is drawn on the left, Azu's answer is forgotten, Continue without
+//           camera leaves no way back to the camera.
 //           [path] the wall has no words of its own, the camera's demo is not drawn, the ✦ keeps its wall place over the card, Explore never offers the camera, the pack offer stays over Explore, the pointers are never fitted.
 const { chromium, labUrl } = require('./pw');
 (async () => {
@@ -117,22 +127,22 @@ const { chromium, labUrl } = require('./pw');
   const ent = {};
   for (const dv of Object.keys(FMT)) for (const mode of ['light', 'dark']) {
     await R(base + 'deviceTo("' + dv + '");setProfile("mode","' + mode + '","settings");renderPhone(false);startShow(null,true);renderPhone(true);""'); await W(250);
-    const st = await J('(function(){var r=ph.getBoundingClientRect(),k=r.width/ph.offsetWidth,t=ph.querySelector(".st .st-t"),band=ph.querySelector(".st-in"),w=ph.querySelector(".st-words"),go=ph.querySelector(".st [data-start]");if(!t||!band||!w||!go)return null;var q=function(e){var b=e.getBoundingClientRect();return{t:(b.top-r.top)/k,b:(b.bottom-r.top)/k,l:(b.left-r.left)/k,r:(b.right-r.left)/k}};' +
-      'return{ink:getComputedStyle(t).color,H:dev().h,W:dev().w,words:q(w),title:q(t),go:q(go),shade:!!ph.querySelector(".st-shade")}})()');
+    const st = await J('(function(){var r=ph.getBoundingClientRect(),k=r.width/ph.offsetWidth,t=ph.querySelector(".st .st-t"),band=ph.querySelector(".st-in"),w=ph.querySelector(".st-words"),go=ph.querySelector(".st .st-load"),btn=ph.querySelector(".st button");if(!t||!band||!w||!go)return null;var q=function(e){var b=e.getBoundingClientRect();return{t:(b.top-r.top)/k,b:(b.bottom-r.top)/k,l:(b.left-r.left)/k,r:(b.right-r.left)/k}};' +
+      'return{ink:getComputedStyle(t).color,H:dev().h,W:dev().w,words:q(w),title:q(t),go:q(go),btn:!!btn,shade:!!ph.querySelector(".st-shade")}})()');
     await R(light + 'P.fb.consent=null;fbConsentShow();renderPhone(true);""'); await W(250);
-    const co = await J('(function(){var r=ph.getBoundingClientRect(),k=r.width/ph.offsetWidth,c=ph.querySelector(".fb-consent");if(!c)return null;var b=c.getBoundingClientRect(),bs=[].map.call(c.querySelectorAll("button"),function(x){var q=x.getBoundingClientRect();return{w:Math.round(q.width/k),b:Math.round((q.bottom-r.top)/k),r:Math.round((q.right-r.left)/k),k:x.dataset.fbconsent||x.dataset.fbprivacy}});' +
+    const co = await J('(function(){var r=ph.getBoundingClientRect(),k=r.width/ph.offsetWidth,c=ph.querySelector(".fb-consent");if(!c)return null;var b=c.getBoundingClientRect(),bs=[].map.call(c.querySelectorAll(".fb-page__foot button"),function(x){var q=x.getBoundingClientRect();return{w:Math.round(q.width/k),b:Math.round((q.bottom-r.top)/k),r:Math.round((q.right-r.left)/k),l:Math.round((q.left-r.left)/k),pos:x.classList.contains("ts-btn--positive"),k:x.dataset.fbconsent||x.dataset.fbprivacy}});' +
       'return{cover:Math.abs(b.width-r.width)<2&&Math.abs(b.height-r.height)<2,bg:!!c.querySelector(".ent-pic"),bs:bs,H:dev().h,W:dev().w,panel:c.classList.contains("ts-panel")}})()');
     await R('ui.fbx.consent=false;fbConsentDraw();""');
     ent[dv + '/' + mode] = { st, co };
   }
   const inkBad = Object.keys(ent).filter(k => { const s = ent[k].st; return !s || s.shade || (/light$/.test(k) ? lum(s.ink) > 0.35 : lum(s.ink) < 0.65) });
   ok('[entry] Start: its title in the mode\'s own ink (light: dark words on the page\'s ground; dark: light words), no black shade element, in the 4 formats', inkBad.length === 0, inkBad.map(k => [k, ent[k].st && ent[k].st.ink]));
-  const picBad = Object.keys(ent).filter(k => { const s = ent[k].st; return !s || s.words.t < s.H / 3 || s.title.r > s.W + 1 || s.title.l < -1 || s.go.b > s.H + 1 });
-  ok('[entry] Start: the picture clear over at least the top third (the words start below it), the title and Start inside the screen, in the 4 formats', picBad.length === 0, picBad.map(k => [k, ent[k].st && [ent[k].st.words, ent[k].st.title, ent[k].st.go]]));
-  const coBad = Object.keys(ent).filter(k => { const c = ent[k].co; if (!c || !c.cover || !c.bg || c.panel || c.bs.length !== 4) return true; const y = c.bs.filter(x => x.k === 'yes')[0], n = c.bs.filter(x => x.k === 'no')[0]; return !y || !n || Math.abs(y.w - n.w) > 1 || c.bs.some(x => x.b > c.H + 1 || x.r > c.W + 1) });
-  ok('[entry] the consent: a page of its own covering the screen, on the entry\'s backdrop; Yes and No the same width; its 4 buttons on the screen, in the 4 formats', coBad.length === 0, coBad.map(k => [k, ent[k].co]));
+  const picBad = Object.keys(ent).filter(k => { const s = ent[k].st; return !s || s.btn || s.words.t < s.H / 3 || s.title.r > s.W + 1 || s.title.l < -1 || s.go.b > s.H + 1 });
+  ok('[entry] Start: the picture clear over at least the top third (the words start below it), the title and the loader inside the screen, no button, in the 4 formats', picBad.length === 0, picBad.map(k => [k, ent[k].st && [ent[k].st.words, ent[k].st.title, ent[k].st.go, ent[k].st.btn]]));
+  const coBad = Object.keys(ent).filter(k => { const c = ent[k].co; if (!c || !c.cover || !c.bg || c.panel || c.bs.length !== 4) return true; const y = c.bs.filter(x => x.k === 'yes')[0], n = c.bs.filter(x => x.k === 'no')[0]; return !y || !n || !y.pos || n.pos || y.l <= n.l || Math.abs(y.w - n.w) > 1 || c.bs.some(x => x.b > c.H + 1 || x.r > c.W + 1) });
+  ok('[entry] the consent: a page of its own covering the screen, on the entry\'s backdrop; No left, Yes right (the positive kind), the same width; its 4 buttons on the screen, in the 4 formats', coBad.length === 0, coBad.map(k => [k, ent[k].co]));
   const entLines = await J('["en","pt"].map(function(l){return fbConsentKeys().map(function(k){return String((D.words.tx[k]||{})[l]||"").replace("{name}","Azu").length})})');
-  ok('[entry] the consent\'s lines: 4, each under 100 characters, EN and PT', entLines.length === 2 && entLines.every(a => a.length === 4 && a.every(n => n > 0 && n < 100)), entLines);
+  ok('[entry] the consent\'s lines: 3 collected, 3 never, the promise and the small print, each under 100 characters, EN and PT', entLines.length === 2 && entLines.every(a => a.length === 8 && a.every(n => n > 0 && n < 100)), entLines);
   await R(base + 'deviceTo("phone_p");renderPhone(false);""');
   const bgs = {};
   for (const [k, code] of [['hello', 'gdPagesPreview("pg_hello");'], ['camera', 'gdPagesPreview("pg_camera");'], ['choose', 'gdPagesPreview("pg_choose");'], ['who', 'D.app.onboarding.askAudience="card";P.profile.asked=false;goScreen("main",{stop:"half"});renderPhone(false);']]) {
@@ -140,17 +150,71 @@ const { chromium, labUrl } = require('./pw');
     bgs[k] = await J('(function(){var h=ph.querySelector(".gdpages,.onb");if(!h)return null;var pc=h.querySelector(".ent-pic");return!!pc&&getComputedStyle(pc).display!=="none"&&/url\\(/.test(pc.style.backgroundImage)})()');
     await R('var ob=ph.querySelector(".onb");if(ob)ob.remove();P.profile.asked=true;""');
   }
-  ok('[entry] Hello, the camera\'s page, Choose and Who\'s exploring stand on the entry\'s backdrop (the wall\'s picture)', Object.keys(bgs).every(k => bgs[k] === true), bgs);
+  ok('[entry] Hello, Choose and Who\'s exploring stand on the entry\'s backdrop (the wall\'s picture); the camera\'s panel on the wall itself', bgs.hello === true && bgs.choose === true && bgs.who === true && bgs.camera === false, bgs);
   const chs = {};
   for (const dv of Object.keys(FMT)) {
-    await R(base + 'deviceTo("' + dv + '");renderPhone(false);var O=D.app.onboarding;O.askAudience="start";O.askLength="start";O.askInterests="start";P.profile.asked=false;gdPagesPreview("pg_choose");renderPhone(true);""'); await W(250);
+    await R(base + 'deviceTo("' + dv + '");renderPhone(false);var O=D.app.onboarding;O.layout="one";O.askAudience="start";O.askLength="start";O.askInterests="start";P.profile.asked=false;gdPagesPreview("pg_choose");renderPhone(true);""'); await W(250);
     chs[dv] = await J('(function(){var r=ph.getBoundingClientRect(),k=r.width/ph.offsetWidth,g=ph.querySelector(\'.gdpages [data-gdpg="next"]\'),c=ph.querySelector(".chs");if(!g||!c)return null;var q=g.getBoundingClientRect();return{b:Math.round((q.bottom-r.top)/k),H:dev().h,qs:c.querySelectorAll("[data-chsq]").length,scroll:c.scrollHeight>c.clientHeight+1}})()');
-    await R('var O=D.app.onboarding;O.askAudience="card";O.askLength="tour";O.askInterests="tour";P.profile.asked=true;gdPagesEnd("t15q",false);""');
+    await R('var O=D.app.onboarding;O.layout="two";O.askAudience="start";O.askLength="tour";O.askInterests="tour";P.profile.asked=true;gdPagesEnd("t15q",false);""');
   }
   const chBad = Object.keys(chs).filter(k => !chs[k] || chs[k].b > chs[k].H + 1 || chs[k].qs < 4);
   ok('[entry] Choose with its four questions: Let\'s go stays on the screen (the questions scroll above it), in the 4 formats', chBad.length === 0, chs);
   await R(base + 'deviceTo("phone_p");setProfile("mode","light","settings");renderPhone(false);""');
   tsec('entry');
+
+  // ---------- [flow] round L3g: the entry rethought, by real taps from Start the app ----------
+  if (MUT) await R('startMaybe=function(){};fbYesNo=function(no,yes,a){return\'<div class="fb-acts fb-acts--yn">\'+compHtml("button",{label:TXT(yes),kind:"positive",attrs:\' data-fbconsent="\'+a+\'"\'})+compHtml("button",{label:TXT(no),kind:"outline",attrs:\' data-fbconsent="no"\'})+\'</div>\'};gdPagesEntry=function(){gdPagesNext()};gdCamAgain=function(){return null};""');
+  const FB = 'D.app.welcome.on=true;D.app.feedback.metrics=true;D.app.feedback.study=false;D.app.start.on=true;D.app.onboarding.layout="two";D.app.onboarding.askAudience="start";D.app.main.noCam="flat";P.profile.lang="en";P.profile.style="premium";P.profile.mode="light";P.profile.text="phone";P.fb.consent=null;LAB.noAR=false;arSet("tracking");';
+  const now = 'JSON.stringify(0)';
+  const tap = async (sel) => { try { await p.click('#ph ' + sel, { timeout: 4000 }); return true } catch (e) { return false } };
+  await R(base + FB + 'gdLaunch("first");""');
+  const gF0 = await J('({view:ui.view,btn:!!ph.querySelector(".st button"),hold:D.app.start.hold})');
+  await W(2600);
+  const gF1 = await J('({view:ui.view,t:ui.startT,consent:!!ph.querySelector(".fb-consent:not(.fb-out)"),wait:!!(G.gd.pages&&G.gd.pages.wait),under:!!ph.querySelector(".gdpages .chs")})');
+  ok('[flow] Start: no button; it hands over by itself after its hold and the launch\'s readiness (both timed), to the consent, the first page waiting under it', gF0.view === 'start' && !gF0.btn && gF1.view !== 'start' && gF1.t && gF1.t.ms >= gF0.hold * 1000 - 50 && gF1.t.ready != null && gF1.consent && gF1.wait && !gF1.under, [gF0, gF1]);
+  await R('if(ui.view==="start")startGo();""'); await W(500);   // a mutation that holds Start: the rest of the flow still runs
+  const gC1 = await J('(function(){var c=ph.querySelector(".fb-consent");if(!c)return null;var g=[].map.call(c.querySelectorAll(".fb-consent__g"),function(x){return x.querySelectorAll("li").length});var y=c.querySelector("[data-fbconsent=yes]").getBoundingClientRect(),n=c.querySelector("[data-fbconsent=no]").getBoundingClientRect();return{t:c.querySelector("h2").textContent,g:g,promise:!!c.querySelector(".fb-consent__promise"),ai:!!c.querySelector(".fb-consent__ai"),right:y.left>n.left,same:Math.abs(y.width-n.width)<1.5,pos:c.querySelector("[data-fbconsent=yes]").classList.contains("ts-btn--positive"),chip:!!c.querySelector("[data-entlang=pt]")}})()');
+  await tap('.fb-consent [data-entlang="pt"]'); await W(400);
+  const gC2 = await J('({t:(ph.querySelector(".fb-consent:not(.fb-out) h2")||{}).textContent,lang:langNow().lang})');
+  ok('[flow] the consent: the question, We collect (3) and We never collect (3), the promise and the small print; No left and Yes right, the same width, Yes the positive kind; the language chip changes it at once', !!gC1 && /usage metrics/.test(gC1.t) && gC1.g.join() === '3,3' && gC1.promise && gC1.ai && gC1.right && gC1.same && gC1.pos && gC1.chip && /métricas de uso/.test(gC2.t) && gC2.lang === 'pt', [gC1, gC2]);
+  await tap('.fb-consent [data-entlang="en"]'); await W(200); await tap('.fb-consent [data-fbconsent="yes"]'); await W(900);
+  const gL1 = await J('({page:gdPageNow()&&gdPageNow().id,consent:P.fb.consent,pv:!!ph.querySelector(".gdpages .chs-pv"),qs:ph.querySelector(".gdpages").dataset.q,dots:ph.querySelectorAll(".gdpg-dots i").length})');
+  await tap('[data-chs="style|playful"]'); await W(250); await tap('[data-chs="mode|dark"]'); await W(250); await tap('[data-chs="text|xl"]'); await W(250);
+  const gL2 = await J('({style:profileNow().style,mode:themeMode(),text:P.profile.text,cls:ph.className.indexOf("ts-style-playful")>=0||document.querySelector(".ts-app.ts-style-playful")!==null,page:gdPageNow()&&gdPageNow().id})');
+  ok('[flow] after Yes the look page: its preview, the style, light or dark and the text size, three pages counted; each pick at once (Playful, Dark, XL) and the page stays', gL1.page === 'pg_choose:@look' && gL1.consent === 'yes' && gL1.pv && gL1.qs === 'style,mode,text' && gL1.dots === 3 && gL2.style === 'playful' && gL2.mode === 'dark' && gL2.text === 'xl' && gL2.page === 'pg_choose:@look', [gL1, gL2]);
+  await R('setProfile("style","premium","settings");setProfile("mode","light","settings");setProfile("text","phone","settings");renderAll(true);""');
+  await tap('.gdpages [data-gdpg="next"]'); await W(800);
+  const gV1 = await J('({page:gdPageNow()&&gdPageNow().id,qs:ph.querySelector(".gdpages").dataset.q,title:(ph.querySelector(".gdpages .ts-type--display")||{}).textContent})');
+  await tap('[data-chs="audience|fun"]'); await W(300);
+  await tap('.gdpages [data-gdpg="next"]'); await W(1500);
+  const gH1 = await J('({page:gdPageNow()&&gdPageNow().id,aud:audienceNow(),asked:P.profile.asked,ways:[].map.call(ph.querySelectorAll(".gdpg-ways [data-gdpg]"),function(b){return b.dataset.gdpg}),skip:!!ph.querySelector(".gdpages [data-gdpg=skip]"),azu:!!ph.querySelector(".gdpg-art"),voice:voiceLines().filter(function(l){return/Azu.s welcome/.test(l.where)}).length})');
+  ok('[flow] the visit page (who\'s exploring, the language), then Azu\'s welcome: Azu, two ways in (Guide me, On my own), no Skip; his line and question listed as voice lines', gV1.page === 'pg_choose:@visit' && /^aud,lang/.test(gV1.qs) && gH1.page === 'pg_hello' && gH1.aud === 'fun' && gH1.asked && gH1.ways.join() === 'guided,own' && !gH1.skip && gH1.azu && gH1.voice >= 2, [gV1, gH1]);
+  await tap('.gdpg-ways [data-gdpg="guided"]'); await W(900);
+  const gK1 = await J('({page:gdPageNow()&&gdPageNow().id,panel:ph.querySelector(".gdpages").classList.contains("gdpg-panel"),view:ui.view,ar:arNow(),flat:ph.classList.contains("flatwall"),btns:[].map.call(ph.querySelectorAll(".gdpg-foot [data-gdpg]"),function(b){return b.dataset.gdpg}),pic:!!ph.querySelector(".gdpages .ent-pic")})');
+  ok('[flow] Guide me: the camera\'s panel over the wall\'s photo (the main screen, the flat wall, no backdrop), Turn on the camera and Continue without camera, no Skip', gK1.page === 'pg_camera' && gK1.panel && gK1.view === 'main' && gK1.ar === 'nocam' && gK1.flat && gK1.btns.join() === 'camera,later' && !gK1.pic, gK1);
+  await tap('.gdpages [data-gdpg="camera"]'); await W(300); await tap('.gdpages [data-gdpg="sys:allow"]'); await W(500);
+  const gA1 = await J('({pages:!!G.gd.pages,ar:arNow(),perm:G.gd.camPerm,entry:P.gdVisitor.pages&&P.gdVisitor.pages.entry})');
+  await W(2200);
+  const gA2 = await J('({ar:arNow()})');
+  await p.waitForFunction(() => window.LAB && LAB.run('!!ui.route||ui.wl.phase==="doors"'), null, { timeout: 15000 }).catch(() => {});
+  const gA3 = await J('({route:!!ui.route,wl:ui.wl.phase,doors:!!ph.querySelector(".wl-doors")})');
+  ok('[flow] Allow: the pages end, finding the wall, then tracking; Guide me starts the wall\'s tour after the welcome\'s wake (no doors)', !gA1.pages && gA1.ar === 'finding' && gA1.perm === 'allowed' && gA1.entry === 'guided' && gA2.ar !== 'finding' && gA3.route && !gA3.doors, [gA1, gA2, gA3]);
+  await R('if(ui.route&&typeof rtEndRoute==="function")rtEndRoute("t15q");if(G.on)stopTour();wlClose("t15q");""');
+  // On my own, Continue without camera, the mark's Turn on, Skip on the look page
+  await R(base + FB + 'P.fb.consent="no";gdLaunch("first");""'); await W(2400);
+  const gS0 = await J('({page:gdPageNow()&&gdPageNow().id})');
+  await tap('.gdpages [data-gdpg="skip"]'); await W(1200);
+  const gS1 = await J('({page:gdPageNow()&&gdPageNow().id})');
+  await tap('.gdpg-ways [data-gdpg="own"]'); await W(700); await tap('.gdpages [data-gdpg="later"]'); await W(600);
+  const gO1 = await J('({pages:!!G.gd.pages,view:ui.view,ar:arNow(),mark:!!ph.querySelector(\'.ar-hint--nocam [data-ar="cam"]\'),entry:P.gdVisitor.pages&&P.gdVisitor.pages.entry})');
+  ok('[flow] Skip on the look page goes to Azu\'s welcome (never past it); On my own; Continue without camera: the wall\'s photo with Turn on the camera', gS0.page === 'pg_choose:@look' && gS1.page === 'pg_hello' && !gO1.pages && gO1.view === 'main' && gO1.ar === 'nocam' && gO1.mark && gO1.entry === 'own', [gS0, gS1, gO1]);
+  await p.waitForFunction(() => window.LAB && LAB.run('ui.wl.phase===null&&!ui.wl.due'), null, { timeout: 12000 }).catch(() => {});
+  const gO2 = await J('({wl:ui.wl.phase,doors:!!ph.querySelector(".wl-doors"),route:!!ui.route})');
+  await tap('.ar-hint--nocam [data-ar="cam"]'); await W(600);
+  const gO3 = await J('({page:G.gd.pages&&gdPageNow().id,panel:!!ph.querySelector(".gdpages.gdpg-panel"),perm:G.gd.camPerm})');
+  ok('[flow] On my own: the welcome asks nothing more (no doors, no tour); Turn on the camera opens the camera\'s panel again', !gO2.doors && !gO2.route && gO3.page === 'pg_camera' && gO3.panel && gO3.perm === 'ask', [gO2, gO3]);
+  await R('if(G.gd.pages)gdPagesEnd("t15q",false);G.gd.camPerm="allowed";G.gd.camLater=false;D.app.welcome.on=false;""');
+  tsec('flow');
 
   // ---------- [unprompted] ----------
   const reg = await J('unpromptedList().map(function(r){return[r.id,r.cls,r.pace,r.node,r.unity,!!r.name]})');
@@ -261,9 +325,9 @@ const { chromium, labUrl } = require('./pw');
   const BASEP = 'if(G.gd.pages)gdPagesEnd("test",false);closeOverlays();tapClose();ui.device="phone_p";P.profile.lang="en";P.profile.style="premium";P.profile.audience="expert";P.profile.asked=true;P.profile.motion="reduced";G.gd.camPerm="allowed";LAB.noCamera=false;ui.packOffer=false;emit("profileChanged","test");goScreen("main",{stop:"closed",reset:true});renderPhone(false);';
   if (MUT) await R('D.wall.words={};gdCamDemoPick=function(){return null};gbSpot=function(){return"wall"};exploreCamRefused=function(){return false};packOfferOnWall=function(){return!!ui.packOffer};pointersFit=function(){};""');
   await R(BASEP + '""'); await W(300);
-  const w1 = await J('({pt:withLang("pt",function(){return[TXT("gd_pg_hello"),TXT("gd_pg_how"),TXT("gd_pg_cam_t"),TXT("onb_style"),TXT("main_bar_you")]}),fw:[D.words.tx.gd_pg_hello.en,D.words.tx.start_eyebrow.en,D.words.tx.start_line.en,wordFor(D.words.tx.onb_title,"en","","fun"),D.words.tx.onb_eyebrow.en,D.words.tx.you_line.en].join(" | "),wall:TXT("start_eyebrow"),' +
+  const w1 = await J('({pt:withLang("pt",function(){return[TXT("gd_pg_hello_t"),TXT("gd_pg_guided"),TXT("gd_pg_cam_t"),TXT("onb_style"),TXT("main_bar_you")]}),fw:[D.words.tx.gd_pg_hello.en,D.words.tx.start_eyebrow.en,D.words.tx.start_line.en,wordFor(D.words.tx.onb_title,"en","","fun"),D.words.tx.onb_eyebrow.en,D.words.tx.you_line.en].join(" | "),wall:TXT("start_eyebrow"),' +
     'aud:(function(){P.profile.style="playful";P.profile.audience="expert";var a=TXT("onb_title");P.profile.style="premium";P.profile.audience="fun";var b=TXT("onb_title");P.profile.audience="expert";return[a,b]})(),gone:["onb_title_fun","you_title_fun","you_hearts","you_stickers","you_saved_fun","you_h_fun","album_count_fun"].filter(function(k){return!!D.words.tx[k]})})');
-  ok('[path] PT says tu on the entry (Sou o teu guia, Mostra-me, Deixa-me, Escolhe, Tu)', /^Sou o teu guia/.test(w1.pt[0]) && w1.pt[1] === 'Mostra-me como funciona' && /^Deixa-me/.test(w1.pt[2]) && /^Escolhe/.test(w1.pt[3]) && w1.pt[4] === 'Tu', w1.pt);
+  ok('[path] PT says tu on the entry (Olá! Sou o, Guia-me, Vê, Escolhe, Tu)', /^Olá! Sou o /.test(w1.pt[0]) && w1.pt[1] === 'Guia-me' && /^Vê as histórias/.test(w1.pt[2]) && /^Escolhe/.test(w1.pt[3]) && w1.pt[4] === 'Tu', w1.pt);
   ok('[path] the framework\'s words name no wall (no Lisbon, 1755, Panorama, earthquake), and the wall\'s own word shows on the phone', !/Lisbon|1755|Panorama|earthquake/.test(w1.fw) && w1.wall === 'Lisbon · before 1755', [w1.fw, w1.wall]);
   ok('[path] Choose\'s title follows the audience, never the style (Playful + Expert: Expert\'s; Premium + Fun: Fun\'s), and the style\'s keys are gone', w1.aud[0] === 'Make the visit yours' && w1.aud[1] === 'Ready to explore Lisbon?' && w1.gone.length === 0, w1);
   const boxOf = 'function(e){var r=e.getBoundingClientRect(),pr=ph.getBoundingClientRect(),q=pr.width/ph.offsetWidth;return{l:(r.left-pr.left)/q,t:(r.top-pr.top)/q,r:(r.right-pr.left)/q,b:(r.bottom-pr.top)/q}}';
@@ -280,13 +344,13 @@ const { chromium, labUrl } = require('./pw');
     gp.push(await J('(function(){var B=' + boxOf + ',w=ph.querySelector(".gbtn-wrap:not(.intour)");if(!w)return{dv:"' + dv + '",none:true};var b=B(w.querySelector(".gbtn")||w),hit=[].filter.call(ph.querySelectorAll(".scr .ts-row,.scr a,.scr .ts-btn"),function(e){if(!e.getClientRects().length)return false;var rg=document.createRange();rg.selectNodeContents(e);var r=B(rg);return r.l<b.r-2&&r.r>b.l+2&&r.t<b.b-2&&r.b>b.t+2}).length;' +
       'return{dv:"' + dv + '",place:w.dataset.gbplace,azu:!!w.querySelector(".azfab"),hit:hit,on:b.l>=0&&b.r<=ph.offsetWidth&&b.b<=ph.offsetHeight}})()')); }
   ok('[path] with the card open the ✦ stands on the sheet\'s foot, over no row, link or button, and Azu yields (phone both ways, tablet portrait)', gp.every(g => !g.none && g.place === 'foot' && !g.azu && g.hit === 0 && g.on), gp);
-  await R(BASEP + 'G.gd.camPerm="denied";goScreen("explore",{stop:"closed",reset:true});renderPhone(false);fabLayer();""'); await W(400);
+  await R(BASEP + 'D.app.main.noCam="explore";G.gd.camPerm="denied";goScreen("explore",{stop:"closed",reset:true});renderPhone(false);fabLayer();""'); await W(400);
   const xp = await J('(function(){var B=' + boxOf + ',w=ph.querySelector(".gbtn-wrap"),h=ph.querySelector(".xp-h"),row=ph.querySelector("[data-xpcam]"),s=ph.querySelector(".xp .fd,.xp .fd-q");return{inHead:!!(w&&h&&h.contains(w)),azu:!!(w&&w.querySelector(".azfab")),row:!!row,first:!!(row&&s&&B(row).b<=B(s).t+1),words:row?row.textContent:""}})()');
   ok('[path] the camera refused: Explore\'s first row is Turn on the camera (over the search), the ✦ in the head\'s corner, no Azu over the rows', xp.inHead && !xp.azu && xp.row && xp.first && /Turn on the camera/.test(xp.words), xp);
   if (xp.row) { await p.click('#ph [data-xpcam]'); await W(500); }
   const xp2 = await J('({pages:!!G.gd.pages,page:G.gd.pages&&G.gd.pages.run.join(),perm:G.gd.camPerm,demo:!!ph.querySelector(".gdpg-view,.gdpg-alert")})');
   ok('[path] a tap on it opens the camera\'s page again (the permission asked again)', xp2.pages && /^pg_camera/.test(xp2.page) && xp2.perm === 'ask' && xp2.demo, xp2);
-  await R('gdPagesEnd("test",false);""');
+  await R('gdPagesEnd("test",false);D.app.main.noCam="flat";""');
   await R(BASEP + 'P.packs={full:"none",offered:false};ui.fbx.consent=false;LAB.phone.net=null;ui.unp.visit=null;window.t15qPack={may:unpromptedMayNow("pack.offer"),shown:packOfferShow()};""'); await W(400);
   const po = await J('(function(){var o=ph.querySelector(".pk-offer"),m=o&&(o.matches(".ts-message")?o:o.querySelector(".ts-message"));var a={may:window.t15qPack,on:!!o,sys:!!(m&&m.classList.contains("ts-message--system")),btns:o?o.querySelectorAll(".ts-btn").length:0};goScreen("explore",{stop:"closed",reset:true});renderPhone(false);a.onExplore=!!ph.querySelector(".pk-offer");goScreen("main",{stop:"closed",reset:true});renderPhone(false);a.back=!!ph.querySelector(".pk-offer");ui.packOffer=false;packOfferPaint();return a})()');
   ok('[path] the pack offer is on the app\'s panel surface (never the system notices\' plate), with its two answers; it steps away over Explore and comes back with the wall', po.on && !po.sys && po.btns === 2 && !po.onExplore && po.back, po);

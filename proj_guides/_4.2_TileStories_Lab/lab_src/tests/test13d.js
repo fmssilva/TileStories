@@ -64,11 +64,13 @@ const { chromium, labUrl } = require('./pw');
   const launch = async kind => { await R('LAB.previewBar=true;renderAll(true);""'); await W(200); const c = await clickDoc(`#ptool [data-gdlaunch="${kind}"]`); await W(300);
     // the first run's steps, as a visitor meets them: Start, the first pages (Skip, Allow) and the metrics consent (No), which may open
     // over the first pages or after them, on the wall (round L2b: dismissed wherever it comes, so the wall's wake is what is checked)
-    const steps = [['[data-start="go"]', 400], ['[data-fbconsent="no"]', 300], ['.gdpages [data-gdpg="skip"]', 400], ['.gdpages [data-gdpg="sys:allow"]', 300]];
-    for (let round = 0; round < 3; round++) for (const [sel, ms] of steps) if (await R('!!ph.querySelector(' + JSON.stringify(sel) + ')')) { await tap(sel); await W(ms) }
+    // round L3g: Start hands over by itself; Skip on the choices, Azu's welcome left unanswered (the welcome's own doors are checked), the camera's panel, Allow
+    await W(1500); await R('if(gdPageNow()&&gdPageNow().it&&gdPageNow().it.page==="hello")gdPagesNext();""');
+    const steps = [['[data-fbconsent="no"]', 300], ['.gdpages [data-gdpg="skip"]', 400], ['.gdpages[data-page="hello"] .gdpg-ways', 0], ['.gdpages [data-gdpg="camera"]', 300], ['.gdpages [data-gdpg="sys:allow"]', 300]];
+    for (let round = 0; round < 3; round++) for (const [sel, ms] of steps) if (await R('!!ph.querySelector(' + JSON.stringify(sel) + ')')) { if (!ms) { await R('gdPagesNext();""'); await W(400); continue } await tap(sel); await W(ms) }
     // round L2c (the cause of [continue], [ambient] and [marks] red since L2b): a later launch has no Start button; its loading screen
     // holds about 2 s, then the consent opens on the wall and the welcome waits under it: the steps go on until the welcome begins (8 s)
-    for (const t0 = Date.now(); Date.now() - t0 < 8000;) { let any = false; for (const [sel, ms] of steps) if (await R('!!ph.querySelector(' + JSON.stringify(sel) + ')')) { await tap(sel); await W(ms); any = true }
+    for (const t0 = Date.now(); Date.now() - t0 < 8000;) { let any = false; for (const [sel, ms] of steps) if (await R('!!ph.querySelector(' + JSON.stringify(sel) + ')')) { if (!ms) await R('gdPagesNext();""'); else await tap(sel); await W(ms || 400); any = true }
       if (!any && await R('!!ui.wl.phase')) break; await W(150) }
     return c };
   const startAt = async at => { await R(`rtEndRoute("t13d");if(G.on)stopTour();ambHide();rtLeadHide();goScreen("main",{stop:"closed"});renderPhone(false);rfsStand("${at}");goScreen("explore",{stop:"closed"});renderPhone(false);""`); await tap('.xp [data-xproute="wall_tour"]'); };

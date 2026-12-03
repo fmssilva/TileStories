@@ -2,7 +2,7 @@
 // Onboarding's Choose page merged with B's First pages (screen/choose.js, the guidance's sequence), Settings in W's areas (phone/settings.js)
 // and You (screen/you.js) with On tap's Save, the album (screen/album.js) and Collect, the wall's labels making room (world/labels.js),
 // Explore listing every place (screen/explore.js). Real clicks wherever there is a screen.
-// [start]   "Start the app" shows Start (the name, the loader, Start); a real click on Start hands over to the first pages (Hello).
+// [start]   "Start the app" shows Start (the name, the loader, no button: round L3g); it hands over by itself to the first pages.
 // [onboard] the first pages are ONE set (Hello, Choose, the camera, the wall: no Who's exploring page of its own); real clicks on Choose's
 //           style, who, how long and an interest set P.profile, and the scope bar shows the same options; Let's go answers Who's exploring;
 //           One question per page splits Choose, and Who's exploring alone is the first card's own screen (the same choice, defined once).
@@ -47,19 +47,18 @@ const { chromium, labUrl } = require('./pw');
   // ---------- [start] ----------
   await home(); await fresh(); await R('gdLaunch("first");""'); await W(500);
   const s1 = await J('[ui.view,!!ph.querySelector(".st .st-t"),!!ph.querySelector(".st .ts-state"),!!ph.querySelector(".st [data-start]"),!G.gd.pages]');
-  ok('[start] "Start the app" shows Start: the name, the tiles loader and Start, no first page yet', s1[0] === 'start' && s1[1] && s1[2] && s1[3] && s1[4], s1);
-  await click('[data-start]'); await W(600);
+  ok('[start] "Start the app" shows Start: the name, the tiles loader, no button (round L3g), no first page yet', s1[0] === 'start' && s1[1] && s1[2] && !s1[3] && s1[4], s1);
+  await W(1800);
   // round L2b's metrics consent may open over the first pages: answered No, as a visitor would, so Hello's buttons are free
   if (await R('!!ph.querySelector("[data-fbconsent=no]")')) { await click('[data-fbconsent="no"]'); await W(300) }
   const s2 = [await R('ui.view'), await page()];
-  ok('[start] a real click on Start hands over to the first pages: Hello over the main screen', s2[0] === 'main' && s2[1] === 'hello', s2);
+  ok('[start] Start hands over by itself to the first pages: the choices first (round L3g), over the main screen', s2[0] === 'main' && s2[1] === 'choose', s2);
 
   // ---------- [onboard] ----------
   const defs = await J('gdPageDefs().map(function(x){return x.id})');
-  ok('[onboard] the first pages are one set: Hello, Choose, the camera, the wall (no Who\'s exploring page of its own)', defs.join() === 'pg_hello,pg_choose,pg_camera,pg_wall', defs);
-  await click('.gdpages [data-gdpg="next"]'); await W(600);
+  ok('[onboard] the first pages are one set: Choose, Azu\'s welcome, the camera, the wall (round L3g; no Who\'s exploring page of its own)', defs.join() === 'pg_choose,pg_hello,pg_camera,pg_wall', defs);
   const c0 = [await page(), await R('(ph.querySelector(".gdpages")||{dataset:{}}).dataset.q||""')];
-  ok('[onboard] Hello\'s Let\'s go opens Choose, asking the style, who, how long and interests on one page', c0[0] === 'choose' && c0[1] === 'style,aud,length,interests', c0);
+  ok('[onboard] Choose comes first (One page: the style, light or dark, the text size, who, the language, how long and interests)', c0[0] === 'choose' && c0[1] === 'style,mode,text,aud,lang,length,interests', c0);
   await click('.gdpages [data-chs="style|playful"]'); await W(400); await click('.gdpages [data-chs="audience|fun"]'); await W(400);
   await click('.gdpages [data-chs="length|deep"]'); await W(400); await click('.gdpages [data-chs="int|architecture"]'); await W(400);
   const c1 = await J('[P.profile.style,P.profile.audience,P.profile.length,P.profile.interests,scopeBarAt(),ph.classList.contains("ts-style-playful")||document.querySelector("#ph").className.indexOf("playful")>=0]');
@@ -67,16 +66,15 @@ const { chromium, labUrl } = require('./pw');
   ok('[onboard] the scope bar shows the same options (its Style, Audience and Visit length)', c1[4].style === 'playful' && c1[4].audience === 'fun' && c1[4].length === 'deep', c1[4]);
   await click('.gdpages [data-gdpg="next"]'); await W(500);
   const c2 = [await R('P.profile.asked'), await page()];
-  ok('[onboard] Let\'s go answers Who\'s exploring and goes on to the camera\'s page (a first run asks for it)', c2[0] === true && c2[1] === 'camera', c2);
-  await fresh(); await R('D.app.onboarding.layout="each";D.app.start.on=false;gdLaunch("first");""'); await W(400);
+  ok('[onboard] Let\'s go answers Who\'s exploring and goes on to Azu\'s welcome', c2[0] === true && c2[1] === 'hello', c2);
+  await fresh(); await R('D.app.onboarding.layout="each";D.app.onboarding.askMode=false;D.app.onboarding.askText=false;D.app.onboarding.askLang=false;D.app.start.on=false;gdLaunch("first");if(ui.fbx.consent)fbConsent("no");""'); await W(400);
   const e1 = await J('G.gd.pages&&G.gd.pages.run'); await click('.gdpages [data-gdpg="next"]'); await W(500); const e2 = await page();
-  await click('.gdpages [data-gdpg="next"]'); await W(500);
   const e3 = await J('[gdPageNow().q,ph.querySelectorAll(".gdpages .onb [data-onb]").length,[].map.call(ph.querySelectorAll(".gdpages .onb .ts-choice__text"),function(x){return x.firstChild.textContent}),PROFILE_AUDIENCES.map(function(a){return TXT("aud_"+a)})]');
-  ok('[onboard] One question per page splits Choose (style, who, how long, interests)', e1 && e1.join() === 'pg_hello,pg_choose:style,pg_choose:aud,pg_choose:length,pg_choose:interests,pg_camera' && e2 === 'choose', [e1, e2]);
+  ok('[onboard] One question per page splits Choose (style, who, how long, interests)', e1 && e1.join() === 'pg_choose:style,pg_choose:aud,pg_choose:length,pg_choose:interests,pg_hello,pg_camera' && e2 === 'choose', [e1, e2]);
   ok('[onboard] Who\'s exploring alone is the first card\'s own screen: the same choice (Expert, Fun) and Skip', e3[0] === 'aud' && e3[1] === 3 && e3[2].join() === e3[3].join(), e3);
   await click('.gdpages .onb [data-onb="fun"]'); await W(500); const e4 = await J('[gdPageNow()&&gdPageNow().q,P.profile.audience,P.profile.asked]');
   ok('[onboard] a real click on Fun answers it and the next question follows', e4[0] === 'length' && e4[1] === 'fun' && e4[2], e4);
-  await R('if(G.gd.pages)gdPagesEnd("test",false);D.app.onboarding.layout="one";D.app.onboarding.askAudience="card";P.profile=profileDefaults();P.profile.asked=true;emit("profileChanged","test");renderAll(true);""');
+  await R('if(G.gd.pages)gdPagesEnd("test",false);D.app.onboarding.layout="one";D.app.onboarding.askMode=true;D.app.onboarding.askText=true;D.app.onboarding.askLang=true;D.app.onboarding.askAudience="card";P.profile=profileDefaults();P.profile.asked=true;emit("profileChanged","test");renderAll(true);""');
 
   // ---------- [you] ----------
   await prof('premium', 'light'); await home(); await W(400);
@@ -145,7 +143,7 @@ const { chromium, labUrl } = require('./pw');
   if (await R('!!ph.querySelector("[data-fbconsent=no]")')) { await click('[data-fbconsent="no"]'); await W(300) }   // round L2b's consent over the first pages
   await click('.gdpages [data-gdpg="next"]'); await W(400); await click('.gdpages [data-gdpg="skip"]'); await W(400);
   const r1 = [await page(), ...(await J('[P.profile.audience,P.profile.asked,P.profile.style]'))];
-  ok('[regress] Skip on Choose skips the rest of the intro with the defaults (Expert, asked); the camera\'s own request still comes', r1[0] === 'camera:prompt' && r1[1] === 'expert' && r1[2] === true && r1[3] === 'premium', r1);
+  ok('[regress] Skip on Choose keeps the defaults (Expert, asked) and goes to Azu\'s welcome (round L3g: never past it)', r1[0] === 'hello' && r1[1] === 'expert' && r1[2] === true && r1[3] === 'premium', r1);
   await R('if(G.gd.pages)gdPagesEnd("test",false);G.gd.camPerm="allowed";P.profile.asked=true;D.app.onboarding.askAudience="card";D.app.settings.wall=false;goScreen("you");openOverlay("settings");renderPhone(true);""'); await W(300);
   const r2 = await R('!ph.querySelector(\'.vset [data-varea="wall"]\')&&!!ph.querySelector(\'.vset [data-varea="sound"]\')'); await R('D.app.settings.wall=true;renderPhone(true);""');
   ok('[regress] Settings › On the wall Off hides its area (Sound and motion stays)', r2, r2);

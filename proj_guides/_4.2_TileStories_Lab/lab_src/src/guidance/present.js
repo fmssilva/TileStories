@@ -462,9 +462,12 @@ function gdCamDemoPaint(Lr){Lr.querySelectorAll("[data-cdmk]").forEach(function(
 function gdPgEnter(Lr){if(motionOf("transition")!=="play")return;var D0=motionMs("slow"),E=motionEase("out"),step=60,n=0;
   var go=function(sel,from,gap){Lr.querySelectorAll(sel).forEach(function(el){if(!el.animate)return;var f={opacity:0};if(from.translate)f.translate=from.translate;if(from.scale)f.scale=from.scale;
       el.animate([f,{opacity:1,translate:"0 0",scale:"1"}],{duration:D0,delay:n*step,easing:E,fill:"backwards"});n+=gap==null?1:gap})};
+  /* round L3g: the camera's panel rises from the foot over the wall first; Azu's two ways in come from opposite sides */
+  go(".gdpg-panel > .gdpg-body",{translate:"0 48px"},0);
   go(".gdpg-top",{translate:"0 -10px"},0);go(".gdpg-art,.gdpg-view,.gdpg-cam",{scale:".88"});go(".gdpg-t",{translate:"0 16px"});go(".gdpg-l",{});
-  go(".chs-head",{translate:"0 -12px"});go(".chs-q",{translate:"0 18px"});go(".chs-foot",{});
-  go(".gdpg-foot > *",{translate:"0 22px"})}
+  go(".chs-head",{translate:"0 -12px"});go(".chs-pv",{scale:".94"});go(".chs-q",{translate:"0 18px"});go(".chs-foot",{});
+  go(".gdpg-ask",{translate:"0 10px"});go(".gdpg-ways .ts-choice__opt:nth-child(odd)",{translate:"-28px 0"});go(".gdpg-ways .ts-choice__opt:nth-child(even)",{translate:"28px 0"});
+  go(".gdpg-foot:not(.gdpg-ways) > *",{translate:"0 22px"})}
 
 var GD_CAMOFF_SVG=uiIcon("cameraOff");
 /* the phone's own words (its request, its Settings): not the app's, so not in Languages & Terms; the Lab's stand-in says them */
@@ -484,21 +487,26 @@ function gdPgSet(){var on=G.gd.camPerm==="allowed";return'<div class="gdpg-set" 
 /* the page now, drawn (anim: it comes in, and Hello's Azu forms; a redraw for the language or the words keeps it still) */
 function gdPagePaint(anim){var Pl=G.gd.pages,n=gdPageNow();if(!Pl||!n||noDraw)return;var it=n.it||D.guidance.items.pg_camera,kind=n.direct?"camera":it.page,Lr=gdPagesLayer();
   Lr.dataset.page=kind;Lr.dataset.cam=Pl.cam||"";Lr.classList.toggle("gd-still",motionOf("transition")!=="play");Lr.setAttribute("aria-label",it.label);
-  var dots='<div class="gdpg-dots" role="img" aria-label="'+esc(fmt(TXT("gd_pg_dots"),Pl.i+1,Pl.run.length))+'">'+(Pl.run.length>1?Pl.run.map(function(x,i){return'<i'+(i===Pl.i?' class="on"':i<Pl.i?' class="done"':"")+'></i>'}).join(""):"")+'</div>';
-  var lang=it.langChip&&kind!=="choose"?'<div class="gdpg-lang" role="group" aria-label="'+TXH("gd_pg_lang")+'">'+langCodes().map(function(l){return'<button type="button" data-gdpg="lang:'+l+'" aria-pressed="'+(langNow().lang===l)+'">'+l.toUpperCase()+'</button>'}).join("")+'</div>':"";
+  /* round L3g: the dots count the pages (the camera is a panel on the wall, not a page); the language chip on every page (screen/start.js) */
+  var pgs=Pl.run.filter(function(x){return!/^pg_camera/.test(x)}),pi=pgs.indexOf(Pl.run[Pl.i]),panel=kind==="camera";
+  var dots='<div class="gdpg-dots" role="img" aria-label="'+esc(fmt(TXT("gd_pg_dots"),pi+1,pgs.length))+'">'+(pgs.length>1&&!panel?pgs.map(function(x,i){return'<i'+(i===pi?' class="on"':i<pi?' class="done"':"")+'></i>'}).join(""):"")+'</div>';
+  var lang=panel?"":entryLangHtml();
 /* round L2f: every first page stands on the entry's backdrop (screen/start.js entryBgHtml): Hello and the camera's page with a clear band, Choose with the picture faint */
-  var top=entryBgHtml()+'<div class="gdpg-top">'+dots+lang+'</div>';Lr.classList.toggle("ent-figure",kind==="hello"||kind==="camera");Lr.classList.toggle("ent-words",kind==="choose");
+  /* round L3g: the camera's panel stands on the wall itself (no backdrop, no top strip); the page before it fades away over it */
+  var top=panel?"":entryBgHtml()+'<div class="gdpg-top">'+dots+lang+'</div>';if(anim&&panel&&Lr.innerHTML&&!Lr.classList.contains("gdpg-panel"))entryGhost(Lr);
+  Lr.classList.toggle("gdpg-panel",panel);Lr.classList.toggle("ent-figure",kind==="hello");Lr.classList.toggle("ent-words",kind==="choose");
   /* Choose (screen/choose.js): its questions, Let's go and Skip; Who's exploring alone is the audiences' own screen, in the layer */
-  if(kind==="choose"){var qs=n.q?[n.q]:Pl.chs;Lr.dataset.q=qs.join(",");
+  if(kind==="choose"){var pgk=n.q&&n.q.charAt(0)==="@"?n.q.slice(1):"",qs=pgk?chsOnPage(Pl.chs,pgk):n.q?[n.q]:Pl.chs;Lr.dataset.q=qs.join(",");Lr.dataset.chpage=pgk;
     if(qs.length===1&&qs[0]==="aud"){var ha=top+"|aud|"+langNow().lang+"|"+P.profile.audience;if(!anim&&Lr._html===ha&&Lr.querySelector(".onb"))return;Lr._html=ha;Lr.innerHTML=top+'<div class="gdpg-stage"></div>';onbShow(Lr.querySelector(".gdpg-stage"));return}
-    var hc=top+'<div class="gdpg-body gdpg-chs">'+chooseHtml(qs)+'<div class="gdpg-foot">'+compHtml("button",{label:TXT("gd_pg_go"),kind:"main",width:"full",attrs:' data-gdpg="next"'})+'<button type="button" class="gdpg-skip" data-gdpg="skip">'+TXH("gd_pg_skip")+'</button></div></div>';
-    if(!anim&&Lr._html===hc)return;var sc=Lr.querySelector(".chs"),y=sc?sc.scrollTop:0;Lr._html=hc;Lr.innerHTML=hc;var b2=Lr.querySelector(".gdpg-body");if(!anim){Lr.querySelector(".chs").scrollTop=y;return}
+    var hc=top+'<div class="gdpg-body gdpg-chs">'+chooseHtml(qs,pgk)+'<div class="gdpg-foot">'+compHtml("button",{label:TXT("gd_pg_go"),kind:"main",width:"full",attrs:' data-gdpg="next"'})+'<button type="button" class="gdpg-skip" data-gdpg="skip">'+TXH("gd_pg_skip")+'</button></div></div>';
+    if(!anim&&Lr._html===hc)return;var sc=Lr.querySelector(".chs"),y=sc?sc.scrollTop:0;Lr._html=hc;Lr.innerHTML=hc;gdCamDemoPaint(Lr);var b2=Lr.querySelector(".gdpg-body");if(!anim){Lr.querySelector(".chs").scrollTop=y;return}
     gdPgEnter(Lr);Lr.setAttribute("tabindex","-1");Lr.focus({preventScroll:true});return}
   var off=kind==="camera"&&(Pl.cam==="refused"||Pl.cam==="settings"),t=off?it.offTitle:n.direct?"":it.title,s=off?it.offSays:n.direct?"":it.says;
   var art=kind==="camera"?(off?'<div class="gdpg-cam off">'+GD_CAMOFF_SVG+'</div>':gdCamDemoHtml()):gdPgAzu(it);
-  var bs=off?[{word:it.offSettings,act:"settings"},{word:it.offRetry,act:"retry"}]:n.direct?[]:(it.buttons||[]).filter(function(b){return b&&b.word&&gdHasWords(b.word)}).slice(0,2);
-  var foot='<div class="gdpg-foot">'+bs.map(function(b,i){/* round L1c: the kit's button (its lip in Playful), the first the main, the second outlined */return compHtml("button",{label:TXT(b.word),kind:i?"outline":"main",width:"full",attrs:' data-gdpg="'+b.act+'"',hook:"gdpg-b "+(i?"gdpg-sec":"gdpg-pri")})}).join("")+
-    (off?'<button type="button" class="gdpg-skip gdpg-explore" data-gdpg="explore">'+TXH("gd_pg_explore")+'</button>':n.direct?"":'<button type="button" class="gdpg-skip" data-gdpg="skip">'+TXH("gd_pg_skip")+'</button>')+'</div>';
+  var bs=off?[{word:it.offGo||"gd_pg_off_go",act:"offgo"},{word:it.offSettings,act:"settings"}]:n.direct?[]:(it.buttons||[]).filter(function(b){return b&&b.word&&gdHasWords(b.word)}).slice(0,2);
+  /* round L3g: Azu's welcome ends on his question and its two ways in (choice cards); the camera's panel has no Skip (both its buttons go on) */
+  var foot=kind==="hello"&&!n.direct?gdPgWays(it,bs):'<div class="gdpg-foot">'+bs.map(function(b,i){/* round L1c: the kit's button (its lip in Playful), the first the main, the second outlined */return compHtml("button",{label:TXT(b.word),kind:i?"outline":"main",width:"full",attrs:' data-gdpg="'+b.act+'"',hook:"gdpg-b "+(i?"gdpg-sec":"gdpg-pri")})}).join("")+
+    (panel||n.direct?"":'<button type="button" class="gdpg-skip" data-gdpg="skip">'+TXH("gd_pg_skip")+'</button>')+'</div>';
   var mid='<div class="gdpg-mid'+(kind==="camera"&&!off?" gdpg-mid--demo":"")+'">'+art+'<div class="gdpg-words">'+(t&&gdHasWords(t)?'<h2 class="gdpg-t">'+TXH(t)+'</h2>':"")+(s&&gdHasWords(s)?'<p class="gdpg-l">'+TXH(s)+'</p>':"")+'</div></div>';
   var sys=kind==="camera"&&Pl.cam==="prompt"?gdPgSys(it):kind==="camera"&&Pl.cam==="settings"?gdPgSet():"";
   /* a redraw that changes nothing keeps the page as it is (an entrance or Azu's forming goes on) */
@@ -507,7 +515,17 @@ function gdPagePaint(anim){var Pl=G.gd.pages,n=gdPageNow();if(!Pl||!n||noDraw)re
   gdCamDemoPaint(Lr);if(anim)gdPgEnter(Lr);
   if(al&&motionOf("transition")==="play"&&al.animate)al.animate([{opacity:0,scale:".94"},{opacity:1,scale:"1"}],{duration:motionMs("fade"),easing:motionEase("out")});
   /* the screen reader starts at the page (the dialog, its label), or at the phone's request when it shows */
-  gdPgForm(Lr,anim&&!Pl.cam);var f=Lr.querySelector(".gdpg-alert,.gdpg-set")||Lr;if(f.tabIndex<0||!f.hasAttribute("tabindex"))f.setAttribute("tabindex","-1");f.focus({preventScroll:true})}
+  gdPgForm(Lr,anim&&!Pl.cam);if(anim&&kind==="hello"&&!Pl.preview)gdPgSay(it);var f=Lr.querySelector(".gdpg-alert,.gdpg-set")||Lr;if(f.tabIndex<0||!f.hasAttribute("tabindex"))f.setAttribute("tabindex","-1");f.focus({preventScroll:true})}
+/* Azu's welcome's ways in (round L3g): his question, then two choice cards (Guide me with the tour's honest minutes; On my own). Unity:
+   the page's ChoiceView pair, their order from the item's buttons */
+function gdPgWays(it,bs){var r=typeof wlRoute==="function"?wlRoute():null,min=r&&typeof rtHonestMin==="function"?Math.max(1,rtHonestMin(r)||1):0;
+  return'<div class="gdpg-foot gdpg-ways">'+(it.ask&&gdHasWords(it.ask)?'<p class="gdpg-ask">'+TXH(it.ask)+'</p>':"")+
+    compHtml("choice",{layout:"list",items:bs.map(function(b){var l=b.line&&gdHasWords(b.line)?TXT(b.line):"";if(b.act==="guided")l=min&&l?fmt(l,fmtNum(min)):"";return{text:TXT(b.word),line:l,icon:b.icon||"spark",attrs:' data-gdpg="'+esc(b.act)+'"'}}),sel:-1})+'</div>'}
+/* Azu speaks his welcome (round L3g): his line, then his question, once he has formed (the voice service: the set's recorded line, else
+   the phone's voice); a page change stops him */
+function gdPgSay(it){var ks=[it.says,it.ask].filter(function(k){return k&&gdHasWords(k)});if(!ks.length)return;clearTimeout(G.gd.pgSay);
+  var here=function(){var n=gdPageNow();return!!(n&&n.it&&n.it.page==="hello")},next=function(i){if(i>=ks.length||!here())return;say(TXT(ks[i]),function(){next(i+1)},function(){},{owner:"guidance/present"})};
+  G.gd.pgSay=setTimeout(function(){next(0)},(motionOf("mascot")==="play"?motionMs("long"):0)+200)}
 /* Hello: the tile turns in and dissolves, Azu rises from it, then waves (Reduce Motion, Appears, or a redraw: Azu is simply there) */
 function gdPgForm(Lr,anim){var art=Lr.querySelector(".gdpg-art");if(!art)return;var t=art.querySelector(".gdpg-tile"),a=art.querySelector(".gdpg-azu");
   if(!anim||motionOf("mascot")!=="play"||art.dataset.azu!=="form"||!a.animate){art.classList.add("gd-formed");return}
@@ -518,9 +536,8 @@ function gdPgForm(Lr,anim){var art=Lr.querySelector(".gdpg-art");if(!art)return;
   setTimeout(function(){art.classList.add("gd-formed")},ms)}
 /* the pages' controls: real taps (the language chip, the buttons, Skip, the camera's request, Settings' switch and Back) */
 ph.addEventListener("click",function(e){var b=e.target.closest("[data-gdpg]");if(!b||!G.gd.pages)return;e.stopPropagation();var a=b.dataset.gdpg;
-  if(a.indexOf("lang:")===0){var l=a.slice(5);if(langNow().lang!==l){setProfile("lang",l);gdLog("event","the language: "+l.toUpperCase()+" (the app's, on Hello's chip)");renderAll(true)}return}
   if(a==="next")gdPagesNext();else if(a==="how")gdPagesNext(true);else if(a==="skip")gdPagesSkip();else if(a==="camera")gdCamAsk();
-  else if(a==="sys:allow")gdCamAnswer(true);else if(a==="sys:deny")gdCamAnswer(false);else if(a==="settings")gdCamSettings();else if(a==="retry")gdCamRetry();else if(a==="explore")gdCamExplore();
+  else if(a==="sys:allow")gdCamAnswer(true);else if(a==="sys:deny")gdCamAnswer(false);else if(a==="settings")gdCamSettings();else if(a==="retry")gdCamRetry();else if(a==="offgo")gdCamOffGo();else if(a==="later")gdCamLater();else if(a==="guided"||a==="own")gdPagesEntry(a);
   else if(a==="switch")gdCamSwitch();else if(a==="back")gdCamBack()},true);
 /* the wall under the pages never takes a touch, a drag or the wheel meant for a page */
 ["pointerdown","pointermove","wheel"].forEach(function(t){window.addEventListener(t,function(e){if(G.gd.pages&&e.target&&e.target.closest&&e.target.closest(".gdpages"))e.stopPropagation()},{capture:true,passive:true})});
@@ -933,6 +950,8 @@ on("camPaint.after",function(){var F=G.gd.find;if(F&&(F.state==="found"||F.state
    questions, Don't say it!'s result for every slip count its span can have, and its callback said after the score); only a year's
    distance stays live (merge plan §5 call 12) */
 on("voice.lines",function(R){var l=R.lang,O="guidance/present",tx=R.tx,game=function(k){return"Games on the tour · "+(TXP[k]||k)+" ("+ownerName(TXOWN[k]).replace(/^.*› /,"")+")"};
+  /* round L3g: Azu's welcome on the first pages, said aloud: his line and his question */
+  R.auds(function(){[["gd_pg_hello","his line"],["gd_pg_ask","his question"]].forEach(function(x){if(D.words.tx[x[0]])R.add(O,"Azu's welcome · "+x[1],tx(x[0]))})});
   /* each audience's own words (a guidance item's words are content words: merge P3.5b7) */
   R.auds(function(){["tour_promise","tour_quiz_start","tour_quiz_few","tour_quiz_saved","tour_right_1","tour_right_2","tour_right_3","tour_right_4","tour_guess","tour_guess_wait","tour_keepgoing","tour_breather","tour_breather_ask","tour_continue","tour_back","tour_cookie",
     "tour_find_found","tour_find_left","tour_find_right","tour_find_up","tour_find_down","tour_find_lost","tour_word_zero","tour_word_all1","tour_word_missed","tour_word_gotcha","tour_word_dream","tour_word_later"].forEach(function(k){if(D.words.tx[k])R.add(O,game(k),tx(k))})});
