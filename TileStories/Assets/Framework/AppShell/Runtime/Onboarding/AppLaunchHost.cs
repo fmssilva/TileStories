@@ -243,6 +243,8 @@ namespace TileStories.AppShell
             _settings = settings ?? new AppScreensSettings();
             _config.Start = _settings.start;
             _config.Onboarding = _settings.onboarding;
+            // - App > 1.3.4 Without the camera reaches the run too (the flow reads it at Continue without camera)
+            _config.Main = _settings.main;
             // - an Onboarding row changed: Choose shows again with its effect (a preview run: nothing remembered)
             if (onboarding && StartFirstPagesAt(ChooseRule.Page)) return;
             int run = ++_hold;
@@ -559,14 +561,22 @@ namespace TileStories.AppShell
         }
 
         // Azu's welcome as the run shows it now: the pages' dots, the wall's languages, the two ways in (the tour's minutes wait for
-        // Routes, M10: its line is left out)
+        // Routes, M10: its line is left out), his voice (the wall's guide voice set)
         public static HelloView MakeHello()
         {
             var view = new HelloView(Picture(), () => PagesEntry(EntryGuided), () => PagesEntry(EntryOwn));
             var r = _state != null ? _state.Pages : null;
             if (r != null) view.SetProgress(r.I, r.Run.Count);
             SetLanguages(view);
+            if (_host != null) view.UseVoice(new HelloVoice(_host, new UnityAudioOutput(VoiceSource()), _wall != null ? _wall.Config?.guide?.voice?.set : null));
             return view;
+        }
+
+        // The guide's one 2D source on the screens' object (the cues have their own)
+        private static AudioSource VoiceSource()
+        {
+            var source = _host.GetComponent<AudioSource>();
+            return source != null ? source : _host.gameObject.AddComponent<AudioSource>();
         }
 
         // The language chip at the top of a page (the wall's languages; shown with two or more)

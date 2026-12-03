@@ -111,12 +111,15 @@
 .ts-style-playful .entry-bg--figure .entry-bg__veil { display: none; }
 .ts-style-playful .entry-bg--figure > .entry-bg__pic { bottom: auto; height: 50%; }
 .ts-style-playful.ts-fmt-phone-l .entry-bg--figure > .entry-bg__pic { height: 42%; }
-.ts-style-playful.ts-fmt-tablet-l .entry-bg--figure > .entry-bg__pic { height: 56%; }
+/* a landscape tablet: the band high (the Lab's hello.jpg), so Azu's question and ways sit on the ground beside him, clear of it */
+.ts-style-playful.ts-fmt-tablet-l .entry-bg--figure > .entry-bg__pic { height: 44%; }
 .ts-style-playful .entry-bg--figure > .entry-hill { display: flex; left: -18%; right: -18%; top: 38%; bottom: 0; }
 .ts-style-playful .entry-bg--figure > .entry-hill--back { top: 36%; rotate: -3deg; translate: -3% 0; }
 .ts-style-playful.ts-fmt-tablet-p .entry-bg--figure > .entry-hill { top: 40%; }
 .ts-style-playful.ts-fmt-tablet-p .entry-bg--figure > .entry-hill--back { top: 38.5%; }
 .ts-style-playful.ts-fmt-phone-l .entry-bg--figure > .entry-hill { top: 18%; left: -8%; right: -8%; }
+.ts-style-playful.ts-fmt-tablet-l .entry-bg--figure > .entry-hill { top: 27%; left: -8%; right: -8%; }
+.ts-style-playful.ts-fmt-tablet-l .entry-bg--figure > .entry-hill--back { top: 24%; }
 .ts-style-playful.ts-fmt-phone-l .entry-bg--figure > .entry-hill--back { top: 14%; }
 
 /* ----- the first pages' frame (EntryPageView): the top strip, the middle, the foot; the page's ground takes every tap ----- */
@@ -208,7 +211,7 @@
 .entry-page__g--yes .entry-page__ic { background-color: var(--ts-positive); color: var(--ts-on-positive); }
 .entry-page__g--no .entry-page__ic { color: var(--ts-ink-2); }
 /* Azu's welcome: his question under his line, then the two ways in */
-.entry-page .entry-page__ask { font-size: var(--ts-entry-line); color: var(--ts-ink); -unity-font-style: bold; -unity-text-align: upper-center; white-space: normal; max-width: var(--ts-fmt-search); margin-top: var(--ts-space-3); }
+.entry-page .entry-page__ask { font-size: var(--ts-entry-line); color: var(--ts-ink); -unity-font-style: bold; -unity-text-align: upper-center; white-space: normal; max-width: var(--ts-fmt-search); align-self: center; margin-bottom: var(--ts-space-3); }
 .entry-page__ways > .ts-choice { width: 100%; }
 .entry-page__g--yes .entry-page__ic > .ts-icon { -unity-background-image-tint-color: var(--ts-on-positive); }
 .entry-page__g--no .entry-page__ic > .ts-icon { -unity-background-image-tint-color: var(--ts-ink-2); }
@@ -224,9 +227,13 @@
 /* round L3g: the language chip at the top of every page from the consent on (a words page shows no dots) */
 .consent .entry-page__top { display: flex; position: absolute; top: 0; right: 0; }
 .consent .entry-page__dots { display: none; }
+/* a portrait phone: the chip takes its own row over the words (a long title, Playful's larger face, ran under it) */
+.ts-fmt-phone-p .consent .entry-page__top { position: relative; justify-content: flex-end; }
+.ts-fmt-phone-p .consent .entry-page__body { padding-top: var(--ts-space-2); }
 .ts-fmt-phone-l .entry-page__g .entry-page__ic { display: none; }
-.entry-page__links { flex-direction: row; justify-content: space-between; margin-top: var(--ts-space-2); }
-.entry-page__links > .ts-btn { width: auto; flex-grow: 0; flex-shrink: 1; margin-top: 0; }
+/* the two links keep their words whole: at a large text size the second one wraps to its own line (never "Mor-e") */
+.entry-page__links { flex-direction: row; flex-wrap: wrap; justify-content: space-between; margin-top: var(--ts-space-2); }
+.entry-page__links > .ts-btn { width: auto; flex-grow: 0; flex-shrink: 0; margin-top: 0; }
 /* the privacy sheet: each group its heading, then each sentence on its own marked line; the yes as a switch */
 .entry-page__g { flex-direction: column; margin-top: var(--ts-space-3); }
 .entry-page__h { color: var(--ts-accent-text); margin-bottom: var(--ts-space-2); }

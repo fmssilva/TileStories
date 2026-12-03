@@ -13,7 +13,10 @@ namespace TileStories.Tests
     // Round L3g's order: Start (hands over by itself) -> the consent (No) -> the look -> the visit -> Azu's welcome -> the camera's
     // panel; Turn on the camera -> the phone's request (the stand-in) -> the wall, the AR session enabled only then; refused -> the off
     // panel -> Continue with the photo -> the wall's photo; Without the camera = Explore: refused -> Explore (its row: the panel again ->
-    // the wall); Skip on the look -> Azu's welcome -> On my own -> Continue without camera -> the wall's photo, no AR.
+    // the wall); Skip on the look -> Azu's welcome -> On my own -> Continue without camera -> the wall's photo, no AR, the quiet mark
+    // (its Turn on the camera: the panel again -> Allow -> the wall). Azu says his line and question from the wall's pack, each word lit
+    // (a silent ManualAudioOutput whose clip time the test sets). The child path: A child, with a grown-up -> the guardian's yes -> the
+    // child's yes -> the look page in Playful and Fun.
     [Category("AppShell")]
     public class CameraFlowSceneTests : SearchSceneFixture
     {
@@ -37,6 +40,7 @@ namespace TileStories.Tests
         public IEnumerator BackOnTheWall()
         {
             CameraAccess.Port = _before;
+            AppLaunch.Preset = LaunchPreset.Wall;
             var host = Host;
             if (host != null) host.ClearEntry();
             if (AppScreens.Router != null && AppScreens.Router.View != RouterRule.Main) AppScreens.Router.Go(RouterRule.Main, RouterRule.Closed, true);
@@ -47,6 +51,13 @@ namespace TileStories.Tests
         private static IEnumerator Frames(int n = 3)
         {
             for (int i = 0; i < n; i++) yield return null;
+        }
+
+        // Frames until `done` holds, at most `seconds` of real time
+        private static IEnumerator Until(System.Func<bool> done, float seconds = 4f)
+        {
+            float end = Time.realtimeSinceStartup + seconds;
+            while (!done() && Time.realtimeSinceStartup < end) yield return null;
         }
 
         private static IEnumerator Tap(VisualElement e)
@@ -144,13 +155,39 @@ namespace TileStories.Tests
             Assert.IsTrue(AppLaunchHost.ArRunning);
         }
 
+        // App > 1.3.4 Without the camera pushed live from the POI Editor while the panel is up reaches the run
+        [UnityTest]
+        public IEnumerator ALivePushOfWithoutTheCameraExplore_ReachesTheRun_ContinueWithoutCameraEndsOnExplore()
+        {
+            yield return ToTheCameraPage();
+            var settings = new AppScreensSettings();
+            settings.main.noCam = "explore";
+            settings.start.on = false;
+            AppLaunchHost.UseSettings(settings);
+            yield return Frames();
+            var panel = Host.EntryPage as CameraPageView;
+            Assert.IsNotNull(panel, "precondition: the camera's panel still up");
+            yield return Tap(panel.LaterButton);
+            Assert.IsNull(Host.EntryPage, "the pages end");
+            Assert.AreEqual(RouterRule.Explore, AppScreens.Router.View, "the pushed Without the camera = Explore: Explore is home");
+        }
+
         [UnityTest]
         public IEnumerator OnChoose_EachQuickIcon_IsOneRealTap_ItsEffectAtOnce_AndALookPickRestylesThePage()
         {
+            // - round L3g: the quick icons belong to Layout One page (the two pages ask light or dark and the text size themselves)
             _cam.State = CameraPermission.Allowed;
-            yield return ToTheLook();
+            var settings = new AppScreensSettings();
+            settings.onboarding.layout = "one";
+            AppLaunchHost.Begin(DeviceStateStore.Current, settings);
+            yield return Frames();
+            AppLaunchHost.Hold();
+            AppLaunchHost.Ready();
+            yield return Frames();
+            yield return Tap(((ConsentView)Host.EntryPage).NoButton);
             var choose = Host.EntryPage as ChooseView;
-            Assert.IsNotNull(choose, "the look page");
+            Assert.IsNotNull(choose, "the one page");
+            Assert.IsNotNull(choose.QuickChip(AppShellActions.Mode), "its quick icons");
             var service = AppProfileHost.Service;
             string mode = service.Resolved.Options.Mode;
             yield return Tap(choose.QuickChip(AppShellActions.Mode));
@@ -187,6 +224,114 @@ namespace TileStories.Tests
             Assert.IsTrue(AppLaunchHost.State.CamLater, "the camera asked later (the wall's mark)");
             Assert.AreEqual("own", AppLaunchHost.State.Visitor.Pages.Entry, "On my own remembered");
             Assert.IsFalse(AppLaunchHost.ArRunning);
+        }
+
+        [UnityTest]
+        public IEnumerator ContinueWithoutCamera_LeavesTheQuietMark_ItsTurnOnOpensThePanelAgain_AndAllowWakesTheWall()
+        {
+            // - the mark belongs to the real launch (a run that starts on the wall never shows it)
+            AppLaunch.Preset = LaunchPreset.Real;
+            yield return ToTheLook();
+            yield return Tap(((ChooseView)Host.EntryPage).SkipButton);
+            yield return Tap(((HelloView)Host.EntryPage).OwnButton);
+            yield return Tap(((CameraPageView)Host.EntryPage).LaterButton);
+            Assert.IsNull(Host.EntryPage, "precondition: the wall's photo");
+            var notices = AppNoticesHost.Current;
+            Assert.IsNotNull(notices, "precondition: the notices dock");
+            yield return Until(() => notices.Dock.Of(NoCameraMarkView.Id) != null);
+            var mark = notices.Dock.Of(NoCameraMarkView.Id) as TsNotice;
+            Assert.IsNotNull(mark, "Continue without camera: the quiet mark on the wall");
+            Assert.AreEqual(AppWords.Get("ar_nocam"), mark.Words, "its words");
+            var turnOn = mark.Q<VisualElement>("turn-on");
+            Assert.IsNotNull(turnOn, "its Turn on the camera");
+            yield return Tap(turnOn);
+            var panel = Host.EntryPage as CameraPageView;
+            Assert.IsNotNull(panel, "Turn on the camera: the camera's panel again, over the wall");
+            Assert.AreEqual(RouterRule.Main, AppScreens.Router.View);
+            yield return Until(() => notices.Dock.Of(NoCameraMarkView.Id) == null);
+            Assert.IsNull(notices.Dock.Of(NoCameraMarkView.Id), "the mark leaves while the panel is up");
+            yield return Tap(panel.AllowButton);
+            Assert.AreEqual(1, _cam.Asked, "Allow: the phone's request");
+            Assert.IsNull(Host.EntryPage, "allowed: the wall");
+            Assert.IsTrue(AppLaunchHost.ArRunning, "the AR session starts");
+            yield return Frames();
+            Assert.IsNull(notices.Dock.Of(NoCameraMarkView.Id), "the camera on: no mark");
+        }
+
+        [UnityTest]
+        public IEnumerator AzusWelcome_SaysHisLineThenHisQuestion_FromTheWallsPack_EachWordLitAsSaid()
+        {
+            yield return ToTheLook();
+            yield return Tap(((ChooseView)Host.EntryPage).SkipButton);
+            var hello = Host.EntryPage as HelloView;
+            Assert.IsNotNull(hello, "precondition: Azu's welcome");
+            Assert.IsNotNull(hello.Voice, "the launch gives Azu his voice");
+            string line = hello.Line.Words, ask = hello.Ask.Words;
+            Assert.AreEqual("en", AppWords.Language, "precondition: the run's visitor reads English");
+            Assert.AreEqual("I know every story in Lisbon's tiles, from before the earthquake.", line, "the wall's own line over the framework's");
+            var output = new TileStories.DevTools.ManualAudioOutput();
+            var voice = new HelloVoice(Host, output, Session.Config.guide.voice.set);
+            hello.UseVoice(voice);
+            yield return Until(() => output.PlayCount == 1);
+            Assert.AreEqual(1, output.PlayCount, "his line plays once he has formed");
+            Assert.AreEqual((0, true, ""), (voice.LineAt, voice.Recorded[0], voice.Failure), "the line, from its recording");
+            Assert.AreEqual(line, voice.Pack.Found.Entry.text, "the recording says the page's words");
+            Assert.AreEqual((-1, -1), hello.Lit, "nothing lit before the clip moves");
+            var t = voice.Pack.Found.Entry.words;
+            output.Time = (t[4] + t[5]) / 2f;
+            yield return Frames(2);
+            Assert.AreEqual((0, 2), hello.Lit, "the third word lit as it is said");
+            StringAssert.Contains("<mark=", hello.Line.text, "under the highlighter");
+            Assert.AreEqual(line, hello.Line.Words, "the words themselves unchanged");
+            output.Advance(output.Length + 1f);
+            yield return Until(() => output.PlayCount == 2);
+            Assert.AreEqual((1, true), (voice.LineAt, voice.Recorded[1]), "then his question, from its recording");
+            Assert.AreEqual(ask, voice.Pack.Found.Entry.text);
+            Assert.AreEqual(hello.Line.Words, hello.Line.text, "the line unlit once said");
+            t = voice.Pack.Found.Entry.words;
+            output.Time = (t[0] + t[1]) / 2f;
+            yield return Frames(2);
+            Assert.AreEqual((1, 0), hello.Lit, "the question's first word lit");
+            output.Advance(output.Length + 1f);
+            yield return Until(() => !voice.Speaking);
+            Assert.AreEqual((2, -1, -1), (voice.LineAt, hello.Lit.Line, hello.Lit.Word), "both said: nothing lit");
+            Assert.AreEqual(hello.Ask.Words, hello.Ask.text);
+        }
+
+        [UnityTest]
+        public IEnumerator AChildWithAGrownUp_TheGuardiansYesThenTheChilds_ByRealTaps_TheLookPageOpensInPlayfulAndFun()
+        {
+            var session = AppMetrics.Session;
+            AppMetrics.Session = null;
+            try
+            {
+                AppLaunchHost.Begin(DeviceStateStore.Current, new AppScreensSettings());
+                yield return Frames();
+                AppLaunchHost.Hold();
+                AppLaunchHost.Ready();
+                yield return Frames();
+                var service = AppProfileHost.Service;
+                Assert.AreEqual(("expert", false), (service.Profile.audience, Host.Root.ClassListContains("ts-style-playful")), "precondition: an adult's defaults");
+                var consent = Host.EntryPage as ConsentView;
+                Assert.IsNotNull(consent, "precondition: the consent's page");
+                yield return Tap(consent.ChildButton);
+                Assert.AreEqual(ConsentStep.Guardian, consent.Step, "A child, with a grown-up: the guardian's page");
+                yield return Tap(consent.YesButton);
+                Assert.AreEqual(ConsentStep.Assent, consent.Step, "the guardian's yes: the child's own page");
+                yield return Tap(consent.YesButton);
+                var choose = Host.EntryPage as ChooseView;
+                Assert.IsNotNull(choose, "the child's yes: the pages");
+                Assert.AreEqual("@look", AppFlowRule.PageNow(AppLaunchHost.State, new AppFlowConfig()).Question, "the look page first");
+                Assert.AreEqual(("playful", "fun"), (service.Profile.style, service.Profile.audience), "Playful and Fun, as the child's own picks");
+                Assert.IsTrue(Host.Root.ClassListContains("ts-style-playful"), "the look page shows in Playful");
+            }
+            finally
+            {
+                AppMetrics.Session = session;
+                var service = AppProfileHost.Service;
+                service.Set(ProfileService.Style, "", ProfileService.SettingsSource);
+                service.Set(ProfileService.Audience, "", ProfileService.SettingsSource);
+            }
         }
     }
 }

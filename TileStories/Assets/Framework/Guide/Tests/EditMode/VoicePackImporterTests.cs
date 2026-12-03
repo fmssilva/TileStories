@@ -37,10 +37,19 @@ namespace TileStories.Editor.Tests
         [Test]
         public void TheWallsTours_AskForTheirLines_ByLanguage_WithTheMascotsName()
         {
-            var lines = VoicePackImporter.LinesOf(TestWall.Load(), WordKeyChecks.Framework);
+            var wall = TestWall.Load();
+            var lines = VoicePackImporter.LinesOf(wall, WordKeyChecks.Framework);
             CollectionAssert.AreEquivalent(new[] { "en", "pt" }, lines.Keys);
-            Assert.AreEqual(2, lines["en"].Count, "the step's Expert and Fun lines");
+            Assert.AreEqual(4, lines["en"].Count, "the step's Expert and Fun lines, then Azu's welcome's line and question");
             Assert.IsTrue(lines["en"].Contains(("97798edb", LabVoiceLines.Hi().text)));
+            // - the app's spoken words in each wall language: the wall's own line over the framework's
+            var words = WordKeyChecks.Framework.WithWall(wall.card_settings.strings);
+            foreach (string lang in new[] { "en", "pt" })
+                foreach (string key in TileStories.AppShell.HelloVoice.Keys)
+                {
+                    string text = words.Get(key, lang, "");
+                    Assert.IsTrue(lines[lang].Contains((VoiceLineKey.Key(lang, text), text)), lang + " " + key + ": " + text);
+                }
             Assert.IsTrue(lines["pt"].All(l => !l.Text.Contains("{name}")));
         }
 
@@ -64,7 +73,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("azure-ryan-duarte/en/97798edb", group.entries.Single(e => e.guid == clipGuid).address);
             Assert.AreEqual(VoiceLineKey.ManifestAddressOf("azure-ryan-duarte", "en"),
                 group.entries.Single(e => e.guid == AssetDatabase.AssetPathToGUID(folder + "/manifest.json")).address);
-            Assert.AreEqual(3, group.entries.Count, "exactly the two lines and the manifest");
+            Assert.AreEqual(5, group.entries.Count, "exactly the tour's two lines, Azu's welcome's two and the manifest");
             Assert.AreEqual(UnityEditor.AddressableAssets.Settings.AddressableAssetSettings.PlayerBuildOption.BuildWithPlayer,
                 settings.BuildAddressablesWithPlayerBuild, "a device build builds the packs");
 

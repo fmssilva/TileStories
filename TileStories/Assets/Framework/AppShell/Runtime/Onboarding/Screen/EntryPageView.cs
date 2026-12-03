@@ -23,7 +23,8 @@ namespace TileStories.AppShell
         public const string StaggerToken = "--ts-stagger";
 
         private readonly VisualElement _safe;
-        private readonly List<(VisualElement Part, string Preset)> _parts = new List<(VisualElement, string)>();
+        private readonly List<(VisualElement Part, string Preset, Func<VisualElement, IEnumerable<VisualElement>> Pieces)> _parts =
+            new List<(VisualElement, string, Func<VisualElement, IEnumerable<VisualElement>>)>();
         private Action<string> _pickLanguage;
         private IReadOnlyList<string> _codes = Array.Empty<string>();
         private (int At, int Count) _progress;
@@ -162,8 +163,10 @@ namespace TileStories.AppShell
         // The page's words in the visitor's language (each page fills its own)
         protected virtual void Fill() { }
 
-        // A part of the entrance, in reading order, with its preset (EnterExitPresetRule's key)
-        protected void EntrancePart(VisualElement part, string preset) => _parts.Add((part, preset));
+        // A part of the entrance, in reading order, with its preset (EnterExitPresetRule's key); pieces: its pieces as they are when it
+        // plays, each entering with its own index (the side preset's alternate sides), all at the part's moment
+        protected void EntrancePart(VisualElement part, string preset, Func<VisualElement, IEnumerable<VisualElement>> pieces = null) =>
+            _parts.Add((part, preset, pieces));
 
         // The parts come in one after another (the stagger token apart), each with its own preset; at once under Calm and Reduce
         public void PlayEntrance()
@@ -173,13 +176,23 @@ namespace TileStories.AppShell
             Entering = true;
             for (int i = 0; i < _parts.Count; i++)
             {
-                var (part, preset) = _parts[i];
+                var (part, preset, pieces) = _parts[i];
                 bool last = i == _parts.Count - 1;
                 part.AddToClassList(WaitingClass);
                 schedule.Execute(() =>
                 {
-                    part.RemoveFromClassList(WaitingClass);
-                    UiMotion.Enter(part, preset);
+                    if (pieces != null)
+                    {
+                        // - the pieces take their from-state before the part shows, so nothing flashes at rest
+                        int k = 0;
+                        foreach (var piece in pieces(part).ToList()) UiMotion.Enter(piece, preset, k++);
+                        part.RemoveFromClassList(WaitingClass);
+                    }
+                    else
+                    {
+                        part.RemoveFromClassList(WaitingClass);
+                        UiMotion.Enter(part, preset);
+                    }
                     if (last) Entering = false;
                 }).StartingIn((long)(i * stagger * 1000f));
             }

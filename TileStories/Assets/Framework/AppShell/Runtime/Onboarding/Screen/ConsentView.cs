@@ -75,7 +75,15 @@ namespace TileStories.AppShell
             _more = Button(_links, "text", more, "__more");
             _child = Button(_links, "text", () => Tap(ConsentTap.Child), "__child");
             _acts.RegisterCallback<GeometryChangedEvent>(_ => FitActs());
-            EntrancePart(Body, "rise");
+            // - the page's parts one after another (the stagger apart), the answers last (the Lab's entrance strip)
+            EntrancePart(Top, "fade");
+            EntrancePart(_eyebrow, "fade");
+            EntrancePart(_title, "rise");
+            EntrancePart(_lists, "rise");
+            EntrancePart(_promise, "fade");
+            EntrancePart(_ai, "fade");
+            EntrancePart(_acts, "rise");
+            EntrancePart(_links, "fade");
         }
 
         // Show a step (the privacy sheet's switch after a child's yes runs the child's steps again)

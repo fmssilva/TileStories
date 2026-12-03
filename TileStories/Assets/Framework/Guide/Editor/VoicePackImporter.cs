@@ -17,6 +17,7 @@ namespace TileStories.Editor
 {
     // A wall's voice packs, made again from the Lab's rendered lines (Guide kit README section 3 "The voice"; _6.0 section 9: the packs
     // stay out of git, regenerable from the words). For each wall: every line its written tours say (each step's cells, {name} filled)
+    // and the app's spoken words (Azu's welcome, AppShell's HelloVoice.Keys, per wall language)
     // is keyed (VoiceLineKey), found in the guide's voice set in voicebench/out, and its clip copied to
     // Apps/<Wall>/Content/Voice/<set>/<lang>/<key>.mp3 beside that language's manifest.json (git-ignored); the Addressables group
     // voice-<set>-<lang> then holds exactly those files, at <set>/<lang>/<key> and <set>/<lang>/manifest. A line the set never rendered
@@ -52,7 +53,7 @@ namespace TileStories.Editor
             return report;
         }
 
-        // The lines one wall's written tours say, by language: (key, text) with the mascot's name filled in
+        // The lines one wall says, by language: its written tours' and the app's spoken words, (key, text) with the mascot's name filled in
         public static Dictionary<string, List<(string Key, string Text)>> LinesOf(WallConfigData config, WordTable framework)
         {
             var byLang = new Dictionary<string, List<(string, string)>>();
@@ -70,6 +71,17 @@ namespace TileStories.Editor
                         string key = VoiceLineKey.Key(lang, text, step.recipe);
                         if (!list.Any(l => l.Item1 == key)) list.Add((key, text));
                     }
+            // - the app's spoken words (Azu's welcome, HelloVoice.Keys) in every wall language: the wall's own line over the framework's
+            foreach (var language in config.card_settings.langs?.list ?? new List<WallLanguage>())
+                foreach (string wordKey in HelloVoice.Keys)
+                {
+                    string lang = language.code;
+                    string text = words.Get(wordKey, lang, "").Replace(TourLineRule.NameSlot, words.Get(CardStrings.Keys.MascotCalled, lang, "")).Trim();
+                    if (text.Length == 0) continue;
+                    if (!byLang.TryGetValue(lang, out var list)) byLang[lang] = list = new List<(string, string)>();
+                    string key = VoiceLineKey.Key(lang, text);
+                    if (!list.Any(l => l.Item1 == key)) list.Add((key, text));
+                }
             return byLang;
         }
 

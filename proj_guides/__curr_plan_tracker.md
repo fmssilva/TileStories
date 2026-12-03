@@ -1,13 +1,13 @@
-# Plan tracker: Unity block M2bE part 2 -- AppShell · A entrada nova: o painel da câmara, as duas páginas, a voz, o movimento, a volta visual (branch unity/m2-services; no git)
+# Plan tracker: Unity block M2bE part 3 -- AppShell · A entrada nova (fecho): a voz do Azu, o movimento, o tablet deitado, os testes de cena (branch unity/m2-services; no git)
 
-Stop order 1 -> 2 -> 5 -> 3 -> 4 -> 6.
+Stop order 1 -> 5 -> 3 -> 4 -> 2 -> 6.
 
-- [x] 1 camera panel over the wall (EntryPageView kind panel, Camera.uss four formats), no-camera mark in the notices dock (NoCameraMarkView, AppFlowRule.NoCamMark), Finding -> Found scan frame at ar.start (ScanFrameView); CameraPanelUp for M2b4
-- [x] 2 look + visit pages (Mode / Text / Lang segmented, EntryPreview live preview, onb_look_t/_l, onb_lang_l named); DrawnQuestions interim removed
-- [x] 5 real-frame walk: start, consent, guardian, assent, more, look, visit, azu, panel, refused, nocam, finding, found x 4 looks x 4 formats (TestEvidence/AppShell/m2be2, M2bE2_*_sheet.jpg); fixes: panel height (no min-height floor), phone-l foot, {name}
-- [ ] 3 Azu's voice (budget): bridge named (VoicePackImporter.LinesOf + a HelloVoice over VoicePackLoader/TourStepPlayer)
-- [ ] 4 motion beyond part 1's staggered entrances (budget)
-- [~] 6 feature tests: EditMode entry fixtures run; PlayMode scene tests not rewritten (budget)
+- [x] 1 Azu's voice: HelloVoice (pack line + question, words lit), importer LinesOf + HelloVoice.Keys, LivingRoom gd_pg_hello = the rendered Lisbon line, packs imported (8 lines)
+- [x] 5 scene tests: mark, voice, child path, live push of Without the camera (new); OnChoose rewritten (one page); part 1 EditMode x6 + new x4 red on planted breaks
+- [x] 3 tablet landscape: look preview card name only, Azu's question + ways in the foot (beside him), Playful band high, finding shade 0.55 (linear)
+- [~] 4 walk: 208-shot matrix + text S/XL, PT, Fun, rows, guardian/assent/More opened; fixes (chip row, links wrap, live push Main); OPEN: privacy sheet + consent XL landscape text heights 0
+- [x] 2 motion: consent parts staggered, ways from opposite sides, strips at 60 ms
+- [x] 6 EditorPartRegistryTests pin M2bE (red until the index's builtBlocks)
 
 # Plan tracker: Lab round L3h -- A entrada repensada (fecho) (no git)
 

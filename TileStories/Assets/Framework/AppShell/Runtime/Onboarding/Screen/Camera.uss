@@ -128,7 +128,8 @@
    corners breathing out along their diagonals; the lock opens them out and fades them ----- */
 .scan-frame { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 .scan-frame__dim {
-    position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: var(--ts-scrim); opacity: 0.4;
+    /* the Lab's 0.28 of the scrim, converted for linear blending (Unity mixes in linear colour: 0.28 reads as about 0.2 there) */
+    position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: var(--ts-scrim); opacity: 0.55;
     transition-property: opacity; transition-duration: var(--ts-duration-slower); transition-timing-function: var(--ts-ease);
 }
 .scan-frame__box { position: absolute; transition-property: opacity, scale; transition-duration: var(--ts-duration-slower); transition-timing-function: var(--ts-ease); }
