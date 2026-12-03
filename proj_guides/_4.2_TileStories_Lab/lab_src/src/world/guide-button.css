@@ -6,6 +6,11 @@
 .gbtn-wrap>*{pointer-events:auto}
 .gbtn-wrap.side-right{left:auto;right:12px;flex-direction:row-reverse}
 .gbtn-wrap.onwall{bottom:22px}
+/* round L3d, the guide's place: on a sheet the ✦ alone at the foot's leading corner, after Close (the middle is the card's own link);
+   on Explore in the head's corner, in the flow. Its label is folded in both (the icon alone: 48 px, no words over the content) */
+.gbtn-wrap.gb-infoot{left:calc(var(--ts-space-3) + var(--ts-touch-target) + var(--ts-space-2));right:auto;bottom:var(--ts-space-1)}
+.gbtn-wrap.gb-infoot .gb-lab,.gbtn-wrap.gb-inhead .gb-lab{display:none}
+.gbtn-wrap.gb-inhead{position:static;flex:none;margin-left:auto}
 .gbtn-wrap.intour{z-index:15;align-items:center}
 /* the ✦: the dock's dark, a light rim (it stands out on a dark card or a busy wall), the ✦ in the dock's gold */
 .gbtn{position:relative;appearance:none;display:flex;align-items:center;height:48px;min-width:48px;padding:0 var(--ts-space-3);border-radius:var(--ts-pill-radius);border:var(--ts-line-width) solid var(--ts-line);background:var(--ts-action-button);color:var(--ts-ink);font:700 var(--ts-size-chip)/1 var(--ts-font-body);cursor:pointer;box-shadow:var(--ts-shadow-raised);box-sizing:border-box;

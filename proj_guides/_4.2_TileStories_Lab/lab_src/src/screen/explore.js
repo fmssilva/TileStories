@@ -59,10 +59,16 @@ sectionDef("explore","tour",{name:"Tours",line:"the wall's routes, then each pla
   return xpSec(true,"explore_tours","tour",xpList(pipe("explore.tourRows",ps.map(function(p){var h=pointOf(p.id).hero||{},nm=L(h.title||p.name);
     return{lead:{icon:"tour"},title:nameIn(TXT("explore_tour"),"{0}",nm),line:TXT("explore_tour_line"),trail:{chev:1},attrs:' data-xptour="'+p.id+'" tabindex="0"'}}))))}});
 /* the title, the search field with its microphone and Filters, the chips, then the sections in the order of the visitor's audience */
+/* the camera was refused (round L3d, kit finding F15): Explore is the home, and its first row offers the camera again, at every launch
+   until it is allowed: the camera's page (its demo), then the phone's request. Unity: ExploreView's first row while the permission is denied */
+function exploreCamRefused(){return!!(G.gd&&G.gd.camPerm==="denied")}
+function exploreCamRow(){if(!exploreCamRefused())return"";
+  return'<div class="xp-cam">'+compHtml("list",{rows:[{lead:{icon:"camera"},title:TXT("explore_cam"),line:TXT("explore_cam_line"),trail:{chev:1},button:true,attrs:' data-xpcam="1"'}]})+'</div>'}
+function exploreCamOn(){var it=D.guidance.items.pg_camera;G.gd.camPerm="ask";gdLog("event","Explore: Turn on the camera (the camera's page again)");gdPagesStart([it&&it.on!==false?"pg_camera":"pg_camera:direct"])}
 function exploreScreen(){var E=D.app.explore,lis=LAB.wall==="lisbon";
   return'<div class="xp'+(E.search&&findTyping("explore")&&ui.find.open?" xp--finding":"")+'"><div class="xp-h"><div><b class="'+compCls("type",["display"])+'">'+TXH("explore_title")+'</b><small class="'+compCls("type",["caption"])+'">'+TXH("explore_line")+'</small></div>'+
    (cameraOn()?compHtml("iconButton",{icon:"close",aria:TXT("explore_wall"),attrs:' data-xpwall="1" title="'+TXH("explore_wall")+'"'}):"")+'</div>'+
-   (E.search?findFieldHtml("explore",TXT("explore_search"),findFieldTools("explore")):"")+(lis&&E.places?'<div class="xp-chips">'+findChipsHtml("explore")+'</div>':"")+
+   exploreCamRow()+(E.search?findFieldHtml("explore",TXT("explore_search"),findFieldTools("explore")):"")+(lis&&E.places?'<div class="xp-chips">'+findChipsHtml("explore")+'</div>':"")+
    '<div class="xp-list">'+sectionsHtml("explore",pv("D.app.explore.sections"),{})+'</div></div>'}
 /* the self-test's signature: Explore as drawn for the bar's options (its sections, in the audience's order) */
 on("modelSig.before",function(cx){if(!sigWant(/^@D\.app\.explore\./))return;cx.xp=sectionsOf("explore",pv("D.app.explore.sections"),{}).join()});
@@ -81,6 +87,7 @@ document.addEventListener("click",function(e){var t=e.target;if(!t.closest)retur
   if(!ph.contains(t))return;
   /* a ♥ in a row is My list's (screen/you.js), never the row's */
   if(t.closest("[data-fav]"))return;
+  if(t.closest("[data-xpcam]")){e.stopPropagation();feedback("tap");exploreCamOn();return}
   if(t.closest("[data-xpwall]")){e.stopPropagation();goScreen("main",{stop:"closed"});renderPhone(false);return}
   if(t.closest("[data-xpgo]")){e.stopPropagation();findReset();feedback("tap");mineGoList();return}
   var tr=t.closest("[data-xptour]");if(tr){e.stopPropagation();findReset();doAction("tour",tr.dataset.xptour);return}

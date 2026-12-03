@@ -447,7 +447,10 @@ function gdCamExplore(){var Pl=G.gd.pages;if(!Pl)return;if(!Pl.preview)gdLog("ev
 /* Try again: the phone's request once more (Android asks again; iOS answers at once with what Settings says: the stand-in asks again) */
 function gdCamRetry(){var Pl=G.gd.pages;if(!Pl)return;Pl.cam="prompt";gdPagePaint(false)}
 /* the run ends: on the wall (done), or closed by a new launch, a new visit or a newer Editor demo (nothing remembered) */
-function gdPagesEnd(why,done){var Pl=G.gd.pages;if(!Pl)return;G.gd.pages=null;gdPagesUnpaint();
+/* the wall arrives (round L3d): as the pages leave, the wall's chrome comes in by its parts, each from its own side (screen/main.css
+   .wall-enter: the search from above, the bar from below, the pointers fading, Azu popping); cut under Reduce Motion */
+function gdWallEnter(){if(motionOf("transition")!=="play"||ui.view!=="main")return;ph.classList.add("wall-enter");setTimeout(function(){ph.classList.remove("wall-enter")},motionMs("slow")*3)}
+function gdPagesEnd(why,done){var Pl=G.gd.pages;if(!Pl)return;G.gd.pages=null;gdPagesUnpaint();if(done)gdWallEnter();
   if(!done||Pl.preview){if(!Pl.preview)gdLog("event","the first pages closed: "+why);return}gdPagesDone(Pl,why)}
 function gdPagesDone(Pl,why){var V=P.gdVisitor,now=gdNow();V.pages={at:now,visit:V.visits,how:!!Pl.how,skipped:!!Pl.skipped};V.visit.pages=true;
   /* asked at the app's start and its page Off, or never reached: no question on the first card either */

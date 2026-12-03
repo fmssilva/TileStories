@@ -133,6 +133,7 @@
 .gdpg-t{font:600 calc(40px*var(--ts-text-step,1)*var(--ts-fmt-type))/1.06 var(--ts-font-display);letter-spacing:-.01em;margin:0 0 12px;color:var(--ts-ink);text-wrap:balance}
 .gdpg-l{font:400 calc(19px*var(--ts-text-step,1)*(1 + var(--ts-fmt-type))/2)/1.42 var(--body);color:var(--ts-ink-2);margin:0;max-width:calc(310px*var(--ts-fmt-type));text-wrap:balance}
 .gdpages[data-page="camera"] .gdpg-t{font-size:calc(32px*var(--ts-text-step,1)*var(--ts-fmt-type))}
+.gdpg-words{display:flex;flex-direction:column;align-items:center;min-width:0}
 .gdpg-foot{display:flex;flex-direction:column;gap:10px;width:100%;max-width:var(--ts-fmt-search);align-self:center}
 /* round L2f: the pages stand on the entry's backdrop (screen/start.css .ent-*): a figure page (Hello, the camera) a clear band of the
    wall's picture, a page of words the picture faint behind them */
@@ -140,7 +141,7 @@
 .gdpages.ent-words{--ent-band:24%;--ent-a0:40%}
 .gdpg-skip{appearance:none;align-self:center;border:0;background:none;color:var(--ts-ink);font:600 calc(15px*var(--ts-text-step,1))/1 var(--body);min-height:44px;min-width:88px;padding:0 16px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 /* Hello's Azu: the tile it forms from, and Azu (still: no tile) */
-.gdpg-art{position:relative;flex:none;width:calc(150px*var(--ts-fmt-type));height:calc(150px*var(--ts-fmt-type));margin-bottom:22px}
+.gdpg-art{position:relative;flex:none;width:calc(180px*var(--ts-fmt-type));height:calc(180px*var(--ts-fmt-type));margin-bottom:22px}
 .gdpg-tile{position:absolute;inset:12%;color:var(--ts-accent);border-radius:20px;overflow:hidden;background:var(--ts-sheet-open);box-shadow:0 0 0 1.5px var(--ts-line)}
 .gdpg-tile svg{display:block;width:100%;height:100%}
 .gdpg-art.gd-formed .gdpg-tile,.gdpg-art[data-azu="still"] .gdpg-tile,.gdpg-art[data-azu="appear"] .gdpg-tile{opacity:0}
@@ -149,6 +150,31 @@
 /* the camera's mark: the camera in a soft tile of the accent; refused: crossed, in the second ink */
 .gdpg-cam{flex:none;width:116px;height:116px;border-radius:30px;background:var(--ts-sheet-open);box-shadow:0 0 0 1.5px var(--ts-line);display:grid;place-items:center;margin-bottom:28px}
 .gdpg-cam svg{width:58px;height:58px;fill:none;stroke:var(--ts-accent);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+/* round L3d: the camera page's demo: a viewfinder over a band of the wall, three markers appearing, one opening its name (still, all
+   shown, under Reduce Motion). Unity: an Image (uv rect), marker views, a label; the loop is the MotionService's (Native) */
+.gdpg-view{position:relative;flex:none;width:min(100%,calc(var(--ts-thumb-size) * 5 * var(--ts-fmt-type)));aspect-ratio:16/9;margin-bottom:var(--ts-space-5);border-radius:var(--ts-radius-xl);overflow:hidden;background:var(--ts-surface-2);box-shadow:var(--ts-shadow-floating),0 0 0 var(--ts-outline-width) var(--ts-outline)}
+.gdpg-view__pic{position:absolute;inset:0;background-repeat:no-repeat}
+.gdpg-view__mk{position:absolute;display:block;translate:-50% -50%;pointer-events:none}
+.gdpg-view__mk canvas{display:block}
+.gdpg-view__tag{position:absolute;left:var(--x);translate:-50% calc(var(--ts-space-5) + var(--ts-space-1));max-width:80%;padding:var(--ts-space-1) var(--ts-space-3);border-radius:var(--ts-pill-radius);background:var(--ts-sheet-open);color:var(--ts-ink);box-shadow:var(--ts-shadow-raised),0 0 0 var(--ts-outline-width) var(--ts-outline);font:700 var(--ts-size-caption)/1.3 var(--ts-font-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gdpg-view__tag.at-l{left:var(--ts-space-3);translate:0 calc(var(--ts-space-5) + var(--ts-space-1))}
+.gdpg-view__tag.at-r{left:auto;right:var(--ts-space-3);translate:0 calc(var(--ts-space-5) + var(--ts-space-1))}
+.gdpg-view__c{position:absolute;width:var(--ts-space-5);height:var(--ts-space-5);border:0 solid var(--ts-on-media-fill);opacity:.9}
+.gdpg-view__c--a{left:var(--ts-space-3);top:var(--ts-space-3);border-width:3px 0 0 3px;border-top-left-radius:var(--ts-radius-s)}
+.gdpg-view__c--b{right:var(--ts-space-3);top:var(--ts-space-3);border-width:3px 3px 0 0;border-top-right-radius:var(--ts-radius-s)}
+.gdpg-view__c--c{left:var(--ts-space-3);bottom:var(--ts-space-3);border-width:0 0 3px 3px;border-bottom-left-radius:var(--ts-radius-s)}
+.gdpg-view__c--d{right:var(--ts-space-3);bottom:var(--ts-space-3);border-width:0 3px 3px 0;border-bottom-right-radius:var(--ts-radius-s)}
+.gdpages:not(.gd-still) .gdpg-view__mk{animation:gdview-mk calc(var(--ts-duration-pulse) * 3.5) var(--ts-ease) calc(var(--i) * var(--ts-duration-slower)) infinite backwards}
+.gdpages:not(.gd-still) .gdpg-view__tag{animation:gdview-tag calc(var(--ts-duration-pulse) * 3.5) var(--ts-ease) infinite backwards}
+@keyframes gdview-mk{0%{opacity:0;scale:.4}5%{opacity:1;scale:1.14}9%{scale:1}88%{opacity:1;scale:1}96%,100%{opacity:0;scale:1}}   /* tween: MotionService, each marker's pop, one after another, looped */
+@keyframes gdview-tag{0%,36%{opacity:0;scale:.8}43%{opacity:1;scale:1}88%{opacity:1;scale:1}96%,100%{opacity:0;scale:1}}   /* tween: MotionService, the label opens after the third marker */
+.ts-motion-reduced .gdpg-view__mk,.ts-motion-reduced .gdpg-view__tag{animation:none}
+/* a landscape phone: the demo beside the words (the height is the scarce side), the words left-aligned */
+.ph.ts-fmt-phone-l .gdpg-mid--demo{flex-direction:row;gap:var(--ts-space-4);text-align:left}
+.ph.ts-fmt-phone-l .gdpg-mid--demo .gdpg-words{align-items:flex-start;flex:1 1 0;min-width:0}
+.ph.ts-fmt-phone-l .gdpg-view{width:calc(var(--ts-thumb-size) * 2.8);margin-bottom:0}
+.ph.ts-fmt-phone-l .gdpg-mid--demo .gdpg-t{font-size:var(--ts-size-title);margin-bottom:var(--ts-space-2)}
+.ph.ts-fmt-phone-l .gdpg-mid--demo .gdpg-l{font-size:var(--ts-size-caption)}
 .gdpg-cam.off{background:var(--ts-sheet-open)}.gdpg-cam.off svg{stroke:var(--ts-ink-2)}
 /* the Who's exploring page: the audiences' own screen in the layer, under the progress */
 .gdpg-stage{position:absolute;inset:0}

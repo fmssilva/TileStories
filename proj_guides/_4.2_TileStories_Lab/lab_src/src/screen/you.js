@@ -28,21 +28,21 @@ function youHtml(){var r=profileNow(),Y=D.app.you,ps=youPlaces(),N=ps.length,fou
     /* round P10.5 (G7): Expert has no stickers; its count is the album's, places and details seen on the wall */
     ex=audienceNow()==="expert",seen=ex?albumCount():null;
   var chip=function(icon,t){return compHtml("chip",{label:t,icon:icon,kind:"suggestion",attrs:' data-you="settings"'})};
-  var head='<div class="you-head">'+compHtml("panel",{kind:"solid",html:'<div class="you-top"><span class="you-av">'+(play&&gbAzu()?mascotStill():uiIcon("user"))+'</span><div><b class="'+compCls("type",["title"])+'">'+TXH(play?"you_title_fun":"you_title")+'</b><small class="'+compCls("type",["caption"])+'">'+TXH("you_line")+'</small></div></div>'+
+  var head='<div class="you-head">'+compHtml("panel",{kind:"solid",html:'<div class="you-top"><span class="you-av">'+(play&&gbAzu()?mascotStill():uiIcon("user"))+'</span><div><b class="'+compCls("type",["title"])+'">'+TXH("you_title")+'</b><small class="'+compCls("type",["caption"])+'">'+TXH("you_line")+'</small></div></div>'+
     compHtml("chipRow",{layout:"wrap",chips:[chip("people",TXT("aud_"+r.audience)),chip("clock",TXT("length_"+r.length)),chip("sparkle",TXT("style_"+r.style)),compHtml("chip",{label:TXT("you_change"),kind:"suggestion",attrs:' data-you="settings"'})]})+
     /* round P10.7 (G7): Expert's stamps (routes completed, medals) as a plain count, no stickers */
-    (Y.stats?'<div class="you-stats">'+(ex?youStat("pin",seen.got,seen.all,TXT("you_seen")):youStat("pin",found,N,TXT("you_found")))+youStat("heart",favs.length,null,TXT(play?"you_hearts":"you_saved"))+(alb?youStat("grid",A.got,A.all,TXT(play?"you_stickers":"you_album")):"")+
+    (Y.stats?'<div class="you-stats">'+(ex?youStat("pin",seen.got,seen.all,TXT("you_seen")):youStat("pin",found,N,TXT("you_found")))+youStat("heart",favs.length,null,TXT("you_saved"))+(alb?youStat("grid",A.got,A.all,TXT("you_album")):"")+
       (ex?youStat("flag",albumStampCount().got,albumStampCount().all,TXT("you_stamps")):"")+'</div>'+
       (ex?compHtml("progress",{form:"bar",v:seen.all?seen.got/seen.all:0,n:seen.got,m:seen.all,label:TXT("you_seen")}):compHtml("progress",{form:"bar",v:N?found/N:0,n:found,m:N,label:TXT("you_found")})):"")})+'</div>';
   /* My list: round P10.7d, its places in the route's order with Go (world/route-mine.js: the same body as its sheet over Main AR); a place
      with no story yet (Coming soon) stays a plain row under it */
   var mine=P.favourites.map(function(id){return ps.filter(function(p){return p.id===id})[0]}).filter(Boolean),rest=mine.filter(function(p){return!mineWalkable(p.id)}),
-    saved=Y.saved?'<section class="you-sec" data-yousec="saved"><b class="'+compCls("type",["eyebrow"])+'">'+TXH(play?"you_saved_fun":"you_saved_t")+'</b>'+(mine.length?(mine.length>rest.length?pipe("you.mineHtml",""):"")+
+    saved=Y.saved?'<section class="you-sec" data-yousec="saved"><b class="'+compCls("type",["eyebrow"])+'">'+TXH("you_saved_t")+'</b>'+(mine.length?(mine.length>rest.length?pipe("you.mineHtml",""):"")+
     (rest.length?compHtml("list",{rows:rest.map(function(p){return placeRow(p,{heart:true,chev:true,attrs:' data-youplace="'+p.id+'" tabindex="0"'})})}):""):
     compHtml("states",{form:"empty",icon:"heart",title:TXT("you_empty_t"),text:TXT("you_empty")}))+'</section>':"";
-  var coll=alb?'<section class="you-sec" data-yousec="album"><b class="'+compCls("type",["eyebrow"])+'">'+TXH("you_coll")+'</b>'+compHtml("list",{rows:[{lead:{icon:"grid"},title:TXT("album_title"),line:fmt(TXT(play?"album_count_fun":"album_count"),fmtNum(A.got),fmtNum(A.all)),trail:{chev:1},attrs:' data-you="album" tabindex="0"'}]})+'</section>':"";
+  var coll=alb?'<section class="you-sec" data-yousec="album"><b class="'+compCls("type",["eyebrow"])+'">'+TXH("you_coll")+'</b>'+compHtml("list",{rows:[{lead:{icon:"grid"},title:TXT("album_title"),line:fmt(TXT("album_count"),fmtNum(A.got),fmtNum(A.all)),trail:{chev:1},attrs:' data-you="album" tabindex="0"'}]})+'</section>':"";
   var set='<section class="you-sec" data-yousec="settings"><b class="'+compCls("type",["eyebrow"])+'">'+TXH("settings_title")+'</b>'+compHtml("list",{rows:[{lead:{icon:"gear"},title:TXT("settings_title"),line:TXT("you_set_line"),trail:{chev:1},attrs:' data-you="settings" tabindex="0"'}]})+'</section>';
-  return'<div class="you"><div class="xp-h"><b class="'+compCls("type",["display"])+'">'+TXH(play?"you_h_fun":"you_h")+'</b>'+compHtml("iconButton",{icon:"close",aria:TXT("close"),attrs:' data-you="close"'})+'</div>'+head+saved+coll+set+'</div>'}
+  return'<div class="you"><div class="xp-h"><b class="'+compCls("type",["display"])+'">'+TXH("you_h")+'</b>'+compHtml("iconButton",{icon:"close",aria:TXT("close"),attrs:' data-you="close"'})+'</div>'+head+saved+coll+set+'</div>'}
 /* one stat tile: its icon, the number (of all), the word */
 function youStat(icon,n,of,t){return'<div class="you-stat"><span class="you-si">'+uiIcon(icon)+'</span><b>'+esc(fmtNum(n))+(of!=null?'<small> / '+esc(fmtNum(of))+'</small>':"")+'</b><small>'+esc(t)+'</small></div>'}
 screenDef("you",{name:"You",draw:youHtml});

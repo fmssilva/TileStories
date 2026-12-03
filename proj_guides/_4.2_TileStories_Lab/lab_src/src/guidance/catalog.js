@@ -318,7 +318,7 @@ function gdLineKey(it,returning,slots){slots=slots||{};
 function gdLine(it,returning,slots){slots=slots||{};var k=gdLineKey(it,returning,slots);if(!k)return"";if(slots.cont!=null&&gdHasWords(k+"_cont"))k=k+"_cont";else if(slots.min!=null&&+slots.min<2&&gdHasWords(k+"_short"))k=k+"_short";
   return nameIn(nameIn(TXT(k),"{thing}",slots.thing||""),"{point}",slots.point||"").replace(/\{year\}/g,slots.year!=null?slots.year:"").replace(/\{min\}/g,slots.min!=null?slots.min:"").replace(/\{step\}/g,slots.cont!=null?slots.cont:"").replace(/\{of\}/g,slots.of!=null?slots.of:"").replace(/\{button\}/g,D.guide.gbIcon==="star"?"✦":TXT("gb_label")).replace(/\b1 (minute|minuto)s\b/g,"1 $1")}
 /* a word key with words in the visitor's language (an empty line falls back to Says) */
-function gdHasWords(k){var o=D.words.tx[k];return!!(o&&String(L(o)||"").trim())}
+function gdHasWords(k){var o=wordOfKey(k);return!!(o&&String(L(o)||"").trim())}
 /* the read-back of an item, in words (study 3.2): "Tap a marker · App › The start · when a marker is in view and the phone is still ·
    at most about every 25 s, up to 3 times a visit, until the visitor opens a card." */
 function gdHowOften(it){var n=+it.max,ag=+it.again;if(it.form==="beat")return gdBeatHowOften(it);if(it.form==="walk")return"pulled only: never on its own";if(it.form==="page")return"at the app's start, a first run only";if(it.form==="try")return"pulled only: Things to try and Ask the mascot's how do I…";

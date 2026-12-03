@@ -10,6 +10,8 @@
    button; on the app's page ground, its space and radius the density and roundness knobs set */
 .xp{min-height:100%;box-sizing:border-box;padding:calc(var(--ts-touch-target) + var(--ts-space-2)) var(--ts-space-4) var(--ts-space-5);background:var(--ts-bg);color:var(--ts-ink)}
 .xp-h{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--ts-space-3);margin:0 var(--ts-space-1) var(--ts-space-4)}
+.xp-cam{margin:0 0 var(--ts-space-4)}
+.xp-cam .ts-list{background:var(--ts-tonal)}
 .xp-h small{display:block;margin-top:var(--ts-space-2)}
 .xp-list .ts-row{cursor:pointer}
 /* while the visitor types in its search field, the suggestions take the list's place (world/find.js) */

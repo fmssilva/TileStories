@@ -20,9 +20,13 @@
 // [publish]     tab 9 Publish: each node 9.1-9.7 lists exactly the index's rows whose check names it (a link to each home); + New wall by
 //               real clicks, one test a button: Create wall (disabled until the name is new, then adds the wall to the picker),
 //               Cancel, its X and Esc (nothing added, closed), Enter (Create wall).
+// [path]        round L3d, the rest of the path: PT in tu and the wall's own words over the framework's (no city in the framework); Choose's title by
+//               the audience; the camera page's demo in the four formats; the ✦ on the sheet's foot over nothing, Azu yielding; Explore's
+//               Turn on the camera row and its tap; the pack offer's surface and its stepping away; a landscape phone's pointers clear of the rail.
 // MUTATE=1: [unprompted] the manager ignores the system notices; [instruments] fbLog writes no line to the session's file;
 //           [formats] the format classes are never put on (every format draws the phone's portrait); [entry] no backdrop is drawn, Start's
 //           title is forced white and the consent's foot is pushed off the screen.
+//           [path] the wall has no words of its own, the camera's demo is not drawn, the ✦ keeps its wall place over the card, Explore never offers the camera, the pack offer stays over Explore.
 const { chromium, labUrl } = require('./pw');
 (async () => {
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined && !cond ? '  ' + JSON.stringify(info).slice(0, 1600) : '')) };
@@ -252,6 +256,45 @@ const { chromium, labUrl } = require('./pw');
   ok('[publish] + New wall > Enter: Create wall (Panorama, English only, a copy of the open wall)', c5.n === 2 && c5.w.name === 'Panorama' && c5.w.langs.join() === 'en' && c5.w.from === 'copy' && !!c5.w.copyOf && !c5.pop, c5);
   await R('LAB.newWalls=[];edWallBar();ui.tab="app";renderAll(true);""');
   tsec('publish');
+
+  // ----- [path] round L3d: the rest of the path (words, the camera's demo, the guide's place, Explore's camera row, the offer's surface, the pointers) -----
+  const BASEP = 'if(G.gd.pages)gdPagesEnd("test",false);closeOverlays();tapClose();ui.device="phone_p";P.profile.lang="en";P.profile.style="premium";P.profile.audience="expert";P.profile.asked=true;P.profile.motion="reduced";G.gd.camPerm="allowed";LAB.noCamera=false;ui.packOffer=false;emit("profileChanged","test");goScreen("main",{stop:"closed",reset:true});renderPhone(false);';
+  if (MUT) await R('D.wall.words={};gdCamDemoPick=function(){return null};gbSpot=function(){return"wall"};exploreCamRefused=function(){return false};packOfferOnWall=function(){return!!ui.packOffer};""');
+  await R(BASEP + '""'); await W(300);
+  const w1 = await J('({pt:withLang("pt",function(){return[TXT("gd_pg_hello"),TXT("gd_pg_how"),TXT("gd_pg_cam_t"),TXT("onb_style"),TXT("main_bar_you")]}),fw:[D.words.tx.gd_pg_hello.en,D.words.tx.start_eyebrow.en,D.words.tx.start_line.en,wordFor(D.words.tx.onb_title,"en","","fun"),D.words.tx.onb_eyebrow.en,D.words.tx.you_line.en].join(" | "),wall:TXT("start_eyebrow"),' +
+    'aud:(function(){P.profile.style="playful";P.profile.audience="expert";var a=TXT("onb_title");P.profile.style="premium";P.profile.audience="fun";var b=TXT("onb_title");P.profile.audience="expert";return[a,b]})(),gone:["onb_title_fun","you_title_fun","you_hearts","you_stickers","you_saved_fun","you_h_fun","album_count_fun"].filter(function(k){return!!D.words.tx[k]})})');
+  ok('[path] PT says tu on the entry (Sou o teu guia, Mostra-me, Deixa-me, Escolhe, Tu)', /^Sou o teu guia/.test(w1.pt[0]) && w1.pt[1] === 'Mostra-me como funciona' && /^Deixa-me/.test(w1.pt[2]) && /^Escolhe/.test(w1.pt[3]) && w1.pt[4] === 'Tu', w1.pt);
+  ok('[path] the framework\'s words name no wall (no Lisbon, 1755, Panorama, earthquake), and the wall\'s own word shows on the phone', !/Lisbon|1755|Panorama|earthquake/.test(w1.fw) && w1.wall === 'Lisbon · before 1755', [w1.fw, w1.wall]);
+  ok('[path] Choose\'s title follows the audience, never the style (Playful + Expert: Expert\'s; Premium + Fun: Fun\'s), and the style\'s keys are gone', w1.aud[0] === 'Make the visit yours' && w1.aud[1] === 'Ready to explore Lisbon?' && w1.gone.length === 0, w1);
+  const boxOf = 'function(e){var r=e.getBoundingClientRect(),pr=ph.getBoundingClientRect(),q=pr.width/ph.offsetWidth;return{l:(r.left-pr.left)/q,t:(r.top-pr.top)/q,r:(r.right-pr.left)/q,b:(r.bottom-pr.top)/q}}';
+  const camDemo = [];
+  for (const dv of ['phone_p', 'phone_l', 'tablet_p', 'tablet_l']) { await R(BASEP + 'ui.device="' + dv + '";renderPhone(false);gdPagesPreview("pg_camera");""'); await W(500);
+    camDemo.push(await J('(function(){var B=' + boxOf + ',v=ph.querySelector(".gdpg-view"),L=ph.querySelector(".gdpages");if(!v)return{dv:"' + dv + '",none:true};var vb=B(v),lb=B(L),pic=v.querySelector(".gdpg-view__pic"),bs=getComputedStyle(pic).backgroundSize.split(" ").map(parseFloat),' +
+      'mk=[].map.call(v.querySelectorAll("[data-cdmk]"),function(m){var b=B(m),cx=(b.l+b.r)/2,cy=(b.t+b.b)/2;return cx>vb.l&&cx<vb.r&&cy>vb.t&&cy<vb.b&&m.querySelector("canvas").width>0}),tg=B(v.querySelector(".gdpg-view__tag")),t=ph.querySelector(".gdpg-t"),tb=B(t),bt=B(ph.querySelector("[data-gdpg=camera]"));' +
+      'return{dv:"' + dv + '",in:vb.l>=lb.l&&vb.r<=lb.r&&vb.t>=lb.t&&vb.b<=lb.b,cover:bs[0]>=100&&bs[1]>=99.9,mk:mk,tag:tg.l>=vb.l-1&&tg.r<=vb.r+1,words:tb.t>=lb.t&&tb.b<=lb.b&&tb.r<=lb.r+1&&(tb.b<=vb.t+1||tb.l>=vb.r-1||tb.t>=vb.b-1),btn:bt.b<=lb.b&&bt.r<=lb.r}})()')); }
+  ok('[path] the camera page shows what the app does in the four formats: a viewfinder on the screen, the wall\'s band covering it, three markers inside it, one\'s name open, the title clear of it, Allow on the screen',
+    camDemo.every(c => !c.none && c.in && c.cover && c.mk.length === 3 && c.mk.every(Boolean) && c.tag && c.words && c.btn), camDemo);
+  await R('gdPagesEnd("test",false);""');
+  const gp = [];
+  for (const dv of ['phone_p', 'phone_l', 'tablet_p']) { await R(BASEP + 'ui.device="' + dv + '";renderPhone(false);goScreen("main",{stop:"half"});renderPhone(false);fabLayer();""'); await W(500);
+    gp.push(await J('(function(){var B=' + boxOf + ',w=ph.querySelector(".gbtn-wrap:not(.intour)");if(!w)return{dv:"' + dv + '",none:true};var b=B(w.querySelector(".gbtn")||w),hit=[].filter.call(ph.querySelectorAll(".scr .ts-row,.scr a,.scr .ts-btn"),function(e){if(!e.getClientRects().length)return false;var rg=document.createRange();rg.selectNodeContents(e);var r=B(rg);return r.l<b.r-2&&r.r>b.l+2&&r.t<b.b-2&&r.b>b.t+2}).length;' +
+      'return{dv:"' + dv + '",place:w.dataset.gbplace,azu:!!w.querySelector(".azfab"),hit:hit,on:b.l>=0&&b.r<=ph.offsetWidth&&b.b<=ph.offsetHeight}})()')); }
+  ok('[path] with the card open the ✦ stands on the sheet\'s foot, over no row, link or button, and Azu yields (phone both ways, tablet portrait)', gp.every(g => !g.none && g.place === 'foot' && !g.azu && g.hit === 0 && g.on), gp);
+  await R(BASEP + 'G.gd.camPerm="denied";goScreen("explore",{stop:"closed",reset:true});renderPhone(false);fabLayer();""'); await W(400);
+  const xp = await J('(function(){var B=' + boxOf + ',w=ph.querySelector(".gbtn-wrap"),h=ph.querySelector(".xp-h"),row=ph.querySelector("[data-xpcam]"),s=ph.querySelector(".xp .fd,.xp .fd-q");return{inHead:!!(w&&h&&h.contains(w)),azu:!!(w&&w.querySelector(".azfab")),row:!!row,first:!!(row&&s&&B(row).b<=B(s).t+1),words:row?row.textContent:""}})()');
+  ok('[path] the camera refused: Explore\'s first row is Turn on the camera (over the search), the ✦ in the head\'s corner, no Azu over the rows', xp.inHead && !xp.azu && xp.row && xp.first && /Turn on the camera/.test(xp.words), xp);
+  await p.click('#ph [data-xpcam]'); await W(500);
+  const xp2 = await J('({pages:!!G.gd.pages,page:G.gd.pages&&G.gd.pages.run.join(),perm:G.gd.camPerm,demo:!!ph.querySelector(".gdpg-view,.gdpg-alert")})');
+  ok('[path] a tap on it opens the camera\'s page again (the permission asked again)', xp2.pages && /^pg_camera/.test(xp2.page) && xp2.perm === 'ask' && xp2.demo, xp2);
+  await R('gdPagesEnd("test",false);""');
+  await R(BASEP + 'P.packs={full:"none",offered:false};ui.fbx.consent=false;LAB.phone.net=null;packOfferShow();""'); await W(400);
+  const po = await J('(function(){var o=ph.querySelector(".pk-offer"),m=o&&(o.matches(".ts-message")?o:o.querySelector(".ts-message"));var a={on:!!o,sys:!!(m&&m.classList.contains("ts-message--system")),btns:o?o.querySelectorAll(".ts-btn").length:0};goScreen("explore",{stop:"closed",reset:true});renderPhone(false);a.onExplore=!!ph.querySelector(".pk-offer");goScreen("main",{stop:"closed",reset:true});renderPhone(false);a.back=!!ph.querySelector(".pk-offer");ui.packOffer=false;packOfferPaint();return a})()');
+  ok('[path] the pack offer is on the app\'s panel surface (never the system notices\' plate), with its two answers; it steps away over Explore and comes back with the wall', po.on && !po.sys && po.btns === 2 && !po.onExplore && po.back, po);
+  await R(BASEP + 'ui.device="phone_l";ui.camX=.82;ui.camY=.5;ui.camZoom=1.1;renderPhone(false);""'); await W(500);
+  const pt = await J('(function(){var B=' + boxOf + ',bar=ph.querySelector(".mn-bar"),bb=bar?B(bar):null,sl=parseFloat(themeVar("--ts-safe-left"))||0;return{bar:!!bb,n:ph.querySelectorAll(".mn-ptr").length,bad:[].filter.call(ph.querySelectorAll(".mn-ptr"),function(e){if(getComputedStyle(e).display==="none")return false;var r=B(e);return!e.classList.contains("placed")||r.l<sl||(bb&&r.r>bb.l)}).length}})()');
+  ok('[path] a landscape phone: every pointer shown stands between the cut-out side and the rail (none under it, none unplaced)', pt.bar && pt.n > 0 && pt.bad === 0, pt);
+  await R(BASEP + '""');
+  tsec('path');
 
   ok('no page error', errs.length === 0, errs.slice(0, 5));
   } catch (e) { fails++; console.log('FAIL the run finished: ' + e.message) }

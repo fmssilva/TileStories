@@ -61,7 +61,7 @@ const url = labUrl('#probe');
   await tap('[data-gdpg="lang:pt"]');
   const pt = await R('[langNow().lang,(ph.querySelector(".gdpages .gdpg-l")||{}).textContent,(ph.querySelector(".gdpages .gdpg-pri")||{}).textContent,(ph.querySelector(\'.gdpages [data-gdpg="lang:pt"]\')||{}).getAttribute("aria-pressed"),(document.getElementById("ptool")||{}).textContent]');
   await tap('[data-gdpg="lang:en"]');
-  ok('The language chip (a real click on PT): the app\'s language is Portuguese at once (the page, its buttons, the app around it); EN back', pt[0] === 'pt' && pt[1] === 'Sou o seu guia dos azulejos de Lisboa.' && pt[2] === 'Vamos lá' && pt[3] === 'true' && /Iniciar a app/.test(pt[4]) && await R('langNow().lang') === 'en', pt);
+  ok('The language chip (a real click on PT): the app\'s language is Portuguese at once (the page, its buttons, the app around it); EN back', pt[0] === 'pt' && pt[1] === 'Sou o teu guia dos azulejos de Lisboa.' && pt[2] === 'Vamos lá' && pt[3] === 'true' && /Iniciar a app/.test(pt[4]) && await R('langNow().lang') === 'en', pt);
   await tap('[data-gdpg="next"]'); const a1 = await at('choose');
   const r2 = await R('[!!ph.querySelector(".gdpages .gdpg-stage .onb.onb-start"),ph.querySelectorAll(".gdpages .onb [data-onb]").length,(ph.querySelector(".gdpages .onb-t")||{}).textContent,ph.querySelectorAll(".onb").length,(ph.querySelector(".gdpages .gdpg-dots i.on")?[].indexOf.call(ph.querySelectorAll(".gdpages .gdpg-dots i"),ph.querySelector(".gdpages .gdpg-dots i.on")):-1)]');
   ok('Let\'s go (a real click): Who\'s exploring, the first card\'s own screen in the pages (one home: two choices and Skip), step 2 of 3', a1 && r2[0] && r2[1] === 3 && r2[2] === "Who's exploring?" && r2[3] === 1 && r2[4] === 1, r2);

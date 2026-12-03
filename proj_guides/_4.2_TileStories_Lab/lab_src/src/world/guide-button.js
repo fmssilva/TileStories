@@ -22,14 +22,26 @@ function gbHtml(tour){var c=D.guide,ic=c.gbIcon,word=ic==="word",p=tour?gbProgre
     /* not an icon (a progress ring): drawn here, Unity Painter2D */
     (tour&&!word?'<svg class="gb-ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="22.5" class="tr"/><circle cx="26" cy="26" r="22.5" class="pg" style="stroke-dasharray:'+(GBC*p).toFixed(1)+' '+GBC.toFixed(1)+'"/></svg>':"")+
     (word?"":'<span class="gb-ic">'+(ic==="face"?GBFACE:uiIcon("sparkles","fill"))+'</span>')+'<span class="gb-lab'+(fold?" fold":"")+'">'+TXH("gb_label")+'</span>'+(tour&&word?'<i class="gb-bar" style="width:'+(p*100).toFixed(1)+'%"></i>':"")+'</button>'}
-function gbWrapHtml(tour){var wall=ui.stop==="closed"&&!tour,az=gbAzu()&&!tour?'<button type="button" class="azfab'+(wall?" onwall":"")+'" aria-label="'+TXH("fab_label")+'">'+mascotStill()+'</button>':"",
+/* the guide's place (round L3d): one rule in every format, never over words. On the wall the ✦ stands in the action bar's middle slot (the
+   rail's on a landscape phone) with Azu beside the bar; while a sheet covers the bar (the card at Half or Full) the ✦ takes the
+   sheet's foot, its leading corner after Close, and Azu yields (the card's own Start the guide carries him); on Explore the ✦ sits in the head's corner, in the
+   page's flow. Unity: GuideButtonView's anchor = the visible bar's middle slot (ActionBar | the sheet's NavBar | the screen's head) */
+function gbSpot(tour){return tour?"tour":ui.view==="explore"?"head":ui.stop==="closed"?"wall":"foot"}
+function gbWrapHtml(tour){var place=gbSpot(tour),wall=place==="wall",az=gbAzu()&&wall?'<button type="button" class="azfab'+(wall?" onwall":"")+'" aria-label="'+TXH("fab_label")+'">'+mascotStill()+'</button>':"",
     pz=tour&&ui.dockH==="compact"?'<button type="button" class="gb-pause" data-g="'+(G.paused?"play":"pause")+'" aria-label="'+(G.paused?TXH("guide_ctrl_play"):TXH("guide_ctrl_pause"))+'">'+uiIcon(G.paused?"play":"pause")+'</button>':"";
-  return'<div class="gbtn-wrap side-'+D.guide.gbSide+(wall?" onwall":"")+(tour?" intour":"")+'">'+(gbOn()?gbHtml(tour):"")+pz+az+'</div>'}
+  return'<div class="gbtn-wrap side-'+D.guide.gbSide+(wall?" onwall":"")+(tour?" intour":"")+(place==="foot"?" gb-infoot":place==="head"?" gb-inhead":"")+'" data-gbplace="'+place+'">'+(gbOn()||!wall?gbHtml(tour):"")+pz+az+'</div>'}
 function fabLayer(){emitLatestFirst("fabLayer.before");ph.querySelectorAll(".gbtn-wrap:not(.intour),.gbmenu").forEach(function(x){x.remove()});
   if(!(ui.view==="main"||ui.view==="explore"&&!cameraOn())||G.on||G.gb.tour||ui.stop==="peek"||(overlayOn("ask")&&ui.stop==="closed")||(ui.stop!=="closed"&&heroStartSeen())){setOverlay("menu",false);gbBand();return}
-  ph.insertAdjacentHTML("beforeend",gbWrapHtml(false));
+  var xh=gbSpot(false)==="head"&&ph.querySelector(".xp-h");if(xh){var xc=xh.querySelector("[data-xpwall]");(xc||xh).insertAdjacentHTML(xc?"beforebegin":"beforeend",gbWrapHtml(false))}
+  else ph.insertAdjacentHTML("beforeend",gbWrapHtml(false));
   if(overlayOn("menu")){ph.insertAdjacentHTML("beforeend",gbMenuHtml());placeNear(ph.querySelector(".gbmenu"))}
-  gbClear();gbAvoid();gbBand();emit("fabLayer.after")}
+  gbClear();gbFootAlign();gbAvoid();gbBand();emit("fabLayer.after")}
+/* on a sheet the ✦ stands in the card's own bar when that bar is the sheet's foot (Half: Close · ✦ … Contents), right after Close, on the
+   bar's line; with the bar up at the head (Full) it keeps the foot's leading corner (the style sheet's place) */
+function gbFootAlign(){var w=ph.querySelector(".gbtn-wrap.gb-infoot"),bar=ph.querySelector(".ts-topbar__bar");if(!w||!bar||!bar.getClientRects().length)return;
+  var pr=ph.getBoundingClientRect(),q=pr.height/ph.offsetHeight||1,b=bar.getBoundingClientRect(),top=(b.top-pr.top)/q,h=b.height/q;if(top<ph.offsetHeight/2)return;
+  var first=bar.querySelector(".ts-ibtn"),fr=first?first.getBoundingClientRect():b,gap=parseFloat(themeVar("--ts-space-1"))||4;
+  w.style.left=Math.round((fr.right-pr.left)/q+gap)+"px";w.style.right="auto";w.style.bottom=Math.max(parseFloat(themeVar("--ts-safe-bottom"))||0,Math.round(ph.offsetHeight-top-h+(h-w.offsetHeight)/2))+"px"}
 /* the ✦ and Azu keep clear of what shares the foot of the screen: on the card, on the Locate Button's side, they rise above its pin */
 function gbClear(){var w=ph.querySelector(".gbtn-wrap:not(.intour)");
   var lp=ph.querySelector(".ts-locate");if(!w||!lp||ui.stop==="closed"||getComputedStyle(lp).display==="none")return;var a=w.getBoundingClientRect(),b=lp.getBoundingClientRect(),q=ph.getBoundingClientRect().height/ph.offsetHeight;

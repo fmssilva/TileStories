@@ -21,7 +21,8 @@ function markerFound(m){var r=effectResolve({look:"mk_found"});m.classList.remov
    rings (the pin's loop and Locate's found ring, markerPin / markerFound); its name keeps the look's label rule (always, off) */
 function markerPlace(m){return D.wall.pois.filter(function(p){return p.point===m.id})[0]||null}
 function markerLook(m){var pl=markerPlace(m);return pl?placeLook(pl,"point"):effectResolve({look:D.effects.picks.point})}
-function markerPaint(b,m){var c=b.querySelector("canvas");if(!c)return;var r=markerLook(m),Sz=r.o.size_pt,K=1.9,dpr=Math.min(2,window.devicePixelRatio||1),pl=markerPlace(m)||{category:m.category||"",status:m.status||""};
+/* pl0: the place itself, when the caller holds it (the camera page's demo draws the wall's own markers off the wall) */
+function markerPaint(b,m,pl0){var c=b.querySelector("canvas");if(!c)return;var r=pl0?placeLook(pl0,"point"):markerLook(m),Sz=r.o.size_pt,K=1.9,dpr=Math.min(2,window.devicePixelRatio||1),pl=pl0||markerPlace(m)||{category:m.category||"",status:m.status||""};
   c.width=Math.round(Sz*K*dpr);c.height=Math.round(Sz*K*dpr);c.style.width=c.style.height=(Sz*K).toFixed(1)+"px";var x=c.getContext("2d");x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,Sz*K,Sz*K);
   drawWallPoint(x,Sz*K/2,Sz*K/2,1,pl,r,{a:1,f:0,t:0});b.style.setProperty("--mk-s",Sz.toFixed(1)+"px");b.dataset.look=r.id}
 on("wallLayer.after",function(w){w.querySelectorAll(".mk").forEach(function(b){b.remove()});

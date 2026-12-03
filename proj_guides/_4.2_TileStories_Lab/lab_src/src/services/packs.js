@@ -45,9 +45,12 @@ function packState(){var st=P.packs.full,pc=fmtNum(Math.round((+P.packs.got||0)*
 /* ----- the offer: once, after the consent, on the network the rule allows; a banner, never a second modal ----- */
 function packOfferDue(){return D.app.packs.offer!=="never"&&!P.packs.offered&&P.packs.full==="none"&&netWifi()&&!ui.fbx.consent}
 function packOfferShow(){if(!packOfferDue()||!unpromptedMayNow("pack.offer").ok)return false;P.packs.offered=true;ui.packOffer=true;packOfferPaint();return true}
-function packOfferPaint(){sysNotice("pack.offer","top",ui.packOffer?compHtml("message",{form:"system",tone:"info",icon:"cloud",stack:true,text:TXT("pack_offer_title"),sub:fmt(TXT("pack_offer_line"),mediaMB(packSize("full"))),
-    actions:[{label:TXT("pack_offer_yes"),attrs:' data-pk="load"'},{label:TXT("pack_offer_no"),attrs:' data-pk="later"'}]}):"","pk-offer ts-sysdock__item--wide")}
+/* the offer is the wall's (round L3d): over Explore, You or an open card it steps away, and comes back with the wall */
+function packOfferOnWall(){return!!ui.packOffer&&ui.view==="main"&&ui.stop==="closed"}
+function packOfferPaint(){sysNotice("pack.offer","top",packOfferOnWall()?compHtml("message",{form:"toast",stack:true,role:"dialog",text:TXT("pack_offer_title"),sub:fmt(TXT("pack_offer_line"),mediaMB(packSize("full"))),
+    actions:[{label:TXT("pack_offer_yes"),kind:"main",size:"s",attrs:' data-pk="load"'},{label:TXT("pack_offer_no"),kind:"text",size:"s",attrs:' data-pk="later"'}]}):"","pk-offer ts-sysdock__item--wide")}
 on("fb.consent",function(){setTimeout(packOfferShow,0)});
+on("renderPhone.after",function(){if(!!ph.querySelector(".pk-offer")!==packOfferOnWall())packOfferPaint()});
 on("start.done",function(){if(!fbMetricsOn())setTimeout(packOfferShow,0)});
 ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-pk]");if(!t)return;e.preventDefault();e.stopPropagation();var k=t.dataset.pk;
   if(k==="load"){ui.packOffer=false;packOfferPaint();packLoad()}else if(k==="later"){ui.packOffer=false;packOfferPaint()}else if(k==="remove")packRemove();else if(k==="get")packLoad()},true);

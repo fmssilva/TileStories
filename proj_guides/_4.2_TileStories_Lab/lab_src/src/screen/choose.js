@@ -60,7 +60,7 @@ sectionDef("onboarding","aud",{name:"Who's exploring",line:"Expert or Fun, asked
   draw:function(){return chooseSec("aud","aud_title",audChoice(function(a){return' data-chs="audience|'+a+'"'},uiEntering("page"))+'<small class="chs-note '+compCls("type",["caption"])+'">'+TXH("onb_aud_note")+'</small>'+pipe("aud.extra",""));}});
 /* the page: its head (the welcome, the quick icons), its questions, the note; the guidance's layer adds the dots, Let's go and Skip */
 function chooseHtml(qs){var O=D.app.onboarding,one=qs.length>1||D.app.onboarding.layout!=="each";
-  return'<div class="chs" data-qs="'+qs.join(",")+'"><div class="chs-head">'+(one||qs[0]==="style"?chooseQuick():"")+'<small class="'+compCls("type",["eyebrow"])+'">'+TXH("onb_eyebrow")+'</small><b class="'+compCls("type",["display"])+'">'+TXH(profileNow().style==="playful"?"onb_title_fun":"onb_title")+'</b></div>'+
+  return'<div class="chs" data-qs="'+qs.join(",")+'"><div class="chs-head">'+(one||qs[0]==="style"?chooseQuick():"")+'<small class="'+compCls("type",["eyebrow"])+'">'+TXH("onb_eyebrow")+'</small><b class="'+compCls("type",["display"])+'">'+TXH("onb_title")+'</b></div>'+
     qs.map(chooseQ).join("")+'<small class="chs-foot '+compCls("type",["caption"])+'">'+TXH("onb_later")+'</small></div>'}
 /* a pick: the same P.profile field as the scope bar and Settings; the page repaints in place (a style pick restyles it) */
 ph.addEventListener("click",function(e){var qa=e.target.closest&&e.target.closest("[data-chsact]");if(qa&&G.gd.pages){e.stopPropagation();feedback("tap");doAction(qa.dataset.chsact,null,"the quick icons");gdLog("event","Choose: "+qa.dataset.chsact);return}

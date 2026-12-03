@@ -38,7 +38,10 @@ function ptrToldBoxes(){var T=WORLD.told;if(!T)return[];var out=(WORLD.placed||[
   if(p){var P=worldToScreen(p.pos.x,p.pos.y),h=(parseFloat(themeVar("--ts-touch-target"))||44)/2;out.push({l:P.x-h,t:P.y-h,r:P.x+h,b:P.y+h})}return out}
 function pointersFit(root){var ps=[].slice.call(root.querySelectorAll(".mn-ptr"));if(!ps.length)return;var pr=ph.getBoundingClientRect(),q=pr.height/ph.offsetHeight,
     top=root.querySelector(".mn-top"),bar=root.querySelector(".mn-bar"),gap=parseFloat(themeVar("--ts-space-2"))||8,
-    t0=(top?top.getBoundingClientRect().bottom-pr.top:0)/q+gap,b0=(bar?bar.getBoundingClientRect().top-pr.top:pr.height)/q-gap,
+    /* round L3d: a bar that stands as a rail (a landscape phone: taller than wide) bounds the pointers at its side, a bar at the foot from below */
+    rail=bar&&bar.offsetHeight>bar.offsetWidth?(bar.getBoundingClientRect().left-pr.left)/q:null,
+    sideL=parseFloat(themeVar("--ts-safe-left"))||0,sideR=rail!=null?ph.offsetWidth-rail:(parseFloat(themeVar("--ts-safe-right"))||0),
+    t0=(top?top.getBoundingClientRect().bottom-pr.top:0)/q+gap,b0=(bar&&rail==null?bar.getBoundingClientRect().top-pr.top:pr.height)/q-gap,
     /* during a tour on the wall (the pointers alone, call 113 c): between the tour's top band and its dock */
     tour=root.classList.contains("mainc--ptr")&&typeof wtTopBand==="function";if(tour){t0=wtTopBand();b0=ph.offsetHeight-wtFootBand()}
     /* round P10.2: under the route's wall strip */
@@ -57,13 +60,13 @@ function pointersFit(root){var ps=[].slice.call(root.querySelectorAll(".mn-ptr")
     models=[].map.call(ph.querySelectorAll("[data-m3dwall]"),function(e){var m=rb(e);m.t-=band;return m})
       .concat([].map.call(ph.querySelectorAll("[data-m3dlabel] .ts-recon"),rb))
       /* round P10.2 (the review of P10.1): Azu standing over the bar's ✦ is an obstacle too, so a held route's pointer pill is never under him */
-      .concat([].map.call(ph.querySelectorAll(".gbtn-wrap"),rb)).concat(ptrAzuBox(root,bar,rb,band))
+      .concat([].map.call(ph.querySelectorAll(".gbtn-wrap,.rt-offer,.ts-sysdock > *"),rb)).concat(ptrAzuBox(root,bar,rb,band))
       /* round P10.4 (the P10.3 review: in the wake shot the palace's pointer lay over the Arched gate's name): during a tour on the wall the
          told place's name on the wall (WORLD.placed, the phone's px) and its marker are obstacles too */
       .concat(tour?ptrToldBoxes():[]).filter(function(r){return r.r>r.l}),placed=[];
   ps.sort(function(a,b){return parseFloat(a.style.top)-parseFloat(b.style.top)}).forEach(function(el){var h=el.offsetHeight,w=el.offsetWidth,x=parseFloat(el.style.left),y=parseFloat(el.style.top),
       W=ph.offsetWidth,m=gap,left=el.classList.contains("at-l")?x:el.classList.contains("at-r")?x-w:x-w/2;
-    left=Math.max(m,Math.min(W-m-w,left));y=Math.max(t0+h/2,Math.min(b0-h/2,y));
+    left=Math.max(m+sideL,Math.min(W-m-sideR-w,left));y=Math.max(t0+h/2,Math.min(b0-h/2,y));
     var hit=function(r){return left<r.r+gap&&left+w>r.l-gap&&y-h/2<r.b+gap&&y+h/2>r.t-gap};
     models.forEach(function(r){if(hit(r))y=r.t-gap-h/2>=t0+h/2?r.t-gap-h/2:r.b+gap+h/2});
     placed.forEach(function(r){if(hit(r))y=r.b+gap+h/2});

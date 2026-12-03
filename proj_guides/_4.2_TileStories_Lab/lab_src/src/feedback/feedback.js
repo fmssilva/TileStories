@@ -79,9 +79,13 @@ function fbConsentChildHtml(st){var g=st==="guardian",lines=g?(fbStudyOn()?["fb_
       compHtml("button",{label:TXT(g?"fb_consent_no":"fb_assent_no"),kind:"outline",attrs:' data-fbconsent="no"'})+'</div>'})}
 /* the privacy sheet (the consent's More, Settings › Help and about › Privacy): the details, where things go, the camera's line and the
    yes as a switch (the visitor changes their answer at any time: Off stops the counting, On starts it with a new anonymous session) */
+/* a group of the privacy sheet (round L3d): its heading, then each sentence of its words on its own marked line (the words stay one
+   text per group in the table; the sheet only breaks them at their sentences) */
+function fbPrivacyGroup(head,text){var ss=String(text).split(/(?<=[.!?])\s+/).filter(function(x){return x.trim()});
+  return'<section class="fb-privacy__g"><b class="'+compCls("type",["eyebrow"])+'">'+TXH(head)+'</b><ul class="fb-privacy__l">'+ss.map(function(x){return'<li>'+esc(x)+'</li>'}).join("")+'</ul></section>'}
 function fbPrivacyDraw(){var el=ph.querySelector(".fb-privacy:not(.fb-out)");if(!ui.fbx.privacy){fbPageOut(el);return}var w=document.createElement("div"),on=P.fb.consent==="yes";
   w.innerHTML=fbPageHtml({hook:"fb-privacy",title:TXT("fb_privacy_title"),
-    html:'<p class="fb-privacy__p">'+TXH(fbStudyOn()?"fb_consent_study":"fb_consent_line")+'</p><p class="fb-privacy__p">'+TXH("fb_privacy_where")+'</p><p class="fb-privacy__p">'+TXH("settings_privacy_line")+'.</p>',
+    html:fbPrivacyGroup("fb_privacy_h_yes",TXT(fbStudyOn()?"fb_consent_study":"fb_consent_line"))+fbPrivacyGroup("fb_privacy_h_where",TXT("fb_privacy_where"))+fbPrivacyGroup("fb_privacy_h_cam",TXT("settings_privacy_line")+"."),
     foot:(fbMetricsOn()?'<div class="vgrp vswitch fb-privacy__yes"><span>'+TXH("fb_privacy_count")+'</span>'+compHtml("switch",{on:on,label:TXT("fb_privacy_count"),attrs:' data-fbprivacy="'+(on?"no":"yes")+'"'})+'</div>':"")+
       '<div class="fb-acts">'+compHtml("button",{label:TXT("fb_privacy_close"),kind:"tonal",attrs:' data-fbprivacy="close"'})+'</div>'});
   if(el){w.firstChild.classList.add("fb-still");el.replaceWith(w.firstChild)}else ph.appendChild(w.firstChild)}

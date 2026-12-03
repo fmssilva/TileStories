@@ -8,6 +8,8 @@
 /* ----- the card: a side sheet in both landscapes, a centred sheet on the tablet's portrait ----- */
 .ph.ts-fmt-land .scr{left:auto;right:var(--ts-safe-right);width:var(--ts-fmt-side-sheet);border-radius:var(--ts-radius-xl) 0 0 var(--ts-radius-xl);box-shadow:calc(-1 * var(--ts-space-2)) 0 var(--ts-space-5) var(--ts-elevation-3)   /* unity: sprite */}
 .ph.ts-fmt-land #navbar{left:auto;right:calc(var(--ts-space-3) + var(--ts-safe-right));width:calc(var(--ts-fmt-side-sheet) - var(--ts-space-5))}
+.ph.ts-fmt-land > .ts-sheet__foot{left:auto;right:var(--ts-safe-right);width:var(--ts-fmt-side-sheet)}
+.ph.ts-fmt-tablet-p > .ts-sheet__foot{left:50%;right:auto;width:var(--ts-fmt-column);translate:-50% 0}
 .ph.ts-fmt-tablet-p .scr{left:50%;right:auto;width:var(--ts-fmt-column);translate:-50% 0;border-radius:var(--ts-radius-xl) var(--ts-radius-xl) 0 0}
 .ph.ts-fmt-tablet-p #navbar{left:50%;right:auto;width:calc(var(--ts-fmt-column) - var(--ts-space-5));translate:-50% 0}
 
@@ -56,18 +58,22 @@
 
 /* the guide's button (the ✦ beside the bar, or on the wall in a tour) keeps clear of a landscape phone's cut-out side */
 .ph.ts-fmt-land .gbtn-wrap{left:calc(var(--ts-space-3) + var(--ts-safe-left))}
+.ph.ts-fmt-land .gbtn-wrap.gb-infoot{left:auto;right:calc(var(--ts-safe-right) + var(--ts-fmt-side-sheet) - var(--ts-space-3) - var(--ts-touch-target) * 2 - var(--ts-space-2) - var(--ts-space-1))}
+.ph.ts-fmt-tablet-p .gbtn-wrap.gb-infoot{left:calc(50% - var(--ts-fmt-column) / 2 + var(--ts-space-3) + var(--ts-touch-target) + var(--ts-space-2))}
 .ph.ts-fmt-land .gbtn-wrap.side-right{left:auto;right:calc(var(--ts-space-3) + var(--ts-safe-right))}
 
 /* ----- the first pages and Who's exploring: the reading column (portrait), split in two (landscape: the picture, then the words) ----- */
 .ph.ts-fmt-land .gdpg-top,.ph.ts-fmt-wide .gdpg-top{margin-top:calc(var(--ts-space-3) + var(--ts-safe-top));margin-left:calc(var(--ts-space-5) + var(--ts-safe-left));margin-right:calc(var(--ts-space-5) + var(--ts-safe-right))}
 .ph.ts-fmt-tablet-p .gdpg-body{align-self:center;width:var(--ts-fmt-column)}
 .ph.ts-fmt-phone-l .gdpages.ent-figure{--ent-band:30%}
-.ph.ts-fmt-land .gdpg-body{flex-direction:row;align-items:flex-end;gap:var(--ts-space-6);padding-left:calc(var(--ts-space-5) + var(--ts-safe-left));padding-right:calc(var(--ts-space-5) + var(--ts-safe-right));padding-bottom:var(--ts-space-4)}
+.ph.ts-fmt-land .gdpg-body{flex-direction:row;align-items:center;gap:var(--ts-space-6);padding-left:calc(var(--ts-space-5) + var(--ts-safe-left));padding-right:calc(var(--ts-space-5) + var(--ts-safe-right));padding-bottom:var(--ts-space-4)}
 .ph.ts-fmt-land .gdpg-mid{flex:1 1 0;padding-bottom:0;overflow-y:auto}
 /* Choose in a landscape: the questions scroll in their own column, the foot stays beside them */
+/* a landscape phone, the camera page: the buttons' column narrower, so the demo and the words both fit beside it */
+.ph.ts-fmt-phone-l .gdpages[data-page="camera"] .gdpg-foot{flex-basis:calc(var(--ts-fmt-col) * .75)}
 .ph.ts-fmt-land .gdpg-chs{align-items:stretch}
 .ph.ts-fmt-land .gdpg-chs .gdpg-foot{align-self:center}
-.ph.ts-fmt-land .gdpg-foot{flex:0 0 var(--ts-fmt-col);max-width:var(--ts-fmt-search);align-self:flex-end}
+.ph.ts-fmt-land .gdpg-foot{flex:0 0 var(--ts-fmt-col);max-width:var(--ts-fmt-search);align-self:center}
 .ph.ts-fmt-phone-l .gdpg-cam{width:calc(var(--ts-touch-target) * 1.5);height:calc(var(--ts-touch-target) * 1.5);margin-bottom:var(--ts-space-3)}
 .ph.ts-fmt-phone-l .gdpg-art{width:calc(var(--ts-thumb-size) * 1.5);height:calc(var(--ts-thumb-size) * 1.5);margin-bottom:var(--ts-space-3)}
 .ph.ts-fmt-land .onb-in,.ph.ts-fmt-wide .onb-in{width:var(--ts-fmt-search);max-height:100%;overflow-y:auto}

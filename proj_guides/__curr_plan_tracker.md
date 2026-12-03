@@ -1,3 +1,15 @@
+# Plan tracker: Unity block M2b1 parte 2 -- AppShell: fechar o Start (branch unity/m2-services; no git)
+
+Brief: the part 2 hand-off (tasks 1-6) + `_6.15_Foundation_Review/M2b_brief.md` "And now: Unity block M2b1". Stop order 6 -> 4 -> 5 (never 1-3). Prints: `TileStories/TestEvidence/AppShell/M2b1b_*`.
+
+- [x] 1 Index step 0 (M2b1..M2b8 in render_index.py; ap:start, its rows, the Formats row retagged M2b1); render + --check 0; the three index fixtures 18/18
+- [x] 2 Start -> the wall fades (the words leave, the picture and the ground clear; Calm / Reduce Motion at once); frames M2b1b_exit_lab_vs_unity.jpg
+- [x] 3 1.3.2 > Start rows by field (+ Picture, Unity-only), the live applier (AppLaunchHost.UseSettings), builtBlocks += M2b1, indexParts += ap:start; M2b1b_rows_walk.jpg
+- [x] 4 Loaders per style (tiles: Premium breathes, Playful hops; spinner; skeleton); M2b1b_loadingf_frames.jpg
+- [x] 5 Owed prints and proofs (later launch, text XL, 800 x 1280, entrance, Reduce Motion, the wall at four formats, the card, contrast >= 6.9, planted reds, TestResults.xml); found and fixed: the dark ramp's contrast, the name broken at XL, the picture that never drifted, the hill's line at the foot, the draft picture's dark border
+- [x] 6 Docs (DOMAIN_TEMPLATE, header lines, notes.tsv)
+- [x] CORE: PlayMode Core 90/90 + full EditMode 2816 passed, 3 ignored, 0 failed
+
 # Plan tracker: Unity block M2b1 -- AppShell: formatos, router e Start (branch unity/m2-services; no git)
 
 Brief: `_6.15_Foundation_Review/M2b_brief.md` "And now: Unity block M2b1". Stop order 1 -> 2 -> 3 -> 4 -> 5 -> 7 -> 6. Prints: `TileStories/TestEvidence/AppShell/M2b1_*`.

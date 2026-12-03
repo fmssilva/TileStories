@@ -433,6 +433,39 @@ on("dockThread.html",function(h){var l=(P.gdVisitor.visit.tips||[]).slice(-8);if
    the request the platform's own dialog (no Unity UI); Open Settings a native call (iOS UIApplication.openSettingsURLString, Android the
    app's settings intent) ----- */
 var GD_CAM_SVG=uiIcon("camera");
+/* the camera page's demo (round L3d): what the app does, shown before the phone asks. A viewfinder over a band of the wall's picture,
+   three of the wall's own markers appearing one after another, one opening its name: no new media (the wall's picture, world/markers.js's
+   markerPaint). The band: the three neighbouring places that sit closest while staying apart. Still (all shown) under Reduce Motion.
+   Unity: an Image with a uv rect, three marker views and a label, a looped sequence of the MotionService (Native) */
+var GD_CAMVIEW=16/9;
+function gdCamDemoPick(){var wl=WALLS.lisbon,ms=(wl.pois||[]).filter(function(m){return m.u!=null}).sort(function(a,b){return a.u-b.u});if(ms.length<3)return null;
+  /* the viewfinder is 16:9 (GD_CAMVIEW); a long wall is a strip, so the band is never taller than the picture */
+  var W=wl.w,H=wl.h,A=GD_CAMVIEW,cwMax=Math.min(W,H*A),best=null;
+  for(var i=0;i+2<ms.length;i++){var t=ms.slice(i,i+3),xs=t.map(function(m){return m.u*W}),ys=t.map(function(m){return m.v*H}),
+      bw=Math.max.apply(null,xs)-Math.min.apply(null,xs),bh=Math.max.apply(null,ys)-Math.min.apply(null,ys),cw=Math.min(cwMax,Math.max(bw/.74,bh*A/.5,cwMax*.6)),d=1e9;
+    if(bw>cw*.8||bh>cw/A*.62)continue;
+    for(var p=0;p<3;p++)for(var q=p+1;q<3;q++)d=Math.min(d,Math.hypot(xs[p]-xs[q],ys[p]-ys[q]));
+    var sc=d/cw;if(!best||(sc>=.2?(best.sc<.2||cw<best.cw):sc>best.sc&&best.sc<.2))best={t:t,cw:cw,sc:sc,cx:(Math.max.apply(null,xs)+Math.min.apply(null,xs))/2,cy:(Math.max.apply(null,ys)+Math.min.apply(null,ys))/2}}
+  if(!best)return null;var cw2=best.cw,ch=cw2/A,x0=Math.max(0,Math.min(W-cw2,best.cx-cw2/2)),y0=Math.max(0,Math.min(H-ch,best.cy-ch*.42));
+  return{ms:best.t.map(function(m){return{m:m,x:(m.u*W-x0)/cw2*100,y:(m.v*H-y0)/ch*100}}),size:(W/cw2*100).toFixed(1)+"% "+(H/ch*100).toFixed(1)+"%",pos:(W>cw2?x0/(W-cw2)*100:0).toFixed(1)+"% "+(H>ch?y0/(H-ch)*100:0).toFixed(1)+"%"}}
+function gdCamDemoHtml(){var d=gdCamDemoPick();if(!d)return'<div class="gdpg-cam">'+GD_CAM_SVG+'</div>';
+  /* the marker that opens: the one with the most room under it */
+  var o=d.ms.slice().sort(function(a,b){return a.y-b.y})[0];
+  return'<div class="gdpg-view" aria-hidden="true"><span class="gdpg-view__pic" style="background-image:url('+startPicUrl()+');background-size:'+d.size+';background-position:'+d.pos+'"></span>'+
+    d.ms.map(function(x,i){return'<span class="gdpg-view__mk'+(x===o?" gdpg-view__mk--open":"")+'" data-cdmk="'+esc(x.m.id)+'" style="left:'+x.x.toFixed(1)+'%;top:'+x.y.toFixed(1)+'%;--i:'+i+'"><canvas></canvas></span>'}).join("")+
+    '<span class="gdpg-view__tag'+(o.x<34?" at-l":o.x>66?" at-r":"")+'" style="--x:'+o.x.toFixed(1)+'%;top:'+o.y.toFixed(1)+'%"><b>'+esc(L(o.m.name))+'</b></span>'+
+    '<i class="gdpg-view__c gdpg-view__c--a"></i><i class="gdpg-view__c gdpg-view__c--b"></i><i class="gdpg-view__c gdpg-view__c--c"></i><i class="gdpg-view__c gdpg-view__c--d"></i></div>'}
+function gdCamDemoPaint(Lr){Lr.querySelectorAll("[data-cdmk]").forEach(function(b){var id=b.dataset.cdmk,pl=D.wall.pois.filter(function(x){return(x.point||x.id)===id})[0];if(pl)markerPaint(b,{id:id},pl)})}
+/* the pages' entrances (round L3d): the container is there, its parts follow in reading order, each family on its own axis (the figure
+   scales in, the title rises, the line fades, the buttons come from below one after another, the top strip from above): never all from one
+   side. tween: MotionService, per part its opacity + translate or scale, a delay per part (USS transition-delay), cut under Reduce Motion */
+function gdPgEnter(Lr){if(motionOf("transition")!=="play")return;var D0=motionMs("slow"),E=motionEase("out"),step=60,n=0;
+  var go=function(sel,from,gap){Lr.querySelectorAll(sel).forEach(function(el){if(!el.animate)return;var f={opacity:0};if(from.translate)f.translate=from.translate;if(from.scale)f.scale=from.scale;
+      el.animate([f,{opacity:1,translate:"0 0",scale:"1"}],{duration:D0,delay:n*step,easing:E,fill:"backwards"});n+=gap==null?1:gap})};
+  go(".gdpg-top",{translate:"0 -10px"},0);go(".gdpg-art,.gdpg-view,.gdpg-cam",{scale:".88"});go(".gdpg-t",{translate:"0 16px"});go(".gdpg-l",{});
+  go(".chs-head",{translate:"0 -12px"});go(".chs-q",{translate:"0 18px"});go(".chs-foot",{});
+  go(".gdpg-foot > *",{translate:"0 22px"})}
+
 var GD_CAMOFF_SVG=uiIcon("cameraOff");
 /* the phone's own words (its request, its Settings): not the app's, so not in Languages & Terms; the Lab's stand-in says them */
 var GD_SYS={title:T("Allow the camera?","Permitir a câmara?"),allow:T("Allow","Permitir"),deny:T("Don't Allow","Não permitir"),standin:T("The phone's own request · a stand-in in the Lab","O pedido do próprio telemóvel · uma simulação no Lab"),
@@ -460,18 +493,18 @@ function gdPagePaint(anim){var Pl=G.gd.pages,n=gdPageNow();if(!Pl||!n||noDraw)re
     if(qs.length===1&&qs[0]==="aud"){var ha=top+"|aud|"+langNow().lang+"|"+P.profile.audience;if(!anim&&Lr._html===ha&&Lr.querySelector(".onb"))return;Lr._html=ha;Lr.innerHTML=top+'<div class="gdpg-stage"></div>';onbShow(Lr.querySelector(".gdpg-stage"));return}
     var hc=top+'<div class="gdpg-body gdpg-chs">'+chooseHtml(qs)+'<div class="gdpg-foot">'+compHtml("button",{label:TXT("gd_pg_go"),kind:"main",width:"full",attrs:' data-gdpg="next"'})+'<button type="button" class="gdpg-skip" data-gdpg="skip">'+TXH("gd_pg_skip")+'</button></div></div>';
     if(!anim&&Lr._html===hc)return;var sc=Lr.querySelector(".chs"),y=sc?sc.scrollTop:0;Lr._html=hc;Lr.innerHTML=hc;var b2=Lr.querySelector(".gdpg-body");if(!anim){Lr.querySelector(".chs").scrollTop=y;return}
-    if(motionOf("transition")==="play"&&b2.animate)b2.animate([{opacity:0,translate:"0 18px"},{opacity:1,translate:"0 0"}],{duration:motionMs("slow"),easing:motionEase("out")});Lr.setAttribute("tabindex","-1");Lr.focus({preventScroll:true});return}
+    gdPgEnter(Lr);Lr.setAttribute("tabindex","-1");Lr.focus({preventScroll:true});return}
   var off=kind==="camera"&&(Pl.cam==="refused"||Pl.cam==="settings"),t=off?it.offTitle:n.direct?"":it.title,s=off?it.offSays:n.direct?"":it.says;
-  var art=kind==="camera"?'<div class="gdpg-cam'+(off?" off":"")+'">'+(off?GD_CAMOFF_SVG:GD_CAM_SVG)+'</div>':gdPgAzu(it);
+  var art=kind==="camera"?(off?'<div class="gdpg-cam off">'+GD_CAMOFF_SVG+'</div>':gdCamDemoHtml()):gdPgAzu(it);
   var bs=off?[{word:it.offSettings,act:"settings"},{word:it.offRetry,act:"retry"}]:n.direct?[]:(it.buttons||[]).filter(function(b){return b&&b.word&&gdHasWords(b.word)}).slice(0,2);
   var foot='<div class="gdpg-foot">'+bs.map(function(b,i){/* round L1c: the kit's button (its lip in Playful), the first the main, the second outlined */return compHtml("button",{label:TXT(b.word),kind:i?"outline":"main",width:"full",attrs:' data-gdpg="'+b.act+'"',hook:"gdpg-b "+(i?"gdpg-sec":"gdpg-pri")})}).join("")+
     (off?'<button type="button" class="gdpg-skip gdpg-explore" data-gdpg="explore">'+TXH("gd_pg_explore")+'</button>':n.direct?"":'<button type="button" class="gdpg-skip" data-gdpg="skip">'+TXH("gd_pg_skip")+'</button>')+'</div>';
-  var mid='<div class="gdpg-mid">'+art+(t&&gdHasWords(t)?'<h2 class="gdpg-t">'+TXH(t)+'</h2>':"")+(s&&gdHasWords(s)?'<p class="gdpg-l">'+TXH(s)+'</p>':"")+'</div>';
+  var mid='<div class="gdpg-mid'+(kind==="camera"&&!off?" gdpg-mid--demo":"")+'">'+art+'<div class="gdpg-words">'+(t&&gdHasWords(t)?'<h2 class="gdpg-t">'+TXH(t)+'</h2>':"")+(s&&gdHasWords(s)?'<p class="gdpg-l">'+TXH(s)+'</p>':"")+'</div></div>';
   var sys=kind==="camera"&&Pl.cam==="prompt"?gdPgSys(it):kind==="camera"&&Pl.cam==="settings"?gdPgSet():"";
   /* a redraw that changes nothing keeps the page as it is (an entrance or Azu's forming goes on) */
   var html=top+'<div class="gdpg-body">'+mid+foot+'</div>'+sys;if(!anim&&Lr._html===html)return;Lr._html=html;Lr.innerHTML=html;
   var body=Lr.querySelector(".gdpg-body"),al=Lr.querySelector(".gdpg-alert,.gdpg-set");
-  if(anim&&motionOf("transition")==="play"&&body.animate){body.animate([{opacity:0,translate:"0 18px"},{opacity:1,translate:"0 0"}],{duration:motionMs("slow"),easing:motionEase("out")})}
+  gdCamDemoPaint(Lr);if(anim)gdPgEnter(Lr);
   if(al&&motionOf("transition")==="play"&&al.animate)al.animate([{opacity:0,scale:".94"},{opacity:1,scale:"1"}],{duration:motionMs("fade"),easing:motionEase("out")});
   /* the screen reader starts at the page (the dialog, its label), or at the phone's request when it shows */
   gdPgForm(Lr,anim&&!Pl.cam);var f=Lr.querySelector(".gdpg-alert,.gdpg-set")||Lr;if(f.tabIndex<0||!f.hasAttribute("tabindex"))f.setAttribute("tabindex","-1");f.focus({preventScroll:true})}

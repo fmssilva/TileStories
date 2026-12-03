@@ -23,6 +23,7 @@
 /* Pointing: where a pointer stands (the Pointer component's look is components/nav.css): its middle on its point until placed */
 .mn-ptr{position:absolute;translate:-50% -50%}
 .mn-ptr.placed{translate:none}
+.mn-ptr[hidden]{display:none}
 /* the Lab's Scene view: the wall without the app's chrome (world/world.js outlines every shape) */
 .ph.on-scene .gbtn-wrap{display:none}
 /* round P10.7c: while Main AR's search is open (its panel and map over the wall) the pointers step back */
@@ -32,3 +33,11 @@
    straight = the app) */
 .mainc .mn-search .ts-panel.ts-panel,.ts-style-playful .mainc .mn-search .ts-panel.ts-panel{border-image:none;border-radius:var(--ts-pill-radius)}
 .ts-style-playful .mainc .mn-search .ts-panel.ts-panel{border-radius:calc(var(--ts-pill-radius) + var(--ts-outline-width));border:var(--ts-outline-width) solid var(--ts-outline);background:var(--ts-app-glass);box-shadow:var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard)}
+/* round L3d: the wall arrives after the first pages: its chrome by its parts, each from its own side, the bar last but Azu (tween: UiMotion
+   Slide, Rise, Fade, Pop with a delay per part; Unity: USS transition-delay on the views' enter class). Cut under Reduce Motion */
+.ph.wall-enter .mn-top{animation:tsSlide var(--ts-duration-slow) var(--ts-ease) both}
+.ph.wall-enter .mn-ptr{animation:tsFade var(--ts-duration-slow) var(--ts-ease) var(--ts-duration-fast) both}
+.ph.wall-enter .mn-bar{animation:tsRise var(--ts-duration-slow) var(--ts-ease) var(--ts-duration) both}
+.ph.wall-enter .gbtn-wrap.onwall .gbtn{animation:tsFade var(--ts-duration-slow) var(--ts-ease) var(--ts-duration) both}
+.ph.wall-enter .gbtn-wrap.onwall .azfab{animation:tsPop var(--ts-duration-slow) var(--ts-ease) var(--ts-duration-slow) both}
+.ph.ts-motion-reduced.wall-enter .mn-top,.ph.ts-motion-reduced.wall-enter .mn-ptr,.ph.ts-motion-reduced.wall-enter .mn-bar,.ph.ts-motion-reduced.wall-enter .gbtn-wrap *{animation:none}

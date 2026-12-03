@@ -16,7 +16,7 @@ function vsName(id,lang){var p=pointOf(id);return String(wordIn(p&&p.hero&&p.her
    (recipe: a VOICE_RECIPES key, services/voice.js: the line rendered with its own settings, its own file) */
 function voiceLines(o){o=o||{};var out=[],seen={},keep={aud:P.profile.audience,tm:G.tm},langs=o.lang?[o.lang]:langCodes();
   try{langs.forEach(function(l){withLang(l,function(){
-    var R={lang:l,points:vsPoints(),name:function(id){return vsName(id,l)},tx:function(k){return nameFill(wordIn(D.words.tx[k],l),l)},
+    var R={lang:l,points:vsPoints(),name:function(id){return vsName(id,l)},tx:function(k){return nameFill(wordIn(wordOfKey(k),l),l)},
       add:function(owner,where,text,how,recipe){text=String(text==null?"":text).replace(/\s+/g," ").trim();if(!text)return;recipe=VOICE_RECIPES[recipe]?recipe:"";var k=l+"|"+(recipe?recipe+"|":"")+text;if(seen[k]){seen[k].n++;return}
         var x={where:where,owner:owner,lang:l,text:text,how:how||"recorded",n:1,recipe:recipe};seen[k]=x;out.push(x)},
       /* each tour of each point: the written one (as each audience hears it) and the one made from its card; fn(T) with the audience set */

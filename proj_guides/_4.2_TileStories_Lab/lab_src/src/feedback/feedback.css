@@ -41,13 +41,13 @@
 .fb-page.fb-still .fb-page__scroll,.ts-motion-reduced .fb-page__scroll{animation:none}
 .fb-page.fb-out{opacity:0;transition:opacity var(--ts-duration-fade) var(--ts-ease);pointer-events:none}
 .fb-page__scroll{position:absolute;inset:0;display:flex;justify-content:center;overflow-y:auto;animation:tsRise var(--ts-duration-slow) var(--ts-ease)}
-.fb-page__in{display:flex;flex-direction:column;gap:var(--ts-space-5);box-sizing:border-box;width:100%;max-width:var(--ts-fmt-column);min-height:100%;padding:calc(var(--ts-touch-target) + var(--ts-safe-top)) var(--ts-space-5) calc(var(--ts-space-5) + var(--ts-safe-bottom))}
-.fb-page__words{flex:1 1 auto;display:flex;flex-direction:column;justify-content:safe center;gap:var(--ts-space-3);min-width:0}
+.fb-page__in{display:flex;flex-direction:column;gap:var(--ts-space-5);box-sizing:border-box;width:100%;max-width:var(--ts-fmt-column);height:100%;padding:calc(var(--ts-touch-target) + var(--ts-safe-top)) var(--ts-space-5) calc(var(--ts-space-5) + var(--ts-safe-bottom))}
+.fb-page__words{flex:1 1 0;min-height:0;overflow-y:auto;display:flex;flex-direction:column;justify-content:safe center;gap:var(--ts-space-3);min-width:0}
 .fb-page__t{margin:0;color:var(--ts-ink);font-size:calc(var(--ts-size-display) * var(--ts-fmt-type));text-wrap:balance}
 .fb-page .ts-type--eyebrow{color:var(--ts-accent-text)}
 .fb-page__foot{flex:none;display:flex;flex-direction:column;gap:var(--ts-space-2)}
-.fb-consent__age{margin:0;color:var(--ts-ink-2);font:var(--ts-size-caption)/1.4 var(--ts-font-body)}
-.fb-consent__lines{list-style:none;margin:var(--ts-space-3) 0 0;padding:0;display:flex;flex-direction:column;gap:var(--ts-space-4);color:var(--ts-ink);font:calc(var(--ts-size-body) * (1 + var(--ts-fmt-type)) / 2)/1.4 var(--ts-font-body)}
+.fb-consent__age{margin:0;color:var(--ts-ink-2);font:calc(var(--ts-size-caption) * var(--ts-fmt-type))/1.4 var(--ts-font-body)}
+.fb-consent__lines{list-style:none;margin:var(--ts-space-3) 0 0;padding:0;display:flex;flex-direction:column;gap:var(--ts-space-4);color:var(--ts-ink);font:calc(var(--ts-size-body) * var(--ts-fmt-type))/1.4 var(--ts-font-body)}
 .fb-consent__lines li{display:flex;align-items:flex-start;gap:var(--ts-space-3)}
 .fb-consent__lines li > span:last-child{align-self:center}
 .fb-consent__ic{flex:none;display:grid;place-items:center;width:var(--ts-space-6);height:var(--ts-space-6);border-radius:var(--ts-radius-round);background:var(--ts-tonal);color:var(--ts-accent-text)}
@@ -55,6 +55,10 @@
 .fb-acts--links{justify-content:space-between}
 .fb-consent .fb-acts--links .ts-btn{flex:0 1 auto}
 .fb-privacy__p{margin:0;color:var(--ts-ink);font:calc(var(--ts-size-body) * (1 + var(--ts-fmt-type)) / 2)/1.5 var(--ts-font-body)}
+.fb-privacy__g{display:flex;flex-direction:column;gap:var(--ts-space-2);margin-top:var(--ts-space-3)}
+.fb-privacy__l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--ts-space-2);color:var(--ts-ink);font:calc(var(--ts-size-body) * var(--ts-fmt-type))/1.4 var(--ts-font-body)}
+.fb-privacy__l li{position:relative;padding-left:var(--ts-space-4)}
+.fb-privacy__l li::before{content:"";position:absolute;left:0;top:.5em;width:var(--ts-space-2);height:var(--ts-space-2);border-radius:var(--ts-radius-round);background:var(--ts-accent)}
 .fb-privacy__yes{display:flex;align-items:center;justify-content:space-between;gap:var(--ts-space-2);min-height:var(--ts-touch-target);padding:var(--ts-space-2) 0;color:var(--ts-ink);font:600 var(--ts-size-body)/1.3 var(--ts-font-body)}
 .ph.ts-fmt-land .fb-page__in{flex-direction:row;align-items:center;gap:var(--ts-space-6);max-width:none;padding:calc(var(--ts-space-4) + var(--ts-safe-top)) calc(var(--ts-space-6) + var(--ts-safe-right)) var(--ts-space-4) calc(var(--ts-space-6) + var(--ts-safe-left))}
 .ph.ts-fmt-tablet-l .fb-page__in{max-width:calc(var(--ts-fmt-column) + var(--ts-space-6) * 2)}
@@ -66,4 +70,9 @@
 .ph.ts-fmt-phone-l .fb-consent__lines{gap:var(--ts-space-2);margin-top:var(--ts-space-2);font-size:var(--ts-size-caption)}
 /* round L1b: the consent never nudges: Yes and No the same size, side by side (No an outline, never a hidden text link); the system's plain
    look in every style (no drawn frame, no tilt, no mascot) */
-.fb-consent .fb-acts .ts-btn{flex:1 1 0}
+.fb-consent .fb-acts .ts-btn{flex:1 1 0;min-width:max-content}
+/* round L3d: on a tablet the page's parts step with the format (--ts-fmt-type): the lines' marks, the foot's buttons, the eyebrow */
+.ph.ts-fmt-wide .fb-page .ts-type--eyebrow{font-size:calc(var(--ts-size-eyebrow) * var(--ts-fmt-type))}
+.ph.ts-fmt-wide .fb-page__foot .ts-btn{min-height:calc(var(--ts-touch-target) * (1 + var(--ts-fmt-type)) / 2);font-size:calc(var(--ts-size-body) * var(--ts-fmt-type))}
+.ph.ts-fmt-wide .fb-consent__ic{width:calc(var(--ts-space-6) * var(--ts-fmt-type));height:calc(var(--ts-space-6) * var(--ts-fmt-type))}
+.ph.ts-fmt-wide .fb-privacy__yes{font-size:calc(var(--ts-size-body) * var(--ts-fmt-type))}

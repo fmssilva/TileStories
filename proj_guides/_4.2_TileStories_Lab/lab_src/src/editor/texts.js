@@ -19,12 +19,12 @@ function hasDemo(o){var p=o.split(":");if(p[0]==="el")return(FIELDS[p[1]]||[]).l
 function langHead(){return D.wall.langs.list.map(function(l){return'<th>'+l.code.toUpperCase()+'</th>'}).join("")}
 /* a word of the table D.words.tx: one table cell, its box in the scope bar's language (kWords; its listener below writes that language);
    named: the table's row has a label cell, which shows the box's marks (kWordMarks), else (a numbered list) the cell does */
-function txInputs(k,named){var v=D.words.tx[k],long=langCodes().some(function(l){return String(wordFor(v,l)).length>34});
+function txInputs(k,named){var v=wordOfKey(k),long=langCodes().some(function(l){return String(wordFor(v,l)).length>34});
   return'<td>'+kWords(v,function(l){return'data-tx="'+k+'|'+l+'" aria-label="'+esc((TXP[k]||k)+" ("+langNameEn(l)+")")+'"'},{rows:long?2:0,cell:!named})+'</td>'}
 /* Aa: the component's words, one row per word it shows, named by what it is on the phone; the (?) says where it shows (only: some of
    them, the ones a part does not draw itself: a guidance item's other words, round 14) */
 function txPanel(o,only){var ks=only||TXO[o]||[];return pipe("txPanel.html",'<div class="ownpanel"><table class="tbl txt"><thead><tr><th style="width:30%">On the phone</th>'+kWordsHead()+'<th style="width:22px"></th></tr></thead><tbody>'+ks.map(function(k){
-  var box=txInputs(k,true);return '<tr><td>'+(TXNEW[k]?badge("new","NEW")+' ':'')+esc(TXP[k]||"Its words")+(TXF[k]?'<span class="fate">'+esc(TXF[k])+'</span>':'')+kWordMarks(box)+'</td>'+box+'<td>'+help(TXW[k])+'</td></tr>'}).join("")+'</tbody></table></div>')}
+  var box=txInputs(k,true);return '<tr><td>'+(TXNEW[k]?badge("new","NEW")+' ':'')+esc(TXP[k]||"Its words")+(wordIsWalls(k)?' <span class="sct own" title="A word that names the place: this wall\'s own (its word file), over the app\'s word">this wall\'s</span>':'')+(TXF[k]?'<span class="fate">'+esc(TXF[k])+'</span>':'')+kWordMarks(box)+'</td>'+box+'<td>'+help(TXW[k])+'</td></tr>'}).join("")+'</tbody></table></div>')}
 function dmPanel(o){var p=o.split(":");
   if(p[0]==="el")return '<div class="ownpanel"><div class="sub2">Demo content</div>'+fieldsFor(p[1],LAB.demoC[p[1]]||{},"demo:"+p[1])+row("Reset",'<button class="ubtn sm" type="button" data-demoreset="'+p[1]+'">Back to the framework\'s demo</button>',"Demo content shows in the Editor\'s previews and on the demo card, never in the app. A marker\'s own content always wins.")+'</div>';
   if(p[0]==="bd"){var b=LAB.demoCard.filter(function(x){return x.kind===p[1]})[0];return '<div class="ownpanel">'+
@@ -127,7 +127,7 @@ ed.addEventListener("click",function(e){var t=e.target;
   var tpr=t.closest("[data-tprm]");if(tpr){e.stopPropagation();var qr=tpr.dataset.tprm.split("|"),tr=byId(D.wall.terms,qr[0]);tr.page.splice(+qr[1],1);ui.termOpen=tr.id;renderEditor();show("term");return}
   var tp=t.closest("[data-termpick]");if(tp&&!t.closest("input,textarea,button")){e.stopPropagation();ui.sel.term=ui.sel.term===tp.dataset.termpick?null:tp.dataset.termpick;if(ui.sel.term){ui.termOpen=ui.sel.term}renderEditor();return}},true);
 ed.addEventListener("input",function(e){var t=e.target;
-  if(t.dataset.tx){e.stopImmediatePropagation();var q=t.dataset.tx.split("|");kWordSet(D.words.tx[q[0]],q[1],t.value);renderPhone(true);refreshJsonV4();return}
+  if(t.dataset.tx){e.stopImmediatePropagation();var q=t.dataset.tx.split("|");kWordSet(wordOfKey(q[0]),q[1],t.value);renderPhone(true);refreshJsonV4();return}
   if(t.dataset.loc){e.stopImmediatePropagation();var ql=t.dataset.loc.split("|"),o=refObj(ql[0]);if(!o)return;scopeWordSet(o,{lang:ql[1],audience:ql[2]||""},t.value,false);t.classList.toggle("miss",!t.value);renderPhone(true);refreshJsonV4();return}
   if(t.dataset.term){e.stopImmediatePropagation();var q2=t.dataset.term.split("|"),tm=byId(D.wall.terms,q2[0]);if(!tm)return;if(q2[1]==="words")tm.words=t.value;else kWordSet(tm.def,q2[2],t.value);renderPhone(true);refreshJsonV4();return}
   if(t.dataset.termtry){e.stopImmediatePropagation();var tw=document.getElementById("termtry");if(tw)tw.textContent=tryWord(t.value);return}
