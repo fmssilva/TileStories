@@ -2,7 +2,7 @@ using System.Collections.Generic;
 
 namespace TileStories.Wall
 {
-    // One key of a node file and the WallConfigData path it holds ("langs" <- "card_settings.langs")
+    // One key of a node file and the WallConfigData path it holds ("theme" <- "app_design.theme")
     public readonly struct WallDataKey
     {
         public readonly string FileKey;
@@ -64,7 +64,7 @@ namespace TileStories.Wall
         {
             new WallDataNodeFile(WallFile, "wall",
                 K("wall_id"), K("wall_name"), K("immersal_map_id"),
-                new WallDataKey("langs", "card_settings.langs"),
+                K("langs"),
                 new WallDataKey("media_resources_path", "card_settings.media_resources_path"),
                 new WallDataKey("default_media_library_resources_path", "card_settings.default_media_library_resources_path")),
             new WallDataNodeFile("markers.json", "markers",

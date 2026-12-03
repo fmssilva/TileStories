@@ -444,7 +444,7 @@ namespace TileStories.Tests
         // The language the old chip's one tap switched to: the wall's next language after the shown one (wrapping round)
         public static string NextLanguage(PoiCardSheetView sheet)
         {
-            var choices = WallLanguageRule.Codes(sheet.Context?.Settings?.langs);
+            var choices = WallLanguageRule.Codes(sheet.Context?.Languages);
             Assert.GreaterOrEqual(choices.Count, 2, "precondition: the wall offers two languages to switch between");
             return choices[(choices.IndexOf(sheet.Context.Language) + 1) % choices.Count];
         }

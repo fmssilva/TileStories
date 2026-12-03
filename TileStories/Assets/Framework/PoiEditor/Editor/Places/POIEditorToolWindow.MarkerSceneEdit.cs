@@ -111,7 +111,8 @@ namespace TileStories.Editor
             // as "the developer started editing this marker".
             bool poseChanged = _markerEditDetector.Observe(poi.id, marker.localPosition, marker.localRotation);
 
-            if (ProcessMarkerTransformEdit(poi, marker, previewActive, facingMode, Tools.current == Tool.Rotate, out string blockedMessage))
+            if (ProcessMarkerTransformEdit(poi, marker, previewActive, facingMode, Tools.current == Tool.Rotate, out string blockedMessage,
+                EditorApplication.isPlaying))
             {
                 _hasUnsavedChanges = true;
                 Repaint();
@@ -154,8 +155,10 @@ namespace TileStories.Editor
         // Applies one observed marker transform to the config: unverified -> the scene's
         // rotation becomes the POI's authored facing; verified -> position and facing snap
         // back to their locked values. Returns true when the config was changed in memory.
-        // blockedMessage is non-empty when a locked edit was reverted (caller shows it).
-        internal bool ProcessMarkerTransformEdit(POIData poi, Transform marker, bool previewActive, string effectiveFacingMode, bool rotateToolActive, out string blockedMessage)
+        // blockedMessage is non-empty when a locked edit was reverted (caller shows it). playing: in Play a stand-in faces the camera,
+        // so its rotation is never the authored facing.
+        internal bool ProcessMarkerTransformEdit(POIData poi, Transform marker, bool previewActive, string effectiveFacingMode, bool rotateToolActive, out string blockedMessage,
+            bool playing = false)
         {
             blockedMessage = string.Empty;
             if (poi == null || marker == null)
@@ -164,7 +167,7 @@ namespace TileStories.Editor
             // The marker's rotation IS the authored facing unless Edit-Mode preview is
             // rewriting it. Under preview only wall_fixed still shows the authored angles
             // untouched, so there the gizmo is a real edit; in the other modes it is preview output.
-            bool rotationIsAuthored = !previewActive || effectiveFacingMode == "wall_fixed";
+            bool rotationIsAuthored = !playing && (!previewActive || effectiveFacingMode == "wall_fixed");
 
             if (!poi.position_verified)
                 return rotationIsAuthored && SyncPoiRotationFromScene(poi, marker.localRotation.eulerAngles);

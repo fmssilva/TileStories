@@ -2,11 +2,13 @@ using System.Text;
 using UnityEngine;
 using TileStories.Card;
 using TileStories.Data;
+using TileStories.Services;
 using TileStories.Wall;
 
 namespace TileStories.Editor
 {
     // Live Play Mode updates for the POI Detail Card (_3.1 step 12): the wall's card settings (container, Block Library, Card Texts, Glossary,
+    // the wall's languages,
     // the developer-only demo card) and every POI's own card. CardHost.Of(WallSession).ApplyCardSettings swaps them into the running wall and the open card
     // (PoiCardHost.Rebind) shows the new data with its stop and scroll kept. It owns ONLY the card's fields: a POI's name, category, summary and
     // keywords belong to the Marker and Search appliers, whose fingerprints never see a card edit.
@@ -21,6 +23,7 @@ namespace TileStories.Editor
         {
             var sb = new StringBuilder();
             sb.Append(JsonUtility.ToJson(config.card_settings ?? new CardSettings(), false));
+            sb.Append('|').Append(JsonUtility.ToJson(config.langs ?? new WallLanguages(), false));
             if (config.pois != null)
                 foreach (var p in config.pois)
                     if (p != null) sb.Append('|').Append(p.id).Append('=').Append(JsonUtility.ToJson(p.card ?? new POICardData(), false));

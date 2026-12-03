@@ -22,6 +22,8 @@ namespace TileStories.Card
         // on the running wall the taxonomy is the session's trimmed search copy, which carries no card settings. Null where the caller has none
         // (every default then reads as the kind's own)
         public CardSettings Settings;
+        // The wall's languages (8.1): what the card's language choices offer
+        public WallLanguages Languages;
         public string Variant;
         // The visitor's language and audience: every text of the card is read at this cell (At), no other language stands in
         public string Language;

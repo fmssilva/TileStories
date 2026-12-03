@@ -72,7 +72,7 @@ namespace TileStories.Editor
                         if (!list.Any(l => l.Item1 == key)) list.Add((key, text));
                     }
             // - the app's spoken words (Azu's welcome, HelloVoice.Keys) in every wall language: the wall's own line over the framework's
-            foreach (var language in config.card_settings.langs?.list ?? new List<WallLanguage>())
+            foreach (var language in config.langs?.list ?? new List<WallLanguage>())
                 foreach (string wordKey in HelloVoice.Keys)
                 {
                     string lang = language.code;

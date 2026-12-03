@@ -278,7 +278,7 @@ namespace TileStories.Editor.Tests
             OpenNavigation();
             yield return Draw();
             var defaults = NavBarRule.DefaultRows(Nav, BlockRegistry.Shared);
-            string language = WallLanguageRule.Codes(_window.Config.card_settings.langs).Count > 0 ? WallLanguageRule.Codes(_window.Config.card_settings.langs)[0] : "en";
+            string language = WallLanguageRule.Codes(_window.Config.langs).Count > 0 ? WallLanguageRule.Codes(_window.Config.langs)[0] : "en";
             Unfold(defaults[0].key);
             yield return Draw();
             string nameKey = "Bar group name " + language + "#0";

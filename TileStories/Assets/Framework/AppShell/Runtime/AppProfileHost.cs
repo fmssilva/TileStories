@@ -12,7 +12,7 @@ namespace TileStories.AppShell
     //     depths and the visitor's defaults from app/profiles.json, the styles and the modes from the theme, the wall's start
     //     style and start mode from app/design.json, light or dark and Reduce Motion from the device (AppProfile.Device).
     //   - The theme's knobs for a style and a mode are ThemeCellRule.KnobsAt over the design file's cells.
-    //   - The visitor's language: the wall's languages (8.1, card_settings.langs: the running wall's, read at each resolve, or a
+    //   - The visitor's language: the wall's languages (8.1, the wall's langs: the running wall's, read at each resolve, or a
     //     record handed in) and the phone's (AppProfile.Device.Language), resolved by the service (ProfileService.Language).
     //   - It resolves again when the design is applied (a scene load, a live push), the profiles record arrives, the wall's
     //     languages are handed in, New visitor ran, or the researcher's Adaptive switch moved (AppStudy.Compose).
@@ -71,7 +71,7 @@ namespace TileStories.AppShell
         // The running wall's languages, read from its config at each resolve (a live push or a test's edit is seen on the next ask)
         public static void UseWall(WallSession session)
         {
-            _langs = () => session != null ? session.Config?.card_settings?.langs : null;
+            _langs = () => session != null ? session.Config?.langs : null;
             Service.Refresh();
         }
 

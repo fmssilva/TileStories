@@ -50,7 +50,7 @@ namespace TileStories.Editor
             DrawCardStarterRow(poi);
 
             var blocks = poi.card?.blocks ?? new List<BlockInstanceData>();
-            var built = BlockStackBuilder.Build(poi, settings, BlockRegistry.Shared, _config.pois);
+            var built = BlockStackBuilder.Build(poi, settings, BlockRegistry.Shared, _config.pois, null, _config.langs);
             // - once per draw, not per block: the actions this card offers more than once
             var repeatedActions = RepeatedActionRule.Find(built.Entries);
             int deleteIndex = -1, moveIndex = -1, moveBy = 0;
@@ -120,7 +120,7 @@ namespace TileStories.Editor
                         summaryRect = DrawStoryValidationStatus(summaryRect, BlockSurfaces.RowsToValidate(block, definition), i);
                     if (!open && definition != null && Event.current.type == EventType.Repaint)
                     {
-                        string summary = BlockSummaryRule.FirstWords(block, definition, SummaryAt(WallLanguageRule.Codes(settings.langs)));
+                        string summary = BlockSummaryRule.FirstWords(block, definition, SummaryAt(WallLanguageRule.Codes(_config.langs)));
                         string shown = FitWithEllipsis(summary, summaryRect.width, EditorStyles.miniLabel);
                         GUI.Label(summaryRect, new GUIContent(shown, summary), EditorStyles.miniLabel);
                         if (shown.Length > 0) ReportTableCellRect("Card block summary", i, summaryRect);
@@ -136,12 +136,12 @@ namespace TileStories.Editor
                 {
                     var missing = MissingGlossaryTerms(block, definition, settings.glossary);
                     if (missing.Count > 0) EditorGUILayout.HelpBox(CardGlossaryMissingText(missing), MessageType.Warning);
-                    foreach (string warning in CardBlockWarnings(block, definition, settings, poi))
+                    foreach (string warning in CardBlockWarnings(block, definition, settings, poi, _config.langs))
                     {
                         EditorGUILayout.HelpBox(warning, MessageType.Warning);
                         ReportTableCellRect("Card block warning", i);
                     }
-                    foreach (string warning in CardRepeatedActionWarnings(block, repeatedActions, poi, WallLanguageRule.Codes(settings.langs)))
+                    foreach (string warning in CardRepeatedActionWarnings(block, repeatedActions, poi, WallLanguageRule.Codes(_config.langs)))
                     {
                         EditorGUILayout.HelpBox(warning, MessageType.Warning);
                         ReportTableCellRect("Card repeated action warning", i);
@@ -273,7 +273,8 @@ namespace TileStories.Editor
         // What a block that DOES show hides or gets wrong, in the Editor's words (the "Not shown" reasons are
         // BlockStackBuilder's): a sticky call to action with more than one button shows only the first; a compare block
         // pointed at its own point compares it with itself; a header picture look without its picture(s) shows text only
-        internal static List<string> CardBlockWarnings(BlockInstanceData block, BlockKindDefinition definition, CardSettings settings, POIData poi)
+        internal static List<string> CardBlockWarnings(BlockInstanceData block, BlockKindDefinition definition, CardSettings settings, POIData poi,
+            WallLanguages languages = null)
         {
             var warnings = new List<string>();
             string variant = definition.HasVariant(block.variant) ? block.variant : BlockLibraryRule.DefaultVariant(settings, definition);
@@ -295,7 +296,7 @@ namespace TileStories.Editor
             // - a hero title of 3+ lines on a phone, per language (the hero's own face and size; the picture looks only: there the words
             //   sit over the picture and every extra line pushes it out of view at Half)
             if (definition.Key == BuiltInBlocks.HeaderKind && BuiltInBlocks.HeaderShowsPicture(variant, block) && settings != null)
-                foreach (string language in WallLanguageRule.Codes(settings.langs))
+                foreach (string language in WallLanguageRule.Codes(languages ?? new WallLanguages()))
                 {
                     string title = new BlockFieldReader(block, new WordAt(language, DefaultEditorAudience)).Text(BlockStackBuilder.HeaderTitleField);
                     if (title.Length == 0) title = poi?.name ?? "";

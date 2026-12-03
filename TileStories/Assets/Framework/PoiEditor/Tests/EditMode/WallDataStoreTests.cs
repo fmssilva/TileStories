@@ -62,7 +62,7 @@ namespace TileStories.Editor.Tests
         public void APlantedFamilyAtVersion2_MigratesOnlyItsOwnFile_WithTheWallsLanguagesAndTheAppsAudiences()
         {
             var config = TestWall.LoadWithoutSwitches();
-            config.card_settings.langs = WallLanguageRule.Of("pt", "en");
+            config.langs = WallLanguageRule.Of("pt", "en");
             Directory.Delete(Data, true);
             WallDataStore.WriteFolder(Data, config);
             Directory.CreateDirectory(Path.Combine(Data, "app"));
@@ -101,12 +101,13 @@ namespace TileStories.Editor.Tests
             var load = WallDataStore.LoadAuthoring(copy, null);
             CollectionAssert.IsEmpty(load.Refused);
             CollectionAssert.Contains(load.Migrated, WallDataFileMap.WallFile);
-            var langs = load.Config.card_settings.langs;
+            var langs = load.Config.langs;
             CollectionAssert.AreEqual(new[] { "pt", "en" }, WallLanguageRule.Codes(langs));
             Assert.AreEqual("Português (Portugal)", WallLanguageRule.NameOf(langs, "pt"));
             WallDataStore.Save(copy, load.Documents, load.SavedTexts, out _);
             string saved = File.ReadAllText(Path.Combine(copy, WallDataFileMap.WallFile));
-            Assert.AreEqual(File.ReadAllText(fixtures + "wall_v2.json"), saved, "the saved file is the v2 fixture");
+            Assert.AreEqual(File.ReadAllText(fixtures + "wall_v2.json").Replace("\"version\": 2", "\"version\": 3"), saved,
+                "the saved file is the v2 fixture at today's version (wall 2 -> 3 moves nothing in the file)");
             StringAssert.DoesNotContain("\"languages\"", saved);
         }
 

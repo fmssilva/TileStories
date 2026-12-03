@@ -68,7 +68,7 @@ namespace TileStories.WallTime
             // - the visitor's language (no profile service: the wall's fallback)
             _language = AppProfile.Service?.Language.Lang;
             if (string.IsNullOrEmpty(_language))
-                _language = WallLanguageRule.Fallback(wallSession != null && wallSession.Config != null ? wallSession.Config.card_settings.langs : null);
+                _language = WallLanguageRule.Fallback(wallSession != null && wallSession.Config != null ? wallSession.Config.langs : null);
             _ticks = TimeControlRule.TickIndices(axis, TimeRule.Visible(axis, "", "").Select(s => s.id).ToList());
 
             _root = new VisualElement { name = RootName, pickingMode = PickingMode.Ignore };

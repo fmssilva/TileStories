@@ -209,7 +209,7 @@ namespace TileStories.Editor
         private string FamilyWords(FamilyDefinition family)
         {
             if (string.IsNullOrEmpty(family.LabelKey)) return "";
-            var languages = WallLanguageRule.Codes(_config.card_settings?.langs);
+            var languages = WallLanguageRule.Codes(_config.langs);
             string language = languages != null && languages.Count > 0 ? languages[0] : "en";
             // - the wall's own wording of the label wins, exactly as the card shows it; a family with no words in the wall's first
             //   language is named in English (an Editor message, never a visitor's text)

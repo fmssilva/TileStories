@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace TileStories.Services
 {
     // Languages & Terms > 8.1 Languages (the Lab's D.wall.langs): the wall's languages for every text, their locales, the fallback,
-    // Opens in and Another region. Held at card_settings.langs, wall.json's `langs` (version 2; it moves with WallConfigData's
+    // Opens in and Another region. Held at WallConfigData.langs, wall.json's `langs` (version 2; it moves with WallConfigData's
     // split, M3). Read through WallLanguageRule (Wall); the profile service hands LanguageRule.Resolve its plain values.
     [Serializable]
     public class WallLanguages

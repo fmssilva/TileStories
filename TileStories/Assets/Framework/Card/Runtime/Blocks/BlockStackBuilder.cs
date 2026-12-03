@@ -74,7 +74,7 @@ namespace TileStories.Card
         // a block whose required text has no words in their language and audience (no other language stands in). null = the author's
         // view: every block, a text written in any language counts
         public static Result Build(POIData poi, CardSettings settings, BlockRegistry registry, IReadOnlyList<POIData> wallPois = null,
-            ScopeOptions visitor = null)
+            ScopeOptions visitor = null, WallLanguages languages = null)
         {
             var result = new Result();
             Entry? header = null;
@@ -119,7 +119,7 @@ namespace TileStories.Card
             }
 
             if (header == null && poi != null && registry.TryGet(BuiltInBlocks.HeaderKind, out var headerKind))
-                header = new Entry(HeaderFromNameAndSummary(poi, settings), headerKind, BlockLibraryRule.DefaultVariant(settings, headerKind), synthesized: true);
+                header = new Entry(HeaderFromNameAndSummary(poi, languages ?? new WallLanguages()), headerKind, BlockLibraryRule.DefaultVariant(settings, headerKind), synthesized: true);
 
             // - the header is the card's identity: it stays first whatever Block Order says (_3.2 2.3)
             if (header.HasValue) result.Entries.Add(header.Value);
@@ -184,9 +184,9 @@ namespace TileStories.Card
 
         // The header a POI without an authored one gets: its name as the title, its summary as the subtitle. The name and the summary
         // are one plain text each (cells at M3): a language cell ("<lang>", read by every audience) for every wall language
-        public static BlockInstanceData HeaderFromNameAndSummary(POIData poi, CardSettings settings)
+        public static BlockInstanceData HeaderFromNameAndSummary(POIData poi, WallLanguages wallLanguages)
         {
-            var languages = WallLanguageRule.Codes(settings?.langs);
+            var languages = WallLanguageRule.Codes(wallLanguages);
             List<ScopeCell> InEvery(string text) => languages.Select(lang => new ScopeCell(lang, text ?? "")).ToList();
             return new BlockInstanceData
             {

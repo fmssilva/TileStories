@@ -28,7 +28,7 @@ namespace TileStories.Editor
         public TextsCheckList TextsCheck()
         {
             var s = _config.card_settings;
-            var languages = WallLanguageRule.Codes(s.langs);
+            var languages = WallLanguageRule.Codes(_config.langs);
             var audiences = Documents.Record(AppShellRegistrations.Profiles).audiences.Where(a => !string.IsNullOrEmpty(a.id)).Select(a => a.id).ToList();
             string key = string.Join(",", languages) + "|" + string.Join(",", audiences) + "|" + JsonUtility.ToJson(new WordFile { words = s.strings });
             if (_textsCheck != null && _textsCheckFor == key) return _textsCheck;

@@ -100,7 +100,7 @@ namespace TileStories.Tests
             yield return CardTestInput.UntilSettled(Sheet, 0.2f);
             yield return Capture("Card_Lamp_TodayMap_Bridge");
 
-            LiveSettings.langs = WallLanguageRule.Of("pt", "en");
+            Session.Config.langs = WallLanguageRule.Of("pt", "en");
             SelectionEventBus.Clear();
             yield return OpenFull("lamp");
             bridge = Sheet.Stack.BoundViews.OfType<TodayMapBlockView>().Last();

@@ -33,7 +33,7 @@ namespace TileStories.Editor
         }
 
         // The wall's languages (the framework's when the config is not there)
-        public IReadOnlyList<string> Languages => WallLanguageRule.Codes(Config?.card_settings?.langs ?? new WallLanguages());
+        public IReadOnlyList<string> Languages => WallLanguageRule.Codes(Config?.langs ?? new WallLanguages());
 
         // Each held record's compact text by its file key: what one undo step compares and restores
         public SortedDictionary<string, string> RecordTexts(WallDocumentFamilyRegistry families)

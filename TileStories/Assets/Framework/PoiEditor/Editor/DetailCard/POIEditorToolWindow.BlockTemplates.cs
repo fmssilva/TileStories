@@ -112,7 +112,7 @@ namespace TileStories.Editor
                     continue;
                 }
                 DrawStoryPage(owner, template.block, kind, ElementScope.Of(null, template.block, BlockRegistry.Shared), elements, null,
-                    WallLanguageRule.Codes(_config.card_settings?.langs), template: true);
+                    WallLanguageRule.Codes(_config.langs), template: true);
             }
             // - after every line: a row's table edit, else a Duplicate / delete (one click, one edit)
             var edit = _composedEdit ?? after;

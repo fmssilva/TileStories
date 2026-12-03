@@ -117,7 +117,7 @@ namespace TileStories.Editor
             if (s.enabled)
             {
                 var c = s.container ??= new CardContainerSettings();
-                DrawCardLanguagesRow(s);
+                DrawCardLanguagesRow(_config);
                 s.media_resources_path = DrawTextRow("Media Folder", s.media_resources_path, CardMediaFolderHelp, IndentLevel0);
                 c.open_stop = DrawPopupField("Open At", c.open_stop, CardOptions.OpenStops, CardOpenStopLabels, CardOpenAtHelp);
                 c.half_max_ratio = DrawSliderField("Half Height Max", c.half_max_ratio, CardContainerSettings.HalfMaxRatioMin,
@@ -207,25 +207,25 @@ namespace TileStories.Editor
 
         // Languages: one comma-separated list of the codes of 8.1's record (the first is the fallback); written only when the text
         // changes (8.1 from rows replaces it, M2a3 part 4)
-        private void DrawCardLanguagesRow(CardSettings s)
+        private void DrawCardLanguagesRow(WallConfigData wall)
         {
-            var current = WallLanguageRule.Codes(s.langs);
+            var current = WallLanguageRule.Codes(wall.langs);
             DrawEditorRow(out float rowWidth, out _);
             EditorGUILayout.PrefixLabel("Languages");
             var edited = DrawKeywordListField(current, GUILayout.Width(Mathf.Max(40f, rowWidth - EditorGUIUtility.labelWidth - 36f)), GUILayout.ExpandWidth(false));
             ReportTableCellRect("Card languages", 0);
             HelpInfoButton.Draw("Languages", CardLanguagesHelp);
             EditorRowEnd();
-            if (!ReferenceEquals(edited, current)) SetCardLanguageCodes(s, edited);
-            if (WallLanguageRule.Codes(s.langs).Count == 0)
+            if (!ReferenceEquals(edited, current)) SetCardLanguageCodes(wall, edited);
+            if (WallLanguageRule.Codes(wall.langs).Count == 0)
                 EditorGUILayout.HelpBox(CardNoLanguageNote, MessageType.Warning);
         }
 
         // The comma row's codes into the record: a kept code keeps its language (name, locale), a new one is named in its own words
         // (LanguageNames), the order is the row's
-        internal static void SetCardLanguageCodes(CardSettings s, IReadOnlyList<string> codes)
+        internal static void SetCardLanguageCodes(WallConfigData wall, IReadOnlyList<string> codes)
         {
-            var langs = s.langs ??= new WallLanguages();
+            var langs = wall.langs ??= new WallLanguages();
             var kept = langs.list ?? new List<WallLanguage>();
             langs.list = (codes ?? new List<string>()).Select(c => c?.Trim()).Where(c => !string.IsNullOrEmpty(c)).Distinct()
                 .Select(c => kept.FirstOrDefault(l => l != null && l.code == c) ?? new WallLanguage { code = c, name = LanguageNames.Of(c) }).ToList();

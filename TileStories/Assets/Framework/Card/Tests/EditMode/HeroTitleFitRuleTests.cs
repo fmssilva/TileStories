@@ -72,7 +72,7 @@ namespace TileStories.Editor.Tests
             {
                 var header = poi.card?.blocks?.FirstOrDefault(b => b.kind == BuiltInBlocks.HeaderKind);
                 if (header == null || !BuiltInBlocks.HeaderShowsPicture(header.variant, header)) continue;
-                foreach (string language in WallLanguageRule.Codes(config.card_settings.langs))
+                foreach (string language in WallLanguageRule.Codes(config.langs))
                 {
                     string title = new BlockFieldReader(header, new WordAt(language, "expert")).Text(BlockStackBuilder.HeaderTitleField);
                     if (title.Length == 0) title = poi.name;
@@ -91,7 +91,8 @@ namespace TileStories.Editor.Tests
         {
             const string longTitle = "The Royal Ribeira Palace and its Great Earthquake Ruins";
             Assert.GreaterOrEqual(HeroTitleMeasure.Lines(longTitle), 3, "precondition: the long title needs 3+ lines in the real face");
-            var settings = new CardSettings { langs = WallLanguageRule.Of("en", "pt") };
+            var settings = new CardSettings();
+            var languages = WallLanguageRule.Of("en", "pt");
             var poi = new POIData { id = "poi_1", name = "Palace" };
             var header = new BlockInstanceData { key = "block_1", kind = BuiltInBlocks.HeaderKind, variant = BuiltInBlocks.HeaderImageParallax };
             header.fields.Add(new BlockFieldValue { key = BuiltInBlocks.HeaderImageField, asset = "images/castle_hero.png" });
@@ -99,12 +100,12 @@ namespace TileStories.Editor.Tests
                 { new ScopeCell("en", longTitle), new ScopeCell("pt", "O Palacio") } });
             poi.card.blocks.Add(header);
 
-            var warnings = POIEditorToolWindow.CardBlockWarnings(header, BuiltInBlocks.Header, settings, poi);
+            var warnings = POIEditorToolWindow.CardBlockWarnings(header, BuiltInBlocks.Header, settings, poi, languages);
             Assert.AreEqual(1, warnings.Count, "one notice, for English: " + string.Join(" | ", warnings));
             StringAssert.StartsWith("Title (en) \"" + longTitle + "\" takes " + HeroTitleMeasure.Lines(longTitle) + " lines", warnings[0]);
 
             header.variant = BuiltInBlocks.HeaderTextOnly;
-            Assert.IsEmpty(POIEditorToolWindow.CardBlockWarnings(header, BuiltInBlocks.Header, settings, poi), "the text-only look: no picture to push out");
+            Assert.IsEmpty(POIEditorToolWindow.CardBlockWarnings(header, BuiltInBlocks.Header, settings, poi, languages), "the text-only look: no picture to push out");
         }
     }
 }

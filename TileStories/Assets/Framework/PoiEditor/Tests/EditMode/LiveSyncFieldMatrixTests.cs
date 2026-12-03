@@ -205,7 +205,8 @@ namespace TileStories.Editor.Tests
         // (the wall's card settings and the POI's card as the anchor's data -- what PoiCardHost reads), and ONLY the card domain re-applies.
         // The pixels of the open card are proven in PlayMode (PoiCardLiveUpdateTests) and through the real window (LivePlayModeCardTests).
         private static string CardProbe(WallSession session, MarkerView marker) =>
-            JsonUtility.ToJson(CardHost.Of(session).CardSettings) + "|" + JsonUtility.ToJson(marker.GetComponentInParent<POIAnchor>().Data.card);
+            JsonUtility.ToJson(CardHost.Of(session).CardSettings) + "|" + JsonUtility.ToJson(CardHost.Of(session).Languages) + "|"
+            + JsonUtility.ToJson(marker.GetComponentInParent<POIAnchor>().Data.card);
 
         private static Row CardRow(string field, Action<WallConfigData> edit) =>
             new Row { Field = field, Edit = edit, Probe = CardProbe, Only = "detail card" };
@@ -213,7 +214,7 @@ namespace TileStories.Editor.Tests
         private static IEnumerable<Row> CardRows()
         {
             yield return CardRow("card_settings.enabled", c => c.card_settings.enabled = !c.card_settings.enabled);
-            yield return CardRow("card_settings.langs", c => c.card_settings.langs = WallLanguageRule.Of("pt", "en", "es"));
+            yield return CardRow("langs", c => c.langs = WallLanguageRule.Of("pt", "en", "es"));
             yield return CardRow("card_settings.media_resources_path", c => c.card_settings.media_resources_path = "LivingRoom/OtherMedia");
             yield return CardRow("card_settings.default_media_library_resources_path", c => c.card_settings.default_media_library_resources_path = "LivingRoom/OtherMediaLibrary");
             yield return CardRow("card_settings.container", c => c.card_settings.container.half_max_ratio = c.card_settings.container.half_max_ratio > 0.3f ? 0.26f : 0.36f);

@@ -49,7 +49,7 @@ namespace TileStories.Tests
         private IEnumerator Open(string language, string mode)
         {
             var copy = ConfigCopy();
-            copy.card_settings.langs = language == "en" ? copy.card_settings.langs : WallLanguageRule.Of(language, "en");
+            copy.langs = language == "en" ? copy.langs : WallLanguageRule.Of(language, "en");
             CardHost.Of(Session).ApplyCardSettings(copy);
             yield return CardTestInput.UntilSettled(Card.Sheet, 0.3f);
             ThemeController.SetMode(mode);

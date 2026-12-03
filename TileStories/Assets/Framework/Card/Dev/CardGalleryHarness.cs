@@ -162,7 +162,7 @@ namespace TileStories.Card
             var entry = entries[Index];
             var wall = CardGalleryDefinitions.Taxonomy();
             entry.WallSetup?.Invoke(wall);
-            if (Languages != null) wall.card_settings.langs = WallLanguageRule.Of(Languages);
+            if (Languages != null) wall.langs = WallLanguageRule.Of(Languages);
             ShowPoi(CardGalleryDefinitions.Poi(entry), wall, entry.Viewer, entry.Stop);
         }
 
@@ -176,7 +176,7 @@ namespace TileStories.Card
             wall.pois.Add(poi);
             Sheet.Viewer = () => viewer;
             ArPlacementService.Remove();
-            var stack = BlockStackBuilder.Build(poi, settings, BlockRegistry.Shared, wall.pois);
+            var stack = BlockStackBuilder.Build(poi, settings, BlockRegistry.Shared, wall.pois, null, wall.langs);
             // - the shown language is the gallery's own (Language); the rest is decided as on the wall's card (CardContextBuilder)
             var hostParts = new BlockBindContext
             {

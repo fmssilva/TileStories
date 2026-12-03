@@ -130,7 +130,7 @@ namespace TileStories.Card
             wall.card_settings.navigation.menu = slot == NavSlotKeys.Menu ? entry.ElementKey : CardOptions.NavNone;
             wall.card_settings.navigation.min_blocks = ShowNavigationFrom;
             if (entry.Layout != null) wall.card_settings.navigation.layout = entry.Layout;
-            if (entry.Case.Language != "en") wall.card_settings.langs = WallLanguageRule.Of("en", entry.Case.Language);
+            if (entry.Case.Language != "en") wall.langs = WallLanguageRule.Of("en", entry.Case.Language);
             return wall;
         }
 

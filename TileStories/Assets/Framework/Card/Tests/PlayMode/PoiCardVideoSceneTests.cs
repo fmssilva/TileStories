@@ -249,7 +249,7 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator InPortuguese_TheVideosSpeakPortuguese_HeadingsChaptersAndButtons()
         {
-            Live.langs = WallLanguageRule.Of("pt", "en");
+            Session.Config.langs = WallLanguageRule.Of("pt", "en");
             yield return OpenFull("lamp");
             Assert.AreEqual("Em vídeo", Sheet.Stack.HeadingOf(Inline).text);
             Assert.AreEqual("Capítulo a capítulo", Sheet.Stack.HeadingOf(Teaser).text);

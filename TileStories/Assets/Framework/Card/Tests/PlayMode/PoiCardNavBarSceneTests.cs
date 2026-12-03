@@ -44,21 +44,21 @@ namespace TileStories.Tests
         }
 
         // The bar as `look` sets it on the framework's default (and the card's other settings as `card` sets them), pushed to the running card
-        private IEnumerator Push(System.Action<CardNavBarSettings> look, System.Action<CardSettings> card = null)
+        private IEnumerator Push(System.Action<CardNavBarSettings> look, System.Action<WallConfigData> wall = null)
         {
             var copy = ConfigCopy();
             copy.card_settings.navigation.bar = new CardNavBarSettings();
             look?.Invoke(copy.card_settings.navigation.bar);
-            card?.Invoke(copy.card_settings);
+            wall?.Invoke(copy);
             CardHost.Of(Session).ApplyCardSettings(copy);
             yield return CardTestInput.UntilSettled(Sheet, 0.3f);
         }
 
         // The Ribeira Palace's card at Full, scrolled to the top (the hero), the bar as `look` sets it on the framework's default
-        private IEnumerator Open(System.Action<CardNavBarSettings> look = null, System.Action<CardSettings> card = null)
+        private IEnumerator Open(System.Action<CardNavBarSettings> look = null, System.Action<WallConfigData> wall = null)
         {
             CardTestInput.HoldTheWallStill(Sheet);
-            yield return Push(look, card);
+            yield return Push(look, wall);
             // - a card already open on the point is rebound by the push (selecting it again would close it)
             if (!Sheet.IsOpen || Card.ShownPoiId != Painting) SelectionEventBus.Select(Painting);
             yield return CardTestInput.UntilSettled(Sheet);
@@ -923,7 +923,7 @@ namespace TileStories.Tests
 
             foreach (var (language, words) in new[] { ("pt", "Mostra-me onde fica"), ("en", "Show me where it is") })
             {
-                yield return Open(b => b.sticky_action = CardOptions.NavBarStickyShown, c => c.langs = WallLanguageRule.Of(language, "en"));
+                yield return Open(b => b.sticky_action = CardOptions.NavBarStickyShown, w => w.langs = WallLanguageRule.Of(language, "en"));
                 var footer = Stack.BoundViews.OfType<ActionsBlockView>().Single(v => Stack.SlotOf(v).parent == Stack.Footer);
                 Assert.AreEqual(words, footer.Actions.Single().Label.text, language + ": the pinned footer says the action's words");
                 Assert.AreEqual(words, Stack.BoundViews.OfType<ShowOnWallBlockView>().Single().ButtonLabel.text, language + ": the Show On Wall block the same");

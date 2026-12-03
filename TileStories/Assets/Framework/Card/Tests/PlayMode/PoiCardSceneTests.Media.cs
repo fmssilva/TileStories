@@ -25,7 +25,7 @@ namespace TileStories.Tests
             StringAssert.Contains("framework's own default media", zoom.Caption.text);
 
             SelectionEventBus.Clear();
-            LiveSettings.langs = WallLanguageRule.Of("pt", "en");
+            Session.Config.langs = WallLanguageRule.Of("pt", "en");
             yield return OpenFull("lamp_military");
             var zoomPt = Sheet.Stack.BoundViews.OfType<ZoomImageBlockView>().Single();
             StringAssert.Contains("própria desta parede", zoomPt.Caption.text, "the caption's own Portuguese, real accents");

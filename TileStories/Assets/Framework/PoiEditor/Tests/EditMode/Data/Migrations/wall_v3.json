@@ -1,0 +1,23 @@
+{
+  "format": "wall",
+  "version": 3,
+  "on_wall": {
+    "uses": [
+      {
+        "cue": "step",
+        "place": "lamp"
+      },
+      {
+        "cue": "time",
+        "place": "camera"
+      }
+    ]
+  },
+  "spots": [
+    {
+      "id": "door",
+      "stand_m": 2.5
+    }
+  ],
+  "wall_id": "living_room"
+}

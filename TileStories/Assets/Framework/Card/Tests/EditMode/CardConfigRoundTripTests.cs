@@ -90,7 +90,7 @@ namespace TileStories.Editor.Tests
             var s = loaded.card_settings;
             Assert.IsNotNull(s);
             Assert.IsTrue(s.enabled, "the card is on by default");
-            CollectionAssert.AreEqual(new[] { "en", "pt" }, WallLanguageRule.Codes(s.langs), "English first (the fallback), then Portuguese");
+            CollectionAssert.AreEqual(new[] { "en", "pt" }, WallLanguageRule.Codes(loaded.langs), "English first (the fallback), then Portuguese");
             Assert.AreEqual("", s.media_resources_path);
             Assert.AreEqual(CardOptions.StopPeek, s.container.open_stop, "opens at peek, never auto-expanded");
             Assert.AreEqual(0.40f, s.container.half_max_ratio, 1e-6);

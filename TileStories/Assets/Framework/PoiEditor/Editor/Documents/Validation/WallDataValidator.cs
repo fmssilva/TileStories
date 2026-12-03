@@ -196,7 +196,7 @@ namespace TileStories.Editor
         // V7: each word cell's language is one of the wall's languages (named by its place, or its file)
         private static void CheckLanguages(WallConfigData config, SortedDictionary<string, JsonObject> files, List<WallDataFinding> findings)
         {
-            var languages = new HashSet<string>(WallLanguageRule.Codes(config.card_settings?.langs));
+            var languages = new HashSet<string>(WallLanguageRule.Codes(config.langs));
             foreach (var file in files)
             {
                 var unknown = new SortedSet<string>(StringComparer.Ordinal);

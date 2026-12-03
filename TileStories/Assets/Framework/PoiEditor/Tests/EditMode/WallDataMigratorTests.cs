@@ -63,7 +63,7 @@ namespace TileStories.Editor.Tests
 
         // Each family's version from the one table: the wall at 2 (its languages' record), the words at 2 (word entries), the card's
         // texts' five families at 2 (word cells: place, card, card-library, terms, markers), every other config family at 1
-        private static readonly string[] AtTwo = { "wall", "words", "place", "card", "card-library", "terms", "markers" };
+        private static readonly string[] AtTwo = { "words", "place", "card", "card-library", "terms", "markers" };
 
         [Test]
         public void EveryConfigFamily_HasItsOwnVersion_FromTheTable()
@@ -71,7 +71,8 @@ namespace TileStories.Editor.Tests
             foreach (var family in WallRegistrations.ConfigFamilies)
                 Assert.AreEqual(WallRegistrations.VersionOf(family.Id), family.Version, family.Id);
             foreach (string id in AtTwo) Assert.AreEqual(2, WallRegistrations.VersionOf(id), id);
-            CollectionAssert.AreEqual(new[] { 1 }, WallRegistrations.ConfigFamilies.Where(f => !AtTwo.Contains(f.Id)).Select(f => f.Version).Distinct().ToList(), "no other family is bumped");
+            Assert.AreEqual(3, WallRegistrations.VersionOf("wall"), "wall: its languages moved in the model, two Lab keys renamed (M3b)");
+            CollectionAssert.AreEqual(new[] { 1 }, WallRegistrations.ConfigFamilies.Where(f => f.Id != "wall" && !AtTwo.Contains(f.Id)).Select(f => f.Version).Distinct().ToList(), "no other family is bumped");
             Assert.Throws<ArgumentException>(() => WallRegistrations.VersionOf("nobody"), "a family the table does not hold has no version");
         }
 
@@ -86,6 +87,21 @@ namespace TileStories.Editor.Tests
             var none = WallDataMigrator.Migrate((JsonObject)JsonTree.Parse("{\"format\": \"wall\", \"version\": 1, \"wall_id\": \"w\"}"), "wall", 1, 2);
             Assert.IsNull(none.Get("langs"), "no languages: the framework's two, no key");
             Assert.AreEqual(2, WallDataStore.VersionOf(none));
+        }
+
+        // wall 2 -> 3 (the registered step): the languages moved in the model only, so the file keeps `langs`; a planted on-wall cue
+        // `tour_step` reads `step` and a spot's `standM` reads `stand_m`, every other member as it was; the LivingRoom's own file (no
+        // such keys) changes by its version alone
+        [Test]
+        public void TheWallsLabKeys_V2ToV3_IsTheFrozenFixture_ByteForByte()
+        {
+            string v2 = File.ReadAllText(Path.Combine(Fixtures, "wall_v2_keys.json"));
+            string v3 = File.ReadAllText(Path.Combine(Fixtures, "wall_v3.json"));
+            Assert.AreEqual(v3, JsonTree.Canonical(WallDataMigrator.Migrate((JsonObject)JsonTree.Parse(v2), "wall", 2, 3)));
+            string living = File.ReadAllText(Path.Combine(Fixtures, "wall_v2.json"));
+            Assert.AreEqual(living.Replace("\"version\": 2", "\"version\": 3"),
+                JsonTree.Canonical(WallDataMigrator.Migrate((JsonObject)JsonTree.Parse(living), "wall", 2, 3)), "langs stays where it is");
+            Assert.AreEqual(3, TileStories.Wall.WallRegistrations.VersionOf("wall"));
         }
 
         // words 1 -> 2 (the registered step): each `{key, text: [{lang, value}]}` becomes a word entry `{key, cells: [{key: lang,

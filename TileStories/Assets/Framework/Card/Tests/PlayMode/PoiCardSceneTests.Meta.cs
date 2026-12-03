@@ -15,7 +15,7 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator TheLamp_Sources_ListAndVerified_InTheCardsLanguage()
         {
-            LiveSettings.langs = WallLanguageRule.Of("pt", "en");
+            Session.Config.langs = WallLanguageRule.Of("pt", "en");
             yield return OpenFull("lamp");
             var sources = Sheet.Stack.BoundViews.OfType<SourcesBlockView>().ToList();
             Assert.AreEqual(2, sources.Count, "list and with_confidence");

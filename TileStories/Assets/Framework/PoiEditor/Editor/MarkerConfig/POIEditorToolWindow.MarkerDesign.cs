@@ -106,7 +106,7 @@ namespace TileStories.Editor
         // second language. Drawing never writes: an entry is created by typing and removed when its cell is emptied.
         private void DrawCategoryNamesPerLanguage()
         {
-            var languages = WallLanguageRule.Codes(_config.card_settings?.langs);
+            var languages = WallLanguageRule.Codes(_config.langs);
             if (languages == null || languages.Count < 2) return;
             EditorGUILayout.Space(4f);
             DrawEditorRow(out float headerWidth, out _, IndentLevel1);

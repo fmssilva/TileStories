@@ -211,7 +211,7 @@ namespace TileStories.Card
                 category_styles = new List<CategoryStyleEntry> { new() { key = CategoryKey, label = "Civic Buildings" } },
                 hierarchy_levels = new List<HierarchyLevelEntry> { new() { key = LevelKey, level_name = "Landmark" } },
             };
-            config.card_settings.langs = WallLanguageRule.Of("en");
+            config.langs = WallLanguageRule.Of("en");
             // - the markers' Outline Types, per type with the stock colours (an empty colour = the framework ramp)
             config.marker_outline_mode = "per_type";
             config.outline_levels = new List<OutlineLevelEntry>

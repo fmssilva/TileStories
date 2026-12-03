@@ -103,7 +103,7 @@ namespace TileStories.LivingRoom.Tests
             word.cells.First(c => c.key == "en").value = "Mobile phone";
             yield return OpenFull("lamp");
             Assert.AreEqual("Mobile phone", SizeView().ObjectName.text, "the wall's wording beats the app's on the real card");
-            CardHost.Of(Session).CardSettings.langs = WallLanguageRule.Of("pt", "en");
+            Session.Config.langs = WallLanguageRule.Of("pt", "en");
             yield return OpenFull("lamp_military");
             yield return OpenFull("lamp");
             Assert.AreEqual("Telem\u00f3vel", SizeView().ObjectName.text, "the wall reworded English only: Portuguese keeps the app's word");
@@ -112,7 +112,7 @@ namespace TileStories.LivingRoom.Tests
         [UnityTest]
         public IEnumerator InPortuguese_TheHeadingAndTheCaptionFollowTheCardsLanguage()
         {
-            CardHost.Of(Session).CardSettings.langs = WallLanguageRule.Of("pt", "en");
+            Session.Config.langs = WallLanguageRule.Of("pt", "en");
             yield return OpenFull("lamp");
             var size = SizeView();
             yield return ScrollTo(size);

@@ -336,6 +336,18 @@ namespace TileStories.Tests
             Assert.AreEqual(30f, _poi.editor_rotation_z_deg, 1e-3f);
         }
 
+        // In Play a stand-in faces the camera: its rotation is never written into the place's facing, even in wall_fixed
+        [Test]
+        public void InPlay_AStandInsRotation_IsNeverTheAuthoredFacing()
+        {
+            _marker.localRotation = Quaternion.Euler(10f, 20f, 30f);
+            Assert.IsFalse(_window.ProcessMarkerTransformEdit(_poi, _marker, true, "wall_fixed", true, out _, playing: true), "wall_fixed in Play: no edit");
+            Assert.IsFalse(_window.ProcessMarkerTransformEdit(_poi, _marker, false, null, true, out _, playing: true), "no preview in Play: no edit");
+            Assert.AreEqual(0f, _poi.editor_rotation_deg);
+            Assert.AreEqual(0f, _poi.editor_rotation_x_deg);
+            Assert.AreEqual(0f, _poi.editor_rotation_z_deg);
+        }
+
         [Test]
         public void VerifiedLock_UnderWallFixedPreview_StillRevertsGizmoRotation()
         {

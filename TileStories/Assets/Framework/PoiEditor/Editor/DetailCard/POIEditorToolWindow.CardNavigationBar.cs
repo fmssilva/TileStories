@@ -312,7 +312,7 @@ namespace TileStories.Editor
         // The wall's languages, the first one first ("en" for a wall that lists none)
         private List<string> WallLanguages()
         {
-            var languages = WallLanguageRule.Codes(_config.card_settings?.langs);
+            var languages = WallLanguageRule.Codes(_config.langs);
             return languages != null && languages.Count > 0 ? languages : new List<string> { "en" };
         }
     }

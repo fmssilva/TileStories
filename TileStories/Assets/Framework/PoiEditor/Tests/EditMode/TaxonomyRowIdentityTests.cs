@@ -275,7 +275,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator CategoryNamePerLanguage_RealTyping_NamesTheChipInThatLanguageOnly_AndEmptyingTheCellFallsBackToTheLabel()
         {
             var config = NewConfig();
-            config.card_settings.langs = WallLanguageRule.Of("en", "pt");
+            config.langs = WallLanguageRule.Of("en", "pt");
             config.category_styles.Add(new CategoryStyleEntry { key = "royal", label = "Royal Government", icon_key = "unknown", search_keywords = new List<string>() });
             config.pois.Add(new POIData { id = "poi_1", name = "Palace", category = "royal" });
             _window = new PoiEditorWindowHost(config, "_showGlobalMarker");
@@ -303,7 +303,7 @@ namespace TileStories.Editor.Tests
             yield return _window.PressUndo();
             Assert.AreEqual("Governo Real", POIEditorToolWindow.LanguageEntryValue(_window.Config.category_styles[0].label_by_language, "pt"), "Ctrl+Z brings the name back");
 
-            _window.Config.card_settings.langs = WallLanguageRule.Of("en");
+            _window.Config.langs = WallLanguageRule.Of("en");
             _window.ScreenRects.Clear();
             yield return _window.WaitForRepaint();
             Assert.IsFalse(_window.ScreenRects.Keys.Any(k => k.StartsWith("Category name")), "a one-language card shows no names-per-language table");

@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using TileStories.Data;
+using TileStories.Services;
 using TileStories.Find;
 using TileStories.Wall;
 
@@ -16,6 +17,8 @@ namespace TileStories.Card
 
         // The POI Detail Card's wall settings (_3.1); PoiCardHost reads them on every selection
         public CardSettings CardSettings => _session != null ? _session.Config?.card_settings : null;
+        // The running wall's languages (8.1): the card's fallback and the synthesized header's cells
+        public WallLanguages Languages => _session != null ? _session.Config?.langs : null;
 
         // Raised when the Detail Card's settings or any POI's card were swapped on the running wall (ApplyCardSettings): the open card rebinds
         public event Action CardSettingsChanged;
@@ -32,12 +35,13 @@ namespace TileStories.Card
 
         // Swap in new Detail Card settings and every POI's own card on a running wall (a live edit in the POI Editor): the wall's card
         // settings are replaced and each running POI takes its `card` from `source`, then the open card (PoiCardHost) rebinds. `source` is
-        // the caller's own copy, never the authoring object. Nothing else of a POI changes: not its id, name, category, summary or keywords.
+        // the caller's own copy, never the authoring object. The wall's languages come with them (the card's fallback). Nothing else of a POI changes: not its id, name, category, summary or keywords.
         public void ApplyCardSettings(WallConfigData source)
         {
             var config = _session.Config;
             if (config == null || source == null) return;
             config.card_settings = source.card_settings ?? new CardSettings();
+            config.langs = source.langs ?? new WallLanguages();
             foreach (var poi in config.pois) TakeCardFrom(poi, source);
             // - the card reads the POIs the markers run (FindHost.SearchPois): the wall's own points, but a demo may run its own
             foreach (var poi in FindHost.Of(_session).SearchPois) TakeCardFrom(poi, source);

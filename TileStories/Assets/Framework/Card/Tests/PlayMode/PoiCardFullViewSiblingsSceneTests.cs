@@ -87,8 +87,8 @@ namespace TileStories.Tests
         private IEnumerator UseLanguage(string language)
         {
             var copy = ConfigCopy();
-            _shippedLanguages ??= new List<string>(WallLanguageRule.Codes(ConfigCopy().card_settings.langs));
-            copy.card_settings.langs = language == "en" ? WallLanguageRule.Of(_shippedLanguages) : WallLanguageRule.Of(language, "en");
+            _shippedLanguages ??= new List<string>(WallLanguageRule.Codes(ConfigCopy().langs));
+            copy.langs = language == "en" ? WallLanguageRule.Of(_shippedLanguages) : WallLanguageRule.Of(language, "en");
             CardHost.Of(Session).ApplyCardSettings(copy);
             yield return CardTestInput.Settle(0.3f);
         }

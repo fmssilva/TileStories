@@ -51,8 +51,8 @@ namespace TileStories.Editor.Tests
         [Test]
         public void TheHeaderMadeFromTheName_HasALanguageCellForEveryWallLanguage()
         {
-            var settings = new CardSettings { langs = WallLanguageRule.Of("pt", "en") };
-            var header = BlockStackBuilder.HeaderFromNameAndSummary(new POIData { id = "p", name = "The keep", summary = "Tall" }, settings);
+            var languages = WallLanguageRule.Of("pt", "en");
+            var header = BlockStackBuilder.HeaderFromNameAndSummary(new POIData { id = "p", name = "The keep", summary = "Tall" }, languages);
             var title = header.fields.Single(f => f.key == BlockStackBuilder.HeaderTitleField).text;
             CollectionAssert.AreEqual(new[] { "pt", "en" }, title.Select(c => c.key));
             foreach (string lang in new[] { "pt", "en" })

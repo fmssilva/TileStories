@@ -302,7 +302,7 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator TheFirstLanguage_IsTheOneShown()
         {
-            LiveSettings.langs = WallLanguageRule.Of("pt", "en");
+            Session.Config.langs = WallLanguageRule.Of("pt", "en");
             yield return Select("lamp");
             Assert.AreEqual("Castelo de São Jorge", Header.TitleText);
             Assert.AreEqual("Castelo medieval e paço real", Header.SubtitleText);
@@ -324,7 +324,7 @@ namespace TileStories.Tests
             Assert.AreEqual("Close", Sheet.CloseButton.tooltip, "framework English");
 
             SelectionEventBus.Clear();
-            LiveSettings.langs = WallLanguageRule.Of("pt", "en");
+            Session.Config.langs = WallLanguageRule.Of("pt", "en");
             yield return Select("lamp");
             Assert.AreEqual("Fechar", Sheet.CloseButton.tooltip, "framework Portuguese for a Portuguese card");
 
@@ -433,7 +433,7 @@ namespace TileStories.Tests
             yield return Capture("Card_Lamp_Full_Headings");
 
             SelectionEventBus.Clear();
-            LiveSettings.langs = WallLanguageRule.Of("pt", "en");
+            Session.Config.langs = WallLanguageRule.Of("pt", "en");
             yield return OpenFull("lamp");
             Assert.AreEqual("Como está hoje", Sheet.Stack.HeadingOf(Sheet.Stack.BoundViews[1]).text, "the Portuguese heading");
             Assert.AreEqual("Lado a lado", Sheet.Stack.HeadingOf(Sheet.Stack.BoundViews.OfType<ComparePointsBlockView>().Single()).text,

@@ -12,6 +12,8 @@ namespace TileStories.Data
         public string wall_id;
         public string wall_name;
         public int immersal_map_id;
+        // The wall's languages (8.1 Languages): every text is authored in them; the first is the fallback
+        public WallLanguages langs = new();
 
         // "circle" / "rounded_square" / "hexagon" / "diamond" / "star" / "none". A file without it loads the
         // framework default (MarkerVisualsParser.DefaultShape), the same in the Editor and at runtime.

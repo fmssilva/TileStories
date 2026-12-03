@@ -60,6 +60,7 @@ namespace TileStories.Editor
             new Dictionary<(string Family, int From), MigrationStep>
             {
                 [("wall", 1)] = WallLanguagesToRecord.Apply,
+                [("wall", 2)] = WallLabKeysRenamed.Apply,
                 [("words", 1)] = WallWordsToCells.Apply,
                 [(WallDataFileMap.PlaceFamily, 1)] = LocalizedListsToCells.Apply,
                 [("card", 1)] = LocalizedListsToCells.Apply,
@@ -114,6 +115,33 @@ namespace TileStories.Editor
                 var langs = new JsonObject();
                 langs.Set("list", list);
                 output.Set("langs", langs);
+            }
+            return output;
+        }
+    }
+
+    // wall 2 -> 3: the wall's languages moved in the model only (card_settings.langs -> WallConfigData.langs; the file key `langs`
+    // stays), and two Lab-shaped keys take the data's names at any depth: an on-wall cue `"tour_step"` -> `"step"`, a spot's `standM`
+    // -> `stand_m` (its default reach). Every other member is kept as it is, in its place
+    public static class WallLabKeysRenamed
+    {
+        public static JsonObject Apply(JsonObject doc, string family, MigrationContext context) => (JsonObject)Walk(doc);
+
+        // A node with the two renames applied below it
+        private static JsonNode Walk(JsonNode node)
+        {
+            if (node is JsonArray list)
+            {
+                var walked = new JsonArray();
+                walked.Items.AddRange(list.Items.Select(Walk));
+                return walked;
+            }
+            if (!(node is JsonObject o)) return node;
+            var output = new JsonObject();
+            foreach (var member in o.Members)
+            {
+                if (member.Key == "cue" && member.Value is JsonString cue && cue.Value == "tour_step") output.Set("cue", new JsonString("step"));
+                else output.Set(member.Key == "standM" ? "stand_m" : member.Key, Walk(member.Value));
             }
             return output;
         }

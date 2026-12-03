@@ -177,7 +177,7 @@ namespace TileStories.Tests
         {
             var entry = CardGalleryDefinitions.All[IndexOf(HeaderEntryNames[0])];
             var wall = CardGalleryDefinitions.Taxonomy();
-            wall.card_settings.langs = WallLanguageRule.Of("en");
+            wall.langs = WallLanguageRule.Of("en");
             _harness.ShowPoi(CardGalleryDefinitions.Poi(entry), wall, entry.Viewer, entry.Stop);
             yield return CardTestInput.Settle();
 

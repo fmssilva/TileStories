@@ -18,8 +18,6 @@ namespace TileStories.Data
     {
         // Master switch: off = selection still works, no card opens
         public bool enabled = true;
-        // Language codes every localized field is authored in; the first one is the fallback
-        public WallLanguages langs = new();
         // Resources-relative folder holding this wall's card media (images, audio...), e.g. "LivingRoom/CardMedia".
         // An Asset field stores a path under it. Empty = the wall has no card media yet.
         public string media_resources_path = "";

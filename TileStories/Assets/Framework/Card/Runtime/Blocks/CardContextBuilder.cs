@@ -16,7 +16,7 @@ namespace TileStories.Card
         public static bool NeedsMediaSource(string currentRoot, CardSettings settings) =>
             currentRoot == null || currentRoot != (settings?.media_resources_path ?? "").Trim().Trim('/');
 
-        // The context of one card: `hostParts` holds what the host owns (Media, MarkerLook, State, Events, Services and the four owners) and
+        // The context of one card: `hostParts` holds what the host owns (Media, MarkerLook, State, Events, Services, the four owners, Languages) and
         // gets the point, the wall's settings, `language` and `audience` (none: the framework's default visitor's), and the words
         // (`words`: the framework's table, read under this wall's own wording, in `language` for `audience`) and the glossary. The
         // same object comes back, completed.
@@ -28,6 +28,8 @@ namespace TileStories.Card
             context.Poi = poi;
             context.Taxonomy = taxonomy;
             context.Settings = settings;
+            // - the host's languages win (the running wall's): the taxonomy may be a trimmed copy taken at load
+            context.Languages = context.Languages ?? taxonomy?.langs ?? new WallLanguages();
             context.Language = language;
             // - a host with no visitor profile (a gallery, a test) reads the framework's default visitor's cells
             context.Audience = string.IsNullOrEmpty(audience) ? new ProfilesDefinition().default_audience : audience;

@@ -1,3 +1,16 @@
+# Plan tracker: Unity block M3b -- Wall · Os donos dos dados: design e linguas, simbolos fora de Resources, nomes em celulas (branch unity/m2-services; no git)
+
+Stop order 0 -> 2 -> 4 -> 1 -> 3 -> 5. Versions today: wall 2, markers 2, place 2 (M2a5 bumps not done).
+
+- [x] 0 GATE: MCP, compile, before prints (16 Game view: phone + tablet-L x Premium light + Playful dark x EN/PT x wall/card) + POI Editor Places
+- [x] 2 langs: WallConfigData.langs (file key langs unchanged), CardSettings.langs gone, wall 2 -> 3 (WallLabKeysRenamed: tour_step -> step, standM -> stand_m), pair wall_v2_keys / wall_v3, LivingRoom wall.json re-saved (version only)
+- [x] carried: in Play a stand-in's rotation is never the place's facing (ProcessMarkerTransformEdit playing)
+- [x] 2 walk after = before (16 pairs, text identical; diffs = hero pan + marker pulse); full EditMode, 4 card PlayMode fixtures, CardSmoke green after fixes (card context took the trimmed copy's langs: fixed)
+- [ ] 4 names in cells (markers 2 -> 3, place 2 -> 4): not started (budget)
+- [ ] 1 app_design -> record family app.design: not started
+- [ ] 3 symbols + map under Content/: not started
+- [ ] 5 Identity rows on cells: not started (needs 4)
+
 # Plan tracker: Unity block M2bE part 3 -- AppShell · A entrada nova (fecho): a voz do Azu, o movimento, o tablet deitado, os testes de cena (branch unity/m2-services; no git)
 
 Stop order 1 -> 5 -> 3 -> 4 -> 2 -> 6.

@@ -5,7 +5,7 @@ using TileStories.Services;
 
 namespace TileStories.Wall
 {
-    // The wall's languages (8.1, card_settings.langs, a WallLanguages record) as their readers ask them. Pure: the record is an
+    // The wall's languages (8.1, WallConfigData.langs, a WallLanguages record) as their readers ask them. Pure: the record is an
     // argument; Services' rules take the plain values this gives (LanguageRule.Resolve takes Options, the fallback, OpensIn, Near).
     public static class WallLanguageRule
     {

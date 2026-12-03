@@ -426,7 +426,7 @@ namespace TileStories.Tests
             foreach (string language in new[] { "en", "pt" })
             {
                 SelectionEventBus.Clear();
-                CardHost.Of(Session).CardSettings.langs = WallLanguageRule.Of(language, "en");
+                Session.Config.langs = WallLanguageRule.Of(language, "en");
                 yield return OpenFull("lamp");
                 var strings = new CardStrings(AppWords.Table.WithWall(CardHost.Of(Session).CardSettings.strings), language, AppWords.Audience);
                 string placeWords = strings.Get(CardStrings.Keys.PlaceInArButton), removeWords = strings.Get(CardStrings.Keys.PlaceInArRemove), placedLine = strings.Get(CardStrings.Keys.PlaceInArPlaced);

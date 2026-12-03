@@ -36,7 +36,7 @@ namespace TileStories.Editor
         // field says where its pick leads from it)
         private void DrawBlockFields(BlockInstanceData block, BlockKindDefinition definition, int blockIndex, POIData poi, BlockStackBuilder.Result built)
         {
-            var languages = WallLanguageRule.Codes(_config.card_settings?.langs);
+            var languages = WallLanguageRule.Codes(_config.langs);
             if (languages == null || languages.Count == 0)
             {
                 EditorGUILayout.HelpBox(CardNoLanguageNote, MessageType.Warning);

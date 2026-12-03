@@ -168,14 +168,14 @@ namespace TileStories.Tests
         {
             UseMemoryState();
             yield return OpenFull("lamp");
-            yield return Push(c => c.card_settings.langs = WallLanguageRule.Of("en"));
+            yield return Push(c => c.langs = WallLanguageRule.Of("en"));
             Assert.AreEqual(DisplayStyle.Flex, Sheet.SettingsButton.resolvedStyle.display, "one language: the mode is still a choice, Aa stays");
             yield return CardTestInput.Tap(Sheet.SettingsButton.panel, Sheet.SettingsButton.worldBound.center);
             yield return null;
             Assert.AreEqual(DisplayStyle.None, Sheet.Settings.Choice("en").parent.parent.resolvedStyle.display, "no Language group to choose in");
             Sheet.Overlay.Close();
 
-            yield return Push(c => c.card_settings.langs = WallLanguageRule.Of("en", "pt"));
+            yield return Push(c => c.langs = WallLanguageRule.Of("en", "pt"));
             yield return CardTestInput.TapNextLanguage(Sheet);
             Assert.AreEqual("Fechar", Sheet.CloseButton.tooltip, "two again: the language is a choice again, live");
         }
@@ -185,7 +185,7 @@ namespace TileStories.Tests
         {
             UseMemoryState();
             // - Portuguese first: it is the fallback now, and the chip offers English
-            CardHost.Of(Session).CardSettings.langs = WallLanguageRule.Of("pt", "en");
+            Session.Config.langs = WallLanguageRule.Of("pt", "en");
             yield return OpenFull("lamp");
             Assert.AreEqual("Fechar", Sheet.CloseButton.tooltip, "precondition: the first language is Portuguese");
             yield return Push(c => SetHeading(Facts(c), ("en", "English only"), ("es", "Solo espanol")));

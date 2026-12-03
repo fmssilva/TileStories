@@ -60,7 +60,7 @@ namespace TileStories.Guide
 
             // - the visitor's language (no profile service: the wall's fallback)
             string lang = AppProfile.Service?.Language.Lang;
-            if (string.IsNullOrEmpty(lang)) lang = WallLanguageRule.Fallback(config.card_settings.langs);
+            if (string.IsNullOrEmpty(lang)) lang = WallLanguageRule.Fallback(config.langs);
             string audience = AppProfile.Service?.Resolved.Options.Audience ?? "";
             string name = AppWords.Table.WithWall(config.card_settings.strings).Get(CardStrings.Keys.MascotCalled, lang, audience);
             Line = TourLineRule.Says(place.tour.steps[0], lang, audience, name);

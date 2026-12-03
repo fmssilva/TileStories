@@ -195,13 +195,13 @@ namespace TileStories.Card
             // - the visitor's language, resolved once for the app (no profile service: the wall's fallback)
             var service = AppProfile.Service;
             string language = service != null ? service.Language.Lang : "";
-            if (language == "") language = WallLanguageRule.Fallback(settings.langs);
+            if (language == "") language = WallLanguageRule.Fallback(CardHost.Of(wallSession).Languages);
             _shownLanguage = language;
             // - what the visitor is shown: their audience and Depth (no profile: every block)
             var visitor = service?.Resolved.Options.ToScope(language);
             _shownAudience = visitor?.Audience ?? "";
             _shownLength = visitor?.Length ?? "";
-            var stack = BlockStackBuilder.Build(poi, settings, BlockRegistry.Shared, FindHost.Of(wallSession).SearchPois, visitor);
+            var stack = BlockStackBuilder.Build(poi, settings, BlockRegistry.Shared, FindHost.Of(wallSession).SearchPois, visitor, CardHost.Of(wallSession).Languages);
             if (Application.isEditor || Debug.isDebugBuild)
                 foreach (var skipped in stack.Skipped) Debug.LogWarning(CardContextBuilder.SkipWarning(poiId, skipped));
 
@@ -212,7 +212,7 @@ namespace TileStories.Card
             var hostParts = new BlockBindContext
             {
                 Media = Media, MarkerLook = wallSession.MarkerLook, State = StateOfThisWall(), Events = Events, Services = Services,
-                Audio = Audio, Video = Video, Preview = Preview, ArPlacement = ArPlacement,
+                Audio = Audio, Video = Video, Preview = Preview, ArPlacement = ArPlacement, Languages = CardHost.Of(wallSession).Languages,
             };
             var context = CardContextBuilder.Build(hostParts, poi, FindHost.Of(wallSession).SearchConfig, settings, language,
                 AppWords.Table, _shownAudience);
