@@ -1,3 +1,13 @@
+# Plan tracker: Unity block M2b2 -- AppShell: consentimento e Ola (branch unity/m2-services; no git) -- STOPPED on budget, handed off
+
+Brief: `_6.15_Foundation_Review/M2b_brief.md` "And now: Unity block M2b2" + the coordinator's step 0 (words). Parked files: `TileStories/TestEvidence/AppShell/M2b2_handoff/` (git-ignored).
+
+- [x] 0a Lab words imported from the committed CSV (1828 words; 5 new, 38 changed, 7 new orphans kept); word tests green
+- [x] 0b Wall words: `WallWordImportMenu` + `WallWordImportTests`; LivingRoom `words/card.json` holds the 7 wall words of `wall_words.csv`
+- [ ] 0c Start printed again (4 looks, phone portrait, EN + PT): not done
+- [ ] 1 The first pages' frame (`EntryPageView`): drafted, parked (never compiled); entry tokens patch and veil sprites parked
+- [ ] 2 The consent's page  - [ ] 3 Hello  - [ ] 4 The flow, wired  - [ ] 5 The gallery's pages, close
+
 # Plan tracker: Unity block M2b1 parte 2 -- AppShell: fechar o Start (branch unity/m2-services; no git)
 
 Brief: the part 2 hand-off (tasks 1-6) + `_6.15_Foundation_Review/M2b_brief.md` "And now: Unity block M2b1". Stop order 6 -> 4 -> 5 (never 1-3). Prints: `TileStories/TestEvidence/AppShell/M2b1b_*`.
@@ -105,3 +115,14 @@ Brief: `__AI_worker.md` "And now: Lab round L3d". Prints: `_4.2_TileStories_Lab/
 - [ ] 7 Tablet type scale app-wide (not started: budget; the entry and the consent step with --ts-fmt-type)
 - [ ] 8 Old reds and kit findings (not started: budget; test9l's Hello line updated to tu)
 - [~] Tests: test15q [path] added (+ MUTATE); the plan's files run as the lock allows: results in the report
+
+# Plan tracker: Lab round L3e -- Fechar o caminho (branch unity/m2-services; Lab paths only; no git)
+
+Brief: `__AI_worker.md` "And now: Lab round L3e". Prints: `_4.2_TileStories_Lab/design_review/l3e/`. Stopped early (budget decision); hand-off in the worker's report.
+
+- [x] GATE build 0
+- [x] 1 test15q [path] pack offer: the check was wrong (the [unprompted] dock check shows pack.offer first: "once a visit"); the test starts a new visit; MUTATE no longer aborts at the camera row; a pointer mutation added; the pack offer's PT line in tu
+- [ ] 2 L3d's unopened prints: reprinted to `design_review/l3e/` (a_*, f_*, classes), NOT opened or judged
+- [ ] 3 On tap in a landscape phone: baseline prints only (tap_land_a, tap_xl_a, tap_port_a, tap_tab_a), no code
+- [ ] 4 The wall welcome's question: baseline print only (doors_a), no code
+- [ ] 5 Tablet type scale - [ ] 6 Editor rows + index - [ ] 7 Old reds - [ ] 8 Kit findings (none started)

@@ -1434,7 +1434,7 @@ var LABSTR=[["tour_promise", "gd:i:quizpromise", "The quiz promise, after the in
  ["pbar_tip_noar", "s0bar", "The No AR button's tooltip.", "A phone without AR support (a stand-in, never in the app): the flat wall or Explore, as App › 1.3 › A phone without AR says", "Um telemóvel sem RA (um substituto, nunca na app): a parede plana ou Explorar, como diz App › 1.3 › Um telemóvel sem RA", "", "AR button tooltip"],
  ["main_flat", "ap:main", "The flat wall's small mark (a phone without AR): the wall is its flat copy, moved by a finger.", "Flat wall · drag to look around", "Parede plana · arraste para percorrer", "", "Flat wall mark"],
  ["pack_offer_title", "ml:offer", "The offer before the visit (once, after the consent, on Wi-Fi): its title.", "Take the visit with you?", "Levas a visita contigo?", "", "Offer · title"],
- ["pack_offer_line", "ml:offer", "The offer's line: {0} the visit pack's size.", "Download it now ({0}) and it works even without a network.", "Descarregue-a agora ({0}) e funciona mesmo sem rede.", "", "Offer · line"],
+ ["pack_offer_line", "ml:offer", "The offer's line: {0} the visit pack's size.", "Download it now ({0}) and it works even without a network.", "Descarrega-a agora ({0}) e funciona mesmo sem rede.", "", "Offer · line"],
  ["pack_offer_yes", "ml:offer", "The offer's Download.", "Download", "Descarregar", "", "Offer · download"],
  ["pack_offer_no", "ml:offer", "The offer's Not now (Settings › Downloads still has it).", "Not now", "Agora não", "", "Offer · not now"],
  ["settings_a_downloads", "s5settings", "Settings' area of the downloads.", "Downloads", "Transferências", "", "Area · Downloads"],

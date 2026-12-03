@@ -26,7 +26,7 @@
 // MUTATE=1: [unprompted] the manager ignores the system notices; [instruments] fbLog writes no line to the session's file;
 //           [formats] the format classes are never put on (every format draws the phone's portrait); [entry] no backdrop is drawn, Start's
 //           title is forced white and the consent's foot is pushed off the screen.
-//           [path] the wall has no words of its own, the camera's demo is not drawn, the ✦ keeps its wall place over the card, Explore never offers the camera, the pack offer stays over Explore.
+//           [path] the wall has no words of its own, the camera's demo is not drawn, the ✦ keeps its wall place over the card, Explore never offers the camera, the pack offer stays over Explore, the pointers are never fitted.
 const { chromium, labUrl } = require('./pw');
 (async () => {
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined && !cond ? '  ' + JSON.stringify(info).slice(0, 1600) : '')) };
@@ -259,7 +259,7 @@ const { chromium, labUrl } = require('./pw');
 
   // ----- [path] round L3d: the rest of the path (words, the camera's demo, the guide's place, Explore's camera row, the offer's surface, the pointers) -----
   const BASEP = 'if(G.gd.pages)gdPagesEnd("test",false);closeOverlays();tapClose();ui.device="phone_p";P.profile.lang="en";P.profile.style="premium";P.profile.audience="expert";P.profile.asked=true;P.profile.motion="reduced";G.gd.camPerm="allowed";LAB.noCamera=false;ui.packOffer=false;emit("profileChanged","test");goScreen("main",{stop:"closed",reset:true});renderPhone(false);';
-  if (MUT) await R('D.wall.words={};gdCamDemoPick=function(){return null};gbSpot=function(){return"wall"};exploreCamRefused=function(){return false};packOfferOnWall=function(){return!!ui.packOffer};""');
+  if (MUT) await R('D.wall.words={};gdCamDemoPick=function(){return null};gbSpot=function(){return"wall"};exploreCamRefused=function(){return false};packOfferOnWall=function(){return!!ui.packOffer};pointersFit=function(){};""');
   await R(BASEP + '""'); await W(300);
   const w1 = await J('({pt:withLang("pt",function(){return[TXT("gd_pg_hello"),TXT("gd_pg_how"),TXT("gd_pg_cam_t"),TXT("onb_style"),TXT("main_bar_you")]}),fw:[D.words.tx.gd_pg_hello.en,D.words.tx.start_eyebrow.en,D.words.tx.start_line.en,wordFor(D.words.tx.onb_title,"en","","fun"),D.words.tx.onb_eyebrow.en,D.words.tx.you_line.en].join(" | "),wall:TXT("start_eyebrow"),' +
     'aud:(function(){P.profile.style="playful";P.profile.audience="expert";var a=TXT("onb_title");P.profile.style="premium";P.profile.audience="fun";var b=TXT("onb_title");P.profile.audience="expert";return[a,b]})(),gone:["onb_title_fun","you_title_fun","you_hearts","you_stickers","you_saved_fun","you_h_fun","album_count_fun"].filter(function(k){return!!D.words.tx[k]})})');
@@ -283,12 +283,12 @@ const { chromium, labUrl } = require('./pw');
   await R(BASEP + 'G.gd.camPerm="denied";goScreen("explore",{stop:"closed",reset:true});renderPhone(false);fabLayer();""'); await W(400);
   const xp = await J('(function(){var B=' + boxOf + ',w=ph.querySelector(".gbtn-wrap"),h=ph.querySelector(".xp-h"),row=ph.querySelector("[data-xpcam]"),s=ph.querySelector(".xp .fd,.xp .fd-q");return{inHead:!!(w&&h&&h.contains(w)),azu:!!(w&&w.querySelector(".azfab")),row:!!row,first:!!(row&&s&&B(row).b<=B(s).t+1),words:row?row.textContent:""}})()');
   ok('[path] the camera refused: Explore\'s first row is Turn on the camera (over the search), the ✦ in the head\'s corner, no Azu over the rows', xp.inHead && !xp.azu && xp.row && xp.first && /Turn on the camera/.test(xp.words), xp);
-  await p.click('#ph [data-xpcam]'); await W(500);
+  if (xp.row) { await p.click('#ph [data-xpcam]'); await W(500); }
   const xp2 = await J('({pages:!!G.gd.pages,page:G.gd.pages&&G.gd.pages.run.join(),perm:G.gd.camPerm,demo:!!ph.querySelector(".gdpg-view,.gdpg-alert")})');
   ok('[path] a tap on it opens the camera\'s page again (the permission asked again)', xp2.pages && /^pg_camera/.test(xp2.page) && xp2.perm === 'ask' && xp2.demo, xp2);
   await R('gdPagesEnd("test",false);""');
-  await R(BASEP + 'P.packs={full:"none",offered:false};ui.fbx.consent=false;LAB.phone.net=null;packOfferShow();""'); await W(400);
-  const po = await J('(function(){var o=ph.querySelector(".pk-offer"),m=o&&(o.matches(".ts-message")?o:o.querySelector(".ts-message"));var a={on:!!o,sys:!!(m&&m.classList.contains("ts-message--system")),btns:o?o.querySelectorAll(".ts-btn").length:0};goScreen("explore",{stop:"closed",reset:true});renderPhone(false);a.onExplore=!!ph.querySelector(".pk-offer");goScreen("main",{stop:"closed",reset:true});renderPhone(false);a.back=!!ph.querySelector(".pk-offer");ui.packOffer=false;packOfferPaint();return a})()');
+  await R(BASEP + 'P.packs={full:"none",offered:false};ui.fbx.consent=false;LAB.phone.net=null;ui.unp.visit=null;window.t15qPack={may:unpromptedMayNow("pack.offer"),shown:packOfferShow()};""'); await W(400);
+  const po = await J('(function(){var o=ph.querySelector(".pk-offer"),m=o&&(o.matches(".ts-message")?o:o.querySelector(".ts-message"));var a={may:window.t15qPack,on:!!o,sys:!!(m&&m.classList.contains("ts-message--system")),btns:o?o.querySelectorAll(".ts-btn").length:0};goScreen("explore",{stop:"closed",reset:true});renderPhone(false);a.onExplore=!!ph.querySelector(".pk-offer");goScreen("main",{stop:"closed",reset:true});renderPhone(false);a.back=!!ph.querySelector(".pk-offer");ui.packOffer=false;packOfferPaint();return a})()');
   ok('[path] the pack offer is on the app\'s panel surface (never the system notices\' plate), with its two answers; it steps away over Explore and comes back with the wall', po.on && !po.sys && po.btns === 2 && !po.onExplore && po.back, po);
   await R(BASEP + 'ui.device="phone_l";ui.camX=.82;ui.camY=.5;ui.camZoom=1.1;renderPhone(false);""'); await W(500);
   const pt = await J('(function(){var B=' + boxOf + ',bar=ph.querySelector(".mn-bar"),bb=bar?B(bar):null,sl=parseFloat(themeVar("--ts-safe-left"))||0;return{bar:!!bb,n:ph.querySelectorAll(".mn-ptr").length,bad:[].filter.call(ph.querySelectorAll(".mn-ptr"),function(e){if(getComputedStyle(e).display==="none")return false;var r=B(e);return!e.classList.contains("placed")||r.l<sl||(bb&&r.r>bb.l)}).length}})()');
