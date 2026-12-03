@@ -1,0 +1,13 @@
+/* The system notices' dock: a column under the wall's search.
+   SystemNoticeDock (the Lab's .ts-sysdock--top): placed by AppNoticesHost under the search (its left, its width); its gap below the
+   search; the items start-aligned at their own width, a wide one (the banner) the dock's full width. Tokens only. */
+.app-notices__dock {
+    position: absolute;
+    left: var(--ts-space-4);
+    right: var(--ts-space-4);
+    margin-top: var(--ts-space-2);
+    flex-direction: column;
+    align-items: flex-start;
+}
+.app-notices__item { max-width: 100%; margin-bottom: var(--ts-space-2); }
+.app-notices__item.ts-message--wide { align-self: stretch; }

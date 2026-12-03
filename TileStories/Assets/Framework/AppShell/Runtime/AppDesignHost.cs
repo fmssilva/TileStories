@@ -11,7 +11,7 @@ namespace TileStories.AppShell
     // Applies the wall's app/design.json to the theme, the motion, the cues and bright light.
     // Applies the wall's app/design.json (AppDesignSettings) to the running app: the knobs' cells to ThemeController, the start style,
     // the motion level and Reduce Motion's transition through the visitor's profile (AppProfileHost.UseDesign: the style and the
-    // motion knob's option are the author's side of it), the UI cues to UiCueService, and bright light to the AR camera's BrightLightReader. It runs when a scene with
+    // motion knob's option are the author's side of it), the UI cues to UiCueService, bright light to the AR camera's BrightLightReader, and the app-state notices' look to TsNotice. It runs when a scene with
     // a wall loads, and again on each live push from the POI Editor (LivePlayModeDesignApplier).
     public static class AppDesignHost
     {
@@ -43,6 +43,7 @@ namespace TileStories.AppShell
             AppProfileHost.UseDesign(design);
             UiCueService.Apply(design.cues);
             BrightLightReader.Apply(design.bright_light);
+            TsNotice.UseLook(design.components != null ? design.components.notice : null);
         }
 
         // The knobs that hold cells, by knob; null when none does (every knob shows its style's own)

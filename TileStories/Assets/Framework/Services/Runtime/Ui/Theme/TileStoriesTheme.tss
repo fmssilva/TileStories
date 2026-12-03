@@ -15,6 +15,7 @@
 @import url("/Assets/Framework/Services/Runtime/Ui/Components/Media/Media.uss");
 @import url("/Assets/Framework/Services/Runtime/Ui/Components/Type/Type.uss");
 @import url("/Assets/Framework/AppShell/Runtime/Router/AppScreens.uss");
+@import url("/Assets/Framework/AppShell/Runtime/Notices/Notices.uss");
 @import url("/Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss");
 @import url("/Assets/Framework/AppShell/Runtime/Onboarding/Screen/Choose.uss");
 @import url("/Assets/Framework/AppShell/Runtime/Onboarding/Screen/Camera.uss");

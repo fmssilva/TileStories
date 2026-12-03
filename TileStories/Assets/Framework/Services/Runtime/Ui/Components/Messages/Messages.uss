@@ -5,19 +5,24 @@
 .ts-message {
     flex-direction: row;
     align-items: center;
-    padding: var(--ts-space-3) var(--ts-space-4);
-    border-top-left-radius: var(--ts-radius-m);
-    border-top-right-radius: var(--ts-radius-m);
-    border-bottom-left-radius: var(--ts-radius-m);
-    border-bottom-right-radius: var(--ts-radius-m);
+    min-height: var(--ts-touch-target);
+    padding: var(--ts-space-2) var(--ts-space-2) var(--ts-space-2) var(--ts-space-3);
+    border-top-left-radius: var(--ts-radius-s);
+    border-top-right-radius: var(--ts-radius-s);
+    border-bottom-left-radius: var(--ts-radius-s);
+    border-bottom-right-radius: var(--ts-radius-s);
     border-left-width: var(--ts-system-edge);
     border-left-color: var(--ts-system-info);
     background-color: var(--ts-system-bg);
 }
-.ts-message__words { font-size: var(--ts-size-caption); -unity-font-style: bold; color: var(--ts-system-ink); white-space: normal; flex-shrink: 1; padding: 0; margin: 0; }
+.ts-message__text { flex-grow: 1; flex-shrink: 1; flex-direction: column; justify-content: center; }
+.ts-message__words { font-size: var(--ts-size-chip); -unity-font-style: bold; color: var(--ts-system-ink); white-space: normal; flex-shrink: 1; padding: 0; margin: 0; }
+.ts-message__sub { font-size: var(--ts-size-eyebrow); -unity-font-style: normal; color: var(--ts-system-ink-2); white-space: normal; padding: 0; margin: var(--ts-space-1) 0 0 0; }
+.ts-message__sub--none { display: none; }
 .ts-message__status {
     width: var(--ts-dot-size);
     height: var(--ts-dot-size);
+    flex-shrink: 0;
     margin-right: var(--ts-space-3);
     border-top-left-radius: var(--ts-radius-round);
     border-top-right-radius: var(--ts-radius-round);
@@ -25,13 +30,43 @@
     border-bottom-right-radius: var(--ts-radius-round);
     background-color: var(--ts-system-info);
 }
+.ts-message--icon > .ts-message__status { display: none; }
+.ts-message__icon { display: none; flex-shrink: 0; align-items: center; justify-content: center; margin-right: var(--ts-space-3); }
+.ts-message--icon > .ts-message__icon { display: flex; }
+.ts-message__icon > .ts-icon { width: var(--ts-icon-size); height: var(--ts-icon-size); color: var(--ts-system-info); }
+.ts-message__acts { flex-direction: row; flex-shrink: 0; align-items: center; margin-left: var(--ts-space-2); }
+.ts-message__acts--none { display: none; }
+.ts-message__act { min-height: var(--ts-touch-target); }
 .ts-message--warn { border-left-color: var(--ts-system-warn); }
 .ts-message--warn > .ts-message__status { background-color: var(--ts-system-warn); }
+.ts-message--warn > .ts-message__icon > .ts-icon { color: var(--ts-system-warn); }
 .ts-message--ok { border-left-color: var(--ts-system-ok); }
 .ts-message--ok > .ts-message__status { background-color: var(--ts-system-ok); }
+.ts-message--ok > .ts-message__icon > .ts-icon { color: var(--ts-system-ok); }
+/* a notice's own actions on its inverse plate: the plate's words, bold (never the accent: it fails on the inverse ground) */
+.ts-message--system .ts-btn--text > .ts-btn__words, .ts-style-playful .ts-message--system .ts-btn--text > .ts-btn__words { color: var(--ts-system-ink); -unity-font-style: bold; }
+/* the app-state notices' three looks (App > 1.2.4 Components > App-state notices): Status disc (the icon in a round disc of its
+   colour, the plate's larger corners), Edge strip (its colour down the left edge and on the icon), Icon tile (the icon in a small square) */
+.ts-message--system.ts-message--notice-disc { border-left-width: 0; padding-left: var(--ts-space-2); border-top-left-radius: var(--ts-radius-m); border-top-right-radius: var(--ts-radius-m); border-bottom-left-radius: var(--ts-radius-m); border-bottom-right-radius: var(--ts-radius-m); }
+.ts-message--system.ts-message--notice-disc > .ts-message__icon { width: var(--ts-chrome-disc); height: var(--ts-chrome-disc); border-top-left-radius: var(--ts-radius-round); border-top-right-radius: var(--ts-radius-round); border-bottom-left-radius: var(--ts-radius-round); border-bottom-right-radius: var(--ts-radius-round); background-color: var(--ts-system-info); }
+.ts-message--system.ts-message--notice-tile { border-left-width: 0; padding-left: var(--ts-space-2); }
+.ts-message--system.ts-message--notice-tile > .ts-message__icon { padding: var(--ts-space-1); border-top-left-radius: var(--ts-radius-s); border-top-right-radius: var(--ts-radius-s); border-bottom-left-radius: var(--ts-radius-s); border-bottom-right-radius: var(--ts-radius-s); background-color: var(--ts-system-info); }
+.ts-message--system.ts-message--notice-disc > .ts-message__icon > .ts-icon, .ts-message--system.ts-message--notice-tile > .ts-message__icon > .ts-icon { color: var(--ts-system-bg); }
+.ts-message--warn.ts-message--notice-disc > .ts-message__icon, .ts-message--warn.ts-message--notice-tile > .ts-message__icon { background-color: var(--ts-system-warn); }
+.ts-message--ok.ts-message--notice-disc > .ts-message__icon, .ts-message--ok.ts-message--notice-tile > .ts-message__icon { background-color: var(--ts-system-ok); }
+/* the compact mark: one line, its touch target; the wide form: the dock's full width; stacked: the actions a full row under the words */
+.ts-message--compact { align-self: flex-start; padding-top: 0; padding-bottom: 0; padding-right: var(--ts-space-4); }
+.ts-message--compact > .ts-message__words, .ts-message--compact > .ts-message__text > .ts-message__words { font-size: var(--ts-size-caption); }
+.ts-message--wide { align-self: stretch; }
+.ts-message--stack { flex-wrap: wrap; border-top-left-radius: var(--ts-radius-l); border-top-right-radius: var(--ts-radius-l); border-bottom-left-radius: var(--ts-radius-l); border-bottom-right-radius: var(--ts-radius-l); }
+.ts-message--stack > .ts-message__text { flex-basis: 100%; }
+.ts-message--stack > .ts-message__acts { flex-basis: 100%; margin-left: 0; margin-top: var(--ts-space-2); }
+.ts-message--stack > .ts-message__acts > .ts-message__act { flex-grow: 1; flex-basis: 0; }
 .ts-message--toast { border-left-width: 0; background-color: var(--ts-chrome-glass-hero); border-top-left-radius: var(--ts-pill-radius); border-top-right-radius: var(--ts-pill-radius); border-bottom-left-radius: var(--ts-pill-radius); border-bottom-right-radius: var(--ts-pill-radius); }
-.ts-message--toast > .ts-message__words { color: var(--ts-on-scrim); }
+.ts-message--toast > .ts-message__text > .ts-message__words, .ts-message--toast > .ts-message__text > .ts-message__sub { color: var(--ts-on-scrim); }
 .ts-message--toast > .ts-message__status { display: none; }
+.ts-message--toast > .ts-message__icon > .ts-icon { color: var(--ts-on-scrim); }
+.ts-message--toast.ts-message--stack { padding: var(--ts-space-3) var(--ts-space-4); border-top-left-radius: var(--ts-radius-l); border-top-right-radius: var(--ts-radius-l); border-bottom-left-radius: var(--ts-radius-l); border-bottom-right-radius: var(--ts-radius-l); }
 
 .ts-dots { flex-direction: row; align-items: center; }
 .ts-dots__dot {

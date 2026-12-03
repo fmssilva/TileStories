@@ -9,7 +9,8 @@ using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
-    // The composition root's hand lists, guarded: AppActions.Build, AppDocumentFamilies.Build, AppSaveSlices.Build, AppMetricEvents.Build.
+    // The composition root's hand lists, guarded: AppActions.Build, AppDocumentFamilies.Build, AppSaveSlices.Build, AppMetricEvents.Build,
+    // AppOfflineForms.Build, AppUnprompted.Build.
     // AppShell is the one place that names each domain's registration (10-structure 1.4), so a domain that writes its
     // `<Domain>Actions.Register(ActionRegistry)` or `<Domain>Registrations.Register(WallDocumentFamilyRegistry)` must also add its line
     // there. Found by reflection over the shipping runtime assemblies (SourceRoots.RuntimeAssemblies): each such Register is run on an
@@ -103,6 +104,31 @@ namespace TileStories.Editor.Tests
                 registers.Select(r => r.Owner).ToList(), "precondition: the five owners' registrations were found");
             var missing = NotComposed(registers, () => new OfflineFormRegistry(), FormIds, FormIds(AppOfflineForms.Build()));
             CollectionAssert.IsEmpty(missing, "a domain registers an offline form AppOfflineForms.Build never calls: add its Register line there");
+        }
+
+        private static IEnumerable<string> ThingIds(UnpromptedRegistry r) => r.All.Select(d => d.Id);
+
+        [Test]
+        public void EveryDomainsUnpromptedThings_AreInAppUnpromptedBuild()
+        {
+            var registers = Registers<UnpromptedRegistry>(SourceRoots.RuntimeAssemblies(), "Registrations");
+            CollectionAssert.IsSubsetOf(new[] { "ServicesRegistrations", "AppShellRegistrations" }, registers.Select(r => r.Owner).ToList(),
+                "precondition: Services' and AppShell's registrations were found");
+            var missing = NotComposed(registers, () => new UnpromptedRegistry(), ThingIds, ThingIds(AppUnprompted.Build()));
+            CollectionAssert.IsEmpty(missing, "a domain registers an unprompted thing AppUnprompted.Build never calls: add its Register line there");
+        }
+
+        // A handed-in record nobody composes is named; AppShell's own (the consent) is composed
+        [Test]
+        public void APlantedUnpromptedThingNobodyComposes_Fails()
+        {
+            var planted = new List<(string, Action<UnpromptedRegistry>)>
+            {
+                ("AppShellRegistrations", r => AppShellRegistrations.Register(r)),
+                ("GeoRegistrations", r => r.Register(new UnpromptedDecl("geo.near", UnpromptedClass.Offer, UnpromptedPace.Own, 1, "A place nearby", "9.1", "Geo"))),
+            };
+            CollectionAssert.AreEqual(new[] { "GeoRegistrations: geo.near" },
+                NotComposed(planted, () => new UnpromptedRegistry(), ThingIds, ThingIds(AppUnprompted.Build())));
         }
 
         // A handed-in form nobody composes is named; the card's own is composed

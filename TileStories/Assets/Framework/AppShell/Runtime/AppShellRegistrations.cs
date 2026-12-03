@@ -4,7 +4,7 @@ using TileStories.Wall;
 
 namespace TileStories.AppShell
 {
-    // AppShell's registrations: its app documents, its screens and its overlay.
+    // AppShell's registrations: its app documents, its screens, its overlay and the consent's unprompted record.
     // AppShell's registrations: the app documents Services owns (Services sits under Wall and cannot name a family).
     // AppDocumentFamilies.Build calls Register; a host reads its record through WallSession.Documents.
     public static class AppShellRegistrations
@@ -46,5 +46,11 @@ namespace TileStories.AppShell
 
         // AppShell's own overlay: Settings (it covers the main screen's chrome)
         public static void Register(OverlayRegistry overlays) => overlays.Register(new OverlayDef("settings", "Settings", true, Owner));
+
+        // The consent, told as an ask (for Feedback, which has no runtime assembly): once, after Start; it holds the slot while its page
+        // is drawn, so the pack's offer waits for it
+        public static void Register(UnpromptedRegistry things) =>
+            things.Register(new UnpromptedDecl("consent", UnpromptedClass.Ask, UnpromptedPace.Once, 90, "The consent (once, after Start)", "1.7",
+                "ConsentView", once: true, holdsWhileDrawn: true));
     }
 }

@@ -125,6 +125,14 @@ namespace TileStories.Editor
             finally { EditorRowDrawers.FlatRowId = flatBefore; }
         }
 
+        // One plain row inside a hand drawer's own list (a group drawn by an [EditorRow]): live by its binding, else its dimmed line
+        public static void DrawOne(EditorPartContext ctx, EditorIndex index, EditorIndex.Node node, EditorIndex.Row row)
+        {
+            if (row.Flag == EditorIndex.FlagLab) return;
+            if (IsLive(index, node, row)) DrawLiveRow(ctx, row);
+            else EditorRowDrawers.Planned(row, PlannedLine(node, row));
+        }
+
         private static void DrawLiveRow(EditorPartContext ctx, EditorIndex.Row row)
         {
             if (EditorRowRegistry.Drawers.TryGetValue(row.Id, out var draw))

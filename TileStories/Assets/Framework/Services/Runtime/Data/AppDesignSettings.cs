@@ -10,7 +10,8 @@ namespace TileStories.Services
     //     the style's own, ThemeCellRule);
     //   - bright_light: Auto or Off, and the brightness it starts at;
     //   - motion_reduced: what Reduce Motion does to a transition, a 0.2 s fade or a cut;
-    //   - cues: the six UI cues, the haptics and sound masters.
+    //   - cues: the six UI cues, the haptics and sound masters;
+    //   - components: the shared components' plain options (the app-state notices' look).
     // Services' record in TileStories.Data (Services/Runtime/Data); AppShell's AppDesignHost applies it to ThemeController and UiCueService.
     [Serializable]
     public class AppDesignSettings
@@ -20,6 +21,15 @@ namespace TileStories.Services
         // "fade" | "cut" (ReducedTransition)
         public string motion_reduced = "fade";
         public UiCueSettings cues = new UiCueSettings();
+        public AppComponentPicks components = new AppComponentPicks();
+    }
+
+    // The shared components' plain options (App > 1.2.4 Components; not Style x Mode cells)
+    [Serializable]
+    public class AppComponentPicks
+    {
+        // App-state notices' look: "disc" Status disc | "edge" Edge strip | "tile" Icon tile (TsNotice.Looks)
+        public string notice = "disc";
     }
 
     // The app's theme picks: the start style ("" = the theme's first), the start mode and one cell table per knob that has any

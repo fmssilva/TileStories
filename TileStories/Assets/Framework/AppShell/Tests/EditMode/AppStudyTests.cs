@@ -225,10 +225,10 @@ namespace TileStories.Editor.Tests
         public void TheComposedEvents_AreTheReferencesV1_WithoutTheBlocksNotBuiltYet()
         {
             var composed = AppMetricEvents.Build();
-            CollectionAssert.AreEquivalent(new[] { "session", "profile", "app", "frame", "place", "card", "search" }, composed.All.Select(f => f.Feature).ToList());
+            CollectionAssert.AreEquivalent(new[] { "session", "profile", "app", "frame", "unprompted", "place", "card", "search" }, composed.All.Select(f => f.Feature).ToList());
             CollectionAssert.IsEmpty(EventListV1.Differences(composed, EventListV1.Reference, new string[0]), "each feature's events and owner are the reference's");
-            // - the v1 freeze holds two more, each its own block's: the unprompted outcomes, the researcher's mark
-            CollectionAssert.AreEquivalent(new[] { "unprompted", "study" },
+            // - the v1 freeze holds one more, its own block's: the researcher's mark
+            CollectionAssert.AreEquivalent(new[] { "study" },
                 EventListV1.V1.Select(f => f.Feature).Except(composed.All.Select(f => f.Feature)).ToList());
         }
 

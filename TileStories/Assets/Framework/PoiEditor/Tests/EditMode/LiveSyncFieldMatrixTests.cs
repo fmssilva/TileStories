@@ -243,10 +243,10 @@ namespace TileStories.Editor.Tests
         }
 
         // App > 1.2 Design system (app/design.json): what the running app shows -- the style, a knob, Reduce Motion's cut, the cues'
-        // settings and bright light's -- read off ThemeController, UiCueService and BrightLightReader
+        // settings, bright light's and the app-state notices' look -- read off ThemeController, UiCueService, BrightLightReader and TsNotice
         private static string DesignProbe(WallSession session, MarkerView marker) =>
             ThemeController.Style + "|" + ThemeController.KnobShown("accent") + "|" + ThemeController.ReduceCut + "|"
-            + JsonUtility.ToJson(UiCueService.Settings) + "|" + JsonUtility.ToJson(TileStories.AppShell.BrightLightReader.Settings);
+            + JsonUtility.ToJson(UiCueService.Settings) + "|" + JsonUtility.ToJson(TileStories.AppShell.BrightLightReader.Settings) + "|" + TsNotice.AppLook;
 
         private static Row DesignRow(string field, Action<WallConfigData> edit) =>
             new Row { Field = field, Edit = edit, Probe = DesignProbe, Only = "design system" };
@@ -261,6 +261,7 @@ namespace TileStories.Editor.Tests
             yield return DesignRow("app_design.bright_light", c => c.app_design.bright_light.threshold = 0.5f);
             yield return DesignRow("app_design.motion_reduced", c => c.app_design.motion_reduced = TileStories.AppShell.AppDesignHost.Cut);
             yield return DesignRow("app_design.cues", c => c.app_design.cues.sound = !c.app_design.cues.sound);
+            yield return DesignRow("app_design.components", c => c.app_design.components.notice = "tile");
         }
 
         public static IEnumerable<TestCaseData> AllRows()

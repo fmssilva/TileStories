@@ -1,0 +1,67 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using NUnit.Framework;
+using UnityEngine.TestTools;
+using TileStories.AppShell;
+using TileStories.Services;
+using TileStories.Tests;
+
+namespace TileStories.Editor.Tests
+{
+    // App > 1.5 Policy > What plays at once > Unprompted things on the real POI Editor window (M2a6): the index's name and (i), one
+    // line per composed record in the manager's order (system notices first, then one at a time), names and node names, never ids or
+    // module paths; drawing writes nothing.
+    [Category("Services")]
+    public class UnpromptedRowsTests
+    {
+        private const string Part = "pol:fx", Group = "app.policy.what-plays-at-once", Id = Group + ".unprompted";
+
+        private PoiEditorWindowHost _window;
+        private readonly List<(string Id, string Family, string Label, string Help, string Value)> _rows = new List<(string, string, string, string, string)>();
+
+        private static EditorIndex.Row Row => EditorIndex.AllRows(EditorIndex.Shared.AllNodes().Single(n => n.Number == "1.5").Rows).Single(r => r.Id == Id);
+
+        [SetUp]
+        public void SetUp()
+        {
+            EditorRowDrawers.DrawnProbe = (id, family, label, help, value) => _rows.Add((id, family, label, help, value));
+            EditorPartContext.SetOpen(Part, null, true);
+            EditorPartContext.SetOpen(Part, Group, true);
+        }
+
+        [TearDown]
+        public void TearDown()
+        {
+            EditorRowDrawers.DrawnProbe = null;
+            EditorPartContext.SetOpen(Part, null, false);
+            EditorPartContext.SetOpen(Part, Group, false);
+            _window?.Close();
+            _window = null;
+        }
+
+        [UnityTest]
+        public IEnumerator UnpromptedThings_IsTheComposedRegistry_InTheManagersOrder_NamedByTheIndex()
+        {
+            _window = new PoiEditorWindowHost(TestWall.Load(), "_showGlobalMarker");
+            _window.SetWindowField("_selectedTab", "app");
+            yield return _window.WaitForRepaint();
+            _rows.Clear();
+            _window.PaintNow();
+            var drawn = _rows.FirstOrDefault(r => r.Id == Id);
+            Assert.AreEqual(Id, drawn.Id, "the row is drawn on its index part");
+            Assert.AreEqual(("passive", Row.Name, Row.Help, "7 things"), (drawn.Family, drawn.Label, drawn.Help, drawn.Value), "the index's name and (i)");
+            StringAssert.DoesNotContain("Lab", drawn.Help);
+            Assert.IsFalse(_window.Unsaved, "drawing writes nothing");
+
+            var lines = UnpromptedRows.Lines();
+            CollectionAssert.AreEqual(AppUnprompted.Build().InOrder.Select(d => d.Name).ToList(), lines.Select(l => l.Name).ToList(), "one line per composed record, in the manager's order");
+            Assert.AreEqual(("The consent (once, after Start)", "Take the visit with you? (once, after the consent, on Wi-Fi)"), (lines[5].Name, lines[6].Name),
+                "the five system notices first, then the ask, then the offer");
+            Assert.AreEqual("System notice · while its state holds · node 1.5 Policy",
+                lines.Single(l => l.Name.StartsWith("Network: the banner", System.StringComparison.Ordinal)).Line, "class · pacing · node by name");
+            Assert.IsTrue(lines.All(l => !l.Line.Contains(".js") && !l.Name.Contains("net.notice")), "names, never ids or module paths");
+            StringAssert.StartsWith("Its owner: NetworkNoticeView. A system notice", lines.First().Help);
+        }
+    }
+}

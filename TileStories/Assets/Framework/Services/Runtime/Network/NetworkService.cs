@@ -123,13 +123,21 @@ namespace TileStories.Services
             service.SendWaiting += SendTheOutbox;
         }
 
-        private static void SendTheOutbox() => Outbox?.Back();
+        // How many waiting entries the last return of the network sent (Back online's "and what was sent" line)
+        public static int LastSent;
+
+        private static void SendTheOutbox()
+        {
+            var sent = Outbox?.Back();
+            LastSent = sent != null ? sent.Count : 0;
+        }
 
         // Back to a fresh domain (StaticState.ResetAll)
         public static void ResetStaticState()
         {
             Service = null;
             Outbox = null;
+            LastSent = 0;
         }
     }
 }

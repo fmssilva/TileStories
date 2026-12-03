@@ -212,7 +212,7 @@ namespace TileStories.Editor
             ("Also", "Switch . List row . Text . Tiles loader . Dots . Icon: each in the component gallery in the four looks"),
         };
 
-        // The list: the kit's family lines, then its own nested rows (dimmed until their block is built); under its part's own title
+        // The list: the kit's family lines, then its own nested rows (each live once bound, else dimmed); under its part's own title
         // they stand directly, else inside its foldout
         [EditorRow("app.design-system.components")]
         private static void DrawComponents(EditorPartContext ctx, EditorIndex.Row row)
@@ -225,7 +225,7 @@ namespace TileStories.Editor
                 foreach (var (family, variants) in lines)
                     EditorGUILayout.LabelField(family, variants, EditorStyles.wordWrappedMiniLabel);
                 var node = EditorIndex.Shared.AllNodes().First(n => EditorIndex.AllRows(n.Rows).Contains(row));
-                foreach (var inner in row.Rows) EditorRowDrawers.Planned(inner, EditorRowDispatch.PlannedLine(node, inner));
+                foreach (var inner in row.Rows) EditorRowDispatch.DrawOne(ctx, EditorIndex.Shared, node, inner);
             }
         }
 

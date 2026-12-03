@@ -305,7 +305,12 @@ namespace TileStories.AppShell
             if (_host == null || _state == null) return;
             if (_state.ConsentShowing)
             {
-                if (!(_host.EntryPage is ConsentView)) _host.ShowEntry(MakeConsent(ConsentFlowRule.First));
+                if (!(_host.EntryPage is ConsentView))
+                {
+                    _host.ShowEntry(MakeConsent(ConsentFlowRule.First));
+                    // - the consent is an ask of the one slot: it holds it while its page is drawn
+                    AppUnprompted.Host?.Show("consent");
+                }
                 return;
             }
             // - a page kind no view draws (none today) is passed
@@ -531,11 +536,14 @@ namespace TileStories.AppShell
         }
 
         // The consent answered (its page, or the privacy sheet's switch): the study's answer first (a Yes writes `app consent`, then
-        // `session start`; a No writes nothing), then the flow; the unprompted manager is told when its host exists (M2a6)
+        // `session start`; a No writes nothing), then the slot (AppUnprompted.Host), then the flow
         public static void Answer(bool yes, ConsentWho who)
         {
             if (yes) _wasChild = who == ConsentWho.GuardianAssent;
             AppMetrics.Session?.Answer(yes, who);
+            // - answered on its page (not the privacy sheet's switch later): the slot hears Yes as taken, No as not now
+            if (_host != null && _host.EntryPage is ConsentView)
+                AppUnprompted.Host?.Answer("consent", yes ? UnpromptedOutcome.Taken : UnpromptedOutcome.NotNow);
             if (_state == null) return;
             if (_state.ConsentShowing || _state.Consent == "") AppFlowRule.ConsentAnswered(_state, yes ? "yes" : "no");
             else _state.Consent = yes ? "yes" : "no";

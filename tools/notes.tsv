@@ -749,3 +749,6 @@ TileStories/Assets/Framework/Services/Runtime/Rules/Network	the network rule (th
 TileStories/Assets/Framework/Services/Runtime/Rules/Outbox	the outbox rule: live sends at once, offline waits, Back sends oldest first, only the waiting persist
 TileStories/Assets/Framework/Services/Runtime/Rules/Visit	the visit clock's rule: the welcome starts it, a route keeps it, 30 minutes away end the visit
 TileStories/Assets/Framework/Services/Editor/Network	App > 1.5 > Without a network's read-only row: one line per composed offline form
+TileStories/Assets/Framework/AppShell/Runtime/Notices	the system notices' dock under the search on the screens' notices layer, its host, and the network's notice drawn in it (M2a6)
+TileStories/Assets/Framework/Services/Editor/Unprompted	App > 1.5 > What plays at once > Unprompted things: the composed unprompted records, read only (M2a6)
+TileStories/Assets/Framework/AppShell/Runtime/Notices/Notices.uss	the system notices' dock: its column, gap and items (tokens only)

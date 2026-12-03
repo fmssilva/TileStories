@@ -80,7 +80,7 @@ namespace TileStories.Wall
             new WallDataNodeFile("terms.json", "terms", C("glossary"), K("synonym_groups")),
             new WallDataNodeFile("words/card.json", "words", C("strings")),
             new WallDataNodeFile("guide.json", "guide", G("voice"), G("tour"), G("offers"), G("ask"), G("game_ask"), G("intro_sets")),
-            new WallDataNodeFile(AppDesignFile, AppDesignFamily, A("theme"), A("bright_light"), A("motion_reduced"), A("cues")),
+            new WallDataNodeFile(AppDesignFile, AppDesignFamily, A("theme"), A("bright_light"), A("motion_reduced"), A("cues"), A("components")),
         };
 
         // Keys that moved to another file: still read where an older wall holds them, written only at their new home (so the next

@@ -200,6 +200,7 @@ namespace TileStories.Editor.Tests
                 ("app.design-system.looks.mode-a-visitor-starts-on", AppThemePicks.ModeFollow, c => c.app_design.theme.mode, AppThemePicks.ModeFollow),
                 ("app.design-system.looks.bright-light", BrightLightRule.Off, c => c.app_design.bright_light.mode, BrightLightRule.Off),
                 ("app.design-system.motion.under-reduce-motion", "cut", c => c.app_design.motion_reduced, "cut"),
+                ("app.design-system.components.app-state-notices", "edge", c => c.app_design.components.notice, "edge"),
                 // - 0.62 is not on the index's 0.05 step: the row snaps it inside its range
                 ("app.policy.performance.bright-light-from", "0.62", c => c.app_design.bright_light.threshold.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture), "0.60"),
             };
