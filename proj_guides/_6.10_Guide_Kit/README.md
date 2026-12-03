@@ -8,11 +8,11 @@ here has touched the Unity project.
 - **What it holds:**
   - **the tour plan:** who hears a step (Quick · Normal · Deep and Fun · Expert through M2's `ShownRule.StepShown`), its words, the tour's minutes ("a short tour" under 2), where a step plays (the stage ladder, the balloon's size), when its moment plays (start, end, a word per version), its Go to a time (M1's `StepTimeOf`; home at the next step and always at the end), the lead-in a time step says, Previous (`TourPlanRule`, `TourStageRule`);
   - **the warm link lines:** Azu's intro lines picked by the place and the step, never twice in a tour, the name in at most two, under the cap, joined to the block's words as a guide would say them, never "Now + block name" (`TourIntroRule`, `IntroPicker`);
-  - **pacing:** the one pace of every unprompted offer (`OFFER_PACE`: 4 minutes, the first 3, three asks, three Not nows, the Solemn quiet, the shows) in Services (`OfferPaceRule`); the answer-open state, the free moments, the ambient offer (its owner the Guide) and the in-tour asks (`OfferMomentRule`); the tips' fixed gates (`GuidanceGateRule`);
+  - **pacing:** the one pace of every unprompted offer (`OFFER_PACE`: 4 minutes, the first 3, three asks, three Not nows, the Solemn quiet, the shows) in Services (`OfferPaceRule`, **now held by the M2 Services kit**: the end of `_6.8_M2_Services_Kit/Runtime/Rules/Unprompted/UnpromptedRule.cs`, under the one unprompted manager; this kit's copy retired, its tests stay here); the answer-open state, the free moments, the ambient offer (its owner the Guide) and the in-tour asks (`OfferMomentRule`); the tips' fixed gates (`GuidanceGateRule`);
   - **the voice-line keys:** the text hash that keys an Addressables clip (`VoiceLineKey`: FNV-1a of "lang|text", the same 8 hex digits voicebench writes), the clip's address, the recipe's stand-in, the one estimator of a line's seconds; the read-along timing (`ReadAlongRule`); who speaks a line and the fallback when a clip is missing (`GuideVoiceResolver`: recorded, live, the device or Silent; an answer live first);
   - **Ask:** the time and places a question asks for (`AskIntentRule`), who answers (`AskEngineRule`: the model only in a development build with the key in the device's secure storage, the visitor's consent, online and under the session's cap; else the offline reading), the request shaped with no key and no network (`AskRequestRule`: the context the guide sends, the photo off, the game's rule, the token floor), the answer's citations and the offline search (`AskAnswerRule`), the tools and their policies (`AskToolRule`), asking during a game (`GameAskRule`: a hint, never the answer).
 
-  In all: 16 rule types and one picker, 43 records (6 files, 5 of them Services'), 12 Data records (3 files) and **60 NUnit tests in 7
+  In all: 16 rule types and one picker (`OfferPaceRule` and its 5 records in `_6.8` since its K3), 43 records (5 files here + the pace's 5 in `_6.8`), 12 Data records (3 files) and **60 NUnit tests in 7
   fixtures**. They port 41 of the 49 Lab Node checks on these sources and the pure kernels of 9 browser checks, on the Lab's own data
   (`LabGuideFixture`: the palace's written tour, its Go to a time, Azu's intro lines, test10l's voice sets, four real rendered lines).
 - **What it is not:**
@@ -29,7 +29,7 @@ here has touched the Unity project.
 | Kit path | `Assets/Framework/...` | Assembly |
 |---|---|---|
 | `Runtime/Data/GuideDocument.cs`, `GuideScript.cs`, `VoiceSetManifest.cs` | `Guide/Runtime/Data/` + a new `Guide.Runtime.Data.asmref` | `TileStories.Data` (L3) |
-| `Runtime/Rules/Pacing/OfferPaceRule.cs`, `Runtime/Records/OfferPaceRecords.cs` | `Services/Runtime/Rules/Offers/` (the plan's tree: Services holds "offers") | `TileStories.Services` (L1) |
+| ~~`Runtime/Rules/Pacing/OfferPaceRule.cs`, `Runtime/Records/OfferPaceRecords.cs`~~ **retired here (2026-12-02):** the one pace is `_6.8_M2_Services_Kit/Runtime/Rules/Unprompted/UnpromptedRule.cs`'s end, unchanged; copy it from there (M2a6) | `Services/Runtime/Rules/Unprompted/` (_6.8 README §8.3) | `TileStories.Services` (L1) |
 | `Runtime/Rules/Voice/VoiceLineKey.cs`, `ReadAlongRule.cs`, `Runtime/Records/VoiceLineRecords.cs` | `Services/Runtime/Rules/Voice/` (beside `Audio/`) | `TileStories.Services` (L1) |
 | `Runtime/Rules/Words/TextFoldRule.cs` | `Services/Runtime/Rules/Words/` | `TileStories.Services` (L1) |
 | `Runtime/Rules/<Feature>/*.cs` (Tour, Pacing's `OfferMomentRule` and `GuidanceGateRule`, Voice's `GuideVoiceResolver`, Ask) | `Guide/Runtime/Rules/<Feature>/` | `TileStories.Guide` (L9, new) |
@@ -153,7 +153,9 @@ Results:
 
 Run the check again with `bash _compile_check/build_and_run.sh <scratch folder>` (Git Bash). Run the mutations with
 `python _compile_check/mutate.py <kit folder> <scratch folder> [ids...]` (207 mutations, about 45 minutes; `--check` only checks that
-each applies once).
+each applies once). The P mutations change `_6.8`'s pace: the script copies the kits it compiles beside it and rebuilds their DLL for each.
+The build also compiles the Design System kit's `Runtime/` (the Wall kit's On tap needs its actions) and passes its arguments through a
+response file (the kits' sources pass Windows' command-line limit).
 
 **Only Unity can check these:**
 - **JsonUtility on the records:** `List<ScopeCell>` cells, the nested `ShownTags` in `GuideStep` (null when absent), `List<float>` word times, the initialisers kept for missing keys (`set` "azure-ryan-duarte", `often` "sometimes", `cap` 40); `@ref` serialised as `ref`.

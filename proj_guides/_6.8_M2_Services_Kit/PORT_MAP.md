@@ -4,8 +4,9 @@ Every Lab function of the sources this kit covers and every Lab Node check on th
 Lab paths are under `proj_guides/_4.2_TileStories_Lab/lab_src/`. C# paths are under this kit (`Runtime/`, `Tests/EditMode/`).
 Part 1 (§1-§9): profile, scope, words, motion, consent. Part 2 (§10-§14, 2026-11-30): media records and effects. Parts 3 and 5
 (§15-§21, 2026-12-02): the words importer; save slices, the study's instruments, the outbox, the visit clock, the device tier, the
-network, offline forms, packs, the media source.
-The M2 parts the kit still leaves out (the screens, the offline rules) are listed in §8 with their reasons.
+network, offline forms, packs, the media source. K3 (§22): round L2e. K4 (§23, 2026-12-03): part 4, the app shell (the four formats, the
+router, the screens' registries, the launch and the first pages, the foot control slot).
+The M2 parts the kit still leaves out (the views, the offline rules' runners) are listed in §8 and §23 with their reasons.
 
 ## Counts
 
@@ -33,7 +34,9 @@ The M2 parts the kit still leaves out (the screens, the offline rules) are liste
 | **Parts 3 + 5:** feedback's outbox and session (`fbSend`, the `net.back` joiner, `fbStart`'s session) | 3 | 2 (`fbOutboxJson`, `fbSheetCsv`: the Lab's views) | 5 |
 | **Parts 3 + 5:** `visitClock` (route-plan.js), `GD_VISIT_GAP` (guidance) | 2 | `routeOverNotice` (Routes, M10) | 3 |
 | **Parts 3 + 5:** Lab checks | `words_csv.js --check`; test15p [slices], [forget], [tips] kernels; check_structure.js unsliced; test13c [clock] ×3; test15i [offline], [slow], [packs] kernels | the real clicks (Phase B) | |
-| NUnit tests in the kit | **146** in 24 fixtures (71 in part 1, 27 in part 2, 30 in parts 3 + 5, 18 in K3) | | |
+| **K4:** `core/theme.js` formats, `screen/device.js`, `screen/router.js`, `screen/start.js`, `screen/choose.js`, `screen/explore.js`'s sections, `phone/settings.js`' areas, guidance/service.js's first pages, the foot controls | 13 rule types (§23), every function of the router, the format rule, the pages' run | the views, the Lab's frame, `viewAs`, `gdPagesPreview`, `tcBack` (§23) | |
+| **K4:** Lab answers compared | 22 sizes, 4 devices, 4 formats, 17 screens, 7 overlays, 17 sections, 23 actions; Choose 1296, Settings 24, Explore 64, the chrome 448; 11 router and 22 first-pages scripts, every step | | |
+| NUnit tests in the kit | **160** in 28 fixtures (71 in part 1, 27 in part 2, 30 in parts 3 + 5, 18 in K3, 14 in K4) | | |
 
 Rule types: 37. Parts 3 + 5: 15 (§15-§19: `WordCsvRule`, `WordOwnerMap`, `WordImportRule`, `WordFileJson`, `SaveSliceRegistry`,
 `SessionIdRule`, `MetricEventList`, `SessionLineRule`, `OutboxRule`, `VisitClockRule`, `DeviceTierRule`, `NetworkRule`,
@@ -567,3 +570,111 @@ fixed in the Lab. README §8 has the decisions, findings and what the builders s
 K3's 76 new mutations (EL5-14, PV4, SE1-9, SS10-14, SL5, WH1, CF1-7, G6, G6b, G6c, G7, UN1-26, PK7-12, DS1-6) and the retargeted PV1, PK2,
 PK3 are in `_compile_check/mutate.py` (+ WH1: who written swapped); C7 left with `Clean`. Run on 2026-12-02: every one red (UN25 after a
 sharper assertion); README §8.2.
+
+# K4 · Part 4: the app shell (2026-12-03)
+
+Ported from the **committed** Lab (62beb22, re-exported on 4b2562d: L2f). README §9 has the decisions, findings and what the builder still
+writes. Lab paths under `src/`.
+
+## 23 · K4's map
+
+### 23.1 · The four formats (`core/theme.js` round L2e + L2f, `screen/device.js`, `screen/formats.css`)
+
+| Lab | C# |
+|---|---|
+| `D.theme.formatRule` (`tabletMinShort` 600) | `FormatRuleSettings` |
+| `D.theme.formats` (format, name, land, wide, tokens.lengths; L2f's numbers `--ts-fmt-type`) | `ScreenFormat`, `FormatToken`; `ScreenFormats.Defaults()` (the ThemeAsset's reset) |
+| `formatOf(w, h)` | `ScreenFormatRule.IdOf`, `Of` (22 Lab sizes) |
+| `formatNow` | the host: `ScreenFormatRule.Now(Screen.width, Screen.height, Screen.dpi, SafeAreaHelper's insets, formats)` (+ `ToDp`) |
+| `formatClasses` | `Classes`, `AllClasses` |
+| `themeRule(root + ".ts-fmt-" + f.format, f.tokens)` (the format's tokens on its class) | the generated sheet (`GeneratedSheetSpec`, Unity), reading `Token`; `TypeScale` / `TypeSize` for L2f's `calc(size * type)` (USS has no `calc`) |
+| `DEVICES` (w, h, kind, safe) | the tests' devices (`LabAppShellFixture.Devices`); Unity: `Screen` + `SafeAreaHelper` (exists) |
+| `deviceTo`, `deviceFrame`, the device buttons | **not ported**: the Lab's frame and preview bar (Unity: the Device Simulator) |
+| `formats.css` (the shell's layout per format) | **not ported**: each view's USS keyed on the classes (M2b); `SideSheet` and `WallShareWithCard` check M2b's 55 % gate |
+| the 1.2 rows of the format tokens | the Editor's theme rows (Unity's ThemeAsset table), `Problems` |
+
+### 23.2 · The router (`screen/router.js`)
+
+| Lab | C# |
+|---|---|
+| `ui.view`, `ui.stop`, `ui.history`, `ui.overlays` | `RouterState` |
+| `screenDef`, `SCREEN` | `ScreenDef`, `ScreenRegistry` (17 screens, their `over`) |
+| `overlayDef`, `OVERLAY` | `OverlayDef`, `OverlayRegistry` (7; `HidesChrome` from `mainOn`) |
+| `goScreen(id, {stop, reset})` | `RouterRule.Go` |
+| `sheetTo(stop)` | `RouterRule.SheetTo` (the camera as `wallPictureOn`) |
+| `overlayOn`, `setOverlay`, `openOverlay`, `closeOverlay`, `closeOverlays` | `IsOpen`, `SetOverlay`, `CloseAll` |
+| `topOverlay` | `Top` |
+| `back()` | `Back` |
+| `screenChanged` | `RouterChange` (its line compared) |
+| `viewAs` | **not ported**: a drawing trick (a page drawn in another screen's frame) |
+| `doAction`, `ACTION`, `actionDef` | Unity's `ActionRegistry` (Services.Ui, exists); the Lab's 23 app-scope actions in `LabAppShellFixture.Actions` |
+| `actionDef("card")`'s stop | `RouterRule.CardStop` |
+| `cameraOn` (explore.js), the home after Start / the camera | `AppFlowRule.CameraOn`, `RouterRule.Home` |
+| `settingsHost` (settings.js) | `RouterRule.SettingsHost` |
+| `mainOn` (main.js) | `RouterRule.ChromeShows` (448 Lab cases) |
+| `mainBarItems`, `MAIN_BAR_MAX`, `mainBar`'s two, `mainBarHasGuide` | `ItemListRule.Resolve` (Unity's) with `ActionBarRule` (`Max`, `Shows`, `GuideInBar`); F13, F14 |
+| — | `IScreenRouter` (_6.0 §2's router port) |
+
+### 23.3 · The sections (`screen/router.js` `sectionDef`, `sectionsOf`, `sectionsHtml`)
+
+| Lab | C# |
+|---|---|
+| `sectionDef(host, key, spec)` (name, line, on, at, fixed, offers, rows, draw) | `SectionDef` (name, line, `Switch`, `Node`, `Fixed`, `Offers`, `Owner`); `rows` and `draw` are the owner's Editor part and view |
+| `SECTION` | `SectionRegistry` (17 Lab sections) |
+| `sectionsOf(host, list, ctx)` | `SectionRule.Shown` (fixed kept: F12), `Problems` |
+| `sectionsHtml` | **not ported**: the host view draws each shown section's view |
+| the items `{section, on}` | `SectionItem` (Services record) |
+| Choose: `sectionDef("onboarding", style / length / interests)`, audiences.js's `aud` | `OnboardingQuestions.Register` (owner AppShell), `Options` |
+| `chooseQs`, `chooseRun` | `ChooseRule.Questions`, `Run` (1296 Lab cases) |
+| `chooseDone` | inside `AppFlowRule.Next` |
+| `chooseQuickItems`, `actionDef("mode" / "language" / "text_size")` | `ItemListRule` over the onboarding's `quickIcons` (`ItemRef`s), the three actions AppShell's / Services' |
+| settings.js's 6 areas, packs.js's Downloads | registered by AppShell (visit, look fixed, wall, sound fixed, guide: Guide fills it, help) and Services (downloads) |
+| `XP_ORDER`, `D.app.explore.sections` (per audience) | `ExploreSections.Defaults`, `For`; `SectionCell` per audience |
+| explore.js's mine / place / tour, story-shelf.js's stories, wall-hunt.js's games, wall-show.js's moments | owners: Routes (mine), AppShell (place: Find's rows), Guide or Routes (tour), Stories (stories, moments), Games (games); `LabShell.Owners` maps the Lab's modules |
+| `D.app.start`, `D.app.onboarding`, `D.app.settings`, `D.app.explore`, `D.app.main.buttons` / `noAR` | `StartScreenSettings`, `OnboardingSettings`, `SettingsScreenSettings`, `ExploreScreenSettings`, `MainScreenSettings` (Data) |
+
+### 23.4 · The launch and the first pages (`guidance/service.js` round 8, `screen/start.js`, `feedback.js`'s gate)
+
+| Lab | C# |
+|---|---|
+| `gdLaunch(kind)` | `AppFlowRule.Launch(later, phone)` (the Lab's "earlier" stand-in not ported: F10) |
+| `gdVisitStart` (visits, Remember across visits) | `Launch`'s `VisitorMemory` (the rest of the guide's memory is Guide's, `_6.10`) |
+| `startShow`, `startOn`, `startGo`, the hold's timer, `D.app.start.hold` | `Launch`, `StartGo`, `Hold`, `StartTimer`, `StartScreenSettings` |
+| `on("start.done")` → `fbConsentDue` → `fbConsentShow` | `StartGo`'s `ConsentDue` → `ConsentShowing`; `ConsentAnswered` (the steps: K3's `ConsentFlowRule`) |
+| `gdPagesRun` | `PagesRun` |
+| `gdPageNow`, `gdPageName` | `PageNow`; the name is the view's |
+| `gdPagesStart` | `PagesStart` |
+| `gdPagesNext(how)`, `gdPagesSkip` | `Next`, `Skip` |
+| Choose's pick (its click handler: `asked`, `setProfile`) | `Pick` |
+| `gdCamAsk`, `gdCamAnswer`, `gdCamSettings`, `gdCamSwitch`, `gdCamBack`, `gdCamRetry`, `gdCamExplore` | `CamAsk`, `CamAnswer`, `CamSettings`, `CamSwitch`, `CamBack`, `CamRetry`, `CamExplore` |
+| `gdPagesEnd`, `gdPagesDone` | `PagesEnd`, the memory (`PagesMemory`), the default audience at the end |
+| `gdPagesHow` | the `how` event (the walk is Guide's, M5b) |
+| `onbAgain` | `Again` |
+| `gdPagesPreview` | **not ported**: the Editor's demo (M2b's dev panel) |
+| `G.gd.camPerm` | `CameraPermission` (Unity: the phone's; F17) |
+| `on("audience.asked")` (Who's exploring's own screen) | `Pick` then `Next` (the host) |
+
+### 23.5 · The foot control slot (`world/time-control.js`, `map-layers.js`, `time-loupe.js`, `wall-hosts.js` `WH_CONTROLS`)
+
+| Lab | C# |
+|---|---|
+| `WH_CONTROLS` (time, city, loupe) | `FootControlRegistry` (owners WallTime, Geo, Find) |
+| `D.wall.time.rules.oneControl` (a fixed rule, a read-only row) | `FootControlSlot.Open` (always one; no flag) |
+| `tcShow` closes the city bar; `mlOpen` closes the time control; `tlOpen` closes the time control | `Open` returns what left; **the loupe too** (F11: the Lab keeps the loupe beside the city bar, the time control beside the loupe) |
+| the controls closing on `screenChanged` off the wall's home (`ui.tc.scene` kept) | `ScreenChanged(onWallHome)`, `HeldByScene`, `OnWallHome` |
+| `ui.tcBack` (the time control back after a card) | **not ported**: WallTime's (M4) |
+| `whControlsUnder` (labels yield to the open control) | Wall's `KeepOutRegistry` (M3) |
+
+### 23.6 · Lab checks → NUnit
+
+| Lab check | NUnit |
+|---|---|
+| test15o `shell_bar` (Explore · ✦ · You; six on, five shown; Explore opens Explore) | `AppShellRegistryTests.ActionBar_*` (the press: M2b's PlayMode) |
+| test15o `shell_lists` (Choose's How long first, Settings' Sound first, Explore's Fun order) | `Choose_*`, `Settings_*`, `Explore_*` |
+| test9l (guidance/scenes.js gd8_first, gd8_skip, gd8_camera, gd8_later: the run in order, Skip, the camera refused holds then allowed goes on, a later launch, Remember Off) | `AppShellFlowTests.FirstPages_*` (22 scripts) |
+| test15q [instruments] the consent after Start | `FirstPages_*` (`start.done consent`) |
+| the router's own writes check (check_structure.js: `ui.view` written only by the router) | by construction: `RouterState` is written only by `RouterRule` |
+| the four formats' prints (L2e, L2f) | Phase B prints per format (M2b) |
+
+### 23.7 · Seen failing once
+K4's mutations SF1-13, SG1-10, FS1-6, RT1-14, AF1-24 in `_compile_check/mutate.py`: README §9.2 has the result.

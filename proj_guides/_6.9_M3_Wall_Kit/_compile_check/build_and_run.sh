@@ -19,6 +19,9 @@ DOTNET="$UNITY/NetCoreRuntime/dotnet.exe"
 CSC="$UNITY/DotNetSdkRoslyn/csc.dll"
 FW="$UNITY/NetCoreRuntime/shared/Microsoft.NETCore.App/6.0.21"
 NUNIT="/c/Users/franc/Desktop/TileStories/TileStories/Library/PackageCache/com.unity.ext.nunit@d8c07649098d/net40/unity-custom/nunit.framework.dll"
+# csc reads its arguments from a response file (one quoted argument a line): the dependency kits' sources on one command line
+# pass Windows' 32,767-character limit
+csc_rsp() { local rsp="$1"; shift; printf '"%s"\n' "$@" > "$rsp"; "$DOTNET" "$(cygpath -w "$CSC")" "@$(cygpath -w "$rsp")"; }
 mkdir -p "$OUT"
 cp "$NUNIT" "$OUT/nunit.framework.dll"
 REFS=()
@@ -30,12 +33,12 @@ DEPS="$OUT/DepKits.dll"
 if [ ! -f "$DEPS" ]; then
   DSRC=()
   while IFS= read -r f; do DSRC+=("$(cygpath -w "$f")"); done < <(find "$M2/Runtime" "$WT/Runtime" "$DS/Runtime" -name '*.cs')
-  "$DOTNET" "$(cygpath -w "$CSC")" -nologo -langversion:9.0 -nullable:disable -warn:4 -target:library -out:"$(cygpath -w "$DEPS")" \
+  csc_rsp "$OUT/deps.rsp" -nologo -langversion:9.0 -nullable:disable -warn:4 -target:library "-out:$(cygpath -w "$DEPS")" \
     -nostdlib+ "${REFS[@]}" "${DSRC[@]}"
 fi
 SRC=()
 while IFS= read -r f; do SRC+=("$(cygpath -w "$f")"); done < <(find "$KIT/Runtime" "$KIT/Tests" -name '*.cs'; echo "$DS/Tests/EditMode/LabActionsFixture.cs"; echo "$KIT/_compile_check/Runner.cs")
-"$DOTNET" "$(cygpath -w "$CSC")" -nologo -langversion:9.0 -nullable:disable -warn:4 -target:exe -out:"$(cygpath -w "$OUT/WallKitCheck.dll")" \
+csc_rsp "$OUT/kit.rsp" -nologo -langversion:9.0 -nullable:disable -warn:4 -target:exe "-out:$(cygpath -w "$OUT/WallKitCheck.dll")" \
   -nostdlib+ "${REFS[@]}" "-r:$(cygpath -w "$OUT/nunit.framework.dll")" "-r:$(cygpath -w "$DEPS")" "${SRC[@]}"
 cat > "$OUT/WallKitCheck.runtimeconfig.json" <<'JSON'
 { "runtimeOptions": { "tfm": "net6.0", "framework": { "name": "Microsoft.NETCore.App", "version": "6.0.21" } } }

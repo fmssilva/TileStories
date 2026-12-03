@@ -1,9 +1,10 @@
 # 6.8 · The Services kit for M2
 
 The Lab's pure profile, scope, words, motion and consent rules (part 1), its media records and effects (part 2), the words importer
-(part 3), the device state (part 5) and round L2e's study, consent, unprompted manager and phone states (K3, §8), ported to C#, with
-their records and their EditMode tests, ready for the M2 builders to place in `Assets/Framework/Services/` (and two Data folders, one
-Editor folder) and compile. Nothing here has touched the Unity project. Part 4 (AppShell) is not in this kit yet.
+(part 3), the device state (part 5), round L2e's study, consent, unprompted manager and phone states (K3, §8) and part 4, the app shell
+(K4, §9: the four formats, the router, the screens' registries, the launch and the first pages), ported to C#, with their records and
+their EditMode tests, ready for the M2 builders to place in `Assets/Framework/Services/` (Services.Ui's `Ui/` included),
+`Assets/Framework/AppShell/` (and three Data folders, one Editor folder) and compile. Nothing here has touched the Unity project.
 
 - **What it holds (part 1):**
   - the scope bar's cells (`ProfileValues`: which cell a value is, what an empty cell shows, how a write fills);
@@ -27,16 +28,22 @@ Editor folder) and compile. Nothing here has touched the Unity project. Part 4 (
   (`ConsentFlowRule`), the one manager of everything unprompted (`UnpromptedRule`, `UnpromptedRegistry`, over the one offer pace
   `OfferPaceRule` moved here), packs' pause and Not enough space, battery saver and a call (`PowerSaveRule`, `AudioInterruptionRule`).
 
-  In all: 42 rule types, 7 Services record files, 5 Data files, 2 Editor files and **146 NUnit tests in 24 fixtures** (71 in part 1, 27 in
-  part 2, 30 in parts 3 + 5, 18 in K3). The tests port 97 of the Lab's 122 Node checks on part 1's sources and 17 of 22 on part 2's, and the pure kernels of 12 browser checks (K3: test15q's [unprompted] and [instruments] kernels).
+- **What it holds (K4, §9, part 4):** the four formats (`ScreenFormatRule`), the router (`RouterRule`), the launch and the first pages
+  (`AppFlowRule`: Start, the consent's place, Hello, Choose, the camera and its refusal, Skip, a relaunch), the screens' registries
+  (`ScreenRegistry`, `OverlayRegistry`, `SectionRegistry` + `SectionRule`, Choose's questions, Explore's orders), the foot control slot
+  (`FootControlSlot`) and the action bar's own rules over Services.Ui's `ItemListRule`.
+
+  In all: 55 rule types, 8 Services record files, 6 Data files, 2 Editor files, 5 part-4 files and **160 NUnit tests in 28 fixtures**
+  (71 in part 1, 27 in part 2, 30 in parts 3 + 5, 18 in K3, 14 in K4). The tests port 97 of the Lab's 122 Node checks on part 1's sources and 17 of 22 on part 2's, and the pure kernels of 12 browser checks (K3: test15q's [unprompted] and [instruments] kernels).
 - **What it is not:**
   - the runners: the ProfileService, LanguageService, MotionService, the metrics port, the EffectDirector (state and events), the theme's tokens;
   - the views: the scope bar, Settings, Who's exploring, the consent panel, the screens, the media players and the Reconstruction label;
   - the Editor rows and drawers (part 2's rows are cited in PORT_MAP §12);
   - the effects' looks as data (M3's wall-life.json), Authoring and Make media (PORT_MAP §8 and §13 say why each waits);
-  - part 4 (AppShell); the views of K3's rules (ConsentView, the dock, the dev panel's study tools: §8.4).
+  - the views of part 4 (the screens, the UIDocument hosts, the USS per format: §9.4) and of K3's rules (ConsentView, the dock, the dev
+    panel's study tools: §8.4).
 - **The map from the Lab:** `PORT_MAP.md` lists every Lab function and check, where it went or why it stayed out, and what it replaces in the Unity project (§7, §13).
-- **Compiled and run:** all 146 tests pass outside Unity (2026-12-02, K3). Every mutation turns at least one test red (§5, §8.2).
+- **Compiled and run:** all 160 tests pass outside Unity (2026-12-03, K4). Every mutation turns at least one test red (§5, §8.2, §9.2).
 
 ## 1 · Where each file goes
 
@@ -189,8 +196,8 @@ Results:
   - the metrics ignoring the consent, and the schema keeping every field (test15f).
 
 Run the check again with `bash _compile_check/build_and_run.sh <scratch folder>` (Git Bash). Run the mutations with
-`PATH="/usr/bin:$PATH" python _compile_check/mutate.py <kit folder> <scratch folder> [ids...]` (225 mutations since parts 3 + 5,
-about an hour, one compile at a time; the ids, such as `ML1 EG3`, run only those; Git's bash must come first on PATH, and the compile
+`PATH="/usr/bin:$PATH" python _compile_check/mutate.py <kit folder> <scratch folder> [ids...]` (367 since K4, about
+two hours: run them in batches, one compile at a time; the ids, such as `ML1 EG3`, run only those; Git's bash must come first on PATH, and the compile
 passes its arguments through a response file so a long scratch path stays under Windows' command-line limit). The heavy lock first.
 
 **Only Unity can check these:**
@@ -427,6 +434,144 @@ exported by `_compile_check/export_lab_services.js` (new: `LabStudyFixture`, `La
   share sheet), the 10-step download stand-in, the Editor's demos.
 - The later blocks' emitters: `tour` (M5a), `time change`'s 800 ms rest (M4), `ar state` (M3): declared in the reference, theirs to port.
 - `WORDS_SPLIT_REPORT.md` is not refreshed (L2e added 36 words: 1754 → 1790; re-run `split_words.sh` at M2a3's start).
+
+## 9 · K4: part 4, the app shell (2026-12-03)
+
+Name: **K4 · kit de Serviços M2 — parte 4, AppShell: router, registos de ecrãs, os quatro formatos.** Ported from the **committed** Lab
+(first 62beb22, then re-exported on 4b2562d once round L2f landed: the same answers; L2f's `--ts-fmt-type` added). Every rule is compared
+with the Lab's own answers, exported by `_compile_check/export_lab_appshell.js` into `LabAppShellFixture` (the Lab's code run in a vm:
+`formatOf`, `formatClasses`, `DEVICES`, every `screenDef` / `overlayDef` / `sectionDef` / `actionDef`, `sectionsOf`, `router.js`, `mainOn`,
+`gdLaunch` … `gdPagesDone`, `startShow` / `startGo`, `chooseQs` / `chooseRun` / `chooseDone`, the consent's gate).
+
+### 9.1 · What it holds, by item
+1. **The four formats** (`Runtime/Ui/Format/ScreenFormatRule.cs`, Services.Ui): `ScreenFormatRule.IdOf` / `Of` (a shortest side ≥ 600 dp
+   is a tablet; wider than tall is landscape; a square is portrait), `Classes` (`ts-fmt-<id>`, `ts-fmt-land`, `ts-fmt-wide`, the Lab's
+   order), `AllClasses` (what the host removes first), `Token`, `ToDp` (**the rule is in dp**: a 1080 × 2400 px phone is a tablet in pixels),
+   `Now` (pixels, dpi and `SafeAreaHelper`'s insets → the format, its classes, the screen and the insets in dp), `FormatLength` (`560px`,
+   `33.333%`), `SideSheet`, `WallShareWithCard` (_6.0 M2b's 55 % gate in both landscapes: 57 % phone, 63 % tablet), `TypeScale` /
+   `TypeSize` (L2f's `--ts-fmt-type`: USS has no `calc()`, so the sheet writes each format's size), `Problems`; the records `ScreenFormat`,
+   `FormatToken`, `FormatRuleSettings`, `SafeInsets`; `ScreenFormats.Defaults()` (the Lab's four, the ThemeAsset's reset).
+2. **The router and the launch:**
+   - `RouterRule` (`Runtime/AppShell/Router/RouterRule.cs`): `RouterState` (view, the sheet's stop, history, overlays), `Go` (a screen in
+     the history is returned to; reset; the stop in the same change), `SheetTo` (without the camera, closing the card goes back where it
+     came from, Explore when nowhere), `SetOverlay` / `CloseAll` (stack in the order opened, one key once, closed from the top), `Top`,
+     `Back` (top overlay → the open sheet → the screen before → null), `RouterChange` (the Lab's `screenChanged` line), `CardStop` (Full
+     without the camera), `Home`, `SettingsHost`, `ChromeShows` (the Lab's `mainOn`); `ActionBarRule` (≥ 2 buttons, cap 5, the ✦ slot).
+   - `AppFlowRule` (`Runtime/AppShell/Onboarding/AppFlowRule.cs`): the launch (first run vs returning: the memory's pages and Remember
+     across visits; Start's button or its hold; the phone's camera permission), Start's hand-over (the home, a new history; **the
+     consent's page first** when due; then the pages), `PagesRun` (Hello, Choose's entries, the camera while not allowed, its request
+     alone when its page is Off), `Next` / `Skip` / `Pick` (Choose answering Who's exploring; Skip's default; the camera still asked),
+     the camera's steps (`CamAsk`, `CamAnswer`, `CamSettings`, `CamSwitch`, `CamBack`, `CamRetry`, `CamExplore`: refused → Explore without
+     the camera), `Again` (See the welcome again), `PagesEnd` / the memory (visit, Show me how it works, Skip). **Nothing of the screen
+     resumes at a relaunch** (Start → the home; the router's state is never saved).
+3. **The registries** (`Runtime/Ui/Screens/`, Services.Ui; `Runtime/Records/SectionItem.cs`, Services):
+   - `ScreenRegistry`, `OverlayRegistry` (+ `HidesChrome`: Ask, Settings, Contents), one `KeyedRegistry<T>` idiom (order kept, a doubled
+     or empty key an error naming both), `IScreenRouter` (the router port lower domains call);
+   - `SectionRegistry` (hosts `onboarding`, `settings`, `explore`) + `SectionDef` (name, line, own switch, fixed reason, node, offers,
+     owner) + `SectionRule.Shown` (the Lab's `sectionsOf`) and `Problems`; `SectionItem` (a Services record beside `ItemRef`);
+   - `OnboardingQuestions` (Choose's four: Pick a look, How long, Interests, Who's exploring; each one's Where to ask; its options from
+     `ScopeDimensions` and the wall's interests), `ChooseRule` (`Questions`, `Run`: one page or one a page), `ExploreSections` (the
+     audiences' orders: Fun's games before the tours);
+   - the foot control slot: `FootControlRegistry` (time: WallTime, city: Geo, loupe: Find) + `FootControlSlot` (one on screen, the newest
+     wins; off the wall's home it leaves unless a scene holds it);
+   - the action bar's and the quick icons' lists are Services.Ui's existing `ItemListRule` over `ActionRegistry` (the Lab's bar compared
+     through it: `ActionBarRule` adds only its own rules).
+4. **Data** (`Runtime/Data/AppShellSettings.cs`): `StartScreenSettings`, `OnboardingSettings`, `SettingsScreenSettings`, `SectionCell`,
+   `ExploreScreenSettings`, `MainScreenSettings` (the Lab's `D.app.start`, `onboarding`, `settings`, `explore`, `main.buttons`).
+
+### 9.2 · Counts and checks
+- **160 tests in 28 fixtures, all passing** (17-26 s; 0 errors, 0 warnings). New: `AppShellFormatTests` 4, `AppShellRegistryTests` 6,
+  `AppShellRouterTests` 2, `AppShellFlowTests` 2 (+ `LabShell`, the Lab's shell registered the Unity way, and `LabAppShellFixture`).
+- **Compared with the Lab:** 22 sizes (formats + classes), the 4 devices' safe insets, the 4 formats' tokens, 17 screens, 7 overlays,
+  17 sections, 23 actions; Choose over **1296** where-to-ask cases (questions, run one a page, run one page), Settings 24, Explore 64,
+  the chrome 448; **11 router scripts** and **22 first-pages scripts**, every step's whole state byte for byte.
+- **Rule types: 55** (+ 13: `ScreenFormatRule`, `ScreenRegistry`, `OverlayRegistry`, `SectionRegistry`, `SectionRule`,
+  `FootControlRegistry`, `FootControlSlot`, `RouterRule`, `ActionBarRule`, `OnboardingQuestions`, `ChooseRule`, `ExploreSections`,
+  `AppFlowRule`). Files: 5 Runtime (+ 1 Services record, + 1 Data).
+- **Mutations:** **67 new** (SF1-13 the formats, SG1-10 the registries and sections, FS1-6 the foot slot, RT1-14 the router and the
+  bar, AF1-24 the launch and the first pages; `mutate.py` now holds 367), run 2026-12-03 under the heavy lock in three batches of 8-9
+  minutes: **all 67 turn at least one test red, and every one of the 14 new tests is red under at least one**. SG6 first broke the
+  compile (rewritten as a no-op), AF22 (a returning visitor asked again) was silent and met a sharper assertion (`Relaunch_*`: the
+  answer kept), then red on its own run. The Lab twins among them: SG5 (the Lab's sectionsOf dropping a fixed area), RT4 (closing the
+  card without the camera staying on the wall), AF1 (a first run never asking the camera), AF11 (Skip forgetting the camera: test9l
+  gd8_skip), AF13 (refused going to the wall: gd8_camera's "never the wall without it"). Parts 1-5 and K3 untouched (not re-run).
+- **Chores:** `_6.9` and `_6.10` compile through a response file (`csc_rsp`); `_6.10` also compiles `_6.13`'s `Runtime/` (the Wall kit's
+  On tap needs the actions), lost its `OfferPaceRule.cs` / `OfferPaceRecords.cs` (README §1 points here) and its pace mutations now
+  change this kit's copy; its one red test (`length: "classic"`, K3's depth id) reads `"normal"`. `_6.9` 97 / 97, `_6.10` 60 / 60.
+
+### 9.3 · Where each new file goes
+| Kit path | `Assets/Framework/...` | Assembly |
+|---|---|---|
+| `Runtime/Ui/Format/ScreenFormatRule.cs` | `Services/Runtime/Ui/Theme/Rules/` (beside `ThemeCellRule`; the formats join `ThemeAsset`) | `TileStories.Services.Ui` (L2) |
+| `Runtime/Ui/Screens/ScreenRegistries.cs`, `FootControlSlot.cs` | `Services/Runtime/Ui/Screens/` (new, beside `Actions/`) | `TileStories.Services.Ui` |
+| `Runtime/Records/SectionItem.cs` | `Services/Runtime/Records/` (beside `ItemRef.cs`) | `TileStories.Services` (L1) |
+| `Runtime/AppShell/Router/RouterRule.cs` | `AppShell/Runtime/Router/` | `TileStories.AppShell` (L15) |
+| `Runtime/AppShell/Onboarding/AppFlowRule.cs` | `AppShell/Runtime/Onboarding/` | `TileStories.AppShell` |
+| `Runtime/Data/AppShellSettings.cs` | `AppShell/Runtime/Data/` + a new `AppShell.Runtime.Data.asmref` | `TileStories.Data` (L3) |
+| `Tests/EditMode/AppShell*Tests.cs`, `LabShell.cs`, `LabAppShellFixture.cs` | `AppShell/Tests/EditMode/` (its asmref exists) | `TileStories.Editor.Tests` |
+
+- **Why not all under `AppShell/Runtime/`:** _6.0 §2 puts the Screen / Overlay / Section registries, the router port and the foot control
+  slot in Services.Ui (L2): Card (L8), Geo (L6), WallTime (L5) and Find (L7) register into them and cannot see AppShell (L15). The
+  router's state machine and the launch are AppShell's.
+- **Asmdefs:** nothing new. Services.Ui uses `System`, `Linq`, `Globalization`; AppShell already references Services.Ui and Data; Data
+  holds `SectionItem` / `ItemRef` lists through its `TileStories.Services` reference.
+- **Namespaces:** Services.Ui's files `TileStories.Services` (the assembly's root, as `ActionRegistry`), AppShell's `TileStories.AppShell`,
+  the Data records `TileStories.Data`.
+- **What exists today** (grep of `Assets/Framework/AppShell` and `Services/Runtime/Ui`, 2026-12-03): `AppBoot` (haptics, `AppActions.Boot`,
+  the store, the study, the profile host), `AppActions` (the one `ActionRegistry`: Card's actions), `AppShellRegistrations` (app/profiles.json),
+  `AppDocumentFamilies`, `AppSaveSlices`, `AppStudy`, `AppMetricEvents`, `AppProfileHost`, `AppDesignHost`, `StaticState`; Services.Ui's
+  `ActionRegistry`, `ItemListRule`, `SafeAreaHelper`, `ThemeController` (the root's `ts-theme-* ts-mode-* ts-text-*` classes: it gains
+  the format's), the components. **None of the kit's new type names exists** (no router, no screen / overlay / section registry, no foot
+  slot, no format rule): the kit replaces nothing, it adds; `UI/Screen/Onboarding/` (an empty scaffold) gives way to the views below.
+
+### 9.4 · What the M2b builder still writes
+- **Boot:** `AppScreens.Build()` beside `AppActions` (each domain's `Register(ScreenRegistry, OverlayRegistry, SectionRegistry,
+  FootControlRegistry)`: the owners in `LabShell.Owners` and PORT_MAP §23.3), reset by `StaticState`; a guard that each registry's
+  `Problems()` is empty.
+- **The router host:** one `AppRouter : IScreenRouter` keeping a `RouterState`, calling `RouterRule`, raising each `RouterChange` (the
+  metrics' screen events; `FootControlSlot.ScreenChanged`); a UIDocument per screen and a panel stack for the overlays; Android's back →
+  `Back`.
+- **The launch host:** `AppFlowRule.Launch(state, config, later, phone: <the OS permission>)` at the first scene; Start's hold on a timer
+  (`StartTimer`, `Hold`); the consent page (`ConsentView` over K3's `ConsentFlowRule`, then `ConsentAnswered`); the pages' views (Hello,
+  Choose: one UXML per question or one ScrollView; the camera: `Permission.RequestUserPermission(Permission.Camera)` →
+  `CamAnswer`; refused → `CamSettings` opens the app's settings intent, `CamBack` on resume); `PagesMemory` saved in GuidanceMemory.
+- **The formats:** on the root's `GeometryChangedEvent`, `ScreenFormatRule.Now(Screen.width, Screen.height, Screen.dpi,
+  SafeAreaHelper.ComputePadding(...), theme.formats)`; `ThemeController` swaps `AllClasses` for `Classes`; the generated sheet writes
+  each format's tokens and `TypeSize`s (USS has no media query and no `calc()`); one USS per view keyed on the format classes.
+- **The views:** Start, the first pages, Choose, Explore, You, Settings (its areas over `SectionRule.Shown`), the main screen's chrome
+  (`ChromeShows`; the bar over `ItemListRule` + `ActionBarRule`; the foot slot's host), each view's own USS per format.
+
+### 9.5 · Findings in the Lab (recommendation each)
+- **F9 The brief vs the Lab on the consent's place:** the Lab shows the consent right after Start, over Hello (`start.done` →
+  `fbConsentShow` before the pages; L2f: its own calm page), not after Hello. The kit follows the Lab: Start → consent → Hello → Choose
+  → the camera → the wall.
+- **F10 A relaunch after a kill mid-pages:** the Lab marks the pages seen "at an earlier launch" (a stand-in for a visitor the Lab opened
+  mid-visit), so they never run again. **Recommended:** run them until done (the memory is written only at the end). The kit does.
+- **F11 The loupe outside "one control on screen":** the loupe closes the time control but not Today's city bar, and neither the time
+  control nor the city bar closes the loupe. **Recommended:** one control for all three, the newest wins (the kit's slot).
+- **F12 A fixed section can be dropped:** `sectionsOf` drops an Off item even for Look and reading or Sound and motion (accessibility);
+  only the Editor stops it. **Recommended:** the phone keeps a fixed section (Off or missing) and the Editor warns (the kit does).
+- **F13 The action bar ignores an action's offers** (`mainBarItems`), unlike the quick icons: the language button would show on a
+  one-language wall. **Recommended:** `ItemListRule`'s (offers respected), as Unity already does.
+- **F14 The ✦'s slot class on a one-button bar:** `mainBarHasGuide` checks only "menu" while the bar draws under two buttons.
+  **Recommended:** the ✦ stands in the bar only when it shows (`ActionBarRule.GuideInBar`).
+- **F15 Undecided: the camera refused, then a later launch:** Explore is home and nothing offers the camera again (Android may ask again
+  unless "don't ask again"). **Recommended:** a "Turn on the camera" row at Explore's head (re-asks, else opens the app's settings), in L3c.
+- **F16 Start Off sends a later launch to the wall even with the camera refused** (`goScreen("main")`, the history kept).
+  **Recommended:** the home and a new history, as Start's hand-over (the kit does; the Lab's scripts agree on every case they cover).
+- **F17 The Lab writes `CameraPermission` "ask" at every first run** (a new install). Unity reads the phone's (`Launch(..., phone)`).
+
+### 9.6 · Not ported (and why)
+- The views and their painting (`startHtml`, `chooseHtml`, `exploreScreen`, `settingsPanel`, `mainChrome`, `gdPagePaint`), the Lab's
+  frame (`deviceFrame`, the preview bar's device and camera buttons), `viewAs` (a drawing trick), `doAction` (Unity's `ActionRegistry.Run`).
+- `gdPagesPreview` (the Editor's demo of one page: the Editor's, M2b's dev panel), the Lab's "earlier" pages stand-in (F10), the
+  guidance's walk after Show me how it works (`gdPagesHow`: Guide, M5b; the flow raises `how`).
+- The actions' own `run` (each owner's, already the `ActionRegistry` idiom); the time control's return after a card (`tcBack`: WallTime, M4).
+
+### 9.7 · Waiting for re-sync
+- L2f landed (4b2562d) while K4 ran: re-exported, the same answers. Its layout changes (`formats.css`, `start.css`, `feedback.css`, the
+  consent as a page) are views: the builder reads them in the Lab. `WORDS_SPLIT_REPORT.md` waits for M2a3 (§8.6).
+- L3c (planned: the next Lab round) may decide F15; re-run `export_lab_appshell.js` on its commit.
 
 ## Decided by the Architect (2026-11-30, the developer away; to confirm)
 The kit's six questions, each taken as recommended:

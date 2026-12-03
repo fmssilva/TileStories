@@ -1,13 +1,17 @@
 """Mutation check for the Guide kit: copy the kit to a scratch folder, apply one mutation at a time, build and run with Unity's csc
 (the kit's own build_and_run.sh, which compiles the M2, WallTime and M3 kits and Unity's AudioSpeedRule once into the scratch folder),
 record which tests turn red. Never touches the kit itself.
+The P mutations change the M2 Services kit's offer pace: the kits this one compiles are copied beside it in the scratch folder, and the
+dependency DLL is rebuilt for each of those.
 Usage: python mutate.py <kit dir> <scratch dir> [ids...]      (python mutate.py <kit dir> <scratch dir> --check: only checks that
 every mutation applies once)"""
 import json, os, shutil, subprocess, sys
 
 KIT, SCRATCH = sys.argv[1], sys.argv[2]
 R = 'Runtime/Rules/'
-OFP, OMR, GGR = R + 'Pacing/OfferPaceRule.cs', R + 'Pacing/OfferMomentRule.cs', R + 'Pacing/GuidanceGateRule.cs'
+# the one offer pace lives at the end of the M2 Services kit's UnpromptedRule.cs since its K3 ('M2:' = a path in that kit's copy)
+OFP = 'M2:Runtime/Rules/Unprompted/UnpromptedRule.cs'
+OMR, GGR = R + 'Pacing/OfferMomentRule.cs', R + 'Pacing/GuidanceGateRule.cs'
 VLK, RAR, GVR = R + 'Voice/VoiceLineKey.cs', R + 'Voice/ReadAlongRule.cs', R + 'Voice/GuideVoiceResolver.cs'
 TSR, TPR, TIR = R + 'Tour/TourStageRule.cs', R + 'Tour/TourPlanRule.cs', R + 'Tour/TourIntroRule.cs'
 AIR, AER, AQR = R + 'Ask/AskIntentRule.cs', R + 'Ask/AskEngineRule.cs', R + 'Ask/AskRequestRule.cs'
@@ -265,11 +269,19 @@ def run(kit, out):
     return p.returncode, (p.stdout + p.stderr).splitlines()
 
 
+DEPKITS = ['_6.8_M2_Services_Kit', '_6.6_M1_WallTime_Kit', '_6.9_M3_Wall_Kit', '_6.13_Design_System_Kit']
+
+
+def where(guides, kit, rel):
+    """A mutation's file: in this kit, or ('M2:') in the M2 Services kit beside it."""
+    return os.path.join(guides, DEPKITS[0], rel[3:]) if rel.startswith('M2:') else os.path.join(kit, rel)
+
+
 only = [a for a in sys.argv[3:] if a != '--check']
 if '--check' in sys.argv:
     bad = 0
     for label, rel, old, new in M:
-        n = open(os.path.join(KIT, rel), encoding='utf-8').read().count(old)
+        n = open(where(os.path.dirname(os.path.abspath(KIT)), KIT, rel), encoding='utf-8').read().count(old)
         if n != 1:
             bad += 1
             print('NOT ONCE', n, label)
@@ -281,6 +293,11 @@ out = os.path.join(SCRATCH, 'mutout')
 if os.path.exists(os.path.dirname(work)):
     shutil.rmtree(os.path.dirname(work))
 shutil.copytree(KIT, work)
+for k in DEPKITS:
+    shutil.copytree(os.path.join(os.path.dirname(os.path.abspath(KIT)), k), os.path.join(os.path.dirname(work), k))
+deps = os.path.join(out, 'GuideKitDeps.dll')
+if os.path.exists(deps):
+    os.remove(deps)
 rc, lines = run(work, out)
 alltests = sorted(l[5:] for l in lines if l.startswith('PASS '))
 print('baseline rc', rc, 'tests', len(alltests), flush=True)
@@ -288,15 +305,19 @@ red, report = {}, []
 for label, rel, old, new in M:
     if only and label.split()[0] not in only:
         continue
-    path = os.path.join(work, rel)
+    path = where(os.path.dirname(work), work, rel)
     src = open(path, encoding='utf-8').read()
     if src.count(old) != 1:
         report.append({'m': label, 'error': 'not applied (%d matches)' % src.count(old)})
         print('NOT APPLIED', label, src.count(old), flush=True)
         continue
     open(path, 'w', encoding='utf-8', newline='').write(src.replace(old, new))
+    if rel.startswith('M2:') and os.path.exists(deps):
+        os.remove(deps)
     rc, lines = run(work, out)
     open(path, 'w', encoding='utf-8', newline='').write(src)
+    if rel.startswith('M2:') and os.path.exists(deps):
+        os.remove(deps)
     fails = sorted(l[5:] for l in lines if l.startswith('FAIL '))
     compile_err = [l for l in lines if 'error CS' in l]
     for f in fails:

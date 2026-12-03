@@ -20,7 +20,7 @@ namespace TileStories.Editor.Tests
         {
             var steps = LabGuideFixture.PalaceSteps();
             var quick = TourPlanRule.Told(steps, null, new ScopeOptions(audience: "expert", length: "quick"));
-            var normal = TourPlanRule.Told(steps, null, new ScopeOptions(audience: "expert", length: "classic"));
+            var normal = TourPlanRule.Told(steps, null, new ScopeOptions(audience: "expert", length: "normal")); // the depth id since the M2 Services kit K3 (gap 6: the Lab's "classic" is "normal")
             var deep = TourPlanRule.Told(steps, null, new ScopeOptions(audience: "expert", length: "deep"));
             Assert.IsFalse(Ids(quick).Contains("g5") || Ids(quick).Contains("g8") || Ids(quick).Contains("g7x"));
             Assert.IsTrue(Ids(normal).Contains("g5") && Ids(normal).Contains("g8") && !Ids(normal).Contains("g7x"));

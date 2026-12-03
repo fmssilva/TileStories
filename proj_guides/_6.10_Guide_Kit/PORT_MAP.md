@@ -44,7 +44,7 @@ words), `ShownRule.StepShown` and `ShownTags` (Quick · Normal · Deep and Fun �
 and the Wall Life director (a step's On the wall calls `WallLifeDirector.Fire` at `TourPlanRule.MomentOf`; the tour sets
 `LifeContext.Told` / `Spotlight`) are the host's seams; no kit type copies them.
 
-## 1 · The one pace → `Rules/Pacing/OfferPaceRule.cs` (Services)
+## 1 · The one pace → `OfferPaceRule` (Services; since 2026-12-02 in `_6.8_M2_Services_Kit/Runtime/Rules/Unprompted/UnpromptedRule.cs`, this kit's copy retired)
 
 | Lab | C# |
 |---|---|
