@@ -38,9 +38,9 @@ Ler depois de cada compactação e sempre que o developer pedir. Em caso de dúv
 ## 4. Cada ronda
 - **Ordem:**
   1. implementar e compilar;
-  2. volta visual: cada botão, cada variante, cada formato, e cada linha do Editor com o seu efeito no ecrã;
-  3. um print feio bloqueia;
-  4. testes automáticos da funcionalidade e dos casos-limite;
+  2. volta visual: a) garantir design moderno wow imersivo minimalista - exemplos: C:\Users\franc\Desktop\TileStories\proj_guides\design_examples , e tambem design interativo motion efeitos profundidade 3D parallax wow em termos dinamicos. Para tal tirar prints a todos os detalhes importantes das features implementadas e avaliar bom design de cada parte constituinte ao longo de todo o fluxo de ações possíveis pelo user nessas features e avaliar bom design e funcionalidades em premium e playfull * light e dark * tamanho s, l, g * PT e ingles, expert e fun * telem e tablet * vertical e horizontal; tudo tem que ser wow em termos de UX, design e interação. b) garantir que editor tab funciona corretamente: cada mudança em cada linha de config tem a correta execução na app? temos boa hierarquia de configs e os configs internos não mudam configs principais? e temos todos os bons configs a disponibilizar ao developer mas sem configs irrelevantes? e temos tudo bem domain centric e com boa hierarquia, sem ter inner components ou labels fora do contentor do componente, etc;
+  3. um print feio bloqueia, e corrige e continua depois;
+  4. testes automáticos da funcionalidade e dos casos-limite - e pensar se é necessário algum teste Core que pode ser afetado por outras implementações e é fundamental ir sendo verificado? 
   5. commit.
 - **Cadência:**
   - testes da funcionalidade em cada ronda;
@@ -75,16 +75,15 @@ Ler depois de cada compactação e sempre que o developer pedir. Em caso de dúv
 - Parede impressa: é a final. Testes no tablet Android dele.
 - Formatos: telemóvel e tablet, ao alto e deitado.
 - Línguas: PT (por "tu") e EN.
-- Pronta para crianças: consentimento do adulto + o sim da criança. O caminho da criança muda o consentimento e já escolhe Playful + Fun.
 - Média todos dentro da app.
 - Ficheiros de sessão exportados sem fios.
-- O Ask com o Claude entra nos testes.
-- Segunda parede em fevereiro.
+- O Ask com o Claude entra nos testes (chaves podem ir na app).
 
 ## 9. Onde está cada coisa
 - **Plano:** `_6.0_Unity_Implementation_Plan.md` §4.
 - **Briefs:** `_6.15_Foundation_Review/`.
-- **Tracker e diário:** `__curr_plan_tracker.md`, `__night_diary.md`.
+- **Tracker:** `__curr_plan_tracker.md` - para registo de todas as tarefas a fazer e servir de check list para não ficar nenhuma tarefa para tras - ir limpando o ficheiro para ter as tarefas que faltam fazer - não precisa ter o historico tudo.  
+- **diario de noite**: `__night_diary.md` - para anotar o que se vai fazendo e decisões tomadas quando o admin manda continuar de forma autónoma - quando admin pede resumo do que se passou, dar-lhe resumo dos detalhes e decisoes importantes e limpar o ficheiro.
 - **Lab:** https://claude.ai/artifact/7JRP5QuZwQNg3592A59ATc
 - **Kits:** `_6.8` (Serviços), `_6.9` (Parede), `_6.10` (Guia).
 - **Páginas de validação:** `_4.2_TileStories_Lab/design_review/v*_validacao.html`, publicadas como artifact.
