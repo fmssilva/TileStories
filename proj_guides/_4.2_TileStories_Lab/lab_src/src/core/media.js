@@ -74,7 +74,7 @@ D.media=[
   mRec({id:"tiled_room_360",kind:"panorama",name:"Tiled room (a sample)",file:"assets/media/tiled_room_360.jpg",size:289114,review:"approved",tier:"full",
     source:{by:"Unity's sample (TileStories/CardMedia)",from:"the framework",url:""},licence:"The project's own",credit:T("TileStories","TileStories"),
     evidence:{kind:"record",sure:"high",how:T("A sample panorama of a tiled room, not a room of the palace.","Um panorama de amostra de uma sala azulejada, não uma sala do paço.")}}),
-  mRec({id:"wall_lisbon_1755",kind:"stand",name:"Lisbon before 1755 (the camera's stand-in)",file:"assets/wall/lisbon_1755.jpg",size:292624,tier:"none",home:"_wall",
+  mRec({id:"wall_lisbon_1755",kind:"stand",name:"Lisbon before 1755 (the camera's stand-in)",file:"assets/wall/lisbon_1755.jpg",size:305349,tier:"none",home:"_wall",
     source:{by:"",from:"the Lab",url:""},licence:"A stand-in: never shipped"}),
   mRec({id:"wall_belem",kind:"stand",name:"Belém tile wall (the camera's stand-in)",file:"assets/belem_wall.jpg",size:785425,tier:"none",home:"_wall",
     source:{by:"",from:"the Lab",url:""},licence:"A stand-in: never shipped"}),

@@ -45,15 +45,18 @@ function packState(){var st=P.packs.full,pc=fmtNum(Math.round((+P.packs.got||0)*
 /* ----- the offer: once, after the consent, on the network the rule allows; a banner, never a second modal ----- */
 function packOfferDue(){return D.app.packs.offer!=="never"&&!P.packs.offered&&P.packs.full==="none"&&netWifi()&&!ui.fbx.consent}
 function packOfferShow(){if(!packOfferDue()||!unpromptedMayNow("pack.offer").ok)return false;P.packs.offered=true;ui.packOffer=true;packOfferPaint();return true}
-/* the offer is the wall's (round L3d): over Explore, You or an open card it steps away, and comes back with the wall */
-function packOfferOnWall(){return!!ui.packOffer&&ui.view==="main"&&ui.stop==="closed"}
+/* the offer is the wall's (round L3d): over Explore, You or an open card it steps away, and comes back with the wall; round L3e: also
+   while On tap is open (the visitor's own tap is the one focal point) and while the phone has no live network (Download could not start) */
+function packOfferOnWall(){return!!ui.packOffer&&ui.view==="main"&&ui.stop==="closed"&&!ui.tap&&netLive()}
 function packOfferPaint(){sysNotice("pack.offer","top",packOfferOnWall()?compHtml("message",{form:"toast",stack:true,role:"dialog",text:TXT("pack_offer_title"),sub:fmt(TXT("pack_offer_line"),mediaMB(packSize("full"))),
     actions:[{label:TXT("pack_offer_yes"),kind:"main",size:"s",attrs:' data-pk="load"'},{label:TXT("pack_offer_no"),kind:"text",size:"s",attrs:' data-pk="later"'}]}):"","pk-offer ts-sysdock__item--wide")}
 on("fb.consent",function(){setTimeout(packOfferShow,0)});
-on("renderPhone.after",function(){if(!!ph.querySelector(".pk-offer")!==packOfferOnWall())packOfferPaint()});
+function packOfferSync(){if(!!ph.querySelector(".pk-offer")!==packOfferOnWall())packOfferPaint()}
+on("renderPhone.after",packOfferSync);on("tap.opened",packOfferSync);on("tap.closed",packOfferSync);on("net.changed",packOfferSync);
 on("start.done",function(){if(!fbMetricsOn())setTimeout(packOfferShow,0)});
 ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-pk]");if(!t)return;e.preventDefault();e.stopPropagation();var k=t.dataset.pk;
-  if(k==="load"){ui.packOffer=false;packOfferPaint();packLoad()}else if(k==="later"){ui.packOffer=false;packOfferPaint()}else if(k==="remove")packRemove();else if(k==="get")packLoad()},true);
+  /* round L3e (kit finding): the answer goes to the one manager (taken / not now: the study's "features found unprompted") */
+  if(k==="load"){ui.packOffer=false;unpromptedAfter("pack.offer","taken");packOfferPaint();packLoad()}else if(k==="later"){ui.packOffer=false;unpromptedAfter("pack.offer","notnow");packOfferPaint()}else if(k==="remove")packRemove();else if(k==="get")packLoad()},true);
 // Repaint what shows the pack (Settings' Downloads row, the offer)
 function packPaint(){var r=ph.querySelector(".vdown");if(r)r.outerHTML=packRowHtml();packOfferPaint()}
 

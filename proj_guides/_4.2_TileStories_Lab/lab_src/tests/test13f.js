@@ -134,7 +134,7 @@ const { chromium, labUrl } = require('./pw');
   const mk = await J('(function(){var lb=(WORLD.placed||[]).filter(function(q){return q.id==="ribeira_palace"})[0],a=phRect(ph.querySelector(".azfab.onwall")),qs=[].map.call(ph.querySelectorAll(".wl-doors .ts-message__quiet .ts-btn"),function(b){return b.className}),dots=[].filter.call(ph.querySelectorAll(".wl-doors .ts-message__dot"),function(d){return getComputedStyle(d).display!=="none"}).length;' +
     'var over=lb&&!lb.hidden?Math.max(0,Math.min(lb.x+lb.w,a.l+a.w)-Math.max(lb.x,a.l))*Math.max(0,Math.min(lb.y+lb.h,a.t+a.h)-Math.max(lb.y,a.t)):-1;return{over:over,label:lb&&[Math.round(lb.x),Math.round(lb.y)],qs:qs,dots:dots}})()');
   await R('wlClose("t13f");""');
-  ok('[marks] the welcome: the palace\'s name label keeps off Azu at home (no overlap); the three smaller doors are tonal buttons, no dots', mk.over === 0 && mk.qs.length === 3 && mk.qs.every(c => /ts-btn--tonal/.test(c)) && mk.dots === 0, mk);
+  ok('[marks] the welcome: the palace\'s name label keeps off Azu at home (no overlap); the three smaller doors are one quiet row of words (round L3e: text buttons), no dots', mk.over === 0 && mk.qs.length === 3 && mk.qs.every(c => /ts-btn--text/.test(c)) && mk.dots === 0, mk);
 
   // ---------- [chapters] ----------
   await fresh(); await R('rtStart("wall_tour",{why:"t13f"});""'); await until('ui.route&&ui.route.phase==="stop"', 6000); await R('ui.wstOpen=true;WST.html="";wstPaint();""'); await W(300);

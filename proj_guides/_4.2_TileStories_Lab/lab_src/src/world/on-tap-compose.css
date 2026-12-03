@@ -150,6 +150,17 @@
 .tapc .tcp-row--tight .tap-b--pill .ts-icon{display:none}
 .tapc .tcp .tcp-row--wrap{flex-wrap:wrap;justify-content:space-between}
 .tapc .tcp--ly-fan.tcp--lk-pill .tcp-plate--on .tcp-row--wrap .tcp-hit:first-child{flex:1 1 100%}
+/* round L3e: a small balloon that gives way to Media's kinds (text L / XL) */
+.tapc .tcp-bunch__item.tcp-bunch__gone{visibility:hidden;pointer-events:none}
+/* round L3e, Fan-out on a landscape band: one wide piece, the picture clear at its left, the words and the row at its right on a ramp across */
+.tapc .tap-float.tcp--land.tcp--ly-fan .tcp-plate--words{width:calc(var(--ts-ontap-panel) * 1.72)}
+.tapc .tcp--land.tcp--ly-fan.tcp--p-bleed .tcp-plate--words .tcp-words{margin-top:0;margin-left:calc(var(--ts-ontap-panel) * 0.7);padding-top:var(--ts-space-4)}
+.tapc .tcp--land.tcp--ly-fan.tcp--p-bleed .tcp-plate--on{left:calc(var(--ts-ontap-panel) * 0.7)}
+.tapc .tcp--land.tcp--ly-fan.tcp--p-bleed .tap-bleed__pic{right:30%}
+.tapc .tcp--land.tcp--ly-fan.tcp--p-bleed .tcp-inline{margin-left:calc(var(--ts-ontap-panel) * 0.7);padding-right:var(--ts-space-3)}
+/* Media open on a landscape band: the kinds take the summary's place (the name stays), so the piece keeps the band's height */
+.tapc .tcp--land.tcp--open .tcp-lede,.tapc .tcp--land.tcp--open .tap-sum,.tapc .tcp--land.tcp--ly-fan.tcp--open .tcp-eye{display:none}
+.tapc .tcp--land .tap-bleed::after{background:var(--tcp-ramp, linear-gradient(to right,var(--ts-clear) 20%,color-mix(in srgb,var(--ts-scrim-tint) calc(var(--ts-scrim-alpha) * 100%),transparent) 40%))   /* unity: ramp (TsMaskedImage's ramp texture, across) */}
 /* a picture of its own (arch, strip, round) stays a plate behind the card's top */
 .tapc .tcp--ly-fan .tcp-plate--pic{margin-bottom:calc(-1 * var(--ts-space-3))}
 /* the buttons beside the piece: a column at its side */
@@ -174,7 +185,7 @@
   background:var(--tb-face);color:var(--tb-ink);font:700 var(--ts-size-eyebrow)/1.1 var(--ts-font-body);text-align:center;rotate:var(--r, 0deg);cursor:pointer;box-shadow:inset 0 0 0 1.5px var(--ts-ontap-line),0 var(--ts-space-1) var(--ts-space-3) var(--ts-elevation-2)   /* unity: sprite */}
 .tapc .tcp-kind .ts-icon{width:26px;height:26px}
 .tapc .tcp-over--up{justify-content:center;gap:var(--ts-space-1)}
-.tapc .tcp-mini--s .tcp-mini__word{white-space:normal;max-width:64px;text-align:center;line-height:1.1}
+.tapc .tcp-mini--s .tcp-mini__word{white-space:normal;max-width:calc(72px * var(--ts-text-step, 1));text-align:center;line-height:1.1}
 .tapc .tcp-dim .tcp-words,.tapc .tcp-dim .tcp-pic,.tapc .tcp-dim .tap-bleed,.tapc .tcp-dim.tcp-plate--pic{opacity:.15;pointer-events:none}
 /* ----- Arc round the marker ----- */
 .tapc .tcp-arc{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}

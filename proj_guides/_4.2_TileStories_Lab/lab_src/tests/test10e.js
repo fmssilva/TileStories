@@ -5,7 +5,9 @@
 //   resized), the format classes ts-fmt-land / ts-fmt-wide (round L2e: core/theme.js formatOf); [stops] the card's stops by the test's own arithmetic: portrait Peek H - 64, Half
 //   H x (1 - Half max), Full 0, closed below the screen; [land] landscape: a full-height side sheet at the right (360 px) at Peek,
 //   Half and Full, hidden when closed, no grabber; [guide] the tour from the hero's Start: its dock inside the phone, the card too.
-// MUTATE=1: landscape never recognised (devLand false): the checks named [land] turn red.
+// [type] round L3e: the tablet type scale: on a tablet every title size is the phone's x --ts-fmt-title and every other size x --ts-fmt-body
+//   (D.theme.formats), at text M and XL, both styles; the entry keeps its own look (--ts-fmt-type = 1.4 over the body's factor).
+// MUTATE=1: landscape never recognised (devLand false): the checks named [land] turn red; the format factors ignored ([type] red).
 const { chromium, labUrl } = require('./pw');
 const url = labUrl('#probe');
 const DEV = { phone_p: [390, 844], phone_l: [844, 390], tablet_p: [820, 1180], tablet_l: [1180, 820] };
@@ -16,7 +18,7 @@ const DEV = { phone_p: [390, 844], phone_l: [844, 390], tablet_p: [820, 1180], t
   await p.goto(url, { timeout: 90000 }); await p.waitForFunction(() => window.LAB && window.LAB.run, null, { timeout: 60000 }); await p.evaluate(() => window.LAB.run('setWall("ribeira");""')); await p.waitForTimeout(600);
   const R = src => p.evaluate(s => LAB.run(s), src), W = ms => p.waitForTimeout(ms), T0 = Date.now();
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
-  if (process.env.MUTATE) { await R('devLand=function(){return false};""'); console.log('MUTATION: landscape never recognised'); }
+  if (process.env.MUTATE) { await R('devLand=function(){return false};themeFmtK=function(){return{title:1,body:1}};applyTokens();""'); console.log('MUTATION: landscape never recognised; the format factors ignored'); }
   const reset = 'if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdStop("test");closeOverlays();LAB.previewBar=true;LAB.ptoolPos=null;LAB.noCamera=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.profile.lang="en";P.profile.motion="reduced";pointOpen("painting");goScreen("main",{stop:"closed",reset:true});renderAll(false);""';
   await R(reset); await W(400);
   const press = async kind => { await p.click(`#ptool [data-dev="${kind}"]`); await W(450) };
@@ -60,6 +62,12 @@ const DEV = { phone_p: [390, 844], phone_l: [844, 390], tablet_p: [820, 1180], t
     await R('stopTour();""'); await W(300);
   }
   await R('deviceTo("phone_p");""');
+  // ---------- [type] the tablet type scale ----------
+  const ty = JSON.parse(await R(`JSON.stringify((function(){var out=[];[["premium","m"],["playful","xl"]].forEach(function(c){P.profile.style=c[0];P.profile.text=c[1];emit("profileChanged","style");var v={};["phone_p","tablet_p","tablet_l"].forEach(function(d){deviceTo(d);renderPhone(false);var cs=getComputedStyle(ph);v[d]={title:parseFloat(cs.getPropertyValue("--ts-size-title")),body:parseFloat(cs.getPropertyValue("--ts-size-body")),fmt:+cs.getPropertyValue("--ts-fmt-type")}});
+    var F=function(id){return themeFmtK(D.theme.formats.filter(function(f){return f.format===id})[0])},kp=F("tablet-p"),kl=F("tablet-l"),near=function(a,b){return Math.abs(a-b)<=0.15};
+    out.push({at:c.join(" "),v:v,ok:kp.title>1&&kp.body>1&&near(v.tablet_p.title,v.phone_p.title*kp.title)&&near(v.tablet_p.body,v.phone_p.body*kp.body)&&near(v.tablet_l.title,v.phone_p.title*kl.title)&&near(v.tablet_l.body,v.phone_p.body*kl.body)&&near(v.tablet_p.fmt*kp.body,1.4)})});
+    deviceTo("phone_p");P.profile.style="premium";P.profile.text="m";emit("profileChanged","style");return out})())`));
+  ok('[type] the tablet type scale: titles x --ts-fmt-title, the rest x --ts-fmt-body over the phone (Premium M, Playful XL); the entry keeps its look', ty.length === 2 && ty.every(x => x.ok), ty);
   ok('No page errors', errs.length === 0, errs.slice(0, 5));
   console.log('TIME ' + Math.round((Date.now() - T0) / 1000) + ' s');
   console.log(fails ? 'FAILED ' + fails : 'ALL PASS'); await b.close(); process.exit(fails ? 1 : 0);

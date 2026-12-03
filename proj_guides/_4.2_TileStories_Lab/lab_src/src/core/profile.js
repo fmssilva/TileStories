@@ -86,12 +86,14 @@ function profileResolve(prof,app,wallAt,env){var r=profileOptions(prof,app,wallA
   r.picks={};SCOPE_KNOB_SLOTS.forEach(function(k){r.picks[k]=W[k]});r.picks.style=r.style;
   /* the motion: the rule's home is the motion service (reduceMotionFor): {reduce, calm, why} */
   r.motion=reduceMotionFor(prof.motion,r.picks.motion,!!env.phoneReduce);
+  /* round L3e (the M2 kit's PowerSaveRule): the phone's battery saver is a Calm floor (never above Calm; Reduced stays Reduced) */
+  if(env.saver&&!r.motion.reduce&&!r.motion.calm){r.motion.calm=true;r.motion.why="the battery saver"}
   return r}
 // The environment the browser gives the resolver: the theme's looks and modes, the phone's appearance and Reduce Motion (the preview
 // bar's stand-in first, LAB.phone.reduce: null = this computer's own)
 function profileEnv(){var looks={};themeOptions("style").forEach(function(o){looks[o.option]={}});var W=typeof window!=="undefined"?window:{};
   var mm=function(q){return!!(W.matchMedia&&W.matchMedia(q).matches)};
-  return{looks:looks,modes:D.theme.modes.map(function(m){return m.key}),themeMode:D.theme.defaultMode,phoneMode:mm("(prefers-color-scheme: dark)")?"dark":"light",phoneReduce:LAB.phone&&LAB.phone.reduce!=null?!!LAB.phone.reduce:mm("(prefers-reduced-motion: reduce)")}}
+  return{looks:looks,modes:D.theme.modes.map(function(m){return m.key}),themeMode:D.theme.defaultMode,phoneMode:mm("(prefers-color-scheme: dark)")?"dark":"light",phoneReduce:LAB.phone&&LAB.phone.reduce!=null?!!LAB.phone.reduce:mm("(prefers-reduced-motion: reduce)"),saver:!!(LAB.phone&&LAB.phone.saver)}}
 // The profile the phone shows now (cheap: about 6 ms for 1000 calls, measured in the page)
 function profileNow(){return profileResolve(P.profile,D.app,wallThemeAt,profileEnv())}
 // The audience now, its definition, the visit length now (Reduce Motion as resolved: services/motion.js, motionNow)

@@ -175,9 +175,14 @@ function tapObstacles(p){var g=camGeom(),pl=D.wall.plane,r=(parseFloat(themeVar(
   D.wall.pois.forEach(function(q){if(q===p||!scopeShown(q,scopeNow()))return;var x=g.ox+q.pos.x/pl.w*g.dw,y=g.oy+q.pos.y/pl.h*g.dh;out.push({x:x-r,y:y-r,w:2*r,h:2*r})});
   modelWallBoxes().forEach(function(m){if(m.id!=="m3d:"+p.id)out.push(tapFlatBox({x0:m.box.x,y0:m.box.y,x1:m.box.x+m.box.w,y1:m.box.y+m.box.h}))});
   [].forEach.call(ph.querySelectorAll(".gbtn-wrap,.ts-sysdock,.mainc .mn-top,.mainc .mn-bar,.wstrip,.ml-bar,.gw-dir"),function(e){var b=e.getBoundingClientRect();if(b.width&&b.height)out.push(tapFlatOfRect(b))});return out}
-/* the band the float keeps to on the screen: under the search (the notices' dock line), over the bar, the side margins */
-function tapBand(){var t=parseFloat(themeVar("--ts-touch-target"))||48,s4=parseFloat(themeVar("--ts-space-4"))||16,nb=+themeVar("--ts-navbar-height")||64;
-  return{x0:s4,y0:t*2+s4,x1:ph.offsetWidth-s4,y1:ph.offsetHeight-nb-s4}}
+/* the band the float keeps to on the screen: under the search (the notices' dock line), over the foot (the guide's button), the side
+   margins; round L3e: on a landscape screen the chrome steps back and the far place's badge goes to the foot's corner (world/geo-way.js
+   gwDirFoot), so the band starts at the top margin; a bar standing as a rail (taller than wide: world/pointing.js reads it the same way) bounds it at its left edge */
+function tapBand(){var t=parseFloat(themeVar("--ts-touch-target"))||48,s4=parseFloat(themeVar("--ts-space-4"))||16,s2=parseFloat(themeVar("--ts-space-2"))||8,nb=+themeVar("--ts-navbar-height")||64,
+    W=ph.offsetWidth,H=ph.offsetHeight,bar=ph.querySelector(".mn-bar"),pr=ph.getBoundingClientRect(),q=pr.width/W||1,rail=bar&&bar.offsetWidth&&bar.offsetHeight>bar.offsetWidth?(bar.getBoundingClientRect().left-pr.left)/q:null;
+  return{x0:s4,y0:W>H?s4:t*2+s4,x1:(rail!=null?rail:W)-s4,y1:H-nb-s4}}
+/* round L3e: a band too short for the float's portrait form (a landscape phone): the float takes its landscape form (tcpClass tcp--land) */
+function tapLand(bd){bd=bd||tapBand();return bd.y1-bd.y0<TAP_DECL.land_pt}
 /* the nearest point of a box to a point */
 function tapNear(b,x,y){return{x:Math.max(b.x,Math.min(b.x+b.w,x)),y:Math.max(b.y,Math.min(b.y+b.h,y))}}
 /* the solver (Unity PROPOSED: OnTapSpotRule): w, h the float's px; o its look (place: auto / above / below; gap); maxPx the line's reach;
@@ -240,8 +245,8 @@ function tapPaint(){var old=ph.querySelector(".tapc:not(.tapdet):not(.tapc--gone
   var fxc=(form==="still"?" fx-still":form==="reduced"?" fx-reduced":form==="calm"?" fx-calm":"")+(enter?" tapc--enter":""),w0=document.getElementById("wall");
   var dock=function(){var dd=document.createElement("div");dd.className="tapc tapc--docked"+fxc;dd.dataset.tap=p.id;dd.innerHTML=tapDockHtml(p,T);ph.insertBefore(dd,w0?w0.nextSibling:null);tapDockLift(dd);ui.tap.docked=true;ui.tap.spot=null};
   var PL=tapPlanFor(p),plan=PL.plan;ui.tap.plan=plan;ui.tap.warns=PL.warns.slice();
-  /* a balloon hangs on its string: it stands above its marker */
-  if(plan.body==="balloon")o.place="above";
+  /* a balloon hangs on its string: it stands above its marker; round L3e: on a landscape band it stands beside it (its bunch shorter) */
+  ui.tap.land=tapLand();if(plan.body==="balloon"&&!ui.tap.land)o.place="above";
   /* Card only: no float, the place's card opens (a place not ready: its Coming soon state) */
   if(plan.body==="cardonly"&&!ui.tap.find){var cid=p.card,pid=p.id;tapClose();if(p.soon)soonOpen(pid);else if(cid)doAction("card",cid,"tap",pid);return}
   if(tapDocked(p)||plan.body==="sheet"){dock();return}
@@ -265,7 +270,7 @@ function tapPaint(){var old=ph.querySelector(".tapc:not(.tapdet):not(.tapc--gone
   var cr0=f.querySelector(".tcp-bunch__core"),ca0=cr0&&tcpIn(f,cr0);ui.tap.anchor=ca0?{x:ca0.x*s,y:ca0.y*s}:{x:0,y:0};
   ui.tap.fresh=enter;var sp=tapSpotKeep(p,fw*s,fh*s,o,arc?[arc.box]:null);
   /* no room at all on this screen (the float larger than the band): the docked card, named */
-  if(!sp){f.remove();d.remove();dock();ui.tap.warns.push({part:"body",text:"No room on this screen for the float: docked at the foot"});return}
+  if(!sp){f.remove();d.remove();dock();ui.tap.warns.push({part:"body",text:"No room on this screen for the float ("+Math.round(fw*s)+" × "+Math.round(fh*s)+" pt, the screen leaves "+Math.round(band.x1-band.x0)+" × "+Math.round(band.y1-band.y0)+"): docked at the foot"});return}
   if(!sp.wall)onWall=false;
   var E=tcpJoint(f,sp.b,sp.A,s);
   ui.tap.side=sp.side;ui.tap.spot={side:sp.side,len:sp.len,cm:sp.len/(tapReachPx()/(+D.app.onTap.line_cm||60)),s:s,wall:onWall,x:sp.b.x,y:sp.b.y,w:sp.b.w,h:sp.b.h,A:sp.A,E:E,clamped:sp.clamped,target:sp.target};

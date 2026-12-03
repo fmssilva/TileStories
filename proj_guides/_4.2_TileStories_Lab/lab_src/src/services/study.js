@@ -68,7 +68,7 @@ setInterval(function(){if(P.fb.consent!=="yes")return;var s=studyArState();if(s!
 function studyFrameFlush(){var D0=STUDY_AR.dts.slice().sort(function(a,b){return a-b});STUDY_AR.dts=[];if(!D0.length)return null;var p=D0[Math.min(D0.length-1,Math.floor(D0.length*.95))];fbLog("perf","frame","nominal",p);return p}
 (function tick(t){if(STUDY_AR.prev)STUDY_AR.dts.push(t-STUDY_AR.prev);STUDY_AR.prev=t;if(STUDY_AR.dts.length>4000)STUDY_AR.dts.shift();if(!STUDY_AR.at)STUDY_AR.at=t;
   if(t-STUDY_AR.at>=60000){STUDY_AR.at=t;if(P.fb.consent==="yes")studyFrameFlush();else STUDY_AR.dts=[]}requestAnimationFrame(tick)})(0);
-window.addEventListener("pagehide",function(){studyEnd("the app left")});
+/* round L3e (the M2 kit, decided): a kill or quit continues the session; only New visitor ends it (no session end on page close) */
 
 /* ----- the researcher's tools on the Preview strip (also in Unity: the dev panel) ----- */
 on("ptool.html",function(h){var S0=LAB.study;return h+'<span class="pv-study" data-pt="researcher" role="group" aria-label="'+TXH("pbar_tip_study")+'" title="'+TXH("pbar_tip_study")+'">'+

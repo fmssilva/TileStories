@@ -52,7 +52,11 @@ const { chromium, labUrl } = require('./pw');
   // a control scrolled to the middle of the Editor, never under a node's sticky heading (round P10.7: 6.0 grew shorter by its done todo)
   const clickDoc = async sel => { const c = await J(`(function(){var e=document.querySelector(${JSON.stringify(sel)});if(!e||!e.getClientRects().length)return null;e.scrollIntoView({block:"center"});var q=e.getBoundingClientRect();return[q.left+q.width/2,q.top+q.height/2]})()`); if (!c) return false; await p.mouse.click(c[0], c[1]); return true };
   // the doors: the four (round P10.11: then up to ROUTE_FLEX.welcome_max topic routes, route:theme:<topic>, ranked by the interests)
-  const core = d => d.filter(k => !/^route:/.test(k)).join(',') === 'tour,play,watch,look' && d.filter(k => /^route:/.test(k)).length <= 3 && d.slice(0, 4).join(',') === 'tour,play,watch,look';
+  // round L3e: the themed routes stand as outlined doors right under the recommended one (before the quiet row of words)
+  const core = d => d.filter(k => !/^route:/.test(k)).join(',') === 'tour,play,watch,look' && d.filter(k => /^route:/.test(k)).length <= 3 && d[0] === 'tour';
+  // round L3e (the old red of [ambient] and [marks]): an offer already in the slot (a story offer) and its pace hold the ambient one: the
+  // setup clears the slot and the visit's offer pace, so the check measures from a free slot
+  const freeSlot = 'ambHide();(function(){var s=unpromptedShowing(),r=s&&UNPROMPTED[s];if(r&&r.el)ph.querySelectorAll(r.el).forEach(function(x){x.remove()});ui.unp.showing=null;ui.unp.offer={}})();';
   const doors = () => J('[].map.call(ph.querySelectorAll(".wl-doors [data-wl]"),function(b){return b.dataset.wl})');
   const said = () => J('(ph.querySelector(".wl-doors .ts-message__text")||{}).textContent||""');
   const fresh = () => R('rtEndRoute("t13d");if(G.on)stopTour();ambHide();rtLeadHide();wlClose("t13d");D.wall.routes.forEach(function(r){rtDrop(r.id)});ui.rtVisitT0=0;LAB.rtClock=0;D.wall.routes[0].who="azu";D.wall.routes[0].type="list";goScreen("main",{stop:"closed"});renderPhone(false);""');
@@ -116,6 +120,8 @@ const { chromium, labUrl } = require('./pw');
   await clickDoc('#ed [data-wltry]'); await until('ui.wl.phase==="doors"', 7000); await tap('.wl-doors [data-wl="tour"]');
   const t1 = await until('ui.route&&ui.route.phase==="stop"&&G.on', 6000); const first = await J('ui.route.stops[ui.route.i].place');
   await R('rtsEnd();""'); await until('ui.route&&(ui.route.phase==="link"||ui.route.choose)', 20000);
+  // round L3e: an offer already in the slot (a story offer at the place held in view) keeps the welcome from framing the wall: cleared first
+  await R(freeSlot + '""');
   await launch('later'); const c0 = await until('ui.wl.phase==="doors"', 9000);
   const cd = await doors(), cs = await said(), beside = await J('!!ph.querySelector(\'.wl-doors .ts-message__acts [data-wl="again"]\')');
   await tap('.wl-doors [data-wl="continue"]'); const c1 = await until('ui.route&&ui.route.phase==="stop"&&G.on', 8000);
@@ -140,15 +146,16 @@ const { chromium, labUrl } = require('./pw');
   const inp = p.locator('#ed input.u[data-num="@D.wall.routeRules.ambient.s"]'); await inp.scrollIntoViewIfNeeded(); await inp.fill('6'); await inp.press('Enter'); await W(250);
   const sv = await J('[D.wall.routeRules.ambient.on,D.wall.routeRules.ambient.s]');
   // the palace not heard in this visit (a heard place offers its look instead: P10.7g W3; the palace is looked at in the central band, call 170 c)
-  await R('P.suggest=sgMemNew();ui.amb.seen={};ambHide();stopSpeech();rfsStand("domed_church");""'); await W(300); await R('rfsStand("ribeira_palace");""'); const at0 = Date.now();
-  const came = await until('!!ph.querySelector(".rt-amb")', 11000); const secs = (Date.now() - at0) / 1000;
+  await R('P.suggest=sgMemNew();ui.amb.seen={};' + freeSlot + 'stopSpeech();rfsStand("domed_church");""'); await W(300); await R('rfsStand("ribeira_palace");""'); const at0 = Date.now();
+  // round L3e: the wake's offer is the ambient one or, when a story is due at that place, the story's (world/story-shelf.js amb.woke): either counts
+  const came = await until('!!ph.querySelector(".rt-amb,.st-ask")', 11000); const secs = (Date.now() - at0) / 1000;
   ok('[ambient] 6.0 The ambient offer Off: none in 13 s; On with Look for 6 s typed: the offer after about 6 s (' + secs.toFixed(1) + ' s)',
     aOff && none && sv[0] === true && +sv[1] === 6 && came && secs >= 5 && secs < 9.5, { aOff, none, sv, came, secs, why: came ? null : await J('({slot:unpromptedSlot(),free:ambFree(),rt:rtFree(),route:!!ui.route,on:G.on,offer:!!ph.querySelector(".rt-offer")})') });
   await R('ambHide();""');
 
   // ---------- [marks] the offer is an avoid box for Wall Life ----------
   // the visit's memory again: the pace held the palace's second offer within its gap (P10.7g's one pace)
-  await R('stopSpeech();P.suggest=sgMemNew();ui.amb.seen={};ui.amb.w=null;rfsStand("ribeira_palace");""'); const oc = await until('!!ph.querySelector(".rt-amb")', 16000);
+  await R('stopSpeech();P.suggest=sgMemNew();ui.amb.seen={};' + freeSlot + 'ui.amb.w=null;rfsStand("ribeira_palace");""'); const oc = await until('!!ph.querySelector(".rt-amb")', 16000);
   const of = await J('(function(){LIFE.offB=null;var b=lifeOfferBoxes(),m=b[0];if(!m)return{n:0,came:' + oc + '};var c={x0:(m.x0+m.x1)/2-1,y0:(m.y0+m.y1)/2-1,x1:(m.x0+m.x1)/2+1,y1:(m.y0+m.y1)/2+1};return{n:b.length,k:lifeAvoidK(c,lifeAvoid({o:{p:null}}))}})()');
   ok('[marks] an offer by Azu over the wall (the ambient offer) is an avoid box: Wall Life fades out under it (the tram\'s yellow block)', of.n === 1 && of.k === 0, of);
   await R('ambHide();D.wall.routeRules.ambient.s=12;""');

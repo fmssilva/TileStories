@@ -19,12 +19,15 @@
 // [selected]   ontap_selected: the marker painted while its On tap is open (both styles); Media open in the 4 Button looks.
 // [off-wall]   ontap_offwall: panned and turned past the picture's edge: the same body on the screen, the pointer names the palace; the
 //              Preview strip's Aim off the wall by real clicks widens the pan with On tap closed, and back.
-// MUTATE=1 (or a list: bodystays, picture): the balloon body gets a need on Layers again (the body yields: [body-stays] red); the pictures
-//   sized 56 px in their frame's corner again ([picture] red).
+// [landscape]  round L3e: a phone held landscape (844 x 390), Premium light and Playful dark, from the front, turned -40 and 40, and Media open: the float
+//              takes its landscape form (never docked at the foot), its seen box inside the screen's band; Fan-out lays its picture left
+//              of its words; the far place's badge stands at the foot's corner, under the band.
+// MUTATE=1 (or a list: bodystays, picture, land): the balloon body gets a need on Layers again (the body yields: [body-stays] red); the
+//   pictures sized 56 px in their frame's corner again ([picture] red); no landscape form (the old band: [landscape] red).
 const { chromium, labUrl } = require('./pw');
 (async () => {
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined && !cond ? '  ' + JSON.stringify(info).slice(0, 1600) : '')); };
-  const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? ['bodystays', 'picture'] : process.env.MUTATE.split(',')) : [];
+  const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? ['bodystays', 'picture', 'land'] : process.env.MUTATE.split(',')) : [];
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' });
   const p = await b.newPage({ viewport: { width: 1500, height: 1000 } });
   const errs = []; p.on('pageerror', e => errs.push(e.message));
@@ -130,6 +133,25 @@ const { chromium, labUrl } = require('./pw');
   await clickPt(); const o2 = await J('{on:!!LAB.offWall,pan:camPanClamp(-0.5)}');
   ok('[off-wall] the Preview strip\'s Aim off the wall by real clicks: off by default (the pan kept at the edge), on lets it pass (-0.5), off again keeps it', !o0.on && o0.pan === 0 && o1.on && o1.pan === -0.5 && o1.btn === 'true' && !o2.on && o2.pan === 0, { o0, o1, o2 });
   tsec('lines, selected, off-wall');
+
+  // ---------- [landscape] ----------
+  if (MUT.includes('land')) { await R('TAP_DECL.land_pt=0;""'); console.log('MUTATION: no landscape form (the float keeps its portrait form)') }
+  const land = [];
+  // one look per body (Premium: Fan-out, Playful: the bunch): the 4-look sweep took 6.5 min for the same two forms
+  for (const [st, md] of [['premium', 'light'], ['playful', 'dark']]) {
+    await R(base + look(st, md) + reset + 'deviceTo("phone_l");""'); await W(200);
+    for (const [yaw, media] of [[0, false], [-40, false], [40, false], [0, true]]) {
+      await R('tapClose(true);appTapDemo(' + yaw + ');ui.tap.enter=false;' + (media ? 'ui.tap.media=true;' : '') + 'tapPaint();""'); await W(250);
+      land.push(await J(`(function(){var f=ph.querySelector(".tapc .tap-float"),bd=tapBand(),pr=ph.getBoundingClientRect(),q=pr.width/ph.offsetWidth,r=f&&f.getBoundingClientRect(),b=r&&{l:(r.left-pr.left)/q,t:(r.top-pr.top)/q,r:(r.right-pr.left)/q,b:(r.bottom-pr.top)/q},
+        bl=f&&f.querySelector(".tap-bleed__pic"),wd=f&&f.querySelector(".tcp-plate--words .tcp-words"),gw=ph.querySelector(".gw-dir"),gr=gw&&gw.getBoundingClientRect();
+        return{at:"${st} ${md} ${yaw}${media ? ' media' : ''}",docked:!!(ui.tap&&ui.tap.docked),land:!!(f&&f.classList.contains("tcp--land")),inBand:!!b&&b.l>=bd.x0-2&&b.r<=bd.x1+2&&b.t>=bd.y0-2&&b.b<=bd.y1+2,
+          picLeft:!wd||!bl||wd.getBoundingClientRect().left>bl.getBoundingClientRect().left+bl.getBoundingClientRect().width*0.4,foot:!gw||(gw.classList.contains("gw-dir--foot")&&(gr.top-pr.top)/q>=bd.y1)}})()`));
+    }
+  }
+  await R('deviceTo("phone_p");tapClose(true);""');
+  const landBad = land.filter(x => x.docked || !x.land || !x.inBand || !x.picLeft || !x.foot);
+  ok('[landscape] a landscape phone, Premium and Playful x (front, turned -40 / 40, Media open): the landscape form, never docked, inside the band; Fan-out\'s picture left of its words; the far badge at the foot', land.length === 8 && landBad.length === 0, landBad.slice(0, 4));
+  tsec('landscape');
 
   ok('No page error', errs.length === 0, errs.slice(0, 5));
   } catch (e) { fails++; console.log('FAIL the run threw: ' + e.message) }

@@ -40,7 +40,17 @@ var TAP_DECL={hinge_deg:30,line_pt:{straight:3,string:3,spring:2.5,rod:4,post:11
      inner ones len_pt[0] from it and the outer len_pt[1], so they sit under the main balloon, tucked behind its foot; the picture balloon
      behind its shoulder (pic_at: shares of the balloon's box). Media's kinds bloom from the Media balloon on an arc of r_pt onto the free
      side (from_deg to to_deg, 0 = outward, 90 = down), the first lowest */
-  bunch:{gap_pt:6,sizes:[1.12,0.96,1.04,0.94,1],tie_pt:[16,26,34,22,30],tie_h:9,hand_pt:98,step_deg:40,spread_deg:60,len_pt:[78,96],pic_at:[0.93,0.04],kinds:{r_pt:104,from_deg:-45,to_deg:76}}};
+  bunch:{gap_pt:6,sizes:[1.12,0.96,1.04,0.94,1],tie_pt:[16,26,34,22,30],tie_h:9,hand_pt:98,step_deg:40,spread_deg:60,len_pt:[78,96],pic_at:[0.93,0.04],kinds:{r_pt:104,from_deg:-45,to_deg:76},
+    /* round L3e: on a landscape band the bunch is held beside the balloon (hand_pt times land_k) and its kinds bloom farther out, on the
+       free side (land_r_k, land_from / land_to), past the column */
+    land_k:0.6,land_r_k:1.3,land_from_deg:-85,land_to_deg:10,
+    /* round L3e: at text L and XL (larger balloons) the kinds bloom up and out (big_from / big_to), clear of the marker and its name */
+    big_from_deg:-105,big_to_deg:15},
+  /* round L3e: a band shorter than this (pt) is a landscape band: Fan-out lays its picture left of its words, the bunch stands beside its
+     marker (Unity: OnTapSpotRule's band, ScreenFormatRule's landscape) */
+  land_pt:330};
+/* the bunch's reach on this band: shorter on a landscape band */
+function tcpBunchK(){return ui.tap&&ui.tap.land?TAP_DECL.bunch.land_k:1}
 
 /* ----- the registries: one per part, in the order they resolve (a part's needs read only the parts before it). Body is first and has
    no needs: a dependent option that cannot work with the parts before it is greyed with its reason (the Editor) and never picked; the
@@ -200,7 +210,7 @@ function tapEnv(){return{width:ph.offsetWidth,roles:themeVar("--ts-role-story")!
 
 /* ----- the drawing's pieces (world/on-tap.js tapPaint places them) ----- */
 // The float's classes for a plan (its body, picture, place, look, layers, entrance; open: Media's kinds showing)
-function tcpClass(plan,open){return" tcp tcp--b-"+plan.body+" tcp--t-"+plan.tint+" tcp--lift-"+plan.lift+" tcp--p-"+plan.picture+" tcp--pl-"+plan.place+" tcp--lk-"+plan.look+" tcp--ly-"+plan.layers+" tcp--e-"+plan.entrance+" tcp--sub-"+plan.sub+(plan.picture==="bleed"?" tcp--ramp-"+tcpRamp():"")+(open?" tcp--open":"")}
+function tcpClass(plan,open){return(ui.tap&&ui.tap.land?" tcp--land":"")+" tcp tcp--b-"+plan.body+" tcp--t-"+plan.tint+" tcp--lift-"+plan.lift+" tcp--p-"+plan.picture+" tcp--pl-"+plan.place+" tcp--lk-"+plan.look+" tcp--ly-"+plan.layers+" tcp--e-"+plan.entrance+" tcp--sub-"+plan.sub+(plan.picture==="bleed"?" tcp--ramp-"+tcpRamp():"")+(open?" tcp--open":"")}
 // The bleed's ramp now: paper (dark words on the picture's light tone) or deep (light words on its dark tone), by the Mode (TAP_DECL.ramp)
 function tcpRamp(){return TAP_DECL.ramp[themeMode()]||"deep"}
 // One button in the plan's look (b {a, icon, word, slot, media}; i its place; over: on a picture; small: a sub-button)
@@ -277,7 +287,7 @@ function tcpFit(f,plan){
   var rw=f.querySelector(".tcp-plate--on .tcp-row");if(rw){rw.classList.remove("tcp-row--tight","tcp-row--wrap");if(rw.scrollWidth>rw.clientWidth+1){rw.classList.add("tcp-row--tight");if(rw.scrollWidth>rw.clientWidth+1)rw.classList.add("tcp-row--wrap")}}
   var onr=f.querySelector(".tcp-plate--on"),pc=f.querySelector(".tcp-plate--words");if(pc)pc.style.paddingBottom=onr?onr.offsetHeight+"px":"";
   /* a piece taller than the screen's band gives up clear picture first (never under TAP_DECL.ramp.min_clear_pt), before it is drawn smaller */
-  var pw=pc&&f.classList.contains("tcp--p-bleed")&&pc.querySelector(".tcp-words");if(pw){pw.style.marginTop="";var bd0=tapBand(),ov=f.offsetHeight-(bd0.y1-bd0.y0)/TAP_SCALE.fit;
+  var pw=pc&&f.classList.contains("tcp--p-bleed")&&!f.classList.contains("tcp--land")&&pc.querySelector(".tcp-words");if(pw){pw.style.marginTop="";var bd0=tapBand(),ov=f.offsetHeight-(bd0.y1-bd0.y0)/TAP_SCALE.fit;
     if(ov>0)pw.style.marginTop=Math.max(TAP_DECL.ramp.min_clear_pt,parseFloat(getComputedStyle(pw).marginTop)-ov).toFixed(0)+"px"}
   tcpBunchFit(f,plan);tcpPicturesFit(f);tcpScrimFit(f);
   /* Media's kinds over the body (arc fan, float up) stand just above the row, so they never cover its buttons */
@@ -299,13 +309,22 @@ function tcpBunchFit(f,plan){var bu=f.querySelector(".tcp-bunch");if(!bu)return;
   core.style.position="relative";core.style.left=core.style.top="0px";var cw=core.offsetWidth,ch=core.offsetHeight,B=TAP_DECL.bunch,gap=B.gap_pt,ball=plan.body==="balloon",rad=Math.PI/180,
     is=function(e,c){return e.classList.contains("tcp-bunch__item--"+c)},btn=its.filter(function(e){return!is(e,"pic")&&!is(e,"kind")}),pic=its.filter(function(e){return is(e,"pic")})[0],kinds=its.filter(function(e){return is(e,"kind")}),
     n=btn.length,T={x:cw/2,y:ch+B.tie_h},step=n>1?Math.min(B.step_deg,2*B.spread_deg/(n-1)):0,cen=[],ballOf=function(e){return e.querySelector(".tcp-mini__ball,.tcp-piece,.ts-ibtn__disc,.ts-chip")||e};
+  /* round L3e: on a landscape band a balloon's bunch is held beside it: its small balloons a staggered pair of columns at its side (every
+     other one a ball and a bit out, so their words never meet), from its shoulder down, their strings meeting the main string under the tie; the picture balloon at the other
+     shoulder. The bunch is no taller than the balloon and its string */
+  var held=ball&&ui.tap&&ui.tap.land,y0c=ch*0.08,hMax=Math.max.apply(null,btn.map(function(e){return e.offsetHeight}).concat([0])),stc=n>1?Math.max((ch+B.tie_h-y0c)/(n-1)*0.7,hMax*0.62):0;
   btn.forEach(function(e,i){var u=n>1?(i-(n-1)/2)/((n-1)/2):0;
-    if(ball){var th=(i-(n-1)/2)*step*rad,L=B.len_pt[0]+(B.len_pt[1]-B.len_pt[0])*Math.abs(u);cen.push({e:e,x:T.x+L*Math.sin(th),y:T.y+B.hand_pt-L*Math.cos(th)})}
+    if(held){var rb=Math.max(ballOf(e).offsetWidth,ballOf(e).offsetHeight)/2;cen.push({e:e,x:cw+gap+rb+(i%2?rb*2.3:0),y:y0c+i*stc})}
+    else if(ball){var th=(i-(n-1)/2)*step*rad,bk=tcpBunchK(),L=(B.len_pt[0]+(B.len_pt[1]-B.len_pt[0])*Math.abs(u))*bk;cen.push({e:e,x:T.x+L*Math.sin(th),y:T.y+B.hand_pt*bk-L*Math.cos(th)})}
     else{var bl=ballOf(e),r=Math.max(bl.offsetWidth,bl.offsetHeight)/2+gap;cen.push({e:e,x:cw*(i+0.5)/n,y:ch+r+(i%2?gap:0)})}});
-  if(pic){var pb=ballOf(pic);cen.push(ball?{e:pic,x:cw*B.pic_at[0],y:ch*B.pic_at[1]}:{e:pic,x:cw-pb.offsetWidth/2,y:-pb.offsetHeight/2+gap})}
-  if(kinds.length){var hub=cen.filter(function(q){return q.e.querySelector('[data-tapact="media"]')})[0]||cen[cen.length-1]||{x:T.x,y:T.y},side=hub.x>=T.x?1:-1,m=kinds.length,KD=B.kinds;
+  if(pic){var pb=ballOf(pic);cen.push(held?{e:pic,x:cw*(1-B.pic_at[0]),y:ch*B.pic_at[1]}:ball?{e:pic,x:cw*B.pic_at[0],y:ch*B.pic_at[1]}:{e:pic,x:cw-pb.offsetWidth/2,y:-pb.offsetHeight/2+gap})}
+  if(kinds.length){var hub=cen.filter(function(q){return q.e.querySelector('[data-tapact="media"]')})[0]||cen[cen.length-1]||{x:T.x,y:T.y},side=hub.x>=T.x?1:-1,m=kinds.length,KD=B.kinds,kr=KD.r_pt*(ui.tap&&ui.tap.land?B.land_r_k:1),lnd=!!(ui.tap&&ui.tap.land),big=(TEXT_STEPS[profileNow().text]||1)>1.1,k0=lnd?B.land_from_deg:big?B.big_from_deg:KD.from_deg,k1=lnd?B.land_to_deg:big?B.big_to_deg:KD.to_deg;
     cen.forEach(function(q){q.e.classList.add(q===hub?"tcp-bunch__item--hub":"tcp-bunch__dim")});
-    kinds.forEach(function(e,j){var a=(m>1?KD.to_deg+(KD.from_deg-KD.to_deg)*j/(m-1):(KD.from_deg+KD.to_deg)/2)*rad;cen.push({e:e,x:hub.x+side*KD.r_pt*Math.cos(a),y:hub.y+KD.r_pt*Math.sin(a)})})}
+    /* round L3e: at text L / XL on a portrait band the bunch has no room to grow: the kinds take the other small balloons' places (those give
+       way while Media is open), the rest bloom beside the Media balloon */
+    var spots=big&&!lnd&&ball?cen.filter(function(q){return q!==hub&&q.e!==pic}):[],rest=Math.max(0,m-spots.length);
+    spots.slice(0,m).forEach(function(q){q.e.classList.add("tcp-bunch__gone")});
+    kinds.forEach(function(e,j){if(j<spots.length){cen.push({e:e,x:spots[j].x,y:spots[j].y});return}var jj=j-spots.length,mm=spots.length?rest:m,a=(mm>1?k1+(k0-k1)*jj/(mm-1):(k0+k1)/2)*rad;cen.push({e:e,x:hub.x+side*kr*Math.cos(a),y:hub.y+kr*Math.sin(a)})})}
   var pts=cen.map(function(q){var bl=ballOf(q.e),bo=tcpIn(q.e,bl)||{x:0,y:0};return{e:q.e,x:q.x-bo.x-bl.offsetWidth/2,y:q.y-bo.y-bl.offsetHeight/2,w:q.e.offsetWidth,h:q.e.offsetHeight}});
   var x0=0,y0=0,x1=cw,y1=ch;pts.forEach(function(q){x0=Math.min(x0,q.x);y0=Math.min(y0,q.y);x1=Math.max(x1,q.x+q.w);y1=Math.max(y1,q.y+q.h)});
   bu.style.width=(x1-x0).toFixed(1)+"px";bu.style.height=(Math.max(y1,ch+(ball?10:0))-y0).toFixed(1)+"px";core.style.position="absolute";core.style.left=(-x0).toFixed(1)+"px";core.style.top=(-y0).toFixed(1)+"px";
@@ -329,9 +348,9 @@ function tcpRampTone(smp,kind){var K=TAP_DECL.ramp,by=smp.map(function(q){return
   if(kind==="paper"){var t=l>=want?0:(want-l)/(1-l);c=c.map(function(v){return v+(1-v)*t})}else{var k=l<=want?1:want/l;c=c.map(function(v){return v*k})}
   return c.map(function(v){return Math.round(themeGamma(v))})}
 function tcpScrimFit(f){var bl=f.querySelector(".tap-bleed"),p=ui.tap&&placeById(ui.tap.id);if(!bl||!p)return;var pic=bl.querySelector(".tap-bleed__pic"),wd=bl.parentElement.querySelector(".tcp-words");if(!pic||!wd)return;
-  var w=pic.offsetWidth,h=pic.offsetHeight,y0=wd.offsetTop,ramp=tcpRamp(),key=p.id+"|"+w+"|"+h+"|"+y0+"|"+themeMode()+"|"+P.profile.style+"|"+ramp,c0=TCP_SCRIM.cache[key],K=TAP_DECL.scrim,RK=TAP_DECL.ramp;
+  var w=pic.offsetWidth,h=pic.offsetHeight,land=f.classList.contains("tcp--land")&&f.classList.contains("tcp--ly-fan"),y0=land?wd.offsetLeft:wd.offsetTop,ramp=tcpRamp(),key=p.id+"|"+w+"|"+h+"|"+y0+"|"+(land?"x":"y")+"|"+themeMode()+"|"+P.profile.style+"|"+ramp,c0=TCP_SCRIM.cache[key],K=TAP_DECL.scrim,RK=TAP_DECL.ramp;
   if(c0==null){var px=tcpScrimPixels();if(!px)return;var c=tapPictureCrop(p,w,h),pl=D.wall.plane,inks=[].map.call(wd.querySelectorAll(".tcp-title,.tcp-lede,.tcp-eye"),function(e){return themeRgbaCss(getComputedStyle(e).color)}),smp=[];
-    for(var j=0;j<10;j++)for(var i=0;i<20;i++){var X=c.x0+(i+0.5)/20*w/c.sc,Y=c.y0+(y0+(j+0.5)/10*(h-y0))/c.sc,ix=Math.min(px.w-1,Math.max(0,Math.floor(X/pl.w*px.w))),iy=Math.min(px.h-1,Math.max(0,Math.floor(Y/pl.h*px.h))),o=(iy*px.w+ix)*4;smp.push([px.data[o],px.data[o+1],px.data[o+2],1])}
+    for(var j=0;j<10;j++)for(var i=0;i<20;i++){var X=land?c.x0+(y0+(i+0.5)/20*(w-y0))/c.sc:c.x0+(i+0.5)/20*w/c.sc,Y=land?c.y0+(j+0.5)/10*h/c.sc:c.y0+(y0+(j+0.5)/10*(h-y0))/c.sc,ix=Math.min(px.w-1,Math.max(0,Math.floor(X/pl.w*px.w))),iy=Math.min(px.h-1,Math.max(0,Math.floor(Y/pl.h*px.h))),o=(iy*px.w+ix)*4;smp.push([px.data[o],px.data[o+1],px.data[o+2],1])}
     var tint=tcpRampTone(smp,ramp),a=K.max,worst=function(t){var m=1e9,g=null;smp.forEach(function(q){var u=themeOver([tint[0],tint[1],tint[2],t],q);inks.forEach(function(ink){var k=themeContrast(ink,u);if(k<m){m=k;g=u}})});return{k:m,g:g}},wr=worst(a);
     for(var t=K.min;t<=K.max+1e-6;t+=K.step){var r=worst(t);if(r.k>=K.target){a=t;wr=r;break}}
     c0=TCP_SCRIM.cache[key]={a:a,tint:tint,ground:wr.g}}
@@ -341,7 +360,7 @@ function tcpScrimFit(f){var bl=f.querySelector(".tap-bleed"),p=ui.tap&&placeById
   for(var s2=1;s2<=n;s2++){var u2=s2/n,e=u2*u2*(3-2*u2);st.push(mix(c0.a*e)+" "+(ya+(y0-ya)*u2).toFixed(0)+"px")}
   st.push(mix(Math.min(0.97,c0.a+RK.foot))+" 100%");
   /* Lab: the ramp as a CSS gradient of its steps; unity: ramp (the 1 x 64 ramp texture of TsMaskedImage) */
-  f.style.setProperty("--tcp-ramp","linear-gradient(to bottom,"+st.join(",")+")");f.style.setProperty("--tcp-scrim-tint",hx(c0.tint));f.style.setProperty("--tcp-ground",hx(c0.ground));
+  f.style.setProperty("--tcp-ramp","linear-gradient("+(land?"to right,":"to bottom,")+st.join(",")+")");f.style.setProperty("--tcp-scrim-tint",hx(c0.tint));f.style.setProperty("--tcp-ground",hx(c0.ground));
   f.style.setProperty("--tcp-scrim-a",c0.a.toFixed(2));f.dataset.scrim=c0.a.toFixed(2);f.dataset.ramp=ramp}
 // Where the line meets the float (px of its layer; b the float's box there, s its scale): a balloon's tie, else the nearest point of the
 // body (a bunch's core) to the marker
@@ -353,10 +372,10 @@ function tcpJoint(f,b,A,s){var ball=f.querySelector(".tcp--b-balloon .tcp-body")
 function tcpTiesDraw(f,pts,org,s,plan){var bu=f.querySelector(".tcp-bunch"),bo=bu&&tcpIn(f,bu);if(!bo||!pts||pts.length<2)return;var B=TAP_DECL.bunch,T=B.tie_pt,ball=plan.body==="balloon",w=(TAP_DECL.line_pt[plan.line]||3)*0.8,hw=w+2*TAP_DECL.halo_pt*0.8,h="",i=0,
     ballOf=function(e){return e.querySelector(".tcp-mini__ball,.tcp-piece,.ts-ibtn__disc,.ts-chip")||e},hub=bu.querySelector(":scope > .tcp-bunch__item--hub"),hr=hub&&tcpIn(f,ballOf(hub)),
     seg=function(c,d){return'<path class="tcp-ties__'+c+'halo" d="'+d+'" style="stroke-width:'+hw.toFixed(1)+'px"/><path class="tcp-ties__'+c+'core" d="'+d+'" style="stroke-width:'+w.toFixed(1)+'px"/>'};
-  [].forEach.call(bu.querySelectorAll(":scope > .tcp-bunch__item"),function(e){var r=tcpIn(f,ballOf(e));if(!r)return;
+  [].forEach.call(bu.querySelectorAll(":scope > .tcp-bunch__item:not(.tcp-bunch__gone)"),function(e){var r=tcpIn(f,ballOf(e));if(!r)return;
     /* a kind of Media: its short string to the Media balloon it bloomed from */
     if(e.classList.contains("tcp-bunch__item--kind")){if(hr)h+=seg("k","M"+(r.x+r.w/2-bo.x).toFixed(1)+" "+(r.y+r.h/2-bo.y).toFixed(1)+" L"+(hr.x+hr.w/2-bo.x).toFixed(1)+" "+(hr.y+hr.h/2-bo.y).toFixed(1));return}
-    var at=tcpTieAt(pts,(ball?B.hand_pt:T[i%T.length])*s),x0=r.x+r.w/2-bo.x,y0=r.y+r.h-bo.y,x1=(at.x-org.x)/s-bo.x,y1=(at.y-org.y)/s-bo.y;i++;h+=seg("","M"+x0.toFixed(1)+" "+y0.toFixed(1)+" L"+x1.toFixed(1)+" "+y1.toFixed(1))});
+    var at=tcpTieAt(pts,(ball?B.hand_pt*tcpBunchK():T[i%T.length])*s),x0=r.x+r.w/2-bo.x,y0=r.y+r.h-bo.y,x1=(at.x-org.x)/s-bo.x,y1=(at.y-org.y)/s-bo.y;i++;h+=seg("","M"+x0.toFixed(1)+" "+y0.toFixed(1)+" L"+x1.toFixed(1)+" "+y1.toFixed(1))});
   var old=bu.querySelector(":scope > .tcp-ties");if(old)old.remove();
   /* not an icon: the ties' own drawing */
   bu.insertAdjacentHTML("afterbegin",'<svg class="tcp-ties" aria-hidden="true" data-n="'+bu.querySelectorAll(":scope > .tcp-bunch__item").length+'">'+h+'</svg>')}

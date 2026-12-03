@@ -76,8 +76,11 @@ function wlDoorsShow(){var W=ui.wl;clearTimeout(W.t);if(!W.phase)return;W.phase=
   if(W.said!==line){W.said=line;stopSpeech();say(line,function(){},function(){})}emit("welcome.doors",W.doors);if(typeof renderGuide==="function"&&!G.on)renderGuide()}
 function wlToast(doors,line){ph.querySelectorAll(".wl-doors").forEach(function(x){x.remove()});var first=doors.filter(function(d){return d.k==="continue"||d.k==="tour"||d.k==="again"}),rest=doors.filter(function(d){return first.indexOf(d)<0});
   var b=function(d,kind){return{label:wlDoorLabel(d),kind:kind,size:"s",width:d.k==="again"?"":"full",attrs:' data-wl="'+d.k+'"'}};
+  /* round L3e (as calm as the other Choose questions): Azu's line, the recommended door full width (Start again beside Continue), each
+     themed route one outlined door under it, and Play, Watch the wall and Just look around one quiet row of words; every door kept */
   var w=document.createElement("div");w.innerHTML=compHtml("message",{form:"toast",stack:true,text:line,role:"dialog",hook:"rt-offer wl-doors",attrs:' aria-label="'+TXH("wl_doors")+'"',
-    actions:first.map(function(d,i){return b(d,i?"soft":"main")}),quiet:rest.map(function(d){return Object.assign(b(d,"tonal"),{width:""})}).concat(wlRoutes().map(function(r){return{label:r.label,kind:"tonal",size:"s",attrs:' data-wl="route:'+esc(r.id)+'"'}}))});var d=w.firstChild;ph.appendChild(d);placeStopUi(d)}
+    actions:first.map(function(d,i){return b(d,i?"soft":"main")}).concat(wlRoutes().map(function(r){return{label:r.label,kind:"outline",size:"s",width:"full",attrs:' data-wl="route:'+esc(r.id)+'"'}})),
+    quiet:rest.map(function(d){return Object.assign(b(d,"text"),{width:""})})});var d=w.firstChild;ph.appendChild(d);placeStopUi(d)}
 /* round P10.11 (_4.5 T3): the other routes the welcome offers beside its tour, at most ROUTE_FLEX.welcome_max (welcome.routes: the topic
    routes ranked by the visitor's interests, Fun's story tour first: world/route-themes.js); none while a route is kept (Continue first) */
 function wlRoutes(){var r=wlRoute();if(r&&rtHeldOffer(r.id))return[];return pipe("welcome.routes",[]).slice(0,ROUTE_FLEX.welcome_max)}

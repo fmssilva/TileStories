@@ -2,15 +2,16 @@
    placeStopUi), the recommended door first and full width, Start again beside Continue, the other doors as the quiet line under them.
    Watch the wall: the screen's chrome steps back until a tap. Unity: WallWelcome's toast (UI Toolkit), the Main screen's root opacity
    by a USS transition */
-.wl-doors .ts-message__acts{display:flex;gap:var(--ts-space-2)}
+.wl-doors .ts-message__acts{display:flex;flex-wrap:wrap;gap:var(--ts-space-2)}
 .wl-doors .ts-message__acts > *{flex:1 1 auto}
-/* round P10.5 (the P10.4 review's mark): the three smaller doors read as buttons, not loose text: tonal buttons (S) fitting their words,
-   in a row that wraps (text L: a second row), no dots between them */
-.wl-doors .ts-message__quiet{flex-wrap:wrap;gap:var(--ts-space-2);margin-top:var(--ts-space-2)}
+/* round L3e: a themed route is one outlined door on its own line under the recommended one */
+.wl-doors.ts-message .ts-message__acts > .ts-btn[data-wl^="route:"]{flex:1 1 100%}
+/* round L3e: the smaller doors are one quiet row of words (each a 44 pt target), wrapping at text L */
+.wl-doors .ts-message__quiet{flex-wrap:wrap;gap:0 var(--ts-space-3);margin-top:var(--ts-space-1)}
 .wl-doors .ts-message__quiet .ts-btn{flex:0 1 auto}
-/* round P10.6 (the P10.5 review's mark): on Premium's light glass the tonal ground nearly matches the toast, so the smaller doors keep a
-   hairline edge in the ink's line colour: they read as buttons in every look (Playful's frames already draw theirs) */
-.ts-style-premium .wl-doors .ts-message__quiet .ts-btn--tonal{box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-line)}
+/* round L3e: on a landscape screen the doors take the column's width (capped), so Azu's line, the quiet row and the challenge each keep to
+   fewer lines and the toast stays clear of the search above it */
+.ph.ts-fmt-land .rt-offer.wl-doors{width:var(--ts-fmt-toast)}
 .wl-doors .ts-message__dot{display:none}
 .wl-watch .mainc,.wl-watch .wstrip{opacity:0;pointer-events:none;transition:opacity var(--ts-duration-slow) ease}
 .ts-motion-reduced.wl-watch .mainc,.ts-motion-reduced .wl-watch .mainc{transition:none}

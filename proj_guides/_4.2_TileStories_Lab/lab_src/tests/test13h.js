@@ -16,7 +16,7 @@
 // [names]    call 137 a: the sections' hand-written names on the wall's strip and in Zones; a new Cut names them from their places, Undo
 //            brings the hand-written names back;
 // [marks]    call 137 b: at text L, Premium light, the palace's label has no free spot beside Azu: Azu steps aside and the label is free;
-//            the smaller doors keep a hairline edge; the strip's numbers never touch the You label; Expert's hunt registers no Knock.
+//            the smaller doors are plain words now (round L3e: no edge); the strip's numbers never touch the You label; Expert's hunt registers no Knock.
 // MUTATE=1 (or a list: snap, clink, order, roles, side, names): the snap takes any drop; no clink; a find counts out of order; no psst;
 //   Azu never steps aside; the first cut's names come from the places. Each turns its checks red.
 const { chromium, labUrl } = require('./pw');
@@ -135,8 +135,8 @@ const { chromium, labUrl } = require('./pw');
   await R('wlClose("t13h");setProfile("text","m");""');
   const vx = await J('(function(){var keep=P.profile.audience,out=[];P.profile.audience="expert";var plan=huntPlan().filter(function(u){return u.plays}).map(function(u){return u.id});P.profile.audience=keep;return plan})()').catch(() => null);
   const vl = await J('(function(){var L0=(typeof vcLines==="function"?vcLines():typeof voiceLines==="function"?voiceLines():[]);return L0.filter(function(x){return/The hunt · (knock|come closer)/.test(x.where)&&/Expert/.test(x.where)}).length})()').catch(() => -1);
-  ok('[marks] text L, Premium light: the palace\'s label had no spot beside Azu, so Azu stepped aside and the label is free; the smaller doors keep a hairline edge; Expert\'s ladder plays no Knock and none is registered (' + vl + ')',
-    mk.over === 0 && !!mk.swap && /inset/.test(mk.edge) && Array.isArray(vx) && vx.indexOf('knock') < 0 && vl === 0, { mk, vx, vl });
+  ok('[marks] text L, Premium light: the palace\'s label had no spot beside Azu, so Azu stepped aside and the label is free; the smaller doors are plain words now (round L3e: no edge); Expert\'s ladder plays no Knock and none is registered (' + vl + ')',
+    mk.over === 0 && !!mk.swap && !/inset/.test(mk.edge) && Array.isArray(vx) && vx.indexOf('knock') < 0 && vl === 0, { mk, vx, vl });
 
   ok('no page errors', errs.length === 0, errs.slice(0, 5));
   } finally { await b.close(); }

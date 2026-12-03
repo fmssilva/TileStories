@@ -18,6 +18,8 @@
 .gw-here__guide.is-waving img{transform-origin:50% 90%;animation:gw-wave var(--ts-duration-slower) var(--ts-ease-in-out) infinite}
 @keyframes gw-wave{0%,100%{rotate:0deg}25%{rotate:-8deg}75%{rotate:8deg}}   /* tween: YouAreHereView, the guide waving (rotate -8 -> 8 deg about its foot), none at Calm and Reduce Motion */
 /* the direction badge: the arrow, the place's name today and its distance, Go see it */
+/* round L3e: a landscape screen with On tap open: the foot's right corner (the float takes the screen's height) */
+.gw-dir.gw-dir--foot{left:auto;right:var(--ts-space-4);bottom:var(--ts-space-4);translate:none}
 .gw-dir{position:absolute;left:50%;z-index:6;translate:-50% 0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;width:max-content;gap:var(--ts-space-3);max-width:calc(100% - 2 * var(--ts-space-3));
   padding:var(--ts-space-2) var(--ts-space-3);border-radius:var(--ts-radius-l);background:var(--ts-app-glass);box-shadow:var(--ts-glass-shadow);color:var(--ts-ink)}
 .gw-dir__arrow{display:grid;place-items:center;flex:none;width:var(--ts-icon-button-m);height:var(--ts-icon-button-m);border-radius:var(--ts-radius-round);background:var(--ts-accent);color:var(--ts-on-accent)}

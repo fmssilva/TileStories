@@ -770,12 +770,17 @@ var THEME_STATES=["sun"];
    set on GeometryChangedEvent): the device's size picks one, never the visitor or the author. One layout rule set: each format's tokens
    lay the shell out for it (screen/formats.css reads them), no per-screen hack. The rule: shortest side >= tabletMinShort is a tablet,
    else a phone; wider than tall is landscape. land / wide are the two classes a rule shared by two formats keys on. */
+/* round L3e, the type scale per format: --ts-fmt-title multiplies every title size (display, hero, title, heading, panel title, stat,
+   quote, the drop cap and ornament), --ts-fmt-body every other size (body, lede, caption, chip, eyebrow), app-wide, after the visitor's
+   text step (themeTextRules); --ts-fmt-type is the entry's own extra (its pages multiply by it: 1.4 on a tablet over the body's factor).
+   A tablet's On tap panel grows with its words (--ts-ontap-panel). Unity: ScreenFormatRule reads the same table */
+var THEME_FMT_TITLES=/^--ts-size-(display|display-xl|hero|hero-narrow|title|title-large|heading|panel-title|stat|quote|dropcap|ornament)$/;
 D.theme.formatRule={tabletMinShort:600};
 D.theme.formats=[
-  {format:"phone-p",name:"Phone, portrait",land:false,wide:false,tokens:{lengths:[{name:"--ts-fmt-column",value:"100%"},{name:"--ts-fmt-side-sheet",value:"100%"},{name:"--ts-fmt-bar-max",value:"100%"},{name:"--ts-fmt-col",value:"100%"},{name:"--ts-fmt-search",value:"100%"}],numbers:[{name:"--ts-fmt-type",value:1}]}},
-  {format:"phone-l",name:"Phone, landscape",land:true,wide:false,tokens:{lengths:[{name:"--ts-fmt-column",value:"560px"},{name:"--ts-fmt-side-sheet",value:"360px"},{name:"--ts-fmt-bar-max",value:"100%"},{name:"--ts-fmt-col",value:"50%"},{name:"--ts-fmt-search",value:"360px"}],numbers:[{name:"--ts-fmt-type",value:1}]}},
-  {format:"tablet-p",name:"Tablet, portrait",land:false,wide:true,tokens:{lengths:[{name:"--ts-fmt-column",value:"640px"},{name:"--ts-fmt-side-sheet",value:"100%"},{name:"--ts-fmt-bar-max",value:"560px"},{name:"--ts-fmt-col",value:"50%"},{name:"--ts-fmt-search",value:"480px"}],numbers:[{name:"--ts-fmt-type",value:1.4}]}},
-  {format:"tablet-l",name:"Tablet, landscape",land:true,wide:true,tokens:{lengths:[{name:"--ts-fmt-column",value:"880px"},{name:"--ts-fmt-side-sheet",value:"440px"},{name:"--ts-fmt-bar-max",value:"560px"},{name:"--ts-fmt-col",value:"33.333%"},{name:"--ts-fmt-search",value:"480px"}],numbers:[{name:"--ts-fmt-type",value:1.4}]}}];
+  {format:"phone-p",name:"Phone, portrait",land:false,wide:false,tokens:{lengths:[{name:"--ts-fmt-column",value:"100%"},{name:"--ts-fmt-side-sheet",value:"100%"},{name:"--ts-fmt-bar-max",value:"100%"},{name:"--ts-fmt-col",value:"100%"},{name:"--ts-fmt-search",value:"100%"}],numbers:[{name:"--ts-fmt-type",value:1},{name:"--ts-fmt-title",value:1},{name:"--ts-fmt-body",value:1}]}},
+  {format:"phone-l",name:"Phone, landscape",land:true,wide:false,tokens:{lengths:[{name:"--ts-fmt-toast",value:"520px"},{name:"--ts-fmt-column",value:"560px"},{name:"--ts-fmt-side-sheet",value:"360px"},{name:"--ts-fmt-bar-max",value:"100%"},{name:"--ts-fmt-col",value:"50%"},{name:"--ts-fmt-search",value:"360px"}],numbers:[{name:"--ts-fmt-type",value:1},{name:"--ts-fmt-title",value:1},{name:"--ts-fmt-body",value:1}]}},
+  {format:"tablet-p",name:"Tablet, portrait",land:false,wide:true,tokens:{lengths:[{name:"--ts-ontap-panel",value:"348px"},{name:"--ts-fmt-column",value:"640px"},{name:"--ts-fmt-side-sheet",value:"100%"},{name:"--ts-fmt-bar-max",value:"560px"},{name:"--ts-fmt-col",value:"50%"},{name:"--ts-fmt-search",value:"480px"}],numbers:[{name:"--ts-fmt-type",value:1.17},{name:"--ts-fmt-title",value:1.25},{name:"--ts-fmt-body",value:1.2}]}},
+  {format:"tablet-l",name:"Tablet, landscape",land:true,wide:true,tokens:{lengths:[{name:"--ts-fmt-toast",value:"540px"},{name:"--ts-ontap-panel",value:"348px"},{name:"--ts-fmt-column",value:"880px"},{name:"--ts-fmt-side-sheet",value:"440px"},{name:"--ts-fmt-bar-max",value:"560px"},{name:"--ts-fmt-col",value:"33.333%"},{name:"--ts-fmt-search",value:"480px"}],numbers:[{name:"--ts-fmt-type",value:1.17},{name:"--ts-fmt-title",value:1.25},{name:"--ts-fmt-body",value:1.2}]}}];
 D.theme.formats.forEach(function(f){["lengths","numbers"].forEach(function(k){(f.tokens[k]||[]).forEach(function(t){t.proposed=true;t.awaiting=true;t.note="L2e formats: "+f.name})})});
 // The format of a screen w x h (pure; Unity: FormatRule.Of(width, height))
 function formatOf(w,h){var R=D.theme.formatRule,id=(Math.min(w,h)>=R.tabletMinShort?"tablet":"phone")+"-"+(w>h?"l":"p");return D.theme.formats.filter(function(f){return f.format===id})[0]}
@@ -830,12 +835,18 @@ function applyTokens(){var root=".ts-app.ts-theme-"+D.theme.key,css="";
 // The text steps (core/profile.js, TEXT_STEPS), precomputed as Unity's USS needs them (no calc()): per step, and per look x step,
 // every --ts-size-* token times the step, and --ts-text-step itself (the sizes not on a token yet multiply by it: the ratchet's P3)
 function themeTextRules(root){var css="";Object.keys(TEXT_STEPS).forEach(function(t){var f=TEXT_STEPS[t],sel=root+".ts-text-"+t;
-    css+=sel+"{--ts-text-step:"+f+"}\n";if(f===1)return;
+    css+=sel+"{--ts-text-step:"+f+"}\n";if(f!==1){
     css+=themeRule(sel,{lengths:themeSizes(D.theme.shared,f)});
-    themeOptions("style").forEach(function(o){css+=themeRule(root+".ts-style-"+o.option+".ts-text-"+t,{lengths:themeSizes(o.shared,f)})})});
+    themeOptions("style").forEach(function(o){css+=themeRule(root+".ts-style-"+o.option+".ts-text-"+t,{lengths:themeSizes(o.shared,f)})})}
+    /* round L3e: each format's title and body factors over the step (a phone's are 1: no rule) */
+    D.theme.formats.forEach(function(F){var k=themeFmtK(F);if(k.title===1&&k.body===1)return;var fs=root+".ts-fmt-"+F.format+".ts-text-"+t;
+      css+=themeRule(fs,{lengths:themeSizes(D.theme.shared,f,k)});
+      themeOptions("style").forEach(function(o){css+=themeRule(root+".ts-style-"+o.option+".ts-fmt-"+F.format+".ts-text-"+t,{lengths:themeSizes(o.shared,f,k)})})})});
   return css}
+// A format's title and body factors (its numbers --ts-fmt-title / --ts-fmt-body; 1 when absent)
+function themeFmtK(F){var n=(F.tokens.numbers||[]),g=function(nm){var x=n.filter(function(t){return t.name===nm})[0];return x?+x.value||1:1};return{title:g("--ts-fmt-title"),body:g("--ts-fmt-body")}}
 // The type sizes of a token set times a step, rounded to a tenth of a pixel
-function themeSizes(set,f){return(set&&set.lengths||[]).filter(function(t){return/^--ts-size-/.test(t.name)}).map(function(t){return{name:t.name,value:themeStepped(t.value,f)}})}
+function themeSizes(set,f,k){return(set&&set.lengths||[]).filter(function(t){return/^--ts-size-/.test(t.name)}).map(function(t){return{name:t.name,value:themeStepped(t.value,f*(k?THEME_FMT_TITLES.test(t.name)?k.title:k.body:1))}})}
 /* the 13 pt floor (_4.1.7 §2, a fixed rule): a size times a step under 1 (Text S) never goes under it. Unity: ThemeController applies it */
 var THEME_TEXT_FLOOR=13;
 // One size times the text step, rounded to a tenth of a pixel, never under the floor

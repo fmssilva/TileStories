@@ -2,7 +2,9 @@
    a progress bar, Show this at the desk once done) and the desk's screen (the challenge, the prize, the day's code, big). Every value a
    theme token. Unity: ChallengeLineView, ChallengeDeskView (UI Toolkit). */
 .ch-line{display:flex;align-items:center;gap:var(--ts-space-2);padding:var(--ts-space-2) var(--ts-space-3);border-radius:var(--ts-radius-m);background:var(--ts-highlight);color:var(--ts-ink)}
-.ch-line--welcome{margin-top:var(--ts-space-2)}
+/* round L3e: under the welcome's doors the challenge is one quiet line (its flag, its name, its count), not a second card */
+.ch-line--welcome{margin-top:var(--ts-space-2);padding:var(--ts-space-2) 0 0;border-radius:0;background:none;border-top:var(--ts-line-width) solid var(--ts-line)}
+.ch-line--welcome .ch-w > small:first-child,.ch-line--welcome .ch-bar{display:none}
 .ch-line--album{margin:0 0 var(--ts-space-3)}
 .ch-ic{display:grid;place-items:center;flex:0 0 auto;width:var(--ts-icon-button-m);height:var(--ts-icon-button-m);border-radius:var(--ts-radius-round);background:var(--ts-accent);color:var(--ts-on-accent)}
 .ch-ic .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size)}

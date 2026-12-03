@@ -76,6 +76,8 @@ function gwHeldTrack(){var id=gwHeldNow(),H=ui.gw.held;if(!id){if(H){ui.gw.held=
   ui.gw.heldT=setTimeout(function(){var h=ui.gw.held;if(h&&h.id===id&&gwHeldNow()===id){h.on=true;gwDirPaint();emit("gw.held",id)}},GEO_WAY_RULES.hold_s*1000)}
 /* a tour step is playing: no hand-off then (the visitor stays with the wall) */
 function gwInStep(){return!!G.on||!!(ui.route&&ui.route.phase==="stop")}
+/* the badge at the foot: a landscape screen, On tap open */
+function gwDirFoot(){return!!ui.tap&&ph.offsetWidth>ph.offsetHeight}
 function gwDirOn(){var id=gwFocusId();return LAB.wall==="lisbon"&&worldOn()&&ui.view==="main"&&ui.stop==="closed"&&!!id&&!G.on&&!!placeTodaySpot(placeById(id))}
 function gwDirPaint(){var el=ph.querySelector(".gw-dir");if(!gwDirOn()){if(el){el.remove();gwPtrUnder(null)}gwRingPaint();return}var p=placeById(gwFocusId()),w=gwWay(p),big=["l","xl"].indexOf(profileNow().text)>=0,
     fa=el&&el.querySelector(".gw-dir__arrow"),from=fa?+(fa.dataset.angle||0):0,
@@ -84,7 +86,10 @@ function gwDirPaint(){var el=ph.querySelector(".gw-dir");if(!gwDirOn()){if(el){e
   if(!el){el=document.createElement("div");el.setAttribute("role","group");ph.appendChild(el)}el.className="gw-dir"+(big?" gw-dir--big":"");el.setAttribute("aria-label",gwName(p));
   // the arrow swings from where it pointed (or straight ahead) to its angle; Reduce Motion: no swing (geo-way.css, the resolved class)
   if(el.dataset.h!==h){el.innerHTML=h;el.dataset.h=h;var ar=el.querySelector(".gw-arrow");if(ar&&w.show)requestAnimationFrame(function(){ar.style.transform="rotate("+w.angle+"deg)"})}var top=ph.querySelector(".ml-bar"),sr=ph.querySelector(".mainc .mn-top");
-  el.style.top=(top?top.offsetTop+top.offsetHeight+8:sr&&sr.getClientRects().length?sr.offsetTop+sr.offsetHeight+8:16)+"px";
+  /* round L3e: on a landscape screen with On tap open the badge stands at the foot's free corner (right), so the float has the screen's
+     height (world/on-tap.js tapBand) */
+  var foot=gwDirFoot();el.classList.toggle("gw-dir--foot",foot);
+  el.style.top=foot?"auto":(top?top.offsetTop+top.offsetHeight+8:sr&&sr.getClientRects().length?sr.offsetTop+sr.offsetHeight+8:16)+"px";
   if(w.show&&!ui.gw.saidArrow){ui.gw.saidArrow=true;say(fmt(TXT("gw_arrow_line"),gwWords(w)),function(){},function(){})}gwRingPaint();gwPtrUnder(el)}
 /* (80 → 100 % · The map, part 3, item 222) a pointer to a place off the screen that the badge covers waits hidden under it, back when the
    badge goes (el: the badge, or none) */
