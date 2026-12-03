@@ -223,6 +223,8 @@ Traps:
 - **`immersal_map_id` is read by nothing at run time** (only data): leave it; faces' `map` is after the pilot.
 - **A fresh `List<ScopeCell>` writes nothing;** a place with an empty name after migration is a validator warning naming its id, never a block.
 
+**Carried from M3a part 4 (taken, option a):** in Play, `HandleSelectedMarkerEdit` never syncs a stand-in's rotation into the place's facing (stand-ins in Play face the camera; with `wall_fixed` the rotation was written as authored, without a history step). One line plus a test, seen red once.
+
 Build:
 0. GATE + index retag. Acceptance: `--check` 0; the binding tests green.
 1. **`app_design` leaves the wall model.** Every reader takes `app/design.json`'s record by family (`ctx.Record(family)` in the Editor, the host's record at run time); the field and its file-map line deleted. Acceptance: `grep app_design` = 0 outside migrations; `AppDesignHost` tests, `DesignRows` tests green; LivingRoom byte-identical.
