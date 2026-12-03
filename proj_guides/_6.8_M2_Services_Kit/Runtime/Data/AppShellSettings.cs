@@ -13,7 +13,8 @@ namespace TileStories.Data
     {
         public bool on = true;
         public bool lines = true;
-        public float hold = 2;
+        // seconds Start holds at least (round L3g: no button; it hands over when this and the launch's readiness are both done)
+        public float hold = 1.2f;
     }
 
     // Onboarding (App › 1.3.2): where each question is asked, the layout, the questions' order and On (a list over the screens' section
@@ -21,21 +22,23 @@ namespace TileStories.Data
     [Serializable]
     public class OnboardingSettings
     {
-        // Who's exploring: "start" (Choose asks it) · "card" (the first card asks it) · "never" (the default stands)
-        public string askAudience = "card";
-        public bool askStyle = true;
+        // Who's exploring: "start" (Choose asks it, the default since L3g) · "card" (the first card asks it) · "never" (the default stands)
+        public string askAudience = "start";
+        // the look page's questions (L3g: the look, light or dark, the text size) and the visit page's language
+        public bool askStyle = true, askMode = true, askText = true, askLang = true;
         // How long, interests: "start" (Choose) · "tour" (the first route's panel; an in-tour ask) · "never"
         public string askLength = "tour";
         public string askInterests = "tour";
-        // "one": one page · "each": one question a page
-        public string layout = "one";
+        // "two": the look page and the visit page (the default since L3g) · "one": one page · "each": one question a page
+        public string layout = "two";
         public List<SectionItem> questions = new List<SectionItem>
         {
-            new SectionItem("style"), new SectionItem("aud"), new SectionItem("length"), new SectionItem("interests"),
+            new SectionItem("style"), new SectionItem("mode"), new SectionItem("text"), new SectionItem("aud"), new SectionItem("lang"),
+            new SectionItem("length"), new SectionItem("interests"),
         };
         public List<ItemRef> quickIcons = new List<ItemRef>
         {
-            new ItemRef("mode", "sun", "settings_mode"), new ItemRef("language", "chat", "language_switch"), new ItemRef("text_size", "lines", "settings_text"),
+            new ItemRef("mode", "sun", "settings_mode"), new ItemRef("text_size", "lines", "settings_text"),
         };
     }
 
@@ -85,5 +88,7 @@ namespace TileStories.Data
             new ItemRef("explore", "list", "explore_open"), new ItemRef("menu", "sparkles", "main_bar_guide"), new ItemRef("you", "user", "main_bar_you"),
         };
         public string noAR = "flat";
+        // the camera not on (Continue without camera, or refused): "flat" (the wall's photo with a mark, the default) · "explore" (the list is home)
+        public string noCam = "flat";
     }
 }

@@ -135,12 +135,75 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(13, ConsentFlowRule.AloneAge(false, f.ages.study, f.ages.metrics), "else the metrics'");
             Assert.AreEqual(16, ConsentFlowRule.AloneAge(true, 16, 13), "the ethics approval may change it");
             Assert.AreEqual(18, ConsentFlowRule.AloneAge(false, 18, 0), "none set: 18");
-            CollectionAssert.AreEqual(new[] { "fb_consent_study_l0", "fb_consent_l1", "fb_consent_l2", "fb_consent_l3", "fb_consent_l4" }, ConsentFlowRule.Lines(ConsentStep.Adult, true));
-            CollectionAssert.AreEqual(new[] { "fb_guardian_line", "fb_consent_l1", "fb_consent_l2", "fb_consent_l3" }, ConsentFlowRule.Lines(ConsentStep.Guardian, false));
+            CollectionAssert.AreEqual(new[] { "fb_consent_study_l0", "fb_consent_y1", "fb_consent_y2", "fb_consent_y3", "fb_consent_n1", "fb_consent_n2", "fb_consent_n3", "fb_consent_promise", "fb_consent_ai" },
+                ConsentFlowRule.Lines(ConsentStep.Adult, true), "the study's line, what a yes collects, what is never collected, the promise, the AI line");
+            CollectionAssert.AreEqual(new[] { "fb_guardian_line", "fb_consent_y1", "fb_consent_y2", "fb_consent_y3", "fb_consent_n1", "fb_consent_n2", "fb_consent_n3", "fb_consent_promise", "fb_consent_ai" },
+                ConsentFlowRule.Lines(ConsentStep.Guardian, false));
             CollectionAssert.AreEqual(new[] { "fb_assent_l1", "fb_assent_l2", "fb_assent_l3" }, ConsentFlowRule.Lines(ConsentStep.Assent, true), "a child's words, never the study's line");
             Assert.AreEqual(("fb_guardian_eye", "fb_guardian_title", "fb_guardian_yes", "fb_consent_no"), ConsentFlowRule.Words(ConsentStep.Guardian));
             Assert.AreEqual(("fb_assent_eye", "fb_assent_title", "fb_assent_yes", "fb_assent_no"), ConsentFlowRule.Words(ConsentStep.Assent));
             Assert.AreEqual("fb_consent_title", ConsentFlowRule.Words(ConsentStep.Adult).Title);
+        }
+
+        // Every key the Lab's consent page shows, in its order (round L3g: a question, two lists, the promise and the AI line), per step and study mode
+        [Test]
+        public void ConsentPage_TwoLists_ThePromise_TheAiLine_EveryStepsKeysInTheLabsOrder()
+        {
+            Assert.AreEqual(6, LabAppShellFixture.ConsentPages.Length);
+            foreach (string c in LabAppShellFixture.ConsentPages)
+            {
+                string[] k = c.Split('=')[0].Split(',');
+                bool study = k[0] == "study";
+                var step = k[1] == "adult" ? ConsentStep.Adult : k[1] == "guardian" ? ConsentStep.Guardian : ConsentStep.Assent;
+                var w = ConsentFlowRule.Words(step);
+                var p = ConsentFlowRule.Page(step, study);
+                var keys = new System.Collections.Generic.List<string> { w.Eyebrow, w.Title };
+                if (step == ConsentStep.Adult) keys.Add("fb_consent_who_adult");
+                if (study && step == ConsentStep.Adult) keys.AddRange(p.Lead);
+                else if (step != ConsentStep.Adult) keys.AddRange(p.Lead);
+                if (p.Collect != null)
+                {
+                    keys.Add(p.Collect.Heading);
+                    keys.AddRange(p.Collect.Keys);
+                    keys.Add(p.Never.Heading);
+                    keys.AddRange(p.Never.Keys);
+                    keys.Add(p.Promise);
+                    keys.Add(p.Ai);
+                }
+                keys.Add(w.No);
+                keys.Add(w.Yes);
+                if (step == ConsentStep.Adult) keys.AddRange(new[] { "fb_consent_more", "fb_consent_who_child" });
+                Assert.AreEqual(c.Split('=')[1], string.Join(",", keys), c.Split('=')[0]);
+            }
+            Assert.IsNull(ConsentFlowRule.Page(ConsentStep.Assent, true).Collect, "the child's page has no lists");
+            Assert.IsEmpty(ConsentFlowRule.Lines(ConsentStep.Closed, true));
+        }
+
+        // The Lab's entry words: the keys the consent shows exist, the retired ones are gone (round L3g)
+        [Test]
+        public void EntryWords_TheKeysTheRulesNameExist_TheRetiredOnesAreGone()
+        {
+            var lab = new System.Collections.Generic.HashSet<string>(LabAppShellFixture.EntryWordKeys);
+            foreach (var step in new[] { ConsentStep.Adult, ConsentStep.Guardian, ConsentStep.Assent })
+                foreach (string key in ConsentFlowRule.Lines(step, true).Concat(ConsentFlowRule.Lines(step, false)))
+                    Assert.IsTrue(lab.Contains(key), key + " is a word of the Lab");
+            foreach (string key in new[] { "fb_consent_ai", "fb_consent_promise", "fb_consent_h_yes", "fb_consent_h_no", "gd_pg_off_go", "gd_pg_cam_later", "gd_pg_guided", "gd_pg_own", "gd_pg_ask", "ar_nocam", "ar_nocam_on", "onb_look_t", "onb_mode", "onb_text", "onb_lang" })
+                Assert.IsTrue(lab.Contains(key), key + " is new");
+            foreach (string key in new[] { "start_go", "gd_pg_how", "gd_pg_retry", "gd_pg_explore", "fb_consent_l1", "fb_consent_l2", "fb_consent_l3", "fb_consent_l4" })
+                Assert.IsFalse(lab.Contains(key), key + " is retired");
+        }
+
+        // The consent's Yes (round L3g): the positive colour pair of the four looks, the Lab's values, the words 4.5:1 on the fill
+        [Test]
+        public void PositiveRole_TheFourLooks_TheLabsValues_TheWordsKeepFourAndAHalf()
+        {
+            var want = LabAppShellFixture.PositiveRoles;
+            Assert.AreEqual(4, want.Length);
+            Assert.AreEqual(want[0], PositiveRole.Of("premium", "light"));
+            Assert.AreEqual(want[1], PositiveRole.Of("premium", "dark"));
+            Assert.AreEqual(want[2], PositiveRole.Of("playful", "light"));
+            Assert.AreEqual(want[3], PositiveRole.Of("playful", "dark"));
+            foreach (var r in want) Assert.GreaterOrEqual(PositiveRole.Contrast(r.Fill, r.On), 4.5, r.Fill + " under " + r.On);
         }
     }
 }

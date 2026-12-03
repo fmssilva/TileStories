@@ -85,7 +85,7 @@ namespace TileStories.Services
     {
         private const string Reduced = "reduced";
 
-        // The 15 kinds (LANG_MOTION_MAP section 2.2's families; the effects resolver reads the same names). The visitor's gate only
+        // The 16 kinds (LANG_MOTION_MAP section 2.2's families; the effects resolver reads the same names). The visitor's gate only
         // ever picks a quieter form: no level is louder than the one before it.
         public static readonly IReadOnlyList<MotionKind> Kinds = new[]
         {
@@ -104,6 +104,7 @@ namespace TileStories.Services
             new MotionKind("feedback", "a flash that answers the visitor: a dissolve in place", "play", "play", Reduced),
             new MotionKind("progress", "a bar that tells time: kept, it is not decoration", "play", "play", "play"),
             new MotionKind("mascot", "the mascot's moods, lip shapes, entrance and reactions (a still pose)", "play", "play", "still"),
+            new MotionKind("idle", "a small loop on what the visitor opened (On tap's Bob and Sway): Calm halves it, Reduced keeps it still", "play", "play", "still"),
         };
 
         // Reduced by the wall's level, the visitor's Reduced, or the phone when the visitor's pick is the phone's; Calm is the level

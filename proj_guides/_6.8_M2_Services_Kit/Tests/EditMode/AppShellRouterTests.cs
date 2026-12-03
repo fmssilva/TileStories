@@ -46,13 +46,18 @@ namespace TileStories.Editor.Tests
         public void Chrome_EveryLabCase_TheLabsAnswer_TheCardsStop_TheHome()
         {
             var shell = new LabShell();
-            Assert.AreEqual(448, LabAppShellFixture.ChromeCases.Length);
+            Assert.AreEqual(1568, LabAppShellFixture.ChromeCases.Length);
             foreach (string c in LabAppShellFixture.ChromeCases)
             {
                 string[] k = c.Split('=')[0].Split(',');
                 var s = new RouterState { View = k[0], Stop = k[1] };
                 if (k[6] != "") s.Overlays.Add(k[6]);
-                bool shows = RouterRule.ChromeShows(s, k[2] == "1", k[4] == "1", k[5] == "1", shell.Overlays, k[3] == "1");
+                // the camera's state (round L3g): on | off | denied+flat | denied+explore | later+flat | later+explore | noAR+explore
+                string[] cam = k[2].Split('+');
+                var flow = new AppFlowState { Camera = cam[0] == "denied" ? CameraPermission.Denied : CameraPermission.Allowed, CamLater = cam[0] == "later" };
+                var cfg = new AppFlowConfig { CameraHardware = cam[0] != "off" && cam[0] != "noAR" };
+                cfg.Main.noCam = cam.Length > 1 && cam[1] == "explore" && cam[0] != "noAR" ? "explore" : "flat";
+                bool shows = RouterRule.ChromeShows(s, AppFlowRule.CameraOn(flow, cfg), k[4] == "1", k[5] == "1", shell.Overlays, k[3] == "1");
                 Assert.AreEqual(c.Split('=')[1], shows ? "1" : "0", c);
             }
             Assert.AreEqual("half", RouterRule.CardStop(true, "half"));

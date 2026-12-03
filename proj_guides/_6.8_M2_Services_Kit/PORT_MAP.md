@@ -609,9 +609,10 @@ writes. Lab paths under `src/`.
 | `viewAs` | **not ported**: a drawing trick (a page drawn in another screen's frame) |
 | `doAction`, `ACTION`, `actionDef` | Unity's `ActionRegistry` (Services.Ui, exists); the Lab's 23 app-scope actions in `LabAppShellFixture.Actions` |
 | `actionDef("card")`'s stop | `RouterRule.CardStop` |
-| `cameraOn` (explore.js), the home after Start / the camera | `AppFlowRule.CameraOn`, `RouterRule.Home` |
+| `cameraOn` (explore.js; L3g: `camWithout`), the home after Start / the camera | `AppFlowRule.CameraOn` (hardware, and not "camera not on" with Without the camera = Explore), `CameraNotOn`, `RouterRule.Home` |
+| `arNow`'s "nocam" (ar-states.js, L3g) | `AppFlowRule.ArOn` (camera on and allowed); the AR state itself is `_6.9`'s `ArSessionRule` (see §23.8) |
 | `settingsHost` (settings.js) | `RouterRule.SettingsHost` |
-| `mainOn` (main.js) | `RouterRule.ChromeShows` (448 Lab cases) |
+| `mainOn` (main.js) | `RouterRule.ChromeShows` (1568 Lab cases: the camera in 7 states since L3g) |
 | `mainBarItems`, `MAIN_BAR_MAX`, `mainBar`'s two, `mainBarHasGuide` | `ItemListRule.Resolve` (Unity's) with `ActionBarRule` (`Max`, `Shows`, `GuideInBar`); F13, F14 |
 | — | `IScreenRouter` (_6.0 §2's router port) |
 
@@ -624,10 +625,10 @@ writes. Lab paths under `src/`.
 | `sectionsOf(host, list, ctx)` | `SectionRule.Shown` (fixed kept: F12), `Problems` |
 | `sectionsHtml` | **not ported**: the host view draws each shown section's view |
 | the items `{section, on}` | `SectionItem` (Services record) |
-| Choose: `sectionDef("onboarding", style / length / interests)`, audiences.js's `aud` | `OnboardingQuestions.Register` (owner AppShell), `Options` |
-| `chooseQs`, `chooseRun` | `ChooseRule.Questions`, `Run` (1296 Lab cases) |
-| `chooseDone` | inside `AppFlowRule.Next` |
-| `chooseQuickItems`, `actionDef("mode" / "language" / "text_size")` | `ItemListRule` over the onboarding's `quickIcons` (`ItemRef`s), the three actions AppShell's / Services' |
+| Choose: `sectionDef("onboarding", style / length / interests / mode / text / lang)`, audiences.js's `aud`; each one's `page` (look | visit) | `OnboardingQuestions.Register` (owner AppShell; `SectionDef.Page`), `PageOf`, `Options` |
+| `chooseQs`, `chooseRun`, `chsPageOf`, `chsOnPage` (L3g: layout "two") | `ChooseRule.Questions`, `Run`, `OnPage` (3240 Lab cases: 3 layouts) |
+| `chooseDone` | `ChooseRule.Asked`, inside `AppFlowRule.Next` |
+| `chooseQuickItems`, `actionDef("mode" / "language" / "text_size")` | `ItemListRule` over the onboarding's `quickIcons` (`ItemRef`s: mode, text_size; L3g dropped the language: its chip is on every entry page), the actions AppShell's / Services'. The view leaves out a quick icon whose question is on the page (`CHS_QUICK_Q`) |
 | settings.js's 6 areas, packs.js's Downloads | registered by AppShell (visit, look fixed, wall, sound fixed, guide: Guide fills it, help) and Services (downloads) |
 | `XP_ORDER`, `D.app.explore.sections` (per audience) | `ExploreSections.Defaults`, `For`; `SectionCell` per audience |
 | explore.js's mine / place / tour, story-shelf.js's stories, wall-hunt.js's games, wall-show.js's moments | owners: Routes (mine), AppShell (place: Find's rows), Guide or Routes (tour), Stories (stories, moments), Games (games); `LabShell.Owners` maps the Lab's modules |
@@ -639,14 +640,17 @@ writes. Lab paths under `src/`.
 |---|---|
 | `gdLaunch(kind)` | `AppFlowRule.Launch(later, phone)` (the Lab's "earlier" stand-in not ported: F10) |
 | `gdVisitStart` (visits, Remember across visits) | `Launch`'s `VisitorMemory` (the rest of the guide's memory is Guide's, `_6.10`) |
-| `startShow`, `startOn`, `startGo`, the hold's timer, `D.app.start.hold` | `Launch`, `StartGo`, `Hold`, `StartTimer`, `StartScreenSettings` |
+| `startShow`, `startOn`, `startMaybe`, `startGo`, the hold's timer, `startReady`, `D.app.start.hold` (1.2 s; no button since L3g) | `Launch`, `Hold` + `Ready` (both done: `StartGo`), `StartTimer` / `StartHeld` / `StartReady`, `StartScreenSettings` |
 | `on("start.done")` → `fbConsentDue` → `fbConsentShow` | `StartGo`'s `ConsentDue` → `ConsentShowing`; `ConsentAnswered` (the steps: K3's `ConsentFlowRule`) |
+| `gdPagesStart`'s `wait` under the consent, `on("fb.consent")` | `FirstPagesRun.Wait`, released by `ConsentAnswered` |
 | `gdPagesRun` | `PagesRun` |
 | `gdPageNow`, `gdPageName` | `PageNow`; the name is the view's |
 | `gdPagesStart` | `PagesStart` |
-| `gdPagesNext(how)`, `gdPagesSkip` | `Next`, `Skip` |
+| `gdPagesNext(how)`, `gdPagesSkip` (L3g: on Choose's pages, to the first non-Choose page) | `Next`, `Skip` |
+| `gdPagesEntry(way)` (Azu's welcome: guided / own), `wlEntry`, `wlDoorsShow`'s answer | `Entry`, `PagesMemory.Entry` / `EntryUsed`, `TakeEntry`, `WelcomeDoor` |
 | Choose's pick (its click handler: `asked`, `setProfile`) | `Pick` |
-| `gdCamAsk`, `gdCamAnswer`, `gdCamSettings`, `gdCamSwitch`, `gdCamBack`, `gdCamRetry`, `gdCamExplore` | `CamAsk`, `CamAnswer`, `CamSettings`, `CamSwitch`, `CamBack`, `CamRetry`, `CamExplore` |
+| `gdCamAsk`, `gdCamAnswer` (+ `arStartSession`), `gdCamSettings`, `gdCamSwitch`, `gdCamBack`, `gdCamRetry` | `CamAsk`, `CamAnswer` (event `ar.start`), `CamSettings`, `CamSwitch`, `CamBack`, `CamRetry` |
+| `gdCamLater`, `gdCamAgain`, `gdCamOffGo` (replaces `gdCamExplore`) | `CamLater` (`AppFlowState.CamLater`), `CamAgain`, `CamOffGo` |
 | `gdPagesEnd`, `gdPagesDone` | `PagesEnd`, the memory (`PagesMemory`), the default audience at the end |
 | `gdPagesHow` | the `how` event (the walk is Guide's, M5b) |
 | `onbAgain` | `Again` |
@@ -677,4 +681,18 @@ writes. Lab paths under `src/`.
 | the four formats' prints (L2e, L2f) | Phase B prints per format (M2b) |
 
 ### 23.7 · Seen failing once
-K4's mutations SF1-13, SG1-10, FS1-6, RT1-14, AF1-24 in `_compile_check/mutate.py`: README §9.2 has the result.
+K4's mutations SF1-13, SG1-10, FS1-6, RT1-14, AF1-24 in `_compile_check/mutate.py`: README §9.2 has the result. L3g's: AF25-49, CH1-7, SG11, RT15, DS1-5, CF7-11, PR1-4 (README §10.2).
+
+### 23.8 · Round L3g, the entry rethought (2026-12-03)
+
+| Lab | C# |
+|---|---|
+| `fbConsentKeys`, `FB_YES`, `FB_NEVER`, `fbListsHtml`, `fbConsentChildHtml` | `ConsentFlowRule.Page` (`ConsentPage`: lead lines, `Collect` and `Never` as `ConsentList` heading + keys, promise, AI line), `Lines` (flat); `Words` unchanged |
+| `--ts-positive`, `--ts-on-positive` (core/theme.js, 4 looks) | `PositiveRole.Of(style, mode)`, `Contrast` (4.5:1 checked) |
+| `compHtml("button", {kind:"positive"})` | not ported: the view (`ButtonView` kind `positive` over the two roles) |
+| words (core/words.js): `start_go`, `gd_pg_how`, `gd_pg_retry`, `gd_pg_explore`, `fb_consent_l1/l2/l3/l4` removed; `gd_pg_explore` → `gd_pg_off_go`, `fb_consent_l3` → `fb_consent_ai`; new `gd_pg_ask/guided/guided_l/own/own_l/cam_later`, `onb_look_t/_l`, `onb_mode`, `onb_text`, `onb_lang/_l`, `onb_sample_l`, `fb_consent_h_yes/h_no/y1-3/n1-3/promise`, `ar_nocam`, `ar_nocam_on` | `LabAppShellFixture.EntryWordKeys` (the table's keys): `ServicesConsentTests.EntryWords_*`; `LabWordsFixture` re-exported |
+| `AR_STATES` "nocam", `arStartSession`, `AR_RULES.start_ms` | `_6.9`'s `ArSessionRule`: the kit here gives `AppFlowRule.ArOn` and the `ar.start` event; the NoCam state (flat wall + mark) and the 1.8 s "finding" are `_6.9`'s (not touched here) |
+| `wlReady`'s wait for the AR start, `wlEntry`, `wlDoorsShow` | `TakeEntry`, `WelcomeDoor`; the wait is the Wall kit's welcome (no C# of it exists yet) |
+| `D.app.main.noCam` | `MainScreenSettings.noCam` ("flat" | "explore") |
+
+**Unity files M2b's entry rework touches** (Unity already holds the kit's part 4): `AppShell/Runtime/Rules/Onboarding/AppFlowRule.cs`, `Rules/Router/RouterRule.cs` (a comment only), `AppShell/Runtime/Data/AppShellSettings.cs`, `Services/Runtime/Ui/Screens/ScreenRegistries.cs` (`SectionDef.Page`), `Services/Runtime/Rules/Consent/ConsentRule.cs` (`ConsentPage`, `PositiveRole`), and their tests (`AppShell/Tests/EditMode/AppShellFlowTests.cs`, `AppShellRegistryTests.cs`, `AppShellRouterTests.cs`, `LabShell.cs`, `LabAppShellFixture.cs`, `ServicesConsentTests.cs`, `LabWordsFixture.cs`); views: `Onboarding/Screen/StartView.cs`, `ChooseView.cs` (two pages, live preview), `HelloView.cs` (Azu's welcome: Guide me / On my own), `CameraPageView.cs` (the panel: Turn on / Continue without camera), `ConsentView.cs` (two lists, Yes green, same size), `EntryPageView.cs` (the language chip), `AppLaunch.cs`, `AppLaunchHost.cs` (Hold + Ready, the wait under the consent, `ar.start`), `AppConsent.cs`, `Router/AppRouter.cs`, `AppScreens.cs`; the theme's two roles in `Services/Runtime/Ui/Theme/ThemeAsset.cs` and the button's `positive` kind in Services.Ui's ButtonView.

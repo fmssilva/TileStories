@@ -33,8 +33,8 @@ their EditMode tests, ready for the M2 builders to place in `Assets/Framework/Se
   (`ScreenRegistry`, `OverlayRegistry`, `SectionRegistry` + `SectionRule`, Choose's questions, Explore's orders), the foot control slot
   (`FootControlSlot`) and the action bar's own rules over Services.Ui's `ItemListRule`.
 
-  In all: 55 rule types, 8 Services record files, 6 Data files, 2 Editor files, 5 part-4 files and **160 NUnit tests in 28 fixtures**
-  (71 in part 1, 27 in part 2, 30 in parts 3 + 5, 18 in K3, 14 in K4). The tests port 97 of the Lab's 122 Node checks on part 1's sources and 17 of 22 on part 2's, and the pure kernels of 12 browser checks (K3: test15q's [unprompted] and [instruments] kernels).
+  In all: 56 rule types, 8 Services record files, 6 Data files, 2 Editor files, 5 part-4 files and **164 NUnit tests in 28 fixtures**
+  (71 in part 1, 27 in part 2, 30 in parts 3 + 5, 18 in K3, 14 in K4, 4 in K5, §10). The tests port 97 of the Lab's 122 Node checks on part 1's sources and 17 of 22 on part 2's, and the pure kernels of 12 browser checks (K3: test15q's [unprompted] and [instruments] kernels).
 - **What it is not:**
   - the runners: the ProfileService, LanguageService, MotionService, the metrics port, the EffectDirector (state and events), the theme's tokens;
   - the views: the scope bar, Settings, Who's exploring, the consent panel, the screens, the media players and the Reconstruction label;
@@ -43,7 +43,7 @@ their EditMode tests, ready for the M2 builders to place in `Assets/Framework/Se
   - the views of part 4 (the screens, the UIDocument hosts, the USS per format: §9.4) and of K3's rules (ConsentView, the dock, the dev
     panel's study tools: §8.4).
 - **The map from the Lab:** `PORT_MAP.md` lists every Lab function and check, where it went or why it stayed out, and what it replaces in the Unity project (§7, §13).
-- **Compiled and run:** all 160 tests pass outside Unity (2026-12-03, K4). Every mutation turns at least one test red (§5, §8.2, §9.2).
+- **Compiled and run:** all 164 tests pass outside Unity (2026-12-03, K5). Every mutation turns at least one test red (§5, §8.2, §9.2, §10.2).
 
 ## 1 · Where each file goes
 
@@ -457,7 +457,7 @@ with the Lab's own answers, exported by `_compile_check/export_lab_appshell.js` 
      came from, Explore when nowhere), `SetOverlay` / `CloseAll` (stack in the order opened, one key once, closed from the top), `Top`,
      `Back` (top overlay → the open sheet → the screen before → null), `RouterChange` (the Lab's `screenChanged` line), `CardStop` (Full
      without the camera), `Home`, `SettingsHost`, `ChromeShows` (the Lab's `mainOn`); `ActionBarRule` (≥ 2 buttons, cap 5, the ✦ slot).
-   - `AppFlowRule` (`Runtime/AppShell/Onboarding/AppFlowRule.cs`): the launch (first run vs returning: the memory's pages and Remember
+   - `AppFlowRule` (**changed by L3g: Start has no button, Choose is two pages, Azu's welcome and the camera's panel: §10**; `Runtime/AppShell/Onboarding/AppFlowRule.cs`): the launch (first run vs returning: the memory's pages and Remember
      across visits; Start's button or its hold; the phone's camera permission), Start's hand-over (the home, a new history; **the
      consent's page first** when due; then the pages), `PagesRun` (Hello, Choose's entries, the camera while not allowed, its request
      alone when its page is Off), `Next` / `Skip` / `Pick` (Choose answering Who's exploring; Skip's default; the camera still asked),
@@ -572,6 +572,37 @@ with the Lab's own answers, exported by `_compile_check/export_lab_appshell.js` 
 - L2f landed (4b2562d) while K4 ran: re-exported, the same answers. Its layout changes (`formats.css`, `start.css`, `feedback.css`, the
   consent as a page) are views: the builder reads them in the Lab. `WORDS_SPLIT_REPORT.md` waits for M2a3 (§8.6).
 - L3c (planned: the next Lab round) may decide F15; re-run `export_lab_appshell.js` on its commit.
+
+## 10 · K5: round L3g, the entry rethought (2026-12-03)
+
+Name: **K5 · kit de Serviços M2 — o novo arranque (L3g): Start sem botão, Choose em duas páginas, a boas-vindas do Azu, a câmara em painel, o consentimento em duas listas.** Ported from the **committed** Lab (HEAD `b1fd38e`, whose `src/` is `baa97f6`, taken with `git archive` into a scratch folder). `_compile_check/export_lab_appshell.js` re-exports `LabAppShellFixture` from the Lab's own code run in a vm (now also `arNow`, `wlEntry`, `wlDoorsShow`, `fbConsentDraw`'s keys, the theme's four `--ts-positive` pairs, the words' keys).
+
+### 10.1 · What changed, by item (the L3g worker's list checked against the Lab code; the code wins)
+1. **No Start button** (`AppFlowRule.Launch`, `Hold`, new `Ready`, `StartGo`): Start holds `StartScreenSettings.hold` (default **1.2**) and until the launch is ready; `Hold` and `Ready` each try the hand-over, which runs when both are done and Start still shows (`StartGo`: the home, the consent's page when due, the pages). `AppFlowState` gains `StartHeld`, `StartReady`; a later launch and a first run hand over the same way.
+2. **The pages start under the consent** (`FirstPagesRun.Wait`): `PagesStart` sets it while `ConsentShowing` (never in an Editor preview); `ConsentAnswered` releases it.
+3. **Order and Choose** (`AppFlowConfig.Pages` default `pg_choose, pg_hello, pg_camera, pg_wall`; `ChooseRule.Run`): layout **"two"** (the default) gives `pg_choose:@look` and `pg_choose:@visit` (one page left is the plain `pg_choose`); `OnboardingQuestions` gains **Mode, Text, Lang** (look: Pick a look, Light or dark, Text size; visit: Who's exploring, Language (offered with two or more languages: `OnboardingFacts.Languages`), How long, Interests), each with its page (`SectionDef.Page`, `PageOf`, `ChooseRule.OnPage`); `askAudience` default **"start"**; the quick icons lose the language.
+4. **Skip** (`AppFlowRule.Skip`): on a Choose page it keeps the defaults (an unanswered Who's exploring is the default audience) and jumps to the first page that is not Choose's, never past Azu's welcome; only when nothing but Choose's pages remain, or off a Choose page, the old rule stays (the camera's own request, else the end).
+5. **`Entry`** (`AppFlowRule.Entry(guided | own)`, `FirstPagesRun.Entry`, `PagesMemory.Entry` / `EntryUsed`): `TakeEntry` reads it once for this visit; `WelcomeDoor(entry, hasRoute)` is the wall's welcome (guided with a route: the tour door; own: the look-around door; else the usual doors). Show me how it works is gone from Hello; the `how` step stays in the rule because the Lab's Editor can still author a Next-and-How button (its own script).
+6. **The camera:** new `CamLater` (`AppFlowState.CamLater`), `CamOffGo` (the photo, or Explore by `MainScreenSettings.noCam`; replaces `CamExplore`), `CamAgain` (the wall's mark and Explore's row); `CamRetry` stays (off the panel, the Lab still answers it). `CameraOn` = hardware and not (camera not on and noCam = Explore) (`CameraNotOn` = refused or Continue without camera); new `ArOn` = `CameraOn` and allowed; `CamAnswer(allowed)` adds the host event `ar.start` (the session starts at Allow). **`ArSessionRule` and the wall's welcome are the Wall kit's (`_6.9`): not touched here** (§10.4).
+7. **`RouterRule.Home`** is unchanged in code (it takes `CameraOn`): the flat wall while the camera is not on, Explore only with noCam = Explore (its comment says so); tested through the chrome (7 camera states) and the flow scripts.
+8. **The consent** (`ConsentFlowRule.Page`: `ConsentPage` with the lead lines, `Collect` and `Never` as `ConsentList`, the promise, the AI line; `Lines` flat): the adult and the guardian steps show both lists, the assent none; **`PositiveRole.Of(style, mode)`** (the four looks' `--ts-positive` and `--ts-on-positive`, 4.5:1 checked). ButtonView kind `positive` and the same-size Yes and No are the view's (PORT_MAP §23.8).
+9. **Words:** `LabAppShellFixture.EntryWordKeys` holds the Lab's entry keys; the consent's keys exist and the retired ones (`start_go`, `gd_pg_how`, `gd_pg_retry`, `gd_pg_explore`, `fb_consent_l1-l4`) are gone (`ServicesConsentTests.EntryWords_*`). `LabWordsFixture` (the importer's 12-row sample) is **not** re-exported: the Lab's sample rows moved on and its exporter fails on the saver's tier (see 10.4).
+
+### 10.2 · Counts and checks
+- **164 tests in 28 fixtures, all passing outside Unity** (160 before; 12-13 s for the compile and the run; 0 errors, 0 warnings). New: `AppShellFlowTests.WallWelcome_*`, `ServicesConsentTests.ConsentPage_*`, `EntryWords_*`, `PositiveRole_*`; grown: the flow test 22 → 38 Lab scripts, Choose 1296 → **3240** Lab cases (3 layouts each), the chrome 448 → **1568** (the camera in 7 states), the sections' pages.
+- **Rule types 56** (+ `PositiveRole`; records `ConsentPage`, `ConsentList`).
+- **Mutations:** AF25-49 (new), AF1-24 retargeted where the code moved, CH1-7 (the two pages), SG11, RT15, DD1-5 (the defaults), CF7-11 (the consent page), PO1-4 (the positive role), SF14-16 (L3e's type scale): run 2026-12-03 under the heavy lock in three batches of 5-6 minutes (73 mutations): **all 73 turn at least one test red**. AF12 (Skip's audience on the old path) was silent until a preview script was added (an Editor demo's Skip sets it, nothing else does); the flow test is red under 53 of them, Choose's 3240 cases under 11, the chrome under 4, the consent page under 5, the positive role under 4. `mutate.py` now holds 415. Not mutation-tested: `EntryWords_*` (a data check of the Lab's words table: no rule behind it).
+- **Kit gaps closed on the way** (the kit was behind Unity and the Lab): the EffectKinds mirror and `MotionRule` follow Unity's `idle` (20 effect kinds, 16 motion kinds: `ServicesEffectGateTests`, `ServicesMotionRuleTests`); `ScreenFormats.Defaults` follows the Lab's L3e (`--ts-fmt-title`, `--ts-fmt-body`, tablet type 1.17, the landscape toast width, the tablet's On tap panel; `ScreenFormatRule.TitleScale`, `BodyScale`).
+
+### 10.3 · Findings in the Lab (recommendation each)
+- **F18 Allowed in the phone's Settings never starts the session:** `gdCamBack` goes on but does not call `arStartSession` (only `gdCamAnswer` does). The kit mirrors it (`CamBack` raises no `ar.start`). **Recommended:** the Lab calls it there too; Unity: start the session whenever the permission turns Allowed.
+- **F19 Continue without camera with Without the camera = Explore:** the pages end on the wall view with the camera not on (no chrome), because `gdCamLater` does not go to Explore as `gdCamOffGo` does. **Recommended:** `CamLater` ends on `Home(CameraOn)`.
+- **F20 The camera's panel again overwrites the pages' memory:** `gdPagesDone` writes a new `pages` record, so the welcome's answer and Skip are lost if the panel ends before the wall's welcome took it. Harmless once taken. **Recommended:** keep the earlier answer.
+- **F21 "Continue without camera" is forgotten at a relaunch** (it is session state; the phone's permission stays Ask): with noCam = Explore a later launch opens the wall with the nocam mark, not Explore. **Recommended:** save `CamLater` in the visitor's memory, or treat Ask after the pages as not on.
+
+### 10.4 · Not done, and why
+- `LabWordsFixture` and the other `export_lab_services.js` fixtures: not re-exported (the brief names `LabAppShellFixture`); that exporter now fails at the saver's tier (`device-state.js` no longer has `LAB.deviceTier="..."`: a Lab change after L2e) and its sample rows changed. The words importer's own re-sync belongs to its round.
+- `ArSessionRule` (NoCam: the flat wall and its mark, `AR_RULES.start_ms` 1.8 s of "finding"), the wall's welcome wait (`wlReady`): `_6.9`, outside this kit.
 
 ## Decided by the Architect (2026-11-30, the developer away; to confirm)
 The kit's six questions, each taken as recommended:

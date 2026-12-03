@@ -80,7 +80,7 @@ namespace TileStories.Editor.Tests
         {
             var look = LabEffectFixture.Look("x", "X", "sparkles", "light", "view", EffectFormDecl.Same, EffectFormDecl.Same, "x");
             Assert.Throws<ArgumentException>(() => EffectGateRule.Gate(look, LabEffectFixture.Follow, ReducedTransition.Fade));
-            Assert.AreEqual(19, EffectKinds.All.Count);
+            Assert.AreEqual(20, EffectKinds.All.Count);
             Assert.IsTrue(EffectKinds.All.Where(k => k.Motion != null).All(k => MotionRule.Kinds.Any(m => m.Name == k.Motion)), "every kind's motion is one of MotionRule's kinds");
         }
     }
