@@ -1,0 +1,847 @@
+{
+  "format": "words",
+  "version": 1,
+  "domain": "WallTime",
+  "words": [
+    {
+      "key": "time_open",
+      "owner": "",
+      "where": "The chip over the AR view that opens the time control (and its name for a screen reader).",
+      "cells": [{"key": "en", "value": "Through time"}, {"key": "pt", "value": "Através do tempo"}],
+      "lab": []
+    },
+    {
+      "key": "time_home",
+      "owner": "",
+      "where": "The time control's chip that takes the wall home, back to how the panel was painted.",
+      "cells": [{"key": "en", "value": "As painted"}, {"key": "pt", "value": "Como foi pintada"}],
+      "lab": []
+    },
+    {
+      "key": "time_done",
+      "owner": "",
+      "where": "The chip that closes the time control (the wall goes home).",
+      "cells": [{"key": "en", "value": "Done"}, {"key": "pt", "value": "Pronto"}],
+      "lab": []
+    },
+    {
+      "key": "time_chip",
+      "owner": "",
+      "where": "The chip under a card's hero while the wall shows another year ({0}: the year or the stop's name).",
+      "cells": [{"key": "en", "value": "In {0}"}, {"key": "pt", "value": "Em {0}"}],
+      "lab": []
+    },
+    {
+      "key": "time_chip_back",
+      "owner": "",
+      "where": "The card chip's x for a screen reader: it takes the wall home.",
+      "cells": [{"key": "en", "value": "Back to the wall as painted"}, {"key": "pt", "value": "Voltar à parede como foi pintada"}],
+      "lab": []
+    },
+    {
+      "key": "tc_title",
+      "owner": "wall:time",
+      "where": "Through time (round B1): the time control's name: the ✦ menu's row, its group's name for a screen reader.",
+      "cells": [{"key": "en", "value": "Through time"}, {"key": "pt", "value": "Através do tempo"}],
+      "lab": [{"key": "en", "value": "Through time"}, {"key": "pt", "value": "Através do tempo"}]
+    },
+    {
+      "key": "tc_menu_line",
+      "owner": "wall:time",
+      "where": "Through time (round B1): the ✦ menu row's second line. Fun's words here, Expert's its own.",
+      "cells": [{"key": "en|expert", "value": "Nine centuries, one wall"}, {"key": "pt|expert", "value": "Nove séculos, uma parede"}, {"key": "en|fun", "value": "Watch the city grow"}, {"key": "pt|fun", "value": "Vê a cidade crescer"}],
+      "lab": [{"key": "en|expert", "value": "Nine centuries, one wall"}, {"key": "pt|expert", "value": "Nove séculos, uma parede"}, {"key": "en|fun", "value": "Watch the city grow"}, {"key": "pt|fun", "value": "Vê a cidade crescer"}]
+    },
+    {
+      "key": "tc_home",
+      "owner": "wall:time",
+      "where": "Through time (round B1): the control's ⌂: the wall's home, as the panel was painted.",
+      "cells": [{"key": "en", "value": "As painted"}, {"key": "pt", "value": "Como foi pintada"}],
+      "lab": [{"key": "en", "value": "As painted"}, {"key": "pt", "value": "Como foi pintada"}]
+    },
+    {
+      "key": "tc_spacing",
+      "owner": "wall:time",
+      "where": "round 80 → 100 % · The wall and Time: Expert's switch on the time control: the ruler by the years themselves (1700 and 1758 close, 1147 far), not equal steps.",
+      "cells": [{"key": "en", "value": "True spacing"}, {"key": "pt", "value": "Espaço real"}],
+      "lab": [{"key": "en", "value": "True spacing"}, {"key": "pt", "value": "Espaço real"}]
+    },
+    {
+      "key": "tc_spacing_aria",
+      "owner": "wall:time",
+      "where": "round 80 → 100 %: the True spacing switch's name for a screen reader.",
+      "cells": [{"key": "en", "value": "True spacing: the ruler by the years themselves"}, {"key": "pt", "value": "Espaço real: a régua pelos próprios anos"}],
+      "lab": [{"key": "en", "value": "True spacing: the ruler by the years themselves"}, {"key": "pt", "value": "Espaço real: a régua pelos próprios anos"}]
+    },
+    {
+      "key": "tc_era_years",
+      "owner": "wall:time",
+      "where": "round 80 → 100 %: an era's length above Expert's ruler ({0}: the years).",
+      "cells": [{"key": "en", "value": "{0} years"}, {"key": "pt", "value": "{0} anos"}],
+      "lab": [{"key": "en", "value": "{0} years"}, {"key": "pt", "value": "{0} anos"}]
+    },
+    {
+      "key": "tc_done",
+      "owner": "wall:time",
+      "where": "Through time (round B1): the chip that closes the control (the wall goes home; after a scene, the tour goes on).",
+      "cells": [{"key": "en", "value": "Done"}, {"key": "pt", "value": "Pronto"}],
+      "lab": [{"key": "en", "value": "Done"}, {"key": "pt", "value": "Pronto"}]
+    },
+    {
+      "key": "tc_aria",
+      "owner": "wall:time",
+      "where": "Through time (round B1): the track's name for a screen reader, before the stop and its place (Time, 1758 · The rebuilding, 6 of 7).",
+      "cells": [{"key": "en", "value": "Time"}, {"key": "pt", "value": "Tempo"}],
+      "lab": [{"key": "en", "value": "Time"}, {"key": "pt", "value": "Tempo"}]
+    },
+    {
+      "key": "tc_offer",
+      "owner": "wall:time",
+      "where": "Through time (round B1): the guide's line as the control opens from the ✦ menu. Fun's words here, Expert's its own. A voice line.",
+      "cells": [{"key": "en|expert", "value": "Shall we travel? Slide back, and the city will show you what it once was."}, {"key": "pt|expert", "value": "Vamos viajar? Deslize para trás, e a cidade mostra-lhe o que já foi."}, {"key": "en|fun", "value": "Want to see this city long, long ago? Slide back, and watch it change!"}, {"key": "pt|fun", "value": "Queres ver esta cidade há muito, muito tempo? Desliza para trás e vê-a mudar!"}],
+      "lab": [{"key": "en|expert", "value": "Shall we travel? Slide back, and the city will show you what it once was."}, {"key": "pt|expert", "value": "Vamos viajar? Deslize para trás, e a cidade mostra-lhe o que já foi."}, {"key": "en|fun", "value": "Want to see this city long, long ago? Slide back, and watch it change!"}, {"key": "pt|fun", "value": "Queres ver esta cidade há muito, muito tempo? Desliza para trás e vê-a mudar!"}]
+    },
+    {
+      "key": "tc_home_line",
+      "owner": "wall:time",
+      "where": "Through time (round B1): the guide's line on ⌂ As painted. Fun's words here, Expert's its own. A voice line.",
+      "cells": [{"key": "en|expert", "value": "And back to the city the painters knew, around 1700."}, {"key": "pt|expert", "value": "E de volta à cidade que os pintores conheceram, por volta de 1700."}, {"key": "en|fun", "value": "Back to how the painters saw it!"}, {"key": "pt|fun", "value": "De volta a como os pintores a viram!"}],
+      "lab": [{"key": "en|expert", "value": "And back to the city the painters knew, around 1700."}, {"key": "pt|expert", "value": "E de volta à cidade que os pintores conheceram, por volta de 1700."}, {"key": "en|fun", "value": "Back to how the painters saw it!"}, {"key": "pt|fun", "value": "De volta a como os pintores a viram!"}]
+    },
+    {
+      "key": "tm_grow",
+      "owner": "mk:time",
+      "where": "Through time (round B1): the guide's line as the first place pops up while the visitor drags through time. Fun's words here, Expert's its own. A voice line.",
+      "cells": [{"key": "en|expert", "value": "Watch the markers: each one appears in the year its building rose, and the city fills in around the river."}, {"key": "pt|expert", "value": "Repare nos marcadores: cada um aparece no ano em que o seu edifício se ergueu, e a cidade enche-se à volta do rio."}, {"key": "en|fun", "value": "Look, the city is growing! Every new marker is a building people put up, one by one."}, {"key": "pt|fun", "value": "Olha, a cidade está a crescer! Cada marcador novo é um edifício que as pessoas construíram, um a um."}],
+      "lab": [{"key": "en|expert", "value": "Watch the markers: each one appears in the year its building rose, and the city fills in around the river."}, {"key": "pt|expert", "value": "Repare nos marcadores: cada um aparece no ano em que o seu edifício se ergueu, e a cidade enche-se à volta do rio."}, {"key": "en|fun", "value": "Look, the city is growing! Every new marker is a building people put up, one by one."}, {"key": "pt|fun", "value": "Olha, a cidade está a crescer! Cada marcador novo é um edifício que as pessoas construíram, um a um."}]
+    },
+    {
+      "key": "tm_lost",
+      "owner": "mk:time",
+      "where": "Through time (round B1): the guide's line as the first place takes the Lost look (after 1755). Fun's words here, Expert's its own. A voice line.",
+      "cells": [{"key": "en|expert", "value": "After 1755, the hollow markers are the places the earthquake took. The tiles still remember them."}, {"key": "pt|expert", "value": "Depois de 1755, os marcadores vazios são os lugares que o terramoto levou. Os azulejos ainda se lembram deles."}, {"key": "en|fun", "value": "Oh! The big shake took some buildings away. The see-through markers show where they used to be."}, {"key": "pt|fun", "value": "Oh! O grande abanão levou alguns edifícios. Os marcadores transparentes mostram onde estavam."}],
+      "lab": [{"key": "en|expert", "value": "After 1755, the hollow markers are the places the earthquake took. The tiles still remember them."}, {"key": "pt|expert", "value": "Depois de 1755, os marcadores vazios são os lugares que o terramoto levou. Os azulejos ainda se lembram deles."}, {"key": "en|fun", "value": "Oh! The big shake took some buildings away. The see-through markers show where they used to be."}, {"key": "pt|fun", "value": "Oh! O grande abanão levou alguns edifícios. Os marcadores transparentes mostram onde estavam."}]
+    },
+    {
+      "key": "tm_lost_tag",
+      "owner": "mk:time",
+      "where": "Through time (round B1): by a lost place's name on the wall after its Lost year ({0}: the year).",
+      "cells": [{"key": "en", "value": "until {0}"}, {"key": "pt", "value": "até {0}"}],
+      "lab": [{"key": "en", "value": "until {0}"}, {"key": "pt", "value": "até {0}"}]
+    },
+    {
+      "key": "tm_lost_short",
+      "owner": "mk:time",
+      "where": "round 80 → 100 % · The wall and Time: a lost place's short tag by its name on the wall ({0}: its Lost year), where several meet; the whole words when it is in focus.",
+      "cells": [{"key": "en", "value": "–{0}"}, {"key": "pt", "value": "–{0}"}],
+      "lab": [{"key": "en", "value": "–{0}"}, {"key": "pt", "value": "–{0}"}]
+    },
+    {
+      "key": "tc_hl_aria",
+      "owner": "wall:time",
+      "where": "Through time (round B2, call 184 c): a highlight's band on the ruler, for a screen reader ({0}: its name).",
+      "cells": [{"key": "en", "value": "{0}: open its close-up"}, {"key": "pt", "value": "{0}: abrir o pormenor"}],
+      "lab": [{"key": "en", "value": "{0}: open its close-up"}, {"key": "pt", "value": "{0}: abrir o pormenor"}]
+    },
+    {
+      "key": "tc_zoom_aria",
+      "owner": "wall:time",
+      "where": "Through time (round B2, call 184 c): the zoom ruler's track for a screen reader, before its day and moment.",
+      "cells": [{"key": "en", "value": "Close-up"}, {"key": "pt", "value": "Pormenor"}],
+      "lab": [{"key": "en", "value": "Close-up"}, {"key": "pt", "value": "Pormenor"}]
+    },
+    {
+      "key": "tc_zoom_back",
+      "owner": "wall:time",
+      "where": "Through time (round B2, call 184 c): the chip that closes the zoom ruler (the global ruler stays).",
+      "cells": [{"key": "en", "value": "Back to the years"}, {"key": "pt", "value": "Voltar aos anos"}],
+      "lab": [{"key": "en", "value": "Back to the years"}, {"key": "pt", "value": "Voltar aos anos"}]
+    },
+    {
+      "key": "tc_zoom_line",
+      "owner": "wall:time",
+      "where": "Through time (round B2, call 184 c): the guide's line as a highlight's zoom ruler opens. Fun's words here, Expert's its own. A voice line.",
+      "cells": [{"key": "en|expert", "value": "Let's slow time right down: the morning of the first of November, 1755, hour by hour. Slide to follow it."}, {"key": "pt|expert", "value": "Vamos abrandar o tempo: a manhã de um de novembro de 1755, hora a hora. Deslize para a acompanhar."}, {"key": "en|fun", "value": "Let's zoom in on that one morning! Slide along and watch it, hour by hour."}, {"key": "pt|fun", "value": "Vamos ver de perto aquela manhã! Desliza e vê-a, hora a hora."}],
+      "lab": [{"key": "en|expert", "value": "Let's slow time right down: the morning of the first of November, 1755, hour by hour. Slide to follow it."}, {"key": "pt|expert", "value": "Vamos abrandar o tempo: a manhã de um de novembro de 1755, hora a hora. Deslize para a acompanhar."}, {"key": "en|fun", "value": "Let's zoom in on that one morning! Slide along and watch it, hour by hour."}, {"key": "pt|fun", "value": "Vamos ver de perto aquela manhã! Desliza e vê-a, hora a hora."}]
+    },
+    {
+      "key": "tc_zoom_watch",
+      "owner": "wall:time",
+      "where": "round Time 80 % (J3): the zoom's chip that tells the morning as a story (Expert at Normal and Deep).",
+      "cells": [{"key": "en", "value": "Watch the morning"}, {"key": "pt", "value": "Ver a manhã"}],
+      "lab": [{"key": "en", "value": "Watch the morning"}, {"key": "pt", "value": "Ver a manhã"}]
+    },
+    {
+      "key": "tm_crumb_line",
+      "owner": "wall:time",
+      "where": "round Time 80 % (A2): the guide's line as the visitor goes back from the zoom to the years (the breadcrumb's year). Fun's words here, Expert's its own. A voice line (registered, not rendered).",
+      "cells": [{"key": "en|expert", "value": "And back out to the centuries: the city goes on."}, {"key": "pt|expert", "value": "E de volta aos séculos: a cidade continua."}, {"key": "en|fun", "value": "Back out to all the years! The city keeps going."}, {"key": "pt|fun", "value": "De volta a todos os anos! A cidade continua."}],
+      "lab": [{"key": "en|expert", "value": "And back out to the centuries: the city goes on."}, {"key": "pt|expert", "value": "E de volta aos séculos: a cidade continua."}, {"key": "en|fun", "value": "Back out to all the years! The city keeps going."}, {"key": "pt|fun", "value": "De volta a todos os anos! A cidade continua."}]
+    },
+    {
+      "key": "tc_day_aria",
+      "owner": "wall:time",
+      "where": "round Time 80 % (A3): the day's dial for a screen reader, before the stop (The time of day, Dusk).",
+      "cells": [{"key": "en", "value": "The time of day"}, {"key": "pt", "value": "A hora do dia"}],
+      "lab": [{"key": "en", "value": "The time of day"}, {"key": "pt", "value": "A hora do dia"}]
+    },
+    {
+      "key": "tm_dial_line",
+      "owner": "wall:time",
+      "where": "round Time 80 % (A3): the guide's line at the dial's first turn. Fun's words here, Expert's its own. A voice line (registered, not rendered).",
+      "cells": [{"key": "en|expert", "value": "Turn the dial, and the same city passes from dawn to night."}, {"key": "pt|expert", "value": "Rode o botão, e a mesma cidade passa da madrugada à noite."}, {"key": "en|fun", "value": "Turn my dial! Wake the city up, or put it to bed."}, {"key": "pt|fun", "value": "Roda o meu botão! Acorda a cidade, ou põe-na a dormir."}],
+      "lab": [{"key": "en|expert", "value": "Turn the dial, and the same city passes from dawn to night."}, {"key": "pt|expert", "value": "Rode o botão, e a mesma cidade passa da madrugada à noite."}, {"key": "en|fun", "value": "Turn my dial! Wake the city up, or put it to bed."}, {"key": "pt|fun", "value": "Roda o meu botão! Acorda a cidade, ou põe-na a dormir."}]
+    },
+    {
+      "key": "tm_yawn",
+      "owner": "wall:time",
+      "where": "round 80 → 100 % · The wall and Time: the guide yawns when Fun puts the city to bed (the Day axis at night by the visitor's hand), once a control's session. Fun only. A voice line (registered, not rendered).",
+      "cells": [{"key": "en", "value": "Yaaawn... The city is going to sleep. Night night, little ships!"}, {"key": "pt", "value": "Aaaah... A cidade vai dormir. Boa noite, barquinhos!"}],
+      "lab": [{"key": "en", "value": "Yaaawn... The city is going to sleep. Night night, little ships!"}, {"key": "pt", "value": "Aaaah... A cidade vai dormir. Boa noite, barquinhos!"}]
+    },
+    {
+      "key": "tm_offer_dusk",
+      "owner": "wall:time",
+      "where": "round Time 80 % (A4): the guide's offer when it is dusk where the visitor is (Lit like now). Fun's words here, Expert's its own. A voice line (registered, not rendered).",
+      "cells": [{"key": "en|expert", "value": "It's evening here too. Shall I show you this city at dusk, three hundred years ago?"}, {"key": "pt|expert", "value": "Aqui também está a anoitecer. Quer ver esta cidade ao entardecer, há trezentos anos?"}, {"key": "en|fun", "value": "It's nearly bedtime outside! Shall we put the painted city to bed too?"}, {"key": "pt|fun", "value": "Lá fora está quase na hora de dormir! Pomos a cidade pintada a dormir também?"}],
+      "lab": [{"key": "en|expert", "value": "It's evening here too. Shall I show you this city at dusk, three hundred years ago?"}, {"key": "pt|expert", "value": "Aqui também está a anoitecer. Quer ver esta cidade ao entardecer, há trezentos anos?"}, {"key": "en|fun", "value": "It's nearly bedtime outside! Shall we put the painted city to bed too?"}, {"key": "pt|fun", "value": "Lá fora está quase na hora de dormir! Pomos a cidade pintada a dormir também?"}]
+    },
+    {
+      "key": "tm_offer_night",
+      "owner": "wall:time",
+      "where": "round Time 80 % (A4): the guide's offer when it is night where the visitor is (Lit like now). Fun's words here, Expert's its own. A voice line (registered, not rendered).",
+      "cells": [{"key": "en|expert", "value": "Night has fallen over Lisbon. Shall I light the lanterns on the city of 1700?"}, {"key": "pt|expert", "value": "A noite caiu sobre Lisboa. Acendo as lanternas na cidade de 1700?"}, {"key": "en|fun", "value": "It's dark outside already! Want to see the painted city at night, with its lanterns?"}, {"key": "pt|fun", "value": "Lá fora já está escuro! Queres ver a cidade pintada à noite, com as lanternas?"}],
+      "lab": [{"key": "en|expert", "value": "Night has fallen over Lisbon. Shall I light the lanterns on the city of 1700?"}, {"key": "pt|expert", "value": "A noite caiu sobre Lisboa. Acendo as lanternas na cidade de 1700?"}, {"key": "en|fun", "value": "It's dark outside already! Want to see the painted city at night, with its lanterns?"}, {"key": "pt|fun", "value": "Lá fora já está escuro! Queres ver a cidade pintada à noite, com as lanternas?"}]
+    },
+    {
+      "key": "tm_offer_1nov",
+      "owner": "wall:time",
+      "where": "round Time 80 % (A5): the guide's offer on 1 November, the earthquake's anniversary (Expert only, Solemn: sober, once). A voice line (registered, not rendered).",
+      "cells": [{"key": "en", "value": "Today is the first of November. On this morning in 1755, the ground shook beneath this city. Would you like to see that morning, hour by hour?"}, {"key": "pt", "value": "Hoje é dia um de novembro. Nesta manhã, em 1755, a terra tremeu debaixo desta cidade. Quer ver essa manhã, hora a hora?"}],
+      "lab": [{"key": "en", "value": "Today is the first of November. On this morning in 1755, the ground shook beneath this city. Would you like to see that morning, hour by hour?"}, {"key": "pt", "value": "Hoje é dia um de novembro. Nesta manhã, em 1755, a terra tremeu debaixo desta cidade. Quer ver essa manhã, hora a hora?"}]
+    },
+    {
+      "key": "tm_sunset",
+      "owner": "wall:time",
+      "where": "Time, part 2 (Lit like now): Expert's line under the real hour's offer: today's sunset in the wall's city, to the minute ({0} the time, 24-hour clock). Words on the screen, not said.",
+      "cells": [{"key": "en", "value": "Sunset in Lisbon today: {0}"}, {"key": "pt", "value": "Pôr do sol hoje em Lisboa: {0}"}],
+      "lab": [{"key": "en", "value": "Sunset in Lisbon today: {0}"}, {"key": "pt", "value": "Pôr do sol hoje em Lisboa: {0}"}]
+    },
+    {
+      "key": "tm_open_until",
+      "owner": "wall:time",
+      "where": "Time, part 2 (Lit like now): under the real hour's offer, the museum's hours while it is open ({0} its closing time). Words on the screen, not said.",
+      "cells": [{"key": "en", "value": "The museum is open until {0}"}, {"key": "pt", "value": "O museu está aberto até às {0}"}],
+      "lab": [{"key": "en", "value": "The museum is open until {0}"}, {"key": "pt", "value": "O museu está aberto até às {0}"}]
+    },
+    {
+      "key": "tm_closed_now",
+      "owner": "wall:time",
+      "where": "Time, part 2 (Lit like now): under the real hour's offer, the museum's hours while it is closed ({0} its opening time). Words on the screen, not said.",
+      "cells": [{"key": "en", "value": "The museum is closed now; it opens at {0}"}, {"key": "pt", "value": "O museu está fechado agora; abre às {0}"}],
+      "lab": [{"key": "en", "value": "The museum is closed now; it opens at {0}"}, {"key": "pt", "value": "O museu está fechado agora; abre às {0}"}]
+    },
+    {
+      "key": "tm_offer_yes",
+      "owner": "wall:time",
+      "where": "round Time 80 % (A4, A5): the offer's main button.",
+      "cells": [{"key": "en", "value": "Show me"}, {"key": "pt", "value": "Mostra-me"}],
+      "lab": [{"key": "en", "value": "Show me"}, {"key": "pt", "value": "Mostra-me"}]
+    },
+    {
+      "key": "tm_chip",
+      "owner": "wall:time",
+      "where": "round Time 80 % (C3): the chip under a card's hero while the wall is away from home ({0}: the year).",
+      "cells": [{"key": "en", "value": "In {0}"}, {"key": "pt", "value": "Em {0}"}],
+      "lab": [{"key": "en", "value": "In {0}"}, {"key": "pt", "value": "Em {0}"}]
+    },
+    {
+      "key": "tm_cond",
+      "owner": "wall:time",
+      "where": "round 80 → 100 % · The wall and Time (C3): the line under the card's chip while the wall is away from home: the place in that year ({0}: the year; {1}: its state).",
+      "cells": [{"key": "en", "value": "In {0}: {1}"}, {"key": "pt", "value": "Em {0}: {1}"}],
+      "lab": [{"key": "en", "value": "In {0}: {1}"}, {"key": "pt", "value": "Em {0}: {1}"}]
+    },
+    {
+      "key": "tm_cond_before",
+      "owner": "wall:time",
+      "where": "round 80 → 100 % (C3): the condition line's state before the place was built.",
+      "cells": [{"key": "en", "value": "not built yet"}, {"key": "pt", "value": "ainda por construir"}],
+      "lab": [{"key": "en", "value": "not built yet"}, {"key": "pt", "value": "ainda por construir"}]
+    },
+    {
+      "key": "tm_cond_standing",
+      "owner": "wall:time",
+      "where": "round 80 → 100 % (C3): the condition line's state while the place stands.",
+      "cells": [{"key": "en", "value": "standing"}, {"key": "pt", "value": "de pé"}],
+      "lab": [{"key": "en", "value": "standing"}, {"key": "pt", "value": "de pé"}]
+    },
+    {
+      "key": "tm_cond_struck",
+      "owner": "wall:time",
+      "where": "round 80 → 100 % (C3): the condition line's state in the earthquake's year for a place it struck.",
+      "cells": [{"key": "en", "value": "struck by the earthquake"}, {"key": "pt", "value": "atingido pelo terramoto"}],
+      "lab": [{"key": "en", "value": "struck by the earthquake"}, {"key": "pt", "value": "atingido pelo terramoto"}]
+    },
+    {
+      "key": "tm_cond_ruins",
+      "owner": "wall:time",
+      "where": "round 80 → 100 % (C3): the condition line's state in the years just after the place was lost.",
+      "cells": [{"key": "en", "value": "in ruins"}, {"key": "pt", "value": "em ruínas"}],
+      "lab": [{"key": "en", "value": "in ruins"}, {"key": "pt", "value": "em ruínas"}]
+    },
+    {
+      "key": "tm_cond_gone",
+      "owner": "wall:time",
+      "where": "round 80 → 100 % (C3): the condition line's state long after the place was lost.",
+      "cells": [{"key": "en", "value": "gone"}, {"key": "pt", "value": "desaparecido"}],
+      "lab": [{"key": "en", "value": "gone"}, {"key": "pt", "value": "desaparecido"}]
+    },
+    {
+      "key": "tm_chip_aria",
+      "owner": "wall:time",
+      "where": "round Time 80 % (C3): the chip's × for a screen reader.",
+      "cells": [{"key": "en", "value": "Back to the wall as painted"}, {"key": "pt", "value": "Voltar à parede como foi pintada"}],
+      "lab": [{"key": "en", "value": "Back to the wall as painted"}, {"key": "pt", "value": "Voltar à parede como foi pintada"}]
+    },
+    {
+      "key": "tm_chip_line",
+      "owner": "wall:time",
+      "where": "round Time 80 % (C3): the guide's line the first time a card opens away from home. Fun's words here, Expert's its own. A voice line (registered, not rendered).",
+      "cells": [{"key": "en|expert", "value": "You're reading this place in another year. Its timeline opens on that year; the cross brings the wall home."}, {"key": "pt|expert", "value": "Está a ler este lugar noutro ano. A sua cronologia abre nesse ano; a cruz traz a parede de volta."}, {"key": "en|fun", "value": "We're still in another time! Tap the cross to come back to how it was painted."}, {"key": "pt|fun", "value": "Ainda estamos noutro tempo! Toca na cruz para voltar a como foi pintada."}],
+      "lab": [{"key": "en|expert", "value": "You're reading this place in another year. Its timeline opens on that year; the cross brings the wall home."}, {"key": "pt|expert", "value": "Está a ler este lugar noutro ano. A sua cronologia abre nesse ano; a cruz traz a parede de volta."}, {"key": "en|fun", "value": "We're still in another time! Tap the cross to come back to how it was painted."}, {"key": "pt|fun", "value": "Ainda estamos noutro tempo! Toca na cruz para voltar a como foi pintada."}]
+    },
+    {
+      "key": "tm_seeit",
+      "owner": "wall:time",
+      "where": "round Time 80 % (C1): a Timeline event's link that moves the wall to its time.",
+      "cells": [{"key": "en", "value": "See it on the wall"}, {"key": "pt", "value": "Ver na parede"}],
+      "lab": [{"key": "en", "value": "See it on the wall"}, {"key": "pt", "value": "Ver na parede"}]
+    },
+    {
+      "key": "tm_life",
+      "owner": "wall:time",
+      "where": "round Time 80 % (C4): the life line's label in Quick Facts.",
+      "cells": [{"key": "en", "value": "Its life"}, {"key": "pt", "value": "A sua vida"}],
+      "lab": [{"key": "en", "value": "Its life"}, {"key": "pt", "value": "A sua vida"}]
+    },
+    {
+      "key": "tm_life_built",
+      "owner": "wall:time",
+      "where": "round Time 80 % (C4): a dot of the life line ({0}: the year).",
+      "cells": [{"key": "en", "value": "built {0}"}, {"key": "pt", "value": "construído {0}"}],
+      "lab": [{"key": "en", "value": "built {0}"}, {"key": "pt", "value": "construído {0}"}]
+    },
+    {
+      "key": "tm_life_fall",
+      "owner": "wall:time",
+      "where": "round Time 80 % (C4): a dot of the life line ({0}: the year).",
+      "cells": [{"key": "en", "value": "lost {0}"}, {"key": "pt", "value": "perdido {0}"}],
+      "lab": [{"key": "en", "value": "lost {0}"}, {"key": "pt", "value": "perdido {0}"}]
+    },
+    {
+      "key": "tm_life_today",
+      "owner": "wall:time",
+      "where": "round Time 80 % (C4): the life line's last dot (its state today).",
+      "cells": [{"key": "en", "value": "today"}, {"key": "pt", "value": "hoje"}],
+      "lab": [{"key": "en", "value": "today"}, {"key": "pt", "value": "hoje"}]
+    },
+    {
+      "key": "tm_life_line",
+      "owner": "wall:time",
+      "where": "round Time 80 % (C4): the guide's line on the life line. Fun's words here, Expert's its own. A voice line (registered, not rendered).",
+      "cells": [{"key": "en|expert", "value": "Its whole life in one line: built, lost, and what stands there today."}, {"key": "pt|expert", "value": "A sua vida inteira numa linha: construído, perdido, e o que lá está hoje."}, {"key": "en|fun", "value": "Built, broken, and look what's there today!"}, {"key": "pt|fun", "value": "Construído, destruído, e olha o que lá está hoje!"}],
+      "lab": [{"key": "en|expert", "value": "Its whole life in one line: built, lost, and what stands there today."}, {"key": "pt|expert", "value": "A sua vida inteira numa linha: construído, perdido, e o que lá está hoje."}, {"key": "en|fun", "value": "Built, broken, and look what's there today!"}, {"key": "pt|fun", "value": "Construído, destruído, e olha o que lá está hoje!"}]
+    },
+    {
+      "key": "tl_title",
+      "owner": "wall:time",
+      "where": "round 80 % · Play and extras: W5: the time loupe's name (the ✦ menu, the glass's label).",
+      "cells": [{"key": "en", "value": "Time loupe"}, {"key": "pt", "value": "Lupa do tempo"}],
+      "lab": [{"key": "en", "value": "Time loupe"}, {"key": "pt", "value": "Lupa do tempo"}]
+    },
+    {
+      "key": "tl_title_fun",
+      "owner": "wall:time",
+      "where": "round 80 % · Play and extras: W5: the time loupe's name for Fun.",
+      "cells": [{"key": "en", "value": "Magic glass"}, {"key": "pt", "value": "Lupa mágica"}],
+      "lab": [{"key": "en", "value": "Magic glass"}, {"key": "pt", "value": "Lupa mágica"}]
+    },
+    {
+      "key": "tl_menu_line",
+      "owner": "wall:time",
+      "where": "round 80 % · Play and extras: W5: the ✦ menu's line under Time loupe.",
+      "cells": [{"key": "en", "value": "Another time inside a glass you move over the wall"}, {"key": "pt", "value": "Outra época dentro de uma lupa que passa pela parede"}],
+      "lab": [{"key": "en", "value": "Another time inside a glass you move over the wall"}, {"key": "pt", "value": "Outra época dentro de uma lupa que passa pela parede"}]
+    },
+    {
+      "key": "tl_menu_line_fun",
+      "owner": "wall:time",
+      "where": "round 80 % · Play and extras: W5: the ✦ menu's line under Magic glass (Fun).",
+      "cells": [{"key": "en", "value": "Find what changed with the magic glass"}, {"key": "pt", "value": "Descobre o que mudou com a lupa mágica"}],
+      "lab": [{"key": "en", "value": "Find what changed with the magic glass"}, {"key": "pt", "value": "Descobre o que mudou com a lupa mágica"}]
+    },
+    {
+      "key": "tl_same",
+      "owner": "wall:time",
+      "where": "round 80 % · Play and extras: W5: the rim's words when nothing changed inside the glass.",
+      "cells": [{"key": "en", "value": "No change here"}, {"key": "pt", "value": "Aqui nada mudou"}],
+      "lab": [{"key": "en", "value": "No change here"}, {"key": "pt", "value": "Aqui nada mudou"}]
+    },
+    {
+      "key": "tl_same_fun",
+      "owner": "wall:time",
+      "where": "round 80 % · Play and extras: W5: the rim's words when nothing changed inside the glass (Fun).",
+      "cells": [{"key": "en", "value": "Still the same!"}, {"key": "pt", "value": "Continua igual!"}],
+      "lab": [{"key": "en", "value": "Still the same!"}, {"key": "pt", "value": "Continua igual!"}]
+    },
+    {
+      "key": "tl_close",
+      "owner": "wall:time",
+      "where": "round 80 % · Play and extras: W5: the glass's close button, for the screen reader.",
+      "cells": [{"key": "en", "value": "Close the glass"}, {"key": "pt", "value": "Fechar a lupa"}],
+      "lab": [{"key": "en", "value": "Close the glass"}, {"key": "pt", "value": "Fechar a lupa"}]
+    },
+    {
+      "key": "tl_stop_aria",
+      "owner": "wall:time",
+      "where": "round 80 % · Play and extras: W5: the stop chip on the rim, for the screen reader ({0}: the stop).",
+      "cells": [{"key": "en", "value": "The glass shows {0}: tap for another time"}, {"key": "pt", "value": "A lupa mostra {0}: toque para outra época"}],
+      "lab": [{"key": "en", "value": "The glass shows {0}: tap for another time"}, {"key": "pt", "value": "A lupa mostra {0}: toque para outra época"}]
+    },
+    {
+      "key": "tl_open_line",
+      "owner": "wall:time",
+      "where": "round 80 % · Play and extras: W5 / G3: the guide's line as the glass opens. A voice line (registered, not rendered).",
+      "cells": [{"key": "en|expert", "value": "Move this glass over the wall: inside it, the city as it is today. See what changed, and what stayed."}, {"key": "pt|expert", "value": "Passe esta lupa pela parede: lá dentro, a cidade como é hoje. Veja o que mudou, e o que ficou."}, {"key": "en|fun", "value": "This is my magic glass! Move it over the wall and find three things that changed."}, {"key": "pt|fun", "value": "Esta é a minha lupa mágica! Passa-a pela parede e descobre três coisas que mudaram."}],
+      "lab": [{"key": "en|expert", "value": "Move this glass over the wall: inside it, the city as it is today. See what changed, and what stayed."}, {"key": "pt|expert", "value": "Passe esta lupa pela parede: lá dentro, a cidade como é hoje. Veja o que mudou, e o que ficou."}, {"key": "en|fun", "value": "This is my magic glass! Move it over the wall and find three things that changed."}, {"key": "pt|fun", "value": "Esta é a minha lupa mágica! Passa-a pela parede e descobre três coisas que mudaram."}]
+    },
+    {
+      "key": "tl_find",
+      "owner": "wall:time",
+      "where": "round 80 % · Play and extras: G3: the chip that starts What changed.",
+      "cells": [{"key": "en", "value": "Find what changed"}, {"key": "pt", "value": "Descobrir o que mudou"}],
+      "lab": [{"key": "en", "value": "Find what changed"}, {"key": "pt", "value": "Descobrir o que mudou"}]
+    },
+    {
+      "key": "tl_stayed",
+      "owner": "wall:time",
+      "where": "round 80 % · Play and extras: G3: Expert's chip that starts What stayed.",
+      "cells": [{"key": "en", "value": "Find what stayed"}, {"key": "pt", "value": "Descobrir o que ficou"}],
+      "lab": [{"key": "en", "value": "Find what stayed"}, {"key": "pt", "value": "Descobrir o que ficou"}]
+    },
+    {
+      "key": "tl_found_line",
+      "owner": "wall:time",
+      "where": "round 80 % · Play and extras: G3: a change found in the glass ({0}: its name). A voice line (registered, not rendered).",
+      "cells": [{"key": "en|expert", "value": "Well spotted: {0}."}, {"key": "pt|expert", "value": "Bem visto: {0}."}, {"key": "en|fun", "value": "You found one! {0}."}, {"key": "pt|fun", "value": "Encontraste uma! {0}."}],
+      "lab": [{"key": "en|expert", "value": "Well spotted: {0}."}, {"key": "pt|expert", "value": "Bem visto: {0}."}, {"key": "en|fun", "value": "You found one! {0}."}, {"key": "pt|fun", "value": "Encontraste uma! {0}."}]
+    },
+    {
+      "key": "tl_done_line",
+      "owner": "wall:time",
+      "where": "round 80 % · Play and extras: G3: three changes found. A voice line (registered, not rendered).",
+      "cells": [{"key": "en|expert", "value": "Three changes found: the city you see today grew from these ruins."}, {"key": "pt|expert", "value": "Três mudanças encontradas: a cidade que vê hoje cresceu destas ruínas."}, {"key": "en|fun", "value": "Three changes! You're a real time detective. Here's your stamp!"}, {"key": "pt|fun", "value": "Três mudanças! És um verdadeiro detetive do tempo. Aqui está o teu carimbo!"}],
+      "lab": [{"key": "en|expert", "value": "Three changes found: the city you see today grew from these ruins."}, {"key": "pt|expert", "value": "Três mudanças encontradas: a cidade que vê hoje cresceu destas ruínas."}, {"key": "en|fun", "value": "Three changes! You're a real time detective. Here's your stamp!"}, {"key": "pt|fun", "value": "Três mudanças! És um verdadeiro detetive do tempo. Aqui está o teu carimbo!"}]
+    },
+    {
+      "key": "tl_stayed_line",
+      "owner": "wall:time",
+      "where": "round 80 % · Play and extras: G3: Expert's What stayed. A voice line (registered, not rendered).",
+      "cells": [{"key": "en|expert", "value": "Not everything was lost. Find three places still standing today: you can visit them this afternoon."}, {"key": "pt|expert", "value": "Nem tudo se perdeu. Encontre três lugares ainda de pé: pode visitá-los esta tarde."}, {"key": "en|fun", "value": "Some things are still here! Can you find three?"}, {"key": "pt|fun", "value": "Há coisas que ainda cá estão! Consegues encontrar três?"}],
+      "lab": [{"key": "en|expert", "value": "Not everything was lost. Find three places still standing today: you can visit them this afternoon."}, {"key": "pt|expert", "value": "Nem tudo se perdeu. Encontre três lugares ainda de pé: pode visitá-los esta tarde."}, {"key": "en|fun", "value": "Some things are still here! Can you find three?"}, {"key": "pt|fun", "value": "Há coisas que ainda cá estão! Consegues encontrar três?"}]
+    },
+    {
+      "key": "tl_count",
+      "owner": "wall:time",
+      "where": "round 80 % · Play and extras: G3: the rim's counter ({0} found of {1}).",
+      "cells": [{"key": "en", "value": "{0} of {1} found"}, {"key": "pt", "value": "{0} de {1} encontradas"}],
+      "lab": [{"key": "en", "value": "{0} of {1} found"}, {"key": "pt", "value": "{0} de {1} encontradas"}]
+    },
+    {
+      "key": "tl_list_head",
+      "owner": "wall:time",
+      "where": "round Time, part 3: Expert's list under the glass: its head ({0}: the wall's section under the glass).",
+      "cells": [{"key": "en", "value": "What changed here · {0}"}, {"key": "pt", "value": "O que mudou aqui · {0}"}],
+      "lab": [{"key": "en", "value": "What changed here · {0}"}, {"key": "pt", "value": "O que mudou aqui · {0}"}]
+    },
+    {
+      "key": "tl_list_stayed",
+      "owner": "wall:time",
+      "where": "round Time, part 3: Expert's list under the glass while What stayed plays ({0}: the section).",
+      "cells": [{"key": "en", "value": "What stayed here · {0}"}, {"key": "pt", "value": "O que ficou aqui · {0}"}],
+      "lab": [{"key": "en", "value": "What stayed here · {0}"}, {"key": "pt", "value": "O que ficou aqui · {0}"}]
+    },
+    {
+      "key": "tl_how_gone",
+      "owner": "wall:time",
+      "where": "round Time, part 3: How we know a place was lost ({0}: its Lost year; {1}: what stands in its place today, from the map).",
+      "cells": [{"key": "en", "value": "Lost in {0}. Today {1} stands in its place."}, {"key": "pt", "value": "Perdeu-se em {0}. Hoje, {1} ocupa o seu lugar."}],
+      "lab": [{"key": "en", "value": "Lost in {0}. Today {1} stands in its place."}, {"key": "pt", "value": "Perdeu-se em {0}. Hoje, {1} ocupa o seu lugar."}]
+    },
+    {
+      "key": "tl_how_gone_card",
+      "owner": "wall:time",
+      "where": "round Time, part 3: How we know a place was lost, when today's map has nothing in its place ({0}: its Lost year).",
+      "cells": [{"key": "en", "value": "Lost in {0}, as the dates on its card tell."}, {"key": "pt", "value": "Perdeu-se em {0}, como contam as datas do seu cartão."}],
+      "lab": [{"key": "en", "value": "Lost in {0}, as the dates on its card tell."}, {"key": "pt", "value": "Perdeu-se em {0}, como contam as datas do seu cartão."}]
+    },
+    {
+      "key": "tl_how_built",
+      "owner": "wall:time",
+      "where": "round Time, part 3: How we know a place was built between the two times ({0}: its Built year).",
+      "cells": [{"key": "en", "value": "Built in {0}, as the dates on its card tell."}, {"key": "pt", "value": "Construído em {0}, como contam as datas do seu cartão."}],
+      "lab": [{"key": "en", "value": "Built in {0}, as the dates on its card tell."}, {"key": "pt", "value": "Construído em {0}, como contam as datas do seu cartão."}]
+    },
+    {
+      "key": "tl_how_stayed",
+      "owner": "wall:time",
+      "where": "round Time, part 3: How we know a place stayed (What stayed; {0}: what stands there today, from the map).",
+      "cells": [{"key": "en", "value": "Still standing today: {0}."}, {"key": "pt", "value": "Ainda de pé hoje: {0}."}],
+      "lab": [{"key": "en", "value": "Still standing today: {0}."}, {"key": "pt", "value": "Ainda de pé hoje: {0}."}]
+    },
+    {
+      "key": "tl_arrow_aria",
+      "owner": "wall:time",
+      "where": "round Time, part 3: the edge arrow on the glass's rim, for the screen reader.",
+      "cells": [{"key": "en", "value": "The next change is this way"}, {"key": "pt", "value": "A próxima mudança é por aqui"}],
+      "lab": [{"key": "en", "value": "The next change is this way"}, {"key": "pt", "value": "A próxima mudança é por aqui"}]
+    },
+    {
+      "key": "tg_title",
+      "owner": "wall:time",
+      "where": "round 80 % · Play and extras: G2: Guess the year's name (the ✦ menu, its card).",
+      "cells": [{"key": "en|expert", "value": "Guess the year"}, {"key": "pt|expert", "value": "Adivinhe o ano"}, {"key": "en|fun", "value": "Guess the year"}, {"key": "pt|fun", "value": "Adivinha o ano"}],
+      "lab": [{"key": "en|expert", "value": "Guess the year"}, {"key": "pt|expert", "value": "Adivinhe o ano"}, {"key": "en|fun", "value": "Guess the year"}, {"key": "pt|fun", "value": "Adivinha o ano"}]
+    },
+    {
+      "key": "tg_menu_line",
+      "owner": "wall:time",
+      "where": "round 80 % · Play and extras: G2: the ✦ menu's line under Guess the year.",
+      "cells": [{"key": "en|expert", "value": "Slide the years to your guess: three questions"}, {"key": "pt|expert", "value": "Deslize os anos até ao seu palpite: três perguntas"}, {"key": "en|fun", "value": "When did it happen? Three guesses"}, {"key": "pt|fun", "value": "Quando aconteceu? Três palpites"}],
+      "lab": [{"key": "en|expert", "value": "Slide the years to your guess: three questions"}, {"key": "pt|expert", "value": "Deslize os anos até ao seu palpite: três perguntas"}, {"key": "en|fun", "value": "When did it happen? Three guesses"}, {"key": "pt|fun", "value": "Quando aconteceu? Três palpites"}]
+    },
+    {
+      "key": "tg_check",
+      "owner": "wall:time",
+      "where": "round 80 % · Play and extras: G2: Expert's button that sends the guess the control shows.",
+      "cells": [{"key": "en", "value": "That's my guess"}, {"key": "pt", "value": "É o meu palpite"}],
+      "lab": [{"key": "en", "value": "That's my guess"}, {"key": "pt", "value": "É o meu palpite"}]
+    },
+    {
+      "key": "tg_next",
+      "owner": "wall:time",
+      "where": "round 80 % · Play and extras: G2: the next question.",
+      "cells": [{"key": "en", "value": "Next"}, {"key": "pt", "value": "Seguinte"}],
+      "lab": [{"key": "en", "value": "Next"}, {"key": "pt", "value": "Seguinte"}]
+    },
+    {
+      "key": "tg_done",
+      "owner": "wall:time",
+      "where": "round 80 % · Play and extras: G2: after the last question.",
+      "cells": [{"key": "en", "value": "Done"}, {"key": "pt", "value": "Feito"}],
+      "lab": [{"key": "en", "value": "Done"}, {"key": "pt", "value": "Feito"}]
+    },
+    {
+      "key": "tg_aria",
+      "owner": "wall:time",
+      "where": "round 80 % · Play and extras: G2: the card's name for the screen reader.",
+      "cells": [{"key": "en", "value": "Guess the year: a question"}, {"key": "pt", "value": "Adivinha o ano: uma pergunta"}],
+      "lab": [{"key": "en", "value": "Guess the year: a question"}, {"key": "pt", "value": "Adivinha o ano: uma pergunta"}]
+    },
+    {
+      "key": "tg_right",
+      "owner": "wall:time",
+      "where": "round 80 % · Play and extras: G2: a right guess ({0} years off, {1} the year). A voice line (registered, not rendered).",
+      "cells": [{"key": "en|expert", "value": "Spot on: {1}."}, {"key": "pt|expert", "value": "Em cheio: {1}."}, {"key": "en|fun", "value": "Yes! You got it!"}, {"key": "pt|fun", "value": "Sim! Acertaste!"}],
+      "lab": [{"key": "en|expert", "value": "Spot on: {1}."}, {"key": "pt|expert", "value": "Em cheio: {1}."}, {"key": "en|fun", "value": "Yes! You got it!"}, {"key": "pt|fun", "value": "Sim! Acertaste!"}]
+    },
+    {
+      "key": "tg_close",
+      "owner": "wall:time",
+      "where": "round 80 % · Play and extras: G2: a close guess ({0} years off, {1} the year). A voice line (registered, not rendered).",
+      "cells": [{"key": "en|expert", "value": "Only {0} years out! It was {1}."}, {"key": "pt|expert", "value": "Só {0} anos de diferença! Foi em {1}."}, {"key": "en|fun", "value": "So close! It was {1}."}, {"key": "pt|fun", "value": "Quase! Foi em {1}."}],
+      "lab": [{"key": "en|expert", "value": "Only {0} years out! It was {1}."}, {"key": "pt|expert", "value": "Só {0} anos de diferença! Foi em {1}."}, {"key": "en|fun", "value": "So close! It was {1}."}, {"key": "pt|fun", "value": "Quase! Foi em {1}."}]
+    },
+    {
+      "key": "tg_far",
+      "owner": "wall:time",
+      "where": "round 80 % · Play and extras: G2: a guess further off ({0} years off, {1} the year): never a fail. A voice line (registered, not rendered).",
+      "cells": [{"key": "en|expert", "value": "A good guess, {0} years away: it was {1}."}, {"key": "pt|expert", "value": "Um bom palpite, a {0} anos: foi em {1}."}, {"key": "en|fun", "value": "Good try! It was {1}."}, {"key": "pt|fun", "value": "Boa tentativa! Foi em {1}."}],
+      "lab": [{"key": "en|expert", "value": "A good guess, {0} years away: it was {1}."}, {"key": "pt|expert", "value": "Um bom palpite, a {0} anos: foi em {1}."}, {"key": "en|fun", "value": "Good try! It was {1}."}, {"key": "pt|fun", "value": "Boa tentativa! Foi em {1}."}]
+    },
+    {
+      "key": "tg_end_line",
+      "owner": "wall:time",
+      "where": "round 80 % · Play and extras: G2: the round's end ({0} right of {1}). A voice line (registered, not rendered).",
+      "cells": [{"key": "en|expert", "value": "{0} of {1} right. Not bad at all for nine centuries of history."}, {"key": "pt|expert", "value": "{0} de {1} certos. Nada mal para nove séculos de história."}, {"key": "en|fun", "value": "You got {0} of {1}! You're a time traveller now."}, {"key": "pt|fun", "value": "Acertaste {0} de {1}! Já és um viajante do tempo."}],
+      "lab": [{"key": "en|expert", "value": "{0} of {1} right. Not bad at all for nine centuries of history."}, {"key": "pt|expert", "value": "{0} de {1} certos. Nada mal para nove séculos de história."}, {"key": "en|fun", "value": "You got {0} of {1}! You're a time traveller now."}, {"key": "pt|fun", "value": "Acertaste {0} de {1}! Já és um viajante do tempo."}]
+    },
+    {
+      "key": "pr_title",
+      "owner": "wall:time",
+      "where": "round 80 % · Play and extras: G4: Which came first? (Fun): its name and the guide's start line. A voice line (registered, not rendered).",
+      "cells": [{"key": "en", "value": "Which came first? Tap the older one!"}, {"key": "pt", "value": "Qual veio primeiro? Toca no mais antigo!"}],
+      "lab": [{"key": "en", "value": "Which came first? Tap the older one!"}, {"key": "pt", "value": "Qual veio primeiro? Toca no mais antigo!"}]
+    },
+    {
+      "key": "pr_menu_line",
+      "owner": "wall:time",
+      "where": "round 80 % · Play and extras: G4: the ✦ menu's line under Which came first? (Fun).",
+      "cells": [{"key": "en", "value": "Two places: tap the older one"}, {"key": "pt", "value": "Dois lugares: toca no mais antigo"}],
+      "lab": [{"key": "en", "value": "Two places: tap the older one"}, {"key": "pt", "value": "Dois lugares: toca no mais antigo"}]
+    },
+    {
+      "key": "pr_right",
+      "owner": "wall:time",
+      "where": "round 80 % · Play and extras: G4: the older one tapped. A voice line (registered, not rendered).",
+      "cells": [{"key": "en", "value": "Yes! That one is older!"}, {"key": "pt", "value": "Sim! Esse é mais antigo!"}],
+      "lab": [{"key": "en", "value": "Yes! That one is older!"}, {"key": "pt", "value": "Sim! Esse é mais antigo!"}]
+    },
+    {
+      "key": "pr_wrong",
+      "owner": "wall:time",
+      "where": "round 80 % · Play and extras: G4: the newer one tapped: never a fail. A voice line (registered, not rendered).",
+      "cells": [{"key": "en", "value": "Ooh, tricky! The other one is older."}, {"key": "pt", "value": "Uh, essa era difícil! O outro é mais antigo."}],
+      "lab": [{"key": "en", "value": "Ooh, tricky! The other one is older."}, {"key": "pt", "value": "Uh, essa era difícil! O outro é mais antigo."}]
+    },
+    {
+      "key": "pr_end_line",
+      "owner": "wall:time",
+      "where": "round 80 % · Play and extras: G4: the end ({0} right). A voice line (registered, not rendered).",
+      "cells": [{"key": "en", "value": "{0} right! You know your old places!"}, {"key": "pt", "value": "{0} certos! Conheces bem os lugares antigos!"}],
+      "lab": [{"key": "en", "value": "{0} right! You know your old places!"}, {"key": "pt", "value": "{0} certos! Conheces bem os lugares antigos!"}]
+    },
+    {
+      "key": "vt_title",
+      "owner": "exp:time",
+      "where": "The time control's door (the start balloon, the Mini's Stops, the notice, Explore's route rows) and its sheet's title.",
+      "cells": [{"key": "en|expert", "value": "Change the time"}, {"key": "pt|expert", "value": "Mudar o tempo"}, {"key": "en|fun", "value": "Change the time"}, {"key": "pt|fun", "value": "Mudar o tempo"}],
+      "lab": [{"key": "en|expert", "value": "Change the time"}, {"key": "pt|expert", "value": "Mudar o tempo"}, {"key": "en|fun", "value": "Change the time"}, {"key": "pt|fun", "value": "Mudar o tempo"}]
+    },
+    {
+      "key": "vt_places",
+      "owner": "exp:time",
+      "where": "What the time keeps, Expert: the places in ({0}) and the parts ({1}: vt_parts).",
+      "cells": [{"key": "en|expert", "value": "{0} places · {1}"}, {"key": "pt|expert", "value": "{0} lugares · {1}"}, {"key": "en|fun", "value": "{0} places · {1}"}, {"key": "pt|fun", "value": "{0} lugares · {1}"}],
+      "lab": [{"key": "en|expert", "value": "{0} places · {1}"}, {"key": "pt|expert", "value": "{0} lugares · {1}"}, {"key": "en|fun", "value": "{0} places · {1}"}, {"key": "pt|fun", "value": "{0} lugares · {1}"}]
+    },
+    {
+      "key": "vt_level_more",
+      "owner": "exp:time",
+      "where": "Under the levels when the time sits between two ({0}: the lower level).",
+      "cells": [{"key": "en|expert", "value": "{0}, and a little more"}, {"key": "pt|expert", "value": "{0}, e um pouco mais"}, {"key": "en|fun", "value": "{0}, and a little more"}, {"key": "pt|fun", "value": "{0}, e um pouco mais"}],
+      "lab": [{"key": "en|expert", "value": "{0}, and a little more"}, {"key": "pt|expert", "value": "{0}, e um pouco mais"}, {"key": "en|fun", "value": "{0}, and a little more"}, {"key": "pt|fun", "value": "{0}, e um pouco mais"}]
+    },
+    {
+      "key": "vt_level_under",
+      "owner": "exp:time",
+      "where": "Under the levels when the time is below Quick ({0}: Quick's name).",
+      "cells": [{"key": "en|expert", "value": "Shorter than {0}"}, {"key": "pt|expert", "value": "Mais curta do que a {0}"}, {"key": "en|fun", "value": "Shorter than {0}"}, {"key": "pt|fun", "value": "Mais curta do que a {0}"}],
+      "lab": [{"key": "en|expert", "value": "Shorter than {0}"}, {"key": "pt|expert", "value": "Mais curta do que a {0}"}, {"key": "en|fun", "value": "Shorter than {0}"}, {"key": "pt|fun", "value": "Mais curta do que a {0}"}]
+    },
+    {
+      "key": "vt_time",
+      "owner": "exp:time",
+      "where": "The time control's time ({0}: minutes, {1}: the finish time).",
+      "cells": [{"key": "en|expert", "value": "about {0} min · until {1}"}, {"key": "pt|expert", "value": "cerca de {0} min · até às {1}"}, {"key": "en|fun", "value": "about {0} min · until {1}"}, {"key": "pt|fun", "value": "cerca de {0} min · até às {1}"}],
+      "lab": [{"key": "en|expert", "value": "about {0} min · until {1}"}, {"key": "pt|expert", "value": "cerca de {0} min · até às {1}"}, {"key": "en|fun", "value": "about {0} min · until {1}"}, {"key": "pt|fun", "value": "cerca de {0} min · até às {1}"}]
+    },
+    {
+      "key": "vt_time_fun",
+      "owner": "exp:time",
+      "where": "Fun's time, in plain words ({0}: minutes).",
+      "cells": [{"key": "en|expert", "value": "about {0} minutes"}, {"key": "pt|expert", "value": "cerca de {0} minutos"}, {"key": "en|fun", "value": "about {0} minutes"}, {"key": "pt|fun", "value": "cerca de {0} minutos"}],
+      "lab": [{"key": "en|expert", "value": "about {0} minutes"}, {"key": "pt|expert", "value": "cerca de {0} minutos"}, {"key": "en|fun", "value": "about {0} minutes"}, {"key": "pt|fun", "value": "cerca de {0} minutos"}]
+    },
+    {
+      "key": "vt_keeps",
+      "owner": "exp:time",
+      "where": "What the time keeps, in words ({0}: the extras beyond every place's heart).",
+      "cells": [{"key": "en|expert", "value": "the heart of every place, and {0} extras"}, {"key": "pt|expert", "value": "o essencial de cada lugar, e mais {0}"}, {"key": "en|fun", "value": "the heart of every place, and {0} extras"}, {"key": "pt|fun", "value": "o melhor de cada lugar, e mais {0}"}],
+      "lab": [{"key": "en|expert", "value": "the heart of every place, and {0} extras"}, {"key": "pt|expert", "value": "o essencial de cada lugar, e mais {0}"}, {"key": "en|fun", "value": "the heart of every place, and {0} extras"}, {"key": "pt|fun", "value": "o melhor de cada lugar, e mais {0}"}]
+    },
+    {
+      "key": "vt_keeps_min",
+      "owner": "exp:time",
+      "where": "What the shortest time keeps.",
+      "cells": [{"key": "en|expert", "value": "only the heart of every place"}, {"key": "pt|expert", "value": "só o essencial de cada lugar"}, {"key": "en|fun", "value": "just the heart of every place"}, {"key": "pt|fun", "value": "só o essencial de cada lugar"}],
+      "lab": [{"key": "en|expert", "value": "only the heart of every place"}, {"key": "pt|expert", "value": "só o essencial de cada lugar"}, {"key": "en|fun", "value": "just the heart of every place"}, {"key": "pt|fun", "value": "só o essencial de cada lugar"}]
+    },
+    {
+      "key": "vt_keeps_all",
+      "owner": "exp:time",
+      "where": "What the longest time keeps.",
+      "cells": [{"key": "en|expert", "value": "every block of every place"}, {"key": "pt|expert", "value": "todos os blocos de cada lugar"}, {"key": "en|fun", "value": "every story, and every little extra"}, {"key": "pt|fun", "value": "todas as histórias, e cada pormenor"}],
+      "lab": [{"key": "en|expert", "value": "every block of every place"}, {"key": "pt|expert", "value": "todos os blocos de cada lugar"}, {"key": "en|fun", "value": "every story, and every little extra"}, {"key": "pt|fun", "value": "todas as histórias, e cada pormenor"}]
+    },
+    {
+      "key": "vt_parts",
+      "owner": "exp:time",
+      "where": "What the time keeps, Expert ({0}: the parts kept, {1}: of all).",
+      "cells": [{"key": "en|expert", "value": "{0} of {1} parts"}, {"key": "pt|expert", "value": "{0} de {1} partes"}, {"key": "en|fun", "value": "{0} of {1} parts"}, {"key": "pt|fun", "value": "{0} de {1} partes"}],
+      "lab": [{"key": "en|expert", "value": "{0} of {1} parts"}, {"key": "pt|expert", "value": "{0} de {1} partes"}, {"key": "en|fun", "value": "{0} of {1} parts"}, {"key": "pt|fun", "value": "{0} de {1} partes"}]
+    },
+    {
+      "key": "vt_less",
+      "owner": "exp:time",
+      "where": "Fun's button: about a minute shorter.",
+      "cells": [{"key": "en|expert", "value": "A little less"}, {"key": "pt|expert", "value": "Um pouco menos"}, {"key": "en|fun", "value": "A bit less"}, {"key": "pt|fun", "value": "Um pouco menos"}],
+      "lab": [{"key": "en|expert", "value": "A little less"}, {"key": "pt|expert", "value": "Um pouco menos"}, {"key": "en|fun", "value": "A bit less"}, {"key": "pt|fun", "value": "Um pouco menos"}]
+    },
+    {
+      "key": "vt_more",
+      "owner": "exp:time",
+      "where": "Fun's button: about a minute longer.",
+      "cells": [{"key": "en|expert", "value": "A little more"}, {"key": "pt|expert", "value": "Um pouco mais"}, {"key": "en|fun", "value": "A bit more"}, {"key": "pt|fun", "value": "Um pouco mais"}],
+      "lab": [{"key": "en|expert", "value": "A little more"}, {"key": "pt|expert", "value": "Um pouco mais"}, {"key": "en|fun", "value": "A bit more"}, {"key": "pt|fun", "value": "Um pouco mais"}]
+    },
+    {
+      "key": "vt_slider",
+      "owner": "exp:time",
+      "where": "The time control's name (the slider, for screen readers).",
+      "cells": [{"key": "en|expert", "value": "Time"}, {"key": "pt|expert", "value": "Tempo"}, {"key": "en|fun", "value": "Time"}, {"key": "pt|fun", "value": "Tempo"}],
+      "lab": [{"key": "en|expert", "value": "Time"}, {"key": "pt|expert", "value": "Tempo"}, {"key": "en|fun", "value": "Time"}, {"key": "pt|fun", "value": "Tempo"}]
+    },
+    {
+      "key": "vt_shorter",
+      "owner": "exp:time",
+      "where": "The time control's − (one block shorter).",
+      "cells": [{"key": "en|expert", "value": "Shorter"}, {"key": "pt|expert", "value": "Mais curta"}, {"key": "en|fun", "value": "Shorter"}, {"key": "pt|fun", "value": "Mais curta"}],
+      "lab": [{"key": "en|expert", "value": "Shorter"}, {"key": "pt|expert", "value": "Mais curta"}, {"key": "en|fun", "value": "Shorter"}, {"key": "pt|fun", "value": "Mais curta"}]
+    },
+    {
+      "key": "vt_longer",
+      "owner": "exp:time",
+      "where": "The time control's + (one block longer).",
+      "cells": [{"key": "en|expert", "value": "Longer"}, {"key": "pt|expert", "value": "Mais longa"}, {"key": "en|fun", "value": "Longer"}, {"key": "pt|fun", "value": "Mais longa"}],
+      "lab": [{"key": "en|expert", "value": "Longer"}, {"key": "pt|expert", "value": "Mais longa"}, {"key": "en|fun", "value": "Longer"}, {"key": "pt|fun", "value": "Mais longa"}]
+    },
+    {
+      "key": "vt_bar",
+      "owner": "exp:time",
+      "where": "The place bar's name, for screen readers.",
+      "cells": [{"key": "en|expert", "value": "Places in the tour"}, {"key": "pt|expert", "value": "Lugares na visita"}, {"key": "en|fun", "value": "Places in the tour"}, {"key": "pt|fun", "value": "Lugares na visita"}],
+      "lab": [{"key": "en|expert", "value": "Places in the tour"}, {"key": "pt|expert", "value": "Lugares na visita"}, {"key": "en|fun", "value": "Places in the tour"}, {"key": "pt|fun", "value": "Lugares na visita"}]
+    },
+    {
+      "key": "vt_out_row",
+      "owner": "exp:time",
+      "where": "The Mini's Stops: a place the visitor took out.",
+      "cells": [{"key": "en|expert", "value": "Not this time"}, {"key": "pt|expert", "value": "Desta vez não"}, {"key": "en|fun", "value": "Not this time"}, {"key": "pt|fun", "value": "Desta vez não"}],
+      "lab": [{"key": "en|expert", "value": "Not this time"}, {"key": "pt|expert", "value": "Desta vez não"}, {"key": "en|fun", "value": "Not this time"}, {"key": "pt|fun", "value": "Desta vez não"}]
+    },
+    {
+      "key": "vt_left",
+      "owner": "exp:time",
+      "where": "The time left during a tour ({0}: minutes, {1}: the finish time).",
+      "cells": [{"key": "en|expert", "value": "about {0} min left · until {1}"}, {"key": "pt|expert", "value": "faltam cerca de {0} min · até às {1}"}, {"key": "en|fun", "value": "about {0} min left · until {1}"}, {"key": "pt|fun", "value": "faltam cerca de {0} min · até às {1}"}],
+      "lab": [{"key": "en|expert", "value": "about {0} min left · until {1}"}, {"key": "pt|expert", "value": "faltam cerca de {0} min · até às {1}"}, {"key": "en|fun", "value": "about {0} min left · until {1}"}, {"key": "pt|fun", "value": "faltam cerca de {0} min · até às {1}"}]
+    },
+    {
+      "key": "vt_done",
+      "owner": "exp:time",
+      "where": "The time left's sheet: done (the tour goes on).",
+      "cells": [{"key": "en|expert", "value": "Done"}, {"key": "pt|expert", "value": "Feito"}, {"key": "en|fun", "value": "Done"}, {"key": "pt|fun", "value": "Feito"}],
+      "lab": [{"key": "en|expert", "value": "Done"}, {"key": "pt|expert", "value": "Feito"}, {"key": "en|fun", "value": "Done"}, {"key": "pt|fun", "value": "Feito"}]
+    },
+    {
+      "key": "vt_say_open",
+      "owner": "exp:time",
+      "where": "Azu's balloon as the panel opens ({0}, {1}, {2}: Quick's, Normal's and Deep's minutes).",
+      "cells": [{"key": "en|expert", "value": "How long shall we take? Quick is about {0} minutes, Normal about {1}, Deep about {2}. Or pick your own time just below."}, {"key": "pt|expert", "value": "Quanto tempo vamos levar? A Rápida dura cerca de {0} minutos, a Normal cerca de {1}, a Aprofundada cerca de {2}. Ou escolha o seu tempo aqui em baixo."}, {"key": "en|fun", "value": "Quick, normal or deep? Or pick your own time!"}, {"key": "pt|fun", "value": "Rápida, normal ou aprofundada? Ou escolhe o teu tempo!"}],
+      "lab": [{"key": "en|expert", "value": "How long shall we take? Quick is about {0} minutes, Normal about {1}, Deep about {2}. Or pick your own time just below."}, {"key": "pt|expert", "value": "Quanto tempo vamos levar? A Rápida dura cerca de {0} minutos, a Normal cerca de {1}, a Aprofundada cerca de {2}. Ou escolha o seu tempo aqui em baixo."}, {"key": "en|fun", "value": "Quick, normal or deep? Or pick your own time!"}, {"key": "pt|fun", "value": "Rápida, normal ou aprofundada? Ou escolhe o teu tempo!"}]
+    },
+    {
+      "key": "vt_say_quick",
+      "owner": "exp:time",
+      "where": "Azu's balloon when Quick is picked.",
+      "cells": [{"key": "en|expert", "value": "Quick it is: the best moment of every place, and a game or two."}, {"key": "pt|expert", "value": "Rápida, então: o melhor momento de cada lugar, e um jogo ou dois."}, {"key": "en|fun", "value": "Quick it is: the best moment of every place, and a game or two."}, {"key": "pt|fun", "value": "Rápida, então: o melhor momento de cada lugar, e um jogo ou dois."}],
+      "lab": [{"key": "en|expert", "value": "Quick it is: the best moment of every place, and a game or two."}, {"key": "pt|expert", "value": "Rápida, então: o melhor momento de cada lugar, e um jogo ou dois."}, {"key": "en|fun", "value": "Quick it is: the best moment of every place, and a game or two."}, {"key": "pt|fun", "value": "Rápida, então: o melhor momento de cada lugar, e um jogo ou dois."}]
+    },
+    {
+      "key": "vt_say_classic",
+      "owner": "exp:time",
+      "where": "Azu's balloon when Normal is picked.",
+      "cells": [{"key": "en|expert", "value": "Normal: the whole story of each place, at an easy pace."}, {"key": "pt|expert", "value": "Normal: a história inteira de cada lugar, com calma."}, {"key": "en|fun", "value": "Normal: the whole story of each place, nice and easy."}, {"key": "pt|fun", "value": "Normal: a história inteira de cada lugar, com calma."}],
+      "lab": [{"key": "en|expert", "value": "Normal: the whole story of each place, at an easy pace."}, {"key": "pt|expert", "value": "Normal: a história inteira de cada lugar, com calma."}, {"key": "en|fun", "value": "Normal: the whole story of each place, nice and easy."}, {"key": "pt|fun", "value": "Normal: a história inteira de cada lugar, com calma."}]
+    },
+    {
+      "key": "vt_say_deep",
+      "owner": "exp:time",
+      "where": "Azu's balloon when Deep is picked.",
+      "cells": [{"key": "en|expert", "value": "Deep: every story, and every detail I know."}, {"key": "pt|expert", "value": "Aprofundada: todas as histórias, e cada pormenor que conheço."}, {"key": "en|fun", "value": "Deep it is! Every story, and every little extra I know."}, {"key": "pt|fun", "value": "Aprofundada! Todas as histórias, e cada pormenor que conheço."}],
+      "lab": [{"key": "en|expert", "value": "Deep: every story, and every detail I know."}, {"key": "pt|expert", "value": "Aprofundada: todas as histórias, e cada pormenor que conheço."}, {"key": "en|fun", "value": "Deep it is! Every story, and every little extra I know."}, {"key": "pt|fun", "value": "Aprofundada! Todas as histórias, e cada pormenor que conheço."}]
+    },
+    {
+      "key": "vt_say_less",
+      "owner": "exp:time",
+      "where": "Azu's balloon when the time gets shorter.",
+      "cells": [{"key": "en|expert", "value": "A little shorter: I will keep the best of every place."}, {"key": "pt|expert", "value": "Um pouco mais curta: guardo o melhor de cada lugar."}, {"key": "en|fun", "value": "A bit less, coming up!"}, {"key": "pt|fun", "value": "Um pouco menos, já está!"}],
+      "lab": [{"key": "en|expert", "value": "A little shorter: I will keep the best of every place."}, {"key": "pt|expert", "value": "Um pouco mais curta: guardo o melhor de cada lugar."}, {"key": "en|fun", "value": "A bit less, coming up!"}, {"key": "pt|fun", "value": "Um pouco menos, já está!"}]
+    },
+    {
+      "key": "vt_say_min",
+      "owner": "exp:time",
+      "where": "Azu's balloon at the shortest time.",
+      "cells": [{"key": "en|expert", "value": "Just the heart of each place: very quick, and still worth it."}, {"key": "pt|expert", "value": "Só o essencial de cada lugar: muito rápido, e vale a pena na mesma."}, {"key": "en|fun", "value": "Just the heart of each place: very quick, and still worth it."}, {"key": "pt|fun", "value": "Só o essencial de cada lugar: muito rápido, e vale a pena na mesma."}],
+      "lab": [{"key": "en|expert", "value": "Just the heart of each place: very quick, and still worth it."}, {"key": "pt|expert", "value": "Só o essencial de cada lugar: muito rápido, e vale a pena na mesma."}, {"key": "en|fun", "value": "Just the heart of each place: very quick, and still worth it."}, {"key": "pt|fun", "value": "Só o essencial de cada lugar: muito rápido, e vale a pena na mesma."}]
+    },
+    {
+      "key": "vt_say_under",
+      "owner": "exp:time",
+      "where": "Azu's balloon below the shortest ({0}: its minutes).",
+      "cells": [{"key": "en|expert", "value": "This is as short as I can make it, about {0} minutes. To go shorter, leave a place for another day."}, {"key": "pt|expert", "value": "Mais curto do que isto não consigo, cerca de {0} minutos. Para encurtar mais, deixe um lugar para outro dia."}, {"key": "en|fun", "value": "This is as short as I can make it, about {0} minutes. To go shorter, leave a place for another day."}, {"key": "pt|fun", "value": "Mais curto do que isto não consigo, cerca de {0} minutos. Para encurtar mais, deixa um lugar para outro dia."}],
+      "lab": [{"key": "en|expert", "value": "This is as short as I can make it, about {0} minutes. To go shorter, leave a place for another day."}, {"key": "pt|expert", "value": "Mais curto do que isto não consigo, cerca de {0} minutos. Para encurtar mais, deixe um lugar para outro dia."}, {"key": "en|fun", "value": "This is as short as I can make it, about {0} minutes. To go shorter, leave a place for another day."}, {"key": "pt|fun", "value": "Mais curto do que isto não consigo, cerca de {0} minutos. Para encurtar mais, deixa um lugar para outro dia."}]
+    },
+    {
+      "key": "vt_say_more",
+      "owner": "exp:time",
+      "where": "Azu's balloon when the time gets longer.",
+      "cells": [{"key": "en|expert", "value": "A little more time? Lovely. I will add the parts I enjoy telling most."}, {"key": "pt|expert", "value": "Mais um pouco de tempo? Ótimo. Acrescento as partes que mais gosto de contar."}, {"key": "en|fun", "value": "More stories, yay!"}, {"key": "pt|fun", "value": "Mais histórias, boa!"}],
+      "lab": [{"key": "en|expert", "value": "A little more time? Lovely. I will add the parts I enjoy telling most."}, {"key": "pt|expert", "value": "Mais um pouco de tempo? Ótimo. Acrescento as partes que mais gosto de contar."}, {"key": "en|fun", "value": "More stories, yay!"}, {"key": "pt|fun", "value": "Mais histórias, boa!"}]
+    },
+    {
+      "key": "vt_say_out",
+      "owner": "exp:time",
+      "where": "Azu's balloon when a place is taken out ({0}: the place).",
+      "cells": [{"key": "en|expert", "value": "Very well, we will keep {0} for another day."}, {"key": "pt|expert", "value": "Combinado, {0} fica para outro dia."}, {"key": "en|fun", "value": "See you later, {0}!"}, {"key": "pt|fun", "value": "Até logo, {0}!"}],
+      "lab": [{"key": "en|expert", "value": "Very well, we will keep {0} for another day."}, {"key": "pt|expert", "value": "Combinado, {0} fica para outro dia."}, {"key": "en|fun", "value": "See you later, {0}!"}, {"key": "pt|fun", "value": "Até logo, {0}!"}]
+    },
+    {
+      "key": "vt_say_back",
+      "owner": "exp:time",
+      "where": "Azu's balloon when a place is put back ({0}: the place).",
+      "cells": [{"key": "en|expert", "value": "{0} is back in. A good choice."}, {"key": "pt|expert", "value": "{0} volta a entrar. Boa escolha."}, {"key": "en|fun", "value": "{0} is back in. Good choice!"}, {"key": "pt|fun", "value": "{0} volta a entrar. Boa escolha!"}],
+      "lab": [{"key": "en|expert", "value": "{0} is back in. A good choice."}, {"key": "pt|expert", "value": "{0} volta a entrar. Boa escolha."}, {"key": "en|fun", "value": "{0} is back in. Good choice!"}, {"key": "pt|fun", "value": "{0} volta a entrar. Boa escolha!"}]
+    },
+    {
+      "key": "vt_say_last",
+      "owner": "exp:time",
+      "where": "Azu's balloon at the last place in.",
+      "cells": [{"key": "en|expert", "value": "Let us keep at least one place, or there is no tour."}, {"key": "pt|expert", "value": "Vamos ficar com pelo menos um lugar, senão não há visita."}, {"key": "en|fun", "value": "Let's keep at least one place, or there's no tour!"}, {"key": "pt|fun", "value": "Vamos ficar com pelo menos um lugar, senão não há visita!"}],
+      "lab": [{"key": "en|expert", "value": "Let us keep at least one place, or there is no tour."}, {"key": "pt|expert", "value": "Vamos ficar com pelo menos um lugar, senão não há visita."}, {"key": "en|fun", "value": "Let's keep at least one place, or there's no tour!"}, {"key": "pt|fun", "value": "Vamos ficar com pelo menos um lugar, senão não há visita!"}]
+    },
+    {
+      "key": "vt_left_less",
+      "owner": "exp:time",
+      "where": "During a tour, less time: only the places still to come lose blocks. A new voice line.",
+      "cells": [{"key": "en|expert", "value": "Less time? No problem. I will keep the best of every place still to come."}, {"key": "pt|expert", "value": "Menos tempo? Sem problema. Guardo o melhor de cada lugar que falta."}, {"key": "en|fun", "value": "Less time? No problem! I'll keep the best of every place still to come."}, {"key": "pt|fun", "value": "Menos tempo? Não faz mal! Guardo o melhor de cada lugar que falta."}],
+      "lab": [{"key": "en|expert", "value": "Less time? No problem. I will keep the best of every place still to come."}, {"key": "pt|expert", "value": "Menos tempo? Sem problema. Guardo o melhor de cada lugar que falta."}, {"key": "en|fun", "value": "Less time? No problem! I'll keep the best of every place still to come."}, {"key": "pt|fun", "value": "Menos tempo? Não faz mal! Guardo o melhor de cada lugar que falta."}]
+    },
+    {
+      "key": "vt_left_more",
+      "owner": "exp:time",
+      "where": "During a tour, more time: the places still to come gain blocks. A new voice line.",
+      "cells": [{"key": "en|expert", "value": "More time? Wonderful. The places ahead will get their whole story."}, {"key": "pt|expert", "value": "Mais tempo? Que bom. Os próximos lugares vão ter a história toda."}, {"key": "en|fun", "value": "More time? Wonderful! The places ahead will get their whole story."}, {"key": "pt|fun", "value": "Mais tempo? Que bom! Os próximos lugares vão ter a história toda."}],
+      "lab": [{"key": "en|expert", "value": "More time? Wonderful. The places ahead will get their whole story."}, {"key": "pt|expert", "value": "Mais tempo? Que bom. Os próximos lugares vão ter a história toda."}, {"key": "en|fun", "value": "More time? Wonderful! The places ahead will get their whole story."}, {"key": "pt|fun", "value": "Mais tempo? Que bom! Os próximos lugares vão ter a história toda."}]
+    },
+    {
+      "key": "vt_over",
+      "owner": "exp:time",
+      "where": "Past the time the visitor picked, once a place at a place's end, information only (Expert: {0} the minutes past). A new voice line.",
+      "cells": [{"key": "en|expert", "value": "We're about {0} minutes past the time you picked, and that's fine. If you need to hurry, you can change the time left."}, {"key": "pt|expert", "value": "Já passámos cerca de {0} minutos do tempo que escolheu, e não faz mal. Se precisar de se apressar, pode mudar o tempo que falta."}, {"key": "en|fun", "value": "We're taking our time, and that's great! Tap here if you need to go faster."}, {"key": "pt|fun", "value": "Estamos a ir com calma, e isso é ótimo! Toca aqui se precisares de ir mais depressa."}],
+      "lab": [{"key": "en|expert", "value": "We're about {0} minutes past the time you picked, and that's fine. If you need to hurry, you can change the time left."}, {"key": "pt|expert", "value": "Já passámos cerca de {0} minutos do tempo que escolheu, e não faz mal. Se precisar de se apressar, pode mudar o tempo que falta."}, {"key": "en|fun", "value": "We're taking our time, and that's great! Tap here if you need to go faster."}, {"key": "pt|fun", "value": "Estamos a ir com calma, e isso é ótimo! Toca aqui se precisares de ir mais depressa."}]
+    }
+  ]
+}

@@ -292,7 +292,7 @@ namespace TileStories.Editor.Tests
                 else if (f.FieldType == typeof(List<string>)) edits.Add((f.Name, s => f.SetValue(s, new List<string> { "pt", "en", "es" })));
                 else if (f.FieldType == typeof(WallLanguages)) edits.Add((f.Name, s => f.SetValue(s, WallLanguageRule.Of("pt", "en", "es"))));
                 else if (f.FieldType == typeof(List<BlockKindSetting>)) edits.Add((f.Name, s => s.kinds.Add(new BlockKindSetting { kind = "header", default_variant = "compact" })));
-                else if (f.FieldType == typeof(List<CardStringEntry>)) edits.Add((f.Name, s => POIEditorToolWindow.SetCardTextOverride(s, CardStrings.Keys.Close, "pt", "Sair")));
+                else if (f.FieldType == typeof(List<WordEntry>)) edits.Add((f.Name, s => s.strings.Add(new WordEntry { key = CardStrings.Keys.Close, cells = { new ScopeCell("pt", "Sair") } })));
                 else if (f.FieldType == typeof(List<GlossaryEntry>)) edits.Add((f.Name, s => s.glossary.Add(new GlossaryEntry { term = "keep" })));
                 else if (f.FieldType == typeof(List<BlockTemplateData>))
                     edits.Add((f.Name, s => s.block_templates.Add(new BlockTemplateData { key = "template_9", name = "Kept", block = new BlockInstanceData { kind = "story" } })));
@@ -385,31 +385,45 @@ namespace TileStories.Editor.Tests
             }
         }
 
-        // ---------------- Card Texts ----------------
+        // ---------------- Texts check (8.3) ----------------
 
+        // The read-only list: a line per language (words n of m), then each word with no text by its place; it writes nothing
         [UnityTest]
-        public IEnumerator CardTexts_ARowPerFrameworkText_RealTypingMakesTheWallsWording_AndCtrlZTakesItBack()
+        public IEnumerator TextsCheck_CountsTheWordsPerLanguage_ListsEachWordWithNoTextByItsPlace_AndWritesNothing()
         {
             _window = new PoiEditorWindowHost(ShippedConfig(), "_showCardTexts");
             OpenTab("words");
             yield return _window.WaitForRepaint();
-            foreach (string key in CardStrings.Keys.All)
-                foreach (string lang in new[] { "en", "pt" })
-                    _window.RectOf("Card text " + key + " " + lang + "#0");
-            Assert.IsFalse(_window.Unsaved, "drawing the rows writes nothing");
-            CollectionAssert.IsEmpty(_window.Config.card_settings.strings, "precondition: the shipped wall keeps the framework's wording");
+            var check = _window.Editor.TextsCheck();
+            CollectionAssert.AreEqual(new[] { "EN", "PT" }, check.Counts.Select(c => c.Split(' ')[0]).ToArray(), "one line per language of the wall");
+            // - one word is empty by the Lab's own design (the show's opening line: Expert has none), in each language
+            foreach (string line in check.Counts)
+            {
+                var m = System.Text.RegularExpressions.Regex.Match(line, @"^[A-Z]{2} \u00B7 words (\d+) of (\d+)$");
+                Assert.IsTrue(m.Success, line);
+                Assert.AreEqual(int.Parse(m.Groups[2].Value) - 1, int.Parse(m.Groups[1].Value), line + ": every word but one has its text");
+            }
+            Assert.AreEqual(2, check.Missing.Count, "the one word with no text for Expert, in English and in Portuguese: " + string.Join(" / ", check.Missing));
+            foreach (string line in check.Missing)
+            {
+                StringAssert.StartsWith("Stories" + TextsCheckList.Sep, line);
+                StringAssert.IsMatch(@" \u00B7 (EN|PT) \u00B7 \w+$", line, "the language, then the audience by its name");
+            }
+            _window.RectOf("Texts check#0");
+            Assert.IsFalse(_window.Unsaved, "drawing the list writes nothing");
 
-            yield return _window.ReplaceText("Card text close pt#0", "Sair");
-            yield return _window.ClickAway();
-            var s = _window.Config.card_settings;
-            Assert.AreEqual("Sair", POIEditorToolWindow.CardTextOverride(s, CardStrings.Keys.Close, "pt"), "real typing wrote the wall's wording");
-            Assert.AreEqual("", POIEditorToolWindow.CardTextOverride(s, CardStrings.Keys.Close, "en"), "the other language stays the framework's");
-            var framework = POIEditorToolWindow.FrameworkCardStrings().Entries();
-            Assert.AreEqual("Sair", new CardStrings(framework, null, s.strings, "pt", "en").Get(CardStrings.Keys.Close), "the card reads it");
-            Assert.AreEqual("Close", new CardStrings(framework, null, s.strings, "en", "en").Get(CardStrings.Keys.Close));
-
-            yield return _window.PressUndo();
-            CollectionAssert.IsEmpty(_window.Config.card_settings.strings, "one Ctrl+Z: back to the framework's wording, no empty row left");
+            // - a language nobody wrote a word in: every word is missing there, named by its place, never by a key
+            _window.Config.card_settings.langs = WallLanguageRule.Of("en", "pt", "es");
+            yield return _window.WaitForRepaint();
+            var spanish = _window.Editor.TextsCheck();
+            Assert.AreNotSame(check, spanish, "the list is built again when the wall's languages change");
+            StringAssert.StartsWith("ES \u00B7 words 0 of ", spanish.Counts[2]);
+            Assert.Greater(spanish.MissingCells, 1700, "every word, in the new language");
+            foreach (string line in spanish.Missing) StringAssert.Contains(TextsCheckList.Sep, line);
+            Assert.AreEqual(check.Missing.Count, spanish.Missing.Count(l => !l.Contains(TextsCheckList.Dot + "ES")), "every new line is a Spanish one");
+            Assert.IsTrue(spanish.Missing.Any(l => l.StartsWith("Card" + TextsCheckList.Sep)), "by domain");
+            Assert.IsFalse(spanish.Missing.Any(l => l.Contains(CardStrings.Keys.FunFactLabel) || l.Contains("s5top")), "a word is named by where it shows: no key, no part id");
+            Assert.IsFalse(_window.Unsaved, "still nothing written by the list");
         }
 
         // ---------------- Block Library ----------------

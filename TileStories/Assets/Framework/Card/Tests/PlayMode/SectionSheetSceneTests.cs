@@ -157,8 +157,7 @@ namespace TileStories.Tests
         {
             CardHost.Of(Session).CardSettings.langs = WallLanguageRule.Of(language, language == "en" ? "pt" : "en");
             yield return Open("painting");
-            var table = AssetDatabase.LoadAssetAtPath<CardStringTable>(FrameworkPaths.CardStrings).Entries();
-            var words = new CardStrings(table, null, null, language, "en");
+            var words = new CardStrings(AppWords.Table, language, AppWords.Audience);
             foreach (var sheet in Shown)
             {
                 var opener = sheet.Opener;

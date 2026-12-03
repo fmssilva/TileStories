@@ -18,13 +18,12 @@ namespace TileStories.Card
         [SerializeField] private StyleSheet tokens;
         [SerializeField] private StyleSheet cardStyle;
         [SerializeField] private StyleSheet[] blockStyles;
-        [SerializeField] private CardStringTable strings;
         // Off in a scene where another harness steps its own list over this card (the navigation gallery): this one then shows nothing
         // by itself and leaves the arrow keys alone
         [SerializeField] private bool stepsBlockEntries = true;
 
-        // The framework string table the gallery card reads (tests resolve default texts through it)
-        public CardStringTable StringTable => strings;
+        // The words the gallery card reads: the app's table (the framework's word files), under each fabricated wall's own wording
+        public WordTable Words => AppWords.Table;
 
         // The block stylesheets this harness adds (the same list as the wall scene's PoiCardHost; a test checks both)
         public System.Collections.Generic.IReadOnlyList<StyleSheet> BlockStyles => blockStyles ?? System.Array.Empty<StyleSheet>();
@@ -42,10 +41,10 @@ namespace TileStories.Card
         public ICardEvents Events { get; set; } = new LogCardEvents();
         // The services the gallery card's blocks may ask for: the app's shared registry, like the wall's card (a test hands its own)
         public CardServices Services { get; set; } = CardServices.Shared;
-        // The app's own card words, like the wall's card (a test hands its own)
-        public CardStringSources StringSources { get; set; } = CardStringSources.Shared;
         // The visitor's language for the next ShowPoi (Phase A shows one language at a time; English unless a test says otherwise)
         public string Language { get; set; } = "en";
+        // The audience the gallery card's words are read for (the framework's first)
+        public string Audience { get; set; } = "expert";
         // The languages the gallery wall offers (null = the gallery's own wall: English only, so no language chip). The chip's tests set two
         public System.Collections.Generic.IReadOnlyList<string> Languages { get; set; }
 
@@ -186,7 +185,7 @@ namespace TileStories.Card
                 MarkerLook = MarkerVisualSettings.Resolve(wall, null), Media = Media, State = State, Events = Events, Services = Services,
                 Audio = AudioService, Video = VideoService, Preview = PreviewService, ArPlacement = ArPlacementService,
             };
-            var context = CardContextBuilder.Build(hostParts, poi, wall, settings, Language, strings != null ? strings.Entries() : null, StringSources.Entries());
+            var context = CardContextBuilder.Build(hostParts, poi, wall, settings, Language, Words, Audience);
             Sheet.Hide();
             Sheet.Show(stack.Entries, context, SheetStopRule.Stop.Peek, settings.container.half_max_ratio);
             Sheet.SetStop(stop);

@@ -21,8 +21,6 @@ namespace TileStories.WallTime
         [SerializeField] private UIDocument document;
         [Tooltip("The wall whose clock the control moves.")]
         [SerializeField] private WallSession wallSession;
-        [Tooltip("The framework's words table (CardStrings): the control's labels.")]
-        [SerializeField] private CardStringTable words;
         [Tooltip("The control's look, written with the theme's --ts-* tokens.")]
         [SerializeField] private StyleSheet styleSheet;
 
@@ -258,8 +256,7 @@ namespace TileStories.WallTime
 
         private void Touch() => _lastTouch = Time.realtimeSinceStartup;
 
-        private string Word(string key) =>
-            new CardStrings(words != null ? words.Entries() : null, null, null, _language, "en").Get(key);
+        private string Word(string key) => AppWords.Table.Get(key, _language, AppWords.Audience);
 
         private static Button Chip(string name, string text, System.Action onClick)
         {

@@ -216,18 +216,21 @@ namespace TileStories.Editor.Tests
                 string headingBefore = sheet.Stack.HeadingOf(mapView).text;
                 yield return Shot("LiveEdit_1_before");
 
-                // - the window the developer edits in: the shipped config (what the scene runs), Detail Card > Card Texts open
+                // - the window the developer edits in: the shipped config (what the scene runs), 8.3 Texts check open
                 var config = ShippedConfig();
                 _window = new PoiEditorWindowHost(config, "_showCardTexts");
                 OpenTab("words");
                 yield return _window.WaitForRepaint();
 
-                // 1. real typing in Card Texts: the close button's wording changes on the open card
-                yield return _window.ReplaceText("Card text close en#0", "Dismiss");
-                yield return _window.ClickAway();
+                // 1. the wall's own wording of a word (no word box yet: the window's own edit path, one undo step): the close button's
+                //    wording changes on the open card
+                System.Action reword = () => _window.Config.card_settings.strings.Add(new WordEntry { key = CardStrings.Keys.Close, cells = { new ScopeCell("en", "Dismiss") } });
+                typeof(POIEditorToolWindow).GetMethod("ApplyPopupEdit", Instance).Invoke(_window.Editor, new object[] { reword });
+                yield return _window.WaitForRepaint();
                 yield return Frames(10);
-                Assert.AreEqual("Dismiss", CardStringTableChecks.WallWording(_window.Config.card_settings, CardStrings.Keys.Close, "en"), "the window's own config holds the typed wording");
-                Assert.AreEqual("Dismiss", CardStringTableChecks.WallWording(CardHost.Of(session).CardSettings, CardStrings.Keys.Close, "en"), "the running wall holds it (the push reached WallSession)");
+                System.Func<CardSettings, string> wording = s => s.strings.FirstOrDefault(w => w.key == CardStrings.Keys.Close)?.cells.FirstOrDefault(c => c.key == "en")?.value ?? "";
+                Assert.AreEqual("Dismiss", wording(_window.Config.card_settings), "the window's own config holds the wording");
+                Assert.AreEqual("Dismiss", wording(CardHost.Of(session).CardSettings), "the running wall holds it (the push reached WallSession)");
                 Assert.AreEqual("Dismiss", sheet.CloseButton.tooltip, "the typed wording reached the open card (" + closeBefore + " -> Dismiss)");
                 Assert.AreEqual(SheetStopRule.Stop.Full, sheet.Stop, "the card kept its stop");
                 Assert.AreEqual(scrolled, sheet.Stack.Scroll.scrollOffset.y, 2f, "and its scroll");

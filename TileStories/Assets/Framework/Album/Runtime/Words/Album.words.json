@@ -1,0 +1,721 @@
+{
+  "format": "words",
+  "version": 1,
+  "domain": "Album",
+  "words": [
+    {
+      "key": "te_title",
+      "owner": "s7end",
+      "where": "The What next? panel's name: its small pill when minimal, and the ✦ menu's item that brings it back (round 17c).",
+      "cells": [{"key": "en", "value": "What next?"}, {"key": "pt", "value": "O que fazer a seguir?"}],
+      "lab": [{"key": "en", "value": "What next?"}, {"key": "pt", "value": "O que fazer a seguir?"}]
+    },
+    {
+      "key": "te_paused",
+      "owner": "s7end",
+      "where": "The panel's header when it opens from the Stop bar's What next? ({0} the step, {1} the tour's steps; round 17c, the developer).",
+      "cells": [{"key": "en", "value": "Tour paused · step {0} of {1}"}, {"key": "pt", "value": "Visita em pausa · passo {0} de {1}"}],
+      "lab": [{"key": "en", "value": "Tour paused · step {0} of {1}"}, {"key": "pt", "value": "Visita em pausa · passo {0} de {1}"}]
+    },
+    {
+      "key": "te_done",
+      "owner": "s7end",
+      "where": "The panel's header after a tour ({0} its length, “2 min”; round 17c).",
+      "cells": [{"key": "en", "value": "Tour complete · {0}"}, {"key": "pt", "value": "Visita concluída · {0}"}],
+      "lab": [{"key": "en", "value": "Tour complete · {0}"}, {"key": "pt", "value": "Visita concluída · {0}"}]
+    },
+    {
+      "key": "te_done_short",
+      "owner": "s7end",
+      "where": "The panel's header after a tour under 2 minutes (round 17c).",
+      "cells": [{"key": "en", "value": "Short tour complete"}, {"key": "pt", "value": "Visita curta concluída"}],
+      "lab": [{"key": "en", "value": "Short tour complete"}, {"key": "pt", "value": "Visita curta concluída"}]
+    },
+    {
+      "key": "te_score",
+      "owner": "s7end",
+      "where": "Beside the header's star when the quiz was played ({0} right, {1} questions; round 17c).",
+      "cells": [{"key": "en", "value": "{0} of {1}"}, {"key": "pt", "value": "{0} de {1}"}],
+      "lab": [{"key": "en", "value": "{0} of {1}"}, {"key": "pt", "value": "{0} de {1}"}]
+    },
+    {
+      "key": "te_ask_ph",
+      "owner": "s7end",
+      "where": "The panel's question field ({point} the point's name; round 17c).",
+      "cells": [{"key": "en", "value": "Ask about {point}…"}, {"key": "pt", "value": "Pergunte sobre {point}…"}],
+      "lab": [{"key": "en", "value": "Ask about {point}…"}, {"key": "pt", "value": "Pergunte sobre {point}…"}]
+    },
+    {
+      "key": "te_mic",
+      "owner": "s7end",
+      "where": "The panel's microphone button, read by screen readers (round 17c).",
+      "cells": [{"key": "en", "value": "Ask by voice"}, {"key": "pt", "value": "Perguntar por voz"}],
+      "lab": [{"key": "en", "value": "Ask by voice"}, {"key": "pt", "value": "Perguntar por voz"}]
+    },
+    {
+      "key": "te_qs",
+      "owner": "s7end",
+      "where": "The suggested questions' row, read by screen readers (round 17c).",
+      "cells": [{"key": "en", "value": "Questions you could ask"}, {"key": "pt", "value": "Perguntas que pode fazer"}],
+      "lab": [{"key": "en", "value": "Questions you could ask"}, {"key": "pt", "value": "Perguntas que pode fazer"}]
+    },
+    {
+      "key": "te_near",
+      "owner": "s7end",
+      "where": "The nearby points' row, read by screen readers (round 17c).",
+      "cells": [{"key": "en", "value": "Explore nearby"}, {"key": "pt", "value": "Explorar por perto"}],
+      "lab": [{"key": "en", "value": "Explore nearby"}, {"key": "pt", "value": "Explorar por perto"}]
+    },
+    {
+      "key": "te_min",
+      "owner": "s7end",
+      "where": "The panel's chevron, read by screen readers: makes it the small pill (round 17c).",
+      "cells": [{"key": "en", "value": "Make it smaller"}, {"key": "pt", "value": "Reduzir"}],
+      "lab": [{"key": "en", "value": "Make it smaller"}, {"key": "pt", "value": "Reduzir"}]
+    },
+    {
+      "key": "te_close",
+      "owner": "s7end",
+      "where": "The pill's ×, read by screen readers: closes What next? (round 17c).",
+      "cells": [{"key": "en", "value": "Close"}, {"key": "pt", "value": "Fechar"}],
+      "lab": [{"key": "en", "value": "Close"}, {"key": "pt", "value": "Fechar"}]
+    },
+    {
+      "key": "te_again",
+      "owner": "s7end",
+      "where": "Small actions: the tour from its start (round 17c).",
+      "cells": [{"key": "en", "value": "Start again"}, {"key": "pt", "value": "Começar de novo"}],
+      "lab": [{"key": "en", "value": "Start again"}, {"key": "pt", "value": "Começar de novo"}]
+    },
+    {
+      "key": "te_quiz",
+      "owner": "s7end",
+      "where": "Small actions: the card's quiz, while it is not played (round 17c).",
+      "cells": [{"key": "en", "value": "Play the quiz"}, {"key": "pt", "value": "Fazer o quiz"}],
+      "lab": [{"key": "en", "value": "Play the quiz"}, {"key": "pt", "value": "Fazer o quiz"}]
+    },
+    {
+      "key": "te_done_btn",
+      "owner": "s7end",
+      "where": "Small actions: closes the panel; the ✦ menu offers What next? until the visitor leaves the point (round 17c).",
+      "cells": [{"key": "en", "value": "Done"}, {"key": "pt", "value": "Concluído"}],
+      "lab": [{"key": "en", "value": "Done"}, {"key": "pt", "value": "Concluído"}]
+    },
+    {
+      "key": "te_why_palace",
+      "owner": "s7end",
+      "where": "A nearby card's reason: a point of the same palace (round 17c).",
+      "cells": [{"key": "en", "value": "Part of this palace"}, {"key": "pt", "value": "Parte deste paço"}],
+      "lab": [{"key": "en", "value": "Part of this palace"}, {"key": "pt", "value": "Parte deste paço"}]
+    },
+    {
+      "key": "te_why_square",
+      "owner": "s7end",
+      "where": "A nearby card's reason: a point on the same square (round 17c).",
+      "cells": [{"key": "en", "value": "On the same square"}, {"key": "pt", "value": "Na mesma praça"}],
+      "lab": [{"key": "en", "value": "On the same square"}, {"key": "pt", "value": "Na mesma praça"}]
+    },
+    {
+      "key": "te_why_near",
+      "owner": "s7end",
+      "where": "A nearby card's reason: among the nearest on the wall ({0} what it offers; round 17c).",
+      "cells": [{"key": "en", "value": "Nearby · {0}"}, {"key": "pt", "value": "Perto · {0}"}],
+      "lab": [{"key": "en", "value": "Nearby · {0}"}, {"key": "pt", "value": "Perto · {0}"}]
+    },
+    {
+      "key": "te_why_pick",
+      "owner": "s7end",
+      "where": "A nearby card's reason: the Editor's own pick for this point ({0} what it offers; round 17c).",
+      "cells": [{"key": "en", "value": "Recommended · {0}"}, {"key": "pt", "value": "Recomendado · {0}"}],
+      "lab": [{"key": "en", "value": "Recommended · {0}"}, {"key": "pt", "value": "Recomendado · {0}"}]
+    },
+    {
+      "key": "te_len",
+      "owner": "s7end",
+      "where": "What a nearby point offers: its tour ({0} its minutes; round 17c).",
+      "cells": [{"key": "en", "value": "{0} min tour"}, {"key": "pt", "value": "visita de {0} min"}],
+      "lab": [{"key": "en", "value": "{0} min tour"}, {"key": "pt", "value": "visita de {0} min"}]
+    },
+    {
+      "key": "te_len_short",
+      "owner": "s7end",
+      "where": "What a nearby point offers: a tour under 2 minutes (round 17c).",
+      "cells": [{"key": "en", "value": "short tour"}, {"key": "pt", "value": "visita curta"}],
+      "lab": [{"key": "en", "value": "short tour"}, {"key": "pt", "value": "visita curta"}]
+    },
+    {
+      "key": "te_len_view",
+      "owner": "s7end",
+      "where": "What a nearby point with no card offers: Ask about the view about it (round 17c); {name} the mascot's name.",
+      "cells": [{"key": "en", "value": "ask {name}"}, {"key": "pt", "value": "pergunte ao {name}"}],
+      "lab": [{"key": "en", "value": "ask {name}"}, {"key": "pt", "value": "pergunte ao {name}"}]
+    },
+    {
+      "key": "te_tq_heading",
+      "owner": "s7end",
+      "where": "A suggested question from a heading that asks (“What was inside”; {0} the heading, {point} the point's name; round 17c).",
+      "cells": [{"key": "en", "value": "{0} {point}?"}, {"key": "pt", "value": "{0} de {point}?"}],
+      "lab": [{"key": "en", "value": "{0} {point}?"}, {"key": "pt", "value": "{0} de {point}?"}]
+    },
+    {
+      "key": "te_tq_year",
+      "owner": "s7end",
+      "where": "A suggested question from a date of the card (a timeline's, a fact's; {0} the year; round 17c).",
+      "cells": [{"key": "en", "value": "What happened in {0}?"}, {"key": "pt", "value": "O que aconteceu em {0}?"}],
+      "lab": [{"key": "en", "value": "What happened in {0}?"}, {"key": "pt", "value": "O que aconteceu em {0}?"}]
+    },
+    {
+      "key": "te_tq_who",
+      "owner": "s7end",
+      "where": "A suggested question from a king or queen the card names ({0} the name; round 17c).",
+      "cells": [{"key": "en", "value": "Who was {0}?"}, {"key": "pt", "value": "Quem foi {0}?"}],
+      "lab": [{"key": "en", "value": "Who was {0}?"}, {"key": "pt", "value": "Quem foi {0}?"}]
+    },
+    {
+      "key": "te_tq_more",
+      "owner": "s7end",
+      "where": "A suggested question from a heading or a name of the card ({0} it; round 17c).",
+      "cells": [{"key": "en", "value": "Tell me about {0}"}, {"key": "pt", "value": "Fale-me de {0}"}],
+      "lab": [{"key": "en", "value": "Tell me about {0}"}, {"key": "pt", "value": "Fale-me de {0}"}]
+    },
+    {
+      "key": "al_story",
+      "owner": "ap:album",
+      "where": "A completed set's button (round P10.5, G7): Azu tells the set's story (Places › Zones).",
+      "cells": [{"key": "en", "value": "Hear the set's story"}, {"key": "pt", "value": "Ouvir a história do conjunto"}],
+      "lab": [{"key": "en", "value": "Hear the set's story"}, {"key": "pt", "value": "Ouvir a história do conjunto"}]
+    },
+    {
+      "key": "al_set_done",
+      "owner": "ap:album",
+      "where": "A completed set's badge (round P10.5).",
+      "cells": [{"key": "en", "value": "Complete!"}, {"key": "pt", "value": "Completo!"}],
+      "lab": [{"key": "en", "value": "Complete!"}, {"key": "pt", "value": "Completo!"}]
+    },
+    {
+      "key": "cap_city",
+      "owner": "ap:capture",
+      "where": "round 80 % · The map (M11): the visit card's To see in the city heading.",
+      "cells": [{"key": "en", "value": "To see in the city"}, {"key": "pt", "value": "Para ver na cidade"}],
+      "lab": [{"key": "en", "value": "To see in the city"}, {"key": "pt", "value": "Para ver na cidade"}]
+    },
+    {
+      "key": "cap_stamp",
+      "owner": "ap:capture",
+      "where": "round 80 % · Play and extras: G6: the postcard's postmark ({0}: the wall's year as its stop says it).",
+      "cells": [{"key": "en", "value": "Lisbon · {0}"}, {"key": "pt", "value": "Lisboa · {0}"}],
+      "lab": [{"key": "en", "value": "Lisbon · {0}"}, {"key": "pt", "value": "Lisboa · {0}"}]
+    },
+    {
+      "key": "cap_stamp_day",
+      "owner": "ap:capture",
+      "where": "round 80 % · Play and extras: G6: the postcard's postmark away from the morning ({0} the year, {1} the time of day).",
+      "cells": [{"key": "en", "value": "Lisbon at {1} · {0}"}, {"key": "pt", "value": "Lisboa ao {1} · {0}"}],
+      "lab": [{"key": "en", "value": "Lisbon at {1} · {0}"}, {"key": "pt", "value": "Lisboa ao {1} · {0}"}]
+    },
+    {
+      "key": "cap_offer",
+      "owner": "ap:capture",
+      "where": "Capture and share (round P10.10, E6, E7): the photo's offer at the route's end, after the finale (once a visit). Fun's words here, Expert's its own. A voice line.",
+      "cells": [{"key": "en|expert", "value": "Before you go, would you like a postcard of the wall? I'll wave from the ledge."}, {"key": "pt|expert", "value": "Antes de ir, quer um postal da parede? Eu aceno da beira."}, {"key": "en|fun", "value": "What a walk! Shall we make a postcard together? I'll hop up on the ledge and wave!"}, {"key": "pt|fun", "value": "Que passeio! Fazemos um postal juntos? Eu salto para a beira e aceno!"}],
+      "lab": [{"key": "en|expert", "value": "Before you go, would you like a postcard of the wall? I'll wave from the ledge."}, {"key": "pt|expert", "value": "Antes de ir, quer um postal da parede? Eu aceno da beira."}, {"key": "en|fun", "value": "What a walk! Shall we make a postcard together? I'll hop up on the ledge and wave!"}, {"key": "pt|fun", "value": "Que passeio! Fazemos um postal juntos? Eu salto para a beira e aceno!"}]
+    },
+    {
+      "key": "cap_pose_1",
+      "owner": "ap:capture",
+      "where": "Capture and share (round P10.10, E6, E7): Azu's line as the postcard is taken (a pose; one of three, never the same twice in a row). A voice line.",
+      "cells": [{"key": "en|expert", "value": "Hold still a moment… there we are."}, {"key": "pt|expert", "value": "Fique quieto um instante… cá está."}, {"key": "en|fun", "value": "Big smile! One, two, three… got it!"}, {"key": "pt|fun", "value": "Um sorriso enorme! Um, dois, três… já está!"}],
+      "lab": [{"key": "en|expert", "value": "Hold still a moment… there we are."}, {"key": "pt|expert", "value": "Fique quieto um instante… cá está."}, {"key": "en|fun", "value": "Big smile! One, two, three… got it!"}, {"key": "pt|fun", "value": "Um sorriso enorme! Um, dois, três… já está!"}]
+    },
+    {
+      "key": "cap_pose_2",
+      "owner": "ap:capture",
+      "where": "Capture and share (round P10.10, E6, E7): Azu's line as the postcard is taken (a pose). A voice line.",
+      "cells": [{"key": "en|expert", "value": "A fine view to take home."}, {"key": "pt|expert", "value": "Uma bela vista para levar consigo."}, {"key": "en|fun", "value": "Look at us! That one's going on the fridge."}, {"key": "pt|fun", "value": "Olha para nós! Esta vai para o frigorífico."}],
+      "lab": [{"key": "en|expert", "value": "A fine view to take home."}, {"key": "pt|expert", "value": "Uma bela vista para levar consigo."}, {"key": "en|fun", "value": "Look at us! That one's going on the fridge."}, {"key": "pt|fun", "value": "Olha para nós! Esta vai para o frigorífico."}]
+    },
+    {
+      "key": "cap_pose_3",
+      "owner": "ap:capture",
+      "where": "Capture and share (round P10.10, E6, E7): Azu's line as the postcard is taken (a pose). A voice line.",
+      "cells": [{"key": "en|expert", "value": "There: the wall, the light, and a small blue friend."}, {"key": "pt|expert", "value": "Pronto: a parede, a luz e um pequeno amigo azul."}, {"key": "en|fun", "value": "Everybody say “azulejo”!"}, {"key": "pt|fun", "value": "Todos a dizer “azulejo”!"}],
+      "lab": [{"key": "en|expert", "value": "There: the wall, the light, and a small blue friend."}, {"key": "pt|expert", "value": "Pronto: a parede, a luz e um pequeno amigo azul."}, {"key": "en|fun", "value": "Everybody say “azulejo”!"}, {"key": "pt|fun", "value": "Todos a dizer “azulejo”!"}]
+    },
+    {
+      "key": "cap_selfie_honest",
+      "owner": "ap:capture",
+      "where": "Capture and share (round P10.10, E6, E7): the selfie's honesty line: the front camera cannot see the wall, so the panel is added (a composite). A voice line.",
+      "cells": [{"key": "en|expert", "value": "Your front camera can't see the wall, so this is a composite: I've placed the panel behind you."}, {"key": "pt|expert", "value": "A câmara da frente não vê a parede, por isso isto é uma montagem: pus o painel atrás de si."}, {"key": "en|fun", "value": "Your camera can't see the wall from this side, so I've put the panel behind you, like a big sticker!"}, {"key": "pt|fun", "value": "A tua câmara não vê a parede deste lado, por isso pus o painel atrás de ti, como um autocolante gigante!"}],
+      "lab": [{"key": "en|expert", "value": "Your front camera can't see the wall, so this is a composite: I've placed the panel behind you."}, {"key": "pt|expert", "value": "A câmara da frente não vê a parede, por isso isto é uma montagem: pus o painel atrás de si."}, {"key": "en|fun", "value": "Your camera can't see the wall from this side, so I've put the panel behind you, like a big sticker!"}, {"key": "pt|fun", "value": "A tua câmara não vê a parede deste lado, por isso pus o painel atrás de ti, como um autocolante gigante!"}]
+    },
+    {
+      "key": "cap_card_line",
+      "owner": "ap:capture",
+      "where": "Capture and share (round P10.10, E6, E7): Azu's line as the visit card opens. A voice line.",
+      "cells": [{"key": "en|expert", "value": "Your visit card: the path you walked along the wall, and what you saw on the way."}, {"key": "pt|expert", "value": "O seu cartão da visita: o caminho que fez ao longo da parede e o que viu pelo caminho."}, {"key": "en|fun", "value": "Here's your visit card: every place you saw, on the very path you walked!"}, {"key": "pt|fun", "value": "Aqui está o teu cartão da visita: todos os lugares que viste, pelo caminho que fizeste!"}],
+      "lab": [{"key": "en|expert", "value": "Your visit card: the path you walked along the wall, and what you saw on the way."}, {"key": "pt|expert", "value": "O seu cartão da visita: o caminho que fez ao longo da parede e o que viu pelo caminho."}, {"key": "en|fun", "value": "Here's your visit card: every place you saw, on the very path you walked!"}, {"key": "pt|fun", "value": "Aqui está o teu cartão da visita: todos os lugares que viste, pelo caminho que fizeste!"}]
+    },
+    {
+      "key": "cap_share_line",
+      "owner": "ap:capture",
+      "where": "Capture and share (round P10.10, E6, E7): Azu's line on the share step. A voice line.",
+      "cells": [{"key": "en|expert", "value": "It's yours to keep or to send. Nothing leaves your phone unless you share it."}, {"key": "pt|expert", "value": "É seu, para guardar ou enviar. Nada sai do seu telemóvel sem que o partilhe."}, {"key": "en|fun", "value": "Send it to someone who'd love this wall!"}, {"key": "pt|fun", "value": "Manda-o a alguém que ia adorar esta parede!"}],
+      "lab": [{"key": "en|expert", "value": "It's yours to keep or to send. Nothing leaves your phone unless you share it."}, {"key": "pt|expert", "value": "É seu, para guardar ou enviar. Nada sai do seu telemóvel sem que o partilhe."}, {"key": "en|fun", "value": "Send it to someone who'd love this wall!"}, {"key": "pt|fun", "value": "Manda-o a alguém que ia adorar esta parede!"}]
+    },
+    {
+      "key": "cap_row",
+      "owner": "ap:capture",
+      "where": "Capture and share (round P10.10, E6, E7): What next?'s keepsakes row: its eyebrow.",
+      "cells": [{"key": "en", "value": "To keep"}, {"key": "pt", "value": "Para guardar"}],
+      "lab": [{"key": "en", "value": "To keep"}, {"key": "pt", "value": "Para guardar"}]
+    },
+    {
+      "key": "cap_postcard",
+      "owner": "ap:capture",
+      "where": "Capture and share (round P10.10, E6, E7): the keepsakes row's chip: the postcard (the back camera's frame, frozen).",
+      "cells": [{"key": "en", "value": "A postcard"}, {"key": "pt", "value": "Um postal"}],
+      "lab": [{"key": "en", "value": "A postcard"}, {"key": "pt", "value": "Um postal"}]
+    },
+    {
+      "key": "cap_selfie",
+      "owner": "ap:capture",
+      "where": "Capture and share (round P10.10, E6, E7): the keepsakes row's chip, and the sheet's button: the selfie composite ({name}: the mascot's name).",
+      "cells": [{"key": "en", "value": "A selfie with {name}"}, {"key": "pt", "value": "Uma selfie com {name}"}],
+      "lab": [{"key": "en", "value": "A selfie with {name}"}, {"key": "pt", "value": "Uma selfie com {name}"}]
+    },
+    {
+      "key": "cap_card",
+      "owner": "ap:capture",
+      "where": "Capture and share (round P10.10, E6, E7): the keepsakes row's chip, and the sheet's button: the visit card.",
+      "cells": [{"key": "en", "value": "Your visit card"}, {"key": "pt", "value": "O seu cartão da visita"}],
+      "lab": [{"key": "en", "value": "Your visit card"}, {"key": "pt", "value": "O seu cartão da visita"}]
+    },
+    {
+      "key": "cap_not_now",
+      "owner": "ap:capture",
+      "where": "Capture and share (round P10.10, E6, E7): the offer's chip that closes it (the row stays in What next?).",
+      "cells": [{"key": "en", "value": "Not now"}, {"key": "pt", "value": "Agora não"}],
+      "lab": [{"key": "en", "value": "Not now"}, {"key": "pt", "value": "Agora não"}]
+    },
+    {
+      "key": "cap_t_postcard",
+      "owner": "ap:capture",
+      "where": "Capture and share (round P10.10, E6, E7): the sheet's title over the postcard.",
+      "cells": [{"key": "en", "value": "Your postcard"}, {"key": "pt", "value": "O seu postal"}],
+      "lab": [{"key": "en", "value": "Your postcard"}, {"key": "pt", "value": "O seu postal"}]
+    },
+    {
+      "key": "cap_t_selfie",
+      "owner": "ap:capture",
+      "where": "Capture and share (round P10.10, E6, E7): the sheet's title over the selfie ({name}: the mascot's name).",
+      "cells": [{"key": "en", "value": "Your selfie with {name}"}, {"key": "pt", "value": "A sua selfie com {name}"}],
+      "lab": [{"key": "en", "value": "Your selfie with {name}"}, {"key": "pt", "value": "A sua selfie com {name}"}]
+    },
+    {
+      "key": "cap_t_card",
+      "owner": "ap:capture",
+      "where": "Capture and share (round P10.10, E6, E7): the sheet's title over the visit card.",
+      "cells": [{"key": "en", "value": "Your visit card"}, {"key": "pt", "value": "O seu cartão da visita"}],
+      "lab": [{"key": "en", "value": "Your visit card"}, {"key": "pt", "value": "O seu cartão da visita"}]
+    },
+    {
+      "key": "cap_share",
+      "owner": "ap:capture",
+      "where": "Capture and share (round P10.10, E6, E7): the sheet's main button: the phone's share sheet (the postcard, the selfie or the visit card as a picture).",
+      "cells": [{"key": "en", "value": "Share"}, {"key": "pt", "value": "Partilhar"}],
+      "lab": [{"key": "en", "value": "Share"}, {"key": "pt", "value": "Partilhar"}]
+    },
+    {
+      "key": "cap_close",
+      "owner": "ap:capture",
+      "where": "Capture and share (round P10.10, E6, E7): the sheet's close button (for a screen reader).",
+      "cells": [{"key": "en", "value": "Close"}, {"key": "pt", "value": "Fechar"}],
+      "lab": [{"key": "en", "value": "Close"}, {"key": "pt", "value": "Fechar"}]
+    },
+    {
+      "key": "cap_shared",
+      "owner": "ap:capture",
+      "where": "Capture and share (round P10.10, E6, E7): the status line once the picture went to the share sheet.",
+      "cells": [{"key": "en", "value": "Sent to the share sheet"}, {"key": "pt", "value": "Enviado para a partilha"}],
+      "lab": [{"key": "en", "value": "Sent to the share sheet"}, {"key": "pt", "value": "Enviado para a partilha"}]
+    },
+    {
+      "key": "cap_saved",
+      "owner": "ap:capture",
+      "where": "Capture and share (round P10.10, E6, E7): the status line when the phone has no share sheet: the picture is saved instead.",
+      "cells": [{"key": "en", "value": "Saved to your downloads"}, {"key": "pt", "value": "Guardado nas transferências"}],
+      "lab": [{"key": "en", "value": "Saved to your downloads"}, {"key": "pt", "value": "Guardado nas transferências"}]
+    },
+    {
+      "key": "cap_composite",
+      "owner": "ap:capture",
+      "where": "Capture and share (round P10.10, E6, E7): the selfie's label on the picture itself: it is a composite.",
+      "cells": [{"key": "en", "value": "Composite · the panel added"}, {"key": "pt", "value": "Montagem · o painel acrescentado"}],
+      "lab": [{"key": "en", "value": "Composite · the panel added"}, {"key": "pt", "value": "Montagem · o painel acrescentado"}]
+    },
+    {
+      "key": "cap_finds",
+      "owner": "ap:capture",
+      "where": "Capture and share (round P10.10, E6, E7): Fun's sticker on the frame: the find count ({0}: places and details found).",
+      "cells": [{"key": "en", "value": "{0} finds!"}, {"key": "pt", "value": "{0} achados!"}],
+      "lab": [{"key": "en", "value": "{0} finds!"}, {"key": "pt", "value": "{0} achados!"}]
+    },
+    {
+      "key": "cap_wall",
+      "owner": "ap:capture",
+      "where": "Capture and share (round P10.10, E6, E7): the wall's name on the frame and the visit card.",
+      "cells": [{"key": "en", "value": "Lisbon before 1755"}, {"key": "pt", "value": "Lisboa antes de 1755"}],
+      "lab": [{"key": "en", "value": "Lisbon before 1755"}, {"key": "pt", "value": "Lisboa antes de 1755"}]
+    },
+    {
+      "key": "cap_credit",
+      "owner": "ap:capture",
+      "where": "Capture and share (round P10.10, E6, E7): the credit line, on every frame and the visit card (fixed: the artwork's rights, Library › 5.6).",
+      "cells": [{"key": "en", "value": "Grande Panorama de Lisboa, c. 1700 · Museu Nacional do Azulejo"}, {"key": "pt", "value": "Grande Panorama de Lisboa, c. 1700 · Museu Nacional do Azulejo"}],
+      "lab": [{"key": "en", "value": "Grande Panorama de Lisboa, c. 1700 · Museu Nacional do Azulejo"}, {"key": "pt", "value": "Grande Panorama de Lisboa, c. 1700 · Museu Nacional do Azulejo"}]
+    },
+    {
+      "key": "cap_places",
+      "owner": "ap:capture",
+      "where": "Capture and share (round P10.10, E6, E7): the visit card's places seen ({0} seen, {1} the wall's).",
+      "cells": [{"key": "en", "value": "{0} of {1} places"}, {"key": "pt", "value": "{0} de {1} lugares"}],
+      "lab": [{"key": "en", "value": "{0} of {1} places"}, {"key": "pt", "value": "{0} de {1} lugares"}]
+    },
+    {
+      "key": "cap_more",
+      "owner": "ap:capture",
+      "where": "Capture and share (round P10.10, E6, E7): the visit card: the places not listed ({0}).",
+      "cells": [{"key": "en", "value": "and {0} more"}, {"key": "pt", "value": "e mais {0}"}],
+      "lab": [{"key": "en", "value": "and {0} more"}, {"key": "pt", "value": "e mais {0}"}]
+    },
+    {
+      "key": "cap_stamps",
+      "owner": "ap:capture",
+      "where": "Capture and share (round P10.10, E6, E7): the visit card's stamps (Fun).",
+      "cells": [{"key": "en", "value": "Stamps"}, {"key": "pt", "value": "Carimbos"}],
+      "lab": [{"key": "en", "value": "Stamps"}, {"key": "pt", "value": "Carimbos"}]
+    },
+    {
+      "key": "cap_quiz",
+      "owner": "ap:capture",
+      "where": "Capture and share (round P10.10, E6, E7): the visit card's quiz score (Expert): its eyebrow.",
+      "cells": [{"key": "en", "value": "Quiz"}, {"key": "pt", "value": "Quiz"}],
+      "lab": [{"key": "en", "value": "Quiz"}, {"key": "pt", "value": "Quiz"}]
+    },
+    {
+      "key": "cap_quiz_of",
+      "owner": "ap:capture",
+      "where": "Capture and share (round P10.10, E6, E7): the visit card's quiz score: under the score.",
+      "cells": [{"key": "en", "value": "right answers"}, {"key": "pt", "value": "respostas certas"}],
+      "lab": [{"key": "en", "value": "right answers"}, {"key": "pt", "value": "respostas certas"}]
+    },
+    {
+      "key": "cap_stories",
+      "owner": "ap:capture",
+      "where": "Capture and share (round 80 % Stories, P8): the visit card's Your stories heading.",
+      "cells": [{"key": "en|expert", "value": "Your stories"}, {"key": "pt|expert", "value": "As suas histórias"}, {"key": "en|fun", "value": "Your stories"}, {"key": "pt|fun", "value": "As tuas histórias"}],
+      "lab": [{"key": "en|expert", "value": "Your stories"}, {"key": "pt|expert", "value": "As suas histórias"}, {"key": "en|fun", "value": "Your stories"}, {"key": "pt|fun", "value": "As tuas histórias"}]
+    },
+    {
+      "key": "cap_stories_n",
+      "owner": "ap:capture",
+      "where": "Capture and share (round 80 % Stories, P8): the visit card's stories heard ({0} heard, {1} the wall's).",
+      "cells": [{"key": "en|expert", "value": "You heard {0} of the wall's {1} stories"}, {"key": "pt|expert", "value": "Ouviu {0} das {1} histórias da parede"}, {"key": "en|fun", "value": "You heard {0} of the wall's {1} stories"}, {"key": "pt|fun", "value": "Ouviste {0} das {1} histórias da parede"}],
+      "lab": [{"key": "en|expert", "value": "You heard {0} of the wall's {1} stories"}, {"key": "pt|expert", "value": "Ouviu {0} das {1} histórias da parede"}, {"key": "en|fun", "value": "You heard {0} of the wall's {1} stories"}, {"key": "pt|fun", "value": "Ouviste {0} das {1} histórias da parede"}]
+    },
+    {
+      "key": "cap_path",
+      "owner": "ap:capture",
+      "where": "Capture and share (round P10.10, E6, E7): the visit card's strip: the legend of the path walked.",
+      "cells": [{"key": "en", "value": "Your path"}, {"key": "pt", "value": "O seu caminho"}],
+      "lab": [{"key": "en", "value": "Your path"}, {"key": "pt", "value": "O seu caminho"}]
+    },
+    {
+      "key": "cap_detour",
+      "owner": "ap:capture",
+      "where": "Capture and share (round P10.10, E6, E7): the visit card's strip: the legend of a detour.",
+      "cells": [{"key": "en", "value": "a detour"}, {"key": "pt", "value": "um desvio"}],
+      "lab": [{"key": "en", "value": "a detour"}, {"key": "pt", "value": "um desvio"}]
+    },
+    {
+      "key": "cap_alt_postcard",
+      "owner": "ap:capture",
+      "where": "Capture and share (round P10.10, E6, E7): the postcard's picture, for a screen reader ({name}: the mascot's name).",
+      "cells": [{"key": "en", "value": "A postcard of the wall, {name} waving from the ledge"}, {"key": "pt", "value": "Um postal da parede, com {name} a acenar da beira"}],
+      "lab": [{"key": "en", "value": "A postcard of the wall, {name} waving from the ledge"}, {"key": "pt", "value": "Um postal da parede, com {name} a acenar da beira"}]
+    },
+    {
+      "key": "cap_alt_selfie",
+      "owner": "ap:capture",
+      "where": "Capture and share (round P10.10, E6, E7): the selfie's picture, for a screen reader.",
+      "cells": [{"key": "en", "value": "A selfie composite: you, {name} and the panel behind"}, {"key": "pt", "value": "Uma selfie em montagem: tu, {name} e o painel atrás"}],
+      "lab": [{"key": "en", "value": "A selfie composite: you, {name} and the panel behind"}, {"key": "pt", "value": "Uma selfie em montagem: tu, {name} e o painel atrás"}]
+    },
+    {
+      "key": "cap_alt_card",
+      "owner": "ap:capture",
+      "where": "Capture and share (round P10.10, E6, E7): the visit card's picture, for a screen reader.",
+      "cells": [{"key": "en", "value": "Your visit card: the path you walked and the places you saw"}, {"key": "pt", "value": "O seu cartão da visita: o caminho que fez e os lugares que viu"}],
+      "lab": [{"key": "en", "value": "Your visit card: the path you walked and the places you saw"}, {"key": "pt", "value": "O seu cartão da visita: o caminho que fez e os lugares que viu"}]
+    },
+    {
+      "key": "album_title",
+      "owner": "ap:album",
+      "where": "The album's name (its screen, You's row, the bar's button).",
+      "cells": [{"key": "en", "value": "Your tile album"}, {"key": "pt", "value": "O seu álbum de azulejos"}],
+      "lab": [{"key": "en", "value": "Your tile album"}, {"key": "pt", "value": "O seu álbum de azulejos"}]
+    },
+    {
+      "key": "album_count",
+      "owner": "ap:album",
+      "where": "The album's count ({0} found of {1}).",
+      "cells": [{"key": "en", "value": "{0} of {1} found on the wall"}, {"key": "pt", "value": "{0} de {1} encontrados na parede"}],
+      "lab": [{"key": "en", "value": "{0} of {1} found on the wall"}, {"key": "pt", "value": "{0} de {1} encontrados na parede"}]
+    },
+    {
+      "key": "album_count_fun",
+      "owner": "ap:album",
+      "where": "The album's count in the Playful style.",
+      "cells": [{"key": "en", "value": "{0} of {1} stickers found"}, {"key": "pt", "value": "{0} de {1} autocolantes encontrados"}],
+      "lab": [{"key": "en", "value": "{0} of {1} stickers found"}, {"key": "pt", "value": "{0} de {1} autocolantes encontrados"}]
+    },
+    {
+      "key": "album_intro",
+      "owner": "ap:album",
+      "where": "The album's intro.",
+      "cells": [{"key": "en", "value": "Find these places and details on the wall. Each one you open or find is painted in here."}, {"key": "pt", "value": "Encontre estes lugares e pormenores na parede. Cada um que abrir ou encontrar fica pintado aqui."}],
+      "lab": [{"key": "en", "value": "Find these places and details on the wall. Each one you open or find is painted in here."}, {"key": "pt", "value": "Encontre estes lugares e pormenores na parede. Cada um que abrir ou encontrar fica pintado aqui."}]
+    },
+    {
+      "key": "album_n_of",
+      "owner": "ap:album",
+      "where": "A set's badge ({0} of {1}).",
+      "cells": [{"key": "en", "value": "{0} of {1}"}, {"key": "pt", "value": "{0} de {1}"}],
+      "lab": [{"key": "en", "value": "{0} of {1}"}, {"key": "pt", "value": "{0} de {1}"}]
+    },
+    {
+      "key": "album_not_yet",
+      "owner": "ap:album",
+      "where": "An empty tile, for a screen reader.",
+      "cells": [{"key": "en", "value": "Not found yet"}, {"key": "pt", "value": "Ainda por encontrar"}],
+      "lab": [{"key": "en", "value": "Not found yet"}, {"key": "pt", "value": "Ainda por encontrar"}]
+    },
+    {
+      "key": "album_new",
+      "owner": "ap:album",
+      "where": "The sticker's eyebrow.",
+      "cells": [{"key": "en", "value": "Added to your album"}, {"key": "pt", "value": "Adicionado ao seu álbum"}],
+      "lab": [{"key": "en", "value": "Added to your album"}, {"key": "pt", "value": "Adicionado ao seu álbum"}]
+    },
+    {
+      "key": "album_new_fun",
+      "owner": "ap:album",
+      "where": "The sticker's eyebrow in the Playful style.",
+      "cells": [{"key": "en", "value": "New sticker!"}, {"key": "pt", "value": "Novo autocolante!"}],
+      "lab": [{"key": "en", "value": "New sticker!"}, {"key": "pt", "value": "Novo autocolante!"}]
+    },
+    {
+      "key": "album_found",
+      "owner": "ap:album",
+      "where": "The sticker's title ({0}: the place).",
+      "cells": [{"key": "en", "value": "You found {0}!"}, {"key": "pt", "value": "Encontrou {0}!"}],
+      "lab": [{"key": "en", "value": "You found {0}!"}, {"key": "pt", "value": "Encontrou {0}!"}]
+    },
+    {
+      "key": "album_in_set",
+      "owner": "ap:album",
+      "where": "The sticker's line ({0}: the set, {1} of {2}).",
+      "cells": [{"key": "en", "value": "In your album: {0}, {1} of {2}"}, {"key": "pt", "value": "No seu álbum: {0}, {1} de {2}"}],
+      "lab": [{"key": "en", "value": "In your album: {0}, {1} of {2}"}, {"key": "pt", "value": "No seu álbum: {0}, {1} de {2}"}]
+    },
+    {
+      "key": "stamp_route",
+      "owner": "ap:album",
+      "where": "A route's stamp in the album ({0}: the route's name; round P10.7, G7).",
+      "cells": [{"key": "en", "value": "{0}, walked"}, {"key": "pt", "value": "{0}, percorrida"}],
+      "lab": [{"key": "en", "value": "{0}, walked"}, {"key": "pt", "value": "{0}, percorrida"}]
+    },
+    {
+      "key": "stamp_new",
+      "owner": "ap:album",
+      "where": "Fun: a new route or badge stamp named, once the mascot is quiet ({0}: its name). A new voice line.",
+      "cells": [{"key": "en", "value": "A new stamp for your album: {0}!"}, {"key": "pt", "value": "Um selo novo para o teu álbum: {0}!"}],
+      "lab": [{"key": "en", "value": "A new stamp for your album: {0}!"}, {"key": "pt", "value": "Um selo novo para o teu álbum: {0}!"}]
+    },
+    {
+      "key": "stamp_eye",
+      "owner": "ap:album",
+      "where": "The sticker's eyebrow for a route's or a badge's stamp (round P10.7).",
+      "cells": [{"key": "en", "value": "New stamp!"}, {"key": "pt", "value": "Selo novo!"}],
+      "lab": [{"key": "en", "value": "New stamp!"}, {"key": "pt", "value": "Selo novo!"}]
+    },
+    {
+      "key": "medal_new",
+      "owner": "ap:album",
+      "where": "Fun: a new medal named, once the mascot is quiet ({0}: its name; round P10.7f). A new voice line.",
+      "cells": [{"key": "en", "value": "A new medal for your album: {0}!"}, {"key": "pt", "value": "Uma medalha nova para o teu álbum: {0}!"}],
+      "lab": [{"key": "en", "value": "A new medal for your album: {0}!"}, {"key": "pt", "value": "Uma medalha nova para o teu álbum: {0}!"}]
+    },
+    {
+      "key": "medal_eye",
+      "owner": "ap:album",
+      "where": "The sticker's eyebrow for a medal (round P10.7f).",
+      "cells": [{"key": "en", "value": "New medal!"}, {"key": "pt", "value": "Medalha nova!"}],
+      "lab": [{"key": "en", "value": "New medal!"}, {"key": "pt", "value": "Medalha nova!"}]
+    },
+    {
+      "key": "stamps_title",
+      "owner": "ap:album",
+      "where": "The album's first panel: the routes' stamps and the medals.",
+      "cells": [{"key": "en", "value": "Stamps"}, {"key": "pt", "value": "Selos"}],
+      "lab": [{"key": "en", "value": "Stamps"}, {"key": "pt", "value": "Selos"}]
+    },
+    {
+      "key": "ps_open",
+      "owner": "ap:capture",
+      "where": "The postcard as a story (round The developer's notes): the postcard sheet's button to decorate it.",
+      "cells": [{"key": "en", "value": "Make it your story"}, {"key": "pt", "value": "Faz dele a tua história"}],
+      "lab": [{"key": "en", "value": "Make it your story"}, {"key": "pt", "value": "Faz dele a tua história"}]
+    },
+    {
+      "key": "ps_title",
+      "owner": "ap:capture",
+      "where": "The story editor's title.",
+      "cells": [{"key": "en", "value": "Your postcard story"}, {"key": "pt", "value": "A história do teu postal"}],
+      "lab": [{"key": "en", "value": "Your postcard story"}, {"key": "pt", "value": "A história do teu postal"}]
+    },
+    {
+      "key": "ps_undo",
+      "owner": "ap:capture",
+      "where": "The story editor's Undo (the last sticker, words or stroke).",
+      "cells": [{"key": "en", "value": "Undo"}, {"key": "pt", "value": "Desfazer"}],
+      "lab": [{"key": "en", "value": "Undo"}, {"key": "pt", "value": "Desfazer"}]
+    },
+    {
+      "key": "ps_done",
+      "owner": "ap:capture",
+      "where": "The story editor's Done (back to the sheet, ready to share).",
+      "cells": [{"key": "en", "value": "Done"}, {"key": "pt", "value": "Feito"}],
+      "lab": [{"key": "en", "value": "Done"}, {"key": "pt", "value": "Feito"}]
+    },
+    {
+      "key": "ps_stickers",
+      "owner": "ap:capture",
+      "where": "The story editor's tab: stickers.",
+      "cells": [{"key": "en", "value": "Stickers"}, {"key": "pt", "value": "Autocolantes"}],
+      "lab": [{"key": "en", "value": "Stickers"}, {"key": "pt", "value": "Autocolantes"}]
+    },
+    {
+      "key": "ps_words",
+      "owner": "ap:capture",
+      "where": "The story editor's tab: words.",
+      "cells": [{"key": "en", "value": "Words"}, {"key": "pt", "value": "Palavras"}],
+      "lab": [{"key": "en", "value": "Words"}, {"key": "pt", "value": "Palavras"}]
+    },
+    {
+      "key": "ps_brush",
+      "owner": "ap:capture",
+      "where": "The story editor's tab: the finger brush.",
+      "cells": [{"key": "en", "value": "Brush"}, {"key": "pt", "value": "Pincel"}],
+      "lab": [{"key": "en", "value": "Brush"}, {"key": "pt", "value": "Pincel"}]
+    },
+    {
+      "key": "ps_words_ph",
+      "owner": "ap:capture",
+      "where": "The words' field, before typing.",
+      "cells": [{"key": "en", "value": "Type, then tap the picture"}, {"key": "pt", "value": "Escreve e toca na imagem"}],
+      "lab": [{"key": "en", "value": "Type, then tap the picture"}, {"key": "pt", "value": "Escreve e toca na imagem"}]
+    },
+    {
+      "key": "ps_tap_hint",
+      "owner": "ap:capture",
+      "where": "The story editor's hint under the tools.",
+      "cells": [{"key": "en", "value": "Tap the picture to place it; draw with your finger."}, {"key": "pt", "value": "Toca na imagem para o pores; desenha com o dedo."}],
+      "lab": [{"key": "en", "value": "Tap the picture to place it; draw with your finger."}, {"key": "pt", "value": "Toca na imagem para o pores; desenha com o dedo."}]
+    },
+    {
+      "key": "ps_brush_pen",
+      "owner": "ap:capture",
+      "where": "A brush: the thin pen.",
+      "cells": [{"key": "en", "value": "Pen"}, {"key": "pt", "value": "Caneta"}],
+      "lab": [{"key": "en", "value": "Pen"}, {"key": "pt", "value": "Caneta"}]
+    },
+    {
+      "key": "ps_brush_marker",
+      "owner": "ap:capture",
+      "where": "A brush: the wide marker.",
+      "cells": [{"key": "en", "value": "Marker"}, {"key": "pt", "value": "Marcador"}],
+      "lab": [{"key": "en", "value": "Marker"}, {"key": "pt", "value": "Marcador"}]
+    },
+    {
+      "key": "ps_brush_glow",
+      "owner": "ap:capture",
+      "where": "A brush: the glowing line.",
+      "cells": [{"key": "en", "value": "Glow"}, {"key": "pt", "value": "Brilho"}],
+      "lab": [{"key": "en", "value": "Glow"}, {"key": "pt", "value": "Brilho"}]
+    },
+    {
+      "key": "clip_chip",
+      "owner": "ap:capture",
+      "where": "A short clip (round The developer's notes): What next?'s keepsake chip.",
+      "cells": [{"key": "en", "value": "A short clip"}, {"key": "pt", "value": "Um vídeo curto"}],
+      "lab": [{"key": "en", "value": "A short clip"}, {"key": "pt", "value": "Um vídeo curto"}]
+    },
+    {
+      "key": "clip_title",
+      "owner": "ap:capture",
+      "where": "The clip's sheet title.",
+      "cells": [{"key": "en", "value": "A short clip"}, {"key": "pt", "value": "Um vídeo curto"}],
+      "lab": [{"key": "en", "value": "A short clip"}, {"key": "pt", "value": "Um vídeo curto"}]
+    },
+    {
+      "key": "clip_mock",
+      "owner": "ap:capture",
+      "where": "The clip's first line: {0} the seconds.",
+      "cells": [{"key": "en", "value": "Point your phone along the wall: {0} seconds of what it sees, without the buttons."}, {"key": "pt", "value": "Aponta o telemóvel ao longo da parede: {0} segundos do que ele vê, sem os botões."}],
+      "lab": [{"key": "en", "value": "Point your phone along the wall: {0} seconds of what it sees, without the buttons."}, {"key": "pt", "value": "Aponta o telemóvel ao longo da parede: {0} segundos do que ele vê, sem os botões."}]
+    },
+    {
+      "key": "clip_rec",
+      "owner": "ap:capture",
+      "where": "The clip's Record.",
+      "cells": [{"key": "en", "value": "Record"}, {"key": "pt", "value": "Gravar"}],
+      "lab": [{"key": "en", "value": "Record"}, {"key": "pt", "value": "Gravar"}]
+    },
+    {
+      "key": "clip_left",
+      "owner": "ap:capture",
+      "where": "The clip while recording: {0} seconds left.",
+      "cells": [{"key": "en", "value": "Recording · {0} s"}, {"key": "pt", "value": "A gravar · {0} s"}],
+      "lab": [{"key": "en", "value": "Recording · {0} s"}, {"key": "pt", "value": "A gravar · {0} s"}]
+    },
+    {
+      "key": "clip_stop",
+      "owner": "ap:capture",
+      "where": "The clip's Stop (ends early).",
+      "cells": [{"key": "en", "value": "Stop"}, {"key": "pt", "value": "Parar"}],
+      "lab": [{"key": "en", "value": "Stop"}, {"key": "pt", "value": "Parar"}]
+    },
+    {
+      "key": "clip_again",
+      "owner": "ap:capture",
+      "where": "The clip's Again.",
+      "cells": [{"key": "en", "value": "Again"}, {"key": "pt", "value": "Outra vez"}],
+      "lab": [{"key": "en", "value": "Again"}, {"key": "pt", "value": "Outra vez"}]
+    },
+    {
+      "key": "clip_share",
+      "owner": "ap:capture",
+      "where": "The clip's Share.",
+      "cells": [{"key": "en", "value": "Share"}, {"key": "pt", "value": "Partilhar"}],
+      "lab": [{"key": "en", "value": "Share"}, {"key": "pt", "value": "Partilhar"}]
+    },
+    {
+      "key": "clip_shared",
+      "owner": "ap:capture",
+      "where": "The clip's status once shared (the Lab: a mock, no video made).",
+      "cells": [{"key": "en", "value": "Shared. (In this prototype no video is made.)"}, {"key": "pt", "value": "Partilhado. (Neste protótipo não se faz vídeo.)"}],
+      "lab": [{"key": "en", "value": "Shared. (In this prototype no video is made.)"}, {"key": "pt", "value": "Partilhado. (Neste protótipo não se faz vídeo.)"}]
+    }
+  ]
+}

@@ -28,7 +28,6 @@ namespace TileStories.Editor
         public const string DefaultWallFolder = FrameworkPaths.Apps + "/" + DefaultWall;
         public const string DefaultWallData = DefaultWallFolder + "/Data";
         public const string DefaultWallScene = DefaultWallFolder + "/" + DefaultWall + "Scene.unity";
-        public const string DefaultWallCardStrings = DefaultWallFolder + "/Resources/" + DefaultWall + "/" + DefaultWall + "CardStrings.asset";
 
         // - the device builds' output, next to Assets/ (git-ignored by the project's /[Bb]uilds/ line)
         public const string AndroidBuilds = "Builds/Android";

@@ -20,7 +20,6 @@ namespace TileStories.Editor.Tests
     [Category("Card")]
     public class BlockFullViewTests
     {
-        private const string FrameworkStringsPath = FrameworkPaths.CardStrings;
         private const string Lamp = "lamp";
         private const string LampMilitary = "lamp_military";
 
@@ -34,7 +33,7 @@ namespace TileStories.Editor.Tests
             var poi = wall.pois.Single(p => p.id == poiId);
             var stack = BlockStackBuilder.Build(poi, wall.card_settings, BlockRegistry.Shared, wall.pois);
             var context = CardContextBuilder.Build(new BlockBindContext { Media = media }, poi, wall, wall.card_settings, language,
-                AssetDatabase.LoadAssetAtPath<CardStringTable>(FrameworkStringsPath).Entries(), CardStringSources.Shared.Entries());
+                WordKeyChecks.Framework);
             sheet.Show(stack.Entries, context, SheetStopRule.Stop.Full, wall.card_settings.container.half_max_ratio);
         }
 

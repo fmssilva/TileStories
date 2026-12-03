@@ -21,20 +21,20 @@ namespace TileStories.Editor.Tests
         private const string Lamp = "lamp";
         private WallConfigData _config;
         private List<BlockStackBuilder.Entry> _entries;
-        private IReadOnlyList<CardStringEntry> _table;
+        private WordTable _table;
 
         [OneTimeSetUp]
         public void LoadTheShippedWall()
         {
             _config = TestWall.Load();
             _entries = BlockStackBuilder.Build(_config.pois.Single(p => p.id == Lamp), _config.card_settings, BlockRegistry.Shared, _config.pois).Entries;
-            _table = AssetDatabase.LoadAssetAtPath<CardStringTable>(FrameworkPaths.CardStrings).Entries();
+            _table = WordKeyChecks.Framework;
             Assert.AreEqual(62, _entries.Count, "precondition: every one of The Lamp's blocks builds");
         }
 
         private BlockStackBuilder.Entry Entry(string key) => _entries.Single(e => e.Instance.key == key);
 
-        private CardStrings Strings(string language) => new(_table, null, null, language, "en");
+        private CardStrings Strings(string language) => new(_table, language);
 
         private CompactRowRule.Row Row(string key, string language) =>
             CompactRowRule.Of(Entry(key), BlockRegistry.Shared, language, "en", Strings(language).Get);

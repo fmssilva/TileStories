@@ -10,7 +10,7 @@ namespace TileStories.Editor.Tests
 {
     // The rule for text the DEVELOPER reads in the POI Editor (labels, (i) help, where-notes, warnings, guides): ASCII only
     // (20-code-quality.md 2.1). Written once so every Editor text test asks the same question, and so a test can prove an
-    // accented help text still fails. Public: an app's test assembly reaches it (like CardStringTableChecks).
+    // accented help text still fails. Public: an app's test assembly reaches it (like WordKeyChecks).
     public static class EditorTextChecks
     {
         // The first character of `text` outside printable ASCII (a newline is allowed), or null when the text is clean

@@ -1,0 +1,665 @@
+{
+  "format": "words",
+  "version": 1,
+  "domain": "Stories",
+  "words": [
+    {
+      "key": "ws_quake_notice",
+      "owner": "wsc:quake1755",
+      "where": "The scene's sensitive notice, said and shown before its offer (one line).",
+      "cells": [{"key": "en|expert", "value": "A gentle note: this is the earthquake of 1755, in which tens of thousands of people died."}, {"key": "pt|expert", "value": "Uma nota: este é o terramoto de 1755, em que morreram dezenas de milhares de pessoas."}, {"key": "en|fun", "value": "This is about a very sad day: a great earthquake, long ago, in which many people lost their lives."}, {"key": "pt|fun", "value": "Isto é sobre um dia muito triste: um grande terramoto, há muito tempo, em que muitas pessoas perderam a vida."}],
+      "lab": [{"key": "en|expert", "value": "A gentle note: this is the earthquake of 1755, in which tens of thousands of people died."}, {"key": "pt|expert", "value": "Uma nota: este é o terramoto de 1755, em que morreram dezenas de milhares de pessoas."}, {"key": "en|fun", "value": "This is about a very sad day: a great earthquake, long ago, in which many people lost their lives."}, {"key": "pt|fun", "value": "Isto é sobre um dia muito triste: um grande terramoto, há muito tempo, em que muitas pessoas perderam a vida."}]
+    },
+    {
+      "key": "ws_quake_offer",
+      "owner": "wsc:quake1755",
+      "where": "The scene's offer, after its step's line ({0}: its length in seconds for the visit).",
+      "cells": [{"key": "en|expert", "value": "Shall I show you that morning on the wall? About {0} seconds."}, {"key": "pt|expert", "value": "Quer que lhe mostre essa manhã na parede? Cerca de {0} segundos."}, {"key": "en|fun", "value": "Want to see what happened that morning, right here on the wall? About {0} seconds."}, {"key": "pt|fun", "value": "Queres ver o que aconteceu nessa manhã, aqui na parede? Cerca de {0} segundos."}],
+      "lab": [{"key": "en|expert", "value": "Shall I show you that morning on the wall? About {0} seconds."}, {"key": "pt|expert", "value": "Quer que lhe mostre essa manhã na parede? Cerca de {0} segundos."}, {"key": "en|fun", "value": "Want to see what happened that morning, right here on the wall? About {0} seconds."}, {"key": "pt|fun", "value": "Queres ver o que aconteceu nessa manhã, aqui na parede? Cerca de {0} segundos."}]
+    },
+    {
+      "key": "ws_quake_quiet",
+      "owner": "wsc:quake1755",
+      "where": "The quiet's one line, in the balloon as the wall turns ash grey.",
+      "cells": [{"key": "en|expert", "value": "The palace, its library and the opera house were lost in a few hours."}, {"key": "pt|expert", "value": "O paço, a sua biblioteca e a ópera perderam-se em poucas horas."}, {"key": "en|fun", "value": "In one morning, the palace and all its books were gone."}, {"key": "pt|fun", "value": "Numa só manhã, o paço e todos os seus livros desapareceram."}],
+      "lab": [{"key": "en|expert", "value": "The palace, its library and the opera house were lost in a few hours."}, {"key": "pt|expert", "value": "O paço, a sua biblioteca e a ópera perderam-se em poucas horas."}, {"key": "en|fun", "value": "In one morning, the palace and all its books were gone."}, {"key": "pt|fun", "value": "Numa só manhã, o paço e todos os seus livros desapareceram."}]
+    },
+    {
+      "key": "ws_quake_rebuild",
+      "owner": "wsc:quake1755",
+      "where": "The rebuilding line, said as act 3 (the rebuilding) begins, always (skipped or not; round P10.9: E3's act 3, Fun's “built it again, stronger”, Expert's dates and Pombal's plan). A voice line.",
+      "cells": [{"key": "en|expert", "value": "From 1758 the Marquis of Pombal had the Baixa rebuilt on a grid. Where the palace stood rose the Praça do Comércio, its arcades open to the river."}, {"key": "pt|expert", "value": "A partir de 1758, o Marquês de Pombal mandou reconstruir a Baixa em grelha. Onde estava o paço nasceu a Praça do Comércio, com as arcadas abertas ao rio."}, {"key": "en|fun", "value": "And then? They built it all again, stronger! Look: a big new square with arches all around, right where the palace stood."}, {"key": "pt|fun", "value": "E depois? Construíram tudo outra vez, mais forte! Olha: uma praça nova e enorme, com arcadas à volta, mesmo onde estava o paço."}],
+      "lab": [{"key": "en|expert", "value": "From 1758 the Marquis of Pombal had the Baixa rebuilt on a grid. Where the palace stood rose the Praça do Comércio, its arcades open to the river."}, {"key": "pt|expert", "value": "A partir de 1758, o Marquês de Pombal mandou reconstruir a Baixa em grelha. Onde estava o paço nasceu a Praça do Comércio, com as arcadas abertas ao rio."}, {"key": "en|fun", "value": "And then? They built it all again, stronger! Look: a big new square with arches all around, right where the palace stood."}, {"key": "pt|fun", "value": "E depois? Construíram tudo outra vez, mais forte! Olha: uma praça nova e enorme, com arcadas à volta, mesmo onde estava o paço."}]
+    },
+    {
+      "key": "ws_offer_remind",
+      "owner": "wsc:quake1755",
+      "where": "A scene's offer, its Remind (the ladder's time with no answer).",
+      "cells": [{"key": "en|expert", "value": "Whenever you like: shall I show you, or just tell you?"}, {"key": "pt|expert", "value": "Quando quiser: mostro-lhe, ou apenas conto?"}, {"key": "en|fun", "value": "You choose: shall I show you, or just tell you?"}, {"key": "pt|fun", "value": "Tu escolhes: mostro-te, ou só te conto?"}],
+      "lab": [{"key": "en|expert", "value": "Whenever you like: shall I show you, or just tell you?"}, {"key": "pt|expert", "value": "Quando quiser: mostro-lhe, ou apenas conto?"}, {"key": "en|fun", "value": "You choose: shall I show you, or just tell you?"}, {"key": "pt|fun", "value": "Tu escolhes: mostro-te, ou só te conto?"}]
+    },
+    {
+      "key": "ws_offer_on",
+      "owner": "wsc:quake1755",
+      "where": "A scene's offer with no answer by the ladder's last time: the guide goes gently on without the scene.",
+      "cells": [{"key": "en|expert", "value": "Let us go on, then."}, {"key": "pt|expert", "value": "Continuemos, então."}, {"key": "en|fun", "value": "Okay, let's keep going!"}, {"key": "pt|fun", "value": "Está bem, vamos continuar!"}],
+      "lab": [{"key": "en|expert", "value": "Let us go on, then."}, {"key": "pt|expert", "value": "Continuemos, então."}, {"key": "en|fun", "value": "Okay, let's keep going!"}, {"key": "pt|fun", "value": "Está bem, vamos continuar!"}]
+    },
+    {
+      "key": "ws_show_me",
+      "owner": "wsc:quake1755",
+      "where": "A scene's offer: the chip that plays it.",
+      "cells": [{"key": "en|expert", "value": "Show me"}, {"key": "pt|expert", "value": "Mostre-me"}, {"key": "en|fun", "value": "Show me"}, {"key": "pt|fun", "value": "Mostra-me"}],
+      "lab": [{"key": "en|expert", "value": "Show me"}, {"key": "pt|expert", "value": "Mostre-me"}, {"key": "en|fun", "value": "Show me"}, {"key": "pt|fun", "value": "Mostra-me"}]
+    },
+    {
+      "key": "ws_just_tell",
+      "owner": "wsc:quake1755",
+      "where": "A scene's offer: the chip that goes on without it.",
+      "cells": [{"key": "en|expert", "value": "Just tell me"}, {"key": "pt|expert", "value": "Conte-me só"}, {"key": "en|fun", "value": "Just tell me"}, {"key": "pt|fun", "value": "Conta-me só"}],
+      "lab": [{"key": "en|expert", "value": "Just tell me"}, {"key": "pt|expert", "value": "Conte-me só"}, {"key": "en|fun", "value": "Just tell me"}, {"key": "pt|fun", "value": "Conta-me só"}]
+    },
+    {
+      "key": "ws_skip",
+      "owner": "wsc:quake1755",
+      "where": "The chip that skips a scene while it plays (the rebuilding line still follows).",
+      "cells": [{"key": "en", "value": "Skip"}, {"key": "pt", "value": "Saltar"}],
+      "lab": [{"key": "en", "value": "Skip"}, {"key": "pt", "value": "Saltar"}]
+    },
+    {
+      "key": "ws_show_offer",
+      "owner": "exp:moments",
+      "where": "Moments (round P10.8, E2): Azu's offer of the show at the route's finale ({0}: its length in seconds). Fun's words here, Expert's its own. A new voice line.",
+      "cells": [{"key": "en|expert", "value": "To close, may I bring the whole wall to life for you? About {0} seconds."}, {"key": "pt|expert", "value": "Para terminar, posso dar vida à parede inteira? Cerca de {0} segundos."}, {"key": "en|fun", "value": "Before we say goodbye, shall I wake up the whole wall? Ships, bells, people, everything! About {0} seconds."}, {"key": "pt|fun", "value": "Antes de nos despedirmos, acordo a parede toda? Barcos, sinos, pessoas, tudo! Cerca de {0} segundos."}],
+      "lab": [{"key": "en|expert", "value": "To close, may I bring the whole wall to life for you? About {0} seconds."}, {"key": "pt|expert", "value": "Para terminar, posso dar vida à parede inteira? Cerca de {0} segundos."}, {"key": "en|fun", "value": "Before we say goodbye, shall I wake up the whole wall? Ships, bells, people, everything! About {0} seconds."}, {"key": "pt|fun", "value": "Antes de nos despedirmos, acordo a parede toda? Barcos, sinos, pessoas, tudo! Cerca de {0} segundos."}]
+    },
+    {
+      "key": "ws_show_end",
+      "owner": "exp:moments",
+      "where": "Moments (round P10.8, E2): the show's end line, said as it ends and for Just tell me. Fun's words here (the conductor's bow), Expert's its own (the painters' workshop). A new voice line.",
+      "cells": [{"key": "en|expert", "value": "Painters made this panel in a Lisbon workshop around 1700, tile by tile, each one painted before it went into the kiln."}, {"key": "pt|expert", "value": "Pintores fizeram este painel numa oficina de Lisboa por volta de 1700, azulejo a azulejo, cada um pintado antes de ir ao forno."}, {"key": "en|fun", "value": "Bravo, wall! Every tile played its part. Take a bow!"}, {"key": "pt|fun", "value": "Bravo, parede! Cada azulejo fez a sua parte. Uma vénia!"}],
+      "lab": [{"key": "en|expert", "value": "Painters made this panel in a Lisbon workshop around 1700, tile by tile, each one painted before it went into the kiln."}, {"key": "pt|expert", "value": "Pintores fizeram este painel numa oficina de Lisboa por volta de 1700, azulejo a azulejo, cada um pintado antes de ir ao forno."}, {"key": "en|fun", "value": "Bravo, wall! Every tile played its part. Take a bow!"}, {"key": "pt|fun", "value": "Bravo, parede! Cada azulejo fez a sua parte. Uma vénia!"}]
+    },
+    {
+      "key": "ws_show_beat",
+      "owner": "exp:moments",
+      "where": "Moments (round P10.8, E2): Fun's start of the show, Azu conducting (he then points at each part). Expert has none. A new voice line.",
+      "cells": [{"key": "en|fun", "value": "I'll conduct! Ready? Three, two, one... play!"}, {"key": "pt|fun", "value": "Eu dirijo a orquestra! Pronto? Três, dois, um... a tocar!"}],
+      "lab": [{"key": "en|fun", "value": "I'll conduct! Ready? Three, two, one... play!"}, {"key": "pt|fun", "value": "Eu dirijo a orquestra! Pronto? Três, dois, um... a tocar!"}]
+    },
+    {
+      "key": "ws_dusk_offer",
+      "owner": "exp:moments",
+      "where": "Moments (round P10.8, E4 b): Dusk's offer ({0}: its length in seconds). Fun's words here, Expert's its own.",
+      "cells": [{"key": "en|expert", "value": "Shall I let evening fall over the wall? About {0} seconds."}, {"key": "pt|expert", "value": "Deixo cair a tarde sobre a parede? Cerca de {0} segundos."}, {"key": "en|fun", "value": "Shall we let the evening fall? Watch the windows light up! About {0} seconds."}, {"key": "pt|fun", "value": "Deixamos cair a tarde? Vê as janelas a acenderem-se! Cerca de {0} segundos."}],
+      "lab": [{"key": "en|expert", "value": "Shall I let evening fall over the wall? About {0} seconds."}, {"key": "pt|expert", "value": "Deixo cair a tarde sobre a parede? Cerca de {0} segundos."}, {"key": "en|fun", "value": "Shall we let the evening fall? Watch the windows light up! About {0} seconds."}, {"key": "pt|fun", "value": "Deixamos cair a tarde? Vê as janelas a acenderem-se! Cerca de {0} segundos."}]
+    },
+    {
+      "key": "ws_dusk_end",
+      "owner": "exp:moments",
+      "where": "Moments (round P10.8, E4 b): Dusk's end line. Fun's words here, Expert's its own. A new voice line.",
+      "cells": [{"key": "en|expert", "value": "Evening in 1700: one by one, the city's windows were lit by candle and oil lamp."}, {"key": "pt|expert", "value": "Uma noite de 1700: uma a uma, as janelas da cidade acendiam-se com velas e candeias de azeite."}, {"key": "en|fun", "value": "All the windows are lit. Goodnight, little city!"}, {"key": "pt|fun", "value": "Todas as janelas acesas. Boa noite, cidadezinha!"}],
+      "lab": [{"key": "en|expert", "value": "Evening in 1700: one by one, the city's windows were lit by candle and oil lamp."}, {"key": "pt|expert", "value": "Uma noite de 1700: uma a uma, as janelas da cidade acendiam-se com velas e candeias de azeite."}, {"key": "en|fun", "value": "All the windows are lit. Goodnight, little city!"}, {"key": "pt|fun", "value": "Todas as janelas acesas. Boa noite, cidadezinha!"}]
+    },
+    {
+      "key": "ws_moment_row",
+      "owner": "exp:moments",
+      "where": "Moments (round P10.8): a moment's second line in the ✦ menu ({0}: its length in seconds).",
+      "cells": [{"key": "en", "value": "Watch · about {0} seconds"}, {"key": "pt", "value": "Ver · cerca de {0} segundos"}],
+      "lab": [{"key": "en", "value": "Watch · about {0} seconds"}, {"key": "pt", "value": "Ver · cerca de {0} segundos"}]
+    },
+    {
+      "key": "ws_act_1700",
+      "owner": "wsc:quake1755",
+      "where": "E3 (round P10.9): act 1's line, the wall as it is, c. 1700, said as the scene begins. A voice line.",
+      "cells": [{"key": "en|expert", "value": "Lisbon around 1700, as the painters saw it: the royal palace on the river, the city climbing behind."}, {"key": "pt|expert", "value": "Lisboa por volta de 1700, como os pintores a viram: o paço real sobre o rio e a cidade a subir atrás."}, {"key": "en|fun", "value": "Look! This is Lisbon around 1700, painted on the tiles, with the king's palace by the river."}, {"key": "pt|fun", "value": "Olha! Isto é Lisboa por volta de 1700, pintada nos azulejos, com o palácio do rei junto ao rio."}],
+      "lab": [{"key": "en|expert", "value": "Lisbon around 1700, as the painters saw it: the royal palace on the river, the city climbing behind."}, {"key": "pt|expert", "value": "Lisboa por volta de 1700, como os pintores a viram: o paço real sobre o rio e a cidade a subir atrás."}, {"key": "en|fun", "value": "Look! This is Lisbon around 1700, painted on the tiles, with the king's palace by the river."}, {"key": "pt|fun", "value": "Olha! Isto é Lisboa por volta de 1700, pintada nos azulejos, com o palácio do rei junto ao rio."}]
+    },
+    {
+      "key": "ws_act_today",
+      "owner": "wsc:quake1755",
+      "where": "E3 (round P10.9): act 4's line, today, said as the river front of today fades in. A voice line.",
+      "cells": [{"key": "en|expert", "value": "Today the Praça do Comércio still opens onto the Tagus, framed by its arcades and the arch of Rua Augusta, finished in 1875."}, {"key": "pt|expert", "value": "Hoje a Praça do Comércio continua aberta ao Tejo, com as suas arcadas e o Arco da Rua Augusta, acabado em 1875."}, {"key": "en|fun", "value": "And today? The square is still there, wide open to the river. Maybe you have walked across it!"}, {"key": "pt|fun", "value": "E hoje? A praça ainda lá está, aberta ao rio. Talvez já a tenhas atravessado!"}],
+      "lab": [{"key": "en|expert", "value": "Today the Praça do Comércio still opens onto the Tagus, framed by its arcades and the arch of Rua Augusta, finished in 1875."}, {"key": "pt|expert", "value": "Hoje a Praça do Comércio continua aberta ao Tejo, com as suas arcadas e o Arco da Rua Augusta, acabado em 1875."}, {"key": "en|fun", "value": "And today? The square is still there, wide open to the river. Maybe you have walked across it!"}, {"key": "pt|fun", "value": "E hoje? A praça ainda lá está, aberta ao rio. Talvez já a tenhas atravessado!"}]
+    },
+    {
+      "key": "ws_slider_line",
+      "owner": "wsc:quake1755",
+      "where": "E3 (round P10.9): the time slider's line, said as it appears after the scene. A voice line.",
+      "cells": [{"key": "en|expert", "value": "Slide through three hundred years of this square, at your own pace."}, {"key": "pt|expert", "value": "Percorra trezentos anos desta praça, ao seu ritmo."}, {"key": "en|fun", "value": "Your turn: slide through the years, and watch the square change!"}, {"key": "pt|fun", "value": "É a tua vez: desliza pelos anos e vê a praça mudar!"}],
+      "lab": [{"key": "en|expert", "value": "Slide through three hundred years of this square, at your own pace."}, {"key": "pt|expert", "value": "Percorra trezentos anos desta praça, ao seu ritmo."}, {"key": "en|fun", "value": "Your turn: slide through the years, and watch the square change!"}, {"key": "pt|fun", "value": "É a tua vez: desliza pelos anos e vê a praça mudar!"}]
+    },
+    {
+      "key": "ws_stop_1700",
+      "owner": "wsc:quake1755",
+      "where": "E3: the time slider's first stop (the wall as it is).",
+      "cells": [{"key": "en", "value": "c. 1700"}, {"key": "pt", "value": "c. 1700"}],
+      "lab": [{"key": "en", "value": "c. 1700"}, {"key": "pt", "value": "c. 1700"}]
+    },
+    {
+      "key": "ws_stop_1755",
+      "owner": "wsc:quake1755",
+      "where": "E3: the time slider's second stop (the earthquake).",
+      "cells": [{"key": "en", "value": "1755"}, {"key": "pt", "value": "1755"}],
+      "lab": [{"key": "en", "value": "1755"}, {"key": "pt", "value": "1755"}]
+    },
+    {
+      "key": "ws_stop_1758",
+      "owner": "wsc:quake1755",
+      "where": "E3: the time slider's third stop (the Pombaline rebuilding).",
+      "cells": [{"key": "en", "value": "1758"}, {"key": "pt", "value": "1758"}],
+      "lab": [{"key": "en", "value": "1758"}, {"key": "pt", "value": "1758"}]
+    },
+    {
+      "key": "ws_stop_today",
+      "owner": "wsc:quake1755",
+      "where": "E3: the time slider's last stop (today's river front).",
+      "cells": [{"key": "en", "value": "Today"}, {"key": "pt", "value": "Hoje"}],
+      "lab": [{"key": "en", "value": "Today"}, {"key": "pt", "value": "Hoje"}]
+    },
+    {
+      "key": "ws_slider_aria",
+      "owner": "wsc:quake1755",
+      "where": "E3: the time slider's name for screen readers.",
+      "cells": [{"key": "en", "value": "Through the years"}, {"key": "pt", "value": "Ao longo dos anos"}],
+      "lab": [{"key": "en", "value": "Through the years"}, {"key": "pt", "value": "Ao longo dos anos"}]
+    },
+    {
+      "key": "ws_slider_done",
+      "owner": "wsc:quake1755",
+      "where": "E3: the chip that closes the time slider (the tour goes on).",
+      "cells": [{"key": "en", "value": "Done"}, {"key": "pt", "value": "Pronto"}],
+      "lab": [{"key": "en", "value": "Done"}, {"key": "pt", "value": "Pronto"}]
+    },
+    {
+      "key": "ws_not_now",
+      "owner": "exp:moments",
+      "where": "Moments (round P10.9, call 174 c): the show's offer, the chip that closes it (the show stays in the ✦ menu).",
+      "cells": [{"key": "en", "value": "Not now"}, {"key": "pt", "value": "Agora não"}],
+      "lab": [{"key": "en", "value": "Not now"}, {"key": "pt", "value": "Agora não"}]
+    },
+    {
+      "key": "ws_offer_remind_m",
+      "owner": "exp:moments",
+      "where": "Moments (round P10.9): a moment's offer, its Remind (the ladder's time with no answer). A voice line.",
+      "cells": [{"key": "en|expert", "value": "Whenever you like: shall we watch it?"}, {"key": "pt|expert", "value": "Quando quiser: vamos ver?"}, {"key": "en|fun", "value": "Whenever you're ready: shall we watch it?"}, {"key": "pt|fun", "value": "Quando quiseres: vemos?"}],
+      "lab": [{"key": "en|expert", "value": "Whenever you like: shall we watch it?"}, {"key": "pt|expert", "value": "Quando quiser: vamos ver?"}, {"key": "en|fun", "value": "Whenever you're ready: shall we watch it?"}, {"key": "pt|fun", "value": "Quando quiseres: vemos?"}]
+    },
+    {
+      "key": "sw_way_film",
+      "owner": "exp:moments",
+      "where": "The show (round P10.9, call 174 a): the way to watch it as a film on the phone (the rest view).",
+      "cells": [{"key": "en", "value": "On your phone, like a film"}, {"key": "pt", "value": "No telemóvel, como um filme"}],
+      "lab": [{"key": "en", "value": "On your phone, like a film"}, {"key": "pt", "value": "No telemóvel, como um filme"}]
+    },
+    {
+      "key": "sw_way_wall",
+      "owner": "exp:moments",
+      "where": "The show (round P10.9, call 174 a): the way to watch it on the real wall (AR).",
+      "cells": [{"key": "en", "value": "On the wall"}, {"key": "pt", "value": "Na parede"}],
+      "lab": [{"key": "en", "value": "On the wall"}, {"key": "pt", "value": "Na parede"}]
+    },
+    {
+      "key": "sw_ask",
+      "owner": "exp:moments",
+      "where": "The show (round P10.9): the choice's line, when the visitor starts the show from the ✦ menu and no way is kept yet. A voice line.",
+      "cells": [{"key": "en|expert", "value": "Would you like to watch it as a film on your phone, or on the wall itself?"}, {"key": "pt|expert", "value": "Prefere ver como um filme no telemóvel, ou na própria parede?"}, {"key": "en|fun", "value": "How shall we watch it: like a film on your phone, or right there on the wall?"}, {"key": "pt|fun", "value": "Como vemos: como um filme no telemóvel, ou ali mesmo na parede?"}],
+      "lab": [{"key": "en|expert", "value": "Would you like to watch it as a film on your phone, or on the wall itself?"}, {"key": "pt|expert", "value": "Prefere ver como um filme no telemóvel, ou na própria parede?"}, {"key": "en|fun", "value": "How shall we watch it: like a film on your phone, or right there on the wall?"}, {"key": "pt|fun", "value": "Como vemos: como um filme no telemóvel, ou ali mesmo na parede?"}]
+    },
+    {
+      "key": "sw_spot_back",
+      "owner": "exp:moments",
+      "where": "The show on the wall (round P10.9): the good spot, step back. A voice line.",
+      "cells": [{"key": "en|expert", "value": "To take in the whole wall, step back a few paces, and a little to the side."}, {"key": "pt|expert", "value": "Para ver a parede inteira, recue alguns passos, e um pouco para o lado."}, {"key": "en|fun", "value": "To see the whole wall, take a few big steps back, and a little to the side!"}, {"key": "pt|fun", "value": "Para veres a parede toda, dá uns passos grandes para trás, e um pouco para o lado!"}],
+      "lab": [{"key": "en|expert", "value": "To take in the whole wall, step back a few paces, and a little to the side."}, {"key": "pt|expert", "value": "Para ver a parede inteira, recue alguns passos, e um pouco para o lado."}, {"key": "en|fun", "value": "To see the whole wall, take a few big steps back, and a little to the side!"}, {"key": "pt|fun", "value": "Para veres a parede toda, dá uns passos grandes para trás, e um pouco para o lado!"}]
+    },
+    {
+      "key": "sw_spot_left",
+      "owner": "exp:moments",
+      "where": "The show on the wall (round P10.9): the good spot, a little to the left. A voice line.",
+      "cells": [{"key": "en|expert", "value": "A little to your left."}, {"key": "pt|expert", "value": "Um pouco para a sua esquerda."}, {"key": "en|fun", "value": "A little more to your left!"}, {"key": "pt|fun", "value": "Um pouco mais para a tua esquerda!"}],
+      "lab": [{"key": "en|expert", "value": "A little to your left."}, {"key": "pt|expert", "value": "Um pouco para a sua esquerda."}, {"key": "en|fun", "value": "A little more to your left!"}, {"key": "pt|fun", "value": "Um pouco mais para a tua esquerda!"}]
+    },
+    {
+      "key": "sw_spot_right",
+      "owner": "exp:moments",
+      "where": "The show on the wall (round P10.9): the good spot, a little to the right. A voice line.",
+      "cells": [{"key": "en|expert", "value": "A little to your right."}, {"key": "pt|expert", "value": "Um pouco para a sua direita."}, {"key": "en|fun", "value": "A little more to your right!"}, {"key": "pt|fun", "value": "Um pouco mais para a tua direita!"}],
+      "lab": [{"key": "en|expert", "value": "A little to your right."}, {"key": "pt|expert", "value": "Um pouco para a sua direita."}, {"key": "en|fun", "value": "A little more to your right!"}, {"key": "pt|fun", "value": "Um pouco mais para a tua direita!"}]
+    },
+    {
+      "key": "sw_spot_ok",
+      "owner": "exp:moments",
+      "where": "The show on the wall (round P10.9): the good spot reached; the show starts. A voice line.",
+      "cells": [{"key": "en|expert", "value": "That's the spot. Stay just there."}, {"key": "pt|expert", "value": "É aqui. Fique mesmo aí."}, {"key": "en|fun", "value": "Perfect! Stay right there, here it comes."}, {"key": "pt|fun", "value": "Perfeito! Fica aí mesmo, lá vai."}],
+      "lab": [{"key": "en|expert", "value": "That's the spot. Stay just there."}, {"key": "pt|expert", "value": "É aqui. Fique mesmo aí."}, {"key": "en|fun", "value": "Perfect! Stay right there, here it comes."}, {"key": "pt|fun", "value": "Perfeito! Fica aí mesmo, lá vai."}]
+    },
+    {
+      "key": "sw_spot_here",
+      "owner": "exp:moments",
+      "where": "The show on the wall (round P10.9): the chip that starts the show from where the visitor stands.",
+      "cells": [{"key": "en", "value": "Start here"}, {"key": "pt", "value": "Começar aqui"}],
+      "lab": [{"key": "en", "value": "Start here"}, {"key": "pt", "value": "Começar aqui"}]
+    },
+    {
+      "key": "sw_spot_meter",
+      "owner": "exp:moments",
+      "where": "The show on the wall (round P10.9): the good spot's meter ({0}: the share of the show's span in view).",
+      "cells": [{"key": "en", "value": "{0} of the wall in view"}, {"key": "pt", "value": "{0} da parede à vista"}],
+      "lab": [{"key": "en", "value": "{0} of the wall in view"}, {"key": "pt", "value": "{0} da parede à vista"}]
+    },
+    {
+      "key": "sw_aim_river",
+      "owner": "exp:moments",
+      "where": "The show on the wall (round P10.9): the aim target moves to the river. A voice line.",
+      "cells": [{"key": "en|expert", "value": "Down to the river, where the ships come in."}, {"key": "pt|expert", "value": "Desça o olhar até ao rio, onde chegam os barcos."}, {"key": "en|fun", "value": "Down by the river: the ships are coming in!"}, {"key": "pt|fun", "value": "Lá em baixo, no rio: vêm aí os barcos!"}],
+      "lab": [{"key": "en|expert", "value": "Down to the river, where the ships come in."}, {"key": "pt|expert", "value": "Desça o olhar até ao rio, onde chegam os barcos."}, {"key": "en|fun", "value": "Down by the river: the ships are coming in!"}, {"key": "pt|fun", "value": "Lá em baixo, no rio: vêm aí os barcos!"}]
+    },
+    {
+      "key": "sw_aim_bells",
+      "owner": "exp:moments",
+      "where": "The show on the wall (round P10.9): the aim target moves to the towers. A voice line.",
+      "cells": [{"key": "en|expert", "value": "Up to the church towers, as the bells ring out."}, {"key": "pt|expert", "value": "Suba às torres da igreja, enquanto os sinos tocam."}, {"key": "en|fun", "value": "Up to the towers: can you hear the bells?"}, {"key": "pt|fun", "value": "Lá em cima, nas torres: ouves os sinos?"}],
+      "lab": [{"key": "en|expert", "value": "Up to the church towers, as the bells ring out."}, {"key": "pt|expert", "value": "Suba às torres da igreja, enquanto os sinos tocam."}, {"key": "en|fun", "value": "Up to the towers: can you hear the bells?"}, {"key": "pt|fun", "value": "Lá em cima, nas torres: ouves os sinos?"}]
+    },
+    {
+      "key": "sw_aim_square",
+      "owner": "exp:moments",
+      "where": "The show on the wall (round P10.9): the aim target moves to the square. A voice line.",
+      "cells": [{"key": "en|expert", "value": "Across to the square, where people come and go."}, {"key": "pt|expert", "value": "Até ao largo, onde as pessoas vão e vêm."}, {"key": "en|fun", "value": "Over to the square: people are crossing!"}, {"key": "pt|fun", "value": "Ali, no largo: há gente a passar!"}],
+      "lab": [{"key": "en|expert", "value": "Across to the square, where people come and go."}, {"key": "pt|expert", "value": "Até ao largo, onde as pessoas vão e vêm."}, {"key": "en|fun", "value": "Over to the square: people are crossing!"}, {"key": "pt|fun", "value": "Ali, no largo: há gente a passar!"}]
+    },
+    {
+      "key": "sw_aim_light",
+      "owner": "exp:moments",
+      "where": "The show on the wall (round P10.9): the aim target returns to the palace. A voice line.",
+      "cells": [{"key": "en|expert", "value": "And back to the palace, in its evening light."}, {"key": "pt|expert", "value": "E de volta ao paço, na luz do fim da tarde."}, {"key": "en|fun", "value": "And back to the palace, all lit up!"}, {"key": "pt|fun", "value": "E de volta ao paço, todo iluminado!"}],
+      "lab": [{"key": "en|expert", "value": "And back to the palace, in its evening light."}, {"key": "pt|expert", "value": "E de volta ao paço, na luz do fim da tarde."}, {"key": "en|fun", "value": "And back to the palace, all lit up!"}, {"key": "pt|fun", "value": "E de volta ao paço, todo iluminado!"}]
+    },
+    {
+      "key": "jn_offer",
+      "owner": "exp:moment",
+      "where": "round 80 % · Play and extras: J1: a journey's offer ({0}: its seconds).",
+      "cells": [{"key": "en|expert", "value": "Shall I take you through this city's centuries? About {0} seconds."}, {"key": "pt|expert", "value": "Quer que o leve pelos séculos desta cidade? Cerca de {0} segundos."}, {"key": "en|fun", "value": "Shall we travel through time together? About {0} seconds."}, {"key": "pt|fun", "value": "Vamos viajar no tempo juntos? Cerca de {0} segundos."}],
+      "lab": [{"key": "en|expert", "value": "Shall I take you through this city's centuries? About {0} seconds."}, {"key": "pt|expert", "value": "Quer que o leve pelos séculos desta cidade? Cerca de {0} segundos."}, {"key": "en|fun", "value": "Shall we travel through time together? About {0} seconds."}, {"key": "pt|fun", "value": "Vamos viajar no tempo juntos? Cerca de {0} segundos."}]
+    },
+    {
+      "key": "jn_lives_1500",
+      "owner": "exp:moment",
+      "where": "round 80 % · Play and extras: J1: The palace's three lives, c. 1500. A voice line (registered, not rendered).",
+      "cells": [{"key": "en|expert", "value": "Around 1500, King Manuel brings his court down from the castle to this riverside palace."}, {"key": "pt|expert", "value": "Por volta de 1500, D. Manuel traz a corte do castelo para este paço à beira-rio."}, {"key": "en|fun", "value": "Long ago, a king moved his whole court right here, to the edge of the river!"}, {"key": "pt|fun", "value": "Há muito tempo, um rei mudou a corte inteira para aqui, mesmo à beira do rio!"}],
+      "lab": [{"key": "en|expert", "value": "Around 1500, King Manuel brings his court down from the castle to this riverside palace."}, {"key": "pt|expert", "value": "Por volta de 1500, D. Manuel traz a corte do castelo para este paço à beira-rio."}, {"key": "en|fun", "value": "Long ago, a king moved his whole court right here, to the edge of the river!"}, {"key": "pt|fun", "value": "Há muito tempo, um rei mudou a corte inteira para aqui, mesmo à beira do rio!"}]
+    },
+    {
+      "key": "jn_lives_1580",
+      "owner": "exp:moment",
+      "where": "round 80 % · Play and extras: J1: The palace's three lives, the 1580s. A voice line (registered, not rendered).",
+      "cells": [{"key": "en|expert", "value": "In the 1580s the Torreão rises at its end, a tower built to be seen from every ship."}, {"key": "pt|expert", "value": "Nos anos 1580 ergue-se o Torreão na sua ponta, uma torre feita para ser vista de todos os navios."}, {"key": "en|fun", "value": "Then a tall tower grew at the end of the palace, looking out over the water."}, {"key": "pt|fun", "value": "Depois, cresceu uma torre alta na ponta do paço, a olhar para a água."}],
+      "lab": [{"key": "en|expert", "value": "In the 1580s the Torreão rises at its end, a tower built to be seen from every ship."}, {"key": "pt|expert", "value": "Nos anos 1580 ergue-se o Torreão na sua ponta, uma torre feita para ser vista de todos os navios."}, {"key": "en|fun", "value": "Then a tall tower grew at the end of the palace, looking out over the water."}, {"key": "pt|fun", "value": "Depois, cresceu uma torre alta na ponta do paço, a olhar para a água."}]
+    },
+    {
+      "key": "jn_lives_1755",
+      "owner": "exp:moment",
+      "where": "round 80 % · Play and extras: J1: The palace's three lives, 1755. A voice line (registered, not rendered).",
+      "cells": [{"key": "en|expert", "value": "In 1755 the earthquake and the fires take it all: its library, its paintings, its tower."}, {"key": "pt|expert", "value": "Em 1755 o terramoto e os incêndios levam tudo: a biblioteca, as pinturas, a torre."}, {"key": "en|fun", "value": "And one morning the ground shook, and the palace was gone. But look how much we still remember!"}, {"key": "pt|fun", "value": "E numa manhã a terra tremeu, e o paço desapareceu. Mas vê quanto ainda nos lembramos!"}],
+      "lab": [{"key": "en|expert", "value": "In 1755 the earthquake and the fires take it all: its library, its paintings, its tower."}, {"key": "pt|expert", "value": "Em 1755 o terramoto e os incêndios levam tudo: a biblioteca, as pinturas, a torre."}, {"key": "en|fun", "value": "And one morning the ground shook, and the palace was gone. But look how much we still remember!"}, {"key": "pt|fun", "value": "E numa manhã a terra tremeu, e o paço desapareceu. Mas vê quanto ainda nos lembramos!"}]
+    },
+    {
+      "key": "jn_morning_hook",
+      "owner": "exp:moment",
+      "where": "round Time, part 3 (_4.8 J3): The morning of 1 November, a journey over the earthquake's zoom: its hook (Expert, Normal and Deep). A voice line.",
+      "cells": [{"key": "en", "value": "One morning in 1755 changed this city for ever. Shall we live it, hour by hour?"}, {"key": "pt", "value": "Uma manhã de 1755 mudou esta cidade para sempre. Vamos vivê-la, hora a hora?"}],
+      "lab": [{"key": "en", "value": "One morning in 1755 changed this city for ever. Shall we live it, hour by hour?"}, {"key": "pt", "value": "Uma manhã de 1755 mudou esta cidade para sempre. Vamos vivê-la, hora a hora?"}]
+    },
+    {
+      "key": "jn_morning_0930",
+      "owner": "exp:moment",
+      "where": "round Time, part 3 (J3): the journey's stop at 09:30. A voice line.",
+      "cells": [{"key": "en", "value": "All Saints' Day, 1755. About half past nine: the churches are full, and candles burn on every altar."}, {"key": "pt", "value": "Dia de Todos os Santos, 1755. Por volta das nove e meia: as igrejas estão cheias e há velas acesas em todos os altares."}],
+      "lab": [{"key": "en", "value": "All Saints' Day, 1755. About half past nine: the churches are full, and candles burn on every altar."}, {"key": "pt", "value": "Dia de Todos os Santos, 1755. Por volta das nove e meia: as igrejas estão cheias e há velas acesas em todos os altares."}]
+    },
+    {
+      "key": "jn_morning_0940",
+      "owner": "exp:moment",
+      "where": "round Time, part 3 (J3): the journey's stop at 09:40. A voice line.",
+      "cells": [{"key": "en", "value": "About twenty to ten, the ground shakes: three times, for close to ten minutes. The great churches fall on the people inside."}, {"key": "pt", "value": "Por volta das dez menos vinte, a terra treme: três vezes, durante quase dez minutos. As grandes igrejas caem sobre quem lá está dentro."}],
+      "lab": [{"key": "en", "value": "About twenty to ten, the ground shakes: three times, for close to ten minutes. The great churches fall on the people inside."}, {"key": "pt", "value": "Por volta das dez menos vinte, a terra treme: três vezes, durante quase dez minutos. As grandes igrejas caem sobre quem lá está dentro."}]
+    },
+    {
+      "key": "jn_morning_1020",
+      "owner": "exp:moment",
+      "where": "round Time, part 3 (J3): the journey's stop at 10:20. A voice line.",
+      "cells": [{"key": "en", "value": "Many run to the open quay, away from the falling stone. Then the river draws back, and returns as a wave."}, {"key": "pt", "value": "Muitos fogem para o cais aberto, longe da pedra que cai. Depois o rio recua, e volta como uma onda."}],
+      "lab": [{"key": "en", "value": "Many run to the open quay, away from the falling stone. Then the river draws back, and returns as a wave."}, {"key": "pt", "value": "Muitos fogem para o cais aberto, longe da pedra que cai. Depois o rio recua, e volta como uma onda."}]
+    },
+    {
+      "key": "jn_morning_noon",
+      "owner": "exp:moment",
+      "where": "round Time, part 3 (J3): the journey's stop at noon (Normal and Deep). A voice line.",
+      "cells": [{"key": "en", "value": "By noon, the fallen candles have lit the ruins. The fires will burn for five days."}, {"key": "pt", "value": "Ao meio-dia, as velas caídas incendeiam as ruínas. O fogo vai arder durante cinco dias."}],
+      "lab": [{"key": "en", "value": "By noon, the fallen candles have lit the ruins. The fires will burn for five days."}, {"key": "pt", "value": "Ao meio-dia, as velas caídas incendeiam as ruínas. O fogo vai arder durante cinco dias."}]
+    },
+    {
+      "key": "jn_morning_after",
+      "owner": "exp:moment",
+      "where": "round Time, part 3 (J3): the journey's stop the day after. A voice line.",
+      "cells": [{"key": "en", "value": "The next morning, the palace and its library are ashes. And still, the city began again."}, {"key": "pt", "value": "Na manhã seguinte, o paço e a sua biblioteca são cinzas. E mesmo assim, a cidade recomeçou."}],
+      "lab": [{"key": "en", "value": "The next morning, the palace and its library are ashes. And still, the city began again."}, {"key": "pt", "value": "Na manhã seguinte, o paço e a sua biblioteca são cinzas. E mesmo assim, a cidade recomeçou."}]
+    },
+    {
+      "key": "jn_morning_rebuild",
+      "owner": "exp:moment",
+      "where": "round Time, part 3 (J3): the rebuilding line, said after the journey's quiet as the wall reaches 1758. A voice line.",
+      "cells": [{"key": "en", "value": "Within three years, new streets were drawn on a grid, and the houses were built to bend, not break. This square rose from the ashes."}, {"key": "pt", "value": "Em três anos, novas ruas foram desenhadas em quadrícula, e as casas foram feitas para dobrar, sem partir. Esta praça nasceu das cinzas."}],
+      "lab": [{"key": "en", "value": "Within three years, new streets were drawn on a grid, and the houses were built to bend, not break. This square rose from the ashes."}, {"key": "pt", "value": "Em três anos, novas ruas foram desenhadas em quadrícula, e as casas foram feitas para dobrar, sem partir. Esta praça nasceu das cinzas."}]
+    },
+    {
+      "key": "dy_offer",
+      "owner": "exp:moment",
+      "where": "round 80 % · Play and extras: J2: A day in 1700's offer ({0}: its seconds). A voice line (registered, not rendered).",
+      "cells": [{"key": "en|expert", "value": "May I show you a day in this city around 1700, from dawn to night? About {0} seconds."}, {"key": "pt|expert", "value": "Posso mostrar-lhe um dia nesta cidade por volta de 1700, da madrugada à noite? Cerca de {0} segundos."}, {"key": "en|fun", "value": "Shall we watch a whole day in 1700, from sunrise to bedtime? About {0} seconds."}, {"key": "pt|fun", "value": "Vamos ver um dia inteiro de 1700, do nascer do sol até à hora de dormir? Cerca de {0} segundos."}],
+      "lab": [{"key": "en|expert", "value": "May I show you a day in this city around 1700, from dawn to night? About {0} seconds."}, {"key": "pt|expert", "value": "Posso mostrar-lhe um dia nesta cidade por volta de 1700, da madrugada à noite? Cerca de {0} segundos."}, {"key": "en|fun", "value": "Shall we watch a whole day in 1700, from sunrise to bedtime? About {0} seconds."}, {"key": "pt|fun", "value": "Vamos ver um dia inteiro de 1700, do nascer do sol até à hora de dormir? Cerca de {0} segundos."}]
+    },
+    {
+      "key": "dy_end",
+      "owner": "exp:moment",
+      "where": "round 80 % · Play and extras: J2: A day in 1700's end line. A voice line (registered, not rendered).",
+      "cells": [{"key": "en|expert", "value": "And night falls on the river: only the ships' lanterns, and the bells keeping the hours."}, {"key": "pt|expert", "value": "E a noite cai sobre o rio: só as lanternas dos navios, e os sinos a marcar as horas."}, {"key": "en|fun", "value": "Good night, painted city! The lanterns are lit on every ship."}, {"key": "pt|fun", "value": "Boa noite, cidade pintada! As lanternas estão acesas em todos os barcos."}],
+      "lab": [{"key": "en|expert", "value": "And night falls on the river: only the ships' lanterns, and the bells keeping the hours."}, {"key": "pt|expert", "value": "E a noite cai sobre o rio: só as lanternas dos navios, e os sinos a marcar as horas."}, {"key": "en|fun", "value": "Good night, painted city! The lanterns are lit on every ship."}, {"key": "pt|fun", "value": "Boa noite, cidade pintada! As lanternas estão acesas em todos os barcos."}]
+    },
+    {
+      "key": "dy_wake",
+      "owner": "exp:moment",
+      "where": "round Time, part 3 (_4.8 J2): A day in 1700, Fun: the guide wakes the city as the show begins (the show's conductor line, Fun only). A voice line.",
+      "cells": [{"key": "en", "value": "Wake up, Lisbon! The sun is rising, the boats are stirring. Come on, sleepy city, a whole day is waiting!"}, {"key": "pt", "value": "Acorda, Lisboa! O sol está a nascer e os barcos já se mexem. Vamos lá, cidade dorminhoca, há um dia inteiro à tua espera!"}],
+      "lab": [{"key": "en", "value": "Wake up, Lisbon! The sun is rising, the boats are stirring. Come on, sleepy city, a whole day is waiting!"}, {"key": "pt", "value": "Acorda, Lisboa! O sol está a nascer e os barcos já se mexem. Vamos lá, cidade dorminhoca, há um dia inteiro à tua espera!"}]
+    },
+    {
+      "key": "ws_grid_label",
+      "owner": "wsc:quake1755",
+      "where": "round 80 % · The map (M5): the label of the new grid over the old city (act 3).",
+      "cells": [{"key": "en", "value": "Reconstruction · from the 1756 plan"}, {"key": "pt", "value": "Reconstituição · segundo o plano de 1756"}],
+      "lab": [{"key": "en", "value": "Reconstruction · from the 1756 plan"}, {"key": "pt", "value": "Reconstituição · segundo o plano de 1756"}]
+    },
+    {
+      "key": "ws_grid_line",
+      "owner": "wsc:quake1755",
+      "where": "round 80 % · The map (M5): the guide's line as the grid draws. Fun's words here, Expert's its own. A voice line (registered, not rendered).",
+      "cells": [{"key": "en|expert", "value": "After 1755, Eugénio dos Santos and Carlos Mardel laid a straight grid over the old tangle of lanes."}, {"key": "pt|expert", "value": "Depois de 1755, Eugénio dos Santos e Carlos Mardel traçaram uma grelha reta sobre o emaranhado de vielas."}, {"key": "en|fun", "value": "A giant drew straight lines over the old city!"}, {"key": "pt|fun", "value": "Um gigante desenhou linhas retas sobre a cidade velha!"}],
+      "lab": [{"key": "en|expert", "value": "After 1755, Eugénio dos Santos and Carlos Mardel laid a straight grid over the old tangle of lanes."}, {"key": "pt|expert", "value": "Depois de 1755, Eugénio dos Santos e Carlos Mardel traçaram uma grelha reta sobre o emaranhado de vielas."}, {"key": "en|fun", "value": "A giant drew straight lines over the old city!"}, {"key": "pt|fun", "value": "Um gigante desenhou linhas retas sobre a cidade velha!"}]
+    },
+    {
+      "key": "ws_city_label",
+      "owner": "wsc:quake1755",
+      "where": "round 80 % · The map (M7): act 4's today's city form, its label.",
+      "cells": [{"key": "en", "value": "Today's city · from the painter's eye"}, {"key": "pt", "value": "A cidade de hoje · do olhar do pintor"}],
+      "lab": [{"key": "en", "value": "Today's city · from the painter's eye"}, {"key": "pt", "value": "A cidade de hoje · do olhar do pintor"}]
+    },
+    {
+      "key": "ws_city_line",
+      "owner": "wsc:quake1755",
+      "where": "round 80 % · The map (M7): the guide's line as the wipe reaches today's city. Fun's words here, Expert's its own. A voice line (registered, not rendered).",
+      "cells": [{"key": "en|expert", "value": "And here is today's city from the painter's own viewpoint, three centuries on."}, {"key": "pt|expert", "value": "E eis a cidade de hoje do próprio ponto de vista do pintor, três séculos depois."}, {"key": "en|fun", "value": "And now look: the city of today, from the very same spot!"}, {"key": "pt|fun", "value": "E agora olha: a cidade de hoje, do mesmo sítio!"}],
+      "lab": [{"key": "en|expert", "value": "And here is today's city from the painter's own viewpoint, three centuries on."}, {"key": "pt|expert", "value": "E eis a cidade de hoje do próprio ponto de vista do pintor, três séculos depois."}, {"key": "en|fun", "value": "And now look: the city of today, from the very same spot!"}, {"key": "pt|fun", "value": "E agora olha: a cidade de hoje, do mesmo sítio!"}]
+    },
+    {
+      "key": "st_kind_history",
+      "owner": "gt:stories",
+      "where": "Stories (round B3, _4.9 §5): the kind label of a story that happened (H1), on its caption and reel; its tap opens How we know.",
+      "cells": [{"key": "en", "value": "History"}, {"key": "pt", "value": "História"}],
+      "lab": [{"key": "en", "value": "History"}, {"key": "pt", "value": "História"}]
+    },
+    {
+      "key": "st_kind_legend",
+      "owner": "gt:stories",
+      "where": "Stories (round B3, _4.9 §5): the kind label of a legend (H1).",
+      "cells": [{"key": "en", "value": "Legend"}, {"key": "pt", "value": "Lenda"}],
+      "lab": [{"key": "en", "value": "Legend"}, {"key": "pt", "value": "Lenda"}]
+    },
+    {
+      "key": "st_kind_curiosity",
+      "owner": "gt:stories",
+      "where": "Stories (round B3, _4.9 §5): the kind label of a curiosity (H1).",
+      "cells": [{"key": "en", "value": "Curiosity"}, {"key": "pt", "value": "Curiosidade"}],
+      "lab": [{"key": "en", "value": "Curiosity"}, {"key": "pt", "value": "Curiosidade"}]
+    },
+    {
+      "key": "st_kind_imagined",
+      "owner": "gt:stories",
+      "where": "Stories (round B3, _4.9 §5): the kind label of an imagined story (H1: a made-up person in real places, the show's people).",
+      "cells": [{"key": "en", "value": "Imagined"}, {"key": "pt", "value": "Imaginada"}],
+      "lab": [{"key": "en", "value": "Imagined"}, {"key": "pt", "value": "Imaginada"}]
+    },
+    {
+      "key": "st_kind_legend_line",
+      "owner": "gt:stories",
+      "where": "Stories (round B3, _4.9 §5): the guide's opening of a legend (said before its hook). Fun's words here, Expert's its own. A voice line.",
+      "cells": [{"key": "en|expert", "value": "This one is a legend: nobody can prove it, but it has been told for centuries."}, {"key": "pt|expert", "value": "Esta é uma lenda: ninguém a pode provar, mas conta-se há séculos."}, {"key": "en|fun", "value": "This one's a legend. Nobody can prove it, but people have told it for hundreds of years!"}, {"key": "pt|fun", "value": "Esta é uma lenda. Ninguém a consegue provar, mas as pessoas contam-na há centenas de anos!"}],
+      "lab": [{"key": "en|expert", "value": "This one is a legend: nobody can prove it, but it has been told for centuries."}, {"key": "pt|expert", "value": "Esta é uma lenda: ninguém a pode provar, mas conta-se há séculos."}, {"key": "en|fun", "value": "This one's a legend. Nobody can prove it, but people have told it for hundreds of years!"}, {"key": "pt|fun", "value": "Esta é uma lenda. Ninguém a consegue provar, mas as pessoas contam-na há centenas de anos!"}]
+    },
+    {
+      "key": "st_kind_imagined_line",
+      "owner": "gt:stories",
+      "where": "Stories (round B3, _4.9 §5): the guide's opening of an imagined story. Fun's words here, Expert's its own. A voice line.",
+      "cells": [{"key": "en|expert", "value": "This story is imagined; the places in it are real, and still here in the tiles."}, {"key": "pt|expert", "value": "Esta história é imaginada; os lugares são reais, e continuam aqui nos azulejos."}, {"key": "en|fun", "value": "This one's made up, but everything in it is real, and still right here in the tiles!"}, {"key": "pt|fun", "value": "Esta é inventada, mas tudo o que lá está é verdadeiro, e continua aqui nos azulejos!"}],
+      "lab": [{"key": "en|expert", "value": "This story is imagined; the places in it are real, and still here in the tiles."}, {"key": "pt|expert", "value": "Esta história é imaginada; os lugares são reais, e continuam aqui nos azulejos."}, {"key": "en|fun", "value": "This one's made up, but everything in it is real, and still right here in the tiles!"}, {"key": "pt|fun", "value": "Esta é inventada, mas tudo o que lá está é verdadeiro, e continua aqui nos azulejos!"}]
+    },
+    {
+      "key": "st_people_say",
+      "owner": "gt:stories",
+      "where": "Stories (round B3, _4.9 §5): the tag on a disputed beat (H2): the sources disagree.",
+      "cells": [{"key": "en", "value": "People say"}, {"key": "pt", "value": "Diz-se"}],
+      "lab": [{"key": "en", "value": "People say"}, {"key": "pt", "value": "Diz-se"}]
+    },
+    {
+      "key": "st_people_say_line",
+      "owner": "gt:stories",
+      "where": "Stories (round B3, _4.9 §5): the guide's word before a story's first disputed beat (H2). Fun's words here, Expert's its own. A voice line.",
+      "cells": [{"key": "en|expert", "value": "What follows is what people say; the sources don't agree."}, {"key": "pt|expert", "value": "O que se segue é o que se diz; as fontes não concordam."}, {"key": "en|fun", "value": "Now, this next bit is what people say. Nobody knows for sure!"}, {"key": "pt|fun", "value": "Agora, esta parte é o que as pessoas dizem. Ninguém sabe ao certo!"}],
+      "lab": [{"key": "en|expert", "value": "What follows is what people say; the sources don't agree."}, {"key": "pt|expert", "value": "O que se segue é o que se diz; as fontes não concordam."}, {"key": "en|fun", "value": "Now, this next bit is what people say. Nobody knows for sure!"}, {"key": "pt|fun", "value": "Agora, esta parte é o que as pessoas dizem. Ninguém sabe ao certo!"}]
+    },
+    {
+      "key": "st_as_said",
+      "owner": "gt:stories",
+      "where": "Stories (round B3, _4.9 §5): a cameo's label when its words have no source (H3): the character's words are written, never quoted.",
+      "cells": [{"key": "en", "value": "as he might have said"}, {"key": "pt", "value": "como talvez tivesse dito"}],
+      "lab": [{"key": "en", "value": "as he might have said"}, {"key": "pt", "value": "como talvez tivesse dito"}]
+    },
+    {
+      "key": "st_sure_high",
+      "owner": "gt:stories",
+      "where": "Stories (round B3, _4.9 §5): How we know: how sure we are, high.",
+      "cells": [{"key": "en", "value": "We're sure of it."}, {"key": "pt", "value": "Temos a certeza."}],
+      "lab": [{"key": "en", "value": "We're sure of it."}, {"key": "pt", "value": "Temos a certeza."}]
+    },
+    {
+      "key": "st_sure_medium",
+      "owner": "gt:stories",
+      "where": "Stories (round B3, _4.9 §5): How we know: how sure we are, medium.",
+      "cells": [{"key": "en", "value": "Fairly sure: the sources agree on most of it."}, {"key": "pt", "value": "Quase certo: as fontes concordam no essencial."}],
+      "lab": [{"key": "en", "value": "Fairly sure: the sources agree on most of it."}, {"key": "pt", "value": "Quase certo: as fontes concordam no essencial."}]
+    },
+    {
+      "key": "st_sure_low",
+      "owner": "gt:stories",
+      "where": "Stories (round B3, _4.9 §5): How we know: how sure we are, low.",
+      "cells": [{"key": "en", "value": "Not sure: it's a legend, or the sources disagree."}, {"key": "pt", "value": "Pouco certo: é uma lenda, ou as fontes discordam."}],
+      "lab": [{"key": "en", "value": "Not sure: it's a legend, or the sources disagree."}, {"key": "pt", "value": "Pouco certo: é uma lenda, ou as fontes discordam."}]
+    },
+    {
+      "key": "st_sources",
+      "owner": "gt:stories",
+      "where": "Stories (round B3, _4.9 §5): How we know: the sources' heading.",
+      "cells": [{"key": "en", "value": "Sources"}, {"key": "pt", "value": "Fontes"}],
+      "lab": [{"key": "en", "value": "Sources"}, {"key": "pt", "value": "Fontes"}]
+    },
+    {
+      "key": "st_watch",
+      "owner": "gt:stories",
+      "where": "Stories (round B3, _4.9 §5): the card's Story block: watch its story like a film (the reel).",
+      "cells": [{"key": "en", "value": "Watch"}, {"key": "pt", "value": "Ver"}],
+      "lab": [{"key": "en", "value": "Watch"}, {"key": "pt", "value": "Ver"}]
+    },
+    {
+      "key": "st_onwall",
+      "owner": "gt:stories",
+      "where": "Stories (round B3, _4.9 §5): the card's Story block: the guide tells its story on the wall (with the camera).",
+      "cells": [{"key": "en", "value": "Tell it on the wall"}, {"key": "pt", "value": "Contar na parede"}],
+      "lab": [{"key": "en", "value": "Tell it on the wall"}, {"key": "pt", "value": "Contar na parede"}]
+    },
+    {
+      "key": "st_next",
+      "owner": "gt:stories",
+      "where": "Stories (round B3, _4.9 §5): the caption's Next on the wall (a tap moves on).",
+      "cells": [{"key": "en", "value": "Next"}, {"key": "pt", "value": "Seguinte"}],
+      "lab": [{"key": "en", "value": "Next"}, {"key": "pt", "value": "Seguinte"}]
+    },
+    {
+      "key": "st_look_line",
+      "owner": "gt:stories",
+      "where": "Stories (round B3, _4.9 §5): Look up, when a story has no Look up of its own: the reel gives the wall back. Fun's words here, Expert's its own. A voice line.",
+      "cells": [{"key": "en|expert", "value": "Now look up at the real wall: it's all still there."}, {"key": "pt|expert", "value": "Agora olhe para a parede verdadeira: está lá tudo."}, {"key": "en|fun", "value": "Now look up at the real wall. Can you find it?"}, {"key": "pt|fun", "value": "Agora olha para a parede verdadeira. Consegues encontrá-lo?"}],
+      "lab": [{"key": "en|expert", "value": "Now look up at the real wall: it's all still there."}, {"key": "pt|expert", "value": "Agora olhe para a parede verdadeira: está lá tudo."}, {"key": "en|fun", "value": "Now look up at the real wall. Can you find it?"}, {"key": "pt|fun", "value": "Agora olha para a parede verdadeira. Consegues encontrá-lo?"}]
+    },
+    {
+      "key": "st_another",
+      "owner": "gt:stories",
+      "where": "Stories (round B3, _4.9 §5): the end's chip: another story at the place it ended on (never played by itself).",
+      "cells": [{"key": "en", "value": "Another story here"}, {"key": "pt", "value": "Outra história aqui"}],
+      "lab": [{"key": "en", "value": "Another story here"}, {"key": "pt", "value": "Outra história aqui"}]
+    },
+    {
+      "key": "st_another_line",
+      "owner": "gt:stories",
+      "where": "Stories (round B3, _4.9 §5): the guide's word with Another story here. Fun's words here, Expert's its own. A voice line.",
+      "cells": [{"key": "en|expert", "value": "There's another story right here, if you'd like."}, {"key": "pt|expert", "value": "Há outra história mesmo aqui, se quiser."}, {"key": "en|fun", "value": "Want another story? There's one right here!"}, {"key": "pt|fun", "value": "Queres outra história? Há uma mesmo aqui!"}],
+      "lab": [{"key": "en|expert", "value": "There's another story right here, if you'd like."}, {"key": "pt|expert", "value": "Há outra história mesmo aqui, se quiser."}, {"key": "en|fun", "value": "Want another story? There's one right here!"}, {"key": "pt|fun", "value": "Queres outra história? Há uma mesmo aqui!"}]
+    },
+    {
+      "key": "st_back",
+      "owner": "gt:stories",
+      "where": "Stories (round B3, _4.9 §5): the end's chip: back to the wall (the story ends).",
+      "cells": [{"key": "en", "value": "Back to the wall"}, {"key": "pt", "value": "Voltar à parede"}],
+      "lab": [{"key": "en", "value": "Back to the wall"}, {"key": "pt", "value": "Voltar à parede"}]
+    },
+    {
+      "key": "st_menu",
+      "owner": "gt:stories",
+      "where": "Stories (round B3, _4.9 §5): the ✦ menu's row: the story of the place in the middle of the view.",
+      "cells": [{"key": "en", "value": "A story here"}, {"key": "pt", "value": "Uma história aqui"}],
+      "lab": [{"key": "en", "value": "A story here"}, {"key": "pt", "value": "Uma história aqui"}]
+    },
+    {
+      "key": "st_finale",
+      "owner": "gt:stories",
+      "where": "Stories (round B3, _4.9 §5): the finale's chip after the quake's acts (Expert): the story told with the acts (S1).",
+      "cells": [{"key": "en|expert", "value": "Tell me the story"}, {"key": "pt|expert", "value": "Conte-me a história"}, {"key": "en|fun", "value": "Tell me the story"}, {"key": "pt|fun", "value": "Conta-me a história"}],
+      "lab": [{"key": "en|expert", "value": "Tell me the story"}, {"key": "pt|expert", "value": "Conte-me a história"}, {"key": "en|fun", "value": "Tell me the story"}, {"key": "pt|fun", "value": "Conta-me a história"}]
+    },
+    {
+      "key": "st_offer",
+      "owner": "gt:stories",
+      "where": "Stories (round B3, _4.9 §5): the guide's offer when a storied place is held in view ({0}: the story's name), at the one pace. Fun's words here, Expert's its own. A voice line.",
+      "cells": [{"key": "en|expert", "value": "There's a story here: {0}. Shall I tell it?"}, {"key": "pt|expert", "value": "Há uma história aqui: {0}. Conto-a?"}, {"key": "en|fun", "value": "I know a story about this: {0}. Want to hear it?"}, {"key": "pt|fun", "value": "Sei uma história sobre isto: {0}. Queres ouvir?"}],
+      "lab": [{"key": "en|expert", "value": "There's a story here: {0}. Shall I tell it?"}, {"key": "pt|expert", "value": "Há uma história aqui: {0}. Conto-a?"}, {"key": "en|fun", "value": "I know a story about this: {0}. Want to hear it?"}, {"key": "pt|fun", "value": "Sei uma história sobre isto: {0}. Queres ouvir?"}]
+    },
+    {
+      "key": "st_offer_yes",
+      "owner": "gt:stories",
+      "where": "Stories (round B3, _4.9 §5): the offer's chip: tell it.",
+      "cells": [{"key": "en|expert", "value": "Tell me"}, {"key": "pt|expert", "value": "Conte-me"}, {"key": "en|fun", "value": "Tell me"}, {"key": "pt|fun", "value": "Conta-me"}],
+      "lab": [{"key": "en|expert", "value": "Tell me"}, {"key": "pt|expert", "value": "Conte-me"}, {"key": "en|fun", "value": "Tell me"}, {"key": "pt|fun", "value": "Conta-me"}]
+    },
+    {
+      "key": "st_fill_yes",
+      "owner": "gt:stories",
+      "where": "Stories (round B3, _4.9 §5): a story's end offer (S4: the square filled with life): yes.",
+      "cells": [{"key": "en|expert", "value": "Yes, please"}, {"key": "pt|expert", "value": "Sim, por favor"}, {"key": "en|fun", "value": "Yes, fill it!"}, {"key": "pt|fun", "value": "Sim, enche-a!"}],
+      "lab": [{"key": "en|expert", "value": "Yes, please"}, {"key": "pt|expert", "value": "Sim, por favor"}, {"key": "en|fun", "value": "Yes, fill it!"}, {"key": "pt|fun", "value": "Sim, enche-a!"}]
+    },
+    {
+      "key": "st_added",
+      "owner": "gt:stories",
+      "where": "Stories (round B3, _4.9 §5): the label while the end offer's use plays: the people on the square are the app's, not the painter's (H1).",
+      "cells": [{"key": "en", "value": "Added by the app"}, {"key": "pt", "value": "Acrescentado pela app"}],
+      "lab": [{"key": "en", "value": "Added by the app"}, {"key": "pt", "value": "Acrescentado pela app"}]
+    },
+    {
+      "key": "st_answer",
+      "owner": "gt:stories",
+      "where": "Stories (round B3, _4.9 §5): the end's question: its answer, shown after it.",
+      "cells": [{"key": "en", "value": "The answer"}, {"key": "pt", "value": "A resposta"}],
+      "lab": [{"key": "en", "value": "The answer"}, {"key": "pt", "value": "A resposta"}]
+    },
+    {
+      "key": "st_find_tap",
+      "owner": "gt:stories",
+      "where": "Stories (round B3, _4.9 §5): a find in the reel (no camera): a tap on the picture finds it.",
+      "cells": [{"key": "en|expert", "value": "Tap where you see it."}, {"key": "pt|expert", "value": "Toque onde o vir."}, {"key": "en|fun", "value": "Tap where you see it."}, {"key": "pt|fun", "value": "Toca onde o vires."}],
+      "lab": [{"key": "en|expert", "value": "Tap where you see it."}, {"key": "pt|expert", "value": "Toque onde o vir."}, {"key": "en|fun", "value": "Tap where you see it."}, {"key": "pt|fun", "value": "Toca onde o vires."}]
+    },
+    {
+      "key": "st_find_hint",
+      "owner": "gt:stories",
+      "where": "Stories (round B3, _4.9 §5): a find's ladder, its first hint when the story has none of its own. Fun's words here, Expert's its own. A voice line.",
+      "cells": [{"key": "en|expert", "value": "Look closely…"}, {"key": "pt|expert", "value": "Olhe com atenção…"}, {"key": "en|fun", "value": "Look closely…"}, {"key": "pt|fun", "value": "Olha com atenção…"}],
+      "lab": [{"key": "en|expert", "value": "Look closely…"}, {"key": "pt|expert", "value": "Olhe com atenção…"}, {"key": "en|fun", "value": "Look closely…"}, {"key": "pt|fun", "value": "Olha com atenção…"}]
+    },
+    {
+      "key": "st_find_show",
+      "owner": "gt:stories",
+      "where": "Stories (round B3, _4.9 §5): a find's ladder, the last step: the guide shows it. Fun's words here, Expert's its own. A voice line.",
+      "cells": [{"key": "en|expert", "value": "Here, let me show you."}, {"key": "pt|expert", "value": "Deixe-me mostrar."}, {"key": "en|fun", "value": "Here, I'll show you!"}, {"key": "pt|fun", "value": "Anda, eu mostro-te!"}],
+      "lab": [{"key": "en|expert", "value": "Here, let me show you."}, {"key": "pt|expert", "value": "Deixe-me mostrar."}, {"key": "en|fun", "value": "Here, I'll show you!"}, {"key": "pt|fun", "value": "Anda, eu mostro-te!"}]
+    },
+    {
+      "key": "st_myth",
+      "owner": "gt:stories",
+      "where": "Stories (round 80 % Stories, F10 a): myth or fact's chip: Myth.",
+      "cells": [{"key": "en", "value": "Myth"}, {"key": "pt", "value": "Mito"}],
+      "lab": [{"key": "en", "value": "Myth"}, {"key": "pt", "value": "Mito"}]
+    },
+    {
+      "key": "st_fact",
+      "owner": "gt:stories",
+      "where": "Stories (round 80 % Stories, F10 a): myth or fact's chip: Fact.",
+      "cells": [{"key": "en", "value": "Fact"}, {"key": "pt", "value": "Facto"}],
+      "lab": [{"key": "en", "value": "Fact"}, {"key": "pt", "value": "Facto"}]
+    },
+    {
+      "key": "st_myth_right",
+      "owner": "gt:stories",
+      "where": "Stories (round 80 % Stories, F10 a): myth or fact, the visitor's pick right (the verdict's badge; Fun gets three stars). Fun's words here, Expert's its own.",
+      "cells": [{"key": "en|expert", "value": "Right"}, {"key": "pt|expert", "value": "Certo"}, {"key": "en|fun", "value": "You got it!"}, {"key": "pt|fun", "value": "Acertaste!"}],
+      "lab": [{"key": "en|expert", "value": "Right"}, {"key": "pt|expert", "value": "Certo"}, {"key": "en|fun", "value": "You got it!"}, {"key": "pt|fun", "value": "Acertaste!"}]
+    },
+    {
+      "key": "st_myth_wrong",
+      "owner": "gt:stories",
+      "where": "Stories (round 80 % Stories, F10 a): myth or fact, the visitor's pick not right (said kindly, then the verdict). Fun's words here, Expert's its own.",
+      "cells": [{"key": "en|expert", "value": "Not quite"}, {"key": "pt|expert", "value": "Não exatamente"}, {"key": "en|fun", "value": "Good guess, but…"}, {"key": "pt|fun", "value": "Boa tentativa, mas…"}],
+      "lab": [{"key": "en|expert", "value": "Not quite"}, {"key": "pt|expert", "value": "Não exatamente"}, {"key": "en|fun", "value": "Good guess, but…"}, {"key": "pt|fun", "value": "Boa tentativa, mas…"}]
+    },
+    {
+      "key": "st_drawn",
+      "owner": "gt:stories",
+      "where": "Stories (round 80 % Stories, F5): the label under a tile comic's panel: the app's drawing, made with AI (H1).",
+      "cells": [{"key": "en|expert", "value": "Drawn for you by the app · AI"}, {"key": "pt|expert", "value": "Desenhado para si pela app · IA"}, {"key": "en|fun", "value": "Drawn for you by the app · AI"}, {"key": "pt|fun", "value": "Desenhado para ti pela app · IA"}],
+      "lab": [{"key": "en|expert", "value": "Drawn for you by the app · AI"}, {"key": "pt|expert", "value": "Desenhado para si pela app · IA"}, {"key": "en|fun", "value": "Drawn for you by the app · AI"}, {"key": "pt|fun", "value": "Desenhado para ti pela app · IA"}]
+    },
+    {
+      "key": "st_eyes",
+      "owner": "gt:stories",
+      "where": "Stories (round 80 % Stories, F8): the cue of a sound beat (close your eyes): the wall dims and the bed plays under the line. Fun's words here, Expert's its own.",
+      "cells": [{"key": "en|expert", "value": "Close your eyes and listen"}, {"key": "pt|expert", "value": "Feche os olhos e escute"}, {"key": "en|fun", "value": "Close your eyes and listen"}, {"key": "pt|fun", "value": "Fecha os olhos e escuta"}],
+      "lab": [{"key": "en|expert", "value": "Close your eyes and listen"}, {"key": "pt|expert", "value": "Feche os olhos e escute"}, {"key": "en|fun", "value": "Close your eyes and listen"}, {"key": "pt|fun", "value": "Fecha os olhos e escuta"}]
+    },
+    {
+      "key": "ws_gaiola_ph",
+      "owner": "wsc:quake1755",
+      "where": "Fun's rebuilding: the gaiola's place in the balloon, a labelled placeholder until its 3D model.",
+      "cells": [{"key": "en", "value": "The gaiola: the wooden cage that holds (its 3D model to come)"}, {"key": "pt", "value": "A gaiola: a estrutura de madeira que aguenta (o modelo 3D vem depois)"}],
+      "lab": [{"key": "en", "value": "The gaiola: the wooden cage that holds (its 3D model to come)"}, {"key": "pt", "value": "A gaiola: a estrutura de madeira que aguenta (o modelo 3D vem depois)"}]
+    }
+  ]
+}

@@ -108,8 +108,17 @@ namespace TileStories.LivingRoom.Tests
                 if (c.LabelPt != null) label.Add(new LocalizedEntry { lang = "pt", value = c.LabelPt });
                 block.fields.Add(new BlockFieldValue { key = SizeComparisonBlock.PoiLabelField, text = label });
             }
-            return new CardGalleryDefinitions.Entry(SizeComparisonBlock.Kind, SizeComparisonBlock.SideBySide, c.Content, block, wallSetup: wallSetup);
+            // - the gallery's fabricated wall holds the living room's own words (its words/card.json), as the real wall does
+            return new CardGalleryDefinitions.Entry(SizeComparisonBlock.Kind, SizeComparisonBlock.SideBySide, c.Content, block, wallSetup: wall =>
+            {
+                wall.card_settings.strings.AddRange(TestWall.Load().card_settings.strings);
+                wallSetup?.Invoke(wall);
+            });
         }
+
+        // Reword one of the wall's own words in one language
+        private static void Reword(WallConfigData wall, string key, string lang, string text) =>
+            wall.card_settings.strings.First(w => w.key == key).cells.First(c => c.key == lang).value = text;
 
         private static System.Collections.Generic.List<LocalizedEntry> En(string value) => new() { new LocalizedEntry { lang = "en", value = value } };
 
@@ -322,16 +331,10 @@ namespace TileStories.LivingRoom.Tests
             yield return CardGalleryChecks.Render("Card_size_comparison_coin_round_pt");
 
             // - the wall rewords the app's word in Detail Card > Card Texts: its wording wins, in its own language only
-            yield return Show(c, v => view = v, wall => wall.card_settings.strings.Add(new CardStringEntry
-            {
-                key = LivingRoomCardTexts.Keys.ObjectTwoEuroCoin, text = new System.Collections.Generic.List<LocalizedEntry> { new() { lang = "pt", value = "Dois euros" } },
-            }));
+            yield return Show(c, v => view = v, wall => Reword(wall, LivingRoomCardTexts.Keys.ObjectTwoEuroCoin, "pt", "Dois euros"));
             Assert.AreEqual("Dois euros", view.ObjectName.text, "the wall's Portuguese wording wins over the app's");
             _harness.Language = "en";
-            yield return Show(c, v => view = v, wall => wall.card_settings.strings.Add(new CardStringEntry
-            {
-                key = LivingRoomCardTexts.Keys.ObjectTwoEuroCoin, text = new System.Collections.Generic.List<LocalizedEntry> { new() { lang = "pt", value = "Dois euros" } },
-            }));
+            yield return Show(c, v => view = v, wall => Reword(wall, LivingRoomCardTexts.Keys.ObjectTwoEuroCoin, "pt", "Dois euros"));
             Assert.AreEqual("2 euro coin", view.ObjectName.text, "the wall reworded only Portuguese: English keeps the app's word");
         }
 

@@ -7,8 +7,8 @@ namespace TileStories.Card
     // every BlockKindDefinition.Family and every rule that tests a family reads them, never a string literal.
     //
     // Order = the canvas order, in gaps of 10 so an app can slot its own family between two built-in ones.
-    // The labels themselves are data, not code: LabelKey names a CardStrings row (CardStrings.asset, en + pt),
-    // so a visitor reads them in their language and a wall can reword them in Card Texts. IconKey names a CardIcons
+    // The labels themselves are data, not code: LabelKey names a word of Card.words.json (en + pt),
+    // so a visitor reads them in their language and a wall can reword them in its words file. IconKey names a CardIcons
     // drawing and ColorToken a theme colour (_3.2 step 6, _3.3 R12.1): the values stay in the theme asset.
     //
     // The `navigation` family (order 85, _3.2 step 11a) arrived with its first kind, nav_icon_grid: its blocks move the visitor inside

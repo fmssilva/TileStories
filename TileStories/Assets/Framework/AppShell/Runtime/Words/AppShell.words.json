@@ -1,0 +1,784 @@
+{
+  "format": "words",
+  "version": 1,
+  "domain": "AppShell",
+  "words": [
+    {
+      "key": "lens_label",
+      "owner": "s8lens",
+      "where": "Before the chips (also their name for a screen reader).",
+      "cells": [{"key": "en", "value": "See it as"}, {"key": "pt", "value": "Ver como"}],
+      "lab": [{"key": "en", "value": "See it as"}, {"key": "pt", "value": "Ver como"}]
+    },
+    {
+      "key": "lens_all",
+      "owner": "s8lens",
+      "where": "The first chip: no lens.",
+      "cells": [{"key": "en", "value": "Everything"}, {"key": "pt", "value": "Tudo"}],
+      "lab": [{"key": "en", "value": "Everything"}, {"key": "pt", "value": "Tudo"}]
+    },
+    {
+      "key": "aud_title",
+      "owner": "s8onb",
+      "where": "The first card: the question.",
+      "cells": [{"key": "en", "value": "Who's exploring?"}, {"key": "pt", "value": "Quem explora?"}],
+      "lab": [{"key": "en", "value": "Who's exploring?"}, {"key": "pt", "value": "Quem explora?"}]
+    },
+    {
+      "key": "aud_expert",
+      "owner": "s8onb",
+      "where": "The Expert choice, the default (also in Settings and the scope bar).",
+      "cells": [{"key": "en", "value": "Expert"}, {"key": "pt", "value": "Especialista"}],
+      "lab": [{"key": "en", "value": "Expert"}, {"key": "pt", "value": "Especialista"}]
+    },
+    {
+      "key": "aud_expert_line",
+      "owner": "s8onb",
+      "where": "What Expert gives.",
+      "cells": [{"key": "en", "value": "Dates, sources and the details"}, {"key": "pt", "value": "Datas, fontes e os pormenores"}],
+      "lab": [{"key": "en", "value": "Dates, sources and the details"}, {"key": "pt", "value": "Datas, fontes e os pormenores"}]
+    },
+    {
+      "key": "aud_fun",
+      "owner": "s8onb",
+      "where": "The Fun choice (also in Settings and the scope bar; Divertido stays Playful's name). PROPOSED for CardStrings.",
+      "cells": [{"key": "en", "value": "Fun"}, {"key": "pt", "value": "Diversão"}],
+      "lab": [{"key": "en", "value": "Fun"}, {"key": "pt", "value": "Diversão"}]
+    },
+    {
+      "key": "aud_fun_line",
+      "owner": "s8onb",
+      "where": "What Fun gives. PROPOSED for CardStrings.",
+      "cells": [{"key": "en", "value": "Short stories, games and a playful guide"}, {"key": "pt", "value": "Histórias curtas, jogos e um guia brincalhão"}],
+      "lab": [{"key": "en", "value": "Short stories, games and a playful guide"}, {"key": "pt", "value": "Histórias curtas, jogos e um guia brincalhão"}]
+    },
+    {
+      "key": "aud_skip",
+      "owner": "s8onb",
+      "where": "Skip: the default audience (Expert).",
+      "cells": [{"key": "en", "value": "Skip"}, {"key": "pt", "value": "Saltar"}],
+      "lab": [{"key": "en", "value": "Skip"}, {"key": "pt", "value": "Saltar"}]
+    },
+    {
+      "key": "aud_note",
+      "owner": "s8onb",
+      "where": "Under the choices.",
+      "cells": [{"key": "en", "value": "You can change this in Settings."}, {"key": "pt", "value": "Pode mudar isto nas Definições."}],
+      "lab": [{"key": "en", "value": "You can change this in Settings."}, {"key": "pt", "value": "Pode mudar isto nas Definições."}]
+    },
+    {
+      "key": "settings_aud",
+      "owner": "s8set",
+      "where": "Settings: the audience row.",
+      "cells": [{"key": "en", "value": "Who's exploring?"}, {"key": "pt", "value": "Quem explora?"}],
+      "lab": [{"key": "en", "value": "Who's exploring?"}, {"key": "pt", "value": "Quem explora?"}]
+    },
+    {
+      "key": "settings_length",
+      "owner": "s8set",
+      "where": "Settings: the Depth row (Quick, Normal, Deep).",
+      "cells": [{"key": "en", "value": "How long do you have?"}, {"key": "pt", "value": "Quanto tempo tem?"}],
+      "lab": [{"key": "en", "value": "How long do you have?"}, {"key": "pt", "value": "Quanto tempo tem?"}]
+    },
+    {
+      "key": "length_quick",
+      "owner": "s8set",
+      "where": "Depth: Quick (App › 1.1 › Depth: the blocks of importance 1-3).",
+      "cells": [{"key": "en", "value": "Quick"}, {"key": "pt", "value": "Rápida"}],
+      "lab": [{"key": "en", "value": "Quick"}, {"key": "pt", "value": "Rápida"}]
+    },
+    {
+      "key": "length_classic",
+      "owner": "s8set",
+      "where": "Depth: Normal (importance 1-6; the code key stays classic).",
+      "cells": [{"key": "en", "value": "Normal"}, {"key": "pt", "value": "Normal"}],
+      "lab": [{"key": "en", "value": "Normal"}, {"key": "pt", "value": "Normal"}]
+    },
+    {
+      "key": "length_deep",
+      "owner": "s8set",
+      "where": "Depth: Deep (everything).",
+      "cells": [{"key": "en", "value": "Deep"}, {"key": "pt", "value": "Aprofundada"}],
+      "lab": [{"key": "en", "value": "Deep"}, {"key": "pt", "value": "Aprofundada"}]
+    },
+    {
+      "key": "length_minutes",
+      "owner": "s8set",
+      "where": "Under each Depth level: the wall tour's real time at it ({0}: the minutes).",
+      "cells": [{"key": "en", "value": "About {0} min"}, {"key": "pt", "value": "Cerca de {0} min"}],
+      "lab": [{"key": "en", "value": "About {0} min"}, {"key": "pt", "value": "Cerca de {0} min"}]
+    },
+    {
+      "key": "depth_more",
+      "owner": "s8set",
+      "where": "The card's button for the blocks past the visitor's Depth but prepared (round P10.7t, call 147 a; {0}: how many).",
+      "cells": [{"key": "en", "value": "More about this place ({0})"}, {"key": "pt", "value": "Mais sobre este lugar ({0})"}],
+      "lab": [{"key": "en", "value": "More about this place ({0})"}, {"key": "pt", "value": "Mais sobre este lugar ({0})"}]
+    },
+    {
+      "key": "depth_pick_quick",
+      "owner": "ap:onb",
+      "where": "Azu's word under the start's Depth when Quick is picked (round P10.7t, call 147 a): what it means. A new voice line.",
+      "cells": [{"key": "en|expert", "value": "Quick it is: the best moment of every place. You can always open more on any card."}, {"key": "pt|expert", "value": "Rápida, então: o melhor momento de cada lugar. Em qualquer cartão pode sempre abrir mais."}, {"key": "en|fun", "value": "Quick and fun: the best bits of every place! Tap any card for more."}, {"key": "pt|fun", "value": "Rápida e divertida: o melhor de cada sítio! Toca num cartão para veres mais."}],
+      "lab": [{"key": "en|expert", "value": "Quick it is: the best moment of every place. You can always open more on any card."}, {"key": "pt|expert", "value": "Rápida, então: o melhor momento de cada lugar. Em qualquer cartão pode sempre abrir mais."}, {"key": "en|fun", "value": "Quick and fun: the best bits of every place! Tap any card for more."}, {"key": "pt|fun", "value": "Rápida e divertida: o melhor de cada sítio! Toca num cartão para veres mais."}]
+    },
+    {
+      "key": "depth_pick_classic",
+      "owner": "ap:onb",
+      "where": "Azu's word under the start's Depth when Normal is picked. A new voice line.",
+      "cells": [{"key": "en|expert", "value": "Normal: the whole story of each place, at an easy pace, with more on every card if you want it."}, {"key": "pt|expert", "value": "Normal: a história de cada lugar, com calma, e mais em cada cartão se quiser."}, {"key": "en|fun", "value": "Normal: the whole story of every place, nice and easy!"}, {"key": "pt|fun", "value": "Normal: a história toda de cada sítio, com calma!"}],
+      "lab": [{"key": "en|expert", "value": "Normal: the whole story of each place, at an easy pace, with more on every card if you want it."}, {"key": "pt|expert", "value": "Normal: a história de cada lugar, com calma, e mais em cada cartão se quiser."}, {"key": "en|fun", "value": "Normal: the whole story of every place, nice and easy!"}, {"key": "pt|fun", "value": "Normal: a história toda de cada sítio, com calma!"}]
+    },
+    {
+      "key": "depth_pick_deep",
+      "owner": "ap:onb",
+      "where": "Azu's word under the start's Depth when Deep is picked. A new voice line.",
+      "cells": [{"key": "en|expert", "value": "Deep it is: every story, and every little extra I know."}, {"key": "pt|expert", "value": "Aprofundada, então: todas as histórias, e cada pormenor que conheço."}, {"key": "en|fun", "value": "A deep dive! Every story, and every secret I know!"}, {"key": "pt|fun", "value": "Um mergulho a fundo! Todas as histórias, e todos os segredos que conheço!"}],
+      "lab": [{"key": "en|expert", "value": "Deep it is: every story, and every little extra I know."}, {"key": "pt|expert", "value": "Aprofundada, então: todas as histórias, e cada pormenor que conheço."}, {"key": "en|fun", "value": "A deep dive! Every story, and every secret I know!"}, {"key": "pt|fun", "value": "Um mergulho a fundo! Todas as histórias, e todos os segredos que conheço!"}]
+    },
+    {
+      "key": "settings_style",
+      "owner": "s8set",
+      "where": "Settings: the style row.",
+      "cells": [{"key": "en", "value": "Style"}, {"key": "pt", "value": "Estilo"}],
+      "lab": [{"key": "en", "value": "Style"}, {"key": "pt", "value": "Estilo"}]
+    },
+    {
+      "key": "style_premium",
+      "owner": "s8set",
+      "where": "Look: Premium.",
+      "cells": [{"key": "en", "value": "Premium"}, {"key": "pt", "value": "Premium"}],
+      "lab": [{"key": "en", "value": "Premium"}, {"key": "pt", "value": "Premium"}]
+    },
+    {
+      "key": "style_playful",
+      "owner": "s8set",
+      "where": "Look: Playful.",
+      "cells": [{"key": "en", "value": "Playful"}, {"key": "pt", "value": "Divertido"}],
+      "lab": [{"key": "en", "value": "Playful"}, {"key": "pt", "value": "Divertido"}]
+    },
+    {
+      "key": "explore_title",
+      "owner": "s9explore",
+      "where": "Explore's title: the points that have a card, without the camera.",
+      "cells": [{"key": "en", "value": "Explore"}, {"key": "pt", "value": "Explorar"}],
+      "lab": [{"key": "en", "value": "Explore"}, {"key": "pt", "value": "Explorar"}]
+    },
+    {
+      "key": "explore_line",
+      "owner": "s9explore",
+      "where": "Explore's line under its title.",
+      "cells": [{"key": "en", "value": "Every point with a story, without the camera."}, {"key": "pt", "value": "Todos os pontos com uma história, sem a câmara."}],
+      "lab": [{"key": "en", "value": "Every point with a story, without the camera."}, {"key": "pt", "value": "Todos os pontos com uma história, sem a câmara."}]
+    },
+    {
+      "key": "explore_open",
+      "owner": "ap:main",
+      "where": "The action bar's Explore button on the main screen (the places and tours as a list).",
+      "cells": [{"key": "en", "value": "Explore"}, {"key": "pt", "value": "Explorar"}],
+      "lab": [{"key": "en", "value": "Explore"}, {"key": "pt", "value": "Explorar"}]
+    },
+    {
+      "key": "explore_wall",
+      "owner": "s9explore",
+      "where": "Explore's button back to the wall (with the camera).",
+      "cells": [{"key": "en", "value": "Back to the wall"}, {"key": "pt", "value": "Voltar à parede"}],
+      "lab": [{"key": "en", "value": "Back to the wall"}, {"key": "pt", "value": "Voltar à parede"}]
+    },
+    {
+      "key": "you_seen",
+      "owner": "ap:you",
+      "where": "Expert's count in You (round P10.5, G7: no stickers): places and details seen ({0} of {1}).",
+      "cells": [{"key": "en", "value": "Places seen"}, {"key": "pt", "value": "Lugares vistos"}],
+      "lab": [{"key": "en", "value": "Places seen"}, {"key": "pt", "value": "Lugares vistos"}]
+    },
+    {
+      "key": "rt_strip",
+      "owner": "ap:main",
+      "where": "The wall strip's name for a screen reader (round P10.2, C2: the Wall mini-map during a route).",
+      "cells": [{"key": "en", "value": "The wall strip: your way along the wall"}, {"key": "pt", "value": "A faixa da parede: o seu caminho ao longo da parede"}],
+      "lab": [{"key": "en", "value": "The wall strip: your way along the wall"}, {"key": "pt", "value": "A faixa da parede: o seu caminho ao longo da parede"}]
+    },
+    {
+      "key": "rt_strip_open",
+      "owner": "ap:main",
+      "where": "The folded wall strip's button (round P10.2): it opens the strip.",
+      "cells": [{"key": "en", "value": "Open the wall strip"}, {"key": "pt", "value": "Abrir a faixa da parede"}],
+      "lab": [{"key": "en", "value": "Open the wall strip"}, {"key": "pt", "value": "Abrir a faixa da parede"}]
+    },
+    {
+      "key": "rt_strip_fold",
+      "owner": "ap:main",
+      "where": "The open wall strip's fold button (round P10.2).",
+      "cells": [{"key": "en", "value": "Fold the wall strip"}, {"key": "pt", "value": "Recolher a faixa da parede"}],
+      "lab": [{"key": "en", "value": "Fold the wall strip"}, {"key": "pt", "value": "Recolher a faixa da parede"}]
+    },
+    {
+      "key": "rt_strip_you",
+      "owner": "ap:main",
+      "where": "The visitor's mark on the wall strip (round P10.2).",
+      "cells": [{"key": "en", "value": "You"}, {"key": "pt", "value": "Você"}],
+      "lab": [{"key": "en", "value": "You"}, {"key": "pt", "value": "Você"}]
+    },
+    {
+      "key": "rt_strip_left",
+      "owner": "ap:main",
+      "where": "The open strip's time left (round P10.2; {0}: the minutes left in the plan).",
+      "cells": [{"key": "en", "value": "about {0} min left"}, {"key": "pt", "value": "cerca de {0} min"}],
+      "lab": [{"key": "en", "value": "about {0} min left"}, {"key": "pt", "value": "cerca de {0} min"}]
+    },
+    {
+      "key": "rt_strip_go",
+      "owner": "ap:main",
+      "where": "The open strip's button under a bead the visitor tapped (round P10.2): go to that stop.",
+      "cells": [{"key": "en", "value": "Go there"}, {"key": "pt", "value": "Ir para lá"}],
+      "lab": [{"key": "en", "value": "Go there"}, {"key": "pt", "value": "Ir para lá"}]
+    },
+    {
+      "key": "city_title",
+      "owner": "ap:main",
+      "where": "round 80 % · The map (M13): Today's city screen's title. Fun's words here, Expert's its own.",
+      "cells": [{"key": "en|expert", "value": "Today's city"}, {"key": "pt|expert", "value": "A cidade de hoje"}, {"key": "en|fun", "value": "The treasure map"}, {"key": "pt|fun", "value": "O mapa do tesouro"}],
+      "lab": [{"key": "en|expert", "value": "Today's city"}, {"key": "pt|expert", "value": "A cidade de hoje"}, {"key": "en|fun", "value": "The treasure map"}, {"key": "pt|fun", "value": "O mapa do tesouro"}]
+    },
+    {
+      "key": "city_wall",
+      "owner": "ap:main",
+      "where": "round 80 % · The map (M13): the map's switch: On the wall (the search's strip).",
+      "cells": [{"key": "en", "value": "On the wall"}, {"key": "pt", "value": "Na parede"}],
+      "lab": [{"key": "en", "value": "On the wall"}, {"key": "pt", "value": "Na parede"}]
+    },
+    {
+      "key": "city_today",
+      "owner": "ap:main",
+      "where": "round 80 % · The map (M13): the map's switch: Today's city (the screen).",
+      "cells": [{"key": "en", "value": "Today's city"}, {"key": "pt", "value": "A cidade de hoje"}],
+      "lab": [{"key": "en", "value": "Today's city"}, {"key": "pt", "value": "A cidade de hoje"}]
+    },
+    {
+      "key": "city_show",
+      "owner": "ap:main",
+      "where": "round 80 % · The map (M13): a place's Show me on the wall.",
+      "cells": [{"key": "en|expert", "value": "Show me on the wall"}, {"key": "pt|expert", "value": "Mostrar na parede"}, {"key": "en|fun", "value": "Show me on the wall"}, {"key": "pt|fun", "value": "Mostra-me na parede"}],
+      "lab": [{"key": "en|expert", "value": "Show me on the wall"}, {"key": "pt|expert", "value": "Mostrar na parede"}, {"key": "en|fun", "value": "Show me on the wall"}, {"key": "pt|fun", "value": "Mostra-me na parede"}]
+    },
+    {
+      "key": "city_band",
+      "owner": "ap:main",
+      "where": "round 80 % · The map (M13): the band's name (the painted riverfront on today's map).",
+      "cells": [{"key": "en", "value": "The painting's stretch of river"}, {"key": "pt", "value": "O troço de rio da pintura"}],
+      "lab": [{"key": "en", "value": "The painting's stretch of river"}, {"key": "pt", "value": "O troço de rio da pintura"}]
+    },
+    {
+      "key": "city_list",
+      "owner": "ap:main",
+      "where": "round 80 % · The map (M13): the list of the places today (text L: first).",
+      "cells": [{"key": "en", "value": "Places today"}, {"key": "pt", "value": "Lugares hoje"}],
+      "lab": [{"key": "en", "value": "Places today"}, {"key": "pt", "value": "Lugares hoje"}]
+    },
+    {
+      "key": "city_stops",
+      "owner": "ap:main",
+      "where": "round 80 % · The map (M13): the route's stops on the map.",
+      "cells": [{"key": "en|expert", "value": "Your route"}, {"key": "pt|expert", "value": "O seu percurso"}, {"key": "en|fun", "value": "Your route"}, {"key": "pt|fun", "value": "O teu percurso"}],
+      "lab": [{"key": "en|expert", "value": "Your route"}, {"key": "pt|expert", "value": "O seu percurso"}, {"key": "en|fun", "value": "Your route"}, {"key": "pt|fun", "value": "O teu percurso"}]
+    },
+    {
+      "key": "city_m",
+      "owner": "ap:main",
+      "where": "80 → 100 % · The map, part 2 (M13): Expert's scale bar in metres ({0}).",
+      "cells": [{"key": "en", "value": "{0} m"}, {"key": "pt", "value": "{0} m"}],
+      "lab": [{"key": "en", "value": "{0} m"}, {"key": "pt", "value": "{0} m"}]
+    },
+    {
+      "key": "city_scale",
+      "owner": "ap:main",
+      "where": "80 → 100 % · The map, part 2 (M13): the scale bar for a screen reader ({0}: its length in words).",
+      "cells": [{"key": "en", "value": "Scale: this bar is {0}"}, {"key": "pt", "value": "Escala: esta barra são {0}"}],
+      "lab": [{"key": "en", "value": "Scale: this bar is {0}"}, {"key": "pt", "value": "Escala: esta barra são {0}"}]
+    },
+    {
+      "key": "city_filtered",
+      "owner": "ap:main",
+      "where": "80 → 100 % · The map, part 2 (M13): the search's filters keep some places ({0} shown, {1} in all).",
+      "cells": [{"key": "en", "value": "{0} of {1} places, by your filters"}, {"key": "pt", "value": "{0} de {1} lugares, pelos teus filtros"}],
+      "lab": [{"key": "en", "value": "{0} of {1} places, by your filters"}, {"key": "pt", "value": "{0} de {1} lugares, pelos teus filtros"}]
+    },
+    {
+      "key": "city_credit",
+      "owner": "ap:main",
+      "where": "round 80 % · The map (M13): the map's credit (ODbL).",
+      "cells": [{"key": "en", "value": "Map: © OpenStreetMap contributors"}, {"key": "pt", "value": "Mapa: © contribuidores do OpenStreetMap"}],
+      "lab": [{"key": "en", "value": "Map: © OpenStreetMap contributors"}, {"key": "pt", "value": "Mapa: © contribuidores do OpenStreetMap"}]
+    },
+    {
+      "key": "city_line",
+      "owner": "ap:main",
+      "where": "round 80 % · The map (M13): the guide's line when the screen opens. Fun's words here, Expert's its own. A voice line (registered, not rendered).",
+      "cells": [{"key": "en|expert", "value": "This is today's map. The blue band is the stretch of river the painting shows, its sections numbered as on the strip."}, {"key": "pt|expert", "value": "Este é o mapa de hoje. A faixa azul é o troço de rio que a pintura mostra, com as secções numeradas como na faixa."}, {"key": "en|fun", "value": "Look, a treasure map of today's city! The blue band is the bit of river in our painting."}, {"key": "pt|fun", "value": "Olha, um mapa do tesouro da cidade de hoje! A faixa azul é o bocado de rio da nossa pintura."}],
+      "lab": [{"key": "en|expert", "value": "This is today's map. The blue band is the stretch of river the painting shows, its sections numbered as on the strip."}, {"key": "pt|expert", "value": "Este é o mapa de hoje. A faixa azul é o troço de rio que a pintura mostra, com as secções numeradas como na faixa."}, {"key": "en|fun", "value": "Look, a treasure map of today's city! The blue band is the bit of river in our painting."}, {"key": "pt|fun", "value": "Olha, um mapa do tesouro da cidade de hoje! A faixa azul é o bocado de rio da nossa pintura."}]
+    },
+    {
+      "key": "st_heard",
+      "owner": "s9explore",
+      "where": "Stories (round 80 % Stories, P6): a story heard this visit (the shelf, the card's Stories): never offered again.",
+      "cells": [{"key": "en", "value": "Heard ✓"}, {"key": "pt", "value": "Ouvida ✓"}],
+      "lab": [{"key": "en", "value": "Heard ✓"}, {"key": "pt", "value": "Ouvida ✓"}]
+    },
+    {
+      "key": "st_len",
+      "owner": "s9explore",
+      "where": "Stories (round 80 % Stories, P6): a story's length at this visit ({0} minutes).",
+      "cells": [{"key": "en", "value": "{0} min"}, {"key": "pt", "value": "{0} min"}],
+      "lab": [{"key": "en", "value": "{0} min"}, {"key": "pt", "value": "{0} min"}]
+    },
+    {
+      "key": "st_shelf",
+      "owner": "s9explore",
+      "where": "Explore's Stories (round 80 % Stories, P6): the shelf's title: every story of the wall, grouped by section; finite, nothing plays by itself.",
+      "cells": [{"key": "en", "value": "Stories"}, {"key": "pt", "value": "Histórias"}],
+      "lab": [{"key": "en", "value": "Stories"}, {"key": "pt", "value": "Histórias"}]
+    },
+    {
+      "key": "st_shelf_n",
+      "owner": "s9explore",
+      "where": "Explore's Stories (round 80 % Stories, P6): how many of the wall's stories were heard ({0} heard, {1} in all).",
+      "cells": [{"key": "en", "value": "{0} of {1} heard"}, {"key": "pt", "value": "{0} de {1} ouvidas"}],
+      "lab": [{"key": "en", "value": "{0} of {1} heard"}, {"key": "pt", "value": "{0} de {1} ouvidas"}]
+    },
+    {
+      "key": "st_shelf_here",
+      "owner": "s9explore",
+      "where": "The card's Stories section (round 80 % Stories, P6): the stories of this place (its Story block's and every story that touches it).",
+      "cells": [{"key": "en", "value": "Stories here"}, {"key": "pt", "value": "Histórias daqui"}],
+      "lab": [{"key": "en", "value": "Stories here"}, {"key": "pt", "value": "Histórias daqui"}]
+    },
+    {
+      "key": "st_more",
+      "owner": "s9explore",
+      "where": "The card's Stories section (call 199 (2)): after the three nearest, the way to the rest ({0}: how many more), opening Explore › Stories at this place's section.",
+      "cells": [{"key": "en", "value": "More stories ({0}) ›"}, {"key": "pt", "value": "Mais histórias ({0}) ›"}],
+      "lab": [{"key": "en", "value": "More stories ({0}) ›"}, {"key": "pt", "value": "Mais histórias ({0}) ›"}]
+    },
+    {
+      "key": "main_bar_guide",
+      "owner": "ap:main",
+      "where": "The action bar's middle slot: the guide's ✦ stands in it (its name for a screen reader).",
+      "cells": [{"key": "en", "value": "Guide"}, {"key": "pt", "value": "Guia"}],
+      "lab": [{"key": "en", "value": "Guide"}, {"key": "pt", "value": "Guia"}]
+    },
+    {
+      "key": "main_bar_tours",
+      "owner": "ap:main",
+      "where": "The action bar's Tours button (it opens Explore at the tours).",
+      "cells": [{"key": "en", "value": "Tours"}, {"key": "pt", "value": "Visitas"}],
+      "lab": [{"key": "en", "value": "Tours"}, {"key": "pt", "value": "Visitas"}]
+    },
+    {
+      "key": "main_bar_map",
+      "owner": "ap:main",
+      "where": "The action bar's Map button: it shows the wall mini-map.",
+      "cells": [{"key": "en", "value": "Map"}, {"key": "pt", "value": "Mapa"}],
+      "lab": [{"key": "en", "value": "Map"}, {"key": "pt", "value": "Mapa"}]
+    },
+    {
+      "key": "main_bar_settings",
+      "owner": "ap:main",
+      "where": "The action bar's Settings button.",
+      "cells": [{"key": "en", "value": "Settings"}, {"key": "pt", "value": "Definições"}],
+      "lab": [{"key": "en", "value": "Settings"}, {"key": "pt", "value": "Definições"}]
+    },
+    {
+      "key": "main_search_ph",
+      "owner": "ap:main",
+      "where": "The search field's placeholder on the main screen.",
+      "cells": [{"key": "en", "value": "Search or ask"}, {"key": "pt", "value": "Procure ou pergunte"}],
+      "lab": [{"key": "en", "value": "Search or ask"}, {"key": "pt", "value": "Procure ou pergunte"}]
+    },
+    {
+      "key": "main_near",
+      "owner": "ap:main",
+      "where": "The search field's placeholder when a place is near the screen's centre ({0}: its name).",
+      "cells": [{"key": "en", "value": "Near {0}"}, {"key": "pt", "value": "Perto de {0}"}],
+      "lab": [{"key": "en", "value": "Near {0}"}, {"key": "pt", "value": "Perto de {0}"}]
+    },
+    {
+      "key": "main_voice",
+      "owner": "ap:main",
+      "where": "The search field's voice button (it opens Ask about the view to talk).",
+      "cells": [{"key": "en", "value": "Search by voice"}, {"key": "pt", "value": "Procurar por voz"}],
+      "lab": [{"key": "en", "value": "Search by voice"}, {"key": "pt", "value": "Procurar por voz"}]
+    },
+    {
+      "key": "main_filter",
+      "owner": "ap:main",
+      "where": "The search field's filter button (the category chips).",
+      "cells": [{"key": "en", "value": "Filter by category"}, {"key": "pt", "value": "Filtrar por categoria"}],
+      "lab": [{"key": "en", "value": "Filter by category"}, {"key": "pt", "value": "Filtrar por categoria"}]
+    },
+    {
+      "key": "main_cat_all",
+      "owner": "ap:main",
+      "where": "The category filter's first chip: every place.",
+      "cells": [{"key": "en", "value": "All"}, {"key": "pt", "value": "Todos"}],
+      "lab": [{"key": "en", "value": "All"}, {"key": "pt", "value": "Todos"}]
+    },
+    {
+      "key": "fav_add",
+      "owner": "ap:you",
+      "where": "Every ♥ of My list, for screen readers (pressed when the place is in the list; {0}: the place's name).",
+      "cells": [{"key": "en", "value": "Add {0} to my list"}, {"key": "pt", "value": "Juntar {0} à minha lista"}],
+      "lab": [{"key": "en", "value": "Add {0} to my list"}, {"key": "pt", "value": "Juntar {0} à minha lista"}]
+    },
+    {
+      "key": "main_map",
+      "owner": "ap:main",
+      "where": "The wall mini-map's name for a screen reader.",
+      "cells": [{"key": "en", "value": "The wall map: tap to turn there"}, {"key": "pt", "value": "O mapa da parede: toque para virar para lá"}],
+      "lab": [{"key": "en", "value": "The wall map: tap to turn there"}, {"key": "pt", "value": "O mapa da parede: toque para virar para lá"}]
+    },
+    {
+      "key": "main_hint",
+      "owner": "ap:main",
+      "where": "Help's hint while the phone points away from the wall.",
+      "cells": [{"key": "en", "value": "Point your phone at the tiles"}, {"key": "pt", "value": "Aponte o telemóvel para os azulejos"}],
+      "lab": [{"key": "en", "value": "Point your phone at the tiles"}, {"key": "pt", "value": "Aponte o telemóvel para os azulejos"}]
+    },
+    {
+      "key": "main_hint_line",
+      "owner": "ap:main",
+      "where": "The line under Help's hint.",
+      "cells": [{"key": "en", "value": "The panorama is behind you or to the side"}, {"key": "pt", "value": "O painel está atrás de si ou ao lado"}],
+      "lab": [{"key": "en", "value": "The panorama is behind you or to the side"}, {"key": "pt", "value": "O painel está atrás de si ou ao lado"}]
+    },
+    {
+      "key": "main_zoom_in",
+      "owner": "ap:main",
+      "where": "The zoom in button.",
+      "cells": [{"key": "en", "value": "Zoom in"}, {"key": "pt", "value": "Aproximar"}],
+      "lab": [{"key": "en", "value": "Zoom in"}, {"key": "pt", "value": "Aproximar"}]
+    },
+    {
+      "key": "main_zoom_out",
+      "owner": "ap:main",
+      "where": "The zoom out button.",
+      "cells": [{"key": "en", "value": "Zoom out"}, {"key": "pt", "value": "Afastar"}],
+      "lab": [{"key": "en", "value": "Zoom out"}, {"key": "pt", "value": "Afastar"}]
+    },
+    {
+      "key": "main_ptr",
+      "owner": "ap:main",
+      "where": "A pointer to a place off the screen, for a screen reader ({0}: its name).",
+      "cells": [{"key": "en", "value": "Turn to {0}"}, {"key": "pt", "value": "Vire-se para {0}"}],
+      "lab": [{"key": "en", "value": "Turn to {0}"}, {"key": "pt", "value": "Vire-se para {0}"}]
+    },
+    {
+      "key": "explore_places",
+      "owner": "s9explore",
+      "where": "Explore's Places section.",
+      "cells": [{"key": "en", "value": "Places"}, {"key": "pt", "value": "Lugares"}],
+      "lab": [{"key": "en", "value": "Places"}, {"key": "pt", "value": "Lugares"}]
+    },
+    {
+      "key": "explore_tours",
+      "owner": "s9explore",
+      "where": "Explore's Tours section.",
+      "cells": [{"key": "en", "value": "Tours"}, {"key": "pt", "value": "Visitas guiadas"}],
+      "lab": [{"key": "en", "value": "Tours"}, {"key": "pt", "value": "Visitas guiadas"}]
+    },
+    {
+      "key": "explore_moments",
+      "owner": "s9explore",
+      "where": "Explore's Moments section (round P10.11): the wall's moments a visitor may start (with the camera).",
+      "cells": [{"key": "en", "value": "Moments"}, {"key": "pt", "value": "Momentos"}],
+      "lab": [{"key": "en", "value": "Moments"}, {"key": "pt", "value": "Momentos"}]
+    },
+    {
+      "key": "explore_tour",
+      "owner": "s9explore",
+      "where": "A row of Explore's Tours ({0}: the place).",
+      "cells": [{"key": "en", "value": "A tour of {0}"}, {"key": "pt", "value": "Uma visita a {0}"}],
+      "lab": [{"key": "en", "value": "A tour of {0}"}, {"key": "pt", "value": "Uma visita a {0}"}]
+    },
+    {
+      "key": "explore_tour_line",
+      "owner": "s9explore",
+      "where": "Under a tour's row in Explore.",
+      "cells": [{"key": "en", "value": "The guide shows you round its card"}, {"key": "pt", "value": "O guia mostra-lhe o cartão"}],
+      "lab": [{"key": "en", "value": "The guide shows you round its card"}, {"key": "pt", "value": "O guia mostra-lhe o cartão"}]
+    },
+    {
+      "key": "explore_search",
+      "owner": "s9explore",
+      "where": "Explore's search field.",
+      "cells": [{"key": "en", "value": "Search a place"}, {"key": "pt", "value": "Procurar um lugar"}],
+      "lab": [{"key": "en", "value": "Search a place"}, {"key": "pt", "value": "Procurar um lugar"}]
+    },
+    {
+      "key": "main_bar_you",
+      "owner": "ap:main",
+      "where": "The action bar's You button: the visitor's own screen (Settings, Saved, the album).",
+      "cells": [{"key": "en", "value": "You"}, {"key": "pt", "value": "Você"}],
+      "lab": [{"key": "en", "value": "You"}, {"key": "pt", "value": "Você"}]
+    },
+    {
+      "key": "start_eyebrow",
+      "owner": "ap:start",
+      "where": "Start's eyebrow over the app's name.",
+      "cells": [{"key": "en", "value": "Lisbon · before 1755"}, {"key": "pt", "value": "Lisboa · antes de 1755"}],
+      "lab": [{"key": "en", "value": "Lisbon · before 1755"}, {"key": "pt", "value": "Lisboa · antes de 1755"}]
+    },
+    {
+      "key": "start_title",
+      "owner": "ap:start",
+      "where": "Start's title: the app's name.",
+      "cells": [{"key": "en", "value": "TileStories"}, {"key": "pt", "value": "TileStories"}],
+      "lab": [{"key": "en", "value": "TileStories"}, {"key": "pt", "value": "TileStories"}]
+    },
+    {
+      "key": "start_line",
+      "owner": "ap:start",
+      "where": "Start's line under the name.",
+      "cells": [{"key": "en", "value": "The city before the earthquake, on twenty metres of tiles."}, {"key": "pt", "value": "A cidade antes do terramoto, em vinte metros de azulejos."}],
+      "lab": [{"key": "en", "value": "The city before the earthquake, on twenty metres of tiles."}, {"key": "pt", "value": "A cidade antes do terramoto, em vinte metros de azulejos."}]
+    },
+    {
+      "key": "start_loading",
+      "owner": "ap:start",
+      "where": "Start's loading line (Loading lines On).",
+      "cells": [{"key": "en", "value": "Painting the tiles… mind your head on the 3D."}, {"key": "pt", "value": "A pintar os azulejos… cuidado com a cabeça no 3D."}],
+      "lab": [{"key": "en", "value": "Painting the tiles… mind your head on the 3D."}, {"key": "pt", "value": "A pintar os azulejos… cuidado com a cabeça no 3D."}]
+    },
+    {
+      "key": "start_go",
+      "owner": "ap:start",
+      "where": "Start's button.",
+      "cells": [{"key": "en", "value": "Start"}, {"key": "pt", "value": "Começar"}],
+      "lab": [{"key": "en", "value": "Start"}, {"key": "pt", "value": "Começar"}]
+    },
+    {
+      "key": "onb_eyebrow",
+      "owner": "ap:onb",
+      "where": "Choose's eyebrow.",
+      "cells": [{"key": "en", "value": "Welcome to the Grande Panorama"}, {"key": "pt", "value": "Bem-vindo ao Grande Panorama"}],
+      "lab": [{"key": "en", "value": "Welcome to the Grande Panorama"}, {"key": "pt", "value": "Bem-vindo ao Grande Panorama"}]
+    },
+    {
+      "key": "onb_title",
+      "owner": "ap:onb",
+      "where": "Choose's title.",
+      "cells": [{"key": "en", "value": "Make the visit yours"}, {"key": "pt", "value": "Faça a visita à sua medida"}],
+      "lab": [{"key": "en", "value": "Make the visit yours"}, {"key": "pt", "value": "Faça a visita à sua medida"}]
+    },
+    {
+      "key": "onb_title_fun",
+      "owner": "ap:onb",
+      "where": "Choose's title in the Playful style.",
+      "cells": [{"key": "en", "value": "Ready to explore Lisbon?"}, {"key": "pt", "value": "Pronto para explorar Lisboa?"}],
+      "lab": [{"key": "en", "value": "Ready to explore Lisbon?"}, {"key": "pt", "value": "Pronto para explorar Lisboa?"}]
+    },
+    {
+      "key": "onb_quick",
+      "owner": "ap:onb",
+      "where": "The quick icons' group, for a screen reader.",
+      "cells": [{"key": "en", "value": "Optional: light or dark, language, text size"}, {"key": "pt", "value": "Opcional: claro ou escuro, idioma, tamanho do texto"}],
+      "lab": [{"key": "en", "value": "Optional: light or dark, language, text size"}, {"key": "pt", "value": "Opcional: claro ou escuro, idioma, tamanho do texto"}]
+    },
+    {
+      "key": "onb_optional",
+      "owner": "ap:onb",
+      "where": "After a question's title: it may be left empty.",
+      "cells": [{"key": "en", "value": "optional"}, {"key": "pt", "value": "opcional"}],
+      "lab": [{"key": "en", "value": "optional"}, {"key": "pt", "value": "opcional"}]
+    },
+    {
+      "key": "onb_style",
+      "owner": "ap:onb",
+      "where": "The style question.",
+      "cells": [{"key": "en", "value": "Pick a look"}, {"key": "pt", "value": "Escolha um estilo"}],
+      "lab": [{"key": "en", "value": "Pick a look"}, {"key": "pt", "value": "Escolha um estilo"}]
+    },
+    {
+      "key": "onb_style_premium",
+      "owner": "ap:onb",
+      "where": "Under Premium.",
+      "cells": [{"key": "en", "value": "Calm and elegant"}, {"key": "pt", "value": "Calmo e elegante"}],
+      "lab": [{"key": "en", "value": "Calm and elegant"}, {"key": "pt", "value": "Calmo e elegante"}]
+    },
+    {
+      "key": "onb_style_playful",
+      "owner": "ap:onb",
+      "where": "Under Playful.",
+      "cells": [{"key": "en", "value": "Hand-drawn and fun"}, {"key": "pt", "value": "Desenhado à mão e divertido"}],
+      "lab": [{"key": "en", "value": "Hand-drawn and fun"}, {"key": "pt", "value": "Desenhado à mão e divertido"}]
+    },
+    {
+      "key": "onb_aud_note",
+      "owner": "ap:onb",
+      "where": "Under Who's exploring on Choose.",
+      "cells": [{"key": "en", "value": "Exploring together? Pick the youngest. You can switch anytime."}, {"key": "pt", "value": "Exploram juntos? Escolha o mais novo. Pode mudar a qualquer momento."}],
+      "lab": [{"key": "en", "value": "Exploring together? Pick the youngest. You can switch anytime."}, {"key": "pt", "value": "Exploram juntos? Escolha o mais novo. Pode mudar a qualquer momento."}]
+    },
+    {
+      "key": "onb_length",
+      "owner": "ap:onb",
+      "where": "The visit length question.",
+      "cells": [{"key": "en", "value": "How long do you have?"}, {"key": "pt", "value": "Quanto tempo tem?"}],
+      "lab": [{"key": "en", "value": "How long do you have?"}, {"key": "pt", "value": "Quanto tempo tem?"}]
+    },
+    {
+      "key": "onb_interests",
+      "owner": "ap:onb",
+      "where": "The interests question (also in Settings › Your visit).",
+      "cells": [{"key": "en", "value": "Anything you love?"}, {"key": "pt", "value": "Algo de que goste?"}],
+      "lab": [{"key": "en", "value": "Anything you love?"}, {"key": "pt", "value": "Algo de que goste?"}]
+    },
+    {
+      "key": "onb_later",
+      "owner": "ap:onb",
+      "where": "Choose's foot note.",
+      "cells": [{"key": "en", "value": "You can change all of this later in Settings."}, {"key": "pt", "value": "Pode mudar tudo isto mais tarde nas Definições."}],
+      "lab": [{"key": "en", "value": "You can change all of this later in Settings."}, {"key": "pt", "value": "Pode mudar tudo isto mais tarde nas Definições."}]
+    },
+    {
+      "key": "you_h",
+      "owner": "ap:you",
+      "where": "You's title.",
+      "cells": [{"key": "en", "value": "Your visit"}, {"key": "pt", "value": "A sua visita"}],
+      "lab": [{"key": "en", "value": "Your visit"}, {"key": "pt", "value": "A sua visita"}]
+    },
+    {
+      "key": "you_h_fun",
+      "owner": "ap:you",
+      "where": "You's title in the Playful style.",
+      "cells": [{"key": "en", "value": "Your adventure"}, {"key": "pt", "value": "A sua aventura"}],
+      "lab": [{"key": "en", "value": "Your adventure"}, {"key": "pt", "value": "A sua aventura"}]
+    },
+    {
+      "key": "you_title",
+      "owner": "ap:you",
+      "where": "The head's title.",
+      "cells": [{"key": "en", "value": "The Grande Panorama"}, {"key": "pt", "value": "O Grande Panorama"}],
+      "lab": [{"key": "en", "value": "The Grande Panorama"}, {"key": "pt", "value": "O Grande Panorama"}]
+    },
+    {
+      "key": "you_title_fun",
+      "owner": "ap:you",
+      "where": "The head's title in the Playful style.",
+      "cells": [{"key": "en", "value": "Hello, explorer!"}, {"key": "pt", "value": "Olá, explorador!"}],
+      "lab": [{"key": "en", "value": "Hello, explorer!"}, {"key": "pt", "value": "Olá, explorador!"}]
+    },
+    {
+      "key": "you_line",
+      "owner": "ap:you",
+      "where": "The head's line.",
+      "cells": [{"key": "en", "value": "Lisbon before 1755 · your visit today"}, {"key": "pt", "value": "Lisboa antes de 1755 · a sua visita de hoje"}],
+      "lab": [{"key": "en", "value": "Lisbon before 1755 · your visit today"}, {"key": "pt", "value": "Lisboa antes de 1755 · a sua visita de hoje"}]
+    },
+    {
+      "key": "you_change",
+      "owner": "ap:you",
+      "where": "The head's chip that opens Settings.",
+      "cells": [{"key": "en", "value": "Change"}, {"key": "pt", "value": "Mudar"}],
+      "lab": [{"key": "en", "value": "Change"}, {"key": "pt", "value": "Mudar"}]
+    },
+    {
+      "key": "you_found",
+      "owner": "ap:you",
+      "where": "The places found stat.",
+      "cells": [{"key": "en", "value": "Found"}, {"key": "pt", "value": "Encontrados"}],
+      "lab": [{"key": "en", "value": "Found"}, {"key": "pt", "value": "Encontrados"}]
+    },
+    {
+      "key": "you_saved",
+      "owner": "ap:you",
+      "where": "The stat of My list: how many places the visitor keeps.",
+      "cells": [{"key": "en", "value": "In my list"}, {"key": "pt", "value": "Na minha lista"}],
+      "lab": [{"key": "en", "value": "In my list"}, {"key": "pt", "value": "Na minha lista"}]
+    },
+    {
+      "key": "you_hearts",
+      "owner": "ap:you",
+      "where": "The saved places stat in the Playful style.",
+      "cells": [{"key": "en", "value": "Hearts"}, {"key": "pt", "value": "Corações"}],
+      "lab": [{"key": "en", "value": "Hearts"}, {"key": "pt", "value": "Corações"}]
+    },
+    {
+      "key": "you_album",
+      "owner": "ap:you",
+      "where": "The album's stat.",
+      "cells": [{"key": "en", "value": "Album"}, {"key": "pt", "value": "Álbum"}],
+      "lab": [{"key": "en", "value": "Album"}, {"key": "pt", "value": "Álbum"}]
+    },
+    {
+      "key": "you_stickers",
+      "owner": "ap:you",
+      "where": "The album's stat in the Playful style.",
+      "cells": [{"key": "en", "value": "Stickers"}, {"key": "pt", "value": "Autocolantes"}],
+      "lab": [{"key": "en", "value": "Stickers"}, {"key": "pt", "value": "Autocolantes"}]
+    },
+    {
+      "key": "you_saved_t",
+      "owner": "ap:you",
+      "where": "My list's title (the places the visitor keeps: every ♥ in the app).",
+      "cells": [{"key": "en", "value": "My list"}, {"key": "pt", "value": "A minha lista"}],
+      "lab": [{"key": "en", "value": "My list"}, {"key": "pt", "value": "A minha lista"}]
+    },
+    {
+      "key": "you_saved_fun",
+      "owner": "ap:you",
+      "where": "My list's title in the Playful style.",
+      "cells": [{"key": "en", "value": "My list of places"}, {"key": "pt", "value": "A minha lista de lugares"}],
+      "lab": [{"key": "en", "value": "My list of places"}, {"key": "pt", "value": "A minha lista de lugares"}]
+    },
+    {
+      "key": "you_empty_t",
+      "owner": "ap:you",
+      "where": "My list, empty: the title.",
+      "cells": [{"key": "en", "value": "Nothing in your list yet"}, {"key": "pt", "value": "Ainda nada na lista"}],
+      "lab": [{"key": "en", "value": "Nothing in your list yet"}, {"key": "pt", "value": "Ainda nada na lista"}]
+    },
+    {
+      "key": "you_empty",
+      "owner": "ap:you",
+      "where": "My list, empty: the guide's line (round P10.7b; Fun's here, Expert's in its cell), said the first time it shows in a visit. A new voice line.",
+      "cells": [{"key": "en|expert", "value": "Tap the heart on any place to keep it here, in your list."}, {"key": "pt|expert", "value": "Toque no coração de um lugar para o guardar aqui, na sua lista."}, {"key": "en|fun", "value": "Tap the heart on any place you like, and I'll keep it here for you!"}, {"key": "pt|fun", "value": "Toca no coração de um lugar de que gostes, e eu guardo-o aqui para ti!"}],
+      "lab": [{"key": "en|expert", "value": "Tap the heart on any place to keep it here, in your list."}, {"key": "pt|expert", "value": "Toque no coração de um lugar para o guardar aqui, na sua lista."}, {"key": "en|fun", "value": "Tap the heart on any place you like, and I'll keep it here for you!"}, {"key": "pt|fun", "value": "Toca no coração de um lugar de que gostes, e eu guardo-o aqui para ti!"}]
+    },
+    {
+      "key": "you_coll",
+      "owner": "ap:you",
+      "where": "The collection section's title.",
+      "cells": [{"key": "en", "value": "Your collection"}, {"key": "pt", "value": "A sua coleção"}],
+      "lab": [{"key": "en", "value": "Your collection"}, {"key": "pt", "value": "A sua coleção"}]
+    },
+    {
+      "key": "you_set_line",
+      "owner": "ap:you",
+      "where": "Under the Settings row.",
+      "cells": [{"key": "en", "value": "Your visit, look, the wall, sound, the guide"}, {"key": "pt", "value": "A visita, o estilo, a parede, o som, o guia"}],
+      "lab": [{"key": "en", "value": "Your visit, look, the wall, sound, the guide"}, {"key": "pt", "value": "A visita, o estilo, a parede, o som, o guia"}]
+    },
+    {
+      "key": "you_stamps",
+      "owner": "ap:you",
+      "where": "Expert's plain count in You (round P10.7, G7: no stickers): the stamps held ({0} of {1}).",
+      "cells": [{"key": "en", "value": "Stamps"}, {"key": "pt", "value": "Selos"}],
+      "lab": [{"key": "en", "value": "Stamps"}, {"key": "pt", "value": "Selos"}]
+    },
+    {
+      "key": "city_legend",
+      "owner": "ap:main",
+      "where": "Today's city (decision pass, call 229): the legend under the map, the wall's condition scale (its name, read by screen readers).",
+      "cells": [{"key": "en", "value": "The places' state"}, {"key": "pt", "value": "O estado dos lugares"}],
+      "lab": [{"key": "en", "value": "The places' state"}, {"key": "pt", "value": "O estado dos lugares"}]
+    },
+    {
+      "key": "main_flat",
+      "owner": "ap:main",
+      "where": "The flat wall's small mark (a phone without AR): the wall is its flat copy, moved by a finger.",
+      "cells": [{"key": "en", "value": "Flat wall · drag to look around"}, {"key": "pt", "value": "Parede plana · arraste para percorrer"}],
+      "lab": [{"key": "en", "value": "Flat wall · drag to look around"}, {"key": "pt", "value": "Parede plana · arraste para percorrer"}]
+    }
+  ]
+}

@@ -22,7 +22,6 @@ namespace TileStories.Editor.Tests
     [Category("Card")]
     public class ExpandableBlocksTests
     {
-        private const string FrameworkStringsPath = FrameworkPaths.CardStrings;
         private const string Lamp = "lamp";
         private const string LampMilitary = "lamp_military";
 
@@ -52,7 +51,7 @@ namespace TileStories.Editor.Tests
         {
             var poi = wall.pois.Single(p => p.id == poiId);
             return CardContextBuilder.Build(new BlockBindContext { Media = media, Video = video }, poi, wall, wall.card_settings, language,
-                AssetDatabase.LoadAssetAtPath<CardStringTable>(FrameworkStringsPath).Entries(), CardStringSources.Shared.Entries());
+                WordKeyChecks.Framework);
         }
 
         private static BlockStackView Stack() => new(new VisualElement(), new VisualElement(), BlockRegistry.Shared);
@@ -61,7 +60,7 @@ namespace TileStories.Editor.Tests
         public void Preconditions()
         {
             Assert.IsTrue(BlockRegistry.Shared.TryGet("size_comparison", out _), "precondition: the LivingRoom app's kind is registered in Edit Mode");
-            Assert.IsNotNull(AssetDatabase.LoadAssetAtPath<CardStringTable>(FrameworkStringsPath), "precondition: the framework's words");
+            Assert.IsTrue(WordKeyChecks.Framework.Has(CardStrings.Keys.Close), "precondition: the framework's words");
         }
 
         // ---------------- which kinds, where ----------------

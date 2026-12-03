@@ -208,19 +208,15 @@ namespace TileStories.Editor
         // message names a family by
         private string FamilyWords(FamilyDefinition family)
         {
-            var table = FrameworkCardStrings();
+            if (string.IsNullOrEmpty(family.LabelKey)) return "";
             var languages = WallLanguageRule.Codes(_config.card_settings?.langs);
             string language = languages != null && languages.Count > 0 ? languages[0] : "en";
-            string label = null;
-            if (table != null && !string.IsNullOrEmpty(family.LabelKey))
-            {
-                var entries = table.Entries();
-                // - the wall's own wording of the label wins, exactly as the card shows it
-                label = CardTextOverride(_config.card_settings, family.LabelKey, language);
-                if (string.IsNullOrWhiteSpace(label)) label = CardStrings.Find(entries, family.LabelKey, language);
-                if (string.IsNullOrWhiteSpace(label)) label = CardStrings.Find(entries, family.LabelKey, "en");
-            }
-            return label ?? "";
+            // - the wall's own wording of the label wins, exactly as the card shows it; a family with no words in the wall's first
+            //   language is named in English (an Editor message, never a visitor's text)
+            var words = TileStories.AppShell.AppWordsHost.Framework.WithWall(_config.card_settings?.strings);
+            if (!words.Has(family.LabelKey)) return "";
+            string label = words.Get(family.LabelKey, language, "");
+            return label != "" ? label : words.Get(family.LabelKey, "en", "");
         }
 
         internal static int EffectiveFamilyOrder(CardNavigationSettings nav, FamilyDefinition family) =>

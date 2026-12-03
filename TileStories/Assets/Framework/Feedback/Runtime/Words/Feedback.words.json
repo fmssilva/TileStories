@@ -1,0 +1,413 @@
+{
+  "format": "words",
+  "version": 1,
+  "domain": "Feedback",
+  "words": [
+    {
+      "key": "fb_consent_eye",
+      "owner": "ap:feedback",
+      "where": "App › 1.7 Feedback (round The developer's notes): the consent's eyebrow, once a visit after Start, before any metric.",
+      "cells": [{"key": "en", "value": "Before you start"}, {"key": "pt", "value": "Antes de começares"}],
+      "lab": [{"key": "en", "value": "Before you start"}, {"key": "pt", "value": "Antes de começares"}]
+    },
+    {
+      "key": "fb_consent_title",
+      "owner": "ap:feedback",
+      "where": "The consent's title.",
+      "cells": [{"key": "en", "value": "Help us make this visit better?"}, {"key": "pt", "value": "Ajudas-nos a melhorar esta visita?"}],
+      "lab": [{"key": "en", "value": "Help us make this visit better?"}, {"key": "pt", "value": "Ajudas-nos a melhorar esta visita?"}]
+    },
+    {
+      "key": "fb_consent_line",
+      "owner": "ap:feedback",
+      "where": "The privacy sheet's details (the consent's More; metrics on, study mode off): what is measured and what never is; one yes covers the metrics and the crash reports; Ask's questions go to the AI service whatever the answer.",
+      "cells": [{"key": "en", "value": "With your yes, the app counts what is opened and finished and sends a crash report if something goes wrong, with a random code instead of your name. Nothing you type or say, no photo, no place. You can say no: everything still works. Either way, a question you ask (and the picture of the view, when you ask about it) goes to an AI service (Claude), and the answer's words to a voice service (Azure)."}, {"key": "pt", "value": "Com o teu sim, a app conta o que é aberto e terminado e envia um relatório de erro se algo correr mal, com um código ao acaso em vez do teu nome. Nada do que escreves ou dizes, nenhuma foto, nenhum local. Podes dizer que não: tudo funciona na mesma. Em qualquer caso, uma pergunta que faças (e a imagem do que vês, quando perguntas sobre ela) vai para um serviço de IA (Claude), e as palavras da resposta para um serviço de voz (Azure)."}],
+      "lab": [{"key": "en", "value": "With your yes, the app counts what is opened and finished and sends a crash report if something goes wrong, with a random code instead of your name. Nothing you type or say, no photo, no place. You can say no: everything still works. Either way, a question you ask (and the picture of the view, when you ask about it) goes to an AI service (Claude), and the answer's words to a voice service (Azure)."}, {"key": "pt", "value": "Com o teu sim, a app conta o que é aberto e terminado e envia um relatório de erro se algo correr mal, com um código ao acaso em vez do teu nome. Nada do que escreves ou dizes, nenhuma foto, nenhum local. Podes dizer que não: tudo funciona na mesma. Em qualquer caso, uma pergunta que faças (e a imagem do que vês, quando perguntas sobre ela) vai para um serviço de IA (Claude), e as palavras da resposta para um serviço de voz (Azure)."}]
+    },
+    {
+      "key": "fb_consent_study",
+      "owner": "ap:feedback",
+      "where": "The privacy sheet's details in study mode: the same, and the study's questions.",
+      "cells": [{"key": "en", "value": "This visit is part of a study. With your yes, the app keeps what is opened and finished in this visit's file on this tablet, with a random code instead of your name, and asks a few questions at the end. Nothing you type or say, no photo, no place. You can say no: everything still works, and nothing is kept. Either way, a question you ask (and the picture of the view, when you ask about it) goes to an AI service (Claude), and the answer's words to a voice service (Azure)."}, {"key": "pt", "value": "Esta visita faz parte de um estudo. Com o teu sim, a app guarda o que é aberto e terminado no ficheiro desta visita, neste tablet, com um código ao acaso em vez do teu nome, e faz algumas perguntas no fim. Nada do que escreves ou dizes, nenhuma foto, nenhum local. Podes dizer que não: tudo funciona na mesma e nada é guardado. Em qualquer caso, uma pergunta que faças (e a imagem do que vês, quando perguntas sobre ela) vai para um serviço de IA (Claude), e as palavras da resposta para um serviço de voz (Azure)."}],
+      "lab": [{"key": "en", "value": "This visit is part of a study. With your yes, the app keeps what is opened and finished in this visit's file on this tablet, with a random code instead of your name, and asks a few questions at the end. Nothing you type or say, no photo, no place. You can say no: everything still works, and nothing is kept. Either way, a question you ask (and the picture of the view, when you ask about it) goes to an AI service (Claude), and the answer's words to a voice service (Azure)."}, {"key": "pt", "value": "Esta visita faz parte de um estudo. Com o teu sim, a app guarda o que é aberto e terminado no ficheiro desta visita, neste tablet, com um código ao acaso em vez do teu nome, e faz algumas perguntas no fim. Nada do que escreves ou dizes, nenhuma foto, nenhum local. Podes dizer que não: tudo funciona na mesma e nada é guardado. Em qualquer caso, uma pergunta que faças (e a imagem do que vês, quando perguntas sobre ela) vai para um serviço de IA (Claude), e as palavras da resposta para um serviço de voz (Azure)."}]
+    },
+    {
+      "key": "fb_consent_yes",
+      "owner": "ap:feedback",
+      "where": "The consent's yes.",
+      "cells": [{"key": "en", "value": "Yes, count it"}, {"key": "pt", "value": "Sim, podem contar"}],
+      "lab": [{"key": "en", "value": "Yes, count it"}, {"key": "pt", "value": "Sim, podem contar"}]
+    },
+    {
+      "key": "fb_consent_no",
+      "owner": "ap:feedback",
+      "where": "The consent's no: nothing is measured this visit.",
+      "cells": [{"key": "en", "value": "No thanks"}, {"key": "pt", "value": "Não, obrigado"}],
+      "lab": [{"key": "en", "value": "No thanks"}, {"key": "pt", "value": "Não, obrigado"}]
+    },
+    {
+      "key": "fb_foot_more",
+      "owner": "ap:feedback",
+      "where": "The card's foot: the place's Learn more links' heading (3.3.7).",
+      "cells": [{"key": "en", "value": "Learn more"}, {"key": "pt", "value": "Saber mais"}],
+      "lab": [{"key": "en", "value": "Learn more"}, {"key": "pt", "value": "Saber mais"}]
+    },
+    {
+      "key": "fb_correct",
+      "owner": "ap:feedback",
+      "where": "The card's foot: Suggest a correction (then tap the part).",
+      "cells": [{"key": "en", "value": "Suggest a correction"}, {"key": "pt", "value": "Sugerir uma correção"}],
+      "lab": [{"key": "en", "value": "Suggest a correction"}, {"key": "pt", "value": "Sugerir uma correção"}]
+    },
+    {
+      "key": "fb_add",
+      "owner": "ap:feedback",
+      "where": "The card's foot: Add something (the form on the place).",
+      "cells": [{"key": "en", "value": "Add something"}, {"key": "pt", "value": "Acrescentar algo"}],
+      "lab": [{"key": "en", "value": "Add something"}, {"key": "pt", "value": "Acrescentar algo"}]
+    },
+    {
+      "key": "fb_pick_line",
+      "owner": "ap:feedback",
+      "where": "The pick mode's line: every block of the card a target.",
+      "cells": [{"key": "en", "value": "Tap the part to correct."}, {"key": "pt", "value": "Toca na parte a corrigir."}],
+      "lab": [{"key": "en", "value": "Tap the part to correct."}, {"key": "pt", "value": "Toca na parte a corrigir."}]
+    },
+    {
+      "key": "fb_pick_cancel",
+      "owner": "ap:feedback",
+      "where": "The pick mode's Cancel.",
+      "cells": [{"key": "en", "value": "Cancel"}, {"key": "pt", "value": "Cancelar"}],
+      "lab": [{"key": "en", "value": "Cancel"}, {"key": "pt", "value": "Cancelar"}]
+    },
+    {
+      "key": "fb_pick_card",
+      "owner": "ap:feedback",
+      "where": "The pick mode's other way: the card as a whole.",
+      "cells": [{"key": "en", "value": "The card in general"}, {"key": "pt", "value": "O cartão em geral"}],
+      "lab": [{"key": "en", "value": "The card in general"}, {"key": "pt", "value": "O cartão em geral"}]
+    },
+    {
+      "key": "fb_card_whole",
+      "owner": "ap:feedback",
+      "where": "The form's where when no block was picked.",
+      "cells": [{"key": "en", "value": "The card"}, {"key": "pt", "value": "O cartão"}],
+      "lab": [{"key": "en", "value": "The card"}, {"key": "pt", "value": "O cartão"}]
+    },
+    {
+      "key": "fb_field",
+      "owner": "ap:feedback",
+      "where": "The form's field chips' group name (screen readers).",
+      "cells": [{"key": "en", "value": "Which part"}, {"key": "pt", "value": "Que parte"}],
+      "lab": [{"key": "en", "value": "Which part"}, {"key": "pt", "value": "Que parte"}]
+    },
+    {
+      "key": "fb_form_now",
+      "owner": "ap:feedback",
+      "where": "The form: the text as it is now.",
+      "cells": [{"key": "en", "value": "It says now"}, {"key": "pt", "value": "Agora diz"}],
+      "lab": [{"key": "en", "value": "It says now"}, {"key": "pt", "value": "Agora diz"}]
+    },
+    {
+      "key": "fb_form_new",
+      "owner": "ap:feedback",
+      "where": "The form: the proposed text.",
+      "cells": [{"key": "en", "value": "It should say"}, {"key": "pt", "value": "Devia dizer"}],
+      "lab": [{"key": "en", "value": "It should say"}, {"key": "pt", "value": "Devia dizer"}]
+    },
+    {
+      "key": "fb_form_add",
+      "owner": "ap:feedback",
+      "where": "The form (Add something): what to add.",
+      "cells": [{"key": "en", "value": "What would you add?"}, {"key": "pt", "value": "O que acrescentarias?"}],
+      "lab": [{"key": "en", "value": "What would you add?"}, {"key": "pt", "value": "O que acrescentarias?"}]
+    },
+    {
+      "key": "fb_form_src",
+      "owner": "ap:feedback",
+      "where": "The form: a source, optional.",
+      "cells": [{"key": "en", "value": "Where did you read it? (optional)"}, {"key": "pt", "value": "Onde o leste? (opcional)"}],
+      "lab": [{"key": "en", "value": "Where did you read it? (optional)"}, {"key": "pt", "value": "Onde o leste? (opcional)"}]
+    },
+    {
+      "key": "fb_form_meta",
+      "owner": "ap:feedback",
+      "where": "The form's last line: {0} the language, {1} the app's version (both sent).",
+      "cells": [{"key": "en", "value": "Sent in {0} · app {1}"}, {"key": "pt", "value": "Enviado em {0} · app {1}"}],
+      "lab": [{"key": "en", "value": "Sent in {0} · app {1}"}, {"key": "pt", "value": "Enviado em {0} · app {1}"}]
+    },
+    {
+      "key": "fb_send",
+      "owner": "ap:feedback",
+      "where": "The form's Send.",
+      "cells": [{"key": "en", "value": "Send"}, {"key": "pt", "value": "Enviar"}],
+      "lab": [{"key": "en", "value": "Send"}, {"key": "pt", "value": "Enviar"}]
+    },
+    {
+      "key": "fb_cancel",
+      "owner": "ap:feedback",
+      "where": "The form's Cancel.",
+      "cells": [{"key": "en", "value": "Cancel"}, {"key": "pt", "value": "Cancelar"}],
+      "lab": [{"key": "en", "value": "Cancel"}, {"key": "pt", "value": "Cancelar"}]
+    },
+    {
+      "key": "fb_thanks",
+      "owner": "ap:feedback",
+      "where": "The form's thanks, once sent.",
+      "cells": [{"key": "en", "value": "Thank you! The museum reads every message."}, {"key": "pt", "value": "Obrigado! O museu lê todas as mensagens."}],
+      "lab": [{"key": "en", "value": "Thank you! The museum reads every message."}, {"key": "pt", "value": "Obrigado! O museu lê todas as mensagens."}]
+    },
+    {
+      "key": "fb_op_q",
+      "owner": "ap:feedback",
+      "where": "The opinion (What next?, once a visit): the question over the stars.",
+      "cells": [{"key": "en", "value": "How was your visit?"}, {"key": "pt", "value": "Como foi a tua visita?"}],
+      "lab": [{"key": "en", "value": "How was your visit?"}, {"key": "pt", "value": "Como foi a tua visita?"}]
+    },
+    {
+      "key": "fb_op_star",
+      "owner": "ap:feedback",
+      "where": "A star's name for screen readers: {0} the number.",
+      "cells": [{"key": "en", "value": "{0} stars"}, {"key": "pt", "value": "{0} estrelas"}],
+      "lab": [{"key": "en", "value": "{0} stars"}, {"key": "pt", "value": "{0} estrelas"}]
+    },
+    {
+      "key": "fb_op_comment",
+      "owner": "ap:feedback",
+      "where": "The opinion's comment, optional.",
+      "cells": [{"key": "en", "value": "Anything to tell us? (optional)"}, {"key": "pt", "value": "Queres dizer-nos algo? (opcional)"}],
+      "lab": [{"key": "en", "value": "Anything to tell us? (optional)"}, {"key": "pt", "value": "Queres dizer-nos algo? (opcional)"}]
+    },
+    {
+      "key": "fb_op_send",
+      "owner": "ap:feedback",
+      "where": "The opinion's Send.",
+      "cells": [{"key": "en", "value": "Send"}, {"key": "pt", "value": "Enviar"}],
+      "lab": [{"key": "en", "value": "Send"}, {"key": "pt", "value": "Enviar"}]
+    },
+    {
+      "key": "fb_op_later",
+      "owner": "ap:feedback",
+      "where": "The opinion's Not now (not asked again this visit).",
+      "cells": [{"key": "en", "value": "Not now"}, {"key": "pt", "value": "Agora não"}],
+      "lab": [{"key": "en", "value": "Not now"}, {"key": "pt", "value": "Agora não"}]
+    },
+    {
+      "key": "fb_op_thanks",
+      "owner": "ap:feedback",
+      "where": "The opinion's thanks.",
+      "cells": [{"key": "en", "value": "Thank you!"}, {"key": "pt", "value": "Obrigado!"}],
+      "lab": [{"key": "en", "value": "Thank you!"}, {"key": "pt", "value": "Obrigado!"}]
+    },
+    {
+      "key": "fb_sus_title",
+      "owner": "ap:feedback",
+      "where": "Study mode: the SUS's title (its ten statements are the standard's).",
+      "cells": [{"key": "en", "value": "Ten quick statements"}, {"key": "pt", "value": "Dez frases rápidas"}],
+      "lab": [{"key": "en", "value": "Ten quick statements"}, {"key": "pt", "value": "Dez frases rápidas"}]
+    },
+    {
+      "key": "fb_sus_lo",
+      "owner": "ap:feedback",
+      "where": "The SUS's scale: its low end.",
+      "cells": [{"key": "en", "value": "Strongly disagree"}, {"key": "pt", "value": "Discordo totalmente"}],
+      "lab": [{"key": "en", "value": "Strongly disagree"}, {"key": "pt", "value": "Discordo totalmente"}]
+    },
+    {
+      "key": "fb_sus_hi",
+      "owner": "ap:feedback",
+      "where": "The SUS's scale: its high end.",
+      "cells": [{"key": "en", "value": "Strongly agree"}, {"key": "pt", "value": "Concordo totalmente"}],
+      "lab": [{"key": "en", "value": "Strongly agree"}, {"key": "pt", "value": "Concordo totalmente"}]
+    },
+    {
+      "key": "fb_ueq_title",
+      "owner": "ap:feedback",
+      "where": "Study mode: the UEQ-S's title (its eight pairs are the standard's).",
+      "cells": [{"key": "en", "value": "The app was…"}, {"key": "pt", "value": "A app foi…"}],
+      "lab": [{"key": "en", "value": "The app was…"}, {"key": "pt", "value": "A app foi…"}]
+    },
+    {
+      "key": "fb_ueq_line",
+      "owner": "ap:feedback",
+      "where": "The UEQ-S's line: how to answer.",
+      "cells": [{"key": "en", "value": "For each pair, tap the point closest to how it felt."}, {"key": "pt", "value": "Em cada par, toca no ponto mais perto do que sentiste."}],
+      "lab": [{"key": "en", "value": "For each pair, tap the point closest to how it felt."}, {"key": "pt", "value": "Em cada par, toca no ponto mais perto do que sentiste."}]
+    },
+    {
+      "key": "fb_study_next",
+      "owner": "ap:feedback",
+      "where": "Study mode: Next (from the SUS to the UEQ-S).",
+      "cells": [{"key": "en", "value": "Next"}, {"key": "pt", "value": "Seguinte"}],
+      "lab": [{"key": "en", "value": "Next"}, {"key": "pt", "value": "Seguinte"}]
+    },
+    {
+      "key": "fb_study_done",
+      "owner": "ap:feedback",
+      "where": "Study mode: the last step's Send.",
+      "cells": [{"key": "en", "value": "Send"}, {"key": "pt", "value": "Enviar"}],
+      "lab": [{"key": "en", "value": "Send"}, {"key": "pt", "value": "Enviar"}]
+    },
+    {
+      "key": "fb_consent_l1",
+      "owner": "ap:feedback",
+      "where": "The consent's first line: what one yes covers (the metrics and the crash reports).",
+      "cells": [{"key": "en", "value": "A yes lets us count what you open and finish, and get a crash report."}, {"key": "pt", "value": "Com um sim, contamos o que abres e terminas, e recebemos um relatório se a app falhar."}],
+      "lab": [{"key": "en", "value": "A yes lets us count what you open and finish, and get a crash report."}, {"key": "pt", "value": "Com um sim, contamos o que abres e terminas, e recebemos um relatório se a app falhar."}]
+    },
+    {
+      "key": "fb_consent_l2",
+      "owner": "ap:feedback",
+      "where": "The consent's second line: what is never taken.",
+      "cells": [{"key": "en", "value": "Never your name, what you type or say, or photos."}, {"key": "pt", "value": "Nunca o teu nome, o que escreves ou dizes, nem fotografias."}],
+      "lab": [{"key": "en", "value": "Never your name, what you type or say, or photos."}, {"key": "pt", "value": "Nunca o teu nome, o que escreves ou dizes, nem fotografias."}]
+    },
+    {
+      "key": "fb_consent_l3",
+      "owner": "ap:feedback",
+      "where": "The consent's third line: Ask's questions go to an AI service, whatever the answer.",
+      "cells": [{"key": "en", "value": "What you ask {name} (and the view, if you ask about it) goes to an AI service and a voice service."}, {"key": "pt", "value": "O que perguntas ao {name} (e a vista, se perguntares sobre ela) vai para um serviço de IA e um de voz."}],
+      "lab": [{"key": "en", "value": "What you ask {name} (and the view, if you ask about it) goes to an AI service and a voice service."}, {"key": "pt", "value": "O que perguntas ao {name} (e a vista, se perguntares sobre ela) vai para um serviço de IA e um de voz."}]
+    },
+    {
+      "key": "fb_consent_l4",
+      "owner": "ap:feedback",
+      "where": "The consent's last line: no is fine.",
+      "cells": [{"key": "en", "value": "No is fine: everything works either way."}, {"key": "pt", "value": "Podes dizer que não: tudo funciona na mesma."}],
+      "lab": [{"key": "en", "value": "No is fine: everything works either way."}, {"key": "pt", "value": "Podes dizer que não: tudo funciona na mesma."}]
+    },
+    {
+      "key": "fb_consent_study_l0",
+      "owner": "ap:feedback",
+      "where": "The consent's first line in study mode.",
+      "cells": [{"key": "en", "value": "This visit is part of a study: a few questions at the end."}, {"key": "pt", "value": "Esta visita faz parte de um estudo: algumas perguntas no fim."}],
+      "lab": [{"key": "en", "value": "This visit is part of a study: a few questions at the end."}, {"key": "pt", "value": "Esta visita faz parte de um estudo: algumas perguntas no fim."}]
+    },
+    {
+      "key": "fb_consent_more",
+      "owner": "ap:feedback",
+      "where": "The consent's link to the details (the privacy sheet).",
+      "cells": [{"key": "en", "value": "More"}, {"key": "pt", "value": "Saber mais"}],
+      "lab": [{"key": "en", "value": "More"}, {"key": "pt", "value": "Saber mais"}]
+    },
+    {
+      "key": "fb_privacy_title",
+      "owner": "ap:feedback",
+      "where": "The privacy sheet's title (the consent's More, Settings › Privacy).",
+      "cells": [{"key": "en", "value": "Your privacy"}, {"key": "pt", "value": "A tua privacidade"}],
+      "lab": [{"key": "en", "value": "Your privacy"}, {"key": "pt", "value": "A tua privacidade"}]
+    },
+    {
+      "key": "fb_privacy_count",
+      "owner": "ap:feedback",
+      "where": "The privacy sheet's switch: the consent's answer, changed at any time.",
+      "cells": [{"key": "en", "value": "Help improve the visit"}, {"key": "pt", "value": "Ajudar a melhorar a visita"}],
+      "lab": [{"key": "en", "value": "Help improve the visit"}, {"key": "pt", "value": "Ajudar a melhorar a visita"}]
+    },
+    {
+      "key": "fb_privacy_where",
+      "owner": "ap:feedback",
+      "where": "The privacy sheet: where things go.",
+      "cells": [{"key": "en", "value": "The counts and crash reports go to the services we use to improve the app; your questions go to an AI service (Claude) and the answers' words to a voice service (Azure). Nothing is used for ads."}, {"key": "pt", "value": "As contagens e os relatórios de erro vão para os serviços que usamos para melhorar a app; as tuas perguntas vão para um serviço de IA (Claude) e as palavras das respostas para um serviço de voz (Azure). Nada é usado para publicidade."}],
+      "lab": [{"key": "en", "value": "The counts and crash reports go to the services we use to improve the app; your questions go to an AI service (Claude) and the answers' words to a voice service (Azure). Nothing is used for ads."}, {"key": "pt", "value": "As contagens e os relatórios de erro vão para os serviços que usamos para melhorar a app; as tuas perguntas vão para um serviço de IA (Claude) e as palavras das respostas para um serviço de voz (Azure). Nada é usado para publicidade."}]
+    },
+    {
+      "key": "fb_privacy_close",
+      "owner": "ap:feedback",
+      "where": "The privacy sheet's Close.",
+      "cells": [{"key": "en", "value": "Close"}, {"key": "pt", "value": "Fechar"}],
+      "lab": [{"key": "en", "value": "Close"}, {"key": "pt", "value": "Fechar"}]
+    },
+    {
+      "key": "fb_consent_who_adult",
+      "owner": "ap:feedback",
+      "where": "The consent's age line (round L2e, children-ready): who may say yes alone; {0} the age (App > 1.7 > Ages: study or metrics).",
+      "cells": [{"key": "en", "value": "For people aged {0} or over."}, {"key": "pt", "value": "Para quem tem {0} anos ou mais."}],
+      "lab": [{"key": "en", "value": "For people aged {0} or over."}, {"key": "pt", "value": "Para quem tem {0} anos ou mais."}]
+    },
+    {
+      "key": "fb_consent_who_child",
+      "owner": "ap:feedback",
+      "where": "The consent's first step: a child with a grown-up (the guardian's consent, then the child's assent).",
+      "cells": [{"key": "en", "value": "A child, with a grown-up"}, {"key": "pt", "value": "Uma criança, com um adulto"}],
+      "lab": [{"key": "en", "value": "A child, with a grown-up"}, {"key": "pt", "value": "Uma criança, com um adulto"}]
+    },
+    {
+      "key": "fb_guardian_eye",
+      "owner": "ap:feedback",
+      "where": "The guardian's consent: its eyebrow.",
+      "cells": [{"key": "en", "value": "For the grown-up"}, {"key": "pt", "value": "Para o adulto"}],
+      "lab": [{"key": "en", "value": "For the grown-up"}, {"key": "pt", "value": "Para o adulto"}]
+    },
+    {
+      "key": "fb_guardian_title",
+      "owner": "ap:feedback",
+      "where": "The guardian's consent: its title.",
+      "cells": [{"key": "en", "value": "May your child take part?"}, {"key": "pt", "value": "A criança pode participar?"}],
+      "lab": [{"key": "en", "value": "May your child take part?"}, {"key": "pt", "value": "A criança pode participar?"}]
+    },
+    {
+      "key": "fb_guardian_line",
+      "owner": "ap:feedback",
+      "where": "The guardian's consent: you decide, then the child is asked too.",
+      "cells": [{"key": "en", "value": "You decide first; then we ask the child too, in simple words."}, {"key": "pt", "value": "Decides tu primeiro; depois perguntamos também à criança, com palavras simples."}],
+      "lab": [{"key": "en", "value": "You decide first; then we ask the child too, in simple words."}, {"key": "pt", "value": "Decides tu primeiro; depois perguntamos também à criança, com palavras simples."}]
+    },
+    {
+      "key": "fb_guardian_yes",
+      "owner": "ap:feedback",
+      "where": "The guardian's yes (then the child's assent).",
+      "cells": [{"key": "en", "value": "I agree, as their guardian"}, {"key": "pt", "value": "Concordo, como responsável"}],
+      "lab": [{"key": "en", "value": "I agree, as their guardian"}, {"key": "pt", "value": "Concordo, como responsável"}]
+    },
+    {
+      "key": "fb_assent_eye",
+      "owner": "ap:feedback",
+      "where": "The child's assent: its eyebrow.",
+      "cells": [{"key": "en", "value": "Now you"}, {"key": "pt", "value": "Agora tu"}],
+      "lab": [{"key": "en", "value": "Now you"}, {"key": "pt", "value": "Agora tu"}]
+    },
+    {
+      "key": "fb_assent_title",
+      "owner": "ap:feedback",
+      "where": "The child's assent: its title, in a child's words.",
+      "cells": [{"key": "en", "value": "Is it OK with you?"}, {"key": "pt", "value": "Concordas?"}],
+      "lab": [{"key": "en", "value": "Is it OK with you?"}, {"key": "pt", "value": "Concordas?"}]
+    },
+    {
+      "key": "fb_assent_l1",
+      "owner": "ap:feedback",
+      "where": "The child's assent: what is kept.",
+      "cells": [{"key": "en", "value": "The app remembers which places you open and finish."}, {"key": "pt", "value": "A app lembra-se dos sítios que abres e terminas."}],
+      "lab": [{"key": "en", "value": "The app remembers which places you open and finish."}, {"key": "pt", "value": "A app lembra-se dos sítios que abres e terminas."}]
+    },
+    {
+      "key": "fb_assent_l2",
+      "owner": "ap:feedback",
+      "where": "The child's assent: what never is.",
+      "cells": [{"key": "en", "value": "It never keeps your name, your voice or photos of you."}, {"key": "pt", "value": "Nunca guarda o teu nome, a tua voz nem fotografias tuas."}],
+      "lab": [{"key": "en", "value": "It never keeps your name, your voice or photos of you."}, {"key": "pt", "value": "Nunca guarda o teu nome, a tua voz nem fotografias tuas."}]
+    },
+    {
+      "key": "fb_assent_l3",
+      "owner": "ap:feedback",
+      "where": "The child's assent: no is fine.",
+      "cells": [{"key": "en", "value": "You can say no: everything still works."}, {"key": "pt", "value": "Podes dizer que não: tudo funciona na mesma."}],
+      "lab": [{"key": "en", "value": "You can say no: everything still works."}, {"key": "pt", "value": "Podes dizer que não: tudo funciona na mesma."}]
+    },
+    {
+      "key": "fb_assent_yes",
+      "owner": "ap:feedback",
+      "where": "The child's yes.",
+      "cells": [{"key": "en", "value": "Yes, that's OK"}, {"key": "pt", "value": "Sim, pode ser"}],
+      "lab": [{"key": "en", "value": "Yes, that's OK"}, {"key": "pt", "value": "Sim, pode ser"}]
+    },
+    {
+      "key": "fb_assent_no",
+      "owner": "ap:feedback",
+      "where": "The child's no: nothing is kept.",
+      "cells": [{"key": "en", "value": "I'd rather not"}, {"key": "pt", "value": "Prefiro que não"}],
+      "lab": [{"key": "en", "value": "I'd rather not"}, {"key": "pt", "value": "Prefiro que não"}]
+    }
+  ]
+}

@@ -98,11 +98,9 @@ namespace TileStories.LivingRoom.Tests
         [UnityTest]
         public IEnumerator AWallsCardTextsWording_RewordsTheAppsObjectName_OnTheRealCard_InThatLanguageOnly()
         {
-            CardHost.Of(Session).CardSettings.strings.Add(new CardStringEntry
-            {
-                key = LivingRoomCardTexts.Keys.ObjectSmartphone,
-                text = new System.Collections.Generic.List<LocalizedEntry> { new() { lang = "en", value = "Mobile phone" } },
-            });
+            // - the wall's own word (words/card.json), reworded in English only
+            var word = CardHost.Of(Session).CardSettings.strings.First(w => w.key == LivingRoomCardTexts.Keys.ObjectSmartphone);
+            word.cells.First(c => c.key == "en").value = "Mobile phone";
             yield return OpenFull("lamp");
             Assert.AreEqual("Mobile phone", SizeView().ObjectName.text, "the wall's wording beats the app's on the real card");
             CardHost.Of(Session).CardSettings.langs = WallLanguageRule.Of("pt", "en");
@@ -145,7 +143,7 @@ namespace TileStories.LivingRoom.Tests
             finally
             {
                 // - what the app's own startup does
-                LivingRoomBlocks.Register(BlockRegistry.Shared, CardServices.Shared, CardStringSources.Shared);
+                LivingRoomBlocks.Register(BlockRegistry.Shared, CardServices.Shared);
             }
             yield return OpenFull("lamp_military");
             yield return OpenFull("lamp");

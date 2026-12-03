@@ -94,21 +94,16 @@ namespace TileStories.LivingRoom.Tests
             var blocks = new BlockRegistry();
             BuiltInBlocks.Register(blocks);
             var services = new CardServices();
-            var texts = new CardStringSources();
             int before = blocks.All.Count;
-            LivingRoomBlocks.Register(blocks, services, texts);
+            LivingRoomBlocks.Register(blocks, services);
             Assert.AreEqual(before + 1, blocks.All.Count);
             var service = services.Get<IFamiliarObjects>();
             Assert.IsNotNull(service);
-            Assert.IsTrue(texts.Has(LivingRoomCardTexts.AppName), "the app's card texts are registered under its name");
-            var table = texts.All.Single().Table;
-            Assert.DoesNotThrow(() => LivingRoomBlocks.Register(blocks, services, texts), "Play Mode after a script reload runs both startup entry points");
+            Assert.DoesNotThrow(() => LivingRoomBlocks.Register(blocks, services), "Play Mode after a script reload runs both startup entry points");
             Assert.AreEqual(before + 1, blocks.All.Count, "no second copy of the kind");
             Assert.AreSame(service, services.Get<IFamiliarObjects>(), "the first service instance stays");
-            Assert.AreEqual(1, texts.All.Count, "no second copy of the table");
-            Assert.AreSame(table, texts.All.Single().Table);
-            Assert.DoesNotThrow(() => LivingRoomBlocks.Register(BlockRegistry.Shared, CardServices.Shared, CardStringSources.Shared));
-            Assert.IsTrue(CardStringSources.Shared.Has(LivingRoomCardTexts.AppName), "the app's startup put its words on the card's shared registry, in Edit Mode");
+            Assert.DoesNotThrow(() => LivingRoomBlocks.Register(BlockRegistry.Shared, CardServices.Shared));
+            Assert.IsTrue(BlockRegistry.Shared.TryGet(SizeComparisonBlock.Kind, out _), "the app's startup put its kind on the card's shared registry, in Edit Mode");
         }
 
         // ---------------- the Framework never references the app ----------------
@@ -451,14 +446,16 @@ namespace TileStories.LivingRoom.Tests
         // ---------------- the app's own visitor words (step 11-fix) ----------------
 
         [Test]
-        public void TheAppsCardTexts_HaveARowForEveryKeyTheAppReads_EnglishAndPortuguese_AndNoKeyClashesWithTheFramework()
+        public void TheWallsOwnWords_HoldEveryKeyTheAppReads_EnglishAndPortuguese_AndNoKeyClashesWithTheFramework()
         {
-            var table = UnityEngine.Resources.Load<CardStringTable>(LivingRoomCardTexts.TableResourcePath);
-            CardStringTableChecks.AssertTableHasEveryKey(table, LivingRoomCardTexts.Keys.All, "LivingRoom");
-            // - the same source scan the framework's table gets: every key the app's code reads is listed (a key read but not listed would never be guarded)
-            CardStringTableChecks.AssertEveryKeyReadInSourceIsListed(AppFolder + "/Scripts", "LivingRoomCardTexts.Keys.", typeof(LivingRoomCardTexts.Keys),
+            // - the app's words are the wall's own (Data/words/card.json), read over the framework's word files
+            var wall = ShippedConfig().card_settings.strings;
+            CollectionAssert.AreEquivalent(LivingRoomCardTexts.Keys.All, wall.Select(w => w.key).ToList(), "the wall's words file holds the app's words, and no other");
+            WordKeyChecks.AssertEveryKeyIsAWord(WordKeyChecks.Framework.WithWall(wall), LivingRoomCardTexts.Keys.All, "LivingRoom");
+            // - the same source scan the framework's keys get: every key the app's code reads is listed (a key read but not listed would never be guarded)
+            WordKeyChecks.AssertEveryKeyReadInSourceIsListed(AppFolder + "/Scripts", "LivingRoomCardTexts.Keys.", typeof(LivingRoomCardTexts.Keys),
                 LivingRoomCardTexts.Keys.All, "LivingRoom");
-            CollectionAssert.IsEmpty(LivingRoomCardTexts.Keys.All.Intersect(CardStrings.Keys.All), "an app key never repeats a framework key");
+            CollectionAssert.IsEmpty(LivingRoomCardTexts.Keys.All.Where(WordKeyChecks.Framework.Has).ToList(), "an app key never repeats a framework key");
             foreach (string key in LivingRoomCardTexts.Keys.All)
                 StringAssert.StartsWith("living_room_", key, "the app's word starts every key, so no other app can clash with it");
             // - every familiar object names itself with one of the app's keys
@@ -473,17 +470,17 @@ namespace TileStories.LivingRoom.Tests
         }
 
         [Test]
-        public void TheAppsWords_ReachTheLookup_InBothLanguages_AndAWallCanOverrideThem()
+        public void TheAppsWords_ReachTheLookup_InBothLanguages_AndTheWallRewordsThemInOneLanguageOnly()
         {
-            var framework = CardStringTableChecks.FrameworkEntries();
-            var app = CardStringSources.Shared.Entries();
-            Assert.AreEqual("2 euro coin", new CardStrings(framework, app, null, "en", "en").Get(LivingRoomCardTexts.Keys.ObjectTwoEuroCoin));
-            Assert.AreEqual("Moeda de 2 euros", new CardStrings(framework, app, null, "pt", "en").Get(LivingRoomCardTexts.Keys.ObjectTwoEuroCoin));
-            var wall = new System.Collections.Generic.List<CardStringEntry>
-                { new() { key = LivingRoomCardTexts.Keys.ObjectTwoEuroCoin, text = Words("Two euros") } };
-            Assert.AreEqual("Two euros", new CardStrings(framework, app, wall, "en", "en").Get(LivingRoomCardTexts.Keys.ObjectTwoEuroCoin), "the wall's own wording wins");
-            Assert.AreEqual("Moeda de 2 euros", new CardStrings(framework, app, wall, "pt", "en").Get(LivingRoomCardTexts.Keys.ObjectTwoEuroCoin), "the visitor's language before the wall's fallback wording");
-            Assert.AreEqual("Fechar", new CardStrings(framework, app, wall, "pt", "en").Get(CardStrings.Keys.Close), "the app's table never hides a framework text");
+            var config = ShippedConfig();
+            var table = WordKeyChecks.Framework.WithWall(config.card_settings.strings);
+            string key = LivingRoomCardTexts.Keys.ObjectTwoEuroCoin;
+            Assert.AreEqual("2 euro coin", new CardStrings(table, "en", "expert").Get(key));
+            Assert.AreEqual("Moeda de 2 euros", new CardStrings(table, "pt", "fun").Get(key));
+            config.card_settings.strings.First(w => w.key == key).cells.First(c => c.key == "en").value = "Two euros";
+            Assert.AreEqual("Two euros", new CardStrings(table, "en", "expert").Get(key), "the wall's own wording, read as it is now");
+            Assert.AreEqual("Moeda de 2 euros", new CardStrings(table, "pt", "expert").Get(key), "the other language keeps its own words");
+            Assert.AreEqual("Fechar", new CardStrings(table, "pt", "expert").Get(CardStrings.Keys.Close), "the wall's words never hide a framework text");
         }
 
         [Test]
@@ -520,37 +517,32 @@ namespace TileStories.LivingRoom.Tests
             Assert.Greater(_window.RectOf("Block Library enabled#" + app).y, _window.RectOf("Block Library enabled#" + (app - 1)).y, "the app's row follows the last built-in about kind");
         }
 
+        // 8.3 Texts check on the shipped wall: the app's words are counted with the framework's; a word the wall empties in one language
+        // is listed by its place (the wall's own word), never by its key
         [UnityTest]
-        public IEnumerator TheRealWindow_CardTexts_ListTheAppsRows_RealTypingMakesTheWallsWording_AndCtrlZTakesItBack()
+        public IEnumerator TheRealWindow_TextsCheck_CountsTheAppsWords_AndListsAWordTheWallLeavesEmpty()
         {
             _window = new PoiEditorWindowHost(ShippedConfig(), "_showCardTexts");
             OpenTab("words");
             yield return _window.WaitForRepaint();
-            foreach (string key in LivingRoomCardTexts.Keys.All)
-                foreach (string lang in new[] { "en", "pt" })
-                    _window.RectOf("Card text " + key + " " + lang + "#0");
-            Assert.IsFalse(_window.Unsaved, "drawing the app's rows writes nothing");
-            CollectionAssert.IsEmpty(_window.Config.card_settings.strings, "precondition: the shipped wall keeps the app's and the framework's wording");
+            var check = _window.Editor.TextsCheck();
+            int all = WordKeyChecks.Framework.Keys.Count + LivingRoomCardTexts.Keys.All.Count;
+            // - every word but the one the Lab leaves empty for Expert by design (the show's opening line, a Stories word)
+            CollectionAssert.AreEqual(new[] { "EN \u00B7 words " + (all - 1) + " of " + all, "PT \u00B7 words " + (all - 1) + " of " + all }, check.Counts);
+            Assert.AreEqual(2, check.Missing.Count);
+            Assert.IsFalse(check.Missing.Any(l => l.StartsWith(TextsCheckList.WallOwner)), "none of the wall's own words is missing its text");
+            _window.RectOf("Texts check#0");
+            Assert.IsFalse(_window.Unsaved, "drawing the list writes nothing");
 
-            string key2 = LivingRoomCardTexts.Keys.ObjectTwoEuroCoin;
-            string field = "Card text " + key2 + " pt#0";
-            // - the app's rows come after every framework row: a person scrolls down to them, so the test does (the click must land on the window)
-            float contentY = _window.Local(_window.RectOf(field).center).y;
-            _window.SetWindowField("_scrollPos", new Vector2(0f, Mathf.Max(0f, contentY - 300f)));
+            var coin = _window.Config.card_settings.strings.First(w => w.key == LivingRoomCardTexts.Keys.ObjectTwoEuroCoin);
+            coin.cells.RemoveAll(c => c.key == "pt");
             yield return _window.WaitForRepaint();
-            Assert.That(_window.Local(_window.RectOf(field).center).y, Is.InRange(20f, 860f), "precondition: the app's row is inside the host window, where a click can reach it");
-            yield return _window.ReplaceText(field, "Dois euros");
-            yield return _window.ClickAway();
-            var s = _window.Config.card_settings;
-            Assert.AreEqual("Dois euros", CardStringTableChecks.WallWording(s, key2, "pt"), "real typing on an app row wrote the wall's wording");
-            Assert.AreEqual("", CardStringTableChecks.WallWording(s, key2, "en"), "the other language stays the app's");
-            var framework = CardStringTableChecks.FrameworkEntries();
-            var app = CardStringSources.Shared.Entries();
-            Assert.AreEqual("Dois euros", new CardStrings(framework, app, s.strings, "pt", "en").Get(key2), "the card reads the wall's wording first");
-            Assert.AreEqual("2 euro coin", new CardStrings(framework, app, s.strings, "en", "en").Get(key2), "an untouched language keeps the app's wording");
-
-            yield return _window.PressUndo();
-            CollectionAssert.IsEmpty(_window.Config.card_settings.strings, "one Ctrl+Z: back to the app's wording, no empty row left");
+            var after = _window.Editor.TextsCheck();
+            Assert.AreEqual("PT \u00B7 words " + (all - 2) + " of " + all, after.Counts[1]);
+            Assert.AreEqual(3, after.Missing.Count, "the wall's own word first, then the framework's");
+            StringAssert.StartsWith(TextsCheckList.WallOwner + TextsCheckList.Sep + "The name written under the 2 euro coin", after.Missing[0]);
+            StringAssert.EndsWith(TextsCheckList.Dot + "PT", after.Missing[0]);
+            StringAssert.DoesNotContain("living_room_", after.Missing[0]);
         }
     }
 }

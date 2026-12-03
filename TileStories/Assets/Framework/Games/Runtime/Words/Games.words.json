@@ -1,0 +1,749 @@
+{
+  "format": "words",
+  "version": 1,
+  "domain": "Games",
+  "words": [
+    {
+      "key": "hunt_start",
+      "owner": "exp:hunt",
+      "where": "The hunt's start (round P10.5, G1; {0}: how many finds this visit length plays). A new voice line.",
+      "cells": [{"key": "en|expert", "value": "Here is a small challenge: {0} details to find on the wall. Hold the circle over each one, or tap it."}, {"key": "pt|expert", "value": "Proponho-lhe um pequeno desafio: {0} pormenores para encontrar na parede. Mantenha o círculo sobre cada um, ou toque-lhe."}, {"key": "en|fun", "value": "Let's play! There are {0} little things hidden on this wall. Aim the circle at each one, or just tap it. Ready?"}, {"key": "pt|fun", "value": "Vamos jogar! Há {0} coisinhas escondidas nesta parede. Aponta o círculo para cada uma, ou toca-lhe. Preparado?"}],
+      "lab": [{"key": "en|expert", "value": "Here is a small challenge: {0} details to find on the wall. Hold the circle over each one, or tap it."}, {"key": "pt|expert", "value": "Proponho-lhe um pequeno desafio: {0} pormenores para encontrar na parede. Mantenha o círculo sobre cada um, ou toque-lhe."}, {"key": "en|fun", "value": "Let's play! There are {0} little things hidden on this wall. Aim the circle at each one, or just tap it. Ready?"}, {"key": "pt|fun", "value": "Vamos jogar! Há {0} coisinhas escondidas nesta parede. Aponta o círculo para cada uma, ou toca-lhe. Preparado?"}]
+    },
+    {
+      "key": "hunt_crop",
+      "owner": "exp:hunt",
+      "where": "A find shown as a crop of the wall (round P10.5). A new voice line.",
+      "cells": [{"key": "en|expert", "value": "Can you find this detail on the wall?"}, {"key": "pt|expert", "value": "Consegue encontrar este pormenor na parede?"}, {"key": "en|fun", "value": "Can you find this little piece of the wall?"}, {"key": "pt|fun", "value": "Consegues encontrar este bocadinho da parede?"}],
+      "lab": [{"key": "en|expert", "value": "Can you find this detail on the wall?"}, {"key": "pt|expert", "value": "Consegue encontrar este pormenor na parede?"}, {"key": "en|fun", "value": "Can you find this little piece of the wall?"}, {"key": "pt|fun", "value": "Consegues encontrar este bocadinho da parede?"}]
+    },
+    {
+      "key": "hunt_remind",
+      "owner": "exp:hunt",
+      "where": "The hint ladder's Remind (round P10.5). A new voice line.",
+      "cells": [{"key": "en|expert", "value": "Take your time and look slowly across the wall."}, {"key": "pt|expert", "value": "Com calma, percorra a parede devagar com o olhar."}, {"key": "en|fun", "value": "Take your time! Look slowly, from one side to the other."}, {"key": "pt|fun", "value": "Com calma! Olha devagarinho, de um lado ao outro."}],
+      "lab": [{"key": "en|expert", "value": "Take your time and look slowly across the wall."}, {"key": "pt|expert", "value": "Com calma, percorra a parede devagar com o olhar."}, {"key": "en|fun", "value": "Take your time! Look slowly, from one side to the other."}, {"key": "pt|fun", "value": "Com calma! Olha devagarinho, de um lado ao outro."}]
+    },
+    {
+      "key": "hunt_closer_left",
+      "owner": "exp:hunt",
+      "where": "The hint ladder's Come closer, the find to the left (round P10.5). A new voice line.",
+      "cells": [{"key": "en|expert", "value": "It is a little further to the left."}, {"key": "pt|expert", "value": "Está um pouco mais à esquerda."}, {"key": "en|fun", "value": "Getting warmer! Try a little to the left."}, {"key": "pt|fun", "value": "Está quase! Tenta um bocadinho mais para a esquerda."}],
+      "lab": [{"key": "en|expert", "value": "It is a little further to the left."}, {"key": "pt|expert", "value": "Está um pouco mais à esquerda."}, {"key": "en|fun", "value": "Getting warmer! Try a little to the left."}, {"key": "pt|fun", "value": "Está quase! Tenta um bocadinho mais para a esquerda."}]
+    },
+    {
+      "key": "hunt_closer_right",
+      "owner": "exp:hunt",
+      "where": "The hint ladder's Come closer, the find to the right (round P10.5). A new voice line.",
+      "cells": [{"key": "en|expert", "value": "It is a little further to the right."}, {"key": "pt|expert", "value": "Está um pouco mais à direita."}, {"key": "en|fun", "value": "Getting warmer! Try a little to the right."}, {"key": "pt|fun", "value": "Está quase! Tenta um bocadinho mais para a direita."}],
+      "lab": [{"key": "en|expert", "value": "It is a little further to the right."}, {"key": "pt|expert", "value": "Está um pouco mais à direita."}, {"key": "en|fun", "value": "Getting warmer! Try a little to the right."}, {"key": "pt|fun", "value": "Está quase! Tenta um bocadinho mais para a direita."}]
+    },
+    {
+      "key": "hunt_closer_up",
+      "owner": "exp:hunt",
+      "where": "The hint ladder's Come closer, the find higher up (round P10.5). A new voice line.",
+      "cells": [{"key": "en|expert", "value": "It is a little higher up."}, {"key": "pt|expert", "value": "Está um pouco mais acima."}, {"key": "en|fun", "value": "Getting warmer! Try a little higher."}, {"key": "pt|fun", "value": "Está quase! Tenta um bocadinho mais acima."}],
+      "lab": [{"key": "en|expert", "value": "It is a little higher up."}, {"key": "pt|expert", "value": "Está um pouco mais acima."}, {"key": "en|fun", "value": "Getting warmer! Try a little higher."}, {"key": "pt|fun", "value": "Está quase! Tenta um bocadinho mais acima."}]
+    },
+    {
+      "key": "hunt_closer_down",
+      "owner": "exp:hunt",
+      "where": "The hint ladder's Come closer, the find lower down (round P10.5). A new voice line.",
+      "cells": [{"key": "en|expert", "value": "It is a little lower down."}, {"key": "pt|expert", "value": "Está um pouco mais abaixo."}, {"key": "en|fun", "value": "Getting warmer! Try a little lower."}, {"key": "pt|fun", "value": "Está quase! Tenta um bocadinho mais abaixo."}],
+      "lab": [{"key": "en|expert", "value": "It is a little lower down."}, {"key": "pt|expert", "value": "Está um pouco mais abaixo."}, {"key": "en|fun", "value": "Getting warmer! Try a little lower."}, {"key": "pt|fun", "value": "Está quase! Tenta um bocadinho mais abaixo."}]
+    },
+    {
+      "key": "hunt_knock",
+      "owner": "exp:hunt",
+      "where": "The hint ladder's Knock (round P10.5; a Lively mascot only). A new voice line.",
+      "cells": [{"key": "en", "value": "Knock, knock! It's very close now. Look around the circle!"}, {"key": "pt", "value": "Toc, toc! Está mesmo perto. Olha à volta do círculo!"}],
+      "lab": [{"key": "en", "value": "Knock, knock! It's very close now. Look around the circle!"}, {"key": "pt", "value": "Toc, toc! Está mesmo perto. Olha à volta do círculo!"}]
+    },
+    {
+      "key": "hunt_show",
+      "owner": "exp:hunt",
+      "where": "The hint ladder's I'll show you: Azu goes to the find (round P10.5). A new voice line.",
+      "cells": [{"key": "en|expert", "value": "Allow me to show you: it is right here."}, {"key": "pt|expert", "value": "Deixe-me mostrar-lhe: está mesmo aqui."}, {"key": "en|fun", "value": "Let me show you! It's right here."}, {"key": "pt|fun", "value": "Deixa-me mostrar-te! Está mesmo aqui."}],
+      "lab": [{"key": "en|expert", "value": "Allow me to show you: it is right here."}, {"key": "pt|expert", "value": "Deixe-me mostrar-lhe: está mesmo aqui."}, {"key": "en|fun", "value": "Let me show you! It's right here."}, {"key": "pt|fun", "value": "Deixa-me mostrar-te! Está mesmo aqui."}]
+    },
+    {
+      "key": "hunt_other",
+      "owner": "exp:hunt",
+      "where": "Another find found than the one shown (round P10.5: the order is open). A new voice line.",
+      "cells": [{"key": "en|expert", "value": "You found another one as well."}, {"key": "pt|expert", "value": "Encontrou também outro."}, {"key": "en|fun", "value": "Oh, you found another one too!"}, {"key": "pt|fun", "value": "Olha, encontraste mais uma!"}],
+      "lab": [{"key": "en|expert", "value": "You found another one as well."}, {"key": "pt|expert", "value": "Encontrou também outro."}, {"key": "en|fun", "value": "Oh, you found another one too!"}, {"key": "pt|fun", "value": "Olha, encontraste mais uma!"}]
+    },
+    {
+      "key": "hunt_not",
+      "owner": "exp:hunt",
+      "where": "A tap on the wall that is not a find (round P10.5: a wrong answer costs nothing). A new voice line.",
+      "cells": [{"key": "en|expert", "value": "Not quite. Keep looking."}, {"key": "pt|expert", "value": "Ainda não. Continue a procurar."}, {"key": "en|fun", "value": "Not that one, but keep looking!"}, {"key": "pt|fun", "value": "Não é essa, mas continua a procurar!"}],
+      "lab": [{"key": "en|expert", "value": "Not quite. Keep looking."}, {"key": "pt|expert", "value": "Ainda não. Continue a procurar."}, {"key": "en|fun", "value": "Not that one, but keep looking!"}, {"key": "pt|fun", "value": "Não é essa, mas continua a procurar!"}]
+    },
+    {
+      "key": "hunt_end",
+      "owner": "exp:hunt",
+      "where": "The hunt's end ({0}: how many were found). A new voice line.",
+      "cells": [{"key": "en|expert", "value": "That is all {0} details. Well observed."}, {"key": "pt|expert", "value": "São os {0} pormenores. Muito bem observado."}, {"key": "en|fun", "value": "You found all {0}! What sharp eyes you have. Your album has new stamps!"}, {"key": "pt|fun", "value": "Encontraste as {0}! Que olhos de lince. O teu álbum tem selos novos!"}],
+      "lab": [{"key": "en|expert", "value": "That is all {0} details. Well observed."}, {"key": "pt|expert", "value": "São os {0} pormenores. Muito bem observado."}, {"key": "en|fun", "value": "You found all {0}! What sharp eyes you have. Your album has new stamps!"}, {"key": "pt|fun", "value": "Encontraste as {0}! Que olhos de lince. O teu álbum tem selos novos!"}]
+    },
+    {
+      "key": "hunt_eye",
+      "owner": "exp:hunt",
+      "where": "The hunt card's eyebrow ({0} of {1}: the find shown, how many).",
+      "cells": [{"key": "en", "value": "Find it on the wall · {0} of {1}"}, {"key": "pt", "value": "Encontra na parede · {0} de {1}"}],
+      "lab": [{"key": "en", "value": "Find it on the wall · {0} of {1}"}, {"key": "pt", "value": "Encontra na parede · {0} de {1}"}]
+    },
+    {
+      "key": "hunt_hint",
+      "owner": "exp:hunt",
+      "where": "The hunt card's button: a hint now (the ladder's next rung).",
+      "cells": [{"key": "en", "value": "A hint"}, {"key": "pt", "value": "Uma pista"}],
+      "lab": [{"key": "en", "value": "A hint"}, {"key": "pt", "value": "Uma pista"}]
+    },
+    {
+      "key": "hunt_skip",
+      "owner": "exp:hunt",
+      "where": "The hunt card's button: the next find not found yet.",
+      "cells": [{"key": "en", "value": "Another one"}, {"key": "pt", "value": "Outra"}],
+      "lab": [{"key": "en", "value": "Another one"}, {"key": "pt", "value": "Outra"}]
+    },
+    {
+      "key": "hunt_stop",
+      "owner": "exp:hunt",
+      "where": "The hunt card's close button, for a screen reader.",
+      "cells": [{"key": "en", "value": "Stop the game"}, {"key": "pt", "value": "Parar o jogo"}],
+      "lab": [{"key": "en", "value": "Stop the game"}, {"key": "pt", "value": "Parar o jogo"}]
+    },
+    {
+      "key": "hunt_found_eye",
+      "owner": "exp:hunt",
+      "where": "The hunt card once a find is found.",
+      "cells": [{"key": "en", "value": "Found!"}, {"key": "pt", "value": "Encontrado!"}],
+      "lab": [{"key": "en", "value": "Found!"}, {"key": "pt", "value": "Encontrado!"}]
+    },
+    {
+      "key": "hunt_row",
+      "owner": "exp:hunt",
+      "where": "The hunt's row in Explore and the ✦ menu.",
+      "cells": [{"key": "en", "value": "Find it on the wall"}, {"key": "pt", "value": "Encontra na parede"}],
+      "lab": [{"key": "en", "value": "Find it on the wall"}, {"key": "pt", "value": "Encontra na parede"}]
+    },
+    {
+      "key": "hunt_row_line",
+      "owner": "exp:hunt",
+      "where": "The hunt's row line ({0}: how many finds).",
+      "cells": [{"key": "en", "value": "A game: {0} details to find"}, {"key": "pt", "value": "Um jogo: {0} pormenores para encontrar"}],
+      "lab": [{"key": "en", "value": "A game: {0} details to find"}, {"key": "pt", "value": "Um jogo: {0} pormenores para encontrar"}]
+    },
+    {
+      "key": "hunt_still",
+      "owner": "exp:hunt",
+      "where": "The rest view's still form of the hunt: the finds as a list to tick on the photo.",
+      "cells": [{"key": "en", "value": "Find each one on the picture and tap it"}, {"key": "pt", "value": "Encontra cada um na imagem e toca-lhe"}],
+      "lab": [{"key": "en", "value": "Find each one on the picture and tap it"}, {"key": "pt", "value": "Encontra cada um na imagem e toca-lhe"}]
+    },
+    {
+      "key": "hunt_games",
+      "owner": "exp:hunt",
+      "where": "Explore's section of the wall's games.",
+      "cells": [{"key": "en", "value": "Games"}, {"key": "pt", "value": "Jogos"}],
+      "lab": [{"key": "en", "value": "Games"}, {"key": "pt", "value": "Jogos"}]
+    },
+    {
+      "key": "pz_start",
+      "owner": "exp:puzzle",
+      "where": "Put the tiles back's start (round P10.6, G4). A new voice line.",
+      "cells": [{"key": "en|expert", "value": "A few tiles are missing from this section. Drag each one back into its place."}, {"key": "pt|expert", "value": "Faltam alguns azulejos nesta secção. Arraste cada um de volta para o seu lugar."}, {"key": "en|fun", "value": "Oh dear, some tiles came loose from this part of the wall! Can you drag each one back into its gap?"}, {"key": "pt|fun", "value": "Ai, alguns azulejos soltaram-se desta parte da parede! Consegues arrastar cada um de volta para o seu buraco?"}],
+      "lab": [{"key": "en|expert", "value": "A few tiles are missing from this section. Drag each one back into its place."}, {"key": "pt|expert", "value": "Faltam alguns azulejos nesta secção. Arraste cada um de volta para o seu lugar."}, {"key": "en|fun", "value": "Oh dear, some tiles came loose from this part of the wall! Can you drag each one back into its gap?"}, {"key": "pt|fun", "value": "Ai, alguns azulejos soltaram-se desta parte da parede! Consegues arrastar cada um de volta para o seu buraco?"}]
+    },
+    {
+      "key": "pz_miss",
+      "owner": "exp:puzzle",
+      "where": "A piece dropped outside its snap (round P10.6): it floats back to the tray. A new voice line.",
+      "cells": [{"key": "en|expert", "value": "Not quite. Line it up with the tiles around it."}, {"key": "pt|expert", "value": "Ainda não. Alinhe-o com os azulejos à volta."}, {"key": "en|fun", "value": "Nearly! Put it right over its gap."}, {"key": "pt|fun", "value": "Quase! Põe-no mesmo em cima do buraco."}],
+      "lab": [{"key": "en|expert", "value": "Not quite. Line it up with the tiles around it."}, {"key": "pt|expert", "value": "Ainda não. Alinhe-o com os azulejos à volta."}, {"key": "en|fun", "value": "Nearly! Put it right over its gap."}, {"key": "pt|fun", "value": "Quase! Põe-no mesmo em cima do buraco."}]
+    },
+    {
+      "key": "pz_restorer",
+      "owner": "exp:puzzle",
+      "where": "The panel whole again: Azu tells what restorers really do (round P10.6). A new voice line.",
+      "cells": [{"key": "en|expert", "value": "The panel is whole again. Conservators work tile by tile: they clean the glaze, rejoin the fragments and fill only the losses, with a retouch that can be told apart and undone."}, {"key": "pt|expert", "value": "O painel está de novo completo. Os conservadores trabalham azulejo a azulejo: limpam o vidrado, voltam a unir os fragmentos e preenchem apenas as lacunas, com um retoque que se distingue e se pode desfazer."}, {"key": "en|fun", "value": "Hooray, the panel is whole again! Real restorers do this too: they clean each tile gently, glue the broken bits back and paint only the tiny gaps, so the old tiles stay old."}, {"key": "pt|fun", "value": "Viva, o painel está inteiro outra vez! Os restauradores a sério também fazem isto: limpam cada azulejo com cuidado, colam os pedacinhos partidos e só pintam os buraquinhos, para os azulejos antigos continuarem antigos."}],
+      "lab": [{"key": "en|expert", "value": "The panel is whole again. Conservators work tile by tile: they clean the glaze, rejoin the fragments and fill only the losses, with a retouch that can be told apart and undone."}, {"key": "pt|expert", "value": "O painel está de novo completo. Os conservadores trabalham azulejo a azulejo: limpam o vidrado, voltam a unir os fragmentos e preenchem apenas as lacunas, com um retoque que se distingue e se pode desfazer."}, {"key": "en|fun", "value": "Hooray, the panel is whole again! Real restorers do this too: they clean each tile gently, glue the broken bits back and paint only the tiny gaps, so the old tiles stay old."}, {"key": "pt|fun", "value": "Viva, o painel está inteiro outra vez! Os restauradores a sério também fazem isto: limpam cada azulejo com cuidado, colam os pedacinhos partidos e só pintam os buraquinhos, para os azulejos antigos continuarem antigos."}]
+    },
+    {
+      "key": "pz_row",
+      "owner": "exp:puzzle",
+      "where": "Put the tiles back's row in Explore's Games and its card's name.",
+      "cells": [{"key": "en", "value": "Put the tiles back"}, {"key": "pt", "value": "Põe os azulejos no lugar"}],
+      "lab": [{"key": "en", "value": "Put the tiles back"}, {"key": "pt", "value": "Põe os azulejos no lugar"}]
+    },
+    {
+      "key": "pz_row_line",
+      "owner": "exp:puzzle",
+      "where": "Put the tiles back's row line ({0}: how many pieces).",
+      "cells": [{"key": "en", "value": "A game: {0} tiles to put back"}, {"key": "pt", "value": "Um jogo: {0} azulejos para repor"}],
+      "lab": [{"key": "en", "value": "A game: {0} tiles to put back"}, {"key": "pt", "value": "Um jogo: {0} azulejos para repor"}]
+    },
+    {
+      "key": "pz_eye",
+      "owner": "exp:puzzle",
+      "where": "The card's eyebrow ({0} of {1}: the pieces back, how many).",
+      "cells": [{"key": "en", "value": "Put the tiles back · {0} of {1}"}, {"key": "pt", "value": "Põe os azulejos no lugar · {0} de {1}"}],
+      "lab": [{"key": "en", "value": "Put the tiles back · {0} of {1}"}, {"key": "pt", "value": "Põe os azulejos no lugar · {0} de {1}"}]
+    },
+    {
+      "key": "pz_drag",
+      "owner": "exp:puzzle",
+      "where": "The card's words: what to do.",
+      "cells": [{"key": "en|expert", "value": "Drag each tile into its place on the wall."}, {"key": "pt|expert", "value": "Arraste cada azulejo para o seu lugar na parede."}, {"key": "en|fun", "value": "Drag each tile into its gap on the wall."}, {"key": "pt|fun", "value": "Arrasta cada azulejo para o seu buraco na parede."}],
+      "lab": [{"key": "en|expert", "value": "Drag each tile into its place on the wall."}, {"key": "pt|expert", "value": "Arraste cada azulejo para o seu lugar na parede."}, {"key": "en|fun", "value": "Drag each tile into its gap on the wall."}, {"key": "pt|fun", "value": "Arrasta cada azulejo para o seu buraco na parede."}]
+    },
+    {
+      "key": "pz_piece",
+      "owner": "exp:puzzle",
+      "where": "A piece in the tray, for a screen reader ({0}: its number).",
+      "cells": [{"key": "en", "value": "Tile {0}"}, {"key": "pt", "value": "Azulejo {0}"}],
+      "lab": [{"key": "en", "value": "Tile {0}"}, {"key": "pt", "value": "Azulejo {0}"}]
+    },
+    {
+      "key": "pz_whole",
+      "owner": "exp:puzzle",
+      "where": "The card's words once every piece is back.",
+      "cells": [{"key": "en", "value": "The panel is whole again!"}, {"key": "pt", "value": "O painel está inteiro outra vez!"}],
+      "lab": [{"key": "en", "value": "The panel is whole again!"}, {"key": "pt", "value": "O painel está inteiro outra vez!"}]
+    },
+    {
+      "key": "pz_done_eye",
+      "owner": "exp:puzzle",
+      "where": "The card's eyebrow once every piece is back.",
+      "cells": [{"key": "en", "value": "All back"}, {"key": "pt", "value": "Tudo no lugar"}],
+      "lab": [{"key": "en", "value": "All back"}, {"key": "pt", "value": "Tudo no lugar"}]
+    },
+    {
+      "key": "pz_stop",
+      "owner": "exp:puzzle",
+      "where": "The card's close button, for a screen reader.",
+      "cells": [{"key": "en", "value": "Stop the game"}, {"key": "pt", "value": "Parar o jogo"}],
+      "lab": [{"key": "en", "value": "Stop the game"}, {"key": "pt", "value": "Parar o jogo"}]
+    },
+    {
+      "key": "pz_again",
+      "owner": "exp:puzzle",
+      "where": "The card's button at the end: play again.",
+      "cells": [{"key": "en", "value": "Play again"}, {"key": "pt", "value": "Jogar outra vez"}],
+      "lab": [{"key": "en", "value": "Play again"}, {"key": "pt", "value": "Jogar outra vez"}]
+    },
+    {
+      "key": "pz_done",
+      "owner": "exp:puzzle",
+      "where": "The card's button at the end: back to the wall.",
+      "cells": [{"key": "en", "value": "Done"}, {"key": "pt", "value": "Feito"}],
+      "lab": [{"key": "en", "value": "Done"}, {"key": "pt", "value": "Feito"}]
+    },
+    {
+      "key": "quest_offer",
+      "owner": "exp:quest",
+      "where": "Play on the welcome, for Fun (round P10.6, G8): the quest first, the hunt beside it. A new voice line.",
+      "cells": [{"key": "en", "value": "Want to play? Help me find my lost tiles, or go hunting for little hidden details!"}, {"key": "pt", "value": "Vamos jogar? Ajuda-me a encontrar os meus azulejos perdidos, ou vai à caça de pormenores escondidos!"}],
+      "lab": [{"key": "en", "value": "Want to play? Help me find my lost tiles, or go hunting for little hidden details!"}, {"key": "pt", "value": "Vamos jogar? Ajuda-me a encontrar os meus azulejos perdidos, ou vai à caça de pormenores escondidos!"}]
+    },
+    {
+      "key": "quest_found",
+      "owner": "exp:quest",
+      "where": "A clue's find found by looking (round P10.6): now its tile goes back. A new voice line.",
+      "cells": [{"key": "en", "value": "That's it! Now drag the tile back into its gap."}, {"key": "pt", "value": "É isso! Agora arrasta o azulejo de volta para o buraco."}],
+      "lab": [{"key": "en", "value": "That's it! Now drag the tile back into its gap."}, {"key": "pt", "value": "É isso! Agora arrasta o azulejo de volta para o buraco."}]
+    },
+    {
+      "key": "quest_put",
+      "owner": "exp:quest",
+      "where": "The put-back card's words (round P10.6).",
+      "cells": [{"key": "en", "value": "Drag the tile back into its gap."}, {"key": "pt", "value": "Arrasta o azulejo de volta para o buraco."}],
+      "lab": [{"key": "en", "value": "Drag the tile back into its gap."}, {"key": "pt", "value": "Arrasta o azulejo de volta para o buraco."}]
+    },
+    {
+      "key": "quest_eye",
+      "owner": "exp:quest",
+      "where": "The quest's cards' eyebrow ({0} of {1}: the clue, how many).",
+      "cells": [{"key": "en", "value": "{name}'s lost tiles · tile {0} of {1}"}, {"key": "pt", "value": "Os azulejos perdidos do {name} · azulejo {0} de {1}"}],
+      "lab": [{"key": "en", "value": "{name}'s lost tiles · tile {0} of {1}"}, {"key": "pt", "value": "Os azulejos perdidos do {name} · azulejo {0} de {1}"}]
+    },
+    {
+      "key": "quest_all",
+      "owner": "exp:quest",
+      "where": "The end card's words ({0}: the tiles put back).",
+      "cells": [{"key": "en", "value": "You put back all {0} tiles! Here are your stamps."}, {"key": "pt", "value": "Puseste os {0} azulejos no lugar! Aqui estão os teus selos."}],
+      "lab": [{"key": "en", "value": "You put back all {0} tiles! Here are your stamps."}, {"key": "pt", "value": "Puseste os {0} azulejos no lugar! Aqui estão os teus selos."}]
+    },
+    {
+      "key": "quest_album",
+      "owner": "exp:quest",
+      "where": "The end card's button: the album.",
+      "cells": [{"key": "en", "value": "Open the album"}, {"key": "pt", "value": "Abrir o álbum"}],
+      "lab": [{"key": "en", "value": "Open the album"}, {"key": "pt", "value": "Abrir o álbum"}]
+    },
+    {
+      "key": "quest_row_line",
+      "owner": "exp:quest",
+      "where": "The quest's row line in Explore and the ✦ menu ({0}: its clues).",
+      "cells": [{"key": "en", "value": "A story game: {0} lost tiles to find and put back"}, {"key": "pt", "value": "Um jogo com história: {0} azulejos perdidos para encontrar e repor"}],
+      "lab": [{"key": "en", "value": "A story game: {0} lost tiles to find and put back"}, {"key": "pt", "value": "Um jogo com história: {0} azulejos perdidos para encontrar e repor"}]
+    },
+    {
+      "key": "fam_ask",
+      "owner": "exp:family",
+      "where": "Beside Who's exploring (round P10.6, G9): the family question.",
+      "cells": [{"key": "en", "value": "Exploring together?"}, {"key": "pt", "value": "Exploram juntos?"}],
+      "lab": [{"key": "en", "value": "Exploring together?"}, {"key": "pt", "value": "Exploram juntos?"}]
+    },
+    {
+      "key": "fam_yes",
+      "owner": "exp:family",
+      "where": "Exploring together?: yes.",
+      "cells": [{"key": "en", "value": "Yes, together"}, {"key": "pt", "value": "Sim, juntos"}],
+      "lab": [{"key": "en", "value": "Yes, together"}, {"key": "pt", "value": "Sim, juntos"}]
+    },
+    {
+      "key": "fam_no",
+      "owner": "exp:family",
+      "where": "Exploring together?: no.",
+      "cells": [{"key": "en", "value": "Just me"}, {"key": "pt", "value": "Só eu"}],
+      "lab": [{"key": "en", "value": "Just me"}, {"key": "pt", "value": "Só eu"}]
+    },
+    {
+      "key": "fam_roles",
+      "owner": "exp:family",
+      "where": "The roles offered at the quest's start (round P10.6). A new voice line.",
+      "cells": [{"key": "en", "value": "Are you exploring together? Then let's play in roles! The Seeker aims the circle and finds. The Reader gets my secret hints."}, {"key": "pt", "value": "Estão a explorar juntos? Então vamos jogar com papéis! Quem procura aponta o círculo e encontra. Quem lê recebe as minhas pistas secretas."}],
+      "lab": [{"key": "en", "value": "Are you exploring together? Then let's play in roles! The Seeker aims the circle and finds. The Reader gets my secret hints."}, {"key": "pt", "value": "Estão a explorar juntos? Então vamos jogar com papéis! Quem procura aponta o círculo e encontra. Quem lê recebe as minhas pistas secretas."}]
+    },
+    {
+      "key": "fam_play_roles",
+      "owner": "exp:family",
+      "where": "The roles' offer: yes.",
+      "cells": [{"key": "en", "value": "Play in roles"}, {"key": "pt", "value": "Jogar com papéis"}],
+      "lab": [{"key": "en", "value": "Play in roles"}, {"key": "pt", "value": "Jogar com papéis"}]
+    },
+    {
+      "key": "fam_just_play",
+      "owner": "exp:family",
+      "where": "The roles' offer: no (never enforced).",
+      "cells": [{"key": "en", "value": "Just play"}, {"key": "pt", "value": "Só jogar"}],
+      "lab": [{"key": "en", "value": "Just play"}, {"key": "pt", "value": "Só jogar"}]
+    },
+    {
+      "key": "fam_named",
+      "owner": "exp:family",
+      "where": "The roles accepted: Azu names them (round P10.6). A new voice line.",
+      "cells": [{"key": "en", "value": "Great! Seeker, you hold the phone and find. Reader, listen closely: I'll whisper you my hints!"}, {"key": "pt", "value": "Boa! Quem procura segura o telemóvel e encontra. Quem lê, ouve com atenção: vou segredar-te as minhas pistas!"}],
+      "lab": [{"key": "en", "value": "Great! Seeker, you hold the phone and find. Reader, listen closely: I'll whisper you my hints!"}, {"key": "pt", "value": "Boa! Quem procura segura o telemóvel e encontra. Quem lê, ouve com atenção: vou segredar-te as minhas pistas!"}]
+    },
+    {
+      "key": "fam_reader",
+      "owner": "exp:family",
+      "where": "The Reader's psst bubble: before the line for the grown-up.",
+      "cells": [{"key": "en", "value": "For the grown-up:"}, {"key": "pt", "value": "Para o adulto:"}],
+      "lab": [{"key": "en", "value": "For the grown-up:"}, {"key": "pt", "value": "Para o adulto:"}]
+    },
+    {
+      "key": "fam_pass",
+      "owner": "exp:family",
+      "where": "Between finds, with roles (round P10.6). A new voice line.",
+      "cells": [{"key": "en", "value": "Pass the phone! It's the next Seeker's turn."}, {"key": "pt", "value": "Passa o telemóvel! É a vez de outro procurar."}],
+      "lab": [{"key": "en", "value": "Pass the phone! It's the next Seeker's turn."}, {"key": "pt", "value": "Passa o telemóvel! É a vez de outro procurar."}]
+    },
+    {
+      "key": "fam_ready",
+      "owner": "exp:family",
+      "where": "Pass the phone!'s button.",
+      "cells": [{"key": "en", "value": "Ready!"}, {"key": "pt", "value": "Pronto!"}],
+      "lab": [{"key": "en", "value": "Ready!"}, {"key": "pt", "value": "Pronto!"}]
+    },
+    {
+      "key": "fam_stars",
+      "owner": "exp:family",
+      "where": "The team's stars ({0}: one a find found together).",
+      "cells": [{"key": "en", "value": "Team stars: {0}"}, {"key": "pt", "value": "Estrelas da equipa: {0}"}],
+      "lab": [{"key": "en", "value": "Team stars: {0}"}, {"key": "pt", "value": "Estrelas da equipa: {0}"}]
+    },
+    {
+      "key": "rally_offer",
+      "owner": "exp:rally",
+      "where": "Play on the welcome, for Expert (round P10.7, G6): the rally first, the hunt beside it. A new voice line.",
+      "cells": [{"key": "en|expert", "value": "Shall we play? A quiz rally with the wall as the answer sheet, or a hunt for its hidden details."}, {"key": "pt|expert", "value": "Vamos jogar? Um rali de perguntas, com a parede como folha de respostas, ou uma caça aos seus pormenores escondidos."}, {"key": "en|fun", "value": "Want to play? A quiz with the wall as your answer sheet, or a hunt for its hidden details!"}, {"key": "pt|fun", "value": "Vamos jogar? Um quiz com a parede como folha de respostas, ou uma caça aos seus pormenores escondidos!"}],
+      "lab": [{"key": "en|expert", "value": "Shall we play? A quiz rally with the wall as the answer sheet, or a hunt for its hidden details."}, {"key": "pt|expert", "value": "Vamos jogar? Um rali de perguntas, com a parede como folha de respostas, ou uma caça aos seus pormenores escondidos."}, {"key": "en|fun", "value": "Want to play? A quiz with the wall as your answer sheet, or a hunt for its hidden details!"}, {"key": "pt|fun", "value": "Vamos jogar? Um quiz com a parede como folha de respostas, ou uma caça aos seus pormenores escondidos!"}]
+    },
+    {
+      "key": "rally_start",
+      "owner": "exp:rally",
+      "where": "The rally's start on its own door ({0}: how many questions). A new voice line.",
+      "cells": [{"key": "en|expert", "value": "A quiz rally: {0} questions, and the wall holds every answer. Hold the circle over a place, tap it, or choose its name."}, {"key": "pt|expert", "value": "Um rali de perguntas: {0} perguntas, e a parede guarda todas as respostas. Mantenha o círculo sobre um lugar, toque-lhe ou escolha o seu nome."}, {"key": "en|fun", "value": "Quiz time! I'll ask you {0} questions, and every answer is on the wall. Point the circle at a place and hold it, tap it, or pick its name."}, {"key": "pt|fun", "value": "Hora do quiz! Vou fazer-te {0} perguntas, e todas as respostas estão na parede. Aponta o círculo a um lugar e segura, toca-lhe, ou escolhe o nome."}],
+      "lab": [{"key": "en|expert", "value": "A quiz rally: {0} questions, and the wall holds every answer. Hold the circle over a place, tap it, or choose its name."}, {"key": "pt|expert", "value": "Um rali de perguntas: {0} perguntas, e a parede guarda todas as respostas. Mantenha o círculo sobre um lugar, toque-lhe ou escolha o seu nome."}, {"key": "en|fun", "value": "Quiz time! I'll ask you {0} questions, and every answer is on the wall. Point the circle at a place and hold it, tap it, or pick its name."}, {"key": "pt|fun", "value": "Hora do quiz! Vou fazer-te {0} perguntas, e todas as respostas estão na parede. Aponta o círculo a um lugar e segura, toca-lhe, ou escolhe o nome."}]
+    },
+    {
+      "key": "rally_stop",
+      "owner": "exp:rally",
+      "where": "A question at a route's stop, after its telling (round P10.7). A new voice line.",
+      "cells": [{"key": "en|expert", "value": "Before we move on, one question."}, {"key": "pt|expert", "value": "Antes de seguirmos, uma pergunta."}, {"key": "en|fun", "value": "Before we walk on, a quick question for you!"}, {"key": "pt|fun", "value": "Antes de seguirmos, uma pergunta rápida para ti!"}],
+      "lab": [{"key": "en|expert", "value": "Before we move on, one question."}, {"key": "pt|expert", "value": "Antes de seguirmos, uma pergunta."}, {"key": "en|fun", "value": "Before we walk on, a quick question for you!"}, {"key": "pt|fun", "value": "Antes de seguirmos, uma pergunta rápida para ti!"}]
+    },
+    {
+      "key": "rally_finale",
+      "owner": "exp:rally",
+      "where": "The rally as a route's finale. A new voice line.",
+      "cells": [{"key": "en|expert", "value": "To close the route, a few questions: the wall holds the answers."}, {"key": "pt|expert", "value": "Para fechar o percurso, algumas perguntas: a parede guarda as respostas."}, {"key": "en|fun", "value": "And now the last game of our walk: a few questions, with the wall as your answer sheet!"}, {"key": "pt|fun", "value": "E agora, o último jogo do nosso passeio: umas perguntas, com a parede como folha de respostas!"}],
+      "lab": [{"key": "en|expert", "value": "To close the route, a few questions: the wall holds the answers."}, {"key": "pt|expert", "value": "Para fechar o percurso, algumas perguntas: a parede guarda as respostas."}, {"key": "en|fun", "value": "And now the last game of our walk: a few questions, with the wall as your answer sheet!"}, {"key": "pt|fun", "value": "E agora, o último jogo do nosso passeio: umas perguntas, com a parede como folha de respostas!"}]
+    },
+    {
+      "key": "rally_right_1",
+      "owner": "exp:rally",
+      "where": "A right answer (3 in turn). A new voice line.",
+      "cells": [{"key": "en|expert", "value": "Correct."}, {"key": "pt|expert", "value": "Correto."}, {"key": "en|fun", "value": "Yes, that's the one!"}, {"key": "pt|fun", "value": "Sim, é esse mesmo!"}],
+      "lab": [{"key": "en|expert", "value": "Correct."}, {"key": "pt|expert", "value": "Correto."}, {"key": "en|fun", "value": "Yes, that's the one!"}, {"key": "pt|fun", "value": "Sim, é esse mesmo!"}]
+    },
+    {
+      "key": "rally_right_2",
+      "owner": "exp:rally",
+      "where": "A right answer (3 in turn). A new voice line.",
+      "cells": [{"key": "en|expert", "value": "Exactly."}, {"key": "pt|expert", "value": "Exatamente."}, {"key": "en|fun", "value": "Brilliant, you found it!"}, {"key": "pt|fun", "value": "Fantástico, encontraste-o!"}],
+      "lab": [{"key": "en|expert", "value": "Exactly."}, {"key": "pt|expert", "value": "Exatamente."}, {"key": "en|fun", "value": "Brilliant, you found it!"}, {"key": "pt|fun", "value": "Fantástico, encontraste-o!"}]
+    },
+    {
+      "key": "rally_right_3",
+      "owner": "exp:rally",
+      "where": "A right answer (3 in turn). A new voice line.",
+      "cells": [{"key": "en|expert", "value": "That is right."}, {"key": "pt|expert", "value": "Está certo."}, {"key": "en|fun", "value": "Spot on!"}, {"key": "pt|fun", "value": "Em cheio!"}],
+      "lab": [{"key": "en|expert", "value": "That is right."}, {"key": "pt|expert", "value": "Está certo."}, {"key": "en|fun", "value": "Spot on!"}, {"key": "pt|fun", "value": "Em cheio!"}]
+    },
+    {
+      "key": "rally_near",
+      "owner": "exp:rally",
+      "where": "A near miss: it counts (the ring or the finger close to the right place). A new voice line.",
+      "cells": [{"key": "en|expert", "value": "Very nearly on it, and that counts."}, {"key": "pt|expert", "value": "Mesmo ao lado, e isso conta."}, {"key": "en|fun", "value": "So close, and close counts! That's it."}, {"key": "pt|fun", "value": "Mesmo perto, e perto conta! É isso."}],
+      "lab": [{"key": "en|expert", "value": "Very nearly on it, and that counts."}, {"key": "pt|expert", "value": "Mesmo ao lado, e isso conta."}, {"key": "en|fun", "value": "So close, and close counts! That's it."}, {"key": "pt|fun", "value": "Mesmo perto, e perto conta! É isso."}]
+    },
+    {
+      "key": "wq_warm",
+      "owner": "pl:questions",
+      "where": "80 → 100 % · The map, part 2 (M16): a Where today miss, the first, within 250 m of today's spot. A new voice line.",
+      "cells": [{"key": "en", "value": "Warm: you're close!"}, {"key": "pt", "value": "Quente: estás perto!"}],
+      "lab": [{"key": "en", "value": "Warm: you're close!"}, {"key": "pt", "value": "Quente: estás perto!"}]
+    },
+    {
+      "key": "wq_cold",
+      "owner": "pl:questions",
+      "where": "80 → 100 % · The map, part 2 (M16): a Where today miss, the first, farther than 250 m. A new voice line.",
+      "cells": [{"key": "en", "value": "Cold: try somewhere else."}, {"key": "pt", "value": "Frio: tenta noutro sítio."}],
+      "lab": [{"key": "en", "value": "Cold: try somewhere else."}, {"key": "pt", "value": "Frio: tenta noutro sítio."}]
+    },
+    {
+      "key": "wq_warmer",
+      "owner": "pl:questions",
+      "where": "80 → 100 % · The map, part 2 (M16): a Where today miss closer than the last. A new voice line.",
+      "cells": [{"key": "en", "value": "Warmer!"}, {"key": "pt", "value": "Mais quente!"}],
+      "lab": [{"key": "en", "value": "Warmer!"}, {"key": "pt", "value": "Mais quente!"}]
+    },
+    {
+      "key": "wq_colder",
+      "owner": "pl:questions",
+      "where": "80 → 100 % · The map, part 2 (M16): a Where today miss farther than the last. A new voice line.",
+      "cells": [{"key": "en", "value": "Colder…"}, {"key": "pt", "value": "Mais frio…"}],
+      "lab": [{"key": "en", "value": "Colder…"}, {"key": "pt", "value": "Mais frio…"}]
+    },
+    {
+      "key": "wq_off_m",
+      "owner": "pl:questions",
+      "where": "80 → 100 % · The map, part 2 (M16): Expert's metres off after the warm word ({0}: metres).",
+      "cells": [{"key": "en", "value": "About {0} m off."}, {"key": "pt", "value": "A cerca de {0} m."}],
+      "lab": [{"key": "en", "value": "About {0} m off."}, {"key": "pt", "value": "A cerca de {0} m."}]
+    },
+    {
+      "key": "wq_drag",
+      "owner": "pl:questions",
+      "where": "80 → 100 % · The map, part 2 (M16): Expert's pin to drag onto the painting.",
+      "cells": [{"key": "en", "value": "Drag today's pin onto the painting"}, {"key": "pt", "value": "Arraste o pino de hoje para a pintura"}],
+      "lab": [{"key": "en", "value": "Drag today's pin onto the painting"}, {"key": "pt", "value": "Arraste o pino de hoje para a pintura"}]
+    },
+    {
+      "key": "rally_again",
+      "owner": "exp:rally",
+      "where": "Fun's Try again after a wrong answer (a second try). A new voice line.",
+      "cells": [{"key": "en", "value": "Not that one, but have another go!"}, {"key": "pt", "value": "Esse não, mas tenta outra vez!"}],
+      "lab": [{"key": "en", "value": "Not that one, but have another go!"}, {"key": "pt", "value": "Esse não, mas tenta outra vez!"}]
+    },
+    {
+      "key": "rally_wrong",
+      "owner": "exp:rally",
+      "where": "No tries left: the right answer named ({0}), then its explanation. A new voice line.",
+      "cells": [{"key": "en|expert", "value": "Not quite. The answer: {0}."}, {"key": "pt|expert", "value": "Não exatamente. A resposta: {0}."}, {"key": "en|fun", "value": "Not this time! It was this one: {0}."}, {"key": "pt|fun", "value": "Desta vez não! Era este: {0}."}],
+      "lab": [{"key": "en|expert", "value": "Not quite. The answer: {0}."}, {"key": "pt|expert", "value": "Não exatamente. A resposta: {0}."}, {"key": "en|fun", "value": "Not this time! It was this one: {0}."}, {"key": "pt|fun", "value": "Desta vez não! Era este: {0}."}]
+    },
+    {
+      "key": "rally_none",
+      "owner": "exp:rally",
+      "where": "A tap on the bare wall, away from the glowing places (it costs nothing). A new voice line.",
+      "cells": [{"key": "en|expert", "value": "Point at one of the marked places."}, {"key": "pt|expert", "value": "Aponte para um dos lugares assinalados."}, {"key": "en|fun", "value": "Point at one of the glowing places."}, {"key": "pt|fun", "value": "Aponta para um dos lugares que brilham."}],
+      "lab": [{"key": "en|expert", "value": "Point at one of the marked places."}, {"key": "pt|expert", "value": "Aponte para um dos lugares assinalados."}, {"key": "en|fun", "value": "Point at one of the glowing places."}, {"key": "pt|fun", "value": "Aponta para um dos lugares que brilham."}]
+    },
+    {
+      "key": "rally_end_all",
+      "owner": "exp:rally",
+      "where": "The end: every answer right. A new voice line.",
+      "cells": [{"key": "en|expert", "value": "Every answer right. A fine eye for this wall."}, {"key": "pt|expert", "value": "Todas as respostas certas. Um ótimo olhar para esta parede."}, {"key": "en|fun", "value": "You got every single one! The wall has no secrets from you."}, {"key": "pt|fun", "value": "Acertaste em todas! A parede já não tem segredos para ti."}],
+      "lab": [{"key": "en|expert", "value": "Every answer right. A fine eye for this wall."}, {"key": "pt|expert", "value": "Todas as respostas certas. Um ótimo olhar para esta parede."}, {"key": "en|fun", "value": "You got every single one! The wall has no secrets from you."}, {"key": "pt|fun", "value": "Acertaste em todas! A parede já não tem segredos para ti."}]
+    },
+    {
+      "key": "rally_end_most",
+      "owner": "exp:rally",
+      "where": "The end: most answers right. A new voice line.",
+      "cells": [{"key": "en|expert", "value": "A strong score: you know this wall well."}, {"key": "pt|expert", "value": "Uma boa pontuação: conhece bem esta parede."}, {"key": "en|fun", "value": "Great answers! You really know this wall."}, {"key": "pt|fun", "value": "Grandes respostas! Conheces mesmo bem esta parede."}],
+      "lab": [{"key": "en|expert", "value": "A strong score: you know this wall well."}, {"key": "pt|expert", "value": "Uma boa pontuação: conhece bem esta parede."}, {"key": "en|fun", "value": "Great answers! You really know this wall."}, {"key": "pt|fun", "value": "Grandes respostas! Conheces mesmo bem esta parede."}]
+    },
+    {
+      "key": "rally_end_some",
+      "owner": "exp:rally",
+      "where": "The end: some answers right. A new voice line.",
+      "cells": [{"key": "en|expert", "value": "A good start: each answer adds to what the wall can tell you."}, {"key": "pt|expert", "value": "Um bom começo: cada resposta acrescenta ao que a parede lhe pode contar."}, {"key": "en|fun", "value": "Well played! Every answer is something new you know about the wall."}, {"key": "pt|fun", "value": "Bem jogado! Cada resposta é mais uma coisa que sabes sobre a parede."}],
+      "lab": [{"key": "en|expert", "value": "A good start: each answer adds to what the wall can tell you."}, {"key": "pt|expert", "value": "Um bom começo: cada resposta acrescenta ao que a parede lhe pode contar."}, {"key": "en|fun", "value": "Well played! Every answer is something new you know about the wall."}, {"key": "pt|fun", "value": "Bem jogado! Cada resposta é mais uma coisa que sabes sobre a parede."}]
+    },
+    {
+      "key": "rally_end_none",
+      "owner": "exp:rally",
+      "where": "The end: none right (never mocking). A new voice line.",
+      "cells": [{"key": "en|expert", "value": "A demanding round. The answers are yours now, for next time."}, {"key": "pt|expert", "value": "Uma ronda exigente. As respostas já são suas, para a próxima."}, {"key": "en|fun", "value": "That was a tricky one! Now you know all the answers, so let's play again some time."}, {"key": "pt|fun", "value": "Esta foi difícil! Agora já sabes as respostas todas, por isso jogamos outra vez noutro dia."}],
+      "lab": [{"key": "en|expert", "value": "A demanding round. The answers are yours now, for next time."}, {"key": "pt|expert", "value": "Uma ronda exigente. As respostas já são suas, para a próxima."}, {"key": "en|fun", "value": "That was a tricky one! Now you know all the answers, so let's play again some time."}, {"key": "pt|fun", "value": "Esta foi difícil! Agora já sabes as respostas todas, por isso jogamos outra vez noutro dia."}]
+    },
+    {
+      "key": "rally_eye",
+      "owner": "exp:rally",
+      "where": "The rally card's eyebrow ({0} of {1}: the question, how many).",
+      "cells": [{"key": "en", "value": "Quiz rally · {0} of {1}"}, {"key": "pt", "value": "Rali · {0} de {1}"}],
+      "lab": [{"key": "en", "value": "Quiz rally · {0} of {1}"}, {"key": "pt", "value": "Rali · {0} de {1}"}]
+    },
+    {
+      "key": "rally_eye_stop",
+      "owner": "exp:rally",
+      "where": "The card's eyebrow for a question at a route's stop.",
+      "cells": [{"key": "en", "value": "A question at this stop"}, {"key": "pt", "value": "Uma pergunta nesta paragem"}],
+      "lab": [{"key": "en", "value": "A question at this stop"}, {"key": "pt", "value": "Uma pergunta nesta paragem"}]
+    },
+    {
+      "key": "rally_or",
+      "owner": "exp:rally",
+      "where": "Above the choices of a question answered on the wall.",
+      "cells": [{"key": "en|expert", "value": "Or choose one:"}, {"key": "pt|expert", "value": "Ou escolha um:"}, {"key": "en|fun", "value": "Or pick one:"}, {"key": "pt|fun", "value": "Ou escolhe um:"}],
+      "lab": [{"key": "en|expert", "value": "Or choose one:"}, {"key": "pt|expert", "value": "Ou escolha um:"}, {"key": "en|fun", "value": "Or pick one:"}, {"key": "pt|fun", "value": "Ou escolhe um:"}]
+    },
+    {
+      "key": "rally_pick",
+      "owner": "exp:rally",
+      "where": "Above the choices of a question answered by choosing (a place's own bank).",
+      "cells": [{"key": "en|expert", "value": "Choose an answer:"}, {"key": "pt|expert", "value": "Escolha uma resposta:"}, {"key": "en|fun", "value": "Pick an answer:"}, {"key": "pt|fun", "value": "Escolhe uma resposta:"}],
+      "lab": [{"key": "en|expert", "value": "Choose an answer:"}, {"key": "pt|expert", "value": "Escolha uma resposta:"}, {"key": "en|fun", "value": "Pick an answer:"}, {"key": "pt|fun", "value": "Escolhe uma resposta:"}]
+    },
+    {
+      "key": "rally_next",
+      "owner": "exp:rally",
+      "where": "The card's button after an answer: the next question.",
+      "cells": [{"key": "en", "value": "Next question"}, {"key": "pt", "value": "Próxima pergunta"}],
+      "lab": [{"key": "en", "value": "Next question"}, {"key": "pt", "value": "Próxima pergunta"}]
+    },
+    {
+      "key": "rally_go_on",
+      "owner": "exp:rally",
+      "where": "The card's button after the last answer.",
+      "cells": [{"key": "en", "value": "Go on"}, {"key": "pt", "value": "Continuar"}],
+      "lab": [{"key": "en", "value": "Go on"}, {"key": "pt", "value": "Continuar"}]
+    },
+    {
+      "key": "rally_best",
+      "owner": "exp:rally",
+      "where": "Expert's end card: the best on this phone ({0} of {1}).",
+      "cells": [{"key": "en|expert", "value": "Your best here: {0} of {1}"}, {"key": "pt|expert", "value": "O seu melhor aqui: {0} de {1}"}, {"key": "en|fun", "value": "Your best here: {0} of {1}"}, {"key": "pt|fun", "value": "O teu melhor aqui: {0} de {1}"}],
+      "lab": [{"key": "en|expert", "value": "Your best here: {0} of {1}"}, {"key": "pt|expert", "value": "O seu melhor aqui: {0} de {1}"}, {"key": "en|fun", "value": "Your best here: {0} of {1}"}, {"key": "pt|fun", "value": "O teu melhor aqui: {0} de {1}"}]
+    },
+    {
+      "key": "rally_stars",
+      "owner": "exp:rally",
+      "where": "Fun's end card: the stars ({0}: one a right answer).",
+      "cells": [{"key": "en", "value": "Stars: {0}"}, {"key": "pt", "value": "Estrelas: {0}"}],
+      "lab": [{"key": "en", "value": "Stars: {0}"}, {"key": "pt", "value": "Estrelas: {0}"}]
+    },
+    {
+      "key": "rally_row_line",
+      "owner": "exp:rally",
+      "where": "The rally's row in Explore and the ✦ menu ({0}: how many questions).",
+      "cells": [{"key": "en", "value": "A game: {0} questions, the wall is the answer sheet"}, {"key": "pt", "value": "Um jogo: {0} perguntas, a parede é a folha de respostas"}],
+      "lab": [{"key": "en", "value": "A game: {0} questions, the wall is the answer sheet"}, {"key": "pt", "value": "Um jogo: {0} perguntas, a parede é a folha de respostas"}]
+    },
+    {
+      "key": "sort_start",
+      "owner": "exp:sort",
+      "where": "The timeline sort's start ({0}: how many cards; round P10.7, G5). A new voice line.",
+      "cells": [{"key": "en|expert", "value": "{0} moments from the wall's history, out of order. Arrange them from the oldest to the most recent."}, {"key": "pt|expert", "value": "{0} momentos da história da parede, fora de ordem. Ordene-os do mais antigo para o mais recente."}, {"key": "en|fun", "value": "Here are {0} moments from the wall's story, all mixed up! Can you put them in order, the oldest first?"}, {"key": "pt|fun", "value": "Aqui estão {0} momentos da história da parede, todos baralhados! Consegues pô-los por ordem, do mais antigo para o mais recente?"}],
+      "lab": [{"key": "en|expert", "value": "{0} moments from the wall's history, out of order. Arrange them from the oldest to the most recent."}, {"key": "pt|expert", "value": "{0} momentos da história da parede, fora de ordem. Ordene-os do mais antigo para o mais recente."}, {"key": "en|fun", "value": "Here are {0} moments from the wall's story, all mixed up! Can you put them in order, the oldest first?"}, {"key": "pt|fun", "value": "Aqui estão {0} momentos da história da parede, todos baralhados! Consegues pô-los por ordem, do mais antigo para o mais recente?"}]
+    },
+    {
+      "key": "sort_finale",
+      "owner": "exp:sort",
+      "where": "The sort as a route's end: before its start line. A new voice line.",
+      "cells": [{"key": "en|expert", "value": "You collected a card at each stop."}, {"key": "pt|expert", "value": "Recolheu um cartão em cada paragem."}, {"key": "en|fun", "value": "Remember the cards you collected at each stop?"}, {"key": "pt|fun", "value": "Lembras-te dos cartões que juntaste em cada paragem?"}],
+      "lab": [{"key": "en|expert", "value": "You collected a card at each stop."}, {"key": "pt|expert", "value": "Recolheu um cartão em cada paragem."}, {"key": "en|fun", "value": "Remember the cards you collected at each stop?"}, {"key": "pt|fun", "value": "Lembras-te dos cartões que juntaste em cada paragem?"}]
+    },
+    {
+      "key": "sort_again",
+      "owner": "exp:sort",
+      "where": "A try not right yet (the cards in place are ticked). A new voice line.",
+      "cells": [{"key": "en|expert", "value": "Not yet. The ticked cards are in place; try the others again."}, {"key": "pt|expert", "value": "Ainda não. Os cartões assinalados estão no lugar; volte a tentar os outros."}, {"key": "en|fun", "value": "Almost! The ticked cards are in the right place. Try moving the others."}, {"key": "pt|fun", "value": "Quase! Os cartões com um visto estão no sítio certo. Tenta mudar os outros."}],
+      "lab": [{"key": "en|expert", "value": "Not yet. The ticked cards are in place; try the others again."}, {"key": "pt|expert", "value": "Ainda não. Os cartões assinalados estão no lugar; volte a tentar os outros."}, {"key": "en|fun", "value": "Almost! The ticked cards are in the right place. Try moving the others."}, {"key": "pt|fun", "value": "Quase! Os cartões com um visto estão no sítio certo. Tenta mudar os outros."}]
+    },
+    {
+      "key": "sort_answer",
+      "owner": "exp:sort",
+      "where": "The third try not right: the answer shown. A new voice line.",
+      "cells": [{"key": "en|expert", "value": "Here is the order, from the oldest to the most recent."}, {"key": "pt|expert", "value": "Eis a ordem, do mais antigo para o mais recente."}, {"key": "en|fun", "value": "Let me show you the right order. Look how the story goes!"}, {"key": "pt|fun", "value": "Deixa-me mostrar-te a ordem certa. Olha como corre a história!"}],
+      "lab": [{"key": "en|expert", "value": "Here is the order, from the oldest to the most recent."}, {"key": "pt|expert", "value": "Eis a ordem, do mais antigo para o mais recente."}, {"key": "en|fun", "value": "Let me show you the right order. Look how the story goes!"}, {"key": "pt|fun", "value": "Deixa-me mostrar-te a ordem certa. Olha como corre a história!"}]
+    },
+    {
+      "key": "sort_right",
+      "owner": "exp:sort",
+      "where": "The cards in order. A new voice line.",
+      "cells": [{"key": "en|expert", "value": "Perfectly in order."}, {"key": "pt|expert", "value": "Perfeitamente por ordem."}, {"key": "en|fun", "value": "You did it! That's exactly how the story goes."}, {"key": "pt|fun", "value": "Conseguiste! É mesmo assim que corre a história."}],
+      "lab": [{"key": "en|expert", "value": "Perfectly in order."}, {"key": "pt|expert", "value": "Perfeitamente por ordem."}, {"key": "en|fun", "value": "You did it! That's exactly how the story goes."}, {"key": "pt|fun", "value": "Conseguiste! É mesmo assim que corre a história."}]
+    },
+    {
+      "key": "sort_fly",
+      "owner": "exp:sort",
+      "where": "The fly-back starts: each card to its place on the wall. A new voice line.",
+      "cells": [{"key": "en|expert", "value": "Now each moment returns to its place on the wall."}, {"key": "pt|expert", "value": "Agora cada momento regressa ao seu lugar na parede."}, {"key": "en|fun", "value": "Now watch: each moment flies back to its place on the wall!"}, {"key": "pt|fun", "value": "Agora olha: cada momento voa de volta para o seu lugar na parede!"}],
+      "lab": [{"key": "en|expert", "value": "Now each moment returns to its place on the wall."}, {"key": "pt|expert", "value": "Agora cada momento regressa ao seu lugar na parede."}, {"key": "en|fun", "value": "Now watch: each moment flies back to its place on the wall!"}, {"key": "pt|fun", "value": "Agora olha: cada momento voa de volta para o seu lugar na parede!"}]
+    },
+    {
+      "key": "sort_end",
+      "owner": "exp:sort",
+      "where": "The end: the wall drawn as a timeline. A new voice line.",
+      "cells": [{"key": "en|expert", "value": "The wall, read as a timeline: one you built."}, {"key": "pt|expert", "value": "A parede, lida como uma linha do tempo: uma que construiu."}, {"key": "en|fun", "value": "Look, the wall is a timeline now, and you built it!"}, {"key": "pt|fun", "value": "Olha, a parede agora é uma linha do tempo, e foste tu que a construíste!"}],
+      "lab": [{"key": "en|expert", "value": "The wall, read as a timeline: one you built."}, {"key": "pt|expert", "value": "A parede, lida como uma linha do tempo: uma que construiu."}, {"key": "en|fun", "value": "Look, the wall is a timeline now, and you built it!"}, {"key": "pt|fun", "value": "Olha, a parede agora é uma linha do tempo, e foste tu que a construíste!"}]
+    },
+    {
+      "key": "sort_eye",
+      "owner": "exp:sort",
+      "where": "The sort card's eyebrow ({0} of {1}: the try, how many).",
+      "cells": [{"key": "en", "value": "Timeline · try {0} of {1}"}, {"key": "pt", "value": "Linha do tempo · tentativa {0} de {1}"}],
+      "lab": [{"key": "en", "value": "Timeline · try {0} of {1}"}, {"key": "pt", "value": "Linha do tempo · tentativa {0} de {1}"}]
+    },
+    {
+      "key": "sort_eye_right",
+      "owner": "exp:sort",
+      "where": "The eyebrow once the cards are in order.",
+      "cells": [{"key": "en", "value": "Timeline · in order"}, {"key": "pt", "value": "Linha do tempo · por ordem"}],
+      "lab": [{"key": "en", "value": "Timeline · in order"}, {"key": "pt", "value": "Linha do tempo · por ordem"}]
+    },
+    {
+      "key": "sort_eye_answer",
+      "owner": "exp:sort",
+      "where": "The eyebrow once the answer is shown.",
+      "cells": [{"key": "en", "value": "Timeline · the right order"}, {"key": "pt", "value": "Linha do tempo · a ordem certa"}],
+      "lab": [{"key": "en", "value": "Timeline · the right order"}, {"key": "pt", "value": "Linha do tempo · a ordem certa"}]
+    },
+    {
+      "key": "sort_words",
+      "owner": "exp:sort",
+      "where": "The card's words: what to do.",
+      "cells": [{"key": "en|expert", "value": "Tap two cards to swap them, or drag one onto another. The oldest goes at the top."}, {"key": "pt|expert", "value": "Toque em dois cartões para os trocar, ou arraste um para cima de outro. O mais antigo fica em cima."}, {"key": "en|fun", "value": "Tap two cards to swap them, or drag one onto another. The oldest goes at the top."}, {"key": "pt|fun", "value": "Toca em dois cartões para os trocar, ou arrasta um para cima de outro. O mais antigo fica em cima."}],
+      "lab": [{"key": "en|expert", "value": "Tap two cards to swap them, or drag one onto another. The oldest goes at the top."}, {"key": "pt|expert", "value": "Toque em dois cartões para os trocar, ou arraste um para cima de outro. O mais antigo fica em cima."}, {"key": "en|fun", "value": "Tap two cards to swap them, or drag one onto another. The oldest goes at the top."}, {"key": "pt|fun", "value": "Toca em dois cartões para os trocar, ou arrasta um para cima de outro. O mais antigo fica em cima."}]
+    },
+    {
+      "key": "sort_check",
+      "owner": "exp:sort",
+      "where": "The card's button: judge the order.",
+      "cells": [{"key": "en", "value": "Check"}, {"key": "pt", "value": "Verificar"}],
+      "lab": [{"key": "en", "value": "Check"}, {"key": "pt", "value": "Verificar"}]
+    },
+    {
+      "key": "sort_oldest",
+      "owner": "exp:sort",
+      "where": "The strip's top end.",
+      "cells": [{"key": "en", "value": "Oldest"}, {"key": "pt", "value": "Mais antigo"}],
+      "lab": [{"key": "en", "value": "Oldest"}, {"key": "pt", "value": "Mais antigo"}]
+    },
+    {
+      "key": "sort_newest",
+      "owner": "exp:sort",
+      "where": "The strip's bottom end.",
+      "cells": [{"key": "en", "value": "Newest"}, {"key": "pt", "value": "Mais recente"}],
+      "lab": [{"key": "en", "value": "Newest"}, {"key": "pt", "value": "Mais recente"}]
+    },
+    {
+      "key": "sort_card",
+      "owner": "exp:sort",
+      "where": "The card a route's stop gives (at the phone's top).",
+      "cells": [{"key": "en|expert", "value": "A card for your timeline"}, {"key": "pt|expert", "value": "Um cartão para a sua linha do tempo"}, {"key": "en|fun", "value": "A card for your timeline"}, {"key": "pt|fun", "value": "Um cartão para a tua linha do tempo"}],
+      "lab": [{"key": "en|expert", "value": "A card for your timeline"}, {"key": "pt|expert", "value": "Um cartão para a sua linha do tempo"}, {"key": "en|fun", "value": "A card for your timeline"}, {"key": "pt|fun", "value": "Um cartão para a tua linha do tempo"}]
+    },
+    {
+      "key": "sort_row_line",
+      "owner": "exp:sort",
+      "where": "The sort's row in Explore and the ✦ menu ({0}: how many cards).",
+      "cells": [{"key": "en", "value": "A game: {0} moments to put in order"}, {"key": "pt", "value": "Um jogo: {0} momentos para pôr por ordem"}],
+      "lab": [{"key": "en", "value": "A game: {0} moments to put in order"}, {"key": "pt", "value": "Um jogo: {0} momentos para pôr por ordem"}]
+    },
+    {
+      "key": "ch_eye",
+      "owner": "exp:challenge",
+      "where": "The month's challenge (round The developer's notes): its eyebrow on the welcome and in the album.",
+      "cells": [{"key": "en", "value": "The month's challenge"}, {"key": "pt", "value": "O desafio do mês"}],
+      "lab": [{"key": "en", "value": "The month's challenge"}, {"key": "pt", "value": "O desafio do mês"}]
+    },
+    {
+      "key": "ch_progress",
+      "owner": "exp:challenge",
+      "where": "The challenge's progress: {0} of {1}.",
+      "cells": [{"key": "en", "value": "{0} of {1}"}, {"key": "pt", "value": "{0} de {1}"}],
+      "lab": [{"key": "en", "value": "{0} of {1}"}, {"key": "pt", "value": "{0} de {1}"}]
+    },
+    {
+      "key": "ch_done",
+      "owner": "exp:challenge",
+      "where": "The challenge done.",
+      "cells": [{"key": "en", "value": "Done! Show it at the desk."}, {"key": "pt", "value": "Conseguiste! Mostra na receção."}],
+      "lab": [{"key": "en", "value": "Done! Show it at the desk."}, {"key": "pt", "value": "Conseguiste! Mostra na receção."}]
+    },
+    {
+      "key": "ch_show",
+      "owner": "exp:challenge",
+      "where": "The button that opens the desk's screen.",
+      "cells": [{"key": "en", "value": "Show at the desk"}, {"key": "pt", "value": "Mostrar na receção"}],
+      "lab": [{"key": "en", "value": "Show at the desk"}, {"key": "pt", "value": "Mostrar na receção"}]
+    },
+    {
+      "key": "ch_desk_title",
+      "owner": "exp:challenge",
+      "where": "The desk's screen: its eyebrow.",
+      "cells": [{"key": "en", "value": "Challenge complete"}, {"key": "pt", "value": "Desafio cumprido"}],
+      "lab": [{"key": "en", "value": "Challenge complete"}, {"key": "pt", "value": "Desafio cumprido"}]
+    },
+    {
+      "key": "ch_desk_line",
+      "owner": "exp:challenge",
+      "where": "The desk's screen: what to do.",
+      "cells": [{"key": "en", "value": "Show this screen at the museum's desk."}, {"key": "pt", "value": "Mostra este ecrã na receção do museu."}],
+      "lab": [{"key": "en", "value": "Show this screen at the museum's desk."}, {"key": "pt", "value": "Mostra este ecrã na receção do museu."}]
+    },
+    {
+      "key": "ch_desk_code",
+      "owner": "exp:challenge",
+      "where": "The desk's code for screen readers: {0} the code.",
+      "cells": [{"key": "en", "value": "Today's code: {0}"}, {"key": "pt", "value": "Código de hoje: {0}"}],
+      "lab": [{"key": "en", "value": "Today's code: {0}"}, {"key": "pt", "value": "Código de hoje: {0}"}]
+    },
+    {
+      "key": "ch_close",
+      "owner": "exp:challenge",
+      "where": "The desk's screen: Close.",
+      "cells": [{"key": "en", "value": "Close"}, {"key": "pt", "value": "Fechar"}],
+      "lab": [{"key": "en", "value": "Close"}, {"key": "pt", "value": "Fechar"}]
+    }
+  ]
+}

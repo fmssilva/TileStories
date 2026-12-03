@@ -1,0 +1,497 @@
+{
+  "format": "words",
+  "version": 1,
+  "domain": "Geo",
+  "words": [
+    {
+      "key": "ml_title",
+      "owner": "wall:geo",
+      "where": "Today's city (round B2, _4.10 M1-M3): the layers' name: the ✦ menu's row and the city bar's title. Fun's words here, Expert's its own.",
+      "cells": [{"key": "en|expert", "value": "Today's city"}, {"key": "pt|expert", "value": "A cidade de hoje"}, {"key": "en|fun", "value": "Where is it now?"}, {"key": "pt|fun", "value": "Onde está agora?"}],
+      "lab": [{"key": "en|expert", "value": "Today's city"}, {"key": "pt|expert", "value": "A cidade de hoje"}, {"key": "en|fun", "value": "Where is it now?"}, {"key": "pt|fun", "value": "Onde está agora?"}]
+    },
+    {
+      "key": "ml_menu_line",
+      "owner": "wall:geo",
+      "where": "Today's city (round B2, _4.10 M1-M3): the ✦ menu row's second line. Fun's words here, Expert's its own.",
+      "cells": [{"key": "en|expert", "value": "Today's streets and shore over the painting"}, {"key": "pt|expert", "value": "As ruas e a margem de hoje sobre a pintura"}, {"key": "en|fun", "value": "Draw today's streets on the painting"}, {"key": "pt|fun", "value": "Desenha as ruas de hoje na pintura"}],
+      "lab": [{"key": "en|expert", "value": "Today's streets and shore over the painting"}, {"key": "pt|expert", "value": "As ruas e a margem de hoje sobre a pintura"}, {"key": "en|fun", "value": "Draw today's streets on the painting"}, {"key": "pt|fun", "value": "Desenha as ruas de hoje na pintura"}]
+    },
+    {
+      "key": "ml_streets",
+      "owner": "wall:geo",
+      "where": "Today's city (round B2, _4.10 M1-M3): the city bar's switch for today's streets.",
+      "cells": [{"key": "en", "value": "Streets"}, {"key": "pt", "value": "Ruas"}],
+      "lab": [{"key": "en", "value": "Streets"}, {"key": "pt", "value": "Ruas"}]
+    },
+    {
+      "key": "ml_shore",
+      "owner": "wall:geo",
+      "where": "Today's city (round B2, _4.10 M1-M3): the city bar's switch for today's shoreline.",
+      "cells": [{"key": "en", "value": "Shore"}, {"key": "pt", "value": "Margem"}],
+      "lab": [{"key": "en", "value": "Shore"}, {"key": "pt", "value": "Margem"}]
+    },
+    {
+      "key": "ml_places",
+      "owner": "wall:geo",
+      "where": "Today's city (round B2, _4.10 M1-M3): the city bar's switch for each place's spot today.",
+      "cells": [{"key": "en", "value": "Places"}, {"key": "pt", "value": "Lugares"}],
+      "lab": [{"key": "en", "value": "Places"}, {"key": "pt", "value": "Lugares"}]
+    },
+    {
+      "key": "ml_credit",
+      "owner": "wall:geo",
+      "where": "Today's city (round B2, _4.10 M1-M3): the credit shown while a layer shows (ODbL).",
+      "cells": [{"key": "en", "value": "Streets and shore: © OpenStreetMap contributors"}, {"key": "pt", "value": "Ruas e margem: © contribuidores do OpenStreetMap"}],
+      "lab": [{"key": "en", "value": "Streets and shore: © OpenStreetMap contributors"}, {"key": "pt", "value": "Ruas e margem: © contribuidores do OpenStreetMap"}]
+    },
+    {
+      "key": "ml_honest",
+      "owner": "wall:geo",
+      "where": "Today's city (round B2, _4.10 M1-M3): Expert's honesty line in the city bar ({0}: the fit's median error, in metres, rounded).",
+      "cells": [{"key": "en", "value": "drawn to about {0} m"}, {"key": "pt", "value": "desenhado a cerca de {0} m"}],
+      "lab": [{"key": "en", "value": "drawn to about {0} m"}, {"key": "pt", "value": "desenhado a cerca de {0} m"}]
+    },
+    {
+      "key": "ml_see",
+      "owner": "wall:geo",
+      "where": "Today's city (round B2, _4.10 M1-M3): the time control's chip at Today (a cue Time and date): the layers on. Fun's words here, Expert's its own.",
+      "cells": [{"key": "en|expert", "value": "See today's city"}, {"key": "pt|expert", "value": "Ver a cidade de hoje"}, {"key": "en|fun", "value": "Show me today!"}, {"key": "pt|fun", "value": "Mostra-me hoje!"}],
+      "lab": [{"key": "en|expert", "value": "See today's city"}, {"key": "pt|expert", "value": "Ver a cidade de hoje"}, {"key": "en|fun", "value": "Show me today!"}, {"key": "pt|fun", "value": "Mostra-me hoje!"}]
+    },
+    {
+      "key": "ml_km",
+      "owner": "wall:geo",
+      "where": "Today's city (round B2, _4.10 M1-M3): a spot's distance from the wall's site ({0}: km, one decimal).",
+      "cells": [{"key": "en", "value": "{0} km from here"}, {"key": "pt", "value": "a {0} km daqui"}],
+      "lab": [{"key": "en", "value": "{0} km from here"}, {"key": "pt", "value": "a {0} km daqui"}]
+    },
+    {
+      "key": "ml_walk",
+      "owner": "wall:geo",
+      "where": "Today's city (round B2, _4.10 M1-M3): Fun's distance as a walk ({0}: minutes on foot).",
+      "cells": [{"key": "en", "value": "a {0}-minute walk"}, {"key": "pt", "value": "a {0} minutos a pé"}],
+      "lab": [{"key": "en", "value": "a {0}-minute walk"}, {"key": "pt", "value": "a {0} minutos a pé"}]
+    },
+    {
+      "key": "gw_here",
+      "owner": "wall:geo",
+      "where": "round 80 % · The map (M9): You are here, on the wall's tag and the city screen. Fun's words here, Expert's its own.",
+      "cells": [{"key": "en|expert", "value": "You are here"}, {"key": "pt|expert", "value": "Está aqui"}, {"key": "en|fun", "value": "You are here!"}, {"key": "pt|fun", "value": "Estás aqui!"}],
+      "lab": [{"key": "en|expert", "value": "You are here"}, {"key": "pt|expert", "value": "Está aqui"}, {"key": "en|fun", "value": "You are here!"}, {"key": "pt|fun", "value": "Estás aqui!"}]
+    },
+    {
+      "key": "gw_here_past",
+      "owner": "wall:geo",
+      "where": "round 80 % · The map (M9): where the museum lies when it is past the wall's end ({0}: the distance, \"3 km\").",
+      "cells": [{"key": "en", "value": "the museum, {0} past this end"}, {"key": "pt", "value": "o museu, a {0} para lá desta ponta"}],
+      "lab": [{"key": "en", "value": "the museum, {0} past this end"}, {"key": "pt", "value": "o museu, a {0} para lá desta ponta"}]
+    },
+    {
+      "key": "gw_strip",
+      "owner": "wall:geo",
+      "where": "round 80 % · The map (M9): the museum's mark at the wall strip's end.",
+      "cells": [{"key": "en", "value": "Museum ›"}, {"key": "pt", "value": "Museu ›"}],
+      "lab": [{"key": "en", "value": "Museum ›"}, {"key": "pt", "value": "Museu ›"}]
+    },
+    {
+      "key": "gw_walk",
+      "owner": "wall:geo",
+      "where": "round 80 % · The map (M10): Fun's distance as a walk ({0}: minutes on foot).",
+      "cells": [{"key": "en", "value": "a {0}-minute walk"}, {"key": "pt", "value": "a {0} minutos a pé"}],
+      "lab": [{"key": "en", "value": "a {0}-minute walk"}, {"key": "pt", "value": "a {0} minutos a pé"}]
+    },
+    {
+      "key": "gw_walk_tram",
+      "owner": "wall:geo",
+      "where": "round 80 % · The map (M10): Fun's distance past a long walk ({0}: minutes on foot).",
+      "cells": [{"key": "en", "value": "a {0}-minute walk, or a tram ride!"}, {"key": "pt", "value": "{0} minutos a pé, ou uma viagem de elétrico!"}],
+      "lab": [{"key": "en", "value": "a {0}-minute walk, or a tram ride!"}, {"key": "pt", "value": "{0} minutos a pé, ou uma viagem de elétrico!"}]
+    },
+    {
+      "key": "gw_km",
+      "owner": "wall:geo",
+      "where": "round 80 % · The map (M10): Expert's distance ({0}: km; {1}: the compass word).",
+      "cells": [{"key": "en", "value": "{0} km · {1}"}, {"key": "pt", "value": "{0} km · {1}"}],
+      "lab": [{"key": "en", "value": "{0} km · {1}"}, {"key": "pt", "value": "{0} km · {1}"}]
+    },
+    {
+      "key": "ml_edge",
+      "owner": "wall:geo",
+      "where": "80 → 100 % · The map, part 2 (call 220): a spot past the painting's edge, held at that edge with an arrow ({0}: km from the edge, one decimal; {1}: the compass word).",
+      "cells": [{"key": "en", "value": "{0} km {1}"}, {"key": "pt", "value": "a {0} km para {1}"}],
+      "lab": [{"key": "en", "value": "{0} km {1}"}, {"key": "pt", "value": "a {0} km para {1}"}]
+    },
+    {
+      "key": "gw_km_only",
+      "owner": "wall:geo",
+      "where": "round 80 % · The map (M9): a distance in km ({0}).",
+      "cells": [{"key": "en", "value": "{0} km"}, {"key": "pt", "value": "{0} km"}],
+      "lab": [{"key": "en", "value": "{0} km"}, {"key": "pt", "value": "{0} km"}]
+    },
+    {
+      "key": "gw_arrow",
+      "owner": "wall:geo",
+      "where": "round 80 % · The map (M10): the arrow's name for the screen reader ({0}: the distance in words).",
+      "cells": [{"key": "en", "value": "This way: {0}"}, {"key": "pt", "value": "Por aqui: {0}"}],
+      "lab": [{"key": "en", "value": "This way: {0}"}, {"key": "pt", "value": "Por aqui: {0}"}]
+    },
+    {
+      "key": "gw_c_north",
+      "owner": "wall:geo",
+      "where": "round 80 % · The map (M10): a compass word.",
+      "cells": [{"key": "en", "value": "north"}, {"key": "pt", "value": "norte"}],
+      "lab": [{"key": "en", "value": "north"}, {"key": "pt", "value": "norte"}]
+    },
+    {
+      "key": "gw_c_north_east",
+      "owner": "wall:geo",
+      "where": "round 80 % · The map (M10): a compass word.",
+      "cells": [{"key": "en", "value": "north-east"}, {"key": "pt", "value": "nordeste"}],
+      "lab": [{"key": "en", "value": "north-east"}, {"key": "pt", "value": "nordeste"}]
+    },
+    {
+      "key": "gw_c_east",
+      "owner": "wall:geo",
+      "where": "round 80 % · The map (M10): a compass word.",
+      "cells": [{"key": "en", "value": "east"}, {"key": "pt", "value": "este"}],
+      "lab": [{"key": "en", "value": "east"}, {"key": "pt", "value": "este"}]
+    },
+    {
+      "key": "gw_c_south_east",
+      "owner": "wall:geo",
+      "where": "round 80 % · The map (M10): a compass word.",
+      "cells": [{"key": "en", "value": "south-east"}, {"key": "pt", "value": "sudeste"}],
+      "lab": [{"key": "en", "value": "south-east"}, {"key": "pt", "value": "sudeste"}]
+    },
+    {
+      "key": "gw_c_south",
+      "owner": "wall:geo",
+      "where": "round 80 % · The map (M10): a compass word.",
+      "cells": [{"key": "en", "value": "south"}, {"key": "pt", "value": "sul"}],
+      "lab": [{"key": "en", "value": "south"}, {"key": "pt", "value": "sul"}]
+    },
+    {
+      "key": "gw_c_south_west",
+      "owner": "wall:geo",
+      "where": "round 80 % · The map (M10): a compass word.",
+      "cells": [{"key": "en", "value": "south-west"}, {"key": "pt", "value": "sudoeste"}],
+      "lab": [{"key": "en", "value": "south-west"}, {"key": "pt", "value": "sudoeste"}]
+    },
+    {
+      "key": "gw_c_west",
+      "owner": "wall:geo",
+      "where": "round 80 % · The map (M10): a compass word.",
+      "cells": [{"key": "en", "value": "west"}, {"key": "pt", "value": "oeste"}],
+      "lab": [{"key": "en", "value": "west"}, {"key": "pt", "value": "oeste"}]
+    },
+    {
+      "key": "gw_c_north_west",
+      "owner": "wall:geo",
+      "where": "round 80 % · The map (M10): a compass word.",
+      "cells": [{"key": "en", "value": "north-west"}, {"key": "pt", "value": "noroeste"}],
+      "lab": [{"key": "en", "value": "north-west"}, {"key": "pt", "value": "noroeste"}]
+    },
+    {
+      "key": "gw_go",
+      "owner": "wall:geo",
+      "where": "round 80 % · The map (M11): the Go see it button (the badge, What next?, the sheet). Fun's words here, Expert's its own.",
+      "cells": [{"key": "en|expert", "value": "Go see it"}, {"key": "pt|expert", "value": "Ir ver"}, {"key": "en|fun", "value": "Let's go!"}, {"key": "pt|fun", "value": "Vamos lá!"}],
+      "lab": [{"key": "en|expert", "value": "Go see it"}, {"key": "pt|expert", "value": "Ir ver"}, {"key": "en|fun", "value": "Let's go!"}, {"key": "pt|fun", "value": "Vamos lá!"}]
+    },
+    {
+      "key": "gw_grownup",
+      "owner": "wall:geo",
+      "where": "round 80 % · The map (M11): Fun's line over the sheet's title, addressed to the grown-up.",
+      "cells": [{"key": "en", "value": "For the grown-up: the way there in your maps app"}, {"key": "pt", "value": "Para o adulto: o caminho na sua app de mapas"}],
+      "lab": [{"key": "en", "value": "For the grown-up: the way there in your maps app"}, {"key": "pt", "value": "Para o adulto: o caminho na sua app de mapas"}]
+    },
+    {
+      "key": "gw_save",
+      "owner": "wall:geo",
+      "where": "round 80 % · The map (M11): Save it for later (My list and the visit card's To see in the city).",
+      "cells": [{"key": "en", "value": "Save it for later"}, {"key": "pt", "value": "Guardar para depois"}],
+      "lab": [{"key": "en", "value": "Save it for later"}, {"key": "pt", "value": "Guardar para depois"}]
+    },
+    {
+      "key": "gw_saved",
+      "owner": "wall:geo",
+      "where": "round 80 % · The map (M11): Save it for later, once saved.",
+      "cells": [{"key": "en", "value": "Saved for later"}, {"key": "pt", "value": "Guardado para depois"}],
+      "lab": [{"key": "en", "value": "Saved for later"}, {"key": "pt", "value": "Guardado para depois"}]
+    },
+    {
+      "key": "gw_open",
+      "owner": "wall:geo",
+      "where": "round 80 % · The map (M11): the hand-off to the visitor's maps app.",
+      "cells": [{"key": "en", "value": "Open in Maps"}, {"key": "pt", "value": "Abrir nos Mapas"}],
+      "lab": [{"key": "en", "value": "Open in Maps"}, {"key": "pt", "value": "Abrir nos Mapas"}]
+    },
+    {
+      "key": "gw_google",
+      "owner": "wall:geo",
+      "where": "round 80 % · The map (M11): the hand-off to Google Maps (Settings › Maps app).",
+      "cells": [{"key": "en", "value": "Google Maps"}, {"key": "pt", "value": "Google Maps"}],
+      "lab": [{"key": "en", "value": "Google Maps"}, {"key": "pt", "value": "Google Maps"}]
+    },
+    {
+      "key": "gw_apple",
+      "owner": "wall:geo",
+      "where": "round 80 % · The map (M11): the hand-off to Apple Maps (Settings › Maps app).",
+      "cells": [{"key": "en", "value": "Apple Maps"}, {"key": "pt", "value": "Mapas da Apple"}],
+      "lab": [{"key": "en", "value": "Apple Maps"}, {"key": "pt", "value": "Mapas da Apple"}]
+    },
+    {
+      "key": "gw_close",
+      "owner": "wall:geo",
+      "where": "round 80 % · The map (M11): the sheet's close button, for the screen reader.",
+      "cells": [{"key": "en", "value": "Close"}, {"key": "pt", "value": "Fechar"}],
+      "lab": [{"key": "en", "value": "Close"}, {"key": "pt", "value": "Fechar"}]
+    },
+    {
+      "key": "gw_here_expert",
+      "owner": "wall:geo",
+      "where": "round 80 → 100 % · The map (M9): Expert's line under You are here: the building the museum stands in.",
+      "cells": [{"key": "en", "value": "the Madre de Deus convent, 1509"}, {"key": "pt", "value": "o convento da Madre de Deus, 1509"}],
+      "lab": [{"key": "en", "value": "the Madre de Deus convent, 1509"}, {"key": "pt", "value": "o convento da Madre de Deus, 1509"}]
+    },
+    {
+      "key": "gw_times",
+      "owner": "wall:geo",
+      "where": "round 80 → 100 % · The map (M11): Expert's times in Go see it ({0}: minutes on foot; {1}: minutes by tram or bus).",
+      "cells": [{"key": "en", "value": "about {0} min on foot, {1} by tram or bus"}, {"key": "pt", "value": "cerca de {0} min a pé, {1} de elétrico ou autocarro"}],
+      "lab": [{"key": "en", "value": "about {0} min on foot, {1} by tram or bus"}, {"key": "pt", "value": "cerca de {0} min a pé, {1} de elétrico ou autocarro"}]
+    },
+    {
+      "key": "gw_geo",
+      "owner": "wall:geo",
+      "where": "round 80 → 100 % · The map (M11): the hand-off to the phone's own map app (a geo: link; Settings › Maps app).",
+      "cells": [{"key": "en", "value": "Your phone's map app"}, {"key": "pt", "value": "A app de mapas do telemóvel"}],
+      "lab": [{"key": "en", "value": "Your phone's map app"}, {"key": "pt", "value": "A app de mapas do telemóvel"}]
+    },
+    {
+      "key": "gw_ring",
+      "owner": "wall:geo",
+      "where": "round 80 → 100 % · The map (M10): the ring at the screen's edge, for the screen reader.",
+      "cells": [{"key": "en", "value": "All of Lisbon around you"}, {"key": "pt", "value": "Toda a Lisboa à sua volta"}],
+      "lab": [{"key": "en", "value": "All of Lisbon around you"}, {"key": "pt", "value": "Toda a Lisboa à sua volta"}]
+    },
+    {
+      "key": "gw_route_end_line",
+      "owner": "wall:geo",
+      "where": "round 80 → 100 % · The map (M11): the guide's offer at a route's end: today's city, or go and see the last stop. Fun's words here, Expert's its own. A voice line (registered, not rendered).",
+      "cells": [{"key": "en|expert", "value": "That's the route. Shall I show you where these places stand in today's city?"}, {"key": "pt|expert", "value": "Fica o percurso. Quer ver onde ficam estes lugares na cidade de hoje?"}, {"key": "en|fun", "value": "We did it! Want to see where these places are in the city today?"}, {"key": "pt|fun", "value": "Conseguimos! Queres ver onde estão estes lugares na cidade de hoje?"}],
+      "lab": [{"key": "en|expert", "value": "That's the route. Shall I show you where these places stand in today's city?"}, {"key": "pt|expert", "value": "Fica o percurso. Quer ver onde ficam estes lugares na cidade de hoje?"}, {"key": "en|fun", "value": "We did it! Want to see where these places are in the city today?"}, {"key": "pt|fun", "value": "Conseguimos! Queres ver onde estão estes lugares na cidade de hoje?"}]
+    },
+    {
+      "key": "gw_here_line",
+      "owner": "wall:geo",
+      "where": "round 80 % · The map (M9): the guide's line on You are here (a tap on the tag). Fun's words here, Expert's its own. A voice line (registered, not rendered).",
+      "cells": [{"key": "en|expert", "value": "This is where we are: the tile museum, a little past this end of the panel."}, {"key": "pt|expert", "value": "É aqui que estamos: o Museu do Azulejo, um pouco para lá desta ponta do painel."}, {"key": "en|fun", "value": "And this is us! We're right here in the museum, just past the end of the painting."}, {"key": "pt|fun", "value": "E aqui estamos nós! Mesmo aqui no museu, logo a seguir à ponta da pintura."}],
+      "lab": [{"key": "en|expert", "value": "This is where we are: the tile museum, a little past this end of the panel."}, {"key": "pt|expert", "value": "É aqui que estamos: o Museu do Azulejo, um pouco para lá desta ponta do painel."}, {"key": "en|fun", "value": "And this is us! We're right here in the museum, just past the end of the painting."}, {"key": "pt|fun", "value": "E aqui estamos nós! Mesmo aqui no museu, logo a seguir à ponta da pintura."}]
+    },
+    {
+      "key": "gw_arrow_line",
+      "owner": "wall:geo",
+      "where": "round 80 % · The map (M10): the guide's line the first time the arrow shows ({0}: the distance in words). Fun's words here, Expert's its own. A voice line (registered, not rendered).",
+      "cells": [{"key": "en|expert", "value": "That way, through the museum's walls: {0}."}, {"key": "pt|expert", "value": "Para ali, através das paredes do museu: {0}."}, {"key": "en|fun", "value": "It's that way, right through the wall! {0}."}, {"key": "pt|fun", "value": "É para ali, mesmo através da parede! {0}."}],
+      "lab": [{"key": "en|expert", "value": "That way, through the museum's walls: {0}."}, {"key": "pt|expert", "value": "Para ali, através das paredes do museu: {0}."}, {"key": "en|fun", "value": "It's that way, right through the wall! {0}."}, {"key": "pt|fun", "value": "É para ali, mesmo através da parede! {0}."}]
+    },
+    {
+      "key": "gw_go_line",
+      "owner": "wall:geo",
+      "where": "round 80 % · The map (M11): the guide's warm line before the hand-off ({place}: the place's name today). Fun's words here, Expert's its own. A voice line (registered, not rendered).",
+      "cells": [{"key": "en|expert", "value": "If you have time after the museum, {place} is waiting for you. Here's the way."}, {"key": "pt|expert", "value": "Se tiver tempo depois do museu, {place} está à sua espera. Aqui fica o caminho."}, {"key": "en|fun", "value": "Ask a grown-up to take you to see {place} for real! It's waiting for you."}, {"key": "pt|fun", "value": "Pede a um adulto para te levar a ver {place} a sério! Está à tua espera."}],
+      "lab": [{"key": "en|expert", "value": "If you have time after the museum, {place} is waiting for you. Here's the way."}, {"key": "pt|expert", "value": "Se tiver tempo depois do museu, {place} está à sua espera. Aqui fica o caminho."}, {"key": "en|fun", "value": "Ask a grown-up to take you to see {place} for real! It's waiting for you."}, {"key": "pt|fun", "value": "Pede a um adulto para te levar a ver {place} a sério! Está à tua espera."}]
+    },
+    {
+      "key": "gw_save_line",
+      "owner": "wall:geo",
+      "where": "round 80 % · The map (M11): the guide's line on Save it for later. Fun's words here, Expert's its own. A voice line (registered, not rendered).",
+      "cells": [{"key": "en|expert", "value": "Saved for later: you'll find it in your list and on your visit card."}, {"key": "pt|expert", "value": "Guardado para depois: está na sua lista e no seu cartão da visita."}, {"key": "en|fun", "value": "Saved! It'll be on your visit card, so you won't forget."}, {"key": "pt|fun", "value": "Guardado! Fica no teu cartão da visita, para não te esqueceres."}],
+      "lab": [{"key": "en|expert", "value": "Saved for later: you'll find it in your list and on your visit card."}, {"key": "pt|expert", "value": "Guardado para depois: está na sua lista e no seu cartão da visita."}, {"key": "en|fun", "value": "Saved! It'll be on your visit card, so you won't forget."}, {"key": "pt|fun", "value": "Guardado! Fica no teu cartão da visita, para não te esqueceres."}]
+    },
+    {
+      "key": "ml_city3d",
+      "owner": "wall:geo",
+      "where": "round 80 % · The map (M6 a): the city bar's switch for today's city in 3D.",
+      "cells": [{"key": "en", "value": "City in 3D"}, {"key": "pt", "value": "Cidade em 3D"}],
+      "lab": [{"key": "en", "value": "City in 3D"}, {"key": "pt", "value": "Cidade em 3D"}]
+    },
+    {
+      "key": "ml_city3d_sources",
+      "owner": "wall:geo",
+      "where": "80 → 100 % · The map, part 2 (M6): Expert's sources line under the city in 3D ({0}: how many buildings have a height on record).",
+      "cells": [{"key": "en", "value": "Shapes: OpenStreetMap footprints · heights: {0} buildings on record, the rest about 12 m · the DGT's LiDAR in the app"}, {"key": "pt", "value": "Formas: contornos do OpenStreetMap · alturas: {0} edifícios com registo, os outros cerca de 12 m · o LiDAR da DGT na aplicação"}],
+      "lab": [{"key": "en", "value": "Shapes: OpenStreetMap footprints · heights: {0} buildings on record, the rest about 12 m · the DGT's LiDAR in the app"}, {"key": "pt", "value": "Formas: contornos do OpenStreetMap · alturas: {0} edifícios com registo, os outros cerca de 12 m · o LiDAR da DGT na aplicação"}]
+    },
+    {
+      "key": "rise_h_named",
+      "owner": "wall:geo",
+      "where": "80 → 100 % · The map, part 2 (M6): Expert's height on tap, a named place ({0} its name, {1} metres).",
+      "cells": [{"key": "en", "value": "{0} · {1} m"}, {"key": "pt", "value": "{0} · {1} m"}],
+      "lab": [{"key": "en", "value": "{0} · {1} m"}, {"key": "pt", "value": "{0} · {1} m"}]
+    },
+    {
+      "key": "rise_h_bld",
+      "owner": "wall:geo",
+      "where": "80 → 100 % · The map, part 2 (M6): Expert's height on tap, a building ({0} metres).",
+      "cells": [{"key": "en", "value": "A building · about {0} m"}, {"key": "pt", "value": "Um edifício · cerca de {0} m"}],
+      "lab": [{"key": "en", "value": "A building · about {0} m"}, {"key": "pt", "value": "Um edifício · cerca de {0} m"}]
+    },
+    {
+      "key": "rise_h_floors",
+      "owner": "wall:geo",
+      "where": "80 → 100 % · The map, part 2 (M6): a building's floors ({0}).",
+      "cells": [{"key": "en", "value": "{0} floors"}, {"key": "pt", "value": "{0} pisos"}],
+      "lab": [{"key": "en", "value": "{0} floors"}, {"key": "pt", "value": "{0} pisos"}]
+    },
+    {
+      "key": "rise_h_none",
+      "owner": "wall:geo",
+      "where": "80 → 100 % · The map, part 2 (M6): no height on record at the tapped spot.",
+      "cells": [{"key": "en", "value": "No height on record here"}, {"key": "pt", "value": "Sem altura registada aqui"}],
+      "lab": [{"key": "en", "value": "No height on record here"}, {"key": "pt", "value": "Sem altura registada aqui"}]
+    },
+    {
+      "key": "ml_oldmap",
+      "owner": "wall:geo",
+      "where": "80 → 100 % · The map, part 3 (M8): the city bar's switch for the old plan draped (Expert's; Fun never sees it).",
+      "cells": [{"key": "en", "value": "1650 plan"}, {"key": "pt", "value": "Planta de 1650"}],
+      "lab": [{"key": "en", "value": "1650 plan"}, {"key": "pt", "value": "Planta de 1650"}]
+    },
+    {
+      "key": "ml_oldmap_tag",
+      "owner": "wall:geo",
+      "where": "80 → 100 % · The map, part 3 (M8): the old plan's tag on the wall, by its ink.",
+      "cells": [{"key": "en", "value": "Tinoco's plan · 1650"}, {"key": "pt", "value": "Planta de Tinoco · 1650"}],
+      "lab": [{"key": "en", "value": "Tinoco's plan · 1650"}, {"key": "pt", "value": "Planta de Tinoco · 1650"}]
+    },
+    {
+      "key": "ml_oldmap_credit",
+      "owner": "wall:geo",
+      "where": "80 → 100 % · The map, part 3 (M8): the old plan's credit while it shows.",
+      "cells": [{"key": "en", "value": "Plan: João Nunes Tinoco, 1650 (copy of 1853), Biblioteca Nacional de Portugal"}, {"key": "pt", "value": "Planta: João Nunes Tinoco, 1650 (cópia de 1853), Biblioteca Nacional de Portugal"}],
+      "lab": [{"key": "en", "value": "Plan: João Nunes Tinoco, 1650 (copy of 1853), Biblioteca Nacional de Portugal"}, {"key": "pt", "value": "Planta: João Nunes Tinoco, 1650 (cópia de 1853), Biblioteca Nacional de Portugal"}]
+    },
+    {
+      "key": "ml_oldmap_line",
+      "owner": "wall:geo",
+      "where": "80 → 100 % · The map, part 3 (M8): the guide's line as the old plan shows (Expert's: Fun never sees the plan). A voice line (registered, not rendered).",
+      "cells": [{"key": "en", "value": "This is the oldest plan of Lisbon, drawn in 1650: the city the painter knew, its streets laid over the tiles. It reaches the Bairro Alto, at this end of the panel."}, {"key": "pt", "value": "Esta é a planta mais antiga de Lisboa, desenhada em 1650: a cidade que o pintor conheceu, as suas ruas postas sobre os azulejos. Chega ao Bairro Alto, nesta ponta do painel."}],
+      "lab": [{"key": "en", "value": "This is the oldest plan of Lisbon, drawn in 1650: the city the painter knew, its streets laid over the tiles. It reaches the Bairro Alto, at this end of the panel."}, {"key": "pt", "value": "Esta é a planta mais antiga de Lisboa, desenhada em 1650: a cidade que o pintor conheceu, as suas ruas postas sobre os azulejos. Chega ao Bairro Alto, nesta ponta do painel."}]
+    },
+    {
+      "key": "ml_city3d_credit",
+      "owner": "wall:geo",
+      "where": "round 80 % · The map (M6 a): the 3D city's credit while it shows.",
+      "cells": [{"key": "en", "value": "City in 3D: © OpenStreetMap contributors, heights estimated"}, {"key": "pt", "value": "Cidade em 3D: © contribuidores do OpenStreetMap, alturas estimadas"}],
+      "lab": [{"key": "en", "value": "City in 3D: © OpenStreetMap contributors, heights estimated"}, {"key": "pt", "value": "Cidade em 3D: © contribuidores do OpenStreetMap, alturas estimadas"}]
+    },
+    {
+      "key": "ml_city3d_line",
+      "owner": "wall:geo",
+      "where": "round 80 % · The map (M6 a): the guide's line as the city rises. Fun's words here, Expert's its own. A voice line (registered, not rendered).",
+      "cells": [{"key": "en|expert", "value": "Today's city, seen from the painter's own eye: the blocks rise where the streets run today."}, {"key": "pt|expert", "value": "A cidade de hoje, vista do próprio olhar do pintor: os quarteirões erguem-se onde as ruas passam hoje."}, {"key": "en|fun", "value": "Lisbon grows up! Watch today's city rise out of the tiles."}, {"key": "pt|fun", "value": "Lisboa cresce! Vê a cidade de hoje a erguer-se dos azulejos."}],
+      "lab": [{"key": "en|expert", "value": "Today's city, seen from the painter's own eye: the blocks rise where the streets run today."}, {"key": "pt|expert", "value": "A cidade de hoje, vista do próprio olhar do pintor: os quarteirões erguem-se onde as ruas passam hoje."}, {"key": "en|fun", "value": "Lisbon grows up! Watch today's city rise out of the tiles."}, {"key": "pt|fun", "value": "Lisboa cresce! Vê a cidade de hoje a erguer-se dos azulejos."}]
+    },
+    {
+      "key": "ml_still",
+      "owner": "wall:geo",
+      "where": "Today's city (round B2, _4.10 M1-M3): a standing place's spot today. Fun's words here, Expert's its own.",
+      "cells": [{"key": "en|expert", "value": "Still standing"}, {"key": "pt|expert", "value": "Ainda de pé"}, {"key": "en|fun", "value": "Still here!"}, {"key": "pt|fun", "value": "Ainda cá está!"}],
+      "lab": [{"key": "en|expert", "value": "Still standing"}, {"key": "pt|expert", "value": "Ainda de pé"}, {"key": "en|fun", "value": "Still here!"}, {"key": "pt|fun", "value": "Ainda cá está!"}]
+    },
+    {
+      "key": "ml_part",
+      "owner": "wall:geo",
+      "where": "Today's city (round B2, _4.10 M1-M3): a place standing in part today. Fun's words here, Expert's its own.",
+      "cells": [{"key": "en|expert", "value": "Standing in part"}, {"key": "pt|expert", "value": "De pé em parte"}, {"key": "en|fun", "value": "Part of it is still here!"}, {"key": "pt|fun", "value": "Uma parte ainda cá está!"}],
+      "lab": [{"key": "en|expert", "value": "Standing in part"}, {"key": "pt|expert", "value": "De pé em parte"}, {"key": "en|fun", "value": "Part of it is still here!"}, {"key": "pt|fun", "value": "Uma parte ainda cá está!"}]
+    },
+    {
+      "key": "ml_gone",
+      "owner": "wall:geo",
+      "where": "Today's city (round B2, _4.10 M1-M3): a lost place's site today. Fun's words here, Expert's its own.",
+      "cells": [{"key": "en|expert", "value": "Gone: its site today"}, {"key": "pt|expert", "value": "Desaparecido: o seu lugar hoje"}, {"key": "en|fun", "value": "Gone, but its spot is here!"}, {"key": "pt|fun", "value": "Desapareceu, mas o sítio está aqui!"}],
+      "lab": [{"key": "en|expert", "value": "Gone: its site today"}, {"key": "pt|expert", "value": "Desaparecido: o seu lugar hoje"}, {"key": "en|fun", "value": "Gone, but its spot is here!"}, {"key": "pt|fun", "value": "Desapareceu, mas o sítio está aqui!"}]
+    },
+    {
+      "key": "ml_gone_short",
+      "owner": "wall:geo",
+      "where": "80 → 100 % · The map, part 3 (item 222): Fun's stamp of a lost place's site when its whole stamp finds no room on the wall (its full words on focus).",
+      "cells": [{"key": "en", "value": "Was here!"}, {"key": "pt", "value": "Era aqui!"}],
+      "lab": [{"key": "en", "value": "Was here!"}, {"key": "pt", "value": "Era aqui!"}]
+    },
+    {
+      "key": "ml_part_short",
+      "owner": "wall:geo",
+      "where": "80 → 100 % · The map, part 3 (item 222): Fun's stamp of a place standing in part when its whole stamp finds no room on the wall (its full words on focus).",
+      "cells": [{"key": "en", "value": "Partly here!"}, {"key": "pt", "value": "Em parte aqui!"}],
+      "lab": [{"key": "en", "value": "Partly here!"}, {"key": "pt", "value": "Em parte aqui!"}]
+    },
+    {
+      "key": "ml_inview",
+      "owner": "wall:geo",
+      "where": "Today's city (round B2, _4.10 M1-M3): text L's list of the streets in view under the bar ({0}: their names).",
+      "cells": [{"key": "en", "value": "Streets in view: {0}"}, {"key": "pt", "value": "Ruas à vista: {0}"}],
+      "lab": [{"key": "en", "value": "Streets in view: {0}"}, {"key": "pt", "value": "Ruas à vista: {0}"}]
+    },
+    {
+      "key": "ml_more",
+      "owner": "wall:geo",
+      "where": "Today's city (round B2): the end of text L's list of the streets in view ({0}: how many more).",
+      "cells": [{"key": "en", "value": "{0} more"}, {"key": "pt", "value": "mais {0}"}],
+      "lab": [{"key": "en", "value": "{0} more"}, {"key": "pt", "value": "mais {0}"}]
+    },
+    {
+      "key": "ml_shore_tag",
+      "owner": "wall:geo",
+      "where": "Today's city (round B2, _4.10 M1-M3): the shoreline's label on the wall.",
+      "cells": [{"key": "en", "value": "Today's shore"}, {"key": "pt", "value": "A margem de hoje"}],
+      "lab": [{"key": "en", "value": "Today's shore"}, {"key": "pt", "value": "A margem de hoje"}]
+    },
+    {
+      "key": "ml_offer",
+      "owner": "wall:geo",
+      "where": "Today's city (round B2, _4.10 M1-M3): the guide's offer when the time control reaches Today. Fun's words here, Expert's its own. A voice line.",
+      "cells": [{"key": "en|expert", "value": "We've reached today. Shall I draw today's streets over the painting, so you can see where the old city went?"}, {"key": "pt|expert", "value": "Chegámos a hoje. Quer que desenhe as ruas de hoje sobre a pintura, para ver por onde anda a cidade antiga?"}, {"key": "en|fun", "value": "This is the city today! Want me to draw today's streets right on the painting?"}, {"key": "pt|fun", "value": "Esta é a cidade de hoje! Queres que desenhe as ruas de hoje mesmo na pintura?"}],
+      "lab": [{"key": "en|expert", "value": "We've reached today. Shall I draw today's streets over the painting, so you can see where the old city went?"}, {"key": "pt|expert", "value": "Chegámos a hoje. Quer que desenhe as ruas de hoje sobre a pintura, para ver por onde anda a cidade antiga?"}, {"key": "en|fun", "value": "This is the city today! Want me to draw today's streets right on the painting?"}, {"key": "pt|fun", "value": "Esta é a cidade de hoje! Queres que desenhe as ruas de hoje mesmo na pintura?"}]
+    },
+    {
+      "key": "ml_streets_line",
+      "owner": "wall:geo",
+      "where": "Today's city (round B2, _4.10 M1-M3): the guide's line as today's streets glow on. Fun's words here, Expert's its own. A voice line.",
+      "cells": [{"key": "en|expert", "value": "These lines are today's main streets, laid over the city of 1700. Some follow the old lanes; others cut straight through them."}, {"key": "pt|expert", "value": "Estas linhas são as ruas principais de hoje, sobre a cidade de 1700. Algumas seguem as vielas antigas; outras atravessam-nas a direito."}, {"key": "en|fun", "value": "See these glowing lines? They're the streets you can walk on today, right through the old houses!"}, {"key": "pt|fun", "value": "Vês estas linhas a brilhar? São as ruas onde podes andar hoje, mesmo por entre as casas antigas!"}],
+      "lab": [{"key": "en|expert", "value": "These lines are today's main streets, laid over the city of 1700. Some follow the old lanes; others cut straight through them."}, {"key": "pt|expert", "value": "Estas linhas são as ruas principais de hoje, sobre a cidade de 1700. Algumas seguem as vielas antigas; outras atravessam-nas a direito."}, {"key": "en|fun", "value": "See these glowing lines? They're the streets you can walk on today, right through the old houses!"}, {"key": "pt|fun", "value": "Vês estas linhas a brilhar? São as ruas onde podes andar hoje, mesmo por entre as casas antigas!"}]
+    },
+    {
+      "key": "ml_shore_line",
+      "owner": "wall:geo",
+      "where": "Today's city (round B2, _4.10 M1-M3): the guide's line on today's shoreline. Fun's words here, Expert's its own. A voice line.",
+      "cells": [{"key": "en|expert", "value": "The blue line is today's riverbank. In the 1800s the city won this strip from the Tagus, so the painted ships now sit on dry land."}, {"key": "pt|expert", "value": "A linha azul é a margem de hoje. No século XIX, a cidade ganhou esta faixa ao Tejo, e os barcos pintados estão hoje em terra firme."}, {"key": "en|fun", "value": "Here's a surprise: where you see ships, there are roads and trains today! People filled in the river."}, {"key": "pt|fun", "value": "Uma surpresa: onde vês barcos, hoje há estradas e comboios! As pessoas encheram o rio."}],
+      "lab": [{"key": "en|expert", "value": "The blue line is today's riverbank. In the 1800s the city won this strip from the Tagus, so the painted ships now sit on dry land."}, {"key": "pt|expert", "value": "A linha azul é a margem de hoje. No século XIX, a cidade ganhou esta faixa ao Tejo, e os barcos pintados estão hoje em terra firme."}, {"key": "en|fun", "value": "Here's a surprise: where you see ships, there are roads and trains today! People filled in the river."}, {"key": "pt|fun", "value": "Uma surpresa: onde vês barcos, hoje há estradas e comboios! As pessoas encheram o rio."}]
+    },
+    {
+      "key": "ml_spots_line",
+      "owner": "wall:geo",
+      "where": "Today's city (round B2, _4.10 M1-M3): the guide's line on where each place stands today. Fun's words here, Expert's its own. A voice line.",
+      "cells": [{"key": "en|expert", "value": "Each dot is where a place stands today, with how far it is from here. A dotted ring marks a building that's gone; its site is still there to visit."}, {"key": "pt|expert", "value": "Cada ponto é onde um lugar está hoje, e a que distância fica daqui. Um anel tracejado marca um edifício que desapareceu; o seu lugar ainda se pode visitar."}, {"key": "en|fun", "value": "Each dot shows where a place is today. The dotted ones are gone, but you can still go and stand on the spot!"}, {"key": "pt|fun", "value": "Cada ponto mostra onde está um lugar hoje. Os tracejados desapareceram, mas ainda podes ir e pisar o sítio!"}],
+      "lab": [{"key": "en|expert", "value": "Each dot is where a place stands today, with how far it is from here. A dotted ring marks a building that's gone; its site is still there to visit."}, {"key": "pt|expert", "value": "Cada ponto é onde um lugar está hoje, e a que distância fica daqui. Um anel tracejado marca um edifício que desapareceu; o seu lugar ainda se pode visitar."}, {"key": "en|fun", "value": "Each dot shows where a place is today. The dotted ones are gone, but you can still go and stand on the spot!"}, {"key": "pt|fun", "value": "Cada ponto mostra onde está um lugar hoje. Os tracejados desapareceram, mas ainda podes ir e pisar o sítio!"}]
+    },
+    {
+      "key": "ml_honest_line",
+      "owner": "wall:geo",
+      "where": "Today's city (round B2, _4.10 M1-M3): the guide's honesty line on how close the drawing is. Fun's words here, Expert's its own. A voice line.",
+      "cells": [{"key": "en|expert", "value": "A word of honesty: the painters drew by eye, not by survey, so read these lines as 'about here', within a street or so."}, {"key": "pt|expert", "value": "Uma nota de honestidade: os pintores desenhavam a olho, não com medições, por isso leia estas linhas como 'mais ou menos aqui', com a margem de uma rua."}, {"key": "en|fun", "value": "The painters drew by eye, so my lines are a tiny bit wobbly, but close!"}, {"key": "pt|fun", "value": "Os pintores desenhavam a olho, por isso as minhas linhas são um bocadinho tortas, mas andam perto!"}],
+      "lab": [{"key": "en|expert", "value": "A word of honesty: the painters drew by eye, not by survey, so read these lines as 'about here', within a street or so."}, {"key": "pt|expert", "value": "Uma nota de honestidade: os pintores desenhavam a olho, não com medições, por isso leia estas linhas como 'mais ou menos aqui', com a margem de uma rua."}, {"key": "en|fun", "value": "The painters drew by eye, so my lines are a tiny bit wobbly, but close!"}, {"key": "pt|fun", "value": "Os pintores desenhavam a olho, por isso as minhas linhas são um bocadinho tortas, mas andam perto!"}]
+    },
+    {
+      "key": "gw_streetview",
+      "owner": "wall:geo",
+      "where": "Go see it (round The developer's notes): See it in Street View, a link only (the browser or the maps app).",
+      "cells": [{"key": "en", "value": "See it in Street View"}, {"key": "pt", "value": "Ver no Street View"}],
+      "lab": [{"key": "en", "value": "See it in Street View"}, {"key": "pt", "value": "Ver no Street View"}]
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "format": "words",
+  "version": 1,
+  "domain": "Wall",
+  "words": [
+    {
+      "key": "tap_then_now",
+      "owner": "tap:looks",
+      "where": "On tap's Then & now button: the place's Compare full screen.",
+      "cells": [{"key": "en", "value": "Then & now"}, {"key": "pt", "value": "Antes e agora"}],
+      "lab": [{"key": "en", "value": "Then & now"}, {"key": "pt", "value": "Antes e agora"}]
+    },
+    {
+      "key": "tap_gallery",
+      "owner": "tap:looks",
+      "where": "On tap's Gallery button: the place's pictures in the viewer.",
+      "cells": [{"key": "en", "value": "Gallery"}, {"key": "pt", "value": "Galeria"}],
+      "lab": [{"key": "en", "value": "Gallery"}, {"key": "pt", "value": "Galeria"}]
+    },
+    {
+      "key": "tap_3d",
+      "owner": "tap:looks",
+      "where": "On tap's 3D button: the place's 3D model full screen.",
+      "cells": [{"key": "en", "value": "3D"}, {"key": "pt", "value": "3D"}],
+      "lab": [{"key": "en", "value": "3D"}, {"key": "pt", "value": "3D"}]
+    },
+    {
+      "key": "tap_360",
+      "owner": "tap:looks",
+      "where": "On tap's 360 button: the place's 360 panorama full screen.",
+      "cells": [{"key": "en", "value": "360°"}, {"key": "pt", "value": "360°"}],
+      "lab": [{"key": "en", "value": "360°"}, {"key": "pt", "value": "360°"}]
+    },
+    {
+      "key": "tap_story",
+      "owner": "tap:looks",
+      "where": "On tap's Story button (a tap on a place on the wall): it opens the place's card.",
+      "cells": [{"key": "en", "value": "Story"}, {"key": "pt", "value": "História"}],
+      "lab": [{"key": "en", "value": "Story"}, {"key": "pt", "value": "História"}]
+    },
+    {
+      "key": "tap_guide",
+      "owner": "tap:looks",
+      "where": "On tap's Guide button (round M2: Tour and Ask in one, the mascot's ✦): the guide on this place, its tour, else Ask about the view.",
+      "cells": [{"key": "en", "value": "Guide"}, {"key": "pt", "value": "Guia"}],
+      "lab": [{"key": "en", "value": "Guide"}, {"key": "pt", "value": "Guia"}]
+    },
+    {
+      "key": "tap_media",
+      "owner": "tap:looks",
+      "where": "On tap's media slot when the place has several media (round M2): it opens the small chooser of Then & now, Gallery, 3D and 360; also the chooser's name for screen readers.",
+      "cells": [{"key": "en", "value": "Media"}, {"key": "pt", "value": "Multimédia"}],
+      "lab": [{"key": "en", "value": "Media"}, {"key": "pt", "value": "Multimédia"}]
+    },
+    {
+      "key": "tap_soon",
+      "owner": "tap:looks",
+      "where": "The badge on a place whose story is not written yet (On tap's tag).",
+      "cells": [{"key": "en", "value": "Coming soon"}, {"key": "pt", "value": "Em breve"}],
+      "lab": [{"key": "en", "value": "Coming soon"}, {"key": "pt", "value": "Em breve"}]
+    },
+    {
+      "key": "ss_stand_title",
+      "owner": "wall:spots",
+      "where": "Safe standing spots (decision pass, step 1): the pill's title as a tour starts on the wall (Fun's; Expert's own).",
+      "cells": [{"key": "en|expert", "value": "Where to stand"}, {"key": "pt|expert", "value": "Onde ficar"}, {"key": "en|fun", "value": "Stand here"}, {"key": "pt|fun", "value": "Fica aqui"}],
+      "lab": [{"key": "en|expert", "value": "Where to stand"}, {"key": "pt|expert", "value": "Onde ficar"}, {"key": "en|fun", "value": "Stand here"}, {"key": "pt|fun", "value": "Fica aqui"}]
+    },
+    {
+      "key": "ss_stand",
+      "owner": "wall:spots",
+      "where": "Safe standing spots: the guide names the spot whose reach holds the place, as its tour starts on the wall ({0}: the spot's name, {1}: its metres from the wall). Fun's; Expert's own.",
+      "cells": [{"key": "en|expert", "value": "The best view of this place is by {0}, about {1} m from the wall."}, {"key": "pt|expert", "value": "A melhor vista deste lugar é junto a {0}, a cerca de {1} m da parede."}, {"key": "en|fun", "value": "Stand by {0}, about {1} m back, and the whole place fits on your screen!"}, {"key": "pt|fun", "value": "Fica junto a {0}, a cerca de {1} m, e o lugar inteiro cabe no ecrã!"}],
+      "lab": [{"key": "en|expert", "value": "The best view of this place is by {0}, about {1} m from the wall."}, {"key": "pt|expert", "value": "A melhor vista deste lugar é junto a {0}, a cerca de {1} m da parede."}, {"key": "en|fun", "value": "Stand by {0}, about {1} m back, and the whole place fits on your screen!"}, {"key": "pt|fun", "value": "Fica junto a {0}, a cerca de {1} m, e o lugar inteiro cabe no ecrã!"}]
+    },
+    {
+      "key": "ss_back_title",
+      "owner": "wall:spots",
+      "where": "Safe standing spots: the pill's title while the phone is nearer the wall than Too close.",
+      "cells": [{"key": "en", "value": "A step back"}, {"key": "pt", "value": "Um passo atrás"}],
+      "lab": [{"key": "en", "value": "A step back"}, {"key": "pt", "value": "Um passo atrás"}]
+    },
+    {
+      "key": "ss_back",
+      "owner": "wall:spots",
+      "where": "Safe standing spots: the pill's line while the phone is too close to the wall (Fun's; Expert's own).",
+      "cells": [{"key": "en|expert", "value": "You are very close to the tiles: a step back keeps them, and you, safe."}, {"key": "pt|expert", "value": "Está muito perto dos azulejos: um passo atrás protege-os, e a si."}, {"key": "en|fun", "value": "Whoa, that's close! Step back so the tiles fit on your screen."}, {"key": "pt|fun", "value": "Uau, tão perto! Dá um passo atrás para os azulejos caberem no ecrã."}],
+      "lab": [{"key": "en|expert", "value": "You are very close to the tiles: a step back keeps them, and you, safe."}, {"key": "pt|expert", "value": "Está muito perto dos azulejos: um passo atrás protege-os, e a si."}, {"key": "en|fun", "value": "Whoa, that's close! Step back so the tiles fit on your screen."}, {"key": "pt|fun", "value": "Uau, tão perto! Dá um passo atrás para os azulejos caberem no ecrã."}]
+    },
+    {
+      "key": "tap_soon_line",
+      "owner": "tap:looks",
+      "where": "The line under a Coming soon place's name.",
+      "cells": [{"key": "en", "value": "Its story is being written."}, {"key": "pt", "value": "A sua história está a ser escrita."}],
+      "lab": [{"key": "en", "value": "Its story is being written."}, {"key": "pt", "value": "A sua história está a ser escrita."}]
+    },
+    {
+      "key": "tap_take",
+      "owner": "tap:looks",
+      "where": "The summary card's Take me there (round P10.7c): a route of one place that leads there (round P10.7d, world/route-mine.js); also Go with one place in My list.",
+      "cells": [{"key": "en|expert", "value": "Take me there"}, {"key": "pt|expert", "value": "Leve-me lá"}, {"key": "en|fun", "value": "Take me there"}, {"key": "pt|fun", "value": "Leva-me lá"}],
+      "lab": [{"key": "en|expert", "value": "Take me there"}, {"key": "pt|expert", "value": "Leve-me lá"}, {"key": "en|fun", "value": "Take me there"}, {"key": "pt|fun", "value": "Leva-me lá"}]
+    },
+    {
+      "key": "tap_close",
+      "owner": "tap:looks",
+      "where": "The summary card's ✕.",
+      "cells": [{"key": "en", "value": "Close"}, {"key": "pt", "value": "Fechar"}],
+      "lab": [{"key": "en", "value": "Close"}, {"key": "pt", "value": "Fechar"}]
+    },
+    {
+      "key": "tap_save",
+      "owner": "tap:looks",
+      "where": "On tap's ♥ button: the place goes to My list (You › My list).",
+      "cells": [{"key": "en", "value": "Save"}, {"key": "pt", "value": "Guardar"}],
+      "lab": [{"key": "en", "value": "Save"}, {"key": "pt", "value": "Guardar"}]
+    },
+    {
+      "key": "tap_saved",
+      "owner": "tap:looks",
+      "where": "On tap's ♥ button once the place is in My list (a tap takes it out).",
+      "cells": [{"key": "en", "value": "Saved"}, {"key": "pt", "value": "Guardado"}],
+      "lab": [{"key": "en", "value": "Saved"}, {"key": "pt", "value": "Guardado"}]
+    },
+    {
+      "key": "sg_story",
+      "owner": "pl:links",
+      "where": "Suggestions (round P10.7f, _4.7 §4.7): Azu's line for a linked place whose reason is the author's own link ({why}: the link's own words; {place}: the other place). Fun's words here, Expert's its own. A new voice line.",
+      "cells": [{"key": "en|expert", "value": "Since you're here: {why} Shall we see {place}?"}, {"key": "pt|expert", "value": "Já que está aqui: {why} Vamos ver {place}?"}, {"key": "en|fun", "value": "Guess what? {why} Shall we go and see?"}, {"key": "pt|fun", "value": "Sabes uma coisa? {why} Vamos lá ver?"}],
+      "lab": [{"key": "en|expert", "value": "Since you're here: {why} Shall we see {place}?"}, {"key": "pt|expert", "value": "Já que está aqui: {why} Vamos ver {place}?"}, {"key": "en|fun", "value": "Guess what? {why} Shall we go and see?"}, {"key": "pt|fun", "value": "Sabes uma coisa? {why} Vamos lá ver?"}]
+    },
+    {
+      "key": "sg_story_plain",
+      "owner": "pl:links",
+      "where": "Suggestions (round P10.7f, _4.7 §4.7): Azu's line for a linked place whose reason is the author's own link written with no why yet. Fun's words here, Expert's its own. A new voice line.",
+      "cells": [{"key": "en|expert", "value": "{place} shares a story with this place. Shall we go there?"}, {"key": "pt|expert", "value": "{place} partilha uma história com este lugar. Vamos até lá?"}, {"key": "en|fun", "value": "{place} has a story that goes with this one! Shall we go and see?"}, {"key": "pt|fun", "value": "{place} tem uma história que combina com esta! Vamos lá ver?"}],
+      "lab": [{"key": "en|expert", "value": "{place} shares a story with this place. Shall we go there?"}, {"key": "pt|expert", "value": "{place} partilha uma história com este lugar. Vamos até lá?"}, {"key": "en|fun", "value": "{place} has a story that goes with this one! Shall we go and see?"}, {"key": "pt|fun", "value": "{place} tem uma história que combina com esta! Vamos lá ver?"}]
+    },
+    {
+      "key": "sg_people_built",
+      "owner": "pl:links",
+      "where": "Suggestions (round P10.7f, _4.7 §4.7): Azu's line for a linked place whose reason is the same architect ({value}: the person; {where}: how far). Fun's words here, Expert's its own. A new voice line.",
+      "cells": [{"key": "en|expert", "value": "Since you're here: {where} is {place}, by the same architect, {value}."}, {"key": "pt|expert", "value": "Já que está aqui: {where} fica {place}, do mesmo arquiteto, {value}."}, {"key": "en|fun", "value": "The person who built this built {place} too! Want to see it?"}, {"key": "pt|fun", "value": "Quem fez este também fez {place}! Queres ver?"}],
+      "lab": [{"key": "en|expert", "value": "Since you're here: {where} is {place}, by the same architect, {value}."}, {"key": "pt|expert", "value": "Já que está aqui: {where} fica {place}, do mesmo arquiteto, {value}."}, {"key": "en|fun", "value": "The person who built this built {place} too! Want to see it?"}, {"key": "pt|fun", "value": "Quem fez este também fez {place}! Queres ver?"}]
+    },
+    {
+      "key": "sg_people",
+      "owner": "pl:links",
+      "where": "Suggestions (round P10.7f, _4.7 §4.7): Azu's line for a linked place whose reason is the same person in another role (ordered it, lived here, in its story). Fun's words here, Expert's its own. A new voice line.",
+      "cells": [{"key": "en|expert", "value": "{value} has a part in {place}'s story too, {where}."}, {"key": "pt|expert", "value": "{value} também faz parte da história de {place}, {where}."}, {"key": "en|fun", "value": "{value} again! {place} is part of that story too. Shall we visit?"}, {"key": "pt|fun", "value": "Outra vez {value}! Também aparece na história de {place}. Vamos visitar?"}],
+      "lab": [{"key": "en|expert", "value": "{value} has a part in {place}'s story too, {where}."}, {"key": "pt|expert", "value": "{value} também faz parte da história de {place}, {where}."}, {"key": "en|fun", "value": "{value} again! {place} is part of that story too. Shall we visit?"}, {"key": "pt|fun", "value": "Outra vez {value}! Também aparece na história de {place}. Vamos visitar?"}]
+    },
+    {
+      "key": "sg_era",
+      "owner": "pl:links",
+      "where": "Suggestions (round P10.7f, _4.7 §4.7): Azu's line for a linked place whose reason is the same years ({year}: the other place's year). Fun's words here, Expert's its own. A new voice line.",
+      "cells": [{"key": "en|expert", "value": "Built in the same years, around {year}: {place}, {where}."}, {"key": "pt|expert", "value": "Dos mesmos anos, por volta de {year}: {place}, {where}."}, {"key": "en|fun", "value": "{place} is just as old as this one! Shall we compare them?"}, {"key": "pt|fun", "value": "{place} tem a mesma idade! Vamos comparar?"}],
+      "lab": [{"key": "en|expert", "value": "Built in the same years, around {year}: {place}, {where}."}, {"key": "pt|expert", "value": "Dos mesmos anos, por volta de {year}: {place}, {where}."}, {"key": "en|fun", "value": "{place} is just as old as this one! Shall we compare them?"}, {"key": "pt|fun", "value": "{place} tem a mesma idade! Vamos comparar?"}]
+    },
+    {
+      "key": "sg_fate_lost",
+      "owner": "pl:links",
+      "where": "Suggestions (round P10.7f, _4.7 §4.7): Azu's line for a linked place whose reason is the 1755 fate, lost (never twice in a row, never near a Solemn scene). Fun's words here, Expert's its own. A new voice line.",
+      "cells": [{"key": "en|expert", "value": "{place} was lost in 1755 too. Would you like to see what it was like?"}, {"key": "pt|expert", "value": "Também se perdeu em 1755: {place}. Quer ver como era?"}, {"key": "en|fun", "value": "The big earthquake took {place} too. Shall we see how it looked before?"}, {"key": "pt|fun", "value": "O grande terramoto também levou {place}. Vamos ver como era antes?"}],
+      "lab": [{"key": "en|expert", "value": "{place} was lost in 1755 too. Would you like to see what it was like?"}, {"key": "pt|expert", "value": "Também se perdeu em 1755: {place}. Quer ver como era?"}, {"key": "en|fun", "value": "The big earthquake took {place} too. Shall we see how it looked before?"}, {"key": "pt|fun", "value": "O grande terramoto também levou {place}. Vamos ver como era antes?"}]
+    },
+    {
+      "key": "sg_fate_damaged",
+      "owner": "pl:links",
+      "where": "Suggestions (round P10.7f, _4.7 §4.7): Azu's line for a linked place whose reason is the 1755 fate, damaged. Fun's words here, Expert's its own. A new voice line.",
+      "cells": [{"key": "en|expert", "value": "{place} was damaged in 1755 too, but it held. Shall we see how?"}, {"key": "pt|expert", "value": "Também sofreu em 1755, mas aguentou: {place}. Quer ver como?"}, {"key": "en|fun", "value": "{place} got hurt in the earthquake too, but it stayed up!"}, {"key": "pt|fun", "value": "{place} também sofreu com o terramoto, mas aguentou-se!"}],
+      "lab": [{"key": "en|expert", "value": "{place} was damaged in 1755 too, but it held. Shall we see how?"}, {"key": "pt|expert", "value": "Também sofreu em 1755, mas aguentou: {place}. Quer ver como?"}, {"key": "en|fun", "value": "{place} got hurt in the earthquake too, but it stayed up!"}, {"key": "pt|fun", "value": "{place} também sofreu com o terramoto, mas aguentou-se!"}]
+    },
+    {
+      "key": "sg_fate_intact",
+      "owner": "pl:links",
+      "where": "Suggestions (round P10.7f, _4.7 §4.7): Azu's line for a linked place whose reason is the 1755 fate, intact. Fun's words here, Expert's its own. A new voice line.",
+      "cells": [{"key": "en|expert", "value": "{place} came through 1755 untouched too. Want to see how?"}, {"key": "pt|expert", "value": "Também atravessou 1755 sem danos: {place}. Quer ver como?"}, {"key": "en|fun", "value": "{place} was brave in the earthquake too: it didn't fall!"}, {"key": "pt|fun", "value": "{place} também foi valente no terramoto: não caiu!"}],
+      "lab": [{"key": "en|expert", "value": "{place} came through 1755 untouched too. Want to see how?"}, {"key": "pt|expert", "value": "Também atravessou 1755 sem danos: {place}. Quer ver como?"}, {"key": "en|fun", "value": "{place} was brave in the earthquake too: it didn't fall!"}, {"key": "pt|fun", "value": "{place} também foi valente no terramoto: não caiu!"}]
+    },
+    {
+      "key": "sg_today",
+      "owner": "pl:links",
+      "where": "Suggestions (round P10.7f, _4.7 §4.7): Azu's line for a linked place whose reason is both still standing today. Fun's words here, Expert's its own. A new voice line.",
+      "cells": [{"key": "en|expert", "value": "And {place}, {where}, is still standing today: you can visit it in Lisbon afterwards."}, {"key": "pt|expert", "value": "E ainda hoje existe: {place}, {where}. Pode visitar em Lisboa depois daqui."}, {"key": "en|fun", "value": "{place} is still there today! You could go and see it for real!"}, {"key": "pt|fun", "value": "{place} ainda existe! Podes lá ir ver a sério!"}],
+      "lab": [{"key": "en|expert", "value": "And {place}, {where}, is still standing today: you can visit it in Lisbon afterwards."}, {"key": "pt|expert", "value": "E ainda hoje existe: {place}, {where}. Pode visitar em Lisboa depois daqui."}, {"key": "en|fun", "value": "{place} is still there today! You could go and see it for real!"}, {"key": "pt|fun", "value": "{place} ainda existe! Podes lá ir ver a sério!"}]
+    },
+    {
+      "key": "sg_style",
+      "owner": "pl:links",
+      "where": "Suggestions (round P10.7f, _4.7 §4.7): Azu's line for a linked place whose reason is the same style ({value}). Fun's words here, Expert's its own. A new voice line.",
+      "cells": [{"key": "en|expert", "value": "If you like this {value} style, there's more of it at {place}, {where}."}, {"key": "pt|expert", "value": "Se gosta deste estilo {value}, há mais em {place}, {where}."}, {"key": "en|fun", "value": "{place} is decorated the same way! Can you spot what's alike?"}, {"key": "pt|fun", "value": "{place} tem a mesma decoração! Descobres o que é igual?"}],
+      "lab": [{"key": "en|expert", "value": "If you like this {value} style, there's more of it at {place}, {where}."}, {"key": "pt|expert", "value": "Se gosta deste estilo {value}, há mais em {place}, {where}."}, {"key": "en|fun", "value": "{place} is decorated the same way! Can you spot what's alike?"}, {"key": "pt|fun", "value": "{place} tem a mesma decoração! Descobres o que é igual?"}]
+    },
+    {
+      "key": "sg_fn",
+      "owner": "pl:links",
+      "where": "Suggestions (round P10.7f, _4.7 §4.7): Azu's line for a linked place whose reason is the same use ({phrase}: the Function term's short phrase). Fun's words here, Expert's its own. A new voice line.",
+      "cells": [{"key": "en|expert", "value": "{place}, {where}, was {phrase} too."}, {"key": "pt|expert", "value": "{place}, {where}, também era {phrase}."}, {"key": "en|fun", "value": "{place} was {phrase} too! Shall we go and see?"}, {"key": "pt|fun", "value": "{place} também era {phrase}! Vamos ver?"}],
+      "lab": [{"key": "en|expert", "value": "{place}, {where}, was {phrase} too."}, {"key": "pt|expert", "value": "{place}, {where}, também era {phrase}."}, {"key": "en|fun", "value": "{place} was {phrase} too! Shall we go and see?"}, {"key": "pt|fun", "value": "{place} também era {phrase}! Vamos ver?"}]
+    },
+    {
+      "key": "sg_category",
+      "owner": "pl:links",
+      "where": "Suggestions (round P10.7f, _4.7 §4.7): Azu's line for a linked place whose reason is the same category ({value}). Fun's words here, Expert's its own. A new voice line.",
+      "cells": [{"key": "en|expert", "value": "Also {value}: {place}, {where}."}, {"key": "pt|expert", "value": "Também {value}: {place}, {where}."}, {"key": "en|fun", "value": "Here's another one for your collection: {place}!"}, {"key": "pt|fun", "value": "Aqui está mais um para a tua coleção: {place}!"}],
+      "lab": [{"key": "en|expert", "value": "Also {value}: {place}, {where}."}, {"key": "pt|expert", "value": "Também {value}: {place}, {where}."}, {"key": "en|fun", "value": "Here's another one for your collection: {place}!"}, {"key": "pt|fun", "value": "Aqui está mais um para a tua coleção: {place}!"}]
+    },
+    {
+      "key": "sg_interest",
+      "owner": "pl:links",
+      "where": "Suggestions (round P10.7f, _4.7 §4.7): Azu's line for a linked place whose reason is an interest the visitor chose ({value}). Fun's words here, Expert's its own. A new voice line.",
+      "cells": [{"key": "en|expert", "value": "You enjoy {value}: {place}, {where}, has a story for you."}, {"key": "pt|expert", "value": "Gosta de {value}: {place}, {where}, tem uma história para si."}, {"key": "en|fun", "value": "You love {value}! {place} has something just for you!"}, {"key": "pt|fun", "value": "Adoras {value}! {place} tem uma surpresa para ti!"}],
+      "lab": [{"key": "en|expert", "value": "You enjoy {value}: {place}, {where}, has a story for you."}, {"key": "pt|expert", "value": "Gosta de {value}: {place}, {where}, tem uma história para si."}, {"key": "en|fun", "value": "You love {value}! {place} has something just for you!"}, {"key": "pt|fun", "value": "Adoras {value}! {place} tem uma surpresa para ti!"}]
+    },
+    {
+      "key": "sg_motif",
+      "owner": "pl:links",
+      "where": "Suggestions (round P10.7f, _4.7 §4.7): Azu's line for a linked place whose reason is the same motif ({value}). Fun's words here, Expert's its own. A new voice line.",
+      "cells": [{"key": "en|expert", "value": "More {value} at {place}, {where}."}, {"key": "pt|expert", "value": "Mais {value} em {place}, {where}."}, {"key": "en|fun", "value": "There are more {value} over at {place}! Can you spot them?"}, {"key": "pt|fun", "value": "Há mais {value} ali em {place}! Consegues encontrá-los?"}],
+      "lab": [{"key": "en|expert", "value": "More {value} at {place}, {where}."}, {"key": "pt|expert", "value": "Mais {value} em {place}, {where}."}, {"key": "en|fun", "value": "There are more {value} over at {place}! Can you spot them?"}, {"key": "pt|fun", "value": "Há mais {value} ali em {place}! Consegues encontrá-los?"}]
+    },
+    {
+      "key": "sg_section",
+      "owner": "pl:links",
+      "where": "Suggestions (round P10.7f, _4.7 §4.7): Azu's line for a linked place whose reason is the same part of the wall ({value}: the section's name). Fun's words here, Expert's its own. A new voice line.",
+      "cells": [{"key": "en|expert", "value": "In this same part of the wall, {value}: {place}."}, {"key": "pt|expert", "value": "Nesta mesma parte da parede, {value}: {place}."}, {"key": "en|fun", "value": "Right here, {value}, there's {place} too!"}, {"key": "pt|fun", "value": "Aqui mesmo, {value}, também há {place}!"}],
+      "lab": [{"key": "en|expert", "value": "In this same part of the wall, {value}: {place}."}, {"key": "pt|expert", "value": "Nesta mesma parte da parede, {value}: {place}."}, {"key": "en|fun", "value": "Right here, {value}, there's {place} too!"}, {"key": "pt|fun", "value": "Aqui mesmo, {value}, também há {place}!"}]
+    },
+    {
+      "key": "sg_near",
+      "owner": "pl:links",
+      "where": "Suggestions (round P10.7f, _4.7 §4.7): Azu's line for a linked place whose reason is nearness alone. Fun's words here, Expert's its own. A new voice line.",
+      "cells": [{"key": "en|expert", "value": "Right beside us: {place}. Shall we have a look?"}, {"key": "pt|expert", "value": "Mesmo ao nosso lado: {place}. Vamos espreitar?"}, {"key": "en|fun", "value": "Look, right next to us: {place}!"}, {"key": "pt|fun", "value": "Olha, mesmo ao nosso lado: {place}!"}],
+      "lab": [{"key": "en|expert", "value": "Right beside us: {place}. Shall we have a look?"}, {"key": "pt|expert", "value": "Mesmo ao nosso lado: {place}. Vamos espreitar?"}, {"key": "en|fun", "value": "Look, right next to us: {place}!"}, {"key": "pt|fun", "value": "Olha, mesmo ao nosso lado: {place}!"}]
+    },
+    {
+      "key": "sg_where_next",
+      "owner": "pl:links",
+      "where": "Suggestions: {where} under 3 m.",
+      "cells": [{"key": "en", "value": "right next door"}, {"key": "pt", "value": "mesmo aqui ao lado"}],
+      "lab": [{"key": "en", "value": "right next door"}, {"key": "pt", "value": "mesmo aqui ao lado"}]
+    },
+    {
+      "key": "sg_where_along",
+      "owner": "pl:links",
+      "where": "Suggestions: {where} under 8 m.",
+      "cells": [{"key": "en", "value": "just along the wall"}, {"key": "pt", "value": "um pouco mais adiante"}],
+      "lab": [{"key": "en", "value": "just along the wall"}, {"key": "pt", "value": "um pouco mais adiante"}]
+    },
+    {
+      "key": "sg_where_far",
+      "owner": "pl:links",
+      "where": "Suggestions: {where} further than 8 m.",
+      "cells": [{"key": "en", "value": "further along the wall"}, {"key": "pt", "value": "mais adiante na parede"}],
+      "lab": [{"key": "en", "value": "further along the wall"}, {"key": "pt", "value": "mais adiante na parede"}]
+    }
+  ]
+}

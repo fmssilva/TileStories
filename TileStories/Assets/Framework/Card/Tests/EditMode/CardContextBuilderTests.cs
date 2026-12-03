@@ -13,20 +13,15 @@ using TileStories.Wall;
 namespace TileStories.Editor.Tests
 {
     // CardContextBuilder (_3.1 15.4.2): what a card is bound with, decided once for both hosts. On the REAL LivingRoom wall (its en + pt
-    // Languages, its glossary, the framework's CardStrings.asset); expected words are read from their sources, never retyped. The hosts'
+    // Languages, its glossary, the framework's word files); expected words are read from their sources, never retyped. The hosts'
     // real cards (PoiCardSceneTests, PoiCardLanguageSceneTests, CardGalleryTests) prove the context reaches every block.
     [Category("Card")]
     public class CardContextBuilderTests
     {
-        private const string FrameworkStringsPath = FrameworkPaths.CardStrings;
-
         private static WallConfigData Wall() => TestWall.Load();
 
-        private static CardStringTable FrameworkTable() => AssetDatabase.LoadAssetAtPath<CardStringTable>(FrameworkStringsPath);
-
-        // A word of the framework table in one language, as the table itself holds it
-        private static string TableWord(string key, string lang) =>
-            FrameworkTable().Entries().First(e => e.key == key).text.First(t => t.lang == lang).value;
+        // A word of the framework's word files in one language, as the table itself holds it
+        private static string TableWord(string key, string lang) => WordKeyChecks.Framework.Get(key, lang, "expert");
 
         [Test]
         public void NeedsMediaSource_OnlyWithoutOne_OrWhenTheMediaFolderReallyChanged()
@@ -52,7 +47,7 @@ namespace TileStories.Editor.Tests
             var services = new CardServices();
             var hostParts = new BlockBindContext { Media = media, State = state, Events = events, Services = services };
 
-            var context = CardContextBuilder.Build(hostParts, lamp, wall, wall.card_settings, "pt", FrameworkTable().Entries(), null);
+            var context = CardContextBuilder.Build(hostParts, lamp, wall, wall.card_settings, "pt", WordKeyChecks.Framework);
 
             Assert.AreSame(hostParts, context, "the host's own object, completed");
             Assert.AreSame(media, context.Media, "what the host owns is kept");
@@ -71,12 +66,8 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(context.ReduceMotion, "the shipped wall moves");
 
             wall.card_settings.container.reduce_motion = true;
-            wall.card_settings.strings.Add(new CardStringEntry
-            {
-                key = CardStrings.Keys.Close,
-                text = { new LocalizedEntry { lang = "pt", value = "Sair" } },
-            });
-            var again = CardContextBuilder.Build(new BlockBindContext(), lamp, wall, wall.card_settings, "pt", FrameworkTable().Entries(), null);
+            wall.card_settings.strings.Add(new WordEntry { key = CardStrings.Keys.Close, cells = { new ScopeCell("pt", "Sair") } });
+            var again = CardContextBuilder.Build(new BlockBindContext(), lamp, wall, wall.card_settings, "pt", WordKeyChecks.Framework);
             Assert.AreEqual("Sair", again.Strings.Get(CardStrings.Keys.Close), "a wall's own wording wins over the framework's");
             Assert.IsTrue(again.ReduceMotion, "Reduce Motion reaches the card");
         }
@@ -85,7 +76,7 @@ namespace TileStories.Editor.Tests
         public void Build_WithNoSettings_ReadsTheDefaults_AndAnEnglishOnlyTextShowsOnAPortugueseCard()
         {
             var lamp = Wall().pois.First(p => p.id == "lamp");
-            var context = CardContextBuilder.Build(null, lamp, null, null, "pt", FrameworkTable().Entries(), null);
+            var context = CardContextBuilder.Build(null, lamp, null, null, "pt", WordKeyChecks.Framework);
             Assert.IsNotNull(context.Settings, "a missing settings object reads as the defaults");
             Assert.AreEqual(WallLanguageRule.Codes(new WallLanguages())[0], context.FallbackLanguage, "the default wall's first language");
             Assert.IsFalse(context.ReduceMotion);

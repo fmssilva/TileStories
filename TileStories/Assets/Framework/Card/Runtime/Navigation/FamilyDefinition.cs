@@ -4,7 +4,7 @@ namespace TileStories.Card
     // ("what do I want?" -- About, Media, Listen...). A family is a REGISTERED DEFINITION, not a string literal:
     // BlockRegistry.RegisterFamily takes one, and registering a kind whose family is not registered throws, so a
     // typo can no longer invent a family. An app registers its own family exactly like a kind, with zero
-    // Framework edits; its label key goes in the app's own string table (CardStringSources).
+    // Framework edits; its label key is a word of the app's wall (its words file).
     // IconKey and ColorToken joined at _3.2 step 6 with the elements that draw them (icon tabs, the progress map, the kind chips' dots).
     public sealed class FamilyDefinition
     {

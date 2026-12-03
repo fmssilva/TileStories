@@ -66,7 +66,6 @@
   "TileStories.Services.AppDesignSettings": "{\"theme\":{\"style\":\"\",\"mode\":\"light\",\"knobs\":[]},\"bright_light\":{\"mode\":\"auto\",\"threshold\":0.800000011920929},\"motion_reduced\":\"fade\",\"cues\":{\"haptics\":true,\"haptics_strength\":\"medium\",\"sound\":false,\"volume\":0.5,\"cues\":[{\"id\":\"tap\",\"on\":true,\"vol\":0.6000000238418579,\"hap\":\"selection\",\"snd\":\"tick\"},{\"id\":\"open\",\"on\":true,\"vol\":1.0,\"hap\":\"light\",\"snd\":\"open\"},{\"id\":\"found\",\"on\":true,\"vol\":1.0,\"hap\":\"success\",\"snd\":\"found\"},{\"id\":\"collect\",\"on\":true,\"vol\":1.0,\"hap\":\"reward\",\"snd\":\"reward\"},{\"id\":\"wrong\",\"on\":true,\"vol\":0.800000011920929,\"hap\":\"none\",\"snd\":\"hmm\"},{\"id\":\"page\",\"on\":true,\"vol\":0.699999988079071,\"hap\":\"selection\",\"snd\":\"page\"}]}}",
   "TileStories.Services.AppThemePicks": "{\"style\":\"\",\"mode\":\"light\",\"knobs\":[]}",
   "TileStories.Services.BrightLightSettings": "{\"mode\":\"auto\",\"threshold\":0.800000011920929}",
-  "TileStories.Services.CardStringEntry": "{\"key\":\"\",\"text\":[]}",
   "TileStories.Services.KnobCells": "{\"knob\":\"\",\"cells\":[]}",
   "TileStories.Services.LocalizedEntry": "{\"lang\":\"\",\"value\":\"\"}",
   "TileStories.Services.ScopeCell": "{\"key\":\"\",\"value\":\"\"}",
@@ -74,5 +73,6 @@
   "TileStories.Services.UiCue": "{\"id\":\"\",\"on\":true,\"vol\":1.0,\"hap\":\"none\",\"snd\":\"none\"}",
   "TileStories.Services.UiCueSettings": "{\"haptics\":true,\"haptics_strength\":\"medium\",\"sound\":false,\"volume\":0.5,\"cues\":[{\"id\":\"tap\",\"on\":true,\"vol\":0.6000000238418579,\"hap\":\"selection\",\"snd\":\"tick\"},{\"id\":\"open\",\"on\":true,\"vol\":1.0,\"hap\":\"light\",\"snd\":\"open\"},{\"id\":\"found\",\"on\":true,\"vol\":1.0,\"hap\":\"success\",\"snd\":\"found\"},{\"id\":\"collect\",\"on\":true,\"vol\":1.0,\"hap\":\"reward\",\"snd\":\"reward\"},{\"id\":\"wrong\",\"on\":true,\"vol\":0.800000011920929,\"hap\":\"none\",\"snd\":\"hmm\"},{\"id\":\"page\",\"on\":true,\"vol\":0.699999988079071,\"hap\":\"selection\",\"snd\":\"page\"}]}",
   "TileStories.Services.WallLanguage": "{\"code\":\"\",\"name\":\"\",\"locale\":\"\"}",
-  "TileStories.Services.WallLanguages": "{\"list\":[{\"code\":\"en\",\"name\":\"English\",\"locale\":\"\"},{\"code\":\"pt\",\"name\":\"Português (Portugal)\",\"locale\":\"\"}],\"fallback\":\"\",\"opens_in\":\"phone\",\"near\":\"use\"}"
+  "TileStories.Services.WallLanguages": "{\"list\":[{\"code\":\"en\",\"name\":\"English\",\"locale\":\"\"},{\"code\":\"pt\",\"name\":\"Português (Portugal)\",\"locale\":\"\"}],\"fallback\":\"\",\"opens_in\":\"phone\",\"near\":\"use\"}",
+  "TileStories.Services.WordEntry": "{\"key\":\"\",\"owner\":\"\",\"where\":\"\",\"cells\":[],\"lab\":[]}"
 }

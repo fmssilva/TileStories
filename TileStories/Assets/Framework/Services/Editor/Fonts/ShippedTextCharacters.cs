@@ -11,14 +11,13 @@ using TileStories.Services;
 
 namespace TileStories.Editor
 {
-    // Every character a visitor can be shown, each with one place it comes from: the base set, the framework's card string table, the
-    // app's own table, every option label of the block kinds and every string of the wall's config.json (its content). ONE list for the
+    // Every character a visitor can be shown, each with one place it comes from: the base set, every word of the framework's word
+    // files (each domain's <Domain>.words.json), every option label of the block kinds and every string of the wall's data (its
+    // content and its own wording, words/card.json). ONE list for the
     // two readers that must agree: FontAtlasBuilder, which puts these glyphs in the static atlases, and ShippedTextGlyphTests, which fails
     // naming the character and its source the day a text holds one an atlas lacks (_3.3 R12.3; the marker fonts since _3.2 step 13).
     public static class ShippedTextCharacters
     {
-        public const string FrameworkTablePath = FrameworkPaths.CardStrings;
-        public const string AppTablePath = EditorPaths.DefaultWallCardStrings;
         public const string WallDataFolder = EditorPaths.DefaultWallData;
 
         // Printable ASCII and the Portuguese letters, upper and lower case: what any marker label of a Latin / Portuguese wall may hold even
@@ -28,19 +27,27 @@ namespace TileStories.Editor
             "ÀÁÂÃÇÉÊÍÓÔÕÚÜ" +
             "àáâãçéêíóôõúü";
 
-        // The character -> where it was first met. Throws when a source is missing (a list built without it would be silently short)
-        public static Dictionary<char, string> Collect()
+        // The characters the interface's words hold that no theme face has a glyph for: signs the Lab's browser draws from a system
+        // font, each in a word of a screen Unity has not built yet. They are left out of the list (no atlas can hold them). Shrink-only:
+        // the block that builds the word's screen gives it an icon or a face that has it, and its line goes (ShippedTextGlyphTests
+        // fails on a line no word needs or a face now has).
+        public static readonly IReadOnlyDictionary<char, string> NoGlyphYet = new Dictionary<char, string>
+        {
+            ['\u2713'] = "the check mark of AppShell's st_heard: an icon when that screen is built",
+            ['\u2726'] = "the star of Guide's settings_tips_off_note: an icon when the guide's tips are built",
+            ['\u23F8'] = "the pause sign of Guide's gd_tryhow_pause: an icon when the guide's try-how is built",
+        };
+
+        // The character -> where it was first met. Throws when a source is missing (a list built without it would be silently short).
+        // interfaceWords false: what a marker's label can hold (the base set, the kinds' option labels, the wall's data), never an
+        // interface word (no screen's label is drawn in a marker font)
+        public static Dictionary<char, string> Collect(bool interfaceWords = true)
         {
             var found = new Dictionary<char, string>();
             Add(found, BaseCharacters, "the base set");
-            foreach (var (path, label) in new[] { (FrameworkTablePath, "CardStrings.asset"), (AppTablePath, "LivingRoomCardStrings.asset") })
-            {
-                var table = AssetDatabase.LoadAssetAtPath<CardStringTable>(path);
-                if (table == null) throw new InvalidOperationException("[Fonts] the string table does not load: " + path);
-                foreach (var row in table.rows)
-                    foreach (var entry in row.text)
-                        Add(found, entry.value, label + " row " + row.key + " (" + entry.lang + ")");
-            }
+            if (interfaceWords)
+                foreach (var met in WordCharacters())
+                    if (!NoGlyphYet.ContainsKey(met.Key) && !found.ContainsKey(met.Key)) found[met.Key] = met.Value;
             foreach (var kind in BlockRegistry.Shared.All)
                 foreach (var field in kind.Fields)
                     if (field.OptionLabels != null)
@@ -49,6 +56,22 @@ namespace TileStories.Editor
             var config = TileStories.Wall.AuthoringWallDataSource.LoadFolder(WallDataFolder);
             if (config == null) throw new InvalidOperationException("[Fonts] the wall's data does not load: " + WallDataFolder);
             WalkStrings(config, s => Add(found, s, "the wall's data"));
+            return found;
+        }
+
+        // Every character of every framework word file (each domain's <Domain>.words.json), with the word it was first met in
+        public static Dictionary<char, string> WordCharacters()
+        {
+            var found = new Dictionary<char, string>();
+            var wordFiles = WordImportMenu.WordFilePaths(FrameworkPaths.Framework);
+            if (wordFiles.Count == 0) throw new InvalidOperationException("[Fonts] no word file under " + FrameworkPaths.Framework);
+            foreach (string path in wordFiles)
+            {
+                var file = WordImportMenu.ReadFile(File.ReadAllText(path, System.Text.Encoding.UTF8));
+                foreach (var word in file.words)
+                    foreach (var cell in word.cells)
+                        Add(found, cell.value, Path.GetFileName(path) + " word " + word.key + " (" + cell.key + ")");
+            }
             return found;
         }
 

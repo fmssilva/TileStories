@@ -60,6 +60,7 @@ namespace TileStories.Editor
             new Dictionary<(string Family, int From), MigrationStep>
             {
                 [("wall", 1)] = WallLanguagesToRecord.Apply,
+                [("words", 1)] = WallWordsToCells.Apply,
             };
 
         // A file of the family from its version up to the family's
@@ -113,6 +114,43 @@ namespace TileStories.Editor
         }
     }
 
+    // words 1 -> 2: the wall's own wording becomes word entries (WordEntry): each `{key, text: [{lang, value}]}` of `strings` ->
+    // `{key, cells: [{key: lang, value}]}`, in the list's order; an empty value writes no cell
+    public static class WallWordsToCells
+    {
+        public static JsonObject Apply(JsonObject doc, string family, MigrationContext context)
+        {
+            var output = new JsonObject();
+            foreach (var member in doc.Members)
+            {
+                if (member.Key != "strings" || !(member.Value is JsonArray rows)) { output.Set(member.Key, member.Value); continue; }
+                var words = new JsonArray();
+                foreach (var row in rows.Items.OfType<JsonObject>())
+                {
+                    var word = new JsonObject();
+                    foreach (var field in row.Members)
+                    {
+                        if (field.Key != "text" || !(field.Value is JsonArray texts)) { word.Set(field.Key, field.Value); continue; }
+                        var cells = new JsonArray();
+                        foreach (var text in texts.Items.OfType<JsonObject>())
+                        {
+                            string lang = (text.Get("lang") as JsonString)?.Value ?? "", value = (text.Get("value") as JsonString)?.Value ?? "";
+                            if (lang == "" || value.Trim() == "") continue;
+                            var cell = new JsonObject();
+                            cell.Set("key", new JsonString(lang));
+                            cell.Set("value", new JsonString(value));
+                            cells.Items.Add(cell);
+                        }
+                        word.Set("cells", cells);
+                    }
+                    words.Items.Add(word);
+                }
+                output.Set("strings", words);
+            }
+            return output;
+        }
+    }
+
     // v1 -> v2: every localized list [{lang, value}] becomes cells (Lab src/core/scope.js): content words one cell per Language x
     // Audience ("en|fun"), each audience given the value it showed; Language-only lists one cell per language ("en"). The cells follow
     // the wall's languages, then any other language in the list (sorted); an empty value writes no cell. Plain-string names and
@@ -129,7 +167,6 @@ namespace TileStories.Editor
             [(typeof(BlockFieldValue), "asset_by_language")] = false,
             [(typeof(BlockItemFieldValue), "asset_by_language")] = false,
             [(typeof(CategoryStyleEntry), "label_by_language")] = false,
-            [(typeof(CardStringEntry), "text")] = false,
         };
 
         // One file of the family at v1 -> the same file at v2 (a MigrationStep)

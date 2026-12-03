@@ -1,0 +1,916 @@
+{
+  "words": [
+    {
+      "key": "close",
+      "en": "Close",
+      "pt": "Fechar"
+    },
+    {
+      "key": "fun_fact_label",
+      "en": "Did you know?",
+      "pt": "Sabia que?"
+    },
+    {
+      "key": "fun_fact_hint",
+      "en": "Tap to reveal",
+      "pt": "Toque para ver"
+    },
+    {
+      "key": "status_heading",
+      "en": "Condition",
+      "pt": "Estado"
+    },
+    {
+      "key": "status_unknown_mark",
+      "en": "?",
+      "pt": "?"
+    },
+    {
+      "key": "status_unknown",
+      "en": "Not assessed",
+      "pt": "Não avaliado"
+    },
+    {
+      "key": "status_percent",
+      "en": "{0}% damaged",
+      "pt": "{0}% danificado"
+    },
+    {
+      "key": "sources_heading",
+      "en": "Sources",
+      "pt": "Fontes"
+    },
+    {
+      "key": "sources_verified",
+      "en": "Verified",
+      "pt": "Verificado"
+    },
+    {
+      "key": "sources_draft",
+      "en": "Draft",
+      "pt": "Rascunho"
+    },
+    {
+      "key": "timeline_now",
+      "en": "Now",
+      "pt": "Hoje"
+    },
+    {
+      "key": "story_chapter_of",
+      "en": "Chapter {0} of {1}",
+      "pt": "Capítulo {0} de {1}"
+    },
+    {
+      "key": "story_previous",
+      "en": "Previous",
+      "pt": "Anterior"
+    },
+    {
+      "key": "story_next",
+      "en": "Next",
+      "pt": "Seguinte"
+    },
+    {
+      "key": "compare_heading",
+      "en": "Side by side",
+      "pt": "Lado a lado"
+    },
+    {
+      "key": "media_unavailable",
+      "en": "Picture unavailable",
+      "pt": "Imagem indisponível"
+    },
+    {
+      "key": "header_then",
+      "en": "Then",
+      "pt": "Antes"
+    },
+    {
+      "key": "header_now",
+      "en": "Now",
+      "pt": "Hoje"
+    },
+    {
+      "key": "before_label",
+      "en": "Before",
+      "pt": "Antes"
+    },
+    {
+      "key": "after_label",
+      "en": "After",
+      "pt": "Depois"
+    },
+    {
+      "key": "gallery_name",
+      "en": "Gallery",
+      "pt": "Galeria"
+    },
+    {
+      "key": "gallery_count",
+      "en": "{0} pictures",
+      "pt": "{0} imagens"
+    },
+    {
+      "key": "page_back",
+      "en": "Back to the card",
+      "pt": "Voltar ao cartão"
+    },
+    {
+      "key": "page_previous",
+      "en": "Previous",
+      "pt": "Anterior"
+    },
+    {
+      "key": "page_next",
+      "en": "Next",
+      "pt": "Seguinte"
+    },
+    {
+      "key": "zoom_hint",
+      "en": "Pinch to zoom in",
+      "pt": "Afaste os dedos para ampliar"
+    },
+    {
+      "key": "hotspot_hint",
+      "en": "Tap a spot to read about it",
+      "pt": "Toque num ponto para saber mais"
+    },
+    {
+      "key": "wall_locator_heading",
+      "en": "On this wall",
+      "pt": "Nesta parede"
+    },
+    {
+      "key": "wall_locator_you",
+      "en": "You are here",
+      "pt": "Está aqui"
+    },
+    {
+      "key": "today_map_heading",
+      "en": "Where it is today",
+      "pt": "Onde fica hoje"
+    },
+    {
+      "key": "today_map_directions",
+      "en": "Directions",
+      "pt": "Como chegar"
+    },
+    {
+      "key": "today_map_then",
+      "en": "On the wall",
+      "pt": "Na parede"
+    },
+    {
+      "key": "today_map_now",
+      "en": "Today",
+      "pt": "Hoje"
+    },
+    {
+      "key": "today_map_coordinates",
+      "en": "{0}, {1}",
+      "pt": "{0}, {1}"
+    },
+    {
+      "key": "related_heading",
+      "en": "Related",
+      "pt": "Relacionado"
+    },
+    {
+      "key": "knowledge_check_heading",
+      "en": "Test yourself",
+      "pt": "Teste-se"
+    },
+    {
+      "key": "knowledge_question_of",
+      "en": "Question {0} of {1}",
+      "pt": "Pergunta {0} de {1}"
+    },
+    {
+      "key": "knowledge_correct",
+      "en": "Correct!",
+      "pt": "Certo!"
+    },
+    {
+      "key": "knowledge_wrong",
+      "en": "Actually...",
+      "pt": "Na verdade..."
+    },
+    {
+      "key": "knowledge_true",
+      "en": "True",
+      "pt": "Verdadeiro"
+    },
+    {
+      "key": "knowledge_false",
+      "en": "False",
+      "pt": "Falso"
+    },
+    {
+      "key": "knowledge_swipe_hint",
+      "en": "Swipe right for true, left for false",
+      "pt": "Deslize para a direita se for verdadeiro, para a esquerda se for falso"
+    },
+    {
+      "key": "knowledge_previous",
+      "en": "Previous question",
+      "pt": "Pergunta anterior"
+    },
+    {
+      "key": "knowledge_next",
+      "en": "Next question",
+      "pt": "Pergunta seguinte"
+    },
+    {
+      "key": "feedback_thumbs_question",
+      "en": "Was this useful?",
+      "pt": "Foi útil?"
+    },
+    {
+      "key": "feedback_stars_question",
+      "en": "How would you rate this?",
+      "pt": "Como avalia isto?"
+    },
+    {
+      "key": "feedback_thumb_up",
+      "en": "Helpful",
+      "pt": "Útil"
+    },
+    {
+      "key": "feedback_thumb_down",
+      "en": "Not helpful",
+      "pt": "Pouco útil"
+    },
+    {
+      "key": "feedback_star",
+      "en": "{0} of {1} stars",
+      "pt": "{0} de {1} estrelas"
+    },
+    {
+      "key": "feedback_thanks",
+      "en": "Thank you for your feedback",
+      "pt": "Obrigado pelo seu comentário"
+    },
+    {
+      "key": "poll_your_choice",
+      "en": "Your choice",
+      "pt": "A sua escolha"
+    },
+    {
+      "key": "poll_thanks",
+      "en": "Thank you for voting",
+      "pt": "Obrigado pelo seu voto"
+    },
+    {
+      "key": "poll_percent",
+      "en": "{0}%",
+      "pt": "{0}%"
+    },
+    {
+      "key": "collect_heading",
+      "en": "Your story",
+      "pt": "A sua história"
+    },
+    {
+      "key": "collect_add",
+      "en": "Add to my story",
+      "pt": "Adicionar à minha história"
+    },
+    {
+      "key": "collect_collected",
+      "en": "In your story",
+      "pt": "Na sua história"
+    },
+    {
+      "key": "collect_progress",
+      "en": "{0} of {1} collected",
+      "pt": "{0} de {1} recolhidos"
+    },
+    {
+      "key": "dialogue_continue",
+      "en": "Continue",
+      "pt": "Continuar"
+    },
+    {
+      "key": "dialogue_again",
+      "en": "Start again",
+      "pt": "Recomeçar"
+    },
+    {
+      "key": "dialogue_you",
+      "en": "You",
+      "pt": "Você"
+    },
+    {
+      "key": "show_on_wall_button",
+      "en": "Show me where it is",
+      "pt": "Mostra-me onde fica"
+    },
+    {
+      "key": "show_on_wall_nearby",
+      "en": "Also nearby",
+      "pt": "Também perto"
+    },
+    {
+      "key": "locate_label",
+      "en": "Find it on the wall",
+      "pt": "Encontra-o na parede"
+    },
+    {
+      "key": "open_block_button",
+      "en": "Go to this part",
+      "pt": "Ir para esta parte"
+    },
+    {
+      "key": "audio_play",
+      "en": "Play",
+      "pt": "Reproduzir"
+    },
+    {
+      "key": "audio_pause",
+      "en": "Pause",
+      "pt": "Pausar"
+    },
+    {
+      "key": "audio_speed",
+      "en": "Playback speed",
+      "pt": "Velocidade de reprodução"
+    },
+    {
+      "key": "audio_captions",
+      "en": "Captions",
+      "pt": "Legendas"
+    },
+    {
+      "key": "audio_seek",
+      "en": "Position in the audio",
+      "pt": "Posição no áudio"
+    },
+    {
+      "key": "audio_queued",
+      "en": "Up next",
+      "pt": "A seguir"
+    },
+    {
+      "key": "audio_unavailable",
+      "en": "Audio unavailable",
+      "pt": "Áudio indisponível"
+    },
+    {
+      "key": "mini_player_open",
+      "en": "Open the card",
+      "pt": "Abrir o cartão"
+    },
+    {
+      "key": "mini_player_stop",
+      "en": "Stop",
+      "pt": "Parar"
+    },
+    {
+      "key": "video_full_screen",
+      "en": "Full screen",
+      "pt": "Ecrã inteiro"
+    },
+    {
+      "key": "video_unavailable",
+      "en": "Video unavailable",
+      "pt": "Vídeo indisponível"
+    },
+    {
+      "key": "video_chapters",
+      "en": "Chapters",
+      "pt": "Capítulos"
+    },
+    {
+      "key": "model_3d_hint",
+      "en": "Drag to rotate, pinch to zoom",
+      "pt": "Arraste para rodar, afaste os dedos para ampliar"
+    },
+    {
+      "key": "model_3d_loading",
+      "en": "Loading...",
+      "pt": "A carregar..."
+    },
+    {
+      "key": "panorama_360_drag_hint",
+      "en": "Drag to look around, pinch to zoom",
+      "pt": "Arraste para olhar à volta, afaste os dedos para ampliar"
+    },
+    {
+      "key": "panorama_360_gyro_hint",
+      "en": "Move your phone to look around",
+      "pt": "Mova o telemóvel para olhar à volta"
+    },
+    {
+      "key": "panorama_360_loading",
+      "en": "Loading...",
+      "pt": "A carregar..."
+    },
+    {
+      "key": "place_in_ar_button",
+      "en": "See it here in 3D",
+      "pt": "Ver aqui em 3D"
+    },
+    {
+      "key": "place_in_ar_remove",
+      "en": "Remove from room",
+      "pt": "Remover da sala"
+    },
+    {
+      "key": "place_in_ar_placed",
+      "en": "Placed by the wall",
+      "pt": "Colocado junto à parede"
+    },
+    {
+      "key": "place_in_ar_not_localised",
+      "en": "Point the camera at the wall first, then place it.",
+      "pt": "Aponta primeiro a câmara para a parede e depois coloca-o."
+    },
+    {
+      "key": "language_switch",
+      "en": "Language",
+      "pt": "Idioma"
+    },
+    {
+      "key": "visitor_settings",
+      "en": "Card settings",
+      "pt": "Definições do cartão"
+    },
+    {
+      "key": "settings_appearance",
+      "en": "Appearance",
+      "pt": "Aspeto"
+    },
+    {
+      "key": "mode_light",
+      "en": "Light",
+      "pt": "Claro"
+    },
+    {
+      "key": "mode_dark",
+      "en": "Dark",
+      "pt": "Escuro"
+    },
+    {
+      "key": "family_about",
+      "en": "About",
+      "pt": "Sobre"
+    },
+    {
+      "key": "family_media",
+      "en": "Media",
+      "pt": "Média"
+    },
+    {
+      "key": "family_guides",
+      "en": "Listen",
+      "pt": "Ouvir"
+    },
+    {
+      "key": "family_stories",
+      "en": "Stories",
+      "pt": "Histórias"
+    },
+    {
+      "key": "family_ar",
+      "en": "In AR",
+      "pt": "Em RA"
+    },
+    {
+      "key": "family_play",
+      "en": "Play",
+      "pt": "Jogar"
+    },
+    {
+      "key": "family_visit",
+      "en": "Visit",
+      "pt": "Visitar"
+    },
+    {
+      "key": "family_community",
+      "en": "Community",
+      "pt": "Comunidade"
+    },
+    {
+      "key": "family_navigation",
+      "en": "Navigation",
+      "pt": "Navegação"
+    },
+    {
+      "key": "family_meta",
+      "en": "Sources",
+      "pt": "Fontes"
+    },
+    {
+      "key": "format_read",
+      "en": "Read",
+      "pt": "Ler"
+    },
+    {
+      "key": "format_look",
+      "en": "Look",
+      "pt": "Ver"
+    },
+    {
+      "key": "format_watch",
+      "en": "Watch",
+      "pt": "Assistir"
+    },
+    {
+      "key": "format_listen",
+      "en": "Listen",
+      "pt": "Ouvir"
+    },
+    {
+      "key": "format_model",
+      "en": "Immersive",
+      "pt": "Imersivo"
+    },
+    {
+      "key": "format_interact",
+      "en": "Interact",
+      "pt": "Interagir"
+    },
+    {
+      "key": "kind_header",
+      "en": "Title",
+      "pt": "Título"
+    },
+    {
+      "key": "kind_status",
+      "en": "Condition",
+      "pt": "Estado"
+    },
+    {
+      "key": "kind_quick_facts",
+      "en": "Quick facts",
+      "pt": "Factos rápidos"
+    },
+    {
+      "key": "kind_rich_text",
+      "en": "Text",
+      "pt": "Texto"
+    },
+    {
+      "key": "kind_fun_fact",
+      "en": "Fun fact",
+      "pt": "Curiosidade"
+    },
+    {
+      "key": "kind_pull_quote",
+      "en": "Quote",
+      "pt": "Citação"
+    },
+    {
+      "key": "kind_process_steps",
+      "en": "Steps",
+      "pt": "Passos"
+    },
+    {
+      "key": "kind_swatches",
+      "en": "Colours",
+      "pt": "Cores"
+    },
+    {
+      "key": "kind_actions",
+      "en": "Actions",
+      "pt": "Ações"
+    },
+    {
+      "key": "kind_gallery",
+      "en": "Gallery",
+      "pt": "Galeria"
+    },
+    {
+      "key": "kind_before_after",
+      "en": "Before and after",
+      "pt": "Antes e depois"
+    },
+    {
+      "key": "kind_zoom_image",
+      "en": "Detail",
+      "pt": "Detalhe"
+    },
+    {
+      "key": "kind_hotspot_image",
+      "en": "Hotspots",
+      "pt": "Destaques"
+    },
+    {
+      "key": "kind_video",
+      "en": "Video",
+      "pt": "Vídeo"
+    },
+    {
+      "key": "kind_model_3d",
+      "en": "3D model",
+      "pt": "Modelo 3D"
+    },
+    {
+      "key": "kind_panorama_360",
+      "en": "360 view",
+      "pt": "Vista 360"
+    },
+    {
+      "key": "kind_audio_guide",
+      "en": "Audio guide",
+      "pt": "Audioguia"
+    },
+    {
+      "key": "kind_timeline",
+      "en": "Timeline",
+      "pt": "Cronologia"
+    },
+    {
+      "key": "kind_person",
+      "en": "People",
+      "pt": "Pessoas"
+    },
+    {
+      "key": "kind_story_chapters",
+      "en": "Chapters",
+      "pt": "Capítulos"
+    },
+    {
+      "key": "kind_compare_points",
+      "en": "Compare",
+      "pt": "Comparar"
+    },
+    {
+      "key": "kind_dialogue",
+      "en": "Dialogue",
+      "pt": "Diálogo"
+    },
+    {
+      "key": "kind_show_on_wall",
+      "en": "On the wall",
+      "pt": "Na parede"
+    },
+    {
+      "key": "kind_place_in_ar",
+      "en": "Place in AR",
+      "pt": "Colocar em RA"
+    },
+    {
+      "key": "kind_knowledge_check",
+      "en": "Quiz",
+      "pt": "Questionário"
+    },
+    {
+      "key": "kind_poll",
+      "en": "Poll",
+      "pt": "Sondagem"
+    },
+    {
+      "key": "kind_collect",
+      "en": "Collect",
+      "pt": "Colecionar"
+    },
+    {
+      "key": "kind_practical_info",
+      "en": "Practical info",
+      "pt": "Informações práticas"
+    },
+    {
+      "key": "kind_wall_locator",
+      "en": "Where it is",
+      "pt": "Onde fica"
+    },
+    {
+      "key": "kind_today_map",
+      "en": "Map today",
+      "pt": "Mapa atual"
+    },
+    {
+      "key": "kind_related",
+      "en": "Related",
+      "pt": "Relacionados"
+    },
+    {
+      "key": "kind_feedback",
+      "en": "Feedback",
+      "pt": "Opinião"
+    },
+    {
+      "key": "kind_nav_contents",
+      "en": "Contents",
+      "pt": "Índice"
+    },
+    {
+      "key": "kind_sources",
+      "en": "Sources",
+      "pt": "Fontes"
+    },
+    {
+      "key": "kind_story",
+      "en": "Story",
+      "pt": "História"
+    },
+    {
+      "key": "open_row_story",
+      "en": "Read the story",
+      "pt": "Ler a história"
+    },
+    {
+      "key": "open_row_meta",
+      "en": "{0} · {1}",
+      "pt": "{0} · {1}"
+    },
+    {
+      "key": "media_badge",
+      "en": "{0} · {1}",
+      "pt": "{0} · {1}"
+    },
+    {
+      "key": "nav_more",
+      "en": "More",
+      "pt": "Mais"
+    },
+    {
+      "key": "nav_next_up",
+      "en": "Up next",
+      "pt": "A seguir"
+    },
+    {
+      "key": "nav_next_up_position",
+      "en": "{0} of {1}",
+      "pt": "{0} de {1}"
+    },
+    {
+      "key": "nav_next_button",
+      "en": "Next",
+      "pt": "Seguinte"
+    },
+    {
+      "key": "nav_next_up_done",
+      "en": "You have reached the end",
+      "pt": "Chegou ao fim"
+    },
+    {
+      "key": "nav_menu",
+      "en": "Contents",
+      "pt": "Índice"
+    },
+    {
+      "key": "placed_model_remove",
+      "en": "Remove",
+      "pt": "Remover"
+    },
+    {
+      "key": "placed_model_other",
+      "en": "{0} is placed by the wall",
+      "pt": "{0} está junto à parede"
+    },
+    {
+      "key": "nav_contents_minutes",
+      "en": "{0} min",
+      "pt": "{0} min"
+    },
+    {
+      "key": "nav_contents_read",
+      "en": "Read",
+      "pt": "Lido"
+    },
+    {
+      "key": "nav_contents_section_read",
+      "en": "{0} of {1} read",
+      "pt": "{0} de {1} lidos"
+    },
+    {
+      "key": "compact_meta",
+      "en": "{0} · {1}",
+      "pt": "{0} · {1}"
+    },
+    {
+      "key": "compact_open",
+      "en": "Open",
+      "pt": "Abrir"
+    },
+    {
+      "key": "compact_close",
+      "en": "Close",
+      "pt": "Fechar"
+    },
+    {
+      "key": "full_view_open",
+      "en": "Open in full view",
+      "pt": "Abrir em ecrã inteiro"
+    },
+    {
+      "key": "nav_pager_position",
+      "en": "{0} of {1}",
+      "pt": "{0} de {1}"
+    },
+    {
+      "key": "nav_pager_previous",
+      "en": "Previous section",
+      "pt": "Secção anterior"
+    },
+    {
+      "key": "nav_pager_next",
+      "en": "Next section",
+      "pt": "Secção seguinte"
+    },
+    {
+      "key": "nav_facet_up_to",
+      "en": "Up to {0} min",
+      "pt": "Até {0} min"
+    },
+    {
+      "key": "nav_facet_no_headphones",
+      "en": "No headphones",
+      "pt": "Sem auscultadores"
+    },
+    {
+      "key": "nav_facet_no_camera",
+      "en": "No camera",
+      "pt": "Sem câmara"
+    },
+    {
+      "key": "nav_facet_no_network",
+      "en": "No network",
+      "pt": "Sem rede"
+    },
+    {
+      "key": "nav_facet_clear",
+      "en": "Clear",
+      "pt": "Limpar"
+    },
+    {
+      "key": "hero_listen",
+      "en": "Listen, {0}",
+      "pt": "Ouvir, {0}"
+    },
+    {
+      "key": "facts_category",
+      "en": "Category",
+      "pt": "Categoria"
+    },
+    {
+      "key": "section_opener_block",
+      "en": "{0} block",
+      "pt": "{0} bloco"
+    },
+    {
+      "key": "section_opener_blocks",
+      "en": "{0} blocks",
+      "pt": "{0} blocos"
+    },
+    {
+      "key": "time_open",
+      "en": "Through time",
+      "pt": "Através do tempo"
+    },
+    {
+      "key": "time_home",
+      "en": "As painted",
+      "pt": "Como foi pintada"
+    },
+    {
+      "key": "time_done",
+      "en": "Done",
+      "pt": "Pronto"
+    },
+    {
+      "key": "time_chip",
+      "en": "In {0}",
+      "pt": "Em {0}"
+    },
+    {
+      "key": "time_chip_back",
+      "en": "Back to the wall as painted",
+      "pt": "Voltar à parede como foi pintada"
+    },
+    {
+      "key": "mascot_called",
+      "en": "Azu",
+      "pt": "Azu"
+    }
+  ],
+  "app": [
+    {
+      "key": "living_room_object_credit_card",
+      "en": "Credit card",
+      "pt": "Cartão de crédito"
+    },
+    {
+      "key": "living_room_object_two_euro_coin",
+      "en": "2 euro coin",
+      "pt": "Moeda de 2 euros"
+    },
+    {
+      "key": "living_room_object_smartphone",
+      "en": "Smartphone",
+      "pt": "Telemóvel"
+    },
+    {
+      "key": "living_room_object_sheet_a4",
+      "en": "A4 sheet",
+      "pt": "Folha A4"
+    },
+    {
+      "key": "living_room_kind_size_comparison",
+      "en": "Size",
+      "pt": "Tamanho"
+    }
+  ]
+}

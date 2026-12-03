@@ -47,14 +47,16 @@ namespace TileStories.Editor.Tests
             StringAssert.Contains("terms", e.Message);
         }
 
-        // Each family's version from the one table: the wall at 2 (its languages' record), every other config family at 1
+        // Each family's version from the one table: the wall at 2 (its languages' record), the words at 2 (word entries), every other
+        // config family at 1
         [Test]
         public void EveryConfigFamily_HasItsOwnVersion_FromTheTable()
         {
             foreach (var family in WallRegistrations.ConfigFamilies)
                 Assert.AreEqual(WallRegistrations.VersionOf(family.Id), family.Version, family.Id);
             Assert.AreEqual(2, WallRegistrations.VersionOf("wall"));
-            CollectionAssert.AreEqual(new[] { 1 }, WallRegistrations.ConfigFamilies.Where(f => f.Id != "wall").Select(f => f.Version).Distinct().ToList(), "no other family is bumped");
+            Assert.AreEqual(2, WallRegistrations.VersionOf("words"));
+            CollectionAssert.AreEqual(new[] { 1 }, WallRegistrations.ConfigFamilies.Where(f => f.Id != "wall" && f.Id != "words").Select(f => f.Version).Distinct().ToList(), "no other family is bumped");
             Assert.Throws<ArgumentException>(() => WallRegistrations.VersionOf("nobody"), "a family the table does not hold has no version");
         }
 
@@ -69,6 +71,24 @@ namespace TileStories.Editor.Tests
             var none = WallDataMigrator.Migrate((JsonObject)JsonTree.Parse("{\"format\": \"wall\", \"version\": 1, \"wall_id\": \"w\"}"), "wall", 1, 2);
             Assert.IsNull(none.Get("langs"), "no languages: the framework's two, no key");
             Assert.AreEqual(2, WallDataStore.VersionOf(none));
+        }
+
+        // words 1 -> 2 (the registered step): each `{key, text: [{lang, value}]}` becomes a word entry `{key, cells: [{key: lang,
+        // value}]}`; an empty value writes no cell; the record reads it back
+        [Test]
+        public void TheWallsWords_V1ToV2_IsTheFrozenFixture_ByteForByte_AndTheRecordReadsIt()
+        {
+            string v1 = File.ReadAllText(Path.Combine(Fixtures, "words_v1.json"));
+            string v2 = File.ReadAllText(Path.Combine(Fixtures, "words_v2.json"));
+            var migrated = WallDataMigrator.Migrate((JsonObject)JsonTree.Parse(v1), "words", 1, 2);
+            Assert.AreEqual(v2, JsonTree.Canonical(migrated));
+            StringAssert.DoesNotContain("\"lang\"", v2, "no v1 entry is left");
+            StringAssert.DoesNotContain("\"text\"", v2);
+            var words = UnityEngine.JsonUtility.FromJson<TileStories.Services.WordFile>("{\"words\":" + ((JsonArray)migrated.Get("strings")).ToCompact() + "}").words;
+            CollectionAssert.AreEqual(new[] { "close", "fun_fact_label", "living_room_object_smartphone" }, words.Select(w => w.key).ToArray());
+            CollectionAssert.AreEqual(new[] { "en=Dismiss", "pt=Sair" }, words[0].cells.Select(c => c.key + "=" + c.value).ToArray());
+            CollectionAssert.AreEqual(new[] { "pt=Sabia?" }, words[1].cells.Select(c => c.key + "=" + c.value).ToArray(), "the empty English value writes no cell");
+            CollectionAssert.IsEmpty(words[2].cells, "a row with no text keeps its key and no cell");
         }
 
         // A family runs its own steps, in order, each stamping its version; another family's step is never run

@@ -15,7 +15,7 @@ namespace TileStories.Wall
         // WallDataMigrator)
         private static readonly Dictionary<string, int> Versions = new Dictionary<string, int>
         {
-            ["wall"] = 2, ["markers"] = 1, ["card"] = 1, ["card-library"] = 1, ["terms"] = 1, ["words"] = 1, ["guide"] = 1,
+            ["wall"] = 2, ["markers"] = 1, ["card"] = 1, ["card-library"] = 1, ["terms"] = 1, ["words"] = 2, ["guide"] = 1,
             [WallDataFileMap.AppDesignFamily] = 1, [WallDataFileMap.PlaceFamily] = 1,
         };
 

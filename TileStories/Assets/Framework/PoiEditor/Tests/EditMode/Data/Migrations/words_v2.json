@@ -1,0 +1,32 @@
+{
+  "format": "words",
+  "version": 2,
+  "strings": [
+    {
+      "cells": [
+        {
+          "key": "en",
+          "value": "Dismiss"
+        },
+        {
+          "key": "pt",
+          "value": "Sair"
+        }
+      ],
+      "key": "close"
+    },
+    {
+      "cells": [
+        {
+          "key": "pt",
+          "value": "Sabia?"
+        }
+      ],
+      "key": "fun_fact_label"
+    },
+    {
+      "cells": [],
+      "key": "living_room_object_smartphone"
+    }
+  ]
+}

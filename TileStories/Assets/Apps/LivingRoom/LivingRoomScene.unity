@@ -785,7 +785,6 @@ MonoBehaviour:
   - {fileID: 7433441132597879392, guid: 87110c145da2f4345bfa6c06fdfabac5, type: 3}
   - {fileID: 7433441132597879392, guid: ad386b5fac7aaf049b33f35673a6a231, type: 3}
   searchUI: {fileID: 2115570486}
-  strings: {fileID: 11400000, guid: d7a0473454ee7e24588c88b2d1b18b1f, type: 2}
 --- !u!114 &732977953
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1706,7 +1705,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: TileStories.Guide::TileStories.Guide.TourStepVoice
   document: {fileID: 1604849443}
   wallSession: {fileID: 961549858}
-  words: {fileID: 11400000, guid: d7a0473454ee7e24588c88b2d1b18b1f, type: 2}
   styleSheet: {fileID: 7433441132597879392, guid: c4ee6b71942ebd144af5d515984fc07d, type: 3}
   voiceSource: {fileID: 1604849442}
 --- !u!82 &1604849442
@@ -2712,7 +2710,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: TileStories.WallTime::TileStories.WallTime.TimeControlView
   document: {fileID: 2135745106}
   wallSession: {fileID: 961549858}
-  words: {fileID: 11400000, guid: d7a0473454ee7e24588c88b2d1b18b1f, type: 2}
   styleSheet: {fileID: 7433441132597879392, guid: 95b4f85723569cc46b14fc63e3445f90, type: 3}
 --- !u!114 &2135745106
 MonoBehaviour:

@@ -25,14 +25,33 @@ namespace TileStories.Editor.Tests
             FrameworkPaths.MarkerFontRobotoBold,
         };
 
-        private static Dictionary<char, string> Shipped()
+        private static Dictionary<char, string> Shipped(bool interfaceWords = true)
         {
-            var characters = ShippedTextCharacters.Collect();
+            var characters = ShippedTextCharacters.Collect(interfaceWords);
             // - the walk really read Portuguese: a test that collected ASCII only would pass on any font
             Assert.IsTrue(characters.ContainsKey('ç') && characters.ContainsKey('ã'),
                 "precondition: the shipped text holds Portuguese (a c-cedilla and an a-tilde)");
-            Assert.Greater(characters.Count, ShippedTextCharacters.BaseCharacters.Length, "precondition: the shipped text adds characters beyond the base set");
+            if (interfaceWords)
+                Assert.Greater(characters.Count, ShippedTextCharacters.BaseCharacters.Length, "precondition: the shipped text adds characters beyond the base set");
             return characters;
+        }
+
+        // The signs no theme face has (ShippedTextCharacters.NoGlyphYet) are a shrink-only list: each is still in a word, and still in
+        // no theme face; a line whose word is gone, or whose sign a face now has, fails here
+        [Test]
+        public void TheSignsWithNoGlyphYet_AreStillInAWord_AndStillInNoThemeFace()
+        {
+            var words = ShippedTextCharacters.WordCharacters();
+            Assert.Greater(words.Count, ShippedTextCharacters.BaseCharacters.Length / 2, "precondition: the word files were read");
+            var faces = FontAtlasBuilder.SourceFonts().Select(AssetDatabase.LoadAssetAtPath<Font>).Where(f => f != null).ToList();
+            Assert.IsNotEmpty(faces, "precondition: the theme's faces load");
+            foreach (var sign in ShippedTextCharacters.NoGlyphYet)
+            {
+                string name = "U+" + ((int)sign.Key).ToString("X4") + " (" + sign.Value + ")";
+                Assert.IsTrue(words.ContainsKey(sign.Key), name + ": no word holds it any more: remove its line");
+                Assert.IsFalse(faces.Any(f => FontAtlasBuilder.FaceHas(f, sign.Key)), name + ": a theme face has it now: remove its line");
+                Assert.IsFalse(ShippedTextCharacters.Collect().ContainsKey(sign.Key), name + ": left out of the list");
+            }
         }
 
         // Every shipped character `inFont` lacks, as "'x' (U+0078, from <source>)"
@@ -45,7 +64,8 @@ namespace TileStories.Editor.Tests
         [Test]
         public void EveryShippedCharacter_IsInBothMarkerFonts_AndBothAreStatic()
         {
-            var characters = Shipped();
+            // - what a marker's label can hold: no interface word is drawn in a marker font
+            var characters = Shipped(interfaceWords: false);
             foreach (string path in MarkerFontPaths)
             {
                 var font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(path);

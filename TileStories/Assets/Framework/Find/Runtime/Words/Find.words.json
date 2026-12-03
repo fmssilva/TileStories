@@ -1,0 +1,371 @@
+{
+  "format": "words",
+  "version": 1,
+  "domain": "Find",
+  "words": [
+    {
+      "key": "search_box",
+      "owner": "g:10s",
+      "where": "The search box's placeholder.",
+      "cells": [{"key": "en", "value": "Search"}, {"key": "pt", "value": "Pesquisar"}],
+      "lab": [{"key": "en", "value": "Search"}, {"key": "pt", "value": "Pesquisar"}]
+    },
+    {
+      "key": "search_filters",
+      "owner": "g:10f",
+      "where": "The Filters button (its count is added after it).",
+      "cells": [{"key": "en", "value": "Filters"}, {"key": "pt", "value": "Filtros"}],
+      "lab": [{"key": "en", "value": "Filters"}, {"key": "pt", "value": "Filtros"}]
+    },
+    {
+      "key": "search_filters_name",
+      "owner": "g:10f",
+      "where": "The Filters button's name for screen readers.",
+      "cells": [{"key": "en", "value": "Show filters"}, {"key": "pt", "value": "Mostrar filtros"}],
+      "lab": [{"key": "en", "value": "Show filters"}, {"key": "pt", "value": "Mostrar filtros"}]
+    },
+    {
+      "key": "main_ask_q",
+      "owner": "g:10s",
+      "where": "The search's last row: the question handed to the guide ({0}: the words typed; {name} the mascot's name).",
+      "cells": [{"key": "en", "value": "Ask {name}: “{0}”"}, {"key": "pt", "value": "Perguntar ao {name}: “{0}”"}],
+      "lab": [{"key": "en", "value": "Ask {name}: “{0}”"}, {"key": "pt", "value": "Perguntar ao {name}: “{0}”"}]
+    },
+    {
+      "key": "main_ask_line",
+      "owner": "g:10s",
+      "where": "Under the search's Ask row: the guide's line (round P10.7b; Fun's here, Expert's in its cell), said the first time the row shows in a visit. A new voice line.",
+      "cells": [{"key": "en|expert", "value": "Not a place? Ask me about anything you see."}, {"key": "pt|expert", "value": "Não é um lugar? Pergunte-me sobre o que estiver a ver."}, {"key": "en|fun", "value": "Not a place? Ask me, and I'll tell you all about what you see!"}, {"key": "pt|fun", "value": "Não é um lugar? Pergunta-me, e eu conto-te tudo sobre o que vês!"}],
+      "lab": [{"key": "en|expert", "value": "Not a place? Ask me about anything you see."}, {"key": "pt|expert", "value": "Não é um lugar? Pergunte-me sobre o que estiver a ver."}, {"key": "en|fun", "value": "Not a place? Ask me, and I'll tell you all about what you see!"}, {"key": "pt|fun", "value": "Não é um lugar? Pergunta-me, e eu conto-te tudo sobre o que vês!"}]
+    },
+    {
+      "key": "find_rows",
+      "owner": "g:10s",
+      "where": "The suggestions' name for screen readers (the popup under the search field).",
+      "cells": [{"key": "en", "value": "Suggestions"}, {"key": "pt", "value": "Sugestões"}],
+      "lab": [{"key": "en", "value": "Suggestions"}, {"key": "pt", "value": "Sugestões"}]
+    },
+    {
+      "key": "find_none",
+      "owner": "g:10s",
+      "where": "Nothing on the wall matches the words typed: the guide's line (round P10.7b), said the first time it shows in a visit; then Did you mean and the Ask row. A new voice line.",
+      "cells": [{"key": "en|expert", "value": "Nothing on the wall goes by that name. Try a church or the river, or ask me."}, {"key": "pt|expert", "value": "Nada na parede tem esse nome. Experimente uma igreja ou o rio, ou pergunte-me."}, {"key": "en|fun", "value": "Hmm, I can't find that on the wall. Try a church or the river, or ask me!"}, {"key": "pt|fun", "value": "Hum, não encontro isso na parede. Experimenta uma igreja ou o rio, ou pergunta-me!"}],
+      "lab": [{"key": "en|expert", "value": "Nothing on the wall goes by that name. Try a church or the river, or ask me."}, {"key": "pt|expert", "value": "Nada na parede tem esse nome. Experimente uma igreja ou o rio, ou pergunte-me."}, {"key": "en|fun", "value": "Hmm, I can't find that on the wall. Try a church or the river, or ask me!"}, {"key": "pt|fun", "value": "Hum, não encontro isso na parede. Experimenta uma igreja ou o rio, ou pergunta-me!"}]
+    },
+    {
+      "key": "find_mean",
+      "owner": "g:10s",
+      "where": "Above the one row the typo rule finds when nothing matches exactly.",
+      "cells": [{"key": "en|expert", "value": "Did you mean…"}, {"key": "pt|expert", "value": "Queria dizer…"}, {"key": "en|fun", "value": "Did you mean…"}, {"key": "pt|fun", "value": "Querias dizer…"}],
+      "lab": [{"key": "en|expert", "value": "Did you mean…"}, {"key": "pt|expert", "value": "Queria dizer…"}, {"key": "en|fun", "value": "Did you mean…"}, {"key": "pt|fun", "value": "Querias dizer…"}]
+    },
+    {
+      "key": "find_recent_t",
+      "owner": "g:10s",
+      "where": "The field focused and empty: the visitor's last searches and places (Expert; Fun has none).",
+      "cells": [{"key": "en", "value": "Recent"}, {"key": "pt", "value": "Recentes"}],
+      "lab": [{"key": "en", "value": "Recent"}, {"key": "pt", "value": "Recentes"}]
+    },
+    {
+      "key": "find_recent_empty",
+      "owner": "g:10s",
+      "where": "Recent, with nothing in it yet (Expert): the guide's line (round P10.7b), said the first time it shows in a visit. A new voice line.",
+      "cells": [{"key": "en|expert", "value": "Your searches will wait here, so you can return to a place in one tap."}, {"key": "pt|expert", "value": "As suas pesquisas ficam aqui, para voltar a um lugar com um só toque."}, {"key": "en|fun", "value": "Your searches will wait for you here, so you can find a place again in one tap."}, {"key": "pt|fun", "value": "As tuas pesquisas ficam aqui à tua espera, para voltares a um lugar com um só toque."}],
+      "lab": [{"key": "en|expert", "value": "Your searches will wait here, so you can return to a place in one tap."}, {"key": "pt|expert", "value": "As suas pesquisas ficam aqui, para voltar a um lugar com um só toque."}, {"key": "en|fun", "value": "Your searches will wait for you here, so you can find a place again in one tap."}, {"key": "pt|fun", "value": "As tuas pesquisas ficam aqui à tua espera, para voltares a um lugar com um só toque."}]
+    },
+    {
+      "key": "find_recent_rm",
+      "owner": "g:10s",
+      "where": "A recent entry's ✕, for screen readers ({0}: the search or the place).",
+      "cells": [{"key": "en", "value": "Remove {0} from Recent"}, {"key": "pt", "value": "Tirar {0} dos recentes"}],
+      "lab": [{"key": "en", "value": "Remove {0} from Recent"}, {"key": "pt", "value": "Tirar {0} dos recentes"}]
+    },
+    {
+      "key": "find_near_t",
+      "owner": "g:10s",
+      "where": "The field focused and empty, with the camera: the places nearest the visitor.",
+      "cells": [{"key": "en", "value": "Near you"}, {"key": "pt", "value": "Aqui perto"}],
+      "lab": [{"key": "en", "value": "Near you"}, {"key": "pt", "value": "Aqui perto"}]
+    },
+    {
+      "key": "find_high_t",
+      "owner": "g:10s",
+      "where": "The field focused and empty, without the camera: the wall's most important places.",
+      "cells": [{"key": "en", "value": "Highlights"}, {"key": "pt", "value": "Destaques"}],
+      "lab": [{"key": "en", "value": "Highlights"}, {"key": "pt", "value": "Destaques"}]
+    },
+    {
+      "key": "find_section_line",
+      "owner": "g:10s",
+      "where": "Under a section found by its name ({0}: its places).",
+      "cells": [{"key": "en", "value": "A section of the wall · {0} places"}, {"key": "pt", "value": "Uma secção da parede · {0} lugares"}],
+      "lab": [{"key": "en", "value": "A section of the wall · {0} places"}, {"key": "pt", "value": "Uma secção da parede · {0} lugares"}]
+    },
+    {
+      "key": "find_detail_line",
+      "owner": "g:10s",
+      "where": "Under a detail of the hunt found by its name ({0}: its section).",
+      "cells": [{"key": "en", "value": "A detail · {0}"}, {"key": "pt", "value": "Um pormenor · {0}"}],
+      "lab": [{"key": "en", "value": "A detail · {0}"}, {"key": "pt", "value": "Um pormenor · {0}"}]
+    },
+    {
+      "key": "find_map_slide",
+      "owner": "g:10s",
+      "where": "The search map's caption, the field empty (round P10.7c): the strip at the panel's foot opens the loupe.",
+      "cells": [{"key": "en|expert", "value": "Slide along the map to look closer"}, {"key": "pt|expert", "value": "Deslize no mapa para ver de perto"}, {"key": "en|fun", "value": "Slide along the map to look closer"}, {"key": "pt|fun", "value": "Desliza no mapa para ver de perto"}],
+      "lab": [{"key": "en|expert", "value": "Slide along the map to look closer"}, {"key": "pt|expert", "value": "Deslize no mapa para ver de perto"}, {"key": "en|fun", "value": "Slide along the map to look closer"}, {"key": "pt|fun", "value": "Desliza no mapa para ver de perto"}]
+    },
+    {
+      "key": "find_map_hits",
+      "owner": "g:10s",
+      "where": "The search map's caption while the visitor types ({0}: the places found, lit on the map).",
+      "cells": [{"key": "en", "value": "{0} on the map"}, {"key": "pt", "value": "{0} no mapa"}],
+      "lab": [{"key": "en", "value": "{0} on the map"}, {"key": "pt", "value": "{0} no mapa"}]
+    },
+    {
+      "key": "find_map_aria",
+      "owner": "g:10s",
+      "where": "The strip for screen readers: one adjustable element ({0}: the places found).",
+      "cells": [{"key": "en|expert", "value": "Wall map, {0} found. Double-tap to open the magnifier."}, {"key": "pt|expert", "value": "Mapa da parede, {0} encontrados. Toque duas vezes para abrir a lupa."}, {"key": "en|fun", "value": "Wall map, {0} found. Double-tap to open the magnifier."}, {"key": "pt|fun", "value": "Mapa da parede, {0} encontrados. Toca duas vezes para abrir a lupa."}],
+      "lab": [{"key": "en|expert", "value": "Wall map, {0} found. Double-tap to open the magnifier."}, {"key": "pt|expert", "value": "Mapa da parede, {0} encontrados. Toque duas vezes para abrir a lupa."}, {"key": "en|fun", "value": "Wall map, {0} found. Double-tap to open the magnifier."}, {"key": "pt|fun", "value": "Mapa da parede, {0} encontrados. Toca duas vezes para abrir a lupa."}]
+    },
+    {
+      "key": "find_map_empty",
+      "owner": "g:10s",
+      "where": "The strip for screen readers: a section with no place.",
+      "cells": [{"key": "en", "value": "no places here"}, {"key": "pt", "value": "nenhum lugar aqui"}],
+      "lab": [{"key": "en", "value": "no places here"}, {"key": "pt", "value": "nenhum lugar aqui"}]
+    },
+    {
+      "key": "find_sec_filter",
+      "owner": "g:10s",
+      "where": "A chapter's number on the map, for screen readers ({0}: the section): it filters to that section.",
+      "cells": [{"key": "en", "value": "Show only {0}"}, {"key": "pt", "value": "Mostrar só {0}"}],
+      "lab": [{"key": "en", "value": "Show only {0}"}, {"key": "pt", "value": "Mostrar só {0}"}]
+    },
+    {
+      "key": "find_loupe_aria",
+      "owner": "g:10s",
+      "where": "The loupe for screen readers ({0}: the section at its centre).",
+      "cells": [{"key": "en", "value": "Magnifier: {0}"}, {"key": "pt", "value": "Lupa: {0}"}],
+      "lab": [{"key": "en", "value": "Magnifier: {0}"}, {"key": "pt", "value": "Lupa: {0}"}]
+    },
+    {
+      "key": "find_loupe_in",
+      "owner": "g:10s",
+      "where": "The loupe's + button.",
+      "cells": [{"key": "en", "value": "Zoom in"}, {"key": "pt", "value": "Aproximar"}],
+      "lab": [{"key": "en", "value": "Zoom in"}, {"key": "pt", "value": "Aproximar"}]
+    },
+    {
+      "key": "find_loupe_out",
+      "owner": "g:10s",
+      "where": "The loupe's − button.",
+      "cells": [{"key": "en", "value": "Zoom out"}, {"key": "pt", "value": "Afastar"}],
+      "lab": [{"key": "en", "value": "Zoom out"}, {"key": "pt", "value": "Afastar"}]
+    },
+    {
+      "key": "find_loupe_close",
+      "owner": "g:10s",
+      "where": "The loupe's ✕.",
+      "cells": [{"key": "en", "value": "Close the magnifier"}, {"key": "pt", "value": "Fechar a lupa"}],
+      "lab": [{"key": "en", "value": "Close the magnifier"}, {"key": "pt", "value": "Fechar a lupa"}]
+    },
+    {
+      "key": "find_loupe_cluster",
+      "owner": "g:10s",
+      "where": "A cluster in the loupe ({0}: its places closer than a fingertip): a tap zooms in on them.",
+      "cells": [{"key": "en", "value": "{0} places close together: zoom in"}, {"key": "pt", "value": "{0} lugares muito juntos: aproximar"}],
+      "lab": [{"key": "en", "value": "{0} places close together: zoom in"}, {"key": "pt", "value": "{0} lugares muito juntos: aproximar"}]
+    },
+    {
+      "key": "find_loupe_m",
+      "owner": "g:10s",
+      "where": "Expert's metre ticks along the loupe's lower edge ({0}: metres from the wall's left end).",
+      "cells": [{"key": "en", "value": "{0} m"}, {"key": "pt", "value": "{0} m"}],
+      "lab": [{"key": "en", "value": "{0} m"}, {"key": "pt", "value": "{0} m"}]
+    },
+    {
+      "key": "find_pill_rm",
+      "owner": "g:10s",
+      "where": "The filter's ✕ (the pill in the field, a section's chip), for screen readers ({0}: what the filter keeps).",
+      "cells": [{"key": "en|expert", "value": "Remove the filter: {0}"}, {"key": "pt|expert", "value": "Retirar o filtro: {0}"}, {"key": "en|fun", "value": "Remove the filter: {0}"}, {"key": "pt|fun", "value": "Tirar o filtro: {0}"}],
+      "lab": [{"key": "en|expert", "value": "Remove the filter: {0}"}, {"key": "pt|expert", "value": "Retirar o filtro: {0}"}, {"key": "en|fun", "value": "Remove the filter: {0}"}, {"key": "pt|fun", "value": "Tirar o filtro: {0}"}]
+    },
+    {
+      "key": "find_none_filter",
+      "owner": "g:10s",
+      "where": "The filters leave no place for the words typed (or none at all): the guide's line (round P10.7c), said the first time it shows in a visit. A new voice line.",
+      "cells": [{"key": "en|expert", "value": "Nothing matches with these filters on. Tap All to search the whole wall."}, {"key": "pt|expert", "value": "Nada corresponde com estes filtros. Toque em Todos para procurar em toda a parede."}, {"key": "en|fun", "value": "Nothing like that with these filters on. Tap All, and we'll look all over the wall!"}, {"key": "pt|fun", "value": "Nada assim com estes filtros. Toca em Todos, e procuramos pela parede toda!"}],
+      "lab": [{"key": "en|expert", "value": "Nothing matches with these filters on. Tap All to search the whole wall."}, {"key": "pt|expert", "value": "Nada corresponde com estes filtros. Toque em Todos para procurar em toda a parede."}, {"key": "en|fun", "value": "Nothing like that with these filters on. Tap All, and we'll look all over the wall!"}, {"key": "pt|fun", "value": "Nada assim com estes filtros. Toca em Todos, e procuramos pela parede toda!"}]
+    },
+    {
+      "key": "find_loupe_hint",
+      "owner": "g:10s",
+      "where": "The search map's caption, the first time it shows in a visit: the guide's hint (round P10.7c). A new voice line.",
+      "cells": [{"key": "en|expert", "value": "Slide your finger along the little map to look closer at any part of the wall."}, {"key": "pt|expert", "value": "Deslize o dedo pelo pequeno mapa para ver de perto qualquer parte da parede."}, {"key": "en|fun", "value": "Slide your finger along the little map, and I'll show you that bit up close!"}, {"key": "pt|fun", "value": "Desliza o dedo pelo mapinha, e eu mostro-te esse pedaço bem de perto!"}],
+      "lab": [{"key": "en|expert", "value": "Slide your finger along the little map to look closer at any part of the wall."}, {"key": "pt|expert", "value": "Deslize o dedo pelo pequeno mapa para ver de perto qualquer parte da parede."}, {"key": "en|fun", "value": "Slide your finger along the little map, and I'll show you that bit up close!"}, {"key": "pt|fun", "value": "Desliza o dedo pelo mapinha, e eu mostro-te esse pedaço bem de perto!"}]
+    },
+    {
+      "key": "find_hint",
+      "owner": "g:10s",
+      "where": "Search during a game (round P10.7e, S8): the warm row in place of a game's answer the visitor typed; a tap gives the game's next hint. Said the first time it shows in a visit. A new voice line.",
+      "cells": [{"key": "en|expert", "value": "That one is part of the game. Would you like a clue?"}, {"key": "pt|expert", "value": "Esse faz parte do jogo. Quer uma pista?"}, {"key": "en|fun", "value": "Shh, that's one we're hunting! Want a little hint?"}, {"key": "pt|fun", "value": "Chiu, esse é um dos que andamos a procurar! Queres uma pista?"}],
+      "lab": [{"key": "en|expert", "value": "That one is part of the game. Would you like a clue?"}, {"key": "pt|expert", "value": "Esse faz parte do jogo. Quer uma pista?"}, {"key": "en|fun", "value": "Shh, that's one we're hunting! Want a little hint?"}, {"key": "pt|fun", "value": "Chiu, esse é um dos que andamos a procurar! Queres uma pista?"}]
+    },
+    {
+      "key": "find_mic",
+      "owner": "g:10s",
+      "where": "The search field's microphone (round P10.7e, S9): its name for screen readers.",
+      "cells": [{"key": "en|expert", "value": "Search by voice"}, {"key": "pt|expert", "value": "Pesquisar por voz"}, {"key": "en|fun", "value": "Say what you're looking for"}, {"key": "pt|fun", "value": "Diz o que procuras"}],
+      "lab": [{"key": "en|expert", "value": "Search by voice"}, {"key": "pt|expert", "value": "Pesquisar por voz"}, {"key": "en|fun", "value": "Say what you're looking for"}, {"key": "pt|fun", "value": "Diz o que procuras"}]
+    },
+    {
+      "key": "find_mic_listen",
+      "owner": "g:10s",
+      "where": "The search field's placeholder while the microphone listens.",
+      "cells": [{"key": "en|expert", "value": "Listening…"}, {"key": "pt|expert", "value": "A ouvir…"}, {"key": "en|fun", "value": "I'm listening…"}, {"key": "pt|fun", "value": "Estou a ouvir…"}],
+      "lab": [{"key": "en|expert", "value": "Listening…"}, {"key": "pt|expert", "value": "A ouvir…"}, {"key": "en|fun", "value": "I'm listening…"}, {"key": "pt|fun", "value": "Estou a ouvir…"}]
+    },
+    {
+      "key": "find_mic_none",
+      "owner": "g:10s",
+      "where": "Under the field when the phone's microphone cannot listen (blocked or missing): typing still works.",
+      "cells": [{"key": "en|expert", "value": "The microphone is not available. You can type instead."}, {"key": "pt|expert", "value": "O microfone não está disponível. Pode escrever."}, {"key": "en|fun", "value": "The microphone can't listen right now. You can type instead!"}, {"key": "pt|fun", "value": "O microfone não pode ouvir agora. Podes escrever!"}],
+      "lab": [{"key": "en|expert", "value": "The microphone is not available. You can type instead."}, {"key": "pt|expert", "value": "O microfone não está disponível. Pode escrever."}, {"key": "en|fun", "value": "The microphone can't listen right now. You can type instead!"}, {"key": "pt|fun", "value": "O microfone não pode ouvir agora. Podes escrever!"}]
+    },
+    {
+      "key": "find_det_eye",
+      "owner": "g:10s",
+      "where": "A detail's summary card (round P10.7e, S8): its eyebrow ({0}: the section it is in).",
+      "cells": [{"key": "en", "value": "A detail · {0}"}, {"key": "pt", "value": "Um detalhe · {0}"}],
+      "lab": [{"key": "en", "value": "A detail · {0}"}, {"key": "pt", "value": "Um detalhe · {0}"}]
+    },
+    {
+      "key": "find_det_show",
+      "owner": "g:10s",
+      "where": "A detail's summary card: the button that turns the camera to the detail and makes it glint.",
+      "cells": [{"key": "en|expert", "value": "Show me"}, {"key": "pt|expert", "value": "Mostrar"}, {"key": "en|fun", "value": "Show me"}, {"key": "pt|fun", "value": "Mostra-me"}],
+      "lab": [{"key": "en|expert", "value": "Show me"}, {"key": "pt|expert", "value": "Mostrar"}, {"key": "en|fun", "value": "Show me"}, {"key": "pt|fun", "value": "Mostra-me"}]
+    },
+    {
+      "key": "find_det_shown",
+      "owner": "g:10s",
+      "where": "A detail's summary card: the guide's line as the detail glints after Show me. A new voice line.",
+      "cells": [{"key": "en|expert", "value": "Here it is, where the tiles glint."}, {"key": "pt|expert", "value": "Aqui está, onde os azulejos brilham."}, {"key": "en|fun", "value": "There it is, sparkling! Can you see it?"}, {"key": "pt|fun", "value": "Ali está, a brilhar! Consegues vê-lo?"}],
+      "lab": [{"key": "en|expert", "value": "Here it is, where the tiles glint."}, {"key": "pt|expert", "value": "Aqui está, onde os azulejos brilham."}, {"key": "en|fun", "value": "There it is, sparkling! Can you see it?"}, {"key": "pt|fun", "value": "Ali está, a brilhar! Consegues vê-lo?"}]
+    },
+    {
+      "key": "find_filters",
+      "owner": "g:10s",
+      "where": "Explore's filter button and the filter sheet's title (round P10.7e, _4.7 §6.6).",
+      "cells": [{"key": "en", "value": "Filters"}, {"key": "pt", "value": "Filtros"}],
+      "lab": [{"key": "en", "value": "Filters"}, {"key": "pt", "value": "Filtros"}]
+    },
+    {
+      "key": "find_sheet_cats",
+      "owner": "g:10s",
+      "where": "The filter sheet: the categories (what a place is: Marker Config › 2.1).",
+      "cells": [{"key": "en", "value": "What it is"}, {"key": "pt", "value": "O que é"}],
+      "lab": [{"key": "en", "value": "What it is"}, {"key": "pt", "value": "O que é"}]
+    },
+    {
+      "key": "find_sheet_ints",
+      "owner": "g:10s",
+      "where": "The filter sheet: the interests (what the visitor cares about: Languages & Terms › Terms, kind Interest).",
+      "cells": [{"key": "en|expert", "value": "Interests"}, {"key": "pt|expert", "value": "Interesses"}, {"key": "en|fun", "value": "What you love"}, {"key": "pt|fun", "value": "O que adoras"}],
+      "lab": [{"key": "en|expert", "value": "Interests"}, {"key": "pt|expert", "value": "Interesses"}, {"key": "en|fun", "value": "What you love"}, {"key": "pt|fun", "value": "O que adoras"}]
+    },
+    {
+      "key": "find_sheet_fates",
+      "owner": "g:10s",
+      "where": "The filter sheet: the 1755 fate (read from each place's condition, Marker Config › 2.4).",
+      "cells": [{"key": "en", "value": "In the 1755 earthquake"}, {"key": "pt", "value": "No terramoto de 1755"}],
+      "lab": [{"key": "en", "value": "In the 1755 earthquake"}, {"key": "pt", "value": "No terramoto de 1755"}]
+    },
+    {
+      "key": "find_fate_lost",
+      "owner": "g:10s",
+      "where": "The 1755 fate: the condition scale's last step.",
+      "cells": [{"key": "en", "value": "Lost"}, {"key": "pt", "value": "Perdido"}],
+      "lab": [{"key": "en", "value": "Lost"}, {"key": "pt", "value": "Perdido"}]
+    },
+    {
+      "key": "find_fate_damaged",
+      "owner": "g:10s",
+      "where": "The 1755 fate: every step between the first and the last.",
+      "cells": [{"key": "en", "value": "Damaged"}, {"key": "pt", "value": "Danificado"}],
+      "lab": [{"key": "en", "value": "Damaged"}, {"key": "pt", "value": "Danificado"}]
+    },
+    {
+      "key": "find_fate_survived",
+      "owner": "g:10s",
+      "where": "The 1755 fate: the condition scale's first step.",
+      "cells": [{"key": "en", "value": "Survived"}, {"key": "pt", "value": "Sobreviveu"}],
+      "lab": [{"key": "en", "value": "Survived"}, {"key": "pt", "value": "Sobreviveu"}]
+    },
+    {
+      "key": "find_sheet_today",
+      "owner": "g:10s",
+      "where": "The filter sheet (round P10.7f): whether a place still stands in the city today (its Today, Places › 3.3.1).",
+      "cells": [{"key": "en", "value": "Today"}, {"key": "pt", "value": "Hoje"}],
+      "lab": [{"key": "en", "value": "Today"}, {"key": "pt", "value": "Hoje"}]
+    },
+    {
+      "key": "find_today_standing",
+      "owner": "g:10s",
+      "where": "The filter sheet's Today chip: the places still standing (Today: Standing).",
+      "cells": [{"key": "en", "value": "Still standing"}, {"key": "pt", "value": "Ainda de pé"}],
+      "lab": [{"key": "en", "value": "Still standing"}, {"key": "pt", "value": "Ainda de pé"}]
+    },
+    {
+      "key": "find_sheet_show",
+      "owner": "g:10s",
+      "where": "The filter sheet's button ({0}: the places that pass).",
+      "cells": [{"key": "en", "value": "Show {0} places"}, {"key": "pt", "value": "Mostrar {0} lugares"}],
+      "lab": [{"key": "en", "value": "Show {0} places"}, {"key": "pt", "value": "Mostrar {0} lugares"}]
+    },
+    {
+      "key": "find_sheet_clear",
+      "owner": "g:10s",
+      "where": "The filter sheet: every filter off.",
+      "cells": [{"key": "en", "value": "Clear all"}, {"key": "pt", "value": "Limpar tudo"}],
+      "lab": [{"key": "en", "value": "Clear all"}, {"key": "pt", "value": "Limpar tudo"}]
+    },
+    {
+      "key": "find_count",
+      "owner": "g:10s",
+      "where": "The live region: how many places the words find ({0}).",
+      "cells": [{"key": "en", "value": "{0} places"}, {"key": "pt", "value": "{0} lugares"}],
+      "lab": [{"key": "en", "value": "{0} places"}, {"key": "pt", "value": "{0} lugares"}]
+    },
+    {
+      "key": "find_count_1",
+      "owner": "g:10s",
+      "where": "The live region: one place found.",
+      "cells": [{"key": "en", "value": "1 place"}, {"key": "pt", "value": "1 lugar"}],
+      "lab": [{"key": "en", "value": "1 place"}, {"key": "pt", "value": "1 lugar"}]
+    },
+    {
+      "key": "find_count_any",
+      "owner": "g:10s",
+      "where": "The live region: results that are not places (sections, details: {0}).",
+      "cells": [{"key": "en", "value": "{0} results"}, {"key": "pt", "value": "{0} resultados"}],
+      "lab": [{"key": "en", "value": "{0} results"}, {"key": "pt", "value": "{0} resultados"}]
+    },
+    {
+      "key": "find_in_list",
+      "owner": "g:10s",
+      "where": "The live region, after the places found: how many of them are in My list ({0}).",
+      "cells": [{"key": "en", "value": "{0} already in the list."}, {"key": "pt", "value": "{0} já na lista."}],
+      "lab": [{"key": "en", "value": "{0} already in the list."}, {"key": "pt", "value": "{0} já na lista."}]
+    },
+    {
+      "key": "find_live_near",
+      "owner": "g:10s",
+      "where": "The live region, the field focused and empty ({0}: the places shown).",
+      "cells": [{"key": "en", "value": "{0} places near you"}, {"key": "pt", "value": "{0} lugares aqui perto"}],
+      "lab": [{"key": "en", "value": "{0} places near you"}, {"key": "pt", "value": "{0} lugares aqui perto"}]
+    }
+  ]
+}

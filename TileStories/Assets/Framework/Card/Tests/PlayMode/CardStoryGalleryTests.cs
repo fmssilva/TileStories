@@ -284,7 +284,7 @@ namespace TileStories.Tests
             var block = poi.card.blocks.Single(b => b.kind == BuiltInBlocks.StoryKind);
             int minutes = ElementRules.Minutes(ElementScope.Of(poi, block, BlockRegistry.Shared), ElementRegistry.Shared, "en", "en");
             Assert.Greater(minutes, 0, "precondition: the story has words to count");
-            var strings = new CardStrings(_harness.StringTable.Entries(), _harness.StringSources.Entries(), null, "en", "en");
+            var strings = new CardStrings(_harness.Words, "en", _harness.Audience);
             string time = string.Format(strings.Get(CardStrings.Keys.NavContentsMinutes), minutes);
             return string.Format(strings.Get(CardStrings.Keys.OpenRowMeta), strings.Get(CardStrings.Keys.OpenRowStory), time);
         }

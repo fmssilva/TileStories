@@ -336,7 +336,7 @@ namespace TileStories.Tests
             yield return Push(c =>
             {
                 c.card_settings.container.half_max_ratio = CardContainerSettings.HalfMaxRatioMin;
-                c.card_settings.strings.Add(new CardStringEntry { key = CardStrings.Keys.Close, text = new List<LocalizedEntry> { new() { lang = "en", value = "Dismiss" } } });
+                c.card_settings.strings.Add(new WordEntry { key = CardStrings.Keys.Close, cells = { new ScopeCell("en", "Dismiss") } });
                 c.card_settings.kinds.Add(new BlockKindSetting { kind = "quick_facts", enabled = false });
             });
             Assert.AreEqual("Dismiss", Sheet.CloseButton.tooltip, "the wall's Card Texts wording reached the close button");

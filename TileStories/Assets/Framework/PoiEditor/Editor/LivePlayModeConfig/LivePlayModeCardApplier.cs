@@ -28,6 +28,11 @@ namespace TileStories.Editor
         }
 
         // Hand the running wall its own copy so it can never mutate the authoring config
-        public void Apply(WallSession session, WallConfigData configCopy) => CardHost.Of(session).ApplyCardSettings(configCopy);
+        public void Apply(WallSession session, WallConfigData configCopy)
+        {
+            CardHost.Of(session).ApplyCardSettings(configCopy);
+            // - the wall's own wording arrived with the settings: every label's reader (AppWords) reads the new list
+            TileStories.AppShell.AppWordsHost.UseWall(session);
+        }
     }
 }

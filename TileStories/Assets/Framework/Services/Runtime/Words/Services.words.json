@@ -1,0 +1,203 @@
+{
+  "format": "words",
+  "version": 1,
+  "domain": "Services",
+  "words": [
+    {
+      "key": "media_unavailable",
+      "owner": "eg:Media",
+      "where": "The frame of a picture whose file cannot be shown (missing, or not a picture the card may use).",
+      "cells": [{"key": "en", "value": "Picture unavailable"}, {"key": "pt", "value": "Imagem indisponível"}],
+      "lab": [{"key": "en", "value": "Picture unavailable"}, {"key": "pt", "value": "Imagem indisponível"}]
+    },
+    {
+      "key": "viewer_position",
+      "owner": "s5viewer",
+      "where": "The counter in the picture viewer ({0} = this picture, {1} = how many).",
+      "cells": [{"key": "en", "value": "{0} of {1}"}, {"key": "pt", "value": "{0} de {1}"}],
+      "lab": [{"key": "en", "value": "{0} of {1}"}, {"key": "pt", "value": "{0} de {1}"}]
+    },
+    {
+      "key": "recon_label",
+      "owner": "ap:c:recon",
+      "where": "The Reconstruction label on a reconstruction's picture or model (EU AI Act Art. 50).",
+      "cells": [{"key": "en", "value": "Reconstruction"}, {"key": "pt", "value": "Reconstituição"}],
+      "lab": [{"key": "en", "value": "Reconstruction"}, {"key": "pt", "value": "Reconstituição"}]
+    },
+    {
+      "key": "recon_ai",
+      "owner": "ap:c:recon",
+      "where": "The AI mark beside the label when AI took part.",
+      "cells": [{"key": "en", "value": "AI"}, {"key": "pt", "value": "IA"}],
+      "lab": [{"key": "en", "value": "AI"}, {"key": "pt", "value": "IA"}]
+    },
+    {
+      "key": "anim_label",
+      "owner": "ap:c:recon",
+      "where": "The label on an AI file that brings the real wall to life (a living panel; EU AI Act Art. 50(4), call 115 e).",
+      "cells": [{"key": "en", "value": "Animated with AI"}, {"key": "pt", "value": "Animado com IA"}],
+      "lab": [{"key": "en", "value": "Animated with AI"}, {"key": "pt", "value": "Animado com IA"}]
+    },
+    {
+      "key": "howknow_title",
+      "owner": "ap:c:recon",
+      "where": "How we know: the sheet's title, and the label's name for screen readers.",
+      "cells": [{"key": "en", "value": "How we know"}, {"key": "pt", "value": "Como sabemos"}],
+      "lab": [{"key": "en", "value": "How we know"}, {"key": "pt", "value": "Como sabemos"}]
+    },
+    {
+      "key": "howknow_sure",
+      "owner": "ap:c:recon",
+      "where": "How we know: the question that shows how sure we are, on demand.",
+      "cells": [{"key": "en", "value": "How sure are we?"}, {"key": "pt", "value": "Até que ponto temos a certeza?"}],
+      "lab": [{"key": "en", "value": "How sure are we?"}, {"key": "pt", "value": "Até que ponto temos a certeza?"}]
+    },
+    {
+      "key": "howknow_sure_high",
+      "owner": "ap:c:recon",
+      "where": "How sure: high.",
+      "cells": [{"key": "en", "value": "Very sure: the records agree."}, {"key": "pt", "value": "Muito seguros: os registos concordam."}],
+      "lab": [{"key": "en", "value": "Very sure: the records agree."}, {"key": "pt", "value": "Muito seguros: os registos concordam."}]
+    },
+    {
+      "key": "howknow_sure_medium",
+      "owner": "ap:c:recon",
+      "where": "How sure: medium.",
+      "cells": [{"key": "en", "value": "Fairly sure: some details are worked out from other records."}, {"key": "pt", "value": "Razoavelmente seguros: alguns pormenores vêm de outros registos."}],
+      "lab": [{"key": "en", "value": "Fairly sure: some details are worked out from other records."}, {"key": "pt", "value": "Razoavelmente seguros: alguns pormenores vêm de outros registos."}]
+    },
+    {
+      "key": "howknow_sure_low",
+      "owner": "ap:c:recon",
+      "where": "How sure: low.",
+      "cells": [{"key": "en", "value": "Not sure yet: a stand-in or a first sketch."}, {"key": "pt", "value": "Ainda pouco seguros: um substituto ou um primeiro esboço."}],
+      "lab": [{"key": "en", "value": "Not sure yet: a stand-in or a first sketch."}, {"key": "pt", "value": "Ainda pouco seguros: um substituto ou um primeiro esboço."}]
+    },
+    {
+      "key": "howknow_source",
+      "owner": "ap:c:recon",
+      "where": "How we know: the source line's word.",
+      "cells": [{"key": "en", "value": "Source"}, {"key": "pt", "value": "Fonte"}],
+      "lab": [{"key": "en", "value": "Source"}, {"key": "pt", "value": "Fonte"}]
+    },
+    {
+      "key": "howknow_ai",
+      "owner": "ap:c:recon",
+      "where": "How we know: the AI record's word.",
+      "cells": [{"key": "en", "value": "Made with AI"}, {"key": "pt", "value": "Feito com IA"}],
+      "lab": [{"key": "en", "value": "Made with AI"}, {"key": "pt", "value": "Feito com IA"}]
+    },
+    {
+      "key": "howknow_close",
+      "owner": "ap:c:recon",
+      "where": "How we know: its close button.",
+      "cells": [{"key": "en", "value": "Close"}, {"key": "pt", "value": "Fechar"}],
+      "lab": [{"key": "en", "value": "Close"}, {"key": "pt", "value": "Fechar"}]
+    },
+    {
+      "key": "howknow_with",
+      "owner": "ap:c:recon",
+      "where": "How we know: the credits of the files the scene plays with it (the fall made from a photo: round P9.4).",
+      "cells": [{"key": "en", "value": "Its pictures"}, {"key": "pt", "value": "As suas imagens"}],
+      "lab": [{"key": "en", "value": "Its pictures"}, {"key": "pt", "value": "As suas imagens"}]
+    },
+    {
+      "key": "power_saver",
+      "owner": "pol:perf",
+      "where": "The dock's line when the phone's battery saver turns on (round L2e), said once.",
+      "cells": [{"key": "en", "value": "Battery saver is on: lighter effects, same visit"}, {"key": "pt", "value": "Poupança de bateria ligada: efeitos mais leves, a mesma visita"}],
+      "lab": [{"key": "en", "value": "Battery saver is on: lighter effects, same visit"}, {"key": "pt", "value": "Poupança de bateria ligada: efeitos mais leves, a mesma visita"}]
+    },
+    {
+      "key": "net_off_line",
+      "owner": "pol:net",
+      "where": "The offline banner's line over the wall (its title: Loading and states' You're offline).",
+      "cells": [{"key": "en", "value": "Everything on your phone still works. What you send goes later."}, {"key": "pt", "value": "Tudo o que está no telemóvel continua a funcionar. O que enviar segue mais tarde."}],
+      "lab": [{"key": "en", "value": "Everything on your phone still works. What you send goes later."}, {"key": "pt", "value": "Tudo o que está no telemóvel continua a funcionar. O que enviar segue mais tarde."}]
+    },
+    {
+      "key": "net_slow_title",
+      "owner": "pol:net",
+      "where": "The banner's title on a slow network.",
+      "cells": [{"key": "en", "value": "The network is slow"}, {"key": "pt", "value": "A rede está lenta"}],
+      "lab": [{"key": "en", "value": "The network is slow"}, {"key": "pt", "value": "A rede está lenta"}]
+    },
+    {
+      "key": "net_slow_line",
+      "owner": "pol:net",
+      "where": "The slow banner's line.",
+      "cells": [{"key": "en", "value": "What's on your phone works as usual. Live answers may take a moment."}, {"key": "pt", "value": "O que está no telemóvel funciona como sempre. As respostas ao vivo podem demorar."}],
+      "lab": [{"key": "en", "value": "What's on your phone works as usual. Live answers may take a moment."}, {"key": "pt", "value": "O que está no telemóvel funciona como sempre. As respostas ao vivo podem demorar."}]
+    },
+    {
+      "key": "net_ok",
+      "owner": "pol:net",
+      "where": "The banner's button: it folds to the small mark.",
+      "cells": [{"key": "en", "value": "OK"}, {"key": "pt", "value": "OK"}],
+      "lab": [{"key": "en", "value": "OK"}, {"key": "pt", "value": "OK"}]
+    },
+    {
+      "key": "net_mark",
+      "owner": "pol:net",
+      "where": "The small mark under the search while there is no network (a tap opens the banner again).",
+      "cells": [{"key": "en", "value": "Offline"}, {"key": "pt", "value": "Sem rede"}],
+      "lab": [{"key": "en", "value": "Offline"}, {"key": "pt", "value": "Sem rede"}]
+    },
+    {
+      "key": "net_mark_slow",
+      "owner": "pol:net",
+      "where": "The small mark on a slow network.",
+      "cells": [{"key": "en", "value": "Slow network"}, {"key": "pt", "value": "Rede lenta"}],
+      "lab": [{"key": "en", "value": "Slow network"}, {"key": "pt", "value": "Rede lenta"}]
+    },
+    {
+      "key": "net_back",
+      "owner": "pol:net",
+      "where": "The toast when the network comes back.",
+      "cells": [{"key": "en", "value": "Back online"}, {"key": "pt", "value": "Já tem rede"}],
+      "lab": [{"key": "en", "value": "Back online"}, {"key": "pt", "value": "Já tem rede"}]
+    },
+    {
+      "key": "net_back_sent",
+      "owner": "pol:net",
+      "where": "Under Back online when something waited and was sent.",
+      "cells": [{"key": "en", "value": "What waited has been sent."}, {"key": "pt", "value": "O que estava à espera já seguiu."}],
+      "lab": [{"key": "en", "value": "What waited has been sent."}, {"key": "pt", "value": "O que estava à espera já seguiu."}]
+    },
+    {
+      "key": "net_link_wait",
+      "owner": "pol:net",
+      "where": "A Learn more link tapped with no network.",
+      "cells": [{"key": "en", "value": "This link opens when you're back online."}, {"key": "pt", "value": "Esta ligação abre quando voltar a ter rede."}],
+      "lab": [{"key": "en", "value": "This link opens when you're back online."}, {"key": "pt", "value": "Esta ligação abre quando voltar a ter rede."}]
+    },
+    {
+      "key": "pack_offer_title",
+      "owner": "ml:offer",
+      "where": "The offer before the visit (once, after the consent, on Wi-Fi): its title.",
+      "cells": [{"key": "en", "value": "Take the visit with you?"}, {"key": "pt", "value": "Levar a visita consigo?"}],
+      "lab": [{"key": "en", "value": "Take the visit with you?"}, {"key": "pt", "value": "Levar a visita consigo?"}]
+    },
+    {
+      "key": "pack_offer_line",
+      "owner": "ml:offer",
+      "where": "The offer's line: {0} the visit pack's size.",
+      "cells": [{"key": "en", "value": "Download it now ({0}) and it works even without a network."}, {"key": "pt", "value": "Descarregue-a agora ({0}) e funciona mesmo sem rede."}],
+      "lab": [{"key": "en", "value": "Download it now ({0}) and it works even without a network."}, {"key": "pt", "value": "Descarregue-a agora ({0}) e funciona mesmo sem rede."}]
+    },
+    {
+      "key": "pack_offer_yes",
+      "owner": "ml:offer",
+      "where": "The offer's Download.",
+      "cells": [{"key": "en", "value": "Download"}, {"key": "pt", "value": "Descarregar"}],
+      "lab": [{"key": "en", "value": "Download"}, {"key": "pt", "value": "Descarregar"}]
+    },
+    {
+      "key": "pack_offer_no",
+      "owner": "ml:offer",
+      "where": "The offer's Not now (Settings › Downloads still has it).",
+      "cells": [{"key": "en", "value": "Not now"}, {"key": "pt", "value": "Agora não"}],
+      "lab": [{"key": "en", "value": "Not now"}, {"key": "pt", "value": "Agora não"}]
+    }
+  ]
+}

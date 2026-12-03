@@ -316,7 +316,7 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator TheCloseButton_IsNamedFromTheStringTable_InTheCardsLanguage_AndTheWallsCardTextsWin()
         {
-            Assert.IsNotNull(Card.StringTable, "the scene's card has the framework string table");
+            Assert.IsTrue(AppWords.Table.Has(CardStrings.Keys.Close), "the app's word table holds the framework's word files");
             yield return Select("lamp");
             Assert.AreEqual("", Sheet.CloseButton.text, "no words on it: the mark says it");
             Assert.AreEqual(CardIcons.Shape.Close, Sheet.CloseGlyph.Kind, "the X is a drawn mark (v5)");
@@ -329,7 +329,7 @@ namespace TileStories.Tests
             Assert.AreEqual("Fechar", Sheet.CloseButton.tooltip, "framework Portuguese for a Portuguese card");
 
             SelectionEventBus.Clear();
-            LiveSettings.strings.Add(new CardStringEntry { key = CardStrings.Keys.Close, text = new System.Collections.Generic.List<LocalizedEntry> { new() { lang = "pt", value = "Sair" } } });
+            LiveSettings.strings.Add(new WordEntry { key = CardStrings.Keys.Close, cells = { new ScopeCell("pt", "Sair") } });
             yield return Select("lamp");
             Assert.AreEqual("Sair", Sheet.CloseButton.tooltip, "the wall's Card Texts wording wins");
         }
@@ -390,7 +390,7 @@ namespace TileStories.Tests
             // - the question that waits for the reading is revealed the way a visitor does it, so every slot can be measured
             yield return ReadTheWholeCard();
             var lampConfig = FindHost.Of(Session).SearchPois.First(p => p.id == "lamp");
-            var strings = new CardStrings(Card.StringTable.Entries(), Card.StringSources.Entries(), LiveSettings.strings, "en", "en");
+            var strings = new CardStrings(AppWords.Table.WithWall(LiveSettings.strings), "en", AppWords.Audience);
             var stack = Sheet.Stack;
             var views = stack.BoundViews;
             // - the card's order, not the authored one: the sources close the card (Sources At The End)

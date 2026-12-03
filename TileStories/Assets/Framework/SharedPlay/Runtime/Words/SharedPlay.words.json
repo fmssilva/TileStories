@@ -1,0 +1,126 @@
+{
+  "format": "words",
+  "version": 1,
+  "domain": "SharedPlay",
+  "words": [
+    {
+      "key": "sp_add",
+      "owner": "exp:sharedplay",
+      "where": "round 80 % · Play and extras: P10.12 (Lab only): the preview bar's Add a phone.",
+      "cells": [{"key": "en", "value": "Add a phone"}, {"key": "pt", "value": "Juntar um telemóvel"}],
+      "lab": [{"key": "en", "value": "Add a phone"}, {"key": "pt", "value": "Juntar um telemóvel"}]
+    },
+    {
+      "key": "sp_remove",
+      "owner": "exp:sharedplay",
+      "where": "round 80 % · Play and extras: P10.12 (Lab only): the preview bar's Remove the phone.",
+      "cells": [{"key": "en", "value": "Remove the phone"}, {"key": "pt", "value": "Tirar o telemóvel"}],
+      "lab": [{"key": "en", "value": "Remove the phone"}, {"key": "pt", "value": "Tirar o telemóvel"}]
+    },
+    {
+      "key": "sp_join_line",
+      "owner": "exp:sharedplay",
+      "where": "round 80 % · Play and extras: P10.12: the join words beside the QR code.",
+      "cells": [{"key": "en|expert", "value": "Join this visit: point your phone at the wall, and you'll see what we see."}, {"key": "pt|expert", "value": "Junte-se a esta visita: aponte o telemóvel para a parede e verá o que vemos."}, {"key": "en|fun", "value": "Join this visit: point your phone at the wall, and you'll see what we see."}, {"key": "pt|fun", "value": "Junta-te a esta visita: aponta o telemóvel para a parede e vais ver o que nós vemos."}],
+      "lab": [{"key": "en|expert", "value": "Join this visit: point your phone at the wall, and you'll see what we see."}, {"key": "pt|expert", "value": "Junte-se a esta visita: aponte o telemóvel para a parede e verá o que vemos."}, {"key": "en|fun", "value": "Join this visit: point your phone at the wall, and you'll see what we see."}, {"key": "pt|fun", "value": "Junta-te a esta visita: aponta o telemóvel para a parede e vais ver o que nós vemos."}]
+    },
+    {
+      "key": "sp_join_rest",
+      "owner": "exp:sharedplay",
+      "where": "round 80 % · Play and extras: P10.12: the late joiner's rest view ({0} the stop joined at, {1} how many missed, {2} minutes). A voice line (registered, not rendered).",
+      "cells": [{"key": "en|expert", "value": "You joined at stop {0}: hear the first {1} on the bench? About {2} min."}, {"key": "pt|expert", "value": "Juntou-se na paragem {0}: quer ouvir as primeiras {1} no banco? Cerca de {2} min."}, {"key": "en|fun", "value": "You joined at stop {0}! Want to hear the first {1} on the bench? About {2} min."}, {"key": "pt|fun", "value": "Juntaste-te na paragem {0}! Queres ouvir as primeiras {1} no banco? Cerca de {2} min."}],
+      "lab": [{"key": "en|expert", "value": "You joined at stop {0}: hear the first {1} on the bench? About {2} min."}, {"key": "pt|expert", "value": "Juntou-se na paragem {0}: quer ouvir as primeiras {1} no banco? Cerca de {2} min."}, {"key": "en|fun", "value": "You joined at stop {0}! Want to hear the first {1} on the bench? About {2} min."}, {"key": "pt|fun", "value": "Juntaste-te na paragem {0}! Queres ouvir as primeiras {1} no banco? Cerca de {2} min."}]
+    },
+    {
+      "key": "sp_join_yes",
+      "owner": "exp:sharedplay",
+      "where": "round 80 % · Play and extras: P10.12: the late joiner's yes.",
+      "cells": [{"key": "en", "value": "Yes, on the bench"}, {"key": "pt", "value": "Sim, no banco"}],
+      "lab": [{"key": "en", "value": "Yes, on the bench"}, {"key": "pt", "value": "Sim, no banco"}]
+    },
+    {
+      "key": "sp_join_no",
+      "owner": "exp:sharedplay",
+      "where": "round 80 % · Play and extras: P10.12: the late joiner's no.",
+      "cells": [{"key": "en", "value": "Not now"}, {"key": "pt", "value": "Agora não"}],
+      "lab": [{"key": "en", "value": "Not now"}, {"key": "pt", "value": "Agora não"}]
+    },
+    {
+      "key": "sp_joined",
+      "owner": "exp:sharedplay",
+      "where": "round 80 % · Play and extras: P10.12: a phone joined.",
+      "cells": [{"key": "en", "value": "A phone joined the visit"}, {"key": "pt", "value": "Um telemóvel juntou-se à visita"}],
+      "lab": [{"key": "en", "value": "A phone joined the visit"}, {"key": "pt", "value": "Um telemóvel juntou-se à visita"}]
+    },
+    {
+      "key": "sp_role_guide",
+      "owner": "exp:sharedplay",
+      "where": "Roles (round The developer's notes): the Guide's line: {0} following, {1} exploring.",
+      "cells": [{"key": "en", "value": "You're the guide · {0} following · {1} exploring"}, {"key": "pt", "value": "És o guia · {0} a seguir · {1} a explorar"}],
+      "lab": [{"key": "en", "value": "You're the guide · {0} following · {1} exploring"}, {"key": "pt", "value": "És o guia · {0} a seguir · {1} a explorar"}]
+    },
+    {
+      "key": "sp_role_follow",
+      "owner": "exp:sharedplay",
+      "where": "Roles: a follower that Follows.",
+      "cells": [{"key": "en", "value": "Following the guide"}, {"key": "pt", "value": "A seguir o guia"}],
+      "lab": [{"key": "en", "value": "Following the guide"}, {"key": "pt", "value": "A seguir o guia"}]
+    },
+    {
+      "key": "sp_role_at",
+      "owner": "exp:sharedplay",
+      "where": "Roles: the Guide's stop on a follower's line: {0} the stop's number, {1} its place.",
+      "cells": [{"key": "en", "value": "stop {0}, {1}"}, {"key": "pt", "value": "paragem {0}, {1}"}],
+      "lab": [{"key": "en", "value": "stop {0}, {1}"}, {"key": "pt", "value": "paragem {0}, {1}"}]
+    },
+    {
+      "key": "sp_role_explore",
+      "owner": "exp:sharedplay",
+      "where": "Roles: a follower's Explore (its own view and time).",
+      "cells": [{"key": "en", "value": "Explore on my own"}, {"key": "pt", "value": "Explorar sozinho"}],
+      "lab": [{"key": "en", "value": "Explore on my own"}, {"key": "pt", "value": "Explorar sozinho"}]
+    },
+    {
+      "key": "sp_role_exploring",
+      "owner": "exp:sharedplay",
+      "where": "Roles: a follower that Explores.",
+      "cells": [{"key": "en", "value": "Exploring on your own"}, {"key": "pt", "value": "A explorar sozinho"}],
+      "lab": [{"key": "en", "value": "Exploring on your own"}, {"key": "pt", "value": "A explorar sozinho"}]
+    },
+    {
+      "key": "sp_role_back",
+      "owner": "exp:sharedplay",
+      "where": "Roles: Back to the guide (re-joins at the Guide's last state).",
+      "cells": [{"key": "en", "value": "Back to the guide"}, {"key": "pt", "value": "Voltar ao guia"}],
+      "lab": [{"key": "en", "value": "Back to the guide"}, {"key": "pt", "value": "Voltar ao guia"}]
+    },
+    {
+      "key": "sp_screen_eye",
+      "owner": "exp:sharedplay",
+      "where": "Roles: the big screen's band, its eyebrow.",
+      "cells": [{"key": "en", "value": "The guide is showing"}, {"key": "pt", "value": "O guia está a mostrar"}],
+      "lab": [{"key": "en", "value": "The guide is showing"}, {"key": "pt", "value": "O guia está a mostrar"}]
+    },
+    {
+      "key": "sp_screen_year",
+      "owner": "exp:sharedplay",
+      "where": "Roles: the big screen's band, the year: {0}.",
+      "cells": [{"key": "en", "value": "The wall in {0}"}, {"key": "pt", "value": "A parede em {0}"}],
+      "lab": [{"key": "en", "value": "The wall in {0}"}, {"key": "pt", "value": "A parede em {0}"}]
+    },
+    {
+      "key": "sp_add_screen",
+      "owner": "exp:sharedplay",
+      "where": "Lab only: the preview bar's Add the big screen.",
+      "cells": [{"key": "en", "value": "Add the big screen"}, {"key": "pt", "value": "Juntar o ecrã grande"}],
+      "lab": [{"key": "en", "value": "Add the big screen"}, {"key": "pt", "value": "Juntar o ecrã grande"}]
+    },
+    {
+      "key": "sp_remove_screen",
+      "owner": "exp:sharedplay",
+      "where": "Lab only: the preview bar's Remove the big screen.",
+      "cells": [{"key": "en", "value": "Remove the big screen"}, {"key": "pt", "value": "Tirar o ecrã grande"}],
+      "lab": [{"key": "en", "value": "Remove the big screen"}, {"key": "pt", "value": "Tirar o ecrã grande"}]
+    }
+  ]
+}

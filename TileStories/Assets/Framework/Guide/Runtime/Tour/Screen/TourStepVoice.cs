@@ -22,8 +22,6 @@ namespace TileStories.Guide
         [SerializeField] private UIDocument document;
         [Tooltip("The wall whose tour plays.")]
         [SerializeField] private WallSession wallSession;
-        [Tooltip("The framework's words table (CardStrings): the mascot's name.")]
-        [SerializeField] private CardStringTable words;
         [Tooltip("The caption's look, written with the theme's --ts-* tokens.")]
         [SerializeField] private StyleSheet styleSheet;
         [Tooltip("The source the guide's voice plays through.")]
@@ -63,9 +61,9 @@ namespace TileStories.Guide
             // - the visitor's language (no profile service: the wall's fallback)
             string lang = AppProfile.Service?.Language.Lang;
             if (string.IsNullOrEmpty(lang)) lang = WallLanguageRule.Fallback(config.card_settings.langs);
-            string name = new CardStrings(words != null ? words.Entries() : null, null, config.card_settings.strings, lang, "en")
-                .Get(CardStrings.Keys.MascotCalled);
-            Line = TourLineRule.Says(place.tour.steps[0], lang, AppProfile.Service?.Resolved.Options.Audience ?? "", name);
+            string audience = AppProfile.Service?.Resolved.Options.Audience ?? "";
+            string name = AppWords.Table.WithWall(config.card_settings.strings).Get(CardStrings.Keys.MascotCalled, lang, audience);
+            Line = TourLineRule.Says(place.tour.steps[0], lang, audience, name);
             MountCaption();
             Caption.Show(Line.Split((char[])null, System.StringSplitOptions.RemoveEmptyEntries));
             _endedAt = -1f;

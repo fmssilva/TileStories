@@ -9,6 +9,7 @@ using UnityEditor.AddressableAssets.Settings;
 using UnityEditor.AddressableAssets.Settings.GroupSchemas;
 using UnityEngine;
 using TileStories.Data;
+using TileStories.AppShell;
 using TileStories.Guide;
 using TileStories.Services;
 
@@ -52,16 +53,18 @@ namespace TileStories.Editor
         }
 
         // The lines one wall's written tours say, by language: (key, text) with the mascot's name filled in
-        public static Dictionary<string, List<(string Key, string Text)>> LinesOf(WallConfigData config, IReadOnlyList<CardStringEntry> framework)
+        public static Dictionary<string, List<(string Key, string Text)>> LinesOf(WallConfigData config, WordTable framework)
         {
             var byLang = new Dictionary<string, List<(string, string)>>();
+            var words = (framework ?? AppWordsHost.Framework).WithWall(config.card_settings.strings);
             foreach (var place in config.pois ?? new List<POIData>())
                 foreach (var step in place?.tour?.steps ?? new List<GuideStep>())
                     foreach (var cell in step?.text ?? new List<ScopeCell>())
                     {
                         if (cell == null || string.IsNullOrWhiteSpace(cell.value)) continue;
-                        string lang = cell.key.Split('|')[0];
-                        string name = new CardStrings(framework, null, config.card_settings.strings, lang, "en").Get(CardStrings.Keys.MascotCalled);
+                        string[] scope = cell.key.Split('|');
+                        string lang = scope[0];
+                        string name = words.Get(CardStrings.Keys.MascotCalled, lang, scope.Length > 1 ? scope[1] : "");
                         string text = cell.value.Replace(TourLineRule.NameSlot, name).Trim();
                         if (!byLang.TryGetValue(lang, out var list)) byLang[lang] = list = new List<(string, string)>();
                         string key = VoiceLineKey.Key(lang, text, step.recipe);
@@ -74,10 +77,9 @@ namespace TileStories.Editor
         {
             var load = WallDataStore.LoadAuthoring(wallFolder + "/Data", null);
             if (load.Config == null) return;
-            var framework = AssetDatabase.LoadAssetAtPath<CardStringTable>(FrameworkPaths.CardStrings);
             string setId = load.Config.guide.voice.set;
             var set = sets.FirstOrDefault(s => s.Id == setId);
-            var lines = LinesOf(load.Config, framework != null ? framework.Entries() : null);
+            var lines = LinesOf(load.Config, AppWordsHost.Framework);
             if (lines.Count == 0) return;
             if (set == null)
             {

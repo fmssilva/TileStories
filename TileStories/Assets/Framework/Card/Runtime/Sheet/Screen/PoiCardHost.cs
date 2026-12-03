@@ -37,11 +37,7 @@ namespace TileStories.Card
         [Tooltip("The search UI of this scene: its top (bar, filter tray, view switch) steps aside while the card is at full")]
         [SerializeField] private SearchUIHost searchUI;
 
-        [Tooltip("CardStrings.asset: the framework's default wording of the card's UI texts")]
-        [SerializeField] private CardStringTable strings;
-
         public PoiCardSheetView Sheet { get; private set; }
-        public CardStringTable StringTable => strings;
         // Where the card's blocks load media from (card_settings.media_resources_path), rebuilt when that changes
         public ResourcesMediaSource Media { get; private set; }
         // The POI the card shows (null while closed)
@@ -82,9 +78,6 @@ namespace TileStories.Card
         // The services every block on this card may ask for (BlockBindContext.Service<T>): the app's shared registry, which an app fills
         // at startup. No poll backend is registered today, so a poll shows no results (8B). A test hands its own registry
         internal CardServices Services { get; set; } = CardServices.Shared;
-
-        // The visitor words the app added for the kinds it ships (an app registers its table at startup, like its kinds). A test hands its own
-        internal CardStringSources StringSources { get; set; } = CardStringSources.Shared;
 
         // The tap path's clock (press and release times, a pending close falling due): Time.unscaledTime in the app. A test
         // sets its own, so its taps' times are what it says -- no slow frame can decide whether two taps fell in one window
@@ -222,7 +215,7 @@ namespace TileStories.Card
                 Audio = Audio, Video = Video, Preview = Preview, ArPlacement = ArPlacement,
             };
             var context = CardContextBuilder.Build(hostParts, poi, FindHost.Of(wallSession).SearchConfig, settings, language,
-                strings != null ? strings.Entries() : null, StringSources.Entries());
+                AppWords.Table, _shownAudience);
             // - still pictures: the wall's switch, or the visitor's Reduce motion (their pick, else the phone's)
             _shownReduce = ProfileReduce;
             context.ReduceMotion |= _shownReduce;

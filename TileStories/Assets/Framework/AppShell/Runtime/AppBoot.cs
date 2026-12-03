@@ -6,7 +6,7 @@ namespace TileStories.AppShell
     // The app's composition at start, before the first scene: the haptics port (Nice Vibrations on a device, the null port in the
     // Editor, so no Play Mode session or test buzzes), the app's one action registry (AppActions.Boot) and the visitor's store
     // (AppSaveSlices.ComposeStore: the slice files of every domain's registered slices), then the study's session (AppStudy.Compose),
-    // the visitor's profile service (AppProfileHost.Compose), its sampler on the app's own object (frame perf, app error) and the crash reports, which read the stored consent.
+    // the visitor's profile service (AppProfileHost.Compose), the app's words (AppWordsHost.Compose), its sampler on the app's own object (frame perf, app error) and the crash reports, which read the stored consent.
     public static class AppBoot
     {
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -17,6 +17,7 @@ namespace TileStories.AppShell
             AppSaveSlices.ComposeStore();
             AppStudy.Compose();
             AppProfileHost.Compose();
+            AppWordsHost.Compose();
             var study = new GameObject("AppStudy");
             Object.DontDestroyOnLoad(study);
             study.AddComponent<StudySampler>();

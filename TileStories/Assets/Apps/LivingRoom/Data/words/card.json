@@ -1,0 +1,76 @@
+{
+  "format": "words",
+  "version": 2,
+  "strings": [
+    {
+      "cells": [
+        {
+          "key": "en",
+          "value": "Credit card"
+        },
+        {
+          "key": "pt",
+          "value": "Cartão de crédito"
+        }
+      ],
+      "key": "living_room_object_credit_card",
+      "where": "The name written under the credit card drawn beside a point in a Size Comparison block."
+    },
+    {
+      "cells": [
+        {
+          "key": "en",
+          "value": "2 euro coin"
+        },
+        {
+          "key": "pt",
+          "value": "Moeda de 2 euros"
+        }
+      ],
+      "key": "living_room_object_two_euro_coin",
+      "where": "The name written under the 2 euro coin drawn beside a point in a Size Comparison block."
+    },
+    {
+      "cells": [
+        {
+          "key": "en",
+          "value": "Smartphone"
+        },
+        {
+          "key": "pt",
+          "value": "Telemóvel"
+        }
+      ],
+      "key": "living_room_object_smartphone",
+      "where": "The name written under the smartphone drawn beside a point in a Size Comparison block."
+    },
+    {
+      "cells": [
+        {
+          "key": "en",
+          "value": "A4 sheet"
+        },
+        {
+          "key": "pt",
+          "value": "Folha A4"
+        }
+      ],
+      "key": "living_room_object_sheet_a4",
+      "where": "The name written under the A4 sheet drawn beside a point in a Size Comparison block."
+    },
+    {
+      "cells": [
+        {
+          "key": "en",
+          "value": "Size"
+        },
+        {
+          "key": "pt",
+          "value": "Tamanho"
+        }
+      ],
+      "key": "living_room_kind_size_comparison",
+      "where": "The name of the Size Comparison block as one kind of block. A chip of the Kind Chips or Icon Tabs With Chips navigation shows it."
+    }
+  ]
+}

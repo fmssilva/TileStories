@@ -56,6 +56,9 @@ namespace TileStories.AppShell
             // - the visitor's profile service and the device's appearance port (composed at boot), the data it resolves from
             new Entry(typeof(AppProfile), AppProfile.ResetStaticState, "Service", "Device"),
             new Entry(typeof(AppProfileHost), AppProfileHost.ResetStaticState, "_design", "_profiles", "_langs"),
+            // - the app's word table (composed at boot, the wall's wording at each scene load) and the framework's word files, read once
+            new Entry(typeof(AppWords), AppWords.ResetStaticState, "_table", "_language", "_audience", "Changed"),
+            new Entry(typeof(AppWordsHost), AppWordsHost.ResetStaticState, "_framework"),
             // - the Editor's voice stand-in and a warn-once flag
             new Entry(typeof(DebugTranscriber), DebugTranscriber.ResetStaticState, "EditorPhrase"),
             new Entry(typeof(VoiceActivityIndicatorView), VoiceActivityIndicatorView.ResetStaticState, "s_unknownStyleLogged"),

@@ -20,9 +20,9 @@ namespace TileStories.Editor.Tests
         private AttitudeSensor _sensor;
         private CardPreviewService _service;
         private PanoramaBlockView _view;
-        // The framework's real card words (CardStrings.asset), so the hint tests read what a visitor would read
+        // The framework's real card words (Card.words.json), so the hint tests read what a visitor would read
         private static CardStrings Words() =>
-            new(AssetDatabase.LoadAssetAtPath<CardStringTable>(FrameworkPaths.CardStrings).Entries(), null, null, "en", "en");
+            new(WordKeyChecks.Framework, "en");
 
         [SetUp]
         public void SetUp()

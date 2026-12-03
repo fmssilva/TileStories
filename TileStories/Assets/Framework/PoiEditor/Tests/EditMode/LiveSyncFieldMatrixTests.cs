@@ -228,8 +228,8 @@ namespace TileStories.Editor.Tests
                 c.card_settings.navigation.families.Add(new CardFamilySetting { family = BuiltInFamilies.Media, order = 20, at_end = true });
             });
             yield return CardRow("card_settings.kinds", c => c.card_settings.kinds.Add(new BlockKindSetting { kind = "rich_text", enabled = false }));
-            yield return CardRow("card_settings.strings", c => c.card_settings.strings.Add(new CardStringEntry
-                { key = CardStrings.Keys.Close, text = new List<LocalizedEntry> { new() { lang = "en", value = "Dismiss" } } }));
+            yield return CardRow("card_settings.strings", c => c.card_settings.strings.Add(new WordEntry
+                { key = CardStrings.Keys.Close, cells = { new ScopeCell("en", "Dismiss") } }));
             yield return CardRow("card_settings.glossary", c => c.card_settings.glossary.Add(new GlossaryEntry
                 { term = "keep", definition = new List<LocalizedEntry> { new() { lang = "en", value = "The strongest tower." } } }));
             yield return CardRow("card_settings.demo_card", c => { c.card_settings.demo_card.enabled = true; c.card_settings.demo_card.poi_id = DefaultPoi; });

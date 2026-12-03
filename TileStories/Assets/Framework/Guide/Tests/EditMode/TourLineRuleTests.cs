@@ -50,16 +50,14 @@ namespace TileStories.Editor.Tests
         [Test]
         public void TheMascotsName_IsTheWordsTables_TheWallsOwnFirst()
         {
-            var framework = new List<CardStringEntry>
+            var framework = new WordTable(null, new[]
             {
-                new CardStringEntry { key = CardStrings.Keys.MascotCalled, text = new List<LocalizedEntry> { new LocalizedEntry { lang = "en", value = "Azu" } } },
-            };
-            var wall = new List<CardStringEntry>
-            {
-                new CardStringEntry { key = CardStrings.Keys.MascotCalled, text = new List<LocalizedEntry> { new LocalizedEntry { lang = "en", value = "Tile" } } },
-            };
-            Assert.AreEqual("Azu", new CardStrings(framework, null, null, "en", "en").Get(CardStrings.Keys.MascotCalled));
-            Assert.AreEqual("Tile", new CardStrings(framework, null, wall, "en", "en").Get(CardStrings.Keys.MascotCalled), "a wall names its own mascot");
+                new WordFile { domain = "Guide", words = { new WordEntry { key = CardStrings.Keys.MascotCalled, cells = { new ScopeCell("en", "Azu") } } } },
+            });
+            var wall = new List<WordEntry> { new WordEntry { key = CardStrings.Keys.MascotCalled, cells = { new ScopeCell("en", "Tile") } } };
+            Assert.AreEqual("Azu", framework.Get(CardStrings.Keys.MascotCalled, "en", "fun"));
+            Assert.AreEqual("Tile", framework.WithWall(wall).Get(CardStrings.Keys.MascotCalled, "en", "fun"), "a wall names its own mascot");
+            Assert.AreEqual("Azu", WordKeyChecks.Framework.Get(CardStrings.Keys.MascotCalled, "pt", "expert"), "the framework's word files name it in each language");
         }
     }
 }

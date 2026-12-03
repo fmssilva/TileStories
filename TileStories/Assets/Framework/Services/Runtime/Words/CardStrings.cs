@@ -2,14 +2,10 @@ using System.Collections.Generic;
 
 namespace TileStories.Services
 {
-    // The card's own UI texts (_3.1 step 5b, 30-ui-content.md: no visitor string in code). The framework ships a
-    // default per key and language (CardStringTable, CardStrings.asset); an APP adds its own rows for the kinds it ships
-    // (CardStringSources, step 11-fix); a wall rewords any of them in card_settings.strings. A text is looked up in this
-    // order, so a wall's English wording never hides the framework's Portuguese one from a Portuguese visitor:
-    //   wall [language] -> app [language] -> framework [language] -> wall [fallback] -> app [fallback] -> framework [fallback]
-    //   -> any language the key has (wall, app, framework) -> the key
-    // where `fallback` is the wall's FIRST language (CardLanguageRule). The key only shows for a key missing from every table --
-    // CardStringsTests guard that for the framework's and the app's.
+    // The card's own UI texts (30-ui-content.md: no visitor string in code), as the card's bound reader: the word table (the wall's
+    // wording over the framework's word files, WordTable), one language and one audience. Get(key) is the word in that language
+    // only: no words there shows nothing, never another language; the key shows only for a key no word file holds. Keys lists
+    // every key a card view reads (each a word of Card.words.json, or of its owner's file: the guide's, WallTime's, Services').
     public sealed class CardStrings
     {
         // Every key a card view reads. A key is added with the view that first shows it.
@@ -318,61 +314,27 @@ namespace TileStories.Services
             };
         }
 
-        private readonly IReadOnlyList<CardStringEntry> _framework;
-        private readonly IReadOnlyList<CardStringEntry> _app;
-        private readonly IReadOnlyList<CardStringEntry> _wall;
+        private readonly WordTable _table;
         private readonly string _language;
+        private readonly string _audience;
         private readonly string _fallback;
 
-        // Any table may be null (nothing from that layer)
-        public CardStrings(IReadOnlyList<CardStringEntry> framework, IReadOnlyList<CardStringEntry> app, IReadOnlyList<CardStringEntry> wall,
-            string language, string fallbackLanguage)
+        // A null table reads every key as itself. fallbackLanguage: only what a wall's own per-language texts still read when they
+        // have none in the language (block texts, until they are cells); never used for a word
+        public CardStrings(WordTable table, string language, string audience = "", string fallbackLanguage = null)
         {
-            _framework = framework;
-            _app = app;
-            _wall = wall;
+            _table = table ?? new WordTable(null, null);
             _language = language;
-            _fallback = fallbackLanguage;
+            _audience = audience ?? "";
+            _fallback = fallbackLanguage ?? language;
         }
 
-        // The visitor's language and the one read when a text has none in it: what a wall's own per-language words are picked by
+        // The visitor's language and audience, and the language a wall's own per-language texts read when they have none in it
         public string Language => _language;
+        public string Audience => _audience;
         public string FallbackLanguage => _fallback;
+        public WordTable Table => _table;
 
-        public string Get(string key) => In(key, _language) ?? In(key, _fallback) ?? InAnyLanguage(key) ?? key;
-
-        // The text of `key` in one language: the wall's wording first, then the app's, then the framework's
-        private string In(string key, string language) =>
-            Find(_wall, key, language) ?? Find(_app, key, language) ?? Find(_framework, key, language);
-
-        // The last resort before the raw key: the first language the key has any text in (the same third step as BlockFieldReader.Pick)
-        private string InAnyLanguage(string key) => FindAny(_wall, key) ?? FindAny(_app, key) ?? FindAny(_framework, key);
-
-        private static string FindAny(IReadOnlyList<CardStringEntry> table, string key)
-        {
-            if (table == null || key == null) return null;
-            for (int i = 0; i < table.Count; i++)
-            {
-                var entry = table[i];
-                if (entry == null || entry.key != key || entry.text == null) continue;
-                foreach (var t in entry.text)
-                    if (t != null && !string.IsNullOrWhiteSpace(t.value)) return t.value;
-            }
-            return null;
-        }
-
-        // The non-blank text of `key` in `language` in one table, or null
-        public static string Find(IReadOnlyList<CardStringEntry> table, string key, string language)
-        {
-            if (table == null || key == null || language == null) return null;
-            for (int i = 0; i < table.Count; i++)
-            {
-                var entry = table[i];
-                if (entry == null || entry.key != key || entry.text == null) continue;
-                foreach (var t in entry.text)
-                    if (t != null && t.lang == language && !string.IsNullOrWhiteSpace(t.value)) return t.value;
-            }
-            return null;
-        }
+        public string Get(string key) => _table.Get(key, _language, _audience);
     }
 }

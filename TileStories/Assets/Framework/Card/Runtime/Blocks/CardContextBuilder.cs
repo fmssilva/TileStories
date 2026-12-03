@@ -17,10 +17,11 @@ namespace TileStories.Card
             currentRoot == null || currentRoot != (settings?.media_resources_path ?? "").Trim().Trim('/');
 
         // The context of one card: `hostParts` holds what the host owns (Media, MarkerLook, State, Events, Services and the four owners) and
-        // gets the point, the wall's settings, `language`, the wall's first language as the fallback, and the words (framework < app < wall)
-        // and glossary read in them. The same object comes back, completed.
+        // gets the point, the wall's settings, `language`, the wall's first language as the fallback of its own texts, and the words
+        // (`words`: the framework's table, read under this wall's own wording, in `language` for `audience`) and the glossary. The
+        // same object comes back, completed.
         public static BlockBindContext Build(BlockBindContext hostParts, POIData poi, WallConfigData taxonomy, CardSettings settings, string language,
-            IReadOnlyList<CardStringEntry> frameworkWords, IReadOnlyList<CardStringEntry> appWords)
+            WordTable words, string audience = "")
         {
             var context = hostParts ?? new BlockBindContext();
             settings ??= new CardSettings();
@@ -31,7 +32,7 @@ namespace TileStories.Card
             context.Settings = settings;
             context.Language = language;
             context.FallbackLanguage = fallback;
-            context.Strings = new CardStrings(frameworkWords, appWords, settings.strings, language, fallback);
+            context.Strings = new CardStrings((words ?? AppWords.Table).WithWall(settings.strings), language, audience, fallback);
             context.Glossary = new CardGlossary(settings.glossary, language, fallback);
             context.ReduceMotion = settings.container?.reduce_motion ?? false;
             return context;

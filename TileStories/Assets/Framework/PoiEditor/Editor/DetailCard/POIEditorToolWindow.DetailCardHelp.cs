@@ -276,33 +276,11 @@ namespace TileStories.Editor
         private const string BlockLibraryDeviceTestGuide =
             "Nothing device-specific: the library only decides which blocks draw. Check it on a device with the Card Container guide.";
 
-        private const string CardTextsHelp =
-            "The card's own words that no block holds: button names, small headings, hints. Each row is one text, named by " +
-            "its framework wording; under it, one field per language of Card Container > Languages. Type your wall's wording " +
-            "to replace the framework's; leave a field empty to keep the framework's. The (i) of a row says where the card " +
-            "shows it. A wall app that ships its own block kinds may add words of its own: they are listed below the " +
-            "framework's, under the app's name, and work the same way (your field first, then the app's wording, then the " +
-            "framework's).";
-
-        private const string CardTextsMissingNote =
-            "The framework's card texts were not found in the project. Reimport the framework (the card still works, but its " +
-            "buttons and small headings would have no words).";
-
-        private const string CardTextsSceneTestGuide =
-            "Not possible in Scene test: the card is screen-space UI and only draws in Play Mode. Use How to Playmode Test.";
-
-        private const string CardTextsPlaymodeTestGuide =
-            "SETUP\n" +
-            "- Save All to JSON; open the wall scene, press Play. Card Texts edits are live: the open card " +
-            "changes as you type.\n\n" +
-            "CARD TEXTS\n" +
-            "- Type your own wording for Close in the first language; tap a marker; point at the round close button: its " +
-            "name is your wording.\n" +
-            "- Empty the field again: the framework's wording is back.\n" +
-            "- Put another language first in Card Container > Languages: every card text is in that language.";
-
-        private const string CardTextsDeviceTestGuide =
-            "Nothing device-specific: the texts are the same on every device. Check them on a device with the Card Container guide.";
+        private const string TextsCheckHelp =
+            "Every word of the app's screens, checked in each language of the wall. The first lines count the words that have " +
+            "their text in each language. Below, each word with no text in a language is one line: its domain, where it shows, " +
+            "the language, and the audience when the word is written per audience. A visitor reading in that language sees " +
+            "nothing there: no other language stands in. Nothing is edited here; a word is edited on its element.";
 
         private const string CardGlossaryHelp =
             "Words a visitor can tap in a card text to read what they mean. A card text links a word by writing it between " +

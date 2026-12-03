@@ -1,0 +1,581 @@
+{
+  "format": "words",
+  "version": 1,
+  "domain": "DevTools",
+  "words": [
+    {
+      "key": "pbar_wall_ribeira",
+      "owner": "s0bar",
+      "where": "The Wall button while the phone stands at the Ribeira painting, a Lab wall (the card's own picture); a tap goes to the Belém test wall.",
+      "cells": [{"key": "en", "value": "Ribeira wall"}, {"key": "pt", "value": "Parede da Ribeira"}],
+      "lab": [{"key": "en", "value": "Ribeira wall"}, {"key": "pt", "value": "Parede da Ribeira"}]
+    },
+    {
+      "key": "pbar_wall_belem",
+      "owner": "s0bar",
+      "where": "The Wall button while the phone stands at the Belém test wall; a tap goes to the Lisbon 1755 panorama.",
+      "cells": [{"key": "en", "value": "Belém wall"}, {"key": "pt", "value": "Parede de Belém"}],
+      "lab": [{"key": "en", "value": "Belém wall"}, {"key": "pt", "value": "Parede de Belém"}]
+    },
+    {
+      "key": "pbar_tip_wall",
+      "owner": "s0bar",
+      "where": "The Wall button's tooltip.",
+      "cells": [{"key": "en", "value": "Wall: the Lisbon 1755 panorama, then the Lab walls: the card's painting and the Belém test wall"}, {"key": "pt", "value": "Parede: o panorama de Lisboa 1755 e depois as paredes do Lab: a pintura do cartão e a parede de teste de Belém"}],
+      "lab": [{"key": "en", "value": "Wall: the Lisbon 1755 panorama, then the Lab walls: the card's painting and the Belém test wall"}, {"key": "pt", "value": "Parede: o panorama de Lisboa 1755 e depois as paredes do Lab: a pintura do cartão e a parede de teste de Belém"}]
+    },
+    {
+      "key": "democard_title",
+      "owner": "s0card",
+      "where": "The demo card's title, on its hero.",
+      "cells": [{"key": "en", "value": "Demo card"}, {"key": "pt", "value": "Cartão demo"}],
+      "lab": [{"key": "en", "value": "Demo card"}, {"key": "pt", "value": "Cartão demo"}]
+    },
+    {
+      "key": "democard_tag",
+      "owner": "s0card",
+      "where": "The line over the demo card's title.",
+      "cells": [{"key": "en", "value": "Every block once · not a marker"}, {"key": "pt", "value": "Todos os blocos uma vez · não é um marcador"}],
+      "lab": [{"key": "en", "value": "Every block once · not a marker"}, {"key": "pt", "value": "Todos os blocos uma vez · não é um marcador"}]
+    },
+    {
+      "key": "test_demo_title",
+      "owner": "s0card",
+      "where": "On the Demo Components page: the button at its top that opens the full demo card.",
+      "cells": [{"key": "en", "value": "Demo card"}, {"key": "pt", "value": "Cartão demo"}],
+      "lab": [{"key": "en", "value": "Demo card"}, {"key": "pt", "value": "Cartão demo"}]
+    },
+    {
+      "key": "test_demo_line",
+      "owner": "s0card",
+      "where": "That button's second line.",
+      "cells": [{"key": "en", "value": "Every block once, with its demo content."}, {"key": "pt", "value": "Todos os blocos uma vez, com o conteúdo demo."}],
+      "lab": [{"key": "en", "value": "Every block once, with its demo content."}, {"key": "pt", "value": "Todos os blocos uma vez, com o conteúdo demo."}]
+    },
+    {
+      "key": "test_tile_tag",
+      "owner": "s0card",
+      "where": "The small tag over the tile's title and over the Demo Components page's demo card button.",
+      "cells": [{"key": "en", "value": "TEST · NOT IN THE APP"}, {"key": "pt", "value": "TESTE · NÃO ESTÁ NA APP"}],
+      "lab": [{"key": "en", "value": "TEST · NOT IN THE APP"}, {"key": "pt", "value": "TESTE · NÃO ESTÁ NA APP"}]
+    },
+    {
+      "key": "test_tile_title",
+      "owner": "s0card",
+      "where": "The tile's title: first on every marker's card (Scene and Play only), it opens the Demo Components page.",
+      "cells": [{"key": "en", "value": "Demo Components"}, {"key": "pt", "value": "Componentes demo"}],
+      "lab": [{"key": "en", "value": "Demo Components"}, {"key": "pt", "value": "Componentes demo"}]
+    },
+    {
+      "key": "test_tile_line",
+      "owner": "s0card",
+      "where": "The tile's second line.",
+      "cells": [{"key": "en", "value": "Motion, interaction, effects, elements, patterns."}, {"key": "pt", "value": "Movimento, interação, efeitos, elementos, padrões."}],
+      "lab": [{"key": "en", "value": "Motion, interaction, effects, elements, patterns."}, {"key": "pt", "value": "Movimento, interação, efeitos, elementos, padrões."}]
+    },
+    {
+      "key": "pbar_focus",
+      "owner": "s0bar",
+      "where": "The Focus button: the demo jumps to the part being edited.",
+      "cells": [{"key": "en", "value": "Follow my edits"}, {"key": "pt", "value": "Seguir as edições"}],
+      "lab": [{"key": "en", "value": "Follow my edits"}, {"key": "pt", "value": "Seguir as edições"}]
+    },
+    {
+      "key": "pbar_dev_phone",
+      "owner": "s0bar",
+      "where": "The device buttons: the phone's tooltip (a click picks it; a second click turns it).",
+      "cells": [{"key": "en", "value": "Phone · click again: portrait / landscape"}, {"key": "pt", "value": "Telemóvel · clique de novo: vertical / horizontal"}],
+      "lab": [{"key": "en", "value": "Phone · click again: portrait / landscape"}, {"key": "pt", "value": "Telemóvel · clique de novo: vertical / horizontal"}]
+    },
+    {
+      "key": "pbar_dev_tablet",
+      "owner": "s0bar",
+      "where": "The device buttons: the tablet's tooltip (a click picks it; a second click turns it).",
+      "cells": [{"key": "en", "value": "Tablet · click again: portrait / landscape"}, {"key": "pt", "value": "Tablet · clique de novo: vertical / horizontal"}],
+      "lab": [{"key": "en", "value": "Tablet · click again: portrait / landscape"}, {"key": "pt", "value": "Tablet · clique de novo: vertical / horizontal"}]
+    },
+    {
+      "key": "pbar_camera",
+      "owner": "s0bar",
+      "where": "The camera button while the phone has its camera (the wall, the AR view).",
+      "cells": [{"key": "en", "value": "Camera"}, {"key": "pt", "value": "Câmara"}],
+      "lab": [{"key": "en", "value": "Camera"}, {"key": "pt", "value": "Câmara"}]
+    },
+    {
+      "key": "pbar_nocamera",
+      "owner": "s0bar",
+      "where": "The camera button while the phone has no camera: the app shows Explore, the points without the camera.",
+      "cells": [{"key": "en", "value": "No camera"}, {"key": "pt", "value": "Sem câmara"}],
+      "lab": [{"key": "en", "value": "No camera"}, {"key": "pt", "value": "Sem câmara"}]
+    },
+    {
+      "key": "pbar_tip_focus",
+      "owner": "s0bar",
+      "where": "The Focus button's tooltip.",
+      "cells": [{"key": "en", "value": "Follow my edits: the phone jumps to the part being edited"}, {"key": "pt", "value": "Seguir as edições: o telefone salta para a parte em edição"}],
+      "lab": [{"key": "en", "value": "Follow my edits: the phone jumps to the part being edited"}, {"key": "pt", "value": "Seguir as edições: o telefone salta para a parte em edição"}]
+    },
+    {
+      "key": "pbar_tip_camera",
+      "owner": "s0bar",
+      "where": "The camera button's tooltip.",
+      "cells": [{"key": "en", "value": "The phone's camera: on (the wall) or off (Explore)"}, {"key": "pt", "value": "A câmara do telemóvel: ligada (a parede) ou desligada (Explorar)"}],
+      "lab": [{"key": "en", "value": "The phone's camera: on (the wall) or off (Explore)"}, {"key": "pt", "value": "A câmara do telemóvel: ligada (a parede) ou desligada (Explorar)"}]
+    },
+    {
+      "key": "pbar_start",
+      "owner": "s0bar",
+      "where": "The preview bar: Start the app (a first run: the visitor reset, the first pages from Hello).",
+      "cells": [{"key": "en", "value": "Start the app"}, {"key": "pt", "value": "Iniciar a app"}],
+      "lab": [{"key": "en", "value": "Start the app"}, {"key": "pt", "value": "Iniciar a app"}]
+    },
+    {
+      "key": "pbar_later",
+      "owner": "s0bar",
+      "where": "The preview bar: a later launch (the same visitor opens the app again: no pages, Welcome back).",
+      "cells": [{"key": "en", "value": "Later launch"}, {"key": "pt", "value": "Abrir de novo"}],
+      "lab": [{"key": "en", "value": "Later launch"}, {"key": "pt", "value": "Abrir de novo"}]
+    },
+    {
+      "key": "pbar_tip_start",
+      "owner": "s0bar",
+      "where": "Start the app's tooltip.",
+      "cells": [{"key": "en", "value": "Start the app: a first run (the visitor reset, the first pages from Hello)"}, {"key": "pt", "value": "Iniciar a app: uma primeira vez (o visitante do zero, as primeiras páginas desde o Olá)"}],
+      "lab": [{"key": "en", "value": "Start the app: a first run (the visitor reset, the first pages from Hello)"}, {"key": "pt", "value": "Iniciar a app: uma primeira vez (o visitante do zero, as primeiras páginas desde o Olá)"}]
+    },
+    {
+      "key": "pbar_tip_later",
+      "owner": "s0bar",
+      "where": "Later launch's tooltip.",
+      "cells": [{"key": "en", "value": "A later launch: the same visitor opens the app again (no pages, Welcome back)"}, {"key": "pt", "value": "Abrir de novo: o mesmo visitante volta a abrir a app (sem páginas, Bem-vindo de volta)"}],
+      "lab": [{"key": "en", "value": "A later launch: the same visitor opens the app again (no pages, Welcome back)"}, {"key": "pt", "value": "Abrir de novo: o mesmo visitante volta a abrir a app (sem páginas, Bem-vindo de volta)"}]
+    },
+    {
+      "key": "pbar_phone",
+      "owner": "s0bar",
+      "where": "The preview bar's phone language (developer-only): the language the Lab's phone says it has; {0} the locale.",
+      "cells": [{"key": "en", "value": "Phone: {0}"}, {"key": "pt", "value": "Telefone: {0}"}],
+      "lab": [{"key": "en", "value": "Phone: {0}"}, {"key": "pt", "value": "Telefone: {0}"}]
+    },
+    {
+      "key": "pbar_phone_here",
+      "owner": "s0bar",
+      "where": "The phone language button when it follows this computer's own language.",
+      "cells": [{"key": "en", "value": "this computer's"}, {"key": "pt", "value": "deste computador"}],
+      "lab": [{"key": "en", "value": "this computer's"}, {"key": "pt", "value": "deste computador"}]
+    },
+    {
+      "key": "pbar_reduce",
+      "owner": "s0bar",
+      "where": "The preview bar's phone Reduce Motion (developer-only): the setting the Lab's phone says it has; {0} this computer's, Off or On.",
+      "cells": [{"key": "en", "value": "Phone motion: {0}"}, {"key": "pt", "value": "Movimento do telefone: {0}"}],
+      "lab": [{"key": "en", "value": "Phone motion: {0}"}, {"key": "pt", "value": "Movimento do telefone: {0}"}]
+    },
+    {
+      "key": "pbar_reduce_off",
+      "owner": "s0bar",
+      "where": "The phone Reduce Motion button when the phone does not ask for it.",
+      "cells": [{"key": "en", "value": "moving"}, {"key": "pt", "value": "com movimento"}],
+      "lab": [{"key": "en", "value": "moving"}, {"key": "pt", "value": "com movimento"}]
+    },
+    {
+      "key": "pbar_reduce_on",
+      "owner": "s0bar",
+      "where": "The phone Reduce Motion button when the phone asks for it.",
+      "cells": [{"key": "en", "value": "Reduce Motion"}, {"key": "pt", "value": "Reduzir movimento"}],
+      "lab": [{"key": "en", "value": "Reduce Motion"}, {"key": "pt", "value": "Reduzir movimento"}]
+    },
+    {
+      "key": "pbar_tip_reduce",
+      "owner": "s0bar",
+      "where": "The phone Reduce Motion button's tooltip.",
+      "cells": [{"key": "en", "value": "The phone's Reduce Motion (a stand-in, never in the app): this computer's, off or on. A visitor whose Motion is The phone's follows it."}, {"key": "pt", "value": "A opção Reduzir movimento do telefone (um substituto, nunca na app): a deste computador, desligada ou ligada. Um visitante cujo Movimento é O do telefone segue-a."}],
+      "lab": [{"key": "en", "value": "The phone's Reduce Motion (a stand-in, never in the app): this computer's, off or on. A visitor whose Motion is The phone's follows it."}, {"key": "pt", "value": "A opção Reduzir movimento do telefone (um substituto, nunca na app): a deste computador, desligada ou ligada. Um visitante cujo Movimento é O do telefone segue-a."}]
+    },
+    {
+      "key": "pbar_tip_phone",
+      "owner": "s0bar",
+      "where": "The phone language button's tooltip.",
+      "cells": [{"key": "en", "value": "The phone's language (a stand-in, never in the app): this computer's, en-GB, pt-PT, pt-BR or fr-FR. The wall's Opens in reads it at a first open."}, {"key": "pt", "value": "A língua do telefone (um substituto, nunca na app): a deste computador, en-GB, pt-PT, pt-BR ou fr-FR. O Abre em da parede lê-a na primeira abertura."}],
+      "lab": [{"key": "en", "value": "The phone's language (a stand-in, never in the app): this computer's, en-GB, pt-PT, pt-BR or fr-FR. The wall's Opens in reads it at a first open."}, {"key": "pt", "value": "A língua do telefone (um substituto, nunca na app): a deste computador, en-GB, pt-PT, pt-BR ou fr-FR. O Abre em da parede lê-a na primeira abertura."}]
+    },
+    {
+      "key": "pbar_crowd",
+      "owner": "s0bar",
+      "where": "The Crowd in front switch (Lab only, developer-only, round P10.2, C6): the route's next stop is blocked.",
+      "cells": [{"key": "en", "value": "Crowd in front"}, {"key": "pt", "value": "Multidão à frente"}],
+      "lab": [{"key": "en", "value": "Crowd in front"}, {"key": "pt", "value": "Multidão à frente"}]
+    },
+    {
+      "key": "pbar_tip_crowd",
+      "owner": "s0bar",
+      "where": "The Crowd in front switch's tooltip (Lab only).",
+      "cells": [{"key": "en", "value": "Crowd in front: the route's next stop is hidden by a crowd (as the camera not finding that section for 5 s), so the route offers another first, the picture or a wait (developer-only)"}, {"key": "pt", "value": "Multidão à frente: a próxima paragem da visita fica tapada por gente (como a câmara não encontrar essa secção durante 5 s), e a visita propõe outra primeiro, a imagem ou esperar (só para quem desenvolve)"}],
+      "lab": [{"key": "en", "value": "Crowd in front: the route's next stop is hidden by a crowd (as the camera not finding that section for 5 s), so the route offers another first, the picture or a wait (developer-only)"}, {"key": "pt", "value": "Multidão à frente: a próxima paragem da visita fica tapada por gente (como a câmara não encontrar essa secção durante 5 s), e a visita propõe outra primeiro, a imagem ou esperar (só para quem desenvolve)"}]
+    },
+    {
+      "key": "pbar_tip_moves",
+      "owner": "s0bar",
+      "where": "The preview bar's help on moving the Lab's phone (Lab only, round P10.2).",
+      "cells": [{"key": "en", "value": "Move the Lab's phone: drag to pan; the wheel or a pinch zooms; Alt+drag turns (yaw, pitch); Shift+wheel tilts (roll). With the pointer over the phone: the arrows pan, Ctrl+arrows turn, + and − zoom."}, {"key": "pt", "value": "Mover o telefone do Lab: arraste para deslizar; a roda ou um gesto de pinça faz zoom; Alt+arrastar vira (guinada, inclinação); Shift+roda inclina (rotação). Com o ponteiro sobre o telefone: as setas deslizam, Ctrl+setas viram, + e − fazem zoom."}],
+      "lab": [{"key": "en", "value": "Move the Lab's phone: drag to pan; the wheel or a pinch zooms; Alt+drag turns (yaw, pitch); Shift+wheel tilts (roll). With the pointer over the phone: the arrows pan, Ctrl+arrows turn, + and − zoom."}, {"key": "pt", "value": "Mover o telefone do Lab: arraste para deslizar; a roda ou um gesto de pinça faz zoom; Alt+arrastar vira (guinada, inclinação); Shift+roda inclina (rotação). Com o ponteiro sobre o telefone: as setas deslizam, Ctrl+setas viram, + e − fazem zoom."}]
+    },
+    {
+      "key": "pbar_reallen",
+      "owner": "s0bar",
+      "where": "The Real length switch (Lab only, developer-only, round P10.1): the wall taken as the real 22.5 m, one section a frame.",
+      "cells": [{"key": "en", "value": "Real length"}, {"key": "pt", "value": "Comprimento real"}],
+      "lab": [{"key": "en", "value": "Real length"}, {"key": "pt", "value": "Comprimento real"}]
+    },
+    {
+      "key": "pbar_tip_reallen",
+      "owner": "s0bar",
+      "where": "The Real length switch's tooltip (Lab only).",
+      "cells": [{"key": "en", "value": "Real length: the wall as the real 22.5 m panel, one section (about 2.8 m) a frame, so a walk is a pan (developer-only)"}, {"key": "pt", "value": "Comprimento real: a parede como o painel real de 22,5 m, uma secção (cerca de 2,8 m) por imagem, para que andar seja deslizar (só para quem desenvolve)"}],
+      "lab": [{"key": "en", "value": "Real length: the wall as the real 22.5 m panel, one section (about 2.8 m) a frame, so a walk is a pan (developer-only)"}, {"key": "pt", "value": "Comprimento real: a parede como o painel real de 22,5 m, uma secção (cerca de 2,8 m) por imagem, para que andar seja deslizar (só para quem desenvolve)"}]
+    },
+    {
+      "key": "pbar_longwall",
+      "owner": "s0bar",
+      "where": "The long wall switch (Lab only, developer-only, call 153 c): the Lab's default long wall, or today's short wall.",
+      "cells": [{"key": "en", "value": "Long wall"}, {"key": "pt", "value": "Parede longa"}],
+      "lab": [{"key": "en", "value": "Long wall"}, {"key": "pt", "value": "Parede longa"}]
+    },
+    {
+      "key": "pbar_tip_longwall",
+      "owner": "s0bar",
+      "where": "The long wall switch's tooltip (Lab only).",
+      "cells": [{"key": "en", "value": "Long wall: the wall's picture six times side by side, its places, sections and finds spread along it (the Lab's default); off: today's short wall (its places, sections and finds as authored; the older tests pin it). Switching rebuilds the wall's places and zones from their authored state and clears Undo (developer-only)"}, {"key": "pt", "value": "Parede longa: a imagem da parede seis vezes lado a lado, com os lugares, as secções e os achados ao longo dela (a predefinição do Lab); desligada: a parede curta de hoje. Mudar reconstrói os lugares e as zonas e limpa o Anular (só para quem desenvolve)"}],
+      "lab": [{"key": "en", "value": "Long wall: the wall's picture six times side by side, its places, sections and finds spread along it (the Lab's default); off: today's short wall (its places, sections and finds as authored; the older tests pin it). Switching rebuilds the wall's places and zones from their authored state and clears Undo (developer-only)"}, {"key": "pt", "value": "Parede longa: a imagem da parede seis vezes lado a lado, com os lugares, as secções e os achados ao longo dela (a predefinição do Lab); desligada: a parede curta de hoje. Mudar reconstrói os lugares e as zonas e limpa o Anular (só para quem desenvolve)"}]
+    },
+    {
+      "key": "lab_kb",
+      "owner": "s0bar",
+      "where": "The keyboard's stand-in on the phone while the search field has the focus (Lab only, call 153 a): its caption.",
+      "cells": [{"key": "en", "value": "The phone's keyboard (a Lab stand-in)"}, {"key": "pt", "value": "O teclado do telemóvel (um substituto do Lab)"}],
+      "lab": [{"key": "en", "value": "The phone's keyboard (a Lab stand-in)"}, {"key": "pt", "value": "O teclado do telemóvel (um substituto do Lab)"}]
+    },
+    {
+      "key": "pbar_rtclock",
+      "owner": "s0bar",
+      "where": "The route's clock (Lab only, developer-only, round P10.1): two minutes pass at once, while a route plays or is held.",
+      "cells": [{"key": "en", "value": "+2 min"}, {"key": "pt", "value": "+2 min"}],
+      "lab": [{"key": "en", "value": "+2 min"}, {"key": "pt", "value": "+2 min"}]
+    },
+    {
+      "key": "pbar_tip_rtclock",
+      "owner": "s0bar",
+      "where": "The route's clock's tooltip (Lab only).",
+      "cells": [{"key": "en", "value": "Let two minutes pass for the route (a pause becomes Stopped, the dimmed route goes, a cut stop is recapped)"}, {"key": "pt", "value": "Deixar passar dois minutos para a visita (uma pausa passa a Parada, a visita esbatida desaparece, uma paragem cortada é resumida)"}],
+      "lab": [{"key": "en", "value": "Let two minutes pass for the route (a pause becomes Stopped, the dimmed route goes, a cut stop is recapped)"}, {"key": "pt", "value": "Deixar passar dois minutos para a visita (uma pausa passa a Parada, a visita esbatida desaparece, uma paragem cortada é resumida)"}]
+    },
+    {
+      "key": "pbar_hour",
+      "owner": "s0bar",
+      "where": "round Time 80 % (A4): the preview bar's Lab clock ({0}: the hour and the sun's phase, or this computer's).",
+      "cells": [{"key": "en", "value": "The hour: {0}"}, {"key": "pt", "value": "A hora: {0}"}],
+      "lab": [{"key": "en", "value": "The hour: {0}"}, {"key": "pt", "value": "A hora: {0}"}]
+    },
+    {
+      "key": "pbar_hour_here",
+      "owner": "s0bar",
+      "where": "round Time 80 % (A4): the Lab clock at this computer's own hour.",
+      "cells": [{"key": "en", "value": "this computer's"}, {"key": "pt", "value": "a deste computador"}],
+      "lab": [{"key": "en", "value": "this computer's"}, {"key": "pt", "value": "a deste computador"}]
+    },
+    {
+      "key": "tmap_onwall",
+      "owner": "s0card",
+      "where": "round 80 % · The map (M14): the Today Map's Show it on the wall.",
+      "cells": [{"key": "en", "value": "Show it on the wall"}, {"key": "pt", "value": "Mostrar na parede"}],
+      "lab": [{"key": "en", "value": "Show it on the wall"}, {"key": "pt", "value": "Mostrar na parede"}]
+    },
+    {
+      "key": "tmap_painted",
+      "owner": "s0card",
+      "where": "round 80 % · The map (M14): the Today Map's painted spot (where the painting puts the place).",
+      "cells": [{"key": "en", "value": "Where the painting puts it"}, {"key": "pt", "value": "Onde a pintura o põe"}],
+      "lab": [{"key": "en", "value": "Where the painting puts it"}, {"key": "pt", "value": "Onde a pintura o põe"}]
+    },
+    {
+      "key": "tmap_you",
+      "owner": "s0card",
+      "where": "round 80 % · The map (M14): the Today Map's You (the museum). Fun's words here, Expert's its own.",
+      "cells": [{"key": "en|expert", "value": "You (the museum)"}, {"key": "pt|expert", "value": "Você (o museu)"}, {"key": "en|fun", "value": "You"}, {"key": "pt|fun", "value": "Tu"}],
+      "lab": [{"key": "en|expert", "value": "You (the museum)"}, {"key": "pt|expert", "value": "Você (o museu)"}, {"key": "en|fun", "value": "You"}, {"key": "pt|fun", "value": "Tu"}]
+    },
+    {
+      "key": "pbar_wall_lisbon",
+      "owner": "s0bar",
+      "where": "The Wall button while the phone stands at the panorama, the wall the Lab opens on (Lisbon before 1755, its places drawn in their looks); a tap goes to the Ribeira painting, a Lab wall.",
+      "cells": [{"key": "en", "value": "Lisbon 1755 wall"}, {"key": "pt", "value": "Parede de Lisboa 1755"}],
+      "lab": [{"key": "en", "value": "Lisbon 1755 wall"}, {"key": "pt", "value": "Parede de Lisboa 1755"}]
+    },
+    {
+      "key": "lab_mic",
+      "owner": "s0bar",
+      "where": "The microphone's stand-in on the phone when the browser has no speech recogniser (Lab only, round P10.7e): its caption.",
+      "cells": [{"key": "en", "value": "The phone's microphone (a Lab stand-in): tap what you would say"}, {"key": "pt", "value": "O microfone do telemóvel (um substituto do Lab): toca no que dirias"}],
+      "lab": [{"key": "en", "value": "The phone's microphone (a Lab stand-in): tap what you would say"}, {"key": "pt", "value": "O microfone do telemóvel (um substituto do Lab): toca no que dirias"}]
+    },
+    {
+      "key": "lab_mic_1",
+      "owner": "s0bar",
+      "where": "The microphone's stand-in: a phrase to say (a game's answer).",
+      "cells": [{"key": "en", "value": "boat"}, {"key": "pt", "value": "barqueiro"}],
+      "lab": [{"key": "en", "value": "boat"}, {"key": "pt", "value": "barqueiro"}]
+    },
+    {
+      "key": "lab_mic_2",
+      "owner": "s0bar",
+      "where": "The microphone's stand-in: a phrase to say (a kind of place).",
+      "cells": [{"key": "en", "value": "church"}, {"key": "pt", "value": "igreja"}],
+      "lab": [{"key": "en", "value": "church"}, {"key": "pt", "value": "igreja"}]
+    },
+    {
+      "key": "lab_mic_3",
+      "owner": "s0bar",
+      "where": "The microphone's stand-in: a phrase to say (a place).",
+      "cells": [{"key": "en", "value": "the palace"}, {"key": "pt", "value": "o paço"}],
+      "lab": [{"key": "en", "value": "the palace"}, {"key": "pt", "value": "o paço"}]
+    },
+    {
+      "key": "pbar_tip_side",
+      "owner": "s0bar",
+      "where": "The Side view button's tooltip (Lab only): Alt+drag turns the phone, Shift+wheel tilts it.",
+      "cells": [{"key": "en", "value": "Side view: the phone 35° to the side of the wall (Alt+drag turns, Shift+wheel tilts)"}, {"key": "pt", "value": "Vista de lado: o telemóvel a 35° da parede (Alt+arrastar roda, Shift+roda inclina)"}],
+      "lab": [{"key": "en", "value": "Side view: the phone 35° to the side of the wall (Alt+drag turns, Shift+wheel tilts)"}, {"key": "pt", "value": "Vista de lado: o telemóvel a 35° da parede (Alt+arrastar roda, Shift+roda inclina)"}]
+    },
+    {
+      "key": "pbar_front",
+      "owner": "s0bar",
+      "where": "The Side view button while the phone faces the wall.",
+      "cells": [{"key": "en", "value": "Front"}, {"key": "pt", "value": "Frente"}],
+      "lab": [{"key": "en", "value": "Front"}, {"key": "pt", "value": "Frente"}]
+    },
+    {
+      "key": "pbar_offwall",
+      "owner": "s0bar",
+      "where": "The Lab-only toggle that lets the camera pan past the wall's edges everywhere (round L3b; off by default).",
+      "cells": [{"key": "en", "value": "Aim off the wall"}, {"key": "pt", "value": "Apontar fora da parede"}],
+      "lab": [{"key": "en", "value": "Aim off the wall"}, {"key": "pt", "value": "Apontar fora da parede"}]
+    },
+    {
+      "key": "pbar_tip_offwall",
+      "owner": "s0bar",
+      "where": "Aim off the wall's tooltip (Lab only).",
+      "cells": [{"key": "en", "value": "Let a drag move the view past the picture's edges (the wall partly or fully out of view), to try the edge cases; On tap open always may"}, {"key": "pt", "value": "Deixar arrastar a vista para lá das margens da imagem (a parede em parte ou toda fora de vista), para experimentar os casos limite; com o toque aberto pode sempre"}],
+      "lab": [{"key": "en", "value": "Let a drag move the view past the picture's edges (the wall partly or fully out of view), to try the edge cases; On tap open always may"}, {"key": "pt", "value": "Deixar arrastar a vista para lá das margens da imagem (a parede em parte ou toda fora de vista), para experimentar os casos limite; com o toque aberto pode sempre"}]
+    },
+    {
+      "key": "pbar_camhint",
+      "owner": "s0bar",
+      "where": "The Preview strip's short hint of the Lab camera's gestures (Lab only).",
+      "cells": [{"key": "en", "value": "Drag: move · Wheel: zoom · Alt+drag: turn · Shift+wheel: tilt · Side: 35°"}, {"key": "pt", "value": "Arrastar: mover · Roda: zoom · Alt+arrastar: rodar · Shift+roda: inclinar · Lado: 35°"}],
+      "lab": [{"key": "en", "value": "Drag: move · Wheel: zoom · Alt+drag: turn · Shift+wheel: tilt · Side: 35°"}, {"key": "pt", "value": "Arrastar: mover · Roda: zoom · Alt+arrastar: rodar · Shift+roda: inclinar · Lado: 35°"}]
+    },
+    {
+      "key": "pbar_lower",
+      "owner": "s0bar",
+      "where": "The Lower the phone switch (Lab only, developer-only): the phone tilted down, as a visitor resting their arm; the tour on the wall goes to the rest view.",
+      "cells": [{"key": "en", "value": "Phone down"}, {"key": "pt", "value": "Telemóvel em baixo"}],
+      "lab": [{"key": "en", "value": "Phone down"}, {"key": "pt", "value": "Telemóvel em baixo"}]
+    },
+    {
+      "key": "pbar_raise",
+      "owner": "s0bar",
+      "where": "The Lower the phone switch while the phone is up (Lab only).",
+      "cells": [{"key": "en", "value": "Phone up"}, {"key": "pt", "value": "Telemóvel em cima"}],
+      "lab": [{"key": "en", "value": "Phone up"}, {"key": "pt", "value": "Telemóvel em cima"}]
+    },
+    {
+      "key": "pbar_tip_lower",
+      "owner": "s0bar",
+      "where": "The Lower the phone switch's tooltip (Lab only).",
+      "cells": [{"key": "en", "value": "Lower the phone: tilts the phone down past the Lowered tilt (developer-only; tap again to raise it)"}, {"key": "pt", "value": "Baixar o telemóvel: inclina-o para baixo além da inclinação de descanso (só para quem desenvolve; toque de novo para o levantar)"}],
+      "lab": [{"key": "en", "value": "Lower the phone: tilts the phone down past the Lowered tilt (developer-only; tap again to raise it)"}, {"key": "pt", "value": "Baixar o telemóvel: inclina-o para baixo além da inclinação de descanso (só para quem desenvolve; toque de novo para o levantar)"}]
+    },
+    {
+      "key": "pbar_side",
+      "owner": "s0bar",
+      "where": "The Side view button while the phone is turned.",
+      "cells": [{"key": "en", "value": "Side"}, {"key": "pt", "value": "Lado"}],
+      "lab": [{"key": "en", "value": "Side"}, {"key": "pt", "value": "Lado"}]
+    },
+    {
+      "key": "pbar_tip_scene",
+      "owner": "s0bar",
+      "where": "The Phone · Scene switch's tooltip (Lab only).",
+      "cells": [{"key": "en", "value": "Phone: what the visitor sees. Scene: the wall without the app, every shape outlined"}, {"key": "pt", "value": "Telemóvel: o que o visitante vê. Cena: a parede sem a app, cada forma contornada"}],
+      "lab": [{"key": "en", "value": "Phone: what the visitor sees. Scene: the wall without the app, every shape outlined"}, {"key": "pt", "value": "Telemóvel: o que o visitante vê. Cena: a parede sem a app, cada forma contornada"}]
+    },
+    {
+      "key": "pbar_phone_scene",
+      "owner": "s0bar",
+      "where": "The Phone · Scene switch on Phone.",
+      "cells": [{"key": "en", "value": "Phone"}, {"key": "pt", "value": "Telemóvel"}],
+      "lab": [{"key": "en", "value": "Phone"}, {"key": "pt", "value": "Telemóvel"}]
+    },
+    {
+      "key": "pbar_scene",
+      "owner": "s0bar",
+      "where": "The Phone · Scene switch on Scene.",
+      "cells": [{"key": "en", "value": "Scene"}, {"key": "pt", "value": "Cena"}],
+      "lab": [{"key": "en", "value": "Scene"}, {"key": "pt", "value": "Cena"}]
+    },
+    {
+      "key": "pbar_net",
+      "owner": "s0bar",
+      "where": "The preview bar's phone network (developer-only): the network the Lab's phone says it has; {0} this computer's, mobile data, slow or offline.",
+      "cells": [{"key": "en", "value": "Network: {0}"}, {"key": "pt", "value": "Rede: {0}"}],
+      "lab": [{"key": "en", "value": "Network: {0}"}, {"key": "pt", "value": "Rede: {0}"}]
+    },
+    {
+      "key": "pbar_saver",
+      "owner": "s0bar",
+      "where": "The Preview strip's battery saver (developer-only stand-in for the phone's own).",
+      "cells": [{"key": "en", "value": "Battery saver"}, {"key": "pt", "value": "Poupança de bateria"}],
+      "lab": [{"key": "en", "value": "Battery saver"}, {"key": "pt", "value": "Poupança de bateria"}]
+    },
+    {
+      "key": "pbar_call",
+      "owner": "s0bar",
+      "where": "The Preview strip's call (developer-only stand-in: a call interrupts the audio).",
+      "cells": [{"key": "en", "value": "A call"}, {"key": "pt", "value": "Uma chamada"}],
+      "lab": [{"key": "en", "value": "A call"}, {"key": "pt", "value": "Uma chamada"}]
+    },
+    {
+      "key": "pbar_tip_saver",
+      "owner": "s0bar",
+      "where": "The battery saver button's tooltip.",
+      "cells": [{"key": "en", "value": "The phone's battery saver (a stand-in, never in the app): lighter effects, said once"}, {"key": "pt", "value": "A poupança de bateria do telemóvel (um substituto, nunca na app): efeitos mais leves, dito uma vez"}],
+      "lab": [{"key": "en", "value": "The phone's battery saver (a stand-in, never in the app): lighter effects, said once"}, {"key": "pt", "value": "A poupança de bateria do telemóvel (um substituto, nunca na app): efeitos mais leves, dito uma vez"}]
+    },
+    {
+      "key": "pbar_tip_call",
+      "owner": "s0bar",
+      "where": "The call button's tooltip.",
+      "cells": [{"key": "en", "value": "A phone call (a stand-in, never in the app): the guide pauses; after it, one tap goes on"}, {"key": "pt", "value": "Uma chamada (um substituto, nunca na app): o guia pára; depois, um toque continua"}],
+      "lab": [{"key": "en", "value": "A phone call (a stand-in, never in the app): the guide pauses; after it, one tap goes on"}, {"key": "pt", "value": "Uma chamada (um substituto, nunca na app): o guia pára; depois, um toque continua"}]
+    },
+    {
+      "key": "pbar_net_mobile",
+      "owner": "s0bar",
+      "where": "The phone network button on mobile data (the visit pack waits for Wi-Fi).",
+      "cells": [{"key": "en", "value": "mobile data"}, {"key": "pt", "value": "dados móveis"}],
+      "lab": [{"key": "en", "value": "mobile data"}, {"key": "pt", "value": "dados móveis"}]
+    },
+    {
+      "key": "pbar_net_slow",
+      "owner": "s0bar",
+      "where": "The phone network button on a slow network (live answers wait, then take their offline form).",
+      "cells": [{"key": "en", "value": "slow"}, {"key": "pt", "value": "lenta"}],
+      "lab": [{"key": "en", "value": "slow"}, {"key": "pt", "value": "lenta"}]
+    },
+    {
+      "key": "pbar_net_offline",
+      "owner": "s0bar",
+      "where": "The phone network button with no network.",
+      "cells": [{"key": "en", "value": "offline"}, {"key": "pt", "value": "sem rede"}],
+      "lab": [{"key": "en", "value": "offline"}, {"key": "pt", "value": "sem rede"}]
+    },
+    {
+      "key": "pbar_tip_net",
+      "owner": "s0bar",
+      "where": "The phone network button's tooltip.",
+      "cells": [{"key": "en", "value": "The phone's network (a stand-in, never in the app): this computer's, mobile data, slow or offline. The app follows it (App › 1.5 › Without a network)."}, {"key": "pt", "value": "A rede do telefone (um substituto, nunca na app): a deste computador, dados móveis, lenta ou sem rede. A app segue-a (App › 1.5 › Sem rede)."}],
+      "lab": [{"key": "en", "value": "The phone's network (a stand-in, never in the app): this computer's, mobile data, slow or offline. The app follows it (App › 1.5 › Without a network)."}, {"key": "pt", "value": "A rede do telefone (um substituto, nunca na app): a deste computador, dados móveis, lenta ou sem rede. A app segue-a (App › 1.5 › Sem rede)."}]
+    },
+    {
+      "key": "pbar_study",
+      "owner": "s0bar",
+      "where": "The Preview strip's researcher tools (round L2e; Unity: the dev panel behind a gesture, developer builds only): the session now; {0} its id.",
+      "cells": [{"key": "en", "value": "Session {0}"}, {"key": "pt", "value": "Sessão {0}"}],
+      "lab": [{"key": "en", "value": "Session {0}"}, {"key": "pt", "value": "Sessão {0}"}]
+    },
+    {
+      "key": "pbar_study_none",
+      "owner": "s0bar",
+      "where": "The researcher tools: no session (no consent yet, or a no).",
+      "cells": [{"key": "en", "value": "No session"}, {"key": "pt", "value": "Sem sessão"}],
+      "lab": [{"key": "en", "value": "No session"}, {"key": "pt", "value": "Sem sessão"}]
+    },
+    {
+      "key": "pbar_study_adapt",
+      "owner": "s0bar",
+      "where": "The adaptation switch (developer-only): On adapts to the visitor's profile, Off gives one fixed profile to all; recorded at the session's start; {0} On or Off.",
+      "cells": [{"key": "en", "value": "Adaptive: {0}"}, {"key": "pt", "value": "Adaptativa: {0}"}],
+      "lab": [{"key": "en", "value": "Adaptive: {0}"}, {"key": "pt", "value": "Adaptativa: {0}"}]
+    },
+    {
+      "key": "pbar_study_cond",
+      "owner": "s0bar",
+      "where": "The study's condition label (developer-only), recorded in every event; {0} the condition.",
+      "cells": [{"key": "en", "value": "Condition: {0}"}, {"key": "pt", "value": "Condição: {0}"}],
+      "lab": [{"key": "en", "value": "Condition: {0}"}, {"key": "pt", "value": "Condição: {0}"}]
+    },
+    {
+      "key": "pbar_study_mark",
+      "owner": "s0bar",
+      "where": "The researcher's mark (developer-only): one event with its number; {0} the marks so far.",
+      "cells": [{"key": "en", "value": "Mark ({0})"}, {"key": "pt", "value": "Marcar ({0})"}],
+      "lab": [{"key": "en", "value": "Mark ({0})"}, {"key": "pt", "value": "Marcar ({0})"}]
+    },
+    {
+      "key": "pbar_study_lock",
+      "owner": "s0bar",
+      "where": "The study lock (developer-only): the participant cannot change the profile or the condition.",
+      "cells": [{"key": "en", "value": "Lock"}, {"key": "pt", "value": "Bloquear"}],
+      "lab": [{"key": "en", "value": "Lock"}, {"key": "pt", "value": "Bloquear"}]
+    },
+    {
+      "key": "pbar_study_locked",
+      "owner": "s0bar",
+      "where": "The study lock while on.",
+      "cells": [{"key": "en", "value": "Locked"}, {"key": "pt", "value": "Bloqueado"}],
+      "lab": [{"key": "en", "value": "Locked"}, {"key": "pt", "value": "Bloqueado"}]
+    },
+    {
+      "key": "pbar_study_export",
+      "owner": "s0bar",
+      "where": "Export sessions (developer-only): this session's file as JSON lines (Unity: Android's share sheet, no cable).",
+      "cells": [{"key": "en", "value": "Export sessions"}, {"key": "pt", "value": "Exportar sessões"}],
+      "lab": [{"key": "en", "value": "Export sessions"}, {"key": "pt", "value": "Exportar sessões"}]
+    },
+    {
+      "key": "pbar_tip_study",
+      "owner": "s0bar",
+      "where": "The researcher tools' tooltip.",
+      "cells": [{"key": "en", "value": "The researcher's tools (developer builds only, never in the app): the session, adaptive or fixed, the condition, a mark, the lock, the session's file"}, {"key": "pt", "value": "As ferramentas do investigador (só em versões de desenvolvimento, nunca na app): a sessão, adaptativa ou fixa, a condição, uma marca, o bloqueio, o ficheiro da sessão"}],
+      "lab": [{"key": "en", "value": "The researcher's tools (developer builds only, never in the app): the session, adaptive or fixed, the condition, a mark, the lock, the session's file"}, {"key": "pt", "value": "As ferramentas do investigador (só em versões de desenvolvimento, nunca na app): a sessão, adaptativa ou fixa, a condição, uma marca, o bloqueio, o ficheiro da sessão"}]
+    },
+    {
+      "key": "pbar_ar",
+      "owner": "s0bar",
+      "where": "The No AR button while the phone runs AR.",
+      "cells": [{"key": "en", "value": "AR"}, {"key": "pt", "value": "RA"}],
+      "lab": [{"key": "en", "value": "AR"}, {"key": "pt", "value": "RA"}]
+    },
+    {
+      "key": "pbar_noar",
+      "owner": "s0bar",
+      "where": "The No AR button while the phone has no AR: the flat wall (App › 1.3 › A phone without AR).",
+      "cells": [{"key": "en", "value": "No AR"}, {"key": "pt", "value": "Sem RA"}],
+      "lab": [{"key": "en", "value": "No AR"}, {"key": "pt", "value": "Sem RA"}]
+    },
+    {
+      "key": "pbar_tip_noar",
+      "owner": "s0bar",
+      "where": "The No AR button's tooltip.",
+      "cells": [{"key": "en", "value": "A phone without AR support (a stand-in, never in the app): the flat wall or Explore, as App › 1.3 › A phone without AR says"}, {"key": "pt", "value": "Um telemóvel sem RA (um substituto, nunca na app): a parede plana ou Explorar, como diz App › 1.3 › Um telemóvel sem RA"}],
+      "lab": [{"key": "en", "value": "A phone without AR support (a stand-in, never in the app): the flat wall or Explore, as App › 1.3 › A phone without AR says"}, {"key": "pt", "value": "Um telemóvel sem RA (um substituto, nunca na app): a parede plana ou Explorar, como diz App › 1.3 › Um telemóvel sem RA"}]
+    },
+    {
+      "key": "pbar_standins",
+      "owner": "s0bar",
+      "where": "The Preview's Lab-only group (round L2): the phone's keyboard and microphone have stand-ins.",
+      "cells": [{"key": "en", "value": "The keyboard and the microphone have stand-ins on the phone: they show when the search has the focus, or when the browser cannot listen."}, {"key": "pt", "value": "O teclado e o microfone têm substitutos no telemóvel: aparecem quando a pesquisa tem o foco, ou quando o navegador não consegue ouvir."}],
+      "lab": [{"key": "en", "value": "The keyboard and the microphone have stand-ins on the phone: they show when the search has the focus, or when the browser cannot listen."}, {"key": "pt", "value": "O teclado e o microfone têm substitutos no telemóvel: aparecem quando a pesquisa tem o foco, ou quando o navegador não consegue ouvir."}]
+    }
+  ]
+}

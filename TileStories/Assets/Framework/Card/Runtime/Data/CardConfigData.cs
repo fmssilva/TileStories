@@ -33,9 +33,9 @@ namespace TileStories.Data
         // The Block Library: one row per kind the developer changed. A kind with no row is enabled with
         // its own default variant (BlockLibraryRule), so a new built-in kind needs no config edit.
         public List<BlockKindSetting> kinds = new();
-        // Card Texts: this wall's own wording of the card's UI texts ("Did you know?", the close label...). A key
-        // with no row here, or a language with no text, uses the framework's default (CardStrings).
-        public List<CardStringEntry> strings = new();
+        // The wall's own wording of the interface's words (words/card.json): any domain's key, or a word of the wall's own. A key
+        // with no entry here, or a language with no cell, reads the framework's word file (WordTable); never another language.
+        public List<WordEntry> strings = new();
         // The wall's glossary: a card text marks a word as [[term]] (or [[shown words|term]]) and the visitor taps it
         // for this definition (GlossaryMarkup, CardGlossary)
         public List<GlossaryEntry> glossary = new();

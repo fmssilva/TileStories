@@ -1,0 +1,2219 @@
+{
+  "format": "words",
+  "version": 1,
+  "domain": "Card",
+  "words": [
+    {
+      "key": "visitor_settings",
+      "owner": "",
+      "where": "The name of the gear button in the card's top bar, beside the close button (its tooltip and accessible name: the gear has no words), and the title of the small settings panel it opens.",
+      "cells": [{"key": "en", "value": "Card settings"}, {"key": "pt", "value": "Definições do cartão"}],
+      "lab": []
+    },
+    {
+      "key": "settings_appearance",
+      "owner": "",
+      "where": "The title of the group in the card's Aa settings that switches the app between its light and dark colours.",
+      "cells": [{"key": "en", "value": "Appearance"}, {"key": "pt", "value": "Aspeto"}],
+      "lab": []
+    },
+    {
+      "key": "family_about",
+      "owner": "",
+      "where": "The words a visitor reads for the About family, which holds the description of the point itself, its facts and its quotes. A navigation element shows it as the name of that section.",
+      "cells": [{"key": "en", "value": "About"}, {"key": "pt", "value": "Sobre"}],
+      "lab": []
+    },
+    {
+      "key": "family_media",
+      "owner": "",
+      "where": "The words a visitor reads for the Media family, which holds pictures, video, 3D models and panoramas. A navigation element shows it as the name of that section.",
+      "cells": [{"key": "en", "value": "Media"}, {"key": "pt", "value": "Média"}],
+      "lab": []
+    },
+    {
+      "key": "family_guides",
+      "owner": "",
+      "where": "The words a visitor reads for the Guides family. It reads Listen because the family holds the audio guide. A navigation element shows it as the name of that section.",
+      "cells": [{"key": "en", "value": "Listen"}, {"key": "pt", "value": "Ouvir"}],
+      "lab": []
+    },
+    {
+      "key": "family_stories",
+      "owner": "",
+      "where": "The words a visitor reads for the Stories family, which holds timelines, people, chapters and dialogues. A navigation element shows it as the name of that section.",
+      "cells": [{"key": "en", "value": "Stories"}, {"key": "pt", "value": "Histórias"}],
+      "lab": []
+    },
+    {
+      "key": "family_ar",
+      "owner": "",
+      "where": "The words a visitor reads for the AR family, whose blocks show something on the real wall or place a model in the room. A navigation element shows it as the name of that section.",
+      "cells": [{"key": "en", "value": "In AR"}, {"key": "pt", "value": "Em RA"}],
+      "lab": []
+    },
+    {
+      "key": "family_play",
+      "owner": "",
+      "where": "The words a visitor reads for the Play family, which holds questions, polls and collectables. A navigation element shows it as the name of that section.",
+      "cells": [{"key": "en", "value": "Play"}, {"key": "pt", "value": "Jogar"}],
+      "lab": []
+    },
+    {
+      "key": "family_visit",
+      "owner": "",
+      "where": "The words a visitor reads for the Visit family, which holds opening times, where to find things and nearby points. A navigation element shows it as the name of that section.",
+      "cells": [{"key": "en", "value": "Visit"}, {"key": "pt", "value": "Visitar"}],
+      "lab": []
+    },
+    {
+      "key": "family_community",
+      "owner": "",
+      "where": "The words a visitor reads for the Community family, which holds what a visitor sends back. A navigation element shows it as the name of that section.",
+      "cells": [{"key": "en", "value": "Community"}, {"key": "pt", "value": "Comunidade"}],
+      "lab": []
+    },
+    {
+      "key": "family_navigation",
+      "owner": "",
+      "where": "The name of the Navigation family, which holds the blocks that move the visitor inside the card (an icon grid of its sections). It is never a section of the card's own navigation.",
+      "cells": [{"key": "en", "value": "Navigation"}, {"key": "pt", "value": "Navegação"}],
+      "lab": []
+    },
+    {
+      "key": "family_meta",
+      "owner": "",
+      "where": "The words a visitor reads for the Sources family, which says where the content came from. These blocks close the card, so it is also what a contents list calls its last section.",
+      "cells": [{"key": "en", "value": "Sources"}, {"key": "pt", "value": "Fontes"}],
+      "lab": []
+    },
+    {
+      "key": "format_read",
+      "owner": "",
+      "where": "The words a visitor reads for the Read format, blocks of text to read (the description, facts, quotes, a timeline). A navigation element shows it as the name of that section when the card is grouped by format.",
+      "cells": [{"key": "en", "value": "Read"}, {"key": "pt", "value": "Ler"}],
+      "lab": []
+    },
+    {
+      "key": "format_look",
+      "owner": "",
+      "where": "The words a visitor reads for the Look format, blocks whose picture or drawing is the content (galleries, zoomable pictures, maps). A navigation element shows it as the name of that section when the card is grouped by format.",
+      "cells": [{"key": "en", "value": "Look"}, {"key": "pt", "value": "Ver"}],
+      "lab": []
+    },
+    {
+      "key": "format_watch",
+      "owner": "",
+      "where": "The words a visitor reads for the Watch format, the video blocks. A navigation element shows it as the name of that section when the card is grouped by format.",
+      "cells": [{"key": "en", "value": "Watch"}, {"key": "pt", "value": "Assistir"}],
+      "lab": []
+    },
+    {
+      "key": "format_listen",
+      "owner": "",
+      "where": "The words a visitor reads for the Listen format, the audio guides. A navigation element shows it as the name of that section when the card is grouped by format.",
+      "cells": [{"key": "en", "value": "Listen"}, {"key": "pt", "value": "Ouvir"}],
+      "lab": []
+    },
+    {
+      "key": "format_model",
+      "owner": "",
+      "where": "The words a visitor reads for the Immersive format, 3D models, 360 panoramas and what is shown in the room or on the wall. A navigation element shows it as the name of that section when the card is grouped by format.",
+      "cells": [{"key": "en", "value": "Immersive"}, {"key": "pt", "value": "Imersivo"}],
+      "lab": []
+    },
+    {
+      "key": "format_interact",
+      "owner": "",
+      "where": "The words a visitor reads for the Interact format, blocks where the visitor does something (questions, polls, feedback, buttons). A navigation element shows it as the name of that section when the card is grouped by format.",
+      "cells": [{"key": "en", "value": "Interact"}, {"key": "pt", "value": "Interagir"}],
+      "lab": []
+    },
+    {
+      "key": "kind_rich_text",
+      "owner": "",
+      "where": "The name of a block of written text as one kind of block. A chip of the Kind Chips or Icon Tabs With Chips navigation shows it.",
+      "cells": [{"key": "en", "value": "Text"}, {"key": "pt", "value": "Texto"}],
+      "lab": []
+    },
+    {
+      "key": "kind_fun_fact",
+      "owner": "",
+      "where": "The name of the fun fact block as one kind of block. A chip of the Kind Chips or Icon Tabs With Chips navigation shows it.",
+      "cells": [{"key": "en", "value": "Fun fact"}, {"key": "pt", "value": "Curiosidade"}],
+      "lab": []
+    },
+    {
+      "key": "kind_pull_quote",
+      "owner": "",
+      "where": "The name of a quotation block as one kind of block. A chip of the Kind Chips or Icon Tabs With Chips navigation shows it.",
+      "cells": [{"key": "en", "value": "Quote"}, {"key": "pt", "value": "Citação"}],
+      "lab": []
+    },
+    {
+      "key": "kind_process_steps",
+      "owner": "",
+      "where": "The name of the numbered steps of how something was made or done as one kind of block. A chip of the Kind Chips or Icon Tabs With Chips navigation shows it.",
+      "cells": [{"key": "en", "value": "Steps"}, {"key": "pt", "value": "Passos"}],
+      "lab": []
+    },
+    {
+      "key": "kind_swatches",
+      "owner": "",
+      "where": "The name of the colour samples block as one kind of block. A chip of the Kind Chips or Icon Tabs With Chips navigation shows it.",
+      "cells": [{"key": "en", "value": "Colours"}, {"key": "pt", "value": "Cores"}],
+      "lab": []
+    },
+    {
+      "key": "kind_zoom_image",
+      "owner": "",
+      "where": "The name of the picture a visitor can zoom into as one kind of block. A chip of the Kind Chips or Icon Tabs With Chips navigation shows it.",
+      "cells": [{"key": "en", "value": "Detail"}, {"key": "pt", "value": "Detalhe"}],
+      "lab": []
+    },
+    {
+      "key": "kind_person",
+      "owner": "",
+      "where": "The name of the block about a person as one kind of block. A chip of the Kind Chips or Icon Tabs With Chips navigation shows it.",
+      "cells": [{"key": "en", "value": "People"}, {"key": "pt", "value": "Pessoas"}],
+      "lab": []
+    },
+    {
+      "key": "kind_story_chapters",
+      "owner": "",
+      "where": "The name of the story told in chapters as one kind of block. A chip of the Kind Chips or Icon Tabs With Chips navigation shows it.",
+      "cells": [{"key": "en", "value": "Chapters"}, {"key": "pt", "value": "Capítulos"}],
+      "lab": []
+    },
+    {
+      "key": "kind_show_on_wall",
+      "owner": "",
+      "where": "The name of the button that shows the point on the wall as one kind of block. A chip of the Kind Chips or Icon Tabs With Chips navigation shows it.",
+      "cells": [{"key": "en", "value": "On the wall"}, {"key": "pt", "value": "Na parede"}],
+      "lab": []
+    },
+    {
+      "key": "nav_more",
+      "owner": "",
+      "where": "The last slot of the Bottom Bar when the card has more sections than Bar Slots; a tap on it lists the sections that did not fit.",
+      "cells": [{"key": "en", "value": "More"}, {"key": "pt", "value": "Mais"}],
+      "lab": []
+    },
+    {
+      "key": "close",
+      "owner": "s5top",
+      "where": "The name of the round close button at the top right of the card (read by screen readers and shown as its tooltip).",
+      "cells": [{"key": "en", "value": "Close"}, {"key": "pt", "value": "Fechar"}],
+      "lab": [{"key": "en", "value": "Close"}, {"key": "pt", "value": "Fechar"}]
+    },
+    {
+      "key": "fun_fact_label",
+      "owner": "el:callout",
+      "where": "The small heading above every fact of a Fun Fact block.",
+      "cells": [{"key": "en", "value": "Did you know?"}, {"key": "pt", "value": "Sabia que?"}],
+      "lab": [{"key": "en", "value": "Did you know?"}, {"key": "pt", "value": "Sabia que?"}]
+    },
+    {
+      "key": "fun_fact_hint",
+      "owner": "el:callout",
+      "where": "The line a Fun Fact card in the Flip look shows until the visitor taps it.",
+      "cells": [{"key": "en", "value": "Tap to reveal"}, {"key": "pt", "value": "Toque para ver"}],
+      "lab": [{"key": "en", "value": "Tap to reveal"}, {"key": "pt", "value": "Toque para ver"}]
+    },
+    {
+      "key": "status_heading",
+      "owner": "bd:status",
+      "where": "The small heading above the condition in a Status block.",
+      "cells": [{"key": "en", "value": "Condition"}, {"key": "pt", "value": "Estado"}],
+      "lab": [{"key": "en", "value": "Condition"}, {"key": "pt", "value": "Estado"}]
+    },
+    {
+      "key": "status_unknown_mark",
+      "owner": "bd:status",
+      "where": "The mark inside the outline of a Status block when nobody assessed the condition.",
+      "cells": [{"key": "en", "value": "?"}, {"key": "pt", "value": "?"}],
+      "lab": [{"key": "en", "value": "?"}, {"key": "pt", "value": "?"}]
+    },
+    {
+      "key": "status_unknown",
+      "owner": "bd:status",
+      "where": "The condition's name in a Status block when nobody assessed it and the wall's outline types have no row to name it.",
+      "cells": [{"key": "en", "value": "Not assessed"}, {"key": "pt", "value": "Não avaliado"}],
+      "lab": [{"key": "en", "value": "Not assessed"}, {"key": "pt", "value": "Não avaliado"}]
+    },
+    {
+      "key": "status_percent",
+      "owner": "bd:status",
+      "where": "The condition's name in a Status block when the wall's outline types do not name it; {0} is the damage percentage.",
+      "cells": [{"key": "en", "value": "{0}% damaged"}, {"key": "pt", "value": "{0}% danificado"}],
+      "lab": [{"key": "en", "value": "{0}% damaged"}, {"key": "pt", "value": "{0}% danificado"}]
+    },
+    {
+      "key": "sources_heading",
+      "owner": "bd:sources",
+      "where": "The heading of a Sources block.",
+      "cells": [{"key": "en", "value": "Sources"}, {"key": "pt", "value": "Fontes"}],
+      "lab": [{"key": "en", "value": "Sources"}, {"key": "pt", "value": "Fontes"}]
+    },
+    {
+      "key": "sources_verified",
+      "owner": "bd:sources",
+      "where": "The chip of a Sources block in the With Confidence look when Content Status is Verified.",
+      "cells": [{"key": "en", "value": "Verified"}, {"key": "pt", "value": "Verificado"}],
+      "lab": [{"key": "en", "value": "Verified"}, {"key": "pt", "value": "Verificado"}]
+    },
+    {
+      "key": "sources_draft",
+      "owner": "bd:sources",
+      "where": "The chip of a Sources block in the With Confidence look when Content Status is Draft.",
+      "cells": [{"key": "en", "value": "Draft"}, {"key": "pt", "value": "Rascunho"}],
+      "lab": [{"key": "en", "value": "Draft"}, {"key": "pt", "value": "Rascunho"}]
+    },
+    {
+      "key": "timeline_now",
+      "owner": "bd:timeline",
+      "where": "The end point a Timeline block adds after its last event while Highlight Now is on.",
+      "cells": [{"key": "en", "value": "Now"}, {"key": "pt", "value": "Hoje"}],
+      "lab": [{"key": "en", "value": "Now"}, {"key": "pt", "value": "Hoje"}]
+    },
+    {
+      "key": "story_chapter_of",
+      "owner": "bd:story",
+      "where": "The line above a Story Chapters chapter, where {0} is the chapter shown and {1} how many there are.",
+      "cells": [{"key": "en", "value": "Chapter {0} of {1}"}, {"key": "pt", "value": "Capítulo {0} de {1}"}],
+      "lab": [{"key": "en", "value": "Chapter {0} of {1}"}, {"key": "pt", "value": "Capítulo {0} de {1}"}]
+    },
+    {
+      "key": "story_previous",
+      "owner": "bd:story",
+      "where": "The button of a Story Chapters block that goes back one chapter.",
+      "cells": [{"key": "en", "value": "Previous"}, {"key": "pt", "value": "Anterior"}],
+      "lab": [{"key": "en", "value": "Previous"}, {"key": "pt", "value": "Anterior"}]
+    },
+    {
+      "key": "story_next",
+      "owner": "bd:story",
+      "where": "The button of a Story Chapters block that goes on to the next chapter.",
+      "cells": [{"key": "en", "value": "Next"}, {"key": "pt", "value": "Seguinte"}],
+      "lab": [{"key": "en", "value": "Next"}, {"key": "pt", "value": "Seguinte"}]
+    },
+    {
+      "key": "compare_heading",
+      "owner": "bd:compare_points",
+      "where": "The small heading of a Compare Points block, above the two points' conditions side by side.",
+      "cells": [{"key": "en", "value": "Side by side"}, {"key": "pt", "value": "Lado a lado"}],
+      "lab": [{"key": "en", "value": "Side by side"}, {"key": "pt", "value": "Lado a lado"}]
+    },
+    {
+      "key": "header_then",
+      "owner": "bd:header",
+      "where": "The label on the left half of a Then and Now header picture.",
+      "cells": [{"key": "en", "value": "Then"}, {"key": "pt", "value": "Antes"}],
+      "lab": [{"key": "en", "value": "Then"}, {"key": "pt", "value": "Antes"}]
+    },
+    {
+      "key": "header_now",
+      "owner": "bd:header",
+      "where": "The label on the right half of a Then and Now header picture.",
+      "cells": [{"key": "en", "value": "Now"}, {"key": "pt", "value": "Hoje"}],
+      "lab": [{"key": "en", "value": "Now"}, {"key": "pt", "value": "Hoje"}]
+    },
+    {
+      "key": "before_label",
+      "owner": "el:before_after",
+      "where": "The label of the left side of a Before and After slider when the block names none.",
+      "cells": [{"key": "en", "value": "Before"}, {"key": "pt", "value": "Antes"}],
+      "lab": [{"key": "en", "value": "Before"}, {"key": "pt", "value": "Antes"}]
+    },
+    {
+      "key": "after_label",
+      "owner": "el:before_after",
+      "where": "The label of the right side of a Before and After slider when the block names none.",
+      "cells": [{"key": "en", "value": "After"}, {"key": "pt", "value": "Depois"}],
+      "lab": [{"key": "en", "value": "After"}, {"key": "pt", "value": "Depois"}]
+    },
+    {
+      "key": "gallery_name",
+      "owner": "bd:gallery",
+      "where": "A gallery's name in the breadcrumb of the full-screen picture view (card title > this).",
+      "cells": [{"key": "en", "value": "Gallery"}, {"key": "pt", "value": "Galeria"}],
+      "lab": [{"key": "en", "value": "Gallery"}, {"key": "pt", "value": "Galeria"}]
+    },
+    {
+      "key": "gallery_count",
+      "owner": "bd:gallery",
+      "where": "Under a stacked gallery: how many pictures it holds ({0} = the number).",
+      "cells": [{"key": "en", "value": "{0} pictures"}, {"key": "pt", "value": "{0} imagens"}],
+      "lab": [{"key": "en", "value": "{0} pictures"}, {"key": "pt", "value": "{0} imagens"}]
+    },
+    {
+      "key": "page_back",
+      "owner": "s5back",
+      "where": "The Back arrow of the full-screen view (its tooltip and accessible name; the arrow shows no word).",
+      "cells": [{"key": "en", "value": "Back to the card"}, {"key": "pt", "value": "Voltar ao cartão"}],
+      "lab": [{"key": "en", "value": "Back to the card"}, {"key": "pt", "value": "Voltar ao cartão"}]
+    },
+    {
+      "key": "page_previous",
+      "owner": "s5prevnext",
+      "where": "The small label of the Previous card at the foot of a block page (above the neighbouring block's name).",
+      "cells": [{"key": "en", "value": "Previous"}, {"key": "pt", "value": "Anterior"}],
+      "lab": [{"key": "en", "value": "Previous"}, {"key": "pt", "value": "Anterior"}]
+    },
+    {
+      "key": "page_next",
+      "owner": "s5prevnext",
+      "where": "The small label of the Next card at the foot of a block page (above the neighbouring block's name).",
+      "cells": [{"key": "en", "value": "Next"}, {"key": "pt", "value": "Seguinte"}],
+      "lab": [{"key": "en", "value": "Next"}, {"key": "pt", "value": "Seguinte"}]
+    },
+    {
+      "key": "zoom_hint",
+      "owner": "bd:gallery",
+      "where": "The hint under a Zoom Image picture.",
+      "cells": [{"key": "en", "value": "Pinch to zoom in"}, {"key": "pt", "value": "Afaste os dedos para ampliar"}],
+      "lab": [{"key": "en", "value": "Pinch to zoom in"}, {"key": "pt", "value": "Afaste os dedos para ampliar"}]
+    },
+    {
+      "key": "hotspot_hint",
+      "owner": "el:hotspot",
+      "where": "The hint under a Hotspot Image picture (a tap on a spot opens its text).",
+      "cells": [{"key": "en", "value": "Tap a spot to read about it"}, {"key": "pt", "value": "Toque num ponto para saber mais"}],
+      "lab": [{"key": "en", "value": "Tap a spot to read about it"}, {"key": "pt", "value": "Toque num ponto para saber mais"}]
+    },
+    {
+      "key": "wall_locator_heading",
+      "owner": "bd:wall_locator",
+      "where": "The title over a Wall Locator block when its Heading is empty.",
+      "cells": [{"key": "en", "value": "On this wall"}, {"key": "pt", "value": "Nesta parede"}],
+      "lab": [{"key": "en", "value": "On this wall"}, {"key": "pt", "value": "Nesta parede"}]
+    },
+    {
+      "key": "wall_locator_you",
+      "owner": "bd:wall_locator",
+      "where": "Wall Locator, Strip: the mark of the visitor's own place along the wall (in the app).",
+      "cells": [{"key": "en", "value": "You are here"}, {"key": "pt", "value": "Está aqui"}],
+      "lab": [{"key": "en", "value": "You are here"}, {"key": "pt", "value": "Está aqui"}]
+    },
+    {
+      "key": "today_map_heading",
+      "owner": "bd:today_map",
+      "where": "The title over a Today Map block when its Heading is empty.",
+      "cells": [{"key": "en", "value": "Where it is today"}, {"key": "pt", "value": "Onde fica hoje"}],
+      "lab": [{"key": "en", "value": "Where it is today"}, {"key": "pt", "value": "Onde fica hoje"}]
+    },
+    {
+      "key": "today_map_directions",
+      "owner": "bd:today_map",
+      "where": "Today Map: the button that opens the Maps Link.",
+      "cells": [{"key": "en", "value": "Directions"}, {"key": "pt", "value": "Como chegar"}],
+      "lab": [{"key": "en", "value": "Directions"}, {"key": "pt", "value": "Como chegar"}]
+    },
+    {
+      "key": "today_map_then",
+      "owner": "bd:today_map",
+      "where": "Today Map, Bridge: the word over the point as the wall shows it.",
+      "cells": [{"key": "en", "value": "On the wall"}, {"key": "pt", "value": "Na parede"}],
+      "lab": [{"key": "en", "value": "On the wall"}, {"key": "pt", "value": "Na parede"}]
+    },
+    {
+      "key": "today_map_now",
+      "owner": "bd:today_map",
+      "where": "Today Map, Bridge: the word over the map of where it is now.",
+      "cells": [{"key": "en", "value": "Today"}, {"key": "pt", "value": "Hoje"}],
+      "lab": [{"key": "en", "value": "Today"}, {"key": "pt", "value": "Hoje"}]
+    },
+    {
+      "key": "today_map_coordinates",
+      "owner": "bd:today_map",
+      "where": "Today Map: how the latitude ({0}) and longitude ({1}) are written under the map.",
+      "cells": [{"key": "en", "value": "{0}, {1}"}, {"key": "pt", "value": "{0}, {1}"}],
+      "lab": [{"key": "en", "value": "{0}, {1}"}, {"key": "pt", "value": "{0}, {1}"}]
+    },
+    {
+      "key": "related_heading",
+      "owner": "bd:related",
+      "where": "The title over a Related block when its Heading is empty.",
+      "cells": [{"key": "en", "value": "Related"}, {"key": "pt", "value": "Relacionado"}],
+      "lab": [{"key": "en", "value": "Related"}, {"key": "pt", "value": "Relacionado"}]
+    },
+    {
+      "key": "knowledge_check_heading",
+      "owner": "bd:knowledge_check",
+      "where": "The default heading of a Knowledge Check block, when its own Heading is empty.",
+      "cells": [{"key": "en", "value": "Test yourself"}, {"key": "pt", "value": "Teste-se"}],
+      "lab": [{"key": "en", "value": "Test yourself"}, {"key": "pt", "value": "Teste-se"}]
+    },
+    {
+      "key": "knowledge_question_of",
+      "owner": "bd:knowledge_check",
+      "where": "Above a question when a Knowledge Check has more than one ({0} = this question, {1} = how many).",
+      "cells": [{"key": "en", "value": "Question {0} of {1}"}, {"key": "pt", "value": "Pergunta {0} de {1}"}],
+      "lab": [{"key": "en", "value": "Question {0} of {1}"}, {"key": "pt", "value": "Pergunta {0} de {1}"}]
+    },
+    {
+      "key": "knowledge_correct",
+      "owner": "bd:knowledge_check",
+      "where": "The line shown after a right answer, before the explanation.",
+      "cells": [{"key": "en", "value": "Correct!"}, {"key": "pt", "value": "Certo!"}],
+      "lab": [{"key": "en", "value": "Correct!"}, {"key": "pt", "value": "Certo!"}]
+    },
+    {
+      "key": "knowledge_wrong",
+      "owner": "bd:knowledge_check",
+      "where": "The gentle line shown after a wrong answer, before the explanation.",
+      "cells": [{"key": "en", "value": "Actually..."}, {"key": "pt", "value": "Na verdade..."}],
+      "lab": [{"key": "en", "value": "Actually..."}, {"key": "pt", "value": "Na verdade..."}]
+    },
+    {
+      "key": "knowledge_true",
+      "owner": "bd:knowledge_check",
+      "where": "The button that answers a true / false statement with True.",
+      "cells": [{"key": "en", "value": "True"}, {"key": "pt", "value": "Verdadeiro"}],
+      "lab": [{"key": "en", "value": "True"}, {"key": "pt", "value": "Verdadeiro"}]
+    },
+    {
+      "key": "knowledge_false",
+      "owner": "bd:knowledge_check",
+      "where": "The button that answers a true / false statement with False.",
+      "cells": [{"key": "en", "value": "False"}, {"key": "pt", "value": "Falso"}],
+      "lab": [{"key": "en", "value": "False"}, {"key": "pt", "value": "Falso"}]
+    },
+    {
+      "key": "knowledge_swipe_hint",
+      "owner": "bd:knowledge_check",
+      "where": "The hint under a true / false statement: which way to swipe.",
+      "cells": [{"key": "en", "value": "Swipe right for true, left for false"}, {"key": "pt", "value": "Deslize para a direita se for verdadeiro, para a esquerda se for falso"}],
+      "lab": [{"key": "en", "value": "Swipe right for true, left for false"}, {"key": "pt", "value": "Deslize para a direita se for verdadeiro, para a esquerda se for falso"}]
+    },
+    {
+      "key": "knowledge_previous",
+      "owner": "bd:knowledge_check",
+      "where": "The button under a Knowledge Check with several questions that goes back one question.",
+      "cells": [{"key": "en", "value": "Previous question"}, {"key": "pt", "value": "Pergunta anterior"}],
+      "lab": [{"key": "en", "value": "Previous question"}, {"key": "pt", "value": "Pergunta anterior"}]
+    },
+    {
+      "key": "knowledge_next",
+      "owner": "bd:knowledge_check",
+      "where": "The button under a Knowledge Check with several questions that goes on to the next question.",
+      "cells": [{"key": "en", "value": "Next question"}, {"key": "pt", "value": "Pergunta seguinte"}],
+      "lab": [{"key": "en", "value": "Next question"}, {"key": "pt", "value": "Pergunta seguinte"}]
+    },
+    {
+      "key": "feedback_thumbs_question",
+      "owner": "bd:feedback",
+      "where": "The question of a Feedback block with the Thumbs look, when the block writes none.",
+      "cells": [{"key": "en", "value": "Was this useful?"}, {"key": "pt", "value": "Foi útil?"}],
+      "lab": [{"key": "en", "value": "Was this useful?"}, {"key": "pt", "value": "Foi útil?"}]
+    },
+    {
+      "key": "feedback_stars_question",
+      "owner": "bd:feedback",
+      "where": "The question of a Feedback block with the Stars look, when the block writes none.",
+      "cells": [{"key": "en", "value": "How would you rate this?"}, {"key": "pt", "value": "Como avalia isto?"}],
+      "lab": [{"key": "en", "value": "How would you rate this?"}, {"key": "pt", "value": "Como avalia isto?"}]
+    },
+    {
+      "key": "feedback_thumb_up",
+      "owner": "bd:feedback",
+      "where": "The words under the thumb up of a Feedback block.",
+      "cells": [{"key": "en", "value": "Helpful"}, {"key": "pt", "value": "Útil"}],
+      "lab": [{"key": "en", "value": "Helpful"}, {"key": "pt", "value": "Útil"}]
+    },
+    {
+      "key": "feedback_thumb_down",
+      "owner": "bd:feedback",
+      "where": "The words under the thumb down of a Feedback block.",
+      "cells": [{"key": "en", "value": "Not helpful"}, {"key": "pt", "value": "Pouco útil"}],
+      "lab": [{"key": "en", "value": "Not helpful"}, {"key": "pt", "value": "Pouco útil"}]
+    },
+    {
+      "key": "feedback_star",
+      "owner": "bd:feedback",
+      "where": "The name of one star of a Feedback block ({0} = which star, {1} = how many stars): its tooltip.",
+      "cells": [{"key": "en", "value": "{0} of {1} stars"}, {"key": "pt", "value": "{0} de {1} estrelas"}],
+      "lab": [{"key": "en", "value": "{0} of {1} stars"}, {"key": "pt", "value": "{0} de {1} estrelas"}]
+    },
+    {
+      "key": "feedback_thanks",
+      "owner": "bd:feedback",
+      "where": "The thank-you a Feedback block shows once the visitor has voted.",
+      "cells": [{"key": "en", "value": "Thank you for your feedback"}, {"key": "pt", "value": "Obrigado pelo seu comentário"}],
+      "lab": [{"key": "en", "value": "Thank you for your feedback"}, {"key": "pt", "value": "Obrigado pelo seu comentário"}]
+    },
+    {
+      "key": "poll_your_choice",
+      "owner": "bd:poll",
+      "where": "The caption on the option the visitor picked in a Poll block.",
+      "cells": [{"key": "en", "value": "Your choice"}, {"key": "pt", "value": "A sua escolha"}],
+      "lab": [{"key": "en", "value": "Your choice"}, {"key": "pt", "value": "A sua escolha"}]
+    },
+    {
+      "key": "poll_thanks",
+      "owner": "bd:poll",
+      "where": "The thank-you a Poll block shows once the visitor has voted.",
+      "cells": [{"key": "en", "value": "Thank you for voting"}, {"key": "pt", "value": "Obrigado pelo seu voto"}],
+      "lab": [{"key": "en", "value": "Thank you for voting"}, {"key": "pt", "value": "Obrigado pelo seu voto"}]
+    },
+    {
+      "key": "poll_percent",
+      "owner": "bd:poll",
+      "where": "The share of the votes an option got, when results exist ({0} = the percentage): a Poll block only shows it when the app has results to show.",
+      "cells": [{"key": "en", "value": "{0}%"}, {"key": "pt", "value": "{0}%"}],
+      "lab": [{"key": "en", "value": "{0}%"}, {"key": "pt", "value": "{0}%"}]
+    },
+    {
+      "key": "collect_heading",
+      "owner": "bd:collect",
+      "where": "The default heading of a Collect block, when the block names none.",
+      "cells": [{"key": "en", "value": "Your story"}, {"key": "pt", "value": "A sua história"}],
+      "lab": [{"key": "en", "value": "Your story"}, {"key": "pt", "value": "A sua história"}]
+    },
+    {
+      "key": "collect_add",
+      "owner": "bd:collect",
+      "where": "The button of a Collect block that adds this point's item to the visitor's story.",
+      "cells": [{"key": "en", "value": "Add to my story"}, {"key": "pt", "value": "Adicionar à minha história"}],
+      "lab": [{"key": "en", "value": "Add to my story"}, {"key": "pt", "value": "Adicionar à minha história"}]
+    },
+    {
+      "key": "collect_collected",
+      "owner": "bd:collect",
+      "where": "The words of a Collect block's button once the item is in the visitor's story.",
+      "cells": [{"key": "en", "value": "In your story"}, {"key": "pt", "value": "Na sua história"}],
+      "lab": [{"key": "en", "value": "In your story"}, {"key": "pt", "value": "Na sua história"}]
+    },
+    {
+      "key": "collect_progress",
+      "owner": "bd:collect",
+      "where": "How many of this wall's collectable items the visitor has ({0} = theirs, {1} = all of the wall's).",
+      "cells": [{"key": "en", "value": "{0} of {1} collected"}, {"key": "pt", "value": "{0} de {1} recolhidos"}],
+      "lab": [{"key": "en", "value": "{0} of {1} collected"}, {"key": "pt", "value": "{0} de {1} recolhidos"}]
+    },
+    {
+      "key": "dialogue_continue",
+      "owner": "bd:dialogue",
+      "where": "The button of a Dialogue block that shows the next line.",
+      "cells": [{"key": "en", "value": "Continue"}, {"key": "pt", "value": "Continuar"}],
+      "lab": [{"key": "en", "value": "Continue"}, {"key": "pt", "value": "Continuar"}]
+    },
+    {
+      "key": "dialogue_again",
+      "owner": "bd:dialogue",
+      "where": "The button of a Dialogue block that starts the conversation over once it has ended.",
+      "cells": [{"key": "en", "value": "Start again"}, {"key": "pt", "value": "Recomeçar"}],
+      "lab": [{"key": "en", "value": "Start again"}, {"key": "pt", "value": "Recomeçar"}]
+    },
+    {
+      "key": "dialogue_you",
+      "owner": "bd:dialogue",
+      "where": "The name shown on the visitor's own reply in a Dialogue block.",
+      "cells": [{"key": "en", "value": "You"}, {"key": "pt", "value": "Você"}],
+      "lab": [{"key": "en", "value": "You"}, {"key": "pt", "value": "Você"}]
+    },
+    {
+      "key": "show_on_wall_button",
+      "owner": "s5sticky",
+      "where": "The button of a Show On Wall block, which lowers the card so the point's marker shows on the wall; also an Actions button of that action with no words of its own.",
+      "cells": [{"key": "en", "value": "Show me where it is"}, {"key": "pt", "value": "Mostra-me onde fica"}],
+      "lab": [{"key": "en", "value": "Show me where it is"}, {"key": "pt", "value": "Mostra-me onde fica"}]
+    },
+    {
+      "key": "show_on_wall_nearby",
+      "owner": "s5loc",
+      "where": "The caption over the neighbouring points of a Show On Wall block in the With Neighbours look.",
+      "cells": [{"key": "en", "value": "Also nearby"}, {"key": "pt", "value": "Também perto"}],
+      "lab": [{"key": "en", "value": "Also nearby"}, {"key": "pt", "value": "Também perto"}]
+    },
+    {
+      "key": "locate_label",
+      "owner": "s5loc",
+      "where": "The words on the light chip beside the Locate Button's pin (Style Pin + Label), shown when the card opens and folded away once the visitor scrolls.",
+      "cells": [{"key": "en", "value": "Find it on the wall"}, {"key": "pt", "value": "Encontra-o na parede"}],
+      "lab": [{"key": "en", "value": "Find it on the wall"}, {"key": "pt", "value": "Encontra-o na parede"}]
+    },
+    {
+      "key": "open_block_button",
+      "owner": "s5openrow",
+      "where": "An Actions button that opens another block of the same card, when the button has no words of its own and the block it opens has no heading.",
+      "cells": [{"key": "en", "value": "Go to this part"}, {"key": "pt", "value": "Ir para esta parte"}],
+      "lab": [{"key": "en", "value": "Go to this part"}, {"key": "pt", "value": "Ir para esta parte"}]
+    },
+    {
+      "key": "audio_play",
+      "owner": "el:audio",
+      "where": "The play button's name (its tooltip and accessible name) on an Audio Guide, on the small player on the wall and on a Video.",
+      "cells": [{"key": "en", "value": "Play"}, {"key": "pt", "value": "Reproduzir"}],
+      "lab": [{"key": "en", "value": "Play"}, {"key": "pt", "value": "Reproduzir"}]
+    },
+    {
+      "key": "audio_pause",
+      "owner": "el:audio",
+      "where": "The same button's name while the audio or the video plays.",
+      "cells": [{"key": "en", "value": "Pause"}, {"key": "pt", "value": "Pausar"}],
+      "lab": [{"key": "en", "value": "Pause"}, {"key": "pt", "value": "Pausar"}]
+    },
+    {
+      "key": "audio_speed",
+      "owner": "el:audio",
+      "where": "The name of the speed chip of an Audio Guide (its own text is the speed, like 1.5x).",
+      "cells": [{"key": "en", "value": "Playback speed"}, {"key": "pt", "value": "Velocidade de reprodução"}],
+      "lab": [{"key": "en", "value": "Playback speed"}, {"key": "pt", "value": "Velocidade de reprodução"}]
+    },
+    {
+      "key": "audio_captions",
+      "owner": "el:audio",
+      "where": "The captions switch of an Audio Guide player and of a Video: its words and its name.",
+      "cells": [{"key": "en", "value": "Captions"}, {"key": "pt", "value": "Legendas"}],
+      "lab": [{"key": "en", "value": "Captions"}, {"key": "pt", "value": "Legendas"}]
+    },
+    {
+      "key": "audio_seek",
+      "owner": "el:audio",
+      "where": "The name of the bar an Audio Guide player or a Video is dragged along to move through the recording.",
+      "cells": [{"key": "en", "value": "Position in the audio"}, {"key": "pt", "value": "Posição no áudio"}],
+      "lab": [{"key": "en", "value": "Position in the audio"}, {"key": "pt", "value": "Posição no áudio"}]
+    },
+    {
+      "key": "audio_queued",
+      "owner": "bd:audio_guide",
+      "where": "Under the title of an Audio Guide whose audio waits its turn (Card Container > When Another Audio Starts: Queue The New One).",
+      "cells": [{"key": "en", "value": "Up next"}, {"key": "pt", "value": "A seguir"}],
+      "lab": [{"key": "en", "value": "Up next"}, {"key": "pt", "value": "A seguir"}]
+    },
+    {
+      "key": "audio_unavailable",
+      "owner": "el:audio",
+      "where": "Under the title of an Audio Guide whose file cannot be loaded (missing, or not a sound Unity can read).",
+      "cells": [{"key": "en", "value": "Audio unavailable"}, {"key": "pt", "value": "Áudio indisponível"}],
+      "lab": [{"key": "en", "value": "Audio unavailable"}, {"key": "pt", "value": "Áudio indisponível"}]
+    },
+    {
+      "key": "mini_player_open",
+      "owner": "s1mini",
+      "where": "The name of the small player's title on the wall: a tap shows the card of the audio again.",
+      "cells": [{"key": "en", "value": "Open the card"}, {"key": "pt", "value": "Abrir o cartão"}],
+      "lab": [{"key": "en", "value": "Open the card"}, {"key": "pt", "value": "Abrir o cartão"}]
+    },
+    {
+      "key": "mini_player_stop",
+      "owner": "s1mini",
+      "where": "The name of the small player's stop button on the wall; tapping it ends the audio and sends the mini-player away.",
+      "cells": [{"key": "en", "value": "Stop"}, {"key": "pt", "value": "Parar"}],
+      "lab": [{"key": "en", "value": "Stop"}, {"key": "pt", "value": "Parar"}]
+    },
+    {
+      "key": "video_full_screen",
+      "owner": "el:video",
+      "where": "The name of a Video's full-screen button (its tooltip and accessible name), and the words over a Video shown as a teaser that opens full screen.",
+      "cells": [{"key": "en", "value": "Full screen"}, {"key": "pt", "value": "Ecrã inteiro"}],
+      "lab": [{"key": "en", "value": "Full screen"}, {"key": "pt", "value": "Ecrã inteiro"}]
+    },
+    {
+      "key": "video_unavailable",
+      "owner": "el:video",
+      "where": "The words a Video shows instead of playing when its clip cannot be loaded.",
+      "cells": [{"key": "en", "value": "Video unavailable"}, {"key": "pt", "value": "Vídeo indisponível"}],
+      "lab": [{"key": "en", "value": "Video unavailable"}, {"key": "pt", "value": "Vídeo indisponível"}]
+    },
+    {
+      "key": "video_chapters",
+      "owner": "el:video",
+      "where": "The name of a Video's row of chapter buttons (read by screen readers); each button shows its chapter's time and name.",
+      "cells": [{"key": "en", "value": "Chapters"}, {"key": "pt", "value": "Capítulos"}],
+      "lab": [{"key": "en", "value": "Chapters"}, {"key": "pt", "value": "Capítulos"}]
+    },
+    {
+      "key": "model_3d_hint",
+      "owner": "el:model_3d",
+      "where": "The hint under a 3D Model turntable.",
+      "cells": [{"key": "en", "value": "Drag to rotate, pinch to zoom"}, {"key": "pt", "value": "Arraste para rodar, afaste os dedos para ampliar"}],
+      "lab": [{"key": "en", "value": "Drag to rotate, pinch to zoom"}, {"key": "pt", "value": "Arraste para rodar, afaste os dedos para ampliar"}]
+    },
+    {
+      "key": "model_3d_loading",
+      "owner": "el:model_3d",
+      "where": "The words a 3D Model turntable shows while its model is still loading.",
+      "cells": [{"key": "en", "value": "Loading..."}, {"key": "pt", "value": "A carregar..."}],
+      "lab": [{"key": "en", "value": "Loading..."}, {"key": "pt", "value": "A carregar..."}]
+    },
+    {
+      "key": "panorama_360_drag_hint",
+      "owner": "el:panorama",
+      "where": "The hint under a 360 Panorama viewer that turns by dragging.",
+      "cells": [{"key": "en", "value": "Drag to look around, pinch to zoom"}, {"key": "pt", "value": "Arraste para olhar à volta, afaste os dedos para ampliar"}],
+      "lab": [{"key": "en", "value": "Drag to look around, pinch to zoom"}, {"key": "pt", "value": "Arraste para olhar à volta, afaste os dedos para ampliar"}]
+    },
+    {
+      "key": "panorama_360_gyro_hint",
+      "owner": "el:panorama",
+      "where": "The hint under a 360 Panorama viewer that follows the phone's own movement.",
+      "cells": [{"key": "en", "value": "Move your phone to look around"}, {"key": "pt", "value": "Mova o telemóvel para olhar à volta"}],
+      "lab": [{"key": "en", "value": "Move your phone to look around"}, {"key": "pt", "value": "Mova o telemóvel para olhar à volta"}]
+    },
+    {
+      "key": "panorama_360_loading",
+      "owner": "el:panorama",
+      "where": "The words a 360 Panorama viewer shows while its picture is still loading.",
+      "cells": [{"key": "en", "value": "Loading..."}, {"key": "pt", "value": "A carregar..."}],
+      "lab": [{"key": "en", "value": "Loading..."}, {"key": "pt", "value": "A carregar..."}]
+    },
+    {
+      "key": "place_in_ar_button",
+      "owner": "bd:place_in_ar",
+      "where": "The button of a Place In AR block, which places its 3D model in the room at the point and lowers the card.",
+      "cells": [{"key": "en", "value": "See it here in 3D"}, {"key": "pt", "value": "Ver aqui em 3D"}],
+      "lab": [{"key": "en", "value": "See it here in 3D"}, {"key": "pt", "value": "Ver aqui em 3D"}]
+    },
+    {
+      "key": "place_in_ar_remove",
+      "owner": "bd:place_in_ar",
+      "where": "The button of a Place In AR block while its model stands in the room; a tap takes the model away and the button goes back to placing it.",
+      "cells": [{"key": "en", "value": "Remove from room"}, {"key": "pt", "value": "Remover da sala"}],
+      "lab": [{"key": "en", "value": "Remove from room"}, {"key": "pt", "value": "Remover da sala"}]
+    },
+    {
+      "key": "place_in_ar_placed",
+      "owner": "bd:place_in_ar",
+      "where": "The line under a Place In AR block's button while its model stands in the room.",
+      "cells": [{"key": "en", "value": "Placed by the wall"}, {"key": "pt", "value": "Colocado junto à parede"}],
+      "lab": [{"key": "en", "value": "Placed by the wall"}, {"key": "pt", "value": "Colocado junto à parede"}]
+    },
+    {
+      "key": "place_in_ar_not_localised",
+      "owner": "bd:place_in_ar",
+      "where": "The line under a Place In AR block's button while the wall is not found yet (the button is disabled).",
+      "cells": [{"key": "en", "value": "Point the camera at the wall first, then place it."}, {"key": "pt", "value": "Aponta primeiro a câmara para a parede e depois coloca-o."}],
+      "lab": [{"key": "en", "value": "Point the camera at the wall first, then place it."}, {"key": "pt", "value": "Aponta primeiro a câmara para a parede e depois coloca-o."}]
+    },
+    {
+      "key": "language_switch",
+      "owner": "s5settings",
+      "where": "The title of the Language group in the card's Aa settings (the wall's languages as buttons under it; the group is hidden when the wall offers only one language).",
+      "cells": [{"key": "en", "value": "Language"}, {"key": "pt", "value": "Idioma"}],
+      "lab": [{"key": "en", "value": "Language"}, {"key": "pt", "value": "Idioma"}]
+    },
+    {
+      "key": "mode_light",
+      "owner": "s5settings",
+      "where": "The button in the Aa settings' Appearance group that shows the app in its light colours (dark text on light surfaces).",
+      "cells": [{"key": "en", "value": "Light"}, {"key": "pt", "value": "Claro"}],
+      "lab": [{"key": "en", "value": "Light"}, {"key": "pt", "value": "Claro"}]
+    },
+    {
+      "key": "mode_dark",
+      "owner": "s5settings",
+      "where": "The button in the Aa settings' Appearance group that shows the app in its dark colours (light text on dark surfaces).",
+      "cells": [{"key": "en", "value": "Dark"}, {"key": "pt", "value": "Escuro"}],
+      "lab": [{"key": "en", "value": "Dark"}, {"key": "pt", "value": "Escuro"}]
+    },
+    {
+      "key": "kind_header",
+      "owner": "bd:header",
+      "where": "The name of the title block at the top of the card as one kind of block. A chip of the Kind Chips or Icon Tabs With Chips navigation shows it.",
+      "cells": [{"key": "en", "value": "Title"}, {"key": "pt", "value": "Título"}],
+      "lab": [{"key": "en", "value": "Title"}, {"key": "pt", "value": "Título"}]
+    },
+    {
+      "key": "kind_status",
+      "owner": "bd:status",
+      "where": "The name of the block showing the state the point is in as one kind of block. A chip of the Kind Chips or Icon Tabs With Chips navigation shows it.",
+      "cells": [{"key": "en", "value": "Condition"}, {"key": "pt", "value": "Estado"}],
+      "lab": [{"key": "en", "value": "Condition"}, {"key": "pt", "value": "Estado"}]
+    },
+    {
+      "key": "kind_quick_facts",
+      "owner": "bd:quick_facts",
+      "where": "The name of the short facts block as one kind of block. A chip of the Kind Chips or Icon Tabs With Chips navigation shows it.",
+      "cells": [{"key": "en", "value": "Quick facts"}, {"key": "pt", "value": "Factos rápidos"}],
+      "lab": [{"key": "en", "value": "Quick facts"}, {"key": "pt", "value": "Factos rápidos"}]
+    },
+    {
+      "key": "kind_actions",
+      "owner": "bd:actions",
+      "where": "The name of the block of buttons as one kind of block. A chip of the Kind Chips or Icon Tabs With Chips navigation shows it.",
+      "cells": [{"key": "en", "value": "Actions"}, {"key": "pt", "value": "Ações"}],
+      "lab": [{"key": "en", "value": "Actions"}, {"key": "pt", "value": "Ações"}]
+    },
+    {
+      "key": "kind_gallery",
+      "owner": "bd:gallery",
+      "where": "The name of the gallery of pictures as one kind of block. A chip of the Kind Chips or Icon Tabs With Chips navigation shows it.",
+      "cells": [{"key": "en", "value": "Gallery"}, {"key": "pt", "value": "Galeria"}],
+      "lab": [{"key": "en", "value": "Gallery"}, {"key": "pt", "value": "Galeria"}]
+    },
+    {
+      "key": "kind_before_after",
+      "owner": "bd:before_after",
+      "where": "The name of the before / after comparison picture as one kind of block. A chip of the Kind Chips or Icon Tabs With Chips navigation shows it.",
+      "cells": [{"key": "en", "value": "Before and after"}, {"key": "pt", "value": "Antes e depois"}],
+      "lab": [{"key": "en", "value": "Before and after"}, {"key": "pt", "value": "Antes e depois"}]
+    },
+    {
+      "key": "kind_hotspot_image",
+      "owner": "bd:hotspot_image",
+      "where": "The name of the picture with numbered spots to tap as one kind of block. A chip of the Kind Chips or Icon Tabs With Chips navigation shows it.",
+      "cells": [{"key": "en", "value": "Hotspots"}, {"key": "pt", "value": "Destaques"}],
+      "lab": [{"key": "en", "value": "Hotspots"}, {"key": "pt", "value": "Destaques"}]
+    },
+    {
+      "key": "kind_video",
+      "owner": "bd:video",
+      "where": "The name of a video block as one kind of block. A chip of the Kind Chips or Icon Tabs With Chips navigation shows it.",
+      "cells": [{"key": "en", "value": "Video"}, {"key": "pt", "value": "Vídeo"}],
+      "lab": [{"key": "en", "value": "Video"}, {"key": "pt", "value": "Vídeo"}]
+    },
+    {
+      "key": "kind_model_3d",
+      "owner": "bd:model_3d",
+      "where": "The name of a 3D model to turn as one kind of block. A chip of the Kind Chips or Icon Tabs With Chips navigation shows it.",
+      "cells": [{"key": "en", "value": "3D model"}, {"key": "pt", "value": "Modelo 3D"}],
+      "lab": [{"key": "en", "value": "3D model"}, {"key": "pt", "value": "Modelo 3D"}]
+    },
+    {
+      "key": "kind_panorama_360",
+      "owner": "bd:panorama_360",
+      "where": "The name of a 360 panorama as one kind of block. A chip of the Kind Chips or Icon Tabs With Chips navigation shows it.",
+      "cells": [{"key": "en", "value": "360 view"}, {"key": "pt", "value": "Vista 360"}],
+      "lab": [{"key": "en", "value": "360 view"}, {"key": "pt", "value": "Vista 360"}]
+    },
+    {
+      "key": "kind_audio_guide",
+      "owner": "bd:audio_guide",
+      "where": "The name of the audio guide player as one kind of block. A chip of the Kind Chips or Icon Tabs With Chips navigation shows it.",
+      "cells": [{"key": "en", "value": "Audio guide"}, {"key": "pt", "value": "Audioguia"}],
+      "lab": [{"key": "en", "value": "Audio guide"}, {"key": "pt", "value": "Audioguia"}]
+    },
+    {
+      "key": "kind_timeline",
+      "owner": "bd:timeline",
+      "where": "The name of the timeline of dates as one kind of block. A chip of the Kind Chips or Icon Tabs With Chips navigation shows it.",
+      "cells": [{"key": "en", "value": "Timeline"}, {"key": "pt", "value": "Cronologia"}],
+      "lab": [{"key": "en", "value": "Timeline"}, {"key": "pt", "value": "Cronologia"}]
+    },
+    {
+      "key": "kind_compare_points",
+      "owner": "bd:compare_points",
+      "where": "The name of the comparison with another point as one kind of block. A chip of the Kind Chips or Icon Tabs With Chips navigation shows it.",
+      "cells": [{"key": "en", "value": "Compare"}, {"key": "pt", "value": "Comparar"}],
+      "lab": [{"key": "en", "value": "Compare"}, {"key": "pt", "value": "Comparar"}]
+    },
+    {
+      "key": "kind_dialogue",
+      "owner": "bd:dialogue",
+      "where": "The name of the conversation block as one kind of block. A chip of the Kind Chips or Icon Tabs With Chips navigation shows it.",
+      "cells": [{"key": "en", "value": "Dialogue"}, {"key": "pt", "value": "Diálogo"}],
+      "lab": [{"key": "en", "value": "Dialogue"}, {"key": "pt", "value": "Diálogo"}]
+    },
+    {
+      "key": "kind_place_in_ar",
+      "owner": "bd:place_in_ar",
+      "where": "The name of the button that places a model in the room as one kind of block. A chip of the Kind Chips or Icon Tabs With Chips navigation shows it.",
+      "cells": [{"key": "en", "value": "Place in AR"}, {"key": "pt", "value": "Colocar em RA"}],
+      "lab": [{"key": "en", "value": "Place in AR"}, {"key": "pt", "value": "Colocar em RA"}]
+    },
+    {
+      "key": "kind_knowledge_check",
+      "owner": "bd:knowledge_check",
+      "where": "The name of the questions block as one kind of block. A chip of the Kind Chips or Icon Tabs With Chips navigation shows it.",
+      "cells": [{"key": "en", "value": "Quiz"}, {"key": "pt", "value": "Questionário"}],
+      "lab": [{"key": "en", "value": "Quiz"}, {"key": "pt", "value": "Questionário"}]
+    },
+    {
+      "key": "kind_poll",
+      "owner": "bd:poll",
+      "where": "The name of the poll block as one kind of block. A chip of the Kind Chips or Icon Tabs With Chips navigation shows it.",
+      "cells": [{"key": "en", "value": "Poll"}, {"key": "pt", "value": "Sondagem"}],
+      "lab": [{"key": "en", "value": "Poll"}, {"key": "pt", "value": "Sondagem"}]
+    },
+    {
+      "key": "kind_collect",
+      "owner": "bd:collect",
+      "where": "The name of the block that adds the point to the visitor's collection as one kind of block. A chip of the Kind Chips or Icon Tabs With Chips navigation shows it.",
+      "cells": [{"key": "en", "value": "Collect"}, {"key": "pt", "value": "Colecionar"}],
+      "lab": [{"key": "en", "value": "Collect"}, {"key": "pt", "value": "Colecionar"}]
+    },
+    {
+      "key": "kind_practical_info",
+      "owner": "bd:practical_info",
+      "where": "The name of the practical information rows as one kind of block. A chip of the Kind Chips or Icon Tabs With Chips navigation shows it.",
+      "cells": [{"key": "en", "value": "Practical info"}, {"key": "pt", "value": "Informações práticas"}],
+      "lab": [{"key": "en", "value": "Practical info"}, {"key": "pt", "value": "Informações práticas"}]
+    },
+    {
+      "key": "kind_wall_locator",
+      "owner": "bd:wall_locator",
+      "where": "The name of the strip showing where the point is on the wall as one kind of block. A chip of the Kind Chips or Icon Tabs With Chips navigation shows it.",
+      "cells": [{"key": "en", "value": "Where it is"}, {"key": "pt", "value": "Onde fica"}],
+      "lab": [{"key": "en", "value": "Where it is"}, {"key": "pt", "value": "Onde fica"}]
+    },
+    {
+      "key": "kind_today_map",
+      "owner": "bd:today_map",
+      "where": "The name of the map of the place today as one kind of block. A chip of the Kind Chips or Icon Tabs With Chips navigation shows it.",
+      "cells": [{"key": "en", "value": "Map today"}, {"key": "pt", "value": "Mapa atual"}],
+      "lab": [{"key": "en", "value": "Map today"}, {"key": "pt", "value": "Mapa atual"}]
+    },
+    {
+      "key": "kind_related",
+      "owner": "bd:related",
+      "where": "The name of the other points to see next as one kind of block. A chip of the Kind Chips or Icon Tabs With Chips navigation shows it.",
+      "cells": [{"key": "en", "value": "Related"}, {"key": "pt", "value": "Relacionados"}],
+      "lab": [{"key": "en", "value": "Related"}, {"key": "pt", "value": "Relacionados"}]
+    },
+    {
+      "key": "kind_feedback",
+      "owner": "bd:feedback",
+      "where": "The name of the feedback block as one kind of block. A chip of the Kind Chips or Icon Tabs With Chips navigation shows it.",
+      "cells": [{"key": "en", "value": "Feedback"}, {"key": "pt", "value": "Opinião"}],
+      "lab": [{"key": "en", "value": "Feedback"}, {"key": "pt", "value": "Opinião"}]
+    },
+    {
+      "key": "kind_nav_contents",
+      "owner": "bd:nav_contents",
+      "where": "The name of the contents block (a list of the card's blocks with their minutes and a tick once read) as one kind of block.",
+      "cells": [{"key": "en", "value": "Contents"}, {"key": "pt", "value": "Índice"}],
+      "lab": [{"key": "en", "value": "Contents"}, {"key": "pt", "value": "Índice"}]
+    },
+    {
+      "key": "kind_sources",
+      "owner": "bd:sources",
+      "where": "The name of the sources block as one kind of block. A chip of the Kind Chips or Icon Tabs With Chips navigation shows it.",
+      "cells": [{"key": "en", "value": "Sources"}, {"key": "pt", "value": "Fontes"}],
+      "lab": [{"key": "en", "value": "Sources"}, {"key": "pt", "value": "Fontes"}]
+    },
+    {
+      "key": "kind_story",
+      "owner": "bd:story",
+      "where": "The name of the story block (a page composed of titles, paragraphs, quotes and pictures) as one kind of block. A chip of the Kind Chips or Icon Tabs With Chips navigation shows it.",
+      "cells": [{"key": "en", "value": "Story"}, {"key": "pt", "value": "História"}],
+      "lab": [{"key": "en", "value": "Story"}, {"key": "pt", "value": "História"}]
+    },
+    {
+      "key": "open_row_story",
+      "owner": "bd:story",
+      "where": "The last line of a story's preview on the card, before its reading time and a chevron; a tap opens the whole story. A verb and its object, as an invitation.",
+      "cells": [{"key": "en", "value": "Read the story"}, {"key": "pt", "value": "Ler a história"}],
+      "lab": [{"key": "en", "value": "Read the story"}, {"key": "pt", "value": "Ler a história"}]
+    },
+    {
+      "key": "open_row_meta",
+      "owner": "s5openrow",
+      "where": "The last line of a block's preview that opens its page ({0} = the words of that line, e.g. Read the story; {1} = its reading time, e.g. 4 min).",
+      "cells": [{"key": "en", "value": "{0} · {1}"}, {"key": "pt", "value": "{0} · {1}"}],
+      "lab": [{"key": "en", "value": "{0} · {1}"}, {"key": "pt", "value": "{0} · {1}"}]
+    },
+    {
+      "key": "media_badge",
+      "owner": "el:video",
+      "where": "On a video's poster inside a story page, its caption and its length ({0} = the caption, e.g. The square today; {1} = the length, e.g. 0:55).",
+      "cells": [{"key": "en", "value": "{0} · {1}"}, {"key": "pt", "value": "{0} · {1}"}],
+      "lab": [{"key": "en", "value": "{0} · {1}"}, {"key": "pt", "value": "{0} · {1}"}]
+    },
+    {
+      "key": "nav_next_up",
+      "owner": "s2next",
+      "where": "The small line over the block the Up next bar points at (Bottom Bar = Up Next).",
+      "cells": [{"key": "en", "value": "Up next"}, {"key": "pt", "value": "A seguir"}],
+      "lab": [{"key": "en", "value": "Up next"}, {"key": "pt", "value": "A seguir"}]
+    },
+    {
+      "key": "nav_next_up_position",
+      "owner": "s2next",
+      "where": "Beside it, which block of the card that is ({0} = its place, {1} = how many blocks the card has).",
+      "cells": [{"key": "en", "value": "{0} of {1}"}, {"key": "pt", "value": "{0} de {1}"}],
+      "lab": [{"key": "en", "value": "{0} of {1}"}, {"key": "pt", "value": "{0} de {1}"}]
+    },
+    {
+      "key": "nav_next_button",
+      "owner": "s2next",
+      "where": "The button of the Up next bar that moves the card to the block it names.",
+      "cells": [{"key": "en", "value": "Next"}, {"key": "pt", "value": "Seguinte"}],
+      "lab": [{"key": "en", "value": "Next"}, {"key": "pt", "value": "Seguinte"}]
+    },
+    {
+      "key": "nav_next_up_done",
+      "owner": "s2next",
+      "where": "What the Up next bar says at the card's last block, in place of a block and the Next button.",
+      "cells": [{"key": "en", "value": "You have reached the end"}, {"key": "pt", "value": "Chegou ao fim"}],
+      "lab": [{"key": "en", "value": "You have reached the end"}, {"key": "pt", "value": "Chegou ao fim"}]
+    },
+    {
+      "key": "nav_menu",
+      "owner": "s5contents",
+      "where": "The name of the menu button in the card's header and the title of the menu it opens over the card (the outline of the card's sections, or the big tiles).",
+      "cells": [{"key": "en", "value": "Contents"}, {"key": "pt", "value": "Índice"}],
+      "lab": [{"key": "en", "value": "Contents"}, {"key": "pt", "value": "Índice"}]
+    },
+    {
+      "key": "placed_model_remove",
+      "owner": "bd:place_in_ar",
+      "where": "The button on the small chip above the card while a model placed in the room stands, on the card of the point that placed it; it takes the model away.",
+      "cells": [{"key": "en", "value": "Remove"}, {"key": "pt", "value": "Remover"}],
+      "lab": [{"key": "en", "value": "Remove"}, {"key": "pt", "value": "Remover"}]
+    },
+    {
+      "key": "placed_model_other",
+      "owner": "bd:place_in_ar",
+      "where": "The small chip above another point's card while a model placed in the room stands; {0} is the name of the point whose model it is. A tap opens that point's card.",
+      "cells": [{"key": "en", "value": "{0} is placed by the wall"}, {"key": "pt", "value": "{0} está junto à parede"}],
+      "lab": [{"key": "en", "value": "{0} is placed by the wall"}, {"key": "pt", "value": "{0} está junto à parede"}]
+    },
+    {
+      "key": "nav_contents_minutes",
+      "owner": "bd:nav_contents",
+      "where": "Beside a row of the contents block and on a compact row, how long that block takes ({0} = whole minutes).",
+      "cells": [{"key": "en", "value": "{0} min"}, {"key": "pt", "value": "{0} min"}],
+      "lab": [{"key": "en", "value": "{0} min"}, {"key": "pt", "value": "{0} min"}]
+    },
+    {
+      "key": "nav_contents_read",
+      "owner": "bd:nav_contents",
+      "where": "What a row of the contents block is called once the visitor has had that block in view (read out with its tick, never shown alone).",
+      "cells": [{"key": "en", "value": "Read"}, {"key": "pt", "value": "Lido"}],
+      "lab": [{"key": "en", "value": "Read"}, {"key": "pt", "value": "Lido"}]
+    },
+    {
+      "key": "nav_contents_section_read",
+      "owner": "bd:nav_contents",
+      "where": "A section title of the contents block while its rows are folded under it (Rows = Sections First), beside its name ({0} = how many of its blocks the visitor has had in view, {1} = how many blocks it lists).",
+      "cells": [{"key": "en", "value": "{0} of {1} read"}, {"key": "pt", "value": "{0} de {1} lidos"}],
+      "lab": [{"key": "en", "value": "{0} of {1} read"}, {"key": "pt", "value": "{0} de {1} lidos"}]
+    },
+    {
+      "key": "compact_meta",
+      "owner": "s5expand",
+      "where": "The second line of a block shown as a compact row (display Expandable), when it gives its minutes ({0} = the block's format, e.g. Read; {1} = its time, e.g. 3 min).",
+      "cells": [{"key": "en", "value": "{0} · {1}"}, {"key": "pt", "value": "{0} · {1}"}],
+      "lab": [{"key": "en", "value": "{0} · {1}"}, {"key": "pt", "value": "{0} · {1}"}]
+    },
+    {
+      "key": "compact_open",
+      "owner": "s5expand",
+      "where": "The name of a collapsed compact row (its tooltip and accessible name, before the block's words) -- a tap opens the block in place.",
+      "cells": [{"key": "en", "value": "Open"}, {"key": "pt", "value": "Abrir"}],
+      "lab": [{"key": "en", "value": "Open"}, {"key": "pt", "value": "Abrir"}]
+    },
+    {
+      "key": "compact_close",
+      "owner": "s5expand",
+      "where": "The name of an open compact row (its tooltip and accessible name, before the block's words) -- a tap closes the block again.",
+      "cells": [{"key": "en", "value": "Close"}, {"key": "pt", "value": "Fechar"}],
+      "lab": [{"key": "en", "value": "Close"}, {"key": "pt", "value": "Fechar"}]
+    },
+    {
+      "key": "full_view_open",
+      "owner": "s5expand",
+      "where": "The name of the button on an open compact row that shows the block in the full view over the card (tooltip and accessible name).",
+      "cells": [{"key": "en", "value": "Open in full view"}, {"key": "pt", "value": "Abrir em ecrã inteiro"}],
+      "lab": [{"key": "en", "value": "Open in full view"}, {"key": "pt", "value": "Abrir em ecrã inteiro"}]
+    },
+    {
+      "key": "nav_pager_position",
+      "owner": "s5pager",
+      "where": "The Family Pager, the pages layout's header, under the name of the section shown ({0} = its place, {1} = how many sections the card has).",
+      "cells": [{"key": "en", "value": "{0} of {1}"}, {"key": "pt", "value": "{0} de {1}"}],
+      "lab": [{"key": "en", "value": "{0} of {1}"}, {"key": "pt", "value": "{0} de {1}"}]
+    },
+    {
+      "key": "nav_pager_previous",
+      "owner": "s5pager",
+      "where": "The Family Pager's left chevron (its name and tooltip): it moves the card to the section before the one shown.",
+      "cells": [{"key": "en", "value": "Previous section"}, {"key": "pt", "value": "Secção anterior"}],
+      "lab": [{"key": "en", "value": "Previous section"}, {"key": "pt", "value": "Secção anterior"}]
+    },
+    {
+      "key": "nav_pager_next",
+      "owner": "s5pager",
+      "where": "The Family Pager's right chevron (its name and tooltip): it moves the card to the section after the one shown.",
+      "cells": [{"key": "en", "value": "Next section"}, {"key": "pt", "value": "Secção seguinte"}],
+      "lab": [{"key": "en", "value": "Next section"}, {"key": "pt", "value": "Secção seguinte"}]
+    },
+    {
+      "key": "nav_facet_up_to",
+      "owner": "s5contents",
+      "where": "A chip of the card's menus (the outline, the big tiles) that keeps only the blocks that take this long or less to read, watch or listen to ({0} = minutes).",
+      "cells": [{"key": "en", "value": "Up to {0} min"}, {"key": "pt", "value": "Até {0} min"}],
+      "lab": [{"key": "en", "value": "Up to {0} min"}, {"key": "pt", "value": "Até {0} min"}]
+    },
+    {
+      "key": "nav_facet_no_headphones",
+      "owner": "s5contents",
+      "where": "A chip of the card's menus that leaves out the blocks that need headphones (an audio guide) -- for a visitor who has none with them.",
+      "cells": [{"key": "en", "value": "No headphones"}, {"key": "pt", "value": "Sem auscultadores"}],
+      "lab": [{"key": "en", "value": "No headphones"}, {"key": "pt", "value": "Sem auscultadores"}]
+    },
+    {
+      "key": "nav_facet_no_camera",
+      "owner": "s5contents",
+      "where": "A chip of the card's menus that leaves out the blocks that need the phone's camera (placing a model in the room, finding the point on the wall).",
+      "cells": [{"key": "en", "value": "No camera"}, {"key": "pt", "value": "Sem câmara"}],
+      "lab": [{"key": "en", "value": "No camera"}, {"key": "pt", "value": "Sem câmara"}]
+    },
+    {
+      "key": "nav_facet_no_network",
+      "owner": "s5contents",
+      "where": "A chip of the card's menus that leaves out the blocks that need an internet connection to play.",
+      "cells": [{"key": "en", "value": "No network"}, {"key": "pt", "value": "Sem rede"}],
+      "lab": [{"key": "en", "value": "No network"}, {"key": "pt", "value": "Sem rede"}]
+    },
+    {
+      "key": "nav_facet_clear",
+      "owner": "s5contents",
+      "where": "The chip of the card's menus that switches every chip off again and brings back the whole list.",
+      "cells": [{"key": "en", "value": "Clear"}, {"key": "pt", "value": "Limpar"}],
+      "lab": [{"key": "en", "value": "Clear"}, {"key": "pt", "value": "Limpar"}]
+    },
+    {
+      "key": "hero_listen",
+      "owner": "bd:header",
+      "where": "The name a screen reader says for the hero's Listen pill (headphones and a time) at the foot of the card's top picture, with the length of the card's audio guide ({0}, e.g. 3:11).",
+      "cells": [{"key": "en", "value": "Listen, {0}"}, {"key": "pt", "value": "Ouvir, {0}"}],
+      "lab": [{"key": "en", "value": "Listen, {0}"}, {"key": "pt", "value": "Ouvir, {0}"}]
+    },
+    {
+      "key": "facts_category",
+      "owner": "bd:quick_facts",
+      "where": "The label of the Category fact a Quick Facts block adds when its Show Category is on (the point's category beside it).",
+      "cells": [{"key": "en", "value": "Category"}, {"key": "pt", "value": "Categoria"}],
+      "lab": [{"key": "en", "value": "Category"}, {"key": "pt", "value": "Categoria"}]
+    },
+    {
+      "key": "section_opener_block",
+      "owner": "s2start",
+      "where": "The meta line of a section opener (the family's filled pill over its glass sheet) when the section holds ONE block ({0} = 1).",
+      "cells": [{"key": "en", "value": "{0} block"}, {"key": "pt", "value": "{0} bloco"}],
+      "lab": [{"key": "en", "value": "{0} block"}, {"key": "pt", "value": "{0} bloco"}]
+    },
+    {
+      "key": "section_opener_blocks",
+      "owner": "s2start",
+      "where": "The meta line of a section opener (the family's filled pill over its glass sheet) when the section holds several blocks ({0} = how many).",
+      "cells": [{"key": "en", "value": "{0} blocks"}, {"key": "pt", "value": "{0} blocos"}],
+      "lab": [{"key": "en", "value": "{0} blocks"}, {"key": "pt", "value": "{0} blocos"}]
+    },
+    {
+      "key": "mode_phone",
+      "owner": "s5settings",
+      "where": "The follow-the-phone value of Light or dark, Language and Reduce motion: the phone's own setting decides.",
+      "cells": [{"key": "en", "value": "Phone"}, {"key": "pt", "value": "Telemóvel"}],
+      "lab": [{"key": "en", "value": "Phone"}, {"key": "pt", "value": "Telemóvel"}]
+    },
+    {
+      "key": "settings_mode",
+      "owner": "s5settings",
+      "where": "The title of the Light or dark group (the theme's two modes and Phone). PROPOSED for CardStrings: replaces settings_appearance.",
+      "cells": [{"key": "en", "value": "Light or dark"}, {"key": "pt", "value": "Claro ou escuro"}],
+      "lab": [{"key": "en", "value": "Light or dark"}, {"key": "pt", "value": "Claro ou escuro"}]
+    },
+    {
+      "key": "settings_title",
+      "owner": "s5top",
+      "where": "The sheet's title and the name of the gear button in the card's top bar (its tooltip and accessible name). PROPOSED for CardStrings: replaces visitor_settings.",
+      "cells": [{"key": "en", "value": "Settings"}, {"key": "pt", "value": "Definições"}],
+      "lab": [{"key": "en", "value": "Settings"}, {"key": "pt", "value": "Definições"}]
+    },
+    {
+      "key": "settings_reduce",
+      "owner": "s5settings",
+      "where": "The title of the Reduce motion group (Phone, or On: everything whole and still).",
+      "cells": [{"key": "en", "value": "Reduce motion"}, {"key": "pt", "value": "Reduzir movimento"}],
+      "lab": [{"key": "en", "value": "Reduce motion"}, {"key": "pt", "value": "Reduzir movimento"}]
+    },
+    {
+      "key": "reduce_on",
+      "owner": "s5settings",
+      "where": "Reduce motion: on, everything whole and still.",
+      "cells": [{"key": "en", "value": "On"}, {"key": "pt", "value": "Ligado"}],
+      "lab": [{"key": "en", "value": "On"}, {"key": "pt", "value": "Ligado"}]
+    },
+    {
+      "key": "settings_text",
+      "owner": "s5settings",
+      "where": "The title of the Text size group.",
+      "cells": [{"key": "en", "value": "Text size"}, {"key": "pt", "value": "Tamanho do texto"}],
+      "lab": [{"key": "en", "value": "Text size"}, {"key": "pt", "value": "Tamanho do texto"}]
+    },
+    {
+      "key": "text_phone",
+      "owner": "s5settings",
+      "where": "Text size: as the phone sets it.",
+      "cells": [{"key": "en", "value": "Phone"}, {"key": "pt", "value": "Telemóvel"}],
+      "lab": [{"key": "en", "value": "Phone"}, {"key": "pt", "value": "Telemóvel"}]
+    },
+    {
+      "key": "text_s",
+      "owner": "s5settings",
+      "where": "Text size: S (0.9).",
+      "cells": [{"key": "en", "value": "S"}, {"key": "pt", "value": "P"}],
+      "lab": [{"key": "en", "value": "S"}, {"key": "pt", "value": "P"}]
+    },
+    {
+      "key": "text_m",
+      "owner": "s5settings",
+      "where": "Text size: M (1).",
+      "cells": [{"key": "en", "value": "M"}, {"key": "pt", "value": "M"}],
+      "lab": [{"key": "en", "value": "M"}, {"key": "pt", "value": "M"}]
+    },
+    {
+      "key": "text_l",
+      "owner": "s5settings",
+      "where": "Text size: L (1.2).",
+      "cells": [{"key": "en", "value": "L"}, {"key": "pt", "value": "G"}],
+      "lab": [{"key": "en", "value": "L"}, {"key": "pt", "value": "G"}]
+    },
+    {
+      "key": "text_xl",
+      "owner": "s5settings",
+      "where": "Text size: XL (1.36).",
+      "cells": [{"key": "en", "value": "XL"}, {"key": "pt", "value": "MG"}],
+      "lab": [{"key": "en", "value": "XL"}, {"key": "pt", "value": "MG"}]
+    },
+    {
+      "key": "settings_sounds",
+      "owner": "s5settings",
+      "where": "Settings › Sound and motion: the visitor's Sounds switch (the app's UI sounds, App › 1.4).",
+      "cells": [{"key": "en", "value": "Sounds"}, {"key": "pt", "value": "Sons"}],
+      "lab": [{"key": "en", "value": "Sounds"}, {"key": "pt", "value": "Sons"}]
+    },
+    {
+      "key": "settings_vibration",
+      "owner": "s5settings",
+      "where": "Settings › Sound and motion: the visitor's Vibration switch (the app's haptics, App › 1.4).",
+      "cells": [{"key": "en", "value": "Vibration"}, {"key": "pt", "value": "Vibração"}],
+      "lab": [{"key": "en", "value": "Vibration"}, {"key": "pt", "value": "Vibração"}]
+    },
+    {
+      "key": "settings_on",
+      "owner": "s5settings",
+      "where": "A switch: on.",
+      "cells": [{"key": "en", "value": "On"}, {"key": "pt", "value": "Ligado"}],
+      "lab": [{"key": "en", "value": "On"}, {"key": "pt", "value": "Ligado"}]
+    },
+    {
+      "key": "settings_off",
+      "owner": "s5settings",
+      "where": "A switch: off.",
+      "cells": [{"key": "en", "value": "Off"}, {"key": "pt", "value": "Desligado"}],
+      "lab": [{"key": "en", "value": "Off"}, {"key": "pt", "value": "Desligado"}]
+    },
+    {
+      "key": "player_captions",
+      "owner": "s5player",
+      "where": "The player's captions switch.",
+      "cells": [{"key": "en", "value": "Captions"}, {"key": "pt", "value": "Legendas"}],
+      "lab": [{"key": "en", "value": "Captions"}, {"key": "pt", "value": "Legendas"}]
+    },
+    {
+      "key": "story_resume",
+      "owner": "bd:story",
+      "where": "On a story the visitor left half read: the button that opens it where they stopped.",
+      "cells": [{"key": "en", "value": "Continue reading"}, {"key": "pt", "value": "Continuar a ler"}],
+      "lab": [{"key": "en", "value": "Continue reading"}, {"key": "pt", "value": "Continuar a ler"}]
+    },
+    {
+      "key": "story_resume_left",
+      "owner": "bd:story",
+      "where": "After Continue reading, on the same button: the minutes still to read ({0}).",
+      "cells": [{"key": "en", "value": "{0} min left"}, {"key": "pt", "value": "faltam {0} min"}],
+      "lab": [{"key": "en", "value": "{0} min left"}, {"key": "pt", "value": "faltam {0} min"}]
+    },
+    {
+      "key": "quiz_retry",
+      "owner": "bd:knowledge_check",
+      "where": "After the last question, with Retry on.",
+      "cells": [{"key": "en", "value": "Try again"}, {"key": "pt", "value": "Tentar de novo"}],
+      "lab": [{"key": "en", "value": "Try again"}, {"key": "pt", "value": "Tentar de novo"}]
+    },
+    {
+      "key": "quiz_score",
+      "owner": "bd:knowledge_check",
+      "where": "At the end, with Score = At the end ({0} = right answers, {1} = questions).",
+      "cells": [{"key": "en", "value": "{0} of {1} right"}, {"key": "pt", "value": "{0} de {1} certas"}],
+      "lab": [{"key": "en", "value": "{0} of {1} right"}, {"key": "pt", "value": "{0} de {1} certas"}]
+    },
+    {
+      "key": "model_in_room",
+      "owner": "bd:model_3d",
+      "where": "On the 3D Model's page: opens Place In AR with the same model.",
+      "cells": [{"key": "en", "value": "See it in the room"}, {"key": "pt", "value": "Ver na sala"}],
+      "lab": [{"key": "en", "value": "See it in the room"}, {"key": "pt", "value": "Ver na sala"}]
+    },
+    {
+      "key": "transcript",
+      "owner": "s5player",
+      "where": "The button under a video or audio that shows the words of its captions.",
+      "cells": [{"key": "en", "value": "Transcript"}, {"key": "pt", "value": "Transcrição"}],
+      "lab": [{"key": "en", "value": "Transcript"}, {"key": "pt", "value": "Transcrição"}]
+    },
+    {
+      "key": "sheet_expand",
+      "owner": "s1a",
+      "where": "The name of the grabber at the top of the card while a tap raises the card one stop (read by screen readers).",
+      "cells": [{"key": "en", "value": "Expand card"}, {"key": "pt", "value": "Expandir cartão"}],
+      "lab": [{"key": "en", "value": "Expand card"}, {"key": "pt", "value": "Expandir cartão"}]
+    },
+    {
+      "key": "sheet_collapse",
+      "owner": "s1a",
+      "where": "The name of the grabber when the card is full and a tap lowers it to half (read by screen readers).",
+      "cells": [{"key": "en", "value": "Collapse card"}, {"key": "pt", "value": "Recolher cartão"}],
+      "lab": [{"key": "en", "value": "Collapse card"}, {"key": "pt", "value": "Recolher cartão"}]
+    },
+    {
+      "key": "settings_how",
+      "owner": "s5settings",
+      "where": "The settings panel's last button: it starts the short tour of how the card works.",
+      "cells": [{"key": "en", "value": "How to use the card"}, {"key": "pt", "value": "Como usar o cartão"}],
+      "lab": [{"key": "en", "value": "How to use the card"}, {"key": "pt", "value": "Como usar o cartão"}]
+    },
+    {
+      "key": "state_loading",
+      "owner": "s5states",
+      "where": "Under a loader while the card or a page loads.",
+      "cells": [{"key": "en", "value": "Loading…"}, {"key": "pt", "value": "A carregar…"}],
+      "lab": [{"key": "en", "value": "Loading…"}, {"key": "pt", "value": "A carregar…"}]
+    },
+    {
+      "key": "state_slow",
+      "owner": "s5states",
+      "where": "Added under the loader after 4 s.",
+      "cells": [{"key": "en", "value": "Still loading. The connection is slow."}, {"key": "pt", "value": "Ainda a carregar. A ligação está lenta."}],
+      "lab": [{"key": "en", "value": "Still loading. The connection is slow."}, {"key": "pt", "value": "Ainda a carregar. A ligação está lenta."}]
+    },
+    {
+      "key": "state_lost_title",
+      "owner": "s5states",
+      "where": "The camera cannot see the wall (or lost it): the title.",
+      "cells": [{"key": "en", "value": "Can't see the wall"}, {"key": "pt", "value": "Não vejo a parede"}],
+      "lab": [{"key": "en", "value": "Can't see the wall"}, {"key": "pt", "value": "Não vejo a parede"}]
+    },
+    {
+      "key": "state_lost_line",
+      "owner": "s5states",
+      "where": "Its line: what to do.",
+      "cells": [{"key": "en", "value": "Point your phone at the tiles and hold still."}, {"key": "pt", "value": "Aponte o telemóvel para os azulejos e fique quieto."}],
+      "lab": [{"key": "en", "value": "Point your phone at the tiles and hold still."}, {"key": "pt", "value": "Aponte o telemóvel para os azulejos e fique quieto."}]
+    },
+    {
+      "key": "state_empty_title",
+      "owner": "s5states",
+      "where": "A list with nothing to show (no results for the filters).",
+      "cells": [{"key": "en", "value": "Nothing here yet"}, {"key": "pt", "value": "Ainda nada aqui"}],
+      "lab": [{"key": "en", "value": "Nothing here yet"}, {"key": "pt", "value": "Ainda nada aqui"}]
+    },
+    {
+      "key": "state_empty_line",
+      "owner": "s5states",
+      "where": "Its line.",
+      "cells": [{"key": "en", "value": "Try fewer filters."}, {"key": "pt", "value": "Experimente menos filtros."}],
+      "lab": [{"key": "en", "value": "Try fewer filters."}, {"key": "pt", "value": "Experimente menos filtros."}]
+    },
+    {
+      "key": "state_empty_action",
+      "owner": "s5states",
+      "where": "Its button.",
+      "cells": [{"key": "en", "value": "Clear filters"}, {"key": "pt", "value": "Limpar filtros"}],
+      "lab": [{"key": "en", "value": "Clear filters"}, {"key": "pt", "value": "Limpar filtros"}]
+    },
+    {
+      "key": "state_offline_title",
+      "owner": "s5states",
+      "where": "No connection: the title.",
+      "cells": [{"key": "en", "value": "You're offline"}, {"key": "pt", "value": "Está sem ligação"}],
+      "lab": [{"key": "en", "value": "You're offline"}, {"key": "pt", "value": "Está sem ligação"}]
+    },
+    {
+      "key": "state_offline_line",
+      "owner": "s5states",
+      "where": "Its line.",
+      "cells": [{"key": "en", "value": "What you've opened still works."}, {"key": "pt", "value": "O que já abriu continua a funcionar."}],
+      "lab": [{"key": "en", "value": "What you've opened still works."}, {"key": "pt", "value": "O que já abriu continua a funcionar."}]
+    },
+    {
+      "key": "state_retry",
+      "owner": "s5states",
+      "where": "The button that tries again (offline, a failed picture or page).",
+      "cells": [{"key": "en", "value": "Try again"}, {"key": "pt", "value": "Tentar de novo"}],
+      "lab": [{"key": "en", "value": "Try again"}, {"key": "pt", "value": "Tentar de novo"}]
+    },
+    {
+      "key": "state_done",
+      "owner": "s5states",
+      "where": "After an action that saved something (an answer, a vote, a collected item).",
+      "cells": [{"key": "en", "value": "Saved"}, {"key": "pt", "value": "Guardado"}],
+      "lab": [{"key": "en", "value": "Saved"}, {"key": "pt", "value": "Guardado"}]
+    },
+    {
+      "key": "peek_next_label",
+      "owner": "s1peek",
+      "where": "At Peek, the line naming the next point's card a swipe up brings.",
+      "cells": [{"key": "en", "value": "Next: "}, {"key": "pt", "value": "Seguinte: "}],
+      "lab": [{"key": "en", "value": "Next: "}, {"key": "pt", "value": "Seguinte: "}]
+    },
+    {
+      "key": "open_row_expand",
+      "owner": "s5expand",
+      "where": "The words of a preview that expands in place.",
+      "cells": [{"key": "en", "value": "See more"}, {"key": "pt", "value": "Ver mais"}],
+      "lab": [{"key": "en", "value": "See more"}, {"key": "pt", "value": "Ver mais"}]
+    },
+    {
+      "key": "term_eyebrow",
+      "owner": "s5termpage",
+      "where": "The line over a term's title on its page.",
+      "cells": [{"key": "en", "value": "GLOSSARY"}, {"key": "pt", "value": "GLOSSÁRIO"}],
+      "lab": [{"key": "en", "value": "GLOSSARY"}, {"key": "pt", "value": "GLOSSÁRIO"}]
+    },
+    {
+      "key": "term_read_more",
+      "owner": "s5term",
+      "where": "The link under the definition that opens the term's page.",
+      "cells": [{"key": "en", "value": "Read more"}, {"key": "pt", "value": "Ler mais"}],
+      "lab": [{"key": "en", "value": "Read more"}, {"key": "pt", "value": "Ler mais"}]
+    },
+    {
+      "key": "reading_minutes",
+      "owner": "s5openrow",
+      "where": "The reading time after the row's words ({0} = minutes).",
+      "cells": [{"key": "en", "value": "{0} min"}, {"key": "pt", "value": "{0} min"}],
+      "lab": [{"key": "en", "value": "{0} min"}, {"key": "pt", "value": "{0} min"}]
+    },
+    {
+      "key": "term_crumb",
+      "owner": "s5termpage",
+      "where": "The word for the glossary in the term page's breadcrumb.",
+      "cells": [{"key": "en", "value": "Glossary"}, {"key": "pt", "value": "Glossário"}],
+      "lab": [{"key": "en", "value": "Glossary"}, {"key": "pt", "value": "Glossário"}]
+    },
+    {
+      "key": "carousel_prev",
+      "owner": "el:carousel",
+      "where": "The carousel's previous-picture button (screen readers).",
+      "cells": [{"key": "en", "value": "Previous picture"}, {"key": "pt", "value": "Imagem anterior"}],
+      "lab": [{"key": "en", "value": "Previous picture"}, {"key": "pt", "value": "Imagem anterior"}]
+    },
+    {
+      "key": "compare_name",
+      "owner": "el:before_after",
+      "where": "Compare's name for screen readers (the wipe is a slider).",
+      "cells": [{"key": "en", "value": "Then and now: drag to compare"}, {"key": "pt", "value": "Antes e agora: arraste para comparar"}],
+      "lab": [{"key": "en", "value": "Then and now: drag to compare"}, {"key": "pt", "value": "Antes e agora: arraste para comparar"}]
+    },
+    {
+      "key": "compare_full",
+      "owner": "el:before_after",
+      "where": "Compare's full-screen button (screen readers).",
+      "cells": [{"key": "en", "value": "Full screen"}, {"key": "pt", "value": "Ecrã inteiro"}],
+      "lab": [{"key": "en", "value": "Full screen"}, {"key": "pt", "value": "Ecrã inteiro"}]
+    },
+    {
+      "key": "compare_title",
+      "owner": "el:before_after",
+      "where": "The full-screen Compare's line over the place's name.",
+      "cells": [{"key": "en", "value": "Then & now · drag"}, {"key": "pt", "value": "Antes e agora · arraste"}],
+      "lab": [{"key": "en", "value": "Then & now · drag"}, {"key": "pt", "value": "Antes e agora · arraste"}]
+    },
+    {
+      "key": "compare_tiles",
+      "owner": "el:before_after",
+      "where": "Then's label when the source is the tiles on the wall and the block names none.",
+      "cells": [{"key": "en", "value": "The tiles"}, {"key": "pt", "value": "Os azulejos"}],
+      "lab": [{"key": "en", "value": "The tiles"}, {"key": "pt", "value": "Os azulejos"}]
+    },
+    {
+      "key": "credits_title",
+      "owner": "s5settings",
+      "where": "The credits page's title (Settings › Help and about › About).",
+      "cells": [{"key": "en", "value": "Credits"}, {"key": "pt", "value": "Créditos"}],
+      "lab": [{"key": "en", "value": "Credits"}, {"key": "pt", "value": "Créditos"}]
+    },
+    {
+      "key": "credits_media",
+      "owner": "s5settings",
+      "where": "The credits page: the heading over the wall's and the cards' credits.",
+      "cells": [{"key": "en", "value": "On the wall and in the cards"}, {"key": "pt", "value": "Na parede e nos cartões"}],
+      "lab": [{"key": "en", "value": "On the wall and in the cards"}, {"key": "pt", "value": "Na parede e nos cartões"}]
+    },
+    {
+      "key": "model_name",
+      "owner": "el:model_3d",
+      "where": "The 3D model's name for screen readers.",
+      "cells": [{"key": "en", "value": "3D model of the place"}, {"key": "pt", "value": "Modelo 3D do lugar"}],
+      "lab": [{"key": "en", "value": "3D model of the place"}, {"key": "pt", "value": "Modelo 3D do lugar"}]
+    },
+    {
+      "key": "model_look",
+      "owner": "el:model_3d",
+      "where": "The hint on a 3D model the visitor may not turn (its look's Visitor may turn: Off).",
+      "cells": [{"key": "en", "value": "3D model"}, {"key": "pt", "value": "Modelo 3D"}],
+      "lab": [{"key": "en", "value": "3D model"}, {"key": "pt", "value": "Modelo 3D"}]
+    },
+    {
+      "key": "model_full",
+      "owner": "el:model_3d",
+      "where": "The 3D model's full-screen button (screen readers).",
+      "cells": [{"key": "en", "value": "Full screen"}, {"key": "pt", "value": "Ecrã inteiro"}],
+      "lab": [{"key": "en", "value": "Full screen"}, {"key": "pt", "value": "Ecrã inteiro"}]
+    },
+    {
+      "key": "model_title",
+      "owner": "el:model_3d",
+      "where": "The full-screen 3D's line over the place's name.",
+      "cells": [{"key": "en", "value": "3D · drag to turn"}, {"key": "pt", "value": "3D · arraste para rodar"}],
+      "lab": [{"key": "en", "value": "3D · drag to turn"}, {"key": "pt", "value": "3D · arraste para rodar"}]
+    },
+    {
+      "key": "pano_name",
+      "owner": "el:panorama",
+      "where": "The 360 panorama's name for screen readers.",
+      "cells": [{"key": "en", "value": "360 view of the place: drag to look around"}, {"key": "pt", "value": "Vista 360 do lugar: arraste para olhar à volta"}],
+      "lab": [{"key": "en", "value": "360 view of the place: drag to look around"}, {"key": "pt", "value": "Vista 360 do lugar: arraste para olhar à volta"}]
+    },
+    {
+      "key": "pano_full",
+      "owner": "el:panorama",
+      "where": "The 360 panorama's full-screen button (screen readers).",
+      "cells": [{"key": "en", "value": "Full screen"}, {"key": "pt", "value": "Ecrã inteiro"}],
+      "lab": [{"key": "en", "value": "Full screen"}, {"key": "pt", "value": "Ecrã inteiro"}]
+    },
+    {
+      "key": "pano_title",
+      "owner": "el:panorama",
+      "where": "The full-screen 360's line over the place's name.",
+      "cells": [{"key": "en", "value": "360° · look around"}, {"key": "pt", "value": "360° · olhe à volta"}],
+      "lab": [{"key": "en", "value": "360° · look around"}, {"key": "pt", "value": "360° · olhe à volta"}]
+    },
+    {
+      "key": "carousel_next",
+      "owner": "el:carousel",
+      "where": "The carousel's next-picture button (screen readers).",
+      "cells": [{"key": "en", "value": "Next picture"}, {"key": "pt", "value": "Imagem seguinte"}],
+      "lab": [{"key": "en", "value": "Next picture"}, {"key": "pt", "value": "Imagem seguinte"}]
+    },
+    {
+      "key": "settings_music",
+      "owner": "s5settings",
+      "where": "The guide's music: the title of its choices (Settings › The guide).",
+      "cells": [{"key": "en", "value": "Music"}, {"key": "pt", "value": "Música"}],
+      "lab": [{"key": "en", "value": "Music"}, {"key": "pt", "value": "Música"}]
+    },
+    {
+      "key": "settings_music_off",
+      "owner": "s5settings",
+      "where": "The guide's music: none.",
+      "cells": [{"key": "en", "value": "Off"}, {"key": "pt", "value": "Desligada"}],
+      "lab": [{"key": "en", "value": "Off"}, {"key": "pt", "value": "Desligada"}]
+    },
+    {
+      "key": "settings_music_credits",
+      "owner": "s5settings",
+      "where": "The guide's music: the credits the tracks' licences ask for.",
+      "cells": [{"key": "en", "value": "Music credits"}, {"key": "pt", "value": "Créditos da música"}],
+      "lab": [{"key": "en", "value": "Music credits"}, {"key": "pt", "value": "Créditos da música"}]
+    },
+    {
+      "key": "settings_music_vol",
+      "owner": "s5settings",
+      "where": "The guide's music: its volume.",
+      "cells": [{"key": "en", "value": "Music volume"}, {"key": "pt", "value": "Volume da música"}],
+      "lab": [{"key": "en", "value": "Music volume"}, {"key": "pt", "value": "Volume da música"}]
+    },
+    {
+      "key": "settings_guide",
+      "owner": "s5settings",
+      "where": "The title of the guide's group (its voice, speed and captions).",
+      "cells": [{"key": "en", "value": "The guide"}, {"key": "pt", "value": "O guia"}],
+      "lab": [{"key": "en", "value": "The guide"}, {"key": "pt", "value": "O guia"}]
+    },
+    {
+      "key": "settings_voice",
+      "owner": "s5settings",
+      "where": "Settings › The guide: the label of the voice's choices.",
+      "cells": [{"key": "en", "value": "Voice"}, {"key": "pt", "value": "Voz"}],
+      "lab": [{"key": "en", "value": "Voice"}, {"key": "pt", "value": "Voz"}]
+    },
+    {
+      "key": "settings_speed",
+      "owner": "s5settings",
+      "where": "Settings › The guide: the label of the speed's choices.",
+      "cells": [{"key": "en", "value": "Speed"}, {"key": "pt", "value": "Velocidade"}],
+      "lab": [{"key": "en", "value": "Speed"}, {"key": "pt", "value": "Velocidade"}]
+    },
+    {
+      "key": "settings_cc",
+      "owner": "s5settings",
+      "where": "Settings › The guide: the label of the captions' switch.",
+      "cells": [{"key": "en", "value": "Captions"}, {"key": "pt", "value": "Legendas"}],
+      "lab": [{"key": "en", "value": "Captions"}, {"key": "pt", "value": "Legendas"}]
+    },
+    {
+      "key": "settings_voice_dev",
+      "owner": "s5settings",
+      "where": "The guide's voice: this phone's own.",
+      "cells": [{"key": "en", "value": "This phone's voice"}, {"key": "pt", "value": "Voz do telemóvel"}],
+      "lab": [{"key": "en", "value": "This phone's voice"}, {"key": "pt", "value": "Voz do telemóvel"}]
+    },
+    {
+      "key": "state_save_answer",
+      "owner": "s5states",
+      "where": "The Done state's button (Loading & states › Done, a button): saves the visitor's answer.",
+      "cells": [{"key": "en", "value": "Save my answer"}, {"key": "pt", "value": "Guardar resposta"}],
+      "lab": [{"key": "en", "value": "Save my answer"}, {"key": "pt", "value": "Guardar resposta"}]
+    },
+    {
+      "key": "demo_choice_1",
+      "owner": "s3e",
+      "where": "The Choice Point's demo screen: its first choice.",
+      "cells": [{"key": "en", "value": "Follow the king"}, {"key": "pt", "value": "Seguir o rei"}],
+      "lab": [{"key": "en", "value": "Follow the king"}, {"key": "pt", "value": "Seguir o rei"}]
+    },
+    {
+      "key": "demo_choice_2",
+      "owner": "s3e",
+      "where": "The Choice Point's demo screen: its second choice.",
+      "cells": [{"key": "en", "value": "Follow the library"}, {"key": "pt", "value": "Seguir a biblioteca"}],
+      "lab": [{"key": "en", "value": "Follow the library"}, {"key": "pt", "value": "Seguir a biblioteca"}]
+    },
+    {
+      "key": "poll_votes",
+      "owner": "bd:poll",
+      "where": "Poll, its results after a vote: the votes counted ({0}), the visitor's among them (a CardStrings addition).",
+      "cells": [{"key": "en", "value": "{0} votes, yours included"}, {"key": "pt", "value": "{0} votos, incluindo o seu"}],
+      "lab": [{"key": "en", "value": "{0} votes, yours included"}, {"key": "pt", "value": "{0} votos, incluindo o seu"}]
+    },
+    {
+      "key": "collect_album",
+      "owner": "bd:collect",
+      "where": "Collect: the way to the album once the place is in it (You › the album; a CardStrings addition).",
+      "cells": [{"key": "en", "value": "Open the album"}, {"key": "pt", "value": "Abrir o álbum"}],
+      "lab": [{"key": "en", "value": "Open the album"}, {"key": "pt", "value": "Abrir o álbum"}]
+    },
+    {
+      "key": "wall_locator_this",
+      "owner": "bd:wall_locator",
+      "where": "Wall Locator, Strip: the name on this place's own mark (a CardStrings addition).",
+      "cells": [{"key": "en", "value": "This place"}, {"key": "pt", "value": "Este local"}],
+      "lab": [{"key": "en", "value": "This place"}, {"key": "pt", "value": "Este local"}]
+    },
+    {
+      "key": "open_row_collapse",
+      "owner": "s5openrow",
+      "where": "The Open Row of a block that unfolds on the card, once it is open (Practical Info, Sources): it folds it again.",
+      "cells": [{"key": "en", "value": "See less"}, {"key": "pt", "value": "Ver menos"}],
+      "lab": [{"key": "en", "value": "See less"}, {"key": "pt", "value": "Ver menos"}]
+    },
+    {
+      "key": "open_row_gallery",
+      "owner": "bd:gallery",
+      "where": "The Gallery's Open Row: {0} the number of its pictures.",
+      "cells": [{"key": "en", "value": "See all {0} pictures"}, {"key": "pt", "value": "Ver as {0} imagens"}],
+      "lab": [{"key": "en", "value": "See all {0} pictures"}, {"key": "pt", "value": "Ver as {0} imagens"}]
+    },
+    {
+      "key": "open_row_timeline",
+      "owner": "bd:timeline",
+      "where": "The Timeline's Open Row.",
+      "cells": [{"key": "en", "value": "See the whole timeline"}, {"key": "pt", "value": "Ver a cronologia completa"}],
+      "lab": [{"key": "en", "value": "See the whole timeline"}, {"key": "pt", "value": "Ver a cronologia completa"}]
+    },
+    {
+      "key": "open_row_dialogue",
+      "owner": "bd:dialogue",
+      "where": "The Dialogue's Open Row.",
+      "cells": [{"key": "en", "value": "Continue the conversation"}, {"key": "pt", "value": "Continuar a conversa"}],
+      "lab": [{"key": "en", "value": "Continue the conversation"}, {"key": "pt", "value": "Continuar a conversa"}]
+    },
+    {
+      "key": "open_row_video",
+      "owner": "bd:video",
+      "where": "The Video's Open Row.",
+      "cells": [{"key": "en", "value": "Watch the video"}, {"key": "pt", "value": "Ver o vídeo"}],
+      "lab": [{"key": "en", "value": "Watch the video"}, {"key": "pt", "value": "Ver o vídeo"}]
+    },
+    {
+      "key": "open_row_model_3d",
+      "owner": "bd:model_3d",
+      "where": "The 3D Model's Open Row.",
+      "cells": [{"key": "en", "value": "Turn it in 3D"}, {"key": "pt", "value": "Rodar em 3D"}],
+      "lab": [{"key": "en", "value": "Turn it in 3D"}, {"key": "pt", "value": "Rodar em 3D"}]
+    },
+    {
+      "key": "open_row_panorama_360",
+      "owner": "bd:panorama_360",
+      "where": "The 360 Panorama's Open Row.",
+      "cells": [{"key": "en", "value": "Look all around"}, {"key": "pt", "value": "Olhar em redor"}],
+      "lab": [{"key": "en", "value": "Look all around"}, {"key": "pt", "value": "Olhar em redor"}]
+    },
+    {
+      "key": "open_row_knowledge_check",
+      "owner": "bd:knowledge_check",
+      "where": "The Knowledge Check's Open Row.",
+      "cells": [{"key": "en", "value": "Take the whole quiz"}, {"key": "pt", "value": "Fazer o quiz completo"}],
+      "lab": [{"key": "en", "value": "Take the whole quiz"}, {"key": "pt", "value": "Fazer o quiz completo"}]
+    },
+    {
+      "key": "open_row_hotspot_image",
+      "owner": "bd:hotspot_image",
+      "where": "The Hotspot Image's Open Row.",
+      "cells": [{"key": "en", "value": "Explore the picture"}, {"key": "pt", "value": "Explorar a imagem"}],
+      "lab": [{"key": "en", "value": "Explore the picture"}, {"key": "pt", "value": "Explorar a imagem"}]
+    },
+    {
+      "key": "open_row_today_map",
+      "owner": "bd:today_map",
+      "where": "The Today Map's Open Row.",
+      "cells": [{"key": "en", "value": "Open the map"}, {"key": "pt", "value": "Abrir o mapa"}],
+      "lab": [{"key": "en", "value": "Open the map"}, {"key": "pt", "value": "Abrir o mapa"}]
+    },
+    {
+      "key": "open_row_compare_points",
+      "owner": "bd:compare_points",
+      "where": "The Compare Points' Open Row.",
+      "cells": [{"key": "en", "value": "Compare them"}, {"key": "pt", "value": "Compará-los"}],
+      "lab": [{"key": "en", "value": "Compare them"}, {"key": "pt", "value": "Compará-los"}]
+    },
+    {
+      "key": "kind_inline",
+      "owner": "bd:inline",
+      "where": "The Inline block's name as the visitor reads it (Up next, Contents, the page chips): Unity has no inline kind yet (PROPOSED).",
+      "cells": [{"key": "en", "value": "Text"}, {"key": "pt", "value": "Texto"}],
+      "lab": [{"key": "en", "value": "Text"}, {"key": "pt", "value": "Texto"}]
+    },
+    {
+      "key": "practical_info_heading",
+      "owner": "bd:practical_info",
+      "where": "The label row over a Practical Info block (Auto).",
+      "cells": [{"key": "en", "value": "Visiting"}, {"key": "pt", "value": "Visitar"}],
+      "lab": [{"key": "en", "value": "Visiting"}, {"key": "pt", "value": "Visitar"}]
+    },
+    {
+      "key": "status_scale_label",
+      "owner": "bd:status",
+      "where": "The condition's step bar as a screen reader says it: {0} the step's word, {1} its place on the scale, {2} the steps.",
+      "cells": [{"key": "en", "value": "{0}, step {1} of {2}"}, {"key": "pt", "value": "{0}, passo {1} de {2}"}],
+      "lab": [{"key": "en", "value": "{0}, step {1} of {2}"}, {"key": "pt", "value": "{0}, passo {1} de {2}"}]
+    },
+    {
+      "key": "settings_mascot",
+      "owner": "s5settings",
+      "where": "Settings › The guide: the mascot on screen or not (shown when 7.1 › Visitor may change it is Yes); {name} the mascot's name.",
+      "cells": [{"key": "en", "value": "{name} on screen"}, {"key": "pt", "value": "{name} no ecrã"}],
+      "lab": [{"key": "en", "value": "{name} on screen"}, {"key": "pt", "value": "{name} no ecrã"}]
+    },
+    {
+      "key": "gw_maps",
+      "owner": "s5settings",
+      "where": "round 80 % · The map (M11): Settings › Maps app.",
+      "cells": [{"key": "en", "value": "Maps app"}, {"key": "pt", "value": "App de mapas"}],
+      "lab": [{"key": "en", "value": "Maps app"}, {"key": "pt", "value": "App de mapas"}]
+    },
+    {
+      "key": "gw_maps_ask",
+      "owner": "s5settings",
+      "where": "round 80 % · The map (M11): Settings › Maps app: Ask (the sheet offers Google and Apple).",
+      "cells": [{"key": "en", "value": "Ask each time"}, {"key": "pt", "value": "Perguntar sempre"}],
+      "lab": [{"key": "en", "value": "Ask each time"}, {"key": "pt", "value": "Perguntar sempre"}]
+    },
+    {
+      "key": "gw_maps_line",
+      "owner": "s5settings",
+      "where": "round 80 % · The map (M11): Settings › Maps app's line (the privacy rule).",
+      "cells": [{"key": "en", "value": "Go see it opens this app with only the destination: nothing about you is shared."}, {"key": "pt", "value": "Ir ver abre esta app só com o destino: nada sobre si é partilhado."}],
+      "lab": [{"key": "en", "value": "Go see it opens this app with only the destination: nothing about you is shared."}, {"key": "pt", "value": "Ir ver abre esta app só com o destino: nada sobre si é partilhado."}]
+    },
+    {
+      "key": "gallery_years_today",
+      "owner": "el:carousel",
+      "where": "The Gallery's year band (Library › 5.2 › Carousel › Order: By date): a picture that depicts the present.",
+      "cells": [{"key": "en", "value": "today"}, {"key": "pt", "value": "hoje"}],
+      "lab": [{"key": "en", "value": "today"}, {"key": "pt", "value": "hoje"}]
+    },
+    {
+      "key": "soon_coming",
+      "owner": "s5states",
+      "where": "The Coming soon card: the heading over what is on its way.",
+      "cells": [{"key": "en", "value": "On its way"}, {"key": "pt", "value": "A caminho"}],
+      "lab": [{"key": "en", "value": "On its way"}, {"key": "pt", "value": "A caminho"}]
+    },
+    {
+      "key": "soon_story",
+      "owner": "s5states",
+      "where": "The Coming soon card: the first slot.",
+      "cells": [{"key": "en", "value": "The story"}, {"key": "pt", "value": "A história"}],
+      "lab": [{"key": "en", "value": "The story"}, {"key": "pt", "value": "A história"}]
+    },
+    {
+      "key": "soon_pictures",
+      "owner": "s5states",
+      "where": "The Coming soon card: the second slot.",
+      "cells": [{"key": "en", "value": "Pictures"}, {"key": "pt", "value": "Imagens"}],
+      "lab": [{"key": "en", "value": "Pictures"}, {"key": "pt", "value": "Imagens"}]
+    },
+    {
+      "key": "soon_model",
+      "owner": "s5states",
+      "where": "The Coming soon card: the third slot.",
+      "cells": [{"key": "en", "value": "The building in 3D"}, {"key": "pt", "value": "O edifício em 3D"}],
+      "lab": [{"key": "en", "value": "The building in 3D"}, {"key": "pt", "value": "O edifício em 3D"}]
+    },
+    {
+      "key": "soon_slot_line",
+      "owner": "s5states",
+      "where": "Under each slot of the Coming soon card.",
+      "cells": [{"key": "en", "value": "Being prepared"}, {"key": "pt", "value": "Em preparação"}],
+      "lab": [{"key": "en", "value": "Being prepared"}, {"key": "pt", "value": "Em preparação"}]
+    },
+    {
+      "key": "soon_back",
+      "owner": "s5states",
+      "where": "The Coming soon card's button.",
+      "cells": [{"key": "en", "value": "Back to the wall"}, {"key": "pt", "value": "Voltar à parede"}],
+      "lab": [{"key": "en", "value": "Back to the wall"}, {"key": "pt", "value": "Voltar à parede"}]
+    },
+    {
+      "key": "settings_a_visit",
+      "owner": "s5settings",
+      "where": "Settings' first area.",
+      "cells": [{"key": "en", "value": "Your visit"}, {"key": "pt", "value": "A sua visita"}],
+      "lab": [{"key": "en", "value": "Your visit"}, {"key": "pt", "value": "A sua visita"}]
+    },
+    {
+      "key": "settings_a_look",
+      "owner": "s5settings",
+      "where": "Settings' second area.",
+      "cells": [{"key": "en", "value": "Look and reading"}, {"key": "pt", "value": "Estilo e leitura"}],
+      "lab": [{"key": "en", "value": "Look and reading"}, {"key": "pt", "value": "Estilo e leitura"}]
+    },
+    {
+      "key": "settings_a_wall",
+      "owner": "s5settings",
+      "where": "Settings' area of the wall.",
+      "cells": [{"key": "en", "value": "On the wall"}, {"key": "pt", "value": "Na parede"}],
+      "lab": [{"key": "en", "value": "On the wall"}, {"key": "pt", "value": "Na parede"}]
+    },
+    {
+      "key": "settings_a_sound",
+      "owner": "s5settings",
+      "where": "Settings' area of sound and motion.",
+      "cells": [{"key": "en", "value": "Sound and motion"}, {"key": "pt", "value": "Som e movimento"}],
+      "lab": [{"key": "en", "value": "Sound and motion"}, {"key": "pt", "value": "Som e movimento"}]
+    },
+    {
+      "key": "settings_a_help",
+      "owner": "s5settings",
+      "where": "Settings' last area.",
+      "cells": [{"key": "en", "value": "Help and about"}, {"key": "pt", "value": "Ajuda e sobre"}],
+      "lab": [{"key": "en", "value": "Help and about"}, {"key": "pt", "value": "Ajuda e sobre"}]
+    },
+    {
+      "key": "settings_int_line",
+      "owner": "s5settings",
+      "where": "Under the interests.",
+      "cells": [{"key": "en", "value": "They come first on the card; nothing is hidden"}, {"key": "pt", "value": "Aparecem primeiro no cartão; nada fica escondido"}],
+      "lab": [{"key": "en", "value": "They come first on the card; nothing is hidden"}, {"key": "pt", "value": "Aparecem primeiro no cartão; nada fica escondido"}]
+    },
+    {
+      "key": "settings_minimap",
+      "owner": "s5settings",
+      "where": "The wall mini-map group.",
+      "cells": [{"key": "en", "value": "Wall mini-map"}, {"key": "pt", "value": "Mini-mapa da parede"}],
+      "lab": [{"key": "en", "value": "Wall mini-map"}, {"key": "pt", "value": "Mini-mapa da parede"}]
+    },
+    {
+      "key": "settings_minimap_auto",
+      "owner": "s5settings",
+      "where": "The mini-map: when the wall is out of view.",
+      "cells": [{"key": "en", "value": "Auto"}, {"key": "pt", "value": "Auto"}],
+      "lab": [{"key": "en", "value": "Auto"}, {"key": "pt", "value": "Auto"}]
+    },
+    {
+      "key": "settings_minimap_always",
+      "owner": "s5settings",
+      "where": "The mini-map: always.",
+      "cells": [{"key": "en", "value": "Always"}, {"key": "pt", "value": "Sempre"}],
+      "lab": [{"key": "en", "value": "Always"}, {"key": "pt", "value": "Sempre"}]
+    },
+    {
+      "key": "settings_minimap_line",
+      "owner": "s5settings",
+      "where": "Under the mini-map.",
+      "cells": [{"key": "en", "value": "Auto: during a tour of the wall, and when you look away from it"}, {"key": "pt", "value": "Auto: durante uma volta à parede, e quando olha para longe dela"}],
+      "lab": [{"key": "en", "value": "Auto: during a tour of the wall, and when you look away from it"}, {"key": "pt", "value": "Auto: durante uma volta à parede, e quando olha para longe dela"}]
+    },
+    {
+      "key": "settings_labels",
+      "owner": "s5settings",
+      "where": "The names on the wall switch.",
+      "cells": [{"key": "en", "value": "Names on the wall"}, {"key": "pt", "value": "Nomes na parede"}],
+      "lab": [{"key": "en", "value": "Names on the wall"}, {"key": "pt", "value": "Nomes na parede"}]
+    },
+    {
+      "key": "settings_pointers",
+      "owner": "s5settings",
+      "where": "The pointers switch.",
+      "cells": [{"key": "en", "value": "Arrows to places off the screen"}, {"key": "pt", "value": "Setas para lugares fora do ecrã"}],
+      "lab": [{"key": "en", "value": "Arrows to places off the screen"}, {"key": "pt", "value": "Setas para lugares fora do ecrã"}]
+    },
+    {
+      "key": "settings_life",
+      "owner": "s5settings",
+      "where": "Wall Life's switch.",
+      "cells": [{"key": "en", "value": "Life on the tiles"}, {"key": "pt", "value": "Vida nos azulejos"}],
+      "lab": [{"key": "en", "value": "Life on the tiles"}, {"key": "pt", "value": "Vida nos azulejos"}]
+    },
+    {
+      "key": "settings_welcome",
+      "owner": "s5settings",
+      "where": "Help: the first pages again.",
+      "cells": [{"key": "en", "value": "See the welcome again"}, {"key": "pt", "value": "Ver a boas-vindas outra vez"}],
+      "lab": [{"key": "en", "value": "See the welcome again"}, {"key": "pt", "value": "Ver a boas-vindas outra vez"}]
+    },
+    {
+      "key": "settings_welcome_line",
+      "owner": "s5settings",
+      "where": "Under See the welcome again.",
+      "cells": [{"key": "en", "value": "Choose your look, who and how long"}, {"key": "pt", "value": "Escolha o estilo, quem e quanto tempo"}],
+      "lab": [{"key": "en", "value": "Choose your look, who and how long"}, {"key": "pt", "value": "Escolha o estilo, quem e quanto tempo"}]
+    },
+    {
+      "key": "settings_privacy",
+      "owner": "s5settings",
+      "where": "Help: privacy.",
+      "cells": [{"key": "en", "value": "Privacy"}, {"key": "pt", "value": "Privacidade"}],
+      "lab": [{"key": "en", "value": "Privacy"}, {"key": "pt", "value": "Privacidade"}]
+    },
+    {
+      "key": "settings_privacy_line",
+      "owner": "s5settings",
+      "where": "Under Privacy.",
+      "cells": [{"key": "en", "value": "What the camera sees is never recorded. A photo or a clip you take stays on this phone; asking about the view sends just that one picture to the AI service"}, {"key": "pt", "value": "O que a câmara vê nunca é gravado. Uma foto ou um vídeo que tires fica neste telemóvel; perguntar sobre o que vês envia só essa imagem ao serviço de IA"}],
+      "lab": [{"key": "en", "value": "What the camera sees is never recorded. A photo or a clip you take stays on this phone; asking about the view sends just that one picture to the AI service"}, {"key": "pt", "value": "O que a câmara vê nunca é gravado. Uma foto ou um vídeo que tires fica neste telemóvel; perguntar sobre o que vês envia só essa imagem ao serviço de IA"}]
+    },
+    {
+      "key": "settings_about",
+      "owner": "s5settings",
+      "where": "Help: about the wall.",
+      "cells": [{"key": "en", "value": "About the Grande Panorama"}, {"key": "pt", "value": "Sobre o Grande Panorama"}],
+      "lab": [{"key": "en", "value": "About the Grande Panorama"}, {"key": "pt", "value": "Sobre o Grande Panorama"}]
+    },
+    {
+      "key": "settings_about_line",
+      "owner": "s5settings",
+      "where": "Under About.",
+      "cells": [{"key": "en", "value": "Museu Nacional do Azulejo · credits"}, {"key": "pt", "value": "Museu Nacional do Azulejo · créditos"}],
+      "lab": [{"key": "en", "value": "Museu Nacional do Azulejo · credits"}, {"key": "pt", "value": "Museu Nacional do Azulejo · créditos"}]
+    },
+    {
+      "key": "settings_newvisitor",
+      "owner": "s5settings",
+      "where": "Help and about: start again as a new visitor (services/slices.js forgetVisitor).",
+      "cells": [{"key": "en", "value": "New visitor"}, {"key": "pt", "value": "Novo visitante"}],
+      "lab": [{"key": "en", "value": "New visitor"}, {"key": "pt", "value": "Novo visitante"}]
+    },
+    {
+      "key": "settings_newvisitor_line",
+      "owner": "s5settings",
+      "where": "Under New visitor and in its confirm: what is cleared and what stays.",
+      "cells": [{"key": "en", "value": "Start again: your choices, your list and what the guide remembers are cleared. Downloads stay."}, {"key": "pt", "value": "Começa de novo: as tuas escolhas, a tua lista e o que o guia guardou são apagados. Os downloads ficam."}],
+      "lab": [{"key": "en", "value": "Start again: your choices, your list and what the guide remembers are cleared. Downloads stay."}, {"key": "pt", "value": "Começa de novo: as tuas escolhas, a tua lista e o que o guia guardou são apagados. Os downloads ficam."}]
+    },
+    {
+      "key": "settings_newvisitor_ask",
+      "owner": "s5settings",
+      "where": "New visitor's one confirm: the question.",
+      "cells": [{"key": "en", "value": "Start again as a new visitor?"}, {"key": "pt", "value": "Começar de novo como novo visitante?"}],
+      "lab": [{"key": "en", "value": "Start again as a new visitor?"}, {"key": "pt", "value": "Começar de novo como novo visitante?"}]
+    },
+    {
+      "key": "settings_newvisitor_yes",
+      "owner": "s5settings",
+      "where": "New visitor's confirm: the button that clears.",
+      "cells": [{"key": "en", "value": "Start again"}, {"key": "pt", "value": "Começar de novo"}],
+      "lab": [{"key": "en", "value": "Start again"}, {"key": "pt", "value": "Começar de novo"}]
+    },
+    {
+      "key": "settings_newvisitor_no",
+      "owner": "s5settings",
+      "where": "New visitor's confirm: the button that keeps everything.",
+      "cells": [{"key": "en", "value": "Cancel"}, {"key": "pt", "value": "Cancelar"}],
+      "lab": [{"key": "en", "value": "Cancel"}, {"key": "pt", "value": "Cancelar"}]
+    },
+    {
+      "key": "settings_newvisitor_done",
+      "owner": "s5settings",
+      "where": "After New visitor: the line in its place until Settings closes.",
+      "cells": [{"key": "en", "value": "Done: you start as a new visitor."}, {"key": "pt", "value": "Feito: começas como novo visitante."}],
+      "lab": [{"key": "en", "value": "Done: you start as a new visitor."}, {"key": "pt", "value": "Feito: começas como novo visitante."}]
+    },
+    {
+      "key": "settings_quiz_along",
+      "owner": "s5settings",
+      "where": "Settings › The guide (round P10.7g): the quiz along the tour (the visitor's; Off until asked).",
+      "cells": [{"key": "en", "value": "Quiz along the tour"}, {"key": "pt", "value": "Perguntas ao longo da visita"}],
+      "lab": [{"key": "en", "value": "Quiz along the tour"}, {"key": "pt", "value": "Perguntas ao longo da visita"}]
+    },
+    {
+      "key": "settings_quiz_stops",
+      "owner": "s5settings",
+      "where": "Settings › The guide › Quiz along the tour: a question at the stops.",
+      "cells": [{"key": "en", "value": "At stops"}, {"key": "pt", "value": "Nas paragens"}],
+      "lab": [{"key": "en", "value": "At stops"}, {"key": "pt", "value": "Nas paragens"}]
+    },
+    {
+      "key": "settings_suggest",
+      "owner": "s5settings",
+      "where": "Settings › The guide (round P10.7g, _4.7 §6.7): Suggestions.",
+      "cells": [{"key": "en", "value": "Suggestions"}, {"key": "pt", "value": "Sugestões"}],
+      "lab": [{"key": "en", "value": "Suggestions"}, {"key": "pt", "value": "Sugestões"}]
+    },
+    {
+      "key": "settings_sg_visit",
+      "owner": "s5settings",
+      "where": "Settings › The guide › Suggestions: from this visit (the default: what was looked at, heard and kept).",
+      "cells": [{"key": "en", "value": "From this visit"}, {"key": "pt", "value": "Desta visita"}],
+      "lab": [{"key": "en", "value": "From this visit"}, {"key": "pt", "value": "Desta visita"}]
+    },
+    {
+      "key": "settings_sg_look",
+      "owner": "s5settings",
+      "where": "Settings › The guide › Suggestions: from what the visitor looks at only (no memory).",
+      "cells": [{"key": "en", "value": "What I look at"}, {"key": "pt", "value": "O que estou a ver"}],
+      "lab": [{"key": "en", "value": "What I look at"}, {"key": "pt", "value": "O que estou a ver"}]
+    },
+    {
+      "key": "settings_suggest_line",
+      "owner": "s5settings",
+      "where": "Settings › The guide › Suggestions' line.",
+      "cells": [{"key": "en", "value": "Azu learns from this visit only, on this phone. Nothing is kept."}, {"key": "pt", "value": "O Azu aprende só com esta visita, neste telemóvel. Nada fica guardado."}],
+      "lab": [{"key": "en", "value": "Azu learns from this visit only, on this phone. Nothing is kept."}, {"key": "pt", "value": "O Azu aprende só com esta visita, neste telemóvel. Nada fica guardado."}]
+    },
+    {
+      "key": "kind_learn_more",
+      "owner": "bd:learn_more",
+      "where": "The Learn more block (decision pass, call 229): its name as a kind of block (contents, chips) and its heading: the place's links to go deeper.",
+      "cells": [{"key": "en", "value": "Learn more"}, {"key": "pt", "value": "Saber mais"}],
+      "lab": [{"key": "en", "value": "Learn more"}, {"key": "pt", "value": "Saber mais"}]
+    },
+    {
+      "key": "pack_paused",
+      "owner": "s5settings",
+      "where": "Settings › Downloads (round L2e): a download the network cut, paused at its share; {0} the share in %.",
+      "cells": [{"key": "en", "value": "Paused at {0} %: it goes on from there when the network is back"}, {"key": "pt", "value": "Em pausa a {0} %: continua daí quando a rede voltar"}],
+      "lab": [{"key": "en", "value": "Paused at {0} %: it goes on from there when the network is back"}, {"key": "pt", "value": "Em pausa a {0} %: continua daí quando a rede voltar"}]
+    },
+    {
+      "key": "pack_storage",
+      "owner": "s5settings",
+      "where": "Settings › Downloads: not enough space on the phone; {0} what it needs, {1} what is free.",
+      "cells": [{"key": "en", "value": "Not enough space: it needs {0}, {1} free. Free some space, then try again."}, {"key": "pt", "value": "Sem espaço: precisa de {0}, há {1} livres. Liberta algum espaço e tenta de novo."}],
+      "lab": [{"key": "en", "value": "Not enough space: it needs {0}, {1} free. Free some space, then try again."}, {"key": "pt", "value": "Sem espaço: precisa de {0}, há {1} livres. Liberta algum espaço e tenta de novo."}]
+    },
+    {
+      "key": "pack_retry",
+      "owner": "s5settings",
+      "where": "Settings › Downloads: try the download again (after storage full).",
+      "cells": [{"key": "en", "value": "Try again"}, {"key": "pt", "value": "Tentar de novo"}],
+      "lab": [{"key": "en", "value": "Try again"}, {"key": "pt", "value": "Tentar de novo"}]
+    },
+    {
+      "key": "audio_call",
+      "owner": "s1c",
+      "where": "The dock's line after a call paused the guide (round L2e): a tap goes on.",
+      "cells": [{"key": "en", "value": "A call paused the guide. Tap to go on."}, {"key": "pt", "value": "Uma chamada pôs o guia em pausa. Toca para continuar."}],
+      "lab": [{"key": "en", "value": "A call paused the guide. Tap to go on."}, {"key": "pt", "value": "Uma chamada pôs o guia em pausa. Toca para continuar."}]
+    },
+    {
+      "key": "settings_session",
+      "owner": "s5settings",
+      "where": "Help and about (round L2e): the visit's readable session id and the app's version, written on the study's paper forms; {0} the id, {1} the version.",
+      "cells": [{"key": "en", "value": "Session {0} · version {1}"}, {"key": "pt", "value": "Sessão {0} · versão {1}"}],
+      "lab": [{"key": "en", "value": "Session {0} · version {1}"}, {"key": "pt", "value": "Sessão {0} · versão {1}"}]
+    },
+    {
+      "key": "settings_session_none",
+      "owner": "s5settings",
+      "where": "Help and about without consent: no session, nothing kept; {0} the version.",
+      "cells": [{"key": "en", "value": "No session: nothing is kept · version {0}"}, {"key": "pt", "value": "Sem sessão: nada é guardado · versão {0}"}],
+      "lab": [{"key": "en", "value": "No session: nothing is kept · version {0}"}, {"key": "pt", "value": "Sem sessão: nada é guardado · versão {0}"}]
+    },
+    {
+      "key": "settings_reduce_line",
+      "owner": "s5settings",
+      "where": "Under Reduce motion: what Phone and On do (the author's Calm is never a visitor's pick).",
+      "cells": [{"key": "en", "value": "Phone follows your phone's own setting. On: things fade instead of moving."}, {"key": "pt", "value": "Telemóvel segue a definição do próprio telemóvel. Ligado: tudo aparece sem se mover."}],
+      "lab": [{"key": "en", "value": "Phone follows your phone's own setting. On: things fade instead of moving."}, {"key": "pt", "value": "Telemóvel segue a definição do próprio telemóvel. Ligado: tudo aparece sem se mover."}]
+    },
+    {
+      "key": "settings_a_downloads",
+      "owner": "s5settings",
+      "where": "Settings' area of the downloads.",
+      "cells": [{"key": "en", "value": "Downloads"}, {"key": "pt", "value": "Transferências"}],
+      "lab": [{"key": "en", "value": "Downloads"}, {"key": "pt", "value": "Transferências"}]
+    },
+    {
+      "key": "pack_visit",
+      "owner": "s5settings",
+      "where": "Settings › Downloads: the visit pack's name.",
+      "cells": [{"key": "en", "value": "The visit"}, {"key": "pt", "value": "A visita"}],
+      "lab": [{"key": "en", "value": "The visit"}, {"key": "pt", "value": "A visita"}]
+    },
+    {
+      "key": "pack_line",
+      "owner": "s5settings",
+      "where": "Under the visit pack: what it is for.",
+      "cells": [{"key": "en", "value": "Every picture, 3D and sound, so the visit works without a network."}, {"key": "pt", "value": "Todas as imagens, 3D e sons, para a visita funcionar sem rede."}],
+      "lab": [{"key": "en", "value": "Every picture, 3D and sound, so the visit works without a network."}, {"key": "pt", "value": "Todas as imagens, 3D e sons, para a visita funcionar sem rede."}]
+    },
+    {
+      "key": "pack_get",
+      "owner": "s5settings",
+      "where": "The visit pack's state: not on the phone.",
+      "cells": [{"key": "en", "value": "Not on your phone yet"}, {"key": "pt", "value": "Ainda não está no telemóvel"}],
+      "lab": [{"key": "en", "value": "Not on your phone yet"}, {"key": "pt", "value": "Ainda não está no telemóvel"}]
+    },
+    {
+      "key": "pack_get_btn",
+      "owner": "s5settings",
+      "where": "The visit pack's button: download.",
+      "cells": [{"key": "en", "value": "Download"}, {"key": "pt", "value": "Descarregar"}],
+      "lab": [{"key": "en", "value": "Download"}, {"key": "pt", "value": "Descarregar"}]
+    },
+    {
+      "key": "pack_waiting",
+      "owner": "s5settings",
+      "where": "The visit pack's state: waiting for Wi-Fi (the Wi-Fi rule, or no network).",
+      "cells": [{"key": "en", "value": "Waiting for Wi-Fi"}, {"key": "pt", "value": "À espera de Wi-Fi"}],
+      "lab": [{"key": "en", "value": "Waiting for Wi-Fi"}, {"key": "pt", "value": "À espera de Wi-Fi"}]
+    },
+    {
+      "key": "pack_loading",
+      "owner": "s5settings",
+      "where": "The visit pack's state: downloading.",
+      "cells": [{"key": "en", "value": "Downloading…"}, {"key": "pt", "value": "A descarregar…"}],
+      "lab": [{"key": "en", "value": "Downloading…"}, {"key": "pt", "value": "A descarregar…"}]
+    },
+    {
+      "key": "pack_done",
+      "owner": "s5settings",
+      "where": "The visit pack's state: on the phone.",
+      "cells": [{"key": "en", "value": "On your phone"}, {"key": "pt", "value": "No telemóvel"}],
+      "lab": [{"key": "en", "value": "On your phone"}, {"key": "pt", "value": "No telemóvel"}]
+    },
+    {
+      "key": "pack_remove",
+      "owner": "s5settings",
+      "where": "The visit pack's button once on the phone: remove it.",
+      "cells": [{"key": "en", "value": "Remove"}, {"key": "pt", "value": "Remover"}],
+      "lab": [{"key": "en", "value": "Remove"}, {"key": "pt", "value": "Remover"}]
+    },
+    {
+      "key": "settings_ambience",
+      "owner": "s5settings",
+      "where": "Sound and motion: the sound of the place (the wall's period sounds), the visitor's own switch.",
+      "cells": [{"key": "en", "value": "Sound of the place"}, {"key": "pt", "value": "Som do lugar"}],
+      "lab": [{"key": "en", "value": "Sound of the place"}, {"key": "pt", "value": "Som do lugar"}]
+    }
+  ]
+}

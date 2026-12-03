@@ -1,0 +1,36 @@
+{
+  "format": "words",
+  "version": 1,
+  "strings": [
+    {
+      "key": "close",
+      "text": [
+        {
+          "lang": "en",
+          "value": "Dismiss"
+        },
+        {
+          "lang": "pt",
+          "value": "Sair"
+        }
+      ]
+    },
+    {
+      "key": "fun_fact_label",
+      "text": [
+        {
+          "lang": "en",
+          "value": ""
+        },
+        {
+          "lang": "pt",
+          "value": "Sabia?"
+        }
+      ]
+    },
+    {
+      "key": "living_room_object_smartphone",
+      "text": []
+    }
+  ]
+}

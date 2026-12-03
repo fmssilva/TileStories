@@ -37,8 +37,7 @@ namespace TileStories.Editor.Tests
         [Test]
         public void TheWallsTours_AskForTheirLines_ByLanguage_WithTheMascotsName()
         {
-            var framework = AssetDatabase.LoadAssetAtPath<CardStringTable>(FrameworkPaths.CardStrings).Entries();
-            var lines = VoicePackImporter.LinesOf(TestWall.Load(), framework);
+            var lines = VoicePackImporter.LinesOf(TestWall.Load(), WordKeyChecks.Framework);
             CollectionAssert.AreEquivalent(new[] { "en", "pt" }, lines.Keys);
             Assert.AreEqual(2, lines["en"].Count, "the step's Expert and Fun lines");
             Assert.IsTrue(lines["en"].Contains(("97798edb", LabVoiceLines.Hi().text)));

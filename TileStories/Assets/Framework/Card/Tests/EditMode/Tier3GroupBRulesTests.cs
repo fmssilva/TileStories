@@ -412,12 +412,12 @@ namespace TileStories.Editor.Tests
         [Test]
         public void ActionsRule_AnOpenBlockButtonsWords_AreItsOwn_ElseItsTargetsHeading_ElseTheCardText_InEveryLanguage()
         {
-            var table = AssetDatabase.LoadAssetAtPath<CardStringTable>(FrameworkPaths.CardStrings);
+            var table = WordKeyChecks.Framework;
             Assert.IsNotNull(table, "precondition: the framework's card texts load");
             var poi = CardWith(Story("block_7", "The siege"), Story("block_8"));
             foreach (string lang in new[] { "en", "pt" })
             {
-                var strings = new CardStrings(table.Entries(), null, null, lang, "en");
+                var strings = new CardStrings(table, lang);
                 string cardText = strings.Get(CardStrings.Keys.OpenBlockButton);
                 Assert.IsNotEmpty(cardText, lang + ": the table has the Open Block words");
                 Assert.AreEqual("Own words", ActionsRule.Words(new ActionsRule.Button(0, BuiltInBlocks.ActionOpenBlock, "Own words", "block_7"), poi, lang, "en", strings));
@@ -530,11 +530,11 @@ namespace TileStories.Editor.Tests
         [Test]
         public void AnActionsButtonWithNoWords_ReadsTheSameCardTextAsTheShowOnWallKind_InEveryLanguageTheTableHas()
         {
-            var table = AssetDatabase.LoadAssetAtPath<CardStringTable>(FrameworkPaths.CardStrings);
+            var table = WordKeyChecks.Framework;
             Assert.IsNotNull(table, "precondition: the framework's card texts load");
             foreach (string lang in new[] { "en", "pt" })
             {
-                var strings = new CardStrings(table.Entries(), null, null, lang, "en");
+                var strings = new CardStrings(table, lang);
                 string expected = strings.Get(CardStrings.Keys.ShowOnWallButton);
                 Assert.IsNotEmpty(expected, lang);
                 var view = new ActionsBlockView();

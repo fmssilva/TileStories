@@ -2,6 +2,7 @@ using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using NUnit.Framework;
+using TileStories.Tests;
 using UnityEngine;
 using TileStories.Card;
 using TileStories.Data;
@@ -139,14 +140,15 @@ namespace TileStories.Editor.Tests
         [Test]
         public void EveryRegisteredKind_HasWordsForAVisitor_InEnglishAndPortuguese()
         {
-            var entries = CardStringTableChecks.FrameworkEntries().Concat(CardStringSources.Shared.Entries()).ToList();
+            // - the framework's word files, under the test wall's own words (an app's kind is named by its wall's words)
+            var words = WordKeyChecks.Framework.WithWall(TestWall.Load().card_settings.strings);
             var kinds = BlockRegistry.Shared.All;
             Assert.Greater(kinds.Count, 30, "precondition: the framework's kinds and the app's are registered");
             foreach (var kind in kinds)
             {
                 Assert.IsFalse(string.IsNullOrEmpty(kind.LabelKey), kind.Key + ": names its words");
                 foreach (string lang in new[] { "en", "pt" })
-                    Assert.IsFalse(string.IsNullOrWhiteSpace(CardStrings.Find(entries, kind.LabelKey, lang)), kind.Key + ": " + kind.LabelKey + " has " + lang + " words");
+                    Assert.IsFalse(string.IsNullOrWhiteSpace(words.Has(kind.LabelKey) ? words.Get(kind.LabelKey, lang, "expert") : ""), kind.Key + ": " + kind.LabelKey + " has " + lang + " words");
                 Assert.AreNotEqual(kind.DisplayName, kind.LabelKey, kind.Key + ": a CardStrings key, not the Editor's name");
             }
         }

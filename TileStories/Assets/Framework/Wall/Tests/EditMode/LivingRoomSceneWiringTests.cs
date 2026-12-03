@@ -84,8 +84,7 @@ namespace TileStories.Tests
                 Assert.AreSame(wall, Ref(card, "wallSession"), "the card shows this wall's POIs");
                 Assert.AreEqual(FrameworkPaths.CardTokensUss, AssetDatabase.GetAssetPath(Ref(card, "tokens")));
                 Assert.AreEqual(FrameworkPaths.PoiCardUss, AssetDatabase.GetAssetPath(Ref(card, "cardStyle")));
-                Assert.AreEqual(FrameworkPaths.CardStrings, AssetDatabase.GetAssetPath(Ref(card, "strings")),
-                    "the card's UI texts come from the framework string table (+ the wall's Card Texts)");
+                Assert.IsNotNull(WordFileSet.Load(), "the card's UI texts come from the framework's word files, loaded by name (+ the wall's own wording)");
 
                 var cardDocument = card.GetComponent<UIDocument>();
                 var searchDocument = Only<SearchUIHost>(scene).GetComponent<UIDocument>();

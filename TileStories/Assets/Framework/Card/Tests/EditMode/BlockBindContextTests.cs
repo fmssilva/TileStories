@@ -87,7 +87,7 @@ namespace TileStories.Editor.Tests
                 Language = "pt",
                 FallbackLanguage = "en",
                 Media = new ResourcesMediaSource("stack_level_media"),
-                Strings = new CardStrings(Array.Empty<CardStringEntry>(), Array.Empty<CardStringEntry>(), Array.Empty<CardStringEntry>(), "pt", "en"),
+                Strings = new CardStrings(null, "pt", "", "en"),
                 MarkerLook = new MarkerVisualSettings(),
                 Glossary = new CardGlossary(Array.Empty<GlossaryEntry>(), "pt", "en"),
                 Host = new StubHost(),

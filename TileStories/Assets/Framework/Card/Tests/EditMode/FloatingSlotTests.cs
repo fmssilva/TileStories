@@ -16,8 +16,6 @@ namespace TileStories.Editor.Tests
     // FloatingSlotTests's shared ground: its set-up and helpers, so its own tests and its old-navigation ones stand on one fixture
     public abstract class FloatingSlotFixture
     {
-        protected const string FrameworkStringsPath = FrameworkPaths.CardStrings;
-
         protected const string Lamp = "lamp";
 
         protected const string LampMilitary = "lamp_military";
@@ -57,7 +55,7 @@ namespace TileStories.Editor.Tests
             var poi = wall.pois.Single(p => p.id == poiId);
             var stack = BlockStackBuilder.Build(poi, wall.card_settings, BlockRegistry.Shared, wall.pois);
             var context = CardContextBuilder.Build(new BlockBindContext { ArPlacement = _placement }, poi, wall, wall.card_settings, language,
-                AssetDatabase.LoadAssetAtPath<CardStringTable>(FrameworkStringsPath).Entries(), CardStringSources.Shared.Entries());
+                WordKeyChecks.Framework);
             sheet.Show(stack.Entries, context, SheetStopRule.Stop.Full, wall.card_settings.container.half_max_ratio);
         }
 
@@ -73,13 +71,13 @@ namespace TileStories.Editor.Tests
         }
 
         protected static CardStrings Words(string language) =>
-            new(AssetDatabase.LoadAssetAtPath<CardStringTable>(FrameworkStringsPath).Entries(), CardStringSources.Shared.Entries(), null, language, "en");
+            new(WordKeyChecks.Framework, language);
 
         [OneTimeSetUp]
         public void TheAppsKindIsRegistered()
         {
             Assert.IsTrue(BlockRegistry.Shared.TryGet("size_comparison", out _), "precondition: the LivingRoom app's kind is registered in Edit Mode");
-            Assert.IsNotNull(AssetDatabase.LoadAssetAtPath<CardStringTable>(FrameworkStringsPath), "precondition: the framework's words");
+            Assert.IsTrue(WordKeyChecks.Framework.Has(CardStrings.Keys.Close), "precondition: the framework's words");
         }
 
         [SetUp]

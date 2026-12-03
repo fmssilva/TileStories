@@ -428,7 +428,7 @@ namespace TileStories.Tests
                 SelectionEventBus.Clear();
                 CardHost.Of(Session).CardSettings.langs = WallLanguageRule.Of(language, "en");
                 yield return OpenFull("lamp");
-                var strings = new CardStrings(Card.StringTable.Entries(), Card.StringSources.Entries(), CardHost.Of(Session).CardSettings.strings, language, language);
+                var strings = new CardStrings(AppWords.Table.WithWall(CardHost.Of(Session).CardSettings.strings), language, AppWords.Audience);
                 string placeWords = strings.Get(CardStrings.Keys.PlaceInArButton), removeWords = strings.Get(CardStrings.Keys.PlaceInArRemove), placedLine = strings.Get(CardStrings.Keys.PlaceInArPlaced);
                 if (language == "en")
                 {

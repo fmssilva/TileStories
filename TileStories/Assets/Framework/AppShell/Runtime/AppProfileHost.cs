@@ -41,6 +41,8 @@ namespace TileStories.AppShell
                 () => AppMetrics.Session == null || AppMetrics.Session.Adaptation,
                 what => AppMetrics.Log("profile", "change", what), Languages);
             AppProfile.Service.Changed += ApplyToTheTheme;
+            // - the words' readers hear a language or an audience that moved (AppWords.Changed)
+            AppProfile.Service.Changed += AppWords.ProfileMoved;
             VisitorReset.Done -= OnNewVisitor;
             VisitorReset.Done += OnNewVisitor;
         }

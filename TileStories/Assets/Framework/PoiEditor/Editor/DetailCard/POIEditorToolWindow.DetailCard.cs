@@ -42,7 +42,6 @@ namespace TileStories.Editor
 
         private readonly TestGuideState _cardContainerTest = new TestGuideState();
         private readonly TestGuideState _blockLibraryTest = new TestGuideState();
-        private readonly TestGuideState _cardTextsTest = new TestGuideState();
         private readonly TestGuideState _cardGlossaryTest = new TestGuideState();
         private readonly TestGuideState _cardDefaultMediaTest = new TestGuideState();
 
@@ -100,12 +99,12 @@ namespace TileStories.Editor
             _showCardGlossary = DrawFramedFoldout(ref _showCardGlossary, DrawCardGlossarySection, "Glossary", CardGlossarySectionColor);
         }
 
-        // 8.3 Texts check: the card's texts in every language
+        // 8.3 Texts check: the interface's words per language, and each word with no text (read-only)
         [EditorPart("w3")]
         private void DrawCardTextsPart()
         {
             CardSettingsForDrawing();
-            _showCardTexts = DrawFramedFoldout(ref _showCardTexts, DrawCardTextsSection, "Card Texts", CardTextsSectionColor);
+            _showCardTexts = DrawFramedFoldout(ref _showCardTexts, DrawCardTextsSection, "Texts check", CardTextsSectionColor);
         }
 
         // card_settings: whether the card opens, where, how it closes, which languages and where its media lives

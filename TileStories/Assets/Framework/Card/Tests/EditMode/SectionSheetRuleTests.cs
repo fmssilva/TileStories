@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
+using TileStories.Editor.Tests;
 using UnityEditor;
 using TileStories.Card;
 using TileStories.Services;
@@ -13,13 +14,13 @@ namespace TileStories.Tests
     [Category("Card")]
     public class SectionSheetRuleTests
     {
-        private List<CardStringEntry> _table;
+        private WordTable _table;
 
         [SetUp]
         public void LoadTheCardsWords() =>
-            _table = AssetDatabase.LoadAssetAtPath<CardStringTable>(FrameworkPaths.CardStrings).Entries();
+            _table = WordKeyChecks.Framework;
 
-        private System.Func<string, string> Words(string language) => new CardStrings(_table, null, null, language, "en").Get;
+        private System.Func<string, string> Words(string language) => new CardStrings(_table, language).Get;
 
         // The registry's own answer: the built-in families, as registered
         private static bool OpensSection(string family) =>
