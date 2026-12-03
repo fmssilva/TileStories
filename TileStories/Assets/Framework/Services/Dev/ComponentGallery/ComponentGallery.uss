@@ -54,3 +54,5 @@
 .cg-consent > * { margin-bottom: var(--ts-space-2); }
 .cg-bullet { flex-direction: row; }
 .cg-bullet > .ts-type { flex-shrink: 1; margin-right: var(--ts-space-2); }
+.cg-wide { align-self: stretch; }
+.cg-offer { margin: var(--ts-space-3); }

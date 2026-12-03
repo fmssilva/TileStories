@@ -201,5 +201,34 @@ namespace TileStories.Editor.Tests
         }
 
         private static void CardRegister(ActionRegistry registry) => TileStories.Card.CardActions.Register(registry);
+
+        // A domain's screen sections take their own switch beside the registry (Register(SectionRegistry, Func<bool>)): run with none
+        private static List<(string Owner, Action<SectionRegistry> Register)> SectionRegisters()
+        {
+            var found = new List<(string, Action<SectionRegistry>)>();
+            foreach (var type in SourceRoots.RuntimeAssemblies().SelectMany(a => a.GetTypes()).Where(t => t.Name.EndsWith("Registrations", StringComparison.Ordinal)))
+            {
+                var method = type.GetMethod("Register", BindingFlags.Public | BindingFlags.Static, null, new[] { typeof(SectionRegistry), typeof(Func<bool>) }, null);
+                if (method != null) found.Add((type.Name, r => method.Invoke(null, new object[] { r, null })));
+            }
+            return found.OrderBy(r => r.Item1, StringComparer.Ordinal).ToList();
+        }
+
+        private static IEnumerable<string> SectionKeys(SectionRegistry r) => r.Hosts.SelectMany(h => r.Of(h).Select(d => h + " › " + d.Key));
+
+        [Test]
+        public void EveryDomainsSections_AreInAppScreensBuild_AndAPlantedOneFails()
+        {
+            var registers = SectionRegisters();
+            CollectionAssert.Contains(registers.Select(r => r.Owner).ToList(), "ServicesUiRegistrations", "precondition: Services' Downloads area was found");
+            var composed = SectionKeys(AppScreens.Build().Sections).ToList();
+            CollectionAssert.IsEmpty(NotComposed(registers, () => new SectionRegistry(), SectionKeys, composed),
+                "a domain registers a section AppScreens.Build never calls: add its line there");
+            var planted = new List<(string, Action<SectionRegistry>)>
+            {
+                ("GeoRegistrations", r => r.Register(SectionRegistry.Explore, new SectionDef("near", "Nearby", owner: "Geo"))),
+            };
+            CollectionAssert.AreEqual(new[] { "GeoRegistrations: explore › near" }, NotComposed(planted, () => new SectionRegistry(), SectionKeys, composed));
+        }
     }
 }

@@ -49,8 +49,18 @@ namespace TileStories.Editor
         private void DrawIndexPart(EditorIndex.Node node, EditorIndex.Part part)
         {
             if (!_indexContexts.TryGetValue(part.Id, out var context)) _indexContexts[part.Id] = context = new EditorPartContext(part.Id, HostOfParts);
-            context.FramedFoldout(part.Name, () => EditorRowDispatch.DrawRows(context, EditorIndex.Shared, node, part));
+            context.FramedFoldout(part.Name, () =>
+            {
+                // - the label column as wide as the part's longest row name (at most 45 % of the window): a name is never cut
+                float labelWidth = EditorGUIUtility.labelWidth;
+                float longest = EditorIndex.AllRows(node.RowsOf(part.Id)).Select(r => EditorStyles.label.CalcSize(new GUIContent(r.Name)).x).DefaultIfEmpty(0f).Max();
+                EditorGUIUtility.labelWidth = Mathf.Clamp(longest + LabelIndentPad, labelWidth, Mathf.Max(labelWidth, EditorGUIUtility.currentViewWidth * MaxLabelShare));
+                try { EditorRowDispatch.DrawRows(context, EditorIndex.Shared, node, part); }
+                finally { EditorGUIUtility.labelWidth = labelWidth; }
+            });
         }
+
+        private const float LabelIndentPad = 34f, MaxLabelShare = 0.45f;
 
         // A test's probe: every node title the outline draws ("3.3  A POI  (26 POIs)", a dimmed node's line too) with its scope chip's words
         internal static Action<string, string> OutlineTitleProbe;

@@ -107,7 +107,7 @@ No tag means every depth and every audience.
 
 ## 4 · The tree
 
-Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 98 nodes, 710 rows (607 decided, 34 Unity-only, 69 later; 16 item lists). Nodes shown: 22 built, 15 built (part), 52 planned, 6 later, 3 LAB.
+Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 98 nodes, 715 rows (612 decided, 34 Unity-only, 69 later; 16 item lists). Nodes shown: 22 built, 16 built (part), 51 planned, 6 later, 3 LAB.
 Status: **decided** = settled in the Lab (data shape, rows, flow, look, Unity path): build it as written; **Unity-only** = Unity holds it already or builds it its own way (no Lab design: drawn locked or absent in the Lab); **later** = Unity backlog: not designed in the Lab; its block says when. A row's **Part** is the id of the hand-written part that draws it (§5.8).
 Shown: **built** = every part is drawn in Unity (a drawer, or a live row of the index); built (part): some are; **planned** = decided, waits for its milestone; **later** = designed in the Lab round before its milestone; **LAB** = only the Lab draws it; **generated** = a node's and a tab's `shown` is written by render_index.py from the C# sources (the [EditorPart] and [EditorRow] ids, the rows with a `field`), never typed; --check fails on a stale value; EditorShownRule is its twin in C#. The Editor dims every part without a registered drawer and shows its milestone as a chip; EditorPartRegistry fails a part whose block is in BuiltBlocks without a drawer.
 Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2's step 0, the design system; M2a · M2b · M2c = M2's three rounds); LAB = never built; none = no Unity part. A node or tab over several milestones lists them ("M1 · M12"); its parts and rows carry their own.
@@ -119,7 +119,7 @@ Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2
 - **2 · Marker Config**: 2.1 Categories (M3, built) · 2.2 Hierarchy Levels (M3, built (part)) · 2.3 Labels and tags (M3, built (part)) · 2.4 Markers (M3, built (part)) · 2.5 Orientation · LOD · Zoom · Displacement (M3, built) · 2.7 On tap (M3, planned)
 - **3 · Places**: 3.1 The wall (M3, built (part)) [3.1.1 Identity and theme (M3, planned) · 3.1.2 Tracking (M3, planned) · 3.1.3 Standing (M3, planned) · 3.1.4 The wall's time (M4, built) · 3.1.5 On the wall (M3, planned) · 3.1.6 Questions (M7, planned) · 3.1.7 Georeference (M9, planned)] · 3.2 A zone (M3, planned) · 3.3 A POI (M3, built (part)) [3.3.1 Identity (M3, planned) · 3.3.2 Position and shape (M3, planned) · 3.3.3 Marker look (M3, planned) · 3.3.4 Media (M3, planned) · 3.3.5 On the wall (M3, planned) · 3.3.6 Card (M3 · M6 · M12, planned) · 3.3.7 Guide script (M5, planned)]
 - **4 · Detail Card**: 4.1 Card (M1 · M12, built (part)) · 4.2 Sections (M1 · M12, built) · 4.3 Blocks (M1 · M12, built (part)) · 4.4 Motion and card effects (M12, planned) · 4.5 Templates (M1 · M12, built (part)) · 4.6 Card Controls (M1 · M2.0 · M12, built) · 4.7 See it as (M12, planned) · 4.8 Test (none, LAB)
-- **5 · Library**: 5.1 All media (M2, planned) · 5.2 Media looks (M2, planned) · 5.3 Framework stock (M2, built) · 5.4 Wall Kits (M14, later) · 5.5 Packs (M2, planned) · 5.6 Labels, credits and partners (M14, later) · 5.7 Authoring (M14, planned)
+- **5 · Library**: 5.1 All media (M2, planned) · 5.2 Media looks (M2, planned) · 5.3 Framework stock (M2, built) · 5.4 Wall Kits (M14, later) · 5.5 Packs (M2, built (part)) · 5.6 Labels, credits and partners (M14, later) · 5.7 Authoring (M14, planned)
 - **6 · Experiences**: 6.0 Shared rules (M6 · M7 · M10, planned) · 6.1 Routes (M10, planned) · 6.2 Games (M7, planned) · 6.3 Moments (M6, planned) · 6.4 Stories (M6, planned)
 - **7 · Guide**: 7.0 Media (M14, later) · 7.1 The mascot (M5, planned) [7.1.1 Who and look (M5, planned) · 7.1.2 Voice and guide (M5, planned) · 7.1.3 Speech on screen and captions (M5, planned) · 7.1.4 Manner and moments (M5, planned) · 7.1.5 Gestures (M5, planned) · 7.1.6 Asking the visitor (M5, planned)] · 7.2 The tour (M5, planned) · 7.3 Games on the tour (M7, planned) · 7.4 The mascot speaks up (M5, planned) · 7.5 Ask the mascot (M5 · M15, planned) · 7.6 Test (none, LAB)
 - **8 · Languages & Terms**: 8.1 Languages (M2a3, planned) · 8.2 Terms (M2, built) · 8.3 Texts check (M2, built)
@@ -468,7 +468,7 @@ A part one screen alone uses stays on that screen's node (1.3); the card's own p
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
 | Components (list) | decided | `D.theme` | `ap:comp` | Each shared component with its options (design cells where it declares them), declared properties, words (Aa) and demo: button, icon button, chip (Edge fade), segmented, switch, slider, row and list, tile, panel, sheet, top bar, dialog, messages (Cue surface), badge, progress, loading (Tiles), bubble, choice, the Stamp, the type roles (Question), the Media frame, the Reconstruction label and How we know. Each component › Variants · Parts · States · Enter and exit (read only, from its declaration; the kit page draws each); a list's rows and a choice's options › Entrance (a design cell: Rise · Alternate sides · Fade · None). |
-| › Toast and banner › App-state notices | decided | `D.app.components.message.notice` | `ap:comp` | Edge strip (recommended) · Icon tile: how a notice about the app itself looks (offline, slow, back online, the flat wall, the wall out of view, the pack offer). |
+| › Toast and banner › App-state notices | decided | `D.app.components.message.notice` | `ap:comp` | How a notice about the app itself looks (offline, a slow network, back online, the pack offer): a solid inverse plate (dark in light mode, light in dark mode), sans, straight, never glass, docked under the search, so it never reads as a place's label. Status disc (the default): the status icon in a round disc of its colour. Edge strip: its colour down the left edge and on the icon. Icon tile: the icon in a small square of its colour. *field app.design:components.notice; options Status disc · Edge strip · Icon tile; default "disc".* |
 | Navigation bar → card.card-controls | decided |  | `ap:comp` | Reference: the Navigation bar is one shared component; its two users set its look: the card's bar of sections (4.6) and the action bar (1.3.4). *Note: Built in the Lab (L2): components/nav.js, family nav. Unity: NavBarView in Services/Runtime/Ui/Components/Navigation/.* |
 | Pointer → app.screens.main-ar-screen | decided |  | `ap:comp` | Reference: the Pointer's options are the main screen's (1.3.4 › Pointing), its one user. *Note: Built in the Lab (L2): components/nav.js, world/pointing.js draws with it. Unity: PointerView.* |
 | Card | decided | `D.app.components.card` | `ap:comp` | Thumb, eyebrow, title, line and its actions (an item list), built on Panel; layouts tag, summary and tile: the Tile uses it; On tap's tag and its summary card take it with the On-tap look picked for M3. *Note: Built in the Lab (L2): components/surfaces.js; the Tile on it; On tap left as is while its look is explored (_6.14 R3). Unity: CardView. Each component's options: D.app.components.<id>.<key> (components/registry.js).* |
@@ -511,7 +511,7 @@ A part one screen alone uses stays on that screen's node (1.3); the card's own p
 
 Each screen's options sit inside the element they configure. On tap also defines its looks [D].
 
-- **Scope:** App · **Owner:** Screens and the phone · **Status:** decided · **Block:** M2.0 · **Shown:** built (part) 6 of 20
+- **Scope:** App · **Owner:** Screens and the phone · **Status:** decided · **Block:** M2.0 · **Shown:** built (part) 7 of 20
 - **Unity:** Runtime/UI/Screen (UI Toolkit screens)
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
 - **Never owns:** the first run's options (→ 1.1, 8.2, 8.1); the mascot's look and tips (→ 7.1, 7.4); tag looks (→ 2.3); the finding parts (→ 1.3.7); the Mini player itself (→ 4.1); the medals (→ 6.2); what an entry opens (→ Experiences, Places)
@@ -563,9 +563,9 @@ One registry: a domain registers its actions; every item list picks from it by s
 
 *what Settings shows (each switched in its element), its areas and words, and You*
 
-- **Scope:** App · **Owner:** Screens and the phone · **Status:** decided · **Block:** M2.0 · M2 · **Shown:** built (part) 1 of 7
+- **Scope:** App · **Owner:** Screens and the phone · **Status:** decided · **Block:** M2.0 · M2 · **Shown:** built (part) 2 of 7
 - **Data:** `D.app.settings`, `D.app.you`
-- **Parts, in order:** `ap:set` Settings shows (Lab: `ap:set`, `n:setyou`) · `s8set` Audience in Settings (M2a3) · `s5settings` Settings panel · `set:help` Help and about (M2a1) · `ap:you` You (M2) · `set:downloads` Downloads (M2) · `set:ambience` Sound of the place (M2)
+- **Parts, in order:** `ap:set` Settings shows (Lab: `ap:set`, `n:setyou`) · `s8set` Audience in Settings (M2a3) · `s5settings` Settings panel · `set:help` Help and about (M2a1) · `ap:you` You (M2) · `set:downloads` Downloads (M2a4) · `set:ambience` Sound of the place (M2)
 - **Unity:** Runtime/UI/Screen (UI Toolkit screens)
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
 
@@ -585,7 +585,6 @@ One registry: a domain registers its actions; every item list picks from it by s
 | › The guide › Suggestions | decided | `P.prefs.suggest` | `ap:set` | From this visit · What I look at · Off. *options From this visit · What I look at · Off; default "visit".* |
 | › Show me tips and questions again (button) | decided |  | `ap:set` | Resets what the guide has already asked. |
 | › Maps app | decided | `P.prefs.maps` | `ap:set` | Ask each time · Google · Apple · Your phone's map app (a geo: link). |
-| › Downloads | decided | `D.app.settings.downloads` | `set:downloads` | The packs a visitor keeps on the phone, and their size. *options Yes · No; default true.* |
 | › Sound of the place | decided | `D.app.settings.ambience` | `set:ambience` | The wall's ambient sound: On · Off, its volume. *options Yes · No; default true.* *Note: The visitor's own On/Off is P.vis.ambience (default true); the Lab has no author volume key for it.* |
 | › **Sound and motion › Sounds · Vibration** | decided |  | `s5settings` | The visitor's two switches: Sounds mutes the cues, the scenes and the place's sound, never the guide or the vibration; Vibration mutes the haptics. Offered when the app plays sounds or haptics (1.4). |
 | › › Sounds | decided | `P.vis.sounds` | `s5settings` | The visitor's switch: mutes the cues, the scenes and the place's sound. *options On · Off; default true.* |
@@ -594,6 +593,7 @@ One registry: a domain registers its actions; every item list picks from it by s
 | › On the wall › Names on the wall | decided | `P.prefs.labels` | `ap:set` | The visitor's names on the places: On · Off. *options On · Off; default true.* |
 | › On the wall › Arrows to places off the screen | decided | `P.prefs.pointers` | `ap:set` | The visitor's arrows: On · Off. *options On · Off; default true.* |
 | › On the wall › Life on the tiles | decided | `P.prefs.life` | `ap:set` | The visitor's Wall Life: On · Off. *options On · Off; default true.* |
+| Downloads | decided | `D.app.settings.downloads` | `set:downloads` | The packs a visitor keeps on the phone, and their size. *field app.screens:settings.downloads; options Yes · No; default true.* |
 | Help and about | decided | `D.app.settings.help` | `set:help` | Visitor may change it: Settings offers the first pages again. *options Yes · No; default true.* |
 | Help and about › New visitor (button) | decided |  | `set:help` | The visitor starts again: one confirm, then every saved slice but the downloads is cleared, with a new anonymous id and consent asked again. The researcher's Forget does the same. |
 | What the app remembers (read only) | decided |  | `set:help` | Read only, one line a slice of the visitor's saved state: its owner and whether New visitor clears or keeps it; the visit's own memory is never saved. *source SaveSliceRegistry.* |
@@ -610,7 +610,8 @@ One registry: a domain registers its actions; every item list picks from it by s
 
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
-| Hint when the wall is out of view | decided | `D.app.main` | `ap:main` | The tracking hint. |
+| Hint when the wall is out of view | decided | `D.app.main` | `ap:main` | The AR session's words under the search when the wall is out of view: pointed away, too dark, moving fast, too far, lost, and after a few seconds finding the wall or finding it again. Off: the scan frame's corners and the mini-map only; the camera off and the flat wall's mark always show. |
+| The AR states (read only) | decided | `AR_STATES (world/ar-states.js)` | `ap:main` | What each state of the AR session shows on the wall: Finding the wall (the scan frame; words after 3 s), Wall found (a visual only: the frame opens to the wall, the markers fade in), Pointed away (words + mini-map), Too dark / Moving fast / Too far (one line each), Lost (markers fade after 1 s, then words), Too close (Standing spots' own pill), Finding it again (the frame, markers ghosted; words after 4 s), the camera off (the flat wall, words + Turn on), a phone without AR (the flat wall's quiet mark). One notice at a time under the search, never over On tap, a card or a tour; Azu steps back while words show. *Note: Lab L3f: the states' prints design_review/l3f/s1_*.jpg, f_find / f_found / f_lost. Kit: TrackingHint gains the reasons (TooDark, MoveSlowly, ComeCloser, FindingAgain).* |
 | A phone without AR | decided | `D.app.main.noAR` | `ap:main` | A phone that cannot run AR (or a visitor who prefers not to) opens on The flat wall (the wall's flat copy, moved by a finger, every marker, card, tour and story as offline; a small mark says so) or Explore (the list, as with no camera). *field app.screens:main.noAR; options The flat wall · Explore; default "flat".* |
 | Zoom buttons → global.orientation-lod-zoom-displacement | decided |  | `ap:main` | Reference: whether the zoom buttons show is the wall's (2.5 › Zoom). *Note: The Lab keeps it in D.app.main; Unity stores it per wall (zoom_settings.show_ui_buttons).* |
 | Action bar › Buttons (item list) | decided | `D.app.main.buttons.items` | `ap:main` | The bar's buttons, left to right: each an action from the registry, its icon and words, On/Off (it replaces the five Button n picks). *Item list: actions (ACTION registry), scope app, at most 5.* *default null.* *Note: Default items: explore, menu, you.* |
@@ -714,9 +715,9 @@ A Cue is a named haptic plus a sound that a game, a card, a screen or an On-tap 
 
 No lower owner on purpose: a wall may only be quieter, never louder (its quieter overrides are 3.1.1's).
 
-- **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** M2 · **Shown:** built (part) 2 of 6
+- **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** M2 · **Shown:** built (part) 4 of 6
 - **Data:** `D.app.effectPolicy`, `D.app.offline`, `D.app.packs`
-- **Parts, in order:** `pol:fx` What plays at once · `pol:comfort` Comfort · `s1c` Sound · `pol:net` Without a network (M2a4) · `pol:packs` Packs and Wi-Fi · `pol:perf` Performance
+- **Parts, in order:** `pol:fx` What plays at once · `pol:comfort` Comfort · `s1c` Sound · `pol:net` Without a network (M2a4) · `pol:packs` Packs and downloads (M2a4) · `pol:perf` Performance
 - **Unity:** EffectDirector, EffectGateRule
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
 - **Never owns:** a wall's budget and quieter overrides (→ 3.1.1, 3.1.5); the mix (→ 1.4); the packs (→ 5.5); a tour's look of the rest of the wall (→ 7.2 In the world)
@@ -746,10 +747,13 @@ No lower owner on purpose: a wall may only be quieter, never louder (its quieter
 | › A slow network waits | decided | `D.app.offline.slowWait` | `pol:net` | Seconds a live request (an answer, a live voice) waits on a slow network before it takes its offline form. *field app.policy:offline.slowWait; range 3-15 s; default 6.* |
 | › Each feature without a network (read only) | decided |  | `pol:net` | One row per form, from OfflineFormRegistry (each domain registers its own: the wall, the tours, You, Ask, a live voice, what is sent, links, the pack): its form on Mobile data, Slow and Offline, and the screens it shows on. *source OfflineFormRegistry.* |
 | The second reviewer | later · M14 |  | `pol:fx` | Off; On for institutions. |
-| The pack tier budgets and the Wi-Fi rule → library.packs | decided |  | `pol:packs` | Reference: the packs' tiers, budgets and the Wi-Fi rule are 5.5 Packs'. |
+| Essential's budget (MB) | decided | `D.app.packs.essential` | `pol:packs` | What the app installs with. Past it: a warning on 5.5's meter, never a block. *field app.policy:packs.essential; range 20-200 MB; default 60.* |
+| The visit pack's budget (MB) | decided | `D.app.packs.full` | `pol:packs` | The Full pack a visitor downloads. Past it: a warning on 5.5's meter, never a block. *field app.policy:packs.full; range 50-800 MB; default 250.* |
+| The visit pack downloads | decided | `D.app.packs.wifi` | `pol:packs` | On Wi-Fi only (the default): on mobile data it waits for Wi-Fi (Settings › Downloads says so). On any network: it downloads on mobile data too, after the visitor's own tap. *field app.policy:packs.wifi; options On Wi-Fi only · On any network; default "wifi".* |
+| Showcase streams | decided | `D.app.packs.stream` | `pol:packs` | A Showcase record (a large 3D or video) plays from the network. On Wi-Fi only: on mobile data or offline it shows its still. *field app.policy:packs.stream; options On Wi-Fi only · On any network; default "wifi".* |
 | Social switches and moderation | later · M14 |  | `pol:fx` | For shared moments and visitor content (visitor content is never Media). |
 | **Performance** | decided | `D.app.effectPolicy.guard` | `pol:perf` | How the app keeps its frame rate: the phone's tier (one scale for media, packs and effects), the frame guard, battery saver, and when Bright light turns on. |
-| › The phone's tier (read only) | decided |  | `pol:perf` | Read only: the tier measured on the phone (one scale: media, packs, effects); the Lab's stand-in is the preview's device tier. *source DeviceTierRule.* *Note: Lab: LAB.deviceTier (a preview stand-in).* |
+| › The phone's tier (read only) | decided |  | `pol:perf` | Read only: the tier measured on the phone at its start (one scale: media, packs, effects), and what each tier allows. *source DeviceTierRule.* |
 | › Frame budget (ms) | decided | `D.app.effectPolicy.guard.budget_ms` | `pol:perf` | The longest a frame may take (33 ms: 30 frames a second); over it for the time below, the loops in view drop one form, the least important first. |
 | › Over the budget for (s) | decided | `D.app.effectPolicy.guard.over_s` | `pol:perf` | How long the frames stay over the budget before a loop steps down (2 s). |
 | › Back after (s) | decided | `D.app.effectPolicy.guard.back_s` | `pol:perf` | How long the frames stay under the budget before every loop comes back (10 s). |
@@ -1688,7 +1692,7 @@ Values inside a look never vary by any option; a style changes the default-look 
 | The video player's options | later · M6 |  | `eg:Media` | Its look values. *Note: Designed in L6.* |
 | The wall reveal's looks · the sound of the place's look | later · M3 |  | `lk:looks` | Two look families. *Note: Designed in L3.* |
 | Each media kind's default look pick | later · M3 |  | `lk:looks` | In a card and On the wall: design cells (Style · Mode). *Note: Designed in L3.* |
-| Wall Life parts (read only) | decided |  | `lk:looks` | The looks Wall Life plays on the wall (glints, shimmer, reveals): the wall's own, read here. |
+| Wall Life parts · the seven kinds (list) | decided | `D.effects.lifeKinds` | `lk:looks` | Wall Life's seven kinds as records (Repaint, Flat animation, Hinged piece, Agent on a path, Particles, Glowing points, Screen guest): where each stands, when it plays, and its form on a Low, Mid and High phone (Full · Still · Off), edited in place; a kind's looks named. *Note: Lab L3f: lk:lifekinds in Looks by kind › Wall Life looks; prints design_review/l3f/s3_*.jpg. Record: part, name, where (region · path · band · points · edge), when (reveal · loop · focus · every · stand), tiers.low / .mid / .high (full · still · off).* |
 
 #### 5.3 · Framework stock [R]
 
@@ -1724,16 +1728,17 @@ Unity has it (CardDefaultMedia); the Lab only planned it.
 
 *what each pack holds and the pack meter*
 
-- **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** M2 · **Shown:** planned
+- **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** M2 · **Shown:** built (part) 1 of 2
 - **Data:** `D.app.packs`
-- **Parts, in order:** `ml:packs` Packs · `ml:offer` What is offered before the visit
+- **Parts, in order:** `ml:packs` Packs · `ml:offer` What is offered before the visit (M2a4)
 - **Unity:** Services/Editor/Packs
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
 
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
 | The packs (list) | decided | `D.app.packs` | `ml:packs` | Essential, Showcase…: what each holds (by each asset's pack tier) and its size. *Publish 9.5 (warn); default null.* *Note: Object: essential 60, full 250 (MB budgets), plus wifi, stream, offer.* |
-| What is offered before the visit | decided | `D.app.packs.offer` | `ml:offer` | On the museum's Wi-Fi. *options On Wi-Fi, once · Never; default "wifi".* |
+| What is offered before the visit | decided | `D.app.packs.offer` | `ml:offer` | Once, after the consent, when the phone is on Wi-Fi and the pack is not on it: a slim banner, Take the visit with you?, with its size, Download and Not now. Never a second modal. Never: no offer; Settings › Downloads still has it. *field app.policy:packs.offer; options On Wi-Fi, once · Never; default "wifi".* |
+| The budgets and the Wi-Fi rule → app.policy | decided |  | `ml:offer` | Reference: each tier's budget and the Wi-Fi rule are 1.5 Packs and downloads'. |
 
 #### 5.6 · Labels, credits and partners [R]
 
@@ -2530,7 +2535,7 @@ Each TODO line of the Lab's `tree.js` with the round it named (rounds that will 
 | 1.4 | The audio mix: the voice ducks music and the sound of the place | P4 | 1.4 › The audio mix (decided) |
 | 1.5 | Device tier, battery saver, the budget rules | Unity | app.policy.device-tier-battery-saver-the-budget-rules |
 | 1.5 | The second reviewer | after the merge | 1.5 › The second reviewer (later · M14) |
-| 1.5 | The pack tier budgets and the Wi-Fi rule | after the merge | 1.5 › The pack tier budgets and the Wi-Fi rule (decided) |
+| 1.5 | The pack tier budgets and the Wi-Fi rule | after the merge | app.policy.the-pack-tier-budgets-and-the-wi-fi-rule |
 | 1.5 | Hand tracking used | P5 | retired: Settings: Detail level · hand gestures; Policy: Hand tracking used |
 | 1.5 | Social switches and moderation | after the merge | 1.5 › Social switches and moderation (later · M14) |
 | 1.6 | App-level Media here: uses that play on every wall | P4.0 | 1.6 › App-level Media here (later · M14) |

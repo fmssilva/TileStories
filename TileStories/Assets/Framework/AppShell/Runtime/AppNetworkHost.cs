@@ -7,7 +7,7 @@ namespace TileStories.AppShell
 {
     // The app's network on the boot's app object (as StudySampler): composes NetworkService over Application.internetReachability and
     // the outbox over the device's folder; polls the reachability once a second and when the app comes back to the front (never every
-    // frame), ticks the notice's timers on unscaled time, and measures the time away for the visit's clock (OnApplicationPause).
+    // frame), ticks the notice's timers and the visit pack's download on unscaled time, and measures the time away for the visit's clock (OnApplicationPause).
     // Every read goes through AppNetwork at the call: a test swaps the service and the outbox (IsolatedVisitorState).
     public sealed class AppNetworkHost : MonoBehaviour
     {
@@ -34,6 +34,8 @@ namespace TileStories.AppShell
 
         private void Update()
         {
+            // - the visit pack's download follows the network and moves on (its source's frame)
+            AppPacks.Service?.Tick(Time.unscaledDeltaTime);
             var network = AppNetwork.Service;
             if (network == null) return;
             network.Tick((long)(Time.unscaledTimeAsDouble * 1000.0));

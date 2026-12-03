@@ -152,11 +152,15 @@ namespace TileStories.Editor
             else EditorRowDrawers.Passive(row);
         }
 
-        // The value a reference prints: its `shows` when it is Unity's form (<family>:<key path>) and resolves to a text
+        // The value a reference prints: its `shows` when it is Unity's form (<family>:<key path>) and resolves to a text, by the name
+        // the row bound to that field gives the option ("On Wi-Fi only"), else the value's own name
         public static string ShownValue(EditorPartContext ctx, EditorIndex.Row row)
         {
             if (string.IsNullOrEmpty(row.Shows) || row.Shows.StartsWith("D.", StringComparison.Ordinal) || !row.Shows.Contains(":")) return null;
-            return ctx.Field(row.Shows)?.Get() is string value && value != "" ? EditorRowDrawers.NameOf(value) : null;
+            if (!(ctx.Field(row.Shows)?.Get() is string value) || value == "") return null;
+            var option = EditorIndex.Shared.AllNodes().SelectMany(n => EditorIndex.AllRows(n.Rows))
+                .Where(r => r.Field == row.Shows).SelectMany(r => r.Options).FirstOrDefault(o => o.Key == value);
+            return option != null ? option.Name : EditorRowDrawers.NameOf(value);
         }
 
         // The block a dimmed line names: the row's; a group's is its rows' when they all share one

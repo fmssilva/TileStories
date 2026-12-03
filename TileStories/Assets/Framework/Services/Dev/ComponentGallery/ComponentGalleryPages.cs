@@ -25,6 +25,7 @@ namespace TileStories.DevTools
                 case ComponentGalleryHarness.Page.Talk: return Talk(backdrop);
                 case ComponentGalleryHarness.Page.Overlays: return Overlays(backdrop);
                 case ComponentGalleryHarness.Page.Media: return Media(backdrop);
+                case ComponentGalleryHarness.Page.Downloads: return Downloads(backdrop);
                 default: return Kit();
             }
         }
@@ -47,6 +48,50 @@ namespace TileStories.DevTools
         private static VisualElement Row(params VisualElement[] kids) => El("cg-line", kids);
 
         private static VisualElement Labeled(string under, VisualElement part) => El("cg-cell", part, new TsText(under, "caption"));
+
+        // ----- Downloads: Settings' Downloads area in each state of the visit pack, and the pack's offer in the dock -----
+        // Each state on its own memory store and a 50 MB stand-in (a print never touches the visitor's store); the last row every medium
+        // installed (the January build: On your phone, no button)
+        private static VisualElement Downloads(Texture2D backdrop)
+        {
+            var page = Page();
+            var states = new (string Under, string Full, double Got, long? Free)[]
+            {
+                ("Not on the phone: Download", "none", 0, null), ("Waiting for Wi-Fi", "waiting", 0, null), ("Downloading", "loading", 0.4, null),
+                ("Paused at 40 %", "paused", 0.4, null), ("Not enough space: Try again", "storage", 0, 20L * 1024 * 1024), ("Downloaded: Remove", "done", 1, null),
+            };
+            var section = Section("Settings › Downloads");
+            foreach (var (under, full, got, free) in states) section.Add(Labeled(under, Plate(DownloadsPack(full, got, free, false))));
+            section.Add(Labeled("Every medium installed (the January build)", Plate(DownloadsPack("none", 0, null, true))));
+            page.Add(section);
+            var shot = Picture(backdrop, "cg-shot cg-shot--top");
+            var offer = TileStories.AppShell.PackOfferView.Make(StandInPackSource.DefaultBytes, null, null);
+            offer.AddToClassList("cg-offer");
+            shot.Add(offer);
+            page.Add(Section("The offer before the visit (the dock, under the search)", shot));
+            return page;
+        }
+
+        private static PackService DownloadsPack(string full, double got, long? free, bool installed)
+        {
+            var store = new MemoryCardStateStore();
+            store.Set(PackService.FullKey, full);
+            store.Set(PackService.GotKey, got.ToString(System.Globalization.CultureInfo.InvariantCulture));
+            return new PackService(installed ? new InstalledPackSource() : (IPackSource)new StandInPackSource(), () => NetState.Wifi, new GalleryFreeSpace(free), () => store);
+        }
+
+        private static VisualElement Plate(PackService pack)
+        {
+            var plate = El(DownloadsView.Block + "-plate cg-wide");
+            plate.Add(new DownloadsView(() => pack) { First = true });
+            return plate;
+        }
+
+        private sealed class GalleryFreeSpace : IFreeSpace
+        {
+            public GalleryFreeSpace(long? free) => FreeBytes = free;
+            public long? FreeBytes { get; }
+        }
 
         // ----- the kit: every family in its states -----
         private static VisualElement Kit()

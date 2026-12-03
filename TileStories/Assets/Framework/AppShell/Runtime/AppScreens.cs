@@ -27,7 +27,7 @@ namespace TileStories.AppShell
     // The app's screen registries and its router, built at boot from every domain's registrations.
     // AppShell is the composition root (as AppActions): the one place that names each owner's Register(ScreenRegistry) /
     // Register(OverlayRegistry) / Register(SectionRegistry) / Register(FootControlRegistry). Today AppShell's own (Start, the wall's
-    // screen, Explore, You; the Settings overlay); the other screens and overlays join with their owners' blocks. The views are made
+    // screen, Explore, You; the Settings overlay) and Services' Settings › Downloads area; the other screens and overlays join with their owners' blocks. The views are made
     // lazily by key (Views: the owner's factory), by AppScreensHost.
     public static class AppScreens
     {
@@ -53,6 +53,7 @@ namespace TileStories.AppShell
             AppShellRegistrations.Register(set.Screens);
             AppShellRegistrations.Register(set.Overlays);
             OnboardingQuestions.Register(set.Sections, AppLaunchHost.Facts);
+            ServicesUiRegistrations.Register(set.Sections, () => AppLaunchHost.Settings.settings.downloads);
             return set;
         }
 

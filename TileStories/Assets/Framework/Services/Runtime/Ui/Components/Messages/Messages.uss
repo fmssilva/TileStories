@@ -58,14 +58,17 @@
 .ts-message--compact { align-self: flex-start; padding-top: 0; padding-bottom: 0; padding-right: var(--ts-space-4); }
 .ts-message--compact > .ts-message__words, .ts-message--compact > .ts-message__text > .ts-message__words { font-size: var(--ts-size-caption); }
 .ts-message--wide { align-self: stretch; }
-.ts-message--stack { flex-wrap: wrap; border-top-left-radius: var(--ts-radius-l); border-top-right-radius: var(--ts-radius-l); border-bottom-left-radius: var(--ts-radius-l); border-bottom-right-radius: var(--ts-radius-l); }
-.ts-message--stack > .ts-message__text { flex-basis: 100%; }
-.ts-message--stack > .ts-message__acts { flex-basis: 100%; margin-left: 0; margin-top: var(--ts-space-2); }
+/* stacked: a column (a wrapped row with percent bases collapses the words to one letter in UI Toolkit) */
+.ts-message--stack { flex-direction: column; align-items: stretch; border-top-left-radius: var(--ts-radius-l); border-top-right-radius: var(--ts-radius-l); border-bottom-left-radius: var(--ts-radius-l); border-bottom-right-radius: var(--ts-radius-l); }
+.ts-message--stack > .ts-message__text { flex-grow: 0; }
+.ts-message--stack > .ts-message__acts { margin-left: 0; margin-top: var(--ts-space-2); }
 .ts-message--stack > .ts-message__acts > .ts-message__act { flex-grow: 1; flex-basis: 0; }
-.ts-message--toast { border-left-width: 0; background-color: var(--ts-chrome-glass-hero); border-top-left-radius: var(--ts-pill-radius); border-top-right-radius: var(--ts-pill-radius); border-bottom-left-radius: var(--ts-pill-radius); border-bottom-right-radius: var(--ts-pill-radius); }
-.ts-message--toast > .ts-message__text > .ts-message__words, .ts-message--toast > .ts-message__text > .ts-message__sub { color: var(--ts-on-scrim); }
+/* the toast on the app glass with its rim (the Lab's --ts-app-glass: light in light mode, dark in dark mode), the ink's words */
+.ts-message--toast { border-left-width: 0; border-width: var(--ts-line-width); border-color: var(--ts-app-glass-edge); background-color: var(--ts-app-glass); border-top-left-radius: var(--ts-pill-radius); border-top-right-radius: var(--ts-pill-radius); border-bottom-left-radius: var(--ts-pill-radius); border-bottom-right-radius: var(--ts-pill-radius); }
+.ts-message--toast > .ts-message__text > .ts-message__words { color: var(--ts-ink); }
+.ts-message--toast > .ts-message__text > .ts-message__sub { color: var(--ts-ink-2); }
 .ts-message--toast > .ts-message__status { display: none; }
-.ts-message--toast > .ts-message__icon > .ts-icon { color: var(--ts-on-scrim); }
+.ts-message--toast > .ts-message__icon > .ts-icon { color: var(--ts-ink); }
 .ts-message--toast.ts-message--stack { padding: var(--ts-space-3) var(--ts-space-4); border-top-left-radius: var(--ts-radius-l); border-top-right-radius: var(--ts-radius-l); border-bottom-left-radius: var(--ts-radius-l); border-bottom-right-radius: var(--ts-radius-l); }
 
 .ts-dots { flex-direction: row; align-items: center; }

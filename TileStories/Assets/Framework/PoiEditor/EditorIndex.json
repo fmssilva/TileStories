@@ -112,7 +112,10 @@
   "ap:start",
   "ap:onb",
   "s8onb",
-  "pol:net"
+  "pol:net",
+  "pol:packs",
+  "ml:offer",
+  "set:downloads"
  ],
  "tabs": [
   {
@@ -2155,8 +2158,25 @@
            "status": "decided",
            "data": "D.app.components.message.notice",
            "part": "ap:comp",
-           "help": "Edge strip (recommended) · Icon tile: how a notice about the app itself looks (offline, slow, back online, the flat wall, the wall out of view, the pack offer).",
-           "block": "M2a"
+           "help": "How a notice about the app itself looks (offline, a slow network, back online, the pack offer): a solid inverse plate (dark in light mode, light in dark mode), sans, straight, never glass, docked under the search, so it never reads as a place's label. Status disc (the default): the status icon in a round disc of its colour. Edge strip: its colour down the left edge and on the icon. Icon tile: the icon in a small square of its colour.",
+           "block": "M2a",
+           "field": "app.design:components.notice",
+           "options": [
+            {
+             "key": "disc",
+             "name": "Status disc"
+            },
+            {
+             "key": "edge",
+             "name": "Edge strip"
+            },
+            {
+             "key": "tile",
+             "name": "Icon tile"
+            }
+           ],
+           "default": "disc",
+           "cell": "none"
           }
          ]
         },
@@ -2859,7 +2879,7 @@
          "id": "set:downloads",
          "name": "Downloads",
          "status": "decided",
-         "block": "M2",
+         "block": "M2a4",
          "lab": [
           "set:downloads"
          ]
@@ -3113,28 +3133,6 @@
            "block": "M9"
           },
           {
-           "id": "app.screens.settings-and-you.downloads",
-           "name": "Downloads",
-           "kind": "row",
-           "status": "decided",
-           "data": "D.app.settings.downloads",
-           "part": "set:downloads",
-           "help": "The packs a visitor keeps on the phone, and their size.",
-           "block": "M2",
-           "options": [
-            {
-             "key": true,
-             "name": "Yes"
-            },
-            {
-             "key": false,
-             "name": "No"
-            }
-           ],
-           "cell": "none",
-           "default": true
-          },
-          {
            "id": "app.screens.settings-and-you.sound-of-the-place",
            "name": "Sound of the place",
            "kind": "row",
@@ -3308,6 +3306,29 @@
          ]
         },
         {
+         "id": "app.screens.settings-and-you.downloads",
+         "name": "Downloads",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.settings.downloads",
+         "part": "set:downloads",
+         "help": "The packs a visitor keeps on the phone, and their size.",
+         "block": "M2a4",
+         "options": [
+          {
+           "key": true,
+           "name": "Yes"
+          },
+          {
+           "key": false,
+           "name": "No"
+          }
+         ],
+         "cell": "none",
+         "default": true,
+         "field": "app.screens:settings.downloads"
+        },
+        {
          "id": "app.screens.onboarding.help-and-about",
          "name": "Help and about",
          "kind": "row",
@@ -3399,9 +3420,22 @@
          "status": "decided",
          "data": "D.app.main",
          "part": "ap:main",
-         "help": "The tracking hint.",
+         "help": "The AR session's words under the search when the wall is out of view: pointed away, too dark, moving fast, too far, lost, and after a few seconds finding the wall or finding it again. Off: the scan frame's corners and the mini-map only; the camera off and the flat wall's mark always show.",
          "owner": "wall",
          "block": "M3"
+        },
+        {
+         "id": "app.screens.main-ar-screen.the-ar-states",
+         "name": "The AR states",
+         "kind": "passive",
+         "status": "decided",
+         "data": "AR_STATES (world/ar-states.js)",
+         "part": "ap:main",
+         "help": "What each state of the AR session shows on the wall: Finding the wall (the scan frame; words after 3 s), Wall found (a visual only: the frame opens to the wall, the markers fade in), Pointed away (words + mini-map), Too dark / Moving fast / Too far (one line each), Lost (markers fade after 1 s, then words), Too close (Standing spots' own pill), Finding it again (the frame, markers ghosted; words after 4 s), the camera off (the flat wall, words + Turn on), a phone without AR (the flat wall's quiet mark). One notice at a time under the search, never over On tap, a card or a tour; Azu steps back while words show.",
+         "owner": "wall",
+         "block": "M3",
+         "unity": "WallArSessionHost + ArStateHintView (record main.hint) + ScanFrameView; the reason from ARSession.notTrackingReason",
+         "note": "Lab L3f: the states' prints design_review/l3f/s1_*.jpg, f_find / f_found / f_lost. Kit: TrackingHint gains the reasons (TooDark, MoveSlowly, ComeCloser, FindingAgain)."
         },
         {
          "id": "app.screens.main-ar-screen.a-phone-without-ar",
@@ -4413,11 +4447,12 @@
       },
       {
        "id": "pol:packs",
-       "name": "Packs and Wi-Fi",
+       "name": "Packs and downloads",
        "status": "decided",
        "lab": [
         "pol:packs"
-       ]
+       ],
+       "block": "M2a4"
       },
       {
        "id": "pol:perf",
@@ -4820,15 +4855,88 @@
        "block": "M14"
       },
       {
-       "id": "app.policy.the-pack-tier-budgets-and-the-wi-fi-rule",
-       "name": "The pack tier budgets and the Wi-Fi rule",
-       "kind": "ref",
+       "id": "app.policy.packs.essential-budget",
+       "name": "Essential's budget (MB)",
+       "kind": "row",
        "status": "decided",
        "part": "pol:packs",
-       "help": "Reference: the packs' tiers, budgets and the Wi-Fi rule are 5.5 Packs'.",
-       "block": "M2",
-       "to": "library.packs",
-       "shows": "D.app.packs"
+       "help": "What the app installs with. Past it: a warning on 5.5's meter, never a block.",
+       "block": "M2a4",
+       "data": "D.app.packs.essential",
+       "range": {
+        "min": 20,
+        "max": 200,
+        "step": 10,
+        "unit": "MB"
+       },
+       "cell": "none",
+       "default": 60,
+       "field": "app.policy:packs.essential"
+      },
+      {
+       "id": "app.policy.packs.visit-pack-budget",
+       "name": "The visit pack's budget (MB)",
+       "kind": "row",
+       "status": "decided",
+       "part": "pol:packs",
+       "help": "The Full pack a visitor downloads. Past it: a warning on 5.5's meter, never a block.",
+       "block": "M2a4",
+       "data": "D.app.packs.full",
+       "range": {
+        "min": 50,
+        "max": 800,
+        "step": 25,
+        "unit": "MB"
+       },
+       "cell": "none",
+       "default": 250,
+       "field": "app.policy:packs.full"
+      },
+      {
+       "id": "app.policy.packs.visit-pack-downloads",
+       "name": "The visit pack downloads",
+       "kind": "row",
+       "status": "decided",
+       "part": "pol:packs",
+       "help": "On Wi-Fi only (the default): on mobile data it waits for Wi-Fi (Settings › Downloads says so). On any network: it downloads on mobile data too, after the visitor's own tap.",
+       "block": "M2a4",
+       "data": "D.app.packs.wifi",
+       "options": [
+        {
+         "key": "wifi",
+         "name": "On Wi-Fi only"
+        },
+        {
+         "key": "any",
+         "name": "On any network"
+        }
+       ],
+       "cell": "none",
+       "default": "wifi",
+       "field": "app.policy:packs.wifi"
+      },
+      {
+       "id": "app.policy.packs.showcase-streams",
+       "name": "Showcase streams",
+       "kind": "row",
+       "status": "decided",
+       "part": "pol:packs",
+       "help": "A Showcase record (a large 3D or video) plays from the network. On Wi-Fi only: on mobile data or offline it shows its still.",
+       "block": "M2a4",
+       "data": "D.app.packs.stream",
+       "options": [
+        {
+         "key": "wifi",
+         "name": "On Wi-Fi only"
+        },
+        {
+         "key": "any",
+         "name": "On any network"
+        }
+       ],
+       "cell": "none",
+       "default": "wifi",
+       "field": "app.policy:packs.stream"
       },
       {
        "id": "app.policy.social-switches-and-moderation",
@@ -4856,9 +4964,8 @@
          "status": "decided",
          "source": "DeviceTierRule",
          "part": "pol:perf",
-         "block": "M2",
-         "help": "Read only: the tier measured on the phone (one scale: media, packs, effects); the Lab's stand-in is the preview's device tier.",
-         "note": "Lab: LAB.deviceTier (a preview stand-in)."
+         "block": "M2a4",
+         "help": "Read only: the tier measured on the phone at its start (one scale: media, packs, effects), and what each tier allows."
         },
         {
          "id": "app.policy.performance.frame-guard.budget",
@@ -10285,13 +10392,16 @@
       },
       {
        "id": "library.media-looks.wall-life-parts",
-       "name": "Wall Life parts",
-       "kind": "passive",
+       "name": "Wall Life parts · the seven kinds",
+       "kind": "list",
        "status": "decided",
        "owner": "wall",
        "part": "lk:looks",
-       "help": "The looks Wall Life plays on the wall (glints, shimmer, reveals): the wall's own, read here.",
-       "block": "M3"
+       "help": "Wall Life's seven kinds as records (Repaint, Flat animation, Hinged piece, Agent on a path, Particles, Glowing points, Screen guest): where each stands, when it plays, and its form on a Low, Mid and High phone (Full · Still · Off), edited in place; a kind's looks named.",
+       "block": "M3",
+       "data": "D.effects.lifeKinds",
+       "unity": "WallLifeKindRecord list in the app's policy; the director reads DeviceTierRule's tier",
+       "note": "Lab L3f: lk:lifekinds in Looks by kind › Wall Life looks; prints design_review/l3f/s3_*.jpg. Record: part, name, where (region · path · band · points · edge), when (reveal · loop · focus · every · stand), tiers.low / .mid / .high (full · still · off)."
       }
      ]
     },
@@ -10389,7 +10499,7 @@
      "status": "decided",
      "sub": "what each pack holds and the pack meter",
      "block": "M2",
-     "shown": "planned",
+     "shown": "built (part)",
      "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
      "lab": {
       "node": "5.5"
@@ -10409,7 +10519,8 @@
        "status": "decided",
        "lab": [
         "ml:offer"
-       ]
+       ],
+       "block": "M2a4"
       }
      ],
      "rows": [
@@ -10427,7 +10538,8 @@
        "check": {
         "group": "9.5",
         "severity": "warn"
-       }
+       },
+       "block": "M2a5"
       },
       {
        "id": "library.packs.what-is-offered-before-the-visit",
@@ -10435,8 +10547,8 @@
        "kind": "row",
        "status": "decided",
        "part": "ml:offer",
-       "help": "On the museum's Wi-Fi.",
-       "block": "M2",
+       "help": "Once, after the consent, when the phone is on Wi-Fi and the pack is not on it: a slim banner, Take the visit with you?, with its size, Download and Not now. Never a second modal. Never: no offer; Settings › Downloads still has it.",
+       "block": "M2a4",
        "data": "D.app.packs.offer",
        "options": [
         {
@@ -10449,7 +10561,19 @@
         }
        ],
        "cell": "none",
-       "default": "wifi"
+       "default": "wifi",
+       "field": "app.policy:packs.offer"
+      },
+      {
+       "id": "library.packs.the-budgets-and-the-wi-fi-rule",
+       "name": "The budgets and the Wi-Fi rule",
+       "kind": "ref",
+       "status": "decided",
+       "part": "ml:offer",
+       "help": "Reference: each tier's budget and the Wi-Fi rule are 1.5 Packs and downloads'.",
+       "block": "M2a4",
+       "to": "app.policy",
+       "shows": "app.policy:packs.wifi"
       }
      ],
      "unity": "Services/Editor/Packs",
@@ -14894,16 +15018,16 @@
  "counts": {
   "tabs": 10,
   "nodes": 98,
-  "rows": 710,
+  "rows": 715,
   "rowsAddedFromLog": 96,
-  "decided": 607,
+  "decided": 612,
   "unityOnly": 34,
   "later": 69,
   "itemLists": 16,
   "shown": {
    "built": 22,
-   "built (part)": 15,
-   "planned": 52,
+   "built (part)": 16,
+   "planned": 51,
    "later": 6,
    "LAB": 3
   },

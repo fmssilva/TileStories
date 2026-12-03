@@ -7,7 +7,7 @@ namespace TileStories.AppShell
     // Editor, so no Play Mode session or test buzzes), the app's one action registry (AppActions.Boot), the screens' registries and the router (AppScreens.Boot), the launch (AppLaunchHost.Boot), the format host on the app's object and the visitor's store
     // (AppSaveSlices.ComposeStore: the slice files of every domain's registered slices), then the study's session (AppStudy.Compose),
     // the visitor's profile service (AppProfileHost.Compose), the app's words (AppWordsHost.Compose), the offline forms, the network
-    // and its outbox, the policy's reader, the visit's clock and the unprompted slot host, its sampler, network host and system notices' host on the app's own object (frame perf, app
+    // and its outbox, the visit pack, the policy's reader, the visit's clock and the unprompted slot host, its sampler, network host, the phone's tier and system notices' host on the app's own object (frame perf, app
     // error; the reachability) and the crash reports, which read the stored consent.
     public static class AppBoot
     {
@@ -24,6 +24,7 @@ namespace TileStories.AppShell
             AppWordsHost.Compose();
             AppOfflineForms.Compose();
             AppNetworkHost.Compose();
+            AppPacksHost.Compose();
             AppPolicyHost.Boot();
             AppVisitHost.Compose();
             AppUnprompted.Compose();
@@ -32,6 +33,7 @@ namespace TileStories.AppShell
             study.AddComponent<StudySampler>();
             study.AddComponent<AppFormatHost>();
             study.AddComponent<AppNetworkHost>();
+            study.AddComponent<AppDeviceHost>();
             study.AddComponent<AppNoticesHost>();
             AppDiagnosticsBoot.Start(AppMetrics.Session);
         }

@@ -295,7 +295,7 @@ namespace TileStories.Editor
             bool go = POIEditorToolWindow.DrawLinkField(row.Name, (string.IsNullOrEmpty(value) ? "" : value + "   ") + "Edit in " + where + " >", row.Help,
                 hideLabel: IsFlat(row));
             if (TestPick(row, where) != null) go = true;
-            Drawn(row, "ref", where);
+            Drawn(row, "ref", string.IsNullOrEmpty(value) ? where : value + " · " + where);
             if (go) ctx.SelectNode(row.To);
         }
 

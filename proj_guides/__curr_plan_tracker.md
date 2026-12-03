@@ -1,3 +1,17 @@
+# Plan tracker: Unity block M2a4 part 2 -- Os pacotes, o nivel do aparelho e as linhas de 1.5, 5.5 e Downloads (+ M2a6 part 1 step 5, the offer) (branch unity/m2-services; no git)
+
+Brief: `_6.15_Foundation_Review/M2a4_brief.md` head + part 2; `M2a6_brief.md` part 1 step 5.
+
+- [x] 0 Gate captures; index edits (the Architect's item 2 not done: done here) + binds; Downloads row out of the areas list; render `--check` 0
+- [x] 1 Kit placed: PackRule, DeviceTierRule (first block), DeviceTierRecords; ServicesPackTests (3), LabPacksFixture, ServicesDeviceTierRuleTests
+- [x] 2 PackService + sources + free space + AppPacks + AppPacksHost (code)
+- [x] 3 DownloadsView + Packs.uss + ServicesUiRegistrations section + dev panel Packs + gallery page (code)
+- [x] 4 AppDevice + AppDeviceHost + StudySampler thermal + dev panel Device (code); enableFrameTimingStats on
+- [x] 5 DeviceRows; policy live push of packs (code)
+- [x] M2a6 5 PackOfferView in the dock (code)
+- [x] compile, walk (Editor 880/620; offer 4 looks x 4 formats; states; gallery Downloads 4 looks x 5 formats; dev panel), feature runs, planted breaks seen red
+- [x] CORE: PlayMode Core 92/92 (2.5 min), full EditMode 2912/0 failed (5.6 min, after a rerun: the first had a ScopeBarTests flake in front + 2 guards fixed)
+
 # Plan tracker: Unity block M2a4 part 1 -- A rede, as formas sem rede, a caixa de saida, o ficheiro de politica e os registos (branch unity/m2-services; no git)
 
 Brief: `_6.15_Foundation_Review/M2a4_brief.md` head + part 1. CORE green 2026-12-03 11:20 (PlayMode Core 91, EditMode 2873).

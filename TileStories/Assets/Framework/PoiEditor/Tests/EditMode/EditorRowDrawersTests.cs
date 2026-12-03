@@ -124,7 +124,8 @@ namespace TileStories.Editor.Tests
             var perf = _drawn.Where(d => Node("1.5").RowsOf("pol:perf").SelectMany(g => g.Rows).Any(r => r.Id == d.Id)).ToList();
             Assert.AreEqual(1, perf.Count(d => d.Family == "number"), "1.5 shows one live row");
             Assert.AreEqual("Bright light from", perf.Single(d => d.Family == "number").Label);
-            Assert.IsTrue(perf.Where(d => d.Family != "number").All(d => d.Family == "planned"), "its other rows are dimmed");
+            Assert.AreEqual("passive", perf.Single(d => d.Id == "app.policy.performance.device-tier").Family, "the phone's tier: its read-only line (M2a4)");
+            Assert.IsTrue(perf.Where(d => d.Family != "number" && d.Id != "app.policy.performance.device-tier").All(d => d.Family == "planned"), "its other rows are dimmed");
             StringAssert.EndsWith("planned, M3", perf.First(d => d.Label.StartsWith("Frame budget")).Label, "...each with its block");
         }
 

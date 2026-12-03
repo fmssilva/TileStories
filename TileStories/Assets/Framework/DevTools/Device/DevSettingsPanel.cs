@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using UnityEngine;
 using UnityEngine.UIElements;
 using TileStories.AppShell;
@@ -14,6 +15,9 @@ namespace TileStories.DevTools
     //     sessions (the session files handed to the device's share sheet).
     //   - Network: the phone's reading, the stand-in (Phone's own, Wi-Fi, Mobile data, Slow, Offline: AppNetwork.Service.StandIn), the
     //     notice now and its tap (OK / the mark), what waits to be sent.
+    //   - Packs: the visit pack's row as Settings shows it (DownloadsView), the source (every medium installed, or the stand-in download:
+    //     its size and rate), the free space (the phone's or a stand-in short of room), the Wi-Fi rule now.
+    //   - Device: the phone's tier, measured by the warm-up or from the phone's memory, and the warm-up's median frame time.
     //   - Logs: one switch per LogDomain (DevLog.Enabled: the detail lines, off by default).
     //   - Ask's Anthropic API key, pasted once and kept in the device's secure storage (DeviceSecrets); the field never shows a
     //     stored key and the panel never logs one; Remove forgets it.
@@ -68,6 +72,20 @@ namespace TileStories.DevTools
         public Label OutboxLine { get; }
         public Button TapButton { get; }
         public List<Button> StandInButtons { get; } = new List<Button>();
+
+        // The Packs section: the visit pack's row, the source's and the free space's stand-ins, the lines saying them; the Device line
+        public DownloadsView Downloads { get; }
+        public Label PackSourceLine { get; }
+        public Label PackSpaceLine { get; }
+        public Label PackRuleLine { get; }
+        public Button StandInOnButton { get; }
+        public Button StandInOffButton { get; }
+        public Button SpacePhoneButton { get; }
+        public Button SpaceShortButton { get; }
+        public Label TierLine { get; }
+
+        // The free-space stand-in: short of room for a stand-in pack (20 MB free)
+        public const long ShortSpaceBytes = 20L * 1024 * 1024;
 
         // The Logs section: one switch per LogDomain (DevLog.Enabled) and the line naming the ones on
         public Dictionary<LogDomain, Button> LogButtons { get; } = new Dictionary<LogDomain, Button>();
@@ -185,6 +203,48 @@ namespace TileStories.DevTools
             OutboxLine.name = "net-outbox";
             OutboxLine.style.marginTop = 8;
             Add(OutboxLine);
+
+            // ---- Packs ----
+            Add(Section("Packs"));
+            Add(Text("The visit pack as Settings shows it:", 12, FontStyle.Normal, Dim));
+            var plate = new VisualElement { name = "packs-plate" };
+            plate.AddToClassList(DownloadsView.Block + "-plate");
+            ThemeController.Apply(plate);
+            Downloads = new DownloadsView() { First = true };
+            plate.Add(Downloads);
+            Add(plate);
+            PackSourceLine = Text("", 15, FontStyle.Normal, Color.white);
+            PackSourceLine.name = "packs-source";
+            PackSourceLine.style.marginTop = 8;
+            Add(PackSourceLine);
+            var source = Row("packs-stand-in", 6);
+            StandInOnButton = Action("Stand-in download", "packs-stand-in-on", () => SetPackStandIn(true));
+            StandInOffButton = Action("Installed", "packs-stand-in-off", () => SetPackStandIn(false));
+            source.Add(StandInOnButton); source.Add(StandInOffButton);
+            Add(source);
+            PackSpaceLine = Text("", 15, FontStyle.Normal, Color.white);
+            PackSpaceLine.name = "packs-space";
+            PackSpaceLine.style.marginTop = 8;
+            Add(PackSpaceLine);
+            var space = Row("packs-space-stand-in", 6);
+            SpacePhoneButton = Action("Phone's free space", "packs-space-phone", () => SetFreeSpace(null));
+            SpaceShortButton = Action("20 MB free", "packs-space-short", () => SetFreeSpace(ShortSpaceBytes));
+            space.Add(SpacePhoneButton); space.Add(SpaceShortButton);
+            Add(space);
+            PackRuleLine = Text("", 15, FontStyle.Normal, Color.white);
+            PackRuleLine.name = "packs-rule";
+            PackRuleLine.style.marginTop = 8;
+            Add(PackRuleLine);
+            Add(Text("A release build keeps every medium installed: the pack reads On your phone and is never offered. The network: the stand-ins above.", 12,
+                FontStyle.Normal, Dim));
+
+            // ---- Device ----
+            Add(Section("Device"));
+            TierLine = Text("", 15, FontStyle.Normal, Color.white);
+            TierLine.name = "device-tier";
+            Add(TierLine);
+            Add(Text("Measured from the frames' work in the first seconds; too few frames (the Editor), the phone's memory decides.", 12,
+                FontStyle.Normal, Dim));
 
             // ---- Logs ----
             Add(Section("Logs"));
@@ -331,6 +391,47 @@ namespace TileStories.DevTools
             Mark(AdaptiveOffButton, !session.Adaptation);
         }
 
+        // ---- Packs and Device ----
+
+        // The dev panel's stand-in download on (a development build) or every medium installed
+        public void SetPackStandIn(bool on)
+        {
+            AppPacksHost.StandIn(on);
+            Downloads.Draw();
+            RefreshNetwork();
+        }
+
+        // The free space's stand-in (null: the phone's own)
+        public void SetFreeSpace(long? bytes)
+        {
+            if (AppPacksHost.Space != null) AppPacksHost.Space.StandIn = bytes;
+            Downloads.Draw();
+            RefreshNetwork();
+        }
+
+        // The pack's source, the free space, the Wi-Fi rule and the tier as they are now
+        public void RefreshPacks()
+        {
+            var pack = AppPacks.Service;
+            var stand = pack != null ? pack.Source as StandInPackSource : null;
+            PackSourceLine.text = pack == null ? "Source: no pack service"
+                : stand != null ? "Source: stand-in, " + DownloadsView.Mb(stand.Bytes) + ", 10 % every " + stand.StepS.ToString("0.0#", CultureInfo.InvariantCulture) + " s"
+                : "Source: every medium installed (On your phone)";
+            Mark(StandInOnButton, stand != null);
+            Mark(StandInOffButton, pack != null && stand == null);
+            var space = AppPacksHost.Space;
+            long? free = space != null ? space.FreeBytes : null;
+            PackSpaceLine.text = "Free space: " + (free.HasValue ? DownloadsView.Mb(free.Value) : "not known") + (space != null && space.StandIn.HasValue ? " (stand-in)" : " (the phone's)");
+            Mark(SpacePhoneButton, space != null && !space.StandIn.HasValue);
+            Mark(SpaceShortButton, space != null && space.StandIn.HasValue);
+            PackRuleLine.text = pack == null ? "" : "Wi-Fi rule: " + (pack.AnyNetwork ? "On any network" : "On Wi-Fi only") + " · now " + NetName(pack.Network)
+                + (pack.MayLoad ? ": it may download" : ": it waits") + "\nState: " + PackRule.Name(pack.State) + " · " + PackRule.Percent(pack.Got) + " %";
+            var tier = AppDevice.State;
+            TierLine.text = "Tier: " + tier.Tier + (tier.Measured ? " (measured)" : " (from the phone's memory, " + AppDevice.Hint.RamMb + " MB)")
+                + (AppDevice.Warming ? " · warming up"
+                    : " · warm-up: " + AppDevice.WarmupFrames + " frames" + (AppDevice.WarmupFrames > 0 ? ", median " + AppDevice.WarmupMedianMs.ToString("0.0", CultureInfo.InvariantCulture) + " ms" : ""));
+        }
+
         // ---- Network and Logs ----
 
         // The stand-in for the phone's network (null: the phone's own); the rule follows it at once
@@ -374,6 +475,7 @@ namespace TileStories.DevTools
                 if (lit) on.Add(pair.Value.text);
             }
             LogsLine.text = "Detail on: " + (on.Count == 0 ? "none" : string.Join(", ", on));
+            RefreshPacks();
         }
 
         private static string NetName(NetState state) =>

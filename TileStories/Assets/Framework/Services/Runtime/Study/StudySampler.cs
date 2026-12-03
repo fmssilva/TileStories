@@ -4,8 +4,9 @@ using UnityEngine;
 namespace TileStories.Services
 {
     // The study's two automatic events, on the app's own object: `frame perf` once a minute and `app error`.
-    //   - frame perf: ms = the p95 of the minute's frame times (StudyEventRule.FrameP95); what = the thermal state, empty until the
-    //     device's thermal port exists. The frames are kept only while a session is open.
+    //   - frame perf: ms = the p95 of the minute's frame times (StudyEventRule.FrameP95); what = the thermal state (AppDevice.Thermal
+    //     through DeviceTierRule.Warning: none | imminent | throttling; none while no port runs). The frames are kept only while a
+    //     session is open.
     //   - app error: an error or an exception of Unity's log, its first 40 characters; at most MaxErrors a session; an error raised
     //     while one is being written is not logged (never re-entrant).
     public sealed class StudySampler : MonoBehaviour
@@ -33,8 +34,14 @@ namespace TileStories.Services
                 _sinceFlush = 0f;
                 return;
             }
-            _frameMs.Add(Time.unscaledDeltaTime * 1000.0);
-            _sinceFlush += Time.unscaledDeltaTime;
+            Sample(Time.unscaledDeltaTime * 1000.0, Time.unscaledDeltaTime);
+        }
+
+        // One frame's time kept (a test plants its own); the minute's end writes it
+        public void Sample(double frameMs, float dtS)
+        {
+            _frameMs.Add(frameMs);
+            _sinceFlush += dtS;
             if (_sinceFlush >= MinuteS) Flush();
         }
 
@@ -45,9 +52,12 @@ namespace TileStories.Services
             _frameMs.Clear();
             _sinceFlush = 0f;
             if (!p95.HasValue) return false;
-            AppMetrics.Log("frame", "perf", "", p95);
+            AppMetrics.Log("frame", "perf", ThermalWhat(DeviceTierRule.Warning(AppDevice.Thermal)), p95);
             return true;
         }
+
+        // The thermal state's word in frame perf's what
+        public static string ThermalWhat(ThermalWarning warning) => warning.ToString().ToLowerInvariant();
 
         private void OnLog(string condition, string stackTrace, LogType type)
         {

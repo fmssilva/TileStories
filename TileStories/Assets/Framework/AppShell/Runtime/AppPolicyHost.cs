@@ -8,9 +8,10 @@ using TileStories.Wall;
 namespace TileStories.AppShell
 {
     // Applies the wall's app/policy.json (PolicySettings) to the running app: Without a network's two inputs (A mark only, the slow
-    // network's seconds) to the app's network (AppNetwork.Service, read at each apply). Services cannot read Data: this host turns the
+    // network's seconds) to the app's network (AppNetwork.Service), the Wi-Fi rule and the offer's switch to the visit pack
+    // (AppPacks.Service), each read at each apply. Services cannot read Data: this host turns the
     // record into plain inputs. It reads the record when a scene with a wall loads, and again on each live push from the POI Editor
-    // (LivePlayModePolicyApplier). The packs' part is part 2's.
+    // (LivePlayModePolicyApplier).
     public static class AppPolicyHost
     {
         private static PolicySettings _policy = new PolicySettings();
@@ -47,9 +48,16 @@ namespace TileStories.AppShell
             Apply();
         }
 
-        // The record's inputs to the app's network as it is now (also when the network is composed after the record arrived)
+        // The record's inputs to the visit pack and the app's network as they are now (also when the network is composed after the record arrived)
         public static void Apply()
         {
+            var packs = AppPacks.Service;
+            if (packs != null)
+            {
+                var p = _policy.packs ?? new PacksPolicy();
+                packs.AnyNetwork = p.wifi == "any";
+                packs.OfferOn = p.offer != "never";
+            }
             var network = AppNetwork.Service;
             if (network == null) return;
             var offline = _policy.offline ?? new OfflinePolicy();

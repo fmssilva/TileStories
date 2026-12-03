@@ -1,0 +1,20 @@
+/* Settings' Downloads area: title, the visit pack's row, its line.
+   Settings' Downloads area (DownloadsView; the Lab's .varea, .vdown, .vsub): the area's title with its icon over a hairline, the visit
+   pack's list row (its size and state on two lines, the button at its end), the line under it. Tokens only. */
+.ts-downloads { padding-bottom: var(--ts-space-2); }
+.ts-downloads__head {
+    flex-direction: row;
+    align-items: center;
+    margin-top: var(--ts-space-6);
+    padding-top: var(--ts-space-4);
+    border-top-width: var(--ts-line-width);
+    border-top-color: var(--ts-hair);
+}
+.ts-downloads--first > .ts-downloads__head { margin-top: var(--ts-space-2); padding-top: 0; border-top-width: 0; }
+.ts-downloads__icon { width: var(--ts-icon-size); height: var(--ts-icon-size); color: var(--ts-accent-text); margin-right: var(--ts-space-2); }
+.ts-downloads__head > .ts-type--heading { color: var(--ts-ink); margin: 0; padding: 0; }
+/* the row's button at the thumb: the touch target, never the small button's 40 */
+.ts-downloads__row .ts-btn { min-height: var(--ts-touch-target); }
+.ts-downloads__line { margin: var(--ts-space-2) 0 0 0; padding: 0; white-space: normal; }
+/* Where no screen holds it yet (the dev panel, the gallery): on the sheet's own ground */
+.ts-downloads-plate { background-color: var(--ts-surface); border-radius: var(--ts-radius-l); padding: var(--ts-space-2) var(--ts-space-4) var(--ts-space-4) var(--ts-space-4); margin-top: var(--ts-space-2); }
