@@ -87,7 +87,7 @@ namespace TileStories.Data
     [Serializable]
     public class OfferSettings
     {
-        // How often: rarely | sometimes | off (Services.OfferPaceRule)
+        // How often: rarely | sometimes | off (Services.UnpromptedRule, its offer pace)
         public string often = "sometimes";
 
         // The ambient offer: On, and the seconds a place is held in the middle of the view (6-30, else 12)

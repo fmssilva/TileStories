@@ -298,6 +298,45 @@ namespace TileStories.Tests
             Assert.AreEqual(VoiceSearchState.Result, Host.Voice.State);
         }
 
+        // The study's `search use` (consent Yes; the session's file under the test's own temp folder): a query typed in the real field
+        // and sent with Return writes one line, the same query again none, a filter chip one; never the words typed
+        [UnityTest]
+        public IEnumerator ATypedSearchAndAFilterChip_ThroughTheRealControls_EachWriteOneSearchUseLine()
+        {
+            TileStories.AppShell.AppStudy.Compose();
+            var study = AppMetrics.Session;
+            study.Answer(true);
+            string file = study.Sink.PathOf(study.SessionId);
+            StringAssert.StartsWith(System.IO.Path.GetTempPath().Replace('\\', '/'), file.Replace('\\', '/'), "the session's file is under the run's temp folder");
+
+            var field = Host.Root.Q<TextField>("search-field");
+            field.value = "military";
+            yield return null;
+            PressReturn(field);
+            yield return null;
+            PressReturn(field);
+            yield return null;
+            Press(Host.Root.Q<Button>("search-filters"));
+            yield return null;
+            Press(Host.Tray.Root.Q<Toggle>("facet-Category-military"));
+            yield return null;
+
+            string text = System.IO.File.ReadAllText(file);
+            var uses = SessionLineRule.Events(text, out int broken).Select(e => e.ToDictionary(p => p.Key, p => p.Value))
+                .Where(l => (string)l["feature"] == "search" && (string)l["ev"] == "use").Select(l => (string)l["what"]).ToList();
+            Assert.AreEqual(0, broken);
+            CollectionAssert.AreEqual(new[] { "text", "filter" }, uses, "one line for the typed search (the same query twice is one), one for the chip");
+            StringAssert.DoesNotContain("military", text, "the words typed are never written");
+        }
+
+        // Return in the search field, as the keyboard sends it
+        private static void PressReturn(TextField field)
+        {
+            using var e = KeyDownEvent.GetPooled('\n', KeyCode.Return, EventModifiers.None);
+            e.target = field;
+            field.SendEvent(e);
+        }
+
         [UnityTest]
         public IEnumerator ARememberedSearch_BecomesASuggestion()
         {

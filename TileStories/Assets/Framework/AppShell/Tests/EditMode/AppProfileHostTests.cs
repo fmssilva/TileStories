@@ -1,0 +1,107 @@
+using System.Collections.Generic;
+using System.Linq;
+using NUnit.Framework;
+using TileStories.AppShell;
+using TileStories.Services;
+
+namespace TileStories.Editor.Tests
+{
+    // The app's composed profile: its context from the records, the theme and the device, and its result on the theme.
+    // The run's own visitor store (IsolatedVisitorState) holds the picks; the theme and the device are put back after each case.
+    [Category("AppShell")]
+    public class AppProfileHostTests
+    {
+        private string _style, _mode, _text;
+        private MotionLevel _motion;
+        private bool _cut;
+        private IDeviceAppearance _device;
+
+        [SetUp]
+        public void SetUp()
+        {
+            (_style, _mode, _text, _motion, _cut) = (ThemeController.Style, ThemeController.Mode, ThemeController.Text, ThemeController.Motion, ThemeController.ReduceCut);
+            _device = AppProfile.Device;
+            AppProfile.Device = new StandInDeviceAppearance();
+            AppProfileHost.Compose();
+            AppProfile.Service.Forget();
+        }
+
+        [TearDown]
+        public void TearDown()
+        {
+            AppProfile.Service.Forget();
+            AppProfile.Device = _device;
+            AppProfileHost.UseProfiles(null);
+            AppDesignHost.Apply(null);
+            ThemeController.SetStyle(_style);
+            ThemeController.SetMode(_mode);
+            ThemeController.SetText(_text);
+            ThemeController.SetMotion(_motion, _cut);
+        }
+
+        [Test]
+        public void TheContext_HoldsTheFrameworksAudiencesAndDepths_TheThemesStylesAndModes_AndTheDevice()
+        {
+            var c = AppProfileHost.Context();
+            CollectionAssert.AreEqual(new[] { "expert", "fun" }, c.Audiences);
+            CollectionAssert.AreEqual(new[] { "quick", "normal", "deep" }, c.Lengths);
+            Assert.AreEqual(("expert", "normal"), (c.DefaultAudience, c.DefaultLength));
+            Assert.AreEqual(("12+", "7-11"), (c.AgeBands["expert"], c.AgeBands["fun"]));
+            CollectionAssert.AreEqual(new[] { "premium", "playful" }, c.Styles);
+            CollectionAssert.AreEqual(new[] { "light", "dark" }, c.Modes);
+            Assert.AreEqual("premium", c.WallStyle, "no start style in the design: the theme's first");
+            Assert.AreEqual(("light", false), (c.PhoneMode, c.PhoneReduce));
+
+            ((StandInDeviceAppearance)AppProfile.Device).Mode = "dark";
+            ((StandInDeviceAppearance)AppProfile.Device).ReduceMotion = true;
+            Assert.AreEqual(("dark", true), (AppProfileHost.Context().PhoneMode, AppProfileHost.Context().PhoneReduce), "the device is read at each resolve");
+        }
+
+        [Test]
+        public void AWallsProfilesRecord_ReplacesTheAudiences_AndItsDefaultShows()
+        {
+            var record = new ProfilesDefinition { default_audience = "family" };
+            record.audiences = new List<AudienceDefinition> { new AudienceDefinition { id = "expert", age_band = "12+" }, new AudienceDefinition { id = "family", age_band = "all" } };
+            AppProfileHost.UseProfiles(record);
+            Assert.AreEqual(("family", "all"), (AppProfile.Service.Resolved.Options.Audience, AppProfile.Service.Resolved.Options.AgeBand));
+            AppProfileHost.UseProfiles(null);
+            Assert.AreEqual("expert", AppProfile.Service.Resolved.Options.Audience, "no record: the framework's defaults");
+        }
+
+        [Test]
+        public void TheVisitorsStyleTextAndMotion_ReachTheTheme_AndADesignApplyKeepsThem()
+        {
+            var design = new AppDesignSettings();
+            AppDesignHost.Apply(design);
+            Assert.AreEqual(("premium", "m", MotionLevel.Follow), (ThemeController.Style, ThemeController.Text, ThemeController.Motion), "a new visitor: the design's start");
+
+            AppProfile.Service.Set(ProfileService.Style, "playful", "settings");
+            AppProfile.Service.Set(ProfileService.Text, "l", "settings");
+            AppProfile.Service.Set(ProfileService.Motion, "reduced", "settings");
+            Assert.AreEqual(("playful", "l", MotionLevel.Reduced), (ThemeController.Style, ThemeController.Text, ThemeController.Motion));
+
+            // - a live push of the design (start style Premium) never overwrites the visitor's style
+            design.motion_reduced = AppDesignHost.Cut;
+            AppDesignHost.Apply(design);
+            Assert.AreEqual(("playful", "l", MotionLevel.Reduced, true), (ThemeController.Style, ThemeController.Text, ThemeController.Motion, ThemeController.ReduceCut));
+
+            // - the phone's own text size and Reduce Motion under the Phone picks
+            AppProfile.Service.Forget();
+            ((StandInDeviceAppearance)AppProfile.Device).TextStep = "xl";
+            ((StandInDeviceAppearance)AppProfile.Device).ReduceMotion = true;
+            AppProfile.Service.Refresh();
+            Assert.AreEqual(("premium", "xl", MotionLevel.Reduced), (ThemeController.Style, ThemeController.Text, ThemeController.Motion));
+        }
+
+        [Test]
+        public void NewVisitor_PutsTheDefaultsBackOnTheTheme()
+        {
+            AppDesignHost.Apply(new AppDesignSettings());
+            AppProfile.Service.Set(ProfileService.Style, "playful", "settings");
+            Assert.AreEqual("playful", ThemeController.Style, "precondition: the visitor's style shows");
+            AppStudy.NewVisitor();
+            Assert.AreEqual("premium", ThemeController.Style, "the next visitor starts on the design's style");
+            Assert.IsFalse(DeviceStateStore.Current.Keys.Any(k => k.StartsWith(ServicesSaveKeys.ProfilePrefix)), "the profile slice is empty");
+        }
+    }
+}

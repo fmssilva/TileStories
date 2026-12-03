@@ -62,6 +62,10 @@ namespace TileStories.Services
     //     touched, and a clear ("") empties its own cell only, never copied.
     public static class ProfileValues
     {
+        // The one Lab -> Unity option mapping (lab_src/STATE_MAP.md, L2): the Lab keys the Depth's Normal as "classic", Unity as "normal";
+        // a Lab cell key or option read into Unity passes here once (the Lab's "length" dimension is Unity's Depth, ScopeDimension.Length)
+        public static string FromLab(string option) => option == "classic" ? "normal" : option ?? "";
+
         // The cell key of a field for some options, or null when an option it needs is missing (the Lab's scopeKey)
         public static string Key(ScopeField field, ScopeOptions options)
         {

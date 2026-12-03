@@ -15,7 +15,10 @@ namespace TileStories.AppShell
                 AppVersion.Version, AppVersion.Build())
             {
                 Look = () => ThemeController.Style + " · " + ThemeController.Mode,
+                Profile = () => AppProfileHost.Service.Resolved.Options,
             };
+            // - the researcher's switch decides whose profile shows: resolve again when it moves
+            AppMetrics.Session.AdaptationChanged += () => AppProfile.Service?.Refresh();
         }
 
         // New visitor: the one act for the researcher's panel, the visitor's Settings and the Editor's Forget

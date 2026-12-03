@@ -142,6 +142,34 @@ namespace TileStories.Editor.Tests
             StringAssert.StartsWith("{\n  \"format\": \"time\",\n  \"version\": 1,", File.ReadAllText(file), "the family's header, not the record's fields");
         }
 
+        // App > 1.1 Profiles: the framework's defaults write no file; an edit writes app/profiles.json and a reload reads it back
+        [Test]
+        public void TheProfilesRecord_AtTheFrameworksDefaults_WritesNoFile_AnEditIsSavedAndReadBack()
+        {
+            var family = TileStories.AppShell.AppShellRegistrations.Profiles;
+            var load = WallDataStore.LoadAuthoring(Data, null);
+            string file = Path.Combine(Data, family.Path);
+            Assert.IsFalse(File.Exists(file), "precondition: the hand-made wall has no profiles file");
+            var record = load.Documents.Record(family);
+            CollectionAssert.AreEqual(new[] { "expert", "fun" }, record.audiences.Select(a => a.id).ToList(), "the framework's audiences");
+            CollectionAssert.AreEqual(new[] { "quick", "normal", "deep" }, record.depths.Select(d => d.id).ToList(), "and depths");
+            Assert.AreEqual((true, "steps", 2, false, "region"), (record.audiences[1].traits.play_first, record.audiences[1].traits.distance,
+                record.depths[0].places, record.depths[0].traits.asides, record.depths[0].traits.scenes), "Fun's and Quick's traits");
+            CollectionAssert.IsEmpty(WallDataStore.Save(Data, load.Documents, load.SavedTexts, out _).Written, "the defaults write no file");
+
+            record.default_audience = "fun";
+            record.audiences[0].traits.rewards = "stamps";
+            CollectionAssert.AreEqual(new[] { family.Path }, WallDataStore.Save(Data, load.Documents, load.SavedTexts, out _).Written);
+            string text = File.ReadAllText(file);
+            StringAssert.StartsWith("{\n  \"format\": \"app.profiles\",\n  \"version\": 1,", text, "the family's header");
+            Assert.AreEqual(1, System.Text.RegularExpressions.Regex.Matches(text, "\"format\"").Count, "the header once");
+            StringAssert.DoesNotContain("depths", text, "a list at its defaults is not written");
+
+            var again = WallDataStore.LoadAuthoring(Data, null).Documents.Record(family);
+            Assert.AreEqual(("fun", "stamps", "7-11", 3), (again.default_audience, again.audiences[0].traits.rewards, again.audiences[1].age_band, again.depths.Count));
+            Assert.AreEqual(true, again.audiences[1].traits.play_first, "an item's own values come back");
+        }
+
         [Test]
         public void Save_OfOneEditedPlace_WritesOnlyThatFile_AndANoOpSaveWritesNothing()
         {

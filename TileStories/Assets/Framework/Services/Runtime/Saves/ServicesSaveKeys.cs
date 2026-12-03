@@ -21,7 +21,8 @@ namespace TileStories.Services
         public const string Adaptation = StudyPrefix + "adaptation";
         public const string Condition = StudyPrefix + "condition";
 
-        // profile (the ProfileService's) and packs (the downloads', kept by New visitor): their keys come with their services
+        // profile: ts.profile.<field>, one key per field of VisitorProfile (ProfileService.Key); packs (the downloads', kept by New
+        // visitor): its keys come with its service
         public const string ProfilePrefix = "ts.profile.";
         public const string PacksPrefix = "ts.packs.";
     }

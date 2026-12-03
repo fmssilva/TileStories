@@ -228,7 +228,7 @@
      "status": "decided",
      "sub": "the editing scope for every tab: the options an edit lands in, and what the phone previews",
      "help": "Five dimensions, fixed, in this order; every Editor edit lands in the cell of the bar's options (§1.4). The bar is Editor state, never saved with the wall; it opens on the visitor's defaults.",
-     "block": "M2",
+     "block": "M2a2",
      "shown": "planned",
      "data": [
       "ui.scopeSettings",
@@ -444,7 +444,8 @@
         }
        ],
        "cell": "none",
-       "default": "shown"
+       "default": "shown",
+       "block": "M2a3"
       },
       {
        "id": "tools.the-scope-bar.text-size",
@@ -1138,7 +1139,7 @@
      "status": "decided",
      "sub": "the audiences and the depths a visitor picks, each defined once, and the visitor's defaults",
      "help": "Definition rows, never scoped by the bar (\"Defines every audience\"). What an audience or a depth changes elsewhere is that field's own cells, at its home (§1.4).",
-     "block": "M2",
+     "block": "M2a2",
      "shown": "planned",
      "data": [
       "D.app.audiences",
@@ -1295,7 +1296,7 @@
            "kind": "row",
            "status": "decided",
            "part": "s8look",
-           "block": "M2",
+           "block": "M2a2",
            "help": "Trait of each audience, content only.",
            "data": "D.app.audiences.*.traits.playFirst",
            "options": [
@@ -1322,7 +1323,7 @@
            "kind": "row",
            "status": "decided",
            "part": "s8look",
-           "block": "M2",
+           "block": "M2a2",
            "help": "Trait of each audience, content only.",
            "data": "D.app.audiences.*.traits.plainTime",
            "options": [
@@ -1349,7 +1350,7 @@
            "kind": "row",
            "status": "decided",
            "part": "s8look",
-           "block": "M2",
+           "block": "M2a2",
            "help": "Trait of each audience, content only.",
            "data": "D.app.audiences.*.traits.distance",
            "options": [
@@ -1376,7 +1377,7 @@
            "kind": "row",
            "status": "decided",
            "part": "s8look",
-           "block": "M2",
+           "block": "M2a2",
            "help": "Trait of each audience, content only.",
            "data": "D.app.audiences.*.traits.rewards",
            "options": [
@@ -1428,7 +1429,7 @@
            "kind": "words",
            "status": "decided",
            "part": "ap:time",
-           "block": "M2",
+           "block": "M2a3",
            "help": "The visitor's name for the Quick depth, every language.",
            "data": "D.words.tx.length_quick",
            "cell": "language",
@@ -1441,7 +1442,7 @@
            "kind": "words",
            "status": "decided",
            "part": "ap:time",
-           "block": "M2",
+           "block": "M2a3",
            "help": "The visitor's name for the Normal depth, every language.",
            "data": "D.words.tx.length_classic",
            "cell": "language",
@@ -1453,7 +1454,7 @@
            "kind": "words",
            "status": "decided",
            "part": "ap:time",
-           "block": "M2",
+           "block": "M2a3",
            "help": "The visitor's name for the Deep depth, every language.",
            "data": "D.words.tx.length_deep",
            "cell": "language",
@@ -1483,7 +1484,7 @@
            "kind": "row",
            "status": "decided",
            "part": "ap:time",
-           "block": "M2",
+           "block": "M2a2",
            "help": "The highest hierarchy rank whose places show at each depth (0 = every level).",
            "data": "D.app.times.*.places",
            "range": {
@@ -1516,7 +1517,7 @@
            "kind": "row",
            "status": "decided",
            "part": "ap:time",
-           "block": "M2",
+           "block": "M2a2",
            "help": "How many more hierarchy levels of places than the depth asks for show as quieter markers.",
            "data": "D.app.depth.extraLevels",
            "range": {
@@ -1533,7 +1534,7 @@
            "kind": "row",
            "status": "decided",
            "part": "ap:time",
-           "block": "M2",
+           "block": "M2a2",
            "help": "How many more importances than the depth tells stay one tap away on a card.",
            "data": "D.app.depth.extraImp",
            "range": {
@@ -1559,7 +1560,7 @@
            "kind": "row",
            "status": "decided",
            "part": null,
-           "block": "M2",
+           "block": "M2a2",
            "help": "Whether a story tells its callback and the end's question at this depth.",
            "data": "D.app.times.*.traits.asides",
            "options": [
@@ -1587,7 +1588,7 @@
            "kind": "row",
            "status": "decided",
            "part": null,
-           "block": "M2",
+           "block": "M2a2",
            "help": "Where a wall scene plays at this depth.",
            "data": "D.app.times.*.traits.scenes",
            "options": [
@@ -2644,7 +2645,7 @@
        "sub": "what Settings shows (each switched in its element), its areas and words, and You",
        "help": "",
        "block": "M2.0 · M2",
-       "shown": "planned",
+       "shown": "built (part)",
        "data": [
         "D.app.settings",
         "D.app.you"
@@ -3057,28 +3058,6 @@
            ]
           },
           {
-           "id": "app.screens.onboarding.help-and-about",
-           "name": "Help and about",
-           "kind": "row",
-           "status": "decided",
-           "data": "D.app.settings.help",
-           "part": "set:help",
-           "help": "Visitor may change it: Settings offers the first pages again.",
-           "block": "M2b",
-           "options": [
-            {
-             "key": true,
-             "name": "Yes"
-            },
-            {
-             "key": false,
-             "name": "No"
-            }
-           ],
-           "cell": "none",
-           "default": true
-          },
-          {
            "id": "app.screens.settings-and-you.on-the-wall-minimap",
            "name": "On the wall › Wall mini-map",
            "kind": "row",
@@ -3169,29 +3148,51 @@
            ],
            "cell": "none",
            "default": true
-          },
-          {
-           "id": "app.screens.settings-and-you.new-visitor",
-           "name": "Help and about › New visitor",
-           "kind": "action",
-           "status": "decided",
-           "part": "set:help",
-           "block": "M2b",
-           "does": "clears every save slice but the downloads: a new anonymous id, consent asked again",
-           "asks": "one confirm on the phone (Start again · Cancel)",
-           "help": "The visitor starts again: one confirm, then every saved slice but the downloads is cleared, with a new anonymous id and consent asked again. The researcher's Forget does the same."
-          },
-          {
-           "id": "app.screens.settings-and-you.what-the-app-remembers",
-           "name": "What the app remembers",
-           "kind": "passive",
-           "status": "decided",
-           "source": "SaveSliceRegistry",
-           "part": "set:help",
-           "block": "M2a1",
-           "help": "Read only, one line a slice of the visitor's saved state: its owner and whether New visitor clears or keeps it; the visit's own memory is never saved."
           }
          ]
+        },
+        {
+         "id": "app.screens.onboarding.help-and-about",
+         "name": "Help and about",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.settings.help",
+         "part": "set:help",
+         "help": "Visitor may change it: Settings offers the first pages again.",
+         "block": "M2b",
+         "options": [
+          {
+           "key": true,
+           "name": "Yes"
+          },
+          {
+           "key": false,
+           "name": "No"
+          }
+         ],
+         "cell": "none",
+         "default": true
+        },
+        {
+         "id": "app.screens.settings-and-you.new-visitor",
+         "name": "Help and about › New visitor",
+         "kind": "action",
+         "status": "decided",
+         "part": "set:help",
+         "block": "M2b",
+         "does": "clears every save slice but the downloads: a new anonymous id, consent asked again",
+         "asks": "one confirm on the phone (Start again · Cancel)",
+         "help": "The visitor starts again: one confirm, then every saved slice but the downloads is cleared, with a new anonymous id and consent asked again. The researcher's Forget does the same."
+        },
+        {
+         "id": "app.screens.settings-and-you.what-the-app-remembers",
+         "name": "What the app remembers",
+         "kind": "passive",
+         "status": "decided",
+         "source": "SaveSliceRegistry",
+         "part": "set:help",
+         "block": "M2a1",
+         "help": "Read only, one line a slice of the visitor's saved state: its owner and whether New visitor clears or keeps it; the visit's own memory is never saved."
         }
        ]
       },
@@ -14664,8 +14665,8 @@
   "itemLists": 16,
   "shown": {
    "built": 20,
-   "built (part)": 12,
-   "planned": 57,
+   "built (part)": 13,
+   "planned": 56,
    "later": 6,
    "LAB": 3
   },

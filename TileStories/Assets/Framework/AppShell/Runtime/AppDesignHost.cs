@@ -9,9 +9,9 @@ using TileStories.Wall;
 namespace TileStories.AppShell
 {
     // Applies the wall's app/design.json to the theme, the motion, the cues and bright light.
-    // Applies the wall's app/design.json (AppDesignSettings) to the running app: the start style and the knobs' cells to ThemeController,
-    // the motion level (the motion knob's option, the phone's Reduce Motion and the visitor's pick through MotionRule) and Reduce
-    // Motion's transition, the UI cues to UiCueService, and bright light to the AR camera's BrightLightReader. It runs when a scene with
+    // Applies the wall's app/design.json (AppDesignSettings) to the running app: the knobs' cells to ThemeController, the start style,
+    // the motion level and Reduce Motion's transition through the visitor's profile (AppProfileHost.UseDesign: the style and the
+    // motion knob's option are the author's side of it), the UI cues to UiCueService, and bright light to the AR camera's BrightLightReader. It runs when a scene with
     // a wall loads, and again on each live push from the POI Editor (LivePlayModeDesignApplier).
     public static class AppDesignHost
     {
@@ -27,17 +27,18 @@ namespace TileStories.AppShell
         private static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
             var session = Object.FindFirstObjectByType<WallSession>();
-            if (session != null && session.Config != null) Apply(session.Config.app_design);
+            if (session == null || session.Config == null) return;
+            Apply(session.Config.app_design);
+            session.StartCoroutine(AppProfileHost.Read(session));
         }
 
         // Apply one wall's design picks (null = the defaults)
         public static void Apply(AppDesignSettings design)
         {
             design ??= new AppDesignSettings();
-            ThemeController.SetStyle(design.theme?.style ?? "");
             ThemeController.SetAppCells(CellsOf(design.theme));
-            var level = MotionRule.LevelOf(MotionRule.For(MotionPick.Phone, MotionRule.ParseLevel(ThemeController.KnobShown("motion")), false));
-            ThemeController.SetMotion(level, design.motion_reduced == Cut);
+            // - the style, the text step and the motion are the visitor's profile's: the design is its author's side
+            AppProfileHost.UseDesign(design);
             UiCueService.Apply(design.cues);
             BrightLightReader.Apply(design.bright_light);
         }

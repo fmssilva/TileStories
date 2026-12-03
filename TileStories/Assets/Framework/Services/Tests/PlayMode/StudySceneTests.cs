@@ -206,7 +206,7 @@ namespace TileStories.Tests
             foreach (var line in lines) Assert.AreEqual(id + " on", line["session"] + " " + line["adapt"], Pair(line));
             for (int i = 1; i < StudySampler.MaxErrors; i++) Assert.IsTrue(sampler.Error("another"), "up to the cap");
             Assert.IsFalse(sampler.Error("one too many"), "at most " + StudySampler.MaxErrors + " a session");
-            StringAssert.Contains("·", (string)lines[1]["what"], "the look (style and mode) rides the session start");
+            StringAssert.StartsWith("expert/normal/premium/", (string)lines[1]["what"], "a new visitor's resolved profile rides the session start: audience, depth, style, then the language");
         }
 
         [UnityTest]

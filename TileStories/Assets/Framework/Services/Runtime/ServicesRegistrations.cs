@@ -19,11 +19,13 @@ namespace TileStories.Services
                 why: "the researcher's switches and the recorded session files belong to the study, not to the visitor"));
         }
 
-        // session, app and frame: the study's own events
+        // session, profile, app and frame: the study's own events
         public static void Register(MetricEventList events)
         {
             events.Register(new MetricEventDecl("session", new[] { "start", "end" }, Block,
                 "start: what = the profile (audience/depth/style/language); end: what = why, ms = the session's length", Owner));
+            events.Register(new MetricEventDecl("profile", new[] { "change" }, Block,
+                "what = the field = its value (where from: settings, bar, tour); none for the study's own nor under Adaptive Off", Owner));
             events.Register(new MetricEventDecl("app", new[] { "consent", "error" }, Block,
                 "consent: what = yes and who said it; error: what = its first 40 characters", Owner));
             events.Register(new MetricEventDecl("frame", new[] { "perf" }, Block,

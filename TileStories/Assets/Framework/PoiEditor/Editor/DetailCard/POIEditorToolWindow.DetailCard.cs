@@ -7,6 +7,7 @@
 // CardDefaultMedia.cs). Style & Contrast (_3.3) joins later. Texts live in DetailCardHelp.cs; each POI's own blocks are Specific Marker >
 // Card Content (CardContent.cs).
 
+using TileStories.AppShell;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
@@ -198,36 +199,32 @@ namespace TileStories.Editor
 
         internal void SetCardDemoStop(string stop) => _config.card_settings.demo_card.stop = stop;
 
-        // The Test row that forgets what the card remembered on this computer (answers, votes, revealed questions)
+        // The Test row that forgets the last visitor on this computer: the app's New visitor
         private void DrawCardStateResetRow()
         {
             DrawEditorRow(out float rowWidth, out _, IndentLevel1);
-            if (GUILayout.Button("Reset Saved Card State", GUILayout.Width(Mathf.Max(40f, rowWidth - 36f)), GUILayout.ExpandWidth(false)))
-                ResetSavedCardState();
+            if (GUILayout.Button("Forget the Visitor (New Visitor)", GUILayout.Width(Mathf.Max(40f, rowWidth - 36f)), GUILayout.ExpandWidth(false)))
+                ForgetVisitor();
             ReportTableCellRect("Card state reset", 0);
-            HelpInfoButton.Draw("Reset Saved Card State", CardStateResetHelp);
+            HelpInfoButton.Draw("Forget the Visitor (New Visitor)", CardStateResetHelp);
             EditorRowEnd();
         }
 
-        // Forget every answer, vote, revealed question and contents tick this wall's cards stored on this computer (CardLocalState.ResetAll
-        // over the device store the app uses, DeviceStateStore) and say how many entries went, the ticks named apart. Never touches the config.
-        internal int ResetSavedCardState()
+        // Forget the last visitor on this computer, as the app's New visitor does (AppStudy.NewVisitor: every slice New visitor clears
+        // is emptied in the visitor's store, the kept ones stay) and say which slices went and which stayed. Never touches the config.
+        internal IReadOnlyList<string> ForgetVisitor()
         {
-            var state = new CardLocalState(DeviceStateStore.Current, _config?.wall_id);
-            int ticks = state.CountViewed();
-            int removed = state.ResetAll();
-            EditorNotice.Queue("Saved card state cleared", CardStateResetMessage(removed, ticks));
-            return removed;
+            var kept = AppSaveSlices.Build().Forget().Keep;
+            var cleared = AppStudy.NewVisitor();
+            EditorNotice.Queue("Visitor forgotten", ForgetVisitorMessage(cleared, kept));
+            return cleared;
         }
 
-        // The reset notice's words: how many entries went and, of them, how many were contents ticks (blocks a visitor had in view)
-        internal static string CardStateResetMessage(int removed, int ticks)
+        // The forget notice's words: the slices cleared and the slices kept, by name
+        internal static string ForgetVisitorMessage(IReadOnlyList<string> cleared, IReadOnlyList<string> kept)
         {
-            if (removed == 0) return "Nothing was saved for this wall on this computer.";
-            string entries = removed + (removed == 1 ? " saved entry" : " saved entries");
-            string tickWords = ticks + (ticks == 1 ? " block" : " blocks") + " ticked as read in a Contents block";
-            return entries + " cleared for this wall on this computer: answers, votes, revealed questions, the picked language and " +
-                   tickWords + ".";
+            return "Cleared on this computer, for every wall: " + string.Join(", ", cleared) + ". Kept: " + string.Join(", ", kept) +
+                   ". The consent is asked again, with a new anonymous id. The wall's data is untouched.";
         }
 
         // Languages: one comma-separated list (the first is the fallback); written only when the text changes

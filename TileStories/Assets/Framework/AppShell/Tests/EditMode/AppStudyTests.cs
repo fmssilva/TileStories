@@ -182,6 +182,38 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
+        public void TheSessionStart_CarriesTheResolvedProfile_AudienceDepthStyleLanguage()
+        {
+            var session = Session();
+            session.Profile = () => new ProfileOptions { Audience = "fun", Length = "deep", Style = "playful", Mode = "dark" };
+            session.Look = () => "playful · dark";
+            session.Lang = "pt";
+            session.Answer(true);
+            var start = Lines(session, session.SessionId)[1];
+            Assert.AreEqual("session start", Pair(start));
+            Assert.AreEqual("fun/deep/playful/pt", start["what"], "the four fields, in the reference's order");
+        }
+
+        [Test]
+        public void AProfileChange_IsADeclaredEvent_WrittenByAPickThroughTheSession_AndTheSwitchRaisesItsEvent()
+        {
+            var session = Session();
+            session.Answer(true);
+            var service = new ProfileService(() => _store, () => new ProfileContext { Audiences = new[] { "expert", "fun" }, DefaultAudience = "expert" },
+                null, () => session.Adaptation, what => session.Log("profile", "change", what));
+            int moved = 0;
+            session.AdaptationChanged += () => moved++;
+            service.Set(ProfileService.Audience, "fun", "settings");
+            session.Adaptation = false;
+            service.Set(ProfileService.Audience, "expert", "settings");
+            session.Adaptation = true;
+            Assert.AreEqual(2, moved, "each move of the researcher's switch raises its event");
+            var changes = Lines(session, session.SessionId).Where(l => Pair(l) == "profile change").ToList();
+            Assert.AreEqual(1, changes.Count, "one line for the pick made while Adaptive was on, none for the one made while off");
+            Assert.AreEqual("audience=fun (settings)", changes[0]["what"]);
+        }
+
+        [Test]
         public void TheEditorsStamp_IsTheVersionAndBuildZero_OnTheAppsComposedSession()
         {
             Assert.AreEqual(0, AppVersion.Build(), "no build number in the Editor");
@@ -193,10 +225,10 @@ namespace TileStories.Editor.Tests
         public void TheComposedEvents_AreTheReferencesV1_WithoutTheBlocksNotBuiltYet()
         {
             var composed = AppMetricEvents.Build();
-            CollectionAssert.AreEquivalent(new[] { "session", "app", "frame", "place", "card", "search" }, composed.All.Select(f => f.Feature).ToList());
+            CollectionAssert.AreEquivalent(new[] { "session", "profile", "app", "frame", "place", "card", "search" }, composed.All.Select(f => f.Feature).ToList());
             CollectionAssert.IsEmpty(EventListV1.Differences(composed, EventListV1.Reference, new string[0]), "each feature's events and owner are the reference's");
-            // - the v1 freeze holds three more, each its own block's: the profile's change, the unprompted outcomes, the researcher's mark
-            CollectionAssert.AreEquivalent(new[] { "profile", "unprompted", "study" },
+            // - the v1 freeze holds two more, each its own block's: the unprompted outcomes, the researcher's mark
+            CollectionAssert.AreEquivalent(new[] { "unprompted", "study" },
                 EventListV1.V1.Select(f => f.Feature).Except(composed.All.Select(f => f.Feature)).ToList());
         }
 

@@ -13,6 +13,7 @@ namespace TileStories.Editor
         {
             AppSaveSlices.ComposeStore();
             AppStudy.Compose();
+            AppProfileHost.Compose();
         }
     }
 }

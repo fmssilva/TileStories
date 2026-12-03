@@ -2333,91 +2333,99 @@ namespace TileStories.Editor.Tests
 
         // ---------------- Tier 3 group A: Reset Saved Card State and the Knowledge Check rows (_3.1 step 8A) ----------------
 
-        [UnityTest]
-        public IEnumerator ResetSavedCardState_ARealClick_ClearsThisWallsSavedState_AndOnlyThisWalls_NeverTheConfig()
+        // One of each slice's keys in the visitor's store: the five New visitor clears, the two it keeps
+        private static void PlantAVisitor(ICardStateStore store, CardLocalState card)
         {
+            card.SetAnswer("poi_1", "block_1", 0, 2);
+            card.MarkViewed("poi_1", "block_4");
+            store.Set(TileStories.Find.RecentSearchesManager.PREFS_KEY, "tower");
+            store.Set(ServicesSaveKeys.Sounds, "off");
+            store.Set(ServicesSaveKeys.ConsentAnswer, "no");
+            store.Set(ServicesSaveKeys.ProfilePrefix + "mode", "dark");
+            store.Set(ServicesSaveKeys.PacksPrefix + "planted", "1");
+            store.Set(ServicesSaveKeys.Adaptation, "off");
+        }
+
+        [UnityTest]
+        public IEnumerator ForgetTheVisitor_ARealClick_ClearsCardFindPrefsConsentAndProfile_KeepsPacksAndStudy_NeverTheConfig()
+        {
+            var store = DeviceStateStore.Current;
             string wall = "reset_test_" + Guid.NewGuid().ToString("N");
-            string otherWall = "reset_test_other_" + Guid.NewGuid().ToString("N");
-            var mine = new CardLocalState(DeviceStateStore.Current, wall);
-            var theirs = new CardLocalState(DeviceStateStore.Current, otherWall);
+            var mine = new CardLocalState(store, wall);
+            var theirs = new CardLocalState(store, "reset_test_other_" + Guid.NewGuid().ToString("N"));
             try
             {
-                mine.SetAnswer("poi_1", "block_1", 0, 2);
-                mine.SetVote("poi_1", "block_2", 5);
-                mine.MarkSeen("poi_1", "block_3");
-                // - step 11b: the contents ticks
-                mine.MarkViewed("poi_1", "block_4");
-                mine.MarkViewed("poi_1", "block_900");
+                PlantAVisitor(store, mine);
                 theirs.SetAnswer("poi_1", "block_1", 0, 1);
-                theirs.MarkViewed("poi_1", "block_4");
                 var config = TwoPoiConfig();
                 config.wall_id = wall;
                 _window = new PoiEditorWindowHost(config, "_showCardContainer");
                 OpenTab("card");
                 yield return _window.WaitForRepaint();
-                Assert.AreEqual(2, mine.Answer("poi_1", "block_1", 0), "precondition: this wall has saved state");
+                Assert.AreEqual(2, mine.Answer("poi_1", "block_1", 0), "precondition: the visitor has saved state");
                 Assert.IsFalse(_window.Unsaved, "drawing the row writes nothing");
 
                 _window.Click("Card state reset#0");
                 yield return _window.WaitForRepaint();
-                Assert.AreEqual(-1, mine.Answer("poi_1", "block_1", 0), "the answer is forgotten");
-                Assert.AreEqual(-1, mine.Vote("poi_1", "block_2"), "the vote too");
-                Assert.IsFalse(mine.Seen("poi_1", "block_3"), "and the revealed question");
-                Assert.IsFalse(mine.Viewed("poi_1", "block_4"), "and the contents tick");
-                Assert.IsFalse(mine.Viewed("poi_1", "block_900"), "the colon key's tick too");
-                Assert.AreEqual(0, mine.CountViewed(), "no tick of this wall is left");
-                Assert.AreEqual(1, theirs.Answer("poi_1", "block_1", 0), "another wall's saved state is untouched");
-                Assert.IsTrue(theirs.Viewed("poi_1", "block_4"), "another wall keeps its ticks");
-                Assert.IsFalse(_window.Unsaved, "a reset never changes the config");
+                Assert.AreEqual(-1, mine.Answer("poi_1", "block_1", 0), "card: the answer is forgotten");
+                Assert.IsFalse(mine.Viewed("poi_1", "block_4"), "card: and the contents tick");
+                Assert.AreEqual(-1, theirs.Answer("poi_1", "block_1", 0), "card: a visitor is forgotten on every wall");
+                Assert.IsFalse(store.TryGet(TileStories.Find.RecentSearchesManager.PREFS_KEY, out _), "find: the recent searches");
+                Assert.IsFalse(store.TryGet(ServicesSaveKeys.Sounds, out _), "prefs: the sound switch");
+                Assert.IsFalse(store.TryGet(ServicesSaveKeys.ConsentAnswer, out _), "consent: asked again");
+                Assert.IsFalse(store.TryGet(ServicesSaveKeys.ProfilePrefix + "mode", out _), "profile: the picked mode");
+                Assert.IsTrue(store.TryGet(ServicesSaveKeys.AnonymousId, out string id) && id != "", "a new anonymous id");
+                Assert.IsTrue(store.TryGet(ServicesSaveKeys.PacksPrefix + "planted", out _), "packs: a download is kept");
+                Assert.IsTrue(store.TryGet(ServicesSaveKeys.Adaptation, out string adapt) && adapt == "off", "study: the researcher's switch is kept");
+                Assert.IsFalse(_window.Unsaved, "a forget never changes the config");
                 Assert.AreEqual(wall, _window.Config.wall_id);
 
                 _window.Click("Card state reset#0");
                 yield return _window.WaitForRepaint();
-                Assert.AreEqual(1, theirs.Answer("poi_1", "block_1", 0), "a second click has nothing to clear and harms nothing");
+                Assert.IsTrue(store.TryGet(ServicesSaveKeys.PacksPrefix + "planted", out _), "a second click has nothing to clear and harms nothing");
             }
             finally
             {
-                mine.ResetAll();
-                theirs.ResetAll();
+                store.Remove(ServicesSaveKeys.PacksPrefix + "planted");
+                store.Remove(ServicesSaveKeys.Adaptation);
+                store.Remove(ServicesSaveKeys.AnonymousId);
             }
         }
 
         [Test]
-        public void ResetSavedCardState_ReturnsHowManyEntriesWentAndSaysItInAnotherNotice()
+        public void ForgetTheVisitor_ReturnsTheSlicesCleared_AndItsNoticeNamesWhatWentAndWhatStayed()
         {
-            string wall = "reset_test_" + Guid.NewGuid().ToString("N");
-            var state = new CardLocalState(DeviceStateStore.Current, wall);
+            var store = DeviceStateStore.Current;
+            var window = ScriptableObject.CreateInstance<POIEditorToolWindow>();
             try
             {
-                var config = TwoPoiConfig();
-                config.wall_id = wall;
-                var window = ScriptableObject.CreateInstance<POIEditorToolWindow>();
-                try
-                {
-                    typeof(POIEditorToolWindow).GetField("_config", Instance).SetValue(window, config);
-                    var reset = typeof(POIEditorToolWindow).GetMethod("ResetSavedCardState", Instance);
-                    Assert.AreEqual(0, (int)reset.Invoke(window, null), "nothing saved: nothing cleared");
-                    state.SetAnswer("poi_1", "block_1", 0, 1);
-                    state.SetAnswer("poi_1", "block_1", 1, 2);
-                    Assert.AreEqual(2, (int)reset.Invoke(window, null), "two saved answers cleared");
-                    StringAssert.Contains("2 saved entries", EditorNotice.PendingMessage);
-                    StringAssert.Contains("0 blocks ticked as read", EditorNotice.PendingMessage, "no tick among them");
-                    // - step 11b: the notice counts the ticks it cleared, apart from the rest
-                    state.SetAnswer("poi_1", "block_1", 0, 1);
-                    state.MarkViewed("poi_1", "block_2");
-                    state.MarkViewed("poi_1", "block_3");
-                    state.MarkViewed("poi_1", "block_900");
-                    Assert.AreEqual(4, (int)reset.Invoke(window, null), "an answer and three ticks cleared");
-                    StringAssert.Contains("4 saved entries", EditorNotice.PendingMessage);
-                    StringAssert.Contains("3 blocks ticked as read in a Contents block", EditorNotice.PendingMessage);
-                    Assert.AreEqual("Nothing was saved for this wall on this computer.", POIEditorToolWindow.CardStateResetMessage(0, 0));
-                    StringAssert.Contains("1 saved entry cleared", POIEditorToolWindow.CardStateResetMessage(1, 1));
-                    StringAssert.Contains("1 block ticked", POIEditorToolWindow.CardStateResetMessage(1, 1));
-                    EditorTextChecks.AssertAscii(POIEditorToolWindow.CardStateResetMessage(4, 3), "the reset notice");
-                }
-                finally { UnityEngine.Object.DestroyImmediate(window); }
+                typeof(POIEditorToolWindow).GetField("_config", Instance).SetValue(window, TwoPoiConfig());
+                PlantAVisitor(store, new CardLocalState(store, "reset_test_" + Guid.NewGuid().ToString("N")));
+                var cleared = window.ForgetVisitor();
+                CollectionAssert.AreEquivalent(new[] { "profile", "prefs", "consent", "card", "find" }, cleared, "the slices New visitor clears");
+                foreach (string slice in cleared) StringAssert.Contains(slice, EditorNotice.PendingMessage, "the notice names " + slice);
+                string keptPart = EditorNotice.PendingMessage.Substring(EditorNotice.PendingMessage.IndexOf("Kept:", StringComparison.Ordinal));
+                StringAssert.Contains("packs", keptPart);
+                StringAssert.Contains("study", keptPart);
+                Assert.IsFalse(store.TryGet(ServicesSaveKeys.ConsentAnswer, out _), "the same act as the click");
             }
-            finally { state.ResetAll(); }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(window);
+                store.Remove(ServicesSaveKeys.PacksPrefix + "planted");
+                store.Remove(ServicesSaveKeys.Adaptation);
+                store.Remove(ServicesSaveKeys.AnonymousId);
+            }
+        }
+
+        [Test]
+        public void ForgetTheVisitor_ItsWords_NameBothLists_SayTheConfigIsUntouched_InAscii()
+        {
+            string words = POIEditorToolWindow.ForgetVisitorMessage(new[] { "profile", "card" }, new[] { "packs" });
+            StringAssert.Contains("Cleared on this computer, for every wall: profile, card.", words);
+            StringAssert.Contains("Kept: packs.", words);
+            StringAssert.Contains("The wall's data is untouched", words);
+            EditorTextChecks.AssertAscii(words, "the forget notice");
         }
 
         [Test]

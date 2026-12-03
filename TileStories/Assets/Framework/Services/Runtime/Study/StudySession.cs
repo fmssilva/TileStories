@@ -28,6 +28,11 @@ namespace TileStories.Services
         // The profile's fields of every event, set by their owners: the card's shown language, the look (style and mode)
         public string Lang = "";
         public Func<string> Look;
+        // The resolved profile's options (the session start's audience, depth and style), set by the composition
+        public Func<ProfileOptions> Profile;
+
+        // Raised after the researcher's adaptation switch was set (the profile service resolves again)
+        public event Action AdaptationChanged;
 
         // Raised after the consent was answered (the crash recorder starts at a Yes; the panel redraws)
         public event Action<ConsentAnswer> Answered;
@@ -68,7 +73,11 @@ namespace TileStories.Services
         public bool Adaptation
         {
             get => Read(ServicesSaveKeys.Adaptation) != Off;
-            set => _store().Set(ServicesSaveKeys.Adaptation, value ? "on" : Off);
+            set
+            {
+                _store().Set(ServicesSaveKeys.Adaptation, value ? "on" : Off);
+                AdaptationChanged?.Invoke();
+            }
         }
 
         // The study's condition ("" until the researcher's tools set one)
@@ -94,7 +103,8 @@ namespace TileStories.Services
                 store.Set(ServicesSaveKeys.Session, SessionIdRule.New(_random));
                 store.Set(ServicesSaveKeys.SessionStarted, _now().Ticks.ToString(CultureInfo.InvariantCulture));
                 Log("app", "consent", StudyEventRule.ConsentWhat(who));
-                Log("session", "start", StudyEventRule.StartWhat("", "", Look?.Invoke() ?? "", Lang));
+                var profile = Profile?.Invoke();
+                Log("session", "start", StudyEventRule.StartWhat(profile?.Audience, profile?.Length, profile?.Style ?? Look?.Invoke(), Lang));
             }
             Answered?.Invoke(ConsentAnswer.Yes);
         }

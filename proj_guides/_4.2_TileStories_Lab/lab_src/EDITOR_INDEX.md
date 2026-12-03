@@ -107,15 +107,15 @@ No tag means every depth and every audience.
 
 ## 4 · The tree
 
-Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 98 nodes, 705 rows (603 decided, 33 Unity-only, 69 later; 16 item lists). Nodes shown: 20 built, 12 built (part), 57 planned, 6 later, 3 LAB.
+Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 98 nodes, 705 rows (603 decided, 33 Unity-only, 69 later; 16 item lists). Nodes shown: 20 built, 13 built (part), 56 planned, 6 later, 3 LAB.
 Status: **decided** = settled in the Lab (data shape, rows, flow, look, Unity path): build it as written; **Unity-only** = Unity holds it already or builds it its own way (no Lab design: drawn locked or absent in the Lab); **later** = Unity backlog: not designed in the Lab; its block says when. A row's **Part** is the id of the hand-written part that draws it (§5.8).
 Shown: **built** = every part is drawn in Unity (a drawer, or a live row of the index); built (part): some are; **planned** = decided, waits for its milestone; **later** = designed in the Lab round before its milestone; **LAB** = only the Lab draws it; **generated** = a node's and a tab's `shown` is written by render_index.py from the C# sources (the [EditorPart] and [EditorRow] ids, the rows with a `field`), never typed; --check fails on a stale value; EditorShownRule is its twin in C#. The Editor dims every part without a registered drawer and shows its milestone as a chip; EditorPartRegistry fails a part whose block is in BuiltBlocks without a drawer.
 Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2's step 0, the design system; M2a · M2b · M2c = M2's three rounds); LAB = never built; none = no Unity part. A node or tab over several milestones lists them ("M1 · M12"); its parts and rows carry their own.
 
 ### 4.0 · The tree at a glance
 
-- **0 · Editor tools**: 0.1 Editing (M1, built) · 0.2 The scope bar (M2, planned) · 0.4 Preview (M2, planned) · 0.6 Editor navigation (M1, built) · 0.3 Profile differences (M14, later) · 0.5 The Scene view (M1, built) · 0.7 Unity's developer chrome (M1, built) · 0.8 The assistant's panel (M14, later)
-- **1 · App**: 1.1 Profiles (M2, planned) · 1.2 Design system (M2.0, built) [1.2.1 Looks (M2.0, built) · 1.2.2 Tokens (M2.0, built) · 1.2.3 Primitives (M2.0, built) · 1.2.4 Components (M2.0, built) · 1.2.5 Motion (M2.0, built) · 1.2.6 Lab tools (none, LAB)] · 1.3 Screens (M2.0, built (part)) [1.3.1 Actions (M2.0, built) · 1.3.2 Start and first run (M2a, planned) · 1.3.3 Settings and You (M2.0 · M2, planned) · 1.3.4 Main AR screen (M2, planned) · 1.3.6 Explore and Today's city (M2 · M9, planned) · 1.3.7 Find (M10, built (part))] · 1.4 Sound and haptics (M2, built (part)) · 1.5 Policy (M2, built (part)) · 1.6 On every wall (M14, later) · 1.7 Feedback (M2 · M13, built) · 1.8 Together (M8, planned) · 1.9 After the visit (M11, planned) [1.9.1 What next? (M11, planned) · 1.9.2 Capture and share (M11, planned) · 1.9.3 Album (M11, planned)]
+- **0 · Editor tools**: 0.1 Editing (M1, built) · 0.2 The scope bar (M2a2, planned) · 0.4 Preview (M2, planned) · 0.6 Editor navigation (M1, built) · 0.3 Profile differences (M14, later) · 0.5 The Scene view (M1, built) · 0.7 Unity's developer chrome (M1, built) · 0.8 The assistant's panel (M14, later)
+- **1 · App**: 1.1 Profiles (M2a2, planned) · 1.2 Design system (M2.0, built) [1.2.1 Looks (M2.0, built) · 1.2.2 Tokens (M2.0, built) · 1.2.3 Primitives (M2.0, built) · 1.2.4 Components (M2.0, built) · 1.2.5 Motion (M2.0, built) · 1.2.6 Lab tools (none, LAB)] · 1.3 Screens (M2.0, built (part)) [1.3.1 Actions (M2.0, built) · 1.3.2 Start and first run (M2a, planned) · 1.3.3 Settings and You (M2.0 · M2, built (part)) · 1.3.4 Main AR screen (M2, planned) · 1.3.6 Explore and Today's city (M2 · M9, planned) · 1.3.7 Find (M10, built (part))] · 1.4 Sound and haptics (M2, built (part)) · 1.5 Policy (M2, built (part)) · 1.6 On every wall (M14, later) · 1.7 Feedback (M2 · M13, built) · 1.8 Together (M8, planned) · 1.9 After the visit (M11, planned) [1.9.1 What next? (M11, planned) · 1.9.2 Capture and share (M11, planned) · 1.9.3 Album (M11, planned)]
 - **2 · Marker Config**: 2.1 Categories (M3, built) · 2.2 Hierarchy Levels (M3, built (part)) · 2.3 Labels and tags (M3, built (part)) · 2.4 Markers (M3, built (part)) · 2.5 Orientation · LOD · Zoom · Displacement (M3, built) · 2.7 On tap (M3, planned)
 - **3 · Places**: 3.1 The wall (M3, built (part)) [3.1.1 Identity and theme (M3, planned) · 3.1.2 Tracking (M3, planned) · 3.1.3 Standing (M3, planned) · 3.1.4 The wall's time (M4, built) · 3.1.5 On the wall (M3, planned) · 3.1.6 Questions (M7, planned) · 3.1.7 Georeference (M9, planned)] · 3.2 A zone (M3, planned) · 3.3 A POI (M3, built (part)) [3.3.1 Identity (M3, planned) · 3.3.2 Position and shape (M3, planned) · 3.3.3 Marker look (M3, planned) · 3.3.4 Media (M3, planned) · 3.3.5 On the wall (M3, planned) · 3.3.6 Card (M3 · M6 · M12, planned) · 3.3.7 Guide script (M5, planned)]
 - **4 · Detail Card**: 4.1 Card (M1 · M12, built (part)) · 4.2 Sections (M1 · M12, built) · 4.3 Blocks (M1 · M12, built (part)) · 4.4 Motion and card effects (M12, planned) · 4.5 Templates (M1 · M12, built (part)) · 4.6 Card Controls (M1 · M2.0 · M12, built) · 4.7 See it as (M12, planned) · 4.8 Test (none, LAB)
@@ -174,7 +174,7 @@ How an edit is kept and undone, and which wall is open.
 
 Five dimensions, fixed, in this order; every Editor edit lands in the cell of the bar's options (§1.4). The bar is Editor state, never saved with the wall; it opens on the visitor's defaults.
 
-- **Scope:** Editor · **Owner:** The Editor (POI Editor) · **Status:** decided · **Block:** M2 · **Shown:** planned
+- **Scope:** Editor · **Owner:** The Editor (POI Editor) · **Status:** decided · **Block:** M2a2 · **Shown:** planned
 - **Data:** `ui.scopeSettings`, `ui.scopeFill`, `ui.wordOther`, `ui.scopeHold`, `P.profile`
 - **Parts, in order:** `tools:scope` The scope bar (Lab: `editor/kit.js`)
 - **Unity:** a toolbar on the POI Editor window; its preferences in EditorPrefs; ScopeDimensions asset; ProfileValues service
@@ -339,7 +339,7 @@ The theme Unity holds (Theme.default) and the profiles a visitor picks: every sc
 
 Definition rows, never scoped by the bar ("Defines every audience"). What an audience or a depth changes elsewhere is that field's own cells, at its home (§1.4).
 
-- **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** M2 · **Shown:** planned
+- **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** M2a2 · **Shown:** planned
 - **Data:** `D.app.audiences`, `D.app.times`, `D.app.depth`, `D.app.defaultAudience`, `D.app.defaultLength`
 - **Parts, in order:** `ap:prof` Profiles · `ap:defaults` The visitor's defaults · `s8look` Audience · `ap:time` Depth
 - **Unity:** AudienceSettings, TimeSettings (ScopeDimensions' owners), each option's Traits record; config.json app settings
@@ -511,7 +511,7 @@ A part one screen alone uses stays on that screen's node (1.3); the card's own p
 
 Each screen's options sit inside the element they configure. On tap also defines its looks [D].
 
-- **Scope:** App · **Owner:** Screens and the phone · **Status:** decided · **Block:** M2.0 · **Shown:** built (part) 2 of 20
+- **Scope:** App · **Owner:** Screens and the phone · **Status:** decided · **Block:** M2.0 · **Shown:** built (part) 3 of 20
 - **Unity:** Runtime/UI/Screen (UI Toolkit screens)
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
 - **Never owns:** the first run's options (→ 1.1, 8.2, 8.1); the mascot's look and tips (→ 7.1, 7.4); tag looks (→ 2.3); the finding parts (→ 1.3.7); the Mini player itself (→ 4.1); the medals (→ 6.2); what an entry opens (→ Experiences, Places)
@@ -562,7 +562,7 @@ One registry: a domain registers its actions; every item list picks from it by s
 
 *what Settings shows (each switched in its element), its areas and words, and You*
 
-- **Scope:** App · **Owner:** Screens and the phone · **Status:** decided · **Block:** M2.0 · M2 · **Shown:** planned
+- **Scope:** App · **Owner:** Screens and the phone · **Status:** decided · **Block:** M2.0 · M2 · **Shown:** built (part) 1 of 7
 - **Data:** `D.app.settings`, `D.app.you`
 - **Parts, in order:** `ap:set` Settings shows (Lab: `ap:set`, `n:setyou`) · `s8set` Audience in Settings · `s5settings` Settings panel · `set:help` Help and about (M2a1) · `ap:you` You (M2) · `set:downloads` Downloads (M2) · `set:ambience` Sound of the place (M2)
 - **Unity:** Runtime/UI/Screen (UI Toolkit screens)
@@ -589,13 +589,13 @@ One registry: a domain registers its actions; every item list picks from it by s
 | › **Sound and motion › Sounds · Vibration** | decided |  | `s5settings` | The visitor's two switches: Sounds mutes the cues, the scenes and the place's sound, never the guide or the vibration; Vibration mutes the haptics. Offered when the app plays sounds or haptics (1.4). |
 | › › Sounds | decided | `P.vis.sounds` | `s5settings` | The visitor's switch: mutes the cues, the scenes and the place's sound. *options On · Off; default true.* |
 | › › Vibration | decided | `P.vis.vibration` | `s5settings` | The visitor's switch: mutes the haptics. *options On · Off; default true.* |
-| › Help and about | decided | `D.app.settings.help` | `set:help` | Visitor may change it: Settings offers the first pages again. *options Yes · No; default true.* |
 | › On the wall › Wall mini-map | decided | `P.prefs.minimap` | `ap:set` | The visitor's mini-map: Auto (the strip during a route, the mini-map where Find places it) · Always · Off. *options Auto · Always · Off; default "auto".* |
 | › On the wall › Names on the wall | decided | `P.prefs.labels` | `ap:set` | The visitor's names on the places: On · Off. *options On · Off; default true.* |
 | › On the wall › Arrows to places off the screen | decided | `P.prefs.pointers` | `ap:set` | The visitor's arrows: On · Off. *options On · Off; default true.* |
 | › On the wall › Life on the tiles | decided | `P.prefs.life` | `ap:set` | The visitor's Wall Life: On · Off. *options On · Off; default true.* |
-| › Help and about › New visitor (button) | decided |  | `set:help` | The visitor starts again: one confirm, then every saved slice but the downloads is cleared, with a new anonymous id and consent asked again. The researcher's Forget does the same. |
-| › What the app remembers (read only) | decided |  | `set:help` | Read only, one line a slice of the visitor's saved state: its owner and whether New visitor clears or keeps it; the visit's own memory is never saved. *source SaveSliceRegistry.* |
+| Help and about | decided | `D.app.settings.help` | `set:help` | Visitor may change it: Settings offers the first pages again. *options Yes · No; default true.* |
+| Help and about › New visitor (button) | decided |  | `set:help` | The visitor starts again: one confirm, then every saved slice but the downloads is cleared, with a new anonymous id and consent asked again. The researcher's Forget does the same. |
+| What the app remembers (read only) | decided |  | `set:help` | Read only, one line a slice of the visitor's saved state: its owner and whether New visitor clears or keeps it; the visit's own memory is never saved. *source SaveSliceRegistry.* |
 
 ##### 1.3.4 · Main AR screen [D]
 

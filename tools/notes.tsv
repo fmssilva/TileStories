@@ -425,6 +425,7 @@ TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Themes/Theme
 TileStories/Assets/Framework/Services/Runtime/Rules	pure Services rules, one sub-folder per feature
 TileStories/Assets/Framework/Services/Runtime/Saves	the visitor's save store: the slice file store, the memory store, DeviceStateStore, New visitor
 TileStories/Assets/Framework/Services/Runtime/Study	the study's session, its file sink, the metrics port, the sampler, the version, the export port
+TileStories/Assets/Framework/Services/Runtime/Profile	The visitor's profile service, the app's one (AppProfile) and the device appearance port
 TileStories/Assets/Framework/Services/Runtime/Rules/Study	pure rules: the session id, the declared event list, the session file's line, what Export shares
 TileStories/Assets/Framework/Services/Runtime/Rules/Saves	pure rules: the save slices' registry, New visitor's plan, a slice file's version
 TileStories/Assets/Framework/Services/Runtime/Rules/Unprompted	pure rules: the one manager of everything unprompted (wired with its block)

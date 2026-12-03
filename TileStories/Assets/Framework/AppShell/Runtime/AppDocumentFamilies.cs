@@ -15,6 +15,7 @@ namespace TileStories.AppShell
             var families = new WallDocumentFamilyRegistry();
             WallRegistrations.Register(families);
             WallTimeRegistrations.Register(families);
+            AppShellRegistrations.Register(families);
             return families;
         }
     }

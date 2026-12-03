@@ -63,8 +63,8 @@ namespace TileStories.Editor.Tests
         public void EveryDomainsDocumentFamilies_AreInAppDocumentFamiliesBuild()
         {
             var registers = Registers<WallDocumentFamilyRegistry>(SourceRoots.RuntimeAssemblies(), "Registrations");
-            CollectionAssert.IsSubsetOf(new[] { "WallRegistrations", "WallTimeRegistrations" }, registers.Select(r => r.Owner).ToList(),
-                "precondition: Wall's and WallTime's registrations were found");
+            CollectionAssert.IsSubsetOf(new[] { "WallRegistrations", "WallTimeRegistrations", "AppShellRegistrations" }, registers.Select(r => r.Owner).ToList(),
+                "precondition: Wall's, WallTime's and AppShell's registrations were found");
             var missing = NotComposed(registers, () => new WallDocumentFamilyRegistry(), FamilyIds, FamilyIds(AppDocumentFamilies.Build()));
             CollectionAssert.IsEmpty(missing, "a domain registers document families AppDocumentFamilies.Build never calls: add its line there");
         }
@@ -91,6 +91,21 @@ namespace TileStories.Editor.Tests
                 registers.Select(r => r.Owner).ToList(), "precondition: the four owners' registrations were found");
             var missing = NotComposed(registers, () => new MetricEventList(), EventFeatures, EventFeatures(AppMetricEvents.Build()));
             CollectionAssert.IsEmpty(missing, "a domain registers metric events AppMetricEvents.Build never calls: add its Register line there");
+        }
+
+        private sealed class PlantedRecord { }
+
+        // A handed-in document family nobody composes is named; the app's own (app/profiles.json) is composed
+        [Test]
+        public void APlantedDocumentFamilyNobodyComposes_Fails()
+        {
+            var planted = new List<(string, Action<WallDocumentFamilyRegistry>)>
+            {
+                ("AppShellRegistrations", r => AppShellRegistrations.Register(r)),
+                ("GeoRegistrations", r => r.Add(new WallDocumentFamily<PlantedRecord>("geo", "geo.json", 1, "Geo", WallDocumentScope.Wall))),
+            };
+            CollectionAssert.AreEqual(new[] { "GeoRegistrations: geo" },
+                NotComposed(planted, () => new WallDocumentFamilyRegistry(), FamilyIds, FamilyIds(AppDocumentFamilies.Build())));
         }
 
         // A handed-in feature nobody composes is named
