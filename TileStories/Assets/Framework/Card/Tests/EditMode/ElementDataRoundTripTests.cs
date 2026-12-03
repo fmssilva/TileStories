@@ -39,8 +39,8 @@ namespace TileStories.Editor.Tests
                     _ = BlockSurfaces.OverrideOf(block, ElementOptions.ComponentOpenRow).IsOn;
                     _ = ElementPreviewRule.Of(scope, ElementRegistry.Shared);
                     _ = ElementValidation.Of(scope, ElementRegistry.Shared);
-                    _ = ReadingTimeRule.Minutes(kind, block, 0f);
-                    _ = BlockSummaryRule.FirstWords(block, kind, "en", "en");
+                    _ = ReadingTimeRule.Minutes(kind, block, 0f, new WordAt("en", "expert"));
+                    _ = BlockSummaryRule.FirstWords(block, kind, new WordAt("en", "expert"));
                     blocks++;
                 }
             Assert.Greater(blocks, 90, "precondition: the shipped wall's blocks were all read (97 at the time of writing)");
@@ -62,8 +62,8 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(BlockSurfaces.OverrideOf(block, ElementOptions.ComponentOpenRow).IsOn);
             Assert.AreEqual(ElementOptions.EmphasisPlain, BlockSurfaces.OverrideOf(block, ElementOptions.ComponentOpenRow).Emphasis);
             Assert.AreEqual(0, BlockSurfaces.RowsToValidate(block, kind));
-            Assert.AreEqual(0, ElementRules.Minutes(scope, ElementRegistry.Shared, "en", "en"));
-            Assert.AreEqual("", ElementRules.FirstWords(scope, ElementRegistry.Shared, "en", "en"));
+            Assert.AreEqual(0, ElementRules.Minutes(scope, ElementRegistry.Shared, new WordAt("en", "expert")));
+            Assert.AreEqual("", ElementRules.FirstWords(scope, ElementRegistry.Shared, new WordAt("en", "expert")));
             Assert.AreEqual(0, ElementPreviewRule.Of(scope, ElementRegistry.Shared).Entries.Count);
             Assert.AreEqual(0, ElementValidation.Of(scope, ElementRegistry.Shared).Count);
             Assert.AreEqual(0, block.fields.Count, "reading wrote nothing into the block");
@@ -110,7 +110,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(7, BlockSurfaces.MinutesSetByHand(block));
             var openRow = BlockSurfaces.OverrideOf(block, ElementOptions.ComponentOpenRow);
             Assert.IsTrue(openRow.IsOn);
-            Assert.AreEqual("Ler a história", openRow.Words("pt", "en"));
+            Assert.AreEqual("Ler a história", openRow.Words(new WordAt("pt", "expert")));
             Assert.AreEqual(ElementOptions.EmphasisShine, openRow.Emphasis);
             Assert.AreEqual(10, BlockSurfaces.RowsToValidate(block, s.Kind), "8 Page rows (Title and Carousel validated: 6 left) + 4 Preview rows (none validated)");
         }
@@ -146,7 +146,7 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(copy.Validated, "a duplicated row starts to be validated again (R14.8)");
             Assert.AreEqual(s.Carousel.Kind, copy.Kind);
             Assert.AreEqual(s.Carousel.Media.Select(m => m.Asset), copy.Media.Select(m => m.Asset));
-            Assert.AreEqual(s.Carousel.Media.Select(m => m.Caption("pt", "en")), copy.Media.Select(m => m.Caption("pt", "en")));
+            Assert.AreEqual(s.Carousel.Media.Select(m => m.Caption(new WordAt("pt", "expert"))), copy.Media.Select(m => m.Caption(new WordAt("pt", "expert"))));
             // - a copy, not a shared list: changing the copy leaves the original alone
             copy.Media[0].Data.text[0].value = "changed";
             Assert.AreNotEqual("changed", s.Carousel.Media[0].Data.text[0].value);
@@ -154,8 +154,8 @@ namespace TileStories.Editor.Tests
 
         private static ElementKindDefinition Element(string key) => ElementRegistry.Shared.TryGet(key, out var e) ? e : null;
 
-        private static List<LocalizedEntry> Entries(params (string lang, string value)[] texts) =>
-            texts.Select(t => new LocalizedEntry { lang = t.lang, value = t.value }).ToList();
+        private static List<ScopeCell> Entries(params (string lang, string value)[] texts) =>
+            texts.Select(t => new ScopeCell(t.lang, t.value)).ToList();
 
         // Row by row through the typed accessors: identity, kind, reference, motion, tap, Validated, every sub-field, every media item
         private static void AssertSameRows(IReadOnlyList<BlockItemData> expected, IReadOnlyList<BlockItemData> actual)
@@ -185,7 +185,7 @@ namespace TileStories.Editor.Tests
                     Assert.AreEqual(ef.value, af.value, at + " " + ef.key);
                     Assert.AreEqual(ef.asset, af.asset, at + " " + ef.key);
                     Assert.AreEqual(ef.flag, af.flag, at + " " + ef.key);
-                    Assert.AreEqual(ef.text.Select(t => t.lang + "=" + t.value), af.text.Select(t => t.lang + "=" + t.value), at + " " + ef.key);
+                    Assert.AreEqual(ef.text.Select(t => t.key + "=" + t.value), af.text.Select(t => t.key + "=" + t.value), at + " " + ef.key);
                 }
                 Assert.AreEqual(e.Media.Select(m => m.Asset + "|" + m.Credit), a.Media.Select(m => m.Asset + "|" + m.Credit), at + ": media");
             }

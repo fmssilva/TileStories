@@ -5,6 +5,7 @@ using UnityEngine;
 using TileStories.Tests;
 using TileStories.Card;
 using TileStories.Data;
+using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
@@ -58,7 +59,7 @@ namespace TileStories.Editor.Tests
             var opens = new System.Collections.Generic.List<(string Block, int Pin, string Target)>();
             foreach (var block in lamp.card.blocks.Where(b => b.kind == BuiltInBlocks.HotspotImageKind))
             {
-                var read = new BlockFieldReader(block, "en", "en");
+                var read = new BlockFieldReader(block, new WordAt("en", "expert"));
                 var pins = read.Items(BuiltInBlocks.HotspotItemsField);
                 for (int i = 0; i < pins.Count; i++)
                 {

@@ -450,7 +450,6 @@ TileStories/Assets/Framework/Services/Runtime/Ui/Theme/Generated/Theme.default.u
 TileStories/Assets/Framework/Services/Runtime/Ui/TileStories.Services.Ui.asmdef	the shared UI's assembly: references Services, LookKit and TextMesh Pro
 TileStories/Assets/Framework/Services/Runtime/Web	UrlOpener: the app's URL opener
 TileStories/Assets/Framework/Services/Runtime/Words	the interface's words at run time: the word table (wall over framework), the app's reader, the word files' list asset, the card's bound reader
-TileStories/Assets/Framework/Services/Runtime/Words/LocalizedEntry.cs	the record of one language's text of a localized field (lang + value): every localized field of the wall's data
 TileStories/Assets/Framework/Services/Tests	the shared services' tests
 TileStories/Assets/Framework/Services/Tests/EditMode	EditMode (TileStories.Editor.Tests by .asmref): words, media, audio, saves, speech, theme and fonts
 TileStories/Assets/Framework/Services/Tests/EditMode/AudioRulesTests.cs	VttRule (parse + CueAt lookup, cues with gaps), AudioSpeedRule (options + cycling), AudioTimeRule (time text, seek clamp), AudioSwitchRule

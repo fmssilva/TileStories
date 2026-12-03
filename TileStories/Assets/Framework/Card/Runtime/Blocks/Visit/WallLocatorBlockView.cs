@@ -148,7 +148,7 @@ namespace TileStories.Card
             SelfShare = self >= 0 ? ShareOf(_places.Along[self]) : -1f;
             Self.style.display = self >= 0 ? DisplayStyle.Flex : DisplayStyle.None;
             Self.style.left = Length.Percent(Mathf.Max(0f, SelfShare) * 100f);
-            SelfTitle.text = BlockStackBuilder.CardTitleOf(context.Poi, context.Language, context.FallbackLanguage);
+            SelfTitle.text = BlockStackBuilder.CardTitleOf(context.Poi, context.At);
             YouLabel.text = context.Strings?.Get(CardStrings.Keys.WallLocatorYou) ?? "";
             PlaceViewer();
             // - the visitor walks: the mark follows while the block is shown
@@ -180,8 +180,8 @@ namespace TileStories.Card
             var (left, right) = _places.NeighboursOf(selfId);
             LeftPoiId = left?.id;
             RightPoiId = right?.id;
-            LeftTitle.text = BlockStackBuilder.CardTitleOf(left, context.Language, context.FallbackLanguage);
-            RightTitle.text = BlockStackBuilder.CardTitleOf(right, context.Language, context.FallbackLanguage);
+            LeftTitle.text = BlockStackBuilder.CardTitleOf(left, context.At);
+            RightTitle.text = BlockStackBuilder.CardTitleOf(right, context.At);
             // - visibility, not display: a missing side keeps its half, so the other stays on its own side
             Left.style.visibility = left != null ? Visibility.Visible : Visibility.Hidden;
             Right.style.visibility = right != null ? Visibility.Visible : Visibility.Hidden;

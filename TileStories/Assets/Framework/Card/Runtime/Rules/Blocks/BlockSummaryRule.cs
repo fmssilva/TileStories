@@ -1,26 +1,27 @@
 using System.Collections.Generic;
 using TileStories.Data;
+using TileStories.Services;
 
 namespace TileStories.Card
 {
     // What a block says about itself in one line (_3.1 step 15.1, moved from the Editor at _3.2 step 12), pure: its Heading, else the first
-    // words it holds -- a text field in the kind's order, an Items field's first row included -- read in `language` (then `fallback`, then any
-    // language that has words: BlockFieldReader.Pick). Glossary marks read as their shown words, line breaks and runs of spaces as one space.
+    // words it holds -- a text field in the kind's order, an Items field's first row included -- read at one language and audience (WordAt:
+    // no other language stands in). Glossary marks read as their shown words, line breaks and runs of spaces as one space.
     // "" for a block with no words at all. The Editor's Card Content rows and BlockRef popups read it in the wall's first language; the
     // card's compact row (CompactRowRule) in the language the card speaks. A composed kind's Page reads its rows (ElementRules.FirstWords,
     // _3.3 R14.3); its Preview surface fields are never its summary (an Open Row's words describe the button, not the block).
     public static class BlockSummaryRule
     {
-        public static string FirstWords(BlockInstanceData block, BlockKindDefinition definition, string language, string fallback)
+        public static string FirstWords(BlockInstanceData block, BlockKindDefinition definition, WordAt at)
         {
             if (block == null || definition == null) return "";
-            var read = new BlockFieldReader(block, language, fallback);
+            var read = new BlockFieldReader(block, at);
             foreach (var field in definition.Fields)
             {
                 if (Contains(BlockSurfaces.FieldKeys, field.Key)) continue;
                 if (field.Type == BlockFieldType.Elements)
                 {
-                    string words = ElementRules.FirstWords(new ElementScope(block, definition, null, null, null), ElementRegistry.Shared, language, fallback);
+                    string words = ElementRules.FirstWords(new ElementScope(block, definition, null, null, null), ElementRegistry.Shared, at);
                     if (words.Length > 0) return words;
                 }
                 else if (IsTextField(field))

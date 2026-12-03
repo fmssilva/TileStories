@@ -55,7 +55,7 @@ namespace TileStories.Card
         private void Show()
         {
             ElementStyle.Apply(this, _row, _context);
-            string words = new BlockFieldReader(null, _context.Language, _context.Fallback).ItemText(_row.Data, BuiltInElements.TextField);
+            string words = new BlockFieldReader(null, _context.At).ItemText(_row.Data, BuiltInElements.TextField);
             Text.Leading = _leading;
             Text.Bind(GlossaryMarkup.Paragraphs(words), _context.Block?.Glossary,
                 HasDropCap ? CardTextView.FirstParagraph.DropCapFlow : CardTextView.FirstParagraph.Normal);

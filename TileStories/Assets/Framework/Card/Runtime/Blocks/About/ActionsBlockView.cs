@@ -45,7 +45,7 @@ namespace TileStories.Card
             _host = context.Host;
             _variantClass = "card-actions--" + context.Variant;
             Root.AddToClassList(_variantClass);
-            var read = new BlockFieldReader(instance, context.Language, context.FallbackLanguage);
+            var read = new BlockFieldReader(instance, context.At);
             // - an Open Block row is drawn only when the card can scroll to its target (the sheet's JumpTargets): never a dead button
             foreach (var button in ActionsRule.Buttons(read, context.Variant, context.JumpTargets))
             {
@@ -53,7 +53,7 @@ namespace TileStories.Card
                 action.Kind = button.Action;
                 action.Target = button.Target;
                 // - a row with no words of its own reads its action's card text (Open Block: its target's heading first)
-                action.Label.text = ActionsRule.Words(button, context.Poi, context.Language, context.FallbackLanguage, context.Strings);
+                action.Label.text = ActionsRule.Words(button, context.Poi, context.At, context.Strings);
                 CardIcons.SetKey(action.Icon, button.Action);
                 // - the pill row wears the card's one pill shape (CardParts.uss), shared with story_chapters' buttons
                 action.Button.EnableInClassList("card-pill", context.Variant == BuiltInBlocks.ActionsPillRow);

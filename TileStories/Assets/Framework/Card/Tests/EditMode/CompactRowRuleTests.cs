@@ -37,10 +37,10 @@ namespace TileStories.Editor.Tests
         private CardStrings Strings(string language) => new(_table, language);
 
         private CompactRowRule.Row Row(string key, string language) =>
-            CompactRowRule.Of(Entry(key), BlockRegistry.Shared, language, "en", Strings(language).Get);
+            CompactRowRule.Of(Entry(key), BlockRegistry.Shared, new WordAt(language, "expert"), Strings(language).Get);
 
         private static BlockFieldValue Text(string key, params (string lang, string value)[] texts) =>
-            new() { key = key, text = texts.Select(t => new LocalizedEntry { lang = t.lang, value = t.value }).ToList() };
+            new() { key = key, text = texts.Select(t => new ScopeCell(t.lang, t.value)).ToList() };
 
         // ---------------- the one-line summary (moved from the Editor) ----------------
 
@@ -50,22 +50,22 @@ namespace TileStories.Editor.Tests
             var headed = new BlockInstanceData { kind = BuiltInBlocks.RichTextKind };
             headed.fields.Add(Text(BlockKindDefinition.HeadingField, ("pt", "Antes da reconstrução"), ("en", "Before the earthquake")));
             headed.fields.Add(Text(BuiltInBlocks.RichTextBodyField, ("en", "The tiles were made in Lisbon.")));
-            Assert.AreEqual("Before the earthquake", BlockSummaryRule.FirstWords(headed, BuiltInBlocks.RichText, "en", "en"), "the heading, in the language asked");
-            Assert.AreEqual("Antes da reconstrução", BlockSummaryRule.FirstWords(headed, BuiltInBlocks.RichText, "pt", "en"), "Portuguese with its real letters");
-            Assert.AreEqual("Before the earthquake", BlockSummaryRule.FirstWords(headed, BuiltInBlocks.RichText, "es", "en"), "a language it lacks: the fallback's");
+            Assert.AreEqual("Before the earthquake", BlockSummaryRule.FirstWords(headed, BuiltInBlocks.RichText, new WordAt("en", "expert")), "the heading, in the language asked");
+            Assert.AreEqual("Antes da reconstrução", BlockSummaryRule.FirstWords(headed, BuiltInBlocks.RichText, new WordAt("pt", "expert")), "Portuguese with its real letters");
+            Assert.AreEqual("", BlockSummaryRule.FirstWords(headed, BuiltInBlocks.RichText, new WordAt("es", "expert")), "a language it lacks: nothing (no other language stands in)");
 
             var body = new BlockInstanceData { kind = BuiltInBlocks.RichTextKind };
             body.fields.Add(Text(BuiltInBlocks.RichTextBodyField, ("en", "The [[azulejo|azulejos]] were\nmade   in Lisbon.\n\nSecond paragraph.")));
-            Assert.AreEqual("The azulejo were made in Lisbon. Second paragraph.", BlockSummaryRule.FirstWords(body, BuiltInBlocks.RichText, "en", "en"),
+            Assert.AreEqual("The azulejo were made in Lisbon. Second paragraph.", BlockSummaryRule.FirstWords(body, BuiltInBlocks.RichText, new WordAt("en", "expert")),
                 "no heading: its first words, the glossary mark as the visitor reads it, on one line");
 
             var facts = new BlockInstanceData { kind = BuiltInBlocks.QuickFactsKind };
             var row = new BlockItemData();
-            row.fields.Add(new BlockItemFieldValue { key = BuiltInBlocks.QuickFactsLabelField, text = new List<LocalizedEntry> { new() { lang = "en", value = "Built" } } });
+            row.fields.Add(new BlockItemFieldValue { key = BuiltInBlocks.QuickFactsLabelField, text = new List<ScopeCell> { new ScopeCell("en", "Built") } });
             facts.fields.Add(new BlockFieldValue { key = BuiltInBlocks.QuickFactsItemsField, items = { row } });
-            Assert.AreEqual("Built", BlockSummaryRule.FirstWords(facts, BuiltInBlocks.QuickFacts, "en", "en"), "words only in rows: the first row's");
+            Assert.AreEqual("Built", BlockSummaryRule.FirstWords(facts, BuiltInBlocks.QuickFacts, new WordAt("en", "expert")), "words only in rows: the first row's");
 
-            Assert.AreEqual("", BlockSummaryRule.FirstWords(new BlockInstanceData { kind = BuiltInBlocks.ShowOnWallKind }, BuiltInBlocks.ShowOnWall, "en", "en"),
+            Assert.AreEqual("", BlockSummaryRule.FirstWords(new BlockInstanceData { kind = BuiltInBlocks.ShowOnWallKind }, BuiltInBlocks.ShowOnWall, new WordAt("en", "expert")),
                 "a block with no words says nothing");
         }
 
@@ -99,7 +99,7 @@ namespace TileStories.Editor.Tests
 
             // - no heading, no default: the block's first words, exactly the Editor's summary of it
             var funFact = Entry("block_9");
-            string first = BlockSummaryRule.FirstWords(funFact.Instance, funFact.Definition, "en", "en");
+            string first = BlockSummaryRule.FirstWords(funFact.Instance, funFact.Definition, new WordAt("en", "expert"));
             Assert.Greater(first.Length, 0, "precondition: The Lamp's first fun fact has words");
             Assert.AreEqual(first, Row("block_9", "en").Words);
             Assert.IsTrue(Row("block_9", "en").FromFirstWords, "a teaser of its text: one line, cut by the stylesheet");
@@ -109,7 +109,7 @@ namespace TileStories.Editor.Tests
             // - no words at all: the kind's own words (what a chip calls it), so a row is never blank
             var bare = new BlockStackBuilder.Entry(new BlockInstanceData { key = "block_x", kind = BuiltInBlocks.ShowOnWallKind },
                 BuiltInBlocks.ShowOnWall, BuiltInBlocks.ShowOnWall.Variants[0], false);
-            var row = CompactRowRule.Of(bare, BlockRegistry.Shared, "pt", "en", Strings("pt").Get);
+            var row = CompactRowRule.Of(bare, BlockRegistry.Shared, new WordAt("pt", "expert"), Strings("pt").Get);
             Assert.AreEqual(Strings("pt").Get(BuiltInBlocks.ShowOnWall.LabelKey), row.Words);
             Assert.IsFalse(row.FromFirstWords, "the kind's words are a name, shown whole");
             Assert.AreEqual(0, row.Minutes);
@@ -134,7 +134,7 @@ namespace TileStories.Editor.Tests
             foreach (var entry in _entries)
                 foreach (string language in new[] { "en", "pt" })
                 {
-                    var row = CompactRowRule.Of(entry, BlockRegistry.Shared, language, "en", Strings(language).Get);
+                    var row = CompactRowRule.Of(entry, BlockRegistry.Shared, new WordAt(language, "expert"), Strings(language).Get);
                     Assert.Greater(row.Words.Length, 0, entry.Instance.key + " " + language + ": a row is never blank");
                     Assert.Greater(row.FormatWords.Length, 0, entry.Instance.key + ": its format has words");
                     Assert.AreNotEqual(CardNavModel.FormatLabelKey(entry.Definition.Format), row.FormatWords, entry.Instance.key + ": words, not the key");

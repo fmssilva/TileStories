@@ -89,7 +89,7 @@ namespace TileStories.Card
             _context = context;
             _variantClass = "card-gallery--" + context.Variant;
             Root.AddToClassList(_variantClass);
-            var read = new BlockFieldReader(instance, context.Language, context.FallbackLanguage);
+            var read = new BlockFieldReader(instance, context.At);
             var rowFields = BuiltInBlocks.Gallery.Field(BuiltInBlocks.GalleryItemsField).ItemFields;
             foreach (var item in read.Items(BuiltInBlocks.GalleryItemsField))
             {

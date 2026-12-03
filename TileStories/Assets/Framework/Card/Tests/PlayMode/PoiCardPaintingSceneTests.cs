@@ -93,7 +93,7 @@ namespace TileStories.Tests
             Assert.AreEqual(painting.card.blocks.Count, built.Entries.Count(e => !e.Synthesized), "every authored block is on the card");
             Assert.IsFalse(built.Entries[0].Synthesized, "the authored header, not the point's name and summary");
             // - the expected titles come from the wall's own header block (40-testing 4.2.4b), and the two languages really differ
-            string Title(string language) => new BlockFieldReader(built.Entries[0].Instance, language, "en").Text(BlockStackBuilder.HeaderTitleField);
+            string Title(string language) => new BlockFieldReader(built.Entries[0].Instance, new WordAt(language, "expert")).Text(BlockStackBuilder.HeaderTitleField);
             Assert.AreNotEqual(Title("en"), Title("pt"), "precondition: the header has its own Portuguese title");
 
             foreach (string language in new[] { "en", "pt" })
@@ -107,7 +107,7 @@ namespace TileStories.Tests
                 //   -- a footer look (the sticky action) is pinned outside the scroll, shown or not; a block waiting for the card to be read
                 //   (Show After Reading, a fresh visitor) is hidden until then
                 var scrolled = built.Entries.Skip(1).Where(e => !e.Definition.IsFooter(e.Variant) && !(e.Definition.ShowAfterViewedField != null
-                    && new BlockFieldReader(e.Instance, null, null).Flag(e.Definition.ShowAfterViewedField))).ToList();
+                    && new BlockFieldReader(e.Instance, WordAt.Author).Flag(e.Definition.ShowAfterViewedField))).ToList();
                 var slots = scrolled.Select(e => Sheet.Stack.SlotOfBlock(e.Instance.key)).ToList();
                 Assert.IsTrue(slots.All(s => s != null), language + ": every block under the header has its slot in the stack");
                 for (int i = 1; i < slots.Count; i++)

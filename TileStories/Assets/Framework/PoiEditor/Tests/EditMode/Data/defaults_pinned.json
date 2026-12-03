@@ -68,7 +68,6 @@
   "TileStories.Services.AppThemePicks": "{\"style\":\"\",\"mode\":\"light\",\"knobs\":[]}",
   "TileStories.Services.BrightLightSettings": "{\"mode\":\"auto\",\"threshold\":0.800000011920929}",
   "TileStories.Services.KnobCells": "{\"knob\":\"\",\"cells\":[]}",
-  "TileStories.Services.LocalizedEntry": "{\"lang\":\"\",\"value\":\"\"}",
   "TileStories.Services.ScopeCell": "{\"key\":\"\",\"value\":\"\"}",
   "TileStories.Services.ShownTags": "{\"imp\":0,\"more\":0,\"len\":\"\",\"aud\":[],\"interests\":[]}",
   "TileStories.Services.UiCue": "{\"id\":\"\",\"on\":true,\"vol\":1.0,\"hap\":\"none\",\"snd\":\"none\"}",

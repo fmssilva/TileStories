@@ -1,6 +1,6 @@
 {
   "format": "place",
-  "version": 1,
+  "version": 2,
   "id": "lamp_economic",
   "badge_category": "destroyed",
   "card": {
@@ -11,11 +11,19 @@
             "key": "heading",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "Listen"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "Listen"
+              },
+              {
+                "key": "pt|expert",
+                "value": "Ouça"
+              },
+              {
+                "key": "pt|fun",
                 "value": "Ouça"
               }
             ]
@@ -28,11 +36,19 @@
             "key": "title",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "Portugal, promotional audio"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "Portugal, promotional audio"
+              },
+              {
+                "key": "pt|expert",
+                "value": "Portugal, áudio promocional (em inglês)"
+              },
+              {
+                "key": "pt|fun",
                 "value": "Portugal, áudio promocional (em inglês)"
               }
             ]

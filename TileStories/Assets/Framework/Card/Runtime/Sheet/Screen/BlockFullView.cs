@@ -115,7 +115,7 @@ namespace TileStories.Card
         private static bool ShowsItsOwnTitle(BlockStackBuilder.Entry entry, BlockBindContext bound) =>
             BlockSurfaces.Composes(entry.Definition)
             && ElementRules.HasOwnTitle(new ElementScope(entry.Instance, entry.Definition, bound.Poi?.card?.blocks, null, null), ElementRegistry.Shared,
-                bound.Language, bound.FallbackLanguage);
+                bound.At);
 
         // The foot of the open block page: Previous / Next cards at the end of the scroll, each turning to the neighbouring page (the sibling
         // swipe and the chips stay as they are). None when the chrome hides it or the block has no sibling

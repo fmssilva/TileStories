@@ -32,7 +32,7 @@ namespace TileStories.Card
             Unbind();
             _variantClass = "card-facts--" + context.Variant;
             Root.AddToClassList(_variantClass);
-            var read = new BlockFieldReader(instance, context.Language, context.FallbackLanguage);
+            var read = new BlockFieldReader(instance, context.At);
             // - Show Category: the point's category first (the header names none since P4.4a), by its name in the card's language
             string category = read.Value(BuiltInBlocks.QuickFactsCategoryField);
             if (category == BuiltInBlocks.QuickFactsCategoryOnly || category == BuiltInBlocks.QuickFactsCategoryAndLevel)

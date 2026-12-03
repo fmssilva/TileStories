@@ -1,6 +1,6 @@
 {
   "format": "place",
-  "version": 1,
+  "version": 2,
   "id": "lamp_military",
   "badge_category": "partial_damage",
   "card": {
@@ -11,11 +11,19 @@
             "key": "title",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "Castle Keep"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "Castle Keep"
+              },
+              {
+                "key": "pt|expert",
+                "value": "Torre de Menagem"
+              },
+              {
+                "key": "pt|fun",
                 "value": "Torre de Menagem"
               }
             ]
@@ -39,11 +47,19 @@
             "key": "body",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "The [[keep]] was the last refuge of the garrison, built to hold even if the town fell.\n\nIts walls are thicker at the base than the height of a man."
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "The [[keep]] was the last refuge of the garrison, built to hold even if the town fell.\n\nIts walls are thicker at the base than the height of a man."
+              },
+              {
+                "key": "pt|expert",
+                "value": "A [[torre de menagem|keep]] era o último refúgio da guarnição, feita para resistir mesmo que a cidade caísse.\n\nAs suas paredes são mais grossas na base do que a altura de um homem."
+              },
+              {
+                "key": "pt|fun",
                 "value": "A [[torre de menagem|keep]] era o último refúgio da guarnição, feita para resistir mesmo que a cidade caísse.\n\nAs suas paredes são mais grossas na base do que a altura de um homem."
               }
             ]
@@ -63,11 +79,19 @@
                     "key": "label",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Role"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Role"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Função"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Função"
                       }
                     ]
@@ -76,11 +100,19 @@
                     "key": "value",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Last refuge"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Last refuge"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Último refúgio"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Último refúgio"
                       }
                     ]
@@ -93,11 +125,19 @@
                     "key": "label",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Walls"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Walls"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Paredes"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Paredes"
                       }
                     ]
@@ -106,11 +146,19 @@
                     "key": "value",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "3 m thick"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "3 m thick"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "3 m de espessura"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "3 m de espessura"
                       }
                     ]
@@ -131,11 +179,19 @@
             "key": "heading",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "In pictures"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "In pictures"
+              },
+              {
+                "key": "pt|expert",
+                "value": "Em imagens"
+              },
+              {
+                "key": "pt|fun",
                 "value": "Em imagens"
               }
             ]
@@ -152,11 +208,19 @@
                     "key": "caption",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The gate from the square"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The gate from the square"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "A porta vista da praça"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "A porta vista da praça"
                       }
                     ]
@@ -165,11 +229,19 @@
                     "key": "credit",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Placeholder picture"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Placeholder picture"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Imagem provisória"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Imagem provisória"
                       }
                     ]
@@ -186,11 +258,19 @@
                     "key": "caption",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The river front"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The river front"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "A frente ribeirinha"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "A frente ribeirinha"
                       }
                     ]
@@ -207,11 +287,19 @@
                     "key": "caption",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The chapel tower"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The chapel tower"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "A torre da capela"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "A torre da capela"
                       }
                     ]
@@ -228,11 +316,19 @@
                     "key": "caption",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The walls at dusk"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The walls at dusk"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "As muralhas ao entardecer"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "As muralhas ao entardecer"
                       }
                     ]
@@ -241,11 +337,19 @@
                     "key": "credit",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Placeholder picture"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Placeholder picture"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Imagem provisória"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Imagem provisória"
                       }
                     ]
@@ -274,11 +378,19 @@
             "key": "title",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "A short test tone"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "A short test tone"
+              },
+              {
+                "key": "pt|expert",
+                "value": "Um som de teste"
+              },
+              {
+                "key": "pt|fun",
                 "value": "Um som de teste"
               }
             ]
@@ -298,11 +410,19 @@
             "key": "caption",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "A generated tile pattern, from the framework's own default media -- no wall picture authored yet."
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "A generated tile pattern, from the framework's own default media -- no wall picture authored yet."
+              },
+              {
+                "key": "pt|expert",
+                "value": "Um padrão de azulejos gerado pela framework, ainda sem imagem própria desta parede."
+              },
+              {
+                "key": "pt|fun",
                 "value": "Um padrão de azulejos gerado pela framework, ainda sem imagem própria desta parede."
               }
             ]

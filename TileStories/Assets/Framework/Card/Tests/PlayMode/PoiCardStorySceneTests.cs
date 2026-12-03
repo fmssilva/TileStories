@@ -141,7 +141,7 @@ namespace TileStories.Tests
             Assert.AreEqual(preview.OpenRow.worldBound.xMin, titleRow.worldBound.xMin, 1f, "...the column its Open Row stands on");
             Assert.IsTrue(CardTokenColours.TryResolve(preview.Root, "--ts-sheet-open", out Color paper), "precondition: the theme has the open sheet's paper");
             Assert.AreEqual((Color32)paper, (Color32)preview.Fade.resolvedStyle.unityBackgroundImageTintColor, "the cut fades into the open sheet's paper");
-            string Words(ElementRow row) => BlockFieldReader.Pick(row.Field(BuiltInElements.TextField).text, language, "en");
+            string Words(ElementRow row) => new WordAt(language, "expert").Of(row.Field(BuiltInElements.TextField).text);
             Assert.AreEqual(Words(rows.First(r => r.Kind == BuiltInElements.Title)), Shown(((LineElement)preview.Shown[2].Component).Text.text), "the title in " + language);
             Assert.AreEqual(Words(rows.First(r => r.Kind == BuiltInElements.Lede)), Shown(((ProseElement)preview.Shown[3].Component).Text.Paragraphs[0].text), "the lede in " + language);
             // - the review fix: no slot heading over the story (its own title is its heading)
@@ -154,7 +154,7 @@ namespace TileStories.Tests
             Assert.LessOrEqual(preview.Root.worldBound.height, preview.Cap + OnePixel, "the preview never passes its cap");
             Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(preview.OpenRow.worldBound.width, preview.OpenRow.worldBound.height), "the Open Row is a whole touch target");
 
-            int minutes = ElementRules.Minutes(ElementScope.Of(painting, block, BlockRegistry.Shared), ElementRegistry.Shared, language, "en");
+            int minutes = ElementRules.Minutes(ElementScope.Of(painting, block, BlockRegistry.Shared), ElementRegistry.Shared, new WordAt(language, "expert"));
             Assert.Greater(minutes, 0, "precondition: the story has words to count");
             var strings = Sheet.Context.Strings;
             string expected = string.Format(strings.Get(CardStrings.Keys.OpenRowMeta), strings.Get(CardStrings.Keys.OpenRowStory),
@@ -189,7 +189,7 @@ namespace TileStories.Tests
                 var component = page.Shown[i].Component;
                 var media = rows[i].Media;
                 if (media.Count == 0) continue;
-                string Caption(int m) => media[m].Caption(language, "en");
+                string Caption(int m) => media[m].Caption(new WordAt(language, "expert"));
                 switch (component)
                 {
                     case PictureElement p:
@@ -223,7 +223,7 @@ namespace TileStories.Tests
                         break;
                 }
             }
-            string title = BlockFieldReader.Pick(rows.First(r => r.Kind == BuiltInElements.Title).Field(BuiltInElements.TextField).text, language, "en");
+            string title = new WordAt(language, "expert").Of(rows.First(r => r.Kind == BuiltInElements.Title).Field(BuiltInElements.TextField).text);
             // - the page shows the story's title in large type: the breadcrumb carries only the context (the S2c review)
             StringAssert.DoesNotContain(title, takeover.CrumbText, "the breadcrumb does not repeat the story's title");
             StringAssert.StartsWith(Sheet.Stack.HeaderView.TitleText, takeover.CrumbText, "it starts with the point");

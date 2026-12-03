@@ -331,7 +331,7 @@ namespace TileStories.Tests
         public IEnumerator KeepModelOnSwitch_Off_ARealTapOnAnotherPoint_RemovesTheModel_NothingLeaksAndTheFirstStateIsBack()
         {
             var keep = BuiltInBlocks.PlaceInAr.Field(BuiltInBlocks.PlaceInArKeepOnSwitchField);
-            Assert.IsFalse(BlockLibraryRule.Flag(CardHost.Of(Session).CardSettings, BuiltInBlocks.PlaceInAr, keep, new BlockFieldReader(LampBlock, null, null)),
+            Assert.IsFalse(BlockLibraryRule.Flag(CardHost.Of(Session).CardSettings, BuiltInBlocks.PlaceInAr, keep, new BlockFieldReader(LampBlock, WordAt.Author)),
                 "precondition: The Lamp's block and the shipped wall leave it off");
             var scan = AddScanBlock();
             try

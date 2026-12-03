@@ -258,10 +258,10 @@ namespace TileStories.Card
         // can load, and for Split Then Now the second one too; for Video Loop its Loop Clip). A look without it falls back to text only.
         public static bool HeaderShowsPicture(string variant, BlockInstanceData header)
         {
-            if (variant == HeaderVideoLoop) return new BlockFieldReader(header, null, null).ValidAsset(HeaderLoopClipField, MediaKind.Video).Length > 0;
-            if (variant == HeaderModelTurntable) return new BlockFieldReader(header, null, null).ValidAsset(HeaderModelField, MediaKind.Model).Length > 0;
+            if (variant == HeaderVideoLoop) return new BlockFieldReader(header, WordAt.Author).ValidAsset(HeaderLoopClipField, MediaKind.Video).Length > 0;
+            if (variant == HeaderModelTurntable) return new BlockFieldReader(header, WordAt.Author).ValidAsset(HeaderModelField, MediaKind.Model).Length > 0;
             if (System.Array.IndexOf(HeaderImageVariants, variant) < 0) return false;
-            var read = new BlockFieldReader(header, null, null);
+            var read = new BlockFieldReader(header, WordAt.Author);
             if (read.ValidAsset(HeaderImageField, MediaKind.Image).Length == 0) return false;
             return variant != HeaderSplitThenNow || read.ValidAsset(HeaderSecondImageField, MediaKind.Image).Length > 0;
         }

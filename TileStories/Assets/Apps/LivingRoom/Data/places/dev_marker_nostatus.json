@@ -1,6 +1,6 @@
 {
   "format": "place",
-  "version": 1,
+  "version": 2,
   "id": "dev_marker_nostatus",
   "category": "infrastructure",
   "hierarchy_level_key": "level_3",

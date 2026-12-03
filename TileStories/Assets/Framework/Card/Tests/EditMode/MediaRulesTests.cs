@@ -174,7 +174,7 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(BlockFieldReader.ItemIsComplete(Row(""), rowFields), "empty");
 
             var block = Picture("castle_hero.png");
-            var reader = new BlockFieldReader(block, "en", "en");
+            var reader = new BlockFieldReader(block, new WordAt("en", "expert"));
             Assert.AreEqual("", reader.ItemValidAsset(Row("../x.png"), "image", MediaKind.Image), "the view never loads a refused path");
             Assert.AreEqual("gallery_1.png", reader.ItemValidAsset(Row(" gallery_1.png "), "image", MediaKind.Image));
             Assert.AreEqual("castle_hero.png", reader.ValidAsset("image", MediaKind.Image));
@@ -186,23 +186,23 @@ namespace TileStories.Editor.Tests
         public void APerLanguageAsset_GivesEachLanguageItsOwnFile_ElseTheSharedOne_NeverAnotherLanguages()
         {
             var block = Picture("castle_hero.jpg");
-            block.fields[0].asset_by_language = new List<LocalizedEntry> { new() { lang = "pt", value = "castelo.jpg" }, new() { lang = "fr", value = " " } };
-            Assert.AreEqual("castelo.jpg", new BlockFieldReader(block, "pt", "en").ValidAsset("image", MediaKind.Image), "pt reads its own file");
-            Assert.AreEqual("castle_hero.jpg", new BlockFieldReader(block, "en", "en").ValidAsset("image", MediaKind.Image), "en reads the shared file");
-            Assert.AreEqual("castle_hero.jpg", new BlockFieldReader(block, "fr", "en").ValidAsset("image", MediaKind.Image), "a blank entry is no file of its own");
-            Assert.AreEqual("castle_hero.jpg", new BlockFieldReader(block, "de", "pt").ValidAsset("image", MediaKind.Image),
+            block.fields[0].asset_by_language = new List<ScopeCell> { new ScopeCell("pt", "castelo.jpg"), new ScopeCell("fr", " ") };
+            Assert.AreEqual("castelo.jpg", new BlockFieldReader(block, new WordAt("pt", "expert")).ValidAsset("image", MediaKind.Image), "pt reads its own file");
+            Assert.AreEqual("castle_hero.jpg", new BlockFieldReader(block, new WordAt("en", "expert")).ValidAsset("image", MediaKind.Image), "en reads the shared file");
+            Assert.AreEqual("castle_hero.jpg", new BlockFieldReader(block, new WordAt("fr", "expert")).ValidAsset("image", MediaKind.Image), "a blank entry is no file of its own");
+            Assert.AreEqual("castle_hero.jpg", new BlockFieldReader(block, new WordAt("de", "expert")).ValidAsset("image", MediaKind.Image),
                 "a language with no entry reads the SHARED file, not the fallback language's own one");
-            Assert.AreEqual("castle_hero.jpg", new BlockFieldReader(block, null, null).Asset("image"), "no language: the shared file");
+            Assert.AreEqual("castle_hero.jpg", new BlockFieldReader(block, WordAt.Author).Asset("image"), "no language: the shared file");
 
             BlockItemData Row() => new()
             {
                 fields = new List<BlockItemFieldValue>
                 {
-                    new() { key = "image", asset = "gallery_1.jpg", asset_by_language = new List<LocalizedEntry> { new() { lang = "pt", value = "galeria_1.jpg" } } },
+                    new() { key = "image", asset = "gallery_1.jpg", asset_by_language = new List<ScopeCell> { new ScopeCell("pt", "galeria_1.jpg") } },
                 },
             };
-            Assert.AreEqual("galeria_1.jpg", new BlockFieldReader(block, "pt", "en").ItemValidAsset(Row(), "image", MediaKind.Image), "an Items row too");
-            Assert.AreEqual("gallery_1.jpg", new BlockFieldReader(block, "en", "en").ItemValidAsset(Row(), "image", MediaKind.Image));
+            Assert.AreEqual("galeria_1.jpg", new BlockFieldReader(block, new WordAt("pt", "expert")).ItemValidAsset(Row(), "image", MediaKind.Image), "an Items row too");
+            Assert.AreEqual("gallery_1.jpg", new BlockFieldReader(block, new WordAt("en", "expert")).ItemValidAsset(Row(), "image", MediaKind.Image));
         }
 
         // A language's own file the rule refuses hides the block like a refused shared file (else that language's card would lose it silently);
@@ -211,7 +211,7 @@ namespace TileStories.Editor.Tests
         public void AnInvalidLanguageFile_HidesItsBlockAsInvalidMedia_AndPerLanguageIsForAssetFieldsOnly()
         {
             var block = Picture("castle_hero.jpg");
-            block.fields[0].asset_by_language = new List<LocalizedEntry> { new() { lang = "pt", value = "castelo.jpg" } };
+            block.fields[0].asset_by_language = new List<ScopeCell> { new ScopeCell("pt", "castelo.jpg") };
             Assert.IsEmpty(Build(block).Skipped, "a valid language file: the block shows");
             block.fields[0].asset_by_language[0].value = "castelo.mp3";
             var skipped = Build(block).Skipped.Single();
@@ -244,11 +244,11 @@ namespace TileStories.Editor.Tests
         {
             var focus = PictureKind().Field("focus");
             var block = Picture("castle_hero.png");
-            Assert.AreEqual(0.5f, new BlockFieldReader(block, null, null).Number(focus), "nothing stored: the default");
+            Assert.AreEqual(0.5f, new BlockFieldReader(block, WordAt.Author).Number(focus), "nothing stored: the default");
             block.fields.Add(new BlockFieldValue { key = "focus", number = 0f });
-            Assert.AreEqual(0f, new BlockFieldReader(block, null, null).Number(focus), "a stored 0 is a value, not 'unset'");
+            Assert.AreEqual(0f, new BlockFieldReader(block, WordAt.Author).Number(focus), "a stored 0 is a value, not 'unset'");
             block.fields[1].number = 7f;
-            Assert.AreEqual(1f, new BlockFieldReader(block, null, null).Number(focus), "clamped to the range");
+            Assert.AreEqual(1f, new BlockFieldReader(block, WordAt.Author).Number(focus), "clamped to the range");
         }
 
         [Test]

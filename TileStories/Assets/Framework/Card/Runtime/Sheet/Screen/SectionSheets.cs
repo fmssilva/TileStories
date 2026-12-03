@@ -121,7 +121,7 @@ namespace TileStories.Card
                 for (int i = run.Start; i < run.Start + run.Count; i++)
                 {
                     sheet.Slots.Add(slots[i]);
-                    sheet.Minutes.Add(ReadingTimeRule.Minutes(entries[i].Definition, entries[i].Instance, 0f));
+                    sheet.Minutes.Add(ReadingTimeRule.Minutes(entries[i].Definition, entries[i].Instance, 0f, context.At));
                     sheet.Root.Add(slots[i]);
                 }
                 sheet.Tint.Clear();

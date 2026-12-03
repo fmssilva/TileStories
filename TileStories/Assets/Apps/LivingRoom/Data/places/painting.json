@@ -1,6 +1,6 @@
 {
   "format": "place",
-  "version": 1,
+  "version": 2,
   "id": "painting",
   "badge_category": "intact",
   "card": {
@@ -11,11 +11,19 @@
             "key": "eyebrow",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "Lisbon · c. 1500 to 1755"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "Lisbon · c. 1500 to 1755"
+              },
+              {
+                "key": "pt|expert",
+                "value": "Lisboa · c. 1500 a 1755"
+              },
+              {
+                "key": "pt|fun",
                 "value": "Lisboa · c. 1500 a 1755"
               }
             ]
@@ -24,11 +32,19 @@
             "key": "title",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "Ribeira Palace"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "Ribeira Palace"
+              },
+              {
+                "key": "pt|expert",
+                "value": "Paço da Ribeira"
+              },
+              {
+                "key": "pt|fun",
                 "value": "Paço da Ribeira"
               }
             ]
@@ -37,11 +53,19 @@
             "key": "subtitle",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "Royal palace, lost in 1755"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "Royal palace, lost in 1755"
+              },
+              {
+                "key": "pt|expert",
+                "value": "Palácio real, perdido em 1755"
+              },
+              {
+                "key": "pt|fun",
                 "value": "Palácio real, perdido em 1755"
               }
             ]
@@ -65,11 +89,19 @@
             "key": "heading",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "At a glance"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "At a glance"
+              },
+              {
+                "key": "pt|expert",
+                "value": "Num relance"
+              },
+              {
+                "key": "pt|fun",
                 "value": "Num relance"
               }
             ]
@@ -82,11 +114,19 @@
                     "key": "label",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Built"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Built"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Construção"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Construção"
                       }
                     ]
@@ -95,11 +135,19 @@
                     "key": "value",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "From c. 1500"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "From c. 1500"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Desde c. 1500"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Desde c. 1500"
                       }
                     ]
@@ -112,11 +160,19 @@
                     "key": "label",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Built for"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Built for"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Mandado por"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Mandado por"
                       }
                     ]
@@ -125,11 +181,19 @@
                     "key": "value",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "King Manuel I"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "King Manuel I"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "D. Manuel I"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "D. Manuel I"
                       }
                     ]
@@ -142,11 +206,19 @@
                     "key": "label",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Remodelled"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Remodelled"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Remodelação"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Remodelação"
                       }
                     ]
@@ -155,11 +227,19 @@
                     "key": "value",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "1580s, under Philip I"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "1580s, under Philip I"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Década de 1580, com Filipe I"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Década de 1580, com Filipe I"
                       }
                     ]
@@ -172,11 +252,19 @@
                     "key": "label",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Royal home for"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Royal home for"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Casa real durante"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Casa real durante"
                       }
                     ]
@@ -185,11 +273,19 @@
                     "key": "value",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "About 250 years"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "About 250 years"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Cerca de 250 anos"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Cerca de 250 anos"
                       }
                     ]
@@ -202,11 +298,19 @@
                     "key": "label",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Lost"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Lost"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Perdido"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Perdido"
                       }
                     ]
@@ -215,11 +319,19 @@
                     "key": "value",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "1 November 1755"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "1 November 1755"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "1 de novembro de 1755"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "1 de novembro de 1755"
                       }
                     ]
@@ -232,11 +344,19 @@
                     "key": "label",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Stood where"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Stood where"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Ficava onde"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Ficava onde"
                       }
                     ]
@@ -245,11 +365,19 @@
                     "key": "value",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Today's Praça do Comércio"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Today's Praça do Comércio"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Hoje, a Praça do Comércio"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Hoje, a Praça do Comércio"
                       }
                     ]
@@ -270,11 +398,19 @@
             "key": "heading",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "Condition"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "Condition"
+              },
+              {
+                "key": "pt|expert",
+                "value": "Estado"
+              },
+              {
+                "key": "pt|fun",
                 "value": "Estado"
               }
             ]
@@ -294,11 +430,19 @@
             "key": "heading",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "Books and an opera house"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "Books and an opera house"
+              },
+              {
+                "key": "pt|expert",
+                "value": "Livros e uma ópera"
+              },
+              {
+                "key": "pt|fun",
                 "value": "Livros e uma ópera"
               }
             ]
@@ -307,11 +451,19 @@
             "key": "body",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "The royal library was one of the great collections of Europe. Tradition puts it at about 70,000 volumes, kept in the same building as paintings, maps and the royal archive. For a court enriched by the sea trade, it was a collection to match the fleet at the docks.\n\nNext to the palace stood the Ópera do Tejo, the royal opera house. It opened on 2 March 1755 and was counted among the grandest in Europe. Barely eight months later the earthquake brought it down, and its ruins were engraved in 1757. Almost nothing of the library survived that day."
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "The royal library was one of the great collections of Europe. Tradition puts it at about 70,000 volumes, kept in the same building as paintings, maps and the royal archive. For a court enriched by the sea trade, it was a collection to match the fleet at the docks.\n\nNext to the palace stood the Ópera do Tejo, the royal opera house. It opened on 2 March 1755 and was counted among the grandest in Europe. Barely eight months later the earthquake brought it down, and its ruins were engraved in 1757. Almost nothing of the library survived that day."
+              },
+              {
+                "key": "pt|expert",
+                "value": "A biblioteca real era uma das grandes coleções da Europa. A tradição fala em cerca de 70 000 volumes, guardados no mesmo edifício que as pinturas, os mapas e o arquivo real. Para uma corte enriquecida pelo comércio marítimo, era uma coleção à altura da frota nas docas.\n\nJunto ao paço ficava a Ópera do Tejo, o teatro de ópera real. Abriu a 2 de março de 1755 e era tida como uma das mais grandiosas da Europa. Apenas oito meses depois o terramoto deitou-a abaixo, e as suas ruínas foram gravadas em 1757. Quase nada da biblioteca sobreviveu a esse dia."
+              },
+              {
+                "key": "pt|fun",
                 "value": "A biblioteca real era uma das grandes coleções da Europa. A tradição fala em cerca de 70 000 volumes, guardados no mesmo edifício que as pinturas, os mapas e o arquivo real. Para uma corte enriquecida pelo comércio marítimo, era uma coleção à altura da frota nas docas.\n\nJunto ao paço ficava a Ópera do Tejo, o teatro de ópera real. Abriu a 2 de março de 1755 e era tida como uma das mais grandiosas da Europa. Apenas oito meses depois o terramoto deitou-a abaixo, e as suas ruínas foram gravadas em 1757. Quase nada da biblioteca sobreviveu a esse dia."
               }
             ]
@@ -363,11 +515,19 @@
                     "key": "media",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The Terreiro do Paço in 1662, the palace along the river front."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The Terreiro do Paço in 1662, the palace along the river front."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "O Terreiro do Paço em 1662, com o paço ao longo do rio."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "O Terreiro do Paço em 1662, com o paço ao longo do rio."
                       }
                     ],
@@ -412,11 +572,19 @@
                     "key": "text",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Lisbon · c. 1500 to 1755"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Lisbon · c. 1500 to 1755"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Lisboa · c. 1500 a 1755"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Lisboa · c. 1500 a 1755"
                       }
                     ]
@@ -460,11 +628,19 @@
                     "key": "text",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Two hundred and fifty years by the river"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Two hundred and fifty years by the river"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Duzentos e cinquenta anos junto ao rio"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Duzentos e cinquenta anos junto ao rio"
                       }
                     ]
@@ -508,11 +684,19 @@
                     "key": "text",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "For about 250 years the kings of Portugal lived by the river, in a palace that opened straight onto the Tagus. It is gone now, but the square that took its place still carries its name."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "For about 250 years the kings of Portugal lived by the river, in a palace that opened straight onto the Tagus. It is gone now, but the square that took its place still carries its name."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Durante cerca de 250 anos, os reis de Portugal viveram junto ao rio, num palácio que se abria diretamente sobre o Tejo. Já não existe, mas a praça que ficou no seu lugar ainda guarda o seu nome."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Durante cerca de 250 anos, os reis de Portugal viveram junto ao rio, num palácio que se abria diretamente sobre o Tejo. Já não existe, mas a praça que ficou no seu lugar ainda guarda o seu nome."
                       }
                     ]
@@ -560,11 +744,19 @@
                     "key": "text",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "When King Manuel I found the old castle on the hill too cramped for a court that was growing rich on the sea trade, he moved down to the water's edge. The new palace stood beside the docks where ships from India and Brazil unloaded spices, sugar and gold, so the king could watch the fleet come in from his own windows. Offices, a chapel, workshops and the royal archive grew around it, and the palace became the true centre of the kingdom."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "When King Manuel I found the old castle on the hill too cramped for a court that was growing rich on the sea trade, he moved down to the water's edge. The new palace stood beside the docks where ships from India and Brazil unloaded spices, sugar and gold, so the king could watch the fleet come in from his own windows. Offices, a chapel, workshops and the royal archive grew around it, and the palace became the true centre of the kingdom."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Quando D. Manuel I achou o velho castelo no alto pequeno demais para uma corte que enriquecia com o comércio marítimo, desceu até à beira da água. O novo paço ficava junto das docas onde os navios da Índia e do Brasil descarregavam especiarias, açúcar e ouro, e o rei podia ver a frota chegar das suas próprias janelas. À volta dele cresceram gabinetes, uma capela, oficinas e o arquivo real, e o paço tornou-se o verdadeiro centro do reino."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Quando D. Manuel I achou o velho castelo no alto pequeno demais para uma corte que enriquecia com o comércio marítimo, desceu até à beira da água. O novo paço ficava junto das docas onde os navios da Índia e do Brasil descarregavam especiarias, açúcar e ouro, e o rei podia ver a frota chegar das suas próprias janelas. À volta dele cresceram gabinetes, uma capela, oficinas e o arquivo real, e o paço tornou-se o verdadeiro centro do reino."
                       }
                     ]
@@ -609,11 +801,19 @@
                     "key": "media",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The palace front and its garden, drawn for a firework display in 1687."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The palace front and its garden, drawn for a firework display in 1687."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "A fachada do paço e o seu jardim, desenhados para um fogo de artifício em 1687."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "A fachada do paço e o seu jardim, desenhados para um fogo de artifício em 1687."
                       }
                     ],
@@ -658,11 +858,19 @@
                     "key": "text",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Two centuries of additions"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Two centuries of additions"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Dois séculos de acrescentos"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Dois séculos de acrescentos"
                       }
                     ]
@@ -710,11 +918,19 @@
                     "key": "text",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Later kings kept adding to it. In the 1580s, under Philip I, who ruled Portugal and Spain together, the river front received a new facade and a domed corner tower, the Torreão, that sailors saw long before they saw the city. Inside were a famous library of tens of thousands of books, paintings, maps, and a royal opera house, the Ópera do Tejo, opened only eight months before the end."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Later kings kept adding to it. In the 1580s, under Philip I, who ruled Portugal and Spain together, the river front received a new facade and a domed corner tower, the Torreão, that sailors saw long before they saw the city. Inside were a famous library of tens of thousands of books, paintings, maps, and a royal opera house, the Ópera do Tejo, opened only eight months before the end."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Os reis seguintes foram acrescentando obra. Na década de 1580, com Filipe I, que reinava em Portugal e em Espanha, a frente ribeirinha ganhou uma nova fachada e um torreão de cúpula que os marinheiros avistavam muito antes de verem a cidade. Lá dentro havia uma célebre biblioteca com dezenas de milhares de livros, pinturas, mapas e uma ópera real, a Ópera do Tejo, inaugurada apenas oito meses antes do fim."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Os reis seguintes foram acrescentando obra. Na década de 1580, com Filipe I, que reinava em Portugal e em Espanha, a frente ribeirinha ganhou uma nova fachada e um torreão de cúpula que os marinheiros avistavam muito antes de verem a cidade. Lá dentro havia uma célebre biblioteca com dezenas de milhares de livros, pinturas, mapas e uma ópera real, a Ópera do Tejo, inaugurada apenas oito meses antes do fim."
                       }
                     ]
@@ -754,11 +970,19 @@
                     "key": "title",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "What was inside"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "What was inside"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "O que havia lá dentro"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "O que havia lá dentro"
                       }
                     ]
@@ -767,11 +991,19 @@
                     "key": "text",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "A library of some 70,000 books, paintings and maps, the royal archive, a chapel, offices and workshops and, next door, the Ópera do Tejo."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "A library of some 70,000 books, paintings and maps, the royal archive, a chapel, offices and workshops and, next door, the Ópera do Tejo."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Uma biblioteca com cerca de 70 000 livros, pinturas e mapas, o arquivo real, uma capela, gabinetes e oficinas e, mesmo ao lado, a Ópera do Tejo."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Uma biblioteca com cerca de 70 000 livros, pinturas e mapas, o arquivo real, uma capela, gabinetes e oficinas e, mesmo ao lado, a Ópera do Tejo."
                       }
                     ]
@@ -816,11 +1048,19 @@
                     "key": "media",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The ruins of the Ópera do Tejo after the earthquake."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The ruins of the Ópera do Tejo after the earthquake."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "As ruínas da Ópera do Tejo depois do terramoto."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "As ruínas da Ópera do Tejo depois do terramoto."
                       }
                     ],
@@ -865,11 +1105,19 @@
                     "key": "text",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "One morning in November"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "One morning in November"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Uma manhã de novembro"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Uma manhã de novembro"
                       }
                     ]
@@ -917,11 +1165,19 @@
                     "key": "text",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "On the morning of 1 November 1755, All Saints' Day, an earthquake shook the palace, a wave came up the river and fire finished what was left. The royal family was away from the building that morning, but the library, the archive and almost everything inside were lost. Lisbon was rebuilt on a strict new plan, and where the palace had stood an open square was laid out, facing the river like a grand front door: the Praça do Comércio."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "On the morning of 1 November 1755, All Saints' Day, an earthquake shook the palace, a wave came up the river and fire finished what was left. The royal family was away from the building that morning, but the library, the archive and almost everything inside were lost. Lisbon was rebuilt on a strict new plan, and where the palace had stood an open square was laid out, facing the river like a grand front door: the Praça do Comércio."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Na manhã de 1 de novembro de 1755, dia de Todos os Santos, um terramoto abalou o paço, uma vaga subiu o rio e o fogo acabou o que restava. A família real estava fora do edifício nessa manhã, mas a biblioteca, o arquivo e quase tudo o que havia lá dentro perderam-se. Lisboa foi reconstruída segundo um plano rigoroso e, no lugar do paço, traçou-se uma praça aberta ao rio, como uma grande porta de entrada: a Praça do Comércio."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Na manhã de 1 de novembro de 1755, dia de Todos os Santos, um terramoto abalou o paço, uma vaga subiu o rio e o fogo acabou o que restava. A família real estava fora do edifício nessa manhã, mas a biblioteca, o arquivo e quase tudo o que havia lá dentro perderam-se. Lisboa foi reconstruída segundo um plano rigoroso e, no lugar do paço, traçou-se uma praça aberta ao rio, como uma grande porta de entrada: a Praça do Comércio."
                       }
                     ]
@@ -965,11 +1221,19 @@
                     "key": "text",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Where the palace had stood, an open square was laid out, facing the river like a grand front door."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Where the palace had stood, an open square was laid out, facing the river like a grand front door."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "No lugar do paço, traçou-se uma praça aberta ao rio, como uma grande porta de entrada."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "No lugar do paço, traçou-se uma praça aberta ao rio, como uma grande porta de entrada."
                       }
                     ]
@@ -1014,11 +1278,19 @@
                     "key": "media",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Before 1755"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Before 1755"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Antes de 1755"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Antes de 1755"
                       }
                     ]
@@ -1028,11 +1300,19 @@
                     "key": "media",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Today"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Today"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Hoje"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Hoje"
                       }
                     ],
@@ -1101,11 +1381,19 @@
                     "key": "media",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "A royal procession crosses the yard, 23 April 1662."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "A royal procession crosses the yard, 23 April 1662."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Um cortejo real atravessa o terreiro, 23 de abril de 1662."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Um cortejo real atravessa o terreiro, 23 de abril de 1662."
                       }
                     ]
@@ -1115,11 +1403,19 @@
                     "key": "media",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The palace by the river, c. 1662."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The palace by the river, c. 1662."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "O paço junto ao rio, c. 1662."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "O paço junto ao rio, c. 1662."
                       }
                     ],
@@ -1130,11 +1426,19 @@
                     "key": "media",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The Praça do Comércio from the river today."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The Praça do Comércio from the river today."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "A Praça do Comércio vista do rio, hoje."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "A Praça do Comércio vista do rio, hoje."
                       }
                     ],
@@ -1180,11 +1484,19 @@
                     "key": "media",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The square today"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The square today"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "A praça hoje"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "A praça hoje"
                       }
                     ],
@@ -1213,11 +1525,19 @@
             "key": "heading",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "A view from the window"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "A view from the window"
+              },
+              {
+                "key": "pt|expert",
+                "value": "Uma vista da janela"
+              },
+              {
+                "key": "pt|fun",
                 "value": "Uma vista da janela"
               }
             ]
@@ -1226,11 +1546,19 @@
             "key": "quote",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "The new palace stood beside the docks where ships from India and Brazil unloaded spices, sugar and gold, so the king could watch the fleet come in from his own windows."
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "The new palace stood beside the docks where ships from India and Brazil unloaded spices, sugar and gold, so the king could watch the fleet come in from his own windows."
+              },
+              {
+                "key": "pt|expert",
+                "value": "O novo paço ficava junto das docas onde os navios da Índia e do Brasil descarregavam especiarias, açúcar e ouro, e o rei podia ver a frota chegar das suas próprias janelas."
+              },
+              {
+                "key": "pt|fun",
                 "value": "O novo paço ficava junto das docas onde os navios da Índia e do Brasil descarregavam especiarias, açúcar e ouro, e o rei podia ver a frota chegar das suas próprias janelas."
               }
             ]
@@ -1239,25 +1567,25 @@
             "key": "author",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "From the card's story"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "From the card's story"
+              },
+              {
+                "key": "pt|expert",
+                "value": "Da história deste cartão"
+              },
+              {
+                "key": "pt|fun",
                 "value": "Da história deste cartão"
               }
             ]
           },
           {
-            "key": "source",
-            "text": [
-              {
-                "lang": "en"
-              },
-              {
-                "lang": "pt"
-              }
-            ]
+            "key": "source"
           }
         ],
         "key": "block_22",
@@ -1270,11 +1598,19 @@
             "key": "heading",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "From palace to square"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "From palace to square"
+              },
+              {
+                "key": "pt|expert",
+                "value": "Do paço à praça"
+              },
+              {
+                "key": "pt|fun",
                 "value": "Do paço à praça"
               }
             ]
@@ -1287,11 +1623,19 @@
                     "key": "title",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The earthquake"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The earthquake"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "O terramoto"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "O terramoto"
                       }
                     ]
@@ -1300,11 +1644,19 @@
                     "key": "text",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "On the morning of 1 November 1755, All Saints' Day, the ground shook the palace."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "On the morning of 1 November 1755, All Saints' Day, the ground shook the palace."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Na manhã de 1 de novembro de 1755, dia de Todos os Santos, o chão abalou o paço."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Na manhã de 1 de novembro de 1755, dia de Todos os Santos, o chão abalou o paço."
                       }
                     ]
@@ -1317,11 +1669,19 @@
                     "key": "title",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The wave"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The wave"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "A vaga"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "A vaga"
                       }
                     ]
@@ -1330,11 +1690,19 @@
                     "key": "text",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "A wave came up the river from the Tagus."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "A wave came up the river from the Tagus."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Uma vaga subiu o rio a partir do Tejo."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Uma vaga subiu o rio a partir do Tejo."
                       }
                     ]
@@ -1347,11 +1715,19 @@
                     "key": "title",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The fire"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The fire"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "O fogo"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "O fogo"
                       }
                     ]
@@ -1360,11 +1736,19 @@
                     "key": "text",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Fire finished what was left. The library, the archive and almost everything inside were lost."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Fire finished what was left. The library, the archive and almost everything inside were lost."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "O fogo acabou o que restava. A biblioteca, o arquivo e quase tudo o que havia lá dentro perderam-se."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "O fogo acabou o que restava. A biblioteca, o arquivo e quase tudo o que havia lá dentro perderam-se."
                       }
                     ]
@@ -1377,11 +1761,19 @@
                     "key": "title",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "A strict new plan"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "A strict new plan"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Um plano rigoroso"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Um plano rigoroso"
                       }
                     ]
@@ -1390,11 +1782,19 @@
                     "key": "text",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Lisbon was rebuilt on a strict new plan, and an open square was laid out facing the river."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Lisbon was rebuilt on a strict new plan, and an open square was laid out facing the river."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Lisboa foi reconstruída segundo um plano rigoroso e traçou-se uma praça aberta ao rio."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Lisboa foi reconstruída segundo um plano rigoroso e traçou-se uma praça aberta ao rio."
                       }
                     ]
@@ -1407,11 +1807,19 @@
                     "key": "title",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The statue of 1775"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The statue of 1775"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "A estátua de 1775"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "A estátua de 1775"
                       }
                     ]
@@ -1420,11 +1828,19 @@
                     "key": "text",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "In 1775 the statue of Joseph I was unveiled in the new Praça do Comércio."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "In 1775 the statue of Joseph I was unveiled in the new Praça do Comércio."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Em 1775 foi inaugurada a estátua de D. José I na nova Praça do Comércio."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Em 1775 foi inaugurada a estátua de D. José I na nova Praça do Comércio."
                       }
                     ]
@@ -1445,11 +1861,19 @@
             "key": "heading",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "Colours of the tile panel"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "Colours of the tile panel"
+              },
+              {
+                "key": "pt|expert",
+                "value": "As cores do painel de azulejos"
+              },
+              {
+                "key": "pt|fun",
                 "value": "As cores do painel de azulejos"
               }
             ]
@@ -1462,11 +1886,19 @@
                     "key": "name",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Deep cobalt"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Deep cobalt"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Cobalto profundo"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Cobalto profundo"
                       }
                     ]
@@ -1479,11 +1911,19 @@
                     "key": "note",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The drawing: the ships and the water"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The drawing: the ships and the water"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "O desenho: os navios e a água"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "O desenho: os navios e a água"
                       }
                     ]
@@ -1496,11 +1936,19 @@
                     "key": "name",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Washed blue"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Washed blue"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Azul aguado"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Azul aguado"
                       }
                     ]
@@ -1513,11 +1961,19 @@
                     "key": "note",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The thin strokes of the sky and the waves"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The thin strokes of the sky and the waves"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Os traços finos do céu e das ondas"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Os traços finos do céu e das ondas"
                       }
                     ]
@@ -1530,11 +1986,19 @@
                     "key": "name",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Glaze white"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Glaze white"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Branco do vidrado"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Branco do vidrado"
                       }
                     ]
@@ -1547,11 +2011,19 @@
                     "key": "note",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The tin glaze, aged by three centuries"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The tin glaze, aged by three centuries"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "O vidrado de estanho, envelhecido por três séculos"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "O vidrado de estanho, envelhecido por três séculos"
                       }
                     ]
@@ -1595,11 +2067,19 @@
             "key": "heading",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "How big is it?"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "How big is it?"
+              },
+              {
+                "key": "pt|expert",
+                "value": "Qual é o tamanho?"
+              },
+              {
+                "key": "pt|fun",
                 "value": "Qual é o tamanho?"
               }
             ]
@@ -1620,11 +2100,19 @@
             "key": "poi_label",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "This picture"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "This picture"
+              },
+              {
+                "key": "pt|expert",
+                "value": "Este quadro"
+              },
+              {
+                "key": "pt|fun",
                 "value": "Este quadro"
               }
             ]
@@ -1633,11 +2121,19 @@
             "key": "caption",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "About three phones tall: 45 cm, against roughly 15 cm for a phone."
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "About three phones tall: 45 cm, against roughly 15 cm for a phone."
+              },
+              {
+                "key": "pt|expert",
+                "value": "Cerca de três telemóveis de altura: 45 cm, contra os cerca de 15 cm de um telemóvel."
+              },
+              {
+                "key": "pt|fun",
                 "value": "Cerca de três telemóveis de altura: 45 cm, contra os cerca de 15 cm de um telemóvel."
               }
             ]
@@ -1656,11 +2152,19 @@
                     "key": "heading",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Lost in a day"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Lost in a day"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Perdida num dia"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Perdida num dia"
                       }
                     ]
@@ -1669,11 +2173,19 @@
                     "key": "text",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The royal library is said to have held around 70,000 books, one of the richest collections in Europe. Almost none survived 1 November 1755."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The royal library is said to have held around 70,000 books, one of the richest collections in Europe. Almost none survived 1 November 1755."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Diz-se que a biblioteca real guardava cerca de 70 000 livros, uma das coleções mais ricas da Europa. Quase nenhum sobreviveu a 1 de novembro de 1755."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Diz-se que a biblioteca real guardava cerca de 70 000 livros, uma das coleções mais ricas da Europa. Quase nenhum sobreviveu a 1 de novembro de 1755."
                       }
                     ]
@@ -1686,11 +2198,19 @@
                     "key": "heading",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "A name that stayed"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "A name that stayed"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Um nome que ficou"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Um nome que ficou"
                       }
                     ]
@@ -1699,11 +2219,19 @@
                     "key": "text",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Many Lisboetas still call the Praça do Comércio by its old name, Terreiro do Paço, which means \"palace yard\"."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Many Lisboetas still call the Praça do Comércio by its old name, Terreiro do Paço, which means \"palace yard\"."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Muitos lisboetas ainda chamam à Praça do Comércio pelo nome antigo, Terreiro do Paço, que quer dizer \"pátio do paço\"."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Muitos lisboetas ainda chamam à Praça do Comércio pelo nome antigo, Terreiro do Paço, que quer dizer \"pátio do paço\"."
                       }
                     ]
@@ -1716,11 +2244,19 @@
                     "key": "heading",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Eight months of music"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Eight months of music"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Oito meses de música"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Oito meses de música"
                       }
                     ]
@@ -1729,11 +2265,19 @@
                     "key": "text",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The Ópera do Tejo opened in March 1755 and was said to be one of the grandest opera houses in Europe. It stood for eight months."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The Ópera do Tejo opened in March 1755 and was said to be one of the grandest opera houses in Europe. It stood for eight months."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "A Ópera do Tejo abriu em março de 1755 e dizia-se ser um dos teatros de ópera mais grandiosos da Europa. Durou oito meses."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "A Ópera do Tejo abriu em março de 1755 e dizia-se ser um dos teatros de ópera mais grandiosos da Europa. Durou oito meses."
                       }
                     ]
@@ -1754,11 +2298,19 @@
             "key": "heading",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "The king who moved"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "The king who moved"
+              },
+              {
+                "key": "pt|expert",
+                "value": "O rei que mudou a corte"
+              },
+              {
+                "key": "pt|fun",
                 "value": "O rei que mudou a corte"
               }
             ]
@@ -1767,11 +2319,19 @@
             "key": "name",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "King Manuel I"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "King Manuel I"
+              },
+              {
+                "key": "pt|expert",
+                "value": "D. Manuel I"
+              },
+              {
+                "key": "pt|fun",
                 "value": "D. Manuel I"
               }
             ]
@@ -1780,11 +2340,19 @@
             "key": "role",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "King of Portugal, 1495 to 1521"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "King of Portugal, 1495 to 1521"
+              },
+              {
+                "key": "pt|expert",
+                "value": "Rei de Portugal, 1495 a 1521"
+              },
+              {
+                "key": "pt|fun",
                 "value": "Rei de Portugal, 1495 a 1521"
               }
             ]
@@ -1793,11 +2361,19 @@
             "key": "text",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "He moved the court to the river around 1500 and filled the new palace with the wealth of the voyages to India."
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "He moved the court to the river around 1500 and filled the new palace with the wealth of the voyages to India."
+              },
+              {
+                "key": "pt|expert",
+                "value": "Mudou a corte para o rio por volta de 1500 e encheu o novo paço com a riqueza das viagens à Índia."
+              },
+              {
+                "key": "pt|fun",
                 "value": "Mudou a corte para o rio por volta de 1500 e encheu o novo paço com a riqueza das viagens à Índia."
               }
             ]
@@ -1813,11 +2389,19 @@
             "key": "heading",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "Timeline"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "Timeline"
+              },
+              {
+                "key": "pt|expert",
+                "value": "Cronologia"
+              },
+              {
+                "key": "pt|fun",
                 "value": "Cronologia"
               }
             ]
@@ -1834,11 +2418,19 @@
                     "key": "date",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "c. 1500"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "c. 1500"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "c. 1500"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "c. 1500"
                       }
                     ]
@@ -1847,11 +2439,19 @@
                     "key": "title",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The king moves to the river"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The king moves to the river"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "O rei muda-se para o rio"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "O rei muda-se para o rio"
                       }
                     ]
@@ -1860,11 +2460,19 @@
                     "key": "text",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Manuel I builds a new palace beside the docks, away from the old castle on the hill."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Manuel I builds a new palace beside the docks, away from the old castle on the hill."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "D. Manuel I constrói um novo paço junto às docas, longe do velho castelo no alto."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "D. Manuel I constrói um novo paço junto às docas, longe do velho castelo no alto."
                       }
                     ]
@@ -1877,11 +2485,19 @@
                     "key": "date",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "1580s"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "1580s"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Década de 1580"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Década de 1580"
                       }
                     ]
@@ -1890,11 +2506,19 @@
                     "key": "title",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The domed tower rises"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The domed tower rises"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Ergue-se o torreão"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Ergue-se o torreão"
                       }
                     ]
@@ -1903,11 +2527,19 @@
                     "key": "text",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Philip I, king of Portugal and Spain, gives the palace a new river front and its corner tower, the Torreão."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Philip I, king of Portugal and Spain, gives the palace a new river front and its corner tower, the Torreão."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Filipe I, rei de Portugal e de Espanha, dá ao paço uma nova frente ribeirinha e o torreão de cúpula."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Filipe I, rei de Portugal e de Espanha, dá ao paço uma nova frente ribeirinha e o torreão de cúpula."
                       }
                     ]
@@ -1920,11 +2552,19 @@
                     "key": "date",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "23 Apr 1662"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "23 Apr 1662"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "23 abr. 1662"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "23 abr. 1662"
                       }
                     ]
@@ -1933,11 +2573,19 @@
                     "key": "title",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "A royal procession"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "A royal procession"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Um cortejo real"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Um cortejo real"
                       }
                     ]
@@ -1946,11 +2594,19 @@
                     "key": "text",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The yard fills for the departure of Catherine of Braganza, who sailed to England to marry Charles II."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The yard fills for the departure of Catherine of Braganza, who sailed to England to marry Charles II."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "O terreiro enche-se para a partida de D. Catarina de Bragança, que seguiu para Inglaterra a fim de casar com Carlos II."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "O terreiro enche-se para a partida de D. Catarina de Bragança, que seguiu para Inglaterra a fim de casar com Carlos II."
                       }
                     ]
@@ -1963,11 +2619,19 @@
                     "key": "date",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "2 Mar 1755"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "2 Mar 1755"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "2 mar. 1755"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "2 mar. 1755"
                       }
                     ]
@@ -1976,11 +2640,19 @@
                     "key": "title",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The opera opens"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The opera opens"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Abre a ópera"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Abre a ópera"
                       }
                     ]
@@ -1989,11 +2661,19 @@
                     "key": "text",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The Ópera do Tejo, the royal opera house beside the palace, opens its doors."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The Ópera do Tejo, the royal opera house beside the palace, opens its doors."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "A Ópera do Tejo, o teatro de ópera real junto ao paço, abre as portas."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "A Ópera do Tejo, o teatro de ópera real junto ao paço, abre as portas."
                       }
                     ]
@@ -2006,11 +2686,19 @@
                     "key": "date",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "1 Nov 1755"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "1 Nov 1755"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "1 nov. 1755"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "1 nov. 1755"
                       }
                     ]
@@ -2019,11 +2707,19 @@
                     "key": "title",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Earthquake, fire and wave"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Earthquake, fire and wave"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Terramoto, incêndio e maremoto"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Terramoto, incêndio e maremoto"
                       }
                     ]
@@ -2032,11 +2728,19 @@
                     "key": "text",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The palace, its library and its collections are lost in one day."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The palace, its library and its collections are lost in one day."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "O paço, a biblioteca e as coleções perdem-se num só dia."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "O paço, a biblioteca e as coleções perdem-se num só dia."
                       }
                     ]
@@ -2049,11 +2753,19 @@
                     "key": "date",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "1775"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "1775"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "1775"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "1775"
                       }
                     ]
@@ -2062,11 +2774,19 @@
                     "key": "title",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "A square takes its place"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "A square takes its place"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Uma praça toma o seu lugar"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Uma praça toma o seu lugar"
                       }
                     ]
@@ -2075,11 +2795,19 @@
                     "key": "text",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The statue of Joseph I is unveiled in the new Praça do Comércio, the heart of the rebuilt city."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The statue of Joseph I is unveiled in the new Praça do Comércio, the heart of the rebuilt city."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "É inaugurada a estátua de D. José I na nova Praça do Comércio, coração da cidade reconstruída."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "É inaugurada a estátua de D. José I na nova Praça do Comércio, coração da cidade reconstruída."
                       }
                     ]
@@ -2104,11 +2832,19 @@
             "key": "heading",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "Centuries by the river"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "Centuries by the river"
+              },
+              {
+                "key": "pt|expert",
+                "value": "Séculos junto ao rio"
+              },
+              {
+                "key": "pt|fun",
                 "value": "Séculos junto ao rio"
               }
             ]
@@ -2121,11 +2857,19 @@
                     "key": "title",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "By the river, c. 1500"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "By the river, c. 1500"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Junto ao rio, c. 1500"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Junto ao rio, c. 1500"
                       }
                     ]
@@ -2134,11 +2878,19 @@
                     "key": "body",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Manuel I left the old castle on the hill and built a new palace at the water's edge. From its windows the king could see ships arriving at the docks, and offices, a chapel and the royal archive soon grew around it."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Manuel I left the old castle on the hill and built a new palace at the water's edge. From its windows the king could see ships arriving at the docks, and offices, a chapel and the royal archive soon grew around it."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "D. Manuel I deixou o velho castelo no alto e construiu um novo paço à beira da água. Das janelas, o rei via chegar os navios às docas, e à volta cresceram depressa gabinetes, uma capela e o arquivo real."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "D. Manuel I deixou o velho castelo no alto e construiu um novo paço à beira da água. Das janelas, o rei via chegar os navios às docas, e à volta cresceram depressa gabinetes, uma capela e o arquivo real."
                       }
                     ]
@@ -2151,11 +2903,19 @@
                     "key": "title",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Tower and library, 1580s"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Tower and library, 1580s"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Torre e biblioteca, anos 1580"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Torre e biblioteca, anos 1580"
                       }
                     ]
@@ -2164,11 +2924,19 @@
                     "key": "body",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Under Philip I, who ruled Portugal and Spain, the palace gained a new river front and the domed Torreão. Sailors spotted the tower long before they saw the city itself. Inside were a famous library, paintings and maps."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Under Philip I, who ruled Portugal and Spain, the palace gained a new river front and the domed Torreão. Sailors spotted the tower long before they saw the city itself. Inside were a famous library, paintings and maps."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Com Filipe I, que reinava em Portugal e em Espanha, o paço ganhou uma nova frente ribeirinha e o Torreão de cúpula. Os marinheiros avistavam a torre muito antes de verem a própria cidade. Lá dentro estavam uma célebre biblioteca, pinturas e mapas."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Com Filipe I, que reinava em Portugal e em Espanha, o paço ganhou uma nova frente ribeirinha e o Torreão de cúpula. Os marinheiros avistavam a torre muito antes de verem a própria cidade. Lá dentro estavam uma célebre biblioteca, pinturas e mapas."
                       }
                     ]
@@ -2181,11 +2949,19 @@
                     "key": "title",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "1 November 1755"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "1 November 1755"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "1 de novembro de 1755"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "1 de novembro de 1755"
                       }
                     ]
@@ -2194,11 +2970,19 @@
                     "key": "body",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "An earthquake struck on All Saints' Day, then a wave rose from the river and fire spread. The royal family was elsewhere, but the library, the archive and nearly all the rest were gone by the end of the day."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "An earthquake struck on All Saints' Day, then a wave rose from the river and fire spread. The royal family was elsewhere, but the library, the archive and nearly all the rest were gone by the end of the day."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Um terramoto abalou a cidade no dia de Todos os Santos, depois veio uma vaga do rio e o fogo alastrou. A família real estava noutro lugar, mas a biblioteca, o arquivo e quase tudo o resto perderam-se num só dia."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Um terramoto abalou a cidade no dia de Todos os Santos, depois veio uma vaga do rio e o fogo alastrou. A família real estava noutro lugar, mas a biblioteca, o arquivo e quase tudo o resto perderam-se num só dia."
                       }
                     ]
@@ -2211,11 +2995,19 @@
                     "key": "title",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The square of 1775"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The square of 1775"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "A praça de 1775"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "A praça de 1775"
                       }
                     ]
@@ -2224,11 +3016,19 @@
                     "key": "body",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The rebuilt city put an open square where the palace had been, facing the river. In 1775 the statue of Joseph I was unveiled there, and it became the heart of the rebuilt city. Many Lisboetas still say Terreiro do Paço, the palace yard."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The rebuilt city put an open square where the palace had been, facing the river. In 1775 the statue of Joseph I was unveiled there, and it became the heart of the rebuilt city. Many Lisboetas still say Terreiro do Paço, the palace yard."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "A cidade reconstruída pôs uma praça aberta ao rio no lugar do paço. Em 1775 foi inaugurada ali a estátua de D. José I, e a praça tornou-se o coração da cidade reconstruída. Muitos lisboetas ainda dizem Terreiro do Paço, o pátio do paço."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "A cidade reconstruída pôs uma praça aberta ao rio no lugar do paço. Em 1775 foi inaugurada ali a estátua de D. José I, e a praça tornou-se o coração da cidade reconstruída. Muitos lisboetas ainda dizem Terreiro do Paço, o pátio do paço."
                       }
                     ]
@@ -2253,11 +3053,19 @@
                     "key": "speaker",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The palace guide"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The palace guide"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "A guia do paço"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "A guia do paço"
                       }
                     ]
@@ -2266,11 +3074,19 @@
                     "key": "line",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Welcome to the Terreiro do Paço. Do you know what that name means?"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Welcome to the Terreiro do Paço. Do you know what that name means?"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Boas-vindas ao Terreiro do Paço. Sabe o que quer dizer este nome?"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Boas-vindas ao Terreiro do Paço. Sabe o que quer dizer este nome?"
                       }
                     ]
@@ -2279,11 +3095,19 @@
                     "key": "choice_1",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "No, tell me"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "No, tell me"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Não, conte-me"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Não, conte-me"
                       }
                     ]
@@ -2292,11 +3116,19 @@
                     "key": "reply_1",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Terreiro is an open yard and Paço is the palace: the palace yard."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Terreiro is an open yard and Paço is the palace: the palace yard."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Terreiro é um pátio aberto e paço é o palácio: o pátio do paço."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Terreiro é um pátio aberto e paço é o palácio: o pátio do paço."
                       }
                     ]
@@ -2305,11 +3137,19 @@
                     "key": "choice_2",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Yes, palace yard"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Yes, palace yard"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Sim, pátio do paço"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Sim, pátio do paço"
                       }
                     ]
@@ -2318,11 +3158,19 @@
                     "key": "reply_2",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Then you already know where you are standing."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Then you already know where you are standing."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Então já sabe onde está."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Então já sabe onde está."
                       }
                     ]
@@ -2335,11 +3183,19 @@
                     "key": "speaker",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The palace guide"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The palace guide"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "A guia do paço"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "A guia do paço"
                       }
                     ]
@@ -2348,11 +3204,19 @@
                     "key": "line",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "A royal palace stood here for about 250 years, with the docks right beside it."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "A royal palace stood here for about 250 years, with the docks right beside it."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Aqui existiu um paço real durante cerca de 250 anos, com as docas mesmo ao lado."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Aqui existiu um paço real durante cerca de 250 anos, com as docas mesmo ao lado."
                       }
                     ]
@@ -2365,11 +3229,19 @@
                     "key": "speaker",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The palace guide"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The palace guide"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "A guia do paço"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "A guia do paço"
                       }
                     ]
@@ -2378,11 +3250,19 @@
                     "key": "line",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "On 1 November 1755 an earthquake, a wave and a fire took it all in one day."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "On 1 November 1755 an earthquake, a wave and a fire took it all in one day."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "A 1 de novembro de 1755, um terramoto, uma vaga e um incêndio levaram tudo num só dia."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "A 1 de novembro de 1755, um terramoto, uma vaga e um incêndio levaram tudo num só dia."
                       }
                     ]
@@ -2395,11 +3275,19 @@
                     "key": "speaker",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The palace guide"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The palace guide"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "A guia do paço"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "A guia do paço"
                       }
                     ]
@@ -2408,11 +3296,19 @@
                     "key": "line",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Look around: the square that replaced it opens to the river like a front door."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Look around: the square that replaced it opens to the river like a front door."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Olhe à volta: a praça que o substituiu abre-se ao rio como uma porta de entrada."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Olhe à volta: a praça que o substituiu abre-se ao rio como uma porta de entrada."
                       }
                     ]
@@ -2448,11 +3344,19 @@
             "key": "heading",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "In pictures"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "In pictures"
+              },
+              {
+                "key": "pt|expert",
+                "value": "Em imagens"
+              },
+              {
+                "key": "pt|fun",
                 "value": "Em imagens"
               }
             ]
@@ -2469,11 +3373,19 @@
                     "key": "caption",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "A royal procession crosses the Terreiro do Paço, 23 April 1662. Anonymous painter."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "A royal procession crosses the Terreiro do Paço, 23 April 1662. Anonymous painter."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Um cortejo real atravessa o Terreiro do Paço, 23 de abril de 1662. Pintor anónimo."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Um cortejo real atravessa o Terreiro do Paço, 23 de abril de 1662. Pintor anónimo."
                       }
                     ]
@@ -2482,11 +3394,19 @@
                     "key": "credit",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Public domain"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Public domain"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Domínio público"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Domínio público"
                       }
                     ]
@@ -2503,11 +3423,19 @@
                     "key": "caption",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The ruins of the Ópera do Tejo after the earthquake. Engraving by Jacques-Philippe Le Bas, 1757."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The ruins of the Ópera do Tejo after the earthquake. Engraving by Jacques-Philippe Le Bas, 1757."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "As ruínas da Ópera do Tejo depois do terramoto. Gravura de Jacques-Philippe Le Bas, 1757."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "As ruínas da Ópera do Tejo depois do terramoto. Gravura de Jacques-Philippe Le Bas, 1757."
                       }
                     ]
@@ -2516,11 +3444,19 @@
                     "key": "credit",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Public domain"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Public domain"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Domínio público"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Domínio público"
                       }
                     ]
@@ -2537,11 +3473,19 @@
                     "key": "caption",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The palace front and its formal garden, drawn for a firework display in 1687. Print by João dos Reis."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The palace front and its formal garden, drawn for a firework display in 1687. Print by João dos Reis."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "A fachada do paço e o seu jardim formal, desenhados para um fogo de artifício em 1687. Gravura de João dos Reis."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "A fachada do paço e o seu jardim formal, desenhados para um fogo de artifício em 1687. Gravura de João dos Reis."
                       }
                     ]
@@ -2550,11 +3494,19 @@
                     "key": "credit",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Public domain"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Public domain"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Domínio público"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Domínio público"
                       }
                     ]
@@ -2571,11 +3523,19 @@
                     "key": "caption",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The Praça do Comércio seen from the river today, with the castle hill behind. Photo, 2025."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The Praça do Comércio seen from the river today, with the castle hill behind. Photo, 2025."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "A Praça do Comércio vista do rio nos dias de hoje, com a colina do castelo ao fundo. Fotografia, 2025."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "A Praça do Comércio vista do rio nos dias de hoje, com a colina do castelo ao fundo. Fotografia, 2025."
                       }
                     ]
@@ -2584,11 +3544,19 @@
                     "key": "credit",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Jakub Hałun, CC BY 4.0"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Jakub Hałun, CC BY 4.0"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Jakub Hałun, CC BY 4.0"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Jakub Hałun, CC BY 4.0"
                       }
                     ]
@@ -2609,11 +3577,19 @@
             "key": "heading",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "Palace then, square now"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "Palace then, square now"
+              },
+              {
+                "key": "pt|expert",
+                "value": "O paço de então, a praça de hoje"
+              },
+              {
+                "key": "pt|fun",
                 "value": "O paço de então, a praça de hoje"
               }
             ]
@@ -2630,11 +3606,19 @@
             "key": "before_label",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "Before 1755"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "Before 1755"
+              },
+              {
+                "key": "pt|expert",
+                "value": "Antes de 1755"
+              },
+              {
+                "key": "pt|fun",
                 "value": "Antes de 1755"
               }
             ]
@@ -2643,11 +3627,19 @@
             "key": "after_label",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "Today"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "Today"
+              },
+              {
+                "key": "pt|expert",
+                "value": "Hoje"
+              },
+              {
+                "key": "pt|fun",
                 "value": "Hoje"
               }
             ]
@@ -2663,11 +3655,19 @@
             "key": "heading",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "Explore the painting"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "Explore the painting"
+              },
+              {
+                "key": "pt|expert",
+                "value": "Explore a pintura"
+              },
+              {
+                "key": "pt|fun",
                 "value": "Explore a pintura"
               }
             ]
@@ -2692,11 +3692,19 @@
                     "key": "title",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The domed tower"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The domed tower"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "O torreão"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "O torreão"
                       }
                     ]
@@ -2705,11 +3713,19 @@
                     "key": "text",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The Torreão, the corner tower with its dome, was the palace's landmark from the river."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The Torreão, the corner tower with its dome, was the palace's landmark from the river."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "O torreão, a torre de canto com a sua cúpula, era o ex-líbris do paço visto do rio."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "O torreão, a torre de canto com a sua cúpula, era o ex-líbris do paço visto do rio."
                       }
                     ]
@@ -2730,11 +3746,19 @@
                     "key": "title",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "A slender tower"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "A slender tower"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Uma torre esguia"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Uma torre esguia"
                       }
                     ]
@@ -2743,11 +3767,19 @@
                     "key": "text",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "A slim tower rises behind the long palace front."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "A slim tower rises behind the long palace front."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Uma torre esguia ergue-se por trás da longa fachada do paço."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Uma torre esguia ergue-se por trás da longa fachada do paço."
                       }
                     ]
@@ -2768,11 +3800,19 @@
                     "key": "title",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The stone quay"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The stone quay"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "O cais de pedra"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "O cais de pedra"
                       }
                     ]
@@ -2781,11 +3821,19 @@
                     "key": "text",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "A stone quay reached out into the river, where royal and merchant boats landed. The river steps of the square, the Cais das Colunas, still serve that purpose."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "A stone quay reached out into the river, where royal and merchant boats landed. The river steps of the square, the Cais das Colunas, still serve that purpose."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Um cais de pedra avançava pelo rio, onde atracavam barcos reais e de mercadores. Os degraus do rio da praça, o Cais das Colunas, ainda cumprem essa função."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Um cais de pedra avançava pelo rio, onde atracavam barcos reais e de mercadores. Os degraus do rio da praça, o Cais das Colunas, ainda cumprem essa função."
                       }
                     ]
@@ -2806,11 +3854,19 @@
                     "key": "title",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Coaches in the yard"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Coaches in the yard"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Carruagens no terreiro"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Carruagens no terreiro"
                       }
                     ]
@@ -2819,11 +3875,19 @@
                     "key": "text",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Coaches cross the open yard, where the court showed itself to the city."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Coaches cross the open yard, where the court showed itself to the city."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Carruagens atravessam o terreiro aberto, onde a corte se mostrava à cidade."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Carruagens atravessam o terreiro aberto, onde a corte se mostrava à cidade."
                       }
                     ]
@@ -2844,11 +3908,19 @@
                     "key": "title",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The town on the hill"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The town on the hill"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "A cidade na colina"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "A cidade na colina"
                       }
                     ]
@@ -2857,11 +3929,19 @@
                     "key": "text",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Behind the palace the old town climbs the hill in towers and roofs."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Behind the palace the old town climbs the hill in towers and roofs."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Por trás do paço, a cidade velha sobe a colina em torres e telhados."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Por trás do paço, a cidade velha sobe a colina em torres e telhados."
                       }
                     ]
@@ -2882,11 +3962,19 @@
             "key": "heading",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "The tiles, close up"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "The tiles, close up"
+              },
+              {
+                "key": "pt|expert",
+                "value": "Os azulejos de perto"
+              },
+              {
+                "key": "pt|fun",
                 "value": "Os azulejos de perto"
               }
             ]
@@ -2899,11 +3987,19 @@
             "key": "caption",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "Ships at the Ribeira das Naus, the royal dockyard beside the palace, on the Great Panorama of Lisbon, a tile panel from about 1700. Photo: RickMorais, CC BY-SA 4.0."
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "Ships at the Ribeira das Naus, the royal dockyard beside the palace, on the Great Panorama of Lisbon, a tile panel from about 1700. Photo: RickMorais, CC BY-SA 4.0."
+              },
+              {
+                "key": "pt|expert",
+                "value": "Navios na Ribeira das Naus, o estaleiro real junto ao paço, no Grande Panorama de Lisboa, um painel de azulejos de cerca de 1700. Fotografia: RickMorais, CC BY-SA 4.0."
+              },
+              {
+                "key": "pt|fun",
                 "value": "Navios na Ribeira das Naus, o estaleiro real junto ao paço, no Grande Panorama de Lisboa, um painel de azulejos de cerca de 1700. Fotografia: RickMorais, CC BY-SA 4.0."
               }
             ]
@@ -2919,11 +4015,19 @@
             "key": "heading",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "The square today, on film"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "The square today, on film"
+              },
+              {
+                "key": "pt|expert",
+                "value": "A praça hoje, em vídeo"
+              },
+              {
+                "key": "pt|fun",
                 "value": "A praça hoje, em vídeo"
               }
             ]
@@ -2940,7 +4044,7 @@
             "asset": "video/lisbon_square_castle_55s.vtt",
             "asset_by_language": [
               {
-                "lang": "pt",
+                "key": "pt",
                 "value": "video/lisbon_square_castle_55s_pt.vtt"
               }
             ],
@@ -2950,11 +4054,19 @@
             "key": "title",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "Lisbon, the square and the castle"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "Lisbon, the square and the castle"
+              },
+              {
+                "key": "pt|expert",
+                "value": "Lisboa, a praça e o castelo"
+              },
+              {
+                "key": "pt|fun",
                 "value": "Lisboa, a praça e o castelo"
               }
             ]
@@ -2970,11 +4082,19 @@
             "key": "heading",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "In 3D (stand-in model)"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "In 3D (stand-in model)"
+              },
+              {
+                "key": "pt|expert",
+                "value": "Em 3D (modelo provisório)"
+              },
+              {
+                "key": "pt|fun",
                 "value": "Em 3D (modelo provisório)"
               }
             ]
@@ -2987,11 +4107,19 @@
             "key": "title",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "A tiled arch (stand-in model)"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "A tiled arch (stand-in model)"
+              },
+              {
+                "key": "pt|expert",
+                "value": "Um arco de azulejos (modelo provisório)"
+              },
+              {
+                "key": "pt|fun",
                 "value": "Um arco de azulejos (modelo provisório)"
               }
             ]
@@ -3007,11 +4135,19 @@
             "key": "heading",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "A tiled room (stand-in panorama)"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "A tiled room (stand-in panorama)"
+              },
+              {
+                "key": "pt|expert",
+                "value": "Uma sala de azulejos (panorama provisório)"
+              },
+              {
+                "key": "pt|fun",
                 "value": "Uma sala de azulejos (panorama provisório)"
               }
             ]
@@ -3024,11 +4160,19 @@
             "key": "title",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "A tiled room (stand-in panorama)"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "A tiled room (stand-in panorama)"
+              },
+              {
+                "key": "pt|expert",
+                "value": "Uma sala de azulejos (panorama provisório)"
+              },
+              {
+                "key": "pt|fun",
                 "value": "Uma sala de azulejos (panorama provisório)"
               }
             ]
@@ -3044,11 +4188,19 @@
             "key": "heading",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "Find it on the wall"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "Find it on the wall"
+              },
+              {
+                "key": "pt|expert",
+                "value": "Encontre-o na parede"
+              },
+              {
+                "key": "pt|fun",
                 "value": "Encontre-o na parede"
               }
             ]
@@ -3064,11 +4216,19 @@
             "key": "heading",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "A tiled arch in your room (stand-in model)"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "A tiled arch in your room (stand-in model)"
+              },
+              {
+                "key": "pt|expert",
+                "value": "Um arco de azulejos na sua sala (modelo provisório)"
+              },
+              {
+                "key": "pt|fun",
                 "value": "Um arco de azulejos na sua sala (modelo provisório)"
               }
             ]
@@ -3088,11 +4248,19 @@
             "key": "heading",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "Listen"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "Listen"
+              },
+              {
+                "key": "pt|expert",
+                "value": "Ouvir"
+              },
+              {
+                "key": "pt|fun",
                 "value": "Ouvir"
               }
             ]
@@ -3101,7 +4269,7 @@
             "asset": "audio/guide_paco_en.mp3",
             "asset_by_language": [
               {
-                "lang": "pt",
+                "key": "pt",
                 "value": "audio/guide_paco_pt.mp3"
               }
             ],
@@ -3111,7 +4279,7 @@
             "asset": "audio/guide_paco_en.vtt",
             "asset_by_language": [
               {
-                "lang": "pt",
+                "key": "pt",
                 "value": "audio/guide_paco_pt.vtt"
               }
             ],
@@ -3121,11 +4289,19 @@
             "key": "title",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "Guided tour of the Ribeira Palace"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "Guided tour of the Ribeira Palace"
+              },
+              {
+                "key": "pt|expert",
+                "value": "Visita guiada ao Paço da Ribeira"
+              },
+              {
+                "key": "pt|fun",
                 "value": "Visita guiada ao Paço da Ribeira"
               }
             ]
@@ -3145,11 +4321,19 @@
                     "key": "question",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Which king moved the royal court from the castle to the river?"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Which king moved the royal court from the castle to the river?"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Que rei mudou a corte do castelo para o rio?"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Que rei mudou a corte do castelo para o rio?"
                       }
                     ]
@@ -3158,11 +4342,19 @@
                     "key": "option_1",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Afonso Henriques"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Afonso Henriques"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "D. Afonso Henriques"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "D. Afonso Henriques"
                       }
                     ]
@@ -3171,11 +4363,19 @@
                     "key": "option_2",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Manuel I"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Manuel I"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "D. Manuel I"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "D. Manuel I"
                       }
                     ]
@@ -3184,11 +4384,19 @@
                     "key": "option_3",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "João V"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "João V"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "D. João V"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "D. João V"
                       }
                     ]
@@ -3201,11 +4409,19 @@
                     "key": "explanation",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Manuel I built his palace by the docks around 1500, where the ships arrived."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Manuel I built his palace by the docks around 1500, where the ships arrived."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "D. Manuel I construiu o seu paço junto às docas por volta de 1500, onde chegavam os navios."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "D. Manuel I construiu o seu paço junto às docas por volta de 1500, onde chegavam os navios."
                       }
                     ]
@@ -3218,11 +4434,19 @@
                     "key": "question",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "What was the royal opera house beside the palace called?"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "What was the royal opera house beside the palace called?"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Como se chamava o teatro de ópera real junto ao paço?"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Como se chamava o teatro de ópera real junto ao paço?"
                       }
                     ]
@@ -3231,11 +4455,19 @@
                     "key": "option_1",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Teatro de São Carlos"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Teatro de São Carlos"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Teatro de São Carlos"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Teatro de São Carlos"
                       }
                     ]
@@ -3244,11 +4476,19 @@
                     "key": "option_2",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Ópera do Tejo"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Ópera do Tejo"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Ópera do Tejo"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Ópera do Tejo"
                       }
                     ]
@@ -3257,11 +4497,19 @@
                     "key": "option_3",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Coliseu dos Recreios"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Coliseu dos Recreios"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Coliseu dos Recreios"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Coliseu dos Recreios"
                       }
                     ]
@@ -3274,11 +4522,19 @@
                     "key": "explanation",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The Ópera do Tejo opened in March 1755 and was destroyed eight months later."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The Ópera do Tejo opened in March 1755 and was destroyed eight months later."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "A Ópera do Tejo abriu em março de 1755 e foi destruída oito meses depois."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "A Ópera do Tejo abriu em março de 1755 e foi destruída oito meses depois."
                       }
                     ]
@@ -3291,11 +4547,19 @@
                     "key": "question",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "What stands where the palace used to be?"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "What stands where the palace used to be?"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "O que existe hoje onde ficava o paço?"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "O que existe hoje onde ficava o paço?"
                       }
                     ]
@@ -3304,11 +4568,19 @@
                     "key": "option_1",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The Rossio"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The Rossio"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "O Rossio"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "O Rossio"
                       }
                     ]
@@ -3317,11 +4589,19 @@
                     "key": "option_2",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The Praça do Comércio"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The Praça do Comércio"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "A Praça do Comércio"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "A Praça do Comércio"
                       }
                     ]
@@ -3330,11 +4610,19 @@
                     "key": "option_3",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The Praça da Figueira"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The Praça da Figueira"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "A Praça da Figueira"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "A Praça da Figueira"
                       }
                     ]
@@ -3347,11 +4635,19 @@
                     "key": "explanation",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The open square was laid out facing the river after the earthquake."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The open square was laid out facing the river after the earthquake."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "A praça aberta ao rio foi traçada depois do terramoto."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "A praça aberta ao rio foi traçada depois do terramoto."
                       }
                     ]
@@ -3376,11 +4672,19 @@
                     "key": "question",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The palace survived the earthquake of 1755."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The palace survived the earthquake of 1755."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "O paço sobreviveu ao terramoto de 1755."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "O paço sobreviveu ao terramoto de 1755."
                       }
                     ]
@@ -3392,11 +4696,19 @@
                     "key": "explanation",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "It was lost the same day, with its library."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "It was lost the same day, with its library."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Perdeu-se nesse mesmo dia, com a sua biblioteca."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Perdeu-se nesse mesmo dia, com a sua biblioteca."
                       }
                     ]
@@ -3409,11 +4721,19 @@
                     "key": "question",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Terreiro do Paço means 'palace yard'."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Terreiro do Paço means 'palace yard'."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Terreiro do Paço quer dizer 'pátio do paço'."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Terreiro do Paço quer dizer 'pátio do paço'."
                       }
                     ]
@@ -3426,11 +4746,19 @@
                     "key": "explanation",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Terreiro is an open yard and Paço is the palace."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Terreiro is an open yard and Paço is the palace."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Terreiro é um pátio aberto e paço é o palácio."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Terreiro é um pátio aberto e paço é o palácio."
                       }
                     ]
@@ -3459,11 +4787,19 @@
                     "key": "question",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Which picture shows the river front BEFORE the earthquake?"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Which picture shows the river front BEFORE the earthquake?"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Qual das imagens mostra a frente ribeirinha ANTES do terramoto?"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Qual das imagens mostra a frente ribeirinha ANTES do terramoto?"
                       }
                     ]
@@ -3472,11 +4808,19 @@
                     "key": "option_1",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The painting"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The painting"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "A pintura"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "A pintura"
                       }
                     ]
@@ -3485,11 +4829,19 @@
                     "key": "option_2",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The photograph"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The photograph"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "A fotografia"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "A fotografia"
                       }
                     ]
@@ -3510,11 +4862,19 @@
                     "key": "explanation",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The painting still shows the palace and its domed tower."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The painting still shows the palace and its domed tower."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "A pintura ainda mostra o paço e o seu torreão."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "A pintura ainda mostra o paço e o seu torreão."
                       }
                     ]
@@ -3535,11 +4895,19 @@
             "key": "question",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "Which would you most like to have seen?"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "Which would you most like to have seen?"
+              },
+              {
+                "key": "pt|expert",
+                "value": "O que gostaria mais de ter visto?"
+              },
+              {
+                "key": "pt|fun",
                 "value": "O que gostaria mais de ter visto?"
               }
             ]
@@ -3552,11 +4920,19 @@
                     "key": "text",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The royal library"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The royal library"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "A biblioteca real"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "A biblioteca real"
                       }
                     ]
@@ -3569,11 +4945,19 @@
                     "key": "text",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The Ópera do Tejo"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The Ópera do Tejo"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "A Ópera do Tejo"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "A Ópera do Tejo"
                       }
                     ]
@@ -3586,11 +4970,19 @@
                     "key": "text",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The domed tower (Torreão)"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The domed tower (Torreão)"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "A torre de cúpula (Torreão)"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "A torre de cúpula (Torreão)"
                       }
                     ]
@@ -3603,11 +4995,19 @@
                     "key": "text",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "The fleet arriving at the docks"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "The fleet arriving at the docks"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "A frota a chegar às docas"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "A frota a chegar às docas"
                       }
                     ]
@@ -3628,11 +5028,19 @@
             "key": "item_name",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "Stamp of the Ribeira Palace"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "Stamp of the Ribeira Palace"
+              },
+              {
+                "key": "pt|expert",
+                "value": "Selo do Paço da Ribeira"
+              },
+              {
+                "key": "pt|fun",
                 "value": "Selo do Paço da Ribeira"
               }
             ]
@@ -3641,11 +5049,19 @@
             "key": "series",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "Castles and towers"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "Castles and towers"
+              },
+              {
+                "key": "pt|expert",
+                "value": "Castelos e torres"
+              },
+              {
+                "key": "pt|fun",
                 "value": "Castelos e torres"
               }
             ]
@@ -3661,11 +5077,19 @@
             "key": "question",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "Did this card bring the palace back to life?"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "Did this card bring the palace back to life?"
+              },
+              {
+                "key": "pt|expert",
+                "value": "Este cartão fez o paço voltar à vida?"
+              },
+              {
+                "key": "pt|fun",
                 "value": "Este cartão fez o paço voltar à vida?"
               }
             ]
@@ -3709,11 +5133,19 @@
             "key": "heading",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "Visit the site"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "Visit the site"
+              },
+              {
+                "key": "pt|expert",
+                "value": "Visite o local"
+              },
+              {
+                "key": "pt|fun",
                 "value": "Visite o local"
               }
             ]
@@ -3730,11 +5162,19 @@
                     "key": "label",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Where"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Where"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Onde"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Onde"
                       }
                     ]
@@ -3743,11 +5183,19 @@
                     "key": "value",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Praça do Comércio, Lisbon"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Praça do Comércio, Lisbon"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Praça do Comércio, Lisboa"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Praça do Comércio, Lisboa"
                       }
                     ]
@@ -3764,11 +5212,19 @@
                     "key": "label",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Open"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Open"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Aberto"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Aberto"
                       }
                     ]
@@ -3777,11 +5233,19 @@
                     "key": "value",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "A public square, open every day at all hours"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "A public square, open every day at all hours"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Uma praça pública, aberta todos os dias a qualquer hora"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Uma praça pública, aberta todos os dias a qualquer hora"
                       }
                     ]
@@ -3798,11 +5262,19 @@
                     "key": "label",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Cost"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Cost"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Preço"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Preço"
                       }
                     ]
@@ -3811,11 +5283,19 @@
                     "key": "value",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Free"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Free"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Gratuito"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Gratuito"
                       }
                     ]
@@ -3832,11 +5312,19 @@
                     "key": "label",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Nearby"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Nearby"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Perto"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Perto"
                       }
                     ]
@@ -3845,11 +5333,19 @@
                     "key": "value",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Cais das Colunas and the Arco da Rua Augusta"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Cais das Colunas and the Arco da Rua Augusta"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Cais das Colunas e Arco da Rua Augusta"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Cais das Colunas e Arco da Rua Augusta"
                       }
                     ]
@@ -3874,11 +5370,19 @@
             "key": "heading",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "Nearby on the panel"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "Nearby on the panel"
+              },
+              {
+                "key": "pt|expert",
+                "value": "Perto, no painel"
+              },
+              {
+                "key": "pt|fun",
                 "value": "Perto, no painel"
               }
             ]
@@ -3898,11 +5402,19 @@
                     "key": "title",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Terreiro do Paço em 1662 (painting)"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Terreiro do Paço em 1662 (painting)"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Terreiro do Paço em 1662 (pintura)"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Terreiro do Paço em 1662 (pintura)"
                       }
                     ]
@@ -3911,11 +5423,19 @@
                     "key": "author",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Dirk Stoop"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Dirk Stoop"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Dirk Stoop"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Dirk Stoop"
                       }
                     ]
@@ -3924,11 +5444,19 @@
                     "key": "licence",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Public domain"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Public domain"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Domínio público"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Domínio público"
                       }
                     ]
@@ -3941,11 +5469,19 @@
                     "key": "title",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Terreiro do Paço before the earthquake of 1755 (painting)"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Terreiro do Paço before the earthquake of 1755 (painting)"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Terreiro do Paço antes do terramoto de 1755 (pintura)"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Terreiro do Paço antes do terramoto de 1755 (pintura)"
                       }
                     ]
@@ -3954,11 +5490,19 @@
                     "key": "author",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Unknown, 18th century"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Unknown, 18th century"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Unknown, 18th century"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Unknown, 18th century"
                       }
                     ]
@@ -3967,11 +5511,19 @@
                     "key": "licence",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Public domain"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Public domain"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Domínio público"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Domínio público"
                       }
                     ]
@@ -3984,11 +5536,19 @@
                     "key": "title",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Ruins of the Ópera do Tejo, 1757 (engraving)"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Ruins of the Ópera do Tejo, 1757 (engraving)"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Ruínas da Ópera do Tejo, 1757 (gravura)"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Ruínas da Ópera do Tejo, 1757 (gravura)"
                       }
                     ]
@@ -3997,11 +5557,19 @@
                     "key": "author",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Jacques-Philippe Le Bas"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Jacques-Philippe Le Bas"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Jacques-Philippe Le Bas"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Jacques-Philippe Le Bas"
                       }
                     ]
@@ -4010,11 +5578,19 @@
                     "key": "licence",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Public domain"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Public domain"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Domínio público"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Domínio público"
                       }
                     ]
@@ -4027,11 +5603,19 @@
                     "key": "title",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Grande Panorama de Lisboa, detail (tile panel, photo)"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Grande Panorama de Lisboa, detail (tile panel, photo)"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Grande Panorama de Lisboa, pormenor (painel de azulejos, fotografia)"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Grande Panorama de Lisboa, pormenor (painel de azulejos, fotografia)"
                       }
                     ]
@@ -4040,11 +5624,19 @@
                     "key": "author",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "RickMorais"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "RickMorais"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "RickMorais"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "RickMorais"
                       }
                     ]
@@ -4053,11 +5645,19 @@
                     "key": "licence",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "CC BY-SA 4.0"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "CC BY-SA 4.0"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "CC BY-SA 4.0"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "CC BY-SA 4.0"
                       }
                     ]
@@ -4070,11 +5670,19 @@
                     "key": "title",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Praça do Comércio today (photos)"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Praça do Comércio today (photos)"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "A Praça do Comércio hoje (fotografias)"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "A Praça do Comércio hoje (fotografias)"
                       }
                     ]
@@ -4083,11 +5691,19 @@
                     "key": "author",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Dguendel; Jakub Hałun"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Dguendel; Jakub Hałun"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Dguendel; Jakub Hałun"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Dguendel; Jakub Hałun"
                       }
                     ]
@@ -4096,11 +5712,19 @@
                     "key": "licence",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "CC BY 4.0"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "CC BY 4.0"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "CC BY 4.0"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "CC BY 4.0"
                       }
                     ]
@@ -4113,11 +5737,19 @@
                     "key": "title",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Map"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Map"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Mapa"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Mapa"
                       }
                     ]
@@ -4126,11 +5758,19 @@
                     "key": "author",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "OpenStreetMap contributors"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "OpenStreetMap contributors"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "OpenStreetMap contributors"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "OpenStreetMap contributors"
                       }
                     ]
@@ -4139,11 +5779,19 @@
                     "key": "licence",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "ODbL"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "ODbL"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "ODbL"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "ODbL"
                       }
                     ]
@@ -4156,11 +5804,19 @@
                     "key": "title",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Text"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Text"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Texto"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Texto"
                       }
                     ]
@@ -4169,11 +5825,19 @@
                     "key": "author",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Written for this wall from general historical knowledge, in the writers' own words"
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Written for this wall from general historical knowledge, in the writers' own words"
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Texto escrito para esta parede a partir de conhecimento histórico geral, com palavras próprias"
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Texto escrito para esta parede a partir de conhecimento histórico geral, com palavras próprias"
                       }
                     ]

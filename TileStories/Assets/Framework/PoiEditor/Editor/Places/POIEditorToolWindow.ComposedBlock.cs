@@ -602,7 +602,7 @@ namespace TileStories.Editor
                 foreach (var field in element.Fields)
                 {
                     if (!BlockSummaryRule.IsTextField(field)) continue;
-                    string words = BlockSummaryRule.OneLine(BlockFieldReader.Pick(row.Field(field.Key)?.text, language, language));
+                    string words = BlockSummaryRule.OneLine(WordValue(row.Field(field.Key)?.text, language));
                     if (words.Length > 0) return words;
                 }
             var media = row.Media;

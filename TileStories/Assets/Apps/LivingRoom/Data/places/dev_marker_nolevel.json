@@ -1,6 +1,6 @@
 {
   "format": "place",
-  "version": 1,
+  "version": 2,
   "id": "dev_marker_nolevel",
   "category": "economic",
   "name": "Dev No Hierarchy Level",

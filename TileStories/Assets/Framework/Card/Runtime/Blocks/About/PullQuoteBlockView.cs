@@ -41,7 +41,7 @@ namespace TileStories.Card
             Unbind();
             _variantClass = "card-quote--" + context.Variant;
             Root.AddToClassList(_variantClass);
-            var read = new BlockFieldReader(instance, context.Language, context.FallbackLanguage);
+            var read = new BlockFieldReader(instance, context.At);
             Quote.Bind(GlossaryMarkup.Paragraphs(read.Text(BuiltInBlocks.PullQuoteTextField)), context.Glossary);
             Show(Author, read.Text(BuiltInBlocks.PullQuoteAuthorField));
             Show(Source, read.Text(BuiltInBlocks.PullQuoteSourceField));

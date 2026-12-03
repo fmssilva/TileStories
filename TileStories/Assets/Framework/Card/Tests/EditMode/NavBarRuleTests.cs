@@ -153,7 +153,7 @@ namespace TileStories.Editor.Tests
         [Test]
         public void TheWords_AreTheRowsOwn_ElseTheFamilysWord_ElseTheKey()
         {
-            var own = new NavBarRule.Item("group_1", new List<LocalizedEntry> { new() { lang = "en", value = "Watch" } }, null, null, null, null, new string[0]);
+            var own = new NavBarRule.Item("group_1", new List<ScopeCell> { new ScopeCell("en", "Watch") }, null, null, null, null, new string[0]);
             Assert.AreEqual("Watch", NavBarRule.Words(own, null), "its own words");
             var bare = new NavBarRule.Item("group_2", null, "no_such_string_key", null, null, null, new string[0]);
             Assert.AreEqual("group_2", NavBarRule.Words(bare, null), "no words anywhere: the key");

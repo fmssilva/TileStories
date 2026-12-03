@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using TileStories.Data;
+using TileStories.Services;
 
 namespace TileStories.Card
 {
@@ -17,7 +18,7 @@ namespace TileStories.Card
         {
             var when = field?.ShownWhen;
             if (when == null) return true;
-            var read = new BlockFieldReader(block, null, null);
+            var read = new BlockFieldReader(block, WordAt.Author);
             return when.Holds(ResolvedVariant(block, kind, settings),
                 key =>
                 {
@@ -33,7 +34,7 @@ namespace TileStories.Card
         {
             var when = sub?.ShownWhen;
             if (when == null) return true;
-            var read = new BlockFieldReader(block, null, null);
+            var read = new BlockFieldReader(block, WordAt.Author);
             return when.Holds(ResolvedVariant(block, kind, settings),
                 key => ItemChoice(read, row, SubField(itemsField, key), key),
                 key => read.ItemText(row, key).Length > 0);

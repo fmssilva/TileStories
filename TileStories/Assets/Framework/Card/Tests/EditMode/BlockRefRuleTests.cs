@@ -6,6 +6,7 @@ using UnityEngine;
 using TileStories.Tests;
 using TileStories.Card;
 using TileStories.Data;
+using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
@@ -40,7 +41,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(BuiltInBlocks.HeaderKind, Block(config, Header).kind);
             Assert.AreEqual(BuiltInBlocks.AudioGuideHeroChip, Block(config, HeroChip).variant, "the hero chip is a pinned-top look");
             Assert.AreEqual(BuiltInBlocks.ActionsStickyCta, Block(config, StickyFooter).variant, "the sticky call to action is a footer look");
-            Assert.IsTrue(new BlockFieldReader(Block(config, WaitsForReading), null, null).Flag(BuiltInBlocks.KnowledgeCheckShowAfterViewedField),
+            Assert.IsTrue(new BlockFieldReader(Block(config, WaitsForReading), WordAt.Author).Flag(BuiltInBlocks.KnowledgeCheckShowAfterViewedField),
                 "the true / false question waits for Show After Reading");
             CollectionAssert.IsEmpty(Built(config).Skipped, "precondition: every block of The Lamp is shown");
         }

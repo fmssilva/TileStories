@@ -42,7 +42,7 @@ namespace TileStories.Tests
             Assert.AreEqual("lamp_military", neighbours.LeftPoiId, "its own satellite on the left along the room's wall");
             Assert.AreEqual("lamp_religious", neighbours.RightPoiId, "...and on the right");
             var military = FindHost.Of(Session).SearchPois.First(p => p.id == "lamp_military");
-            Assert.AreEqual(BlockStackBuilder.CardTitleOf(military, "en", "en"), neighbours.LeftTitle.text, "named by its card title");
+            Assert.AreEqual(BlockStackBuilder.CardTitleOf(military, new WordAt("en", "expert")), neighbours.LeftTitle.text, "named by its card title");
             yield return CardTestInput.IntoReach(Sheet, neighbours.Left);
 
             var raised = new System.Collections.Generic.List<string>();
@@ -58,7 +58,7 @@ namespace TileStories.Tests
             Assert.AreEqual("lamp_military", SelectionEventBus.CurrentPoiId);
             Assert.AreEqual("lamp_military", Card.ShownPoiId, "the card rebound to the neighbour");
             Assert.IsTrue(Sheet.IsOpen);
-            Assert.AreEqual(BlockStackBuilder.CardTitleOf(military, "en", "en"), Header.TitleText, "its own header");
+            Assert.AreEqual(BlockStackBuilder.CardTitleOf(military, new WordAt("en", "expert")), Header.TitleText, "its own header");
         }
 
         // What the card would hand to the device (the IUrlOpener seam: nothing leaves Unity)
@@ -138,7 +138,7 @@ namespace TileStories.Tests
                 "the Points, in the order written");
             var military = FindHost.Of(Session).SearchPois.First(p => p.id == "lamp_military");
             Assert.AreEqual(ConfigCopy().pois.Single(p => p.id == "lamp_military").name, military.name, "the point's own name is untouched");
-            Assert.AreEqual(BlockStackBuilder.CardTitleOf(military, "en", "en"), carousel.Cards[0].Title.text, "named by its card title");
+            Assert.AreEqual(BlockStackBuilder.CardTitleOf(military, new WordAt("en", "expert")), carousel.Cards[0].Title.text, "named by its card title");
             foreach (var card in carousel.Cards)
                 Assert.IsTrue(CardTestInput.IsShown(card.Box, carousel.Root), "every picked card can be seen in the strip");
             yield return ScrollTo(carousel);
@@ -150,7 +150,7 @@ namespace TileStories.Tests
             Assert.AreEqual("lamp_military", SelectionEventBus.CurrentPoiId);
             Assert.AreEqual("lamp_military", Card.ShownPoiId, "the card rebound to the tapped POI");
             Assert.IsTrue(Sheet.IsOpen);
-            Assert.AreEqual(BlockStackBuilder.CardTitleOf(military, "en", "en"), Header.TitleText, "its own header");
+            Assert.AreEqual(BlockStackBuilder.CardTitleOf(military, new WordAt("en", "expert")), Header.TitleText, "its own header");
             CollectionAssert.IsEmpty(Sheet.Stack.BoundViews.OfType<RelatedBlockView>().ToList(), "Lamp - Military's short card has no related block");
         }
 
@@ -173,7 +173,7 @@ namespace TileStories.Tests
             float expected = picked.Select(p => places.Along[places.IndexOf(p.id)]).Where(a => a > self).Min();
             Assert.AreEqual(expected, places.Along[places.IndexOf(next.NextPoiId)], 1e-5f, "the nearest picked point to the right along the wall");
             Assert.Greater(places.Along[places.IndexOf(next.NextPoiId)], self, "to the right, not the left");
-            Assert.AreEqual(BlockStackBuilder.CardTitleOf(wall.First(p => p.id == next.NextPoiId), "en", "en"), next.NextTitle.text);
+            Assert.AreEqual(BlockStackBuilder.CardTitleOf(wall.First(p => p.id == next.NextPoiId), new WordAt("en", "expert")), next.NextTitle.text);
             Assert.IsFalse(next.NextChevron.ClassListContains("card-related__chevron--wrap"), "not a wrap");
             yield return ScrollTo(next);
             yield return Capture("Card_Lamp_Related_NextAlongWall");

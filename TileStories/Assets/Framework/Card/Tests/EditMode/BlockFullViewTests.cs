@@ -99,7 +99,7 @@ namespace TileStories.Editor.Tests
             var wall = Shipped();
             var media = new ResourcesMediaSource(wall.card_settings.media_resources_path);
             var poi = wall.pois.Single(p => p.id == Lamp);
-            string picture = new BlockFieldReader(poi.card.blocks.Single(b => b.key == "block_33"), "en", "en").ValidAsset(BuiltInBlocks.BeforeAfterBeforeField, MediaKind.Image);
+            string picture = new BlockFieldReader(poi.card.blocks.Single(b => b.key == "block_33"), new WordAt("en", "expert")).ValidAsset(BuiltInBlocks.BeforeAfterBeforeField, MediaKind.Image);
             Assert.Greater(picture.Length, 0, "precondition: a real picture of The Lamp");
             var takeover = new TakeoverView(new VisualElement());
             int heldWhenLeaving = -1, shown = 0;

@@ -80,7 +80,7 @@ namespace TileStories.Card
         // What the compact row says about a block of the card in the card's language (words, family icon, format and minutes): what a part
         // that names other blocks draws -- the pages' arriving cue
         public CompactRowRule.Row RowOf(string blockKey) =>
-            _stack.RowOfBlock(blockKey, _context?.Language, _context?.FallbackLanguage, _context?.Strings != null ? _context.Strings.Get : null);
+            _stack.RowOfBlock(blockKey, (_context?.At ?? WordAt.Author), _context?.Strings != null ? _context.Strings.Get : null);
 
         // Raised ONCE per binding for each target the visitor has had in view (NavScrollRule.HasViewed: on screen with its top past the spy
         // line), measured on every scroll and size change -- never while a jump glides (the spy is frozen then, and the blocks a glide flies

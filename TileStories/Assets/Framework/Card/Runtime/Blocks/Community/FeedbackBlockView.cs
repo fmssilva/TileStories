@@ -74,7 +74,7 @@ namespace TileStories.Card
             _poiId = context.Poi?.id ?? "";
             _blockKey = instance.key ?? "";
             bool stars = _variant == BuiltInBlocks.FeedbackStars;
-            var read = new BlockFieldReader(instance, context.Language, context.FallbackLanguage);
+            var read = new BlockFieldReader(instance, context.At);
             string own = read.Text(BuiltInBlocks.FeedbackQuestionField);
             Question.text = own.Length > 0 ? own : _strings?.Get(stars ? CardStrings.Keys.FeedbackStarsQuestion : CardStrings.Keys.FeedbackThumbsQuestion) ?? "";
             Question.style.display = Question.text.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;

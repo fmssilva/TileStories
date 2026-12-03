@@ -79,10 +79,10 @@ namespace TileStories.Card
             Variant = context.Variant;
             // - in the full view the player is drawn whole whatever the block's display (a teaser there would open a second full screen)
             Display = context.FullView ? CardOptions.DisplayInline : BlockDisplayRule.Resolve(BuiltInBlocks.Video, instance?.display);
-            var read = new BlockFieldReader(instance, context.Language, context.FallbackLanguage);
+            var read = new BlockFieldReader(instance, context.At);
 
             _title = read.Text(BuiltInBlocks.VideoTitleField);
-            if (_title.Length == 0) _title = BlockStackBuilder.CardTitleOf(context.Poi, context.Language, context.FallbackLanguage);
+            if (_title.Length == 0) _title = BlockStackBuilder.CardTitleOf(context.Poi, context.At);
             string clipPath = read.ValidAsset(BuiltInBlocks.VideoClipField, MediaKind.Video);
             _track = new VideoTrack(context.Poi?.id, clipPath, _title);
             // - the clip is loaded here only for its length; the owner loads its own when it plays

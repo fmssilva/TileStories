@@ -219,9 +219,9 @@ namespace TileStories.Card
         {
             var overriding = BlockSurfaces.OverrideOf(_instance, ElementOptions.ComponentOpenRow);
             var strings = _context.Strings;
-            string words = overriding.IsOn ? overriding.Words(_context.Language, _context.FallbackLanguage) : "";
+            string words = overriding.IsOn ? overriding.Words(_context.At) : "";
             if (words.Length == 0 && scope.HolderKind?.OpenWordsKey != null && strings != null) words = strings.Get(scope.HolderKind.OpenWordsKey);
-            int minutes = ElementRules.Minutes(scope, _elements, _context.Language, _context.FallbackLanguage);
+            int minutes = ElementRules.Minutes(scope, _elements, _context.At);
             string line = words;
             if (minutes > 0 && strings != null)
             {

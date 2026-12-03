@@ -71,7 +71,6 @@ namespace TileStories.Editor.Tests
             {
                 Poi = new POIData { id = "p" },
                 Language = "en",
-                FallbackLanguage = "en",
                 Variant = variant,
                 Preview = _service,
                 Strings = Words(),
@@ -180,7 +179,7 @@ namespace TileStories.Editor.Tests
             Bind(BuiltInBlocks.Panorama360Gyro);
             var second = new PanoramaBlockView();
             second.Bind(new BlockInstanceData { key = "block_2", kind = BuiltInBlocks.Panorama360Kind, variant = BuiltInBlocks.Panorama360Gyro, fields = { new BlockFieldValue { key = BuiltInBlocks.Panorama360PanoramaField, asset = "default:tiled_room_360" } } },
-                new BlockBindContext { Poi = new POIData { id = "p" }, Language = "en", FallbackLanguage = "en", Variant = BuiltInBlocks.Panorama360Gyro, Preview = _service });
+                new BlockBindContext { Poi = new POIData { id = "p" }, Language = "en", Variant = BuiltInBlocks.Panorama360Gyro, Preview = _service });
             Assert.AreEqual(2, DeviceAttitude.Users);
             Assert.IsTrue(_sensor.enabled);
 

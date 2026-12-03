@@ -187,11 +187,11 @@ namespace TileStories.Card
             _instance = instance;
             _previewKey = previewKey;
             _teaser = showTeaser;
-            var read = new BlockFieldReader(instance, context.Language, context.FallbackLanguage);
+            var read = new BlockFieldReader(instance, context.At);
             string subjectPath = read.ValidAsset(SubjectField, SubjectKind);
             string fallbackPath = read.ValidAsset(FallbackField, MediaKind.Image);
             _title = read.Text(TitleField);
-            if (_title.Length == 0) _title = BlockStackBuilder.CardTitleOf(context.Poi, context.Language, context.FallbackLanguage);
+            if (_title.Length == 0) _title = BlockStackBuilder.CardTitleOf(context.Poi, context.At);
             ResetState(read);
 
             if (fallbackPath.Length > 0) Fallback.Show(context.Media, fallbackPath, context.Strings);

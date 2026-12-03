@@ -431,7 +431,7 @@ namespace TileStories.Tests
             yield return Push(c =>
             {
                 var heading = c.pois.Single(p => p.id == Lamp).card.blocks.Single(b => b.key == "block_56").fields.Single(f => f.key == BlockKindDefinition.HeadingField);
-                heading.text.Single(t => t.lang == "pt").value = "Em filme";
+                foreach (var cell in heading.text.Where(t => t.key.Split('|')[0] == "pt")) cell.value = "Em filme";
             });
             Assert.IsTrue(Sheet.FullView.IsOpen, "a live edit kept it");
             StringAssert.EndsWith("> Em filme", Sheet.Takeover.CrumbText, "with the edited words");

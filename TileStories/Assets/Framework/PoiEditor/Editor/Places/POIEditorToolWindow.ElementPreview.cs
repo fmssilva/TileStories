@@ -12,6 +12,7 @@ using UnityEditor;
 using UnityEngine;
 using TileStories.Card;
 using TileStories.Data;
+using TileStories.Services;
 
 namespace TileStories.Editor
 {
@@ -234,7 +235,7 @@ namespace TileStories.Editor
             }
             var words = new BlockFieldDefinition { Key = BlockSurfaces.WordsKey, Type = BlockFieldType.LocalizedText, Label = "Words", Help = StoryOpenRowWordsHelp };
             DrawLocalizedRows(words, languages, IndentLevel2, "Story open row words", 0,
-                lang => ItemLocalizedValue(own.Row, BlockSurfaces.WordsKey, lang), (lang, text) => SetItemLocalizedValue(own.Row, BlockSurfaces.WordsKey, lang, text));
+                lang => ItemLocalizedValue(own.Row, BlockSurfaces.WordsKey, lang, BarAudience), (lang, text) => SetItemLocalizedValue(own.Row, BlockSurfaces.WordsKey, lang, text, BarAudience, BarAudiences));
             DrawStoryPartChoice("Emphasis", own.Row, BlockSurfaces.EmphasisKey, ElementOptions.OpenRowEmphases, ElementOptions.OpenRowEmphasisLabels,
                 StoryOpenRowEmphasisHelp, "Story open row emphasis");
         }
@@ -245,7 +246,7 @@ namespace TileStories.Editor
         {
             int byHand = BlockSurfaces.MinutesSetByHand(block);
             string first = FirstLanguageOf(languages);
-            int auto = byHand > 0 ? 0 : ElementRules.Minutes(scope, elements, first, first);
+            int auto = byHand > 0 ? 0 : ElementRules.Minutes(scope, elements, new WordAt(first, DefaultEditorAudience));
             string[] labels = { byHand > 0 ? "Auto" : "Auto (" + auto + " min)", "Set by hand" };
             int mode = DrawSegmentRow("Reading Time", byHand > 0 ? 1 : 0, labels, StoryReadingTimeHelp, IndentLevel1, "Story reading time", 0);
             if (mode == 1 && byHand == 0) StoryQueue(() => ElementEdits.SetMinutes(block, Mathf.Max(1, auto)));

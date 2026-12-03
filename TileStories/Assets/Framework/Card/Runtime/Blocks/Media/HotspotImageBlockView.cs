@@ -109,7 +109,7 @@ namespace TileStories.Card
             _loupes = context.Variant == BuiltInBlocks.HotspotLoupes;
             _variantClass = "card-hotspot--" + context.Variant;
             Root.AddToClassList(_variantClass);
-            var read = new BlockFieldReader(instance, context.Language, context.FallbackLanguage);
+            var read = new BlockFieldReader(instance, context.At);
             string picture = read.ValidAsset(BuiltInBlocks.HotspotImageField, MediaKind.Image);
             Image.Show(context.Media, picture, context.Strings);
 

@@ -42,7 +42,7 @@ namespace TileStories.Card
             Unbind();
             _variantClass = "card-steps--" + context.Variant;
             Root.AddToClassList(_variantClass);
-            var read = new BlockFieldReader(instance, context.Language, context.FallbackLanguage);
+            var read = new BlockFieldReader(instance, context.At);
             var rowFields = BuiltInBlocks.ProcessSteps.Field(BuiltInBlocks.ProcessStepsItemsField).ItemFields;
             foreach (var item in read.Items(BuiltInBlocks.ProcessStepsItemsField))
             {

@@ -1,4 +1,5 @@
 using TileStories.Data;
+using TileStories.Services;
 
 namespace TileStories.Wall
 {
@@ -14,8 +15,7 @@ namespace TileStories.Wall
         public static string Category(WallConfigData config, string key, string language)
         {
             var row = config?.category_styles?.Find(e => e != null && e.key == key);
-            var own = row?.label_by_language?.Find(e => e != null && e.lang == language && !string.IsNullOrWhiteSpace(e.value));
-            return own != null ? own.value : NameOr(row?.label, key);
+            return WordAt.OwnCell(row?.label_by_language, language) ?? NameOr(row?.label, key);
         }
 
         public static string Badge(WallConfigData config, string key) =>

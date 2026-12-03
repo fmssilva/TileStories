@@ -53,8 +53,8 @@ namespace TileStories.Editor.Tests
         private static BlockInstanceData Block(string key, string kind, string variant = "", string title = null, string body = null)
         {
             var b = new BlockInstanceData { key = key, kind = kind, variant = variant };
-            if (title != null) b.fields.Add(new BlockFieldValue { key = "title", text = new List<LocalizedEntry> { new() { lang = "en", value = title } } });
-            if (body != null) b.fields.Add(new BlockFieldValue { key = "body", text = new List<LocalizedEntry> { new() { lang = "pt", value = body } } });
+            if (title != null) b.fields.Add(new BlockFieldValue { key = "title", text = new List<ScopeCell> { new ScopeCell("en", title) } });
+            if (body != null) b.fields.Add(new BlockFieldValue { key = "body", text = new List<ScopeCell> { new ScopeCell("pt", body) } });
             return b;
         }
 
@@ -76,7 +76,7 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(header.Synthesized);
             Assert.AreEqual(BuiltInBlocks.HeaderKind, header.Definition.Key);
             Assert.AreEqual("plain", header.Variant, "the kind's default variant");
-            var read = new BlockFieldReader(header.Instance, "pt", "en");
+            var read = new BlockFieldReader(header.Instance, new WordAt("pt", "expert"));
             Assert.AreEqual("North Tower", read.Text(BlockStackBuilder.HeaderTitleField), "the name, written in the fallback language, read in any");
             Assert.AreEqual("Built in 1640.", read.Text(BlockStackBuilder.HeaderSubtitleField));
             CollectionAssert.IsEmpty(r.Skipped);
@@ -403,13 +403,13 @@ namespace TileStories.Editor.Tests
         public void CardTitleOf_IsTheFirstAuthoredHeaderTitle_InTheLanguage_ElseTheName()
         {
             var poi = new POIData { id = "p", name = "Lamp - Military" };
-            Assert.AreEqual("Lamp - Military", BlockStackBuilder.CardTitleOf(poi, "en", "en"), "no header: the name");
+            Assert.AreEqual("Lamp - Military", BlockStackBuilder.CardTitleOf(poi, new WordAt("en", "expert")), "no header: the name");
             var header = Block("block_1", BuiltInBlocks.HeaderKind, title: "Castle Keep");
-            header.fields[0].text.Add(new LocalizedEntry { lang = "pt", value = "Torre de Menagem" });
+            header.fields[0].text.Add(new ScopeCell("pt", "Torre de Menagem"));
             poi.card.blocks.Add(header);
-            Assert.AreEqual("Torre de Menagem", BlockStackBuilder.CardTitleOf(poi, "pt", "en"));
-            Assert.AreEqual("Castle Keep", BlockStackBuilder.CardTitleOf(poi, "es", "en"), "a missing language falls back");
-            Assert.AreEqual("", BlockStackBuilder.CardTitleOf(null, "en", "en"));
+            Assert.AreEqual("Torre de Menagem", BlockStackBuilder.CardTitleOf(poi, new WordAt("pt", "expert")));
+            Assert.AreEqual("Lamp - Military", BlockStackBuilder.CardTitleOf(poi, new WordAt("es", "expert")), "a language the title lacks: the point's name (no other language stands in)");
+            Assert.AreEqual("", BlockStackBuilder.CardTitleOf(null, new WordAt("en", "expert")));
         }
 
         // ---------------- item rows: required sub-fields ----------------
@@ -441,9 +441,9 @@ namespace TileStories.Editor.Tests
         private static BlockItemData Row(string title, string colour = null, string note = null)
         {
             var item = new BlockItemData();
-            if (title != null) item.fields.Add(new BlockItemFieldValue { key = "title", text = new List<LocalizedEntry> { new() { lang = "pt", value = title } } });
+            if (title != null) item.fields.Add(new BlockItemFieldValue { key = "title", text = new List<ScopeCell> { new ScopeCell("pt", title) } });
             if (colour != null) item.fields.Add(new BlockItemFieldValue { key = "colour", value = colour });
-            if (note != null) item.fields.Add(new BlockItemFieldValue { key = "note", text = new List<LocalizedEntry> { new() { lang = "en", value = note } } });
+            if (note != null) item.fields.Add(new BlockItemFieldValue { key = "note", text = new List<ScopeCell> { new ScopeCell("en", note) } });
             return item;
         }
 

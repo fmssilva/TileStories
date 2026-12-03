@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using TileStories.Data;
+using TileStories.Services;
 
 namespace TileStories.Card
 {
@@ -47,7 +48,7 @@ namespace TileStories.Card
             {
                 if (entry.Definition.Key == BuiltInBlocks.ActionsKind)
                 {
-                    var read = new BlockFieldReader(entry.Instance, null, null);
+                    var read = new BlockFieldReader(entry.Instance, WordAt.Author);
                     foreach (var button in ActionsRule.Buttons(read, entry.Variant, jumpTargets))
                         Of(button.Action, button.Target).Offers.Add(new Offer
                         {

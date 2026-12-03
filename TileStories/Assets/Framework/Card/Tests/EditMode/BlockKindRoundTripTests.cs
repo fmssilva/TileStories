@@ -47,7 +47,7 @@ namespace TileStories.Editor.Tests
             {
                 case BlockFieldType.LocalizedText:
                 case BlockFieldType.LocalizedLongText:
-                    v.text = Languages.Select(l => new LocalizedEntry { lang = l, value = TextOf(f.Key, l) }).ToList();
+                    v.text = Languages.Select(l => new ScopeCell(l, TextOf(f.Key, l))).ToList();
                     break;
                 case BlockFieldType.Number: v.number = 3.5f; break;
                 case BlockFieldType.Toggle: v.flag = true; break;
@@ -73,7 +73,7 @@ namespace TileStories.Editor.Tests
                             else if (sub.Type == BlockFieldType.BlockRef) s.value = BlockOf(row);
                             else if (sub.Type == BlockFieldType.Url) s.value = "https://example.org/" + sub.Key + row;
                             else if (sub.Type == BlockFieldType.Time) s.value = TimeOf(row);
-                            else s.text = Languages.Select(l => new LocalizedEntry { lang = l, value = TextOf(sub.Key + row, l) }).ToList();
+                            else s.text = Languages.Select(l => new ScopeCell(l, TextOf(sub.Key + row, l))).ToList();
                             item.fields.Add(s);
                         }
                         v.items.Add(item);
@@ -87,7 +87,7 @@ namespace TileStories.Editor.Tests
                         row.fields.Add(new BlockItemFieldValue { key = ElementRow.IdKey, value = BlockSurfaces.RowIdPrefix + (v.items.Count + 1) });
                         row.fields.Add(new BlockItemFieldValue { key = ElementRow.ElementKey, value = element });
                         row.fields.Add(new BlockItemFieldValue { key = BuiltInElements.TextField,
-                            text = Languages.Select(l => new LocalizedEntry { lang = l, value = TextOf(f.Key + element, l) }).ToList() });
+                            text = Languages.Select(l => new ScopeCell(l, TextOf(f.Key + element, l))).ToList() });
                         v.items.Add(row);
                     }
                     break;
@@ -126,14 +126,14 @@ namespace TileStories.Editor.Tests
                 var back = loaded.pois[0].card.blocks.Single();
                 foreach (var f in kind.Fields)
                     foreach (string lang in Languages)
-                        AssertReadsBack(new BlockFieldReader(back, lang, "en"), f, lang, kindKey);
+                        AssertReadsBack(new BlockFieldReader(back, new WordAt(lang, "expert")), f, lang, kindKey);
 
                 var built = BlockStackBuilder.Build(loaded.pois[0], loaded.card_settings, BlockRegistry.Shared, loaded.pois);
                 CollectionAssert.IsEmpty(built.Skipped, kindKey + ": a block with every field filled is shown");
                 if (kind.Key != BuiltInBlocks.HeaderKind) Assert.AreEqual(kind.Key, built.Entries.Last().Definition.Key);
 
                 var view = BlockRegistry.Shared.CreateView(kind.Key);
-                view.Bind(back, new BlockBindContext { Poi = loaded.pois[0], Taxonomy = loaded, Variant = back.variant, Language = "pt", FallbackLanguage = "en" });
+                view.Bind(back, new BlockBindContext { Poi = loaded.pois[0], Taxonomy = loaded, Variant = back.variant, Language = "pt" });
                 Assert.IsNotNull(view.Root, kindKey + ": the view binds every field");
                 view.Unbind();
             }

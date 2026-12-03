@@ -10,6 +10,7 @@ using TileStories.Tests;
 using UnityEngine.TestTools;
 using TileStories.Card;
 using TileStories.Data;
+using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
@@ -214,11 +215,11 @@ namespace TileStories.Editor.Tests
             yield return _window.ScrollTo("Story page text en#17");
             yield return _window.ReplaceText("Story page text en#17", "Do not miss the chapel");
             yield return _window.ClickAway();
-            Assert.AreEqual("Do not miss the chapel", BlockFieldReader.Pick(new ElementRow(Page[17]).Field(BuiltInElements.TextField).text, "en", "en"));
+            Assert.AreEqual("Do not miss the chapel", new WordAt("en", "expert").Of(new ElementRow(Page[17]).Field(BuiltInElements.TextField).text));
             Assert.IsFalse(ElementValidation.Of(ElementScope.Of(_window.Config.pois.Single(p => p.id == Poi), Story, BlockRegistry.Shared), ElementRegistry.Shared)
                 .Any(p => p.RowId == "el_18"), "complete once written");
             yield return _window.PressUndo();
-            Assert.AreEqual("", BlockFieldReader.Pick(new ElementRow(Page[17]).Field(BuiltInElements.TextField)?.text, "en", "en"), "Ctrl+Z took the typing back");
+            Assert.AreEqual("", new WordAt("en", "expert").Of(new ElementRow(Page[17]).Field(BuiltInElements.TextField)?.text), "Ctrl+Z took the typing back");
 
             // - a media element: no picture yet, then a real "+ Add picture" gives it its first item
             yield return Click("Story page add#0");
@@ -371,7 +372,7 @@ namespace TileStories.Editor.Tests
         {
             yield return OpenTheStory();
             var scope = ElementScope.Of(_window.Config.pois.Single(p => p.id == Poi), Story, BlockRegistry.Shared);
-            int auto = ElementRules.Minutes(scope, ElementRegistry.Shared, "en", "en");
+            int auto = ElementRules.Minutes(scope, ElementRegistry.Shared, new WordAt("en", "expert"));
             Assert.Greater(auto, 0);
             int steps = _window.UndoStepsLeft;
             yield return Click("Story reading time 1#0");
@@ -380,7 +381,7 @@ namespace TileStories.Editor.Tests
             yield return _window.ReplaceText("Story reading time minutes#0", "9");
             yield return _window.ClickAway();
             Assert.AreEqual(9, BlockSurfaces.MinutesSetByHand(Story));
-            Assert.AreEqual(9, ElementRules.Minutes(ElementScope.Of(_window.Config.pois.Single(p => p.id == Poi), Story, BlockRegistry.Shared), ElementRegistry.Shared, "en", "en"));
+            Assert.AreEqual(9, ElementRules.Minutes(ElementScope.Of(_window.Config.pois.Single(p => p.id == Poi), Story, BlockRegistry.Shared), ElementRegistry.Shared, new WordAt("en", "expert")));
             yield return Click("Story reading time 0#0");
             Assert.AreEqual(0, BlockSurfaces.MinutesSetByHand(Story), "Auto again");
             Assert.AreEqual(steps + 3, _window.UndoStepsLeft);

@@ -117,7 +117,7 @@ namespace TileStories.Card
                 string picture = HeaderPictureOf(poi);
                 card.Image.Root.style.display = picture.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
                 if (picture.Length > 0) card.Image.Show(context.Media, picture, context.Strings);
-                card.Title.text = BlockStackBuilder.CardTitleOf(poi, context.Language, context.FallbackLanguage);
+                card.Title.text = BlockStackBuilder.CardTitleOf(poi, context.At);
                 card.PoiId = poi.id;
                 Track.Add(card.Box);
                 _shown.Add(card);
@@ -139,7 +139,7 @@ namespace TileStories.Card
         {
             var (next, direction) = RelatedPoisRule.NextAlongWall(context.Poi, picked, wallPois);
             NextPoiId = next?.id ?? "";
-            NextTitle.text = next != null ? BlockStackBuilder.CardTitleOf(next, context.Language, context.FallbackLanguage) : "";
+            NextTitle.text = next != null ? BlockStackBuilder.CardTitleOf(next, context.At) : "";
             NextRow.style.visibility = next != null ? Visibility.Visible : Visibility.Hidden;
             NextChevron.EnableInClassList("card-related__chevron--wrap", direction < 0);
         }
@@ -182,7 +182,7 @@ namespace TileStories.Card
                 if (block == null || block.kind != BuiltInBlocks.HeaderKind) continue;
                 string variant = BuiltInBlocks.Header.HasVariant(block.variant) ? block.variant : BuiltInBlocks.Header.DefaultVariant;
                 return BuiltInBlocks.HeaderShowsPicture(variant, block)
-                    ? new BlockFieldReader(block, null, null).ValidAsset(BuiltInBlocks.HeaderImageField, MediaKind.Image) : "";
+                    ? new BlockFieldReader(block, WordAt.Author).ValidAsset(BuiltInBlocks.HeaderImageField, MediaKind.Image) : "";
             }
             return "";
         }

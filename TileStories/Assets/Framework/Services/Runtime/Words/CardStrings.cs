@@ -317,22 +317,18 @@ namespace TileStories.Services
         private readonly WordTable _table;
         private readonly string _language;
         private readonly string _audience;
-        private readonly string _fallback;
 
-        // A null table reads every key as itself. fallbackLanguage: only what a wall's own per-language texts still read when they
-        // have none in the language (block texts, until they are cells); never used for a word
-        public CardStrings(WordTable table, string language, string audience = "", string fallbackLanguage = null)
+        // A null table reads every key as itself
+        public CardStrings(WordTable table, string language, string audience = "")
         {
             _table = table ?? new WordTable(null, null);
             _language = language;
             _audience = audience ?? "";
-            _fallback = fallbackLanguage ?? language;
         }
 
-        // The visitor's language and audience, and the language a wall's own per-language texts read when they have none in it
+        // The visitor's language and audience
         public string Language => _language;
         public string Audience => _audience;
-        public string FallbackLanguage => _fallback;
         public WordTable Table => _table;
 
         public string Get(string key) => _table.Get(key, _language, _audience);

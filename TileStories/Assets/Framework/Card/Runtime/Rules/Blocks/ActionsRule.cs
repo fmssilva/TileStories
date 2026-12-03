@@ -62,13 +62,13 @@ namespace TileStories.Card
 
         // What a button says: its own words, else (Open Block) the heading of the block it opens on `poi`'s card, else its action's card
         // text in `strings` ("" when there is none)
-        public static string Words(Button button, POIData poi, string language, string fallbackLanguage, CardStrings strings)
+        public static string Words(Button button, POIData poi, WordAt at, CardStrings strings)
         {
             if (button.Words.Length > 0) return button.Words;
             if (button.Action == BuiltInBlocks.ActionOpenBlock)
             {
                 var target = poi?.card?.blocks?.Find(b => b != null && b.key == button.Target);
-                string heading = target != null ? new BlockFieldReader(target, language, fallbackLanguage).Text(BlockKindDefinition.HeadingField) : "";
+                string heading = target != null ? new BlockFieldReader(target, at).Text(BlockKindDefinition.HeadingField) : "";
                 if (heading.Length > 0) return heading;
             }
             string key = DefaultWordsKey(button.Action);

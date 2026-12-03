@@ -53,7 +53,7 @@ namespace TileStories.Card
             Unbind();
             _strings = context?.Strings;
             _media = new ScopedMediaSource(context?.Media);
-            var clips = new ClipLengthReader(_media, context?.Language, context?.FallbackLanguage);
+            var clips = new ClipLengthReader(_media, (context?.At ?? WordAt.Author));
             foreach (string block in model.Targets)
             {
                 if (!nav.TryGetEntry(block, out var entry)) continue;

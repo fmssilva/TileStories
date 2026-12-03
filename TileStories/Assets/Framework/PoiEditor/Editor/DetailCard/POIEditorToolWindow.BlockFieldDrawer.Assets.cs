@@ -81,19 +81,19 @@ namespace TileStories.Editor
         }
 
         // One language's own value in a per-language list: a Per Language field's file, a category's name ("" = none: the shared one is used)
-        internal static string LanguageEntryValue(System.Collections.Generic.List<LocalizedEntry> byLanguage, string lang) =>
-            byLanguage?.Find(e => e != null && e.lang == lang)?.value ?? "";
+        internal static string LanguageEntryValue(System.Collections.Generic.List<ScopeCell> byLanguage, string lang) =>
+            byLanguage?.Find(e => e != null && e.key == lang)?.value ?? "";
 
         // Store (or clear, when blank) one language's own value; called only by a real edit
-        internal static void SetLanguageEntry(System.Collections.Generic.List<LocalizedEntry> byLanguage, string lang, string value)
+        internal static void SetLanguageEntry(System.Collections.Generic.List<ScopeCell> byLanguage, string lang, string value)
         {
-            int at = byLanguage.FindIndex(e => e != null && e.lang == lang);
+            int at = byLanguage.FindIndex(e => e != null && e.key == lang);
             if (string.IsNullOrWhiteSpace(value))
             {
                 if (at >= 0) byLanguage.RemoveAt(at);
             }
             else if (at >= 0) byLanguage[at].value = value;
-            else byLanguage.Add(new LocalizedEntry { lang = lang, value = value });
+            else byLanguage.Add(new ScopeCell(lang, value));
         }
 
         // The asset a stored path names: a "default:<key>" resolves through the wall's own default library (if

@@ -5,8 +5,8 @@ using TileStories.Wall;
 
 namespace TileStories.Card
 {
-    // What one card is bound with (_3.1 15.4.2): the decisions a host used to make inline before showing a card -- which language the card
-    // speaks and which one its missing texts read, whether the wall's media folder changed, the card's words and glossary in that language --
+    // What one card is bound with (_3.1 15.4.2): the decisions a host used to make inline before showing a card -- which language and
+    // audience the card's words are read at, whether the wall's media folder changed, the card's words and glossary in that language --
     // made here once, pure, for both hosts (the wall's PoiCardHost and the Phase A CardGalleryHarness). A host keeps only what it OWNS (its
     // media source, the visitor's saved state, the audio / video / preview / AR owners) and hands those in.
     public static class CardContextBuilder
@@ -17,7 +17,7 @@ namespace TileStories.Card
             currentRoot == null || currentRoot != (settings?.media_resources_path ?? "").Trim().Trim('/');
 
         // The context of one card: `hostParts` holds what the host owns (Media, MarkerLook, State, Events, Services and the four owners) and
-        // gets the point, the wall's settings, `language`, the wall's first language as the fallback of its own texts, and the words
+        // gets the point, the wall's settings, `language` and `audience` (none: the framework's default visitor's), and the words
         // (`words`: the framework's table, read under this wall's own wording, in `language` for `audience`) and the glossary. The
         // same object comes back, completed.
         public static BlockBindContext Build(BlockBindContext hostParts, POIData poi, WallConfigData taxonomy, CardSettings settings, string language,
@@ -25,15 +25,14 @@ namespace TileStories.Card
         {
             var context = hostParts ?? new BlockBindContext();
             settings ??= new CardSettings();
-            // - the language its missing texts read: the wall's fallback (the resolved pick's), never the shown one
-            string fallback = WallLanguageRule.Fallback(settings.langs);
             context.Poi = poi;
             context.Taxonomy = taxonomy;
             context.Settings = settings;
             context.Language = language;
-            context.FallbackLanguage = fallback;
-            context.Strings = new CardStrings((words ?? AppWords.Table).WithWall(settings.strings), language, audience, fallback);
-            context.Glossary = new CardGlossary(settings.glossary, language, fallback);
+            // - a host with no visitor profile (a gallery, a test) reads the framework's default visitor's cells
+            context.Audience = string.IsNullOrEmpty(audience) ? new ProfilesDefinition().default_audience : audience;
+            context.Strings = new CardStrings((words ?? AppWords.Table).WithWall(settings.strings), language, audience);
+            context.Glossary = new CardGlossary(settings.glossary, context.At);
             context.ReduceMotion = settings.container?.reduce_motion ?? false;
             return context;
         }

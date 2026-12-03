@@ -117,10 +117,10 @@ namespace TileStories.Card
             Root.AddToClassList(_variantClass);
             _strings = context.Strings;
             _audio = context.Audio;
-            var read = new BlockFieldReader(instance, context.Language, context.FallbackLanguage);
+            var read = new BlockFieldReader(instance, context.At);
 
             string title = read.Text(BuiltInBlocks.AudioGuideTitleField);
-            if (title.Length == 0) title = BlockStackBuilder.CardTitleOf(context.Poi, context.Language, context.FallbackLanguage);
+            if (title.Length == 0) title = BlockStackBuilder.CardTitleOf(context.Poi, context.At);
             string clipPath = read.ValidAsset(BuiltInBlocks.AudioGuideClipField, MediaKind.Audio);
             Track = new AudioTrack(context.Poi?.id, clipPath, title);
             // - a live edit rebinds this block over audio that is already playing: the mini-player follows the block's new title

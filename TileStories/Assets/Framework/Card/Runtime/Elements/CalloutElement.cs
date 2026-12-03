@@ -61,7 +61,7 @@ namespace TileStories.Card
         private void Show()
         {
             ElementStyle.Apply(this, _row, _context);
-            var read = new BlockFieldReader(null, _context.Language, _context.Fallback);
+            var read = new BlockFieldReader(null, _context.At);
             string title = read.ItemText(_row.Data, BuiltInElements.CalloutTitleField);
             Title.text = ElementStyle.Capitals(title, _context.Language);
             Title.style.display = title.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;

@@ -7,6 +7,7 @@ using UnityEngine.UIElements;
 using TileStories.Card;
 using TileStories.Find;
 using TileStories.Wall;
+using TileStories.Services;
 
 namespace TileStories.Tests
 {
@@ -47,7 +48,7 @@ namespace TileStories.Tests
                 .Take(3).Select(x => x.p.id).ToList();
             CollectionAssert.AreEqual(expected, neighbours.Neighbours.Select(n => n.PoiId).ToList(), "the nearest three, nearest first");
             for (int i = 0; i < 3; i++)
-                Assert.AreEqual(BlockStackBuilder.CardTitleOf(FindHost.Of(Session).SearchPois.First(p => p.id == expected[i]), "en", "en"), neighbours.Neighbours[i].Title.text, "named by card title");
+                Assert.AreEqual(BlockStackBuilder.CardTitleOf(FindHost.Of(Session).SearchPois.First(p => p.id == expected[i]), new WordAt("en", "expert")), neighbours.Neighbours[i].Title.text, "named by card title");
             yield return ScrollTo(neighbours);
             yield return Capture("Card_Lamp_ShowOnWall_Neighbours");
             yield return ScrollAndTap(neighbours.Neighbours[0].Button);

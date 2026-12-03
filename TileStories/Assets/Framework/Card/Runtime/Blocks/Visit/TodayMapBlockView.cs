@@ -81,7 +81,7 @@ namespace TileStories.Card
             _host = context.Host;
             _variantClass = "card-today--" + context.Variant;
             Root.AddToClassList(_variantClass);
-            var read = new BlockFieldReader(instance, context.Language, context.FallbackLanguage);
+            var read = new BlockFieldReader(instance, context.At);
             string map = read.ValidAsset(BuiltInBlocks.TodayMapImageField, MediaKind.Image);
             bool bridge = context.Variant == BuiltInBlocks.TodayMapBridge;
 
@@ -91,7 +91,7 @@ namespace TileStories.Card
             {
                 ThenLabel.text = context.Strings?.Get(CardStrings.Keys.TodayMapThen) ?? "";
                 NowLabel.text = context.Strings?.Get(CardStrings.Keys.TodayMapNow) ?? "";
-                ThenTitle.text = BlockStackBuilder.CardTitleOf(context.Poi, context.Language, context.FallbackLanguage);
+                ThenTitle.text = BlockStackBuilder.CardTitleOf(context.Poi, context.At);
                 string picture = HeaderPictureOf(context.Poi);
                 ThenPicture.Root.style.display = picture.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
                 if (picture.Length > 0) ThenPicture.Show(context.Media, picture, context.Strings);
@@ -134,7 +134,7 @@ namespace TileStories.Card
                 if (block == null || block.kind != BuiltInBlocks.HeaderKind) continue;
                 string variant = BuiltInBlocks.Header.HasVariant(block.variant) ? block.variant : BuiltInBlocks.Header.DefaultVariant;
                 return BuiltInBlocks.HeaderShowsPicture(variant, block)
-                    ? new BlockFieldReader(block, null, null).ValidAsset(BuiltInBlocks.HeaderImageField, MediaKind.Image) : "";
+                    ? new BlockFieldReader(block, WordAt.Author).ValidAsset(BuiltInBlocks.HeaderImageField, MediaKind.Image) : "";
             }
             return "";
         }

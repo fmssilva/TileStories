@@ -205,8 +205,8 @@ namespace TileStories.Card
         // What the compact row says about this block (CompactRowRule over its entry, read from data only -- no view, no file), whether or not
         // the stack draws it as a row, a set-aside block of another page included: what a part that names OTHER blocks draws (the pages'
         // arriving cue, a rail's card, a bento tile). An empty row when no such block is bound
-        public CompactRowRule.Row RowOfBlock(string blockKey, string language, string fallback, System.Func<string, string> words) =>
-            CompactRowRule.Of(TryGetEntryOfBlock(blockKey, out var entry) ? entry : default, _registry, language, fallback, words);
+        public CompactRowRule.Row RowOfBlock(string blockKey, WordAt at, System.Func<string, string> words) =>
+            CompactRowRule.Of(TryGetEntryOfBlock(blockKey, out var entry) ? entry : default, _registry, at, words);
 
         // The slot element holding a bound view and its heading (the block's full footprint in the stack). In the scroll its layout is
         // relative to its section sheet: its place in the scroll is TopInScroll(slot)
@@ -524,7 +524,7 @@ namespace TileStories.Card
         // The words the stack draws over a block: its own heading, else its kind's default heading
         private static string HeadingWords(BlockStackBuilder.Entry entry, BlockBindContext context)
         {
-            string heading = new BlockFieldReader(entry.Instance, context.Language, context.FallbackLanguage).Text(BlockKindDefinition.HeadingField);
+            string heading = new BlockFieldReader(entry.Instance, context.At).Text(BlockKindDefinition.HeadingField);
             if (heading.Length == 0 && entry.Definition.DefaultHeadingKey != null && context.Strings != null)
                 heading = context.Strings.Get(entry.Definition.DefaultHeadingKey);
             return heading;
@@ -568,7 +568,7 @@ namespace TileStories.Card
             slot.Key = entry.Instance.key;
             slot.Row.SetExpanded(false);
             System.Func<string, string> words = context.Strings != null ? context.Strings.Get : null;
-            slot.Row.Show(CompactRowRule.Of(entry, _registry, context.Language, context.FallbackLanguage, words), context.Strings,
+            slot.Row.Show(CompactRowRule.Of(entry, _registry, context.At, words), context.Strings,
                 offersFullView: !entry.Definition.OffersOwnFullView);
             return new Bound { Kind = entry.Definition.Key, Key = entry.Instance.key, Slot = slot, Entry = entry, Compact = true };
         }

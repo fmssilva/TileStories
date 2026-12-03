@@ -52,7 +52,7 @@ namespace TileStories.Card
 
         // A media item's words in the card's language (its caption, else none) and its credit line, as a MediaCaption shows them
         public static (string Caption, string Credit) WordsOf(ElementMedia item, ElementBindContext context) =>
-            (item.Caption(context.Language, context.Fallback) ?? "", item.Credit ?? "");
+            (item.Caption(context.At) ?? "", item.Credit ?? "");
 
         // An arch's top: a half circle as wide as the frame (a USS percentage would round it into an ellipse); a rectangle keeps the stylesheet's
         private void ShapeTop()

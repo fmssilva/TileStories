@@ -1,4 +1,5 @@
 using TileStories.Data;
+using TileStories.Services;
 
 namespace TileStories.Card
 {
@@ -14,7 +15,7 @@ namespace TileStories.Card
         {
             var field = entry.Definition?.Field(BuiltInBlocks.NavContentsRowsField);
             if (field == null) return true;
-            string rows = BlockLibraryRule.Choice(settings, entry.Definition, field, new BlockFieldReader(entry.Instance, null, null));
+            string rows = BlockLibraryRule.Choice(settings, entry.Definition, field, new BlockFieldReader(entry.Instance, WordAt.Author));
             return rows != BuiltInBlocks.NavContentsEveryBlock;
         }
 

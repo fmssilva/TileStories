@@ -10,6 +10,7 @@ using UnityEngine;
 using TileStories.Data;
 using TileStories.Tests;
 using TileStories.Wall;
+using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
@@ -119,19 +120,22 @@ namespace TileStories.Editor.Tests
                 Assert.IsFalse(bytes.Length >= 3 && bytes[0] == 0xEF, text.Key + " has no BOM");
                 Assert.IsFalse(text.Value.Contains("\r"), text.Key + " is LF only");
             }
-            StringAssert.StartsWith("{\n  \"format\": \"place\",\n  \"version\": 1,\n  \"id\": \"camera\",\n", texts["places/camera.json"]);
+            StringAssert.StartsWith("{\n  \"format\": \"place\",\n  \"version\": 2,\n  \"id\": \"camera\",\n", texts["places/camera.json"]);
             StringAssert.DoesNotContain("demo_card", string.Concat(texts.Values), "no developer switch in any file");
         }
 
         // Check a field a file dropped reads back as the whole config held it: JsonUtility alone leaves a dropped string with no
         // initializer null (an empty text entry's value came back null, M1 part 2); Assemble fills every dropped field first
+        // A string with no initializer (the {lang, value} entry was one; a word cell's value starts "")
+        [System.Serializable] private class NoInitializer { public string key; public string value; }
+
         [Test]
         public void ADroppedFieldWithNoInitializer_ReadsBackAsTheWholeConfigHeldIt_NotNull()
         {
-            var entry = new TileStories.Services.LocalizedEntry { lang = "en", value = "" };
-            Assert.IsNull(JsonUtility.FromJson<TileStories.Services.LocalizedEntry>("{\"lang\":\"en\"}").value, "precondition: JsonUtility alone gives null");
+            var entry = new TileStories.Services.ScopeCell { key = "en", value = "" };
+            Assert.IsNull(JsonUtility.FromJson<NoInitializer>("{\"key\":\"en\"}").value, "precondition: JsonUtility alone gives null");
             var texts = TestWall.Load().pois.SelectMany(p => p.card.blocks).SelectMany(b => b.fields).SelectMany(f => f.text).ToList();
-            Assert.Greater(texts.Count(t => t.value == ""), 0, "precondition: the LivingRoom holds empty text values (dropped by the files)");
+            Assert.Greater(texts.Count, 0, "precondition: the LivingRoom's texts were read (its empty ones are no cell since M2a3: M1's step writes none)");
             Assert.IsFalse(texts.Any(t => t.value == null), "every one reads back as an empty string, as config.json gave it");
             Assert.AreEqual("", entry.value);
         }

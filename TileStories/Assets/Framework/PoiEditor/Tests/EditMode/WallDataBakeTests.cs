@@ -152,7 +152,7 @@ namespace TileStories.Editor.Tests
         {
             WallDataStore.WriteFolder(Data, TestWall.LoadWithoutSwitches());
             string terms = Path.Combine(Data, "terms.json");
-            File.WriteAllText(terms, File.ReadAllText(terms).Replace("\"version\": 1", "\"version\": 0"));
+            File.WriteAllText(terms, File.ReadAllText(terms).Replace("\"version\": 2", "\"version\": 1"));
             var result = WallDataBaker.Bake(Data, "TempWall", Out);
             Assert.IsTrue(result.Refused);
             var error = WallDataValidator.Errors(result.Findings).Single();

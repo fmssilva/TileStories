@@ -30,7 +30,7 @@ namespace TileStories.Editor.Tests
 
             public void Bind(BlockInstanceData instance, BlockBindContext context)
             {
-                string path = new BlockFieldReader(instance, context.Language, context.FallbackLanguage).Asset("image");
+                string path = new BlockFieldReader(instance, context.At).Asset("image");
                 Image.image = context.Media.Load<Texture2D>(path);
                 Root.EnableInClassList("card-media--unavailable", Image.image == null);
             }
@@ -115,7 +115,7 @@ namespace TileStories.Editor.Tests
             var settings = new CardSettings();
 
             void Show(POIData poi) => stack.Bind(BlockStackBuilder.Build(poi, settings, registry).Entries,
-                new BlockBindContext { Poi = poi, Language = "en", FallbackLanguage = "en", Media = source });
+                new BlockBindContext { Poi = poi, Language = "en", Media = source });
 
             Assert.AreEqual(0, source.LoadedCount, "nothing loaded before a card opens");
             Show(PoiWithImage("with_image", Hero));

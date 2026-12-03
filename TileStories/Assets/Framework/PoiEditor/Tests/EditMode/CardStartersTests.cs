@@ -6,6 +6,7 @@ using UnityEngine;
 using TileStories.Tests;
 using TileStories.Card;
 using TileStories.Data;
+using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
@@ -104,7 +105,7 @@ namespace TileStories.Editor.Tests
                 }
 
                 Assert.IsTrue(built.Entries[0].Synthesized, starter.Label + ": until its Title is written, the header still reads the point's name");
-                Assert.AreEqual(poi.name, new BlockFieldReader(built.Entries[0].Instance, "en", "en").Text(BlockStackBuilder.HeaderTitleField));
+                Assert.AreEqual(poi.name, new BlockFieldReader(built.Entries[0].Instance, new WordAt("en", "expert")).Text(BlockStackBuilder.HeaderTitleField));
                 Assert.Greater(built.Entries.Count, 1, starter.Label + ": something shows besides the header before a word is written");
             }
         }

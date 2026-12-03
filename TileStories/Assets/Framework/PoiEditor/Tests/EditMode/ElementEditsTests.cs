@@ -3,6 +3,7 @@ using System.Linq;
 using NUnit.Framework;
 using TileStories.Card;
 using TileStories.Data;
+using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
@@ -184,12 +185,12 @@ namespace TileStories.Editor.Tests
         [Test]
         public void ReadingTime_ZeroIsAuto_MinutesSetByHandWin()
         {
-            int auto = ElementRules.Minutes(_scope, Elements, "en", "en");
+            int auto = ElementRules.Minutes(_scope, Elements, new WordAt("en", "expert"));
             Assert.Greater(auto, 0, "precondition: the story has something to read");
             ElementEdits.SetMinutes(_story, 9);
-            Assert.AreEqual(9, ElementRules.Minutes(_scope, Elements, "en", "en"));
+            Assert.AreEqual(9, ElementRules.Minutes(_scope, Elements, new WordAt("en", "expert")));
             ElementEdits.SetMinutes(_story, 0);
-            Assert.AreEqual(auto, ElementRules.Minutes(_scope, Elements, "en", "en"), "0 = Auto again");
+            Assert.AreEqual(auto, ElementRules.Minutes(_scope, Elements, new WordAt("en", "expert")), "0 = Auto again");
         }
     }
 }

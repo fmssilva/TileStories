@@ -84,7 +84,7 @@ namespace TileStories.Card
             _strings = context.Strings;
             _continueLabel.text = _strings?.Get(CardStrings.Keys.DialogueContinue) ?? "";
             _againLabel.text = _strings?.Get(CardStrings.Keys.DialogueAgain) ?? "";
-            _lines.AddRange(DialogueRule.Lines(new BlockFieldReader(instance, context.Language, context.FallbackLanguage)));
+            _lines.AddRange(DialogueRule.Lines(new BlockFieldReader(instance, context.At)));
             Restart();
         }
 

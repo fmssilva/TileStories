@@ -231,7 +231,7 @@ namespace TileStories.Editor.Tests
             yield return CardRow("card_settings.strings", c => c.card_settings.strings.Add(new WordEntry
                 { key = CardStrings.Keys.Close, cells = { new ScopeCell("en", "Dismiss") } }));
             yield return CardRow("card_settings.glossary", c => c.card_settings.glossary.Add(new GlossaryEntry
-                { term = "keep", definition = new List<LocalizedEntry> { new() { lang = "en", value = "The strongest tower." } } }));
+                { term = "keep", definition = new List<ScopeCell> { new ScopeCell("en", "The strongest tower.") } }));
             yield return CardRow("card_settings.demo_card", c => { c.card_settings.demo_card.enabled = true; c.card_settings.demo_card.poi_id = DefaultPoi; });
             // _3.3 S2a: the shared components' wall defaults (the Open Row's emphasis): an open story's row draws the new one
             yield return CardRow("card_settings.components", c => c.card_settings.components.open_row_emphasis = ElementOptions.EmphasisShine);
@@ -313,7 +313,7 @@ namespace TileStories.Editor.Tests
             // identity / notes / search: no marker visual
             { "category_styles[].key", "generated key POIs store: never edited in the Editor Tab" },
             { "category_styles[].label", "not drawn on markers (card, results, chips and search read it: TaxonomyRowIdentityTests)" },
-            { "category_styles[].label_by_language[].lang", "not drawn on markers (the card's chip reads it: TaxonomyRowIdentityTests)" },
+            { "category_styles[].label_by_language[].key", "not drawn on markers (the card's chip reads it: TaxonomyRowIdentityTests)" },
             { "category_styles[].label_by_language[].value", "not drawn on markers (the card's chip reads it: TaxonomyRowIdentityTests)" },
             { "badge_categories[].key", "generated key POIs store: never edited in the Editor Tab" },
             { "badge_categories[].label", "not shown on markers" },

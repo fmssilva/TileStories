@@ -26,7 +26,7 @@ namespace TileStories.Editor.Tests
             typeof(CardSettings), typeof(CardContainerSettings), typeof(CardNavigationSettings), typeof(CardFamilySetting),
             typeof(BlockKindSetting), typeof(POICardData),
             typeof(BlockInstanceData), typeof(BlockFieldValue), typeof(BlockItemData), typeof(BlockItemFieldValue),
-            typeof(LocalizedEntry), typeof(WordEntry), typeof(GlossaryEntry), typeof(BlockFieldDefault),
+            typeof(ScopeCell), typeof(WordEntry), typeof(GlossaryEntry), typeof(BlockFieldDefault),
         };
 
         // Set every public field of `target` (and of everything it holds) to a value that differs from the default
@@ -79,7 +79,7 @@ namespace TileStories.Editor.Tests
 
             // - spot-check the deepest leaf, so a silently empty list cannot pass the string compare above
             var deep = loaded.pois[0].card.blocks[0].fields[0].items[0].fields[0].text[0];
-            Assert.AreEqual("lang_5", deep.lang);
+            Assert.AreEqual("key_5", deep.key);
             Assert.AreEqual("value_5", deep.value);
         }
 

@@ -27,7 +27,7 @@ namespace TileStories.Editor
         public const string CopyFolder = "Assets/Apps/LivingRoom/Content/SpikeMedia";
 
         [MenuItem("TileStories/Media/Media spike groups")]
-        private static void MakeFromMenu() => UnityEngine.Debug.Log(Make());
+        private static void MakeFromMenu() => TileStories.Services.TsLog.Info(Make());
 
         // Make (or bring up to date) the two groups; the report lists each entry with its file size
         public static string Make()

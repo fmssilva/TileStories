@@ -1,6 +1,6 @@
 {
   "format": "place",
-  "version": 1,
+  "version": 2,
   "id": "lamp_religious",
   "badge_category": "intact",
   "card": {
@@ -11,11 +11,19 @@
             "key": "title",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "Sacred Arch"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "Sacred Arch"
+              },
+              {
+                "key": "pt|expert",
+                "value": "Arco Sagrado"
+              },
+              {
+                "key": "pt|fun",
                 "value": "Arco Sagrado"
               }
             ]

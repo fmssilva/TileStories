@@ -65,7 +65,7 @@ namespace TileStories.Card
         private void Show()
         {
             ElementStyle.Apply(this, _row, _context);
-            var read = new BlockFieldReader(null, _context.Language, _context.Fallback);
+            var read = new BlockFieldReader(null, _context.At);
             Quote.Leading = _leading;
             Quote.Bind(GlossaryMarkup.Paragraphs(read.ItemText(_row.Data, BuiltInElements.TextField)), _context.Block?.Glossary);
             Attribution.text = read.ItemText(_row.Data, BuiltInElements.AttributionField);

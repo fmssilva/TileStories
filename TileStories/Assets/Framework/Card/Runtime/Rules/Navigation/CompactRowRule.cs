@@ -38,16 +38,16 @@ namespace TileStories.Card
         }
 
         // The row for `entry` in `language` (then `fallback`); `words` reads a CardStrings key in the card's language (null: no words)
-        public static Row Of(BlockStackBuilder.Entry entry, BlockRegistry registry, string language, string fallback, System.Func<string, string> words)
+        public static Row Of(BlockStackBuilder.Entry entry, BlockRegistry registry, WordAt at, System.Func<string, string> words)
         {
             var kind = entry.Definition;
             if (kind == null) return new Row("", false, null, null, "", 0, "");
-            string text = new BlockFieldReader(entry.Instance, language, fallback).Text(BlockKindDefinition.HeadingField);
+            string text = new BlockFieldReader(entry.Instance, at).Text(BlockKindDefinition.HeadingField);
             if (text.Length == 0 && kind.DefaultHeadingKey != null) text = Words(words, kind.DefaultHeadingKey);
             bool firstWords = false;
             if (text.Length == 0)
             {
-                text = BlockSummaryRule.FirstWords(entry.Instance, kind, language, fallback);
+                text = BlockSummaryRule.FirstWords(entry.Instance, kind, at);
                 firstWords = text.Length > 0;
             }
             if (text.Length == 0) text = Words(words, kind.LabelKey);
@@ -56,7 +56,7 @@ namespace TileStories.Card
             registry?.TryGetFamily(kind.Family, out family);
             string format = Words(words, CardNavModel.FormatLabelKey(kind.Format));
             // - a clip kind's minutes are the clip's: 0 here (ReadingTimeRule with no clip), never a load
-            int minutes = ReadingTimeRule.Minutes(kind, entry.Instance, 0f);
+            int minutes = ReadingTimeRule.Minutes(kind, entry.Instance, 0f, at);
             string meta = format;
             if (minutes > 0)
             {

@@ -118,7 +118,7 @@ namespace TileStories.Editor.Tests
                 "PlantedRecord.session | holds PlantedHost, not a plain value or record",
                 "PlantedRecord.tracker | holds IPlantedBehaviour, not a plain value or record",
             }, Violations(new[] { typeof(PlantedRecord), typeof(PlantedHost), typeof(IPlantedBehaviour) }));
-            Assert.IsTrue(IsPlain(typeof(List<WallConfigData>)) && IsPlain(typeof(LocalizedEntry[])) && IsPlain(typeof(UnityEngine.Color)),
+            Assert.IsTrue(IsPlain(typeof(List<WallConfigData>)) && IsPlain(typeof(ScopeCell[])) && IsPlain(typeof(UnityEngine.Color)),
                 "lists and arrays of records, and Unity value types, are plain");
         }
 
@@ -133,7 +133,7 @@ namespace TileStories.Editor.Tests
             public int count;
             public UnityEngine.Vector3 position;
             public List<POIData> pois;
-            public LocalizedEntry[] names;
+            public ScopeCell[] names;
             public PlantedHost session;
             public IPlantedBehaviour tracker;
         }

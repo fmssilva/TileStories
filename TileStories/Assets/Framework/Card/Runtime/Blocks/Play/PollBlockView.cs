@@ -81,7 +81,7 @@ namespace TileStories.Card
             _wallId = context.State?.WallId ?? context.Taxonomy?.wall_id ?? "";
             _poiId = context.Poi?.id ?? "";
             _blockKey = instance.key ?? "";
-            var read = new BlockFieldReader(instance, context.Language, context.FallbackLanguage);
+            var read = new BlockFieldReader(instance, context.At);
             Question.text = read.Text(BuiltInBlocks.PollQuestionField);
             Thanks.text = _strings?.Get(CardStrings.Keys.PollThanks) ?? "";
             _options.AddRange(PollRule.Options(read));

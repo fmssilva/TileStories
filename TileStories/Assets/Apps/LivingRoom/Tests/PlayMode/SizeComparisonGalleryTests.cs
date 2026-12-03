@@ -100,12 +100,12 @@ namespace TileStories.LivingRoom.Tests
             block.fields.Add(new BlockFieldValue { key = SizeComparisonBlock.WidthField, number = c.Width });
             block.fields.Add(new BlockFieldValue { key = SizeComparisonBlock.HeightField, number = c.Height });
             var caption = En(c.Caption);
-            if (c.CaptionPt != null) caption.Add(new LocalizedEntry { lang = "pt", value = c.CaptionPt });
+            if (c.CaptionPt != null) caption.Add(new ScopeCell("pt", c.CaptionPt));
             block.fields.Add(new BlockFieldValue { key = SizeComparisonBlock.CaptionField, text = caption });
             if (c.Label != null)
             {
                 var label = En(c.Label);
-                if (c.LabelPt != null) label.Add(new LocalizedEntry { lang = "pt", value = c.LabelPt });
+                if (c.LabelPt != null) label.Add(new ScopeCell("pt", c.LabelPt));
                 block.fields.Add(new BlockFieldValue { key = SizeComparisonBlock.PoiLabelField, text = label });
             }
             // - the gallery's fabricated wall holds the living room's own words (its words/card.json), as the real wall does
@@ -120,7 +120,7 @@ namespace TileStories.LivingRoom.Tests
         private static void Reword(WallConfigData wall, string key, string lang, string text) =>
             wall.card_settings.strings.First(w => w.key == key).cells.First(c => c.key == lang).value = text;
 
-        private static System.Collections.Generic.List<LocalizedEntry> En(string value) => new() { new LocalizedEntry { lang = "en", value = value } };
+        private static System.Collections.Generic.List<ScopeCell> En(string value) => new() { new ScopeCell("en", value) };
 
         [UnitySetUp]
         public IEnumerator SetUp()

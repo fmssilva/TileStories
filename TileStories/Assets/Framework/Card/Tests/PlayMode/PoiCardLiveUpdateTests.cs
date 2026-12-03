@@ -47,7 +47,7 @@ namespace TileStories.Tests
         {
             var field = block.fields.Find(f => f.key == BlockKindDefinition.HeadingField);
             if (field == null) block.fields.Insert(0, field = new BlockFieldValue { key = BlockKindDefinition.HeadingField });
-            field.text = new List<LocalizedEntry> { new() { lang = "en", value = text } };
+            field.text = new List<ScopeCell> { new ScopeCell("en", text) };
         }
 
         private IEnumerator ScrollDown()
@@ -427,7 +427,7 @@ namespace TileStories.Tests
         }
 
         private static string BlockFieldValueOf(POIData poi, string kind) =>
-            new BlockFieldReader(poi.card.blocks.First(b => b.kind == kind), "en", "en").Text(BlockKindDefinition.HeadingField);
+            new BlockFieldReader(poi.card.blocks.First(b => b.kind == kind), new WordAt("en", "expert")).Text(BlockKindDefinition.HeadingField);
 
         // ---------------- the developer-only demo card ----------------
 

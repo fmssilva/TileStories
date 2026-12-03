@@ -409,7 +409,7 @@ namespace TileStories.Tests
             {
                 var block = stackOrder[i].Instance;
                 BlockRegistry.Shared.TryGet(block.kind, out var definition);
-                string authored = new BlockFieldReader(block, "en", "en").Text(BlockKindDefinition.HeadingField);
+                string authored = new BlockFieldReader(block, new WordAt("en", "expert")).Text(BlockKindDefinition.HeadingField);
                 string expected = authored.Length > 0 ? authored : definition.DefaultHeadingKey != null ? strings.Get(definition.DefaultHeadingKey) : "";
                 var heading = stack.HeadingOf(views[i]);
                 Assert.AreEqual(expected, heading.text, block.kind + " #" + i);

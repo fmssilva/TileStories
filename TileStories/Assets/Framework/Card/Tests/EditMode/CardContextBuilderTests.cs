@@ -58,11 +58,11 @@ namespace TileStories.Editor.Tests
             Assert.AreSame(wall, context.Taxonomy);
             Assert.AreSame(wall.card_settings, context.Settings, "the live settings the Block Library defaults are read from");
             Assert.AreEqual("pt", context.Language);
-            Assert.AreEqual("en", context.FallbackLanguage, "the wall's first language");
+            Assert.AreEqual("expert", context.Audience, "no visitor given: the framework's default visitor's audience");
 
             Assert.AreEqual(TableWord(CardStrings.Keys.Close, "pt"), context.Strings.Get(CardStrings.Keys.Close), "the card's words in Portuguese");
             var keep = wall.card_settings.glossary.First(g => g.term == "keep");
-            Assert.AreEqual(keep.definition.First(d => d.lang == "pt").value, context.Glossary.Definition("keep"), "the glossary in Portuguese");
+            Assert.AreEqual(new WordAt("pt", "expert").Of(keep.definition), context.Glossary.Definition("keep"), "the glossary in Portuguese");
             Assert.IsFalse(context.ReduceMotion, "the shipped wall moves");
 
             wall.card_settings.container.reduce_motion = true;
@@ -73,12 +73,12 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void Build_WithNoSettings_ReadsTheDefaults_AndAnEnglishOnlyTextShowsOnAPortugueseCard()
+        public void Build_WithNoSettings_ReadsTheDefaults()
         {
             var lamp = Wall().pois.First(p => p.id == "lamp");
             var context = CardContextBuilder.Build(null, lamp, null, null, "pt", WordKeyChecks.Framework);
             Assert.IsNotNull(context.Settings, "a missing settings object reads as the defaults");
-            Assert.AreEqual(WallLanguageRule.Codes(new WallLanguages())[0], context.FallbackLanguage, "the default wall's first language");
+            Assert.AreEqual("pt", context.At.Lang, "the card's words are read in its language only");
             Assert.IsFalse(context.ReduceMotion);
         }
 

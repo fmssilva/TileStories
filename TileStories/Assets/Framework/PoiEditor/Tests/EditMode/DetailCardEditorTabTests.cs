@@ -87,7 +87,7 @@ namespace TileStories.Editor.Tests
         // ---------------- collapsed-row summary (_3.1 step 15.1; its words: BlockSummaryRule, CompactRowRuleTests) ----------------
 
         protected static BlockFieldValue Text(string key, params (string lang, string value)[] texts) =>
-            new() { key = key, text = texts.Select(t => new LocalizedEntry { lang = t.lang, value = t.value }).ToList() };
+            new() { key = key, text = texts.Select(t => new ScopeCell(t.lang, t.value)).ToList() };
 
         // ---------------- BlockRef fields (_3.2 step 4) ----------------
 
@@ -123,7 +123,7 @@ namespace TileStories.Editor.Tests
             for (int i = 0; i < rows; i++)
                 field.items.Add(new BlockItemData { fields = new List<BlockItemFieldValue>
                 {
-                    new() { key = BuiltInBlocks.ActionsLabelField, text = new List<LocalizedEntry> { new() { lang = "en", value = "Button " + i } } },
+                    new() { key = BuiltInBlocks.ActionsLabelField, text = new List<ScopeCell> { new ScopeCell("en", "Button " + i) } },
                     new() { key = BuiltInBlocks.ActionsActionField, value = BuiltInBlocks.ActionShowOnWall },
                 } });
             block.fields.Add(field);
@@ -480,7 +480,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("", POIEditorToolWindow.LocalizedValue(poi.card.blocks[0], "title", "pt"), "the other language stays unwritten");
             var entry = BlockStackBuilder.Build(poi, _window.Config.card_settings, BlockRegistry.Shared).Entries[0];
             Assert.IsFalse(entry.Synthesized, "the typed title makes the authored header count");
-            Assert.AreEqual("Keep", new BlockFieldReader(entry.Instance, "pt", "en").Text("title"), "a visitor in pt reads the fallback");
+            Assert.AreEqual("", new BlockFieldReader(entry.Instance, new WordAt("pt", "expert")).Text("title"), "a visitor in pt reads nothing (no other language stands in)");
 
             yield return _window.PressUndo();
             Assert.AreEqual("", POIEditorToolWindow.LocalizedValue(_window.Config.pois[0].card.blocks[0], "title", "en"), "one Ctrl+Z takes the typed word back");
@@ -654,7 +654,7 @@ namespace TileStories.Editor.Tests
             config.card_settings.langs = WallLanguageRule.Of("en");
             var header = new BlockInstanceData { key = "block_1", kind = BuiltInBlocks.HeaderKind, variant = BuiltInBlocks.HeaderImageParallax };
             header.fields.Add(new BlockFieldValue { key = BuiltInBlocks.HeaderImageField, asset = "images/castle_hero.png" });
-            header.fields.Add(new BlockFieldValue { key = BlockStackBuilder.HeaderTitleField, text = new List<LocalizedEntry> { new() { lang = "en", value = longTitle } } });
+            header.fields.Add(new BlockFieldValue { key = BlockStackBuilder.HeaderTitleField, text = new List<ScopeCell> { new ScopeCell("en", longTitle) } });
             config.pois[0].card.blocks.Add(header);
             _window = new PoiEditorWindowHost(config, "_showCardContainer");
             OpenPoiCardContent("poi_1");
@@ -666,7 +666,7 @@ namespace TileStories.Editor.Tests
             yield return _window.ReplaceText("Block field title en#0", "The Lamp");
             yield return _window.ClickAway();
             yield return Redraw();
-            Assert.AreEqual("The Lamp", new BlockFieldReader(_window.Config.pois[0].card.blocks[0], "en", "en").Text(BlockStackBuilder.HeaderTitleField), "real typing stored the title");
+            Assert.AreEqual("The Lamp", new BlockFieldReader(_window.Config.pois[0].card.blocks[0], new WordAt("en", "expert")).Text(BlockStackBuilder.HeaderTitleField), "real typing stored the title");
             Assert.IsFalse(Drawn("Card block warning#0"), "one line: no notice");
             yield return _window.PressUndo();
             yield return Redraw();
@@ -720,7 +720,7 @@ namespace TileStories.Editor.Tests
             yield return _window.PressUndo();
             CollectionAssert.AreEqual(new[] { "After", "Before" }, Titles(), "Ctrl+Z brings the row back");
 
-            var reader = new BlockFieldReader(_window.Config.pois[0].card.blocks[0], "en", "en");
+            var reader = new BlockFieldReader(_window.Config.pois[0].card.blocks[0], new WordAt("en", "expert"));
             Assert.AreEqual("After 1755 it was rebuilt.", reader.ItemText(reader.Items(BuiltInBlocks.RichTextSectionsField)[0], "body"), "the card reads what was typed");
         }
 
@@ -753,7 +753,7 @@ namespace TileStories.Editor.Tests
             // - the popup's write path, inside the window's own mutation scope (a real pick goes through the same setter)
             typeof(POIEditorToolWindow).GetMethod("DrawConfigMutationScope", Instance).Invoke(_window.Editor, new object[]
                 { (Action)(() => POIEditorToolWindow.SetChoiceValue(_window.Config.pois[0].card.blocks[0], BuiltInBlocks.SourcesStatusField, "verified")), false });
-            Assert.AreEqual("verified", new BlockFieldReader(_window.Config.pois[0].card.blocks[0], "en", "en").Value(BuiltInBlocks.SourcesStatusField));
+            Assert.AreEqual("verified", new BlockFieldReader(_window.Config.pois[0].card.blocks[0], new WordAt("en", "expert")).Value(BuiltInBlocks.SourcesStatusField));
             Assert.IsTrue(_window.Unsaved);
             yield return _window.PressUndo();
             Assert.AreEqual("checked", POIEditorToolWindow.ChoiceValue(_window.Config.pois[0].card.blocks[0], BuiltInBlocks.SourcesStatusField), "Ctrl+Z");
@@ -771,7 +771,7 @@ namespace TileStories.Editor.Tests
             ar.fields.Add(new BlockFieldValue { key = BuiltInBlocks.PlaceInArHeightField, number = 80f });
             // - a Multiple Choice question whose first option has words and whose (unused) Statement Is True is ticked
             var question = new BlockItemData();
-            question.fields.Add(new BlockItemFieldValue { key = "option_1", text = new List<LocalizedEntry> { new() { lang = "en", value = "Stone" } } });
+            question.fields.Add(new BlockItemFieldValue { key = "option_1", text = new List<ScopeCell> { new ScopeCell("en", "Stone") } });
             question.fields.Add(new BlockItemFieldValue { key = BuiltInBlocks.KnowledgeCheckIsTrueField, flag = true });
             var quiz = new BlockInstanceData { key = "block_2", kind = BuiltInBlocks.KnowledgeCheckKind, variant = BuiltInBlocks.KnowledgeCheckMultipleChoice, display = CardOptions.DisplayInline };
             quiz.fields.Add(new BlockFieldValue { key = BuiltInBlocks.KnowledgeCheckQuestionsField, items = { question } });
@@ -947,9 +947,9 @@ namespace TileStories.Editor.Tests
                 Assert.LessOrEqual(summary.xMax - up.xMin, rowMax + 0.5f, width + " pt: never wider than the row's cap");
                 Assert.GreaterOrEqual(summary.xMin, delete.xMax, width + " pt: the summary comes after the delete, which keeps its place beside the cells");
                 Assert.Greater(summary.width, style.CalcSize(new GUIContent("...")).x, width + " pt: precondition: the summary column has room for something");
-                Assert.AreEqual("Tiles", POIEditorToolWindow.FitWithEllipsis(BlockSummaryRule.FirstWords(shortOne, BuiltInBlocks.RichText, first, first),
+                Assert.AreEqual("Tiles", POIEditorToolWindow.FitWithEllipsis(BlockSummaryRule.FirstWords(shortOne, BuiltInBlocks.RichText, new WordAt(first, "expert")),
                     _window.RectOf("Card block summary#0").width, style), width + " pt: a short heading whole");
-                string drawn = POIEditorToolWindow.FitWithEllipsis(BlockSummaryRule.FirstWords(longOne, BuiltInBlocks.RichText, first, first), summary.width, style);
+                string drawn = POIEditorToolWindow.FitWithEllipsis(BlockSummaryRule.FirstWords(longOne, BuiltInBlocks.RichText, new WordAt(first, "expert")), summary.width, style);
                 StringAssert.EndsWith("...", drawn, width + " pt: the long text is cut");
                 Assert.LessOrEqual(style.CalcSize(new GUIContent(drawn)).x, summary.width, width + " pt: and fits its column");
             }
@@ -1022,7 +1022,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("#1F3F8F", POIEditorToolWindow.ItemChoiceValue(Swatches()[0], BuiltInBlocks.SwatchesColourField), "real typing stores the hex text");
             var shown = BlockStackBuilder.Build(_window.Config.pois[0], _window.Config.card_settings, BlockRegistry.Shared);
             CollectionAssert.IsEmpty(shown.Skipped, "a named row with a real colour: the card shows the block");
-            var reader = new BlockFieldReader(shown.Entries[1].Instance, "en", "en");
+            var reader = new BlockFieldReader(shown.Entries[1].Instance, new WordAt("en", "expert"));
             Assert.IsTrue(reader.ItemColor(reader.Items(BuiltInBlocks.SwatchesItemsField)[0], BuiltInBlocks.SwatchesColourField, out var colour));
             Assert.AreEqual(0x3F / 255f, colour.g, 1e-4f, "the card reads the typed colour");
 
@@ -1059,7 +1059,7 @@ namespace TileStories.Editor.Tests
             yield return _window.WaitForRepaint();
             var block = _window.Config.pois[0].card.blocks[0];
             Assert.IsTrue(POIEditorToolWindow.FlagValue(block, BuiltInBlocks.TimelineHighlightNowField), "a real click ticks it");
-            Assert.IsTrue(new BlockFieldReader(block, "en", "en").Flag(BuiltInBlocks.TimelineHighlightNowField), "the card reads it");
+            Assert.IsTrue(new BlockFieldReader(block, new WordAt("en", "expert")).Flag(BuiltInBlocks.TimelineHighlightNowField), "the card reads it");
             yield return _window.PressUndo();
             Assert.IsFalse(POIEditorToolWindow.FlagValue(_window.Config.pois[0].card.blocks[0], BuiltInBlocks.TimelineHighlightNowField), "Ctrl+Z unticks it");
         }
@@ -1157,7 +1157,7 @@ namespace TileStories.Editor.Tests
             yield return Redraw();
             Assert.IsFalse(Drawn("Block item actions 0 target warning#1"), "a block of the scrolling part: no warning");
             var built = BlockStackBuilder.Build(poi, _window.Config.card_settings, BlockRegistry.Shared, _window.Config.pois);
-            var buttons = ActionsRule.Buttons(new BlockFieldReader(_window.Config.pois[0].card.blocks[1], "en", "en"), BuiltInBlocks.ActionsPillRow,
+            var buttons = ActionsRule.Buttons(new BlockFieldReader(_window.Config.pois[0].card.blocks[1], new WordAt("en", "expert")), BuiltInBlocks.ActionsPillRow,
                 BlockRefRule.JumpTargets(built.Entries, _ => false));
             Assert.AreEqual("block_3", buttons.Single(b => b.Action == BuiltInBlocks.ActionOpenBlock).Target, "the card now draws the Open Block button");
 
@@ -1239,7 +1239,7 @@ namespace TileStories.Editor.Tests
             var glossary = _window.Config.card_settings.glossary;
             Assert.AreEqual(1, glossary.Count);
             Assert.AreEqual("Keep", glossary[0].term);
-            Assert.AreEqual("The strongest tower.", new CardGlossary(glossary, "en", "en").Definition("keep"), "the card finds it, ignoring case");
+            Assert.AreEqual("The strongest tower.", new CardGlossary(glossary, new WordAt("en", "expert")).Definition("keep"), "the card finds it, ignoring case");
             CollectionAssert.AreEqual(new[] { "moat" },
                 POIEditorToolWindow.MissingGlossaryTerms(_window.Config.pois[0].card.blocks[0], BuiltInBlocks.RichText, glossary), "only the undefined word is still flagged");
             StringAssert.Contains("moat", POIEditorToolWindow.CardGlossaryMissingText(new[] { "moat" }));
@@ -1436,9 +1436,9 @@ namespace TileStories.Editor.Tests
                 POIEditorToolWindow.LanguageEntryValue(Audio().fields.Find(f => f.key == BuiltInBlocks.AudioGuideCaptionsField).asset_by_language, "pt"),
                 "a language row takes only the field's own kind of file");
 
-            Assert.AreEqual("audio/guide_castle_en.mp3", new BlockFieldReader(Audio(), "en", "en").ValidAsset(BuiltInBlocks.AudioGuideClipField, MediaKind.Audio), "the English card plays the shared file");
-            Assert.AreEqual("audio/guide_castle_pt.mp3", new BlockFieldReader(Audio(), "pt", "en").ValidAsset(BuiltInBlocks.AudioGuideClipField, MediaKind.Audio), "the Portuguese card plays its own");
-            Assert.AreEqual("", new BlockFieldReader(Audio(), "en", "en").ValidAsset(BuiltInBlocks.AudioGuideCaptionsField, MediaKind.Captions),
+            Assert.AreEqual("audio/guide_castle_en.mp3", new BlockFieldReader(Audio(), new WordAt("en", "expert")).ValidAsset(BuiltInBlocks.AudioGuideClipField, MediaKind.Audio), "the English card plays the shared file");
+            Assert.AreEqual("audio/guide_castle_pt.mp3", new BlockFieldReader(Audio(), new WordAt("pt", "expert")).ValidAsset(BuiltInBlocks.AudioGuideClipField, MediaKind.Audio), "the Portuguese card plays its own");
+            Assert.AreEqual("", new BlockFieldReader(Audio(), new WordAt("en", "expert")).ValidAsset(BuiltInBlocks.AudioGuideCaptionsField, MediaKind.Captions),
                 "English has no captions: the Portuguese file is never another language's fallback");
             CollectionAssert.IsEmpty(BlockStackBuilder.Build(_window.Config.pois[0], _window.Config.card_settings, BlockRegistry.Shared).Skipped
                 .Where(s => s.Instance.key == "block_1"), "the card shows the audio block (the empty video beside it is only there for its rows)");
@@ -1702,7 +1702,7 @@ namespace TileStories.Editor.Tests
             yield return Redraw();
             Assert.IsFalse(Drawn("Block item spots 1 opens_block warning#1"), "a block of the scrolling part: no warning");
             built = BlockStackBuilder.Build(_window.Config.pois[0], _window.Config.card_settings, BlockRegistry.Shared, _window.Config.pois);
-            var read = new BlockFieldReader(_window.Config.pois[0].card.blocks[1], "en", "en");
+            var read = new BlockFieldReader(_window.Config.pois[0].card.blocks[1], new WordAt("en", "expert"));
             string stored = read.ItemValue(read.Items(BuiltInBlocks.HotspotItemsField)[1], BuiltInBlocks.HotspotOpensBlockField);
             Assert.AreEqual("block_3", HotspotPinRule.JumpTarget(stored, BlockRefRule.JumpTargets(built.Entries, _ => false)), "the card now draws that pin as a jump");
             yield return _window.PressUndo();
@@ -1909,7 +1909,7 @@ namespace TileStories.Editor.Tests
             var spots = new BlockFieldValue { key = BuiltInBlocks.HotspotItemsField };
             spots.items.Add(new BlockItemData { fields = new List<BlockItemFieldValue>
             {
-                new() { key = BuiltInBlocks.HotspotTitleField, text = new List<LocalizedEntry> { new() { lang = "en", value = "The bell" } } },
+                new() { key = BuiltInBlocks.HotspotTitleField, text = new List<ScopeCell> { new ScopeCell("en", "The bell") } },
             } });
             block.fields.Add(spots);
             config.pois[0].card.blocks.Add(block);
@@ -1979,14 +1979,14 @@ namespace TileStories.Editor.Tests
             yield return _window.WaitForRepaint();
             var stored = Text().fields.Find(f => f.key == BlockKindDefinition.MinutesField);
             Assert.IsNotNull(stored, "a real click wrote Reading Time");
-            int minutes = ReadingTimeRule.Minutes(BuiltInBlocks.RichText, Text(), 0f);
+            int minutes = ReadingTimeRule.Minutes(BuiltInBlocks.RichText, Text(), 0f, new WordAt("en", "expert"));
             Assert.Greater(minutes, 45, "near the track's right end: most of an hour, in whole minutes for the contents list");
             Assert.LessOrEqual(minutes, (int)BlockKindDefinition.MinutesDefinition.NumberMax);
             Assert.IsTrue(_window.Unsaved);
 
             yield return _window.PressUndo();
             Assert.IsNull(Text().fields.Find(f => f.key == BlockKindDefinition.MinutesField), "one Ctrl+Z: nothing stored again");
-            Assert.AreEqual(0, ReadingTimeRule.Minutes(BuiltInBlocks.RichText, Text(), 0f));
+            Assert.AreEqual(0, ReadingTimeRule.Minutes(BuiltInBlocks.RichText, Text(), 0f, new WordAt("en", "expert")));
         }
 
         [Test]
@@ -2088,12 +2088,12 @@ namespace TileStories.Editor.Tests
             // - the wall's Block Library default ON: the untouched row shows what the card will read
             Pick(() => ((POIEditorToolWindow)_window.Editor).SetBlockLibraryFieldDefault(BuiltInBlocks.PlaceInArKind, field.Key, BlockLibraryRule.FlagTrue));
             yield return Redraw();
-            Assert.IsTrue(BlockLibraryRule.Flag(_window.Config.card_settings, BuiltInBlocks.PlaceInAr, field, new BlockFieldReader(Block(), null, null)), "precondition: the card reads on");
+            Assert.IsTrue(BlockLibraryRule.Flag(_window.Config.card_settings, BuiltInBlocks.PlaceInAr, field, new BlockFieldReader(Block(), WordAt.Author)), "precondition: the card reads on");
             _window.Click("Block field keep_on_switch#0");
             yield return _window.WaitForRepaint();
-            Assert.IsTrue(new BlockFieldReader(Block(), null, null).Stored(field.Key), "the click stored a value of its own");
+            Assert.IsTrue(new BlockFieldReader(Block(), WordAt.Author).Stored(field.Key), "the click stored a value of its own");
             Assert.IsFalse(POIEditorToolWindow.FlagValue(Block(), field.Key), "the row showed ticked, so the click unticked it");
-            Assert.IsFalse(BlockLibraryRule.Flag(_window.Config.card_settings, BuiltInBlocks.PlaceInAr, field, new BlockFieldReader(Block(), null, null)), "and the block's own off wins over the wall's on");
+            Assert.IsFalse(BlockLibraryRule.Flag(_window.Config.card_settings, BuiltInBlocks.PlaceInAr, field, new BlockFieldReader(Block(), WordAt.Author)), "and the block's own off wins over the wall's on");
         }
 
         // 15.2.4 on the real window, the Block Library: a Default row under Place In AR with a real tick box -- off in the shipped wall, drawing writes
@@ -2140,7 +2140,7 @@ namespace TileStories.Editor.Tests
         {
             var config = TwoPoiConfig();
             config.card_settings.langs = WallLanguageRule.Of("en");
-            BlockItemFieldValue Text(string key, string value) => new() { key = key, text = new List<LocalizedEntry> { new() { lang = "en", value = value } } };
+            BlockItemFieldValue Text(string key, string value) => new() { key = key, text = new List<ScopeCell> { new ScopeCell("en", value) } };
             var line = new BlockItemData { fields = new List<BlockItemFieldValue>
             {
                 Text(BuiltInBlocks.DialogueTextField, "Welcome."), Text(DialogueRule.ChoiceField(1), "Hello"), Text(DialogueRule.ChoiceField(2), "Bye"),
@@ -2412,7 +2412,7 @@ namespace TileStories.Editor.Tests
         [Test]
         public void KnowledgeCheck_TheEditorNamesEachQuestionRowTheLookWouldLeaveOut_ByItsRowNumberAndTheReason()
         {
-            BlockItemFieldValue Text(string key, string value) => new() { key = key, text = new List<LocalizedEntry> { new() { lang = "en", value = value } } };
+            BlockItemFieldValue Text(string key, string value) => new() { key = key, text = new List<ScopeCell> { new ScopeCell("en", value) } };
             BlockItemData Row(params BlockItemFieldValue[] fields) => new() { fields = new List<BlockItemFieldValue>(fields) };
             var block = new BlockInstanceData { key = "block_1", kind = BuiltInBlocks.KnowledgeCheckKind, variant = BuiltInBlocks.KnowledgeCheckMultipleChoice };
             var questions = new BlockFieldValue { key = "questions" };

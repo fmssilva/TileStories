@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using NUnit.Framework;
 using TileStories.Card;
 using TileStories.Data;
+using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
@@ -19,7 +20,7 @@ namespace TileStories.Editor.Tests
         {
             var block = new BlockInstanceData { key = "b", kind = BuiltInBlocks.Model3DKind };
             if (value != null) block.fields.Add(new BlockFieldValue { key = key, value = value });
-            return new BlockFieldReader(block, "en", "en");
+            return new BlockFieldReader(block, new WordAt("en", "expert"));
         }
 
         private static readonly BlockFieldDefinition Fit = BuiltInBlocks.Model3D.Field(BuiltInBlocks.Model3DFitField);
@@ -81,7 +82,7 @@ namespace TileStories.Editor.Tests
         {
             var block = new BlockInstanceData { key = "b", kind = BuiltInBlocks.PlaceInArKind };
             if (stored.HasValue) block.fields.Add(new BlockFieldValue { key = KeepOnSwitch.Key, flag = stored.Value });
-            return new BlockFieldReader(block, "en", "en");
+            return new BlockFieldReader(block, new WordAt("en", "expert"));
         }
 
         [Test]

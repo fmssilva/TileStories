@@ -1,15 +1,23 @@
 {
   "format": "terms",
-  "version": 1,
+  "version": 2,
   "glossary": [
     {
       "definition": [
         {
-          "lang": "en",
+          "key": "en|expert",
           "value": "The strongest tower of a castle, its last refuge."
         },
         {
-          "lang": "pt",
+          "key": "en|fun",
+          "value": "The strongest tower of a castle, its last refuge."
+        },
+        {
+          "key": "pt|expert",
+          "value": "A torre mais forte de um castelo, o seu último refúgio."
+        },
+        {
+          "key": "pt|fun",
           "value": "A torre mais forte de um castelo, o seu último refúgio."
         }
       ],
@@ -18,11 +26,19 @@
     {
       "definition": [
         {
-          "lang": "en",
+          "key": "en|expert",
           "value": "The wall that joins the towers of a castle."
         },
         {
-          "lang": "pt",
+          "key": "en|fun",
+          "value": "The wall that joins the towers of a castle."
+        },
+        {
+          "key": "pt|expert",
+          "value": "A muralha que liga as torres de um castelo."
+        },
+        {
+          "key": "pt|fun",
           "value": "A muralha que liga as torres de um castelo."
         }
       ],
@@ -31,11 +47,19 @@
     {
       "definition": [
         {
-          "lang": "en",
+          "key": "en|expert",
           "value": "A fortified outwork that guards a gate."
         },
         {
-          "lang": "pt",
+          "key": "en|fun",
+          "value": "A fortified outwork that guards a gate."
+        },
+        {
+          "key": "pt|expert",
+          "value": "Uma defesa avançada que protege uma porta."
+        },
+        {
+          "key": "pt|fun",
           "value": "Uma defesa avançada que protege uma porta."
         }
       ],

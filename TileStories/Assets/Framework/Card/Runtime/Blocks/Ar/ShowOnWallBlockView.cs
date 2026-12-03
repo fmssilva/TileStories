@@ -74,7 +74,7 @@ namespace TileStories.Card
             {
                 var neighbour = _neighbours.Take();
                 neighbour.PoiId = picked[i].id;
-                neighbour.Title.text = BlockStackBuilder.CardTitleOf(picked[i], context.Language, context.FallbackLanguage);
+                neighbour.Title.text = BlockStackBuilder.CardTitleOf(picked[i], context.At);
                 neighbour.Button.tooltip = neighbour.Title.text;
                 NeighboursRow.Add(neighbour.Button);
             }

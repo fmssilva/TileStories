@@ -259,14 +259,14 @@ namespace TileStories.Card
         }
 
         private static BlockFieldValue Text(string key, string value) =>
-            new() { key = key, text = new List<LocalizedEntry> { new() { lang = "en", value = value } } };
+            new() { key = key, text = new List<ScopeCell> { new ScopeCell("en", value) } };
 
         private static BlockItemFieldValue ItemText(string key, string value) =>
-            new() { key = key, text = new List<LocalizedEntry> { new() { lang = "en", value = value } } };
+            new() { key = key, text = new List<ScopeCell> { new ScopeCell("en", value) } };
 
         private static BlockItemData Item(params BlockItemFieldValue[] fields) => new() { fields = new List<BlockItemFieldValue>(fields) };
 
         private static GlossaryEntry Glossary(string term, string definition) =>
-            new() { term = term, definition = new List<LocalizedEntry> { new() { lang = "en", value = definition } } };
+            new() { term = term, definition = new List<ScopeCell> { new ScopeCell("en", definition) } };
     }
 }

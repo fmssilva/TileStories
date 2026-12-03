@@ -13,6 +13,7 @@ using TileStories.Card;
 using TileStories.Data;
 using TileStories.Wall;
 using System.Linq;
+using TileStories.Services;
 
 namespace TileStories.Editor
 {
@@ -119,7 +120,7 @@ namespace TileStories.Editor
                         summaryRect = DrawStoryValidationStatus(summaryRect, BlockSurfaces.RowsToValidate(block, definition), i);
                     if (!open && definition != null && Event.current.type == EventType.Repaint)
                     {
-                        string summary = BlockSummaryRule.FirstWords(block, definition, FirstLanguageOf(WallLanguageRule.Codes(settings.langs)), FirstLanguageOf(WallLanguageRule.Codes(settings.langs)));
+                        string summary = BlockSummaryRule.FirstWords(block, definition, SummaryAt(WallLanguageRule.Codes(settings.langs)));
                         string shown = FitWithEllipsis(summary, summaryRect.width, EditorStyles.miniLabel);
                         GUI.Label(summaryRect, new GUIContent(shown, summary), EditorStyles.miniLabel);
                         if (shown.Length > 0) ReportTableCellRect("Card block summary", i, summaryRect);
@@ -179,6 +180,9 @@ namespace TileStories.Editor
 
         // The wall's first language (null with none): what a Card Content row's one-line summary is read in (BlockSummaryRule)
         internal static string FirstLanguageOf(List<string> languages) => languages != null && languages.Count > 0 ? languages[0] : null;
+
+        // Where a row's one-line summary is read: the wall's first language, the framework's default visitor's audience
+        internal static WordAt SummaryAt(List<string> languages) => new WordAt(FirstLanguageOf(languages), DefaultEditorAudience);
 
         // A block row's width after its indent: the window's width less the scrollbar margin, never more than CardBlockRowMaxWidth.
         // From the view width and the indent only, so the Layout and Repaint passes agree (_5.1 "Rows")
@@ -279,7 +283,7 @@ namespace TileStories.Editor
                 if (rows > 1) warnings.Add(CardStickyExtraButtonsText(rows - 1));
             }
             if (definition.Key == BuiltInBlocks.ComparePointsKind && poi != null
-                && new BlockFieldReader(block, null, null).Value(BuiltInBlocks.ComparePointsOtherField) == poi.id)
+                && new BlockFieldReader(block, WordAt.Author).Value(BuiltInBlocks.ComparePointsOtherField) == poi.id)
                 warnings.Add(CardCompareWithItselfNote);
             // - a header picture look without its picture(s) -- the video loop without its clip, the turntable without its model --
             //   quietly falls back to text only: say so
@@ -293,13 +297,13 @@ namespace TileStories.Editor
             if (definition.Key == BuiltInBlocks.HeaderKind && BuiltInBlocks.HeaderShowsPicture(variant, block) && settings != null)
                 foreach (string language in WallLanguageRule.Codes(settings.langs))
                 {
-                    string title = new BlockFieldReader(block, language, FirstLanguageOf(WallLanguageRule.Codes(settings.langs))).Text(BlockStackBuilder.HeaderTitleField);
+                    string title = new BlockFieldReader(block, new WordAt(language, DefaultEditorAudience)).Text(BlockStackBuilder.HeaderTitleField);
                     if (title.Length == 0) title = poi?.name ?? "";
                     int lines = HeroTitleMeasure.Lines(title);
                     if (HeroTitleFitRule.NeedsNotice(lines)) warnings.Add(CardHeroTitleLinesText(language, title, lines));
                 }
             // - a block that waits for the reading, in the middle of the card, is revealed above the visitor
-            if (definition.ShowAfterViewedField != null && new BlockFieldReader(block, null, null).Flag(definition.ShowAfterViewedField))
+            if (definition.ShowAfterViewedField != null && new BlockFieldReader(block, WordAt.Author).Flag(definition.ShowAfterViewedField))
             {
                 var blocks = poi?.card?.blocks;
                 int at = blocks?.IndexOf(block) ?? -1;
@@ -309,7 +313,7 @@ namespace TileStories.Editor
             // - a poll with more options than it shows
             if (definition.Key == BuiltInBlocks.PollKind)
             {
-                var read = new BlockFieldReader(block, null, null);
+                var read = new BlockFieldReader(block, WordAt.Author);
                 int withWords = 0;
                 foreach (var row in read.Items(BuiltInBlocks.PollOptionsField))
                     if (read.ItemText(row, BuiltInBlocks.PollOptionTextField).Length > 0) withWords++;
@@ -318,7 +322,7 @@ namespace TileStories.Editor
             // - a dialogue's rows that will not show, and replies nobody can pick
             if (definition.Key == BuiltInBlocks.DialogueKind)
             {
-                DialogueRule.Problems(new BlockFieldReader(block, null, null), out var noWords, out var hiddenReplies);
+                DialogueRule.Problems(new BlockFieldReader(block, WordAt.Author), out var noWords, out var hiddenReplies);
                 if (noWords.Count > 0) warnings.Add(CardDialogueEmptyRowsText(noWords));
                 // - one warning per reply, naming it and the Choice to write
                 foreach (var reply in hiddenReplies) warnings.Add(CardDialogueHiddenReplyText(reply));
@@ -326,7 +330,7 @@ namespace TileStories.Editor
             // - a question row the look would leave out (the block still shows its other rows): name the row and the reason
             if (definition.Key == BuiltInBlocks.KnowledgeCheckKind)
             {
-                var read = new BlockFieldReader(block, null, null);
+                var read = new BlockFieldReader(block, WordAt.Author);
                 var rows = read.Items(BuiltInBlocks.KnowledgeCheckQuestionsField);
                 for (int row = 0; row < rows.Count; row++)
                 {

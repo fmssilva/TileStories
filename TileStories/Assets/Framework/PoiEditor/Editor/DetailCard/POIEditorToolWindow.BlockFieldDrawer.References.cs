@@ -118,7 +118,7 @@ namespace TileStories.Editor
         {
             bool known = BlockRegistry.Shared.TryGet(block.kind, out var definition);
             string name = (index + 1) + ". " + (known ? definition.DisplayName : block.kind + " (unknown)");
-            string summary = known ? BlockSummaryRule.FirstWords(block, definition, FirstLanguageOf(languages), FirstLanguageOf(languages)) : "";
+            string summary = known ? BlockSummaryRule.FirstWords(block, definition, SummaryAt(languages)) : "";
             if (summary.Length > BlockRefSummaryMaxChars) summary = summary.Substring(0, BlockRefSummaryMaxChars).TrimEnd() + CardBlockSummaryEllipsis;
             return summary.Length > 0 ? name + ": " + summary : name;
         }

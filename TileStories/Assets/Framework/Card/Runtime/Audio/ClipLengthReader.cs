@@ -12,21 +12,19 @@ namespace TileStories.Card
     public sealed class ClipLengthReader
     {
         private readonly IMediaSource _media;
-        private readonly string _language;
-        private readonly string _fallbackLanguage;
+        private readonly WordAt _at;
         private readonly Dictionary<string, float> _seconds = new();
 
-        public ClipLengthReader(IMediaSource media, string language, string fallbackLanguage)
+        public ClipLengthReader(IMediaSource media, WordAt at)
         {
             _media = media;
-            _language = language;
-            _fallbackLanguage = fallbackLanguage;
+            _at = at;
         }
 
         // The length of the clip in `clipField` of this block (the path is read in the card's language), once per path
         public float Seconds(BlockInstanceData instance, BlockFieldDefinition clipField)
         {
-            string path = new BlockFieldReader(instance, _language, _fallbackLanguage).ValidAsset(clipField.Key, clipField.Media);
+            string path = new BlockFieldReader(instance, _at).ValidAsset(clipField.Key, clipField.Media);
             if (path.Length == 0) return 0f;
             if (_seconds.TryGetValue(path, out float known)) return known;
             float seconds = 0f;
@@ -49,7 +47,7 @@ namespace TileStories.Card
         {
             var clipField = ReadingTimeRule.ClipField(kind);
             float seconds = clipField != null ? Seconds(instance, clipField) : 0f;
-            return ReadingTimeRule.Minutes(kind, instance, seconds);
+            return ReadingTimeRule.Minutes(kind, instance, seconds, _at);
         }
 
         // Forget the lengths read (a new card)

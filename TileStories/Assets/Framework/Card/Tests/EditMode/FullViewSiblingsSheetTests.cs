@@ -155,8 +155,7 @@ namespace TileStories.Editor.Tests
         private static string AuthoredHeading(BlockInstanceData block, string language)
         {
             var field = block.fields.Find(f => f.key == BlockKindDefinition.HeadingField);
-            var entry = field?.text.Find(t => t.lang == language);
-            return entry?.value ?? "";
+            return new WordAt(language, "expert").Of(field?.text);
         }
 
         // _3.2 step 17a: a sibling chip carries its block's KIND icon instead of its number, the chip of the page being read adds that block's

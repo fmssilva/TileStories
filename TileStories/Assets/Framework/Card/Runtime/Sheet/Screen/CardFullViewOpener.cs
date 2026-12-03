@@ -94,9 +94,9 @@ namespace TileStories.Card
             if (pages.Count < 2) pages = new List<BlockStackBuilder.Entry> { entry };
             int start = Mathf.Max(0, pages.FindIndex(p => p.Instance.key == blockKey));
             Func<string, string> words = context.Strings != null ? context.Strings.Get : null;
-            string language = context.Language, fallback = context.FallbackLanguage;
+            var at = context.At;
             // - a page with siblings: each chip carries its block's KIND icon (a page alone has no chips to tell apart: its number stays)
-            OpenPages(page => CompactRowRule.Of(pages[page], _registry, language, fallback, words).Words, pages.Count, start,
+            OpenPages(page => CompactRowRule.Of(pages[page], _registry, at, words).Words, pages.Count, start,
                 _sheet.FullView.PagesFor(pages, context), page => pages[page].Definition?.IconKey);
             ShowCrumbSection(FullViewSiblingRule.SectionOf(_sheet.Nav.Model, blockKey));
         }

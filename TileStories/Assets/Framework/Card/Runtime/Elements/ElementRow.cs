@@ -89,9 +89,9 @@ namespace TileStories.Card
         }
 
         // Add one media item at the end of the list
-        public ElementMedia AddMedia(string asset, List<LocalizedEntry> captions, string credit)
+        public ElementMedia AddMedia(string asset, List<ScopeCell> captions, string credit)
         {
-            var entry = new BlockItemFieldValue { key = MediaKey, asset = asset ?? "", text = captions ?? new List<LocalizedEntry>(), value = credit ?? "" };
+            var entry = new BlockItemFieldValue { key = MediaKey, asset = asset ?? "", text = captions ?? new List<ScopeCell>(), value = credit ?? "" };
             Data.fields.Add(entry);
             return new ElementMedia(entry);
         }
@@ -158,12 +158,12 @@ namespace TileStories.Card
             text = CopyEntries(f.text), asset_by_language = CopyEntries(f.asset_by_language),
         };
 
-        private static List<LocalizedEntry> CopyEntries(List<LocalizedEntry> entries)
+        private static List<ScopeCell> CopyEntries(List<ScopeCell> entries)
         {
-            var copy = new List<LocalizedEntry>();
+            var copy = new List<ScopeCell>();
             if (entries != null)
                 foreach (var e in entries)
-                    if (e != null) copy.Add(new LocalizedEntry { lang = e.lang, value = e.value });
+                    if (e != null) copy.Add(new ScopeCell(e.key, e.value));
             return copy;
         }
     }
@@ -180,8 +180,8 @@ namespace TileStories.Card
         public string Asset => Data?.asset ?? "";
         public string Credit => Data?.value ?? "";
         // The caption in `language`, else `fallback`, else any language that has words (BlockFieldReader.Pick)
-        public string Caption(string language, string fallback) => BlockFieldReader.Pick(Data?.text, language, fallback);
+        public string Caption(WordAt at) => at.Of(Data?.text);
         // Every language's caption (what search reads)
-        public IReadOnlyList<LocalizedEntry> Captions => (IReadOnlyList<LocalizedEntry>)Data?.text ?? System.Array.Empty<LocalizedEntry>();
+        public IReadOnlyList<ScopeCell> Captions => (IReadOnlyList<ScopeCell>)Data?.text ?? System.Array.Empty<ScopeCell>();
     }
 }

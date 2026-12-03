@@ -118,7 +118,7 @@ namespace TileStories.Editor
             {
                 var entry = _config.category_styles[row];
                 if (entry == null) continue;
-                entry.label_by_language ??= new List<LocalizedEntry>();
+                entry.label_by_language ??= new List<ScopeCell>();
                 DrawEditorRow(out float rowWidth, out _, IndentLevel1);
                 float cell = Mathf.Max(40f, (rowWidth - 36f) / languages.Count);
                 GUILayout.Label(TaxonomyNames.NameOr(entry.label, entry.key), GUILayout.Width(cell), GUILayout.ExpandWidth(false));

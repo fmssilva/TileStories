@@ -302,12 +302,12 @@ namespace TileStories.Editor.Tests
         {
             string terms = Path.Combine(Data, "terms.json");
             string original = File.ReadAllText(terms);
-            File.WriteAllText(terms, original.Replace("\"version\": 1", "\"version\": 9"));
+            File.WriteAllText(terms, original.Replace("\"version\": 2", "\"version\": 9"));
             var newer = WallDataStore.LoadAuthoring(Data, null);
             Assert.IsNull(newer.Config, "nothing is loaded, so nothing can be overwritten");
             StringAssert.Contains("terms.json was made by a newer Editor", newer.Refused.Single());
 
-            File.WriteAllText(terms, original.Replace("\"version\": 1,", ""));
+            File.WriteAllText(terms, original.Replace("\"version\": 2,", ""));
             var unversioned = WallDataStore.LoadAuthoring(Data, null);
             Assert.IsNull(unversioned.Config);
             StringAssert.Contains("terms.json", unversioned.Refused.Single());

@@ -180,7 +180,7 @@ namespace TileStories.Card
 
         public void Bind(BlockInstanceData instance, BlockBindContext context)
         {
-            var read = new BlockFieldReader(instance, context.Language, context.FallbackLanguage);
+            var read = new BlockFieldReader(instance, context.At);
             string title = read.Text(BlockStackBuilder.HeaderTitleField);
             _title.text = title.Length > 0 ? title : context.Poi?.name ?? "";
             HeroTitle.text = _title.text;

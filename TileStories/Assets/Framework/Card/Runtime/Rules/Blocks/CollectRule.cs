@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using TileStories.Data;
 using TileStories.Wall;
+using TileStories.Services;
 
 namespace TileStories.Card
 {
@@ -61,10 +62,10 @@ namespace TileStories.Card
         }
 
         // The item's name: the block's own, else the point's card title
-        public static string ItemName(BlockFieldReader read, POIData poi, string language, string fallbackLanguage)
+        public static string ItemName(BlockFieldReader read, POIData poi, WordAt at)
         {
             string own = read.Text(BuiltInBlocks.CollectItemNameField);
-            return own.Length > 0 ? own : BlockStackBuilder.CardTitleOf(poi, language, fallbackLanguage);
+            return own.Length > 0 ? own : BlockStackBuilder.CardTitleOf(poi, at);
         }
 
         // The series the item belongs to: the block's own label, else the point's category name in the card's language

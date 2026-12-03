@@ -32,7 +32,7 @@ namespace TileStories.Tests
             block.fields.Add(new BlockFieldValue
             {
                 key = BlockKindDefinition.HeadingField,
-                text = new System.Collections.Generic.List<LocalizedEntry> { new() { lang = "en", value = CardGalleryDefinitions.HeadingFor(kind) } },
+                text = new System.Collections.Generic.List<ScopeCell> { new ScopeCell("en", CardGalleryDefinitions.HeadingFor(kind)) },
             });
             return new CardGalleryDefinitions.Entry(kind, definition.DefaultVariant, "heading_only", block);
         }

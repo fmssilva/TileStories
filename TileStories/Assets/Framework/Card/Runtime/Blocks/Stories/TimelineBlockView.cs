@@ -71,7 +71,7 @@ namespace TileStories.Card
             var parent = horizontal ? Track.contentContainer : Root;
             if (horizontal) Root.Add(Track);
 
-            var read = new BlockFieldReader(instance, context.Language, context.FallbackLanguage);
+            var read = new BlockFieldReader(instance, context.At);
             var rowFields = BuiltInBlocks.Timeline.Field(BuiltInBlocks.TimelineItemsField).ItemFields;
             foreach (var item in read.Items(BuiltInBlocks.TimelineItemsField))
             {

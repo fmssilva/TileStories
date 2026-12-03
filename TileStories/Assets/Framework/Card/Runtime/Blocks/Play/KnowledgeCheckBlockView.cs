@@ -133,7 +133,7 @@ namespace TileStories.Card
             _media = context.Media;
             _poiId = context.Poi?.id ?? "";
             _blockKey = instance.key ?? "";
-            _questions.AddRange(KnowledgeCheckRule.Questions(instance, _variant, context.Language, context.FallbackLanguage));
+            _questions.AddRange(KnowledgeCheckRule.Questions(instance, _variant, context.At));
             int firstOpen = -1;
             for (int i = 0; i < _questions.Count; i++)
             {

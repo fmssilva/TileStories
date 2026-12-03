@@ -74,7 +74,7 @@ namespace TileStories.Editor.Tests
                 if (header == null || !BuiltInBlocks.HeaderShowsPicture(header.variant, header)) continue;
                 foreach (string language in WallLanguageRule.Codes(config.card_settings.langs))
                 {
-                    string title = new BlockFieldReader(header, language, WallLanguageRule.Codes(config.card_settings.langs)[0]).Text(BlockStackBuilder.HeaderTitleField);
+                    string title = new BlockFieldReader(header, new WordAt(language, "expert")).Text(BlockStackBuilder.HeaderTitleField);
                     if (title.Length == 0) title = poi.name;
                     int lines = HeroTitleMeasure.Lines(title);
                     measured.Add(poi.id + "/" + language + " \"" + title + "\" " + lines);
@@ -95,8 +95,8 @@ namespace TileStories.Editor.Tests
             var poi = new POIData { id = "poi_1", name = "Palace" };
             var header = new BlockInstanceData { key = "block_1", kind = BuiltInBlocks.HeaderKind, variant = BuiltInBlocks.HeaderImageParallax };
             header.fields.Add(new BlockFieldValue { key = BuiltInBlocks.HeaderImageField, asset = "images/castle_hero.png" });
-            header.fields.Add(new BlockFieldValue { key = BlockStackBuilder.HeaderTitleField, text = new List<LocalizedEntry>
-                { new() { lang = "en", value = longTitle }, new() { lang = "pt", value = "O Palacio" } } });
+            header.fields.Add(new BlockFieldValue { key = BlockStackBuilder.HeaderTitleField, text = new List<ScopeCell>
+                { new ScopeCell("en", longTitle), new ScopeCell("pt", "O Palacio") } });
             poi.card.blocks.Add(header);
 
             var warnings = POIEditorToolWindow.CardBlockWarnings(header, BuiltInBlocks.Header, settings, poi);

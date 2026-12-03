@@ -369,9 +369,9 @@ namespace TileStories.Tests
             // - the player's heading and both titles are rewritten in the Editor
             yield return Push(config =>
             {
-                Block(config, "lamp", BuiltInBlocks.AudioGuidePlayer).fields.Single(f => f.key == BlockKindDefinition.HeadingField).text.Single(t => t.lang == "en").value = "Hear it";
+                foreach (var cell in Block(config, "lamp", BuiltInBlocks.AudioGuidePlayer).fields.Single(f => f.key == BlockKindDefinition.HeadingField).text.Where(t => t.key.Split('|')[0] == "en")) cell.value = "Hear it";
                 foreach (string variant in new[] { BuiltInBlocks.AudioGuidePlayer, BuiltInBlocks.AudioGuideHeroChip })
-                    Block(config, "lamp", variant).fields.Single(f => f.key == BuiltInBlocks.AudioGuideTitleField).text.Single(t => t.lang == "en").value = "The castle, out loud";
+                    foreach (var cell in Block(config, "lamp", variant).fields.Single(f => f.key == BuiltInBlocks.AudioGuideTitleField).text.Where(t => t.key.Split('|')[0] == "en")) cell.value = "The castle, out loud";
             });
             Assert.AreEqual(SheetStopRule.Stop.Full, Sheet.Stop, "the card kept its stop");
             Assert.AreEqual("Hear it", Sheet.Stack.HeadingOf(Player).text, "the new heading is on the open card");

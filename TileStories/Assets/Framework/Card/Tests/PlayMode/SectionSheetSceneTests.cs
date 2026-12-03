@@ -83,7 +83,7 @@ namespace TileStories.Tests
                 var slot = Stack.SlotOfBlock(block.key);
                 if (slot == null || !sheet.Slots.Contains(slot) || slot.resolvedStyle.display != DisplayStyle.Flex) continue;
                 Assert.IsTrue(Stack.TryGetEntryOfBlock(block.key, out var entry), "precondition: " + block.key + " is bound");
-                minutes += ReadingTimeRule.Minutes(entry.Definition, entry.Instance, 0f);
+                minutes += ReadingTimeRule.Minutes(entry.Definition, entry.Instance, 0f, new WordAt("en", "expert"));
             }
             return minutes;
         }

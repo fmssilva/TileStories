@@ -1,6 +1,6 @@
 {
   "format": "place",
-  "version": 1,
+  "version": 2,
   "id": "camera_residential",
   "badge_category": "partial_damage",
   "category": "residential",

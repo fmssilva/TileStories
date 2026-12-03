@@ -293,7 +293,7 @@ namespace TileStories.Editor.Tests
             yield return _window.ReplaceText(nameKey, "Overview");
             yield return _window.ClickAway();
             yield return Draw();
-            Assert.AreEqual("Overview", Nav.bar.items[0].label.Single(l => l.lang == language).value, "real typing names the group");
+            Assert.AreEqual("Overview", Nav.bar.items[0].label.Single(l => l.key == language).value, "real typing names the group");
             Assert.AreEqual(defaults.Count, Nav.bar.items.Count, "the first edit writes every default row, no more");
             Assert.AreEqual(steps + 1, _window.UndoStepsLeft, "typing a name is one undo step");
 

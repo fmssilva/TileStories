@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using TileStories.Data;
+using TileStories.Services;
 
 namespace TileStories.Card
 {
@@ -146,15 +147,15 @@ namespace TileStories.Card
 
         // automatic | custom; a block that stores none (or an unknown word) is Automatic
         public static string PreviewMode(BlockInstanceData block) =>
-            ElementOptions.OneOf(new BlockFieldReader(block, null, null).Value(PreviewModeField), ElementOptions.PreviewModes);
+            ElementOptions.OneOf(new BlockFieldReader(block, WordAt.Author).Value(PreviewModeField), ElementOptions.PreviewModes);
 
         // open_page | none; a block that stores none (or an unknown word) opens its page
         public static string PreviewTap(BlockInstanceData block) =>
-            ElementOptions.OneOf(new BlockFieldReader(block, null, null).Value(PreviewTapField), ElementOptions.PreviewTaps);
+            ElementOptions.OneOf(new BlockFieldReader(block, WordAt.Author).Value(PreviewTapField), ElementOptions.PreviewTaps);
 
         // rise | none; a block that stores none (or an unknown word) rises in
         public static string PreviewEntry(BlockInstanceData block) =>
-            ElementOptions.OneOf(new BlockFieldReader(block, null, null).Value(PreviewEntryField), ElementOptions.PreviewEntries);
+            ElementOptions.OneOf(new BlockFieldReader(block, WordAt.Author).Value(PreviewEntryField), ElementOptions.PreviewEntries);
 
         // The key of the template the block was made from ("" = none)
         public static string TemplateOf(BlockInstanceData block) => StoredValue(block, TemplateValue)?.value ?? "";
@@ -174,12 +175,12 @@ namespace TileStories.Card
 
         // The minutes set by hand in Reading Time, 0 = Auto (ElementRules computes them from the Page)
         public static int MinutesSetByHand(BlockInstanceData block) =>
-            Mathf.Max(0, Mathf.RoundToInt(new BlockFieldReader(block, null, null).Number(BlockKindDefinition.MinutesDefinition)));
+            Mathf.Max(0, Mathf.RoundToInt(new BlockFieldReader(block, WordAt.Author).Number(BlockKindDefinition.MinutesDefinition)));
 
         // The block's override of one shared component (the first row naming it); IsOn false when it has none or its switch is off
         public static ComponentOverride OverrideOf(BlockInstanceData block, string component)
         {
-            var read = new BlockFieldReader(block, null, null);
+            var read = new BlockFieldReader(block, WordAt.Author);
             foreach (var row in read.Items(ComponentOverridesField))
             {
                 string named = ElementOptions.OneOf(read.ItemValue(row, ComponentKey), ElementOptions.Components);
@@ -253,17 +254,17 @@ namespace TileStories.Card
         public ComponentOverride(BlockItemData row) { Row = row; }
 
         // Whether the block draws this component its own way (off, or no row: the wall's)
-        public bool IsOn => Row != null && new BlockFieldReader(null, null, null).ItemFlag(Row, BlockSurfaces.OverrideKey);
-        // The Open Row's words in `language` ("" = the wall's words)
-        public string Words(string language, string fallback) => Row == null ? "" : new BlockFieldReader(null, language, fallback).ItemText(Row, BlockSurfaces.WordsKey);
+        public bool IsOn => Row != null && new BlockFieldReader(null, WordAt.Author).ItemFlag(Row, BlockSurfaces.OverrideKey);
+        // The Open Row's words at the visitor's language and audience ("" = the wall's words)
+        public string Words(WordAt at) => Row == null ? "" : new BlockFieldReader(null, at).ItemText(Row, BlockSurfaces.WordsKey);
         // The Open Row's emphasis, plain when unset or unknown
-        public string Emphasis => ElementOptions.OneOf(Row == null ? null : new BlockFieldReader(null, null, null).ItemValue(Row, BlockSurfaces.EmphasisKey),
+        public string Emphasis => ElementOptions.OneOf(Row == null ? null : new BlockFieldReader(null, WordAt.Author).ItemValue(Row, BlockSurfaces.EmphasisKey),
             ElementOptions.OpenRowEmphases);
         // The Page Chrome's breadcrumb / Previous / Next row, shown unless the row says hidden (a row with none stored reads shown)
         public bool BreadcrumbShown => PartShown(BlockSurfaces.BreadcrumbKey);
         public bool PrevNextShown => PartShown(BlockSurfaces.PrevNextKey);
 
-        private bool PartShown(string key) => ElementOptions.OneOf(Row == null ? null : new BlockFieldReader(null, null, null).ItemValue(Row, key),
+        private bool PartShown(string key) => ElementOptions.OneOf(Row == null ? null : new BlockFieldReader(null, WordAt.Author).ItemValue(Row, key),
             ElementOptions.ChromeParts) == ElementOptions.ChromeShown;
     }
 }

@@ -37,7 +37,7 @@ namespace TileStories.Editor.Tests
         {
             var row = new BlockItemData();
             foreach (var (key, lang, text) in values)
-                row.fields.Add(new BlockItemFieldValue { key = key, text = new List<LocalizedEntry> { new() { lang = lang, value = text } } });
+                row.fields.Add(new BlockItemFieldValue { key = key, text = new List<ScopeCell> { new ScopeCell(lang, text) } });
             return row;
         }
 

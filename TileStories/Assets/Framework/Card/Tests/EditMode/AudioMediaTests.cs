@@ -142,7 +142,7 @@ namespace TileStories.Editor.Tests
                 foreach (var entry in audio)
                 {
                     total++;
-                    var read = new BlockFieldReader(entry.Instance, "en", "en");
+                    var read = new BlockFieldReader(entry.Instance, new WordAt("en", "expert"));
                     string clipPath = read.ValidAsset(BuiltInBlocks.AudioGuideClipField, MediaKind.Audio);
                     Assert.IsNotEmpty(clipPath, id + ": the clip path passes the media rule");
                     Assert.IsNotNull(source.Load<AudioClip>(clipPath), id + ": " + clipPath + " exists");
@@ -153,7 +153,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(4, total, "lamp: chip + player, military: chip, economic: player");
             var lampAudio = config.pois.Single(p => p.id == "lamp").card.blocks.Where(b => b.kind == BuiltInBlocks.AudioGuideKind).ToList();
             CollectionAssert.AreEquivalent(new[] { BuiltInBlocks.AudioGuideHeroChip, BuiltInBlocks.AudioGuidePlayer }, lampAudio.Select(b => b.variant).ToArray(), "both looks on the Lamp");
-            Assert.AreEqual(1, lampAudio.Select(b => new BlockFieldReader(b, "en", "en").Asset(BuiltInBlocks.AudioGuideClipField)).Distinct().Count(), "the same clip: one audio");
+            Assert.AreEqual(1, lampAudio.Select(b => new BlockFieldReader(b, new WordAt("en", "expert")).Asset(BuiltInBlocks.AudioGuideClipField)).Distinct().Count(), "the same clip: one audio");
         }
     }
 }

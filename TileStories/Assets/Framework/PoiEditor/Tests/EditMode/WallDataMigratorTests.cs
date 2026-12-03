@@ -29,6 +29,20 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(v2, JsonTree.Canonical(migrated), name);
         }
 
+        // The same pairs through the registered steps (M2a3 part 3 turned M1's step on for the card's texts' families)
+        [TestCase("places_lamp", "place")]
+        [TestCase("terms", "terms")]
+        [TestCase("markers", "markers")]
+        [TestCase("card", "card")]
+        public void V1ToV2_ThroughTheFamilysRegisteredStep_IsTheFrozenFixture(string name, string family)
+        {
+            string v1 = File.ReadAllText(Path.Combine(Fixtures, name + "_v1.json"));
+            string v2 = File.ReadAllText(Path.Combine(Fixtures, name + "_v2.json"));
+            var migrated = WallDataMigrator.Migrate((JsonObject)JsonTree.Parse(v1), family, 1, WallRegistrations.VersionOf(family));
+            Assert.AreEqual(v2, JsonTree.Canonical(migrated), name);
+            Assert.AreEqual((MigrationStep)LocalizedListsToCells.Apply, WallDataMigrator.Steps[("card-library", 1)], "the card library's blocks too");
+        }
+
         [Test]
         public void TheLampsWords_BecomeOneCellPerLanguageAndAudience_AndAnAssetPerLanguage()
         {
@@ -47,16 +61,17 @@ namespace TileStories.Editor.Tests
             StringAssert.Contains("terms", e.Message);
         }
 
-        // Each family's version from the one table: the wall at 2 (its languages' record), the words at 2 (word entries), every other
-        // config family at 1
+        // Each family's version from the one table: the wall at 2 (its languages' record), the words at 2 (word entries), the card's
+        // texts' five families at 2 (word cells: place, card, card-library, terms, markers), every other config family at 1
+        private static readonly string[] AtTwo = { "wall", "words", "place", "card", "card-library", "terms", "markers" };
+
         [Test]
         public void EveryConfigFamily_HasItsOwnVersion_FromTheTable()
         {
             foreach (var family in WallRegistrations.ConfigFamilies)
                 Assert.AreEqual(WallRegistrations.VersionOf(family.Id), family.Version, family.Id);
-            Assert.AreEqual(2, WallRegistrations.VersionOf("wall"));
-            Assert.AreEqual(2, WallRegistrations.VersionOf("words"));
-            CollectionAssert.AreEqual(new[] { 1 }, WallRegistrations.ConfigFamilies.Where(f => f.Id != "wall" && f.Id != "words").Select(f => f.Version).Distinct().ToList(), "no other family is bumped");
+            foreach (string id in AtTwo) Assert.AreEqual(2, WallRegistrations.VersionOf(id), id);
+            CollectionAssert.AreEqual(new[] { 1 }, WallRegistrations.ConfigFamilies.Where(f => !AtTwo.Contains(f.Id)).Select(f => f.Version).Distinct().ToList(), "no other family is bumped");
             Assert.Throws<ArgumentException>(() => WallRegistrations.VersionOf("nobody"), "a family the table does not hold has no version");
         }
 

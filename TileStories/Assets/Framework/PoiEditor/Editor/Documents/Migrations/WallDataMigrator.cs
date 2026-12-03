@@ -51,8 +51,8 @@ namespace TileStories.Editor
     // current version runs its family's own steps in order, vN -> vN+1, over its tree. The runtime never migrates (the bake refuses
     // an old file). Each family has its own version (WallRegistrations.VersionOf, a record family's registration) and its own steps,
     // registered by (family, from version); a missing step refuses the file, naming the family. The steps work on JsonTree, the same
-    // tree the split and the canonical writer use. M1's v1 -> v2 step (LocalizedListsToCells) is built and tested from its frozen
-    // fixtures and registered for no family yet (M2a3 part 3 turns it on).
+    // tree the split and the canonical writer use. M1's v1 -> v2 step (LocalizedListsToCells, its frozen fixtures) turns the card's
+    // texts into word cells for place, card, card-library, terms and markers.
     public static class WallDataMigrator
     {
         // The registered steps, by (family id, the version they start from)
@@ -61,6 +61,11 @@ namespace TileStories.Editor
             {
                 [("wall", 1)] = WallLanguagesToRecord.Apply,
                 [("words", 1)] = WallWordsToCells.Apply,
+                [(WallDataFileMap.PlaceFamily, 1)] = LocalizedListsToCells.Apply,
+                [("card", 1)] = LocalizedListsToCells.Apply,
+                [("card-library", 1)] = LocalizedListsToCells.Apply,
+                [("terms", 1)] = LocalizedListsToCells.Apply,
+                [("markers", 1)] = LocalizedListsToCells.Apply,
             };
 
         // A file of the family from its version up to the family's

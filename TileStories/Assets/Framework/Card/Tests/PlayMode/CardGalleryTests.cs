@@ -337,17 +337,17 @@ namespace TileStories.Tests
         private static BlockFieldValue LongBody() => new()
         {
             key = BuiltInBlocks.RichTextBodyField,
-            text = new System.Collections.Generic.List<LocalizedEntry>
+            text = new System.Collections.Generic.List<ScopeCell>
             {
-                new() { lang = "en", value = string.Join(" ", System.Linq.Enumerable.Repeat(
-                    "A real paragraph of visitor text, long enough on its own that the stack truly overflows the Full stop's viewport and a wheel genuinely scrolls it.", 24)) },
+                new ScopeCell("en", string.Join(" ", System.Linq.Enumerable.Repeat(
+                    "A real paragraph of visitor text, long enough on its own that the stack truly overflows the Full stop's viewport and a wheel genuinely scrolls it.", 24))),
             },
         };
 
         private static BlockFieldValue LocalizedField(string key, string value) => new()
         {
             key = key,
-            text = new System.Collections.Generic.List<LocalizedEntry> { new() { lang = "en", value = value } },
+            text = new System.Collections.Generic.List<ScopeCell> { new ScopeCell("en", value) },
         };
 
 

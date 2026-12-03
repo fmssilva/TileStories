@@ -35,7 +35,7 @@ namespace TileStories.Card
 
         public void Bind(BlockInstanceData instance, BlockBindContext context)
         {
-            var read = new BlockFieldReader(instance, context.Language, context.FallbackLanguage);
+            var read = new BlockFieldReader(instance, context.At);
             string variant = context.Variant;
             var first = variant == BuiltInBlocks.RichTextDropCap ? CardTextView.FirstParagraph.DropCap
                 : variant == BuiltInBlocks.RichTextLede ? CardTextView.FirstParagraph.Lede

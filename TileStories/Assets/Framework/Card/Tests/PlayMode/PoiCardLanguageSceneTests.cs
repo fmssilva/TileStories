@@ -16,8 +16,8 @@ namespace TileStories.Tests
 {
     // Phase B of the visitor's language choice (_3.1 15.3.2): on the REAL LivingRoomScene, a real tap on the card's language chip shows The
     // Lamp's card in the other language in place (the sheet's stop and the stack's scroll kept), the pick is remembered for the wall's other
-    // points, a text missing in the shown language reads the wall's FIRST language (and the other way round), and the developer's Preview
-    // Language moves the open card live. The card's state is an in-memory store: the run never touches the developer's saved pick.
+    // points, a text missing in the shown language shows nothing there (no other language stands in; a block whose required text is missing
+    // is left out), a text's audience cells follow the visitor's audience, and the scope bar's Language pick moves the open card live. The card's state is an in-memory store: the run never touches the developer's saved pick.
     [Category("Card")]
     public class PoiCardLanguageSceneTests : SearchSceneFixture
     {
@@ -60,7 +60,7 @@ namespace TileStories.Tests
         {
             var field = block.fields.Find(f => f.key == BlockKindDefinition.HeadingField);
             if (field == null) block.fields.Insert(0, field = new BlockFieldValue { key = BlockKindDefinition.HeadingField });
-            field.text = texts.Select(t => new LocalizedEntry { lang = t.Lang, value = t.Value }).ToList();
+            field.text = texts.Select(t => new ScopeCell(t.Lang, t.Value)).ToList();
         }
 
         private static BlockInstanceData Facts(WallConfigData c) =>
@@ -73,8 +73,8 @@ namespace TileStories.Tests
             UseMemoryState();
             yield return OpenFull("lamp");
             var block = FactsBlock();
-            string english = new BlockFieldReader(block, "en", "en").Text(BlockKindDefinition.HeadingField);
-            string portuguese = new BlockFieldReader(block, "pt", "en").Text(BlockKindDefinition.HeadingField);
+            string english = new BlockFieldReader(block, new WordAt("en", "expert")).Text(BlockKindDefinition.HeadingField);
+            string portuguese = new BlockFieldReader(block, new WordAt("pt", "expert")).Text(BlockKindDefinition.HeadingField);
             Assert.AreNotEqual(english, portuguese, "precondition: The Lamp's Quick Facts has both an English and a Portuguese heading");
             Assert.AreEqual(english, FactsHeading(), "precondition: the card opens in the wall's first language");
             Assert.AreEqual("en", Sheet.Context.Language, "the card opens in English");
@@ -124,7 +124,7 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator AnEnglishOnlyHeading_OnThePortugueseCard_ReadsEnglish_AndAPortugueseOnlyOne_OnTheEnglishCard_ReadsPortuguese()
+        public IEnumerator AnEnglishOnlyHeading_OnThePortugueseCard_ShowsNothing_AndAPortugueseOnlyOne_OnTheEnglishCard_ShowsNothing()
         {
             UseMemoryState();
             yield return OpenFull("lamp");
@@ -132,12 +132,12 @@ namespace TileStories.Tests
             Assert.AreEqual("Fechar", Sheet.CloseButton.tooltip, "precondition: Portuguese");
 
             yield return Push(c => SetHeading(Facts(c), ("en", "English wall words")));
-            Assert.AreEqual("English wall words", FactsHeading(), "no Portuguese heading: the wall's first language, not an empty block");
+            Assert.AreEqual("", FactsHeading(), "no Portuguese heading: nothing (no other language stands in; the block keeps its facts)");
 
             yield return TapTheChip();
             Assert.AreEqual("Close", Sheet.CloseButton.tooltip, "precondition: English");
             yield return Push(c => SetHeading(Facts(c), ("pt", "Palavras so em portugues")));
-            Assert.AreEqual("Palavras so em portugues", FactsHeading(), "no English heading either: the language the field has");
+            Assert.AreEqual("", FactsHeading(), "no English heading: nothing");
 
             yield return Push(c => SetHeading(Facts(c)));
             Assert.AreEqual("", FactsHeading(), "a heading with no text in any language shows nothing, as before");
@@ -181,7 +181,7 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator TheWallsFirstLanguage_IsTheFallback_NotTheShownOne()
+        public IEnumerator NoOtherLanguageStandsIn_NotEvenTheWallsFirst()
         {
             UseMemoryState();
             // - Portuguese first: it is the fallback now, and the chip offers English
@@ -189,9 +189,48 @@ namespace TileStories.Tests
             yield return OpenFull("lamp");
             Assert.AreEqual("Fechar", Sheet.CloseButton.tooltip, "precondition: the first language is Portuguese");
             yield return Push(c => SetHeading(Facts(c), ("en", "English only"), ("es", "Solo espanol")));
-            Assert.AreEqual("English only", FactsHeading(), "no pt text and the fallback (pt) has none: the first language the field has");
-            yield return Push(c => SetHeading(Facts(c), ("es", "Solo espanol"), ("en", "English only")));
-            Assert.AreEqual("Solo espanol", FactsHeading(), "with neither pt nor a fallback text, the first language the field has");
+            Assert.AreEqual("", FactsHeading(), "no pt text: nothing, whatever languages the field has");
+            yield return Push(c => SetHeading(Facts(c), ("es", "Solo espanol"), ("pt", "Só português")));
+            Assert.AreEqual("Só português", FactsHeading(), "its own language's words");
+        }
+
+        // A block whose REQUIRED text has no words in the visitor's language is left out of the card: no frame, no warning (M2a3 part 3)
+        [Category("Core")]
+        [UnityTest]
+        public IEnumerator ABlockWithAnEnglishOnlyRequiredText_IsAbsentForAPortugueseVisitor_NoFrame_NoWarning()
+        {
+            UseMemoryState();
+            yield return OpenFull("lamp");
+            string key = FindHost.Of(Session).SearchPois.Single(p => p.id == "lamp").card.blocks.First(b => b.kind == BuiltInBlocks.RichTextKind).key;
+            yield return Push(c =>
+            {
+                var body = c.pois.Single(p => p.id == "lamp").card.blocks.Single(b => b.key == key).fields.Single(f => f.key == BuiltInBlocks.RichTextBodyField);
+                body.text = new List<ScopeCell> { new ScopeCell("en|expert", "Only in English."), new ScopeCell("en|fun", "Only in English.") };
+            });
+            Assert.IsTrue(Sheet.Stack.TryGetEntryOfBlock(key, out _), "precondition: English, the block is shown");
+            yield return TapTheChip();
+            Assert.AreEqual("Fechar", Sheet.CloseButton.tooltip, "precondition: Portuguese");
+            Assert.IsFalse(Sheet.Stack.TryGetEntryOfBlock(key, out _), "no Portuguese words in its required text: the block is left out");
+            var built = BlockStackBuilder.Build(FindHost.Of(Session).SearchPois.Single(p => p.id == "lamp"), CardHost.Of(Session).CardSettings, BlockRegistry.Shared,
+                null, AppProfile.Service.Scope);
+            Assert.IsFalse(built.Skipped.Any(s => s.Instance.key == key), "left out, never Skipped: no warning");
+            yield return TapTheChip();
+            Assert.IsTrue(Sheet.Stack.TryGetEntryOfBlock(key, out _), "English again: back");
+        }
+
+        // A text given a Fun cell of its own shows it to Fun, the other to Expert; the open card follows the audience
+        [UnityTest]
+        public IEnumerator ATextWithAFunCellOfItsOwn_ShowsItToFun_TheOtherToExpert()
+        {
+            UseMemoryState();
+            yield return OpenFull("lamp");
+            yield return Push(c => SetHeading(Facts(c), ("en|expert", "For experts"), ("en|fun", "For kids")));
+            AppProfile.Service.Set(ProfileService.Audience, "expert", ProfileService.SettingsSource);
+            yield return CardTestInput.Settle(0.3f);
+            Assert.AreEqual("For experts", FactsHeading());
+            AppProfile.Service.Set(ProfileService.Audience, "fun", ProfileService.SettingsSource);
+            yield return CardTestInput.Settle(0.3f);
+            Assert.AreEqual("For kids", FactsHeading(), "the open card rebinds on the audience");
         }
     }
 }

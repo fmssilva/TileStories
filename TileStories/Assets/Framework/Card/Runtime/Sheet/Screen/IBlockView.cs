@@ -23,8 +23,9 @@ namespace TileStories.Card
         // (every default then reads as the kind's own)
         public CardSettings Settings;
         public string Variant;
+        // The visitor's language and audience: every text of the card is read at this cell (At), no other language stands in
         public string Language;
-        public string FallbackLanguage;
+        public string Audience;
         public IMediaSource Media;
         // The card's UI texts in this card's language (framework defaults + the wall's own wording)
         public CardStrings Strings;
@@ -70,6 +71,9 @@ namespace TileStories.Card
         // Show still pictures instead of motion (card_settings.container.reduce_motion today; the visitor's own setting joins it with _3.3):
         // a header loop shows its poster only
         public bool ReduceMotion;
+
+        // Where this card's words are read: the visitor's language and audience
+        public WordAt At => new WordAt(Language, Audience);
         // This binding is the block's SECOND view, drawn in the full view over the card while its card view may still be bound (_3.2 step 12,
         // BlockFullView). A view whose owner is keyed by the block (a 3D / 360 preview slot) asks for a slot of its own, and a view that offers
         // its own full screen (a video) does not offer it again from there. Every other view binds exactly as on the card

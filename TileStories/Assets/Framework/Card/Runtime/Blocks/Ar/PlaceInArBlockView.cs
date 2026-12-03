@@ -57,7 +57,7 @@ namespace TileStories.Card
             _host = context.Host;
             _placement = context.ArPlacement;
             var definition = BuiltInBlocks.PlaceInAr;
-            var read = new BlockFieldReader(instance, context.Language, context.FallbackLanguage);
+            var read = new BlockFieldReader(instance, context.At);
             var settings = context.Settings;
             _request = new ArPlacementRequest
             {

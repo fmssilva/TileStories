@@ -14,7 +14,7 @@ namespace TileStories.Editor.Tests
     [Category("Card")]
     public class Tier3GroupBRulesTests
     {
-        private static List<LocalizedEntry> En(string value) => new() { new LocalizedEntry { lang = "en", value = value } };
+        private static List<ScopeCell> En(string value) => new() { new ScopeCell("en", value) };
 
         private static BlockItemData Row(params (string key, string text)[] fields)
         {
@@ -31,7 +31,7 @@ namespace TileStories.Editor.Tests
             return block;
         }
 
-        private static BlockFieldReader Read(BlockInstanceData block) => new(block, "en", "en");
+        private static BlockFieldReader Read(BlockInstanceData block) => new(block, new WordAt("en", "expert"));
 
         // ---------------- poll ----------------
 
@@ -142,16 +142,16 @@ namespace TileStories.Editor.Tests
             taxonomy.category_styles.Add(new CategoryStyleEntry { key = "civic", label = "Civic Buildings" });
             var poi = new POIData { id = "gate", name = "Gate", category = "civic" };
             var empty = new BlockInstanceData { key = "b", kind = BuiltInBlocks.CollectKind };
-            Assert.AreEqual("Gate", CollectRule.ItemName(Read(empty), poi, "en", "en"), "the point's card title");
+            Assert.AreEqual("Gate", CollectRule.ItemName(Read(empty), poi, new WordAt("en", "expert")), "the point's card title");
             Assert.AreEqual("Civic Buildings", CollectRule.Series(Read(empty), poi, taxonomy, "en"), "the category's name, never its key");
             // - _3.3 P1b: a category's own name in the card's language
-            taxonomy.category_styles[0].label_by_language.Add(new LocalizedEntry { lang = "pt", value = "Edifícios Cívicos" });
+            taxonomy.category_styles[0].label_by_language.Add(new ScopeCell("pt", "Edifícios Cívicos"));
             Assert.AreEqual("Edifícios Cívicos", CollectRule.Series(Read(empty), poi, taxonomy, "pt"), "a Portuguese card names the series in Portuguese");
             Assert.AreEqual("Civic Buildings", CollectRule.Series(Read(empty), poi, taxonomy, "en"), "an English card keeps its one name");
             var own = new BlockInstanceData { key = "b", kind = BuiltInBlocks.CollectKind };
             own.fields.Add(new BlockFieldValue { key = BuiltInBlocks.CollectItemNameField, text = En("Old gate stamp") });
             own.fields.Add(new BlockFieldValue { key = BuiltInBlocks.CollectSeriesField, text = En("Gates") });
-            Assert.AreEqual("Old gate stamp", CollectRule.ItemName(Read(own), poi, "en", "en"));
+            Assert.AreEqual("Old gate stamp", CollectRule.ItemName(Read(own), poi, new WordAt("en", "expert")));
             Assert.AreEqual("Gates", CollectRule.Series(Read(own), poi, taxonomy, "pt"), "the block's own words win in every language");
         }
 
@@ -420,15 +420,15 @@ namespace TileStories.Editor.Tests
                 var strings = new CardStrings(table, lang);
                 string cardText = strings.Get(CardStrings.Keys.OpenBlockButton);
                 Assert.IsNotEmpty(cardText, lang + ": the table has the Open Block words");
-                Assert.AreEqual("Own words", ActionsRule.Words(new ActionsRule.Button(0, BuiltInBlocks.ActionOpenBlock, "Own words", "block_7"), poi, lang, "en", strings));
-                Assert.AreEqual("The siege", ActionsRule.Words(new ActionsRule.Button(0, BuiltInBlocks.ActionOpenBlock, "", "block_7"), poi, lang, "en", strings),
-                    lang + ": no words of its own -> the heading of the block it opens (the fallback language's when it has no " + lang + ")");
-                Assert.AreEqual(cardText, ActionsRule.Words(new ActionsRule.Button(0, BuiltInBlocks.ActionOpenBlock, "", "block_8"), poi, lang, "en", strings),
+                Assert.AreEqual("Own words", ActionsRule.Words(new ActionsRule.Button(0, BuiltInBlocks.ActionOpenBlock, "Own words", "block_7"), poi, new WordAt(lang, "expert"), strings));
+                Assert.AreEqual(lang == "en" ? "The siege" : cardText, ActionsRule.Words(new ActionsRule.Button(0, BuiltInBlocks.ActionOpenBlock, "", "block_7"), poi, new WordAt(lang, "expert"), strings),
+                    lang + ": no words of its own -> the heading of the block it opens in that language, else the card's own words (no other language stands in)");
+                Assert.AreEqual(cardText, ActionsRule.Words(new ActionsRule.Button(0, BuiltInBlocks.ActionOpenBlock, "", "block_8"), poi, new WordAt(lang, "expert"), strings),
                     lang + ": a target with no heading -> the card's own words");
-                Assert.AreEqual(strings.Get(CardStrings.Keys.ShowOnWallButton), ActionsRule.Words(new ActionsRule.Button(0, BuiltInBlocks.ActionShowOnWall, ""), poi, lang, "en", strings),
+                Assert.AreEqual(strings.Get(CardStrings.Keys.ShowOnWallButton), ActionsRule.Words(new ActionsRule.Button(0, BuiltInBlocks.ActionShowOnWall, ""), poi, new WordAt(lang, "expert"), strings),
                     lang + ": Show On The Wall keeps its one wording");
             }
-            Assert.AreEqual("", ActionsRule.Words(new ActionsRule.Button(0, "listen", ""), poi, "en", "en", null), "an action with no words of its own and no strings: nothing");
+            Assert.AreEqual("", ActionsRule.Words(new ActionsRule.Button(0, "listen", ""), poi, new WordAt("en", "expert"), null), "an action with no words of its own and no strings: nothing");
         }
 
         [Test]
@@ -539,12 +539,13 @@ namespace TileStories.Editor.Tests
                 Assert.IsNotEmpty(expected, lang);
                 var view = new ActionsBlockView();
                 var block = ActionsBlock(BuiltInBlocks.ActionsStickyCta, ("", BuiltInBlocks.ActionShowOnWall));
-                view.Bind(block, new BlockBindContext { Strings = strings, Language = lang, FallbackLanguage = "en", Variant = BuiltInBlocks.ActionsStickyCta });
+                view.Bind(block, new BlockBindContext { Strings = strings, Language = lang, Variant = BuiltInBlocks.ActionsStickyCta });
                 Assert.AreEqual(expected, view.Actions.Single().Label.text, lang + ": the Actions button says what the Show On Wall button says");
                 view.Unbind();
                 var own = ActionsBlock(BuiltInBlocks.ActionsStickyCta, ("Own words", BuiltInBlocks.ActionShowOnWall));
-                view.Bind(own, new BlockBindContext { Strings = strings, Language = lang, FallbackLanguage = "en", Variant = BuiltInBlocks.ActionsStickyCta });
-                Assert.AreEqual("Own words", view.Actions.Single().Label.text, lang + ": words the block carries win");
+                view.Bind(own, new BlockBindContext { Strings = strings, Language = lang, Variant = BuiltInBlocks.ActionsStickyCta });
+                Assert.AreEqual(lang == "en" ? "Own words" : expected, view.Actions.Single().Label.text,
+                    lang + ": words the block carries win in their language (written in English only: the card's text in Portuguese)");
             }
         }
     }

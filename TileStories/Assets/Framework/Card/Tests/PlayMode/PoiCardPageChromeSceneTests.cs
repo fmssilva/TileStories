@@ -200,7 +200,7 @@ namespace TileStories.Tests
             var takeover = Sheet.Takeover;
             var bar = takeover.Bar;
             var rows = BlockSurfaces.PageRows(block, BuiltInBlocks.Story).Select(r => new ElementRow(r)).ToList();
-            string title = BlockFieldReader.Pick(rows.First(r => r.Kind == BuiltInElements.Title).Field(BuiltInElements.TextField).text, language, "en");
+            string title = new WordAt(language, "expert").Of(rows.First(r => r.Kind == BuiltInElements.Title).Field(BuiltInElements.TextField).text);
             // - the story shows its own big title, so the trail is the context alone: point > section (the S2c review)
             Assert.IsTrue(takeover.SectionShown, "precondition: the story belongs to a section of the card's map");
             Assert.AreEqual(Sheet.Stack.HeaderView.TitleText + " > " + bar.SectionWords.text, takeover.CrumbText,

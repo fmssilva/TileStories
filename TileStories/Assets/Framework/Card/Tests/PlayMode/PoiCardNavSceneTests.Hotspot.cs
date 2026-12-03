@@ -8,6 +8,7 @@ using UnityEngine.UIElements;
 using TileStories.Card;
 using TileStories.Data;
 using TileStories.Wall;
+using TileStories.Services;
 
 namespace TileStories.Tests
 {
@@ -31,7 +32,7 @@ namespace TileStories.Tests
         {
             var lamp = ConfigCopy().pois.Single(p => p.id == Lamp);
             var instance = lamp.card.blocks.Single(b => b.key == block);
-            var read = new BlockFieldReader(instance, "en", "en");
+            var read = new BlockFieldReader(instance, new WordAt("en", "expert"));
             return read.Items(BuiltInBlocks.HotspotItemsField).Select(row => read.ItemValue(row, BuiltInBlocks.HotspotOpensBlockField)).ToList();
         }
 
@@ -147,7 +148,7 @@ namespace TileStories.Tests
             string header = lamp.card.blocks.First(b => b.kind == BuiltInBlocks.HeaderKind).key;
             string footer = lamp.card.blocks.First(b => b.kind == BuiltInBlocks.ActionsKind && b.variant == BuiltInBlocks.ActionsStickyCta).key;
             string waits = lamp.card.blocks.First(b => b.kind == BuiltInBlocks.KnowledgeCheckKind
-                && new BlockFieldReader(b, "en", "en").Flag(BuiltInBlocks.KnowledgeCheckShowAfterViewedField)).key;
+                && new BlockFieldReader(b, new WordAt("en", "expert")).Flag(BuiltInBlocks.KnowledgeCheckShowAfterViewedField)).key;
 
             foreach (var (bad, why) in new[] { (header, "the title block"), (footer, "a look pinned to the bottom"), ("block_999", "a deleted block"), (waits, "a block waiting for Show After Reading") })
             {

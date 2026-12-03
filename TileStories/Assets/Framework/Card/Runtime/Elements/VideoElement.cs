@@ -87,7 +87,7 @@ namespace TileStories.Card
             string poster = row.Field(BuiltInElements.PosterField)?.asset ?? "";
             _posterPath = MediaPathRule.IsValid(poster, MediaKind.Image) ? poster : "";
             var (caption, credit) = media.Count > 0 ? MediaFrame.WordsOf(item, context) : ("", "");
-            string title = caption.Length > 0 ? caption : BlockStackBuilder.CardTitleOf(block?.Poi, context.Language, context.Fallback);
+            string title = caption.Length > 0 ? caption : BlockStackBuilder.CardTitleOf(block?.Poi, context.At);
             Track = new VideoTrack(block?.Poi?.id, clipPath, title);
 
             // - the frame takes the CLIP's proportion (the poster is a frame of it); no poster is an authored choice: a plain frame, never

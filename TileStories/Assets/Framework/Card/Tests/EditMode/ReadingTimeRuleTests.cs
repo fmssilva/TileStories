@@ -25,14 +25,14 @@ namespace TileStories.Editor.Tests
         public void AKindWithTheField_ShowsWhatWasTyped_InWholeMinutes_AndNothingWhileUnsetOrZero()
         {
             var kind = BuiltInBlocks.RichText;
-            Assert.AreEqual(4, ReadingTimeRule.Minutes(kind, WithMinutes(4f), 0f));
-            Assert.AreEqual(3, ReadingTimeRule.Minutes(kind, WithMinutes(2.6f), 0f), "a dragged slider's 2.6 reads as 3 whole minutes");
-            Assert.AreEqual(0, ReadingTimeRule.Minutes(kind, WithMinutes(0f), 0f), "0 = not given");
-            Assert.AreEqual(0, ReadingTimeRule.Minutes(kind, WithMinutes(null), 0f), "never set: the field's default, 0 = no time");
-            Assert.AreEqual(BlockKindDefinition.MinutesDefinition.NumberMax, ReadingTimeRule.Minutes(kind, WithMinutes(500f), 0f),
+            Assert.AreEqual(4, ReadingTimeRule.Minutes(kind, WithMinutes(4f), 0f, new WordAt("en", "expert")));
+            Assert.AreEqual(3, ReadingTimeRule.Minutes(kind, WithMinutes(2.6f), 0f, new WordAt("en", "expert")), "a dragged slider's 2.6 reads as 3 whole minutes");
+            Assert.AreEqual(0, ReadingTimeRule.Minutes(kind, WithMinutes(0f), 0f, new WordAt("en", "expert")), "0 = not given");
+            Assert.AreEqual(0, ReadingTimeRule.Minutes(kind, WithMinutes(null), 0f, new WordAt("en", "expert")), "never set: the field's default, 0 = no time");
+            Assert.AreEqual(BlockKindDefinition.MinutesDefinition.NumberMax, ReadingTimeRule.Minutes(kind, WithMinutes(500f), 0f, new WordAt("en", "expert")),
                 "a hand-edited 500 is kept inside the field's range");
-            Assert.AreEqual(4, ReadingTimeRule.Minutes(kind, WithMinutes(4f), 95f), "a kind without a clip ignores any clip length: its typed 4");
-            Assert.AreEqual(0, ReadingTimeRule.Minutes(kind, WithMinutes(null), 95f), "...and shows no time from a clip it does not read");
+            Assert.AreEqual(4, ReadingTimeRule.Minutes(kind, WithMinutes(4f), 95f, new WordAt("en", "expert")), "a kind without a clip ignores any clip length: its typed 4");
+            Assert.AreEqual(0, ReadingTimeRule.Minutes(kind, WithMinutes(null), 95f, new WordAt("en", "expert")), "...and shows no time from a clip it does not read");
         }
 
         [Test]
@@ -44,12 +44,12 @@ namespace TileStories.Editor.Tests
                 // - a stray minutes value in a hand-edited file is not this kind's field: the clip wins
                 new() { key = BlockKindDefinition.MinutesField, number = 9f },
             } };
-            Assert.AreEqual(2, ReadingTimeRule.Minutes(audio, block, 95f), "95 s -> 2 min (rounded up)");
-            Assert.AreEqual(1, ReadingTimeRule.Minutes(audio, block, 40f), "a 40 s clip is 1 min, never 0");
-            Assert.AreEqual(1, ReadingTimeRule.Minutes(audio, block, 60f), "exactly one minute");
-            Assert.AreEqual(0, ReadingTimeRule.Minutes(audio, block, 0f), "a missing clip: no time, and not the stray 9");
+            Assert.AreEqual(2, ReadingTimeRule.Minutes(audio, block, 95f, new WordAt("en", "expert")), "95 s -> 2 min (rounded up)");
+            Assert.AreEqual(1, ReadingTimeRule.Minutes(audio, block, 40f, new WordAt("en", "expert")), "a 40 s clip is 1 min, never 0");
+            Assert.AreEqual(1, ReadingTimeRule.Minutes(audio, block, 60f, new WordAt("en", "expert")), "exactly one minute");
+            Assert.AreEqual(0, ReadingTimeRule.Minutes(audio, block, 0f, new WordAt("en", "expert")), "a missing clip: no time, and not the stray 9");
             Assert.AreEqual(0, ReadingTimeRule.FromClip(float.NaN));
-            Assert.AreEqual(12, ReadingTimeRule.Minutes(BuiltInBlocks.Video, block, 12f * 60f - 0.5f), "a video reads its clip the same way");
+            Assert.AreEqual(12, ReadingTimeRule.Minutes(BuiltInBlocks.Video, block, 12f * 60f - 0.5f, new WordAt("en", "expert")), "a video reads its clip the same way");
             Assert.AreSame(audio.Field(BuiltInBlocks.AudioGuideClipField), ReadingTimeRule.ClipField(audio), "what the view loads");
             Assert.IsNull(ReadingTimeRule.ClipField(BuiltInBlocks.RichText));
         }
@@ -57,10 +57,10 @@ namespace TileStories.Editor.Tests
         [Test]
         public void AKindWithNeither_ShowsNoTime()
         {
-            Assert.AreEqual(0, ReadingTimeRule.Minutes(BuiltInBlocks.Header, WithMinutes(5f), 0f), "the title block carries no Reading Time");
-            Assert.AreEqual(0, ReadingTimeRule.Minutes(BuiltInBlocks.NavContents, WithMinutes(5f), 0f), "a nav block neither");
-            Assert.AreEqual(0, ReadingTimeRule.Minutes(null, WithMinutes(5f), 0f));
-            Assert.AreEqual(0, ReadingTimeRule.Minutes(BuiltInBlocks.RichText, null, 0f));
+            Assert.AreEqual(0, ReadingTimeRule.Minutes(BuiltInBlocks.Header, WithMinutes(5f), 0f, new WordAt("en", "expert")), "the title block carries no Reading Time");
+            Assert.AreEqual(0, ReadingTimeRule.Minutes(BuiltInBlocks.NavContents, WithMinutes(5f), 0f, new WordAt("en", "expert")), "a nav block neither");
+            Assert.AreEqual(0, ReadingTimeRule.Minutes(null, WithMinutes(5f), 0f, new WordAt("en", "expert")));
+            Assert.AreEqual(0, ReadingTimeRule.Minutes(BuiltInBlocks.RichText, null, 0f, new WordAt("en", "expert")));
         }
 
         // ---------------- which kinds carry the field ----------------

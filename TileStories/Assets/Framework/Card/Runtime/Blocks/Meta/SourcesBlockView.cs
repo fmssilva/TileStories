@@ -42,7 +42,7 @@ namespace TileStories.Card
         public void Bind(BlockInstanceData instance, BlockBindContext context)
         {
             Unbind();
-            var read = new BlockFieldReader(instance, context.Language, context.FallbackLanguage);
+            var read = new BlockFieldReader(instance, context.At);
 
             string status = read.Value(BuiltInBlocks.SourcesStatusField);
             bool verified = status == BuiltInBlocks.ContentVerified, draft = status == BuiltInBlocks.ContentDraft;

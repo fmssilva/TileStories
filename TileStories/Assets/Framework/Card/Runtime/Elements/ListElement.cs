@@ -72,7 +72,7 @@ namespace TileStories.Card
             _items.ReleaseAll();
             bool family = ElementStyle.IsFamilyTone(_row, _context);
             var glossary = _context.Block?.Glossary;
-            var lines = ItemsOf(new BlockFieldReader(null, _context.Language, _context.Fallback).ItemText(_row.Data, BuiltInElements.TextField));
+            var lines = ItemsOf(new BlockFieldReader(null, _context.At).ItemText(_row.Data, BuiltInElements.TextField));
             for (int i = 0; i < lines.Count; i++)
             {
                 var item = _items.Take();

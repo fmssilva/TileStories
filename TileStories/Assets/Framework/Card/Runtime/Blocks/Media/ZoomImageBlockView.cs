@@ -39,7 +39,7 @@ namespace TileStories.Card
 
         public void Bind(BlockInstanceData instance, BlockBindContext context)
         {
-            var read = new BlockFieldReader(instance, context.Language, context.FallbackLanguage);
+            var read = new BlockFieldReader(instance, context.At);
             _surface.Show(context.Media, read.ValidAsset(BuiltInBlocks.ZoomImageImageField, MediaKind.Image), context.Strings);
             Caption.text = read.Text(BuiltInBlocks.ZoomImageCaptionField);
             Caption.style.display = Caption.text.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;

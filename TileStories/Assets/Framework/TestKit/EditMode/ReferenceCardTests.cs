@@ -3,6 +3,7 @@ using NUnit.Framework;
 using TileStories.Tests;
 using TileStories.Card;
 using TileStories.Data;
+using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
@@ -78,7 +79,7 @@ namespace TileStories.Editor.Tests
         public void TheShowAfterReadingCase_LivesOnTheGoldenCard()
         {
             var quiz = _golden.card.blocks.Single(b => b.key == ReferenceCard.BlockOf(BuiltInBlocks.KnowledgeCheckKind, BuiltInBlocks.KnowledgeCheckTrueFalseSwipe));
-            Assert.IsTrue(new BlockFieldReader(quiz, null, null).Flag(BuiltInBlocks.KnowledgeCheckShowAfterViewedField),
+            Assert.IsTrue(new BlockFieldReader(quiz, WordAt.Author).Flag(BuiltInBlocks.KnowledgeCheckShowAfterViewedField),
                 "the true / false quiz waits until the card is read");
         }
 

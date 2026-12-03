@@ -50,7 +50,7 @@ namespace TileStories.Editor.Tests
             foreach (string target in card.Model.Targets)
             {
                 var entry = card.Entries[target];
-                card.Facts[target] = NavFacetRule.FactsOf(entry.Definition, ReadingTimeRule.Minutes(entry.Definition, entry.Instance, 0f));
+                card.Facts[target] = NavFacetRule.FactsOf(entry.Definition, ReadingTimeRule.Minutes(entry.Definition, entry.Instance, 0f, new WordAt("en", "expert")));
             }
             return card;
         }

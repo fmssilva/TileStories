@@ -54,7 +54,7 @@ namespace TileStories.Card
         private void Show()
         {
             ElementStyle.Apply(this, _row, _context);
-            string words = new BlockFieldReader(null, _context.Language, _context.Fallback).ItemText(_row.Data, BuiltInElements.TextField);
+            string words = new BlockFieldReader(null, _context.At).ItemText(_row.Data, BuiltInElements.TextField);
             if (Kind == BuiltInElements.Eyebrow) words = ElementStyle.Capitals(words, _context.Language);
             Text.text = ElementStyle.WithLeading(words, _leading);
             _tint.Clear();

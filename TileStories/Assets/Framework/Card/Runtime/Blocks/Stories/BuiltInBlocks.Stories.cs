@@ -171,7 +171,7 @@ namespace TileStories.Card
         // The POI a compare block points at, among the wall's POIs (null: none picked, gone, or no wall at hand)
         public static POIData OtherPoi(BlockInstanceData block, IReadOnlyList<POIData> wallPois)
         {
-            string id = new BlockFieldReader(block, null, null).Value(ComparePointsOtherField);
+            string id = new BlockFieldReader(block, WordAt.Author).Value(ComparePointsOtherField);
             if (string.IsNullOrWhiteSpace(id) || wallPois == null) return null;
             for (int i = 0; i < wallPois.Count; i++)
                 if (wallPois[i] != null && wallPois[i].id == id) return wallPois[i];

@@ -192,7 +192,7 @@ namespace TileStories.Editor.Tests
             var state = new CardLocalState(new MemoryCardStateStore(), config.wall_id);
             Func<string, bool> seen = key => state.Seen(Lamp, key);
             var gated = Stack(config, Lamp).Single(e => e.Instance.key == "block_44");
-            Assert.IsTrue(new BlockFieldReader(gated.Instance, null, null).Flag(BuiltInBlocks.KnowledgeCheckShowAfterViewedField),
+            Assert.IsTrue(new BlockFieldReader(gated.Instance, WordAt.Author).Flag(BuiltInBlocks.KnowledgeCheckShowAfterViewedField),
                 "precondition: block_44 has Show After Reading on");
 
             var before = Model(config, Lamp, seen);
@@ -277,7 +277,7 @@ namespace TileStories.Editor.Tests
             foreach (bool revealed in new[] { false, true })
             {
                 if (revealed) state.MarkSeen(Lamp, "block_44");
-                stack.Bind(entries, new BlockBindContext { Poi = lamp, Settings = config.card_settings, State = state, Language = "en", FallbackLanguage = "en" });
+                stack.Bind(entries, new BlockBindContext { Poi = lamp, Settings = config.card_settings, State = state, Language = "en" });
                 var model = CardNavModel.Build(entries, registry, config.card_settings, stack.IsRevealed);
                 string when = revealed ? "after its reveal" : "before its reveal";
 

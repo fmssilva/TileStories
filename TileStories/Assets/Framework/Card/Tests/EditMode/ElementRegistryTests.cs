@@ -160,11 +160,11 @@ namespace TileStories.Editor.Tests
 
             var block = new BlockInstanceData { key = "block_1", kind = PaintingStory.StoryKindKey };
             var row = ElementRow.Create(block, map);
-            row.AddMedia("images/paco_hero.jpg", new List<LocalizedEntry> { new() { lang = "en", value = "Where the palace stood" } }, "");
+            row.AddMedia("images/paco_hero.jpg", new List<ScopeCell> { new ScopeCell("en", "Where the palace stood") }, "");
             PaintingStory.Value(block, PaintingStory.PageField).items.Add(row.Data);
             var scope = new ElementScope(block, PaintingStory.StoryKind(), null, null, null);
             Assert.AreEqual(0, ElementValidation.Of(scope, registry).Count, "its row is complete");
-            Assert.AreEqual(1, ElementRules.Minutes(scope, registry, "en", "en"), "its weight counts (5 s -> 1 min)");
+            Assert.AreEqual(1, ElementRules.Minutes(scope, registry, new WordAt("en", "expert")), "its weight counts (5 s -> 1 min)");
             CollectionAssert.Contains(ElementRules.SearchWords(scope, registry), "Where the palace stood");
             Assert.AreEqual(1, ElementPreviewRule.Of(scope, registry).Entries.Count, "it can be the preview's picture");
         }

@@ -1,6 +1,6 @@
 {
   "format": "place",
-  "version": 1,
+  "version": 2,
   "id": "lamp_residential",
   "badge_category": "partial_damage",
   "card": {
@@ -11,11 +11,19 @@
             "key": "heading",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "The houses on the slope"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "The houses on the slope"
+              },
+              {
+                "key": "pt|expert",
+                "value": "As casas da encosta"
+              },
+              {
+                "key": "pt|fun",
                 "value": "As casas da encosta"
               }
             ]
@@ -24,11 +32,19 @@
             "key": "body",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "Below the walls the town climbs the slope in steps: small houses with tiled roofs, each one a little higher than the last."
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "Below the walls the town climbs the slope in steps: small houses with tiled roofs, each one a little higher than the last."
+              },
+              {
+                "key": "pt|expert",
+                "value": "Por baixo das muralhas, a cidade sobe a encosta em degraus: casas pequenas de telhado de telha, cada uma um pouco mais alta do que a anterior."
+              },
+              {
+                "key": "pt|fun",
                 "value": "Por baixo das muralhas, a cidade sobe a encosta em degraus: casas pequenas de telhado de telha, cada uma um pouco mais alta do que a anterior."
               }
             ]
@@ -48,11 +64,19 @@
                     "key": "text",
                     "text": [
                       {
-                        "lang": "en",
+                        "key": "en|expert",
                         "value": "Some of the houses still use the original water cistern in the cellar."
                       },
                       {
-                        "lang": "pt",
+                        "key": "en|fun",
+                        "value": "Some of the houses still use the original water cistern in the cellar."
+                      },
+                      {
+                        "key": "pt|expert",
+                        "value": "Algumas casas ainda usam a cisterna original da cave."
+                      },
+                      {
+                        "key": "pt|fun",
                         "value": "Algumas casas ainda usam a cisterna original da cave."
                       }
                     ]
@@ -73,11 +97,19 @@
             "key": "heading",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "On film"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "On film"
+              },
+              {
+                "key": "pt|expert",
+                "value": "Em vídeo"
+              },
+              {
+                "key": "pt|fun",
                 "value": "Em vídeo"
               }
             ]
@@ -94,7 +126,7 @@
             "asset": "video/lisbon_square_castle_55s.vtt",
             "asset_by_language": [
               {
-                "lang": "pt",
+                "key": "pt",
                 "value": "video/lisbon_square_castle_55s_pt.vtt"
               }
             ],
@@ -104,11 +136,19 @@
             "key": "title",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "The castle on film"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "The castle on film"
+              },
+              {
+                "key": "pt|expert",
+                "value": "O castelo em vídeo"
+              },
+              {
+                "key": "pt|fun",
                 "value": "O castelo em vídeo"
               }
             ]
@@ -124,11 +164,19 @@
             "key": "heading",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "Tiles in motion"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "Tiles in motion"
+              },
+              {
+                "key": "pt|expert",
+                "value": "Azulejos em movimento"
+              },
+              {
+                "key": "pt|fun",
                 "value": "Azulejos em movimento"
               }
             ]
@@ -147,11 +195,19 @@
             "key": "title",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "A tile pattern in motion"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "A tile pattern in motion"
+              },
+              {
+                "key": "pt|expert",
+                "value": "Um padrão de azulejos em movimento"
+              },
+              {
+                "key": "pt|fun",
                 "value": "Um padrão de azulejos em movimento"
               }
             ]
@@ -171,11 +227,19 @@
             "key": "title",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "The stone arch"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "The stone arch"
+              },
+              {
+                "key": "pt|expert",
+                "value": "O arco de pedra"
+              },
+              {
+                "key": "pt|fun",
                 "value": "O arco de pedra"
               }
             ]
@@ -191,11 +255,19 @@
             "key": "heading",
             "text": [
               {
-                "lang": "en",
+                "key": "en|expert",
                 "value": "Contents"
               },
               {
-                "lang": "pt",
+                "key": "en|fun",
+                "value": "Contents"
+              },
+              {
+                "key": "pt|expert",
+                "value": "Índice"
+              },
+              {
+                "key": "pt|fun",
                 "value": "Índice"
               }
             ]

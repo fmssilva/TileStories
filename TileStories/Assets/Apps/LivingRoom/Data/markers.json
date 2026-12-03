@@ -1,6 +1,6 @@
 {
   "format": "markers",
-  "version": 1,
+  "version": 2,
   "badge_categories": [
     {
       "color_hex": "#67FF90",
@@ -41,7 +41,7 @@
       "label": "Royal Government",
       "label_by_language": [
         {
-          "lang": "pt",
+          "key": "pt",
           "value": "Governo Real"
         }
       ]

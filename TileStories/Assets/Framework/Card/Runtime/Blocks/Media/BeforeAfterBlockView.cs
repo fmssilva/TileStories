@@ -69,7 +69,7 @@ namespace TileStories.Card
 
         public void Bind(BlockInstanceData instance, BlockBindContext context)
         {
-            var read = new BlockFieldReader(instance, context.Language, context.FallbackLanguage);
+            var read = new BlockFieldReader(instance, context.At);
             Before.Show(context.Media, read.ValidAsset(BuiltInBlocks.BeforeAfterBeforeField, MediaKind.Image), context.Strings);
             After.Show(context.Media, read.ValidAsset(BuiltInBlocks.BeforeAfterAfterField, MediaKind.Image), context.Strings);
             BeforeLabel.text = LabelOr(read.Text(BuiltInBlocks.BeforeAfterBeforeLabelField), context.Strings, CardStrings.Keys.BeforeLabel);

@@ -77,7 +77,7 @@ namespace TileStories.Card
             var status = CardStatusRule.Resolve(poi, context.MarkerLook, context.Taxonomy);
             side.Status = status;
             side.PoiId = poi?.id;
-            side.Title.text = BlockStackBuilder.CardTitleOf(poi, context.Language, context.FallbackLanguage);
+            side.Title.text = BlockStackBuilder.CardTitleOf(poi, context.At);
             side.Level.text = StatusBlockView.NameOf(status, context.Strings);
             side.UnknownMark.text = status.Unknown ? context.Strings?.Get(CardStrings.Keys.StatusUnknownMark) ?? "" : "";
             side.UnknownMark.style.display = status.Unknown ? DisplayStyle.Flex : DisplayStyle.None;

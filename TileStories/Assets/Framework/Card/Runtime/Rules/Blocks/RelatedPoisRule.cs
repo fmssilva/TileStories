@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using TileStories.Data;
 using TileStories.Wall;
+using TileStories.Services;
 
 namespace TileStories.Card
 {
@@ -54,14 +55,14 @@ namespace TileStories.Card
         public static List<string> ManualIds(BlockInstanceData block)
         {
             var ids = new List<string>();
-            var read = new BlockFieldReader(block, null, null);
+            var read = new BlockFieldReader(block, WordAt.Author);
             foreach (var item in read.Items(BuiltInBlocks.RelatedItemsField)) ids.Add(read.ItemValue(item, BuiltInBlocks.RelatedPoiField));
             return ids;
         }
 
         // The points a related block lists for `poi` (its source and rows read from the block)
         public static List<POIData> Of(POIData poi, BlockInstanceData block, IReadOnlyList<POIData> wallPois) =>
-            Pick(poi, new BlockFieldReader(block, null, null).Value(BuiltInBlocks.RelatedSourceField), ManualIds(block), wallPois);
+            Pick(poi, new BlockFieldReader(block, WordAt.Author).Value(BuiltInBlocks.RelatedSourceField), ManualIds(block), wallPois);
 
         // next_along_wall: among `candidates`, the nearest one to the RIGHT of `poi` along the wall (+1); at the wall's right
         // end, the nearest one back to the left (-1); none on the wall: (null, 0). Places come from the whole wall's axis

@@ -39,6 +39,14 @@ namespace TileStories.Editor
 
         private PartHost HostOfParts => _partHost ??= new PartHost(this);
 
+        // Where a card text box reads and writes: its own language, at the bar's audience (For everyone fills the other audiences'
+        // empty cells of that language)
+        // (read per text box per repaint: from App > 1.1's record alone, never the theme the bar's other dimensions load)
+        internal string BarAudience => _scope != null ? _scope.Audience : ProfileRule.One(BarAudiences, Profiles.default_audience, "");
+        internal IReadOnlyList<string> BarAudiences => Profiles.audiences?.Where(a => !string.IsNullOrEmpty(a.id)).Select(a => a.id).ToList()
+            ?? new List<string>();
+        private ProfilesDefinition Profiles => Documents.Record(TileStories.AppShell.AppShellRegistrations.Profiles);
+
         private static ThemeTable ScopeTheme => ThemeController.TableOf(ThemeController.Load(ThemeController.DefaultThemeKey));
 
         // The scope a fresh window edits: the options a new visitor starts on (the scope bar opens on them)

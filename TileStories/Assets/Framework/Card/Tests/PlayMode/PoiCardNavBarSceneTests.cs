@@ -891,7 +891,7 @@ namespace TileStories.Tests
                 b.items = new List<CardNavBarItem>
                 {
                     new() { key = "group_1", families = new List<string> { BuiltInFamilies.Media, BuiltInFamilies.Guides },
-                        label = new List<LocalizedEntry> { new() { lang = "en", value = "Watch" }, new() { lang = "pt", value = "Ver" } } },
+                        label = new List<ScopeCell> { new ScopeCell("en", "Watch"), new ScopeCell("pt", "Ver") } },
                     new() { key = BuiltInFamilies.About, families = new List<string> { BuiltInFamilies.About } },
                 };
             });

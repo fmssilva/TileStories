@@ -1,5 +1,6 @@
 using TileStories.Card;
 using TileStories.Data;
+using TileStories.Services;
 
 namespace TileStories.LivingRoom
 {
@@ -69,7 +70,7 @@ namespace TileStories.LivingRoom
             },
             ShowsFor = (poi, block, variant, wallPois) =>
             {
-                var read = new BlockFieldReader(block, null, null);
+                var read = new BlockFieldReader(block, WordAt.Author);
                 return SizeComparisonRule.HasSize(read.Number(Definition.Field(WidthField)), read.Number(Definition.Field(HeightField)));
             },
             NotShownForPoiNote = "the Width and the Height must both be above 0 centimetres.",

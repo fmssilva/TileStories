@@ -45,7 +45,7 @@ namespace TileStories.Card
             _flips = context.Variant == BuiltInBlocks.FunFactFlip;
             _variantClass = "card-fun--" + context.Variant;
             Root.AddToClassList(_variantClass);
-            var read = new BlockFieldReader(instance, context.Language, context.FallbackLanguage);
+            var read = new BlockFieldReader(instance, context.At);
             string cardHeading = context.Strings?.Get(CardStrings.Keys.FunFactLabel) ?? "";
             string hint = context.Strings?.Get(CardStrings.Keys.FunFactHint) ?? "";
             foreach (var item in read.Items(BuiltInBlocks.FunFactItemsField))

@@ -22,7 +22,7 @@ namespace TileStories.Card
         public readonly struct Item
         {
             public readonly string Key;
-            public readonly IReadOnlyList<LocalizedEntry> Label;
+            public readonly IReadOnlyList<ScopeCell> Label;
             // The CardStrings key of its first family's word (null when none): the words when the row has none of its own
             public readonly string LabelKey;
             public readonly string Icon;
@@ -30,7 +30,7 @@ namespace TileStories.Card
             public readonly string ColorToken;
             public readonly IReadOnlyList<string> Families;
 
-            public Item(string key, IReadOnlyList<LocalizedEntry> label, string labelKey, string icon, string selectedIcon, string colorToken,
+            public Item(string key, IReadOnlyList<ScopeCell> label, string labelKey, string icon, string selectedIcon, string colorToken,
                 IReadOnlyList<string> families)
             {
                 Key = key;
@@ -157,13 +157,13 @@ namespace TileStories.Card
         public static bool Shows(CardNavigationSettings nav, bool cardShowsNavigation, int entries) =>
             Enabled(nav) && cardShowsNavigation && entries >= MinEntries;
 
-        // The words a visitor reads for a group: the row's own in the card's language (then the fallback, then any), else its first family's
+        // The words a visitor reads for a group: the row's own at the card's language and audience (no other language), else its first family's
         // word, else its key
         public static string Words(Item item, CardStrings strings)
         {
             if (item.Label != null && item.Label.Count > 0)
             {
-                string own = BlockFieldReader.Pick(new List<LocalizedEntry>(item.Label), strings?.Language, strings?.FallbackLanguage);
+                string own = (strings != null ? new WordAt(strings.Language, strings.Audience) : WordAt.Author).Of(item.Label);
                 if (!string.IsNullOrWhiteSpace(own)) return own;
             }
             if (item.LabelKey != null && strings != null)

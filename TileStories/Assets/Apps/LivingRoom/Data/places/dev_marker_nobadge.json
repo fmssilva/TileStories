@@ -1,6 +1,6 @@
 {
   "format": "place",
-  "version": 1,
+  "version": 2,
   "id": "dev_marker_nobadge",
   "category": "residential",
   "has_status": true,

@@ -60,19 +60,19 @@ namespace TileStories.Editor.Tests
             new GlossaryEntry
             {
                 term = "Keep",
-                definition = new List<LocalizedEntry> { new() { lang = "en", value = "The strongest tower." }, new() { lang = "pt", value = "A torre mais forte." } },
+                definition = new List<ScopeCell> { new ScopeCell("en", "The strongest tower."), new ScopeCell("pt", "A torre mais forte.") },
             },
-            new GlossaryEntry { term = "moat", definition = new List<LocalizedEntry> { new() { lang = "en", value = "A ditch of water." } } },
-            new GlossaryEntry { term = "empty", definition = new List<LocalizedEntry> { new() { lang = "en", value = "  " } } },
+            new GlossaryEntry { term = "moat", definition = new List<ScopeCell> { new ScopeCell("en", "A ditch of water.") } },
+            new GlossaryEntry { term = "empty", definition = new List<ScopeCell> { new ScopeCell("en", "  ") } },
         };
 
         [Test]
-        public void TheGlossary_MatchesIgnoringCase_InTheCardsLanguage_WithTheFallback()
+        public void TheGlossary_MatchesIgnoringCase_InTheCardsLanguageOnly()
         {
-            Assert.AreEqual("A torre mais forte.", new CardGlossary(Entries, "pt", "en").Definition(" keep "));
-            Assert.AreEqual("A ditch of water.", new CardGlossary(Entries, "pt", "en").Definition("MOAT"), "no pt text: the fallback");
-            Assert.IsNull(new CardGlossary(Entries, "en", "en").Definition("tower"), "no entry");
-            Assert.IsFalse(new CardGlossary(Entries, "en", "en").Knows("empty"), "an entry with no definition text links nothing");
+            Assert.AreEqual("A torre mais forte.", new CardGlossary(Entries, new WordAt("pt", "expert")).Definition(" keep "));
+            Assert.IsNull(new CardGlossary(Entries, new WordAt("pt", "expert")).Definition("MOAT"), "no pt text: no definition (the word shows as plain text)");
+            Assert.IsNull(new CardGlossary(Entries, new WordAt("en", "expert")).Definition("tower"), "no entry");
+            Assert.IsFalse(new CardGlossary(Entries, new WordAt("en", "expert")).Knows("empty"), "an entry with no definition text links nothing");
         }
     }
 }

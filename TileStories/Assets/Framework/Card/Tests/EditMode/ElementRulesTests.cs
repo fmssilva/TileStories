@@ -31,46 +31,46 @@ namespace TileStories.Editor.Tests
         }
 
         private static int Words(ElementRow row, string language) =>
-            Regex.Matches(GlossaryMarkup.PlainText(BlockFieldReader.Pick(row.Field(BuiltInElements.TextField).text, language, language)), @"\S+").Count;
+            Regex.Matches(GlossaryMarkup.PlainText(new WordAt(language, "expert").Of(row.Field(BuiltInElements.TextField).text)), @"\S+").Count;
 
         [Test]
         public void Minutes_AreThePagesWordsAndMediaWeights_RoundedUp_InEachLanguage()
         {
             Assert.Greater(Words(_s.Paragraph, "en"), 50, "precondition: the rich text's later paragraphs made a real paragraph");
-            Assert.AreEqual(ExpectedMinutes("en"), ElementRules.Minutes(_s.Scope, _s.Elements, "en", "en"));
-            Assert.AreEqual(ExpectedMinutes("pt"), ElementRules.Minutes(_s.Scope, _s.Elements, "pt", "en"));
+            Assert.AreEqual(ExpectedMinutes("en"), ElementRules.Minutes(_s.Scope, _s.Elements, new WordAt("en", "expert")));
+            Assert.AreEqual(ExpectedMinutes("pt"), ElementRules.Minutes(_s.Scope, _s.Elements, new WordAt("pt", "expert")));
         }
 
         [Test]
         public void Minutes_SetByHand_Win_AndANothingPageIsZero()
         {
             PaintingStory.Value(_s.Block, BlockKindDefinition.MinutesField).number = 7f;
-            Assert.AreEqual(7, ElementRules.Minutes(_s.Scope, _s.Elements, "en", "en"));
+            Assert.AreEqual(7, ElementRules.Minutes(_s.Scope, _s.Elements, new WordAt("en", "expert")));
             PaintingStory.Value(_s.Block, BlockKindDefinition.MinutesField).number = 0f;
             _s.PageValue.items.Clear();
-            Assert.AreEqual(0, ElementRules.Minutes(_s.Scope, _s.Elements, "en", "en"), "0 = Auto, and an empty Page takes no time");
+            Assert.AreEqual(0, ElementRules.Minutes(_s.Scope, _s.Elements, new WordAt("en", "expert")), "0 = Auto, and an empty Page takes no time");
             // - a single divider takes no time either; a broken link counts as nothing
             _s.AddPage(BuiltInElements.Divider);
             var link = _s.AddPage(BuiltInElements.Spacer);
             link.SetRef(ElementRef.ToPage("el_99"));
-            Assert.AreEqual(0, ElementRules.Minutes(_s.Scope, _s.Elements, "en", "en"));
+            Assert.AreEqual(0, ElementRules.Minutes(_s.Scope, _s.Elements, new WordAt("en", "expert")));
         }
 
         [Test]
         public void FirstWords_AreTheTitlesWords_ElseThePagesFirstWords_InTheLanguage_GlossaryMarksAsTheirWords()
         {
             // - what a story is called: its title, even after the eyebrow above it
-            Assert.AreEqual(BlockFieldReader.Pick(PaintingStory.TextOf(_s.Header, BlockStackBuilder.HeaderTitleField), "en", "en"),
-                ElementRules.FirstWords(_s.Scope, _s.Elements, "en", "en"), "the title row names the story");
-            Assert.AreEqual(BlockFieldReader.Pick(PaintingStory.TextOf(_s.Header, BlockStackBuilder.HeaderTitleField), "pt", "en"),
-                ElementRules.FirstWords(_s.Scope, _s.Elements, "pt", "en"));
+            Assert.AreEqual(new WordAt("en", "expert").Of(PaintingStory.TextOf(_s.Header, BlockStackBuilder.HeaderTitleField)),
+                ElementRules.FirstWords(_s.Scope, _s.Elements, new WordAt("en", "expert")), "the title row names the story");
+            Assert.AreEqual(new WordAt("pt", "expert").Of(PaintingStory.TextOf(_s.Header, BlockStackBuilder.HeaderTitleField)),
+                ElementRules.FirstWords(_s.Scope, _s.Elements, new WordAt("pt", "expert")));
 
             // - no title row: the first words (the picture has none: the eyebrow's)
             _s.PageValue.items.Remove(_s.Title.Data);
-            Assert.AreEqual(BlockFieldReader.Pick(PaintingStory.TextOf(_s.Header, "eyebrow"), "en", "en"), ElementRules.FirstWords(_s.Scope, _s.Elements, "en", "en"),
+            Assert.AreEqual(new WordAt("en", "expert").Of(PaintingStory.TextOf(_s.Header, "eyebrow")), ElementRules.FirstWords(_s.Scope, _s.Elements, new WordAt("en", "expert")),
                 "with no title, the first row with words");
             _s.Eyebrow.Field(BuiltInElements.TextField).text[0].value = "[[Ribeira|ribeira palace]]  by\nthe river";
-            Assert.AreEqual("Ribeira by the river", ElementRules.FirstWords(_s.Scope, _s.Elements, "en", "en"));
+            Assert.AreEqual("Ribeira by the river", ElementRules.FirstWords(_s.Scope, _s.Elements, new WordAt("en", "expert")));
         }
 
         // The page breadcrumb's question (the S2c review): does the Page show a title of its own? A title-like row with words in the
@@ -78,38 +78,38 @@ namespace TileStories.Editor.Tests
         [Test]
         public void HasOwnTitle_IsATitleLikeRowWithWords_InTheLanguageOrItsFallback()
         {
-            Assert.IsTrue(ElementRules.HasOwnTitle(_s.Scope, _s.Elements, "en", "en"), "the story's title row");
-            Assert.IsTrue(ElementRules.HasOwnTitle(_s.Scope, _s.Elements, "pt", "en"), "in Portuguese too");
+            Assert.IsTrue(ElementRules.HasOwnTitle(_s.Scope, _s.Elements, new WordAt("en", "expert")), "the story's title row");
+            Assert.IsTrue(ElementRules.HasOwnTitle(_s.Scope, _s.Elements, new WordAt("pt", "expert")), "in Portuguese too");
             var titleText = _s.Title.Field(BuiltInElements.TextField).text;
-            titleText.RemoveAll(e => e.lang == "pt");
-            Assert.IsTrue(ElementRules.HasOwnTitle(_s.Scope, _s.Elements, "pt", "en"), "a missing language falls back to the wall's first");
+            titleText.RemoveAll(e => e.key.Split('|')[0] == "pt");
+            Assert.IsFalse(ElementRules.HasOwnTitle(_s.Scope, _s.Elements, new WordAt("pt", "expert")), "no Portuguese title: none of its own there (no other language stands in)");
 
             _s.PageValue.items.Remove(_s.Title.Data);
             Assert.IsFalse(BlockSurfaces.PageRows(_s.Block, _s.Kind).Any(r => new ElementRow(r).Kind == BuiltInElements.Heading),
                 "precondition: the fixture has no heading");
-            Assert.IsFalse(ElementRules.HasOwnTitle(_s.Scope, _s.Elements, "en", "en"), "no title row: the page needs its name");
+            Assert.IsFalse(ElementRules.HasOwnTitle(_s.Scope, _s.Elements, new WordAt("en", "expert")), "no title row: the page needs its name");
 
             var heading = _s.AddPage(BuiltInElements.Heading);
-            Assert.IsFalse(ElementRules.HasOwnTitle(_s.Scope, _s.Elements, "en", "en"), "an empty heading is no title");
-            PaintingStory.SetText(heading, BuiltInElements.TextField, new List<LocalizedEntry> { new() { lang = "en", value = "Two centuries" } });
-            Assert.IsTrue(ElementRules.HasOwnTitle(_s.Scope, _s.Elements, "en", "en"), "a heading with words is one");
+            Assert.IsFalse(ElementRules.HasOwnTitle(_s.Scope, _s.Elements, new WordAt("en", "expert")), "an empty heading is no title");
+            PaintingStory.SetText(heading, BuiltInElements.TextField, new List<ScopeCell> { new ScopeCell("en", "Two centuries") });
+            Assert.IsTrue(ElementRules.HasOwnTitle(_s.Scope, _s.Elements, new WordAt("en", "expert")), "a heading with words is one");
 
             _s.PageValue.items.Remove(heading.Data);
             _s.PageValue.items.Add(_s.Title.Data);
             var link = _s.AddPage(BuiltInElements.Spacer);
             link.SetRef(ElementRef.ToPage(_s.Title.Id));
             _s.PageValue.items.Remove(_s.Title.Data);
-            Assert.IsFalse(ElementRules.HasOwnTitle(_s.Scope, _s.Elements, "en", "en"), "a link to a row that is gone shows nothing");
+            Assert.IsFalse(ElementRules.HasOwnTitle(_s.Scope, _s.Elements, new WordAt("en", "expert")), "a link to a row that is gone shows nothing");
         }
 
         [Test]
         public void SearchWords_AreEveryLanguagesTextAndCaptions_NeverCredits_NoRepeats_ReferencesAddNothing()
         {
             var words = ElementRules.SearchWords(_s.Scope, _s.Elements);
-            foreach (var entry in PaintingStory.TextOf(_s.Header, BlockStackBuilder.HeaderTitleField)) CollectionAssert.Contains(words, entry.value, "the title in " + entry.lang);
+            foreach (var entry in PaintingStory.TextOf(_s.Header, BlockStackBuilder.HeaderTitleField)) CollectionAssert.Contains(words, entry.value, "the title in " + entry.key);
             foreach (var picture in _s.GalleryPictures())
                 foreach (var caption in picture.fields.Single(f => f.key == BuiltInBlocks.GalleryCaptionField).text)
-                    CollectionAssert.Contains(words, BlockSummaryRule.OneLine(caption.value), "a gallery caption in " + caption.lang);
+                    CollectionAssert.Contains(words, BlockSummaryRule.OneLine(caption.value), "a gallery caption in " + caption.key);
             foreach (var media in _s.Carousel.Media)
                 if (media.Credit.Length > 0) CollectionAssert.DoesNotContain(words, media.Credit, "a credit is not what a visitor searches for");
             Assert.AreEqual(words.Count, words.Distinct().Count(), "no repeats");
@@ -121,7 +121,7 @@ namespace TileStories.Editor.Tests
             PaintingStory.SetText(again, BuiltInElements.TextField, PaintingStory.TextOf(_s.Header, BlockStackBuilder.HeaderTitleField));
             Assert.AreEqual(before, ElementRules.SearchWords(_s.Scope, _s.Elements).Count);
             var teaser = ElementRow.Create(_s.Block, Element(BuiltInElements.Lede));
-            PaintingStory.SetText(teaser, BuiltInElements.TextField, new List<LocalizedEntry> { new() { lang = "en", value = "A palace the sea took back." } });
+            PaintingStory.SetText(teaser, BuiltInElements.TextField, new List<ScopeCell> { new ScopeCell("en", "A palace the sea took back.") });
             _s.AddPreview(teaser);
             CollectionAssert.Contains(ElementRules.SearchWords(_s.Scope, _s.Elements), "A palace the sea took back.");
         }
@@ -163,17 +163,17 @@ namespace TileStories.Editor.Tests
         [Test]
         public void TheCardsReadingTimeAndSummaryRules_ReadAComposedBlocksRows()
         {
-            Assert.AreEqual(ExpectedMinutes("en"), ReadingTimeRule.Minutes(_s.Kind, _s.Block, 0f), "the contents list's and section's minutes");
-            Assert.AreEqual(BlockFieldReader.Pick(PaintingStory.TextOf(_s.Header, BlockStackBuilder.HeaderTitleField), "pt", "en"), BlockSummaryRule.FirstWords(_s.Block, _s.Kind, "pt", "en"));
-            PaintingStory.Value(_s.Block, BlockKindDefinition.HeadingField).text = new List<LocalizedEntry> { new() { lang = "en", value = "The story" } };
-            Assert.AreEqual("The story", BlockSummaryRule.FirstWords(_s.Block, _s.Kind, "en", "en"), "a heading still comes first");
+            Assert.AreEqual(ExpectedMinutes("en"), ReadingTimeRule.Minutes(_s.Kind, _s.Block, 0f, new WordAt("en", "expert")), "the contents list's and section's minutes");
+            Assert.AreEqual(new WordAt("pt", "expert").Of(PaintingStory.TextOf(_s.Header, BlockStackBuilder.HeaderTitleField)), BlockSummaryRule.FirstWords(_s.Block, _s.Kind, new WordAt("pt", "expert")));
+            PaintingStory.Value(_s.Block, BlockKindDefinition.HeadingField).text = new List<ScopeCell> { new ScopeCell("en", "The story") };
+            Assert.AreEqual("The story", BlockSummaryRule.FirstWords(_s.Block, _s.Kind, new WordAt("en", "expert")), "a heading still comes first");
 
             // - an Open Row's words describe a button, never the block: a Page with no words gives no summary, whatever the override says
             var bare = new BlockInstanceData { key = "block_bare", kind = PaintingStory.StoryKindKey };
             var open = new BlockItemData();
-            open.fields.Add(new BlockItemFieldValue { key = BlockSurfaces.WordsKey, text = new List<LocalizedEntry> { new() { lang = "en", value = "Read the story" } } });
+            open.fields.Add(new BlockItemFieldValue { key = BlockSurfaces.WordsKey, text = new List<ScopeCell> { new ScopeCell("en", "Read the story") } });
             PaintingStory.Value(bare, BlockSurfaces.ComponentOverridesField).items.Add(open);
-            Assert.AreEqual("", BlockSummaryRule.FirstWords(bare, _s.Kind, "en", "en"));
+            Assert.AreEqual("", BlockSummaryRule.FirstWords(bare, _s.Kind, new WordAt("en", "expert")));
         }
 
         [Test]
@@ -182,8 +182,8 @@ namespace TileStories.Editor.Tests
             var built = BlockStackBuilder.Build(_s.Painting, _s.Config.card_settings, _s.Blocks, _s.Config.pois);
             var entry = built.Entries.Single(e => e.Instance.key == PaintingStory.StoryBlockKey);
             var table = WordKeyChecks.Framework;
-            var row = CompactRowRule.Of(entry, _s.Blocks, "en", "en", new CardStrings(table, "en").Get);
-            Assert.AreEqual(BlockFieldReader.Pick(PaintingStory.TextOf(_s.Header, BlockStackBuilder.HeaderTitleField), "en", "en"), row.Words, "the compact row names the story by its title");
+            var row = CompactRowRule.Of(entry, _s.Blocks, new WordAt("en", "expert"), new CardStrings(table, "en").Get);
+            Assert.AreEqual(new WordAt("en", "expert").Of(PaintingStory.TextOf(_s.Header, BlockStackBuilder.HeaderTitleField)), row.Words, "the compact row names the story by its title");
             Assert.IsTrue(row.FromFirstWords);
             Assert.AreEqual(ExpectedMinutes("en"), row.Minutes);
             StringAssert.Contains(ExpectedMinutes("en").ToString(), row.Meta, "the row's second line names the minutes");

@@ -38,7 +38,7 @@ namespace TileStories.Editor
     //   V5 identity: no file outside the registered families (WallDocumentFamilyRegistry.Unowned, the one "no family" check); no
     //      developer switch in any file;
     //   V6 references, V8 domain rules: today's seven checks (WallConfigChecks), at their own level (warnings);
-    //   V7 words: every localized entry's language is one of the wall's languages (a warning).
+    //   V7 words: every word cell's language is one of the wall's languages (a warning).
     //   then each record family's own rules (IWallDocumentRules, found by family id), on the whole document set.
     // Credits and licences are warnings when their rules come (they never block a build).
     public static class WallDataValidator
@@ -193,7 +193,7 @@ namespace TileStories.Editor
                 findings.Add(new WallDataFinding(true, prefix + id + ".json", "this place is not in the wall's place order; add it to place_order (V4)"));
         }
 
-        // V7: each localized entry's language is one of the wall's languages (named by its place, or its file)
+        // V7: each word cell's language is one of the wall's languages (named by its place, or its file)
         private static void CheckLanguages(WallConfigData config, SortedDictionary<string, JsonObject> files, List<WallDataFinding> findings)
         {
             var languages = new HashSet<string>(WallLanguageRule.Codes(config.card_settings?.langs));
@@ -209,13 +209,21 @@ namespace TileStories.Editor
             }
         }
 
-        private static void CollectLanguages(JsonNode node, HashSet<string> languages, SortedSet<string> unknown)
+        // The card's word-cell fields (M2a3: {key, value}, key "<lang>" or "<lang>|<audience>")
+        private static readonly HashSet<string> CellFields = new HashSet<string>(StringComparer.Ordinal)
+            { "text", "definition", "label", "asset_by_language", "label_by_language" };
+
+        private static void CollectLanguages(JsonNode node, HashSet<string> languages, SortedSet<string> unknown, bool cells = false)
         {
-            if (node is JsonArray array) { foreach (var item in array.Items) CollectLanguages(item, languages, unknown); return; }
+            if (node is JsonArray array) { foreach (var item in array.Items) CollectLanguages(item, languages, unknown, cells); return; }
             if (!(node is JsonObject o)) return;
-            if (o.Count == 2 && o.Get("lang") is JsonString lang && o.Has("value") && lang.Value.Length > 0 && !languages.Contains(lang.Value))
-                unknown.Add(lang.Value);
-            foreach (var m in o.Members) CollectLanguages(m.Value, languages, unknown);
+            if (cells && o.Get("key") is JsonString key && o.Has("value"))
+            {
+                string lang = key.Value.Split('|')[0];
+                if (lang.Length > 0 && !languages.Contains(lang)) unknown.Add(lang);
+                return;
+            }
+            foreach (var m in o.Members) CollectLanguages(m.Value, languages, unknown, m.Value is JsonArray && CellFields.Contains(m.Key));
         }
 
         private static IEnumerable<string> SerializedFieldNames(Type type) =>

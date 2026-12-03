@@ -23,7 +23,8 @@ namespace TileStories.Card
         public string FamilyToken;
 
         public string Language => Block?.Language;
-        public string Fallback => Block?.FallbackLanguage;
+        // Where the element's words are read (the card's: the visitor's language and audience)
+        public TileStories.Services.WordAt At => Block?.At ?? TileStories.Services.WordAt.Author;
 
         // The style option `key` of `content`: the style row's value when it holds one the element offers, else the content row's, else
         // the element's default (a closed list: an unknown stored word reads as the default)

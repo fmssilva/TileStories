@@ -136,7 +136,7 @@ namespace TileStories.Editor
                 {
                     bool empty = field.Required && !BlockFieldReader.HasItemContent(row.Field(field.Key), field);
                     DrawLocalizedRows(field, languages, IndentLevel2, fieldProbe, index,
-                        lang => ItemLocalizedValue(row.Data, field.Key, lang), (lang, text) => SetItemLocalizedValue(row.Data, field.Key, lang, text), empty);
+                        lang => ItemLocalizedValue(row.Data, field.Key, lang, BarAudience), (lang, text) => SetItemLocalizedValue(row.Data, field.Key, lang, text, BarAudience, BarAudiences), empty);
                 }
                 else
                     DrawItemSubField(row.Data, field, languages, fieldProbe, index, _config.card_settings?.media_resources_path,
@@ -182,15 +182,15 @@ namespace TileStories.Editor
                 DrawAssetRow(fileField, IndentLevel3, itemProbe + " file", index, _config.card_settings?.media_resources_path,
                     _config.card_settings?.default_media_library_resources_path, () => item.asset ?? "", value => item.asset = value);
                 DrawLocalizedRows(captionField, languages, IndentLevel3, itemProbe + " caption", index,
-                    lang => item.text?.Find(e => e != null && e.lang == lang)?.value ?? "",
-                    (lang, text) => SetLanguage(item.text ??= new List<LocalizedEntry>(), lang, text));
+                    lang => WordValue(item.text, lang, BarAudience),
+                    (lang, text) => SetWord(item.text ??= new List<ScopeCell>(), lang, text, BarAudience, BarAudiences));
                 DrawStoryCreditRow(item, itemProbe + " credit", index);
             }
             if (media.Count < element.MaxMedia)
             {
                 DrawEditorRow(out float addRow, out _, IndentLevel2);
                 if (GUILayout.Button("+ Add " + noun.ToLowerInvariant(), GUILayout.Width(Mathf.Max(40f, addRow - 36f)), GUILayout.ExpandWidth(false)))
-                    row.AddMedia("", new List<LocalizedEntry>(), "");
+                    row.AddMedia("", new List<ScopeCell>(), "");
                 ReportTableCellRect(probe + " media add", index);
                 EditorRowEnd();
             }

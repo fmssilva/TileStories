@@ -12,17 +12,17 @@ namespace TileStories.Editor.Tests
     [Category("Card")]
     public class CardRulesTests
     {
-        private static List<LocalizedEntry> Text(params (string lang, string value)[] entries)
+        private static List<ScopeCell> Text(params (string lang, string value)[] entries)
         {
-            var list = new List<LocalizedEntry>();
-            foreach (var (lang, value) in entries) list.Add(new LocalizedEntry { lang = lang, value = value });
+            var list = new List<ScopeCell>();
+            foreach (var (lang, value) in entries) list.Add(new ScopeCell(lang, value));
             return list;
         }
 
         // ---------------- BlockFieldReader ----------------
 
         [Test]
-        public void Localized_ReadsTheVisitorLanguage_ThenTheFallback_ThenAnyText()
+        public void Localized_ReadsTheVisitorLanguageOnly_NoOtherLanguageStandsIn()
         {
             var block = new BlockInstanceData { fields = new List<BlockFieldValue>
             {
@@ -31,11 +31,11 @@ namespace TileStories.Editor.Tests
                 new() { key = "fr_only", text = Text(("fr", "Porte")) },
                 new() { key = "blank_pt", text = Text(("pt", "  "), ("en", "Tower")) },
             } };
-            var pt = new BlockFieldReader(block, "pt", "en");
+            var pt = new BlockFieldReader(block, new WordAt("pt", "expert"));
             Assert.AreEqual("Castelo", pt.Text("both"));
-            Assert.AreEqual("Gate", pt.Text("en_only"), "missing translation -> the wall's fallback language");
-            Assert.AreEqual("Porte", pt.Text("fr_only"), "neither -> whatever text exists, never an empty card");
-            Assert.AreEqual("Tower", pt.Text("blank_pt"), "a blank translation counts as missing");
+            Assert.AreEqual("", pt.Text("en_only"), "missing translation: nothing (M2a3: no other language stands in)");
+            Assert.AreEqual("", pt.Text("fr_only"), "another language only: nothing");
+            Assert.AreEqual("", pt.Text("blank_pt"), "a blank translation shows nothing");
             Assert.AreEqual("", pt.Text("absent"));
         }
 
@@ -48,7 +48,7 @@ namespace TileStories.Editor.Tests
                 new() { key = "n", number = 12.5f }, new() { key = "f", flag = true }, new() { key = "c", value = "grid" },
                 new() { key = "a", asset = "castle/hero.png" }, new() { key = "rows", items = new List<BlockItemData> { item } },
             } };
-            var r = new BlockFieldReader(block, "en", "en");
+            var r = new BlockFieldReader(block, new WordAt("en", "expert"));
             Assert.AreEqual(12.5f, r.Number("n"));
             Assert.IsTrue(r.Flag("f"));
             Assert.AreEqual("grid", r.Value("c"));

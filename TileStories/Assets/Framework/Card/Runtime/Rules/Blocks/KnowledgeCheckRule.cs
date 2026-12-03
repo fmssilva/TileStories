@@ -102,11 +102,11 @@ namespace TileStories.Card
         }
 
         // The questions of `block` that `variant` can show, in the order written
-        public static List<Question> Questions(BlockInstanceData block, string variant, string language = null, string fallbackLanguage = null)
+        public static List<Question> Questions(BlockInstanceData block, string variant, WordAt at = default)
         {
             var questions = new List<Question>();
             if (block == null) return questions;
-            var read = new BlockFieldReader(block, language, fallbackLanguage);
+            var read = new BlockFieldReader(block, at);
             var rows = read.Items(BuiltInBlocks.KnowledgeCheckQuestionsField);
             for (int row = 0; row < rows.Count; row++)
                 if (Read(read, rows[row], row, variant, out var question) == Problem.None) questions.Add(question);

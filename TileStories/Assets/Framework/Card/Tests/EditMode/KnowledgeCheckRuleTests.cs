@@ -17,7 +17,7 @@ namespace TileStories.Editor.Tests
         private const string TrueFalse = BuiltInBlocks.KnowledgeCheckTrueFalseSwipe;
         private const string ImageChoice = BuiltInBlocks.KnowledgeCheckImageChoice;
 
-        private static List<LocalizedEntry> En(string value) => new() { new LocalizedEntry { lang = "en", value = value } };
+        private static List<ScopeCell> En(string value) => new() { new ScopeCell("en", value) };
 
         // One authored row: fields given as key -> text; "correct" and "is_true" are set through their own arguments
         private static BlockItemData Row(string question, string explanation, string[] options = null, string[] images = null, string correct = null, bool isTrue = false)
@@ -46,7 +46,7 @@ namespace TileStories.Editor.Tests
         }
 
         private static KnowledgeCheckRule.Problem ReadRow(BlockItemData row, string variant, out KnowledgeCheckRule.Question question) =>
-            KnowledgeCheckRule.Read(new BlockFieldReader(new BlockInstanceData(), "en", "en"), row, 0, variant, out question);
+            KnowledgeCheckRule.Read(new BlockFieldReader(new BlockInstanceData(), new WordAt("en", "expert")), row, 0, variant, out question);
 
         // ---------------- multiple_choice ----------------
 
@@ -167,15 +167,16 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void TheTextsAreReadInTheVisitorsLanguage_ThenTheFallback()
+        public void TheTextsAreReadInTheVisitorsLanguageOnly()
         {
             var row = new BlockItemData();
-            row.fields.Add(new BlockItemFieldValue { key = "question", text = new List<LocalizedEntry> { new() { lang = "en", value = "Which?" }, new() { lang = "pt", value = "Qual?" } } });
+            row.fields.Add(new BlockItemFieldValue { key = "question", text = new List<ScopeCell> { new ScopeCell("en", "Which?"), new ScopeCell("pt", "Qual?") } });
             row.fields.Add(new BlockItemFieldValue { key = "explanation", text = En("Because.") });
             row.fields.Add(new BlockItemFieldValue { key = "is_true", flag = true });
-            var q = KnowledgeCheckRule.Questions(Block(TrueFalse, row), TrueFalse, "pt", "en").Single();
-            Assert.AreEqual("Qual?", q.Text);
-            Assert.AreEqual("Because.", q.Explanation, "no Portuguese explanation: the fallback language");
+            CollectionAssert.IsEmpty(KnowledgeCheckRule.Questions(Block(TrueFalse, row), TrueFalse, new WordAt("pt", "expert")),
+                "no Portuguese explanation: the row is not shown in Portuguese (no other language stands in)");
+            var q = KnowledgeCheckRule.Questions(Block(TrueFalse, row), TrueFalse, new WordAt("en", "expert")).Single();
+            Assert.AreEqual(("Which?", "Because."), (q.Text, q.Explanation));
         }
 
         // ---------------- the swipe ----------------

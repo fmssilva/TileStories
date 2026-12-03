@@ -56,7 +56,7 @@ namespace TileStories.Editor.Tests
             Variants = new[] { "plain" }, DefaultVariant = "plain", DisplayModes = new[] { CardOptions.DisplayInline },
         };
 
-        private static List<LocalizedEntry> En(string value) => new() { new LocalizedEntry { lang = "en", value = value } };
+        private static List<ScopeCell> En(string value) => new() { new ScopeCell("en", value) };
 
         private static BlockInstanceData PollBlock()
         {
@@ -132,16 +132,16 @@ namespace TileStories.Editor.Tests
             var services = new CardServices();
             services.Add<IProbeService>(probe);
 
-            stack.Bind(entries, new BlockBindContext { Poi = poi, Language = "en", FallbackLanguage = "en", Services = services });
+            stack.Bind(entries, new BlockBindContext { Poi = poi, Language = "en", Services = services });
             var view = (ServiceProbeView)stack.BoundViews.Single(v => v is ServiceProbeView);
             Assert.AreSame(probe, view.Seen, "the view got the registered instance through the real stack");
 
-            stack.Bind(entries, new BlockBindContext { Poi = poi, Language = "en", FallbackLanguage = "en", Services = new CardServices() });
+            stack.Bind(entries, new BlockBindContext { Poi = poi, Language = "en", Services = new CardServices() });
             Assert.AreSame(view, stack.BoundViews.Single(v => v is ServiceProbeView), "the pooled view is bound again");
             Assert.AreEqual(2, view.Binds);
             Assert.IsNull(view.Seen, "another card with the service absent: the view sees null");
 
-            stack.Bind(entries, new BlockBindContext { Poi = poi, Language = "en", FallbackLanguage = "en" });
+            stack.Bind(entries, new BlockBindContext { Poi = poi, Language = "en" });
             Assert.IsNull(view.Seen, "a caller with no registry at all");
             stack.UnbindAll();
         }
@@ -152,7 +152,7 @@ namespace TileStories.Editor.Tests
             var poi = new POIData { id = "p", name = "P" };
             BlockBindContext Context(CardServices services) => new()
             {
-                Poi = poi, Language = "en", FallbackLanguage = "en", Variant = "bars", Services = services,
+                Poi = poi, Language = "en", Variant = "bars", Services = services,
                 State = new CardLocalState(new MemoryCardStateStore(), "w"),
                 Strings = new CardStrings(new WordTable(new[] { new WordEntry { key = CardStrings.Keys.PollPercent, cells = { new ScopeCell("en", "{0}%") } } }, null), "en"),
             };

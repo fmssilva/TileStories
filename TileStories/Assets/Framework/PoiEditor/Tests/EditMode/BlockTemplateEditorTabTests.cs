@@ -294,7 +294,7 @@ namespace TileStories.Editor.Tests
                 var title = new ElementRow(BlockSurfaces.PageRows(Point(EmptyPoint).card.blocks.Last(), Story)[1]);
                 Assert.AreEqual(BuiltInElements.Title, title.Kind, "precondition: the title is row 2 now");
                 title.SetValue(BuiltInElements.TextField, "");
-                title.Field(BuiltInElements.TextField).text.Add(new LocalizedEntry { lang = "en", value = "Kept" });
+                title.Field(BuiltInElements.TextField).text.Add(new ScopeCell("en", "Kept"));
             });
             block = Point(EmptyPoint).card.blocks.Last();
             Assert.AreEqual(15, BlockSurfaces.PageRows(block, Story).Count);

@@ -19,15 +19,15 @@ namespace TileStories.Card
         // An adult's comfortable reading speed for a story read on a phone, standing
         public const float WordsPerMinute = 200f;
 
-        // The block's reading time in whole minutes (0 = nothing to read), in `language` (else `fallback`, else any language with words)
-        public static int Minutes(ElementScope scope, ElementRegistry elements, string language, string fallback)
+        // The block's reading time in whole minutes (0 = nothing to read), at the visitor's language and audience
+        public static int Minutes(ElementScope scope, ElementRegistry elements, WordAt at)
         {
             int byHand = BlockSurfaces.MinutesSetByHand(scope?.Holder);
             if (byHand > 0) return byHand;
             float seconds = 0f;
             foreach (var (row, element) in PageContent(scope, elements))
             {
-                var read = new BlockFieldReader(null, language, fallback);
+                var read = new BlockFieldReader(null, at);
                 if (element.Fields != null)
                     foreach (var field in element.Fields)
                         if (BlockSummaryRule.IsTextField(field)) seconds += WordCount(read.ItemText(row, field.Key)) * 60f / WordsPerMinute;
@@ -38,11 +38,11 @@ namespace TileStories.Card
 
         // The block in one line: the words of its Page's first TITLE row (a title or a heading: what a story is called -- the full view's
         // breadcrumb, a compact row, a contents line), else the first row with words; one line, "" when none
-        public static string FirstWords(ElementScope scope, ElementRegistry elements, string language, string fallback)
+        public static string FirstWords(ElementScope scope, ElementRegistry elements, WordAt at)
         {
-            string title = TitleWords(scope, elements, language, fallback);
+            string title = TitleWords(scope, elements, at);
             if (title.Length > 0) return title;
-            var read = new BlockFieldReader(null, language, fallback);
+            var read = new BlockFieldReader(null, at);
             foreach (var (row, element) in PageContent(scope, elements))
             {
                 if (element.Fields == null) continue;
@@ -58,13 +58,13 @@ namespace TileStories.Card
 
         // Whether the block's Page shows a title of its own (a title-like row with words): its page needs no name in the breadcrumb, which
         // then carries only the context, "point > section" (the S2c review)
-        public static bool HasOwnTitle(ElementScope scope, ElementRegistry elements, string language, string fallback) =>
-            TitleWords(scope, elements, language, fallback).Length > 0;
+        public static bool HasOwnTitle(ElementScope scope, ElementRegistry elements, WordAt at) =>
+            TitleWords(scope, elements, at).Length > 0;
 
         // The words of the Page's first title-like row (a title or a heading) that has some, as one line; "" when none
-        private static string TitleWords(ElementScope scope, ElementRegistry elements, string language, string fallback)
+        private static string TitleWords(ElementScope scope, ElementRegistry elements, WordAt at)
         {
-            var read = new BlockFieldReader(null, language, fallback);
+            var read = new BlockFieldReader(null, at);
             foreach (var (row, element) in PageContent(scope, elements))
             {
                 if (element.PreviewRole != ElementPreviewRole.Title || element.Fields == null) continue;
@@ -122,7 +122,7 @@ namespace TileStories.Card
             }
         }
 
-        private static void AddEntries(List<string> words, List<LocalizedEntry> entries)
+        private static void AddEntries(List<string> words, List<ScopeCell> entries)
         {
             if (entries == null) return;
             foreach (var e in entries)

@@ -1,6 +1,6 @@
 {
   "format": "place",
-  "version": 1,
+  "version": 2,
   "id": "dev_disp_singleton",
   "badge_category": "intact",
   "category": "infrastructure",

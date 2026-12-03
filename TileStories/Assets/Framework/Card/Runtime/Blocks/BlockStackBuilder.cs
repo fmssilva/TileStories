@@ -70,8 +70,9 @@ namespace TileStories.Card
         public const string HeaderSubtitleField = "subtitle";
 
         // `wallPois`: the wall's POIs, for kinds that point at another POI (compare_points); null = no other POI resolves.
-        // `visitor`: the visitor's options (ShownRule); a block they are not shown is left out, never Skipped (no warning). null = the
-        // author's view: every block
+        // `visitor`: the visitor's options (ShownRule); a block they are not shown is left out, never Skipped (no warning), and so is
+        // a block whose required text has no words in their language and audience (no other language stands in). null = the author's
+        // view: every block, a text written in any language counts
         public static Result Build(POIData poi, CardSettings settings, BlockRegistry registry, IReadOnlyList<POIData> wallPois = null,
             ScopeOptions visitor = null)
         {
@@ -108,6 +109,7 @@ namespace TileStories.Card
                         result.Skipped.Add(new Skipped(instance, emptyReason, emptyField));
                         continue;
                     }
+                    if (visitor != null && !RequiredWordsAt(instance, definition, new WordAt(visitor.Lang, visitor.Audience))) continue;
 
                     var entry = new Entry(instance, definition, variant, synthesized: false);
                     if (definition.Key != BuiltInBlocks.HeaderKind) body.Add(entry);
@@ -180,20 +182,38 @@ namespace TileStories.Card
         private static CardFamilySetting FamilyRow(Entry entry, CardSettings settings) =>
             settings?.navigation?.families?.Find(f => f != null && f.family == entry.Definition.Family);
 
-        // The header a POI without an authored one gets: its name as the title, its summary as the subtitle
+        // The header a POI without an authored one gets: its name as the title, its summary as the subtitle. The name and the summary
+        // are one plain text each (cells at M3): a language cell ("<lang>", read by every audience) for every wall language
         public static BlockInstanceData HeaderFromNameAndSummary(POIData poi, CardSettings settings)
         {
-            string lang = WallLanguageRule.Codes(settings?.langs).FirstOrDefault() ?? "";
+            var languages = WallLanguageRule.Codes(settings?.langs);
+            List<ScopeCell> InEvery(string text) => languages.Select(lang => new ScopeCell(lang, text ?? "")).ToList();
             return new BlockInstanceData
             {
                 key = "",
                 kind = BuiltInBlocks.HeaderKind,
                 fields = new List<BlockFieldValue>
                 {
-                    new() { key = HeaderTitleField, text = new List<LocalizedEntry> { new() { lang = lang, value = poi.name ?? "" } } },
-                    new() { key = HeaderSubtitleField, text = new List<LocalizedEntry> { new() { lang = lang, value = poi.summary ?? "" } } },
+                    new() { key = HeaderTitleField, text = InEvery(poi.name) },
+                    new() { key = HeaderSubtitleField, text = InEvery(poi.summary) },
                 },
             };
+        }
+
+        // Every required text of the block has words at the visitor's language and audience (an Items field: some complete row there)
+        private static bool RequiredWordsAt(BlockInstanceData instance, BlockKindDefinition definition, WordAt at)
+        {
+            if (definition.Fields == null) return true;
+            foreach (var field in definition.Fields)
+            {
+                if (!field.Required) continue;
+                var value = instance.fields?.Find(v => v != null && v.key == field.Key);
+                if (!BlockFieldReader.WordsAt(value, field.Type, at)) return false;
+                if (field.Type == BlockFieldType.Items && field.ItemFields != null && field.ItemFields.Any(sub => sub.Required && BlockFieldReader.IsText(sub.Type))
+                    && !value.items.Exists(item => BlockFieldReader.ItemIsComplete(item, field.ItemFields, at)))
+                    return false;
+            }
+            return true;
         }
 
         // The first required field that leaves the block with nothing to show, and why (empty / no complete row; a required Elements Page
@@ -224,9 +244,9 @@ namespace TileStories.Card
             return (null, default);
         }
 
-        // The title a visitor reads at the top of a POI's card: its first authored header's title in `language` (the
-        // fallback language's when missing), else its name. How another block names this POI (compare_points).
-        public static string CardTitleOf(POIData poi, string language, string fallbackLanguage)
+        // The title a visitor reads at the top of a POI's card: its first authored header's title at the visitor's language and
+        // audience, else its name. How another block names this POI (compare_points).
+        public static string CardTitleOf(POIData poi, WordAt at)
         {
             if (poi == null) return "";
             var blocks = poi.card?.blocks;
@@ -234,7 +254,7 @@ namespace TileStories.Card
                 foreach (var block in blocks)
                 {
                     if (block == null || block.kind != BuiltInBlocks.HeaderKind) continue;
-                    string title = new BlockFieldReader(block, language, fallbackLanguage).Text(HeaderTitleField);
+                    string title = new BlockFieldReader(block, at).Text(HeaderTitleField);
                     if (title.Length > 0) return title;
                 }
             return poi.name ?? "";

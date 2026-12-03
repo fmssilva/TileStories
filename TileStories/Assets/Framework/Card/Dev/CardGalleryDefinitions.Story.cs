@@ -248,7 +248,7 @@ namespace TileStories.Card
             return row;
         }
 
-        private static List<LocalizedEntry> CaptionIn(string words) => new() { new LocalizedEntry { lang = "en", value = words } };
+        private static List<ScopeCell> CaptionIn(string words) => new() { new ScopeCell("en", words) };
 
         // ---------------- builders ----------------
 

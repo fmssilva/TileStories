@@ -10,6 +10,7 @@ using UnityEngine.UIElements;
 using TileStories.Card;
 using TileStories.Data;
 using TileStories.Wall;
+using TileStories.Services;
 
 namespace TileStories.Tests
 {
@@ -92,7 +93,7 @@ namespace TileStories.Tests
             foreach (var block in lamp.card.blocks)
             {
                 if (block.kind != BuiltInBlocks.ActionsKind || block.variant != BuiltInBlocks.ActionsPillRow) continue;
-                var read = new BlockFieldReader(block, "en", "en");
+                var read = new BlockFieldReader(block, new WordAt("en", "expert"));
                 var targets = read.Items(BuiltInBlocks.ActionsItemsField)
                     .Where(r => read.ItemValue(r, BuiltInBlocks.ActionsActionField) == BuiltInBlocks.ActionOpenBlock)
                     .Select(r => read.ItemValue(r, BuiltInBlocks.ActionsTargetField)).ToList();

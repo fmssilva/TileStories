@@ -41,7 +41,7 @@ namespace TileStories.Card
             Unbind();
             _variantClass = "card-swatches--" + context.Variant;
             Root.AddToClassList(_variantClass);
-            var read = new BlockFieldReader(instance, context.Language, context.FallbackLanguage);
+            var read = new BlockFieldReader(instance, context.At);
             var rowFields = BuiltInBlocks.Swatches.Field(BuiltInBlocks.SwatchesItemsField).ItemFields;
             bool showCode = read.Flag(BuiltInBlocks.SwatchesShowCodeField);
             foreach (var item in read.Items(BuiltInBlocks.SwatchesItemsField))

@@ -93,7 +93,7 @@ namespace TileStories.Card
             Root.AddToClassList(_variantClass);
             _strings = context.Strings;
             _glossary = context.Glossary;
-            var read = new BlockFieldReader(instance, context.Language, context.FallbackLanguage);
+            var read = new BlockFieldReader(instance, context.At);
             var rowFields = BuiltInBlocks.StoryChapters.Field(BuiltInBlocks.StoryChaptersItemsField).ItemFields;
             foreach (var item in read.Items(BuiltInBlocks.StoryChaptersItemsField))
                 if (BlockFieldReader.ItemIsComplete(item, rowFields))

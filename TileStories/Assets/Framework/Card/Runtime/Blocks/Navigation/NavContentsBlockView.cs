@@ -107,7 +107,7 @@ namespace TileStories.Card
             Unbind();
             _context = context;
             // - the clips load through this view's own media scope (released with the view), once per path
-            _clips = new ClipLengthReader(context.Media, context.Language, context.FallbackLanguage);
+            _clips = new ClipLengthReader(context.Media, context.At);
             _nav = context.Nav;
             _blockKey = instance?.key;
             // - nothing to draw yet: the sheet binds the controller to THIS card's model right after the stack (Bound)

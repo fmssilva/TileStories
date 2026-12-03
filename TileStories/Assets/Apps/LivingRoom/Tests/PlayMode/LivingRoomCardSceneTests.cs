@@ -53,7 +53,7 @@ namespace TileStories.LivingRoom.Tests
             Assert.IsTrue(size.ObjectKnown, "the app's service reached the view through the real card host");
 
             var authored = AuthoredBlock();
-            var read = new BlockFieldReader(authored, "en", "en");
+            var read = new BlockFieldReader(authored, new WordAt("en", "expert"));
             float width = read.Number(SizeComparisonBlock.WidthField), height = read.Number(SizeComparisonBlock.HeightField);
             Assert.AreEqual(32f, width, "the fixture's point is 32 cm wide");
             Assert.AreEqual(58f, height);

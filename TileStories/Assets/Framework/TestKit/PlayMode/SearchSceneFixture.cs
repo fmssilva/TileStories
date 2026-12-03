@@ -398,7 +398,7 @@ namespace TileStories.Tests
             int waiting = 0;
             foreach (var block in ConfigCopy().pois.First(p => p.id == poiId).card.blocks)
                 if (BlockRegistry.Shared.TryGet(block.kind, out var kind) && kind.ShowAfterViewedField != null
-                    && new BlockFieldReader(block, null, null).Flag(kind.ShowAfterViewedField))
+                    && new BlockFieldReader(block, WordAt.Author).Flag(kind.ShowAfterViewedField))
                     waiting++;
             return waiting;
         }

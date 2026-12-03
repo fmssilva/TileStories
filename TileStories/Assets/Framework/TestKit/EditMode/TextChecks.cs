@@ -50,7 +50,7 @@ namespace TileStories.Editor.Tests
 
         public static void AssertValid(string text, string what) => Assert.IsNull(Problem(text), what + ": " + Problem(text) + " in \"" + text + "\"");
 
-        // Every LocalizedEntry value found anywhere under `root` (lists and TileStories classes are walked by reflection), with
+        // Every ScopeCell value found anywhere under `root` (lists and TileStories classes are walked by reflection), with
         // where it was found ("pois[3].card.blocks[7]..."): what the shipped-content test judges, so a field added later is covered
         public static List<(string Where, string Lang, string Value)> LocalizedValues(object root, string rootName)
         {
@@ -62,9 +62,9 @@ namespace TileStories.Editor.Tests
         private static void Walk(object node, string path, List<(string, string, string)> found, int depth)
         {
             if (node == null || depth > 24) return;
-            if (node is LocalizedEntry entry)
+            if (node is ScopeCell entry)
             {
-                found.Add((path, entry.lang, entry.value));
+                found.Add((path, entry.key, entry.value));
                 return;
             }
             var type = node.GetType();

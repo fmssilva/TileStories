@@ -76,7 +76,7 @@ namespace TileStories.Editor
                 else if (field.Type == BlockFieldType.Toggle)
                     DrawToggleRow(field, IndentLevel1, "Block field " + field.Key, blockIndex,
                         // - a block that has stored nothing shows what the card will read: the wall's Block Library default
-                        () => field.LibraryDefault ? BlockLibraryRule.Flag(_config.card_settings, definition, field, new BlockFieldReader(block, null, null)) : FlagValue(block, field.Key),
+                        () => field.LibraryDefault ? BlockLibraryRule.Flag(_config.card_settings, definition, field, new BlockFieldReader(block, WordAt.Author)) : FlagValue(block, field.Key),
                         value => EnsureBlockField(block, field.Key).flag = value);
                 else if (field.Type == BlockFieldType.Asset)
                 {
@@ -99,7 +99,7 @@ namespace TileStories.Editor
                         () => ChoiceValue(block, field.Key), value => SetChoiceValue(block, field.Key, value));
                 else
                     DrawLocalizedRows(field, languages, IndentLevel1, "Block field " + field.Key, blockIndex,
-                        lang => LocalizedValue(block, field.Key, lang), (lang, text) => SetLocalizedValue(block, field.Key, lang, text));
+                        lang => LocalizedValue(block, field.Key, lang, BarAudience), (lang, text) => SetLocalizedValue(block, field.Key, lang, text, BarAudience, BarAudiences));
             }
             if (composes) DrawComposedSurfaces(block, definition, poi, languages);
         }
@@ -226,14 +226,14 @@ namespace TileStories.Editor
                 DrawTimeRow(sub, IndentLevel2, probeName, probeIndex, () => ItemChoiceValue(item, sub.Key), value => SetItemChoiceValue(item, sub.Key, value));
             else
                 DrawLocalizedRows(sub, languages, IndentLevel2, probeName, probeIndex,
-                    lang => ItemLocalizedValue(item, sub.Key, lang), (lang, text) => SetItemLocalizedValue(item, sub.Key, lang, text));
+                    lang => ItemLocalizedValue(item, sub.Key, lang, BarAudience), (lang, text) => SetItemLocalizedValue(item, sub.Key, lang, text, BarAudience, BarAudiences));
         }
 
         internal static string AssetValue(BlockInstanceData block, string key) => block.fields?.Find(f => f != null && f.key == key)?.asset ?? "";
 
         internal static string ItemAssetValue(BlockItemData item, string key) => item.fields?.Find(f => f != null && f.key == key)?.asset ?? "";
 
-        internal static float NumberValue(BlockInstanceData block, BlockFieldDefinition field) => new BlockFieldReader(block, null, null).Number(field);
+        internal static float NumberValue(BlockInstanceData block, BlockFieldDefinition field) => new BlockFieldReader(block, WordAt.Author).Number(field);
 
         internal static bool FlagValue(BlockInstanceData block, string key) => block.fields?.Find(f => f != null && f.key == key)?.flag ?? false;
 
@@ -272,42 +272,45 @@ namespace TileStories.Editor
             return value;
         }
 
-        // The text of one language of a field ("" when there is none)
-        internal static string LocalizedValue(BlockInstanceData block, string fieldKey, string lang)
-        {
-            var value = block.fields?.Find(f => f != null && f.key == fieldKey);
-            return value?.text?.Find(e => e != null && e.lang == lang)?.value ?? "";
-        }
+        // The text of one language of a field at an audience (the bar's; none = the framework's default visitor's): "" when it has none
+        internal static string LocalizedValue(BlockInstanceData block, string fieldKey, string lang, string audience = null) =>
+            WordValue(block.fields?.Find(f => f != null && f.key == fieldKey)?.text, lang, audience);
 
-        // Set the text of one language of a field, creating the field and the language entry when missing
-        internal static void SetLocalizedValue(BlockInstanceData block, string fieldKey, string lang, string text)
+        // Set the text of one language of a field at an audience, creating the field when missing (SetWord)
+        internal static void SetLocalizedValue(BlockInstanceData block, string fieldKey, string lang, string text, string audience = null,
+            IReadOnlyList<string> audiences = null)
         {
             var value = EnsureBlockField(block, fieldKey);
-            value.text ??= new List<LocalizedEntry>();
-            SetLanguage(value.text, lang, text);
+            value.text ??= new List<ScopeCell>();
+            SetWord(value.text, lang, text, audience, audiences);
         }
 
-        // The text of one language of an Items row's sub-field ("" when there is none)
-        internal static string ItemLocalizedValue(BlockItemData item, string fieldKey, string lang)
-        {
-            var value = item.fields?.Find(f => f != null && f.key == fieldKey);
-            return value?.text?.Find(e => e != null && e.lang == lang)?.value ?? "";
-        }
+        // The text of one language of an Items row's sub-field at an audience ("" when it has none)
+        internal static string ItemLocalizedValue(BlockItemData item, string fieldKey, string lang, string audience = null) =>
+            WordValue(item.fields?.Find(f => f != null && f.key == fieldKey)?.text, lang, audience);
 
-        internal static void SetItemLocalizedValue(BlockItemData item, string fieldKey, string lang, string text)
+        internal static void SetItemLocalizedValue(BlockItemData item, string fieldKey, string lang, string text, string audience = null,
+            IReadOnlyList<string> audiences = null)
         {
             item.fields ??= new List<BlockItemFieldValue>();
             var value = item.fields.Find(f => f != null && f.key == fieldKey);
             if (value == null) item.fields.Add(value = new BlockItemFieldValue { key = fieldKey });
-            value.text ??= new List<LocalizedEntry>();
-            SetLanguage(value.text, lang, text);
+            value.text ??= new List<ScopeCell>();
+            SetWord(value.text, lang, text, audience, audiences);
         }
 
-        private static void SetLanguage(List<LocalizedEntry> texts, string lang, string text)
-        {
-            var entry = texts.Find(e => e != null && e.lang == lang);
-            if (entry == null) texts.Add(entry = new LocalizedEntry { lang = lang });
-            entry.value = text;
-        }
+        // What a word's box shows for one language at an audience: its Language x Audience cell, else its language cell (a text not
+        // yet split by audience); no other language
+        internal static string WordValue(List<ScopeCell> word, string lang, string audience = null) =>
+            WordCellRule.Cell(word, lang, audience ?? DefaultEditorAudience) ?? "";
+
+        // Write one language's words at an audience (WordCellRule.Set): a text not yet split by audience writes its language cell (for
+        // every audience); a split one its audience's cell, and For everyone (the bar's Filling an empty field) also fills the other
+        // audiences' empty cells of that language
+        internal static void SetWord(List<ScopeCell> word, string lang, string text, string audience = null, IReadOnlyList<string> audiences = null) =>
+            WordCellRule.Set(word, lang, audience ?? DefaultEditorAudience, text, ScopeBarPrefs.FillsEveryone, audiences ?? MigrationContext.DefaultAudiences);
+
+        // The audience a word box edits when the window has no bar (a test's call): the framework's default visitor's
+        private static string DefaultEditorAudience => new ProfilesDefinition().default_audience;
     }
 }

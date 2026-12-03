@@ -148,7 +148,7 @@ namespace TileStories.Editor
                 var label = new BlockFieldDefinition { Key = "label", Label = "Name", Type = BlockFieldType.LocalizedText, Help = CardNavBarGroupNameHelp };
                 DrawLocalizedRows(label, languages, IndentLevel2, "Bar group name", i,
                     lang => LanguageEntryValue(item.label, lang),
-                    (lang, text) => SetLanguage(MaterializeBarItems(nav)[row].label ??= new List<LocalizedEntry>(), lang, text));
+                    (lang, text) => SetWord(MaterializeBarItems(nav)[row].label ??= new List<ScopeCell>(), lang, text, BarAudience, BarAudiences));
                 var (iconKeys, iconLabels) = BarIconChoices("Its Family's Icon");
                 string icon = DrawPopupField("Icon", item.icon ?? "", iconKeys, iconLabels, CardNavBarGroupIconHelp, IndentLevel1);
                 if (icon != (item.icon ?? "")) MaterializeBarItems(nav)[row].icon = icon;

@@ -36,7 +36,7 @@ namespace TileStories.Card
             Unbind();
             _variantClass = "card-practical--" + context.Variant;
             Root.AddToClassList(_variantClass);
-            var read = new BlockFieldReader(instance, context.Language, context.FallbackLanguage);
+            var read = new BlockFieldReader(instance, context.At);
             var rowFields = BuiltInBlocks.PracticalInfo.Field(BuiltInBlocks.PracticalInfoItemsField).ItemFields;
             foreach (var item in read.Items(BuiltInBlocks.PracticalInfoItemsField))
             {

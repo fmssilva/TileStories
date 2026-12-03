@@ -32,10 +32,10 @@ namespace TileStories.LivingRoom.Tests
         [TearDown]
         public void TearDown() => _window?.Close();
 
-        private static System.Collections.Generic.List<LocalizedEntry> Words(string en, string pt = null)
+        private static System.Collections.Generic.List<ScopeCell> Words(string en, string pt = null)
         {
-            var list = new System.Collections.Generic.List<LocalizedEntry> { new() { lang = "en", value = en } };
-            if (pt != null) list.Add(new LocalizedEntry { lang = "pt", value = pt });
+            var list = new System.Collections.Generic.List<ScopeCell> { new ScopeCell("en", en) };
+            if (pt != null) list.Add(new ScopeCell("pt", pt));
             return list;
         }
 
@@ -247,8 +247,8 @@ namespace TileStories.LivingRoom.Tests
         {
             var poi = PoiWith(FullBlock(FamiliarObjects.CreditCard, 12.5f, 7.25f));
             var back = JsonUtility.FromJson<POIData>(JsonUtility.ToJson(poi)).card.blocks.Single();
-            var en = new BlockFieldReader(back, "en", "en");
-            var pt = new BlockFieldReader(back, "pt", "en");
+            var en = new BlockFieldReader(back, new WordAt("en", "expert"));
+            var pt = new BlockFieldReader(back, new WordAt("pt", "expert"));
             Assert.AreEqual(SizeComparisonBlock.Kind, back.kind);
             Assert.AreEqual(FamiliarObjects.CreditCard, en.Value(SizeComparisonBlock.ObjectField));
             Assert.AreEqual(12.5f, en.Number(SizeComparisonBlock.WidthField));
@@ -310,12 +310,12 @@ namespace TileStories.LivingRoom.Tests
             var authored = lamp.card.blocks.Select(b => b.kind).ToList();
             Assert.Greater(authored.IndexOf(SizeComparisonBlock.Kind), authored.LastIndexOf("show_on_wall"), "authored after the group that comes before it");
             var block = lamp.card.blocks.Single(b => b.kind == SizeComparisonBlock.Kind);
-            var read = new BlockFieldReader(block, "en", "en");
+            var read = new BlockFieldReader(block, new WordAt("en", "expert"));
             Assert.AreEqual(FamiliarObjects.Smartphone, read.Value(SizeComparisonBlock.ObjectField));
             Assert.AreEqual(32f, read.Number(SizeComparisonBlock.WidthField));
             Assert.AreEqual(58f, read.Number(SizeComparisonBlock.HeightField));
             foreach (string lang in new[] { "en", "pt" })
-                Assert.IsNotEmpty(new BlockFieldReader(block, lang, "en").Text(SizeComparisonBlock.CaptionField), "the caption is written in " + lang);
+                Assert.IsNotEmpty(new BlockFieldReader(block, new WordAt(lang, "expert")).Text(SizeComparisonBlock.CaptionField), "the caption is written in " + lang);
             Assert.AreEqual(1, lamp.card.blocks.Select(b => b.key).Distinct().Count(k => k == block.key), "its key is unique on the card");
         }
 
@@ -327,7 +327,7 @@ namespace TileStories.LivingRoom.Tests
             var view = new SizeComparisonBlockView();
             BlockBindContext Context(CardServices services) => new()
             {
-                Poi = new POIData { id = "p", name = "P" }, Language = "en", FallbackLanguage = "en", Variant = SizeComparisonBlock.SideBySide, Services = services,
+                Poi = new POIData { id = "p", name = "P" }, Language = "en", Variant = SizeComparisonBlock.SideBySide, Services = services,
             };
             var with = new CardServices();
             with.Add<IFamiliarObjects>(new FamiliarObjects());
@@ -344,7 +344,7 @@ namespace TileStories.LivingRoom.Tests
 
             view.Bind(FullBlock("giraffe"), Context(with));
             Assert.IsFalse(view.ObjectKnown, "an object the app does not know");
-            view.Bind(FullBlock(), new BlockBindContext { Poi = new POIData(), Language = "en", FallbackLanguage = "en", Variant = SizeComparisonBlock.SideBySide });
+            view.Bind(FullBlock(), new BlockBindContext { Poi = new POIData(), Language = "en", Variant = SizeComparisonBlock.SideBySide });
             Assert.IsFalse(view.ObjectKnown, "a caller with no registry at all");
             view.Unbind();
         }
@@ -438,9 +438,9 @@ namespace TileStories.LivingRoom.Tests
                 _window.RectOf(probe);
             yield return _window.ReplaceText("Block field caption en#0", "As tall as a phone.");
             yield return _window.ClickAway();
-            Assert.AreEqual("As tall as a phone.", new BlockFieldReader(_window.Config.pois[0].card.blocks[0], "en", "en").Text(SizeComparisonBlock.CaptionField));
+            Assert.AreEqual("As tall as a phone.", new BlockFieldReader(_window.Config.pois[0].card.blocks[0], new WordAt("en", "expert")).Text(SizeComparisonBlock.CaptionField));
             yield return _window.PressUndo();
-            Assert.AreEqual("", new BlockFieldReader(_window.Config.pois[0].card.blocks[0], "en", "en").Text(SizeComparisonBlock.CaptionField), "Ctrl+Z takes the typed words back");
+            Assert.AreEqual("", new BlockFieldReader(_window.Config.pois[0].card.blocks[0], new WordAt("en", "expert")).Text(SizeComparisonBlock.CaptionField), "Ctrl+Z takes the typed words back");
         }
 
         // ---------------- the app's own visitor words (step 11-fix) ----------------

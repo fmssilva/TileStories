@@ -278,8 +278,10 @@ namespace TileStories.Data
         public string key;
         // Off = the row stays in the table, the bar leaves the group out
         public bool shown = true;
-        // The visitor's words per language; empty = the first family's own word (its CardStrings label), else the key
-        public List<LocalizedEntry> label = new();
+        // The visitor's words, per language and audience (word cells); empty = the first family's own word (its CardStrings label),
+        // else the key
+        [Scoped(ScopeKind.Words)]
+        public List<ScopeCell> label = new();
         // CardIcons keys: the group's icon, and the one it wears while chosen ("" = the same icon)
         public string icon = "";
         public string icon_selected = "";
@@ -309,7 +311,9 @@ namespace TileStories.Data
     {
         // What a card text writes between [[ ]] (matched ignoring case and surrounding spaces)
         [VisitorText] public string term;
-        public List<LocalizedEntry> definition = new();
+        // Its definition, per language and audience (word cells)
+        [Scoped(ScopeKind.Words)]
+        public List<ScopeCell> definition = new();
     }
 
     [Serializable]
@@ -410,14 +414,16 @@ namespace TileStories.Data
     public class BlockFieldValue
     {
         public string key;
-        public List<LocalizedEntry> text = new();   // LocalizedText / LocalizedLongText
+        [Scoped(ScopeKind.Words)]
+        public List<ScopeCell> text = new();        // LocalizedText / LocalizedLongText: word cells, per language and audience
         public float number;                        // Number
         public bool flag;                           // Toggle
         public string value = "";                   // Choice option, PoiRef POI id
         public string asset = "";                   // Asset: path under card_settings.media_resources_path, for every language
-        // A Per Language Asset field's own file for one language (a narration recorded in Portuguese); a language with no
-        // entry, or a blank one, uses `asset` (BlockFieldReader.Asset)
-        public List<LocalizedEntry> asset_by_language = new();
+        // A Per Language Asset field's own file for one language (a narration recorded in Portuguese), one cell per language (key
+        // "<lang>"); a language with no cell, or a blank one, uses `asset` (BlockFieldReader.Asset)
+        [Scoped(ScopeKind.Ui)]
+        public List<ScopeCell> asset_by_language = new();
         public List<BlockItemData> items = new();   // Items (a repeater: facts, gallery images, quiz options...)
     }
 
@@ -434,12 +440,14 @@ namespace TileStories.Data
     public class BlockItemFieldValue
     {
         public string key;
-        public List<LocalizedEntry> text = new();
+        [Scoped(ScopeKind.Words)]
+        public List<ScopeCell> text = new();
         public float number;
         public bool flag;
         public string value = "";
         public string asset = "";
-        public List<LocalizedEntry> asset_by_language = new();
+        [Scoped(ScopeKind.Ui)]
+        public List<ScopeCell> asset_by_language = new();
     }
 
     // Every option string of the card config, shared by the runtime and the Editor dropdowns

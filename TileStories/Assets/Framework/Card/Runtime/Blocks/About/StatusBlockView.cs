@@ -70,7 +70,7 @@ namespace TileStories.Card
             Root.AddToClassList(_variantClass);
             var status = CardStatusRule.Resolve(context.Poi, context.MarkerLook, context.Taxonomy);
             Status = status;
-            var read = new BlockFieldReader(instance, context.Language, context.FallbackLanguage);
+            var read = new BlockFieldReader(instance, context.At);
 
             Heading.text = context.Strings?.Get(CardStrings.Keys.StatusHeading) ?? "";
             string label = read.Text(BuiltInBlocks.StatusLabelField);

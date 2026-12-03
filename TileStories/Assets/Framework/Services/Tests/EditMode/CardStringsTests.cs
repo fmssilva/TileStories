@@ -28,7 +28,7 @@ namespace TileStories.Editor.Tests
         };
 
         private static CardStrings Strings(string language, params WordEntry[] wall) =>
-            new CardStrings(new WordTable(wall, new[] { Framework }), language, "expert", "en");
+            new CardStrings(new WordTable(wall, new[] { Framework }), language, "expert");
 
         [Test]
         public void TheWallsWording_WinsInTheVisitorsLanguage()
@@ -72,11 +72,10 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void TheReader_KeepsItsLanguageItsAudienceAndTheFallbackOfTheWallsOwnTexts()
+        public void TheReader_KeepsItsLanguageAndItsAudience()
         {
-            var strings = new CardStrings(null, "pt", "fun", "en");
-            Assert.AreEqual(("pt", "fun", "en"), (strings.Language, strings.Audience, strings.FallbackLanguage));
-            Assert.AreEqual("pt", new CardStrings(null, "pt").FallbackLanguage, "no fallback given: the language itself");
+            var strings = new CardStrings(null, "pt", "fun");
+            Assert.AreEqual(("pt", "fun"), (strings.Language, strings.Audience));
             Assert.AreEqual("close", new CardStrings(null, "pt").Get("close"), "no table: every key as itself");
         }
 
@@ -161,7 +160,7 @@ namespace TileStories.Editor.Tests
             close.cells.RemoveAll(c => c.key == "pt");
             var table = new WordTable(null, files);
             Assert.AreEqual("", table.Get(CardStrings.Keys.Close, "pt", "expert"), "no Portuguese cell: nothing, never 'Close'");
-            Assert.AreEqual("", new CardStrings(table, "pt", "fun", "en").Get(CardStrings.Keys.Close), "the card's reader too, whatever its fallback language");
+            Assert.AreEqual("", new CardStrings(table, "pt", "fun").Get(CardStrings.Keys.Close), "the card's reader too, whatever its fallback language");
             Assert.AreEqual("Close", table.Get(CardStrings.Keys.Close, "en", "expert"));
         }
 

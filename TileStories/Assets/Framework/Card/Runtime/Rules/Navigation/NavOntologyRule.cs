@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using TileStories.Data;
+using TileStories.Services;
 
 namespace TileStories.Card
 {
@@ -39,7 +40,7 @@ namespace TileStories.Card
         public static bool WaitsToBeRevealed(BlockStackBuilder.Entry entry, Func<string, bool> isRevealed)
         {
             string field = entry.Definition?.ShowAfterViewedField;
-            if (field == null || !new BlockFieldReader(entry.Instance, null, null).Flag(field)) return false;
+            if (field == null || !new BlockFieldReader(entry.Instance, WordAt.Author).Flag(field)) return false;
             return !(isRevealed?.Invoke(entry.Instance?.key) ?? false);
         }
 

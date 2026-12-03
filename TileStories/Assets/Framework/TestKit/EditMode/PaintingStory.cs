@@ -99,7 +99,7 @@ namespace TileStories.Editor.Tests
             s.Second = new BlockInstanceData { key = SecondBlockKey, kind = StoryKindKey };
             s.Painting.card.blocks.Add(s.Second);
             s.SecondHeading = AddRow(s.Second, s.Elements, BuiltInElements.Heading);
-            SetText(s.SecondHeading, BuiltInElements.TextField, new List<LocalizedEntry> { new() { lang = "en", value = "After the earthquake" }, new() { lang = "pt", value = "Depois do terramoto" } });
+            SetText(s.SecondHeading, BuiltInElements.TextField, new List<ScopeCell> { new ScopeCell("en", "After the earthquake"), new ScopeCell("pt", "Depois do terramoto") });
 
             Assert.AreEqual("el_7", s.Divider.Id, "precondition: the Page's seven rows were born el_1..el_7");
             Assert.AreEqual(4, s.Carousel.Media.Count, "precondition: the carousel carries The Painting's four gallery pictures");
@@ -132,14 +132,14 @@ namespace TileStories.Editor.Tests
         public IReadOnlyList<BlockItemData> GalleryPictures() => Gallery.fields.Single(f => f.key == BuiltInBlocks.GalleryItemsField).items;
 
         // A text sub-field of a row, written with these entries
-        public static void SetText(ElementRow row, string key, List<LocalizedEntry> entries) =>
+        public static void SetText(ElementRow row, string key, List<ScopeCell> entries) =>
             row.Data.fields.Add(new BlockItemFieldValue { key = key, text = entries });
 
         // The entries of a shipped block's text field, copied
-        public static List<LocalizedEntry> TextOf(BlockInstanceData block, string key) => Copy(block.fields.Single(f => f.key == key).text);
+        public static List<ScopeCell> TextOf(BlockInstanceData block, string key) => Copy(block.fields.Single(f => f.key == key).text);
 
-        public static List<LocalizedEntry> Copy(List<LocalizedEntry> entries) =>
-            entries == null ? new List<LocalizedEntry>() : entries.Select(e => new LocalizedEntry { lang = e.lang, value = e.value }).ToList();
+        public static List<ScopeCell> Copy(List<ScopeCell> entries) =>
+            entries == null ? new List<ScopeCell>() : entries.Select(e => new ScopeCell(e.key, e.value)).ToList();
 
         // The block's stored value with this key, created when missing
         public static BlockFieldValue Value(BlockInstanceData block, string key)
@@ -158,14 +158,14 @@ namespace TileStories.Editor.Tests
             BlockSurfaces.PageRows(story, BuiltInBlocks.Story).Select(r => new ElementRow(r)).Where(r => r.Kind == element).ToList();
 
         // Each language's words of these rows, one paragraph after another (separated by an empty line)
-        private static List<LocalizedEntry> Joined(List<ElementRow> rows)
+        private static List<ScopeCell> Joined(List<ElementRow> rows)
         {
-            var languages = rows.SelectMany(r => r.Field(BuiltInElements.TextField).text).Select(e => e.lang).Distinct().ToList();
+            var languages = rows.SelectMany(r => r.Field(BuiltInElements.TextField).text).Select(e => e.key).Distinct().ToList();
             Assert.IsNotEmpty(languages, "precondition: the shipped story has paragraphs with words");
-            return languages.Select(lang => new LocalizedEntry
+            return languages.Select(lang => new ScopeCell
             {
-                lang = lang,
-                value = string.Join("\n\n", rows.Select(r => r.Field(BuiltInElements.TextField).text.FirstOrDefault(e => e.lang == lang)?.value).Where(v => !string.IsNullOrEmpty(v))),
+                key = lang,
+                value = string.Join("\n\n", rows.Select(r => r.Field(BuiltInElements.TextField).text.FirstOrDefault(e => e.key == lang)?.value).Where(v => !string.IsNullOrEmpty(v))),
             }).ToList();
         }
     }

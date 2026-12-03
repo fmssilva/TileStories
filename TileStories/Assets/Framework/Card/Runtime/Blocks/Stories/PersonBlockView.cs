@@ -46,7 +46,7 @@ namespace TileStories.Card
             Unbind();
             _variantClass = "card-person--" + context.Variant;
             Root.AddToClassList(_variantClass);
-            var read = new BlockFieldReader(instance, context.Language, context.FallbackLanguage);
+            var read = new BlockFieldReader(instance, context.At);
             string name = read.Text(BuiltInBlocks.PersonNameField);
             Name.text = name;
             Monogram.text = InitialOf(name);

@@ -397,8 +397,9 @@ namespace TileStories.Data
         [VisitorText] public string label;
 
         // The category's name in another card language (Category Names Per Language, under the Category table): the card
-        // reads the visitor's language here, else `label` (TaxonomyNames.Category with a language)
-        public List<LocalizedEntry> label_by_language = new();
+        // reads the visitor's language here, else `label` (TaxonomyNames.Category with a language); one cell per language (key "<lang>")
+        [Scoped(ScopeKind.Ui)]
+        public List<ScopeCell> label_by_language = new();
 
         // "#RRGGBB". Empty/omitted -> this category keeps the hash-generated colour.
         public string color_hex;

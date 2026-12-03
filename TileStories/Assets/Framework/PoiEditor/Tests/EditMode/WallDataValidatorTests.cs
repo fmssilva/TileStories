@@ -129,7 +129,7 @@ namespace TileStories.Editor.Tests
             Rewrite("terms.json", "\"format\": \"terms\"", "\"format\": \"markers\"");
             Assert.IsTrue(Single(Data, ValidationMoment.Load, "V1").IsError);
             Rewrite("terms.json", "\"format\": \"markers\"", "\"format\": \"terms\"");
-            Rewrite("terms.json", "\"version\": 1", "\"version\": 3");
+            Rewrite("terms.json", "\"version\": 2", "\"version\": 3");
             StringAssert.Contains("newer Editor", Single(Data, ValidationMoment.Load, "V1").Message);
         }
 
@@ -177,7 +177,7 @@ namespace TileStories.Editor.Tests
         [Test]
         public void V7_WordsInALanguageTheWallDoesNotHave_AreAWarning_NamingThePlace()
         {
-            Rewrite("places/lamp.json", "\"lang\": \"pt\"", "\"lang\": \"fr\"");
+            Rewrite("places/lamp.json", "\"key\": \"pt|fun\"", "\"key\": \"fr|fun\"");
             var finding = Single(Data, ValidationMoment.Load, "V7");
             Assert.IsFalse(finding.IsError);
             StringAssert.Contains("'fr'", finding.Message);

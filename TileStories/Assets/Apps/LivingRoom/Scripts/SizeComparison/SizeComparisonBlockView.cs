@@ -93,7 +93,7 @@ namespace TileStories.LivingRoom
             Unbind();
             _variantClass = "card-size--" + context.Variant;
             Root.AddToClassList(_variantClass);
-            var read = new BlockFieldReader(instance, context.Language, context.FallbackLanguage);
+            var read = new BlockFieldReader(instance, context.At);
             var definition = SizeComparisonBlock.Definition;
             _poiCm = new Vector2(read.Number(definition.Field(SizeComparisonBlock.WidthField)), read.Number(definition.Field(SizeComparisonBlock.HeightField)));
             var familiar = default(FamiliarObject);
@@ -108,7 +108,7 @@ namespace TileStories.LivingRoom
             ObjectShape.EnableInClassList("card-size__shape--round", ObjectKnown && familiar.Round);
             // - the block's own words for the drawing (what the box IS), else the card's title
             string poiLabel = read.Text(SizeComparisonBlock.PoiLabelField);
-            PoiName.text = poiLabel.Length > 0 ? poiLabel : BlockStackBuilder.CardTitleOf(context.Poi, context.Language, context.FallbackLanguage);
+            PoiName.text = poiLabel.Length > 0 ? poiLabel : BlockStackBuilder.CardTitleOf(context.Poi, context.At);
             ObjectName.text = ObjectKnown ? context.Strings?.Get(familiar.NameKey) ?? "" : "";
             Caption.text = read.Text(SizeComparisonBlock.CaptionField);
             Layout();

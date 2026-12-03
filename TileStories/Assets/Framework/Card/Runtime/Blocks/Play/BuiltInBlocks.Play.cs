@@ -149,7 +149,7 @@ namespace TileStories.Card
             Variants = new[] { PollBars },
             DefaultVariant = PollBars,
             DisplayModes = new[] { CardOptions.DisplayInline, CardOptions.DisplayExpandable },
-            ShowsFor = (_, block, _, _) => PollRule.CanShow(new BlockFieldReader(block, null, null)),
+            ShowsFor = (_, block, _, _) => PollRule.CanShow(new BlockFieldReader(block, WordAt.Author)),
             NotShownForPoiNote = "it needs a question and at least two options that have words.",
             Fields = new[]
             {

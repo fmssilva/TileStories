@@ -107,11 +107,11 @@ namespace TileStories.Card
             _wallId = context.State?.WallId ?? context.Taxonomy?.wall_id ?? "";
             _poiId = context.Poi?.id ?? "";
             _blockKey = instance.key ?? "";
-            var read = new BlockFieldReader(instance, context.Language, context.FallbackLanguage);
+            var read = new BlockFieldReader(instance, context.At);
             string series = CollectRule.Series(read, context.Poi, context.Taxonomy, context.Language);
             Series.text = series;
             Series.style.display = series.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
-            ItemName.text = CollectRule.ItemName(read, context.Poi, context.Language, context.FallbackLanguage);
+            ItemName.text = CollectRule.ItemName(read, context.Poi, context.At);
             // - the wall's collectable items come from its config: every collect block of every point
             _items = CollectRule.Items(context.Taxonomy?.pois, context.Settings);
             Add.tooltip = ItemName.text;

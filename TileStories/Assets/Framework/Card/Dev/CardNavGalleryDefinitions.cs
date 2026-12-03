@@ -143,7 +143,7 @@ namespace TileStories.Card
                 card = new POICardData(),
             };
             var header = new BlockInstanceData { key = "block_1", kind = BuiltInBlocks.HeaderKind, variant = BuiltInBlocks.HeaderTextOnly };
-            header.fields.Add(new BlockFieldValue { key = BlockStackBuilder.HeaderTitleField, text = new List<LocalizedEntry> { new() { lang = "en", value = "Castle" } } });
+            header.fields.Add(new BlockFieldValue { key = BlockStackBuilder.HeaderTitleField, text = new List<ScopeCell> { new ScopeCell("en", "Castle") } });
             poi.card.blocks.Add(header);
             foreach (var (galleryEntry, copies) in entry.Case.Blocks)
             {

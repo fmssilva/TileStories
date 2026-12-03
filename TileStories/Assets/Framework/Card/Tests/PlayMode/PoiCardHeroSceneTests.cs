@@ -120,7 +120,7 @@ namespace TileStories.Tests
                 yield return Push(config =>
                 {
                     var header = config.pois.First(p => p.id == "lamp").card.blocks.First(b => b.kind == BuiltInBlocks.HeaderKind);
-                    header.fields.First(f => f.key == BlockStackBuilder.HeaderTitleField).text.First(t => t.lang == "en").value = title;
+                    foreach (var cell in header.fields.First(f => f.key == BlockStackBuilder.HeaderTitleField).text.Where(t => t.key.Split('|')[0] == "en")) cell.value = title;
                     // - the Locate Button stays ON: it floats over the card, so the title keeps the phone's whole line HeroTitleMeasure assumes
                 });
                 if (!Sheet.IsOpen) yield return Open("lamp", "en", SheetStopRule.Stop.Half);

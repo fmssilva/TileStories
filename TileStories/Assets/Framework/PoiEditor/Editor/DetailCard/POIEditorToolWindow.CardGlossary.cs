@@ -45,8 +45,8 @@ namespace TileStories.Editor
                 if (languages == null || languages.Count == 0) continue;
                 var definition = new BlockFieldDefinition { Key = "definition", Label = "Definition", Type = BlockFieldType.LocalizedLongText, Help = CardGlossaryDefinitionHelp };
                 DrawLocalizedRows(definition, languages, IndentLevel1, "Glossary definition", i,
-                    lang => entry.definition?.Find(e => e != null && e.lang == lang)?.value ?? "",
-                    (lang, text) => SetLanguage(entry.definition ??= new List<LocalizedEntry>(), lang, text));
+                    lang => WordValue(entry.definition, lang, BarAudience),
+                    (lang, text) => SetWord(entry.definition ??= new List<ScopeCell>(), lang, text, BarAudience, BarAudiences));
             }
 
             DrawEditorRow(out float addRow, out _, IndentLevel1);
