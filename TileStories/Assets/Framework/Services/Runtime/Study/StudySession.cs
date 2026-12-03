@@ -126,7 +126,7 @@ namespace TileStories.Services
             {
                 // - a pair no owner declared: said once, never written
                 if ((Application.isEditor || Debug.isDebugBuild) && _warnedPairs.Add(feature + " " + ev))
-                    Debug.LogWarning("[Study] event '" + feature + " " + ev + "' is in no declared event list: not written (register it in its domain's Registrations)");
+                    TsLog.Warn("[Study] event '" + feature + " " + ev + "' is in no declared event list: not written (register it in its domain's Registrations)");
                 return false;
             }
             if (!Sink.Append(e)) return false;

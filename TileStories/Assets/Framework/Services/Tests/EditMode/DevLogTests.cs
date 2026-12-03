@@ -29,7 +29,7 @@ namespace TileStories.Tests
 
         private void Collect(string message, string stack, LogType type)
         {
-            if (message.StartsWith("[DevLogTest]")) _received.Add((message, stack));
+            if (message.Contains("[DevLogTest]")) _received.Add((message, stack));
         }
 
         [Test]
@@ -50,7 +50,7 @@ namespace TileStories.Tests
             DevLog.Detail(LogDomain.Wall, "[DevLogTest] wall");
             DevLog.Detail(LogDomain.Card, "[DevLogTest] card");
             Assert.AreEqual(2, _received.Count, "each ticked domain logs its line");
-            Assert.AreEqual("[DevLogTest] wall", _received[0].message);
+            Assert.AreEqual("TileStories: [DevLogTest] wall", _received[0].message, "one line, under the TileStories tag");
             Assert.IsTrue(string.IsNullOrEmpty(_received[0].stack), "a detail line carries no stack trace");
         }
 

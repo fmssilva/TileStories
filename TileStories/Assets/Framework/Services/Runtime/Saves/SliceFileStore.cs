@@ -85,7 +85,7 @@ namespace TileStories.Services
         {
             var slice = _slices.OwnerOf(key);
             if (slice == null && !string.IsNullOrEmpty(key) && (Application.isEditor || Debug.isDebugBuild))
-                Debug.LogError("[Saves] key '" + key + "' is declared by no save slice: nothing saved (register it in its domain's Registrations)");
+                TsLog.Error("[Saves] key '" + key + "' is declared by no save slice: nothing saved (register it in its domain's Registrations)");
             return slice;
         }
 
@@ -110,7 +110,7 @@ namespace TileStories.Services
             _loaded[slice.Id] = action;
             if (action == SaveFileAction.Reset)
             {
-                Debug.Log("[Saves] " + slice.Id + ": starts fresh (" + (unreadable ? "unreadable file" : why) + ")");
+                TsLog.Info("[Saves] " + slice.Id + ": starts fresh (" + (unreadable ? "unreadable file" : why) + ")");
                 return values;
             }
             if (action == SaveFileAction.Fresh) return values;
@@ -118,7 +118,7 @@ namespace TileStories.Services
             if (action == SaveFileAction.Migrate)
             {
                 for (int v = Math.Max(0, file.version); v < slice.Version; v++) values = steps[slice.Id + ":" + v](values) ?? new Dictionary<string, string>();
-                Debug.Log("[Saves] " + slice.Id + ": migrated from version " + file.version + " to " + slice.Version);
+                TsLog.Info("[Saves] " + slice.Id + ": migrated from version " + file.version + " to " + slice.Version);
             }
             return values;
         }
@@ -139,7 +139,7 @@ namespace TileStories.Services
             catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
             {
                 // - the value stays in memory for this run; a full or read-only device must never stop the app
-                Debug.LogWarning("[Saves] " + slice.Id + ": not saved (" + e.GetType().Name + ")");
+                TsLog.Warn("[Saves] " + slice.Id + ": not saved (" + e.GetType().Name + ")");
             }
         }
     }

@@ -12,6 +12,10 @@ namespace TileStories.Card
         public static void Register(SaveSliceRegistry slices) =>
             slices.Register(new SaveSliceDecl("card", Owner, new[] { CardLocalState.KeyPrefix }, block: "M2a"));
 
+        // Learn more links without a network (App > 1.5 > Without a network; the Lab's offlineFormDef record)
+        public static void Register(OfflineFormRegistry forms) =>
+            forms.Define(new OfflineForm("links", "Learn more links", Owner, new[] { "card" }, slow: "Open, slowly", offline: "Open when the network is back"));
+
         // card open and close (PoiCardHost)
         public static void Register(MetricEventList events) =>
             events.Register(new MetricEventDecl("card", new[] { "open", "close" }, "M2a",

@@ -41,6 +41,10 @@ namespace TileStories.Wall
         public static void Register(MetricEventList events) =>
             events.Register(new MetricEventDecl("place", new[] { "tap" }, "M2a", "what = the place's id", Owner));
 
+        // The wall without a network: on the phone, it works the same (App > 1.5 > Without a network; the Lab's offlineFormDef record)
+        public static void Register(OfflineFormRegistry forms) =>
+            forms.Define(new OfflineForm("wall", "The wall, the markers, the cards and their pictures", Owner, new[] { "main", "explore", "card" }));
+
         // The config family that owns a document key, or null (a record family's file, or no family's)
         public static WallDocumentFamily FamilyOf(string key) => ConfigFamilies.FirstOrDefault(f => f.Owns(key));
     }

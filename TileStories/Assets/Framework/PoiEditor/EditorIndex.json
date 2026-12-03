@@ -92,7 +92,8 @@
   "M2a1",
   "M2a2",
   "M2b1",
-  "M2b3"
+  "M2b3",
+  "M2a4"
  ],
  "indexParts": [
   "ap:look",
@@ -110,7 +111,8 @@
   "ap:time",
   "ap:start",
   "ap:onb",
-  "s8onb"
+  "s8onb",
+  "pol:net"
  ],
  "tabs": [
   {
@@ -584,7 +586,7 @@
        "status": "decided",
        "data": "LAB",
        "part": "tools:preview",
-       "help": "The network: normal, mobile data, slow, offline. Unity: our simulated network.",
+       "help": "The network: normal, mobile data, slow, offline. Unity: our simulated network. Unity: the dev panel's Network section.",
        "block": "M2"
       },
       {
@@ -3361,7 +3363,7 @@
        "sub": "the wall in the camera: the action bar, pointers, the hint, the strip, the zoom",
        "help": "",
        "block": "M2",
-       "shown": "planned",
+       "shown": "built (part)",
        "data": [
         "D.app.main",
         "D.app.pointing"
@@ -3400,6 +3402,30 @@
          "help": "The tracking hint.",
          "owner": "wall",
          "block": "M3"
+        },
+        {
+         "id": "app.screens.main-ar-screen.a-phone-without-ar",
+         "name": "A phone without AR",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.main.noAR",
+         "part": "ap:main",
+         "help": "A phone that cannot run AR (or a visitor who prefers not to) opens on The flat wall (the wall's flat copy, moved by a finger, every marker, card, tour and story as offline; a small mark says so) or Explore (the list, as with no camera).",
+         "owner": "wall",
+         "block": "M3",
+         "options": [
+          {
+           "key": "flat",
+           "name": "The flat wall"
+          },
+          {
+           "key": "explore",
+           "name": "Explore"
+          }
+         ],
+         "cell": "none",
+         "default": "flat",
+         "field": "app.screens:main.noAR"
         },
         {
          "id": "app.screens.main-ar-screen.zoom-buttons",
@@ -4382,7 +4408,8 @@
        "status": "decided",
        "lab": [
         "pol:net"
-       ]
+       ],
+       "block": "M2a4"
       },
       {
        "id": "pol:packs",
@@ -4727,14 +4754,59 @@
        "data": "D.app.offline",
        "part": "pol:net",
        "help": "The notice (Tell the visitor: Banner, then a mark · A mark only) and A slow network waits (D.app.offline.notice, .slowWait), then one read-only row per feature's form.",
-       "block": "M2",
+       "block": "M2a4",
        "rows": [
+        {
+         "id": "app.policy.without-a-network.tell-the-visitor",
+         "name": "Tell the visitor",
+         "kind": "row",
+         "status": "decided",
+         "part": "pol:net",
+         "block": "M2a4",
+         "data": "D.app.offline.notice",
+         "field": "app.policy:offline.notice",
+         "options": [
+          {
+           "key": "banner",
+           "name": "Banner, then a mark"
+          },
+          {
+           "key": "mark",
+           "name": "A mark only"
+          }
+         ],
+         "cell": "none",
+         "default": "banner",
+         "help": "When the network drops: a slim banner over the wall (You're offline, what still works, OK), folded after the slow network's seconds to a small Offline mark under the search; the mark opens it again. A mark only: just the mark. When the network is back: Back online, and what waited is sent."
+        },
+        {
+         "id": "app.policy.without-a-network.a-slow-network-waits",
+         "name": "A slow network waits",
+         "kind": "row",
+         "status": "decided",
+         "part": "pol:net",
+         "block": "M2a4",
+         "data": "D.app.offline.slowWait",
+         "field": "app.policy:offline.slowWait",
+         "range": {
+          "min": 3,
+          "max": 15,
+          "step": 1,
+          "unit": "s"
+         },
+         "cell": "none",
+         "default": 6,
+         "help": "Seconds a live request (an answer, a live voice) waits on a slow network before it takes its offline form."
+        },
         {
          "id": "app.policy.without-a-network.each-feature",
          "name": "Each feature without a network",
          "kind": "passive",
          "status": "decided",
-         "help": "One row per form, from OfflineFormRegistry (each domain registers its own: the wall, the tours, You, Ask, a live voice, what is sent, links, the pack): its form on Mobile data, Slow and Offline, and the screens it shows on."
+         "help": "One row per form, from OfflineFormRegistry (each domain registers its own: the wall, the tours, You, Ask, a live voice, what is sent, links, the pack): its form on Mobile data, Slow and Offline, and the screens it shows on.",
+         "part": "pol:net",
+         "block": "M2a4",
+         "source": "OfflineFormRegistry"
         }
        ]
       },
@@ -6461,7 +6533,18 @@
       "node": "3.1"
      },
      "parts": [],
-     "rows": [],
+     "rows": [
+      {
+       "id": "places.the-wall.this-wall-s-words",
+       "name": "This wall's words",
+       "kind": "ref",
+       "status": "decided",
+       "data": "D.wall.words",
+       "to": "words.texts-check",
+       "help": "The words this wall says its own way (its Start lines, its welcome): each is edited where it shows, on its element's Aa row marked “this wall's”, and Undo gives back the app's word. 8.3 Texts check lists them with every other visitor word.",
+       "block": "M2"
+      }
+     ],
      "nodes": [
       {
        "id": "places.the-wall.identity-and-theme",
@@ -14811,16 +14894,16 @@
  "counts": {
   "tabs": 10,
   "nodes": 98,
-  "rows": 706,
+  "rows": 710,
   "rowsAddedFromLog": 96,
-  "decided": 603,
+  "decided": 607,
   "unityOnly": 34,
   "later": 69,
   "itemLists": 16,
   "shown": {
    "built": 22,
-   "built (part)": 14,
-   "planned": 53,
+   "built (part)": 15,
+   "planned": 52,
    "later": 6,
    "LAB": 3
   },

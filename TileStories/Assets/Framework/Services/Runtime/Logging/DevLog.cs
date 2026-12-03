@@ -1,5 +1,3 @@
-using UnityEngine;
-
 namespace TileStories.Services
 {
     // The domains a detail (per-item / per-frame) log line can belong to. One bit each, so several can be on at once.
@@ -16,22 +14,18 @@ namespace TileStories.Services
         Tracking = 1 << 5,  // localisation, AR zoom
     }
 
-    // Detail logs a developer switches on per domain (TileStories > Detail Logs menu in the Editor, remembered per machine).
-    // All domains are OFF by default -- test runs and device builds log only the one-line summaries, warnings and errors,
-    // which stay plain Debug.Log / LogWarning / LogError and are never gated here (_20-code-quality 2.1).
+    // The detail logs' switch, per domain (TileStories > Detail Logs menu in the Editor, remembered per machine; the device's dev
+    // panel › Logs). All domains are OFF by default -- test runs and device builds log only TsLog's one-line summaries, warnings
+    // and errors, which are never gated here (_20-code-quality 2.1). The lines themselves are TsLog's (one tag).
     public static class DevLog
     {
-        // The domains whose detail lines are written; set by the Editor menu, None everywhere else
+        // The domains whose detail lines are written; set by the Editor menu or the dev panel, None everywhere else
         public static LogDomain Enabled = LogDomain.None;
 
         // Whether a domain's detail lines are on (lets a caller skip building an expensive message)
         public static bool IsOn(LogDomain domain) => (Enabled & domain) != 0;
 
-        // Write one detail line when its domain is on; no stack trace, so a line stays one line in Editor.log
-        public static void Detail(LogDomain domain, string message)
-        {
-            if (!IsOn(domain)) return;
-            Debug.LogFormat(LogType.Log, LogOption.NoStacktrace, null, "{0}", message);
-        }
+        // One detail line when its domain is on (TsLog.Detail: tagged, no stack trace)
+        public static void Detail(LogDomain domain, string message) => TsLog.Detail(domain, message);
     }
 }

@@ -66,6 +66,11 @@ namespace TileStories.AppShell
             // - the app's word table (composed at boot, the wall's wording at each scene load) and the framework's word files, read once
             new Entry(typeof(AppWords), AppWords.ResetStaticState, "_table", "_language", "_audience", "Changed"),
             new Entry(typeof(AppWordsHost), AppWordsHost.ResetStaticState, "_framework"),
+            // - the network, the outbox, the offline forms, the policy's record and the visit's clock (composed at boot)
+            new Entry(typeof(AppNetwork), AppNetwork.ResetStaticState, "Service", "Outbox"),
+            new Entry(typeof(AppOfflineForms), AppOfflineForms.ResetStaticState, "Current"),
+            new Entry(typeof(AppPolicyHost), AppPolicyHost.ResetStaticState, "_policy"),
+            new Entry(typeof(AppVisit), AppVisit.ResetStaticState, "Clock"),
             // - the Editor's voice stand-in and a warn-once flag
             new Entry(typeof(DebugTranscriber), DebugTranscriber.ResetStaticState, "EditorPhrase"),
             new Entry(typeof(VoiceActivityIndicatorView), VoiceActivityIndicatorView.ResetStaticState, "s_unknownStyleLogged"),

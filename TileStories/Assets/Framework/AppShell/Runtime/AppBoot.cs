@@ -6,7 +6,9 @@ namespace TileStories.AppShell
     // The app's composition at start, before the first scene: the haptics port (Nice Vibrations on a device, the null port in the
     // Editor, so no Play Mode session or test buzzes), the app's one action registry (AppActions.Boot), the screens' registries and the router (AppScreens.Boot), the launch (AppLaunchHost.Boot), the format host on the app's object and the visitor's store
     // (AppSaveSlices.ComposeStore: the slice files of every domain's registered slices), then the study's session (AppStudy.Compose),
-    // the visitor's profile service (AppProfileHost.Compose), the app's words (AppWordsHost.Compose), its sampler on the app's own object (frame perf, app error) and the crash reports, which read the stored consent.
+    // the visitor's profile service (AppProfileHost.Compose), the app's words (AppWordsHost.Compose), the offline forms, the network
+    // and its outbox, the policy's reader and the visit's clock, its sampler and network host on the app's own object (frame perf, app
+    // error; the reachability) and the crash reports, which read the stored consent.
     public static class AppBoot
     {
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -20,10 +22,15 @@ namespace TileStories.AppShell
             AppStudy.Compose();
             AppProfileHost.Compose();
             AppWordsHost.Compose();
+            AppOfflineForms.Compose();
+            AppNetworkHost.Compose();
+            AppPolicyHost.Boot();
+            AppVisitHost.Compose();
             var study = new GameObject("AppStudy");
             Object.DontDestroyOnLoad(study);
             study.AddComponent<StudySampler>();
             study.AddComponent<AppFormatHost>();
+            study.AddComponent<AppNetworkHost>();
             AppDiagnosticsBoot.Start(AppMetrics.Session);
         }
     }

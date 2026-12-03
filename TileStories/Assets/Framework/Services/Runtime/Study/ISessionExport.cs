@@ -22,7 +22,7 @@ namespace TileStories.Services
     {
         public bool Share(string folder, IReadOnlyList<string> fileNames)
         {
-            Debug.Log("[Study] " + fileNames.Count + " session file(s) in " + folder);
+            TsLog.Info("[Study] " + fileNames.Count + " session file(s) in " + folder);
             return true;
         }
     }
@@ -45,7 +45,7 @@ namespace TileStories.Services
             }
             catch (System.Exception e)
             {
-                Debug.LogWarning("[Study] the share sheet did not open: " + e.Message);
+                TsLog.Warn("[Study] the share sheet did not open: " + e.Message);
                 return false;
             }
         }

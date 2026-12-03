@@ -39,7 +39,7 @@ namespace TileStories.Services
                 }
                 catch (Exception x) when (x is IOException || x is UnauthorizedAccessException)
                 {
-                    if (!_warned) Debug.LogWarning("[Study] a session line was not written (" + x.GetType().Name + ")");
+                    if (!_warned) TsLog.Warn("[Study] a session line was not written (" + x.GetType().Name + ")");
                     _warned = true;
                     return false;
                 }

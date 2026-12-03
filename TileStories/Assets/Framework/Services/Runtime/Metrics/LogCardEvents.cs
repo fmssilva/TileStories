@@ -9,7 +9,7 @@ namespace TileStories.Services
         public void Raise(CardEvent cardEvent)
         {
             if (!Application.isEditor && !Debug.isDebugBuild) return;
-            Debug.Log("[Card] event " + cardEvent.Kind + " wall=" + cardEvent.WallId + " poi=" + cardEvent.PoiId + " block=" + cardEvent.BlockKey
+            TsLog.Info("[Card] event " + cardEvent.Kind + " wall=" + cardEvent.WallId + " poi=" + cardEvent.PoiId + " block=" + cardEvent.BlockKey
                 + " variant=" + cardEvent.Variant + " value=" + cardEvent.Value);
         }
     }

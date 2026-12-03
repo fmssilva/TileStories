@@ -39,7 +39,7 @@ namespace TileStories.Services
         private static ICardStateStore Uncomposed()
         {
             if (Application.isEditor || Debug.isDebugBuild)
-                Debug.LogError("[Saves] the visitor's store was read before the app composed it (AppBoot): nothing is saved");
+                TsLog.Error("[Saves] the visitor's store was read before the app composed it (AppBoot): nothing is saved");
             return _current = new MemoryCardStateStore();
         }
     }

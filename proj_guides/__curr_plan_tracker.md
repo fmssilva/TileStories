@@ -1,3 +1,17 @@
+# Plan tracker: Unity block M2a4 part 1 -- A rede, as formas sem rede, a caixa de saida, o ficheiro de politica e os registos (branch unity/m2-services; no git)
+
+Brief: `_6.15_Foundation_Review/M2a4_brief.md` head + part 1. CORE green 2026-12-03 11:20 (PlayMode Core 91, EditMode 2873).
+
+- [x] 0 Gate captures (before: 1.5 at 880 + 620, Game view, dev panel from the night FULL's print); index edits 1-3 (+ the retag the Architect had not done); render `--check` 0
+- [x] 1 Kit placed: NetworkRule, OfflineFormRegistry, OutboxRule, VisitClockRule, DeviceStateRecords, ServicesPolicy (+ PolicySettings); ServicesNetworkTests
+- [x] 2 `app/policy.json` family (AppShellRegistrations.Policy), AppPolicyHost, LivePlayModePolicyApplier
+- [x] 3 NetworkService + AppNetwork + AppNetworkHost; dev panel > Network
+- [x] 4 Offline forms registered by five owners, AppOfflineForms
+- [x] 5 OutboxStore (`<root>/outbox/outbox.json`), IOutboxSender
+- [x] 6 VisitClock + AppVisit + AppVisitHost (hand-over, New visitor, 30 min away)
+- [x] 7 TsLog, DevLog forwards, dev panel > Logs, RawDebugLogRatchetTests (27 files, 50 lines)
+- [x] 8 1.5 > Without a network from rows; NetworkRows
+
 # Plan tracker: Unity block M2b2 -- AppShell: consentimento e Ola (branch unity/m2-services; no git) -- STOPPED on budget, handed off
 
 Brief: `_6.15_Foundation_Review/M2b_brief.md` "And now: Unity block M2b2" + the coordinator's step 0 (words). Parked files: `TileStories/TestEvidence/AppShell/M2b2_handoff/` (git-ignored).
@@ -126,3 +140,15 @@ Brief: `__AI_worker.md` "And now: Lab round L3e". Prints: `_4.2_TileStories_Lab/
 - [ ] 3 On tap in a landscape phone: baseline prints only (tap_land_a, tap_xl_a, tap_port_a, tap_tab_a), no code
 - [ ] 4 The wall welcome's question: baseline print only (doors_a), no code
 - [ ] 5 Tablet type scale - [ ] 6 Editor rows + index - [ ] 7 Old reds - [ ] 8 Kit findings (none started)
+
+# Plan tracker: Lab round L3e continuation -- Fechar o caminho (worker 2, from step 2; Lab paths only; no git)
+
+- [x] 2 Unopened prints judged (a_*, f_*, a_offer_l good; classes reprinted one at a time: classes_b); pack offer steps aside while On tap is open and offline
+- [x] 3 On tap in phone landscape: tapBand (landscape: top margin; far badge to the foot corner), tcp--land: Fan-out picture left + words right (ramp across), Media hides the summary; bunch held beside (staggered columns), kinds bloom out; text L/XL: kinds take the siblings' places (portrait). Prints tap_land_f, tap_xl_e
+- [x] 4 Wall welcome: main door, themed route outlined below, Play / Watch / Just look around one quiet row, the challenge one quiet line, wider toast in landscape (doors_e)
+- [x] formal PT -> tu (subagent): 318 pairs in words.js; ui_words.csv --check 0
+- [x] 5 Tablet type scale: --ts-fmt-title / --ts-fmt-body (tablet 1.25 / 1.2) in D.theme.formats, per format x step x style; tablet On tap panel 348 px (fmt_*.jpg)
+- [~] 7 Old reds: test13d [ambient] + [marks] green, [continue] still red (the later launch never frames the welcome); test10v lip in Playful (rerun pending/see report); test9l words check: probe pending
+- [x] 6 Index rows: app.screens.main-ar-screen.a-phone-without-ar, places.the-wall.this-wall-s-words; counts 708 / 605; render + --check 0. Not done: 2.7 Compose rows walk, the wall word row print
+- [~] 8 Kit findings done: pack offer taken / not now; no session end on page close; battery saver = tier one step down + Calm floor; Tap to go on after a call whenever anything paused; lisbon_1755 border rows. Not done: privacy On re-runs the child's steps, one field for once, onboarding rerun after a kill, loupe in the foot control, Start Off + refused -> Explore
+- Tests: 15q pass (+MUTATE red), 15nb pass (+MUTATE land red), 10e pass (+MUTATE red), 15n, 15k, 15l pass, runtest8 app,global bad=0; 13f / 13h: their changed checks green, game checks red (not on the plan; cause not found)

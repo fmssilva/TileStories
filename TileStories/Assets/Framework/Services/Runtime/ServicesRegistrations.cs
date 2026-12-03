@@ -19,6 +19,15 @@ namespace TileStories.Services
                 why: "the researcher's switches and the recorded session files belong to the study, not to the visitor"));
         }
 
+        // The visit pack's download and what is sent, without a network (App > 1.5 > Without a network; the Lab's offlineFormDef records)
+        public static void Register(OfflineFormRegistry forms)
+        {
+            forms.Define(new OfflineForm("pack", "The visit pack's download (Full)", Owner, new[] { "settings", "start" },
+                mobile: "Follows the Wi-Fi rule (1.5 › Packs and downloads)", slow: "Waits for Wi-Fi", offline: "Waits for Wi-Fi"));
+            forms.Define(new OfflineForm("send", "Messages, the opinion and the metrics", Owner, new[] { "card", "settings" },
+                slow: "Wait on the phone, then go", offline: "Wait on the phone, then go when the network is back"));
+        }
+
         // session, profile, app and frame: the study's own events
         public static void Register(MetricEventList events)
         {

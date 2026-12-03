@@ -743,3 +743,9 @@ TileStories/Assets/Framework/AppShell/Runtime/Explore	Explore, the no-camera hom
 TileStories/Assets/Framework/AppShell/Runtime/Onboarding/Screen/Choose.uss	Choose's sheet: the head, the questions, Playful's tilt, Who's exploring alone, on the format classes
 TileStories/Assets/Framework/AppShell/Runtime/Onboarding/Screen/Camera.uss	the camera page's sheet: the viewfinder's demo, the camera-off disc, a landscape phone's row
 TileStories/Assets/Framework/AppShell/Runtime/Explore/Screen/Explore.uss	Explore's sheet: the head and the row Turn on the camera
+TileStories/Assets/Framework/Services/Runtime/Network	the app's one network state and its notice (NetworkService, AppNetwork), the outbox kept on the phone (OutboxStore, IOutboxSender)
+TileStories/Assets/Framework/Services/Runtime/Visit	the visit's clock over VisitClockRule (VisitClock, AppVisit): the wall's first showing, New visitor, 30 minutes away
+TileStories/Assets/Framework/Services/Runtime/Rules/Network	the network rule (the notice's banner, mark, Back online) and the offline forms registry each domain registers into
+TileStories/Assets/Framework/Services/Runtime/Rules/Outbox	the outbox rule: live sends at once, offline waits, Back sends oldest first, only the waiting persist
+TileStories/Assets/Framework/Services/Runtime/Rules/Visit	the visit clock's rule: the welcome starts it, a route keeps it, 30 minutes away end the visit
+TileStories/Assets/Framework/Services/Editor/Network	App > 1.5 > Without a network's read-only row: one line per composed offline form

@@ -107,7 +107,7 @@ No tag means every depth and every audience.
 
 ## 4 · The tree
 
-Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 98 nodes, 706 rows (603 decided, 34 Unity-only, 69 later; 16 item lists). Nodes shown: 22 built, 14 built (part), 53 planned, 6 later, 3 LAB.
+Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 98 nodes, 710 rows (607 decided, 34 Unity-only, 69 later; 16 item lists). Nodes shown: 22 built, 15 built (part), 52 planned, 6 later, 3 LAB.
 Status: **decided** = settled in the Lab (data shape, rows, flow, look, Unity path): build it as written; **Unity-only** = Unity holds it already or builds it its own way (no Lab design: drawn locked or absent in the Lab); **later** = Unity backlog: not designed in the Lab; its block says when. A row's **Part** is the id of the hand-written part that draws it (§5.8).
 Shown: **built** = every part is drawn in Unity (a drawer, or a live row of the index); built (part): some are; **planned** = decided, waits for its milestone; **later** = designed in the Lab round before its milestone; **LAB** = only the Lab draws it; **generated** = a node's and a tab's `shown` is written by render_index.py from the C# sources (the [EditorPart] and [EditorRow] ids, the rows with a `field`), never typed; --check fails on a stale value; EditorShownRule is its twin in C#. The Editor dims every part without a registered drawer and shows its milestone as a chip; EditorPartRegistry fails a part whose block is in BuiltBlocks without a drawer.
 Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2's step 0, the design system; M2a · M2b · M2c = M2's three rounds); LAB = never built; none = no Unity part. A node or tab over several milestones lists them ("M1 · M12"); its parts and rows carry their own.
@@ -115,7 +115,7 @@ Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2
 ### 4.0 · The tree at a glance
 
 - **0 · Editor tools**: 0.1 Editing (M1, built) · 0.2 The scope bar (M2a2, built) · 0.4 Preview (M2, planned) · 0.6 Editor navigation (M1, built) · 0.3 Profile differences (M14, later) · 0.5 The Scene view (M1, built) · 0.7 Unity's developer chrome (M1, built) · 0.8 The assistant's panel (M14, later)
-- **1 · App**: 1.1 Profiles (M2a2, built) · 1.2 Design system (M2.0, built) [1.2.1 Looks (M2.0, built) · 1.2.2 Tokens (M2.0, built) · 1.2.3 Primitives (M2.0, built) · 1.2.4 Components (M2.0, built) · 1.2.5 Motion (M2.0, built) · 1.2.6 Lab tools (none, LAB)] · 1.3 Screens (M2.0, built (part)) [1.3.1 Actions (M2.0, built) · 1.3.2 Start and first run (M2a, built (part)) · 1.3.3 Settings and You (M2.0 · M2, built (part)) · 1.3.4 Main AR screen (M2, planned) · 1.3.6 Explore and Today's city (M2 · M9, planned) · 1.3.7 Find (M10, built (part))] · 1.4 Sound and haptics (M2, built (part)) · 1.5 Policy (M2, built (part)) · 1.6 On every wall (M14, later) · 1.7 Feedback (M2 · M13, built) · 1.8 Together (M8, planned) · 1.9 After the visit (M11, planned) [1.9.1 What next? (M11, planned) · 1.9.2 Capture and share (M11, planned) · 1.9.3 Album (M11, planned)]
+- **1 · App**: 1.1 Profiles (M2a2, built) · 1.2 Design system (M2.0, built) [1.2.1 Looks (M2.0, built) · 1.2.2 Tokens (M2.0, built) · 1.2.3 Primitives (M2.0, built) · 1.2.4 Components (M2.0, built) · 1.2.5 Motion (M2.0, built) · 1.2.6 Lab tools (none, LAB)] · 1.3 Screens (M2.0, built (part)) [1.3.1 Actions (M2.0, built) · 1.3.2 Start and first run (M2a, built (part)) · 1.3.3 Settings and You (M2.0 · M2, built (part)) · 1.3.4 Main AR screen (M2, built (part)) · 1.3.6 Explore and Today's city (M2 · M9, planned) · 1.3.7 Find (M10, built (part))] · 1.4 Sound and haptics (M2, built (part)) · 1.5 Policy (M2, built (part)) · 1.6 On every wall (M14, later) · 1.7 Feedback (M2 · M13, built) · 1.8 Together (M8, planned) · 1.9 After the visit (M11, planned) [1.9.1 What next? (M11, planned) · 1.9.2 Capture and share (M11, planned) · 1.9.3 Album (M11, planned)]
 - **2 · Marker Config**: 2.1 Categories (M3, built) · 2.2 Hierarchy Levels (M3, built (part)) · 2.3 Labels and tags (M3, built (part)) · 2.4 Markers (M3, built (part)) · 2.5 Orientation · LOD · Zoom · Displacement (M3, built) · 2.7 On tap (M3, planned)
 - **3 · Places**: 3.1 The wall (M3, built (part)) [3.1.1 Identity and theme (M3, planned) · 3.1.2 Tracking (M3, planned) · 3.1.3 Standing (M3, planned) · 3.1.4 The wall's time (M4, built) · 3.1.5 On the wall (M3, planned) · 3.1.6 Questions (M7, planned) · 3.1.7 Georeference (M9, planned)] · 3.2 A zone (M3, planned) · 3.3 A POI (M3, built (part)) [3.3.1 Identity (M3, planned) · 3.3.2 Position and shape (M3, planned) · 3.3.3 Marker look (M3, planned) · 3.3.4 Media (M3, planned) · 3.3.5 On the wall (M3, planned) · 3.3.6 Card (M3 · M6 · M12, planned) · 3.3.7 Guide script (M5, planned)]
 - **4 · Detail Card**: 4.1 Card (M1 · M12, built (part)) · 4.2 Sections (M1 · M12, built) · 4.3 Blocks (M1 · M12, built (part)) · 4.4 Motion and card effects (M12, planned) · 4.5 Templates (M1 · M12, built (part)) · 4.6 Card Controls (M1 · M2.0 · M12, built) · 4.7 See it as (M12, planned) · 4.8 Test (none, LAB)
@@ -216,7 +216,7 @@ One strip at the top of the Editor, folded by default (its state remembered): Al
 | Wall | decided | `LAB` | `tools:preview` | Which wall the phone stands at (the Lab's walls). Unity: the demo-wall pick and an XR Simulation environment. |
 | Long wall · Real length **LAB** | decided |  | `tools:preview-lab` | The long wall (six copies of the picture, 12 places) and the wall at its real length. |
 | Today is · The hour | decided | `LAB` | `tools:preview` | The hour the phone takes as now, and +2 min on a route's clock. Unity: our clock override. |
-| The phone and network stand-ins | decided | `LAB` | `tools:preview` | The network: normal, mobile data, slow, offline. Unity: our simulated network. |
+| The phone and network stand-ins | decided | `LAB` | `tools:preview` | The network: normal, mobile data, slow, offline. Unity: our simulated network. Unity: the dev panel's Network section. |
 | Add a phone · Add the big screen **LAB** | decided | `LAB` | `tools:preview-lab` | Several phones in one page: a second phone and the museum's big screen (a follower with no camera). |
 | Crowd in front **LAB** | decided | `LAB` | `tools:preview-lab` | Developer-only: the next stop blocked. |
 | The moves' help (read only) **LAB** | decided | `LAB` | `tools:preview-lab` | "?": drag pans, wheel or pinch zooms, Alt+drag turns, Shift+wheel tilts, arrows pan, Ctrl+arrows turn. |
@@ -511,7 +511,7 @@ A part one screen alone uses stays on that screen's node (1.3); the card's own p
 
 Each screen's options sit inside the element they configure. On tap also defines its looks [D].
 
-- **Scope:** App · **Owner:** Screens and the phone · **Status:** decided · **Block:** M2.0 · **Shown:** built (part) 5 of 20
+- **Scope:** App · **Owner:** Screens and the phone · **Status:** decided · **Block:** M2.0 · **Shown:** built (part) 6 of 20
 - **Unity:** Runtime/UI/Screen (UI Toolkit screens)
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
 - **Never owns:** the first run's options (→ 1.1, 8.2, 8.1); the mascot's look and tips (→ 7.1, 7.4); tag looks (→ 2.3); the finding parts (→ 1.3.7); the Mini player itself (→ 4.1); the medals (→ 6.2); what an entry opens (→ Experiences, Places)
@@ -602,7 +602,7 @@ One registry: a domain registers its actions; every item list picks from it by s
 
 *the wall in the camera: the action bar, pointers, the hint, the strip, the zoom*
 
-- **Scope:** App · **Owner:** Screens and the phone · **Status:** decided · **Block:** M2 · **Shown:** planned
+- **Scope:** App · **Owner:** Screens and the phone · **Status:** decided · **Block:** M2 · **Shown:** built (part) 1 of 2
 - **Data:** `D.app.main`, `D.app.pointing`
 - **Parts, in order:** `ap:main` Main AR screen · `ap:bar` The action bar
 - **Unity:** Runtime/UI/Screen (UI Toolkit screens)
@@ -611,6 +611,7 @@ One registry: a domain registers its actions; every item list picks from it by s
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
 | Hint when the wall is out of view | decided | `D.app.main` | `ap:main` | The tracking hint. |
+| A phone without AR | decided | `D.app.main.noAR` | `ap:main` | A phone that cannot run AR (or a visitor who prefers not to) opens on The flat wall (the wall's flat copy, moved by a finger, every marker, card, tour and story as offline; a small mark says so) or Explore (the list, as with no camera). *field app.screens:main.noAR; options The flat wall · Explore; default "flat".* |
 | Zoom buttons → global.orientation-lod-zoom-displacement | decided |  | `ap:main` | Reference: whether the zoom buttons show is the wall's (2.5 › Zoom). *Note: The Lab keeps it in D.app.main; Unity stores it per wall (zoom_settings.show_ui_buttons).* |
 | Action bar › Buttons (item list) | decided | `D.app.main.buttons.items` | `ap:main` | The bar's buttons, left to right: each an action from the registry, its icon and words, On/Off (it replaces the five Button n picks). *Item list: actions (ACTION registry), scope app, at most 5.* *default null.* *Note: Default items: explore, menu, you.* |
 | **Action bar › Fill · Labels · Shape** | decided |  | `ap:bar` | The bar's per-use props of the Navigation bar (1.2.4): fill, labels, shape. |
@@ -713,9 +714,9 @@ A Cue is a named haptic plus a sound that a game, a card, a screen or an On-tap 
 
 No lower owner on purpose: a wall may only be quieter, never louder (its quieter overrides are 3.1.1's).
 
-- **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** M2 · **Shown:** built (part) 1 of 6
+- **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** M2 · **Shown:** built (part) 2 of 6
 - **Data:** `D.app.effectPolicy`, `D.app.offline`, `D.app.packs`
-- **Parts, in order:** `pol:fx` What plays at once · `pol:comfort` Comfort · `s1c` Sound · `pol:net` Without a network · `pol:packs` Packs and Wi-Fi · `pol:perf` Performance
+- **Parts, in order:** `pol:fx` What plays at once · `pol:comfort` Comfort · `s1c` Sound · `pol:net` Without a network (M2a4) · `pol:packs` Packs and Wi-Fi · `pol:perf` Performance
 - **Unity:** EffectDirector, EffectGateRule
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
 - **Never owns:** a wall's budget and quieter overrides (→ 3.1.1, 3.1.5); the mix (→ 1.4); the packs (→ 5.5); a tour's look of the rest of the wall (→ 7.2 In the world)
@@ -741,7 +742,9 @@ No lower owner on purpose: a wall may only be quieter, never louder (its quieter
 | › When earbuds disconnect | decided | `D.app.audio.earbuds` | `s1c` | Pause (the phones' own convention) or keep playing on the speaker. *options Pause · Keep playing on the speaker; default "pause".* |
 | › With the screen locked | decided | `D.app.audio.lockScreen` | `s1c` | Pause, or keep playing so a walking visitor listens with the phone in a pocket. *options Pause · Keep playing; default "pause".* |
 | **Without a network** | decided | `D.app.offline` | `pol:net` | The notice (Tell the visitor: Banner, then a mark · A mark only) and A slow network waits (D.app.offline.notice, .slowWait), then one read-only row per feature's form. |
-| › Each feature without a network (read only) | decided |  |  | One row per form, from OfflineFormRegistry (each domain registers its own: the wall, the tours, You, Ask, a live voice, what is sent, links, the pack): its form on Mobile data, Slow and Offline, and the screens it shows on. |
+| › Tell the visitor | decided | `D.app.offline.notice` | `pol:net` | When the network drops: a slim banner over the wall (You're offline, what still works, OK), folded after the slow network's seconds to a small Offline mark under the search; the mark opens it again. A mark only: just the mark. When the network is back: Back online, and what waited is sent. *field app.policy:offline.notice; options Banner, then a mark · A mark only; default "banner".* |
+| › A slow network waits | decided | `D.app.offline.slowWait` | `pol:net` | Seconds a live request (an answer, a live voice) waits on a slow network before it takes its offline form. *field app.policy:offline.slowWait; range 3-15 s; default 6.* |
+| › Each feature without a network (read only) | decided |  | `pol:net` | One row per form, from OfflineFormRegistry (each domain registers its own: the wall, the tours, You, Ask, a live voice, what is sent, links, the pack): its form on Mobile data, Slow and Offline, and the screens it shows on. *source OfflineFormRegistry.* |
 | The second reviewer | later · M14 |  | `pol:fx` | Off; On for institutions. |
 | The pack tier budgets and the Wi-Fi rule → library.packs | decided |  | `pol:packs` | Reference: the packs' tiers, budgets and the Wi-Fi rule are 5.5 Packs'. |
 | Social switches and moderation | later · M14 |  | `pol:fx` | For shared moments and visitor content (visitor content is never Media). |
@@ -1060,6 +1063,10 @@ The wall's item opens on its sections 3.1.1-3.1.6, collapsed.
 - **Unity:** WallConfigData, ImmersalWallTracker
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
 - **Note (for the developer):** Split into numbered sections like a POI (P4).
+
+| Row | Status | Data | Part | What it is |
+|---|---|---|---|---|
+| This wall's words → words.texts-check | decided | `D.wall.words` |  | The words this wall says its own way (its Start lines, its welcome): each is edited where it shows, on its element's Aa row marked “this wall's”, and Undo gives back the app's word. 8.3 Texts check lists them with every other visitor word. |
 
 ##### 3.1.1 · Identity and theme [I]
 

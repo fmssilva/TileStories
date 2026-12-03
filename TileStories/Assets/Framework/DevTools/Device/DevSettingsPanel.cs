@@ -12,6 +12,9 @@ namespace TileStories.DevTools
     //   - Study (the researcher's controls): the session id and the version stamp, the consent (Yes starts a session and its file, No
     //     writes nothing), Adaptive On / Off (recorded on every event), New visitor (one confirm: Start again / Cancel) and Export
     //     sessions (the session files handed to the device's share sheet).
+    //   - Network: the phone's reading, the stand-in (Phone's own, Wi-Fi, Mobile data, Slow, Offline: AppNetwork.Service.StandIn), the
+    //     notice now and its tap (OK / the mark), what waits to be sent.
+    //   - Logs: one switch per LogDomain (DevLog.Enabled: the detail lines, off by default).
     //   - Ask's Anthropic API key, pasted once and kept in the device's secure storage (DeviceSecrets); the field never shows a
     //     stored key and the panel never logs one; Remove forgets it.
     //   - Play the tour's first step (the walking skeleton's voiced step, TourStepVoice, until the hero's tour button is built).
@@ -25,6 +28,7 @@ namespace TileStories.DevTools
         private readonly ISessionExport _export;
         private readonly Func<StudySession> _session;
         private readonly Func<IReadOnlyList<string>> _newVisitor;
+        private readonly Func<NetworkService> _network;
         private readonly ScrollView _scroll;
         private readonly TextField _keyField;
         private readonly Label _status;
@@ -53,10 +57,27 @@ namespace TileStories.DevTools
         public Button CancelButton { get; }
         public Button ExportButton { get; }
 
-        // secrets: where the Ask key goes. export, session, newVisitor: the app's own unless a test hands its own
-        public DevSettingsPanel(ISecretStore secrets, ISessionExport export = null, Func<StudySession> session = null,
-            Func<IReadOnlyList<string>> newVisitor = null)
+        // The Network section's parts: the phone's reading, the stand-in's five buttons (Phone's own first), the notice and its tap,
+        // the outbox's waiting count
+        private static readonly (string Label, NetState? State)[] StandIns =
         {
+            ("Phone's own", null), ("Wi-Fi", NetState.Wifi), ("Mobile data", NetState.Mobile), ("Slow", NetState.Slow), ("Offline", NetState.Offline),
+        };
+        public Label PhoneLine { get; }
+        public Label NoticeLine { get; }
+        public Label OutboxLine { get; }
+        public Button TapButton { get; }
+        public List<Button> StandInButtons { get; } = new List<Button>();
+
+        // The Logs section: one switch per LogDomain (DevLog.Enabled) and the line naming the ones on
+        public Dictionary<LogDomain, Button> LogButtons { get; } = new Dictionary<LogDomain, Button>();
+        public Label LogsLine { get; }
+
+        // secrets: where the Ask key goes. export, session, newVisitor, network: the app's own unless a test hands its own
+        public DevSettingsPanel(ISecretStore secrets, ISessionExport export = null, Func<StudySession> session = null,
+            Func<IReadOnlyList<string>> newVisitor = null, Func<NetworkService> network = null)
+        {
+            _network = network ?? (() => AppNetwork.Service);
             _secrets = secrets;
             _export = export ?? SessionExports.Open();
             _session = session ?? (() => AppMetrics.Session);
@@ -135,6 +156,60 @@ namespace TileStories.DevTools
             StudyStatus.style.marginTop = 8;
             Add(StudyStatus);
 
+            // ---- Network ----
+            Add(Section("Network"));
+            PhoneLine = Text("", 15, FontStyle.Normal, Color.white);
+            PhoneLine.name = "net-phone";
+            Add(PhoneLine);
+            Add(Text("Stand-in (overrides the phone's reading, never the rule):", 12, FontStyle.Normal, Dim));
+            var standIn = Row("net-stand-in", 6);
+            standIn.style.flexWrap = Wrap.Wrap;
+            foreach (var (label, state) in StandIns)
+            {
+                var button = Action(label, "net-stand-in-" + (state.HasValue ? state.Value.ToString().ToLowerInvariant() : "phone"), () => SetStandIn(state));
+                button.style.flexBasis = new Length(30, LengthUnit.Percent);
+                button.style.minWidth = 80;
+                button.style.marginTop = 4;
+                standIn.Add(button);
+                StandInButtons.Add(button);
+            }
+            Add(standIn);
+            var notice = Row("net-notice", 10);
+            NoticeLine = RowLabel("net-notice-line");
+            notice.Add(NoticeLine);
+            TapButton = Action("Tap (OK / mark)", "net-tap", TapNotice);
+            notice.Add(TapButton);
+            Add(notice);
+            Add(Text("The notice: None · Banner · Mark · Back online. Its look is M2a6's.", 12, FontStyle.Normal, Dim));
+            OutboxLine = Text("", 15, FontStyle.Normal, Color.white);
+            OutboxLine.name = "net-outbox";
+            OutboxLine.style.marginTop = 8;
+            Add(OutboxLine);
+
+            // ---- Logs ----
+            Add(Section("Logs"));
+            Add(Text("Detail lines per domain (adb logcat -s TileStories). Off by default; summaries, warnings and errors always show.", 12,
+                FontStyle.Normal, Dim));
+            var logs = Row("logs-domains", 6);
+            logs.style.flexWrap = Wrap.Wrap;
+            foreach (LogDomain domain in Enum.GetValues(typeof(LogDomain)))
+            {
+                if (domain == LogDomain.None) continue;
+                var button = Action(domain == LogDomain.Lod ? "LOD" : domain.ToString(), "logs-" + domain.ToString().ToLowerInvariant(), () => ToggleLog(domain));
+                button.style.flexBasis = new Length(30, LengthUnit.Percent);
+                button.style.minWidth = 80;
+                button.style.marginTop = 4;
+                logs.Add(button);
+                LogButtons[domain] = button;
+            }
+            Add(logs);
+            LogsLine = Text("", 13, FontStyle.Normal, Color.white);
+            LogsLine.name = "logs-line";
+            LogsLine.style.marginTop = 6;
+            Add(LogsLine);
+            // - the notice's timers move it while the panel is open
+            schedule.Execute(RefreshNetwork).Every(250);
+
             // ---- Ask ----
             Add(Section("Ask: Anthropic API key"));
             Add(Text("Kept encrypted in this device's keystore, never in the build, git or a log. Unused until the guide's Ask.", 12,
@@ -164,6 +239,7 @@ namespace TileStories.DevTools
             Add(TourStepButton);
             ShowConfirm(false);
             Refresh();
+            RefreshNetwork();
         }
 
         // The room below the panel's top, less a margin: its tallest
@@ -255,6 +331,57 @@ namespace TileStories.DevTools
             Mark(AdaptiveOffButton, !session.Adaptation);
         }
 
+        // ---- Network and Logs ----
+
+        // The stand-in for the phone's network (null: the phone's own); the rule follows it at once
+        public void SetStandIn(NetState? state)
+        {
+            var network = _network();
+            if (network == null) return;
+            network.StandIn = state;
+            RefreshNetwork();
+        }
+
+        // The notice's tap: OK folds the banner to the mark, the mark opens the banner again
+        public void TapNotice()
+        {
+            _network()?.Tap();
+            RefreshNetwork();
+        }
+
+        // One domain's detail lines on or off
+        public void ToggleLog(LogDomain domain)
+        {
+            DevLog.Enabled ^= domain;
+            RefreshNetwork();
+        }
+
+        // The network, the notice, the outbox and the log switches as they are now
+        public void RefreshNetwork()
+        {
+            var network = _network();
+            PhoneLine.text = network == null ? "The phone: no network service"
+                : "The phone: " + NetName(network.Phone) + (network.StandIn.HasValue ? "\nNow: " + NetName(network.State) + " (stand-in)" : "");
+            NoticeLine.text = "Notice: " + (network == null ? "None" : NoticeName(network.Notice));
+            for (int i = 0; i < StandIns.Length; i++) Mark(StandInButtons[i], network != null && network.StandIn == StandIns[i].State);
+            var outbox = AppNetwork.Outbox;
+            OutboxLine.text = "Waiting to send: " + (outbox != null ? outbox.Waiting.Count : 0);
+            var on = new List<string>();
+            foreach (var pair in LogButtons)
+            {
+                bool lit = DevLog.IsOn(pair.Key);
+                Mark(pair.Value, lit);
+                if (lit) on.Add(pair.Value.text);
+            }
+            LogsLine.text = "Detail on: " + (on.Count == 0 ? "none" : string.Join(", ", on));
+        }
+
+        private static string NetName(NetState state) =>
+            state == NetState.Wifi ? "Wi-Fi" : state == NetState.Mobile ? "Mobile data" : state == NetState.Slow ? "Slow" : "Offline";
+
+        private static string NoticeName(NetNotice notice) =>
+            notice == NetNotice.Banner ? "Banner" : notice == NetNotice.Mark ? "Mark" : notice == NetNotice.Back ? "Back online" : "None";
+
         // ---- Guide and Ask ----
 
         // Close the panel and say the tour's first step (the scene's TourStepVoice); a scene without one says so
@@ -334,13 +461,14 @@ namespace TileStories.DevTools
             return button;
         }
 
-        // The picked option of a pair: a brighter edge (never colour alone: the line beside it says the value in words)
+        // The picked option: a thicker bright edge and a bold label (never colour alone; the line beside it says the value in words)
         private static void Mark(Button button, bool picked)
         {
-            float w = picked ? 2f : 0f;
+            float w = picked ? 3f : 0f;
             button.style.borderTopWidth = w; button.style.borderBottomWidth = w; button.style.borderLeftWidth = w; button.style.borderRightWidth = w;
             var c = picked ? Good : Color.clear;
             button.style.borderTopColor = c; button.style.borderBottomColor = c; button.style.borderLeftColor = c; button.style.borderRightColor = c;
+            button.style.unityFontStyleAndWeight = picked ? FontStyle.Bold : FontStyle.Normal;
         }
 
         private static void SetRadius(VisualElement e, float r)

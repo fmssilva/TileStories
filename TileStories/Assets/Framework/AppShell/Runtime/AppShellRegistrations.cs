@@ -17,6 +17,10 @@ namespace TileStories.AppShell
         public static readonly WallDocumentFamily<AppScreensSettings> Screens =
             new WallDocumentFamily<AppScreensSettings>("app.screens", "app/screens.json", 1, Owner, WallDocumentScope.App);
 
+        // App > 1.5 Policy: Apps/<Wall>/Data/app/policy.json (without a network; the packs and the Wi-Fi rule)
+        public static readonly WallDocumentFamily<PolicySettings> Policy =
+            new WallDocumentFamily<PolicySettings>("app.policy", "app/policy.json", 1, "Services", WallDocumentScope.App);
+
         private const string Owner = "AppShell";
 
         // Register the app's families
@@ -24,7 +28,12 @@ namespace TileStories.AppShell
         {
             families.Add(Profiles);
             families.Add(Screens);
+            families.Add(Policy);
         }
+
+        // You without a network: My list, the album, Settings work the same (App > 1.5 > Without a network)
+        public static void Register(OfflineFormRegistry forms) =>
+            forms.Define(new OfflineForm("you", "My list, the album, Settings", Owner, new[] { "you", "album", "settings" }));
 
         // AppShell's own screens: Start, the wall's screen, Explore, You (the other screens join with their owners' blocks)
         public static void Register(ScreenRegistry screens)

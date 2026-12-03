@@ -93,6 +93,31 @@ namespace TileStories.Editor.Tests
             CollectionAssert.IsEmpty(missing, "a domain registers metric events AppMetricEvents.Build never calls: add its Register line there");
         }
 
+        private static IEnumerable<string> FormIds(OfflineFormRegistry r) => r.All.Select(f => f.Id);
+
+        [Test]
+        public void EveryDomainsOfflineForms_AreInAppOfflineFormsBuild()
+        {
+            var registers = Registers<OfflineFormRegistry>(SourceRoots.RuntimeAssemblies(), "Registrations");
+            CollectionAssert.IsSubsetOf(new[] { "WallRegistrations", "CardRegistrations", "GuideRegistrations", "ServicesRegistrations", "AppShellRegistrations" },
+                registers.Select(r => r.Owner).ToList(), "precondition: the five owners' registrations were found");
+            var missing = NotComposed(registers, () => new OfflineFormRegistry(), FormIds, FormIds(AppOfflineForms.Build()));
+            CollectionAssert.IsEmpty(missing, "a domain registers an offline form AppOfflineForms.Build never calls: add its Register line there");
+        }
+
+        // A handed-in form nobody composes is named; the card's own is composed
+        [Test]
+        public void APlantedOfflineFormNobodyComposes_Fails()
+        {
+            var planted = new List<(string, Action<OfflineFormRegistry>)>
+            {
+                ("CardRegistrations", r => TileStories.Card.CardRegistrations.Register(r)),
+                ("GeoRegistrations", r => r.Define(new OfflineForm("geo", "The map", "Geo", new[] { "main" }, offline: "The last map seen"))),
+            };
+            CollectionAssert.AreEqual(new[] { "GeoRegistrations: geo" },
+                NotComposed(planted, () => new OfflineFormRegistry(), FormIds, FormIds(AppOfflineForms.Build())));
+        }
+
         private sealed class PlantedRecord { }
 
         // A handed-in document family nobody composes is named; the app's own (app/profiles.json) is composed

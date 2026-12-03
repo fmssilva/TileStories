@@ -134,6 +134,7 @@ namespace TileStories.AppShell
                 // - a scene loaded on the wall never keeps an entry page a launch before it left (the host outlives scenes)
                 ClearPages();
                 if (router.View == "") router.Go(RouterRule.Main, RouterRule.Closed, true);
+                if (router.View == RouterRule.Main) AppVisitHost.WallShows();
                 return;
             }
             _launched = true;
@@ -234,6 +235,7 @@ namespace TileStories.AppShell
             {
                 _state.StartTimer = false;
                 AppScreens.Router.Go(RouterRule.Main, RouterRule.Closed, true);
+                AppVisitHost.WallShows();
                 return;
             }
             bool first = _state.Visitor.Pages == null;
@@ -288,6 +290,9 @@ namespace TileStories.AppShell
             WriteMemory(DeviceStateStore.Current, _state.Visitor);
             Flush();
             ShowEntry();
+            // - the launch handed over (no page, no consent, the wall's screen): the wall's first showing starts the visit's clock
+            if (_state.Pages == null && !_state.ConsentShowing && AppScreens.Router != null && AppScreens.Router.View == RouterRule.Main)
+                AppVisitHost.WallShows();
         }
 
         // The entry page showing is the run's entry `Shown` (its id and index): a step of the same page redraws it in place
