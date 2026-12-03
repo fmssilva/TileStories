@@ -18,7 +18,7 @@ namespace TileStories.Editor
         // The four building damage levels with their icon keys and colours.
         // icon_key values match entries registered in IconLibrary.asset so the
         // editor table previews resolve to real sprites. color_hex is used
-        // directly as the badge background tint at runtime (BadgeCategoryPalette.Configure).
+        // directly as the badge background tint at runtime (BadgeCategoryPalette).
         public static List<BadgeCategoryEntry> Create()
         {
             return new List<BadgeCategoryEntry>

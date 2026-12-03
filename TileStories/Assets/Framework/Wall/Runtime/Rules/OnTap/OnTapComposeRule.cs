@@ -17,7 +17,7 @@ namespace TileStories.Wall
     //   - OptionWhy(part, key, plan, env): why the Editor greys an option ("" = it can be picked; the width ignored: it yields on its own).
     //   - Cascade(recipe, over, env): only a Body or Recipe pick moves other cells; each override that no longer works goes back to the
     //     recipe's (or the first that works), every move named.
-    //   - PlanFor(settings, style, mode, placeTapMarker, env, placeTap, levelTap): the cells read through ThemeCellRule; a place's recipe
+    //   - PlanFor(settings, styleRecipe, style, mode, placeTapMarker, env, placeTap, levelTap): the cells read through ThemeCellRule; a place's recipe
     //     over its level's over the app's; a place's marker pick wins.
     // The drawing is OnTapView's and OnTapLine's; the line's path is OnTapRouteRule's, the arc OnTapArcRule's, the hinge OnTapFacingRule's,
     // the idle OnTapIdleRule's, the bunch OnTapBunchRule's, the ramp OnTapScrimRule's, the depth OnTapDepthRule's.
@@ -165,19 +165,26 @@ namespace TileStories.Wall
         // The app's registries
         public static readonly TapComposeRegistry Registry = new TapComposeRegistry(Parts, Recipes);
 
-        // Each Style's default recipe (TAP_STYLE_RECIPE, R3 §0; round L3b: Premium opens Fan-out, Plaque stays a recipe)
-        public static readonly IReadOnlyDictionary<string, string> StyleRecipe = new Dictionary<string, string> { ["premium"] = "fan", ["playful"] = "balloon" };
+        // Each Style's default recipe is data: the theme's style option declares it as its own pick under this key (TAP_STYLE_RECIPE,
+        // R3 §0; round L3b: Premium opens Fan-out, Plaque stays a recipe), read like a theme knob's own (ThemeCellRule.KnobsOf)
+        public const string StyleRecipeKey = "onTapRecipe";
+
+        // Each style's own recipe, read from the theme's style options (a style that declares none: "")
+        public static IReadOnlyDictionary<string, string> StyleRecipeOf(ThemeTable table) =>
+            table == null ? new Dictionary<string, string>()
+            : table.Options("style").ToDictionary(s => s.Option, s => s.Own.TryGetValue(StyleRecipeKey, out var v) ? v : "");
 
         // The Recipe row: a design cell per Style x Mode, each style's own recipe (D.app.onTap.recipe)
-        public static readonly KnobDef RecipeDef = new KnobDef("recipe", "app.onTap.recipe", "Recipe", Recipes.Select(r => r.Key), StyleRecipe);
+        public static KnobDef RecipeDef(IReadOnlyDictionary<string, string> styleRecipe) =>
+            new KnobDef("recipe", "app.onTap.recipe", "Recipe", Recipes.Select(r => r.Key), styleRecipe);
 
         // A part's Compose row: a design cell per Style x Mode, "recipe" or one of its options (D.app.onTap.compose.<part>)
-        public static KnobDef ComposeDef(string part)
+        public static KnobDef ComposeDef(string part, IReadOnlyDictionary<string, string> styleRecipe)
         {
             var p = Registry.Part(part);
             return new KnobDef(part, "app.onTap.compose." + part, p?.Name ?? part,
                 new[] { FromRecipe }.Concat(p?.Options.Select(o => o.Key) ?? Enumerable.Empty<string>()),
-                StyleRecipe.Keys.ToDictionary(s => s, s => FromRecipe));
+                styleRecipe.Keys.ToDictionary(s => s, s => FromRecipe));
         }
 
         public static TapRecipe Recipe(string key) => Registry.Recipe(key);
@@ -322,22 +329,24 @@ namespace TileStories.Wall
         }
 
         // The recipe for a place on the phone's style and mode (tapRecipeOf): the place's own pick, else its level's, else the app's design
-        // cell (the cell, else the style's own); an unknown place or level pick is passed over
-        public static string RecipeOf(OnTapSettings settings, string style, string mode, string placeTap = "", string levelTap = "") =>
+        // cell (the cell, else the style's own: styleRecipe, StyleRecipeOf); an unknown place or level pick is passed over
+        public static string RecipeOf(OnTapSettings settings, IReadOnlyDictionary<string, string> styleRecipe, string style, string mode,
+            string placeTap = "", string levelTap = "") =>
             Recipe(placeTap) != null ? placeTap
             : Recipe(levelTap) != null ? levelTap
-            : ThemeCellRule.Resolve(RecipeDef, settings?.recipe, null, style, mode).Value;
+            : ThemeCellRule.Resolve(RecipeDef(styleRecipe), settings?.recipe, null, style, mode).Value;
 
         // The overrides now (tapOver): each part's cell other than "recipe" (an unknown option is passed on, so the resolver names it);
         // a place's own marker pick ("" = the wall's) wins over the cell
-        public static Dictionary<string, string> OverridesOf(OnTapSettings settings, string style, string mode, string placeTapMarker = "")
+        public static Dictionary<string, string> OverridesOf(OnTapSettings settings, IReadOnlyDictionary<string, string> styleRecipe, string style,
+            string mode, string placeTapMarker = "")
         {
             var over = new Dictionary<string, string>();
             foreach (var part in Order)
             {
                 var cells = settings?.compose?.FirstOrDefault(c => c != null && c.part == part)?.cells;
                 if (cells == null) continue;
-                var v = ThemeCellRule.Resolve(ComposeDef(part), cells, null, style, mode);
+                var v = ThemeCellRule.Resolve(ComposeDef(part, styleRecipe), cells, null, style, mode);
                 if (v.Value != FromRecipe && v.Value != "") over[part] = v.Value;
                 else if (v.Unknown != "") over[part] = v.Unknown;
             }
@@ -346,8 +355,9 @@ namespace TileStories.Wall
         }
 
         // The plan for a place on this phone now (tapPlanFor)
-        public static TapPlan PlanFor(OnTapSettings settings, string style, string mode, string placeTapMarker, TapEnv env, string placeTap = "", string levelTap = "") =>
-            Resolve(RecipeOf(settings, style, mode, placeTap, levelTap), OverridesOf(settings, style, mode, placeTapMarker), env);
+        public static TapPlan PlanFor(OnTapSettings settings, IReadOnlyDictionary<string, string> styleRecipe, string style, string mode,
+            string placeTapMarker, TapEnv env, string placeTap = "", string levelTap = "") =>
+            Resolve(RecipeOf(settings, styleRecipe, style, mode, placeTap, levelTap), OverridesOf(settings, styleRecipe, style, mode, placeTapMarker), env);
 
         // The place's marker while On tap is open (the Lab's world.placeMarker): the plan's Marker part applies only to a place with a model
         // or a region, while its float is open and not docked; else the marker shows as it is

@@ -11,7 +11,7 @@ namespace TileStories.AppShell
     // The project enters Play Mode without a domain reload (Enter Play Mode Options), so a static outlives the Play Mode session -- and
     // the test -- that set it. Each owner keeps its own reset (it knows its fresh value); this table only lists them, with the members
     // each one resets, and StaticStateGuardTests fails on a mutable static that is neither listed here nor allow-listed there.
-    // ResetAll drops event subscribers and the wall's configured palettes: call it with no wall scene loaded (before a load), never
+    // ResetAll drops event subscribers and session state: call it with no wall scene loaded (before a load), never
     // under a running wall. Nothing in the app calls it yet: the test fixtures that load the scene once per fixture will.
     public static class StaticState
     {
@@ -33,12 +33,7 @@ namespace TileStories.AppShell
         // Every owner of visit or session state, with its reset
         public static readonly IReadOnlyList<Entry> Entries = new[]
         {
-            // - the wall's marker palettes, configured from the wall's config at load
-            new Entry(typeof(CategoryPalette), CategoryPalette.ClearOverrides, "_colorOverrides", "_iconOverrides", "_declaredCategories"),
-            new Entry(typeof(BadgeCategoryPalette), BadgeCategoryPalette.Clear, "_definitions"),
-            new Entry(typeof(MarkerHierarchyResolver), MarkerHierarchyResolver.ResetToDefaults,
-                "_stylesByKey", "_levelIndexByKey", "_priorityByKey", "_facingModeOverrideByKey"),
-            new Entry(typeof(StatusRamp), StatusRamp.ResetToDefaults, "_activeLevels", "_activeLevelsByKey"),
+            // - a warn-once flag of the marker overlap resolver
             new Entry(typeof(MarkerOverlapResolver), MarkerOverlapResolver.ResetWarnings, "_warnedOnce"),
             // - what the visitor did: the selection, the zoom, the light / dark pick, a panorama following the sensor
             new Entry(typeof(SelectionEventBus), SelectionEventBus.ResetStaticState,

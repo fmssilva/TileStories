@@ -4,8 +4,8 @@ using TileStories.Data;
 
 namespace TileStories.Wall
 {
-    // Resolves optional badge taxonomy keys into badge icon/tint settings.
-    public static class BadgeCategoryPalette
+    // Resolves optional badge taxonomy keys into badge icon/tint settings: one wall's table (WallMarkerStyle.From).
+    public sealed class BadgeCategoryPalette
     {
         public readonly struct BadgeDefinition
         {
@@ -19,11 +19,11 @@ namespace TileStories.Wall
             }
         }
 
-        private static Dictionary<string, BadgeDefinition> _definitions;
+        private readonly Dictionary<string, BadgeDefinition> _definitions = new Dictionary<string, BadgeDefinition>();
 
-        public static void Configure(IEnumerable<BadgeCategoryEntry> entries)
+        // Build the wall's table; null or empty = no badge categories
+        public BadgeCategoryPalette(IEnumerable<BadgeCategoryEntry> entries)
         {
-            _definitions = new Dictionary<string, BadgeDefinition>();
             if (entries == null)
                 return;
 
@@ -43,15 +43,11 @@ namespace TileStories.Wall
             }
         }
 
-        public static void Clear()
-        {
-            _definitions = null;
-        }
-
-        public static bool TryResolve(string key, out BadgeDefinition definition)
+        // Resolve a badge category by key; false when the wall does not declare it
+        public bool TryResolve(string key, out BadgeDefinition definition)
         {
             definition = default;
-            if (string.IsNullOrWhiteSpace(key) || _definitions == null)
+            if (string.IsNullOrWhiteSpace(key))
                 return false;
 
             return _definitions.TryGetValue(key, out definition);

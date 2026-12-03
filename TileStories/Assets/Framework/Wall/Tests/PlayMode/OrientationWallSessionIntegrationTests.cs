@@ -49,8 +49,6 @@ namespace TileStories.Tests
             // change what an orientation test spawns (it adds a second camera on this test's render texture).
             _config.effect_defaults.preview = new EffectDefaults.EffectPreviewSettings();
 
-            CategoryPalette.Configure(_config.category_styles);
-            MarkerHierarchyResolver.Configure(_config.hierarchy_levels);
 
             foreach (var stray in GameObject.FindGameObjectsWithTag("MainCamera"))
                 Object.DestroyImmediate(stray);
@@ -68,7 +66,6 @@ namespace TileStories.Tests
         [UnityTearDown]
         public IEnumerator TearDown()
         {
-            MarkerHierarchyResolver.ResetToDefaults();
             if (_wsGO != null) Object.DestroyImmediate(_wsGO);
             if (_correctionAnchorGO != null) Object.DestroyImmediate(_correctionAnchorGO);
             if (_camGO != null)
@@ -155,7 +152,6 @@ namespace TileStories.Tests
             // shipped wall config authors this field yet since it is brand new.
             var overriddenLevel = _config.hierarchy_levels.First();
             overriddenLevel.facing_mode_override = "wall_fixed";
-            MarkerHierarchyResolver.Configure(_config.hierarchy_levels); // re-apply with the override
 
             var poiOnThatLevel = _config.pois.First(p => p.hierarchy_level_key == overriddenLevel.key);
 

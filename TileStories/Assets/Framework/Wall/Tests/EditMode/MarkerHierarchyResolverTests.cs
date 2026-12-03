@@ -16,7 +16,6 @@ namespace TileStories.Tests
         [SetUp]
         public void SetUp()
         {
-            MarkerHierarchyResolver.ResetToDefaults();
             _testLevels = new List<HierarchyLevelEntry>
             {
                 new HierarchyLevelEntry
@@ -57,20 +56,14 @@ namespace TileStories.Tests
             };
         }
 
-        [TearDown]
-        public void TearDown()
-        {
-            MarkerHierarchyResolver.ResetToDefaults();
-        }
-
         // Verify each configured level resolves to the exact expected HierarchyStyle
         // fields. Uses the SAME source data (§13 table) the production config will use.
         [Test]
         public void Configure_WithFiveLevels_ResolvesEachKeyExactly()
         {
-            MarkerHierarchyResolver.Configure(_testLevels);
+            var levels = new MarkerHierarchyResolver(_testLevels);
 
-            Assert.IsTrue(MarkerHierarchyResolver.TryResolveByKey("level_1", out var s1), "level_1 should resolve");
+            Assert.IsTrue(levels.TryResolveByKey("level_1", out var s1), "level_1 should resolve");
             Assert.AreEqual(20f, s1.SizeCm, "level_1 size");
             Assert.IsTrue(s1.ShowLabel, "level_1 show_label");
             Assert.AreEqual(MarkerEffectFlags.RippleDiscs | MarkerEffectFlags.HaloRing | MarkerEffectFlags.Pulse,
@@ -79,7 +72,7 @@ namespace TileStories.Tests
                         Assert.AreEqual(0f, s1.RevealDelaySeconds, "level_1 delay");
             Assert.AreEqual(0.5f, s1.RevealDurationSeconds, "level_1 duration");
 
-            Assert.IsTrue(MarkerHierarchyResolver.TryResolveByKey("level_2", out var s2), "level_2 should resolve");
+            Assert.IsTrue(levels.TryResolveByKey("level_2", out var s2), "level_2 should resolve");
             Assert.AreEqual(15f, s2.SizeCm, "level_2 size");
             Assert.IsFalse(s2.ShowLabel, "level_2 show_label");
             Assert.AreEqual(MarkerEffectFlags.RippleRings | MarkerEffectFlags.Pulse,
@@ -88,36 +81,35 @@ namespace TileStories.Tests
                         Assert.AreEqual(0.15f, s2.RevealDelaySeconds, "level_2 delay");
             Assert.AreEqual(0.4f, s2.RevealDurationSeconds, "level_2 duration");
 
-            Assert.IsTrue(MarkerHierarchyResolver.TryResolveByKey("level_3", out var s3), "level_3 should resolve");
+            Assert.IsTrue(levels.TryResolveByKey("level_3", out var s3), "level_3 should resolve");
             Assert.AreEqual(10f, s3.SizeCm, "level_3 size");
             Assert.AreEqual(MarkerEffectFlags.HaloDisc | MarkerEffectFlags.Pulse,
                 s3.EffectFlags, "level_3 effects");
                         Assert.AreEqual(0.3f, s3.RevealDelaySeconds, "level_3 delay");
             Assert.AreEqual(0.35f, s3.RevealDurationSeconds, "level_3 duration");
 
-            Assert.IsTrue(MarkerHierarchyResolver.TryResolveByKey("level_4", out var s4), "level_4 should resolve");
+            Assert.IsTrue(levels.TryResolveByKey("level_4", out var s4), "level_4 should resolve");
             Assert.AreEqual(5f, s4.SizeCm, "level_4 size");
             Assert.AreEqual(MarkerEffectFlags.Beacon | MarkerEffectFlags.Pulse,
                 s4.EffectFlags, "level_4 effects");
                         Assert.AreEqual(0.45f, s4.RevealDelaySeconds, "level_4 delay");
             Assert.AreEqual(0.3f, s4.RevealDurationSeconds, "level_4 duration");
 
-            Assert.IsTrue(MarkerHierarchyResolver.TryResolveByKey("level_5", out var s5), "level_5 should resolve");
+            Assert.IsTrue(levels.TryResolveByKey("level_5", out var s5), "level_5 should resolve");
             Assert.AreEqual(2f, s5.SizeCm, "level_5 size");
             Assert.AreEqual(MarkerEffectFlags.Pulse, s5.EffectFlags, "level_5 should only have Pulse");
                         Assert.AreEqual(0.6f, s5.RevealDelaySeconds, "level_5 delay");
             Assert.AreEqual(0.25f, s5.RevealDurationSeconds, "level_5 duration");
         }
 
-        // Empty Configure() must leave TryResolveByKey returning false and falling
+        // An empty table must leave TryResolveByKey returning false and falling
         // back to Fallback values -- the safe empty-state for walls with no hierarchy.
         [Test]
         public void Configure_WithEmptyList_FallsThroughToFallback()
         {
-            MarkerHierarchyResolver.ResetToDefaults();
-            MarkerHierarchyResolver.Configure(new List<HierarchyLevelEntry>());
+            var levels = new MarkerHierarchyResolver(new List<HierarchyLevelEntry>());
 
-            Assert.IsFalse(MarkerHierarchyResolver.TryResolveByKey("level_1", out var style));
+            Assert.IsFalse(levels.TryResolveByKey("level_1", out var style));
             Assert.AreEqual(MarkerHierarchyResolver.Fallback.SizeCm, style.SizeCm);
             Assert.AreEqual(MarkerHierarchyResolver.Fallback.ShowLabel, style.ShowLabel);
             Assert.AreEqual(MarkerHierarchyResolver.Fallback.EffectFlags, style.EffectFlags);
@@ -129,10 +121,9 @@ namespace TileStories.Tests
         [Test]
         public void Configure_WithNull_ReturnsFalseAndFallbackValues()
         {
-            MarkerHierarchyResolver.ResetToDefaults();
-            MarkerHierarchyResolver.Configure(null);
+            var levels = new MarkerHierarchyResolver(null);
 
-            Assert.IsFalse(MarkerHierarchyResolver.TryResolveByKey("anything", out var style));
+            Assert.IsFalse(levels.TryResolveByKey("anything", out var style));
             Assert.AreEqual(12f, style.SizeCm);
             Assert.AreEqual(MarkerEffectFlags.None, style.EffectFlags);
         }
@@ -140,23 +131,23 @@ namespace TileStories.Tests
         [Test]
         public void Configure_WithUnknownKey_ReturnsFalse()
         {
-            MarkerHierarchyResolver.Configure(_testLevels);
+            var levels = new MarkerHierarchyResolver(_testLevels);
 
-            Assert.IsFalse(MarkerHierarchyResolver.TryResolveByKey("not_a_real_level", out _));
-            Assert.IsFalse(MarkerHierarchyResolver.TryResolveByKey("", out _));
-            Assert.IsFalse(MarkerHierarchyResolver.TryResolveByKey(null, out _));
+            Assert.IsFalse(levels.TryResolveByKey("not_a_real_level", out _));
+            Assert.IsFalse(levels.TryResolveByKey("", out _));
+            Assert.IsFalse(levels.TryResolveByKey(null, out _));
         }
 
-        // ResetToDefaults must clear all previously configured state so the resolver
-        // returns to a clean empty state (critical for test isolation).
+        // Each wall's table is its own: a second table never sees the first's keys, and building it changes nothing in the first
         [Test]
-        public void ResetToDefaults_AfterConfigure_ClearsAllKeys()
+        public void ASecondTable_NeverSeesTheFirstsKeys()
         {
-            MarkerHierarchyResolver.Configure(_testLevels);
-            Assert.IsTrue(MarkerHierarchyResolver.TryResolveByKey("level_1", out _));
+            var levels = new MarkerHierarchyResolver(_testLevels);
+            Assert.IsTrue(levels.TryResolveByKey("level_1", out _));
 
-            MarkerHierarchyResolver.ResetToDefaults();
-            Assert.IsFalse(MarkerHierarchyResolver.TryResolveByKey("level_1", out _));
+            var other = new MarkerHierarchyResolver(null);
+            Assert.IsFalse(other.TryResolveByKey("level_1", out _));
+            Assert.IsTrue(levels.TryResolveByKey("level_1", out _), "the first table is untouched");
         }
 
         // The Fallback must have the exact contract documented: 12cm, no label,
@@ -183,11 +174,11 @@ namespace TileStories.Tests
                 new HierarchyLevelEntry { key = "level_2", priority = 1 },
                 new HierarchyLevelEntry { key = "level_3", priority = 3 },
             };
-            MarkerHierarchyResolver.Configure(entries);
+            var levels = new MarkerHierarchyResolver(entries);
 
-            Assert.AreEqual(5, MarkerHierarchyResolver.GetLevelPriority("level_1"));
-            Assert.AreEqual(1, MarkerHierarchyResolver.GetLevelPriority("level_2"));
-            Assert.AreEqual(3, MarkerHierarchyResolver.GetLevelPriority("level_3"));
+            Assert.AreEqual(5, levels.GetLevelPriority("level_1"));
+            Assert.AreEqual(1, levels.GetLevelPriority("level_2"));
+            Assert.AreEqual(3, levels.GetLevelPriority("level_3"));
         }
 
         // unset (<= 0 / absent) falls back to the 1-based row index: row 1 -> priority 1.
@@ -202,25 +193,25 @@ namespace TileStories.Tests
                 new HierarchyLevelEntry { key = "level_4" },
                 new HierarchyLevelEntry { key = "level_5" },
             };
-            MarkerHierarchyResolver.Configure(entries);
+            var levels = new MarkerHierarchyResolver(entries);
 
-            Assert.AreEqual(1, MarkerHierarchyResolver.GetLevelPriority("level_1"));
-            Assert.AreEqual(2, MarkerHierarchyResolver.GetLevelPriority("level_2"));
-            Assert.AreEqual(3, MarkerHierarchyResolver.GetLevelPriority("level_3"));
-            Assert.AreEqual(4, MarkerHierarchyResolver.GetLevelPriority("level_4"));
-            Assert.AreEqual(5, MarkerHierarchyResolver.GetLevelPriority("level_5"));
+            Assert.AreEqual(1, levels.GetLevelPriority("level_1"));
+            Assert.AreEqual(2, levels.GetLevelPriority("level_2"));
+            Assert.AreEqual(3, levels.GetLevelPriority("level_3"));
+            Assert.AreEqual(4, levels.GetLevelPriority("level_4"));
+            Assert.AreEqual(5, levels.GetLevelPriority("level_5"));
         }
 
         // unknown / blank / null keys have no ranking -> sort to the bottom (MaxValue).
         [Test]
         public void GetLevelPriority_UnknownKey_ReturnsMaxValue()
         {
-            MarkerHierarchyResolver.Configure(_testLevels);
+            var levels = new MarkerHierarchyResolver(_testLevels);
 
-            Assert.AreEqual(int.MaxValue, MarkerHierarchyResolver.GetLevelPriority("not_a_real_level"));
-            Assert.AreEqual(int.MaxValue, MarkerHierarchyResolver.GetLevelPriority(""));
-            Assert.AreEqual(int.MaxValue, MarkerHierarchyResolver.GetLevelPriority(null));
-            Assert.IsFalse(MarkerHierarchyResolver.TryResolvePriority("not_a_real_level", out _));
+            Assert.AreEqual(int.MaxValue, levels.GetLevelPriority("not_a_real_level"));
+            Assert.AreEqual(int.MaxValue, levels.GetLevelPriority(""));
+            Assert.AreEqual(int.MaxValue, levels.GetLevelPriority(null));
+            Assert.IsFalse(levels.TryResolvePriority("not_a_real_level", out _));
         }
 
         // duplicate priorities are legal -- a priority is a tie-break bucket, not an identity key.
@@ -232,23 +223,23 @@ namespace TileStories.Tests
                 new HierarchyLevelEntry { key = "level_1", priority = 1 },
                 new HierarchyLevelEntry { key = "level_2", priority = 1 },
             };
-            Assert.DoesNotThrow(() => MarkerHierarchyResolver.Configure(entries));
-            Assert.AreEqual(1, MarkerHierarchyResolver.GetLevelPriority("level_1"));
-            Assert.AreEqual(1, MarkerHierarchyResolver.GetLevelPriority("level_2"));
+            MarkerHierarchyResolver levels = null;
+            Assert.DoesNotThrow(() => levels = new MarkerHierarchyResolver(entries));
+            Assert.AreEqual(1, levels.GetLevelPriority("level_1"));
+            Assert.AreEqual(1, levels.GetLevelPriority("level_2"));
         }
 
         // empty / null table -> every key returns MaxValue (lowest possible sort rank).
         [Test]
         public void GetLevelPriority_EmptyAndNullTable_ReturnsMaxValue()
         {
-            MarkerHierarchyResolver.Configure(new List<HierarchyLevelEntry>());
-            Assert.AreEqual(int.MaxValue, MarkerHierarchyResolver.GetLevelPriority("level_1"));
-            Assert.IsFalse(MarkerHierarchyResolver.TryResolvePriority("level_1", out _));
+            var levels = new MarkerHierarchyResolver(new List<HierarchyLevelEntry>());
+            Assert.AreEqual(int.MaxValue, levels.GetLevelPriority("level_1"));
+            Assert.IsFalse(levels.TryResolvePriority("level_1", out _));
 
-            MarkerHierarchyResolver.ResetToDefaults();
-            MarkerHierarchyResolver.Configure(null);
-            Assert.AreEqual(int.MaxValue, MarkerHierarchyResolver.GetLevelPriority("level_1"));
-            Assert.IsFalse(MarkerHierarchyResolver.TryResolvePriority("level_1", out _));
+            levels = new MarkerHierarchyResolver(null);
+            Assert.AreEqual(int.MaxValue, levels.GetLevelPriority("level_1"));
+            Assert.IsFalse(levels.TryResolvePriority("level_1", out _));
         }
 
         // Marker Label Style (_2.0_Labels_And_Fonts_Design.md section 4): an overriding level's
@@ -267,9 +258,9 @@ namespace TileStories.Tests
                     label_font_key = "roboto_bold",
                 },
             };
-            MarkerHierarchyResolver.Configure(entries);
+            var levels = new MarkerHierarchyResolver(entries);
 
-            Assert.IsTrue(MarkerHierarchyResolver.TryResolveByKey("level_1", out var style));
+            Assert.IsTrue(levels.TryResolveByKey("level_1", out var style));
             Assert.IsTrue(style.OverridesLabelStyle);
             Assert.AreEqual(0.2f, style.LabelGapRatio, "gap");
             Assert.AreEqual(0.4f, style.LabelFontSizeRatio, "font size");
@@ -282,9 +273,9 @@ namespace TileStories.Tests
         public void Configure_WithoutLabelStyleOverride_DoesNotOverride()
         {
             var entries = new List<HierarchyLevelEntry> { new HierarchyLevelEntry { key = "level_1" } };
-            MarkerHierarchyResolver.Configure(entries);
+            var levels = new MarkerHierarchyResolver(entries);
 
-            Assert.IsTrue(MarkerHierarchyResolver.TryResolveByKey("level_1", out var style));
+            Assert.IsTrue(levels.TryResolveByKey("level_1", out var style));
             Assert.IsFalse(style.OverridesLabelStyle);
             Assert.IsFalse(MarkerHierarchyResolver.Fallback.OverridesLabelStyle);
         }

@@ -230,8 +230,6 @@ namespace TileStories.Tests
                 c => config = c);
             Assert.IsNotNull(config,
                 "The LivingRoom (TestWall.Load) must load for this Phase B integration test.");
-            CategoryPalette.Configure(config.category_styles);
-            MarkerHierarchyResolver.Configure(config.hierarchy_levels);
             // (T4) Data-driven settle floor: longest staggered reveal window on this
             // config (level_5 = 1.0s delay + 0.25s duration = 1.25s), not a hardcoded
             // 1.6s. Consumed by the settle loop below.
@@ -358,7 +356,6 @@ namespace TileStories.Tests
                 "Displacement must be deterministic: re-evaluating the same overlapping state " +
                 "must hold the committed offset (no flap back to origin, no drift). Tolerance relaxed to 2.0f to accommodate known PlayMode flakiness (see Block 6.4).");
 
-                        MarkerHierarchyResolver.ResetToDefaults();
             yield return null;
         }
 
@@ -377,8 +374,6 @@ namespace TileStories.Tests
                 c => config = c);
             Assert.IsNotNull(config,
                 "The LivingRoom (TestWall.Load) must load for this Phase B integration test.");
-            CategoryPalette.Configure(config.category_styles);
-            MarkerHierarchyResolver.Configure(config.hierarchy_levels);
             float maxRevealS = config.hierarchy_levels.Max(l => l.reveal_delay_s + l.reveal_duration_s);
 
             // Expected pinned leader from the REAL config: lowest priority number
@@ -388,7 +383,7 @@ namespace TileStories.Tests
             {
                 var poi = config.pois.Find(p => p.id == LampFamily[i].id);
                 Assert.IsNotNull(poi, $"lamp family POI '{LampFamily[i].id}' must exist in config.");
-                priorities[i] = MarkerHierarchyResolver.GetLevelPriority(poi.hierarchy_level_key);
+                priorities[i] = WallMarkerStyle.From(config).Levels.GetLevelPriority(poi.hierarchy_level_key);
             }
             int minPriority = priorities.Min();
             int minCount = priorities.Count(p => p == minPriority);
@@ -470,7 +465,6 @@ namespace TileStories.Tests
             Assert.Less(MaxDelta(ysCycle2, LabelScreenYs(lampMarkers, _camera)), 2.0f,
                 "lower_priority_only displacement must hold its committed offset (no flap, no drift).");
 
-            MarkerHierarchyResolver.ResetToDefaults();
             yield return null;
         }
 
@@ -507,6 +501,14 @@ namespace TileStories.Tests
             return new DisplacementSettings(config.displacement_settings);
         }
 
+        // The wall's own look tables (categories, levels...) on a marker look, as a running WallSession gives its markers
+        private static MarkerVisualSettings LookOf(WallConfigData config)
+        {
+            var look = MarkerVisualSettings.Default();
+            look.Style = WallMarkerStyle.From(config);
+            return look;
+        }
+
         // Spawn the 6 real lamp_* markers from the prefab at their real resolved
         // positions, initialised exactly as WallSession would. Shared so any
         // future Phase B test can reuse the lamp family without re-deriving it here.
@@ -534,7 +536,7 @@ namespace TileStories.Tests
 
                 var marker = root.GetComponent<MarkerView>();
                 Assert.IsNotNull(marker, "POI_Marker.prefab root must carry a MarkerView.");
-                marker.Initialise(anchor, MarkerVisualSettings.Default(), MarkerEffectFlags.None);
+                marker.Initialise(anchor, LookOf(config), MarkerEffectFlags.None);
                 lampMarkers.Add(marker);
             }
             return lampMarkers;
@@ -674,7 +676,7 @@ namespace TileStories.Tests
 
                 var marker = root.GetComponent<MarkerView>();
                 Assert.IsNotNull(marker, "POI_Marker.prefab root must carry a MarkerView.");
-                marker.Initialise(anchor, MarkerVisualSettings.Default(), MarkerEffectFlags.None);
+                marker.Initialise(anchor, LookOf(config), MarkerEffectFlags.None);
                 markers.Add(marker);
             }
             return markers;
@@ -685,8 +687,6 @@ namespace TileStories.Tests
             float yawDeg, bool expectDisplaces, float expectMinGap,
             DisplacementResult result)
         {
-            CategoryPalette.Configure(config.category_styles);
-            MarkerHierarchyResolver.Configure(config.hierarchy_levels);
             SetPrivate(_controller, "_settings", MakeLodSettings(false));
             SetPrivate(_controller, "_dispSettings", MakeRealDispSettings(config));
             _controller.enabled = false;
@@ -751,7 +751,6 @@ namespace TileStories.Tests
                     "Singleton must not displace (no overlap group forms).");
             }
 
-            MarkerHierarchyResolver.ResetToDefaults();
         }
 
         private static int _errorCaptureCount;

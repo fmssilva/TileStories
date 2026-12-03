@@ -49,9 +49,6 @@ namespace TileStories.Tests
         [UnityTearDown]
         public IEnumerator TearDown()
         {
-            StatusRamp.ResetToDefaults();
-            CategoryPalette.ClearOverrides();
-            MarkerHierarchyResolver.ResetToDefaults();
             var scene = SceneManager.GetSceneByPath(ScenePath);
             SceneManager.SetActiveScene(SceneManager.CreateScene("AfterCardTrackTest"));
             if (scene.IsValid() && scene.isLoaded) yield return SceneManager.UnloadSceneAsync(scene);

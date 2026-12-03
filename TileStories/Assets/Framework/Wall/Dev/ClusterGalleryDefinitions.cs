@@ -31,12 +31,20 @@ namespace TileStories.Wall
         }
     }
 
-    // Phase A cluster gallery definitions. "religious" resolves through CategoryPalette.Configure
+    // Phase A cluster gallery definitions. "religious" resolves through the gallery's CategoryPalette (Settings)
     // -> ResolveIconKey("religious")="temple" (icon_key override on the entry below) ->
     // SpriteKeyLibrary.Get("temple") = IconTemple (verified present in IconLibrary.asset)
     // so dominant-category end-to-end icon resolve works.
     public static class ClusterGalleryDefinitions
     {
+        // A member marker's look: the framework default with the gallery's category table (Overrides)
+        public static MarkerVisualSettings Settings()
+        {
+            var settings = MarkerVisualSettings.Default();
+            settings.Style = new WallMarkerStyle(new CategoryPalette(Overrides));
+            return settings;
+        }
+
         public static readonly List<CategoryStyleEntry> Overrides = new()
         {
             new CategoryStyleEntry { key = "religious", color_hex = "#6B4226", icon_key = "temple" },

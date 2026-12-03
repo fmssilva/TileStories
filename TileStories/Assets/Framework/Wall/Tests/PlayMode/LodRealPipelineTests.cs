@@ -58,8 +58,6 @@ namespace TileStories.Tests
         [UnityTearDown]
         public IEnumerator TearDown()
         {
-            MarkerHierarchyResolver.ResetToDefaults();
-            StatusRamp.ResetToDefaults();
             ARZoomState.SetZoom(1f, 1f, 4f);
             foreach (var o in _tracked)
                 if (o != null) Object.DestroyImmediate(o);

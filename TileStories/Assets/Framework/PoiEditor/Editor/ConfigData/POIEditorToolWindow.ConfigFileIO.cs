@@ -135,7 +135,7 @@ namespace TileStories.Editor
             int keyedRow = 0, filled = 0;
             foreach (var level in levels)
             {
-                // - count rows exactly as MarkerHierarchyResolver.Configure does: keyed rows only
+                // - count rows exactly as MarkerHierarchyResolver's constructor does: keyed rows only
                 if (level == null || string.IsNullOrWhiteSpace(level.key)) continue;
                 if (level.priority < 1)
                 {

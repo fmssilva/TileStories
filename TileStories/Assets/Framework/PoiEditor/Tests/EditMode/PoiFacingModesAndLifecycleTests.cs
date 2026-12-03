@@ -81,7 +81,6 @@ namespace TileStories.Tests
         [TearDown]
         public void TearDown()
         {
-            MarkerHierarchyResolver.ResetToDefaults();
             EditorNotice.Clear();
             if (_facingWarningWasHidden) EditorUtility.SetDialogOptOutDecision(DialogOptOutDecisionType.ForThisMachine, NoticeKeys.FacingPreviewWarning, true);
             Selection.activeGameObject = _previousSelection;
@@ -203,10 +202,11 @@ namespace TileStories.Tests
         [Test]
         public void HierarchyLevelOverride_WinsOverGlobalMode_InThePreview()
         {
-            MarkerHierarchyResolver.Configure(new List<HierarchyLevelEntry>
+            // the Editor preview reads the levels from the window's own config
+            _config.hierarchy_levels = new List<HierarchyLevelEntry>
             {
                 new HierarchyLevelEntry { key = "flat_level", facing_mode_override = "wall_fixed" }
-            });
+            };
             _poi.hierarchy_level_key = "flat_level";
 
             // Global says always_facing_camera, but this POI's level says wall_fixed.

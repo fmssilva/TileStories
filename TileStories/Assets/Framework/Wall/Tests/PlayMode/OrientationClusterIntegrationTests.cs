@@ -44,6 +44,7 @@ namespace TileStories.Tests
         private WallConfigData _config;
         private LODController _controller;
         private WallSession _wallSession;
+        private MarkerVisualSettings _look;
         private Camera _camera;
         private readonly List<MarkerView> _allMarkers = new();
         private readonly List<GameObject> _tracked = new();
@@ -56,8 +57,8 @@ namespace TileStories.Tests
             Assert.IsNotNull(config, "The LivingRoom (TestWall.Load) must load for this integration test.");
             _config = config;
 
-            CategoryPalette.Configure(_config.category_styles);
-            MarkerHierarchyResolver.Configure(_config.hierarchy_levels);
+            _look = MarkerVisualSettings.Default();
+            _look.Style = WallMarkerStyle.From(_config);   // the wall's own tables, for the markers this test initialises itself
 
             // - MarkerBillboard finds its camera through Camera.main, which is the FIRST MainCamera-tagged camera alive: one left by
             // an earlier fixture (seen in full runs and in the model fixtures run before this one) made every billboard follow that
@@ -105,7 +106,7 @@ namespace TileStories.Tests
                 var anchor = root.GetComponent<POIAnchor>() ?? root.AddComponent<POIAnchor>();
                 anchor.Initialise(poi);
                 var marker = root.GetComponent<MarkerView>();
-                marker.Initialise(anchor, MarkerVisualSettings.Default(), MarkerEffectFlags.None);
+                marker.Initialise(anchor, _look, MarkerEffectFlags.None);
                 _allMarkers.Add(marker);
             }
 
@@ -115,7 +116,6 @@ namespace TileStories.Tests
         [UnityTearDown]
         public IEnumerator TearDown()
         {
-            MarkerHierarchyResolver.ResetToDefaults();
             foreach (var go in _tracked) if (go) Object.DestroyImmediate(go);
             _tracked.Clear();
             _allMarkers.Clear();

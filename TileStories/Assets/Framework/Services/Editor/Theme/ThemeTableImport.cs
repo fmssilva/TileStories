@@ -45,13 +45,19 @@ namespace TileStories.Editor
                 shared = SetOf(o.Shared, notes),
                 modes = o.Modes.Select(m => new ThemeMode { key = m.Key, tokens = SetOf(m.Tokens, notes) }).ToList(),
                 cut = o.Cut != null ? SetOf(o.Cut, notes) : new ThemeTokenSet(),
-                own = o.Own.Select(kv => new ThemeKnobOwn { knob = kv.Key, option = kv.Value }).ToList(),
+                own = o.Own.Select(kv => new ThemeKnobOwn { knob = kv.Key, option = kv.Value }).Concat(OwnBeyondTheKnobs(asset, o)).ToList(),
                 displayFont = o.Type?.DisplayFont ?? "",
             }).ToList();
             Undo.RecordObject(asset, "Import the Lab's theme");
             asset.ReplaceValues(shared, card, modes, knobs);
             EditorUtility.SetDirty(asset);
         }
+
+        // A style's own picks the asset holds for keys that are no theme knob (data another domain declares on the style, e.g. On tap's
+        // recipe, OnTapComposeRule.StyleRecipeKey): the Lab's theme table does not carry them, so a re-import keeps them
+        private static IEnumerable<ThemeKnobOwn> OwnBeyondTheKnobs(ThemeAsset asset, KnobOptionDef option) =>
+            (asset.Knobs.FirstOrDefault(k => k.knob == option.Knob && k.option == option.Option && k.style == option.Style)?.own ?? new List<ThemeKnobOwn>())
+            .Where(own => !ThemeTable.KnobOrder.Contains(own.knob) && !option.Own.ContainsKey(own.knob));
 
         // Unity's own value of one token over the table's, in its kind (a colour, a length or a number)
         private static bool Keep(ThemeTokenSet set, string name, string value)

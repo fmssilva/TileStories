@@ -19,6 +19,9 @@ namespace TileStories.Wall
         public bool HasShapeFromConfig = true;
         public bool HasOutlineLevels = true;
 
+        // The wall's marker look tables (categories, badges, condition ramp, levels): built with the rest in Resolve
+        public WallMarkerStyle Style = WallMarkerStyle.Default;
+
         // Wall-local icon library (null = the prefab's framework default library)
         public SpriteKeyLibrary WallIconLibrary;
 
@@ -70,6 +73,8 @@ namespace TileStories.Wall
             var settings = new MarkerVisualSettings { WallIconLibrary = wallIconLibrary, FontLibrary = fontLibrary };
             if (config == null) return settings;
 
+            settings.Style = WallMarkerStyle.From(config);
+
             settings.HasShapeFromConfig = MarkerVisualsParser.TryParseShape(config.marker_shape, out settings.Shape);
             if (!MarkerVisualsParser.TryParseShape(config.badge_shape, out settings.BadgeShape))
                 settings.BadgeShape = MarkerShape.Circle;
@@ -97,38 +102,5 @@ namespace TileStories.Wall
         // A "#RRGGBB" config colour, or the fallback when it is missing or malformed
         private static Color ParseColorOr(string hex, Color fallback) =>
             !string.IsNullOrWhiteSpace(hex) && ColorUtility.TryParseHtmlString(hex.Trim(), out var parsed) ? parsed : fallback;
-
-        // Point the static palettes at this config. Every path that shows markers calls this, so the
-        // three palettes and the level resolver can never disagree, and an empty table resets to the
-        // framework defaults instead of keeping the previous wall's values.
-        public static void ApplyPalettes(WallConfigData config)
-        {
-            if (config == null) return;
-
-            if (config.category_styles != null && config.category_styles.Count > 0) CategoryPalette.Configure(config.category_styles);
-            else CategoryPalette.ClearOverrides();
-
-            BadgeCategoryPalette.Configure(config.badge_categories);
-
-            if (config.outline_levels != null && config.outline_levels.Count > 0)
-            {
-                MarkerVisualsParser.TryParseOutlineMode(config.marker_outline_mode, out var mode);
-                Color uniformColor = ParseUniformColor(config.outline_uniform_color_hex);
-                StatusRamp.Configure(config.outline_levels, mode, uniformColor);
-            }
-            else StatusRamp.ResetToDefaults();
-
-            MarkerHierarchyResolver.Configure(config.hierarchy_levels);
-        }
-
-        // Falls back to the framework's own gold when the hex is missing or malformed, mirroring the
-        // schema default (WallConfigData.outline_uniform_color_hex) rather than a bare gray.
-        private static Color ParseUniformColor(string hex)
-        {
-            if (!string.IsNullOrWhiteSpace(hex) && ColorUtility.TryParseHtmlString(hex, out var parsed))
-                return parsed;
-            ColorUtility.TryParseHtmlString("#E3BD72", out var fallback);
-            return fallback;
-        }
     }
 }

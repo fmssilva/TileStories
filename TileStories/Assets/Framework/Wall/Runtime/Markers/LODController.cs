@@ -305,7 +305,7 @@ namespace TileStories.Wall
                     poiId = marker.PoiId,
                     worldPosition = marker.UndisplacedWorldPosition,
                     isVisible = true,
-                    hierarchyLevelIndex = MarkerHierarchyResolver.GetLevelPriority(marker.HierarchyLevelKey)
+                    hierarchyLevelIndex = marker.LevelPriority
                 };
                 units.Add(unit);
             }
@@ -481,7 +481,7 @@ namespace TileStories.Wall
                         unit.band = band;
                     if (neighborCounts.TryGetValue(marker.PoiId, out var n))
                         unit.neighborCount = n;
-                    unit.hierarchyLevelIndex = MarkerHierarchyResolver.GetLevelPriority(marker.HierarchyLevelKey);
+                    unit.hierarchyLevelIndex = marker.LevelPriority;
                 }
                 else
                 {

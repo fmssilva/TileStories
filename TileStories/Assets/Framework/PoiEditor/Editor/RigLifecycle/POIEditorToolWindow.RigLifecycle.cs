@@ -34,14 +34,13 @@ namespace TileStories.Editor
             }
         }
 
-        // Point the palettes at the window's config and resolve the wall-level marker look ONCE per
+        // Resolve the wall-level marker look (its WallMarkerStyle included) ONCE per
         // refresh -- the same MarkerVisualSettings.Resolve the running wall uses (_2.2.1 section 5).
         // Passes _wallFontLibrary too (2026-09-24 fix): without it, a wall's own font override
         // rendered correctly in Play Mode (WallSession resolves it) but never in the Scene-view
         // rig, since Resolve silently treats a missing font library as "use the framework default".
         private MarkerVisualSettings PrepareRigVisuals()
         {
-            MarkerVisualSettings.ApplyPalettes(_config);
             return MarkerVisualSettings.Resolve(_config, _wallIconLibrary, _wallFontLibrary);
         }
 
@@ -388,12 +387,13 @@ namespace TileStories.Editor
             Vector3 upReference = MarkerOrientationResolver.ResolveUpReference(settings, rig);
             Quaternion parentRotation = rig.rotation;
 
+            var levels = new MarkerHierarchyResolver(_config.hierarchy_levels);
             foreach (var poi in _config.pois)
             {
                 var child = rig.Find(poi.id);
                 if (child == null) continue;
 
-                string facingModeOverride = MarkerHierarchyResolver.ResolveFacingModeOverride(poi.hierarchy_level_key);
+                string facingModeOverride = levels.ResolveFacingModeOverride(poi.hierarchy_level_key);
                 Quaternion authored = PoiRotationResolver.ToEulerQuaternion(poi.editor_rotation_x_deg, poi.editor_rotation_deg, poi.editor_rotation_z_deg);
 
                 var result = MarkerOrientationResolver.ResolveRootRotation(

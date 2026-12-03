@@ -24,12 +24,13 @@ namespace TileStories.Tests
 
         private readonly List<GameObject> _spawned = new();
         private GameObject _prefab;
+        private MarkerVisualSettings _look;
 
         [SetUp]
         public void SetUp()
         {
             _prefab = MarkerGalleryTestFixture.LoadPrefab();
-            MarkerHierarchyResolver.ResetToDefaults();
+            _look = MarkerVisualSettings.Default();
         }
 
         [TearDown]
@@ -38,10 +39,13 @@ namespace TileStories.Tests
             foreach (var go in _spawned)
                 if (go != null) UnityEngine.Object.Destroy(go);
             _spawned.Clear();
-            MarkerHierarchyResolver.ResetToDefaults();
         }
 
         // ---------------- helpers ----------------
+
+        // The levels the markers of this test are drawn with: a style on the one look every Spawn passes
+        private void UseLevels(IEnumerable<HierarchyLevelEntry> levels) =>
+            _look.Style = new WallMarkerStyle(levels: new MarkerHierarchyResolver(levels));
 
         private static HierarchyLevelEntry Level(string key, string ripple, string halo, bool pulse,
             float revealDelay = 0f, float revealDuration = 0f) => new HierarchyLevelEntry
@@ -65,7 +69,7 @@ namespace TileStories.Tests
             });
             view = go.GetComponentInChildren<MarkerView>();
             Assert.IsNotNull(view, "POI_Marker prefab must carry a MarkerView.");
-            view.Initialise(anchor, MarkerVisualSettings.Default(), MarkerEffectFlags.None, defaults);
+            view.Initialise(anchor, _look, MarkerEffectFlags.None, defaults);
             return go;
         }
 
@@ -104,7 +108,7 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator Pulse_AmplitudeAndPeriod_DriveTheRealSymbolScale_OnFirstSpawn()
         {
-            MarkerHierarchyResolver.Configure(new[] { Level("p", "none", "none", pulse: true) });
+            UseLevels(new[] { Level("p", "none", "none", pulse: true) });
             var defaults = new EffectDefaults();
             defaults.pulse.amplitude = 0.40f;   // compiled default is 0.18
             defaults.pulse.period = 0.5f;       // compiled default is 1.6
@@ -133,7 +137,7 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator RippleRings_UseTheirOwnBlock_PeriodStaggerAlphasAndTint()
         {
-            MarkerHierarchyResolver.Configure(new[] { Level("s", "ripple_rings", "none", pulse: false) });
+            UseLevels(new[] { Level("s", "ripple_rings", "none", pulse: false) });
             var defaults = new EffectDefaults();
             defaults.ripple_rings.period = 0.5f;
             defaults.ripple_rings.stagger = 0.10f;
@@ -169,7 +173,7 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator RippleDiscs_UseTheirOwnBlock_NotTheRingsBlock()
         {
-            MarkerHierarchyResolver.Configure(new[] { Level("d", "ripple_discs", "none", pulse: false) });
+            UseLevels(new[] { Level("d", "ripple_discs", "none", pulse: false) });
             var defaults = new EffectDefaults();
             defaults.ripple_rings.period = 3f;
             defaults.ripple_rings.inner_alpha = 0.10f;
@@ -194,7 +198,7 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator HaloRing_BreathesWithItsOwnAlphaAmplitudeAndTint()
         {
-            MarkerHierarchyResolver.Configure(new[] { Level("a", "none", "halo_ring", pulse: false) });
+            UseLevels(new[] { Level("a", "none", "halo_ring", pulse: false) });
             var defaults = new EffectDefaults();
             defaults.halo_ring.base_alpha = 0.60f;
             defaults.halo_ring.breathe_amplitude = 0.30f;
@@ -226,7 +230,7 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator HaloDisc_BreathesWithItsOwnBlock()
         {
-            MarkerHierarchyResolver.Configure(new[] { Level("dd", "none", "halo_disc", pulse: false) });
+            UseLevels(new[] { Level("dd", "none", "halo_disc", pulse: false) });
             var defaults = new EffectDefaults();
             defaults.halo_disc.base_alpha = 0.50f;
             defaults.halo_disc.breathe_amplitude = 0.20f;
@@ -252,7 +256,7 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator Beacon_GrowsAndFadesBetweenItsConfiguredScales()
         {
-            MarkerHierarchyResolver.Configure(new[] { Level("b", "none", "beacon", pulse: false) });
+            UseLevels(new[] { Level("b", "none", "beacon", pulse: false) });
             var defaults = new EffectDefaults();
             defaults.beacon.base_alpha = 0.70f;
             defaults.beacon.period = 0.5f;
@@ -282,7 +286,7 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator NonPositivePeriods_NeverProduceNaN_OrHideTheMarker()
         {
-            MarkerHierarchyResolver.Configure(new[]
+            UseLevels(new[]
             {
                 Level("all", "ripple_rings", "halo_ring", pulse: true),
                 Level("beacon", "none", "beacon", pulse: false),
@@ -357,7 +361,7 @@ namespace TileStories.Tests
             yield return TestWall.LoadAsync( c => config = c);
             Assert.IsNotNull(config, "LivingRoom config must load.");
             Assert.Greater(config.hierarchy_levels.Count, 0, "Precondition: the wall authors hierarchy levels.");
-            MarkerHierarchyResolver.Configure(config.hierarchy_levels);
+            UseLevels(config.hierarchy_levels);
 
             int checkedLevels = 0;
             foreach (var level in config.hierarchy_levels)
@@ -381,7 +385,7 @@ namespace TileStories.Tests
                     foreach (var p in new[] { false, true })
                         levels.Add(Level($"{r}|{h}|{p}", r, h, p));
             Assert.AreEqual(24, levels.Count, "Precondition: 3 ripple x 4 halo x 2 pulse.");
-            MarkerHierarchyResolver.Configure(levels);
+            UseLevels(levels);
 
             foreach (var level in levels)
             {
@@ -398,7 +402,7 @@ namespace TileStories.Tests
             // Expectations first: the resolver warns while Configure parses the level.
             LogAssert.Expect(LogType.Warning, new System.Text.RegularExpressions.Regex("Unknown ripple_effect"));
             LogAssert.Expect(LogType.Warning, new System.Text.RegularExpressions.Regex("Unknown halo_effect"));
-            MarkerHierarchyResolver.Configure(new[] { Level("typo", "ripple_squares", "confetti", pulse: false) });
+            UseLevels(new[] { Level("typo", "ripple_squares", "confetti", pulse: false) });
             var go = Spawn("typo", new EffectDefaults(), out _);
             yield return null;
             AssertEffectsMatchLevel(go, "none", "none", false, "typo level");
@@ -409,7 +413,7 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator EffectsEnabledFalse_SilencesEveryEffect_AndShrinksTheVisualRadius()
         {
-            MarkerHierarchyResolver.Configure(new[] { Level("all", "ripple_discs", "halo_ring", pulse: true) });
+            UseLevels(new[] { Level("all", "ripple_discs", "halo_ring", pulse: true) });
 
             var on = Spawn("all", new EffectDefaults(), out var viewOn);
             var off = Spawn("all", new EffectDefaults { effects_enabled = false }, out var viewOff);
@@ -430,7 +434,7 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator DisablingOneEffect_SilencesOnlyThatEffect_OnEveryLevelThatRequestsIt()
         {
-            MarkerHierarchyResolver.Configure(new[] { Level("all", "ripple_discs", "halo_ring", pulse: true) });
+            UseLevels(new[] { Level("all", "ripple_discs", "halo_ring", pulse: true) });
             var defaults = new EffectDefaults();
             defaults.halo_ring.enabled = false;
 
@@ -451,7 +455,7 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator ReInitialiseMidAnimation_DoesNotDriftTheBaseScale()
         {
-            MarkerHierarchyResolver.Configure(new[] { Level("p", "none", "none", pulse: true) });
+            UseLevels(new[] { Level("p", "none", "none", pulse: true) });
             var defaults = new EffectDefaults();
             defaults.pulse.amplitude = 0.4f;
             defaults.pulse.period = 0.5f;
@@ -466,9 +470,9 @@ namespace TileStories.Tests
                 yield return null;
             Assert.Greater(symbol.localScale.x, baseScale * 1.05f, "Precondition: pulse is mid-animation.");
             var anchor = go.GetComponent<POIAnchor>();
-            view.Initialise(anchor, MarkerVisualSettings.Default(), MarkerEffectFlags.None, defaults);
+            view.Initialise(anchor, _look, MarkerEffectFlags.None, defaults);
             defaults.effects_enabled = false;
-            view.Initialise(anchor, MarkerVisualSettings.Default(), MarkerEffectFlags.None, defaults);
+            view.Initialise(anchor, _look, MarkerEffectFlags.None, defaults);
             yield return null;
 
             Assert.AreEqual(baseScale, symbol.localScale.x, 0.0001f,
@@ -480,7 +484,7 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator RevealDelayAndDuration_OfTheLevel_DriveTheRealFadeIn()
         {
-            MarkerHierarchyResolver.Configure(new[] { Level("r", "none", "none", pulse: false, revealDelay: 0.30f, revealDuration: 0.30f) });
+            UseLevels(new[] { Level("r", "none", "none", pulse: false, revealDelay: 0.30f, revealDuration: 0.30f) });
             var go = Spawn("r", new EffectDefaults(), out var view);
             var group = go.GetComponent<CanvasGroup>();
             Assert.IsNotNull(group, "Marker root carries the CanvasGroup the reveal fades.");

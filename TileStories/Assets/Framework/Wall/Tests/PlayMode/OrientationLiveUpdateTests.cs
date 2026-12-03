@@ -33,6 +33,7 @@ namespace TileStories.Tests
         private readonly List<GameObject> _tracked = new();
         private Camera _cam;
         private WallSession _ws;
+        private MarkerVisualSettings _look;
 
         [UnitySetUp]
         public IEnumerator SetUp()
@@ -46,8 +47,8 @@ namespace TileStories.Tests
             _config.orientation_settings = new OrientationSettings();
             foreach (var level in _config.hierarchy_levels) level.facing_mode_override = "";
 
-            CategoryPalette.Configure(_config.category_styles);
-            MarkerHierarchyResolver.Configure(_config.hierarchy_levels);
+            _look = MarkerVisualSettings.Default();
+            _look.Style = WallMarkerStyle.From(_config);   // the wall's own tables, for the markers this test initialises itself
 
             foreach (var stray in GameObject.FindGameObjectsWithTag("MainCamera")) Object.DestroyImmediate(stray);
             var camGO = new GameObject("TestCamera") { tag = "MainCamera" };
@@ -58,7 +59,6 @@ namespace TileStories.Tests
         [UnityTearDown]
         public IEnumerator TearDown()
         {
-            MarkerHierarchyResolver.ResetToDefaults();
             foreach (var go in _tracked) if (go != null) Object.DestroyImmediate(go);
             _tracked.Clear();
             yield return null;
@@ -340,7 +340,7 @@ namespace TileStories.Tests
                 var anchor = root.GetComponent<POIAnchor>() ?? root.AddComponent<POIAnchor>();
                 anchor.Initialise(poi);
                 var view = root.GetComponent<MarkerView>();
-                view.Initialise(anchor, MarkerVisualSettings.Default(), MarkerEffectFlags.None);
+                view.Initialise(anchor, _look, MarkerEffectFlags.None);
                 markers.Add(view);
             }
 

@@ -57,9 +57,10 @@ namespace TileStories.Find
         // Whether a POI's dot is on the map right now (inside the result set, or no result set)
         public bool IsDotShown(string poiId) => _dots.ContainsKey(poiId) && (_visibleIds == null || _visibleIds.Contains(poiId));
 
-        // Rebuild every dot: one per POI at its world position; `icons` is only used for the mini_icons style
-        public void Rebuild(IReadOnlyList<(POIData poi, Vector3 world)> points, MinimapSettings settings, SpriteKeyLibrary icons)
+        // Rebuild every dot: one per POI at its world position, coloured by the wall's `style`; `icons` is only used for the mini_icons style
+        public void Rebuild(IReadOnlyList<(POIData poi, Vector3 world)> points, MinimapSettings settings, SpriteKeyLibrary icons, WallMarkerStyle style)
         {
+            style ??= WallMarkerStyle.Default;
             _map.Clear();
             _dots.Clear();
             _positions.Clear();
@@ -83,7 +84,7 @@ namespace TileStories.Find
                 var poi = placed[i];
                 Vector2 p = layout.Normalize(worlds[i]);
                 _positions[poi.id] = p;
-                _dots[poi.id] = AddDot(poi, p, dot, tap, settings.icon_style, icons);
+                _dots[poi.id] = AddDot(poi, p, dot, tap, settings.icon_style, icons, style.Categories);
             }
             ApplyVisibility();
             ApplySelection(SelectionEventBus.CurrentPoiId);
@@ -111,7 +112,7 @@ namespace TileStories.Find
         }
 
         // One hit zone (the tap target, invisible) centred on the POI, with the visible dot inside it
-        private VisualElement AddDot(POIData poi, Vector2 p, float dotPx, float tapPx, string iconStyle, SpriteKeyLibrary icons)
+        private VisualElement AddDot(POIData poi, Vector2 p, float dotPx, float tapPx, string iconStyle, SpriteKeyLibrary icons, CategoryPalette categories)
         {
             var hit = new VisualElement { name = "minimap-hit-" + poi.id, tooltip = PlaceText.Name(poi), pickingMode = PickingMode.Ignore };
             hit.AddToClassList("minimap-hit");
@@ -130,11 +131,11 @@ namespace TileStories.Find
 
             // - the dot's colour and icon are the POI's own data (its category), not a design value
             if (iconStyle != SelectFilterSearchOptions.IconDotsOnly)
-                dot.style.backgroundColor = CategoryPalette.ResolveColor(poi.category);
+                dot.style.backgroundColor = categories.ResolveColor(poi.category);
             if (iconStyle == SelectFilterSearchOptions.IconMini)
             {
                 dot.AddToClassList("minimap-dot--icon");
-                Sprite sprite = icons != null ? icons.Get(CategoryPalette.ResolveIconKey(poi.category)) : null;
+                Sprite sprite = icons != null ? icons.Get(categories.ResolveIconKey(poi.category)) : null;
                 if (sprite != null)
                 {
                     var icon = new VisualElement { name = "minimap-icon-" + poi.id, pickingMode = PickingMode.Ignore };

@@ -40,10 +40,6 @@ namespace TileStories.Editor.Tests
         {
             foreach (var o in _created) if (o != null) UnityEngine.Object.DestroyImmediate(o);
             _created.Clear();
-            MarkerHierarchyResolver.ResetToDefaults();
-            StatusRamp.ResetToDefaults();
-            CategoryPalette.ClearOverrides();
-            BadgeCategoryPalette.Clear();
             // - the design rows move the app's look and cues: back to the defaults
             TileStories.AppShell.AppDesignHost.Apply(null);
         }
@@ -287,7 +283,6 @@ namespace TileStories.Editor.Tests
         {
             var authoring = LoadShippedConfig();
             row.Setup?.Invoke(authoring);
-            MarkerVisualSettings.ApplyPalettes(authoring);
             var session = NewSessionOn(Copy(authoring));
             var dispatcher = LivePlayModeConfigPush.CreateDispatcher();
             dispatcher.Push(session, authoring);   // first push of a Play session: every domain once

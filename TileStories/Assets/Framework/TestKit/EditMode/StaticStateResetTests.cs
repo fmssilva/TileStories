@@ -43,27 +43,6 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void TheMarkerPalettes_ForgetTheWallsConfiguration()
-        {
-            CategoryPalette.Configure(new[] { new CategoryStyleEntry { key = "m0_category", color_hex = "#FF0000", icon_key = "m0_icon" } });
-            BadgeCategoryPalette.Configure(new[] { new BadgeCategoryEntry { key = "m0_badge", color_hex = "#00FF00" } });
-            MarkerHierarchyResolver.Configure(new[] { new HierarchyLevelEntry { key = "m0_level", priority = 3 } });
-            StatusRamp.Configure(new[] { new OutlineLevelEntry { key = "m0_status", pct = 0.5f } }, MarkerOutlineMode.PerType, Color.white);
-            Assert.IsTrue(CategoryPalette.TryResolveConfigured("m0_category", out _, out _), "precondition: the category is configured");
-            Assert.IsTrue(BadgeCategoryPalette.TryResolve("m0_badge", out _), "precondition: the badge is configured");
-            Assert.IsTrue(MarkerHierarchyResolver.TryResolvePriority("m0_level", out _), "precondition: the level is configured");
-            Assert.IsTrue(StatusRamp.TryResolveByKey("m0_status", out _), "precondition: the status level is configured");
-
-            StaticState.ResetAll();
-
-            Assert.IsFalse(CategoryPalette.TryResolveConfigured("m0_category", out _, out _));
-            Assert.IsFalse(BadgeCategoryPalette.TryResolve("m0_badge", out _));
-            Assert.IsFalse(MarkerHierarchyResolver.TryResolvePriority("m0_level", out _));
-            Assert.IsFalse(StatusRamp.TryResolveByKey("m0_status", out _));
-            CollectionAssert.AreEqual(StatusRamp.Levels, StatusRamp.ActiveLevels, "the stock ramp is back");
-        }
-
-        [Test]
         public void TheSelection_IsCleared_AndItsListenersAreDropped()
         {
             int heard = 0;

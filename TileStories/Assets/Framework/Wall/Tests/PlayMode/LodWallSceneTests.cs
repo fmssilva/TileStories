@@ -98,8 +98,6 @@ namespace TileStories.Tests
             foreach (var o in _tracked) if (o != null) Object.Destroy(o);
             _tracked.Clear();
             ARZoomState.SetZoom(1f, 1f, 4f);
-            MarkerHierarchyResolver.ResetToDefaults();
-            StatusRamp.ResetToDefaults();
 
             // leave NOTHING of the wall scene behind: its camera, tracker and WallSession would keep
             // running inside every later test (they did: 23 unrelated failures)

@@ -197,7 +197,7 @@ namespace TileStories.Wall
             if (!isActive) return;
             string category = GetDominantCategory();
             if (string.IsNullOrEmpty(category)) return;
-            string iconKey = CategoryPalette.ResolveIconKey(category);
+            string iconKey = MembersStyle().Categories.ResolveIconKey(category);
             dominantIcon.sprite = iconLibrary != null ? iconLibrary.Get(iconKey) : null;
         }
 
@@ -318,10 +318,19 @@ namespace TileStories.Wall
             if (_categoryCounts.Count > 0)
             {
                 string topCategory = GetDominantCategory();
-                if (topCategory != null && CategoryPalette.TryResolveConfigured(topCategory, out var color, out _))
+                if (topCategory != null && MembersStyle().Categories.TryResolveConfigured(topCategory, out var color, out _))
                     return color;
             }
             return FallbackAccent;
+        }
+
+        // The wall's marker look tables, as the members were drawn with (one wall's markers share them)
+        private WallMarkerStyle MembersStyle()
+        {
+            if (_members != null)
+                foreach (var m in _members)
+                    if (m != null) return m.Style;
+            return WallMarkerStyle.Default;
         }
 
 

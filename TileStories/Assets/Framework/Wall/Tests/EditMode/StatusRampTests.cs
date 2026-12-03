@@ -13,13 +13,11 @@ namespace TileStories.Tests
         public void SetUp()
         {
             CloseEditorWindows();
-            StatusRamp.ResetToDefaults();
         }
 
         [TearDown]
         public void TearDown()
         {
-            StatusRamp.ResetToDefaults();
             CloseEditorWindows();
         }
 
@@ -34,7 +32,8 @@ namespace TileStories.Tests
         [Test]
         public void Resolve_ZeroPercent_ReturnsFirstLevel()
         {
-            var level = StatusRamp.Resolve(0f);
+            var ramp = new StatusRamp(null, MarkerOutlineMode.Uniform, Color.white);
+            var level = ramp.Resolve(0f);
             Assert.AreEqual(0f, level.Pct);
             Assert.AreEqual(new Color(0.890f, 0.741f, 0.447f), level.RingColor);
             Assert.AreEqual("solid", level.RingSpriteKey);
@@ -43,7 +42,8 @@ namespace TileStories.Tests
         [Test]
         public void Resolve_HundredPercent_ReturnsLastLevel()
         {
-            var level = StatusRamp.Resolve(100f);
+            var ramp = new StatusRamp(null, MarkerOutlineMode.Uniform, Color.white);
+            var level = ramp.Resolve(100f);
             Assert.AreEqual(100f, level.Pct);
             Assert.AreEqual(new Color(0.431f, 0.200f, 0.169f), level.RingColor);
             Assert.AreEqual("dotted", level.RingSpriteKey);
@@ -52,7 +52,8 @@ namespace TileStories.Tests
         [Test]
         public void Resolve_IntermediatePercent_ReturnsClosestLevel()
         {
-            var level = StatusRamp.Resolve(35f);
+            var ramp = new StatusRamp(null, MarkerOutlineMode.Uniform, Color.white);
+            var level = ramp.Resolve(35f);
             Assert.AreEqual(40f, level.Pct); // 40 is closest to 35
         }
 
@@ -88,7 +89,7 @@ namespace TileStories.Tests
             }
         }
 
-        // Regression (P5): before this, StatusRamp.Configure read every row's color_hex regardless of
+        // Regression (P5): before this, the ramp read every row's color_hex regardless of
         // mode, so a developer who once typed a per-row colour kept seeing it even after switching the
         // Outline Color dropdown to Uniform -- the table and the dropdown disagreed about what
         // "uniform" meant.
@@ -103,15 +104,15 @@ namespace TileStories.Tests
                 new OutlineLevelEntry { key = "c", pct = 100f, line_style = "dotted", color_hex = "#00FF00" },
             };
 
-            StatusRamp.Configure(entries, MarkerOutlineMode.Uniform, uniformColor);
+            var ramp = new StatusRamp(entries, MarkerOutlineMode.Uniform, uniformColor);
 
-            foreach (var level in StatusRamp.ActiveLevels)
+            foreach (var level in ramp.ActiveLevels)
                 Assert.AreEqual(uniformColor, level.RingColor, $"level at {level.Pct}% must use the uniform colour, not its own color_hex.");
 
             // Line style stays per-row even in Uniform mode -- only colour is shared.
-            Assert.AreEqual("solid", StatusRamp.ActiveLevels[0].RingSpriteKey);
-            Assert.AreEqual("dash_medium", StatusRamp.ActiveLevels[1].RingSpriteKey);
-            Assert.AreEqual("dotted", StatusRamp.ActiveLevels[2].RingSpriteKey);
+            Assert.AreEqual("solid", ramp.ActiveLevels[0].RingSpriteKey);
+            Assert.AreEqual("dash_medium", ramp.ActiveLevels[1].RingSpriteKey);
+            Assert.AreEqual("dotted", ramp.ActiveLevels[2].RingSpriteKey);
         }
 
         [Test]
@@ -123,11 +124,11 @@ namespace TileStories.Tests
                 new OutlineLevelEntry { key = "b", pct = 100f, line_style = "dotted", color_hex = "" },
             };
 
-            StatusRamp.Configure(entries, MarkerOutlineMode.PerType, Color.magenta);
+            var ramp = new StatusRamp(entries, MarkerOutlineMode.PerType, Color.magenta);
 
             ColorUtility.TryParseHtmlString("#FF0000", out var expectedRed);
-            Assert.AreEqual(expectedRed, StatusRamp.ActiveLevels[0].RingColor, "a row's own colour must be honoured in Per outline type mode.");
-            Assert.AreNotEqual(Color.magenta, StatusRamp.ActiveLevels[1].RingColor, "an empty row falls back to the stock ramp colour, not the (irrelevant here) uniform colour.");
+            Assert.AreEqual(expectedRed, ramp.ActiveLevels[0].RingColor, "a row's own colour must be honoured in Per outline type mode.");
+            Assert.AreNotEqual(Color.magenta, ramp.ActiveLevels[1].RingColor, "an empty row falls back to the stock ramp colour, not the (irrelevant here) uniform colour.");
         }
     }
 }

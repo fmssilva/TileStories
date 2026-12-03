@@ -270,17 +270,10 @@ namespace TileStories.Editor.Tests
             foreach (var option in options)
                 levels.Add(new global::TileStories.Data.HierarchyLevelEntry { key = "k_" + (option.Length == 0 ? "inherit" : option), facing_mode_override = option });
 
-            global::TileStories.Wall.MarkerHierarchyResolver.Configure(levels);
-            try
-            {
-                foreach (var level in levels)
-                    Assert.AreEqual(level.facing_mode_override, global::TileStories.Wall.MarkerHierarchyResolver.ResolveFacingModeOverride(level.key),
-                        "'" + level.facing_mode_override + "' must round-trip through the real resolver unchanged");
-            }
-            finally
-            {
-                global::TileStories.Wall.MarkerHierarchyResolver.ResetToDefaults();
-            }
+            var resolver = new global::TileStories.Wall.MarkerHierarchyResolver(levels);
+            foreach (var level in levels)
+                Assert.AreEqual(level.facing_mode_override, resolver.ResolveFacingModeOverride(level.key),
+                    "'" + level.facing_mode_override + "' must round-trip through the real resolver unchanged");
         }
 
         // ---- Real OnGUI smoke test: the redesigned table (header + Priority/Details/Size/Text

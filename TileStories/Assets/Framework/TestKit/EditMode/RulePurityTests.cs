@@ -27,16 +27,6 @@ namespace TileStories.Editor.Tests
         // - "Type.member": the rule files' mutable statics today, each with why (the wall's statics are reset by StaticState)
         private static readonly Dictionary<string, string> StaticAllowList = new()
         {
-            ["CategoryPalette._colorOverrides"] = "the wall's category colours, configured at load (B W1): moves to a per-session object with M3's markers",
-            ["CategoryPalette._iconOverrides"] = "the wall's category icons, configured at load (B W1): as _colorOverrides",
-            ["CategoryPalette._declaredCategories"] = "the wall's declared categories, configured at load (B W1): as _colorOverrides",
-            ["BadgeCategoryPalette._definitions"] = "the wall's badge categories, configured at load (B W1): as CategoryPalette",
-            ["MarkerHierarchyResolver._stylesByKey"] = "the wall's level styles, configured at load (B W1): as CategoryPalette",
-            ["MarkerHierarchyResolver._levelIndexByKey"] = "the wall's level order, configured at load (B W1): as CategoryPalette",
-            ["MarkerHierarchyResolver._priorityByKey"] = "the wall's level priorities, configured at load (B W1): as CategoryPalette",
-            ["MarkerHierarchyResolver._facingModeOverrideByKey"] = "the wall's level facing modes, configured at load (B W1): as CategoryPalette",
-            ["StatusRamp._activeLevels"] = "the wall's status levels, configured at load (B W1): as CategoryPalette",
-            ["StatusRamp._activeLevelsByKey"] = "the wall's status levels by key, configured at load (B W1): as CategoryPalette",
             ["MarkerOverlapResolver._warnedOnce"] = "a warn-once flag (B W1), reset by StaticState",
             ["FacetSelection.None"] = "an empty set returned for a group with no pick, never written",
         };
@@ -97,7 +87,7 @@ namespace TileStories.Editor.Tests
                          "Wall/Runtime/Rules/Units/WallUnits.cs", "Wall/Runtime/Rules/WallLife/WallLifeDirector.cs",
                          "Wall/Runtime/Rules/OnTap/OnTapComposeRule.cs", "Wall/Runtime/Records/OnTapComposeRecords.cs" })
                 Assert.IsTrue(File.Exists(FrameworkPaths.Framework + "/" + example), "the scan reaches " + example);
-            CollectionAssert.Contains(found.Statics, "CategoryPalette._colorOverrides", "the detector finds a known rule static");
+            CollectionAssert.Contains(found.Statics, "MarkerOverlapResolver._warnedOnce", "the detector finds a known rule static");
         }
 
         // Every rule file is pure, or allow-listed with a reason, and no allow-list line is stale

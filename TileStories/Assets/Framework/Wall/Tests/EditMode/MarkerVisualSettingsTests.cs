@@ -21,6 +21,42 @@ namespace TileStories.Editor.Tests
             marker_outline_mode = "uniform",
         };
 
+        // Two walls built in one test hold their own marker look tables: the second never repaints the first
+        // (the old per-wall statics did: the last wall configured won for every wall)
+        [Test]
+        public void TwoWalls_InOneTest_HoldDifferentPalettes()
+        {
+            WallConfigData Wall(string hex, float sizeCm, string statusHex) => new WallConfigData
+            {
+                marker_shape = "circle",
+                marker_outline_mode = "per_type",
+                category_styles = new System.Collections.Generic.List<CategoryStyleEntry> { new CategoryStyleEntry { key = "furniture", color_hex = hex } },
+                badge_categories = new System.Collections.Generic.List<BadgeCategoryEntry> { new BadgeCategoryEntry { key = "cracked", color_hex = hex } },
+                outline_levels = new System.Collections.Generic.List<OutlineLevelEntry> { new OutlineLevelEntry { key = "intact", pct = 0f, color_hex = statusHex } },
+                hierarchy_levels = new System.Collections.Generic.List<HierarchyLevelEntry> { new HierarchyLevelEntry { key = "main", size_cm = sizeCm } },
+            };
+
+            var a = MarkerVisualSettings.Resolve(Wall("#FF0000", 10f, "#0000FF"), null).Style;
+            var b = MarkerVisualSettings.Resolve(Wall("#00FF00", 20f, "#FFFF00"), null).Style;
+
+            Assert.AreNotSame(a, b, "each wall builds its own style");
+            Assert.IsTrue(a.Categories.TryResolveConfigured("furniture", out var colourA, out _));
+            Assert.IsTrue(b.Categories.TryResolveConfigured("furniture", out var colourB, out _));
+            Assert.AreEqual(Color.red, colourA, "wall A keeps its category colour after wall B is built");
+            Assert.AreEqual(Color.green, colourB);
+            Assert.IsTrue(a.Badges.TryResolve("cracked", out var badgeA));
+            Assert.AreEqual(Color.red, badgeA.Color, "wall A keeps its badge colour");
+            Assert.IsTrue(a.Status.TryResolveByKey("intact", out var statusA));
+            Assert.IsTrue(b.Status.TryResolveByKey("intact", out var statusB));
+            Assert.AreEqual(Color.blue, statusA.RingColor, "wall A keeps its condition colour");
+            Assert.AreEqual(new Color(1f, 1f, 0f), statusB.RingColor);
+            Assert.IsTrue(a.Levels.TryResolveByKey("main", out var levelA));
+            Assert.IsTrue(b.Levels.TryResolveByKey("main", out var levelB));
+            Assert.AreEqual(10f, levelA.SizeCm, "wall A keeps its level size");
+            Assert.AreEqual(20f, levelB.SizeCm);
+            Assert.IsFalse(WallMarkerStyle.Default.Categories.TryResolveConfigured("furniture", out _, out _), "the framework default declares nothing");
+        }
+
         [Test]
         public void Resolve_ReadsLabelRatios_StraightThrough_WhenWithinRange()
         {

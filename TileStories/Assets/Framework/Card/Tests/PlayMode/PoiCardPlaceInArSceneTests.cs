@@ -98,7 +98,7 @@ namespace TileStories.Tests
         {
             Assert.IsTrue(Session.GetComponent<MockLocalizationProvider>().IsLocalised, "precondition: the mock has localised the wall");
             Assert.IsTrue(POIPositionResolver.TryResolvePosition(Lamp, out var lampPosition, logErrors: false));
-            Assert.IsTrue(MarkerHierarchyResolver.TryResolveByKey(Lamp.hierarchy_level_key, out var level), "precondition: The Lamp's level is known");
+            Assert.IsTrue(Session.MarkerStyle.Levels.TryResolveByKey(Lamp.hierarchy_level_key, out var level), "precondition: The Lamp's level is known");
             float markerDiameter = level.SizeCm / 100f;
             float wallScale = WallFrame.lossyScale.x;
 

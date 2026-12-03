@@ -12,9 +12,6 @@ namespace TileStories.Editor.Tests
     [Category("PoiEditor")]
     public class EffectsUsageAndPreviewLayoutTests
     {
-        [TearDown]
-        public void TearDown() => MarkerHierarchyResolver.ResetToDefaults();
-
         private static WallConfigData Wall()
         {
             var config = new WallConfigData { wall_id = "w" };

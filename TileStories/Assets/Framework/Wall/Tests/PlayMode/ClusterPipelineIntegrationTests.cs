@@ -68,9 +68,9 @@ namespace TileStories.Tests
             Assert.IsNotNull(config, "The LivingRoom (TestWall.Load) must load for this integration test.");
             _config = config;
 
-            // --- real palette + hierarchy configuration from the wall's own taxonomy ---
-            CategoryPalette.Configure(_config.category_styles);
-            MarkerHierarchyResolver.Configure(_config.hierarchy_levels);
+            // --- the wall's own taxonomy as the markers' look tables ---
+            var look = MarkerVisualSettings.Default();
+            look.Style = WallMarkerStyle.From(_config);
 
             // --- real camera standoff: lamps sit ~19m in front, centered, all in frustum ---
             var camGO = new GameObject("TestCam", typeof(Camera));
@@ -110,7 +110,7 @@ namespace TileStories.Tests
 
                 var marker = root.GetComponent<MarkerView>();
                 Assert.IsNotNull(marker, "POI_Marker.prefab root must carry a MarkerView.");
-                marker.Initialise(anchor, MarkerVisualSettings.Default(), MarkerEffectFlags.None);
+                marker.Initialise(anchor, look, MarkerEffectFlags.None);
                 _allMarkers.Add(marker);
             }
 
@@ -122,7 +122,6 @@ namespace TileStories.Tests
         [UnityTearDown]
         public IEnumerator TearDown()
         {
-            MarkerHierarchyResolver.ResetToDefaults();
             foreach (var go in _tracked)
                 if (go) UnityEngine.Object.DestroyImmediate(go);
             _tracked.Clear();

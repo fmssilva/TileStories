@@ -57,8 +57,6 @@ namespace TileStories.Tests
         [UnityTearDown]
         public IEnumerator TearDown()
         {
-            MarkerHierarchyResolver.ResetToDefaults();
-            StatusRamp.ResetToDefaults();
             if (_wsGO != null) Object.DestroyImmediate(_wsGO);
             if (_correctionAnchorGO != null) Object.DestroyImmediate(_correctionAnchorGO);
             if (_camGO != null) Object.DestroyImmediate(_camGO);

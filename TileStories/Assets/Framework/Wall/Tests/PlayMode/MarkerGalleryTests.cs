@@ -42,7 +42,11 @@ namespace TileStories.Tests
     [Category("Wall")]
     public class MarkerGalleryTests
     {
-        private static (GameObject go, MarkerView view) Spawn(GameObject prefab, MarkerGalleryEntry entry)
+        // The look tables the gallery's markers are drawn with (built in SetUp): declared categories, the
+        // status/badge taxonomy and the gallery's levels
+        private static WallMarkerStyle _galleryStyle;
+
+        private static (GameObject go, MarkerView view) Spawn(GameObject prefab, MarkerGalleryEntry entry, WallMarkerStyle style = null)
         {
             var go = Object.Instantiate(prefab);
             var poiData = new POIData
@@ -63,27 +67,23 @@ namespace TileStories.Tests
             var anchor = go.AddComponent<POIAnchor>();
             anchor.Initialise(poiData);
             var view = go.GetComponentInChildren<MarkerView>();
-            view.Initialise(anchor, entry.ToSettings(), entry.EffectFlags);
+            var settings = entry.ToSettings();
+            settings.Style = style ?? _galleryStyle;
+            view.Initialise(anchor, settings, entry.EffectFlags);
             return (go, view);
         }
 
         [SetUp]
         public void SetUp()
         {
-            CategoryPalette.ClearOverrides();
-            ConfigureDeclaredCategoriesForGallery();
-            ConfigureStatusAndBadgeTaxonomyForGallery();
+            _galleryStyle = new WallMarkerStyle(
+                DeclaredCategoriesForGallery(),
+                BadgeTaxonomyForGallery(),
+                StatusTaxonomyForGallery(),
+                MarkerGalleryDefinitions.Style.Levels);
         }
 
-        [TearDown]
-        public void TearDown()
-        {
-            CategoryPalette.ClearOverrides();
-            BadgeCategoryPalette.Clear();
-            StatusRamp.ResetToDefaults();
-        }
-
-        private static void ConfigureDeclaredCategoriesForGallery()
+        private static CategoryPalette DeclaredCategoriesForGallery()
         {
             var declared = MarkerGalleryDefinitions.Entries
                 .Select(e => e.Category)
@@ -93,31 +93,28 @@ namespace TileStories.Tests
                 {
                     key = c,
                     color_hex = string.Empty,
-                    icon_key = CategoryPalette.ResolveIconKey(c)
+                    icon_key = WallMarkerStyle.Default.Categories.ResolveIconKey(c)
                 })
                 .ToList();
 
-            CategoryPalette.Configure(declared);
+            return new CategoryPalette(declared);
         }
 
-        private static void ConfigureStatusAndBadgeTaxonomyForGallery()
+        private static BadgeCategoryPalette BadgeTaxonomyForGallery() => new BadgeCategoryPalette(new List<BadgeCategoryEntry>
         {
-            BadgeCategoryPalette.Configure(new List<BadgeCategoryEntry>
-            {
-                new BadgeCategoryEntry { key = "intact", icon_key = "IconIntact", color_hex = "#22C55E" },
-                new BadgeCategoryEntry { key = "partial_damage", icon_key = "IconPartialDamage", color_hex = "#F97316" },
-                new BadgeCategoryEntry { key = "destroyed", icon_key = "IconDestroyed", color_hex = "#991B1B" },
-                new BadgeCategoryEntry { key = "unknown_damage", icon_key = "IconUnknownDamage", color_hex = "#71717A" },
-            });
+            new BadgeCategoryEntry { key = "intact", icon_key = "IconIntact", color_hex = "#22C55E" },
+            new BadgeCategoryEntry { key = "partial_damage", icon_key = "IconPartialDamage", color_hex = "#F97316" },
+            new BadgeCategoryEntry { key = "destroyed", icon_key = "IconDestroyed", color_hex = "#991B1B" },
+            new BadgeCategoryEntry { key = "unknown_damage", icon_key = "IconUnknownDamage", color_hex = "#71717A" },
+        });
 
-            StatusRamp.Configure(new List<OutlineLevelEntry>
-            {
-                new OutlineLevelEntry { key = "intact", pct = 0f, line_style = "solid", color_hex = string.Empty },
-                new OutlineLevelEntry { key = "partial_damage", pct = 20f, line_style = "dash_long", color_hex = string.Empty },
-                new OutlineLevelEntry { key = "destroyed", pct = 100f, line_style = "dash_short", color_hex = string.Empty },
-                new OutlineLevelEntry { key = "unknown", pct = 100f, line_style = "dotted", color_hex = "#71717A" },
-            }, MarkerOutlineMode.PerType, default);
-        }
+        private static StatusRamp StatusTaxonomyForGallery() => new StatusRamp(new List<OutlineLevelEntry>
+        {
+            new OutlineLevelEntry { key = "intact", pct = 0f, line_style = "solid", color_hex = string.Empty },
+            new OutlineLevelEntry { key = "partial_damage", pct = 20f, line_style = "dash_long", color_hex = string.Empty },
+            new OutlineLevelEntry { key = "destroyed", pct = 100f, line_style = "dash_short", color_hex = string.Empty },
+            new OutlineLevelEntry { key = "unknown", pct = 100f, line_style = "dotted", color_hex = "#71717A" },
+        }, MarkerOutlineMode.PerType, default);
 
         [UnityTest]
         public IEnumerator Symbol_AlwaysHasNonNullSprite()
@@ -276,11 +273,10 @@ namespace TileStories.Tests
         public IEnumerator CategoryOverride_TakesPriorityOverHashFallback()
         {
             var prefab = MarkerGalleryTestFixture.LoadPrefab();
-            CategoryPalette.Configure(MarkerGalleryDefinitions.Overrides);
             var entry = MarkerGalleryDefinitions.Entries.Find(e => e.Group == "Override" && e.Category == "furniture");
             if (entry.Label == null) yield break; // not added until Phase 2 step 7
 
-            var (go, _) = Spawn(prefab, entry);
+            var (go, _) = Spawn(prefab, entry, MarkerGalleryDefinitions.Style);   // the gallery's own category override
             yield return null;
             var symbolImage = go.transform.Find("Symbol")?.GetComponent<Image>();
             ColorUtility.TryParseHtmlString("#8033CC", out var expected);
@@ -302,7 +298,7 @@ namespace TileStories.Tests
             Assert.IsNotNull(ringImage, "Ring image missing.");
             Assert.IsTrue(ringImage.enabled, "Ring should be enabled for known status non-badge markers.");
 
-            Color goldRampColor = StatusRamp.Resolve(80f).RingColor;
+            Color goldRampColor = _galleryStyle.Status.Resolve(80f).RingColor;
             Assert.AreNotEqual(goldRampColor, ringImage.color,
                 "OutlineSameHue ring should not use the gold/rust ramp color.");
 

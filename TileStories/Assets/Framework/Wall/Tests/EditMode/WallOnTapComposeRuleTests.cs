@@ -55,8 +55,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(12, OnTapComposeRule.Recipes.Count);
             CollectionAssert.AreEqual(LabComposeExpected.Recipes.Select(r => string.Join("|", r)),
                 OnTapComposeRule.Recipes.Select(r => r.Key + "|" + r.Name + "|" + r.Focus + "|" + string.Join(",", OnTapComposeRule.Order.Select(k => r.Parts[k]))));
-            CollectionAssert.AreEquivalent(LabComposeExpected.StyleRecipe, OnTapComposeRule.StyleRecipe);
-            Assert.AreEqual("fan", OnTapComposeRule.StyleRecipe["premium"], "round L3b: Premium opens Fan-out");
 
             var num = new Dictionary<string, double>
             {
@@ -284,40 +282,53 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("any(layers!single|picture=piece)", TapNeed.AnyOf("w", TapNeed.PartNot("layers", null, "single"), TapNeed.PartIn("picture", null, "piece")).ToString());
         }
 
+        // Each style's default recipe is data on the shipped theme's style option (round L3b: Premium opens Fan-out), as the Lab decided
+        [Test]
+        public void EachStylesRecipe_IsDataOnTheThemesStyleOption_AsTheLabDecided()
+        {
+            var theme = UnityEditor.AssetDatabase.LoadAssetAtPath<ThemeAsset>(FrameworkPaths.FrameworkResources + "/Themes/Theme.default.asset");
+            Assert.IsNotNull(theme, "precondition: the shipped theme");
+            var recipes = OnTapComposeRule.StyleRecipeOf(theme.ToTable());
+            CollectionAssert.AreEquivalent(LabComposeExpected.StyleRecipe, recipes);
+            Assert.AreEqual("fan", recipes["premium"], "round L3b: Premium opens Fan-out");
+            foreach (var r in recipes) Assert.IsNotNull(OnTapComposeRule.Recipe(r.Value), r.Key + "'s recipe is a real recipe");
+        }
+
         [Test]
         public void TheCells_TheRecipePerStyle_ThePlacesOverItsLevels_EachPartsOverride_ThePlacesMarkerWins()
         {
             var s = new OnTapSettings();
-            Assert.AreEqual("fan", OnTapComposeRule.RecipeOf(s, "premium", "light"), "an empty cell: Premium's Fan-out (round L3b)");
-            Assert.AreEqual("balloon", OnTapComposeRule.RecipeOf(s, "playful", "dark"), "Playful's Balloon bunch");
-            Assert.AreEqual("note", OnTapComposeRule.RecipeOf(s, "premium", "light", "note", "signpost"), "a place's own pick wins over its level's");
-            Assert.AreEqual("signpost", OnTapComposeRule.RecipeOf(s, "premium", "light", "", "signpost"), "\"\" = its level's");
-            Assert.AreEqual("fan", OnTapComposeRule.RecipeOf(s, "premium", "light", "nosuch", ""), "an unknown pick is passed over");
+            var styles = LabComposeExpected.StyleRecipe;
+            Assert.AreEqual("fan", OnTapComposeRule.RecipeOf(s, styles, "premium", "light"), "an empty cell: Premium's Fan-out (round L3b)");
+            Assert.AreEqual("balloon", OnTapComposeRule.RecipeOf(s, styles, "playful", "dark"), "Playful's Balloon bunch");
+            Assert.AreEqual("note", OnTapComposeRule.RecipeOf(s, styles, "premium", "light", "note", "signpost"), "a place's own pick wins over its level's");
+            Assert.AreEqual("signpost", OnTapComposeRule.RecipeOf(s, styles, "premium", "light", "", "signpost"), "\"\" = its level's");
+            Assert.AreEqual("fan", OnTapComposeRule.RecipeOf(s, styles, "premium", "light", "nosuch", ""), "an unknown pick is passed over");
             s.recipe.Add(new ScopeCell("style:premium|mode:light", "signpost"));
-            var plan = OnTapComposeRule.PlanFor(s, "premium", "light", "", new TapEnv(390, true));
+            var plan = OnTapComposeRule.PlanFor(s, styles, "premium", "light", "", new TapEnv(390, true));
             Assert.AreEqual(("signpost", "signpost", "post"), (plan.Recipe, plan[OnTapComposeRule.Body], plan[OnTapComposeRule.Line]), "test15n [recipes]: one pick sets every part");
-            Assert.AreEqual("fan", OnTapComposeRule.RecipeOf(s, "premium", "dark"), "a cell per Style x Mode");
-            Assert.AreEqual("bubble", OnTapComposeRule.PlanFor(s, "premium", "light", "", new TapEnv(390, true), "bubble").Recipe, "PlanFor takes the place's pick");
+            Assert.AreEqual("fan", OnTapComposeRule.RecipeOf(s, styles, "premium", "dark"), "a cell per Style x Mode");
+            Assert.AreEqual("bubble", OnTapComposeRule.PlanFor(s, styles, "premium", "light", "", new TapEnv(390, true), "bubble").Recipe, "PlanFor takes the place's pick");
 
             s.compose.Add(new TapComposeCells { part = "place", cells = { new ScopeCell("style:premium|mode:dark", "arc") } });
             s.compose.Add(new TapComposeCells { part = "marker", cells = { new ScopeCell("style:premium|mode:dark", "hide") } });
-            var over = OnTapComposeRule.OverridesOf(s, "premium", "dark");
+            var over = OnTapComposeRule.OverridesOf(s, styles, "premium", "dark");
             CollectionAssert.AreEquivalent(new Dictionary<string, string> { ["place"] = "arc", ["marker"] = "hide" }, over, "the overridden rows (their dots)");
-            var hd = OnTapComposeRule.PlanFor(s, "premium", "dark", "", new TapEnv(390, true), "plaque");
+            var hd = OnTapComposeRule.PlanFor(s, styles, "premium", "dark", "", new TapEnv(390, true), "plaque");
             Assert.AreEqual("show", hd[OnTapComposeRule.Marker]);
             Assert.AreEqual("Hide (the arc stands round the marker): using Show", hd.Warnings.Single().Text, "test15n [fallback] by the Editor's picks");
-            Assert.AreEqual("dot", OnTapComposeRule.PlanFor(s, "premium", "dark", "dot", new TapEnv(390, true), "plaque")[OnTapComposeRule.Marker], "the place's own marker pick wins");
-            Assert.IsEmpty(OnTapComposeRule.OverridesOf(s, "premium", "light"), "the other cells: the recipe's");
+            Assert.AreEqual("dot", OnTapComposeRule.PlanFor(s, styles, "premium", "dark", "dot", new TapEnv(390, true), "plaque")[OnTapComposeRule.Marker], "the place's own marker pick wins");
+            Assert.IsEmpty(OnTapComposeRule.OverridesOf(s, styles, "premium", "light"), "the other cells: the recipe's");
 
             s.compose[1].cells[0].value = OnTapComposeRule.FromRecipe;
-            Assert.IsFalse(OnTapComposeRule.OverridesOf(s, "premium", "dark").ContainsKey("marker"), "Back to the recipe clears it");
+            Assert.IsFalse(OnTapComposeRule.OverridesOf(s, styles, "premium", "dark").ContainsKey("marker"), "Back to the recipe clears it");
             s.compose.Add(new TapComposeCells { part = "look", cells = { new ScopeCell("style:premium|mode:dark", "glass") } });
             Assert.AreEqual("Button look: no option glass: using the recipe's Pill + glass discs",
-                OnTapComposeRule.PlanFor(s, "premium", "dark", "", new TapEnv(390, true), "plaque").Warnings.First().Text, "an unknown cell is named, never silent");
+                OnTapComposeRule.PlanFor(s, styles, "premium", "dark", "", new TapEnv(390, true), "plaque").Warnings.First().Text, "an unknown cell is named, never silent");
 
-            CollectionAssert.AreEqual(new[] { "recipe", "show", "dot", "hide" }, OnTapComposeRule.ComposeDef("marker").Options);
-            Assert.AreEqual("app.onTap.compose.lift", OnTapComposeRule.ComposeDef("lift").Path);
-            CollectionAssert.AreEqual(OnTapComposeRule.Recipes.Select(r => r.Key), OnTapComposeRule.RecipeDef.Options);
+            CollectionAssert.AreEqual(new[] { "recipe", "show", "dot", "hide" }, OnTapComposeRule.ComposeDef("marker", styles).Options);
+            Assert.AreEqual("app.onTap.compose.lift", OnTapComposeRule.ComposeDef("lift", styles).Path);
+            CollectionAssert.AreEqual(OnTapComposeRule.Recipes.Select(r => r.Key), OnTapComposeRule.RecipeDef(styles).Options);
         }
 
         [Test]

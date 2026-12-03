@@ -115,6 +115,9 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
         // colour through the SAME rule as the markers (CardStatusRule -> MarkerVisualResolver)
         public MarkerVisualSettings MarkerLook => _visualSettings;
 
+        // The wall's marker look tables (categories, badges, condition ramp, levels): this wall's own, never shared
+        public WallMarkerStyle MarkerStyle => _visualSettings?.Style ?? WallMarkerStyle.Default;
+
         // Selection responders (spec _2.6 section 11): the highlight / filter dim and zoom-on-select.
         // Created after spawning, disposed in OnDisable so the static SelectionEventBus keeps no stale
         // listeners across scene reloads.
@@ -306,19 +309,19 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
         {
             var billboard = marker.GetComponentInChildren<MarkerBillboard>();
             if (billboard == null) return;
-            string facingModeOverride = MarkerHierarchyResolver.ResolveFacingModeOverride(hierarchyLevelKey);
+            string facingModeOverride = MarkerStyle.Levels.ResolveFacingModeOverride(hierarchyLevelKey);
             billboard.Configure(_config.orientation_settings, facingModeOverride, MarkerSpawnRoot);
         }
 
-        // Keep the config and the static level resolver in step (live Play Mode edits)
+        // Keep the config and the markers' level table in step (live Play Mode edits): the markers share the settings object
         private void ReplaceHierarchyLevels(List<HierarchyLevelEntry> hierarchyLevels)
         {
             if (hierarchyLevels == null) return;
             _config.hierarchy_levels = hierarchyLevels;
-            MarkerHierarchyResolver.Configure(hierarchyLevels);
+            if (_visualSettings != null) _visualSettings.Style = WallMarkerStyle.From(_config);
         }
 
-        // Point the palettes at the config, reload the wall icon library, and resolve the wall-level
+        // Reload the wall icon library and resolve the wall-level
         // marker look. Called at load, at spawn (so a config injected without loading still spawns
         // exactly as configured) and on every live marker change.
         private void RefreshVisualSettings()
@@ -339,7 +342,6 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
                     Debug.LogWarning($"[WallSession] label_font_library_resources_path '{_config.label_font_library_resources_path}' could not be loaded from Resources. Using prefab default font library.");
             }
 
-            MarkerVisualSettings.ApplyPalettes(_config);
             _visualSettings = MarkerVisualSettings.Resolve(_config, _wallIconLibrary, _wallFontLibrary);
             if (!_visualSettings.HasShapeFromConfig)
                 Debug.LogWarning("[WallSession] marker_shape missing/invalid - leaving prefab symbol shape unchanged.");
@@ -413,7 +415,7 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
                 var billboard = marker.GetComponentInChildren<MarkerBillboard>();
                 var anchor = marker.GetComponentInParent<POIAnchor>();
                 if (billboard == null || anchor?.Data == null) continue;
-                billboard.ReapplySettings(settings, MarkerHierarchyResolver.ResolveFacingModeOverride(anchor.Data.hierarchy_level_key));
+                billboard.ReapplySettings(settings, MarkerStyle.Levels.ResolveFacingModeOverride(anchor.Data.hierarchy_level_key));
             }
         }
 
@@ -464,7 +466,7 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
                 var billboard = marker.GetComponentInChildren<MarkerBillboard>();
                 if (billboard != null)
                     billboard.ReapplySettings(_config.orientation_settings,
-                        MarkerHierarchyResolver.ResolveFacingModeOverride(source.hierarchy_level_key));
+                        MarkerStyle.Levels.ResolveFacingModeOverride(source.hierarchy_level_key));
             }
             // A POI's level is searchable and filterable: re-index
             RaiseMarkersChanged();

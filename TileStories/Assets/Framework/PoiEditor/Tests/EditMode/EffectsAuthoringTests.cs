@@ -23,9 +23,6 @@ namespace TileStories.Editor.Tests
         private const BindingFlags Static = BindingFlags.NonPublic | BindingFlags.Static;
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;
 
-        [TearDown]
-        public void TearDown() => MarkerHierarchyResolver.ResetToDefaults();
-
         private static string[] EditorOptions(string fieldName)
         {
             var value = (string[])typeof(POIEditorToolWindow).GetField(fieldName, Static)?.GetValue(null);
@@ -55,8 +52,8 @@ namespace TileStories.Editor.Tests
                     foreach (string halo in halos)
                     {
                         var level = new HierarchyLevelEntry { key = "k", size_cm = 10f, ripple_effect = ripple, halo_effect = halo };
-                        MarkerHierarchyResolver.Configure(new[] { level });
-                        Assert.IsTrue(MarkerHierarchyResolver.TryResolveByKey("k", out var style), $"{ripple}|{halo} must resolve");
+                        var resolver = new MarkerHierarchyResolver(new[] { level });
+                        Assert.IsTrue(resolver.TryResolveByKey("k", out var style), $"{ripple}|{halo} must resolve");
                         reached |= style.EffectFlags;
                         if (halo == "none") singles.Add(style.EffectFlags);
                         if (ripple == "none") singles.Add(style.EffectFlags);

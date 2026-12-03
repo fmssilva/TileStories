@@ -125,6 +125,10 @@ namespace TileStories.Wall
         // Same source as the _hierarchyStyle resolution in ApplyVisuals.
         public string HierarchyLevelKey => _anchor?.Data?.hierarchy_level_key ?? string.Empty;
 
+        // The wall's marker look tables this marker was drawn with, and its level's priority in them (LOD's order)
+        public WallMarkerStyle Style => _settings.Style ?? WallMarkerStyle.Default;
+        public int LevelPriority => Style.Levels.GetLevelPriority(HierarchyLevelKey);
+
         private void OnValidate()
         {
             EnsureMarkerWiring(allowCreate: false);
@@ -189,7 +193,7 @@ namespace TileStories.Wall
                 return;
             }
 
-            _hasHierarchy = MarkerHierarchyResolver.TryResolveByKey(poi.hierarchy_level_key, out _hierarchyStyle);
+            _hasHierarchy = Style.Levels.TryResolveByKey(poi.hierarchy_level_key, out _hierarchyStyle);
             if (!_hasHierarchy) _hierarchyStyle = MarkerHierarchyResolver.Fallback;
         }
 
@@ -232,7 +236,7 @@ namespace TileStories.Wall
             }
 
             MarkerVisualState state = MarkerVisualResolver.Resolve(poi, _settings);
-            CategoryPalette.TryResolveConfigured(poi.category, out var categoryColor, out _);
+            Style.Categories.TryResolveConfigured(poi.category, out var categoryColor, out _);
             _resolvedCategoryColor = categoryColor;
             var activeIconLibrary = _settings.WallIconLibrary != null ? _settings.WallIconLibrary : iconLibrary;
             Sprite iconSprite = ResolveIconWithFallback(activeIconLibrary, state.IconKey);

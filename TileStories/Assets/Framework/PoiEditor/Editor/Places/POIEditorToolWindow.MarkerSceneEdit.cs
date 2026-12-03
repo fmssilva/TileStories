@@ -59,7 +59,7 @@ namespace TileStories.Editor
         {
             string warning = FacingEditAdvice.GetSliderWarning(
                 _config?.orientation_settings,
-                MarkerHierarchyResolver.ResolveFacingModeOverride(poi.hierarchy_level_key),
+                new MarkerHierarchyResolver(_config?.hierarchy_levels).ResolveFacingModeOverride(poi.hierarchy_level_key),
                 xChanged, yChanged, zChanged);
 
             if (!string.IsNullOrEmpty(warning))
@@ -103,7 +103,7 @@ namespace TileStories.Editor
             // camera-orbit drag is also a MouseDrag event -- neither is an authored edit.
             var settings = _config.orientation_settings;
             bool previewActive = settings?.edit_mode_preview_enabled == true;
-            string levelOverride = MarkerHierarchyResolver.ResolveFacingModeOverride(poi.hierarchy_level_key);
+            string levelOverride = new MarkerHierarchyResolver(_config?.hierarchy_levels).ResolveFacingModeOverride(poi.hierarchy_level_key);
             string facingMode = FacingEditAdvice.EffectiveFacingMode(settings, levelOverride);
 
             // Observe first (raw pose), so a blocked drag on a verified POI still counts

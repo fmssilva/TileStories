@@ -29,8 +29,6 @@ namespace TileStories.Wall
         // Spawn all configured marker variants and emit a compact summary for each.
         private void Start()
         {
-            CategoryPalette.Configure(MarkerGalleryDefinitions.Overrides);
-
             Debug.Log($"[MarkerGalleryDiag] mode enabled={enableDeepDiagnostics} forceAll={forceDiagnosticsAllEntries} focusedOnly={diagnosticsOnlyFocusedEntry} focusLabel='{diagnosticsFocusLabel}' entries={MarkerGalleryDefinitions.Entries.Count}");
 
             string currentGroup = null;

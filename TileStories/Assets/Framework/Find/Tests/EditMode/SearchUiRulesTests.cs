@@ -521,7 +521,7 @@ namespace TileStories.Editor.Tests
             var map = new MinimapView(new VisualElement());
             try
             {
-                map.Rebuild(pois, new MinimapSettings { projection = "wall", icon_style = "dots_only" }, null);
+                map.Rebuild(pois, new MinimapSettings { projection = "wall", icon_style = "dots_only" }, null, WallMarkerStyle.Default);
                 Assert.AreEqual(2, map.Positions.Count, "one dot per POI with an id");
                 Assert.AreEqual(StyleKeyword.Null, map.DotOf("left").style.backgroundColor.keyword,
                     "Plain dots: no per-POI colour, the stylesheet's one dot colour applies");
@@ -543,8 +543,8 @@ namespace TileStories.Editor.Tests
                 Assert.AreEqual("right", SelectionEventBus.CurrentPoiId);
                 Assert.AreEqual(MinimapView.FadedOpacity, map.DotOf("left").style.opacity.value, 1e-5, "the others fade");
 
-                map.Rebuild(pois, new MinimapSettings { projection = "wall", icon_style = "category_colored_dots" }, null);
-                Assert.AreEqual(CategoryPalette.ResolveColor("military"), map.DotOf("right").style.backgroundColor.value,
+                map.Rebuild(pois, new MinimapSettings { projection = "wall", icon_style = "category_colored_dots" }, null, WallMarkerStyle.Default);
+                Assert.AreEqual(WallMarkerStyle.Default.Categories.ResolveColor("military"), map.DotOf("right").style.backgroundColor.value,
                     "Category colours: the category's colour");
             }
             finally { map.Dispose(); }

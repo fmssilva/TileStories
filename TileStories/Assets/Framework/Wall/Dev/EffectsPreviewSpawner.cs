@@ -174,7 +174,7 @@ namespace TileStories.Wall
 
             var basePoi = FindPoi(config, preview.base_poi_id);
             float baseSizeCm = DefaultSizeCm;
-            if (basePoi != null && MarkerHierarchyResolver.TryResolveByKey(basePoi.hierarchy_level_key, out var baseStyle))
+            if (basePoi != null && new MarkerHierarchyResolver(config.hierarchy_levels).TryResolveByKey(basePoi.hierarchy_level_key, out var baseStyle))
                 baseSizeCm = baseStyle.SizeCm;
 
             string baseMarkerName = basePoi == null ? PlainCircleName

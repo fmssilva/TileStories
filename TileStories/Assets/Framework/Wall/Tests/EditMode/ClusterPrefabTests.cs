@@ -105,53 +105,48 @@ namespace TileStories.Tests
                 FrameworkPaths.MarkerIconLibrary);
             Assert.IsNotNull(iconLibrary, "IconLibrary.asset missing (expected at Assets/Framework/Runtime/UI/World/Markers/IconLibrary.asset)");
 
-            CategoryPalette.Configure(ClusterGalleryDefinitions.Overrides);
+            // 3 religious members -> dominant category "religious" -> icon_key "temple".
+            var members = new List<MarkerView>();
+            for (int i = 0; i < 3; i++)
+            {
+                var go = new GameObject("domtest_member_" + i, typeof(MarkerView), typeof(CanvasGroup));
+                var anchor = go.AddComponent<POIAnchor>();
+                anchor.Initialise(new POIData { id = "domtest_m" + i, category = "religious" });
+                var view = go.GetComponent<MarkerView>();
+                // the members carry the gallery's category table (religious -> temple): the cluster reads it from them
+                view.Initialise(anchor, ClusterGalleryDefinitions.Settings());
+                members.Add(view);
+            }
+
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
+            var instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
             try
             {
-                // 3 religious members -> dominant category "religious" -> icon_key "temple".
-                var members = new List<MarkerView>();
-                for (int i = 0; i < 3; i++)
-                {
-                    var go = new GameObject("domtest_member_" + i, typeof(MarkerView), typeof(CanvasGroup));
-                    var anchor = go.AddComponent<POIAnchor>();
-                    anchor.Initialise(new POIData { id = "domtest_m" + i, category = "religious" });
-                    members.Add(go.GetComponent<MarkerView>());
-                }
+                var mcv = instance.GetComponent<MarkerClusterView>();
 
-                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
-                var instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
-                try
-                {
-                    var mcv = instance.GetComponent<MarkerClusterView>();
+                var domSettings = new LodSettings { cluster_icon_mode = "dominant_category" };
+                mcv.Initialize(members, iconLibrary, domSettings);
+                Assert.IsTrue(mcv.DominantIcon.gameObject.activeSelf,
+                    "DominantIcon must be active in dominant_category mode");
+                Assert.IsNotNull(mcv.DominantIcon.sprite,
+                    "DominantIcon sprite must resolve end-to-end (religious -> temple -> IconTemple)");
 
-                    var domSettings = new LodSettings { cluster_icon_mode = "dominant_category" };
-                    mcv.Initialize(members, iconLibrary, domSettings);
-                    Assert.IsTrue(mcv.DominantIcon.gameObject.activeSelf,
-                        "DominantIcon must be active in dominant_category mode");
-                    Assert.IsNotNull(mcv.DominantIcon.sprite,
-                        "DominantIcon sprite must resolve end-to-end (religious -> temple -> IconTemple)");
+                var countSettings = new LodSettings { cluster_icon_mode = "count_only" };
+                mcv.Initialize(members, iconLibrary, countSettings);
+                Assert.IsFalse(mcv.DominantIcon.gameObject.activeSelf,
+                    "DominantIcon must stay inactive in count_only mode");
 
-                    var countSettings = new LodSettings { cluster_icon_mode = "count_only" };
-                    mcv.Initialize(members, iconLibrary, countSettings);
-                    Assert.IsFalse(mcv.DominantIcon.gameObject.activeSelf,
-                        "DominantIcon must stay inactive in count_only mode");
-
-                    var pieSettings = new LodSettings { cluster_icon_mode = "pie_and_count" };
-                    mcv.Initialize(members, iconLibrary, pieSettings);
-                    Assert.IsFalse(mcv.DominantIcon.gameObject.activeSelf,
-                        "DominantIcon must stay inactive in pie_and_count mode");
-                }
-                finally
-                {
-                    Object.DestroyImmediate(instance);
-                }
-
-                foreach (var m in members) if (m) Object.DestroyImmediate(m.gameObject);
+                var pieSettings = new LodSettings { cluster_icon_mode = "pie_and_count" };
+                mcv.Initialize(members, iconLibrary, pieSettings);
+                Assert.IsFalse(mcv.DominantIcon.gameObject.activeSelf,
+                    "DominantIcon must stay inactive in pie_and_count mode");
             }
             finally
             {
-                CategoryPalette.ClearOverrides();
+                Object.DestroyImmediate(instance);
             }
+
+            foreach (var m in members) if (m) Object.DestroyImmediate(m.gameObject);
         }
     }
 }

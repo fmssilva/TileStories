@@ -36,16 +36,12 @@ namespace TileStories.Tests
         public void HighestPriorityLevel_MatchesTheRuntimeResolver()
         {
             var levels = new List<HierarchyLevelEntry> { L("x", 40), L("y", 0), L("z", 3), L("w", 3) };
-            MarkerHierarchyResolver.Configure(levels);
-            try
-            {
-                string expected = null;
-                int best = int.MaxValue;
-                foreach (var l in levels)
-                    if (MarkerHierarchyResolver.TryResolvePriority(l.key, out int p) && p < best) { best = p; expected = l.key; }
-                Assert.AreEqual(expected, POIEditorToolWindow.HighestPriorityLevelKey(levels));
-            }
-            finally { MarkerHierarchyResolver.ResetToDefaults(); }
+            var resolver = new MarkerHierarchyResolver(levels);
+            string expected = null;
+            int best = int.MaxValue;
+            foreach (var l in levels)
+                if (resolver.TryResolvePriority(l.key, out int p) && p < best) { best = p; expected = l.key; }
+            Assert.AreEqual(expected, POIEditorToolWindow.HighestPriorityLevelKey(levels));
         }
 
         [Test]
@@ -71,16 +67,12 @@ namespace TileStories.Tests
         {
             var levels = new List<HierarchyLevelEntry> { L("a", 5), L("", 0), null, L("b", 0), L("c", -3), L("d", 100) };
             var runtimeBefore = new Dictionary<string, int>();
-            MarkerHierarchyResolver.Configure(levels);
-            try
+            var resolver = new MarkerHierarchyResolver(levels);
+            foreach (var k in new[] { "a", "b", "c", "d" })
             {
-                foreach (var k in new[] { "a", "b", "c", "d" })
-                {
-                    Assert.IsTrue(MarkerHierarchyResolver.TryResolvePriority(k, out int p));
-                    runtimeBefore[k] = p;
-                }
+                Assert.IsTrue(resolver.TryResolvePriority(k, out int p));
+                runtimeBefore[k] = p;
             }
-            finally { MarkerHierarchyResolver.ResetToDefaults(); }
 
             Assert.AreEqual(2, POIEditorToolWindow.FillUnsetLevelPriorities(levels), "b and c were unset; the blank-key row is not a level");
             Assert.AreEqual(5, levels[0].priority, "a set priority is never touched");
@@ -100,13 +92,9 @@ namespace TileStories.Tests
             // runtime: b = the FIRST keyed row -> 1, a = 1; the tie goes to the earlier row, b.
             // Counting every row (the old copy of the rule) made b = 2 and picked a.
             Assert.AreEqual("b", POIEditorToolWindow.HighestPriorityLevelKey(levels));
-            MarkerHierarchyResolver.Configure(levels);
-            try
-            {
-                Assert.IsTrue(MarkerHierarchyResolver.TryResolvePriority("b", out int b));
-                Assert.AreEqual(1, b, "the runtime agrees");
-            }
-            finally { MarkerHierarchyResolver.ResetToDefaults(); }
+            var resolver = new MarkerHierarchyResolver(levels);
+            Assert.IsTrue(resolver.TryResolvePriority("b", out int b));
+            Assert.AreEqual(1, b, "the runtime agrees");
         }
 
         [Test]

@@ -1,4 +1,4 @@
-﻿﻿using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using TileStories.Data;
@@ -43,10 +43,10 @@ namespace TileStories.Wall
         }
     }
 
-    // Wall-configurable hierarchy levels. Same pattern as StatusRamp: a static
-    // class with Configure / ResetToDefaults / TryResolveByKey / TryResolvePriority (priority-ordered).
-    // Empty or missing config means TryResolveByKey returns false and callers fall back to Fallback.
-    public static class MarkerHierarchyResolver
+    // Wall-configurable hierarchy levels: one wall's table (WallMarkerStyle.From), with TryResolveByKey /
+    // TryResolvePriority (priority-ordered). Empty or missing levels mean TryResolveByKey returns false and
+    // callers fall back to Fallback. The row parsers (StyleOf, EffectFlagsOf, EffectivePriority) are pure statics.
+    public sealed class MarkerHierarchyResolver
     {
         // A 0cm marker is invisible, not gracefully degraded -- so the fallback
         // size matches today's prefab default (12cm) rather than 0. Every other
@@ -55,13 +55,10 @@ namespace TileStories.Wall
         public static readonly HierarchyStyle Fallback =
             new HierarchyStyle(12f, false, MarkerEffectFlags.None, false, 0f, 0.35f);
 
-        private static readonly HierarchyLevelEntry[] _defaultEntries =
-            System.Array.Empty<HierarchyLevelEntry>();
-
-        private static Dictionary<string, HierarchyStyle> _stylesByKey = new();
-        private static Dictionary<string, int> _levelIndexByKey = new();
-        private static Dictionary<string, int> _priorityByKey = new();
-        private static Dictionary<string, string> _facingModeOverrideByKey = new();
+        private readonly Dictionary<string, HierarchyStyle> _stylesByKey = new Dictionary<string, HierarchyStyle>();
+        private readonly Dictionary<string, int> _levelIndexByKey = new Dictionary<string, int>();
+        private readonly Dictionary<string, int> _priorityByKey = new Dictionary<string, int>();
+        private readonly Dictionary<string, string> _facingModeOverrideByKey = new Dictionary<string, string>();
 
         // The effects a level requests, parsed from its ripple_effect / halo_effect strings and
         // pulse flag. The one parser of those strings (the editor reuses it for its usage lines);
@@ -108,7 +105,7 @@ namespace TileStories.Wall
             return flags;
         }
 
-        // The ONE conversion from a table row to its resolved style. Configure uses it for real
+        // The ONE conversion from a table row to its resolved style. The constructor uses it for real
         // markers and the demo grid uses it for its level cells, so a column can never reach one
         // and silently miss the other (the demo grid once dropped every label override this way).
         public static HierarchyStyle StyleOf(HierarchyLevelEntry entry, bool logWarnings = true)
@@ -127,18 +124,10 @@ namespace TileStories.Wall
                 MarkerVisualSettings.ResolveLabelFontKey(entry.label_font_key));
         }
 
-        public static void Configure(IEnumerable<HierarchyLevelEntry> entries)
+        // Build the wall's table from its rows (keyed rows only; their position is the unset-priority fallback)
+        public MarkerHierarchyResolver(IEnumerable<HierarchyLevelEntry> entries)
         {
-            _stylesByKey.Clear();
-            _levelIndexByKey.Clear();
-            _priorityByKey.Clear();
-            _facingModeOverrideByKey.Clear();
-
-            if (entries == null)
-            {
-                Debug.Log("[Config] loaded 0 hierarchy levels");
-                return;
-            }
+            if (entries == null) return;
 
             int count = 0;
             foreach (var entry in entries)
@@ -146,30 +135,21 @@ namespace TileStories.Wall
                 if (entry == null || string.IsNullOrWhiteSpace(entry.key))
                     continue;
 
-                _stylesByKey[entry.key.Trim()] = StyleOf(entry);
-                _levelIndexByKey[entry.key.Trim()] = count;
-                _priorityByKey[entry.key.Trim()] = entry.priority;
-                _facingModeOverrideByKey[entry.key.Trim()] = entry.facing_mode_override ?? "";
+                string key = entry.key.Trim();
+                _stylesByKey[key] = StyleOf(entry);
+                _levelIndexByKey[key] = count;
+                _priorityByKey[key] = entry.priority;
+                _facingModeOverrideByKey[key] = entry.facing_mode_override ?? "";
                 count++;
             }
-
-            Debug.Log($"[Config] loaded {count} hierarchy levels");
-        }
-
-        public static void ResetToDefaults()
-        {
-            _stylesByKey = new Dictionary<string, HierarchyStyle>();
-            _levelIndexByKey = new Dictionary<string, int>();
-            _priorityByKey = new Dictionary<string, int>();
-            _facingModeOverrideByKey = new Dictionary<string, string>();
         }
 
         // Resolve a hierarchy level key to its facing_mode_override (spec _2.1
         // section 4.3). Empty/missing key or unknown key both mean "inherit the wall
         // setting" -- returns "" in either case, never throws.
-        public static string ResolveFacingModeOverride(string key)
+        public string ResolveFacingModeOverride(string key)
         {
-            if (!string.IsNullOrWhiteSpace(key) && _facingModeOverrideByKey != null &&
+            if (!string.IsNullOrWhiteSpace(key) &&
                 _facingModeOverrideByKey.TryGetValue(key.Trim(), out var modeOverride))
             {
                 return modeOverride;
@@ -178,14 +158,14 @@ namespace TileStories.Wall
         }
 
         // Resolve a hierarchy level key to its HierarchyStyle. On any failure path
-        // (blank/null key, unconfigured resolver, or unknown key) the out value is
+        // (blank/null key or unknown key) the out value is
         // the framework Fallback (12cm, no label/effects) -- never a 0cm/invisible
         // default, which is exactly the footgun Fallback exists to prevent. MarkerView
         // reassigns Fallback defensively, so this is idempotent for it; LODController
         // does not call this path. Callers that need ordering use GetLevelPriority.
-        public static bool TryResolveByKey(string key, out HierarchyStyle style)
+        public bool TryResolveByKey(string key, out HierarchyStyle style)
         {
-            if (!string.IsNullOrWhiteSpace(key) && _stylesByKey != null &&
+            if (!string.IsNullOrWhiteSpace(key) &&
                 _stylesByKey.TryGetValue(key.Trim(), out var resolved))
             {
                 style = resolved;
@@ -198,7 +178,7 @@ namespace TileStories.Wall
 
         // Resolve a hierarchy level key to its priority (lower = drawn on top /
         // survives count-cap truncation first). Semantics:
-        //   unknown / blank / unconfigured -> int.MaxValue + false  (lowest priority)
+        //   unknown / blank                -> int.MaxValue + false  (lowest priority)
         //   authored priority >= 1         -> returned as-is        (explicit author order)
         //   authored priority <= 0 (unset)   -> positional index (1-based row fallback)
         //   duplicate priorities           -> both keys resolve to the same value
@@ -206,10 +186,10 @@ namespace TileStories.Wall
         // LODController's count-cap truncation relies on (lowest priority hidden first).
         // Kept distinct from the positional _levelIndexByKey so a wall can reorder
         // priority without reshuffling table rows.
-        public static bool TryResolvePriority(string key, out int priority)
+        public bool TryResolvePriority(string key, out int priority)
         {
             priority = int.MaxValue;
-            if (string.IsNullOrWhiteSpace(key) || _priorityByKey == null)
+            if (string.IsNullOrWhiteSpace(key))
                 return false;
 
             if (!_priorityByKey.TryGetValue(key.Trim(), out var authored))
@@ -230,7 +210,7 @@ namespace TileStories.Wall
         public static int EffectivePriority(int authored, int keyedRowIndex) => authored >= 1 ? authored : keyedRowIndex + 1;
 
         // Convenience wrapper: ordering priority for a key, unknown keys ranking last.
-        public static int GetLevelPriority(string key)
+        public int GetLevelPriority(string key)
         {
             return TryResolvePriority(key, out var p) ? p : int.MaxValue;
         }

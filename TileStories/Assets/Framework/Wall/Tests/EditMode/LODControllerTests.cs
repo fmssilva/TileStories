@@ -19,7 +19,6 @@ namespace TileStories.Tests
         [SetUp]
         public void SetUp()
         {
-            MarkerHierarchyResolver.ResetToDefaults();
             _defaultBands = LodSettings.DefaultBands();
         }
 
@@ -27,7 +26,6 @@ namespace TileStories.Tests
         public void TearDown()
         {
             ResetZoomState();
-            MarkerHierarchyResolver.ResetToDefaults();
             foreach (var go in _trackedGOs)
                 if (go) UnityEngine.Object.DestroyImmediate(go);
             _trackedGOs.Clear();
@@ -234,7 +232,7 @@ namespace TileStories.Tests
             Assert.AreEqual(0, cmp);
         }
 
-        // --- MarkerHierarchyResolver.GetLevelPriority integration ---
+        // --- MarkerHierarchyResolver (instance).GetLevelPriority integration ---
 
         [Test]
         public void GetLevelPriority_FallbackPriority_Is1BasedRowOrder()
@@ -245,11 +243,11 @@ namespace TileStories.Tests
                 new HierarchyLevelEntry { key = "level_2" },
                 new HierarchyLevelEntry { key = "level_3" },
             };
-            MarkerHierarchyResolver.Configure(entries);
+            var resolver = new MarkerHierarchyResolver(entries);
 
-            Assert.AreEqual(1, MarkerHierarchyResolver.GetLevelPriority("level_1"));
-            Assert.AreEqual(2, MarkerHierarchyResolver.GetLevelPriority("level_2"));
-            Assert.AreEqual(3, MarkerHierarchyResolver.GetLevelPriority("level_3"));
+            Assert.AreEqual(1, resolver.GetLevelPriority("level_1"));
+            Assert.AreEqual(2, resolver.GetLevelPriority("level_2"));
+            Assert.AreEqual(3, resolver.GetLevelPriority("level_3"));
         }
 
         [Test]
@@ -260,25 +258,23 @@ namespace TileStories.Tests
                 new HierarchyLevelEntry { key = "level_1" },
                 new HierarchyLevelEntry { key = "level_2" },
             };
-            MarkerHierarchyResolver.Configure(entries);
+            var resolver = new MarkerHierarchyResolver(entries);
 
-            Assert.AreEqual(int.MaxValue, MarkerHierarchyResolver.GetLevelPriority("unknown_key"));
-            Assert.AreEqual(int.MaxValue, MarkerHierarchyResolver.GetLevelPriority(""));
-            Assert.AreEqual(int.MaxValue, MarkerHierarchyResolver.GetLevelPriority(null));
+            Assert.AreEqual(int.MaxValue, resolver.GetLevelPriority("unknown_key"));
+            Assert.AreEqual(int.MaxValue, resolver.GetLevelPriority(""));
+            Assert.AreEqual(int.MaxValue, resolver.GetLevelPriority(null));
         }
 
         [Test]
-        public void GetLevelPriority_AfterReset_ReturnsMaxValue()
+        public void GetLevelPriority_ResolverWithNoRows_ReturnsMaxValue()
         {
             var entries = new List<HierarchyLevelEntry>
             {
                 new HierarchyLevelEntry { key = "level_1" },
             };
-            MarkerHierarchyResolver.Configure(entries);
-            Assert.AreEqual(1, MarkerHierarchyResolver.GetLevelPriority("level_1"));
+            Assert.AreEqual(1, new MarkerHierarchyResolver(entries).GetLevelPriority("level_1"));
 
-            MarkerHierarchyResolver.ResetToDefaults();
-            Assert.AreEqual(int.MaxValue, MarkerHierarchyResolver.GetLevelPriority("level_1"));
+            Assert.AreEqual(int.MaxValue, new MarkerHierarchyResolver(null).GetLevelPriority("level_1"));
         }
 private static LodSettings MakeSettings(
             string mode,

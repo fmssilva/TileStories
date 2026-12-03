@@ -11,7 +11,7 @@ namespace TileStories.Editor.Tests
 {
     // The card's status colour (_3.1 step 5b) comes from the MARKERS' outline rule, on the SHIPPED wall's own Outline
     // Types table: the same colour and line style as the POI's marker ring in every outline mode, the tokens only when
-    // the wall draws no ring. Palettes are configured exactly as WallSession does (MarkerVisualSettings.ApplyPalettes).
+    // the wall draws no ring. The look is resolved exactly as WallSession does (MarkerVisualSettings.Resolve, its WallMarkerStyle included).
     [Category("Card")]
     public class CardStatusRuleTests
     {
@@ -24,19 +24,10 @@ namespace TileStories.Editor.Tests
 
         private static MarkerVisualSettings LookOf(WallConfigData config)
         {
-            MarkerVisualSettings.ApplyPalettes(config);
             return MarkerVisualSettings.Resolve(config, null);
         }
 
         private static POIData Poi(WallConfigData config, string id) => config.pois.Single(p => p.id == id);
-
-        [TearDown]
-        public void ResetPalettes()
-        {
-            StatusRamp.ResetToDefaults();
-            CategoryPalette.ClearOverrides();
-            MarkerHierarchyResolver.ResetToDefaults();
-        }
 
         [TestCase("uniform"), TestCase("per_type"), TestCase("same_hue"), TestCase("none")]
         public void EveryShippedPoi_TheCardShowsExactlyItsMarkersRing_InEveryOutlineMode(string mode)

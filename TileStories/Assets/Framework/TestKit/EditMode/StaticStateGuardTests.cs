@@ -85,7 +85,7 @@ namespace TileStories.Editor.Tests
             Assert.Greater(files, 300, "the scan read the runtime's sources (SourceRoots.Runtime and each wall's Scripts/)");
             CollectionAssert.Contains(found, "SelectionEventBus.CurrentPoiId", "an auto-property with a setter");
             CollectionAssert.Contains(found, "SelectionEventBus.OnMarkerSelected", "an event");
-            CollectionAssert.Contains(found, "CategoryPalette._colorOverrides", "a field");
+            CollectionAssert.Contains(found, "MarkerOverlapResolver._warnedOnce", "a field");
             CollectionAssert.Contains(found, "ThemeController.Marked", "a readonly collection created empty");
         }
 

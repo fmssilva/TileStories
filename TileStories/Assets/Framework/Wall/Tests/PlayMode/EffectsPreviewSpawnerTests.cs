@@ -45,9 +45,6 @@ namespace TileStories.Tests
             // settings in the shipped config must never change what these tests prove.
             _config.effect_defaults.preview = new EffectDefaults.EffectPreviewSettings();
 
-            CategoryPalette.Configure(_config.category_styles);
-            MarkerHierarchyResolver.Configure(_config.hierarchy_levels);
-
             foreach (var stray in GameObject.FindGameObjectsWithTag("MainCamera"))
                 Object.DestroyImmediate(stray);
             _camGO = new GameObject("TestCamera") { tag = "MainCamera" };
@@ -59,7 +56,6 @@ namespace TileStories.Tests
         [UnityTearDown]
         public IEnumerator TearDown()
         {
-            MarkerHierarchyResolver.ResetToDefaults();
             foreach (var go in new[] { _wsGO, _anchorGO, GameObject.Find("EffectsPreview") })
                 if (go != null) Object.DestroyImmediate(go);
             if (_camGO != null)
@@ -509,7 +505,6 @@ namespace TileStories.Tests
             level.pulse = true;
             level.ripple_effect = "ripple_rings";
             level.halo_effect = "beacon";
-            MarkerHierarchyResolver.Configure(_config.hierarchy_levels);
             var ws = Spawn();
             yield return null;
 

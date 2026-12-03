@@ -42,7 +42,6 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Wall/Dev/OrientationGalleryHarness.cs"] = 1,
             ["Assets/Framework/Wall/Dev/OutlinePreviewSpawner.cs"] = 1,
             ["Assets/Framework/Wall/Editor/ClusterPrefabWiring.cs"] = 2,
-            ["Assets/Framework/Wall/Runtime/Rules/MarkerHierarchyResolver.cs"] = 2,
             ["Assets/Framework/Wall/Runtime/Session/WallSession.cs"] = 4,
             ["Assets/Framework/Wall/Runtime/Tracking/ImmersalWallTracker.cs"] = 1,
             ["Assets/Framework/WallTime/Runtime/State/WallTimeHost.cs"] = 1,

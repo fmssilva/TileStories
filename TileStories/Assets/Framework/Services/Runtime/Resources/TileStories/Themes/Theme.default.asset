@@ -3584,6 +3584,8 @@ MonoBehaviour:
       option: accent
     - knob: wobble
       option: neat
+    - knob: onTapRecipe
+      option: fan
     displayFont: 
   - knob: style
     option: playful
@@ -4042,6 +4044,8 @@ MonoBehaviour:
       option: soft
     - knob: wobble
       option: sketchy
+    - knob: onTapRecipe
+      option: balloon
     displayFont: fredoka_semibold
   - knob: roundness
     option: sharp

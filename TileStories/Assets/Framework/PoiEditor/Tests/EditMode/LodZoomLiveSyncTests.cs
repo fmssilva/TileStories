@@ -38,8 +38,6 @@ namespace TileStories.Editor.Tests
             _created.Clear();
             foreach (var c in _silencedCameras) if (c != null) c.enabled = true;
             _silencedCameras.Clear();
-            MarkerHierarchyResolver.ResetToDefaults();
-            StatusRamp.ResetToDefaults();
         }
 
         public sealed class Row

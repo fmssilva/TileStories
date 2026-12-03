@@ -469,7 +469,7 @@ namespace TileStories.Tests
             yield return ApplySearch(s => { s.minimap.visibility = "always"; s.minimap.icon_style = "dots_only"; });
             Assert.AreEqual(StyleKeyword.Null, Host.Minimap.DotOf(id).style.backgroundColor.keyword, "Plain dots: the stylesheet's colour");
             yield return ApplySearch(s => { s.minimap.visibility = "always"; s.minimap.icon_style = "category_colored_dots"; });
-            Assert.AreEqual(CategoryPalette.ResolveColor(poi.category), Host.Minimap.DotOf(id).style.backgroundColor.value, "Category colours");
+            Assert.AreEqual(Session.MarkerStyle.Categories.ResolveColor(poi.category), Host.Minimap.DotOf(id).style.backgroundColor.value, "Category colours");
             yield return ApplySearch(s => { s.minimap.visibility = "always"; s.minimap.icon_style = "mini_icons"; });
             Assert.IsTrue(Host.Minimap.DotOf(id).ClassListContains("minimap-dot--icon"), "Category icons: the icon dot");
             Assert.IsNotNull(Host.Minimap.DotOf(id).Q("minimap-icon-" + id), "with the category's icon");

@@ -274,11 +274,11 @@ namespace TileStories.Tests
         {
             // Author a genuinely small tier (half the Fallback size) -- the worst case:
             // small base marker + large displacement offset.
-            MarkerHierarchyResolver.ResetToDefaults();
-            MarkerHierarchyResolver.Configure(new List<HierarchyLevelEntry>
+            var tinyLook = MarkerVisualSettings.Default();
+            tinyLook.Style = new WallMarkerStyle(levels: new MarkerHierarchyResolver(new List<HierarchyLevelEntry>
             {
                 new HierarchyLevelEntry { key = "tiny", size_cm = 6f },
-            });
+            }));
 
             var prefab = MarkerGalleryTestFixture.LoadPrefab();
 
@@ -293,7 +293,7 @@ namespace TileStories.Tests
                 has_status = false, hierarchy_level_key = "tiny",
             });
             var controlView = controlGo.GetComponentInChildren<MarkerView>();
-            controlView.Initialise(controlAnchor, MarkerVisualSettings.Default());
+            controlView.Initialise(controlAnchor, tinyLook);
             var controlReveal = controlGo.GetComponent<MarkerRevealEffect>();
             if (controlReveal != null) { controlReveal.SkipToEnd(); }
 
@@ -317,7 +317,7 @@ namespace TileStories.Tests
                 });
 
                 var view = go.GetComponentInChildren<MarkerView>();
-                view.Initialise(anchor, MarkerVisualSettings.Default());
+                view.Initialise(anchor, tinyLook);
 
                 var reveal = go.GetComponent<MarkerRevealEffect>();
                 if (reveal != null)
@@ -368,7 +368,6 @@ namespace TileStories.Tests
                     $"displacement altered '{m.PoiId}'s tap-target height ({controlSize.y} -> {displacedSize.y} world units)");
             }
 
-            MarkerHierarchyResolver.ResetToDefaults();
         }
 
         // The real uGUI tap surface is whatever RectTransform MarkerSelectable sits on;

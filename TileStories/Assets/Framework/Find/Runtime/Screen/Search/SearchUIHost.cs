@@ -103,7 +103,7 @@ namespace TileStories.Find
 
             var config = FindHost.Of(wallSession).SearchConfig;
             Tray.Rebuild(FilterTrayView.BuildOptions(config, settings.filter));
-            Minimap.Rebuild(MarkerPoints(), settings.minimap, wallSession.WallIconLibrary);
+            Minimap.Rebuild(MarkerPoints(), settings.minimap, wallSession.WallIconLibrary, wallSession.MarkerStyle);
             ViewModes.Configure(settings.results, settings.minimap.enabled);
 
             Voice?.Dispose();

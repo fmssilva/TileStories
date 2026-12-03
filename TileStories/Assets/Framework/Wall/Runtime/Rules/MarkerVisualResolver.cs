@@ -29,7 +29,7 @@ namespace TileStories.Wall
     }
 
     // The marker visual rules in one pure place (_2.2.1 section 4): category colour and icon,
-    // status ring, badge and the same-hue fill. Static palettes are read, nothing is written.
+    // status ring, badge and the same-hue fill. The settings' WallMarkerStyle is read, nothing is written.
     public static class MarkerVisualResolver
     {
         public const string FallbackUnknownIconKey = "unknown";
@@ -40,15 +40,16 @@ namespace TileStories.Wall
         {
             var state = new MarkerVisualState { IconOpacity = 1f };
             if (poi == null || settings == null) return state;
+            var style = settings.Style ?? WallMarkerStyle.Default;
 
-            bool hasCategory = CategoryPalette.TryResolveConfigured(poi.category, out Color categoryColor, out string categoryIconKey);
+            bool hasCategory = style.Categories.TryResolveConfigured(poi.category, out Color categoryColor, out string categoryIconKey);
             bool isUnknown = poi.has_status && poi.status_unknown;
             bool knownStatus = poi.has_status && !isUnknown;
             bool sameHueFill = settings.OutlineMode == MarkerOutlineMode.SameHue && knownStatus;
             StatusLevel knownLevel = default;
             float statusPct = poi.status_pct;
             if (knownStatus)
-                statusPct = ResolveKnownLevel(poi, out knownLevel);
+                statusPct = ResolveKnownLevel(style.Status, poi, out knownLevel);
 
             // Symbol: coloured by category; a custom symbol replaces just the icon
             state.HasConfiguredCategory = hasCategory;
@@ -72,7 +73,7 @@ namespace TileStories.Wall
             bool canRing = settings.HasOutlineLevels && poi.has_status && settings.OutlineMode != MarkerOutlineMode.None
                 && (settings.OutlineMode != MarkerOutlineMode.SameHue || hasCategory);
             StatusLevel unknownLevel = default;
-            bool hasUnknownLevel = isUnknown && TryResolveUnknownLevel(poi, out unknownLevel);
+            bool hasUnknownLevel = isUnknown && TryResolveUnknownLevel(style.Status, poi, out unknownLevel);
             state.ShowRing = canRing && (knownStatus || hasUnknownLevel);
             if (state.ShowRing)
             {
@@ -90,13 +91,13 @@ namespace TileStories.Wall
             }
             else if (settings.HasOutlineLevels && isUnknown)
             {
-                var def = ResolveUnknownBadge(poi);
+                var def = ResolveUnknownBadge(style.Badges, poi);
                 state.Badge = BadgeSource.UnknownStatus;
                 state.BadgeColor = def.Color;
                 state.BadgeIconKey = def.IconKey;
             }
             else if (settings.HasOutlineLevels && settings.UseBadge && !string.IsNullOrWhiteSpace(poi.badge_category)
-                && BadgeCategoryPalette.TryResolve(poi.badge_category, out var badgeDef))
+                && style.Badges.TryResolve(poi.badge_category, out var badgeDef))
             {
                 state.Badge = BadgeSource.Category;
                 state.BadgeColor = badgeDef.Color;
@@ -115,11 +116,11 @@ namespace TileStories.Wall
         // percentage alone drew the wrong row. Only a POI with no (or a stale) key falls back to the
         // nearest percentage (the "Status %" slider of a wall with no Outline Types rows yet).
         // Returns the percentage that goes with the resolved level (for the same-hue shading).
-        private static float ResolveKnownLevel(POIData poi, out StatusLevel level)
+        private static float ResolveKnownLevel(StatusRamp ramp, POIData poi, out StatusLevel level)
         {
-            if (!string.IsNullOrWhiteSpace(poi.status_level_key) && StatusRamp.TryResolveByKey(poi.status_level_key, out level))
+            if (!string.IsNullOrWhiteSpace(poi.status_level_key) && ramp.TryResolveByKey(poi.status_level_key, out level))
                 return level.Pct;
-            level = StatusRamp.Resolve(poi.status_pct);
+            level = ramp.Resolve(poi.status_pct);
             return poi.status_pct;
         }
 
@@ -132,23 +133,23 @@ namespace TileStories.Wall
             return shaded;
         }
 
-        private static BadgeCategoryPalette.BadgeDefinition ResolveUnknownBadge(POIData poi)
+        private static BadgeCategoryPalette.BadgeDefinition ResolveUnknownBadge(BadgeCategoryPalette badges, POIData poi)
         {
             if (!string.IsNullOrWhiteSpace(poi.badge_category) &&
-                BadgeCategoryPalette.TryResolve(poi.badge_category, out var selected))
+                badges.TryResolve(poi.badge_category, out var selected))
                 return selected;
 
-            if (BadgeCategoryPalette.TryResolve(FallbackUnknownBadgeCategoryKey, out var fallback))
+            if (badges.TryResolve(FallbackUnknownBadgeCategoryKey, out var fallback))
                 return fallback;
 
             return new BadgeCategoryPalette.BadgeDefinition(StatusRamp.UnknownColor, FallbackUnknownIconKey);
         }
 
-        private static bool TryResolveUnknownLevel(POIData poi, out StatusLevel level)
+        private static bool TryResolveUnknownLevel(StatusRamp ramp, POIData poi, out StatusLevel level)
         {
-            if (!string.IsNullOrWhiteSpace(poi.status_level_key) && StatusRamp.TryResolveByKey(poi.status_level_key, out level))
+            if (!string.IsNullOrWhiteSpace(poi.status_level_key) && ramp.TryResolveByKey(poi.status_level_key, out level))
                 return true;
-            if (StatusRamp.TryResolveByKey(FallbackUnknownStatusLevelKey, out level))
+            if (ramp.TryResolveByKey(FallbackUnknownStatusLevelKey, out level))
                 return true;
             level = StatusRamp.UnknownFallbackLevel;
             return true;

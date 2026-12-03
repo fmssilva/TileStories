@@ -21,8 +21,8 @@ namespace TileStories.Wall
     // The single condition palette used everywhere a marker shows destruction
     // status: the gold ring, the same-hue ring + fill, and the badge fill all read from this
     // same table -- the outline modes never disagree about colour. Every level, including 100%, is fully opaque (see _2.2.3_Outline_Design.md,
-    // principle "a ring that fades is a bug").
-    public static class StatusRamp
+    // principle "a ring that fades is a bug"). One wall's table (WallMarkerStyle.From); the stock ramp is static.
+    public sealed class StatusRamp
     {
         private const string UnknownStatusLevelKey = "unknown";
 
@@ -46,10 +46,10 @@ namespace TileStories.Wall
             new StatusLevel(100, new Color(0.431f, 0.200f, 0.169f), "dotted"),
         };
 
-        private static StatusLevel[] _activeLevels = Levels;
-        private static Dictionary<string, StatusLevel> _activeLevelsByKey = BuildDefaultLevelKeyLookup();
+        private readonly StatusLevel[] _activeLevels = Levels;
+        private readonly Dictionary<string, StatusLevel> _activeLevelsByKey = BuildDefaultLevelKeyLookup();
 
-        public static IReadOnlyList<StatusLevel> ActiveLevels => _activeLevels;
+        public IReadOnlyList<StatusLevel> ActiveLevels => _activeLevels;
 
         // mode decides where each level's RING COLOUR comes from -- never the line style, which is
         // always per-row: Uniform -> every level shares uniformColor (a row's own color_hex is
@@ -57,13 +57,10 @@ namespace TileStories.Wall
         // PerType -> each row's color_hex as authored, falling back to the stock ramp colour when a
         // row leaves it empty; SameHue -> colour is irrelevant here (MarkerVisualResolver bypasses
         // the ring's stored colour and shades the category hue instead), so it is treated like PerType.
-        public static void Configure(IEnumerable<OutlineLevelEntry> entries, MarkerOutlineMode mode, Color uniformColor)
+        // Build the wall's table; null or empty rows = the stock ramp and its well-known keys.
+        public StatusRamp(IEnumerable<OutlineLevelEntry> entries, MarkerOutlineMode mode, Color uniformColor)
         {
-            if (entries == null)
-            {
-                _activeLevels = Levels;
-                return;
-            }
+            if (entries == null) return;
 
             var configured = new List<StatusLevel>();
             var configuredByKey = new Dictionary<string, StatusLevel>();
@@ -101,20 +98,15 @@ namespace TileStories.Wall
                 index++;
             }
 
-            _activeLevels = configured.Count > 0 ? configured.ToArray() : Levels;
-            _activeLevelsByKey = configuredByKey.Count > 0 ? configuredByKey : BuildDefaultLevelKeyLookup();
+            if (configured.Count == 0) return;
+            _activeLevels = configured.ToArray();
+            if (configuredByKey.Count > 0) _activeLevelsByKey = configuredByKey;
         }
 
-        public static void ResetToDefaults()
-        {
-            _activeLevels = Levels;
-            _activeLevelsByKey = BuildDefaultLevelKeyLookup();
-        }
-
-        public static bool TryResolveByKey(string key, out StatusLevel level)
+        public bool TryResolveByKey(string key, out StatusLevel level)
         {
             level = default;
-            if (string.IsNullOrWhiteSpace(key) || _activeLevelsByKey == null)
+            if (string.IsNullOrWhiteSpace(key))
                 return false;
 
             return _activeLevelsByKey.TryGetValue(key.Trim(), out level);
@@ -122,7 +114,7 @@ namespace TileStories.Wall
 
         // Snaps an arbitrary 0-100 destruction percentage to the nearest authored
         // level. Callers MUST check POIData.has_status before calling this at all.
-        public static StatusLevel Resolve(float pct)
+        public StatusLevel Resolve(float pct)
         {
             var levels = _activeLevels;
             var closest = levels[0];

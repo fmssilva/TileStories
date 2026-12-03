@@ -88,9 +88,6 @@ namespace TileStories.Tests
         public IEnumerator TearDown()
         {
             // - the harness configures the static marker palettes for the status entries, like a wall does
-            StatusRamp.ResetToDefaults();
-            CategoryPalette.ClearOverrides();
-            MarkerHierarchyResolver.ResetToDefaults();
             var scene = SceneManager.GetSceneByPath(ScenePath);
             SceneManager.SetActiveScene(SceneManager.CreateScene("AfterCardGalleryTest"));
             if (scene.IsValid() && scene.isLoaded) yield return SceneManager.UnloadSceneAsync(scene);

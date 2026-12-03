@@ -8,24 +8,13 @@ namespace TileStories.Tests
     [Category("Wall")]
     public class CategoryPaletteTests
     {
-        [SetUp]
-        public void SetUp()
-        {
-            CategoryPalette.ClearOverrides();
-        }
-
-        [TearDown]
-        public void TearDown()
-        {
-            CategoryPalette.ClearOverrides();
-        }
-
         [Test]
         public void ResolveColor_NullOrEmpty_ReturnsDefaultColor()
         {
-            Color c1 = CategoryPalette.ResolveColor(null);
-            Color c2 = CategoryPalette.ResolveColor("");
-            Color c3 = CategoryPalette.ResolveColor("   ");
+            var palette = new CategoryPalette(null);
+            Color c1 = palette.ResolveColor(null);
+            Color c2 = palette.ResolveColor("");
+            Color c3 = palette.ResolveColor("   ");
 
             // Default color is hash-based for empty strings, but null/empty returns a specific default
             // The actual default in CategoryPalette is (0.35f, 0.33f, 0.30f) but empty string gets hash
@@ -38,9 +27,10 @@ namespace TileStories.Tests
         [Test]
         public void ResolveColor_KnownCategory_ReturnsDeterministicHashColor()
         {
-            Color c1 = CategoryPalette.ResolveColor("religious");
-            Color c2 = CategoryPalette.ResolveColor("religious");
-            Color c3 = CategoryPalette.ResolveColor("military");
+            var palette = new CategoryPalette(null);
+            Color c1 = palette.ResolveColor("religious");
+            Color c2 = palette.ResolveColor("religious");
+            Color c3 = palette.ResolveColor("military");
 
             Assert.AreEqual(c1, c2, "Same category should return same colour.");
             Assert.AreNotEqual(c1, c3, "Different categories should return different colours.");
@@ -53,23 +43,25 @@ namespace TileStories.Tests
             {
                 new CategoryStyleEntry { key = "furniture", color_hex = "#FF0000" }
             };
-            CategoryPalette.Configure(overrides);
+            var palette = new CategoryPalette(overrides);
 
-            Color c = CategoryPalette.ResolveColor("furniture");
+            Color c = palette.ResolveColor("furniture");
             Assert.AreEqual(Color.red, c);
         }
 
         [Test]
         public void ResolveIconKey_KnownCategory_ReturnsKnownIcon()
         {
-            string key = CategoryPalette.ResolveIconKey("religious");
+            var palette = new CategoryPalette(null);
+            string key = palette.ResolveIconKey("religious");
             Assert.AreEqual("IconReligious", key);
         }
 
         [Test]
         public void ResolveIconKey_UnknownCategory_ReturnsUnknownFallback()
         {
-            string key = CategoryPalette.ResolveIconKey("unknown_category");
+            var palette = new CategoryPalette(null);
+            string key = palette.ResolveIconKey("unknown_category");
             Assert.AreEqual("unknown", key);
         }
 
@@ -80,9 +72,9 @@ namespace TileStories.Tests
             {
                 new CategoryStyleEntry { key = "furniture", icon_key = "chair" }
             };
-            CategoryPalette.Configure(overrides);
+            var palette = new CategoryPalette(overrides);
 
-            string key = CategoryPalette.ResolveIconKey("furniture");
+            string key = palette.ResolveIconKey("furniture");
             Assert.AreEqual("chair", key);
         }
 
@@ -106,10 +98,10 @@ namespace TileStories.Tests
         public void ResolveColor_ConfigureCategoryNotListed_StillUsesHashFallback()
         {
             // Configure with an empty list - should still use hash fallback
-            CategoryPalette.Configure(new CategoryStyleEntry[0]);
+            var palette = new CategoryPalette(new CategoryStyleEntry[0]);
 
-            Color c1 = CategoryPalette.ResolveColor("art");
-            Color c2 = CategoryPalette.ResolveColor("art");
+            Color c1 = palette.ResolveColor("art");
+            Color c2 = palette.ResolveColor("art");
 
             // Should still be deterministic
             Assert.AreEqual(c1, c2, "Hash fallback should still be deterministic.");
@@ -122,9 +114,9 @@ namespace TileStories.Tests
             {
                 new CategoryStyleEntry { key = "furniture", color_hex = "#00FF00" }
             };
-            CategoryPalette.Configure(overrides);
+            var palette = new CategoryPalette(overrides);
 
-            Color c = CategoryPalette.ResolveColor("furniture");
+            Color c = palette.ResolveColor("furniture");
             Assert.AreEqual(new Color(0f, 1f, 0f), c);
         }
 
@@ -135,9 +127,9 @@ namespace TileStories.Tests
             {
                 new CategoryStyleEntry { key = "furniture", icon_key = "custom_icon" }
             };
-            CategoryPalette.Configure(overrides);
+            var palette = new CategoryPalette(overrides);
 
-            string key = CategoryPalette.ResolveIconKey("furniture");
+            string key = palette.ResolveIconKey("furniture");
             Assert.AreEqual("custom_icon", key);
         }
     }

@@ -172,8 +172,6 @@ namespace TileStories.Card
             EnsureBuilt();
             var settings = wall.card_settings;
             _shownSettings = settings;
-            // - the marker palettes the status block reads, configured exactly as a wall configures them
-            MarkerVisualSettings.ApplyPalettes(wall);
             // - as on a real wall, the shown POI is one of the wall's POIs (wall_locator lays it among them)
             wall.pois.Add(poi);
             Sheet.Viewer = () => viewer;

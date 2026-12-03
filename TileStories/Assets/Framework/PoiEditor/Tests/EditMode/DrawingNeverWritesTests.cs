@@ -164,16 +164,12 @@ namespace TileStories.Editor.Tests
             // What the runtime does with the file as written, BEFORE the Editor ever sees it
             var raw = JsonUtility.FromJson<WallConfigData>(minimalJson);
             var runtimePriority = new Dictionary<string, int>();
-            MarkerHierarchyResolver.Configure(raw.hierarchy_levels);
-            try
+            var resolver = new MarkerHierarchyResolver(raw.hierarchy_levels);
+            foreach (var level in raw.hierarchy_levels)
             {
-                foreach (var level in raw.hierarchy_levels)
-                {
-                    Assert.IsTrue(MarkerHierarchyResolver.TryResolvePriority(level.key, out int p));
-                    runtimePriority[level.key] = p;
-                }
+                Assert.IsTrue(resolver.TryResolvePriority(level.key, out int p));
+                runtimePriority[level.key] = p;
             }
-            finally { MarkerHierarchyResolver.ResetToDefaults(); }
             var runtimeLook = MarkerVisualSettings.Resolve(raw, null);
 
             // Load it through the real window

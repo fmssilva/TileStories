@@ -377,8 +377,6 @@ namespace TileStories.Tests
         {
             SelectionEventBus.ResetState();
             ARZoomState.SetZoom(1f, 1f, 4f);
-            MarkerHierarchyResolver.ResetToDefaults();
-            StatusRamp.ResetToDefaults();
             var wallScene = SceneManager.GetSceneByPath(ScenePath);
             SceneManager.SetActiveScene(SceneManager.CreateScene("AfterSearchSceneTest"));
             if (wallScene.IsValid() && wallScene.isLoaded)

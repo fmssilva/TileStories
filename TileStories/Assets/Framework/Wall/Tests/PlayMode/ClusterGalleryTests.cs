@@ -66,16 +66,9 @@ namespace TileStories.Tests
     {
         private readonly List<GameObject> _tracked = new();
 
-        [SetUp]
-        public void SetUp()
-        {
-            CategoryPalette.Configure(ClusterGalleryDefinitions.Overrides);
-        }
-
         [TearDown]
         public void TearDown()
         {
-            CategoryPalette.ClearOverrides();
             foreach (var go in _tracked) if (go) Object.DestroyImmediate(go);
             _tracked.Clear();
         }
@@ -105,7 +98,7 @@ namespace TileStories.Tests
                     var anchor = mgo.GetComponent<POIAnchor>() ?? mgo.AddComponent<POIAnchor>();
                     anchor.Initialise(new POIData { id = entry.Label + "_m" + idx, name = cc.Category, category = cc.Category });
                     var view = mgo.GetComponentInChildren<MarkerView>();
-                    view.Initialise(anchor, MarkerVisualSettings.Default(), MarkerEffectFlags.None);
+                    view.Initialise(anchor, ClusterGalleryDefinitions.Settings(), MarkerEffectFlags.None);
                     members.Add(view);
                 }
             }

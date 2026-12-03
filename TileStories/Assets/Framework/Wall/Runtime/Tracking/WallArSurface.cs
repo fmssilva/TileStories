@@ -6,7 +6,7 @@ namespace TileStories.Wall
 {
     // The wall scene's IArWall (_3.1 step 10B.1): the wall session's frame (MarkerSpawnRoot, where the POIs stand), its tracker's
     // localisation (IWallTracker on the session's own object: MockLocalizationProvider in the Editor, ImmersalWallTracker on a phone),
-    // the main camera as the viewer and the markers' own hierarchy sizes (MarkerHierarchyResolver, the table the markers are sized by).
+    // the main camera as the viewer and the markers' own hierarchy sizes (the session's WallMarkerStyle, the table the markers are sized by).
     public sealed class WallArSurface : IArWall, IDisposable
     {
         private readonly WallSession _session;
@@ -36,7 +36,8 @@ namespace TileStories.Wall
         }
 
         public float MarkerDiameterOf(POIData poi) =>
-            (MarkerHierarchyResolver.TryResolveByKey(poi?.hierarchy_level_key, out var style) ? style.SizeCm : MarkerHierarchyResolver.Fallback.SizeCm) / 100f;
+            ((_session != null ? _session.MarkerStyle : WallMarkerStyle.Default).Levels.TryResolveByKey(poi?.hierarchy_level_key, out var style)
+                ? style.SizeCm : MarkerHierarchyResolver.Fallback.SizeCm) / 100f;
 
         public void Dispose()
         {

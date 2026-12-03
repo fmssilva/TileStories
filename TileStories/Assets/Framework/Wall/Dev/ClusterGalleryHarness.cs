@@ -32,13 +32,11 @@ namespace TileStories.Wall
         private const string MarkerPrefabPath  = FrameworkPaths.MarkerPrefab;
         private const string IconLibraryPath   = FrameworkPaths.MarkerIconLibrary;
 
-        // Configure the shared category palette once so dominant-category icon
-        // resolution matches the Authoring Tool / WallSession path (spec 2.2 Marker
-        // Design 4-5).
+        // The members carry the gallery's category table (ClusterGalleryDefinitions.Settings), so dominant-category
+        // icon resolution matches the WallSession path (spec 2.2 Marker Design 4-5).
         [ContextMenu("Populate Cluster Gallery")]
         private void Start()
         {
-            CategoryPalette.Configure(ClusterGalleryDefinitions.Overrides);
             Populate();
         }
 
@@ -99,7 +97,7 @@ namespace TileStories.Wall
                     anchor.Initialise(poiData);
                     var view = mgo.GetComponentInChildren<MarkerView>();
                     if (view == null) view = mgo.AddComponent<MarkerView>();
-                    view.Initialise(anchor, MarkerVisualSettings.Default(), MarkerEffectFlags.None);
+                    view.Initialise(anchor, ClusterGalleryDefinitions.Settings(), MarkerEffectFlags.None);
                     members.Add(view);
                 }
             }

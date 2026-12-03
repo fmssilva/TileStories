@@ -8,7 +8,7 @@ namespace TileStories.Editor.Tests
 {
     // MarkerVisualResolver: which Outline Types row a KNOWN status draws. The row the developer picked
     // (status_level_key) wins; the percentage only decides when there is no key. Real config, real
-    // palettes (MarkerVisualSettings.ApplyPalettes), real resolver -- no scene needed.
+    // marker look tables (MarkerVisualSettings.Resolve -> WallMarkerStyle), real resolver -- no scene needed.
     [Category("Wall")]
     public class MarkerVisualResolverTests
     {
@@ -34,17 +34,7 @@ namespace TileStories.Editor.Tests
                 },
                 hierarchy_levels = new List<HierarchyLevelEntry>()
             };
-            MarkerVisualSettings.ApplyPalettes(_config);
             _settings = MarkerVisualSettings.Resolve(_config, null);
-        }
-
-        [TearDown]
-        public void TearDown()
-        {
-            StatusRamp.ResetToDefaults();
-            CategoryPalette.ClearOverrides();
-            BadgeCategoryPalette.Clear();
-            MarkerHierarchyResolver.ResetToDefaults();
         }
 
         private static POIData Poi(string key, float pct) => new POIData
@@ -95,7 +85,7 @@ namespace TileStories.Editor.Tests
         public void NoStatus_HidesTheBadge_EvenWithARealBadgeCategory()
         {
             _config.badge_categories.Add(new BadgeCategoryEntry { key = "b", icon_key = "unknown", color_hex = "#123456" });
-            MarkerVisualSettings.ApplyPalettes(_config);
+            _settings = MarkerVisualSettings.Resolve(_config, null);
             var poi = new POIData { id = "p", category = "cat", has_status = false, badge_category = "b" };
 
             var state = MarkerVisualResolver.Resolve(poi, _settings);
@@ -111,7 +101,6 @@ namespace TileStories.Editor.Tests
         public void SameHue_ShadesByThePickedRowsPercentage_NotAStaleOne()
         {
             _config.marker_outline_mode = "same_hue";
-            MarkerVisualSettings.ApplyPalettes(_config);
             _settings = MarkerVisualSettings.Resolve(_config, null);
 
             var stalePct = MarkerVisualResolver.Resolve(Poi("intact", 90f), _settings);

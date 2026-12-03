@@ -30,20 +30,29 @@ namespace TileStories.Wall
             EffectFlags = effectFlags;
         }
 
-        public MarkerVisualSettings ToSettings() => MarkerVisualSettings.Default(Shape, OutlineMode, UseBadge);
+        public MarkerVisualSettings ToSettings()
+        {
+            var settings = MarkerVisualSettings.Default(Shape, OutlineMode, UseBadge);
+            settings.Style = MarkerGalleryDefinitions.Style;
+            return settings;
+        }
     }
 
     // Data-driven gallery definitions. The harness and test suite both read Entries
     // from here -- grow Entries incrementally in Phase 2, the harness/tests never change.
     public static class MarkerGalleryDefinitions
     {
-        // Applied once via CategoryPalette.Configure before the gallery spawns
-        // anything. Uses "furniture" (a real LivingRoom category) so the
+        // The gallery's category table (in Style). Uses "furniture" (a real LivingRoom category) so the
         // override is checked against a realistic case, not an invented one.
         public static readonly List<CategoryStyleEntry> Overrides = new()
         {
             new CategoryStyleEntry { key = "furniture", color_hex = "#8033CC" },
         };
+
+        // The gallery's marker look tables: the category override and fabricated levels, so any entry with a
+        // hierarchy_level_key resolves (every entry's settings carry it: ToSettings)
+        public static readonly WallMarkerStyle Style = new WallMarkerStyle(new CategoryPalette(Overrides),
+            levels: new MarkerHierarchyResolver(BuildHierarchyLevels()));
 
         // Five fabricated hierarchy levels mirroring section 13 of
         // _2_3_Marker_Hierarchy.md. Used both for Tier 0 resolver assertions and
@@ -95,11 +104,6 @@ namespace TileStories.Wall
 
         private static List<MarkerGalleryEntry> BuildEntries()
         {
-            // Configure the resolver with fabricated levels so any entry with
-            // a hierarchy_level_key resolves correctly, and so the resolver is
-            // in the expected state when the harness/tests run.
-            MarkerHierarchyResolver.Configure(BuildHierarchyLevels());
-
             var list = new List<MarkerGalleryEntry>();
             const MarkerOutlineMode gold = MarkerOutlineMode.Uniform;
             const MarkerShape circle = MarkerShape.Circle;

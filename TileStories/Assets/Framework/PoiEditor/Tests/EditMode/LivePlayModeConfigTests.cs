@@ -26,7 +26,6 @@ namespace TileStories.Editor.Tests
         [TearDown]
         public void TearDown()
         {
-            MarkerHierarchyResolver.ResetToDefaults();
             foreach (var o in _created) if (o != null) Object.DestroyImmediate(o);
             _created.Clear();
         }
@@ -257,7 +256,6 @@ namespace TileStories.Editor.Tests
             level.ripple_effect = "ripple_rings";
             level.halo_effect = "beacon";
             authoring.effect_defaults.effects_enabled = true;
-            MarkerHierarchyResolver.Configure(authoring.hierarchy_levels);
             var session = NewSessionOn(Copy(authoring));
 
             var poi = authoring.pois.First(p => p.hierarchy_level_key == level.key);
@@ -355,7 +353,6 @@ namespace TileStories.Editor.Tests
             var levelA = authoring.hierarchy_levels[0];
             var poiA = authoring.pois.First(p => p.hierarchy_level_key == levelA.key);
             var poiB = authoring.pois.First(p => p.hierarchy_level_key != levelA.key);
-            MarkerHierarchyResolver.Configure(authoring.hierarchy_levels);
             var session = NewSessionOn(Copy(authoring));
             var a = session.SpawnedMarkers.First(m => m.name == poiA.id);
             var b = session.SpawnedMarkers.First(m => m.name == poiB.id);
@@ -426,7 +423,6 @@ namespace TileStories.Editor.Tests
         public void MarkerApplier_DrivesRealMarkers_WallLevelAndPerPoiFields()
         {
             var authoring = LoadShippedConfig();
-            MarkerHierarchyResolver.Configure(authoring.hierarchy_levels);
             var session = NewSessionOn(Copy(authoring));
             var poi = authoring.pois[0];
             var marker = session.SpawnedMarkers.First(m => m.name == poi.id);
@@ -471,7 +467,6 @@ namespace TileStories.Editor.Tests
         public void MarkerApplier_DrivesRealMarkers_IconColorAndSize()
         {
             var authoring = LoadShippedConfig();
-            MarkerHierarchyResolver.Configure(authoring.hierarchy_levels);
             var session = NewSessionOn(Copy(authoring));
             var poi = authoring.pois.First(p => p.has_status && !p.status_unknown && !string.IsNullOrEmpty(p.badge_category));
             var marker = session.SpawnedMarkers.First(m => m.name == poi.id);
@@ -507,7 +502,6 @@ namespace TileStories.Editor.Tests
         {
             var authoring = LoadShippedConfig();
             var level = authoring.hierarchy_levels.First(l => l.show_label);
-            MarkerHierarchyResolver.Configure(authoring.hierarchy_levels);
             var session = NewSessionOn(Copy(authoring));
             var poi = authoring.pois.First(p => p.hierarchy_level_key == level.key);
             var marker = session.SpawnedMarkers.First(m => m.name == poi.id);
@@ -537,7 +531,6 @@ namespace TileStories.Editor.Tests
         {
             var authoring = LoadShippedConfig();
             var level = authoring.hierarchy_levels.First(l => l.show_label);
-            MarkerHierarchyResolver.Configure(authoring.hierarchy_levels);
             var session = NewSessionOn(Copy(authoring));
             var poi = authoring.pois.First(p => p.hierarchy_level_key == level.key);
             var marker = session.SpawnedMarkers.First(m => m.name == poi.id);
@@ -570,7 +563,6 @@ namespace TileStories.Editor.Tests
             level.label_gap_ratio = 0.2f;
             level.label_font_size_ratio = 0.5f;
             level.label_font_key = "oswald_bold";
-            MarkerHierarchyResolver.Configure(authoring.hierarchy_levels);
             var session = NewSessionOn(Copy(authoring));
             var poi = authoring.pois.First(p => p.hierarchy_level_key == level.key);
             var marker = session.SpawnedMarkers.First(m => m.name == poi.id);
@@ -615,7 +607,6 @@ namespace TileStories.Editor.Tests
         {
             var authoring = LoadShippedConfig();
             var level = authoring.hierarchy_levels[0];
-            MarkerHierarchyResolver.Configure(authoring.hierarchy_levels);
             var session = NewSessionOn(Copy(authoring));
             var poi = authoring.pois.First(p => p.hierarchy_level_key == level.key);
             var marker = session.SpawnedMarkers.First(m => m.name == poi.id);
@@ -676,7 +667,6 @@ namespace TileStories.Editor.Tests
             from.facing_mode_override = "";
             from.pulse = true;
             to.pulse = false;
-            MarkerHierarchyResolver.Configure(authoring.hierarchy_levels);
             var session = NewSessionOn(Copy(authoring));
             var poi = authoring.pois.First(p => p.hierarchy_level_key == from.key);
             var marker = session.SpawnedMarkers.First(m => m.name == poi.id);

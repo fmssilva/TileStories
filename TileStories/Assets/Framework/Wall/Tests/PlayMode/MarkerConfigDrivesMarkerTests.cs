@@ -43,8 +43,6 @@ namespace TileStories.Tests
         [UnityTearDown]
         public IEnumerator TearDown()
         {
-            MarkerHierarchyResolver.ResetToDefaults();
-            StatusRamp.ResetToDefaults();
             if (_wsGO != null) Object.DestroyImmediate(_wsGO);
             if (_correctionAnchorGO != null) Object.DestroyImmediate(_correctionAnchorGO);
             yield return null;
@@ -103,7 +101,7 @@ namespace TileStories.Tests
             Assert.IsTrue(badge.activeSelf,
                 "marker_use_badge is true wall-wide, so an empty badge_category still falls back to a status-coloured badge, never a hidden one.");
             var badgeColor = badge.GetComponent<Image>().color;
-            Assert.AreEqual(StatusRamp.Resolve(40f).RingColor, badgeColor,
+            Assert.AreEqual(ws.MarkerStyle.Status.Resolve(40f).RingColor, badgeColor,
                 "The fallback badge must use the resolved status colour, not a badge-category colour.");
         }
 

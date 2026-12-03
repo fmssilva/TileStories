@@ -44,6 +44,7 @@ namespace TileStories.Tests
         private GameObject _wall;
         private GameObject _prefab;
         private WallConfigData _config;
+        private MarkerVisualSettings _look;
         private EffectsPreviewFocus _focus;
         private readonly List<GameObject> _extra = new();
 
@@ -55,8 +56,8 @@ namespace TileStories.Tests
             Assert.IsNotNull(config, "LivingRoom config must load.");
             _config = config;
             _config.effect_defaults.preview = new EffectDefaults.EffectPreviewSettings();   // framework defaults
-            CategoryPalette.Configure(_config.category_styles);
-            MarkerHierarchyResolver.Configure(_config.hierarchy_levels);
+            _look = MarkerVisualSettings.Default();
+            _look.Style = WallMarkerStyle.From(_config);   // the wall's own tables
 #if UNITY_EDITOR
             _prefab = AssetDatabase.LoadAssetAtPath<GameObject>(MarkerPrefabPath);
 #endif
@@ -78,7 +79,6 @@ namespace TileStories.Tests
         [UnityTearDown]
         public IEnumerator TearDown()
         {
-            MarkerHierarchyResolver.ResetToDefaults();
             foreach (var go in _extra) if (go != null) Object.DestroyImmediate(go);
             _extra.Clear();
             if (_wall != null) Object.DestroyImmediate(_wall);
@@ -219,7 +219,7 @@ namespace TileStories.Tests
             _config.effect_defaults.preview.base_poi_id = basePoiId;
             var defaults = _config.effect_defaults;
             var root = EffectsPreviewSpawner.TrySpawn(_config, _prefab, _cam,
-                (view, anchor, style) => view.Initialise(anchor, MarkerVisualSettings.Default(), MarkerEffectFlags.None, defaults, style));
+                (view, anchor, style) => view.Initialise(anchor, _look, MarkerEffectFlags.None, defaults, style));
             Assert.IsNotNull(root, "The grid must spawn.");
             _focus = root.GetComponent<EffectsPreviewFocus>();
             Assert.IsNotNull(_focus, "The grid root owns the focus component.");
