@@ -54,7 +54,8 @@ namespace TileStories.AppShell
             new Entry(typeof(AppScreens), AppScreens.ResetStaticState, "Current", "Router", "Views"),
             new Entry(typeof(ScreenRouter), ScreenRouter.ResetStaticState, "Current"),
             new Entry(typeof(AppLaunch), AppLaunch.ResetStaticState, "Preset"),
-            new Entry(typeof(AppLaunchHost), AppLaunchHost.ResetStaticState, "_state", "_config", "_host", "_launched", "_settings", "_wall", "_hold"),
+            new Entry(typeof(AppConsent), AppConsent.ResetStaticState, "MetricsOn", "StudyOn", "StudyAge", "MetricsAge"),
+            new Entry(typeof(AppLaunchHost), AppLaunchHost.ResetStaticState, "_state", "_config", "_host", "_launched", "_settings", "_wall", "_hold", "_wasChild", "_privacy"),
             // - the study's session (composed at boot) and New visitor's listeners
             new Entry(typeof(AppMetrics), AppMetrics.ResetStaticState, "Session"),
             new Entry(typeof(VisitorReset), VisitorReset.ResetStaticState, "Done"),

@@ -42,6 +42,8 @@ namespace TileStories.Services
             ["panel"] = ("fade", "exit_fade"),
             ["bubble"] = ("pop", "exit_fade"),
             ["notice"] = ("rise", "exit_fade"),
+            // - the entry layer's pages (the consent, the privacy sheet, the first pages): their parts rise in, the page fades out
+            ["entry_page"] = ("rise", "exit_fade"),
         };
 
         public static EnterExitPreset Find(string key) => Presets.FirstOrDefault(p => p.Key == key);

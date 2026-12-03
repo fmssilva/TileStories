@@ -98,8 +98,12 @@ namespace TileStories.Editor.Tests
             EditorRowDrawers.PickForTest = null;
         }
 
+        // A real click, the control scrolled into view afresh first: a scroll kept from an earlier click (set while the list stood
+        // otherwise) lays the press's own pass out apart from the painted rects when the OS clamps the host's height (Unity
+        // behind another application), and the press lands on another control
         private IEnumerator Click(string probeKey)
         {
+            yield return _window.ScrollTo(probeKey);
             _window.Click(probeKey);
             yield return Repaint();
         }

@@ -108,6 +108,17 @@ namespace TileStories.Tests
             for (int i = 0; i < 3; i++) yield return null;
             Assert.AreEqual(RouterRule.Main, AppScreens.Router.View, "Start's tap hands over to the wall");
             Assert.IsFalse(host.Covering);
+            // - the consent's page covers the wall in the same frame (the metrics on, never answered); a No, then Hello's Let's go
+            var consent = host.EntryPage as ConsentView;
+            Assert.IsNotNull(consent, "the consent's page over the wall");
+            yield return CardTestInput.Tap(consent.panel, consent.NoButton.worldBound.center);
+            for (int i = 0; i < 3; i++) yield return null;
+            var hello = host.EntryPage as HelloView;
+            Assert.IsNotNull(hello, "a real tap on No: Hello next");
+            Assert.AreEqual(ConsentAnswer.No, AppMetrics.Session.Consent);
+            yield return CardTestInput.Tap(hello.panel, hello.GoButton.worldBound.center);
+            for (int i = 0; i < 3; i++) yield return null;
+            Assert.IsNull(host.EntryPage, "a real tap on Let's go: the pages end on the wall");
 
             AppLaunchHost.Begin(DeviceStateStore.Current, new AppScreensSettings());
             for (int i = 0; i < 3; i++) yield return null;

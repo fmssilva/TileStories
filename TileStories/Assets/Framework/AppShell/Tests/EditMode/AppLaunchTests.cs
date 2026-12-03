@@ -42,7 +42,12 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(_store.TryGet(GuideRegistrations.PagesVisit, out _), "precondition: the first pages not remembered yet");
             AppLaunchHost.StartGo();
             Assert.AreEqual(RouterRule.Main, AppScreens.Router.View);
-            Assert.IsTrue(_store.TryGet(GuideRegistrations.PagesVisit, out string visit) && visit == "1", "the empty run ended and was remembered");
+            Assert.IsTrue(AppLaunchHost.State.ConsentShowing, "the metrics on, never answered: the consent's page over the wall");
+            CollectionAssert.AreEqual(new[] { "pg_hello" }, AppLaunchHost.State.Pages.Run, "the run: Hello (Choose off, the camera allowed)");
+            Assert.IsFalse(_store.TryGet(GuideRegistrations.PagesVisit, out _), "nothing remembered before the pages end");
+            AppLaunchHost.Answer(false, ConsentWho.None);
+            AppLaunchHost.PagesNext(false);
+            Assert.IsTrue(_store.TryGet(GuideRegistrations.PagesVisit, out string visit) && visit == "1", "the run ended and was remembered");
             Assert.IsTrue(_store.TryGet(GuideRegistrations.Visits, out string visits) && visits == "1");
             Assert.AreSame(AppScreens.Router, ScreenRouter.Current, "the port lower domains read is the app's router");
         }
@@ -52,6 +57,8 @@ namespace TileStories.Editor.Tests
         {
             AppLaunchHost.Begin(_store, new AppScreensSettings());
             AppLaunchHost.StartGo();
+            AppLaunchHost.Answer(false, ConsentWho.None);
+            AppLaunchHost.PagesSkip();
             AppLaunchHost.Begin(_store, new AppScreensSettings());
             Assert.AreEqual(RouterRule.Start, AppScreens.Router.View);
             Assert.IsFalse(AppLaunchHost.StartFirst, "a later launch: the loading screen, no button");
@@ -67,7 +74,9 @@ namespace TileStories.Editor.Tests
             off.start.on = false;
             AppLaunchHost.Begin(_store, off);
             Assert.AreEqual(RouterRule.Main, AppScreens.Router.View, "Start Off: straight home");
-            Assert.IsTrue(_store.TryGet(GuideRegistrations.PagesVisit, out _), "and the (empty) first pages ran");
+            Assert.IsNotNull(AppLaunchHost.State.Pages, "and the first pages run (Hello)");
+            AppLaunchHost.PagesNext(false);
+            Assert.IsTrue(_store.TryGet(GuideRegistrations.PagesVisit, out _), "Let's go ends them: remembered");
 
             var cleared = VisitorReset.NewVisitor(AppSaveSlices.Build(), _store, null);
             CollectionAssert.Contains(cleared.ToList(), "guidance");

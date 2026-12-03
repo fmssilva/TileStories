@@ -721,6 +721,17 @@ TileStories/Assets/Framework/AppShell/Runtime/Onboarding/Screen	the entry views:
 TileStories/Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss	the entry pages sheet: backdrop, hills and Start on the format classes
 TileStories/Assets/Framework/AppShell/Runtime/Onboarding/Screen/EntryRamp.png	the band ramp sprite: clear to the ground in four eased steps, tinted with --ts-bg
 TileStories/Assets/Framework/AppShell/Runtime/Onboarding/Screen/EntryRampBody.png	the band body sprite under the words, tinted with --ts-bg
+TileStories/Assets/Framework/AppShell/Runtime/Onboarding/AppConsent.cs	the consent port: metrics on, study mode, the ages that may say yes alone (kit defaults until M2a6 feeds it)
+TileStories/Assets/Framework/AppShell/Runtime/Onboarding/Screen/EntryPageView.cs	the first pages frame: backdrop, top strip (dots, language chip), middle, foot; staggered entrance
+TileStories/Assets/Framework/AppShell/Runtime/Onboarding/Screen/ConsentView.cs	the consent page: adult, guardian and child steps over ConsentFlowRule; Yes and No side by side
+TileStories/Assets/Framework/AppShell/Runtime/Onboarding/Screen/PrivacyView.cs	the privacy sheet: three groups at their sentences, the yes as a switch, Close
+TileStories/Assets/Framework/AppShell/Runtime/Onboarding/Screen/HelloView.cs	Hello: the guide figure, Ola, its line, Lets go, Show me how it works, Skip
+TileStories/Assets/Framework/AppShell/Runtime/Onboarding/Screen/EntryVeilFigure.png	the figure page veil sprites (and Land, Dark): the Lab veil, alphas converted for linear blending
+TileStories/Assets/Framework/AppShell/Runtime/Onboarding/Screen/EntryVeilWords.png	the words page veil sprites (and Land, Dark): the picture faint behind the words
+TileStories/Assets/Framework/Guide/Runtime/Mascot	the guide mascot on screens
+TileStories/Assets/Framework/Guide/Runtime/Mascot/Screen	the mascot figure view, its sheet and its still picture
+TileStories/Assets/Framework/Guide/Runtime/Mascot/Screen/MascotFigureView.cs	the guide figure on a page: the still picture (the live 3D model comes later)
+TileStories/Assets/Framework/Guide/Runtime/Mascot/Screen/MascotStill.png	the guide still picture: the 3D stand-in model first frame
 TileStories/Assets/Framework/AppShell/Tests/PlayMode	PlayMode (TileStories.Tests by .asmref): the screens host and Start on the real scene
 TileStories/Assets/Framework/AppShell/Tests/PlayMode/AppShell.Tests.PlayMode.asmref	joins this folder to TileStories.Tests (by GUID)
 TileStories/Assets/Framework/Services/Runtime/Ui/Screens	the screen, overlay, section and foot-control registries and the router port

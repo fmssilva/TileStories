@@ -16,3 +16,4 @@
 @import url("/Assets/Framework/Services/Runtime/Ui/Components/Type/Type.uss");
 @import url("/Assets/Framework/AppShell/Runtime/Router/AppScreens.uss");
 @import url("/Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss");
+@import url("/Assets/Framework/Guide/Runtime/Mascot/Screen/Mascot.uss");

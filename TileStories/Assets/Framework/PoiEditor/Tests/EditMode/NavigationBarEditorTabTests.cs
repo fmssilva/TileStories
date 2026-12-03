@@ -196,6 +196,9 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(1f, NavBarRule.RaisedDepth(Nav.bar), "precondition: the full bell");
 
             int steps = _window.UndoStepsLeft;
+            // - the row scrolled into what the host shows first: the OS clamps the host's height (less with Unity behind), and a press
+            //   below the shown edge reaches no control
+            _window.BringIntoView("Raised Depth");
             Rect row = _window.RectOf("Raised Depth");
             float y = row.center.y, startX = row.xMax - 70f;
             _window.Send(new Event { type = EventType.MouseDown, button = 0, clickCount = 1, mousePosition = _window.Local(new Vector2(startX, y)) });

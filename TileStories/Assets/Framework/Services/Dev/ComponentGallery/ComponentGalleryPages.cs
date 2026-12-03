@@ -6,8 +6,8 @@ namespace TileStories.DevTools
 {
     // The ComponentGallery's pages: the kit's families and the entry screens, kit views only.
     // The ComponentGallery's pages, built from the kit's views only (Phase A, fabricated words from the Lab's English): the kit's
-    // families in their states, and the entry screens -- Start, Hello, Choose, the consent panel, Settings -- as the Lab's m20 prints
-    // draw them. The real screens (AppShell, M2) take their words from the string tables.
+    // families in their states, and the entry screens -- Start, Hello, Choose, the consent, Settings -- as the Lab's m20 prints
+    // draw them. Start, Hello and the consent are the real views (AppShell), their words from the word table.
     public static class ComponentGalleryPages
     {
         public static VisualElement Build(ComponentGalleryHarness.Page page, Texture2D backdrop)
@@ -15,7 +15,7 @@ namespace TileStories.DevTools
             switch (page)
             {
                 case ComponentGalleryHarness.Page.Start: return Start(backdrop);
-                case ComponentGalleryHarness.Page.Hello: return Hello();
+                case ComponentGalleryHarness.Page.Hello: return Hello(backdrop);
                 case ComponentGalleryHarness.Page.Choose: return Choose();
                 case ComponentGalleryHarness.Page.Consent: return Consent(backdrop);
                 case ComponentGalleryHarness.Page.Settings: return Settings();
@@ -293,14 +293,13 @@ namespace TileStories.DevTools
         private static VisualElement Start(Texture2D backdrop) =>
             new TileStories.AppShell.StartView(new TileStories.Data.StartScreenSettings(), true, backdrop, null);
 
-        // ----- Hello: the guide greets (the mascot is the Guide's 3D view: a disc stands in here) -----
-        private static VisualElement Hello()
+        // ----- Hello: the real view (AppShell's HelloView, the guide's still) with its words from the word table, the EN and PT chip -----
+        private static VisualElement Hello(Texture2D backdrop)
         {
-            var lang = El("cg-seg", new TsChip("EN", "filter", true), new TsChip("PT"));
-            return El("cg-screen cg-flow",
-                El("cg-head", new TsDots(3, 0), lang),
-                El("cg-hello", El("cg-mascot", new TsIcon("sparkles")), new TsText("Olá!", "display"), new TsText("I'm your guide to Lisbon's tiles.", "body")),
-                El("cg-foot", new TsButton("Let's go") { Full = true }, new TsButton("Show me how it works", "outline") { Full = true }, new TsButton("Skip", "text")));
+            var view = new TileStories.AppShell.HelloView(backdrop, null, null, null);
+            view.SetProgress(0, 3);
+            view.SetLanguages(new[] { "en", "pt" }, "en", null);
+            return view;
         }
 
         // ----- Choose: the quick icons, the welcome, the look and who is exploring -----
@@ -330,24 +329,9 @@ namespace TileStories.DevTools
             return scroll;
         }
 
-        // ----- the consent panel over the camera's view -----
-        private static VisualElement Consent(Texture2D backdrop)
-        {
-            var page = El("cg-screen cg-start");
-            var pic = El("cg-pic");
-            if (backdrop != null) pic.style.backgroundImage = backdrop;
-            page.Add(pic);
-            var panel = new TsPanel("solid");
-            panel.AddToClassList("cg-consent");
-            panel.Add(new TsText("Before you start", "eyebrow"));
-            panel.Add(new TsText("Help us make this visit better?", "heading"));
-            foreach (string line in new[] { "With your yes, we count what you open and finish, and get a crash report if the app breaks.", "No name, nothing you type or say, no photos.", "Questions you ask Azu go to an AI service to be answered.", "Everything works either way." })
-                panel.Add(El("cg-bullet", new TsText("•", "body"), new TsText(line, "body")));
-            panel.Add(El("cg-line cg-line--fill", new TsButton("Yes, count it", "main", "s"), new TsButton("No thanks", "outline", "s")));
-            panel.Add(new TsButton("More", "text", "s"));
-            page.Add(El("cg-dock", panel));
-            return page;
-        }
+        // ----- the consent: the real page (AppShell's ConsentView, its adult step) with its words from the word table -----
+        private static VisualElement Consent(Texture2D backdrop) =>
+            new TileStories.AppShell.ConsentView(backdrop, TileStories.AppShell.AppConsent.AloneAge, false, null, null);
 
         // ----- Settings: the look, light or dark, text size, language, motion, sound -----
         private static VisualElement Settings()

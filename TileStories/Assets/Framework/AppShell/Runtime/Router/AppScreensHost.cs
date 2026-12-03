@@ -53,6 +53,8 @@ namespace TileStories.AppShell
         {
             var any = FindAnyObjectByType<UIDocument>();
             if (any == null || any.panelSettings == null || AppScreens.Router == null) return null;
+            // - one host: one an earlier boot made (it outlives scenes) goes, with whatever its layers still showed
+            foreach (var old in FindObjectsByType<AppScreensHost>(FindObjectsSortMode.None)) Destroy(old.gameObject);
             var go = new GameObject("AppScreensDocument");
             go.SetActive(false);
             DontDestroyOnLoad(go);
@@ -188,6 +190,38 @@ namespace TileStories.AppShell
             };
             if (floor == null && old is IScreenLeave staged) staged.Leave(clear);
             else clear();
+        }
+
+        // The entry page showing now on the entry layer (the consent, the privacy sheet, a first page), null when none
+        public EntryPageView EntryPage { get; private set; }
+
+        // Show `page` on the entry layer, over the screens: its ground at once, its parts entering. The page it replaces fades out
+        // over it (Yes → Hello); entering: false shows it still (a redraw, Calm and Reduce Motion play no entrance anyway)
+        public void ShowEntry(EntryPageView page, bool entering = true)
+        {
+            var old = EntryPage;
+            EntryPage = page;
+            // - under the page it replaces (which fades over it), under a sheet open over the pages (the privacy sheet)
+            EntryLayer.Insert(old != null && old.parent == EntryLayer ? EntryLayer.IndexOf(old) : 0, page);
+            if (old != null) LeaveEntry(old);
+            if (entering) page.PlayEntrance();
+        }
+
+        // The entry layer empties: the last page fades away and the screen under it shows (the wall)
+        public void ClearEntry()
+        {
+            var old = EntryPage;
+            EntryPage = null;
+            if (old != null) LeaveEntry(old);
+        }
+
+        // A page of the entry layer leaves: it takes no more taps and fades away over what is under it (at once under Calm and Reduce)
+        public static void LeaveEntry(VisualElement old)
+        {
+            // - a leaving page takes no more taps (its buttons over the next page while it fades)
+            old.Query<VisualElement>().ForEach(e => e.pickingMode = PickingMode.Ignore);
+            EffectForm? floor = ThemeController.Motion == MotionLevel.Follow ? (EffectForm?)null : EffectForm.Still;
+            UiMotion.Exit(old, ExitPreset, floor: floor);
         }
 
         // Nothing to go back to: Android sends the app to the background (the Editor and other platforms do nothing)

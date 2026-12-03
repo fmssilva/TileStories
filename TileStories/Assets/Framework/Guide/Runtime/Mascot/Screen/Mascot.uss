@@ -1,0 +1,8 @@
+/* The guide's figure on a page (MascotFigureView): its still picture kept whole inside the box the page gives it (the Lab's
+   present.css .gdpg-azu img: 95 % of the box, contained). */
+.mascot-figure { flex-shrink: 0; align-items: center; justify-content: center; }
+.mascot-figure__still {
+    position: absolute; left: 2.5%; top: 2.5%; right: 2.5%; bottom: 2.5%;
+    background-image: url("/Assets/Framework/Guide/Runtime/Mascot/Screen/MascotStill.png");
+    background-size: contain; background-repeat: no-repeat; background-position: center;
+}

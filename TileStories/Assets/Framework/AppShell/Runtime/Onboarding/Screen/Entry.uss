@@ -90,3 +90,142 @@
 .ts-style-playful .st__in > .entry-hill--front { top: var(--ts-space-5); bottom: 0; }
 .ts-style-playful.ts-fmt-land .st__in > .entry-hill { left: -8%; right: -8%; }
 .ts-style-playful .st .st__title { rotate: -1.2deg; }
+
+/* ----- the first pages' backdrop: a figure page keeps a clear band (44 %, 30 % on a landscape phone), a words page the picture faint
+   behind the words (24 %, the veil 40 % at the top, 82 % on a landscape phone). The Lab's veil gradient is one vertical sprite per
+   kind, format and mode (its alphas converted for linear blending), tinted with the page's ground ----- */
+.entry-bg--figure .entry-bg__pic, .entry-bg--words .entry-bg__pic { background-position: 30% 35%; }
+.entry-bg--figure .entry-bg__veil, .entry-bg--words .entry-bg__veil {
+    display: flex; background-size: 100% 100%; -unity-background-image-tint-color: var(--ts-sheet-open);
+}
+.entry-bg--figure .entry-bg__veil { background-image: url("/Assets/Framework/AppShell/Runtime/Onboarding/Screen/EntryVeilFigure.png"); }
+.ts-mode-dark .entry-bg--figure .entry-bg__veil { background-image: url("/Assets/Framework/AppShell/Runtime/Onboarding/Screen/EntryVeilFigureDark.png"); }
+.ts-fmt-phone-l .entry-bg--figure .entry-bg__veil { background-image: url("/Assets/Framework/AppShell/Runtime/Onboarding/Screen/EntryVeilFigureLand.png"); }
+.ts-mode-dark.ts-fmt-phone-l .entry-bg--figure .entry-bg__veil { background-image: url("/Assets/Framework/AppShell/Runtime/Onboarding/Screen/EntryVeilFigureLandDark.png"); }
+.entry-bg--words .entry-bg__veil { background-image: url("/Assets/Framework/AppShell/Runtime/Onboarding/Screen/EntryVeilWords.png"); }
+.ts-mode-dark .entry-bg--words .entry-bg__veil { background-image: url("/Assets/Framework/AppShell/Runtime/Onboarding/Screen/EntryVeilWordsDark.png"); }
+.ts-fmt-phone-l .entry-bg--words .entry-bg__veil { background-image: url("/Assets/Framework/AppShell/Runtime/Onboarding/Screen/EntryVeilWordsLand.png"); }
+.ts-mode-dark.ts-fmt-phone-l .entry-bg--words .entry-bg__veil { background-image: url("/Assets/Framework/AppShell/Runtime/Onboarding/Screen/EntryVeilWordsLandDark.png"); }
+/* Playful's figure pages: the ground rises as two hills over the picture (the accent behind, tilted; the page's ground in front,
+   outlined), their tops a touch target above the band (as percentages per format: USS has no calc()) */
+.ts-style-playful .entry-bg--figure .entry-bg__veil { display: none; }
+.ts-style-playful .entry-bg--figure > .entry-bg__pic { bottom: auto; height: 50%; }
+.ts-style-playful.ts-fmt-phone-l .entry-bg--figure > .entry-bg__pic { height: 42%; }
+.ts-style-playful.ts-fmt-tablet-l .entry-bg--figure > .entry-bg__pic { height: 56%; }
+.ts-style-playful .entry-bg--figure > .entry-hill { display: flex; left: -18%; right: -18%; top: 38%; bottom: 0; }
+.ts-style-playful .entry-bg--figure > .entry-hill--back { top: 36%; rotate: -3deg; translate: -3% 0; }
+.ts-style-playful.ts-fmt-tablet-p .entry-bg--figure > .entry-hill { top: 40%; }
+.ts-style-playful.ts-fmt-tablet-p .entry-bg--figure > .entry-hill--back { top: 38.5%; }
+.ts-style-playful.ts-fmt-phone-l .entry-bg--figure > .entry-hill { top: 18%; left: -8%; right: -8%; }
+.ts-style-playful.ts-fmt-phone-l .entry-bg--figure > .entry-hill--back { top: 14%; }
+
+/* ----- the first pages' frame (EntryPageView): the top strip, the middle, the foot; the page's ground takes every tap ----- */
+.entry-page { position: absolute; left: 0; top: 0; right: 0; bottom: 0; overflow: hidden; background-color: var(--ts-sheet-open); }
+.entry-page__safe { position: absolute; left: 0; top: 0; right: 0; bottom: 0; flex-direction: column; }
+.entry-page__part--waiting { opacity: 0; }
+.entry-page__off { display: none; }
+.entry-page__top {
+    flex-direction: row; align-items: center; justify-content: space-between; flex-shrink: 0; min-height: var(--ts-touch-target);
+    margin-top: var(--ts-touch-target); margin-left: var(--ts-space-5); margin-right: var(--ts-space-5);
+}
+.entry-page__dots {
+    flex-direction: row; align-items: center; min-height: var(--ts-space-4); padding-left: var(--ts-space-2); padding-right: var(--ts-space-2);
+    border-top-left-radius: var(--ts-pill-radius); border-top-right-radius: var(--ts-pill-radius);
+    border-bottom-left-radius: var(--ts-pill-radius); border-bottom-right-radius: var(--ts-pill-radius);
+    background-color: var(--ts-sheet-open);
+}
+.entry-page__dots--off { visibility: hidden; }
+/* the language chip: an ink-filled pill on the page's ground (the Lab's .gdpg-lang), never the kit's segmented look */
+.entry-page__lang .ts-seg {
+    min-height: 0; padding: var(--ts-space-1); border-width: var(--ts-line-width); border-color: var(--ts-line); background-color: var(--ts-sheet-open);
+    border-top-left-radius: var(--ts-pill-radius); border-top-right-radius: var(--ts-pill-radius);
+    border-bottom-left-radius: var(--ts-pill-radius); border-bottom-right-radius: var(--ts-pill-radius);
+}
+.entry-page__lang .ts-seg > .ts-frame { display: none; }
+.entry-page__lang .ts-seg__item {
+    flex-grow: 0; flex-basis: auto; min-width: var(--ts-touch-target); min-height: var(--ts-touch-target);
+    border-top-left-radius: var(--ts-pill-radius); border-top-right-radius: var(--ts-pill-radius);
+    border-bottom-left-radius: var(--ts-pill-radius); border-bottom-right-radius: var(--ts-pill-radius);
+}
+.entry-page__lang .ts-seg__item > .ts-icon { display: none; }
+.entry-page__lang .ts-seg__words { color: var(--ts-ink); }
+.entry-page__lang .ts-seg__item--on { background-color: var(--ts-ink); border-width: 0; }
+.entry-page__lang .ts-seg__item--on > .ts-seg__words { color: var(--ts-sheet-open); }
+
+.entry-page__body {
+    flex-grow: 1; flex-shrink: 1; min-height: 0; flex-direction: column;
+    padding-left: var(--ts-space-5); padding-right: var(--ts-space-5); padding-bottom: var(--ts-space-6);
+}
+.entry-page__mid { flex-grow: 1; flex-shrink: 1; min-height: 0; }
+.entry-page__mid .unity-scroll-view__content-container { justify-content: center; }
+.entry-page__foot { flex-shrink: 0; flex-direction: column; width: 100%; max-width: var(--ts-fmt-search); align-self: center; }
+.entry-page__foot > .ts-btn { margin-top: var(--ts-space-2); }
+
+/* a figure page (Hello): the figure, the title and its line centred in the middle */
+.entry-page__fig { flex-direction: column; align-items: center; padding-bottom: var(--ts-space-3); }
+.entry-page__figure { width: var(--ts-entry-figure); height: var(--ts-entry-figure); margin-bottom: var(--ts-space-5); }
+.entry-page .entry-page__hello { font-size: var(--ts-entry-hello); color: var(--ts-ink); -unity-text-align: upper-center; white-space: normal; margin-bottom: var(--ts-space-3); }
+.entry-page .entry-page__line { font-size: var(--ts-entry-line); color: var(--ts-ink-2); -unity-text-align: upper-center; white-space: normal; max-width: var(--ts-fmt-search); }
+.entry-page__foot > .entry-page__skip { width: auto; align-self: center; }
+
+/* a words page (the consent, the privacy sheet): no top strip; a reading column of words, the foot under them */
+.entry-page--words .entry-page__top { display: none; }
+.entry-page--words .entry-page__body {
+    width: 100%; max-width: var(--ts-fmt-column); align-self: center;
+    padding-top: var(--ts-touch-target); padding-bottom: var(--ts-space-5);
+}
+.entry-page--words .entry-page__foot { max-width: none; margin-top: var(--ts-space-5); }
+.entry-page__words { flex-direction: column; min-width: 0; }
+.entry-page__words .ts-type { -unity-text-align: upper-left; }
+.entry-page .entry-page__eyebrow { color: var(--ts-accent-text); margin-bottom: var(--ts-space-3); }
+.entry-page .entry-page__t { font-size: var(--ts-entry-display); color: var(--ts-ink); white-space: normal; margin-bottom: var(--ts-space-3); }
+.entry-page .entry-page__age { font-size: var(--ts-entry-note); color: var(--ts-ink-2); white-space: normal; }
+.entry-page__lines { flex-direction: column; margin-top: var(--ts-space-3); }
+.entry-page__line { flex-direction: row; align-items: flex-start; margin-top: var(--ts-space-4); }
+.entry-page__ic {
+    flex-shrink: 0; width: var(--ts-space-6); height: var(--ts-space-6); margin-right: var(--ts-space-3); align-items: center; justify-content: center;
+    border-top-left-radius: var(--ts-radius-round); border-top-right-radius: var(--ts-radius-round);
+    border-bottom-left-radius: var(--ts-radius-round); border-bottom-right-radius: var(--ts-radius-round);
+    background-color: var(--ts-tonal); color: var(--ts-accent-text);
+}
+.entry-page__ic > .ts-icon { scale: 0.75 0.75; -unity-background-image-tint-color: var(--ts-accent-text); }
+.entry-page .entry-page__line-words { flex-shrink: 1; align-self: center; font-size: var(--ts-entry-body); color: var(--ts-ink); white-space: normal; }
+/* Yes and No the same size, side by side (one above the other when a label does not fit its half); the links under them */
+.entry-page__acts { flex-direction: row; }
+.entry-page__acts > .ts-btn { flex-grow: 1; flex-basis: 0; width: auto; margin-top: 0; }
+.entry-page__acts > .entry-page__yes { margin-right: var(--ts-space-2); }
+.entry-page__acts--stacked { flex-direction: column; }
+.entry-page__acts--stacked > .ts-btn { flex-basis: auto; }
+.entry-page__acts--stacked > .entry-page__yes { margin-right: 0; margin-bottom: var(--ts-space-2); }
+.entry-page__links { flex-direction: row; justify-content: space-between; margin-top: var(--ts-space-2); }
+.entry-page__links > .ts-btn { width: auto; flex-grow: 0; flex-shrink: 1; margin-top: 0; }
+/* the privacy sheet: each group its heading, then each sentence on its own marked line; the yes as a switch */
+.entry-page__g { flex-direction: column; margin-top: var(--ts-space-3); }
+.entry-page__h { color: var(--ts-accent-text); margin-bottom: var(--ts-space-2); }
+.entry-page__li { flex-direction: row; align-items: flex-start; margin-bottom: var(--ts-space-2); }
+.entry-page__dot {
+    flex-shrink: 0; width: var(--ts-space-2); height: var(--ts-space-2); margin-top: var(--ts-space-2); margin-right: var(--ts-space-2);
+    border-top-left-radius: var(--ts-radius-round); border-top-right-radius: var(--ts-radius-round);
+    border-bottom-left-radius: var(--ts-radius-round); border-bottom-right-radius: var(--ts-radius-round);
+    background-color: var(--ts-accent);
+}
+.entry-page .entry-page__li-words { flex-shrink: 1; font-size: var(--ts-entry-body); color: var(--ts-ink); white-space: normal; }
+.entry-page__count { flex-direction: row; align-items: center; justify-content: space-between; min-height: var(--ts-touch-target); }
+.entry-page .entry-page__count-words { color: var(--ts-ink); -unity-font-style: bold; flex-shrink: 1; white-space: normal; }
+
+/* a tablet in portrait: the figure page's reading column */
+.ts-fmt-tablet-p .entry-page--figure .entry-page__body { width: var(--ts-fmt-column); align-self: center; }
+/* a landscape screen: the middle, then the foot beside it at the thumb */
+.ts-fmt-land .entry-page__top, .ts-fmt-wide .entry-page__top { margin-top: var(--ts-space-3); }
+.ts-fmt-land .entry-page__body { flex-direction: row; align-items: center; padding-bottom: var(--ts-space-4); }
+.ts-fmt-land .entry-page__mid { margin-right: var(--ts-space-6); align-self: stretch; }
+.ts-fmt-land .entry-page__foot { width: var(--ts-fmt-col); max-width: var(--ts-fmt-search); align-self: center; }
+.ts-fmt-land .entry-page--words .entry-page__body { max-width: none; padding-top: var(--ts-space-4); padding-left: var(--ts-space-6); padding-right: var(--ts-space-6); }
+.ts-fmt-tablet-l .entry-page--words .entry-page__body { max-width: var(--ts-fmt-column); }
+.ts-fmt-land .entry-page--words .entry-page__foot { width: var(--ts-fmt-search); max-width: 42%; margin-top: 0; }
+.ts-fmt-phone-l .entry-page .entry-page__t { font-size: var(--ts-size-title); margin-bottom: var(--ts-space-2); }
+.ts-fmt-phone-l .entry-page .entry-page__line-words { font-size: var(--ts-size-caption); }
+.ts-fmt-phone-l .entry-page__line { margin-top: var(--ts-space-2); }
+.ts-fmt-phone-l .entry-page__lines { margin-top: var(--ts-space-2); }
+.ts-fmt-phone-l .entry-page__figure { margin-bottom: var(--ts-space-3); }
+.ts-fmt-wide .entry-page .ts-type--eyebrow { font-size: var(--ts-entry-eyebrow); }

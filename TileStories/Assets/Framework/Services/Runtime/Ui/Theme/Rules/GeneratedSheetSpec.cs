@@ -127,6 +127,12 @@ namespace TileStories.Services
         public const string EntryTitle = "--ts-entry-title", EntryDisplay = "--ts-entry-display", EntryLede = "--ts-entry-lede", EntryCaption = "--ts-entry-caption";
         // Start's title on a landscape phone (the Lab's start.css: the display size x .85, the height is the scarce side)
         public const double EntryTitleCompact = 0.85;
+        // The first pages and the consent (the Lab's present.css, feedback.css): a page's lines and marks (body, note, eyebrow, each x
+        // --ts-fmt-type), Hello's title (40 px x the text step x the type) and its line (the lede, half the step), the figure's box
+        // (180 px x the type; a landscape phone: 1.5 thumbs)
+        public const string EntryBody = "--ts-entry-body", EntryNote = "--ts-entry-note", EntryEyebrow = "--ts-entry-eyebrow";
+        public const string EntryHello = "--ts-entry-hello", EntryLine = "--ts-entry-line", EntryFigure = "--ts-entry-figure";
+        public const double EntryHelloSize = 40, EntryFigureSize = 180, EntryFigureCompactThumbs = 1.5;
 
         // The formats' rules (the Lab's core/theme.js formatClasses and D.theme.formats; screen/start.css's calc(size * --ts-fmt-type)):
         // each format's tokens on its class, then the entry pages' four sizes for every style, display voice (the knob options that
@@ -162,11 +168,23 @@ namespace TileStories.Services
                     string px = ThemeTableRule.Number(Math.Floor(ThemeTableRule.Leading(v) * times * 10 + 0.5) / 10) + "px";
                     r.Declarations.Add(new SheetDeclaration(name, px, px, TokenKind.Lengths, true));
                 }
+                void Px(string name, double value)
+                {
+                    string px = ThemeTableRule.Number(Math.Floor(value * 10 + 0.5) / 10) + "px";
+                    r.Declarations.Add(new SheetDeclaration(name, px, px, TokenKind.Lengths, true));
+                }
                 double k = ScreenFormatRule.TypeScale(f);
                 Size(EntryTitle, DisplayRole, f.land && !f.wide ? EntryTitleCompact : k);
                 Size(EntryDisplay, "--ts-size-display", k);
                 Size(EntryLede, "--ts-size-lede", k);
                 Size(EntryCaption, "--ts-size-caption", (1 + k) / 2);
+                Size(EntryBody, "--ts-size-body", k);
+                Size(EntryNote, "--ts-size-caption", k);
+                Size(EntryEyebrow, "--ts-size-eyebrow", k);
+                Px(EntryHello, EntryHelloSize * step.Value * k);
+                Size(EntryLine, "--ts-size-lede", (1 + k) / 2);
+                if (f.land && !f.wide) Size(EntryFigure, "--ts-thumb-size", EntryFigureCompactThumbs);
+                else Px(EntryFigure, EntryFigureSize * k);
                 if (r.Declarations.Count > 0) rules.Add(r);
             }
             return rules;
