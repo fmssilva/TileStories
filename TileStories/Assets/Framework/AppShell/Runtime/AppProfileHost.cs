@@ -89,6 +89,9 @@ namespace TileStories.AppShell
             };
         }
 
+        // A wall language's name as its speakers say it (the wall's record; else its code in capitals)
+        public static string LanguageName(string code) => WallLanguageRule.NameOf(_langs() ?? new WallLanguages(), code);
+
         private static WallLanguages NoWall() => null;
 
         // Read the wall's app/profiles.json through the session (a wall without the file gets the framework's defaults)

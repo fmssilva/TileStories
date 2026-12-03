@@ -6,14 +6,17 @@ using TileStories.Services;
 namespace TileStories.AppShell
 {
     // The camera's panel: its demo, Turn on the camera, Continue without camera; refused, two ways.
-    // The camera's panel (the Lab's guidance/present.js gdPagePaint, page "camera", gdCamDemoHtml; rounds L2f, L3d, L3g): over the
-    // wall's photo, right after Azu's welcome. Asking: a 16:9 viewfinder over a band of the wall's picture where three markers appear
-    // one after another and the top one opens its name (the wall's first place), on a loop; still with all shown under Calm and Reduce
-    // Motion. Then the title (gd_pg_cam_t), its line (gd_pg_cam), Turn on the camera (main: the phone's request) and Continue without
-    // camera (outline: the wall's photo, AppFlowRule.CamLater). Refused (and while the phone's Settings are open): the camera-off
-    // pictogram on a disc, gd_pg_off_t, gd_pg_off, Continue with the photo (main: AppFlowRule.CamOffGo) and Open Settings (outline).
-    // Direct (the pages Off: the phone's request alone): the viewfinder only, no words, no button.
-    // A landscape phone puts the viewfinder beside the words (Entry.uss).
+    // The camera's panel (the Lab's guidance/present.js gdPagePaint, page "camera", gdCamDemoHtml; present.css .gdpg-panel; rounds L2f,
+    // L3d, L3g): a panel rising from the foot over the wall itself (no backdrop, no top strip, no dots: the camera is not a page), right
+    // after Azu's welcome; the page before it fades away over it. Asking: a 16:9 viewfinder over a band of the wall's picture where
+    // three markers appear one after another and the top one opens its name (the wall's first place), on a loop; still with all shown
+    // under Calm and Reduce Motion. Then the title (gd_pg_cam_t), its line (gd_pg_cam), Turn on the camera (main: the phone's request)
+    // and Continue without camera (outline: the wall's photo, AppFlowRule.CamLater). Refused (and while the phone's Settings are open):
+    // the camera-off pictogram on a disc, gd_pg_off_t, gd_pg_off, Continue with the photo (main: AppFlowRule.CamOffGo) and Open Settings
+    // (outline). Direct (the pages Off: the phone's request alone): the viewfinder only, no words, no button. The panel enters first
+    // (it rises), then its parts, the buttons last. Formats (Camera.uss): a column on a portrait screen (centred, narrower on a
+    // tablet), viewfinder | words | buttons on a landscape phone, viewfinder beside the words over two side-by-side buttons on a
+    // landscape tablet.
     public sealed class CameraPageView : EntryPageView
     {
         public const string OffClass = "cam--off", DirectClass = "cam--direct";
@@ -47,7 +50,7 @@ namespace TileStories.AppShell
 
         // place: the name the demo's open marker shows ("" none)
         public CameraPageView(Texture2D picture, string place, Action allow, Action later, Action settings, Action offGo)
-            : base(EntryBackdrop.Figure, picture)
+            : base(EntryBackdrop.Panel, null)
         {
             AddToClassList("cam");
             UIAccessibility.SetRoleAndLabel(this, "dialog", "");
@@ -95,7 +98,7 @@ namespace TileStories.AppShell
             _later = Button(Foot, "outline", later, "__how");
             _offGo = Button(Foot, "main", offGo, "__go");
             _settings = Button(Foot, "outline", settings, "__how");
-            EntrancePart(Top, "fade");
+            EntrancePart(Body, "rise");
             EntrancePart(_art, "pop");
             EntrancePart(_title, "rise");
             EntrancePart(_line, "fade");

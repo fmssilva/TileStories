@@ -1,5 +1,5 @@
-/* The camera's page (CameraPageView), as the Lab's guidance/present.css .gdpg-view / .gdpg-cam: the viewfinder's demo, the camera-off
-   disc, a landscape phone's viewfinder beside the words. Keyed on the root's classes (ts-style-*, ts-mode-*, ts-fmt-*). Tokens only. */
+/* The camera's panel (CameraPageView), as the Lab's guidance/present.css .gdpg-panel, .gdpg-view, .gdpg-cam: the viewfinder's demo, the camera-off
+   disc, the panel's four formats; after the Allow the scan frame (ScanFrameView). Keyed on the root's classes (ts-style-*, ts-mode-*, ts-fmt-*). Tokens only. */
 
 .cam__art { width: 100%; align-items: center; margin-bottom: var(--ts-space-5); }
 .cam-view {
@@ -76,3 +76,76 @@
 .ts-fmt-phone-l .cam.cam--off .cam__art { width: auto; margin-right: 0; margin-bottom: var(--ts-space-3); }
 .ts-fmt-phone-l .cam.cam--off .entry-page__words-c { flex-grow: 0; flex-basis: auto; align-items: center; }
 .ts-fmt-phone-l .cam.cam--off .entry-page__hello, .ts-fmt-phone-l .cam.cam--off .entry-page__line { -unity-text-align: upper-center; }
+
+/* ----- round L3g: the panel over the wall (the Lab's present.css .gdpg-panel): no backdrop, no top strip; the page's layer clear (it
+   still takes every tap), a sheet at the foot. Premium: the hairline edge (USS draws no shadow); Playful: the outline and its lip ----- */
+.entry-page--panel { background-color: initial; }
+.entry-page--panel > .entry-bg, .entry-page--panel .entry-page__top { display: none; }
+.entry-page--panel > .entry-page__safe { justify-content: flex-end; }
+.entry-page--panel .entry-page__body {
+    flex-grow: 0; flex-shrink: 1;
+    margin-left: var(--ts-space-3); margin-right: var(--ts-space-3); margin-bottom: var(--ts-space-3);
+    padding: var(--ts-space-5);
+    background-color: var(--ts-sheet-open); border-width: var(--ts-line-width); border-color: var(--ts-line);
+    border-top-left-radius: var(--ts-radius-xl); border-top-right-radius: var(--ts-radius-xl);
+    border-bottom-left-radius: var(--ts-radius-xl); border-bottom-right-radius: var(--ts-radius-xl);
+}
+.ts-style-playful .entry-page--panel .entry-page__body { border-width: var(--ts-outline-width); border-color: var(--ts-outline); border-bottom-width: var(--ts-lip-m); }
+.entry-page--panel .entry-page__mid { flex-grow: 0; }
+.entry-page--panel .entry-page__fig { padding-bottom: var(--ts-space-4); }
+.cam.entry-page--panel.cam--off .entry-page__fig { padding-top: 0; }
+.entry-page--panel .cam__art { margin-bottom: var(--ts-space-4); }
+.entry-page--panel .cam-view { width: 100%; }
+.entry-page--panel.cam--off .cam__art { margin-bottom: var(--ts-space-3); }
+.entry-page--panel .entry-page__foot { max-width: none; }
+.entry-page--panel .entry-page__foot > .ts-btn { margin-top: var(--ts-space-2); }
+/* the title and its line: the title role and the body x the format's type (the panel is no page: smaller than a page's display) */
+.cam.entry-page--panel .entry-page__hello { font-size: var(--ts-size-title); margin-bottom: var(--ts-space-2); }
+.ts-fmt-wide .cam.entry-page--panel .entry-page__hello { font-size: var(--ts-entry-display); }
+.cam.entry-page--panel .entry-page__line { font-size: var(--ts-entry-body); }
+/* a tablet: the panel centred, about 720 px wide (the Lab's 1.5 search widths) */
+.ts-fmt-tablet-p .entry-page--panel .entry-page__body { width: 88%; align-self: center; margin-bottom: var(--ts-space-4); }
+.ts-fmt-tablet-l .entry-page--panel .entry-page__body { width: 61%; align-self: center; margin-bottom: var(--ts-space-4); }
+/* a landscape phone: viewfinder | words in the middle, the buttons beside them */
+.ts-fmt-phone-l .entry-page--panel .entry-page__body { padding: var(--ts-space-4); }
+.ts-fmt-phone-l .entry-page--panel .entry-page__mid { flex-grow: 1; margin-right: var(--ts-space-4); }
+.ts-fmt-phone-l .entry-page--panel .entry-page__fig { padding-bottom: 0; }
+.ts-fmt-phone-l .entry-page--panel .entry-page__foot { width: 36%; }
+.ts-fmt-phone-l .entry-page--panel .entry-page__foot > .entry-page__go { margin-top: 0; }
+/* a landscape tablet: a column; the viewfinder beside its words, the two buttons side by side under them */
+.ts-fmt-tablet-l .entry-page--panel .entry-page__body { flex-direction: column; align-items: stretch; }
+.ts-fmt-tablet-l .entry-page--panel .entry-page__mid { margin-right: 0; align-self: auto; }
+.ts-fmt-tablet-l .entry-page--panel .entry-page__fig { flex-direction: row; align-items: center; }
+.ts-fmt-tablet-l .entry-page--panel .cam__art { width: 44%; margin-bottom: 0; margin-right: var(--ts-space-5); }
+.ts-fmt-tablet-l .entry-page--panel.cam--off .cam__art { width: auto; }
+.ts-fmt-tablet-l .entry-page--panel .entry-page__words-c { flex-grow: 1; flex-shrink: 1; flex-basis: 0; align-items: flex-start; }
+.ts-fmt-tablet-l .entry-page--panel .entry-page__hello, .ts-fmt-tablet-l .entry-page--panel .entry-page__line { -unity-text-align: upper-left; }
+.ts-fmt-tablet-l .entry-page--panel .entry-page__foot { flex-direction: row; width: 100%; max-width: none; }
+.ts-fmt-tablet-l .entry-page--panel .entry-page__foot > .ts-btn { flex-grow: 1; flex-basis: 0; width: auto; }
+.ts-fmt-tablet-l .entry-page--panel .entry-page__foot > .entry-page__how { margin-left: var(--ts-space-2); }
+
+/* ----- after the Allow: Finding the wall, then Wall found (ScanFrameView; the Lab's world/ar-states.css .ars): a light shade, four
+   corners breathing out along their diagonals; the lock opens them out and fades them ----- */
+.scan-frame { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.scan-frame__dim {
+    position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: var(--ts-scrim); opacity: 0.4;
+    transition-property: opacity; transition-duration: var(--ts-duration-slower); transition-timing-function: var(--ts-ease);
+}
+.scan-frame__box { position: absolute; transition-property: opacity, scale; transition-duration: var(--ts-duration-slower); transition-timing-function: var(--ts-ease); }
+.scan-frame__c {
+    position: absolute; width: var(--ts-space-6); height: var(--ts-space-6); border-color: var(--ts-on-scrim); opacity: 0.55;
+    transition-property: opacity, translate; transition-duration: var(--ts-duration-long); transition-timing-function: var(--ts-ease);
+}
+.scan-frame__c--tl { left: 0; top: 0; border-left-width: var(--ts-space-1); border-top-width: var(--ts-space-1); border-top-left-radius: var(--ts-radius-m); }
+.scan-frame__c--tr { right: 0; top: 0; border-right-width: var(--ts-space-1); border-top-width: var(--ts-space-1); border-top-right-radius: var(--ts-radius-m); }
+.scan-frame__c--bl { left: 0; bottom: 0; border-left-width: var(--ts-space-1); border-bottom-width: var(--ts-space-1); border-bottom-left-radius: var(--ts-radius-m); }
+.scan-frame__c--br { right: 0; bottom: 0; border-right-width: var(--ts-space-1); border-bottom-width: var(--ts-space-1); border-bottom-right-radius: var(--ts-radius-m); }
+.scan-frame--out .scan-frame__c { opacity: 1; }
+/* out by a quarter of a corner (8 px: the Lab's space-2) */
+.scan-frame--out .scan-frame__c--tl { translate: -25% -25%; }
+.scan-frame--out .scan-frame__c--tr { translate: 25% -25%; }
+.scan-frame--out .scan-frame__c--bl { translate: -25% 25%; }
+.scan-frame--out .scan-frame__c--br { translate: 25% 25%; }
+.scan-frame--lock .scan-frame__c { opacity: 1; translate: 0 0; }
+.scan-frame--lock .scan-frame__box { opacity: 0; scale: 1.03 1.03; }
+.scan-frame--lock .scan-frame__dim { opacity: 0; }

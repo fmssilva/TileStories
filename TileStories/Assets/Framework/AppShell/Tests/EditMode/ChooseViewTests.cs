@@ -77,23 +77,27 @@ namespace TileStories.Editor.Tests
             typeof(HelloView).GetMethod("Fill", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).Invoke(view, null);
 
         [Test, Category("Core")]
-        public void TheDefaults_TheLookPageAsksOnlyTheLook_WithTheQuickIcons_TheNoteAndTheFoot()
+        public void TheDefaults_TheLookPageAsksTheLookLightOrDarkAndTheTextSize_WithThePreview_NoQuickIcons()
         {
             AppProfileHost.UseLanguages(OneLanguage());
             ToChoose(new AppScreensSettings());
             var now = AppFlowRule.PageNow(AppLaunchHost.State, new AppFlowConfig());
             Assert.AreEqual((AppLaunchHost.ChoosePage, "@look"), (now.Page, now.Question), "the run starts on the look's page");
             var v = AppLaunchHost.MakeChoose(now.Question);
-            CollectionAssert.AreEqual(new[] { OnboardingQuestions.Style }, v.Questions, "the look's page draws only the look");
+            CollectionAssert.AreEqual(new[] { OnboardingQuestions.Style, OnboardingQuestions.Mode, OnboardingQuestions.Text }, v.Questions,
+                "round L3g: the look's page asks the look, light or dark and the text size");
+            Assert.AreEqual("look", v.Page);
             Assert.IsFalse(v.Alone);
             Assert.AreEqual(2, v.Choice(OnboardingQuestions.Style).Query<Button>(className: "ts-choice__opt").ToList().Count, "Premium - Playful");
-            Assert.IsNotNull(v.QuickChip(AppShellActions.Mode), "Light or dark");
-            Assert.IsNotNull(v.QuickChip(AppShellActions.TextSize), "the text size");
-            Assert.IsNull(v.QuickChip(AppShellActions.Language), "a one-language wall: no language chip");
+            Assert.AreEqual(2, v.Segmented(OnboardingQuestions.Mode).Items.Count, "Light - Dark");
+            Assert.AreEqual(ChooseView.Texts.Count, v.Segmented(OnboardingQuestions.Text).Items.Count, "S - M - L - XL");
+            Assert.IsNotNull(v.Preview, "the live preview");
+            Assert.AreEqual(0, v.QuickRow.childCount, "no quick icons on a page: its questions are there");
             Assert.IsNotNull(v.GoButton);
             Assert.IsNotNull(v.SkipButton);
             var visit = AppLaunchHost.MakeChoose("@visit");
-            CollectionAssert.AreEqual(new[] { OnboardingQuestions.Audience }, visit.Questions, "the visit's page: Who's exploring");
+            CollectionAssert.AreEqual(new[] { OnboardingQuestions.Audience }, visit.Questions, "the visit's page: Who's exploring (one language: no language)");
+            Assert.IsNull(visit.Preview, "the preview is the look page's");
         }
 
         [Test]
@@ -120,7 +124,9 @@ namespace TileStories.Editor.Tests
             ToChoose(s);
             CollectionAssert.AreEqual(new[] { "pg_choose", "pg_hello" }, AppLaunchHost.State.Pages.Run, "one page asks all");
             var v = AppLaunchHost.MakeChoose("");
-            CollectionAssert.AreEqual(new[] { OnboardingQuestions.Style, OnboardingQuestions.Audience }, v.Questions, "the author's order");
+            CollectionAssert.AreEqual(ChooseRule.Questions(s.onboarding, AppScreens.Current.Sections), v.Questions, "the author's order");
+            CollectionAssert.IsSubsetOf(new[] { OnboardingQuestions.Style, OnboardingQuestions.Audience, OnboardingQuestions.Mode, OnboardingQuestions.Text }, v.Questions,
+                "the look, who's exploring, light or dark and the text size on the one page");
             Assert.IsFalse(AppProfile.Service.Stored().asked, "precondition: not answered");
             AppLaunchHost.PagesNext(false);
             Assert.IsTrue(AppProfile.Service.Stored().asked, "Let's go answers it");

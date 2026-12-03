@@ -52,6 +52,16 @@ namespace TileStories.AppShell
         // The framework's stock tile picture (Start's picture when the wall names none)
         public const string StockPicture = "TileStories/CardMedia/pictures/azulejo_blue";
 
+        // The camera's panel shows over the wall now (M2b4's chrome hides the wall's pointers and the guide button under it: the Lab's
+        // .gd-panel-up; neither is drawn in Unity yet)
+        public static bool CameraPanelUp => _host != null && _host.EntryPage is CameraPageView;
+
+        // The wall's quiet mark is due now (AppFlowRule.NoCamMark; AppNoticesHost docks it); never under the Wall preset
+        public static bool NoCamMarkDue => _state != null && _config != null && AppLaunch.Preset != LaunchPreset.Wall && AppFlowRule.NoCamMark(_state, _config);
+
+        // Finding the wall after the Allow (null when none shows)
+        public static ScanFrameView Finding { get; private set; }
+
         // The wall's screens settings as read at launch (the defaults before)
         public static AppScreensSettings Settings => _settings ?? (_settings = new AppScreensSettings());
 
@@ -72,6 +82,7 @@ namespace TileStories.AppShell
             _privacy = null;
             _asking = false;
             _shown = "";
+            Finding = null;
             AppScreens.Views[RouterRule.Start] = MakeStart;
             AppScreens.Views[RouterRule.Explore] = MakeExplore;
             SceneManager.sceneLoaded -= OnSceneLoaded;
@@ -93,6 +104,7 @@ namespace TileStories.AppShell
             _privacy = null;
             _asking = false;
             _shown = "";
+            Finding = null;
         }
 
         // Choose's facts at each ask: the wall's onboarding settings, Who's exploring answered, the wall's interests (none yet: the
@@ -355,23 +367,29 @@ namespace TileStories.AppShell
 
         private static bool Drawn(string page) => page == HelloPage || page == ChoosePage || page == CameraPage;
 
-        // The questions ChooseView draws today; Light or dark, the text size and the language stay on the quick icons until their
-        // sections come (the look and visit pages' own rows: M2bE step 5)
-        public static readonly IReadOnlyList<string> DrawnQuestions = new[] { OnboardingQuestions.Style, OnboardingQuestions.Audience, OnboardingQuestions.Length };
-
         // Choose as the run shows it now: a page's questions ("@look", "@visit"), one question (one a page) or the run's questions; the
-        // quick icons; the profile's options
+        // quick icons (one page, one question); the profile's options, the wall's languages and its first named place (the preview)
         public static ChooseView MakeChoose(string question)
         {
             var all = new List<string>(_state != null && _state.Pages != null ? _state.Pages.Questions : new List<string>());
             bool onPage = question != "" && question[0] == '@';
             var qs = question == "" ? all : onPage ? ChooseRule.OnPage(all, AppScreens.Current.Sections, question.Substring(1)) : new List<string> { question };
-            qs = qs.FindAll(q => ((IList<string>)DrawnQuestions).Contains(q));
             var ctx = AppProfileHost.Context();
-            var options = new ChooseOptions { Styles = ctx.Styles, Audiences = ctx.Audiences, Lengths = ctx.Lengths };
+            var codes = new List<string>();
+            var names = new List<string>();
+            foreach (var l in AppProfileHost.Languages().Languages)
+            {
+                codes.Add(l.Code);
+                names.Add(AppProfileHost.LanguageName(l.Code));
+            }
+            var options = new ChooseOptions
+            {
+                Styles = ctx.Styles, Audiences = ctx.Audiences, Lengths = ctx.Lengths, Languages = codes, LanguageNames = names, Place = PlaceName(),
+            };
             bool quick = qs.Count > 1 || Settings.onboarding.layout != "each" || (qs.Count > 0 && qs[0] == OnboardingQuestions.Style);
             var view = new ChooseView(Picture(), qs, options, quick ? (System.Func<IReadOnlyList<QuickIcon>>)QuickIcons : null, Quick, Pick,
-                () => PagesNext(false), qs.Count == 1 && qs[0] == OnboardingQuestions.Audience && !onPage ? (System.Action)SkipWho : PagesSkip, onPage);
+                () => PagesNext(false), qs.Count == 1 && qs[0] == OnboardingQuestions.Audience && !onPage ? (System.Action)SkipWho : PagesSkip,
+                onPage ? question.Substring(1) : "");
             var r = _state != null ? _state.Pages : null;
             if (r != null) view.SetProgress(r.I, r.Run.Count);
             return view;
@@ -394,11 +412,15 @@ namespace TileStories.AppShell
         // A quick icon tapped: its action runs (one tap: the effect at once)
         public static void Quick(string action) => AppActions.Current.Run(action, new ActionContext { Host = "onboarding" });
 
-        // A pick on Choose: the rule's state and the visitor's profile, in one place (a look, who's exploring, how long)
+        // A pick on Choose: the rule's state and the visitor's profile, in one place (a look, light or dark, the text size, the language,
+        // who's exploring, how long)
         public static void Pick(string question, string value)
         {
             var service = AppProfileHost.Service;
             if (question == OnboardingQuestions.Style) service?.Set(ProfileService.Style, value, ProfileService.SettingsSource);
+            else if (question == OnboardingQuestions.Mode) service?.Set(ProfileService.Mode, value, ProfileService.SettingsSource);
+            else if (question == OnboardingQuestions.Text) service?.Set(ProfileService.Text, value, ProfileService.SettingsSource);
+            else if (question == OnboardingQuestions.Lang) service?.Set(ProfileService.Lang, value, ProfileService.SettingsSource);
             else if (question == OnboardingQuestions.Audience)
             {
                 if (_state != null) AppFlowRule.Pick(_state, "audience", value);
@@ -652,7 +674,12 @@ namespace TileStories.AppShell
         // Hand the rule's changes to the router's listeners; the rule's "ar.start" starts the wall's AR session
         private static void Flush()
         {
-            if (_state.Events.Contains("ar.start")) StartAr(true);
+            if (_state.Events.Contains("ar.start"))
+            {
+                StartAr(true);
+                // - the session starts: Finding the wall, then Wall found (the device's stand-in until M3c's session host)
+                if (_host != null) Finding = ScanFrameView.Play(_host.ScreensLayer);
+            }
             var changes = _state.Changes.ToArray();
             _state.Changes.Clear();
             _state.Events.Clear();

@@ -1,5 +1,6 @@
 /* Choose (ChooseView), as the Lab's screen/start.css .chs rules: a words page with its top strip (the dots), the head (the quick icons,
-   the eyebrow, the title), the questions as sections, the note; the foot pinned. Who's exploring alone: a centred column. Keyed on the
+   the eyebrow, the title; the look page's line and live preview), the questions as sections (grids, a list, segmented controls), the
+   note; the foot pinned. Who's exploring alone: a centred column. Keyed on the
    root's classes (ts-style-*, ts-mode-*, ts-fmt-*). Tokens only. */
 
 /* the words page keeps its top strip here (the pages' dots) */
@@ -24,11 +25,8 @@
 .ts-style-playful .chs .ts-tilt-c { rotate: 0.6deg; }
 .ts-style-playful .chs .ts-tilt-d { rotate: -0.6deg; }
 
-/* a tablet: the page's reading column */
-.ts-fmt-tablet-p .chs .entry-page__body, .ts-fmt-tablet-l .chs .entry-page__body { width: 100%; max-width: var(--ts-fmt-column); align-self: center; }
-.ts-fmt-tablet-l .chs .entry-page__body { flex-direction: column; }
-.ts-fmt-tablet-l .chs .entry-page__mid { margin-right: 0; }
-.ts-fmt-tablet-l .chs .entry-page__foot { width: 100%; max-width: var(--ts-fmt-search); margin-top: var(--ts-space-3); }
+/* a tablet in portrait: the page's reading column; a landscape tablet: the questions, the foot beside them (round L3g) */
+.ts-fmt-tablet-p .chs .entry-page__body { width: 100%; max-width: var(--ts-fmt-column); align-self: center; }
 /* a landscape phone: the questions scroll in their own column, the foot beside them */
 .ts-fmt-phone-l .chs .entry-page__foot { margin-top: 0; }
 
@@ -41,3 +39,43 @@
 .chs--alone .entry-page__foot { display: none; }
 .ts-fmt-phone-l .chs--alone .entry-page__q-head { font-size: var(--ts-size-title); margin-bottom: var(--ts-space-1); }
 .ts-fmt-phone-l .chs--alone .entry-page__later { margin-top: var(--ts-space-2); }
+
+/* round L3g: the look page's head: its words, then the preview (beside them on a landscape screen) */
+.entry-page__chs-row { flex-direction: column; }
+.entry-page__chs-words { flex-direction: column; min-width: 0; }
+.chs .entry-page__lede { color: var(--ts-ink-2); white-space: normal; }
+.ts-fmt-land .chs--look .entry-page__chs-row { flex-direction: row; align-items: flex-end; }
+.ts-fmt-land .chs--look .entry-page__chs-words { flex-grow: 1; flex-shrink: 1; flex-basis: 0; margin-right: var(--ts-space-4); }
+.ts-fmt-land .chs--look .chs-pv { flex-grow: 1; flex-shrink: 1; flex-basis: 0; margin-top: 0; align-self: center; }
+.chs .entry-page__seg { width: 100%; }
+
+/* the live preview: a band of the wall, one marker, a place's card */
+.chs-pv {
+    width: 100%; margin-top: var(--ts-space-3); overflow: hidden; background-color: var(--ts-surface-2);
+    border-width: var(--ts-line-width); border-color: var(--ts-line);
+    border-top-left-radius: var(--ts-radius-l); border-top-right-radius: var(--ts-radius-l);
+    border-bottom-left-radius: var(--ts-radius-l); border-bottom-right-radius: var(--ts-radius-l);
+}
+.ts-fmt-wide .chs-pv { max-width: var(--ts-fmt-search); align-self: center; }
+.chs-pv__pic { position: absolute; left: -40%; top: -60%; width: 230%; height: 230%; background-size: cover; background-position: 30% 50%; }
+.chs-pv__mk {
+    position: absolute; left: 24%; top: 30%; width: var(--ts-space-4); height: var(--ts-space-4);
+    border-width: var(--ts-outline-width); border-color: var(--ts-sheet-open); background-color: var(--ts-accent);
+    border-top-left-radius: var(--ts-radius-round); border-top-right-radius: var(--ts-radius-round);
+    border-bottom-left-radius: var(--ts-radius-round); border-bottom-right-radius: var(--ts-radius-round);
+}
+.chs-pv__card {
+    position: absolute; right: var(--ts-space-3); bottom: var(--ts-space-3); max-width: 62%; flex-direction: column;
+    padding-left: var(--ts-space-3); padding-right: var(--ts-space-3); padding-top: var(--ts-space-2); padding-bottom: var(--ts-space-2);
+    background-color: var(--ts-sheet-open);
+    border-top-left-radius: var(--ts-radius-m); border-top-right-radius: var(--ts-radius-m);
+    border-bottom-left-radius: var(--ts-radius-m); border-bottom-right-radius: var(--ts-radius-m);
+}
+.chs-pv__card--none { display: none; }
+.chs .chs-pv__t { color: var(--ts-ink); -unity-font-style: bold; white-space: normal; }
+.chs .chs-pv__l { color: var(--ts-ink-2); white-space: normal; margin-top: var(--ts-space-1); }
+.ts-style-playful .chs-pv { border-width: var(--ts-outline-width); border-color: var(--ts-outline); border-bottom-width: var(--ts-lip-m); }
+.ts-style-playful .chs-pv__card { border-width: var(--ts-outline-width); border-color: var(--ts-outline); rotate: -1deg; }
+.ts-fmt-phone-l .chs .chs-pv__l { display: none; }
+.ts-fmt-phone-l .chs-pv__card { right: var(--ts-space-2); bottom: var(--ts-space-2); max-width: 72%; padding-left: var(--ts-space-2); padding-right: var(--ts-space-2); padding-top: var(--ts-space-1); padding-bottom: var(--ts-space-1); }
+.ts-fmt-phone-l .chs .chs-pv__t { font-size: var(--ts-size-caption); }

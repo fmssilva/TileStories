@@ -7,12 +7,12 @@ namespace TileStories.AppShell
     // The entry pages' backdrop: the wall's picture, a veil, Playful's hills.
     // The entry pages' backdrop: the wall's picture drifting slowly, a veil of the page's ground, Playful's two hills.
     // The Lab's entryBgHtml and Start's .st-pic. Kinds: start (the picture alone: Start lays its own band), figure (a clear band for
-    // a figure, Playful's hills) and words (the picture faint behind the words). The drift is a USS transition on scale whose class
+    // a figure, Playful's hills), words (the picture faint behind the words) and panel (none drawn: the camera's panel stands on the wall). The drift is a USS transition on scale whose class
     // flips at each transition's end; the picture is still under Calm and Reduce Motion (the theme's motion level).
     public sealed class EntryBackdrop : VisualElement
     {
         public const string Block = "entry-bg";
-        public const string Start = "start", Figure = "figure", Words = "words";
+        public const string Start = "start", Figure = "figure", Words = "words", Panel = "panel";
         public const string FarClass = Block + "__pic--far";
         // The drift's first leg starts this long after the picture's first layout
         public const long FirstLegAfterMs = 100;

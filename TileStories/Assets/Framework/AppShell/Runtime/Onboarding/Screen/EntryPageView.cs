@@ -61,7 +61,11 @@ namespace TileStories.AppShell
             Body.Add(Mid);
             Foot = El(Body, "__foot");
             // - the middle's words sit centred while they fit and scroll when they do not: its content is at least the viewport's height
-            Mid.contentViewport.RegisterCallback<GeometryChangedEvent>(e => Mid.contentContainer.style.minHeight = e.newRect.height);
+            //   (never on the camera's panel: it is as tall as its content, and the floor would only ever grow it)
+            Mid.contentViewport.RegisterCallback<GeometryChangedEvent>(e =>
+            {
+                if (kind != EntryBackdrop.Panel) Mid.contentContainer.style.minHeight = e.newRect.height;
+            });
             RegisterCallback<AttachToPanelEvent>(_ =>
             {
                 AppWords.Changed += OnWords;

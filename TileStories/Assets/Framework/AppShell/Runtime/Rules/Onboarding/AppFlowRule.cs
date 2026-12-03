@@ -415,6 +415,11 @@ namespace TileStories.AppShell
             PagesEnd(s, c, true);
         }
 
+        // The wall's quiet mark "The wall in a photo - Turn on the camera" (the Lab's world/ar-states.js state nocam): the wall's screen, no
+        // page and no consent over it, a camera the phone has that is not on (Continue without camera, refused, or not asked yet)
+        public static bool NoCamMark(AppFlowState s, AppFlowConfig c) =>
+            s.Pages == null && !s.ConsentShowing && s.Router.View == RouterRule.Main && s.Camera != CameraPermission.Allowed && c.CameraHardware;
+
         // The camera page's main button: the phone's own request
         public static void CamAsk(AppFlowState s) { if (s.Pages != null) s.Pages.Cam = "prompt"; }
 
