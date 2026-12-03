@@ -112,13 +112,13 @@ Stop when: 1-4 done; budget stop order 5 → 4 → 3 (never 1-2). Budget ~250 k.
 Out: Unity files (except `EditorIndex.json` counts of step 4), paid media, new features.
 Report: round-close + the walk table; the OK page updated (batch C added) in visitor order; exact paths; commit message.
 
-## `And now: Unity block M3a (part 4) -- Wall · Undo sem salto, arrastar ao vivo, os toques instáveis`
-No plan gate. Heavy lock: packet §4 rule (a Lab round and a kit lane share it). Commit nothing. Never write `EditorIndex.json`; never touch Lab or kit files. A short part: budget ~150 k; the entry rework follows it.
-**State (2026-12-03):** M3a parts 1-3 committed (2dc31d1): kit placed, `ReconcilePlaces`, `LivePlayModePlacesApplier`, `WallMarkerStyle` on `MarkerVisualSettings.Style`, On tap recipes on the theme. CORE: PlayMode 93/0; EditMode 3 named reds from Lab L3g's index rows (`EditorRowBindingTests.TheRealTree_…`, `StartEditorTests` ×2): not yours.
-Steps, in order:
-1. **Undo look:** after a POI Editor Undo / Redo reconcile a neighbour marker is left full and facing, labels overlap (prints `TestEvidence/Wall/m3a_live_3_add_undone`, `_5_delete_undone`). Part 3's lead (untested): `ReconcilePlaces` → `RebuildRunningMarkers` → `lod.RestoreAllMarkers()` keeps the LOD's remembered band / density / cluster decisions (`EnsureSettings` clears them only on a settings swap) and the next `Evaluate` waits for its interval. Fix the cause; acceptance: a PlayMode check that the settled frames (1.5 s) before an add and after its Undo match (marker states, not pixels if the halo animates), seen red once on the old code.
-2. **Live rig drag** (option a, taken): a rig marker dragged in Play writes its position through the POI Editor window's one-step edit path (one history step per drag; Undo reverses it) and the running wall moves at once (the places applier). Acceptance: a test (drag → wall marker moved; Undo → back), seen red once; 3 frames printed.
-3. **Tap-flake repeats** (20 each, alone): `SearchSceneTests.ARealMarkerTap_Selects_DimsTheOthers_OpensTheCard_AndASecondTapClears`, `SearchSceneFixture.IsEmptyAround`'s mis-tap; cause named or "not reproduced in 20" (no `[Retry]`).
-Tests: the live places fixture, `LodZoomLiveSyncTests`, `LivePlayModeConfigTests`, the new checks; no CORE (the entry rework runs the next one) unless a shared file outside Wall / PoiEditor Live changed.
-Stop order: 1 → 2 → 3.
-Report: round-close; walk table; runs with times; path list in `C:/Users/franc/AppData/Local/Temp/claude/40339de5183b80ad/2bab6f8c-33fb-4cd2-9e78-7d5d95377279/scratchpad/m3a4/paths.txt`; one-line commit message.
+## `And now: Unity block M2bE -- AppShell · A entrada nova (do Lab L3g/L3h)`
+Brief: `_6.15_Foundation_Review/M2b_brief.md`, sections "Shared by every part" and "And now: Unity block M2bE". No plan gate; the developer approved the flow (2026-12-03). Heavy lock: packet §4 rule (a Lab round shares it). Commit nothing. Never write `EditorIndex.json` (report the `builtBlocks` line); never touch Lab or kit files.
+**Launch facts (2026-12-03; they win over the brief):**
+- HEAD e4add2a: M3a parts 1-4 committed (Wall kit placed, `WallMarkerStyle`, live places). CORE today: PlayMode 93/0; EditMode red only `EditorRowBindingTests.TheRealTree_…` and `StartEditorTests` ×2 (the L3g index rows your step 1 binds).
+- Lab L3h is STILL RUNNING (the child's pages in the new form, the child path's Playful + Fun presets, a guardian line "Para menores de 13 anos, és tu quem decide.", flow fixes F18 `gdCamBack` → `arStartSession`, F19 `gdCamLater` routes like `gdCamOffGo`, F20 the panel re-run keeps the Entry answer, F21 "sem câmara" kept across relaunch). Order: steps 0, 1, 2, 3, 5, 6 first; before step 4's child pages and step 7, check `git log --oneline -5` for an "L3h" commit and port from it; if it is not in yet, build from L3g and list what L3h changes for a follow-up.
+- Kit K5 (7d347b3) predates F18-F21: port those from the Lab, not the kit.
+- The Wall kit's AR states (`nocam` state, the 1.8 s "finding") are not in `_6.9` yet: build the panel's AR side from the Lab's `world/ar-states.js` in AppShell / the existing AR host; name the Wall-side rule for M3c.
+- Azu's lines are rendered (60da4f0): `voicebench/out/azure-ryan-duarte` (keys `gd_pg_hello` framework + Lisbon wall, `gd_pg_ask`); Unity reads them through `VoicePackLoader` (check how the Lab's sets reach Unity's packs; if they do not yet, the caption shows and the report says so).
+- Model ladder: you are Opus; helpers Sonnet + medium (never Fable). Budget ~400 k; stop order in the brief.
+- Report paths list: `C:/Users/franc/AppData/Local/Temp/claude/40339de5183b80ad/2bab6f8c-33fb-4cd2-9e78-7d5d95377279/scratchpad/m2be/paths.txt`.
