@@ -1,3 +1,27 @@
+# Plan tracker: Unity block M2a3 part 2 -- As palavras da interface: importador, ficheiros por dominio, servico de palavras (branch unity/m2-services; no git)
+
+Brief: `_6.15_Foundation_Review/M2a3_brief.md` Part 2. Stop order 1 -> 2 -> 3 -> 4 (3 finished or reverted). Prints: `TileStories/TestEvidence/Editor/m2a3b_*`, `TileStories/TestEvidence/Card/m2a3b_*`.
+
+- [ ] GATE (MCP, compile, captures; before prints of 8.3 and the Aa panel EN / PT)
+- [ ] 1 The importer, run: split script, seed (Card 28, WallTime 5), WordImportMenu, WordFileSet + Words.asset, 15 files
+- [ ] 2 The word service: WordTable, AppWords, AppWordsHost, words 1 -> 2 (List<WordEntry>), LivingRoom's five words, WordCoverageRule
+- [ ] 3 The readers move: CardStrings on the table, CardContextBuilder, hosts, tour, time control, voice packs, fonts, 8.3 Texts check; tables deleted
+- [ ] 4 No fallback: the proof and the list
+- [ ] CORE: PlayMode Core + full EditMode
+
+# Plan tracker: Unity block M2a3 part 1 -- O que falta do perfil, versoes por familia, a lingua do visitante (branch unity/m2-services; no git)
+
+Brief: `_6.15_Foundation_Review/M2a3_brief.md` Part 1. Stop order 0 -> 6 (5 and 6 finished or reverted). Prints: `TileStories/TestEvidence/Editor/m2a3a_*`, `TileStories/TestEvidence/Card/m2a3a_*`.
+
+- [x] 0 GATE (MCP, compile, captures, before prints) + index edit 1 (retags); `--check` 0
+- [x] 1 [Scoped(kind)] on the Data cell fields; ScopedFields (declarations + the bar's generic provider); guard
+- [x] 2 What shows: BlockInstanceData.tags, BlockStackBuilder visitor filter, PoiCardHost rebind, TourStepVoice audience
+- [x] 3 A version per family (WallRegistrations.VersionOf, steps per family, MigrationContext, wall.json read first)
+- [x] 4 Kit words part placed (5 rules, WordFile, WallLanguages + initializer, WordOwners, WordImportShell, 2 fixtures); TourLineRule on WordCellRule
+- [x] 5 card_settings.langs (WallLanguages), wall 1 -> 2, WallLanguageRule, LanguageNames, the swap
+- [x] 6 ProfileService.Language (one resolve), device language, AppProfileHost.UseLanguages/UseWall; preview_language and CardLanguageRule gone
+- [x] CORE: PlayMode Core 88/88 + full EditMode (3 reds fixed, rerun green)
+
 # Plan tracker: Unity block M2a2 -- Services, perfil e barra de ambito (branch unity/m2-services; no git)
 
 Brief: `_6.15_Foundation_Review/M2a2_brief.md`. Stop order 0 -> 1 -> 2 -> 3 -> 4 -> 5 -> 8 -> 9 -> 7 -> 6. Prints: `TileStories/TestEvidence/Editor/m2a2_*`.
@@ -8,9 +32,12 @@ Brief: `_6.15_Foundation_Review/M2a2_brief.md`. Stop order 0 -> 1 -> 2 -> 3 -> 4
 - [x] 1 Kit part 1 rest placed (+ the kit's final UnpromptedRule, OfferPaceRule deleted: coordinator's addendum)
 - [x] 2 `app/profiles.json` family (AppShellRegistrations), trait records, framework defaults
 - [x] 3 ProfileService, IDeviceAppearance, AppProfile, AppProfileHost (style, text step, motion on the theme)
-- [ ] 4 The card reads the profile; the mode's own field (not started: handed off whole)
+- [x] 4 The card reads the profile (language, mode, Reduce motion); the mode's own field `app_design.theme.mode` (card.json's `default_mode` read by the file map, written only in app/design.json)
 - [x] 5 Adaptive Off, `profile change`, the session start's audience / depth / style
-- [ ] 8 Scope bar - [ ] 9 1.1 from rows - [ ] 7 [Scoped] - [ ] 6 What shows - [ ] 10 Close (index edits 3-6)
+- [x] 8 Scope bar (`PoiEditor/Editor/Scope/ScopeBar.cs`; counts the theme's knobs until [Scoped])
+- [x] 9 1.1 Profiles from rows (list drawer, `*` fields, `Services/Editor/Profile/ProfileRows.cs`, live applier)
+- [ ] 7 [Scoped] (not started: M2a3's first step) - [ ] 6 What shows: block tags, the stack's filter, the tour's audience (not started: M2a3)
+- [x] 10 Close: index edits 3-6 (builtBlocks += M2a2; indexParts += ap:defaults, s8look, ap:time; ap:prof and tools:scope are hand drawers)
 - [x] CORE: PlayMode Core + full EditMode (results in the report)
 
 # Plan tracker: Lab round L2f -- Entrada e formatos, passeio visual (branch unity/m2-services; Lab paths only; no git)

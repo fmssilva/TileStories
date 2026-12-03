@@ -122,8 +122,8 @@ Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2
 - **5 · Library**: 5.1 All media (M2, planned) · 5.2 Media looks (M2, planned) · 5.3 Framework stock (M2, built) · 5.4 Wall Kits (M14, later) · 5.5 Packs (M2, planned) · 5.6 Labels, credits and partners (M14, later) · 5.7 Authoring (M14, planned)
 - **6 · Experiences**: 6.0 Shared rules (M6 · M7 · M10, planned) · 6.1 Routes (M10, planned) · 6.2 Games (M7, planned) · 6.3 Moments (M6, planned) · 6.4 Stories (M6, planned)
 - **7 · Guide**: 7.0 Media (M14, later) · 7.1 The mascot (M5, planned) [7.1.1 Who and look (M5, planned) · 7.1.2 Voice and guide (M5, planned) · 7.1.3 Speech on screen and captions (M5, planned) · 7.1.4 Manner and moments (M5, planned) · 7.1.5 Gestures (M5, planned) · 7.1.6 Asking the visitor (M5, planned)] · 7.2 The tour (M5, planned) · 7.3 Games on the tour (M7, planned) · 7.4 The mascot speaks up (M5, planned) · 7.5 Ask the mascot (M5 · M15, planned) · 7.6 Test (none, LAB)
-- **8 · Languages & Terms**: 8.1 Languages (M2, planned) · 8.2 Terms (M2, built) · 8.3 Texts check (M2, built)
-- **9 · Publish**: 9.1 Setup (M2c, planned) · 9.2 Content (M3, planned) · 9.3 Words (M2, planned) · 9.4 Media and rights (M2 · M14, planned) · 9.5 Size and budget (M2 · M3, planned) · 9.6 Data checks (M2c, planned) · 9.7 Before a build (M2c, planned)
+- **8 · Languages & Terms**: 8.1 Languages (M2a3, planned) · 8.2 Terms (M2, built) · 8.3 Texts check (M2, built)
+- **9 · Publish**: 9.1 Setup (M2c, planned) · 9.2 Content (M3, planned) · 9.3 Words (M2c, planned) · 9.4 Media and rights (M2 · M14, planned) · 9.5 Size and budget (M2 · M3, planned) · 9.6 Data checks (M2c, planned) · 9.7 Before a build (M2c, planned)
 
 ### 4.0.1 · Each tab's first line
 
@@ -564,7 +564,7 @@ One registry: a domain registers its actions; every item list picks from it by s
 
 - **Scope:** App · **Owner:** Screens and the phone · **Status:** decided · **Block:** M2.0 · M2 · **Shown:** built (part) 1 of 7
 - **Data:** `D.app.settings`, `D.app.you`
-- **Parts, in order:** `ap:set` Settings shows (Lab: `ap:set`, `n:setyou`) · `s8set` Audience in Settings · `s5settings` Settings panel · `set:help` Help and about (M2a1) · `ap:you` You (M2) · `set:downloads` Downloads (M2) · `set:ambience` Sound of the place (M2)
+- **Parts, in order:** `ap:set` Settings shows (Lab: `ap:set`, `n:setyou`) · `s8set` Audience in Settings (M2a3) · `s5settings` Settings panel · `set:help` Help and about (M2a1) · `ap:you` You (M2) · `set:downloads` Downloads (M2) · `set:ambience` Sound of the place (M2)
 - **Unity:** Runtime/UI/Screen (UI Toolkit screens)
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
 
@@ -2182,7 +2182,7 @@ The terms are one list the search and the card both read. The Texts check lists 
 
 *the wall's languages, for every text*
 
-- **Scope:** Wall · **Owner:** Services · **Status:** decided · **Block:** M2 · **Shown:** planned
+- **Scope:** Wall · **Owner:** Services · **Status:** decided · **Block:** M2a3 · **Shown:** planned
 - **Data:** `D.wall.langs`
 - **Parts, in order:** `w1` Languages
 - **Unity:** LanguageService; card_settings.languages; Unity Localization
@@ -2278,8 +2278,8 @@ Stores nothing: each line is a state, a count and Go to › its home (the home r
 
 Stores nothing: each line is a state, a count and Go to › its home (the home row's check).
 
-- **Scope:** Wall · **Owner:** Services · **Status:** decided · **Block:** M2 · **Shown:** planned
-- **Parts, in order:** `pub:words` Words (new; M2)
+- **Scope:** Wall · **Owner:** Services · **Status:** decided · **Block:** M2c · **Shown:** planned
+- **Parts, in order:** `pub:words` Words (new; M2c)
 - **Unity:** PoiEditor/Editor/Publish (generated from the rows' check)
 - **Test:** its lines resolve to their homes (render_index.py)
 

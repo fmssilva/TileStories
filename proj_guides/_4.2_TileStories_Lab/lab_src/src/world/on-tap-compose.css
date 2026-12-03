@@ -19,7 +19,9 @@
 .tapc .tcp--t-media .tcp-balloon__face{fill:var(--ts-role-media)}
 .tcp--t-play .tcp-body{--tb-face:var(--ts-role-play);--ts-drawn-face:var(--ts-role-play);--tb-ink:var(--ts-role-play-ink);--tb-ink-2:var(--ts-role-play-ink);--tb-eye:var(--ts-role-play-ink);--tcp-ground:var(--ts-role-play)}
 .tapc .tcp--t-play .tcp-balloon__face{fill:var(--ts-role-play)}
-.tcp--p-bleed .tcp-body{--tb-ink:var(--ts-on-scrim);--tb-ink-2:var(--ts-on-scrim-2);--tb-eye:var(--ts-on-scrim-2);--tcp-ground:var(--ts-scrim-tint)}
+/* round L3c: a bleeding picture's ramp (tcpScrimFit): deep (the picture's dark tone, light words) or paper (its light tone, the body's own dark words) */
+.tcp--ramp-deep{--tb-ink:var(--ts-on-scrim);--tb-ink-2:var(--ts-on-scrim-2);--tb-eye:var(--ts-on-scrim-2);--tcp-ground:var(--ts-scrim-tint);--tcp-rim:var(--ts-rim-on-media)}
+.tcp--ramp-paper{--tcp-rim:var(--ts-ontap-halo)}
 .tapc .tap-float.tcp{align-items:flex-start;max-width:none}
 .tapc .tcp-in,.tapc .tcp-idle{position:relative}
 /* ----- the body (a Card of the kit): its ground, corners and shadow per body ----- */
@@ -52,7 +54,10 @@
 .tapc .tcp--b-note .tcp-body::before{left:calc(-1 * var(--ts-space-3));rotate:-28deg}
 .tapc .tcp--b-note .tcp-body::after{right:calc(-1 * var(--ts-space-3));rotate:26deg}
 /* Balloon: its drawn outline round the words (tcpFit), the words in its widest band */
-.tapc .tap-float.tcp--b-balloon .tcp-body{width:var(--ts-ontap-balloon-w);min-width:0;align-items:center;text-align:center;background:none;box-shadow:none;overflow:visible;padding:var(--ts-space-2) var(--ts-space-5) var(--ts-space-6)}
+.tapc .tap-float.tcp--b-balloon .tcp-body{width:var(--ts-ontap-balloon-w);min-width:0;align-items:center;text-align:center;background:none;box-shadow:none;overflow:visible;padding:calc(var(--ts-size-body) * 1.6) var(--ts-space-5) calc(var(--ts-size-body) * 2.5)}
+/* the balloon's eyebrow centred in its narrow top (its symbol inline with the words) */
+.tapc .tcp--b-balloon .tcp-eye{display:block;text-align:center}
+.tapc .tcp--b-balloon .tcp-eye .ts-icon{margin-inline-end:var(--ts-space-1);vertical-align:text-bottom}
 .tapc .tcp--b-balloon .tcp-words{align-items:center;padding:var(--ts-space-2) 0 0}
 .tapc .tcp--b-balloon .tcp-words,.tapc .tcp--b-balloon .tcp-pic{position:relative}
 .tapc .tcp-balloon{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
@@ -69,7 +74,13 @@
 .tapc .tcp-pic--round{align-self:center;width:84px;height:84px;margin-top:var(--ts-space-4);border-radius:50%;box-shadow:0 0 0 3px var(--tb-ink)}
 .tapc .tcp--p-round .tcp-words{align-items:center;text-align:center}
 .tapc .tcp-pic--strip{height:96px}
-.tapc .tap-float.tcp--p-bleed .tcp-body{background:var(--ts-scrim-tint)}
+.tapc .tap-float.tcp--p-bleed .tcp-body{background:var(--tcp-scrim-tint, var(--ts-scrim-tint));box-shadow:0 var(--ts-space-1) var(--ts-space-2) var(--ts-label-shadow),0 var(--ts-space-4) var(--ts-space-6) var(--ts-label-shadow)   /* unity: sprite (the piece's soft shadow) */}
+/* the piece's edge: a hairline over the picture, so it reads as an object in front of the wall it is cut from */
+.tapc .tcp--b-card.tcp--p-bleed .tcp-body::after,.tapc .tcp--b-bubble.tcp--p-bleed .tcp-body::after{content:"";position:absolute;inset:0;border:var(--ts-line-width) solid var(--tcp-rim);pointer-events:none}
+.tapc .tcp--b-card.tcp--p-bleed .tcp-body::after{border-radius:var(--ts-radius-l)}
+.tapc .tcp--b-bubble.tcp--p-bleed .tcp-body::after{border-radius:var(--ts-radius-xl)}
+/* the ramp (tcpScrimFit's steps; the token's flat scrim until the picture has loaded) */
+.tapc .tcp .tap-bleed::after{background:var(--tcp-ramp, linear-gradient(to bottom,var(--ts-clear) calc(var(--ts-scrim-start) * 1%),color-mix(in srgb,var(--ts-scrim-tint) calc(var(--ts-scrim-alpha) * 100%),transparent) var(--ts-tap-picture)))   /* unity: ramp (TsMaskedImage's ramp texture) */}
 .tapc .tcp--p-bleed .tcp-words{position:relative;margin-top:var(--ts-tap-picture)}
 .tapc .tcp--p-bleed .ts-card__actions{position:relative}
 /* Media's kinds inline on a bleed: each chip keeps its own ground and ink (the words around it are on the scrim) */
@@ -93,12 +104,15 @@
 .tapc .tcp-piece{display:block;position:relative;flex:none;overflow:hidden;background:var(--ts-surface-2)}
 .tapc .tcp-withpiece > .tcp-piece--plate{width:var(--ts-ontap-piece);height:calc(var(--ts-ontap-piece) * 0.75);margin:0 calc(-1 * var(--ts-space-3)) calc(-1 * var(--ts-space-6)) 0;rotate:2deg;border-radius:var(--ts-radius-m);box-shadow:0 var(--ts-space-1) var(--ts-space-4) var(--ts-elevation-2)   /* unity: sprite */}
 .tapc .tcp-withpiece > .tcp-piece--ball{width:calc(var(--ts-ontap-piece) * 0.62);height:calc(var(--ts-ontap-piece) * 0.62);margin:0 0 calc(-1 * var(--ts-space-4)) 0;border-radius:50%;box-shadow:0 0 0 2.5px var(--ts-ontap-line)}
-.tapc .tcp-bunch__item--pic .tcp-piece--ball{width:calc(var(--ts-ontap-mini) * 1.5);height:calc(var(--ts-ontap-mini) * 1.62);border-radius:50% 50% 48% 48% / 46% 46% 54% 54%;box-shadow:0 0 0 2.5px var(--ts-ontap-line)}
+.tapc .tcp-bunch__item--pic .tcp-piece--ball{width:calc(var(--ts-ontap-mini) * 1.9);height:calc(var(--ts-ontap-mini) * 2.05);border-radius:50% 50% 48% 48% / 46% 46% 54% 54%;box-shadow:0 0 0 2.5px var(--ts-ontap-line)}
 /* the ties onto the main string (tcpTieSvg, in the line's own drawing) */
 .tapc .tcp-ties{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none}
 .tapc .tcp-ties path{fill:none;stroke-linecap:round}
-.tapc .tcp-ties__halo{stroke:var(--ts-ontap-halo)}
-.tapc .tcp-ties__core{stroke:var(--ts-ontap-line)}
+.tapc .tcp-ties__halo,.tapc .tcp-ties__khalo{stroke:var(--ts-ontap-halo)}
+.tapc .tcp-ties__core,.tapc .tcp-ties__kcore{stroke:var(--ts-ontap-line)}
+/* round L3c: a small balloon's label sits on its foot (one piece with it); Media open: the rest of the bunch steps back a little */
+.tapc .tcp-bunch .tcp-mini__word{position:relative;margin-top:calc(-1 * var(--ts-space-2))}
+.tapc .tcp-bunch__dim{opacity:.5}
 /* ----- Button look: mini balloons, chips, the Premium discs' ink rim ----- */
 .tapc .tcp-mini{display:flex;flex-direction:column;align-items:center;gap:var(--ts-space-1);min-width:var(--ts-touch-target);padding:0;border:0;background:none;cursor:pointer}
 .tapc .tcp-mini__ball{display:flex;align-items:center;justify-content:center;width:calc(var(--ts-ontap-mini) * var(--k, 1));height:calc(var(--ts-ontap-mini) * var(--k, 1) * 1.12);border-radius:50% 50% 48% 48% / 46% 46% 54% 54%;background:var(--ts-role-story);color:var(--ts-role-story-ink);box-shadow:0 0 0 2.5px var(--ts-ontap-line)}
@@ -120,13 +134,26 @@
 .tapc .tcp-plate{flex:none}
 .tapc .tcp--ly-fan .tcp-idle{display:flex;flex-direction:column;align-items:flex-start}
 .tapc .tcp--ly-fan .tcp-plate--pic{width:calc(var(--ts-ontap-panel) - var(--ts-space-6));margin-left:var(--ts-space-6);rotate:2deg;border-radius:var(--ts-radius-m);overflow:hidden;box-shadow:0 var(--ts-space-1) var(--ts-space-4) var(--ts-elevation-2)   /* unity: sprite */}
-.tapc .tcp--ly-fan .tcp-plate--words{margin-top:calc(-1 * var(--ts-space-3));rotate:-1.5deg}
 .tapc .tcp--ly-fan .tcp-plate--btns,.tapc .tcp--ly-constellation .tcp-plate--btns,.tapc .tcp--ly-constellation .tcp-plate--about{background:var(--tb-face);border-radius:var(--ts-radius-m);padding:var(--ts-space-3);box-shadow:0 var(--ts-space-1) var(--ts-space-4) var(--ts-elevation-2)   /* unity: sprite */}
 .tapc .tcp--ly-fan .tcp-plate--btns{width:var(--ts-ontap-panel);margin:calc(-1 * var(--ts-space-3)) 0 0 var(--ts-space-3);rotate:1deg}
-.tapc .tcp--ly-fan .tcp-plate--words .tcp-words{padding-bottom:var(--ts-space-5)}
 /* Fan-out's button plate: its discs spread across it, never past its edge (one row) */
 .tapc .tcp--ly-fan .tcp-plate--btns .tcp-row{justify-content:space-between}
-.tapc .tcp--ly-fan.tcp--p-bleed .tcp-plate--words{width:var(--ts-ontap-panel)}
+/* round L3c: Fan-out with the picture bleeding is one piece: the picture and the words one card, the row on its foot (no second plate) */
+.tapc .tap-float.tcp--ly-fan .tcp-plate--words{width:calc(var(--ts-ontap-panel) + var(--ts-space-4));margin:0;rotate:none}
+.tapc .tcp--ly-fan .tcp-plate--words .tcp-words{padding-bottom:var(--ts-space-3)}
+.tapc .tcp--ly-fan.tcp--p-bleed .tcp-plate--words .tcp-words{margin-top:calc(var(--ts-tap-picture) * 1.25)}
+.tapc .tcp--ly-fan .tcp-plate--on{position:absolute;left:0;right:0;bottom:0;width:auto;margin:0;rotate:none;padding:0 var(--ts-space-3) var(--ts-space-4);background:none;border-radius:0;box-shadow:none}
+/* the one loud action takes the row's free width (Pill + glass discs) */
+.tapc .tcp--ly-fan.tcp--lk-pill .tcp-plate--on .tcp-row{justify-content:flex-start}
+.tapc .tcp--ly-fan.tcp--lk-pill .tcp-plate--on .tcp-hit:first-child{flex:1 1 auto}
+.tapc .tcp--ly-fan.tcp--lk-pill .tcp-plate--on .tap-b--pill{width:100%;justify-content:center}
+.tapc .tcp-row--tight .tap-b--pill .ts-icon{display:none}
+.tapc .tcp .tcp-row--wrap{flex-wrap:wrap;justify-content:space-between}
+.tapc .tcp--ly-fan.tcp--lk-pill .tcp-plate--on .tcp-row--wrap .tcp-hit:first-child{flex:1 1 100%}
+/* a picture of its own (arch, strip, round) stays a plate behind the card's top */
+.tapc .tcp--ly-fan .tcp-plate--pic{margin-bottom:calc(-1 * var(--ts-space-3))}
+/* the buttons beside the piece: a column at its side */
+.tapc .tcp--ly-fan.tcp--pl-beside .tcp-idle{flex-direction:row}
 .tapc .tcp--ly-constellation .tcp-idle{display:flex;flex-wrap:wrap;align-items:flex-start;width:440px;gap:var(--ts-space-4) var(--ts-space-5)}
 .tapc .tap-float.tcp--ly-constellation .tcp-plate--title{width:240px}
 .tapc .tcp--ly-constellation .tcp-plate--title .tcp-words{padding-bottom:var(--ts-space-4)}
@@ -178,6 +205,11 @@
 @keyframes tcpSwing{0%{opacity:0;rotate:-14deg}35%{opacity:1;rotate:8deg}65%{rotate:-3deg}100%{opacity:1;rotate:0deg}}   /* tween: OnTapView Swing (from its top, elastic) */
 @keyframes tcpSlap{0%{opacity:0;scale:1.25;rotate:-9deg}100%{opacity:1;scale:1;rotate:0deg}}   /* tween: OnTapView Slap (scale 1.25 to 1, rotate -9 to 0) */
 @keyframes tcpFly{0%{opacity:0;translate:var(--fx) var(--fy);scale:.3}100%{opacity:1;translate:0 0;scale:1}}   /* tween: OnTapView Fly from the marker */
+/* round L3c, the exit (tapExit): the float goes back toward its marker, the line and the focus fade; 70 % of the entrance, ease-in, no stagger */
+.tapc--gone,.tapc.tapc--gone > *{pointer-events:none}
+.tapc--gone .tcp-in{animation:tcpOut var(--ts-duration-exit) var(--ts-ease-exit) both}
+.tapc--gone svg.tap-line,.tapc--gone .tap-ring,.tapc--gone .tap-spot,.tapc--gone .tap-shadow,.tapc--gone .tcp-arc{animation:tsOut var(--ts-duration-exit) linear both}
+@keyframes tcpOut{from{opacity:1;translate:0 0;scale:1}to{opacity:0;translate:calc(var(--fx) * 0.3) calc(var(--fy) * 0.3);scale:.7}}   /* tween: OnTapView exit (back toward the marker, scale 1 to 0.7, fade) */
 /* ----- the idle (tcpIdleApply: its travel, turn, period and phase inline; paused while a finger is down and 1 s after) ----- */
 .tapc .tcp--idle-bob .tcp-idle{animation-name:tcpBob;animation-iteration-count:infinite;animation-direction:alternate;animation-timing-function:var(--ts-ease-in-out)}
 .tapc .tcp--idle-sway .tcp-idle{animation-name:tcpSway;animation-iteration-count:infinite;animation-direction:alternate;animation-timing-function:var(--ts-ease-in-out)}

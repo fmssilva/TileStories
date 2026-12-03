@@ -79,14 +79,19 @@ function tapPictureCrop(p,w,h){var b=placeBox(p),pl=D.wall.plane,k0=TAP_PIC_UNIT
 function tapPictureCover(p,w,h){var c=tapPictureCrop(p,w,h),pl=D.wall.plane;
   return"background-image:url("+WALLS.lisbon.img()+");background-size:"+(pl.w*c.sc).toFixed(1)+"px "+(pl.h*c.sc).toFixed(1)+"px;background-position:"+(-c.x0*c.sc).toFixed(1)+"px "+(-c.y0*c.sc).toFixed(1)+"px"}
 /* open, close, act */
-function tapOpen(id,o){var p=D.wall.pois.filter(function(x){return x.id===id})[0];if(!p)return false;ui.tap={id:id,find:!!(o&&o.find),media:false,side:null,enter:true};WORLD.focus=id;WORLD.focusT0=performance.now()/1000;tapPaint();worldKick();feedback("open");emit("tap.opened",id);
+function tapOpen(id,o){var p=D.wall.pois.filter(function(x){return x.id===id})[0];if(!p)return false;tapGone();ui.tap={id:id,find:!!(o&&o.find),media:false,side:null,enter:true};WORLD.focus=id;WORLD.focusT0=performance.now()/1000;tapPaint();worldKick();feedback("open");emit("tap.opened",id);
   /* what the opening drew over the wall (Today's city's direction for the place) is an obstacle: the spot again, the entrance from the start */
   if(ui.tap){ui.tap.enter=true;tapPaint()}return true}
-function tapClose(){var was=ui.tap;ui.tap=null;WORLD.focus=null;var l=ph.querySelector(".tapc:not(.tapdet)");if(l)l.remove();worldKick();if(was)emit("tap.closed",was.id)}
+/* round L3c, the exit: a float closed by the visitor (a tap on the wall) leaves the way it came, back toward its marker, in the exit
+   duration (ease-in, no stagger); now: at once (a button's action, whose own motion follows; Reduce Motion; a docked card) */
+function tapClose(now){var was=ui.tap;ui.tap=null;WORLD.focus=null;var l=ph.querySelector(".tapc:not(.tapdet):not(.tapc--gone)");if(l)tapExit(l,now);worldKick();if(was)emit("tap.closed",was.id)}
+function tapExit(l,now){var ms=now||motionNow().reduce?0:motionMs("exit");tapGone();if(!ms||!l.querySelector(".tap-float")){l.remove();return}
+  l.classList.remove("tapc--enter");l.classList.add("tapc--gone");setTimeout(function(){l.remove()},ms+30)}
+function tapGone(){ph.querySelectorAll(".tapc--gone").forEach(function(x){x.remove()})}
 /* a button: its action from the one registry, with the place's card and the place (one that stays keeps On tap open and draws it again);
    the summary card's own ✕ and a Coming soon place's tag aside */
 function tapAct(a){var p=ui.tap&&D.wall.pois.filter(function(x){return x.id===ui.tap.id})[0];if(!p)return;var sp=ACTION[a];
-  if(sp&&sp.stays){sp.run(p.card,"tap",p.id);tapPaint();return}var from=a==="card"?tapMorphFrom():null;tapClose();if(a==="close"){renderPhone(false);return}
+  if(sp&&sp.stays){sp.run(p.card,"tap",p.id);tapPaint();return}var from=a==="card"?tapMorphFrom():null;tapClose(true);if(a==="close"){renderPhone(false);return}
   if(a==="soon")soonOpen(p.id);else if(sp){doAction(a,p.card,"tap",p.id);if(from&&ui.view==="main"&&ui.stop!=="closed")tapMorph(from)}}
 /* ----- round L1c (R1 §4, check 9): On tap morphs into the card. The shared elements travel: the float's picture becomes the card's hero
    and its title the hero's title, while the sheet rises under them (one hero picture in every frame: the card's own hero hidden until
@@ -230,7 +235,7 @@ function tapDrawnTail(f,b,E,s){var tg=f.querySelector(".tap-tagp.ts-drawn");if(!
 /* the layer: drawn for the open place at its place on the phone, the float from the composer's plan for every recipe
    (world/on-tap-compose.js: ui.tap.plan, its warnings ui.tap.warns): Sheet the docked card with its tiles, Card only the card itself.
    The body is never swapped by the pose: only Sheet, the search's summary card and a float with no room at all dock (round L3b) */
-function tapPaint(){var old=ph.querySelector(".tapc:not(.tapdet)");if(old)old.remove();if(!ui.tap||!worldOn()||ui.stop!=="closed")return;
+function tapPaint(){var old=ph.querySelector(".tapc:not(.tapdet):not(.tapc--gone)");if(old)old.remove();if(!ui.tap||!worldOn()||ui.stop!=="closed")return;
   var p=D.wall.pois.filter(function(x){return x.id===ui.tap.id})[0];if(!p)return;var T=tapLookOf(p),o=T.o,form=T.form,enter=ui.tap.enter;ui.tap.enter=false;
   var fxc=(form==="still"?" fx-still":form==="reduced"?" fx-reduced":form==="calm"?" fx-calm":"")+(enter?" tapc--enter":""),w0=document.getElementById("wall");
   var dock=function(){var dd=document.createElement("div");dd.className="tapc tapc--docked"+fxc;dd.dataset.tap=p.id;dd.innerHTML=tapDockHtml(p,T);ph.insertBefore(dd,w0?w0.nextSibling:null);tapDockLift(dd);ui.tap.docked=true;ui.tap.spot=null};
@@ -256,6 +261,8 @@ function tapPaint(){var old=ph.querySelector(".tapc:not(.tapdet)");if(old)old.re
   var f=document.createElement("div");f.className="tap-float"+tcpClass(plan,ui.tap.media)+(ph.classList.contains("ts-style-playful")&&parseFloat(themeVar("--ts-wobble"))>0&&plan.body==="bubble"&&plan.layers==="single"&&plan.picture!=="bleed"?" tap-float--drawn":"");
   f.innerHTML=fl;d.appendChild(f);tcpFit(f,plan);var fw=f.offsetWidth,fh=f.offsetHeight,s=Math.max(TAP_SCALE.fit,Math.min(Math.max(TAP_SCALE.min,Math.min(TAP_SCALE.max,ui.camZoom||1)),(band.x1-band.x0)/fw,(band.y1-band.y0)/fh)),
     onWall=plan.facing!=="phone";
+  /* where the body stands inside the float (a bunch's core): Media opening keeps it there (tapSpotKeep) */
+  var cr0=f.querySelector(".tcp-bunch__core"),ca0=cr0&&tcpIn(f,cr0);ui.tap.anchor=ca0?{x:ca0.x*s,y:ca0.y*s}:{x:0,y:0};
   ui.tap.fresh=enter;var sp=tapSpotKeep(p,fw*s,fh*s,o,arc?[arc.box]:null);
   /* no room at all on this screen (the float larger than the band): the docked card, named */
   if(!sp){f.remove();d.remove();dock();ui.tap.warns.push({part:"body",text:"No room on this screen for the float: docked at the foot"});return}
@@ -293,10 +300,16 @@ function tapPaint(){var old=ph.querySelector(".tapc:not(.tapdet)");if(old)old.re
    Unity: OnTapSpotRule (the kept offset, the clamp: Camera.WorldToScreenPoint and a plane raycast), the slide a UiMotion tween */
 function tapSpotKeep(p,w,h,o,extra){var g=camGeom(),pl=D.wall.plane,A={x:g.ox+p.pos.x/pl.w*g.dw,y:g.oy+p.pos.y/pl.h*g.dh},bd=tapBand(),K=ui.tap.keep,key=w.toFixed(0)+"|"+h.toFixed(0)+"|"+(ui.camZoom||1).toFixed(3);
   if(w>bd.x1-bd.x0+1||h>bd.y1-bd.y0+1)return null;
+  /* round L3c: Media opening or closing never moves the body when the float's new box is free where the body stands (on the wall, clear
+     of what it keeps clear of; the band's clamp slides it the little it needs): no new spot is solved */
+  var an=ui.tap.anchor||{x:0,y:0},md=!!ui.tap.media;
+  if(K&&K.key!==key&&K.md!==md&&K.an){var cb={x:A.x+K.dx+K.an.x-an.x,y:A.y+K.dy+K.an.y-an.y,w:w,h:h},cc=tapClampFlat(cb);
+    if(cc.wall&&!tapObstacles(p).concat(extra||[]).some(function(r){return lbHit(cc.b,r,0)})){K.dx=cb.x-A.x;K.dy=cb.y-A.y;K.key=key}}
+  if(K){K.an=an;K.md=md}
   if(!K||K.key!==key){var sv=tapSpotSolve(p,w,h,Object.assign({},o,{inset:TAP_TURN_ROOM}),tapReachPx(),ui.tap.side,extra)||tapSpotSolve(p,w,h,o,tapReachPx(),ui.tap.side,extra),gap=parseFloat(themeVar("--ts-space-2"))||8,b0=sv?sv.b:o.place==="below"?{x:A.x-w/2,y:Math.max(A.y+gap*3,bd.y1-h)}:{x:A.x-w/2,y:Math.min(A.y-gap*3-h,bd.y0)};
     /* no free spot: as far above its marker as the screen lets it (below when the look asks), then slid into the screen: it covers as
        little of its place as it can */
-    K=ui.tap.keep={key:key,dx:b0.x-A.x,dy:b0.y-A.y,side:sv?sv.side:o.place==="below"?"b":"t"}}
+    K=ui.tap.keep={key:key,dx:b0.x-A.x,dy:b0.y-A.y,side:sv?sv.side:o.place==="below"?"b":"t",an:an,md:md}}
   var home={x:A.x+K.dx,y:A.y+K.dy,w:w,h:h},c=tapClampFlat(home);
   if(c.moved){var sv2=tapSpotSolve(p,w,h,Object.assign({},o,{only:K.side,near:c.b}),tapReachPx(),K.side,extra);if(sv2&&Math.hypot(sv2.b.x-c.b.x,sv2.b.y-c.b.y)<TAP_NEAR_MAX)c={b:sv2.b,wall:true,moved:true}}
   var T=c.b,now=performance.now(),SL=ui.tap.slide,red=motionNow().reduce||!motionMs("slow");

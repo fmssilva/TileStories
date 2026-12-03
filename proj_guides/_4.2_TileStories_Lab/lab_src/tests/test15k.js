@@ -51,7 +51,7 @@ const { chromium, labUrl } = require('./pw');
     ok('[families] every two families differ in at least 2 of ground, face and shape, in the four looks', fam[0], fam[1]);
     const looks = Object.values(fam[2]);
     ok('[families] no system notice is glass, serif or drawn; no chrome takes the motif', looks.every(o => o.system && o.system.ground !== 'glass' && o.system.face !== 'serif' && o.system.shape !== 'drawn' && o.chrome && ['arch', 'scallop', 'cartouche', 'drawn'].indexOf(o.chrome.shape) < 0), looks.map(o => [o.chrome, o.system]));
-    ok('[families] content is serif with the motif (Premium) or drawn (Playful); a place\'s name on the wall is the content plate', fam[2]['premium light'].content.face === 'serif' && fam[2]['premium light'].content.shape === 'arch' && fam[2]['playful light'].content.shape === 'drawn' && looks.every(o => o.label && o.label.family === 'content' && o.label.face === 'display'), [fam[2]['premium light'].content, fam[2]['playful light'].content, looks.map(o => o.label)]);
+    ok('[families] content is serif on its bleeding picture (Premium: one piece, no motif cut) or drawn (Playful); a place\'s name on the wall is the content plate', fam[2]['premium light'].content.face === 'serif' && fam[2]['premium light'].content.ground === 'picture' && fam[2]['playful light'].content.shape === 'drawn' && looks.every(o => o.label && o.label.family === 'content' && o.label.face === 'display'), [fam[2]['premium light'].content, fam[2]['playful light'].content, looks.map(o => o.label)]);
     tsec('families');
 
     // ---------- [presets] ----------
@@ -71,13 +71,16 @@ const { chromium, labUrl } = require('./pw');
 
     // ---------- [roles] ----------
     const roles = await J(`(function(){var o={};[["playful","light"],["premium","light"]].forEach(function(l){P.profile.style=l[0];P.profile.mode=l[1];emit("profileChanged","t15k");renderAll(false);appTapDemo(0)});return 1})()`);
-    const rd = async look => { await R(`P.profile.style="${look}";P.profile.mode="light";emit("profileChanged","t15k");otsCell("D.app.onTap.recipe",P.profile.style==="premium"?"plaque":"bubble");TAP_PART_ORDER.forEach(function(k){otsCell("D.app.onTap.compose."+k,"recipe")});if(P.profile.style==="premium")otsCell("D.app.onTap.compose.picture","bleed");ui.camZoom=1;renderAll(false);appTapDemo(0);""`); await W(900);
+    const rd = async (look, mode) => { await R(`P.profile.style="${look}";P.profile.mode="${mode || 'light'}";emit("profileChanged","t15k");otsCell("D.app.onTap.recipe",P.profile.style==="premium"?"plaque":"bubble");TAP_PART_ORDER.forEach(function(k){otsCell("D.app.onTap.compose."+k,"recipe")});if(P.profile.style==="premium")otsCell("D.app.onTap.compose.picture","bleed");ui.camZoom=1;renderAll(false);appTapDemo(0);""`); await W(900);
       return J(`(function(){var bs=[].slice.call(ph.querySelectorAll(".tapc .tap-row .tap-b"));return bs.map(function(b){var d=b.querySelector(".ts-ibtn__disc")||b,c=getComputedStyle(d),v=themeRgbaCss(c.backgroundColor);
         var mx=Math.max(v[0],v[1],v[2]),mn=Math.min(v[0],v[1],v[2]);return{a:b.dataset.tapact,bg:c.backgroundColor,sat:mx?(mx-mn)/mx:0,light:themeLum(v),pill:b.classList.contains("ts-btn")}})})()`) };
     const pl = await rd('playful'), pm = await rd('premium');
     const plBg = new Set(pl.map(x => x.bg)), saturated = pl.filter(x => x.sat > 0.55 && x.light < 0.2);
     ok('[roles] Playful: On tap\'s discs take at least 3 role colours, exactly one saturated fill (Story)', pl.length >= 4 && plBg.size >= 4 && saturated.length === 1 && saturated[0].a === 'card', pl);
-    ok('[roles] Premium: the first action is the white pill on the picture, the others keep one ground', pm.length >= 4 && pm[0].pill && pm[0].light > 0.9 && new Set(pm.slice(1).map(x => x.bg)).size === 1, pm);
+    // round L3c: the bleed's ramp follows the Mode: paper under dark words in light (the pill the accent), deep under light words in dark (the pill white)
+    const pmd = await rd('premium', 'dark'); await R('P.profile.mode="light";emit("profileChanged","t15k");""');
+    ok('[roles] Premium: the first action is the one filled pill on the picture (the accent on the paper ramp in light, white on the deep ramp in dark), the others keep one ground', pm.length >= 4 && pm[0].pill && pm[0].light < 0.2 && new Set(pm.slice(1).map(x => x.bg)).size === 1 &&
+      pmd.length >= 4 && pmd[0].pill && pmd[0].light > 0.9 && new Set(pmd.slice(1).map(x => x.bg)).size === 1, [pm, pmd]);
     tsec('roles');
 
     // ---------- [flow] ----------
