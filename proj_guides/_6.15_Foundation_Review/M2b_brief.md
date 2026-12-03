@@ -479,6 +479,8 @@ Report: round-close + the walk table; the camera's paths with the router's lines
 ---
 
 ## `And now: Unity block M2b4 -- AppShell · A parede: barra de ações e o cartão nos formatos`
+**Look to match since V1 (2026-12-03):** the prints in `_4.2_TileStories_Lab/design_review/v1_validacao.html` win over `l2f/card_half.jpg` / `card_full.jpg` (those show a bug: "Stories here" above the hero, no title at Half). V1's Lab fixes to port: the hero first (`card/sections.js` `cardAfterHero`), the landscape side sheet closes sideways (`phone/sheet.js` `stopTop`), Peek opens the side sheet in landscape (`screen/router.js` `stopFor`), the search ellipsis, the offer lifted only by what is under it (`guide/controls.js` `placeStopUi`), Shape · Full width on the rail and tablet, the Mini player "Under the search" at the search's width. Starts only after the developer validates V1.
+
 Starts after M2b3 and the Lab's round L3d (items d, e, f, j: the card's side sheet frames). GATE owed: `l2f/wall.jpg`, `first_wall.jpg`, `search.jpg`, `card_half.jpg`, `card_full.jpg`, `notice.jpg`, `mini.jpg` opened; "before" captures of the wall and the card at the four frames.
 
 Goal: the wall's screen is laid out for the four formats: the action bar (an item list of the app's actions; a rail on a landscape phone), the search at the leading edge, the card a side sheet in both landscapes and a centred column on a tablet's portrait. The live wall keeps ≥ 75 % of the screen, ≥ 55 % beside a card. The router and the card move together, and Back does what a visitor expects.
