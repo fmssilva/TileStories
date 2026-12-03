@@ -259,6 +259,8 @@ namespace TileStories.Editor
         {
             var current = DocumentsOf(JsonUtility.ToJson(_config, prettyPrint: false), Documents.RecordTexts(Families));
             var restored = DocumentHistory.Applied(current, step, undo);
+            var idsBefore = new HashSet<string>();
+            foreach (var p in _config.pois ?? new List<POIData>()) if (p != null) idsBefore.Add(p.id);
 
             _isApplyingHistory = true;
             // - the records' documents go back to their records; the rest is the config
@@ -274,7 +276,7 @@ namespace TileStories.Editor
 
             _hasUnsavedChanges = true;
             // - an undone add or delete: the rig gains or loses that place's marker, as the running wall does (the places applier)
-            ReconcileRigPlaces();
+            ReconcileRigPlaces(idsBefore);
             RefreshRigVisuals();
             LivePlayModeConfigPush.PushToRunningWall(_config, KeysOf(step), Documents);
             Repaint();

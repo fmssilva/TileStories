@@ -189,12 +189,15 @@ namespace TileStories.Editor
             };
         }
 
-        // Bring the rig's markers in line with the config's places after an Undo or Redo: a gone place's marker leaves, a place
-        // with no marker gets one at its stored position; markers that stay keep their place (a drag not yet saved is kept)
-        private void ReconcileRigPlaces()
+        // Bring the rig's markers in line with the config's places after an Undo or Redo (idsBefore: the places before the step):
+        // a gone place's marker leaves; a place the step brought back gets one at its stored position, only when the rig showed
+        // every place before (Play clears the rig: an Undo there must not lay a stand-in set over the running wall). Markers that
+        // stay keep their place (an Edit Mode drag not yet saved is kept); in Play they take their stored one (a drag is written at once)
+        private void ReconcileRigPlaces(ICollection<string> idsBefore)
         {
             var rig = GetExistingRig();
             if (rig == null || _config?.pois == null) return;
+            bool rigShowedEveryPlace = idsBefore.All(id => rig.Find(id) != null);
             var ids = new HashSet<string>(_config.pois.Where(p => p != null).Select(p => p.id));
             for (int i = rig.childCount - 1; i >= 0; i--)
             {
@@ -206,7 +209,15 @@ namespace TileStories.Editor
             MarkerVisualSettings settings = null;
             foreach (var poi in _config.pois)
             {
-                if (poi == null || rig.Find(poi.id) != null) continue;
+                if (poi == null) continue;
+                var shown = rig.Find(poi.id);
+                if (shown != null)
+                {
+                    if (EditorApplication.isPlaying && POIPositionResolver.TryResolvePosition(poi, out Vector3 stored, logErrors: false))
+                        shown.localPosition = stored;
+                    continue;
+                }
+                if (!rigShowedEveryPlace || idsBefore.Contains(poi.id)) continue;
                 if (!POIPositionResolver.TryResolvePosition(poi, out Vector3 localPos, logErrors: false)) continue;
                 prefab ??= AssetDatabase.LoadAssetAtPath<GameObject>(_prefabPath);
                 if (prefab == null) return;

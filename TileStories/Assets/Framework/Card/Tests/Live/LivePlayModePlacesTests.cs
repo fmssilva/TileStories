@@ -87,6 +87,29 @@ namespace TileStories.Editor.Tests
             return SceneLeakGuard.ObjectCount() - (rig != null ? rig.GetComponentsInChildren<Transform>(true).Length : 0);
         }
 
+        // Every marker the Game view can show (the wall's and any POI Editor stand-in), once the LOD and displacement have settled:
+        // place, opacity, size and spot, sorted; the halo animates on its own child, so it is not read
+        private static IEnumerator Settle()
+        {
+            const float SettleSeconds = 1.5f;
+            float until = Time.realtimeSinceStartup + SettleSeconds;
+            while (Time.realtimeSinceStartup < until) yield return null;
+        }
+
+        private static string ShownMarkers()
+        {
+            var lines = new System.Collections.Generic.List<string>();
+            foreach (var m in UnityEngine.Object.FindObjectsByType<MarkerView>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+            {
+                string id = m.GetComponentInParent<POIAnchor>()?.Data?.id ?? m.name;
+                var group = m.GetComponent<CanvasGroup>();
+                Vector3 at = m.transform.position;
+                lines.Add($"{id} alpha={(group != null ? group.alpha : 1f):F1} scale={m.transform.lossyScale.x:F2} at=({at.x:F2},{at.y:F2},{at.z:F2})");
+            }
+            lines.Sort(StringComparer.Ordinal);
+            return lines.Count + " markers\n" + string.Join("\n", lines);
+        }
+
         private MarkerView MarkerOf(string id) =>
             _session.SpawnedMarkers.FirstOrDefault(m => m != null && m.GetComponentInParent<POIAnchor>()?.Data?.id == id);
 
@@ -209,6 +232,108 @@ namespace TileStories.Editor.Tests
             }
             finally
             {
+                _window?.Close();
+                _window = null;
+            }
+            yield return new ExitPlayMode();
+        }
+
+        [UnityTest]
+        public IEnumerator AnAddOrADelete_ThenItsUndo_LeavesTheSettledWallAsItWas()
+        {
+            LogAssert.ignoreFailingMessages = true;
+            yield return new EnterPlayMode(expectDomainReload: false);
+            try
+            {
+                yield return StartTheWall();
+                yield return Settle();
+                string before = ShownMarkers();
+
+                // 1. the window's + after The Camera, then Undo: no stand-in set laid over the running wall, every marker as it was
+                int cameraIndex = _window.Config.pois.FindIndex(p => p.id == "camera");
+                typeof(POIEditorToolWindow).GetMethod("AddNewPoiAfter", Instance).Invoke(_window.Editor, new object[] { cameraIndex });
+                yield return _window.WaitForRepaint();
+                yield return Settle();
+                yield return _window.PressUndo();
+                yield return Settle();
+                Assert.AreEqual(before, ShownMarkers(), "settled after an add and its Undo = settled before");
+
+                // 2. the window's delete of The Camera, then Undo: the same
+                EditorDecision.Responder = request => DecisionAnswer.Confirm;
+                typeof(POIEditorToolWindow).GetMethod("TryDeletePoiAt", Instance).Invoke(_window.Editor, new object[] { cameraIndex, _window.Config.pois[cameraIndex] });
+                yield return _window.WaitForRepaint();
+                yield return Settle();
+                yield return _window.PressUndo();
+                yield return Settle();
+                Assert.AreEqual(before, ShownMarkers(), "settled after a delete and its Undo = settled before");
+            }
+            finally
+            {
+                _window?.Close();
+                _window = null;
+            }
+            yield return new ExitPlayMode();
+        }
+
+        [UnityTest]
+        public IEnumerator ARigMarkerDraggedInPlay_MovesTheRunningMarker_InOneUndoStep_AndUndoTakesItBack()
+        {
+            LogAssert.ignoreFailingMessages = true;
+            yield return new EnterPlayMode(expectDomainReload: false);
+            try
+            {
+                yield return StartTheWall();
+
+                // a stand-in to drag: the window's + after The Camera makes the new place's rig marker in Play
+                int cameraIndex = _window.Config.pois.FindIndex(p => p.id == "camera");
+                Vector3 cameraAt = MarkerOf("camera").GetComponentInParent<POIAnchor>().transform.localPosition;
+                typeof(POIEditorToolWindow).GetMethod("AddNewPoiAfter", Instance).Invoke(_window.Editor, new object[] { cameraIndex });
+                yield return _window.WaitForRepaint();
+                yield return Frames(5);
+                var added = _window.Config.pois[cameraIndex + 1];
+                var standIn = GameObject.Find("POIEditorRig")?.transform.Find(added.id);
+                Assert.IsNotNull(standIn, "the add made the new place's stand-in in the rig");
+                var running = MarkerOf(added.id).GetComponentInParent<POIAnchor>().transform;
+                Vector3 from = running.localPosition;
+                Assert.Less(Vector3.Distance(from, standIn.localPosition), 0.001f, "stand-in and running marker start on the same spot");
+                yield return Shot("m3a_drag_0_before");
+
+                // the drag (what a Move handle does): the handle holds the mouse while the stand-in moves over several Scene-view
+                // events, then lets go; the window sees each event, writes only once it ends
+                UnityEditor.Selection.activeGameObject = standIn.gameObject;
+                int stepsBefore = _window.Editor.UndoStepsLeft;
+                Vector3 to = cameraAt + new Vector3(0.35f, 0.2f, 0f);
+                GUIUtility.hotControl = 4242;
+                for (int i = 1; i <= 5; i++)
+                {
+                    standIn.localPosition = Vector3.Lerp(from, to, i / 5f);
+                    _window.Editor.HandleSelectedMarkerEdit(revealOnEdit: true, gizmoGesture: true);
+                    yield return null;
+                }
+                Assert.AreEqual(stepsBefore, _window.Editor.UndoStepsLeft, "nothing is written while the handle holds the mouse");
+                GUIUtility.hotControl = 0;
+                _window.Editor.HandleSelectedMarkerEdit(revealOnEdit: true, gizmoGesture: false);
+                yield return _window.WaitForRepaint();
+                yield return Frames(5);
+                Assert.AreEqual(stepsBefore + 1, _window.Editor.UndoStepsLeft, "the drag is one history step");
+                Assert.Less(Vector3.Distance(to, _window.Config.pois.Single(p => p.id == added.id).position.ToVector3()), 0.001f, "the place took the dragged spot");
+                Assert.Less(Vector3.Distance(to, running.localPosition), 0.001f, "the running wall's marker moved with it");
+                yield return Shot("m3a_drag_1_dragged");
+
+                // Undo: the place, the running marker and the stand-in go back; the window's next look writes nothing again
+                yield return _window.PressUndo();
+                yield return Frames(5);
+                Assert.Less(Vector3.Distance(from, running.localPosition), 0.001f, "Undo moved the running marker back");
+                Assert.Less(Vector3.Distance(from, standIn.localPosition), 0.001f, "and the stand-in");
+                _window.Editor.HandleSelectedMarkerEdit(revealOnEdit: false, gizmoGesture: false);
+                yield return _window.WaitForRepaint();
+                Assert.AreEqual(stepsBefore, _window.Editor.UndoStepsLeft, "the undone drag is not written again");
+                yield return Shot("m3a_drag_2_undone");
+            }
+            finally
+            {
+                GUIUtility.hotControl = 0;
+                UnityEditor.Selection.activeGameObject = null;
                 _window?.Close();
                 _window = null;
             }

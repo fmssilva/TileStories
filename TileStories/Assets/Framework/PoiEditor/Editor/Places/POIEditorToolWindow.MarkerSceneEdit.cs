@@ -2,7 +2,8 @@
 //
 // Partial: what happens when the developer moves or rotates the selected rig marker
 // (Scene-view gizmo or Inspector): keep the Facing sliders in sync, enforce the Verified
-// lock on position AND facing, and reveal the marker's section in this window.
+// lock on position AND facing, reveal the marker's section in this window, and in Play
+// write a finished drag into its place (one undo step; the running wall follows).
 // Editor-only.
 
 using System.Linq;
@@ -116,6 +117,9 @@ namespace TileStories.Editor
                 Repaint();
             }
 
+            // - in Play a drag is written once it ends (no handle holds the mouse): one history step, and the running wall moves
+            if (EditorApplication.isPlaying && GUIUtility.hotControl == 0) WriteRigDragWhilePlaying(poi, marker);
+
             // A locked-edit notice wins; otherwise a gizmo drag the preview will override
             // gets the "no visible change" advice (nothing when the mode honours it).
             string notice = blockedMessage;
@@ -136,6 +140,15 @@ namespace TileStories.Editor
                 _lastRevealedPoiId = poi.id;
                 RevealPoiInSpecificMarkerTab(poi);
             }
+        }
+
+        // Write a dragged rig marker's spot into its place through the one-step edit path (history + live push: the places applier
+        // moves the running marker); Play only, where the rig follows the config (Edit Mode captures drags on Save)
+        private void WriteRigDragWhilePlaying(POIData poi, Transform marker)
+        {
+            if (poi.position_verified) return;            Vector3 at = marker.localPosition;
+            if (poi.position != null && Vector3.Distance(poi.position.ToVector3(), at) <= SyncPositionTolerance) return;
+            ApplyPopupEdit(() => poi.position = new PositionData { x = at.x, y = at.y, z = at.z });
         }
 
         // Applies one observed marker transform to the config: unverified -> the scene's
