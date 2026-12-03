@@ -89,7 +89,8 @@
  "builtBlocks": [
   "M1",
   "M2.0",
-  "M2a1"
+  "M2a1",
+  "M2a2"
  ],
  "indexParts": [
   "ap:look",
@@ -101,7 +102,10 @@
   "ap:surf",
   "ap:comp",
   "ap:feedback",
-  "set:help"
+  "set:help",
+  "ap:defaults",
+  "s8look",
+  "ap:time"
  ],
  "tabs": [
   {
@@ -229,7 +233,7 @@
      "sub": "the editing scope for every tab: the options an edit lands in, and what the phone previews",
      "help": "Five dimensions, fixed, in this order; every Editor edit lands in the cell of the bar's options (§1.4). The bar is Editor state, never saved with the wall; it opens on the visitor's defaults.",
      "block": "M2a2",
-     "shown": "planned",
+     "shown": "built",
      "data": [
       "ui.scopeSettings",
       "ui.scopeFill",
@@ -1140,7 +1144,7 @@
      "sub": "the audiences and the depths a visitor picks, each defined once, and the visitor's defaults",
      "help": "Definition rows, never scoped by the bar (\"Defines every audience\"). What an audience or a depth changes elsewhere is that field's own cells, at its home (§1.4).",
      "block": "M2a2",
-     "shown": "planned",
+     "shown": "built",
      "data": [
       "D.app.audiences",
       "D.app.times",
@@ -1213,7 +1217,8 @@
          "data": "D.app.theme.style",
          "part": "ap:defaults",
          "to": "app.design-system",
-         "help": "References to 1.2 › Theme and mode, their home."
+         "help": "References to 1.2 › Theme and mode, their home.",
+         "shows": "app.design:theme.style"
         },
         {
          "id": "app.profiles.the-visitor-s-defaults.language",
@@ -1233,18 +1238,10 @@
          "data": "D.app.defaultAudience",
          "part": "ap:defaults",
          "help": "Expert (the default) · Fun.",
-         "options": [
-          {
-           "key": "expert",
-           "name": "Expert"
-          },
-          {
-           "key": "fun",
-           "name": "Fun"
-          }
-         ],
          "cell": "none",
-         "default": "expert"
+         "default": "expert",
+         "field": "app.profiles:default_audience",
+         "source": "Profiles.Audiences"
         },
         {
          "id": "app.profiles.the-visitor-s-defaults.depth",
@@ -1254,22 +1251,10 @@
          "data": "D.app.defaultLength",
          "part": "ap:defaults",
          "help": "Quick · Normal · Deep.",
-         "options": [
-          {
-           "key": "quick",
-           "name": "Quick"
-          },
-          {
-           "key": "classic",
-           "name": "Normal"
-          },
-          {
-           "key": "deep",
-           "name": "Deep"
-          }
-         ],
          "cell": "none",
-         "default": "classic"
+         "default": "normal",
+         "field": "app.profiles:default_length",
+         "source": "Profiles.Depths"
         }
        ]
       },
@@ -1315,7 +1300,8 @@
             "expert": false,
             "fun": true
            },
-           "perItem": "audience"
+           "perItem": "audience",
+           "field": "app.profiles:audiences.*.traits.play_first"
           },
           {
            "id": "app.profiles.the-audiences.audience-traits.plainTime",
@@ -1342,7 +1328,8 @@
             "expert": false,
             "fun": true
            },
-           "perItem": "audience"
+           "perItem": "audience",
+           "field": "app.profiles:audiences.*.traits.plain_time"
           },
           {
            "id": "app.profiles.the-audiences.audience-traits.distance",
@@ -1369,7 +1356,8 @@
             "expert": "metres",
             "fun": "steps"
            },
-           "perItem": "audience"
+           "perItem": "audience",
+           "field": "app.profiles:audiences.*.traits.distance"
           },
           {
            "id": "app.profiles.the-audiences.audience-traits.rewards",
@@ -1396,14 +1384,16 @@
             "expert": "score",
             "fun": "stamps"
            },
-           "perItem": "audience"
+           "perItem": "audience",
+           "field": "app.profiles:audiences.*.traits.rewards"
           }
          ]
         }
        ],
        "cell": "none",
        "default": null,
-       "note": "Object keyed by audience id (expert, fun): mascotLife, traits. Name and Shown-as words are D.words.tx.aud_<id> (language cell)."
+       "note": "Object keyed by audience id (expert, fun): mascotLife, traits. Name and Shown-as words are D.words.tx.aud_<id> (language cell).",
+       "field": "app.profiles:audiences"
       },
       {
        "id": "app.profiles.depth",
@@ -1499,7 +1489,8 @@
             "classic": 0,
             "deep": 0
            },
-           "perItem": "depth"
+           "perItem": "depth",
+           "field": "app.profiles:depths.*.places"
           }
          ]
         },
@@ -1526,7 +1517,8 @@
             "step": 1
            },
            "cell": "none",
-           "default": 1
+           "default": 1,
+           "field": "app.profiles:depth.extra_levels"
           },
           {
            "id": "app.profiles.depth.prepared-beyond.importance",
@@ -1543,7 +1535,8 @@
             "step": 1
            },
            "cell": "none",
-           "default": 2
+           "default": 2,
+           "field": "app.profiles:depth.extra_imp"
           }
          ]
         },
@@ -1580,7 +1573,8 @@
             "classic": true,
             "deep": true
            },
-           "perItem": "depth"
+           "perItem": "depth",
+           "field": "app.profiles:depths.*.traits.asides"
           },
           {
            "id": "app.profiles.depth.traits.scenes",
@@ -1608,7 +1602,8 @@
             "classic": "wall",
             "deep": "wall"
            },
-           "perItem": "depth"
+           "perItem": "depth",
+           "field": "app.profiles:depths.*.traits.scenes"
           }
          ]
         }
@@ -1710,7 +1705,7 @@
          "part": "ap:look",
          "help": "Light · Dark · Follow the phone. It varies by nothing.",
          "block": "M2.0",
-         "field": "card:default_mode",
+         "field": "app.design:theme.mode",
          "source": "ThemeTable.Modes",
          "cell": "none"
         },
@@ -14664,9 +14659,9 @@
   "later": 69,
   "itemLists": 16,
   "shown": {
-   "built": 20,
+   "built": 22,
    "built (part)": 13,
-   "planned": 56,
+   "planned": 54,
    "later": 6,
    "LAB": 3
   },

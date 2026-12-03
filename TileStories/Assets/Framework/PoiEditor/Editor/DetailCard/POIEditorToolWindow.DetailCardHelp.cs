@@ -99,12 +99,6 @@ namespace TileStories.Editor
             "slice either way.";
 
         // Placed Model Control moved here from Navigation (_3.2 audit section 4): it is the AR placement's chip, not a way to move in the card
-        private const string CardDefaultModeHelp =
-            "The colours the app opens in on this wall: Light (the default) or Dark. Both are measured high-contrast, every text at least " +
-            "7:1, for reading outdoors. A visitor can switch at any time with the Aa button in the card's top bar; their own choice is " +
-            "remembered on their device and wins over this row (Card Container > Test > Reset Saved Card State clears it). Applies to every " +
-            "screen of the app at once, without rebuilding the open card.";
-
         internal const string CardBlockEmphasisHelp =
             "How this block's frame stands out among the others. Normal (the default): an opaque surface inside a metal rim, with a soft " +
             "shadow in Light. Featured: a deeper shadow and a larger title -- for the one or two blocks the card should push. Quiet: a " +

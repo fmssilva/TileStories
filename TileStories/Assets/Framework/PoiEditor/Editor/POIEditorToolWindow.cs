@@ -339,8 +339,8 @@ namespace TileStories.Editor
             SceneView.duringSceneGui -= HandleOrientationPreviewSceneGui;
         }
 
-        // The window: tab 0's chrome (the developer's scene configuration and rig, then Save / Undo / Redo), the index's tab bar, then
-        // the selected tab's outline in its scroll view (Shell/POIEditorToolWindow.Outline.cs)
+        // The window: tab 0's chrome (the developer's scene configuration and rig, then Save / Undo / Redo), the scope bar, the
+        // index's tab bar, then the selected tab's outline in its scroll view (Shell/POIEditorToolWindow.Outline.cs)
         private void OnGUI()
         {
             EndEditGestureIfFocusMoved();
@@ -356,8 +356,9 @@ namespace TileStories.Editor
                 return;
             }
 
-            // The tab bar is a fixed header; the scroll wraps only the selected tab's outline (inside DrawTabContentContainer's
-            // coloured border) so the tab row never scrolls away. No spacer between them.
+            // The scope bar and the tab bar are a fixed header; the scroll wraps only the selected tab's outline (inside
+            // DrawTabContentContainer's coloured border) so neither scrolls away. No spacer between them.
+            DrawPart(ScopeBar.PartId);
             DrawPart("tools:nav");
             _scrollPos = EditorGUILayout.BeginScrollView(_scrollPos);
             DrawSelectedTab();

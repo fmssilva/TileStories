@@ -178,8 +178,8 @@ namespace TileStories.Editor.Tests
             var row = Node("1.2.1").RowsOf("ap:look").First(r => r.HasCell);
             var knob = DesignRows.KnobOf(row);
             var at = PartHost.Scope;
-            Assert.AreEqual(ThemeCellRule.StartLook(Table, "", _window.Config.card_settings.default_mode).Style, at.Style, "a fresh window edits the start look");
-            Assert.AreEqual(knob.OwnByStyle[at.Style], _drawn.Single(d => d.Id == row.Id).Value, "an empty cell shows the style's own option");
+            Assert.AreEqual(ThemeCellRule.StartLook(Table, "", _window.Config.app_design.theme.mode).Style, at.Style, "a fresh window edits the start look");
+            Assert.AreEqual(EditorRowDrawers.StyleOwnKey, _drawn.Single(d => d.Id == row.Id).Value, "an empty cell shows the style's own: the choice's first entry");
             Pick(row.Id, knob.Options.First(o => o != knob.OwnByStyle[at.Style]));
             var cells = _window.Config.app_design.theme.knobs.Single(k => k.knob == knob.Key).cells;
             Assert.AreEqual(4, cells.Count(c => c.value != ""), "the cell model's default: the pick also fills the field's empty cells");
@@ -190,13 +190,12 @@ namespace TileStories.Editor.Tests
         {
             yield return OpenApp(TestWall.Load());
             string otherStyle = Table.Styles.Last();
-            // - an empty start mode shows the first: pick another than the one shown
-            string shownMode = string.IsNullOrEmpty(_window.Config.card_settings.default_mode) ? Table.ModeKeys[0] : _window.Config.card_settings.default_mode;
-            string otherMode = Table.ModeKeys.First(m => m != shownMode);
+            string otherMode = Table.ModeKeys.First(m => m != _window.Config.app_design.theme.mode);
             var edits = new (string Row, string Pick, Func<WallConfigData, string> Read, string Expected)[]
             {
                 ("app.design-system.the-style-and-the-mode-a-new-visitor-starts-on", otherStyle, c => c.app_design.theme.style, otherStyle),
-                ("app.design-system.looks.mode-a-visitor-starts-on", otherMode, c => c.card_settings.default_mode, otherMode),
+                ("app.design-system.looks.mode-a-visitor-starts-on", otherMode, c => c.app_design.theme.mode, otherMode),
+                ("app.design-system.looks.mode-a-visitor-starts-on", AppThemePicks.ModeFollow, c => c.app_design.theme.mode, AppThemePicks.ModeFollow),
                 ("app.design-system.looks.bright-light", BrightLightRule.Off, c => c.app_design.bright_light.mode, BrightLightRule.Off),
                 ("app.design-system.motion.under-reduce-motion", "cut", c => c.app_design.motion_reduced, "cut"),
                 // - 0.62 is not on the index's 0.05 step: the row snaps it inside its range
@@ -206,14 +205,14 @@ namespace TileStories.Editor.Tests
             {
                 yield return Repaint();
                 Assert.IsTrue(_drawn.Any(d => d.Id == edit.Row), "precondition: " + edit.Row + " is drawn");
-                string before = DesignText() + _window.Config.card_settings.default_mode;
+                string before = DesignText();
                 int undo = _window.UndoStepsLeft;
                 Pick(edit.Row, edit.Pick);
                 Assert.AreEqual(edit.Expected, edit.Read(_window.Config), edit.Row + " writes its field");
                 Assert.AreEqual(undo + 1, _window.UndoStepsLeft, "one Undo step");
                 Assert.IsTrue(_window.Unsaved);
                 yield return _window.PressUndo();
-                Assert.AreEqual(before, DesignText() + _window.Config.card_settings.default_mode, "Undo restores the design's text");
+                Assert.AreEqual(before, DesignText(), "Undo restores the design's text");
             }
         }
 

@@ -46,9 +46,6 @@ namespace TileStories.Data
         // "" = the wall's first language, the default. A visitor's own pick on the card wins; release builds ignore it (CardLanguageRule.Shown,
         // CardDemoRule.IsAllowed) and DevFeatureBuildGuard warns when a value other than the default is left in the config
         public string preview_language = "";
-        // The mode the app opens in on this wall (Detail Card > Card Container > Default Mode, _3.3 P4.4b): "light" (default) | "dark"
-        // (CardOptions.Modes). A visitor's own pick in the card's Aa settings wins (ThemeModeRule); a config that never wrote it opens light
-        public string default_mode = CardOptions.ModeLight;
         // The shared card components' wall defaults (_3.3 R17.5, Detail Card > Card Components): what every block draws unless its own
         // Component Overrides row says otherwise
         public CardComponentSettings components = new();
@@ -652,7 +649,7 @@ namespace TileStories.Data
         public static readonly string[] PlacedModelControls = { PlacedModelChip, PlacedModelNone };
         public static readonly string[] PlacedModelControlLabels = { "Chip", "None" };
 
-        // Default Mode (CardSettings.default_mode, _3.3 P4.4b): the theme's two modes, light first (the default), and the Editor's words
+        // The theme's two modes, light first (the default): the card's Aa settings offer them
         public const string ModeLight = "light";
         public const string ModeDark = "dark";
         public static readonly string[] Modes = { ModeLight, ModeDark };

@@ -13,9 +13,17 @@ namespace TileStories.Editor
     // `help`. Value draws a row bound by `field` from the field's type; an [EditorRow] drawer calls Choice, Cell or Passive with
     // its own value. A control writes only when the author picks or moves it: a stored value outside the options or the range is
     // shown, never normalised while drawing.
+    //   - List draws a list of records as its accordion, each item's rows the index rows bound with `*` (EditorListSpec: the
+    //     list's own header line, whether items are added and removed, and when one must stay).
     public static class EditorRowDrawers
     {
         public const string StyleOwnMark = " (style's own)";
+        // The mark after a cell row's name while its cells differ; its tooltip lists the cells
+        public const string VariesMark = "  (varies)";
+        // The key of a design cell row's first choice: the style's own, which empties the cell
+        public const string StyleOwnKey = "";
+        // A test's probe: each cell row drawn with the Varies mark, on Repaint: (row id, the tooltip)
+        internal static Action<string, string> VariesProbe;
 
         // A test's pick: asked (row, the key or number shown) on any event but Layout and Repaint; its answer is the control's
         // (null: none). A popup's menu cannot be clicked from a test; the write path after the pick is the real one.
@@ -68,7 +76,8 @@ namespace TileStories.Editor
 
         // A closed choice. Shows the stored key; one that is no option shows the typed default, else the first option, and stays
         // stored. Returns the key picked, or null when nothing was picked.
-        public static string Choice(EditorIndex.Row row, string current, IReadOnlyList<EditorIndex.Option> options, Func<EditorIndex.Option, string> label = null)
+        public static string Choice(EditorIndex.Row row, string current, IReadOnlyList<EditorIndex.Option> options, Func<EditorIndex.Option, string> label = null,
+            string mark = "")
         {
             if (options.Count == 0)
             {
@@ -77,7 +86,8 @@ namespace TileStories.Editor
             }
             var keys = options.Select(o => o.Key).ToArray();
             string shown = keys.Contains(current) ? current : row.Default != null && keys.Contains(row.Default) ? row.Default : keys[0];
-            string picked = POIEditorToolWindow.DrawPopupField(row.Name, shown, keys, options.Select(o => label != null ? label(o) : o.Name).ToArray(), row.Help);
+            string picked = POIEditorToolWindow.DrawPopupField(row.Name + mark, shown, keys, options.Select(o => label != null ? label(o) : o.Name).ToArray(), row.Help,
+                helpTitle: row.Name);
             picked = TestPick(row, shown) ?? picked;
             Drawn(row, "choice", shown);
             return picked != shown && keys.Contains(picked) ? picked : null;
@@ -103,7 +113,7 @@ namespace TileStories.Editor
             if (range == null)
                 now = whole ? POIEditorToolWindow.DrawIntField(row.Name, (int)current, row.Help) : POIEditorToolWindow.DrawScalarField(row.Name, (float)current, row.Help);
             else if (whole)
-                now = POIEditorToolWindow.DrawIntSliderField(row.Name, (int)shown, (int)range.Min, (int)range.Max, row.Help);
+                now = POIEditorToolWindow.DrawIntSliderField(row.Name, (int)shown, (int)range.Min, (int)range.Max, row.Help, fitLabel: true);
             else
                 now = POIEditorToolWindow.DrawSliderField(row.Name, (float)shown, (float)range.Min, (float)range.Max, row.Help);
             string test = TestPick(row, EditorRowBinding.Text(whole ? (object)(int)shown : (float)shown));
@@ -116,23 +126,165 @@ namespace TileStories.Editor
             return Math.Min(range.Max, Math.Max(range.Min, now));
         }
 
-        // A cell row: reads and writes the cell of the window's scope (ProfileValues). An empty cell of a design field shows the
-        // style's own option, marked; a pick also fills the field's other empty cells (the cell model's default); a cell holding
-        // no option of the list is a warning.
+        // A cell row: reads and writes the cell of the window's scope (ProfileValues).
+        //   - A design field's choice lists the style's own first ("Soft (style's own)"): it is what an empty cell shows, and
+        //     picking it empties the cell (never copied to another cell).
+        //   - A pick of an option writes the scope's cell and, under the scope bar's "For everyone", the field's other empty
+        //     cells; "Only this option" writes that cell alone.
+        //   - "(varies)" follows the name while the field's cells show different values; its tooltip lists them.
+        //   - A cell holding no option of the list is a warning.
         public static void Cell(EditorPartContext ctx, EditorIndex.Row row, List<ScopeCell> cells, Action<List<ScopeCell>> write, ScopeField field,
             IReadOnlyList<EditorIndex.Option> options)
         {
             var at = ctx.Scope;
             string own = field.Own(at);
+            bool ownFirst = field.IsDesign && own != "";
             string raw = ProfileValues.Cell(cells, field, at);
-            string value = raw != "" && options.Any(o => o.Key == raw) ? raw : own;
-            string picked = Choice(row, value, options, o => o.Name + (o.Key == own && own != "" ? StyleOwnMark : ""));
-            if (picked != null) write(ProfileValues.Set(cells, field, ctx.Dimensions, at, picked, true));
+            string value = raw != "" && options.Any(o => o.Key == raw) ? raw : ownFirst ? StyleOwnKey : own;
+            var shown = ownFirst
+                ? new[] { new EditorIndex.Option(StyleOwnKey, (options.FirstOrDefault(o => o.Key == own)?.Name ?? NameOf(own)) + StyleOwnMark) }.Concat(options).ToList()
+                : options;
+            string varies = VariesLine(cells, field, ctx.Dimensions, options);
+            string picked = Choice(row, value, shown, null, varies != null ? VariesMark : "");
+            if (varies != null && Event.current.type == EventType.Repaint)
+            {
+                // - the mark's tooltip, over the row's label column
+                Rect line = GUILayoutUtility.GetLastRect();
+                GUI.Label(new Rect(line.x, line.y, EditorGUIUtility.labelWidth, line.height), new GUIContent("", varies));
+                VariesProbe?.Invoke(row.Id, varies);
+            }
+            if (picked != null)
+                write(ownFirst && picked == StyleOwnKey
+                    ? ProfileValues.Set(cells, field, ctx.Dimensions, at, "", false)
+                    : ProfileValues.Set(cells, field, ctx.Dimensions, at, picked, ScopeBarPrefs.FillsEveryone));
             if (cells == null) return;
             foreach (var c in ProfileValues.AllCells(cells, field, ctx.Dimensions))
                 if (!c.Empty && options.All(o => o.Key != c.Value))
                     EditorGUILayout.HelpBox(row.Name + " (" + ScopeName(field, c.Options) + "): \"" + c.Value + "\" is not one of its options ("
                         + string.Join(", ", options.Select(o => o.Name)) + ")" + (field.IsDesign ? "; it shows the style's own" : ""), MessageType.Warning);
+        }
+
+        // The cells of a field as lines ("Premium · Light: Soft"), when they do not all show one value; null when they do
+        public static string VariesLine(List<ScopeCell> cells, ScopeField field, ScopeDimensions dimensions, IReadOnlyList<EditorIndex.Option> options)
+        {
+            if (cells == null) return null;
+            var all = ProfileValues.AllCells(cells, field, dimensions);
+            var values = all.Select(c => ProfileValues.Get(cells, field, c.Options)).ToList();
+            if (values.Distinct().Count() < 2) return null;
+            return string.Join("\n", all.Select((c, i) => ScopeName(field, c.Options) + ": "
+                + (options.FirstOrDefault(o => o.Key == values[i])?.Name ?? NameOf(values[i])) + (c.Empty && field.IsDesign ? StyleOwnMark : "")));
+        }
+
+        // Each list's own behaviour, by its field ("app.profiles:audiences"): its owner declares it (<Domain>/Editor/); a list
+        // with none is a fixed list whose items show their id
+        public static readonly Dictionary<string, EditorListSpec> Lists = new Dictionary<string, EditorListSpec>();
+        // A test's probe: each list item drawn, on Repaint: (the list's field, the item's id, its header line)
+        internal static Action<string, string, string> ListItemProbe;
+        // The id typed for a list's next item, by list (Editor state)
+        private static readonly Dictionary<string, string> NewIds = new Dictionary<string, string>();
+        private static readonly System.Text.RegularExpressions.Regex IdShape = new System.Text.RegularExpressions.Regex("^[a-z][a-z0-9_]*$");
+
+        // A list of records as its accordion, edited in place: one foldout per item (its header line the collapsed row), inside
+        // it the item's rows (the index rows bound with `*`, drawn against the item by the family drawers), then Move earlier,
+        // Move later and Remove when the list is editable; under the items, the new item's id and Add. Each act is one edit
+        // of the list (one Undo step). Remove is greyed with its reason when the list's owner refuses it.
+        public static void List(EditorPartContext ctx, EditorIndex.Row listRow, string listField, EditorField field, IReadOnlyList<EditorIndex.Row> itemRows)
+        {
+            var items = field.Get() as System.Collections.IList;
+            var itemType = WallDocumentAccess.ItemTypeOf(field);
+            if (items == null || itemType == null)
+            {
+                POIEditorToolWindow.DrawPlannedLine(listField + "  --  no list of records");
+                return;
+            }
+            Lists.TryGetValue(listField, out var spec);
+            spec ??= new EditorListSpec();
+            (int From, int To)? move = null;
+            int remove = -1;
+            for (int i = 0; i < items.Count; i++)
+            {
+                object item = items[i];
+                string id = IdOf(item);
+                string header = spec.Header != null ? spec.Header(ctx, item) : NameOf(id);
+                if (ListItemProbe != null && Event.current.type == EventType.Repaint) ListItemProbe(listField, id, header);
+                bool open = ctx.Foldout(listField + "/" + id, header);
+                Probe(listField, id, "item");
+                if (!open) continue;
+                using (new EditorGUI.IndentLevelScope())
+                {
+                    foreach (var row in itemRows)
+                    {
+                        var onItem = EditorField.On(item, WallDocumentAccess.SplitItemField(row.Field).ItemPath, out _);
+                        if (onItem == null) Planned(row, row.Name + "  --  not on this item");
+                        else Value(ctx, row, onItem);
+                    }
+                    if (!spec.Editable) continue;
+                    POIEditorToolWindow.DrawEditorRow(out _, out _);
+                    using (new EditorGUI.DisabledScope(i == 0))
+                        if (GUILayout.Button("Move earlier", EditorStyles.miniButtonLeft, GUILayout.ExpandWidth(false))) move = (i, i - 1);
+                    Probe(listField, id, "earlier");
+                    using (new EditorGUI.DisabledScope(i == items.Count - 1))
+                        if (GUILayout.Button("Move later", EditorStyles.miniButtonRight, GUILayout.ExpandWidth(false))) move = (i, i + 1);
+                    Probe(listField, id, "later");
+                    GUILayout.Space(8f);
+                    string refusal = spec.RemoveRefusal?.Invoke(ctx, item);
+                    using (new EditorGUI.DisabledScope(refusal != null))
+                        if (GUILayout.Button(new GUIContent("Remove", refusal ?? "Remove this " + spec.Noun), EditorStyles.miniButton, GUILayout.ExpandWidth(false))) remove = i;
+                    Probe(listField, id, "remove");
+                    if (refusal != null) GUILayout.Label(refusal, EditorStyles.wordWrappedMiniLabel);
+                    POIEditorToolWindow.EditorRowEnd();
+                }
+            }
+            if (spec.Editable)
+            {
+                NewIds.TryGetValue(listField, out string typed);
+                typed ??= "";
+                string problem = NewIdProblem(typed, items);
+                POIEditorToolWindow.DrawEditorRow(out _, out _);
+                GUILayout.Label("New " + spec.Noun, GUILayout.ExpandWidth(false));
+                string now = EditorGUILayout.TextField(typed, GUILayout.Width(140f));
+                Probe(listField, "", "new-id");
+                if (now != typed) NewIds[listField] = now;
+                using (new EditorGUI.DisabledScope(problem != null))
+                    if (GUILayout.Button(new GUIContent("+ Add", problem ?? "Add the " + spec.Noun + " '" + typed + "'"), EditorStyles.miniButton, GUILayout.ExpandWidth(false)))
+                    {
+                        object item = Activator.CreateInstance(itemType);
+                        EditorField.On(item, "id", out _)?.Set(typed);
+                        items.Add(item);
+                        NewIds[listField] = "";
+                        GUI.FocusControl(null);
+                    }
+                Probe(listField, "", "add");
+                if (typed != "" && problem != null) GUILayout.Label(problem, EditorStyles.wordWrappedMiniLabel);
+                POIEditorToolWindow.EditorRowEnd();
+            }
+            if (move.HasValue)
+            {
+                object moved = items[move.Value.From];
+                items.RemoveAt(move.Value.From);
+                items.Insert(move.Value.To, moved);
+            }
+            if (remove >= 0) items.RemoveAt(remove);
+        }
+
+        // An item's id (its `id` field), "" when it has none
+        public static string IdOf(object item) => EditorField.On(item, "id", out _)?.Get() as string ?? "";
+
+        // Why a typed id cannot name a new item; null when it can
+        public static string NewIdProblem(string id, System.Collections.IList items)
+        {
+            if (string.IsNullOrEmpty(id)) return "Type its id first: lower-case letters, digits and _";
+            if (!IdShape.IsMatch(id)) return "An id is lower-case letters, digits and _, starting with a letter";
+            foreach (object item in items)
+                if (IdOf(item) == id) return "'" + id + "' is already in the list";
+            return null;
+        }
+
+        // A list control's rect for a test's real click: "list:<field>|<item id>|<control>" (TableCellRectProbe, row 0)
+        private static void Probe(string listField, string id, string control)
+        {
+            if (Event.current.type == EventType.Repaint)
+                POIEditorToolWindow.TableCellRectProbe?.Invoke("list:" + listField + "|" + id + "|" + control, 0, GUILayoutUtility.GetLastRect());
         }
 
         // A reference: the row's name and "Edit in <node> >", which shows that node's tab
@@ -192,5 +344,19 @@ namespace TileStories.Editor
             POIEditorToolWindow.DrawPlannedLine(text);
             if (DrawnProbe != null && Event.current != null && Event.current.type == EventType.Repaint) DrawnProbe(row.Id, "planned", text, "", "");
         }
+    }
+
+    // A list's own behaviour, declared by its owner (EditorRowDrawers.Lists): its item's collapsed line, whether the author adds,
+    // removes and moves items, and why an item must stay.
+    public sealed class EditorListSpec
+    {
+        // What one item is called ("audience"): the Add row and the Remove tooltip say it
+        public string Noun = "item";
+        // Add, Remove, Move earlier / later
+        public bool Editable;
+        // The item's collapsed line (null: its id as words)
+        public Func<EditorPartContext, object, string> Header;
+        // Why this item cannot be removed (null result: it can)
+        public Func<EditorPartContext, object, string> RemoveRefusal;
     }
 }

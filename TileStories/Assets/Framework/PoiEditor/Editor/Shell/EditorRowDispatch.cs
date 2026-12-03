@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
 
@@ -9,8 +10,9 @@ namespace TileStories.Editor
     //     their family drawer (EditorRowDrawers). A group is a plain foldout over its nested rows; one named like its part is
     //     drawn flat. A row named like its part stands under the part's title: its name is not drawn again.
     //   - A row is live when it is bound, or it is a reference or a passive line whose block is built. Any other row (status later,
-    //     not bound yet, a family not built) is one dimmed line with its block.
-    //   - A part with a cell row says once which cell its edits land in, until the scope bar shows it.
+    //     not bound yet, a family not built) is one dimmed line with its block (a group: its rows' block when they share one).
+    //   - A row bound with a `*` step is a row of each item of a list: the part's item rows of one list are drawn inside that
+    //     list's accordion (EditorRowDrawers.List), once, where the list's own row or its first item row stands.
     // The shell names no row and no part: a row's own behaviour lives on its [EditorRow] drawer.
     public static class EditorRowDispatch
     {
@@ -44,35 +46,76 @@ namespace TileStories.Editor
         // The part's rows, inside its foldout
         public static void DrawRows(EditorPartContext ctx, EditorIndex index, EditorIndex.Node node, EditorIndex.Part part)
         {
-            var cell = EditorIndex.AllRows(node.RowsOf(part.Id)).FirstOrDefault(r => r.HasCell && IsLive(index, node, r));
-            if (cell != null)
-                EditorGUILayout.LabelField(ScopeLine(ctx, cell), EditorStyles.wordWrappedMiniLabel);
-            foreach (var row in node.RowsOf(part.Id)) DrawRow(ctx, index, node, part, row);
+            var lists = new Dictionary<string, List<EditorIndex.Row>>();
+            foreach (var row in EditorIndex.AllRows(node.RowsOf(part.Id)))
+                if (WallDocumentAccess.IsItemField(row.Field) && IsLive(index, node, row))
+                {
+                    string list = WallDocumentAccess.SplitItemField(row.Field).List;
+                    if (!lists.TryGetValue(list, out var itemRows)) lists[list] = itemRows = new List<EditorIndex.Row>();
+                    itemRows.Add(row);
+                }
+            var pass = new Pass { Index = index, Node = node, Part = part, Lists = lists };
+            foreach (var row in node.RowsOf(part.Id)) DrawRow(ctx, pass, row);
         }
 
-        // "Design cells edit Premium · Light": where a cell row's edit lands
-        public static string ScopeLine(EditorPartContext ctx, EditorIndex.Row cellRow) =>
-            (cellRow.Cell == EditorIndex.CellStyleMode ? "Design cells edit " : "Cells edit ")
-            + EditorRowDrawers.ScopeName(EditorRowDrawers.CellField(cellRow), ctx.Scope);
-
-        private static void DrawRow(EditorPartContext ctx, EditorIndex index, EditorIndex.Node node, EditorIndex.Part part, EditorIndex.Row row)
+        // One part's drawing: its item rows by list, and the lists drawn so far
+        private sealed class Pass
         {
+            public EditorIndex Index;
+            public EditorIndex.Node Node;
+            public EditorIndex.Part Part;
+            public Dictionary<string, List<EditorIndex.Row>> Lists;
+            public readonly HashSet<string> Drawn = new HashSet<string>();
+        }
+
+        // Whether a row is drawn inside a list's accordion: an item row, or a group of nothing else
+        private static bool IsOfItems(EditorIndex.Row row) =>
+            row.Kind == EditorIndex.KindGroup ? row.Rows.Count > 0 && row.Rows.All(IsOfItems) : WallDocumentAccess.IsItemField(row.Field);
+
+        // The list an item row (or a group of item rows) belongs to
+        private static string ListOf(EditorIndex.Row row) =>
+            row.Kind == EditorIndex.KindGroup ? ListOf(row.Rows[0]) : WallDocumentAccess.SplitItemField(row.Field).List;
+
+        // A list's accordion, once per part
+        private static void DrawList(EditorPartContext ctx, Pass pass, string list, EditorIndex.Row listRow)
+        {
+            if (!pass.Drawn.Add(list)) return;
+            var field = ctx.Field(list);
+            pass.Lists.TryGetValue(list, out var itemRows);
+            if (field == null) EditorRowDrawers.Planned(listRow ?? itemRows[0], (listRow ?? itemRows[0]).Name + "  --  not on this wall");
+            else EditorRowDrawers.List(ctx, listRow, list, field, itemRows ?? new List<EditorIndex.Row>());
+        }
+
+        private static void DrawRow(EditorPartContext ctx, Pass pass, EditorIndex.Row row)
+        {
+            var (index, node, part) = (pass.Index, pass.Node, pass.Part);
             if (row.Flag == EditorIndex.FlagLab) return;
             if (!IsLive(index, node, row))
             {
                 EditorRowDrawers.Planned(row, PlannedLine(node, row));
                 return;
             }
+            // - a list's own row (the list is its accordion), or the first of its item rows
+            if (row.Kind == EditorIndex.KindList && !string.IsNullOrEmpty(row.Field))
+            {
+                DrawList(ctx, pass, row.Field, row);
+                return;
+            }
+            if (IsOfItems(row))
+            {
+                DrawList(ctx, pass, ListOf(row), null);
+                return;
+            }
             if (row.Kind == EditorIndex.KindGroup)
             {
                 if (row.Name == part.Name)
                 {
-                    foreach (var inner in row.Rows) DrawRow(ctx, index, node, part, inner);
+                    foreach (var inner in row.Rows) DrawRow(ctx, pass, inner);
                     return;
                 }
                 if (!ctx.Foldout(row.Id, row.Name)) return;
                 using (new EditorGUI.IndentLevelScope())
-                    foreach (var inner in row.Rows) DrawRow(ctx, index, node, part, inner);
+                    foreach (var inner in row.Rows) DrawRow(ctx, pass, inner);
                 return;
             }
             // - the part's title already names this row
@@ -97,14 +140,29 @@ namespace TileStories.Editor
                 else EditorRowDrawers.Value(ctx, row, field);
                 return;
             }
-            if (row.Kind == EditorIndex.KindRef) EditorRowDrawers.Reference(ctx, row);
+            if (row.Kind == EditorIndex.KindRef) EditorRowDrawers.Reference(ctx, row, ShownValue(ctx, row));
             else EditorRowDrawers.Passive(row);
+        }
+
+        // The value a reference prints: its `shows` when it is Unity's form (<family>:<key path>) and resolves to a text
+        public static string ShownValue(EditorPartContext ctx, EditorIndex.Row row)
+        {
+            if (string.IsNullOrEmpty(row.Shows) || row.Shows.StartsWith("D.", StringComparison.Ordinal) || !row.Shows.Contains(":")) return null;
+            return ctx.Field(row.Shows)?.Get() is string value && value != "" ? EditorRowDrawers.NameOf(value) : null;
+        }
+
+        // The block a dimmed line names: the row's; a group's is its rows' when they all share one
+        private static string PlannedBlock(EditorIndex.Node node, EditorIndex.Row row)
+        {
+            if (row.Kind != EditorIndex.KindGroup || row.Rows.Count == 0) return node.BlockOf(row);
+            var blocks = EditorIndex.AllRows(row.Rows).Where(r => r.Kind != EditorIndex.KindGroup).Select(node.BlockOf).Distinct().ToList();
+            return blocks.Count == 1 ? blocks[0] : node.BlockOf(row);
         }
 
         // "Formats · the tablet layout  --  planned, M15"
         public static string PlannedLine(EditorIndex.Node node, EditorIndex.Row row)
         {
-            string block = node.BlockOf(row);
+            string block = PlannedBlock(node, row);
             return row.Name + "  --  " + (row.Status == EditorIndex.StatusUnityOnly ? "in Unity" : "planned") + (string.IsNullOrEmpty(block) ? "" : ", " + block);
         }
     }

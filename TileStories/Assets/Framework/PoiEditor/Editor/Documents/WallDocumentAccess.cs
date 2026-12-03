@@ -60,11 +60,33 @@ namespace TileStories.Editor
     }
 
     // Any family's document and fields from the wall's document set, config-node families included.
-    // A row's `field` is "<family id>:<the file's key path>" ("app.design:bright_light.mode", "card:default_mode"). A record
+    // A row's `field` is "<family id>:<the file's key path>" ("app.design:bright_light.mode", "card:locate.style"). A record
     // family resolves on its record; a config-node family maps the path's first key through WallDataFileMap to its place in the
-    // config ("default_mode" -> card_settings.default_mode), so no family needs a field of its own on WallConfigData.
+    // config ("locate" -> card_settings.locate), so no family needs a field of its own on WallConfigData.
+    //   - A `*` step names every item of a list ("app.profiles:audiences.*.traits.rewards"): the row is drawn once per item, against
+    //     the item (the list drawer); the binding guard reads it on a fresh item.
     public static class WallDocumentAccess
     {
+        public const string ItemMark = ".*.";
+
+        // Whether a `field` is a row of each item of a list
+        public static bool IsItemField(string field) => !string.IsNullOrEmpty(field) && field.Contains(ItemMark);
+
+        // "app.profiles:audiences.*.traits.rewards" -> the list's field and the path on an item
+        public static (string List, string ItemPath) SplitItemField(string field)
+        {
+            int at = field.IndexOf(ItemMark, StringComparison.Ordinal);
+            return (field.Substring(0, at), field.Substring(at + ItemMark.Length));
+        }
+
+        // The type of a list field's items when they are records; null for any other field
+        public static Type ItemTypeOf(EditorField list)
+        {
+            if (list == null || !list.Type.IsGenericType || list.Type.GetGenericTypeDefinition() != typeof(System.Collections.Generic.List<>)) return null;
+            var item = list.Type.GetGenericArguments()[0];
+            return item.IsClass && item != typeof(string) && item.GetConstructor(Type.EmptyTypes) != null ? item : null;
+        }
+
         // The field a row's `field` names; null with the reason when it does not resolve
         public static EditorField Field(WallDocumentSet documents, WallDocumentFamilyRegistry families, string field, out string problem)
         {
@@ -111,6 +133,14 @@ namespace TileStories.Editor
             fresh.FillMissing(families);
             return field =>
             {
+                if (IsItemField(field))
+                {
+                    var (list, itemPath) = SplitItemField(field);
+                    var itemType = ItemTypeOf(Field(fresh, families, list, out string listProblem));
+                    if (itemType == null) return new EditorRowBinding.FieldFacts(null, null, listProblem ?? "'" + list + "' is no list of records");
+                    var onItem = EditorField.On(Activator.CreateInstance(itemType), itemPath, out string itemProblem);
+                    return onItem == null ? new EditorRowBinding.FieldFacts(null, null, itemProblem) : new EditorRowBinding.FieldFacts(onItem.Type, onItem.Get(), null);
+                }
                 var found = Field(fresh, families, field, out string problem);
                 return found == null ? new EditorRowBinding.FieldFacts(null, null, problem) : new EditorRowBinding.FieldFacts(found.Type, found.Get(), null);
             };

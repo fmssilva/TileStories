@@ -71,7 +71,7 @@ namespace TileStories.Card
         private ICardDemo _demo;
         private ICardDemo Demo => _demo ??= DemoFactory?.Invoke();
 
-        // What the visitor did on this wall's cards (answers, votes, revealed blocks, the language and mode picked): the device's store
+        // What the visitor did on this wall's cards (answers, votes, revealed blocks): the device's store
         // (DeviceStateStore.Current: PlayerPrefs in the app, a test run's own store in a test), scoped by the wall's id. A test may hand its own
         internal CardLocalState State { get; set; }
 
@@ -107,7 +107,8 @@ namespace TileStories.Card
             if (_subscribed || wallSession == null) return;
             _subscribed = true;
             BuildOnce();
-            ApplyMode();
+            _profile = AppProfile.Service;
+            if (_profile != null) _profile.Changed += OnProfileChanged;
             SelectionEventBus.OnMarkerSelected += Show;
             SelectionEventBus.OnSelectionCleared += Close;
             VisitorReset.Done += OnNewVisitor;
@@ -121,6 +122,8 @@ namespace TileStories.Card
         {
             if (!_subscribed) return;
             _subscribed = false;
+            if (_profile != null) _profile.Changed -= OnProfileChanged;
+            _profile = null;
             SelectionEventBus.OnMarkerSelected -= Show;
             SelectionEventBus.OnSelectionCleared -= Close;
             VisitorReset.Done -= OnNewVisitor;
@@ -199,7 +202,8 @@ namespace TileStories.Card
             if (Application.isEditor || Debug.isDebugBuild)
                 foreach (var skipped in stack.Skipped) Debug.LogWarning(CardContextBuilder.SkipWarning(poiId, skipped));
 
-            var (language, _) = CardContextBuilder.Languages(settings, StateOfThisWall().Language(), CardDemoRule.IsAllowed(Application.isEditor, Debug.isDebugBuild));
+            _shownLanguagePick = AppProfile.Service?.Profile.lang ?? "";
+            var (language, _) = CardContextBuilder.Languages(settings, _shownLanguagePick, CardDemoRule.IsAllowed(Application.isEditor, Debug.isDebugBuild));
             if (CardContextBuilder.NeedsMediaSource(Media?.Root, settings)) Media = new ResourcesMediaSource(settings.media_resources_path);
             // - re-resolved every Show so a live edit to the wall's own default library takes effect at once
             Media.FrameworkDefaults = CardMediaLibraryLookup.Framework;
@@ -211,6 +215,9 @@ namespace TileStories.Card
             };
             var context = CardContextBuilder.Build(hostParts, poi, FindHost.Of(wallSession).SearchConfig, settings, language,
                 strings != null ? strings.Entries() : null, StringSources.Entries());
+            // - still pictures: the wall's switch, or the visitor's Reduce motion (their pick, else the phone's)
+            _shownReduce = ProfileReduce;
+            context.ReduceMotion |= _shownReduce;
             Sheet.Show(stack.Entries, context, SheetStopRule.OpenStop(settings.container.open_stop), settings.container.half_max_ratio);
             // - the wall's time under the hero: the chip shows while the wall is away from its home year
             var time = WallTimeHost.Of(wallSession);
@@ -228,20 +235,26 @@ namespace TileStories.Card
             _owners.CardShown(poiId, context.Strings);
         }
 
-        // The visitor picked a mode in the Aa settings: remember it for this wall on this device and show every screen in it -- a class
-        // swapped on the marked roots, so the open card keeps its views, its stop and its scroll
-        private void SwitchMode(string mode)
-        {
-            StateOfThisWall().SetMode(mode);
-            ApplyMode();
-        }
+        // The visitor picked a mode in the Aa settings: their profile keeps it for the whole app on this device, and the theme shows
+        // every screen in it (AppProfileHost) -- a class swapped on the marked roots, so the open card keeps its views, its stop and its scroll
+        private void SwitchMode(string mode) => AppProfile.Service?.Set(ProfileService.Mode, mode, ProfileService.SettingsSource);
 
-        // The visitor picked a language in the Aa settings: remember the pick for this wall on this device and show the open card again in it
-        // (Rebind keeps the sheet's stop and the stack's scroll)
-        private void SwitchLanguage(string code)
+        // The visitor picked a language in the Aa settings: their profile keeps it, and the open card shows again in it (OnProfileChanged)
+        private void SwitchLanguage(string code) => AppProfile.Service?.Set(ProfileService.Lang, code, ProfileService.SettingsSource);
+
+        // The language pick and the Reduce motion the open card was bound with
+        private string _shownLanguagePick = "";
+        private bool _shownReduce;
+        // The profile service this host listens to (the app's one, as composed when the host subscribed)
+        private ProfileService _profile;
+
+        private static bool ProfileReduce => AppProfile.Service?.Resolved.Motion.Reduce ?? false;
+
+        // The visitor's profile changed (an Aa pick, the Editor's scope bar, the researcher's switch): the open card shows again when its
+        // language or its Reduce motion moved (Rebind keeps the sheet's stop and the stack's scroll). The mode is the theme's.
+        private void OnProfileChanged()
         {
-            StateOfThisWall().SetLanguage(code);
-            Rebind();
+            if ((AppProfile.Service?.Profile.lang ?? "") != _shownLanguagePick || ProfileReduce != _shownReduce) Rebind();
         }
 
         // The card state of the wall this host shows (rebuilt when the host is bound to a wall with another id)
@@ -270,30 +283,19 @@ namespace TileStories.Card
         private float _openedAt;
         private readonly HashSet<string> _blocksSeen = new HashSet<string>();
 
-        // New visitor: the open card closes, and the state kept for the last visitor (answers, the language and mode picked) is let go
+        // New visitor: the open card closes, and the state kept for the last visitor (answers, votes) is let go
         private void OnNewVisitor()
         {
             SelectionEventBus.Clear();
             State = null;
-            ApplyMode();
         }
 
         // The wall's POI set or the card's own settings changed (a live edit, a demo switched on): the open card shows the new data, and the
         // developer-only demo card gets its turn
         private void OnWallDataChanged()
         {
-            ApplyMode();
             Rebind();
             ApplyDemo();
-        }
-
-        // The app's mode (_3.3 P4.4b): the visitor's pick on this device, else the wall's Default Mode, else the theme's (ThemeModeRule) --
-        // swapped on every marked screen, nothing rebuilt
-        private void ApplyMode()
-        {
-            var theme = ThemeController.Load(ThemeController.DefaultThemeKey);
-            if (theme == null || wallSession == null) return;
-            ThemeController.SetMode(ThemeModeRule.Shown(theme.ModeKeys, StateOfThisWall().Mode(), CardHost.Of(wallSession).CardSettings?.default_mode, theme.DefaultMode));
         }
 
         // Show the open card's POI again with the data as it is now, keeping the sheet's stop and the stack's scroll (a live edit must not throw the

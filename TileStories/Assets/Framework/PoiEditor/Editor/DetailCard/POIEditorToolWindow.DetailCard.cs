@@ -117,7 +117,6 @@ namespace TileStories.Editor
             {
                 var c = s.container ??= new CardContainerSettings();
                 DrawCardLanguagesRow(s);
-                s.default_mode = DrawPopupField("Default Mode", s.default_mode, CardOptions.Modes, CardOptions.ModeLabels, CardDefaultModeHelp);
                 s.media_resources_path = DrawTextRow("Media Folder", s.media_resources_path, CardMediaFolderHelp, IndentLevel0);
                 c.open_stop = DrawPopupField("Open At", c.open_stop, CardOptions.OpenStops, CardOpenStopLabels, CardOpenAtHelp);
                 c.half_max_ratio = DrawSliderField("Half Height Max", c.half_max_ratio, CardContainerSettings.HalfMaxRatioMin,
@@ -186,13 +185,13 @@ namespace TileStories.Editor
             if (picked != shown) SetCardPreviewLanguage(picked);
         }
 
-        // Pick the preview language (the first language = the default, stored as ""), and forget the language earlier taps on the chip saved
-        // on this computer, so the card shows the pick at once (the visitor's own pick would win over it)
+        // Pick the preview language (the first language = the default, stored as ""), and forget the language an earlier tap on the chip
+        // put in the visitor's profile on this computer, so the card shows the pick at once (the visitor's own pick would win over it)
         internal void SetCardPreviewLanguage(string language)
         {
             var s = _config.card_settings;
             s.preview_language = language == CardLanguageRule.Fallback(s.languages) ? "" : language ?? "";
-            new CardLocalState(DeviceStateStore.Current, _config.wall_id).SetLanguage("");
+            AppProfileHost.Service.Set(ProfileService.Lang, "", ProfileService.BarSource);
         }
 
         internal void SetCardDemoPoi(string poiId) => _config.card_settings.demo_card.poi_id = poiId ?? "";

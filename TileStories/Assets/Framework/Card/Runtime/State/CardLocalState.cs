@@ -93,34 +93,6 @@ namespace TileStories.Card
             return count;
         }
 
-        // The language the visitor picked on this wall's cards ("" = never picked: the wall's first language shows). One choice for the
-        // whole wall, not per point, so it is keyed by the wall alone
-        public string Language() => _store.TryGet(LanguageKey, out string code) ? code : "";
-
-        // Remember the picked language ("" or blank forgets it)
-        public void SetLanguage(string code)
-        {
-            if (string.IsNullOrWhiteSpace(code)) { _store.Remove(LanguageKey); return; }
-            _store.Set(LanguageKey, code.Trim());
-            AddToIndex(LanguageKey);
-        }
-
-        private string LanguageKey => KeyPrefix + Escape(WallId) + ".language";
-
-        // The mode (light / dark) the visitor picked in the card's Aa settings ("" = never picked: the wall's Default Mode shows). Keyed
-        // by the wall alone, like the language (_3.3 P4.4b)
-        public string Mode() => _store.TryGet(ModeKey, out string mode) ? mode : "";
-
-        // Remember the picked mode ("" or blank forgets it)
-        public void SetMode(string mode)
-        {
-            if (string.IsNullOrWhiteSpace(mode)) { _store.Remove(ModeKey); return; }
-            _store.Set(ModeKey, mode.Trim());
-            AddToIndex(ModeKey);
-        }
-
-        private string ModeKey => KeyPrefix + Escape(WallId) + ".mode";
-
         // Forget everything this wall's cards stored (the POI Editor's reset); how many entries went
         public int ResetAll()
         {

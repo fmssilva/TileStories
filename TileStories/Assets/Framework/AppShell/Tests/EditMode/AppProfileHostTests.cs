@@ -93,6 +93,33 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(("premium", "xl", MotionLevel.Reduced), (ThemeController.Style, ThemeController.Text, ThemeController.Motion));
         }
 
+        // The mode a visitor starts on is the design's (app/design.json theme.mode): Light by default, Dark, or Follow the phone;
+        // the visitor's own pick wins, and New visitor gives the start mode back
+        [Test]
+        public void TheModeAVisitorStartsOn_IsTheDesigns_FollowIsThePhones_AndTheVisitorsPickWins()
+        {
+            var design = new AppDesignSettings();
+            Assert.AreEqual(AppThemePicks.ModeLight, design.theme.mode, "a fresh design starts light");
+            AppDesignHost.Apply(design);
+            Assert.AreEqual("light", ThemeController.Mode);
+
+            design.theme.mode = "dark";
+            AppDesignHost.Apply(design);
+            Assert.AreEqual(("dark", "dark"), (AppProfileHost.Context().WallMode, ThemeController.Mode), "the design's start mode shows");
+
+            design.theme.mode = AppThemePicks.ModeFollow;
+            AppDesignHost.Apply(design);
+            Assert.AreEqual("light", ThemeController.Mode, "Follow the phone: the device is light");
+            ((StandInDeviceAppearance)AppProfile.Device).Mode = "dark";
+            AppProfile.Service.Refresh();
+            Assert.AreEqual("dark", ThemeController.Mode, "and dark when the device is");
+
+            AppProfile.Service.Set(ProfileService.Mode, "light", ProfileService.SettingsSource);
+            Assert.AreEqual("light", ThemeController.Mode, "the visitor's pick wins over the start mode");
+            AppStudy.NewVisitor();
+            Assert.AreEqual("dark", ThemeController.Mode, "New visitor: the start mode again");
+        }
+
         [Test]
         public void NewVisitor_PutsTheDefaultsBackOnTheTheme()
         {

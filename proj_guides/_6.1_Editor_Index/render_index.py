@@ -630,7 +630,7 @@ def schema_problems(data):
                 continue
             line = "row %s (%s, block %s): data %s is %s, its node %s is %s" % (r["id"], r["name"], row_block(n, r), key, sc, n["number"], n.get("scope"))
             (bad if row_block(n, r) in STRICT_BLOCKS else loose).append(line)
-    # the family's fields: a decided, editable, shipped row of a FIELD_BLOCKS block names its exact key (unique), its options or range, its
+    # the family's fields: a decided, editable, shipped row of a FIELD_BLOCKS block names its exact key (unique), its options, range or source (a list its C# owner gives), its
     # cell and its default (one of its options); a list its key and cell. The Lab's and the Editor's own (a flag, a LAB or ui root) are not shipped; a words row is named by its keys
     seen = {}
     for n, r, parent in rows:
@@ -641,8 +641,8 @@ def schema_problems(data):
             continue
         miss = [k for k in ("data", "cell") if not r.get(k)]
         if r["kind"] in VALUE_KINDS:
-            if r["kind"] == "row" and not r.get("options") and not r.get("range"):
-                miss.append("options or range")
+            if r["kind"] == "row" and not r.get("options") and not r.get("range") and not r.get("source"):
+                miss.append("options, range or source")
             if "default" not in r:
                 miss.append("default")
             elif r.get("options") and r["default"] not in [o.get("key") for o in r["options"]]:

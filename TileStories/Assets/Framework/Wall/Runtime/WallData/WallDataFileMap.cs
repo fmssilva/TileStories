@@ -15,6 +15,21 @@ namespace TileStories.Wall
         }
     }
 
+    // A key an older wall holds in `File` whose value now lives at ModelPath, in another file
+    public readonly struct WallDataMovedKey
+    {
+        public readonly string File;
+        public readonly string FileKey;
+        public readonly string ModelPath;
+
+        public WallDataMovedKey(string file, string fileKey, string modelPath)
+        {
+            File = file;
+            FileKey = fileKey;
+            ModelPath = modelPath;
+        }
+    }
+
     // One node file of Apps/<Wall>/Data/: its path, its family and its keys
     public sealed class WallDataNodeFile
     {
@@ -60,12 +75,20 @@ namespace TileStories.Wall
                 K("outline_levels"), K("hierarchy_levels"), K("effect_defaults"), K("lod_settings"), K("zoom_settings"),
                 K("displacement_settings"), K("orientation_settings"), K("select_filter_search"), K("search_fields")),
             new WallDataNodeFile("card.json", "card",
-                C("enabled"), C("container"), C("navigation"), C("components"), C("sections"), C("locate"), C("default_mode")),
+                C("enabled"), C("container"), C("navigation"), C("components"), C("sections"), C("locate")),
             new WallDataNodeFile("card-library.json", "card-library", C("kinds"), C("block_templates")),
             new WallDataNodeFile("terms.json", "terms", C("glossary"), K("synonym_groups")),
             new WallDataNodeFile("words/card.json", "words", C("strings")),
             new WallDataNodeFile("guide.json", "guide", G("voice"), G("tour"), G("offers"), G("ask"), G("game_ask"), G("intro_sets")),
             new WallDataNodeFile(AppDesignFile, AppDesignFamily, A("theme"), A("bright_light"), A("motion_reduced"), A("cues")),
+        };
+
+        // Keys that moved to another file: still read where an older wall holds them, written only at their new home (so the next
+        // Save moves the value). The new home's own value wins when both are there.
+        public static readonly IReadOnlyList<WallDataMovedKey> MovedKeys = new[]
+        {
+            // - the mode a visitor starts on: the card's Default Mode became the theme's start mode
+            new WallDataMovedKey("card.json", "default_mode", "app_design.theme.mode"),
         };
 
         // The developer switches: Editor state (EDITOR_INDEX 5.8), never in a wall's data or a build

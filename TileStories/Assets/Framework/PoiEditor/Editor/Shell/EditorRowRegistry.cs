@@ -84,7 +84,8 @@ namespace TileStories.Editor
     //     is one dimmed line).
     //   - The index's `indexParts` are exactly the parts Unity must draw that have no hand drawer: the list cannot drift.
     //   - A `field` resolves, and its type fits the row: cells (List<ScopeCell>) exactly when the row has a `cell`; else a
-    //     string (with its options or source), a bool, an int or a float.
+    //     string (with its options or source), a bool, an int or a float. A list row's field is a list of records; a field
+    //     with a `*` step is read on a fresh item of its list.
     //   - Every [EditorRow] id is a row of the index; every `source` of a bound row has a provider; `options` and `source` never both.
     //   - A typed `default` is one of the typed options and is what a fresh record holds at `field`.
     //   - No `help` of a bound row names the Lab: the author reads it in Unity.
@@ -148,6 +149,13 @@ namespace TileStories.Editor
             if (field.Type == null)
             {
                 yield return name + ": its field " + row.Field + " does not resolve (" + field.Problem + ")";
+                yield break;
+            }
+            if (row.Kind == EditorIndex.KindList)
+            {
+                bool records = field.Type.IsGenericType && field.Type.GetGenericTypeDefinition() == typeof(List<>)
+                    && field.Type.GetGenericArguments()[0].IsClass && field.Type.GetGenericArguments()[0] != typeof(string);
+                if (!records) yield return name + ": a list row's field is a list of records, not a " + field.Type.Name;
                 yield break;
             }
             bool cells = field.Type == typeof(List<ScopeCell>);

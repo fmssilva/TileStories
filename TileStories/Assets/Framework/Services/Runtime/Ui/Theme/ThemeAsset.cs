@@ -43,7 +43,7 @@ namespace TileStories.Services
         public ThemeTokenSet Card => card;
         public IReadOnlyList<ThemeMode> Modes => modes;
         public IReadOnlyList<ThemeKnobOption> Knobs => knobs;
-        // The keys of the theme's modes, in the asset's order (what ThemeModeRule chooses among)
+        // The keys of the theme's modes, in the asset's order (what ProfileRule.Mode chooses among)
         public IReadOnlyList<string> ModeKeys => modes.ConvertAll(m => m.key);
 
         // Built once per look on first use; an edit in the Inspector drops them (OnValidate)

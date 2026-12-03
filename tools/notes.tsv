@@ -429,8 +429,9 @@ TileStories/Assets/Framework/Services/Runtime/Profile	The visitor's profile serv
 TileStories/Assets/Framework/Services/Runtime/Rules/Study	pure rules: the session id, the declared event list, the session file's line, what Export shares
 TileStories/Assets/Framework/Services/Runtime/Rules/Saves	pure rules: the save slices' registry, New visitor's plan, a slice file's version
 TileStories/Assets/Framework/Services/Runtime/Rules/Unprompted	pure rules: the one manager of everything unprompted (wired with its block)
-TileStories/Assets/Framework/Services/Runtime/Rules/Pacing	pure rules: the offers' pace (wired with the unprompted manager)
 TileStories/Assets/Framework/Services/Editor/Study	the study's read-only Editor rows (App > 1.7, 1.3.3)
+TileStories/Assets/Framework/Services/Editor/Profile	App > 1.1 Profiles' own Editor rows: the intro, the audiences' and depths' lists, Tells
+TileStories/Assets/Framework/PoiEditor/Editor/Scope	the scope bar (Editor tools > 0.2): the window's one scope, its rule and its two preferences
 TileStories/Assets/Framework/Services/Runtime/Secrets	the device's secret store
 TileStories/Assets/Framework/Services/Runtime/Speech	speech input seams: ITranscriber and the voice search state machine
 TileStories/Assets/Framework/Services/Runtime/Ui	assembly TileStories.Services.Ui (L2, namespace TileStories.Services): the UI shared by every domain, the theme and the panel kit
@@ -462,7 +463,6 @@ TileStories/Assets/Framework/Services/Tests/EditMode/PanelSettingsTests.cs	assor
 TileStories/Assets/Framework/Services/Tests/EditMode/SafeAreaHelperTests.cs	assorted contracts
 TileStories/Assets/Framework/Services/Tests/EditMode/ServicesConsentTests.cs	ConsentRule (the kit's test15f consent kernels): Due, metrics only after Yes, crash reports after Yes or on a development build, the anonymous id
 TileStories/Assets/Framework/Services/Tests/EditMode/ThemeContrastTests.cs	ThemeContrastAudit: every text >= 7:1 on every ground, marks / family fills >= 4.5:1, ink on fill >= 7:1, body APCA >= 75, per mode and per accent
-TileStories/Assets/Framework/Services/Tests/EditMode/ThemeModeRuleTests.cs	ThemeModeRule's order and unknown modes; the resolver's px lengths (the rim band per mode)
 TileStories/Assets/Framework/Services/Tests/EditMode/ThemeUssStaleTests.cs	the committed Theme.default.uss equals what ThemeUssGenerator makes of the committed asset NOW (first differing line in the message); a changed asset
 TileStories/Assets/Framework/Services/Tests/EditMode/UssVariableChain	ChainTokens.uss (the chain on .chain-root) + ChainConsumers.uss (the other sheet): UssVariableChainTests' fixture sheets
 TileStories/Assets/Framework/Services/Tests/EditMode/VoiceStateMachineTests.cs	the voice search state machine's transitions and match-mode resolution

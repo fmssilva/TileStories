@@ -63,7 +63,7 @@ namespace TileStories.Editor
             if (refreshRigOnChange)
                 RefreshRigVisuals();
 
-            LivePlayModeConfigPush.PushToRunningWall(_config, changed);
+            LivePlayModeConfigPush.PushToRunningWall(_config, changed, Documents);
         }
 
         // A popup (the curated symbol picker, a Details note) writes back from its OWN OnGUI, after
@@ -274,7 +274,7 @@ namespace TileStories.Editor
 
             _hasUnsavedChanges = true;
             RefreshRigVisuals();
-            LivePlayModeConfigPush.PushToRunningWall(_config, KeysOf(step));
+            LivePlayModeConfigPush.PushToRunningWall(_config, KeysOf(step), Documents);
             Repaint();
         }
 

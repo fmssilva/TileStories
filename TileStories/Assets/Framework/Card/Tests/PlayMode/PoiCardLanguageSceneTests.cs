@@ -85,7 +85,7 @@ namespace TileStories.Tests
             yield return CardGalleryChecks.Render("Card_Lamp_language_EN_scrolled");
 
             yield return TapTheChip();
-            Assert.AreEqual("pt", Card.State.Language(), "the tap was remembered for this wall");
+            Assert.AreEqual("pt", AppProfile.Service.Profile.lang, "the tap is the visitor's profile's language now");
             Assert.AreEqual(portuguese, FactsHeading(), "the open card now speaks Portuguese");
             Assert.AreEqual("Fechar", Sheet.CloseButton.tooltip, "and so do the card's own words");
             Assert.AreEqual("pt", Sheet.Context.Language, "the card is in Portuguese now");
@@ -95,7 +95,7 @@ namespace TileStories.Tests
             yield return CardGalleryChecks.Render("Card_Lamp_language_PT_scrolled");
 
             yield return TapTheChip();
-            Assert.AreEqual("en", Card.State.Language());
+            Assert.AreEqual("en", AppProfile.Service.Profile.lang);
             Assert.AreEqual(english, FactsHeading(), "a second tap: English again");
             Assert.AreEqual("Close", Sheet.CloseButton.tooltip);
             Assert.AreEqual(scrolled, Sheet.Stack.Scroll.scrollOffset.y, 2f, "the place is still kept");
@@ -113,7 +113,7 @@ namespace TileStories.Tests
             SelectionEventBus.Select(other.id);
             yield return CardTestInput.Settle();
             Assert.AreEqual(other.id, Card.ShownPoiId, "another point's card is open");
-            Assert.AreEqual("Fechar", Sheet.CloseButton.tooltip, "it speaks Portuguese too: the pick belongs to the wall, not to a point");
+            Assert.AreEqual("Fechar", Sheet.CloseButton.tooltip, "it speaks Portuguese too: the pick is the visitor's, not a point's");
             Assert.AreEqual("pt", Sheet.Context.Language);
 
             SelectionEventBus.Clear();
@@ -156,9 +156,9 @@ namespace TileStories.Tests
 
             yield return TapTheChip();
             Assert.AreEqual("Close", Sheet.CloseButton.tooltip, "a visitor's tap beats the preview: English");
-            Assert.AreEqual("en", Card.State.Language());
+            Assert.AreEqual("en", AppProfile.Service.Profile.lang);
 
-            Card.State.SetLanguage("");
+            AppProfile.Service.Set(ProfileService.Lang, "", "settings");
             yield return Push(c => c.card_settings.preview_language = "");
             Assert.AreEqual("Close", Sheet.CloseButton.tooltip, "the default is back: the wall's first language");
         }

@@ -20,6 +20,9 @@ namespace TileStories.Services
         public static readonly IReadOnlyList<string> Fields = new[] { Style, Mode, Lang, Audience, Length, Text, Motion };
         // The source of a pick the study makes: never written as a visitor's change
         public const string StudySource = "study";
+        // The sources of a visitor's pick in the app's settings (the card's Aa) and of the POI Editor's scope bar
+        public const string SettingsSource = "settings";
+        public const string BarSource = "bar";
         private const string Asked = "asked", Interests = "interests";
 
         private readonly Func<ICardStateStore> _store;

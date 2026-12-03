@@ -36,8 +36,8 @@ namespace TileStories.Editor.Tests
             var keys = new (string Key, string Slice)[]
             {
                 (new CardLocalState(new MemoryCardStateStore(), "wall").KeyOf("lamp", "block_1", "answer-0"), "card"),
-                (CardLocalState.KeyPrefix + "wall.language", "card"),
-                (CardLocalState.KeyPrefix + "wall.mode", "card"),
+                (ProfileService.Key(ProfileService.Lang), "profile"),
+                (ProfileService.Key(ProfileService.Mode), "profile"),
                 (UiCueService.SoundsKey, "prefs"),
                 (UiCueService.VibrationKey, "prefs"),
                 (RecentSearchesManager.PREFS_KEY, "find"),

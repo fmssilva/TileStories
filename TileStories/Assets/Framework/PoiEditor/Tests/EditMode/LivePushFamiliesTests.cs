@@ -33,6 +33,8 @@ namespace TileStories.Editor.Tests
         {
             var known = new HashSet<string>(WallDataFileMap.NodeFiles.Select(f => f.Family))
                 { WallDataFileMap.PlaceFamily, WallDataFileMap.DeveloperSwitchesFamily };
+            // - a record family's applier reads its record from the push's documents
+            foreach (var family in TileStories.AppShell.AppDocumentFamilies.Build().Records) known.Add(family.Id);
             foreach (var applier in Registry())
             {
                 Assert.IsNotEmpty(applier.Families, applier.Name);

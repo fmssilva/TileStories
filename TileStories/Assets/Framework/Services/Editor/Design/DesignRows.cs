@@ -19,6 +19,23 @@ namespace TileStories.Editor
 
         private static ThemeTable Table => ThemeController.TableOf(ThemeController.Load(ThemeController.DefaultThemeKey));
 
+        // The theme's knobs that hold a cell are declared fields that are set: the scope bar counts their empty cells
+        [InitializeOnLoadMethod]
+        private static void DeclareTheKnobs() => ScopeBar.FieldSources.Add(KnobFields);
+
+        public static IEnumerable<ScopeFieldValue> KnobFields(EditorPartContext ctx)
+        {
+            var table = Table;
+            var design = ctx.Document<AppDesignSettings>(DesignFamily);
+            if (table == null || design?.theme?.knobs == null) yield break;
+            foreach (var knob in ThemeCellRule.KnobsOf(table))
+            {
+                var entry = design.theme.knobs.FirstOrDefault(k => k.knob == knob.Key);
+                if (entry?.cells != null && entry.cells.Any(c => !string.IsNullOrEmpty(c.value)))
+                    yield return new ScopeFieldValue(knob.Path, ThemeCellRule.Field(knob), entry.cells);
+            }
+        }
+
         private static string Name(string key) => EditorRowDrawers.NameOf(key);
 
         // The knob a row edits: the one whose declared path is the row's data path
@@ -42,9 +59,11 @@ namespace TileStories.Editor
         private static IReadOnlyList<EditorIndex.Option> Styles(EditorPartContext ctx, EditorIndex.Row row) =>
             (Table?.Styles ?? new List<string>()).Select(s => new EditorIndex.Option(s, Name(s))).ToList();
 
+        // The mode a visitor starts on: the theme's modes, then the phone's own
         [EditorRowOptions("ThemeTable.Modes")]
         private static IReadOnlyList<EditorIndex.Option> Modes(EditorPartContext ctx, EditorIndex.Row row) =>
-            (Table?.ModeKeys ?? new List<string>()).Select(m => new EditorIndex.Option(m, Name(m))).ToList();
+            (Table?.ModeKeys ?? new List<string>()).Select(m => new EditorIndex.Option(m, Name(m)))
+                .Append(new EditorIndex.Option(AppThemePicks.ModeFollow, "Follow the phone")).ToList();
 
         [EditorRowOptions("ThemeTable.Knob")]
         private static IReadOnlyList<EditorIndex.Option> KnobOptions(EditorPartContext ctx, EditorIndex.Row row) =>

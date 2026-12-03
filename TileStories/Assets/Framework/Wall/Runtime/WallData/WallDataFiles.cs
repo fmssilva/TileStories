@@ -99,6 +99,13 @@ namespace TileStories.Wall
                     if (v != null) SetPath(c, key.ModelPath, v);
                 }
             }
+            // - a key that moved files: an older wall's value, unless its new home holds one
+            foreach (var moved in WallDataFileMap.MovedKeys)
+            {
+                if (!files.TryGetValue(moved.File, out var doc) || GetPath(c, moved.ModelPath) != null) continue;
+                var v = doc.Get(moved.FileKey);
+                if (v != null) SetPath(c, moved.ModelPath, v);
+            }
 
             var order = files.TryGetValue(WallDataFileMap.WallFile, out var wall)
                 ? (wall.Get(WallDataFileMap.PlaceOrderKey) as JsonArray)?.Items.Select(n => ((JsonString)n).Value).ToList() ?? new List<string>()

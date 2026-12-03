@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEditor;
 using UnityEngine;
 using TileStories.Services;
@@ -14,7 +15,7 @@ namespace TileStories.Editor
     // was; a LAB part is skipped; a part drawn inside another drawer says where; a part nobody
     // has built yet is one dimmed line with its status and block, and a node with nothing built is one dimmed line in all. A part with
     // no drawer and a live row is drawn from its rows in the index (EditorRowDispatch), in a framed foldout named by the index.
-    // The window holds the ONE scope every cell row edits (the start look until the scope bar sets it). A list node's items drawer draws the whole list (its sub-nodes are each
+    // The window holds the ONE scope every cell row edits (the visitor's defaults until the scope bar sets it). A list node's items drawer draws the whole list (its sub-nodes are each
     // item's sections). Only the open foldouts draw their rows, so a closed tab costs its lines.
     public partial class POIEditorToolWindow
     {
@@ -33,22 +34,16 @@ namespace TileStories.Editor
         // The contexts of the parts drawn from their rows, by part id
         private readonly Dictionary<string, EditorPartContext> _indexContexts = new Dictionary<string, EditorPartContext>();
         private PartHost _partHost;
-        // The window's scope once set (null: the start look and the wall's first language); Editor state, never saved
+        // The window's scope once the scope bar set it (null: the visitor's defaults); Editor state, never saved
         [NonSerialized] private ScopeOptions _scope;
 
         private PartHost HostOfParts => _partHost ??= new PartHost(this);
 
         private static ThemeTable ScopeTheme => ThemeController.TableOf(ThemeController.Load(ThemeController.DefaultThemeKey));
 
-        // The scope a fresh window edits: the look a visitor starts on and the wall's first language
-        private ScopeOptions StartScope()
-        {
-            var languages = Documents.Languages;
-            string lang = languages.Count > 0 ? languages[0] : "en";
-            var table = ScopeTheme;
-            if (table == null) return new ScopeOptions(lang: lang);
-            return ThemeCellRule.StartLook(table, _config?.app_design?.theme?.style, _config?.card_settings?.default_mode).With(ScopeDimension.Lang, lang);
-        }
+        // The scope a fresh window edits: the options a new visitor starts on (the scope bar opens on them)
+        private ScopeOptions StartScope() => ScopeBarRule.Defaults(HostOfParts.Dimensions, _config?.app_design,
+            Documents.Record(TileStories.AppShell.AppShellRegistrations.Profiles), AppProfile.Device?.Mode);
 
         // Draw a part from its rows in the index, in its framed foldout
         private void DrawIndexPart(EditorIndex.Node node, EditorIndex.Part part)
@@ -146,7 +141,17 @@ namespace TileStories.Editor
             public T Record<T>(WallDocumentFamily<T> family) where T : class, new() => _window.Documents.Record(family);
             public object Document(string familyId) => WallDocumentAccess.Document(_window.Documents, _window.Families, familyId, out _);
             public EditorField Field(string field) => WallDocumentAccess.Field(_window.Documents, _window.Families, field, out _);
-            public ScopeDimensions Dimensions => new ScopeDimensions(ScopeTheme?.Styles, ScopeTheme?.ModeKeys, _window.Documents.Languages, null, null);
+            // Each dimension's options from its owner: the theme, the wall's languages, App > 1.1's audiences and depths
+            public ScopeDimensions Dimensions
+            {
+                get
+                {
+                    var profiles = _window.Documents.Record(TileStories.AppShell.AppShellRegistrations.Profiles);
+                    return new ScopeDimensions(ScopeTheme?.Styles, ScopeTheme?.ModeKeys, _window.Documents.Languages,
+                        profiles.audiences?.Where(a => !string.IsNullOrEmpty(a.id)).Select(a => a.id),
+                        profiles.depths?.Where(d => !string.IsNullOrEmpty(d.id)).Select(d => d.id));
+                }
+            }
 
             public ScopeOptions Scope
             {

@@ -4,8 +4,8 @@ using UnityEngine;
 namespace TileStories.Services
 {
     // The device's own appearance, one port: light or dark, Reduce Motion, its text size as a text step.
-    // Android reads the system (AndroidDeviceAppearance); the Editor and the tests use the stand-in, which the scope bar's two
-    // preview controls set. The profile's "phone" options resolve through it (ProfileContext.PhoneMode, PhoneReduce).
+    // Android reads the system (AndroidDeviceAppearance); the Editor and the tests use the stand-in (a light, moving, medium
+    // device unless a test sets it). The profile's "phone" options resolve through it (ProfileContext.PhoneMode, PhoneReduce).
     public interface IDeviceAppearance
     {
         // "light" | "dark"

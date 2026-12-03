@@ -6,8 +6,8 @@ namespace TileStories.Services
     // The wall's app/design.json: start style, knob cells, bright light, Reduce Motion, cues.
     // App > 1.2 Design system, the file Apps/<Wall>/Data/app/design.json (the Lab's D.app.theme, D.app.brightLight, D.app.motion, the
     // UI cues' D.card.fb). The author's design picks the app starts with:
-    //   - theme: the style a visitor starts on and each knob's design cells (Style x Mode; an empty cell shows the style's own,
-    //     ThemeCellRule); the mode a visitor starts on stays CardSettings.default_mode until M2 moves it here;
+    //   - theme: the style and the mode a visitor starts on, and each knob's design cells (Style x Mode; an empty cell shows
+    //     the style's own, ThemeCellRule);
     //   - bright_light: Auto or Off, and the brightness it starts at;
     //   - motion_reduced: what Reduce Motion does to a transition, a 0.2 s fade or a cut;
     //   - cues: the six UI cues, the haptics and sound masters.
@@ -22,11 +22,18 @@ namespace TileStories.Services
         public UiCueSettings cues = new UiCueSettings();
     }
 
-    // The app's theme picks: the start style ("" = the theme's first) and one cell table per knob that has any
+    // The app's theme picks: the start style ("" = the theme's first), the start mode and one cell table per knob that has any
     [Serializable]
     public class AppThemePicks
     {
+        // The start mode's options beside the theme's own modes: the phone's light or dark
+        public const string ModeLight = "light";
+        public const string ModeFollow = "follow";
+
         public string style = "";
+        // The mode a new visitor starts on: one of the theme's modes ("light", "dark") or "follow" (the phone's own). A visitor's
+        // pick in the card's Aa settings wins (ProfileRule.Mode)
+        public string mode = ModeLight;
         public List<KnobCells> knobs = new List<KnobCells>();
     }
 

@@ -287,7 +287,7 @@ namespace TileStories.Editor.Tests
             foreach (var f in typeof(CardSettings).GetFields(BindingFlags.Public | BindingFlags.Instance))
             {
                 if (f.FieldType == typeof(bool)) edits.Add((f.Name, s => f.SetValue(s, !(bool)f.GetValue(s))));
-                else if (f.FieldType == typeof(string)) edits.Add((f.Name, s => f.SetValue(s, f.Name == "default_mode" ? CardOptions.ModeDark : "Wall/CardMedia")));
+                else if (f.FieldType == typeof(string)) edits.Add((f.Name, s => f.SetValue(s, "Wall/CardMedia")));
                 else if (f.FieldType == typeof(List<string>)) edits.Add((f.Name, s => f.SetValue(s, new List<string> { "pt", "en", "es" })));
                 else if (f.FieldType == typeof(List<BlockKindSetting>)) edits.Add((f.Name, s => s.kinds.Add(new BlockKindSetting { kind = "header", default_variant = "compact" })));
                 else if (f.FieldType == typeof(List<CardStringEntry>)) edits.Add((f.Name, s => POIEditorToolWindow.SetCardTextOverride(s, CardStrings.Keys.Close, "pt", "Sair")));
@@ -353,8 +353,8 @@ namespace TileStories.Editor.Tests
                     edits.Add((f.Name, s => s.locate.style = CardOptions.LocateGlassPing));
                 else Assert.Fail("no edit for card_settings field " + f.Name);
             }
-            Assert.AreEqual(12 + 1 + 11 + 20 + 3, edits.Count,
-                "every card_settings field (walked by reflection) has an edit: 12 wall-level (sections the 11th, locate the 12th) + 1 components + 11 container (blocks the 11th) + 20 navigation (bar the 20th) + 3 demo card");
+            Assert.AreEqual(11 + 1 + 11 + 20 + 3, edits.Count,
+                "every card_settings field (walked by reflection) has an edit: 11 wall-level (sections the 10th, locate the 11th) + 1 components + 11 container (blocks the 11th) + 20 navigation (bar the 20th) + 3 demo card");
 
             foreach (var (name, change) in edits)
             {
@@ -562,10 +562,10 @@ namespace TileStories.Editor.Tests
             CollectionAssert.DoesNotContain(drawn.Select(d => d.Title).ToList(), "Hero Motion", "Text Only: no picture, no Hero Motion");
         }
 
-        // Detail Card > Card Container on the REAL window: the Default Mode row and its (i) are drawn, drawing writes nothing, a pick of Dark
-        // (the popup's own setter, inside the window's mutation scope) is an unsaved edit, and Ctrl+Z gives Light back
+        // Detail Card > Card Container on the REAL window: the mode a visitor starts on is no row of the card any more (its one row is
+        // App > 1.2.1 Looks, EditorRowDrawersTests; 4.1 holds the reference), and a new wall starts light
         [UnityTest]
-        public IEnumerator TheDefaultModeRow_IsDrawnWithItsHelp_APickIsAnEdit_AndCtrlZUndoesIt()
+        public IEnumerator CardContainer_DrawsNoDefaultModeRow_TheModeAVisitorStartsOnIsTheDesignSystems()
         {
             var config = TwoPoiConfig();
             _window = new PoiEditorWindowHost(config, "_showCardContainer");
@@ -573,16 +573,10 @@ namespace TileStories.Editor.Tests
             yield return _window.WaitForRepaint();
             var drawn = new List<(string Title, Rect Rect)>();
             yield return HelpTitlesDrawn(drawn);
-            CollectionAssert.Contains(drawn.Select(d => d.Title).ToList(), "Default Mode", "Card Container draws the Default Mode row with its (i)");
-            Assert.IsFalse(_window.Unsaved, "drawing the row writes nothing");
-            Assert.AreEqual(CardOptions.ModeLight, _window.Config.card_settings.default_mode, "a new wall opens light (D1)");
-            CollectionAssert.AreEqual(new[] { "Light", "Dark" }, CardOptions.ModeLabels, "the popup names the modes, never their keys");
-
-            Pick(() => _window.Config.card_settings.default_mode = CardOptions.ModeDark);
-            Assert.AreEqual(CardOptions.ModeDark, _window.Config.card_settings.default_mode);
-            Assert.IsTrue(_window.Unsaved, "the pick is an edit");
-            yield return _window.PressUndo();
-            Assert.AreEqual(CardOptions.ModeLight, _window.Config.card_settings.default_mode, "Ctrl+Z: light again");
+            Assert.Greater(drawn.Count, 3, "precondition: Card Container draws its rows");
+            CollectionAssert.DoesNotContain(drawn.Select(d => d.Title).ToList(), "Default Mode", "the card's own Default Mode row is gone");
+            Assert.AreEqual(AppThemePicks.ModeLight, _window.Config.app_design.theme.mode, "a new wall opens light (D1)");
+            Assert.IsNull(typeof(CardSettings).GetField("default_mode"), "the card's settings hold no mode");
         }
 
         // Detail Card > Card Container on the REAL window (_3.3 S4a): the Full Height row and its (i) are drawn, drawing writes nothing, a pick of
@@ -2278,7 +2272,7 @@ namespace TileStories.Editor.Tests
         {
             var config = ShippedConfig();
             config.wall_id = "preview_language_test_" + Guid.NewGuid().ToString("N");
-            var saved = new CardLocalState(DeviceStateStore.Current, config.wall_id);
+            var profile = TileStories.AppShell.AppProfileHost.Service;
             try
             {
                 config.card_settings.languages = new List<string> { "en", "pt" };
@@ -2292,12 +2286,13 @@ namespace TileStories.Editor.Tests
                 Assert.IsEmpty(DevFeatureBuildGuard.ActiveMessages(_window.Config, developmentBuild: true));
 
                 // - a visitor tap saved Portuguese earlier: picking the preview forgets it, or the card would keep showing the tap's pick
-                saved.SetLanguage("pt");
+                profile.Set(ProfileService.Lang, "pt", ProfileService.SettingsSource);
+                Assert.AreEqual("pt", profile.Profile.lang, "precondition: the visitor's profile holds the tap");
                 InMutationScope(() => _window.Editor.SetCardPreviewLanguage("pt"));
                 yield return _window.WaitForRepaint();
                 Assert.AreEqual("pt", _window.Config.card_settings.preview_language, "a non-default pick is stored");
-                Assert.AreEqual("", saved.Language(), "the earlier tap's saved language is forgotten");
-                Assert.AreEqual("pt", CardLanguageRule.Shown(_window.Config.card_settings.languages, saved.Language(), _window.Config.card_settings.preview_language, true),
+                Assert.IsFalse(DeviceStateStore.Current.TryGet(ProfileService.Key(ProfileService.Lang), out _), "the earlier tap's language is forgotten");
+                Assert.AreEqual("pt", CardLanguageRule.Shown(_window.Config.card_settings.languages, profile.Profile.lang, _window.Config.card_settings.preview_language, true),
                     "the card now opens in the preview language");
                 var guard = DevFeatureBuildGuard.ActiveMessages(_window.Config, developmentBuild: true);
                 Assert.AreEqual(1, guard.Count, "a preview left in the config is a developer view the build guard watches");
@@ -2315,7 +2310,7 @@ namespace TileStories.Editor.Tests
             }
             finally
             {
-                saved.SetLanguage("");
+                profile.Set(ProfileService.Lang, "", ProfileService.BarSource);
             }
         }
 

@@ -107,15 +107,15 @@ No tag means every depth and every audience.
 
 ## 4 · The tree
 
-Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 98 nodes, 705 rows (603 decided, 33 Unity-only, 69 later; 16 item lists). Nodes shown: 20 built, 13 built (part), 56 planned, 6 later, 3 LAB.
+Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 98 nodes, 705 rows (603 decided, 33 Unity-only, 69 later; 16 item lists). Nodes shown: 22 built, 13 built (part), 54 planned, 6 later, 3 LAB.
 Status: **decided** = settled in the Lab (data shape, rows, flow, look, Unity path): build it as written; **Unity-only** = Unity holds it already or builds it its own way (no Lab design: drawn locked or absent in the Lab); **later** = Unity backlog: not designed in the Lab; its block says when. A row's **Part** is the id of the hand-written part that draws it (§5.8).
 Shown: **built** = every part is drawn in Unity (a drawer, or a live row of the index); built (part): some are; **planned** = decided, waits for its milestone; **later** = designed in the Lab round before its milestone; **LAB** = only the Lab draws it; **generated** = a node's and a tab's `shown` is written by render_index.py from the C# sources (the [EditorPart] and [EditorRow] ids, the rows with a `field`), never typed; --check fails on a stale value; EditorShownRule is its twin in C#. The Editor dims every part without a registered drawer and shows its milestone as a chip; EditorPartRegistry fails a part whose block is in BuiltBlocks without a drawer.
 Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2's step 0, the design system; M2a · M2b · M2c = M2's three rounds); LAB = never built; none = no Unity part. A node or tab over several milestones lists them ("M1 · M12"); its parts and rows carry their own.
 
 ### 4.0 · The tree at a glance
 
-- **0 · Editor tools**: 0.1 Editing (M1, built) · 0.2 The scope bar (M2a2, planned) · 0.4 Preview (M2, planned) · 0.6 Editor navigation (M1, built) · 0.3 Profile differences (M14, later) · 0.5 The Scene view (M1, built) · 0.7 Unity's developer chrome (M1, built) · 0.8 The assistant's panel (M14, later)
-- **1 · App**: 1.1 Profiles (M2a2, planned) · 1.2 Design system (M2.0, built) [1.2.1 Looks (M2.0, built) · 1.2.2 Tokens (M2.0, built) · 1.2.3 Primitives (M2.0, built) · 1.2.4 Components (M2.0, built) · 1.2.5 Motion (M2.0, built) · 1.2.6 Lab tools (none, LAB)] · 1.3 Screens (M2.0, built (part)) [1.3.1 Actions (M2.0, built) · 1.3.2 Start and first run (M2a, planned) · 1.3.3 Settings and You (M2.0 · M2, built (part)) · 1.3.4 Main AR screen (M2, planned) · 1.3.6 Explore and Today's city (M2 · M9, planned) · 1.3.7 Find (M10, built (part))] · 1.4 Sound and haptics (M2, built (part)) · 1.5 Policy (M2, built (part)) · 1.6 On every wall (M14, later) · 1.7 Feedback (M2 · M13, built) · 1.8 Together (M8, planned) · 1.9 After the visit (M11, planned) [1.9.1 What next? (M11, planned) · 1.9.2 Capture and share (M11, planned) · 1.9.3 Album (M11, planned)]
+- **0 · Editor tools**: 0.1 Editing (M1, built) · 0.2 The scope bar (M2a2, built) · 0.4 Preview (M2, planned) · 0.6 Editor navigation (M1, built) · 0.3 Profile differences (M14, later) · 0.5 The Scene view (M1, built) · 0.7 Unity's developer chrome (M1, built) · 0.8 The assistant's panel (M14, later)
+- **1 · App**: 1.1 Profiles (M2a2, built) · 1.2 Design system (M2.0, built) [1.2.1 Looks (M2.0, built) · 1.2.2 Tokens (M2.0, built) · 1.2.3 Primitives (M2.0, built) · 1.2.4 Components (M2.0, built) · 1.2.5 Motion (M2.0, built) · 1.2.6 Lab tools (none, LAB)] · 1.3 Screens (M2.0, built (part)) [1.3.1 Actions (M2.0, built) · 1.3.2 Start and first run (M2a, planned) · 1.3.3 Settings and You (M2.0 · M2, built (part)) · 1.3.4 Main AR screen (M2, planned) · 1.3.6 Explore and Today's city (M2 · M9, planned) · 1.3.7 Find (M10, built (part))] · 1.4 Sound and haptics (M2, built (part)) · 1.5 Policy (M2, built (part)) · 1.6 On every wall (M14, later) · 1.7 Feedback (M2 · M13, built) · 1.8 Together (M8, planned) · 1.9 After the visit (M11, planned) [1.9.1 What next? (M11, planned) · 1.9.2 Capture and share (M11, planned) · 1.9.3 Album (M11, planned)]
 - **2 · Marker Config**: 2.1 Categories (M3, built) · 2.2 Hierarchy Levels (M3, built (part)) · 2.3 Labels and tags (M3, built (part)) · 2.4 Markers (M3, built (part)) · 2.5 Orientation · LOD · Zoom · Displacement (M3, built) · 2.7 On tap (M3, planned)
 - **3 · Places**: 3.1 The wall (M3, built (part)) [3.1.1 Identity and theme (M3, planned) · 3.1.2 Tracking (M3, planned) · 3.1.3 Standing (M3, planned) · 3.1.4 The wall's time (M4, built) · 3.1.5 On the wall (M3, planned) · 3.1.6 Questions (M7, planned) · 3.1.7 Georeference (M9, planned)] · 3.2 A zone (M3, planned) · 3.3 A POI (M3, built (part)) [3.3.1 Identity (M3, planned) · 3.3.2 Position and shape (M3, planned) · 3.3.3 Marker look (M3, planned) · 3.3.4 Media (M3, planned) · 3.3.5 On the wall (M3, planned) · 3.3.6 Card (M3 · M6 · M12, planned) · 3.3.7 Guide script (M5, planned)]
 - **4 · Detail Card**: 4.1 Card (M1 · M12, built (part)) · 4.2 Sections (M1 · M12, built) · 4.3 Blocks (M1 · M12, built (part)) · 4.4 Motion and card effects (M12, planned) · 4.5 Templates (M1 · M12, built (part)) · 4.6 Card Controls (M1 · M2.0 · M12, built) · 4.7 See it as (M12, planned) · 4.8 Test (none, LAB)
@@ -174,7 +174,7 @@ How an edit is kept and undone, and which wall is open.
 
 Five dimensions, fixed, in this order; every Editor edit lands in the cell of the bar's options (§1.4). The bar is Editor state, never saved with the wall; it opens on the visitor's defaults.
 
-- **Scope:** Editor · **Owner:** The Editor (POI Editor) · **Status:** decided · **Block:** M2a2 · **Shown:** planned
+- **Scope:** Editor · **Owner:** The Editor (POI Editor) · **Status:** decided · **Block:** M2a2 · **Shown:** built
 - **Data:** `ui.scopeSettings`, `ui.scopeFill`, `ui.wordOther`, `ui.scopeHold`, `P.profile`
 - **Parts, in order:** `tools:scope` The scope bar (Lab: `editor/kit.js`)
 - **Unity:** a toolbar on the POI Editor window; its preferences in EditorPrefs; ScopeDimensions asset; ProfileValues service
@@ -339,7 +339,7 @@ The theme Unity holds (Theme.default) and the profiles a visitor picks: every sc
 
 Definition rows, never scoped by the bar ("Defines every audience"). What an audience or a depth changes elsewhere is that field's own cells, at its home (§1.4).
 
-- **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** M2a2 · **Shown:** planned
+- **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** M2a2 · **Shown:** built
 - **Data:** `D.app.audiences`, `D.app.times`, `D.app.depth`, `D.app.defaultAudience`, `D.app.defaultLength`
 - **Parts, in order:** `ap:prof` Profiles · `ap:defaults` The visitor's defaults · `s8look` Audience · `ap:time` Depth
 - **Unity:** AudienceSettings, TimeSettings (ScopeDimensions' owners), each option's Traits record; config.json app settings
@@ -351,14 +351,14 @@ Definition rows, never scoped by the bar ("Defines every audience"). What an aud
 | **The visitor's defaults** | decided |  | `ap:defaults` | Each dimension's option the phone starts on, marked on the scope bar; a change moves the preview onto it. |
 | › Style · Mode → app.design-system | decided | `D.app.theme.style` | `ap:defaults` | References to 1.2 › Theme and mode, their home. |
 | › Language → words.languages | decided |  | `ap:defaults` | Reference: the language a visitor opens in is the wall's own (8.1 Languages › Opens in), its home. |
-| › Audience | decided | `D.app.defaultAudience` | `ap:defaults` | Expert (the default) · Fun. *options Expert · Fun; default "expert".* |
-| › Depth | decided | `D.app.defaultLength` | `ap:defaults` | Quick · Normal · Deep. *options Quick · Normal · Deep; default "classic".* |
-| The audiences (list) | decided | `D.app.audiences` | `s8look` | Expert (12+, the default) and Fun (7-11): each one's name, Shown as (every language) and age band. An audience changes only content, never the design, never the style or the depth. *default null.* *Note: Object keyed by audience id (expert, fun): mascotLife, traits. Name and Shown-as words are D.words.tx.aud_<id> (language cell).* |
+| › Audience | decided | `D.app.defaultAudience` | `ap:defaults` | Expert (the default) · Fun. *field app.profiles:default_audience; source Profiles.Audiences; default "expert".* |
+| › Depth | decided | `D.app.defaultLength` | `ap:defaults` | Quick · Normal · Deep. *field app.profiles:default_length; source Profiles.Depths; default "normal".* |
+| The audiences (list) | decided | `D.app.audiences` | `s8look` | Expert (12+, the default) and Fun (7-11): each one's name, Shown as (every language) and age band. An audience changes only content, never the design, never the style or the depth. *field app.profiles:audiences; default null.* *Note: Object keyed by audience id (expert, fun): mascotLife, traits. Name and Shown-as words are D.words.tx.aud_<id> (language cell).* |
 | › **Audience traits** | decided |  | `s8look` | Each audience's traits, content only: Play first, Time in plain words, Distances (metres · steps), Rewards (a score · stamps). Behaviour reads a trait (audTrait), never the audience's name, so a third audience needs no code. |
-| › › Play first | decided | `D.app.audiences.*.traits.playFirst` | `s8look` | Trait of each audience, content only. *options Yes · No; default false.* |
-| › › Time in plain words | decided | `D.app.audiences.*.traits.plainTime` | `s8look` | Trait of each audience, content only. *options Yes · No; default false.* |
-| › › Distances | decided | `D.app.audiences.*.traits.distance` | `s8look` | Trait of each audience, content only. *options Metres · Steps; default "metres".* |
-| › › Rewards | decided | `D.app.audiences.*.traits.rewards` | `s8look` | Trait of each audience, content only. *options A score · Stamps; default "score".* |
+| › › Play first | decided | `D.app.audiences.*.traits.playFirst` | `s8look` | Trait of each audience, content only. *field app.profiles:audiences.*.traits.play_first; options Yes · No; default false.* |
+| › › Time in plain words | decided | `D.app.audiences.*.traits.plainTime` | `s8look` | Trait of each audience, content only. *field app.profiles:audiences.*.traits.plain_time; options Yes · No; default false.* |
+| › › Distances | decided | `D.app.audiences.*.traits.distance` | `s8look` | Trait of each audience, content only. *field app.profiles:audiences.*.traits.distance; options Metres · Steps; default "metres".* |
+| › › Rewards | decided | `D.app.audiences.*.traits.rewards` | `s8look` | Trait of each audience, content only. *field app.profiles:audiences.*.traits.rewards; options A score · Stamps; default "score".* |
 | **Depth** | decided | `D.app.depth` | `ap:time` | Quick · Normal · Deep (PT Rápida · Normal · Aprofundada): how much of each place is told. *Note: The Lab's data key for Normal is `classic`; Unity's enum is Normal (P16).* |
 | › **Shown as** | decided |  | `ap:time` | Each depth's visitor name, every language. |
 | › › Quick, shown as (Aa) | decided | `D.words.tx.length_quick` | `ap:time` | The visitor's name for the Quick depth, every language. *cell language; default null.* *Note: Lab has no Editor row named Shown as; names live in the word table. Cell: language.* |
@@ -366,13 +366,13 @@ Definition rows, never scoped by the bar ("Defines every audience"). What an aud
 | › › Deep, shown as (Aa) | decided | `D.words.tx.length_deep` | `ap:time` | The visitor's name for the Deep depth, every language. *cell language; default null.* |
 | › Tells (read only) | decided |  | `ap:time` | Passive: Quick tells importance 1-3, Normal 1-6, Deep all (the importance tags, §1.4). |
 | › **Places** | decided |  | `ap:time` | A hierarchy rank per level: which places show at each depth. |
-| › › Places | decided | `D.app.times.*.places` | `ap:time` | The highest hierarchy rank whose places show at each depth (0 = every level). *range 0-10; default 0.* |
+| › › Places | decided | `D.app.times.*.places` | `ap:time` | The highest hierarchy rank whose places show at each depth (0 = every level). *field app.profiles:depths.*.places; range 0-10; default 0.* |
 | › **Prepared beyond** | decided |  | `ap:time` | +1 level and +2 importances by default: prepared places show as quieter markers with no name; each further tap on the card's More opens as many importances more. |
-| › › Prepared beyond, levels | decided | `D.app.depth.extraLevels` | `ap:time` | How many more hierarchy levels of places than the depth asks for show as quieter markers. *range 0-3; default 1.* |
-| › › Prepared beyond, importance | decided | `D.app.depth.extraImp` | `ap:time` | How many more importances than the depth tells stay one tap away on a card. *range 0-4; default 2.* |
+| › › Prepared beyond, levels | decided | `D.app.depth.extraLevels` | `ap:time` | How many more hierarchy levels of places than the depth asks for show as quieter markers. *field app.profiles:depth.extra_levels; range 0-3; default 1.* |
+| › › Prepared beyond, importance | decided | `D.app.depth.extraImp` | `ap:time` | How many more importances than the depth tells stay one tap away on a card. *field app.profiles:depth.extra_imp; range 0-4; default 2.* |
 | › **Traits** | decided |  |  | Each Depth level's traits, content only: Asides (a story's callback and its end's question: Quick tells none) and A wall scene plays on (the whole wall · its place's region: Quick's). Behaviour reads a trait (depthTrait), never the level's name. |
-| › › Asides | decided | `D.app.times.*.traits.asides` |  | Whether a story tells its callback and the end's question at this depth. *options Told · None; default true.* |
-| › › A wall scene plays on | decided | `D.app.times.*.traits.scenes` |  | Where a wall scene plays at this depth. *options The whole wall · Its place's region; default "wall".* |
+| › › Asides | decided | `D.app.times.*.traits.asides` |  | Whether a story tells its callback and the end's question at this depth. *field app.profiles:depths.*.traits.asides; options Told · None; default true.* |
+| › › A wall scene plays on | decided | `D.app.times.*.traits.scenes` |  | Where a wall scene plays at this depth. *field app.profiles:depths.*.traits.scenes; options The whole wall · Its place's region; default "wall".* |
 
 #### 1.2 · Design system [D]
 
@@ -401,7 +401,7 @@ Every knob is a design cell (Style · Mode); a wall's own pick is 3.1.1 › Them
 |---|---|---|---|---|
 | Styles (list) | decided | `D.theme.knobs` | `ap:look` | Premium · Playful, declared in the ThemeAsset (a style needs its fonts, frames and contrast tests): each style's own knob options, fonts and frames, read only. |
 | Style a visitor starts on | decided | `D.app.theme.style` | `ap:look` | Premium · Playful; a wall's own start is 3.1.1 › Theme. It varies by nothing. *field app.design:theme.style; source ThemeTable.Styles.* |
-| Mode a visitor starts on | decided | `D.app.theme.mode` | `ap:look` | Light · Dark · Follow the phone. It varies by nothing. *field card:default_mode; source ThemeTable.Modes.* |
+| Mode a visitor starts on | decided | `D.app.theme.mode` | `ap:look` | Light · Dark · Follow the phone. It varies by nothing. *field app.design:theme.mode; source ThemeTable.Modes.* |
 | Bright light | decided | `D.app.brightLight.mode` | `ap:look` | Auto · Off: outdoors in sun, past its threshold (the camera frame's mean brightness: AR Foundation light estimation) the glass and the chips turn near solid and the wall labels' contact shadow stronger, in every look; tokens only (the sun state). Off: the look's own glass. *field app.design:bright_light.mode; options Auto · Off; default "auto".* |
 | Accent | decided | `D.app.theme.accent` | `ap:look` | Heritage · Azulejo · Terracotta · Garden · Cobalt, each measured 7:1. A design cell (Style · Mode). *source ThemeTable.Knob; cell style-mode.* |
 | Roundness | decided | `D.app.theme.roundness` | `ap:look` | Sharp · Soft · Round: the radius steps. A design cell (Style · Mode). *source ThemeTable.Knob; cell style-mode.* |

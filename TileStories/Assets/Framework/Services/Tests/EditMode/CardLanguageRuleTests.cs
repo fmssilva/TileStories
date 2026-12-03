@@ -148,40 +148,5 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("Um fosso de agua.", glossary.Definition("moat"));
             Assert.AreEqual("Um fosso de agua.", new CardGlossary(entries, "en", "en").Definition("moat"), "pt-only on an English card");
         }
-
-        // ---- the visitor's pick lives in the card's state, per wall
-
-        [Test]
-        public void TheVisitorsLanguage_IsRemembered_PerWall_AndForgottenByTheReset()
-        {
-            var store = new MemoryCardStateStore();
-            var wall = new CardLocalState(store, "living_room");
-            Assert.AreEqual("", wall.Language(), "never picked");
-            wall.SetLanguage("pt");
-            Assert.AreEqual("pt", new CardLocalState(store, "living_room").Language(), "a new object over the same store reads it back");
-            Assert.AreEqual("", new CardLocalState(store, "chafariz").Language(), "another wall keeps its own");
-            Assert.AreEqual(1, wall.ResetAll(), "the reset forgets exactly the entry written");
-            Assert.AreEqual("", wall.Language());
-        }
-
-        [Test]
-        public void ABlankLanguage_ForgetsThePick()
-        {
-            var wall = new CardLocalState(new MemoryCardStateStore(), "living_room");
-            wall.SetLanguage("pt");
-            wall.SetLanguage(" ");
-            Assert.AreEqual("", wall.Language());
-        }
-
-        [Test]
-        public void ThePick_DoesNotClashWithAnAnswerOrAVote()
-        {
-            var wall = new CardLocalState(new MemoryCardStateStore(), "living_room");
-            wall.SetLanguage("pt");
-            wall.SetAnswer("lamp", "block_1", 0, 2);
-            Assert.AreEqual("pt", wall.Language());
-            Assert.AreEqual(2, wall.Answer("lamp", "block_1", 0));
-            Assert.AreEqual(2, wall.ResetAll(), "both entries were indexed");
-        }
     }
 }

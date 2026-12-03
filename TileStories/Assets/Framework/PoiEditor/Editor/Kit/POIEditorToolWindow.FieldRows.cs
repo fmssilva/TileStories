@@ -69,7 +69,9 @@ namespace TileStories.Editor
             return value;
         }
 
-        internal static string DrawPopupField(string label, string current, string[] options, string[] labels, string helpText = "", float extraIndentPixels = 0f)
+        // helpTitle: the (i)'s title when the label carries a mark beyond the row's name
+        internal static string DrawPopupField(string label, string current, string[] options, string[] labels, string helpText = "", float extraIndentPixels = 0f,
+            string helpTitle = null)
         {
             DrawEditorRow(out float rowWidth, out _, extraIndentPixels);
             int idx = Array.IndexOf(options, current);
@@ -77,9 +79,9 @@ namespace TileStories.Editor
             using (new FieldLabelWidthCompensationScope(extraIndentPixels))
             {
                 idx = EditorGUILayout.Popup(label, idx, labels, GUILayout.Width(FieldWidth(rowWidth, helpText)), GUILayout.ExpandWidth(false));
-                ReportValueColumn(label);
+                ReportValueColumn(helpTitle ?? label);
             }
-            DrawRowHelp(label, helpText);
+            DrawRowHelp(helpTitle ?? label, helpText);
             EditorRowEnd();
             return idx >= 0 ? options[idx] : current;
         }
@@ -169,11 +171,16 @@ namespace TileStories.Editor
         }
 
         // A whole-number slider (counts)
-        internal static int DrawIntSliderField(string label, int value, int min, int max, string helpText = "", float extraIndentPixels = 0f)
+        // fitLabel: widen the label column to a name longer than it, so the name is never clipped (as a toggle row does)
+        internal static int DrawIntSliderField(string label, int value, int min, int max, string helpText = "", float extraIndentPixels = 0f, bool fitLabel = false)
         {
             DrawEditorRow(out float rowWidth, out _, extraIndentPixels);
             using (new FieldLabelWidthCompensationScope(extraIndentPixels))
+            {
+                float needed = EditorStyles.label.CalcSize(new GUIContent(label)).x + 6f;
+                if (fitLabel && EditorGUIUtility.labelWidth < needed) EditorGUIUtility.labelWidth = needed;
                 value = EditorGUILayout.IntSlider(label, value, min, max, GUILayout.Width(FieldWidth(rowWidth, helpText)), GUILayout.ExpandWidth(false));
+            }
             if (FieldRowRectProbe != null && Event.current.type == EventType.Repaint)
                 FieldRowRectProbe(label, GUILayoutUtility.GetLastRect());
             DrawRowHelp(label, helpText);

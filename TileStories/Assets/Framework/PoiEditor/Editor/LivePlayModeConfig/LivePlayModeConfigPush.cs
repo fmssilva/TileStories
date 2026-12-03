@@ -37,10 +37,16 @@ namespace TileStories.Editor
             return list;
         }
 
+        // The wall's documents of the push under way (the record families' records: no part of the config); an applier of a
+        // record family reads its record here. Null outside a push that carries them.
+        public static WallDocumentSet Records { get; internal set; }
+
         // Push the config to the running WallSession, if there is one (does nothing in Edit Mode); changedDocuments: the document
-        // keys the edit changed (null = unknown, every domain is checked)
-        public static void PushToRunningWall(WallConfigData authoringConfig, System.Collections.Generic.IEnumerable<string> changedDocuments = null)
+        // keys the edit changed (null = unknown, every domain is checked); documents: the wall's documents, for the record families
+        public static void PushToRunningWall(WallConfigData authoringConfig, System.Collections.Generic.IEnumerable<string> changedDocuments = null,
+            WallDocumentSet documents = null)
         {
+            Records = documents;
             if (!Application.isPlaying || authoringConfig == null) return;
 
             var session = UnityEngine.Object.FindFirstObjectByType<WallSession>();

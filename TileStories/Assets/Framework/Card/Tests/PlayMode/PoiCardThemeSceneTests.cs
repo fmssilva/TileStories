@@ -12,10 +12,11 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // Phase B of the two modes and the Aa button on the REAL LivingRoomScene (_3.3 P4.4b), with real input and an in-memory CardLocalState
-    // for the wall's own id (never the developer's PlayerPrefs): the app opens light by default; a real tap on Aa then on Dark re-colours
-    // every screen by its mode class WITHOUT rebuilding the card (the same views, the same stop, the same scroll); the pick is remembered
-    // and wins over the wall's Default Mode, which a live edit moves while no pick is saved.
+    // Phase B of the two modes and the Aa button on the REAL LivingRoomScene (_3.3 P4.4b), with real input and the test's own visitor
+    // store (never the developer's saved state): the app opens light by default; a real tap on Aa then on Dark re-colours every screen
+    // by its mode class WITHOUT rebuilding the card (the same views, the same stop, the same scroll); the pick is the visitor's
+    // profile's (one for the app) and wins over the mode a visitor starts on (app/design.json's theme.mode), which a live edit moves
+    // while no pick is saved; Follow the phone shows the device's own; the researcher's Adaptive Off ignores the pick.
     [Category("Card")]
     public class PoiCardThemeSceneTests : SearchSceneFixture
     {
@@ -88,15 +89,31 @@ namespace TileStories.Tests
             Assert.AreEqual(SheetStopRule.Stop.Full, Sheet.Stop, "and the stop");
             Assert.AreEqual(PoiCardSheetView.SettingsKey, Sheet.Overlay.OpenKey, "the settings stay open to show the change");
             Assert.IsTrue(dark.ClassListContains(CardVisitorSettingsView.ChosenClass), "Dark is marked now");
-            Assert.AreEqual(CardOptions.ModeDark, Card.State.Mode(), "the pick is remembered for this wall");
+            Assert.AreEqual(CardOptions.ModeDark, AppProfile.Service.Profile.mode, "the pick is the visitor's profile's mode");
+            Assert.AreEqual(CardOptions.ModeDark, DeviceStateStore.Current.TryGet(ProfileService.Key(ProfileService.Mode), out string kept) ? kept : "",
+                "kept in the profile slice of the visitor's store");
 
             // - a new card keeps the visitor's mode, and the pick wins over the wall's Default Mode
             Sheet.Overlay.Close();
             SelectionEventBus.Clear();
             yield return CardTestInput.Settle();
-            CardHost.Of(Session).CardSettings.default_mode = CardOptions.ModeLight;
+            StartOn(AppThemePicks.ModeLight);
             yield return OpenFull("painting");
             AssertEveryScreenIn(CardOptions.ModeDark);
+
+            // - New visitor: the pick goes with the profile, the app is back on the mode a visitor starts on
+            TileStories.AppShell.AppStudy.NewVisitor();
+            yield return CardTestInput.Settle();
+            Assert.IsFalse(DeviceStateStore.Current.TryGet(ProfileService.Key(ProfileService.Mode), out _), "New visitor cleared the pick");
+            AssertEveryScreenIn(CardOptions.ModeLight);
+        }
+
+        // Push the mode a visitor starts on, as the POI Editor's live push does (the design applier)
+        private void StartOn(string mode)
+        {
+            var copy = ConfigCopy();
+            copy.app_design.theme.mode = mode;
+            TileStories.AppShell.AppDesignHost.Apply(copy.app_design);
         }
 
         [Category("CardSmoke")]
@@ -107,11 +124,48 @@ namespace TileStories.Tests
             yield return OpenFull("lamp");
             foreach (string mode in new[] { CardOptions.ModeDark, CardOptions.ModeLight })
             {
-                var copy = ConfigCopy();
-                copy.card_settings.default_mode = mode;
-                CardHost.Of(Session).ApplyCardSettings(copy);
+                StartOn(mode);
                 yield return CardTestInput.Settle(0.3f);
                 AssertEveryScreenIn(mode);
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator FollowThePhone_ShowsTheDevicesMode_AndAdaptiveOff_IgnoresTheVisitorsPick()
+        {
+            yield return OpenFull("lamp");
+            var device = AppProfile.Device as StandInDeviceAppearance;
+            Assert.IsNotNull(device, "precondition: the Editor's stand-in device");
+            string deviceMode = device.Mode;
+            bool adaptive = AppMetrics.Session.Adaptation;
+            try
+            {
+                device.Mode = CardOptions.ModeDark;
+                StartOn(AppThemePicks.ModeFollow);
+                yield return CardTestInput.Settle(0.3f);
+                AssertEveryScreenIn(CardOptions.ModeDark);
+                device.Mode = CardOptions.ModeLight;
+                AppProfile.Service.Refresh();
+                yield return null;
+                AssertEveryScreenIn(CardOptions.ModeLight);
+
+                StartOn(AppThemePicks.ModeLight);
+                AppProfile.Service.Set(ProfileService.Mode, CardOptions.ModeDark, "settings");
+                yield return null;
+                AssertEveryScreenIn(CardOptions.ModeDark);
+                AppMetrics.Session.Adaptation = false;
+                yield return null;
+                AssertEveryScreenIn(CardOptions.ModeLight);
+                Assert.AreEqual(CardOptions.ModeDark, AppProfile.Service.Stored().mode, "the pick is stored, only ignored");
+                AppMetrics.Session.Adaptation = true;
+                yield return null;
+                AssertEveryScreenIn(CardOptions.ModeDark);
+            }
+            finally
+            {
+                device.Mode = deviceMode;
+                AppMetrics.Session.Adaptation = adaptive;
+                StartOn(AppThemePicks.ModeLight);
             }
         }
     }

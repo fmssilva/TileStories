@@ -206,7 +206,7 @@ namespace TileStories.Editor
                 Flag = Str(o, "flag"), Help = Str(o, "help"), Kind = Str(o, "kind"), Block = Str(o, "block"), Data = Str(o, "data"),
                 Field = Str(o, "field"), Source = Str(o, "source"), Cell = Str(o, "cell"), Shows = Str(o, "shows"), Default = Text(o.Get("default")),
             };
-            foreach (var option in Items(o, "options")) row.Options.Add(new Option(Str(option, "key"), Str(option, "name")));
+            foreach (var option in Items(o, "options")) row.Options.Add(new Option(Text(option.Get("key")), Str(option, "name")));
             if (o.Get("range") is JsonObject range)
                 row.Range = new Range { Min = Num(range, "min"), Max = Num(range, "max"), Step = Num(range, "step"), Unit = Str(range, "unit") };
             row.Rows.AddRange(Items(o, "rows").Select(r => ReadRow(r, row.Part)));
