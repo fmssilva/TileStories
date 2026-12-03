@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
+using TileStories.Data;
 using TileStories.Wall;
 using TileStories.WallTime;
 

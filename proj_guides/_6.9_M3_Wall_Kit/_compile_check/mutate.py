@@ -11,6 +11,8 @@ GEO, UNI, FAC = R + 'Geometry/WallShapeRule.cs', R + 'Units/WallUnits.cs', R + '
 SEC, ZON, COP = R + 'Sections/WallSectionRule.cs', R + 'Sections/WallZoneRule.cs', R + 'Copy/WallCopyRule.cs'
 ARS, LAW, TAP = R + 'Session/ArSessionRule.cs', R + 'Session/LookAwayRule.cs', R + 'OnTap/OnTapRule.cs'
 SPOT = R + 'OnTap/OnTapSpotRule.cs'
+# M3c (Lab L3f-L3h): the visitor's AR notices and the wall's welcome wait
+ARST, WWR = R + 'Session/ArStateRule.cs', R + 'Session/WallWelcomeRule.cs'
 COMP, ROUTE, ARC = R + 'OnTap/OnTapComposeRule.cs', R + 'OnTap/OnTapRouteRule.cs', R + 'OnTap/OnTapArcRule.cs'
 FACE, IDLE, GUARD = R + 'OnTap/OnTapFacingRule.cs', R + 'OnTap/OnTapIdleRule.cs', R + 'WallLife/EffectGuardRule.cs'
 # M3-0 (Lab L3b-L3e): the bunch, the ramp, the depth, the crop, the row and the exit; the composer's records
@@ -347,6 +349,42 @@ M = [
     ('D21 the next run before this one ends', WLD, 'r.Next = now + u.RunS + Rand(random, u.EveryMinS, u.EveryMaxS);', 'r.Next = now + Rand(random, u.EveryMinS, u.EveryMaxS);'),
     ('D22 a fire for a use the wall lacks', WLD, 'if (uses == null || !uses.Any(u => u.Id == id)) return false;', 'if (uses == null) return false;'),
     ('D24 a fired repaint shown at once', WLD, 'st.Env = rp > 0 ? Math.Max(0, Math.Min(1, Math.Min(tq / rp, (rl - tq) / Math.Min(rp, 0.6)))) : 1;', 'st.Env = 1;'),
+    # The visitor's AR notices (ar-states.js, rounds L3f-L3g) and the wall's welcome wait (wall-welcome.js wlReady)
+    ('AS1 LAB: Wall found never plays', ARST, 'if (Math.Round((nowS - mem.LockAtS) * 1000, 6) < rules.LockMs) return ArNotice.Found;', 'if (false) return ArNotice.Found;'),
+    ('AS2 LAB: every return to tracking is a lock', ARST, 'bool lock_ = dev == ArDevice.Tracking && (prev.Dev == ArDevice.Finding || prev.Dev == ArDevice.NoWall || prev.Dev == ArDevice.Reloc);', 'bool lock_ = dev == ArDevice.Tracking;'),
+    ('AS3 LAB L3g: no camera yet is not a notice', ARST, 'if (!inp.CamAllowed) return ArNotice.NoCam;', ''),
+    ('AS4 a phone without AR shows the device', ARST, 'if (inp.NoAr) return ArNotice.Flat;', ''),
+    ('AS5 a step back is never shown', ARST, 'if (inp.Close) return ArNotice.Close;', ''),
+    ('AS6 pointed away is nothing', ARST, 'return inp.WallAway ? ArNotice.Away : ArNotice.None;', 'return ArNotice.None;'),
+    ('AS7 the camera off is ignored', ARST, 'if (mem.Dev == ArDevice.CamOff) return ArNotice.CamOff;', ''),
+    ('AS8 another screen shows the notice', ARST, 'if (!inp.CameraScreen) return ArNotice.None;', ''),
+    ('AS9 LAB: Too far shows the markers', ARST, 'n == ArNotice.Finding || n == ArNotice.Far ||', 'n == ArNotice.Finding ||'),
+    ('AS10 LAB: a lost wall keeps its markers', ARST, '(n == ArNotice.NoWall && forS >= rules.LostFadeS)', '(false)'),
+    ('AS11 LAB: finding it again is not ghosted', ARST, 'return n == ArNotice.Reloc ? ArContent.Ghost : ArContent.Shown;', 'return ArContent.Shown;'),
+    ('AS12 LAB: the words ignore their delay', ARST, 'if (d.Words == ArWords.After && forS < DelayS(d.After, rules)) return none;', ''),
+    ('AS13 the hints switch silences the camera off', ARST, 'if (n != ArNotice.CamOff && !hintsOn) return none;', 'if (!hintsOn) return none;'),
+    ('AS14 a second mark over the camera panel', ARST, 'if (n == ArNotice.NoCam && pagesOpen) return none;', ''),
+    ('AS15 LAB L3g: any answer starts the session', ARST, '(trigger == ArStartTrigger.Allow || trigger == ArStartTrigger.SettingsBack) && camAllowed && !noAr;', 'trigger != ArStartTrigger.TurnOn && !noAr;'),
+    ('AS16 the session starts on a phone without AR', ARST, '&& camAllowed && !noAr;', '&& camAllowed;'),
+    ('AS17 the lock before 1.8 s', ARST, 'Math.Round((nowS - mem.SinceS) * 1000, 6) < rules.StartMs) return mem;', 'Math.Round((nowS - mem.SinceS) * 1000, 6) < 0) return mem;'),
+    ('AS18 the start timer overrides the device', ARST, 'if (mem.Dev != ArDevice.Finding || Math.Round', 'if (Math.Round'),
+    ('AS19 too few features alone is Too far', ARST, 'reason == LimitedReason.InsufficientFeatures && planeFar ? ArDevice.Far', 'reason == LimitedReason.InsufficientFeatures ? ArDevice.Far'),
+    ('AS20 the background is tracking', ARST, 'case ArSessionState.Background: return ArDevice.Reloc;', 'case ArSessionState.Background: return ArDevice.Tracking;'),
+    ('AS21 the camera gone is outranked', ARST, 'if (cameraUnavailable) return ArDevice.CamOff;', ''),
+    ('AS22 the pointed-away hint holds unprompted', ARST, 'n != ArNotice.None && n != ArNotice.Away && n != ArNotice.Flat && Hinting(h)', 'n != ArNotice.None && Hinting(h)'),
+    ('AS23 the flat wall has no floor', ARST, 'rules.FlatMin * screenH / (wallH * c)', '0 * screenH / (wallH * c)'),
+    ('AS24 every frame restarts the time in the state', ARST, 'if (dev == prev.Dev && !restart) return prev;', ''),
+    ('AS25 a second start does not restart', ARST, 'Report(mem, ArDevice.Finding, nowS, true)', 'Report(mem, ArDevice.Finding, nowS)'),
+    ('AS26 the camera off is not a warning', ARST, 'Action = "ar_camoff_on", Tone = ArTone.Warn, ', 'Action = "ar_camoff_on", '),
+    ('AS27 Limited with no reason is Too dark', ARST, ': ArDevice.Fast;\n                default', ': ArDevice.Dark;\n                default'),
+    ('WW1 the welcome ignores Wall found', WWR, 'f.Notice == ArNotice.Finding || f.Notice == ArNotice.Found || f.Notice == ArNotice.Reloc', 'f.Notice == ArNotice.Finding || f.Notice == ArNotice.Reloc'),
+    ('WW2 the welcome ignores Finding the wall', WWR, 'f.Notice == ArNotice.Finding || f.Notice == ArNotice.Found || f.Notice == ArNotice.Reloc', 'f.Notice == ArNotice.Found || f.Notice == ArNotice.Reloc'),
+    ('WW3 the welcome ignores Finding it again', WWR, 'f.Notice == ArNotice.Finding || f.Notice == ArNotice.Found || f.Notice == ArNotice.Reloc', 'f.Notice == ArNotice.Finding || f.Notice == ArNotice.Found'),
+    ('WW4 the welcome waits for the flat wall', WWR, 'f.Notice == ArNotice.Found || f.Notice == ArNotice.Reloc) return', 'f.Notice == ArNotice.Found || f.Notice == ArNotice.Reloc || f.Notice == ArNotice.NoCam) return'),
+    ('WW5 the welcome over the first pages', WWR, 'if (f.FirstPagesOpen) return "the first pages are open";', ''),
+    ('WW6 the welcome with the wall out of view', WWR, 'if (f.WallAway) return "the wall is out of view";', ''),
+    ('WW7 the wake ignores Reduce Motion', WWR, 'motionPlays ? WakeS : WakeReducedS', 'WakeS'),
+    ('WW8 the welcome over a route offer', WWR, 'if (f.OfferShown) return "a route\'s offer shows";', ''),
 ]
 
 

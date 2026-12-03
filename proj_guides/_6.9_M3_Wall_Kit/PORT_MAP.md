@@ -321,3 +321,38 @@ The Lab has no device tiers (its frame time is faked by `ds_frameguard`); the ru
 - **No option works:** the part keeps the wanted value and is unused, as the Lab (`NoOptionWorks_*`); the fallback chain is gone.
 - **`TapScrim.Met`.** The Lab keeps Max silently when no alpha reaches 4.8:1; the kit reports it so the importer names it.
 - **The bunch's measures are the view's.** The Lab reads its items' offsets from the page; the kit takes them as `TapBunchItem`s (the export plants the same boxes on a fake page).
+
+
+## 13 · `src/world/ar-states.js`, `world/wall-welcome.js`'s wait and `guidance/service.js`'s camera actions → `Rules/Session/ArStateRule.cs`, `WallWelcomeRule.cs` (M3c, 2026-12-03, from the committed Lab `85466ee`; rounds L3f, L3g, L3h)
+
+The Lab's AR layer sits over §6's `ArSessionRule` (the six states of the wall's session). `ArStateRule` is the visitor's view of it: one notice, its words, its scan frame, what the markers do. Unity's `ArSessionRule` and `SessionRecords.cs` are unchanged; every file below is new.
+
+| Lab | C# |
+|---|---|
+| `AR_RULES` (`find_words_s` 3, `lost_fade_s` 1, `again_words_s` 4, `lock_ms` 700, `flat_min` 0.45, `start_ms` 1800) | `ArStateRules` (`FindWordsS`, `LostFadeS`, `AgainWordsS`, `LockMs`, `FlatMin`, `StartMs`) |
+| `AR_STATES` (12 rows: finding, found, away, dark, fast, far, close, nowall, reloc, flat, camoff, nocam) | `ArStateRule.Defs` → `ArStateDef` (`Notice`, `Words`, `After`, `Visual`, `Markers`, `Icon`, `Title`, `Line`, `Action`, `Tone`, `Unity`, plus the kit's `Trigger` and `Exit`); `Def`, `Label`, `DelayS` |
+| `AR_DEVS`, `LAB.ar {dev, t0, lockAt}` | `ArDevice`, `ArStateMemory {Dev, SinceS, LockAtS}` |
+| `arSet(dev)` (a lock after Finding, Lost or Relocalising plays Wall found) | `Report(prev, dev, nowS)` (the same state again changes nothing: the host reports each frame) |
+| the device's reason (`ARSession.notTrackingReason`) → the Lab's menu states | `DeviceOf(session state, LimitedReason, cameraUnavailable, planeFar)` (decided: Limited with no reason is Moving fast; Too far needs few features and the plane past its reach; the background reads Relocalising) |
+| `arNow()` | `Now(ArStateInput, memory, nowS, rules)` → `ArNotice` (the Lab's order: no camera on this screen, no permission, camera off, no AR, the device, the lock's 700 ms, a step back, pointed away) |
+| `arFlat()` | `IsFlat(notice)` |
+| `arContent()` | `Content(notice, forS)` → `ArContent` (Hidden: finding, far, lost past 1 s; Ghost: relocalising) |
+| `arHintHtml()`, `arHinting()`, `on("unprompted.busy")` | `Hint(notice, forS, hintsOn, pagesOpen)` → `ArHint` (words or a mark: `Kind`, `Icon`, `Title`, `Line`, `Action`, `Tone`, `Wide`), `Hinting`, `HoldsUnprompted` |
+| `arStartSession()`; its two call sites in `gdCamAnswer` (Allow) and `gdCamBack` (back from Settings with the camera allowed) | `StartsAt(ArStartTrigger, camAllowed, noAr)`, `Start(...)` (Finding), `FindingDone(memory, nowS)` (the Lab's 1.8 s stand-in for the device's lock: Editor and dev wall only) |
+| `gdCamLater` (Continue without camera), `gdCamOffGo` (refused, Continue with the photo), `gdCamAgain` (Turn on the camera: the panel again), `gdCamAsk`, `gdCamRetry` | start nothing (`ArStartTrigger.ContinueWithout`, `RefusedContinue`, `PanelAgain`): the notice is No camera yet (the flat wall, a mark, Turn on the camera) until Allow |
+| `arFitZoom`, `cam.zoomRange` (the flat wall's whole-wall zoom, floor 45 % of the screen's height, up to 3.2) | `FitZoom(screenW, screenH, wallW, wallH)`, `FlatZoomMax` |
+| `wlReady()` | `WallWelcomeRule.Waiting(WelcomeFacts)` (the first blocker in the Lab's order, or null), `Ready`; Finding, Found and Finding it again keep the welcome waiting, the flat wall does not |
+| `WL_WAKE`, `wlWakeS()` | `WallWelcomeRule.WakeS` 4, `WakeSweep` 0.6, `WakeReducedS` 1.6, `Wake(motionPlays)` |
+| `wlEntry()`, `wlDoorsShow`'s guided / own answer | **the Services kit's, referenced and not copied**: `AppFlowRule.TakeEntry(visitor)`, then `AppFlowRule.WelcomeDoor(entry, hasRoute)` (guided with a route: tour door; own: look-around line; else the usual doors) |
+| `welcomeDoors` (route-plan.js: continue or tour, again, play, watch, look) | **Routes' (M7b)**, not this kit |
+| `wlBegin`, the wake's drawing (`world.drawUnder` / `drawOver`), `wlToast`, `wlDoorLabel`, the launch's `due` | **not ported**: the welcome's view and Timeline (WallWelcomeView) |
+| `arFrameHtml`, `arFrameBox`, `arFeed`, `arPaint`, the AR menu (`ptool.html`), `ar_states` scene | **not ported**: ScanFrameView, FlatWallView, ArStateHintView (the views) and the Lab's stand-in for the device |
+
+**Lab checks:** the `ar_states` console scene (the Preview strip's AR button through every state), test15q [flow] and test9l [camera] (the camera's panel, Allow then finding and the lock, Continue without camera and its mark) are scene flows; their pure kernels are all of the table above, checked against the Lab's own functions by `LabArExpected` (`_compile_check/export_lab_ar.js`).
+
+**Lab findings (none blocks):**
+1. A visit with the camera already allowed starts at `tracking` (`LAB.ar.dev`'s default), never Finding then Wall found: only an Allow or a return from Settings runs `arStartSession`. On a device the session always begins in Localising, so Unity plays Finding and Wall found at every launch, and the welcome waits for them. Recommended: keep (the device decides); the Lab could start in `finding` when the camera is allowed at launch to show it.
+2. `arSet` locks (Wall found) only from finding, nowall and reloc. A return from Too far (the markers were hidden: the wall was not localised) lights the markers again with no Wall found. Recommended: Too far to tracking is a lock too (one more state in `Report`'s lock set; the kit follows the Lab until the Lab changes).
+3. `arNow` puts No camera yet before Flat: on a phone without AR whose camera permission is not given, the mark is "Turn on the camera", which can only show the panel (the session never starts on that phone). Recommended: Flat before No camera yet when the phone has no AR.
+4. `arContent` hides the markers for Too far, while `ArSessionStep.ContentShown` (Limited) shows them: the kit's `Content` is the markers' answer and `ContentShown` stays the session's own; a test names the one place they differ.
+5. `AR_STATES.markers` says Too far "hidden" and Pointed away "off the screen": the Lab's text only; `arContent` is what the page does.

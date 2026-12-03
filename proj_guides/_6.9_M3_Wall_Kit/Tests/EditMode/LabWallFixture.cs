@@ -116,7 +116,7 @@ namespace TileStories.Editor.Tests
 
         public static readonly string[] UnreachableCalm = { "wl_ships", "wl_flow_sky", "wl_flow_river", "wl_lanterns", "wl_carriage", "wl_walkers" };
 
-        public static EffectUse Use(string id, string name, string look, string cue, string anchor = "", params TileStories.WallTime.TimeTag[] when) => new EffectUse
+        public static EffectUse Use(string id, string name, string look, string cue, string anchor = "", params TileStories.Data.TimeTag[] when) => new EffectUse
         {
             id = id, name = name, look = look, intensity = "normal", cue = cue, placement = new EffectPlacement { anchor = anchor }, when = when.ToList(),
         };
@@ -129,7 +129,7 @@ namespace TileStories.Editor.Tests
             Use("ow3", "The sky breathes", "wl_flow_sky", "view", "the sky row"),
             Use("ow4", "The carriage", "wl_carriage", "view", "the quay at the left", Years(to: "1755")),
             Use("ow_lanterns", "Lanterns on the ships", "wl_lanterns", "time", "the ships and the quay", Years(to: "1755"),
-                new TileStories.WallTime.TimeTag { axis = "day", stops = new List<string> { "dusk", "night" } }),
+                new TileStories.Data.TimeTag { axis = "day", stops = new List<string> { "dusk", "night" } }),
             Use("ow_streets", "Today's streets", "ml_streets", "button", "the whole wall"),
         };
 
@@ -145,6 +145,6 @@ namespace TileStories.Editor.Tests
             Use("rp6", "The palace in colour", "wl_colour", "moment", "palace_front"),
         };
 
-        public static TileStories.WallTime.TimeTag Years(string from = "", string to = "") => new TileStories.WallTime.TimeTag { axis = "years", from = from, to = to };
+        public static TileStories.Data.TimeTag Years(string from = "", string to = "") => new TileStories.Data.TimeTag { axis = "years", from = from, to = to };
     }
 }

@@ -30,11 +30,21 @@ for f in "$FW"/System.*.dll "$FW"/Microsoft.*.dll "$FW"/mscorlib.dll "$FW"/netst
   REFS+=("-r:$(cygpath -w "$f")")
 done
 DEPS="$OUT/DepKits.dll"
-if [ ! -f "$DEPS" ]; then
+# The WallTime kit's data records (Runtime/Data/*.cs) are `namespace TileStories.WallTime` in the kit but live in Unity's
+# TileStories.Data (the Data assembly), and its rules `using TileStories.Data`. The dependency build stages the kit the way Unity has
+# it, so a Wall kit file that names a WallTime data type by the old namespace fails here as it would in Unity (stamp: dep.ns2).
+WTU="$OUT/wt_unity"
+if [ ! -f "$DEPS" ] || [ ! -f "$OUT/dep.ns2" ]; then
+  rm -rf "$WTU" "$DEPS" "$OUT/dep.ns2"; mkdir -p "$WTU"; cp -r "$WT/Runtime/." "$WTU/"
+  for f in "$WTU"/Data/*.cs; do sed -i 's/^namespace TileStories\.WallTime/namespace TileStories.Data/' "$f"; done
+  while IFS= read -r f; do
+    if grep -q '^namespace TileStories\.WallTime' "$f"; then sed -i '1i using TileStories.Data;' "$f"; fi
+  done < <(find "$WTU" -name '*.cs')
   DSRC=()
-  while IFS= read -r f; do DSRC+=("$(cygpath -w "$f")"); done < <(find "$M2/Runtime" "$WT/Runtime" "$DS/Runtime" -name '*.cs')
+  while IFS= read -r f; do DSRC+=("$(cygpath -w "$f")"); done < <(find "$M2/Runtime" "$WTU" "$DS/Runtime" -name '*.cs')
   csc_rsp "$OUT/deps.rsp" -nologo -langversion:9.0 -nullable:disable -warn:4 -target:library "-out:$(cygpath -w "$DEPS")" \
     -nostdlib+ "${REFS[@]}" "${DSRC[@]}"
+  : > "$OUT/dep.ns2"
 fi
 SRC=()
 while IFS= read -r f; do SRC+=("$(cygpath -w "$f")"); done < <(find "$KIT/Runtime" "$KIT/Tests" -name '*.cs'; echo "$DS/Tests/EditMode/LabActionsFixture.cs"; echo "$KIT/_compile_check/Runner.cs")
