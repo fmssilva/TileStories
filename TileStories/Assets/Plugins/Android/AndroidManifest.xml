@@ -12,6 +12,8 @@
 			</intent-filter>
 			<meta-data android:name="unityplayer.UnityActivity" android:value="true" />
 		</activity>
+		<!-- The study's session files, read-only, for the share sheet (Export sessions): see SessionFileProvider.java -->
+		<provider android:name="pt.tilestories.sessions.SessionFileProvider" android:authorities="${applicationId}.sessions" android:exported="false" android:grantUriPermissions="true" />
 	</application>
 	<uses-permission android:name="android.permission.INTERNET" />
 	<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
