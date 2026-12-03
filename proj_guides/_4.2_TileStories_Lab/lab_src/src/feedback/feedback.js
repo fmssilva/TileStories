@@ -93,7 +93,7 @@ function fbPrivacyOpen(on){ui.fbx.privacy=!!on;fbPrivacyDraw()}
 on("settings.help",function(k){if(k==="privacy")fbPrivacyOpen(true)});
 ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-fbprivacy]");if(!t)return;e.preventDefault();e.stopPropagation();var k=t.dataset.fbprivacy;
   if(k==="open")fbPrivacyOpen(true);else if(k==="close")fbPrivacyOpen(false);
-  else{var was=P.fb.consent;if(k==="yes"&&was!=="yes"){fbConsent("yes")}else if(k==="no"){P.fb.consent="no";emit("fb.consent","no")}fbPrivacyDraw()}},true);
+  else{var was=P.fb.consent;if(k==="yes"&&was!=="yes"){if(P.fb.who==="guardian + assent"){ui.fbx.privacy=false;fbPrivacyDraw();ui.fbx.consent=true;fbConsent("child");return}fbConsent("yes")}else if(k==="no"){P.fb.consent="no";emit("fb.consent","no")}fbPrivacyDraw()}},true);
 /* the answer: Yes starts the visit's anonymous id, its session and its variants; No keeps everything off for the visit */
 function fbConsent(v){if(v==="child"||v==="guardian"){ui.fbx.step=v==="child"?"guardian":"assent";fbConsentDraw();return}
   P.fb.who=v==="assent"?"guardian + assent":v==="yes"?"adult":"";if(v==="assent")v="yes";unpromptedAfter("consent",v==="yes"?"taken":"notnow");P.fb.consent=v;ui.fbx.consent=false;ui.fbx.step="";fbConsentDraw();if(v==="yes")fbStart();emit("fb.consent",v)}
@@ -157,4 +157,4 @@ rowDemos(function(key){if(key==="D.app.feedback.metrics"||/^D\.app\.feedback\.(s
 /* without a network (services/offline.js, round L2c): what is sent waits in the outbox */
 offlineFormDef("send",{name:"Messages, the opinion and the metrics",owner:"feedback/feedback.js",screens:["card","settings"],forms:{offline:"Wait on the phone, then go when the network is back",slow:"Wait on the phone, then go"}});
 /* the one unprompted manager's record(s) of this module (services/unprompted.js, round L2e) */
-unpromptedDef("consent",{cls:"ask",priority:90,pace:"once",once:true,el:".fb-consent",name:"The consent (once, after Start)",node:"1.7",unity:"ConsentView"});
+unpromptedDef("consent",{cls:"ask",priority:90,pace:"once",el:".fb-consent",name:"The consent (once, after Start)",node:"1.7",unity:"ConsentView"});

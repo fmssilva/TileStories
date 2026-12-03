@@ -34,10 +34,20 @@ function looksKnob(i,n,v){var p="D.effects.looks."+i+".o."+n,r=LOOKS_RANGE[n]||L
   return rowRo(k,Array.isArray(v)?"rgb("+v.join(", ")+")":effectValueWord(n,v),"A knob of this look, fixed in the Lab.")}
 /* a kind's body: its own looks in place, or each look a line to its home */
 function looksKind(kind){var k=EFFECT_KINDS[kind],own=LOOKS_OWN.indexOf(kind)>=0,home=edNode(k.home),pick=D.effects.picks[kind];
-  return(pick?rowRo("Default look",(effectLook(pick)||{name:pick}).name,"The look a new use starts with ("+(own?"here":"its home")+").") :"")+
+  return(kind==="wall life"?looksLifeKinds():"")+(pick?rowRo("Default look",(effectLook(pick)||{name:pick}).name,"The look a new use starts with ("+(own?"here":"its home")+").") :"")+
     k.looks().map(function(l){var i=D.effects.looks.indexOf(l),us=effectUsesOf(l.id).length;
       if(!own)return fo("lk:l:"+l.id,esc(l.name)+' <span class="sub">· used by '+us+'</span>',null,function(){return refRow("Its home",null,'data-gonode="'+esc(k.home)+'"',"Edit in "+(home?home.id+" "+home.title:k.home),"A look is edited at its one home; the Library shows it with its uses.")+looksDecl(l)+looksUses(l)},4);
       return fo("lk:l:"+l.id,esc(l.name)+' <span class="sub">· used by '+us+'</span>',null,function(){return Object.keys(l.o).map(function(n){return looksKnob(i,n,l.o[n])}).join("")+looksDecl(l)+looksUses(l)},4)}).join("")}
+/* round L3f (M3h): Wall Life's seven kinds (world/wall-life.js D.effects.lifeKinds), the list as its accordion: each row its part, where,
+   when and its form per device tier; open, the three tiers edited in place (one Undo step), where and when read only, its looks named */
+function looksLifeKinds(){var K=D.effects.lifeKinds||[],fw={full:"Full",still:"Still",off:"Off"};
+  return fo("lk:lifekinds",'The seven kinds <span class="sub">· where, when and each phone\'s budget</span>',null,function(){
+    return note("Each kind Wall Life draws, as one record: where it stands on the wall, when it plays, and how much of it a phone gets by its tier (Low, Mid, High: measured at the first start; Battery saver one step down). Full plays it, Still shows its still form, Off leaves it out. A look's cost still counts against the wall's budget (Places › The wall).")+
+      K.map(function(k,i){var p="D.effects.lifeKinds."+i,looks=effectLooks("wall life").filter(function(l){return l.o.part===k.part}).map(function(l){return l.name});
+        return fo("lk:lk:"+k.part,esc(k.name)+' <span class="sub">· '+esc(k.where)+' · '+esc(k.when)+' · Low '+fw[k.tiers.low]+' · Mid '+fw[k.tiers.mid]+' · High '+fw[k.tiers.high]+'</span>',null,function(){
+          return rowRo("Where",LIFE_WHERE[k.where],"Where this kind stands: what a use's anchor picks (Places › the POI › On the wall).")+rowRo("When",LIFE_WHEN[k.when],"When it plays (a use's cue may fire it as a moment instead).")+
+            LIFE_TIERS.map(function(t){return row({low:"On a Low phone",mid:"On a Mid phone",high:"On a High phone"}[t],pseg(p+".tiers."+t,LIFE_FORMS,["Full","Still","Off"]),"What a phone of this tier draws of this kind: Full, its still form, or nothing (the director skips it).")}).join("")+
+            rowRo("Its looks",looks.join(" · ")||"none yet","The Library's looks of this kind (above).")},4)}).join("")},4)}
 /* the foldout: every kind, its looks counted */
 function looksFoldout(){return fo("lk:looks","Looks by kind",null,function(){return note("Every look of this wall by its kind, each with the places that use it. A look is edited at its one home: Wall Life here, the others in their tab (Edit in its home ›). An edit reaches every use.")+
   Object.keys(EFFECT_KINDS).map(function(kind){var k=EFFECT_KINDS[kind],n=k.looks().length,home=edNode(k.home);
@@ -45,7 +55,12 @@ function looksFoldout(){return fo("lk:looks","Looks by kind",null,function(){ret
 on("edCard.html",function(h,part){return part==="library"?looksFoldout()+h:h});
 /* each own knob's demo: the wall, where a Wall Life look plays (its drawing comes with the wall, P4) */
 /* (80 → 100 %) a time of day look's knob: the wall at the stop that picks it, the time control open on its dial (world/time-day.js) */
+/* a kind's tier: the wall on a phone of that tier (LAB.deviceTier), the kind's use ringed where it plays */
+rowDemos(function(key){var m=/^D\.effects\.lifeKinds\.(\d+)\.tiers\.(low|mid|high)$/.exec(key);if(!m)return;var t=LIFE_TIERS.indexOf(m[2]);
+  return{wall:true,wait:0,act:function(){LAB.deviceTier=t;lifeReset();worldKick()},ring:"#wall"}});
 rowDemos(function(key){var m=/^D\.effects\.looks\.(\d+)\.o\./.exec(key);if(!m)return;var l=D.effects.looks[+m[1]];
   if(l&&l.kind==="time of day"&&typeof tdShowLook==="function")return{wall:true,wait:0,act:function(){tdShowLook(l.id)},ring:".tc-day|.tc"};return{wall:true,ring:"#wall"}});
 /* the self-test: an own knob changes what its look and the wall's uses resolve to (their drawing comes in P4) */
+/* (round L3f) a kind's tier changes what that tier's phone draws of every use of that kind: the forms per tier, per use */
+on("modelSig.sig",function(h){return sigWant(/D\.effects\.lifeKinds/)?h+"#lifetiers:"+[0,1,2].map(function(t){return lifeUses().map(function(o){var r=effectResolve(o.u);return r?o.u.id+"="+lifeTierForm(r.o.part,t):""}).join(",")}).join("|"):h});
 on("modelSig.sig",function(h){return sigWant(/D\.effects\./)?h+"#looks:"+JSON.stringify(LOOKS_OWN.map(function(k){return effectLooks(k).map(function(l){return effectResolve({look:l.id}).o})}).concat(D.wall.onWall.map(function(u){return effectResolve(u).o}))):h});

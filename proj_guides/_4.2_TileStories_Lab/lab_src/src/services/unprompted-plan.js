@@ -33,7 +33,7 @@ function unpromptedMay(rec,slot,st,now){slot=slot||{};st=st||{};if(!rec)return{o
   if(slot.answer&&rec.cls!=="answer")return{ok:false,why:"the visitor's own answer is open"};
   if(slot.showing&&slot.showing!==rec.id)return{ok:false,why:"one at a time: "+slot.showing+" shows"};
   if(slot.busy)return{ok:false,why:slot.busy};
-  if(rec.once&&st.done&&st.done[rec.id])return{ok:false,why:"once a visit"};
+  if(rec.pace==="once"&&st.done&&st.done[rec.id])return{ok:false,why:"once a visit"};
   if(rec.pace==="offer")return offerPace(st.offer,now,rec.kind);
   return{ok:true,why:""}}
 // Of the records due at once, the one that shows first (null: none may)

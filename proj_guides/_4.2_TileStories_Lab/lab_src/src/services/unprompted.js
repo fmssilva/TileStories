@@ -1,7 +1,7 @@
 /* The one manager of everything unprompted (round L2e; Unity: Services UnpromptedRegistry, filled by each domain's Registrations, and
    the slot's host in AppShell; the rules: services/unprompted-plan.js). Each owner registers its records here (unpromptedDef, at its
    module's end): {cls (safety, notice, answer, ask, offer, remark, tip), kind (an offer's: ask, ambient, look, show), priority (higher
-   first in its class), pace (offer, tips, state, own, once), once, el (its element on the phone: it holds the slot while drawn), name (the
+   first in its class), pace (offer, tips, state, own, once: once a visit, the one field), el (its element on the phone: it holds the slot while drawn), name (the
    Editor's), owner (its module), node (its Editor node), unity (its Unity owner)}.
    - A system notice enters and leaves through the dock (components/messages.js sysNotice): unpromptedNotice(id, on, mark); a mark (a
      compact one) never holds the slot.
@@ -23,7 +23,7 @@ function unpromptedList(){return Object.keys(UNPROMPTED).map(function(k){return 
 function unpromptedNow(){return typeof rtNow==="function"?rtNow():Date.now()}
 // Why the app is busy for any slot client now ("" when free)
 function unpromptedBusy(){if(G.gd&&G.gd.pages)return"the first pages run";if(G.utter)return"never over a sentence: the guide is speaking";
-  if(typeof wlOn==="function"&&wlOn())return"the welcome plays";if(ui.tap)return"On tap is open";return""}
+  if(typeof wlOn==="function"&&wlOn())return"the welcome plays";if(ui.tap)return"On tap is open";return firstAnswer("unprompted.busy")||""}
 // The one slot's client now: the record shown last while its element is drawn (a record with no element: until it folds), a guidance tip
 function unpromptedShowing(){var U=ui.unp,r=U.showing&&UNPROMPTED[U.showing],el=r&&r.el?ph.querySelector(r.el):null;
   /* drawn = present and laid out (a hidden container left in the page holds nothing) */

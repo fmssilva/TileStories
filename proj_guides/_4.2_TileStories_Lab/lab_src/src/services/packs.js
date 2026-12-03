@@ -90,4 +90,4 @@ BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.app\\.packs\\.(ess
 /* without a network (services/offline.js, round L2c): the visit pack's download follows the Wi-Fi rule */
 offlineFormDef("pack",{name:"The visit pack's download (Full)",owner:"services/packs.js",screens:["settings","start"],forms:{offline:"Waits for Wi-Fi",slow:"Waits for Wi-Fi",mobile:"Follows the Wi-Fi rule (1.5 › Packs and downloads)"}});
 /* the one unprompted manager's record(s) of this module (services/unprompted.js, round L2e) */
-unpromptedDef("pack.offer",{cls:"offer",priority:30,pace:"once",once:true,el:".pk-offer",name:"Take the visit with you? (once, after the consent, on Wi-Fi)",node:"5.5",unity:"PackOfferView"});
+unpromptedDef("pack.offer",{cls:"offer",priority:30,pace:"once",el:".pk-offer",name:"Take the visit with you? (once, after the consent, on Wi-Fi)",node:"5.5",unity:"PackOfferView"});

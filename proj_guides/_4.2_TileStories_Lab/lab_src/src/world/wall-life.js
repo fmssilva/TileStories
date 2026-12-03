@@ -21,6 +21,26 @@
    figure's sprite sheet) are world/wall-hosts.js's, each down the ladder (the file, its code twin, its still); the video and the flow
    loop in a loop slot, the layers and the sound stand (no slot). */
 
+/* round L3f (M3h): the seven kinds Wall Life draws, each a record Unity ports as data (WallLifeKindRecord, one list in the app's policy):
+   its part (the template), where it stands, when it plays (its trigger) and its budget by device tier: Full, Still (the look's still form)
+   or Off on a Low, Mid and High phone (LAB.deviceTier 0, 1, 2: Services' DeviceTierRule; Battery saver one step down), beside the look's
+   cost class against the wall's budget. Edited in place at Library › 5.2 › Looks by kind › Wall Life looks › The seven kinds
+   (editor/looks.js). The file-played parts (a video, a flow, depth layers, a sound) are world/wall-hosts.js's media ladder, not kinds. */
+var LIFE_WHERE={region:"a place's shape (its region) or a box on the wall",path:"a path along the wall (a place's line, or the use's own path)",band:"a band of the wall (a box; the roofs and sky by default)",points:"points on the wall, one light each",edge:"the screen's edge (left or right), over the wall"};
+var LIFE_WHEN={reveal:"once, when its place appears (the wipe), then held",loop:"a loop while in view (it takes a loop slot)",focus:"opens on its place's tap, closes with it",every:"every N to M seconds while in view (a loop slot a run)",stand:"there while in view (no slot)"};
+var LIFE_TIERS=["low","mid","high"],LIFE_FORMS=["full","still","off"];
+D.effects.lifeKinds=[
+  {part:"repaint",name:"Repaint",where:"region",when:"reveal",tiers:{low:"still",mid:"full",high:"full"}},
+  {part:"flat",name:"Flat animation",where:"region",when:"loop",tiers:{low:"still",mid:"full",high:"full"}},
+  {part:"hinged",name:"Hinged piece",where:"region",when:"focus",tiers:{low:"still",mid:"full",high:"full"}},
+  {part:"agent",name:"Agent on a path",where:"path",when:"every",tiers:{low:"off",mid:"full",high:"full"}},
+  {part:"particles",name:"Particles",where:"band",when:"every",tiers:{low:"off",mid:"still",high:"full"}},
+  {part:"glow",name:"Glowing points",where:"points",when:"stand",tiers:{low:"still",mid:"full",high:"full"}},
+  {part:"guest",name:"Screen guest",where:"edge",when:"every",tiers:{low:"full",mid:"full",high:"full"}}];
+function lifeKind(part){return(D.effects.lifeKinds||[]).filter(function(k){return k.part===part})[0]||null}
+/* a part's form on this phone's tier (full · still · off); a part that is not a kind (a file-played one): full */
+function lifeTierForm(part,tier){var k=lifeKind(part);if(!k)return"full";var t=tier==null?(LAB.deviceTier==null?2:LAB.deviceTier):tier;return k.tiers[LIFE_TIERS[Math.max(0,Math.min(2,t))]]||"full"}
+
 /* the wall's uses, the wall's own first, each with its place (null: the wall's) */
 /* the wall's Wall Life uses (a place's 3D on the wall is media/model.js's: its look's kind tells them apart) */
 function lifeUses(){var out=(D.wall.onWall||[]).map(function(u){return{u:u,p:null}});D.wall.pois.forEach(function(p){(p.world.onWall||[]).forEach(function(u){out.push({u:u,p:p})})});
@@ -28,7 +48,7 @@ function lifeUses(){var out=(D.wall.onWall||[]).map(function(u){return{u:u,p:nul
 /* a use's anchor shape on its place */
 function lifeShape(o){return o.p?o.p.world.shapes.filter(function(sh){return sh.key===(o.u.placement&&o.u.placement.anchor)})[0]||null:null}
 /* the template's way to play: once at the reveal, a loop, every N-M s, or on focus */
-function lifeTrigger(o,r){var part=r.o.part;if(o.u.cue==="step"||o.u.cue==="line"||o.u.cue==="moment")return"cue";if(part==="hinged"||o.u.cue==="focus")return"focus";if(part==="repaint")return"reveal";if(part==="flat"||part==="video"||part==="flow")return"loop";if(part==="layers"||part==="sound"||part==="glow")return"stand";return"every"}
+function lifeTrigger(o,r){var part=r.o.part,k=lifeKind(part);if(o.u.cue==="step"||o.u.cue==="line"||o.u.cue==="moment")return"cue";if(part==="hinged"||o.u.cue==="focus")return"focus";if(k)return k.when;if(part==="video"||part==="flow")return"loop";if(part==="layers"||part==="sound"||part==="glow")return"stand";return"every"}
 /* a showcase is a moment that transforms the wall (its look a transition: a repaint, a piece that opens); every other use is a loop */
 function lifeShowcase(r){return(r.motion||EFFECT_KINDS["wall life"].motion)==="transition"}
 /* how long one run lasts (s) */
@@ -54,10 +74,12 @@ function lifeRand(a,b){return a+Math.random()*Math.max(0,b-a)}
    starts if a slot is free (else it waits); a showcase starts only once the one before it has ended */
 function lifeStates(now){var pol=D.app.effectPolicy,loops=0,out=[],due=[],ease=function(v){v=Math.max(0,Math.min(1,v));return 1-Math.pow(1-v,3)},
     T=WORLD.told,spot=!!(T&&T.dim),inside=0;
-  lifeUses().forEach(function(o){var r=effectResolve(o.u);if(!r)return;var trig=lifeTrigger(o,r),still=r.fx.form==="still",id=o.u.id,
+  lifeUses().forEach(function(o){var r=effectResolve(o.u);if(!r)return;var tf=lifeTierForm(r.o.part),trig=lifeTrigger(o,r),still=r.fx.form==="still"||tf==="still",id=o.u.id,
       R=LIFE.run[id]||(LIFE.run[id]={next:-1,runStart:-1e9,openT:-1e9,closeT:-1e9}),start=(o.p?placeStart(o.p):WORLD.t0)+(r.o.delay_s||0),
       st={o:o,r:r,R:R,trig:trig,start:start,env:0,run:-1,t:0,still:still,waiting:false,on:lifeInView(o)&&now>=start,paused:""};
-    out.push(st);
+    out.push(st);st.tier=tf;
+    // round L3f: the kind's budget on this phone's tier: Off, it waits (Still: its still form, above)
+    if(tf==="off"){st.on=false;st.paused="off on a "+LIFE_TIERS[LAB.deviceTier==null?2:LAB.deviceTier]+" phone (its kind's budget)";return}
     // a scene takes the wall: everything waits
     if(LIFE.suspend){st.on=false;st.paused=LIFE.suspend;return}
     // round B1: the cue Time and date: the use plays while its When fits the wall's time (world/time-plan.js whenFits); outside it, it
@@ -101,7 +123,7 @@ function lifeStates(now){var pol=D.app.effectPolicy,loops=0,out=[],due=[],ease=f
     loops++;R.runStart=now;R.next=now+rl+lifeRand(r.o.every_min_s,r.o.every_max_s);st.run=0;st.env=1;st.t=0});
   return out}
 /* the states as data (the tests' and the Editor's view of what plays now) */
-function lifeNow(){var now=performance.now()/1000;return lifeStates(now).map(function(s){return{id:s.o.u.id,look:s.r.id,form:s.r.fx.form,trig:s.trig,env:Math.round(s.env*100)/100,run:s.run,waiting:s.waiting,loop:!lifeShowcase(s.r),on:s.on,paused:s.paused,place:s.o.p?s.o.p.id:"",why:s.R.why||""}})}
+function lifeNow(){var now=performance.now()/1000;return lifeStates(now).map(function(s){return{id:s.o.u.id,look:s.r.id,form:s.r.fx.form,trig:s.trig,env:Math.round(s.env*100)/100,run:s.run,waiting:s.waiting,loop:!lifeShowcase(s.r),on:s.on,paused:s.paused,tier:s.tier,place:s.o.p?s.o.p.id:"",why:s.R.why||""}})}
 /* the boxes a use keeps off while a place is told (wall units, a margin round them): the told place's box and its name for every other
    use; its name only for the place's own uses (they act inside it) */
 function lifeAvoid(s){var T=WORLD.told,m=1.5*D.wall.plane.pxcm,bx=[];if(T){var own=s.o.p&&s.o.p.id===T.id;if(!own&&T.box)bx.push(T.box);if(T.label)bx.push(T.label)}

@@ -402,11 +402,12 @@ function gdPagesRun(){var g=gdGroupById("pages"),on=!g||g.on!==false,need=G.gd.c
 function gdPageName(id){var it=D.guidance.items[String(id).split(":")[0]];return it?it.label+(/:direct$/.test(id)?" (the phone's request only: its page is Off)":""):id}
 /* the page showing now: its id in the run, its item, and whether it is the camera's request alone */
 function gdPageNow(){var Pl=G.gd.pages;if(!Pl)return null;var id=Pl.run[Pl.i]||"";return{id:id,it:D.guidance.items[id.split(":")[0]]||null,direct:/:direct$/.test(id),q:/^pg_choose:/.test(id)?id.split(":")[1]:""}}
-function gdLaunch(kind){if(noDraw)return false;var later=kind==="later";emit("visit.launch",kind);
+function gdLaunch(kind){if(noDraw)return false;var later=kind==="later",killed=!!(G.gd.pages&&!G.gd.pages.preview);emit("visit.launch",kind);
   if(G.gd.pages)gdPagesEnd("the app started again",false);if(G.gd.cur)gdStop("the app started");gdChip(null);G.gd.demo=false;
   if(G.on)stopTour();if(typeof hideStopUi==="function")hideStopUi();setOverlay("settings",false);setOverlay("contents",false);setOverlay("menu",false);setOverlay("ask",false);ph.querySelectorAll(".azbub,.gdtoast,.onb").forEach(function(x){x.remove()});
-  /* a later launch of a visitor the Lab opened mid-visit: its first pages were seen at that earlier launch */
-  if(later&&!P.gdVisitor.pages){P.gdVisitor.pages={at:gdNow(),visit:P.gdVisitor.visits,how:false,skipped:false,earlier:true}}
+  /* a later launch of a visitor the Lab opened mid-visit: its first pages were seen at that earlier launch; (round L3f, kit F10) after a
+     kill mid-pages they run again until done (their memory is written only at their end) */
+  if(later&&!P.gdVisitor.pages&&!killed){P.gdVisitor.pages={at:gdNow(),visit:P.gdVisitor.visits,how:false,skipped:false,earlier:true}}
   gdVisitStart(later,later?"a later launch":"Start the app: a first run");
   var first=!P.gdVisitor.pages;if(!later)G.gd.camPerm="ask";
   /* a first run: the audience not yet asked (Who's exploring asks again where it is asked), a new visitor's audience and visit length */
@@ -414,7 +415,8 @@ function gdLaunch(kind){if(noDraw)return false;var later=kind==="later";emit("vi
   /* Start first (screen/start.js, App › 1.3 › Start), then the pages or the wall */
   var go=function(){if(!first){gdLog("event","a later launch: no pages (seen at visit "+P.gdVisitor.pages.visit+"); the Opening message says Welcome back");return}gdPagesStart(gdPagesRun())};
   if(startOn()){gdLog("event","Start: the app's first screen, then "+(first?"the first pages (its Start button)":"the wall (a loading screen that hands over by itself)"));startShow(go,first);return true}
-  goScreen("main",{stop:"closed"});renderPhone(false);go();return true}
+  /* (round L3f, kit F16) Start Off: the wall, or Explore while the camera is refused (never the wall without its picture) */
+  goScreen(cameraOn()?"main":"explore",{stop:"closed"});renderPhone(false);go();return true}
 function gdPagesStart(run,o){o=o||{};if(!run.length){gdPagesDone({how:false,skipped:false},"no page to show");return null}
   G.gd.pages={run:run,i:o.i||0,how:false,skipped:false,cam:o.cam||null,seq:G.demoSeq,at:gdNow(),preview:!!o.preview,chs:chooseQs(!!o.preview)};
   if(/:direct$/.test(run[G.gd.pages.i]))G.gd.pages.cam="prompt";

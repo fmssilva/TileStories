@@ -68,4 +68,4 @@ BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.wall\\.routeThemes
 on("voice.lines",function(V){V.auds(function(a){var who=" ("+(AUDN[a]||a)+")";rthRoutes(true).forEach(function(r){var st=rthStops(r);if(!st.length)return;
   st.forEach(function(s){V.add("world/route-themes","Routes · "+rthName(r)+" · its start at "+rtName(s.place)+who,rtFill(V.tx("rt_theme_intro"),[rthTopicName(r.topic),null,rtName(s.place)],{1:fmtNum(st.length)}))})})})});
 /* the one unprompted manager's record(s) of this module (services/unprompted.js, round L2e) */
-unpromptedDef("route.doors",{cls:"offer",priority:32,pace:"once",once:true,name:"The welcome's doors (up to 3 routes, once, at the start)",node:"6.1",unity:"RouteThemesRule"});
+unpromptedDef("route.doors",{cls:"offer",priority:32,pace:"once",name:"The welcome's doors (up to 3 routes, once, at the start)",node:"6.1",unity:"RouteThemesRule"});

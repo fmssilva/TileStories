@@ -1,0 +1,40 @@
+/* The AR session's states (world/ar-states.js): the scan frame's corners, the wall's content by the session, Azu's step back while the
+   words show, the flat wall's ground. Unity: ScanFrameView (four VisualElements, two borders each; USS transitions on translate, scale and
+   opacity: Native), the markers' CanvasGroup-like fade on the wall's root (Native),
+   FlatWallView's camera background (the theme's bg). */
+.ars-wrap{position:absolute;inset:0;z-index:4;pointer-events:none}
+.ars{position:absolute}
+/* the light shade under the corners (Finding, Relocalising); gone with the lock */
+.ars-dim{position:absolute;inset:0;background:var(--ts-scrim);opacity:.28}
+.ars-wrap--lock .ars-dim{animation:tsFade var(--ts-duration-slow) var(--ts-ease) reverse both}
+.ars-c{position:absolute;width:calc(var(--ts-touch-target) * .75);height:calc(var(--ts-touch-target) * .75);border:0 solid var(--ts-on-scrim)}
+.ars-c--tl{left:0;top:0;border-top-width:calc(var(--ts-line-width) * 4);border-left-width:calc(var(--ts-line-width) * 4);border-top-left-radius:var(--ts-radius-m)}
+.ars-c--tr{right:0;top:0;border-top-width:calc(var(--ts-line-width) * 4);border-right-width:calc(var(--ts-line-width) * 4);border-top-right-radius:var(--ts-radius-m)}
+.ars-c--bl{left:0;bottom:0;border-bottom-width:calc(var(--ts-line-width) * 4);border-left-width:calc(var(--ts-line-width) * 4);border-bottom-left-radius:var(--ts-radius-m)}
+.ars-c--br{right:0;bottom:0;border-bottom-width:calc(var(--ts-line-width) * 4);border-right-width:calc(var(--ts-line-width) * 4);border-bottom-right-radius:var(--ts-radius-m)}
+/* Finding: the corners breathe (in and out a little, brighter and softer); Relocalising: slower, where the wall was */
+.ars--scan .ars-c{animation:arsBreathe calc(var(--ts-duration-slow) * 6) var(--ts-ease) infinite}
+.ars--again .ars-c{animation:arsBreathe calc(var(--ts-duration-slow) * 9) var(--ts-ease) infinite}
+.ars--scan .ars-c--tl,.ars--again .ars-c--tl{--ars-dx:-1;--ars-dy:-1}
+.ars--scan .ars-c--tr,.ars--again .ars-c--tr{--ars-dx:1;--ars-dy:-1}
+.ars--scan .ars-c--bl,.ars--again .ars-c--bl{--ars-dx:-1;--ars-dy:1}
+.ars--scan .ars-c--br,.ars--again .ars-c--br{--ars-dx:1;--ars-dy:1}
+@keyframes arsBreathe{0%,100%{opacity:.55;translate:0 0}50%{opacity:1;translate:calc(var(--ars-dx) * var(--ts-space-2)) calc(var(--ars-dy) * var(--ts-space-2))}}   /* tween: ScanFrameView breathe (opacity, translate out along the corner's diagonal) */
+/* Wall found: the corners open out to the wall's edges and fade (one play) */
+.ars--lock{animation:arsLock calc(var(--ts-duration-slow) * 2.2) var(--ts-ease) both}
+@keyframes arsLock{0%{opacity:1;scale:.88}55%{opacity:1;scale:1}100%{opacity:0;scale:1.03}}   /* tween: ScanFrameView lock (scale to the wall, then fade) */
+.ph.ts-motion-reduced .ars-c,.ph.ts-motion-reduced .ars--lock{animation:none}
+.ph.ts-motion-reduced .ars--lock{opacity:0}
+/* the wall's content by the session: hidden (Finding; Lost after its fade), ghosted (Relocalising); back with a fade at the lock */
+.ph #world,.ph .mn-ptr{transition:opacity var(--ts-duration-slow) var(--ts-ease)}
+.ph.ar-nowall #world,.ph.ar-nowall .mn-ptr,.ph.ar-nowall .campins{opacity:0}
+.ph.ar-ghost #world,.ph.ar-ghost .mn-ptr{opacity:.4}
+/* while the AR words show, Azu steps back: the ✦ quieter (still a button), the mascot out of the way */
+.ph.ar-hinting .gbtn-wrap.onwall .gbtn{opacity:.6}
+.ph.ar-hinting .gbtn-wrap.onwall .azfab{opacity:0;pointer-events:none}
+.ph .gbtn-wrap.onwall .gbtn,.ph .gbtn-wrap.onwall .azfab{transition:opacity var(--ts-duration) var(--ts-ease)}
+/* the words enter from under the search (and leave at once) */
+.ts-sysdock__item.ar-hint{animation:tsSlide var(--ts-duration-slow) var(--ts-ease) both}
+.ph.ts-motion-reduced .ts-sysdock__item.ar-hint{animation:tsFade var(--ts-duration) linear both}
+/* the flat wall: the photo on the screen's ground (zoomed out, the whole wall with room round it), never the camera's dimming */
+.ph.flatwall #camera{background-color:var(--ts-bg);background-repeat:no-repeat;filter:none}

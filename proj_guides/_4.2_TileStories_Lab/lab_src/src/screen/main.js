@@ -53,10 +53,10 @@ function mainSearch(){var Sr=D.app.main.search;if(Sr.at==="off")return"";var ph1
     pipe("main.searchTools",""),TXT("main_search_ph"))+'</div>'}
 /* the mini-map: one element with the route's wall strip (round P10.2, Q8 a): world/wall-strip.js draws both forms */
 function mainMinimap(){return wstMapHtml()}
-/* the main screen's app-state notice (round M2: the system form, in the dock under the search, components/messages.js sysNotice): a phone
-   without AR, the Flat wall mark; the phone pointing away from the wall (the hint), else none */
-function mainHintHtml(){if(!mainOn())return["",""];if(!arOn())return[compHtml("message",{form:"system",tone:"info",icon:"grid",compact:true,text:TXT("main_flat")}),"mn-flat"];
-  if(!D.app.main.hints.tracking||!camAway())return["",""];return[compHtml("message",{form:"system",tone:"info",icon:"scan",text:TXT("main_hint"),sub:TXT("main_hint_line"),hook:"mn-hintp"}),"mn-hint ts-sysdock__item--wide"]}
+/* the main screen's app-state notice (round M2: the system form, in the dock under the search, components/messages.js sysNotice): the AR
+   session's hint (round L3f: world/ar-states.js arHintHtml, one per state: finding the wall, pointed away, too dark, moving fast, too far,
+   lost, finding it again, the camera off, the flat wall's mark), only while the chrome shows */
+function mainHintHtml(){if(!mainOn())return["",""];return arHintHtml()}
 function mainHint(){var h=mainHintHtml();return sysNotice("main.hint","top",h[0],h[1])}
 function mainZoom(){if(!D.app.main.zoom.buttons)return"";return'<div class="mn-zoom">'+compHtml("iconButton",{icon:"add",aria:TXT("main_zoom_in"),attrs:' data-main="zin"'})+compHtml("iconButton",{icon:"minus",aria:TXT("main_zoom_out"),attrs:' data-main="zout"'})+'</div>'}
 function mainBar(){var its=mainBarItems();if(its.length<2)return"";
@@ -105,5 +105,5 @@ on("modelSig.before",function(cx){if(!sigWant(/^@D\.app\.(main|pointing)/))retur
 on("modelSig.sig",function(s,cx){return s+(cx.main||"")});
 COMP["ap:main"]=["Screens","Main AR screen"];
 /* the one unprompted manager's record(s) of this module (services/unprompted.js, round L2e) */
-unpromptedDef("main.hint",{cls:"notice",priority:20,pace:"state",name:"Point your phone at the tiles (the wall out of view); the flat wall's mark",node:"1.3.4",unity:"MainHintView"});
-unpromptedDef("ar.state",{cls:"notice",priority:22,pace:"state",planned:"L3 (M3)",name:"The AR session's seven states",node:"2.5",unity:"ArStateNoticeView"});
+/* (round L3f: the planned record ar.state merged here: one hint system, world/ar-states.js) */
+unpromptedDef("main.hint",{cls:"notice",priority:20,pace:"state",name:"The AR session's hint: finding the wall, pointed away, too dark, moving fast, too far, lost, finding it again, the camera off; the flat wall's mark",node:"1.3.4",unity:"ArStateHintView"});

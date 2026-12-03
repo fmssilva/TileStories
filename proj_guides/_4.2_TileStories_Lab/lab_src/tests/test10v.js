@@ -10,7 +10,7 @@
 // [sizes] measured on the phone: the buttons 40 / 48 / 56, the icon buttons 36 / 44 / 52 in a 48 target (D1-D3), the switch 52 x 32 and
 //   its knob 24 (D4-D6), the slider's knob 28 (D7), the chip 32 in a 48 target, the bubble's tail 12 (D8), the rows 56 / 72, the grabber
 //   36 x 5 (E4), the dot 8, the bar 6; the layers (D9): the dialog over the sheet;
-// [theme] the options that vary by theme take the look's pick (Playful: Fill chips, segments and answers, Solid icon buttons, sentence-case
+// [theme] the options that vary by theme take the look's pick (Playful: Fill chips and segments, pastel answers, Solid icon buttons, sentence-case
 //   eyebrows; the Editor row says so), Premium the author's; Playful draws its 9-slice frames from assets/playful/ (each file served).
 // [faces] the chip's 500 draws with Unity's Medium face (embedded and loaded; its words measured between the 400's and the 600's).
 // MUTATE=1: the option classes are dropped, the switch is 51 px wide, Playful's frames are not laid, Atkinson's 500 face is taken out:
@@ -52,8 +52,10 @@ const url = labUrl('#probe');
   for (const c of opts) {
     await p.click(`#ed [data-fo="ap:c:${c.id}"] > summary`); await W(150);
     for (const o of c.o) {
+      // round L3f: the lip draws only on a look that has one (Premium has none): its values are clicked with the bar on Playful
+      const lip = o.key === 'lip'; if (lip) { await bar(p, 'style', 'playful'); await W(300); await R('goScreen("kit");renderAll(false);""'); await W(300); o.def = 'under'; }
       const path = `@D.app.components.${c.id}.${o.key}`;
-      const rd = await R(`!!(ed.querySelector('[data-set="${path}"]')||{closest:function(){return null}}).closest(".row").querySelector("label.rd")`);
+      const rd = await R(`(function(){var x=ed.querySelector('[data-set="${path}"]'),r=x&&x.closest(".row");return!!(r&&r.querySelector("label.rd"))})()`);
       if (!rd) bad.push(c.id + '.' + o.key + ': no ▸ demo on its label');
       for (const v of o.values.filter(x => x !== o.def).concat([o.def])) {
         await R(`goScreen("kit");renderPhone(false);""`); const before = await sig(c.id), steps = await R('undoPast.length');
@@ -63,6 +65,7 @@ const url = labUrl('#probe');
         if (st.v !== v || st.steps !== steps + 1 || st.view !== 'kit' || !st.cls || after === before || st.ring.indexOf(`data-comp="${c.id}"`) < 0 && st.ring.indexOf('|found|') < 0)
           bad.push({ at: c.id + '.' + o.key + '=' + v, st, same: after === before });
       }
+      if (lip) { await bar(p, 'style', 'premium'); await W(300); await R('goScreen("kit");renderAll(false);""'); await W(300); }
     }
   }
   ok(`[editor] every value of every component option (${clicks} clicks): its path, one Undo step, the kit page at the part, the option's class, a different drawing, a ▸ demo`, bad.length === 0 && clicks >= 40, bad.slice(0, 6));
@@ -117,14 +120,14 @@ const url = labUrl('#probe');
 
   // ---------- [theme] the look's picks and Playful's frames ----------
   await R('ui.kit.choice=1;ui.kit.result=false;ui.kit.dialog=false;ui.kit.sheet="";ui.op={"ap:comp":true,"ap:c:chip":true};renderAll(false);""');
-  const picks = () => R(`JSON.stringify({chip:!!scr.querySelector(".ts-chip.ts-chip--selected-fill"),seg:!!scr.querySelector(".ts-seg.ts-seg--selected-fill"),choice:!!scr.querySelector(".ts-choice.ts-choice--selected-fill"),ibtn:!!scr.querySelector(".ts-ibtn.ts-ibtn--surface-solid"),eyebrow:!!scr.querySelector(".ts-type--eyebrow-sentence"),
+  const picks = () => R(`JSON.stringify({chip:!!scr.querySelector(".ts-chip.ts-chip--selected-fill"),seg:!!scr.querySelector(".ts-seg.ts-seg--selected-fill"),choice:!!scr.querySelector(".ts-choice.ts-choice--selected-pastel"),ibtn:!!scr.querySelector(".ts-ibtn.ts-ibtn--surface-solid"),eyebrow:!!scr.querySelector(".ts-type--eyebrow-sentence"),
     note:!!ed.querySelector('[data-fo="ap:c:chip"] [data-set="@D.app.components.chip.selected"][data-v="fill"][aria-pressed="true"]'),frame:getComputedStyle(scr.querySelector(".ts-chip:not(.ts-chip--suggestion):not(.ts-chip--on)")).borderImageSource,frameOn:getComputedStyle(scr.querySelector(".ts-chip--on")).borderImageSource})`).then(JSON.parse);
   await bar(p, 'style', 'premium'); await W(300); await R('goScreen("kit");renderAll(false);""'); await W(300); const prem = await picks();
   await bar(p, 'style', 'playful'); await W(300); await R('goScreen("kit");renderAll(false);""'); await W(300); const play = await picks();
   await bar(p, 'mode', 'dark'); await W(300); await R('goScreen("kit");renderPhone(false);""'); await W(200); const playD = await picks();
   const files = (play.frame + play.frameOn + playD.frame).match(/assets\/playful\/[\w-]+\.svg/g) || [];
   const served = await R(`Promise.all(${JSON.stringify(files)}.map(function(f){return fetch(f).then(function(r){return r.status})}))`);
-  ok('[theme] the options that vary take the style\'s own cell (Playful: Fill chips, segments and answers, Solid icon buttons, sentence-case eyebrows; the Editor row shows Playful\'s Fill pressed with the bar on Playful); Premium shows its own',
+  ok('[theme] the options that vary take the style\'s own cell (Playful: Fill chips and segments, pastel answers, Solid icon buttons, sentence-case eyebrows; the Editor row shows Playful\'s Fill pressed with the bar on Playful); Premium shows its own',
     !prem.chip && !prem.seg && !prem.choice && !prem.ibtn && !prem.eyebrow && !prem.note && play.chip && play.seg && play.choice && play.ibtn && play.eyebrow && play.note, { prem, play });
   ok('[theme] Playful draws its 9-slice frames (assets/playful/: the chip and the selected chip, light and dark), each file served; Premium lays none',
     prem.frame === 'none' && /chip-up\.svg/.test(play.frame) && /chip-on-up\.svg/.test(play.frameOn) && /chip-up-d\.svg/.test(playD.frame) && files.length === 3 && served.every(s => s === 200), { prem: prem.frame, play: [play.frame, play.frameOn, playD.frame].map(x => x.slice(-40)), served });

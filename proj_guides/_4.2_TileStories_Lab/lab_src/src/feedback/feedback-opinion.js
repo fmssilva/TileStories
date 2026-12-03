@@ -51,4 +51,4 @@ rowDemos(function(key){if(key==="D.app.feedback.ask"||/^tx:fb_op_/.test(key))ret
   if(key==="D.app.feedback.study"||key==="D.app.feedback.sus"||/^tx:fb_(sus|study)/.test(key))return{wall:true,wait:300,act:function(){fbDemoOpinion("sus")},ring:".fb-op"};
   if(key==="D.app.feedback.ueqs"||/^tx:fb_ueq/.test(key))return{wall:true,wait:300,act:function(){fbDemoOpinion("ueqs")},ring:".fb-op"}});
 /* the one unprompted manager's record(s) of this module (services/unprompted.js, round L2e) */
-unpromptedDef("opinion",{cls:"ask",priority:10,pace:"once",once:true,name:"How was your visit? (once a visit, a row in What next?)",node:"1.7",unity:"OpinionAskRule"});
+unpromptedDef("opinion",{cls:"ask",priority:10,pace:"once",name:"How was your visit? (once a visit, a row in What next?)",node:"1.7",unity:"OpinionAskRule"});
