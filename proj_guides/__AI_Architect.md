@@ -72,6 +72,7 @@ Architect only. Tech lead + the developer's only contact. A worker subagent code
 
 ## 6. Brief and launch
 - Replace only `__AI_worker.md`'s `## And now:` section. Standing rules never go there; a round's own decisions go only there, never in a guide.
+- **Check the code before proposing:** before I propose a mechanism (to the developer or in a brief), I grep what the code already does for that behaviour; I write it as a hypothesis for the worker to verify. At the plan gate, I reject any step that has no "existing: …" or "none found: …" line (`__AI_worker.md` §3.2).
 - **Plan gate (default, every round but fixes):** the worker itself is the brief's critic. It does STEP 1, hands back the plan + the five answers (`__AI_worker.md` §3.5) and waits. Fix the brief's gaps, answer by SendMessage (its context and cache stay), it builds. Answer within the turn; never leave a worker waiting.
 - **Separate critic too** only for foundations and shared ground (F-rounds, a new pattern others copy): one fresh read-only subagent, before launch, same five questions. Its value = a third view; the worker's plan gate still runs.
 - Launch: Agent tool, prompt "Follow `proj_guides/__AI_worker.md`", the brief's model + effort. Short follow-up → SendMessage while its context helps.

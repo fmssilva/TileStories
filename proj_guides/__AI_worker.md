@@ -30,6 +30,11 @@ Worker only. You build one round, as the Architect's subagent. The developer nev
 ## 3. STEP 1 · Plan (concise; goes in the report)
 1. **Audit disk** for every file touched; summaries are unverified.
 2. **Search** (`--find`, 2 wordings + grep) per new type/file/mechanism; list queries.
+   - **Existing behaviour first (every round):**
+     - Search by what the feature does, not only by the brief's names. Read the domain's module headers (Lab: `PROTOTYPE_STRUCTURE.md`, `STATE_MAP.md`, each file's top comment; Unity: ctx.py).
+     - A mechanism the brief proposes, even from the Architect or the developer, is a hypothesis: check it against the code. If the behaviour already exists → extend it and say so; never a second mechanism.
+     - Report per step: "existing: <owner path + its rule>" or "none found: <queries>".
+     - E.g. "a route stop tells 2-3 steps" was planned while route-plan.js already fills the time by block importance + place rank.
    - **Duplication audit (every round, Lab and Unity):** list every place the feature, element, function or component already lives (e.g. search, the Settings page, markers, top bar). One owner each; duplicates or split responsibilities → a merge/delete step first in the plan. Report: 'one home confirmed' per element, with paths.
 3. **Per step:**
    - WHAT: behaviour + acceptance;

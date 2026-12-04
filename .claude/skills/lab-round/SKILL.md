@@ -8,6 +8,7 @@ description: A TileStories Lab round (HTML prototype, proj_guides/_4.2_TileStori
 - Name the decision the round settles (data, Editor rows, flow, look, Unity path).
 
 ## 1. Per feature, in order
+- **Plan first** (`__AI_worker.md` §3.2): existing behaviour first (search by what it does; a proposed mechanism is a hypothesis; extend, never a second), plus the duplication audit. Each step names "existing: <owner + rule>" or "none found: <queries>".
 0. **Shared parts:** base components + global tokens; no literals. Missing token/component → shared layer, never local.
 1. **Build:** `python build.py`, checks at 0.
 2. **Visual walk** (skill `visual-check` §1, a gate before step 4): every action and sub-button pressed, every state, the full matrix of packet §4 a); judged as a designer against `proj_guides/design_examples/`; fixed until good. Loop 1-2 (build only).
