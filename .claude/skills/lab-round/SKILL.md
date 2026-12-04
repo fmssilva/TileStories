@@ -8,10 +8,14 @@ description: A TileStories Lab round (HTML prototype, proj_guides/_4.2_TileStori
 - Name the decision the round settles (data, Editor rows, flow, look, Unity path).
 
 ## 1. Per feature, in order
+- **Two stages** (the developer, 2026-12-04):
+  - **Stage 1 · Base** = phone portrait · Premium + Playful · light · EN · text M. Build the whole feature (every panel, page, state, Editor row) only here. Propose the design options the framework should offer (Editor options) + the recommended default; the Unity path named. Walk, prints and page in Base only; tests = the logic + the critical path. The developer validates function, flow, panels, placement and look here. Commit.
+  - **Stage 2 · Variants** (only after he approves Base): tablet, landscape, dark, text S/L, PT, Expert/Fun. Fix layouts and contrast; full feature tests + mutation; page = only what changes per variant and what broke. Commit.
+  - Never prints of other formats/looks in Stage 1; never re-decide Base in Stage 2.
 - **Plan first** (`__AI_worker.md` §3.2): existing behaviour first (search by what it does; a proposed mechanism is a hypothesis; extend, never a second), plus the duplication audit. Each step names "existing: <owner + rule>" or "none found: <queries>".
 0. **Shared parts:** base components + global tokens; no literals. Missing token/component → shared layer, never local.
 1. **Build:** `python build.py`, checks at 0.
-2. **Visual walk** (skill `visual-check` §1, a gate before step 4): every action and sub-button pressed, every state, the full matrix of packet §4 a); judged as a designer against `proj_guides/design_examples/`; fixed until good. Loop 1-2 (build only).
+2. **Visual walk** (skill `visual-check` §1, a gate before step 4): every action and sub-button pressed, every state, the stage's matrix (above); judged as a designer against `proj_guides/design_examples/`; fixed until good. Loop 1-2 (build only).
 3. **Editor:** every option has its row (default + demo) on its node; change each row and print the phone (effect at once, no side effect on another row, no needless row); capture + judge the tab.
 4. **Then tests:** real-page behaviour (taps, gestures, clock), edge cases, measured rules, pure logic. Tag a few critical-path checks "core".
 
@@ -26,7 +30,7 @@ description: A TileStories Lab round (HTML prototype, proj_guides/_4.2_TileStori
 - Complex sample data on purpose; the developer performs real authoring actions, never faked.
 - **Media = drafts:** 1-2 cheap takes, most striking used as is. Paid generation only as briefed. New guide lines → listed for the Architect.
 - `PROTOTYPE_STRUCTURE.md` updated in the same round.
-- **Validation page** (`design_review/v*_validacao.html`, PT-PT; the developer, 2026-12-04): sequential, one block per set of prints. Each block: what we are looking at → the prints → the details to check → that block's decisions (options + recommendation). Then a short "O que mudou" and "Onde abrir no Lab". Never all prints first and every question at the end. Prints: layout choices in the 4 formats (phone + tablet × upright + sideways); look choices in Premium + Playful × light + dark; text M + L in a few per block. Settled choices use their decided config, never re-printed (e.g. On tap: V2's defaults).
+- **Validation page** (`design_review/v*_validacao.html`, PT-PT; the developer, 2026-12-04): sequential, one block per set of prints. Each block: what we are looking at → the prints → the details to check → that block's decisions (options + recommendation). Then a short "O que mudou" and "Onde abrir no Lab". Never all prints first and every question at the end. Prints: Stage 1 = Base only (phone portrait, Premium + Playful, light, EN, M); Stage 2 = per variant (4 formats for layout, light + dark for looks, text L, PT, Fun), only what differs or broke. Settled choices use their decided config, never re-printed (e.g. On tap: V2's defaults).
 
 ## 3. Test tiers
 - **Feature (~5-15 min), every round:** own test files + mutation, the touched tab's self-test (`tests/runtest8.ps1 -tabs <tab>`), ≤ 1-2 named files for a changed shared function. Never "every module you change".

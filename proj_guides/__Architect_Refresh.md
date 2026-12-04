@@ -25,12 +25,11 @@ Ler depois de cada compactação e sempre que o developer pedir. Em caso de dúv
 
 ## 3. Como trabalhamos (a big picture)
 1. **O Lab primeiro.** Cada domínio é desenhado e decidido no Lab, e o Unity só implementa.
-2. **Eu valido cada bloco no Lab:**
-   - prints em 4 looks × telemóvel/tablet × ao alto/deitado × texto P/M/G × PT/EN;
-   - cada linha do Editor mudada, com o efeito visto no ecrã;
-   - corrigir até ficar limpo.
-3. **Página de validação** (artifact, PT-PT): os prints, o que confirmar, onde abrir no Lab e as decisões com recomendação.
-4. **O developer valida**, e o lote fica confirmado.
+2. **Duas fases no Lab** (o developer, 2026-12-04; `lab-round` §1):
+   - **Fase 1 · Base** = telemóvel ao alto · Premium + Playful · claro · EN · texto M. A feature toda (painéis, páginas, estados, linhas do Editor) só aqui; o agente propõe as boas opções de design para o framework + a recomendada por omissão; caminho Unity nomeado. Eu valido (prints, cada linha do Editor, limpo) → página → **ele valida** função, fluxo, painéis, onde fica cada coisa, look. Commit.
+   - **Fase 2 · Variantes**, só depois da aprovação: tablet, deitado, escuro, texto P/G, PT, Expert/Fun; testes completos; página só com o que muda ou partiu. Commit.
+3. **Página de validação** (artifact, PT-PT, sequencial): os prints da fase, o que confirmar, onde abrir no Lab e as decisões com recomendação.
+4. **O developer valida** cada fase; o lote fica confirmado depois da Fase 2.
 5. **Kit** ao lado: as regras em C# fora do Unity, com testes e mutações.
 6. **Brief para o Unity** → builder Opus → volta visual → testes → commit por caminho → `update-ref`.
 7. **Sempre ≥ 2 blocos validados por ele à frente do Unity.** Se faltarem, aviso logo e digo o que tem de ir ver ao Lab.
@@ -46,7 +45,7 @@ Cada passo de mandar um agente implementar uma ronda no lab ou no unity, seguir 
 - Dar-lhe a análise critica do plano e correçoes necessárias ou 2ª avaliações para confirmar melhores opções e mandar avançar com implementação, seguindo a seguinte **Ordem:**
   1. implementar e compilar;
   2. volta visual: 
-    a) Prints ao ecra para avaliar UX e design em todos os ecras e detalhes importantes das features implementadas e avaliar bom design e usability de cada parte constituinte ao longo de todo o fluxo de ações possíveis pelo user nessas features e avaliar bom design e funcionalidades em premium e playfull * light e dark * tamanho s, l, g * PT e ingles, expert e fun * telem e tablet * vertical e horizontal; tudo tem que ser wow em termos de UX, design e interação; avaliar: 
+    a) Prints ao ecra para avaliar UX e design em todos os ecras e detalhes importantes das features implementadas e avaliar bom design e usability de cada parte constituinte ao longo de todo o fluxo de ações possíveis pelo user nessas features e avaliar bom design e funcionalidades em premium e playfull * light e dark * tamanho s, l, g * PT e ingles, expert e fun * telem e tablet * vertical e horizontal (no Lab, por fase: Fase 1 só a Base; o resto na Fase 2, §3.2); tudo tem que ser wow em termos de UX, design e interação; avaliar: 
       **Princípio: o design serve o uso.** O wow nunca custa leitura, facilidade ou rapidez; o próprio uso tem de ser satisfatório e interessante. Regra completa, com exemplos: `30` §3.
       a.1) **Look moderno, imersivo, minimalista, com profundidade:** imagens grandes atrás; peças por cima com volume (vidro, contorno fino, sombra suave ajustada à peça, nunca um retângulo preto); um ponto focal; Premium calmo vs Playful vivo, mas **o estilo é uma pele sobre a mesma estrutura** (ex.: cartão na parede = painel de vidro no Premium, placa ou nota afixada no Playful, com a mesma leitura). Exemplos: `proj_guides/design_examples/`.
       a.2) **Contraste com camadas (vidro):** entre o texto/ícone e os píxeis finais atrás dele, nos piores (azulejo branco ao sol); camadas intermédias sem contraste entre si; texto ≥ 4,5:1 (alvo 5:1), texto grande e ícones ≥ 3:1; sobre imagens, vidro claro com texto escuro (texto branco em vidro escuro precisa ~84 %, volta a ser preto).
