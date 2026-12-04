@@ -11,7 +11,7 @@ Rules: `40` §1, §5.
 - **Every variant,** deepest on the likely finals (the defaults per style): Premium / Playful × light / dark.
 - **Four formats:** phone + tablet × portrait + landscape (§3).
 - **Every Editor row of the element** and of its sub-parts: change it, print the phone: the effect shows at once? Any option pickable with the others adjusting, never blocked by a side effect? A row with no visible effect = defect or delete. Too many rows = say which to drop.
-- **Judge each print as a designer,** against `proj_guides/design_examples/` (`30` §3): modern, minimal, wow, immersive, depth, living motion; Premium = one calm piece, the picture large, text on a soft gradient (never a dark blob, never two boxes that read as a broken design); Playful = bold, rounded, layered, colourful.
+- **Judge each print as a designer** against `30` §3 (references §3.1; design serves use: an effect that costs reading or ease fails): modern, minimal, wow, immersive, depth, living motion; Premium = one calm piece, the picture large, text on a soft gradient (never a dark blob, never two boxes that read as a broken design); Playful = bold, rounded, layered, colourful.
   - spread and grouping: nothing piled up, nothing covering text, related things together, equal gaps;
   - scrim: the lightest that keeps 4.5:1, a smooth ramp; in light mode try a light scrim + dark text;
   - one focal point; nothing clipped; contrast on the real pixels (`30` §3 glass rule); targets ≥ 44 pt;
