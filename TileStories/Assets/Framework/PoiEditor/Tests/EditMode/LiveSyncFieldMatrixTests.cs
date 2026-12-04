@@ -401,14 +401,24 @@ namespace TileStories.Editor.Tests
 
         // ---------------- harness ----------------
 
+        // The wall is read once per fixture (TestWall.Load is ~200 ms); each case gets its own copy of the prepared document
+        private static string _shippedJson;
+
         private static WallConfigData LoadShippedConfig()
         {
-            var config = TestWall.Load();
-            Assert.IsNotNull(config, "The LivingRoom (TestWall.Load) must load.");
-            config.effect_defaults.preview = new EffectDefaults.EffectPreviewSettings();   // demo grids need Destroy: PlayMode only
-            config.outline_preview = new OutlinePreviewSettings();
-            return config;
+            if (_shippedJson == null)
+            {
+                var config = TestWall.Load();
+                Assert.IsNotNull(config, "The LivingRoom (TestWall.Load) must load.");
+                config.effect_defaults.preview = new EffectDefaults.EffectPreviewSettings();   // demo grids need Destroy: PlayMode only
+                config.outline_preview = new OutlinePreviewSettings();
+                _shippedJson = JsonUtility.ToJson(config);
+            }
+            return JsonUtility.FromJson<WallConfigData>(_shippedJson);
         }
+
+        [OneTimeTearDown]
+        public void ForgetTheShippedWall() => _shippedJson = null;   // the next fixture run reads the files again
 
         private static WallConfigData Copy(WallConfigData c) => JsonUtility.FromJson<WallConfigData>(JsonUtility.ToJson(c));
 

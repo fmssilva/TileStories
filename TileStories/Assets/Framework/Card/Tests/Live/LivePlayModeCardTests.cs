@@ -156,11 +156,6 @@ namespace TileStories.Editor.Tests
         // Scroll the window so one drawn control is inside it, the way a person scrolls to it (the shared helper)
         private IEnumerator ScrollWindowTo(string probe) => _window.ScrollTo(probe);
 
-        private static IEnumerator Frames(int count)
-        {
-            for (int i = 0; i < count; i++) yield return null;
-        }
-
         // Save the Game view (the running card) as TestEvidence/Card/<name>.png, for the vision pass. An EditMode test cannot wait for the end of
         // the frame, so the capture is asked for and its file waited for.
         private static IEnumerator Shot(string name)
@@ -197,10 +192,10 @@ namespace TileStories.Editor.Tests
                 Assert.IsNotNull(session, "the wall scene runs a WallSession");
                 Assert.Greater(FindHost.Of(session).SearchPois.Count, 0, "the wall spawned its POIs");
                 SelectionEventBus.Select("lamp");
-                yield return Frames(20);
+                yield return PoiEditorWindowHost.UntilPlayShows(() => card.ShownPoiId == "lamp", 20);
                 var sheet = card.Sheet;
                 sheet.SetStop(SheetStopRule.Stop.Full);
-                yield return Frames(20);
+                yield return PoiEditorWindowHost.UntilPlayShows(() => sheet.IsOpen && sheet.Stop == SheetStopRule.Stop.Full, 20);
                 Assert.IsTrue(sheet.IsOpen, "the card is open on The Lamp");
                 Assert.AreEqual(SheetStopRule.Stop.Full, sheet.Stop);
 
@@ -208,7 +203,7 @@ namespace TileStories.Editor.Tests
                 //   heading and look the edits below change, so the Game view shows each edit
                 var mapView = sheet.Stack.BoundViews.OfType<TodayMapBlockView>().First();
                 sheet.Stack.Scroll.ScrollTo(sheet.Stack.SlotOf(mapView));
-                yield return Frames(20);
+                yield return PoiEditorWindowHost.UntilPlayShows(() => sheet.Stack.Scroll.scrollOffset.y > 300f, 20);
                 float scrolled = sheet.Stack.Scroll.scrollOffset.y;
                 Assert.Greater(scrolled, 300f, "precondition: the card is scrolled well down");
                 int blocksBefore = sheet.Stack.BoundViews.Count;
@@ -227,7 +222,7 @@ namespace TileStories.Editor.Tests
                 System.Action reword = () => _window.Config.card_settings.strings.Add(new WordEntry { key = CardStrings.Keys.Close, cells = { new ScopeCell("en", "Dismiss") } });
                 typeof(POIEditorToolWindow).GetMethod("ApplyPopupEdit", Instance).Invoke(_window.Editor, new object[] { reword });
                 yield return _window.WaitForRepaint();
-                yield return Frames(10);
+                yield return PoiEditorWindowHost.UntilPlayShows(() => sheet.CloseButton.tooltip == "Dismiss", 10);
                 System.Func<CardSettings, string> wording = s => s.strings.FirstOrDefault(w => w.key == CardStrings.Keys.Close)?.cells.FirstOrDefault(c => c.key == "en")?.value ?? "";
                 Assert.AreEqual("Dismiss", wording(_window.Config.card_settings), "the window's own config holds the wording");
                 Assert.AreEqual("Dismiss", wording(CardHost.Of(session).CardSettings), "the running wall holds it (the push reached WallSession)");
@@ -249,7 +244,7 @@ namespace TileStories.Editor.Tests
                 yield return ScrollWindowTo("Block field heading en#" + mapIndex);
                 yield return _window.ReplaceText("Block field heading en#" + mapIndex, "Live heading");
                 yield return _window.ClickAway();
-                yield return Frames(10);
+                yield return PoiEditorWindowHost.UntilPlayShows(() => sheet.Stack.HeadingOf(sheet.Stack.BoundViews.OfType<TodayMapBlockView>().First()).text == "Live heading", 10);
                 Assert.AreEqual("Live heading", sheet.Stack.HeadingOf(sheet.Stack.BoundViews.OfType<TodayMapBlockView>().First()).text,
                     "the typed heading reached the open card (" + headingBefore + " -> Live heading)");
                 yield return Shot("LiveEdit_2_typed_heading");
@@ -264,7 +259,7 @@ namespace TileStories.Editor.Tests
                 yield return ScrollWindowTo("Card add block#0");
                 _window.Click("Card add block#0");
                 yield return _window.WaitForRepaint();
-                yield return Frames(10);
+                yield return PoiEditorWindowHost.UntilPlayShows(() => sheet.Stack.BoundViews.Count == blocksBefore + 1, 10);
                 Assert.AreEqual(blocksBefore + 1, sheet.Stack.BoundViews.Count, "the new block is on the open card");
                 Assert.AreEqual(showOnWallBefore + 1, sheet.Stack.BoundViews.OfType<ShowOnWallBlockView>().Count(), "and it is the Show On Wall the developer added");
                 Assert.AreEqual(SheetStopRule.Stop.Full, sheet.Stop);
@@ -278,7 +273,7 @@ namespace TileStories.Editor.Tests
                 string other = infoDefinition.Variants.First(v => v != current);
                 Assert.IsTrue(infoView.Root.ClassListContains("card-today--" + current), "precondition: the card draws the Block Library default look");
                 typeof(POIEditorToolWindow).GetMethod("DrawConfigMutationScope", Instance).Invoke(_window.Editor, new object[] { (Action)(() => info.variant = other), false });
-                yield return Frames(10);
+                yield return PoiEditorWindowHost.UntilPlayShows(() => sheet.Stack.BoundViews.OfType<TodayMapBlockView>().First().Root.ClassListContains("card-today--" + other), 10);
                 var infoAfter = sheet.Stack.BoundViews.OfType<TodayMapBlockView>().First();
                 Assert.IsTrue(infoAfter.Root.ClassListContains("card-today--" + other), "the open card draws the block in its new look (" + current + " -> " + other + ")");
                 Assert.IsFalse(infoAfter.Root.ClassListContains("card-today--" + current), "and no longer in the old one");
@@ -286,16 +281,16 @@ namespace TileStories.Editor.Tests
 
                 // Undo, one edit at a time: each edit comes back off the open card
                 yield return _window.PressUndo();
-                yield return Frames(10);
+                yield return PoiEditorWindowHost.UntilPlayShows(() => sheet.Stack.BoundViews.OfType<TodayMapBlockView>().First().Root.ClassListContains("card-today--" + current), 10);
                 Assert.IsTrue(sheet.Stack.BoundViews.OfType<TodayMapBlockView>().First().Root.ClassListContains("card-today--" + current), "Ctrl+Z: the old look is back");
                 yield return _window.PressUndo();
-                yield return Frames(10);
+                yield return PoiEditorWindowHost.UntilPlayShows(() => sheet.Stack.BoundViews.Count == blocksBefore, 10);
                 Assert.AreEqual(blocksBefore, sheet.Stack.BoundViews.Count, "Ctrl+Z: the added block is gone from the open card");
                 yield return _window.PressUndo();
-                yield return Frames(10);
+                yield return PoiEditorWindowHost.UntilPlayShows(() => sheet.Stack.HeadingOf(sheet.Stack.BoundViews.OfType<TodayMapBlockView>().First()).text == headingBefore, 10);
                 Assert.AreEqual(headingBefore, sheet.Stack.HeadingOf(sheet.Stack.BoundViews.OfType<TodayMapBlockView>().First()).text, "Ctrl+Z: the old heading is back");
                 yield return _window.PressUndo();
-                yield return Frames(10);
+                yield return PoiEditorWindowHost.UntilPlayShows(() => sheet.CloseButton.tooltip == closeBefore, 10);
                 Assert.AreEqual(closeBefore, sheet.CloseButton.tooltip, "Ctrl+Z: the framework's wording is back on the close button");
                 Assert.AreEqual(SheetStopRule.Stop.Full, sheet.Stop, "through all of it the card kept its stop");
                 Assert.AreEqual(scrolled, sheet.Stack.Scroll.scrollOffset.y, 2f, "...and its scroll");

@@ -44,11 +44,6 @@ namespace TileStories.Editor.Tests
             _window = null;
         }
 
-        private static IEnumerator Frames(int count)
-        {
-            for (int i = 0; i < count; i++) yield return null;
-        }
-
         // The story's page as the open card draws it now
         private ComposedBlockView Page
         {
@@ -64,12 +59,13 @@ namespace TileStories.Editor.Tests
         private VisualElement RootOf(string id) => Page.Shown.Single(s => s.Row.Id == id).Component.Root;
         private string TextOf(string id) => ((LineElement)Page.Shown.Single(s => s.Row.Id == id).Component).Text.text;
 
-        private IEnumerator Click(string probeKey)
+        // A real click, then the open page is waited on for what the click does (cap: the old 15 frames)
+        private IEnumerator Click(string probeKey, System.Func<bool> shown)
         {
             yield return _window.ScrollTo(probeKey);
             _window.Click(probeKey);
             yield return _window.WaitForRepaint();
-            yield return Frames(15);
+            yield return PoiEditorWindowHost.UntilPlayShows(shown, 15);
         }
 
         [UnityTest]
@@ -93,12 +89,12 @@ namespace TileStories.Editor.Tests
                 }
                 Assert.IsNotNull(session, "the wall scene runs a WallSession");
                 SelectionEventBus.Select(Poi);
-                yield return Frames(20);
+                yield return PoiEditorWindowHost.UntilPlayShows(() => card.ShownPoiId == Poi, 20);
                 _sheet = card.Sheet;
                 _sheet.SetStop(SheetStopRule.Stop.Full);
-                yield return Frames(20);
+                yield return PoiEditorWindowHost.UntilPlayShows(() => _sheet.IsOpen && _sheet.Stop == SheetStopRule.Stop.Full, 20);
                 _sheet.OpenFullView(StoryKey);
-                yield return Frames(20);
+                yield return PoiEditorWindowHost.UntilPlayShows(() => _sheet.FullView.IsOpen && ShownIds.Count == 17, 20);
                 var before = ShownIds;
                 Assert.AreEqual(17, before.Count, "precondition: the story's page draws its 17 rows");
                 string title = TextOf("el_2");
@@ -119,35 +115,44 @@ namespace TileStories.Editor.Tests
                 yield return _window.ScrollTo("Story page text en#2");
                 yield return _window.ReplaceText("Story page text en#2", "Two hundred and fifty years, live");
                 yield return _window.ClickAway();
-                yield return Frames(15);
+                yield return PoiEditorWindowHost.UntilPlayShows(() => TextOf("el_2").EndsWith("Two hundred and fifty years, live"), 15);
                 // - the label's text carries the component's own leading tag before the words (ElementStyle.WithLeading)
                 StringAssert.EndsWith("Two hundred and fifty years, live", TextOf("el_2"), "the open page shows the typed title");
 
                 // - its tone: Accent
                 int accent = Array.IndexOf(new[] { BuiltInElements.ToneNeutral, BuiltInElements.ToneFamily, BuiltInElements.ToneAccent, BuiltInElements.ToneInverse },
                     BuiltInElements.ToneAccent);
-                yield return Click("Story page look tone " + accent + "#2");
+                yield return Click("Story page look tone " + accent + "#2", () => RootOf("el_2").ClassListContains(ElementStyle.RootClass + "--tone-accent"));
                 Assert.IsTrue(RootOf("el_2").ClassListContains(ElementStyle.RootClass + "--tone-accent"), "the open page's title wears the Accent tone");
 
                 // - its motion: None (Auto = a reveal before)
                 Assert.AreEqual(ElementOptions.MotionReveal, Page.Motion.EffectOf(RootOf("el_2")), "precondition: the title is revealed (Auto)");
-                yield return Click("Story page motion effect 1#2");
+                yield return Click("Story page motion effect 1#2", () => Page.Motion.EffectOf(RootOf("el_2")) == "");
                 Assert.AreEqual("", Page.Motion.EffectOf(RootOf("el_2")), "None: the open page's title does not move any more");
 
                 // - one step down, then the lede below it deleted
-                yield return Click("Story page down#2");
+                yield return Click("Story page down#2", () => ShownIds.IndexOf("el_2") == ShownIds.IndexOf("el_3") + 1);
                 var moved = ShownIds;
                 Assert.AreEqual(moved.IndexOf("el_3") + 1, moved.IndexOf("el_2"), "the title now under the lede, on the open page");
-                yield return Click("Story page delete#2");
+                yield return Click("Story page delete#2", () => !ShownIds.Contains("el_3"));
                 CollectionAssert.DoesNotContain(ShownIds, "el_3", "the deleted lede is gone from the open page");
                 Assert.AreEqual(16, ShownIds.Count);
 
                 // - every edit one step: five Ctrl+Z give the shipped page back, live
                 Assert.AreEqual(steps + 5, _window.UndoStepsLeft, "five edits, five undo steps");
+                // - what each Ctrl+Z brings back, in the order the edits are undone (delete, down, motion, tone, words)
+                var undone = new System.Func<bool>[]
+                {
+                    () => ShownIds.Contains("el_3"),
+                    () => ShownIds.IndexOf("el_2") < ShownIds.IndexOf("el_3"),
+                    () => Page.Motion.EffectOf(RootOf("el_2")) == ElementOptions.MotionReveal,
+                    () => !RootOf("el_2").ClassListContains(ElementStyle.RootClass + "--tone-accent"),
+                    () => TextOf("el_2") == title,
+                };
                 for (int i = 0; i < 5; i++)
                 {
                     yield return _window.PressUndo();
-                    yield return Frames(15);
+                    yield return PoiEditorWindowHost.UntilPlayShows(undone[i], 15);
                 }
                 CollectionAssert.AreEqual(before, ShownIds, "Ctrl+Z x5: the page's rows and order are the shipped ones");
                 Assert.AreEqual(title, TextOf("el_2"), "its title's words");
@@ -185,10 +190,10 @@ namespace TileStories.Editor.Tests
                 }
                 Assert.IsNotNull(session, "the wall scene runs a WallSession");
                 SelectionEventBus.Select(Poi);
-                yield return Frames(20);
+                yield return PoiEditorWindowHost.UntilPlayShows(() => card.ShownPoiId == Poi, 20);
                 _sheet = card.Sheet;
                 _sheet.SetStop(SheetStopRule.Stop.Full);
-                yield return Frames(20);
+                yield return PoiEditorWindowHost.UntilPlayShows(() => _sheet.IsOpen && _sheet.Stop == SheetStopRule.Stop.Full, 20);
                 ComposedBlockView Preview() => (ComposedBlockView)_sheet.Stack.ViewOfBlock(StoryKey);
                 Assert.AreEqual(ElementOptions.MotionReveal, Preview().Motion.EffectOf(Preview().Root), "precondition: the story's preview rises in");
 
@@ -203,9 +208,9 @@ namespace TileStories.Editor.Tests
                 int blocks = _sheet.Context.Poi.card.blocks.Count;
 
                 // - Block Entry None, Tap Nothing: real clicks; the rebound preview is simply there
-                yield return Click("Story preview entry 1#0");
+                yield return Click("Story preview entry 1#0", () => Preview().Motion.EffectOf(Preview().Root) == "");
                 Assert.AreEqual("", Preview().Motion.EffectOf(Preview().Root), "the running preview no longer rises in");
-                yield return Click("Story preview tap 1#0");
+                yield return Click("Story preview tap 1#0", () => BlockSurfaces.PreviewTap(_sheet.Context.Poi.card.blocks.Single(b => b.key == StoryKey)) == ElementOptions.PreviewTapNone);
                 Assert.AreEqual(ElementOptions.PreviewTapNone, BlockSurfaces.PreviewTap(_sheet.Context.Poi.card.blocks.Single(b => b.key == StoryKey)),
                     "the running card's story taps open nothing but its Open Row");
 
@@ -219,17 +224,24 @@ namespace TileStories.Editor.Tests
                 for (int frame = 0; frame < 90 && !seen.ContainsKey(1); frame++) { popup.Repaint(); yield return null; }
                 popup.SendEvent(new Event { type = EventType.MouseDown, button = 0, clickCount = 1, mousePosition = seen[1].center });
                 yield return _window.WaitForRepaint();
-                yield return Frames(15);
+                yield return PoiEditorWindowHost.UntilPlayShows(() => _sheet.Context.Poi.card.blocks.Count == blocks + 1, 15);
                 var added = _sheet.Context.Poi.card.blocks.Last();
                 Assert.AreEqual(blocks + 1, _sheet.Context.Poi.card.blocks.Count, "the running card's point holds the new block");
                 Assert.AreEqual(BlockTemplates.ShortKey, BlockSurfaces.TemplateOf(added));
                 Assert.AreEqual(4, BlockSurfaces.PageRows(added, BuiltInBlocks.Story).Count, "with the template's four rows");
 
                 Assert.AreEqual(steps + 3, _window.UndoStepsLeft, "three edits, three undo steps");
+                // - what each Ctrl+Z brings back (the template block, the tap, the entry)
+                var undone = new System.Func<bool>[]
+                {
+                    () => _sheet.Context.Poi.card.blocks.Count == blocks,
+                    () => BlockSurfaces.PreviewTap(_sheet.Context.Poi.card.blocks.Single(b => b.key == StoryKey)) != ElementOptions.PreviewTapNone,
+                    () => Preview().Motion.EffectOf(Preview().Root) == ElementOptions.MotionReveal,
+                };
                 for (int i = 0; i < 3; i++)
                 {
                     yield return _window.PressUndo();
-                    yield return Frames(15);
+                    yield return PoiEditorWindowHost.UntilPlayShows(undone[i], 15);
                 }
                 Assert.AreEqual(blocks, _sheet.Context.Poi.card.blocks.Count, "Ctrl+Z: the block left the running card");
                 Assert.AreEqual(ElementOptions.MotionReveal, Preview().Motion.EffectOf(Preview().Root), "Ctrl+Z: the preview rises in again");
