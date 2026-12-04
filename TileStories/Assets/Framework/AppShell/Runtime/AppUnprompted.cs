@@ -18,6 +18,7 @@ namespace TileStories.AppShell
             ServicesRegistrations.Register(things);
             AppShellRegistrations.Register(things);
             TileStories.Wall.WallRegistrations.Register(things);
+            TileStories.WallTime.WallTimeRegistrations.Register(things);
             return things;
         }
 

@@ -623,5 +623,10 @@
   ],
   "loupe": {
     "stop": "today"
-  }
+  },
+  "quick_acts": [
+    "c1700",
+    "quake",
+    "rebuild"
+  ]
 }

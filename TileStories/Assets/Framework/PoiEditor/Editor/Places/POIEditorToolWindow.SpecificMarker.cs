@@ -376,9 +376,25 @@ namespace TileStories.Editor
                 _config.hierarchy_levels?.Find(l => l != null && l.key == poi.hierarchy_level_key),
                 _config.effect_defaults), 0f);
 
+            // - the rows other domains draw on the place beside its category and level (3.3.1 What it is: its time)
+            DrawPoiIndexRows(poi, PoiWhatItIsPart);
+
             poi.has_custom_symbol = DrawToggleField("Use Custom Symbol", poi.has_custom_symbol, PoiCustomSymbolHelp);
             if (poi.has_custom_symbol)
                 DrawPoiCustomSymbolRow(poi);
+        }
+
+        // 3.3.1 Identity's part What it is (the index's pl:cats)
+        private const string PoiWhatItIsPart = "pl:cats";
+
+        // A POI's rows of one part that have an [EditorRow] drawer, drawn on this POI (EditorPartContext.Item), in the index's order
+        private void DrawPoiIndexRows(POIData poi, string partId)
+        {
+            var index = EditorIndex.Shared;
+            foreach (var node in index.AllNodes())
+                foreach (var row in node.RowsOf(partId))
+                    if (EditorRowRegistry.Drawers.ContainsKey(row.Id))
+                        EditorRowDispatch.DrawOne(new EditorPartContext(partId, HostOfParts, poi), index, node, row);
         }
 
         // Custom symbol row (shown under "Use Custom Symbol"): label, the clickable thumbnail (the

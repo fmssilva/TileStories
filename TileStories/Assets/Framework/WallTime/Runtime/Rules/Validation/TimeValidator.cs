@@ -31,7 +31,8 @@ namespace TileStories.WallTime
     // The build's check of the wall's time (Unity PROPOSED TimeValidator): every axis has two stops or more, its home among them,
     // each stop a unique id, an importance 1-3, a name in every language and (a Years axis) a date that reads, in time order; one Day
     // axis a wall; each highlight a span on its axis with a year, a name, and a zoom of two stops or more, each with its time, day,
-    // name and still; a picture labelled Today never depicts a year before TimeFixedRules.TodayFrom. One line per problem.
+    // name and still; each quick act a Years stop, once; a picture labelled Today never depicts a year before TimeFixedRules.TodayFrom.
+    // One line per problem.
     // Lab origin: src/world/time-plan.js timeProblems (without the scene's acts: they are Stories' checks, PORT_MAP.md) and
     // timeLabelProblems. Lines are ASCII (Editor text): the Lab's " > " separator was a single angle quote.
     public static class TimeValidator
@@ -81,12 +82,26 @@ namespace TileStories.WallTime
             // one dial per wall: the day is one axis of kind day (a second would ask for a second dial and a second clock of the light)
             if (axes.Count(a => a.kind == TimeAxisKinds.Day) > 1) output.Add(Root + ": more than one Day axis (a wall has one day, one dial)");
 
+            QuickActProblems(time, output);
+
             foreach (var axis in axes)
                 foreach (var h in TimeRule.Highlights(axis))
                     HighlightProblems(time, axis, h, languages, output);
 
             output.AddRange(LabelProblems(time, labels, media));
             return output;
+        }
+
+        // The quick acts: each a stop of the Years axis, listed once (an empty list: every act)
+        private static void QuickActProblems(TimeRule time, List<string> output)
+        {
+            var seen = new HashSet<string>();
+            foreach (string id in time.Definition.quick_acts ?? new List<string>())
+            {
+                string n = Root + " > Quick acts > " + id;
+                if (!seen.Add(id)) output.Add(n + ": listed twice");
+                else if (time.YearsAxis == null || TimeRule.StopIndex(time.YearsAxis, id) < 0) output.Add(n + ": no stop of the Years axis");
+            }
         }
 
         // One highlight's problems: its span, its name, its zoom and the zoom's stops

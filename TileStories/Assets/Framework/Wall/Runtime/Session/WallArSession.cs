@@ -11,6 +11,7 @@ namespace TileStories.Wall
     //     line carries ms = the time from the session's start to it);
     //   - ContentChanged (the markers fade out / back), SteadyChanged (IArWall.IsLocalised, LookAwayRule's Tracking);
     //   - Resumed (seconds away: WallTime's home after a pause, M4), WalkedOff (once per walk-off: a route or tour stops, M5 / M10).
+    // A wall with no AR session (the flat wall, no tracker) steps StepAway instead: only its Resumed, nothing else changes.
     public sealed class WallArSession
     {
         public const string MetricFeature = "ar", MetricEv = "state";
@@ -32,6 +33,8 @@ namespace TileStories.Wall
         public event Action<bool> SteadyChanged;
         public event Action<double> Resumed;
         public event Action WalkedOff;
+
+        private double? _awayS;
 
         // The AR session started now (the camera allowed): the time to the first lock counts from here
         public void Started()
@@ -75,6 +78,14 @@ namespace TileStories.Wall
             if (step.ResumedAfterS.HasValue) Resumed?.Invoke(step.ResumedAfterS.Value);
             if (step.WalkedOff) WalkedOff?.Invoke();
             return step;
+        }
+
+        // One frame of a wall with no AR session: the background alone, so the step back to the front raises Resumed
+        public void StepAway(bool foreground, double dt)
+        {
+            var (awayS, resumed) = ArSessionRule.Away(_awayS, foreground, dt);
+            _awayS = awayS;
+            if (resumed.HasValue) Resumed?.Invoke(resumed.Value);
         }
 
         // The state's word in the study's lines and the dev panel (lower case, as the Lab's stand-ins)

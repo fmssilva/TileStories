@@ -11,8 +11,9 @@ namespace TileStories.WallTime
     // The time control (the Lab's world/time-control.js and time-control.css, round B1): one control on the app's glass, the wall's one
     // clock under the visitor's finger. A "Through time" chip opens it; three rows: the stop now (its date and name), the track over the
     // stops the visitor sees (equal steps, each stop's words under its tick) and the actions (As painted -- the wall's home -- and Done).
-    // A drag follows the finger, a tap on the track sweeps there, As painted glides home; Done or 25 s untouched close it and the wall
-    // goes home. It mounts into the scene's UIDocument (the Shared PanelSettings) and writes TimeState only (TimeMover.Visitor / Home).
+    // A drag follows the finger, a tap on the track sweeps there, As painted sweeps home; Done or 25 s untouched close it and the wall
+    // goes home. Every sweep is the wall's one runner (WallTimeHost.Sweeper); a drag stops it. It mounts into the scene's UIDocument (the
+    // Shared PanelSettings) and writes TimeState only (TimeMover.Visitor / Home).
     public class TimeControlView : MonoBehaviour
     {
         public const string RootName = "ts-time-root";
@@ -25,6 +26,7 @@ namespace TileStories.WallTime
         [SerializeField] private StyleSheet styleSheet;
 
         private TimeState _state;
+        private TimeSweepRunner _sweeper;
         private IReadOnlyList<int> _ticks = new List<int>();
         private string _language = "en";
         private VisualElement _root, _panel, _ruler, _thumb, _fill;
@@ -32,7 +34,7 @@ namespace TileStories.WallTime
         private Button _entry, _home, _done;
         private readonly List<VisualElement> _tickMarks = new List<VisualElement>();
         private float _lastTouch;
-        private IVisualElementScheduledItem _glide, _idle;
+        private IVisualElementScheduledItem _idle;
         private Vector2 _pressAt;
         private bool _dragging;
 
@@ -65,6 +67,7 @@ namespace TileStories.WallTime
             var axis = state?.Rule.YearsAxis;
             if (axis == null || _root != null) return;
             _state = state;
+            _sweeper = wallSession != null ? WallTimeHost.Of(wallSession).Sweeper : null;
             // - the visitor's language (no profile service: the wall's fallback)
             _language = AppProfile.Service?.Language.Lang;
             if (string.IsNullOrEmpty(_language))
@@ -229,27 +232,14 @@ namespace TileStories.WallTime
             _home.EnableInClassList("ts-time__chip--quiet", atHome);
         }
 
-        // Ease from where the wall is to v over GlideSeconds (Reduce Motion is M2's: a glide today)
+        // Sweep from where the wall is to v (the wall's one runner: its places' beats, Calm, Reduce Motion); no runner: there at once
         private void Glide(double target, TimeMover by)
         {
-            StopGlide();
-            double from = _state.ValueOf(_state.Rule.YearsId);
-            if (System.Math.Abs(from - target) < 0.001) { _state.SetTime(_state.Rule.YearsId, target, by); return; }
-            float start = Time.realtimeSinceStartup;
-            _glide = _root.schedule.Execute(() =>
-            {
-                float t = Mathf.Clamp01((Time.realtimeSinceStartup - start) / TimeControlRule.GlideSeconds);
-                float eased = 1f - Mathf.Pow(1f - t, 3f);
-                _state.SetTime(_state.Rule.YearsId, t >= 1f ? target : System.Math.Round(from + (target - from) * eased, 3), by);
-                if (t >= 1f) StopGlide();
-            }).Every(16);
+            if (_sweeper != null) _sweeper.Run(_state.Rule.YearsId, target, by);
+            else _state.SetTime(_state.Rule.YearsId, target, by);
         }
 
-        private void StopGlide()
-        {
-            _glide?.Pause();
-            _glide = null;
-        }
+        private void StopGlide() => _sweeper?.Stop();
 
         private void CloseWhenIdle()
         {

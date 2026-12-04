@@ -15,6 +15,10 @@ namespace TileStories.WallTime
     // (the time control, the card's chip) reads State; only the control and the chip's x write it. WallTimeHost.Of(session) reaches it.
     // Beside the clock it holds:
     //   - Events (TimeEvents): the clock crossed a stop (StopCrossed, typed, upward) and the study's `time` lines, ticked each frame;
+    //   - Sweeper (TimeSweepRunner): the one sweep every surface asks for (the time control's tap, As painted, Done), paced by the wall's
+    //     places, Calm and Reduce Motion (the app's motion now), ticked each frame;
+    //   - What changed between two Years stops (WhatChangedRule over the wall's places; a place's box is its marker's point: the places
+    //     carry no box, and Unity's data has no painted patches yet);
     //   - home after a pause: the AR session's step out of the background (WallArSession.Resumed) sends the wall home when the rule says
     //     (TimeRule.PauseHome, the wall's home_min);
     //   - the site (UseSite, handed in by Geo from geo.json) and the sun there now (SunNow, SunDayStop); no site: no sun;
@@ -34,6 +38,9 @@ namespace TileStories.WallTime
 
         // The clock's typed events and study lines (null until the clock exists)
         public TimeEvents Events { get; private set; }
+
+        // The wall's one sweep (null until the clock exists)
+        public TimeSweepRunner Sweeper { get; private set; }
 
         // The clock crossed a stop (forwarded from Events, so a listener may subscribe before the clock exists)
         public event Action<StopCrossing> StopCrossed;
@@ -76,6 +83,7 @@ namespace TileStories.WallTime
                 State = new TimeState(rule, _utcNow);
                 Events = new TimeEvents(State, () => Time.realtimeSinceStartupAsDouble, (f, e, w, ms) => AppMetrics.Log(f, e, w, ms));
                 Events.StopCrossed += c => StopCrossed?.Invoke(c);
+                Sweeper = new TimeSweepRunner(State, () => Time.realtimeSinceStartupAsDouble, PlaceFacts, MotionNow);
             }
             else State.UseRule(rule);
             // - Wall's seams: a Wall Life use's When and its wait against this clock (Wall never names WallTime)
@@ -110,7 +118,46 @@ namespace TileStories.WallTime
             TsLog.Info("[WallTime] home after a pause of " + Mathf.RoundToInt((float)(awaySeconds / 60)) + " min");
         }
 
-        private void Update() => Events?.Tick();
+        // What changed from one Years stop to another (n <= 0: the loupe's count); kind Stayed: what stood at both
+        public List<TimeChange> WhatChanged(string fromStop, string toStop, WhatChangedKind kind = WhatChangedKind.Changed, int n = 0) =>
+            State == null ? new List<TimeChange>()
+                : WhatChangedRule.Changes(State.Rule, fromStop, toStop, null, ChangePlacesOf(_session != null ? _session.Config : null), kind, n);
+
+        // The wall's places as What changed reads them: each one's name (the visitor's words), its marker's point on the wall (x right,
+        // y down, metres: a box of no size) and its time facts
+        public static List<ChangePlace> ChangePlacesOf(WallConfigData config)
+        {
+            var keys = ConditionKeys(config);
+            return (config?.pois ?? new List<POIData>()).Where(p => p != null).Select(p =>
+            {
+                double x = p.position?.x ?? 0, y = -(p.position?.y ?? 0);
+                return new ChangePlace(p.id, PlaceText.Name(p), new ChangeBox(x, y, x, y), PlaceTimeRule.FactsOf(p, keys));
+            }).ToList();
+        }
+
+        private void Update()
+        {
+            Sweeper?.Tick();
+            Events?.Tick();
+        }
+
+        // The wall's places' time facts (the sweep's beats)
+        private IReadOnlyList<PlaceTimeFacts> PlaceFacts()
+        {
+            var config = _session != null ? _session.Config : null;
+            var keys = ConditionKeys(config);
+            return (config?.pois ?? new List<POIData>()).Where(p => p != null).Select(p => PlaceTimeRule.FactsOf(p, keys)).ToList();
+        }
+
+        // The app's motion now: Calm, and whether a transition is reduced (the Lab's motionOf("transition") !== "play")
+        private static (bool Calm, bool Reduce) MotionNow()
+        {
+            var m = UiMotion.MotionNow();
+            var reduced = ThemeController.ReduceCut ? ReducedTransition.Cut : ReducedTransition.Fade;
+            return (m.Calm, MotionRule.Of(TransitionKind, m, reduced) != MotionForm.Play);
+        }
+
+        private const string TransitionKind = "transition";
 
         private void OnDestroy()
         {

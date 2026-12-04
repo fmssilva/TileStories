@@ -97,7 +97,7 @@
   "TileStories.Data.WallLifeTierForms": "{\"low\":\"full\",\"mid\":\"full\",\"high\":\"full\"}",
   "TileStories.Data.WallPlaneData": "{\"w\":0.0,\"h\":0.0,\"cm_per_unit\":1.0,\"scale_verified\":false,\"measured_m\":0.0}",
   "TileStories.Data.WallShape": "{\"key\":\"\",\"name\":[],\"type\":\"polygon\",\"knots\":[],\"default_corner\":\"sharp\",\"at\":{\"x\":0.0,\"y\":0.0,\"corner\":\"\",\"radius\":0.0},\"role\":\"\",\"look\":\"\",\"verified\":false}",
-  "TileStories.Data.WallTimeDefinition": "{\"format\":\"time\",\"version\":2,\"axes\":[],\"loupe\":{\"on\":true,\"stop\":\"\",\"look\":\"clear\",\"calm\":false},\"hidden\":[],\"rules\":{\"home_min\":30,\"one_control\":true},\"date_offers\":[]}",
+  "TileStories.Data.WallTimeDefinition": "{\"format\":\"time\",\"version\":2,\"axes\":[],\"loupe\":{\"on\":true,\"stop\":\"\",\"look\":\"clear\",\"calm\":false},\"hidden\":[],\"rules\":{\"home_min\":30,\"one_control\":true},\"date_offers\":[],\"quick_acts\":[]}",
   "TileStories.Data.WallTimeRules": "{\"home_min\":30,\"one_control\":true}",
   "TileStories.Data.ZoneData": "{\"format\":\"zone\",\"version\":1,\"id\":\"\",\"kind\":\"section\",\"name\":[],\"reader\":[],\"shape\":{\"key\":\"\",\"name\":[],\"type\":\"rect\",\"knots\":[],\"default_corner\":\"sharp\",\"at\":{\"x\":0.0,\"y\":0.0,\"corner\":\"\",\"radius\":0.0},\"role\":\"\",\"look\":\"\",\"verified\":false},\"spot\":\"\",\"story\":[],\"find\":\"\",\"motif\":\"\",\"pattern\":false}",
   "TileStories.Data.ZoomOnSelectSettings": "{\"enabled\":true,\"trigger\":\"marker\",\"neighbour_radius_px\":60.0,\"min_neighbours\":2,\"factor\":2.0}",

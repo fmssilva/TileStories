@@ -40,7 +40,10 @@ namespace TileStories.Editor
         {
             DrawEditorRow(out float rowWidth, out _, extraIndentPixels);
             using (new FieldLabelWidthCompensationScope(extraIndentPixels))
+            {
                 value = EditorGUILayout.TextField(label, value ?? "", GUILayout.Width(FieldWidth(rowWidth, helpText)), GUILayout.ExpandWidth(false));
+                ReportValueColumn(label);
+            }
             DrawRowHelp(label, helpText);
             EditorRowEnd();
             return value;
@@ -50,7 +53,10 @@ namespace TileStories.Editor
         {
             DrawEditorRow(out float rowWidth, out _, extraIndentPixels);
             using (new FieldLabelWidthCompensationScope(extraIndentPixels))
+            {
                 value = EditorGUILayout.IntField(label, value, GUILayout.Width(FieldWidth(rowWidth, helpText)), GUILayout.ExpandWidth(false));
+                ReportValueColumn(label);
+            }
             DrawRowHelp(label, helpText);
             EditorRowEnd();
             return value;
@@ -93,7 +99,20 @@ namespace TileStories.Editor
             }
             DrawRowHelp(helpTitle ?? label, helpText);
             EditorRowEnd();
+            string test = PopupTestPick(helpTitle ?? label);
+            if (test != null && Array.IndexOf(options, test) >= 0) return test;
             return idx >= 0 ? options[idx] : current;
+        }
+
+        // A test's pick for a popup row: asked (label) on any event but Layout and Repaint; its answer is the key picked (null: none).
+        // A popup's menu cannot be clicked from a test; everything after the pick is the window's own path
+        internal static Func<string, string> PopupPickForTest;
+
+        private static string PopupTestPick(string label)
+        {
+            var e = Event.current;
+            if (PopupPickForTest == null || e == null || e.type == EventType.Layout || e.type == EventType.Repaint) return null;
+            return PopupPickForTest(label);
         }
 
         // Same shared-row shape, for a popup whose value REFERENCES a taxonomy row (a POI's
@@ -107,9 +126,14 @@ namespace TileStories.Editor
             DrawEditorRow(out float rowWidth, out _, extraIndentPixels);
             int idx;
             using (new FieldLabelWidthCompensationScope(extraIndentPixels))
+            {
                 idx = EditorGUILayout.Popup(label, options.SelectedIndex, options.Labels, GUILayout.Width(FieldWidth(rowWidth, helpText)), GUILayout.ExpandWidth(false));
+                ReportValueColumn(label);
+            }
             DrawRowHelp(label, helpText);
             EditorRowEnd();
+            string test = PopupTestPick(label);
+            if (test != null && keys.Contains(test)) return test;
             // Nothing picked: hand back the stored value untouched (null and "" stay as they were)
             return idx == options.SelectedIndex ? current : options.KeyAt(idx);
         }

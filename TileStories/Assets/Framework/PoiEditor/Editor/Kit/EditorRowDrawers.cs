@@ -164,6 +164,21 @@ namespace TileStories.Editor
                         + string.Join(", ", options.Select(o => o.Name)) + ")" + (field.IsDesign ? "; it shows the style's own" : ""), MessageType.Warning);
         }
 
+        // A word row: a text box on the scope's cell (its language, and its audience for a content word), its label naming that cell
+        // ("Name (EN \u00b7 Expert)"). An edit writes the cell and, under the scope bar's "For everyone", the field's other empty cells
+        // of its language (ProfileValues.Set). Returns the cells (a list made when the field was not set)
+        public static List<ScopeCell> WordCell(EditorPartContext ctx, string label, List<ScopeCell> cells, ScopeField field, string help)
+        {
+            var at = ctx.Scope;
+            string now = ProfileValues.Cell(cells, field, at);
+            string edited = POIEditorToolWindow.DrawTextField(WordCellLabel(label, field, at), now, help);
+            return edited == now ? cells : ProfileValues.Set(cells, field, ctx.Dimensions, at, edited ?? "", ScopeBarPrefs.FillsEveryone);
+        }
+
+        // "Name (EN \u00b7 Expert)": a word row's label with the cell it edits
+        public static string WordCellLabel(string label, ScopeField field, ScopeOptions at) =>
+            label + " (" + string.Join(" \u00b7 ", field.Dimensions.Select(d => d == ScopeDimension.Lang ? at.Get(d).ToUpperInvariant() : NameOf(at.Get(d)))) + ")";
+
         // The cells of a field as lines ("Premium · Light: Soft"), when they do not all show one value; null when they do
         public static string VariesLine(List<ScopeCell> cells, ScopeField field, ScopeDimensions dimensions, IReadOnlyList<EditorIndex.Option> options)
         {

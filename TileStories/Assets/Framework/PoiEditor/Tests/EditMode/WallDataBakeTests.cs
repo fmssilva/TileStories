@@ -72,8 +72,9 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(JsonTree.Parse(authored).ToCompact(), baked, "the authored document without its white space");
             Assert.Less(baked.Length, authored.Length);
             Assert.AreEqual(2, JsonUtility.FromJson<WallTimeDefinition>(baked).axes.Count, "the device reads it into the record");
-            // - the baked time's SHA-256: the shared bake's since it took the time over, time.json v2 since M4e1 (names one word with cells)
-            Assert.AreEqual("9c355396d03c91b80c7a2bff8bf5a2d7ddaed4670db81af72006403552d4914e", Sha256(Path.Combine(Out, WallTimeRegistrations.Time.Path)));
+            // - the baked time's SHA-256: the shared bake's since it took the time over, time.json v2 since M4e1 (names one word with cells),
+            //   its quick acts since M4e2
+            Assert.AreEqual("b45a2dc5d1cb08eb384a344d88238998df86a01be31d44fa64dc1d3fb98976e9", Sha256(Path.Combine(Out, WallTimeRegistrations.Time.Path)));
         }
 
         private static string Sha256(string path)

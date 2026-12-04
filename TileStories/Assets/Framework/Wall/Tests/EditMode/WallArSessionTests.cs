@@ -139,6 +139,26 @@ namespace TileStories.Editor.Tests
         // ---- the main hint's form ----
 
         [Test]
+        public void AWallWithNoArSession_TellsOnlyItsStepBackFromTheBackground()
+        {
+            var s = new WallArSession();
+            var resumed = new List<double>();
+            int states = 0;
+            s.Resumed += resumed.Add;
+            s.StateChanged += (a, b) => states++;
+            s.StepAway(true, 0.02);
+            s.StepAway(false, 0.02);
+            s.StepAway(false, 31 * 60);
+            CollectionAssert.IsEmpty(resumed, "nothing while it is away");
+            s.StepAway(true, 0.5);
+            CollectionAssert.AreEqual(new[] { 31 * 60 + 0.5 }, resumed, "the step back: the time away (with this step's), as the AR session's");
+            s.StepAway(true, 0.02);
+            Assert.AreEqual(1, resumed.Count, "once");
+            Assert.AreEqual(0, states, "no AR state changes: the flat wall has none");
+            Assert.AreEqual(((double?)null, (double?)null), ArSessionRule.Away(null, true, 1), "in front and never away: nothing");
+        }
+
+        [Test]
         public void TheMainHint_TheMarkFirst_ThenTheHintWhenOn_ElseNone()
         {
             Assert.AreEqual("mark", MainHintView.Due(true, TrackingHint.PointAtTheWall, true), "the camera not on: the mark");

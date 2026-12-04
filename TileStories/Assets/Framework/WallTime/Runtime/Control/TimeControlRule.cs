@@ -11,8 +11,6 @@ namespace TileStories.WallTime
     {
         // Close after this long untouched (the Lab's TC_RULES.idle_s); the wall then goes home
         public const float IdleSeconds = 25f;
-        // A tap's sweep and As painted's glide, in seconds (a drag follows the finger)
-        public const float GlideSeconds = 0.6f;
 
         // The indices on the axis of the tick stops
         public static IReadOnlyList<int> TickIndices(TimeAxisDefinition axis, IReadOnlyList<string> tickIds) =>

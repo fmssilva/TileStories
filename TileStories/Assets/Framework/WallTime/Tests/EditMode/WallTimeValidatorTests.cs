@@ -55,5 +55,21 @@ namespace TileStories.Editor.Tests
             _time.Definition.axes.Add(new TimeAxisDefinition { id = "day2", kind = TimeAxisKinds.Day, name = day.name, home = day.home, cyclic = true, stops = day.stops });
             Assert.AreEqual(1, Problems().Count(p => p.Contains("one day, one dial")));
         }
+
+        // The quick acts: each a Years stop, once; an empty list (every act) and the shipped wall's three are fine
+        [Test]
+        public void QuickActs_EachAYearsStop_Once()
+        {
+            CollectionAssert.IsEmpty(Problems().Where(p => p.Contains("Quick acts")), "none listed: every act");
+            _time.Definition.quick_acts.AddRange(new[] { "c1700", "quake", "rebuild" });
+            CollectionAssert.IsEmpty(Problems().Where(p => p.Contains("Quick acts")), "the LivingRoom wall's three");
+            _time.Definition.quick_acts.AddRange(new[] { "quake", "dusk", "nowhere" });
+            CollectionAssert.AreEquivalent(new[]
+            {
+                "The wall's time > Quick acts > quake: listed twice",
+                "The wall's time > Quick acts > dusk: no stop of the Years axis",
+                "The wall's time > Quick acts > nowhere: no stop of the Years axis",
+            }, Problems().Where(p => p.Contains("Quick acts")).ToList(), "a Day stop is no act");
+        }
     }
 }

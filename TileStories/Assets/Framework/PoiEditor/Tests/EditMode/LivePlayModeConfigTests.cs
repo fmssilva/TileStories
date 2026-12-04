@@ -90,12 +90,12 @@ namespace TileStories.Editor.Tests
                 .GetValue(LivePlayModeConfigPush.CreateDispatcher())).Select(a => a.Name).ToList();
 
         [Test]
-        public void ThePushList_IsTodaysSeventeenDomains_InTheirApplyOrder()
+        public void ThePushList_IsTodaysEighteenDomains_InTheirApplyOrder()
         {
             CollectionAssert.AreEqual(new[]
             {
                 "effects", "orientation", "places", "marker", "poi-level", "lod", "zoom", "demo field", "displacement", "displacement demo",
-                "select filter search", "search demo", "detail card", "design system", "profiles", "screens", "policy",
+                "select filter search", "search demo", "detail card", "design system", "profiles", "screens", "policy", "time",
             }, RegisteredOrder(), "every applier of the Editor assembly, in its Order");
         }
 

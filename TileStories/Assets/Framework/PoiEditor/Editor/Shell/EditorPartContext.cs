@@ -51,13 +51,17 @@ namespace TileStories.Editor
         // The part's id in the index ("wall:time")
         public string PartId { get; }
 
+        // The record a list's drawer draws this part for (a POI of 3.3 A POI); null for a part of the wall or the app
+        public object Item { get; }
+
         // A test's probe: every foldout the context draws, by "<part id>/<key>" ("<part id>" for the framed one), with its title
         public static Action<string, string> FoldoutProbe;
 
-        public EditorPartContext(string partId, IEditorPartHost host)
+        public EditorPartContext(string partId, IEditorPartHost host, object item = null)
         {
             PartId = partId;
             _host = host;
+            Item = item;
         }
 
         public T Record<T>(WallDocumentFamily<T> family) where T : class, new() => _host.Record(family);

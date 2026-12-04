@@ -16,9 +16,9 @@ namespace TileStories.Editor.Tests
 {
     // A static part drawer on the real window: 3.1.4 The wall's time through its EditorPartContext.
     // WallTimeEditorPart draws it.
-    // The same section title, axis titles and rows as the window's old partial drew; the foldouts' state is the part's, kept in
-    // SessionState (a fresh context reads it back); the context hands the drawer the wall's record, languages, folder, edit scope
-    // and scope cell.
+    // The section title and axis titles as the window's old partial drew them; the foldouts' state is the part's, kept in SessionState
+    // (a fresh context reads it back); the context hands the drawer the wall's record, languages, folder, edit scope and scope cell.
+    // The part's rows themselves: WallTimeRowsTests.
     [Category("PoiEditor")]
     public class EditorPartContextTests
     {
@@ -72,23 +72,24 @@ namespace TileStories.Editor.Tests
             yield return _window.WaitForRepaint();
             Assert.AreEqual("Through the years  (7 stops, home c. 1700  As painted)", _foldouts[Part + "/years"], "the Years axis's title, as before");
             Assert.AreEqual("The day  (4 stops, home Morning)", _foldouts[Part + "/day"], "the Day axis's title, as before");
-            CollectionAssert.AreEquivalent(new[] { Part, Part + "/years", Part + "/day" }, _foldouts.Keys.Where(k => k == Part || k.StartsWith(Part + "/")),
-                "the section and one foldout per axis (the tab's other parts draw their own)");
+            CollectionAssert.AreEquivalent(new[] { Part, Part + "/years", Part + "/day", Part + "/rules", Part + "/date-offers", Part + "/quick-acts" },
+                _foldouts.Keys.Where(k => k == Part || k.StartsWith(Part + "/")),
+                "the section, one foldout per axis, the rules and the two lists, all collapsed (the tab's other parts draw their own)");
         }
 
         [Test]
-        public void TheAxisRows_AreTheStopsThenTheHighlights_AsBefore()
+        public void AStopsWords_FollowTheScopesLanguageAndAudience_WithNoFallback()
         {
             var years = ShippedTime().axes.Single(a => a.id == "years");
-            var lines = WallTimeEditorPart.AxisLines(years, "en", "expert");
-            Assert.AreEqual(8, lines.Count, "7 stops and 1 highlight");
-            Assert.AreEqual((" ", "1147  The castle is taken"), lines[0]);
-            Assert.AreEqual((" ", "c. 1500  The court moves to the river"), lines[1]);
-            Assert.AreEqual(("Home", "c. 1700  As painted"), lines.Single(l => l.Label == "Home"));
-            Assert.AreEqual(("Highlight", "The earthquake  (1755 - 1755)"), lines[7]);
+            Assert.AreEqual("1147  The castle is taken", WallTimeEditorPart.StopLabel(years, "y1147", "en", "expert"));
+            Assert.AreEqual("c. 1700  As painted", WallTimeEditorPart.StopLabel(years, years.home, "en", "expert"));
+            Assert.AreEqual("1755 \u00b7 The earthquake \u00b7 importance 1", WallTimeAxisRows.StopTitle(years, TimeRule.Stop(years, "quake"), "en", "expert"),
+                "a stop's collapsed row: its date, its name, its importance");
+            StringAssert.EndsWith("\u00b7 home", WallTimeAxisRows.StopTitle(years, TimeRule.Stop(years, years.home), "en", "expert"));
             Assert.AreNotEqual(WallTimeEditorPart.AxisTitle(years, "en", "expert"), WallTimeEditorPart.AxisTitle(years, "pt", "expert"), "the scope's language picks the words");
-            Assert.AreEqual(("Highlight", "The big shake  (1755 - 1755)"), WallTimeEditorPart.AxisLines(years, "en", "fun")[7], "the scope's audience picks Fun's words");
-            Assert.AreEqual(("Highlight", "  (1755 - 1755)"), WallTimeEditorPart.AxisLines(years, "fr", "expert")[7], "a language the wall lacks shows nothing: no fallback across languages");
+            Assert.AreEqual("1755  The big shake", WallTimeEditorPart.StopLabel(years, "quake", "en", "fun"), "the scope's audience picks Fun's words");
+            Assert.AreEqual("1755  quake", WallTimeEditorPart.StopLabel(years, "quake", "fr", "expert"), "a language the wall lacks shows no word (its id): no fallback across languages");
+            Assert.AreEqual("gone (missing)", WallTimeEditorPart.StopLabel(years, "gone", "en", "expert"), "a stop the axis lacks is named missing");
         }
 
         // A host of the test's own: what a drawer reaches without a window

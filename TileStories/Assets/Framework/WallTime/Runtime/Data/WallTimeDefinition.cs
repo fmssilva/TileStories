@@ -29,6 +29,10 @@ namespace TileStories.Data
         // The dates the wall marks (Lab TIME_OFFERS.dates, a code literal in the Lab: here data, because a date names this
         // wall's own history and Framework never names a wall). Read by TimeOfferRule.DateOfferOf
         public List<TimeDateOffer> date_offers = new();
+
+        // The wall's quick acts, in order: ids of the Years axis's stops (empty = every act). Read by Stories (M6), checked by
+        // TimeValidator (Lab ACT_RULES.quick_acts)
+        public List<string> quick_acts = new();
     }
 
     // The wall's own time rules (Lab timeRules(): its defaults are these initializers)

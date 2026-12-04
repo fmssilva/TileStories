@@ -65,6 +65,16 @@ namespace TileStories.Wall
             };
         }
 
+        // A wall with no AR session (the flat wall, a wall with no tracker): only the background is followed. awayS: the seconds in the
+        // background so far (null: in front). Returns the next awayS and, on the step back to the front, the seconds away (as Step's
+        // ResumedAfterS: the time in the background plus this step's)
+        public static (double? AwayS, double? ResumedAfterS) Away(double? awayS, bool foreground, double dt)
+        {
+            dt = dt > 0 ? dt : 0;
+            if (!foreground) return (awayS.HasValue ? awayS.Value + dt : 0, null);
+            return (null, awayS.HasValue ? awayS.Value + dt : (double?)null);
+        }
+
         private static ArSessionState Found(DeviceTracking device) =>
             device == DeviceTracking.Limited ? ArSessionState.Limited : ArSessionState.Tracking;
 

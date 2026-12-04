@@ -12,6 +12,7 @@ namespace TileStories.Wall
     //   - the hint (Hint: the main AR screen's record main.hint, drawn by AppShell);
     //   - Resumed / WalkedOff (typed events of WallArSession).
     // The flat wall (Flat, set by AppShell for a phone without AR): no session step, the content shown, never steady; FlatWallView draws it.
+    // It and a wall with no tracker still follow the background (WallArSession.StepAway): their step back to the front raises Resumed.
     // Dev stand-ins (DeviceStandIn: lose / find; NoArStandIn: a phone without AR) are set only by the dev tools (DevTools); a release
     // build never sets them.
     [DisallowMultipleComponent]
@@ -147,8 +148,12 @@ namespace TileStories.Wall
             double now = Time.realtimeSinceStartupAsDouble;
             double dt = _lastT < 0 ? 0 : now - _lastT;
             _lastT = now;
-            // - the flat wall has no session; a session with no tracker (a test's bare wall) has nothing to follow
-            if (_flat || _tracker == null) return;
+            // - the flat wall has no session, nor has a wall with no tracker (a test's bare wall): only their background is followed
+            if (_flat || _tracker == null)
+            {
+                Session.StepAway(!_paused && !_unfocused, dt);
+                return;
+            }
             var hintBefore = Hint;
             Session.Step(new ArSessionInput
             {

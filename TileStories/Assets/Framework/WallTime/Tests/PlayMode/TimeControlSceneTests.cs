@@ -11,8 +11,8 @@ namespace TileStories.Tests
 {
     // The wall's time on the REAL LivingRoom scene, with real taps and drags on the panel (the Lab's world/time-control.js and
     // time-card.js): the chip opens the control at the wall's home; a drag moves the years and the value line follows; a tap on the track
-    // sweeps there; As painted glides home; the card's chip says the year while the wall is away and its x takes the wall home; Done
-    // closes the control and the wall goes home.
+    // sweeps there (the wall's one runner); As painted sweeps home; the card's chip says the year while the wall is away and its x takes
+    // the wall home; Done closes the control and the wall goes home.
     [Category("WallTime")]
     public class TimeControlSceneTests : SearchSceneFixture
     {
@@ -21,6 +21,7 @@ namespace TileStories.Tests
 
         private TimeControlView _control;
         private TimeState _state;
+        private WallTimeHost _host;
 
         [UnitySetUp]
         public IEnumerator FindTheControl()
@@ -31,6 +32,7 @@ namespace TileStories.Tests
             for (int i = 0; i < 120 && (!host.IsReady || _control.Root == null); i++) yield return null;
             Assert.IsTrue(host.IsReady, "the wall's time document was read");
             _state = host.State;
+            _host = host;
             Assert.IsNotNull(_control.Root, "the control mounted on the scene's panel");
         }
 
@@ -52,11 +54,16 @@ namespace TileStories.Tests
             return new Vector2(left + share * r.contentRect.width, box.center.y);
         }
 
-        private IEnumerator Settle(float seconds = TimeControlRule.GlideSeconds + 0.3f)
+        // Until the wall's sweep arrives (at most SweepCapSeconds: the longest sweep's, TimeFixedRules.SweepMaxSeconds, with room)
+        private IEnumerator Settle()
         {
-            float end = Time.realtimeSinceStartup + seconds;
-            while (Time.realtimeSinceStartup < end) yield return null;
+            Assert.IsTrue(_host.Sweeper.Running, "precondition: a sweep runs");
+            float end = Time.realtimeSinceStartup + SweepCapSeconds;
+            while (_host.Sweeper.Running && Time.realtimeSinceStartup < end) yield return null;
+            Assert.IsFalse(_host.Sweeper.Running, "the sweep arrived within " + SweepCapSeconds + " s");
         }
+
+        private const float SweepCapSeconds = (float)TimeFixedRules.SweepMaxSeconds * 2f;
 
         [UnityTest]
         public IEnumerator Chip_OpensTheControl_AtTheWallsHome_WithEveryStopAsATick()
