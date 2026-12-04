@@ -22,7 +22,13 @@ edPart("ap:main",function(){var M="D.app.main";return fo("ap:main",'Main AR scre
         '<div class="sub2 gth">Its look <span class="sub">· one cell per style and mode, as the scope bar is set; an empty cell shows the style\'s own</span></div>'+
         row("Fill",pseg(M+".bar.fill",["glass","solid"],["Glass","Solid"]),"Glass: the camera blurred behind a light tint (Premium's). Solid: the panel's colour, no blur (Playful's; cheaper on older phones).")+
         row("Labels",pseg(M+".bar.labels",["both","icon"],["Icon and words","Icon only"]),"Icon and words (the default, both styles): the words under each icon. Icon only: a quieter bar; each button keeps its name for a screen reader.")+
-        row("Shape",pseg(M+".bar.shape",["floating","full"],["Floating","Full width"]),"Floating: a rounded bar with a margin, over the wall. Full width: edge to edge on the screen's foot. No current tab either way: the bar opens a place, it is not a tab bar.")},3)+
+        row("Shape",pseg(M+".bar.shape",["floating","full"],["Floating","Full width"]),"Floating: a rounded bar with a margin, over the wall. Full width: edge to edge on the screen's foot. No current tab either way: the bar opens a place, it is not a tab bar.")+
+        row("Form",pseg(M+".bar.form",["dock","pill","tabs"],["Split dock","Glass pill","Tab bar"]),"Split dock (the default): a narrower pill, the guide's AI button raised over its middle in a breathing glow (its ring shows the tour's progress). Glass pill: the bar alone, the button in its slot. Tab bar: the wall becomes the first tab and the chosen tab is highlighted; it reverses M2's \u201cnot a tab bar\u201d. Unity: NavBarView's form class; the glow a 9-slice sprite (Import), the breath and the slide USS transitions (Native).")},3)+
+    fo("ap:top",'Top buttons <span class="sub">· '+esc(mainTopItems().map(function(it){return TXT(it.word||ACTION[it.action].word)}).join(" · ")||"none")+'</span>',null,function(){
+      return note("Round buttons after the search, apart from it, on the action bar's grid (a tablet held sideways: a cluster at the top right). An action already on the action bar shows there only.")+
+        itemList(M+".top.items","app",MAIN_TOP_MAX,{id:"il:top",title:"Buttons",item:"button",sub:"left to right after the search, each an action of the app",words:"inline",
+          nest:{action:"arstatus",html:arBtnRows},
+          help:"What this button opens: one of the app's actions. The default is Settings (the gear: the same page as You's) and the AR button (its dot: green found, orange looking or limited, red lost, dark red the camera refused or an error, grey off, its glyph changing too; a tap opens the AR status panel, a new state its words, which fold back into it by themselves)."})},3)+
     fo("ap:point",'Pointing <span class="sub">· pointers to the places off the screen</span>',null,function(){var P="D.app.pointing";
       return row("Point to",pseg(P+".others",["off","top","all"],["Off","The best few","All"]),"Which places off the screen get a pointer at its edge. The best: the higher level first, then the nearer turn.")+
         row("How many",pslider(P+".max",1,8,1),"With The best few: at most this many pointers on the screen (2 by default), counting the target first (the route's next, the place picked in the search) and every other edge pointer (the tour's docked bead).",true)+
@@ -38,11 +44,11 @@ edPart("ap:explore",function(){var E="D.app.explore";return fo("ap:explore",'Exp
 /* each row's demo: the main screen on the Lisbon 1755 wall, the part ringed (the wall turned away for the mini-map and the hint) */
 function amDemoWall(){if(LAB.wall!=="lisbon")setWall("lisbon");if(G.gd)G.gd.camLater=false}
 rowDemos(function(key){
-  if(key==="D.app.main.minimap.city")return;
+  if(key==="D.app.main.minimap.city"||/^D\.app\.main\.arPanel\./.test(key))return;
   /* round L3g: Without the camera: the wall as a visitor who chose Continue without camera meets it (the flat wall's mark, or Explore) */
   if(key==="D.app.main.noCam")return{wall:true,wait:0,act:function(){amDemoWall();if(ui.tap)tapClose();G.gd.camLater=true;goScreen(cameraOn()?"main":"explore",{stop:"closed",reset:true});renderPhone(false)},ring:".ar-hint--nocam|.xp-cam|.mainc"};   // world/city-screen.js shows Today's city
   if(/^D\.app\.explore\./.test(key))return{view:"explore",stop:"closed",ring:".xp"};
-  var away=/^D\.app\.main\.(minimap\.(at|dots)|hints\.tracking)$/.test(key),ring=/search|near/.test(key)?".mn-search":/minimap/.test(key)?".mn-map":/hints/.test(key)?".mn-hint":/zoom/.test(key)?".mn-zoom":/buttons/.test(key)?".mn-bar":".mn-ptr|.mainc";
+  var away=/^D\.app\.main\.(minimap\.(at|dots)|hints\.tracking)$/.test(key),ring=/top\.items/.test(key)?".mn-tbtns":/bar\.form/.test(key)?".mn-bar|.gbtn-wrap":/search|near/.test(key)?".mn-search":/minimap/.test(key)?".mn-map":/hints/.test(key)?".mn-hint":/zoom/.test(key)?".mn-zoom":/buttons/.test(key)?".mn-bar":".mn-ptr|.mainc";
   if(/^D\.app\.(main|pointing)\./.test(key))return{wall:true,wait:0,act:function(){amDemoWall();if(ui.tap)tapClose();if(away)camTurn(70,0,0);else if(!camFlat())camTurn(0,0,0);renderPhone(false)},ring:ring}});
 /* A phone without AR changes what a phone without AR opens on (the preview bar's No AR shows it), not a drawing: behaviour for the self-test */
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.app\\.main\\.no(AR|Cam)$|"));

@@ -38,7 +38,7 @@ var TAP_ROW_MAX=5;
 /* the app's On tap (App › 1.3 › On tap): the row's buttons, the media its media slot offers, the search's summary card's row (each a list of
    {action, icon, word}: an action of the one registry, screen/router.js actionDef) and how far its line reaches */
 D.app.onTap={buttons:[{action:"card",icon:"lines",word:"tap_story"},{action:"guide",icon:"spark",word:"tap_guide"},{action:"save",icon:"heart",word:"tap_save"},{action:"media",icon:"image",word:"tap_media"}],
-  media:[{action:"then_now",icon:"compare",word:"tap_then_now"},{action:"gallery",icon:"gallery",word:"tap_gallery"},{action:"model_screen",icon:"ar",word:"tap_3d"},{action:"pano",icon:"compass",word:"tap_360"}],
+  media:[{action:"then_now",icon:"compare",word:"tap_then_now"},{action:"gallery",icon:"gallery",word:"tap_gallery"},{action:"model_screen",icon:"model3d",word:"tap_3d"},{action:"pano",icon:"compass",word:"tap_360"}],
   found:[{action:"card",icon:"lines",word:"tap_story"},{action:"save",icon:"heart",word:"tap_save"},{action:"take",icon:"route",word:"tap_take"}],line_cm:60};
 /* the float's Line, Picture, Button look and Facing are parts of the composer (world/on-tap-compose.js: a Recipe per Style, each part
    a design cell of its own) */

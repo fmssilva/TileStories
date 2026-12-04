@@ -142,11 +142,13 @@ const MP3 = fs.readFileSync(path.join(OUT, fs.readdirSync(OUT).filter(f => f.end
   // ---------- the ✦ and its menu ----------
   await past();
   const gb = await R('var w=ph.querySelector(".gbtn-wrap"),b=ph.querySelector(".gbtn"),a=ph.querySelector(".azfab"),n=document.getElementById("navbar");[!!b,!!a,b&&a&&b.getBoundingClientRect().right<=a.getBoundingClientRect().left,Math.round(n.getBoundingClientRect().top-w.getBoundingClientRect().bottom),ph.querySelector(".gbtn .gb-lab").textContent]');
-  ok('Past the hero: the ✦ (labelled Guide) and Azu beside it, not on each other, above the Navigation Bar', gb[0] && gb[1] && gb[2] && gb[3] >= 0 && gb[4] === 'Guide', gb);
-  ok('...44 px targets', (await size('.gbtn'))[1] >= 44 && (await size('.azfab'))[1] >= 44, [await size('.gbtn'), await size('.azfab')]);
+  /* round L3d: on the sheet Azu yields (the card's own Start the guide carries him); round V1c: on the wall he stands apart from the AI button */
+  ok('Past the hero: the ✦ (labelled Guide) alone at the foot of the sheet, on the line of the Navigation Bar (round L3d, gbFootAlign)', gb[0] && !gb[1] && gb[3] <= 0 && gb[3] >= -120 && gb[4] === 'Guide', gb);
+  ok('...44 px targets', (await size('.gbtn'))[1] >= 44, [await size('.gbtn')]);
   await R('scr.scrollTop=0'); await W(600); ok('...with the hero\'s Start the guide in sight: no ✦ (the hero is the way in)', await R('!ph.querySelector(".gbtn-wrap")'));
   await R('scr.scrollTop=900'); await W(600);
-  await tap('.gbtn'); await W(250);
+  /* round V1c: the AI panel grows out of the button (--ts-duration-slow): measured once grown */
+  await tap('.gbtn'); await W(250); await R('ph.querySelectorAll(".gbmenu").forEach(function(m){m.getAnimations().forEach(function(a){a.finish()})})');
   const items = await R('[].map.call(ph.querySelectorAll(".gbmenu [data-gbgo]"),function(b){return b.dataset.gbgo})');
   const ih = await R('[].map.call(ph.querySelectorAll(".gbmenu [data-gbgo]"),function(b){return Math.round(b.getBoundingClientRect().height)})');
   ok('A tap on the ✦: its menu on the card: Start the tour, Ask (type or talk), How does this work?, Things to try (guidance round 9), Guide settings (44 px items)', items.join() === 'tour,ask,how,try,settings' && ih.every(h => h >= 44), [items, ih]);
@@ -183,7 +185,7 @@ const MP3 = fs.readFileSync(path.join(OUT, fs.readdirSync(OUT).filter(f => f.end
 
   tsec('the ✦ and its menu');
   // ---------- Azu: a tap plays; the menu only when asked; the hint ----------
-  await past(); const pk0 = await R('G.pokes||0'); await tap('.azfab'); await W(150);
+  await past(); await R('D.guide.azuTap="play"'); const pk0 = await R('G.pokes||0'); await tap('.azfab'); await W(150);
   ok('A tap on Azu (Tap on Azu = Play): it plays (a poke), never the menu', await R('G.pokes||0') === pk0 + 1 && await R('!overlayOn("menu")&&!ph.querySelector(".gbmenu")'));
   await R('D.guide.azuTap="menu";G.taps=[]'); await W(1300); await tap('.azfab'); await W(200);
   ok('...Tap on Azu = Opens the menu: the ✦\'s menu opens', await R('!!ph.querySelector(".gbmenu")'));

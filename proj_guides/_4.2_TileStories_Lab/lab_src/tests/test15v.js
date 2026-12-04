@@ -33,8 +33,8 @@ const { chromium, labUrl } = require('./pw');
   tsec('scene');
 
   // ---------- [dim] ----------
-  await R(base('tablet_l') + 'goScreen("main",{stop:"full"});renderPhone(false);""'); await W(800);
-  await p.locator('#ph [data-act="cardsettings"]').first().click(); await W(500);
+  await R(base('tablet_l') + 'goScreen("main",{stop:"closed"});renderPhone(false);""'); await W(800);
+  await p.locator('#ph .mn-tbtns [data-maintop="settings"]').first().click(); await W(500);
   const open = await J('(function(){var v=ph.querySelector(".vset"),q=ph.getBoundingClientRect(),r=v?v.getBoundingClientRect():null;return{open:overlayOn("settings"),dim:!!ph.querySelector(".vset-dim"),x:q.left+12,y:q.top+q.height/2,inside:r?r.left>q.left+12:false}})()');
   if (open.dim) { await p.mouse.click(open.x, open.y); await W(400) }
   const shut = await J('({open:overlayOn("settings"),left:!!ph.querySelector(".vset,.vset-dim")})');

@@ -17,13 +17,13 @@ function devSaver(on){var DS=ui.devState,was=!!LAB.phone.saver;LAB.phone.saver=!
   if(on&&!DS.saidSaver){DS.saidSaver=true;DS.saverShow=true;clearTimeout(DS.saverT);DS.saverT=setTimeout(function(){DS.saverShow=false;devStatePaint()},6000)}else if(!on)DS.saverShow=false;devStatePaint();worldKick()}
 // A call starts (on) or ends (off): the audio pauses; after it, one tap goes on
 /* round L3e (kit finding): "Tap to go on" whenever anything was paused (the tour, the Mini player); the tap resumes what was playing */
-function devCall(on){var DS=ui.devState;LAB.phone.call=!!on;if(on){var tour=!!(G.on&&!G.paused),mini=!!(ui.mini&&ui.mini.playing);DS.callWas={tour:tour,mini:mini};DS.callPaused=tour||mini;if(tour)pauseTour();if(G.music)musicDuck(true);if(mini){ui.mini.playing=false;miniPaint()}}
+function devCall(on){var DS=ui.devState;LAB.phone.call=!!on;if(on){var tour=!!(G.on&&!G.paused);DS.callWas={tour:tour};DS.callPaused=tour;if(tour)pauseTour();if(G.music)musicDuck(true)}
   else if(G.music)musicDuck(false);devStatePaint()}
 // The dock's lines for these states
 function devStatePaint(){var DS=ui.devState;
   sysNotice("power.saver","top",LAB.phone.saver&&DS.saverShow?compHtml("message",{form:"system",tone:"info",icon:"spark",text:TXT("power_saver")}):"");
   sysNotice("audio.call","top",!LAB.phone.call&&DS.callPaused?compHtml("message",{form:"system",tone:"info",icon:"sound",button:true,text:TXT("audio_call"),attrs:' data-devcall="go"'}):"")}
-ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest('[data-devcall="go"]');if(!t)return;e.stopPropagation();var was=ui.devState.callWas||{};ui.devState.callPaused=false;if(was.tour!==false&&G.on&&G.paused)resumeTour();if(was.mini&&ui.mini&&!ui.mini.playing){ui.mini.playing=true;miniPaint()}devStatePaint()},true);
+ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest('[data-devcall="go"]');if(!t)return;e.stopPropagation();var was=ui.devState.callWas||{};ui.devState.callPaused=false;if(was.tour!==false&&G.on&&G.paused)resumeTour();devStatePaint()},true);
 /* the Preview strip's stand-ins (also in Unity: the dev panel's simulated states) */
 on("ptool.html",function(h){return h+'<button type="button" data-pt="phoneSaver" aria-pressed="'+!!LAB.phone.saver+'" title="'+TXH("pbar_tip_saver")+'">'+TXH("pbar_saver")+'</button>'+
   '<button type="button" data-pt="phoneCall" aria-pressed="'+!!LAB.phone.call+'" title="'+TXH("pbar_tip_call")+'">'+TXH("pbar_call")+'</button>'});

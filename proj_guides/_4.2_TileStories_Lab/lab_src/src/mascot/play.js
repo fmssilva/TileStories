@@ -21,7 +21,7 @@ var AZPROPS={water:'<svg viewBox="0 0 24 32" aria-hidden="true"><path d="M4 3H20
   /* not an icon (a prop picture): drawn here, Unity a sprite */
   captain_hat:'<svg viewBox="0 0 40 24" aria-hidden="true"><path d="M11 13C11 5 29 5 29 13Z" fill="'+PROP_ART.captain_hat.felt+'"/><path d="M2 16C8 6 32 6 38 16C30 12 10 12 2 16Z" fill="'+PROP_ART.captain_hat.felt+'" stroke="'+PROP_ART.captain_hat.gold+'" stroke-width="1.6" stroke-linejoin="round"/><path d="M2 16C10 20.5 30 20.5 38 16" fill="none" stroke="'+PROP_ART.captain_hat.gold+'" stroke-width="1.4"/><circle cx="20" cy="13.5" r="2.2" fill="'+PROP_ART.captain_hat.gold+'"/><path d="M22 12C26 3 33 1 36 2C33 5 29 9 23 13Z" fill="'+PROP_ART.captain_hat.plume+'"/></svg>'};
 /* } DATA */
-D.guide.life="lively";D.guide.azuTap="play";
+D.guide.life="lively";D.guide.azuTap="menu";
 /* the Azu on the screen: the guide's (during a tour) or the one beside the guide's button (world/guide-button.js); both play the same */
 function azuEl(){return ph.querySelector(".mascot")||ph.querySelector(".azfab")}
 function azBubble(txt,ms){var m=azuEl();if(!m)return;var o=ph.querySelector(".azbub");if(o)o.remove();var b=document.createElement("div");b.className="azbub";b.textContent=txt;b.setAttribute("role","status");
@@ -31,10 +31,11 @@ function azBubble(txt,ms){var m=azuEl();if(!m)return;var o=ph.querySelector(".az
 function azReact(cls,ms,mood){var m=azuEl();if(!m)return;m.classList.remove("r-giggle","r-spin","r-jump","r-wink","r-blush","r-fall","r-laugh","r-eat","r-drink");void m.offsetWidth;
   if(motionOf("mascot")==="play"||cls==="r-wink"||cls==="r-blush")m.classList.add(cls);if(mood)azMouth(mood);clearTimeout(G.reactT);G.reactT=setTimeout(function(){m.classList.remove(cls);azApply()},ms||800)}
 function haptic(){try{if(navigator.vibrate)navigator.vibrate(12)}catch(e){}}
-var POKES=["r-giggle","r-spin","r-jump","r-wink","r-blush","hey"];
+/* round V1c: the tap-the-mascot "hey?" is gone (a tap on him opens the AI panel, world/guide-button.js) */
+var POKES=["r-giggle","r-spin","r-jump","r-wink","r-blush"];
 function azPoke(){haptic();var calm=guideLife()!=="lively",pool=calm?["r-wink","r-blush"]:POKES.filter(function(x){return(G.lastPokes||[]).indexOf(x)<0}),r=pool[Math.floor(Math.random()*pool.length)];
   G.lastPokes=((G.lastPokes||[]).concat([r])).slice(calm?-1:-3);G.pokes=(G.pokes||0)+1;
-  if(r==="hey"){azReact("r-jump",700,"surprised");azBubble(TXT("mascot_hey"))}else azReact(r,800,r==="r-wink"||r==="r-blush"?"big":"A");
+  azReact(r,800,r==="r-wink"||r==="r-blush"?"big":"A");
   emit("mascot.poked",r);return r}
 function azTickle(){haptic();azReact("r-laugh",1300,"big");azBubble(TXT("mascot_tickle"))}
 function azFall(){haptic();azReact("r-fall",1700,"surprised");azBubble(TXT("mascot_oops"),1400)}
@@ -82,7 +83,7 @@ ph.addEventListener("click",function(e){var p=e.target.closest("[data-azprop]");
    the cookie and their On; Azu's section keeps only its own rows */
 /* Editor: Guide tab > Mascot gets what a tap does, its liveliness and a Try per play */
 on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
-  addRows(d,"s7mascot",row("Tap on the mascot",pseg("D.guide.azuTap",["play","menu","point"],["Play","Opens the menu","Points to the ✦ button"]),"Play: a tap on the mascot (the guide's, or the one beside the guide's button) pokes it; it never opens the menu, so one gesture means one thing. Opens the menu: as before, a tap on the mascot opens the ✦'s menu (during a tour it shows or hides the dock). Points to the ✦ button: the mascot points at the ✦ and says “Need anything? Tap ✦”. Three quick taps and a long press always play. With Guide button = the mascot only, the mascot is the button and a tap opens the menu.")+
+  addRows(d,"s7mascot",row("Tap on the mascot",pseg("D.guide.azuTap",["play","menu","point"],["Play","Opens the AI panel","Points to the ✦ button"]),"Opens the AI panel (the default, round V1c): a tap on the mascot on the wall opens the same AI guide panel as the AI button, growing out of the mascot (during a tour it shows or hides the dock). Play: a tap pokes him; it never opens the panel. Points to the ✦ button: the mascot points at the ✦ and says “Need anything? Tap ✦”. Three quick taps and a long press always play. With Guide button = the mascot only, the mascot is the button and a tap opens the menu.")+
     row("Liveliness",pseg("D.guide.life",["lively","calm"],["Lively","Calm"]),"Lively: the mascot hops, reacts to every poke (6 reactions, never one of the last 3), sometimes tells a joke, and may stop once for a sip of water or a cookie. Calm: blinks, talks and points; a poke gets a wink; nothing unprompted.")+
     row("Try",'<div class="btnrow"><button class="del" type="button" data-aztry="poke">Poke</button><button class="del" type="button" data-aztry="tickle">Tickle</button><button class="del" type="button" data-aztry="fall">Knock over</button><button class="del" type="button" data-aztry="water">Water break</button><button class="del" type="button" data-aztry="cookie">Cookie</button></div>',
       "On the phone: a tap pokes, three quick taps tickle, a long press knocks the mascot over. They never pause the tour."));

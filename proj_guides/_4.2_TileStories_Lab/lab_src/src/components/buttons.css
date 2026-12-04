@@ -36,8 +36,9 @@
 .ts-btn--focus,.ts-btn:focus-visible{box-shadow:0 0 0 var(--ts-focus-gap) var(--ts-sheet-open),0 0 0 calc(var(--ts-focus-gap) + var(--ts-focus-width)) var(--ts-accent);outline:none}
 /* done (F2): Unity's Collect look, the tonal ground, an accent ✓ and the done words; never a second strong fill */
 .ts-btn__mark{display:inline-grid;color:var(--ts-accent-text)}
-/* over a picture (F29): the hero's dark glass, its light words and rim; the same in both modes (a fixed rule: words on a photo) */
-.ts-btn--over-media{background:var(--ts-chrome-glass-hero);color:var(--ts-on-scrim);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-chrome-line-hero)}
+/* over a picture (round V1b, 30 §3.5): the light glass, its dark ink, a thin light rim and a fitted soft shadow, in both modes (white words on
+   a see-through dark glass need ~84 % tint over white tiles: black again) */
+.ts-btn--over-media{background:var(--ts-glass-over);color:var(--ts-glass-over-ink);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-glass-over-edge),0 var(--ts-space-1) var(--ts-space-3) var(--ts-glass-over-shadow)}
 .ts-motion-reduced .ts-btn{transition:background-color var(--ts-duration-fade) linear,color var(--ts-duration-fade) linear}
 .ts-motion-reduced .ts-btn:active,.ts-motion-reduced .ts-btn--pressed{scale:1}
 
@@ -47,7 +48,7 @@
 .ts-style-playful .ts-btn--main{border-image:var(--kb-btn-up);color:var(--ts-on-accent)}
 .ts-style-playful .ts-btn--text,.ts-style-playful .ts-btn--soft{border-image:none;border-width:0}
 .ts-style-playful .ts-btn--text{color:var(--ts-accent-text)}.ts-style-playful .ts-btn--soft{color:var(--ts-ink-2)}
-.ts-style-playful .ts-btn--over-media{border-image:none;border-width:0;border-radius:var(--ts-pill-radius);background:var(--ts-chrome-glass-hero);color:var(--ts-on-scrim);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-chrome-line-hero)}
+.ts-style-playful .ts-btn--over-media{border-image:none;border-width:0;border-radius:var(--ts-pill-radius);background:var(--ts-glass-over);color:var(--ts-glass-over-ink);box-shadow:inset 0 0 0 var(--ts-outline-width) var(--ts-glass-over-edge),var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-glass-over-shadow)}
 .ts-style-playful .ts-btn:active,.ts-style-playful .ts-btn--pressed{scale:1;border-image:var(--kb-btn2);translate:var(--ts-outline-width) var(--ts-outline-width)}
 .ts-style-playful .ts-btn--main:active,.ts-style-playful .ts-btn--main.ts-btn--pressed{border-image:var(--kb-btn)}
 .ts-style-playful .ts-btn--focus{box-shadow:0 0 0 var(--ts-space-1) var(--ts-accent)}
@@ -71,20 +72,30 @@
 /* round L1c (R2 check 14): the main action's disc (Playful 56, Premium the medium disc) */
 .ts-ibtn--main:not(.ts-ibtn--s):not(.ts-ibtn--l) .ts-ibtn__disc{width:var(--ts-icon-button-main);height:var(--ts-icon-button-main)}
 .ts-ibtn:active .ts-ibtn__disc,.ts-ibtn--pressed .ts-ibtn__disc{scale:.94}
-/* open (round L3b): its group shown or the current choice: a ring in the accent (on the accent: its own ink), its words bolder; kept
-   while the group is open. Unity: ButtonView / IconButtonView :checked class (a border on the disc, the label's weight) */
+/* open (round L3b): its group shown or the current choice, kept while the group is open; its words bolder. Round V1c (30 §3.4: selection
+   = a lift and a halo outside it, never the outline, which is category): an icon button whose panel is open (the AR button, the gear, the
+   guide's AI button: the end of this file) lifts and wears an accent halo outside a gap of glass. Unity: ButtonView / IconButtonView
+   :checked class (the label's weight; the disc's translate and a halo: a second border on a wrapper, Native) */
 .ts-btn--open{font-weight:800;box-shadow:0 0 0 var(--ts-chosen-border) var(--ts-accent)}
 .ts-btn--main.ts-btn--open{box-shadow:inset 0 0 0 var(--ts-chosen-border) var(--ts-on-accent)}
-.ts-ibtn--open .ts-ibtn__disc{box-shadow:inset 0 0 0 var(--ts-chosen-border) var(--ts-accent)}
-.ts-ibtn--open.ts-ibtn--main .ts-ibtn__disc{box-shadow:inset 0 0 0 var(--ts-chosen-border) var(--ts-on-accent)}
 .ts-ibtn--open .ts-ibtn__label{font-weight:800}
 .ts-ibtn--selected .ts-ibtn__disc{box-shadow:inset 0 0 0 var(--ts-chosen-border) var(--ts-accent),var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard);color:var(--ts-accent-text)}
 .ts-ibtn__mark{position:absolute;top:0;right:0;display:grid;place-items:center;width:var(--ts-space-4);height:var(--ts-space-4);border-radius:var(--ts-radius-round);background:var(--ts-accent);color:var(--ts-on-accent)}
 .ts-ibtn__mark .ts-icon{width:var(--ts-space-3);height:var(--ts-space-3)}
 .ts-ibtn:disabled{opacity:.45;cursor:default}
+/* round V1b: the status dot (the AR button): its colour and the host's glyph say the state; a glass ring keeps it off any picture; Looking
+   breathes (Reduce Motion: still). Unity: IconButtonView's dot VisualElement, USS classes per status, a scheduled opacity (Native) */
+.ts-ibtn__disc{position:relative}
+/* round V1c: one token per status (green, orange, red, dark red, grey) on a solid ring of the glass's colour: 3:1 over any picture */
+.ts-ibtn__dot{position:absolute;top:calc(var(--ts-space-1) * -0.5);right:calc(var(--ts-space-1) * -0.5);width:var(--ts-space-3);height:var(--ts-space-3);border-radius:var(--ts-radius-round);box-shadow:0 0 0 calc(var(--ts-line-width) * 2) var(--ts-dot-ring)}
+.ts-ibtn__dot--ok{background:var(--ts-dot-ok)}.ts-ibtn__dot--look,.ts-ibtn__dot--limited{background:var(--ts-dot-look)}.ts-ibtn__dot--gone{background:var(--ts-dot-lost)}.ts-ibtn__dot--error{background:var(--ts-dot-error)}.ts-ibtn__dot--off{background:var(--ts-dot-off)}
+.ts-ibtn__dot--look{animation:tsDotBreathe var(--ts-duration-pulse) ease-in-out infinite}
+@keyframes tsDotBreathe{0%,100%{opacity:1;scale:1}50%{opacity:.45;scale:.8}}   /* tween: IconButtonView status Looking (opacity, scale) */
+.ts-motion-reduced .ts-ibtn__dot--look{animation:none}
 .ts-ibtn__label{font:600 var(--ts-size-eyebrow)/1.2 var(--ts-font-body);color:var(--ts-ink)}
-/* over a picture (F3): the hero's dark glass and light mark, in both modes */
-.ts-ibtn--over-media .ts-ibtn__disc{background:var(--ts-chrome-glass-hero);color:var(--ts-on-scrim);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-chrome-line-hero);-webkit-backdrop-filter:none;backdrop-filter:none}
+/* over a picture (round V1b): the light glass and its dark mark, in both modes; Playful its sticker (outline, hard shadow) */
+.ts-ibtn--over-media .ts-ibtn__disc{background:var(--ts-glass-over);color:var(--ts-glass-over-ink);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-glass-over-edge),0 var(--ts-space-1) var(--ts-space-3) var(--ts-glass-over-shadow)}
+.ts-style-playful .ts-ibtn--over-media .ts-ibtn__disc{box-shadow:inset 0 0 0 var(--ts-outline-width) var(--ts-glass-over-edge),var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-glass-over-shadow)}
 .ts-motion-reduced .ts-ibtn__disc{transition:background-color var(--ts-duration-fade) linear}
 .ts-motion-reduced .ts-ibtn:active .ts-ibtn__disc{scale:1}
 /* Playful: the ink outline and the hard shadow come from the tokens (0 in Premium); a press sinks the disc */
@@ -94,7 +105,7 @@
 .ts-ibtn--plain .ts-ibtn__disc,.ts-ibtn--outline .ts-ibtn__disc{background:var(--ts-clear);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 .ts-ibtn--outline .ts-ibtn__disc{box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-hair)}
 .ts-ibtn--plain.ts-ibtn--over-media .ts-ibtn__disc,.ts-ibtn--outline.ts-ibtn--over-media .ts-ibtn__disc{background:var(--ts-clear);color:var(--ts-on-scrim)}
-.ts-ibtn--main.ts-ibtn--over-media .ts-ibtn__disc{background:var(--ts-on-scrim);color:var(--ts-chrome-glass-hero);box-shadow:none}
+.ts-ibtn--main.ts-ibtn--over-media .ts-ibtn__disc{background:var(--ts-glass-over-ink);color:var(--ts-glass-over-on);box-shadow:0 var(--ts-space-1) var(--ts-space-3) var(--ts-glass-over-shadow)}
 .ts-style-playful .ts-ibtn--plain .ts-ibtn__disc,.ts-style-playful .ts-ibtn--outline .ts-ibtn__disc{border-color:var(--ts-clear)}
 
 /* ----- round L1b: colour = role (App › 1.2.1 Button colours; R2 §2.1). An action's button takes its role's face, lip and ink (Soft by
@@ -121,7 +132,7 @@
 .ts-style-playful .ts-btn--lip-under.ts-btn--l{box-shadow:0 var(--ts-lip-l) 0 0 var(--role-lip, var(--ts-hair)),0 var(--ts-lip-l) 0 var(--ts-outline-width) var(--ts-outline);margin-bottom:var(--ts-lip-l)}
 .ts-style-playful .ts-btn--lip-under.ts-btn--main.ts-btn--l{box-shadow:0 var(--ts-lip-l) 0 0 var(--ts-shadow-hard),0 var(--ts-lip-l) 0 var(--ts-outline-width) var(--ts-outline)}
 .ts-style-playful .ts-btn--lip-under.ts-btn--text,.ts-style-playful .ts-btn--lip-under.ts-btn--soft,.ts-style-playful .ts-btn--lip-under.ts-btn--over-media{border:0;background:var(--ts-clear);box-shadow:none;margin-bottom:0}
-.ts-style-playful .ts-btn--lip-under.ts-btn--over-media{border-radius:var(--ts-pill-radius);background:var(--ts-chrome-glass-hero);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-chrome-line-hero)}
+.ts-style-playful .ts-btn--lip-under.ts-btn--over-media{border-radius:var(--ts-pill-radius);background:var(--ts-glass-over);color:var(--ts-glass-over-ink);box-shadow:inset 0 0 0 var(--ts-outline-width) var(--ts-glass-over-edge),var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-glass-over-shadow)}
 .ts-style-playful .ts-btn--lip-under:active,.ts-style-playful .ts-btn--lip-under.ts-btn--pressed{translate:0 var(--ts-lip-m);box-shadow:0 0 0 0 var(--ts-outline);border-image:none;transition-duration:var(--ts-duration-press)}
 .ts-motion-reduced .ts-btn--lip-under,.ts-motion-reduced .ts-ibtn--lip-under .ts-ibtn__disc{transition:none}
 /* the one loud action on a picture (R1 §2.3): white filled (the accent fails on a photo's worst pixel); Playful keeps its main with its lip */
@@ -133,3 +144,8 @@
 .ts-style-playful .ts-btn--positive,.ts-style-playful .ts-btn--lip-under.ts-btn--positive{border-image:none;border-color:var(--ts-outline);border-radius:var(--ts-radius-l) var(--ts-radius-m) var(--ts-radius-l) var(--ts-radius-m);background:var(--ts-positive);color:var(--ts-on-positive);box-shadow:0 var(--ts-lip-m) 0 0 var(--ts-shadow-hard)}
 .ts-style-playful .ts-btn--lip-under.ts-btn--positive{box-shadow:0 var(--ts-lip-m) 0 0 var(--ts-shadow-hard),0 var(--ts-lip-m) 0 var(--ts-outline-width) var(--ts-outline)}
 .ts-style-playful .ts-btn--positive:active,.ts-style-playful .ts-btn--positive.ts-btn--pressed{box-shadow:none;translate:0 var(--ts-lip-m)}
+/* ----- round V1c: the one open / selected state of a button that opens a panel (the AR button, the gear, the guide's AI button): a lift and a
+   halo outside a gap of glass (30 §3.4); Playful keeps its hard shadow under the lift. tween: IconButtonView :checked (translate) ----- */
+.ts-ibtn.ts-ibtn--open .ts-ibtn__disc,.gbtn.gbtn--open{translate:0 calc(var(--ts-space-1) * -0.5);box-shadow:0 0 0 var(--ts-focus-gap) var(--ts-dot-ring),0 0 0 calc(var(--ts-focus-gap) + var(--ts-chosen-border)) var(--ts-accent),0 var(--ts-space-2) var(--ts-space-4) var(--ts-glass-over-shadow);transition:translate var(--ts-duration-fast) var(--ts-ease)}
+.ts-style-playful .ts-ibtn.ts-ibtn--open .ts-ibtn__disc,.ts-style-playful .gbtn.gbtn--open{box-shadow:0 0 0 var(--ts-focus-gap) var(--ts-dot-ring),0 0 0 calc(var(--ts-focus-gap) + var(--ts-chosen-border)) var(--ts-accent),var(--ts-outline-width) calc(var(--ts-outline-width) * 2) 0 var(--ts-glass-over-shadow)}
+.ts-motion-reduced .ts-ibtn.ts-ibtn--open .ts-ibtn__disc,.ts-motion-reduced .gbtn.gbtn--open{transition:none}

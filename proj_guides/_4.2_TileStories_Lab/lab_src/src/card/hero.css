@@ -25,3 +25,9 @@ header .lede,header nav.steps{display:none}header h1{font-size:calc(26px*var(--t
 .hero .w .hero__line{display:flex;align-items:center;gap:var(--ts-space-2)}.hero__cat{display:inline-grid;place-items:center;flex:none;width:calc(var(--ts-space-4) * 1.25);height:calc(var(--ts-space-4) * 1.25)}
 .hero__cat svg{width:100%;height:100%}
 .hero.hd-lift .w{will-change:transform,opacity}
+/* round V1b (30 §3.5; test15l measured the title at 1.6:1 on the painting's light sky): the hero's words on a soft gradient fitted to them
+   (its full tint under the words, fading above them), never a box; light words keep 4.5:1 on the picture's lightest pixel. Unity: the
+   hero's words' ramp sprite (hero_scrim.png, Import) */
+.hero .w::before{content:"";position:absolute;z-index:-1;left:calc(var(--ts-card-gutter) * -1);right:calc(var(--ts-card-gutter) * -1);bottom:calc(var(--ts-space-5) * -1);top:calc(var(--ts-space-6) * -1);
+  background:linear-gradient(to top,var(--ts-hero-glow),var(--ts-hero-glow) 78%,var(--ts-clear));pointer-events:none   /* unity: ramp (hero_words_scrim.png) */}
+.hero.hl-text .w::before{display:none}

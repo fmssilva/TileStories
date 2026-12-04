@@ -51,28 +51,43 @@ var DS_MORE_STEPS=[["notice",function(){tapClose();goScreen("main",{stop:"closed
 /* ----- the contrast on what is drawn (round L1c addendum A, B: the wall may be outdoors) ----- */
 // Hide every word and icon of the phone (on), so a capture shows only what lies behind them; off puts them back
 function dsInkHide(on){var st=document.getElementById("ds-inkhide");LAB.inkHide=!!on;if(typeof worldKick==="function")worldKick();if(!on){if(st)st.remove();return}if(st)return;st=document.createElement("style");st.id="ds-inkhide";
-  st.textContent="#ph *{color:var(--ts-clear)!important;-webkit-text-fill-color:var(--ts-clear)!important;text-shadow:none!important;caret-color:var(--ts-clear)!important}#ph svg.ts-icon{visibility:hidden!important}";document.head.appendChild(st)}
+  st.textContent="#ph *{color:var(--ts-clear)!important;-webkit-text-fill-color:var(--ts-clear)!important;text-shadow:none!important;-webkit-text-stroke:0!important;caret-color:var(--ts-clear)!important}#ph *::placeholder,#ph *::before,#ph *::after{color:var(--ts-clear)!important;-webkit-text-fill-color:var(--ts-clear)!important}#ph svg.ts-icon{visibility:hidden!important}";document.head.appendChild(st)}
 // Whether a part shows on the phone now: drawn, not hidden by an ancestor, on the phone, and on top at its middle
 function dsInkShown(el,r){if(!r.width||!r.height)return false;var pr=ph.getBoundingClientRect();if(r.right<pr.left+1||r.left>pr.right-1||r.bottom<pr.top+1||r.top>pr.bottom-1)return false;
-  for(var e=el;e&&e!==ph;e=e.parentElement){var cs=getComputedStyle(e);if(cs.display==="none"||cs.visibility==="hidden"||+cs.opacity<0.05||e.getAttribute("aria-hidden")==="true")return false}
+  /* round V1c: an icon's own aria-hidden (uiIcon marks every glyph so) is no reason: its parents decide (an aria-hidden layer is decoration) */
+  for(var e=el;e&&e!==ph;e=e.parentElement){var cs=getComputedStyle(e);if(cs.display==="none"||cs.visibility==="hidden"||+cs.opacity<0.05||e.getAttribute("aria-hidden")==="true"&&!(e===el&&e.tagName.toLowerCase()==="svg"))return false}
   /* covered: a box with its own ground above it at its middle (a layer that lets taps through is not in the list: it never covers) */
-  var L=document.elementsFromPoint(Math.max(pr.left+1,Math.min(pr.right-2,r.left+r.width/2)),Math.max(pr.top+1,Math.min(pr.bottom-2,r.top+r.height/2)));
+  /* round V1d: a layer that lets taps through (the world's canvas, its wall labels) is never in that list: it takes taps for the question */
+  var pe=el.style.pointerEvents,through=getComputedStyle(el).pointerEvents==="none";if(through)el.style.pointerEvents="auto";
+  var L=document.elementsFromPoint(Math.max(pr.left+1,Math.min(pr.right-2,r.left+r.width/2)),Math.max(pr.top+1,Math.min(pr.bottom-2,r.top+r.height/2)));if(through)el.style.pointerEvents=pe;
   for(var i=0;i<L.length;i++){var t=L[i];if(t===el||el.contains(t)||t.contains(el))return true;if(!ph.contains(t)||t.tagName==="CANVAS")continue;var c=getComputedStyle(t);
     if(dsInkRgba(c.backgroundColor)[3]>0.5||c.backgroundImage!=="none")return false}return true}
 // A computed colour as [r, g, b, a] (0-255, alpha 0-1)
 function dsInkRgba(s){var m=/^color\(srgb ([^)]+)\)/.exec(String(s).trim());if(m){var v=m[1].split(/[ \/]+/).filter(Boolean).map(parseFloat);return[v[0]*255,v[1]*255,v[2]*255,v.length>3?v[3]:1]}return themeRgbaCss(s)}
+// The part of a text's box that shows (round V1b): cut by every ancestor that clips its overflow (a clamped summary's hidden lines lie over
+// the panel's outline: measured, they read 1.00:1); null when nothing shows
+function dsInkClip(el,r){var l=r.left,t=r.top,R=r.right,b=r.bottom;for(var e=el;e&&e!==ph;e=e.parentElement){var cs=getComputedStyle(e);if(cs.overflow==="visible"&&cs.overflowX==="visible"&&cs.overflowY==="visible")continue;
+    var q=e.getBoundingClientRect();l=Math.max(l,q.left);t=Math.max(t,q.top);R=Math.min(R,q.right);b=Math.min(b,q.bottom)}
+  return R-l<1||b-t<1?null:{left:l,top:t,right:R,bottom:b,width:R-l,height:b-t}}
 // Every visible word and icon: {what, kind (text | large | icon), ink, box (page px, relative to the phone)}
 function dsInkParts(){var out=[],pr=ph.getBoundingClientRect(),tw=document.createTreeWalker(ph,NodeFilter.SHOW_TEXT),n,box=function(r){return{x:r.left-pr.left,y:r.top-pr.top,w:r.width,h:r.height}};
-  while((n=tw.nextNode())){if(!n.nodeValue.trim())continue;var el=n.parentElement;if(!el||el.closest("svg,style,script,.tap-morph,.hapring"))continue;var rg=document.createRange();rg.selectNodeContents(n);var r=rg.getBoundingClientRect();
-    if(!dsInkShown(el,r))continue;var cs=getComputedStyle(el),fs=parseFloat(cs.fontSize),big=fs>=24||fs>=18.66&&+cs.fontWeight>=700;
-    out.push({what:(el.className&&String(el.className).split(" ")[0]||el.tagName.toLowerCase())+' "'+n.nodeValue.trim().slice(0,28)+'"',kind:big?"large":"text",ink:dsInkRgba(cs.color),box:box(r)})}
+  /* round V1b: each line's own box (a wrapped, centred text's union box reached past its round balloon onto the outline: 1.00:1) */
+  while((n=tw.nextNode())){if(!n.nodeValue.trim())continue;var el=n.parentElement;if(!el||el.closest("svg,style,script,.tap-morph,.hapring"))continue;var rg=document.createRange();rg.selectNodeContents(n);
+    var cs=getComputedStyle(el),fs=parseFloat(cs.fontSize),big=fs>=24||fs>=18.66&&+cs.fontWeight>=700;
+    [].forEach.call(rg.getClientRects(),function(lr){var r=dsInkClip(el,lr);if(!r||r.width<2||!dsInkShown(el,r))return;
+      out.push({what:(el.className&&String(el.className).split(" ")[0]||el.tagName.toLowerCase())+' "'+n.nodeValue.trim().slice(0,28)+'"',kind:big?"large":"text",ink:dsInkRgba(cs.color),box:box(r)})})}
   /* the wall's labels, drawn on the world layer (world/world.js WORLD.placed: their box, ink and size) */
-  var wc=ph.querySelector(".world");
-  (WORLD.placed||[]).forEach(function(q){if(q.hidden||!q.ink||!q.w||!wc)return;var k=pr.width/ph.offsetWidth;if(!dsInkShown(wc,{left:pr.left+q.x*k,top:pr.top+q.y*k,right:pr.left+(q.x+q.w)*k,bottom:pr.top+(q.y+q.h)*k,width:q.w*k,height:q.h*k}))return;
-    out.push({what:'wall label "'+String(q.text).slice(0,28)+'"',kind:q.px>=24?"large":"text",ink:dsInkRgba(q.ink),box:{x:q.x*k,y:q.y*k,w:q.w*k,h:q.h*k}})});
+  var wc=ph.querySelector("#world,.world");   /* round V1c: the world layer is #world (".world" found none: no wall label was counted) */
+  /* round V1d: measured on its words' own box (q.tb: inside the plate), as a DOM text's line box */
+  (WORLD.placed||[]).forEach(function(q){if(q.hidden||!q.ink||!q.w||!wc)return;var k=pr.width/ph.offsetWidth,t=q.tb||q;if(!dsInkShown(wc,{left:pr.left+t.x*k,top:pr.top+t.y*k,right:pr.left+(t.x+t.w)*k,bottom:pr.top+(t.y+t.h)*k,width:t.w*k,height:t.h*k}))return;
+    out.push({what:'wall label "'+String(q.text).slice(0,28)+'"',kind:q.px>=24?"large":"text",ink:dsInkRgba(q.ink),box:{x:t.x*k,y:t.y*k,w:t.w*k,h:t.h*k}})});
   ph.querySelectorAll("svg.ts-icon").forEach(function(s){var r=s.getBoundingClientRect();if(!dsInkShown(s,r))return;var p=s.querySelector("path,circle,rect,line,polyline")||s,cs=getComputedStyle(p),
       ink=cs.stroke&&cs.stroke!=="none"?cs.stroke:cs.fill&&cs.fill!=="none"?cs.fill:getComputedStyle(s).color,host=s.closest("[class]");
     out.push({what:"icon in "+(host&&host!==s?String(host.className).split(" ")[0]:"?")+(s.closest("[aria-label]")?' "'+s.closest("[aria-label]").getAttribute("aria-label").slice(0,24)+'"':""),kind:"icon",ink:dsInkRgba(ink),box:box(r)})});
+  /* round V1c: an empty field's placeholder (its words in the field's ::placeholder colour, the measured run of its words) */
+  ph.querySelectorAll("input[placeholder]").forEach(function(inp){var r=inp.getBoundingClientRect();if(inp.value||!inp.placeholder||!dsInkShown(inp,r))return;var cs=getComputedStyle(inp),c=document.createElement("canvas").getContext("2d");c.font=cs.font;
+    var pl=parseFloat(cs.paddingLeft)||0,tw=Math.min(r.width-pl,c.measureText(inp.placeholder).width+2);if(tw<2)return;
+    out.push({what:'placeholder "'+inp.placeholder.slice(0,24)+'"',kind:parseFloat(cs.fontSize)>=24?"large":"text",ink:dsInkRgba(getComputedStyle(inp,"::placeholder").color),box:{x:r.left-pr.left+pl,y:r.top-pr.top+r.height*0.25,w:tw,h:r.height*0.5}})});
   return out}
 /* The parts' contrast on a capture (png, base64) taken with dsInkHide(true): for each part the worst pixel behind its box, the one nearest the
    ink (round L-dup: the darkest under dark ink, the lightest under light ink; a translucent ink composed over each pixel), and the ink's
@@ -81,7 +96,8 @@ function dsInkRatio(ink,c){var o=ink[3]<1?themeOver(ink,c):ink,a=themeLum(o),b=t
 function dsInkKey(ink,c){return dsInkRatio(ink,c)}
 function dsInkMeasure(b64,parts){return new Promise(function(res){var im=new Image();im.onload=function(){var cv=document.createElement("canvas");cv.width=im.width;cv.height=im.height;var x=cv.getContext("2d");x.drawImage(im,0,0);
     var pr=ph.getBoundingClientRect(),k=im.width/pr.width,d=x.getImageData(0,0,im.width,im.height).data,W=im.width,H=im.height;
-    var rows=(parts||dsInkParts()).map(function(p){var x0=Math.max(0,Math.floor(p.box.x*k)),y0=Math.max(0,Math.floor(p.box.y*k)),x1=Math.min(W,Math.ceil((p.box.x+p.box.w)*k)),y1=Math.min(H,Math.ceil((p.box.y+p.box.h)*k)),
+    /* round V1b: the box inset by 1 px (its rounding never reaches a neighbour's rim or ink), kept at least one pixel */
+    var rows=(parts||dsInkParts()).map(function(p){var ins=p.box.w>3&&p.box.h>3?1:0,x0=Math.max(0,Math.floor((p.box.x+ins)*k)),y0=Math.max(0,Math.floor((p.box.y+ins)*k)),x1=Math.min(W,Math.ceil((p.box.x+p.box.w-ins)*k)),y1=Math.min(H,Math.ceil((p.box.y+p.box.h-ins)*k)),
         ink=p.ink,worst=null,kw=Infinity;
       for(var yy=y0;yy<y1;yy++)for(var xx=x0;xx<x1;xx++){var i=(yy*W+xx)*4,c=[d[i],d[i+1],d[i+2]],kc=dsInkKey(ink,c);if(kc<kw){kw=kc;worst=c}}
       if(!worst)return null;var inkW=ink[3]<1?themeOver(ink,worst):ink,ratio=dsInkRatio(ink,worst),need=p.kind==="text"?4.5:3;

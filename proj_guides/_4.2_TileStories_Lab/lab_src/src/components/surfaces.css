@@ -129,3 +129,8 @@
 .ts-card__close{position:absolute;top:var(--ts-space-2);right:var(--ts-space-2)}
 .ts-card__actions{display:flex;gap:var(--ts-space-3);padding:0 var(--ts-space-3) var(--ts-space-3)}
 .ts-card--layout-tag,.ts-card--layout-summary{position:relative;overflow:hidden;max-width:calc(var(--ts-thumb-size) * 6)}
+/* round V1d (the developer: one density over the camera): every piece on the glass over the camera or a photo (--ts-glass-over: the bar,
+   the top buttons, the pointers, the tags, the chips, the Screen ‖ Wall toggle, the Mini) blurs what lies behind it as the bar does, so none
+   reads thinner than another. Unity: camera-glass (the camera-blur radius --ts-app-glass-blur; Glass Solid: 0) */
+.ts-pointer,.ts-ibtn--over-media .ts-ibtn__disc,.ts-btn--over-media,.ts-chip--over-media,.ts-badge--tag-glass.ts-badge--tag,.ts-badge--tag.ts-badge--glass,.cw-tog,.cmini{
+  -webkit-backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px));backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px))   /* unity: camera-glass */}

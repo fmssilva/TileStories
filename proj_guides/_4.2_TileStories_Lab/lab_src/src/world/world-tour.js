@@ -212,7 +212,7 @@ function wtBallHtml(p,size){var T=wtTag(p),kind=T.tag.kind,st=D.tour.guideSteps[
   return'<div class="tap-tag tap-tag--'+kind+' tap-tag--playing wt-ball wt-ball--'+size+(ui.wt.end?" wt-ball--end":"")+'" role="group" aria-label="'+esc(L(p.name))+'">'+compHtml("panel",{kind:"solid",bare:true,hook:"tap-tagp wt-ballp",html:body})+'</div>'}
 /* the step's icon in the balloon's Bead (call 113 e: one Azu: Azu stands by the balloon, so the Bead never shows Azu's still): what the
    step tells, by its block's kind; a story row, the hero, a scene on the wall their own. Unity: TourBalloon's Bead, the kind's icon */
-var WT_KIND_ICON={facts:"info",inline:"spark",model_3d:"ar",compare:"compare",gallery:"frame",map:"map",quiz:"check",timeline:"clock",panorama_360:"eye",audio:"headphones",video:"play"};
+var WT_KIND_ICON={facts:"info",inline:"spark",model_3d:"model3d",compare:"compare",gallery:"frame",map:"map",quiz:"check",timeline:"clock",panorama_360:"eye",audio:"headphones",video:"play"};
 function wtStepIcon(st){if(!st)return"spark";if(st.onWall&&typeof sowScene==="function"&&sowScene(st.onWall))return"crack";if(st.ref==="hero")return"landmark";if(/^r:/.test(st.ref||""))return"lines";
   var b=/^b:/.test(st.ref||"")?byId(D.poi.card||[],st.ref.slice(2)):null;return b&&WT_KIND_ICON[b.kind]||"spark"}
 /* the Caption: the words (two lines, the line said now lit), else the step's title; a card-only kind adds More in the card */
@@ -290,11 +290,17 @@ on("tmChip.avoid",function(){if(!wtWall()||!ui.wt||ui.wt.where!=="wall")return;v
 /* ⤢: the balloon into the card at Half, the tour going on there at the same step */
 function wtToCard(){if(!wtWall())return;ui.wt.where="card";ui.wt.key="";azWallOff();wsClear();var l=ph.querySelector(".wtour");if(l)l.style.display="none";
   goScreen("main",{stop:"half"});renderPhone(false);if(G.on){stopSpeech();runStep()}}
+/* round V1b: a tour in the card moves to the wall at its step (the card's Screen ‖ Wall toggle): the place's tour on the wall, the card closed */
+function wtFromCard(){var p=wtPlaceOfCard();if(!p||!G.on||LAB.wall!=="lisbon")return false;if(ui.wt&&ui.wt.where==="card"){wtToWall();return true}
+  wtStart(p.id);goScreen("main",{stop:"closed"});renderPhone(false);stopSpeech();runStep();return true}
 /* Back to the wall: the balloon again at the current step */
 function wtToWall(){if(!ui.wt||ui.wt.where!=="card")return;ui.wt.where="wall";ui.wt.key="";ui.wt.home=null;ui.wt.s=null;ui.wt.hop=true;goScreen("main",{stop:"closed"});renderPhone(false);if(G.on){stopSpeech();runStep()}}
 /* the card's Back to the wall during a tour that started on the wall */
-function wtBack(on){var b=ph.querySelector(".wt-back");on=on&&(ui.view!=="main"||ui.stop!=="closed");if(!on){if(b)b.remove();return}
-  if(!b){b=document.createElement("div");b.className="wt-back";b.innerHTML=compHtml("button",{label:TXT("wt_back"),icon:"back",kind:"tonal",attrs:' data-wt="back"'});ph.appendChild(b)}}
+/* (round V1b: its Back to the wall button went into the card header's Screen ‖ Wall toggle, card/chrome.js) */
+function wtBack(on){var b=ph.querySelector(".wt-back");if(b)b.remove()}
+/* round V1d: a tour that started on the wall plays in the card now: every page of the card (a story step opens the story page) offers the
+   way back in its head (card/chrome.js cardWhereHtml: the Screen ‖ Wall toggle) */
+function wtInCard(){return!!(G.on&&ui.wt&&ui.wt.where==="card")}
 
 /* ----- the rest view: the wall's picture at the place's pose, every overlay still playing on it ----- */
 function wtRestOn(why){var w=ui.wt;if(!w||w.rest)return;var p=wtPlace();w.rest=why||"rest";w.pose={yaw:ui.camYaw,pitch:ui.camPitch,roll:ui.camRoll,x:ui.camX,y:ui.camY,z:ui.camZoom};
@@ -341,7 +347,9 @@ edPart("gt:world",function(){return fo("gt:world",'In the world <span class="sub
   return row("Where the tour plays",pseg("D.guide.tourWhere",["wall","card"],["On the wall","In the card"]),"On the wall (the default with the camera on): On tap's Tour plays the place's tour in the world, its tag turning into the tour balloon tied to the place by a string; ⤢ on the balloon opens the card at the same step. In the card: the card opens at Half and the tour plays in it. Story always opens the card; without the camera the tour plays in the card. Unity: WorldTourController, TourBalloon (a world-space panel).")+
     row("While the wall acts",pseg("D.guide.wtSize.wall",WT_SIZES.map(function(x){return x[0]}),WT_SIZES.map(function(x){return x[1]})),"The balloon's size while the step plays on the wall (a stage On the wall or more: facts pinned to the place, the wipe on the real wall, a model standing there). Bead: a small disc with the progress ring; a tap goes up one size. The size changes only at a step, between sentences.")+
     row("While the guide tells",pseg("D.guide.wtSize.tell",WT_SIZES.map(function(x){return x[0]}),WT_SIZES.map(function(x){return x[1]})),"The balloon's size while the guide tells (the step plays in the balloon). Caption: two lines at most, the line said now lit, the place's picture as the tag look's Playing state says (Marker Config › 2.3).")+
-    row("While the step asks",pseg("D.guide.wtSize.ask",WT_SIZES.map(function(x){return x[0]}),WT_SIZES.map(function(x){return x[1]})),"The balloon's size while the step asks the visitor (a Request or a Quiz in the balloon). Panel: the block's compact form, at most 60 % of the screen's height (the token --ts-balloon-panel).")},2)});
+    row("While the step asks",pseg("D.guide.wtSize.ask",WT_SIZES.map(function(x){return x[0]}),WT_SIZES.map(function(x){return x[1]})),"The balloon's size while the step asks the visitor (a Request or a Quiz in the balloon). Panel: the block's compact form, at most 60 % of the screen's height (the token --ts-balloon-panel).")+
+    /* round V1b: the card on the wall's rows (world/card-wall.js) */
+    pipe("gtWorld.rows","")},2)});
 /* Marker Config › 2.3: each tag look's Playing state */
 edPart("tag:playing",function(){return fo("tag:playing",'Playing <span class="sub">· each tag look as the tour balloon, in a tour on the wall</span>',null,function(){
   return Object.keys(TAP_TAGS).map(function(k){return row(TAP_TAGS[k].name,pseg("D.app.tagPlaying."+k+".pic",["on","off"],["With its picture","Words only"]),"The "+TAP_TAGS[k].name+" look while a tour plays on the wall: the same panel turned into the tour balloon (opaque: the Premium style draws it as paper, Playful as its sticker), its Caption with the place's picture beside the words, or the words only. Its sizes are App › 1.2's tokens.")}).join("")},2)});

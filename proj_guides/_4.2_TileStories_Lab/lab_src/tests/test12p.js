@@ -52,7 +52,7 @@ const { chromium, labUrl } = require('./pw');
   const start = async () => {
     await R('twSetup();""'); await W(1000);
     const P = await J('(function(){var q=twPlace(),P=worldToScreen(q.pos.x,q.pos.y);return[P.x,P.y]})()'); const [x, y] = await at(P[0], P[1]); await p.mouse.click(x, y); await W(700);
-    const t = await clickSel('.tapc [data-tapact="tour"]'); await W(2600); return t;
+    const t = await clickSel('.tapc [data-tapact="guide"]'); await W(2600); return t;
   };
   const step = async id => { await R(`(function(){var j=D.tour.guideSteps.findIndex(function(s){return s.id==="${id}"});stopSpeech();G.i=j;runStep()})();""`); await W(1800); };
   const box = sel => J(`(function(){var e=ph.querySelector('${sel}');if(!e||!e.getClientRects().length)return null;var r=phRect(e);return{l:r.l,t:r.t,r:r.l+r.w,b:r.t+r.h}})()`);
@@ -69,7 +69,7 @@ const { chromium, labUrl } = require('./pw');
   try {
   await R('twPut(0);D.guide.tourWhere="card";""'); await W(300);
   await R('twSetup();D.guide.tourWhere="card";""'); await W(1000);
-  { const P = await J('(function(){var q=twPlace(),P=worldToScreen(q.pos.x,q.pos.y);return[P.x,P.y]})()'); const [x, y] = await at(P[0], P[1]); await p.mouse.click(x, y); await W(700); await clickSel('.tapc [data-tapact="tour"]'); await W(1500); }
+  { const P = await J('(function(){var q=twPlace(),P=worldToScreen(q.pos.x,q.pos.y);return[P.x,P.y]})()'); const [x, y] = await at(P[0], P[1]); await p.mouse.click(x, y); await W(700); await clickSel('.tapc [data-tapact="guide"]'); await W(1500); }
   const inCard = await J('[ui.stop,G.on,!!ui.wt]');
   ok('[start] Where the tour plays: In the card: On tap\'s Tour opens the card and plays the tour there, as before', inCard[0] !== 'closed' && inCard[1] && !inCard[2], inCard);
   await R('twPut(0);D.guide.tourWhere="wall";""'); await W(300);
@@ -152,8 +152,9 @@ const { chromium, labUrl } = require('./pw');
   // [card]
   await step('g3'); const i0 = await J('G.i');
   await clickSel('.wt-ball [data-wt="card"]'); await W(1000);
-  const c1 = await J('[ui.stop,G.on,G.i,!!ph.querySelector(\'.wt-back [data-wt="back"]\')]');
-  await clickSel('.wt-back [data-wt="back"]'); await W(1000);
+  // round V1d: g3 opens the story page: its head carries the way back too (the card header's toggle since V1b; any page of the card)
+  const c1 = await J('[ui.stop,G.on,G.i,!!ph.querySelector(\'.scr .ts-topbar [data-cw="wall"]\')]');
+  await clickSel('.scr .ts-topbar [data-cw="wall"]'); await W(1000);
   const c2 = await J('[ui.stop,G.on,G.i,!!ph.querySelector(".wt-ball")]');
   ok('[card] ⤢ on the balloon: the card at Half, the tour going on there at the same step, Back to the wall over it; Back to the wall: the card closed, the balloon again at that step',
     c1[0] === 'half' && c1[1] && c1[2] === i0 && c1[3] && c2[0] === 'closed' && c2[1] && c2[2] === i0 && c2[3], { i0, c1, c2 });
@@ -183,7 +184,7 @@ const { chromium, labUrl } = require('./pw');
   const keys = ['D.guide.tourWhere', 'D.guide.wtSize.wall', 'D.guide.wtSize.tell', 'D.guide.wtSize.ask', 'D.app.tagPlaying.tag_comp_4.pic', 'D.app.comfort.dead', 'D.app.comfort.grace', 'D.app.comfort.tilt', 'D.app.comfort.phoneUp', 'D.app.comfort.lower', 'D.wall.standM', 'D.wall.leashM', 'D.card.blockDefs.quick_facts.stage', 'D.card.blockDefs.before_after.stage', 'D.card.blockDefs.model_3d.stage', 'D.tour.guideSteps.1.where'];
   const noDemo = await J(JSON.stringify(keys) + '.filter(function(k){return!rowDemoOf(k)})');
   ok('[editor] the rows at their nodes: Guide › 7.2 In the world (4), Marker Config › 2.3 Playing (one per tag look), App › 1.5 Comfort (5), Places › 3.1 The leash ("m ≈ °"); every row with an Editor path declares its demo',
-    ed1['gt:world'] && ed1['gt:world'].length === 4 && ed1['tag:playing'] && ed1['tag:playing'].length === 5 && ed1['pol:comfort'] && ed1['pol:comfort'].length === 5 && ed1['wall:leash'] && ed1['wall:leash'].some(t => /m ≈ \d+°/.test(t)) && noDemo.length === 0, { ed1, noDemo });
+    ed1['gt:world'] && ed1['gt:world'].length === 6 && ed1['tag:playing'] && ed1['tag:playing'].length === 5 && ed1['pol:comfort'] && ed1['pol:comfort'].length === 5 && ed1['wall:leash'] && ed1['wall:leash'].some(t => /m ≈ \d+°/.test(t)) && noDemo.length === 0, { ed1, noDemo });
   const kindRows = await J('(function(){ui.tab="card";ui.level=9;ui.op={};renderEditor();return["quick_facts","before_after","model_3d","gallery"].map(function(k){var f=ed.querySelector(\'[data-fo="bd:\'+k+\'"]\');if(!f)return null;var r=[].filter.call(f.querySelectorAll(".row"),function(x){var l=x.querySelector("label");return l&&/In the world/.test(l.textContent)})[0];return r?r.textContent.slice(0,40):""})})()');
   ok('[editor] Detail Card › 4.3: each kind\'s In the world row (a pick for the three kinds that declare a stage, In the balloon for the rest)', kindRows.every(x => x !== null && x !== '') && /In the balloon/.test(kindRows[3]), kindRows);
   // the five scenes from Ask Azu's console

@@ -39,13 +39,14 @@ const url = labUrl('#probe');
   for (const st of ['tracking', 'finding', 'reloc']) { near[st] = await ph1(st); await W(150); }
   ok('[near] "Near ..." with the wall found; the plain words while Finding the wall and Finding it again', near.tracking !== plain && /\S/.test(near.tracking) && near.finding === plain && near.reloc === plain, { near, plain });
 
-  // [offer] a landscape phone, the wall without AR (its mark under the search): the guide's offer sits low, clear of the notices
-  await R(reset('phone_l') .replace('LAB.noAR=false', 'LAB.noAR=true')); await W(500);
+  // [offer] a landscape phone, a notice under the search (round V1d: the offline mark; the flat wall's hint is the AR button's panel since V1b,
+  // no longer in the dock): the guide's offer sits low, clear of the notices
+  await R(reset('phone_l') .replace('LAB.noAR=false', 'LAB.noAR=true') + ';LAB.phone.net="offline";netFollow();renderPhone(false);""'); await W(500);
   await R('tdOfferShow({kind:"hour",stop:"night",line:"tm_offer_night"});""'); await W(600);
   const off = JSON.parse(await R(box + ';var o=ph.querySelector(".td-offer,.rt-offer"),k=[].map.call(ph.querySelectorAll(".ts-sysdock--top > *"),bx).filter(function(r){return r.b-r.t>4});JSON.stringify({o:o?bx(o):null,dock:k,H:ph.offsetHeight})'));
   const hit = off.o ? off.dock.filter(r => r.l < off.o.r && r.r > off.o.l && r.t < off.o.b && r.b > off.o.t).length : -1;
   ok('[offer] the offer at the foot of a landscape phone (its bottom within 40 px of the screen\'s), over no notice under the search', !!off.o && off.dock.length > 0 && hit === 0 && off.o.b > off.H - 40, { off, hit });
-  await R('tdOfferHide();""');
+  await R('tdOfferHide();LAB.phone.net=null;netFollow();renderPhone(false);""');
 
   // [peek] a landscape phone, the card set to open at Peek: it opens as the side sheet (Half), never a blank head over the wall
   await R(reset('phone_l')); await W(400);

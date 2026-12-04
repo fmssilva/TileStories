@@ -76,7 +76,7 @@ button.ts-message--system{cursor:pointer}
 .ts-badge__on .ts-badge--dot{position:absolute;top:0;right:0}
 /* tags on a picture (F20): the plate (follows the mode) or the hero's dark glass (both modes) */
 .ts-badge--tag{border:0;border-radius:var(--ts-radius-s);font-weight:600;background:var(--ts-tag);color:var(--ts-ink)}
-.ts-badge--tag-glass.ts-badge--tag,.ts-badge--tag.ts-badge--glass{background:var(--ts-chrome-glass-hero);color:var(--ts-on-scrim)}
+.ts-badge--tag-glass.ts-badge--tag,.ts-badge--tag.ts-badge--glass{background:var(--ts-glass-over);color:var(--ts-glass-over-ink);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-glass-over-edge)}
 .ts-badge__pic{min-height:var(--ts-thumb-size);align-items:flex-start;justify-content:space-between}
 .ts-style-playful .ts-badge--accent,.ts-style-playful .ts-badge--soft,.ts-style-playful .ts-badge--correct{box-shadow:var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard)}
 
@@ -120,7 +120,7 @@ button.ts-message--system{cursor:pointer}
 /* the Reconstruction label (merge P5.3): a tag on the frame of a reconstruction, at its lower left, the hero's dark glass in both modes
    (it sits on a picture); its tap target the touch target; its compact form the icon alone; inert inside a control (a quiz's answer) */
 .ts-recon{position:absolute;left:var(--ts-space-2);bottom:var(--ts-space-2);z-index:3;box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--ts-space-1);
-  margin:0;padding:var(--ts-space-1) var(--ts-space-2);border:0;border-radius:var(--ts-radius-s);background:var(--ts-chrome-glass-hero);color:var(--ts-on-scrim);
+  margin:0;padding:var(--ts-space-1) var(--ts-space-2);border:0;border-radius:var(--ts-radius-s);background:var(--ts-glass-over);color:var(--ts-glass-over-ink);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-glass-over-edge);
   font:700 var(--ts-size-eyebrow)/1 var(--ts-font-body);white-space:nowrap;cursor:pointer}
 .ts-recon::before{content:"";position:absolute;left:50%;top:50%;width:max(100%,var(--ts-touch-target));height:max(100%,var(--ts-touch-target));translate:-50% -50%}
 .ts-recon .ts-icon{width:var(--ts-space-3);height:var(--ts-space-3)}

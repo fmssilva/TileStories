@@ -33,8 +33,6 @@
 /* the card's foot band (card/chrome.js's cardFoot) under what floats at the foot, over the sheet's words */
 .ph > .ts-sheet__foot{z-index:5}
 /* the next card's peek at Peek (card/peek.js): its chip at the peek's foot */
-.ts-peeknext{position:absolute;left:0;right:0;z-index:var(--ts-layer-sheet);display:flex;justify-content:center;padding-bottom:var(--ts-space-3);pointer-events:none}
-.ts-peeknext>*{pointer-events:auto}
 /* LAB ONLY { */
 .hapring{position:absolute;right:-4px;top:40%;z-index:20;font:700 calc(9px*var(--ts-text-step,1))/1 var(--mono);color:#fff;background:#E07A1F;padding:5px 7px;border-radius:999px;animation:hap .7s ease-out forwards;pointer-events:none;letter-spacing:.06em;text-transform:uppercase}
 .ts-motion-reduced .hapring{animation-name:ts-fade-out;animation-duration:var(--ts-duration-fade)}

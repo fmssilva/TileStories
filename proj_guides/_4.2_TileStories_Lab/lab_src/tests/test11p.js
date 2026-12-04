@@ -62,7 +62,7 @@ window.addEventListener("load",function(){window.__drawsAtLoad=window.__edDraws.
     'D.wall.theme={};D.wall.langs.opensIn="phone";P.profile=profileDefaults();P.profile.asked=true;P.profile.motion="reduced";ui.scopeHold=null;ui.scopeSettings="move";' +
     'pointOpen("painting");goScreen("main",{stop:"half",reset:true});ui.tab="app";ui.level=1;ui.op={};emit("profileChanged","test");renderAll(false);""';
   await R(reset); await W(400);
-  const openSettings = async () => { await R('var c=[].filter.call(ph.querySelectorAll("[data-act=cardsettings]"),function(i){return i.getClientRects().length&&getComputedStyle(i.closest(".ts-topbar")).visibility!=="hidden"})[0];c&&c.setAttribute("data-t11p","set");""'); await tap('#ph [data-t11p="set"]') };
+  const openSettings = async () => { await R('if(ui.view==="main"&&ui.stop!=="closed"&&ui.stop!=="peek"){sheetTo("peek");renderPhone(false)}var c=ph.querySelector(".mn-tbtns [data-maintop=settings]");c&&c.setAttribute("data-t11p","set");""'); await tap('#ph [data-t11p="set"]') };
   const NAMES = { en: { expert: ['Expert', 'Dates, sources and the details'], fun: ['Fun', 'Short stories, games and a playful guide'] },
     pt: { expert: ['Especialista', 'Datas, fontes e os pormenores'], fun: ['Diversão', 'Histórias curtas, jogos e um guia brincalhão'] } };
 

@@ -65,3 +65,14 @@ var GSCENES=[
       return gsGbtn().then(function(){return poke(4)}).then(function(){return wait(8000)}).then(function(){seen=look()?1:0;var pt=!!ph.querySelector(".azfab.point-gb"),n1=shown();return poke(4).then(function(){return gsWait(1300)}).then(function(){var again=shown()>n1;
         var ans="After 4 pokes: "+(seen?"the hint":"no hint")+(pt?", the mascot's arm towards the ✦":"")+"; after 4 more: "+(again?"said again":"not again")+".";return seen&&pt&&!again?[true,"the hint comes once, pointing at the ✦",ans]:[false,"the hint is missing, does not point, or came twice",ans]})})}}];
 GSCENES.forEach(function(s){s.where="card";AGSCENES.push(s)});
+/* round V1b: the visitor moves Azu (world/guide-button.js azHomePlace) */
+/* Ask Azu's console: Azu moved by a real drag, as the visitor does it (the V1b prints) */
+AGSCENES.push({id:"v1b_azu_drag",where:"wall",label:"V1b · move Azu: drag him from beside the ✦ to the right edge, then to the left; he stays there after a redraw",
+  q:T("nothing: drags Azu on the wall with the pointer","nada: arrasta o Azu na parede com o ponteiro"),
+  expect:T("He follows the finger, snaps to the nearer edge leaning in from it, at the height let go; a redraw keeps him there; Settings › The guide shows his place.","Segue o dedo, encaixa na borda mais próxima a espreitar, à altura onde foi largado; um redesenho mantém-no lá; Definições › O guia mostra o seu lugar."),
+  setup:function(){if(G.on)stopTour();if(ui.tap)tapClose(true);P.prefs.azuHome=null;if(LAB.wall!=="lisbon")setWall("lisbon");goScreen("main",{stop:"closed"});renderAll(false)},
+  act:function(){var d={},az=ph.querySelector(".azfab");if(!az)return Promise.resolve([false,"no Azu beside the ✦",d]);var r=az.getBoundingClientRect(),P0=ph.getBoundingClientRect(),
+      ev=function(t,x,y,el){(el||document).dispatchEvent(new PointerEvent(t,{bubbles:true,clientX:x,clientY:y,pointerId:1,button:0}))},x=r.left+r.width/2,y=r.top+r.height/2,tx=P0.right-20,ty=P0.top+P0.height*0.45;
+    ev("pointerdown",x,y,az);for(var i=1;i<=6;i++)ev("pointermove",x+(tx-x)*i/6,y+(ty-y)*i/6);ev("pointerup",tx,ty);
+    return gsWait(500).then(function(){d.home=P.prefs.azuHome;renderPhone(false);return gsWait(200)}).then(function(){var a=ph.querySelector(".azfab"),q=a&&a.getBoundingClientRect();d.free=!!a&&a.classList.contains("az-free");
+      d.edge=!!q&&q.right>P0.right-2&&q.left<P0.right;return[!!d.home&&d.home.side==="right"&&d.free&&d.edge,"Azu at the right edge after a drag and a redraw",d]})}});

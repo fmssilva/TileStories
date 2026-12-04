@@ -126,7 +126,7 @@ const url = labUrl('#probe');
     back: await hit('#scr > .ts-topbar [data-go="main"]', 'goScreen("story");renderPhone(false);'),
     chip: await hit('.card-pagechips .ts-chip', 'goScreen("story");renderPhone(false);'),
     close: await hit('#scr [data-act="cardclose"]', 'goScreen("main",{stop:"half"});renderPhone(false);'),
-    settings: await hit('#scr [data-act="cardsettings"]', 'goScreen("main",{stop:"half"});renderPhone(false);'),
+    settings: await hit('#scr [data-act="cardmin"]', 'goScreen("main",{stop:"half"});renderPhone(false);'),  // round V1b: the card's ⌄ took the gear's place
   };
   // the back button by a real click 20 pt below its centre: back to the card
   await R('closeOverlays();goScreen("story");renderPhone(false);""'); await W(300);

@@ -135,7 +135,7 @@ const fs = require('fs'), path = require('path');
   await R(reset); await W(300);
   const d0 = await R('JSON.stringify([profileDefaults().style,profileDefaults().mode,profileDefaults().length,D.app.theme.mode])');
   ok('[indep] a new visitor opens on the visitor\'s defaults: Premium, Mode Phone (call 36 a), Classic', d0 === JSON.stringify(['premium', 'phone', 'classic', 'follow']), d0);
-  await R('var c=[].filter.call(ph.querySelectorAll("[data-act=cardsettings]"),function(i){return i.getClientRects().length&&getComputedStyle(i.closest(".ts-topbar")).visibility!=="hidden"})[0];c&&c.setAttribute("data-t11n","set");""');
+  await R('if(ui.view==="main"&&ui.stop!=="closed"&&ui.stop!=="peek"){sheetTo("peek");renderPhone(false)}var c=ph.querySelector(".mn-tbtns [data-maintop=settings]");c&&c.setAttribute("data-t11n","set");""');
   await tap('#ph [data-t11n="set"]'); await tap('#ph .vset [data-prof="audience|fun"]');
   const fam = await R('JSON.stringify(profileDims(P.profile))');
   ok('[indep] Settings › Fun (a real tap): Fun opens Premium · Classic, the phone Premium', JSON.parse(fam).audience === 'fun' && JSON.parse(fam).style === 'premium' && JSON.parse(fam).length === 'classic' && /ts-style-premium/.test(await cls()), fam);

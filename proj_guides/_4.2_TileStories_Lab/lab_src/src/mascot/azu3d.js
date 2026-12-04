@@ -218,7 +218,9 @@ function az3dBonesNow(){var b=Azu3D.state().bones;return b?{head:!!b.head,body:!
    RenderTexture shown in the avatar's element, no second camera) */
 /* (round P10.11, call 190 a: a story's cameo card carries the guide's figure, .st-guide, in its costume: world/story-show.js) */
 /* (round L2f: Hello's Azu, once formed from its tile, is the live 3D model: the first pages' .gdpg-azu, guidance/present.js) */
-function az3dHost(){return ph.querySelector(".gdpg-art.gd-formed .gdpg-azu")||ph.querySelector(".azwalker")||ph.querySelector(".st-guide")||ph.querySelector(".azpeek-in")||(expAvatarActs()?expAvatar():null)||ph.querySelector(".mascot")||(gbAzu()?ph.querySelector(".azfab"):null)}
+function az3dHost(){return ph.querySelector(".gdpg-art.gd-formed .gdpg-azu")||ph.querySelector(".azwalker")||ph.querySelector(".st-guide")||ph.querySelector(".azpeek-in")||(expAvatarActs()?expAvatar():null)||az3dShown(ph.querySelector(".mascot"))||(gbAzu()?ph.querySelector(".azfab"):null)}
+/* a host out of the layout (round V1d: the tour's figure while the card is the Mini) never takes the model from the one shown */
+function az3dShown(h){return h&&h.getClientRects().length?h:null}
 /* a host the canvas left shows its own drawing again: the model's still (mascotStill()) */
 function az3dShow(h){h.querySelectorAll(".azstill").forEach(function(x){x.style.display=""})}
 /* the fallback: until the model draws (loading, the self-test, file://, three.js or WebGL failing) every host keeps its still */

@@ -3,7 +3,7 @@
    icons itself (the Navigation Bar: --ts-icon-size, no inline style); an unknown key draws info */
 function sicon(k,sz){return uiIcon(SECTION_ICONS.indexOf(k)>=0?k:"info",null,sz)}
 var SCOLOURS=[["about","Terracotta"],["stories","Wine"],["media","Azulejo Blue"],["listen","River Green"],["play","Brick Red"],["visit","Indigo"],["accent2","Accent"]];
-D.card.cardCfg={enabled:true,openAt:"half",halfMax:0.40,peekNext:false,tapOutside:true,layout:"scroll",topBand:"fade",keepAudio:true};
+D.card.cardCfg={enabled:true,openAt:"half",halfMax:0.40,tapOutside:true,layout:"scroll",topBand:"fade",keepAudio:true};
 D.card.secCfg={look:"open",start:"tiles",divider:"none",colour:"section",intensity:0.12,tint:120,order:"sections"};
 D.card.sections=[
  {id:"about",name:T("About","Sobre"),icon:"info",colour:"about",onBar:true,start:"inherit",kinds:["header","quick_facts","status","inline","actions"]},
@@ -13,7 +13,7 @@ D.card.sections=[
  {id:"play",name:T("Play","Jogar"),icon:"playRound",colour:"play",onBar:true,start:"inherit",kinds:["knowledge_check","poll","collect","feedback","place_in_ar"]},
  {id:"visit",name:T("Visit","Visitar"),icon:"pin",colour:"visit",onBar:true,start:"inherit",kinds:["wall_locator","today_map","related","practical_info","learn_more","sources","nav_contents"]}];
 D.card.ctl={bar:{on:true,pos:"bottom",indicator:"raised",depth:1,iconColour:"section",labels:"both",hide:false},jump:{motion:"smooth",opens:"full"},
- top:{title:true,settings:true},crumb:"pages",prevnext:true,openrow:"nudge",locate:{on:true,style:"pin_label",colour:"teal",size:1,float:true},sticky:"auto"};
+ top:{title:true,where:true},crumb:"pages",prevnext:true,openrow:"nudge",locate:{on:true,style:"pin_label",colour:"teal",size:1,float:true},sticky:"auto"};
 D.poi.poiSec={};D.words.texts=[["Open the story","Read the story","Ler a história"],["Close","Close","Fechar"],["Show on the wall","Find it on the wall","Encontre na parede"],["Minutes","min","min"]];
 D.words.glossary=[[T("Torreão","Torreão"),T("The corner tower added to the river front in the 1580s.","A torre de canto acrescentada à frente ribeirinha na década de 1580.")],[T("Pombaline","Pombalino"),T("The rebuilding of Lisbon after 1755, under the Marquis of Pombal.","A reconstrução de Lisboa depois de 1755, com o Marquês de Pombal.")]];
 ui.sel.section="about";

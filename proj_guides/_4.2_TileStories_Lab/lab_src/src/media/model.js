@@ -126,7 +126,7 @@ function modelScreen(){var m=ui.model||{},pt=m.point||(ui.m&&ui.m.poi)||"paintin
   return mediaViewHtml(TXT("model_title"),mediaViewName(m,pt),modelHtml(cfg,st&&st.o,"full"))}
 screenDef("model",{name:"3D, full screen",draw:modelScreen,over:"main"});
 /* On tap's 3D (the router's action view, W's key model_screen): the place's 3D full screen, over the wall */
-actionDef("model_screen",{name:"3D viewer",icon:"ar",word:"tap_3d",scopes:["place"],offers:function(p){return!!modelBlockOf(p.card)},run:function(id,why,place){modelOpen(id,"tap",place);return true}});
+actionDef("model_screen",{name:"3D viewer",icon:"model3d",word:"tap_3d",scopes:["place"],offers:function(p){return!!modelBlockOf(p.card)},run:function(id,why,place){modelOpen(id,"tap",place);return true}});
 ph.addEventListener("click",function(e){var t=e.target;if(!t.closest)return;
   if(t.closest("[data-m3dfull]")){e.stopPropagation();e.preventDefault();var h=t.closest("[data-m3d]"),c=JSON.parse(h.dataset.cfg||"{}");modelOpen(c.point,"card",null,c.key)}},true);
 

@@ -191,7 +191,7 @@ function drawWallFill(e,p,F,g,A,idle,t,I,per){var x=e.ctx,px=e.pl.pxcm,pl=e.pl,m
    effect (a marker effect look, resolved: its period and strength; still under Calm and Reduced); k = pt -> the context's units;
    st = {a: reveal 0..1, f: focus 0..1, t: clock, alpha, gone (round B1: the Lost look, hollow: an outline, dashed, no fill), ring
    (false: no condition ring, a place before the scene's year through time)} ----- */
-function worldColours(){var m=themeMode();return{mode:m,glass:themeVar("--ts-app-glass"),surface:themeVar("--ts-surface"),ink:themeVar("--ts-ink"),accent:themeVar("--ts-accent"),label:themeVar("--ts-app-glass"),labelInk:themeVar("--ts-ink"),
+function worldColours(){var m=themeMode();return{mode:m,glass:themeVar("--ts-app-glass"),surface:themeVar("--ts-surface"),ink:themeVar("--ts-ink"),accent:themeVar("--ts-accent"),label:themeVar("--ts-glass-over"),labelInk:themeVar("--ts-glass-over-ink"),
   plate:themeVar("--ts-wall-label"),plateInk:themeVar("--ts-wall-label-ink"),outline:themeVar("--ts-outline"),shadow:themeVar("--ts-label-shadow"),wobble:parseFloat(themeVar("--ts-wobble"))||0,tab:parseFloat(themeVar("--ts-tab-rise"))||0,
   drawn:ph.classList.contains("ts-style-playful"),motif:(/(?:^|\s)ts-motif-(\w+)/.exec(ph.className)||[])[1]||"soft",lift:parseFloat(themeVar("--ts-depth-label"))||0}}
 /* round L3b: the marker's selected state (its On tap open): painted (the disc in its category's colour, its symbol light), a ring in the
@@ -263,23 +263,29 @@ function wallPlateDraw(c,b,q,C,e){var k=q.k,r=b.h/2;
     if(C.motif!=="soft"&&C.tab>0){var tw=Math.min(b.w*0.45,30*k);c.beginPath();c.ellipse(b.x+b.w/2,b.y+0.5,tw/2,C.tab*k,0,Math.PI,0);c.fill()}}
   c.restore();c.fillStyle=C.plateInk}
 /* the screen's safe band in wall units: inside the phone, between the main screen's search and its action bar when they show */
-function wallLabelBand(e){var M=6,top=M,bot=e.H-M,right=e.W-M,sr=ph.querySelector(".mainc .mn-top"),br=ph.querySelector(".mainc .mn-bar"),tc=ph.querySelector(".tc--menu");
+/* round V1d: the bottom sheets over the wall (the Mini: card/mini-player.js; the time control open low: world/time-control.js). The names keep
+   above them (a place under one hides its name; wallLabelBand) and Azu's home stands above one (world/guide-button.js azHomeBox), back once
+   it is gone. -> the highest top (phone px) of a shown sheet across [l, r], else null. Unity: the AppShell's bottom-sheet rects */
+var WALL_SHEETS=".cmini,.tc--menu";
+function wallSheetTop(l,r){var t=null;[].forEach.call(ph.querySelectorAll(WALL_SHEETS),function(el){if(!el.getClientRects().length)return;var b=phRect(el);if(b.l<r&&b.l+b.w>l&&(t===null||b.t<t))t=b.t});return t}
+function wallLabelBand(e){var M=6,top=M,bot=e.H-M,right=e.W-M,sr=ph.querySelector(".mainc .mn-top"),br=ph.querySelector(".mainc .mn-bar"),sh=wallSheetTop(0,e.W);
   /* round V4: a bar that stands as a rail (a landscape phone: taller than wide) bounds the names at its side, as it bounds the pointers
      (world/pointing.js pointersFit); a bar at the foot from below (the rail's top is the screen's, which hid every name in landscape) */
   if(sr)top=Math.max(top,sr.offsetTop+sr.offsetHeight+M);if(br){if(br.offsetHeight>br.offsetWidth)right=Math.min(right,br.offsetLeft-M);else bot=Math.min(bot,br.offsetTop-M)}
   /* round L1c: a system notice docked under the search keeps the names below it (none peeks out behind it) */
   var sd=ph.querySelector(".ts-sysdock--top");if(sd&&sd.offsetHeight){var pr=ph.getBoundingClientRect(),q=pr.width/ph.offsetWidth||1;top=Math.max(top,(sd.getBoundingClientRect().bottom-pr.top)/q+M)}
-  // round B1: the time control open low on the screen keeps the names above it
-  if(tc)bot=Math.min(bot,tc.offsetTop-M);
+  // round B1: the time control open low on the screen keeps the names above it; round V1d: the Mini too (WALL_SHEETS)
+  if(sh!==null)bot=Math.min(bot,sh-M);
   return{x0:(M-e.g.ox)/e.sc,x1:(right-e.g.ox)/e.sc,y0:(top-e.g.oy)/e.sc,y1:(bot-e.g.oy)/e.sc}}
 /* every label of the frame, placed (D.wall.displacement), then drawn, with its leader line when it moved */
 /* the places a phone rect covers (round P9.4, one rule for every chrome that keeps off the places: the ✦ and Azu, world/guide-button.js;
    a playing file's label, world/wall-hosts.js): a shown place's marker (a touch target round its point) or its name as placed this frame
    (WORLD.placed, in the phone's px). a = {l, t, w, h} (phRect), m the gap kept (px). Returns the places' ids, each once. Unity: the same
    check over the markers' and labels' screen rects (MarkerOverlapResolver's output) */
-function worldPlacesUnder(a,m){m=m==null?4:m;var r=Math.max(22,(parseFloat(themeVar("--ts-touch-target"))||44)/2),out=[];
+/* marksOnly (round V1d): the markers alone (Azu's home: the names already keep off him, world/wall-welcome.js wlAzuBoxes) */
+function worldPlacesUnder(a,m,marksOnly){m=m==null?4:m;var r=Math.max(22,(parseFloat(themeVar("--ts-touch-target"))||44)/2),out=[];
   D.wall.pois.forEach(function(p){if(!scopeShown(p,scopeNow()))return;var P=worldToScreen(p.pos.x,p.pos.y);if(P.x+r>a.l-m&&P.x-r<a.l+a.w+m&&P.y+r>a.t-m&&P.y-r<a.t+a.h+m&&out.indexOf(p.id)<0)out.push(p.id)});
-  (WORLD.placed||[]).forEach(function(L){if(L.hidden)return;if(L.x+L.w>a.l-m&&L.x<a.l+a.w+m&&L.y+L.h>a.t-m&&L.y<a.t+a.h+m&&out.indexOf(L.id)<0)out.push(L.id)});return out}
+  if(!marksOnly)(WORLD.placed||[]).forEach(function(L){if(L.hidden)return;if(L.x+L.w>a.l-m&&L.x<a.l+a.w+m&&L.y+L.h>a.t-m&&L.y<a.t+a.h+m&&out.indexOf(L.id)<0)out.push(L.id)});return out}
 function wallLabelsDraw(e){var L0=WORLD.labels;WORLD.labels=[];WORLD.placed=[];if(!L0.length)return;var o=D.wall.displacement,u=1/e.sc,c=e.ctx,C=worldColours();
   var items=L0.map(function(q,i){return{id:q.p?q.p.id:"l"+i,x:q.box.x,y:q.box.y,w:q.box.w,h:q.box.h,ax:q.p?q.p.pos.x:q.box.x,ay:q.p?q.p.pos.y:q.box.y,r:q.P.size_pt/2*q.k,pri:q.p?levelRank(q.p):LEVEL_RANK_NONE}});
   var obs=items.filter(function(it,i){return L0[i].p&&placePresence(L0[i].p)!=="region"}).map(function(it){return{id:it.id,x:it.ax,y:it.ay,r:it.r}}).concat(modelWallBoxes(),wlAzuBoxes(),pipe("world.labelChrome",[],e));
@@ -288,7 +294,9 @@ function wallLabelsDraw(e){var L0=WORLD.labels;WORLD.labels=[];WORLD.placed=[];i
   emit("wall.labelsPlaced",items,res,obs);
   L0.forEach(function(q,i){var r=res[i],P=q.P,k=q.k,b={x:r.x,y:r.y,w:q.box.w,h:q.box.h},y=b.y+b.h/2;WORLD.placed.push({fam:P.label_style==="plate"?{family:"content",ground:"paper",face:P.label_face==="display"?"display":"body",shape:C.drawn&&C.wobble>0?"drawn":C.motif==="soft"?"pill":"arch"}:null,id:items[i].id,text:q.text,x:(b.x*e.sc+e.g.ox),y:(b.y*e.sc+e.g.oy),w:b.w*e.sc,h:b.h*e.sc,hidden:r.hidden,off:!!r.off,moved:r.moved,
       /* round L1c: its ink and its words' size on the phone, for the contrast walk (components/ds-scenes.js) */
-      ink:P.label_style==="plate"||P.label_style==="chip"?C.labelInk:C.mode==="light"?c32(WALL_ART.under,1):c32(WALL_ART.white,1),px:q.pt*k*e.sc});if(r.hidden)return;
+      ink:P.label_style==="plate"||P.label_style==="chip"?C.labelInk:C.mode==="light"?c32(WALL_ART.under,1):c32(WALL_ART.white,1),px:q.pt*k*e.sc,
+      /* round V1d: the words' own box (the plate's or chip's padding off; the halo text's smaller lead), for the contrast walk */
+      tb:(function(){var px=q.pt*k*e.sc,pl=P.label_style==="plate"||P.label_style==="chip"?q.padX:q.padX*0.3;return{x:(b.x+pl)*e.sc+e.g.ox,y:y*e.sc+e.g.oy-px/2,w:(b.w-2*pl)*e.sc,h:px}})()});if(r.hidden)return;
     c.save();c.globalAlpha=q.alpha;
     if(o.enabled&&o.leader_lines_enabled&&q.p&&r.moved>o.leader_line_min_distance_px){var tx=Math.max(b.x,Math.min(b.x+b.w,q.p.pos.x)),ty=Math.max(b.y,Math.min(b.y+b.h,q.p.pos.y));
       c.save();c.globalAlpha=q.alpha*o.leader_line_opacity;c.strokeStyle=C.labelInk;c.lineWidth=1.2*k;if(o.leader_line_style==="dashed")c.setLineDash([3*k,3*k]);c.beginPath();c.moveTo(q.p.pos.x,q.p.pos.y);

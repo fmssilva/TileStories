@@ -69,7 +69,7 @@ const url = labUrl('#probe');
 
   // ---------- [same] ----------
   await R(reset); await W(300);
-  await R('var c=[].filter.call(ph.querySelectorAll("[data-act=cardsettings]"),function(i){return i.getClientRects().length&&getComputedStyle(i.closest(".ts-topbar")).visibility!=="hidden"})[0];c&&c.setAttribute("data-t10j","set");""');
+  await R('if(ui.view==="main"&&ui.stop!=="closed"&&ui.stop!=="peek"){sheetTo("peek");renderPhone(false)}var c=ph.querySelector(".mn-tbtns [data-maintop=settings]");c&&c.setAttribute("data-t10j","set");""');
   await tap('#ph [data-t10j="set"]');
   await tap('#ph [data-prof="audience|fun"]'); await tap('#ph [data-prof="length|deep"]'); await tap('#ph [data-prof="text|l"]'); await tap('#ph [data-prof="mode|dark"]');
   const prof = await R('JSON.stringify(P.profile)'), pressed = JSON.stringify(await barPressed(p));

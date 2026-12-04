@@ -1,15 +1,14 @@
-# Plan tracker: Lab round L-dup -- Uma so versao de cada coisa (lab_src; no git)
+# Plan tracker: Lab round V1d -- fecho do V1b + V1c (lab_src; no git)
 
-- [x] 0 docs: README link 7JRP + one-Lab line + print rule; Handoff link; state_shots search types; test11j removes its temp copy
-- [x] 0b ds-scenes dsInkMeasure: the worst pixel nearest the ink; test15l [measure] + MUTATE=measure
-- [x] 1 search survives a redraw (find.js findHold/findRefocus, main.js mainDraw); test13l [redraw] + MUTATE=redraw
-- [x] 2 search rows + defaults in find.js; one Search switch (findOn) for Main AR and Explore; EDITOR_INDEX ref row
-- [x] 3 one Filters button (data-fdfilter), chips in both popups, More filters -> the sheet on both hosts
-- [x] 4 corpusFind: one corpus matcher; one sample handle (agent.js applyProvider)
-- [x] 5 Settings: panel insertion + taps in phone/settings.js (card gear left for V1b)
-- [x] 6 top bar form screen: Explore, You, album, city heads
-- [x] 7 wall.js dead fixed markers gone
-- [x] walk prints (13 sheets + 3 reshoots); Feature tests (reds = HEAD reds, checked on a clean HEAD copy); report
+- [x] 1 one Azu: the tour figure steps out at the Mini (mini-player.css), az3dShown; test15y [one-azu] + MUTATE
+- [x] 2 Azu above a bottom sheet (wallSheetTop, miniPaint.after), names under the Mini hidden; landscape keeps the AI button (heroStartSeen); test15y [sheet]
+- [x] 3 the Wall tab keeps its word (main.css); test15y [tabs]
+- [x] 4 V1b reds rerun alone: test8f green; test15r, test15q, test12p stale checks updated; story page way back (wtInCard); test15l remaining reds reported
+- [x] 5 test15y MUTATE=1 on the final code
+- [x] 6 [ink] wall labels counted (dsInkShown taps-on, WORLD.placed tb)
+- [x] 7 prints (v1d/raw) + page v1b_validacao.html (blocks C, E, H)
+- [x] A1 addendum: D = A + B tokens (theme.js), one density (surfaces.css), 30 §3.5; block D reprinted
+- [x] A2 addendum: Azu home bottom left above the bar, never over a marker; block A (and H, E) reprinted
 
 # Plan tracker: Unity block T2 -- Limpeza dos testes 2 · EditMode de volta a ~6 min, CORE bem abaixo dos 15 (branch unity/m2-services; no git)
 

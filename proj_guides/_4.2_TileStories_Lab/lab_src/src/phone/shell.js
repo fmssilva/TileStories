@@ -4,7 +4,8 @@ var scr=document.getElementById("scr"),ph=document.getElementById("ph"),hint=doc
 /* a page's top bar: the top bar component (components/surfaces.js), its back to the card and the breadcrumb (the point › its section ›
    the page); a module may answer another (card/chrome.js: the breadcrumb Off) */
 function topbar(crumb){var ans=firstAnswer("topbar.answer",crumb);if(ans!==undefined)return ans;
-  return compHtml("topBar",{lead:"back",trail:"none",form:"compact",crumb:esc(L(D.poi.hero.title))+' &#8250; '+crumb,go:{lead:"main"},aria:{lead:TXT("page_back")}})}
+  /* round V1d: pre: the card's Screen ‖ Wall toggle (icons) where the card offers it on its pages (a wall tour playing in the card) */
+  return compHtml("topBar",{lead:"back",trail:"none",form:"compact",crumb:esc(L(D.poi.hero.title))+' &#8250; '+crumb,pre:cardWhereHtml("screen",true),go:{lead:"main"},aria:{lead:TXT("page_back")}})}
 function layerHead(t,s){return '<div class="layerhead">'+t+'<small>'+s+'</small></div>'}
 function demoScreen(){var h=topbar("<b>"+esc(L(UI.demo))+"</b>")+'<div class="pg">';
   h+=layerHead("Motion","Each motion on real parts. Motion Family: <b>"+esc((effectLook(D.blocks.family)||{}).name)+"</b> · Replay: <b>"+(D.blocks.replay==="every"?"Every Pass":"Once")+"</b>.");

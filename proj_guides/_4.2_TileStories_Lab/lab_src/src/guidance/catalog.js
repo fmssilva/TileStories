@@ -132,7 +132,7 @@ D.guidance={on:true,cueRoom:5,freshTau:120,learnIgnore:true,learnDismiss:true,fe
        to; sel: the control it marks); each step's line heard is its memory ("seen"), and a seen step retires the cue whose Done when
        names it ----- */
     wk_grab:{id:"wk_grab",label:"The grabber",on:true,kind:"app",group:"howto",form:"walk",says:"how_grab",ref:"hero",sel:"#grab"},
-    wk_settings:{id:"wk_settings",label:"The settings mark",on:true,kind:"app",group:"howto",form:"walk",says:"how_settings",ref:"hero",sel:'[data-act="cardsettings"]'},
+    wk_settings:{id:"wk_settings",label:"The screen and wall toggle",on:true,kind:"app",group:"howto",form:"walk",says:"how_settings",ref:"hero",sel:'.cw-tog'},
     wk_bar:{id:"wk_bar",label:"The Navigation Bar",on:true,kind:"app",group:"howto",form:"walk",says:"how_bar",ref:"sec:stories",sel:"#navbar"},
     wk_locate:{id:"wk_locate",label:"The Locate Button",on:true,kind:"app",group:"howto",form:"walk",says:"how_locate",ref:"sec:stories",sel:".ts-locate"},
     wk_block:{id:"wk_block",label:"A block and its page",on:true,kind:"app",group:"howto",form:"walk",says:"how_block",ref:"b:b_story",sel:null},

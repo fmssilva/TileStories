@@ -33,8 +33,36 @@
 .ph.ar-hinting .gbtn-wrap.onwall .gbtn{opacity:.6}
 .ph.ar-hinting .gbtn-wrap.onwall .azfab{opacity:0;pointer-events:none}
 .ph .gbtn-wrap.onwall .gbtn,.ph .gbtn-wrap.onwall .azfab{transition:opacity var(--ts-duration) var(--ts-ease)}
-/* the words enter from under the search (and leave at once) */
-.ts-sysdock__item.ar-hint{animation:tsSlide var(--ts-duration-slow) var(--ts-ease) both}
-.ph.ts-motion-reduced .ts-sysdock__item.ar-hint{animation:tsFade var(--ts-duration) linear both}
+/* round V1b: the AR panel under the top row, zooming out of the AR button (its origin the button's centre, the row's trailing end) and
+   folding back into it; Reduce Motion: a fade. The animation's negative delay (world/ar-states.js) keeps its time across a redraw.
+   tween: ArStateHintView (scale, opacity; transform-origin on the button) */
+.ar-pop{flex:1 0 100%;pointer-events:auto;transform-origin:calc(100% - var(--ts-touch-target) / 2) calc(var(--ts-touch-target) / -2 - var(--ts-space-2));animation:arPopIn var(--ts-duration-slow) var(--ts-ease) both}
+.ar-pop--out{animation-name:arPopOut;pointer-events:none}
+@keyframes arPopIn{0%{opacity:0;scale:.12}100%{opacity:1;scale:1}}   /* tween: ArStateHintView in (scale from the AR button, opacity) */
+@keyframes arPopOut{0%{opacity:1;scale:1}100%{opacity:0;scale:.12}}   /* tween: ArStateHintView out (scale into the AR button, opacity) */
+.ph.ts-motion-reduced .ar-pop{animation-name:tsFade}
+.ph.ts-motion-reduced .ar-pop--out{animation-name:tsFade;animation-direction:reverse}
+.ar-pop .ts-msg{margin:0}
+/* round V1c: the AR status panel: the light glass under words (30 §3.5: --ts-glass-read, its dark ink, the thin rim, a fitted shadow); the
+   state's head (the glyph on a disc with its dot, the name, the state, what to do), then one-line rows; it scrolls inside its room
+   (world/ar-states.js arPanelFit). Playful: its sticker (the outline, the hard shadow). Unity: ArStatusPanelView (Native) */
+.ar-pop.ar-hint--status{flex:0 0 auto;width:min(100%,calc(var(--ts-touch-target) * 8))}
+.ar-panel{box-sizing:border-box;overflow-y:auto;padding:var(--ts-space-3);border-radius:var(--ts-radius-l);background:var(--ts-glass-read);color:var(--ts-glass-over-ink);--ts-ink:var(--ts-glass-over-ink);--ts-ink-2:var(--ts-glass-over-ink);
+  box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-glass-over-edge),0 var(--ts-space-2) var(--ts-space-5) var(--ts-glass-over-shadow)}
+.ts-style-playful .ar-panel{border:var(--ts-outline-width) solid var(--ts-glass-over-edge);box-shadow:var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-glass-over-shadow)}
+.ar-panel__head{display:flex;align-items:center;gap:var(--ts-space-3);padding-bottom:var(--ts-space-2)}
+.ar-panel__st{position:relative;flex:none;display:grid;place-items:center;width:var(--ts-icon-button-m);height:var(--ts-icon-button-m);border-radius:var(--ts-radius-round);background:var(--ts-dot-ring);color:var(--ts-glass-over-ink);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-glass-over-edge),0 var(--ts-space-1) var(--ts-space-3) var(--ts-glass-over-shadow)}
+.ar-panel__st .ts-icon{width:var(--ts-audio-glyph);height:var(--ts-audio-glyph)}
+/* round V1d (D = A + B): on the dark glass the state disc keeps its light ring colour and takes the dark words (its light glyph read 1.1:1) */
+.ts-mode-dark .ar-panel__st{color:var(--ts-glass-over-on)}
+.ar-panel__words{display:flex;flex-direction:column;gap:calc(var(--ts-space-1) * .5);min-width:0;font:400 var(--ts-size-caption)/1.3 var(--ts-font-body)}
+.ar-panel__words small{font:700 var(--ts-size-eyebrow)/1.2 var(--ts-font-body);letter-spacing:.04em;text-transform:uppercase}
+.ar-panel__words b{font:700 var(--ts-size-body)/1.25 var(--ts-font-body)}
+.ar-panel .ts-list,.ts-style-playful .ar-panel .ts-list{padding:0;border:0;border-image:none;border-radius:0;background:var(--ts-clear);box-shadow:none}
+.ar-panel .ts-row__tile{background:var(--ts-clear)}
+.ar-panel .ts-row{min-height:var(--ts-touch-target);padding-inline:0}
+.ar-panel .ts-row__tile{color:var(--ts-glass-over-ink)}
+.ar-panel__acts{margin-top:var(--ts-space-1);border-top:var(--ts-line-width) solid var(--ts-glass-over-edge)}
+.ph.ar-hinting .azfab.az-free{opacity:0;pointer-events:none}
 /* the flat wall: the photo on the screen's ground (zoomed out, the whole wall with room round it), never the camera's dimming */
 .ph.flatwall #camera{background-color:var(--ts-bg);background-repeat:no-repeat;filter:none}

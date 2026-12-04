@@ -28,6 +28,11 @@
 .tapc .tap-float.tcp .tcp-body{position:relative;display:flex;flex-direction:column;width:min-content;min-width:var(--ts-ontap-panel);max-width:none;padding:0;gap:0;border:0;border-radius:var(--ts-radius-s);background:var(--tb-face);color:var(--tb-ink);
   box-shadow:0 var(--ts-space-2) var(--ts-space-5) var(--ts-elevation-2);overflow:hidden;cursor:pointer   /* unity: sprite */}
 .tapc .tcp .tcp-words{display:flex;flex-direction:column;gap:var(--ts-space-1);padding:var(--ts-space-4) var(--ts-space-4) 0;min-width:0}
+/* round V1b (test15l: the eyebrow's category colour measured 3.9:1 on the panel's face): its words in the panel's ink, the category's colour
+   kept on its icon; the summary in the panel's second ink */
+.tapc .tcp .tap-cat{color:var(--tb-ink)}
+.tapc .tcp .tap-cat .ts-icon{color:var(--tb-eye)}
+.tapc .tcp .tap-sum{color:var(--tb-ink-2)}
 .tapc .tcp .tcp-eye{display:flex;align-items:center;gap:var(--ts-space-1);font:700 var(--ts-size-eyebrow)/1.2 var(--ts-font-body);letter-spacing:var(--ts-eyebrow-tracking);text-transform:uppercase;color:var(--tb-eye)}
 .tapc .tcp .tcp-eye .ts-icon{width:var(--ts-size-eyebrow);height:var(--ts-size-eyebrow);margin:0}
 .tapc .tcp .tcp-title{font:600 var(--ts-size-panel-title)/1.08 var(--ts-font-display);letter-spacing:var(--ts-title-tracking);color:var(--tb-ink)}
@@ -87,7 +92,7 @@
 .tapc .tcp--p-bleed .tcp-inline .tcp-chip{color:var(--ts-ontap-ink)}
 /* the one loud action on a picture: a white filled pill, the others glass discs on the picture (R1 §2.3) */
 .tapc .tcp--p-bleed .ts-btn--main.ts-btn--over-media{background:var(--ts-on-media-fill);color:var(--ts-on-media-fill-ink);box-shadow:none}
-.tapc .tcp--p-bleed .ts-ibtn--over-media .ts-ibtn__disc{background:var(--ts-chip-glass-media)}
+.tapc .tcp--p-bleed .ts-ibtn--over-media .ts-ibtn__disc{background:var(--ts-glass-over)}
 /* ----- Buttons place: beside the body, on strings ----- */
 .tapc .tcp--pl-beside .tcp-idle{display:flex;align-items:flex-start;gap:var(--ts-space-3)}
 .tapc .tap-float.tcp--pl-beside .tcp-body{min-width:0;width:calc(var(--ts-ontap-panel) - var(--ts-space-6) * 2 - var(--ts-space-3))}

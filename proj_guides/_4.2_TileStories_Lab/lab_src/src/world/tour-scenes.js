@@ -28,7 +28,7 @@ function twHit(a,b){return!!a&&!!b&&a.l<b.r&&b.l<a.r&&a.t<b.b&&b.t<a.b}
 function twStart(){var p=twPlace(),t0=performance.now()+800;
   // the wall shown again reveals its places first (world/world.js placeStart): the finger waits until the palace takes a tap
   return new Promise(function(res){(function w(){var P=worldToScreen(p.pos.x,p.pos.y),h=worldHit(P.x,P.y),n=performance.now();if(n>t0&&(h&&h.id===p.id||n-t0>4000))res(P);else setTimeout(w,100)})()}).then(function(P){
-    if(G.gd&&G.gd.cur)gdStop("a tour scene");twTouchAt(P.x,P.y);return gsWait(700)}).then(function(){var t=ph.querySelector('.tapc [data-tapact="tour"]');if(!t)return false;gsTouch(t);return gsWait(2600).then(function(){return true})})}
+    if(G.gd&&G.gd.cur)gdStop("a tour scene");twTouchAt(P.x,P.y);return gsWait(700)}).then(function(){var t=ph.querySelector('.tapc [data-tapact="guide"]');if(!t)return false;gsTouch(t);return gsWait(2600).then(function(){return true})})}
 /* the place's marker box (its touch target) on the phone */
 function twMark(){var p=twPlace(),P=worldToScreen(p.pos.x,p.pos.y),r=(parseFloat(themeVar("--ts-touch-target"))||48)/2;return{l:P.x-r,t:P.y-r,r:P.x+r,b:P.y+r}}
 AGSCENES.push({id:"tw_start",where:"wall",label:"Tour on the wall · On tap's Tour starts it: the balloon by the place, its string, the mascot on the ledge, the Mini",
@@ -78,7 +78,7 @@ AGSCENES.push({id:"tw_card",where:"wall",label:"Tour on the wall · ⤢ opens th
   expect:T("The card opens at Half, the tour going on there at the same step; Back to the wall closes it and the balloon comes back at that step.","O cartão abre a meio, a visita continua lá no mesmo passo; Voltar à parede fecha-o e o balão volta nesse passo."),
   setup:twSetup,act:function(){return twStart().then(function(ok){if(!ok)return twPut([false,"On tap's Tour was not there to press"]);var i0=G.i,cb=ph.querySelector('.wt-ball [data-wt="card"]');if(!cb){ui.wt.size="caption";ui.wt.key="";}
     return gsWait(200).then(function(){cb=ph.querySelector('.wt-ball [data-wt="card"]');if(!cb)return twPut([false,"no ⤢ on the balloon",{size:ui.wt&&ui.wt.size}]);gsTouch(cb);return gsWait(900).then(function(){
-      var d={stop:ui.stop,on:G.on,i:[i0,G.i],back:!!ph.querySelector(".wt-back [data-wt=\"back\"]")},bb=ph.querySelector('.wt-back [data-wt="back"]');if(bb)gsTouch(bb);
+      var d={stop:ui.stop,on:G.on,i:[i0,G.i],back:!!ph.querySelector(".scr .ts-topbar [data-cw=\"wall\"]")},bb=ph.querySelector('.scr .ts-topbar [data-cw="wall"]');if(bb)gsTouch(bb);
       return gsWait(900).then(function(){d.after=[ui.stop,G.on,G.i,!!ph.querySelector(".wt-ball")];var good=d.stop==="half"&&d.on&&d.i[1]===i0&&d.back&&d.after[0]==="closed"&&d.after[1]&&d.after[2]===i0&&d.after[3];
         return twPut(good?[true,"⤢: the card at Half at the same step; Back to the wall: the balloon again at that step",d]:[false,"the card and back did not keep the step",d])})})})})}});
 

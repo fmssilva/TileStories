@@ -16,7 +16,7 @@
 /* a suggestion acts on a tap: the card's surface and the accent's words, no selected state */
 .ts-chip--suggestion{background:var(--ts-surface);color:var(--ts-accent-text)}
 .ts-chip--suggestion:active{scale:.97}
-.ts-chip--over-media{background:var(--ts-chrome-glass-hero);color:var(--ts-on-scrim);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-chrome-line-hero)}
+.ts-chip--over-media{background:var(--ts-glass-over);color:var(--ts-glass-over-ink);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-glass-over-edge),0 var(--ts-space-1) var(--ts-space-3) var(--ts-glass-over-shadow)}
 .ts-motion-reduced .ts-chip{transition:background-color var(--ts-duration-fade) linear,color var(--ts-duration-fade) linear}
 .ts-motion-reduced .ts-chip--suggestion:active{scale:1}
 /* Playful: the chip frames; selected on the filled one, with the accent's own words */
@@ -25,7 +25,7 @@
 .ts-style-playful .ts-chip--suggestion{color:var(--ts-accent-text)}
 .ts-style-playful .ts-chip:active{scale:1;border-image:var(--kb-chip);translate:var(--ts-outline-width) var(--ts-outline-width)}
 .ts-style-playful .ts-chip--on:active{border-image:var(--kb-chip-on)}
-.ts-style-playful .ts-chip--over-media{border-image:none;border-width:0;border-radius:var(--ts-chip-radius);background:var(--ts-chrome-glass-hero);color:var(--ts-on-scrim);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-chrome-line-hero)}
+.ts-style-playful .ts-chip--over-media{border-image:none;border-width:0;border-radius:var(--ts-chip-radius);background:var(--ts-glass-over);color:var(--ts-glass-over-ink);box-shadow:inset 0 0 0 var(--ts-outline-width) var(--ts-glass-over-edge)}
 
 /* ----- Chip row ----- */
 .ts-chiprow{position:relative;min-width:0;max-width:100%}
@@ -38,7 +38,7 @@
   background:linear-gradient(90deg,var(--ts-fade-card));transition:opacity var(--ts-duration-fade) var(--ts-ease)   /* unity: ramp (FadePainter) */}
 .ts-chiprow--edge-fade.ts-chiprow--over.ts-chiprow--end::after{opacity:0}
 /* P3.4a2: a value on a chip over a picture reads in the picture's words colour (the accent's would not hold 4.5:1 on the dark glass) */
-.ts-chip--over-media .ts-chip__value{color:var(--ts-on-scrim)}
+.ts-chip--over-media .ts-chip__value{color:var(--ts-glass-over-ink)}
 /* a chip of one short value (Speed's 1×) is never narrower than its 48 pt target, and never narrower than its words (in a row it does not
    shrink: a scrolling row scrolls, a wrapping row wraps) */
 .ts-chip{min-width:var(--ts-touch-target);justify-content:center;flex-shrink:0}

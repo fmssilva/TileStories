@@ -14,10 +14,10 @@ function curOf(key){var p=key.split("."),st=styleById(ui.sel.style),own=firstAns
 /* ----- self-test: every Editor control must change what the phone shows ----- */
 /* behaviour with no still picture: a tour's comfort (the phone's motion: dead zone, grace, tilt, phone-up) and the rest of the wall
    during a tour (both proved by world/tour-scenes.js), Roles (seen only with several phones, phone/shared-play.js) */
-var BEHAVIOUR=/^@?(D\.app\.comfort\.|D\.app\.effectPolicy\.tour|D\.app\.shared\.roles|inter\.|m\.page|D\.card\.blockDefs\.[^.]+\.chrome|D\.app\.audio\.|D\.card\.cardCfg\.(tapOutside|keepAudio|peekNext|enabled)|D\.app\.cues\.|D\.card\.ctl\.jump\.|D\.card\.ctl\.bar\.hide|ui\.|test\.poi|focusOn|previewLang)/;
+var BEHAVIOUR=/^@?(D\.app\.comfort\.|D\.app\.effectPolicy\.tour|D\.app\.shared\.roles|inter\.|m\.page|D\.card\.blockDefs\.[^.]+\.chrome|D\.app\.audio\.|D\.card\.cardCfg\.(tapOutside|keepAudio|enabled)|D\.app\.cues\.|D\.card\.ctl\.jump\.|D\.card\.ctl\.bar\.hide|ui\.|test\.poi|focusOn|previewLang)/;
 /* the phone's signature for the self-test: each feature's piece is made before the older ones (latest first) and appended after them */
 function modelSig(){var cx={};emitLatestFirst("modelSig.before",cx);var out=sigViews();
-  return pipe("modelSig.sig",out+JSON.stringify({loc:D.card.ctl.locate,sticky:D.card.ctl.sticky,bar:[D.card.ctl.bar.on,D.card.ctl.bar.pos],openAt:stopTop(D.card.cardCfg.openAt),half:D.card.cardCfg.halfMax,band:pv("D.card.cardCfg.topBand"),top:D.card.ctl.top,dark:themeMode(),lang:langNow().lang,peek:D.card.cardCfg.peekNext,on:D.card.cardCfg.enabled}),cx)}
+  return pipe("modelSig.sig",out+JSON.stringify({loc:D.card.ctl.locate,sticky:D.card.ctl.sticky,bar:[D.card.ctl.bar.on,D.card.ctl.bar.pos],openAt:stopTop(D.card.cardCfg.openAt),half:D.card.cardCfg.halfMax,band:pv("D.card.cardCfg.topBand"),top:D.card.ctl.top,dark:themeMode(),lang:langNow().lang,on:D.card.cardCfg.enabled}),cx)}
 /* the signature's four views (the card, the demo card, the story, the gallery): its cheap first part, drawn before the extras. A walk
    compares it first: when it differs the phone changed, and the extras (each a whole screen drawn after a change, every read of the
    computed style restyling the page) are not drawn (sigChanged) */

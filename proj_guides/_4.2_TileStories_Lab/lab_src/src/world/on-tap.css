@@ -135,7 +135,7 @@
 .tapc .tap-tag--bleed .tap-b--pill{margin-top:var(--ts-space-1);margin-right:auto}
 /* the one loud action on a picture: a white filled pill (R1 §2.3: the accent fails on a photo's worst pixel) */
 .tapc .tap-tag--bleed .ts-btn--main.ts-btn--over-media{background:var(--ts-on-media-fill);color:var(--ts-on-media-fill-ink);box-shadow:none}
-.tapc .tap-tag--bleed .ts-ibtn--over-media .ts-ibtn__disc{background:var(--ts-chip-glass-media)}
+.tapc .tap-tag--bleed .ts-ibtn--over-media .ts-ibtn__disc{background:var(--ts-glass-over)}
 /* the contact shadow a lifted float casts on the wall (Depth): soft, under it, its alpha the look's */
 .tapc .tap-shadow{position:absolute;border-radius:var(--ts-radius-l);background:var(--ts-label-shadow);opacity:calc(var(--ts-contact-shadow) / .28);filter:blur(var(--ts-space-3));pointer-events:none   /* unity: sprite (the ContactShadow quad) */}
 /* Playful's bubble is drawn (components/shapes.js): room for the wobble and the hard shadow round its words */

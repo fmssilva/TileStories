@@ -76,7 +76,7 @@ const url = labUrl('#probe');
   const t1 = await R('[G.on,D.tour.guideSteps[G.i].id,!!ph.querySelector("#grab.gfocus"),ui.stop,!ph.querySelector(".vset")]');
   ok('it starts the tour at the grabber (marked), full, settings closed', t1[0] && t1[1] === 'how0' && t1[2] && t1[3] === 'full' && t1[4], t1);
   await R('next()'); await p.waitForTimeout(400);
-  ok('step 2 marks the settings mark', await R('!!ph.querySelector("[data-act=cardsettings].gfocus")&&!ph.querySelector("#grab.gfocus")'));
+  ok('step 2 marks the Screen and wall toggle (round V1b: the settings mark went)', await R('!!ph.querySelector(".cw-tog.gfocus")&&!ph.querySelector("#grab.gfocus")'));
   await R('stopTour()'); await p.waitForTimeout(200);
   ok('stopping restores the card\'s own guide steps', await R('!G.on&&D.tour.guideSteps[0].id==="g0"'));
   await R('gdGroupById("howto").inSettings=false;setOverlay("settings",true);renderPhone(true)');

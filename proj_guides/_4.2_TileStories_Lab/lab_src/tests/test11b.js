@@ -128,8 +128,8 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   // ---------- [panels] ----------
   const panBad = [];
   await prof('premium', 'light');
-  await R('closeOverlays();goScreen("main",{stop:"full"});renderPhone(false);""'); await W(400);
-  await tap('#ph [data-act="cardsettings"]');
+  await R('closeOverlays();goScreen("main",{stop:"closed"});renderPhone(false);""'); await W(400);
+  await tap('#ph .mn-tbtns [data-maintop="settings"]');  // round V1b: Settings from the wall's gear
   const vs = await J('(function(){var v=ph.querySelector(".vset");if(!v)return"null";var c=getComputedStyle(v);return JSON.stringify({sheet:v.classList.contains("ts-sheet"),seg:v.querySelectorAll(".ts-seg").length,sw:v.querySelectorAll(".ts-switch").length,bg:c.backgroundColor,r:c.borderTopLeftRadius,head:!!v.querySelector(".ts-sheet__head [data-vset-close]")})})()');
   if (!vs || !vs.sheet || vs.seg < 6 || vs.sw < 1 || !vs.head || vs.bg !== await tok('background-color', '--ts-sheet-open') || vs.r !== await tok('border-top-left-radius', '--ts-radius-xl')) panBad.push('settings ' + JSON.stringify(vs));
   await tap('#ph .vset [data-prof="mode|dark"]');

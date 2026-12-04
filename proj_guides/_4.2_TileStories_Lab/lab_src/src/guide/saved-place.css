@@ -1,8 +1,8 @@
 /* The saved place (guidance round 17): the hero's action row offers Continue the tour (step 5 of 13) first, Start again beside it (the row
    wraps: Continue on its own line); both 44 px. Unity: the hero's action row, two Buttons, the second the outline style */
 .hero .hact.svoff{flex-wrap:wrap;row-gap:var(--ts-space-2)}
-.hero .gcont{appearance:none;border:0;border-radius:var(--ts-pill-radius);background:var(--ts-action-button);color:var(--ts-ink);font:700 var(--ts-size-caption)/1 var(--ts-font-body);min-height:44px;padding:0 var(--ts-space-4);
-  cursor:pointer;box-shadow:var(--ts-shadow-raised);text-shadow:none;white-space:nowrap;margin-top:var(--ts-space-3)}
+.hero .gcont{appearance:none;border:0;border-radius:var(--ts-pill-radius);background:var(--ts-glass-over);color:var(--ts-glass-over-ink);font:700 var(--ts-size-caption)/1 var(--ts-font-body);min-height:44px;padding:0 var(--ts-space-4);
+  cursor:pointer;box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-glass-over-edge),0 var(--ts-space-1) var(--ts-space-3) var(--ts-glass-over-shadow);text-shadow:none;white-space:nowrap;margin-top:var(--ts-space-3)}
 .hero .hact .gcont{margin-top:0;flex:1 1 100%;max-width:max-content}
-.hero .gstart.gagain{background:var(--ts-chrome-glass-hero);color:var(--ts-on-scrim);box-shadow:none;border:var(--ts-line-width) solid var(--ts-chrome-line-hero);min-height:44px;padding:0 var(--ts-space-4)}
+.hero .gstart.gagain{background:var(--ts-glass-over);color:var(--ts-glass-over-ink);box-shadow:0 var(--ts-space-1) var(--ts-space-3) var(--ts-glass-over-shadow);border:var(--ts-line-width) solid var(--ts-glass-over-edge);min-height:44px;padding:0 var(--ts-space-4)}
 #ph.touring .hero .gcont{visibility:hidden}

@@ -43,7 +43,7 @@ const fs = require('fs'), path = require('path');
     'pointOpen("painting");goScreen("main",{stop:"half",reset:true});ui.tab="app";ui.level=1;ui.op={};emit("profileChanged","test");renderAll(false);""';
   await R(reset); await W(400);
   const cls = () => R('[].slice.call(ph.classList).filter(function(c){return/^ts-/.test(c)}).join(" ")');
-  const openSettings = async () => { await R('var c=[].filter.call(ph.querySelectorAll("[data-act=cardsettings]"),function(i){return i.getClientRects().length&&getComputedStyle(i.closest(".ts-topbar")).visibility!=="hidden"})[0];c&&c.setAttribute("data-t11m","set");""'); await tap('#ph [data-t11m="set"]') };
+  const openSettings = async () => { await R('if(ui.view==="main"&&ui.stop!=="closed"&&ui.stop!=="peek"){sheetTo("peek");renderPhone(false)}var c=ph.querySelector(".mn-tbtns [data-maintop=settings]");c&&c.setAttribute("data-t11m","set");""'); await tap('#ph [data-t11m="set"]') };
 
   // ---------- [bar] ----------
   const want = { style: ['premium', 'playful'], mode: ['light', 'dark'], lang: ['en', 'pt'], audience: ['expert', 'fun'], length: ['quick', 'classic', 'deep'] };

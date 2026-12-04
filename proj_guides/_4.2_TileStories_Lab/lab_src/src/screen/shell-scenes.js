@@ -17,10 +17,10 @@ function shEnd(r){var k=SHSC.k||{};if(k.D){var o=JSON.parse(k.D);D.app.main=o.ma
   if(k.aud){P.profile.audience=k.aud;emit("profileChanged","audience")}if(k.look)D.guide.look=k.look;ui.mini=null;LAB.phone.net=null;ui.net={state:null,shown:"",at:0,sent:0};netPaint();
   if(G.gd&&G.gd.pages)gdPagesEnd("scene",false);closeOverlays();goScreen("main",{stop:"closed"});renderPhone(false);SHSC.k=null;return r}
 AGSCENES.push({id:"shell_settings",where:"wall",label:"App shell · Settings over a dimmed screen: a tap on the dim closes it; Adaptive Off holds the visit's choices with one line why; Look and reading missing from the list still shows",
-  q:T("nothing: opens Settings from the card's gear, taps the dim, turns Adaptive Off, drops an area from the list","nada: abre as Definições pela roda do cartão, toca no escurecido, desliga o Adaptativo, tira uma área da lista"),
+  q:T("nothing: opens Settings from the wall's gear, taps the dim, turns Adaptive Off, drops an area from the list","nada: abre as Definições pela roda da parede, toca no escurecido, desliga o Adaptativo, tira uma área da lista"),
   expect:T("The screen behind dimmed and a tap on it closes Settings; with Adaptive Off the audience, length and style are dimmed and a line says the study keeps them; Look and reading still shows.","O ecrã por trás escurecido e um toque nele fecha as Definições; com o Adaptativo desligado o público, o tempo e o estilo ficam esbatidos e uma linha diz que o estudo os mantém; Estilo e leitura continua lá."),
   setup:shSetup,
-  act:function(){var d={},ad=LAB.study.adapt;goScreen("main",{stop:"full"});renderPhone(false);var g=ph.querySelector('[data-act="cardsettings"]');if(g)g.click();
+  act:function(){var d={},ad=LAB.study.adapt;goScreen("main",{stop:"closed"});renderPhone(false);var g=ph.querySelector('.mn-tbtns [data-maintop="settings"]');if(g)g.click();
     var dim=ph.querySelector(".vset-dim");d.dim=!!dim&&dim.offsetWidth>0&&dim.offsetHeight>0;if(dim)dim.click();d.closed=!overlayOn("settings")&&!ph.querySelector(".vset,.vset-dim");
     LAB.study.adapt=false;openOverlay("settings");renderPhone(true);d.held=ph.querySelectorAll('.vset [data-prof^="audience|"][disabled],.vset [data-prof^="length|"][disabled],.vset [data-prof^="style|"][disabled]').length;
     d.line=ph.querySelectorAll(".vset .vheld").length;d.free=ph.querySelectorAll('.vset [data-prof^="text|"][disabled]').length;LAB.study.adapt=ad;
@@ -48,15 +48,15 @@ AGSCENES.push({id:"shell_lists",where:"wall",label:"App shell · three hosts, on
     d.fun=secs("fun");d.expert=secs("expert");var gi=function(l){var g=l.indexOf("games"),t=l.indexOf("tour");return g<0||t<0?"":g<t?"before":"after"};
     var ok=d.choose[0]==="length"&&d.areas[0]==="sound"&&gi(d.fun)==="before"&&gi(d.expert)==="after";
     return Promise.resolve(shEnd([ok,ok?"Choose: "+d.choose.join(", ")+"; Settings: "+d.areas[0]+" first; Explore: games "+gi(d.fun)+" the tours for Fun, "+gi(d.expert)+" for Expert":"the lists: "+JSON.stringify(d),d]))}});
-AGSCENES.push({id:"shell_mini",where:"wall",label:"App shell · the card's Mini player: the audio playing, the card closed, in the guide's Mini slot in the 4 Looks, then Under the search; Stop",
-  q:T("nothing: plays the card's audio guide, closes the card, steps the Looks","nada: toca o guia áudio do cartão, fecha o cartão, passa pelos aspetos"),
-  expect:T("A small player above the action bar in Paper glass, Ink glass, Player sheet and Teleprompter; Under the search a slim bar at the top; Stop sends it away.","Um pequeno leitor acima da barra em cada aspeto; Debaixo da pesquisa uma barra fina no topo; Parar manda-o embora."),
+AGSCENES.push({id:"shell_mini",where:"wall",label:"App shell · the card minimised (round V1b): ⌄ in the card's header, the Mini above the bar with the wall's chrome back, ⌃ opens it again, X closes it",
+  q:T("nothing: opens the Ribeira Palace's card, presses ⌄, then ⌃, then ⌄ and X","nada: abre o cartão do Paço da Ribeira, carrega em ⌄, depois ⌃, depois ⌄ e X"),
+  expect:T("⌄: the card leaves, a small sheet above the action bar with the place's name, the search and the bar back; ⌃: the card at Half again; X: the card closed, no Mini.","⌄: o cartão sai, uma folha pequena acima da barra com o nome do sítio, a pesquisa e a barra de volta; ⌃: o cartão a Meio outra vez; X: o cartão fechado, sem Mini."),
   setup:shSetup,
-  act:function(){var d={looks:[]};miniDemo();DLOOKS.forEach(function(l){D.guide.look=l[0];miniPaint();var e=ph.querySelector(".cmini");d.looks.push([l[0],!!e&&e.dataset.look,!!e&&e.querySelectorAll("[data-cmini]").length])});
-    D.app.main.miniPlayer="top";miniPaint();var t=ph.querySelector(".cmini");d.top=!!t&&t.classList.contains("cmini--top");D.app.main.miniPlayer="guide";miniPaint();
-    var s=ph.querySelector('.cmini [data-cmini="stop"]');if(s)s.click();d.gone=!ph.querySelector(".cmini")&&!ui.mini;
-    var ok=d.looks.every(function(x){return x[0]===x[1]&&x[2]>=2})&&d.top&&d.gone;
-    return Promise.resolve(shEnd([ok,ok?"the Mini player in 4 Looks, Under the search, Stop: gone":"the Mini player: "+JSON.stringify(d),d]))}});
+  act:function(){var d={};pointOpen("painting");goScreen("main",{stop:"half"});renderPhone(false);var m=ph.querySelector('[data-act="cardmin"]');if(!m)return Promise.resolve(shEnd([false,"no ⌄ in the card's header",d]));m.click();
+    d.min=ui.stop;d.mini=!!ph.querySelector(".cmini");d.chrome=!!ph.querySelector(".mainc .mn-search")&&!!ph.querySelector(".mainc .mn-bar");var o=ph.querySelector('.cmini [data-cmini="open"]');if(o)o.click();d.open=ui.stop;
+    m=ph.querySelector('[data-act="cardmin"]');if(m)m.click();var x=ph.querySelector('.cmini [data-cmini="close"]');if(x)x.click();d.closed=ui.stop;d.gone=!ph.querySelector(".cmini");
+    var ok=d.min==="peek"&&d.mini&&d.chrome&&d.open==="half"&&d.closed==="closed"&&d.gone;
+    return Promise.resolve(shEnd([ok,ok?"⌄: the Mini with the wall's chrome; ⌃: Half; X: closed":"the Mini: "+JSON.stringify(d),d]))}});
 AGSCENES.push({id:"net_forms",where:"wall",label:"Without a network · each screen offline (Main AR, Explore, the card, You, Ask): what it shows and the forms the registry lists for it",
   q:T("nothing: drops the network, then visits each screen","nada: corta a rede e visita cada ecrã"),
   expect:T("Main AR and Explore the offline notice; the card its offline state; You works as usual; Ask its offline reading; each screen's forms listed.","O ecrã AR e Explorar o aviso; o cartão o seu estado sem rede; Você igual; Perguntar a leitura sem rede; as formas de cada ecrã listadas."),

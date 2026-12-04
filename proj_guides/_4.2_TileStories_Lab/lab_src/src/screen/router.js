@@ -47,8 +47,8 @@ function goScreen(id,o){o=o||{};if(!SCREEN[id])throw new Error("No screen "+id+"
   if(from!==id||was!==ui.stop)screenChanged({kind:from!==id?"screen":"stop",from:from,to:id,stop:ui.stop,was:was});
   if(o.draw)renderPhone(false)}
 /* the card sheet to a stop (closed, peek, half, full); without the camera, closing the card goes back to where it came from */
-/* a landscape's side sheet is open or closed: Peek opens it (round V1: Opens at Peek drew a blank full-screen head over the wall) */
-function stopFor(st){return st==="peek"&&devLand()?"half":st}
+/* a landscape's side sheet is open or closed: opening at Peek opens it (round V1); Peek is the Mini once the card is open (round V1b) */
+function stopFor(st){return st==="peek"&&devLand()&&ui.stop==="closed"?"half":st}
 function sheetTo(st){st=stopFor(st);if(st===ui.stop)return;
   if(st==="closed"&&ui.view==="main"&&!wallPictureOn()){goScreen(ui.history.length?ui.history[ui.history.length-1]:"explore",{stop:"closed"});return}
   var was=ui.stop;ui.stop=st;screenChanged({kind:"stop",from:ui.view,to:ui.view,stop:st,was:was})}
@@ -80,7 +80,7 @@ overlayDef("try",{name:"Things to try"});
 overlayDef("howknow",{name:"How we know (a reconstruction's evidence)"});
 overlayDef("credits",{name:"Credits (Settings › About)"});
 /* On tap's actions this Lab has (W's keys, data/ACTIONS): the card at its opening stop (from Explore, without the camera: Full) */
-actionDef("card",{name:"Open the card",icon:"lines",word:"tap_story",scopes:["place","guide"],run:function(id,why,place){if(id&&!pointOpen(id))return false;
+actionDef("card",{name:"Open the card",icon:"lines",word:"tap_story",scopes:["place","guide"],run:function(id,why,place){if(id&&!pointOpen(id))return false;if(firstAnswer("card.where",id,why,place)===true)return true;
   goScreen("main",{stop:cameraOn()?D.card.cardCfg.openAt:"full"});feedback("open");uiEnterArm("card");renderPhone(false);emit("card.opened",why||"marker",place||null);return true}});
 /* the tour's stage (call 106 a, G3): On the wall (world/world-tour.js answers tour.stage with the wall's place it can play on, without
    the camera on the rest view of the wall's photo) starts it in the world, the card closed; else in the card, as before */

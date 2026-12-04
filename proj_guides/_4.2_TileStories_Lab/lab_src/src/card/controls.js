@@ -142,16 +142,13 @@ on("renderPhone.before",function(keep){ph.classList.toggle("strips-whole",D.card
 });
 on("renderPhone.after",function(keep){var inCard=ui.view==="main",nb=document.getElementById("navbar"),c=D.card.ctl.bar;
   if(nb&&inCard){nb.innerHTML=navbar();var vis=D.card.sections.filter(shownOnBar);
-    if(D.poi.card.length<c.minBlocks||vis.length<2||(c.showAt==="full"&&c.pos==="top"&&ui.stop!=="full")||(c.showFrom==="hero"&&scr.scrollTop<200))nb.style.display="none";
+    if(ui.stop==="peek"||D.poi.card.length<c.minBlocks||vis.length<2||(c.showAt==="full"&&c.pos==="top"&&ui.stop!=="full")||(c.showFrom==="hero"&&scr.scrollTop<200))nb.style.display="none";
     nb.className=navBarCls()+(nb.classList.contains("hintring")?" hintring":"");COMPONENTS.navBar.fit(nb)}
   [".card-contents",".ts-sheet__head--peek"].forEach(function(k){var o=ph.querySelector(k);if(o)o.remove()});
-  if(inCard&&ui.stop==="peek")ph.insertAdjacentHTML("beforeend",compHtml("sheet",{part:"head",peek:true,title:L(D.poi.hero.title),line:L(UI.where)}));
   if(inCard&&overlayOn("contents")&&D.card.ctl.contents.on){ph.insertAdjacentHTML("beforeend",contentsSheet())}});
 scr.addEventListener("scroll",function(){if(ui.view!=="main")return;var nb=document.getElementById("navbar"),c=D.card.ctl.bar;if(nb&&c.on&&c.showFrom==="hero"&&ui.stop!=="peek"&&ui.stop!=="closed"){var was=nb.style.display;nb.style.display=scr.scrollTop<200?"none":"";if(was&&!nb.style.display)COMPONENTS.navBar.fit(nb)}
   var st=ph.querySelector(".card-sticky");if(st&&D.card.ctl.stickySlide){var y=scr.scrollTop,dir=y>(ui._lastY||0);st.classList.toggle("away",dir&&y>40&&y<scr.scrollHeight-scr.clientHeight-20);ui._lastY=y}},{passive:true});
 ph.addEventListener("click",function(e){var t=e.target;
-  /* the card's gear opens Settings (V1b deletes the gear; Settings' own taps are phone/settings.js's) */
-  var ch=t.closest('[data-act="cardsettings"]');if(ch&&ui.view==="main"){e.stopPropagation();setOverlay("settings",!overlayOn("settings"));renderPhone(true);return}
   if(t.closest("[data-navmore]")){e.stopPropagation();setOverlay("contents",true);renderPhone(true);return}
   if(t.closest("[data-csheet-close]")){e.stopPropagation();setOverlay("contents",false);renderPhone(true);return}
   var cr=t.closest(".card-contents [data-csec]");if(cr){e.stopPropagation();setOverlay("contents",false);renderPhone(true);return}
@@ -166,7 +163,6 @@ on("modelSig.before",function(cx){var keep=ui.view;viewAs("main");var x=(sigWant
 on("modelSig.sig",function(s,cx){return s+cx.panels+JSON.stringify({navbar:navBarCls(),full:stopTop("full"),peek:stopTop("peek"),theme:themeClasses(),strips:D.card.cardCfg.strips,
     bar:[D.card.ctl.bar.shape,D.card.ctl.bar.fill,D.card.ctl.bar.minBlocks<=D.poi.card.length,D.card.ctl.bar.showAt,D.card.ctl.bar.showFrom,D.card.ctl.bar.pos]})});
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.card\\.cardCfg\\.(backBtn|openOne|resume)|D\\.app\\.audio\\.|D\\.card\\.ctl\\.(stickySlide|term\\.opens)|"));
-delete D.card.cardCfg.peekNext;
 /* ----- the demos of the rows made (or remade) here: the card at the stop and the part each row changes, ringed ----- */
 function secSel(id){return'[data-ref="sec:'+id+'"]'}
 var CTL_DEMOS={

@@ -3,7 +3,17 @@
    placed over the camera; on the tokens. Unity: UI/Screen/Main (one UI Toolkit screen over the camera). */
 .mainc{position:absolute;inset:0;z-index:5;pointer-events:none}
 .mainc > *,.mainc .mn-top > *{pointer-events:auto}
-.mn-top{position:absolute;z-index:1;left:var(--ts-space-4);right:var(--ts-space-4);top:calc(var(--ts-touch-target) + var(--ts-space-2));display:flex;flex-direction:column;gap:var(--ts-space-2);pointer-events:none}
+/* round V1b: the top row on the action bar's grid (its side margins, --ts-space-3): the search, then the top buttons apart from it (the gear,
+   the AR button), the AR panel under them (world/ar-states.css) */
+.mn-top{position:absolute;z-index:1;left:var(--ts-space-3);right:var(--ts-space-3);top:calc(var(--ts-touch-target) + var(--ts-space-2));display:flex;flex-flow:row wrap;align-items:flex-start;gap:var(--ts-space-2);pointer-events:none}
+.mn-top > .mn-search{flex:1 1 0;min-width:0}
+.mn-tbtns{display:flex;gap:var(--ts-space-2);flex:none;pointer-events:auto}
+.mn-tbtns .ts-ibtn{min-width:var(--ts-touch-target);min-height:var(--ts-touch-target)}
+/* the search pill over the camera: the light glass (30 §3.5), its rim and fitted shadow, in both modes */
+.mainc .mn-search .fd-box.ts-panel.ts-panel{--ts-ink:var(--ts-glass-over-ink);--ts-ink-2:var(--ts-glass-over-ink);background:var(--ts-glass-over);color:var(--ts-glass-over-ink);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-glass-over-edge),0 var(--ts-space-1) var(--ts-space-3) var(--ts-glass-over-shadow)}
+/* Lab only (the V1b prints, LAB.topForm): B, the top row pushed to the trailing side; R, a landscape phone's row at the top right */
+.ph.lab-top-b.ts-fmt-phone-p .mn-top{left:calc(var(--ts-touch-target) * 2)}
+.ph.lab-top-r.ts-fmt-phone-l .mn-top{left:auto;right:calc(var(--ts-navbar-height) * 1px + var(--ts-space-3) * 3 + var(--ts-safe-right))}
 /* the mini-map: a framed thumbnail in the bottom corner (top: under the search), the camera's window bright on a shaded picture */
 .mn-map{position:absolute;right:var(--ts-space-4);bottom:calc(var(--ts-navbar-height) * 1px + var(--ts-space-5));width:calc(var(--ts-touch-target) * 3);padding:var(--ts-space-1);border:var(--ts-line-width) solid var(--ts-app-glass-edge);border-radius:var(--ts-radius-m);background:var(--ts-app-glass);cursor:pointer;appearance:none}
 .mn-map.top{bottom:auto;top:calc(var(--ts-touch-target) * 2 + var(--ts-space-4))}
@@ -18,6 +28,20 @@
 /* the action bar: the navigation bar component; the guide's slot left empty, the ✦ stands in it (world/guide-button.css) */
 .mn-bar{position:absolute;left:0;right:0;bottom:0;height:calc(var(--ts-navbar-height) * 1px + var(--ts-space-3) * 2)}
 .mn-bar .ts-navbar__item[data-navsec="menu"]{visibility:hidden}
+/* round V1b: the bar over the camera on the light glass (30 §3.5), in both modes; Solid keeps the panel's colour */
+.mn-bar .ts-navbar--fill-glass{--ts-ink:var(--ts-glass-over-ink);--ts-ink-2:var(--ts-glass-over-ink);background:var(--ts-glass-over);color:var(--ts-glass-over-ink);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-glass-over-edge),0 var(--ts-space-1) var(--ts-space-4) var(--ts-glass-over-shadow)}
+/* the forms (MAIN_BAR_LOOK.form). Split dock: a narrower pill, the AI button raised over its middle in a glow that breathes (stopped by a
+   touch, Reduce Motion, Calm) and its press answered (scale and the haptic tick, phone/feedback.js) */
+.ph:not(.ts-fmt-phone-l) .mn-bar--dock .ts-navbar:not(.ts-navbar--shape-full){left:50%;right:auto;width:min(calc(100% - var(--ts-space-3) * 2),calc(var(--ts-touch-target) * 6.5));translate:-50% 0}
+.ph.mainbar.bar-dock .gbtn-wrap.onwall .gbtn.gbtn:not(.gbtn--open){box-shadow:0 0 0 calc(var(--ts-line-width) * 3) var(--ts-glass-over),0 0 var(--ts-space-4) var(--ts-space-1) var(--ts-accent);animation:barOrb var(--ts-duration-pulse) ease-in-out infinite}
+@keyframes barOrb{0%,100%{scale:1}50%{scale:1.06}}   /* tween: NavBarView AI orb breath (scale; the glow sprite's alpha) */
+.ph.ts-motion-reduced.bar-dock .gbtn-wrap.onwall .gbtn.gbtn,.ph.ts-motion-calm.bar-dock .gbtn-wrap.onwall .gbtn.gbtn,.ph.bar-dock .gbtn-wrap.onwall .gbtn.gbtn:active{animation:none}
+.mn-bar .ts-navbar__item:active .ts-navbar__icon{scale:.92;transition:scale var(--ts-duration-fast) var(--ts-ease)}
+/* Tab bar: the chosen tab's highlight (the indicator pill) slides in; the wall is its first tab */
+.mn-bar--tabs .ts-navbar__item--on{animation:tsPop var(--ts-duration) var(--ts-ease) both}
+/* round V1d: every tab its word, the chosen Wall too (the pill indicator hides it: components/nav.css; unless the bar shows icons only) */
+.mn-bar--tabs .ts-navbar:not(.ts-navbar--labels-icon) .ts-navbar__item--on .ts-navbar__label{display:block}
+.ph.ts-motion-reduced .mn-bar--tabs .ts-navbar__item--on{animation:none}
 .ph.mainbar .gbtn-wrap.onwall{left:50%;right:auto;bottom:calc(var(--ts-space-3) + (var(--ts-navbar-height) * 1px - var(--ts-touch-target)) / 2 + var(--ts-space-2));translate:-50% 0;flex-direction:column-reverse;align-items:center}
 .ph.mainbar .gbtn-wrap.onwall .gb-lab{display:none}
 /* Pointing: where a pointer stands (the Pointer component's look is components/nav.css): its middle on its point until placed */
@@ -32,7 +56,7 @@
 /* round L1b (the three families): the search is app chrome, a glass pill at the screen's edge, straight in every style (drawn = the story,
    straight = the app) */
 .mainc .mn-search .ts-panel.ts-panel,.ts-style-playful .mainc .mn-search .ts-panel.ts-panel{border-image:none;border-radius:var(--ts-pill-radius)}
-.ts-style-playful .mainc .mn-search .ts-panel.ts-panel{border-radius:calc(var(--ts-pill-radius) + var(--ts-outline-width));border:var(--ts-outline-width) solid var(--ts-outline);background:var(--ts-app-glass);box-shadow:var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard)}
+.ts-style-playful .mainc .mn-search .ts-panel.ts-panel{border-radius:calc(var(--ts-pill-radius) + var(--ts-outline-width));border:var(--ts-outline-width) solid var(--ts-outline);background:var(--ts-glass-over);box-shadow:var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard)}
 /* round L3d: the wall arrives after the first pages: its chrome by its parts, each from its own side, the bar last but Azu (tween: UiMotion
    Slide, Rise, Fade, Pop with a delay per part; Unity: USS transition-delay on the views' enter class). Cut under Reduce Motion */
 .ph.wall-enter .mn-top{animation:tsSlide var(--ts-duration-slow) var(--ts-ease) both}
@@ -41,3 +65,11 @@
 .ph.wall-enter .gbtn-wrap.onwall .gbtn{animation:tsFade var(--ts-duration-slow) var(--ts-ease) var(--ts-duration) both}
 .ph.wall-enter .gbtn-wrap.onwall .azfab{animation:tsPop var(--ts-duration-slow) var(--ts-ease) var(--ts-duration-slow) both}
 .ph.ts-motion-reduced.wall-enter .mn-top,.ph.ts-motion-reduced.wall-enter .mn-ptr,.ph.ts-motion-reduced.wall-enter .mn-bar,.ph.ts-motion-reduced.wall-enter .gbtn-wrap *{animation:none}
+/* round V1b: a phone held upright has room for the field's words only without the filter button at rest (the field's own tap opens the
+   same chips); it shows while the search is open, and at rest while a filter is on (its state stays in view) */
+.ph.ts-fmt-phone-p .mainc .fd:not(.fd--open) [data-fdfilter][aria-pressed="false"]{display:none}
+/* round V1b: the field's own buttons (mic, filters) sit on its glass, no disc of their own; the pointers' chips on the light glass; Playful's
+   Solid bar is its cream sticker over the camera (the same over-picture rule, both modes) */
+.mainc .fd-box .ts-ibtn .ts-ibtn__disc{background:var(--ts-clear);box-shadow:none;color:var(--ts-glass-over-ink)}
+.mainc .ts-pointer{--ts-ink:var(--ts-glass-over-ink);--ts-ink-2:var(--ts-glass-over-ink);background:var(--ts-glass-over);color:var(--ts-glass-over-ink);border-color:var(--ts-glass-over-edge)}
+.ts-style-playful .mn-bar .ts-navbar.ts-navbar{--ts-ink:var(--ts-glass-over-ink);--ts-ink-2:var(--ts-glass-over-ink);border-image:none;border:var(--ts-outline-width) solid var(--ts-glass-over-edge);border-radius:var(--ts-radius-l);background:var(--ts-glass-over);color:var(--ts-glass-over-ink);box-shadow:var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-glass-over-shadow)}

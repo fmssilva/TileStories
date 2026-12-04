@@ -82,7 +82,9 @@ const { chromium, labUrl } = require('./pw');
       if(/(auto|scroll)/.test(cs.overflowX)&&(q.left<b.left-1||q.right>b.right+1))return true;if(/(auto|scroll)/.test(cs.overflowY)&&(q.top<b.top-1||q.bottom>b.bottom+1))return true}}return false};
     ph.querySelectorAll("button,a[href],input,select,[role=button],[role=switch],[role=tab]").forEach(function(e){if(!vis(e)||e.disabled||e.closest(".ts-sysdock__item[aria-hidden=true]"))return;var q=box(e);
       if(q.r<0||q.b<0||q.l>W||q.t>H)return;if(covered(e)||scrolledAway(e,e.getBoundingClientRect()))return;var hb=hit(e,q);if(Math.min(hb[0],hb[1])<44-0.5)out.small.push([name(e),Math.round(hb[0]),Math.round(hb[1])]);
-      if(q.l<S.left-0.5||q.t<S.top-0.5||q.r>W-S.right+0.5||q.b>H-S.bottom+0.5)out.unsafe.push([name(e),Math.round(q.l),Math.round(q.t)])});
+      /* round V1d: Azu at his home leans in from the edge, a quarter past the safe line by design (world/guide-button.js azHomeBox, V1b) */
+      var lean=e.classList&&e.classList.contains("az-free")?q.w*(1-AZ_DRAG.inView)+0.5:0;
+      if(q.l<S.left-0.5-lean||q.t<S.top-0.5||q.r>W-S.right+0.5+lean||q.b>H-S.bottom+0.5)out.unsafe.push([name(e),Math.round(q.l),Math.round(q.t)])});
     var tw=document.createTreeWalker(ph,NodeFilter.SHOW_TEXT,null);var n;while(n=tw.nextNode()){var t=n.textContent.trim();if(!t)continue;var e=n.parentElement;if(!e||!vis(e)||e.closest(".mn-ptr,.hint,#world,svg"))continue;
       var rg=document.createRange();rg.selectNodeContents(n);var q=rg.getBoundingClientRect();if(!q.width)continue;var b2={l:(q.left-r.left)/k,t:(q.top-r.top)/k,r:(q.right-r.left)/k,b:(q.bottom-r.top)/k};
       var sc=e.closest(".scr,.vset,.gdpages .gdpg-mid,.fb-consent,.onb-in,.ts-sysdock");if(sc){var sr=sc.getBoundingClientRect();if(q.bottom<sr.top||q.top>sr.bottom)continue}
@@ -345,8 +347,10 @@ const { chromium, labUrl } = require('./pw');
     camDemo.every(c => !c.none && c.in && c.cover && c.mk.length === 3 && c.mk.every(Boolean) && c.tag && c.words && c.btn), camDemo);
   await R('gdPagesEnd("test",false);""');
   const gp = [];
-  for (const dv of ['phone_p', 'phone_l', 'tablet_p']) { await R(BASEP + 'ui.device="' + dv + '";renderPhone(false);goScreen("main",{stop:"half"});renderPhone(false);fabLayer();""'); await W(500);
-    gp.push(await J('(function(){var B=' + boxOf + ',w=ph.querySelector(".gbtn-wrap:not(.intour)");if(!w)return{dv:"' + dv + '",none:true};var b=B(w.querySelector(".gbtn")||w),hit=[].filter.call(ph.querySelectorAll(".scr .ts-row,.scr a,.scr .ts-btn"),function(e){if(!e.getClientRects().length)return false;var rg=document.createRange();rg.selectNodeContents(e);var r=B(rg);return r.l<b.r-2&&r.r>b.l+2&&r.t<b.b-2&&r.b>b.t+2}).length;' +
+  // round V1d: the ✦ comes on the card once the hero's Start is out of sight (the hero is the way in until then): scrolled past it first;
+  // a row scrolled under the sheet's foot band is hidden by the band, not under the ✦ (card/chrome.js cardFoot)
+  for (const dv of ['phone_p', 'phone_l', 'tablet_p']) { await R(BASEP + 'ui.device="' + dv + '";renderPhone(false);goScreen("main",{stop:"half"});renderPhone(false);scr.scrollTop=700;fabLayer();""'); await W(500);
+    gp.push(await J('(function(){var B=' + boxOf + ',w=ph.querySelector(".gbtn-wrap:not(.intour)");if(!w)return{dv:"' + dv + '",none:true};var b=B(w.querySelector(".gbtn")||w),ft=ph.querySelector(".ts-sheet__foot"),fb=ft&&ft.getClientRects().length?B(ft):null,hit=[].filter.call(ph.querySelectorAll(".scr .ts-row,.scr a,.scr .ts-btn"),function(e){if(!e.getClientRects().length)return false;var rg=document.createRange();rg.selectNodeContents(e);var r=B(rg),rb=fb?Math.min(r.b,fb.t):r.b;return r.l<b.r-2&&r.r>b.l+2&&r.t<b.b-2&&rb>b.t+2}).length;' +
       'return{dv:"' + dv + '",place:w.dataset.gbplace,azu:!!w.querySelector(".azfab"),hit:hit,on:b.l>=0&&b.r<=ph.offsetWidth&&b.b<=ph.offsetHeight}})()')); }
   ok('[path] with the card open the ✦ stands on the sheet\'s foot, over no row, link or button, and Azu yields (phone both ways, tablet portrait)', gp.every(g => !g.none && g.place === 'foot' && !g.azu && g.hit === 0 && g.on), gp);
   await R(BASEP + 'D.app.main.noCam="explore";G.gd.camPerm="denied";goScreen("explore",{stop:"closed",reset:true});renderPhone(false);fabLayer();""'); await W(400);

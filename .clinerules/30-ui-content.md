@@ -54,7 +54,7 @@ Shared. Invariants of every screen. Concrete rules: POI Editor → `_5.1` §0 (s
 - Text ≥ 4.5:1, aim 5:1 over the camera/walls; large text (≥ 24 px, or 18.7 px bold) and meaningful icons ≥ 3:1.
 - A container needs its own 3:1 edge only when its shape is the only cue (an input field, a toggle's state); a labelled button does not.
 - Measure on the worst pixels behind (sunlit white tile under light text, dark blue under dark text), not the average.
-- White text on clear dark glass over white tiles needs ~84 % tint (black again) → over pictures the default is **light glass + dark ink** (~30 % linear tint ≈ 6:1); dark mode keeps its dark sheets.
+- Over the camera or a photo, one glass per mode: light mode **light glass + dark ink** (~30 % linear tint ≈ 6:1); dark mode **dark glass + light ink** at 86 % linear (white tiles in sun need ~84 %). One density: every piece on it (bar, top buttons, labels, chips, Mini) the same tint and blur.
 - The lightest tint that keeps it; blur and soft text shadow help but are not counted; Bright light may raise the tint.
 - Unity path: tint + rim + shadow native; backdrop blur = a downsampled camera texture (Build, mobile cost).
 

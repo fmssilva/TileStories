@@ -37,7 +37,7 @@ const url = labUrl('#probe');
 
   // ---------- [mode] the visitor's Settings, by real taps ----------
   const c0 = await cls('ph'), l0 = await look();
-  await R('var c=[].filter.call(ph.querySelectorAll("[data-act=cardsettings]"),function(i){return i.getClientRects().length&&getComputedStyle(i.closest(".ts-topbar")).visibility!=="hidden"})[0];c&&c.setAttribute("data-t10h","set");""');
+  await R('if(ui.view==="main"&&ui.stop!=="closed"&&ui.stop!=="peek"){sheetTo("peek");renderPhone(false)}var c=ph.querySelector(".mn-tbtns [data-maintop=settings]");c&&c.setAttribute("data-t10h","set");""');
   await tap('#ph [data-t10h="set"]'); await tap('#ph [data-prof="mode|dark"]');
   const c1 = await cls('ph'), l1 = await look(), steps1 = await R('undoPast.length');
   const diff = (a, b) => { const A = a.split(' '), B = b.split(' '); return { gone: A.filter(x => !B.includes(x)), came: B.filter(x => !A.includes(x)) } };

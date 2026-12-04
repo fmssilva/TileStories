@@ -55,14 +55,14 @@ const url = labUrl('#probe');
   ok('[event] a change to the same state tells nothing', e.length === 0, e);
 
   // ---------- [overlays] [back] ----------
-  await R('sheetTo("half");renderPhone(false);window.__sc.length=0;""'); await W(400);
-  const setSel = await R('var c=[].filter.call(ph.querySelectorAll("[data-act=cardsettings]"),function(i){return i.getClientRects().length&&getComputedStyle(i.closest(".ts-topbar")).visibility!=="hidden"})[0];c?(c.setAttribute("data-t10d","set"),1):0');
+  await R('sheetTo("half");renderPhone(false);sheetTo("peek");renderPhone(false);window.__sc.length=0;""'); await W(400);  // round V1b: Settings from the wall's gear, the card minimised
+  const setSel = await R('if(ui.view==="main"&&ui.stop!=="closed"&&ui.stop!=="peek"){sheetTo("peek");renderPhone(false)}var c=ph.querySelector(".mn-tbtns [data-maintop=settings]");c?(c.setAttribute("data-t10d","set"),1):0');
   await tap('#ph [data-t10d="set"]');
   s = await st(); e = await ev();
   ok('[overlays] Settings by a real tap on the card\'s chrome: the overlay "settings", its panel shown', JSON.stringify(s.overlays) === '["settings"]' && await R('!!ph.querySelector(".vset")'), [setSel, s]);
   ok('[event] ...one screenChanged (open:settings)', e.length === 1 && e[0] === 'open:settings', e);
   let k = await R('back()'); s = await st(); e = await ev();
-  ok('[back] back with Settings open: Settings closes first, the card stays at its stop', k === 'settings' && s.overlays.length === 0 && s.view === 'main' && s.stop === 'half' && await R('!ph.querySelector(".vset")'), [k, s]);
+  ok('[back] back with Settings open: Settings closes first, the card stays at its stop', k === 'settings' && s.overlays.length === 0 && s.view === 'main' && s.stop === 'peek' && await R('!ph.querySelector(".vset")'), [k, s]);
   ok('[event] ...one screenChanged (close:settings)', e.length === 1 && e[0] === 'close:settings', e);
   k = await R('back()'); s = await st(); e = await ev();
   ok('[back] back again: the sheet closes, the wall', k === 'sheet' && s.view === 'main' && s.stop === 'closed', [k, s]);

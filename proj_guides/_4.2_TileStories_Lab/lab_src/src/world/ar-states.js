@@ -45,7 +45,7 @@ function arState(id){return AR_STATES.filter(function(s){return s.id===id})[0]||
 LAB.ar={dev:"tracking",t0:0,lockAt:-1e9};
 var AR_DEVS=["tracking","finding","dark","fast","far","nowall","reloc","camoff"];
 /* the state now ("" = tracking, the wall in view): the camera's, the device's, then the pose's */
-function arNow(){if(!cameraOn())return"";if(G.gd&&G.gd.camPerm!=="allowed")return"nocam";var d=LAB.ar.dev;if(d==="camoff")return"camoff";if(LAB.noAR)return"flat";if(d!=="tracking")return d;
+function arNow(){if(!cameraOn())return"";if(G.gd&&G.gd.camPerm!=="allowed")return"nocam";var d=LAB.ar.dev;if(d==="camoff")return"camoff";if(LAB.noAR||P.prefs&&P.prefs.arOff)return"flat";if(d!=="tracking")return d;
   if(performance.now()-LAB.ar.lockAt<AR_RULES.lock_ms)return"found";if(ui.ss&&ui.ss.back)return"close";return camAway()?"away":""}
 /* seconds in the device's state */
 function arFor(){return(performance.now()-LAB.ar.t0)/1000}
@@ -87,7 +87,7 @@ function arFeed(){var c=document.getElementById("camera");if(!c)return;var f=ui.
 function arPaint(){var id=ui.view==="main"?arNow():"",s=arState(id),old=ph.querySelector(".ars-wrap");if(old)old.remove();
   var free=ui.view==="main"&&ui.stop==="closed"&&!ui.tap&&!G.on&&LAB.screen!=="scene",c=ui.view==="main"?arContent():"shown";
   ph.classList.toggle("ar-nowall",c==="hidden");ph.classList.toggle("ar-ghost",c==="ghost");ph.classList.toggle("flatwall",ui.view==="main"&&arFlat());
-  arFeed();
+  arFeed();arPanelFit();
   ph.classList.toggle("ar-hinting",free&&arHinting());
   if(s&&free&&(s.visual==="scan"||s.visual==="lock")){var d=document.createElement("div");d.innerHTML=arFrameHtml(id);var w=document.getElementById("world");ph.insertBefore(d.firstChild,w?w.nextSibling:null)}}
 on("renderPhone.after",arPaint);on("camPaint.after",function(){if(ui.view==="main"&&arNow()==="reloc")arPaint()});
@@ -102,13 +102,107 @@ on("cam.zoomRange",function(){if(ui.view==="main"&&arFlat())return[Math.min(1,ar
 on("renderPhone.before",function(){if(!arFlat())return;ui.camYaw=ui.camPitch=ui.camRoll=0});
 on("camPaint.after",function(){if(ui.view!=="main"||!arFlat())return;var g=camGeom();if(g.dw<=g.W+0.5)ui.camX=0.5;if(g.dh<=g.H+0.5)ui.camY=0.5});
 
+/* ----- round V1b: the AR button (the wall's top, after the gear: screen/main.js's top buttons) and its panel. The status always in view:
+   the dot's colour and the glyph (never colour alone) say the session's state; the state's words come out of the button as a panel (it
+   zooms from the button's centre) and fold back into it after AR_RULES.fold_s, but Pointed away, Lost and The camera off, which stay until
+   the state goes. A tap opens the panel again (also on a good session: "AR is on", with Use the wall's photo), or folds it. The visitor's
+   own AR off (Use the wall's photo, P.prefs.arOff) is the flat wall, one feature with A phone without AR; Back to AR starts the session
+   again. Unity: ArStateButtonView (IconButtonView with its status), the panel ArStateHintView placed under it, the zoom a USS transition
+   on scale and opacity with its transform-origin on the button (Native) ----- */
+AR_RULES.fold_s=5;
+/* each state: the dot's status and the glyph (round V1c: green found, orange looking or limited, red lost, dark red the camera refused or an
+   error, grey off; each a --ts-dot-* token, 3:1 on its solid ring; the glyph changes with it, never colour alone) */
+var AR_DOT={"":["ok","ar"],away:["ok","ar"],found:["ok","ar"],finding:["look","ar-look"],reloc:["look","ar-look"],dark:["limited","ar-alert"],fast:["limited","ar-alert"],
+  far:["limited","ar-alert"],close:["limited","ar-alert"],nowall:["gone","ar-lost"],flat:["off","ar-off"],camoff:["error","ar-error"],nocam:["off","ar-off"]};
+var AR_STAY=["away","nowall","camoff"];
+ui.arPop=null;
+/* the camera refused at its panel is the error's too (Continue without camera stays off: the visitor's choice) */
+function arStatus(){var id=arNow();if(id==="nocam"&&G.gd&&G.gd.camPerm==="denied")return["error","ar-error"];return AR_DOT[id]||AR_DOT[""]}
+function arBtnHtml(){var s=arStatus();return compHtml("iconButton",{icon:s[1],status:s[0],over:true,aria:TXT("ar_btn")+" · "+TXT("ar_st_"+s[0]),state:ui.arPop&&!ui.arPop.fold?"open":"",attrs:' data-ar="btn"'})}
+/* the panel's words: opened by a tap, the AR status panel (round V1c; App › 1.3.4 › Top buttons › AR button › Panel on a tap: The state
+   only keeps V1b's); else the state's own (the hint, passive, as V1b built them), else the good session's; its actions: Use the wall's
+   photo, Back to AR */
+function arPanelWords(){var h=arHintHtml(),id=arNow(),own=P.prefs.arOff&&id==="flat";
+  if(ui.arPop&&ui.arPop.asked&&D.app.main.arPanel.form!=="state")return[arStatusPanel(),"ar-hint ar-hint--status mn-flat"];
+  if(own)return[compHtml("message",{form:"system",tone:"info",icon:"ar-off",text:TXT("main_flat"),actions:[{label:TXT("ar_back_on"),attrs:' data-ar="live"'}]}),"ar-hint ar-hint--flat mn-flat"];
+  if(h[0])return h;
+  if(!ui.arPop||!ui.arPop.asked||arFlat())return h;
+  return[compHtml("message",{form:"system",tone:"ok",icon:"ar",text:TXT("ar_ok"),sub:TXT("ar_ok_line"),actions:[{label:TXT("ar_use_photo"),attrs:' data-ar="photo"'}]}),"ar-hint ar-hint--ok mn-flat"]}
+/* the panel now, its entrance or its fold (drawn again at each redraw: the animation's delay keeps its time) */
+/* ----- round V1c: the AR status panel ("Estado da RA"), out of the AR button and folded back into it: the state (its dot, its glyph, one plain
+   line) and what to do; the camera (on, or refused: the phone's settings); the tracking; the connection and the wall's packs on the phone
+   (services/network.js netNow, P.packs: read, never copied); Use the wall's photo ‖ Back to AR; Find the wall again; Settings › AR. One
+   line a row; it scrolls inside the room above the bar. D.app.main.arPanel: its form (status | state), the connection row, Find the wall
+   again. Unity: ArStatusPanelView (UI Toolkit: the header, ListRowViews, a ScrollView capped to the room), NetworkService and the
+   Addressables' download state read ----- */
+D.app.main.arPanel={form:"status",net:true,again:true};
+/* what to do in each state (its own line; the good session's: tap a place) */
+var AR_DO={"":"ar_ok_line",away:"main_hint_line",found:"ar_ok_line",finding:"ar_find_line",reloc:"ar_again_line",dark:"ar_dark_line",fast:"ar_fast_line",far:"ar_far_line",
+  close:"ar_do_close",nowall:"main_hint_line",flat:"ar_do_flat",camoff:"ar_camoff_line",nocam:"ar_do_flat"};
+/* the tracking's quality by the dot's status */
+var AR_Q={ok:"ar_q_good",look:"ar_q_look",limited:"ar_q_limited",gone:"ar_q_lost",off:"ar_q_off",error:"ar_q_off"};
+/* the camera now: on, off (not yet: Continue without camera) or refused (at its panel, or turned off mid-visit) */
+function arCam(){var id=arNow();return G.gd&&G.gd.camPerm==="denied"||id==="camoff"?"refused":id==="nocam"||!cameraOn()?"off":"on"}
+function arStatusPanel(){var id=arNow(),s=arStatus(),M=D.app.main.arPanel,cam=arCam(),n=netNow(),own=P.prefs.arOff&&id==="flat",st=TXT("ar_st_"+s[0]),
+    head='<div class="ar-panel__head"><span class="ar-panel__st">'+uiIcon(s[1])+'<i class="ts-ibtn__dot ts-ibtn__dot--'+s[0]+'" aria-hidden="true"></i></span><span class="ar-panel__words"><small>'+TXH("ar_panel_title")+'</small><b>'+esc(st.charAt(0).toUpperCase()+st.slice(1))+'</b><span>'+TXH(AR_DO[id]||"ar_ok_line")+'</span></span></div>',
+    rows=[{lead:{icon:"camera"},title:TXT("ar_row_cam"),trail:cam==="on"?{meta:TXT("ar_cam_on")}:{sw:compHtml("button",{label:TXT(cam==="refused"?"ar_cam_open":"ar_nocam_on"),kind:"text",size:"s",attrs:' data-ar="phoneset"'})}},
+      {lead:{icon:"frame"},title:TXT("ar_row_track"),trail:{meta:TXT(AR_Q[s[0]])}}],acts=[];
+  if(M.net!==false)rows.push({lead:{icon:"cloud"},title:TXT("ar_row_net"),trail:{meta:TXT(n==="offline"?"ar_net_off":n==="slow"?"ar_net_slow":"ar_net_on")+" · "+TXT(P.packs.full==="done"?"ar_pack_full":"ar_pack_basic")}});
+  if(own)acts.push({button:true,lead:{icon:"ar"},title:TXT("ar_back_on"),attrs:' data-ar="live"'});else if(!arFlat()&&!LAB.noAR)acts.push({button:true,lead:{icon:"image"},title:TXT("ar_use_photo"),attrs:' data-ar="photo"'});
+  if(M.again!==false&&!arFlat()&&cam==="on")acts.push({button:true,lead:{icon:"ar-look"},title:TXT("ar_find_again"),attrs:' data-ar="again"'});
+  if(D.app.settings.wall!==false)acts.push({button:true,lead:{icon:"gear"},title:TXT("ar_settings_link"),trail:{chev:true},attrs:' data-ar="settings"'});
+  return'<div class="ar-panel" role="dialog" aria-label="'+TXH("ar_panel_title")+'">'+head+compHtml("list",{rows:rows,hook:"ar-panel__rows"})+(acts.length?compHtml("list",{rows:acts,hook:"ar-panel__acts"}):"")+'</div>'}
+/* the panel hangs from the AR button (its trailing edge on the button's) and keeps to the room between its top and the bar below it (a
+   rail at the side: the screen's foot); a phone held sideways scrolls it */
+function arPanelFit(){var pn=ph.querySelector(".ar-pop .ar-panel");if(!pn)return;var pop=pn.closest(".ar-pop"),btn=ph.querySelector('[data-ar="btn"]'),m=parseFloat(themeVar("--ts-space-2"))||8;
+  if(pop&&btn){pop.style.marginLeft="";var pr=phRect(pop),br=phRect(btn),ml=br.l+br.w-(pr.l+pr.w);if(ml>0)pop.style.marginLeft=Math.round(ml)+"px"}
+  var r=phRect(pn),bar=ph.querySelector(".mn-bar .ts-navbar"),bb=bar&&bar.getClientRects().length?phRect(bar):null,b=bb&&bb.w>bb.h?bb.t:ph.offsetHeight-(parseFloat(themeVar("--ts-safe-bottom"))||0);
+  pn.style.maxHeight=Math.max(160,Math.floor(b-r.t-m))+"px"}
+function arPanelHtml(){var w=arPanelWords(),id=arNow(),now=performance.now(),P0=ui.arPop;
+  if(!w[0]){if(P0&&!P0.asked)ui.arPop=null;if(!P0||!P0.asked)return""}
+  if(!P0||P0.id!==id&&!P0.asked){P0=ui.arPop={id:id,t0:now};if(AR_STAY.indexOf(id)<0){clearTimeout(LAB.ar.fold);LAB.ar.fold=setTimeout(arFold,AR_RULES.fold_s*1000)}}
+  if(!w[0])return"";var out=P0.fold?now-P0.fold:-1,dur=themeMs("--ts-duration-slow")||350;if(out>=dur)return"";
+  var k=out>=0?"out":"in",t=out>=0?out:now-P0.t0;
+  return'<div class="ar-pop ar-pop--'+k+" "+w[1].replace("ts-sysdock__item--wide","")+'" role="status" style="animation-delay:-'+Math.round(Math.min(t,dur))+'ms">'+w[0]+'</div>'}
+function arFold(){var P0=ui.arPop;if(!P0||P0.fold)return;P0.fold=performance.now();arRefresh();setTimeout(function(){if(ui.arPop===P0){ui.arPop={id:P0.id,t0:P0.t0,fold:P0.fold,gone:true};arRefresh()}},(themeMs("--ts-duration-slow")||350)+40)}
+/* the AR button as an action (screen/main.js's top buttons): its panel opened or folded */
+actionDef("arstatus",{name:"The AR status (its panel)",icon:"ar",word:"ar_btn",scopes:["app"],run:function(){arTap();return true}});
+/* round V1c: a tap while a state's own words show opens the status panel in their place (with The state's words only: it folds them) */
+function arTap(){var P0=ui.arPop;feedback("tap");if(P0&&!P0.fold&&!P0.gone&&(P0.asked||D.app.main.arPanel.form==="state")){arFold();return}clearTimeout(LAB.ar.fold);ui.arPop={id:arNow(),t0:performance.now(),asked:true};
+  if(AR_STAY.indexOf(arNow())<0)LAB.ar.fold=setTimeout(arFold,AR_RULES.fold_s*2000);arRefresh()}
+ph.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-ar="btn"],[data-ar="photo"],[data-ar="live"]');if(!b)return;e.stopPropagation();var k=b.dataset.ar;
+  if(k==="btn"){arTap();return}feedback("tap");ui.arPop=null;P.prefs.arOff=k==="photo";emit("profileChanged","prefs");if(k==="live")arStartSession();renderAll(false)},true);
+/* round V1c: the status panel's taps: the phone's settings (the Lab: the camera's way back), Find the wall again (the session again:
+   Relocalising, then the lock), Settings › AR (Settings opened at its group); a tap outside folds it back into the button */
+ph.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-ar="phoneset"],[data-ar="again"],[data-ar="settings"]');
+  if(!b)return;e.stopPropagation();feedback("tap");var k=b.dataset.ar;ui.arPop=null;
+  if(k==="phoneset"){if(arNow()==="camoff")arSet("reloc");else gdCamAgain("the AR panel: the camera");return}
+  if(k==="again"){arSet("reloc");clearTimeout(LAB.ar.st);LAB.ar.st=setTimeout(function(){if(LAB.ar.dev==="reloc")arSet("tracking")},AR_RULES.start_ms);return}
+  setOverlay("settings",true);renderPhone(true);var v=ph.querySelector(".vset"),g=v&&v.querySelector(".var");if(g){var hd=v.querySelector("[class*='ts-sheet__head']"),vr=v.getBoundingClientRect(),q=vr.height/v.offsetHeight||1;v.scrollTop=Math.max(0,v.scrollTop+(g.getBoundingClientRect().top-vr.top)/q-(hd?hd.offsetHeight:0)-(parseFloat(themeVar("--ts-space-6"))||32));g.classList.remove("pfocus");void g.offsetWidth;g.classList.add("pfocus");setTimeout(function(){g.classList.remove("pfocus")},1800)}},true);
+on("ar.state",function(){requestAnimationFrame(arPanelFit)});
+/* a touch anywhere off the panel and its button folds it (pointerdown: the wall's own taps stop their clicks) */
+ph.addEventListener("pointerdown",function(e){var P0=ui.arPop;if(P0&&P0.asked&&!P0.fold&&!P0.gone&&e.target.closest&&!e.target.closest(".ar-pop,[data-ar]"))arFold()},true);
+/* Settings › On the wall › AR: the visitor's own (P.prefs.arOff), the panel's Use the wall's photo ‖ Back to AR as a setting; shown while
+   the phone has AR and the camera is on */
+on("settingsSlot.wall",function(h){if(LAB.noAR||arCam()!=="on")return h;return h+'<div class="var">'+settingsSeg(TXT("settings_ar"),"varsel","vpref","arOff",[["false",TXT("settings_ar_live")],["true",TXT("settings_ar_photo")]],String(!!P.prefs.arOff))+'</div>'});
+/* the Editor: the AR button's rows, inside its item on App › 1.3.4 › Top buttons (screen/main.js's list; editor/app-main.js nests them) */
+function arBtnRows(){var M="D.app.main.arPanel";
+  return row("Panel on a tap",pseg(M+".form",["status","state"],["AR status (every row)","The state's words only"]),"What a tap on the AR button opens. AR status (the default): the panel “AR status”: the state (its dot, its glyph, one plain line) and what to do, the camera (on, or refused with the phone's settings), the tracking, the connection with the wall's packs, Use the wall's photo or Back to AR, Find the wall again, and Settings › AR; one line a row. The state's words only: the state's notice as it shows by itself (V1b). The panels that come out by themselves on a new state stay the state's words either way.")+
+    row("Connection row",pseg(M+".net",["true","false"],["On","Off"]),"The AR status panel's Connection: online, slow or offline, and whether the visit pack is on the phone (read from the network and the packs, never copied).",true)+
+    row("Find the wall again",pseg(M+".again",["true","false"],["On","Off"]),"The AR status panel's Find the wall again: the session looks for the wall again (Relocalising), then locks on it. Shown while the camera is on and the wall is live.",true)}
+/* each row's demo: the wall, the AR status panel opened by a tap on the AR button */
+rowDemos(function(key){if(/^D\.app\.main\.arPanel\./.test(key))return{wall:true,wait:0,act:function(){if(LAB.wall!=="lisbon")setWall("lisbon");if(ui.tap)tapClose();goScreen("main",{stop:"closed"});LAB.ar.dev="tracking";ui.arPop=null;renderPhone(false);var b=ph.querySelector('[data-ar="btn"]');if(b)b.click()},ring:".ar-pop|.mn-tbtns"}});
+on("modelSig.sig",function(h){if(!sigWant(/^@D\.app\.main\.arPanel/))return h;var k=ui.arPop;ui.arPop={id:arNow(),t0:0,asked:true};var x="#arpanel:"+arPanelWords().join("");ui.arPop=k;return h+x});
+/* a new state: its panel comes out of the button (the last one's taken back) */
+on("ar.state",function(dev,was){if(ui.arPop&&ui.arPop.asked)return;ui.arPop=null});
+
 /* Turn on (the camera off): the phone's own permission screen in the app; the Lab: the camera back, the wall found again */
 ph.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-ar="on"]');if(!b)return;e.stopPropagation();feedback("tap");arSet("reloc")},true);
 /* Turn on the camera (round L3g, the camera not on yet): the camera's panel again over the wall (guidance/service.js gdCamAgain) */
 ph.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-ar="cam"]');if(!b)return;e.stopPropagation();feedback("tap");gdCamAgain("the wall's mark: Turn on the camera")},true);
 /* the session starts at the camera's Allow (round L3g): Finding the wall, then the lock (Wall found) once it is localised. The Lab stands
    in for the device: AR_RULES.start_ms of finding (Unity: ARSession enabled after the permission, ArSessionRule.Step from its states) */
-function arStartSession(){if(LAB.noAR)return;arSet("finding");clearTimeout(LAB.ar.st);LAB.ar.st=setTimeout(function(){if(LAB.ar.dev==="finding")arSet("tracking")},AR_RULES.start_ms)}
+function arStartSession(){if(LAB.noAR||P.prefs.arOff)return;arSet("finding");clearTimeout(LAB.ar.st);LAB.ar.st=setTimeout(function(){if(LAB.ar.dev==="finding")arSet("tracking")},AR_RULES.start_ms)}
 
 /* ----- Lab only: the Preview strip's AR button (the device's stand-in): each press the next state, Tracking after The camera off ----- */
 on("ptool.html",function(h){var s=arState(LAB.ar.dev);return h+'<button type="button" data-pt="arstate" aria-pressed="'+(LAB.ar.dev!=="tracking")+'" title="'+TXH("pbar_tip_arstate")+'">AR · '+esc(s?s.name:"Tracking")+'</button>'});

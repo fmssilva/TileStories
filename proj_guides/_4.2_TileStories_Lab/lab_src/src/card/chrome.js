@@ -1,13 +1,24 @@
-/* The card's chrome: the top band, the sticky action, the close and settings buttons, the page foot. Each is drawn by its component
+/* The card's chrome: the top band, the sticky action, the close, Screen ‖ Wall and minimise buttons, the page foot. Each is drawn by its component
    (components/): the band and the pair over the hero are the top bar, the sticky action a button, the page foot its own. */
-/* the close and settings pair (the top bar over the hero: its buttons only) and the band after the hero (the top bar, compact, on the
-   card's Top band pick: Detail Card › 4.1 › Card layout); the hooks data-act="cardclose" / "cardsettings" */
-var CARD_TOP_ACT={lead:"cardclose",trail:"cardsettings"};
-function cardTopAria(){return{lead:TXT("close"),trail:TXT("settings_title")}}
-function cardPinnedPair(){return compHtml("topBar",{lead:"close",trail:"settings",surface:"over-media",act:CARD_TOP_ACT,aria:cardTopAria()})}
+/* the close · toggle · minimise row (the top bar over the hero: its buttons only) and the band after the hero (the top bar, compact, on the
+   card's Top band pick: Detail Card › 4.1 › Card layout); the hooks data-act="cardclose" / "cardmin" */
+/* round V1b (the developer, 2026-12-04): X on the left (close: the card and the guide stop; apart from the frequent action), ⌄ on the right
+   (minimise: the card to the Mini above the bar, the guide talking on: card/mini-player.js), the Screen ‖ Wall toggle between them (the
+   card on the wall: world/card-wall.js; a tour to the wall: world/world-tour.js wtFromCard). Settings left the card: the wall's gear and You */
+var CARD_TOP_ACT={lead:"cardclose",trail:"cardmin"};
+function cardTopAria(){return{lead:TXT("card_close"),trail:TXT("card_min")}}
+function cardPinnedPair(){return compHtml("topBar",{lead:"close",trail:"down",surface:"over-media",act:CARD_TOP_ACT,aria:cardTopAria(),mid:cardWhereHtml("screen",false)})}
+/* the Screen ‖ Wall toggle (one control, both ways: the card's header, the Mini, the card on the wall): where the card shows now pressed; shown
+   when the card's place is on the wall (Detail Card › 4.6 › Top Bar › Screen and wall toggle). icons: the Mini's, icons only. Unity: a
+   SegmentedView of two IconButtonViews on the light glass */
+function cardWhereHtml(now,icons){if(!D.card.ctl.top.where||typeof cwCan!=="function"||!(now==="wall"||cwCan()||typeof wtInCard==="function"&&wtInCard()))return"";var b=function(k,ic){var on=now===k;
+    return'<button type="button" class="cw-tog__b'+(on?" cw-tog__b--on":"")+'" data-cw="'+k+'" aria-pressed="'+on+'" aria-label="'+TXH("cw_"+k)+'">'+uiIcon(ic)+(icons?"":'<span>'+TXH("cw_"+k)+'</span>')+'</button>'};
+  /* icons (the Mini, the band): one button, the other place (room is short there; the full pair is on the header) */
+  if(icons)return'<span class="cw-tog cw-tog--icons" role="group" aria-label="'+TXH("cw_group")+'">'+(now==="wall"?b("screen","phone"):b("wall","frame"))+'</span>';
+  return'<span class="cw-tog" role="group" aria-label="'+TXH("cw_group")+'">'+b("screen","phone")+b("wall","frame")+'</span>'}
 function topBand(){var b=document.getElementById("topband");if(!b){b=document.createElement("div");b.id="topband";ph.appendChild(b)}
   var show=ui.view==="main"&&ui.stop==="full"&&scr.scrollTop>230;b.style.display=show?"":"none";
-  b.innerHTML=compHtml("topBar",{lead:"close",trail:D.card.ctl.top.settings?"settings":"none",form:"compact",title:D.card.ctl.top.title?L(D.poi.hero.title):"",surface:pv("D.card.cardCfg.topBand"),act:CARD_TOP_ACT,aria:cardTopAria()});emit("topBand.after")}
+  b.innerHTML=compHtml("topBar",{lead:"close",trail:"down",pre:cardWhereHtml("screen",true),form:"compact",title:D.card.ctl.top.title?L(D.poi.hero.title):"",surface:pv("D.card.cardCfg.topBand"),act:CARD_TOP_ACT,aria:cardTopAria()});emit("topBand.after")}
 function stickyAction(){var s=ph.querySelector(".card-sticky");if(s)s.remove();var on=D.card.ctl.sticky==="shown"||(D.card.ctl.sticky==="auto"&&!(D.card.ctl.bar.on&&D.card.ctl.bar.pos==="bottom"));
   if(ui.view==="main"&&on&&(ui.stop==="half"||ui.stop==="full")){s=document.createElement("div");s.className="card-sticky";s.innerHTML=compHtml("button",{label:TXT("show_on_wall_button"),size:"l",width:"full",icon:"pin",act:"locate"});ph.appendChild(s)}}
 scr.addEventListener("scroll",function(){if(ui.view==="main"){topBand();requestAnimationFrame(cardFoot)}},{passive:true});
@@ -26,7 +37,7 @@ function cardFoot(){var old=ph.querySelector(".ts-sheet__foot"),on=ui.view==="ma
   var pb=Math.round(ph.offsetHeight-t+gap)+"px";if(scr.style.paddingBottom!==pb)scr.style.paddingBottom=pb}
 /* ----- page chrome on pages: breadcrumb, previous / next ----- */
 function chromeOf(k){var bd=D.card.blockDefs[k]||{};return bd.chrome==="override"?{crumb:bd.crumb,prevnext:bd.prevnext}:{crumb:D.card.ctl.crumb,prevnext:D.card.ctl.prevnext}}
-on("topbar.answer",function(crumb){if((ui._pk?chromeOf(ui._pk).crumb:D.card.ctl.crumb)==="off")return compHtml("topBar",{lead:"back",trail:"none",form:"compact",crumb:"",go:{lead:"main"},aria:{lead:TXT("page_back")}})});
+on("topbar.answer",function(crumb){if((ui._pk?chromeOf(ui._pk).crumb:D.card.ctl.crumb)==="off")return compHtml("topBar",{lead:"back",trail:"none",form:"compact",crumb:"",pre:cardWhereHtml("screen",true),go:{lead:"main"},aria:{lead:TXT("page_back")}})});
 /* the page foot: its component (components/card.js), the neighbouring pages */
 function pageFoot(prev,next){if(!(ui._pk?chromeOf(ui._pk).prevnext:D.card.ctl.prevnext))return "";return compHtml("pageFoot",{prev:prev,next:next,prevLabel:TXT("page_previous"),nextLabel:TXT("page_next")})}
 on("storyScreen.before",function(){ui._pk="story"});on("storyScreen.html",function(h){h=h+pageFoot(["main",L(secById("about").name)],["gallery",TXT("gallery_name")]);ui._pk=null;return h});

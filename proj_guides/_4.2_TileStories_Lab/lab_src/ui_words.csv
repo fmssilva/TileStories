@@ -258,7 +258,7 @@ sheet_collapse,,s1a · The name of the grabber when the card is full and a tap l
 hint_navbar,,gd:i:navbar · The tip over the Navigation Bar the first time it shows (a hint).,Jump to any part,Salta para qualquer parte,Guide
 settings_how,,s5settings · The settings panel's last button: it starts the short tour of how the card works.,How to use the card,Como usar o cartão,Card
 how_grab,,"gd:i:wk_grab · How to use the card, step 1: the grabber.","Tap the bar at the top, or drag it, to open the card wider or smaller.","Toca na barra no topo, ou arrasta-a, para abrir o cartão mais ou menos.",Guide
-how_settings,,gd:i:wk_settings · Step 2: the settings mark.,"The sliders hold your language, light or dark, motion and text size.","Os ajustes têm o idioma, claro ou escuro, movimento e tamanho do texto.",Guide
+how_settings,,gd:i:wk_settings · Step 2: the Screen ‖ Wall toggle (round V1b: the card's settings went to the wall's gear).,"Tap Wall and the card stands on the tiles, right beside its place.","Toca em Parede e o cartão fica nos azulejos, mesmo ao lado do seu lugar.",Guide
 how_bar,,gd:i:wk_bar · Step 3: the Navigation Bar.,The bar at the bottom jumps to each part of the card.,A barra em baixo salta para cada parte do cartão.,Guide
 how_locate,,gd:i:wk_locate · Step 4: the Locate Button.,The pin lowers the card and shows where this point is on the wall.,O pino baixa o cartão e mostra onde fica este ponto na parede.,Guide
 how_block,,gd:i:wk_block · Step 5: a block and its page.,Tap a block to open its page; Back brings you here.,Toca num bloco para abrir a sua página; Voltar traz de volta aqui.,Guide
@@ -399,7 +399,18 @@ explore_open,,ap:main · The action bar's Explore button on the main screen (the
 explore_cam,,s9explore · Explore's row at its top when the camera was refused (round L3d): it opens the camera's page and the phone's request again.,Turn on the camera,Liga a câmara,AppShell
 explore_cam_line,,s9explore · That row's second line.,Point at the wall and its places light up.,Aponta para a parede e os lugares acendem-se.,AppShell
 explore_wall,,s9explore · Explore's button back to the wall (with the camera).,Back to the wall,Voltar à parede,AppShell
-peek_next_label,,"s1peek · At Peek, the line naming the next point's card a swipe up brings.",Next: ,Seguinte: ,Card
+settings_azu_place,,s7gbtn · Settings › The guide (round V1b): where Azu rests on the wall (the twin of dragging him).,Azu's place,O lugar do Azu,Guide
+settings_azu_fab,,s7gbtn · Azu's place (round V1c): resting in the AI button.,In ✦,No ✦,Guide
+settings_azu_left,,s7gbtn · Azu's place: the left edge.,Left edge,Borda esquerda,Guide
+settings_azu_right,,s7gbtn · Azu's place: the right edge.,Right edge,Borda direita,Guide
+az_drag_tip,,"s7gbtn · Azu's first-time tip on the wall (round V1b, once): the visitor may drag him.","If I'm in the way, drag me to a corner.","Se eu estiver no caminho, arrasta-me para um canto.",Guide
+card_close,,s5top · The card header's X (round V1b): it closes the card and stops the guide.,Close (the guide stops),Fechar (o guia para),Card
+card_min,,"s5top · The card header's ⌄ (round V1b): the card minimised above the bar, the guide talking on.",Minimise,Minimizar,Card
+cw_group,,s5top · The Screen ‖ Wall toggle's name (round V1b).,Where the card shows,Onde o cartão aparece,Card
+cw_screen,,s5top · The toggle's Screen: the card on the phone's screen.,Screen,Ecrã,Card
+cw_wall,,s5top · The toggle's Wall: the card on the wall beside its place (a tour moves there at its step).,Wall,Parede,Card
+cw_next,,gt:world · The card on the wall: the next part.,Next part,Parte seguinte,Guide
+mini_step,,s1mini · The Mini's line while the guide plays (round V1b): the step.,Step {0} of {1},Passo {0} de {1},Card
 open_row_expand,,s5expand · The words of a preview that expands in place.,See more,Ver mais,Card
 term_eyebrow,,s5termpage · The line over a term's title on its page.,GLOSSARY,GLOSSÁRIO,Card
 term_read_more,,s5term · The link under the definition that opens the term's page.,Read more,Ler mais,Card
@@ -1469,6 +1480,7 @@ main_bar_guide,,ap:main · The action bar's middle slot: the guide's ✦ stands 
 main_bar_tours,,ap:main · The action bar's Tours button (it opens Explore at the tours).,Tours,Visitas,AppShell
 main_bar_map,,ap:main · The action bar's Map button: it shows the wall mini-map.,Map,Mapa,AppShell
 main_bar_settings,,ap:main · The action bar's Settings button.,Settings,Definições,AppShell
+main_bar_wall,,"ap:main · The action bar's first tab in its Tab bar form (round V1b): the wall, where the visitor is.",Wall,Parede,AppShell
 main_search_ph,,ap:main · The search field's placeholder on the main screen.,Search or ask,Procura ou pergunta,AppShell
 main_near,,ap:main · The search field's placeholder when a place is near the screen's centre ({0}: its name).,Near {0},Perto de {0},AppShell
 main_voice,,ap:main · The search field's voice button (it opens Ask about the view to talk).,Search by voice,Procurar por voz,AppShell
@@ -2124,6 +2136,40 @@ ar_camoff_line,,ap:main · The line under The camera is off.,"Meanwhile, here is
 ar_camoff_on,,ap:main · The Turn on button of The camera is off.,Turn on,Ligar,AppShell
 ar_nocam,,"ap:main · The AR states: the camera not on yet (Continue without camera, or refused): the wall's photo with a quiet mark.",The wall in a photo,A parede numa foto,AppShell
 ar_nocam_on,,ap:main · The mark's button: the camera panel again.,Turn on the camera,Ligar a câmara,AppShell
+ar_btn,,"ap:main · The AR button at the wall's top (round V1b): its name, before its state.",AR,RA,AppShell
+ar_st_ok,,ap:main · The AR button's state: the session follows the wall.,the wall is found,a parede está encontrada,AppShell
+ar_st_look,,ap:main · The AR button's state: the session looks for the wall.,looking for the wall,à procura da parede,AppShell
+ar_st_limited,,"ap:main · The AR button's state: the session works, limited (too dark, too fast, too far, too close).","working, limited","a funcionar, limitada",AppShell
+ar_st_gone,,ap:main · The AR button's state: the wall is lost.,the wall is lost,a parede perdeu-se,AppShell
+ar_st_off,,ap:main · The AR button's state: AR is off (the wall's photo).,off: the wall's photo,desligada: a foto da parede,AppShell
+ar_ok,,ap:main · The AR panel opened by a tap on a good session.,AR is on,A RA está ligada,AppShell
+ar_ok_line,,ap:main · The line under AR is on.,Tap a place to learn more about it,Toca num lugar para saberes mais sobre ele,AppShell
+ar_use_photo,,ap:main · The AR panel's button: the visitor turns AR off and sees the wall's photo (the flat wall).,Use the wall's photo,Usar a foto da parede,AppShell
+ar_back_on,,ap:main · The AR panel's button on the visitor's own flat wall: AR again.,Back to AR,Voltar à RA,AppShell
+ar_st_error,,"ap:main · The AR button's state (round V1c): the camera refused, or an error.",the camera is refused or failed,a câmara está recusada ou falhou,AppShell
+ar_panel_title,,"ap:main · The AR status panel's name (round V1c), opened by a tap on the AR button.",AR status,Estado da RA,AppShell
+ar_do_close,,ap:main · The AR status panel: what to do when the phone is too close to the wall.,Take a step back from the wall,Dá um passo atrás,AppShell
+ar_do_flat,,"ap:main · The AR status panel: what the visitor sees on the flat wall (no AR, the camera off).",You're seeing the wall's photo,Estás a ver a foto da parede,AppShell
+ar_row_cam,,ap:main · The AR status panel's row: the camera.,Camera,Câmara,AppShell
+ar_cam_on,,ap:main · The camera row's value: on.,On,Ligada,AppShell
+ar_cam_open,,ap:main · The camera row's button when the camera is refused: the phone's settings.,Open settings,Abrir definições,AppShell
+ar_row_track,,ap:main · The AR status panel's row: the tracking's quality.,Tracking,Seguimento,AppShell
+ar_q_good,,ap:main · The tracking's quality: good.,Good,Bom,AppShell
+ar_q_look,,ap:main · The tracking's quality: looking for the wall.,Looking,À procura,AppShell
+ar_q_limited,,ap:main · The tracking's quality: limited.,Limited,Limitado,AppShell
+ar_q_lost,,ap:main · The tracking's quality: lost.,Lost,Perdido,AppShell
+ar_q_off,,ap:main · The tracking's quality: off.,Off,Desligado,AppShell
+ar_row_net,,ap:main · The AR status panel's row: the connection and the wall's packs.,Connection,Ligação,AppShell
+ar_net_on,,ap:main · The connection row: online.,Online,Online,AppShell
+ar_net_slow,,ap:main · The connection row: a slow network.,Slow,Lenta,AppShell
+ar_net_off,,ap:main · The connection row: no network.,Offline,Sem rede,AppShell
+ar_pack_full,,ap:main · The connection row: the visit pack is on the phone.,visit on your phone,visita no telemóvel,AppShell
+ar_pack_basic,,ap:main · The connection row: only the essentials are on the phone.,essentials only,só o essencial,AppShell
+ar_find_again,,ap:main · The AR status panel's button: the session looks for the wall again.,Find the wall again,Encontrar a parede outra vez,AppShell
+ar_settings_link,,ap:main · The AR status panel's link to Settings › On the wall › AR.,Settings › AR,Definições › RA,AppShell
+settings_ar,,ap:main · Settings › On the wall: the visitor's AR (round V1c).,AR,RA,AppShell
+settings_ar_live,,"ap:main · Settings › On the wall › AR: the camera, live.",Camera,Câmara,AppShell
+settings_ar_photo,,ap:main · Settings › On the wall › AR: the wall's photo (AR off).,Wall's photo,Foto da parede,AppShell
 pack_offer_title,,"ml:offer · The offer before the visit (once, after the consent, on Wi-Fi): its title.",Take the visit with you?,Levas a visita contigo?,Services
 pack_offer_line,,ml:offer · The offer's line: {0} the visit pack's size.,Download it now ({0}) and it works even without a network.,Descarrega-a agora ({0}) e funciona mesmo sem rede.,Services
 pack_offer_yes,,ml:offer · The offer's Download.,Download,Descarregar,Services

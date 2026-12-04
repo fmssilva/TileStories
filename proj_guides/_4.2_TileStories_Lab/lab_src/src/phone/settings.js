@@ -23,7 +23,9 @@ function visDefaults(){return{sounds:true,vibration:true}}
 P.vis=visDefaults();setOverlay("settings",false);
 /* round P10.7g: suggest (Settings › The guide › Suggestions: visit, look, off) and rallyAlong (› Quiz along the tour: "" not chosen, Off
    until asked; stops; off) are words, not switches (SETTINGS_PREF_WORDS) */
-function prefsDefaults(){return{minimap:"auto",labels:true,pointers:true,life:true,suggest:"visit",rallyAlong:""}}
+/* arOff (round V1b): the visitor's own AR off, the AR panel's Use the wall's photo (world/ar-states.js); azuHome: where the visitor moved
+   Azu ({portrait, landscape}: each {side, y}, world/guide-button.js) */
+function prefsDefaults(){return{minimap:"auto",labels:true,pointers:true,life:true,suggest:"visit",rallyAlong:"",arOff:false,azuHome:null,azuTip:false}}
 var SETTINGS_PREF_WORDS=["minimap","suggest","rallyAlong"];
 P.prefs=prefsDefaults();
 /* a visitor preference, read by its feature (Pointing, the world, Wall Life, the mini-map) */
@@ -80,7 +82,7 @@ sectionDef("settings","look",{name:"Look and reading",line:"the style, light or 
 sectionDef("settings","wall",{name:"On the wall",line:"the mini-map, names, arrows, life on the tiles",on:"D.app.settings.wall",at:["Visitor may change On the wall","D.app.settings.wall","1.3.4","ap:main"],draw:function(){var R=P.prefs;
   return'<section class="vsec" data-varea="wall">'+settingsArea("map","settings_a_wall","vwall")+
      settingsGrp(TXT("settings_minimap"),"vminimap","minimap","vpref",[["auto",TXT("settings_minimap_auto")],["always",TXT("settings_minimap_always")],["off",TXT("settings_off")]],R.minimap)+'<small class="vsub">'+TXH("settings_minimap_line")+'</small>'+
-     settingsSwitch(TXT("settings_labels"),"vlabels","vpref","labels",R.labels)+settingsSwitch(TXT("settings_pointers"),"vpointers","vpref","pointers",R.pointers)+settingsSwitch(TXT("settings_life"),"vlife","vpref","life",R.life)+'</section>'}});
+     settingsSwitch(TXT("settings_labels"),"vlabels","vpref","labels",R.labels)+settingsSwitch(TXT("settings_pointers"),"vpointers","vpref","pointers",R.pointers)+settingsSwitch(TXT("settings_life"),"vlife","vpref","life",R.life)+pipe("settingsSlot.wall","")+'</section>'}});
 sectionDef("settings","sound",{name:"Sound and motion",line:"Sounds, Vibration, the place's sound, Reduce motion",fixed:"Reduce motion is never hidden (accessibility).",draw:function(){var pr=P.profile,AS=D.app.settings,phone=TXT("mode_phone");
   return'<section class="vsec" data-varea="sound">'+settingsArea("sound","settings_a_sound","vsound")+
    /* round P10.8: the Sounds switch shows when the app's UI sounds are on, or the wall plays sounds of its own (settings.sounds: the sound walk) */

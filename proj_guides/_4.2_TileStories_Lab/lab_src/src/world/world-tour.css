@@ -105,4 +105,3 @@
 .wtour .wt-flip.rm.on .fc{scale:1 1}
 .wtour .wt-flip.rm.on .bc{opacity:1}
 /* the card's Back to the wall during a tour that started on the wall */
-.wt-back{position:absolute;left:50%;top:var(--ts-space-4);translate:-50% 0;z-index:calc(var(--ts-layer-sheet) + 1)}

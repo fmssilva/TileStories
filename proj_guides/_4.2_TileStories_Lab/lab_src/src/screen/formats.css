@@ -37,12 +37,17 @@
 .ph.ts-fmt-land .vset.ts-sheet--sized{height:calc(100% - var(--ts-space-3) - var(--ts-safe-top))}
 
 /* ----- the main screen's chrome ----- */
-/* the search at the leading edge, its width the format's; the safe sides kept */
-.ph.ts-fmt-land .mn-top,.ph.ts-fmt-wide .mn-top{left:calc(var(--ts-space-4) + var(--ts-safe-left));right:auto;width:var(--ts-fmt-search)}
+/* the top row (round V1b): a landscape phone at the leading edge (the rail is the trailing one), a tablet's portrait on the bar's centred
+   width, a tablet's landscape a cluster at the top right (the thumb's side); the search at the format's width; the safe sides kept */
+.ph.ts-fmt-land .mn-top{left:calc(var(--ts-space-4) + var(--ts-safe-left));right:auto}
+.ph.ts-fmt-land .mn-top > .mn-search{flex:0 0 var(--ts-fmt-search)}
+.ph.ts-fmt-tablet-l .mn-top{left:auto;right:calc(var(--ts-space-4) + var(--ts-safe-right))}
+.ph.ts-fmt-tablet-p .mn-top{left:50%;right:auto;width:var(--ts-fmt-bar-max);translate:-50% 0}
 .ph.ts-fmt-land .mn-top{top:calc(var(--ts-space-3) + var(--ts-safe-top))}
 .ph.ts-fmt-wide .mn-top{top:calc(var(--ts-space-4) + var(--ts-safe-top))}
 /* the app-state notices under the search, its width */
 .ph.ts-fmt-land .ts-sysdock--top,.ph.ts-fmt-wide .ts-sysdock--top{left:calc(var(--ts-space-4) + var(--ts-safe-left));right:auto;width:var(--ts-fmt-search)}
+.ph.ts-fmt-tablet-l .ts-sysdock--top{left:auto;right:calc(var(--ts-space-4) + var(--ts-safe-right))}
 .ph.ts-fmt-land .ts-sysdock--top{top:calc(var(--ts-touch-target) + var(--ts-space-5) + var(--ts-safe-top))}
 .ph.ts-fmt-wide .ts-sysdock--top{top:calc(var(--ts-touch-target) * 2 + var(--ts-space-4) + var(--ts-safe-top))}
 /* the action bar: centred at the bar's width on the tablet */
@@ -57,13 +62,13 @@
 .ph.ts-fmt-phone-l.mainbar .gbtn-wrap.onwall{left:auto;right:calc(var(--ts-safe-right) + var(--ts-space-3) + (var(--ts-navbar-height) * 1px - var(--ts-touch-target)) / 2);bottom:50%;translate:0 50%}
 .ph.ts-fmt-phone-l .mn-map{right:auto;left:calc(var(--ts-space-4) + var(--ts-safe-left));bottom:var(--ts-space-4)}
 .ph.ts-fmt-phone-l .mn-zoom{right:calc(var(--ts-navbar-height) * 1px + var(--ts-space-3) * 2 + var(--ts-space-3) + var(--ts-safe-right))}
-.ph.ts-fmt-phone-l.mainbar .cmini--guide{bottom:var(--ts-space-4);left:calc(var(--ts-space-4) + var(--ts-safe-left));right:auto;width:var(--ts-fmt-search);translate:none}
+.ph.ts-fmt-phone-l .cmini{bottom:var(--ts-space-4);left:calc(var(--ts-space-4) + var(--ts-safe-left));right:auto;width:var(--ts-fmt-search)}
 /* the guide's offers on the wall (an ask, a look, the ambient and the time offers: .rt-offer) at the search's width, centred */
 .ph.ts-fmt-land .rt-offer,.ph.ts-fmt-wide .rt-offer{left:50%;right:auto;width:var(--ts-fmt-search);translate:-50% 0}
-/* the Mini player Under the search: at the leading edge, the search's width (round V1: full width it ran under a landscape phone's rail) */
-.ph.ts-fmt-land .cmini.cmini--top,.ph.ts-fmt-wide .cmini.cmini--top{left:calc(var(--ts-space-4) + var(--ts-safe-left));right:auto;width:var(--ts-fmt-search);translate:none}
 /* the tablet's Mini player: centred over the bar at the search's width */
-.ph.ts-fmt-wide .cmini--guide{left:50%;right:auto;width:var(--ts-fmt-search);translate:-50% 0}
+.ph.ts-fmt-wide .cmini{left:50%;right:auto;width:var(--ts-fmt-search);translate:-50% 0}
+/* the card minimised on a landscape side: the side sheet leaves sideways, as closed */
+.ph.ts-fmt-land .scr.ts-sheet--peek{translate:calc(100% + var(--ts-space-5)) 0}
 
 /* the guide's button (the ✦ beside the bar, or on the wall in a tour) keeps clear of a landscape phone's cut-out side */
 .ph.ts-fmt-land .gbtn-wrap{left:calc(var(--ts-space-3) + var(--ts-safe-left))}
