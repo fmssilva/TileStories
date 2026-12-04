@@ -267,6 +267,14 @@ function wallPlateDraw(c,b,q,C,e){var k=q.k,r=b.h/2;
    above them (a place under one hides its name; wallLabelBand) and Azu's home stands above one (world/guide-button.js azHomeBox), back once
    it is gone. -> the highest top (phone px) of a shown sheet across [l, r], else null. Unity: the AppShell's bottom-sheet rects */
 var WALL_SHEETS=".cmini,.tc--menu";
+/* round V1e: a marker under a shown sheet hides too (the crown on a tablet met the Mini's top): its touch box (phone px) meets a sheet's
+   rect; the rects read once a frame. Unity: the same rects against the markers' screen boxes */
+var WS_CACHE={t:-1,r:22,rects:[]};
+function wallSheetRects(){var t=performance.now();if(t-WS_CACHE.t>12){WS_CACHE.t=t;WS_CACHE.r=Math.max(22,(parseFloat(themeVar("--ts-touch-target"))||44)/2);
+  WS_CACHE.rects=[].filter.call(ph.querySelectorAll(WALL_SHEETS),function(el){return el.getClientRects().length}).map(phRect)}return WS_CACHE}
+function wallUnderSheet(x,y){var c=wallSheetRects(),r=c.r;return c.rects.some(function(b){return x+r>b.l&&x-r<b.l+b.w&&y+r>b.t&&y-r<b.t+b.h})}
+on("world.placeMarker",function(p){var P=worldToScreen(p.pos.x,p.pos.y);if(wallUnderSheet(P.x,P.y))return"hide"});
+on("miniPaint.after",function(){WS_CACHE.t=-1;if(typeof worldKick==="function")worldKick()});
 function wallSheetTop(l,r){var t=null;[].forEach.call(ph.querySelectorAll(WALL_SHEETS),function(el){if(!el.getClientRects().length)return;var b=phRect(el);if(b.l<r&&b.l+b.w>l&&(t===null||b.t<t))t=b.t});return t}
 function wallLabelBand(e){var M=6,top=M,bot=e.H-M,right=e.W-M,sr=ph.querySelector(".mainc .mn-top"),br=ph.querySelector(".mainc .mn-bar"),sh=wallSheetTop(0,e.W);
   /* round V4: a bar that stands as a rail (a landscape phone: taller than wide) bounds the names at its side, as it bounds the pointers

@@ -44,13 +44,16 @@
 .ph.ts-motion-reduced .ar-pop--out{animation-name:tsFade;animation-direction:reverse}
 .ar-pop .ts-msg{margin:0}
 /* round V1c: the AR status panel: the light glass under words (30 §3.5: --ts-glass-read, its dark ink, the thin rim, a fitted shadow); the
-   state's head (the glyph on a disc with its dot, the name, the state, what to do), then one-line rows; it scrolls inside its room
+   state's head (the AR cube on a disc with its status dot, the name, the state, what to do), then one-line rows; it scrolls inside its room
    (world/ar-states.js arPanelFit). Playful: its sticker (the outline, the hard shadow). Unity: ArStatusPanelView (Native) */
 .ar-pop.ar-hint--status{flex:0 0 auto;width:min(100%,calc(var(--ts-touch-target) * 8))}
 .ar-panel{box-sizing:border-box;overflow-y:auto;padding:var(--ts-space-3);border-radius:var(--ts-radius-l);background:var(--ts-glass-read);color:var(--ts-glass-over-ink);--ts-ink:var(--ts-glass-over-ink);--ts-ink-2:var(--ts-glass-over-ink);
   box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-glass-over-edge),0 var(--ts-space-2) var(--ts-space-5) var(--ts-glass-over-shadow)}
 .ts-style-playful .ar-panel{border:var(--ts-outline-width) solid var(--ts-glass-over-edge);box-shadow:var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-glass-over-shadow)}
 .ar-panel__head{display:flex;align-items:center;gap:var(--ts-space-3);padding-bottom:var(--ts-space-2)}
+/* round V1e: the panel's × at the head's trailing end */
+.ar-panel__head .ar-panel__words{flex:1}
+.ar-panel__x{flex:none;align-self:flex-start;color:var(--ts-glass-over-ink)}
 .ar-panel__st{position:relative;flex:none;display:grid;place-items:center;width:var(--ts-icon-button-m);height:var(--ts-icon-button-m);border-radius:var(--ts-radius-round);background:var(--ts-dot-ring);color:var(--ts-glass-over-ink);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-glass-over-edge),0 var(--ts-space-1) var(--ts-space-3) var(--ts-glass-over-shadow)}
 .ar-panel__st .ts-icon{width:var(--ts-audio-glyph);height:var(--ts-audio-glyph)}
 /* round V1d (D = A + B): on the dark glass the state disc keeps its light ring colour and takes the dark words (its light glyph read 1.1:1) */

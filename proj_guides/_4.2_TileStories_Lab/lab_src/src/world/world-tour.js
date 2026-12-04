@@ -202,7 +202,7 @@ function wtDraw(force){var w=ui.wt,p=wtPlace();if(!w||!p)return;var l=wtLayer(),
 on("pointers.others",function(){var w=ui.wt;return wtWall()&&w.look&&!(lookAwayTied(w.look.state)||w.look.state==="lowered")?1:0});
 /* the balloon's markup per size: the tag's panel in its Playing state */
 function wtBallHtml(p,size){var T=wtTag(p),kind=T.tag.kind,st=D.tour.guideSteps[G.i],n=D.tour.guideSteps.length,pic=(D.app.tagPlaying[T.key]||{}).pic!=="off"&&firstAnswer("wt.pic")!==false,
-    card=ui.wt.link?"":compHtml("iconButton",{icon:"expand",size:"s",aria:TXT("wt_card"),attrs:' data-wt="card"',hook:"wt-cardb"}),body="";
+    card=ui.wt.link?"":compHtml("iconButton",{icon:"onScreen",size:"s",aria:TXT("wt_card"),attrs:' data-wt="card"',hook:"wt-cardb"}),body="";
   if(ui.wt.end)body='<div class="wt-end">'+tePanelHtml(svPoi())+'</div>';
   else if(size==="bead"){var f=n?(G.i+1)/n:0;body='<span class="wt-bead" data-wt="up">'+uiIcon(wtStepIcon(st))+
     /* not an icon (a progress ring): drawn here, Unity Painter2D */

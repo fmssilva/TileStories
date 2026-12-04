@@ -18,22 +18,20 @@
 #ph.strips-whole .el-car .fr,#ph.strips-whole .hstrip > *{flex-basis:100%!important}
 
 /* round V1b: the Screen ‖ Wall toggle (card/chrome.js cardWhereHtml), one control both ways: on the card's header between X and ⌄, on the
-   Mini and on the card on the wall; a light-glass pill (30 §3.5), the place it shows now pressed (its ground the ink, its words light: the
-   state never by colour alone, aria-pressed and the fill). Unity: a SegmentedView of two IconButtonViews (Native) */
+   Mini and on the card on the wall; a light-glass pill (30 §3.5), the place it shows now pressed (round V1e, softer: a denser glass chip
+   with a fitted shadow, its words bolder; the state never by colour alone, aria-pressed, the chip and the weight; Playful keeps the ink fill). Unity: a SegmentedView of two IconButtonViews (Native) */
 .cw-tog{display:inline-flex;align-items:center;gap:var(--ts-space-1);padding:0;border-radius:var(--ts-pill-radius);background:var(--ts-glass-over);
   box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-glass-over-edge),0 var(--ts-space-1) var(--ts-space-3) var(--ts-glass-over-shadow);pointer-events:auto}
 .cw-tog__b{appearance:none;border:0;display:inline-flex;align-items:center;gap:var(--ts-space-1);min-height:var(--ts-touch-target);min-width:var(--ts-touch-target);
-  padding:0 var(--ts-space-3);border-radius:var(--ts-pill-radius);background:var(--ts-clear);color:var(--ts-glass-over-ink);font:700 var(--ts-size-caption)/1 var(--ts-font-body);cursor:pointer;transition:background-color var(--ts-duration-fast) var(--ts-ease)}
+  padding:0 var(--ts-space-3);border-radius:var(--ts-pill-radius);background:var(--ts-clear);color:var(--ts-glass-over-ink);font:500 var(--ts-size-caption)/1 var(--ts-font-body);cursor:pointer;transition:background-color var(--ts-duration-fast) var(--ts-ease)}
 .cw-tog__b .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size)}
-.cw-tog__b--on{background:var(--ts-glass-over-ink);color:var(--ts-glass-over-on)}
-.cw-tog--icons .cw-tog__b{padding:0}
-.cw-tog--icons{box-shadow:none;background:var(--ts-clear)}
-.cw-tog--icons .cw-tog__b--on{background:var(--ts-glass-over-ink);color:var(--ts-glass-over-on)}
+.cw-tog__b--on{background:var(--ts-glass-read);color:var(--ts-glass-over-ink);font-weight:700;box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-glass-over-edge),0 var(--ts-space-1) var(--ts-space-2) var(--ts-glass-over-shadow)}
+.cw-tog:not(.cw-tog--icons){padding:calc(var(--ts-space-1) * .5)}
+.ts-style-playful .cw-tog__b{font-weight:700}.ts-style-playful .cw-tog__b--on{background:var(--ts-glass-over-ink);color:var(--ts-glass-over-on);box-shadow:none}
+/* the icons form: only a wrapper round one icon button (components/buttons.js), no glass of its own */
+.cw-tog.cw-tog--icons{background:var(--ts-clear);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 .ts-style-playful .cw-tog{box-shadow:inset 0 0 0 var(--ts-outline-width) var(--ts-glass-over-edge),var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-glass-over-shadow)}
-/* round V1c: the icons form (the Mini) in Playful: the ring on the button itself, round on its glyph like the Mini's X and ⌃ (the pill's ring sat
-   off its glyph) */
-.ts-style-playful .cw-tog--icons{box-shadow:none}
-.ts-style-playful .cw-tog--icons .cw-tog__b{width:var(--ts-icon-button-m);height:var(--ts-icon-button-m);min-height:0;min-width:0;justify-content:center;box-shadow:inset 0 0 0 var(--ts-outline-width) var(--ts-outline)}
+.ts-style-playful .cw-tog.cw-tog--icons{box-shadow:none}
 .ts-topbar--over-media .ts-topbar__mid{display:flex;justify-content:center}
 /* the card's header over the hero sits a step under the sheet's grabber (the toggle in the middle met its line) */
 .scr > .ts-topbar--over-media .ts-topbar__bar{translate:0 var(--ts-handle-height)}

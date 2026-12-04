@@ -10,8 +10,10 @@ function pointName(){var h=document.querySelector("#scr .hero h2");return h?h.te
 /* ----- pause and resume: the tour stops and goes on; its voice is the voice service's (services/voice.js: an audio pauses and plays on,
    the device voice stops at its word and speaks on from it). pauseTour and resumeTour: a feature may answer for them (the latest first) ----- */
 function pauseTour(){if(firstAnswer("pauseTour.answer")===undefined)pauseNow()}
-function pauseNow(){if(!G.on)return;G.paused=true;voicePause();renderGuide()}
-function resumeTour(){if(firstAnswer("resumeTour.answer")!==undefined||!G.on)return;G.paused=false;G.askOpen=false;
+/* round V1e: outside a tour the same pause holds the guide's line said now (an answer, a remark: services/voice.js voiceTalking) */
+on("say.before",function(){if(!G.on)G.paused=false});
+function pauseNow(){if(!G.on){if(!voiceTalking())return;G.paused=true;voicePause();emit("guide.paused",true);return}G.paused=true;voicePause();renderGuide()}
+function resumeTour(){if(firstAnswer("resumeTour.answer")!==undefined)return;if(!G.on){if(!G.paused)return;G.paused=false;voiceResume();emit("guide.paused",false);return}G.paused=false;G.askOpen=false;
   if(voiceResume()){renderGuide();return}
   if(!G.utter&&!G.timer&&!G.waiting)runStep();renderGuide()}
 

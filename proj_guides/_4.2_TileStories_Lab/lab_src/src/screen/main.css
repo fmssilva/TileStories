@@ -11,9 +11,6 @@
 .mn-tbtns .ts-ibtn{min-width:var(--ts-touch-target);min-height:var(--ts-touch-target)}
 /* the search pill over the camera: the light glass (30 §3.5), its rim and fitted shadow, in both modes */
 .mainc .mn-search .fd-box.ts-panel.ts-panel{--ts-ink:var(--ts-glass-over-ink);--ts-ink-2:var(--ts-glass-over-ink);background:var(--ts-glass-over);color:var(--ts-glass-over-ink);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-glass-over-edge),0 var(--ts-space-1) var(--ts-space-3) var(--ts-glass-over-shadow)}
-/* Lab only (the V1b prints, LAB.topForm): B, the top row pushed to the trailing side; R, a landscape phone's row at the top right */
-.ph.lab-top-b.ts-fmt-phone-p .mn-top{left:calc(var(--ts-touch-target) * 2)}
-.ph.lab-top-r.ts-fmt-phone-l .mn-top{left:auto;right:calc(var(--ts-navbar-height) * 1px + var(--ts-space-3) * 3 + var(--ts-safe-right))}
 /* the mini-map: a framed thumbnail in the bottom corner (top: under the search), the camera's window bright on a shaded picture */
 .mn-map{position:absolute;right:var(--ts-space-4);bottom:calc(var(--ts-navbar-height) * 1px + var(--ts-space-5));width:calc(var(--ts-touch-target) * 3);padding:var(--ts-space-1);border:var(--ts-line-width) solid var(--ts-app-glass-edge);border-radius:var(--ts-radius-m);background:var(--ts-app-glass);cursor:pointer;appearance:none}
 .mn-map.top{bottom:auto;top:calc(var(--ts-touch-target) * 2 + var(--ts-space-4))}
@@ -32,7 +29,7 @@
 .mn-bar .ts-navbar--fill-glass{--ts-ink:var(--ts-glass-over-ink);--ts-ink-2:var(--ts-glass-over-ink);background:var(--ts-glass-over);color:var(--ts-glass-over-ink);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-glass-over-edge),0 var(--ts-space-1) var(--ts-space-4) var(--ts-glass-over-shadow)}
 /* the forms (MAIN_BAR_LOOK.form). Split dock: a narrower pill, the AI button raised over its middle in a glow that breathes (stopped by a
    touch, Reduce Motion, Calm) and its press answered (scale and the haptic tick, phone/feedback.js) */
-.ph:not(.ts-fmt-phone-l) .mn-bar--dock .ts-navbar:not(.ts-navbar--shape-full){left:50%;right:auto;width:min(calc(100% - var(--ts-space-3) * 2),calc(var(--ts-touch-target) * 6.5));translate:-50% 0}
+.ph:not(.ts-fmt-phone-l) .mn-bar--dock .ts-navbar:not(.ts-navbar--shape-full),.ph.ts-fmt-phone-l.ts-landbar-foot .mn-bar--dock .ts-navbar:not(.ts-navbar--shape-full){left:50%;right:auto;width:min(calc(100% - var(--ts-space-3) * 2),calc(var(--ts-touch-target) * 6.5));translate:-50% 0}
 .ph.mainbar.bar-dock .gbtn-wrap.onwall .gbtn.gbtn:not(.gbtn--open){box-shadow:0 0 0 calc(var(--ts-line-width) * 3) var(--ts-glass-over),0 0 var(--ts-space-4) var(--ts-space-1) var(--ts-accent);animation:barOrb var(--ts-duration-pulse) ease-in-out infinite}
 @keyframes barOrb{0%,100%{scale:1}50%{scale:1.06}}   /* tween: NavBarView AI orb breath (scale; the glow sprite's alpha) */
 .ph.ts-motion-reduced.bar-dock .gbtn-wrap.onwall .gbtn.gbtn,.ph.ts-motion-calm.bar-dock .gbtn-wrap.onwall .gbtn.gbtn,.ph.bar-dock .gbtn-wrap.onwall .gbtn.gbtn:active{animation:none}

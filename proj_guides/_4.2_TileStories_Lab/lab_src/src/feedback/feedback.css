@@ -85,7 +85,8 @@
 .ph.ts-fmt-wide .fb-consent__gs,.ph.ts-fmt-land .fb-consent__gs{grid-template-columns:1fr 1fr}
 .fb-consent__g{display:flex;flex-direction:column;gap:var(--ts-space-2);min-width:0}
 .fb-consent__g .fb-consent__lines{margin:0;gap:var(--ts-space-2)}
-.fb-consent__g--yes .ts-type--eyebrow{color:var(--ts-positive)}
+/* round V1e: the list's eyebrow in the ink (the positive green read 4.0:1 over the entry's veil on the photo); the ✓ discs keep the green */
+.fb-consent__g--yes .ts-type--eyebrow{color:var(--ts-ink)}
 .fb-page .fb-consent__g--no .ts-type--eyebrow{color:var(--ts-ink-2)}
 .fb-consent__g--yes .fb-consent__ic{background:var(--ts-positive);color:var(--ts-on-positive)}
 .fb-consent__g--no .fb-consent__ic{background:var(--ts-tonal);color:var(--ts-ink-2)}

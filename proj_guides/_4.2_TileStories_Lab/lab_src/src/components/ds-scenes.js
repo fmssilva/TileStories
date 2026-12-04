@@ -50,8 +50,14 @@ var DS_MORE_STEPS=[["notice",function(){tapClose();goScreen("main",{stop:"closed
   ["full",function(){LAB.phone.net=null;ui.net={state:null,shown:"",at:0,sent:0};netPaint();sheetTo("full");renderPhone(false)}]];
 /* ----- the contrast on what is drawn (round L1c addendum A, B: the wall may be outdoors) ----- */
 // Hide every word and icon of the phone (on), so a capture shows only what lies behind them; off puts them back
-function dsInkHide(on){var st=document.getElementById("ds-inkhide");LAB.inkHide=!!on;if(typeof worldKick==="function")worldKick();if(!on){if(st)st.remove();return}if(st)return;st=document.createElement("style");st.id="ds-inkhide";
+function dsInkHide(on){var st=document.getElementById("ds-inkhide");LAB.inkHide=!!on;if(typeof worldKick==="function")worldKick();if(!on){dsInkFlat(false);if(st)st.remove();return}if(st)return;st=document.createElement("style");st.id="ds-inkhide";
   st.textContent="#ph *{color:var(--ts-clear)!important;-webkit-text-fill-color:var(--ts-clear)!important;text-shadow:none!important;-webkit-text-stroke:0!important;caret-color:var(--ts-clear)!important}#ph *::placeholder,#ph *::before,#ph *::after{color:var(--ts-clear)!important;-webkit-text-fill-color:var(--ts-clear)!important}#ph svg.ts-icon{visibility:hidden!important}";document.head.appendChild(st)}
+/* round V1e: the Lab's world-space stand-in (world/on-tap.js tapDepth: each piece's translateZ under the plane's perspective) is drawn away
+   from its layout box, so a part's box missed its own pixels (On tap's Media icon read its disc's outline: 1.17:1). The measure takes the
+   pieces flat (Unity: a World Space UIDocument per piece, the AR camera's projection; the words keep their own plate either way); dsInkHide(false)
+   puts the depth back */
+function dsInkFlat(on){if(!on){ph.querySelectorAll("[data-ink-t]").forEach(function(e){e.style.transform=e.dataset.inkT;delete e.dataset.inkT});return}
+  ph.querySelectorAll(".tap-plane, .tap-plane *").forEach(function(e){var t=e.style.transform;if(!t||!/translateZ|perspective/.test(t))return;e.dataset.inkT=t;e.style.transform=t.replace(/(translateZ|perspective)\([^)]*\)/g,"").trim()})}
 // Whether a part shows on the phone now: drawn, not hidden by an ancestor, on the phone, and on top at its middle
 function dsInkShown(el,r){if(!r.width||!r.height)return false;var pr=ph.getBoundingClientRect();if(r.right<pr.left+1||r.left>pr.right-1||r.bottom<pr.top+1||r.top>pr.bottom-1)return false;
   /* round V1c: an icon's own aria-hidden (uiIcon marks every glyph so) is no reason: its parents decide (an aria-hidden layer is decoration) */
@@ -70,7 +76,7 @@ function dsInkClip(el,r){var l=r.left,t=r.top,R=r.right,b=r.bottom;for(var e=el;
     var q=e.getBoundingClientRect();l=Math.max(l,q.left);t=Math.max(t,q.top);R=Math.min(R,q.right);b=Math.min(b,q.bottom)}
   return R-l<1||b-t<1?null:{left:l,top:t,right:R,bottom:b,width:R-l,height:b-t}}
 // Every visible word and icon: {what, kind (text | large | icon), ink, box (page px, relative to the phone)}
-function dsInkParts(){var out=[],pr=ph.getBoundingClientRect(),tw=document.createTreeWalker(ph,NodeFilter.SHOW_TEXT),n,box=function(r){return{x:r.left-pr.left,y:r.top-pr.top,w:r.width,h:r.height}};
+function dsInkParts(){dsInkFlat(true);var out=[],pr=ph.getBoundingClientRect(),tw=document.createTreeWalker(ph,NodeFilter.SHOW_TEXT),n,box=function(r){return{x:r.left-pr.left,y:r.top-pr.top,w:r.width,h:r.height}};
   /* round V1b: each line's own box (a wrapped, centred text's union box reached past its round balloon onto the outline: 1.00:1) */
   while((n=tw.nextNode())){if(!n.nodeValue.trim())continue;var el=n.parentElement;if(!el||el.closest("svg,style,script,.tap-morph,.hapring"))continue;var rg=document.createRange();rg.selectNodeContents(n);
     var cs=getComputedStyle(el),fs=parseFloat(cs.fontSize),big=fs>=24||fs>=18.66&&+cs.fontWeight>=700;

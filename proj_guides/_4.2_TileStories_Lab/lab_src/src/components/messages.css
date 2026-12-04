@@ -62,6 +62,21 @@ button.ts-message--system{cursor:pointer}
 .ts-message--system.ts-message--stack .ts-message__acts{justify-content:flex-end}
 .ts-message--system.ts-message--stack .ts-message__acts .ts-btn{flex:0 0 auto}
 
+/* round V1e: a notice's choice of two (pick: the tonal secondary, the positive primary) and its × (close). Stacked: the grey choice across
+   the notice, the main one under it at the trailing end; One row: both under the words, grey leading, main trailing. The × a 44 px target
+   at the words' end. Unity: ToastView's pick row (two ButtonViews) and close (IconButtonView plain): Native */
+.ts-message--pick{flex-wrap:wrap;align-items:flex-start}
+.ts-message--pick > .ts-message__icon{margin-top:calc(var(--ts-space-1) * .5)}
+.ts-message__pick{flex:1 1 100%;display:flex;flex-direction:column;align-items:stretch;gap:var(--ts-space-2)}
+.ts-message__pick .ts-btn--positive{align-self:flex-end}
+.ts-message--choice-row .ts-message__pick{flex-direction:row;align-items:stretch;justify-content:space-between}
+.ts-message--choice-row .ts-message__pick .ts-btn--tonal{flex:1 1 auto}
+.ts-message--choice-row .ts-message__pick .ts-btn--positive{flex:0 0 auto;align-self:stretch}
+.ts-message__x{appearance:none;flex:none;display:grid;place-items:center;width:var(--ts-touch-target);height:var(--ts-touch-target);margin:calc(var(--ts-space-2) * -1) calc(var(--ts-space-2) * -1) calc(var(--ts-space-2) * -1) 0;
+  padding:0;border:0;border-radius:var(--ts-radius-round);background:var(--ts-clear);color:var(--ts-ink);cursor:pointer}
+.ts-message__x .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size)}
+.ts-message--system .ts-message__x{color:var(--ts-system-ink)}
+
 /* ----- Badge and tag ----- */
 .ts-badge{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--ts-space-1);padding:var(--ts-space-1) var(--ts-space-2);border-radius:var(--ts-chip-radius);
   border:var(--ts-outline-width) solid var(--ts-outline);font:700 var(--ts-size-eyebrow)/1 var(--ts-font-body);white-space:nowrap}

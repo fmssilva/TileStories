@@ -17,7 +17,10 @@ D.app.main={minimap:{at:"lost",dots:true,city:"second"},near:"search",
   buttons:{items:[{action:"explore",icon:"list",word:"explore_open"},{action:"menu",icon:"sparkles",word:"main_bar_guide"},{action:"you",icon:"user",word:"main_bar_you"}]},hints:{tracking:true},zoom:{buttons:false},noAR:"flat",noCam:"flat",
   /* round V1b: the top buttons after the search, apart from it (an item list over the same action registry as the bar: the gear opens
      Settings, the AR button its panel, world/ar-states.js); App › 1.3.4 › Top buttons. Unity: TopButtonsConfig (an ItemList), IconButtonViews */
-  top:{items:[{action:"settings",icon:"gear",word:"main_bar_settings"},{action:"arstatus",icon:"ar",word:"ar_btn"}]}};
+  top:{items:[{action:"settings",icon:"gear",word:"main_bar_settings"},{action:"arstatus",icon:"ar",word:"ar_btn"}]},
+  /* round V1e: a phone held sideways: the bar a rail at the trailing side (the height is the scarce side) or a bar at the foot, centred at
+     the format's max width (App › 1.3.4 › Action bar › A phone held sideways). Unity: FormatRule's class ts-landbar-foot on the root */
+  landBar:"rail"};
 var MAIN_TOP_MAX=3;
 /* the action bar's look (M2, 2026-12-01; EDITOR_INDEX 1.2's "The action bar's look"): design cells (Style · Mode), each style's own value
    what an empty cell shows; edited in place on 1.3 › Main AR screen › Action bar (a reference row on 1.2). No current tab: the bar opens a
@@ -71,7 +74,7 @@ function mainHint(){return sysNotice("main.hint","top","","")}
 function mainZoom(){if(!D.app.main.zoom.buttons)return"";return'<div class="mn-zoom">'+compHtml("iconButton",{icon:"add",aria:TXT("main_zoom_in"),attrs:' data-main="zin"'})+compHtml("iconButton",{icon:"minus",aria:TXT("main_zoom_out"),attrs:' data-main="zout"'})+'</div>'}
 /* the bar in its form: tabs adds the wall as the first tab, chosen (the visitor is on it) */
 function mainBar(){var its=mainBarItems();if(its.length<2)return"";var form=pv("D.app.main.bar.form")||"dock",tabs=form==="tabs",items=its.map(function(it){var a=ACTION[it.action];return{id:it.action,label:TXT(it.word||a.word),icon:it.action==="menu"?"":uiIcon(it.icon||a.icon),colour:"ink"}});
-  if(tabs)items.unshift({id:"wall",label:TXT("main_bar_wall"),icon:uiIcon("frame"),colour:"ink",on:true});
+  if(tabs)items.unshift({id:"wall",label:TXT("main_bar_wall"),icon:uiIcon("onWall"),colour:"ink",on:true});
   return'<div class="mn-bar mn-bar--'+form+'">'+compHtml("navBar",{fill:pv("D.app.main.bar.fill"),indicator:tabs?"pill":"none",chosenIcon:"plain",chosenColour:"ink",iconColour:"neutral",labels:pv("D.app.main.bar.labels"),shape:pv("D.app.main.bar.shape"),items:items})+'</div>'}
 /* the top buttons shown (round V1b): on, registered, the first MAIN_TOP_MAX; an action on the bar too shows once, on the bar */
 function mainTopItems(){var bar=mainBarKeys();return(pv("D.app.main.top.items")||[]).filter(function(it){return it&&it.on!==false&&ACTION[it.action]&&bar.indexOf(it.action)<0}).slice(0,MAIN_TOP_MAX)}
@@ -82,7 +85,7 @@ function mainTopBtns(){var its=mainTopItems();if(!its.length)return"";return'<di
 function mainChrome(){return'<div class="mainc" data-items="'+mainBarItems().length+'"><div class="mn-top">'+mainSearch()+mainTopBtns()+arPanelHtml()+'</div>'+mainMinimap()+mainZoom()+pointersHtml()+mainBar()+'</div>'}
 /* the chrome drawn again: an open search keeps its field and its words (world/find.js findHold) */
 function mainPaint(){findHold(mainDraw)}
-function mainDraw(){var o=ph.querySelector(".mainc");if(o)o.remove();ph.classList.toggle("mainbar",mainBarHasGuide());ph.classList.toggle("bar-dock",mainBarHasGuide()&&(pv("D.app.main.bar.form")||"dock")==="dock");ph.classList.toggle("on-scene",LAB.screen==="scene"&&ui.view==="main");
+function mainDraw(){var o=ph.querySelector(".mainc");if(o)o.remove();ph.classList.toggle("ts-landbar-foot",D.app.main.landBar==="foot");ph.classList.toggle("mainbar",mainBarHasGuide());ph.classList.toggle("bar-dock",mainBarHasGuide()&&(pv("D.app.main.bar.form")||"dock")==="dock");ph.classList.toggle("on-scene",LAB.screen==="scene"&&ui.view==="main");
   /* a tour on the wall keeps only the pointers (call 113 c: dimmed like the markers, under the balloon; world/world-tour.js answers) */
   /* (the Time round: the pointers belong to the main screen; another screen over the wall, Explore, You, never shows them) */
   mainHint();var only=ui.view==="main"&&!mainOn()&&firstAnswer("main.pointersOnly")===true;if(!mainOn()&&!only)return;

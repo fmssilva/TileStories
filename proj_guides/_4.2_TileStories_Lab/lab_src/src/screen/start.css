@@ -56,6 +56,8 @@
 .ts-style-playful .ent-figure > .ent-hill{display:block;left:-18%;right:-18%;top:calc(var(--ent-band) - var(--ts-touch-target));bottom:0;border:var(--ts-outline-width) solid var(--ts-outline);border-radius:50% 50% 0 0 / calc(var(--ts-touch-target) * 2) calc(var(--ts-touch-target) * 2) 0 0   /* unity: sprite (a hill: an ellipse's top) */}
 .ts-style-playful .ent-figure > .ent-hill--back{background:var(--ts-accent);rotate:-3deg;translate:-3% calc(-1 * var(--ts-space-4))}
 .ts-style-playful .ent-figure > .ent-hill--front{background:var(--ts-sheet-open)}
+/* round V1e: a page of words reaches the veil's full density above its first words (its eyebrow read 3.8:1 in dark mode over the photo) */
+.fb-page.ent-words,.onb.ent-words{--ent-band:14%}
 /* a landscape phone: the words fill the height, so the picture stays faint all the way; a figure page keeps a shorter band */
 .ph.ts-fmt-phone-l .ent-words{--ent-a0:82%}
 /* Choose: the welcome, the quick icons, each question a section; Let's go and Skip in the pages' foot (guidance/present.css) */

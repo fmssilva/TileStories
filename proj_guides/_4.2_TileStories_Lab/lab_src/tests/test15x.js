@@ -1,25 +1,31 @@
 // test15x (Playwright + the installed Edge, about 3 min): node tests/test15x.js -> PASS/FAIL per check. Round V1b (the wall screen and the card,
 // redesigned): by real taps where the visitor taps.
 // [top]    the wall's top row: the search, then the gear and the AR button apart from it; the gear opens the same Settings as You's row; the
-//          row on the action bar's grid (its side margins in a phone held up; centred at the bar's width on a tablet held up; a cluster at
-//          the top right on a tablet held sideways); an action already on the bar is not repeated at the top.
-// [ar]     the AR button in every state: the dot's status and the glyph (never colour alone); the state's words come out of the button
+//          row on the action bar's grid (its side margins in a phone held up; round V1e: centred at the bar's max width on a tablet and in
+//          landscape, the search stretched, the row and the bar the same width; a phone's rail: centred in the room beside it; A phone held
+//          sideways: Bar at the foot, the bar centred at the max width); an action already on the bar is not repeated at the top.
+// [ar]     the AR button in every state: the dot's status, the icon always the AR cube (round V1e); the state's words come out of the button
 //          (the panel's transform-origin inside the button's box) and fold back into it after AR_RULES.fold_s (the dot stays); a tap
-//          opens the good session's panel; Use the wall's photo -> the flat wall (dot off), Back to AR -> finding the wall again.
+//          opens the good session's panel; Use the wall's photo -> the flat wall (dot off), Back to AR -> finding the wall again. Round V1e:
+//          a trouble state's notice offers the grey Visit with the wall photo, no AR across it and Keep AR on (positive) under it, and a ×;
+//          Keep AR on and × fold it (AR stays on); Pointed away only the ×, The camera off Turn on and the ×; the row Offer the wall's photo
+//          Off: the × alone; the photo choice is the flat wall.
 // [glass]  every word and icon on the round's pieces over pictures (the top row, the bar, the card header over the hero, the Mini, the
 //          card on the wall) measured on what is drawn (components/ds-scenes.js dsInkMeasure, the worst pixel), the 4 looks on a shaded wall
 //          (dark pixels: the worst under dark ink) and Premium light on a sunlit one: words 4.5:1, icons and large words 3:1.
 // [card]   the card's header in its order (X left, the Screen ‖ Wall toggle, ⌄ right); ⌄ minimises it: the Mini above the bar, the wall's
 //          top row and bar back, the guide talking on, its dock giving the slot; ⌃ opens it at Half; X closes it and stops the guide (its
 //          toast offers Continue); Wall: a tour moves to the wall at its step, a story becomes the card on the wall (Panel; Fan: a tap on a
-//          part behind brings it forward); Screen brings the card back.
+//          part behind brings it forward); Screen brings the card back. Round V1e: the toggle's icons onScreen ‖ onWall (the Mini's one alone,
+//          the Tab bar's Wall the same onWall); the Mini shows Pause while the guide says a line outside a tour, Pause holds it, Play goes on.
 // [azu]    the console's v1b_azu_drag (a real pointer drag): Azu at the edge, kept after a redraw; Settings › The guide › Azu's place.
 // [rows]   each new Editor row changes the phone: Top buttons (AR off), Action bar › Form (tabs), Screen and wall toggle (hidden),
 //          The card on the wall (fan), Where a story opens (wall), The visitor may move Azu (off).
 // MUTATE=1: the gear opens nothing, Too dark shows a green dot, X keeps the guide talking, the glass transparent, Azu cannot be moved:
-//   [top], [ar], [card], [glass], [azu] go red.
+//   [top], [ar], [card], [glass], [azu] go red. MUTATE=v1e: the top row back at the leading edge in landscape, the notices without their
+//   choice and ×, the Mini's Pause only in a tour: [top], [ar], [card] go red.
 const { chromium, labUrl } = require('./pw');
-const MUT = !!process.env.MUTATE;
+const MUT = !!process.env.MUTATE && process.env.MUTATE !== 'v1e', MUTE = process.env.MUTATE === 'v1e';
 (async () => {
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined && !cond ? '  ' + JSON.stringify(info).slice(0, 1600) : '')); };
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' });
@@ -35,9 +41,13 @@ const MUT = !!process.env.MUTATE;
   const tap = async sel => { const l = p.locator(sel + ' >> visible=true').first(); try { await l.click({ timeout: 8000 }) } catch (e) { throw new Error('tap ' + sel + ': ' + String(e.message).slice(0, 160)) } await W(350) };
   const scene = id => J(`Promise.resolve((function(){var s=AGSCENES.filter(function(x){return x.id==="${id}"})[0];s.setup();return s.act()})()).then(function(r){return[r[0],r[1],r[2]]})`);
   if (MUT) {
-    await R('ACTION.settings.run=function(){return true};AR_DOT.dark=["ok","ar"];cardCloseStop=function(){sheetTo("closed");renderPhone(false)};D.guide.azuDrag=false;' +
+    await R('ACTION.settings.run=function(){return true};AR_DOT.dark="ok";cardCloseStop=function(){sheetTo("closed");renderPhone(false)};D.guide.azuDrag=false;' +
       'var st=document.createElement("style");st.textContent=".ts-app,.ts-app *{--ts-glass-over:rgba(0,0,0,0)!important}";document.head.appendChild(st);""');
     console.log('MUTATION: the gear opens nothing, Too dark green, X keeps the guide, the glass transparent, Azu fixed');
+  }
+  if (MUTE) {
+    await R('var st=document.createElement("style");st.textContent=".ph.ts-fmt-land .mn-top,.ph.ts-fmt-tablet-p .mn-top{left:16px!important;translate:none!important;width:auto!important;right:auto!important}";document.head.appendChild(st);arPick=function(){return null};arCloseP=function(){return null};miniTalks=function(){return G.on};""');
+    console.log('MUTATION (V1e): the top row at the leading edge, no choice and no x on the notices, Pause only in a tour');
   }
   await R('P.profile.motion="full";emit("profileChanged","t15x");""');
 
@@ -52,14 +62,23 @@ const MUT = !!process.env.MUTATE;
   await tap('#ph [data-yousec="settings"] [data-you="settings"], #ph [data-you="settings"]');
   const you = await J('({open:overlayOn("settings"),panel:!!ph.querySelector(".vset")})');
   const grid = {};
-  for (const dv of ['tablet_p', 'tablet_l']) { await R(base(dv) + '""'); await W(300);
-    grid[dv] = await J('(function(){var t=ph.querySelector(".mn-top").getBoundingClientRect(),n=ph.querySelector(".mn-bar .ts-navbar").getBoundingClientRect(),q=ph.getBoundingClientRect();return{l:Math.round(t.left-q.left),r:Math.round(q.right-t.right),nl:Math.round(n.left-q.left),nr:Math.round(q.right-n.right),w:Math.round(q.width)}})()') }
+  // round V1e: centred at the bar's max width, the search stretched (the row and the bar one width); a phone's rail: centred beside it; Bar at the foot
+  const GEO = '(function(){var k=ph.getBoundingClientRect().width/ph.offsetWidth,t=phRect(ph.querySelector(".mn-top")),s=phRect(ph.querySelector(".mn-search")),bt=phRect(ph.querySelector(".mn-tbtns")),n=phRect(ph.querySelector(".mn-bar .ts-navbar")),W=ph.offsetWidth,mx=parseFloat(getComputedStyle(ph).getPropertyValue("--ts-fmt-bar-max"));' +
+    'return{l:Math.round(t.l),r:Math.round(W-t.l-t.w),w:Math.round(t.w),nl:Math.round(n.l),nr:Math.round(W-n.l-n.w),nw:Math.round(n.w),nh:Math.round(n.h),W:W,max:mx,sl:parseFloat(themeVar("--ts-safe-left"))||0,s3:parseFloat(themeVar("--ts-space-3")),av:W-2*parseFloat(themeVar("--ts-space-4"))-(parseFloat(themeVar("--ts-safe-left"))||0)-(parseFloat(themeVar("--ts-safe-right"))||0),fill:Math.round(s.w+bt.w+parseFloat(themeVar("--ts-space-2"))-t.w)}})()';
+  // the bar's width is the Glass pill's (the Split dock is a narrower pill by design)
+  const PILL = 'D.app.main.bar.form=scopeFull("D.app.main.bar.form",function(){return"pill"});renderPhone(false);';
+  for (const dv of ['tablet_p', 'tablet_l', 'phone_l']) { await R(base(dv) + PILL + '""'); await W(300); grid[dv] = await J(GEO) }
+  await R(base('phone_l') + PILL + 'D.app.main.landBar="foot";renderPhone(false);""'); await W(300); grid.foot = await J(GEO);
+  await R('D.app.main.landBar="rail";D.app.main.bar.form=scopeFull("D.app.main.bar.form",function(c){return"dock"});renderPhone(false);""');
+  const centred = g => g && Math.abs(g.l - g.r) <= 1 && Math.abs(g.w - Math.min(g.max, g.av)) <= 1 && Math.abs(g.fill) <= 2;
   await R(base('phone_p') + 'D.app.main.buttons.items.push({action:"settings",icon:"gear",word:"main_bar_settings"});renderPhone(false);""');
   const once = await J('[].map.call(ph.querySelectorAll(".mn-tbtns [data-maintop]"),function(e){return e.dataset.maintop})');
   await R('D.app.main.buttons.items.pop();renderPhone(false);""');
-  ok('[top] the search, then the gear and the AR button apart from it, on the bar\'s side margins; the gear opens the same Settings as You\'s row; a tablet held up centres it at the bar\'s width, held sideways a cluster at the top right; an action on the bar shows only there',
+  ok('[top] the search, then the gear and the AR button apart from it, on the bar\'s side margins; the gear opens the same Settings as You\'s row; round V1e: in landscape and on a tablet centred at the bar\'s max width with the search stretched (the row and the bar one width), a phone\'s rail beside it, Bar at the foot centred; an action on the bar shows only there',
     row.btns.join() === 'settings,btn' && row.after && Math.abs(row.l - row.m) <= 1 && Math.abs(row.r - row.m) <= 1 && gear.open && gear.panel && you.open && you.panel &&
-    Math.abs(grid.tablet_p.l - grid.tablet_p.r) <= 1 && grid.tablet_l.r < grid.tablet_l.l && once.indexOf('settings') < 0, { row, gear, you, grid, once });
+    centred(grid.tablet_p) && centred(grid.tablet_l) && Math.abs(grid.tablet_l.w - grid.tablet_l.nw) <= 1 && Math.abs(grid.tablet_l.l - grid.tablet_l.nl) <= 1 &&
+    grid.phone_l.nh > grid.phone_l.nw && Math.abs(grid.phone_l.l + grid.phone_l.w / 2 - (grid.phone_l.nl - grid.phone_l.s3 + grid.phone_l.sl) / 2) <= 2 && grid.phone_l.l + grid.phone_l.w < grid.phone_l.nl && Math.abs(grid.phone_l.fill) <= 2 &&
+    grid.foot.nw > grid.foot.nh && Math.abs(grid.foot.nl - grid.foot.nr) <= 1 && Math.abs(grid.foot.nw - grid.foot.max) <= 1 && once.indexOf('settings') < 0, { row, gear, you, grid, once });
   tsec('top');
 
   // ---------- [ar] ----------
@@ -82,7 +101,29 @@ const MUT = !!process.env.MUTATE;
   const flat = await J('({id:arNow(),flat:ph.classList.contains("flatwall"),dot:(ph.querySelector(\'[data-ar="btn"] .ts-ibtn__dot\')||{}).className})');
   await tap('#ph [data-ar="btn"]'); await tap('#ph .ar-pop [data-ar="live"]');
   const live = await J('({id:arNow(),off:P.prefs.arOff})');
-  await R('AR_RULES.fold_s=5;""');
+  // round V1e: the icon stays the AR cube; the notices' choice and x
+  await R('window.uiIconInner=function(k){var d=document.createElement("div");d.innerHTML=uiIcon(k);return d.firstChild.innerHTML};""');
+  const icons = await J('(function(){var o={};["tracking","finding","dark","nowall","camoff"].forEach(function(d){LAB.ar.dev=d;LAB.ar.t0=-1e9;renderPhone(false);o[d]=ph.querySelector(\'[data-ar="btn"] .ts-ibtn__disc > svg\').innerHTML===uiIconInner("ar")});LAB.ar.dev="tracking";renderPhone(false);return o})()');
+  const NOT = '(function(){var p=ph.querySelector(".ar-pop:not(.ar-pop--out)");if(!p)return null;var ph_=p.querySelector(\'[data-ar="photo"]\'),kp=p.querySelector(\'[data-ar="keep"]\'),x=p.querySelector(\'[data-ar="x"]\'),t=p.querySelector(".ts-message__text");' +
+    'var R=function(e){return e?phRect(e):null},a=R(ph_),b=R(kp),tr=R(t);return{photo:!!ph_&&/ts-btn--tonal/.test(ph_.className),keep:!!kp&&/ts-btn--positive/.test(kp.className),x:!!x,on:!!p.querySelector(\'[data-ar="on"]\'),' +
+    'below:!!(a&&tr&&a.t>=tr.t+tr.h-1),across:!!(a&&tr)&&a.w>=tr.w,keepUnder:!!(a&&b)&&b.t>=a.t+a.h-1&&b.l+b.w>=a.l+a.w-1,row:!!(a&&b)&&Math.abs(a.t-b.t)<=2&&b.l>=a.l+a.w-1}})()';
+  const nt = {};
+  await R(base('phone_p') + 'AR_RULES.fold_s=60;D.app.components.message.choice="stack";arSet("dark");""'); await W(500); nt.stack = await J(NOT);
+  await R(base('phone_p') + 'AR_RULES.fold_s=60;D.app.components.message.choice="row";arSet("dark");""'); await W(500); nt.dark = await J(NOT);
+  if (nt.dark && nt.dark.keep) { await tap('#ph .ar-pop [data-ar="keep"]'); await W(500) } nt.kept = await J('({pop:!!ph.querySelector(".ar-pop:not(.ar-pop--out)"),off:!!P.prefs.arOff,dev:LAB.ar.dev})');
+  await R('renderPhone(false);""'); await W(200); nt.stays = await J('!!ph.querySelector(".ar-pop:not(.ar-pop--out)")');
+  await R(base('phone_p') + 'AR_RULES.fold_s=60;camTurn(70,0,0);renderPhone(false);""'); await W(500); nt.away = await J(NOT);
+  if (nt.away && nt.away.x) { await tap('#ph .ar-pop [data-ar="x"]'); await W(500) } nt.awayX = await J('!!ph.querySelector(".ar-pop:not(.ar-pop--out)")');
+  await R(base('phone_p') + 'AR_RULES.fold_s=60;arSet("camoff");""'); await W(500); nt.camoff = await J(NOT);
+  await R(base('phone_p') + 'AR_RULES.fold_s=60;D.app.main.arPanel.photo=false;arSet("dark");""'); await W(500); nt.rowOff = await J(NOT); await R('D.app.main.arPanel.photo=true;""');
+  await R(base('phone_p') + 'AR_RULES.fold_s=60;arSet("dark");""'); await W(500); if (await J(`!!ph.querySelector('.ar-pop [data-ar="photo"]')`)) { await tap('#ph .ar-pop [data-ar="photo"]'); await W(300) }
+  nt.photo = await J('({id:arNow(),off:P.prefs.arOff,flat:ph.classList.contains("flatwall")})');
+  const ntOk = !!nt.dark && nt.dark.photo && nt.dark.keep && nt.dark.x && nt.dark.below && nt.dark.row && !!nt.stack && nt.stack.across && nt.stack.keepUnder && !nt.kept.pop && !nt.kept.off && nt.kept.dev === 'dark' && !nt.stays &&
+    !!nt.away && nt.away.x && !nt.away.photo && !nt.awayX && !!nt.camoff && nt.camoff.on && nt.camoff.x && !nt.camoff.photo && !!nt.rowOff && nt.rowOff.x && !nt.rowOff.photo && !nt.rowOff.keep &&
+    nt.photo.id === 'flat' && nt.photo.off && nt.photo.flat;
+  await R('AR_RULES.fold_s=5;P.prefs.arOff=false;""');
+  ok('[ar] round V1e: the icon stays the AR cube in every state; a trouble state offers the grey photo choice and Keep AR on under the words, side by side (One row, the default; Stacked: the grey one across, Keep AR on under it), and a x; Keep AR on and x fold it (AR stays on); Pointed away only the x, The camera off Turn on and the x; Offer the wall\'s photo Off: the x alone; the photo choice is the flat wall',
+    Object.values(icons).every(Boolean) && ntOk, { icons, nt });
   ok('[ar] the AR button: each state\'s dot and glyph, the words out of the button (its origin inside it), folded back after their time (the dot stays amber), a tap opens AR is on; Use the wall\'s photo is the flat wall (dot off), Back to AR finds the wall again',
     arBad.length === 0 && !folded.pop && /--limited/.test(folded.dot || '') && okp.pop && okp.photo && flat.id === 'flat' && flat.flat && /--off/.test(flat.dot || '') && live.id !== 'flat' && live.off === false, { arBad, folded, okp, flat, live });
   tsec('ar');
@@ -103,6 +144,9 @@ const MUT = !!process.env.MUTATE;
   await R(base('phone_p') + 'pointOpen("painting");goScreen("main",{stop:"half"});renderPhone(false);""'); await W(400);
   await tap('#ph [data-act="cardmin"]'); await tap('#ph .cmini [data-cmini="open"]');
   const reopen = await J('ui.stop');
+  // round V1e: the toggle's icons; the Tab bar's Wall the same; the Mini's Pause while the guide says a line outside a tour
+  const ICON = k => 'uiIconInner("' + k + '")';
+  const tg = await J('(function(){var s=function(q){var e=ph.querySelector(q);return e?e.querySelector("svg").innerHTML:null};return{head:s(\'.ts-topbar [data-cw="wall"]\')===' + ICON('onWall') + ',headScreen:s(\'.ts-topbar [data-cw="screen"]\')===' + ICON('onScreen') + '}})()');
   await tap('#ph .ts-topbar [data-cw="wall"]'); await W(400);
   const cw = await J('({panel:!!ph.querySelector(".cwall .cw-b--front"),stop:ui.stop,title:(ph.querySelector(".cw-t")||{}).textContent})');
   await R('D.guide.cwForm="fan";cwPaint();""'); await W(300);
@@ -110,6 +154,20 @@ const MUT = !!process.env.MUTATE;
   await tap('#ph .cwall .cw-depth .cw-b'); const fan1 = await J('ui.cw.front');
   await R('D.guide.cwForm="panel";cwPaint();""'); await tap('#ph .cwall [data-cw="screen"]'); await W(400);
   const back = await J('({stop:ui.stop,cw:!!ph.querySelector(".cwall")})');
+  await R(base('phone_p') + 'pointOpen("painting");goScreen("main",{stop:"half"});renderPhone(false);""'); await W(400); await tap('#ph [data-act="cardmin"]'); await W(300);
+  const talk = { idle: await J('({pp:!!ph.querySelector(".cmini [data-g]"),cw:(function(){var e=ph.querySelector(\'.cmini [data-cw="wall"] svg\');return!!e&&e.innerHTML===' + ICON('onWall') + '})()})') };
+  await R('say("The palace stood here until the earthquake of 1755, when the river took most of it away.",function(){},function(){},{kind:"answer"});""'); await W(400);
+  talk.on = await J('({pp:!!ph.querySelector(\'.cmini [data-g="pause"]\'),talks:voiceTalking()})');
+  if (talk.on.pp) { await tap('#ph .cmini [data-g="pause"]'); await W(300) }
+  talk.paused = await J('({paused:G.paused,play:!!ph.querySelector(\'.cmini [data-g="play"]\')})');
+  if (talk.paused.play) { await tap('#ph .cmini [data-g="play"]'); await W(300) }
+  talk.resumed = await J('({paused:G.paused,talks:voiceTalking(),pp:!!ph.querySelector(\'.cmini [data-g="pause"]\')})');
+  await R('stopSpeech();G.timer&&clearTimeout(G.timer);G.timer=null;renderPhone(false);""'); await W(300); talk.after = await J('!!ph.querySelector(".cmini [data-g]")');
+  await R(base('phone_p') + 'D.app.main.bar.form=scopeFull("D.app.main.bar.form",function(){return"tabs"});renderPhone(false);""'); await W(300);
+  tg.tab = await J('(function(){var i=ph.querySelector(\'.mn-bar [data-nav="wall"] svg, .mn-bar .ts-navbar__item svg\');return!!i&&i.innerHTML===' + ICON('onWall') + '})()');
+  await R('D.app.main.bar.form=scopeFull("D.app.main.bar.form",function(c){return"dock"});renderPhone(false);""');
+  ok('[card] round V1e: Screen ‖ Wall draws onScreen ‖ onWall (the Mini its onWall alone, the Tab bar\'s Wall onWall); the Mini shows Pause while the guide says a line outside a tour, Pause holds it (Play), Play goes on; none once it is said',
+    tg.head && tg.headScreen && tg.tab && !talk.idle.pp && talk.idle.cw && talk.on.pp && talk.on.talks && talk.paused.paused && talk.paused.play && !talk.resumed.paused && talk.resumed.pp && !talk.after, { tg, talk });
   ok('[card] the header X · Screen ‖ Wall · ⌄ (no gear); ⌄ the Mini above the bar with the top row and bar back, the guide on, its dock away; Wall moves the tour to the wall, ⌤ back; X closes and stops the guide (Continue offered); ⌃ opens at Half; a story to the wall (Fan: a tap brings a part forward); Screen back at Half',
     order.x < order.t && order.t < order.m && !order.gear && mini.stop === 'peek' && mini.on && mini.mini && mini.top && mini.bar && mini.dock && mini.above && toWall.wt === 'wall' && toWall.stop === 'closed' && toWall.on &&
     backCard.stop === 'half' && closed.stop === 'closed' && !closed.on && closed.toast && reopen === 'half' && cw.panel && cw.stop === 'closed' && fan0.parts >= 3 && fan1 !== fan0.front && back.stop === 'half' && !back.cw,

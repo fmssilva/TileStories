@@ -1,8 +1,10 @@
 // test15y (Playwright + the installed Edge, about 1.5 min): node tests/test15y.js -> PASS/FAIL per check. Round V1c (the developer's notes on
 // V1b): by real taps where the visitor taps.
-// [icons]  AR = the cube in its corner brackets with "AR", 3D = the cube on three axis arrows with "3D": the AR button draws ar, On tap's 3D
+// [icons]  AR = the cube in its corner brackets with "AR", 3D = the cube on three axis arrows with "3D": the AR button draws ar (round V1e: in every state; the state glyphs gone), On tap's 3D
 //          and the 3D viewer's action draw model3d; each AR state its own glyph (never colour alone).
-// [dots]   each status's dot is its --ts-dot-* token (green, orange, red, dark red, grey) and 3:1 on its solid ring.
+// [dots]   each status's dot is its --ts-dot-* token (green, orange, red, dark red, grey) and 3:1 on its solid ring. Round V1e: never colour
+//          alone: ok filled and pulsing, looking half-filled turning, limited half-filled still, lost with ! blinking, error with x, off a
+//          hollow grey ring; still under Reduce Motion and Calm; --ts-status-dot wide, clear of the AR cube's corner bracket.
 // [open]   a button that opens a panel shows it: the AR button with its panel, the AI button with its menu lift and
 //          wear a halo outside them (an accent ring outside a gap), never the outline; closed, they are back.
 // [panel]  a tap on the AR button opens the AR status panel out of it: the state's head, Camera, Tracking, Connection (read from the network
@@ -15,16 +17,18 @@
 // [one-azu] round V1d: one Azu shown in every state (the wall, the Mini, a tour at Half and minimised after 8 redraws, the AR panel, the AI
 //          panel from the button and from him, resting in the AI button).
 // [sheet]  round V1d: with the Mini, Azu's home stands above it (his box clear of it) and comes back once it closes; no wall name
-//          shows under it (a place under it hides its name); a phone held sideways keeps the AI button and Azu with the Mini.
+//          shows under it (a place under it hides its name); a phone held sideways keeps the AI button and Azu with the Mini. Round V1e: no
+//          marker under it either (its touch box), on a phone and a tablet held up.
 // [tabs]   round V1d: the Tab bar: every tab shows its word, the chosen Wall too, in the four formats.
 // [ink]    the contrast checker counts the icons (their own aria-hidden no reason), the empty fields' placeholders and the wall's
 //          labels (the world's canvas lets taps through: asked with taps on for that moment).
 // MUTATE=1: Too dark shows a green dot, the open state the old inset ring, the panel without Connection, the mascot back inside the AI
 //   button's group (the listener keeps its own reference: [azu] stays green, open item), fabLayer leaving the old copies: [dots], [open],
 //   [panel], [mini] go red. Round V1d: the tour's figure shown with the Mini, no bottom sheet seen by Azu's home or the names, the
-//   Wall tab's word hidden: [one-azu], [sheet], [tabs] go red.
+//   Wall tab's word hidden: [one-azu], [sheet], [tabs] go red. MUTATE=v1e: one dot shape for every status, markers drawn under the Mini:
+//   [dots], [sheet] go red.
 const { chromium, labUrl } = require('./pw');
-const MUT = !!process.env.MUTATE;
+const MUT = !!process.env.MUTATE && process.env.MUTATE !== 'v1e', MUTE = process.env.MUTATE === 'v1e';
 (async () => {
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined && !cond ? '  ' + JSON.stringify(info).slice(0, 1400) : '')); };
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' });
@@ -40,17 +44,19 @@ const MUT = !!process.env.MUTATE;
     'clearTimeout(LAB.ar.tm);clearTimeout(LAB.ar.st);LAB.ar.dev="tracking";LAB.ar.lockAt=-1e9;camTurn(0,0,0);deviceTo("' + (dev || 'phone_p') + '");goScreen("main",{stop:"closed"});renderAll(false);';
   const tap = async sel => { const l = p.locator(sel + ' >> visible=true').first(); try { await l.click({ timeout: 8000 }) } catch (e) { throw new Error('tap ' + sel + ': ' + String(e.message).slice(0, 160)) } await W(350) };
   if (MUT) {
-    await R('AR_DOT.dark=["ok","ar"];D.app.main.arPanel.net=false;var st=document.createElement("style");st.textContent=".ts-app .ts-ibtn.ts-ibtn--open .ts-ibtn__disc,.ts-app .gbtn.gbtn--open{translate:none!important;box-shadow:inset 0 0 0 2px var(--ts-accent)!important}";document.head.appendChild(st);' +
+    await R('AR_DOT.dark="ok";D.app.main.arPanel.net=false;var st=document.createElement("style");st.textContent=".ts-app .ts-ibtn.ts-ibtn--open .ts-ibtn__disc,.ts-app .gbtn.gbtn--open{translate:none!important;box-shadow:inset 0 0 0 2px var(--ts-accent)!important}";document.head.appendChild(st);' +
       'azHomePlace=function(){};var fl=fabLayer;fabLayer=function(){var k=[].slice.call(ph.querySelectorAll(".gbtn-wrap.gb-mintour"));fl();k.forEach(function(x){if(!x.isConnected){x.style.display="none";ph.appendChild(x)}})};""');
     console.log('MUTATION: Too dark green, the inset ring, no Connection, the mascot inside the group, copies left');
     await R('var st2=document.createElement("style");st2.textContent=".ph.card-min .mascot{display:block!important}.mn-bar--tabs .ts-navbar__item--on .ts-navbar__label{display:none!important}";document.head.appendChild(st2);wallSheetTop=function(){return null};""');
     console.log('MUTATION (V1d): the tour figure with the Mini, no bottom sheet, the Wall tab without its word');
   }
+  if (MUTE) { await R('statusDotHtml=function(st){return\'<i class="ts-ibtn__dot ts-ibtn__dot--\'+st+\'" aria-hidden="true"></i>\'};var st=document.createElement("style");st.textContent=".ts-app .ts-ibtn__dot{animation:none!important}";document.head.appendChild(st);wallUnderSheet=function(){return false};""');
+    console.log('MUTATION (V1e): one dot shape, still, markers under the Mini') }
   // ---------- [icons] ----------
   await R(base());
   const ic = await J('(function(){var g=function(k){return UI_ICONS[k]||""};return{ar:/M2 6V2h4/.test(g("ar"))&&(g("ar").match(/ts-icon__fine/g)||[]).length===2,m3:/M12 6V1\\.8/.test(g("model3d")),' +
-    'act:ACTION.model_screen.icon,ontap:D.app.onTap.media.filter(function(m){return m.action==="model_screen"})[0].icon,glyphs:Object.keys(AR_DOT).map(function(k){return AR_DOT[k][1]}).filter(function(v,i,a){return a.indexOf(v)===i}).length}})()').catch(e => ({ err: String(e) }));
-  ok('[icons] AR = brackets, cube, "AR" (fine letters); 3D = cube, axis arrows; the 3D viewer\'s action draws model3d; each status its own glyph (6)', ic.ar && ic.m3 && ic.act === 'model3d' && ic.ontap === 'model3d' && ic.glyphs >= 6, ic);
+    'act:ACTION.model_screen.icon,ontap:D.app.onTap.media.filter(function(m){return m.action==="model_screen"})[0].icon,gone:["ar-look","ar-alert","ar-lost","ar-off","ar-error"].filter(function(k){return k in UI_ICONS}).length,btn:/M2 6V2h4/.test(arBtnHtml())}})()').catch(e => ({ err: String(e) }));
+  ok('[icons] AR = brackets, cube, "AR" (fine letters); 3D = cube, axis arrows; the 3D viewer\'s action draws model3d; the AR button the cube, the state glyphs gone (V1e)', ic.ar && ic.m3 && ic.act === 'model3d' && ic.ontap === 'model3d' && ic.gone === 0 && ic.btn, ic);
   // On tap's media: the 3D button's glyph on the phone
   await R(base() + 'appTapDemo(0);""'); await W(900);
   const tap3 = await J('(function(){var b=ph.querySelector(\'[data-tap-act="model_screen"],[data-act="model_screen"],[data-tapgo="model_screen"]\');return b?/M12 6V1\\.8/.test(b.innerHTML):null})()');
@@ -61,11 +67,26 @@ const MUT = !!process.env.MUTATE;
   for (const k of Object.keys(DEV)) {
     await R(base() + DEV[k] + 'ui.arPop=null;renderPhone(false);""'); await W(200);
     dots[k] = await J('(function(){var d=ph.querySelector(\'[data-ar="btn"] .ts-ibtn__dot\');if(!d)return null;var c=dsInkRgba(getComputedStyle(d).backgroundColor),ring=dsInkRgba(themeVar("--ts-dot-ring")),tok=dsInkRgba(themeVar("--ts-dot-' + (k === 'look' || k === 'limited' ? 'look' : k === 'gone' ? 'lost' : k) + '"));' +
-      'return{st:d.className.replace("ts-ibtn__dot ts-ibtn__dot--",""),tok:Math.abs(c[0]-tok[0])+Math.abs(c[1]-tok[1])+Math.abs(c[2]-tok[2])<4,ratio:Math.round(dsInkRatio(c,ring)*100)/100,glyph:ph.querySelector(\'[data-ar="btn"] svg\').innerHTML.slice(-40)}})()');
+      'var cs=getComputedStyle(d),h=d.querySelector(".ts-ibtn__dot-half"),bc=dsInkRgba(cs.borderTopColor),fill=h?dsInkRgba(getComputedStyle(h).backgroundColor):(parseFloat(cs.borderTopWidth)>0?bc:c);' +
+      'var tc=dsInkRgba(themeVar("--ts-dot-' + (k === 'look' || k === 'limited' ? 'look' : k === 'gone' ? 'lost' : k) + '"));' +
+      'return{st:d.className.replace("ts-ibtn__dot ts-ibtn__dot--",""),tok:Math.abs(fill[0]-tc[0])+Math.abs(fill[1]-tc[1])+Math.abs(fill[2]-tc[2])<4,ratio:Math.round(dsInkRatio(fill,ring)*100)/100,' +
+      'shape:(h?"half":parseFloat(cs.borderTopWidth)>0?"ring":"fill")+(d.querySelector(".ts-ibtn__dot-mark")?"+"+(d.querySelector(".ts-ibtn__dot-mark").querySelector("path").getAttribute("d").indexOf("l")>=0?"x":"!"):""),w:Math.round(phRect(d).w)}})()');
   }
   const dbad = Object.keys(DEV).filter(k => !dots[k] || dots[k].st !== (k === 'limited' ? 'limited' : k) || !dots[k].tok || dots[k].ratio < 3);
+  // round V1e: the shapes and marks, the motions (full motion; Reduce Motion and Calm still), the size, the bracket clear
+  const SHAPE = { ok: 'fill', look: 'half', limited: 'half', gone: 'fill+!', error: 'fill+x', off: 'ring' };
+  const mo = {};
+  for (const [k, code] of [['ok', ''], ['look', 'arSet("finding");'], ['gone', 'arSet("nowall");'], ['limited', 'arSet("dark");']]) for (const lv of ['full', 'reduced', 'calm']) {
+    await R(base() + code + 'P.profile.motion="' + (lv === 'calm' ? 'full' : lv) + '";emit("profileChanged","t15y");' + (lv === 'calm' ? 'ph.classList.add("ts-motion-calm");' : '') + 'ui.arPop=null;renderPhone(false);' + (lv === 'calm' ? 'ph.classList.remove("ts-motion-follow");ph.classList.add("ts-motion-calm");' : '') + '""'); await W(150);
+    mo[k + '_' + lv] = await J('(function(){var d=ph.querySelector(\'[data-ar="btn"] .ts-ibtn__dot\');return getComputedStyle(d).animationName})()') }
+  await R(base() + 'ui.arPop=null;renderPhone(false);""');
+  const clear = await J('(function(){var b=ph.querySelector(\'[data-ar="btn"]\'),sv=b.querySelector(".ts-ibtn__disc > svg"),d=b.querySelector(".ts-ibtn__dot"),sr=phRect(sv),dr=phRect(d),u=sr.w/24,sw=parseFloat(getComputedStyle(sv.querySelector("path")).strokeWidth)||2,ring=2*parseFloat(themeVar("--ts-line-width"));' +
+    'var cx=dr.l+dr.w/2,cy=dr.t+dr.h/2,px=sr.l+22*u,py=sr.t+2*u;return{gap:Math.round((Math.hypot(cx-px,cy-py)-dr.w/2-ring-sw*u/2)*10)/10,w:Math.round(dr.w),tok:parseFloat(themeVar("--ts-status-dot"))}})()');
+  const sbad = Object.keys(SHAPE).filter(k => !dots[k] || dots[k].shape !== SHAPE[k] || dots[k].w !== clear.tok);
+  const mbad = Object.keys(mo).filter(k => { const lv = k.split('_')[1], st = k.split('_')[0], want = lv !== 'full' || st === 'limited' ? 'none' : { ok: 'tsDotPulse', look: 'tsDotTurn', gone: 'tsDotBlink' }[st]; return mo[k] !== want });
+  ok('[dots] round V1e: never colour alone: ok filled, looking and limited half-filled, lost with !, error with x, off a hollow ring, each --ts-status-dot wide; ok pulses, looking turns, lost blinks (limited still), all still under Reduce Motion and Calm; the dot clear of the AR cube\'s corner bracket',
+    !sbad.length && !mbad.length && clear.gap >= 1, { sbad, mbad, dots, mo, clear });
   ok('[dots] ok green, looking and limited orange, lost red, error dark red, off grey: each its token, 3:1 on its ring', !dbad.length, { dbad, dots });
-  ok('[dots] the glyph changes with the status (never colour alone)', new Set(Object.values(dots).map(d => d && d.glyph)).size >= 5, dots);
   tsec('dots');
   // ---------- [open] ----------
   const openOf = sel => J('(function(){var e=ph.querySelector(' + JSON.stringify(sel) + ');if(!e)return null;var cs=getComputedStyle(e),t=cs.translate;return{lift:t!=="none"&&parseFloat(t.split(" ")[1]||"0")<0,halo:/rgb/.test(cs.boxShadow)&&cs.boxShadow.indexOf("inset")<0&&(cs.boxShadow.match(/rgb/g)||[]).length>=2}})()');
@@ -82,7 +103,7 @@ const MUT = !!process.env.MUTATE;
     'var rows=[].map.call(p.querySelectorAll(".ts-row"),function(r){return r.textContent.trim().replace(/\\s+/g," ")});return{head:(p.querySelector(".ar-panel__words b")||{}).textContent,rows:rows,from:ox>=br.left-2&&ox<=br.right+2&&oy>=br.top-2&&oy<=br.bottom+2,' +
     'one:[].every.call(p.querySelectorAll(".ts-row"),function(r){return r.getBoundingClientRect().height<=parseFloat(themeVar("--ts-touch-target"))*1.5}),inBar:p.getBoundingClientRect().bottom<=ph.querySelector(".mn-bar .ts-navbar").getBoundingClientRect().top+1}})()');
   const has = (w) => pn && pn.rows.some(r => r.indexOf(w) >= 0);
-  ok('[panel] a tap opens "AR status" out of the button: the state, Camera, Tracking, Connection, Use the wall\'s photo, Find the wall again, Settings › AR; one line a row, above the bar', pn && pn.from && pn.one && pn.inBar && /found/i.test(pn.head || '') && ['Camera', 'Tracking', 'Connection', "Use the wall's photo", 'Find the wall again', 'Settings › AR'].every(has), pn);
+  ok('[panel] a tap opens "AR status" out of the button: the state, Camera, Tracking, Connection, Visit with the wall photo, no AR, Find the wall again, Settings › AR; one line a row, above the bar', pn && pn.from && pn.one && pn.inBar && /found/i.test(pn.head || '') && ['Camera', 'Tracking', 'Connection', "Visit with the wall photo, no AR", 'Find the wall again', 'Settings › AR'].every(has), pn);
   await R(base() + 'LAB.phone.net="offline";P.packs.full="done";renderPhone(false);""'); await tap('#ph [data-ar="btn"]');
   const net = await J('(function(){var r=[].filter.call(ph.querySelectorAll(".ar-panel .ts-row"),function(x){return/Connection/.test(x.textContent)})[0];return r?r.textContent:null})()');
   ok('[panel] Connection reads the network and the packs (offline, the visit on the phone)', net && /Offline/.test(net) && /visit on your phone/.test(net), net);
@@ -161,12 +182,17 @@ const MUT = !!process.env.MUTATE;
   const sh = {};
   await R(base()); await W(500); sh.before = JSON.parse(await R(SH));
   await R(base() + OPEN + '""'); await W(900); await R(MINC); await W(900); sh.mini = JSON.parse(await R(SH));
+  const MK = 'JSON.stringify((function(){var M=phRect(ph.querySelector(".cmini")),r=Math.max(22,parseFloat(themeVar("--ts-touch-target"))/2),drawn=[],under=[];D.wall.pois.forEach(function(p){if(!scopeShown(p,scopeNow()))return;var P=worldToScreen(p.pos.x,p.pos.y),u=P.x+r>M.l&&P.x-r<M.l+M.w&&P.y+r>M.t&&P.y-r<M.t+M.h;if(u)under.push(p.id);if(u&&firstAnswer("world.placeMarker",p)!=="hide")drawn.push(p.id)});return{under:under,drawn:drawn}})())';
+  sh.mk = JSON.parse(await R(MK));
   await R('var c=ph.querySelector(\'[data-cmini="close"]\');if(c)c.click();""'); await W(900); sh.after = JSON.parse(await R(SH));
+  // round V1e: a tablet held up, the wall turned so a marker stands under the Mini (the crown met its top edge)
+  await R(base('tablet_p') + OPEN + '""'); await W(900); await R(MINC); await W(900); sh.mkTab = JSON.parse(await R(MK));
   // a phone held sideways: the Mini at the leading foot, the rail keeps the AI button, Azu clear of the Mini
   await R(base('phone_l') + OPEN + '""'); await W(900); await R(MINC); await W(900); sh.land = JSON.parse(await R(SH));
   ok('[sheet] with the Mini Azu stands above it (clear of it) and is back at his height once it closes; no wall name under it; sideways the AI button and Azu stay',
     sh.mini.m && sh.mini.a && !sh.mini.clash && sh.mini.a[1] + sh.mini.a[3] <= sh.mini.m[1] && sh.after.a && sh.before.a && sh.after.a[1] === sh.before.a[1] && sh.mini.a[1] < sh.before.a[1] &&
     !sh.mini.under.length && sh.land.m && sh.land.gb && sh.land.a && !sh.land.clash && !sh.land.under.length, sh);
+  ok('[sheet] round V1e: no marker drawn under the Mini (its touch box), on a phone and a tablet held up (at least one place stands under it)', sh.mk.under.length + sh.mkTab.under.length > 0 && !sh.mk.drawn.length && !sh.mkTab.drawn.length, { mk: sh.mk, mkTab: sh.mkTab });
   tsec('sheet');
   // ---------- [tabs] ----------
   const tb = {};

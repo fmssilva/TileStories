@@ -199,6 +199,8 @@ function voiceResume(){if(G.recAudio){G.recAudio.muted=!!P.guide.mute;G.recAudio
   if(VO.held){var k=VO.held.k;VO.held=null;deviceFrom(k);return true}return false}
 // A device line paused and kept (it speaks on from its word at voiceResume); voiceDrop forgets it
 function voiceHeld(){return!!VO.held}
+// round V1e: a guide line is being said or held paused now (the device voice, a recording, the words by time), in a tour or not
+function voiceTalking(){return!!(G.utter||G.recAudio||G.timer||VO.held)}
 function voiceDrop(){VO.held=null}
 function voiceHeldAt(k){if(VO.held)VO.held.k=k}
 // The current line from word k, whatever speaks it; false when no line is being said

@@ -30,7 +30,7 @@ on("wallLayer.after",function(w){w.querySelectorAll(".mk").forEach(function(b){b
   w.querySelectorAll("[data-mk]").forEach(function(b){var m=wallMarkers().filter(function(x){return x.id===b.dataset.mk})[0];if(m)markerPaint(b,m)});
   placeMarkers()});
 function placeMarkers(){var w=document.getElementById("wall");if(!w)return;var ms=wallMarkers();
-  w.querySelectorAll("[data-mk]").forEach(function(b){var m=ms.filter(function(x){return x.id===b.dataset.mk})[0];if(!m)return;var s=poiScreen(m);b.style.left=s.x.toFixed(1)+"px";b.style.top=s.y.toFixed(1)+"px"})}
+  w.querySelectorAll("[data-mk]").forEach(function(b){var m=ms.filter(function(x){return x.id===b.dataset.mk})[0];if(!m)return;var s=poiScreen(m);b.style.left=s.x.toFixed(1)+"px";b.style.top=s.y.toFixed(1)+"px";b.hidden=wallUnderSheet(s.x,s.y)})}
 on("camPaint.after",function(){placeMarkers()});
 /* the Ribeira wall shows its points too (named, as Names on the points says); the marker's own point gives way to the marker */
 on("camLayer.after",function(){var pins=ph.querySelector(".campins");if(!pins||LAB.wall!=="ribeira")return;pins.hidden=false;

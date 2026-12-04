@@ -83,15 +83,27 @@
 .ts-ibtn__mark{position:absolute;top:0;right:0;display:grid;place-items:center;width:var(--ts-space-4);height:var(--ts-space-4);border-radius:var(--ts-radius-round);background:var(--ts-accent);color:var(--ts-on-accent)}
 .ts-ibtn__mark .ts-icon{width:var(--ts-space-3);height:var(--ts-space-3)}
 .ts-ibtn:disabled{opacity:.45;cursor:default}
-/* round V1b: the status dot (the AR button): its colour and the host's glyph say the state; a glass ring keeps it off any picture; Looking
-   breathes (Reduce Motion: still). Unity: IconButtonView's dot VisualElement, USS classes per status, a scheduled opacity (Native) */
+/* round V1e: the status dot (the AR button; components/buttons.js statusDotHtml): --ts-status-dot wide, out on the disc's top trailing corner
+   (clear of the AR cube's corner brackets), a solid ring of the glass's colour keeps it off any picture (3:1 for each status colour on it).
+   Shape + mark + motion, never colour alone. Unity: IconButtonView's dot VisualElement (Native) */
 .ts-ibtn__disc{position:relative}
-/* round V1c: one token per status (green, orange, red, dark red, grey) on a solid ring of the glass's colour: 3:1 over any picture */
-.ts-ibtn__dot{position:absolute;top:calc(var(--ts-space-1) * -0.5);right:calc(var(--ts-space-1) * -0.5);width:var(--ts-space-3);height:var(--ts-space-3);border-radius:var(--ts-radius-round);box-shadow:0 0 0 calc(var(--ts-line-width) * 2) var(--ts-dot-ring)}
-.ts-ibtn__dot--ok{background:var(--ts-dot-ok)}.ts-ibtn__dot--look,.ts-ibtn__dot--limited{background:var(--ts-dot-look)}.ts-ibtn__dot--gone{background:var(--ts-dot-lost)}.ts-ibtn__dot--error{background:var(--ts-dot-error)}.ts-ibtn__dot--off{background:var(--ts-dot-off)}
-.ts-ibtn__dot--look{animation:tsDotBreathe var(--ts-duration-pulse) ease-in-out infinite}
-@keyframes tsDotBreathe{0%,100%{opacity:1;scale:1}50%{opacity:.45;scale:.8}}   /* tween: IconButtonView status Looking (opacity, scale) */
-.ts-motion-reduced .ts-ibtn__dot--look{animation:none}
+.ts-ibtn__dot{position:absolute;top:calc(var(--ts-status-dot) * -0.3);right:calc(var(--ts-status-dot) * -0.3);box-sizing:border-box;display:grid;place-items:center;overflow:hidden;
+  width:var(--ts-status-dot);height:var(--ts-status-dot);border-radius:var(--ts-radius-round);box-shadow:0 0 0 calc(var(--ts-line-width) * 2) var(--ts-dot-ring)}
+.ts-ibtn__dot--ok{background:var(--ts-dot-ok)}.ts-ibtn__dot--gone{background:var(--ts-dot-lost)}.ts-ibtn__dot--error{background:var(--ts-dot-error)}
+/* half-filled (looking, limited): the ring's colour inside an orange rim, its leading half orange */
+.ts-ibtn__dot--look,.ts-ibtn__dot--limited{background:var(--ts-dot-ring);border:calc(var(--ts-line-width) * 2) solid var(--ts-dot-look)}
+.ts-ibtn__dot-half{position:absolute;left:0;top:0;bottom:0;width:50%;background:var(--ts-dot-look)}
+/* off: a hollow grey ring */
+.ts-ibtn__dot--off{background:var(--ts-dot-ring);border:calc(var(--ts-line-width) * 2) solid var(--ts-dot-off)}
+.ts-ibtn__dot-mark{width:100%;height:100%;fill:none;stroke:var(--ts-dot-ring);stroke-width:calc(var(--ts-line-width) * 2.2);stroke-linecap:round}
+/* the motions: found a slow pulse, looking turns, lost a strong blink; the others still */
+.ts-ibtn__dot--ok{animation:tsDotPulse calc(var(--ts-duration-pulse) * 1.6) ease-in-out infinite}
+.ts-ibtn__dot--look{animation:tsDotTurn calc(var(--ts-duration-pulse) * 1.2) linear infinite}
+.ts-ibtn__dot--gone{animation:tsDotBlink calc(var(--ts-duration-pulse) * .6) ease-in-out infinite}
+@keyframes tsDotPulse{0%,100%{scale:1}50%{scale:1.22}}   /* tween: IconButtonView status ok (scale) */
+@keyframes tsDotTurn{0%{rotate:0deg}100%{rotate:360deg}}   /* tween: IconButtonView status look (rotate) */
+@keyframes tsDotBlink{0%,45%{opacity:1}55%,100%{opacity:.15}}   /* tween: IconButtonView status gone (opacity) */
+.ts-motion-reduced .ts-ibtn__dot,.ts-motion-calm .ts-ibtn__dot{animation:none}
 .ts-ibtn__label{font:600 var(--ts-size-eyebrow)/1.2 var(--ts-font-body);color:var(--ts-ink)}
 /* over a picture (round V1b): the light glass and its dark mark, in both modes; Playful its sticker (outline, hard shadow) */
 .ts-ibtn--over-media .ts-ibtn__disc{background:var(--ts-glass-over);color:var(--ts-glass-over-ink);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-glass-over-edge),0 var(--ts-space-1) var(--ts-space-3) var(--ts-glass-over-shadow)}

@@ -138,7 +138,7 @@
 /* round L2f: the pages stand on the entry's backdrop (screen/start.css .ent-*): a figure page (Hello, the camera) a clear band of the
    wall's picture, a page of words the picture faint behind them */
 .gdpages.ent-figure{--ent-band:44%;--ent-a0:12%}
-.gdpages.ent-words{--ent-band:24%;--ent-a0:40%}
+.gdpages.ent-words{--ent-band:14%;--ent-a0:40%}
 .gdpg-skip{appearance:none;align-self:center;border:0;background:none;color:var(--ts-ink);font:600 calc(15px*var(--ts-text-step,1))/1 var(--body);min-height:44px;min-width:88px;padding:0 16px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 /* Hello's Azu: the tile it forms from, and Azu (still: no tile) */
 .gdpg-art{position:relative;flex:none;width:calc(180px*var(--ts-fmt-type));height:calc(180px*var(--ts-fmt-type));margin-bottom:22px}

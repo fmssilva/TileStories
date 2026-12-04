@@ -37,23 +37,32 @@ componentDef("button",{name:"Button",family:"buttons",cls:"ts-btn",unity:"Button
       kitRow("Over a picture (F29)",'<div class="ts-kit__pic" style="background-image:url('+mediaSrc("media:paco_hero")+')">'+b({label:L(KIT_BTN.start),size:"l",over:true,icon:"play"})+'</div>')},
   act:function(arg){var a=firstAnswer("kit.button",arg);if(a)return a;if(arg==="done")ui.kit.done=!ui.kit.done;return["button"]}});
 
+/* round V1e: the status dot (the AR button; its panel's head): one part, its shape and mark say the status with its colour, never colour alone:
+   ok filled (a slow pulse: alive), look half-filled (turning: looking), limited half-filled (still), gone filled with ! (a strong blink),
+   error filled with ×, off a hollow ring (still). Reduce Motion and the Calm level: still, the shape alone. Unity: IconButtonView's dot
+   VisualElement (USS class per status; the half a child under overflow hidden; the marks a 16 px sprite each; pulse, turn and blink
+   scheduled scale, rotate and opacity: Native) */
+var STATUS_DOTS=["ok","look","limited","gone","error","off"];
+var STATUS_MARKS={gone:'<path d="M8 4.2v4.6M8 11.6v.2"/>',error:'<path d="M5.2 5.2l5.6 5.6M10.8 5.2l-5.6 5.6"/>'};
+function statusDotHtml(st){return'<i class="ts-ibtn__dot ts-ibtn__dot--'+st+'" aria-hidden="true">'+(st==="look"||st==="limited"?'<i class="ts-ibtn__dot-half"></i>':"")+
+  (STATUS_MARKS[st]?'<svg class="ts-ibtn__dot-mark" viewBox="0 0 16 16">'+STATUS_MARKS[st]+'</svg>':"")+'</i>'}
 /* ----- Icon button: a disc in a 48 pt target; S 36 (the card's --ts-chrome-disc), M 44, L 52 (call 15 D1-D3) ----- */
 componentDef("iconButton",{name:"Icon button",family:"buttons",cls:"ts-ibtn",unity:"IconButtonView (new): the card's discs (close, settings, menu), the page bar's back, the blocks' Play",
   options:[{key:"shape",label:"Shape",values:["circle","rounded"],labels:["Circle","Rounded square"],def:"circle",help:"The disc of every icon button. Rounded square: the theme's medium radius."},
     {key:"surface",label:"Surface",values:["glass","solid"],labels:["Glass","Solid"],def:{premium:"glass",playful:"solid"},varies:"design",
      help:"Glass: the app glass over the camera (blurred, or a dense tint with Glass Solid). Solid: the action button's opaque ground. A look may pick its own (Playful: Solid)."},COMP_LIP],
   props:[["size","S 36 / M 44 / L 52, always in a 48 pt target"],["kind","glass (the disc) / plain (the glyph on its panel, no disc: a player's transport) / outline (a hairline ring) / main (F4: the one Play in view, the accent)"],["state","pressed / selected (✓) / disabled / more (+N) / open (round L3b: its sub-buttons are open or it is the current choice: a ring, its words bolder; kept while the group is open)"],
-    ["label","words under it"],["status","round V1b: a status dot on the disc (ok green, look amber breathing, limited amber, gone red, off grey; the host changes the glyph too: never colour alone)"],["surface","over-media: on a picture (F3), chosen by the host"]],
+    ["label","words under it"],["status","round V1e: a status dot on the disc, its shape and mark and motion never colour alone: ok green filled with a slow pulse, look orange half-filled turning, limited orange half-filled still, gone red with ! blinking, error dark red with ×, off a hollow grey ring; the glyph stays the host's"],["surface","over-media: on a picture (F3), chosen by the host"]],
   // p: {icon, label (under it), aria, size, kind, state, more (words in the disc: +2, Aa), over, kit, act (the host's hook: data-act), go (the router's: data-go),
   //    attrs (the host's data hooks), hook (its class names), fill (the glyph filled: a transport mark)}
   html:function(p){var st=p.state||"";
     return'<button type="button" class="'+compCls("iconButton",[p.size&&p.size!=="m"?p.size:"",p.kind&&p.kind!=="glass"?p.kind:"",st,p.over?"over-media":"",p.role?"role":"",p.role?"role-"+p.role:""],p)+'" aria-label="'+esc(p.aria||p.label||p.icon)+'"'+(st==="selected"?' aria-pressed="true"':"")+(st==="disabled"?" disabled":"")+(p.kit?' data-kit="iconButton:'+p.kit+'"':"")+(p.act?' data-act="'+p.act+'"':"")+(p.go?' data-go="'+p.go+'"':"")+(p.attrs||"")+'>'+
-      '<span class="ts-ibtn__disc">'+(p.more?'<b>'+esc(p.more)+'</b>':uiIcon(p.icon,p.fill?"fill":""))+(st==="selected"?'<i class="ts-ibtn__mark">'+uiIcon("check")+'</i>':"")+(p.status?'<i class="ts-ibtn__dot ts-ibtn__dot--'+p.status+'" aria-hidden="true"></i>':"")+'</span>'+(p.label?'<span class="ts-ibtn__label">'+esc(p.label)+'</span>':"")+'</button>'},
+      '<span class="ts-ibtn__disc">'+(p.more?'<b>'+esc(p.more)+'</b>':uiIcon(p.icon,p.fill?"fill":""))+(st==="selected"?'<i class="ts-ibtn__mark">'+uiIcon("check")+'</i>':"")+(p.status?statusDotHtml(p.status):"")+'</span>'+(p.label?'<span class="ts-ibtn__label">'+esc(p.label)+'</span>':"")+'</button>'},
   kit:function(){var b=function(p){return compHtml("iconButton",p)};
     return kitRow("Actions · with their words",b({icon:"book",label:L(KIT_BTN.card)})+b({icon:"spark",label:L(KIT_BTN.here3d)})+b({icon:"tour",label:L(KIT_BTN.then)})+b({more:"+2",label:"+2"}))+
       kitRow("States",kitState(b({icon:"book"}),"Normal")+kitState(b({icon:"book",state:"pressed"}),"Pressed")+kitState(b({icon:"heart",state:ui.kit.fav?"selected":"",kit:"fav",aria:L(KIT_BTN.fav)}),"Selected: tap")+kitState(b({icon:"image",state:"open",label:L(KIT_BTN.then)}),"Open")+kitState(b({icon:"play",state:"disabled"}),"Disabled"))+
       kitRow("Sizes and the main kind (F4)",kitState(b({icon:"close",size:"s",aria:L(KIT_BTN.close)}),"S 36")+kitState(b({icon:"back",aria:L(KIT_BTN.back)}),"M 44")+kitState(b({icon:"sound",size:"l"}),"L 52")+kitState(b({icon:"play",size:"l",kind:"main",aria:L(KIT_BTN.play)}),"Main"))+
       kitRow("Plain and outline: on a panel (a player's transport)",kitState(b({icon:"prev",kind:"plain",fill:true}),"Plain")+kitState(b({icon:"keyboard",kind:"outline"}),"Outline")+kitState(b({more:"Aa",kind:"plain"}),"Words"))+
-      kitRow("Status dot (V1b: the AR button)",["ok","look","limited","gone","off"].map(function(s){return kitState(b({icon:s==="off"?"ar-off":"ar",status:s,over:true,aria:s}),s)}).join(""))+
+      kitRow("Status dot (V1e: the AR button; the glyph stays)",STATUS_DOTS.map(function(s){return kitState(b({icon:"ar",status:s,over:true,aria:s}),s)}).join(""))+
       kitRow("Over a picture (F3)",'<div class="ts-kit__pic" style="background-image:url('+mediaSrc("media:paco_gallery_2")+')">'+b({icon:"close",size:"s",over:true,aria:L(KIT_BTN.close)})+b({icon:"more",size:"s",over:true})+'</div>')},
   act:function(arg){var a=firstAnswer("kit.iconButton",arg);if(a)return a;if(arg==="fav")ui.kit.fav=!ui.kit.fav;return["iconButton"]}});

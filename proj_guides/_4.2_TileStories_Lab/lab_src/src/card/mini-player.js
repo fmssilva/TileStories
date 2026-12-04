@@ -3,19 +3,21 @@
    comes back with its top row and the action bar, and the card stays as a small "now playing" sheet docked above the bar while the guide
    talks on and the card's audio plays on (Detail Card › 4.1 › Mini player › Keeps playing). Its parts, in the card header's order: X
    (close: the card and the guide stop; the stop's toast offers Continue), the place's picture and name with what plays now (the guide's
-   step, else the place's line), Play / Pause while the guide plays, the Screen ‖ Wall toggle (card/chrome.js, icons), ⌃ (the card at
+   step, else the place's line), Play / Pause while the guide talks (round V1e: in a tour or not: miniTalks), the Screen ‖ Wall toggle (card/chrome.js, icons), ⌃ (the card at
    Half where it was; a tap on the words too); the guide's progress along its foot. While it shows, the guide's dock gives it the slot
    (one Mini). A landscape phone: the same pill at the leading foot (the rail is the trailing edge); a tablet: centred over the bar.
    Glass: the light glass over the camera (30 §3.5). Unity: MiniPlayerView (Card), placed by the AppShell above the NavBarView; the
    sheet's Peek stop is its state (SheetStop.Mini). */
 function miniOn(){return ui.view==="main"&&ui.stop==="peek"}
+// the guide talks now (a tour, or a line said or held outside one): the Mini shows Pause (Play while held)
+function miniTalks(){return G.on||voiceTalking()}
 /* what plays now: the guide's step, else the place's line */
 function miniLineText(){if(G.on){var st=D.tour.guideSteps[G.i];return nameIn(TXT("mini_step"),"{0}",String(G.i+1)).replace("{1}",String(D.tour.guideSteps.length))+(st?" · "+stepTitle(st):"")}return L(D.poi.hero.line||D.poi.hero.eyebrow||T("",""))}
 function miniHtml(){var h=D.poi.hero,pic=mediaSrc(h.pic||"media:paco_hero");
   return'<div class="gd-mrow gd-main">'+compHtml("iconButton",{icon:"close",size:"s",aria:TXT("card_close"),attrs:' data-cmini="close"'})+
     '<span class="cmini__pic" aria-hidden="true"><img alt="" src="'+esc(pic)+'"></span>'+
     '<span class="gd-line cmini__line" data-cmini="open" role="button" tabindex="0"><b class="gd-mt">'+esc(L(h.title))+'</b><small class="cmini__time">'+esc(miniLineText())+'</small></span>'+
-    (G.on?dkPP("cmini__pp","s"):"")+cardWhereHtml("screen",true)+compHtml("iconButton",{icon:"up",size:"s",aria:TXT("mini_player_open"),attrs:' data-cmini="open"'})+'</div>'+
+    (miniTalks()?dkPP("cmini__pp","s"):"")+cardWhereHtml("screen",true)+compHtml("iconButton",{icon:"up",size:"s",aria:TXT("mini_player_open"),attrs:' data-cmini="open"'})+'</div>'+
     (miniCapOn()?'<p class="cmini__cap" aria-live="polite">'+esc(miniCap())+'</p>':"")+(G.on?compHtml("progress",{form:"bar",v:gbProgress(),hook:"gd-mprog cmini__prog"}):"")}
 /* the live caption (the developer, V1b review: status in view, deaf visitors follow the guide): the sentence said now, while the guide talks
    and the visitor's captions are on (Settings › The guide › Captions) */
@@ -28,6 +30,8 @@ function miniPaint(){var o=ph.querySelector(".cmini");if(o)o.remove();ph.classLi
   /* round V1d: Azu's home stands above it (world/guide-button.js), and comes back once it is gone */
   emit("miniPaint.after")}
 on("renderPhone.after",miniPaint);on("configChanged",miniPaint);on("profileChanged",miniPaint);
+/* round V1e: a line starts, ends or pauses outside a tour: Pause shows or goes */
+["say.after","sayDevice.ended","voiceNow","guide.paused"].forEach(function(ev){on(ev,function(){if(miniOn())setTimeout(miniPaint,0)})});
 /* the guide's step and progress move on while it talks */
 on("runStep.before",function(){if(miniOn())setTimeout(miniPaint,0)});
 /* a tap: close (the card and the guide stop: card/chrome-pinned.js cardCloseStop); open (the card at Half, where it was) */
