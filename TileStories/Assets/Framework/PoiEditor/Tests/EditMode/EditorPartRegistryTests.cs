@@ -240,7 +240,7 @@ namespace TileStories.Editor.Tests
             {
                 var copy = JsonUtility.FromJson<POIData>(JsonUtility.ToJson(originals[i % originals.Count]));
                 copy.id = originals[i % originals.Count].id + "_copy" + i;
-                copy.name = originals[i % originals.Count].name + " " + i;
+                copy.name = PlaceText.Words(PlaceText.Editor(originals[i % originals.Count].name) + " " + i);
                 config.pois.Add(copy);
             }
             config.pois.RemoveRange(count, config.pois.Count - count);

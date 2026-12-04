@@ -56,7 +56,7 @@ namespace TileStories.Editor.Tests
             public string Name { get; set; }
             public int Order { get; set; }
             public IReadOnlyCollection<string> Families { get; set; }
-            public string Fingerprint(WallConfigData c) { Fingerprints++; return c.pois[0].name + "|" + c.marker_shape; }
+            public string Fingerprint(WallConfigData c) { Fingerprints++; return PlaceText.EditorName(c.pois[0]) + "|" + c.marker_shape; }
             public void Apply(WallSession s, WallConfigData copy) => Applies++;
         }
 
@@ -75,13 +75,13 @@ namespace TileStories.Editor.Tests
                 Assert.AreEqual(1, places.Applies, "a new wall hears every domain once");
                 Assert.AreEqual(1, card.Applies);
 
-                config.pois[0].name = "edited";
+                config.pois[0].name = PlaceText.Words("edited");
                 var applied = d.Push(session, config, new[] { WallDataFileMap.PlaceFile(config.pois[0].id) });
                 CollectionAssert.AreEqual(new[] { "places" }, applied);
                 Assert.AreEqual(1, card.Fingerprints, "the card domain was not even fingerprinted again");
                 Assert.AreEqual(2, places.Applies);
 
-                config.pois[0].name = "edited again";
+                config.pois[0].name = PlaceText.Words("edited again");
                 d.Push(session, config);
                 Assert.AreEqual(3, places.Applies, "with no document keys every domain is checked, as before");
             }

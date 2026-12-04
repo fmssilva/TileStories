@@ -5,6 +5,7 @@ using UnityEngine.UIElements;
 using TileStories.Card;
 using TileStories.Data;
 using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
@@ -60,7 +61,7 @@ namespace TileStories.Editor.Tests
 
         private static POIData Poi(params BlockInstanceData[] blocks)
         {
-            var poi = new POIData { id = "p", name = "North Tower", summary = "Built in 1640." };
+            var poi = new POIData { id = "p", name = PlaceText.Words("North Tower"), summary = PlaceText.Words("Built in 1640.") };
             poi.card.blocks.AddRange(blocks);
             return poi;
         }
@@ -373,8 +374,8 @@ namespace TileStories.Editor.Tests
         [Test]
         public void ACompareBlock_ShowsOnlyWhenBothPointsHaveAStatus_AndTheOtherIsOnTheWall()
         {
-            var here = new POIData { id = "north", name = "North Tower", has_status = true };
-            var other = new POIData { id = "gate", name = "South Gate", has_status = true };
+            var here = new POIData { id = "north", name = PlaceText.Words("North Tower"), has_status = true };
+            var other = new POIData { id = "gate", name = PlaceText.Words("South Gate"), has_status = true };
             var block = new BlockInstanceData { key = "block_2", kind = BuiltInBlocks.ComparePointsKind };
             block.fields.Add(new BlockFieldValue { key = BuiltInBlocks.ComparePointsOtherField, value = "gate" });
             here.card.blocks.Add(block);
@@ -402,13 +403,15 @@ namespace TileStories.Editor.Tests
         [Test]
         public void CardTitleOf_IsTheFirstAuthoredHeaderTitle_InTheLanguage_ElseTheName()
         {
-            var poi = new POIData { id = "p", name = "Lamp - Military" };
+            var poi = new POIData { id = "p", name = PlaceText.Words("Lamp - Military") };
             Assert.AreEqual("Lamp - Military", BlockStackBuilder.CardTitleOf(poi, new WordAt("en", "expert")), "no header: the name");
             var header = Block("block_1", BuiltInBlocks.HeaderKind, title: "Castle Keep");
             header.fields[0].text.Add(new ScopeCell("pt", "Torre de Menagem"));
             poi.card.blocks.Add(header);
             Assert.AreEqual("Torre de Menagem", BlockStackBuilder.CardTitleOf(poi, new WordAt("pt", "expert")));
-            Assert.AreEqual("Lamp - Military", BlockStackBuilder.CardTitleOf(poi, new WordAt("es", "expert")), "a language the title lacks: the point's name (no other language stands in)");
+            Assert.AreEqual("", BlockStackBuilder.CardTitleOf(poi, new WordAt("es", "expert")), "a language neither the title nor the name holds: nothing (no other language stands in)");
+            poi.name.Add(new ScopeCell("es", "Lámpara"));
+            Assert.AreEqual("Lámpara", BlockStackBuilder.CardTitleOf(poi, new WordAt("es", "expert")), "a language the title lacks: the point's name in it");
             Assert.AreEqual("", BlockStackBuilder.CardTitleOf(null, new WordAt("en", "expert")));
         }
 

@@ -10,6 +10,7 @@ using TileStories.Card;
 using TileStories.Data;
 using TileStories.Find;
 using TileStories.Wall;
+using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
@@ -184,7 +185,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator Category_AddButton_GivesAnUnusedKeyAndTheDefaultLabel()
         {
             var config = NewConfig();
-            config.category_styles.Add(new CategoryStyleEntry { key = "category_2", label = "Civic", icon_key = "unknown", search_keywords = new List<string>() });
+            config.category_styles.Add(new CategoryStyleEntry { key = "category_2", label = PlaceText.Words("Civic"), icon_key = "unknown", search_keywords = new List<string>() });
             _window = new PoiEditorWindowHost(config, "_showGlobalMarker");
             yield return _window.WaitForRepaint();
 
@@ -193,25 +194,25 @@ namespace TileStories.Editor.Tests
 
             Assert.AreEqual(2, _window.Config.category_styles.Count, "a real click on '+ Add category' adds one row");
             Assert.AreEqual("category_3", _window.Config.category_styles[1].key, "Count + 1 = category_2 is taken, so the next free key");
-            Assert.AreEqual("New Category", _window.Config.category_styles[1].label);
+            Assert.AreEqual("New Category", PlaceText.EditorCell(_window.Config.category_styles[1].label));
         }
 
         [UnityTest]
         public IEnumerator CategoryLabel_RealTyping_RenamesWhatVisitorsReadAndEveryPoiKeepsItsCategory()
         {
             var config = NewConfig();
-            config.category_styles.Add(new CategoryStyleEntry { key = "religious", label = "religious", icon_key = "unknown", search_keywords = new List<string>() });
-            config.category_styles.Add(new CategoryStyleEntry { key = "military", label = "Military", icon_key = "unknown", search_keywords = new List<string>() });
-            config.pois.Add(new POIData { id = "poi_1", name = "North tower", category = "religious" });
-            config.pois.Add(new POIData { id = "poi_2", name = "South gate", category = "religious" });
-            config.pois.Add(new POIData { id = "poi_3", name = "Bastion", category = "military" });
+            config.category_styles.Add(new CategoryStyleEntry { key = "religious", label = PlaceText.Words("religious"), icon_key = "unknown", search_keywords = new List<string>() });
+            config.category_styles.Add(new CategoryStyleEntry { key = "military", label = PlaceText.Words("Military"), icon_key = "unknown", search_keywords = new List<string>() });
+            config.pois.Add(new POIData { id = "poi_1", name = PlaceText.Words("North tower"), category = "religious" });
+            config.pois.Add(new POIData { id = "poi_2", name = PlaceText.Words("South gate"), category = "religious" });
+            config.pois.Add(new POIData { id = "poi_3", name = PlaceText.Words("Bastion"), category = "military" });
             _window = new PoiEditorWindowHost(config, "_showGlobalMarker");
             yield return _window.WaitForRepaint();
 
             yield return _window.ReplaceText("Category label#0", "Sacred Art");
 
             var row = _window.Config.category_styles[0];
-            Assert.AreEqual("Sacred Art", row.label, "typing replaces the category's label");
+            Assert.AreEqual("Sacred Art", PlaceText.EditorCell(row.label), "typing replaces the category's label");
             Assert.AreEqual("religious", row.key, "the key POIs store never changes");
             CollectionAssert.AreEqual(new[] { "religious", "religious", "military" },
                 _window.Config.pois.Select(p => p.category).ToList(), "no POI is rewritten by a rename");
@@ -234,7 +235,7 @@ namespace TileStories.Editor.Tests
             // One real Ctrl+Z takes the whole rename back
             yield return _window.ClickAway();
             yield return _window.PressUndo();
-            Assert.AreEqual("religious", _window.Config.category_styles[0].label, "one Ctrl+Z undoes the rename");
+            Assert.AreEqual("religious", PlaceText.EditorCell(_window.Config.category_styles[0].label), "one Ctrl+Z undoes the rename");
         }
 
         // ---- Keyword Fields: the Key column is gone, the label is the field's name ----
@@ -244,7 +245,7 @@ namespace TileStories.Editor.Tests
         {
             var config = NewConfig();
             config.search_fields = new List<SearchFieldDefinition> { new() { key = "field_1", label = "Material", filterable = true, details = "" } };
-            config.pois.Add(new POIData { id = "poi_1", name = "North tower",
+            config.pois.Add(new POIData { id = "poi_1", name = PlaceText.Words("North tower"),
                 search_keyword_fields = new List<POISearchKeywordField> { new() { field_key = "field_1", keywords = new List<string> { "granite" } } } });
             _window = new PoiEditorWindowHost(config, "_showGlobalSearchFilter");
             _window.SetWindowField("_selectedTab", "app");   // App > 1.3.7 Find
@@ -268,40 +269,41 @@ namespace TileStories.Editor.Tests
 
         // ---- the shipped wall: one identity system, every reference resolves ----
 
-        // _3.3 P1b: a category's name per card language. Real typing in the Category Names Per Language cell gives the Portuguese card its
-        // own chip words; English and the search side (no language) keep the one label; emptying the cell takes the name away; Ctrl+Z
-        // brings it back. A one-language card shows no such table.
+        // _3.3 P1b: a category's name per wall language, its label's own cells. Real typing in the Category Names Per Language cell writes
+        // the pt cell only: the Portuguese chip reads it, English keeps the Editor's (en) name, the search finds both; emptying the cell
+        // removes it (pt shows the key: no other language stands in); Ctrl+Z brings it back. A one-language wall shows no such table.
         [UnityTest]
-        public IEnumerator CategoryNamePerLanguage_RealTyping_NamesTheChipInThatLanguageOnly_AndEmptyingTheCellFallsBackToTheLabel()
+        public IEnumerator CategoryNamePerLanguage_RealTyping_WritesThatLanguagesCellOnly_AndEmptyingTheCellRemovesIt()
         {
             var config = NewConfig();
             config.langs = WallLanguageRule.Of("en", "pt");
-            config.category_styles.Add(new CategoryStyleEntry { key = "royal", label = "Royal Government", icon_key = "unknown", search_keywords = new List<string>() });
-            config.pois.Add(new POIData { id = "poi_1", name = "Palace", category = "royal" });
+            config.category_styles.Add(new CategoryStyleEntry { key = "royal", label = new List<ScopeCell> { new ScopeCell("en", "Royal Government") }, icon_key = "unknown", search_keywords = new List<string>() });
+            config.pois.Add(new POIData { id = "poi_1", name = PlaceText.Words("Palace"), category = "royal" });
             _window = new PoiEditorWindowHost(config, "_showGlobalMarker");
             yield return _window.WaitForRepaint();
             Assert.IsTrue(_window.ScreenRects.ContainsKey("Category name pt#0"), "precondition: a two-language card shows a pt cell per category");
-            Assert.IsFalse(_window.ScreenRects.ContainsKey("Category name en#0"), "the first language reads the Category label: no cell of its own");
-            Assert.IsEmpty(_window.Config.category_styles[0].label_by_language, "drawing the cells writes nothing");
+            Assert.IsFalse(_window.ScreenRects.ContainsKey("Category name en#0"), "the Editor's language is the Category label's: no cell of its own");
+            Assert.AreEqual(1, _window.Config.category_styles[0].label.Count, "drawing the cells writes nothing");
 
             yield return _window.ReplaceText("Category name pt#0", "Governo Real");
             yield return _window.ClickAway();
             var row = _window.Config.category_styles[0];
-            Assert.AreEqual("Governo Real", POIEditorToolWindow.LanguageEntryValue(row.label_by_language, "pt"), "typing stored the Portuguese name");
-            Assert.AreEqual("Royal Government", row.label, "the label is untouched");
+            Assert.AreEqual("Governo Real", POIEditorToolWindow.LanguageEntryValue(row.label, "pt"), "typing stored the Portuguese name");
+            Assert.AreEqual("Royal Government", POIEditorToolWindow.LanguageEntryValue(row.label, "en"), "the English cell is untouched");
             var poi = _window.Config.pois[0];
             Assert.AreEqual("Governo Real", PoiSubtitle.Of(poi, _window.Config, false, "pt"), "a Portuguese card's chip");
             Assert.AreEqual("Royal Government", PoiSubtitle.Of(poi, _window.Config, false, "en"), "an English card's chip");
-            Assert.AreEqual("Royal Government", PoiSubtitle.Of(poi, _window.Config), "results and search (no visitor language): the one label");
+            var found = SearchKeywordSources.Collect(_window.Config, poi).Where(w => w.Origin == SearchKeywordSources.OriginCategory).Select(w => w.Text).ToList();
+            CollectionAssert.IsSubsetOf(new[] { "Royal Government", "Governo Real" }, found, "the search finds the category in both languages");
             Assert.IsTrue(_window.Unsaved);
 
             yield return _window.ReplaceText("Category name pt#0", "");
             yield return _window.ClickAway();
             row = _window.Config.category_styles[0];
-            Assert.IsEmpty(row.label_by_language, "an emptied cell removes the entry: no blank name stays behind");
-            Assert.AreEqual("Royal Government", PoiSubtitle.Of(poi, _window.Config, false, "pt"), "and Portuguese falls back to the label");
+            Assert.AreEqual(1, row.label.Count, "an emptied cell removes the entry: no blank name stays behind");
+            Assert.AreEqual("royal", PoiSubtitle.Of(poi, _window.Config, false, "pt"), "Portuguese has no name now: the key, never the English one");
             yield return _window.PressUndo();
-            Assert.AreEqual("Governo Real", POIEditorToolWindow.LanguageEntryValue(_window.Config.category_styles[0].label_by_language, "pt"), "Ctrl+Z brings the name back");
+            Assert.AreEqual("Governo Real", POIEditorToolWindow.LanguageEntryValue(_window.Config.category_styles[0].label, "pt"), "Ctrl+Z brings the name back");
 
             _window.Config.langs = WallLanguageRule.Of("en");
             _window.ScreenRects.Clear();
@@ -324,9 +326,9 @@ namespace TileStories.Editor.Tests
                 CollectionAssert.AllItemsAreUnique(keys, table + ": keys are unique");
                 Assert.IsTrue(rows.All(r => !string.IsNullOrWhiteSpace(name(r))), table + ": every row has a name a visitor can read");
             }
-            CheckTable("Category", config.category_styles, e => e.key, e => e.label);
-            CheckTable("Badge", config.badge_categories, e => e.key, e => e.label);
-            CheckTable("Outline Types", config.outline_levels, e => e.key, e => e.label);
+            CheckTable("Category", config.category_styles, e => e.key, e => PlaceText.EditorCell(e.label));
+            CheckTable("Badge", config.badge_categories, e => e.key, e => PlaceText.EditorCell(e.label));
+            CheckTable("Outline Types", config.outline_levels, e => e.key, e => PlaceText.EditorCell(e.label));
             CheckTable("Hierarchy Levels", config.hierarchy_levels, e => e.key, e => e.level_name);
             CheckTable("Keyword Fields", config.search_fields, e => e.key, e => e.label);
 
@@ -358,9 +360,9 @@ namespace TileStories.Editor.Tests
             var config = NewConfig();
             config.outline_levels.AddRange(new[]
             {
-                new OutlineLevelEntry { key = "level_1", label = "A", line_style = "solid", search_keywords = new List<string>() },
-                new OutlineLevelEntry { key = "level_2", label = "B", line_style = "solid", search_keywords = new List<string>() },
-                new OutlineLevelEntry { key = "level_3", label = "C", line_style = "solid", search_keywords = new List<string>() },
+                new OutlineLevelEntry { key = "level_1", label = PlaceText.Words("A"), line_style = "solid", search_keywords = new List<string>() },
+                new OutlineLevelEntry { key = "level_2", label = PlaceText.Words("B"), line_style = "solid", search_keywords = new List<string>() },
+                new OutlineLevelEntry { key = "level_3", label = PlaceText.Words("C"), line_style = "solid", search_keywords = new List<string>() },
             });
             config.pois.Add(new POIData { id = "poi_c", has_status = true, status_level_key = "level_3" });
             _window = new PoiEditorWindowHost(config, "_showGlobalOutline");
@@ -368,7 +370,7 @@ namespace TileStories.Editor.Tests
 
             _window.Click("Outline delete#1");
             yield return _window.WaitForRepaint();
-            CollectionAssert.AreEqual(new[] { "A", "C" }, _window.Config.outline_levels.Select(l => l.label).ToList(),
+            CollectionAssert.AreEqual(new[] { "A", "C" }, _window.Config.outline_levels.Select(l => PlaceText.EditorCell(l.label)).ToList(),
                 "a real click on row B's trash removes B (no POI uses it, so nothing is asked)");
 
             _window.Click("+ Add outline level#0");
@@ -377,7 +379,7 @@ namespace TileStories.Editor.Tests
             var keys = _window.Config.outline_levels.Select(l => l.key).ToList();
             Assert.AreEqual(3, keys.Count, "a real click on '+ Add outline level' adds one row");
             CollectionAssert.AllItemsAreUnique(keys, "the new row must not reuse a key another row still has");
-            Assert.AreEqual("C", _window.Config.outline_levels.Single(l => l.key == "level_3").label,
+            Assert.AreEqual("C", PlaceText.Editor(_window.Config.outline_levels.Single(l => l.key == "level_3").label),
                 "the POI on level_3 still points at row C, not at the new row");
             Assert.AreEqual("outline_3", keys[2], "an outline row's key names its own table, never a hierarchy-looking level_N");
             Assert.IsTrue(_window.Unsaved, "both clicks went through the window's mutation scope");
@@ -391,8 +393,8 @@ namespace TileStories.Editor.Tests
             var config = NewConfig();
             config.badge_categories.AddRange(new[]
             {
-                new BadgeCategoryEntry { key = "intact", label = "Intact", icon_key = "unknown", search_keywords = new List<string>() },
-                new BadgeCategoryEntry { key = "badge_3", label = "Other", icon_key = "unknown", search_keywords = new List<string>() },
+                new BadgeCategoryEntry { key = "intact", label = PlaceText.Words("Intact"), icon_key = "unknown", search_keywords = new List<string>() },
+                new BadgeCategoryEntry { key = "badge_3", label = PlaceText.Words("Other"), icon_key = "unknown", search_keywords = new List<string>() },
             });
             _window = new PoiEditorWindowHost(config, "_showGlobalBadge");
             yield return _window.WaitForRepaint();
@@ -403,7 +405,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(3, _window.Config.badge_categories.Count, "a real click on '+ Add badge category' adds one row");
             var added = _window.Config.badge_categories[2];
             Assert.AreEqual("badge_4", added.key, "Count + 1 = badge_3 is taken, so the next free key");
-            Assert.AreEqual("New Badge", added.label);
+            Assert.AreEqual("New Badge", PlaceText.EditorCell(added.label));
             CollectionAssert.AllItemsAreUnique(_window.Config.badge_categories.Select(b => b.key).ToList());
         }
 
@@ -413,19 +415,19 @@ namespace TileStories.Editor.Tests
             var config = NewConfig();
             config.badge_categories.AddRange(new[]
             {
-                new BadgeCategoryEntry { key = "partial_damage", label = "Partial Damage", icon_key = "unknown", search_keywords = new List<string>() },
-                new BadgeCategoryEntry { key = "intact", label = "Intact", icon_key = "unknown", search_keywords = new List<string>() },
+                new BadgeCategoryEntry { key = "partial_damage", label = PlaceText.Words("Partial Damage"), icon_key = "unknown", search_keywords = new List<string>() },
+                new BadgeCategoryEntry { key = "intact", label = PlaceText.Words("Intact"), icon_key = "unknown", search_keywords = new List<string>() },
             });
-            config.pois.Add(new POIData { id = "poi_1", name = "North tower", badge_category = "partial_damage" });
-            config.pois.Add(new POIData { id = "poi_2", name = "South gate", badge_category = "partial_damage" });
-            config.pois.Add(new POIData { id = "poi_3", name = "Chapel", badge_category = "intact" });
+            config.pois.Add(new POIData { id = "poi_1", name = PlaceText.Words("North tower"), badge_category = "partial_damage" });
+            config.pois.Add(new POIData { id = "poi_2", name = PlaceText.Words("South gate"), badge_category = "partial_damage" });
+            config.pois.Add(new POIData { id = "poi_3", name = PlaceText.Words("Chapel"), badge_category = "intact" });
             _window = new PoiEditorWindowHost(config, "_showGlobalBadge");
             yield return _window.WaitForRepaint();
 
             yield return _window.ReplaceText("Badge label#0", "Cracked");
 
             var row = _window.Config.badge_categories[0];
-            Assert.AreEqual("Cracked", row.label, "typing replaces the badge's label");
+            Assert.AreEqual("Cracked", PlaceText.EditorCell(row.label), "typing replaces the badge's label");
             Assert.AreEqual("partial_damage", row.key, "the key POIs store never changes");
             CollectionAssert.AreEqual(new[] { "partial_damage", "partial_damage", "intact" },
                 _window.Config.pois.Select(p => p.badge_category).ToList(), "no POI is rewritten or orphaned by a rename");
@@ -444,7 +446,7 @@ namespace TileStories.Editor.Tests
             // One real Ctrl+Z takes the whole rename back (grouped undo), and the key is never touched
             yield return _window.ClickAway();
             yield return _window.PressUndo();
-            Assert.AreEqual("Partial Damage", _window.Config.badge_categories[0].label, "one Ctrl+Z undoes the rename");
+            Assert.AreEqual("Partial Damage", PlaceText.EditorCell(_window.Config.badge_categories[0].label), "one Ctrl+Z undoes the rename");
             Assert.AreEqual("partial_damage", _window.Config.badge_categories[0].key);
         }
 
@@ -455,7 +457,7 @@ namespace TileStories.Editor.Tests
             var config = NewConfig();
             config.badge_categories.AddRange(DefaultBadgeCategories.Create());
             config.outline_levels.AddRange(DefaultOutlineLevels.Create());
-            config.badge_categories.Single(b => b.key == "unknown_damage").label = "Fate unknown";
+            config.badge_categories.Single(b => b.key == "unknown_damage").label = PlaceText.Words("Fate unknown");
             var poi = new POIData { id = "poi_1", has_status = true, badge_category = "intact", status_level_key = "intact" };
             config.pois.Add(poi);
 
@@ -480,16 +482,16 @@ namespace TileStories.Editor.Tests
             var config = NewConfig();
             config.category_styles.AddRange(new[]
             {
-                new CategoryStyleEntry { key = "religious", label = "Religious" },
-                new CategoryStyleEntry { key = "", label = "Civic" },
-                new CategoryStyleEntry { key = "religious", label = "Sacred" },
+                new CategoryStyleEntry { key = "religious", label = PlaceText.Words("Religious") },
+                new CategoryStyleEntry { key = "", label = PlaceText.Words("Civic") },
+                new CategoryStyleEntry { key = "religious", label = PlaceText.Words("Sacred") },
             });
             config.badge_categories.AddRange(new[]
             {
-                new BadgeCategoryEntry { key = "intact", label = "Intact" },
-                new BadgeCategoryEntry { key = "intact", label = "Whole" },
+                new BadgeCategoryEntry { key = "intact", label = PlaceText.Words("Intact") },
+                new BadgeCategoryEntry { key = "intact", label = PlaceText.Words("Whole") },
             });
-            config.outline_levels.Add(new OutlineLevelEntry { key = "  ", label = "Ruined", line_style = "solid" });
+            config.outline_levels.Add(new OutlineLevelEntry { key = "  ", label = PlaceText.Words("Ruined"), line_style = "solid" });
             config.hierarchy_levels.AddRange(new[]
             {
                 new HierarchyLevelEntry { key = "level_1", level_name = "Hub", size_cm = 10f },
@@ -500,7 +502,7 @@ namespace TileStories.Editor.Tests
                 new() { key = "field_1", label = "Material" },
                 new() { key = "field_1", label = "Era" },
             };
-            config.pois.Add(new POIData { id = "poi_1", name = "North tower", category = "religious", badge_category = "intact",
+            config.pois.Add(new POIData { id = "poi_1", name = PlaceText.Words("North tower"), category = "religious", badge_category = "intact",
                 hierarchy_level_key = "level_1",
                 search_keyword_fields = new List<POISearchKeywordField> { new() { field_key = "field_1", keywords = new List<string> { "stone" } } } });
             return config;
@@ -577,7 +579,7 @@ namespace TileStories.Editor.Tests
         {
             var config = NewConfig();
             config.hierarchy_levels.Add(new HierarchyLevelEntry { key = "level_1", level_name = "Hub", priority = 1, size_cm = 10f, search_keywords = new List<string>() });
-            config.outline_levels.Add(new OutlineLevelEntry { key = "outline_1", label = "Ruined", line_style = "solid", search_keywords = new List<string>() });
+            config.outline_levels.Add(new OutlineLevelEntry { key = "outline_1", label = PlaceText.Words("Ruined"), line_style = "solid", search_keywords = new List<string>() });
             _window = new PoiEditorWindowHost(config, "_showGlobalHierarchy");
             _window.SetWindowField("_showGlobalOutline", true);
             yield return _window.WaitForRepaint();
@@ -612,9 +614,9 @@ namespace TileStories.Editor.Tests
             var config = NewConfig();
             config.category_styles.AddRange(new[]
             {
-                new CategoryStyleEntry { key = "category_1", label = "Military", icon_key = "unknown", search_keywords = new List<string>() },
-                new CategoryStyleEntry { key = "category_2", label = "Civic", icon_key = "unknown", search_keywords = new List<string>() },
-                new CategoryStyleEntry { key = "category_3", label = "Religious", icon_key = "unknown", search_keywords = new List<string>() },
+                new CategoryStyleEntry { key = "category_1", label = PlaceText.Words("Military"), icon_key = "unknown", search_keywords = new List<string>() },
+                new CategoryStyleEntry { key = "category_2", label = PlaceText.Words("Civic"), icon_key = "unknown", search_keywords = new List<string>() },
+                new CategoryStyleEntry { key = "category_3", label = PlaceText.Words("Religious"), icon_key = "unknown", search_keywords = new List<string>() },
             });
             config.badge_categories.AddRange(DefaultBadgeCategories.Create());
             config.outline_levels.AddRange(DefaultOutlineLevels.Create());
@@ -626,8 +628,8 @@ namespace TileStories.Editor.Tests
             // - clear the third: click in, Ctrl+A, a real Backspace (ReplaceText with no text)
             yield return _window.ReplaceText("Category label#2", "");
             yield return _window.ClickAway();
-            Assert.AreEqual(" military", _window.Config.category_styles[1].label, "precondition: the real typing reached the config");
-            Assert.AreEqual("", _window.Config.category_styles[2].label);
+            Assert.AreEqual(" military", PlaceText.EditorCell(_window.Config.category_styles[1].label), "precondition: the real typing reached the config");
+            Assert.AreEqual("", PlaceText.EditorCell(_window.Config.category_styles[2].label));
 
             try
             {

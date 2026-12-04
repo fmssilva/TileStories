@@ -1,12 +1,21 @@
 {
   "format": "place",
-  "version": 2,
+  "version": 3,
   "id": "camera_economic",
   "badge_category": "destroyed",
   "category": "economic",
   "has_status": true,
   "hierarchy_level_key": "level_5",
-  "name": "Mercado da Ribeira",
+  "name": [
+    {
+      "key": "en",
+      "value": "Mercado da Ribeira"
+    },
+    {
+      "key": "pt",
+      "value": "Mercado da Ribeira"
+    }
+  ],
   "position": {
     "x": -1.9300001,
     "y": 0.42,
@@ -15,5 +24,14 @@
   "position_verified": true,
   "status_level_key": "destroyed",
   "status_pct": 100.0,
-  "summary": "The riverside food market of Cais do Sodré"
+  "summary": [
+    {
+      "key": "en",
+      "value": "The riverside food market of Cais do Sodré"
+    },
+    {
+      "key": "pt",
+      "value": "The riverside food market of Cais do Sodré"
+    }
+  ]
 }

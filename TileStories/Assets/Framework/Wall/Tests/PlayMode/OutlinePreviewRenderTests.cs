@@ -171,8 +171,8 @@ namespace TileStories.Tests
             yield return null;
 
             var cells = CellsOf(WallDemoHost.Of(ws).OutlinePreviewRoot);
-            var firstCell = cells.First(c => c.name == "Preview_" + (string.IsNullOrWhiteSpace(first.label) ? first.key : first.label));
-            var secondCell = cells.First(c => c.name == "Preview_" + (string.IsNullOrWhiteSpace(second.label) ? second.key : second.label));
+            var firstCell = cells.First(c => c.name == "Preview_" + (string.IsNullOrWhiteSpace(PlaceText.Editor(first.label)) ? first.key : PlaceText.Editor(first.label)));
+            var secondCell = cells.First(c => c.name == "Preview_" + (string.IsNullOrWhiteSpace(PlaceText.Editor(second.label)) ? second.key : PlaceText.Editor(second.label)));
 
             ColorUtility.TryParseHtmlString("#FF0000", out var expectedFirst);
             ColorUtility.TryParseHtmlString("#00FF00", out var expectedSecond);
@@ -213,7 +213,7 @@ namespace TileStories.Tests
             int countBefore = CellsOf(before).Count;
 
             var edited = JsonUtility.FromJson<WallConfigData>(JsonUtility.ToJson(_config));
-            edited.outline_levels.Add(new OutlineLevelEntry { key = "extra_level", label = "Extra", pct = 50f, line_style = "solid", color_hex = "" });
+            edited.outline_levels.Add(new OutlineLevelEntry { key = "extra_level", label = PlaceText.Words("Extra"), pct = 50f, line_style = "solid", color_hex = "" });
             ws.ApplyMarkerSettings(edited);
             yield return null;
 

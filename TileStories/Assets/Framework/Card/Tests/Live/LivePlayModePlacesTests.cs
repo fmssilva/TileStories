@@ -139,9 +139,9 @@ namespace TileStories.Editor.Tests
                 //    afterwards shows the new name and summary with no reload (The Camera: no header block, its name and summary are the header)
                 var config = _window.Config;
                 var camera = config.pois.Single(p => p.id == "camera");
-                yield return Edit(() => camera.name = "Live camera");
+                yield return Edit(() => camera.name = PlaceText.Words("Live camera"));
                 AssertOneSetOfPoints("after a marker push");
-                yield return Edit(() => _window.Config.pois.Single(p => p.id == "camera").summary = "A summary typed while it runs");
+                yield return Edit(() => _window.Config.pois.Single(p => p.id == "camera").summary = PlaceText.Words("A summary typed while it runs"));
                 AssertOneSetOfPoints("after a summary push");
                 SelectionEventBus.Select("camera");
                 yield return Frames(20);

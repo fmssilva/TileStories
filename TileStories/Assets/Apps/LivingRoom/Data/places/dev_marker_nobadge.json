@@ -1,11 +1,20 @@
 {
   "format": "place",
-  "version": 2,
+  "version": 3,
   "id": "dev_marker_nobadge",
   "category": "residential",
   "has_status": true,
   "hierarchy_level_key": "level_3",
-  "name": "Dev No Badge Category",
+  "name": [
+    {
+      "key": "en",
+      "value": "Dev No Badge Category"
+    },
+    {
+      "key": "pt",
+      "value": "Dev No Badge Category"
+    }
+  ],
   "position": {
     "x": 5.5,
     "y": 1.0,

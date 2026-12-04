@@ -108,9 +108,9 @@ namespace TileStories.Editor.Tests
             {
                 var config = new WallConfigData { wall_id = "rt" };
                 config.langs = WallLanguageRule.Of(Languages);
-                config.pois.Add(new POIData { id = "poi_1", name = "North Tower", has_status = true, status_pct = 20f });
+                config.pois.Add(new POIData { id = "poi_1", name = PlaceText.Words("North Tower"), has_status = true, status_pct = 20f });
                 // - a status on both: kinds that compare the POI with another (poi_2) have something to show
-                config.pois.Add(new POIData { id = "poi_2", name = "South Gate", has_status = true, status_pct = 60f });
+                config.pois.Add(new POIData { id = "poi_2", name = PlaceText.Words("South Gate"), has_status = true, status_pct = 60f });
                 t.GetField("_config", Instance).SetValue(window, config);
                 t.GetMethod("InitializeConfigHistory", Instance).Invoke(window, null);
                 WallConfigData Live() => (WallConfigData)t.GetField("_config", Instance).GetValue(window);

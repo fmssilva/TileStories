@@ -409,7 +409,8 @@ namespace TileStories.Editor.Tests
             AssertChanges(c => c.pois[0].category = "changed_category", "POI category");
             AssertChanges(c => c.pois[0].badge_category = "changed_badge", "POI badge_category");
             AssertChanges(c => c.pois[0].has_custom_symbol = !c.pois[0].has_custom_symbol, "POI has_custom_symbol");
-            AssertChanges(c => c.pois[0].name += "_renamed", "POI name (the marker's label text)");
+            AssertChanges(c => c.pois[0].name = PlaceText.Words(PlaceText.EditorName(c.pois[0]) + "_renamed"), "POI name (the marker's label text)");
+            AssertChanges(c => c.pois[0].name.Add(new ScopeCell("fr", "Nom")), "POI name in another language");
 
             var unrelated = LoadShippedConfig();
             unrelated.pois[0].editor_rotation_deg += 10f;

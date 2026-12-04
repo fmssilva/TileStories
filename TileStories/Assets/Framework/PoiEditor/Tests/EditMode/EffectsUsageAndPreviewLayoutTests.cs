@@ -19,9 +19,9 @@ namespace TileStories.Editor.Tests
             config.hierarchy_levels.Add(new HierarchyLevelEntry { key = "l1", size_cm = 30f, ripple_effect = "ripple_discs", halo_effect = "halo_ring", pulse = true, reveal_delay_s = 0f, reveal_duration_s = 0.5f });
             config.hierarchy_levels.Add(new HierarchyLevelEntry { key = "l2", size_cm = 20f, ripple_effect = "ripple_rings", halo_effect = "none", pulse = false, reveal_delay_s = 0.2f, reveal_duration_s = 0.4f });
             config.hierarchy_levels.Add(new HierarchyLevelEntry { key = "l3", size_cm = 10f, ripple_effect = "none", halo_effect = "beacon", pulse = true, reveal_delay_s = 0.5f, reveal_duration_s = 0.3f });
-            config.pois.Add(new POIData { id = "a", name = "Alpha", hierarchy_level_key = "l1" });
-            config.pois.Add(new POIData { id = "b", name = "Bravo", hierarchy_level_key = "l1" });
-            config.pois.Add(new POIData { id = "c", name = "Charlie", hierarchy_level_key = "l2" });
+            config.pois.Add(new POIData { id = "a", name = PlaceText.Words("Alpha"), hierarchy_level_key = "l1" });
+            config.pois.Add(new POIData { id = "b", name = PlaceText.Words("Bravo"), hierarchy_level_key = "l1" });
+            config.pois.Add(new POIData { id = "c", name = PlaceText.Words("Charlie"), hierarchy_level_key = "l2" });
             return config;
         }
 

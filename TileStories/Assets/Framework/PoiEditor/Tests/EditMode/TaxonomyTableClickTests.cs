@@ -7,6 +7,7 @@ using UnityEngine;
 using UnityEngine.TestTools;
 using TileStories.Data;
 using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
@@ -53,7 +54,7 @@ namespace TileStories.Editor.Tests
                 hierarchy_levels = new List<HierarchyLevelEntry>(),
                 category_styles = new List<CategoryStyleEntry> { new CategoryStyleEntry { key = "cat_a", icon_key = "unknown", color_hex = "#336699", search_keywords = new List<string>() } },
                 badge_categories = new List<BadgeCategoryEntry> { new BadgeCategoryEntry { key = "badge_a", icon_key = "unknown", color_hex = "#999999", search_keywords = new List<string>() } },
-                outline_levels = new List<OutlineLevelEntry> { new OutlineLevelEntry { key = "level_1", label = "Intact", pct = 0f, line_style = "solid", search_keywords = new List<string>() } }
+                outline_levels = new List<OutlineLevelEntry> { new OutlineLevelEntry { key = "level_1", label = PlaceText.Words("Intact"), pct = 0f, line_style = "solid", search_keywords = new List<string>() } }
             };
 
             _editor = ScriptableObject.CreateInstance<POIEditorToolWindow>();

@@ -10,6 +10,7 @@
 
 using System.Collections.Generic;
 using TileStories.Data;
+using TileStories.Wall;
 
 namespace TileStories.Editor
 {
@@ -26,7 +27,7 @@ namespace TileStories.Editor
                 new BadgeCategoryEntry
                 {
                     key = "intact",
-                    label = "Intact",
+                    label = PlaceText.Words("Intact"),
                     icon_key = "IconIntact",
                     color_hex = "#22C55E",
                     details = "No visible damage -- building appears complete and maintained."
@@ -34,7 +35,7 @@ namespace TileStories.Editor
                 new BadgeCategoryEntry
                 {
                     key = "partial_damage",
-                    label = "Partial Damage",
+                    label = PlaceText.Words("Partial Damage"),
                     icon_key = "IconPartialDamage",
                     color_hex = "#F97316",
                     details = "Visible damage but structure largely standing."
@@ -42,7 +43,7 @@ namespace TileStories.Editor
                 new BadgeCategoryEntry
                 {
                     key = "destroyed",
-                    label = "Destroyed",
+                    label = PlaceText.Words("Destroyed"),
                     icon_key = "IconDestroyed",
                     color_hex = "#991B1B",
                     details = "Severely damaged or collapsed -- little original structure remains."
@@ -50,7 +51,7 @@ namespace TileStories.Editor
                 new BadgeCategoryEntry
                 {
                     key = "unknown_damage",
-                    label = "Unknown Damage",
+                    label = PlaceText.Words("Unknown Damage"),
                     icon_key = "IconUnknownDamage",
                     color_hex = "#71717A",
                     details = "Damage state not assessed or data unavailable."

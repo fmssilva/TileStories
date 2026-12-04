@@ -35,8 +35,8 @@ namespace TileStories.Editor.Tests
         protected static WallConfigData TwoPoiConfig()
         {
             var config = new WallConfigData { wall_id = "t" };
-            config.pois.Add(new POIData { id = "poi_1", name = "North Tower", summary = "Built in 1640." });
-            config.pois.Add(new POIData { id = "poi_2", name = "South Gate" });
+            config.pois.Add(new POIData { id = "poi_1", name = PlaceText.Words("North Tower"), summary = PlaceText.Words("Built in 1640.") });
+            config.pois.Add(new POIData { id = "poi_2", name = PlaceText.Words("South Gate") });
             return config;
         }
 
@@ -2422,7 +2422,7 @@ namespace TileStories.Editor.Tests
             questions.items.Add(Row(Text("explanation", "No question"), Text("option_1", "a"), Text("option_2", "b"), new() { key = "correct", value = "1" }));
             questions.items.Add(Row(Text("question", "No right option"), Text("explanation", "Because."), Text("option_1", "a"), Text("option_2", "b")));
             block.fields.Add(questions);
-            var poi = new POIData { id = "poi_1", name = "North Tower" };
+            var poi = new POIData { id = "poi_1", name = PlaceText.Words("North Tower") };
 
             var warnings = POIEditorToolWindow.CardBlockWarnings(block, BuiltInBlocks.KnowledgeCheck, new CardSettings(), poi);
             CollectionAssert.AreEqual(new[]

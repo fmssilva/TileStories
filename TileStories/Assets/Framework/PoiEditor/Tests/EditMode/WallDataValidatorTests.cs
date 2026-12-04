@@ -50,6 +50,24 @@ namespace TileStories.Editor.Tests
             return file;
         }
 
+        // V8: a place with no name in a wall language is a warning naming it (by name, its id beside), never an error; one with every
+        // language's name has none
+        [Test]
+        public void APlaceWithNoNameInALanguage_IsAWarningNamingIt()
+        {
+            var config = new TileStories.Data.WallConfigData { langs = WallLanguageRule.Of("en", "pt") };
+            config.pois.Add(new TileStories.Data.POIData { id = "gate", name = new List<TileStories.Services.ScopeCell> { new TileStories.Services.ScopeCell("en", "North gate") } });
+            config.pois.Add(new TileStories.Data.POIData { id = "keep", name = PlaceText.Words("Keep", config.langs) });
+            config.pois.Add(new TileStories.Data.POIData { id = "blank" });
+            var findings = new List<WallDataFinding>();
+            WallDataValidator.CheckPlaceNames(config, findings);
+            Assert.AreEqual(2, findings.Count, string.Join("; ", findings.Select(f => f.Message)));
+            Assert.IsTrue(findings.All(f => !f.IsError), "a warning, never a block");
+            Assert.AreEqual("places/gate.json", findings[0].File);
+            StringAssert.Contains("'North gate' (gate) has no name in 'pt'", findings[0].Message);
+            StringAssert.Contains("with no name (blank) has no name in 'en', 'pt'", findings[1].Message);
+        }
+
         [Test]
         public void TheShippedLivingRoom_HasTheSameFindingsAsBeforeTheFamilies_AndNoneFromItsTime()
         {

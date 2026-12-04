@@ -26,7 +26,7 @@ namespace TileStories.Editor.Tests
             var config = TestWall.Load();
             var before = Docs(config);
             // - an ordinary place (a category neighbour): the two showcase cards hold most of the wall's bytes (`_6.3` SIZES)
-            config.pois.Single(p => p.id == "camera_military").name = "The barracks, renamed";
+            config.pois.Single(p => p.id == "camera_military").name = PlaceText.Words("The barracks, renamed");
             var history = new DocumentHistory();
 
             var step = history.Record(before, Docs(config), gesture: null);
@@ -41,7 +41,7 @@ namespace TileStories.Editor.Tests
         {
             var config = TestWall.Load();
             var before = Docs(config);
-            config.pois.Add(new POIData { id = "new_place", name = "A new place" });
+            config.pois.Add(new POIData { id = "new_place", name = PlaceText.Words("A new place") });
             var history = new DocumentHistory();
             var step = history.Record(before, Docs(config), null);
 
@@ -111,10 +111,10 @@ namespace TileStories.Editor.Tests
                     Assert.AreEqual(0, window.UndoStepsLeft, type + ": nothing compared, nothing recorded");
                 }
                 Event.current = new Event { type = EventType.MouseUp };
-                scope.Invoke(window, new object[] { (Action)(() => Config().pois[0].summary = "clicked"), false });
+                scope.Invoke(window, new object[] { (Action)(() => Config().pois[0].summary = PlaceText.Words("clicked")), false });
                 Assert.AreEqual(1, window.UndoStepsLeft, "a click's edit is one step");
                 t.GetMethod("UndoConfigChange", Instance).Invoke(window, null);
-                Assert.AreEqual(TestWall.Load().pois[0].summary, Config().pois[0].summary, "undo restores the place");
+                Assert.AreEqual(PlaceText.Editor(TestWall.Load().pois[0].summary), PlaceText.Editor(Config().pois[0].summary), "undo restores the place");
             }
             finally
             {
@@ -135,10 +135,10 @@ namespace TileStories.Editor.Tests
                 var t = typeof(POIEditorToolWindow);
                 t.GetField("_config", Instance).SetValue(window, config);
                 t.GetMethod("InitializeConfigHistory", Instance).Invoke(window, null);
-                t.GetMethod("DrawConfigMutationScope", Instance).Invoke(window, new object[] { (Action)(() => config.pois[1].name = "edited"), false });
+                t.GetMethod("DrawConfigMutationScope", Instance).Invoke(window, new object[] { (Action)(() => config.pois[1].name = PlaceText.Words("edited")), false });
                 Assert.AreEqual(1, window.UndoStepsLeft);
                 t.GetMethod("UndoConfigChange", Instance).Invoke(window, null);
-                Assert.IsTrue(string.IsNullOrEmpty(((WallConfigData)t.GetField("_config", Instance).GetValue(window)).pois[1].name), "undone");
+                Assert.IsTrue(string.IsNullOrEmpty(PlaceText.Editor(((WallConfigData)t.GetField("_config", Instance).GetValue(window)).pois[1].name)), "undone");
             }
             finally { UnityEngine.Object.DestroyImmediate(window); }
         }

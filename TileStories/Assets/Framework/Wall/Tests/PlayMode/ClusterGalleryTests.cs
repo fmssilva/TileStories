@@ -96,7 +96,7 @@ namespace TileStories.Tests
                     var mgo = Object.Instantiate(markerPrefab, parent);
                     mgo.name = "member_" + idx;
                     var anchor = mgo.GetComponent<POIAnchor>() ?? mgo.AddComponent<POIAnchor>();
-                    anchor.Initialise(new POIData { id = entry.Label + "_m" + idx, name = cc.Category, category = cc.Category });
+                    anchor.Initialise(new POIData { id = entry.Label + "_m" + idx, name = PlaceText.Words(cc.Category), category = cc.Category });
                     var view = mgo.GetComponentInChildren<MarkerView>();
                     view.Initialise(anchor, ClusterGalleryDefinitions.Settings(), MarkerEffectFlags.None);
                     members.Add(view);

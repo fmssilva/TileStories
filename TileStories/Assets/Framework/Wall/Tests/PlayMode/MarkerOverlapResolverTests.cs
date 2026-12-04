@@ -26,7 +26,7 @@ namespace TileStories.Tests
 
             // POIAnchor holds the POIData this MarkerView renders.
             var anchor = go.AddComponent<POIAnchor>();
-            var poiData = new POIData { id = id, name = id, category = "test" };
+            var poiData = new POIData { id = id, name = PlaceText.Words(id), category = "test" };
             anchor.Initialise(poiData);
 
             var markerView = go.AddComponent<MarkerView>();

@@ -75,7 +75,7 @@ namespace TileStories.Editor.Tests
                 foreach (string language in WallLanguageRule.Codes(config.langs))
                 {
                     string title = new BlockFieldReader(header, new WordAt(language, "expert")).Text(BlockStackBuilder.HeaderTitleField);
-                    if (title.Length == 0) title = poi.name;
+                    if (title.Length == 0) title = PlaceText.Editor(poi.name);
                     int lines = HeroTitleMeasure.Lines(title);
                     measured.Add(poi.id + "/" + language + " \"" + title + "\" " + lines);
                     Assert.That(lines, Is.InRange(1, 2), poi.id + " in " + language + ": \"" + title + "\" takes " + lines + " lines");
@@ -93,7 +93,7 @@ namespace TileStories.Editor.Tests
             Assert.GreaterOrEqual(HeroTitleMeasure.Lines(longTitle), 3, "precondition: the long title needs 3+ lines in the real face");
             var settings = new CardSettings();
             var languages = WallLanguageRule.Of("en", "pt");
-            var poi = new POIData { id = "poi_1", name = "Palace" };
+            var poi = new POIData { id = "poi_1", name = PlaceText.Words("Palace") };
             var header = new BlockInstanceData { key = "block_1", kind = BuiltInBlocks.HeaderKind, variant = BuiltInBlocks.HeaderImageParallax };
             header.fields.Add(new BlockFieldValue { key = BuiltInBlocks.HeaderImageField, asset = "images/castle_hero.png" });
             header.fields.Add(new BlockFieldValue { key = BlockStackBuilder.HeaderTitleField, text = new List<ScopeCell>

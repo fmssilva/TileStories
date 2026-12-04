@@ -20,11 +20,6 @@ namespace TileStories.Editor.Tests
         private static readonly Dictionary<string, string> NotYetCells = new()
         {
             ["GlossaryEntry.term"] = "the glossary's terms: cells at M2a (the card's words)",
-            ["CategoryStyleEntry.label"] = "the category names: cells at M3 (marker labels)",
-            ["BadgeCategoryEntry.label"] = "the badge names (filter chips, search): cells at M3 (marker labels)",
-            ["OutlineLevelEntry.label"] = "the status names (filter chips, card status, search): cells at M3 (marker labels)",
-            ["POIData.name"] = "the places' names: cells at M3",
-            ["POIData.summary"] = "the places' summaries: cells at M3",
             ["SearchFieldDefinition.label"] = "the search fields' names (the filter tray's group titles): cells at M10 (find.json)",
         };
 

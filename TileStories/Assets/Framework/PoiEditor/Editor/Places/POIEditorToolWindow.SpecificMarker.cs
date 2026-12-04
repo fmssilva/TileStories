@@ -4,6 +4,8 @@ using UnityEditor;
 using UnityEngine;
 using TileStories.Data;
 using TileStories.Find;
+using TileStories.Services;
+using TileStories.Card;
 using TileStories.Wall;
 
 namespace TileStories.Editor
@@ -353,7 +355,7 @@ namespace TileStories.Editor
         // popup keeps a stale key visible as "(missing)" instead of silently rewriting it.
         private void DrawPoiMarkerStyleFields(POIData poi)
         {
-            ReferenceRows(_config.category_styles, e => e.key, e => TaxonomyNames.NameOr(e.label, e.key), out var categoryKeys, out var categoryLabels);
+            ReferenceRows(_config.category_styles, e => e.key, e => TaxonomyNames.EditorNameOr(e.label, e.key), out var categoryKeys, out var categoryLabels);
             poi.category = DrawReferencePopupField("Category", poi.category, categoryKeys, categoryLabels,
                 allowNone: false, PoiCategoryHelp);
 
@@ -402,7 +404,7 @@ namespace TileStories.Editor
         private void DrawPoiBadgeStyleFields(POIData poi)
         {
             ReferenceRows(_config.badge_categories, e => e.key,
-                e => TaxonomyNames.NameOr(e.label, e.key), out var badgeKeys, out var badgeLabels);
+                e => TaxonomyNames.EditorNameOr(e.label, e.key), out var badgeKeys, out var badgeLabels);
             poi.badge_category = DrawReferencePopupField("Badge category", poi.badge_category, badgeKeys, badgeLabels,
                 allowNone: true, PoiBadgeCategoryHelp);
         }
@@ -437,7 +439,7 @@ namespace TileStories.Editor
             if (hasLevels)
             {
                 ReferenceRows(_config.outline_levels, e => e.key,
-                    e => TaxonomyNames.NameOr(e.label, e.key) + " (" + e.pct.ToString("0") + "%)",
+                    e => TaxonomyNames.EditorNameOr(e.label, e.key) + " (" + e.pct.ToString("0") + "%)",
                     out var levelKeys, out var levelLabels);
                 string picked = DrawReferencePopupField("Status level", poi.status_level_key, levelKeys, levelLabels,
                     allowNone: false, PoiStatusLevelHelp);
@@ -614,22 +616,19 @@ namespace TileStories.Editor
             EditorRowEnd();
         }
 
-        // The POI's Summary: a short description shown on its card and searched (below its own keywords)
+        // The POI's Name and Summary in every wall language (the card's text boxes' idiom): the name one cell per language, the summary
+        // its language's words at the scope bar's audience (WordCellRule); shown on its card and searched (below its own keywords)
         private void DrawPoiSummaryRows(POIData poi)
         {
-            DrawEditorRow(out float labelRow, out _);
-            GUILayout.Label("Summary", EditorStyles.miniBoldLabel, GUILayout.Width(Mathf.Max(40f, labelRow - 36f)), GUILayout.ExpandWidth(false));
-            HelpInfoButton.Draw("Summary", PoiSummaryHelp);
-            EditorRowEnd();
-
-            DrawEditorRow(out float textRow, out _);
-            var style = new GUIStyle(EditorStyles.textArea) { wordWrap = true };
-            string summary = EditorGUILayout.TextArea(poi.summary ?? "", style, GUILayout.Width(textRow),
-                GUILayout.MinHeight(EditorGUIUtility.singleLineHeight * 2.5f), GUILayout.ExpandWidth(false));
-            EditorRowEnd();
-            // - write only a real change: drawing a POI without a summary must not turn null into ""
-            if (summary != (poi.summary ?? ""))
-                poi.summary = summary;
+            var languages = WallLanguageRule.Codes(_config.langs);
+            var name = new BlockFieldDefinition { Key = "name", Label = "Name", Type = BlockFieldType.LocalizedText, Help = PoiNameHelp };
+            DrawLocalizedRows(name, languages, 0f, "Place name", 0,
+                lang => LanguageEntryValue(poi.name, lang),
+                (lang, text) => SetLanguageEntry(poi.name ??= new List<ScopeCell>(), lang, text));
+            var summary = new BlockFieldDefinition { Key = "summary", Label = "Summary", Type = BlockFieldType.LocalizedLongText, Help = PoiSummaryHelp };
+            DrawLocalizedRows(summary, languages, 0f, "Place summary", 0,
+                lang => WordValue(poi.summary, lang, BarAudience),
+                (lang, text) => SetWord(poi.summary ??= new List<ScopeCell>(), lang, text, BarAudience, BarAudiences));
         }
 
         // "Found by" text: one line per origin, in the order the search ranks them ("Name: The Lamp",
@@ -759,7 +758,7 @@ namespace TileStories.Editor
             var poi = new POIData
             {
                 id = System.Guid.NewGuid().ToString("N"),
-                name = "New POI",
+                name = PlaceText.Words("New POI"),
                 category = FirstAvailableCategory(),
                 position_verified = false,
                 status_pct = 0f,
@@ -914,9 +913,9 @@ namespace TileStories.Editor
         {
             string namePart = StripNumberPrefix(textToSave);
 
-            if (!string.IsNullOrWhiteSpace(namePart) && namePart != poi.name)
+            if (!string.IsNullOrWhiteSpace(namePart) && namePart != PlaceText.EditorName(poi))
             {
-                DrawConfigMutationScope(() => { poi.name = namePart; }, true);
+                DrawConfigMutationScope(() => { poi.name = PlaceText.SetEditor(poi.name, namePart); }, true);
                 RefreshRigVisuals();
             }
 

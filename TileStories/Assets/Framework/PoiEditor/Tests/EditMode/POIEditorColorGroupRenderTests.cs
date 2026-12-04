@@ -18,6 +18,7 @@ using UnityEngine;
 using UnityEngine.TestTools;
 using TileStories;
 using TileStories.Data;
+using TileStories.Wall;
 
 namespace TileStories.Tests
 {
@@ -69,8 +70,8 @@ namespace TileStories.Tests
                         MethodInfo closed = generic.MakeGenericMethod(typeof(CategoryStyleEntry));
 
                         System.Func<CategoryStyleEntry> createNew = () => new CategoryStyleEntry();
-                        System.Func<CategoryStyleEntry, string> getPrimary = e => e.label;
-                        System.Action<CategoryStyleEntry, string> setPrimary = (e, v) => e.label = v;
+                        System.Func<CategoryStyleEntry, string> getPrimary = e => PlaceText.Editor(e.label);
+                        System.Action<CategoryStyleEntry, string> setPrimary = (e, v) => e.label = PlaceText.Words(v);
                         System.Func<CategoryStyleEntry, string> getIcon = e => e.icon_key;
                         System.Action<CategoryStyleEntry, string> setIcon = (e, v) => e.icon_key = v;
                         System.Func<CategoryStyleEntry, string> getColor = e => e.color_hex;

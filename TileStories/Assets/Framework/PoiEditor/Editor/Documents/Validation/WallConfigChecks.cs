@@ -166,9 +166,9 @@ namespace TileStories.Editor
                 }
             }
 
-            Check("Marker > Category Symbols", "Category label", config.category_styles, e => e.label);
-            Check("Badge > Badge Categories", "Badge label", config.badge_categories, e => e.label);
-            Check("Outline > Outline Types", "Outline label", config.outline_levels, e => e.label);
+            Check("Marker > Category Symbols", "Category label", config.category_styles, e => PlaceText.EditorCell(e.label));
+            Check("Badge > Badge Categories", "Badge label", config.badge_categories, e => PlaceText.EditorCell(e.label));
+            Check("Outline > Outline Types", "Outline label", config.outline_levels, e => PlaceText.EditorCell(e.label));
             Check("Hierarchy Levels", "Hierarchy Level Name", config.hierarchy_levels, e => e.level_name);
             Check("Find > Keywords & Synonyms > Keyword Fields", "Label", config.search_fields, e => e.label, "App");
             return issues;

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using UnityEngine;
 using TileStories.Data;
+using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
@@ -109,9 +110,9 @@ namespace TileStories.Editor.Tests
                     // lamp starts captured (previously placed in a scene);
                     // painting and camera start uncaptured so write-back tests
                     // can assert they are only touched when actually matched.
-                    new POIData { id = "lamp", name = "The Lamp", position_verified = true, position = new PositionData { x = 0.1f, y = 0f, z = 0.1f } },
-                    new POIData { id = "painting", name = "The Painting", position_verified = false, position = null },
-                    new POIData { id = "camera", name = "The Camera", position_verified = false, position = null }
+                    new POIData { id = "lamp", name = PlaceText.Words("The Lamp"), position_verified = true, position = new PositionData { x = 0.1f, y = 0f, z = 0.1f } },
+                    new POIData { id = "painting", name = PlaceText.Words("The Painting"), position_verified = false, position = null },
+                    new POIData { id = "camera", name = PlaceText.Words("The Camera"), position_verified = false, position = null }
                 }
             };
         }
@@ -135,14 +136,14 @@ namespace TileStories.Editor.Tests
                     new POIData
                     {
                         id = "lamp",
-                        name = "The Lamp",
+                        name = PlaceText.Words("The Lamp"),
                         position = new PositionData { x = 1.0f, y = 2.0f, z = 3.0f },
                         position_verified = true
                     },
                     new POIData
                     {
                         id = "painting",
-                        name = "The Painting",
+                        name = PlaceText.Words("The Painting"),
                         position = new PositionData { x = 4.0f, y = 5.0f, z = 6.0f },
                         position_verified = true
                     }
@@ -163,7 +164,7 @@ namespace TileStories.Editor.Tests
                     new POIData
                     {
                         id = "lamp",
-                        name = "The Lamp",
+                        name = PlaceText.Words("The Lamp"),
                         position = null,
                         position_verified = false
                     }

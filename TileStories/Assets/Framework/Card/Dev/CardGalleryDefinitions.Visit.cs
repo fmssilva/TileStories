@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using TileStories.Data;
+using TileStories.Wall;
 
 namespace TileStories.Card
 {
@@ -59,7 +60,7 @@ namespace TileStories.Card
 
         private static POIData WallPoi(string id, string name, Vector3 position, string headerTitle)
         {
-            var poi = new POIData { id = id, name = name, category = CategoryKey, hierarchy_level_key = LevelKey };
+            var poi = new POIData { id = id, name = PlaceText.Words(name), category = CategoryKey, hierarchy_level_key = LevelKey };
             At(position)(poi);
             if (headerTitle != null)
             {
@@ -179,7 +180,7 @@ namespace TileStories.Card
 
         private static POIData CategoryPoi(string id, string name, Vector3 position, string category)
         {
-            var poi = new POIData { id = id, name = name, category = category, hierarchy_level_key = LevelKey };
+            var poi = new POIData { id = id, name = PlaceText.Words(name), category = category, hierarchy_level_key = LevelKey };
             At(position)(poi);
             return poi;
         }

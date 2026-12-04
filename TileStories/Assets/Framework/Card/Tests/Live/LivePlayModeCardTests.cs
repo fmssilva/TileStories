@@ -95,7 +95,7 @@ namespace TileStories.Editor.Tests
             var applier = new LivePlayModeCardApplier();
             var config = new WallConfigData();
             config.card_settings = (CardSettings)Filled(typeof(CardSettings));
-            config.pois.Add(new POIData { id = "p1", name = "One", card = (POICardData)Filled(typeof(POICardData)) });
+            config.pois.Add(new POIData { id = "p1", name = PlaceText.Words("One"), card = (POICardData)Filled(typeof(POICardData)) });
 
             int leaves = 0;
             foreach (var owner in new object[] { config.card_settings, config.pois[0].card })
@@ -118,8 +118,8 @@ namespace TileStories.Editor.Tests
             var poi = config.pois.First(p => p.id == "lamp");
             // - a POI's identity, its summary and keywords, and the markers' look are other domains' fields: the card's fingerprint stays
             config.marker_shape = "hexagon";
-            poi.name = "Renamed";
-            poi.summary = "Another summary";
+            poi.name = PlaceText.Words("Renamed");
+            poi.summary = PlaceText.Words("Another summary");
             poi.search_keywords.Add("extra");
             poi.hierarchy_level_key = "level_5";
             Assert.AreEqual(baseline, applier.Fingerprint(config), "a marker, a name, a summary or a keyword is not a card edit");

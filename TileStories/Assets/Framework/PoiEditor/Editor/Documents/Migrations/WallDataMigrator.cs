@@ -67,6 +67,8 @@ namespace TileStories.Editor
                 [("card-library", 1)] = LocalizedListsToCells.Apply,
                 [("terms", 1)] = LocalizedListsToCells.Apply,
                 [("markers", 1)] = LocalizedListsToCells.Apply,
+                [(WallDataFileMap.PlaceFamily, 2)] = PlainNamesToCells.Apply,
+                [("markers", 2)] = PlainNamesToCells.Apply,
             };
 
         // A file of the family from its version up to the family's
@@ -184,6 +186,64 @@ namespace TileStories.Editor
         }
     }
 
+    // place 2 -> 3 and markers 2 -> 3: the plain names become cells, one per wall language holding the text it showed (the author
+    // fills the rest): a place's `name` and `summary`; a category's, badge's and outline level's `label` (a category's
+    // `label_by_language` cells win for their language and the key goes). A blank text writes no key (a fresh word writes nothing).
+    // Every other member is kept as it is, in its place.
+    public static class PlainNamesToCells
+    {
+        // markers.json's lists whose rows' `label` becomes cells
+        private static readonly string[] LabelLists = { "category_styles", "badge_categories", "outline_levels" };
+
+        public static JsonObject Apply(JsonObject doc, string family, MigrationContext context)
+        {
+            context ??= MigrationContext.Default;
+            if (family == WallDataFileMap.PlaceFamily) return Names(doc, new[] { "name", "summary" }, context.Languages, null);
+            var output = new JsonObject();
+            foreach (var member in doc.Members)
+            {
+                if (!LabelLists.Contains(member.Key) || !(member.Value is JsonArray rows)) { output.Set(member.Key, member.Value); continue; }
+                var walked = new JsonArray();
+                walked.Items.AddRange(rows.Items.Select(row => row is JsonObject o ? Names(o, new[] { "label" }, context.Languages, "label_by_language") : row));
+                output.Set(member.Key, walked);
+            }
+            return output;
+        }
+
+        // One record with its plain-string fields turned into cells; `own` (a per-language cell list) folded into the first field
+        private static JsonObject Names(JsonObject record, string[] fields, IReadOnlyList<string> languages, string own)
+        {
+            var ownCells = own == null ? null : record.Get(own) as JsonArray;
+            var output = new JsonObject();
+            foreach (var member in record.Members)
+            {
+                if (member.Key == own) continue;
+                if (!fields.Contains(member.Key) || !(member.Value is JsonString text)) { output.Set(member.Key, member.Value); continue; }
+                var cells = new JsonArray();
+                foreach (string lang in languages)
+                {
+                    string value = OwnValue(member.Key == fields[0] ? ownCells : null, lang) ?? text.Value ?? "";
+                    if (value.Trim() == "") continue;
+                    var cell = new JsonObject();
+                    cell.Set("key", new JsonString(lang));
+                    cell.Set("value", new JsonString(value));
+                    cells.Items.Add(cell);
+                }
+                if (cells.Items.Count > 0) output.Set(member.Key, cells);
+            }
+            return output;
+        }
+
+        // A per-language list's own value for a language (a cell with words), else null
+        private static string OwnValue(JsonArray cells, string lang)
+        {
+            if (cells == null) return null;
+            foreach (var c in cells.Items.OfType<JsonObject>())
+                if ((c.Get("key") as JsonString)?.Value == lang && c.Get("value") is JsonString v && v.Value.Trim() != "") return v.Value;
+            return null;
+        }
+    }
+
     // v1 -> v2: every localized list [{lang, value}] becomes cells (Lab src/core/scope.js): content words one cell per Language x
     // Audience ("en|fun"), each audience given the value it showed; Language-only lists one cell per language ("en"). The cells follow
     // the wall's languages, then any other language in the list (sorted); an empty value writes no cell. Plain-string names and
@@ -239,11 +299,14 @@ namespace TileStories.Editor
             var output = new JsonObject();
             foreach (var member in o.Members)
             {
-                var field = CanonicalJsonWriter.SerializedField(type, member.Key);
-                if (field == null) { output.Set(member.Key, member.Value); continue; }
+                // - its own table first: a v1 list the model has since folded into another field (label_by_language) still becomes cells
                 if (CellFields.TryGetValue((type, member.Key), out bool words) && member.Value is JsonArray entries)
+                {
                     output.Set(member.Key, Cells(entries, words, languages, audiences));
-                else output.Set(member.Key, Walk(member.Value, field.FieldType, languages, audiences));
+                    continue;
+                }
+                var field = CanonicalJsonWriter.SerializedField(type, member.Key);
+                output.Set(member.Key, field == null ? member.Value : Walk(member.Value, field.FieldType, languages, audiences));
             }
             return output;
         }

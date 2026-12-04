@@ -5,6 +5,7 @@ using System.Linq;
 using UnityEngine;
 using TileStories.AppShell;
 using TileStories.Data;
+using TileStories.Services;
 using TileStories.Wall;
 
 namespace TileStories.Editor
@@ -90,6 +91,7 @@ namespace TileStories.Editor
                 return findings;
             }
             CheckLanguages(config, files, findings);
+            CheckPlaceNames(config, findings);
             foreach (var issue in WallConfigChecks.All(config))
                 findings.Add(new WallDataFinding(false, issue.subject, issue.problem + (string.IsNullOrEmpty(issue.fixHint) ? "" : " " + issue.fixHint)));
 
@@ -193,6 +195,21 @@ namespace TileStories.Editor
                 findings.Add(new WallDataFinding(true, prefix + id + ".json", "this place is not in the wall's place order; add it to place_order (V4)"));
         }
 
+        // V8: every place has a name in every wall language (a warning: a visitor in that language sees no name, never another's)
+        public static void CheckPlaceNames(WallConfigData config, List<WallDataFinding> findings)
+        {
+            var languages = WallLanguageRule.Codes(config.langs);
+            foreach (var poi in config.pois ?? new List<POIData>())
+            {
+                if (poi == null) continue;
+                var missing = languages.Where(lang => WordAt.OwnCell(poi.name, lang) == null).ToList();
+                if (missing.Count == 0) continue;
+                string named = PlaceText.EditorName(poi);
+                findings.Add(new WallDataFinding(false, WallDataFileMap.PlaceFile(poi.id), "the place " + (named.Length > 0 ? "'" + named + "'" : "with no name")
+                    + " (" + poi.id + ") has no name in " + string.Join(", ", missing.Select(l => "'" + l + "'")) + ": a visitor reading it sees none (V8)"));
+            }
+        }
+
         // V7: each word cell's language is one of the wall's languages (named by its place, or its file)
         private static void CheckLanguages(WallConfigData config, SortedDictionary<string, JsonObject> files, List<WallDataFinding> findings)
         {
@@ -202,7 +219,7 @@ namespace TileStories.Editor
                 var unknown = new SortedSet<string>(StringComparer.Ordinal);
                 CollectLanguages(file.Value, languages, unknown);
                 string owner = file.Key.StartsWith(WallDataFileMap.PlacesFolder + "/", StringComparison.Ordinal)
-                    ? "the place '" + (config.pois.Find(p => p != null && WallDataFileMap.PlaceFile(p.id) == file.Key)?.name ?? file.Key) + "'"
+                    ? "the place '" + TaxonomyNames.NameOr(PlaceText.EditorName(config.pois.Find(p => p != null && WallDataFileMap.PlaceFile(p.id) == file.Key)), file.Key) + "'"
                     : file.Key;
                 foreach (string lang in unknown)
                     findings.Add(new WallDataFinding(false, file.Key, owner + " has words in '" + lang + "', which is not one of the wall's languages (V7)"));
@@ -211,7 +228,7 @@ namespace TileStories.Editor
 
         // The card's word-cell fields (M2a3: {key, value}, key "<lang>" or "<lang>|<audience>")
         private static readonly HashSet<string> CellFields = new HashSet<string>(StringComparer.Ordinal)
-            { "text", "definition", "label", "asset_by_language", "label_by_language" };
+            { "text", "definition", "label", "asset_by_language", "name", "summary" };
 
         private static void CollectLanguages(JsonNode node, HashSet<string> languages, SortedSet<string> unknown, bool cells = false)
         {

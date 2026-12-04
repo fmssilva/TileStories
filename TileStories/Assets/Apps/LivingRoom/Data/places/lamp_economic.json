@@ -1,6 +1,6 @@
 {
   "format": "place",
-  "version": 2,
+  "version": 3,
   "id": "lamp_economic",
   "badge_category": "destroyed",
   "card": {
@@ -68,7 +68,16 @@
   "category": "economic",
   "has_status": true,
   "hierarchy_level_key": "level_5",
-  "name": "Feira da Ladra",
+  "name": [
+    {
+      "key": "en",
+      "value": "Feira da Ladra"
+    },
+    {
+      "key": "pt",
+      "value": "Feira da Ladra"
+    }
+  ],
   "position": {
     "x": -0.99999994,
     "y": -0.87,
@@ -77,5 +86,14 @@
   "position_verified": true,
   "status_level_key": "destroyed",
   "status_pct": 100.0,
-  "summary": "Lisbon's open-air flea market, on Tuesdays and Saturdays"
+  "summary": [
+    {
+      "key": "en",
+      "value": "Lisbon's open-air flea market, on Tuesdays and Saturdays"
+    },
+    {
+      "key": "pt",
+      "value": "Lisbon's open-air flea market, on Tuesdays and Saturdays"
+    }
+  ]
 }

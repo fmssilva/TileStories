@@ -120,7 +120,7 @@ namespace TileStories.Editor.Tests
                 Assert.IsFalse(bytes.Length >= 3 && bytes[0] == 0xEF, text.Key + " has no BOM");
                 Assert.IsFalse(text.Value.Contains("\r"), text.Key + " is LF only");
             }
-            StringAssert.StartsWith("{\n  \"format\": \"place\",\n  \"version\": 2,\n  \"id\": \"camera\",\n", texts["places/camera.json"]);
+            StringAssert.StartsWith("{\n  \"format\": \"place\",\n  \"version\": 3,\n  \"id\": \"camera\",\n", texts["places/camera.json"]);
             StringAssert.DoesNotContain("demo_card", string.Concat(texts.Values), "no developer switch in any file");
         }
 

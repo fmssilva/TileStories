@@ -139,7 +139,7 @@ namespace TileStories.Card
         {
             var poi = new POIData
             {
-                id = entry.Name, name = "Castle", category = CardGalleryDefinitions.CategoryKey, hierarchy_level_key = CardGalleryDefinitions.LevelKey,
+                id = entry.Name, name = PlaceText.Words("Castle"), category = CardGalleryDefinitions.CategoryKey, hierarchy_level_key = CardGalleryDefinitions.LevelKey,
                 card = new POICardData(),
             };
             var header = new BlockInstanceData { key = "block_1", kind = BuiltInBlocks.HeaderKind, variant = BuiltInBlocks.HeaderTextOnly };

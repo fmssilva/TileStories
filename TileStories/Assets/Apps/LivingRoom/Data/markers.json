@@ -1,34 +1,70 @@
 {
   "format": "markers",
-  "version": 2,
+  "version": 3,
   "badge_categories": [
     {
       "color_hex": "#67FF90",
       "details": "No visible damage -- building appears complete and maintained.",
       "icon_key": "IconIntact",
       "key": "intact",
-      "label": "Intact"
+      "label": [
+        {
+          "key": "en",
+          "value": "Intact"
+        },
+        {
+          "key": "pt",
+          "value": "Intact"
+        }
+      ]
     },
     {
       "color_hex": "#FFFF9B",
       "details": "Visible damage but structure largely standing.",
       "icon_key": "IconPartialDamage",
       "key": "partial_damage",
-      "label": "Partial Damage"
+      "label": [
+        {
+          "key": "en",
+          "value": "Partial Damage"
+        },
+        {
+          "key": "pt",
+          "value": "Partial Damage"
+        }
+      ]
     },
     {
       "color_hex": "#D97079",
       "details": "Severely damaged or collapsed -- little original structure remains.",
       "icon_key": "IconDestroyed",
       "key": "destroyed",
-      "label": "Destroyed"
+      "label": [
+        {
+          "key": "en",
+          "value": "Destroyed"
+        },
+        {
+          "key": "pt",
+          "value": "Destroyed"
+        }
+      ]
     },
     {
       "color_hex": "#71717A",
       "details": "Damage state not assessed or data unavailable.",
       "icon_key": "IconUnknownDamage",
       "key": "unknown_damage",
-      "label": "Unknown Damage"
+      "label": [
+        {
+          "key": "en",
+          "value": "Unknown Damage"
+        },
+        {
+          "key": "pt",
+          "value": "Unknown Damage"
+        }
+      ]
     }
   ],
   "badge_shape": "circle",
@@ -38,8 +74,11 @@
       "details": "Royal & Government buildings",
       "icon_key": "IconRoyal&Government",
       "key": "royal_government",
-      "label": "Royal Government",
-      "label_by_language": [
+      "label": [
+        {
+          "key": "en",
+          "value": "Royal Government"
+        },
         {
           "key": "pt",
           "value": "Governo Real"
@@ -51,35 +90,80 @@
       "details": "Sacred Architecture (includes christian, jew, muslim and pagan)",
       "icon_key": "IconReligious",
       "key": "religious",
-      "label": "Religious"
+      "label": [
+        {
+          "key": "en",
+          "value": "Religious"
+        },
+        {
+          "key": "pt",
+          "value": "Religious"
+        }
+      ]
     },
     {
       "color_hex": "#B44848",
       "details": "Defense & Fortifications",
       "icon_key": "IconMilitary",
       "key": "military",
-      "label": "Military"
+      "label": [
+        {
+          "key": "en",
+          "value": "Military"
+        },
+        {
+          "key": "pt",
+          "value": "Military"
+        }
+      ]
     },
     {
       "color_hex": "#FF9FFC",
       "details": "Noble & Private Housing",
       "icon_key": "IconNobel&PrivateResidence",
       "key": "residential",
-      "label": "Residential"
+      "label": [
+        {
+          "key": "en",
+          "value": "Residential"
+        },
+        {
+          "key": "pt",
+          "value": "Residential"
+        }
+      ]
     },
     {
       "color_hex": "#8F5E48",
       "details": "Trade, Industry & Harbor",
       "icon_key": "IconIndustry&Trade",
       "key": "economic",
-      "label": "Economic"
+      "label": [
+        {
+          "key": "en",
+          "value": "Economic"
+        },
+        {
+          "key": "pt",
+          "value": "Economic"
+        }
+      ]
     },
     {
       "color_hex": "#9DDEFF",
       "details": "Public Utilities & Works",
       "icon_key": "IconInfrastructures",
       "key": "infrastructure",
-      "label": "Infrastructure"
+      "label": [
+        {
+          "key": "en",
+          "value": "Infrastructure"
+        },
+        {
+          "key": "pt",
+          "value": "Infrastructure"
+        }
+      ]
     }
   ],
   "effect_defaults": {},
@@ -158,20 +242,47 @@
     {
       "details": "No visible damage -- structure appears complete and maintained.",
       "key": "intact",
-      "label": "Intact",
+      "label": [
+        {
+          "key": "en",
+          "value": "Intact"
+        },
+        {
+          "key": "pt",
+          "value": "Intact"
+        }
+      ],
       "line_style": "solid"
     },
     {
       "details": "Minor to moderate damage -- small cracks or chips.",
       "key": "partial_damage",
-      "label": "Partial Damage",
+      "label": [
+        {
+          "key": "en",
+          "value": "Partial Damage"
+        },
+        {
+          "key": "pt",
+          "value": "Partial Damage"
+        }
+      ],
       "line_style": "dash_long",
       "pct": 20.0
     },
     {
       "details": "Severely damaged or collapsed -- little original structure remains.",
       "key": "destroyed",
-      "label": "Destroyed",
+      "label": [
+        {
+          "key": "en",
+          "value": "Destroyed"
+        },
+        {
+          "key": "pt",
+          "value": "Destroyed"
+        }
+      ],
       "line_style": "dash_short",
       "pct": 100.0
     },
@@ -179,7 +290,16 @@
       "color_hex": "#71717A",
       "details": "Damage state not assessed or data unavailable.",
       "key": "unknown",
-      "label": "Unknown",
+      "label": [
+        {
+          "key": "en",
+          "value": "Unknown"
+        },
+        {
+          "key": "pt",
+          "value": "Unknown"
+        }
+      ],
       "line_style": "dotted",
       "pct": 100.0
     }

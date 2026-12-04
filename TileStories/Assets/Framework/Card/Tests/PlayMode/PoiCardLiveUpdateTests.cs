@@ -406,22 +406,22 @@ namespace TileStories.Tests
         {
             var lamp = FindHost.Of(Session).SearchPois.Single(p => p.id == "lamp");
             var painting = FindHost.Of(Session).SearchPois.Single(p => p.id == "painting");
-            string[] before = { lamp.name, lamp.category, lamp.summary, string.Join(",", lamp.search_keywords), lamp.hierarchy_level_key, painting.name, painting.summary };
+            string[] before = { PlaceText.Editor(lamp.name), lamp.category, PlaceText.Editor(lamp.summary), string.Join(",", lamp.search_keywords), lamp.hierarchy_level_key, PlaceText.Editor(painting.name), PlaceText.Editor(painting.summary) };
 
             yield return Push(c =>
             {
                 // - the edit the developer made: a card. The rest of this copy is deliberately different, as if another window edit rode along
                 SetHeading(LampBlock(c, "quick_facts"), "Only the card");
                 var copyLamp = c.pois.Single(p => p.id == "lamp");
-                copyLamp.name = "Not the lamp";
+                copyLamp.name = PlaceText.Words("Not the lamp");
                 copyLamp.category = "religious";
-                copyLamp.summary = "Not the summary";
+                copyLamp.summary = PlaceText.Words("Not the summary");
                 copyLamp.search_keywords.Add("intruder");
                 copyLamp.hierarchy_level_key = "level_5";
-                c.pois.Single(p => p.id == "painting").name = "Not the painting";
+                c.pois.Single(p => p.id == "painting").name = PlaceText.Words("Not the painting");
             });
 
-            string[] after = { lamp.name, lamp.category, lamp.summary, string.Join(",", lamp.search_keywords), lamp.hierarchy_level_key, painting.name, painting.summary };
+            string[] after = { PlaceText.Editor(lamp.name), lamp.category, PlaceText.Editor(lamp.summary), string.Join(",", lamp.search_keywords), lamp.hierarchy_level_key, PlaceText.Editor(painting.name), PlaceText.Editor(painting.summary) };
             CollectionAssert.AreEqual(before, after, "a card push carries the card only: id, name, category, summary, keywords and level stay as they are");
             Assert.AreEqual("Only the card", BlockFieldValueOf(lamp, "quick_facts"), "while the card edit did land on the running point");
         }

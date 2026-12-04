@@ -6,6 +6,7 @@ using UnityEngine;
 using TileStories.Tests;
 using TileStories.Data;
 using TileStories.Find;
+using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
@@ -32,11 +33,11 @@ namespace TileStories.Editor.Tests
                 },
                 badge_categories = new List<BadgeCategoryEntry>
                 {
-                    new() { key = "partial_damage", label = "Cracked Walls", search_keywords = new List<string> { "fissure" } },
+                    new() { key = "partial_damage", label = PlaceText.Words("Cracked Walls"), search_keywords = new List<string> { "fissure" } },
                 },
                 outline_levels = new List<OutlineLevelEntry>
                 {
-                    new() { key = "lost", label = "Vanished", search_keywords = new List<string> { "gone" } },
+                    new() { key = "lost", label = PlaceText.Words("Vanished"), search_keywords = new List<string> { "gone" } },
                 },
                 hierarchy_levels = new List<HierarchyLevelEntry>
                 {
@@ -45,16 +46,16 @@ namespace TileStories.Editor.Tests
                 },
                 pois = new List<POIData>
                 {
-                    new() { id = "a", name = "Church of Mercy", category = "religious", hierarchy_level_key = "level_1",
+                    new() { id = "a", name = PlaceText.Words("Church of Mercy"), category = "religious", hierarchy_level_key = "level_1",
                             search_keywords = new List<string> { "baroque" } },
-                    new() { id = "b", name = "Old Tower", category = "military", badge_category = "partial_damage",
+                    new() { id = "b", name = PlaceText.Words("Old Tower"), category = "military", badge_category = "partial_damage",
                             has_status = true, status_level_key = "lost", hierarchy_level_key = "level_2",
-                            summary = "a watchtower above the harbour" },
-                    new() { id = "c", name = "Lantern Gate", category = "military",
+                            summary = PlaceText.Words("a watchtower above the harbour") },
+                    new() { id = "c", name = PlaceText.Words("Lantern Gate"), category = "military",
                             search_keyword_fields = new List<POISearchKeywordField>
                             { new() { field_key = "material", keywords = new List<string> { "granite" } } } },
-                    new() { id = "d", name = "Café Álvaro", category = "religious" },
-                    new() { id = "e", name = "Rua de Santa Marta", category = "military" },
+                    new() { id = "d", name = PlaceText.Words("Café Álvaro"), category = "religious" },
+                    new() { id = "e", name = PlaceText.Words("Rua de Santa Marta"), category = "military" },
                 },
             };
         }
@@ -144,8 +145,8 @@ namespace TileStories.Editor.Tests
         public void Results_CarryTheirOwnPoi_EvenWhenRowsAreSkipped()
         {
             var config = Wall();
-            config.pois.Insert(0, new POIData { id = "", name = "No Id Tower" });           // skipped: no id
-            config.pois.Insert(1, new POIData { id = "b", name = "Duplicate Tower" });      // first "b" wins
+            config.pois.Insert(0, new POIData { id = "", name = PlaceText.Words("No Id Tower") });           // skipped: no id
+            config.pois.Insert(1, new POIData { id = "b", name = PlaceText.Words("Duplicate Tower") });      // first "b" wins
             var results = Index(config).Search("tower", Opt(typos: 0));
             Assert.AreEqual(1, results.Count, "only one POI named tower is indexed");
             Assert.AreSame(config.pois[1], results[0].Poi, "the result must carry the POI the index holds, not a list index");
@@ -304,8 +305,8 @@ namespace TileStories.Editor.Tests
             var config = TestWall.Load();
             var index = Index(config);
             foreach (var poi in config.pois)
-                Assert.IsTrue(index.Search(poi.name, SelectFilterSearchOptions.ToSearchOptions(config.select_filter_search.search))
-                    .Any(r => r.PoiId == poi.id), "'" + poi.name + "' must find " + poi.id);
+                Assert.IsTrue(index.Search(PlaceText.Editor(poi.name), SelectFilterSearchOptions.ToSearchOptions(config.select_filter_search.search))
+                    .Any(r => r.PoiId == poi.id), "'" + PlaceText.EditorName(poi) + "' must find " + poi.id);
         }
 
         // ---- SearchKeywordSources: the one list behind the index AND the Editor's "Found by" ----

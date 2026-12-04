@@ -38,7 +38,7 @@ namespace TileStories.Editor.Tests
         {
             string v1 = File.ReadAllText(Path.Combine(Fixtures, name + "_v1.json"));
             string v2 = File.ReadAllText(Path.Combine(Fixtures, name + "_v2.json"));
-            var migrated = WallDataMigrator.Migrate((JsonObject)JsonTree.Parse(v1), family, 1, WallRegistrations.VersionOf(family));
+            var migrated = WallDataMigrator.Migrate((JsonObject)JsonTree.Parse(v1), family, 1, 2);
             Assert.AreEqual(v2, JsonTree.Canonical(migrated), name);
             Assert.AreEqual((MigrationStep)LocalizedListsToCells.Apply, WallDataMigrator.Steps[("card-library", 1)], "the card library's blocks too");
         }
@@ -63,7 +63,7 @@ namespace TileStories.Editor.Tests
 
         // Each family's version from the one table: the wall at 2 (its languages' record), the words at 2 (word entries), the card's
         // texts' five families at 2 (word cells: place, card, card-library, terms, markers), every other config family at 1
-        private static readonly string[] AtTwo = { "words", "place", "card", "card-library", "terms", "markers" };
+        private static readonly string[] AtTwo = { "words", "card", "card-library", "terms" };
 
         [Test]
         public void EveryConfigFamily_HasItsOwnVersion_FromTheTable()
@@ -72,7 +72,9 @@ namespace TileStories.Editor.Tests
                 Assert.AreEqual(WallRegistrations.VersionOf(family.Id), family.Version, family.Id);
             foreach (string id in AtTwo) Assert.AreEqual(2, WallRegistrations.VersionOf(id), id);
             Assert.AreEqual(3, WallRegistrations.VersionOf("wall"), "wall: its languages moved in the model, two Lab keys renamed (M3b)");
-            CollectionAssert.AreEqual(new[] { 1 }, WallRegistrations.ConfigFamilies.Where(f => f.Id != "wall" && !AtTwo.Contains(f.Id)).Select(f => f.Version).Distinct().ToList(), "no other family is bumped");
+            Assert.AreEqual(3, WallRegistrations.VersionOf("place"), "place: its name and summary are word cells (M3b)");
+            Assert.AreEqual(3, WallRegistrations.VersionOf("markers"), "markers: the category, badge and outline names are word cells (M3b)");
+            CollectionAssert.AreEqual(new[] { 1 }, WallRegistrations.ConfigFamilies.Where(f => f.Id != "wall" && f.Id != "place" && f.Id != "markers" && !AtTwo.Contains(f.Id)).Select(f => f.Version).Distinct().ToList(), "no other family is bumped");
             Assert.Throws<ArgumentException>(() => WallRegistrations.VersionOf("nobody"), "a family the table does not hold has no version");
         }
 
@@ -120,6 +122,45 @@ namespace TileStories.Editor.Tests
             CollectionAssert.AreEqual(new[] { "en=Dismiss", "pt=Sair" }, words[0].cells.Select(c => c.key + "=" + c.value).ToArray());
             CollectionAssert.AreEqual(new[] { "pt=Sabia?" }, words[1].cells.Select(c => c.key + "=" + c.value).ToArray(), "the empty English value writes no cell");
             CollectionAssert.IsEmpty(words[2].cells, "a row with no text keeps its key and no cell");
+        }
+
+        // place 2 -> 3 and markers 2 -> 3 (the registered steps, PlainNamesToCells): a place's name and summary and the taxonomy rows'
+        // labels become one cell per wall language holding the text they showed; the category's label_by_language cell wins for its
+        // language and its key goes; every other member as it was (the two *_resources_path keys stay until the symbols move)
+        [TestCase("places_lamp", "place")]
+        [TestCase("markers", "markers")]
+        public void ThePlainNames_V2ToV3_AreTheFrozenFixture_ByteForByte(string name, string family)
+        {
+            string v2 = File.ReadAllText(Path.Combine(Fixtures, name + "_v2.json"));
+            string v3 = File.ReadAllText(Path.Combine(Fixtures, name + "_v3.json"));
+            Assert.AreEqual(v3, JsonTree.Canonical(WallDataMigrator.Migrate((JsonObject)JsonTree.Parse(v2), family, 2, WallRegistrations.VersionOf(family))), name);
+            Assert.AreEqual(3, WallRegistrations.VersionOf(family));
+            StringAssert.DoesNotContain("label_by_language", v3);
+        }
+
+        // The step on planted records: the wall's languages in their order, a blank text writes no key, a category's own cell wins, a badge
+        // with no label stays without one; the record reads the cells back through PlaceText and TaxonomyNames
+        [Test]
+        public void APlainName_IsOneCellPerWallLanguage_ABlankOneNoKey_AndACategorysOwnCellWins()
+        {
+            var context = new MigrationContext(new[] { "pt", "en" }, null);
+            var place = WallDataMigrator.Migrate((JsonObject)JsonTree.Parse(
+                "{\"format\": \"place\", \"version\": 2, \"id\": \"gate\", \"name\": \"North gate\", \"summary\": \" \"}"), "place", 2, 3, context);
+            Assert.IsNull(place.Get("summary"), "a blank summary writes no key");
+            var poi = UnityEngine.JsonUtility.FromJson<TileStories.Data.POIData>(place.ToCompact());
+            CollectionAssert.AreEqual(new[] { "pt=North gate", "en=North gate" }, poi.name.Select(c => c.key + "=" + c.value).ToArray());
+            Assert.AreEqual("North gate", PlaceText.Name(poi, new TileStories.Services.WordAt("pt", "fun")), "the Portuguese visitor reads the text it showed");
+
+            var markers = WallDataMigrator.Migrate((JsonObject)JsonTree.Parse("{\"format\": \"markers\", \"version\": 2, \"category_styles\": [{\"key\": \"royal\", "
+                + "\"label\": \"Royal\", \"label_by_language\": [{\"key\": \"pt\", \"value\": \"Real\"}]}], \"badge_categories\": [{\"key\": \"b\", \"label\": \"\"}]}"),
+                "markers", 2, 3, context);
+            var config = UnityEngine.JsonUtility.FromJson<TileStories.Data.WallConfigData>(markers.ToCompact());
+            CollectionAssert.AreEqual(new[] { "pt=Real", "en=Royal" }, config.category_styles[0].label.Select(c => c.key + "=" + c.value).ToArray());
+            StringAssert.DoesNotContain("label_by_language", markers.ToCompact());
+            CollectionAssert.IsEmpty(config.badge_categories[0].label, "a blank label: no cell, the key shows");
+            Assert.AreEqual("Real", TaxonomyNames.Category(config, "royal", "pt"));
+            Assert.AreEqual("Royal", TaxonomyNames.Category(config, "royal", "en"));
+            Assert.AreEqual("b", TaxonomyNames.NameOr(config.badge_categories[0].label, "b", "pt"));
         }
 
         // A family runs its own steps, in order, each stamping its version; another family's step is never run

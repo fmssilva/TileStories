@@ -12,14 +12,15 @@ namespace TileStories.Editor
     {
         // A POI's title in the Specific Marker list: "<position>. <name>"
         public static string Poi(int index, POIData poi) =>
-            $"{index + 1}. {(string.IsNullOrWhiteSpace(poi?.name) ? "(unnamed)" : poi.name)}";
+            $"{index + 1}. {(PlaceText.EditorName(poi) is var name && name.Length > 0 ? name : "(unnamed)")}";
 
         // Same, when only the POI is at hand: its position is looked up in the wall's list
         public static string Poi(IList<POIData> pois, POIData poi)
         {
             int index = pois?.IndexOf(poi) ?? -1;
             if (index >= 0) return Poi(index, poi);
-            return string.IsNullOrWhiteSpace(poi?.name) ? "(unnamed)" : poi.name;
+            string name = PlaceText.EditorName(poi);
+            return name.Length == 0 ? "(unnamed)" : name;
         }
 
         // A hierarchy level as its table shows it

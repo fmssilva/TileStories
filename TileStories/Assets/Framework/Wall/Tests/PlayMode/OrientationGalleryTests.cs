@@ -122,7 +122,7 @@ namespace TileStories.Tests
             go.transform.localRotation = authored;
             var settings = new OrientationSettings { vertical_alignment_mode = entry.VerticalAlignmentMode, facing_mode = entry.FacingMode };
             var anchor = go.GetComponent<POIAnchor>() ?? go.AddComponent<POIAnchor>();
-            anchor.Initialise(new POIData { id = "wallfixed", name = "wallfixed", category = "religious" });
+            anchor.Initialise(new POIData { id = "wallfixed", name = PlaceText.Words("wallfixed"), category = "religious" });
             var view = go.GetComponentInChildren<MarkerView>();
             view.Initialise(anchor, MarkerVisualSettings.Default());
             var billboard = go.GetComponent<MarkerBillboard>() ?? go.AddComponent<MarkerBillboard>();

@@ -1,6 +1,6 @@
 {
   "format": "place",
-  "version": 2,
+  "version": 3,
   "id": "painting",
   "badge_category": "intact",
   "card": {
@@ -5864,7 +5864,16 @@
   "has_custom_symbol": true,
   "has_status": true,
   "hierarchy_level_key": "level_1",
-  "name": "Ribeira Palace",
+  "name": [
+    {
+      "key": "en",
+      "value": "Ribeira Palace"
+    },
+    {
+      "key": "pt",
+      "value": "Ribeira Palace"
+    }
+  ],
   "position": {
     "x": -2.0
   },
@@ -5872,7 +5881,16 @@
     "Paço da Ribeira"
   ],
   "status_level_key": "intact",
-  "summary": "Royal palace on the river, lost in 1755",
+  "summary": [
+    {
+      "key": "en",
+      "value": "Royal palace on the river, lost in 1755"
+    },
+    {
+      "key": "pt",
+      "value": "Royal palace on the river, lost in 1755"
+    }
+  ],
   "tour": {
     "source": "written",
     "steps": [

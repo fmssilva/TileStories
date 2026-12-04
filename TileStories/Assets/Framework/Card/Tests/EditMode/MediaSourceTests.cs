@@ -7,6 +7,7 @@ using UnityEngine.UIElements;
 using TileStories.Card;
 using TileStories.Data;
 using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
@@ -47,7 +48,7 @@ namespace TileStories.Editor.Tests
 
         private static POIData PoiWithImage(string id, string asset)
         {
-            var poi = new POIData { id = id, name = id };
+            var poi = new POIData { id = id, name = PlaceText.Words(id) };
             poi.card.blocks.Add(new BlockInstanceData { key = "block_1", kind = ImageKind.Key,
                 fields = new List<BlockFieldValue> { new() { key = "image", asset = asset } } });
             return poi;
@@ -123,7 +124,7 @@ namespace TileStories.Editor.Tests
             Assert.IsNotNull(view.Image.image, "loaded when bound");
             Assert.AreEqual(1, source.RefCount(Hero));
 
-            Show(new POIData { id = "plain", name = "Plain" });
+            Show(new POIData { id = "plain", name = PlaceText.Words("Plain") });
             Assert.AreEqual(0, source.LoadedCount, "switching to a POI without media released it");
 
             Show(PoiWithImage("with_image", Hero));

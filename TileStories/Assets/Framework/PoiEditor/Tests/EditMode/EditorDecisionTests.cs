@@ -168,7 +168,7 @@ namespace TileStories.Tests
                 [POIEditorToolWindow.DeletePoiQuestion] = () =>
                 {
                     var rig = Rig("poi_a");
-                    var poi = new POIData { id = "poi_a", name = "Lamp" };
+                    var poi = new POIData { id = "poi_a", name = PlaceText.Words("Lamp") };
                     Window(poi);
                     Call("TryDeletePoiAt", 0, poi);
                     Assert.AreEqual(1, Config.pois.Count, "the POI stays");
@@ -176,7 +176,7 @@ namespace TileStories.Tests
                 },
                 [POIEditorToolWindow.UnlockVerifiedQuestion] = () =>
                 {
-                    var poi = new POIData { id = "poi_a", name = "Lamp", position = new PositionData(), position_verified = true };
+                    var poi = new POIData { id = "poi_a", name = PlaceText.Words("Lamp"), position = new PositionData(), position_verified = true };
                     Window(poi);
                     _window.TogglePoiVerification(poi);
                     Assert.IsTrue(Config.pois[0].position_verified, "it stays verified");
@@ -194,7 +194,7 @@ namespace TileStories.Tests
                 },
                 [POIEditorToolWindow.ApplyCardStarterQuestion] = () =>
                 {
-                    var poi = new POIData { id = "poi_a", name = "Lamp" };
+                    var poi = new POIData { id = "poi_a", name = PlaceText.Words("Lamp") };
                     poi.card.blocks.Add(new BlockInstanceData { key = "block_1", kind = "rich_text" });
                     Window(poi);
                     _window.ApplyCardStarter("poi_a", CardStarters.All[0]);
@@ -229,7 +229,7 @@ namespace TileStories.Tests
         {
             EditorDecision.Responder = null;
             EditorNotice.Hide(NoticeKeys.UnverifyPosition);
-            var poi = new POIData { id = "poi_a", name = "Lamp", position = new PositionData(), position_verified = true };
+            var poi = new POIData { id = "poi_a", name = PlaceText.Words("Lamp"), position = new PositionData(), position_verified = true };
             Window(poi);
             _window.TogglePoiVerification(poi);
             Assert.IsTrue(Config.pois[0].position_verified, "an unattended run never unlocks a verified place");
@@ -301,8 +301,8 @@ namespace TileStories.Tests
             {
                 pois = new List<POIData>
                 {
-                    new POIData { id = "poi_a", name = "A", position = new PositionData { x = 1f } },
-                    new POIData { id = "poi_b", name = "B", position = new PositionData { x = 2f } },
+                    new POIData { id = "poi_a", name = PlaceText.Words("A"), position = new PositionData { x = 1f } },
+                    new POIData { id = "poi_b", name = PlaceText.Words("B"), position = new PositionData { x = 2f } },
                 }
             };
             WallDataStore.WriteFolder(SourcePath, saved);
@@ -336,7 +336,7 @@ namespace TileStories.Tests
             var rig = Rig("poi_a", "poi_b");
             rig.Find("poi_a").localPosition = new Vector3(5f, 0f, 0f);
             rig.Find("poi_b").localPosition = new Vector3(2f, 0f, 0f);
-            Config.pois[1].name = "B edited";
+            Config.pois[1].name = PlaceText.Words("B edited");
             SetUnsaved(true);
             return rig;
         }
@@ -423,8 +423,8 @@ namespace TileStories.Tests
             Assert.AreEqual("Save & Reload", _asked[0].ConfirmLabel);
             var onDisk = Read(SourcePath);
             Assert.AreEqual(5f, onDisk.pois[0].position.x, 1e-4f, "Save: the moved marker's place is in the saved data");
-            Assert.AreEqual("B edited", onDisk.pois[1].name, "Save: the unsaved edit is in the saved data");
-            Assert.AreEqual("B edited", Config.pois[1].name, "Reload: the window shows what was saved");
+            Assert.AreEqual("B edited", PlaceText.Editor(onDisk.pois[1].name), "Save: the unsaved edit is in the saved data");
+            Assert.AreEqual("B edited", PlaceText.Editor(Config.pois[1].name), "Reload: the window shows what was saved");
             Assert.IsFalse(Unsaved, "Reload: nothing unsaved any more");
             Assert.AreEqual(5f, rig.Find("poi_a").localPosition.x, 1e-4f, "Reload: the rebuilt marker stands at the saved place");
         }
@@ -440,7 +440,7 @@ namespace TileStories.Tests
             Call("LoadAndPopulateRig");
 
             Assert.AreEqual(before, FolderText(SourcePath), "Discard: no data file is written");
-            Assert.AreEqual("B", Config.pois[1].name, "Discard: the unsaved edit is gone");
+            Assert.AreEqual("B", PlaceText.Editor(Config.pois[1].name), "Discard: the unsaved edit is gone");
             Assert.IsFalse(Unsaved);
             Assert.AreEqual(1f, rig.Find("poi_a").localPosition.x, 1e-4f, "Discard: the marker is back at its saved place");
         }
@@ -457,7 +457,7 @@ namespace TileStories.Tests
 
             Assert.AreEqual(before, FolderText(SourcePath), "Cancel: no file written");
             Assert.AreSame(configBefore, Config, "Cancel: nothing reloaded");
-            Assert.AreEqual("B edited", Config.pois[1].name, "Cancel: the unsaved edit survives");
+            Assert.AreEqual("B edited", PlaceText.Editor(Config.pois[1].name), "Cancel: the unsaved edit survives");
             Assert.IsTrue(Unsaved);
             Assert.AreEqual(5f, rig.Find("poi_a").localPosition.x, 1e-4f, "Cancel: the moved marker stays where it was moved");
         }
@@ -468,7 +468,7 @@ namespace TileStories.Tests
         public void DeletePoi_Delete_RemovesItFromConfigAndRig_Cancel_KeepsIt()
         {
             var rig = Rig("poi_a");
-            var poi = new POIData { id = "poi_a", name = "Lamp" };
+            var poi = new POIData { id = "poi_a", name = PlaceText.Words("Lamp") };
             Window(poi);
 
             _answer = DecisionAnswer.Cancel;
@@ -504,7 +504,7 @@ namespace TileStories.Tests
         [Test]
         public void Unverify_Unlock_Unlocks_Cancel_StaysLocked_AndOffersDontAskAgain()
         {
-            var poi = new POIData { id = "poi_a", name = "Lamp", position = new PositionData(), position_verified = true };
+            var poi = new POIData { id = "poi_a", name = PlaceText.Words("Lamp"), position = new PositionData(), position_verified = true };
             Window(poi);
 
             _answer = DecisionAnswer.Cancel;
@@ -565,7 +565,7 @@ namespace TileStories.Tests
             Assert.IsTrue(play, "Play goes on");
             Assert.AreEqual(0, rig.childCount, "Clear: every stand-in is gone");
             Assert.AreEqual(5f, Read(SourcePath).pois[0].position.x, 1e-4f, "Save: the moved marker's place is in the saved data");
-            Assert.AreEqual("B edited", Read(SourcePath).pois[1].name, "Save: the unsaved edit is in the saved data");
+            Assert.AreEqual("B edited", PlaceText.Editor(Read(SourcePath).pois[1].name), "Save: the unsaved edit is in the saved data");
             Assert.AreEqual(5f, Baked().pois[0].position.x, 1e-4f, "Save: the device copy a build bakes holds the saved work too");
         }
 

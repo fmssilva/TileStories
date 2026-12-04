@@ -12,6 +12,7 @@ using UnityEngine.TestTools;
 using TileStories.Tests;
 using TileStories.Data;
 using TileStories.Find;
+using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
@@ -264,7 +265,7 @@ namespace TileStories.Editor.Tests
         {
             var search = new LivePlayModeSearchApplier();
             var demo = new LivePlayModeSearchDemoApplier();
-            WallConfigData Fresh() => new WallConfigData { pois = new List<POIData> { new() { id = "p", name = "P" } } };
+            WallConfigData Fresh() => new WallConfigData { pois = new List<POIData> { new() { id = "p", name = PlaceText.Words("P") } } };
             var baseline = Fresh();
             string s0 = search.Fingerprint(baseline), d0 = demo.Fingerprint(baseline);
 
@@ -290,7 +291,7 @@ namespace TileStories.Editor.Tests
                 ("a synonym group", c => c.synonym_groups.Add(new SynonymGroup { word = "church" })),
                 ("a POI's Others keywords", c => c.pois[0].search_keywords.Add("stone")),
                 ("a POI's keyword field", c => c.pois[0].search_keyword_fields.Add(new POISearchKeywordField { field_key = "era" })),
-                ("a POI's summary", c => c.pois[0].summary = "new text"),
+                ("a POI's summary", c => c.pois[0].summary = PlaceText.Words("new text")),
             };
             foreach (var (what, edit) in vocabulary)
             {
@@ -319,15 +320,15 @@ namespace TileStories.Editor.Tests
             {
                 var t = typeof(POIEditorToolWindow);
                 var configField = t.GetField("_config", Instance);
-                var config = new WallConfigData { pois = new List<POIData> { new() { id = "p", name = "P", summary = "before" } } };
+                var config = new WallConfigData { pois = new List<POIData> { new() { id = "p", name = PlaceText.Words("P"), summary = PlaceText.Words("before") } } };
                 configField.SetValue(window, config);
                 t.GetMethod("InitializeConfigHistory", Instance).Invoke(window, null);
-                t.GetMethod("DrawConfigMutationScope", Instance).Invoke(window, new object[] { (Action)(() => config.pois[0].summary = "after"), false });
+                t.GetMethod("DrawConfigMutationScope", Instance).Invoke(window, new object[] { (Action)(() => config.pois[0].summary = PlaceText.Words("after")), false });
 
                 t.GetMethod("UndoConfigChange", Instance).Invoke(window, null);
-                Assert.AreEqual("before", ((WallConfigData)configField.GetValue(window)).pois[0].summary, "undo restores the summary");
+                Assert.AreEqual("before", PlaceText.Editor(((WallConfigData)configField.GetValue(window)).pois[0].summary), "undo restores the summary");
                 t.GetMethod("RedoConfigChange", Instance).Invoke(window, null);
-                Assert.AreEqual("after", ((WallConfigData)configField.GetValue(window)).pois[0].summary, "redo re-applies it");
+                Assert.AreEqual("after", PlaceText.Editor(((WallConfigData)configField.GetValue(window)).pois[0].summary), "redo re-applies it");
             }
             finally { UnityEngine.Object.DestroyImmediate(window); }
         }
@@ -374,7 +375,7 @@ namespace TileStories.Editor.Tests
         [Test]
         public void LiveReadout_SaysWhatTheSearchShows()
         {
-            var poi = new POIData { id = "a", name = "Old Tower" };
+            var poi = new POIData { id = "a", name = PlaceText.Words("Old Tower") };
             var state = new ResultSetState { Active = true };
             state.Results.Add(new POISearchIndex.SearchResult(poi, 0.9f, "name, partial word"));
             string text = POIEditorToolWindow.SearchLiveReadout("towe", 2, 26, 140, state);
@@ -420,7 +421,7 @@ namespace TileStories.Editor.Tests
                 var window = CreateInstance<POIEditorToolWindow>();
                 try
                 {
-                    var config = new WallConfigData { pois = new List<POIData> { new() { id = "p", name = "P" } } };
+                    var config = new WallConfigData { pois = new List<POIData> { new() { id = "p", name = PlaceText.Words("P") } } };
                     Setup?.Invoke(config);
                     typeof(POIEditorToolWindow).GetField("_config", Instance).SetValue(window, config);
                     ConfigBefore = JsonUtility.ToJson(config);
@@ -483,6 +484,44 @@ namespace TileStories.Editor.Tests
             }, "DrawPoiSearchKeywordsField", poiArg: true);
             Assert.AreEqual(Harness.ConfigBefore, Harness.ConfigAfter,
                 "drawing a POI's Search Keywords must not add an empty keyword list (it used to, on every draw)");
+        }
+
+        // 3.3.1 Name and summary (word cells): one box per wall language, real typing in the Portuguese box writes the pt cell only (the
+        // summary at the scope bar's audience), the visitor in pt reads it, English keeps its own, and one Ctrl+Z takes each edit back
+        [UnityTest]
+        public IEnumerator NameAndSummary_TypingInThePortugueseBox_WritesThePtCellOnly_AndOneUndoTakesItBack()
+        {
+            var config = new WallConfigData { langs = WallLanguageRule.Of("en", "pt") };
+            config.pois.Add(new POIData { id = "keep", name = PlaceText.Words("Keep", config.langs), summary = PlaceText.Words("Tall", config.langs) });
+            var window = new PoiEditorWindowHost(config, "_showPoiSearchKeywords");
+            try
+            {
+                window.SetWindowField("_selectedTab", "places");
+                ((Dictionary<string, bool>)typeof(POIEditorToolWindow).GetField("_poiFoldouts", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(window.Editor))["keep"] = true;
+                yield return window.WaitForRepaint();
+                foreach (string box in new[] { "Place name en#0", "Place name pt#0", "Place summary en#0", "Place summary pt#0" })
+                    Assert.IsTrue(window.ScreenRects.ContainsKey(box), "precondition: a box per language: " + box);
+
+                yield return window.ReplaceText("Place name pt#0", "Torre");
+                yield return window.ClickAway();
+                var poi = window.Config.pois[0];
+                Assert.AreEqual("Torre", TileStories.Services.WordAt.OwnCell(poi.name, "pt"), "the pt cell took the typing");
+                Assert.AreEqual("Keep", TileStories.Services.WordAt.OwnCell(poi.name, "en"), "the en cell is untouched");
+                Assert.AreEqual("Torre", PlaceText.Name(poi, new TileStories.Services.WordAt("pt", "fun")), "a Portuguese visitor reads it");
+                Assert.AreEqual(2, poi.name.Count, "no other cell was made");
+                yield return window.PressUndo();
+                Assert.AreEqual("Keep", TileStories.Services.WordAt.OwnCell(window.Config.pois[0].name, "pt"), "one Ctrl+Z takes the name back");
+
+                yield return window.ReplaceText("Place summary pt#0", "Alta");
+                yield return window.ClickAway();
+                poi = window.Config.pois[0];
+                string audience = window.Editor.BarAudience;
+                Assert.AreEqual("Alta", PlaceText.Summary(poi, new TileStories.Services.WordAt("pt", audience)), "the pt summary at the bar's audience");
+                Assert.AreEqual("Tall", PlaceText.Summary(poi, new TileStories.Services.WordAt("en", audience)), "English keeps its own");
+                yield return window.PressUndo();
+                Assert.AreEqual("Tall", PlaceText.Summary(window.Config.pois[0], new TileStories.Services.WordAt("pt", audience)), "one Ctrl+Z takes the summary back");
+            }
+            finally { window.Close(); }
         }
     }
 }

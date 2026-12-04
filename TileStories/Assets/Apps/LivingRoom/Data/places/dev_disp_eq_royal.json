@@ -1,12 +1,21 @@
 {
   "format": "place",
-  "version": 2,
+  "version": 3,
   "id": "dev_disp_eq_royal",
   "badge_category": "partial_damage",
   "category": "royal_government",
   "has_status": true,
   "hierarchy_level_key": "level_3",
-  "name": "Dev Disp Eq Royal",
+  "name": [
+    {
+      "key": "en",
+      "value": "Dev Disp Eq Royal"
+    },
+    {
+      "key": "pt",
+      "value": "Dev Disp Eq Royal"
+    }
+  ],
   "position": {
     "x": 0.5,
     "y": -0.5,
@@ -15,5 +24,14 @@
   "position_verified": true,
   "status_level_key": "partial_damage",
   "status_pct": 20.0,
-  "summary": "dev_disp_eq_royal"
+  "summary": [
+    {
+      "key": "en",
+      "value": "dev_disp_eq_royal"
+    },
+    {
+      "key": "pt",
+      "value": "dev_disp_eq_royal"
+    }
+  ]
 }

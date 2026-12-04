@@ -420,7 +420,7 @@ namespace TileStories.Tests
 
             yield return ApplySearch(s => { s.results.recent_count = 3; s.results.suggestion_source = "category_distribution"; });
             Assert.AreNotEqual("lantern", Host.SearchBar.SuggestionTerms[0], "Categories: the wall's categories lead");
-            var categories = ConfigCopy().category_styles.Select(c => c.label).ToList();   // a suggestion is a category NAME
+            var categories = ConfigCopy().category_styles.SelectMany(c => WordCellRule.Texts(c.label)).ToList();   // a suggestion is a category NAME
             Assert.IsTrue(categories.Contains(Host.SearchBar.SuggestionTerms[0]));
         }
 

@@ -46,7 +46,7 @@ namespace TileStories.Editor.Tests
             switch (t.list)
             {
                 case "definition": return config.card_settings.glossary.FirstOrDefault(g => g.term == t.field)?.definition;
-                case "label_by_language": return config.category_styles.FirstOrDefault(c => c.key == t.field)?.label_by_language;
+                case "label_by_language": return config.category_styles.FirstOrDefault(c => c.key == t.field)?.label;   // - folded into the label's cells (markers 3)
                 case "label": return config.card_settings.navigation.bar.items.FirstOrDefault(i => i.key == t.field)?.label;
             }
             var block = config.pois.FirstOrDefault(p => p.id == t.place)?.card?.blocks?.FirstOrDefault(b => b.key == t.block);

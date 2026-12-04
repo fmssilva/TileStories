@@ -7,6 +7,7 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.TestTools;
 using TileStories.Data;
+using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
@@ -84,7 +85,7 @@ namespace TileStories.Editor.Tests
         {
             var poi = new POIData
             {
-                id = "stale_poi", name = "Stale", category = "gone_category", badge_category = "gone_badge",
+                id = "stale_poi", name = PlaceText.Words("Stale"), category = "gone_category", badge_category = "gone_badge",
                 hierarchy_level_key = "gone_level", has_status = true, status_level_key = "gone_status", status_pct = 42f,
                 search_keywords = new List<string>(), search_keyword_fields = new List<POISearchKeywordField>()
             };
@@ -95,7 +96,7 @@ namespace TileStories.Editor.Tests
                 effect_defaults = new EffectDefaults(),
                 category_styles = new List<CategoryStyleEntry> { new CategoryStyleEntry { key = "real_category", icon_key = "unknown" } },
                 badge_categories = new List<BadgeCategoryEntry> { new BadgeCategoryEntry { key = "real_badge", icon_key = "unknown" } },
-                outline_levels = new List<OutlineLevelEntry> { new OutlineLevelEntry { key = "real_status", label = "Real", pct = 0f, line_style = "solid" } },
+                outline_levels = new List<OutlineLevelEntry> { new OutlineLevelEntry { key = "real_status", label = PlaceText.Words("Real"), pct = 0f, line_style = "solid" } },
                 hierarchy_levels = new List<HierarchyLevelEntry> { new HierarchyLevelEntry { key = "real_level", level_name = "Real", size_cm = 20f } },
                 pois = new List<POIData> { poi }
             };

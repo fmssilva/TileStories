@@ -9,6 +9,7 @@ using UnityEngine;
 using UnityEngine.TestTools;
 using TileStories.Data;
 using TileStories.Tests;
+using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
@@ -57,11 +58,11 @@ namespace TileStories.Editor.Tests
             outline_levels = new List<OutlineLevelEntry>(),
             badge_categories = new List<BadgeCategoryEntry>
             {
-                new BadgeCategoryEntry { key = "badge_1", label = "Old", icon_key = "unknown", search_keywords = new List<string>() },
+                new BadgeCategoryEntry { key = "badge_1", label = PlaceText.Words("Old"), icon_key = "unknown", search_keywords = new List<string>() },
             },
         };
 
-        private string Label => _window.Config.badge_categories[0].label;
+        private string Label => PlaceText.Editor(_window.Config.badge_categories[0].label);
 
         [SetUp]
         public void SetUp()

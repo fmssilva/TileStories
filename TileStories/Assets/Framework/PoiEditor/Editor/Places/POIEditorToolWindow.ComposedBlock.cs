@@ -15,6 +15,7 @@ using UnityEngine;
 using TileStories.Card;
 using TileStories.Data;
 using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Editor
 {
@@ -117,7 +118,7 @@ namespace TileStories.Editor
         private void SaveBlockAsTemplate(POIData poi, BlockInstanceData block, BlockKindDefinition kind)
         {
             _config.card_settings ??= new CardSettings();
-            string name = kind.DisplayName + " -- " + (string.IsNullOrWhiteSpace(poi.name) ? "a point" : poi.name);
+            string name = kind.DisplayName + " -- " + TaxonomyNames.NameOr(PlaceText.EditorName(poi), "a point");
             var template = BlockTemplates.SaveAs(_config.card_settings, _config.pois, block, kind, name, ElementRegistry.Shared);
             int rows = BlockTemplates.RowsOf(template).Count;
             EditorNotice.Queue("Saved as a template", "\"" + template.name + "\" holds this block's " + (rows == 1 ? "1 row" : rows + " rows") +

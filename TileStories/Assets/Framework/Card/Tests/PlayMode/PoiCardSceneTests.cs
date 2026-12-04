@@ -21,6 +21,9 @@ namespace TileStories.Tests
         private PoiCardSheetView Sheet => Card.Sheet;
         private HeaderBlockView Header => (HeaderBlockView)Sheet.Stack.BoundViews[0];
 
+        // A word's cells as "key=value" lines (cells compare by their text, never by reference)
+        private static string[] Cells(System.Collections.Generic.List<ScopeCell> word) => word.Select(c => c.key + "=" + c.value).ToArray();
+
         // The running wall's own card settings (the host reads them on every selection)
         private CardSettings LiveSettings => CardHost.Of(Session).CardSettings;
 
@@ -47,7 +50,7 @@ namespace TileStories.Tests
             Assert.LessOrEqual(Header.PeekPart.worldBound.yMax, card.yMax + 1f, "peek shows the whole bar");
             Assert.IsTrue(Header.BarTitleShown, "at Peek the bar carries the title");
             Assert.GreaterOrEqual(Header.HeroPart.Q<Label>("card-header-subtitle").worldBound.yMin, card.yMax - 1f, "...and nothing of the hero below it");
-            Assert.AreEqual(ConfigCopy().pois.Single(p => p.id == "lamp").name, FindHost.Of(Session).SearchPois.First(p => p.id == "lamp").name, "the card never renames the POI");
+            CollectionAssert.AreEqual(Cells(ConfigCopy().pois.Single(p => p.id == "lamp").name), Cells(FindHost.Of(Session).SearchPois.First(p => p.id == "lamp").name), "the card never renames the POI");
             yield return Capture("Card_Lamp_Peek");
         }
 
@@ -82,7 +85,7 @@ namespace TileStories.Tests
         public IEnumerator AtFull_TheSearchBarStepsAside_BelowFullTheCardNeverOverlapsIt_AndItComesBackOnClose()
         {
             var top = Host.Root.Q("search-top");
-            Host.SetQuery(ConfigCopy().pois.Single(p => p.id == "lamp").name);
+            Host.SetQuery(PlaceText.Editor(ConfigCopy().pois.Single(p => p.id == "lamp").name));
             yield return Select("lamp");
             Assert.IsTrue(Host.TopShown, "peek: the search bar shows");
             yield return CardTestInput.Drag(Sheet.Handle, -(Sheet.Stops.Half - Sheet.Stops.Peek), slowSheet: Sheet);
@@ -101,7 +104,7 @@ namespace TileStories.Tests
             var inOverlap = new Vector2(bar.center.x, (Sheet.Root.worldBound.yMin + bar.yMax) / 2f);
             var picked = top.panel.Pick(inOverlap);
             Assert.IsTrue(picked != null && Sheet.Root.Contains(picked), "a tap where card and bar overlapped lands on the card, nothing else");
-            Assert.AreEqual(ConfigCopy().pois.Single(p => p.id == "lamp").name, Host.Query, "the query is kept while the bar is away");
+            Assert.AreEqual(PlaceText.EditorName(ConfigCopy().pois.Single(p => p.id == "lamp")), Host.Query, "the query is kept while the bar is away");
             yield return Capture("Card_Lamp_Full_SearchAside");
 
             SelectionEventBus.Select("lamp_military");
@@ -122,7 +125,7 @@ namespace TileStories.Tests
             yield return CardTestInput.UntilSettled(Sheet);
             Assert.IsFalse(Sheet.IsOpen);
             Assert.IsTrue(Host.TopShown, "the card closed at full: the bar is back");
-            Assert.AreEqual(ConfigCopy().pois.Single(p => p.id == "lamp").name, Host.Root.Q<TextField>("search-field").value, "with the visitor's query still in it");
+            Assert.AreEqual(PlaceText.EditorName(ConfigCopy().pois.Single(p => p.id == "lamp")), Host.Root.Q<TextField>("search-field").value, "with the visitor's query still in it");
         }
 
         private void SetStopFull() => Sheet.SetStop(SheetStopRule.Stop.Full);
@@ -273,8 +276,8 @@ namespace TileStories.Tests
             // - The Camera: a point with no blocks (The Painting has its own card since _3.2 step 17b)
             yield return Select("camera");
             var camera = ConfigCopy().pois.Single(p => p.id == "camera");
-            Assert.AreEqual(camera.name, Header.TitleText, "no header block: the point's name");
-            Assert.AreEqual(camera.summary, Header.SubtitleText, "and its summary");
+            Assert.AreEqual(PlaceText.EditorName(camera), Header.TitleText, "no header block: the point's name");
+            Assert.AreEqual(PlaceText.Editor(camera.summary), Header.SubtitleText, "and its summary");
             Assert.AreEqual(1, Sheet.Stack.BoundViews.Count, "header only");
         }
 
@@ -486,7 +489,7 @@ namespace TileStories.Tests
             var rich = Sheet.Stack.BoundViews.OfType<RichTextBlockView>().ToList();
             Assert.AreEqual(1, rich.Count);
             StringAssert.Contains("last refuge of the garrison", rich[0].Body.Paragraphs[0].text);
-            Assert.AreEqual(ConfigCopy().pois.Single(p => p.id == "lamp_military").name, FindHost.Of(Session).SearchPois.First(p => p.id == "lamp_military").name, "the card never renames the POI");
+            CollectionAssert.AreEqual(Cells(ConfigCopy().pois.Single(p => p.id == "lamp_military").name), Cells(FindHost.Of(Session).SearchPois.First(p => p.id == "lamp_military").name), "the card never renames the POI");
         }
 
         [UnityTest]

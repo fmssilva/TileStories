@@ -10,6 +10,7 @@ using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
 using TileStories.Data;
+using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
@@ -33,7 +34,7 @@ namespace TileStories.Editor.Tests
             {
                 Assert.IsFalse(string.IsNullOrWhiteSpace(entry.key),
                     "Every default entry must have a key.");
-                Assert.IsFalse(string.IsNullOrWhiteSpace(entry.label),
+                Assert.IsFalse(string.IsNullOrWhiteSpace(PlaceText.Editor(entry.label)),
                     "Every default entry must have a label.");
                 Assert.IsFalse(string.IsNullOrWhiteSpace(entry.line_style),
                     "Every default entry must have a line_style.");
@@ -51,7 +52,7 @@ namespace TileStories.Editor.Tests
 
             // intact
             Assert.AreEqual("intact", defaults[0].key);
-            Assert.AreEqual("Intact", defaults[0].label);
+            Assert.AreEqual("Intact", PlaceText.Editor(defaults[0].label));
             Assert.AreEqual(0f, defaults[0].pct);
             Assert.AreEqual("solid", defaults[0].line_style);
             Assert.IsTrue(string.IsNullOrEmpty(defaults[0].color_hex),
@@ -59,7 +60,7 @@ namespace TileStories.Editor.Tests
 
             // partial_damage
             Assert.AreEqual("partial_damage", defaults[1].key);
-            Assert.AreEqual("Partial Damage", defaults[1].label);
+            Assert.AreEqual("Partial Damage", PlaceText.Editor(defaults[1].label));
             Assert.AreEqual(20f, defaults[1].pct);
             Assert.AreEqual("dash_long", defaults[1].line_style);
             Assert.IsTrue(string.IsNullOrEmpty(defaults[1].color_hex),
@@ -67,7 +68,7 @@ namespace TileStories.Editor.Tests
 
             // destroyed
             Assert.AreEqual("destroyed", defaults[2].key);
-            Assert.AreEqual("Destroyed", defaults[2].label);
+            Assert.AreEqual("Destroyed", PlaceText.Editor(defaults[2].label));
             Assert.AreEqual(100f, defaults[2].pct);
             Assert.AreEqual("dash_short", defaults[2].line_style);
             Assert.IsTrue(string.IsNullOrEmpty(defaults[2].color_hex),
@@ -75,7 +76,7 @@ namespace TileStories.Editor.Tests
 
             // unknown
             Assert.AreEqual("unknown", defaults[3].key);
-            Assert.AreEqual("Unknown", defaults[3].label);
+            Assert.AreEqual("Unknown", PlaceText.Editor(defaults[3].label));
             Assert.AreEqual(100f, defaults[3].pct);
             Assert.AreEqual("dotted", defaults[3].line_style);
             Assert.AreEqual("#71717A", defaults[3].color_hex,

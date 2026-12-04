@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using TileStories.Data;
+using TileStories.Wall;
 
 namespace TileStories.Card
 {
@@ -176,7 +177,7 @@ namespace TileStories.Card
 
         private static POIData OtherPoi(string name, string levelKey, float pct, bool unknown, string headerTitle)
         {
-            var poi = new POIData { id = CompareOtherId, name = name, category = CategoryKey, hierarchy_level_key = LevelKey };
+            var poi = new POIData { id = CompareOtherId, name = PlaceText.Words(name), category = CategoryKey, hierarchy_level_key = LevelKey };
             Condition(levelKey, pct, unknown)(poi);
             if (headerTitle != null)
             {

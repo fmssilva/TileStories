@@ -182,7 +182,7 @@ namespace TileStories.Find
             var field = Poi(FieldId, "Stone Gate", 4);
             SetMaterial(field, "granite");
             var summary = Poi(SummaryId, "Square Well", 5);
-            summary.summary = "a hidden spring under the square";
+            summary.summary = PlaceText.Words("a hidden spring under the square");
 
             var pois = new[] { accent, typo, twoTypos, synonym, field, summary };
             for (int i = 0; i < pois.Length; i++)
@@ -196,7 +196,7 @@ namespace TileStories.Find
             new POIData
             {
                 id = id,
-                name = name,
+                name = PlaceText.Words(name),
                 category = category,
                 hierarchy_level_key = level,
                 badge_category = badge,

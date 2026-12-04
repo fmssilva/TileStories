@@ -28,17 +28,17 @@ namespace TileStories.Editor.Tests
                 new() { key = "lvl_hub_7", level_name = "Hub", size_cm = 250f, priority = 1 },   // size wrong
             },
             // a category with no name, and two badges with one name
-            category_styles = new List<CategoryStyleEntry> { new() { key = "cat_rel_3", label = "Religious" }, new() { key = "cat_blank_5", label = " " } },
-            badge_categories = new List<BadgeCategoryEntry> { new() { key = "bdg_crk_2", label = "Cracked" }, new() { key = "bdg_dup_6", label = "cracked" } },
-            outline_levels = new List<OutlineLevelEntry> { new() { key = "out_des_9", label = "Destroyed" } },
+            category_styles = new List<CategoryStyleEntry> { new() { key = "cat_rel_3", label = PlaceText.Words("Religious") }, new() { key = "cat_blank_5", label = PlaceText.Words(" ") } },
+            badge_categories = new List<BadgeCategoryEntry> { new() { key = "bdg_crk_2", label = PlaceText.Words("Cracked") }, new() { key = "bdg_dup_6", label = PlaceText.Words("cracked") } },
+            outline_levels = new List<OutlineLevelEntry> { new() { key = "out_des_9", label = PlaceText.Words("Destroyed") } },
             search_fields = new List<SearchFieldDefinition> { new() { key = "fld_mat_4", label = "Material", forced = true } },
             select_filter_search = new SelectFilterSearchSettings { search = new SearchSettings { mode = "not_a_mode" } },
             pois = new List<POIData>
             {
                 // no level, no keywords for the required field, a custom symbol with no symbol
-                new() { id = "poi_zz9", name = "North tower", category = "cat_rel_3", has_custom_symbol = true },
+                new() { id = "poi_zz9", name = PlaceText.Words("North tower"), category = "cat_rel_3", has_custom_symbol = true },
                 // every reference stale: rows deleted after the POI was set up
-                new() { id = "poi_yy8", name = "South gate", hierarchy_level_key = "gone_level", category = "gone_cat",
+                new() { id = "poi_yy8", name = PlaceText.Words("South gate"), hierarchy_level_key = "gone_level", category = "gone_cat",
                         badge_category = "gone_badge", has_status = true, status_level_key = "gone_status" },
             },
         };

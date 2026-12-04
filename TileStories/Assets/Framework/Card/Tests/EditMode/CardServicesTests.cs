@@ -6,6 +6,7 @@ using UnityEngine.UIElements;
 using TileStories.Card;
 using TileStories.Data;
 using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
@@ -125,7 +126,7 @@ namespace TileStories.Editor.Tests
             BuiltInBlocks.Register(registry);
             registry.Register(ProbeKind, () => new ServiceProbeView());
             var stack = new BlockStackView(new VisualElement(), new VisualElement(), registry);
-            var poi = new POIData { id = "p", name = "P" };
+            var poi = new POIData { id = "p", name = PlaceText.Words("P") };
             poi.card.blocks.Add(new BlockInstanceData { key = "block_1", kind = ProbeKind.Key });
             var entries = BlockStackBuilder.Build(poi, new CardSettings(), registry).Entries;
             var probe = new ProbeService { Name = "app" };
@@ -149,7 +150,7 @@ namespace TileStories.Editor.Tests
         [Test]
         public void ThePoll_TakesItsResultsFromTheServiceLookup_AbsentMeansNoResults_AndTheVoteStillWorks()
         {
-            var poi = new POIData { id = "p", name = "P" };
+            var poi = new POIData { id = "p", name = PlaceText.Words("P") };
             BlockBindContext Context(CardServices services) => new()
             {
                 Poi = poi, Language = "en", Variant = "bars", Services = services,

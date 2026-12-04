@@ -92,7 +92,7 @@ namespace TileStories.Wall
                 {
                     var mgo = Instantiate(markerPrefab, parent);
                     mgo.name = "member_" + idx;
-                    var poiData = new POIData { id = entry.Label + "_m" + idx, name = cc.Category, category = cc.Category };
+                    var poiData = new POIData { id = entry.Label + "_m" + idx, name = PlaceText.Words(cc.Category), category = cc.Category };
                     var anchor = mgo.GetComponent<POIAnchor>() ?? mgo.AddComponent<POIAnchor>();
                     anchor.Initialise(poiData);
                     var view = mgo.GetComponentInChildren<MarkerView>();

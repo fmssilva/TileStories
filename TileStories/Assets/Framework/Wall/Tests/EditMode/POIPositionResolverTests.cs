@@ -118,7 +118,7 @@ namespace TileStories.Tests
                     new POIData
                     {
                         id = "no_position_poi",
-                        name = "Test POI",
+                        name = PlaceText.Words("Test POI"),
                         position = null,
                         position_verified = false
                     }
@@ -148,7 +148,7 @@ namespace TileStories.Tests
                     new POIData
                     {
                         id = "position_poi",
-                        name = "Test POI",
+                        name = PlaceText.Words("Test POI"),
                         position = new PositionData { x = 1f, y = 2f, z = 3f },
                         position_verified = true
                     }

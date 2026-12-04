@@ -13,6 +13,7 @@
 
 using System.Collections.Generic;
 using TileStories.Data;
+using TileStories.Wall;
 
 namespace TileStories.Editor
 {
@@ -28,7 +29,7 @@ namespace TileStories.Editor
                 new CategoryStyleEntry
                 {
                     key = "royal_government",
-                    label = "Royal Government",
+                    label = PlaceText.Words("Royal Government"),
                     icon_key = "IconRoyal&Government",
                     color_hex = "#D97706",
                     details = "Royal & Government"
@@ -36,7 +37,7 @@ namespace TileStories.Editor
                 new CategoryStyleEntry
                 {
                     key = "religious",
-                    label = "Religious",
+                    label = PlaceText.Words("Religious"),
                     icon_key = "IconReligious",
                     color_hex = "#7C3AED",
                     details = "Sacred Architecture"
@@ -44,7 +45,7 @@ namespace TileStories.Editor
                 new CategoryStyleEntry
                 {
                     key = "military",
-                    label = "Military",
+                    label = PlaceText.Words("Military"),
                     icon_key = "IconMilitary",
                     color_hex = "#DC2626",
                     details = "Defense & Fortifications"
@@ -52,7 +53,7 @@ namespace TileStories.Editor
                 new CategoryStyleEntry
                 {
                     key = "residential",
-                    label = "Residential",
+                    label = PlaceText.Words("Residential"),
                     icon_key = "IconNobel&PrivateResidence",
                     color_hex = "#DB2777",
                     details = "Noble & Private Housing"
@@ -60,7 +61,7 @@ namespace TileStories.Editor
                 new CategoryStyleEntry
                 {
                     key = "economic",
-                    label = "Economic",
+                    label = PlaceText.Words("Economic"),
                     icon_key = "IconIndustry&Trade",
                     color_hex = "#059669",
                     details = "Trade, Industry & Harbor"
@@ -68,7 +69,7 @@ namespace TileStories.Editor
                 new CategoryStyleEntry
                 {
                     key = "infrastructure",
-                    label = "Infrastructure",
+                    label = PlaceText.Words("Infrastructure"),
                     icon_key = "IconInfrastructures",
                     color_hex = "#0284C7",
                     details = "Public Utilities & Works"

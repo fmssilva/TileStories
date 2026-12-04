@@ -94,7 +94,8 @@ namespace TileStories.Card
         {
             if (string.IsNullOrWhiteSpace(key)) return "";
             var row = taxonomy?.outline_levels?.Find(e => e != null && e.key == key);
-            return row != null && !string.IsNullOrWhiteSpace(row.label) ? row.label : "";
+            // - the visitor's language cell, no other language
+            return row == null ? "" : PlaceText.Visitor.Of(row.label);
         }
     }
 }

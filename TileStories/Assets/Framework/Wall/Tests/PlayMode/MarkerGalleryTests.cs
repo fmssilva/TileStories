@@ -51,7 +51,7 @@ namespace TileStories.Tests
             var go = Object.Instantiate(prefab);
             var poiData = new POIData
             {
-                id = entry.Label, name = entry.Label, category = entry.Category,
+                id = entry.Label, name = PlaceText.Words(entry.Label), category = entry.Category,
                 status_pct = entry.StatusPct, has_status = entry.HasStatus,
                 status_unknown = entry.StatusUnknown,
                 hierarchy_level_key = entry.HierarchyLevelKey,

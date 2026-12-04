@@ -1,6 +1,6 @@
 {
   "format": "place",
-  "version": 2,
+  "version": 3,
   "id": "lamp_religious",
   "badge_category": "intact",
   "card": {
@@ -47,7 +47,16 @@
   "category": "religious",
   "has_status": true,
   "hierarchy_level_key": "level_2",
-  "name": "Lisbon Cathedral",
+  "name": [
+    {
+      "key": "en",
+      "value": "Lisbon Cathedral"
+    },
+    {
+      "key": "pt",
+      "value": "Lisbon Cathedral"
+    }
+  ],
   "position": {
     "x": -0.99999994,
     "y": -1.17,
@@ -56,5 +65,14 @@
   "position_verified": true,
   "status_level_key": "unknown",
   "status_pct": 100.0,
-  "summary": "Romanesque cathedral begun in 1147, below the castle hill"
+  "summary": [
+    {
+      "key": "en",
+      "value": "Romanesque cathedral begun in 1147, below the castle hill"
+    },
+    {
+      "key": "pt",
+      "value": "Romanesque cathedral begun in 1147, below the castle hill"
+    }
+  ]
 }

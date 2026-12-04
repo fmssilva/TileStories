@@ -64,7 +64,7 @@ namespace TileStories.Tests
             var cancels = new List<VisualElement>();
             Host.Root.RegisterCallback<NavigationCancelEvent>(e => cancels.Add(e.target as VisualElement), TrickleDown.TrickleDown);
             field.Focus();
-            string typed = ConfigCopy().pois.Single(p => p.id == "lamp").name;   // the wall's own word for the Lamp, read from its config
+            string typed = PlaceText.Editor(ConfigCopy().pois.Single(p => p.id == "lamp").name);   // the wall's own word for the Lamp, read from its config
             field.value = typed;
             yield return Wait(0.4f);
             Assert.AreEqual(typed, Host.Query, "precondition: the search ran on the typed words");

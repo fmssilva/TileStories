@@ -61,6 +61,36 @@ namespace TileStories.Services
             }
         }
 
+        // One text in every language's cell ("<lang>"), in the languages' order; a blank text is no cell (a fresh word writes nothing)
+        public static List<ScopeCell> InEvery(IEnumerable<string> languages, string text)
+        {
+            var word = new List<ScopeCell>();
+            if (string.IsNullOrWhiteSpace(text) || languages == null) return word;
+            foreach (string lang in languages)
+                if (!string.IsNullOrEmpty(lang) && Find(word, lang) == null) word.Add(new ScopeCell(lang, text));
+            return word;
+        }
+
+        // Every distinct text a word holds, in its cells' order (what the search indexes: a visitor finds a place in any language)
+        public static List<string> Texts(IReadOnlyList<ScopeCell> word)
+        {
+            var texts = new List<string>();
+            if (word == null) return texts;
+            for (int i = 0; i < word.Count; i++)
+                if (word[i] != null && !string.IsNullOrWhiteSpace(word[i].value) && !texts.Contains(word[i].value)) texts.Add(word[i].value);
+            return texts;
+        }
+
+        // A copy of a word's cells (a running copy never shares the author's list)
+        public static List<ScopeCell> Copy(IReadOnlyList<ScopeCell> word)
+        {
+            var copy = new List<ScopeCell>();
+            if (word == null) return copy;
+            for (int i = 0; i < word.Count; i++)
+                if (word[i] != null) copy.Add(new ScopeCell(word[i].key, word[i].value));
+            return copy;
+        }
+
         private static ScopeCell Find(IReadOnlyList<ScopeCell> word, string key)
         {
             for (int i = 0; i < word.Count; i++)

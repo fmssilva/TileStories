@@ -65,7 +65,7 @@ namespace TileStories.Editor.Tests
             var reached = new HashSet<Type>();
             var config = new WallConfigData { wall_id = "rt" };
             Fill(config.card_settings, reached, 0);
-            var poi = new POIData { id = "p", name = "P" };
+            var poi = new POIData { id = "p", name = PlaceText.Words("P") };
             Fill(poi.card, reached, 0);
             config.pois.Add(poi);
 

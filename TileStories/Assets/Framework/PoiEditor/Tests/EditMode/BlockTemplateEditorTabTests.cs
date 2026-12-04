@@ -11,6 +11,7 @@ using UnityEngine.TestTools;
 using TileStories.Card;
 using TileStories.Data;
 using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
@@ -240,7 +241,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("", BlockSurfaces.TemplateOf(Point(Painting).card.blocks.Single(b => b.key == StoryKey)), "precondition: made from no template");
             yield return Click("Story template save#0");
             var template = WallTemplates.Single();
-            Assert.AreEqual("Story -- " + Point(Painting).name, template.name);
+            Assert.AreEqual("Story -- " + PlaceText.EditorName(Point(Painting)), template.name);
             Assert.AreEqual(17, BlockTemplates.RowsOf(template).Count);
             Assert.IsFalse(BlockTemplates.RowsOf(template).Any(r => r.fields.Any(f => f.key == ElementRow.MediaKey || f.text.Any(t => t.value.Length > 0))),
                 "no words or files");

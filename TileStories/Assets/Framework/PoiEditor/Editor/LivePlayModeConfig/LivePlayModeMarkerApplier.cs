@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using System.Text;
+using TileStories.Services;
 using UnityEngine;
 using TileStories.Data;
 using TileStories.Wall;
@@ -32,6 +34,14 @@ namespace TileStories.Editor
         // POI, the exact fields WallSession.ApplyMarkerSettings re-applies (name = the label text)
         // -- nothing about position, facing (LivePlayModeOrientationApplier) or hierarchy_level_key
         // (LivePlayModePoiLevelApplier), so an unrelated facing edit never re-triggers a marker re-apply.
+        // A word's cells as one fingerprint text ("en=The Lamp;pt=O Candeeiro;")
+        internal static string Cells(List<ScopeCell> word)
+        {
+            var sb = new StringBuilder();
+            if (word != null) foreach (var c in word) if (c != null) sb.Append(c.key).Append('=').Append(c.value).Append(';');
+            return sb.ToString();
+        }
+
         public string Fingerprint(WallConfigData config)
         {
             var sb = new StringBuilder();
@@ -50,7 +60,7 @@ namespace TileStories.Editor
             sb.Append('|').Append(JsonUtility.ToJson(new OutlineWrapper { list = config.outline_levels }, false));
             // poi.name is the marker's label text
             foreach (var poi in config.pois)
-                sb.Append('|').Append(poi.id).Append('=').Append(poi.name).Append(',').Append(poi.category).Append(',').Append(poi.badge_category)
+                sb.Append('|').Append(poi.id).Append('=').Append(Cells(poi.name)).Append(',').Append(poi.category).Append(',').Append(poi.badge_category)
                   .Append(',').Append(poi.has_status).Append(',').Append(poi.status_pct).Append(',').Append(poi.status_unknown)
                   .Append(',').Append(poi.status_level_key).Append(',').Append(poi.has_custom_symbol).Append(',').Append(poi.custom_symbol_key);
             foreach (var level in config.hierarchy_levels ?? new System.Collections.Generic.List<HierarchyLevelEntry>())

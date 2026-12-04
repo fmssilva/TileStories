@@ -1,12 +1,21 @@
 {
   "format": "place",
-  "version": 2,
+  "version": 3,
   "id": "dev_marker_custom_symbol",
   "category": "military",
   "custom_symbol_key": "IconInfrastructures",
   "has_custom_symbol": true,
   "hierarchy_level_key": "level_3",
-  "name": "Dev Custom Symbol",
+  "name": [
+    {
+      "key": "en",
+      "value": "Dev Custom Symbol"
+    },
+    {
+      "key": "pt",
+      "value": "Dev Custom Symbol"
+    }
+  ],
   "position": {
     "x": 6.5,
     "y": 1.0,

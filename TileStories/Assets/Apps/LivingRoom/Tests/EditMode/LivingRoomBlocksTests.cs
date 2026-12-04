@@ -13,6 +13,7 @@ using UnityEngine.UIElements;
 using TileStories.Card;
 using TileStories.Data;
 using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.LivingRoom.Tests
 {
@@ -53,7 +54,7 @@ namespace TileStories.LivingRoom.Tests
 
         private static POIData PoiWith(BlockInstanceData block)
         {
-            var poi = new POIData { id = "poi_1", name = "North Tower" };
+            var poi = new POIData { id = "poi_1", name = PlaceText.Words("North Tower") };
             poi.card.blocks.Add(block);
             return poi;
         }
@@ -61,8 +62,8 @@ namespace TileStories.LivingRoom.Tests
         private static WallConfigData TwoPoiConfig()
         {
             var config = new WallConfigData { wall_id = "t" };
-            config.pois.Add(new POIData { id = "poi_1", name = "North Tower" });
-            config.pois.Add(new POIData { id = "poi_2", name = "South Gate" });
+            config.pois.Add(new POIData { id = "poi_1", name = PlaceText.Words("North Tower") });
+            config.pois.Add(new POIData { id = "poi_2", name = PlaceText.Words("South Gate") });
             return config;
         }
 
@@ -327,7 +328,7 @@ namespace TileStories.LivingRoom.Tests
             var view = new SizeComparisonBlockView();
             BlockBindContext Context(CardServices services) => new()
             {
-                Poi = new POIData { id = "p", name = "P" }, Language = "en", Variant = SizeComparisonBlock.SideBySide, Services = services,
+                Poi = new POIData { id = "p", name = PlaceText.Words("P") }, Language = "en", Variant = SizeComparisonBlock.SideBySide, Services = services,
             };
             var with = new CardServices();
             with.Add<IFamiliarObjects>(new FamiliarObjects());

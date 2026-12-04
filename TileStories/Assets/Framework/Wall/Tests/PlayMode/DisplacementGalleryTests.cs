@@ -70,7 +70,7 @@ namespace TileStories.Tests
                     go.transform.position = origin;
 
                     var anchor = go.AddComponent<POIAnchor>();
-                    anchor.Initialise(new POIData { id = $"poi_{i}", name = $"Label {i}", category = "religious", has_status = false });
+                    anchor.Initialise(new POIData { id = $"poi_{i}", name = PlaceText.Words($"Label {i}"), category = "religious", has_status = false });
 
                     var view = go.GetComponentInChildren<MarkerView>();
                     view.Initialise(anchor, MarkerVisualSettings.Default());
@@ -149,7 +149,7 @@ namespace TileStories.Tests
                 go.transform.position = wallPoint;
 
                 var anchor = go.AddComponent<POIAnchor>();
-                anchor.Initialise(new POIData { id = $"shallow_poi_{i}", name = $"Grazing {i}", category = "religious", has_status = false });
+                anchor.Initialise(new POIData { id = $"shallow_poi_{i}", name = PlaceText.Words($"Grazing {i}"), category = "religious", has_status = false });
 
                 var view = go.GetComponentInChildren<MarkerView>();
                 view.Initialise(anchor, MarkerVisualSettings.Default());
@@ -214,7 +214,7 @@ namespace TileStories.Tests
                 go.transform.position = wallPoint;
 
                 var anchor = go.AddComponent<POIAnchor>();
-                anchor.Initialise(new POIData { id = $"shallow_marker_{i}", name = $"Grazing Marker {i}", category = "religious", has_status = false });
+                anchor.Initialise(new POIData { id = $"shallow_marker_{i}", name = PlaceText.Words($"Grazing Marker {i}"), category = "religious", has_status = false });
 
                 var view = go.GetComponentInChildren<MarkerView>();
                 view.Initialise(anchor, MarkerVisualSettings.Default());
@@ -289,7 +289,7 @@ namespace TileStories.Tests
             var controlAnchor = controlGo.AddComponent<POIAnchor>();
             controlAnchor.Initialise(new POIData
             {
-                id = "tiny_control", name = "Tiny Control", category = "religious",
+                id = "tiny_control", name = PlaceText.Words("Tiny Control"), category = "religious",
                 has_status = false, hierarchy_level_key = "tiny",
             });
             var controlView = controlGo.GetComponentInChildren<MarkerView>();
@@ -310,7 +310,7 @@ namespace TileStories.Tests
                 anchor.Initialise(new POIData
                 {
                     id = $"tiny_disp_{i}",
-                    name = $"Tiny {i}",
+                    name = PlaceText.Words($"Tiny {i}"),
                     category = "religious",
                     has_status = false,
                     hierarchy_level_key = "tiny",

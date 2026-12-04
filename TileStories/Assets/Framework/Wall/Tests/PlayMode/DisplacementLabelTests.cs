@@ -54,7 +54,7 @@ namespace TileStories.Tests
             var go = Object.Instantiate(prefab);
             go.transform.position = _cam.ScreenToWorldPoint(new Vector3(screenPos.x, screenPos.y, 10f));
             var anchor = go.AddComponent<POIAnchor>();
-            anchor.Initialise(new POIData { id = id, name = id, category = "religious", has_status = false });
+            anchor.Initialise(new POIData { id = id, name = PlaceText.Words(id), category = "religious", has_status = false });
             var view = go.GetComponentInChildren<MarkerView>();
             view.Initialise(anchor, MarkerVisualSettings.Default());
 

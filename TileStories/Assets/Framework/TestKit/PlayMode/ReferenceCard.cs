@@ -5,6 +5,7 @@ using NUnit.Framework;
 using UnityEngine;
 using TileStories.Card;
 using TileStories.Data;
+using TileStories.Wall;
 
 namespace TileStories.Tests
 {
@@ -63,7 +64,7 @@ namespace TileStories.Tests
                 var atDefault = blocks.Where(b => LookOf(b) == definition.DefaultVariant).ToList();
                 if (atDefault.Count == 1) return atDefault[0].key;
             }
-            Assert.Fail($"{poi.name} has {blocks.Count} {kind} block(s){(look != null ? " in the " + look + " look" : "")}: " +
+            Assert.Fail($"{PlaceText.EditorName(poi)} has {blocks.Count} {kind} block(s){(look != null ? " in the " + look + " look" : "")}: " +
                 (blocks.Count == 0 ? "add one to its card, or pick another kind" : "name a look"));
             return null;
         }

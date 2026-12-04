@@ -10,6 +10,7 @@
 
 using System.Collections.Generic;
 using TileStories.Data;
+using TileStories.Wall;
 
 namespace TileStories.Editor
 {
@@ -29,7 +30,7 @@ namespace TileStories.Editor
                 new OutlineLevelEntry
                 {
                     key = "intact",
-                    label = "Intact",
+                    label = PlaceText.Words("Intact"),
                     pct = 0f,
                     line_style = "solid",
                     color_hex = string.Empty,
@@ -38,7 +39,7 @@ namespace TileStories.Editor
                 new OutlineLevelEntry
                 {
                     key = "partial_damage",
-                    label = "Partial Damage",
+                    label = PlaceText.Words("Partial Damage"),
                     pct = 20f,
                     line_style = "dash_long",
                     color_hex = string.Empty,
@@ -47,7 +48,7 @@ namespace TileStories.Editor
                 new OutlineLevelEntry
                 {
                     key = "destroyed",
-                    label = "Destroyed",
+                    label = PlaceText.Words("Destroyed"),
                     pct = 100f,
                     line_style = "dash_short",
                     color_hex = string.Empty,
@@ -56,7 +57,7 @@ namespace TileStories.Editor
                 new OutlineLevelEntry
                 {
                     key = "unknown",
-                    label = "Unknown",
+                    label = PlaceText.Words("Unknown"),
                     pct = 100f,
                     line_style = "dotted",
                     color_hex = "#71717A",

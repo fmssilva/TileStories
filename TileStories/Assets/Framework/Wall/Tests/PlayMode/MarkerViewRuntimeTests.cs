@@ -21,7 +21,7 @@ namespace TileStories.Tests
             anchor.Initialise(new POIData
             {
                 id = "poi_1",
-                name = "POI One",
+                name = PlaceText.Words("POI One"),
                 category = "religious",
                 has_status = true,
                 status_pct = 85f,
@@ -60,7 +60,7 @@ namespace TileStories.Tests
             heroAnchor.Initialise(new POIData
             {
                 id = "ripple",
-                name = "Ripple Label",
+                name = PlaceText.Words("Ripple Label"),
                 category = "religious",
                 has_status = false,
                 status_unknown = false,
@@ -95,7 +95,7 @@ namespace TileStories.Tests
             contourAnchor.Initialise(new POIData
             {
                 id = "ripple_rings",
-                name = "Ripple Rings",
+                name = PlaceText.Words("Ripple Rings"),
                 category = "religious",
                 has_status = false,
                 status_unknown = false,
@@ -118,7 +118,7 @@ namespace TileStories.Tests
             circlesAnchor.Initialise(new POIData
             {
                 id = "ripple_discs",
-                name = "Ripple Discs",
+                name = PlaceText.Words("Ripple Discs"),
                 category = "religious",
                 has_status = false,
                 status_unknown = false,
@@ -214,7 +214,7 @@ namespace TileStories.Tests
                 anchor.Initialise(new POIData
                 {
                     id = "poi_" + keys[i],
-                    name = keys[i] + " Label",
+                    name = PlaceText.Words(keys[i] + " Label"),
                     category = "religious",
                     hierarchy_level_key = keys[i],
                     has_status = false,

@@ -1,10 +1,19 @@
 {
   "format": "place",
-  "version": 2,
+  "version": 3,
   "id": "dev_marker_nostatus",
   "category": "infrastructure",
   "hierarchy_level_key": "level_3",
-  "name": "Dev No Status",
+  "name": [
+    {
+      "key": "en",
+      "value": "Dev No Status"
+    },
+    {
+      "key": "pt",
+      "value": "Dev No Status"
+    }
+  ],
   "position": {
     "x": 5.0,
     "y": 1.0,

@@ -6,10 +6,10 @@ Stop order 0 -> 2 -> 4 -> 1 -> 3 -> 5. Versions today: wall 2, markers 2, place 
 - [x] 2 langs: WallConfigData.langs (file key langs unchanged), CardSettings.langs gone, wall 2 -> 3 (WallLabKeysRenamed: tour_step -> step, standM -> stand_m), pair wall_v2_keys / wall_v3, LivingRoom wall.json re-saved (version only)
 - [x] carried: in Play a stand-in's rotation is never the place's facing (ProcessMarkerTransformEdit playing)
 - [x] 2 walk after = before (16 pairs, text identical; diffs = hero pan + marker pulse); full EditMode, 4 card PlayMode fixtures, CardSmoke green after fixes (card context took the trimmed copy's langs: fixed)
-- [ ] 4 names in cells (markers 2 -> 3, place 2 -> 4): not started (budget)
+- [x] 4 (part 2) names in cells: POIData.name/summary + category/badge/outline label -> List<ScopeCell>; PlaceText/TaxonomyNames read the visitor's cell; place 2 -> 3, markers 2 -> 3 (PlainNamesToCells, label_by_language folded; *_resources_path kept: step 3 not in); pairs places_lamp/markers v2->v3; LivingRoom re-saved; V8 warning
 - [ ] 1 app_design -> record family app.design: not started
 - [ ] 3 symbols + map under Content/: not started
-- [ ] 5 Identity rows on cells: not started (needs 4)
+- [x] 5 (part 2) Name + Summary rows per wall language (summary at the bar's audience); Category/Badge/Outline Names Per Language write the label cells
 
 # Plan tracker: Unity block M2bE part 3 -- AppShell · A entrada nova (fecho): a voz do Azu, o movimento, o tablet deitado, os testes de cena (branch unity/m2-services; no git)
 

@@ -4,6 +4,7 @@ using NUnit.Framework;
 using TileStories.Card;
 using TileStories.Data;
 using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
@@ -141,7 +142,7 @@ namespace TileStories.Editor.Tests
             var registry = new BlockRegistry();
             BuiltInBlocks.Register(registry);
             registry.Register(PictureKind(), () => null);
-            var poi = new POIData { id = "p", name = "Gate" };
+            var poi = new POIData { id = "p", name = PlaceText.Words("Gate") };
             poi.card.blocks.Add(block);
             return BlockStackBuilder.Build(poi, new CardSettings(), registry);
         }

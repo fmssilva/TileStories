@@ -65,7 +65,7 @@ namespace TileStories.Wall
                 anchor.Initialise(new POIData
                 {
                     id = entry.Id,
-                    name = entry.Name,
+                    name = PlaceText.Words(entry.Name),
                     category = entry.Category,
                     hierarchy_level_key = entry.LevelKey,
                 });

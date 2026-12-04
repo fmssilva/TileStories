@@ -1,6 +1,6 @@
 {
   "format": "place",
-  "version": 2,
+  "version": 3,
   "id": "lamp",
   "badge_category": "intact",
   "card": {
@@ -7297,7 +7297,16 @@
   "editor_rotation_z_deg": 8.911751,
   "has_status": true,
   "hierarchy_level_key": "level_1",
-  "name": "St George's Castle",
+  "name": [
+    {
+      "key": "en",
+      "value": "St George's Castle"
+    },
+    {
+      "key": "pt",
+      "value": "St George's Castle"
+    }
+  ],
   "position": {
     "x": -0.859,
     "y": -1.142,
@@ -7307,5 +7316,14 @@
     "Castelo de São Jorge"
   ],
   "status_level_key": "intact",
-  "summary": "Medieval castle and royal palace above Lisbon"
+  "summary": [
+    {
+      "key": "en",
+      "value": "Medieval castle and royal palace above Lisbon"
+    },
+    {
+      "key": "pt",
+      "value": "Medieval castle and royal palace above Lisbon"
+    }
+  ]
 }

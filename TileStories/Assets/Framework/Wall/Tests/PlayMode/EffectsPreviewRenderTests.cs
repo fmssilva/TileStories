@@ -480,7 +480,7 @@ namespace TileStories.Tests
                     go.name = $"Size_{effect}_{sizeCm}";
                     go.transform.position = new Vector3(0f, 0f, 1.0f);
                     var anchor = go.GetComponent<POIAnchor>() ?? go.AddComponent<POIAnchor>();
-                    anchor.Initialise(new POIData { id = go.name, name = "x" });
+                    anchor.Initialise(new POIData { id = go.name, name = PlaceText.Words("x") });
                     var style = new HierarchyStyle(sizeCm, false, effect, false, 0f, 0f);
                     go.GetComponentInChildren<MarkerView>().Initialise(anchor, MarkerVisualSettings.Default(), MarkerEffectFlags.None, defaults, style);
                     go.GetComponentInChildren<MarkerBillboard>()?.Configure(new OrientationSettings(), "", null);

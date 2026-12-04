@@ -1,12 +1,21 @@
 {
   "format": "place",
-  "version": 2,
+  "version": 3,
   "id": "camera",
   "badge_category": "intact",
   "category": "royal_government",
   "has_status": true,
   "hierarchy_level_key": "level_1",
-  "name": "The Camera",
+  "name": [
+    {
+      "key": "en",
+      "value": "The Camera"
+    },
+    {
+      "key": "pt",
+      "value": "The Camera"
+    }
+  ],
   "position": {
     "x": -1.9300001,
     "y": 0.72,
@@ -14,5 +23,14 @@
   },
   "position_verified": true,
   "status_level_key": "intact",
-  "summary": "Viewpoint over the Tagus riverfront"
+  "summary": [
+    {
+      "key": "en",
+      "value": "Viewpoint over the Tagus riverfront"
+    },
+    {
+      "key": "pt",
+      "value": "Viewpoint over the Tagus riverfront"
+    }
+  ]
 }

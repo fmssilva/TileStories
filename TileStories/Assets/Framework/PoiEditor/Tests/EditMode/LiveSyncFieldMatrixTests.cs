@@ -184,7 +184,7 @@ namespace TileStories.Editor.Tests
 
         private static IEnumerable<Row> PoiRows()
         {
-            yield return R("pois[].name", c => P(c).name = "Renamed live");
+            yield return R("pois[].name", c => P(c).name = PlaceText.Words("Renamed live"));
             yield return R("pois[].category", c => P(c).category = "military");
             yield return R("pois[].hierarchy_level_key", c => P(c).hierarchy_level_key = "level_5");
             yield return R("pois[].has_custom_symbol", c => P(c).has_custom_symbol = true, setup: c => P(c).custom_symbol_key = "IconMilitary");

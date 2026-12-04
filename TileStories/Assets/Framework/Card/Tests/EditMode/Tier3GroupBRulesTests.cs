@@ -6,6 +6,7 @@ using UnityEngine;
 using TileStories.Card;
 using TileStories.Data;
 using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
@@ -100,7 +101,7 @@ namespace TileStories.Editor.Tests
 
         private static POIData Poi(string id, params string[] collectBlocks)
         {
-            var poi = new POIData { id = id, name = id };
+            var poi = new POIData { id = id, name = PlaceText.Words(id) };
             foreach (string key in collectBlocks) poi.card.blocks.Add(new BlockInstanceData { key = key, kind = BuiltInBlocks.CollectKind });
             poi.card.blocks.Add(new BlockInstanceData { key = "other", kind = BuiltInBlocks.QuickFactsKind });
             return poi;
@@ -139,13 +140,13 @@ namespace TileStories.Editor.Tests
         public void Collect_NamesTheItemByItsOwnWords_ElseThePointsTitle_AndTheSeriesByItsOwnWords_ElseTheCategory()
         {
             var taxonomy = new WallConfigData();
-            taxonomy.category_styles.Add(new CategoryStyleEntry { key = "civic", label = "Civic Buildings" });
-            var poi = new POIData { id = "gate", name = "Gate", category = "civic" };
+            taxonomy.category_styles.Add(new CategoryStyleEntry { key = "civic", label = PlaceText.Words("Civic Buildings") });
+            var poi = new POIData { id = "gate", name = PlaceText.Words("Gate"), category = "civic" };
             var empty = new BlockInstanceData { key = "b", kind = BuiltInBlocks.CollectKind };
             Assert.AreEqual("Gate", CollectRule.ItemName(Read(empty), poi, new WordAt("en", "expert")), "the point's card title");
             Assert.AreEqual("Civic Buildings", CollectRule.Series(Read(empty), poi, taxonomy, "en"), "the category's name, never its key");
             // - _3.3 P1b: a category's own name in the card's language
-            taxonomy.category_styles[0].label_by_language.Add(new ScopeCell("pt", "Edifícios Cívicos"));
+            taxonomy.category_styles[0].label.Single(c => c.key == "pt").value = "Edifícios Cívicos";
             Assert.AreEqual("Edifícios Cívicos", CollectRule.Series(Read(empty), poi, taxonomy, "pt"), "a Portuguese card names the series in Portuguese");
             Assert.AreEqual("Civic Buildings", CollectRule.Series(Read(empty), poi, taxonomy, "en"), "an English card keeps its one name");
             var own = new BlockInstanceData { key = "b", kind = BuiltInBlocks.CollectKind };
@@ -231,7 +232,7 @@ namespace TileStories.Editor.Tests
 
             // - the brief's case, word for word: Choices 1 and 2 filled, a Reply 3 with text and Choice 3 (visible now) empty
             var warnings = POIEditorToolWindow.CardBlockWarnings(Dialogue(Row(("line", "D"), ("choice_1", "Yes"), ("choice_2", "No"), ("reply_3", "orphan"))),
-                BuiltInBlocks.Dialogue, new CardSettings(), new POIData { id = "p", name = "Tower" });
+                BuiltInBlocks.Dialogue, new CardSettings(), new POIData { id = "p", name = PlaceText.Words("Tower") });
             Assert.AreEqual("Line 1: Reply 3 has text but Choice 3 is empty: fill Choice 3 to see it.", warnings.Single());
             EditorTextChecks.AssertAscii(warnings.Single(), "the dialogue warning");
         }
@@ -244,7 +245,7 @@ namespace TileStories.Editor.Tests
         [Test]
         public void TheBuilder_ShowsAPollOnlyWithAQuestionAndTwoOptions_ADialogueOnlyWithALineWithWords()
         {
-            var poi = new POIData { id = "p", name = "Tower" };
+            var poi = new POIData { id = "p", name = PlaceText.Words("Tower") };
             poi.card.blocks.Add(Block(BuiltInBlocks.PollKind, "", "Q", "only one"));
             var skipped = Build(poi).Skipped.Single();
             Assert.AreEqual(BlockStackBuilder.SkipReason.NotForThisPoint, skipped.Reason);
@@ -261,12 +262,12 @@ namespace TileStories.Editor.Tests
         [Test]
         public void TheBuilder_ShowsShowOnWallAlways_ButTheNeighbourLookOnlyWithAnotherPointOnTheWall()
         {
-            var poi = new POIData { id = "p", name = "Tower" };
+            var poi = new POIData { id = "p", name = PlaceText.Words("Tower") };
             poi.card.blocks.Add(new BlockInstanceData { key = "block_2", kind = BuiltInBlocks.ShowOnWallKind, variant = BuiltInBlocks.ShowOnWallButton });
             Assert.IsEmpty(Build(poi).Skipped, "the button needs nothing");
             poi.card.blocks[0].variant = BuiltInBlocks.ShowOnWallWithNeighbours;
             Assert.AreEqual(BlockStackBuilder.SkipReason.NotForThisPoint, Build(poi).Skipped.Single().Reason, "alone on the wall: nobody to name");
-            Assert.IsEmpty(Build(poi, new POIData { id = "q", name = "Other" }).Skipped);
+            Assert.IsEmpty(Build(poi, new POIData { id = "q", name = PlaceText.Words("Other") }).Skipped);
         }
 
         [Test]
@@ -291,7 +292,7 @@ namespace TileStories.Editor.Tests
         public void TheCardContentWarns_OfAPollWithMoreOptionsThanItShows_AndOfDialogueRowsThatCannotShow()
         {
             var settings = new CardSettings();
-            var poi = new POIData { id = "p", name = "Tower" };
+            var poi = new POIData { id = "p", name = PlaceText.Words("Tower") };
             var seven = Block(BuiltInBlocks.PollKind, "", "Q", "1", "2", "3", "4", "5", "6", "7");
             var warning = POIEditorToolWindow.CardBlockWarnings(seven, BuiltInBlocks.Poll, settings, poi).Single();
             Assert.AreEqual("A poll shows at most 6 options: the last 1 option is not shown. Delete it or merge options.", warning);
@@ -329,7 +330,7 @@ namespace TileStories.Editor.Tests
 
         private static POIData CardWith(params BlockInstanceData[] blocks)
         {
-            var poi = new POIData { id = "p", name = "Tower" };
+            var poi = new POIData { id = "p", name = PlaceText.Words("Tower") };
             poi.card.blocks.AddRange(blocks);
             return poi;
         }
@@ -337,7 +338,7 @@ namespace TileStories.Editor.Tests
         // The shown stack of a card (BlockStackBuilder), the way the Editor feeds RepeatedActionRule
         private static List<RepeatedActionRule.Repeat> RepeatsOf(POIData poi, CardSettings settings = null) =>
             RepeatedActionRule.Find(BlockStackBuilder.Build(poi, settings ?? new CardSettings(), BlockRegistry.Shared,
-                new List<POIData> { poi, new POIData { id = "q", name = "Other" } }).Entries);
+                new List<POIData> { poi, new POIData { id = "q", name = PlaceText.Words("Other") } }).Entries);
 
         private static BlockInstanceData ShowOnWallBlock(string variant = BuiltInBlocks.ShowOnWallButton) =>
             new() { key = "block_2", kind = BuiltInBlocks.ShowOnWallKind, variant = variant };

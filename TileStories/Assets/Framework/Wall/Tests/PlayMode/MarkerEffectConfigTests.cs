@@ -64,7 +64,7 @@ namespace TileStories.Tests
             var anchor = go.GetComponent<POIAnchor>() ?? go.AddComponent<POIAnchor>();
             anchor.Initialise(new POIData
             {
-                id = "fx_" + levelKey, name = "Effect " + levelKey, category = "religious",
+                id = "fx_" + levelKey, name = PlaceText.Words("Effect " + levelKey), category = "religious",
                 hierarchy_level_key = levelKey,
             });
             view = go.GetComponentInChildren<MarkerView>();

@@ -22,7 +22,7 @@ namespace TileStories.Editor.Tests
 
         private static POIData Poi(params BlockInstanceData[] blocks) => new()
         {
-            id = "p", name = "The keep", card = new POICardData { blocks = blocks.ToList() },
+            id = "p", name = PlaceText.Words("The keep"), card = new POICardData { blocks = blocks.ToList() },
         };
 
         private static List<string> Shown(POIData poi, ScopeOptions visitor) =>
@@ -49,15 +49,21 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void TheHeaderMadeFromTheName_HasALanguageCellForEveryWallLanguage()
+        public void TheHeaderMadeFromTheName_IsTheNamesCells_EachLanguageItsOwn()
         {
             var languages = WallLanguageRule.Of("pt", "en");
-            var header = BlockStackBuilder.HeaderFromNameAndSummary(new POIData { id = "p", name = "The keep", summary = "Tall" }, languages);
+            var poi = new POIData { id = "p", name = PlaceText.Words("The keep", languages), summary = PlaceText.Words("Tall", languages) };
+            poi.name[0].value = "A torre";
+            var header = BlockStackBuilder.HeaderFromNameAndSummary(poi);
             var title = header.fields.Single(f => f.key == BlockStackBuilder.HeaderTitleField).text;
             CollectionAssert.AreEqual(new[] { "pt", "en" }, title.Select(c => c.key));
-            foreach (string lang in new[] { "pt", "en" })
-                foreach (string audience in new[] { "expert", "fun" })
-                    Assert.AreEqual("The keep", new BlockFieldReader(header, new WordAt(lang, audience)).Text(BlockStackBuilder.HeaderTitleField), lang + "|" + audience);
+            Assert.AreNotSame(poi.name, title, "a copy: the card never shares the place's list");
+            foreach (string audience in new[] { "expert", "fun" })
+            {
+                Assert.AreEqual("A torre", new BlockFieldReader(header, new WordAt("pt", audience)).Text(BlockStackBuilder.HeaderTitleField), "pt|" + audience);
+                Assert.AreEqual("The keep", new BlockFieldReader(header, new WordAt("en", audience)).Text(BlockStackBuilder.HeaderTitleField), "en|" + audience);
+                Assert.AreEqual("Tall", new BlockFieldReader(header, new WordAt("pt", audience)).Text(BlockStackBuilder.HeaderSubtitleField), "the summary");
+            }
         }
     }
 }

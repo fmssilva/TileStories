@@ -12,14 +12,9 @@ namespace TileStories.Data
         // Generated stable key (category_N, never shown), stored in POIData.category.
         public string key;
 
-        // The category's name: typed in the editor's Category table, read by visitors (detail card, results,
-        // filter chips, search, suggestions). Blank -> the key is shown.
-        [VisitorText] public string label;
-
-        // The category's name in another card language (Category Names Per Language, under the Category table): the card
-        // reads the visitor's language here, else `label` (TaxonomyNames.Category with a language); one cell per language (key "<lang>")
-        [Scoped(ScopeKind.Ui)]
-        public List<ScopeCell> label_by_language = new();
+        // The category's name, one cell per wall language (key "<lang>"): the Category table (the Editor's "en") and Names Per
+        // Language; read by visitors (detail card, results, filter chips, search, suggestions) through TaxonomyNames. None -> the key.
+        [VisitorText, Scoped(ScopeKind.Ui)] public List<ScopeCell> label = new();
 
         // "#RRGGBB". Empty/omitted -> this category keeps the hash-generated colour.
         public string color_hex;
@@ -45,8 +40,8 @@ namespace TileStories.Data
         // Stable key stored in POIData.badge_category.
         public string key;
 
-        // The badge's name: the editor's dropdowns, and the visitor's filter chips and search (TaxonomyNames.Badge)
-        [VisitorText] public string label;
+        // The badge's name, one cell per wall language: the editor's dropdowns, and the visitor's filter chips and search (TaxonomyNames.Badge)
+        [VisitorText, Scoped(ScopeKind.Ui)] public List<ScopeCell> label = new();
 
         // Optional "#RRGGBB" tint for badge background.
         public string color_hex;
@@ -71,8 +66,9 @@ namespace TileStories.Data
         // Stable key for this level (e.g. "intact", "mid", "severe").
         public string key;
 
-        // The level's name (e.g. "25%", "Damaged"): the editor's dropdown, and the visitor's filter chips, card status and search
-        [VisitorText] public string label;
+        // The level's name (e.g. "25%", "Damaged"), one cell per wall language: the editor's dropdown, and the visitor's filter chips,
+        // card status and search (TaxonomyNames.Status)
+        [VisitorText, Scoped(ScopeKind.Ui)] public List<ScopeCell> label = new();
 
         // Numeric anchor used by runtime resolve logic.
         public float pct;

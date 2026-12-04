@@ -59,7 +59,7 @@ namespace TileStories.Tests
                 anchor.Initialise(new POIData
                 {
                     id = "marker_" + i,
-                    name = "POI " + i,
+                    name = PlaceText.Words("POI " + i),
                     category = "default",
                     has_status = false,
                 });

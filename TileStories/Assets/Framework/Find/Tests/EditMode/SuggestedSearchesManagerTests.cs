@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using NUnit.Framework;
 using TileStories.Data;
 using TileStories.Find;
+using TileStories.Wall;
 
 namespace TileStories.Tests
 {
@@ -27,10 +28,10 @@ namespace TileStories.Tests
                 wall_name = "Suggestions Wall",
                 pois = new List<POIData>
                 {
-                    new POIData { id = "poi_1", name = "Cathedral", category = "religious" },
-                    new POIData { id = "poi_2", name = "Church", category = "religious" },
-                    new POIData { id = "poi_3", name = "Town Hall", category = "civic" },
-                    new POIData { id = "poi_4", name = "No Category Here", category = "" },
+                    new POIData { id = "poi_1", name = PlaceText.Words("Cathedral"), category = "religious" },
+                    new POIData { id = "poi_2", name = PlaceText.Words("Church"), category = "religious" },
+                    new POIData { id = "poi_3", name = PlaceText.Words("Town Hall"), category = "civic" },
+                    new POIData { id = "poi_4", name = PlaceText.Words("No Category Here"), category = "" },
                 }
             };
         }

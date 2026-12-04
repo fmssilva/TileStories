@@ -4,6 +4,7 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 using TileStories.Data;
+using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
@@ -28,7 +29,7 @@ namespace TileStories.Editor.Tests
             outline_levels = new List<OutlineLevelEntry>(),
             badge_categories = new List<BadgeCategoryEntry>
             {
-                new BadgeCategoryEntry { key = "badge_1", label = "Old", icon_key = "unknown", search_keywords = new List<string>() },
+                new BadgeCategoryEntry { key = "badge_1", label = PlaceText.Words("Old"), icon_key = "unknown", search_keywords = new List<string>() },
             },
         };
 
@@ -43,15 +44,15 @@ namespace TileStories.Editor.Tests
             int stepsBefore = _window.UndoStepsLeft;
 
             yield return _window.ReplaceText("Badge label#0", "Cracked");
-            Assert.AreEqual("Cracked", _window.Config.badge_categories[0].label, "precondition: the typing landed");
+            Assert.AreEqual("Cracked", PlaceText.Editor(_window.Config.badge_categories[0].label), "precondition: the typing landed");
             Assert.AreEqual(stepsBefore + 1, _window.UndoStepsLeft, "seven keystrokes in one cell = one history step");
 
             yield return _window.ClickAway();
             yield return _window.PressUndo();
-            Assert.AreEqual("Old", _window.Config.badge_categories[0].label, "ONE Ctrl+Z takes the whole word back");
+            Assert.AreEqual("Old", PlaceText.Editor(_window.Config.badge_categories[0].label), "ONE Ctrl+Z takes the whole word back");
 
             yield return _window.PressRedo();
-            Assert.AreEqual("Cracked", _window.Config.badge_categories[0].label, "ONE Ctrl+Y puts the whole word back");
+            Assert.AreEqual("Cracked", PlaceText.Editor(_window.Config.badge_categories[0].label), "ONE Ctrl+Y puts the whole word back");
         }
 
         [UnityTest]
@@ -63,14 +64,14 @@ namespace TileStories.Editor.Tests
             yield return _window.ReplaceText("Badge label#0", "First");
             yield return _window.ClickAway();
             yield return _window.ReplaceText("Badge label#0", "Second");
-            Assert.AreEqual("Second", _window.Config.badge_categories[0].label, "precondition: both edits landed");
+            Assert.AreEqual("Second", PlaceText.Editor(_window.Config.badge_categories[0].label), "precondition: both edits landed");
 
             yield return _window.ClickAway();
             yield return _window.PressUndo();
-            Assert.AreEqual("First", _window.Config.badge_categories[0].label,
+            Assert.AreEqual("First", PlaceText.Editor(_window.Config.badge_categories[0].label),
                 "focus left the cell between the two words, so the first Ctrl+Z only takes back the second word");
             yield return _window.PressUndo();
-            Assert.AreEqual("Old", _window.Config.badge_categories[0].label, "the second Ctrl+Z takes back the first word");
+            Assert.AreEqual("Old", PlaceText.Editor(_window.Config.badge_categories[0].label), "the second Ctrl+Z takes back the first word");
         }
 
         [UnityTest]

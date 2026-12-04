@@ -355,7 +355,7 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator LevelCells_AreLabelledWithTheBasePoisOwnName()
         {
-            var basePoi = _config.pois.First(p => !string.IsNullOrWhiteSpace(p.name));
+            var basePoi = _config.pois.First(p => !string.IsNullOrWhiteSpace(PlaceText.Editor(p.name)));
             _config.effect_defaults.preview.enabled = true;
             _config.effect_defaults.preview.base_poi_id = basePoi.id;
             var ws = Spawn();
@@ -364,7 +364,7 @@ namespace TileStories.Tests
             var levelCells = Cells(WallDemoHost.Of(ws).EffectsPreviewRoot).Skip(9).ToList();
             Assert.AreEqual(_config.hierarchy_levels.Count, levelCells.Count, "Precondition: one cell per level.");
             foreach (var cell in levelCells)
-                Assert.AreEqual(basePoi.name, LabelTextOf(cell), cell.name + " must show the base marker's name");
+                Assert.AreEqual(PlaceText.EditorName(basePoi), LabelTextOf(cell), cell.name + " must show the base marker's name");
             for (int i = 0; i < levelCells.Count; i++)
             {
                 var level = _config.hierarchy_levels[i];

@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
 using TileStories.Data;
+using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
@@ -32,7 +33,7 @@ namespace TileStories.Editor.Tests
             {
                 Assert.IsFalse(string.IsNullOrWhiteSpace(entry.key),
                     "Every default entry must have a key.");
-                Assert.IsFalse(string.IsNullOrWhiteSpace(entry.label),
+                Assert.IsFalse(string.IsNullOrWhiteSpace(PlaceText.Editor(entry.label)),
                     "Every default entry must have a label (what a visitor reads).");
                 Assert.IsFalse(string.IsNullOrWhiteSpace(entry.icon_key),
                     "Every default entry must have an icon_key.");

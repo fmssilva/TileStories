@@ -222,8 +222,13 @@ namespace TileStories.Editor
         // ---- per point: Specific Marker > Summary & Keywords ----
 
         private static readonly string PoiSummaryHelp =
-            "A short description of this point: shown on its card when the visitor selects it, and searchable (a summary " +
-            "word ranks below the point's name and own keywords).";
+            "A short description of this point in each of the wall's languages: shown on its card when the visitor selects it, and " +
+            "searchable (a summary word ranks below the point's name and own keywords). Each box edits its language at the scope bar's " +
+            "audience; a language left empty shows no description there.";
+
+        private static readonly string PoiNameHelp =
+            "What visitors call this point, in each of the wall's languages: the marker's label, the card's title, the results and the " +
+            "minimap. A language left empty shows no name there (Publish > Data checks names it); the Editor's lists show the English one.";
 
         private static readonly string PoiKeywordFieldHelp =
             "This point's keywords for one of your Keyword Fields (App > Find > Keywords & " +

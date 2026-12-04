@@ -299,7 +299,7 @@ namespace TileStories.Editor
                 foreach (string language in WallLanguageRule.Codes(languages ?? new WallLanguages()))
                 {
                     string title = new BlockFieldReader(block, new WordAt(language, DefaultEditorAudience)).Text(BlockStackBuilder.HeaderTitleField);
-                    if (title.Length == 0) title = poi?.name ?? "";
+                    if (title.Length == 0) title = PlaceText.Name(poi, new WordAt(language, DefaultEditorAudience));
                     int lines = HeroTitleMeasure.Lines(title);
                     if (HeroTitleFitRule.NeedsNotice(lines)) warnings.Add(CardHeroTitleLinesText(language, title, lines));
                 }

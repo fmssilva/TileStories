@@ -113,11 +113,11 @@ namespace TileStories.Find
             filter ??= new FilterSettings();
 
             if (filter.category_facet)
-                AddGroup(groups, FacetGroup.Category, "Category", config.category_styles, e => e.key, e => e.label);
+                AddGroup(groups, FacetGroup.Category, "Category", config.category_styles, e => e.key, e => TaxonomyNames.NameOr(e.label, e.key, PlaceText.Visitor.Lang));
             if (filter.badge_facet)
-                AddGroup(groups, FacetGroup.Badge, "Badge", config.badge_categories, e => e.key, e => e.label);
+                AddGroup(groups, FacetGroup.Badge, "Badge", config.badge_categories, e => e.key, e => TaxonomyNames.NameOr(e.label, e.key, PlaceText.Visitor.Lang));
             if (filter.status_facet)
-                AddGroup(groups, FacetGroup.Status, "Status", config.outline_levels, e => e.key, e => e.label);
+                AddGroup(groups, FacetGroup.Status, "Status", config.outline_levels, e => e.key, e => TaxonomyNames.NameOr(e.label, e.key, PlaceText.Visitor.Lang));
             if (filter.hierarchy_facet)
                 AddGroup(groups, FacetGroup.Hierarchy, "Level", config.hierarchy_levels, e => e.key, e => e.level_name);
 

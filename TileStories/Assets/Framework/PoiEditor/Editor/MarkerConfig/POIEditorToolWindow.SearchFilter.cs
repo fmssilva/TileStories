@@ -444,7 +444,7 @@ namespace TileStories.Editor
                 for (int i = 0; i < state.Results.Count && i < 8; i++)
                 {
                     var r = state.Results[i];
-                    sb.Append("\n  ").Append(i + 1).Append(". ").Append(r.Poi.name).Append("  ")
+                    sb.Append("\n  ").Append(i + 1).Append(". ").Append(PlaceText.EditorName(r.Poi)).Append("  ")
                       .Append(r.Score.ToString("0.00", inv));
                     if (!string.IsNullOrEmpty(r.Reason)) sb.Append(" (").Append(r.Reason).Append(')');
                 }

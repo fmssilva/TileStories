@@ -7,6 +7,7 @@ using TileStories.Tests;
 using TileStories.Card;
 using TileStories.Data;
 using TileStories.Find;
+using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
@@ -34,20 +35,20 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(Mains.Length * 6, demo.Count, "precondition: three mains and five category neighbours each");
             foreach (var poi in demo)
             {
-                Assert.IsNotEmpty(poi.name, poi.id + ": a name");
-                Assert.IsFalse(poi.name.Contains(" - "), poi.id + ": '" + poi.name + "' reads like the 'X - Category' fixture label");
-                Assert.AreNotEqual(poi.id, poi.name, poi.id + ": the name is not the id");
-                Assert.IsNotEmpty(poi.summary, poi.id + ": a summary");
-                Assert.IsFalse(poi.summary.StartsWith("POI_"), poi.id + ": '" + poi.summary + "' is a fixture placeholder, not a line a visitor reads");
-                Assert.AreNotEqual(poi.id, poi.summary, poi.id + ": the summary is not the id");
-                Assert.IsFalse(poi.summary.Contains("\n"), poi.id + ": one line");
+                Assert.IsNotEmpty(PlaceText.EditorName(poi), poi.id + ": a name");
+                Assert.IsFalse(PlaceText.EditorName(poi).Contains(" - "), poi.id + ": '" + PlaceText.EditorName(poi) + "' reads like the 'X - Category' fixture label");
+                Assert.AreNotEqual(poi.id, PlaceText.EditorName(poi), poi.id + ": the name is not the id");
+                Assert.IsNotEmpty(PlaceText.Editor(poi.summary), poi.id + ": a summary");
+                Assert.IsFalse(PlaceText.Editor(poi.summary).StartsWith("POI_"), poi.id + ": '" + PlaceText.Editor(poi.summary) + "' is a fixture placeholder, not a line a visitor reads");
+                Assert.AreNotEqual(poi.id, PlaceText.Editor(poi.summary), poi.id + ": the summary is not the id");
+                Assert.IsFalse(PlaceText.Editor(poi.summary).Contains("\n"), poi.id + ": one line");
             }
         }
 
         [Test]
         public void TheDemoNames_AreUniqueAcrossTheWall_SoNoTwoMarkersShareALabel()
         {
-            var names = Wall().pois.Select(p => p.name).ToList();
+            var names = Wall().pois.Select(p => PlaceText.EditorName(p)).ToList();
             CollectionAssert.AllItemsAreUnique(names, "two points with one name read as one place in the search results and under the markers");
         }
 
@@ -80,7 +81,7 @@ namespace TileStories.Editor.Tests
             foreach (string id in new[] { "lamp", "painting" })
             {
                 var poi = wall.pois.Single(p => p.id == id);
-                string nameWord = poi.name.Split(' ').Last();
+                string nameWord = PlaceText.EditorName(poi).Split(' ').Last();
                 var byName = index.Search(nameWord, SearchOptions.Default);
                 Assert.IsNotEmpty(byName, id + ": '" + nameWord + "' finds something");
                 Assert.AreEqual(id, byName[0].PoiId, id + ": the last word of its name finds it first (found " + byName[0].PoiId + ")");
@@ -109,9 +110,9 @@ namespace TileStories.Editor.Tests
                 Assert.IsNotEmpty(listed, "the block lists points");
                 foreach (var poi in listed)
                 {
-                    Assert.IsFalse(poi.id.StartsWith("dev_"), "'" + poi.name + "' is a dev fixture, not a place");
-                    Assert.IsFalse(poi.name.Contains(" - "), "'" + poi.name + "' is a fixture label");
-                    Assert.IsFalse(poi.summary.StartsWith("POI_"), poi.id + " shows its id as its summary");
+                    Assert.IsFalse(poi.id.StartsWith("dev_"), "'" + PlaceText.EditorName(poi) + "' is a dev fixture, not a place");
+                    Assert.IsFalse(PlaceText.EditorName(poi).Contains(" - "), "'" + PlaceText.EditorName(poi) + "' is a fixture label");
+                    Assert.IsFalse(PlaceText.Editor(poi.summary).StartsWith("POI_"), poi.id + " shows its id as its summary");
                 }
             }
         }

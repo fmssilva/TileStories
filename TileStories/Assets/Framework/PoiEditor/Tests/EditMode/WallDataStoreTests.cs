@@ -275,10 +275,10 @@ namespace TileStories.Editor.Tests
             CollectionAssert.IsEmpty(noOp.Written, "a no-op Save touches nothing");
             CollectionAssert.IsEmpty(noOp.Deleted);
 
-            load.Config.pois.Single(p => p.id == "lamp").name = "The Lamp, edited";
+            load.Config.pois.Single(p => p.id == "lamp").name = PlaceText.Words("The Lamp, edited");
             var result = WallDataStore.Save(Data, load.Config, saved, out _);
             CollectionAssert.AreEqual(new[] { "places/lamp.json" }, result.Written, "only the place's file");
-            Assert.AreEqual("The Lamp, edited", WallDataStore.LoadAuthoring(Data, null).Config.pois.Single(p => p.id == "lamp").name);
+            Assert.AreEqual("The Lamp, edited", PlaceText.EditorName(WallDataStore.LoadAuthoring(Data, null).Config.pois.Single(p => p.id == "lamp")));
             Assert.IsFalse(Directory.GetFiles(Data, "*.tmp", SearchOption.AllDirectories).Any(), "no temp file is left behind");
         }
 

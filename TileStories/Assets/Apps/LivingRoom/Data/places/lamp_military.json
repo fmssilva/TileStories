@@ -1,6 +1,6 @@
 {
   "format": "place",
-  "version": 2,
+  "version": 3,
   "id": "lamp_military",
   "badge_category": "partial_damage",
   "card": {
@@ -441,7 +441,16 @@
   "editor_rotation_z_deg": 6.49914,
   "has_status": true,
   "hierarchy_level_key": "level_3",
-  "name": "Castle Keep",
+  "name": [
+    {
+      "key": "en",
+      "value": "Castle Keep"
+    },
+    {
+      "key": "pt",
+      "value": "Castle Keep"
+    }
+  ],
   "position": {
     "x": -0.99999994,
     "y": -0.87,
@@ -450,5 +459,14 @@
   "position_verified": true,
   "status_level_key": "partial_damage",
   "status_pct": 20.0,
-  "summary": "The castle's keep, the last refuge of its garrison"
+  "summary": [
+    {
+      "key": "en",
+      "value": "The castle's keep, the last refuge of its garrison"
+    },
+    {
+      "key": "pt",
+      "value": "The castle's keep, the last refuge of its garrison"
+    }
+  ]
 }

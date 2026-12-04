@@ -178,7 +178,7 @@ namespace TileStories.Wall
                 baseSizeCm = baseStyle.SizeCm;
 
             string baseMarkerName = basePoi == null ? PlainCircleName
-                : string.IsNullOrWhiteSpace(basePoi.name) ? basePoi.id : basePoi.name;
+                : PlaceText.EditorName(basePoi) is var named && named.Length > 0 ? named : basePoi.id;
             var (quickRow, comboRow, levelRow) = BuildRows(config, baseSizeCm, baseMarkerName);
 
             var root = new GameObject("EffectsPreview");
@@ -239,7 +239,7 @@ namespace TileStories.Wall
                 ? JsonUtility.FromJson<POIData>(JsonUtility.ToJson(basePoi))
                 : new POIData();
             poi.id = id;
-            poi.name = label;
+            poi.name = PlaceText.Words(label);
             poi.hierarchy_level_key = null;
             return poi;
         }

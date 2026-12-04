@@ -119,7 +119,7 @@ namespace TileStories.Card
             }
 
             if (header == null && poi != null && registry.TryGet(BuiltInBlocks.HeaderKind, out var headerKind))
-                header = new Entry(HeaderFromNameAndSummary(poi, languages ?? new WallLanguages()), headerKind, BlockLibraryRule.DefaultVariant(settings, headerKind), synthesized: true);
+                header = new Entry(HeaderFromNameAndSummary(poi), headerKind, BlockLibraryRule.DefaultVariant(settings, headerKind), synthesized: true);
 
             // - the header is the card's identity: it stays first whatever Block Order says (_3.2 2.3)
             if (header.HasValue) result.Entries.Add(header.Value);
@@ -182,20 +182,17 @@ namespace TileStories.Card
         private static CardFamilySetting FamilyRow(Entry entry, CardSettings settings) =>
             settings?.navigation?.families?.Find(f => f != null && f.family == entry.Definition.Family);
 
-        // The header a POI without an authored one gets: its name as the title, its summary as the subtitle. The name and the summary
-        // are one plain text each (cells at M3): a language cell ("<lang>", read by every audience) for every wall language
-        public static BlockInstanceData HeaderFromNameAndSummary(POIData poi, WallLanguages wallLanguages)
+        // The header a POI without an authored one gets: its name's cells as the title, its summary's as the subtitle (copies)
+        public static BlockInstanceData HeaderFromNameAndSummary(POIData poi)
         {
-            var languages = WallLanguageRule.Codes(wallLanguages);
-            List<ScopeCell> InEvery(string text) => languages.Select(lang => new ScopeCell(lang, text ?? "")).ToList();
             return new BlockInstanceData
             {
                 key = "",
                 kind = BuiltInBlocks.HeaderKind,
                 fields = new List<BlockFieldValue>
                 {
-                    new() { key = HeaderTitleField, text = InEvery(PlaceText.Name(poi)) },
-                    new() { key = HeaderSubtitleField, text = InEvery(PlaceText.Summary(poi)) },
+                    new() { key = HeaderTitleField, text = WordCellRule.Copy(poi?.name) },
+                    new() { key = HeaderSubtitleField, text = WordCellRule.Copy(poi?.summary) },
                 },
             };
         }
@@ -257,7 +254,7 @@ namespace TileStories.Card
                     string title = new BlockFieldReader(block, at).Text(HeaderTitleField);
                     if (title.Length > 0) return title;
                 }
-            return PlaceText.Name(poi);
+            return PlaceText.Name(poi, at);
         }
     }
 }

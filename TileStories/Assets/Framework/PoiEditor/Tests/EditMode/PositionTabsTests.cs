@@ -3,6 +3,7 @@ using NUnit.Framework;
 using UnityEngine;
 using TileStories.Editor;
 using TileStories.Data;
+using TileStories.Wall;
 
 namespace TileStories.Tests
 {
@@ -22,7 +23,7 @@ namespace TileStories.Tests
                     new POIData
                     {
                         id = "poi_1",
-                        name = "Test POI",
+                        name = PlaceText.Words("Test POI"),
                         category = "default",
                         position_verified = false
                     }
@@ -33,7 +34,7 @@ namespace TileStories.Tests
         [Test]
         public void PositionContract_NoPosition_IsNullAndUnverified()
         {
-            var poi = new POIData { id = "no_pos", name = "Test POI", category = "default" };
+            var poi = new POIData { id = "no_pos", name = PlaceText.Words("Test POI"), category = "default" };
 
             // Simplified-model contract: a POI with no authored position keeps the
             // reference null (resolver falls back to origin) and starts unverified.
@@ -80,7 +81,7 @@ namespace TileStories.Tests
             var poi = new POIData
             {
                 id = "poi_lock",
-                name = "Locked POI",
+                name = PlaceText.Words("Locked POI"),
                 category = "default",
                 position = new PositionData { x = 1f, y = 2f, z = 3f },
                 position_verified = true
@@ -103,7 +104,7 @@ namespace TileStories.Tests
             var poi = new POIData
             {
                 id = "poi_memory_lock",
-                name = "Locked Memory POI",
+                name = PlaceText.Words("Locked Memory POI"),
                 category = "default",
                 position = new PositionData { x = 10f, y = 20f, z = 30f },
                 position_verified = true
@@ -149,9 +150,9 @@ namespace TileStories.Tests
         {
             var list = new System.Collections.Generic.List<POIData>
             {
-                new POIData { id = "a", name = "A" },
-                new POIData { id = "b", name = "B" },
-                new POIData { id = "c", name = "C" }
+                new POIData { id = "a", name = PlaceText.Words("A") },
+                new POIData { id = "b", name = PlaceText.Words("B") },
+                new POIData { id = "c", name = PlaceText.Words("C") }
             };
             var foldouts = new System.Collections.Generic.Dictionary<string, bool>
             {
@@ -172,9 +173,9 @@ namespace TileStories.Tests
         {
             var list = new System.Collections.Generic.List<POIData>
             {
-                new POIData { id = "a", name = "A" },
-                new POIData { id = "b", name = "B" },
-                new POIData { id = "c", name = "C" }
+                new POIData { id = "a", name = PlaceText.Words("A") },
+                new POIData { id = "b", name = PlaceText.Words("B") },
+                new POIData { id = "c", name = PlaceText.Words("C") }
             };
 
             POIEditorToolWindow.ReorderRow(list, 1, -1);
@@ -189,9 +190,9 @@ namespace TileStories.Tests
         {
             var list = new System.Collections.Generic.List<POIData>
             {
-                new POIData { id = "a", name = "A" },
-                new POIData { id = "b", name = "B" },
-                new POIData { id = "c", name = "C" }
+                new POIData { id = "a", name = PlaceText.Words("A") },
+                new POIData { id = "b", name = PlaceText.Words("B") },
+                new POIData { id = "c", name = PlaceText.Words("C") }
             };
 
             POIEditorToolWindow.ReorderRow(list, 1, 1);
@@ -206,8 +207,8 @@ namespace TileStories.Tests
         {
             var list = new System.Collections.Generic.List<POIData>
             {
-                new POIData { id = "a", name = "A" },
-                new POIData { id = "b", name = "B" }
+                new POIData { id = "a", name = PlaceText.Words("A") },
+                new POIData { id = "b", name = PlaceText.Words("B") }
             };
 
             POIEditorToolWindow.ReorderRow(list, 0, -1);

@@ -208,7 +208,7 @@ namespace TileStories.Card
         {
             var config = new WallConfigData
             {
-                category_styles = new List<CategoryStyleEntry> { new() { key = CategoryKey, label = "Civic Buildings" } },
+                category_styles = new List<CategoryStyleEntry> { new() { key = CategoryKey, label = PlaceText.Words("Civic Buildings") } },
                 hierarchy_levels = new List<HierarchyLevelEntry> { new() { key = LevelKey, level_name = "Landmark" } },
             };
             config.langs = WallLanguageRule.Of("en");
@@ -216,11 +216,11 @@ namespace TileStories.Card
             config.marker_outline_mode = "per_type";
             config.outline_levels = new List<OutlineLevelEntry>
             {
-                new() { key = OutlineIntact, label = "Intact", pct = 0f, line_style = "solid" },
-                new() { key = OutlinePartial, label = "Partial Damage", pct = 20f, line_style = "dash_long" },
-                new() { key = OutlineHeavy, label = "Heavy Damage", pct = 60f, line_style = "dash_short" },
-                new() { key = OutlineDestroyed, label = "Destroyed", pct = 100f, line_style = "dotted" },
-                new() { key = OutlineUnknown, label = "Unknown", pct = 100f, line_style = "dotted", color_hex = "#71717A" },
+                new() { key = OutlineIntact, label = PlaceText.Words("Intact"), pct = 0f, line_style = "solid" },
+                new() { key = OutlinePartial, label = PlaceText.Words("Partial Damage"), pct = 20f, line_style = "dash_long" },
+                new() { key = OutlineHeavy, label = PlaceText.Words("Heavy Damage"), pct = 60f, line_style = "dash_short" },
+                new() { key = OutlineDestroyed, label = PlaceText.Words("Destroyed"), pct = 100f, line_style = "dotted" },
+                new() { key = OutlineUnknown, label = PlaceText.Words("Unknown"), pct = 100f, line_style = "dotted", color_hex = "#71717A" },
             };
             config.card_settings.glossary = new List<GlossaryEntry>
             {
@@ -234,7 +234,7 @@ namespace TileStories.Card
         // The POI of one entry: a header entry's own header, or a short header + the entry's block
         public static POIData Poi(Entry e)
         {
-            var poi = new POIData { id = e.Name, name = e.Title, category = CategoryKey, hierarchy_level_key = LevelKey };
+            var poi = new POIData { id = e.Name, name = PlaceText.Words(e.Title), category = CategoryKey, hierarchy_level_key = LevelKey };
             var header = new BlockInstanceData { key = "block_1", kind = BuiltInBlocks.HeaderKind, variant = e.IsHeader ? e.Variant : BuiltInBlocks.HeaderTextOnly };
             header.fields.Add(Text(BlockStackBuilder.HeaderTitleField, e.Title));
             if (e.Subtitle.Length > 0) header.fields.Add(Text(BlockStackBuilder.HeaderSubtitleField, e.Subtitle));

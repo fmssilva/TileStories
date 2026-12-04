@@ -83,7 +83,7 @@ namespace TileStories.Wall
             mgo.name = "Entry_" + Sanitize(entry.Label);
             mgo.transform.localPosition = new Vector3(0f, -row * 1.0f, 0f);
 
-            var poiData = new POIData { id = entry.Label, name = entry.Label, category = "religious" };
+            var poiData = new POIData { id = entry.Label, name = PlaceText.Words(entry.Label), category = "religious" };
             var anchor = mgo.GetComponent<POIAnchor>() ?? mgo.AddComponent<POIAnchor>();
             anchor.Initialise(poiData);
 

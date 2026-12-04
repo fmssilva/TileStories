@@ -18,9 +18,18 @@ namespace TileStories.Editor
             "TO ADD YOUR OWN IMAGE: drop a PNG anywhere under this wall's Assets/Apps/<Wall>/MarkerAssets/ folder -- Unity auto-imports it as a Sprite. Then pick it from either list; it registers into this wall's icon library automatically. Same flow for badges and outline ring art.";
 
         private const string CategoryNamesPerLanguageHelp =
-            "What a visitor reading the card in another language sees on the category chip (and as a collectible's series). One column per " +
-            "card language after the first (Detail Card > Card Container > Languages); the first language reads the Category label above. " +
-            "Empty: that language shows the Category label too. Search results, suggestions and filter chips show the Category label.";
+            "The category's name in each of the wall's other languages: what a visitor reading in that language sees on the card's chip, " +
+            "the results, suggestions and filter chips (and a collectible's series). One column per language (Languages & Terms > Languages); " +
+            "the Category label above is the English one. Empty: that language shows the category's key; the search finds every language's name.";
+
+        private const string BadgeNamesPerLanguageHelp =
+            "The badge's name in each of the wall's other languages: what a visitor reading in that language sees on the filter chips and " +
+            "in the search. One column per language; the Badge label above is the English one. Empty: that language shows the badge's key.";
+
+        private const string OutlineNamesPerLanguageHelp =
+            "The outline level's name in each of the wall's other languages: what a visitor reading in that language sees on the filter " +
+            "chips, the card's status and the search. One column per language; the label above is the English one. Empty: that language " +
+            "shows the level's key.";
 
         private const string MarkerShapeHelp =
             "The silhouette behind every marker's icon: circle, rounded square, hexagon, diamond or star. None draws no backdrop: the icon floats on the wall and only the outline ring and the badge remain. One shape for the whole wall (a per-POI shape is deliberately not offered: a consistent shape is what makes a marker read as 'a point of interest').";

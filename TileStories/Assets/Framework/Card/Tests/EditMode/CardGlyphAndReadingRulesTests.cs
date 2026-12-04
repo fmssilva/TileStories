@@ -189,7 +189,7 @@ namespace TileStories.Editor.Tests
         public void TheCardContentWarns_OfAShowAfterReadingBlock_ThatIsNotTheLastContentBlockBeforeMeta()
         {
             var settings = new CardSettings();
-            var poi = new POIData { id = "p", name = "Tower" };
+            var poi = new POIData { id = "p", name = PlaceText.Words("Tower") };
             var header = Block("block_1", BuiltInBlocks.HeaderKind);
             var quiz = Block("block_2", BuiltInBlocks.KnowledgeCheckKind, showAfterReading: true);
             var facts = Block("block_3", BuiltInBlocks.QuickFactsKind);

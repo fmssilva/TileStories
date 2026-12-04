@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using TileStories.Data;
+using TileStories.Wall;
 
 namespace TileStories.Card
 {
@@ -150,7 +151,7 @@ namespace TileStories.Card
 
         public static POIData GatedKnowledgePoi(bool longText)
         {
-            var poi = new POIData { id = GatedPoiId, name = "Gate", category = CategoryKey, hierarchy_level_key = LevelKey };
+            var poi = new POIData { id = GatedPoiId, name = PlaceText.Words("Gate"), category = CategoryKey, hierarchy_level_key = LevelKey };
             var header = new BlockInstanceData { key = "block_1", kind = BuiltInBlocks.HeaderKind, variant = BuiltInBlocks.HeaderTextOnly };
             header.fields.Add(Text(BlockStackBuilder.HeaderTitleField, "Gate"));
             poi.card.blocks.Add(header);

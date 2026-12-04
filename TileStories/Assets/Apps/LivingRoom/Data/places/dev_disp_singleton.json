@@ -1,12 +1,21 @@
 {
   "format": "place",
-  "version": 2,
+  "version": 3,
   "id": "dev_disp_singleton",
   "badge_category": "intact",
   "category": "infrastructure",
   "has_status": true,
   "hierarchy_level_key": "level_1",
-  "name": "Dev Disp Singleton",
+  "name": [
+    {
+      "key": "en",
+      "value": "Dev Disp Singleton"
+    },
+    {
+      "key": "pt",
+      "value": "Dev Disp Singleton"
+    }
+  ],
   "position": {
     "x": 3.0,
     "y": 1.0,
@@ -14,5 +23,14 @@
   },
   "position_verified": true,
   "status_level_key": "intact",
-  "summary": "dev_disp_singleton"
+  "summary": [
+    {
+      "key": "en",
+      "value": "dev_disp_singleton"
+    },
+    {
+      "key": "pt",
+      "value": "dev_disp_singleton"
+    }
+  ]
 }

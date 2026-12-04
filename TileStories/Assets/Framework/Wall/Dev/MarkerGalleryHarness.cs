@@ -68,7 +68,7 @@ namespace TileStories.Wall
             var poiData = new POIData
             {
                 id = go.name,
-                name = entry.Label,
+                name = PlaceText.Words(entry.Label),
                 category = entry.Category,
                 status_pct = entry.StatusPct,
                 has_status = entry.HasStatus,

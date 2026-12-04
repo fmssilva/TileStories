@@ -80,11 +80,11 @@ namespace TileStories.Tests
         public IEnumerator ANameWord_AndAPortugueseKeyword_FindTheirPointFirst_WithOrWithoutAccents()
         {
             var painting = PoiOf("painting");
-            Host.SetQuery(LastWordOf(painting.name));
+            Host.SetQuery(LastWordOf(PlaceText.Editor(painting.name)));
             yield return Wait(0.3f);
             Assert.IsNotEmpty(Host.List.Rows, "the last word of the name finds something");
-            Assert.AreEqual("painting", Host.List.Rows[0].PoiId, "a name match ranks first: '" + LastWordOf(painting.name) + "' -> " + Host.List.Rows[0].Name);
-            Assert.AreEqual(painting.name, Host.List.Rows[0].Name, "the row is named by the POI name, the marker's label");
+            Assert.AreEqual("painting", Host.List.Rows[0].PoiId, "a name match ranks first: '" + LastWordOf(PlaceText.Editor(painting.name)) + "' -> " + Host.List.Rows[0].Name);
+            Assert.AreEqual(PlaceText.EditorName(painting), Host.List.Rows[0].Name, "the row is named by the POI name, the marker's label");
             yield return Capture("Query_PalaceByName");
 
             // - the Portuguese names are keywords (a POI name has no per-language form yet): first word, with and without accents
@@ -341,7 +341,7 @@ namespace TileStories.Tests
         public IEnumerator ARememberedSearch_BecomesASuggestion()
         {
             yield return ApplySearch(s => { s.results.suggestion_source = "recent_first"; s.results.recent_count = 3; });
-            string remembered = LastWordOf(PoiOf("painting").name);
+            string remembered = LastWordOf(PlaceText.Editor(PoiOf("painting").name));
             Host.SetQuery(remembered);
             SelectionEventBus.Select("painting");       // picking a result remembers the query
             SelectionEventBus.Clear();

@@ -1,17 +1,35 @@
 {
   "format": "place",
-  "version": 2,
+  "version": 3,
   "id": "painting_religious",
   "badge_category": "intact",
   "category": "religious",
   "has_status": true,
   "hierarchy_level_key": "level_2",
-  "name": "Igreja da Conceição Velha",
+  "name": [
+    {
+      "key": "en",
+      "value": "Igreja da Conceição Velha"
+    },
+    {
+      "key": "pt",
+      "value": "Igreja da Conceição Velha"
+    }
+  ],
   "position": {
     "x": -2.0,
     "z": -0.3
   },
   "position_verified": true,
   "status_level_key": "intact",
-  "summary": "Rebuilt after 1755; its Manueline doorway survived"
+  "summary": [
+    {
+      "key": "en",
+      "value": "Rebuilt after 1755; its Manueline doorway survived"
+    },
+    {
+      "key": "pt",
+      "value": "Rebuilt after 1755; its Manueline doorway survived"
+    }
+  ]
 }

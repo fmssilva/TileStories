@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using TileStories.Data;
+using TileStories.Services;
 using TileStories.Wall;
 
 namespace TileStories.Find
@@ -44,9 +45,11 @@ namespace TileStories.Find
             var words = new List<Word>();
             if (poi == null) return words;
 
-            Add(words, PlaceText.Name(poi), POISearchIndex.MatchSource.Name, POISearchIndex.RankName, OriginName);
+            // - every language's name and summary: a visitor finds a place whatever language they type in
+            foreach (string name in WordCellRule.Texts(poi.name)) Add(words, name, POISearchIndex.MatchSource.Name, POISearchIndex.RankName, OriginName);
             AddOwnKeywords(words, config, poi);
-            Add(words, PlaceText.Summary(poi), POISearchIndex.MatchSource.Summary, POISearchIndex.RankSummary, OriginSummary);
+            foreach (string summary in WordCellRule.Texts(poi.summary))
+                Add(words, summary, POISearchIndex.MatchSource.Summary, POISearchIndex.RankSummary, OriginSummary);
             if (config != null) AddTaxonomy(words, config, poi);
             if (config?.synonym_groups != null) AddSynonyms(words, config.synonym_groups);
             return words;
@@ -76,21 +79,21 @@ namespace TileStories.Find
             if (!string.IsNullOrEmpty(poi.category))
             {
                 var row = config.category_styles?.Find(e => e != null && e.key == poi.category);
-                AddRow(words, TaxonomyNames.NameOr(row?.label, poi.category), OriginCategory);
+                AddRowNames(words, row?.label, poi.category, OriginCategory);
                 AddRowKeywords(words, row?.search_keywords, OriginCategory);
             }
 
             if (!string.IsNullOrEmpty(poi.badge_category))
             {
                 var row = config.badge_categories?.Find(e => e != null && e.key == poi.badge_category);
-                AddRow(words, TaxonomyNames.NameOr(row?.label, poi.badge_category), OriginBadge);
+                AddRowNames(words, row?.label, poi.badge_category, OriginBadge);
                 AddRowKeywords(words, row?.search_keywords, OriginBadge);
             }
 
             if (poi.has_status && !string.IsNullOrEmpty(poi.status_level_key))
             {
                 var row = config.outline_levels?.Find(e => e != null && e.key == poi.status_level_key);
-                AddRow(words, TaxonomyNames.NameOr(row?.label, poi.status_level_key), OriginStatus);
+                AddRowNames(words, row?.label, poi.status_level_key, OriginStatus);
                 AddRowKeywords(words, row?.search_keywords, OriginStatus);
             }
 
@@ -104,6 +107,14 @@ namespace TileStories.Find
                     AddRowKeywords(words, row.search_keywords, OriginLevel);
                 }
             }
+        }
+
+        // A taxonomy row's name in every language it holds, or its key when it has none
+        private static void AddRowNames(List<Word> words, List<ScopeCell> name, string key, string origin)
+        {
+            var texts = WordCellRule.Texts(name);
+            if (texts.Count == 0) AddRow(words, key, origin);
+            foreach (string text in texts) AddRow(words, text, origin);
         }
 
         private static void AddRow(List<Word> words, string text, string origin) =>

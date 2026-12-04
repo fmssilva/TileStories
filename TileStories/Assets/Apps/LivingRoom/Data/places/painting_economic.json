@@ -1,12 +1,21 @@
 {
   "format": "place",
-  "version": 2,
+  "version": 3,
   "id": "painting_economic",
   "badge_category": "destroyed",
   "category": "economic",
   "has_status": true,
   "hierarchy_level_key": "level_5",
-  "name": "Café Martinho da Arcada",
+  "name": [
+    {
+      "key": "en",
+      "value": "Café Martinho da Arcada"
+    },
+    {
+      "key": "pt",
+      "value": "Café Martinho da Arcada"
+    }
+  ],
   "position": {
     "x": -2.0,
     "y": -0.3
@@ -14,5 +23,14 @@
   "position_verified": true,
   "status_level_key": "destroyed",
   "status_pct": 100.0,
-  "summary": "Lisbon's oldest café, open under the square's arcades since 1782"
+  "summary": [
+    {
+      "key": "en",
+      "value": "Lisbon's oldest café, open under the square's arcades since 1782"
+    },
+    {
+      "key": "pt",
+      "value": "Lisbon's oldest café, open under the square's arcades since 1782"
+    }
+  ]
 }

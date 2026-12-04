@@ -1,6 +1,6 @@
 {
   "format": "place",
-  "version": 2,
+  "version": 3,
   "id": "lamp_residential",
   "badge_category": "partial_damage",
   "card": {
@@ -282,7 +282,16 @@
   "category": "residential",
   "has_status": true,
   "hierarchy_level_key": "level_4",
-  "name": "Alfama",
+  "name": [
+    {
+      "key": "en",
+      "value": "Alfama"
+    },
+    {
+      "key": "pt",
+      "value": "Alfama"
+    }
+  ],
   "position": {
     "x": -0.99999994,
     "y": -0.57,
@@ -291,5 +300,14 @@
   "position_verified": true,
   "status_level_key": "partial_damage",
   "status_pct": 20.0,
-  "summary": "Lisbon's oldest quarter, a maze of lanes below the castle"
+  "summary": [
+    {
+      "key": "en",
+      "value": "Lisbon's oldest quarter, a maze of lanes below the castle"
+    },
+    {
+      "key": "pt",
+      "value": "Lisbon's oldest quarter, a maze of lanes below the castle"
+    }
+  ]
 }

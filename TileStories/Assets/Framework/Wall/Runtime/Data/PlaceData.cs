@@ -10,7 +10,8 @@ namespace TileStories.Data
     public class POIData : ISerializationCallbackReceiver
     {
         public string id;
-        [VisitorText] public string name;
+        // The place's name: one cell per wall language (key "<lang>"), read through PlaceText (the visitor's language; the Editor's "en")
+        [VisitorText, Scoped(ScopeKind.Ui)] public List<ScopeCell> name = new();
         public string category;
 
         // Edit-scene yaw (degrees) around the marker's up/Y axis, authored via the Scene
@@ -30,7 +31,8 @@ namespace TileStories.Data
 
         public PositionData position;
         public bool position_verified;
-        [VisitorText] public string summary;
+        // A short description (card subtitle, search): words, a language cell ("<lang>") or Language x Audience cells ("<lang>|<audience>")
+        [VisitorText, Scoped(ScopeKind.Words)] public List<ScopeCell> summary = new();
 
         // Per-POI freeform search keywords (the "Others" bucket).
         // Indexed at keyword rank, no field-key context.

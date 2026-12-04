@@ -73,7 +73,7 @@ namespace TileStories.Wall
                 foreach (var level in config.outline_levels)
                 {
                     if (level == null) continue;
-                    string label = TaxonomyNames.NameOr(level.label, level.key);
+                    string label = TaxonomyNames.EditorNameOr(level.label, level.key);
                     bool isUnknownRow = string.Equals(level.key?.Trim(), "unknown", System.StringComparison.OrdinalIgnoreCase);
                     hasOwnUnknownLevel |= isUnknownRow;
                     // A wall's own "unknown" row is a real, developer-authored level like any other
@@ -164,7 +164,7 @@ namespace TileStories.Wall
                 ? JsonUtility.FromJson<POIData>(JsonUtility.ToJson(basePoi))
                 : new POIData();
             poi.id = id;
-            poi.name = label;
+            poi.name = PlaceText.Words(label);
             poi.hierarchy_level_key = null;
             poi.has_status = cell.HasStatus;
             poi.status_pct = cell.StatusPct;

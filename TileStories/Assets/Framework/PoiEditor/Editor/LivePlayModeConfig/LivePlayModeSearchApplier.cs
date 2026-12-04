@@ -31,7 +31,7 @@ namespace TileStories.Editor
                 foreach (var p in config.pois)
                 {
                     if (p == null) continue;
-                    sb.Append('|').Append(p.id).Append('=').Append(p.summary).Append(';')
+                    sb.Append('|').Append(p.id).Append('=').Append(LivePlayModeMarkerApplier.Cells(p.summary)).Append(';')
                       .Append(string.Join(",", p.search_keywords ?? new System.Collections.Generic.List<string>()));
                     if (p.search_keyword_fields != null)
                         foreach (var kf in p.search_keyword_fields)

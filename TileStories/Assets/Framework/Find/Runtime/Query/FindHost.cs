@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using TileStories.Data;
+using TileStories.Services;
 using TileStories.Wall;
 
 namespace TileStories.Find
@@ -71,7 +72,7 @@ namespace TileStories.Find
             {
                 var from = source.pois?.Find(p => p != null && p.id == poi.id);
                 if (from == null) continue;
-                poi.summary = from.summary;
+                poi.summary = WordCellRule.Copy(from.summary);
                 poi.search_keywords = from.search_keywords;
                 poi.search_keyword_fields = from.search_keyword_fields;
             }

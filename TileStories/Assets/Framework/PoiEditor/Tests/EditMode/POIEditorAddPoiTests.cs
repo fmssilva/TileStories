@@ -4,6 +4,7 @@ using UnityEngine;
 using TileStories;
 using TileStories.Editor;
 using TileStories.Data;
+using TileStories.Wall;
 
 namespace TileStories.Tests
 {
@@ -71,7 +72,7 @@ namespace TileStories.Tests
                 wall_id = "test_wall",
                 pois = new System.Collections.Generic.List<POIData>
                 {
-                    new POIData { id = "poi_1", name = "Old Name", category = "default" }
+                    new POIData { id = "poi_1", name = PlaceText.Words("Old Name"), category = "default" }
                 }
             };
             var window = CreateTestWindow(config);
@@ -81,7 +82,7 @@ namespace TileStories.Tests
 
             save.Invoke(window, new object[] { config.pois[0], "poi_1", "editName_poi_1", "editValue_poi_1", "1. New Name" });
 
-            Assert.AreEqual("New Name", config.pois[0].name);
+            Assert.AreEqual("New Name", PlaceText.Editor(config.pois[0].name));
         }
 
         [Test]
@@ -92,7 +93,7 @@ namespace TileStories.Tests
                 wall_id = "test_wall",
                 pois = new System.Collections.Generic.List<POIData>
                 {
-                    new POIData { id = "poi_1", name = "Old Name", category = "default" }
+                    new POIData { id = "poi_1", name = PlaceText.Words("Old Name"), category = "default" }
                 }
             };
             var window = CreateTestWindow(config);
@@ -101,7 +102,7 @@ namespace TileStories.Tests
 
             save.Invoke(window, new object[] { config.pois[0], "poi_1", "editName_poi_1", "editValue_poi_1", "   " });
 
-            Assert.AreEqual("Old Name", config.pois[0].name, "Blank rename must not wipe the name.");
+            Assert.AreEqual("Old Name", PlaceText.Editor(config.pois[0].name), "Blank rename must not wipe the name.");
         }
 
         [Test]
@@ -253,7 +254,7 @@ namespace TileStories.Tests
 
             var newPoi = config.pois[0];
             Assert.IsFalse(string.IsNullOrEmpty(newPoi.id), "New POI should have a GUID id");
-            Assert.AreEqual("New POI", newPoi.name);
+            Assert.AreEqual("New POI", PlaceText.Editor(newPoi.name));
             // A config with no category_styles has nothing real to copy from -- empty, not a
             // literal "default" that matches no dropdown option and silently falls through to
             // CategoryPalette's hash fallback.
@@ -348,7 +349,7 @@ namespace TileStories.Tests
                 wall_name = "Test Wall",
                 pois = new System.Collections.Generic.List<POIData>
                 {
-                    new POIData { id = "poi_1", name = "Lamp", category = "civic", has_status = true, status_level_key = "partial_damage", search_keyword_fields = sourceKeywords }
+                    new POIData { id = "poi_1", name = PlaceText.Words("Lamp"), category = "civic", has_status = true, status_level_key = "partial_damage", search_keyword_fields = sourceKeywords }
                 }
             };
             var window = CreateWindowWithConfig(config);
@@ -372,8 +373,8 @@ namespace TileStories.Tests
                 wall_name = "Test Wall",
                 pois = new System.Collections.Generic.List<POIData>
                 {
-                    new POIData { id = "poi_1", name = "Lamp", category = "default", editor_rotation_deg = 30f, hierarchy_level_key = "level_a", has_status = true, status_pct = 0.4f },
-                    new POIData { id = "poi_2", name = "Chair", category = "seating", editor_rotation_deg = 90f, hierarchy_level_key = "level_b", has_status = false, status_pct = 0f }
+                    new POIData { id = "poi_1", name = PlaceText.Words("Lamp"), category = "default", editor_rotation_deg = 30f, hierarchy_level_key = "level_a", has_status = true, status_pct = 0.4f },
+                    new POIData { id = "poi_2", name = PlaceText.Words("Chair"), category = "seating", editor_rotation_deg = 90f, hierarchy_level_key = "level_b", has_status = false, status_pct = 0f }
                 }
             };
             var window = CreateWindowWithConfig(config);
@@ -408,7 +409,7 @@ namespace TileStories.Tests
                 wall_name = "Test Wall",
                 pois = new System.Collections.Generic.List<POIData>
                 {
-                    new POIData { id = "poi_1", name = "Lamp", category = "default", editor_rotation_x_deg = 15f, editor_rotation_deg = 120f, editor_rotation_z_deg = 45f }
+                    new POIData { id = "poi_1", name = PlaceText.Words("Lamp"), category = "default", editor_rotation_x_deg = 15f, editor_rotation_deg = 120f, editor_rotation_z_deg = 45f }
                 }
             };
             var window = CreateWindowWithConfig(config);
@@ -435,7 +436,7 @@ namespace TileStories.Tests
                 wall_name = "Test Wall",
                 pois = new System.Collections.Generic.List<POIData>
                 {
-                    new POIData { id = "poi_1", name = "Lamp", category = "default" }
+                    new POIData { id = "poi_1", name = PlaceText.Words("Lamp"), category = "default" }
                 }
             };
             var window = CreateWindowWithConfig(config);
@@ -459,8 +460,8 @@ namespace TileStories.Tests
                 wall_name = "Test Wall",
                 pois = new System.Collections.Generic.List<POIData>
                 {
-                    new POIData { id = "poi_1", name = "Lamp", category = "default" },
-                    new POIData { id = "poi_2", name = "Chair", category = "seating" }
+                    new POIData { id = "poi_1", name = PlaceText.Words("Lamp"), category = "default" },
+                    new POIData { id = "poi_2", name = PlaceText.Words("Chair"), category = "seating" }
                 }
             };
             var window = CreateWindowWithConfig(config);
@@ -468,7 +469,7 @@ namespace TileStories.Tests
             InvokeAddNewPoiAfter(window, config.pois.Count - 1);
 
             Assert.AreEqual(3, config.pois.Count);
-            Assert.AreEqual("New POI", config.pois[2].name, "Adding after the last POI must append at the end.");
+            Assert.AreEqual("New POI", PlaceText.Editor(config.pois[2].name), "Adding after the last POI must append at the end.");
         }
     }
 }

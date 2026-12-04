@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEditor;
 using UnityEngine;
 using TileStories.Data;
@@ -75,10 +76,10 @@ namespace TileStories.Editor
                 () => new CategoryStyleEntry
                 {
                     key = TaxonomyRowKeys.NextFree(_config.category_styles, e => e.key, TaxonomyRowKeys.CategoryPrefix),
-                    label = "New Category", icon_key = "unknown", color_hex = string.Empty
+                    label = PlaceText.Words("New Category"), icon_key = "unknown", color_hex = string.Empty
                 },
-                e => e.label,
-                (e, v) => e.label = v,
+                e => PlaceText.EditorCell(e.label),
+                (e, v) => e.label = PlaceText.SetEditor(e.label, v),
                 e => e.icon_key,
                 (e, v) => e.icon_key = v,
                 e => e.color_hex,
@@ -96,40 +97,40 @@ namespace TileStories.Editor
                 // Deleting a category POIs still reference orphans them, so ask first with the count
                 entry => TaxonomyRowKeys.CountReferences(_config.pois, TaxonomyRowKeys.PoiUsesCategory, entry.key));
 
-            DrawCategoryNamesPerLanguage();
+            DrawNamesPerLanguage("Category Names Per Language", CategoryNamesPerLanguageHelp, "Category name", _config.category_styles, e => e.key, e => e.label);
 
             DrawDomainTestSubSection(_markerTest, MarkerSceneTestGuide, MarkerPlaymodeTestGuide, MarkerDeviceTestGuide);
         }
 
-        // The category's name in each card language after the first (CategoryStyleEntry.label_by_language): a header row with one column
-        // per language, then one row per category -- its label, read-only, beside a text cell per language. Shown only when the card has a
-        // second language. Drawing never writes: an entry is created by typing and removed when its cell is emptied.
-        private void DrawCategoryNamesPerLanguage()
+        // A taxonomy table's names in the wall's other languages (the table above edits the Editor's, "en"): a header row, then one row
+        // per entry -- its name, read-only, beside a text cell per other language, each its own language's cell of the entry's name. Shown
+        // only when the wall has another language. Drawing never writes: a cell is created by typing and removed when emptied.
+        private void DrawNamesPerLanguage<T>(string title, string help, string probe, List<T> rows, Func<T, string> key, Func<T, List<ScopeCell>> name)
+            where T : class
         {
-            var languages = WallLanguageRule.Codes(_config.langs);
-            if (languages == null || languages.Count < 2) return;
+            var languages = WallLanguageRule.Codes(_config.langs).Where(l => l != PlaceText.EditorLanguage).ToList();
+            if (languages.Count == 0 || rows == null) return;
             EditorGUILayout.Space(4f);
             DrawEditorRow(out float headerWidth, out _, IndentLevel1);
-            GUILayout.Label("Category Names Per Language", EditorStyles.miniBoldLabel, GUILayout.Width(Mathf.Max(40f, headerWidth - 36f)), GUILayout.ExpandWidth(false));
-            HelpInfoButton.Draw("Category Names Per Language", CategoryNamesPerLanguageHelp);
+            GUILayout.Label(title, EditorStyles.miniBoldLabel, GUILayout.Width(Mathf.Max(40f, headerWidth - 36f)), GUILayout.ExpandWidth(false));
+            HelpInfoButton.Draw(title, help);
             EditorRowEnd();
 
-            for (int row = 0; row < _config.category_styles.Count; row++)
+            for (int row = 0; row < rows.Count; row++)
             {
-                var entry = _config.category_styles[row];
-                if (entry == null) continue;
-                entry.label_by_language ??= new List<ScopeCell>();
+                var entry = rows[row];
+                var cells = entry == null ? null : name(entry);
+                if (cells == null) continue;
                 DrawEditorRow(out float rowWidth, out _, IndentLevel1);
-                float cell = Mathf.Max(40f, (rowWidth - 36f) / languages.Count);
-                GUILayout.Label(TaxonomyNames.NameOr(entry.label, entry.key), GUILayout.Width(cell), GUILayout.ExpandWidth(false));
-                for (int i = 1; i < languages.Count; i++)
+                float cell = Mathf.Max(40f, (rowWidth - 36f) / (languages.Count + 1));
+                GUILayout.Label(TaxonomyNames.EditorNameOr(cells, key(entry)), GUILayout.Width(cell), GUILayout.ExpandWidth(false));
+                foreach (string lang in languages)
                 {
-                    string lang = languages[i];
-                    string current = LanguageEntryValue(entry.label_by_language, lang);
+                    string current = LanguageEntryValue(cells, lang);
                     string edited = EditorGUILayout.TextField(current, GUILayout.Width(cell), GUILayout.ExpandWidth(false));
-                    ReportTableCellRect("Category name " + lang, row);
-                    // - the same store / clear rule as a Per Language media row: a blank cell is no name of its own
-                    if (edited != current) SetLanguageEntry(entry.label_by_language, lang, edited);
+                    ReportTableCellRect(probe + " " + lang, row);
+                    // - the same store / clear rule as a Per Language media row: a blank cell is no name in that language
+                    if (edited != current) SetLanguageEntry(cells, lang, edited);
                 }
                 EditorRowEnd();
             }
@@ -172,10 +173,10 @@ namespace TileStories.Editor
                 () => new BadgeCategoryEntry
                 {
                     key = TaxonomyRowKeys.NextFree(_config.badge_categories, e => e.key, TaxonomyRowKeys.BadgePrefix),
-                    label = "New Badge", icon_key = "unknown", color_hex = "#B3B3B3"
+                    label = PlaceText.Words("New Badge"), icon_key = "unknown", color_hex = "#B3B3B3"
                 },
-                e => e.label,
-                (e, v) => e.label = v,
+                e => PlaceText.EditorCell(e.label),
+                (e, v) => e.label = PlaceText.SetEditor(e.label, v),
                 e => e.icon_key,
                 (e, v) => e.icon_key = v,
                 e => e.color_hex,
@@ -191,6 +192,8 @@ namespace TileStories.Editor
                 e => e.search_keywords,
                 (e, v) => e.search_keywords = v,
                 entry => TaxonomyRowKeys.CountReferences(_config.pois, TaxonomyRowKeys.PoiUsesBadge, entry.key));
+
+            DrawNamesPerLanguage("Badge Names Per Language", BadgeNamesPerLanguageHelp, "Badge name", _config.badge_categories, e => e.key, e => e.label);
 
             DrawDomainTestSubSection(_badgeTest, BadgeSceneTestGuide, BadgePlaymodeTestGuide, BadgeDeviceTestGuide);
         }
@@ -328,13 +331,15 @@ namespace TileStories.Editor
                 using (new TableRowScope())
                 {
                     // Group 1: key + details
-                    entry.label = EditorGUILayout.TextField(entry.label, GUILayout.Width(110f));
+                    string editorLabel = PlaceText.EditorCell(entry.label);
+                    string editedLabel = EditorGUILayout.TextField(editorLabel, GUILayout.Width(110f));
+                    if (editedLabel != editorLabel) entry.label = PlaceText.SetEditor(entry.label, editedLabel);
                     ReportTableCellRect("Outline label", i);
 
                     // Details: popup for free-text notes (same pattern as DrawSymbolTable).
                     GUILayout.Space(TableGapWithinGroup);
                     if (GUILayout.Button(DetailsIcon, GUILayout.Width(26f), GUILayout.Height(20f)))
-                        EditorPopup.ShowAt(CreateDetailsPopup(entry.label ?? "Outline level", () => entry.details, v => entry.details = v), GUILayoutUtility.GetLastRect());
+                        EditorPopup.ShowAt(CreateDetailsPopup(TaxonomyNames.NameOr(PlaceText.Editor(entry.label), "Outline level"), () => entry.details, v => entry.details = v), GUILayoutUtility.GetLastRect());
 
                     GUILayout.Space(TableGapBetweenGroups);
 
@@ -343,7 +348,7 @@ namespace TileStories.Editor
                     Sprite current = ResolveSpriteForKey(entry.line_style);
                     Sprite chosen = (Sprite)EditorGUILayout.ObjectField(current, typeof(Sprite), false, GUILayout.Width(140f));
                     if (chosen != current)
-                        entry.line_style = AssignSpriteToLibraryAndGetKey(chosen, entry.label);
+                        entry.line_style = AssignSpriteToLibraryAndGetKey(chosen, PlaceText.Editor(entry.label));
 
                     GUILayout.Space(TableGapWithinGroup);
 
@@ -373,7 +378,7 @@ namespace TileStories.Editor
                     // Group 5: Remove (trash) -- last column, same between-groups gap.
                     GUILayout.Space(TableGapBetweenGroups);
                     // The developer only ever sees the label, so every message names the label (the key is internal)
-                    string outlineDisplayName = TaxonomyNames.NameOr(entry.label, entry.key);
+                    string outlineDisplayName = TaxonomyNames.EditorNameOr(entry.label, entry.key);
                     bool deleteOutlineClicked = DeleteButton.DrawLayout($"Delete outline level: {outlineDisplayName}");
                     ReportTableCellRect("Outline delete", i);
 
@@ -408,13 +413,15 @@ namespace TileStories.Editor
                 _config.outline_levels.Add(new OutlineLevelEntry
                 {
                     key = TaxonomyRowKeys.NextFree(_config.outline_levels, e => e.key, TaxonomyRowKeys.OutlinePrefix),
-                    label = "Level " + (_config.outline_levels.Count + 1),
+                    label = PlaceText.Words("Level " + (_config.outline_levels.Count + 1)),
                     line_style = "solid",
                     color_hex = string.Empty
                 });
                 RecomputeLevelPercentSpacing(_config.outline_levels);
             }
             EditorRowEnd();
+
+            DrawNamesPerLanguage("Outline Names Per Language", OutlineNamesPerLanguageHelp, "Outline name", _config.outline_levels, e => e.key, e => e.label);
 
             DrawDomainTestSubSection(_outlineTest, OutlineSceneTestGuide, OutlinePlaymodeTestGuide, OutlineDeviceTestGuide, DrawOutlinePreviewSwitch);
         }

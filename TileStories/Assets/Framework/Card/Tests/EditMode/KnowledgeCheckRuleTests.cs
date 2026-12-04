@@ -5,6 +5,7 @@ using UnityEngine;
 using TileStories.Card;
 using TileStories.Data;
 using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
@@ -203,7 +204,7 @@ namespace TileStories.Editor.Tests
             // - true / false rows have no options: multiple_choice would leave them out, true_false_swipe shows them. The look the
             //   builder resolves (the block's own, else the Block Library's default) must reach the kind's ShowsFor
             var rows = Block("", Row("Statement.", "Why.", isTrue: true));
-            var poi = new POIData { id = "p", name = "Tower" };
+            var poi = new POIData { id = "p", name = PlaceText.Words("Tower") };
             poi.card.blocks.Add(rows);
 
             var byDefault = BlockStackBuilder.Build(poi, new CardSettings(), BlockRegistry.Shared, new List<POIData> { poi });
@@ -223,7 +224,7 @@ namespace TileStories.Editor.Tests
         [Test]
         public void TheBuilder_SkipsAKnowledgeCheckWithNoQuestionRows_AndOneWhoseRowsAreAllIncomplete_ButShowsOneCompleteRow()
         {
-            var poi = new POIData { id = "p", name = "Tower" };
+            var poi = new POIData { id = "p", name = PlaceText.Words("Tower") };
             // - the kind's own ShowsFor runs before the generic required-field check, so both cases read as "nothing to show" and
             //   the Editor says why in the kind's own words (NotShownForPoiNote)
             poi.card.blocks.Add(new BlockInstanceData { key = "block_2", kind = BuiltInBlocks.KnowledgeCheckKind });

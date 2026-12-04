@@ -426,11 +426,11 @@ namespace TileStories.Tests
             var poi = new POIData
             {
                 // - a title of ordinary length (_3.3 P4.4a: a six-line title fills the hero with words and their scrim; this test is the picture's)
-                id = "header_image_parallax_real_scroll", name = "The Royal Palace",
+                id = "header_image_parallax_real_scroll", name = PlaceText.Words("The Royal Palace"),
                 category = CardGalleryDefinitions.CategoryKey, hierarchy_level_key = CardGalleryDefinitions.LevelKey,
             };
             var headerBlock = new BlockInstanceData { key = "block_1", kind = BuiltInBlocks.HeaderKind, variant = BuiltInBlocks.HeaderImageParallax };
-            headerBlock.fields.Add(LocalizedField(BlockStackBuilder.HeaderTitleField, poi.name));
+            headerBlock.fields.Add(LocalizedField(BlockStackBuilder.HeaderTitleField, PlaceText.Editor(poi.name)));
             headerBlock.fields.Add(LocalizedField(BlockStackBuilder.HeaderSubtitleField,
                 "Seen from the river on the panel, with the Customs House, the chapel and the long arcade that the fire destroyed"));
             headerBlock.fields.Add(new BlockFieldValue { key = BuiltInBlocks.HeaderImageField, asset = "wide.png" });

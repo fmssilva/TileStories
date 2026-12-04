@@ -1,12 +1,21 @@
 {
   "format": "place",
-  "version": 2,
+  "version": 3,
   "id": "lamp_infrastructure",
   "badge_category": "unknown_damage",
   "category": "infrastructure",
   "has_status": true,
   "hierarchy_level_key": "level_5",
-  "name": "Tram 28",
+  "name": [
+    {
+      "key": "en",
+      "value": "Tram 28"
+    },
+    {
+      "key": "pt",
+      "value": "Tram 28"
+    }
+  ],
   "position": {
     "x": -0.6999999,
     "y": -0.87,
@@ -16,5 +25,14 @@
   "status_level_key": "unknown",
   "status_pct": 100.0,
   "status_unknown": true,
-  "summary": "The yellow tram that climbs the castle hill"
+  "summary": [
+    {
+      "key": "en",
+      "value": "The yellow tram that climbs the castle hill"
+    },
+    {
+      "key": "pt",
+      "value": "The yellow tram that climbs the castle hill"
+    }
+  ]
 }

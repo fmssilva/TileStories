@@ -210,14 +210,14 @@ namespace TileStories.Editor.Tests
         private static WallConfigData FacetWall() => new()
         {
             category_styles = new List<CategoryStyleEntry> { new() { key = "religious" }, new() { key = "military" } },
-            badge_categories = new List<BadgeCategoryEntry> { new() { key = "intact", label = "Intact" }, new() { key = "ruin", label = "Ruined" } },
-            outline_levels = new List<OutlineLevelEntry> { new() { key = "low", label = "Low" } },
+            badge_categories = new List<BadgeCategoryEntry> { new() { key = "intact", label = PlaceText.Words("Intact") }, new() { key = "ruin", label = PlaceText.Words("Ruined") } },
+            outline_levels = new List<OutlineLevelEntry> { new() { key = "low", label = PlaceText.Words("Low") } },
             hierarchy_levels = new List<HierarchyLevelEntry> { new() { key = "level_1", level_name = "Hub", priority = 1 } },
             pois = new List<POIData>
             {
-                new() { id = "a", name = "Chapel One", category = "religious", badge_category = "intact", hierarchy_level_key = "level_1" },
-                new() { id = "b", name = "Fort Two", category = "military", badge_category = "ruin", has_status = true, status_level_key = "low" },
-                new() { id = "c", name = "Chapel Three", category = "religious", badge_category = "ruin" },
+                new() { id = "a", name = PlaceText.Words("Chapel One"), category = "religious", badge_category = "intact", hierarchy_level_key = "level_1" },
+                new() { id = "b", name = PlaceText.Words("Fort Two"), category = "military", badge_category = "ruin", has_status = true, status_level_key = "low" },
+                new() { id = "c", name = PlaceText.Words("Chapel Three"), category = "religious", badge_category = "ruin" },
             },
         };
 
@@ -414,7 +414,7 @@ namespace TileStories.Editor.Tests
         {
             var c = FacetWall();
             var chapel = c.pois.Find(p => p.id == "a");
-            Assert.AreEqual("Chapel One", chapel.name);
+            Assert.AreEqual("Chapel One", PlaceText.Editor(chapel.name));
             Assert.AreEqual("religious - Hub", PoiSubtitle.Of(chapel, c));
             Assert.AreEqual("Hub", PoiSubtitle.Of(new POIData { hierarchy_level_key = chapel.hierarchy_level_key }, c), "no category");
             Assert.AreEqual("religious", PoiSubtitle.Of(new POIData { category = chapel.category }, c), "no level");
@@ -514,9 +514,9 @@ namespace TileStories.Editor.Tests
             SelectionEventBus.ResetState();
             var pois = new List<(POIData, Vector3)>
             {
-                (new POIData { id = "left", name = "Left", category = "religious" }, new Vector3(0, 0, 0)),
-                (new POIData { id = "right", name = "Right", category = "military" }, new Vector3(4, 2, 0)),
-                (new POIData { id = "", name = "No id" }, new Vector3(2, 1, 0)),
+                (new POIData { id = "left", name = PlaceText.Words("Left"), category = "religious" }, new Vector3(0, 0, 0)),
+                (new POIData { id = "right", name = PlaceText.Words("Right"), category = "military" }, new Vector3(4, 2, 0)),
+                (new POIData { id = "", name = PlaceText.Words("No id") }, new Vector3(2, 1, 0)),
             };
             var map = new MinimapView(new VisualElement());
             try
@@ -584,7 +584,7 @@ namespace TileStories.Editor.Tests
             foreach (var o in searchConfig.outline_levels) Assert.IsTrue(pois.Any(p => p.status_level_key == o.key), "outline " + o.key);
             Assert.AreEqual(pois.Count, pois.Select(p => p.id).Distinct().Count(), "unique ids");
             foreach (var tc in SearchDemoLayout.TestCases())
-                Assert.AreEqual(tc.PoiName, pois.Single(p => p.id == tc.PoiId).name, "test case '" + tc.Query + "' has its POI");
+                Assert.AreEqual(tc.PoiName, PlaceText.Editor(pois.Single(p => p.id == tc.PoiId).name), "test case '" + tc.Query + "' has its POI");
 
             var material = FilterTrayView.BuildOptions(searchConfig, new FilterSettings()).Single(g => g.Group == FacetGroup.Field(SearchDemoLayout.MaterialFieldKey));
             CollectionAssert.AreEquivalent(SearchDemoLayout.Materials, material.Choices.Select(ch => ch.key), "a Material filter chip per material");

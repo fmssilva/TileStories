@@ -7,6 +7,7 @@ using TileStories.Tests;
 using TileStories.Card;
 using TileStories.Data;
 using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
@@ -93,7 +94,7 @@ namespace TileStories.Editor.Tests
                     bool shown = built.Entries.Any(e => ReferenceEquals(e.Instance, block));
                     if (required.Count == 0)
                     {
-                        Assert.IsTrue(shown, starter.Label + ": " + kind.DisplayName + " needs nothing written, so it shows at once on " + poi.name);
+                        Assert.IsTrue(shown, starter.Label + ": " + kind.DisplayName + " needs nothing written, so it shows at once on " + PlaceText.EditorName(poi));
                         continue;
                     }
                     // - a kind that needs words, a picture or a clip: the card leaves it out and says which field is the author's to fill
@@ -105,7 +106,7 @@ namespace TileStories.Editor.Tests
                 }
 
                 Assert.IsTrue(built.Entries[0].Synthesized, starter.Label + ": until its Title is written, the header still reads the point's name");
-                Assert.AreEqual(poi.name, new BlockFieldReader(built.Entries[0].Instance, new WordAt("en", "expert")).Text(BlockStackBuilder.HeaderTitleField));
+                Assert.AreEqual(PlaceText.EditorName(poi), new BlockFieldReader(built.Entries[0].Instance, new WordAt("en", "expert")).Text(BlockStackBuilder.HeaderTitleField));
                 Assert.Greater(built.Entries.Count, 1, starter.Label + ": something shows besides the header before a word is written");
             }
         }

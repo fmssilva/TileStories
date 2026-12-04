@@ -15,8 +15,8 @@ namespace TileStories.Wall
         // WallDataMigrator)
         private static readonly Dictionary<string, int> Versions = new Dictionary<string, int>
         {
-            ["wall"] = 3, ["markers"] = 2, ["card"] = 2, ["card-library"] = 2, ["terms"] = 2, ["words"] = 2, ["guide"] = 1,
-            [WallDataFileMap.AppDesignFamily] = 1, [WallDataFileMap.PlaceFamily] = 2,
+            ["wall"] = 3, ["markers"] = 3, ["card"] = 2, ["card-library"] = 2, ["terms"] = 2, ["words"] = 2, ["guide"] = 1,
+            [WallDataFileMap.AppDesignFamily] = 1, [WallDataFileMap.PlaceFamily] = 3,
         };
 
         // A config family's version; throws naming a family the table does not hold
