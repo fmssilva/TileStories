@@ -23,7 +23,7 @@ screenDef("kpage",{name:"A block's page",draw:kpageScreen,over:"main"});
 /* a page is drawn in the card screen's frame: the card's layers as for the card, then the page in the sheet and the card's own layers hidden */
 on("renderPhone.before",function(keep,cx){var s=SCREEN[ui.view];if(s&&s.over){cx.page=ui.view;cx.unview=viewAs(s.over)}});
 on("renderPhone.after",function(keep,cx){ph.classList.toggle("on-page",!!cx.page);if(cx.page){cx.unview();scr.innerHTML=screenHtml();scr.style.top="0px";
-    var nb=document.getElementById("navbar");if(nb)nb.style.display="none";[".ts-locate",".card-sticky",".vset",".card-contents",".ts-sheet__head--peek","#topband"].forEach(function(k){[].forEach.call(ph.querySelectorAll(k),function(o){o.style.display="none"})});
+    var nb=document.getElementById("navbar");if(nb)nb.style.display="none";[".ts-locate",".card-sticky",".vset",".vset-dim",".card-contents",".ts-sheet__head--peek","#topband"].forEach(function(k){[].forEach.call(ph.querySelectorAll(k),function(o){o.style.display="none"})});
     var w=document.getElementById("wall");if(w)w.style.display="none";var gb=document.getElementById("grab");if(gb)gb.style.display="none"}});
 document.addEventListener("click",function(e){var t=e.target;if(!ph.contains(t))return;var g=t.closest('[data-go="kpage"]');if(g&&!t.closest(".kq button,[data-m3d],[data-pano],[data-hspot]")){e.stopPropagation();ui.pageKind=g.dataset.kind;goScreen("kpage");renderPhone(false);return}
   var gp=t.closest('[data-go="story"][data-kind],[data-go="gallery"][data-kind]');if(gp&&ui.view!=="main"&&!t.closest(".ts-media__ctl")){   /* a medium's own control (its Full screen) does its own thing */e.stopPropagation();goScreen(gp.dataset.go);renderPhone(false);return}

@@ -176,7 +176,7 @@ function edApp(){var h="";
   h+=fo("ap:surf",'Surfaces <span class="sub">· glass, solid, ink and the picture under them, in the four looks</span>',null,appSurfRows,1);
   h+=fo("ap:icons",'UI icons <span class="sub">· the one line set on the 24 grid, drawn by uiIcon()</span>',["new","NEW"],appIcons,1);
   h+=fo("ap:comp",'Components <span class="sub">· App › Design system: the UI parts every screen and the card share</span>',["new","NEW"],appComponents,1);
-  h+=fo("ap:set",'Settings shows <span class="sub">· what the visitor may change, each switched in its own element (read only here)</span>',["new","NEW"],appSettingsRows,1);
+  h+=fo("ap:set",'Settings shows <span class="sub">· its areas in order, and what the visitor may change, each switched in its own element</span>',["new","NEW"],appSettingsRows,1);
   h+=fo("ap:tok",'Tokens <span class="sub">· developer rows: every token by family, its value in the four looks</span>',null,appTokens,1);
   h+=fo("ap:adds",'Additions for the ThemeAsset <span class="sub">· App › Design system: every value Unity does not hold yet, and its approval</span>',["new","NEW"],appAdditions,1);
   h+=fo("ap:free",'Free colours <span class="sub">· the table\'s values in the bar\'s look and mode, with their contrast</span>',LAB_ONLY,appFreeRows,1);
@@ -320,10 +320,10 @@ var APP_SET_AREA={wall:"On the wall",sound:"Haptics and sounds",downloads:"Downl
 function appSetRow(k){var r=APP_SET_ROWS.filter(function(x){return x[0]===k})[0];return r?row(r[1],pseg("D.app.settings."+r[0],["true","false"],["Yes","No"]),r[2])+pipe("appSetRow."+k,""):""}
 APP_SET_ROWS.forEach(function(r){edPart("set:"+r[0],function(){return appSetRow(r[0])})});
 // Settings shows: each area, offered or not, read only, a link to the element that offers it
-function appSettingsRows(){return note("What the visitor's Settings offers. Each choice is switched inside the element it offers (Visitor may change it); here they are read only. Reduce Motion and the text size are always offered (accessibility is never hidden).")+
+function appSettingsRows(){return itemList("D.app.settings.areas","settings",0,{id:"il:setareas",registry:"section",title:"Areas",item:"area",words:"inline",sub:"Settings' areas, in order; Look and reading and Sound and motion always shown (accessibility)"})+note("What the visitor's Settings offers. Each choice is switched inside the element it offers (Visitor may change it); here they are read only. Reduce Motion and the text size are always offered (accessibility is never hidden).")+
   APP_SET_ROWS.map(function(r){return edRefRow(APP_SET_AREA[r[0]],"D.app.settings."+r[0],r[4],r[5])}).join("")}
-// a row's demo: the visitor's Settings opened at its group
-rowDemos(function(key){var r=APP_SET_ROWS.filter(function(x){return key==="D.app.settings."+x[0]})[0];if(!r)return;
+// a row's demo: the visitor's Settings opened at its group (an area of the list: Settings at its top)
+rowDemos(function(key){if(/^D\.app\.settings\.areas/.test(key))return{wait:0,act:function(){setOverlay("settings",true);renderPhone(true)},ring:".vset"};var r=APP_SET_ROWS.filter(function(x){return key==="D.app.settings."+x[0]})[0];if(!r)return;
   return{wait:0,act:function(){setOverlay("settings",true);renderPhone(true);var v=ph.querySelector(".vset"),g=v&&v.querySelector(r[3]);if(v&&g)v.scrollTop=Math.max(0,g.offsetTop-60)},ring:r[3]+"|.vguide|.vset"}});
 
 /* the developer-only colours: typing or picking writes the table in the bar's look and mode (one Undo step per edit), the badge follows */

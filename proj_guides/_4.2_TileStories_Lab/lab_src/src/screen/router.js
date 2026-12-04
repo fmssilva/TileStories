@@ -30,8 +30,11 @@ function actionDef(key,spec){ACTION[key]=spec}
    rows() (its options, drawn inside its item in the Editor), on (the path of its own On / Off, when it has one), at ([label, path, node,
    foldout]: its On is switched in another element), fixed (never off: why)} */
 function sectionDef(host,key,spec){(SECTION[host]=SECTION[host]||{})[key]=spec}
-// The sections a list shows now, in its order: on, registered for the host, offered
-function sectionsOf(host,list,ctx){var R=SECTION[host]||{};return(list||[]).filter(function(it){var s=it&&R[it.section];return s&&it.on!==false&&(!s.on||getPath(s.on)!==false)&&(!s.offers||s.offers(ctx))}).map(function(it){return it.section})}
+// The sections a list shows now, in its order: on, registered for the host, offered; a fixed section the list lacks still shows, last
+// (F12: never dropped; the Editor's list cannot remove it)
+function sectionsOf(host,list,ctx){var R=SECTION[host]||{},L=(list||[]).filter(function(it){return it&&R[it.section]});
+  Object.keys(R).forEach(function(k){if(R[k].fixed&&!L.some(function(it){return it.section===k}))L=L.concat([{section:k}])});
+  return L.filter(function(it){var s=R[it.section];return(it.on!==false||s.fixed)&&(!s.on||getPath(s.on)!==false)&&(!s.offers||s.offers(ctx))}).map(function(it){return it.section})}
 // The html of a host's sections, in its list's order
 function sectionsHtml(host,list,ctx){var R=SECTION[host]||{};return sectionsOf(host,list,ctx).map(function(k){return R[k].draw(ctx)||""}).join("")}
 function screenHtml(){return SCREEN[ui.view].draw()}

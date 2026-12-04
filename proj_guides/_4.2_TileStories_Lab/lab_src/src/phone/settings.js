@@ -50,26 +50,29 @@ function settingsSwitch(title,cls,attr,key,on,next){return settingsGroup(title,"
 // One area's heading: its icon and its name in the Label role (as The guide's own heading)
 function settingsArea(icon,word,cls){return'<h3 class="varea '+cls+'">'+uiIcon(icon)+'<span>'+TXH(word)+'</span></h3>'}
 // One row that opens something (Help and about): its words, a line, a chevron
-function settingsLink(cls,word,line,act){return'<button type="button" class="vlink '+cls+'"'+(act?' data-vhelp="'+act+'"':"")+'><span><b>'+TXH(word)+'</b>'+(line?'<small>'+TXH(line)+'</small>':"")+'</span>'+uiIcon("chev")+'</button>'}
+function settingsLink(cls,word,line,act,attrs){return'<button type="button" class="vlink '+cls+'"'+(act?' data-vhelp="'+act+'"':"")+(attrs||"")+'><span><b>'+TXH(word)+'</b>'+(line?'<small>'+TXH(line)+'</small>':"")+'</span>'+uiIcon("chev")+'</button>'}
 /* the screens Settings draws over: the main screen and You (the Lab's demo card has its own, phone/redraw.js) */
 function settingsHost(){return ui.view==="main"||ui.view==="you"}
-/* the panel: its head, then its areas in the author's order (App › 1.3.3 › Settings › Areas, round L2c: an item list over the screens'
+/* the panel over the sheet's own scrim at Full (round V3: the screen behind dimmed, one focal point; a tap on it closes, as its X), its
+   head, then its areas in the author's order (App › 1.3.3 › Settings › Areas, round L2c: an item list over the screens'
    section registry, host settings; each area a sectionDef below, Downloads services/packs.js's) */
-function settingsPanel(){return'<div class="'+compCls("sheet",["sized","full"])+' vset" role="dialog" aria-label="'+TXH("settings_title")+'">'+
+function settingsPanel(){return'<span class="ts-sheet__dim vset-dim" data-vset-close="dim" aria-hidden="true"></span><div class="'+compCls("sheet",["sized","full"])+' vset" role="dialog" aria-label="'+TXH("settings_title")+'">'+
    compHtml("sheet",{part:"head",title:TXT("settings_title"),trail:compHtml("iconButton",{icon:"close",size:"s",aria:TXT("close"),attrs:' data-vset-close="1"'})})+
    sectionsHtml("settings",D.app.settings.areas,{})+'</div>'}
 /* each segment names its field: the profile's (data-prof: the same field the scope bar writes), the visitor's own (data-vis) or a preference (data-vpref) */
 /* a profile field the study holds (services/study.js studyHeld: the lock, Adaptive Off) is drawn disabled */
 function settingsGrp(title,cls,key,attr,items,cur){return settingsSeg(title,cls,attr,key,items,cur,attr==="prof"&&studyHeld(key))}
+/* the one line why, under an area's heading while the study holds one of its profile fields (round V3) */
+function settingsHeld(keys){return keys.some(studyHeld)?'<small class="vsub vheld">'+TXH("settings_held")+'</small>':""}
 sectionDef("settings","visit",{name:"Your visit",line:"who is exploring, how long, the topics",draw:function(){var r=profileNow(),pr=P.profile,ints=pr.interests||[];
   var topics=wallInterests().length?settingsGroup(TXT("onb_interests"),"vint",compHtml("chipRow",{layout:"wrap",chips:wallInterests().map(function(l){return compHtml("chip",{label:L(l.name),on:ints.indexOf(l.id)>=0,attrs:' data-vint="'+l.id+'"'})})}))+'<small class="vsub">'+TXH("settings_int_line")+'</small>':"";
-  return'<section class="vsec" data-varea="visit">'+settingsArea("pin","settings_a_visit","vvisit")+
+  return'<section class="vsec" data-varea="visit">'+settingsArea("pin","settings_a_visit","vvisit")+settingsHeld(["audience","length"])+
    settingsGrp(TXT("settings_aud"),"vaud","audience","prof",PROFILE_AUDIENCES.map(function(a){return[a,TXT("aud_"+a)]}),r.audience)+
    settingsGrp(TXT("settings_length"),"vlength","length","prof",PROFILE_LENGTHS.map(function(t){return[t,TXT("length_"+t)]}),r.length)+
    '<small class="vsub">'+esc(fmt(TXT("length_minutes"),fmtNum(vtLevelMins()[r.length]||1)))+'</small>'+topics+pipe("settingsSlot.visit","")+'</section>'}});
 sectionDef("settings","look",{name:"Look and reading",line:"the style, light or dark, the text size, the language",fixed:"The text size is never hidden (accessibility).",draw:function(){
   var langs=(D.wall.langs&&D.wall.langs.list||[]).filter(function(l){return l.code}),r=profileNow(),pr=P.profile,phone=TXT("mode_phone"),styles=themeOptions("style").map(function(o){return o.option});
-  return'<section class="vsec" data-varea="look">'+settingsArea("eye","settings_a_look","vlook")+
+  return'<section class="vsec" data-varea="look">'+settingsArea("eye","settings_a_look","vlook")+settingsHeld(["style","mode","text"])+
    settingsGrp(TXT("settings_style"),"vstyle","style","prof",styles.map(function(l){return[l,TXT("style_"+l)]}),r.style)+
    settingsGrp(TXT("settings_mode"),"vmode","mode","prof",[["phone",phone],["light",TXT("mode_light")],["dark",TXT("mode_dark")]],pr.mode)+
    settingsGrp(TXT("settings_text"),"vtext","text","prof",PROFILE_TEXTS.map(function(t){return[t,TXT("text_"+t)]}),pr.text)+

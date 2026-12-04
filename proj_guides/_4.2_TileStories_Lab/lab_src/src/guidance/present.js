@@ -335,7 +335,7 @@ function gdWalkCard(fromId){if(G.on)stopTour();setOverlay("settings",false);setO
 on("stopTour.after",function(){if(ui.howSaved){D.tour.guideSteps=ui.howSaved;ui.howSaved=null}});
 on("runStep.after",function(){var st=D.tour.guideSteps[G.i];if(G.on&&st&&st.sel){var el=ph.querySelector(st.sel);if(el){el.classList.add("gfocus");moveMascot(el)}}});
 on("clearGuideMarks.after",function(){ph.querySelectorAll(".gfocus").forEach(function(x){x.classList.remove("gfocus")})});
-on("settingsSlot.help",function(h){var g=gdGroupById("howto");return g&&g.on!==false&&g.inSettings?h+'<button type="button" class="vhow" data-howto="1">'+TXH("settings_how")+' &#8250;</button>':h});
+on("settingsSlot.help",function(h){var g=gdGroupById("howto");return g&&g.on!==false&&g.inSettings?h+settingsLink("vhow","settings_how","","",' data-howto="1"'):h});
 ph.addEventListener("click",function(e){if(e.target.closest("[data-howto]")){e.stopPropagation();gdWalk("Settings")}},true);
 
 /* ----- round 6, the look (_3.8 section 4). Focus per item: None / Glint / Ring / Spotlight.

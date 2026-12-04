@@ -16,6 +16,17 @@ function shSetup(){SHSC.k={D:JSON.stringify({main:D.app.main,onb:D.app.onboardin
 function shEnd(r){var k=SHSC.k||{};if(k.D){var o=JSON.parse(k.D);D.app.main=o.main;D.app.onboarding=o.onb;D.app.settings.areas=o.set;D.app.explore.sections=o.xp}
   if(k.aud){P.profile.audience=k.aud;emit("profileChanged","audience")}if(k.look)D.guide.look=k.look;ui.mini=null;LAB.phone.net=null;ui.net={state:null,shown:"",at:0,sent:0};netPaint();
   if(G.gd&&G.gd.pages)gdPagesEnd("scene",false);closeOverlays();goScreen("main",{stop:"closed"});renderPhone(false);SHSC.k=null;return r}
+AGSCENES.push({id:"shell_settings",where:"wall",label:"App shell · Settings over a dimmed screen: a tap on the dim closes it; Adaptive Off holds the visit's choices with one line why; Look and reading missing from the list still shows",
+  q:T("nothing: opens Settings from the card's gear, taps the dim, turns Adaptive Off, drops an area from the list","nada: abre as Definições pela roda do cartão, toca no escurecido, desliga o Adaptativo, tira uma área da lista"),
+  expect:T("The screen behind dimmed and a tap on it closes Settings; with Adaptive Off the audience, length and style are dimmed and a line says the study keeps them; Look and reading still shows.","O ecrã por trás escurecido e um toque nele fecha as Definições; com o Adaptativo desligado o público, o tempo e o estilo ficam esbatidos e uma linha diz que o estudo os mantém; Estilo e leitura continua lá."),
+  setup:shSetup,
+  act:function(){var d={},ad=LAB.study.adapt;goScreen("main",{stop:"full"});renderPhone(false);var g=ph.querySelector('[data-act="cardsettings"]');if(g)g.click();
+    var dim=ph.querySelector(".vset-dim");d.dim=!!dim&&dim.offsetWidth>0&&dim.offsetHeight>0;if(dim)dim.click();d.closed=!overlayOn("settings")&&!ph.querySelector(".vset,.vset-dim");
+    LAB.study.adapt=false;openOverlay("settings");renderPhone(true);d.held=ph.querySelectorAll('.vset [data-prof^="audience|"][disabled],.vset [data-prof^="length|"][disabled],.vset [data-prof^="style|"][disabled]').length;
+    d.line=ph.querySelectorAll(".vset .vheld").length;d.free=ph.querySelectorAll('.vset [data-prof^="text|"][disabled]').length;LAB.study.adapt=ad;
+    D.app.settings.areas=D.app.settings.areas.filter(function(x){return x.section!=="look"});renderPhone(true);d.areas=[].map.call(ph.querySelectorAll(".vset [data-varea]"),function(e){return e.dataset.varea});
+    var ok=d.dim&&d.closed&&d.held>=7&&d.line===2&&d.free===0&&d.areas.indexOf("look")>=0;
+    return Promise.resolve(shEnd([ok,ok?"Settings: dimmed behind, a tap there closed it; Adaptive Off: "+d.held+" choices held, the line twice; Look and reading kept ("+d.areas.join(", ")+")":"Settings: "+JSON.stringify(d),d]))}});
 /* the bar's buttons as the phone draws them (their action keys, left to right) */
 function shBarKeys(){return[].map.call(ph.querySelectorAll(".mn-bar [data-navsec]"),function(e){return e.dataset.navsec})}
 AGSCENES.push({id:"shell_bar",where:"wall",label:"App shell · the action bar from the one action registry: Explore · ✦ · You; a 6th button on warns and shows 5; Explore opens Explore",
@@ -77,10 +88,10 @@ AGSCENES.push({id:"forget",where:"wall",label:"New visitor · every save slice f
     svWrite("ribeira_palace",{v:1,poi:"ribeira_palace",t:Date.now(),visit:"an earlier visit"});var s=svStore();if(s)s.setItem(RT_KEY+"wall_tour",JSON.stringify({v:1,id:"wall_tour",t:Date.now()}));else G.svMem["route:wall_tour"]="{}";
     var filled={};F.keys.forEach(function(k){filled[k]=fgGet(k)});d.stored0=fgStored().length;
     goScreen("you");openOverlay("settings");renderPhone(true);var a=ph.querySelector('.vset [data-vnew="ask"]');if(a)a.click();d.asked=!!ph.querySelector('.vset [data-vnew="yes"]');
-    var y=ph.querySelector('.vset [data-vnew="yes"]');if(y)y.click();d.done=!!ph.querySelector(".vset .vnv-done");
+    var y=ph.querySelector('.vset [data-vnew="yes"]');if(y)y.click();d.done=!overlayOn("settings")&&(ui.view==="start"||!!G.gd.pages);clearTimeout(startTimer);ui.startNext=null;if(G.gd.pages)gdPagesEnd("the forget scene",false);
     F.keys.forEach(function(k){if(fgGet(k)===filled[k])d.left.push(k)});d.id=P.fb.id;d.consent=P.fb.consent;d.stored=fgStored();
     var ok=!d.missing.length&&d.asked&&d.done&&d.left.join()==="P.packs"&&/^v-/.test(d.id)&&d.id!=="v-filled"&&d.consent==null&&d.stored0>=2&&!d.stored.length;
-    fgRestore();return Promise.resolve(shEnd([ok,ok?"New visitor: left only "+d.left.join()+"; a new id "+d.id+"; consent unasked; "+d.stored0+" saved places dropped":"forget: "+JSON.stringify(d),d]))}});
+    fgRestore();goScreen("main",{stop:"closed",reset:true});return Promise.resolve(shEnd([ok,ok?"New visitor: left only "+d.left.join()+"; a new id "+d.id+"; consent unasked; the app started again; "+d.stored0+" saved places dropped":"forget: "+JSON.stringify(d),d]))}});
 /* the visitor's state put back as the scene found it */
 function fgRestore(){var F=SHSC.fg;if(!F)return;F.keys.forEach(function(k,i){var path=k.split("."),o=path[0]==="ui"?ui:P,v=F.keep[i]===undefined?undefined:JSON.parse(F.keep[i]);if(o==null)return;
     for(var j=1;j<path.length-1;j++)o=o[path[j]];o[path[path.length-1]]=v});G.svMem=JSON.parse(F.mem);var s=svStore();if(s){s.removeItem(SV_KEY+"ribeira_palace");s.removeItem(RT_KEY+"wall_tour")}SHSC.fg=null}

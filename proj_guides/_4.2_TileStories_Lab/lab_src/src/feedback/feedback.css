@@ -61,7 +61,9 @@
 .fb-privacy__l li::before{content:"";position:absolute;left:0;top:.5em;width:var(--ts-space-2);height:var(--ts-space-2);border-radius:var(--ts-radius-round);background:var(--ts-accent)}
 .fb-privacy__yes{display:flex;align-items:center;justify-content:space-between;gap:var(--ts-space-2);min-height:var(--ts-touch-target);padding:var(--ts-space-2) 0;color:var(--ts-ink);font:600 var(--ts-size-body)/1.3 var(--ts-font-body)}
 .ph.ts-fmt-land .fb-page__in{flex-direction:row;align-items:center;gap:var(--ts-space-6);max-width:none;padding:calc(var(--ts-space-4) + var(--ts-safe-top)) calc(var(--ts-space-6) + var(--ts-safe-right)) var(--ts-space-4) calc(var(--ts-space-6) + var(--ts-safe-left))}
-.ph.ts-fmt-tablet-l .fb-page__in{max-width:calc(var(--ts-fmt-column) + var(--ts-space-6) * 2)}
+/* a tablet landscape: the words keep the whole reading column, the foot beside it (round V3: at the column's width alone the words got
+   two fifths of the screen and their lines piled up) */
+.ph.ts-fmt-tablet-l .fb-page__in{max-width:calc(var(--ts-fmt-column) + var(--ts-fmt-search) + var(--ts-space-6) * 3)}
 .ph.ts-fmt-land .fb-page__words{flex:1 1 0;align-self:stretch;overflow-y:auto}
 .ph.ts-fmt-land .fb-page__foot{flex:0 0 var(--ts-fmt-search);max-width:42%}
 .ph.ts-fmt-phone-l .fb-page__foot{flex-basis:calc(var(--ts-fmt-search) * .85)}

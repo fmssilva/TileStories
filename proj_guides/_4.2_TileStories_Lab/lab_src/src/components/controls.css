@@ -39,6 +39,8 @@
 /* the knob's travel: the track less the knob and its two insets (Unity: the Toggle's view computes it from the three tokens) */
 .ts-switch--on .ts-switch__knob{translate:calc(var(--ts-switch-width) - var(--ts-switch-thumb) - 2 * var(--ts-space-1) - 2 * var(--ts-outline-width)) 0}
 .ts-switch:disabled{opacity:.45;cursor:default}
+/* a segment the host holds (the study): dimmed as a disabled switch, its value still read */
+.ts-seg__item:disabled{opacity:.45;cursor:default}
 .ts-motion-reduced .ts-switch,.ts-motion-reduced .ts-switch__knob{transition:background-color var(--ts-duration-fade) linear}
 
 /* ----- Slider ----- */

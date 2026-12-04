@@ -28,6 +28,7 @@
 .ph.ts-fmt-wide .xp,.ph.ts-fmt-wide .you{padding-top:calc(var(--ts-touch-target) + var(--ts-safe-top))}
 .ph.ts-fmt-land .xp-list,.ph.ts-fmt-wide .xp-list,.ph.ts-fmt-land .you,.ph.ts-fmt-wide .you{display:flex;flex-wrap:wrap;align-content:flex-start;align-items:flex-start}
 .ph.ts-fmt-land .you > *,.ph.ts-fmt-wide .you > *{width:100%;box-sizing:border-box}
+.ph.ts-fmt-land .you-stats--4,.ph.ts-fmt-wide .you-stats--4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .ph.ts-fmt-land .xp-sec,.ph.ts-fmt-wide .xp-sec,.ph.ts-fmt-land .you > .you-sec,.ph.ts-fmt-wide .you > .you-sec{width:var(--ts-fmt-col);box-sizing:border-box;padding-right:var(--ts-space-5)}
 
 /* ----- Settings: a centred sheet, one column of areas at the controls' width (the bar's: 560 on a tablet), so a segmented control never stretches ----- */

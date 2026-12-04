@@ -5,7 +5,7 @@
 // [forget]  the console's forget scene: every key of every slice filled, New visitor pressed and confirmed in Settings: only P.packs left,
 //           a new anonymous id, consent unasked, both saved-place stores empty.
 // [visitor] by real taps: Settings › Help and about › New visitor asks once (Start again · Cancel); Cancel keeps everything; Start again
-//           clears My list and the album, keeps the downloads, says it is done.
+//           clears My list and the album, keeps the downloads, then the app starts again as a first run (Settings closed, Start).
 // [editor]  the Editor's Forget (Detail Card › Test) is the same New visitor: a new id, My list empty.
 // [tips]    Show me tips and questions again: the guidance slice's named partial clear (the tips' memory empty, My list kept).
 // MUTATE=1: Forget skips the routes slice (My list and the saved route stay): [forget], [visitor] and [editor] fail.
@@ -43,10 +43,10 @@ const { chromium, labUrl } = require('./pw');
   await p.locator('.vset [data-vnew="no"]').click(); await W(300);
   const kept = await J('({fav:P.favourites.length,row:!!ph.querySelector(\'.vset [data-vnew="ask"]\')})');
   await p.locator('.vset [data-vnew="ask"]').click(); await W(200); await p.locator('.vset [data-vnew="yes"]').click(); await W(400);
-  const after = await J('({fav:P.favourites.length,found:P.found.length,packs:P.packs.full,done:(ph.querySelector(".vset .vnv-done")||{}).textContent||"",open:ui.overlays.indexOf("settings")>=0,store:(svStore()||{getItem:function(){return null}}).getItem("tilestories.routePlace.wall_tour")})');
-  ok('[visitor] Settings › Help and about › New visitor (real taps): one question with Start again · Cancel; Cancel keeps My list; Start again clears My list, the album and the saved route, keeps the downloads, says it is done',
-    /Start again as a new visitor\?/.test(ask.q) && ask.btns.join() === 'Start again,Cancel' && kept.fav === 1 && kept.row && after.fav === 0 && after.found === 0 && after.packs === 'showcase' && /new visitor/.test(after.done) && after.open && after.store === null, { ask, kept, after });
-  await R('closeOverlays();renderPhone(true);""'); tsec('visitor');
+  const after = await J('({fav:P.favourites.length,found:P.found.length,packs:P.packs.full,launch:ui.view==="start"||!!G.gd.pages,open:ui.overlays.indexOf("settings")>=0,store:(svStore()||{getItem:function(){return null}}).getItem("tilestories.routePlace.wall_tour")})');
+  ok('[visitor] Settings › Help and about › New visitor (real taps): one question with Start again · Cancel; Cancel keeps My list; Start again clears My list, the album and the saved route, keeps the downloads, then the app starts again (Start)',
+    /Start again as a new visitor\?/.test(ask.q) && ask.btns.join() === 'Start again,Cancel' && kept.fav === 1 && kept.row && after.fav === 0 && after.found === 0 && after.packs === 'showcase' && after.launch && !after.open && after.store === null, { ask, kept, after });
+  await R('clearTimeout(startTimer);ui.startNext=null;if(G.gd.pages)gdPagesEnd("test",false);closeOverlays();goScreen("main",{stop:"closed",reset:true});renderPhone(true);""'); tsec('visitor');
 
   // ---------- [editor] ----------
   await R(base + 'P.favourites=["ribeira_palace"];P.fb.id="v-before";ui.tab="card";ui.level=1;ui.op={s0:true,s0card:true};renderEditor();""'); await W(300);

@@ -45,19 +45,20 @@ function forgetVisitor(){var done=[];studyEnd("new visitor");SAVE_SLICES.forEach
 function forgetPart(id,part){var s=sliceOf(id),f=s&&s.parts&&s.parts[part];if(!f)return false;f();return true}
 /* the Editor's Forget (Detail Card › Test › Saved answers): the same New visitor */
 ed.addEventListener("click",function(e){var t=e.target;if(!t.closest("[data-forget]"))return;e.stopPropagation();forgetVisitor();t.textContent="Forgotten";setTimeout(function(){renderEditor()},900)},true);
-/* Settings › Help and about › New visitor: the row, then one confirm in place (Start again · Cancel) */
+/* Settings › Help and about › New visitor: the row, then one confirm in place (Start again · Cancel); Start again clears, then the app
+   starts again as a first run (round V3: Start, the consent, the first pages: guidance/service.js gdLaunch; Unity AppStudy.NewVisitor,
+   then the launch host) */
 function newVisitorHtml(){if(ui.nvAsk)return'<div class="vgrp vnewvisitor vnv-ask" role="group" aria-label="'+TXH("settings_newvisitor")+'"><span><b>'+TXH("settings_newvisitor_ask")+'</b><small>'+TXH("settings_newvisitor_line")+'</small></span>'+
     compHtml("button",{label:TXT("settings_newvisitor_yes"),kind:"tonal",size:"s",attrs:' data-vnew="yes"'})+compHtml("button",{label:TXT("settings_newvisitor_no"),kind:"text",size:"s",attrs:' data-vnew="no"'})+'</div>';
-  if(ui.nvDone)return'<div class="vgrp vnewvisitor vnv-done" role="status"><span>'+TXH("settings_newvisitor_done")+'</span></div>';
   return'<button type="button" class="vlink vnewvisitor" data-vnew="ask"><span><b>'+TXH("settings_newvisitor")+'</b><small>'+TXH("settings_newvisitor_line")+'</small></span>'+uiIcon("chev")+'</button>'}
 on("settingsSlot.help",function(h){return h+newVisitorHtml()});
-on("screenChanged",function(d){if(d&&d.kind==="close"&&d.id==="settings"){ui.nvAsk=false;ui.nvDone=false}});
+on("screenChanged",function(d){if(d&&d.kind==="close"&&d.id==="settings")ui.nvAsk=false});
 ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-vnew]");if(!t)return;e.stopPropagation();var v=t.dataset.vnew;
-  if(v==="ask"){ui.nvAsk=true;ui.nvDone=false}else if(v==="no")ui.nvAsk=false;else if(v==="yes"){ui.nvAsk=false;forgetVisitor();ui.nvDone=true;setOverlay("settings",true)}
-  renderPhone(true)},true);
+  if(v==="yes"){ui.nvAsk=false;forgetVisitor();gdLaunch("first");return}
+  ui.nvAsk=v==="ask";renderPhone(true)},true);
 /* the Editor: App › 1.3.3 › Help and about: the New visitor row (its demo opens the confirm) and what the app remembers, one line a slice */
 on("appSetRow.help",function(h){return h+row("New visitor",'<button class="ubtn sm" type="button" data-nvtry="1">Show the confirm</button>',"Settings › Help and about: one confirm, then the visitor starts again: every saved slice but the downloads is cleared, a new anonymous id, consent asked again. The Editor's Forget (Detail Card › Test) does the same.")+
   SAVE_SLICES.map(function(s){return rowRo("Remembers: "+s.id,s.keys.concat(s.stores||[]).join(", ")+(s.forget==="keep"?" · kept by New visitor":" · cleared by New visitor"),"Read only: the slice "+s.id+" ("+s.owner+"), declared in services/slices.js; Unity's SaveSliceRegistry registers the same.")}).join("")+
   rowRo("Remembers: this visit only","P.suggest · cleared by New visitor, never saved","Read only: the visit's memory, session only by design.")});
-ed.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-nvtry]");if(!t)return;e.stopPropagation();ui.nvAsk=true;ui.nvDone=false;setOverlay("settings",true);renderPhone(true);
+ed.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-nvtry]");if(!t)return;e.stopPropagation();ui.nvAsk=true;setOverlay("settings",true);renderPhone(true);
   var v=ph.querySelector(".vset"),g=v&&v.querySelector(".vnewvisitor");if(v&&g)v.scrollTop=Math.max(0,g.offsetTop-60)},true);

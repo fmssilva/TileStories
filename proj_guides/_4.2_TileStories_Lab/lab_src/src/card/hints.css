@@ -26,5 +26,3 @@
 .ts-motion-reduced .gterm.hintglow{animation:none;background:color-mix(in srgb,var(--ts-accent) calc(var(--ts-tint-ring) * 1%),transparent)}
 .ts-motion-reduced .gterm.hintglow.hintglow--out{background:var(--ts-clear);transition:background-color var(--ts-duration-fade) linear}
 /* How to use the card, in Settings: a row on the control edge */
-.vset .vhow{display:block;width:100%;min-height:var(--ts-touch-target);margin-top:var(--ts-space-4);appearance:none;border:var(--ts-line-width) solid var(--ts-control-edge);background:var(--ts-clear);color:var(--ts-ink);
-  font:700 var(--ts-size-caption)/1.2 var(--ts-font-body);padding:var(--ts-space-3);border-radius:var(--ts-radius-m);text-align:left;cursor:pointer}
