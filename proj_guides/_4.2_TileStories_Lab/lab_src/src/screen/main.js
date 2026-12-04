@@ -85,6 +85,8 @@ function mainTopBtns(){var its=mainTopItems();if(!its.length)return"";return'<di
 function mainChrome(){return'<div class="mainc" data-items="'+mainBarItems().length+'"><div class="mn-top">'+mainSearch()+mainTopBtns()+arPanelHtml()+'</div>'+mainMinimap()+mainZoom()+pointersHtml()+mainBar()+'</div>'}
 /* the chrome drawn again: an open search keeps its field and its words (world/find.js findHold) */
 function mainPaint(){findHold(mainDraw)}
+/* the self-test sees A phone held sideways (V7b): the phone's class it toggles, which only a landscape phone shows */
+on("modelSig.sig",function(h){return h+"#landbar:"+ph.classList.contains("ts-landbar-foot")});
 function mainDraw(){var o=ph.querySelector(".mainc");if(o)o.remove();ph.classList.toggle("ts-landbar-foot",D.app.main.landBar==="foot");ph.classList.toggle("mainbar",mainBarHasGuide());ph.classList.toggle("bar-dock",mainBarHasGuide()&&(pv("D.app.main.bar.form")||"dock")==="dock");ph.classList.toggle("on-scene",LAB.screen==="scene"&&ui.view==="main");
   /* a tour on the wall keeps only the pointers (call 113 c: dimmed like the markers, under the balloon; world/world-tour.js answers) */
   /* (the Time round: the pointers belong to the main screen; another screen over the wall, Explore, You, never shows them) */

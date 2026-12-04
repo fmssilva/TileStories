@@ -70,7 +70,9 @@ function profileOptions(prof,app,wall,env){var r={},one=profileOne;
   r.audience=profileAudience(prof,app);
   r.ageBand=r.audience==="fun"?"7-11":"12+";
   r.length=one(PROFILE_LENGTHS,prof.length,app.defaultLength);
-  r.theme=one(Object.keys(env.themes),prof.theme,wall.theme);r.style=env.themes[r.theme]||"";
+  r.theme=one(Object.keys(env.themes),prof.theme,wall.theme);/* r.style: the style the code branches on, a copied style's root (its base, V7b: until V7d moves the style selectors into tokens);
+     r.styleKey: the style itself (its class and its tokens) */
+  r.styleKey=env.themes[r.theme]||"";r.style=typeof themeStyleRoot==="function"?themeStyleRoot(r.styleKey):r.styleKey;
   /* the mode (ThemeModeRule.Shown): the visitor's, Phone = the phone's own; no pick: the wall's Default Mode (follow = the phone's), then the theme's */
   var wm=wall.mode==="follow"?env.phoneMode:wall.mode,picks=[prof.mode==="phone"?env.phoneMode:prof.mode,wm,env.themeMode];r.mode=env.modes[0];
   for(var i=0;i<picks.length;i++)if(env.modes.indexOf(picks[i])>=0){r.mode=picks[i];break}
@@ -83,7 +85,7 @@ function profileOptions(prof,app,wall,env){var r={},one=profileOne;
 function profileResolve(prof,app,wallAt,env){var r=profileOptions(prof,app,wallAt(null),env),W=wallAt({theme:r.theme,mode:r.mode});
   /* the knobs: the cell of the visitor's Theme and mode, and nothing over it (call 33 h: its style's own option is its cells' value; call
      37 a: the audience changes no design) */
-  r.picks={};SCOPE_KNOB_SLOTS.forEach(function(k){r.picks[k]=W[k]});r.picks.style=r.style;
+  r.picks={};SCOPE_KNOB_SLOTS.forEach(function(k){r.picks[k]=W[k]});r.picks.style=r.styleKey;
   /* the motion: the rule's home is the motion service (reduceMotionFor): {reduce, calm, why} */
   r.motion=reduceMotionFor(prof.motion,r.picks.motion,!!env.phoneReduce);
   /* round L3e (the M2 kit's PowerSaveRule): the phone's battery saver is a Calm floor (never above Calm; Reduced stays Reduced) */

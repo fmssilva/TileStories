@@ -1083,7 +1083,6 @@ var LABSTR=[["tour_promise", "gd:i:quizpromise", "The quiz promise, after the in
  ["onb_sample_l", "ap:onb", "The look page's preview card: its line (the preview's title is the wall's first place).", "Tap a place on the wall to open its story.", "Toca num lugar da parede para abrires a sua história.", "", "Look · preview line"],
  ["onb_lang", "ap:onb", "The visit page's Language question.", "Language", "Língua", "", "Visit · language"],
  ["onb_lang_l", "ap:onb", "Under the Language question.", "{name} speaks it too.", "O {name} também fala nela.", "", "Visit · language line"],
- ["onb_quick", "ap:onb", "The quick icons' group, for a screen reader.", "Optional: light or dark, language, text size", "Opcional: claro ou escuro, idioma, tamanho do texto", "", "Choose · quick icons"],
  ["onb_optional", "ap:onb", "After a question's title: it may be left empty.", "optional", "opcional", "", "Choose · optional"],
  ["onb_style", "ap:onb", "The style question.", "Pick a look", "Escolhe um estilo", "", "Choose · style"],
  ["onb_style_premium", "ap:onb", "Under Premium.", "Calm and elegant", "Calmo e elegante", "", "Choose · Premium line"],

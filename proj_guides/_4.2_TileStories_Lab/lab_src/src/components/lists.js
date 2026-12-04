@@ -2,7 +2,7 @@
    (two lines, or a picture); it leads with an icon tile, a dot or a picture (F9), ends with a chevron, a switch, a badge or small words
    (F10), may carry a read tick at its start or end (F11) and sit in under its section (F12). A tile is the compact card (a thumb, a name,
    a line). Unity: CompactRowView lifted into Components/ListRowView (long lists in a ListView) and Components/TileView (new). */
-var KIT_LIST={tours:T("Tours","Percursos"),toursLine:T("3 walks · 20–40 min","3 passeios · 20–40 min"),stories:T("Stories","Histórias"),blocks:T("6 blocks","6 blocos"),
+var KIT_LIST={remove:T("Remove from my list","Tirar da minha lista"),tours:T("Tours","Percursos"),toursLine:T("3 walks · 20–40 min","3 passeios · 20–40 min"),stories:T("Stories","Histórias"),blocks:T("6 blocks","6 blocos"),
   palace:T("The Ribeira Palace","O Paço da Ribeira"),years:T("1511–1755","1511–1755"),before:T("The palace before 1755","O paço antes de 1755"),quake:T("The earthquake","O terramoto"),
   min4:T("4 min","4 min"),min3:T("3 min","3 min"),sound:T("Sound","Som"),games:T("Games","Jogos"),newB:T("New","Novo"),square:T("Terreiro do Paço","Terreiro do Paço"),
   away:T("2 min away","a 2 min"),tower:T("The Torreão","O Torreão"),tower2:T("The corner tower, about 1580","A torre de canto, cerca de 1580")};
@@ -16,29 +16,33 @@ componentDef("list",{name:"List and row",family:"lists",cls:"ts-list",parts:["ts
   options:[COMP_ENTER,{key:"dividers",label:"Dividers",values:["inset","full","none"],labels:["Inset","Full width","None"],def:"inset",
     help:"The line between two rows. Inset: under the words only (the leading part stands free). Full width: across the row. None: the rows' spacing alone."}],
   props:[["leading","icon tile / dot / picture (F9)"],["trailing","chevron / switch / badge / meta (F10)"],["tick","none / start / end (F11)"],["indent","a sub-row (F12)"],["lines","one (56) / two (72)"],
-    ["chosen","a button row the visitor picked (M2): marked and pressed (P6.3: a source's note)"],["rich title","a title with its own emphasis (an italic title, small capitals: P6.3's footnotes), the host's trusted markup"]],
+    ["chosen","a button row the visitor picked (M2): marked and pressed (P6.3: a source's note)"],["state","a row's pressed / disabled / focus (V7b)"],["destructive","a row whose tap removes or stops for good: the danger ink and its icon (V7b)"],["rich title","a title with its own emphasis (an italic title, small capitals: P6.3's footnotes), the host's trusted markup"]],
   // p: {rows:[{lead:{icon|dot|pic (a url)|crop (the host's crop of a bigger picture: its background style)}, title, line, trail:{chev|sw (html)|badge (html)|meta}, tick, read, indent, attrs (the host's data hooks)}]}
   // p: {rows:[{title, titleHtml (the host's trusted markup: search's bold letters), cell (a grid row's cell id), line, lineIcon (a UI icon before the line's words: a place's category symbol), lead, trail, tick, read, indent, attrs, hook, button (a row that acts on a tap: a button)}], role (the host's: menu), label, attrs, hook}
   // role "grid" (round P10.7b: search's suggestions, the APG grid combobox): each row a row, its words a gridcell (r.cell its id, the
   // field's aria-activedescendant), a trailing control the host's second cell (the ♥)
   html:function(p){var grid=p.role==="grid"||p.role==="rowgroup",rr=p.role==="menu"?"menuitem":grid?"row":"listitem";return'<div class="'+compCls("list",[],p)+'" role="'+(p.role||"list")+'"'+(p.label?' aria-label="'+esc(p.label)+'"':"")+(p.attrs||"")+'>'+p.rows.map(function(r,i){var tg=r.button?"button":"div";var lead=r.lead||{},tr=r.trail||{},tick='<span class="ts-row__tick'+(r.read?" ts-row__tick--read":"")+'">'+(r.read?uiIcon("check"):"")+'</span>';
       var en=p.enter?compOpt("list","enter"):"";
-      return'<'+tg+(r.button?' type="button"':"")+' role="'+rr+'" class="ts-row'+(en&&en!=="none"?" "+uiEnterCls(en,i):"")+(r.line||lead.pic||lead.crop?" ts-row--two":"")+(r.indent?" ts-row--indent":"")+(r.button?" ts-row--button":"")+(r.chosen?" ts-row--chosen":"")+(r.hook?" "+r.hook:"")+'"'+(r.button&&r.chosen!=null?' aria-pressed="'+!!r.chosen+'"':"")+(en&&en!=="none"?' style="--i:'+Math.min(i,6)+'"':"")+(r.attrs||"")+'>'+(r.tick==="start"?tick:"")+
+      return'<'+tg+(r.button?' type="button"':"")+' role="'+rr+'" class="ts-row'+(en&&en!=="none"?" "+uiEnterCls(en,i):"")+(r.line||lead.pic||lead.crop?" ts-row--two":"")+(r.indent?" ts-row--indent":"")+(r.button?" ts-row--button":"")+(r.chosen?" ts-row--chosen":"")+(r.state?" ts-row--"+r.state:"")+(r.destructive?" ts-row--destructive":"")+(r.hook?" "+r.hook:"")+'"'+(r.button&&r.chosen!=null?' aria-pressed="'+!!r.chosen+'"':"")+(r.button&&r.state==="disabled"?" disabled":"")+(en&&en!=="none"?' style="--i:'+Math.min(i,6)+'"':"")+(r.attrs||"")+'>'+(r.tick==="start"?tick:"")+
         (lead.icon?'<span class="ts-row__tile">'+uiIcon(lead.icon)+'</span>':lead.dot?'<span class="ts-row__dot"></span>':lead.pic?'<span class="ts-row__pic" style="background-image:url('+lead.pic+')"></span>':lead.crop?'<span class="ts-row__pic" style="'+lead.crop+'"></span>':"")+
         '<span class="ts-row__main"><span class="ts-row__text"'+(grid?' role="gridcell"'+(r.cell?' id="'+esc(r.cell)+'"':""):"")+'><b>'+(r.titleHtml!=null?r.titleHtml:esc(r.title))+'</b>'+(r.line?'<small>'+(r.lineIcon?uiIcon(r.lineIcon):"")+esc(r.line)+'</small>':"")+'</span>'+
         '<span class="ts-row__trail">'+(tr.meta?'<small>'+esc(tr.meta)+'</small>':"")+(tr.badge||"")+(tr.sw||"")+(r.tick==="end"?tick:"")+(tr.chev?uiIcon("chev"):"")+'</span></span></'+tg+'>'}).join("")+'</div>'},
+  /* V7b: a row's kinds and states (a button row: pressed, chosen, disabled, focus); Destructive: the danger ink with its icon */
+  variants:{kinds:[["row","Row","tonal"],["destructive","Destructive row","destructive"]],states:["normal","pressed","selected","disabled","focus"],
+    na:function(v){return v.kind==="destructive"&&v.state==="selected"?"A destructive row acts at once: it is never the chosen one":""}},
+  sample:function(v){var d=v.kind==="destructive";return{rows:[{lead:{icon:d?"close":"bookOpen"},title:L(d?KIT_LIST.remove:KIT_LIST.stories),button:true,destructive:d,chosen:v.state==="selected",state:v.state==="pressed"||v.state==="disabled"||v.state==="focus"?v.state:"",trail:d?{}:{chev:1}}]}},
   kit:function(){var K=ui.kit;
-    return kitRow("Leading: icon tile, dot, picture (F9); trailing (F10)",compHtml("list",{rows:[{lead:{icon:"tour"},title:L(KIT_LIST.tours),line:L(KIT_LIST.toursLine),trail:{chev:1}},
+    return kitRow("Leading: icon tile, dot, picture (F9); trailing (F10)",compHtml("list",{enter:true,rows:[{lead:{icon:"tour"},title:L(KIT_LIST.tours),line:L(KIT_LIST.toursLine),trail:{chev:1}},
         {lead:{dot:1},title:L(KIT_LIST.stories),line:L(KIT_LIST.blocks),trail:{chev:1}},{lead:{pic:mediaSrc("media:paco_hero")},title:L(KIT_LIST.palace),line:L(KIT_LIST.years),trail:{chev:1}},
         {lead:{icon:"star"},title:L(KIT_LIST.games),trail:{badge:compHtml("badge",{text:L(KIT_LIST.newB)}),chev:1}},
         {lead:{icon:"sound"},title:L(KIT_LIST.sound),trail:{sw:compHtml("switch",{on:K.sw[0],label:L(KIT_LIST.sound),kit:0})}}]}),"col")+
       kitRow("Read ticks at the start (F11, default) and indent (F12)",compHtml("list",{rows:[{lead:{dot:1},title:L(KIT_LIST.stories)},{tick:"start",read:true,indent:true,title:L(KIT_LIST.before),trail:{meta:L(KIT_LIST.min4)}},
         {tick:"start",indent:true,title:L(KIT_LIST.quake),trail:{meta:L(KIT_LIST.min3)}}]}),"col")+
-      kitRow("Read ticks at the end (F11)",compHtml("list",{rows:[{lead:{icon:"book"},tick:"end",read:true,title:L(KIT_LIST.before),trail:{meta:L(KIT_LIST.min4)}},{lead:{icon:"book"},tick:"end",title:L(KIT_LIST.quake),trail:{meta:L(KIT_LIST.min3)}}]}),"col")}});
+      kitRow("Read ticks at the end (F11)",compHtml("list",{rows:[{lead:{icon:"bookOpen"},tick:"end",read:true,title:L(KIT_LIST.before),trail:{meta:L(KIT_LIST.min4)}},{lead:{icon:"bookOpen"},tick:"end",title:L(KIT_LIST.quake),trail:{meta:L(KIT_LIST.min3)}}]}),"col")}});
 
 /* ----- Tile: the compact card (Nearby, the timeline's and Related's cards in P6) ----- */
 componentDef("tile",{name:"Tile",family:"lists",cls:"ts-tile",unity:"TileView (new): card-related cards and card-timeline events (P6)",
-  options:[{key:"surface",label:"Surface",values:["solid","glass"],labels:["Solid","Glass"],def:"solid",help:"Solid: the card's surface. Glass: the app glass, for tiles over the camera."}],
+  options:[compMaterialOption(["solid","glass"],"solid","What every tile wears: Solid, the card's surface (the default); Glass, the app glass, for tiles over the camera.")],
   props:[["thumb","its picture"],["name","its title"],["line","one line under it"]],
   // p: {pic, name, line}
   // the Card's tile layout (components/surfaces.js, round L2): its thumb, title and line under the Tile's own part names

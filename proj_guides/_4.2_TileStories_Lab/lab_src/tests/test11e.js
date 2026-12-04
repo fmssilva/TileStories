@@ -64,7 +64,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   await editorRow({ s5pagechrome: true }); await tap('#ed [data-set="@D.card.ctl.pageChipDot"][data-v="show"]'); await R('ui.pageKind="video";goScreen("kpage",{stop:"full"});renderPhone(false);""'); await W(300);
   const shown = await R('ph.querySelectorAll(".card-pagechips .ts-chip__dot").length');
   await tap('#ed [data-set="@D.card.ctl.pageChipDot"][data-v="hide"]');
-  await R('goScreen("kit");renderAll(false);""'); await W(400);
+  await R('ui.kit.all=true;goScreen("kit");renderAll(false);""'); await W(400);
   const kit = await J('(function(){var c=ph.querySelector(\'.ts-kit__comp[data-comp="chip"]\'),rows=[].slice.call(ph.querySelectorAll(\'.ts-kit__comp[data-comp="chipRow"] .ts-chiprow\'));return JSON.stringify({dots:c?c.querySelectorAll(".ts-chip__dot").length:0,fits:rows.filter(function(r){return!r.classList.contains("ts-chiprow--over")&&r.classList.contains("ts-chiprow--scroll")}).length})})()');
   ok('[chips] G13: the chosen page chip shows its ✓ and no section dot (the use\'s Section dot: Hide by default); a real click on Show brings the dots back; the kit\'s filter chips keep theirs', pc.def === 'hide' && pc.check && pc.dots === 0 && shown > 0 && kit.dots >= 4, { pc, shown, kitDots: kit.dots });
   ok('[chips] G14: the page\'s overflowing row fades at its edge (a gradient) with its end padded; a row that fits has no fade; at the row\'s end the fade goes', fade.over && /gradient/.test(fade.bg || '') && parseFloat(fade.pad) >= 24 && kit.fits >= 1 && end.end && +end.op === 0, { fade, end, fits: kit.fits });
@@ -91,22 +91,22 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   await W(2700);
   const after = await J('(function(){var nb=document.getElementById("navbar");return JSON.stringify({ring:getComputedStyle(nb).boxShadow,tip:!!ph.querySelector(".hinttip")})})()');
   await bar(p, 'motion', 'phone');
-  await R('ui.kit.toast=true;goScreen("kit");renderAll(false);""'); await W(400);
+  await R('ui.kit.toast=true;ui.kit.all=true;goScreen("kit");renderAll(false);""'); await W(400);
   const toastBg = await cs('.ts-kit__screen .ts-message--toast', 'background-color'), glass = await tok('background-color', '--ts-app-glass');
   ok('[cues] G16: --ts-tint-cue is 60 and the bar\'s ring is the accent at that tint', +cueTint === 60 && held.ring === want, { cueTint, ring: held.ring, want });
   ok('[cues] G17: under Reduced the cue holds (the motion table\'s cue row): the ring stands still at full strength while the tip shows (no animation), then it fades out with the tip', held.hold === 'hold' && held.anims === 0 && held.ring === want && !after.tip && after.ring.indexOf(' 0px 0px 0px 2px') < 0, { held, after });
   ok('[cues] G18: the hint tip is Ink (the ink as its ground) and a status toast stays Glass', held.tipBg === ink && /ts-message--cue-ink/.test(held.tipCls || '') && toastBg === glass && toastBg !== ink, { tip: held.tipBg, ink, toastBg, glass });
 
   // ---------- [loaders] ----------
-  await R('goScreen("kit");renderAll(false);""'); await W(300);
+  await R('ui.kit.all=true;goScreen("kit");renderAll(false);""'); await W(300);
   const hair = await tok('background-color', '--ts-hair'), skel = await cs('.ts-kit__comp[data-comp="states"] .ts-state__skel i', 'background-color');
   await R('ui.tab="app";ui.level=1;ui.op={"ap:comp":true,"ap:c:states":true};renderEditor();""'); await W(300);
-  await tap('#ed [data-set="@D.app.components.states.tiles"][data-v="plain"]'); await R('goScreen("kit");renderAll(false);""'); await W(300);
+  await tap('#ed [data-set="@D.app.components.states.tiles"][data-v="plain"]'); await R('ui.kit.all=true;goScreen("kit");renderAll(false);""'); await W(300);
   const plain = await J('(function(){var t=ph.querySelector(\'.ts-kit__comp[data-comp="states"] .ts-state__tiles i\'),cs=t&&getComputedStyle(t);return JSON.stringify({img:cs&&cs.backgroundImage,bg:cs&&cs.backgroundColor,cls:t&&t.closest(".ts-state").className})})()');
-  await tap('#ed [data-set="@D.app.components.states.tiles"][data-v="azulejo"]'); await R('goScreen("kit");renderAll(false);""'); await W(300);
+  await tap('#ed [data-set="@D.app.components.states.tiles"][data-v="azulejo"]'); await R('ui.kit.all=true;goScreen("kit");renderAll(false);""'); await W(300);
   const azul = await J('(function(){var t=ph.querySelector(\'.ts-kit__comp[data-comp="states"] .ts-state__tiles i\');return JSON.stringify({img:t&&getComputedStyle(t).backgroundImage})})()');
   const accent = await rgbOf('--ts-accent');
-  await R('ui.kit.done=true;goScreen("kit");renderAll(false);""'); await W(200);
+  await R('ui.kit.done=true;ui.kit.all=true;goScreen("kit");renderAll(false);""'); await W(200);
   const done = await J('(function(){var d=ph.querySelector(\'.ts-kit__comp[data-comp="button"] .ts-btn--done\');return JSON.stringify({has:!!d,mark:!!(d&&d.querySelector(".ts-btn__mark svg")),words:d&&d.textContent.trim(),bg:d&&getComputedStyle(d).backgroundColor})})()');
   const tonal = await tok('background-color', '--ts-tonal');
   ok('[loaders] G19: the skeleton\'s shapes are --ts-hair', skel === hair, { skel, hair });

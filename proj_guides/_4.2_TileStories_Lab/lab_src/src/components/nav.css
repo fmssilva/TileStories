@@ -48,6 +48,11 @@
 .ts-navbar--ind-underline .ts-navbar__item--on::after{content:"";position:absolute;left:var(--ts-space-2);right:var(--ts-space-2);bottom:0;height:var(--ts-tab-underline);border-radius:var(--ts-radius-s);background:var(--navbar-on)}
 .ts-navbar__item:focus-visible{box-shadow:0 0 0 var(--ts-focus-width) var(--ts-accent);border-radius:var(--ts-radius-m);outline:none}
 .ts-motion-reduced .ts-navbar__icon{transition:none}
+/* V7b: an item pressed sinks, disabled lower ink (no tap), a count on its icon (the badge's dot) */
+.ts-navbar__item--pressed .ts-navbar__icon{scale:.92}
+.ts-navbar__item--disabled{opacity:.45;pointer-events:none}
+.ts-navbar__icon{position:relative}
+.ts-navbar__icon .ts-badge--dot{position:absolute;top:calc(var(--ts-space-1) * -1);right:calc(var(--ts-space-2) * -1)}
 /* Playful: the bar on the paper frame; the raised disc's ink outline */
 .ts-style-balloons .ts-navbar{border-style:solid;border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-panel-up)}
 .ts-style-balloons .ts-navbar--shape-full,.ts-style-balloons .ts-navbar--fill-clear{border-image:none;border-width:var(--ts-outline-width) 0 0;border-color:var(--ts-outline);background:var(--ts-bar)}

@@ -122,7 +122,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
     const cols = await J(`JSON.stringify(${JSON.stringify(EDGE)}.map(function(q){var e=scr.querySelector(q);return e?[q,getComputedStyle(e).boxShadow]:[q,null]}))`);
     // Premium's edge is the control edge; Playful draws its own frame instead (its border image, the edge clear: reach-card's Buttons row)
     if (l === 'premium') cols.forEach(([s, c]) => { if (!c || c.indexOf(ce) < 0) edgeBad.push(`${l}/${m} ${s} ${c} (edge ${ce})`) });
-    const kit = await J('(function(){goScreen("kit");renderPhone(false);var q=function(s){var e=scr.querySelector(s);return e?getComputedStyle(e).boxShadow:null};var o={chip:q(".ts-chip:not(.ts-chip--on)"),seg:q(".ts-seg"),choice:q(".ts-choice__opt:not(.ts-choice__opt--on)")};goScreen("democard",{stop:"full"});renderPhone(false);o.quiz=q(".kq .ts-choice__opt:not(.ts-choice__opt--on)");return JSON.stringify(o)})()');
+    const kit = await J('(function(){ui.kit.all=true;goScreen("kit");renderPhone(false);var q=function(s){var e=scr.querySelector(s);return e?getComputedStyle(e).boxShadow:null};var o={chip:q(".ts-chip:not(.ts-chip--on)"),seg:q(".ts-seg"),choice:q(".ts-choice__opt:not(.ts-choice__opt--on)")};goScreen("democard",{stop:"full"});renderPhone(false);o.quiz=q(".kq .ts-choice__opt:not(.ts-choice__opt--on)");return JSON.stringify(o)})()');
     if (l === 'premium') Object.keys(kit).forEach(k => { if (!kit[k] || kit[k].indexOf(ce) < 0) edgeBad.push(`${l}/${m} ${k} ${kit[k]} (edge ${ce})`) });
     await W(250);
     const r = await px('.dlg .ts-chip', 'left'); ratios.push([l + '/' + m, r && r.ratio]); if (!r || r.ratio < 3) edgeBad.push(`${l}/${m} rendered edge ${JSON.stringify(r)}`);

@@ -95,7 +95,8 @@
   "M2b3",
   "M2a4",
   "M2bE",
-  "M3b"
+  "M3b",
+  "M4"
  ],
  "indexParts": [
   "ap:look",
@@ -104,7 +105,6 @@
   "ap:frames",
   "ap:fonts",
   "ap:icons",
-  "ap:surf",
   "ap:comp",
   "ap:feedback",
   "set:help",
@@ -2212,6 +2212,80 @@
          "block": "M5",
          "help": "One element for the card's audio and the guide's Mini: its look, resume, keep the audio; its place on the main screen is 1.3.4's.",
          "note": "Its rows are designed in L5 (the card's 4.1 Mini player and the guide's Mini merge here)."
+        },
+        {
+         "id": "app.design-system.ui-components.kinds",
+         "name": "Kinds",
+         "kind": "list",
+         "status": "decided",
+         "data": "D.app.components",
+         "part": "ap:comp",
+         "block": "M2.1",
+         "mark": "new (round V7b)",
+         "help": "Inside each component's foldout: one foldout per kind (Primary · Secondary · Quiet · Outline · Text · Success · Warning · Destructive, as the family has them): its roles (ground, ink, edge) in the bar's Theme and mode with their contrast, its states with their cue (never colour alone), its contexts (content, app chrome), its Unity classes. Read only: a style restyles every kind through its roles (1.2.1).",
+         "item": {
+          "title": "the kind's name",
+          "rows": "roles and contrast · states · contexts · Unity"
+         },
+         "source": "components/registry.js compVariants, COMP_ROLES, COMP_STATES; Unity: the View's ts-<cls>--<kind> / --<state> / --chrome"
+        },
+        {
+         "id": "app.design-system.ui-components.material",
+         "name": "Material",
+         "kind": "pick",
+         "status": "decided",
+         "data": "D.app.components.<component>.material",
+         "part": "ap:comp",
+         "block": "M2.1",
+         "mark": "new (round V7b)",
+         "registry": "1.2.10 Materials",
+         "addInPlace": "+ New… opens Materials (a new material from V7c)",
+         "cell": "style-mode",
+         "default": "Glass (Balloons: Solid; Sheet, Dialog, Tile: Solid)",
+         "help": "In each component that sits over the camera (button, icon button, field, sheet, dialog, tile): the material it wears in the app chrome, a dropdown of 1.2.10's materials; one it cannot wear yet greyed with the reason (V7d)."
+        },
+        {
+         "id": "app.design-system.ui-components.label-type",
+         "name": "Label type",
+         "kind": "pick",
+         "status": "decided",
+         "data": "D.app.components.button.type",
+         "part": "ap:comp",
+         "block": "M2.1",
+         "mark": "new (round V7b)",
+         "registry": "1.2.3 Type roles (label, chip, caption)",
+         "addInPlace": "+ New… opens Type",
+         "default": "label",
+         "help": "The type role of a medium button's words, from 1.2.3's type roles; small and large keep their size's."
+        },
+        {
+         "id": "app.design-system.ui-components.configured",
+         "name": "Configured",
+         "kind": "list",
+         "status": "decided",
+         "data": "D.app.components.<component>.configured",
+         "part": "ap:comp",
+         "block": "M2.1",
+         "mark": "new (round V7b)",
+         "help": "Inside each component's foldout: its kinds, then its named copies (Name, Kind, Context; red Delete, a pick of it falls back to the first kind; + New configured …): what a panel's pick (1.2.7) lists. + New… on a pick adds a copy of the one picked here and opens it.",
+         "item": {
+          "title": "its name",
+          "summary": "kind · context",
+          "rows": "Name · Kind · Context"
+         },
+         "deleteAsks": "no (Undo)"
+        },
+        {
+         "id": "app.design-system.ui-components.field",
+         "name": "Text field and search box",
+         "kind": "list",
+         "status": "decided",
+         "data": "D.app.components.field",
+         "part": "ap:comp",
+         "block": "M2.1",
+         "mark": "new (round V7b)",
+         "help": "The field family: the text field and the search box (the AR screen's top row only places it): Form (plain, outlined; a design cell), Material (app chrome); states empty, focus, filled, error (a ! and its message), disabled, loading. The guide's ask bar, Find's search, the tour end's ask and the postcard's words take its input part.",
+         "unity": "Services/Runtime/Ui/Components/Fields/FieldView (new): a TextField restyled"
         }
        ]
       },
@@ -2253,6 +2327,20 @@
          "part": "ap:panels",
          "block": "M2.1",
          "help": "Panel, Card, Sheet and grabber, Top bar, Dialog, Toast and banner, Navigation bar: one foldout each, its options (picked once for the app; a varying one per Theme · Mode cell), variants, parts, states and Unity home."
+        },
+        {
+         "id": "app.design-system.panels.picks",
+         "name": "Each panel's picks",
+         "kind": "pick",
+         "status": "decided",
+         "data": "D.app.components.<panel>.<pick>",
+         "part": "ap:panels",
+         "block": "M2.1",
+         "mark": "new (round V7b)",
+         "registry": "1.2.4 Configured (a button) · 1.2.10 Materials",
+         "addInPlace": "+ New… makes a named copy of the one picked and opens it in 1.2.4",
+         "cell": "style-mode",
+         "help": "The chain: a panel picks configured components and a material. Dialog: Main button (Primary), Other button (Text), Material (Solid); a Warning or Destructive dialog draws its main button in its own kind. Toast and banner: Action button (Text). Sheet: Material (Solid). Panel: Popup material (Solid; the anchored panel, a term's definition)."
         }
        ]
       },
@@ -2330,7 +2418,7 @@
        "sub": "the named surfaces every style and domain picks: Glass, Solid, Ink, Balloon, Paper, Wood, Brass plaque, Photo scrim",
        "help": "Each material is defined once (its tokens per style and mode, its class); a style, a component and a domain pick it by name, never redefine it. A new look of a ground is a new material here.",
        "block": "M2.1",
-       "shown": "built (part)",
+       "shown": "built",
        "unity": "ThemeAsset.styles and ThemeAsset.surfaces (PROPOSED, V7 block 13)",
        "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
        "lab": {
@@ -2345,15 +2433,6 @@
          "lab": [
           "ap:mat"
          ]
-        },
-        {
-         "id": "ap:surf",
-         "name": "Surfaces",
-         "status": "decided",
-         "lab": [
-          "ap:surf"
-         ],
-         "block": "M2.0"
         }
        ],
        "rows": [
@@ -2371,8 +2450,8 @@
          "name": "Surfaces",
          "kind": "passive",
          "status": "decided",
-         "part": "ap:surf",
-         "help": "Glass · Solid · Photo · Ink grounds, elevation 1-3, the aurora light.",
+         "part": "ap:mat",
+         "help": "Glass · Solid · Ink: each material's foldout shows a panel of it in the four looks (V7b: the Grounds foldout folded in); elevation 1-3, the aurora light.",
          "block": "M2.0"
         }
        ]
@@ -6398,7 +6477,8 @@
        "part": "mk:time",
        "help": "One mode per wall: Before it was built (Hide · Ghost · Always shown); Once it is gone (Hollow · Faded); Its year by the name (Short \"–year\" · Full \"until 1755\" · On focus).",
        "addedFromLog": "2.22.0",
-       "note": "This wall's example: until 1755."
+       "note": "Data in Unity since M4e1: markers.json time_markers (TimeMarkersSettings), read by PlacePresenceRule; drawn by MarkerTimeRow.",
+       "block": "M4"
       },
       {
        "id": "global.markers.a-region-look-s-media-fill",
@@ -7051,7 +7131,7 @@
        "sub": "the wall's scale and its place in the world, beside the Immersal map",
        "help": "The georeference is one record per wall, derived when the Immersal map is geo-aligned. A new fit re-bakes the map layers in one Undo step.",
        "block": "M3",
-       "shown": "planned",
+       "shown": "built",
        "data": [
         "D.wall.plane"
        ],
@@ -7085,7 +7165,8 @@
          "check": {
           "group": "9.1",
           "severity": "warn"
-         }
+         },
+         "block": "M3k"
         },
         {
          "id": "places.the-wall.tracking.the-immersal-map-reference-photo-qr-code-fine-lo",
@@ -7340,35 +7421,35 @@
          "id": "places.the-wall.the-wall-s-time.the-day-date-offers",
          "name": "The day › Date offers",
          "kind": "row",
-         "status": "later",
+         "status": "decided",
          "data": "D.wall.time",
          "part": "wall:time",
          "help": "The dates a wall offers (a feast, an anniversary) and what each one changes.",
-         "note": "Replaces TIME_OFFERS; kit _6.6 names date_offers; the Lab key is set in L4.",
+         "note": "Replaces TIME_OFFERS: time.json date_offers (TimeOfferRule.Due); drawn by WallTimeOfferRows.",
          "block": "M4"
         },
         {
          "id": "places.the-wall.the-wall-s-time.quick-acts",
          "name": "Quick acts",
          "kind": "itemList",
-         "status": "later",
+         "status": "decided",
          "data": "D.wall.time",
          "part": "wall:time",
          "registry": "the wall's acts",
          "scope": "place",
          "help": "The wall's quick acts, in order: each from the wall's acts.",
-         "note": "Replaces ACT_RULES.quick_acts; designed in L4.",
+         "note": "Replaces ACT_RULES.quick_acts: time.json quick_acts, Years stop ids (empty: every act), read by Stories (M6); drawn by WallTimeOfferRows.",
          "block": "M4"
         },
         {
          "id": "places.the-wall.the-wall-s-time.sun",
          "name": "Sun",
          "kind": "ref",
-         "status": "later",
+         "status": "decided",
          "part": "wall:time",
          "to": "places.the-wall.georeference",
          "help": "The sun reads the site (3.1.7 › The site).",
-         "note": "Replaces SUN_RULES; D.wall.geo.site.",
+         "note": "Replaces SUN_RULES; geo.json site (GeoSiteHost hands it to the wall's time).",
          "block": "M4"
         }
        ]
@@ -7629,7 +7710,8 @@
          "data": "D.wall.geo",
          "part": "wall:geo",
          "help": "The museum's site and the compass direction a visitor looks in when facing the tiles; directions show only once Facing is verified.",
-         "addedFromLog": "2.23.0"
+         "addedFromLog": "2.23.0",
+         "note": "Data in Unity since M4e1: geo.json's site (WallGeoreference, TileStories.Geo), handed to the wall's time for the sun; the row is Geo's (M9)."
         },
         {
          "id": "places.the-wall.tracking.the-control-points",
@@ -7717,7 +7799,7 @@
      "help": "Opening a zone makes it current; while 3.2 is open the phone's wall draws the sections. The list's action Cut into N sections sits on the Zones heading.",
      "note": "Moved from 3.1 (P5).",
      "block": "M3",
-     "shown": "planned",
+     "shown": "built (part)",
      "list": {
       "heading": "Zones",
       "items": "places:zones",
@@ -7763,7 +7845,8 @@
        "data": "D.wall.zones, D.wall.sectionsN",
        "part": "wall:sections",
        "help": "The list's action: one Undo step; each section's story kept by its number; the real wall's count shown passively.",
-       "note": "Split in L3: one key per row."
+       "note": "Split in L3: one key per row.",
+       "block": "M3k"
       },
       {
        "id": "places.a-zone.a-section",
@@ -7782,13 +7865,15 @@
          "data": "D.wall.zones",
          "part": "pl:zones",
          "help": "A sound record and When (Always · By day · At night).",
-         "addedFromLog": "2.26.0"
+         "addedFromLog": "2.26.0",
+         "block": "M3k"
         }
        ],
        "check": {
         "group": "9.1",
         "severity": "warn"
-       }
+       },
+       "block": "M3k"
       },
       {
        "id": "places.a-zone.a-find",
@@ -7797,7 +7882,8 @@
        "status": "decided",
        "data": "D.wall.zones",
        "part": "pl:zones",
-       "help": "Name, shape (a box for now), the find tag, Motif (8.2), A repeated pattern, Reader line (\"For the grown-up\"). Its words are 6.2's, stored on its first zone."
+       "help": "Name, shape (a box for now), the find tag, Motif (8.2), A repeated pattern, Reader line (\"For the grown-up\"). Its words are 6.2's, stored on its first zone.",
+       "block": "M3k"
       },
       {
        "id": "places.a-zone.other-shapes",
@@ -7806,7 +7892,7 @@
        "status": "decided",
        "part": "pl:zones",
        "help": "A line or a point, drawn with handles on the wall.",
-       "block": "M3",
+       "block": "M3k",
        "data": "zones/<id>.json › shapes",
        "effect": "unproven in the Lab",
        "note": "No Lab key (the Lab never drew it): the Unity field its block names."
@@ -7865,7 +7951,7 @@
        "help": "Its Interests row holds the roll-up from its blocks plus its own picks.",
        "note": "The old 3.3.10 Lenses folded in (P6).",
        "block": "M3",
-       "shown": "planned",
+       "shown": "built (part)",
        "data": [
         "D.wall.pois",
         "D.poi.solemn"
@@ -7948,7 +8034,11 @@
          "data": "pois[].name",
          "part": "pl:cats",
          "help": "In every language.",
-         "block": "M3b"
+         "block": "M3b",
+         "check": {
+          "group": "9.2",
+          "severity": "warn"
+         }
         },
         {
          "id": "places.a-poi.identity.what-it-is",
@@ -7957,7 +8047,11 @@
          "status": "decided",
          "data": "D.wall.pois",
          "part": "pl:cats",
-         "help": "Category and Also (up to 2, one Undo step each), Level, Condition, Built."
+         "help": "Category and Also (up to 2, one Undo step each), Level, Condition, Built.",
+         "check": {
+          "group": "9.2",
+          "severity": "warn"
+         }
         },
         {
          "id": "places.a-poi.identity.today",
@@ -7968,7 +8062,9 @@
          "data": "D.wall.pois.today",
          "part": "pl:cats",
          "help": "Where it stands today (Pick on the map · Pick on the wall · Confirm the nearest open-data feature · Same as painted; Standing · In part · Gone) and Its name today.",
-         "addedFromLog": "2.36.0"
+         "addedFromLog": "2.36.0",
+         "block": "M4",
+         "note": "Data in Unity since M4e1: a place's today.state (PlaceToday); its spot, source and name today are Geo's (M9); drawn on each POI by PlaceTimeRows."
         },
         {
          "id": "places.a-poi.identity.lost-in",
@@ -7979,7 +8075,9 @@
          "data": "D.wall.pois",
          "part": "pl:cats",
          "help": "Beside Built; proposed from the scene's year when Today is Gone, with a read-only presence line.",
-         "addedFromLog": "2.22.0"
+         "addedFromLog": "2.22.0",
+         "block": "M4",
+         "note": "Data in Unity since M4e1: a place's built (years) and lost_in, read by PlaceTimeRule.FactsOf; drawn on each POI by PlaceTimeRows (Built beside it)."
         },
         {
          "id": "places.a-poi.identity.keywords",
@@ -8121,7 +8219,8 @@
          "status": "decided",
          "data": "poi.world.shapes",
          "part": "pl:shapes",
-         "help": "Each shape of the place."
+         "help": "Each shape of the place.",
+         "block": "M3k"
         },
         {
          "id": "places.a-poi.position-and-shape.its-painted-spot",
@@ -9947,7 +10046,11 @@
        "help": "Wall effects (the Wall Life looks, portals, art styles), a model's look on the wall, 3D on the wall.",
        "cell": "none",
        "default": null,
-       "block": "M3h"
+       "block": "M3h",
+       "check": {
+        "group": "9.2",
+        "severity": "blocks-build"
+       }
       },
       {
        "id": "library.media-looks.time-of-day-looks",
@@ -13530,7 +13633,7 @@
    "labTab": "publish",
    "owner": "editor",
    "block": "M2c",
-   "shown": "planned",
+   "shown": "built (part)",
    "line": "Is this wall ready, and what stops a build: every line a state, a count and Go to › its home. Warnings never block; only 9.6's errors and 9.7 stop a build.",
    "help": "Generated from the rows' check (group 9.1-9.7, severity warn · blocks-build); it stores nothing.",
    "nodes": [
@@ -13589,7 +13692,7 @@
      "sub": "per section: places with a card, a guide script, alt text; empty cells",
      "help": "Stores nothing: each line is a state, a count and Go to › its home (the home row's check).",
      "block": "M3",
-     "shown": "planned",
+     "shown": "built",
      "data": [],
      "unity": "PoiEditor/Editor/Publish (generated from the rows' check)",
      "test": "its lines resolve to their homes (render_index.py)",
@@ -13616,9 +13719,12 @@
        "kind": "view",
        "status": "decided",
        "part": "pub:content",
-       "block": "M3",
+       "block": "M3k",
        "reads": [
-        "tools.the-scope-bar.n-empty"
+        "tools.the-scope-bar.n-empty",
+        "places.a-poi.identity.name-and-summary",
+        "places.a-poi.identity.what-it-is",
+        "library.media-looks.looks-by-kind"
        ],
        "help": "One line per home row whose check names 9.2: its state, its count, Go to ›."
       },
@@ -13629,7 +13735,7 @@
        "status": "decided",
        "part": "tools:ready",
        "help": "Per section: places with a card, a guide script, alt text, credits; the content counts. Warns only.",
-       "block": "M3"
+       "block": "M3k"
       }
      ]
     },
@@ -15384,16 +15490,16 @@
  "counts": {
   "tabs": 10,
   "nodes": 101,
-  "rows": 721,
+  "rows": 727,
   "rowsAddedFromLog": 96,
-  "decided": 618,
+  "decided": 627,
   "unityOnly": 34,
-  "later": 69,
+  "later": 66,
   "itemLists": 16,
   "shown": {
-   "built": 20,
-   "built (part)": 19,
-   "planned": 53,
+   "built": 23,
+   "built (part)": 20,
+   "planned": 49,
    "later": 6,
    "LAB": 3
   },

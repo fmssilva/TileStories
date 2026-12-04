@@ -33,12 +33,12 @@ const url = labUrl('#probe');
   }
   const base = 'ui.device="phone_p";DEVICES.phone_p.h=844;if(G.on)stopTour();closeOverlays();D.guidance.on=false;D.card.hints.on=false;LAB.previewBar=false;LAB.rowDemo=true;' +
     'P.profile.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="reduced";P.profile.theme="premium";P.profile.mode="light";' +
-    'ui.kit.toast=true;ui.kit.dialog=true;ui.kit.sheet="";ui.kit.choice=1;ui.kit.result=false;goScreen("kit",{reset:true});ui.tab="app";ui.level=1;ui.op={"ap:comp":true,"ap:panels":true};renderAll(false);""';
+    'ui.kit.toast=true;ui.kit.dialog=true;ui.kit.sheet="";ui.kit.choice=1;ui.kit.result=false;ui.kit.all=true;goScreen("kit",{reset:true});ui.tab="app";ui.level=1;ui.op={"ap:comp":true,"ap:panels":true};renderAll(false);""';
   await R(base); await W(500);
 
   // ---------- [registry] ----------
   const reg = JSON.parse(await R('JSON.stringify(COMP_ORDER.map(function(id){var sp=COMPONENTS[id];return{id:id,unity:!!sp.unity,opts:(sp.options||[]).length,defs:(sp.options||[]).every(function(o){var d=o.def!==null&&typeof o.def==="object"?o.def[profileNow().style]:o.def;return pv("D.app.components."+id+"."+o.key)===d&&o.values.indexOf(d)>=0}),props:(sp.props||[]).length,home:!!sp.home,sec:!!scr.querySelector(\'.ts-kit__comp[data-comp="\'+id+\'"]\')}}))'));
-  const IDS = ['button', 'iconButton', 'chip', 'chipRow', 'segmented', 'switch', 'slider', 'list', 'tile', 'stamp', 'panel', 'card', 'sheet', 'topBar', 'dialog', 'message', 'badge', 'recon', 'progress', 'bubble', 'choice', 'type', 'states', 'media', 'navBar', 'pointer', 'locatePin', 'openRow', 'sectionOpener', 'blockFrame', 'pageFoot', 'nextUp'];
+  const IDS = ['button', 'iconButton', 'chip', 'chipRow', 'segmented', 'switch', 'slider', 'field', 'list', 'tile', 'stamp', 'panel', 'card', 'sheet', 'topBar', 'dialog', 'message', 'badge', 'recon', 'progress', 'bubble', 'choice', 'type', 'states', 'media', 'navBar', 'pointer', 'locatePin', 'openRow', 'sectionOpener', 'blockFrame', 'pageFoot', 'nextUp'];
   // P3.3a's card parts have no app option: their variants are the card's declared properties, edited at their home (4.2 / 4.6)
   ok(`[registry] the ${IDS.length} components (P3.2's list, P3.3a's card parts, P5.3's Reconstruction label and P6.4's Stamp), each with its Unity home, at least one option with its default (a card part: its home in Detail Card), its declared properties and its section on the kit page`,
     JSON.stringify(reg.map(x => x.id)) === JSON.stringify(IDS) && reg.every(x => x.unity && (x.opts >= 1 || x.home) && x.defs && x.props >= 1 && x.sec), reg.filter(x => !(x.unity && (x.opts || x.home) && x.defs && x.props && x.sec)));
@@ -46,26 +46,29 @@ const url = labUrl('#probe');
   // ---------- [editor] every option's every value, by real clicks ----------
   // a part's drawing: every element's look and the pseudo parts (the words of its options line left out)
   const sig = id => R(`(function(){var s=scr.querySelector('.ts-kit__comp[data-comp="${id}"]');if(!s)return"none";var out=[];[].forEach.call(s.querySelectorAll("*"),function(e){if(e.closest(".ts-kit__name"))return;var c=getComputedStyle(e),a=getComputedStyle(e,"::after"),bf=getComputedStyle(e,"::before");
-    out.push([e.tagName,c.backgroundColor,c.color,c.borderTopLeftRadius,c.fontWeight,c.textTransform,c.letterSpacing,c.boxShadow,c.display,c.opacity,c.borderImageSource,c.flexDirection,c.backdropFilter,c.top,c.borderTopWidth,c.borderTopColor,a.content,a.backgroundImage,bf.backgroundImage,e.childElementCount].join("|"))});return out.join("~")})()`);
-  const opts = JSON.parse(await R('JSON.stringify(COMP_ORDER.map(function(id){return{id:id,cls:COMPONENTS[id].cls,o:COMPONENTS[id].options.map(function(o){return{key:o.key,values:o.values,def:o.def!==null&&typeof o.def==="object"?o.def[profileNow().style]:o.def}})}}))'));
+    out.push([e.tagName,c.backgroundColor,c.color,c.borderTopLeftRadius,c.fontWeight,c.fontSize,c.animationName,c.textTransform,c.letterSpacing,c.boxShadow,c.display,c.opacity,c.borderImageSource,c.flexDirection,c.backdropFilter,c.top,c.borderTopWidth,c.borderTopColor,a.content,a.backgroundImage,bf.backgroundImage,e.childElementCount].join("|"))});return out.join("~")})()`);
+  const opts = JSON.parse(await R('JSON.stringify(COMP_ORDER.map(function(id){return{id:id,cls:COMPONENTS[id].cls,o:COMPONENTS[id].options.map(function(o){return{key:o.key,src:!!o.source,values:o.values,def:o.def!==null&&typeof o.def==="object"?o.def[profileNow().style]:o.def}})}}))'));
   const bad = []; let clicks = 0;
   for (const c of opts) {
     await p.click(`#ed [data-fo="ap:c:${c.id}"] > summary`); await W(150);
     for (const o of c.o) {
       // round L3f: the lip draws only on a look that has one (Premium has none): its values are clicked with the bar on Playful
-      const lip = o.key === 'lip'; if (lip) { await bar(p, 'theme', 'playful'); await W(300); await R('goScreen("kit");renderAll(false);""'); await W(300); o.def = 'under'; }
+      const lip = o.key === 'lip'; if (lip) { await bar(p, 'theme', 'playful'); await W(300); await R('ui.kit.all=true;goScreen("kit");renderAll(false);""'); await W(300); o.def = 'under'; }
       const path = `@D.app.components.${c.id}.${o.key}`;
-      const rd = await R(`(function(){var x=ed.querySelector('[data-set="${path}"]'),r=x&&x.closest(".row");return!!(r&&r.querySelector("label.rd"))})()`);
+      const rd = await R(`(function(){var x=ed.querySelector('[data-set="${path}"],[data-sel="${path}"]'),r=x&&x.closest(".row");return!!(r&&r.querySelector("label.rd"))})()`);
       if (!rd) bad.push(c.id + '.' + o.key + ': no ▸ demo on its label');
       for (const v of o.values.filter(x => x !== o.def).concat([o.def])) {
-        await R(`goScreen("kit");renderPhone(false);""`); const before = await sig(c.id), steps = await R('undoPast.length');
-        await p.locator(`#ed [data-set="${path}"][data-v="${v}"]`).first().scrollIntoViewIfNeeded(); await p.click(`#ed [data-set="${path}"][data-v="${v}"]`); await W(260); clicks++;
+        await R(`ui.kit.all=true;goScreen("kit");renderPhone(false);""`); const before = await sig(c.id), steps = await R('undoPast.length');
+        /* a pick (V7b: op.source) is a dropdown of the level below: picked by a real select */
+        if (o.src) { await p.locator(`#ed select[data-sel="${path}"]`).first().scrollIntoViewIfNeeded(); await p.selectOption(`#ed select[data-sel="${path}"]`, v); }
+        else { await p.locator(`#ed [data-set="${path}"][data-v="${v}"]`).first().scrollIntoViewIfNeeded(); await p.click(`#ed [data-set="${path}"][data-v="${v}"]`); }
+        await W(260); clicks++;
         const st = JSON.parse(await R(`JSON.stringify({v:pv("D.app.components.${c.id}.${o.key}"),steps:undoPast.length,view:ui.view,cls:!!scr.querySelector('.ts-kit__comp[data-comp="${c.id}"] .${c.cls}--${o.key}-${v}'),ring:document.body.dataset.rowdemo||""})`));
         const after = await sig(c.id);
-        if (st.v !== v || st.steps !== steps + 1 || st.view !== 'kit' || !st.cls || after === before || st.ring.indexOf(`data-comp="${c.id}"`) < 0 && st.ring.indexOf('|found|') < 0)
+        if (st.v !== v || st.steps !== steps + 1 || !/^kit/.test(st.view) || !st.cls || after === before || st.ring.indexOf(`data-comp="${c.id}"`) < 0 && st.ring.indexOf('|found|') < 0)
           bad.push({ at: c.id + '.' + o.key + '=' + v, st, same: after === before });
       }
-      if (lip) { await bar(p, 'theme', 'premium'); await W(300); await R('goScreen("kit");renderAll(false);""'); await W(300); }
+      if (lip) { await bar(p, 'theme', 'premium'); await W(300); await R('ui.kit.all=true;goScreen("kit");renderAll(false);""'); await W(300); }
     }
   }
   ok(`[editor] every value of every component option (${clicks} clicks): its path, one Undo step, the kit page at the part, the option's class, a different drawing, a ▸ demo`, bad.length === 0 && clicks >= 40, bad.slice(0, 6));
@@ -73,7 +76,7 @@ const url = labUrl('#probe');
   ok('[editor] Undo (the top bar) puts an option back', u0 === 'pill' && (await R('D.app.components.button.shape')) === 'pill', [u0, await R('D.app.components.button.shape')]);
 
   // ---------- [kit] the parts by real clicks ----------
-  await R('ui.kit.dialog=false;ui.kit.toast=false;ui.kit.choice=-1;ui.kit.result=false;ui.kit.sheet="";goScreen("kit");renderPhone(false);""'); await W(300);
+  await R('ui.kit.dialog=false;ui.kit.toast=false;ui.kit.choice=-1;ui.kit.result=false;ui.kit.sheet="";ui.kit.all=true;goScreen("kit");renderPhone(false);""'); await W(300);
   const sec = id => `#scr .ts-kit__comp[data-comp="${id}"]`;
   const tapK = async sel => { await p.locator(sel).first().scrollIntoViewIfNeeded(); await p.locator(sel).first().click(); await W(220) };
   const kit = {};
@@ -104,7 +107,7 @@ const url = labUrl('#probe');
     c1 && c2[0] && c2[1] && /Manuel I/.test(c2[2]) && c3 && kit.count[0] === '5 s' && kit.count[1] === '4 s', kit);
 
   // ---------- [sizes] measured ----------
-  await R('ui.kit.dialog=true;ui.kit.sheet="full";goScreen("kit");renderPhone(false);""'); await W(400);
+  await R('ui.kit.dialog=true;ui.kit.sheet="full";ui.kit.all=true;goScreen("kit");renderPhone(false);""'); await W(400);
   const sz = JSON.parse(await R(`(function(){var q=function(s){return scr.querySelector(s)},r=function(s){var e=q(s);if(!e)return null;var b=e.getBoundingClientRect();return[Math.round(b.width),Math.round(b.height)]};
     var btn=[].map.call(scr.querySelectorAll('${sec('button')} .ts-btn'),function(e){return Math.round(e.getBoundingClientRect().height)});
     var discs=["s","m","l"].map(function(k){var e=q('${sec('iconButton')} .ts-ibtn'+(k==="m"?":not(.ts-ibtn--s):not(.ts-ibtn--l)":".ts-ibtn--"+k)+' .ts-ibtn__disc');return Math.round(e.getBoundingClientRect().width)});
@@ -120,11 +123,11 @@ const url = labUrl('#probe');
 
   // ---------- [theme] the look's picks and Playful's frames ----------
   await R('ui.kit.choice=1;ui.kit.result=false;ui.kit.dialog=false;ui.kit.sheet="";ui.op={"ap:comp":true,"ap:c:chip":true};renderAll(false);""');
-  const picks = () => R(`JSON.stringify({chip:!!scr.querySelector(".ts-chip.ts-chip--selected-fill"),seg:!!scr.querySelector(".ts-seg.ts-seg--selected-fill"),choice:!!scr.querySelector(".ts-choice.ts-choice--selected-pastel"),ibtn:!!scr.querySelector(".ts-ibtn.ts-ibtn--surface-solid"),eyebrow:!!scr.querySelector(".ts-type--eyebrow-sentence"),
+  const picks = () => R(`JSON.stringify({chip:!!scr.querySelector(".ts-chip.ts-chip--selected-fill"),seg:!!scr.querySelector(".ts-seg.ts-seg--selected-fill"),choice:!!scr.querySelector(".ts-choice.ts-choice--selected-pastel"),ibtn:!!scr.querySelector(".ts-ibtn.ts-ibtn--material-solid"),eyebrow:!!scr.querySelector(".ts-type--eyebrow-sentence"),
     note:!!ed.querySelector('[data-fo="ap:c:chip"] [data-set="@D.app.components.chip.selected"][data-v="fill"][aria-pressed="true"]'),frame:getComputedStyle(scr.querySelector(".ts-chip:not(.ts-chip--suggestion):not(.ts-chip--on)")).borderImageSource,frameOn:getComputedStyle(scr.querySelector(".ts-chip--on")).borderImageSource})`).then(JSON.parse);
-  await bar(p, 'theme', 'premium'); await W(300); await R('goScreen("kit");renderAll(false);""'); await W(300); const prem = await picks();
-  await bar(p, 'theme', 'playful'); await W(300); await R('goScreen("kit");renderAll(false);""'); await W(300); const play = await picks();
-  await bar(p, 'mode', 'dark'); await W(300); await R('goScreen("kit");renderPhone(false);""'); await W(200); const playD = await picks();
+  await bar(p, 'theme', 'premium'); await W(300); await R('ui.kit.all=true;goScreen("kit");renderAll(false);""'); await W(300); const prem = await picks();
+  await bar(p, 'theme', 'playful'); await W(300); await R('ui.kit.all=true;goScreen("kit");renderAll(false);""'); await W(300); const play = await picks();
+  await bar(p, 'mode', 'dark'); await W(300); await R('ui.kit.all=true;goScreen("kit");renderPhone(false);""'); await W(200); const playD = await picks();
   const files = (play.frame + play.frameOn + playD.frame).match(/assets\/playful\/[\w-]+\.svg/g) || [];
   const served = await R(`Promise.all(${JSON.stringify(files)}.map(function(f){return fetch(f).then(function(r){return r.status})}))`);
   ok('[theme] the options that vary take the style\'s own cell (Playful: Fill chips and segments, pastel answers, Solid icon buttons, sentence-case eyebrows; the Editor row shows Playful\'s Fill pressed with the bar on Playful); Premium shows its own',
@@ -136,7 +139,7 @@ const url = labUrl('#probe');
   // ---------- [faces] the chip's 500 draws with Unity's Medium face ----------
   /* a 500 with no face of its own falls back to the 400 (CSS font matching): the words' canvas widths at 400 / 500 / 600 in the chip's
      own size and family tell the faces apart; the page's fonts settled first (document.fonts.ready) */
-  await R('goScreen("kit");renderPhone(false);""'); await p.evaluate(() => document.fonts.ready.then(() => 0)); await W(200);
+  await R('ui.kit.all=true;goScreen("kit");renderPhone(false);""'); await p.evaluate(() => document.fonts.ready.then(() => 0)); await W(200);
   const fc = await R('var ch=scr.querySelector(".ts-chip:not(.ts-chip--on)"),c=getComputedStyle(ch),t=ch.textContent.trim(),x=document.createElement("canvas").getContext("2d"),w=function(k){x.font=k+" "+c.fontSize+" "+c.fontFamily;return Math.round(x.measureText(t).width*100)/100};' +
     '[c.fontWeight,c.fontFamily.split(",")[0],t,w(400),w(500),w(600),Array.from(document.fonts).filter(function(f){return/Atkinson/.test(f.family)&&f.status==="loaded"}).map(function(f){return f.weight}).sort().join()]');
   ok('[faces] the chip\'s words (Atkinson 500, _4.1.7 §3.1) draw with the Medium face: Unity\'s AtkinsonHyperlegibleNext-Medium embedded and loaded beside the 400, 600 and 700, its words wider than the 400\'s and narrower than the 600\'s (no fall back to the 400)',

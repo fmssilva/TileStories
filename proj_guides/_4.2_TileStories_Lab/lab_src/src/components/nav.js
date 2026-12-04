@@ -26,10 +26,15 @@ componentDef("navBar",{name:"Navigation bar",family:"nav",cls:"ts-navbar",home:[
   fit:function(nb){if(!nb||!nb.getClientRects().length)return;nb.classList.remove("ts-navbar--tight");
     if(this.gapOf(nb)<(parseFloat(getComputedStyle(nb).columnGap)||0)-0.5)nb.classList.add("ts-navbar--tight")},
   // p: {part:"items", items:[{id, label, icon (svg html), colour, on}], more:{label, icon}} | the whole bar: {...barCls props, items, more}
-  html:function(p){var items=(p.items||[]).map(function(it){return'<span class="ts-navbar__item ts-navbar__item--c-'+cardFam(it.colour)+(it.on?" ts-navbar__item--on":"")+'" data-navsec="'+esc(it.id)+'" role="button" tabindex="0" aria-label="'+esc(it.label)+'"'+(it.on?' aria-current="true"':"")+'>'+
-      '<em class="ts-navbar__icon">'+it.icon+'</em><b class="ts-navbar__label">'+esc(it.label)+'</b></span>'}).join("")+
+  html:function(p){var items=(p.items||[]).map(function(it){return'<span class="ts-navbar__item ts-navbar__item--c-'+cardFam(it.colour)+(it.on?" ts-navbar__item--on":"")+(it.state?" ts-navbar__item--"+it.state:"")+'" data-navsec="'+esc(it.id)+'" role="button" tabindex="0" aria-label="'+esc(it.label)+'"'+(it.on?' aria-current="true"':"")+(it.state==="disabled"?' aria-disabled="true"':"")+'>'+
+      '<em class="ts-navbar__icon">'+it.icon+(it.count?compHtml("badge",{text:String(it.count),dot:true}):"")+'</em><b class="ts-navbar__label">'+esc(it.label)+'</b></span>'}).join("")+
       (p.more?'<span class="ts-navbar__item ts-navbar__item--more" data-navmore="1" role="button" tabindex="0" aria-label="'+esc(p.more.label)+'"><em class="ts-navbar__icon">'+p.more.icon+'</em><b class="ts-navbar__label">'+esc(p.more.label)+'</b></span>':"");
     return p.part==="items"?items:'<nav class="'+COMPONENTS.navBar.barCls(p)+'">'+items+'</nav>'},
+  /* V7b: an item's states (pressed sinks, a count on its icon, disabled lower ink): the second item takes the state */
+  variants:{states:["normal","pressed","badge","disabled"]},
+  cellWrap:function(h){return'<div class="ts-kit__bar">'+h+'</div>'},
+  sample:function(v){return{items:[["about","info","about"],["stories","bookOpen","stories"],["media","camera","media"]].map(function(x,i){return{id:x[0],label:L(KIT_CARD[x[0]]),icon:sicon(x[1],18),colour:x[2],on:i===0,
+    state:i===1&&v.state!=="normal"&&v.state!=="badge"?v.state:"",count:i===1&&v.state==="badge"?3:0}}),shape:"full"}},
   kit:function(){var it=function(on){return[["about","info","about"],["stories","bookOpen","stories"],["media","camera","media"],["listen","music","listen"],["play","question","play"]].map(function(x,i){return{id:x[0],label:L(KIT_CARD[x[0]]),icon:sicon(x[1],18),colour:x[2],on:i===on}})};
     return kitRow("Raised, filled, the section's colour",'<div class="ts-kit__bar">'+compHtml("navBar",{items:it(1),more:{label:L(KIT_CARD.more),icon:DOTS}})+'</div>',"col")+
       kitRow("Pill, the accent, glass",'<div class="ts-kit__bar ts-kit__pic" style="background-image:url('+mediaSrc("media:paco_gallery_2")+')">'+compHtml("navBar",{items:it(0),indicator:"pill",chosenColour:"accent",fill:"glass"})+'</div>',"col")+

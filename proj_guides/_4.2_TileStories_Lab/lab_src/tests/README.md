@@ -1411,3 +1411,5 @@ What each test file in this folder checks, by the modules it covers. How to run 
   grey and white thirds: the worst pixel the black one (1.66:1), never the white (`MUTATE=measure`: the lightest pixel taken, red; the walk
   skipped); the walk's [contrast] measures each part on its worst pixel, the one nearest the ink. test11x [chrome] presses the one Filters
   button (`data-fdfilter`) and finds the chips ending in More filters; the console's `fs_explore` reaches the sheet through More filters.
+
+- `test15z` (about 3.5 min, round V7b): the design system's variants and chain: [variants:<id>] each family's kinds x states x contexts on its specimen in Glass light, Balloons light and Glass dark (drawn, its state shown, disabled quieter, every word and icon at its contrast on what is drawn); [chain] 1.2.7 Dialog's Main button lists the configured buttons and + New…, + New… copies, picks and opens, one Undo; [newstyle] + New style, read only until picked, its class and its base's, Undo; [specimen] every component row's demo opens its specimen. MUTATE=variants|chain|newstyle|specimen.

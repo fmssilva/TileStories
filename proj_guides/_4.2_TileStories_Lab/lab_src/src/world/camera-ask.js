@@ -32,7 +32,7 @@ function camLayer(){var o=ph.querySelector(".campins");if(o)o.remove();var b=ph.
   aw.innerHTML=op?compHtml("panel",{kind:"glass",bare:true,hook:"camask open"}):'<div class="camask"></div>';var a=aw.firstChild;
   a.innerHTML=(overlayOn("ask")?'<div class="ca-ans" aria-live="polite">'+(G.cam.busy?'<span class="ca-dots"><i></i><i></i><i></i></span>':esc(G.cam.answer||TXT("cam_hint")))+'</div>'+camOfferHtml()+
     (D.wall.camCfg.chips?compHtml("chipRow",{layout:"scroll",hook:"ca-chips",chips:["what","story","route","oldest","kids"].map(function(k){return compHtml("chip",{kind:"suggestion",label:TXT("cam_chip_"+k),attrs:' data-cchip="'+k+'"'})})}):"")+
-    '<form class="gd-form ca-form"><input data-visitor class="gin" id="caq" type="text" autocomplete="off" placeholder="'+TXH("dock_type")+'">'+compHtml("iconButton",{icon:"send",kind:"main",hook:"gd-send",aria:TXT("dock_send"),attrs:' type="submit"'}).replace('type="button" ','')+'</form>':"")+
+    '<form class="gd-form ca-form">'+compHtml("field",{part:"input",text:"chip",inputHook:"gin",placeholder:TXT("dock_type"),attrs:' id="caq" autocomplete="off"'})+compHtml("iconButton",{icon:"send",kind:"main",hook:"gd-send",aria:TXT("dock_send"),attrs:' type="submit"'}).replace('type="button" ','')+'</form>':"")+
     '<div class="ca-bar">'+compHtml("button",{label:cen?nameIn(TXT("cam_ask_about"),"{0}",cen.name):TXT("cam_ask"),icon:"mic",kind:"main",size:"l",width:"full",hook:"ca-pill",attrs:' data-camask="1"'})+
     (overlayOn("ask")?compHtml("iconButton",{icon:"close",hook:"ca-x",aria:TXT("close"),attrs:' data-camclose="1"'}):"")+'</div>';
   ph.appendChild(a)}emit("camLayer.after")}

@@ -12,7 +12,7 @@ var KIT_SURF={relig:T("Religious · lost in 1755","Religioso · perdido em 1755"
   para:T("The walls were lined with azulejos from Seville.","As paredes eram forradas de azulejos de Sevilha."),term:T("Azulejo: a painted, glazed tile.","Azulejo: um ladrilho pintado e vidrado."),
   sheetT:T("The Ribeira Palace","O Paço da Ribeira"),sheetL:T("Tap the grabber: Peek, Half, Full","Toque na pega: Espreitar, Metade, Total"),stories:T("Stories","Histórias"),
   palace:T("The Ribeira Palace","O Paço da Ribeira"),crumb:T("Stories","Histórias"),showD:T("Show a dialog","Mostrar um diálogo"),dT:T("Stop the tour?","Parar a visita?"),
-  dL:T("You can start again from this stop later.","Pode recomeçar desta paragem mais tarde."),stop:T("Stop","Parar"),keep:T("Keep going","Continuar"),close:T("Close","Fechar"),back:T("Back","Voltar"),settings:T("Settings","Definições"),close:T("Close","Fechar"),story:T("Story","História"),save:T("Save","Guardar")};
+  dL:T("You can start again from this stop later.","Pode recomeçar desta paragem mais tarde."),stop:T("Stop","Parar"),dDel:T("Delete this route?","Apagar este percurso?"),dDelL:T("Its stops and notes go too. This cannot be undone.","As paragens e as notas também. Não se pode desfazer."),del:T("Delete","Apagar"),keep:T("Keep going","Continuar"),close:T("Close","Fechar"),back:T("Back","Voltar"),settings:T("Settings","Definições"),close:T("Close","Fechar"),story:T("Story","História"),save:T("Save","Guardar")};
 
 /* ----- Panel ----- */
 componentDef("panel",{name:"Panel",family:"surfaces",cls:"ts-panel",unity:"PanelView (new): glass is the dense tint until the camera-blur shader exists (_4.1.7 §3.2)",
@@ -20,20 +20,22 @@ componentDef("panel",{name:"Panel",family:"surfaces",cls:"ts-panel",unity:"Panel
      guide/panel-look.js) show the option; every other panel is None */
   options:[{key:"light",label:"Dark panels' light",values:["none","aurora"],labels:["None","Aurora"],def:"aurora",pick:function(p,v){return p.lit?v:"none"},
     help:"The light on the guide's panels when the app is dark: its panel (the Mini, the open panel) and its teleprompter, the uses that take this option. Aurora (the default): a slow coloured light drifting behind the words, its two lights capped so the words keep 7:1 (call 15 B27 / B28). None: the panel alone. Every other panel (the tour end, a term's popup, Ask about the view, a lost card) is always None. Off in light mode, where it would only tint."},
+    {key:"popup",label:"Popup material",source:"materials",wears:["solid","glass","ink"],def:"solid",
+      help:"The popup: a panel anchored to the part it explains (a term's definition, F15), as one of 1.2.10's materials: Solid (the default), Glass or Ink. A use that names its own material keeps it. + New… opens Materials."},
     {key:"inCard",label:"Inside a card",values:["flat","raised"],labels:["Flat","Raised"],def:"flat",
       help:"A solid panel inside a card or a block (a block's facts, a quote box). Flat: the second surface, no rim and no shadow, so a block never stacks card on card (call 24 G10; Playful's own rule: nested panels sit flat). Raised: the rim and the raised shadow, as a panel on its own."}],
-  props:[["kind","glass / solid / photo / ink (F13)"],["lit","a use that takes the Dark panels' light (the guide's panel and teleprompter); every other panel is None (G36)"],["anchor","points at the part it explains (F15)"],["nested","inside a card or a block (the host says so): Inside a card applies"],["content","art (an icon or the mascot, first), eyebrow, title, words, buttons"]],
+  props:[["kind","its material, a key of 1.2.10's (glass / solid / scrim: the photo card / ink, F13); an anchored panel (the popup) without one takes the Popup material"],["lit","a use that takes the Dark panels' light (the guide's panel and teleprompter); every other panel is None (G36)"],["anchor","points at the part it explains (F15)"],["nested","inside a card or a block (the host says so): Inside a card applies"],["content","art (an icon or the mascot, first), eyebrow, title, words, buttons"]],
   // p: {kind, lead (html: an icon or the mascot, first), eyebrow, title, body, pic, anchor, nested, html (more inside), attrs (the host's hooks),
   //    hook (its class names), bare (the host's parts straight inside the panel, no padded column: a panel the host lays out itself)}
-  html:function(p){var k=p.kind||"solid";
-    return'<div class="'+compCls("panel",[k,p.anchor?"anchor":"",p.nested?"nested":""],p)+'"'+(k==="photo"&&p.pic?' style="background-image:url('+p.pic+')"':"")+(p.attrs||"")+'>'+(k==="photo"?'<span class="ts-panel__shade"></span>':"")+
+  html:function(p){var k=p.kind||(p.anchor?compOpt("panel","popup"):"solid");
+    return'<div class="'+compCls("panel",[k,p.anchor?"anchor":"",p.nested?"nested":""],p)+'"'+(k==="scrim"&&p.pic?' style="background-image:url('+p.pic+')"':"")+(p.attrs||"")+'>'+(k==="scrim"?'<span class="ts-panel__shade"></span>':"")+
       (p.bare?(p.html||"")+'</div>':'<div class="ts-panel__in">'+(p.lead?'<span class="ts-panel__lead">'+p.lead+'</span>':"")+(p.eyebrow?'<small class="ts-panel__eyebrow">'+esc(p.eyebrow)+'</small>':"")+(p.title?'<b class="ts-panel__title">'+esc(p.title)+'</b>':"")+(p.body?'<p class="ts-panel__body">'+esc(p.body)+'</p>':"")+(p.html||"")+'</div></div>')},
   kit:function(){var P=function(p){return compHtml("panel",p)};
     return kitRow("Glass and solid",'<div class="ts-kit__pic" style="background-image:url('+mediaSrc("media:paco_gallery_3")+')">'+P({kind:"glass",title:L(KIT_SURF.glassT),body:L(KIT_SURF.glassL)})+'</div>'+P({kind:"solid",title:L(KIT_SURF.solidT),body:L(KIT_SURF.solidL),html:'<div class="ts-panel__btns">'+compHtml("button",{label:L(KIT_BTN.open)})+compHtml("button",{label:L(KIT_BTN.save),kind:"tonal"})+'</div>'}),"col")+
-      kitRow("Photo card · words on the fixed shade",P({kind:"photo",pic:mediaSrc("media:paco_hero"),eyebrow:L(KIT_SURF.relig),title:L(KIT_SURF.church),body:L(KIT_SURF.tap)}),"col")+
+      kitRow("Photo card · words on the fixed shade",P({kind:"scrim",pic:mediaSrc("media:paco_hero"),eyebrow:L(KIT_SURF.relig),title:L(KIT_SURF.church),body:L(KIT_SURF.tap)}),"col")+
       kitRow("Ink, always dark (F13), as the guide's panel: it takes the Dark panels' light (G36)",P({kind:"ink",lit:true,title:L(KIT_SURF.azu),body:L(KIT_SURF.azuL)}),"col")+
       kitRow("Inside a card (call 24 G10)",'<div class="ts-kit__page">'+P({kind:"solid",nested:true,title:L(KIT_SURF.solidT),body:L(KIT_SURF.solidL)})+'</div>',"col")+
-      kitRow("Anchored to a part (F15)",'<p class="ts-kit__para">'+esc(L(KIT_SURF.para))+'</p>'+P({kind:"solid",anchor:true,body:L(KIT_SURF.term)}),"col")}});
+      kitRow("Anchored to a part (F15)",'<p class="ts-kit__para">'+esc(L(KIT_SURF.para))+'</p>'+P({anchor:true,body:L(KIT_SURF.term)}),"col")}});
 
 
 /* ----- Card (round L2, E Q4: the L1c hand-off): one thing summed up, on Panel: its thumb, eyebrow, title, line and its actions (an
@@ -63,18 +65,25 @@ componentDef("card",{name:"Card",family:"surfaces",cls:"ts-card",home:{node:"2.7
 var SHEET_STOPS=["peek","half","full"];
 componentDef("sheet",{name:"Sheet and grabber",family:"surfaces",cls:"ts-sheet",unity:"SheetView (host-free, in Components/; PoiCardSheetView uses it); SheetStopRule's stops",
   options:[{key:"grabber",label:"Grabber",values:["on","off"],labels:["On","Off"],def:"on",help:"The handle on the sheet's top (36 x 5 pt in a 48 pt target, call 15 E4); a tap moves it one stop. Off: the sheet moves by its own controls."},
-    {key:"opensAt",label:"Opens at",values:["peek","half","full"],labels:["Peek","Half","Full"],def:"half",help:"The stop a sheet opens at: Peek (its title row), Half, Full (the scrim behind it)."}],
+    {key:"opensAt",label:"Opens at",values:["peek","half","full"],labels:["Peek","Half","Full"],def:"half",help:"The stop a sheet opens at: Peek (its title row), Half, Full (the scrim behind it)."},
+    compMaterialOption(["solid","glass"],"solid","What a sheet wears: Solid, the card's ground (the default), or Glass.")],
+  /* V7b: its states: its rows, loading (the skeleton), empty, error (Try again); drawn in a small screen each */
+  wearsAlways:true,
+  variants:{states:["normal","loading","empty","error"]},
+  cellWrap:function(h){return'<div class="ts-kit__screen ts-kit__screen--s">'+h+'</div>'},
+  sample:function(v){var st=v.state,body=st==="loading"?compHtml("states",{}):st==="empty"?compHtml("states",{form:"empty",title:L(KIT_TYPE.emptyT)}):st==="error"?compHtml("states",{form:"error",title:L(KIT_MSG.failed),cta:compHtml("button",{label:L(KIT_MSG.retry),kind:"tonal",size:"s"})}):
+      compHtml("list",{rows:[{lead:{icon:"bookOpen"},title:L(KIT_SURF.stories),trail:{chev:1}}]});return{stop:"full",title:L(KIT_SURF.sheetT),line:L(KIT_SURF.sheetL),body:body}},
   props:[["stop","peek / half / full"],["placed","sized by its stops (a panel's sheet) or placed by its host's stop rule (the card: SheetStopRule's top)"],["content","its title row (the head: the card's peek row), its rows"],
     ["grabber","over-media: over a picture at the sheet's top"],["foot","the band at its foot that holds what floats over it (a bar, a pin, the guide's button), so nothing floats over its words"]],
   // p: {stop, title, line, body (html), kit} | {part:"head", title, line, peek} | {part:"grab", over} (the grabber's inside: its bar)
   html:function(p){if(p.part==="head")return'<div class="ts-sheet__head'+(p.peek?" ts-sheet__head--peek":"")+'"><div><b>'+esc(p.title)+'</b><small>'+esc(p.line||"")+'</small></div>'+(p.trail||"")+'</div>';
     if(p.part==="grab")return'<i></i>';
     var st=p.stop||compOpt("sheet","opensAt"),grab=compOpt("sheet","grabber")==="on";
-    return(st==="full"?'<span class="ts-sheet__dim"></span>':"")+'<div class="'+compCls("sheet",["sized",st])+'">'+(grab?'<button type="button" class="ts-sheet__grab" aria-label="'+esc(st)+'"'+(p.kit?' data-kit="sheet:next"':"")+'><i></i></button>':"")+
+    return(st==="full"?'<span class="ts-sheet__dim"></span>':"")+'<div class="'+compCls("sheet",["sized",st],p)+'">'+(grab?'<button type="button" class="ts-sheet__grab" aria-label="'+esc(st)+'"'+(p.kit?' data-kit="sheet:next"':"")+'><i></i></button>':"")+
       compHtml("sheet",{part:"head",title:p.title,line:p.line,trail:compHtml("iconButton",{icon:"close",size:"s",aria:L(KIT_SURF.close),kit:p.kit?"sheetx":""})})+'<div class="ts-sheet__body">'+(p.body||"")+'</div></div>'},
   kit:function(){var st=ui.kit.sheet||compOpt("sheet","opensAt");
     return kitRow("Tap the grabber",'<div class="ts-kit__screen" style="background-image:url('+mediaSrc("media:paco_hero")+')">'+compHtml("sheet",{stop:st,title:L(KIT_SURF.sheetT),line:L(KIT_SURF.sheetL),kit:1,
-      body:compHtml("list",{rows:[{lead:{icon:"book"},title:L(KIT_SURF.stories),trail:{chev:1}},{lead:{icon:"tour"},title:L(KIT_LIST.tours),trail:{chev:1}}]})})+'</div>',"col")},
+      body:compHtml("list",{rows:[{lead:{icon:"bookOpen"},title:L(KIT_SURF.stories),trail:{chev:1}},{lead:{icon:"tour"},title:L(KIT_LIST.tours),trail:{chev:1}}]})})+'</div>',"col")},
   act:function(arg){ui.kit.sheet=SHEET_STOPS[(SHEET_STOPS.indexOf(ui.kit.sheet||compOpt("sheet","opensAt"))+1)%3];return["sheet"]}});
 /* a sheet placed by its host (the card: #scr, its top set by the stop rule): the component's classes on the host's element, one per stop */
 function sheetPlace(el,on,stop){["ts-sheet","ts-sheet--placed","ts-sheet--closed"].concat(SHEET_STOPS.map(function(s){return"ts-sheet--"+s})).forEach(function(c){el.classList.remove(c)});
@@ -105,13 +114,23 @@ componentDef("topBar",{name:"Top bar",family:"surfaces",cls:"ts-topbar",unity:"P
 
 /* ----- Dialog ----- */
 componentDef("dialog",{name:"Dialog",family:"surfaces",cls:"ts-dialog",unity:"DialogView (new) on the overlay layer (CardMenuOverlay's scrim and panel)",
-  options:[{key:"actions",label:"Actions",values:["side","stacked"],labels:["Side by side","Stacked"],def:"side",help:"Its one or two buttons: side by side at the end, or stacked full width (long words, text L)."}],
-  props:[["title","its question"],["words","one or two lines"],["actions","one or two buttons; the main one is the safe one"]],
-  // p: {title, body, actions:[{label, kind, kit}]}
-  html:function(p){return'<span class="ts-dialog__scrim"></span><div class="'+compCls("dialog")+'" role="dialog" aria-modal="true"><b class="ts-dialog__title">'+esc(p.title)+'</b><p class="ts-dialog__body">'+esc(p.body)+'</p>'+
-    '<div class="ts-dialog__actions">'+p.actions.map(function(a){return compHtml("button",{label:a.label,kind:a.kind,kit:a.kit,width:compOpt("dialog","actions")==="stacked"?"full":""})}).join("")+'</div></div>'},
+  options:[{key:"actions",label:"Actions",values:["side","stacked"],labels:["Side by side","Stacked"],def:"side",help:"Its one or two buttons: side by side at the end, or stacked full width (long words, text L)."},
+    /* V7b, the chain: a panel picks configured components and a material */
+    {key:"main",label:"Main button",source:"configured:button",def:"main",help:"The button its main action is drawn with (the last one: Keep going): one of 1.2.4's configured buttons (Primary by default). A Warning or Destructive dialog draws it in its own kind. + New… makes a named copy of the one picked and opens it in 1.2.4."},
+    {key:"other",label:"Other button",source:"configured:button",def:"text",help:"The button its other action is drawn with (Stop, Cancel): one of 1.2.4's configured buttons (Text by default). + New… makes a named copy and opens it."},
+    compMaterialOption(["solid","glass"],"solid","What a dialog wears: Solid (the default) or Glass.")],
+  /* V7b: a dialog's kinds (Warning: a step that needs care; Destructive: it cannot be undone, its main button the danger fill) and its loading state (the main button's spinner) */
+  wearsAlways:true,
+  variants:{kinds:[["normal","Dialog","tonal"],["warning","Warning dialog","warning"],["destructive","Destructive dialog","destructive"]],states:["normal","loading"]},
+  sample:function(v){return{inline:true,kind:v.kind,state:v.state,title:L(v.kind==="destructive"?KIT_SURF.dDel:KIT_SURF.dT),body:L(v.kind==="destructive"?KIT_SURF.dDelL:KIT_SURF.dL),actions:[{label:L(KIT_SURF.stop)},{label:L(v.kind==="destructive"?KIT_SURF.del:KIT_SURF.keep)}]}},
+  props:[["title","its question"],["words","one or two lines"],["actions","one or two buttons; the last is the main one, the safe one"],["kind","normal / warning / destructive"],["state","loading: the main button's spinner"],["inline","Lab: drawn in place (a specimen), no scrim"]],
+  // p: {title, body, actions:[{label, kind (a host's own kind), kit}], kind, state, inline}
+  html:function(p){var n=p.actions.length,dk=p.kind==="warning"||p.kind==="destructive"?p.kind:"";
+    return(p.inline?"":'<span class="ts-dialog__scrim"></span>')+'<div class="'+compCls("dialog",[p.inline?"inline":"",dk],{})+'" role="dialog" aria-modal="true"><b class="ts-dialog__title">'+(dk?'<span class="ts-dialog__mark">'+uiIcon("alert")+'</span>':"")+esc(p.title)+'</b><p class="ts-dialog__body">'+esc(p.body)+'</p>'+
+    '<div class="ts-dialog__actions">'+p.actions.map(function(a,i){var main=i===n-1,c=compPickProps("dialog",main?"main":"other");
+      return compHtml("button",{label:a.label,kind:a.kind||(main&&dk?dk:c.kind),context:c.context,state:main&&p.state==="loading"?"loading":"",kit:a.kit,width:compOpt("dialog","actions")==="stacked"?"full":""})}).join("")+'</div></div>'},
   kit:function(){return kitRow("Tap to show it",'<div class="ts-kit__screen">'+compHtml("button",{label:L(KIT_SURF.showD),kind:"tonal",kit:"dialog"})+
-    (ui.kit.dialog?compHtml("dialog",{title:L(KIT_SURF.dT),body:L(KIT_SURF.dL),actions:[{label:L(KIT_SURF.stop),kind:"text",kit:"dialog"},{label:L(KIT_SURF.keep),kit:"dialog"}]}):"")+'</div>',"col")}});
+    (ui.kit.dialog?compHtml("dialog",{title:L(KIT_SURF.dT),body:L(KIT_SURF.dL),actions:[{label:L(KIT_SURF.stop),kit:"dialog"},{label:L(KIT_SURF.keep),kit:"dialog"}]}):"")+'</div>',"col")}});
 /* the kit's dialog opens and closes from its buttons (the button component's act names the dialog) */
 on("kit.button",function(arg){if(arg==="dialog"){ui.kit.dialog=!ui.kit.dialog;return["dialog"]}});
 on("kit.iconButton",function(arg){if(arg==="sheetx"){ui.kit.sheet="peek";return["sheet"]}});
@@ -130,6 +149,6 @@ var MATERIALS=[
   {key:"paper",name:"Paper",cls:"",tokens:["--ts-mat-paper","--ts-mat-paper-ink","--ts-mat-paper-ink-2","--ts-mat-paper-eye","--ts-mat-paper-frame","--ts-mat-paper-tape"],uses:"On tap's pinned note (2.7)",unity:"9-slice + a tape VectorImage + rotate"},
   {key:"wood",name:"Wood",cls:"",tokens:["--ts-mat-wood","--ts-mat-wood-2","--ts-mat-wood-edge","--ts-mat-wood-ink","--ts-mat-wood-ink-2","--ts-mat-wood-eye"],uses:"On tap's signpost (2.7)",unity:"9-slice with the grain + nail VectorImages"},
   {key:"brass",name:"Brass plaque",cls:"",tokens:["--ts-mat-brass","--ts-mat-brass-2","--ts-mat-brass-gold"],uses:"On tap's plaque and lectern (2.7)",unity:"9-slice"},
-  {key:"scrim",name:"Photo scrim",cls:"ts-panel--photo",tokens:["--ts-scrim-start","--ts-scrim-alpha","--ts-scrim-hero","--ts-hero-glow"],uses:"the photo card, On tap's Fan-out, the card's hero",unity:"TsMaskedImage + a 1x64 ramp"}];
+  {key:"scrim",name:"Photo scrim",cls:"ts-panel--scrim",tokens:["--ts-scrim-start","--ts-scrim-alpha","--ts-scrim-hero","--ts-hero-glow"],uses:"the photo card, On tap's Fan-out, the card's hero",unity:"TsMaskedImage + a 1x64 ramp"}];
 // One material by its key, or undefined
 function materialOf(key){return MATERIALS.filter(function(m){return m.key===key})[0]}

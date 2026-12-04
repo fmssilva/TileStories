@@ -172,3 +172,11 @@ AGSCENES.push({id:"ds_frameguard",where:"wall",label:"Design system · the frame
     return twUntil(function(){d.steps.push(EFFECT_GUARD.steps);return EFFECT_GUARD.steps>=3},9000).then(function(r){d.slow=ui.tap&&ui.tap.idle&&ui.tap.idle.form;d.slowS=Math.round((Date.now()-t0)/100)/10;LAB.frameMs=16;t0=Date.now();
       return twUntil(function(){return EFFECT_GUARD.steps===0},12000)}).then(function(r){d.back=ui.tap&&ui.tap.idle&&ui.tap.idle.form;d.backS=Math.round((Date.now()-t0)/100)/10;LAB.frameMs=null;
       var ok=d.slow==="calm"&&d.back==="full";P.profile.theme="premium";emit("profileChanged","theme");return otsEnd([ok,"50 ms frames: 3 steps in "+d.slowS+" s, the bob "+d.slow+"; 16 ms frames: back in "+d.backS+" s, the bob "+d.back,d])})}});
+/* the specimens (V7b, the developer presses them from the console as test15z does): each opens its specimen screen and counts its variants
+   drawn and the ones not offered (each with its reason); the contrast of every variant is test15z's [variants] (dsInkParts on each cell) */
+KIT_SPECS.forEach(function(x){AGSCENES.push({id:"ds_spec_"+x[0],where:"wall",label:"Design system · specimen "+x[0]+" · "+x[1].toLowerCase()+": every kind × state × context of its families, in the look the phone shows",
+  q:T("nothing: opens the specimen","nada: abre o espécime"),
+  expect:T("Every variant drawn under its state's name; a variant that does not exist is a dash with its reason; app chrome over a camera picture.","Cada variante desenhada sob o nome do seu estado; uma variante que não existe é um traço com a razão; o cromo da app sobre uma imagem da câmara."),
+  setup:function(){},
+  act:function(){goScreen(KIT_VIEW[x[0]],{stop:"full",draw:true});var c=ph.querySelectorAll("[data-var]"),na=ph.querySelectorAll("[data-var] .ts-kit__na,.ts-kit__vnone");
+    return gsWait(300).then(function(){return[c.length>0,c.length+" variants on specimen "+x[0]+", "+na.length+" not offered",[].map.call(c,function(e){return e.dataset.var})]})}})});

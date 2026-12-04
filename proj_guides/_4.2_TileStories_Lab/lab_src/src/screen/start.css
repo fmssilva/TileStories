@@ -66,7 +66,6 @@
 .chs{display:flex;flex-direction:column;flex:1 1 0;min-height:0;overflow-y:auto;justify-content:safe center;gap:var(--ts-space-5);width:100%;padding:var(--ts-space-2) 0 var(--ts-space-4);text-align:left}
 .chs-head .ts-type--display{font-size:calc(var(--ts-size-display) * var(--ts-fmt-type))}
 .chs-head{display:flex;flex-direction:column;gap:var(--ts-space-2)}
-.chs-quick{display:flex;flex-wrap:wrap;gap:var(--ts-space-2);margin-bottom:var(--ts-space-2)}
 .chs-q{display:flex;flex-direction:column;gap:var(--ts-space-2)}
 .chs-q > b small{font-weight:400;text-transform:none;letter-spacing:0;color:var(--ts-ink-2)}
 .chs-note,.chs-foot{color:var(--ts-ink-2)}

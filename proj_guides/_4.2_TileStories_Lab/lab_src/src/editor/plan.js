@@ -94,7 +94,7 @@ function edTabsHtml(n,ks,cx){var T=ED_LISTS[n.tabs]?ED_LISTS[n.tabs]():null,all=
   var strip='<div class="edtabs" role="tablist" aria-label="'+esc(n.title||"")+'">'+T.tabs.map(function(g){return segOf(g.map(function(t){return{attrs:'data-edtab="'+t.id+'" role="tab"'+(t.tip?' title="'+esc(t.tip)+'"':""),label:esc(t.label),on:t.on,off:t.off}}),"pseg")}).join('<span class="edtabs__sep" aria-hidden="true">┊</span>')+'</div>';
   var panes={};ks.forEach(function(k){var p=k.pane||"";(panes[p]=panes[p]||[]).push(cx.drawn[k.id]||"")});
   return strip+Object.keys(panes).map(function(p){var h=panes[p].join("");if(!p)return h;var shown=p===T.pane;
-    return'<div class="edpane'+(shown&&T.ro?" edpane--ro":"")+'" data-pane="'+p+'"'+(shown||all?"":" hidden")+'>'+(shown?T.head||"":"")+(shown&&T.ro?'<div inert>'+h+'</div>':h)+'</div>'}).join("")}
+    return'<div class="edpane'+(shown&&T.ro?" edpane--ro":"")+'" data-pane="'+p+'"'+(shown||all?"":" hidden")+'>'+(shown?T.head||"":"")+(shown&&T.ro?(T.roHtml!=null&&T.roHtml!==""?T.roHtml:'<div inert>'+h+'</div>'):h)+'</div>'}).join("")}
 // A list node's items, each a level-2 line (its title, sub, count and the actions on its line); only the item being edited holds the
 // node's parts (they edit that item: the open point's D.poi, the one wall)
 /* a list node's items, each a level-2 line: the item being edited holds the node's parts; a read-only item (round P10.7d: 6.1's Your own

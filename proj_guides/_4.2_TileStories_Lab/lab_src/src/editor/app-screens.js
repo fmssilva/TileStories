@@ -11,8 +11,6 @@ edPart("ap:start",function(){var SP="D.app.start";return fo("ap:start",'Start <s
 edPart("ap:onb",function(){var O="D.app.onboarding";return fo("ap:onb",'Choose <span class="sub">· the first pages\' questions, and where each is asked: the style, who, how long, interests, together</span>',null,function(){
   return note("The first pages' choices, after the consent and before Azu's welcome (First pages, below, runs the sequence, its Skip and its memory). Each answer is the visitor's pick of the same profile the scope bar and Settings show. Who's exploring is asked here when Where to ask (above) is At the app's start; with no question the page is skipped.")+
     itemList(O+".questions","onboarding",0,{id:"il:onbq",registry:"section",title:"Questions",item:"question",words:"inline",sub:"Choose's questions, in order; each holds where it is asked"})+
-    itemList(O+".quickIcons","app",0,{id:"il:onbquick",title:"Quick icons",item:"quick icon",words:"inline",sub:"small chips at the top, one tap each: light or dark, the language, the text size",
-      help:"What this chip does: one of the app's actions (App › 1.3.1); its words show its state now (Light, EN, Text M). None on: no chips."})+
     row("Layout",pseg(O+".layout",["two","one","each"],["Two pages: the look, the visit","One page","One question per page"]),"Two pages (the default, round L3g): the look (the style, light or dark, the text size, with a live preview) then the visit (who's exploring, the language; How long and interests when asked at the start); each question's page is its own. One page: every question on one scrolling page. One question per page: a page each, with the progress dots; Who's exploring alone is the first card's own screen.")+ownbar("ap:onb")+ownPanels("ap:onb")},2)});
 edPart("ap:you",function(){var Y="D.app.you";return fo("ap:you",'You <span class="sub">· the action bar\'s You: who and how, found, My list, the album, Settings</span>',null,function(){
   return note("You is the visitor's own screen: its head (the audience, the visit length and the style as chips: a tap opens Settings), My list (every ♥ in the app lands here: On tap's, search's rows, Explore's places), the album's row (when the album shows) and Settings.")+
@@ -34,7 +32,7 @@ BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.app\\.start\\.on$|
    lists it fits, its icon and words, when it is offered, and the item lists that use it now (each a link to its home) ----- */
 COMP["ap:acts"]=["Screens","Actions"];
 /* the item lists over the registry (their homes), and the guidance items' Buttons: where an action is used */
-var ACT_USERS=[["D.app.main.buttons.items","the action bar","1.3.4","il:bar"],["D.app.main.top.items","the top buttons","1.3.4","il:top"],["D.app.onboarding.quickIcons","the quick icons","1.3.2","il:onbquick"],
+var ACT_USERS=[["D.app.main.buttons.items","the action bar","1.3.4","il:bar"],["D.app.main.top.items","the top buttons","1.3.4","il:top"],
   ["D.app.onTap.buttons","On tap's buttons","2.7","tapl:buttons"],["D.app.onTap.media","On tap's media","2.7","tapl:media"],["D.app.onTap.found","On tap from the search","2.7","tapl:found"]];
 function actUsedIn(k){var out=ACT_USERS.filter(function(u){return(getPath(u[0])||[]).some(function(it){return it&&it.action===k})});
   var gd=Object.keys(D.guidance.items||{}).filter(function(id){return D.guidance.items[id].button===k}).length;return{lists:out,gd:gd}}
@@ -49,10 +47,10 @@ edPart("ap:acts",function(){return fo("ap:acts",'Actions <span class="sub">· '+
 function asDemoWall(){if(LAB.wall!=="lisbon")setWall("lisbon");if(ui.tap)tapClose()}
 rowDemos(function(key){
   if(/^D\.app\.start\./.test(key))return{wait:0,act:function(){if(G.gd.pages)gdPagesEnd("a demo",false);startShow(null,!/hold/.test(key))},ring:/lines/.test(key)?".st-ld|.st":/hold/.test(key)?".ts-state|.st":".st"};
-  if(/^D\.app\.onboarding\.(ask(Style|Mode|Text|Lang|Length|Interests)|layout|questions\.|quickIcons\.)/.test(key)){var m=/questions\.(\d+)/.exec(key),it=m&&D.app.onboarding.questions[+m[1]],
+  if(/^D\.app\.onboarding\.(ask(Style|Mode|Text|Lang|Length|Interests)|layout|questions\.)/.test(key)){var m=/questions\.(\d+)/.exec(key),it=m&&D.app.onboarding.questions[+m[1]],
       q=it?it.section:{askStyle:"style",askMode:"mode",askText:"text",askLang:"lang",askLength:"length",askInterests:"interests"}[key.split(".").pop()];
     /* the page that holds the question (round L3g: the look or the visit page in the two-page layout) */
-    return{wait:0,act:function(){var r=chooseRun(true),pg=q?"pg_choose:@"+chsPageOf(q):"";gdPagesPreview(q&&r.indexOf("pg_choose:"+q)>=0?"pg_choose:"+q:pg&&r.indexOf(pg)>=0?pg:r[0]||"pg_choose")},ring:q?'.chs [data-chsq="'+q+'"]|.chs':/quick/.test(key)?".chs-quick|.chs":".chs|.gdpages"}}
+    return{wait:0,act:function(){var r=chooseRun(true),pg=q?"pg_choose:@"+chsPageOf(q):"";gdPagesPreview(q&&r.indexOf("pg_choose:"+q)>=0?"pg_choose:"+q:pg&&r.indexOf(pg)>=0?pg:r[0]||"pg_choose")},ring:q?'.chs [data-chsq="'+q+'"]|.chs':".chs|.gdpages"}}
   if(/^D\.app\.you\./.test(key))return{wait:0,act:function(){asDemoWall();goScreen("you");renderPhone(false)},ring:/saved/.test(key)?'[data-yousec="saved"]|.you':".you-stats|.you"};
   if(/^D\.app\.album\./.test(key))return{wait:0,act:function(){asDemoWall();if(/sticker/.test(key)){goScreen("main",{stop:"closed"});renderPhone(false);ui.sticker={id:"castle_hill",at:Date.now()};stickerPaint()}else{goScreen("album");renderPhone(false)}},ring:/sticker/.test(key)?".al-cel":".al|.you"};
   if(/^D\.wall\.displacement\./.test(key))return{wall:true,wait:0,act:function(){asDemoWall();if(!camFlat())camTurn(0,0,0);renderPhone(false)},ring:"#world"}});

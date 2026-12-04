@@ -8,12 +8,22 @@
 .ts-btn .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size)}
 .ts-btn--shape-rounded{border-radius:var(--ts-radius-m)}
 .ts-btn--tonal,.ts-btn--done{background:var(--ts-tonal);color:var(--ts-ink)}
-.ts-btn--glass{background:var(--ts-app-glass);color:var(--ts-ink);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-app-glass-edge);
-  -webkit-backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px));backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px))   /* unity: camera-glass */}
+/* V7b: the app chrome (over the camera): a Secondary, Quiet, Outline or Text button wears the Material (Glass: .ts-mat-glass, one glass for
+   every piece over the camera; Solid: the action ground); its words padded as a pill. Unity: ButtonView ts-btn--chrome + the material's class */
+.ts-btn--chrome:is(.ts-btn--text,.ts-btn--soft){padding:0 var(--ts-space-4)}
+.ts-btn--chrome.ts-btn--material-solid:is(.ts-btn--tonal,.ts-btn--soft,.ts-btn--text,.ts-btn--outline){background:var(--ts-action-button);color:var(--ts-ink)}
+.ts-btn--chrome.ts-btn--outline.ts-mat-glass{box-shadow:inset 0 0 0 var(--ts-choice-border) var(--ts-glass-over-ink)}
 .ts-btn--outline{background:var(--ts-clear);color:var(--ts-ink);box-shadow:inset 0 0 0 var(--ts-choice-border) var(--ts-ink)}
 /* round L3g: positive, a yes that agrees (the consent's Yes): the positive fill, the same size as the No beside it (colour, never size,
    says which is which). Unity: ButtonView ts-btn--positive (Native) */
 .ts-btn--positive{background:var(--ts-positive);color:var(--ts-on-positive)}
+/* V7b: Warning (a step that needs care) and Destructive (delete, stop for good): their fills, ink 4.5:1. Unity: ts-btn--warning / --destructive */
+.ts-btn--warning{background:var(--ts-warning);color:var(--ts-on-warning)}
+.ts-btn--destructive{background:var(--ts-danger);color:var(--ts-on-danger)}
+/* V7b: Loading: a spinner beside the words (shape, never colour alone), no press. Label type (1.2.3's roles) on a medium button */
+.ts-btn--loading{cursor:progress}.ts-btn--loading:active{scale:1}
+.ts-btn--type-chip:not(.ts-btn--s):not(.ts-btn--l){font-size:var(--ts-size-chip)}
+.ts-btn--type-caption:not(.ts-btn--s):not(.ts-btn--l){font-size:var(--ts-size-caption)}
 .ts-btn--text,.ts-btn--soft{min-width:0;padding:0 var(--ts-space-2);background:var(--ts-clear);color:var(--ts-accent-text)}
 .ts-btn--soft{color:var(--ts-ink-2)}
 .ts-btn--s{height:var(--ts-button-height-s);padding:0 var(--ts-space-4);font-size:var(--ts-size-caption)}
@@ -32,7 +42,12 @@
 .ts-btn--full{height:auto;min-height:var(--ts-touch-target);white-space:normal;text-align:center;line-height:1.2;padding-block:var(--ts-space-1)}
 .ts-btn--full.ts-btn--s{min-height:var(--ts-button-height-s)}.ts-btn--full.ts-btn--l{min-height:var(--ts-button-height-l)}
 .ts-btn:active,.ts-btn--pressed{scale:.97}
+/* V7b: pressed also takes the press shade over its ground (a tint child in Unity), so a still print tells it from Normal */
+.ts-btn--pressed{box-shadow:inset 0 0 0 var(--ts-touch-target) var(--ts-press-shade)}
+.ts-btn--outline.ts-btn--pressed{box-shadow:inset 0 0 0 var(--ts-choice-border) var(--ts-ink),inset 0 0 0 var(--ts-touch-target) var(--ts-press-shade)}
+/* disabled: lower ink, no shadow and no lip, no press (V7b: never colour alone) */
 .ts-btn:disabled,.ts-btn--disabled{opacity:.45;cursor:default;scale:1}
+.ts-btn--disabled:not(.ts-btn--outline):not(.ts-btn--chrome){box-shadow:none}
 .ts-btn--focus,.ts-btn:focus-visible{box-shadow:0 0 0 var(--ts-focus-gap) var(--ts-sheet-open),0 0 0 calc(var(--ts-focus-gap) + var(--ts-focus-width)) var(--ts-accent);outline:none}
 /* done (F2): Unity's Collect look, the tonal ground, an accent ✓ and the done words; never a second strong fill */
 .ts-btn__mark{display:inline-grid;color:var(--ts-accent-text)}
@@ -63,7 +78,7 @@
   transition:scale var(--ts-duration-fast) var(--ts-ease),background-color var(--ts-duration) var(--ts-ease)}
 .ts-ibtn__disc b{font:700 var(--ts-size-chip)/1 var(--ts-font-body)}
 .ts-ibtn--shape-rounded .ts-ibtn__disc{border-radius:var(--ts-radius-m)}
-.ts-ibtn--surface-solid .ts-ibtn__disc{background:var(--ts-action-button);-webkit-backdrop-filter:none;backdrop-filter:none}
+.ts-ibtn--material-solid .ts-ibtn__disc{background:var(--ts-action-button);-webkit-backdrop-filter:none;backdrop-filter:none}
 .ts-ibtn--s .ts-ibtn__disc{width:var(--ts-chrome-disc);height:var(--ts-chrome-disc)}
 .ts-ibtn--l .ts-ibtn__disc{width:var(--ts-icon-button-l);height:var(--ts-icon-button-l)}
 .ts-ibtn--l .ts-icon{width:var(--ts-audio-glyph);height:var(--ts-audio-glyph)}
@@ -72,6 +87,7 @@
 /* round L1c (R2 check 14): the main action's disc (Playful 56, Premium the medium disc) */
 .ts-ibtn--main:not(.ts-ibtn--s):not(.ts-ibtn--l) .ts-ibtn__disc{width:var(--ts-icon-button-main);height:var(--ts-icon-button-main)}
 .ts-ibtn:active .ts-ibtn__disc,.ts-ibtn--pressed .ts-ibtn__disc{scale:.94}
+.ts-ibtn--pressed .ts-ibtn__disc{box-shadow:inset 0 0 0 var(--ts-touch-target) var(--ts-press-shade)}
 /* open (round L3b): its group shown or the current choice, kept while the group is open; its words bolder. Round V1c (30 §3.4: selection
    = a lift and a halo outside it, never the outline, which is category): an icon button whose panel is open (the AR button, the gear, the
    guide's AI button: the end of this file) lifts and wears an accent halo outside a gap of glass. Unity: ButtonView / IconButtonView
@@ -80,9 +96,23 @@
 .ts-btn--main.ts-btn--open{box-shadow:inset 0 0 0 var(--ts-chosen-border) var(--ts-on-accent)}
 .ts-ibtn--open .ts-ibtn__label{font-weight:800}
 .ts-ibtn--selected .ts-ibtn__disc{box-shadow:inset 0 0 0 var(--ts-chosen-border) var(--ts-accent),var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard);color:var(--ts-accent-text)}
-.ts-ibtn__mark{position:absolute;top:0;right:0;display:grid;place-items:center;width:var(--ts-space-4);height:var(--ts-space-4);border-radius:var(--ts-radius-round);background:var(--ts-accent);color:var(--ts-on-accent)}
+.ts-ibtn__mark{position:absolute;top:calc(var(--ts-space-1) * -1);right:calc(var(--ts-space-1) * -1);display:grid;place-items:center;width:var(--ts-space-4);height:var(--ts-space-4);border-radius:var(--ts-radius-round);background:var(--ts-accent);color:var(--ts-on-accent)}
 .ts-ibtn__mark .ts-icon{width:var(--ts-space-3);height:var(--ts-space-3)}
 .ts-ibtn:disabled{opacity:.45;cursor:default}
+/* V7b: the kinds Success, Warning and Destructive (their fills on the disc); a use on a page (context content: the tonal disc, no glass);
+   focus a ring outside a gap; disabled no shadow; loading a spinner in place of the glyph. Unity: IconButtonView's classes */
+.ts-ibtn--positive .ts-ibtn__disc{background:var(--ts-positive);color:var(--ts-on-positive);-webkit-backdrop-filter:none;backdrop-filter:none}
+.ts-ibtn--warning .ts-ibtn__disc{background:var(--ts-warning);color:var(--ts-on-warning);-webkit-backdrop-filter:none;backdrop-filter:none}
+.ts-ibtn--destructive .ts-ibtn__disc{background:var(--ts-danger);color:var(--ts-on-danger);-webkit-backdrop-filter:none;backdrop-filter:none}
+.ts-ibtn--content:not(.ts-ibtn--main):not(.ts-ibtn--plain):not(.ts-ibtn--outline):not(.ts-ibtn--positive):not(.ts-ibtn--warning):not(.ts-ibtn--destructive) .ts-ibtn__disc{background:var(--ts-tonal);color:var(--ts-ink);-webkit-backdrop-filter:none;backdrop-filter:none}
+.ts-ibtn--focus .ts-ibtn__disc,.ts-ibtn:focus-visible .ts-ibtn__disc{box-shadow:0 0 0 var(--ts-focus-gap) var(--ts-sheet-open),0 0 0 calc(var(--ts-focus-gap) + var(--ts-focus-width)) var(--ts-accent)}
+.ts-ibtn:focus-visible{outline:none}
+.ts-ibtn:disabled .ts-ibtn__disc{box-shadow:none}
+/* selected on a filled kind keeps its kind's ink (the ✓ and the ring say it); Playful's selected glyph takes the ink */
+.ts-ibtn--main.ts-ibtn--selected .ts-ibtn__disc{color:var(--ts-on-accent)}.ts-ibtn--positive.ts-ibtn--selected .ts-ibtn__disc{color:var(--ts-on-positive)}
+.ts-ibtn--warning.ts-ibtn--selected .ts-ibtn__disc{color:var(--ts-on-warning)}.ts-ibtn--destructive.ts-ibtn--selected .ts-ibtn__disc{color:var(--ts-on-danger)}
+.ts-style-balloons .ts-ibtn--selected:not(.ts-ibtn--main):not(.ts-ibtn--positive):not(.ts-ibtn--warning):not(.ts-ibtn--destructive) .ts-ibtn__disc{color:var(--ts-ink)}
+.ts-ibtn--loading{cursor:progress}.ts-ibtn--loading:active .ts-ibtn__disc{scale:1}
 /* round V1e: the status dot (the AR button; components/buttons.js statusDotHtml): --ts-status-dot wide, out on the disc's top trailing corner
    (clear of the AR cube's corner brackets), a solid ring of the glass's colour keeps it off any picture (3:1 for each status colour on it).
    Shape + mark + motion, never colour alone. Unity: IconButtonView's dot VisualElement (Native) */
@@ -147,15 +177,28 @@
 .ts-style-balloons .ts-btn--lip-under.ts-btn--over-media{border-radius:var(--ts-pill-radius);background:var(--ts-glass-over);color:var(--ts-glass-over-ink);box-shadow:inset 0 0 0 var(--ts-outline-width) var(--ts-glass-over-edge),var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-glass-over-shadow)}
 .ts-style-balloons .ts-btn--lip-under:active,.ts-style-balloons .ts-btn--lip-under.ts-btn--pressed{translate:0 var(--ts-lip-m);box-shadow:0 0 0 0 var(--ts-outline);border-image:none;transition-duration:var(--ts-duration-press)}
 .ts-motion-reduced .ts-btn--lip-under,.ts-motion-reduced .ts-ibtn--lip-under .ts-ibtn__disc{transition:none}
+/* V7b: Lip None in Playful: the button flat on its outline (it drew as Down-right: no rule) */
+.ts-style-balloons .ts-btn--lip-none:not(.ts-btn--text):not(.ts-btn--soft):not(.ts-btn--over-media){border-image:none;border:var(--ts-outline-width) solid var(--ts-outline);border-radius:var(--ts-pill-radius);background:var(--ts-tonal);color:var(--ts-ink);box-shadow:none}
+.ts-style-balloons .ts-btn--lip-none.ts-btn--main{background:var(--ts-accent);color:var(--ts-on-accent)}
+/* V7b: Playful's lip keeps the focus ring and the selected ring beside it (the lip's shadow would hide them): the lip, then the ring */
+.ts-style-balloons .ts-btn--lip-under.ts-btn--focus{box-shadow:0 var(--ts-lip-m) 0 0 var(--role-lip, var(--ts-hair)),0 var(--ts-lip-m) 0 var(--ts-outline-width) var(--ts-outline),0 0 0 calc(var(--ts-focus-gap) + var(--ts-focus-width)) var(--ts-accent)}
+.ts-style-balloons .ts-btn--lip-under.ts-btn--main.ts-btn--focus{box-shadow:0 var(--ts-lip-m) 0 0 var(--ts-shadow-hard),0 var(--ts-lip-m) 0 var(--ts-outline-width) var(--ts-outline),0 0 0 calc(var(--ts-focus-gap) + var(--ts-focus-width)) var(--ts-accent)}
+.ts-style-balloons .ts-btn--lip-under.ts-btn--open{box-shadow:0 var(--ts-lip-m) 0 0 var(--role-lip, var(--ts-hair)),0 var(--ts-lip-m) 0 var(--ts-outline-width) var(--ts-outline),0 0 0 var(--ts-chosen-border) var(--ts-accent)}
+.ts-style-balloons .ts-btn--lip-under.ts-btn--main.ts-btn--open{box-shadow:0 var(--ts-lip-m) 0 0 var(--ts-shadow-hard),0 var(--ts-lip-m) 0 var(--ts-outline-width) var(--ts-outline),inset 0 0 0 var(--ts-chosen-border) var(--ts-on-accent)}
 /* the one loud action on a picture (R1 §2.3): white filled (the accent fails on a photo's worst pixel); Playful keeps its main with its lip */
 .ts-btn--main.ts-btn--over-media{background:var(--ts-on-media-fill);color:var(--ts-on-media-fill-ink);box-shadow:none}
 .ts-style-balloons .ts-btn--lip-under.ts-btn--main.ts-btn--over-media{border:var(--ts-outline-width) solid var(--ts-outline);border-radius:var(--ts-radius-l) var(--ts-radius-m) var(--ts-radius-l) var(--ts-radius-m);background:var(--ts-accent);color:var(--ts-on-accent);
   box-shadow:0 var(--ts-lip-m) 0 0 var(--ts-shadow-hard),0 var(--ts-lip-m) 0 var(--ts-outline-width) var(--ts-outline);margin-bottom:var(--ts-lip-m)}
 .ts-style-balloons .ts-btn--lip-under.ts-btn--main.ts-btn--over-media.ts-btn--l{box-shadow:0 var(--ts-lip-l) 0 0 var(--ts-shadow-hard),0 var(--ts-lip-l) 0 var(--ts-outline-width) var(--ts-outline);margin-bottom:var(--ts-lip-l)}
 /* Playful positive: the positive fill on the outline, its hard lip under it (the lip-under form: no frame image of its own) */
-.ts-style-balloons .ts-btn--positive,.ts-style-balloons .ts-btn--lip-under.ts-btn--positive{border-image:none;border-color:var(--ts-outline);border-radius:var(--ts-radius-l) var(--ts-radius-m) var(--ts-radius-l) var(--ts-radius-m);background:var(--ts-positive);color:var(--ts-on-positive);box-shadow:0 var(--ts-lip-m) 0 0 var(--ts-shadow-hard)}
-.ts-style-balloons .ts-btn--lip-under.ts-btn--positive{box-shadow:0 var(--ts-lip-m) 0 0 var(--ts-shadow-hard),0 var(--ts-lip-m) 0 var(--ts-outline-width) var(--ts-outline)}
-.ts-style-balloons .ts-btn--positive:active,.ts-style-balloons .ts-btn--positive.ts-btn--pressed{box-shadow:none;translate:0 var(--ts-lip-m)}
+.ts-style-balloons :is(.ts-btn--positive,.ts-btn--warning,.ts-btn--destructive),.ts-style-balloons .ts-btn--lip-under:is(.ts-btn--positive,.ts-btn--warning,.ts-btn--destructive){border-image:none;border-color:var(--ts-outline);border-radius:var(--ts-radius-l) var(--ts-radius-m) var(--ts-radius-l) var(--ts-radius-m);background:var(--ts-positive);color:var(--ts-on-positive);box-shadow:0 var(--ts-lip-m) 0 0 var(--ts-shadow-hard)}
+.ts-style-balloons .ts-btn--warning,.ts-style-balloons .ts-btn--lip-under.ts-btn--warning{background:var(--ts-warning);color:var(--ts-on-warning)}
+.ts-style-balloons .ts-btn--destructive,.ts-style-balloons .ts-btn--lip-under.ts-btn--destructive{background:var(--ts-danger);color:var(--ts-on-danger)}
+/* the chrome's Solid material over Playful's frames and its lip-under form (their own clear ground would leave the words on the camera) */
+.ts-style-balloons .ts-btn--chrome.ts-btn--material-solid:is(.ts-btn--tonal,.ts-btn--soft,.ts-btn--text,.ts-btn--outline){border-image:none;border:var(--ts-outline-width) solid var(--ts-outline);border-radius:var(--ts-pill-radius);background:var(--ts-action-button);color:var(--ts-ink)}
+.ts-style-balloons .ts-btn--disabled,.ts-style-balloons .ts-btn--lip-under.ts-btn--disabled{box-shadow:none;border-image:none;border-color:var(--ts-hair)}
+.ts-style-balloons .ts-btn--lip-under:is(.ts-btn--positive,.ts-btn--warning,.ts-btn--destructive):not(.ts-btn--disabled){box-shadow:0 var(--ts-lip-m) 0 0 var(--ts-shadow-hard),0 var(--ts-lip-m) 0 var(--ts-outline-width) var(--ts-outline)}
+.ts-style-balloons :is(.ts-btn--positive,.ts-btn--warning,.ts-btn--destructive):active,.ts-style-balloons :is(.ts-btn--positive,.ts-btn--warning,.ts-btn--destructive).ts-btn--pressed{box-shadow:none;translate:0 var(--ts-lip-m)}
 /* ----- round V1c: the one open / selected state of a button that opens a panel (the AR button, the gear, the guide's AI button): a lift and a
    halo outside a gap of glass (30 §3.4); Playful keeps its hard shadow under the lift. tween: IconButtonView :checked (translate) ----- */
 .ts-ibtn.ts-ibtn--open .ts-ibtn__disc,.gbtn.gbtn--open{translate:0 calc(var(--ts-space-1) * -0.5);box-shadow:0 0 0 var(--ts-focus-gap) var(--ts-dot-ring),0 0 0 calc(var(--ts-focus-gap) + var(--ts-chosen-border)) var(--ts-accent),0 var(--ts-space-2) var(--ts-space-4) var(--ts-glass-over-shadow);transition:translate var(--ts-duration-fast) var(--ts-ease)}

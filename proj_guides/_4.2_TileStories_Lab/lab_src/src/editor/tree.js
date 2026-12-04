@@ -92,7 +92,7 @@ var ED_PLAN={
   "1.2.4":[{fo:"ap:comp"}],
   "1.2.7":[{fo:"ap:panels"}],
   "1.2.9":[{fo:"ap:fxdef"}],
-  "1.2.10":[{fo:"ap:mat"},{fo:"ap:surf"}],
+  "1.2.10":[{fo:"ap:mat"}],
   "1.2.5":[{fo:"ap:motion"},{ref:"D.app.cues.haptics",to:"1.4",label:"The cues: every one, its sound, its haptic and their channels",at:"ap:uicues"}],
   "1.2.6":[{fo:"ap:free"}],
   "1.3.1":[{part:"ap:acts"}],

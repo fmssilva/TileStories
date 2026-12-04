@@ -21,8 +21,7 @@
 .te-qs{margin-top:var(--ts-space-1)}
 .te-q{flex:none;scroll-snap-align:start}
 .te-ask{display:flex;gap:var(--ts-space-2);margin:var(--ts-space-2) 0 0;padding:0 var(--ts-space-4)}
-.te-field{flex:1 1 auto;min-width:0;height:44px;box-sizing:border-box;padding:0 var(--ts-space-4);border-radius:var(--ts-radius-l);border:var(--ts-line-width) solid var(--ts-hair);background:var(--ts-surface-2);color:var(--ts-ink);font:500 var(--ts-size-chip)/1 var(--ts-font-body)}
-.te-field::placeholder{color:var(--ts-ink-2);opacity:1}
+.te-ask .te-field{flex:1 1 auto;min-width:0;height:44px;box-sizing:border-box;padding:0 var(--ts-space-4);border-radius:var(--ts-radius-l);border:var(--ts-line-width) solid var(--ts-hair);background:var(--ts-surface-2);color:var(--ts-ink);font:500 var(--ts-size-chip)/1 var(--ts-font-body)}
 .te-mic{flex:none}
 .te-near{margin-top:var(--ts-space-2)}
 /* What next?'s For you (world/suggest-moments.js W4): its eyebrow above its row, at the row's own inset */

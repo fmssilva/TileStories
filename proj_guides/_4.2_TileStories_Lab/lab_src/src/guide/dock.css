@@ -59,10 +59,9 @@
 /* asking: the questions ready to tap, typed, by voice */
 .gd-askrow{display:flex;gap:var(--ts-space-2);align-items:center}
 .gd-form{flex:1;min-width:0;display:flex;align-items:center;gap:var(--ts-space-1);height:52px;border-radius:var(--ts-pill-radius);background:var(--ts-surface-2);border:var(--ts-line-width) solid var(--ts-hair);padding:0 var(--ts-space-1) 0 var(--ts-space-4);box-sizing:border-box}
-.gd-form .gin{flex:1;min-width:0;border:0;background:transparent;outline:none;font:400 var(--ts-size-chip)/1 var(--ts-font-body);color:var(--ts-ink);padding:0;align-self:stretch}
+.gd-form .gin{align-self:stretch;height:auto}   /* the field's input (components/fields.js, V7b), stretched to the bar */
 /* round 15 (44 px): the input fills its field (52 px; 44 px in Paper glass and the Player's bar), so a tap anywhere on the field types.
    Unity: the TextField stretched to its row (align-self: stretch, height 100 %) */
-.gd-form .gin::placeholder{color:var(--ts-ink-2);opacity:1}
 .gd-form:has(.gin:placeholder-shown) .gd-send{display:none}
 .gd-hint{font:600 var(--ts-size-eyebrow)/var(--ts-size-body) var(--ts-font-body);color:var(--ts-ink-2);text-align:right;height:0;margin-top:-6px;overflow:hidden}
 .gd-hint.on{height:16px}

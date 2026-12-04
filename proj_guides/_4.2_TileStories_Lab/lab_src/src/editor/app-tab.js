@@ -175,7 +175,6 @@ function edApp(){var h="",grp=function(t,s){return'<div class="sub2 gth">'+t+(s?
   h+=fo("ap:fonts",'Fonts <span class="sub">· the faces of the UI and the marker labels: one library (Unity\'s FontKeyLibrary)</span>',["new","NEW"],appFonts,1);
   h+=fo("ap:type",'Type <span class="sub">· the text steps and the type roles</span>',null,appTypeRows,1);
   h+=fo("ap:frames",'Shapes and frames <span class="sub">· the content motif, the drawn frame and its tail</span>',null,appShapeRows,1);
-  h+=fo("ap:surf",'Grounds <span class="sub">· glass, solid and ink panels in the two styles, light and dark</span>',null,appSurfRows,1);
   h+=fo("ap:mat",'Materials <span class="sub">· '+MATERIALS.map(function(m){return m.name}).join(", ")+'</span>',["new","NEW"],appMaterials,1);
   h+=fo("ap:icons",'UI icons <span class="sub">· the one line set on the 24 grid, drawn by uiIcon()</span>',["new","NEW"],appIcons,1);
   h+=fo("ap:comp",'Components <span class="sub">· the UI parts every screen and the card share (the panels: 1.2.7)</span>',["new","NEW"],function(){return appComponents(false)},1);
@@ -194,15 +193,41 @@ function appThemeUsing(style){return Object.keys(D.app.themes).filter(function(k
 function appStyleShown(){return ui.stylesTab&&!appThemeUsing(ui.stylesTab)&&themeStyle(ui.stylesTab)?ui.stylesTab:profileDims(scopeBarProfile()).theme&&themeStyleOf(profileDims(scopeBarProfile()).theme)}
 edList("app:styles",function(){var cur=appStyleShown(),pane=ui.stylesPane,s=themeStyle(cur),used=appThemeUsing(cur),mode=profileDims(scopeBarProfile()).mode;
   return{pane:pane,
-    tabs:[themeStyles().map(function(o){var th=appThemeUsing(o.key);return{id:"style:"+o.key,label:o.name,on:pane==="style"&&o.key===cur,tip:th?"Used by the "+scopeOptName("theme",th)+" Theme: its tab moves the scope bar to it":"No Theme uses it: read only"}}).concat([{id:"style:new",label:"+ New style",off:true,tip:"V7b: a new style from a copy"}]),
+    tabs:[themeStyles().map(function(o){var th=appThemeUsing(o.key);return{id:"style:"+o.key,label:o.name,on:pane==="style"&&o.key===cur,tip:th?"Used by the "+scopeOptName("theme",th)+" Theme: its tab moves the scope bar to it":"No Theme uses it: read only"}}).concat([{id:"style:new",label:"+ New style",tip:"A new style, a copy of one you pick: its name, its palette, its own options"}]),
       [{id:"pane:materials",label:"Materials",on:pane==="materials"},{id:"pane:effects",label:"Effects",on:pane==="effects"}]],
-    ro:pane==="style"&&!used,
+    ro:pane==="style"&&!used,roHtml:pane==="style"&&!used&&s?appStyleOwnRows(s):"",
     head:pane!=="style"?"":'<div class="edtabs__mode">'+segOf(["light","dark"].map(function(m){return{attrs:'data-edmode="'+m+'"',label:m==="light"?"Light":"Dark",on:mode===m}}),"pseg")+
       '<span class="sub">'+(used?esc(s.name)+" as the "+esc(scopeOptName("theme",used))+" Theme draws it: each row edits the cell of that Theme and this mode":"No Theme uses "+esc(s?s.name:cur)+": pick it in 1.1 Profiles › Themes to edit and preview it")+'</span></div>'}});
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#ed [data-edtab],#ed [data-edmode]");if(!b||b.disabled)return;
   if(b.dataset.edmode){scopeHoldBack();setProfile("mode",b.dataset.edmode,"bar");modeInPlace();renderEditorLater();return}
   var q=b.dataset.edtab.split(":");if(q[0]==="pane"){ui.stylesPane=q[1];renderEditor();return}
+  if(q[1]==="new"){appNewStyleOpen();return}
   ui.stylesPane="style";ui.stylesTab=q[1];var th=appThemeUsing(q[1]);if(th&&th!==profileDims(scopeBarProfile()).theme){scopeHoldBack();setProfile("theme",th,"bar");renderAll(true)}else renderEditor()});
+/* ----- V7b: a style no Theme uses, read only: its own values (its own option of each knob, its palette, its tokens per mode), never the
+   bar's Theme's ----- */
+function appStyleOwnRows(s){var sw=function(L){return'<div class="apmat">'+(L||[]).map(function(x){return'<span><code>'+esc(x.name)+'</code> '+appAddVal(String(x.value))+'</span>'}).join("")+'</div>'},
+    lab={};WALL_THEME_ROWS.forEach(function(r){lab[r[0]]=r[1]});
+  return'<div class="edstyle-own" data-style-own="'+esc(s.key)+'">'+row("Its own options",'<div class="apmat">'+Object.keys(s.own||{}).map(function(k){return'<span>'+esc(lab[k]||(k.charAt(0).toUpperCase()+k.slice(1)))+': <b>'+esc(APP_OPT_LABEL[s.own[k]]||s.own[k])+'</b></span>'}).join("")+'</div>',"What an empty cell of a Theme using it shows: its own option of each knob.")+
+    row("Its palette",sw(s.palette),"Its named colours (--ts-pal-"+s.key+"-*): what its roles point to.")+
+    ["colours","lengths","numbers","easings"].filter(function(f){return s.shared&&s.shared[f]&&s.shared[f].length}).map(function(f){return row("Shared · "+f,sw(s.shared[f]),"Its values in both modes.")}).join("")+
+    (s.modes||[]).map(function(m){var L=[].concat.apply([],Object.keys(m.tokens||{}).map(function(f){return m.tokens[f]}));return row((m.key==="dark"?"Dark":"Light")+" · its roles",L.length?sw(L):'<span class="ro">the base\'s (none of its own)</span>',"Its role tokens in this mode; none: the base theme's.")}).join("")+
+    (s.base?rowRo("Copied from",themeStyle(s.base)?themeStyle(s.base).name:s.base,"A copy draws with its base's style rules until V7d moves them into tokens."):"")+'</div>'}
+/* + New style (V7b): a copy of a style you pick, its name yours; its palette copied under its own names (--ts-pal-<key>-*, its roles
+   pointing to them), its own options and tokens copied, its base the style it came from. Read only until a Theme picks it (1.1 Themes) */
+function appNewStyleOpen(){ui.ns={name:"",from:appStyleShown()||"glass",err:""};
+  kPopup({id:"newstyle",title:"A new style",message:"A copy of the style you pick; nothing else changes until a Theme picks it in 1.1 Profiles › Themes.",fields:appNewStyleFields,
+    buttons:[{label:"Create style",act:"create",kind:"main",def:true,ok:appNewStyleValid},{label:"Cancel",act:"cancel"}],on:appNewStyleAct})}
+function appNewStyleFields(){var N=ui.ns;return row("Name",kField('data-ns="name" value="'+esc(N.name)+'" aria-label="The new style\'s name" placeholder="Tiles"'),"Its name in the catalogue and in 1.1's Theme picks.")+
+  row("Copy of",kSelect('data-ns="from" aria-label="The style it copies"',themeStyles().map(function(s){return[s.key,s.name]}),N.from),"The style whose palette, own options and tokens it starts from.")+(N.err?note(esc(N.err),"warn"):"")}
+function appStyleKey(name){var k=String(name).toLowerCase().replace(/[^a-z0-9]+/g,"")||"style",n=1,b=k;while(themeStyle(k))k=b+(++n);return k}
+function appNewStyleValid(){var n=String(ui.ns.name||"").trim().toLowerCase();return!!n&&!themeStyles().some(function(s){return s.name.toLowerCase()===n})}
+function appNewStyleAct(act){if(act!=="create"){ui.ns=null;return true}if(!appNewStyleValid()){ui.ns.err="Give it a name no style has.";return false}
+  var u=edUndoOpen(false),s=appStyleCopy(ui.ns.from,String(ui.ns.name).trim());edUndoClose(u);ui.ns=null;ui.stylesPane="style";ui.stylesTab=s.key;applyTokens();renderAll(true);return true}
+function appStyleCopy(from,name){var src=themeStyle(from),key=appStyleKey(name),pre="--ts-pal-"+from+"-",npre="--ts-pal-"+key+"-",o=JSON.parse(JSON.stringify(src));
+  o.key=key;o.name=name;o.base=themeStyleRoot(from);delete o.note;o.proposed=true;o.palette=(o.palette||[]).map(function(p){return{name:p.name.split(pre).join(npre),value:p.value}});
+  var r=JSON.parse(JSON.stringify({shared:o.shared||{},modes:o.modes||[]}).split('"'+pre).join('"'+npre));o.shared=r.shared;o.modes=r.modes;D.theme.styles.push(o);return o}
+ed.addEventListener("input",function(e){var t=e.target;if(!ui.ns||!t.dataset||t.dataset.ns!=="name")return;ui.ns.name=t.value;ui.ns.err="";kPopupSync()},true);
+ed.addEventListener("change",function(e){var t=e.target;if(!ui.ns||!t.dataset||t.dataset.ns!=="from")return;ui.ns.from=t.value},true);
 /* ----- 1.1 › Themes (V7a): each Theme option picks one style (a dropdown of 1.2's styles); the phone redraws in it at once ----- */
 function appThemesRows(){return note("The visitor picks a Theme (Premium or Playful: Settings, the first pages, the scope bar); each Theme draws with one style of 1.2 Styles, picked here. A design cell is the Theme's; an empty one shows its style's own value.")+
   Object.keys(D.app.themes).map(function(k){return row(scopeOptName("theme",k),psel("D.app.themes."+k,themeStyles().map(function(s){return[s.key,s.name]})),"The style the "+scopeOptName("theme",k)+" Theme draws with ("+(k==="premium"?"Glass":"Balloons")+" by default). Unity: the app config's Theme picks over ThemeAsset.styles (PROPOSED).")}).join("")}
@@ -212,10 +237,11 @@ rowDemos(function(key){var m=/^D\.app\.themes\.(\w+)$/.exec(key);if(m)return{sto
 /* ----- 1.2.10 Materials (components/surfaces.js MATERIALS): each one's tokens in the bar's style and mode, its class, its users, its Unity path ----- */
 function appMaterials(){var t=themeResolve(themeMode(),themePicks());
   return note("Each material is defined once; a style, a component and a domain pick it by name and never redefine it. A new look of a ground is a new material here.")+
+    (ui.matNew?note("+ New… on a Material pick opened Materials: a new material is made here from V7c (Glass: its opacity per mode, volume and cloud); today each one is declared in code (components/surfaces.js MATERIALS).","warn"):"")+
     MATERIALS.map(function(m){return fo("ap:mat:"+m.key,esc(m.name)+' <span class="sub">· '+esc(m.uses)+'</span>',null,function(){
       return rowRo("Class",m.cls||"(drawn by its users: On tap's bodies)","The class a part takes to wear it"+(m.parts?"; its parts: "+m.parts:"")+".")+
         row("Tokens",'<div class="apmat">'+m.tokens.map(function(n){var v=t[n];return'<span><code>'+esc(n)+'</code> '+(v!==undefined?appAddVal(String(v)):"-")+'</span>'}).join("")+'</div>',"Its tokens in the scope bar's Theme and mode (core/theme.js: per style and mode).")+
-        rowRo("Unity",m.unity,"Its Unity path (V7 block 13).")},2)}).join("")}
+        appMatLooks(m)+rowRo("Unity",m.unity,"Its Unity path (V7 block 13).")},2)}).join("")}
 /* ----- round L1c: App › 1.2.3 Elements: the text steps (core/profile.js TEXT_STEPS), the shapes (components/shapes.js: each motif and
    RoughFrame drawn here at a sample size), the surfaces (the Panel's grounds in the four looks), read only ----- */
 function appTypeRows(){return rowRo("Text steps",Object.keys(TEXT_STEPS).map(function(k){return k.toUpperCase()+" "+TEXT_STEPS[k]}).join(" · ")+" · a "+THEME_TEXT_FLOOR+" pt floor","Every size on a token times the visitor's text step (Settings), never under the floor. Unity: the .ts-text-<step> classes.")+
@@ -223,7 +249,8 @@ function appTypeRows(){return rowRo("Text steps",Object.keys(TEXT_STEPS).map(fun
 function appShapeRows(){var w=120,h=84,r=parseFloat(themeVar("--ts-radius-l"))||20,rise=parseFloat(themeVar("--ts-arch-rise"))||0.32,svg=function(d){return'<svg class="apshape" viewBox="-6 -6 '+(w+12)+' '+(h+12)+'" aria-hidden="true"><path d="'+d+'"/></svg>'};
   return row("Content motif",'<div class="apshapes">'+["arch","scallop","cartouche","soft"].map(function(m){return'<figure>'+svg(shapePath(w,h,m,rise,r))+'<figcaption>'+esc(APP_OPT_LABEL[m]||m)+'</figcaption></figure>'}).join("")+'</div>',"The shape of the story's own parts (1.2.1 Tokens › Shape motif): Arch, Scallop, Cartouche, Soft. Unity: TsMaskedImage (_Motif, _ArchRise).")+
     row("Drawn frame",'<div class="apshapes">'+[0,1,2].map(function(k){return'<figure>'+svg(shapeRough(0,0,w,h,24,k,2.5,k===2?{side:"b",pos:w*0.4,depth:12,half:10}:null))+'<figcaption>seed '+(k+1)+(k===2?" · its tail":"")+'</figcaption></figure>'}).join("")+'</div>',"Playful's hand-drawn frame (1.2.1 Tokens › Line style), drawn in code along the whole edge from three seeds; a bubble's tail in the same outline. Unity: RoughFrame (Painter2D).")}
-function appSurfRows(){return row("Grounds",'<div class="apface">'+APP_LOOKS4.map(function(l){return'<span class="ts-app ts-theme-'+D.theme.key+' ts-mode-'+l[1]+' ts-style-'+l[0]+' apsurf">'+["glass","solid","ink"].map(function(k){return compHtml("panel",{kind:k,html:'<small>'+k+'</small>'})}).join("")+'</span>'}).join("")+'</div>',
+/* a material a panel wears (Glass, Solid, Ink, Photo scrim): a panel of it in the four looks (V7b: the Grounds foldout folded into Materials) */
+function appMatLooks(m){return["glass","solid","ink"].indexOf(m.key)<0?"":row("In the four looks",'<div class="apface">'+APP_LOOKS4.map(function(l){return'<span class="ts-app ts-theme-'+D.theme.key+' ts-mode-'+l[1]+' ts-style-'+l[0]+' apsurf">'+compHtml("panel",{kind:m.key,html:'<small>'+esc(themeStyle(l[0]).name+" · "+l[1])+'</small>'})+'</span>'}).join("")+'</div>',
     "The Panel's grounds in Premium and Playful, light and dark: glass (the app's, denser under Bright light), solid, ink (system notices). A picture lies under the immersive card's scrim (2.7). Unity: PanelView's USS classes.")}
 /* ----- The look assets (EDITOR_INDEX 1.2): Fonts and UI icons ----- */
 /* the faces: one library for the UI and the marker labels (core/theme.js's THEME_FONTS; Unity: FontKeyLibrary, _2.0); each face's role and its
@@ -289,15 +316,18 @@ var COMP_MOTION={message:"Drop in (a notice), exit Fade",dialog:"Pop, exit Fade"
 function compFacet(sp,re){return sp.props.filter(function(p){return re.test(p[0])}).map(function(p){return p[0]+": "+p[1]}).join(" · ")}
 function appCompRows(id,users){var sp=COMPONENTS[id];
   return(sp.options||[]).map(function(op){var path="D.app.components."+id+"."+op.key,
-      ctrl=op.values.length>4?psel(path,op.values.map(function(v,i){return[v,op.labels[i]]})):pseg(path,op.values,op.labels);
+      /* a pick (V7b, the chain): a dropdown of the items configured one level down, the ones that cannot be picked greyed with why, then + New… */
+      ctrl=op.source?psel(path,compOptChoices(id,op).map(function(c){return[c[0],c[1]+(c[2]?" · "+c[2]:""),!!c[2]]}).concat([["__new","+ New…"]])):
+        op.values.length>4?psel(path,op.values.map(function(v,i){return[v,op.labels[i]]})):pseg(path,op.values,op.labels);
     return row(op.label,ctrl,op.help+(op.varies?" Varies by style and mode (EDITOR_INDEX §1.4): each keeps its own value; this row edits the profile bar's.":""))}).join("")+compUsedRows(id,users||{})+
     /* a part with no app-wide option: its uses' settings are edited where they are used (the card's on Detail Card, the action bar's on
        1.3.4); here, a reference row to each (round L2: home may list several users) */
     (sp.home?[].concat(sp.home).map(function(h){return edRefRow(h.label||"Its settings",null,h.node,h.fo)}).join(""):"")+
     /* round L1c (E §1 L3): Variants · Parts · States · Enter and exit, read from its declaration (the kit page shows each) */
-    rowRo("Variants",compFacet(sp,/^(kind|size|layout|form|variant|width|shape|indicator|surface|tone)$/)||"one form","Its kinds and sizes: what a use picks among (read only; the kit page draws each).")+
+    (sp.variants?appKindsRows(id)+appConfiguredRows(id):
+      rowRo("Variants",compFacet(sp,/^(kind|size|layout|form|variant|width|shape|indicator|surface|tone)$/)||"one form","Its kinds and sizes: what a use picks among (read only; its specimen draws each).")+
+      rowRo("States",compFacet(sp,/^(state|chosen|selected|disabled|on|result|value|stop|stops)$/)||"none (one state)","Its states: pressed, chosen, disabled, done… (read only; Reduce Motion keeps a press's sunk state)."))+
     rowRo("Parts",(sp.parts||[sp.cls]).join(" · "),"Its named parts (Unity: the child elements of its View).")+
-    rowRo("States",compFacet(sp,/^(state|chosen|selected|disabled|on|result|value|stop|stops)$/)||"none (one state)","Its states: pressed, chosen, disabled, done… (read only; Reduce Motion keeps a press's sunk state).")+
     rowRo("Enter and exit",COMP_MOTION[sp.id]||(compOption(sp.id,"enter")?"its Entrance option above (Rise · Alternate sides · Fade · None), staggered":"none: it shows with its surface"),"The shared preset it takes (1.2.5 Motion): Calm without overshoot, Reduced a 0.2 s fade, Still at once.")+
     rowRo("Each use sets",sp.props.map(function(p){return p[0]+": "+p[1]}).join(" · "),"The declared properties: what a screen, a block or the guide sets on its own use of the part (EDITOR_INDEX §1.4: declared properties only). Every other value is the component's, read from the theme.")+
     rowRo("Unity",sp.unity,"Its home in Unity: Runtime/UI/Components/ (the rule UiRenderTargetGuardTests: a component never names its host).")}
@@ -311,6 +341,51 @@ function compBlockUsers(){var out={};LAB.demoCard.forEach(function(b,i){var h=""
   COMP_ORDER.forEach(function(id){var c=COMPONENTS[id].cls;if(c&&new RegExp('class="(?:[^"]*\\s)?'+c+'(?=[\\s"])').test(h)&&(out[id]=out[id]||[]).indexOf(b.kind)<0)out[id].push(b.kind)})});return out}
 function compUsedRows(id,users){var ks=users[id]||[];return'<div class="note" data-usedby="'+id+'">Used by '+ks.length+' block'+(ks.length===1?"":"s")+(ks.length?" on the card: an edit here reaches every one.":".")+'</div>'+
   ks.map(function(k){return refRow(blockKindName(k),null,'data-gonode="4.3|bd:'+esc(k)+'"',"Go to 4.3 Blocks › "+blockKindName(k),"Opens the block on Detail Card › 4.3, where its own options are.")}).join("")}
+/* ----- V7b: a component's kinds (one foldout each: its role tokens in the bar's Theme and mode with their contrast, its states with their
+   cue, its contexts, its Unity classes) and its configured copies (named, each a kind and a context: what a panel's pick lists) ----- */
+function appKindsRows(id){var sp=COMPONENTS[id],v=compVariants(id),t=themeResolve(themeMode(),themePicks());
+  return fo("ap:k:"+id,'Kinds <span class="sub">· '+esc(v.kinds.map(function(k){return k[1]}).join(", "))+'</span>',null,function(){
+    return note("Each kind × state × context is drawn on its specimen (the ▸ of any row above). Its colours are the style's roles (1.2.1 Tokens): a style restyles every kind at once.")+
+      v.kinds.map(function(k){var R=COMP_ROLES[k[2]]||{},no=v.states.every(function(st){return v.contexts.every(function(cx){return v.na({kind:k[0],state:st,context:cx})})});
+        return fo("ap:k:"+id+":"+k[0],esc(k[1])+' <span class="sub">· '+(no?"not offered":esc(v.states.length+" states"+(v.contexts.length>1?", "+v.contexts.length+" contexts":"")))+'</span>',null,function(){
+          var g=R.ground?t[R.ground]:t["--ts-sheet-open"],ink=R.ink?t[R.ink]:"",cr=g&&ink?themeContrast(themeRgba(String(ink)),themeRgba(String(g))):0,
+            why=v.states.map(function(st){return v.na({kind:k[0],state:st,context:v.contexts[0]})}).filter(Boolean)[0];
+          return(no?note(esc(why||"Not offered")):"")+
+            row("Its roles",'<div class="apmat">'+[["ground",R.ground||"--ts-sheet-open"],["ink",R.ink],["edge",R.edge]].filter(function(x){return x[1]}).map(function(x){return'<span>'+x[0]+' <code>'+esc(x[1])+'</code> '+appAddVal(String(t[x[1]]||"-"))+'</span>'}).join("")+'</div>'+
+              (cr?'<span class="sub">ink on its ground '+(Math.round(cr*10)/10)+':1'+(cr<4.5?" (under 4.5)":"")+'</span>':""),"Its ground, ink and edge: the style's roles in the scope bar's Theme and mode (a kind with no ground sits on the page's). Contrast in linear light, the words' 4.5:1; the specimen measures every state on the real pixels.")+
+            rowRo("States",v.states.map(function(st){return COMP_STATES[st].name+" ("+COMP_STATES[st].cue+")"}).join(" · "),"What each state shows besides its colour (never colour alone). The specimen draws each.")+
+            rowRo("Contexts",v.contexts.map(function(cx){return COMP_CONTEXTS[cx].name+": "+COMP_CONTEXTS[cx].line}).join(" · "),"Where a use sits: on a page (content) or over the camera (app chrome, where it wears the Material above).")+
+            rowRo("Unity","."+sp.cls+"--"+k[0]+(v.states.length>1?" + ."+sp.cls+"--<state> (:active, :disabled, :focus where Unity has them)":"")+(v.contexts.indexOf("chrome")>=0?" + ."+sp.cls+"--chrome and its material's class":""),"Its USS classes on the ThemeAsset's roles.")},3)}).join("")},3)}
+function appConfiguredRows(id){var sp=COMPONENTS[id],v=compVariants(id),own=compConfigured(id).filter(function(c){return c.own});
+  return fo("ap:cfg:"+id,'Configured <span class="sub">· its kinds'+(own.length?" and "+own.length+" named cop"+(own.length===1?"y":"ies"):"")+': what a panel picks</span>',null,function(){
+    return note("A panel's pick (1.2.7: a dialog's Main button, a notice's Action button) lists these: every kind, then the named copies made here or by + New… on a pick.")+
+      own.map(function(c){var k=v.kinds.filter(function(x){return x[0]===c.kind})[0];
+        return fo("ap:cfg:"+id+":"+c.key,esc(c.name)+' <span class="sub">· '+esc((k?k[1]:c.kind)+(v.contexts.length>1?" · "+COMP_CONTEXTS[c.context].name:""))+'</span>',null,function(){
+          return row("Name",kField('data-cfgname="'+id+"|"+c.key+'" value="'+esc(c.name)+'" aria-label="The configured '+esc(sp.name.toLowerCase())+'\'s name"'),"Its name in every pick that lists it.")+
+            row("Kind",kSelect('data-cfgset="'+id+"|"+c.key+'|kind" aria-label="Its kind"',v.kinds.map(function(x){return[x[0],x[1]]}),c.kind),"The kind it draws with (its roles and states).")+
+            (v.contexts.length>1?row("Context",kSelect('data-cfgset="'+id+"|"+c.key+'|context" aria-label="Its context"',v.contexts.map(function(x){return[x,COMP_CONTEXTS[x].name]}),c.context),"Content, or app chrome (it wears the component's Material)."):"")},3,false,
+          '<button type="button" class="ubtn sm del" data-cfgdel="'+id+"|"+c.key+'" title="Delete '+esc(c.name)+' (a pick of it falls back to '+esc(v.kinds[0][1])+')">Delete</button>')}).join("")+
+      '<button type="button" class="ubtn sm" data-cfgadd="'+id+'">+ New configured '+esc(sp.name.toLowerCase())+'</button>'},3)}
+// A new configured copy of one item (its kind, its context), named "<name> copy"; returns its key
+function appCfgAdd(id,from){var o=D.app.components[id],L=o.configured=o.configured||[],c=compConfig(id,from),n=1;while(L.some(function(x){return x.key==="c"+n}))n++;
+  L.push({key:"c"+n,name:c.name+" copy",kind:c.kind,context:c.context});return"c"+n}
+// Open a level of 1.2 (Styles' pane "style" or "materials") at a foldout
+function appOpenLevel(pane,node,ids){ui.stylesPane=pane;ids.forEach(function(x){ui.op[x]=true});edGoNode(node+"|"+ids[ids.length-1])}
+/* + New… on a pick: a configured pick makes a named copy of the item picked, picks it (one Undo step: the select's) and opens it in 1.2.4;
+   a Material pick opens Materials, a Label type pick Type (they make no new item before V7c) */
+on("setOpt.answer",function(key,v){if(v!=="__new")return;var m=/^@D\.app\.components\.(\w+)\.(\w+)$/.exec(key);if(!m)return;var op=compOption(m[1],m[2]);if(!op||!op.source)return true;
+  var c=/^configured:(\w+)$/.exec(op.source),path=key.slice(1);
+  if(c){var nk=appCfgAdd(c[1],pvBar(path));scopeSet(path,nk,{at:scopeBarAt()});renderPhone(true);appOpenLevel("style","1.2.4",["ap:comp","ap:c:"+c[1],"ap:cfg:"+c[1],"ap:cfg:"+c[1]+":"+nk]);return true}
+  if(op.source==="materials"){ui.matNew=true;appOpenLevel("materials","1.2.10",["ap:mat"]);return true}
+  appOpenLevel("style","1.2.3",["ap:type"]);return true});
+ed.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-cfgadd],[data-cfgdel]");if(!a)return;e.preventDefault();e.stopPropagation();var u=edUndoOpen(false,a);
+  if(a.dataset.cfgadd){var id=a.dataset.cfgadd,nk=appCfgAdd(id,compConfigured(id)[0].key);ui.op["ap:cfg:"+id]=true;ui.op["ap:cfg:"+id+":"+nk]=true}
+  else{var q=a.dataset.cfgdel.split("|"),o=D.app.components[q[0]];o.configured=(o.configured||[]).filter(function(x){return x.key!==q[1]})}
+  edUndoClose(u);renderAll(true)},true);
+ed.addEventListener("input",function(e){var t=e.target;if(!t.dataset||!t.dataset.cfgname)return;var q=t.dataset.cfgname.split("|"),c=((D.app.components[q[0]]||{}).configured||[]).filter(function(x){return x.key===q[1]})[0];if(!c)return;
+  edUndoOpen(true,t);c.name=t.value;renderPhone(true)},true);
+ed.addEventListener("change",function(e){var t=e.target;if(!t.dataset||!t.dataset.cfgset)return;var q=t.dataset.cfgset.split("|"),c=((D.app.components[q[0]]||{}).configured||[]).filter(function(x){return x.key===q[1]})[0];if(!c)return;
+  var u=edUndoOpen(false,t);c[q[2]]=t.value;edUndoClose(u);renderAll(true)},true);
 // The foldout: one sub-foldout per component
 /* a part's use rows (Detail Card's foldouts): the component that draws it, a reference to its own rows in 1.2, what this use sets */
 function compUseRows(id){var sp=COMPONENTS[id];return edRefRow("Drawn by: "+sp.name,null,APP_PANELS.indexOf(id)>=0?"1.2.7":"1.2.4","ap:c:"+id)+rowRo("This use sets",sp.props.map(function(p){return p[0]}).join(" · "),"Its declared properties (EDITOR_INDEX §1.4): what the card sets on its own use of the part; every other value is the component's, read from the theme.")}
@@ -318,8 +393,8 @@ var APP_PANELS=["panel","card","sheet","topBar","dialog","message","navBar"];
 function appComponents(panels){return note("The app's UI kit: W's App design on the theme's tokens, with B's good options merged in and the approved options of the component gate (merge plan call 17). Each option is picked once for the app; each use sets only its declared properties. A row's ▸ opens the kit page (Lab only) at the part.")+
   COMP_ORDER.filter(function(id){return(APP_PANELS.indexOf(id)>=0)===!!panels}).map(function(id){return fo("ap:c:"+id,esc(COMPONENTS[id].name)+' <span class="sub">· '+esc(kitOptLine(id))+'</span>',null,function(){return appCompRows(id,compBlockUsersNow())},2)}).join("")}
 /* opening a component's foldout shows its part on the kit page (editor/focus.js) */
-COMP_ORDER.forEach(function(id){FOCUS["ap:c:"+id]=["kit",'.ts-kit__comp[data-comp="'+id+'"]',"full"]});
-rowDemos(function(key){var m=/^D\.app\.components\.(\w+)\./.exec(key);if(m&&COMPONENTS[m[1]]){var s='.ts-kit__comp[data-comp="'+m[1]+'"]';return{view:"kit",wait:0,scroll:s,ring:s}}});
+COMP_ORDER.forEach(function(id){FOCUS["ap:c:"+id]=[compSpecView(id),'.ts-kit__comp[data-comp="'+id+'"]',"full"]});
+rowDemos(function(key){var m=/^D\.app\.components\.(\w+)\./.exec(key);if(m&&COMPONENTS[m[1]]){var s='.ts-kit__comp[data-comp="'+m[1]+'"]';return{view:compSpecView(m[1]),wait:0,scroll:s,ring:s}}});
 
 /* ----- Under Reduce Motion (services/motion.js, merge plan call 13): what a transition does for a visitor with Reduce Motion (the
    visitor's, the phone's, or the level Reduced). Fades: a 0.2 s dissolve (the default: Apple's guidance swaps slides and zooms for

@@ -4,8 +4,7 @@
 .fd{position:relative;display:flex;flex-direction:column;gap:var(--ts-space-2)}
 .fd-box{display:flex;align-items:center;gap:var(--ts-space-2);min-height:var(--ts-touch-target);padding:0 var(--ts-space-1) 0 var(--ts-space-4);border-radius:var(--ts-pill-radius)}
 .fd-box > .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size);flex:none;color:var(--ts-ink-2)}
-.fd-q{flex:1;min-width:0;text-overflow:ellipsis;height:var(--ts-touch-target);border:0;background:var(--ts-clear);color:var(--ts-ink);font:500 var(--ts-size-body)/1.2 var(--ts-font-body);outline:none}
-.fd-q::placeholder{color:var(--ts-ink-2)}
+/* the search's input is the field's (components/fields.js: part input, V7b) */
 .fd--explore{margin:0 0 var(--ts-space-4)}
 .fd-pop[hidden]{display:none}
 .fd-pop,.fd-glass{display:flex;flex-direction:column;gap:var(--ts-space-2)}

@@ -49,6 +49,8 @@
 /* tween: the skeleton and the tiles breathe, the spinner turns (Unity: C# tweens of the opacity and the rotation) */
 @keyframes tsBreathe{from{opacity:.45}to{opacity:1}}
 @keyframes tsSpin{to{rotate:360deg}}
+/* V7b: the small spinner a loading control shows (a button, an icon button, a field): the icon's size, its ring in the control's own ink */
+.ts-state__spin.ts-state__spin--s{flex:none;width:var(--ts-icon-size);height:var(--ts-icon-size);border:calc(var(--ts-line-width) * 2.5) solid currentColor;border-top-color:var(--ts-clear)}
 /* a centred loader with its words under it (the card's tiles and spinner) */
 .ts-state--labelled{align-items:center;justify-content:center;gap:var(--ts-space-4);text-align:center}
 .ts-state__label{font:700 var(--ts-size-body)/1.25 var(--ts-font-body);color:var(--ts-ink)}
@@ -69,6 +71,7 @@
   border:var(--ts-outline-width) solid var(--ts-outline)}
 .ts-state__disc .ts-icon{width:var(--ts-audio-glyph);height:var(--ts-audio-glyph)}
 .ts-state__art{display:grid;place-items:center}
+.ts-state--error .ts-state__disc{background:var(--ts-danger);color:var(--ts-on-danger)}
 .ts-state--empty b{font:700 var(--ts-size-heading)/1.2 var(--ts-font-body)}
 .ts-state--empty p{margin:0 0 var(--ts-space-2);font:400 var(--ts-size-body)/1.5 var(--ts-font-body);color:var(--ts-ink-2)}
 /* a hyphenated word kept whole (typeNoBreak) */

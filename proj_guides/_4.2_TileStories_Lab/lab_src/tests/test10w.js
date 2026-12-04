@@ -29,7 +29,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src', 'component
     console.log('MUTATION: a literal chip ground and button radius; the tile left off the kit page');
   }
   await R('ui.device="phone_p";DEVICES.phone_p.h=844;if(G.on)stopTour();closeOverlays();D.guidance.on=false;D.card.hints.on=false;LAB.previewBar=false;LAB.rowDemo=false;P.profile.lang="en";P.guide.mute=true;' +
-    'P.profile.motion="reduced";P.profile.text="m";ui.kit.toast=true;ui.kit.dialog=true;ui.kit.choice=1;ui.kit.result=false;D.app.components.panel.light="aurora";goScreen("kit",{reset:true});renderAll(false);""');
+    'P.profile.motion="reduced";P.profile.text="m";ui.kit.toast=true;ui.kit.dialog=true;ui.kit.choice=1;ui.kit.result=false;D.app.components.panel.light="aurora";ui.kit.all=true;goScreen("kit",{reset:true});renderAll(false);""');
   await W(500);
   const ids = JSON.parse(await R('JSON.stringify(COMP_ORDER)'));
 
@@ -39,7 +39,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src', 'component
   const roots = new Set(); Object.keys(css).forEach(f => (css[f].match(/\.ts-[a-z0-9]+(?=[\s.:,{>+~\[)_-]|--)/g) || []).forEach(c => roots.add(c.slice(1).replace(/(__|--).*$/, ''))));
   const KNOWN = ['ts-kit', 'ts-icon', 'ts-style', 'ts-mode', 'ts-motion', 'ts-app', 'ts-mat'];   /* ts-mat: the materials registry's classes (V7a) */
   const stray = [...roots].filter(c => !clsOf.includes(c) && !KNOWN.some(k => c === k || c.indexOf(k + '-') === 0));
-  ok(`[list] every one of the ${ids.length} registered components is on the kit page and in this test; every component class in components/*.css belongs to one`, ids.length === 30 && ids.every(i => onKit.includes(i)) && stray.length === 0, { missing: ids.filter(i => !onKit.includes(i)), stray });
+  ok(`[list] every one of the ${ids.length} registered components is on the kit page and in this test; every component class in components/*.css belongs to one`, ids.length === 33 && ids.every(i => onKit.includes(i)) && stray.length === 0, { missing: ids.filter(i => !onKit.includes(i)), stray });
 
   // ---------- [reach] [follows] ----------
   const tokens = () => R(`(function(){var v=themeResolve(themeMode(),Object.assign({},themePicks(),{text:profileNow().text})),c={},l={};Object.keys(v).forEach(function(n){var x=String(v[n]);if(themeRgba(x))c[themeCss(x,"colours").replace(/\\s+/g,"")]=n;else if(/^-?[0-9.]+(px|%)$/.test(x))l[x]=n});return JSON.stringify({c:c,l:l})})()`).then(JSON.parse);
@@ -53,7 +53,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src', 'component
   const PROFILES = [['premium', 'light'], ['premium', 'dark'], ['playful', 'light'], ['playful', 'dark']];
   const strays = [], seen = {};
   for (const [look, mode] of PROFILES) {
-    await bar(p, 'theme', look); await bar(p, 'mode', mode); await W(250); await R('goScreen("kit");renderPhone(false);""'); await W(300);
+    await bar(p, 'theme', look); await bar(p, 'mode', mode); await W(250); await R('ui.kit.all=true;goScreen("kit");renderPhone(false);""'); await W(300);
     const tok = await tokens(), prof = look + '/' + mode;
     for (const id of ids) {
       const got = await read(id); if (!got) { strays.push(prof + ' ' + id + ': not drawn'); continue }
@@ -73,7 +73,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src', 'component
 
   // ---------- [text] ----------
   await bar(p, 'theme', 'premium'); await bar(p, 'mode', 'light'); await W(200);
-  const fonts = () => R('goScreen("kit");renderPhone(false);JSON.stringify([].map.call(scr.querySelectorAll(".ts-kit__comp[data-comp] *"),function(e){return e.closest(".ts-kit__name,.ts-kit__label,.ts-kit__state small")||!e.childNodes.length||![].some.call(e.childNodes,function(n){return n.nodeType===3&&n.textContent.trim()})?null:parseFloat(getComputedStyle(e).fontSize)}).filter(function(x){return x}))').then(JSON.parse);
+  const fonts = () => R('ui.kit.all=true;goScreen("kit");renderPhone(false);JSON.stringify([].map.call(scr.querySelectorAll(".ts-kit__comp[data-comp] *"),function(e){return e.closest(".ts-kit__name,.ts-kit__label,.ts-kit__state small")||!e.childNodes.length||![].some.call(e.childNodes,function(n){return n.nodeType===3&&n.textContent.trim()})?null:parseFloat(getComputedStyle(e).fontSize)}).filter(function(x){return x}))').then(JSON.parse);
   const fM = await fonts(); await bar(p, 'text', 'l'); await W(300); const fL = await fonts(); await bar(p, 'text', 'm'); await W(200);
   const offT = fM.map((v, i) => [v, fL[i]]).filter(([m, l]) => Math.abs(l - Math.round(m * 1.2 * 10) / 10) > 0.11);
   ok(`[text] Text L multiplies every one of the components' ${fM.length} text sizes by 1.2 (the precomputed step), none under 13 px at M`, fM.length > 150 && fM.length === fL.length && offT.length === 0 && Math.min.apply(null, fM) >= 13, { n: fM.length, off: offT.slice(0, 6), min: Math.min.apply(null, fM) });

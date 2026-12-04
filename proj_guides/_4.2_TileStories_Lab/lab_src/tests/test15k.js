@@ -93,7 +93,7 @@ const { chromium, labUrl } = require('./pw');
     const rot = sel => 'Array.prototype.map.call(ph.querySelectorAll(' + JSON.stringify(sel) + '),function(e){var r=getComputedStyle(e).rotate;return r==="none"?0:Math.abs(parseFloat(r))})';
     await R('P.profile.theme="playful";P.profile.mode="light";P.profile.motion="reduced";emit("profileChanged","t15k");D.app.onboarding.askAudience="start";P.profile.asked=false;gdPagesPreview("pg_choose");""'); await W(900);
     const tl = await J('({cards:' + rot('.chs .ts-choice__opt') + ',pics:' + rot('.chs .ts-choice__icon') + '})');
-    await R('if(G.gd.pages)gdPagesEnd("t15k",false);goScreen("kit",{stop:"full"});renderPhone(false);""'); await W(600);
+    await R('if(G.gd.pages)gdPagesEnd("t15k",false);ui.kit.all=true;goScreen("kit",{stop:"full"});renderPhone(false);""'); await W(600);
     const st = await J('(function(){var e=document.createElement("span");e.className="ts-stamp ts-stamp--s ts-stamp--got";ph.appendChild(e);var r=getComputedStyle(e).rotate;e.remove();return r==="none"?0:Math.abs(parseFloat(r))})()');
     ok('[tilt] Playful: the cards with words rest at most 1 degree, their pictograms 1.6-2.6, a collected stamp 1.6-2.6 (' + tl.cards.length + ' cards)', tl.cards.length >= 2 && tl.cards.every(x => x <= 1.0001) && tl.cards.some(x => x > 0) && tl.pics.length >= 2 && tl.pics.every(x => x >= 1.6 && x <= 2.6) && st >= 1.6 && st <= 2.6, { tl, st });
     tsec('tilt');
@@ -159,7 +159,7 @@ const { chromium, labUrl } = require('./pw');
     tsec('cues');
 
     // ---------- [focus] ----------
-    await R('P.profile.theme="premium";P.profile.mode="light";emit("profileChanged","t15k");goScreen("kit",{stop:"full"});renderPhone(false);""'); await W(700);
+    await R('P.profile.theme="premium";P.profile.mode="light";emit("profileChanged","t15k");ui.kit.all=true;goScreen("kit",{stop:"full"});renderPhone(false);""'); await W(700);
     await p.keyboard.press('Tab');
     const fr = await J(`(function(){var out={},want=parseFloat(themeVar("--ts-focus-width"));[["button",".ts-kit .ts-btn"],["row",".ts-kit [tabindex='0']"],["slider",".ts-kit [role='slider']"]].forEach(function(k){var e=ph.querySelector(k[1]);if(!e)return;e.focus();var c=getComputedStyle(e);
         out[k[0]]={fv:e.matches(":focus-visible"),outline:parseFloat(c.outlineWidth)||0,style:c.outlineStyle,shadow:c.boxShadow!=="none"}});return{want:want,parts:out}})()`);

@@ -1,0 +1,29 @@
+/* Fields (components/fields.js): the box 48 pt tall (the touch target), its input, the search's glass, the clear ✕, the message under it;
+   every value a token. Unity: FieldView (USS on the theme's tokens). */
+.ts-field{box-sizing:border-box;display:flex;align-items:center;gap:var(--ts-space-2);width:100%;min-height:var(--ts-touch-target);padding:0 var(--ts-space-3) 0 var(--ts-space-4);
+  border-radius:var(--ts-radius-m);background:var(--ts-surface-2);color:var(--ts-ink);transition:box-shadow var(--ts-duration) var(--ts-ease)}
+.ts-field--search{border-radius:var(--ts-pill-radius)}
+.ts-field>.ts-icon{flex:none;width:var(--ts-icon-size);height:var(--ts-icon-size);color:var(--ts-ink-2)}
+.ts-field--form-outlined{background:var(--ts-sheet-open);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-control-edge)}
+/* the input: the box's words; a host's own box takes it alone (part "input") */
+.ts-field__input{flex:1;min-width:0;height:var(--ts-touch-target);padding:0;border:0;background:var(--ts-clear);color:var(--ts-ink);font:500 var(--ts-size-body)/1.2 var(--ts-font-body);text-overflow:ellipsis;outline:none}
+.ts-field__input::placeholder{color:var(--ts-ink-2);opacity:1}
+.ts-field__input--chip{font:400 var(--ts-size-chip)/1 var(--ts-font-body)}
+.ts-field__input--caption{font-size:var(--ts-size-caption)}
+.ts-field__label{display:block;margin:0 0 var(--ts-space-1);font:600 var(--ts-size-caption)/1.3 var(--ts-font-body);color:var(--ts-ink-2)}
+.ts-field__clear{display:grid;place-items:center;flex:none;width:var(--ts-icon-size);height:var(--ts-icon-size);color:var(--ts-ink-2)}
+.ts-field__clear .ts-icon{width:var(--ts-space-4);height:var(--ts-space-4)}
+/* the states: focus the accent's ring, error the error edge with its message (a ! and words: never colour alone), disabled lower ink */
+.ts-field--focus,.ts-field:focus-within{box-shadow:inset 0 0 0 var(--ts-focus-width) var(--ts-accent)}
+.ts-field--error{box-shadow:inset 0 0 0 var(--ts-chosen-border) var(--ts-danger)}
+.ts-field--disabled{opacity:.45;box-shadow:none}
+.ts-field--loading{cursor:progress}
+.ts-field__msg{display:flex;align-items:flex-start;gap:var(--ts-space-1);margin-top:var(--ts-space-1);font:600 var(--ts-size-caption)/1.35 var(--ts-font-body);color:var(--ts-ink)}
+.ts-field__msg .ts-icon{flex:none;width:var(--ts-space-4);height:var(--ts-space-4);color:var(--ts-danger)}
+/* the app chrome: the search box over the camera wears the Material (Glass: .ts-mat-glass; Solid: the action ground) */
+.ts-field--chrome.ts-field--material-solid{background:var(--ts-action-button)}
+.ts-field--chrome.ts-mat-glass>.ts-icon,.ts-field--chrome.ts-mat-glass .ts-field__clear{color:var(--ts-glass-over-ink)}
+.ts-motion-reduced .ts-field{transition:none}
+/* Playful: the outline and its hard shadow */
+.ts-style-balloons .ts-field--form-outlined{box-shadow:inset 0 0 0 var(--ts-outline-width) var(--ts-outline),var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard)}
+.ts-style-balloons .ts-field--error{box-shadow:inset 0 0 0 var(--ts-outline-width) var(--ts-danger),var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard)}

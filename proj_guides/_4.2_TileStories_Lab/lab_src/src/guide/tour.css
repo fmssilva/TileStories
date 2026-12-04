@@ -32,7 +32,7 @@
 .gaskh{display:flex;align-items:center;gap:var(--ts-space-2);margin-bottom:var(--ts-space-2)} .gaskh b{font:600 var(--ts-size-body)/1 var(--ts-font-display)} .gaskh span{font-size:var(--ts-size-eyebrow);color:var(--ts-ink-2);flex:1}
 .gaskh button{appearance:none;border:0;background:var(--ts-surface-2);color:var(--ts-ink);width:28px;height:28px;border-radius:50%;cursor:pointer}
 .gans{min-height:44px;max-height:120px;overflow:auto;font-size:var(--ts-size-chip);line-height:1.5;margin-bottom:var(--ts-space-2)} .gans .hintq{color:var(--ts-ink-2)}
-.gform{display:flex;gap:var(--ts-space-1)} .gin{flex:1;min-width:0;border:var(--ts-line-width) solid var(--ts-hair);border-radius:var(--ts-pill-radius);padding:var(--ts-space-2) var(--ts-space-3);font:inherit;font-size:var(--ts-size-caption);background:var(--ts-sheet-open);color:var(--ts-ink)}
+.gform{display:flex;gap:var(--ts-space-1)} .gform .gin{flex:1;min-width:0;height:auto;border:var(--ts-line-width) solid var(--ts-hair);border-radius:var(--ts-pill-radius);padding:var(--ts-space-2) var(--ts-space-3);font:inherit;font-size:var(--ts-size-caption);background:var(--ts-sheet-open);color:var(--ts-ink)}
 .gform button{appearance:none;border:0;border-radius:var(--ts-pill-radius);background:var(--ts-accent);color:var(--ts-sheet-open);font:700 var(--ts-size-eyebrow)/1 var(--ts-font-body);padding:0 var(--ts-space-3);min-width:40px;cursor:pointer}
 .gform button[data-g="mic"]{background:var(--ts-surface-2);color:var(--ts-ink)}
 .ts-motion-reduced .hero.teasing,.ts-motion-calm .hero.teasing{animation:none}

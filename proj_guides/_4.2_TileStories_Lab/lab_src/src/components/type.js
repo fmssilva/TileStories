@@ -27,10 +27,10 @@ componentDef("states",{name:"Loading and empty",family:"type",cls:"ts-state",uni
   options:[{key:"loading",label:"Loading",values:["skeleton","tiles","spinner"],labels:["Skeleton","Tiles","Spinner"],def:"skeleton",
     help:"What shows while a part loads. Skeleton: the layout to come, breathing (the default). Tiles: a row of azulejos filling in. Spinner: for a part with no layout to sketch (a 3D model, a panorama). Under Reduce Motion each stands still."},
     {key:"tiles",label:"Tiles",values:["azulejo","plain"],labels:["Azulejo","Plain"],def:"azulejo",help:"The tiles loader's tiles (call 25 G20): Azulejo, each tile the accent's azulejo on its wash (the default), or Plain, W's plain accent squares. Unity: five tinted sprites with a staggered scale; Plain the same with a square sprite."}],
-  props:[["form","loading / empty"],["look","a use's own loader (the card's state row): skeleton / tiles / spinner; else the option"],["shape","the skeleton's shapes: a list (default) / a card (a picture, then its lines and blocks)"],
+  props:[["form","loading / empty / error (V7b: it failed, its mark, Try again)"],["look","a use's own loader (the card's state row): skeleton / tiles / spinner; else the option"],["shape","the skeleton's shapes: a list (default) / a card (a picture, then its lines and blocks)"],
     ["label","the words under a centred loader"],["empty","an icon, or art in its place (the mascot), a title, words, a button"]],
   // p: {form, icon, art (html in place of the icon disc), title, text, cta, look, shape, label}
-  html:function(p){if(p.form==="empty")return'<div class="'+compCls("states",["empty"])+'">'+(p.art?'<span class="ts-state__art">'+p.art+'</span>':'<span class="ts-state__disc">'+uiIcon(p.icon||"heart")+'</span>')+
+  html:function(p){if(p.form==="empty"||p.form==="error")return'<div class="'+compCls("states",["empty",p.form==="error"?"error":""])+'"'+(p.form==="error"?' role="alert"':"")+'>'+(p.art?'<span class="ts-state__art">'+p.art+'</span>':'<span class="ts-state__disc">'+uiIcon(p.icon||(p.form==="error"?"alert":"heart"))+'</span>')+
       '<b>'+esc(p.title)+'</b>'+(p.text?'<p>'+esc(p.text)+'</p>':"")+(p.cta||"")+'</div>';
     var k=p.look||compOpt("states","loading"),card=k==="skeleton"&&p.shape==="card";
     var body=k==="tiles"?'<span class="ts-state__tiles"><i></i><i></i><i></i><i></i><i></i></span>':k==="spinner"?'<span class="ts-state__spin"></span>':

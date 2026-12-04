@@ -171,7 +171,7 @@ function arPanelHtml(){var w=arPanelWords(),id=arNow(),now=performance.now(),P0=
   return'<div class="ar-pop ar-pop--'+k+" "+w[1].replace("ts-sysdock__item--wide","")+'" role="status" style="animation-delay:-'+Math.round(Math.min(t,dur))+'ms">'+w[0]+'</div>'}
 function arFold(){var P0=ui.arPop;if(!P0||P0.fold)return;P0.fold=performance.now();arRefresh();setTimeout(function(){if(ui.arPop===P0){ui.arPop={id:P0.id,t0:P0.t0,fold:P0.fold,gone:true};arRefresh()}},(themeMs("--ts-duration-slow")||350)+40)}
 /* the AR button as an action (screen/main.js's top buttons): its panel opened or folded */
-actionDef("arstatus",{name:"The AR status (its panel)",icon:"ar",word:"ar_btn",scopes:["app"],run:function(){arTap();return true}});
+actionDef("arstatus",{name:"The AR status (its panel)",icon:"ar",word:"ar_btn",face:"the AR cube with its status dot (V7b: the icon is its state, never picked)",scopes:["app"],run:function(){arTap();return true}});
 /* round V1c: a tap while a state's own words show opens the status panel in their place (with The state's words only: it folds them) */
 function arTap(){var P0=ui.arPop;feedback("tap");if(P0&&!P0.fold&&!P0.gone&&(P0.asked||D.app.main.arPanel.form==="state")){arFold();return}clearTimeout(LAB.ar.fold);ui.arPop={id:arNow(),t0:performance.now(),asked:true};
   if(AR_STAY.indexOf(arNow())<0)LAB.ar.fold=setTimeout(arFold,AR_RULES.fold_s*2000);arRefresh()}

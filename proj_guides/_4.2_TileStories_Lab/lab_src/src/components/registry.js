@@ -18,14 +18,18 @@
    option's row demo opens it there. Its runtime state (a chip toggled, the slider's value, the sheet's stop) is ui.kit. */
 var COMPONENTS={},COMP_ORDER=[];
 D.app.components={};
-/* the families, in the kit page's order (W's kit pages) */
-var COMP_FAMILIES=[["buttons","Buttons"],["chips","Chips"],["controls","Controls"],["lists","Lists and tiles"],["surfaces","Surfaces"],["messages","Messages, badges, progress"],["talk","Bubbles and choices"],["type","Type and states"],["media","Media"],["nav","Navigation"],["card","Card parts"]];
+/* the families, in the specimens' order (W's kit pages), each on its specimen (V7b): a buttons and controls, b panels and surfaces, c type and icons */
+var COMP_FAMILIES=[["buttons","Buttons","a"],["chips","Chips","a"],["controls","Controls","a"],["fields","Fields","a"],["lists","Lists and tiles","a"],["surfaces","Surfaces","b"],["messages","Messages, badges, progress","b"],["talk","Bubbles and choices","b"],["media","Media","b"],["nav","Navigation","b"],["card","Card parts","b"],["type","Type and states","c"]];
 ui.kit={chips:[true,false,true,false],speed:1,seg:1,sw:[true,false],slide:0.46,fav:false,choice:-1,result:false,sheet:"",dialog:false,toast:false,done:false,count:0};
 // Register one component: its spec, and its options' defaults in the author's table (set here only); an option that varies is declared
 // to the scope, its default one value per style in its cells and as the style's own value (what an empty cell shows, call 37 b)
 function componentDef(id,spec){spec.id=id;COMPONENTS[id]=spec;COMP_ORDER.push(id);var o=D.app.components[id]=D.app.components[id]||{};
-  (spec.options||[]).forEach(function(op){var path="D.app.components."+id+"."+op.key;if(op.varies)scopeDeclare(path,op.varies,op.def);
-    if(!o.hasOwnProperty(op.key))o[op.key]=op.def!==null&&typeof op.def==="object"?scopeFull(path,function(c){return op.def[themeStyleOf(c.theme)]}):op.def})}
+  (spec.options||[]).forEach(function(op){var path="D.app.components."+id+"."+op.key;
+    /* a pick (V7b, the chain: op.source): its values are the items configured one level down, read when asked (compOptChoices) */
+    if(op.source){Object.defineProperty(op,"values",{get:function(){return compOptChoices(id,op).filter(function(c){return!c[2]}).map(function(c){return c[0]})}});
+      Object.defineProperty(op,"labels",{get:function(){return compOptChoices(id,op).filter(function(c){return!c[2]}).map(function(c){return c[1]})}})}
+    if(op.varies)scopeDeclare(path,op.varies,op.def);
+    if(!o.hasOwnProperty(op.key))o[op.key]=op.def!==null&&typeof op.def==="object"?scopeFull(path,function(c){return op.def[themeStyleRoot(themeStyleOf(c.theme))]}):op.def})}
 // One option's definition
 function compOption(id,key){return(COMPONENTS[id].options||[]).filter(function(o){return o.key===key})[0]}
 // The value of one option the phone shows: the author's, the cell of the phone's options when the option varies (core/scope.js)
@@ -39,9 +43,55 @@ function compOptCls(id,p){var sp=COMPONENTS[id];return(sp.options||[]).map(funct
 // host's UXML)
 /* the components a block layout's row may be (call 68; Blocks › Block layouts' row picker) */
 var LAYOUT_COMPONENTS=["button","chipRow"];
-function compCls(id,mods,p){var c=COMPONENTS[id].cls;return c+" "+compOptCls(id,p)+(mods||[]).filter(Boolean).map(function(m){return" "+c+"--"+m}).join("")+(p&&p.hook?" "+p.hook:"")}
+function compCls(id,mods,p){var c=COMPONENTS[id].cls;return c+" "+compOptCls(id,p)+(mods||[]).filter(Boolean).map(function(m){return" "+c+"--"+m}).join("")+compMatCls(id,p)+(p&&p.hook?" "+p.hook:"")}
+// The material a part wears in the app chrome (a use's context "chrome", V7b): its Material option's class where the material is one
+// (Glass: ts-mat-glass), on the kinds that wear it (spec.wearKinds: a filled kind keeps its fill); a material drawn by the component's own
+// rules (Solid) is its option class alone
+function compMatCls(id,p){var sp=COMPONENTS[id];if(!p||!compOption(id,"material")||p.context!=="chrome"&&!sp.wearsAlways||sp.wearKinds&&sp.wearKinds.indexOf(p.kind)<0)return"";var m=materialOf(compOptFor(id,"material",p));return m&&/^ts-mat-/.test(m.cls)?" "+m.cls:""}
 // One part for one use
 function compHtml(id,p){return COMPONENTS[id].html(p||{})}
+
+/* ----- the variants (V7b; App › 1.2.4 Components › a component's Kinds): a component declares its kinds x states x contexts,
+   spec.variants {kinds: [[key, name, role]], states, contexts, na(v): why a variant does not exist}, and sample(v): the props its
+   specimen draws one variant with (v {kind, state, context}). A kind's role names its tokens once for every family (COMP_ROLES: its
+   ground and ink, an edge where its shape needs one); a state's cue is never colour alone (COMP_STATES); a context says where a use sits
+   (COMP_CONTEXTS: app chrome wears the component's Material). The specimens draw every variant; the Editor lists each kind with its
+   tokens, their contrast and its Unity path. Unity: the View's USS classes ts-<cls>--<kind> / --<state> / --chrome over the ThemeAsset's
+   roles; :active, :disabled and :focus where Unity has the pseudo-state ----- */
+var COMP_ROLES={main:{name:"Primary",ground:"--ts-accent",ink:"--ts-on-accent"},tonal:{name:"Secondary",ground:"--ts-tonal",ink:"--ts-ink"},
+  soft:{name:"Quiet",ground:"",ink:"--ts-ink-2"},outline:{name:"Outline",ground:"",ink:"--ts-ink",edge:"--ts-ink"},text:{name:"Text",ground:"",ink:"--ts-accent-text"},
+  positive:{name:"Success",ground:"--ts-positive",ink:"--ts-on-positive"},warning:{name:"Warning",ground:"--ts-warning",ink:"--ts-on-warning"},
+  destructive:{name:"Destructive",ground:"--ts-danger",ink:"--ts-on-danger"},error:{name:"Error",ground:"",ink:"--ts-ink",edge:"--ts-danger"},
+  info:{name:"Info",ground:"--ts-system-bg",ink:"--ts-system-ink",edge:"--ts-system-info"}};
+var COMP_STATES={normal:{name:"Normal",cue:"its kind's ground and ink"},pressed:{name:"Pressed",cue:"it sinks (Playful: into its lip)"},
+  selected:{name:"Selected",cue:"a check mark and bolder words"},disabled:{name:"Disabled",cue:"lower ink, no shadow, no press"},
+  focus:{name:"Focus",cue:"a ring outside a gap"},loading:{name:"Loading",cue:"a spinner beside its words, no press"},
+  error:{name:"Error",cue:"a ! mark, the error edge and a message under it"},empty:{name:"Empty",cue:"its placeholder words, quieter"},
+  filled:{name:"Filled",cue:"its words and a clear mark"},badge:{name:"Badge",cue:"a count on its icon"}};
+var COMP_CONTEXTS={content:{name:"Content",line:"on a page, a sheet or the card"},chrome:{name:"App chrome",line:"over the camera: it wears its Material"}};
+// A component's variants: its kinds ([key, name, role]), states and contexts (none declared: one kind, Normal, Content) and na(v)
+function compVariants(id){var v=COMPONENTS[id].variants||{};return{kinds:v.kinds||[["",COMPONENTS[id].name,""]],states:v.states||["normal"],contexts:v.contexts||["content"],na:v.na||function(){return""}}}
+// The specimen a component is drawn on: its family's (a buttons and controls, b panels and surfaces, c type and icons) and its screen
+function compSpec(id){var f=COMP_FAMILIES.filter(function(x){return x[0]===COMPONENTS[id].family})[0];return f?f[2]:"a"}
+function compSpecView(id){return KIT_VIEW[compSpec(id)]}
+/* the configured items of a component (what a panel picks, the chain's level down): its kinds, then the author's named copies
+   (D.app.components.<id>.configured: {key, name, kind, context}, made by "+ New…" on a pick or the list's + New) */
+function compConfigured(id){var v=compVariants(id);return v.kinds.map(function(k){return{key:k[0],name:k[1],kind:k[0],context:v.contexts[0],own:false}}).concat(((D.app.components[id]||{}).configured||[]).map(function(c){return{key:c.key,name:c.name,kind:c.kind,context:c.context||v.contexts[0],own:true}}))}
+// One configured item by its key (an unknown key: the first, a deleted copy's pick falls back to it)
+function compConfig(id,key){var L=compConfigured(id);return L.filter(function(c){return c.key===key})[0]||L[0]}
+// A pick of a configured item as a use's props (its kind and context), for one use of the picking component
+function compPickProps(id,key,p){var op=compOption(id,key),m=op&&/^configured:(\w+)$/.exec(op.source||"");if(!m)return{};var c=compConfig(m[1],compOptFor(id,key,p));return{kind:c.kind,context:c.context}}
+/* an option's choices now ([value, name, why not]): its values, or for a pick the items configured one level down: "materials" (1.2.10:
+   the ones the component cannot wear greyed with the reason), "type" (1.2.3's type roles it offers), "configured:<id>" (that component's
+   configured items) */
+function compOptChoices(id,op){var s=op.source||"",m=/^configured:(\w+)$/.exec(s);
+  if(s==="materials")return MATERIALS.map(function(x){return[x.key,x.name,op.wears.indexOf(x.key)>=0?"":"not on a "+COMPONENTS[id].name.toLowerCase()+" yet (V7d)"]});
+  if(s==="type")return op.roles.map(function(k){var r=TYPE_ROLES.filter(function(x){return x[0]===k})[0];return[k,r?r[1]:k,""]});
+  if(m)return compConfigured(m[1]).filter(function(c){return!op.kinds||op.kinds.indexOf(c.kind)>=0}).map(function(c){return[c.key,c.name,""]});
+  return(op.values||[]).map(function(v,i){return[v,(op.labels||[])[i]||v,""]})}
+// The Material option a component declares (V7b, the chain: the material it wears in the app chrome, from 1.2.10)
+function compMaterialOption(wears,def,help){return{key:"material",label:"Material",source:"materials",wears:wears,def:def,varies:"design",
+  help:(help||"The material it wears in the app chrome (over the camera).")+" A dropdown of 1.2.10's materials; one it cannot wear yet is greyed with the reason. + New… opens Materials."}}
 
 /* ----- the fits: a component whose form depends on its measured size (a chip row that overflows, a segmented group whose words do not
    fit) registers one measure; they run whenever the phone's parts change (a draw, an overlay, the guide's layer: the observer's callback,
@@ -108,6 +158,8 @@ var SECTION_ICONS=["info","bookOpen","image","headphones","playRound","pin","sta
 Object.assign(UI_ICONS,{anchor:'<circle cx="12" cy="5.8" r="2.2"/><path d="M12 8v13M8 11.5h8M4.5 14a7.5 7.5 0 0 0 15 0"/>',bridge:'<path d="M2.5 9h19M3.5 9v12M20.5 9v12M3.5 16a4.25 4.25 0 0 1 8.5 0v5M12 21v-5a4.25 4.25 0 0 1 8.5 0"/>',
  tilde:'<path d="M4 13c2.5-3.2 5-3.2 8 0s5.5 3.2 8 0"/>',crack:'<path d="M13.5 3l-3.5 6.5 4 3-3.5 5.5 1 3"/>',ruins:'<path d="M5 20h14M8 20v-8M12 20v-4.5M16 20v-10"/>',gone:'<circle cx="5" cy="20" r=".8"/><circle cx="9.7" cy="20" r=".8"/><circle cx="14.3" cy="20" r=".8"/><circle cx="19" cy="20" r=".8"/><circle cx="5" cy="15.3" r=".8"/><circle cx="19" cy="15.3" r=".8"/><circle cx="5" cy="10.6" r=".8"/><circle cx="19" cy="10.6" r=".8"/><circle cx="8.5" cy="7.3" r=".8"/><circle cx="15.5" cy="7.3" r=".8"/><circle cx="12" cy="4" r=".8"/>'});
 // Feedback's answers (merge P6.4, M13: line icons of the set, never colour emoji): a thumb up and a thumb down
+/* V7b: alert, a triangle with its ! (an error state's mark: a failed load, an error field) */
+Object.assign(UI_ICONS,{alert:'<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 16.8v.2"/>'});
 Object.assign(UI_ICONS,{thumbUp:'<path d="M7.5 10.5v9.5M7.5 10.5l3.6-6.3c.4-.7 1.2-1 1.9-.7 1 .4 1.4 1.5 1.1 2.5l-.9 3h4.4c1.3 0 2.2 1.2 1.9 2.4l-1.6 6.6c-.2.9-1 1.5-1.9 1.5H7.5M7.5 10.5H4.5v9.5h3"/>',
   thumbDown:'<path d="M16.5 13.5V4M16.5 13.5l-3.6 6.3c-.4.7-1.2 1-1.9.7-1-.4-1.4-1.5-1.1-2.5l.9-3H6.4c-1.3 0-2.2-1.2-1.9-2.4l1.6-6.6c.2-.9 1-1.5 1.9-1.5h8.5M16.5 13.5h3V4h-3"/>'});
 // the app screens' glyphs (merge P4.3: You in the action bar, the album)
@@ -120,7 +172,7 @@ Object.assign(UI_ICONS,{phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.
   onScreen:'<rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/><path d="M6.5 12.5h11"/><path class="ts-icon__fine" d="M9.2 15.5h5.6M9.2 18h3.6"/>',
   onWall:'<circle cx="12" cy="12" r="8.2"/><path d="M12 1.8v2.6M12 19.6v2.6M1.8 12h2.6M19.6 12h2.6"/><path class="ts-icon__solid" d="M12 7.4l3.6 8.6-3.6-2.1-3.6 2.1z"/>'});
 // the glyphs this set added for the card's states and panels (P3.3b2), listed in the ThemeAsset's additions for Unity's CardIcons
-var UI_ICON_NEW=["anchor","bridge","tilde","crack","ruins","gone","list","frame","people","compass","expert","down","pause","stop","prev","next","mute","keyboard","send","all","lines","wave","back10","fwd10","again","chat","eye","help","try","sparkles","user","grid","thumbUp","thumbDown","phone","tablet","cameraOff","chatOff","navArrow","model3d","onScreen","onWall"];
+var UI_ICON_NEW=["anchor","bridge","tilde","crack","ruins","gone","list","frame","people","compass","expert","down","pause","stop","prev","next","mute","keyboard","send","all","lines","wave","back10","fwd10","again","chat","eye","help","try","sparkles","user","grid","thumbUp","thumbDown","phone","tablet","cameraOff","chatOff","navArrow","model3d","onScreen","onWall","alert"];
 // One icon (currentColor, the theme's icon line); mod "fill": the glyph filled as well (the dock's transport, the ✦ mark, the quiz star);
 // px: a use's own size (the section icons' 14-48, as their sicon() had it; Unity: the VectorImage element's size)
 function uiIcon(k,mod,px){return'<svg class="ts-icon'+(mod?" ts-icon--"+mod:"")+'" viewBox="0 0 24 24"'+(px?' style="width:'+px+'px;height:'+px+'px"':"")+' aria-hidden="true">'+(UI_ICONS[k]||"")+'</svg>'}
@@ -139,18 +191,44 @@ function kitState(html,label){return'<div class="ts-kit__state">'+html+'<small>'
 // A row of variants, under a small heading
 function kitRow(title,html,cls){return'<div class="ts-kit__group">'+(title?'<p class="ts-kit__label">'+esc(title)+'</p>':"")+'<div class="ts-kit__row'+(cls?" "+cls:"")+'">'+html+'</div></div>'}
 // What a component's options are now (its kit section's line)
-function kitOptLine(id){var sp=COMPONENTS[id];return(sp.options||[]).map(function(op){var v=compOpt(id,op.key),i=op.values.indexOf(v);return op.label+": "+(op.labels[i]||v)}).join(" · ")}
-// One component's section of the kit page
-function kitSection(id){var sp=COMPONENTS[id];return'<section class="ts-kit__comp" data-comp="'+id+'"><div class="ts-kit__name"><b>'+esc(sp.name)+'</b><small>'+esc(kitOptLine(id))+'</small></div>'+sp.kit()+'</section>'}
-// The kit page: every component in its states, family by family
-function kitScreen(){var r=profileNow();
-  return'<div class="ts-kit"><div class="ts-kit__head"><small>Design system · Lab</small><b>Components</b><span>'+esc(r.style.charAt(0).toUpperCase()+r.style.slice(1)+" · "+r.mode)+'</span></div>'+
-    COMP_FAMILIES.map(function(f){var ids=COMP_ORDER.filter(function(id){return COMPONENTS[id].family===f[0]});return ids.length?'<h2 class="ts-kit__fam">'+esc(f[1])+'</h2>'+ids.map(kitSection).join(""):""}).join("")+'</div>'}
-screenDef("kit",{name:"The design system's components (Lab only)",draw:kitScreen});
+function kitOptLine(id){var sp=COMPONENTS[id];return(sp.options||[]).map(function(op){var v=compOpt(id,op.key),c=compOptChoices(id,op).filter(function(x){return x[0]===v})[0];return op.label+": "+(c?c[1]:v)}).join(" · ")}
+/* every variant of a component (V7b): per context (content on the page; app chrome over a camera picture), a row per kind, each state
+   under its name; a variant that does not exist is a dash with the reason. data-var "<id>|<kind>|<state>|<context>" (the checks' handle) */
+function kitVariants(id){var sp=COMPONENTS[id];if(!sp.variants||!sp.sample)return"";var v=compVariants(id);
+  return'<div class="ts-kit__vars">'+v.contexts.map(function(cx){
+    var rows=v.kinds.map(function(k){var all=v.states.map(function(st){return v.na({kind:k[0],state:st,context:cx})});
+      if(all.every(Boolean)&&all.every(function(w){return w===all[0]}))return'<div class="ts-kit__vrow" data-var="'+id+"|"+k[0]+"|*|"+cx+'"><small class="ts-kit__vkind">'+esc(k[1])+'</small><small class="ts-kit__vnone">'+esc(all[0])+'</small></div>';
+      return'<div class="ts-kit__vrow"><small class="ts-kit__vkind">'+esc(k[1])+'</small><div class="ts-kit__row">'+v.states.map(function(st){var q={kind:k[0],state:st,context:cx},why=v.na(q);
+      return'<div class="ts-kit__state'+(KIT_WIDE.indexOf(id)>=0?" ts-kit__state--wide":"")+'" data-var="'+id+"|"+k[0]+"|"+st+"|"+cx+'"'+(why?' title="'+esc(why)+'"':"")+'>'+(why?'<i class="ts-kit__na" aria-label="'+esc(why)+'">\u2013</i>':(sp.cellWrap||String)(compHtml(id,sp.sample(q))))+'<small>'+esc(COMP_STATES[st].name)+'</small></div>'}).join("")+'</div></div>'}).join("");
+    return'<div class="ts-kit__group"><p class="ts-kit__label">'+esc(COMP_CONTEXTS[cx].name+" · "+COMP_CONTEXTS[cx].line)+'</p>'+(cx==="chrome"?'<div class="ts-kit__cam" style="background-image:url('+mediaSrc("media:paco_gallery_3")+')">'+rows+'</div>':rows)+'</div>'}).join("")+'</div>'}
+// One component's section of a specimen: its name and options now, every variant, then its own showcase
+function kitSection(id){var sp=COMPONENTS[id];return'<section class="ts-kit__comp" data-comp="'+id+'"><div class="ts-kit__name"><b>'+esc(sp.name)+'</b><small>'+esc(kitOptLine(id))+'</small></div>'+sp.kit()+kitVariants(id)+'</section>'}
+/* the specimens (V7b, Lab only; App › 1.2 Styles' demos): three screens, each a page of the families on it, every variant live in the
+   style and mode the phone shows; its strip goes to the other two. Unity: a specimen scene, one UIDocument per specimen, opened by a
+   node's ▶ on the Game view */
+/* the parts whose variants take the specimen's whole width (a row, a group, a panel), one under the other */
+var KIT_WIDE=["list","segmented","slider","field","dialog","navBar","message","sheet"];
+var KIT_SPECS=[["a","Buttons and controls"],["b","Panels and surfaces"],["c","Type and icons"]],KIT_VIEW={a:"kit",b:"kit_b",c:"kit_c"};
+/* spec "all" (Lab only, ui.kit.all: the checks' one read of every component, test10v / test10w): the three specimens on one page */
+function kitScreen(spec){spec=spec||"a";var r=profileNow(),st=themeStyle(r.style),all=spec==="all";
+  return'<div class="ts-kit" data-spec="'+spec+'"><div class="ts-kit__head"><small>Design system · Lab</small><b>'+esc(all?"Every specimen":KIT_SPECS.filter(function(x){return x[0]===spec})[0][1])+'</b><span>'+esc((st?st.name:r.style)+" · "+(r.mode==="dark"?"Dark":"Light"))+'</span>'+
+    '<div class="ts-kit__specs" role="tablist">'+KIT_SPECS.map(function(x){return'<button type="button" role="tab" aria-selected="'+(x[0]===spec)+'" class="ts-kit__spec'+(x[0]===spec?" ts-kit__spec--on":"")+'" data-go="'+KIT_VIEW[x[0]]+'">'+esc(x[0]+" · "+x[1])+'</button>'}).join("")+'</div></div>'+
+    COMP_FAMILIES.filter(function(f){return all||f[2]===spec}).map(function(f){var ids=COMP_ORDER.filter(function(id){return COMPONENTS[id].family===f[0]});return ids.length?'<h2 class="ts-kit__fam">'+esc(f[1])+'</h2>'+ids.map(kitSection).join(""):""}).join("")+
+    (spec==="b"||all?kitMaterials():"")+(spec==="c"||all?kitIcons()+kitSteps():"")+'</div>'}
+// Specimen b's materials: each material with a class, a panel of it on a camera picture (the grounds, side by side)
+function kitMaterials(){return'<h2 class="ts-kit__fam">Materials</h2><div class="ts-kit__cam ts-kit__mats" style="background-image:url('+mediaSrc("media:paco_gallery_3")+')">'+
+  MATERIALS.filter(function(m){return m.cls}).map(function(m){return'<div class="'+m.cls+' ts-kit__mat" data-mat="'+m.key+'"><b>'+esc(m.name)+'</b><small>'+esc(m.uses.split(",")[0])+'</small></div>'}).join("")+'</div>'}
+// Specimen c's icons: every UI icon on the style's stroke, its key under it
+function kitIcons(){return'<h2 class="ts-kit__fam">UI icons</h2><div class="ts-kit__icons">'+Object.keys(UI_ICONS).map(function(k){return'<span class="ts-kit__icon" data-icon="'+k+'">'+uiIcon(k)+'<small>'+esc(k)+'</small></span>'}).join("")+'</div>'}
+// Specimen c's text steps: the body role at each step of the visitor's text size
+function kitSteps(){return'<h2 class="ts-kit__fam">Text steps</h2>'+Object.keys(TEXT_STEPS).map(function(k){return'<p class="ts-kit__step" style="--k:'+TEXT_STEPS[k]+'" data-step="'+k+'"><small>'+esc(k.toUpperCase())+'</small>'+esc(L(KIT_TYPE.body))+'</p>'}).join("")}
+screenDef("kit",{name:"Specimen a · buttons and controls (Lab only)",draw:function(){return kitScreen(ui.kit.all?"all":"a")}});
+screenDef("kit_b",{name:"Specimen b · panels and surfaces (Lab only)",draw:function(){return kitScreen("b")}});
+screenDef("kit_c",{name:"Specimen c · type and icons (Lab only)",draw:function(){return kitScreen("c")}});
 // Redraw one component's section in place (a tap on the kit changes only its part)
 function kitRedraw(id){var s=scr.querySelector('.ts-kit__comp[data-comp="'+id+'"]');if(s)s.outerHTML=kitSection(id)}
 /* a tap on a part of the kit: its component's act(el) changes ui.kit and says which sections to redraw */
 ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-kit]");if(!t||!scr.contains(t))return;var q=t.dataset.kit.split(":"),sp=COMPONENTS[q[0]];if(!sp||!sp.act)return;
   e.preventDefault();var again=sp.act(q[1],t,e)||[q[0]];again.forEach(kitRedraw)});
-/* the self-test's signature: the kit page reaches the phone */
-on("modelSig.before",function(cx){var un=viewAs("kit");cx.kit=kitScreen();un()});on("modelSig.sig",function(s,cx){return s+cx.kit});
+/* the self-test's signature: the three specimens reach the phone */
+on("modelSig.before",function(cx){cx.kit=KIT_SPECS.map(function(x){var un=viewAs(KIT_VIEW[x[0]]);var h=kitScreen(x[0]);un();return h}).join("")});on("modelSig.sig",function(s,cx){return s+cx.kit});

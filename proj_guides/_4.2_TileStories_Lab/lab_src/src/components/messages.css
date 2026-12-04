@@ -31,6 +31,11 @@
 .ts-message--tone-warn.ts-message--system{border-left-color:var(--ts-system-warn)}
 .ts-message--tone-warn.ts-message--system .ts-message__icon{color:var(--ts-system-warn)}
 .ts-message--tone-ok.ts-message--system{border-left-color:var(--ts-system-ok)}
+/* V7b: Error (a failure: its mark ×, its colour, its Retry) */
+.ts-message--tone-error.ts-message--system{border-left-color:var(--ts-danger)}
+.ts-message--tone-error.ts-message--system .ts-message__icon{color:var(--ts-danger)}
+.ts-message--notice-tile.ts-message--tone-error .ts-message__icon,.ts-message--notice-disc.ts-message--tone-error .ts-message__icon{background:var(--ts-danger);color:var(--ts-on-danger)}
+.ts-style-balloons .ts-message--tone-error.ts-message--system{border-left-color:var(--ts-danger)}
 .ts-message--tone-ok.ts-message--system .ts-message__icon{color:var(--ts-system-ok)}
 .ts-message--system.ts-message--compact{min-height:var(--ts-touch-target);padding-top:0;padding-bottom:0;font-size:var(--ts-size-caption);cursor:default;appearance:none}
 button.ts-message--system{cursor:pointer}
@@ -86,6 +91,9 @@ button.ts-message--system{cursor:pointer}
 /* correct (F18, answers only): its wash, its ring and a ✓; the words keep the ink (7:1) */
 .ts-badge--correct{background:var(--ts-correct-fill);color:var(--ts-ink);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-correct)}
 .ts-badge--correct .ts-icon{color:var(--ts-correct)}
+/* V7b: Warning and Error badges: their fill and their mark */
+.ts-badge--warning{background:var(--ts-warning);color:var(--ts-on-warning)}
+.ts-badge--error{background:var(--ts-danger);color:var(--ts-on-danger)}
 .ts-badge--dot{justify-content:center;min-width:var(--ts-space-5);height:var(--ts-space-5);padding:0 var(--ts-space-1);border-radius:var(--ts-chip-radius);background:var(--ts-notify);color:var(--ts-on-notify)}
 .ts-badge__on{position:relative;display:inline-flex}
 .ts-badge__on .ts-badge--dot{position:absolute;top:0;right:0}
@@ -93,7 +101,7 @@ button.ts-message--system{cursor:pointer}
 .ts-badge--tag{border:0;border-radius:var(--ts-radius-s);font-weight:600;background:var(--ts-tag);color:var(--ts-ink)}
 .ts-badge--tag-glass.ts-badge--tag,.ts-badge--tag.ts-badge--glass{background:var(--ts-glass-over);color:var(--ts-glass-over-ink);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-glass-over-edge)}
 .ts-badge__pic{min-height:var(--ts-thumb-size);align-items:flex-start;justify-content:space-between}
-.ts-style-balloons .ts-badge--accent,.ts-style-balloons .ts-badge--soft,.ts-style-balloons .ts-badge--correct{box-shadow:var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard)}
+.ts-style-balloons .ts-badge--accent,.ts-style-balloons .ts-badge--soft,.ts-style-balloons .ts-badge--correct,.ts-style-balloons .ts-badge--warning,.ts-style-balloons .ts-badge--error{box-shadow:var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard)}
 
 /* ----- Progress ----- */
 .ts-progress{display:flex;align-items:center;gap:var(--ts-space-3);width:100%;color:var(--ts-ink)}

@@ -39,7 +39,7 @@ if (process.env.MUTATE) {
 // the component options' Playful values (P3.2; call 33 h, P3.5b1): each option that varies is a declared field, its def one value per
 // style (components/*.js), so Playful's own values are its Playful cells; the theme's look options keep none
 const defOf = (f, key) => { const m = new RegExp('key:"' + key + '"[^}]*?def:\\{glass:"(\\w+)",balloons:"(\\w+)"\\},varies:"design"').exec(fs.readFileSync(path.join(LAB, 'src', 'components', f), 'utf8')); return m ? m[1] + '/' + m[2] : null };
-const pc = { chip: defOf('chips.js', 'selected'), segmented: defOf('controls.js', 'selected'), choice: defOf('talk.js', 'selected'), iconButton: defOf('buttons.js', 'surface'), type: defOf('type.js', 'eyebrow') };
+const pc = { chip: defOf('chips.js', 'selected'), segmented: defOf('controls.js', 'selected'), choice: defOf('talk.js', 'selected'), iconButton: (m => m ? m[1] + '/' + m[2] : null)(/componentDef\("iconButton"[^]*?compMaterialOption\(\[[^\]]*\],\{glass:"(\w+)",balloons:"(\w+)"\}/.exec(fs.readFileSync(path.join(LAB, 'src', 'components', 'buttons.js'), 'utf8'))),   /* V7b: its Surface is its Material */ type: defOf('type.js', 'eyebrow') };
 ok('[resolve] Playful\'s own component options are its cells (Premium / Playful: the chip\'s and the segmented\'s Fill, the choice\'s Fill, Solid icon buttons, sentence-case eyebrows); no look option keeps a copy',
   pc.chip === 'tint/fill' && pc.segmented === 'thumb/fill' && pc.choice === 'ring/pastel' && pc.iconButton === 'glass/solid' && pc.type === 'caps/sentence' && !cx.themeStyle("balloons").components && !cx.themeStyle("glass").components, pc);
 

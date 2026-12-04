@@ -84,7 +84,7 @@ ph.addEventListener("click",function(e){var old=ph.querySelector(".gpop"),o=e.ta
   var g=e.target.closest(".gterm");if(!g){if(old)old.remove();return}
   /* the popup: the Panel, solid and anchored under the word (terms.css says why a panel) */
   e.stopPropagation();if(old)old.remove();var t=byId(D.wall.terms,g.dataset.gterm),w=document.createElement("div");
-  w.innerHTML=compHtml("panel",{kind:"solid",anchor:true,title:g.textContent,body:g.dataset.gdef,attrs:' role="note"',
+  w.innerHTML=compHtml("panel",{anchor:true,title:g.textContent,body:g.dataset.gdef,attrs:' role="note"',
     html:t&&t.page&&t.page.length?compHtml("button",{label:TXT("term_read_more"),kind:"text",size:"s",attrs:' data-termopen="'+t.id+'"'}):""});
   var p=w.firstChild;p.classList.add("gpop");
   var r=g.getBoundingClientRect(),pr=ph.getBoundingClientRect(),sc=pr.width/ph.offsetWidth||1;p.style.top=Math.round((r.bottom-pr.top)/sc+parseFloat(themeVar("--ts-space-1")))+"px";ph.appendChild(p)},true);

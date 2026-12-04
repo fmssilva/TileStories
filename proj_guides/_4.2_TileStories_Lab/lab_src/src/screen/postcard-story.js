@@ -37,7 +37,7 @@ function psTools(){var Q=ui.ps,b=function(k,on,label,inner){return'<button type=
   var cols='<div class="ps-cols">'+PS_COLOURS.map(function(v){var c=themeVar(v);return'<button type="button" class="ps-col'+(Q.col===c?" is-on":"")+'" data-pscol="'+esc(v)+'" aria-pressed="'+(Q.col===c)+'" aria-label="'+esc(v.replace("--ts-",""))+'" style="background:var('+v+')"></button>'}).join("")+'</div>';
   var row=Q.tool==="sticker"?'<div class="ps-row">'+Object.keys(PS_STICKERS).map(function(id){return b('data-psst="'+id+'"',Q.sticker===id,id,psStickerSvg(id))}).join("")+'</div>':
     Q.tool==="brush"?'<div class="ps-row">'+Object.keys(PS_BRUSHES).map(function(id){return b('data-psbr="'+id+'"',Q.brush===id,TXT("ps_brush_"+id),'<i class="ps-br ps-br--'+id+'"></i><small>'+TXH("ps_brush_"+id)+'</small>')}).join("")+'</div>'+cols:
-    '<div class="ps-row"><input class="ps-words" data-visitor data-pswords="1" maxlength="40" placeholder="'+TXH("ps_words_ph")+'" value="'+esc(Q.text)+'"></div>'+cols;
+    '<div class="ps-row">'+compHtml("field",{part:"input",inputHook:"ps-words",placeholder:TXT("ps_words_ph"),value:Q.text,attrs:' data-pswords="1" maxlength="40"'})+'</div>'+cols;
   return tabs+row+'<small class="ps-hint '+compCls("type",["caption"])+'">'+TXH("ps_tap_hint")+'</small>'}
 function psDraw(){var Q=ui.ps,e=ph.querySelector(".ps");if(!Q){if(e)e.remove();return}var keep=e&&e.querySelector(".ps-stage canvas");if(e)e.remove();var w=document.createElement("div");
   w.innerHTML=compHtml("panel",{kind:"solid",bare:true,hook:"ps",attrs:' role="dialog" aria-label="'+TXH("ps_title")+'"',html:'<div class="cap-head"><b class="'+compCls("type",["title"])+'">'+TXH("ps_title")+'</b><span class="ps-acts">'+

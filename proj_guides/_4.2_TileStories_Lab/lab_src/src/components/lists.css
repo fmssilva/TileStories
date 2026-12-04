@@ -26,7 +26,7 @@
 /* ----- Tile ----- */
 .ts-tile{box-sizing:border-box;display:flex;align-items:center;gap:var(--ts-space-3);width:100%;padding:var(--ts-space-2);border:var(--ts-outline-width) solid var(--ts-outline);border-radius:var(--ts-radius-l);
   background:var(--ts-surface);color:var(--ts-ink);text-align:left;cursor:pointer;box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-hair),var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard)}
-.ts-tile--surface-glass{background:var(--ts-app-glass);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-app-glass-edge);-webkit-backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px));backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px))   /* unity: camera-glass */}
+.ts-tile--material-glass{background:var(--ts-app-glass);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-app-glass-edge);-webkit-backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px));backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px))   /* unity: camera-glass */}
 .ts-tile__pic{flex:none;width:var(--ts-thumb-size);height:var(--ts-thumb-size);border-radius:var(--ts-radius-m);background-size:cover;background-position:center}
 .ts-tile__text{display:flex;flex-direction:column;gap:var(--ts-space-1);min-width:0}
 .ts-tile__text b{font:600 var(--ts-size-body)/1.25 var(--ts-font-body)}
@@ -39,6 +39,11 @@
 .ts-row--button{appearance:none;width:100%;margin:0;border:0;background:var(--ts-clear);color:var(--ts-ink);text-align:start;cursor:pointer}
 .ts-row--button:active{background:var(--ts-surface-2)}
 /* a chosen row (M2, P6.3): the visitor's pick stays marked, the family's wash and its edge at the start */
+/* V7b: a row's states: pressed its ground, disabled lower ink, focus an inset ring; Destructive the danger ink on its words and icon */
+.ts-row--pressed{box-shadow:inset 0 0 0 var(--ts-row-height-2) var(--ts-press-shade)}
+.ts-row--disabled{opacity:.45;cursor:default}
+.ts-row--focus,.ts-row--button:focus-visible{outline:none;box-shadow:inset 0 0 0 var(--ts-focus-width) var(--ts-accent)}
+.ts-row--destructive,.ts-row--destructive .ts-row__tile{color:var(--ts-danger)}
 .ts-row--chosen{background:var(--ts-surface-2);box-shadow:inset var(--ts-chosen-border) 0 0 var(--fam,var(--ts-accent))}
 /* the Stamp (merge P6.4): a square tile of the wall; collected, the accent frame and the ✓ seal; not yet, the dashed slot and the symbol */
 .ts-stamp{position:relative;box-sizing:border-box;display:grid;place-items:center;flex:none;aspect-ratio:1;border-radius:var(--ts-radius-m);border:var(--ts-outline-width) dashed var(--ts-hair);background:var(--ts-surface-2);background-size:cover;color:var(--ts-ink-3)   /* unity: sprite (a dashed slot) */}
