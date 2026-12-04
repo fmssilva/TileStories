@@ -291,11 +291,11 @@ namespace TileStories.LivingRoom.Tests
             CardGalleryChecks.AssertBlockEntry(_harness, EntryOf(c), view);
             yield return CardGalleryChecks.Render("Card_size_comparison_phone_labelled_pt");
 
-            // - no label in the visitor's language: the wall's first language (English) names it, never the building's title
+            // - no label in the visitor's language: words are read in the visitor's language only (no cross-language fallback), so the card's own title names it
             _harness.Language = "pt";
             var onlyEnglish = new Case("phone_label_en_only", FamiliarObjects.Smartphone, 32f, 58f, "x", label: "The tile panel");
             yield return Show(onlyEnglish, v => view = v);
-            Assert.AreEqual("The tile panel", view.PoiName.text, "a Portuguese card with an English-only label reads the English one");
+            Assert.AreEqual(HeaderTitle(), view.PoiName.text, "a Portuguese card with an English-only label falls back to the card's title, never to the English label");
         }
 
         [UnityTest]
