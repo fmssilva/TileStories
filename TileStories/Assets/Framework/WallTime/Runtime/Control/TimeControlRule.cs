@@ -41,29 +41,21 @@ namespace TileStories.WallTime
             return 1;
         }
 
-        // A tick's words under the track: the stop's date, its name for "today"
-        public static string TickWord(TimeRule rule, TimeStop stop, string language)
+        // A tick's words under the track: the stop's date, its name for "today" (the visitor's language and audience)
+        public static string TickWord(TimeRule rule, TimeStop stop, string language, string audience)
         {
             if (stop == null) return "";
             var date = rule.Date(stop.date);
-            return date.HasValue && date.Value.Now ? Cell(stop.name, language) : stop.date;
+            return date.HasValue && date.Value.Now ? TimeWords.Name(stop.name, language, audience) : stop.date;
         }
 
         // The value line: "1755 . The earthquake" (the name alone for today)
-        public static string ValueWord(TimeRule rule, TimeStop stop, string language)
+        public static string ValueWord(TimeRule rule, TimeStop stop, string language, string audience)
         {
             if (stop == null) return "";
             var date = rule.Date(stop.date);
-            string name = Cell(stop.name, language);
+            string name = TimeWords.Name(stop.name, language, audience);
             return date.HasValue && date.Value.Now ? name : stop.date + " · " + name;
-        }
-
-        // A language cell's value, else the first non-empty one
-        public static string Cell(List<Services.ScopeCell> cells, string language)
-        {
-            if (cells == null) return "";
-            var own = cells.FirstOrDefault(c => c != null && c.key == language && !string.IsNullOrEmpty(c.value));
-            return own?.value ?? cells.FirstOrDefault(c => c != null && !string.IsNullOrEmpty(c.value))?.value ?? "";
         }
     }
 }

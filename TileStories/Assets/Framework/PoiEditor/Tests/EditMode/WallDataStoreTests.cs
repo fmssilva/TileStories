@@ -202,7 +202,7 @@ namespace TileStories.Editor.Tests
 
             load.Documents.Record(WallTimeRegistrations.Time).rules.home_min = 5;
             CollectionAssert.AreEqual(new[] { WallTimeRegistrations.Time.Path }, WallDataStore.Save(Data, load.Documents, load.SavedTexts, out _).Written);
-            StringAssert.StartsWith("{\n  \"format\": \"time\",\n  \"version\": 1,", File.ReadAllText(file), "the family's header, not the record's fields");
+            StringAssert.StartsWith("{\n  \"format\": \"time\",\n  \"version\": 2,", File.ReadAllText(file), "the family's header, not the record's fields");
         }
 
         // App > 1.1 Profiles: the framework's defaults write no file; an edit writes app/profiles.json and a reload reads it back

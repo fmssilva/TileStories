@@ -20,7 +20,7 @@ namespace TileStories.Editor.Tests
         public void Build()
         {
             _time = LabWallTimeFixture.Rule();
-            _years = _time.Axis(TimeRule.YearsAxisId);
+            _years = _time.Axis(LabWallTimeFixture.YearsId);
             _quake = TimeRule.Highlights(_years).FirstOrDefault();
             Assert.IsNotNull(_quake, "the fixture's Years axis has its highlight");
         }

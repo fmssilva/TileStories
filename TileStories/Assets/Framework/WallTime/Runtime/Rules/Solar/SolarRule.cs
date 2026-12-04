@@ -33,6 +33,25 @@ namespace TileStories.WallTime
         }
     }
 
+    // The wall's site as the sun reads it (geo.json's site, handed in by Geo through WallTimeHost.UseSite): where it is and its standard
+    // offset from UTC in hours (Lisbon 0; summer time on top by SolarRule.SummerTimeHours)
+    public readonly struct SolarSite
+    {
+        public readonly double Latitude;
+        public readonly double Longitude;
+        public readonly int OffsetHours;
+
+        public SolarSite(double latitude, double longitude, int offsetHours)
+        {
+            Latitude = latitude;
+            Longitude = longitude;
+            OffsetHours = offsetHours;
+        }
+
+        // The site's local offset at a moment (its standard offset and the European summer hour)
+        public int LocalOffsetAt(DateTime utc) => OffsetHours + SolarRule.SummerTimeHours(utc);
+    }
+
     // The sun (A4; Unity PROPOSED SolarRule): the site's sun at a moment by a NOAA-style formula (the sun's declination and hour
     // angle from the days since J2000), today's sunset, the clock's words, the venue's hours and the phase's Day stop. Lab origin:
     // src/world/time-plan.js SUN_RULES, sunPhase, sunsetMin, hhmm, venueOpen, dayStopOfPhase; src/world/time-day.js tdLisbonOffset,
@@ -92,15 +111,15 @@ namespace TileStories.WallTime
             return open != null && close != null && minute >= open.Value && minute < close.Value;
         }
 
-        // The Day axis's stop for a phase of the sun (Lab dayStopOfPhase; the stop ids are the Lab day's)
-        public static string DayStopOfPhase(SunPhaseKind phase)
+        // A phase's name as a Day stop holds it (TimeStop.sun; TimeRule.DayStopOfSun finds the stop by it)
+        public static string PhaseName(SunPhaseKind phase)
         {
             switch (phase)
             {
-                case SunPhaseKind.Dawn: return "dawn";
-                case SunPhaseKind.Dusk: return "dusk";
-                case SunPhaseKind.Night: return "night";
-                default: return "morning";
+                case SunPhaseKind.Dawn: return TimeSunPhases.Dawn;
+                case SunPhaseKind.Dusk: return TimeSunPhases.Dusk;
+                case SunPhaseKind.Night: return TimeSunPhases.Night;
+                default: return TimeSunPhases.Day;
             }
         }
 

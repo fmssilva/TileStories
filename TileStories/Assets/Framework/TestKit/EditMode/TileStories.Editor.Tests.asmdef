@@ -8,6 +8,7 @@
         "TileStories.Tests.Runtime",
         "TileStories.Card",
         "TileStories.WallTime",
+        "TileStories.Geo",
         "TileStories.Guide",
         "Unity.Addressables",
         "Unity.Addressables.Editor",

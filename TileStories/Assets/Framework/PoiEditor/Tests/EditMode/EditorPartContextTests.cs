@@ -80,13 +80,15 @@ namespace TileStories.Editor.Tests
         public void TheAxisRows_AreTheStopsThenTheHighlights_AsBefore()
         {
             var years = ShippedTime().axes.Single(a => a.id == "years");
-            var lines = WallTimeEditorPart.AxisLines(years, "en");
+            var lines = WallTimeEditorPart.AxisLines(years, "en", "expert");
             Assert.AreEqual(8, lines.Count, "7 stops and 1 highlight");
             Assert.AreEqual((" ", "1147  The castle is taken"), lines[0]);
             Assert.AreEqual((" ", "c. 1500  The court moves to the river"), lines[1]);
             Assert.AreEqual(("Home", "c. 1700  As painted"), lines.Single(l => l.Label == "Home"));
             Assert.AreEqual(("Highlight", "The earthquake  (1755 - 1755)"), lines[7]);
-            Assert.AreNotEqual(WallTimeEditorPart.AxisTitle(years, "en"), WallTimeEditorPart.AxisTitle(years, "pt"), "the scope's language picks the words");
+            Assert.AreNotEqual(WallTimeEditorPart.AxisTitle(years, "en", "expert"), WallTimeEditorPart.AxisTitle(years, "pt", "expert"), "the scope's language picks the words");
+            Assert.AreEqual(("Highlight", "The big shake  (1755 - 1755)"), WallTimeEditorPart.AxisLines(years, "en", "fun")[7], "the scope's audience picks Fun's words");
+            Assert.AreEqual(("Highlight", "  (1755 - 1755)"), WallTimeEditorPart.AxisLines(years, "fr", "expert")[7], "a language the wall lacks shows nothing: no fallback across languages");
         }
 
         // A host of the test's own: what a drawer reaches without a window

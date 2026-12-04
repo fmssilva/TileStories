@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using TileStories.Data;
@@ -121,7 +122,32 @@ namespace TileStories.WallTime
     // year. Lab origin: src/world/time-plan.js placeLost, placeAt, placeLifeLine.
     public static class PlaceTimeRule
     {
-        public const string TodayGone = "gone";
+        public const string TodayGone = PlaceTodayStates.Gone;
+
+        // The stock condition scale's steps when the wall has no outline levels (StatusRamp's six, 0-100 % by 20)
+        public const int StockConditionSteps = 6;
+
+        // What the time rules read of a place's record (POIData's built, lost_in, today.state, its condition): conditionKeys, the wall's
+        // condition scale in order (its outline levels' keys); empty: the stock scale, read from its status percentage. No status, or an
+        // unknown one: no condition (-1)
+        public static PlaceTimeFacts FactsOf(POIData place, IReadOnlyList<string> conditionKeys)
+        {
+            if (place == null) return new PlaceTimeFacts("", null, null, "", -1, 0);
+            int step = -1, steps = 0;
+            if (place.has_status && !place.status_unknown)
+            {
+                var keys = conditionKeys ?? new List<string>();
+                int i = keys.Count > 0 && !string.IsNullOrEmpty(place.status_level_key) ? keys.ToList().IndexOf(place.status_level_key) : -1;
+                if (i >= 0) { step = i; steps = keys.Count; }
+                else
+                {
+                    steps = StockConditionSteps;
+                    step = (int)Math.Max(0, Math.Min(steps - 1, Math.Round(place.status_pct / 20f, MidpointRounding.AwayFromZero)));
+                }
+            }
+            return new PlaceTimeFacts(place.id ?? "", (place.built ?? new List<int>()).ToList(), place.lost_in > 0 ? place.lost_in : (int?)null,
+                place.today?.state ?? "", step, steps);
+        }
 
         // Its Lost year: its own, else (Today: Gone) the wall's event year, proposed; null when it is not lost (Lab placeLost)
         public static PlaceLost? Lost(TimeRule time, PlaceTimeFacts place)

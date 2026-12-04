@@ -60,10 +60,6 @@ namespace TileStories.WallTime
     // Sweep/TimeRule.Sweep.cs hold the highlights and the sweep.
     public sealed partial class TimeRule
     {
-        // The Lab finds its two axes by these ids (axisOf("years"), axisOf("day")); README open question 4
-        public const string YearsAxisId = "years";
-        public const string DayAxisId = "day";
-
         private static readonly IReadOnlyList<TimeStop> NoStops = new List<TimeStop>();
 
         public WallTimeDefinition Definition { get; }
@@ -84,6 +80,26 @@ namespace TileStories.WallTime
 
         // The axis with this id, null when none (Lab axisOf)
         public TimeAxisDefinition Axis(string id) => Axes.FirstOrDefault(a => a != null && a.id == id);
+
+        // The wall's two axes, found by their kind, never by an id the author may rename (kit README question 4 (b)): the first
+        // axis of kind years, the one of kind day (TimeValidator refuses a second); null when the wall has none
+        public TimeAxisDefinition YearsAxis => Axes.FirstOrDefault(a => a != null && a.kind == TimeAxisKinds.Years);
+        public TimeAxisDefinition DayAxis => Axes.FirstOrDefault(a => a != null && a.kind == TimeAxisKinds.Day);
+
+        // Their ids ("" when none): what SetTime and a move's Axis name
+        public string YearsId => YearsAxis?.id ?? "";
+        public string DayId => DayAxis?.id ?? "";
+
+        // The Day stop of a sun's phase: the stop whose `sun` is the phase, else the Day axis's home (Lab dayStopOfPhase's
+        // "|| morning"); "" without a Day axis
+        public string DayStopOfSun(SunPhaseKind phase)
+        {
+            var day = DayAxis;
+            if (day == null) return "";
+            string name = SolarRule.PhaseName(phase);
+            var stop = StopsOf(day).FirstOrDefault(s => s.sun == name);
+            return stop != null ? stop.id : day.home ?? "";
+        }
 
         // A stop by its id, null when none (Lab stopOf)
         public static TimeStop Stop(TimeAxisDefinition axis, string id) => axis == null ? null : StopsOf(axis).FirstOrDefault(s => s.id == id);
@@ -152,7 +168,7 @@ namespace TileStories.WallTime
         // "from". A non-cyclic axis goes straight there. No axis given: the Day axis (Lab dayForward)
         public double DayForward(double from, double to, TimeAxisDefinition axis = null)
         {
-            var a = axis ?? Axis(DayAxisId);
+            var a = axis ?? DayAxis;
             if (a == null || !a.cyclic) return to;
             int m = StopsOf(a).Count;
             double f = Wrap(a, from), t = Wrap(a, to);
@@ -192,7 +208,7 @@ namespace TileStories.WallTime
         // (Lab timeEventYear)
         public double? EventYear()
         {
-            var years = Axis(YearsAxisId);
+            var years = YearsAxis;
             var stop = years == null ? null : StopsOf(years).FirstOrDefault(s => !string.IsNullOrEmpty(s.scene));
             return stop == null ? (double?)null : StopYear(stop);
         }
@@ -255,7 +271,7 @@ namespace TileStories.WallTime
         public string StopOfDate(string date)
         {
             var d = Date(date);
-            var years = Axis(YearsAxisId);
+            var years = YearsAxis;
             if (d == null || years == null) return "";
             string best = "";
             double bestGap = 1e9;
@@ -316,7 +332,7 @@ namespace TileStories.WallTime
                     t = k > 0 && stepRef != null && times.TryGetValue(stepRef, out var blockTime) ? blockTime : null;
             }
             t = string.IsNullOrEmpty(t) ? "" : (t.StartsWith("stop:", StringComparison.Ordinal) ? t.Substring(5) : t);
-            return t.Length > 0 && StopIndex(YearsAxisId, t) >= 0 ? t : "";
+            return t.Length > 0 && StopIndex(YearsAxis, t) >= 0 ? t : "";
         }
 
         // The importance a visit compares (Lab +s.imp || 1: none reads as 1)

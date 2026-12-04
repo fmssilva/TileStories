@@ -100,6 +100,9 @@ namespace TileStories.Data
         // Empty/missing -> runtime falls back to MarkerHierarchyResolver.Fallback.
         public List<HierarchyLevelEntry> hierarchy_levels = new();
 
+        // How the markers follow the wall's time (2.4 Markers > Through time; the Lab's D.wall.timeMarkers)
+        public TimeMarkersSettings time_markers = new();
+
         public List<POIData> pois = new();
 
         // Optional wall-level effect parameter defaults. When present, these values

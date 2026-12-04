@@ -88,14 +88,14 @@ namespace TileStories.WallTime
         public static bool FitsHome(TimeRule time, IReadOnlyList<TimeTag> tags) => Fits(time, tags, Home(time));
 
         // A When in words, for the Editor: "1500 to 1755", "until 1755", "c. 1700 - Today"; language picks the cells' words
-        // (Lab whenWords; its middle dot is " - " here: Editor text is ASCII)
-        public static string Words(TimeRule time, IReadOnlyList<TimeTag> tags, string language)
+        // (Lab whenWords; its middle dot is " - " here: Editor text is ASCII); audience picks a dateless stop's name ("": Expert's)
+        public static string Words(TimeRule time, IReadOnlyList<TimeTag> tags, string language, string audience = "")
         {
             if (tags == null) return "";
-            return string.Join(" and ", tags.Select(t => Words(time, t, language)).Where(w => !string.IsNullOrEmpty(w)));
+            return string.Join(" and ", tags.Select(t => Words(time, t, language, audience)).Where(w => !string.IsNullOrEmpty(w)));
         }
 
-        public static string Words(TimeRule time, TimeTag tag, string language)
+        public static string Words(TimeRule time, TimeTag tag, string language, string audience = "")
         {
             if (tag != null && !string.IsNullOrEmpty(tag.zoom))
             {
@@ -103,7 +103,7 @@ namespace TileStories.WallTime
                 return string.Join(" - ", (tag.stops ?? new List<string>()).Select(id =>
                 {
                     var z = h == null ? null : TimeRule.ZoomStop(h, id);
-                    return z != null ? CellText.Get(z.at, language) : id;
+                    return z != null ? TimeWords.Ui(z.at, language) : id;
                 }));
             }
             if (tag == null || string.IsNullOrEmpty(tag.axis)) return "";
@@ -112,7 +112,7 @@ namespace TileStories.WallTime
                 return string.Join(" - ", tag.stops.Select(id =>
                 {
                     var s = TimeRule.Stop(axis, id);
-                    return s != null ? (!string.IsNullOrEmpty(s.date) ? s.date : CellText.Get(s.name, language)) : id;
+                    return s != null ? (!string.IsNullOrEmpty(s.date) ? s.date : TimeWords.Name(s.name, language, audience)) : id;
                 }));
             bool hasFrom = !string.IsNullOrEmpty(tag.from), hasTo = !string.IsNullOrEmpty(tag.to);
             return hasFrom && hasTo ? tag.from + " to " + tag.to : hasTo ? "until " + tag.to : hasFrom ? "from " + tag.from : "";

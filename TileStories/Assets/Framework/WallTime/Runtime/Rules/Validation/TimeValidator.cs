@@ -65,7 +65,7 @@ namespace TileStories.WallTime
                     string m = n + " > " + s.id;
                     if (!stopIds.Add(s.id)) output.Add(m + ": two stops with this id");
                     if (!(s.imp >= 1 && s.imp <= 3)) output.Add(m + ": its importance is not 1-3");
-                    if (!CellText.HasEvery(s.name, languages)) output.Add(m + ": no name in every language");
+                    if (!TimeWords.HasEvery(s.name, languages)) output.Add(m + ": no name in every language");
                     if (axis.kind != TimeAxisKinds.Years) continue;
                     var d = time.Date(s.date);
                     if (d == null)
@@ -102,13 +102,13 @@ namespace TileStories.WallTime
             }
             var years = TimeRule.StopsOf(axis).Select(time.StopYear).Where(y => y != null).Select(y => y.Value).ToList();
             if (years.Count > 0 && (f.Value.Lo < years.Min() || t.Value.Hi > years.Max())) output.Add(n + ": its span is off the axis");
-            if (!CellText.HasEvery(h.name, languages)) output.Add(n + ": no name in every language");
+            if (!TimeWords.HasEvery(h.name, languages)) output.Add(n + ": no name in every language");
             var zoom = h.zoom;
             if (zoom == null || zoom.stops == null || zoom.stops.Count == 0) return;
             if (zoom.stops.Count < 2) output.Add(n + ": its zoom has fewer than two stops");
             foreach (var z in zoom.stops)
             {
-                if (!CellText.HasAny(z.at) || !CellText.HasAny(z.day) || !CellText.HasEvery(z.name, languages))
+                if (!TimeWords.HasAny(z.at) || !TimeWords.HasAny(z.day) || !TimeWords.HasEvery(z.name, languages))
                     output.Add(n + " > " + z.id + ": no time, day or name in every language");
                 if (string.IsNullOrEmpty(z.still)) output.Add(n + " > " + z.id + ": no still");
             }
@@ -121,7 +121,7 @@ namespace TileStories.WallTime
             var output = new List<string>();
             foreach (var block in labels ?? new List<BeforeAfterLabel>())
             {
-                bool today = TodayEn.IsMatch(CellText.Get(block.Label, "en").Trim()) || TodayPt.IsMatch(CellText.Get(block.Label, "pt").Trim());
+                bool today = TodayEn.IsMatch(TimeWords.InLanguage(block.Label, "en").Trim()) || TodayPt.IsMatch(TimeWords.InLanguage(block.Label, "pt").Trim());
                 if (!today) continue;
                 string id = block.AfterRef.StartsWith("media:", System.StringComparison.Ordinal) ? block.AfterRef.Substring(6) : block.AfterRef;
                 var record = (media ?? new List<DepictsSource>()).FirstOrDefault(r => r.Id == id);
@@ -143,7 +143,7 @@ namespace TileStories.WallTime
         // An axis's name in the wall's first language, else its id (Lab A.name && A.name.en || A.id)
         private static string AxisName(TimeAxisDefinition axis, IReadOnlyList<string> languages)
         {
-            string name = languages != null && languages.Count > 0 ? CellText.Get(axis.name, languages[0]) : "";
+            string name = languages != null && languages.Count > 0 ? TimeWords.Ui(axis.name, languages[0]) : "";
             return string.IsNullOrEmpty(name) ? axis.id : name;
         }
     }

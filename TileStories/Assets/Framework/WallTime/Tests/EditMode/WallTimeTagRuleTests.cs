@@ -16,8 +16,8 @@ namespace TileStories.Editor.Tests
         [SetUp]
         public void Build() => _time = LabWallTimeFixture.Rule();
 
-        private int Years(string id) => _time.StopIndex(TimeRule.YearsAxisId, id);
-        private int Day(string id) => _time.StopIndex(TimeRule.DayAxisId, id);
+        private int Years(string id) => _time.StopIndex(LabWallTimeFixture.YearsId, id);
+        private int Day(string id) => _time.StopIndex(LabWallTimeFixture.DayId, id);
 
         // Lab test14f [when] the palace in depth (until 1755): fits at c. 1700 and at 1755, not at 1758 or today
         [Test]
@@ -57,7 +57,7 @@ namespace TileStories.Editor.Tests
         public void ListOfTags_FitsWhenEveryOneFits()
         {
             var lanterns = LabWallTimeFixture.LanternsWhen();
-            int home = TimeRule.Home(_time.Axis(TimeRule.YearsAxisId));
+            int home = TimeRule.Home(_time.Axis(LabWallTimeFixture.YearsId));
             Assert.IsFalse(TimeTagRule.Fits(_time, lanterns, LabWallTimeFixture.At(home, Day("morning"))));
             Assert.IsTrue(TimeTagRule.Fits(_time, lanterns, LabWallTimeFixture.At(home, Day("night"))));
             Assert.IsFalse(TimeTagRule.Fits(_time, lanterns, LabWallTimeFixture.At(Years("today"), Day("night"))));

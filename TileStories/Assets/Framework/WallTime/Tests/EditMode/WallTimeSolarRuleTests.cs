@@ -28,8 +28,29 @@ namespace TileStories.Editor.Tests
                 PhaseAt(2026, 6, 21, 20, 50), PhaseAt(2026, 6, 21, 12, 0)
             };
             CollectionAssert.AreEqual(new[] { SunPhaseKind.Dawn, SunPhaseKind.Day, SunPhaseKind.Dusk, SunPhaseKind.Night, SunPhaseKind.Night, SunPhaseKind.Day }, phases);
-            Assert.AreEqual("morning", SolarRule.DayStopOfPhase(SunPhaseKind.Day));
-            Assert.AreEqual("night", SolarRule.DayStopOfPhase(SunPhaseKind.Night));
+            var time = LabWallTimeFixture.Rule();
+            Assert.AreEqual("morning", time.DayStopOfSun(SunPhaseKind.Day));
+            Assert.AreEqual("night", time.DayStopOfSun(SunPhaseKind.Night));
+        }
+
+        // The sun finds its Day stop by the stop's phase (time.json's TimeStop.sun), never by the stop's id: renamed stops still answer,
+        // a phase no stop holds reads as the Day axis's home, a wall without a Day axis has none
+        [Test]
+        public void TheSunsDayStop_IsTheStopOfItsPhase_ByData_NotByItsId()
+        {
+            var definition = LabWallTimeFixture.Definition();
+            var day = definition.axes.Single(a => a.kind == TimeAxisKinds.Day);
+            day.id = "hours";
+            foreach (var s in day.stops) s.id = "h_" + s.id;
+            day.home = "h_morning";
+            day.stops.Single(s => s.sun == TimeSunPhases.Dawn).sun = "";
+            var time = new TimeRule(definition, LabWallTimeFixture.NowYear);
+            Assert.AreEqual("h_dusk", time.DayStopOfSun(SunPhaseKind.Dusk));
+            Assert.AreEqual("h_night", time.DayStopOfSun(SunPhaseKind.Night));
+            Assert.AreEqual("h_morning", time.DayStopOfSun(SunPhaseKind.Dawn), "no stop holds dawn: the home");
+            Assert.AreEqual("hours", time.DayId, "the Day axis found by its kind");
+            definition.axes.Remove(day);
+            Assert.AreEqual("", new TimeRule(definition, LabWallTimeFixture.NowYear).DayStopOfSun(SunPhaseKind.Dusk));
         }
 
         // Lab test15a [lit] (its pure kernel): Lisbon's sunset on 30 November (the almanac 17:17) and on 21 June (21:05, summer

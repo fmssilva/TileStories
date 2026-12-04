@@ -19,8 +19,8 @@ namespace TileStories.Editor.Tests
         public void Build()
         {
             _time = LabWallTimeFixture.Rule();
-            _years = _time.Axis(TimeRule.YearsAxisId);
-            _day = _time.Axis(TimeRule.DayAxisId);
+            _years = _time.Axis(LabWallTimeFixture.YearsId);
+            _day = _time.Axis(LabWallTimeFixture.DayId);
             Assert.IsNotNull(_years, "the fixture has a Years axis");
             Assert.IsNotNull(_day, "the fixture has a Day axis");
         }

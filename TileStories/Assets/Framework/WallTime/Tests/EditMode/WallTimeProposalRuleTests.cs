@@ -16,7 +16,7 @@ namespace TileStories.Editor.Tests
         public void Build()
         {
             _time = LabWallTimeFixture.Rule();
-            _years = _time.Axis(TimeRule.YearsAxisId);
+            _years = _time.Axis(LabWallTimeFixture.YearsId);
         }
 
         private string[] Proposals() =>

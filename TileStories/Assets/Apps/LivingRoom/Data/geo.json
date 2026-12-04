@@ -1,0 +1,19 @@
+{
+  "format": "geo",
+  "version": 1,
+  "site": {
+    "facing_deg": 205.0,
+    "lat": 38.7249,
+    "lon": -9.1135,
+    "name": [
+      {
+        "key": "en",
+        "value": "Museu Nacional do Azulejo, Madre de Deus"
+      },
+      {
+        "key": "pt",
+        "value": "Museu Nacional do Azulejo, Madre de Deus"
+      }
+    ]
+  }
+}

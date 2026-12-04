@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using TileStories.Services;
-using TileStories.Data;
 
 namespace TileStories.WallTime
 {
@@ -35,40 +33,5 @@ namespace TileStories.WallTime
 
         // JavaScript's null in a comparison or a sum reads as 0 (timeVOf compares years that may be null)
         internal static double NullAsZero(double? x) => x ?? 0;
-    }
-
-    // Read the text of a list of language cells (common.schema.json T). ProfileValues (M2) is the Services reader of cells; until
-    // it exists the time rules read a cell by its language here
-    internal static class CellText
-    {
-        // The cell's value for one language, "" when it has none
-        internal static string Get(List<ScopeCell> cells, string language)
-        {
-            if (cells == null) return "";
-            foreach (var cell in cells)
-                if (cell != null && cell.key == language) return cell.value ?? "";
-            return "";
-        }
-
-        // Every language of the wall has a non-empty value (the Lab's name && name.en && name.pt)
-        internal static bool HasEvery(List<ScopeCell> cells, IReadOnlyList<string> languages)
-        {
-            foreach (var language in languages)
-                if (string.IsNullOrEmpty(Get(cells, language))) return false;
-            return true;
-        }
-
-        // At least one cell (the Lab's truthy T object: !z.at reads "no object at all")
-        internal static bool HasAny(List<ScopeCell> cells) => cells != null && cells.Count > 0;
-
-        // A copy of the cells (the Lab's JSON.parse(JSON.stringify(name)) in timeAccept)
-        internal static List<ScopeCell> Copy(List<ScopeCell> cells)
-        {
-            var copy = new List<ScopeCell>();
-            if (cells == null) return copy;
-            foreach (var cell in cells)
-                if (cell != null) copy.Add(new ScopeCell { key = cell.key, value = cell.value });
-            return copy;
-        }
     }
 }

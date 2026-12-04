@@ -56,8 +56,9 @@ namespace TileStories.WallTime
         public static List<TimeChange> Changes(TimeRule time, string fromStop, string toStop, IReadOnlyList<TimePatch> patches,
             IReadOnlyList<ChangePlace> places, WhatChangedKind kind = WhatChangedKind.Changed, int n = 0)
         {
-            double? yearFrom = time.Year(TimeRule.YearsAxisId, time.StopIndex(TimeRule.YearsAxisId, fromStop));
-            double? yearTo = time.Year(TimeRule.YearsAxisId, time.StopIndex(TimeRule.YearsAxisId, toStop));
+            var years = time.YearsAxis;
+            double? yearFrom = time.Year(years, TimeRule.StopIndex(years, fromStop));
+            double? yearTo = time.Year(years, TimeRule.StopIndex(years, toStop));
             var allPatches = patches ?? new List<TimePatch>();
             var output = new List<TimeChange>();
 

@@ -157,7 +157,7 @@ namespace TileStories.WallTime
         // the scene's acts: Stories, so its caller passes them) (Lab loupeStops)
         public static List<string> Stops(TimeRule time, IReadOnlyCollection<string> patchedStops, string current)
         {
-            var years = time.Axis(TimeRule.YearsAxisId);
+            var years = time.YearsAxis;
             if (years == null) return new List<string>();
             var patched = patchedStops ?? new List<string>();
             return TimeRule.StopsOf(years).Where(s => (s.id == years.home || patched.Contains(s.id)) && s.id != current).Select(s => s.id).ToList();

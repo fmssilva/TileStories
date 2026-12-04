@@ -62,7 +62,7 @@ namespace TileStories.WallTime
         // Build the control on the document for this clock (no Years axis: nothing to show)
         public void Mount(TimeState state)
         {
-            var axis = state?.Rule.Axis(TimeRule.YearsAxisId);
+            var axis = state?.Rule.YearsAxis;
             if (axis == null || _root != null) return;
             _state = state;
             // - the visitor's language (no profile service: the wall's fallback)
@@ -108,6 +108,7 @@ namespace TileStories.WallTime
             if (_panel == null) return;
             _panel.style.display = DisplayStyle.Flex;
             _entry.style.display = DisplayStyle.None;
+            if (wallSession != null) WallTimeHost.Of(wallSession).ControlOpen = true;
             Touch();
             _idle?.Pause();
             _idle = _panel.schedule.Execute(CloseWhenIdle).Every(500);
@@ -119,16 +120,17 @@ namespace TileStories.WallTime
         {
             if (_panel == null) return;
             _idle?.Pause();
-            Glide(TimeRule.Home(_state.Rule.Axis(TimeRule.YearsAxisId)), TimeMover.Home);
+            Glide(TimeRule.Home(_state.Rule.YearsAxis), TimeMover.Home);
             _panel.style.display = DisplayStyle.None;
             _entry.style.display = DisplayStyle.Flex;
+            if (wallSession != null) WallTimeHost.Of(wallSession).ControlOpen = false;
         }
 
         // As painted: the wall's home, gliding
         public void GoHome()
         {
             Touch();
-            Glide(TimeRule.Home(_state.Rule.Axis(TimeRule.YearsAxisId)), TimeMover.Home);
+            Glide(TimeRule.Home(_state.Rule.YearsAxis), TimeMover.Home);
         }
 
         // Move to a share of the track now (a drag)
@@ -136,7 +138,7 @@ namespace TileStories.WallTime
         {
             Touch();
             StopGlide();
-            _state.SetTime(TimeRule.YearsAxisId, System.Math.Round(TimeControlRule.ValueOf(_ticks, share), 2), TimeMover.Visitor);
+            _state.SetTime(_state.Rule.YearsId, System.Math.Round(TimeControlRule.ValueOf(_ticks, share), 2), TimeMover.Visitor);
         }
 
         // Sweep to a share of the track (a tap)
@@ -165,7 +167,7 @@ namespace TileStories.WallTime
                 if (j == 0) tick.AddToClassList("ts-time__tick--start");
                 if (j == _ticks.Count - 1) tick.AddToClassList("ts-time__tick--end");
                 tick.style.left = Length.Percent(100f * j / n);
-                var word = new Label(TimeControlRule.TickWord(_state.Rule, stop, _language));
+                var word = new Label(TimeControlRule.TickWord(_state.Rule, stop, _language, AppWords.Audience));
                 word.AddToClassList("ts-time__tick-word");
                 tick.Add(word);
                 _ruler.Add(tick);
@@ -207,17 +209,17 @@ namespace TileStories.WallTime
 
         private void OnTimeChanged(TimeMoved moved)
         {
-            if (moved.Axis == TimeRule.YearsAxisId) Draw();
+            if (moved.Axis == _state.Rule.YearsId) Draw();
         }
 
         // The value line, the thumb, the fill, the current tick and As painted's quiet state follow the clock
         private void Draw()
         {
             if (_state == null || _value == null) return;
-            var axis = _state.Rule.Axis(TimeRule.YearsAxisId);
-            double v = _state.ValueOf(TimeRule.YearsAxisId);
+            var axis = _state.Rule.YearsAxis;
+            double v = _state.ValueOf(_state.Rule.YearsId);
             var stop = axis.stops[TimeRule.StopAt(axis, v)];
-            _value.text = TimeControlRule.ValueWord(_state.Rule, stop, _language);
+            _value.text = TimeControlRule.ValueWord(_state.Rule, stop, _language, AppWords.Audience);
             float share = (float)TimeControlRule.ShareOf(_ticks, v);
             _thumb.style.left = Length.Percent(share * 100f);
             _fill.style.width = Length.Percent(share * 100f);
@@ -231,14 +233,14 @@ namespace TileStories.WallTime
         private void Glide(double target, TimeMover by)
         {
             StopGlide();
-            double from = _state.ValueOf(TimeRule.YearsAxisId);
-            if (System.Math.Abs(from - target) < 0.001) { _state.SetTime(TimeRule.YearsAxisId, target, by); return; }
+            double from = _state.ValueOf(_state.Rule.YearsId);
+            if (System.Math.Abs(from - target) < 0.001) { _state.SetTime(_state.Rule.YearsId, target, by); return; }
             float start = Time.realtimeSinceStartup;
             _glide = _root.schedule.Execute(() =>
             {
                 float t = Mathf.Clamp01((Time.realtimeSinceStartup - start) / TimeControlRule.GlideSeconds);
                 float eased = 1f - Mathf.Pow(1f - t, 3f);
-                _state.SetTime(TimeRule.YearsAxisId, t >= 1f ? target : System.Math.Round(from + (target - from) * eased, 3), by);
+                _state.SetTime(_state.Rule.YearsId, t >= 1f ? target : System.Math.Round(from + (target - from) * eased, 3), by);
                 if (t >= 1f) StopGlide();
             }).Every(16);
         }

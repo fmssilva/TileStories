@@ -153,9 +153,9 @@ namespace TileStories.Editor.Tests
             var planted = new List<(string, Action<WallDocumentFamilyRegistry>)>
             {
                 ("AppShellRegistrations", r => AppShellRegistrations.Register(r)),
-                ("GeoRegistrations", r => r.Add(new WallDocumentFamily<PlantedRecord>("geo", "geo.json", 1, "Geo", WallDocumentScope.Wall))),
+                ("StoriesRegistrations", r => r.Add(new WallDocumentFamily<PlantedRecord>("stories", "stories.json", 1, "Stories", WallDocumentScope.Wall))),
             };
-            CollectionAssert.AreEqual(new[] { "GeoRegistrations: geo" },
+            CollectionAssert.AreEqual(new[] { "StoriesRegistrations: stories" },
                 NotComposed(planted, () => new WallDocumentFamilyRegistry(), FamilyIds, FamilyIds(AppDocumentFamilies.Build())));
         }
 

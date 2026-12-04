@@ -31,7 +31,7 @@ namespace TileStories.Editor.Tests
         [Test]
         public void StopOutOfTimeOrder_IsAProblem()
         {
-            _time.Axis(TimeRule.YearsAxisId).stops[0].date = "1800";
+            _time.Axis(LabWallTimeFixture.YearsId).stops[0].date = "1800";
             var problems = Problems();
             Assert.AreEqual(1, problems.Count(p => p.Contains("out of time order")), string.Join("\n", problems));
         }
@@ -51,7 +51,7 @@ namespace TileStories.Editor.Tests
         [Test]
         public void SecondDayAxis_IsAProblem()
         {
-            var day = _time.Axis(TimeRule.DayAxisId);
+            var day = _time.Axis(LabWallTimeFixture.DayId);
             _time.Definition.axes.Add(new TimeAxisDefinition { id = "day2", kind = TimeAxisKinds.Day, name = day.name, home = day.home, cyclic = true, stops = day.stops });
             Assert.AreEqual(1, Problems().Count(p => p.Contains("one day, one dial")));
         }

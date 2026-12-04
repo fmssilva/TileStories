@@ -56,4 +56,13 @@ namespace TileStories.Data
         public const string RealHourOffer = "offer";
         public const string RealHourOff = "off";
     }
+
+    // The sun's phases a Day stop may be (TimeStop.sun; SolarRule's SunPhaseKind by name)
+    public static class TimeSunPhases
+    {
+        public const string Dawn = "dawn";
+        public const string Day = "day";
+        public const string Dusk = "dusk";
+        public const string Night = "night";
+    }
 }

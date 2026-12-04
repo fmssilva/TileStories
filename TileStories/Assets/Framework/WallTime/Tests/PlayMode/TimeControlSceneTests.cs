@@ -34,7 +34,7 @@ namespace TileStories.Tests
             Assert.IsNotNull(_control.Root, "the control mounted on the scene's panel");
         }
 
-        private double Years => _state.ValueOf(TimeRule.YearsAxisId);
+        private double Years => _state.ValueOf(_state.Rule.YearsId);
         private TimeAxisDefinitionView Axis => new TimeAxisDefinitionView(_state);
 
         private IEnumerator TapOn(VisualElement e)
@@ -96,7 +96,7 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator CardChip_SaysTheYear_WhileAway_ItsXTakesTheWallHome()
         {
-            _state.SetTime(TimeRule.YearsAxisId, Axis.Index("quake"), TimeMover.Visitor);
+            _state.SetTime(_state.Rule.YearsId, Axis.Index("quake"), TimeMover.Visitor);
             SelectionEventBus.Select("painting");
             yield return CardTestInput.Settle();
             Card.Sheet.SetStop(SheetStopRule.Stop.Full);
@@ -107,7 +107,7 @@ namespace TileStories.Tests
             StringAssert.StartsWith("In 1755", chip.text);
             Assert.AreEqual(1, chip.parent.IndexOf(chip), "under the hero");
 
-            _state.SetTime(TimeRule.YearsAxisId, Axis.Index("rebuild"), TimeMover.Visitor);
+            _state.SetTime(_state.Rule.YearsId, Axis.Index("rebuild"), TimeMover.Visitor);
             yield return null;
             StringAssert.StartsWith("In 1758", chip.text, "it follows the clock");
 
@@ -122,7 +122,7 @@ namespace TileStories.Tests
         public IEnumerator Done_ClosesTheControl_AndTheWallGoesHome()
         {
             yield return TapOn(_control.EntryButton);
-            _state.SetTime(TimeRule.YearsAxisId, Axis.Index("y1147"), TimeMover.Visitor);
+            _state.SetTime(_state.Rule.YearsId, Axis.Index("y1147"), TimeMover.Visitor);
             yield return TapOn(_control.DoneButton);
             Assert.IsFalse(_control.IsOpen);
             yield return Settle();
@@ -135,8 +135,8 @@ namespace TileStories.Tests
         {
             private readonly TimeState _s;
             public TimeAxisDefinitionView(TimeState s) { _s = s; }
-            public int Index(string id) => TimeRule.StopIndex(_s.Rule.Axis(TimeRule.YearsAxisId), id);
-            public int Home => TimeRule.Home(_s.Rule.Axis(TimeRule.YearsAxisId));
+            public int Index(string id) => TimeRule.StopIndex(_s.Rule.YearsAxis, id);
+            public int Home => TimeRule.Home(_s.Rule.YearsAxis);
         }
     }
 }

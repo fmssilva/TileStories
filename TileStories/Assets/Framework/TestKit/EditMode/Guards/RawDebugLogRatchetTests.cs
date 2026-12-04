@@ -44,7 +44,6 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Wall/Editor/ClusterPrefabWiring.cs"] = 2,
             ["Assets/Framework/Wall/Runtime/Session/WallSession.cs"] = 4,
             ["Assets/Framework/Wall/Runtime/Tracking/ImmersalWallTracker.cs"] = 1,
-            ["Assets/Framework/WallTime/Runtime/State/WallTimeHost.cs"] = 1,
         };
 
         // The raw count of one source text: code only (a line's // comment left out)

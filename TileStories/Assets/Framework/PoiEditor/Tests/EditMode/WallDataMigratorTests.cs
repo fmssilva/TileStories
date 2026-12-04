@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using TileStories.Data;
+using TileStories.WallTime;
 using NUnit.Framework;
 using TileStories.Tests;
 using TileStories.Wall;
@@ -135,6 +137,52 @@ namespace TileStories.Editor.Tests
             string v3 = File.ReadAllText(Path.Combine(Fixtures, name + "_v3.json"));
             Assert.AreEqual(v3, JsonTree.Canonical(WallDataMigrator.Migrate((JsonObject)JsonTree.Parse(v2), family, 2, 3)), name);
             StringAssert.DoesNotContain("label_by_language", v3);
+        }
+
+        // time 1 -> 2 (the registered step, TimeNamesToWords): the LivingRoom's time.json of M1 frozen; every name and Fun's words are one
+        // name with a cell per language and audience, `fun` gone, the day's stops their sun's phase, every other member as it was
+        [Test]
+        public void TheTimesNames_V1ToV2_AreTheFrozenFixture_ByteForByte()
+        {
+            string v1 = File.ReadAllText(Path.Combine(Fixtures, "time_v1.json"));
+            string v2 = File.ReadAllText(Path.Combine(Fixtures, "time_v2.json"));
+            StringAssert.Contains("\"fun\"", v1, "precondition: v1 holds Fun's words apart");
+            Assert.AreEqual(v2, JsonTree.Canonical(WallDataMigrator.Migrate((JsonObject)JsonTree.Parse(v1), "time", 1, 2)));
+            StringAssert.DoesNotContain("\"fun\"", v2);
+            Assert.AreEqual(2, WallTimeRegistrations.Time.Version);
+            var record = UnityEngine.JsonUtility.FromJson<WallTimeDefinition>(v2);
+            var quake = record.axes[0].stops.Single(st => st.id == "quake");
+            Assert.AreEqual("The big shake", TimeWords.Name(quake.name, "en", "fun"));
+            Assert.AreEqual("O terramoto", TimeWords.Name(quake.name, "pt", "expert"));
+            CollectionAssert.AreEqual(new[] { "dawn", "day", "dusk", "night" }, record.axes[1].stops.Select(st => st.sun).ToArray());
+        }
+
+        // The step on planted records: the Fun cell is Fun's words where written, else the name; an empty value writes no cell; a stop
+        // with only Fun's words keeps them in its Fun cell; the cells follow the wall's languages, then the others; a Years stop gets no sun, a
+        // day stop the Lab never named gets none, a sun already there is kept; a highlight's and a zoom stop's names too
+        [Test]
+        public void ANameAndFunsWords_BecomeOneWord_ByLanguageAndAudience()
+        {
+            var context = new MigrationContext(new[] { "pt", "en" }, new[] { "expert", "fun" });
+            string v1 = "{\"format\":\"time\",\"version\":1,\"axes\":["
+                + "{\"id\":\"years\",\"stops\":[{\"id\":\"a\",\"date\":\"1500\",\"name\":[{\"key\":\"en\",\"value\":\"Court\"},{\"key\":\"fr\",\"value\":\"Cour\"},"
+                + "{\"key\":\"pt\",\"value\":\"\"}],\"fun\":[{\"key\":\"en\",\"value\":\"Kings\"}]},{\"id\":\"b\",\"fun\":[{\"key\":\"en\",\"value\":\"Only fun\"}]}],"
+                + "\"highlights\":[{\"id\":\"h\",\"name\":[{\"key\":\"en\",\"value\":\"Quake\"}],\"zoom\":{\"stops\":[{\"id\":\"z\",\"name\":[{\"key\":\"en\",\"value\":\"Shock\"}],"
+                + "\"fun\":[{\"key\":\"en\",\"value\":\"Boom\"}]}]}}]},"
+                + "{\"id\":\"d\",\"kind\":\"day\",\"stops\":[{\"id\":\"morning\"},{\"id\":\"siesta\"},{\"id\":\"night\",\"sun\":\"dusk\"}]}]}";
+            var v2 = WallDataMigrator.Migrate((JsonObject)JsonTree.Parse(v1), "time", 1, 2, context);
+            var time = UnityEngine.JsonUtility.FromJson<WallTimeDefinition>(v2.ToCompact());
+            var a = time.axes[0].stops[0];
+            CollectionAssert.AreEqual(new[] { "en|expert=Court", "en|fun=Kings", "fr|expert=Cour", "fr|fun=Cour" }, a.name.Select(c => c.key + "=" + c.value).ToArray(),
+                "pt first by the wall's order, but empty: no cell; fr after the wall's languages");
+            CollectionAssert.AreEqual(new[] { "en|fun=Only fun" }, time.axes[0].stops[1].name.Select(c => c.key + "=" + c.value).ToArray(),
+                "Fun's words alone: Fun's cell only (Expert had no name: the validator says so)");
+            Assert.AreEqual("", a.sun, "a Years stop has no sun");
+            Assert.AreEqual("Quake", TimeWords.Name(time.axes[0].highlights[0].name, "en", "fun"));
+            Assert.AreEqual("Boom", TimeWords.Name(time.axes[0].highlights[0].zoom.stops[0].name, "en", "fun"));
+            CollectionAssert.AreEqual(new[] { "day", "", "dusk" }, time.axes[1].stops.Select(st => st.sun).ToArray());
+            Assert.AreEqual(2, time.version);
+            StringAssert.DoesNotContain("\"fun\"", v2.ToCompact());
         }
 
         // markers 3 -> 4 (the registered step, SymbolPathsDropped): the symbol libraries left Resources, so the two Resources paths go

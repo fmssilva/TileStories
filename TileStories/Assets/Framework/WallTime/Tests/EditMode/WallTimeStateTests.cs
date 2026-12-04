@@ -25,13 +25,13 @@ namespace TileStories.Editor.Tests
             _state.Changed += _moves.Add;
         }
 
-        private int Index(string id) => _time.StopIndex(TimeRule.YearsAxisId, id);
+        private int Index(string id) => _time.StopIndex(LabWallTimeFixture.YearsId, id);
 
         // Lab test14f [clock] a move with no by is refused (it throws): no surface moves the wall's time unnamed
         [Test]
         public void MoveWithoutAMover_IsRefused()
         {
-            var e = Assert.Throws<ArgumentException>(() => _state.SetTime(TimeRule.YearsAxisId, 1, default));
+            var e = Assert.Throws<ArgumentException>(() => _state.SetTime(LabWallTimeFixture.YearsId, 1, default));
             StringAssert.Contains("who moves", e.Message);
             Assert.Throws<ArgumentException>(() => _state.SetZoom("hl_quake", 1, default));
             CollectionAssert.IsEmpty(_moves);
@@ -42,18 +42,18 @@ namespace TileStories.Editor.Tests
         [Test]
         public void StartsAtHome_MovesOnce_SameValueIsSilent_HomeTakesItBack()
         {
-            Assert.AreEqual(Index("c1700"), _state.ValueOf(TimeRule.YearsAxisId));
-            Assert.IsTrue(_state.SetTime(TimeRule.YearsAxisId, Index("rebuild"), TimeMover.Visitor));
+            Assert.AreEqual(Index("c1700"), _state.ValueOf(LabWallTimeFixture.YearsId));
+            Assert.IsTrue(_state.SetTime(LabWallTimeFixture.YearsId, Index("rebuild"), TimeMover.Visitor));
             Assert.AreEqual(1, _moves.Count);
-            Assert.IsFalse(_state.SetTime(TimeRule.YearsAxisId, Index("rebuild"), TimeMover.Visitor));
+            Assert.IsFalse(_state.SetTime(LabWallTimeFixture.YearsId, Index("rebuild"), TimeMover.Visitor));
             Assert.AreEqual(1, _moves.Count);
-            Assert.AreEqual((double)Index("rebuild"), _state.ValueOf(TimeRule.YearsAxisId));
+            Assert.AreEqual((double)Index("rebuild"), _state.ValueOf(LabWallTimeFixture.YearsId));
             Assert.AreEqual(TimeMover.Visitor, _state.By);
             Assert.AreEqual(LabWallTimeFixture.Clock(), _state.At);
             Assert.IsTrue(_state.Away());
 
             _state.Home();
-            Assert.AreEqual((double)Index("c1700"), _state.ValueOf(TimeRule.YearsAxisId));
+            Assert.AreEqual((double)Index("c1700"), _state.ValueOf(LabWallTimeFixture.YearsId));
             Assert.AreEqual(TimeMover.Home, _state.By);
             Assert.IsFalse(_state.Away());
         }
@@ -64,24 +64,24 @@ namespace TileStories.Editor.Tests
         public void AcceptAndUndo_NeverMoveTheWall()
         {
             var before = Clone(_time.Definition);
-            _state.SetTime(TimeRule.YearsAxisId, Index("rebuild"), TimeMover.Visitor);
-            double v0 = _state.ValueOf(TimeRule.YearsAxisId);
-            int n0 = _time.Axis(TimeRule.YearsAxisId).stops.Count;
+            _state.SetTime(LabWallTimeFixture.YearsId, Index("rebuild"), TimeMover.Visitor);
+            double v0 = _state.ValueOf(LabWallTimeFixture.YearsId);
+            int n0 = _time.Axis(LabWallTimeFixture.YearsId).stops.Count;
 
-            var years = _time.Axis(TimeRule.YearsAxisId);
+            var years = _time.Axis(LabWallTimeFixture.YearsId);
             var first = TimeProposalRule.Proposals(_time, years, LabWallTimeFixture.ProposalPlaces(), null, LabWallTimeFixture.Media(), LabWallTimeFixture.Languages)[0];
             TimeProposalRule.Accept(_time, years, first);
             Assert.AreEqual(n0 + 1, years.stops.Count, "precondition: Accept added a stop");
-            Assert.AreEqual(v0 + 1, _state.ValueOf(TimeRule.YearsAxisId));
-            Assert.AreEqual("rebuild", years.stops[TimeRule.StopAt(years, _state.ValueOf(TimeRule.YearsAxisId))].id);
-            Assert.AreEqual(1758, _time.Year(years, _state.ValueOf(TimeRule.YearsAxisId)));
+            Assert.AreEqual(v0 + 1, _state.ValueOf(LabWallTimeFixture.YearsId));
+            Assert.AreEqual("rebuild", years.stops[TimeRule.StopAt(years, _state.ValueOf(LabWallTimeFixture.YearsId))].id);
+            Assert.AreEqual(1758, _time.Year(years, _state.ValueOf(LabWallTimeFixture.YearsId)));
 
             // Undo puts the document's earlier text back: a new definition object
             _state.UseRule(new TimeRule(before, LabWallTimeFixture.NowYear));
-            var restored = _state.Rule.Axis(TimeRule.YearsAxisId);
+            var restored = _state.Rule.Axis(LabWallTimeFixture.YearsId);
             Assert.AreEqual(n0, restored.stops.Count);
-            Assert.AreEqual(v0, _state.ValueOf(TimeRule.YearsAxisId));
-            Assert.AreEqual(1758, _state.Rule.Year(restored, _state.ValueOf(TimeRule.YearsAxisId)));
+            Assert.AreEqual(v0, _state.ValueOf(LabWallTimeFixture.YearsId));
+            Assert.AreEqual(1758, _state.Rule.Year(restored, _state.ValueOf(LabWallTimeFixture.YearsId)));
             Assert.IsTrue(_state.Away());
         }
 

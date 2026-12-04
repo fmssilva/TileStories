@@ -100,7 +100,7 @@ namespace TileStories.Editor.Tests
             string original = File.ReadAllText(file);
             File.WriteAllText(file, original.Replace("\"format\": \"time\"", "\"format\": \"clock\""));
             Assert.IsTrue(Single(Data, ValidationMoment.Load, "V1").IsError, "another format at the time's path");
-            File.WriteAllText(file, original.Replace("\"version\": 1", "\"version\": 7"));
+            File.WriteAllText(file, original.Replace("\"version\": 2", "\"version\": 7"));
             StringAssert.Contains("newer Editor", Single(Data, ValidationMoment.Load, "V1").Message);
             File.WriteAllText(file, original.Replace("\"loupe\":", "\"loup\":"));
             Assert.IsFalse(Single(Data, ValidationMoment.Save, "V2").IsError, "a stray key warns at Save");

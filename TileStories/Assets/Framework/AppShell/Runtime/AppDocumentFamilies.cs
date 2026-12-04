@@ -1,5 +1,6 @@
 using TileStories.Wall;
 using TileStories.WallTime;
+using TileStories.Geo;
 
 namespace TileStories.AppShell
 {
@@ -15,6 +16,7 @@ namespace TileStories.AppShell
             var families = new WallDocumentFamilyRegistry();
             WallRegistrations.Register(families);
             WallTimeRegistrations.Register(families);
+            GeoRegistrations.Register(families);
             AppShellRegistrations.Register(families);
             return families;
         }

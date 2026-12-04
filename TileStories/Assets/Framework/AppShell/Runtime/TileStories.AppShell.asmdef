@@ -5,6 +5,7 @@
         "TileStories.Card",
         "TileStories.Guide",
         "TileStories.Find",
+        "TileStories.Geo",
         "TileStories.WallTime",
         "TileStories.Wall",
         "TileStories.Data",

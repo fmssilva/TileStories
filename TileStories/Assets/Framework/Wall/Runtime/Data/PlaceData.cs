@@ -93,6 +93,13 @@ namespace TileStories.Data
         // EffectUse as the wall's own in wall-life.json
         public List<EffectUse> on_wall = new();
 
+        // Through time (3.3.1 Identity's Built, Lost in and Today; the Lab's p.built, p.lostIn, p.today.state; WallTime's presence
+        // reads them through PlaceTimeFacts.Of): the years it was built (the first counts; empty = it stands at every year), the year it
+        // was lost (0 = none: a place whose Today is Gone is proposed lost at the wall's event year) and how it stands today
+        public List<int> built = new();
+        public int lost_in;
+        public PlaceToday today = new();
+
         public void OnBeforeSerialize()
         {
         }
@@ -121,7 +128,25 @@ namespace TileStories.Data
             card.blocks ??= new List<BlockInstanceData>();
             tour ??= new GuideScript();
             tour.steps ??= new List<GuideStep>();
+            built ??= new List<int>();
+            today ??= new PlaceToday();
         }
+    }
+
+    // How a place stands today (3.3.1 > Today; the Lab's p.today). Its spot, source and name today are Geo's rows (M9), added then
+    [Serializable]
+    public class PlaceToday
+    {
+        // PlaceTodayStates: standing, altered (in part), gone; empty = not said
+        public string state = "";
+    }
+
+    // The words a place's Today state holds
+    public static class PlaceTodayStates
+    {
+        public const string Standing = "standing";
+        public const string Altered = "altered";
+        public const string Gone = "gone";
     }
 
     [Serializable]

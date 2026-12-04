@@ -1,30 +1,28 @@
 {
   "format": "time",
-  "version": 1,
+  "version": 2,
   "axes": [
     {
       "id": "years",
       "highlights": [
         {
           "id": "hl_quake",
-          "fun": [
-            {
-              "key": "en",
-              "value": "The big shake"
-            },
-            {
-              "key": "pt",
-              "value": "O grande abanão"
-            }
-          ],
           "name": [
             {
-              "key": "en",
+              "key": "en|expert",
               "value": "The earthquake"
             },
             {
-              "key": "pt",
+              "key": "en|fun",
+              "value": "The big shake"
+            },
+            {
+              "key": "pt|expert",
               "value": "O terramoto"
+            },
+            {
+              "key": "pt|fun",
+              "value": "O grande abanão"
             }
           ],
           "scene": "quake1755",
@@ -58,27 +56,25 @@
                     "value": "1 de novembro de 1755"
                   }
                 ],
-                "fun": [
-                  {
-                    "key": "en",
-                    "value": "A quiet morning"
-                  },
-                  {
-                    "key": "pt",
-                    "value": "Uma manhã calma"
-                  }
-                ],
                 "h": 9.5,
                 "has_h": true,
                 "life": "on",
                 "name": [
                   {
-                    "key": "en",
+                    "key": "en|expert",
                     "value": "All Saints' morning"
                   },
                   {
-                    "key": "pt",
+                    "key": "en|fun",
+                    "value": "A quiet morning"
+                  },
+                  {
+                    "key": "pt|expert",
                     "value": "Manhã de Todos os Santos"
+                  },
+                  {
+                    "key": "pt|fun",
+                    "value": "Uma manhã calma"
                   }
                 ],
                 "still": "before"
@@ -106,26 +102,24 @@
                     "value": "1 de novembro de 1755"
                   }
                 ],
-                "fun": [
-                  {
-                    "key": "en",
-                    "value": "The big shake!"
-                  },
-                  {
-                    "key": "pt",
-                    "value": "O grande abanão!"
-                  }
-                ],
                 "h": 9.667,
                 "has_h": true,
                 "name": [
                   {
-                    "key": "en",
+                    "key": "en|expert",
                     "value": "The ground shakes"
                   },
                   {
-                    "key": "pt",
+                    "key": "en|fun",
+                    "value": "The big shake!"
+                  },
+                  {
+                    "key": "pt|expert",
                     "value": "A terra treme"
+                  },
+                  {
+                    "key": "pt|fun",
+                    "value": "O grande abanão!"
                   }
                 ],
                 "still": "cracks"
@@ -153,26 +147,24 @@
                     "value": "1 de novembro de 1755"
                   }
                 ],
-                "fun": [
-                  {
-                    "key": "en",
-                    "value": "The river jumps up"
-                  },
-                  {
-                    "key": "pt",
-                    "value": "O rio salta"
-                  }
-                ],
                 "h": 10.333,
                 "has_h": true,
                 "name": [
                   {
-                    "key": "en",
+                    "key": "en|expert",
                     "value": "The river draws back, then rises"
                   },
                   {
-                    "key": "pt",
+                    "key": "en|fun",
+                    "value": "The river jumps up"
+                  },
+                  {
+                    "key": "pt|expert",
                     "value": "O rio recua e depois sobe"
+                  },
+                  {
+                    "key": "pt|fun",
+                    "value": "O rio salta"
                   }
                 ],
                 "still": "river"
@@ -200,26 +192,24 @@
                     "value": "1 de novembro de 1755"
                   }
                 ],
-                "fun": [
-                  {
-                    "key": "en",
-                    "value": "Fires everywhere"
-                  },
-                  {
-                    "key": "pt",
-                    "value": "Fogo por todo o lado"
-                  }
-                ],
                 "h": 12.0,
                 "has_h": true,
                 "name": [
                   {
-                    "key": "en",
+                    "key": "en|expert",
                     "value": "Fires spread through the city"
                   },
                   {
-                    "key": "pt",
+                    "key": "en|fun",
+                    "value": "Fires everywhere"
+                  },
+                  {
+                    "key": "pt|expert",
                     "value": "Os incêndios espalham-se pela cidade"
+                  },
+                  {
+                    "key": "pt|fun",
+                    "value": "Fogo por todo o lado"
                   }
                 ],
                 "pic": "media:lebas_patriarchal_tower",
@@ -248,26 +238,24 @@
                     "value": "2 de novembro de 1755"
                   }
                 ],
-                "fun": [
-                  {
-                    "key": "en",
-                    "value": "The next day"
-                  },
-                  {
-                    "key": "pt",
-                    "value": "No dia a seguir"
-                  }
-                ],
                 "h": 33.0,
                 "has_h": true,
                 "name": [
                   {
-                    "key": "en",
+                    "key": "en|expert",
                     "value": "The day after"
                   },
                   {
-                    "key": "pt",
+                    "key": "en|fun",
+                    "value": "The next day"
+                  },
+                  {
+                    "key": "pt|expert",
                     "value": "O dia seguinte"
+                  },
+                  {
+                    "key": "pt|fun",
+                    "value": "No dia a seguir"
                   }
                 ],
                 "pic": "media:lebas_patriarchal_square",
@@ -295,25 +283,23 @@
         {
           "id": "y1147",
           "date": "1147",
-          "fun": [
-            {
-              "key": "en",
-              "value": "Long, long ago"
-            },
-            {
-              "key": "pt",
-              "value": "Há muito, muito tempo"
-            }
-          ],
           "imp": 1,
           "name": [
             {
-              "key": "en",
+              "key": "en|expert",
               "value": "The castle is taken"
             },
             {
-              "key": "pt",
+              "key": "en|fun",
+              "value": "Long, long ago"
+            },
+            {
+              "key": "pt|expert",
               "value": "O castelo é conquistado"
+            },
+            {
+              "key": "pt|fun",
+              "value": "Há muito, muito tempo"
             }
           ],
           "pic": "tower"
@@ -324,11 +310,19 @@
           "imp": 2,
           "name": [
             {
-              "key": "en",
+              "key": "en|expert",
               "value": "The court moves to the river"
             },
             {
-              "key": "pt",
+              "key": "en|fun",
+              "value": "The court moves to the river"
+            },
+            {
+              "key": "pt|expert",
+              "value": "A corte muda-se para o rio"
+            },
+            {
+              "key": "pt|fun",
               "value": "A corte muda-se para o rio"
             }
           ],
@@ -340,11 +334,19 @@
           "imp": 2,
           "name": [
             {
-              "key": "en",
+              "key": "en|expert",
               "value": "The Torreao rises"
             },
             {
-              "key": "pt",
+              "key": "en|fun",
+              "value": "The Torreao rises"
+            },
+            {
+              "key": "pt|expert",
+              "value": "Ergue-se o Torreão"
+            },
+            {
+              "key": "pt|fun",
               "value": "Ergue-se o Torreão"
             }
           ],
@@ -353,25 +355,23 @@
         {
           "id": "c1700",
           "date": "c. 1700",
-          "fun": [
-            {
-              "key": "en",
-              "value": "Long ago"
-            },
-            {
-              "key": "pt",
-              "value": "Há muito tempo"
-            }
-          ],
           "imp": 1,
           "name": [
             {
-              "key": "en",
+              "key": "en|expert",
               "value": "As painted"
             },
             {
-              "key": "pt",
+              "key": "en|fun",
+              "value": "Long ago"
+            },
+            {
+              "key": "pt|expert",
               "value": "Como foi pintada"
+            },
+            {
+              "key": "pt|fun",
+              "value": "Há muito tempo"
             }
           ],
           "pic": "frame"
@@ -379,25 +379,23 @@
         {
           "id": "quake",
           "date": "1755",
-          "fun": [
-            {
-              "key": "en",
-              "value": "The big shake"
-            },
-            {
-              "key": "pt",
-              "value": "O grande abanão"
-            }
-          ],
           "imp": 1,
           "name": [
             {
-              "key": "en",
+              "key": "en|expert",
               "value": "The earthquake"
             },
             {
-              "key": "pt",
+              "key": "en|fun",
+              "value": "The big shake"
+            },
+            {
+              "key": "pt|expert",
               "value": "O terramoto"
+            },
+            {
+              "key": "pt|fun",
+              "value": "O grande abanão"
             }
           ],
           "pic": "crack",
@@ -406,25 +404,23 @@
         {
           "id": "rebuild",
           "date": "1758",
-          "fun": [
-            {
-              "key": "en",
-              "value": "Built again"
-            },
-            {
-              "key": "pt",
-              "value": "Construída de novo"
-            }
-          ],
           "imp": 2,
           "name": [
             {
-              "key": "en",
+              "key": "en|expert",
               "value": "The rebuilding"
             },
             {
-              "key": "pt",
+              "key": "en|fun",
+              "value": "Built again"
+            },
+            {
+              "key": "pt|expert",
               "value": "A reconstrução"
+            },
+            {
+              "key": "pt|fun",
+              "value": "Construída de novo"
             }
           ],
           "pic": "grid"
@@ -435,11 +431,19 @@
           "imp": 1,
           "name": [
             {
-              "key": "en",
+              "key": "en|expert",
               "value": "Today"
             },
             {
-              "key": "pt",
+              "key": "en|fun",
+              "value": "Today"
+            },
+            {
+              "key": "pt|expert",
+              "value": "Hoje"
+            },
+            {
+              "key": "pt|fun",
               "value": "Hoje"
             }
           ],
@@ -479,28 +483,27 @@
               "value": "Prima"
             }
           ],
-          "fun": [
-            {
-              "key": "en",
-              "value": "Wake the city"
-            },
-            {
-              "key": "pt",
-              "value": "Acordar a cidade"
-            }
-          ],
           "imp": 2,
           "look": "tod_dawn",
           "name": [
             {
-              "key": "en",
+              "key": "en|expert",
               "value": "Dawn"
             },
             {
-              "key": "pt",
+              "key": "en|fun",
+              "value": "Wake the city"
+            },
+            {
+              "key": "pt|expert",
               "value": "Amanhecer"
+            },
+            {
+              "key": "pt|fun",
+              "value": "Acordar a cidade"
             }
-          ]
+          ],
+          "sun": "dawn"
         },
         {
           "id": "morning",
@@ -514,27 +517,26 @@
               "value": "Terça"
             }
           ],
-          "fun": [
-            {
-              "key": "en",
-              "value": "Daytime"
-            },
-            {
-              "key": "pt",
-              "value": "Dia"
-            }
-          ],
           "imp": 1,
           "name": [
             {
-              "key": "en",
+              "key": "en|expert",
               "value": "Morning"
             },
             {
-              "key": "pt",
+              "key": "en|fun",
+              "value": "Daytime"
+            },
+            {
+              "key": "pt|expert",
               "value": "Manhã"
+            },
+            {
+              "key": "pt|fun",
+              "value": "Dia"
             }
-          ]
+          ],
+          "sun": "day"
         },
         {
           "id": "dusk",
@@ -548,29 +550,28 @@
               "value": "Vésperas"
             }
           ],
-          "fun": [
-            {
-              "key": "en",
-              "value": "Evening"
-            },
-            {
-              "key": "pt",
-              "value": "Fim do dia"
-            }
-          ],
           "imp": 1,
           "look": "tod_dusk",
           "moment": "dusk",
           "name": [
             {
-              "key": "en",
+              "key": "en|expert",
               "value": "Dusk"
             },
             {
-              "key": "pt",
+              "key": "en|fun",
+              "value": "Evening"
+            },
+            {
+              "key": "pt|expert",
               "value": "Entardecer"
+            },
+            {
+              "key": "pt|fun",
+              "value": "Fim do dia"
             }
-          ]
+          ],
+          "sun": "dusk"
         },
         {
           "id": "night",
@@ -584,28 +585,27 @@
               "value": "Completas"
             }
           ],
-          "fun": [
-            {
-              "key": "en",
-              "value": "Put the city to bed"
-            },
-            {
-              "key": "pt",
-              "value": "Pôr a cidade a dormir"
-            }
-          ],
           "imp": 1,
           "look": "tod_night",
           "name": [
             {
-              "key": "en",
+              "key": "en|expert",
               "value": "Night"
             },
             {
-              "key": "pt",
+              "key": "en|fun",
+              "value": "Put the city to bed"
+            },
+            {
+              "key": "pt|expert",
               "value": "Noite"
+            },
+            {
+              "key": "pt|fun",
+              "value": "Pôr a cidade a dormir"
             }
-          ]
+          ],
+          "sun": "night"
         }
       ]
     }

@@ -65,14 +65,15 @@ namespace TileStories.Editor.Tests
         {
             var result = WallDataBaker.Bake(TestPaths.WallData, TestPaths.Wall, Out);
             Assert.IsFalse(result.Refused);
-            CollectionAssert.AreEqual(new[] { WallTimeRegistrations.Time.Path, "app/screens.json" }, result.RecordFiles, "the wall's time and the app's screens (Start's picture): its record families with a file");
+            CollectionAssert.AreEqual(new[] { WallTimeRegistrations.Time.Path, "geo.json", "app/screens.json" }, result.RecordFiles,
+                "the wall's time, its georeference (M4) and the app's screens (Start's picture): its record families with a file");
             string authored = File.ReadAllText(Path.Combine(TestPaths.WallData, WallTimeRegistrations.Time.Path));
             string baked = File.ReadAllText(Path.Combine(Out, WallTimeRegistrations.Time.Path));
             Assert.AreEqual(JsonTree.Parse(authored).ToCompact(), baked, "the authored document without its white space");
             Assert.Less(baked.Length, authored.Length);
             Assert.AreEqual(2, JsonUtility.FromJson<WallTimeDefinition>(baked).axes.Count, "the device reads it into the record");
-            // - the three baked files' SHA-256 as they were before the shared bake took the time over (taken with the old two bakes)
-            Assert.AreEqual("2b9e95ec5e780e085a31a7b4632bd090c3b9587a05fb647a305c760022cd51e5", Sha256(Path.Combine(Out, WallTimeRegistrations.Time.Path)));
+            // - the baked time's SHA-256: the shared bake's since it took the time over, time.json v2 since M4e1 (names one word with cells)
+            Assert.AreEqual("9c355396d03c91b80c7a2bff8bf5a2d7ddaed4670db81af72006403552d4914e", Sha256(Path.Combine(Out, WallTimeRegistrations.Time.Path)));
         }
 
         private static string Sha256(string path)

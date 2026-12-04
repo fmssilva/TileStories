@@ -64,6 +64,10 @@ namespace TileStories.Wall
         // A use's When against the wall's time (WallTime's TimeTagRule.Fits, registered by WallTimeHost; null: every When fits)
         public Func<IReadOnlyList<TimeTag>, bool> WhenFits;
 
+        // Why a use waits for the wall's time ("" = it does not; a use and its place's id, "" for the wall's own): its place not built
+        // yet or gone, the zoom's still city (WallTime's PlacePresenceRule.LifeWait, registered by WallTimeHost; null: never)
+        public Func<EffectUse, string, string> TimeWait;
+
         // Is a use's anchor on the phone's screen now (its template's answer; null: always)
         public Func<EffectUse, string, bool> InView;
 
@@ -116,6 +120,7 @@ namespace TileStories.Wall
                 bool hasWhen = use.when != null && use.when.Count > 0;
                 lu.WhenFits = !hasWhen || WhenFits == null || WhenFits(use.when);
                 lu.WhenWords = hasWhen ? "a set time" : "";
+                lu.TimeWait = TimeWait?.Invoke(use, place) ?? "";
                 _lifeUses.Add(lu);
             }
             var ctx = new LifeContext

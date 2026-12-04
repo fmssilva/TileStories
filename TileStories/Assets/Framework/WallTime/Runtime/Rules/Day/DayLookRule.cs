@@ -82,7 +82,7 @@ namespace TileStories.WallTime
         // The Day axis at v as two looks and a blend (Lab dayBlend)
         public static DayBlend Blend(TimeRule time, double v)
         {
-            var axis = time.Axis(TimeRule.DayAxisId);
+            var axis = time.DayAxis;
             if (axis == null) return new DayBlend("", "", 0, 0, "", "");
             var t = TimeRule.At(axis, v);
             var sa = TimeRule.Stop(axis, t.A);

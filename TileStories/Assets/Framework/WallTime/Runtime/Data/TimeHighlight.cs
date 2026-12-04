@@ -10,10 +10,10 @@ namespace TileStories.Data
     public class TimeHighlight
     {
         public string id = "";
-        [Scoped(ScopeKind.Ui)]
+
+        // Its name: one word with a cell per language and audience (Fun's words in the Fun cells; time.json v2)
+        [Scoped(ScopeKind.Words)]
         public List<ScopeCell> name = new();
-        [Scoped(ScopeKind.Ui)]
-        public List<ScopeCell> fun = new();
 
         // Its span as two dates read by ParseDate, [from, to] (time.schema.json: an array of two strings); an empty "to" reads as
         // "from". The Lab keeps {from, to}
@@ -50,10 +50,9 @@ namespace TileStories.Data
         public List<ScopeCell> at = new();
         [Scoped(ScopeKind.Ui)]
         public List<ScopeCell> day = new();
-        [Scoped(ScopeKind.Ui)]
+        // Its name: one word with a cell per language and audience (Fun's words in the Fun cells; time.json v2)
+        [Scoped(ScopeKind.Words)]
         public List<ScopeCell> name = new();
-        [Scoped(ScopeKind.Ui)]
-        public List<ScopeCell> fun = new();
 
         // The scene's still it shows (the earthquake's Calm stills: before, cracks, river, ash) and the act it belongs to
         public string still = "";

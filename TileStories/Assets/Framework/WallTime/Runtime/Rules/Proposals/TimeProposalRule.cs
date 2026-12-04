@@ -120,12 +120,14 @@ namespace TileStories.WallTime
         }
 
         // A proposal accepted: a new stop of importance 3 (Expert's) in the axis's time order; returns its id (Lab timeAccept). The
-        // Editor calls it inside its undo step
-        public static string Accept(TimeRule time, TimeAxisDefinition axis, TimeProposal proposal)
+        // Editor calls it inside its undo step. Its name is the proposal's words in every audience's cell (audiences: the app's; none
+        // given: Expert and Fun)
+        public static string Accept(TimeRule time, TimeAxisDefinition axis, TimeProposal proposal, IReadOnlyList<string> audiences = null)
         {
+            audiences ??= new[] { TimeFixedRules.AudienceExpert, TimeFixedRules.AudienceFun };
             double y = time.Date(proposal.Date).Value.Y;
             string id = "y" + TimeMath.NumberText(TimeMath.RoundHalfUp(y));
-            var stop = new TimeStop { id = id, date = proposal.Date, name = CellText.Copy(proposal.Name), imp = 3, from = proposal.From + ":" + proposal.Src };
+            var stop = new TimeStop { id = id, date = proposal.Date, name = TimeWords.AsName(proposal.Name, audiences), imp = 3, from = proposal.From + ":" + proposal.Src };
             int at = axis.stops.Count(s =>
             {
                 var d = time.Date(s.date);

@@ -366,6 +366,15 @@ namespace TileStories.Editor.Tests
             // The wall's plane: the units its sections, zones and distances read (the Editor's zone rows, the build's checks); no running
             // wall reads it until its regions and sections are drawn
             { "plane", "the wall's scale: read by the zone rows and the build's checks (ZoneRowsTests), no running reader yet" },
+            // A place through time and the markers' mode through time (M4e1): read by the wall's time at each frame of a Wall Life use
+            // (PlacePresenceRule, WallTimePresenceTests); no Editor row writes them until 3.3.1's and 2.4's rows are built (M4e2), then their
+            // live push joins this matrix
+            { "pois[].built", "a place through time: read by the wall's time (WallTimePresenceTests); 3.3.1's rows not built yet" },
+            { "pois[].lost_in", "a place through time: read by the wall's time (WallTimePresenceTests); 3.3.1's rows not built yet" },
+            { "pois[].today.state", "a place through time: read by the wall's time (WallTimePresenceTests); 3.3.1's rows not built yet" },
+            { "time_markers.mode", "the markers through time: PlacePresenceRule's input (WallTimePresenceTests); no running reader until the markers' time skin, 2.4's row not built yet" },
+            { "time_markers.after", "the markers through time: PlacePresenceRule's input (WallTimePresenceTests); no running reader until the markers' time skin, 2.4's row not built yet" },
+            { "time_markers.tag", "the markers through time: PlacePresenceRule's input (WallTimePresenceTests); no running reader until the markers' time skin, 2.4's row not built yet" },
         };
 
         [Test]

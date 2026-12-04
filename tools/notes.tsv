@@ -675,8 +675,8 @@ TileStories/Assets/Framework/Feedback	consent, opinion and corrections (M13): to
 TileStories/Assets/Framework/Feedback/Runtime	the domain's runtime: today only its words
 TileStories/Assets/Framework/Games	the wall's games (M7): today only its interface words
 TileStories/Assets/Framework/Games/Runtime	the domain's runtime: today only its words
-TileStories/Assets/Framework/Geo	the city and its map layers (M9): today only its interface words
-TileStories/Assets/Framework/Geo/Runtime	the domain's runtime: today only its words
+TileStories/Assets/Framework/Geo	the city and its map layers (M9); since M4 the wall's georeference record (geo.json) and its site handed to the wall's time
+TileStories/Assets/Framework/Geo/Runtime	assembly TileStories.Geo (L6, namespace TileStories.Geo): GeoRegistrations (geo.json), the site host, its words
 TileStories/Assets/Framework/Routes	routes, My list and suggestions (M10): today only its interface words
 TileStories/Assets/Framework/Routes/Runtime	the domain's runtime: today only its words
 TileStories/Assets/Framework/SharedPlay	several phones (M8): today only its interface words
@@ -762,3 +762,8 @@ TileStories/Assets/Framework/Services/Runtime/Rules/Packs	the packs rule: Wi-Fi 
 TileStories/Assets/Framework/Services/Runtime/Rules/Device	the phone's tier rule: the hint, the warm-up's median, High's headroom, the thermal drop, each tier's loops, showcase and form
 TileStories/Assets/Framework/Services/Editor/Device	App > 1.5 > Performance > The phone's tier: read only, one line per tier and how it is found
 TileStories/Assets/Framework/PoiEditor/Editor/Publish	Tab 9 Publish: the home rows' checks as lines, 9.2 Content and its readiness report
+TileStories/Assets/Framework/Geo/Runtime/Data	geo.json's records (TileStories.Data by Geo.Runtime.Data.asmref): WallGeoreference and its site
+TileStories/Assets/Framework/Geo/Runtime/Site	the wall's site to its time: GeoSiteHost reads geo.json at a scene's load and calls WallTimeHost.UseSite
+TileStories/Assets/Framework/Geo/Runtime/TileStories.Geo.asmdef	assembly TileStories.Geo: references WallTime, Wall, Data, Services
+TileStories/Assets/Framework/Geo/Runtime/Data/Geo.Runtime.Data.asmref	joins this folder to TileStories.Data (by GUID)
+TileStories/Assets/Apps/LivingRoom/Data/geo.json	the wall's georeference (WallGeoreference): its site (the Lab's Madre de Deus, Facing not verified), read by GeoSiteHost for the sun

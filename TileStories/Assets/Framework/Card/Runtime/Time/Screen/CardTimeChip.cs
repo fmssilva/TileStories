@@ -47,16 +47,16 @@ namespace TileStories.Card
 
         private void OnChanged(TimeMoved moved)
         {
-            if (moved.Axis == TimeRule.YearsAxisId) Refresh();
+            if (moved.Axis == _state?.Rule.YearsId) Refresh();
         }
 
         private void Refresh()
         {
-            var axis = _state?.Rule.Axis(TimeRule.YearsAxisId);
+            var axis = _state?.Rule.YearsAxis;
             bool away = axis != null && _state.Away();
             _chip.style.display = away ? DisplayStyle.Flex : DisplayStyle.None;
             if (!away || _strings == null) return;
-            string year = TimeControlRule.TickWord(_state.Rule, axis.stops[TimeRule.StopAt(axis, _state.ValueOf(TimeRule.YearsAxisId))], _strings.Language);
+            string year = TimeControlRule.TickWord(_state.Rule, axis.stops[TimeRule.StopAt(axis, _state.ValueOf(axis.id))], _strings.Language, AppWords.Audience);
             _chip.text = string.Format(_strings.Get(CardStrings.Keys.TimeChip), year) + "   ×";
             _chip.tooltip = _strings.Get(CardStrings.Keys.TimeChipBack);
         }

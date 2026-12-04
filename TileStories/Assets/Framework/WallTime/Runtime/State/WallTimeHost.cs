@@ -1,7 +1,10 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using TileStories.Data;
+using TileStories.Services;
 using TileStories.Wall;
 
 namespace TileStories.WallTime
@@ -10,16 +13,39 @@ namespace TileStories.WallTime
     // It reads the wall's time through the session's documents (WallTimeRegistrations.Time: the authored file in the Editor, the baked
     // copy on a device) -- and a wall without one gets an empty definition (no axes: no time features). Every surface
     // (the time control, the card's chip) reads State; only the control and the chip's x write it. WallTimeHost.Of(session) reaches it.
+    // Beside the clock it holds:
+    //   - Events (TimeEvents): the clock crossed a stop (StopCrossed, typed, upward) and the study's `time` lines, ticked each frame;
+    //   - home after a pause: the AR session's step out of the background (WallArSession.Resumed) sends the wall home when the rule says
+    //     (TimeRule.PauseHome, the wall's home_min);
+    //   - the site (UseSite, handed in by Geo from geo.json) and the sun there now (SunNow, SunDayStop); no site: no sun;
+    //   - Wall's seams: a Wall Life use's When and its wait for the wall's time (EffectDirector's player; Wall never names WallTime).
     [DisallowMultipleComponent]
     public sealed class WallTimeHost : MonoBehaviour
     {
         private WallSession _session;
+        private Func<DateTime> _utcNow = () => DateTime.UtcNow;
+        private WallArSession _ar;
 
         // The wall's clock (null until time.json is read)
         public TimeState State { get; private set; }
         public bool IsReady => State != null;
         // Raised once the clock exists (a surface attached later reads IsReady)
         public event Action Ready;
+
+        // The clock's typed events and study lines (null until the clock exists)
+        public TimeEvents Events { get; private set; }
+
+        // The clock crossed a stop (forwarded from Events, so a listener may subscribe before the clock exists)
+        public event Action<StopCrossing> StopCrossed;
+
+        // The wall's site, null when it has none (Geo hands it in: GeoSiteHost)
+        public SolarSite? Site { get; private set; }
+
+        // The time control is open (its view says so): with the time away from home, the wall's time is live (Lab timeLive)
+        public bool ControlOpen { get; set; }
+
+        // The wall's time is live: the places follow it (Lab timeLive: the control open, or the time away from home)
+        public bool Live => State != null && (ControlOpen || State.Away());
 
         // The session's time host, attached on first use
         public static WallTimeHost Of(WallSession session)
@@ -35,6 +61,8 @@ namespace TileStories.WallTime
         {
             if (_session == session) return;
             _session = session;
+            _ar = WallArSessionHost.Of(session)?.Session;
+            if (_ar != null) _ar.Resumed += OnResumed;
             StartCoroutine(Load(session));
         }
 
@@ -42,16 +70,79 @@ namespace TileStories.WallTime
         public void Use(WallTimeDefinition definition, int nowYear, Func<DateTime> utcNow)
         {
             var rule = new TimeRule(definition ?? new WallTimeDefinition(), nowYear);
-            if (State == null) State = new TimeState(rule, utcNow);
+            if (utcNow != null) _utcNow = utcNow;
+            if (State == null)
+            {
+                State = new TimeState(rule, _utcNow);
+                Events = new TimeEvents(State, () => Time.realtimeSinceStartupAsDouble, (f, e, w, ms) => AppMetrics.Log(f, e, w, ms));
+                Events.StopCrossed += c => StopCrossed?.Invoke(c);
+            }
             else State.UseRule(rule);
-            // - Wall's seam: a Wall Life use's When against this clock (Wall never names WallTime)
+            // - Wall's seams: a Wall Life use's When and its wait against this clock (Wall never names WallTime)
             if (_session != null)
             {
+                var player = EffectDirector.Of(_session).Player;
                 var state = State;
-                EffectDirector.Of(_session).Player.WhenFits = tags => TimeTagRule.Fits(state.Rule, tags, state);
+                player.WhenFits = tags => TimeTagRule.Fits(state.Rule, tags, state);
+                player.TimeWait = LifeWait;
             }
             Ready?.Invoke();
         }
+
+        // The wall's site (Geo's geo.json; null: none, the sun's features off)
+        public void UseSite(SolarSite? site) => Site = site;
+
+        // The sun at the wall's site now; null without a site
+        public SunReading? SunNow() => Site == null ? (SunReading?)null : SolarRule.SunPhase(_utcNow(), Site.Value.Latitude, Site.Value.Longitude);
+
+        // The Day stop of the sun now (by the stops' sun phase); "" without a site or a Day axis
+        public string SunDayStop()
+        {
+            var sun = SunNow();
+            return sun == null || State == null ? "" : State.Rule.DayStopOfSun(sun.Value.Phase);
+        }
+
+        // The app came back after this many seconds away: the wall goes home when the pause was long enough (the wall's Rules)
+        public void OnResumed(double awaySeconds)
+        {
+            if (State == null || !State.Away() || !State.Rule.PauseHome(TimeSpan.FromSeconds(awaySeconds))) return;
+            State.Home(TimeMover.Session);
+            TsLog.Info("[WallTime] home after a pause of " + Mathf.RoundToInt((float)(awaySeconds / 60)) + " min");
+        }
+
+        private void Update() => Events?.Tick();
+
+        private void OnDestroy()
+        {
+            if (_ar != null) _ar.Resumed -= OnResumed;
+            Events?.Detach();
+        }
+
+        // Why a Wall Life use waits for the wall's time now ("" = it does not): the zoom's still city, its place not built yet or gone
+        private string LifeWait(EffectUse use, string placeId)
+        {
+            if (State == null) return "";
+            var zoom = State.Now();
+            PlaceTimeState? placeState = null;
+            bool live = Live;
+            if (live && !string.IsNullOrEmpty(placeId))
+            {
+                var config = _session != null ? _session.Config : null;
+                var place = config?.pois?.FirstOrDefault(p => p != null && p.id == placeId);
+                if (place != null)
+                {
+                    var facts = PlaceTimeRule.FactsOf(place, ConditionKeys(config));
+                    var years = State.Rule.YearsAxis;
+                    double? year = years == null ? null : State.Rule.Year(years, State.ValueOf(years.id));
+                    placeState = PlaceTimeRule.At(State.Rule, facts, year).State;
+                }
+            }
+            return PlacePresenceRule.LifeWait(zoom?.Stop, zoom == null ? "" : TimeWords.Name(zoom.Value.Stop.name, "en", ""), use?.when, live, placeState);
+        }
+
+        // The wall's condition scale: its outline levels' keys in order (none: the stock scale)
+        private static IReadOnlyList<string> ConditionKeys(WallConfigData config) =>
+            (config?.outline_levels ?? new List<OutlineLevelEntry>()).Where(l => l != null && !string.IsNullOrEmpty(l.key)).Select(l => l.key).ToList();
 
         private IEnumerator Load(WallSession session)
         {
@@ -62,7 +153,7 @@ namespace TileStories.WallTime
 
             if (State != null) yield break;   // a test set its own before the file arrived
             Use(definition, DateTime.UtcNow.Year, () => DateTime.UtcNow);
-            Debug.Log("[WallTime] " + session.WallFolder + ": " + (definition.axes?.Count ?? 0) + " axes");
+            TsLog.Info("[WallTime] " + session.WallFolder + ": " + (definition.axes?.Count ?? 0) + " axes");
         }
     }
 }

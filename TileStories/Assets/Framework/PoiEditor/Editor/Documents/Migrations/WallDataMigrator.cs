@@ -5,6 +5,7 @@ using System.Linq;
 using TileStories.Data;
 using TileStories.Services;
 using TileStories.Wall;
+using TileStories.WallTime;
 
 namespace TileStories.Editor
 {
@@ -70,6 +71,7 @@ namespace TileStories.Editor
                 [(WallDataFileMap.PlaceFamily, 2)] = PlainNamesToCells.Apply,
                 [("markers", 2)] = PlainNamesToCells.Apply,
                 [("markers", 3)] = SymbolPathsDropped.Apply,
+                [("time", 1)] = TimeNamesToWords.Apply,
             };
 
         // A file of the family from its version up to the family's
@@ -350,6 +352,117 @@ namespace TileStories.Editor
             cell.Set("key", new JsonString(key));
             cell.Set("value", new JsonString(value));
             return cell;
+        }
+    }
+
+    // time 1 -> 2: a name becomes one word with cells by language and audience. A stop's, a highlight's and a zoom stop's `name` and
+    // `fun` (two lists of language cells) become one `name`: for each language, each audience's cell holds the name, the Fun cell
+    // Fun's own words where they were written (an empty value writes no cell); `fun` goes. The Day axis's stops gain their sun's
+    // phase (`sun`) from the Lab's stop ids (dawn, morning = day, dusk, night); a stop with another id gets none. The cells follow the
+    // wall's languages, then any other language in the lists (sorted). Every other member is kept as it is, in its place.
+    public static class TimeNamesToWords
+    {
+        // The Lab day's stop ids and the sun's phase each is
+        private static readonly Dictionary<string, string> SunOfLabStop = new Dictionary<string, string>
+        {
+            ["dawn"] = TimeSunPhases.Dawn, ["morning"] = TimeSunPhases.Day, ["dusk"] = TimeSunPhases.Dusk, ["night"] = TimeSunPhases.Night,
+        };
+
+        public static JsonObject Apply(JsonObject doc, string family, MigrationContext context)
+        {
+            context ??= MigrationContext.Default;
+            var output = new JsonObject();
+            foreach (var member in doc.Members)
+                output.Set(member.Key, member.Key == "axes" && member.Value is JsonArray axes ? Each(axes, a => Axis(a, context)) : member.Value);
+            return output;
+        }
+
+        private static JsonObject Axis(JsonObject axis, MigrationContext context)
+        {
+            bool day = (axis.Get("kind") as JsonString)?.Value == TimeAxisKinds.Day;
+            var output = new JsonObject();
+            foreach (var member in axis.Members)
+            {
+                if (member.Key == "stops" && member.Value is JsonArray stops)
+                    output.Set(member.Key, Each(stops, st => Sun(Named(st, context), day)));
+                else if (member.Key == "highlights" && member.Value is JsonArray highlights)
+                    output.Set(member.Key, Each(highlights, h => Highlight(h, context)));
+                else output.Set(member.Key, member.Value);
+            }
+            return output;
+        }
+
+        private static JsonObject Highlight(JsonObject highlight, MigrationContext context)
+        {
+            var named = Named(highlight, context);
+            if (!(named.Get("zoom") is JsonObject zoom) || !(zoom.Get("stops") is JsonArray stops)) return named;
+            var z = new JsonObject();
+            foreach (var member in zoom.Members) z.Set(member.Key, member.Key == "stops" ? Each(stops, st => Named(st, context)) : member.Value);
+            named.Set("zoom", z);
+            return named;
+        }
+
+        // A record with its name and Fun's words as one name; `fun` goes
+        private static JsonObject Named(JsonObject record, MigrationContext context)
+        {
+            var name = record.Get("name") as JsonArray;
+            var fun = record.Get("fun") as JsonArray;
+            var output = new JsonObject();
+            foreach (var member in record.Members)
+            {
+                if (member.Key == "fun") continue;
+                output.Set(member.Key, member.Key == "name" ? Cells(name, fun, context) : member.Value);
+            }
+            if (!record.Has("name") && fun != null) output.Set("name", Cells(null, fun, context));
+            return output;
+        }
+
+        private static JsonArray Cells(JsonArray name, JsonArray fun, MigrationContext context)
+        {
+            var langs = Langs(name).Concat(Langs(fun)).Distinct().ToList();
+            var order = context.Languages.Where(langs.Contains)
+                .Concat(langs.Where(l => !context.Languages.Contains(l)).OrderBy(l => l, StringComparer.Ordinal)).ToList();
+            var cells = new JsonArray();
+            foreach (string lang in order)
+                foreach (string audience in context.Audiences)
+                {
+                    string own = audience == TimeFixedRules.AudienceFun ? ValueOf(fun, lang) : "";
+                    string value = own != "" ? own : ValueOf(name, lang);
+                    if (value == "") continue;
+                    var cell = new JsonObject();
+                    cell.Set("key", new JsonString(lang + "|" + audience));
+                    cell.Set("value", new JsonString(value));
+                    cells.Items.Add(cell);
+                }
+            return cells;
+        }
+
+        // A Day stop's sun from its Lab id (a sun it has already is kept)
+        private static JsonObject Sun(JsonObject stop, bool day)
+        {
+            if (!day || stop.Has("sun")) return stop;
+            string id = (stop.Get("id") as JsonString)?.Value ?? "";
+            if (SunOfLabStop.TryGetValue(id, out var phase)) stop.Set("sun", new JsonString(phase));
+            return stop;
+        }
+
+        private static IEnumerable<string> Langs(JsonArray cells) =>
+            cells == null ? Enumerable.Empty<string>() : cells.Items.OfType<JsonObject>().Select(c => (c.Get("key") as JsonString)?.Value ?? "")
+                .Where(k => k != "");
+
+        private static string ValueOf(JsonArray cells, string lang)
+        {
+            if (cells == null) return "";
+            foreach (var c in cells.Items.OfType<JsonObject>())
+                if ((c.Get("key") as JsonString)?.Value == lang && c.Get("value") is JsonString v && v.Value.Trim() != "") return v.Value;
+            return "";
+        }
+
+        private static JsonArray Each(JsonArray list, Func<JsonObject, JsonObject> walk)
+        {
+            var output = new JsonArray();
+            output.Items.AddRange(list.Items.Select(x => x is JsonObject o ? walk(o) : x));
+            return output;
         }
     }
 }

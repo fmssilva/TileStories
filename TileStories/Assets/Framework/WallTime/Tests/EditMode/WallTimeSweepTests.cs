@@ -20,7 +20,7 @@ namespace TileStories.Editor.Tests
         public void Build()
         {
             _time = LabWallTimeFixture.Rule();
-            _years = _time.Axis(TimeRule.YearsAxisId);
+            _years = _time.Axis(LabWallTimeFixture.YearsId);
             _places = LabWallTimeFixture.PlaceFacts();
             _home = TimeRule.StopIndex(_years, "c1700");
         }

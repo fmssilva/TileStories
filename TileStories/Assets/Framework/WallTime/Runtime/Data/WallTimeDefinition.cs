@@ -12,7 +12,7 @@ namespace TileStories.Data
     {
         // The document header (common.schema.json Header): every Data file carries it
         public string format = "time";
-        public int version = 1;
+        public int version = 2;
 
         // The wall's axes in the Editor's order: a Years axis and one Day axis (TimeValidator refuses a second Day axis)
         public List<TimeAxisDefinition> axes = new();

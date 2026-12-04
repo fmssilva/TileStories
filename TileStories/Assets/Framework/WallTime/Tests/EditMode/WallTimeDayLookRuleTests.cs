@@ -21,7 +21,7 @@ namespace TileStories.Editor.Tests
         [Test]
         public void Blend_HalfWayFromDuskToNight_BothAtHalf_MorningAsPainted()
         {
-            var day = _time.Axis(TimeRule.DayAxisId);
+            var day = _time.Axis(LabWallTimeFixture.DayId);
             CollectionAssert.AreEqual(new[] { "dawn:tod_dawn", "morning:", "dusk:tod_dusk", "night:tod_night" }, day.stops.Select(s => s.id + ":" + s.look));
             Assert.AreEqual("morning", day.home);
             var half = DayLookRule.Blend(_time, 2.5);

@@ -63,7 +63,7 @@ namespace TileStories.Services
             D("card", "open close", M2a, "what: the place; close: ms = the dwell, n = the blocks reached", "Card"),
             D("tour", "start step skip stop complete", "M5a", "what: the step; skip = a step left before its line ended", "Guide"),
             D("route", "open complete time skip stop", "M10", "what: the route; ms its time", "Routes"),
-            D("time", "change", "M4", "what: the axis = the year, by whom", "WallTime"),
+            D("time", "change travel travel_end", "M4", TimeFields, "WallTime"),
             D("search", "use", M2a, "what: text / voice / filter (never the words typed)", "Find"),
             D("ar", "state", "M3", "what: the session's state (Lab stand-in: tracking / away / flat / no camera)", "Wall"),
             D("frame", "perf", M2a, "ms: the frame time's p95 over the last minute (Lab stand-in: the page's frames); what: the thermal state", "Services"),
@@ -77,6 +77,10 @@ namespace TileStories.Services
             D("ueq_p", "answer", "M13", "what: UEQ-S pragmatic", "Feedback"),
             D("ueq_h", "answer", "M13", "what: UEQ-S hedonic", "Feedback"),
         };
+
+        // time's fields: the Lab's `change`, and Unity's time travel (declared in Unity first, M4 2026-12-04; the Lab's parity is a TODO)
+        public const string TimeFields = "change: what = the axis = the year, by whom (never the Editor's moves); travel: what = the highlight whose "
+            + "zoom opened; travel_end: what = it, ms = the time in it";
 
         // The v1 freeze (the schema freezes before 17 Dec): the features of M2a and of M2b's researcher's mark
         public static IReadOnlyList<MetricEventDecl> V1 => Reference.Where(d => d.Block == M2a || d.Block == M2b).ToList();

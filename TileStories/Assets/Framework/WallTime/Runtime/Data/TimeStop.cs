@@ -15,11 +15,10 @@ namespace TileStories.Data
         // One text read by ParseDate: "1147", "c. 1500", "1580s", "today"; a Day axis's stops have none ("")
         public string date = "";
 
-        // Its name in every language, and Fun's own words where they differ (empty = the name)
-        [Scoped(ScopeKind.Ui)]
+        // Its name: one word with a cell per language and audience ("en|expert", "en|fun": Fun's own words in its cells; time.json
+        // v2 folded v1's separate `fun` list into them). An empty cell shows nothing (read through TimeWords.Name)
+        [Scoped(ScopeKind.Words)]
         public List<ScopeCell> name = new();
-        [Scoped(ScopeKind.Ui)]
-        public List<ScopeCell> fun = new();
 
         // Importance 1-3: a visit sees the stops up to its rank (TimeRule.Visible). 0 (absent) reads as 1 there and is a
         // TimeValidator problem, as in the Lab
@@ -36,6 +35,10 @@ namespace TileStories.Data
 
         // The Day axis: the moment it is (an id of the wall's moments: Dusk is the Dusk moment)
         public string moment = "";
+
+        // The Day axis: the sun's phase this stop is (TimeSunPhases: dawn, day, dusk, night; empty = none); the sun at the wall's site
+        // finds its Day stop by it (TimeRule.DayStopOfSun), never by the stop's id
+        public string sun = "";
 
         // The Day axis: the hour the churches rang (Expert's top bar, "Vespers - Dusk")
         [Scoped(ScopeKind.Ui)]

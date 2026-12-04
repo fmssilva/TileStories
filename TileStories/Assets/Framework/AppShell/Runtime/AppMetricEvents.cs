@@ -2,6 +2,7 @@ using TileStories.Card;
 using TileStories.Find;
 using TileStories.Services;
 using TileStories.Wall;
+using TileStories.WallTime;
 
 namespace TileStories.AppShell
 {
@@ -16,6 +17,7 @@ namespace TileStories.AppShell
             var events = new MetricEventList();
             ServicesRegistrations.Register(events);
             WallRegistrations.Register(events);
+            WallTimeRegistrations.Register(events);
             CardRegistrations.Register(events);
             FindRegistrations.Register(events);
             return events;

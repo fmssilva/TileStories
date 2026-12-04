@@ -30,7 +30,7 @@ namespace TileStories.Editor.Tests
         [Test]
         public void TheShowsOwnDay_GivesTheRulesDay()
         {
-            var dayAxis = LabWallTimeFixture.Rule().Axis(TimeRule.DayAxisId);
+            var dayAxis = LabWallTimeFixture.Rule().Axis(LabWallTimeFixture.DayId);
             var knots = DayShowRule.Knots(LabWallTimeFixture.DayIn1700(), dayAxis, "classic");
             var quick = DayShowRule.Knots(LabWallTimeFixture.DayIn1700(), dayAxis, TimeFixedRules.LengthQuick);
             CollectionAssert.AreEqual(DayShowRule.DefaultKnots.Select(k => (k.Share, k.V)), knots.Select(k => (k.Share, k.V)));

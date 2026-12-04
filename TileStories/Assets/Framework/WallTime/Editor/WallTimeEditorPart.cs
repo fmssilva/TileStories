@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
 using TileStories.Data;
-using TileStories.Services;
 using TileStories.WallTime;
 
 namespace TileStories.Editor
@@ -29,44 +28,37 @@ namespace TileStories.Editor
             }
             EditorGUILayout.HelpBox("Read only for now: the wall's time is edited in its data file (time.json), then the wall is opened again. "
                 + "These rows become editable here with the node's block.", MessageType.None);
-            string lang = ctx.Scope.Lang;
+            string lang = ctx.Scope.Lang, audience = ctx.Scope.Audience;
             foreach (var axis in time.axes)
             {
-                if (!ctx.Foldout(axis.id, AxisTitle(axis, lang))) continue;
+                if (!ctx.Foldout(axis.id, AxisTitle(axis, lang, audience))) continue;
                 using (new EditorGUI.IndentLevelScope())
-                    foreach (var line in AxisLines(axis, lang))
+                    foreach (var line in AxisLines(axis, lang, audience))
                         EditorGUILayout.LabelField(line.Label, line.Value);
             }
         }
 
-        // An axis's foldout title: its name, how many stops, its home
-        public static string AxisTitle(TimeAxisDefinition axis, string lang) =>
-            Word(axis.name, lang) + "  (" + axis.stops.Count + " stops, home " + StopLabel(axis, axis.home, lang) + ")";
+        // An axis's foldout title: its name, how many stops, its home (the scope bar's language and audience)
+        public static string AxisTitle(TimeAxisDefinition axis, string lang, string audience) =>
+            TimeWords.Ui(axis.name, lang) + "  (" + axis.stops.Count + " stops, home " + StopLabel(axis, axis.home, lang, audience) + ")";
 
         // An axis's rows: each stop ("Home" beside its home), then each highlight with its span
-        public static List<(string Label, string Value)> AxisLines(TimeAxisDefinition axis, string lang)
+        public static List<(string Label, string Value)> AxisLines(TimeAxisDefinition axis, string lang, string audience)
         {
             var lines = new List<(string, string)>();
             foreach (var stop in axis.stops)
-                lines.Add((stop.id == axis.home ? "Home" : " ", StopLabel(axis, stop.id, lang)));
+                lines.Add((stop.id == axis.home ? "Home" : " ", StopLabel(axis, stop.id, lang, audience)));
             foreach (var highlight in axis.highlights)
-                lines.Add(("Highlight", Word(highlight.name, lang) + "  (" + string.Join(" - ", highlight.span) + ")"));
+                lines.Add(("Highlight", TimeWords.Name(highlight.name, lang, audience) + "  (" + string.Join(" - ", highlight.span) + ")"));
             return lines;
         }
 
         // "date  name" of a stop, by id
-        private static string StopLabel(TimeAxisDefinition axis, string stopId, string lang)
+        private static string StopLabel(TimeAxisDefinition axis, string stopId, string lang, string audience)
         {
             var stop = axis.stops.FirstOrDefault(s => s.id == stopId);
             if (stop == null) return stopId;
-            return (string.IsNullOrEmpty(stop.date) ? "" : stop.date + "  ") + Word(stop.name, lang);
-        }
-
-        // A name in the scope's language, else its first cell
-        private static string Word(List<ScopeCell> cells, string lang)
-        {
-            var cell = cells?.FirstOrDefault(c => c.key == lang) ?? cells?.FirstOrDefault();
-            return cell?.value ?? "";
+            return (string.IsNullOrEmpty(stop.date) ? "" : stop.date + "  ") + TimeWords.Name(stop.name, lang, audience);
         }
     }
 }

@@ -16,12 +16,34 @@ namespace TileStories.Editor.Tests
         public const int NowYear = 2026;
         public static readonly string[] Languages = { "en", "pt" };
 
+        // The Lab's axis ids (the rules find the axes by kind; a test names them by these)
+        public const string YearsId = "years";
+        public const string DayId = "day";
+
         // Lisbon, the Lab wall's site (Lab SUN_RULES.lisbon; in Unity geo.json's site)
         public const double SiteLatitude = 38.7077;
         public const double SiteLongitude = -9.1365;
 
         public static List<ScopeCell> T(string en, string pt) =>
             new List<ScopeCell> { new ScopeCell { key = "en", value = en }, new ScopeCell { key = "pt", value = pt } };
+
+        // A name as time.json v2 holds it: one word, a cell per language and audience; Fun's own words where the Lab wrote them
+        public static List<ScopeCell> Named(List<ScopeCell> name, List<ScopeCell> fun)
+        {
+            var output = new List<ScopeCell>();
+            foreach (var lang in Languages)
+            {
+                string expert = name.First(c => c.key == lang).value;
+                string own = fun?.FirstOrDefault(c => c.key == lang)?.value;
+                output.Add(new ScopeCell(lang + "|expert", expert));
+                output.Add(new ScopeCell(lang + "|fun", string.IsNullOrEmpty(own) ? expert : own));
+            }
+            return output;
+        }
+
+        // The sun's phase of a Lab day stop (time.json v2's TimeStop.sun)
+        private static string SunOf(string id) =>
+            id == "dawn" ? TimeSunPhases.Dawn : id == "morning" ? TimeSunPhases.Day : id == "dusk" ? TimeSunPhases.Dusk : id == "night" ? TimeSunPhases.Night : "";
 
         // D.wall.time (src/world/time-plan.js; its loupe from time-play-plan.js; date_offers from TIME_OFFERS.dates)
         public static WallTimeDefinition Definition()
@@ -43,7 +65,7 @@ namespace TileStories.Editor.Tests
                 {
                     new TimeHighlight
                     {
-                        id = "hl_quake", name = T("The earthquake", "O terramoto"), fun = T("The big shake", "O grande abanao"),
+                        id = "hl_quake", name = Named(T("The earthquake", "O terramoto"), T("The big shake", "O grande abanao")),
                         span = new List<string> { "1755", "1755" }, scene = "quake1755",
                         zoom = new TimeZoom
                         {
@@ -184,10 +206,11 @@ namespace TileStories.Editor.Tests
 
         private static TimeStop Stop(string id, string date, List<ScopeCell> name, List<ScopeCell> fun, int imp, string scene = "", string pic = "",
             string look = "", string moment = "", List<ScopeCell> bell = null) =>
-            new TimeStop { id = id, date = date, name = name, fun = fun ?? new List<ScopeCell>(), imp = imp, scene = scene, pic = pic, look = look, moment = moment, bell = bell ?? new List<ScopeCell>() };
+            new TimeStop { id = id, date = date, name = Named(name, fun), imp = imp, scene = scene, pic = pic, look = look, moment = moment, bell = bell ?? new List<ScopeCell>(),
+                sun = date == "" ? SunOf(id) : "" };
 
         private static TimeZoomStop Zoom(string id, List<ScopeCell> at, List<ScopeCell> day, List<ScopeCell> name, List<ScopeCell> fun, string still, string act, double h,
             string life = "", string pic = "") =>
-            new TimeZoomStop { id = id, at = at, day = day, name = name, fun = fun, still = still, act = act, h = h, has_h = true, life = life, pic = pic };
+            new TimeZoomStop { id = id, at = at, day = day, name = Named(name, fun), still = still, act = act, h = h, has_h = true, life = life, pic = pic };
     }
 }

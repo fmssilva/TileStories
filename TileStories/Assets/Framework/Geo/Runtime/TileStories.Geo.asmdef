@@ -1,0 +1,19 @@
+{
+    "name": "TileStories.Geo",
+    "rootNamespace": "TileStories.Geo",
+    "references": [
+        "TileStories.WallTime",
+        "TileStories.Wall",
+        "TileStories.Data",
+        "TileStories.Services"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
