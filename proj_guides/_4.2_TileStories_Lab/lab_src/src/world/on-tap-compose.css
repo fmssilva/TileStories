@@ -173,7 +173,6 @@
 .tapc .tap-float.tcp--ly-constellation .tcp-plate--btns{width:170px;min-width:0}
 .tapc .tap-float.tcp--ly-constellation .tcp-plate--title,.tapc .tap-float.tcp--ly-constellation .tcp-plate--about{min-width:0}
 .tapc .tcp--ly-constellation .tcp-row{flex-direction:column;align-items:stretch}
-.tapc .tcp-list__hd{display:block;margin-bottom:var(--ts-space-2);font:700 var(--ts-size-eyebrow)/1.2 var(--ts-font-body);letter-spacing:var(--ts-eyebrow-tracking);text-transform:uppercase;color:var(--tb-eye)}
 /* ----- Media's kinds: inline (Back and a 2 x 2 grid), arc fan (cards), float up (small balloons) over the body, the body's words stepping back ----- */
 .tapc .tcp-inline{display:flex;flex-direction:column;gap:var(--ts-space-2);width:100%}
 .tapc .tcp-back{display:inline-flex;align-items:center;gap:var(--ts-space-1);align-self:flex-start;min-height:var(--ts-touch-target);padding:0;border:0;background:none;font:700 var(--ts-size-eyebrow)/1 var(--ts-font-body);color:var(--tb-ink);cursor:pointer}

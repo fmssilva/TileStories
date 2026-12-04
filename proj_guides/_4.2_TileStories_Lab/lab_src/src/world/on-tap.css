@@ -162,3 +162,5 @@
 .tap-morph--loose .tap-morph__pic--land~.tap-morph__name{opacity:0;transition-property:left,top,font-size,color,opacity}
 .tap-morph--loose .tap-morph__pic--land{opacity:0}
 .tap-morph-wait{visibility:hidden}
+/* round V2: the off-screen pointers wait while a float recedes, then fade back (world/ar-states.css: their opacity transition) */
+.ph.tap-leaving .mn-ptr{opacity:0;transition:none}

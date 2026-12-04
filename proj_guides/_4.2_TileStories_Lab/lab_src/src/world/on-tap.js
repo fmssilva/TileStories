@@ -86,8 +86,10 @@ function tapOpen(id,o){var p=D.wall.pois.filter(function(x){return x.id===id})[0
    duration (ease-in, no stagger); now: at once (a button's action, whose own motion follows; Reduce Motion; a docked card) */
 function tapClose(now){var was=ui.tap;ui.tap=null;WORLD.focus=null;var l=ph.querySelector(".tapc:not(.tapdet):not(.tapc--gone)");if(l)tapExit(l,now);worldKick();if(was)emit("tap.closed",was.id)}
 function tapExit(l,now){var ms=now||motionNow().reduce?0:motionMs("exit");tapGone();if(!ms||!l.querySelector(".tap-float")){l.remove();return}
-  l.classList.remove("tapc--enter");l.classList.add("tapc--gone");setTimeout(function(){l.remove()},ms+30)}
-function tapGone(){ph.querySelectorAll(".tapc--gone").forEach(function(x){x.remove()})}
+  l.classList.remove("tapc--enter");l.classList.add("tapc--gone");ph.classList.add("tap-leaving");setTimeout(function(){l.remove();if(!ph.querySelector(".tapc--gone"))ph.classList.remove("tap-leaving")},ms+30)}
+/* round V2: while a float recedes the phone carries tap-leaving: the off-screen pointers wait for it, then fade in (Unity: PointerView
+   fades in on OnTapHost's exit end) */
+function tapGone(){ph.querySelectorAll(".tapc--gone").forEach(function(x){x.remove()});ph.classList.remove("tap-leaving")}
 /* a button: its action from the one registry, with the place's card and the place (one that stays keeps On tap open and draws it again);
    the summary card's own ✕ and a Coming soon place's tag aside */
 function tapAct(a){var p=ui.tap&&D.wall.pois.filter(function(x){return x.id===ui.tap.id})[0];if(!p)return;var sp=ACTION[a];
@@ -376,10 +378,11 @@ function tapDepth(pl,f,sp,m,s,plan){var g=camGeom(),K=TAP_DECL.layer_k,cm=plan.l
   if(px||hinge||tilt){pl.style.transformStyle="preserve-3d";f.style.transformStyle="preserve-3d"}
   if(px){sh=document.createElement("span");sh.className="tap-shadow";sh.style.left=(sp.b.x+m.x).toFixed(1)+"px";sh.style.top=(sp.b.y+m.y+px*0.5).toFixed(1)+"px";sh.style.width=sp.b.w.toFixed(1)+"px";sh.style.height=sp.b.h.toFixed(1)+"px";pl.insertBefore(sh,pl.firstChild)}
   f.style.transformOrigin=tilt?"50% 100%":"";
-  var pr=ph.getBoundingClientRect(),q=pr.width/ph.offsetWidth,bd=tapBand(),fits=function(){var r=f.getBoundingClientRect(),x=(r.left-pr.left)/q,y=(r.top-pr.top)/q;return!(x<bd.x0-1||y<bd.y0-1||x+r.width/q>bd.x1+1||y+r.height/q>bd.y1+1)},
+  var pr=ph.getBoundingClientRect(),q=pr.width/ph.offsetWidth,bd=tapBand(),fits=function(){return[f].concat([].slice.call(f.querySelectorAll(".tcp-over"))).every(function(e){var r=e.getBoundingClientRect(),x=(r.left-pr.left)/q,y=(r.top-pr.top)/q;return!(x<bd.x0-1||y<bd.y0-1||x+r.width/q>bd.x1+1||y+r.height/q>bd.y1+1)})},   /* round V2: Media's kinds count too */
     /* the Lab's stand-in for world-space planes: each piece's z inline in the plane's 3D (the camera's perspective), its parents keeping
-       the 3D (Unity: a World Space UIDocument per piece, no 3D in USS) */
-    lay=[[".tcp-plate--pic,.tcp-piece",K.pic],[".tcp-plate--words,.tcp-plate--title,.tcp-plate--about,.tcp-bunch__core,.tcp-withpiece__body",K.words],[".tcp-plate--btns,.tcp-side,.tcp-bunch > .tcp-bunch__item",K.btns]],
+       the 3D (Unity: a World Space UIDocument per piece, no 3D in USS); round V2: Media's kinds (Arc fan, Float up) on the buttons' plane,
+       never behind the words' piece */
+    lay=[[".tcp-plate--pic,.tcp-piece",K.pic],[".tcp-plate--words,.tcp-plate--title,.tcp-plate--about,.tcp-bunch__core,.tcp-withpiece__body",K.words],[".tcp-plate--btns,.tcp-side,.tcp-bunch > .tcp-bunch__item,.tcp-over",K.btns]],
     put=function(z){if(layered){f.querySelectorAll(".tcp-in,.tcp-idle,.tcp-bunch,.tcp-bunch__core,.tcp-withpiece,.tcp-withpiece__body,.tcp-main").forEach(function(e){e.style.transformStyle="preserve-3d"});
         lay.forEach(function(L){f.querySelectorAll(L[0]).forEach(function(e){e.style.transform="translateZ("+(z*L[1]).toFixed(1)+"px)"})})}
       f.style.transform=(z&&!layered?"translateZ("+z.toFixed(1)+"px)":"")+hz+(z&&lean?" rotateY("+(-lean).toFixed(2)+"deg)":"")+tz+sc};

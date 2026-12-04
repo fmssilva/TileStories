@@ -30,6 +30,8 @@ var TAP_DECL={hinge_deg:30,line_pt:{straight:3,string:3,spring:2.5,rod:4,post:11
      each tie meets the main string (pt from the body's tie), the free arcs either side of a balloon's main string (deg, 0 = right, 90 = down), the picture balloon's angle (a panel's hang in a row under it) */
   /* the Lift part: lifted this far (cm on the real wall, capped), a layered piece at its share of it (the picture, the words, the buttons) */
   lift_cm:10,lift_max_cm:12,layer_k:{pic:0.35,words:0.65,btns:1},
+  /* round V2: a balloon's words stay above this share of its height (its outline narrows under it; Unity: the 9-slice's safe rect) */
+  balloon_band:0.79,
   scrim:{min:0.2,max:0.9,step:0.05,target:4.8},
   /* round L3c: the bleed's ramp per Mode (light: a paper tone of the picture under dark words; dark: the picture's own deep tone under light
      words), each tone's luminance (the picture's lightest / darkest quarter under the words, brought to it), the ramp's start (a share of
@@ -262,7 +264,7 @@ function tcpFloatHtml(p,plan,btns,ent){if(plan.body==="none")return"";var bleed=
   if(plan.layers==="single")h=tcpBody(p,plan,btns,ent,dim);
   else{var fanBleed=plan.layers==="fan"&&bleed,pic=plan.picture==="none"||fanBleed?"":'<div class="tcp-plate tcp-plate--pic'+dim+'">'+tcpPic(p,Object.assign({},plan,{picture:bleed||plan.picture==="piece"?"strip":plan.picture}),ent)+'</div>',
       words=tcpBody(p,Object.assign({},plan,{picture:fanBleed?"bleed":"none",place:plan.layers==="fan"?"none":plan.place}),btns,ent,"tcp-plate tcp-plate--words"+dim),
-      row=plan.place==="inbody"&&btns.length?'<div class="tcp-plate tcp-plate--btns'+(plan.layers==="fan"?" tcp-plate--on":"")+dim+'">'+(plan.layers==="constellation"?'<small class="tcp-list__hd">'+esc(TXT("tap_media"))+'</small>':"")+(open&&plan.sub==="inline"?tcpSub(p,plan,btns):tcpRow(p,plan,btns,fanBleed&&tcpRamp()==="deep"))+'</div>':"";
+      row=plan.place==="inbody"&&btns.length?'<div class="tcp-plate tcp-plate--btns'+(plan.layers==="fan"?" tcp-plate--on":"")+dim+'">'+(open&&plan.sub==="inline"?tcpSub(p,plan,btns):tcpRow(p,plan,btns,fanBleed&&tcpRamp()==="deep"))+'</div>':"";
     /* round L3c: Fan-out is one piece: the words' card (the picture bleeding under them: the picture and the words one card) holds the
        row on its own surface at its foot (its own plane in front: Lift layered), Media's kinds inline inside the card */
     if(plan.layers==="fan"&&open&&plan.sub==="inline")row="";
@@ -278,7 +280,11 @@ function tcpFloatHtml(p,plan,btns,ent){if(plan.body==="none")return"";var bleed=
   return'<div class="tcp-in"><div class="tcp-idle">'+h+sub+'</div></div>'}
 // After it is in the page: the balloon's shape round its words, the Playful frames (RoughFrame), Media's open button kept clear
 function tcpFit(f,plan){
-  if(plan.body==="balloon"){var b=f.querySelector(".tcp-body");if(b){var w=b.offsetWidth,h=b.offsetHeight,old=b.querySelector(".tcp-balloon");if(old)old.remove();
+  if(plan.body==="balloon"){var b=f.querySelector(".tcp-body");if(b){var tw=b.querySelector(".tcp-words");b.style.paddingBottom="";
+    /* round V2: the words end above balloon_band of the balloon's height (a long name or PT used to put the lede on the narrowing foot) */
+    if(tw){var tb=tw.offsetHeight,e=tw;while(e&&e!==b){tb+=e.offsetTop;e=e.offsetParent}   /* layout units: the float's scale and 3D never count */
+      var pb=parseFloat(getComputedStyle(b).paddingBottom)||0,need=Math.ceil(tb*(1/TAP_DECL.balloon_band-1));if(e===b&&need>pb)b.style.paddingBottom=need+"px"}
+    var w=b.offsetWidth,h=b.offsetHeight,old=b.querySelector(".tcp-balloon");if(old)old.remove();
     /* not an icon: the balloon's outline round its words (Unity: the balloon sprite, 9-sliced across its middle) */
     var d="M"+w/2+",0 C"+w*.8+",0 "+w+","+h*.2+" "+w+","+h*.46+" C"+w+","+h*.74+" "+w*.7+","+h*.94+" "+w*.54+","+h*.985+" L"+w/2+","+h+" L"+w*.46+","+h*.985+" C"+w*.3+","+h*.94+" 0,"+h*.74+" 0,"+h*.46+" C0,"+h*.2+" "+w*.2+",0 "+w/2+",0Z";
     b.insertAdjacentHTML("afterbegin",'<svg class="tcp-balloon" aria-hidden="true" width="'+w+'" height="'+(h+10)+'" viewBox="0 0 '+w+" "+(h+10)+'"><path class="tcp-balloon__shade" d="'+d+'"/><path class="tcp-balloon__face" d="'+d+'"/><path class="tcp-balloon__tie" d="M'+(w/2-5)+","+h+" L"+(w/2+5)+","+h+" L"+(w/2+3)+","+(h+9)+" L"+(w/2-3)+","+(h+9)+'Z"/></svg>')}}
