@@ -116,13 +116,13 @@ Stop when: 1-4 done; budget stop order 5 → 4 → 3 (never 1-2). Budget ~250 k.
 Out: Unity files (except `EditorIndex.json` counts of step 4), paid media, new features.
 Report: round-close + the walk table; the OK page updated (batch C added) in visitor order; exact paths; commit message.
 
-## `And now: Unity block T2 -- Limpeza dos testes 2 · EditMode de volta a ~6 min, CORE bem abaixo dos 15`
-Skill `test-suite-review` (the whole method), `unity-test-run`, `unity-playmode-fixture`; `.clinerules/40-testing.md` §3; the last audit `_Test_Suite_3.md` (T1 built it: d273c58, 34bb41f). Test files and test helpers only; no runtime code. Heavy lock: packet §4 rule (a Lab round shares it; never start a run below 1.5 GB available). Commit nothing.
-**Why now:** M3b part 3's CORE: EditMode full suite 3058 tests in 11.5 min (the skill says ~6.2), PlayMode Core 93 in 2.9 min: CORE ≈ 14.5 min against the 15 cap. EditMode has grown slower round after round (M2bE: 11.6 min).
-1. **Measure, don't guess.** Per-fixture times from the last full EditMode `TestResults.xml` (copy it first; `full-failure-list-in-testresults-xml` memory). Rank the slowest 25 fixtures and their share; for each: what it guards, why it is slow (scene or asset loads, `AssetDatabase` writes, domain-wide reflection, matrices, per-test window opens), the cheapest proof that keeps the guarantee.
-2. **Fix the top of the ranking** until the full EditMode run is ≤ ~6.5 min: set-up once per fixture, cached reflection walks, matrices → one case per behaviour, pure-rule checks instead of Editor-window drives where a seam exists. Every removal or merge names the test that keeps its guarantee, or 'obsolete because ...'. Never `[Ignore]` to save time.
-3. **`ScopeBarTests.WhileTheAppRuns…`** (red in full runs, green alone): find the leaking state (order dependence), fix the isolation; prove it with the full run green twice.
-4. **Docs:** `unity-test-run` skill §5 run times, `_Test_Suite_1.md` §3 tier times, `40` §3 if a cap moves; a short `_Test_Suite_4.md` with the ranking before/after and the removals table.
-- Gates: Feature per change (the fixtures edited); then the full EditMode twice (times named) + PlayMode `Core` once. No FULL (the Architect runs it at night).
-- Budget ~300 k. Stop order: 1 → 2 (top 10 first) → 3 → 4. Report: round-close + the ranking table + times before/after + skipped count before/after.
-- Report paths list: `C:/Users/franc/AppData/Local/Temp/claude/40339de5183b80ad/2bab6f8c-33fb-4cd2-9e78-7d5d95377279/scratchpad/t2/paths.txt`.
+## `And now: Unity block T3 -- Limpeza dos testes 3 · sobras do T2 + a biblioteca de símbolos órfã`
+Skills `unity-test-run`, `unity-playmode-fixture`, `test-suite-review` (§ cheapest proof); `_Test_Suite_4.md` (T2, ad65ceb) lists the leftovers. Test files and test helpers, plus one asset delete. Heavy lock: packet §4 rule (a Lab round shares it; never start a run below 1.5 GB available). Commit nothing.
+**Why now:** the night FULL (52f649b) took EditMode 13.9 min against T2's ~7 min, likely contention with the Lab lane, unproven. T2 left three slow spots.
+1. **Measure EditMode alone first:** full EditMode with the lock held and no other heavy process (check `tasklist` for node/chrome test runners); name the time. If > 8 min, rank the top 10 fixtures from that XML before step 2.
+2. **T2 leftovers:** Live Card and Story Editor fixed-frame waits (~10 s) → `PoiEditorWindowHost.UntilPlayShows(condition, cap)`; `LiveSyncFieldMatrixTests` loads the wall once per fixture, not per case (~4 s a case). Each change names the guarantee kept.
+3. **Orphan delete:** `Apps/LivingRoom/Content/Symbols/Wall_IconLibrary.asset` (+ .meta) — unused since M3b part 3 (symbols load by Addressables address via `WallSymbolLibraries`). Prove no reference first: grep its GUID across `Assets/` and `ProjectSettings/`, and the Addressables groups. Any hit → stop and report, don't delete.
+4. **`ScopeBarTests.WhileTheAppRuns…`:** green in the night full run (1 of 2); step 1's run is the 2nd proof. Red → find the leak (order dependence).
+- Gates: Feature per change; full EditMode once after step 2 (time named) + PlayMode `Core` once. No FULL.
+- Budget ~150 k. Stop order: 1 → 3 → 2 → 4. Report: round-close + times before/after.
+- Report paths list: `C:/Users/franc/AppData/Local/Temp/claude/40339de5183b80ad/2bab6f8c-33fb-4cd2-9e78-7d5d95377279/scratchpad/t3/paths.txt`.
