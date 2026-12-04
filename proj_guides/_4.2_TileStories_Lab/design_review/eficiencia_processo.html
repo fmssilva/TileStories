@@ -1,0 +1,232 @@
+<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Eficiência do processo</title><style>
+:root{--bg:#F6F5F2;--card:#FFFFFF;--fg:#1B1A18;--muted:#5D5A54;--line:#D8D4CC;--soft:#ECE9E3;--link:#1E4E8C;--ok:#1D6331;--ok-bg:#E2F0E5;--warn:#7A4B00;--warn-bg:#FBEFD9;--bad:#8E1F1F;--bad-bg:#F7E1DF;
+  --lab:#2F6DB5;--unity:#B5562F;--kit:#4E8A3C;
+  --f-body:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--f-display:Georgia,"Times New Roman",serif;color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;--ok:#8FD19E;--ok-bg:#1B3122;--warn:#F3C982;--warn-bg:#36290F;--bad:#F2A49B;--bad-bg:#3A1C19;--lab:#7FB0EA;--unity:#E8996F;--kit:#93C982;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;--ok:#8FD19E;--ok-bg:#1B3122;--warn:#F3C982;--warn-bg:#36290F;--bad:#F2A49B;--bad-bg:#3A1C19;--lab:#7FB0EA;--unity:#E8996F;--kit:#93C982;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
+h1{font-family:var(--f-display);font-weight:600;font-size:clamp(26px,5vw,36px);margin:0 0 8px;line-height:1.2}
+h2{font-family:var(--f-display);font-weight:600;font-size:clamp(22px,4vw,28px);margin:40px 0 6px}
+h3{font-size:17px;margin:14px 0 6px}
+.lede{margin:0;max-width:72ch;color:var(--muted)}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:16px}
+.item li{margin:5px 0;max-width:88ch}
+ul{padding-left:20px;margin:6px 0}
+.u{color:var(--muted);font-size:13px}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}nav.toc a{padding:6px 12px;border-radius:999px;background:var(--soft);text-decoration:none;color:var(--fg);font-size:14px}
+.dec{border-left:4px solid var(--warn);background:var(--warn-bg);padding:8px 12px;border-radius:0 8px 8px 0;margin:8px 0}
+.dec b{color:var(--warn)}
+.fix{border-left:4px solid var(--ok);background:var(--ok-bg);padding:8px 12px;border-radius:0 8px 8px 0;margin:8px 0}
+.risk{border-left:4px solid var(--bad);background:var(--bad-bg);padding:8px 12px;border-radius:0 8px 8px 0;margin:8px 0}
+a{color:var(--link)}
+.tw{overflow-x:auto;margin-top:8px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{color:var(--muted);font-weight:600}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kpi b{display:block;font-size:24px;font-family:var(--f-display);line-height:1.2}
+.kpi span{font-size:13px;color:var(--muted)}
+.chart{width:100%;height:auto;display:block;margin-top:8px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:4px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--soft);color:var(--muted)}
+</style></head><body><div class="wrap">
+
+<h1>Eficiência do processo: o caminho mais rápido até ao Unity</h1>
+<p class="lede">Estudo pedido a 4 dez. Baseado no git (906 commits desde 20 out, ramo <code>unity/m2-services</code> = master), no diário, nos briefs, nos kits e nas regras. Os números marcados <span class="tag">estimativa</span> não vêm medidos.</p>
+<nav class="toc"><a href="#curto">Em curto</a><a href="#numeros">Números</a><a href="#perdas">Onde se perde tempo</a><a href="#onde">Onde fazer cada coisa</a><a href="#pipeline">Lab → kit → Unity</a><a href="#processo">Processo recomendado</a><a href="#ja">Unity já esta semana</a><a href="#riscos">Riscos</a><a href="#decisoes">Decisões</a></nav>
+
+<h2 id="curto">0 · Em curto</h2>
+<div class="item"><ul>
+<li><b>O Unity já não é o gargalo.</b> Com Lab decidido + kit + brief, fez ~19 partes do M2 em ~23 h (2–3 dez) e as 7 partes do M3a+M3b em ~9 h, intercaladas. O plano contava 1,5 semanas para o M2.</li>
+<li><b>O gargalo é o design decidido e validado por ti.</b> Desde 3 dez fizeram-se 7 páginas de validação (V1, V1b, V2, V3, V4, V6, V7) e ainda nenhum bloco está validado: o Unity está parado desde as 05:05.</li>
+<li><b>O retrabalho caro vem de duas coisas:</b> construir no Unity enquanto o desenho ainda mudava (out: o cartão seguiu as versões v5 e v6; depois 53 testes em quarentena) e validar depois de construir (a entrada: 4 rondas no Lab em 20 h, 2 construções no Unity).</li>
+<li><b>Percentagem no Lab: depende do tipo.</b> Dados + linhas do Editor 100 %; fluxo 90 %; look na Base 80 %; movimento 60 %; AR, desempenho e dispositivo ~0 % (vão direto para o Unity, em spikes).</li>
+<li><b>Um Lab melhor faz um kit melhor só na lógica, nos dados e nas palavras</b> (passam por exportação automática). O polimento de píxeis não passa: o Unity redesenha tudo em UI Toolkit.</li>
+<li><b>Recomendo:</b> separar cada bloco em <b>motor</b> (dados, regras, serviços, linhas, testes: entra já) e <b>pele</b> (vistas: espera a tua validação Base), no máximo 2 páginas abertas por ti de cada vez, e a sessão de 7 dez como primeiro spike de AR a sério.</li>
+</ul></div>
+
+<h2 id="numeros">1 · O que os números dizem</h2>
+<div class="kpis">
+<div class="kpi"><b>247 · 88</b><span>commits Lab · Unity (20 out–4 dez)</span></div>
+<div class="kpi"><b>31 dias</b><span>Unity sem commits (30 out → 30 nov)</span></div>
+<div class="kpi"><b>~70 min</b><span>intervalo mediano entre partes Unity (dez)</span></div>
+<div class="kpi"><b>~155 min</b><span>intervalo mediano entre rondas Lab (dez)</span></div>
+<div class="kpi"><b>295 min</b><span>tier FULL do Lab (P10.13) · FULL Unity 37–60</span></div>
+<div class="kpi"><b>0</b><span>blocos validados por ti hoje (7 páginas feitas)</span></div>
+</div>
+
+<div class="item">
+<h3>Commits por semana (o tipo dominante de cada commit)</h3>
+<svg class="chart" viewBox="0 0 720 230" role="img" aria-label="Commits por semana: Lab, Unity e kits">
+<g font-size="12" fill="var(--muted)" font-family="Segoe UI,system-ui,sans-serif">
+<line x1="40" y1="190" x2="710" y2="190" stroke="var(--line)"/>
+<line x1="40" y1="140" x2="710" y2="140" stroke="var(--line)" stroke-dasharray="3 4"/>
+<line x1="40" y1="90" x2="710" y2="90" stroke="var(--line)" stroke-dasharray="3 4"/>
+<line x1="40" y1="40" x2="710" y2="40" stroke="var(--line)" stroke-dasharray="3 4"/>
+<text x="32" y="194" text-anchor="end">0</text><text x="32" y="144" text-anchor="end">25</text><text x="32" y="94" text-anchor="end">50</text><text x="32" y="44" text-anchor="end">75</text>
+<!-- scale: 2 px per commit; base y=190 -->
+<!-- W43 --><rect x="62" y="156" width="22" height="34" fill="var(--unity)"/><text x="80" y="212" text-anchor="middle">19–25 out</text><text x="73" y="151" text-anchor="middle">17</text>
+<!-- W44 --><rect x="157" y="148" width="22" height="42" fill="var(--unity)"/><text x="175" y="212" text-anchor="middle">26 out–1 nov</text><text x="168" y="143" text-anchor="middle">21</text>
+<!-- W45 --><rect x="238" y="170" width="22" height="20" fill="var(--lab)"/><text x="270" y="212" text-anchor="middle">2–8 nov</text><text x="249" y="165" text-anchor="middle">10</text>
+<!-- W46 --><rect x="333" y="146" width="22" height="44" fill="var(--lab)"/><text x="365" y="212" text-anchor="middle">9–15 nov</text><text x="344" y="141" text-anchor="middle">22</text>
+<!-- W47 --><rect x="428" y="30" width="22" height="160" fill="var(--lab)"/><text x="460" y="212" text-anchor="middle">16–22 nov</text><text x="439" y="25" text-anchor="middle">80</text>
+<!-- W48 --><rect x="523" y="8" width="22" height="182" fill="var(--lab)"/><text x="555" y="212" text-anchor="middle">23–29 nov</text><text x="534" y="6" text-anchor="middle" dy="0">91</text>
+<!-- W49 --><rect x="606" y="102" width="22" height="88" fill="var(--lab)"/><rect x="630" y="90" width="22" height="100" fill="var(--unity)"/><rect x="654" y="170" width="22" height="20" fill="var(--kit)"/><text x="650" y="212" text-anchor="middle">30 nov–4 dez</text><text x="617" y="97" text-anchor="middle">44</text><text x="641" y="85" text-anchor="middle">50</text><text x="665" y="165" text-anchor="middle">10</text>
+</g></svg>
+<div class="legend"><span><i style="background:var(--lab)"></i>Lab (<code>lab_src</code>)</span><span><i style="background:var(--unity)"></i>Unity (<code>Assets/</code>)</span><span><i style="background:var(--kit)"></i>Kits (_6.8/_6.9/_6.10)</span><span>Guias, briefs, páginas e vozes (561) fora do gráfico</span></div>
+<ul>
+<li>Três fases: <b>Unity a seguir o cartão ainda a mudar</b> (out) → <b>só Lab</b> (nov, 31 dias de Unity parado) → <b>as duas pistas juntas com kits</b> (dez). A terceira é a mais produtiva.</li>
+<li>Em nov, metade dos commits do Lab são vozes renderizadas a seguir a cada ronda (par código + vozes).</li>
+</ul>
+</div>
+
+<div class="item">
+<h3>Retrabalho no Unity por mudança de design depois de construir</h3>
+<div class="tw"><table>
+<tr><th>O quê</th><th>Construído</th><th>Mudou porque</th><th class="n">Custo</th></tr>
+<tr><td>Cartão e navegação (Nav Bar v5, v6, Look Kit, testes re-baseados)</td><td>20–30 out · 38 commits</td><td>Construído sobre versões do cartão ainda abertas (v5, v6); o Lab redesenhou os blocos (22–23 nov). Na M0, 53 testes em quarentena para o restyle (M2b10, M12a)</td><td class="n">~2 semanas, quase todo a refazer</td></tr>
+<tr><td>A entrada (Start, consentimento, Olá, Escolher, câmara)</td><td>M2b1–M2b3 · 3 dez 05–10 h</td><td>L3g repensou a entrada às 16:41 (a tua proposta)</td><td class="n">M2bE: 3 partes, ~2,5 h; 2 960 linhas apagadas</td></tr>
+<tr><td>Sistema de desenho (tema, folha única, kit de componentes, 34 molduras Playful)</td><td>M2.0 a–c · 1 dez</td><td>V6 (vidro escuro, balões) + V7 (superfícies com nome, paleta)</td><td class="n">por vir: ~1–2 rondas Unity <span class="tag">estimativa</span></td></tr>
+<tr><td>Correções da validação depois do Unity (ordem do herói do cartão, folha lateral, Peek)</td><td>M2a3 · 3 dez</td><td>V1 (3 dez 22:30)</td><td class="n">pequeno</td></tr>
+</table></div>
+<ul>
+<li>No M2bE, a maior parte da mudança foi <b>regenerada sozinha</b> (o fixture do Lab exportado e as palavras): refazer custou ~metade da primeira vez. A automação já reduz o preço do retrabalho.</li>
+<li>No Lab, a mesma entrada passou por 4 rondas em ~20 h (L2f, L3d, L3g repensada, L3h); o On tap em 7 rondas (L0, L2b, R3, L3b, L3c, L3e, V2); o sistema de desenho em 3 (L1–L1c) + 6 planeadas (V7a–f).</li>
+</ul>
+</div>
+
+<div class="item">
+<h3>Custo de cada tipo de trabalho</h3>
+<div class="tw"><table>
+<tr><th>Trabalho</th><th>Tempo</th><th>Tokens</th><th>Nota</th></tr>
+<tr><td>Ronda Lab (construir + prints + testes da funcionalidade)</td><td>~2–3 h</td><td>~250 mil (orçamento)</td><td>testes da funcionalidade 5–15 min; FULL do Lab 295 min</td></tr>
+<tr><td>Parte Unity com kit + brief + Lab decidido</td><td>~1–1,5 h</td><td>150–510 mil</td><td>M2a3 p3 509 mil; M3a p1 parou a 384 mil</td></tr>
+<tr><td>CORE Unity</td><td>~10,5 min</td><td>—</td><td>~24 CORE em 30 nov–3 dez (antes da cadência 4–5) ≈ <b>4 h</b></td></tr>
+<tr><td>FULL Unity</td><td>37–60 min</td><td>—</td><td>8 FULL em 30 nov–4 dez ≈ <b>6,6 h</b> (quase todos à noite)</td></tr>
+<tr><td>EditMode completo</td><td>7 → 11 → 8,5 min</td><td>—</td><td>cresceu com o M3; T2/T3 baixaram; Unity aberto &gt; 12 h fica 2× mais lento</td></tr>
+<tr><td>Kit (regras C# fora do Unity)</td><td>~1 ronda</td><td>—</td><td>M2: 160 testes; M3: 112 testes / 298 mutações; Guia: 60 testes. Os kits K3–K5 acharam 21 falhas no Lab (F1–F21)</td></tr>
+</table></div>
+<ul><li>Perdas do Unity fora do código: janelas modais que bloqueiam testes, o "salto" do <code>get_test_job</code>, jobs órfãos, dois congelamentos do PC com dois testes pesados ao mesmo tempo, um lock apagado por outra pista.</li></ul>
+</div>
+
+<h2 id="perdas">2 · Onde se perde tempo hoje</h2>
+<div class="item"><div class="tw"><table>
+<tr><th>Causa</th><th>Evidência</th><th>Peso</th><th>Correção</th></tr>
+<tr><td><b>Validação depois de construir</b></td><td>As páginas V1–V4 chegaram depois do M2/M3 construído; a regra "2 blocos validados" nasceu a 3 dez à noite por isto</td><td>alto</td><td>motor/pele; a pele só depois da tua validação Base</td></tr>
+<tr><td><b>Unity parado</b></td><td>31 dias em nov; hoje desde as 05:05; nada validado</td><td>alto</td><td>blocos técnicos sem validação tua; motor entra cedo</td></tr>
+<tr><td><b>Fila de validação tua</b></td><td>7 páginas feitas em 2 dias, várias com 5–10 decisões; nenhuma fechada</td><td>alto</td><td>no máximo 2 abertas, pela ordem da fila Unity; decisões com predefinição</td></tr>
+<tr><td><b>Desenho a mudar depois de "decidido"</b></td><td>entrada 4×, On tap 7×, sistema de desenho 2×</td><td>médio</td><td>decidir de cima para baixo (V7: espécimes de ecrã inteiro) antes de peças soltas</td></tr>
+<tr><td><b>Polimento no Lab que o Unity refaz</b></td><td>fase 80→100 % (29–30 nov, 6 rondas); matriz completa em cada ronda até 4 dez; o Unity volta a percorrer todas as variantes</td><td>médio</td><td>já corrigido em parte (Fases 1 e 2); falta cortar a Fase 2 ao que muda o layout</td></tr>
+<tr><td><b>Testes a mais no Unity</b></td><td>~24 CORE em 3 dias (~4 h); EditMode 6 → 11 min</td><td>médio</td><td>já corrigido (CORE a cada 4–5, T2/T3); manter o teto</td></tr>
+<tr><td><b>Regras de nível a contradizer-se</b></td><td><code>__Architect_Todo.md</code> ainda diz "Lab a 100 %"; memória diz "80 %" e "pronto quando decidido"</td><td>baixo</td><td>uma só tabela de níveis (secção 3)</td></tr>
+<tr><td><b>Riscos do dispositivo por medir</b></td><td>a sessão de 3 dez não aconteceu; tracking, desempenho e contraste ainda imaginados</td><td>alto (risco)</td><td>7 dez = spike de AR com checklist fechada</td></tr>
+</table></div></div>
+
+<h2 id="onde">3 · Onde fazer cada tipo de trabalho, e a que nível</h2>
+<div class="item"><div class="tw"><table>
+<tr><th>Tipo</th><th class="n">Lab</th><th>O que o Lab prova</th><th>Direto no Unity</th></tr>
+<tr><td>Dados e linhas do Editor</td><td class="n">100 %</td><td>registos, a casa de cada campo, linhas no nó certo, cliques; <code>EditorIndex.json</code></td><td>drawers à medida, migrações de versão</td></tr>
+<tr><td>Fluxo e UX</td><td class="n">90 %</td><td>todos os ecrãs, estados (vazio, a carregar, falhou, offline, recusado), entradas e saídas</td><td>o tempo real dos toques, gestos no dispositivo</td></tr>
+<tr><td>Look (design visual)</td><td class="n">80 % Base</td><td>um print aprovado por look na Base; superfícies e componentes com nome</td><td>as variantes de texto S/L, PT, escuro (o Unity já as percorre); o acabamento de píxel</td></tr>
+<tr><td>Layout em tablet / deitado</td><td class="n">70 %</td><td>só os ecrãs cujo layout muda (folha lateral, rail, colunas)</td><td>margens finas, escala de letra do Android</td></tr>
+<tr><td>Movimento e efeitos</td><td class="n">60 %</td><td>presets com nome + 1 demo; caminho Unity nomeado</td><td>afinação, custo por frame, haptics, som no tablet</td></tr>
+<tr><td>Regras puras e lógica</td><td class="n">100 % no kit</td><td>a função do Lab é a fonte; os exportadores escrevem os valores esperados</td><td>só o "host" (ligar a regra ao runtime)</td></tr>
+<tr><td>AR, tracking, câmara, sensores</td><td class="n">~10 %</td><td>só os estados e o caminho sem AR, como fluxo</td><td><b>tudo</b>: spike no tablet e na parede impressa</td></tr>
+<tr><td>Desempenho, memória, tamanho</td><td class="n">0 %</td><td>nada (regra: "isto é protótipo")</td><td><b>tudo</b>: orçamentos medidos no tablet</td></tr>
+<tr><td>Média</td><td class="n">30 %</td><td>rascunhos baratos para escolher o efeito</td><td>finais, Addressables, vídeo, compressão</td></tr>
+<tr><td>Palavras</td><td class="n">100 %</td><td>EN + PT (tu), Expert + Fun; CSV é a fonte</td><td>nada (o importador regenera)</td></tr>
+<tr><td>Testes</td><td class="n">só decisões</td><td>lógica + caminho crítico; os valores para o kit</td><td>regressão, píxeis, foco, PlayMode, guardas</td></tr>
+</table></div>
+<ul>
+<li><b>Resposta à tua pergunta:</b> nem "só uma ronda de design no Lab e o resto no Unity", nem "tudo no Lab": <b>depende do tipo</b>, pela tabela acima.</li>
+<li>Iterar desenho no Unity custou caro em out (cada versão nova do cartão partiu testes e obrigou a re-basear fixtures); o Lab dá-te um link para carregar no tablet em segundos.</li>
+<li>Acima de "decidido" o Lab rende pouco: o Unity redesenha a UI (sem desfoque, sem box-shadow, sem em) e volta a percorrer as variantes.</li>
+</ul></div>
+
+<h2 id="pipeline">4 · O caminho Lab → kit → Unity</h2>
+<div class="item">
+<h3>Já passa sozinho</h3>
+<div class="tw"><table>
+<tr><th>O quê</th><th>Como</th><th>Prova</th></tr>
+<tr><td>Palavras</td><td><code>ui_words.csv</code> → importador → 15 ficheiros por domínio</td><td>1 828 palavras; re-importar após cada commit do Lab</td></tr>
+<tr><td>Tema (tokens)</td><td><code>export_lab_theme.js</code> → <code>LabThemeFixture</code> → <code>ThemeAsset</code> → <code>ThemeUssGenerator</code> → uma folha USS</td><td>2 069 valores iguais, 0 diferentes</td></tr>
+<tr><td>Ícones</td><td><code>UI_ICONS</code> do Lab → <code>UiIcons.cs</code> (Painter2D)</td><td>90 ícones</td></tr>
+<tr><td>Árvore do Editor</td><td><code>EditorIndex.json</code> → shell + drawers genéricos (escolha, célula, referência, passiva, lista)</td><td>linhas sem código à mão</td></tr>
+<tr><td>Regras puras</td><td><code>export_lab_*.js</code> correm as funções do Lab → <code>*Expected.cs</code></td><td>M2bE regenerou 4 964 linhas do fixture sozinho</td></tr>
+<tr><td>Vozes</td><td>voicebench → packs Addressables (DeviceBuild)</td><td>~2 800 linhas</td></tr>
+</table></div>
+<h3>Pode passar sozinho</h3>
+<div class="tw"><table>
+<tr><th>Automação</th><th>Poupa</th><th class="n">Prioridade</th></tr>
+<tr><td><b>Superfícies com nome (V7) → <code>SurfaceStyle</code> no ThemeAsset + <code>.ts-surface-*</code></b>, no mesmo gerador</td><td>~1 ronda Unity no V7 e cada mudança futura de pele sem trabalho à mão <span class="tag">estimativa</span></td><td class="n">1</td></tr>
+<tr><td><b>Paridade de espécimes:</b> o mesmo ecrã capturado no Lab e no Unity e comparado sozinho (já se mede IoU nas máscaras)</td><td>a comparação a olho de cada ecrã (~20–30 min) e apanha deriva <span class="tag">estimativa</span></td><td class="n">2</td></tr>
+<tr><td><b>Predefinições <code>app/*.json</code></b> (screens, policy, profiles, design) exportadas do <code>D.*</code> do Lab + teste de paridade</td><td>os "pinned defaults" vermelhos (M2.0b: 4) e valores copiados à mão</td><td class="n">3</td></tr>
+<tr><td><b>Molduras e balões Playful</b>: SVG do Lab → 9-slice / VectorImage por script</td><td>redesenhar 34 molduras de cada vez que o look muda <span class="tag">estimativa</span> ~0,5–1 ronda</td><td class="n">4</td></tr>
+<tr><td>Presets de movimento (<code>services/motion.*</code>) → tabela do <code>UiMotion</code></td><td>pequeno; evita deriva</td><td class="n">5</td></tr>
+<tr><td>Cenas da consola do Lab → lista de cenas do scenario runner</td><td>escrever os estados de teste duas vezes</td><td class="n">6</td></tr>
+<tr><td>Não automatizar: DOM/CSS → UXML</td><td>—</td><td class="n">não</td></tr>
+</table></div>
+<ul><li>Regra de ouro: <b>o Lab é a fonte de dados, palavras, tokens, ícones e regras</b>; o Unity regenera. Assim, uma mudança tardia no Lab custa uma regeneração, não um rebuild.</li></ul>
+</div>
+
+<h2 id="processo">5 · Processo recomendado (regras)</h2>
+<div class="item"><ol>
+<li><b>Motor e pele.</b> Cada bloco Unity parte-se em motor (dados, regras do kit, serviços, linhas do Editor, testes) e pele (vistas).</li>
+<li><b>O motor entra quando os dados e as linhas estão decididos</b> (validação técnica minha); <b>a pele só depois de validares a Base</b>.</li>
+<li><b>Blocos técnicos sem página para ti</b>: AR, serviços, rede, exportação, voz, inquéritos, testes. Basta a minha revisão.</li>
+<li><b>"2 blocos à frente" conta-se em separado</b>: 2 motores prontos + 2 peles validadas.</li>
+<li><b>No máximo 2 páginas abertas por ti</b>, pela ordem da fila Unity; cada decisão com predefinição; o resto espera.</li>
+<li><b>Lab · Fase 1 Base</b> = fluxo 90 % + dados/linhas 100 % + look 80 % numa só ronda por domínio.</li>
+<li><b>Lab · Fase 2</b> só para ecrãs cujo layout muda (tablet, deitado) e superfícies novas no escuro; texto S/L, PT e Fun por verificação automática (cortes, contraste), sem prints para ti.</li>
+<li><b>Kit para cada regra pura</b>, com os valores do Lab exportados; o kit fica 1 bloco à frente.</li>
+<li><b>O Unity constrói a partir do gerado</b> (tokens, superfícies, palavras, ícones, índice, fixtures); nunca copia valores à mão.</li>
+<li><b>Perguntas de dispositivo = spikes Unity cedo</b>, na sessão de tablet seguinte; nunca no Lab.</li>
+<li><b>Fluxos repensados</b> (como a entrada) vão para o Lab antes de qualquer brief Unity; uma ideia nova a meio de um bloco entra na fila do Lab, não no bloco.</li>
+<li><b>Uma tabela de níveis</b> (secção 3) substitui "100 %", "80 %" e "pronto quando decidido" nos guias.</li>
+</ol></div>
+
+<h2 id="ja">6 · Pôr o Unity a andar já (sem esperar pelo separador App)</h2>
+<div class="item">
+<div class="tw"><table>
+<tr><th>Quando</th><th>Unity (uma pista)</th><th>Precisa de ti?</th></tr>
+<tr><td>sex 4 – sáb 5</td><td><b>Ronda de preparação do tablet</b>: juntar no painel de desenvolvimento o spike de tracking (relocalizar entre zonas, deriva ao longo de 3,6 m), o tempo por frame com cartão e On tap abertos, a captura de píxeis atrás das etiquetas (contraste), o spike de média (M2a5), a exportação da sessão (M2a1b)</td><td>técnico</td></tr>
+<tr><td>sáb 5</td><td><b>M3c motor · a sessão AR e a parede sem AR</b>: a máquina de estados do kit (<code>ArSessionRule</code>), o host sobre o ARSession, o regresso; a pele (ponto de estado, avisos) usa a de hoje até validares o V1</td><td>técnico (pele: V1)</td></tr>
+<tr><td>dom 6 (noite)</td><td><b>Um DeviceBuild</b> com tudo acima</td><td>—</td></tr>
+<tr><td>seg 7</td><td><b>Sessão no tablet</b>: tracking na impressão, 4 formatos, escala de letra, frame time, contraste ao sol e à sombra, LOD dos marcadores</td><td>sim (45 min)</td></tr>
+<tr><td>7–11 dez</td><td><b>Motores sem pele</b>, pela ordem do piloto: M3h diretor da Vida da parede (lógica + guarda de frame) · M3k zonas, regiões e relatório de prontidão · M4 lógica do tempo (kit WallTime) · M5 serviço de voz (gravada → Azure ao vivo → legendas) e o pedido do Ask · M13 motor de inquéritos (SUS, UEQ-S, gravar ao responder)</td><td>técnico</td></tr>
+<tr><td>em paralelo (sem Unity)</td><td>kits puxados para a frente: Guia 2a/2b (era 18 dez), Feedback (era 9 jan), Percursos + Procurar (era 5 jan)</td><td>não</td></tr>
+<tr><td>Lab, em paralelo</td><td>V7a (fundações) → V7c (Premium) → V7d (Playful = balões); V7b, V7e e V7f depois, ao lado do Unity</td><td>sim: só V7 bloco 0 + V1</td></tr>
+</table></div>
+<ul>
+<li>Peles que esperam pelo V7: M2b4–M2b6 (barra, cartão nos formatos, Definições, Explorar), M3d–M3g (On tap). Construí-las já com as 34 molduras de hoje = refazer depois.</li>
+<li>M3i (marcadores na parede real) espera pela sessão de 7 dez: as distâncias vêm da caminhada.</li>
+<li>Capacidade: faltam ~50–55 partes até ao piloto <span class="tag">estimativa</span>. Ao ritmo medido com o Unity alimentado (~8 partes/dia) são ~7 dias; a 3/dia, ~18 dias. Os ~25 dias úteis até 15 jan chegam <b>se</b> o design validado chegar a ~2,5 blocos por semana.</li>
+</ul>
+</div>
+
+<h2 id="riscos">7 · Riscos de cada opção</h2>
+<div class="item"><div class="tw"><table>
+<tr><th>Opção</th><th>Ganha</th><th>Risco</th></tr>
+<tr><td><b>A · Tudo no Lab a 100 %</b></td><td>menos surpresas no Unity</td><td>Unity parado (como em nov); polimento refeito; FULL do Lab de 5 h; o desenho continua a mudar no Lab</td></tr>
+<tr><td><b>B · Uma ronda de design no Lab, o resto no Unity</b></td><td>menos uma pista</td><td>iterar design no Unity é lento e parte testes (out); perdes o link instantâneo para validar; os kits perdem a fonte dos valores</td></tr>
+<tr><td><b>C · Depende do tipo + motor/pele</b> (recomendado)</td><td>Unity sempre ocupado; retrabalho só na pele; validação tua mais curta</td><td>disciplina na fronteira motor/pele (uma vista entra no motor); mitigação: o motor nunca desenha, só o kit de componentes</td></tr>
+<tr><td>Construir peles antes do V7</td><td>avança M2b4–6 e M3d–g já</td><td>refazer ~2 blocos de vistas quando as superfícies mudarem</td></tr>
+<tr><td>Saltar a sessão de 7 dez</td><td>—</td><td class="risk">o tracking na impressão continua por provar a 7 semanas do piloto; o plano B (QR / foto por secção) precisa de tempo</td></tr>
+</table></div></div>
+
+<h2 id="decisoes">8 · Decisões</h2>
+<div class="item">
+<div class="dec"><b>1 · Motor e pele em cada bloco Unity?</b> Recomendo: sim; o motor entra com dados + linhas decididos.</div>
+<div class="dec"><b>2 · Blocos técnicos sem página tua?</b> Recomendo: sim (AR, serviços, voz, inquéritos, testes).</div>
+<div class="dec"><b>3 · No máximo 2 páginas de validação abertas?</b> Recomendo: sim; hoje primeiro V7 bloco 0 e V1 (AR e parede); V2–V4 e V6 depois, pela fila.</div>
+<div class="dec"><b>4 · A tabela de níveis da secção 3 passa a ser a regra?</b> Recomendo: sim; substitui "100 %" / "80 %" / "pronto quando decidido".</div>
+<div class="dec"><b>5 · Fase 2 do Lab só para layouts que mudam?</b> Recomendo: sim; texto, PT e Fun por verificação automática.</div>
+<div class="dec"><b>6 · Esta semana no Unity:</b> preparação do tablet → M3c motor → DeviceBuild domingo → motores M3h, M3k, M4, M5 voz/Ask, M13. Recomendo: sim.</div>
+<div class="dec"><b>7 · Primeira automação nova:</b> superfícies V7 no gerador do tema, depois a paridade de espécimes. Recomendo: sim, dentro do bloco Unity do V7.</div>
+<div class="dec"><b>8 · Peles M2b4–6 e On tap só depois do V7d?</b> Recomendo: sim; antes disso refaz-se.</div>
+</div>
+
+<p class="u">Fontes: <code>git log</code> (20 out–4 dez, classificado pelas linhas mudadas: <code>lab_src</code> vs <code>TileStories/Assets</code> vs kits); <code>__night_diary.md</code>; <code>_6.0</code> §4.3, §5; <code>_6.15</code> M2b/M3 briefs; kits _6.8, _6.9, _6.10, _6.13 (README); <code>v7_design_system.html</code>; skills lab-round, kit-making, unity-test-run; memória (80 %, pronto quando decidido, Lab à frente, 2 blocos validados, duas fases).</p>
+</div></body></html>
