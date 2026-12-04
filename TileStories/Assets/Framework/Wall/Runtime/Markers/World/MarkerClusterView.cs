@@ -336,9 +336,32 @@ namespace TileStories.Wall
 
         // --- visibility (shared CanvasGroup soft-transition, identical to MarkerView) ---
 
+        // LOD's last answer (SetVisible); what shows is it and its members' AR session content channel
+        private bool _lodVisible = true;
+        // Where the running fade heads
+        private bool _fadeTarget;
+        private float _fadeEndsAt;
+
+        // Its members' wall content is shown (the AR session's channel, MarkerView.ContentShown): a lost wall's clusters fade with it
+        public bool ContentShown
+        {
+            get
+            {
+                if (_members != null)
+                    foreach (var m in _members)
+                        if (m != null) return m.ContentShown;
+                return true;
+            }
+        }
+
+        // Follow the members' content channel now (WallArSessionHost, after it changed theirs)
+        public void RefreshContent(float fadeDuration) => SetVisible(_lodVisible, fadeDuration);
+
         // Instantly toggle cluster visibility via the shared CanvasGroup.
         public void SetVisible(bool visible)
         {
+            _lodVisible = visible;
+            visible = visible && ContentShown;
             EnsureWiring();
             if (_canvasGroup == null) return;
             if (_fadeCoroutine != null)
@@ -354,16 +377,22 @@ namespace TileStories.Wall
         // Fade cluster visibility over fadeDuration (spec §4 step 6 / §7).
         public void SetVisible(bool visible, float fadeDuration)
         {
-            if (!Application.isPlaying || fadeDuration <= 0f)
+            if (!Application.isPlaying || fadeDuration <= 0f || !isActiveAndEnabled)
             {
                 SetVisible(visible);
                 return;
             }
+            _lodVisible = visible;
             EnsureWiring();
             if (_canvasGroup == null) return;
+            bool target = visible && ContentShown;
+            // - a fade already heading there keeps going (LOD re-asks every evaluation)
+            if (_fadeCoroutine != null && isActiveAndEnabled && Time.unscaledTime < _fadeEndsAt && _fadeTarget == target) return;
             if (_fadeCoroutine != null)
                 StopCoroutine(_fadeCoroutine);
-            _fadeCoroutine = StartCoroutine(FadeCoroutine(visible, fadeDuration));
+            _fadeEndsAt = Time.unscaledTime + fadeDuration;
+            _fadeTarget = target;
+            _fadeCoroutine = StartCoroutine(FadeCoroutine(target, fadeDuration));
         }
 
         // Crossfade CanvasGroup alpha from current to target; flip interaction flags at

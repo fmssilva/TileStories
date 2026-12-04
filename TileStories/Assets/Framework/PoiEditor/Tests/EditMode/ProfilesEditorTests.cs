@@ -144,8 +144,9 @@ namespace TileStories.Editor.Tests
             var shownAs = _rows.Single(r => r.Id == "app.profiles.depth.shown-as");
             Assert.AreEqual(("planned", "Shown as  --  planned, M2a3"), (shownAs.Family, shownAs.Label), "the words rows are dimmed with their block");
             Assert.AreEqual(ProfileRows.TellsLine(), _rows.Single(r => r.Id == "app.profiles.depth.tells").Value);
-            var style = _rows.Single(r => r.Id == "app.profiles.the-visitor-s-defaults.style-mode");
-            Assert.AreEqual("ref", style.Family);
+            // - the theme and the mode a visitor starts on are the two rows themselves (V7a), no reference
+            foreach (string start in new[] { "app.design-system.the-style-and-the-mode-a-new-visitor-starts-on", "app.design-system.looks.mode-a-visitor-starts-on" })
+                Assert.AreEqual("choice", _rows.Single(r => r.Id == start).Family, start + ": its own row in 1.1");
             Assert.AreEqual("ref", _rows.Single(r => r.Id == "app.profiles.the-visitor-s-defaults.language").Family);
         }
 

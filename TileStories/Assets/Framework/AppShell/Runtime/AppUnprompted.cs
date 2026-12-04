@@ -17,6 +17,7 @@ namespace TileStories.AppShell
             var things = new UnpromptedRegistry();
             ServicesRegistrations.Register(things);
             AppShellRegistrations.Register(things);
+            TileStories.Wall.WallRegistrations.Register(things);
             return things;
         }
 

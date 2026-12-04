@@ -48,6 +48,8 @@ namespace TileStories.AppShell
         // The launch's state (the tests read the run and the consent)
         public static AppFlowState State => _state;
         public static AppScreensHost Host => _host;
+        // The wall scene's session (null before a wall scene loads)
+        public static WallSession Wall => _wall;
 
         // The framework's stock tile picture (Start's picture when the wall names none)
         public const string StockPicture = "TileStories/CardMedia/pictures/azulejo_blue";
@@ -141,6 +143,7 @@ namespace TileStories.AppShell
             if (_host == null) return;
             _wall = session;
             _host.UseWall(session);
+            FollowNoAr(session);
             var router = AppScreens.Router;
             StartAr(AppLaunch.Preset == LaunchPreset.Wall || CameraAccess.Port.State == CameraPermission.Allowed);
             if (_launched || AppLaunch.Preset == LaunchPreset.Wall)
@@ -190,6 +193,8 @@ namespace TileStories.AppShell
             WriteMemory(store, _state.Visitor);
             Flush();
             StartArWhenAllowed();
+            // - the wall's settings are read: a phone without AR takes its home by them
+            OnNoArChanged();
         }
 
         // The wall's AR session starts only once the camera is allowed (ARFoundation asks the phone when its session starts; the scene
@@ -200,7 +205,35 @@ namespace TileStories.AppShell
         {
             if (!now) return;
             var session = Object.FindFirstObjectByType<UnityEngine.XR.ARFoundation.ARSession>(FindObjectsInactive.Include);
-            if (session != null && !session.enabled) session.enabled = true;
+            if (session == null || session.enabled) return;
+            session.enabled = true;
+            // - the wall's AR session host times the first lock from here
+            if (_wall != null) WallArSessionHost.Of(_wall).SessionStarted();
+        }
+
+        // A phone without AR (the wall's AR session host says so: its tracker, or the dev stand-in): App > 1.3.4 > A phone without AR
+        // decides; The flat wall (the wall's photo, its markers, pan and zoom) or Explore (the list is home, as with no camera)
+        private static void FollowNoAr(WallSession session)
+        {
+            var ar = WallArSessionHost.Of(session);
+            ar.NoArChanged -= OnNoArChanged;
+            ar.NoArChanged += OnNoArChanged;
+            OnNoArChanged();
+        }
+
+        private static void OnNoArChanged()
+        {
+            var ar = _wall != null ? WallArSessionHost.Of(_wall) : null;
+            if (ar == null) return;
+            if (_config != null) _config.NoAr = ar.NoAr;
+            var main = Settings.main ?? new MainScreenSettings();
+            bool flat = AppFlowRule.FlatWall(new AppFlowConfig { NoAr = ar.NoAr, Main = main });
+            ar.ShowFlat(flat, flat ? Picture() : null);
+            var router = AppScreens.Router;
+            if (router == null) return;
+            if (ar.NoAr && !flat && router.View == RouterRule.Main) router.Go(RouterRule.Explore, RouterRule.Closed, true);
+            else if (!ar.NoAr && router.View == RouterRule.Explore && _state != null && _config != null && _state.Pages == null
+                && AppFlowRule.CameraOn(_state, _config) && main.noAR == "explore") router.Go(RouterRule.Main, RouterRule.Closed, true);
         }
 
         // The wall scene's AR session (null when the scene has none) and whether it runs now (a test's proof that it waited for the Allow)

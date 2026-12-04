@@ -50,7 +50,7 @@ namespace TileStories.Editor
             return table == null ? null : ThemeCellRule.KnobsOf(table).FirstOrDefault(k => "D." + k.Path == row.Data);
         }
 
-        // A knob's row name in the index ("cards" -> "Block cards"); its key when the index has no row for it
+        // A knob's row name in the index ("roundness" -> "Roundness"); its key when the index has no row for it
         public static string KnobRowName(string knob)
         {
             string data = "D.app.theme." + knob;
@@ -74,7 +74,7 @@ namespace TileStories.Editor
         private static IReadOnlyList<EditorIndex.Option> KnobOptions(EditorPartContext ctx, EditorIndex.Row row) =>
             (KnobOf(row)?.Options ?? new List<string>()).Select(o => new EditorIndex.Option(o, Name(o))).ToList();
 
-        // ---- 1.2.1 Looks ----
+        // ---- 1.2.1 Tokens ----
 
         [EditorRow("app.design-system.looks.styles")]
         private static void DrawStyles(EditorPartContext ctx, EditorIndex.Row row)
@@ -107,7 +107,6 @@ namespace TileStories.Editor
 
         [EditorRow("app.design-system.looks.accent")]
         [EditorRow("app.design-system.looks.roundness")]
-        [EditorRow("app.design-system.looks.block-cards")]
         [EditorRow("app.design-system.looks.density")]
         [EditorRow("app.design-system.looks.control-edges")]
         [EditorRow("app.design-system.looks.focus-ring")]
@@ -117,7 +116,6 @@ namespace TileStories.Editor
         [EditorRow("app.design-system.looks.motif")]
         [EditorRow("app.design-system.looks.buttons")]
         [EditorRow("app.design-system.looks.wobble")]
-        [EditorRow("app.design-system.looks.glass")]
         [EditorRow("app.design-system.looks.motion-level")]
         private static void DrawKnob(EditorPartContext ctx, EditorIndex.Row row)
         {

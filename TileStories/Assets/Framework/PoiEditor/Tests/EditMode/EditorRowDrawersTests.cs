@@ -26,7 +26,7 @@ namespace TileStories.Editor.Tests
     public class EditorRowDrawersTests
     {
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;
-        private static readonly string[] OpenParts = { "ap:look", "ap:motion", "ap:type", "ap:frames", "ap:fonts", "ap:icons", "ap:surf", "ap:comp", "pol:perf", "p:x" };
+        private static readonly string[] OpenParts = { "ap:look", "ap:motion", "ap:type", "ap:frames", "ap:fonts", "ap:icons", "ap:surf", "ap:comp", "ap:defaults", "ap:fxdef", "pol:perf", "p:x" };
 
         private PoiEditorWindowHost _window;
         // Each row drawn on the last repaint, in order: id -> (family, label, help, value)
@@ -105,21 +105,21 @@ namespace TileStories.Editor.Tests
         public IEnumerator Looks_DrawsTheIndexsRows_InItsOrder_WithItsNamesAndHelp_AndNoSlider()
         {
             yield return OpenApp(TestWall.Load());
-            Assert.AreEqual("Looks", _foldouts["ap:look"], "the part's foldout is named by the index");
+            Assert.AreEqual("Tokens", _foldouts["ap:look"], "the part's foldout is named by the index");
             var rows = Node("1.2.1").RowsOf("ap:look").ToList();
-            Assert.AreEqual(19, rows.Count, "precondition: Styles, Style, Mode, Bright light, 14 knobs, Formats");
+            Assert.AreEqual(14, rows.Count, "precondition: Styles, Bright light, 11 knobs, Formats");
             // - Styles is its own view (a foldout); every other row goes through a family drawer or the dimmed line
-            Assert.AreEqual("Styles (" + Table.Styles.Count + ")", _foldouts["ap:look/" + rows[0].Id]);
+            Assert.AreEqual(rows[0].Name + " (" + Table.Styles.Count + ")", _foldouts["ap:look/" + rows[0].Id]);
             var drawn = _drawn.Where(d => rows.Any(r => r.Id == d.Id)).ToList();
             CollectionAssert.AreEqual(rows.Skip(1).Select(r => r.Id), drawn.Select(d => d.Id), "the index's order");
-            foreach (var row in rows.Skip(1).Take(17))
+            foreach (var row in rows.Skip(1).Take(12))
             {
                 var d = drawn.Single(x => x.Id == row.Id);
                 Assert.AreEqual((row.Name, row.Help, "choice"), (d.Label, d.Help, d.Family), row.Id + ": the index's name and (i)");
             }
-            Assert.AreEqual(("passive", rows[18].Name, DesignRows.FormatsLine(Table)), (drawn[17].Family, drawn[17].Label, drawn[17].Value),
+            Assert.AreEqual(("passive", rows[13].Name, DesignRows.FormatsLine(Table)), (drawn[12].Family, drawn[12].Label, drawn[12].Value),
                 "the Formats line is read only: the theme's four formats, each with its column and type factor");
-            StringAssert.Contains("Tablet, portrait (column 640px, type 1.4)", drawn[17].Value);
+            StringAssert.Contains("Tablet, portrait (column 640px, type 1.4)", drawn[12].Value);
             Assert.IsFalse(drawn.Any(d => d.Family == "number"), "1.2.1 draws no slider");
 
             var perf = _drawn.Where(d => Node("1.5").RowsOf("pol:perf").SelectMany(g => g.Rows).Any(r => r.Id == d.Id)).ToList();
@@ -135,8 +135,9 @@ namespace TileStories.Editor.Tests
         {
             yield return OpenApp(TestWall.Load());
             var dims = FillEveryKnob();
-            var knobRows = Node("1.2.1").RowsOf("ap:look").Where(r => r.HasCell).ToList();
-            Assert.AreEqual(14, knobRows.Count, "precondition: the 14 knob rows");
+            // - 1.2.1's eleven knobs and 1.2.9's Motion level
+            var knobRows = Node("1.2.1").RowsOf("ap:look").Concat(Node("1.2.9").RowsOf("ap:fxdef")).Where(r => r.HasCell).ToList();
+            Assert.AreEqual(12, knobRows.Count, "precondition: the 12 knob rows");
             int cells = 0;
             foreach (var at in dims.Combos(new[] { ScopeDimension.Style, ScopeDimension.Mode }))
             {
@@ -320,7 +321,7 @@ namespace TileStories.Editor.Tests
                 Assert.IsFalse(EditorPartRegistry.Drawers.ContainsKey(part), part + ": no hand drawer, drawn from its rows");
             var primitives = DrawnOrder(Node("1.2.3")).ToList();
             var components = DrawnOrder(Node("1.2.4")).ToList();
-            Assert.AreEqual((8, 7), (primitives.Count, components.Count), "precondition: 1.2.3's eight rows, 1.2.4's seven lines (the list stands for its nested row)");
+            Assert.AreEqual((7, 7), (primitives.Count, components.Count), "precondition: 1.2.3's seven rows, 1.2.4's seven lines (the list stands for its nested row)");
             foreach (var (node, rows) in new[] { (Node("1.2.3"), primitives), (Node("1.2.4"), components) })
             {
                 var drawn = _drawn.Where(d => rows.Any(r => r.Id == d.Id)).ToList();

@@ -1282,7 +1282,7 @@
          "field": "app.design:theme.style",
          "source": "ThemeTable.Styles",
          "cell": "none",
-         "default": "premium"
+         "default": ""
         },
         {
          "id": "app.design-system.looks.mode-a-visitor-starts-on",
@@ -3620,11 +3620,24 @@
          "name": "Hint when the wall is out of view",
          "kind": "row",
          "status": "decided",
-         "data": "D.app.main",
+         "data": "D.app.main.hints.tracking",
          "part": "ap:main",
          "help": "The AR session's words under the search when the wall is out of view: pointed away, too dark, moving fast, too far, lost, and after a few seconds finding the wall or finding it again. Off: the scan frame's corners and the mini-map only; the camera off and the flat wall's mark always show.",
          "owner": "wall",
-         "block": "M3"
+         "block": "M3c",
+         "options": [
+          {
+           "key": true,
+           "name": "On"
+          },
+          {
+           "key": false,
+           "name": "Off"
+          }
+         ],
+         "cell": "none",
+         "default": true,
+         "field": "app.screens:main.hints.tracking"
         },
         {
          "id": "app.screens.main-ar-screen.the-ar-states",
@@ -3648,7 +3661,7 @@
          "part": "ap:main",
          "help": "A phone that cannot run AR (or a visitor who prefers not to) opens on The flat wall (the wall's flat copy, moved by a finger, every marker, card, tour and story as offline; a small mark says so) or Explore (the list, as with no camera).",
          "owner": "wall",
-         "block": "M3",
+         "block": "M3c",
          "options": [
           {
            "key": "flat",

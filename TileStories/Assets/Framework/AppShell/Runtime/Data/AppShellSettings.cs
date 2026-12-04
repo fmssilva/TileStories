@@ -111,5 +111,14 @@ namespace TileStories.Data
         public string noAR = "flat";
         // the camera not on (Continue without camera, or refused): "flat" (the wall's photo with a mark, the default) · "explore" (the list is home)
         public string noCam = "flat";
+        // App › 1.3.4 › Hint when the wall is out of view (the Lab's D.app.main.hints)
+        public MainHintSettings hints = new MainHintSettings();
+    }
+
+    // The main screen's hints: the AR session's words when the wall is out of view (On: lost, finding it again, limited; Off: none)
+    [Serializable]
+    public class MainHintSettings
+    {
+        public bool tracking = true;
     }
 }

@@ -46,7 +46,7 @@ namespace TileStories.Editor.Tests
                 .Select(t => "tab " + t.Number + " " + t.Name + ": stored " + t.Shown + ", the registries say " + EditorShownRule.Of(index, t, drawn)));
             CollectionAssert.IsEmpty(wrong, "run render_index.py: its `shown` follows the sources");
             Assert.GreaterOrEqual(index.AllNodes().Count(n => n.Shown == "built"), 10, "precondition: built nodes were compared");
-            foreach (string number in new[] { "1.2.1", "1.2.2", "1.2.3", "1.2.4", "1.2.5" })
+            foreach (string number in new[] { "1.2.1", "1.2.3", "1.2.4", "1.2.5" })
                 Assert.AreEqual("built", index.AllNodes().Single(n => n.Number == number).Shown, number + " reads built");
             Assert.AreEqual("built (part)", index.AllNodes().Single(n => n.Number == "1.5").Shown, "1.5 reads built (part)");
             Assert.IsTrue(index.TabOf("publish").Nodes.All(n => n.Shown == "planned"), "tab 9's nodes read planned");

@@ -36,9 +36,23 @@ namespace TileStories.Wall
             foreach (var family in ConfigFamilies) families.Add(family);
         }
 
-        // place tap: the visitor tapped a place's marker (MarkerSelectable)
-        public static void Register(MetricEventList events) =>
+        // place tap: the visitor tapped a place's marker (MarkerSelectable); ar state: the AR session's state changed (WallArSession: what =
+        // the state, the first lock's line ms = the time to it; "flat" for the flat wall)
+        public static void Register(MetricEventList events)
+        {
             events.Register(new MetricEventDecl("place", new[] { "tap" }, "M2a", "what = the place's id", Owner));
+            events.Register(new MetricEventDecl(WallArSession.MetricFeature, new[] { WallArSession.MetricEv }, "M3",
+                "what = the session's state (localising, tracking, limited, lost, relocalising, background, flat); the first lock: ms", Owner));
+        }
+
+        // What Wall shows unasked (App > 1.5 > What plays at once > Unprompted things): the main AR screen's hint (record main.hint,
+        // the Lab's screen/main.js; drawn by AppShell's MainHintView in the system notices' dock)
+        public static void Register(UnpromptedRegistry things) =>
+            things.Register(new UnpromptedDecl(MainHintId, UnpromptedClass.Notice, UnpromptedPace.State, 20,
+                "Point your phone at the tiles (the wall out of view); the flat wall's mark", "1.3.4", "MainHintView"));
+
+        // The main AR screen's hint's record id
+        public const string MainHintId = "main.hint";
 
         // The wall without a network: on the phone, it works the same (App > 1.5 > Without a network; the Lab's offlineFormDef record)
         public static void Register(OfflineFormRegistry forms) =>

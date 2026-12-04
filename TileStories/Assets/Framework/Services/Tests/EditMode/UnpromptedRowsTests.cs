@@ -50,14 +50,14 @@ namespace TileStories.Editor.Tests
             _window.PaintNow();
             var drawn = _rows.FirstOrDefault(r => r.Id == Id);
             Assert.AreEqual(Id, drawn.Id, "the row is drawn on its index part");
-            Assert.AreEqual(("passive", Row.Name, Row.Help, "7 things"), (drawn.Family, drawn.Label, drawn.Help, drawn.Value), "the index's name and (i)");
+            Assert.AreEqual(("passive", Row.Name, Row.Help, "8 things"), (drawn.Family, drawn.Label, drawn.Help, drawn.Value), "the index's name and (i)");
             StringAssert.DoesNotContain("Lab", drawn.Help);
             Assert.IsFalse(_window.Unsaved, "drawing writes nothing");
 
             var lines = UnpromptedRows.Lines();
             CollectionAssert.AreEqual(AppUnprompted.Build().InOrder.Select(d => d.Name).ToList(), lines.Select(l => l.Name).ToList(), "one line per composed record, in the manager's order");
-            Assert.AreEqual(("The consent (once, after Start)", "Take the visit with you? (once, after the consent, on Wi-Fi)"), (lines[5].Name, lines[6].Name),
-                "the five system notices first, then the ask, then the offer");
+            Assert.AreEqual(("The consent (once, after Start)", "Take the visit with you? (once, after the consent, on Wi-Fi)"), (lines[6].Name, lines[7].Name),
+                "the six system notices first (the main AR screen's hint among them), then the ask, then the offer");
             Assert.AreEqual("System notice · while its state holds · node 1.5 Policy",
                 lines.Single(l => l.Name.StartsWith("Network: the banner", System.StringComparison.Ordinal)).Line, "class · pacing · node by name");
             Assert.IsTrue(lines.All(l => !l.Line.Contains(".js") && !l.Name.Contains("net.notice")), "names, never ids or module paths");

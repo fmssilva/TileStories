@@ -1,3 +1,4 @@
+// The Editor's wall tracker: settable device tracking, WASD fly camera
 using System;
 using UnityEngine;
 
@@ -24,36 +25,56 @@ namespace TileStories.Wall
         [Tooltip("Roll speed for Z/C keys in the Editor (degrees/sec).")]
         [SerializeField] private float rollSpeed = 45f;
 
+        [Tooltip("While the device tracks, a lock every this many seconds (as Immersal localises now and then).")]
+        [SerializeField] private float lockEveryS = 0.5f;
+
         private float _rollDeg;
+        private float _sinceLockS;
 
         public bool IsLocalised { get; private set; }
         public Pose CurrentPose { get; private set; }
 
+        // The device's own tracking (the Editor has none: tests and the dev tools set it); Tracking at start
+        public DeviceTracking Device { get; set; } = DeviceTracking.Tracking;
+
+        // The phone runs AR (false: a phone without AR, for the flat wall's tests)
+        public bool ArSupported { get; set; } = true;
+
+        // Seconds between locks while the device tracks (0: no lock but the first)
+        public float LockEveryS { get => lockEveryS; set => lockEveryS = value; }
+
         public event Action<Pose> OnWallLocalised;
-        public event Action OnTrackingLost;
 
         private void Start()
         {
-            var pose = new Pose(wallOffset, Quaternion.identity);
-            CurrentPose = pose;
-            IsLocalised = true;
-            OnWallLocalised?.Invoke(pose);
+            CurrentPose = new Pose(wallOffset, Quaternion.identity);
+            Lock();
         }
 
-        // Lose the wall, as a phone does when the camera turns away (tests, and a developer checking a not-localised state)
-        public void LoseTracking()
-        {
-            if (!IsLocalised) return;
-            IsLocalised = false;
-            OnTrackingLost?.Invoke();
-        }
+        // Lose the wall, as a phone does when the camera turns away: the device stops tracking (tests, and a developer checking a lost state)
+        public void LoseTracking() => Device = DeviceTracking.None;
 
-        // Find the wall again at the same pose
+        // The device tracks again and the wall is found at once at the same pose
         public void Relocalise()
         {
-            if (IsLocalised) return;
+            Device = DeviceTracking.Tracking;
+            Lock();
+        }
+
+        // One successful localisation at the wall's pose
+        public void Lock()
+        {
+            _sinceLockS = 0f;
             IsLocalised = true;
             OnWallLocalised?.Invoke(CurrentPose);
+        }
+
+        // The tracker's periodic lock while the device tracks (unscaled: a test's time scale never stops it)
+        private void LateUpdate()
+        {
+            if (Device == DeviceTracking.None || lockEveryS <= 0f) return;
+            _sinceLockS += Time.unscaledDeltaTime;
+            if (_sinceLockS >= lockEveryS) Lock();
         }
 
 #if UNITY_EDITOR

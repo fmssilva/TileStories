@@ -59,8 +59,8 @@ namespace TileStories.Editor.Tests
         public void EachComposedRecord_EqualsTheLabsRecordOfItsId()
         {
             var composed = AppUnprompted.Build().All;
-            CollectionAssert.AreEquivalent(new[] { "net.notice", "net.say", "pack.offer", "power.saver", "audio.call", "bright.light", "consent" },
-                composed.Select(d => d.Id).ToList(), "this block's seven: Services' six and AppShell's consent");
+            CollectionAssert.AreEquivalent(new[] { "net.notice", "net.say", "pack.offer", "power.saver", "audio.call", "bright.light", "consent", "main.hint" },
+                composed.Select(d => d.Id).ToList(), "Services' six, AppShell's consent and Wall's main AR screen hint");
             var lab = LabUnpromptedFixture.Records.ToDictionary(r => r.Id);
             foreach (var d in composed)
             {

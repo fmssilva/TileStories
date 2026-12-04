@@ -15,7 +15,7 @@ namespace TileStories.DevTools
     // The dev panel's Tracking spike section: AR states, locks, jitter, the drift walk.
     // The dev panel's "Tracking spike" section (T4 tablet session; developer English): a logger, no kit rule (TrackingSpikeLog).
     //   - Start log: every ARSession.state change, the tracker's successes and failures (Immersal's Localizer when the scene has one,
-    //     else the wall tracker's lock and loss), the wall's correction per success; one `Tracking:` line each (adb logcat -s TileStories).
+    //     else the wall tracker's locks), the AR session host's Lost, the wall's correction per success; one `Tracking:` line each (adb logcat -s TileStories).
     //   - Hold still 5 s: the camera's jitter (mm, degrees). Next zone: the next lock logs how long the walk to it took.
     //   - Drift walk: the panel closes, a crosshair and three taps over the camera: Left end, Right end (3.60 m along the frame), Back at
     //     left. Each tap hits the real wall (an AR plane; the plane finder is added to the AR rig for the walk) or, without one, the
@@ -28,6 +28,7 @@ namespace TileStories.DevTools
         private DevTicker _ticker;
         private Localizer _localizer;
         private IWallTracker _tracker;
+        private WallArSessionHost _arHost;
         private double _t0;
 
         public TrackingSpikeLog Log { get; private set; }
@@ -83,7 +84,8 @@ namespace TileStories.DevTools
             _ticker = DevTicker.Make("DevTrackingSpike");
             _ticker.Tick += Tick;
             ARSession.stateChanged += OnSessionState;
-            // - both when the scene has both: Immersal's tries (maps, failures) and the wall tracker's lock and loss (the mock's too)
+            // - Immersal's tries (maps, failures) when the scene has its Localizer, else the wall tracker's locks (the mock's); the AR
+            //   session host's Lost either way (the tracker never calls the wall lost)
             _localizer = UnityEngine.Object.FindAnyObjectByType<Localizer>();
             if (_localizer != null)
             {
@@ -92,7 +94,9 @@ namespace TileStories.DevTools
             }
             var session = UnityEngine.Object.FindAnyObjectByType<WallSession>();
             _tracker = session != null ? session.GetComponent<IWallTracker>() : null;
-            if (_tracker != null) { _tracker.OnWallLocalised += OnTrackerLock; _tracker.OnTrackingLost += OnTrackerLost; }
+            if (_tracker != null && _localizer == null) _tracker.OnWallLocalised += OnTrackerLock;
+            _arHost = session != null ? WallArSessionHost.Of(session) : null;
+            if (_arHost != null) _arHost.Session.StateChanged += OnArState;
             Source = (_localizer != null ? "immersal" : "") + (_localizer != null && _tracker != null ? " + " : "")
                 + (_tracker != null ? _tracker.GetType().Name : "");
             if (Source.Length == 0) Source = "none";
@@ -112,8 +116,9 @@ namespace TileStories.DevTools
                 _localizer.OnSuccessfulLocalizations.RemoveListener(OnImmersalSuccess);
                 _localizer.OnFailedLocalizations.RemoveListener(OnImmersalFailure);
             }
-            if (_tracker != null) { _tracker.OnWallLocalised -= OnTrackerLock; _tracker.OnTrackingLost -= OnTrackerLost; }
-            _localizer = null; _tracker = null;
+            if (_tracker != null && _localizer == null) _tracker.OnWallLocalised -= OnTrackerLock;
+            if (_arHost != null) _arHost.Session.StateChanged -= OnArState;
+            _localizer = null; _tracker = null; _arHost = null;
             _ticker.Dispose(); _ticker = null;
             TsLog.Info("Tracking: log stopped ok=" + Log.Successes + " fail=" + Log.Failures);
             LogButton.text = "Start log";
@@ -144,7 +149,10 @@ namespace TileStories.DevTools
 
         private void OnTrackerLock(Pose pose) => Log?.OnSuccess(Now, null, pose);
 
-        private void OnTrackerLost() => Log?.OnTrackerLost(Now);
+        private void OnArState(ArSessionState before, ArSessionState now)
+        {
+            if (now == ArSessionState.Lost) Log?.OnTrackerLost(Now);
+        }
 
         private void Tick()
         {

@@ -1,15 +1,17 @@
+// The phone's wall tracker: Immersal's locks, AR Foundation's tracking
 using System;
 using Immersal.XR;
 using UnityEngine;
+using UnityEngine.XR.ARFoundation;
+using UnityEngine.XR.ARSubsystems;
 
 namespace TileStories.Wall
 {
-    /// <summary>
-    /// Wraps the Immersal Localizer for use with our IWallTracker interface.
-    /// Assign the Localizer and XRSpace references in the Inspector.
-    /// On device: fires OnWallLocalised when Immersal first locks.
-    /// In Editor: use MockLocalizationProvider instead.
-    /// </summary>
+    // Wraps the Immersal Localizer for the IWallTracker seam (Localizer and XRSpace set in the Inspector; the Editor uses
+    // MockLocalizationProvider). It reports, it never decides: every successful localisation raises OnWallLocalised, the device's
+    // tracking is AR Foundation's (ARSession.state and notTrackingReason), and WallArSessionHost's ArSessionRule calls the wall lost.
+    // Failed localisations only keep Relocalising waiting (kit README question 4 a): the device keeps the wall's pose while the visitor
+    // reads the real label beside it.
     public class ImmersalWallTracker : MonoBehaviour, IWallTracker
     {
         [Tooltip("The Immersal Localizer component in the scene.")]
@@ -18,16 +20,18 @@ namespace TileStories.Wall
         [Tooltip("The XRSpace root whose transform is updated by Immersal after lock.")]
         [SerializeField] private XRSpace xrSpace;
 
-        [Tooltip("Consecutive localization failures before OnTrackingLost fires.")]
-        [SerializeField] private int failureThreshold = 10;
-
         public bool IsLocalised { get; private set; }
         public Pose CurrentPose { get; private set; }
+        public DeviceTracking Device => DeviceOf(ARSession.state, ARSession.notTrackingReason);
+        // Unknown until AR Foundation's availability check answers: only Unsupported is a phone without AR
+        public bool ArSupported => ARSession.state != ARSessionState.Unsupported;
 
         public event Action<Pose> OnWallLocalised;
-        public event Action OnTrackingLost;
 
-        private int _consecutiveFailures;
+        // AR Foundation's session and its reason, as the session rule's device input
+        public static DeviceTracking DeviceOf(ARSessionState state, NotTrackingReason reason) =>
+            state != ARSessionState.SessionTracking ? DeviceTracking.None
+            : reason == NotTrackingReason.None ? DeviceTracking.Tracking : DeviceTracking.Limited;
 
         private void OnEnable()
         {
@@ -36,45 +40,27 @@ namespace TileStories.Wall
                 Debug.LogError("[ImmersalWallTracker] Localizer reference is not set.");
                 return;
             }
-            localizer.OnFirstSuccessfulLocalization.AddListener(HandleFirstLock);
             localizer.OnSuccessfulLocalizations.AddListener(HandleSuccess);
-            localizer.OnFailedLocalizations.AddListener(HandleFailure);
+        }
+
+        // The availability check asks nothing of the visitor (the camera is asked when the session starts)
+        private void Start()
+        {
+            if (ARSession.state == ARSessionState.None) StartCoroutine(ARSession.CheckAvailability());
         }
 
         private void OnDisable()
         {
             if (localizer == null) return;
-            localizer.OnFirstSuccessfulLocalization.RemoveListener(HandleFirstLock);
             localizer.OnSuccessfulLocalizations.RemoveListener(HandleSuccess);
-            localizer.OnFailedLocalizations.RemoveListener(HandleFailure);
-        }
-
-        private void HandleFirstLock()
-        {
-            IsLocalised = true;
-            _consecutiveFailures = 0;
-            var pose = GetXRSpacePose();
-            CurrentPose = pose;
-            Debug.Log("[ImmersalWallTracker] First lock achieved.");
-            OnWallLocalised?.Invoke(pose);
         }
 
         private void HandleSuccess(int[] mapIds)
         {
-            _consecutiveFailures = 0;
-            if (!IsLocalised) return;
+            if (!IsLocalised) Debug.Log("[ImmersalWallTracker] First lock achieved.");
+            IsLocalised = true;
             CurrentPose = GetXRSpacePose();
-        }
-
-        private void HandleFailure()
-        {
-            _consecutiveFailures++;
-            if (IsLocalised && _consecutiveFailures >= failureThreshold)
-            {
-                IsLocalised = false;
-                Debug.LogWarning("[ImmersalWallTracker] Tracking lost.");
-                OnTrackingLost?.Invoke();
-            }
+            OnWallLocalised?.Invoke(CurrentPose);
         }
 
         private Pose GetXRSpacePose()

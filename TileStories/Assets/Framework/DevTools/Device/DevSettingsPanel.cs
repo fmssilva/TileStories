@@ -18,6 +18,7 @@ namespace TileStories.DevTools
     //   - Packs: the visit pack's row as Settings shows it (DownloadsView), the source (every medium installed, or the stand-in download:
     //     its size and rate), the free space (the phone's or a stand-in short of room), the Wi-Fi rule now.
     //   - Device: the phone's tier, measured by the warm-up or from the phone's memory, and the warm-up's median frame time.
+    //   - Wall session: lose and find the wall, a phone without AR, the AR session's state (WallSessionSection).
     //   - Tracking spike, Frame time, Contrast capture (the tablet session's measures, T4): TrackingSpikeSection, FrameRunSection,
     //     ContrastCaptureSection; each writes its lines to the log (adb logcat -s TileStories).
     //   - Logs: one switch per LogDomain (DevLog.Enabled: the detail lines, off by default).
@@ -53,6 +54,8 @@ namespace TileStories.DevTools
         public MediaSpikeSection MediaSpike { get; }
         // The tablet session's measures (T4): the tracking log, the frame-time runs, the contrast capture
         public TrackingSpikeSection TrackingSpike { get; }
+        // The wall's AR session: lose and find the wall, a phone without AR (M3c)
+        public WallSessionSection ArSession { get; }
         public FrameRunSection FrameRun { get; }
         public ContrastCaptureSection ContrastCapture { get; }
 
@@ -254,6 +257,11 @@ namespace TileStories.DevTools
             Add(TierLine);
             Add(Text("Measured from the frames' work in the first seconds; too few frames (the Editor), the phone's memory decides.", 12,
                 FontStyle.Normal, Dim));
+
+            // ---- the wall's AR session (M3c): lose / find, a phone without AR ----
+            Add(Section("Wall session"));
+            ArSession = new WallSessionSection();
+            Add(ArSession);
 
             // ---- the tablet session's measures (T4) ----
             Add(Section("Tracking spike"));

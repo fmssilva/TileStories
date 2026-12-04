@@ -29,6 +29,7 @@ namespace TileStories.Wall
         private readonly List<GameObject> _spawnedPOIs = new();
         private bool _didSpawn;
         private bool _configLoaded;
+        private bool _saidWaiting;
 
         // Resolved from config (RefreshVisualSettings), then passed to every marker
         private MarkerVisualSettings _visualSettings = MarkerVisualSettings.Default();
@@ -136,6 +137,8 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
             _tracker = GetComponent<IWallTracker>();
             if (_tracker == null)
                 Debug.LogError("[WallSession] No IWallTracker component found on this GameObject. Add MockLocalizationProvider or ImmersalWallTracker.");
+            // - the AR session's host: its state machine shows and hides this wall's content (WallArSessionHost)
+            WallArSessionHost.Of(this);
 
             if (poiAnchorPrefab == null)
                 Debug.LogWarning("[WallSession] POI anchor prefab is not assigned. Spawning anchor-only objects until marker view is added.");
@@ -201,7 +204,9 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
 
             if (!_configLoaded || _config == null || _config.pois == null)
             {
-                Debug.Log("[WallSession] Localized before config loaded. Waiting for config...");
+                // - the tracker locks again and again (every success): said once
+                if (!_saidWaiting) Debug.Log("[WallSession] Localized before config loaded. Waiting for config...");
+                _saidWaiting = true;
                 return;
             }
 

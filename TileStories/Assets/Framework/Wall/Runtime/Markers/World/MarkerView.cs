@@ -635,7 +635,7 @@ namespace TileStories.Wall
         {
             start = end = default;
             movedPx = 0f;
-            if (cam == null || !_visible || symbol == null) return false;
+            if (cam == null || !_visible || !_contentShown || symbol == null) return false;
 
             Vector3 symbolCentre = symbol.RectTransform.position;
             float symbolRadius = symbol.RectTransform.TransformVector(new Vector3(symbol.RectTransform.rect.width, 0f, 0f)).magnitude * 0.5f;
@@ -753,21 +753,27 @@ namespace TileStories.Wall
         // Alpha at/below which a marker is treated as hidden (raycasts off).
         private const float DIM_THRESHOLD = 0.001f;
 
-        // Three INDEPENDENT channels, multiplied into the one CanvasGroup alpha (ComposeAlpha):
+        // Four INDEPENDENT channels, multiplied into the one CanvasGroup alpha (ComposeAlpha):
         // - visible: LOD / cluster membership (LODController). Hiding never touches the others,
         //   so a marker hidden by LOD comes back at exactly its selection/density look.
         // - selection: the highlight / filter-mismatch dim (SelectionHighlightController,
         //   ResultSetCoordinator).
         // - density: the Shrink & Fade crowding factor (LODController), which also scales the root.
+        // - content: the AR session's (WallArSessionHost): a lost wall's markers fade, found again they come back as they were.
         // The reveal-on-spawn animation heads for the composed look instead of "full" (SetRest).
         private bool _visible = true;
         private float _selectionAlpha = ALPHA_FULL;
         private float _densityFactor = 1f;
+        private bool _contentShown = true;
+        // Where the running fade heads (MoveToLook keeps a fade already heading there)
+        private float _fadeTargetAlpha, _fadeTargetScale;
+        private float _fadeEndsAt;
 
         // Current values of the three channels (read by tests and by LODController's restore path)
         public bool IsVisible => _visible;
         public float SelectionAlpha => _selectionAlpha;
         public float DensityFactor => _densityFactor;
+        public bool ContentShown => _contentShown;
 
         // Read-only access to this marker's hierarchy reveal duration, so
         // SelectionHighlightController can time its highlight fade to the same
@@ -779,6 +785,10 @@ namespace TileStories.Wall
         // The one alpha formula: hidden wins, otherwise selection dim x crowding fade
         public static float ComposeAlpha(bool visible, float selectionAlpha, float densityFactor) =>
             visible ? Mathf.Clamp01(selectionAlpha) * Mathf.Clamp01(densityFactor) : 0f;
+
+        // ...and the AR session's content channel: a hidden wall's content wins too
+        public static float ComposeAlpha(bool visible, float selectionAlpha, float densityFactor, bool contentShown) =>
+            contentShown ? ComposeAlpha(visible, selectionAlpha, densityFactor) : 0f;
 
         // Show/hide instantly (LOD / cluster membership channel)
         public void SetVisible(bool visible) => SetVisible(visible, 0f);
@@ -797,6 +807,14 @@ namespace TileStories.Wall
             MoveToLook(fadeDuration);
         }
 
+        // Content channel (the AR session's): hidden while the wall is lost, independent of the other three
+        public void SetContentShown(bool shown, float fadeDuration)
+        {
+            if (_contentShown == shown) return;
+            _contentShown = shown;
+            MoveToLook(fadeDuration, true);
+        }
+
         // Crowding channel (Shrink & Fade): one factor drives both size and opacity, 1 = untouched
         public void SetDensityFactor(float factor, float fadeDuration)
         {
@@ -805,20 +823,27 @@ namespace TileStories.Wall
         }
 
         // Head for the composed look: through the reveal while it plays, else own fade (or snap)
-        private void MoveToLook(float fadeDuration)
+        private void MoveToLook(float fadeDuration, bool ownFade = false)
         {
             if (_canvasGroup == null)
                 _canvasGroup = GetComponent<CanvasGroup>();
 
-            float targetAlpha = ComposeAlpha(_visible, _selectionAlpha, _densityFactor);
+            float targetAlpha = ComposeAlpha(_visible, _selectionAlpha, _densityFactor, _contentShown);
             float targetScale = _densityFactor;
             bool interactive = targetAlpha > DIM_THRESHOLD;
 
             var reveal = GetComponent<MarkerRevealEffect>();
+            // - a fade already heading for this look keeps going: LOD re-asks its answer every evaluation, and restarting (or the
+            //   reveal's snap below) would cut the content channel's own fade
+            if (_fadeCoroutine != null && isActiveAndEnabled && Time.unscaledTime < _fadeEndsAt && Mathf.Approximately(_fadeTargetAlpha, targetAlpha) && Mathf.Approximately(_fadeTargetScale, targetScale))
+                return;
+
             if (reveal != null)
             {
-                // - the reveal (if playing) animates toward these; otherwise this just records them
-                reveal.SetRest(targetAlpha, targetScale);
+                // - the reveal (if playing) animates toward these; otherwise it records them, snapping there unless this channel
+                //   fades on its own (the content channel: a lost wall's markers fade)
+                if (ownFade && !reveal.IsPlaying) reveal.KeepRest(targetAlpha, targetScale);
+                else reveal.SetRest(targetAlpha, targetScale);
                 if (reveal.IsPlaying)
                 {
                     SetInteractive(interactive);
@@ -840,6 +865,9 @@ namespace TileStories.Wall
                 return;
             }
 
+            _fadeEndsAt = Time.unscaledTime + fadeDuration;
+            _fadeTargetAlpha = targetAlpha;
+            _fadeTargetScale = targetScale;
             _fadeCoroutine = StartCoroutine(FadeCoroutine(targetAlpha, targetScale, fadeDuration));
         }
 

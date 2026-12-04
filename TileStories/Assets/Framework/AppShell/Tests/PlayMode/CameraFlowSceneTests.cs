@@ -238,8 +238,8 @@ namespace TileStories.Tests
             Assert.IsNull(Host.EntryPage, "precondition: the wall's photo");
             var notices = AppNoticesHost.Current;
             Assert.IsNotNull(notices, "precondition: the notices dock");
-            yield return Until(() => notices.Dock.Of(NoCameraMarkView.Id) != null);
-            var mark = notices.Dock.Of(NoCameraMarkView.Id) as TsNotice;
+            yield return Until(() => notices.Dock.Of(MainHintView.Id) != null);
+            var mark = notices.Dock.Of(MainHintView.Id) as TsNotice;
             Assert.IsNotNull(mark, "Continue without camera: the quiet mark on the wall");
             Assert.AreEqual(AppWords.Get("ar_nocam"), mark.Words, "its words");
             var turnOn = mark.Q<VisualElement>("turn-on");
@@ -248,14 +248,14 @@ namespace TileStories.Tests
             var panel = Host.EntryPage as CameraPageView;
             Assert.IsNotNull(panel, "Turn on the camera: the camera's panel again, over the wall");
             Assert.AreEqual(RouterRule.Main, AppScreens.Router.View);
-            yield return Until(() => notices.Dock.Of(NoCameraMarkView.Id) == null);
-            Assert.IsNull(notices.Dock.Of(NoCameraMarkView.Id), "the mark leaves while the panel is up");
+            yield return Until(() => notices.Dock.Of(MainHintView.Id) == null);
+            Assert.IsNull(notices.Dock.Of(MainHintView.Id), "the mark leaves while the panel is up");
             yield return Tap(panel.AllowButton);
             Assert.AreEqual(1, _cam.Asked, "Allow: the phone's request");
             Assert.IsNull(Host.EntryPage, "allowed: the wall");
             Assert.IsTrue(AppLaunchHost.ArRunning, "the AR session starts");
             yield return Frames();
-            Assert.IsNull(notices.Dock.Of(NoCameraMarkView.Id), "the camera on: no mark");
+            Assert.IsNull(notices.Dock.Of(MainHintView.Id), "the camera on: no mark");
         }
 
         [UnityTest]

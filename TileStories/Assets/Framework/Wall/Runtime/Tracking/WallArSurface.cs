@@ -1,29 +1,29 @@
+// The wall scene's IArWall, steady as its AR session host says
 using System;
 using UnityEngine;
 using TileStories.Data;
 
 namespace TileStories.Wall
 {
-    // The wall scene's IArWall (_3.1 step 10B.1): the wall session's frame (MarkerSpawnRoot, where the POIs stand), its tracker's
-    // localisation (IWallTracker on the session's own object: MockLocalizationProvider in the Editor, ImmersalWallTracker on a phone),
-    // the main camera as the viewer and the markers' own hierarchy sizes (the session's WallMarkerStyle, the table the markers are sized by).
+    // The wall scene's IArWall (_3.1 step 10B.1): the wall session's frame (MarkerSpawnRoot, where the POIs stand), localised while the
+    // session's AR host says the wall is steady (WallArSessionHost.WallSteady: tracking or limited; lost, relocalising, the background
+    // and the flat wall are not), the main camera as the viewer and the markers' own hierarchy sizes (the session's WallMarkerStyle,
+    // the table the markers are sized by).
     public sealed class WallArSurface : IArWall, IDisposable
     {
         private readonly WallSession _session;
-        private readonly IWallTracker _tracker;
+        private readonly WallArSessionHost _host;
 
         public event Action LocalisationChanged;
 
         public WallArSurface(WallSession session)
         {
             _session = session;
-            _tracker = session != null ? session.GetComponent<IWallTracker>() : null;
-            if (_tracker == null) return;
-            _tracker.OnWallLocalised += OnLocalised;
-            _tracker.OnTrackingLost += OnLost;
+            _host = session != null ? WallArSessionHost.Of(session) : null;
+            if (_host != null) _host.SteadyChanged += OnSteadyChanged;
         }
 
-        public bool IsLocalised => _tracker != null && _tracker.IsLocalised;
+        public bool IsLocalised => _host != null && _host.WallSteady;
 
         public Transform Root => _session != null ? _session.MarkerSpawnRoot : null;
 
@@ -41,13 +41,9 @@ namespace TileStories.Wall
 
         public void Dispose()
         {
-            if (_tracker == null) return;
-            _tracker.OnWallLocalised -= OnLocalised;
-            _tracker.OnTrackingLost -= OnLost;
+            if (_host != null) _host.SteadyChanged -= OnSteadyChanged;
         }
 
-        private void OnLocalised(Pose _) => LocalisationChanged?.Invoke();
-
-        private void OnLost() => LocalisationChanged?.Invoke();
+        private void OnSteadyChanged() => LocalisationChanged?.Invoke();
     }
 }

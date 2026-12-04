@@ -7,6 +7,8 @@
         "TileStories.Services.Ui",
         "Unity.InputSystem",
         "Immersal.Core",
+        "Unity.XR.ARFoundation",
+        "Unity.XR.ARSubsystems",
         "Unity.TextMeshPro",
         "Unity.Addressables",
         "Unity.ResourceManager"

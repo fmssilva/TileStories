@@ -6,6 +6,7 @@ using TileStories.Tests;
 using TileStories.Card;
 using TileStories.Data;
 using TileStories.Wall;
+using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
@@ -188,6 +189,35 @@ namespace TileStories.Editor.Tests
                 Assert.IsNotNull(sw.IsOn, sw.Name + " needs a predicate");
                 Assert.IsTrue((sw.Name + sw.HowToDisable).All(ch => ch < 128), sw.Name + " must be ASCII");
             }
+        }
+
+        // The dev panel's lose / find and phone-without-AR (M3c): its section is DevTools' (compiled only into the Editor and development
+        // builds), and no shipped source sets the AR session host's stand-ins outside the Editor (the host's own menu is UNITY_EDITOR)
+        [Test]
+        public void TheWallSessionStandIns_LiveInDevTools_AndNoShippedSourceSetsThem()
+        {
+            Assert.AreEqual("TileStories.DevTools", typeof(TileStories.DevTools.WallSessionSection).Assembly.GetName().Name);
+            var asmdef = File.ReadAllText(Path.Combine(FrameworkPaths.Framework, "DevTools", "TileStories.DevTools.asmdef"));
+            StringAssert.Contains("UNITY_EDITOR || DEVELOPMENT_BUILD", asmdef, "DevTools never reaches a release build");
+            int scanned = 0;
+            foreach (var root in SourceRoots.Runtime())
+            foreach (var file in Directory.GetFiles(root, "*.cs", SearchOption.AllDirectories))
+            {
+                // - DevTools is the stand-ins' home (never in a release build: the asmdef's constraint above)
+                if (file.Replace(Path.DirectorySeparatorChar, '/').Contains("/DevTools/")) continue;
+                scanned++;
+                bool editorOnly = false;
+                foreach (var line in File.ReadAllLines(file))
+                {
+                    string t = line.Trim();
+                    if (t.StartsWith("#if UNITY_EDITOR")) editorOnly = true;
+                    else if (t.StartsWith("#endif")) editorOnly = false;
+                    bool sets = System.Text.RegularExpressions.Regex.IsMatch(t, @"\b(DeviceStandIn|NoArStandIn)\s*=[^=]");
+                    if (sets && !t.StartsWith("public") && !t.StartsWith("//"))
+                        Assert.IsTrue(editorOnly, Path.GetFileName(file) + " sets a wall session stand-in in shipped code: " + t);
+                }
+            }
+            Assert.Greater(scanned, 0, "the runtime sources were scanned");
         }
     }
 }

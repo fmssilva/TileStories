@@ -61,6 +61,13 @@ namespace TileStories.Wall
             if (!IsPlaying) SnapToRest();
         }
 
+        // Record the resting look without moving there (the marker's own fade heads there: MarkerView's content channel)
+        public void KeepRest(float alpha, float scale)
+        {
+            _restAlpha = alpha;
+            _restScale = scale;
+        }
+
         // Cut a running reveal short and land on the resting look (galleries and tests that need a
         // settled marker right away)
         public void SkipToEnd()

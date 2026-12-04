@@ -166,6 +166,8 @@ namespace TileStories.AppShell
         public string DefaultAudience = "expert", DefaultLength = "normal";
         // the device can show the wall: a camera, and AR (or a phone without AR whose App › Main AR says "flat")
         public bool CameraHardware = true;
+        // a phone without AR (the wall's AR session host: the tracker says so, or the dev stand-in); App › Main AR's noAR picks its home
+        public bool NoAr;
         public ScreenRegistry Screens;
         public OverlayRegistry Overlays;
         public SectionRegistry Sections;
@@ -211,11 +213,16 @@ namespace TileStories.AppShell
         public static bool CameraNotOn(AppFlowState s) => s.Camera == CameraPermission.Denied || s.CamLater;
 
         // The wall (the camera's picture, or the wall's photo under a mark) is home: Explore only when the camera is not on and App › Main AR
-        // says Explore (the Lab's cameraOn)
-        public static bool CameraOn(AppFlowState s, AppFlowConfig c) => c.CameraHardware && !(CameraNotOn(s) && c.Main.noCam == "explore");
+        // says Explore, or on a phone without AR when A phone without AR says Explore (the Lab's cameraOn)
+        public static bool CameraOn(AppFlowState s, AppFlowConfig c) =>
+            c.CameraHardware && !(c.NoAr && c.Main.noAR == "explore") && !(CameraNotOn(s) && c.Main.noCam == "explore");
 
-        // The AR session runs: the camera on and allowed (the wall's photo with the mark otherwise: the Lab's "nocam" state)
-        public static bool ArOn(AppFlowState s, AppFlowConfig c) => CameraOn(s, c) && s.Camera == CameraPermission.Allowed;
+        // The AR session runs: the camera on and allowed, on a phone with AR (the wall's photo with the mark otherwise: the Lab's "nocam"
+        // state; the flat wall on a phone without AR: the Lab's arOn)
+        public static bool ArOn(AppFlowState s, AppFlowConfig c) => CameraOn(s, c) && !c.NoAr && s.Camera == CameraPermission.Allowed;
+
+        // The flat wall shows: a phone without AR whose App › Main AR says The flat wall (the Lab's LAB.noAR with noAR "flat")
+        public static bool FlatWall(AppFlowConfig c) => c.NoAr && c.Main.noAR != "explore";
 
         public static string CameraWord(CameraPermission p) => p == CameraPermission.Ask ? "ask" : p == CameraPermission.Allowed ? "allowed" : "denied";
 
