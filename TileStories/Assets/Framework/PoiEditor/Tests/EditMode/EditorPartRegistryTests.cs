@@ -38,7 +38,7 @@ namespace TileStories.Editor.Tests
         {
             var json = (JsonObject)JsonTree.Parse(File.ReadAllText(EditorPaths.EditorIndex));
             CollectionAssert.AreEqual(((JsonArray)json.Get("builtBlocks")).Items.Select(b => ((JsonString)b).Value), EditorPartRegistry.BuiltBlocks, "the index's builtBlocks");
-            CollectionAssert.AreEqual(new[] { "M1", "M2.0", "M2a1", "M2a2", "M2b1", "M2b3", "M2a4", "M2bE" }, Index.BuiltBlocks);
+            CollectionAssert.AreEqual(new[] { "M1", "M2.0", "M2a1", "M2a2", "M2b1", "M2b3", "M2a4", "M2bE", "M3b" }, Index.BuiltBlocks);
             var row = Index.AllNodes().Single(n => n.Number == "1.5").Rows.SelectMany(r => r.Rows).Single(r => r.Id == "app.policy.performance.bright-light-from");
             Assert.AreEqual(("row", "none", "0.8", "app.design:bright_light.threshold", "pol:perf"), (row.Kind, row.Cell, row.Default, row.Field, row.Part),
                 "kind, cell, default and field; a nested row takes its parent's part");
@@ -199,9 +199,12 @@ namespace TileStories.Editor.Tests
         // The repaint cost the shell's form is decided on (redteam: a budget of about 16 ms, inferred): the Places tab of a wall with 300
         // places (the LivingRoom's 26 copied with new ids, cards and all), every POI collapsed as the tab opens, and the Marker Config
         // tab beside it. Reported in the log and TestEvidence/editor/shell_300_places.txt; the form is the Architect's decision.
+        // A measurement (`40` §3): runs only while TestEvidence/editor/MEASURING exists.
         [UnityTest]
         public IEnumerator TheShell_300Places_MsPerRepaint()
         {
+            if (!TestEvidence.IsOn("editor", "MEASURING"))
+                Assert.Ignore("A measurement: create TestEvidence/editor/MEASURING to run it (the shell's repaint cost)");
             var lines = new List<string>();
             foreach (int places in new[] { 26, 300 })
             {

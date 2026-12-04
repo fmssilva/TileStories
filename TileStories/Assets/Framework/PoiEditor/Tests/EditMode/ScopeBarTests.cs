@@ -339,6 +339,21 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(_bar.ContainsKey("empty|0"), "and another closes it");
         }
 
+        // The shared state the bar and the app read, for a red that shows only in a full run (order dependent, not reproduced alone)
+        private string SharedState(ProfileService service)
+        {
+            var bar = typeof(ScopeBar);
+            object S(string f) => bar.GetField(f, BindingFlags.NonPublic | BindingFlags.Static)?.GetValue(null);
+            var r = service.Resolved.Options;
+            return " [shared state: session " + (AppMetrics.Session == null ? "null" : "adaptation " + AppMetrics.Session.Adaptation)
+                + "; same service " + ReferenceEquals(service, AppProfile.Service) + "; heard " + ReferenceEquals(S("_heard"), service)
+                + "; profile " + service.Profile.style + "/" + service.Profile.mode + "/" + service.Profile.audience
+                + "; resolved " + r.Style + "/" + r.Mode + "/" + r.Audience + "; scope " + PartHost.Scope
+                + "; appMoved " + S("_appMoved") + "; appSeen " + S("_appSeen") + "; applying " + S("_applying") + "; holding " + ScopeBar.Holding
+                + "; settings " + ScopeBarPrefs.Settings + "; modes " + string.Join(",", PartHost.Dimensions.Options(ScopeDimension.Mode))
+                + "; store " + DeviceStateStore.Current?.GetHashCode() + "; editors " + Resources.FindObjectsOfTypeAll<POIEditorToolWindow>().Length + "]";
+        }
+
         [UnityTest]
         public IEnumerator WhileTheAppRuns_ABarPickPreviews_AnAppPickMovesTheBar_OrTheBarHolds_WithBackToTheBar()
         {
@@ -351,13 +366,13 @@ namespace TileStories.Editor.Tests
             // - a bar pick previews in the app, as the bar's
             yield return Click("style|playful");
             yield return Click("audience|fun");
-            Assert.AreEqual(("playful", "fun"), (service.Profile.style, service.Profile.audience), "the app's profile took the bar's picks");
+            Assert.AreEqual(("playful", "fun"), (service.Profile.style, service.Profile.audience), "the app's profile took the bar's picks" + SharedState(service));
             Assert.AreEqual("playful", ThemeController.Style, "and shows them");
 
             // - Moves the bar (the default): a pick in the app's Settings moves the bar
             service.Set(ProfileService.Mode, "dark", ProfileService.SettingsSource);
             yield return Repaint();
-            Assert.AreEqual("dark", PartHost.Scope.Mode, "the bar followed the app's pick");
+            Assert.AreEqual("dark", PartHost.Scope.Mode, "the bar followed the app's pick" + SharedState(service));
             CollectionAssert.AreEqual(new[] { "dark" }, OnOf("mode"));
             Assert.IsFalse(_bar.ContainsKey("hold|back"));
 

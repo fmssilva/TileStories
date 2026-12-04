@@ -37,8 +37,8 @@ Rules: `40` §3-§4. Paths: worker packet §6.
 - Update §5 when a time moves > ~10 %.
 
 ## 5. Run times
-- EditMode half ~3.0 min (2207). Full EditMode ~3.7 min (2596). CardSmoke ~1.3 min (22).
-- CORE ~9.0 min (PlayMode 86 = 2.8 min, then full EditMode 6.2 min). Cap 15.
+- EditMode half ~3.0 min (2207). Full EditMode ~7 min (3058; 6.9-7.7 with the Lab lane running). CardSmoke ~1.3 min (22).
+- CORE ~10.5 min (PlayMode 93 = 3.1 min, then full EditMode ~7 min). Cap 15. Slowest EditMode: `_Test_Suite_4.md` §2.
 - FULL: last measured 51.1 min (PlayMode 48.1, 1157) before the T1 cuts; the Architect's next FULL re-measures.
 
 ## 6. When things go wrong

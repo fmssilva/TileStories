@@ -22,6 +22,8 @@ namespace TileStories.Editor
         private static Dictionary<string, ScopeField> _byField;
         private static readonly HashSet<Type> Owned = new HashSet<Type>();
         private static readonly Dictionary<Type, bool> Reaches = new Dictionary<Type, bool>();
+        // Per type: its public instance fields and each one's declaration (null: none), read once (the bar walks every event)
+        private static readonly Dictionary<Type, (FieldInfo[] Fields, ScopeField[] Declared)> Plans = new Dictionary<Type, (FieldInfo[], ScopeField[])>();
         private static WallDocumentFamilyRegistry _families;
 
         [InitializeOnLoadMethod]
@@ -72,25 +74,37 @@ namespace TileStories.Editor
         private static void Walk(string path, object value, HashSet<object> seen, List<ScopeFieldValue> result)
         {
             if (value == null || !CanReach(value.GetType()) || !seen.Add(value)) return;
-            foreach (var info in value.GetType().GetFields(BindingFlags.Public | BindingFlags.Instance))
+            var plan = PlanOf(value.GetType());
+            for (int f = 0; f < plan.Fields.Length; f++)
             {
+                var info = plan.Fields[f];
                 var held = info.GetValue(value);
                 if (held == null) continue;
-                string at = path + "." + info.Name;
-                var declared = FieldOf(info);
+                var declared = plan.Declared[f];
                 if (declared != null)
                 {
                     if (held is List<ScopeCell> cells && cells.Any(c => c != null && !string.IsNullOrEmpty(c.value)))
-                        result.Add(new ScopeFieldValue(at, declared, cells));
+                        result.Add(new ScopeFieldValue(path + "." + info.Name, declared, cells));
                     continue;
                 }
+                // - a path is built only for what can hold a declared field
                 if (held is IList list)
                 {
-                    for (int i = 0; i < list.Count; i++) Walk(at + "." + i, list[i], seen, result);
+                    for (int i = 0; i < list.Count; i++)
+                        if (list[i] != null && CanReach(list[i].GetType())) Walk(path + "." + info.Name + "." + i, list[i], seen, result);
                     continue;
                 }
-                Walk(at, held, seen, result);
+                if (CanReach(held.GetType())) Walk(path + "." + info.Name, held, seen, result);
             }
+        }
+
+        private static (FieldInfo[] Fields, ScopeField[] Declared) PlanOf(Type type)
+        {
+            if (Plans.TryGetValue(type, out var plan)) return plan;
+            var fields = type.GetFields(BindingFlags.Public | BindingFlags.Instance);
+            plan = (fields, fields.Select(FieldOf).ToArray());
+            Plans[type] = plan;
+            return plan;
         }
 
         // Whether a type holds a declared field, itself or below (a list's item type counts); owned types never

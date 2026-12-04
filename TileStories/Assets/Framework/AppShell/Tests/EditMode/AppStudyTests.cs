@@ -217,8 +217,14 @@ namespace TileStories.Editor.Tests
         public void TheEditorsStamp_IsTheVersionAndBuildZero_OnTheAppsComposedSession()
         {
             Assert.AreEqual(0, AppVersion.Build(), "no build number in the Editor");
-            AppStudy.Compose();
-            Assert.AreEqual(Application.version + " (0)", AppMetrics.Session.Stamp);
+            // - the composed session is the app's static: the one before it comes back, so no later fixture reads this one
+            var before = AppMetrics.Session;
+            try
+            {
+                AppStudy.Compose();
+                Assert.AreEqual(Application.version + " (0)", AppMetrics.Session.Stamp);
+            }
+            finally { AppMetrics.Session = before; }
         }
 
         [Test]

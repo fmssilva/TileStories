@@ -98,7 +98,7 @@ slow class (`40` §3). Card fixtures carry Core on methods, and a `[Values]` mat
 tagged whole.
 
 Run it with `run_tests` `category_names: ["Core"]` PlayMode, then the FULL EditMode suite (every guard and contract, not only the tagged
-ones). Last run (T1, Unity behind): PlayMode 86 tests, 0 failed; EditMode 2522 tests, 0 failed, 3 skipped (named ignores), 6.2 min. PlayMode 2.8 min. CORE ~9.0 min, cap 15.
+ones). Last run (T2, Unity behind): PlayMode 93 tests, 0 failed, 3.1 min; EditMode 3058 tests, 0 failed, 4 skipped (named ignores + the shell measurement), 6.9-7.7 min. CORE ~10.5 min, cap 15.
 
 - open and close: PoiCardSceneTests {ARealMarkerTap_OpensTheCard_ForThatPoi, TheX_ClosesTheCard_..., ATapOnTheCardOrAMarker_OrADragAcrossTheWall_NeverClosesTheCard},
   PoiCardSheetDragSceneTests.ADragPastTheTop_..._OnePulledBelowThePeek_ClosesTheCard, PoiCardTapZoomTests.OneRealTap_OnEmptySpace_ClosesTheCardAfterTheWindow_...

@@ -1,3 +1,14 @@
+# Plan tracker: Unity block T2 -- Limpeza dos testes 2 · EditMode de volta a ~6 min, CORE bem abaixo dos 15 (branch unity/m2-services; no git)
+
+Stop order 1 -> 2 (top 10 first) -> 3 -> 4.
+
+- [x] 1 measure: M3b part 3's full EditMode XML (scratchpad m3b3/TR_core_edit.xml, 691 s) ranked; cause = the scope bar's reflection walk per IMGUI event (74 ms, since M2a3 part 3's word cells)
+- [x] 2 ScopedFields per-type field plans (Editor code: decision logged); 300-places instrument behind MEASURING; combo digest hashed as read; Places renders behind RENDERS + Settle until still; Live Locate / NavBar / Sections condition waits (UntilPlayShows)
+- [ ] 2 left: Live Card + Story Editor frame waits, LiveSyncFieldMatrix load per case, combo test (Lab-parity contract)
+- [x] gates: full EditMode A 413 s + B 460 s, 3058/0 each; PlayMode Core 93/0 183 s
+- [x] 3 ScopeBar: AppStudyTests' session leak closed; the two asserts print the shared state; not reproduced (green in every full run)
+- [x] 4 docs: unity-test-run §5, _Test_Suite_1 §3, _Test_Suite_4.md; _6.0 line on the 300-places measure
+
 # Plan tracker: Unity block M3b part 3 -- Wall · O design fora da parede e os simbolos fora de Resources (branch unity/m2-services; no git)
 
 Stop order 1 -> 3 -> (a) -> (b) -> CORE.

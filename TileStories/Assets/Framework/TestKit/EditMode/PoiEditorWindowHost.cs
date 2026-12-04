@@ -120,6 +120,20 @@ namespace TileStories.Editor.Tests
         public static string FocusNow => "Unity " + (UnityEditorInternal.InternalEditorUtility.isApplicationActive ? "active" : "not active")
             + ", focused window " + (EditorWindow.focusedWindow != null ? EditorWindow.focusedWindow.GetType().Name : "none");
 
+        // After an edit reaches the running app (Play Mode): its frames until `shown` holds, then one more for the layout, at most
+        // `maxFrames` (the fixed wait it replaces). A throw while the app rebuilds counts as not shown; the caller's asserts name a miss.
+        public static IEnumerator UntilPlayShows(System.Func<bool> shown, int maxFrames = 20)
+        {
+            for (int i = 0; i < maxFrames && !Holds(shown); i++) yield return null;
+            yield return null;
+        }
+
+        private static bool Holds(System.Func<bool> condition)
+        {
+            try { return condition(); }
+            catch (System.Exception) { return false; }
+        }
+
         public IEnumerator WaitForRepaint()
         {
             int before = Host.Repaints;

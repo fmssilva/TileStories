@@ -62,7 +62,7 @@ namespace TileStories.Editor.Tests
                 }
                 Assert.IsNotNull(session, "the wall scene runs a WallSession");
                 SelectionEventBus.Select("painting");
-                yield return Frames(20);
+                yield return PoiEditorWindowHost.UntilPlayShows(() => card.Sheet.IsOpen);
                 var sheet = card.Sheet;
                 sheet.SetStop(SheetStopRule.Stop.Full);
                 yield return Frames(20);
@@ -92,14 +92,14 @@ namespace TileStories.Editor.Tests
                 yield return _window.ScrollTo(nameKey);
                 yield return _window.ReplaceText(nameKey, "Overview");
                 yield return _window.ClickAway();
-                yield return Frames(20);
+                yield return PoiEditorWindowHost.UntilPlayShows(() => sheet.Slots.Bar.Items[0].Label.text == "Overview");
                 Assert.AreEqual("Overview", sheet.Slots.Bar.Items[0].Label.text, "the open card's bar shows the typed name");
 
                 // - Indicator: Pill, through the window's own edit path: the open card draws a pill, no bump
                 typeof(POIEditorToolWindow).GetMethod("DrawConfigMutationScope", Instance).Invoke(_window.Editor,
                     new object[] { (Action)(() => _window.Config.card_settings.navigation.bar.indicator = CardOptions.NavBarIndicatorPill), false });
                 yield return _window.WaitForRepaint();
-                yield return Frames(20);
+                yield return PoiEditorWindowHost.UntilPlayShows(() => sheet.Slots.Bar.Pill.resolvedStyle.display == UnityEngine.UIElements.DisplayStyle.Flex);
                 bar = sheet.Slots.Bar;
                 Assert.AreEqual(CardOptions.NavBarIndicatorPill, NavBarRule.Indicator(bar.Settings), "the running bar reads the pick");
                 Assert.AreEqual(UnityEngine.UIElements.DisplayStyle.Flex, bar.Pill.resolvedStyle.display, "...and draws the pill");
@@ -111,19 +111,19 @@ namespace TileStories.Editor.Tests
                 yield return _window.ScrollTo("Bar group delete#" + last);
                 _window.Click("Bar group delete#" + last);
                 yield return _window.WaitForRepaint();
-                yield return Frames(20);
+                yield return PoiEditorWindowHost.UntilPlayShows(() => sheet.Slots.Bar.Items.Count == (lastShown ? groups - 1 : groups) && !sheet.Slots.Bar.Entries.Any(e => e.Item.Key == lastKey));
                 Assert.IsFalse(sheet.Slots.Bar.Entries.Any(e => e.Item.Key == lastKey), "the deleted group is off the open card's bar");
                 Assert.AreEqual(lastShown ? groups - 1 : groups, sheet.Slots.Bar.Items.Count);
 
                 // - Ctrl+Z three times: the group back, the raised bump back, the family's own words back
                 yield return _window.PressUndo();
-                yield return Frames(20);
+                yield return PoiEditorWindowHost.UntilPlayShows(() => sheet.Slots.Bar.Items.Count == groups);
                 Assert.AreEqual(groups, sheet.Slots.Bar.Items.Count, "Ctrl+Z: the group back on the card");
                 yield return _window.PressUndo();
-                yield return Frames(20);
+                yield return PoiEditorWindowHost.UntilPlayShows(() => NavBarRule.Indicator(sheet.Slots.Bar.Settings) == CardOptions.NavBarIndicatorRaised);
                 Assert.AreEqual(CardOptions.NavBarIndicatorRaised, NavBarRule.Indicator(sheet.Slots.Bar.Settings), "Ctrl+Z: Raised again");
                 yield return _window.PressUndo();
-                yield return Frames(20);
+                yield return PoiEditorWindowHost.UntilPlayShows(() => sheet.Slots.Bar.Items[0].Label.text != "Overview");
                 Assert.AreNotEqual("Overview", sheet.Slots.Bar.Items[0].Label.text, "Ctrl+Z: the family's own word again");
             }
             finally
@@ -158,7 +158,7 @@ namespace TileStories.Editor.Tests
                 }
                 Assert.IsNotNull(session, "the wall scene runs a WallSession");
                 SelectionEventBus.Select("painting");
-                yield return Frames(20);
+                yield return PoiEditorWindowHost.UntilPlayShows(() => card.Sheet.IsOpen);
                 var sheet = card.Sheet;
                 sheet.SetStop(SheetStopRule.Stop.Full);
                 yield return Frames(20);
@@ -187,7 +187,7 @@ namespace TileStories.Editor.Tests
                 _window.Send(new Event { type = EventType.MouseUp, button = 0, clickCount = 1, mousePosition = _window.Local(new Vector2(startX - 600f, y)) });
                 _window.PaintNow();
                 yield return _window.WaitForRepaint();
-                yield return Frames(20);
+                yield return PoiEditorWindowHost.UntilPlayShows(() => sheet.Slots.Bar.BumpHeight < 0f);
                 Assert.AreEqual(NavBarRule.RaisedDepthMin, _window.Config.card_settings.navigation.bar.raised_depth, 1e-4f, "precondition: the drag reached the slider's least");
                 bar = sheet.Slots.Bar;
                 Assert.AreEqual(NavBarRule.RaisedDepthMin, NavBarRule.RaisedDepth(bar.Settings), 1e-4f, "the running bar reads the depth");
@@ -202,14 +202,14 @@ namespace TileStories.Editor.Tests
                 typeof(POIEditorToolWindow).GetMethod("DrawConfigMutationScope", Instance).Invoke(_window.Editor,
                     new object[] { (Action)(() => _window.Config.card_settings.navigation.bar.icon_color = CardOptions.NavBarIconNeutral), false });
                 yield return _window.WaitForRepaint();
-                yield return Frames(20);
+                yield return PoiEditorWindowHost.UntilPlayShows(() => NavBarRule.IconColour(sheet.Slots.Bar.Settings) == CardOptions.NavBarIconNeutral);
                 Assert.AreEqual(CardOptions.NavBarIconNeutral, NavBarRule.IconColour(sheet.Slots.Bar.Settings), "the running bar reads Icon Colour");
 
                 yield return _window.PressUndo();
-                yield return Frames(20);
+                yield return PoiEditorWindowHost.UntilPlayShows(() => NavBarRule.IconColour(sheet.Slots.Bar.Settings) == CardOptions.NavBarIconGroup);
                 Assert.AreEqual(CardOptions.NavBarIconGroup, NavBarRule.IconColour(sheet.Slots.Bar.Settings), "Ctrl+Z: Group again");
                 yield return _window.PressUndo();
-                yield return Frames(20);
+                yield return PoiEditorWindowHost.UntilPlayShows(() => sheet.Slots.Bar.BumpHeight > 0f);
                 Assert.AreEqual(1f, NavBarRule.RaisedDepth(sheet.Slots.Bar.Settings), 1e-4f, "Ctrl+Z: the full bell again");
                 Assert.Greater(sheet.Slots.Bar.BumpHeight, 0f, "...a bell on the card");
             }

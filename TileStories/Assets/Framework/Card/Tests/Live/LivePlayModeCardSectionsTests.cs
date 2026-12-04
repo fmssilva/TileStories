@@ -65,7 +65,7 @@ namespace TileStories.Editor.Tests
                 }
                 Assert.IsNotNull(session, "the wall scene runs a WallSession");
                 SelectionEventBus.Select("painting");
-                yield return Frames(20);
+                yield return PoiEditorWindowHost.UntilPlayShows(() => card.Sheet.IsOpen);
                 var sheet = card.Sheet;
                 sheet.SetStop(SheetStopRule.Stop.Full);
                 yield return Frames(20);
@@ -111,19 +111,19 @@ namespace TileStories.Editor.Tests
                 // - Replay Once and Locate Button off, through the window's own edit path
                 Pick(() => _window.Config.card_settings.sections.replay = CardOptions.SectionReplayOnce);
                 yield return _window.WaitForRepaint();
-                yield return Frames(20);
+                yield return PoiEditorWindowHost.UntilPlayShows(() => sheet.Stack.Sheets.All.First(s => s.Root.ClassListContains(SectionSheets.OpenClass)).Open.Style.Once);
                 Assert.IsTrue(sheet.Stack.Sheets.All.First(s => s.Root.ClassListContains(SectionSheets.OpenClass)).Open.Style.Once, "the open card's sections replay Once");
                 Pick(() => _window.Config.card_settings.navigation.bar.locate_button = false);
                 yield return _window.WaitForRepaint();
-                yield return Frames(20);
+                yield return PoiEditorWindowHost.UntilPlayShows(() => !sheet.Locate.IsShown);
                 Assert.IsFalse(sheet.Locate.IsShown, "Locate Button off: the open card's button gone");
 
                 // - Ctrl+Z three times: the button back, Every Pass back, 120 back
                 yield return _window.PressUndo();
-                yield return Frames(20);
+                yield return PoiEditorWindowHost.UntilPlayShows(() => sheet.Locate.IsShown);
                 Assert.IsTrue(sheet.Locate.IsShown, "Ctrl+Z: the button back");
                 yield return _window.PressUndo();
-                yield return Frames(20);
+                yield return PoiEditorWindowHost.UntilPlayShows(() => !sheet.Stack.Sheets.All.First(s => s.Root.ClassListContains(SectionSheets.OpenClass)).Open.Style.Once);
                 Assert.IsFalse(sheet.Stack.Sheets.All.First(s => s.Root.ClassListContains(SectionSheets.OpenClass)).Open.Style.Once, "Ctrl+Z: Every Pass again");
                 // - then the drag's own step(s), back to the shipped 120
                 Assert.LessOrEqual(dragSteps, 2, "the drag took " + dragSteps + " undo steps");

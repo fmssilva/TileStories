@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using System.Text;
 using NUnit.Framework;
 using TileStories.Data;
 using TileStories.Services;
@@ -86,19 +85,18 @@ namespace TileStories.Editor.Tests
             var reg = OnTapComposeRule.Registry;
             string[] Keys(string part) => reg.Part(part).Options.Select(o => o.Key).ToArray();
             string[] bodies = Keys("body"), layers = Keys("layers"), pictures = Keys("picture"), places = Keys("place"), lines = Keys("line"), subs = Keys("sub"), lifts = Keys("lift");
-            var picked = new[] { "body", "layers", "picture", "place", "line", "sub", "lift" };
             uint h = 2166136261;
             int count = 0;
             var bad = new List<string>();
             var warnCount = new Dictionary<string, int>();
             var unusedCount = new Dictionary<string, int>();
-            var sb = new StringBuilder();
             var over = new Dictionary<string, string>();
             foreach (var r in OnTapComposeRule.Recipes)
             foreach (var width in new[] { 390, 844 })
             foreach (var roles in new[] { true, false })
             {
                 var env = new TapEnv(width, roles);
+                string widthText = width.ToString(CultureInfo.InvariantCulture), rolesText = roles ? "true" : "false";
                 foreach (var body in bodies)
                 foreach (var ly in layers)
                 foreach (var pic in pictures)
@@ -132,17 +130,26 @@ namespace TileStories.Editor.Tests
                     }
                     foreach (var w in p.Warnings) warnCount[w.Text] = (warnCount.TryGetValue(w.Text, out var c) ? c : 0) + 1;
                     foreach (var u in p.Unused) unusedCount[u] = (unusedCount.TryGetValue(u, out var c) ? c : 0) + 1;
-                    sb.Clear();
-                    sb.Append(r.Key).Append('|').Append(width).Append('|').Append(roles ? "true" : "false").Append('|');
-                    for (int i = 0; i < OnTapComposeRule.Order.Count; i++) sb.Append(i == 0 ? "" : ",").Append(p[OnTapComposeRule.Order[i]]);
-                    sb.Append('|');
-                    for (int i = 0; i < p.Warnings.Count; i++) sb.Append(i == 0 ? "" : ";").Append(p.Warnings[i].Text);
-                    sb.Append('|').Append(string.Join(",", p.Unused)).Append('\n');
-                    for (int i = 0; i < sb.Length; i++)
+                    // - the plan's line hashed as it is read (the Lab's FNV-1a over "recipe|width|roles|parts|warnings|unused\n"), no string built
+                    h = Fnv(Fnv(Fnv(Fnv(Fnv(Fnv(h, r.Key), '|'), widthText), '|'), rolesText), '|');
+                    for (int i = 0; i < OnTapComposeRule.Order.Count; i++)
                     {
-                        h ^= sb[i];
-                        h = unchecked(h * 16777619);
+                        if (i > 0) h = Fnv(h, ',');
+                        h = Fnv(h, p[OnTapComposeRule.Order[i]]);
                     }
+                    h = Fnv(h, '|');
+                    for (int i = 0; i < p.Warnings.Count; i++)
+                    {
+                        if (i > 0) h = Fnv(h, ';');
+                        h = Fnv(h, p.Warnings[i].Text);
+                    }
+                    h = Fnv(h, '|');
+                    for (int i = 0; i < p.Unused.Count; i++)
+                    {
+                        if (i > 0) h = Fnv(h, ',');
+                        h = Fnv(h, p.Unused[i]);
+                    }
+                    h = Fnv(h, '\n');
                     count++;
                 }
             }
@@ -152,6 +159,15 @@ namespace TileStories.Editor.Tests
             CollectionAssert.AreEquivalent(LabComposeExpected.ComboUnused, unusedCount, "the parts left unused");
             CollectionAssert.AreEquivalent(LabComposeExpected.ComboWarnings, warnCount, "test15n's COMPOSE line: the warnings hit");
             Assert.AreEqual(LabComposeExpected.ComboDigest, h, "every plan, warning and unused part as the Lab's own tapComposeResolve");
+        }
+
+        // FNV-1a over UTF-16 code units, as the Lab's digest
+        private static uint Fnv(uint h, char ch) => unchecked((h ^ ch) * 16777619);
+
+        private static uint Fnv(uint h, string s)
+        {
+            for (int i = 0; i < s.Length; i++) h = unchecked((h ^ s[i]) * 16777619);
+            return h;
         }
 
         [Test]

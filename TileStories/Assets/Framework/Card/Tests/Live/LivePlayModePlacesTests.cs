@@ -67,9 +67,11 @@ namespace TileStories.Editor.Tests
         }
 
         // Save the Game view (the running wall) as TestEvidence/Wall/<name>.png for the walk, once the LOD has settled (a reconcile
-        // restores every marker, then the LOD decides again over its fades); asked for, then its file waited for
+        // restores every marker, then the LOD decides again over its fades); asked for, then its file waited for. Only while the switch
+        // TestEvidence/Wall/RENDERS exists: a render for the eye, no assert
         private static IEnumerator Shot(string name)
         {
+            if (!TileStories.Tests.TestEvidence.IsOn("Wall", "RENDERS")) yield break;
             const float Settle = 1.5f;
             float until = Time.realtimeSinceStartup + Settle;
             while (Time.realtimeSinceStartup < until) yield return null;
@@ -89,11 +91,18 @@ namespace TileStories.Editor.Tests
 
         // Every marker the Game view can show (the wall's and any POI Editor stand-in), once the LOD and displacement have settled:
         // place, opacity, size and spot, sorted; the halo animates on its own child, so it is not read
+        // (settled: the list unchanged for StillSeconds, at most SettleSeconds, the fixed wait it replaces)
         private static IEnumerator Settle()
         {
-            const float SettleSeconds = 1.5f;
-            float until = Time.realtimeSinceStartup + SettleSeconds;
-            while (Time.realtimeSinceStartup < until) yield return null;
+            const float SettleSeconds = 1.5f, StillSeconds = 0.3f;
+            float until = Time.realtimeSinceStartup + SettleSeconds, stillSince = Time.realtimeSinceStartup;
+            string last = ShownMarkers();
+            while (Time.realtimeSinceStartup < until && Time.realtimeSinceStartup - stillSince < StillSeconds)
+            {
+                yield return null;
+                string now = ShownMarkers();
+                if (now != last) { last = now; stillSince = Time.realtimeSinceStartup; }
+            }
         }
 
         private static string ShownMarkers()
