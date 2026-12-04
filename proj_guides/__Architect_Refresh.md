@@ -69,6 +69,7 @@ Cada passo de mandar um agente implementar uma ronda no lab ou no unity, seguir 
   - um só builder do Lab em `src/`;
   - kits, briefs e validações correm ao lado.
 - Rondas até ~350 mil tokens; parar um worker a ~450 mil.
+- **Unity aberto há mais de 12 h** → reiniciar antes de uma ronda ou de testes pesados (pacote §6).
 - **Uma coisa pesada de cada vez:** o lock `ts_heavy.lock`, ≥ 1,5 GB livres. Nunca dois testes pesados ao mesmo tempo.
 
 ## 6. Git e segurança

@@ -67,6 +67,7 @@ Worker only. You build one round, as the Architect's subagent. The developer nev
 - Unity only via the MCP; one job (`40` §4, `unity-test-run`).
 - Never `git checkout`/`switch` while Unity is open.
 - One heavy run; FULL/build only with ≥ 1.5 GB available; never build during a test run.
+- **Unity open > 12 h** (`Get-Process Unity` StartTime) before a heavy run → restart it first (window fixtures slow down 2× in an old session).
 - **Restart Unity:** File/Exit via `execute_menu_item` (`execute_code` blocks `Exit`) → relaunch detached (path below) → wait for `mcpforunity://editor/state`.
 - **Machine facts:**
   - MCP instance `TileStories@d41388e4a2b2ebd4`;
