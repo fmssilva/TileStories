@@ -124,6 +124,32 @@ namespace TileStories.Wall
             return result;
         }
 
+        // Move a section's left or right edge to x (wall units; 3.2's "Its edges", kit question 3 a): the section beside it that shares
+        // that edge (within Slack) moves with it, so a cut stays edge to edge; a gap stays a gap. Clamped so neither band turns inside
+        // out. Returns false when no section has the id.
+        public static bool MoveEdge(IReadOnlyList<ZoneData> zones, string sectionId, bool right, double x)
+        {
+            var sections = Sections(zones);
+            int i = sections.FindIndex(s => s.Id == sectionId);
+            if (i < 0) return false;
+            var s0 = sections[i];
+            double old = right ? s0.X1 : s0.X0;
+            WallSection beside = right
+                ? (i + 1 < sections.Count && Math.Abs(sections[i + 1].X0 - old) <= Slack ? sections[i + 1] : null)
+                : (i > 0 && Math.Abs(sections[i - 1].X1 - old) <= Slack ? sections[i - 1] : null);
+            x = right ? Math.Max(s0.X0, beside != null ? Math.Min(x, beside.X1) : x) : Math.Min(s0.X1, beside != null ? Math.Max(x, beside.X0) : x);
+            SetEdge(s0.Zone, old, x);
+            if (beside != null) SetEdge(beside.Zone, old, x);
+            return true;
+        }
+
+        // Every knot of a zone's shape on the edge at old moved to x
+        private static void SetEdge(ZoneData zone, double old, double x)
+        {
+            foreach (var k in zone.shape?.knots ?? new List<WallKnot>())
+                if (k != null && Math.Abs(k.x - old) <= Slack) k.x = (float)x;
+        }
+
         // A default order for the places: west to east (the wall's x), ties by id (the Panorama's place_order; a new wall's list)
         public static List<string> WestToEast(IReadOnlyList<WallPlaceFacts> places) =>
             (places ?? new List<WallPlaceFacts>()).OrderBy(p => p.X).ThenBy(p => p.Id, StringComparer.Ordinal).Select(p => p.Id).ToList();

@@ -1972,7 +1972,9 @@ namespace TileStories.Editor.Tests
             BlockInstanceData Text() => _window.Config.pois[0].card.blocks[0];
             Assert.IsNull(Text().fields.Find(f => f.key == BlockKindDefinition.MinutesField), "no Reading Time stored yet: 0, no time shown");
 
-            // - a real click near the RIGHT end of the track (the number box sits after it): close to the 60-minute maximum
+            // - a real click near the RIGHT end of the track (the number box sits after it): close to the 60-minute maximum; scrolled to
+            //   first, as a person would (the tab's parts above it may push it under the window's edge)
+            yield return _window.ScrollTo("Block field minutes#0");
             Rect row = _window.RectOf("Block field minutes#0");
             _window.ClickAt(new Vector2(row.xMax - EditorGUIUtility.fieldWidth - 12f, row.center.y));
             yield return _window.WaitForRepaint();

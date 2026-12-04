@@ -37,8 +37,8 @@ namespace TileStories.Editor
     //     whole load (nothing can be overwritten), an older one is migrated in memory and its document marked to save; then the
     //     config's files are assembled with the wall's switches and each record family's file is read into its record.
     //   - Save: every document's canonical text; only those that differ from the disk are written (to <file>.tmp, then moved over the
-    //     file), a place that is gone has its file and .meta deleted. A no-op Save touches nothing. Save deletes only files of the
-    //     config's families: a record family's file is written when it changed, never removed.
+    //     file), a place or a folder record's item that is gone has its file and .meta deleted. A no-op Save touches nothing. A record
+    //     family's one file is written when it changed, never removed.
     public static class WallDataStore
     {
         private static readonly UTF8Encoding Utf8 = new UTF8Encoding(false);
@@ -93,7 +93,7 @@ namespace TileStories.Editor
                 if (key == WallDataFileMap.WallFile) context = context.WithLanguages(MigrationContext.LanguagesOf(tree));
                 else if (family.Id == AppShellRegistrations.Profiles.Id) context = context.WithAudiences(MigrationContext.AudiencesOf(tree));
                 if (family.IsConfig) files[key] = tree;
-                else load.Documents.Records[family.Id] = JsonUtility.FromJson(tree.ToCompact(), family.RecordType);
+                else load.Documents.Read(family, tree.ToCompact());
             }
             if (load.Refused.Count > 0) return load;
             load.Documents.FillMissing(families);
@@ -112,8 +112,7 @@ namespace TileStories.Editor
                 foreach (var family in families.Records)
                     foreach (string key in family.KeysIn(dataFolder))
                     {
-                        var record = JsonUtility.FromJson(File.ReadAllText(Path.Combine(dataFolder, key), Utf8), family.RecordType);
-                        if (record != null) documents.Records[family.Id] = record;
+                        documents.Read(family, File.ReadAllText(Path.Combine(dataFolder, key), Utf8));
                     }
             documents.FillMissing(families);
             return documents;
@@ -160,6 +159,11 @@ namespace TileStories.Editor
             foreach (var family in families.Records)
             {
                 if (!documents.Records.TryGetValue(family.Id, out var record)) continue;
+                if (family.IsRecordItems)
+                {
+                    SaveItems(dataFolder, family, (System.Collections.IList)record, savedTexts, result);
+                    continue;
+                }
                 string text = CanonicalJsonWriter.RecordText(record, family);
                 string path = Path.Combine(dataFolder, family.Path);
                 if (!savedTexts.TryGetValue(family.Path, out var onDisk) && File.Exists(path)) onDisk = File.ReadAllText(path, Utf8);
@@ -171,6 +175,34 @@ namespace TileStories.Editor
                 result.Written.Add(family.Path);
             }
             return result;
+        }
+
+        // A folder of records: each item's file written when it changed, the files of items that are gone deleted (with their .meta)
+        private static void SaveItems(string dataFolder, WallDocumentFamily family, System.Collections.IList items, SortedDictionary<string, string> savedTexts,
+            WallDataSaveResult result)
+        {
+            var keep = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var item in items)
+            {
+                if (item == null) continue;
+                string key = family.ItemKey(family.IdOfItem(item));
+                keep.Add(key);
+                string text = CanonicalJsonWriter.RecordText(item, family);
+                string path = Path.Combine(dataFolder, key);
+                if (!savedTexts.TryGetValue(key, out var onDisk) && File.Exists(path)) onDisk = File.ReadAllText(path, Utf8);
+                if (onDisk == text) continue;
+                WriteAtomically(path, text);
+                savedTexts[key] = text;
+                result.Written.Add(key);
+            }
+            foreach (string key in family.KeysIn(dataFolder).Concat(savedTexts.Keys.Where(family.Owns)).Distinct().Where(k => !keep.Contains(k)).ToList())
+            {
+                string path = Path.Combine(dataFolder, key);
+                if (File.Exists(path)) File.Delete(path);
+                if (File.Exists(path + ".meta")) File.Delete(path + ".meta");
+                savedTexts.Remove(key);
+                result.Deleted.Add(key);
+            }
         }
 
         // Write a whole data folder from a config (its canonical files; any other file of the config's families in it removed, a

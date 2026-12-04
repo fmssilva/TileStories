@@ -761,3 +761,4 @@ TileStories/Assets/Framework/Services/Runtime/Ui/Packs	Settings' Downloads area:
 TileStories/Assets/Framework/Services/Runtime/Rules/Packs	the packs rule: Wi-Fi rule, pause, not enough space, offer, budgets
 TileStories/Assets/Framework/Services/Runtime/Rules/Device	the phone's tier rule: the hint, the warm-up's median, High's headroom, the thermal drop, each tier's loops, showcase and form
 TileStories/Assets/Framework/Services/Editor/Device	App > 1.5 > Performance > The phone's tier: read only, one line per tier and how it is found
+TileStories/Assets/Framework/PoiEditor/Editor/Publish	Tab 9 Publish: the home rows' checks as lines, 9.2 Content and its readiness report

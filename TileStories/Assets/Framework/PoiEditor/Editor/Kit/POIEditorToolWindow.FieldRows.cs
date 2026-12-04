@@ -36,6 +36,16 @@ namespace TileStories.Editor
             return value;
         }
 
+        internal static string DrawTextField(string label, string value, string helpText = "", float extraIndentPixels = 0f)
+        {
+            DrawEditorRow(out float rowWidth, out _, extraIndentPixels);
+            using (new FieldLabelWidthCompensationScope(extraIndentPixels))
+                value = EditorGUILayout.TextField(label, value ?? "", GUILayout.Width(FieldWidth(rowWidth, helpText)), GUILayout.ExpandWidth(false));
+            DrawRowHelp(label, helpText);
+            EditorRowEnd();
+            return value;
+        }
+
         internal static int DrawIntField(string label, int value, string helpText = "", float extraIndentPixels = 0f)
         {
             DrawEditorRow(out float rowWidth, out _, extraIndentPixels);

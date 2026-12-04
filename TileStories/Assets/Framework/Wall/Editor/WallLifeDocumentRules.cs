@@ -13,6 +13,14 @@ namespace TileStories.Editor
     //     still, cost, cue, a use whose look is missing, the wall over its budget): warnings.
     public sealed class WallLifeDocumentRules : IWallDocumentRules
     {
+        // The looks refused (over the flash cap) or named by the kind's checks, one line each: 9.2's "Looks by kind" line
+        [PublishCheck("library.media-looks.looks-by-kind")]
+        public static PublishCheckResult Refused(WallDocumentSet documents)
+        {
+            var record = documents.Record(WallRegistrations.Life);
+            return new PublishCheckResult(WallLifeFlashRule.Problems(WallLifeLooks.Library(record.looks)).Concat(WallLifeLookRule.Problems(record.looks)));
+        }
+
         public string Family => WallRegistrations.Life.Id;
 
         public void Validate(WallDocumentSet documents, ValidationMoment moment, List<WallDataFinding> findings)

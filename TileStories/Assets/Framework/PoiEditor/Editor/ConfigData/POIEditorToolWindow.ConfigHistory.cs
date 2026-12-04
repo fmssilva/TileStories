@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEditor;
 using UnityEngine;
 using TileStories.AppShell;
@@ -265,7 +266,7 @@ namespace TileStories.Editor
             _isApplyingHistory = true;
             // - the records' documents go back to their records; the rest is the config
             Documents.RestoreRecords(restored, Families);
-            foreach (var family in Families.Records) restored.Remove(family.Path);
+            foreach (string key in restored.Keys.Where(k => Families.Records.Any(f => f.Owns(k))).ToList()) restored.Remove(key);
             // - a whole-wall document left after the step means that side of it could not split: it is the wall
             _config = restored.TryGetValue(WholeWallDocument, out var whole)
                 ? JsonUtility.FromJson<WallConfigData>(whole)

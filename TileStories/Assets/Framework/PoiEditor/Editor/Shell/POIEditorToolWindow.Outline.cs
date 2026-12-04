@@ -157,6 +157,7 @@ namespace TileStories.Editor
             public PartHost(POIEditorToolWindow window) => _window = window;
 
             public T Record<T>(WallDocumentFamily<T> family) where T : class, new() => _window.Documents.Record(family);
+            public WallDocumentSet Documents => _window.Documents;
             public object Document(string familyId) => WallDocumentAccess.Document(_window.Documents, _window.Families, familyId, out _);
             public EditorField Field(string field) => WallDocumentAccess.Field(_window.Documents, _window.Families, field, out _);
             // Each dimension's options from its owner: the theme, the wall's languages, App > 1.1's audiences and depths

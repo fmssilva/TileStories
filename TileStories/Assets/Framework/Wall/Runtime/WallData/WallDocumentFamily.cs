@@ -30,9 +30,9 @@ namespace TileStories.Wall
         }
     }
 
-    // How a family is held: a node file or an item folder of the wall's config (WallConfigData through WallDataFileMap), or a
-    // record of its own (one file, one record type)
-    public enum WallDocumentKind { ConfigNode, ConfigItems, Record }
+    // How a family is held: a node file or an item folder of the wall's config (WallConfigData through WallDataFileMap), a
+    // record of its own (one file, one record type), or a folder of records (one file per item, each one record: zones/<id>.json)
+    public enum WallDocumentKind { ConfigNode, ConfigItems, Record, RecordItems }
 
     public class WallDocumentFamily
     {
@@ -41,7 +41,7 @@ namespace TileStories.Wall
         // Its file under Data/ ("time.json"), or its item folder ("places")
         public readonly string Path;
         public readonly WallDocumentKind Kind;
-        // The record a file reads into (null for the config's families: WallConfigData holds them)
+        // The record a file reads into (null for the config's families: WallConfigData holds them; an item's for a folder of records)
         public readonly Type RecordType;
         // The version its files are written at
         public readonly int Version;
@@ -69,8 +69,20 @@ namespace TileStories.Wall
             new WallDocumentFamily(id, folder, WallDocumentKind.ConfigItems, null, version, owner, scope);
 
         // True for the families WallConfigData holds
-        public bool IsConfig => Kind != WallDocumentKind.Record;
-        public bool IsFolder => Kind == WallDocumentKind.ConfigItems;
+        public bool IsConfig => Kind == WallDocumentKind.ConfigNode || Kind == WallDocumentKind.ConfigItems;
+        // True for a folder of items (the config's places, or a folder of records)
+        public bool IsFolder => Kind == WallDocumentKind.ConfigItems || Kind == WallDocumentKind.RecordItems;
+        // True for a folder of records: in memory one List of its records, one file per item
+        public bool IsRecordItems => Kind == WallDocumentKind.RecordItems;
+
+        // An item's file key under Data/ ("zones/<id>.json")
+        public string ItemKey(string itemId) => Path + "/" + itemId + ".json";
+
+        // The item id a key of this folder names ("zones/sec_1.json" -> "sec_1"), or null when the key is not one of its items
+        public string ItemIdOf(string key) => IsFolder && Owns(key) ? key.Substring(Path.Length + 1, key.Length - Path.Length - 1 - ".json".Length) : null;
+
+        // A folder of records' item id (its file's name); null for every other family
+        public virtual string IdOfItem(object item) => null;
 
         // True when the document key (a path under Data/) is this family's file, or a file of its folder
         public bool Owns(string key)
@@ -97,6 +109,18 @@ namespace TileStories.Wall
     {
         public WallDocumentFamily(string id, string file, int version, string owner, WallDocumentScope scope)
             : base(id, file, WallDocumentKind.Record, typeof(T), version, owner, scope) { }
+    }
+
+    // A folder of records: one file per item (<folder>/<id>.json), each read into T; in the Editor's documents one List<T> in the
+    // folder's order (its files' ordinal order). An item's id is its file's name (idOf reads it from the record).
+    public sealed class WallItemsFamily<T> : WallDocumentFamily where T : class, new()
+    {
+        private readonly Func<T, string> _idOf;
+
+        public WallItemsFamily(string id, string folder, int version, string owner, WallDocumentScope scope, Func<T, string> idOf)
+            : base(id, folder, WallDocumentKind.RecordItems, typeof(T), version, owner, scope) => _idOf = idOf;
+
+        public override string IdOfItem(object item) => item is T t ? _idOf(t) ?? "" : null;
     }
 
     // The wall's document families, composed by AppShell (AppDocumentFamilies.Build) from each domain's Register

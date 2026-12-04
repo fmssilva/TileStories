@@ -13,6 +13,8 @@ namespace TileStories.Editor
     {
         // The family's record of the wall being edited
         T Record<T>(WallDocumentFamily<T> family) where T : class, new();
+        // The wall's whole document set (the config and every record family's record); null for a test host without a wall
+        WallDocumentSet Documents => null;
         // Any family's document by its id, config-node families included (WallDocumentAccess.Document); null when it has none
         object Document(string familyId);
         // The stored field a row's `field` names ("<family id>:<key path>"); null when it does not resolve
@@ -59,6 +61,7 @@ namespace TileStories.Editor
         }
 
         public T Record<T>(WallDocumentFamily<T> family) where T : class, new() => _host.Record(family);
+        public WallDocumentSet Documents => _host.Documents;
         public T Document<T>(string familyId) where T : class => _host.Document(familyId) as T;
         public EditorField Field(string field) => _host.Field(field);
         public IReadOnlyList<string> Languages => _host.Languages;

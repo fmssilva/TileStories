@@ -96,11 +96,8 @@ namespace TileStories.Editor
                 findings.Add(new WallDataFinding(false, issue.subject, issue.problem + (string.IsNullOrEmpty(issue.fixHint) ? "" : " " + issue.fixHint)));
 
             var documents = new WallDocumentSet { Config = config };
-            foreach (var file in records)
-            {
-                var family = families.FamilyOf(file.Key);
-                documents.Records[family.Id] = JsonUtility.FromJson(file.Value.ToCompact(), family.RecordType);
-            }
+            foreach (var file in records) documents.Read(families.FamilyOf(file.Key), file.Value.ToCompact());
+            documents.FillMissing(families);
             foreach (var familyRules in rules ?? WallDocumentRules.All) familyRules.Validate(documents, moment, findings);
             return findings;
         }
@@ -123,10 +120,17 @@ namespace TileStories.Editor
                 findings.Add(new WallDataFinding(true, key, "it is version " + version.Text + "; open the POI Editor and Save to migrate it (V1)"));
         }
 
-        // V1 and V2 for a record family's file: its header, and no key outside its record's fields
+        // V1 and V2 for a record family's file: its header, and no key outside its record's fields; V3 for an item of a folder of
+        // records: its id is its file name and a slug
         private static void CheckRecordFile(string key, JsonObject doc, WallDocumentFamily family, ValidationMoment moment, List<WallDataFinding> findings)
         {
             CheckHeader(key, doc, family, moment, findings);
+            if (family.IsRecordItems)
+            {
+                string fileId = family.ItemIdOf(key);
+                if ((doc.Get("id") as JsonString)?.Value != fileId || !WallDataFiles.IsSlug(fileId))
+                    findings.Add(new WallDataFinding(true, key, "an item's id must be its file name, in lower-case letters, digits and _ (V3)"));
+            }
             var allowed = new HashSet<string>(JsonTree.HeaderKeys);
             foreach (string field in SerializedFieldNames(family.RecordType)) allowed.Add(field);
             foreach (string stray in doc.Keys.Where(k => !allowed.Contains(k)))
@@ -200,13 +204,17 @@ namespace TileStories.Editor
             foreach (var poi in config.pois ?? new List<POIData>())
             {
                 if (poi == null) continue;
-                var missing = languages.Where(lang => WordAt.OwnCell(poi.name, lang) == null).ToList();
+                var missing = NameMissingIn(poi, languages);
                 if (missing.Count == 0) continue;
                 string named = PlaceText.EditorName(poi);
                 findings.Add(new WallDataFinding(false, WallDataFileMap.PlaceFile(poi.id), "the place " + (named.Length > 0 ? "'" + named + "'" : "with no name")
                     + " (" + poi.id + ") has no name in " + string.Join(", ", missing.Select(l => "'" + l + "'")) + ": a visitor reading it sees none (V8)"));
             }
         }
+
+        // The wall's languages a place has no name in (V8; 9.2's names line)
+        public static List<string> NameMissingIn(POIData poi, IReadOnlyList<string> languages) =>
+            languages.Where(lang => WordAt.OwnCell(poi?.name, lang) == null).ToList();
 
         // V7: each word cell's language is one of the wall's languages (named by its place, or its file)
         private static void CheckLanguages(WallConfigData config, SortedDictionary<string, JsonObject> files, List<WallDataFinding> findings)

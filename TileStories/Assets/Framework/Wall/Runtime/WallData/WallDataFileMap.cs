@@ -46,7 +46,7 @@ namespace TileStories.Wall
         {
             new WallDataNodeFile(WallFile, "wall",
                 K("wall_id"), K("wall_name"), K("immersal_map_id"),
-                K("langs"),
+                K("langs"), K("plane"),
                 new WallDataKey("media_resources_path", "card_settings.media_resources_path"),
                 new WallDataKey("default_media_library_resources_path", "card_settings.default_media_library_resources_path")),
             new WallDataNodeFile("markers.json", "markers",

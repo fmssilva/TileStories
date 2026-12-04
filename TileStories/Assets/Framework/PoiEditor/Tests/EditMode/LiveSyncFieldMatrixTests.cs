@@ -363,6 +363,9 @@ namespace TileStories.Editor.Tests
             // A place's Wall Life uses: the effect director reads them at each wall load and respawn (EffectDirectorSceneTests); no
             // Editor row writes them until 3.3.5's lists are built (M3h step 5), then their live push joins this matrix
             { "pois[].on_wall", "Wall Life uses: read by the effect director at load (EffectDirectorSceneTests); 3.3.5's rows not built yet" },
+            // The wall's plane: the units its sections, zones and distances read (the Editor's zone rows, the build's checks); no running
+            // wall reads it until its regions and sections are drawn
+            { "plane", "the wall's scale: read by the zone rows and the build's checks (ZoneRowsTests), no running reader yet" },
         };
 
         [Test]

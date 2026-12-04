@@ -72,7 +72,8 @@ namespace TileStories.Editor.Tests
             yield return _window.WaitForRepaint();
             Assert.AreEqual("Through the years  (7 stops, home c. 1700  As painted)", _foldouts[Part + "/years"], "the Years axis's title, as before");
             Assert.AreEqual("The day  (4 stops, home Morning)", _foldouts[Part + "/day"], "the Day axis's title, as before");
-            CollectionAssert.AreEquivalent(new[] { Part, Part + "/years", Part + "/day" }, _foldouts.Keys, "the section and one foldout per axis");
+            CollectionAssert.AreEquivalent(new[] { Part, Part + "/years", Part + "/day" }, _foldouts.Keys.Where(k => k == Part || k.StartsWith(Part + "/")),
+                "the section and one foldout per axis (the tab's other parts draw their own)");
         }
 
         [Test]

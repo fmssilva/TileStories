@@ -35,11 +35,17 @@ namespace TileStories.Wall
         public static readonly WallDocumentFamily<WallLifeDocument> Life =
             new WallDocumentFamily<WallLifeDocument>("wall-life", "wall-life.json", 1, Owner, WallDocumentScope.Wall);
 
+        // The zones: Apps/<Wall>/Data/zones/<id>.json, one ZoneData each (a section or a find; Editor node 3.2). Their sections are
+        // derived (WallSectionRule.Sections), never stored
+        public static readonly WallItemsFamily<ZoneData> Zones =
+            new WallItemsFamily<ZoneData>("zone", "zones", 1, Owner, WallDocumentScope.Wall, zone => zone.id);
+
         // Register Wall's families
         public static void Register(WallDocumentFamilyRegistry families)
         {
             foreach (var family in ConfigFamilies) families.Add(family);
             families.Add(Life);
+            families.Add(Zones);
         }
 
         // place tap: the visitor tapped a place's marker (MarkerSelectable); ar state: the AR session's state changed (WallArSession: what =

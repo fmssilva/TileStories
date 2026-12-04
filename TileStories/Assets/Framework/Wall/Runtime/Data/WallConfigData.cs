@@ -14,6 +14,9 @@ namespace TileStories.Data
         public int immersal_map_id;
         // The wall's languages (8.1 Languages): every text is authored in them; the first is the fallback
         public WallLanguages langs = new();
+        // The wall's plane (3.1.2 The wall's scale, wall.json `plane`): its length and height in wall units, cm per unit, the measured
+        // length and whether it is verified. A wall that is a room (LivingRoom) keeps it empty (w 0): no sections, no cut
+        public WallPlaneData plane = new();
 
         // "circle" / "rounded_square" / "hexagon" / "diamond" / "star" / "none". A file without it loads the
         // framework default (MarkerVisualsParser.DefaultShape), the same in the Editor and at runtime.
