@@ -12,6 +12,7 @@ Shared (both roles) unless tagged [A] / [W]. Role procedures: the packets. Rule 
    - fixed rule (one right answer by UX, design, accessibility) → hard-coded, reason in the domain guide;
    - dropped (nobody would change it).
    - Two versions disagree (Unity vs Lab) → merge the good choices, pick a default. Ask "which default?", never "which to remove?".
+   - A design decision between options (the developer, 2026-12-04): the best becomes the default and gets improved; the other good options stay in the Editor as choices. Only bad options are dropped.
 2. **Configured in the Editor.** Every option = a row on its `EditorIndex.json` node: (i), default, undo/redo/save, live sync, app-agnostic Test guide naming controls. Each option tested. Skill `editor-rows`.
 3. **Define, assign, place.** Named styles defined once; levels assign; a place picks. New look = new named style, never a per-item override.
 4. **By domain, lowest owner.** No type buckets. Each thing at its users' lowest common owner; promoted, never copied.
