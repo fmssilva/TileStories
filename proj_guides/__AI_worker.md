@@ -30,6 +30,7 @@ Worker only. You build one round, as the Architect's subagent. The developer nev
 ## 3. STEP 1 · Plan (concise; goes in the report)
 1. **Audit disk** for every file touched; summaries are unverified.
 2. **Search** (`--find`, 2 wordings + grep) per new type/file/mechanism; list queries.
+   - **Duplication audit (every round, Lab and Unity):** list every place the feature, element, function or component already lives (e.g. search, the Settings page, markers, top bar). One owner each; duplicates or split responsibilities → a merge/delete step first in the plan. Report: 'one home confirmed' per element, with paths.
 3. **Per step:**
    - WHAT: behaviour + acceptance;
    - WHERE: folder (from ctx.py); Editor node per row; no fitting node → proposed index change, never invented;
@@ -44,7 +45,7 @@ Worker only. You build one round, as the Architect's subagent. The developer nev
 - **Scope lock** (`00` §3). Ideas outside it → `__mixed_TODOs.md`.
 - **`___todo.md`** items the brief names: [DONE] only when built, seen, tested (keep CRLF).
 - **Per step:** implement → compile → **visual walk** (skill `visual-check` §1; its table in the report) → automatic tests (`40` §1) → learning note (§7). No test run before the walk is good. The walk (the developer, 2026-12-03):
-  - **a) Design:** modern, immersive, minimal, wow (references: `proj_guides/design_examples/`), and wow in motion too (interaction, effects, depth, 3D, parallax). Print every important detail along every action a visitor can take in the feature; judge each part in Premium / Playful × light / dark × text S / M / L × PT / EN × Expert / Fun × phone / tablet × portrait / landscape.
+  - **a) Design + UX:** the bar in `30` §3 (look, motion, UX heuristics, glass and contrast); references `proj_guides/design_examples/`. Print every important detail along every action a visitor can take in the feature; judge each part in Premium / Playful × light / dark × text S / M / L × PT / EN × Expert / Fun × phone / tablet × portrait / landscape.
   - **b) Editor:** each config row changed gives the right result in the app; a sound hierarchy (inner configs never change the main ones); every good config offered, none irrelevant; domain-centric, no inner component or label outside its container.
   - An ugly print blocks: fix it and go on.
   - Tests: the feature's own and its edge cases; ask whether a CORE test another change may affect needs checking now (name it), else CORE waits for its 4-5-round turn.

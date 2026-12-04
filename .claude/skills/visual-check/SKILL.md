@@ -14,7 +14,8 @@ Rules: `40` §1, §5.
 - **Judge each print as a designer,** against `proj_guides/design_examples/` (`30` §3): modern, minimal, wow, immersive, depth, living motion; Premium = one calm piece, the picture large, text on a soft gradient (never a dark blob, never two boxes that read as a broken design); Playful = bold, rounded, layered, colourful.
   - spread and grouping: nothing piled up, nothing covering text, related things together, equal gaps;
   - scrim: the lightest that keeps 4.5:1, a smooth ramp; in light mode try a light scrim + dark text;
-  - one focal point; nothing clipped; contrast on the real pixels; targets ≥ 44 pt.
+  - one focal point; nothing clipped; contrast on the real pixels (`30` §3 glass rule); targets ≥ 44 pt;
+  - UX along the flow: can the visitor see the state, find the action, leave, go back, stop, undo? Pieces over pictures light (glass), not black boxes.
 - **Fix and recapture until each print is good.** A print you would not ship = not done. Unsure between two = both printed side by side, the question in the report.
 - **Report table (no table = round sent back):** action or row | variant | format | print | verdict | fixed or open.
 - Unity phase: match the Lab's approved print; never invent.

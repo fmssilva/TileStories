@@ -10,7 +10,7 @@ description: A TileStories Lab round (HTML prototype, proj_guides/_4.2_TileStori
 ## 1. Per feature, in order
 0. **Shared parts:** base components + global tokens; no literals. Missing token/component → shared layer, never local.
 1. **Build:** `python build.py`, checks at 0.
-2. **Visual walk** (skill `visual-check` §1, a gate before step 4): every action and sub-button pressed, every state, Premium/Playful × light/dark + text L, phone + tablet × portrait + landscape; judged as a designer against `proj_guides/design_examples/`; fixed until good. Loop 1-2 (build only).
+2. **Visual walk** (skill `visual-check` §1, a gate before step 4): every action and sub-button pressed, every state, the full matrix of packet §4 a); judged as a designer against `proj_guides/design_examples/`; fixed until good. Loop 1-2 (build only).
 3. **Editor:** every option has its row (default + demo) on its node; change each row and print the phone (effect at once, no side effect on another row, no needless row); capture + judge the tab.
 4. **Then tests:** real-page behaviour (taps, gestures, clock), edge cases, measured rules, pure logic. Tag a few critical-path checks "core".
 

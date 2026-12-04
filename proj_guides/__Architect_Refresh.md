@@ -1,19 +1,7 @@
 # Refresh do Arquiteto — as regras que não se esquecem
 Ler depois de cada compactação e sempre que o developer pedir. Em caso de dúvida, os ficheiros de regras completos ganham (`__AI_Architect.md`, `__AI_worker.md`, `.clinerules/`).
 
-## 1. Como trabalhamos (a big picture)
-1. **O Lab primeiro.** Cada domínio é desenhado e decidido no Lab, e o Unity só implementa.
-2. **Eu valido cada bloco no Lab:**
-   - prints em 4 looks × telemóvel/tablet × ao alto/deitado × texto P/M/G × PT/EN;
-   - cada linha do Editor mudada, com o efeito visto no ecrã;
-   - corrigir até ficar limpo.
-3. **Página de validação** (artifact, PT-PT): os prints, o que confirmar, onde abrir no Lab e as decisões com recomendação.
-4. **O developer valida**, e o lote fica confirmado.
-5. **Kit** ao lado: as regras em C# fora do Unity, com testes e mutações.
-6. **Brief para o Unity** → builder Opus → volta visual → testes → commit por caminho → `update-ref`.
-7. **Sempre ≥ 2 blocos validados por ele à frente do Unity.** Se faltarem, aviso logo e digo o que tem de ir ver ao Lab.
-
-## 2. Falar com o developer
+## 1. Falar com o developer
 - PT-PT, curto. Uma linha por lançamento; explicar cada ronda uma vez, quando volta.
 - **Em cada relatório, o ponto de situação:**
   - o que está a correr;
@@ -23,7 +11,7 @@ Ler depois de cada compactação e sempre que o developer pedir. Em caso de dúv
 - Perguntas: primeiro explicar a funcionalidade, depois a recomendação. Nunca formulários.
 - Modo contínuo: não parar à espera. Decidir pela recomendação e reportar.
 
-## 3. A ordem dos domínios
+## 2. A ordem dos domínios
 - **Até aos testes** (25–31 jan, no tablet dele e na parede impressa), por ordem:
   1. Fundações ✓
   2. M2 · serviços e ecrãs
@@ -35,10 +23,34 @@ Ler depois de cada compactação e sempre que o developer pedir. Em caso de dúv
   8. PR · semana de prontidão (18–22 jan)
 - **Depois dos testes:** M2c Editor e Publicar → M14a Chafariz (fevereiro) → PUB, o servidor intermédio do Ask → M12a → M6 momentos → M7 jogos → M8 jogar em grupo → M9 a cidade hoje → M11 álbum → M12b → M14b → M15 lançamento.
 
+## 3. Como trabalhamos (a big picture)
+1. **O Lab primeiro.** Cada domínio é desenhado e decidido no Lab, e o Unity só implementa.
+2. **Eu valido cada bloco no Lab:**
+   - prints em 4 looks × telemóvel/tablet × ao alto/deitado × texto P/M/G × PT/EN;
+   - cada linha do Editor mudada, com o efeito visto no ecrã;
+   - corrigir até ficar limpo.
+3. **Página de validação** (artifact, PT-PT): os prints, o que confirmar, onde abrir no Lab e as decisões com recomendação.
+4. **O developer valida**, e o lote fica confirmado.
+5. **Kit** ao lado: as regras em C# fora do Unity, com testes e mutações.
+6. **Brief para o Unity** → builder Opus → volta visual → testes → commit por caminho → `update-ref`.
+7. **Sempre ≥ 2 blocos validados por ele à frente do Unity.** Se faltarem, aviso logo e digo o que tem de ir ver ao Lab.
+
+
 ## 4. Cada ronda
-- **Ordem:**
+Cada passo de mandar um agente implementar uma ronda no lab ou no unity, seguir esta sequencia: 
+- Dar-lhe o briefingue do worker com a tarefa a fazer para ele ler regras contexto e analisar estrutura de lab ou projeto unity consoante onde vai implementar e pedir para: 
+  a) analisar lab/projeto e ver o melhor plano de implementaçao dessas features
+  b) confirmar bem estrutura e se há duplicações de alguma feature ou elemento ou funcçoes ou componentes que possa depois causar confusao - exemplo o dominio search, a pagina de definições, os markers, etc - várias coisas foram sendo implementadas em vários sitios e só mais tarde se reparou que devia ser tudo unificado e remover duplicações - e este trabalho de confirmar que já se limpou bem duplicações ainda precisa de ser feito e muito bem confirmado antes de implementar cada conjunto de features - então avaliar bem isto: essas features já tem um codigo limpo e bem organizado e no sitio certo e sem duplicações e divissao de responsabilidades que não deviam existir??  
+  c) retornar esse plano ao arquiteto para confirmação e análise crítica (o "plan gate" do pacote §3.5, também nas rondas do Lab; a auditoria de duplicações está no pacote §3.2)
+- Dar-lhe a análise critica do plano e correçoes necessárias ou 2ª avaliações para confirmar melhores opções e mandar avançar com implementação, seguindo a seguinte **Ordem:**
   1. implementar e compilar;
-  2. volta visual: a) garantir design moderno wow imersivo minimalista - exemplos: C:\Users\franc\Desktop\TileStories\proj_guides\design_examples , e tambem design interativo motion efeitos profundidade 3D parallax wow em termos dinamicos. Para tal tirar prints a todos os detalhes importantes das features implementadas e avaliar bom design de cada parte constituinte ao longo de todo o fluxo de ações possíveis pelo user nessas features e avaliar bom design e funcionalidades em premium e playfull * light e dark * tamanho s, l, g * PT e ingles, expert e fun * telem e tablet * vertical e horizontal; tudo tem que ser wow em termos de UX, design e interação. b) garantir que editor tab funciona corretamente: cada mudança em cada linha de config tem a correta execução na app? temos boa hierarquia de configs e os configs internos não mudam configs principais? e temos todos os bons configs a disponibilizar ao developer mas sem configs irrelevantes? e temos tudo bem domain centric e com boa hierarquia, sem ter inner components ou labels fora do contentor do componente, etc;
+  2. volta visual: 
+    a) Prints ao ecra para avaliar UX e design em todos os ecras e detalhes importantes das features implementadas e avaliar bom design e usability de cada parte constituinte ao longo de todo o fluxo de ações possíveis pelo user nessas features e avaliar bom design e funcionalidades em premium e playfull * light e dark * tamanho s, l, g * PT e ingles, expert e fun * telem e tablet * vertical e horizontal; tudo tem que ser wow em termos de UX, design e interação; avaliar: 
+      a.1) garantir design moderno wow imersivo minimalista profundidade camadas - exemplos: C:\Users\franc\Desktop\TileStories\proj_guides\design_examples (imagens grandes de fundo, elementos sobre imagem com sombra elegante e suave e ajustada aos elementos - não um borrão preto retangular, botões e paineis bem definidos com volume/transparencia/sombra/contornos/immersive/glass/minimalismo, bom uso de cor premium vss playfull, contraste); 
+      **contraste com camadas (glass):** mede-se entre o texto/ícone e os píxeis finais atrás dele (imagem + todas as camadas somadas), nos piores píxeis (azulejo branco ao sol); as camadas intermédias não precisam de contraste entre si; texto ≥ 4,5:1 (alvo 5:1 nas paredes), texto grande e ícones ≥ 3:1; usar o vidro mais leve que o garanta. Regra completa: `30` §3;
+      a.2) garantir design dinamico: interativo motion efeitos profundidade 3D parallax wow sons haaptic; 
+      a.3) garantir boa UX: usability (eficiente, eficaz, satisfação), intuitivo, bons afordances, controlo e liberdade do user para entrar sair voltar undo parar etc, visibilidade do estado do sistema, boa descoverrability, simplicidade e minimalismo. 
+    b) garantir que Editor tab funciona corretamente: cada mudança em cada linha de config tem a correta execução na app? temos boa hierarquia de configs e os configs internos não mudam configs principais? e temos todos os bons configs a disponibilizar ao developer mas sem configs irrelevantes? e temos tudo bem domain centric e com boa hierarquia, sem ter inner components ou labels fora do contentor do componente, etc;
   3. um print feio bloqueia, e corrige e continua depois;
   4. testes automáticos da funcionalidade e dos casos-limite - e pensar se é necessário algum teste Core que pode ser afetado por outras implementações e é fundamental ir sendo verificado? 
   5. commit.
