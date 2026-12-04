@@ -89,6 +89,10 @@ namespace TileStories.Data
         // This POI's guide script (Editor node 3.3.7): its written tour's steps, or "card" (the tour made from the card)
         public GuideScript tour = new();
 
+        // This place's Media here on the wall (3.3.5 places.a-poi.on-the-wall; the Lab's world.onWall): its Wall Life uses, each an
+        // EffectUse as the wall's own in wall-life.json
+        public List<EffectUse> on_wall = new();
+
         public void OnBeforeSerialize()
         {
         }

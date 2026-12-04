@@ -76,9 +76,13 @@ namespace TileStories.Services
 
         // The floor of a loop now (the gate's floor; null: none): the tier's starting form, the guard's floor for its kind (Wall's
         // EffectGuardRule.FormFor(kind, steps), passed in), one form more while the phone warns of heat
-        public static EffectForm? Floor(DeviceTierState st, EffectForm? guardFloor, ThermalWarning thermal, DeviceTierPolicy p)
+        public static EffectForm? Floor(DeviceTierState st, EffectForm? guardFloor, ThermalWarning thermal, DeviceTierPolicy p) =>
+            Floor(FormOf(DefOf(st.Tier, p).form), guardFloor, thermal);
+
+        // The floor from a given starting form (a kind whose own record budgets it per tier, as Wall Life's kinds, starts from Full)
+        public static EffectForm? Floor(EffectForm start, EffectForm? guardFloor, ThermalWarning thermal)
         {
-            var f = FormOf(DefOf(st.Tier, p).form);
+            var f = start;
             if (guardFloor.HasValue && guardFloor.Value > f) f = guardFloor.Value;
             if (thermal != ThermalWarning.None) f = f == EffectForm.Full ? EffectForm.Calm : EffectForm.Still;
             return f == EffectForm.Full ? (EffectForm?)null : f;

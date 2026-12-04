@@ -82,6 +82,9 @@ namespace TileStories.Wall
         // Why it waits for its place's time ("" = it does not): its place not built yet, or gone (the Lab's life.timeWait answer)
         public string TimeWait = "";
 
+        // Why its kind is left out on this phone ("" = it is not): Off on its tier (the kind's record, Lab L3f lifeTierForm)
+        public string TierOff = "";
+
         // Its look's knobs the director reads
         public double EveryMinS;
         public double EveryMaxS;

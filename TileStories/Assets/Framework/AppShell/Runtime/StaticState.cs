@@ -66,7 +66,7 @@ namespace TileStories.AppShell
             new Entry(typeof(AppNetwork), AppNetwork.ResetStaticState, "Service", "Outbox", "LastSent"),
             new Entry(typeof(AppPacks), AppPacks.ResetStaticState, "Service"),
             new Entry(typeof(AppPacksHost), AppPacksHost.ResetStaticState, "_space"),
-            new Entry(typeof(AppDevice), AppDevice.ResetStaticState, "_policy", "_hint", "_warmup", "_warmS", "State", "Warming", "WarmupMedianMs", "WarmupFrames", "Thermal", "Changed"),
+            new Entry(typeof(AppDevice), AppDevice.ResetStaticState, "_policy", "_hint", "_warmup", "_warmS", "State", "Warming", "WarmupMedianMs", "WarmupFrames", "Thermal", "LastFrameMs", "GuardSteps", "Changed"),
             new Entry(typeof(AppOfflineForms), AppOfflineForms.ResetStaticState, "Current"),
             new Entry(typeof(AppPolicyHost), AppPolicyHost.ResetStaticState, "_policy"),
             new Entry(typeof(AppVisit), AppVisit.ResetStaticState, "Clock"),

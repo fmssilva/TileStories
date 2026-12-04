@@ -3,12 +3,14 @@ using System;
 namespace TileStories.Data
 {
     // App > 1.5 Policy: Apps/<Wall>/Data/app/policy.json (the family app.policy, AppShellRegistrations.Policy): one record, a field per
-    // part (the family writes the header; a fresh record writes nothing). M3's effect policy joins it later.
+    // part (the family writes the header; a fresh record writes nothing).
     [Serializable]
     public class PolicySettings
     {
         public PacksPolicy packs = new PacksPolicy();
         public OfflinePolicy offline = new OfflinePolicy();
+        // App > 1.5 > What plays at once and Performance's frame guard, the tiers, Wall Life's kinds (EffectPolicy, Wall's records)
+        public EffectPolicy effects = new EffectPolicy();
     }
 
     // App > 1.5 Policy > Packs and downloads, and Library > 5.5 Offered before the visit (app/policy.json's packs; the Lab's

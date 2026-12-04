@@ -14,7 +14,12 @@ namespace TileStories.AppShell
     {
         private readonly FrameTiming[] _timings = new FrameTiming[1];
 
-        private void Start() => AppDevice.Begin(new DeviceHint(SystemInfo.systemMemorySize, ""));
+        private void Start()
+        {
+            // - the heat warning through Adaptive Performance (None without an active provider)
+            AppDevice.Thermal = new AdaptivePerformanceThermal();
+            AppDevice.Begin(new DeviceHint(SystemInfo.systemMemorySize, ""));
+        }
 
         private void Update() => AppDevice.Frame(FrameMs(_timings), Time.unscaledDeltaTime);
 

@@ -139,6 +139,8 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
                 Debug.LogError("[WallSession] No IWallTracker component found on this GameObject. Add MockLocalizationProvider or ImmersalWallTracker.");
             // - the AR session's host: its state machine shows and hides this wall's content (WallArSessionHost)
             WallArSessionHost.Of(this);
+            // - the effect director: Wall Life's uses capped by the policy, the phone's tier and the frame guard (EffectDirector)
+            EffectDirector.Of(this);
 
             if (poiAnchorPrefab == null)
                 Debug.LogWarning("[WallSession] POI anchor prefab is not assigned. Spawning anchor-only objects until marker view is added.");

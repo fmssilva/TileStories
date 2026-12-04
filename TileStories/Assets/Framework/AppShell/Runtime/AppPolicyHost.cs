@@ -9,7 +9,8 @@ namespace TileStories.AppShell
 {
     // Applies the wall's app/policy.json (PolicySettings) to the running app: Without a network's two inputs (A mark only, the slow
     // network's seconds) to the app's network (AppNetwork.Service), the Wi-Fi rule and the offer's switch to the visit pack
-    // (AppPacks.Service), each read at each apply. Services cannot read Data: this host turns the
+    // (AppPacks.Service), each read at each apply; the effect policy to the wall's effect director (EffectDirector.Policy) and its
+    // tiers to the phone's tier (AppDevice.UsePolicy). Services cannot read Data: this host turns the
     // record into plain inputs. It reads the record when a scene with a wall loads, and again on each live push from the POI Editor
     // (LivePlayModePolicyApplier).
     public static class AppPolicyHost
@@ -46,11 +47,14 @@ namespace TileStories.AppShell
         {
             _policy = policy ?? new PolicySettings();
             Apply();
+            var session = Object.FindFirstObjectByType<WallSession>();
+            if (session != null) EffectDirector.Of(session).Policy = _policy.effects ?? new EffectPolicy();
         }
 
         // The record's inputs to the visit pack and the app's network as they are now (also when the network is composed after the record arrived)
         public static void Apply()
         {
+            AppDevice.UsePolicy((_policy.effects ?? new EffectPolicy()).tiers);
             var packs = AppPacks.Service;
             if (packs != null)
             {

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using TileStories.Data;
 using TileStories.Services;
 
 namespace TileStories.Wall
@@ -30,10 +31,15 @@ namespace TileStories.Wall
                 WallDocumentScope.Wall))
             .ToList();
 
+        // Wall Life: Apps/<Wall>/Data/wall-life.json (the wall's looks over the seed, its own uses, its budget; EffectDirector reads it)
+        public static readonly WallDocumentFamily<WallLifeDocument> Life =
+            new WallDocumentFamily<WallLifeDocument>("wall-life", "wall-life.json", 1, Owner, WallDocumentScope.Wall);
+
         // Register Wall's families
         public static void Register(WallDocumentFamilyRegistry families)
         {
             foreach (var family in ConfigFamilies) families.Add(family);
+            families.Add(Life);
         }
 
         // place tap: the visitor tapped a place's marker (MarkerSelectable); ar state: the AR session's state changed (WallArSession: what =

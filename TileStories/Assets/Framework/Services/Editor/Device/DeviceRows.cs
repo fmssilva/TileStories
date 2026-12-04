@@ -1,15 +1,15 @@
 using System.Linq;
 using UnityEditor;
 using UnityEngine;
+using TileStories.AppShell;
 using TileStories.Services;
 
 namespace TileStories.Editor
 {
-    // App > 1.5 > Performance > The phone's tier: its read-only lines.
-    // App > 1.5 > Performance > The phone's tier: read only, one line per tier from DeviceTierPolicy, then how it is found.
+    // App > 1.5 > Performance > The phone's tier: read only, one line per tier from App policy's tiers, then how it is found.
     // The phone's tier (DeviceTierRule): never a per-device setting. Its passive line says how it is picked ("Measured on the phone at
     // its start", or in Play Mode this run's tier and how it was found); one line per tier from the policy (its loops in view, whether a
-    // showcase plays, its starting form). The numbers are DeviceTierPolicy's defaults until M3's effect policy holds them.
+    // showcase plays, its starting form), read from app/policy.json's effects.tiers (DeviceTierPolicy's defaults when the wall has none).
     public static class DeviceRows
     {
         [EditorRow("app.policy.performance.device-tier")]
@@ -17,7 +17,7 @@ namespace TileStories.Editor
         {
             EditorRowDrawers.Passive(row, Now(Application.isPlaying));
             using (new EditorGUI.IndentLevelScope())
-                foreach (string line in Lines(new DeviceTierPolicy()))
+                foreach (string line in Lines(ctx.Record(AppShellRegistrations.Policy).effects?.tiers))
                     EditorGUILayout.LabelField(new GUIContent(line, line), EditorStyles.miniLabel);
         }
 

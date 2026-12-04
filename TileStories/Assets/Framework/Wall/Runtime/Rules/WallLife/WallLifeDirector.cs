@@ -9,6 +9,7 @@ namespace TileStories.Wall
     // Editor rows app.policy.what-plays-at-once and places.the-wall.on-the-wall.its-media-here). Pure: every input is an argument, the
     // memory is LifeDirectorState, the random draw is injected. Each frame it says, for every use, whether it plays, its envelope and
     // run, whether it waits for a slot and why it is paused:
+    //   - a kind Off on the phone's tier is left out (Lab L3f);
     //   - a scene takes the wall: every use waits;
     //   - a use's When (WallTime) must fit the wall's time; outside it, it waits and plays again from its start when the time comes back;
     //   - a place's uses follow its presence through time (not built yet, gone);
@@ -46,6 +47,12 @@ namespace TileStories.Wall
                     Id = u.Id, Trigger = u.Trigger, Showcase = u.Showcase, Still = u.Still, On = u.InView && now >= u.StartS,
                 };
                 all.Add((u, r, st));
+                if (!string.IsNullOrEmpty(u.TierOff))
+                {
+                    st.On = false;
+                    st.Paused = u.TierOff;
+                    continue;
+                }
                 if (!string.IsNullOrEmpty(ctx.Suspend))
                 {
                     st.On = false;

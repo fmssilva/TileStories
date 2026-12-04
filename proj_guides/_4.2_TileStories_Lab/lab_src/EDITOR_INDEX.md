@@ -798,9 +798,9 @@ No lower owner on purpose: a wall may only be quieter, never louder (its quieter
 | Social switches and moderation | later · M14 |  | `pol:fx` | For shared moments and visitor content (visitor content is never Media). |
 | **Performance** | decided | `D.app.effectPolicy.guard` | `pol:perf` | How the app keeps its frame rate: the phone's tier (one scale for media, packs and effects), the frame guard, battery saver, and when Bright light turns on. |
 | › The phone's tier (read only) | decided |  | `pol:perf` | Read only: the tier measured on the phone at its start (one scale: media, packs, effects), and what each tier allows. *source DeviceTierRule.* |
-| › Frame budget (ms) | decided | `D.app.effectPolicy.guard.budget_ms` | `pol:perf` | The longest a frame may take (33 ms: 30 frames a second); over it for the time below, the loops in view drop one form, the least important first. |
-| › Over the budget for (s) | decided | `D.app.effectPolicy.guard.over_s` | `pol:perf` | How long the frames stay over the budget before a loop steps down (2 s). |
-| › Back after (s) | decided | `D.app.effectPolicy.guard.back_s` | `pol:perf` | How long the frames stay under the budget before every loop comes back (10 s). |
+| › Frame budget (ms) | decided | `D.app.effectPolicy.guard.budget_ms` | `pol:perf` | The longest a frame may take (33 ms: 30 frames a second); over it for the time below, the loops in view drop one form, the least important first. *field app.policy:effects.guard.budget_ms; range 16-66 ms; default 33.* |
+| › Over the budget for (s) | decided | `D.app.effectPolicy.guard.over_s` | `pol:perf` | How long the frames stay over the budget before a loop steps down (2 s). *field app.policy:effects.guard.over_s; range 0.5-10 s; default 2.* |
+| › Back after (s) | decided | `D.app.effectPolicy.guard.back_s` | `pol:perf` | How long the frames stay under the budget before every loop comes back (10 s). *field app.policy:effects.guard.back_s; range 2-30 s; default 10.* |
 | › Battery saver | later · M2a |  | `pol:perf` | When the phone saves its battery, the loops in view step down as under the frame guard. *Note: No Lab behaviour: designed with M2a's device state (its key is born there).* |
 | › Bright light from | decided | `D.app.brightLight.threshold` | `pol:perf` | The camera's brightness (0-1) at which Bright light turns on (0.8 by default: a sunlit wall of pale tiles); the look Bright light gives is 1.2.1's. *field app.design:bright_light.threshold; range 0.5-1; default 0.8.* |
 

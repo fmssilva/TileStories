@@ -60,6 +60,24 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
+        public void TierOff_TheKindIsLeftOut_ItsReasonSaid_TheOthersKeepTheirSlots()
+        {
+            var uses = Resting();
+            uses.Single(u => u.Id == "birds").TierOff = "off on a low phone (its kind's budget)";
+            var state = new LifeDirectorState();
+            List<LifeUseState> s = null;
+            bool birdsRan = false;
+            for (double t = 0; t <= 6; t += 0.15)
+            {
+                s = WallLifeDirector.Step(state, uses, new LifeContext { Now = t, Loops = 3 }, () => 0.5);
+                birdsRan |= Of(s, "birds").Run >= 0 || Of(s, "birds").Env > 0;
+            }
+            Assert.IsFalse(birdsRan, "Off on this tier: never plays");
+            Assert.AreEqual(("off on a low phone (its kind's budget)", false), (Of(s, "birds").Paused, Of(s, "birds").On));
+            Assert.AreEqual("", Of(s, "tram").Paused, "the other kinds play");
+        }
+
+        [Test]
         public void LoopCap_TheContinuousHostsLeaveOneSlotToAnOccasionalRun()
         {
             var state = new LifeDirectorState();

@@ -553,6 +553,7 @@ TileStories/Assets/Framework/Wall/Runtime/WallData	the wall's data files in memo
 TileStories/Assets/Framework/Wall/Runtime/WallData/WallDataFiles.cs	Split (WallConfigData -> its files + developer switches), Assemble (files -> WallConfigData; every dropped field filled from its initializer first, since JsonUtility leaves a dropped string with no initializer null), DocumentTexts / AssembleTexts (the undo history's documents)
 TileStories/Assets/Framework/Wall/Runtime/FlatWall	the flat wall without AR (a phone without AR): its view
 TileStories/Assets/Framework/Wall/Runtime/FlatWall/World	FlatWallView: the wall's photo, its markers, an orthographic camera, pan and pinch
+TileStories/Assets/Framework/Wall/Runtime/WallLife	Wall Life: the effect director (EffectDirector) and its player over the rules
 TileStories/Assets/Framework/Wall/Runtime/Zoom	the zoom's on-screen controls
 TileStories/Assets/Framework/Wall/Runtime/Zoom/Screen	the zoom buttons: UI Toolkit view, its .uxml and .uss
 TileStories/Assets/Framework/Wall/Runtime/Zoom/Screen/ZoomControlView.uss	button styling, UI Toolkit USS only (no web-CSS gap/border/cursor/calc: UI Toolkit drops them with an import warning)

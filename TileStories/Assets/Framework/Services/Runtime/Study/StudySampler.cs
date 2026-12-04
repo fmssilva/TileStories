@@ -4,9 +4,9 @@ using UnityEngine;
 namespace TileStories.Services
 {
     // The study's two automatic events, on the app's own object: `frame perf` once a minute and `app error`.
-    //   - frame perf: ms = the p95 of the minute's frame times (StudyEventRule.FrameP95); what = the thermal state (AppDevice.Thermal
-    //     through DeviceTierRule.Warning: none | imminent | throttling; none while no port runs). The frames are kept only while a
-    //     session is open.
+    //   - frame perf: ms = the p95 of the minute's frame times (StudyEventRule.FrameP95: the frame's work time, AppDevice.LastFrameMs,
+    //     where the phone gives it, else the frame's interval); what = the thermal state (AppDevice.Thermal through
+    //     DeviceTierRule.Warning: none | imminent | throttling; none while no port runs). The frames are kept only while a session is open.
     //   - app error: an error or an exception of Unity's log, its first 40 characters; at most MaxErrors a session; an error raised
     //     while one is being written is not logged (never re-entrant).
     public sealed class StudySampler : MonoBehaviour
@@ -34,7 +34,7 @@ namespace TileStories.Services
                 _sinceFlush = 0f;
                 return;
             }
-            Sample(Time.unscaledDeltaTime * 1000.0, Time.unscaledDeltaTime);
+            Sample(AppDevice.LastFrameMs ?? Time.unscaledDeltaTime * 1000.0, Time.unscaledDeltaTime);
         }
 
         // One frame's time kept (a test plants its own); the minute's end writes it

@@ -3,13 +3,14 @@ using System.Collections.Generic;
 
 namespace TileStories.Services
 {
-    // The phone's tier for the whole app.
     // The phone's tier for the whole app: the hint at start, the warm-up's measure, the live step.
     // The phone's tier (DeviceTierRule), one scale the app's media, packs and effects read (AppDevice.Tier, never measured again by a
     // domain). Begin takes the phone's hint (its memory, its GPU class: "" until a lookup exists); each frame hands its work time (the
     // CPU frame time of FrameTimingManager, null when the phone gives none) and its seconds: the warm-up collects them for
     // DeviceTierPolicy.warmup_s, then AfterWarmup decides (the measure wins; too few frames, the hint stays), then Step follows High's
-    // headroom (the frame guard's steps are M3's: 0 until then) and the thermal warning (Thermal: null until Adaptive Performance runs).
+    // headroom (GuardSteps: the frame guard's steps, set each frame by Wall's EffectDirector) and the thermal warning (Thermal: the
+    // Adaptive Performance port where it runs, null elsewhere). LastFrameMs is the one capture every reader shares (the frame guard,
+    // the study's frame perf). UsePolicy takes App policy's tiers (app/policy.json's effects.tiers, AppShell's AppPolicyHost).
     // Plain C#: AppShell's AppDeviceHost feeds it from the boot's app object; a test feeds planted frames.
     public static class AppDevice
     {
@@ -38,13 +39,19 @@ namespace TileStories.Services
         // The thermal port (null: none, read as no warning)
         public static IThermalState Thermal;
 
+        // The last frame's work time in ms (null: the phone gave none; the Editor never does)
+        public static double? LastFrameMs { get; private set; }
+
+        // The frame guard's steps now (Wall's EffectGuardRule through its EffectDirector; any step drops High's headroom gain)
+        public static int GuardSteps;
+
         // One per change of the tier or of how it was found
         public static event Action Changed;
 
-        // Start: the hint's tier while the warm-up runs (policy null: the kit's defaults, until M3's EffectPolicy holds the tiers)
+        // Start: the hint's tier while the warm-up runs (policy null: the one in use, App policy's once AppPolicyHost applied it)
         public static void Begin(DeviceHint hint, DeviceTierPolicy policy = null)
         {
-            _policy = policy ?? new DeviceTierPolicy();
+            if (policy != null) UsePolicy(policy);
             _hint = hint;
             _warmup.Clear();
             _warmS = 0;
@@ -54,9 +61,13 @@ namespace TileStories.Services
             Set(DeviceTierRule.Start(hint, _policy));
         }
 
+        // App policy's tiers (null: the framework's defaults); the tier already found stays
+        public static void UsePolicy(DeviceTierPolicy policy) => _policy = policy ?? new DeviceTierPolicy();
+
         // One frame: its work time in ms (null: the phone gave none) and its unscaled seconds
         public static void Frame(double? frameMs, double dtS)
         {
+            LastFrameMs = frameMs.HasValue && frameMs.Value > 0 ? frameMs : null;
             if (Warming)
             {
                 if (frameMs.HasValue && frameMs.Value > 0) _warmup.Add(frameMs.Value);
@@ -65,7 +76,7 @@ namespace TileStories.Services
                 return;
             }
             if (frameMs.HasValue && frameMs.Value > 0)
-                Set(DeviceTierRule.Step(State, frameMs.Value, dtS, DeviceTierRule.Warning(Thermal), 0, _policy));
+                Set(DeviceTierRule.Step(State, frameMs.Value, dtS, DeviceTierRule.Warning(Thermal), GuardSteps, _policy));
         }
 
         // The warm-up ends now: the frames kept decide, or the hint stays
@@ -97,6 +108,8 @@ namespace TileStories.Services
             WarmupMedianMs = 0;
             WarmupFrames = 0;
             Thermal = null;
+            LastFrameMs = null;
+            GuardSteps = 0;
             Changed = null;
         }
     }

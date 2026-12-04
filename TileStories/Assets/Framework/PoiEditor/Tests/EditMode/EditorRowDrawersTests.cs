@@ -123,11 +123,12 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(drawn.Any(d => d.Family == "number"), "1.2.1 draws no slider");
 
             var perf = _drawn.Where(d => Node("1.5").RowsOf("pol:perf").SelectMany(g => g.Rows).Any(r => r.Id == d.Id)).ToList();
-            Assert.AreEqual(1, perf.Count(d => d.Family == "number"), "1.5 shows one live row");
-            Assert.AreEqual("Bright light from", perf.Single(d => d.Family == "number").Label);
+            CollectionAssert.AreEqual(new[] { "Frame budget (ms)", "Over the budget for (s)", "Back after (s)", "Bright light from" },
+                perf.Where(d => d.Family == "number").Select(d => d.Label).ToArray(), "1.5 shows four live rows: the frame guard's three (M3h) and Bright light from");
             Assert.AreEqual("passive", perf.Single(d => d.Id == "app.policy.performance.device-tier").Family, "the phone's tier: its read-only line (M2a4)");
-            Assert.IsTrue(perf.Where(d => d.Family != "number" && d.Id != "app.policy.performance.device-tier").All(d => d.Family == "planned"), "its other rows are dimmed");
-            StringAssert.EndsWith("planned, M3", perf.First(d => d.Label.StartsWith("Frame budget")).Label, "...each with its block");
+            var dimmed = perf.Where(d => d.Family != "number" && d.Id != "app.policy.performance.device-tier").ToList();
+            Assert.IsTrue(dimmed.Count > 0 && dimmed.All(d => d.Family == "planned"), "its other rows are dimmed");
+            StringAssert.Contains("planned", dimmed.First().Label, "...each with its block");
         }
 
         [UnityTest]

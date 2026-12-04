@@ -5213,8 +5213,17 @@
          "status": "decided",
          "data": "D.app.effectPolicy.guard.budget_ms",
          "part": "pol:perf",
-         "block": "M3",
-         "help": "The longest a frame may take (33 ms: 30 frames a second); over it for the time below, the loops in view drop one form, the least important first."
+         "block": "M3h",
+         "help": "The longest a frame may take (33 ms: 30 frames a second); over it for the time below, the loops in view drop one form, the least important first.",
+         "field": "app.policy:effects.guard.budget_ms",
+         "range": {
+          "min": 16,
+          "max": 66,
+          "step": 1,
+          "unit": "ms"
+         },
+         "cell": "none",
+         "default": 33
         },
         {
          "id": "app.policy.performance.frame-guard.over",
@@ -5223,8 +5232,17 @@
          "status": "decided",
          "data": "D.app.effectPolicy.guard.over_s",
          "part": "pol:perf",
-         "block": "M3",
-         "help": "How long the frames stay over the budget before a loop steps down (2 s)."
+         "block": "M3h",
+         "help": "How long the frames stay over the budget before a loop steps down (2 s).",
+         "field": "app.policy:effects.guard.over_s",
+         "range": {
+          "min": 0.5,
+          "max": 10,
+          "step": 0.5,
+          "unit": "s"
+         },
+         "cell": "none",
+         "default": 2
         },
         {
          "id": "app.policy.performance.frame-guard.back",
@@ -5233,8 +5251,17 @@
          "status": "decided",
          "data": "D.app.effectPolicy.guard.back_s",
          "part": "pol:perf",
-         "block": "M3",
-         "help": "How long the frames stay under the budget before every loop comes back (10 s)."
+         "block": "M3h",
+         "help": "How long the frames stay under the budget before every loop comes back (10 s).",
+         "field": "app.policy:effects.guard.back_s",
+         "range": {
+          "min": 2,
+          "max": 30,
+          "step": 1,
+          "unit": "s"
+         },
+         "cell": "none",
+         "default": 10
         },
         {
          "id": "app.policy.performance.battery-saver",
@@ -7412,7 +7439,8 @@
          "status": "decided",
          "data": "D.wall.onWall",
          "part": "wall:onwall",
-         "help": "Each use: its look, intensity, placement, cue (Time and date: When, At a zoom's moment), links, Points at the content."
+         "help": "Each use: its look, intensity, placement, cue (Time and date: When, At a zoom's moment), links, Points at the content.",
+         "block": "M3h"
         },
         {
          "id": "places.the-wall.on-the-wall.a-scene",
@@ -7483,7 +7511,8 @@
          "check": {
           "group": "9.5",
           "severity": "warn"
-         }
+         },
+         "block": "M3h"
         },
         {
          "id": "places.the-wall.on-the-wall.everything-on-this-wall",
@@ -7491,7 +7520,8 @@
          "kind": "view",
          "status": "decided",
          "part": "wall:all",
-         "help": "A view: every use, its cost against the budget."
+         "help": "A view: every use, its cost against the budget.",
+         "block": "M3h"
         }
        ]
       },
@@ -8302,7 +8332,8 @@
          "status": "decided",
          "data": "D.wall.onWall",
          "part": "pl:onwall",
-         "help": "The look it picks, intensity, placement (anchor shape, offset, corners), cue, links."
+         "help": "The look it picks, intensity, placement (anchor shape, offset, corners), cue, links.",
+         "block": "M3h"
         },
         {
          "id": "places.a-poi.on-the-wall.its-cue-time-and-date",
@@ -8313,7 +8344,8 @@
          "data": "D.wall.onWall",
          "part": "pl:onwall",
          "help": "When (from, to) and At a zoom's moment (Any · each highlight's zoom stop).",
-         "addedFromLog": "2.32.0"
+         "addedFromLog": "2.32.0",
+         "block": "M3h"
         },
         {
          "id": "places.a-poi.on-the-wall.points-at-the-content",
@@ -8322,7 +8354,8 @@
          "status": "decided",
          "data": "D.wall.onWall",
          "part": "pl:onwall",
-         "help": "Yes · No: Expert plays only those in a tour."
+         "help": "Yes · No: Expert plays only those in a tour.",
+         "block": "M3h"
         },
         {
          "id": "places.a-poi.on-the-wall.plays-make-media-for-this-use",
@@ -8331,7 +8364,8 @@
          "status": "decided",
          "part": "pl:onwall",
          "help": "A passive Plays line and the make flow inline.",
-         "data": "D.wall.onWall"
+         "data": "D.wall.onWall",
+         "block": "M3h"
         }
        ]
       },
@@ -9912,7 +9946,8 @@
        "part": "lk:looks",
        "help": "Wall effects (the Wall Life looks, portals, art styles), a model's look on the wall, 3D on the wall.",
        "cell": "none",
-       "default": null
+       "default": null,
+       "block": "M3h"
       },
       {
        "id": "library.media-looks.time-of-day-looks",
@@ -10637,7 +10672,7 @@
        "owner": "wall",
        "part": "lk:looks",
        "help": "Wall Life's seven kinds as records (Repaint, Flat animation, Hinged piece, Agent on a path, Particles, Glowing points, Screen guest): where each stands, when it plays, and its form on a Low, Mid and High phone (Full · Still · Off), edited in place; a kind's looks named.",
-       "block": "M3",
+       "block": "M3h",
        "data": "D.effects.lifeKinds",
        "unity": "WallLifeKindRecord list in the app's policy; the director reads DeviceTierRule's tier",
        "note": "Lab L3f: lk:lifekinds in Looks by kind › Wall Life looks; prints design_review/l3f/s3_*.jpg. Record: part, name, where (region · path · band · points · edge), when (reveal · loop · focus · every · stand), tiers.low / .mid / .high (full · still · off)."

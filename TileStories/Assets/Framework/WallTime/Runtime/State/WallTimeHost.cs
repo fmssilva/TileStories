@@ -44,6 +44,12 @@ namespace TileStories.WallTime
             var rule = new TimeRule(definition ?? new WallTimeDefinition(), nowYear);
             if (State == null) State = new TimeState(rule, utcNow);
             else State.UseRule(rule);
+            // - Wall's seam: a Wall Life use's When against this clock (Wall never names WallTime)
+            if (_session != null)
+            {
+                var state = State;
+                EffectDirector.Of(_session).Player.WhenFits = tags => TimeTagRule.Fits(state.Rule, tags, state);
+            }
             Ready?.Invoke();
         }
 

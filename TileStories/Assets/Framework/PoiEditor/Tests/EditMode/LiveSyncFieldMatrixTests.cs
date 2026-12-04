@@ -360,6 +360,9 @@ namespace TileStories.Editor.Tests
             // builds its Editor rows (TourStepVoiceSceneTests, VoicePackImporterTests)
             { "pois[].tour", "the guide script: read when the step plays (TourStepVoiceSceneTests)" },
             { "guide", "the guide's settings: read when a step plays (TourStepVoiceSceneTests)" },
+            // A place's Wall Life uses: the effect director reads them at each wall load and respawn (EffectDirectorSceneTests); no
+            // Editor row writes them until 3.3.5's lists are built (M3h step 5), then their live push joins this matrix
+            { "pois[].on_wall", "Wall Life uses: read by the effect director at load (EffectDirectorSceneTests); 3.3.5's rows not built yet" },
         };
 
         [Test]

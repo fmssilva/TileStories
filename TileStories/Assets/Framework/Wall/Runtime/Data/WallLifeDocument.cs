@@ -16,6 +16,10 @@ namespace TileStories.Data
         public int version = 1;
         public List<EffectDefinition> looks = new();
         public List<EffectUse> uses = new();
+
+        // The wall's effect budget in cost points (3.1.5 places.the-wall.on-the-wall.budget; the Lab's D.wall.budget): every use on the
+        // wall (its own and its places') counts its look's cost class (EffectBudgetRule)
+        public int budget = 25;
     }
 
     // One look (the Lab's EffectDefinition; Unity's EffectLibrary entry). Its knobs are a {key, value} list, as the cells are, and its
