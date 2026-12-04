@@ -21,7 +21,7 @@ namespace TileStories.Editor.Tests
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;
         private static readonly string[] Parts = { "ap:tok", "ap:uicues", "ap:acts" };
         // Drawn from their rows in the index (EditorRowDrawersTests owns their rows)
-        private static readonly string[] IndexParts = { "ap:look", "ap:type", "ap:frames", "ap:motion", "ap:fonts", "ap:icons", "ap:surf", "ap:comp", "ap:fxdef" };
+        private static readonly string[] IndexParts = { "ap:look", "ap:type", "ap:frames", "ap:motion", "ap:fonts", "ap:icons", "ap:comp", "ap:fxdef" };
         private static readonly string[] Shows = { "_showTokens", "_showCues", "_showActions" };
 
         private PoiEditorWindowHost _window;

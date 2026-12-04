@@ -9,7 +9,7 @@ using TileStories.Services;
 namespace TileStories.Editor
 {
     // The design system's own Editor rows and lists (App > 1.2.1, 1.2.3, 1.2.4, 1.2.5).
-    // The parts ap:look, ap:motion, ap:type, ap:frames, ap:fonts, ap:icons, ap:surf and ap:comp are drawn from the index; these are
+    // The parts ap:look, ap:motion, ap:type, ap:frames, ap:fonts, ap:icons and ap:comp are drawn from the index; these are
     // the rows whose storage is no plain field (a knob's cells, keyed by knob in app/design.json's theme.knobs), the read-only views
     // (the styles, the presets, the kit's component families) and the passive lines' values, plus the lists the theme owns (its
     // styles, modes and each knob's options), never copied into the index. A knob row finds its knob by the row's data path
