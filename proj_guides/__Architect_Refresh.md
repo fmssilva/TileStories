@@ -27,12 +27,25 @@ Ler depois de cada compactação e sempre que o developer pedir. Em caso de dúv
 1. **O Lab primeiro.** Cada domínio é desenhado e decidido no Lab, e o Unity só implementa.
 2. **Duas fases no Lab** (o developer, 2026-12-04; `lab-round` §1):
    - **Fase 1 · Base** = telemóvel ao alto · Premium + Playful · claro · EN · texto M. A feature toda (painéis, páginas, estados, linhas do Editor) só aqui; o agente propõe as boas opções de design para o framework + a recomendada por omissão; caminho Unity nomeado. Eu valido (prints, cada linha do Editor, limpo) → página → **ele valida** função, fluxo, painéis, onde fica cada coisa, look. Commit.
-   - **Fase 2 · Variantes**, só depois da aprovação: tablet, deitado, escuro, texto P/G, PT, Expert/Fun; testes completos; página só com o que muda ou partiu. Commit.
+   - **Fase 2 · Variantes**, só depois da aprovação e só para layouts que mudam e superfícies novas em escuro; texto P/G, PT e Fun verificados automaticamente (cortes, contraste), sem prints para ele (o Unity percorre cada variante); página só com o que muda ou partiu. Commit.
 3. **Página de validação** (artifact, PT-PT, sequencial): os prints da fase, o que confirmar, onde abrir no Lab e as decisões com recomendação.
 4. **O developer valida** cada fase; o lote fica confirmado depois da Fase 2.
 5. **Kit** ao lado: as regras em C# fora do Unity, com testes e mutações.
 6. **Brief para o Unity** → builder Opus → volta visual → testes → commit por caminho → `update-ref`.
-7. **Sempre ≥ 2 blocos validados por ele à frente do Unity.** Se faltarem, aviso logo e digo o que tem de ir ver ao Lab.
+7. **Sempre à frente do Unity: 2 motores prontos + 2 peles validadas por ele** (contados em separado). Se faltarem, aviso logo e digo o que tem de ir ver ao Lab.
+8. **Motor e pele.** Cada bloco Unity = motor (dados, regras do kit, serviços, linhas do Editor, testes) + pele (vistas). O motor arranca quando dados + linhas estão decididos (verificação técnica do Arquiteto); a pele espera a validação da Base por ele.
+9. **Blocos técnicos sem página para ele:** AR, serviços, rede, exportação, voz, inquéritos, testes. Basta a revisão do Arquiteto.
+10. **No máximo 2 páginas de validação abertas para ele**, pela ordem da fila do Unity; cada decisão com valor por omissão.
+11. **Tabela de fidelidade no Lab** (substitui "100 %", "80 %" e "pronto quando decidido"):
+   - dados e linhas do Editor 100 %; palavras 100 %;
+   - fluxo 90 %;
+   - aspeto 80 % na Base;
+   - tablet/deitado 70 %, só nos ecrãs cujo layout muda;
+   - movimento 60 %;
+   - regras puras 100 % nos kits;
+   - média 30 % (rascunhos);
+   - AR/dispositivo/desempenho ~0 % no Lab: vão para spikes iniciais no Unity;
+   - testes do Lab só guardam decisões.
 
 
 ## 4. Cada ronda

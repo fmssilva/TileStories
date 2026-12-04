@@ -10,7 +10,8 @@ description: A TileStories Lab round (HTML prototype, proj_guides/_4.2_TileStori
 ## 1. Per feature, in order
 - **Two stages** (the developer, 2026-12-04):
   - **Stage 1 · Base** = phone portrait · Premium + Playful · light · EN · text M. Build the whole feature (every panel, page, state, Editor row) only here. Propose the design options the framework should offer (Editor options) + the recommended default; the Unity path named. Walk, prints and page in Base only; tests = the logic + the critical path. The developer validates function, flow, panels, placement and look here. Commit.
-  - **Stage 2 · Variants** (only after he approves Base): tablet, landscape, dark, text S/L, PT, Expert/Fun. Fix layouts and contrast; full feature tests + mutation; page = only what changes per variant and what broke. Commit.
+  - **Stage 2 · Variants** (only after he approves Base): only layouts that change (tablet, landscape) and new surfaces in dark. Text S/L, PT, Fun: checked automatically (cuts, contrast), no prints for him (Unity walks every variant). Page = only what changes and what broke. Commit.
+  - **Fidelity:** data + Editor rows 100 %, words 100 %, flow 90 %, look 80 % in Base, tablet/landscape 70 % (only changed layouts), motion 60 %, pure rules 100 % in kits, media 30 % drafts, AR/device/performance ~0 % (early Unity spikes); Lab tests guard decisions only.
   - Never prints of other formats/looks in Stage 1; never re-decide Base in Stage 2.
 - **Plan first** (`__AI_worker.md` §3.2): existing behaviour first (search by what it does; a proposed mechanism is a hypothesis; extend, never a second), plus the duplication audit. Each step names "existing: <owner + rule>" or "none found: <queries>".
 0. **Shared parts:** base components + global tokens; no literals. Missing token/component → shared layer, never local.

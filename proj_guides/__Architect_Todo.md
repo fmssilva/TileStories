@@ -20,7 +20,7 @@ The big tasks across rounds. Re-read at session start and after a compaction. Ti
 ## Recurring
 - [ ] **FULL PlayMode** after each merged block, at night or while the developer is away. FULL ≤ 60 min, CORE ≤ 15 min; a block that pushes either past its cap fixes it in the same block.
 - [ ] **System self-review every 4-5 rounds** (skill `guidelines-review` SELF). Last: 2026-12-01 (`_6.11`, applied).
-- [ ] **Before each domain's Unity block:** the briefing with prints, the Lab at 100 %, the developer's OK (`_6.0` §4).
+- [ ] **Before each domain's Unity block:** the briefing with prints, the Lab at the fidelity table (`__Architect_Refresh.md` §3), the developer's OK (`_6.0` §4).
 - [ ] **Before the store release:** the "Before publishing" review of credits and licences.
 
 ## Later blocks (in order, `_6.0` §4)
