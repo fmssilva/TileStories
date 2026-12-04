@@ -869,3 +869,5 @@ card and terms". Same check for Results, Minimap, Onboarding and the other `UI/S
 One spot rule for things tied to a place on the wall: the tour balloon (`world/world-tour.js` wtHomeSolve) and On tap's float
 (`world/on-tap.js` tapSpotSolve) each solve "beside the place, clear of markers, inside the band" with their own candidates and costs.
 Merge into one WallSpotRule (Unity: one plain C# rule) once both are approved.
+
+Unity main screen, seen by T4's contrast capture (Editor, 390 x 844): the zoom control's "Zoom out" / "Zoom in" words overflow their 44 pt round buttons onto the wall and fail the per-letter rule (2/7 and 5/7 letters); the world label "Ribeira Palace" (white, no plate) fails over the pale painting (3/14). Recheck on the tablet Monday; the fix belongs to the zoom control's and the marker label's own blocks.

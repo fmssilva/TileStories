@@ -18,6 +18,8 @@ namespace TileStories.DevTools
     //   - Packs: the visit pack's row as Settings shows it (DownloadsView), the source (every medium installed, or the stand-in download:
     //     its size and rate), the free space (the phone's or a stand-in short of room), the Wi-Fi rule now.
     //   - Device: the phone's tier, measured by the warm-up or from the phone's memory, and the warm-up's median frame time.
+    //   - Tracking spike, Frame time, Contrast capture (the tablet session's measures, T4): TrackingSpikeSection, FrameRunSection,
+    //     ContrastCaptureSection; each writes its lines to the log (adb logcat -s TileStories).
     //   - Logs: one switch per LogDomain (DevLog.Enabled: the detail lines, off by default).
     //   - Ask's Anthropic API key, pasted once and kept in the device's secure storage (DeviceSecrets); the field never shows a
     //     stored key and the panel never logs one; Remove forgets it.
@@ -49,6 +51,10 @@ namespace TileStories.DevTools
         public Button TourStepButton { get; }
         // The Media spike section (M2a5 part 1): the video from an Addressables group, played on the tablet
         public MediaSpikeSection MediaSpike { get; }
+        // The tablet session's measures (T4): the tracking log, the frame-time runs, the contrast capture
+        public TrackingSpikeSection TrackingSpike { get; }
+        public FrameRunSection FrameRun { get; }
+        public ContrastCaptureSection ContrastCapture { get; }
 
         // The Study section's parts
         public Label SessionLine { get; }
@@ -249,6 +255,17 @@ namespace TileStories.DevTools
             Add(Text("Measured from the frames' work in the first seconds; too few frames (the Editor), the phone's memory decides.", 12,
                 FontStyle.Normal, Dim));
 
+            // ---- the tablet session's measures (T4) ----
+            Add(Section("Tracking spike"));
+            TrackingSpike = new TrackingSpikeSection(() => parent, () => this);
+            Add(TrackingSpike);
+            Add(Section("Frame time"));
+            FrameRun = new FrameRunSection(() => parent, () => this);
+            Add(FrameRun);
+            Add(Section("Contrast capture"));
+            ContrastCapture = new ContrastCaptureSection(() => parent);
+            Add(ContrastCapture);
+
             // ---- Logs ----
             Add(Section("Logs"));
             Add(Text("Detail lines per domain (adb logcat -s TileStories). Off by default; summaries, warnings and errors always show.", 12,
@@ -364,6 +381,8 @@ namespace TileStories.DevTools
             if (session == null) return;
             var files = SessionExportRule.Files(session.Sink.Listing());
             if (files.Count == 0) { StudyStatus.text = "No session file yet."; return; }
+            // - the path in the log too: `adb pull` reaches the files when the share sheet cannot
+            TsLog.Info("[Study] export " + files.Count + " session file(s) from " + session.Sink.Folder);
             bool shared = _export.Share(session.Sink.Folder, files);
             StudyStatus.text = shared ? files.Count + (files.Count == 1 ? " session file" : " session files") + " handed to share."
                 : "This device could not share the files.";
