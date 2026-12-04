@@ -25,7 +25,7 @@ description: A TileStories Lab round (HTML prototype, proj_guides/_4.2_TileStori
 - Complex sample data on purpose; the developer performs real authoring actions, never faked.
 - **Media = drafts:** 1-2 cheap takes, most striking used as is. Paid generation only as briefed. New guide lines → listed for the Architect.
 - `PROTOTYPE_STRUCTURE.md` updated in the same round.
-- **Validation page** (`design_review/v*_validacao.html`, PT-PT; the developer, 2026-12-04): sequential, one block per set of prints. Each block: what we are looking at → the prints → the details to check → that block's decisions (options + recommendation). Then a short "O que mudou" and "Onde abrir no Lab". Never all prints first and every question at the end.
+- **Validation page** (`design_review/v*_validacao.html`, PT-PT; the developer, 2026-12-04): sequential, one block per set of prints. Each block: what we are looking at → the prints → the details to check → that block's decisions (options + recommendation). Then a short "O que mudou" and "Onde abrir no Lab". Never all prints first and every question at the end. Prints: layout choices in the 4 formats (phone + tablet × upright + sideways); look choices in Premium + Playful × light + dark; text M + L in a few per block. Settled choices use their decided config, never re-printed (e.g. On tap: V2's defaults).
 
 ## 3. Test tiers
 - **Feature (~5-15 min), every round:** own test files + mutation, the touched tab's self-test (`tests/runtest8.ps1 -tabs <tab>`), ≤ 1-2 named files for a changed shared function. Never "every module you change".
