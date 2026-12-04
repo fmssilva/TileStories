@@ -6,6 +6,7 @@ using UnityEditor;
 using UnityEngine;
 using TileStories.Data;
 using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
@@ -45,6 +46,9 @@ namespace TileStories.Editor.Tests
 
         // Undo replaces the window's config object, so always read the live one
         public WallConfigData Config => (WallConfigData)typeof(POIEditorToolWindow).GetField("_config", Instance).GetValue(Editor);
+        // A record family's live record (Undo replaces the object: read it each time)
+        public T Record<T>(WallDocumentFamily<T> family) where T : class, new() =>
+            ((IEditorPartHost)typeof(POIEditorToolWindow).GetProperty("HostOfParts", Instance).GetValue(Editor)).Record(family);
         public bool Unsaved => (bool)typeof(POIEditorToolWindow).GetField("_hasUnsavedChanges", Instance).GetValue(Editor);
 
         // Opens the window on this config with one Global Scene section unfolded (e.g. "_showGlobalBadge")

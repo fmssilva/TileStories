@@ -119,7 +119,9 @@ namespace TileStories.Tests
                 SelectionEventBus.Clear();
                 yield return CardTestInput.Settle();
             }
-            Assert.AreEqual(ConfigCopy().pois.Single(p => p.id == Painting).name, FindHost.Of(Session).SearchPois.Single(p => p.id == Painting).name, "the card never renames the point");
+            // - the name is word cells (a record with no value equality): compared by their keys and texts
+            CollectionAssert.AreEqual(ConfigCopy().pois.Single(p => p.id == Painting).name.Select(c => c.key + "=" + c.value),
+                FindHost.Of(Session).SearchPois.Single(p => p.id == Painting).name.Select(c => c.key + "=" + c.value), "the card never renames the point");
         }
 
         // ---------------- Lamp - Residential: the whole domain on one card ----------------

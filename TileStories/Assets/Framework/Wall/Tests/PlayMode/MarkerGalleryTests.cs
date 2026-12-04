@@ -233,8 +233,11 @@ namespace TileStories.Tests
             var unknownEntries = MarkerGalleryDefinitions.Entries.FindAll(e => e.StatusUnknown);
             if (unknownEntries.Count == 0) yield break; // not added until Phase 2 step 3-5
 
-            SpriteKeyLibrary iconLibrary = Resources.Load<SpriteKeyLibrary>("MarkerSymbols/living_room_IconLibrary");
-            Assert.IsNotNull(iconLibrary, "Expected wall icon library at MarkerSymbols/living_room_IconLibrary.");
+            var libraries = new WallSymbolLibraries();
+            libraries.LoadNow("living_room");
+            SpriteKeyLibrary iconLibrary = libraries.Icons;
+            libraries.Release();
+            Assert.IsNotNull(iconLibrary, "Expected the LivingRoom's icon library at its address " + WallSymbolLibraries.IconsAddress("living_room") + ".");
             Sprite expectedUnknownDamageIcon = iconLibrary.Get("IconUnknownDamage");
             Assert.IsNotNull(expectedUnknownDamageIcon, "Expected IconUnknownDamage key in icon library.");
             Sprite expectedDottedRing = iconLibrary.Get("dotted");

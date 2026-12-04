@@ -590,7 +590,7 @@ namespace TileStories.Editor.Tests
             yield return HelpTitlesDrawn(drawn);
             Assert.Greater(drawn.Count, 3, "precondition: Card Container draws its rows");
             CollectionAssert.DoesNotContain(drawn.Select(d => d.Title).ToList(), "Default Mode", "the card's own Default Mode row is gone");
-            Assert.AreEqual(AppThemePicks.ModeLight, _window.Config.app_design.theme.mode, "a new wall opens light (D1)");
+            Assert.AreEqual(AppThemePicks.ModeLight, _window.Record(TileStories.AppShell.AppShellRegistrations.Design).theme.mode, "a new wall opens light (D1)");
             Assert.IsNull(typeof(CardSettings).GetField("default_mode"), "the card's settings hold no mode");
         }
 

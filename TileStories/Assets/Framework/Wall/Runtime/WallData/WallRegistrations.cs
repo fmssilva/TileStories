@@ -15,8 +15,8 @@ namespace TileStories.Wall
         // WallDataMigrator)
         private static readonly Dictionary<string, int> Versions = new Dictionary<string, int>
         {
-            ["wall"] = 3, ["markers"] = 3, ["card"] = 2, ["card-library"] = 2, ["terms"] = 2, ["words"] = 2, ["guide"] = 1,
-            [WallDataFileMap.AppDesignFamily] = 1, [WallDataFileMap.PlaceFamily] = 3,
+            ["wall"] = 3, ["markers"] = 4, ["card"] = 2, ["card-library"] = 2, ["terms"] = 2, ["words"] = 2, ["guide"] = 1,
+            [WallDataFileMap.PlaceFamily] = 3,
         };
 
         // A config family's version; throws naming a family the table does not hold
@@ -25,8 +25,7 @@ namespace TileStories.Wall
 
         // The config's families, in the map's order, then the places
         public static readonly IReadOnlyList<WallDocumentFamily> ConfigFamilies = WallDataFileMap.NodeFiles
-            .Select(file => WallDocumentFamily.ConfigNode(file.Family, file.Path, VersionOf(file.Family), Owner,
-                file.Path == WallDataFileMap.AppDesignFile ? WallDocumentScope.App : WallDocumentScope.Wall))
+            .Select(file => WallDocumentFamily.ConfigNode(file.Family, file.Path, VersionOf(file.Family), Owner, WallDocumentScope.Wall))
             .Append(WallDocumentFamily.ConfigItems(WallDataFileMap.PlaceFamily, WallDataFileMap.PlacesFolder, VersionOf(WallDataFileMap.PlaceFamily), Owner,
                 WallDocumentScope.Wall))
             .ToList();

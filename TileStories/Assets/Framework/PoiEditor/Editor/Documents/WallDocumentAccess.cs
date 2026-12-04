@@ -146,8 +146,8 @@ namespace TileStories.Editor
             };
         }
 
-        // A family's document: its record, or the one object of the config every key of its file lives under (app.design ->
-        // WallConfigData.app_design; markers -> the config itself). Null with the reason for a family whose keys live under several.
+        // A family's document: its record, or the one object of the config every key of its file lives under (card ->
+        // WallConfigData.card_settings; markers -> the config itself). Null with the reason for a family whose keys live under several.
         public static object Document(WallDocumentSet documents, WallDocumentFamilyRegistry families, string familyId, out string problem)
         {
             problem = null;

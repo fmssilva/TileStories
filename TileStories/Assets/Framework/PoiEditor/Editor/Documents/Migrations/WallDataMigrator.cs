@@ -69,6 +69,7 @@ namespace TileStories.Editor
                 [("markers", 1)] = LocalizedListsToCells.Apply,
                 [(WallDataFileMap.PlaceFamily, 2)] = PlainNamesToCells.Apply,
                 [("markers", 2)] = PlainNamesToCells.Apply,
+                [("markers", 3)] = SymbolPathsDropped.Apply,
             };
 
         // A file of the family from its version up to the family's
@@ -182,6 +183,21 @@ namespace TileStories.Editor
                 }
                 output.Set("strings", words);
             }
+            return output;
+        }
+    }
+
+    // markers 3 -> 4: the symbol libraries left Resources (Content/Symbols, found by Addressables address): the two Resources paths go,
+    // every other member as it was, in its place
+    public static class SymbolPathsDropped
+    {
+        private static readonly string[] Dropped = { "marker_icon_library_resources_path", "label_font_library_resources_path" };
+
+        public static JsonObject Apply(JsonObject doc, string family, MigrationContext context)
+        {
+            var output = new JsonObject();
+            foreach (var member in doc.Members)
+                if (!Dropped.Contains(member.Key)) output.Set(member.Key, member.Value);
             return output;
         }
     }

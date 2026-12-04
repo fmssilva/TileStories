@@ -104,6 +104,37 @@ namespace TileStories.Tests
             }
         }
 
+        // A language switch while the wall runs: the marker's label and the result row read the place's name in the new language at
+        // once, with no reload (both listen to AppWords.Changed). The painting is given a Portuguese name of its own in the running
+        // wall (the LivingRoom's names hold one text in both languages).
+        [UnityTest]
+        public IEnumerator ALanguageSwitch_RenamesTheMarkersLabel_AndTheResultRow_WithNoReload()
+        {
+            const string ptName = "Paco da Ribeira";
+            var painting = Session.Config.pois.Single(p => p.id == "painting");
+            var service = AppProfile.Service;
+            Assert.IsNotNull(service, "precondition: the profile service");
+            var label = Marker("painting");
+            service.Set(ProfileService.Lang, "en", ProfileService.SettingsSource);
+            painting.name.RemoveAll(c => c.key == "pt");
+            painting.name.Add(new ScopeCell("pt", ptName));
+            string enName = PlaceText.Name(painting, new WordAt("en", ""));
+            Assert.AreNotEqual(ptName, enName, "precondition: the English name differs");
+            Host.SetQuery(LastWordOf(enName));
+            yield return Wait(0.3f);
+            Assert.AreEqual("painting", Host.List.Rows.FirstOrDefault()?.PoiId, "precondition: the painting's row");
+            Assert.AreEqual(enName, label.LabelWords, "precondition: the label reads English");
+            try
+            {
+                service.Set(ProfileService.Lang, "pt", ProfileService.SettingsSource);
+                yield return null;
+                Assert.AreEqual(ptName, label.LabelWords, "the label reads the Portuguese name, with no reload");
+                Assert.AreEqual(ptName, Host.List.Rows.Single(r => r.PoiId == "painting").Name, "the result row too");
+                yield return Capture("Language_EN_to_PT");
+            }
+            finally { service.Set(ProfileService.Lang, "", ProfileService.SettingsSource); }
+        }
+
         [UnityTest]
         public IEnumerator FilterChips_NarrowTheSet_AndTheRelaxButtonBringsResultsBack()
         {

@@ -60,14 +60,9 @@ namespace TileStories.Data
         public float label_font_size_ratio = 0.25f;
 
         // Wall-default label font, a key into FontKeyLibrary (_2.0_Labels_And_Fonts_Design.md).
-        // "liberation_sans" ships in the framework default library and always resolves.
+        // "liberation_sans" ships in the framework default library and always resolves; a wall's own font library (Content/Symbols,
+        // WallSymbolLibraries) is looked up first.
         public string label_font_key = "liberation_sans";
-
-        // Optional wall-local font library load path (Resources-relative, without extension),
-        // same recipe as marker_icon_library_resources_path: when set, WallSession loads this
-        // FontKeyLibrary and label_font_key (and any per-level override) is looked up there
-        // instead of the framework default library.
-        public string label_font_library_resources_path;
 
         // Dev-only "Add outline demo grid" (see OutlinePreviewSpawner): off by default, only honoured
         // in the Editor and development builds, same rule as effect_defaults.preview.
@@ -83,12 +78,6 @@ namespace TileStories.Data
 
         // Ring spin speed in degrees per second for hierarchy levels with rotate_contour on.
         public float contour_spin_deg_per_s = 60f;
-
-        // Optional wall-local icon library load path (Resources-relative, without
-        // extension), e.g. "MarkerSymbols/LivingRoom_IconLibrary".
-        // When set, WallSession loads this library at runtime and MarkerView uses
-        // it for category/badge icon resolution instead of the prefab default.
-        public string marker_icon_library_resources_path;
 
         // Optional, additive per-category colour/icon overrides. Any category not
         // listed here still falls through to CategoryPalette's deterministic hash
@@ -152,10 +141,6 @@ namespace TileStories.Data
         // The guide's own settings (guide.json, Editor tab 7): its voice set, the tour's defaults, the offers, Ask (GuideDocument.cs).
         // A place's own tour is POIData.tour.
         public GuideDocument guide = new();
-
-        // The App tab's design picks (app/design.json, Editor 1.2): the start style, the knobs' cells, bright light, Reduce Motion's
-        // transition, the UI cues (AppDesignSettings.cs, Services/Runtime/Data)
-        public AppDesignSettings app_design = new();
 
         // Dev-only "Add search & filter demo" (Editor Play Mode and development builds only):
         // generated POIs on their own stage built to exercise every search / filter / selection

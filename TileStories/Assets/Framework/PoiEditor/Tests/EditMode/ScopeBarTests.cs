@@ -84,10 +84,12 @@ namespace TileStories.Editor.Tests
             ScopeBar.Previews = () => Application.isPlaying;
         }
 
-        private IEnumerator Open(WallConfigData config, string tab = "app")
+        // Open the window on a wall (its design set up first, when given: app/design.json is a record of the window's documents)
+        private IEnumerator Open(WallConfigData config, string tab = "app", Action<AppDesignSettings> design = null)
         {
             _window = new PoiEditorWindowHost(config, "_showGlobalMarker");
             _window.SetWindowField("_selectedTab", tab);
+            design?.Invoke(Design);
             yield return Repaint();
         }
 
@@ -116,8 +118,10 @@ namespace TileStories.Editor.Tests
 
         private List<string> OnOf(string group) => _bar.Where(b => b.Key.StartsWith(group + "|") && b.Value.On).Select(b => b.Key.Substring(group.Length + 1)).ToList();
         private List<string> OptionsOf(string group) => _bar.Keys.Where(k => k.StartsWith(group + "|")).Select(k => k.Substring(group.Length + 1)).ToList();
-        private KnobCells Cells(string knob) => _window.Config.app_design.theme.knobs.FirstOrDefault(k => k.knob == knob);
-        private string DocumentsText() => JsonUtility.ToJson(_window.Config) + JsonUtility.ToJson(PartHost.Record(AppShellRegistrations.Profiles));
+        private AppDesignSettings Design => PartHost.Record(AppShellRegistrations.Design);
+        private KnobCells Cells(string knob) => Design.theme.knobs.FirstOrDefault(k => k.knob == knob);
+        private string DocumentsText() => JsonUtility.ToJson(_window.Config) + JsonUtility.ToJson(PartHost.Record(AppShellRegistrations.Profiles))
+            + JsonUtility.ToJson(Design);
 
         [UnityTest]
         public IEnumerator TheBar_ListsEachOwnersOptions_NamedByTheIndex_OnTheVisitorsDefaults_EachDefaultDotted()
@@ -155,7 +159,7 @@ namespace TileStories.Editor.Tests
             try
             {
                 AppProfile.Device = new StandInDeviceAppearance { Mode = "dark" };
-                _window.Config.app_design.theme.mode = AppThemePicks.ModeFollow;
+                Design.theme.mode = AppThemePicks.ModeFollow;
                 PartHost.Record(AppShellRegistrations.Profiles).default_audience = "fun";
                 yield return Repaint();
                 Assert.IsTrue(_bar["mode|dark"].IsDefault && _bar["audience|fun"].IsDefault, "the dots moved with the defaults");
@@ -171,12 +175,14 @@ namespace TileStories.Editor.Tests
             var dims = new ScopeDimensions(Table.Styles, Table.ModeKeys, null, null, null);
             var knobs = ThemeCellRule.KnobsOf(Table).Where(k => k.Options.Count >= 2).ToList();
             // - every knob's four cells differ from cell to cell where its options allow
-            foreach (var knob in knobs)
+            yield return Open(config, "app", design =>
             {
-                int n = 0;
-                config.app_design.theme.knobs.Add(new KnobCells { knob = knob.Key, cells = ProfileValues.Full(ThemeCellRule.Field(knob), dims, o => knob.Options[n++ % knob.Options.Count]) });
-            }
-            yield return Open(config);
+                foreach (var knob in knobs)
+                {
+                    int n = 0;
+                    design.theme.knobs.Add(new KnobCells { knob = knob.Key, cells = ProfileValues.Full(ThemeCellRule.Field(knob), dims, o => knob.Options[n++ % knob.Options.Count]) });
+                }
+            });
             string before = DocumentsText();
             var knobRows = Node("1.2.1").RowsOf("ap:look").Where(r => r.HasCell && knobs.Any(k => k.Key == DesignRows.KnobOf(r)?.Key)).ToList();
             Assert.GreaterOrEqual(knobRows.Count, 10, "precondition: the knob rows");
@@ -305,9 +311,9 @@ namespace TileStories.Editor.Tests
             var knob = DesignRows.KnobOf(row);
             var field = ThemeCellRule.Field(knob);
             var first = new ScopeOptions(Table.Styles[0], Table.ModeKeys[0]);
-            config.app_design.theme.knobs.Add(new KnobCells { knob = knob.Key, cells = new List<ScopeCell> { new ScopeCell(ProfileValues.Key(field, first), knob.Options[0]) } });
             EditorPartContext.SetOpen("ap:look", null, false);
-            yield return Open(config, "global");
+            yield return Open(config, "global", design =>
+                design.theme.knobs.Add(new KnobCells { knob = knob.Key, cells = new List<ScopeCell> { new ScopeCell(ProfileValues.Key(field, first), knob.Options[0]) } }));
             Assert.AreEqual("(!) 3 empty", _bar["n-empty"].Name);
             Assert.AreEqual(ScopeBar.Row("n-empty").Help, _bar["n-empty"].Tip, "its (i) is the index's");
             Assert.IsFalse(_bar.ContainsKey("empty|0"), "the list is closed");

@@ -145,6 +145,9 @@ namespace TileStories.Editor
             if (!_config.marker_use_badge)
             {
                 EditorGUILayout.HelpBox("Enable badge to edit badge symbol taxonomy.", MessageType.Info);
+                // - the badge names still name the filter chips and feed the search with badges off: their words stay editable
+                if (_config.badge_categories != null)
+                    DrawNamesPerLanguage("Badge Names Per Language", BadgeNamesPerLanguageHelp, "Badge name", _config.badge_categories, e => e.key, e => e.label);
                 DrawDomainTestSubSection(_badgeTest, BadgeSceneTestGuide, BadgePlaymodeTestGuide, BadgeDeviceTestGuide);
                 return;
             }

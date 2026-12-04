@@ -50,22 +50,27 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void TheDesignFile_HoldsOnlyWhatDiffersFromTheDefaults_AndComesBackWhole()
+        public void TheDesignFile_IsItsOwnRecord_HoldsOnlyWhatDiffersFromTheDefaults_AndComesBackWhole()
         {
-            var config = new WallConfigData { wall_id = "t" };
-            var texts = CanonicalJsonWriter.Texts(WallDataFiles.Split(config));
-            Assert.IsFalse(texts.ContainsKey(WallDataFileMap.AppDesignFile), "all defaults: no app/design.json is written");
-            config.app_design.motion_reduced = AppDesignHost.Cut;
-            config.app_design.theme.knobs.Add(new KnobCells { knob = "accent", cells = new List<ScopeCell> { new ScopeCell("style:premium|mode:light", "cobalt") } });
-            texts = CanonicalJsonWriter.Texts(WallDataFiles.Split(config));
-            Assert.IsTrue(texts.TryGetValue(WallDataFileMap.AppDesignFile, out var text), "a change writes app/design.json");
-            StringAssert.Contains("\"format\": \"app.design\"", text);
+            var family = AppShellRegistrations.Design;
+            Assert.IsFalse(family.IsConfig, "app/design.json is a record of its own: the wall's model holds no design");
+            Assert.IsNull(typeof(WallConfigData).GetField("app_design"), "no design field on the wall's model");
+            Assert.AreSame(family, AppDocumentFamilies.Build().FamilyOf("app/design.json"), "its family: what the live push filters on");
+            CollectionAssert.Contains(new LivePlayModeDesignApplier().Families, family.Id, "the design applier listens to it");
+
+            var design = new AppDesignSettings();
+            var fresh = CanonicalJsonWriter.RecordText(design, family);
+            StringAssert.Contains("\"format\": \"app.design\"", fresh);
+            StringAssert.DoesNotContain("motion_reduced", fresh, "all defaults: only the header");
+            design.motion_reduced = AppDesignHost.Cut;
+            design.theme.knobs.Add(new KnobCells { knob = "accent", cells = new List<ScopeCell> { new ScopeCell("style:premium|mode:light", "cobalt") } });
+            string text = CanonicalJsonWriter.RecordText(design, family);
             StringAssert.Contains("\"motion_reduced\": \"cut\"", text);
-            var back = WallDataFiles.AssembleTexts(WallDataFiles.DocumentTexts(UnityEngine.JsonUtility.ToJson(config)));
-            Assert.AreEqual(AppDesignHost.Cut, back.app_design.motion_reduced, "split and assembled: the same");
-            Assert.AreEqual("cobalt", back.app_design.theme.knobs.Single().cells.Single().value);
-            Assert.AreEqual(WallDataFileMap.AppDesignFamily, AppDocumentFamilies.Build().FamilyOf(WallDataFileMap.AppDesignFile).Id, "its family: what the live push filters on");
-            CollectionAssert.Contains(new LivePlayModeDesignApplier().Families, WallDataFileMap.AppDesignFamily, "the design applier listens to it");
+            StringAssert.DoesNotContain("bright_light", text, "a group at its defaults is not written");
+            var back = UnityEngine.JsonUtility.FromJson<AppDesignSettings>(text);
+            Assert.AreEqual(AppDesignHost.Cut, back.motion_reduced, "written and read: the same");
+            Assert.AreEqual("cobalt", back.theme.knobs.Single().cells.Single().value);
+            Assert.AreEqual(BrightLightRule.Auto, back.bright_light.mode, "a dropped group reads its defaults");
             Assert.AreEqual(BrightLightRule.Auto, new BrightLightSettings().mode, "bright light's defaults are the rule's");
             Assert.AreEqual(BrightLightRule.DefaultThreshold, new BrightLightSettings().threshold);
         }

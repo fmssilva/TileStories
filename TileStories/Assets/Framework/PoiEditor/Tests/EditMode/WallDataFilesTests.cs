@@ -70,9 +70,9 @@ namespace TileStories.Editor.Tests
         {
             var config = Shipped();
             var split = WallDataFiles.Split(config);
-            // - a split holds every node file, app/design.json too; only the canonical writer leaves out an all-defaults one
-            Assert.AreEqual(WallDataFileMap.NodeFiles.Count + config.pois.Count, split.Files.Count, "every node file (8) and one file per place");
-            Assert.AreEqual(8, WallDataFileMap.NodeFiles.Count, "the node files: wall, markers, card, card-library, terms, words, guide, app/design");
+            // - a split holds every node file; only the canonical writer leaves out an all-defaults one
+            Assert.AreEqual(WallDataFileMap.NodeFiles.Count + config.pois.Count, split.Files.Count, "every node file (7) and one file per place");
+            Assert.AreEqual(7, WallDataFileMap.NodeFiles.Count, "the node files: wall, markers, card, card-library, terms, words, guide (app/design.json is a record)");
             Assert.IsTrue(split.Files.ContainsKey("places/lamp.json"));
             Assert.AreEqual(JsonUtility.ToJson(config), JsonUtility.ToJson(WallDataFiles.Assemble(split.Files, split.DeveloperSwitches)));
 

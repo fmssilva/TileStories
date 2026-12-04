@@ -32,8 +32,8 @@ namespace TileStories.Wall
 
         // Resolved from config (RefreshVisualSettings), then passed to every marker
         private MarkerVisualSettings _visualSettings = MarkerVisualSettings.Default();
-        private SpriteKeyLibrary _wallIconLibrary;
-        private FontKeyLibrary _wallFontLibrary;
+        // The wall's own symbol libraries, by Addressables address (Content/Symbols/)
+        private readonly WallSymbolLibraries _symbols = new WallSymbolLibraries();
         // Exposed after SpawnPOIs completes so LODController and other systems
         // can enumerate spawned markers without reaching into WallSession internals.
         public IReadOnlyList<MarkerView> SpawnedMarkers { get; private set; } = System.Array.Empty<MarkerView>();
@@ -105,7 +105,7 @@ namespace TileStories.Wall
 // Read-only access to the wall's resolved icon library + calibrated AR spawn
 // root, so the cluster system can place aggregates without reaching into
 // WallSession internals (mirrors the SpawnedMarkers pattern, spec §6.1).
-public SpriteKeyLibrary WallIconLibrary => _wallIconLibrary;
+public SpriteKeyLibrary WallIconLibrary => _symbols.Icons;
 public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor : transform;
 
         // The Select, Filter & Search settings (_2.6), read by the selection responders and the search UI
@@ -165,6 +165,9 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
             SelectionEventBus.ResetState();
         }
 
+        // Give the wall's symbol libraries back
+        private void OnDestroy() => _symbols.Release();
+
         private IEnumerator LoadConfigCoroutine()
         {
             yield return WallDataSources.ForThisPlayer().Load(WallFolder, loaded => _config = loaded);
@@ -172,6 +175,8 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
             if (_config == null)
                 yield break;
 
+            // - the markers wait for the wall's own symbols (Addressables: async on a device)
+            yield return _symbols.Load(_config.wall_id);
             _configLoaded = true;
 
             // Runtime reads only authored config and does no visual design fallbacks.
@@ -321,28 +326,12 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
             if (_visualSettings != null) _visualSettings.Style = WallMarkerStyle.From(_config);
         }
 
-        // Reload the wall icon library and resolve the wall-level
-        // marker look. Called at load, at spawn (so a config injected without loading still spawns
-        // exactly as configured) and on every live marker change.
+        // Resolve the wall-level marker look over the wall's symbol libraries. Called at load, at spawn (so a config injected
+        // without loading still spawns exactly as configured: its libraries load then) and on every live marker change.
         private void RefreshVisualSettings()
         {
-            _wallIconLibrary = null;
-            if (!string.IsNullOrWhiteSpace(_config.marker_icon_library_resources_path))
-            {
-                _wallIconLibrary = Resources.Load<SpriteKeyLibrary>(_config.marker_icon_library_resources_path.Trim());
-                if (_wallIconLibrary == null)
-                    Debug.LogWarning($"[WallSession] marker_icon_library_resources_path '{_config.marker_icon_library_resources_path}' could not be loaded from Resources. Using prefab default icon library.");
-            }
-
-            _wallFontLibrary = null;
-            if (!string.IsNullOrWhiteSpace(_config.label_font_library_resources_path))
-            {
-                _wallFontLibrary = Resources.Load<FontKeyLibrary>(_config.label_font_library_resources_path.Trim());
-                if (_wallFontLibrary == null)
-                    Debug.LogWarning($"[WallSession] label_font_library_resources_path '{_config.label_font_library_resources_path}' could not be loaded from Resources. Using prefab default font library.");
-            }
-
-            _visualSettings = MarkerVisualSettings.Resolve(_config, _wallIconLibrary, _wallFontLibrary);
+            _symbols.LoadNow(_config.wall_id);
+            _visualSettings = MarkerVisualSettings.Resolve(_config, _symbols.Icons, _symbols.Fonts);
             if (!_visualSettings.HasShapeFromConfig)
                 Debug.LogWarning("[WallSession] marker_shape missing/invalid - leaving prefab symbol shape unchanged.");
         }
@@ -368,9 +357,7 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
             _config.label_gap_ratio = source.label_gap_ratio;
             _config.label_font_size_ratio = source.label_font_size_ratio;
             _config.label_font_key = source.label_font_key;
-            _config.label_font_library_resources_path = source.label_font_library_resources_path;
             _config.contour_spin_deg_per_s = source.contour_spin_deg_per_s;
-            _config.marker_icon_library_resources_path = source.marker_icon_library_resources_path;
             _config.category_styles = source.category_styles;
             _config.badge_categories = source.badge_categories;
             _config.outline_levels = source.outline_levels;

@@ -51,6 +51,7 @@ namespace TileStories.Editor.Tests
             public string Field;                       // the config path, e.g. "badge_corner"
             public Action<WallConfigData> Setup;       // optional: state the field needs, before spawn
             public Action<WallConfigData> Edit;        // the edit the Editor Tab field makes
+            public Action<WallDocumentSet> EditRecords; // or the edit lands in a record family's record (the documents the push carries)
             public string PoiId = DefaultPoi;
             // Optional: what the field reaches when it is NOT the marker's look (the Detail Card's data). Read off the running wall before and after.
             public Func<WallSession, MarkerView, string> Probe;
@@ -245,20 +246,21 @@ namespace TileStories.Editor.Tests
             ThemeController.Style + "|" + ThemeController.KnobShown("accent") + "|" + ThemeController.ReduceCut + "|"
             + JsonUtility.ToJson(UiCueService.Settings) + "|" + JsonUtility.ToJson(TileStories.AppShell.BrightLightReader.Settings) + "|" + TsNotice.AppLook;
 
-        private static Row DesignRow(string field, Action<WallConfigData> edit) =>
-            new Row { Field = field, Edit = edit, Probe = DesignProbe, Only = "design system" };
+        // A row of app/design.json: its own record, not the config
+        private static Row DesignRow(string field, Action<AppDesignSettings> edit) =>
+            new Row { Field = "app.design:" + field, EditRecords = d => edit(d.Record(TileStories.AppShell.AppShellRegistrations.Design)), Probe = DesignProbe, Only = "design system" };
 
         private static IEnumerable<Row> DesignRows()
         {
-            yield return DesignRow("app_design.theme", c =>
+            yield return DesignRow("theme", d =>
             {
-                c.app_design.theme.style = "playful";
-                c.app_design.theme.knobs.Add(new KnobCells { knob = "accent", cells = new List<ScopeCell> { new ScopeCell("style:playful|mode:light", "terracotta") } });
+                d.theme.style = "playful";
+                d.theme.knobs.Add(new KnobCells { knob = "accent", cells = new List<ScopeCell> { new ScopeCell("style:playful|mode:light", "terracotta") } });
             });
-            yield return DesignRow("app_design.bright_light", c => c.app_design.bright_light.threshold = 0.5f);
-            yield return DesignRow("app_design.motion_reduced", c => c.app_design.motion_reduced = TileStories.AppShell.AppDesignHost.Cut);
-            yield return DesignRow("app_design.cues", c => c.app_design.cues.sound = !c.app_design.cues.sound);
-            yield return DesignRow("app_design.components", c => c.app_design.components.notice = "tile");
+            yield return DesignRow("bright_light", d => d.bright_light.threshold = 0.5f);
+            yield return DesignRow("motion_reduced", d => d.motion_reduced = TileStories.AppShell.AppDesignHost.Cut);
+            yield return DesignRow("cues", d => d.cues.sound = !d.cues.sound);
+            yield return DesignRow("components", d => d.components.notice = "tile");
         }
 
         public static IEnumerable<TestCaseData> AllRows()
@@ -286,19 +288,28 @@ namespace TileStories.Editor.Tests
             row.Setup?.Invoke(authoring);
             var session = NewSessionOn(Copy(authoring));
             var dispatcher = LivePlayModeConfigPush.CreateDispatcher();
-            dispatcher.Push(session, authoring);   // first push of a Play session: every domain once
+            // - the records' appliers read the documents the push carries: a fresh set, as a wall without the files
+            var records = new WallDocumentSet();
+            var kept = LivePlayModeConfigPush.Records;
+            LivePlayModeConfigPush.Records = records;
+            try
+            {
+                dispatcher.Push(session, authoring);   // first push of a Play session: every domain once
 
-            var marker = session.SpawnedMarkers.First(m => m.name == row.PoiId);
-            string Read() => row.Probe != null ? row.Probe(session, marker) : Snapshot(marker);
-            string before = Read();
+                var marker = session.SpawnedMarkers.First(m => m.name == row.PoiId);
+                string Read() => row.Probe != null ? row.Probe(session, marker) : Snapshot(marker);
+                string before = Read();
 
-            row.Edit(authoring);
-            var applied = dispatcher.Push(session, authoring);
+                row.Edit?.Invoke(authoring);
+                row.EditRecords?.Invoke(records);
+                var applied = dispatcher.Push(session, authoring);
 
-            Assert.IsNotEmpty(applied, row.Field + ": the edit must trigger a live push (no applier fingerprints it)");
-            if (row.Only != null) CollectionAssert.AreEqual(new[] { row.Only }, applied, row.Field + ": the edit reaches its own domain and no other");
-            string after = Read();
-            Assert.AreNotEqual(before, after, row.Field + ": pushed (" + string.Join(", ", applied) + ") but the running wall did not change");
+                Assert.IsNotEmpty(applied, row.Field + ": the edit must trigger a live push (no applier fingerprints it)");
+                if (row.Only != null) CollectionAssert.AreEqual(new[] { row.Only }, applied, row.Field + ": the edit reaches its own domain and no other");
+                string after = Read();
+                Assert.AreNotEqual(before, after, row.Field + ": pushed (" + string.Join(", ", applied) + ") but the running wall did not change");
+            }
+            finally { LivePlayModeConfigPush.Records = kept; }
         }
 
         // ---------------- completeness ----------------
@@ -328,8 +339,6 @@ namespace TileStories.Editor.Tests
             { "pois[].summary", "content card text, not the marker" },
             { "pois[].search_keyword_fields", "search index: Select, Filter & Search (SearchFilterEditorTabTests fingerprints)" },
             // window-managed paths and dev-only grids
-            { "marker_icon_library_resources_path", "set by the window when it creates/assigns the wall icon library" },
-            { "label_font_library_resources_path", "set by the window when it creates/assigns the wall font library" },
             { "outline_preview", "dev-only demo grid: its live rebuild needs Destroy, proven in PlayMode (OutlinePreviewRenderTests)" },
             { "effect_defaults.preview", "dev-only demo grid: live rebuild proven in PlayMode (EffectsPreviewSpawnerTests)" },
             { "orientation_settings.edit_mode_preview_enabled", "Scene view only: no runtime code reads it" },

@@ -73,7 +73,7 @@ namespace TileStories.Editor.Tests
             foreach (string id in AtTwo) Assert.AreEqual(2, WallRegistrations.VersionOf(id), id);
             Assert.AreEqual(3, WallRegistrations.VersionOf("wall"), "wall: its languages moved in the model, two Lab keys renamed (M3b)");
             Assert.AreEqual(3, WallRegistrations.VersionOf("place"), "place: its name and summary are word cells (M3b)");
-            Assert.AreEqual(3, WallRegistrations.VersionOf("markers"), "markers: the category, badge and outline names are word cells (M3b)");
+            Assert.AreEqual(4, WallRegistrations.VersionOf("markers"), "markers: names as word cells, the symbols' Resources paths gone (M3b)");
             CollectionAssert.AreEqual(new[] { 1 }, WallRegistrations.ConfigFamilies.Where(f => f.Id != "wall" && f.Id != "place" && f.Id != "markers" && !AtTwo.Contains(f.Id)).Select(f => f.Version).Distinct().ToList(), "no other family is bumped");
             Assert.Throws<ArgumentException>(() => WallRegistrations.VersionOf("nobody"), "a family the table does not hold has no version");
         }
@@ -126,16 +126,29 @@ namespace TileStories.Editor.Tests
 
         // place 2 -> 3 and markers 2 -> 3 (the registered steps, PlainNamesToCells): a place's name and summary and the taxonomy rows'
         // labels become one cell per wall language holding the text they showed; the category's label_by_language cell wins for its
-        // language and its key goes; every other member as it was (the two *_resources_path keys stay until the symbols move)
+        // language and its key goes; every other member as it was (the two *_resources_path keys go at markers 4)
         [TestCase("places_lamp", "place")]
         [TestCase("markers", "markers")]
         public void ThePlainNames_V2ToV3_AreTheFrozenFixture_ByteForByte(string name, string family)
         {
             string v2 = File.ReadAllText(Path.Combine(Fixtures, name + "_v2.json"));
             string v3 = File.ReadAllText(Path.Combine(Fixtures, name + "_v3.json"));
-            Assert.AreEqual(v3, JsonTree.Canonical(WallDataMigrator.Migrate((JsonObject)JsonTree.Parse(v2), family, 2, WallRegistrations.VersionOf(family))), name);
-            Assert.AreEqual(3, WallRegistrations.VersionOf(family));
+            Assert.AreEqual(v3, JsonTree.Canonical(WallDataMigrator.Migrate((JsonObject)JsonTree.Parse(v2), family, 2, 3)), name);
             StringAssert.DoesNotContain("label_by_language", v3);
+        }
+
+        // markers 3 -> 4 (the registered step, SymbolPathsDropped): the symbol libraries left Resources, so the two Resources paths go
+        // (the fixture plants both), every other member as it was
+        [Test]
+        public void TheSymbolPaths_Markers_V3ToV4_AreTheFrozenFixture_ByteForByte()
+        {
+            string v3 = File.ReadAllText(Path.Combine(Fixtures, "markers_v3_paths.json"));
+            string v4 = File.ReadAllText(Path.Combine(Fixtures, "markers_v4.json"));
+            StringAssert.Contains("marker_icon_library_resources_path", v3, "precondition: the icon path is planted");
+            StringAssert.Contains("label_font_library_resources_path", v3, "precondition: the font path is planted");
+            Assert.AreEqual(v4, JsonTree.Canonical(WallDataMigrator.Migrate((JsonObject)JsonTree.Parse(v3), "markers", 3, 4)));
+            StringAssert.DoesNotContain("_resources_path", v4);
+            Assert.AreEqual(4, WallRegistrations.VersionOf("markers"));
         }
 
         // The step on planted records: the wall's languages in their order, a blank text writes no key, a category's own cell wins, a badge

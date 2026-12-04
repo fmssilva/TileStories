@@ -50,7 +50,7 @@ namespace TileStories.Editor
         private static ThemeTable ScopeTheme => ThemeController.TableOf(ThemeController.Load(ThemeController.DefaultThemeKey));
 
         // The scope a fresh window edits: the options a new visitor starts on (the scope bar opens on them)
-        private ScopeOptions StartScope() => ScopeBarRule.Defaults(HostOfParts.Dimensions, _config?.app_design,
+        private ScopeOptions StartScope() => ScopeBarRule.Defaults(HostOfParts.Dimensions, Documents.Record(TileStories.AppShell.AppShellRegistrations.Design),
             Documents.Record(TileStories.AppShell.AppShellRegistrations.Profiles), AppProfile.Device?.Mode);
 
         // Draw a part from its rows in the index, in its framed foldout

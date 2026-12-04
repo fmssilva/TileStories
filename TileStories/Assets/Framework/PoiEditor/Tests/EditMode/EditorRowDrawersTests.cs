@@ -7,6 +7,7 @@ using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.TestTools;
+using TileStories.AppShell;
 using TileStories.Data;
 using TileStories.Services;
 using TileStories.Tests;
@@ -87,17 +88,17 @@ namespace TileStories.Editor.Tests
         // An input event every window takes, focused or not, that no control reacts to: the pick rides on it
         private static Event InputEvent() => new Event { type = EventType.ExecuteCommand, commandName = "TileStoriesTestPick" };
 
-        private string DesignText() => JsonUtility.ToJson(_window.Config.app_design);
+        private AppDesignSettings Design => PartHost.Record(AppShellRegistrations.Design);
+        private string DesignText() => JsonUtility.ToJson(Design);
         private static string Fingerprint(WallConfigData config) => new LivePlayModeDesignApplier().Fingerprint(config);
 
-        // The LivingRoom with every knob's four cells filled (each style's own), so a pick can change one cell only
-        private static WallConfigData WallWithFullCells(out ScopeDimensions dims)
+        // The open wall's design with every knob's four cells filled (each style's own), so a pick can change one cell only
+        private ScopeDimensions FillEveryKnob()
         {
-            var config = TestWall.Load();
-            dims = new ScopeDimensions(Table.Styles, Table.ModeKeys, null, null, null);
+            var dims = new ScopeDimensions(Table.Styles, Table.ModeKeys, null, null, null);
             foreach (var knob in ThemeCellRule.KnobsOf(Table))
-                config.app_design.theme.knobs.Add(new KnobCells { knob = knob.Key, cells = ThemeCellRule.Full(knob, dims) });
-            return config;
+                Design.theme.knobs.Add(new KnobCells { knob = knob.Key, cells = ThemeCellRule.Full(knob, dims) });
+            return dims;
         }
 
         [UnityTest]
@@ -132,8 +133,8 @@ namespace TileStories.Editor.Tests
         [UnityTest]
         public IEnumerator AKnob_ShowsAndEditsTheScopesCell_AndNothingElse_InEachOfTheFourCells()
         {
-            var config = WallWithFullCells(out var dims);
-            yield return OpenApp(config);
+            yield return OpenApp(TestWall.Load());
+            var dims = FillEveryKnob();
             var knobRows = Node("1.2.1").RowsOf("ap:look").Where(r => r.HasCell).ToList();
             Assert.AreEqual(14, knobRows.Count, "precondition: the 14 knob rows");
             int cells = 0;
@@ -146,22 +147,22 @@ namespace TileStories.Editor.Tests
                 foreach (var row in knobRows)
                 {
                     var knob = DesignRows.KnobOf(row);
-                    var entry = _window.Config.app_design.theme.knobs.Single(k => k.knob == knob.Key);
+                    var entry = Design.theme.knobs.Single(k => k.knob == knob.Key);
                     string shown = ThemeCellRule.Resolve(knob, entry.cells, null, at.Style, at.Mode).Value;
                     Assert.AreEqual(shown, _drawn.Single(d => d.Id == row.Id).Value, row.Name + " shows the cell of " + at);
                     string pick = knob.Options.First(o => o != shown);
                     string key = ProfileValues.Key(ThemeCellRule.Field(knob), at);
-                    var others = _window.Config.app_design.theme.knobs.Where(k => k != entry).Select(k => JsonUtility.ToJson(k)).ToList();
+                    var others = Design.theme.knobs.Where(k => k != entry).Select(k => JsonUtility.ToJson(k)).ToList();
                     var rest = entry.cells.Where(c => c.key != key).Select(c => c.key + "=" + c.value).ToList();
                     int undo = _window.UndoStepsLeft;
                     string print = Fingerprint(_window.Config);
 
                     Pick(row.Id, pick);
 
-                    entry = _window.Config.app_design.theme.knobs.Single(k => k.knob == knob.Key);
+                    entry = Design.theme.knobs.Single(k => k.knob == knob.Key);
                     Assert.AreEqual(pick, entry.cells.Single(c => c.key == key).value, row.Name + ": the pick lands in " + key);
                     CollectionAssert.AreEqual(rest, entry.cells.Where(c => c.key != key).Select(c => c.key + "=" + c.value), "...its other three cells as they were");
-                    CollectionAssert.AreEqual(others, _window.Config.app_design.theme.knobs.Where(k => k.knob != knob.Key).Select(k => JsonUtility.ToJson(k)), "...every other knob too");
+                    CollectionAssert.AreEqual(others, Design.theme.knobs.Where(k => k.knob != knob.Key).Select(k => JsonUtility.ToJson(k)), "...every other knob too");
                     Assert.AreEqual(undo + 1, _window.UndoStepsLeft, "one Undo step");
                     Assert.IsTrue(_window.Unsaved, "the wall is unsaved");
                     Assert.AreNotEqual(print, Fingerprint(_window.Config), "the live push's fingerprint moved");
@@ -181,10 +182,10 @@ namespace TileStories.Editor.Tests
             var row = Node("1.2.1").RowsOf("ap:look").First(r => r.HasCell);
             var knob = DesignRows.KnobOf(row);
             var at = PartHost.Scope;
-            Assert.AreEqual(ThemeCellRule.StartLook(Table, "", _window.Config.app_design.theme.mode).Style, at.Style, "a fresh window edits the start look");
+            Assert.AreEqual(ThemeCellRule.StartLook(Table, "", Design.theme.mode).Style, at.Style, "a fresh window edits the start look");
             Assert.AreEqual(EditorRowDrawers.StyleOwnKey, _drawn.Single(d => d.Id == row.Id).Value, "an empty cell shows the style's own: the choice's first entry");
             Pick(row.Id, knob.Options.First(o => o != knob.OwnByStyle[at.Style]));
-            var cells = _window.Config.app_design.theme.knobs.Single(k => k.knob == knob.Key).cells;
+            var cells = Design.theme.knobs.Single(k => k.knob == knob.Key).cells;
             Assert.AreEqual(4, cells.Count(c => c.value != ""), "the cell model's default: the pick also fills the field's empty cells");
         }
 
@@ -193,17 +194,17 @@ namespace TileStories.Editor.Tests
         {
             yield return OpenApp(TestWall.Load());
             string otherStyle = Table.Styles.Last();
-            string otherMode = Table.ModeKeys.First(m => m != _window.Config.app_design.theme.mode);
-            var edits = new (string Row, string Pick, Func<WallConfigData, string> Read, string Expected)[]
+            string otherMode = Table.ModeKeys.First(m => m != Design.theme.mode);
+            var edits = new (string Row, string Pick, Func<AppDesignSettings, string> Read, string Expected)[]
             {
-                ("app.design-system.the-style-and-the-mode-a-new-visitor-starts-on", otherStyle, c => c.app_design.theme.style, otherStyle),
-                ("app.design-system.looks.mode-a-visitor-starts-on", otherMode, c => c.app_design.theme.mode, otherMode),
-                ("app.design-system.looks.mode-a-visitor-starts-on", AppThemePicks.ModeFollow, c => c.app_design.theme.mode, AppThemePicks.ModeFollow),
-                ("app.design-system.looks.bright-light", BrightLightRule.Off, c => c.app_design.bright_light.mode, BrightLightRule.Off),
-                ("app.design-system.motion.under-reduce-motion", "cut", c => c.app_design.motion_reduced, "cut"),
-                ("app.design-system.components.app-state-notices", "edge", c => c.app_design.components.notice, "edge"),
+                ("app.design-system.the-style-and-the-mode-a-new-visitor-starts-on", otherStyle, c => c.theme.style, otherStyle),
+                ("app.design-system.looks.mode-a-visitor-starts-on", otherMode, c => c.theme.mode, otherMode),
+                ("app.design-system.looks.mode-a-visitor-starts-on", AppThemePicks.ModeFollow, c => c.theme.mode, AppThemePicks.ModeFollow),
+                ("app.design-system.looks.bright-light", BrightLightRule.Off, c => c.bright_light.mode, BrightLightRule.Off),
+                ("app.design-system.motion.under-reduce-motion", "cut", c => c.motion_reduced, "cut"),
+                ("app.design-system.components.app-state-notices", "edge", c => c.components.notice, "edge"),
                 // - 0.62 is not on the index's 0.05 step: the row snaps it inside its range
-                ("app.policy.performance.bright-light-from", "0.62", c => c.app_design.bright_light.threshold.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture), "0.60"),
+                ("app.policy.performance.bright-light-from", "0.62", c => c.bright_light.threshold.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture), "0.60"),
             };
             foreach (var edit in edits)
             {
@@ -212,7 +213,7 @@ namespace TileStories.Editor.Tests
                 string before = DesignText();
                 int undo = _window.UndoStepsLeft;
                 Pick(edit.Row, edit.Pick);
-                Assert.AreEqual(edit.Expected, edit.Read(_window.Config), edit.Row + " writes its field");
+                Assert.AreEqual(edit.Expected, edit.Read(Design), edit.Row + " writes its field");
                 Assert.AreEqual(undo + 1, _window.UndoStepsLeft, "one Undo step");
                 Assert.IsTrue(_window.Unsaved);
                 yield return _window.PressUndo();
@@ -225,15 +226,18 @@ namespace TileStories.Editor.Tests
         {
             var config = TestWall.Load();
             var atOpen = CanonicalJsonWriter.Texts(WallDataFiles.Split(config));
-            Assert.IsFalse(atOpen.ContainsKey(WallDataFileMap.AppDesignFile), "precondition: the LivingRoom has no app/design.json");
             yield return OpenApp(config);
+            var family = AppShellRegistrations.Design;
+            string fresh = CanonicalJsonWriter.RecordText(new AppDesignSettings(), family);
+            Assert.AreEqual(fresh, CanonicalJsonWriter.RecordText(Design, family), "precondition: the LivingRoom's design is the framework's (no app/design.json)");
             _window.Send(InputEvent());
             yield return Repaint();
             var now = CanonicalJsonWriter.Texts(WallDataFiles.Split(_window.Config));
-            CollectionAssert.AreEqual(atOpen.Keys, now.Keys, "no file is born (app/design.json stays absent)");
+            CollectionAssert.AreEqual(atOpen.Keys, now.Keys, "no config file is born");
             Assert.AreEqual(atOpen["card.json"], now["card.json"], "card.json is byte-identical");
+            Assert.AreEqual(fresh, CanonicalJsonWriter.RecordText(Design, family), "the design record is untouched: app/design.json stays absent");
             Assert.AreEqual((false, 0), (_window.Unsaved, _window.UndoStepsLeft), "nothing unsaved, no Undo step");
-            Assert.AreSame(_window.Config.app_design, PartHost.Document("app.design"), "the context hands a config family's live document");
+            Assert.AreSame(Design, PartHost.Document("app.design"), "the context hands a record family's live document");
             Assert.AreSame(_window.Config.card_settings, PartHost.Document("card"));
         }
 

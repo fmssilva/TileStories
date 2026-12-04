@@ -117,6 +117,8 @@ namespace TileStories.Wall
         // Does this marker show a text label at all (its level's Show Marker Label?)? Independent of
         // SetLabelVisible, which only the displacement fallback uses.
         public bool ShowsLabel => labelText != null && labelText.gameObject.activeSelf;
+        // The words the label holds now (shown or not)
+        public string LabelWords => labelText != null ? labelText.text : "";
 
         // Expose the POI id for deterministic sorting in overlap resolution
         public string PoiId { get; private set; }
@@ -282,13 +284,28 @@ namespace TileStories.Wall
             }
 
             // Label text, then layout after every element is configured
-            if (labelText != null)
-            {
-                string name = PlaceText.Name(poi);
-                if (name.Length > 29)
-                    name = name.Substring(0, 26) + "...";
-                labelText.text = name;
-            }
+            ApplyLabelText();
+            ApplyLayout();
+        }
+
+        // The label reads the place's name in the visitor's language: written at each apply and again when the words move (a
+        // language or audience switch, AppWords.Changed), with no reload
+        private void ApplyLabelText()
+        {
+            if (labelText == null || _anchor?.Data == null) return;
+            string name = PlaceText.Name(_anchor.Data);
+            if (name.Length > 29)
+                name = name.Substring(0, 26) + "...";
+            labelText.text = name;
+        }
+
+        private void OnEnable() => AppWords.Changed += OnWordsChanged;
+
+        private void OnDisable() => AppWords.Changed -= OnWordsChanged;
+
+        private void OnWordsChanged()
+        {
+            ApplyLabelText();
             ApplyLayout();
         }
 

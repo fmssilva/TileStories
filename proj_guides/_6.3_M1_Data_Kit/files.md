@@ -65,8 +65,8 @@ Apps/<Wall>/Data/
 |---|---|---|
 | `category_styles` | same | 2.1 Categories |
 | `hierarchy_levels` | same | 2.2 Hierarchy Levels |
-| `label_gap_ratio`, `label_font_size_ratio`, `label_font_key`, `label_font_library_resources_path` | same | 2.3 Labels and tags (`label_*`) |
-| `marker_shape`, `badge_shape`, `marker_outline_mode`, `outline_uniform_color_hex`, `marker_use_badge`, `badge_corner`, `badge_size_ratio`, `ring_size_ratio`, `icon_color_hex`, `icon_size_ratio`, `contour_spin_deg_per_s`, `marker_icon_library_resources_path` | same | 2.4 Markers (marker looks, Symbols) |
+| `label_gap_ratio`, `label_font_size_ratio`, `label_font_key` | same | 2.3 Labels and tags (`label_*`) |
+| `marker_shape`, `badge_shape`, `marker_outline_mode`, `outline_uniform_color_hex`, `marker_use_badge`, `badge_corner`, `badge_size_ratio`, `ring_size_ratio`, `icon_color_hex`, `icon_size_ratio`, `contour_spin_deg_per_s` | same | 2.4 Markers (marker looks, Symbols) |
 | `badge_categories`, `outline_levels` | same | 2.4 › Condition (one scale) |
 | `effect_defaults` (without `preview`) | same | 2.4 › Marker looks |
 | `orientation_settings` (without `edit_mode_preview_enabled`), `lod_settings`, `zoom_settings`, `displacement_settings` | same | 2.5 |

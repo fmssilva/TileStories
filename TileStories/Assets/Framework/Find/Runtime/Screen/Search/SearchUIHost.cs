@@ -65,6 +65,8 @@ namespace TileStories.Find
             SelectionEventBus.OnMarkerSelected += OnSelectionChanged;
             SelectionEventBus.OnSelectionCleared += OnSelectionCleared;
             VisitorReset.Done += OnNewVisitor;
+            // - the rows read each place's name in the visitor's language: a switch writes them again
+            AppWords.Changed += OnWordsChanged;
             if (FindHost.Of(wallSession).SearchIndex != null) Rebuild();
         }
 
@@ -76,6 +78,7 @@ namespace TileStories.Find
             SelectionEventBus.OnMarkerSelected -= OnSelectionChanged;
             SelectionEventBus.OnSelectionCleared -= OnSelectionCleared;
             VisitorReset.Done -= OnNewVisitor;
+            AppWords.Changed -= OnWordsChanged;
             List?.Dispose();
             Minimap?.Dispose();
             Voice?.Dispose();
@@ -160,6 +163,11 @@ namespace TileStories.Find
             ThemeController.Apply(_document.rootVisualElement);
             _document.rootVisualElement.Add(_root);
             _root.RegisterCallback<GeometryChangedEvent>(_ => SafeAreaHelper.ApplyAsOffsets(_root));
+        }
+
+        private void OnWordsChanged()
+        {
+            if (wallSession != null && FindHost.Of(wallSession).SearchIndex != null) Refresh();
         }
 
         // Recompute the one result set and push it to every surface

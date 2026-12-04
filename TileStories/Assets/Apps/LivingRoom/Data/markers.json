@@ -1,6 +1,6 @@
 {
   "format": "markers",
-  "version": 3,
+  "version": 4,
   "badge_categories": [
     {
       "color_hex": "#67FF90",
@@ -230,7 +230,6 @@
   "label_font_key": "oswald_bold",
   "label_font_size_ratio": 0.311,
   "label_gap_ratio": 0.272,
-  "marker_icon_library_resources_path": "MarkerSymbols/living_room_IconLibrary",
   "marker_outline_mode": "uniform",
   "orientation_settings": {
     "badge_vertical_alignment_mode": "screen_up",

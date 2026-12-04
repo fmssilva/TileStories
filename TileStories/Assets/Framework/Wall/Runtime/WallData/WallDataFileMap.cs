@@ -2,7 +2,7 @@ using System.Collections.Generic;
 
 namespace TileStories.Wall
 {
-    // One key of a node file and the WallConfigData path it holds ("theme" <- "app_design.theme")
+    // One key of a node file and the WallConfigData path it holds ("locate" <- "card_settings.locate")
     public readonly struct WallDataKey
     {
         public readonly string FileKey;
@@ -10,21 +10,6 @@ namespace TileStories.Wall
 
         public WallDataKey(string fileKey, string modelPath)
         {
-            FileKey = fileKey;
-            ModelPath = modelPath;
-        }
-    }
-
-    // A key an older wall holds in `File` whose value now lives at ModelPath, in another file
-    public readonly struct WallDataMovedKey
-    {
-        public readonly string File;
-        public readonly string FileKey;
-        public readonly string ModelPath;
-
-        public WallDataMovedKey(string file, string fileKey, string modelPath)
-        {
-            File = file;
             FileKey = fileKey;
             ModelPath = modelPath;
         }
@@ -56,9 +41,6 @@ namespace TileStories.Wall
         public const string PlacesPath = "pois";
         public const string PlaceOrderKey = "place_order";
         public const string WallFile = "wall.json";
-        // The App tab's design picks (Editor 1.2), while one app is one wall (_6.0 S3 "app/")
-        public const string AppDesignFile = "app/design.json";
-        public const string AppDesignFamily = "app.design";
 
         public static readonly IReadOnlyList<WallDataNodeFile> NodeFiles = new[]
         {
@@ -70,8 +52,8 @@ namespace TileStories.Wall
             new WallDataNodeFile("markers.json", "markers",
                 K("marker_shape"), K("badge_shape"), K("marker_outline_mode"), K("outline_uniform_color_hex"), K("marker_use_badge"),
                 K("badge_corner"), K("badge_size_ratio"), K("ring_size_ratio"), K("icon_color_hex"), K("icon_size_ratio"),
-                K("label_gap_ratio"), K("label_font_size_ratio"), K("label_font_key"), K("label_font_library_resources_path"),
-                K("contour_spin_deg_per_s"), K("marker_icon_library_resources_path"), K("category_styles"), K("badge_categories"),
+                K("label_gap_ratio"), K("label_font_size_ratio"), K("label_font_key"),
+                K("contour_spin_deg_per_s"), K("category_styles"), K("badge_categories"),
                 K("outline_levels"), K("hierarchy_levels"), K("effect_defaults"), K("lod_settings"), K("zoom_settings"),
                 K("displacement_settings"), K("orientation_settings"), K("select_filter_search"), K("search_fields")),
             new WallDataNodeFile("card.json", "card",
@@ -80,15 +62,6 @@ namespace TileStories.Wall
             new WallDataNodeFile("terms.json", "terms", C("glossary"), K("synonym_groups")),
             new WallDataNodeFile("words/card.json", "words", C("strings")),
             new WallDataNodeFile("guide.json", "guide", G("voice"), G("tour"), G("offers"), G("ask"), G("game_ask"), G("intro_sets")),
-            new WallDataNodeFile(AppDesignFile, AppDesignFamily, A("theme"), A("bright_light"), A("motion_reduced"), A("cues"), A("components")),
-        };
-
-        // Keys that moved to another file: still read where an older wall holds them, written only at their new home (so the next
-        // Save moves the value). The new home's own value wins when both are there.
-        public static readonly IReadOnlyList<WallDataMovedKey> MovedKeys = new[]
-        {
-            // - the mode a visitor starts on: the card's Default Mode became the theme's start mode
-            new WallDataMovedKey("card.json", "default_mode", "app_design.theme.mode"),
         };
 
         // The developer switches: Editor state (EDITOR_INDEX 5.8), never in a wall's data or a build
@@ -112,8 +85,5 @@ namespace TileStories.Wall
 
         // A guide key under its own name
         private static WallDataKey G(string key) => new WallDataKey(key, "guide." + key);
-
-        // An app design key under its own name
-        private static WallDataKey A(string key) => new WallDataKey(key, "app_design." + key);
     }
 }

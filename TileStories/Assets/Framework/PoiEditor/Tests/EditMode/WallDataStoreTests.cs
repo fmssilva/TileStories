@@ -233,39 +233,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(true, again.audiences[1].traits.play_first, "an item's own values come back");
         }
 
-        // The mode a visitor starts on moved files by the file map alone (no version bump): an older wall's card.json holds
-        // default_mode; it is read into app_design.theme.mode, and the next Save writes it only in app/design.json
-        [Test]
-        public void AnOlderWallsDefaultMode_IsReadFromCardJson_AndSaveMovesItToTheDesignFile_WhoseOwnValueWins()
-        {
-            string card = Path.Combine(Data, "card.json"), design = Path.Combine(Data, "app", "design.json");
-            Assert.IsFalse(File.Exists(design), "precondition: the test wall has no design file");
-            var older = (JsonObject)JsonTree.Parse(File.ReadAllText(card));
-            older.Set("default_mode", new JsonString("dark"));
-            File.WriteAllText(card, JsonTree.Canonical(older));
-
-            var load = WallDataStore.LoadAuthoring(Data, null);
-            CollectionAssert.IsEmpty(load.Refused);
-            CollectionAssert.IsEmpty(load.Migrated, "no version step: the map reads the key");
-            Assert.AreEqual("dark", load.Config.app_design.theme.mode, "the older key is the theme's start mode");
-            Assert.IsFalse(WallDataValidator.Run(Data, ValidationMoment.Build).Any(f => f.Message.Contains("default_mode")),
-                "the moved key is no stray key, even for a build");
-
-            var result = WallDataStore.Save(Data, load.Config, load.SavedTexts, out _);
-            CollectionAssert.AreEquivalent(new[] { "card.json", "app/design.json" }, result.Written, "the two files the move touches");
-            StringAssert.DoesNotContain("default_mode", File.ReadAllText(card), "gone from card.json");
-            StringAssert.Contains("\"mode\": \"dark\"", File.ReadAllText(design), "written in app/design.json");
-            var again = WallDataStore.LoadAuthoring(Data, null);
-            Assert.AreEqual("dark", again.Config.app_design.theme.mode, "read back from its new home");
-            CollectionAssert.IsEmpty(WallDataStore.Save(Data, again.Config, again.SavedTexts, out _).Written, "a second Save writes nothing");
-
-            // - both there (a hand merge): the design file's own value wins
-            again.Config.app_design.theme.mode = AppThemePicks.ModeFollow;
-            WallDataStore.Save(Data, again.Config, again.SavedTexts, out _);
-            File.WriteAllText(card, JsonTree.Canonical(older));
-            Assert.AreEqual(AppThemePicks.ModeFollow, WallDataStore.LoadAuthoring(Data, null).Config.app_design.theme.mode);
-        }
-
         [Test]
         public void Save_OfOneEditedPlace_WritesOnlyThatFile_AndANoOpSaveWritesNothing()
         {

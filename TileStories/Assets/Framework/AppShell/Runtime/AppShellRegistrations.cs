@@ -13,6 +13,10 @@ namespace TileStories.AppShell
         public static readonly WallDocumentFamily<ProfilesDefinition> Profiles =
             new WallDocumentFamily<ProfilesDefinition>("app.profiles", "app/profiles.json", 1, "Services", WallDocumentScope.App);
 
+        // App > 1.2 Design system: Apps/<Wall>/Data/app/design.json (the start style, the knobs' cells, bright light, Reduce Motion, the cues)
+        public static readonly WallDocumentFamily<AppDesignSettings> Design =
+            new WallDocumentFamily<AppDesignSettings>("app.design", "app/design.json", 1, "Services", WallDocumentScope.App);
+
         // App > 1.3 Screens: Apps/<Wall>/Data/app/screens.json (Start, the onboarding, Settings, Explore, the main screen)
         public static readonly WallDocumentFamily<AppScreensSettings> Screens =
             new WallDocumentFamily<AppScreensSettings>("app.screens", "app/screens.json", 1, Owner, WallDocumentScope.App);
@@ -27,6 +31,7 @@ namespace TileStories.AppShell
         public static void Register(WallDocumentFamilyRegistry families)
         {
             families.Add(Profiles);
+            families.Add(Design);
             families.Add(Screens);
             families.Add(Policy);
         }

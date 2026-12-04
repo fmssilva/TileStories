@@ -111,9 +111,9 @@ namespace TileStories.Tests
         // Push the mode a visitor starts on, as the POI Editor's live push does (the design applier)
         private void StartOn(string mode)
         {
-            var copy = ConfigCopy();
-            copy.app_design.theme.mode = mode;
-            TileStories.AppShell.AppDesignHost.Apply(copy.app_design);
+            var design = new TileStories.Services.AppDesignSettings();
+            design.theme.mode = mode;
+            TileStories.AppShell.AppDesignHost.Apply(design);
         }
 
         [Category("CardSmoke")]

@@ -30,7 +30,7 @@ namespace TileStories.Editor
         public System.Collections.Generic.IReadOnlyCollection<string> Families { get; } = new[] { "markers", "place", "dev" };
 
         // Every wall-level marker field (including label_gap_ratio/label_font_size_ratio/
-        // label_font_key/label_font_library_resources_path, _2.0_Labels_And_Fonts_Design.md) plus, per
+        // label_font_key, _2.0_Labels_And_Fonts_Design.md) plus, per
         // POI, the exact fields WallSession.ApplyMarkerSettings re-applies (name = the label text)
         // -- nothing about position, facing (LivePlayModeOrientationApplier) or hierarchy_level_key
         // (LivePlayModePoiLevelApplier), so an unrelated facing edit never re-triggers a marker re-apply.
@@ -52,8 +52,7 @@ namespace TileStories.Editor
               .Append(config.ring_size_ratio).Append('|').Append(config.contour_spin_deg_per_s).Append('|')
               .Append(config.icon_color_hex).Append('|').Append(config.icon_size_ratio).Append('|')
               .Append(config.label_gap_ratio).Append('|').Append(config.label_font_size_ratio).Append('|')
-              .Append(config.label_font_key).Append('|').Append(config.label_font_library_resources_path).Append('|')
-              .Append(config.marker_icon_library_resources_path).Append('|')
+              .Append(config.label_font_key).Append('|')
               .Append(config.outline_preview?.enabled).Append('|').Append(config.outline_preview?.base_poi_id);
             sb.Append('|').Append(JsonUtility.ToJson(new Wrapper { list = config.category_styles }, false));
             sb.Append('|').Append(JsonUtility.ToJson(new BadgeWrapper { list = config.badge_categories }, false));

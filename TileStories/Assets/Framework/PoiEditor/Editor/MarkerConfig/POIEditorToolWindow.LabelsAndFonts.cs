@@ -81,8 +81,9 @@ namespace TileStories.Editor
             GUILayout.Space(4f);
             if (GUILayout.Button("Stop Using Wall Fonts", GUILayout.Width(halfWidth), GUILayout.ExpandWidth(false)))
             {
+                // - the asset stays: only its address goes, so the wall reads the framework's fonts again
+                WallSymbolAddresses.Remove(TileStories.Wall.WallSymbolLibraries.FontsAddress(_config.wall_id));
                 _wallFontLibrary = null;
-                _config.label_font_library_resources_path = "";
             }
             HelpInfoButton.Draw("Wall font list", WallFontLibraryPresentHelp);
             EditorRowEnd();

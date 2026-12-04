@@ -1,35 +1,43 @@
-// MarkerIconLibraryRuntimeTests.cs
-//
-// PlayMode test for the runtime half of the Sprite Asset Pipeline that section
-// 4 of _5.1_Editor_Tab.md documents: the wall's SpriteKeyLibrary is loaded by the
-// config-supplied Resources path (marker_icon_library_resources_path) and a
-// sprite is resolved from a key. This is the end of the "keys in config.json,
-// sprites resolved at runtime" flow (sections 14.3-14.4) and is not covered by
-// the existing MarkerGalleryTests, which build libraries by hand.
+// The wall's own icon library at run time: loaded by its Addressables address and resolving keys.
+// PlayMode test for the runtime half of the Sprite Asset Pipeline that section 4 of _5.1_Editor_Tab.md documents: the wall's
+// SpriteKeyLibrary lives in Apps/<Wall>/Content/Symbols/ and is loaded by its address "<wall id>/symbols/icons" (WallSymbolLibraries),
+// and a sprite is resolved from a key. This is the end of the "keys in the wall's data, sprites resolved at runtime" flow
+// (sections 14.3-14.4) and is not covered by the MarkerGalleryTests, which build libraries by hand.
 
 using NUnit.Framework;
 using UnityEngine;
 using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Tests
 {
     [Category("Wall")]
     public class MarkerIconLibraryRuntimeTests
     {
-        // Must match marker_icon_library_resources_path in
-        // the LivingRoom's markers.json (== living_room_IconLibrary).
-        private const string ResourcesKeyPath = "MarkerSymbols/living_room_IconLibrary";
+        // The LivingRoom's wall_id (Apps/LivingRoom/Data/wall.json)
+        private const string WallId = "living_room";
+
+        private WallSymbolLibraries _libraries;
+
+        [SetUp]
+        public void SetUp() => _libraries = new WallSymbolLibraries();
+
+        [TearDown]
+        public void TearDown() => _libraries.Release();
+
+        // The wall's icon library, loaded the way the running wall loads it
+        private SpriteKeyLibrary Library()
+        {
+            _libraries.LoadNow(WallId);
+            return _libraries.Icons;
+        }
 
         [Test]
-        public void WallIconLibrary_IsLoadableViaConfigResourcesPath()
+        public void WallIconLibrary_IsLoadedByItsAddress_AndNoLongerFromResources()
         {
-            // Section 14.2's whole point: the wall library lives under a Resources
-            // folder so Runtime.Load picks it up by the config string.
-            SpriteKeyLibrary library = Resources.Load<SpriteKeyLibrary>(ResourcesKeyPath);
+            SpriteKeyLibrary library = Library();
 
-            Assert.IsNotNull(library,
-                "Wall icon library must be loadable by the Resources path " +
-                "the config supplies (marker_icon_library_resources_path).");
+            Assert.IsNotNull(library, "the wall icon library must load by its address " + WallSymbolLibraries.IconsAddress(WallId));
             Assert.IsNotNull(library.Entries, "Library entries list must not be null.");
             Assert.Greater(library.Entries.Count, 0,
                 "The living_room icon library should register at least one symbol.");
@@ -37,12 +45,22 @@ namespace TileStories.Tests
             var first = library.Entries[0];
             Assert.IsFalse(string.IsNullOrWhiteSpace(first.key), "Entry key must not be empty.");
             Assert.IsNotNull(first.sprite, "Entry sprite must not be null.");
+            Assert.IsNull(Resources.Load<SpriteKeyLibrary>("MarkerSymbols/living_room_IconLibrary"), "no symbol library ships in Resources");
+            Assert.IsNull(_libraries.Fonts, "the LivingRoom uses the framework's fonts: no font library has its address");
+        }
+
+        [Test]
+        public void AWallWithNoLibrary_GetsNone_AndTheFrameworkOnesStand()
+        {
+            _libraries.LoadNow("no_such_wall");
+            Assert.IsNull(_libraries.Icons, "no address: no wall icon library (the prefab's framework library stands)");
+            Assert.IsNull(_libraries.Fonts);
         }
 
         [Test]
         public void ResolveKnownKey_ReturnsRegisteredSprite()
         {
-            SpriteKeyLibrary library = Resources.Load<SpriteKeyLibrary>(ResourcesKeyPath);
+            SpriteKeyLibrary library = Library();
             Assert.IsNotNull(library, "Setup precondition: wall library must load.");
 
             var first = library.Entries[0];
@@ -56,7 +74,7 @@ namespace TileStories.Tests
         [Test]
         public void ResolveUnknownKey_ReturnsNull()
         {
-            SpriteKeyLibrary library = Resources.Load<SpriteKeyLibrary>(ResourcesKeyPath);
+            SpriteKeyLibrary library = Library();
             Assert.IsNotNull(library, "Setup precondition: wall library must load.");
 
             // A key that no wall symbol owns must not silently return a default sprite.
@@ -72,7 +90,7 @@ namespace TileStories.Tests
         [Test]
         public void DefaultHeritageIconKeys_ResolveToSprites()
         {
-            SpriteKeyLibrary library = Resources.Load<SpriteKeyLibrary>(ResourcesKeyPath);
+            SpriteKeyLibrary library = Library();
             Assert.IsNotNull(library, "Setup precondition: wall library must load.");
 
             string[] heritageKeys =
@@ -100,7 +118,7 @@ namespace TileStories.Tests
         [Test]
         public void DefaultDamageIconKeys_ResolveToSprites()
         {
-            SpriteKeyLibrary library = Resources.Load<SpriteKeyLibrary>(ResourcesKeyPath);
+            SpriteKeyLibrary library = Library();
             Assert.IsNotNull(library, "Setup precondition: wall library must load.");
 
             string[] damageKeys =
@@ -126,7 +144,7 @@ namespace TileStories.Tests
         [Test]
         public void DefaultRingStyleKeys_ResolveToSprites()
         {
-            SpriteKeyLibrary library = Resources.Load<SpriteKeyLibrary>(ResourcesKeyPath);
+            SpriteKeyLibrary library = Library();
             Assert.IsNotNull(library, "Setup precondition: wall library must load.");
 
             string[] ringStyleKeys =

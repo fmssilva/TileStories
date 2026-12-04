@@ -1,3 +1,15 @@
+# Plan tracker: Unity block M3b part 3 -- Wall · O design fora da parede e os simbolos fora de Resources (branch unity/m2-services; no git)
+
+Stop order 1 -> 3 -> (a) -> (b) -> CORE.
+
+- [x] GATE: MCP, compile, before prints (16 Game view, m3b_p3before_*) + POI Editor (Badge, badges off)
+- [x] 1 app_design -> record family app.design (AppShellRegistrations.Design); hosts read it by family; card.json default_mode moved key dropped
+- [x] 3 symbols -> Content/Symbols (address living_room/symbols/icons), map -> Content/Tracking (GUIDs kept); markers 3 -> 4; LivingRoom re-saved
+- [x] (a) marker labels + result rows follow AppWords.Changed; SearchSceneTests language test
+- [x] (b) Badge Names Per Language drawn with badges off
+- [x] walk: 16 after = before; Design accent edit printed; EN -> PT label printed; Editor badge print
+- [x] feature PlayMode 36/0; CORE PlayMode 92/1 (painting name cells compared by reference: test fixed, 2/0 alone), EditMode 3053/2 (pinned defaults regenerated; ScopeBar order flake) -> 9/0 alone
+
 # Plan tracker: Unity block M3b -- Wall · Os donos dos dados: design e linguas, simbolos fora de Resources, nomes em celulas (branch unity/m2-services; no git)
 
 Stop order 0 -> 2 -> 4 -> 1 -> 3 -> 5. Versions today: wall 2, markers 2, place 2 (M2a5 bumps not done).

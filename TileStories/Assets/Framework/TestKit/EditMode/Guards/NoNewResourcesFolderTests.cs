@@ -19,7 +19,6 @@ namespace TileStories.Editor.Tests
         private static readonly Dictionary<string, string> AppsAllowed = new()
         {
             [FrameworkPaths.Apps + "/LivingRoom/Resources"] = "the card media and the app's words: leaves at M2a (media records, Addressables)",
-            [FrameworkPaths.Apps + "/LivingRoom/MarkerAssets/Resources"] = "the marker icon and font libraries: leaves at M3 (Content/Symbols)",
         };
 
         // - project-relative: the Framework's shipping Resources folders today (boot assets by name), each with why

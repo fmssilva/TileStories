@@ -9,7 +9,8 @@ report	thesis report sources
 TileStories/Assets	the Unity project's assets: Framework/ (the same for every wall), Apps/ (one folder per wall), StreamingAssets/ (generated device copies) and the third-party / Unity-generated folders
 TileStories/Assets/Apps	one self-contained folder per wall; no wall references another
 TileStories/Assets/Apps/LivingRoom	the only wall with real content; the dev + test wall
-TileStories/Assets/Apps/LivingRoom/146267-LivingRoom2.bytes	Immersal map; filename prefix IS the map id
+TileStories/Assets/Apps/LivingRoom/Content/Tracking	the wall's Immersal map (the scene's XRMap holds it by GUID)
+TileStories/Assets/Apps/LivingRoom/Content/Tracking/146267-LivingRoom2.bytes	Immersal map; filename prefix IS the map id
 TileStories/Assets/Apps/LivingRoom/Data	the wall's authored data files (`_6.3_M1_Data_Kit/files.md`), canonical JSON: the source of truth. The POI Editor loads and saves them per document (WallDataStore), Play Mode reads them (AuthoringWallDataSource), every build bakes them (WallDataBakeStep); split once from the old config.json (M1 part 1), which is gone
 TileStories/Assets/Apps/LivingRoom/Data/card.json	the card's container, navigation, sections, components, locate, default mode
 TileStories/Assets/Apps/LivingRoom/Data/markers.json	every marker look and behaviour (Marker Config 2.1-2.6)
@@ -19,11 +20,11 @@ TileStories/Assets/Apps/LivingRoom/Data/terms.json	the glossary and the synonym 
 TileStories/Assets/Apps/LivingRoom/Data/time.json	the wall's time (WallTimeDefinition: the Years and Day axes, stops, the 1755 highlight and its zoom), read by WallTimeHost; baked to StreamingAssets/LivingRoom/time.json at build
 TileStories/Assets/Apps/LivingRoom/Data/wall.json	the wall's identity, media folders and place_order
 TileStories/Assets/Apps/LivingRoom/LivingRoomScene.unity	the playable AR scene for this wall
-TileStories/Assets/Apps/LivingRoom/MarkerAssets	the wall's marker assets: its own icon and font libraries
-TileStories/Assets/Apps/LivingRoom/MarkerAssets/Resources	a Resources root, so runtime Resources.Load finds MarkerSymbols/
-TileStories/Assets/Apps/LivingRoom/MarkerAssets/Resources/MarkerSymbols	must stay under Resources/ so runtime Resources.Load finds it
-TileStories/Assets/Apps/LivingRoom/MarkerAssets/Resources/MarkerSymbols/living_room_FontLibrary.asset	the living-room wall's own font-key library (FontKeyLibrary) for marker labels
-TileStories/Assets/Apps/LivingRoom/MarkerAssets/Resources/MarkerSymbols/living_room_IconLibrary.asset	same, for the living-room POI set
+TileStories/Assets/Apps/LivingRoom/MarkerAssets	where the wall's own marker sprite PNGs are dropped (imported as sprites)
+TileStories/Assets/Apps/LivingRoom/Content/Symbols	the wall's own symbol libraries, loaded by Addressables address (WallSymbolLibraries)
+TileStories/Assets/Apps/LivingRoom/Content/Symbols/living_room_IconLibrary.asset	the wall's icon library (SpriteKeyLibrary), address living_room/symbols/icons
+TileStories/Assets/Apps/LivingRoom/Content/Symbols/living_room_FontLibrary.asset	the wall's font-key library (FontKeyLibrary); no address: the wall uses the framework fonts
+TileStories/Assets/Apps/LivingRoom/Content/Symbols/Wall_IconLibrary.asset	an icon library made for a wall with no id; read by nothing
 TileStories/Assets/Apps/LivingRoom/Resources	the wall's runtime-loadable assets (Resources.Load): its card texts and its card media
 TileStories/Assets/Apps/LivingRoom/Resources/LivingRoom	the wall's Resources root by name: LivingRoomCardStrings.asset and CardMedia/
 TileStories/Assets/Apps/LivingRoom/Resources/LivingRoom/CardMedia	the wall's POI Detail Card media, loaded through Resources (card_settings.media_resources_path = LivingRoom/CardMedia); real-shaped content

@@ -61,29 +61,13 @@ namespace TileStories.Editor
             return "Assets" + normalizedAbs.Substring(normalizedAssets.Length);
         }
 
-        private static string AssetPathToResourcesPath(string assetPath)
-        {
-            if (string.IsNullOrWhiteSpace(assetPath))
-                return null;
-
-            string normalized = assetPath.Replace("\\", "/");
-            int resourcesIndex = normalized.IndexOf("/Resources/", StringComparison.OrdinalIgnoreCase);
-            if (resourcesIndex < 0)
-                return null;
-
-            string relative = normalized.Substring(resourcesIndex + "/Resources/".Length);
-            if (relative.EndsWith(".asset", StringComparison.OrdinalIgnoreCase))
-                relative = relative.Substring(0, relative.Length - ".asset".Length);
-            return relative;
-        }
-
         private string GetWallLibraryDirectory()
         {
             string configDir = WallFolderOf(_wallDataFolder);
             if (string.IsNullOrWhiteSpace(configDir) || !configDir.StartsWith("Assets/", StringComparison.OrdinalIgnoreCase))
                 configDir = EditorPaths.DefaultWallFolder;
 
-            return configDir + "/MarkerAssets/Resources/MarkerSymbols";
+            return configDir + "/Content/Symbols";
         }
 
         private static void EnsureAssetDirectory(string assetDirectory)
@@ -125,52 +109,21 @@ namespace TileStories.Editor
                 _defaultIconLibrary = AssetDatabase.LoadAssetAtPath<SpriteKeyLibrary>(DefaultIconLibraryPath);
         }
 
-        private void TryResolveWallIconLibraryFromConfig()
-        {
-            _wallIconLibrary = null;
-            if (_config == null || string.IsNullOrWhiteSpace(_config.marker_icon_library_resources_path))
-                return;
+        // The wall's own icon library: the asset at its Addressables address (WallSymbolLibraries), as the running wall finds it
+        private void TryResolveWallIconLibraryFromConfig() =>
+            _wallIconLibrary = string.IsNullOrWhiteSpace(_config?.wall_id) ? null
+                : WallSymbolAddresses.Find<SpriteKeyLibrary>(TileStories.Wall.WallSymbolLibraries.IconsAddress(_config.wall_id));
 
-            string target = _config.marker_icon_library_resources_path.Trim();
-            string[] guids = AssetDatabase.FindAssets("t:SpriteKeyLibrary");
-            foreach (string guid in guids)
-            {
-                string path = AssetDatabase.GUIDToAssetPath(guid);
-                if (string.Equals(AssetPathToResourcesPath(path), target, StringComparison.Ordinal))
-                {
-                    _wallIconLibrary = AssetDatabase.LoadAssetAtPath<SpriteKeyLibrary>(path);
-                    break;
-                }
-            }
-        }
-
-        // Same recipe as the icon library above (_2.0_Labels_And_Fonts_Design.md section 2.3),
-        // resolved by scanning for a FontKeyLibrary whose own Resources-relative path matches
-        // the config's label_font_library_resources_path.
-        private void TryResolveWallFontLibraryFromConfig()
-        {
-            _wallFontLibrary = null;
-            if (_config == null || string.IsNullOrWhiteSpace(_config.label_font_library_resources_path))
-                return;
-
-            string target = _config.label_font_library_resources_path.Trim();
-            string[] guids = AssetDatabase.FindAssets("t:FontKeyLibrary");
-            foreach (string guid in guids)
-            {
-                string path = AssetDatabase.GUIDToAssetPath(guid);
-                if (string.Equals(AssetPathToResourcesPath(path), target, StringComparison.Ordinal))
-                {
-                    _wallFontLibrary = AssetDatabase.LoadAssetAtPath<FontKeyLibrary>(path);
-                    break;
-                }
-            }
-        }
+        // Same recipe for the label font library (_2.0_Labels_And_Fonts_Design.md section 2.3)
+        private void TryResolveWallFontLibraryFromConfig() =>
+            _wallFontLibrary = string.IsNullOrWhiteSpace(_config?.wall_id) ? null
+                : WallSymbolAddresses.Find<FontKeyLibrary>(TileStories.Wall.WallSymbolLibraries.FontsAddress(_config.wall_id));
 
         // The wall's own FontKeyLibrary: the one already assigned, else locate-or-create it next to
         // the wall's icon library (seeded with the framework's 3 fonts -- a wall library REPLACES the
         // framework one at runtime, so it must start with everything the wall keeps,
         // _2.0_Labels_And_Fonts_Design.md section 2.3), and point the config at it. Called only when
-        // the developer adds a font, so a wall that never adds one never gets a library asset.
+        // the developer adds a font, so a wall that never adds one never gets a library asset. Its address is what the wall reads.
         private FontKeyLibrary EnsureWallFontLibrary()
         {
             if (_wallFontLibrary != null) return _wallFontLibrary;
@@ -191,9 +144,7 @@ namespace TileStories.Editor
                 AssetDatabase.SaveAssets();
             }
 
-            string resourcesPath = AssetPathToResourcesPath(assetPath);
-            if (_config != null && !string.IsNullOrWhiteSpace(resourcesPath))
-                _config.label_font_library_resources_path = resourcesPath;
+            WallSymbolAddresses.Assign(assetPath, TileStories.Wall.WallSymbolLibraries.FontsAddress(wallName), wallName);
             return _wallFontLibrary;
         }
 

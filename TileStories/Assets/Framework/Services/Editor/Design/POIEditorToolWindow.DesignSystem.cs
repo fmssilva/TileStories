@@ -12,9 +12,8 @@ namespace TileStories.Editor
     // The design system's hand parts: 1.2.2 Tokens, 1.3.1 Actions and 1.4 cues.
     // App > 1.2.2 Tokens, 1.3.1 Actions and 1.4 Sound and haptics' cues (EditorIndex parts ap:tok, ap:acts, ap:uicues): the Services
     // domain's hand drawers, views over their owners. 1.2.1, 1.2.3, 1.2.4 and 1.2.5 are drawn from the index's rows (DesignRows holds
-    // their own rows). Editable rows write the wall's app/design.json (WallConfigData.app_design) inside the window's mutation scope,
-    // so each edit is one Undo step, saved with the wall and pushed live to Play Mode (LivePlayModeDesignApplier). The Mode a visitor
-    // starts on stays CardSettings.default_mode until M2 moves it. Tokens, presets and actions are read from their one owner (the
+    // their own rows). Editable rows write the wall's app/design.json (its record, AppShellRegistrations.Design) inside the window's
+    // mutation scope, so each edit is one Undo step, saved with the wall and pushed live to Play Mode (LivePlayModeDesignApplier). Tokens, presets and actions are read from their one owner (the
     // theme asset's table, EnterExitPresetRule, AppActions) and shown read only: the author changes the look through the knobs
     // (E_config Q5). Until the scope bar (0.2) is built in Unity, a knob's edit lands in the start look's cell and fills the empty
     // cells for everyone (the cell model's default).
@@ -26,7 +25,7 @@ namespace TileStories.Editor
         private const float TokenNameWidth = 260f;
 
         private static ThemeTable DesignTable => ThemeController.TableOf(ThemeController.Load(ThemeController.DefaultThemeKey));
-        private AppDesignSettings Design => _config.app_design ??= new AppDesignSettings();
+        private AppDesignSettings Design => Documents.Record(AppShellRegistrations.Design);
 
         // "cobalt" -> "Cobalt"
         private static string Title(string key) =>

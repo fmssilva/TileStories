@@ -151,8 +151,6 @@ namespace TileStories.Editor
             {
                 var row = WallDataFileMap.NodeFiles.First(f => f.Family == family.Id);
                 foreach (var k in row.Keys) allowed.Add(k.FileKey);
-                // - a key that moved files is read here until the next Save writes it at its new home
-                foreach (var moved in WallDataFileMap.MovedKeys.Where(m => m.File == row.Path)) allowed.Add(moved.FileKey);
                 if (key == WallDataFileMap.WallFile) allowed.Add(WallDataFileMap.PlaceOrderKey);
                 CheckNoDeveloperSwitch(key, doc, row, findings);
             }

@@ -14,19 +14,21 @@ namespace TileStories.Editor.Tests
 {
     // Defaults are data (`_6.3_M1_Data_Kit` Q4 (a)): a data file omits every field equal to its C# initializer, so changing an initializer
     // silently changes every wall that omitted it. This pins JsonUtility.ToJson(new T()) of every record a wall's data holds (the types
-    // reachable from WallConfigData) in Data/defaults_pinned.json. Changing an initializer fails here: add a migration step that writes the
+    // reachable from WallConfigData and from each record family's record) in Data/defaults_pinned.json. Changing an initializer fails here: add a migration step that writes the
     // old value into the walls that relied on it, or say in the golden file's update that every wall takes the new default.
     [Category("PoiEditor")]
     public class DefaultsPinnedTests
     {
         public static readonly string GoldenPath = TestPaths.PoiEditorTestsEditMode + "/Data/defaults_pinned.json";
 
-        // Every record type reachable from WallConfigData, by its full name, with its fresh instance's JsonUtility text
+        // Every record type reachable from WallConfigData and the record families' records, by its full name, with its fresh
+        // instance's JsonUtility text
         public static SortedDictionary<string, string> Current()
         {
             var found = new SortedDictionary<string, string>(StringComparer.Ordinal);
             var pending = new Stack<Type>();
             pending.Push(typeof(WallConfigData));
+            foreach (var family in TileStories.AppShell.AppDocumentFamilies.Build().Records) pending.Push(family.RecordType);
             while (pending.Count > 0)
             {
                 var type = pending.Pop();

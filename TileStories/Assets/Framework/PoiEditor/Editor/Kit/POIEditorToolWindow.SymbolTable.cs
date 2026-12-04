@@ -17,21 +17,6 @@ namespace TileStories.Editor
             // developer since it is always auto-created/assigned.
             if (_wallIconLibrary == null)
                 CreateOrAssignWallIconLibrary();
-
-            if (_wallIconLibrary != null)
-            {
-                string assetPath = AssetDatabase.GetAssetPath(_wallIconLibrary);
-                string resourcesPath = AssetPathToResourcesPath(assetPath);
-                if (string.IsNullOrWhiteSpace(resourcesPath))
-                {
-                    EditorGUILayout.HelpBox("Wall icon library must be inside a Resources folder for runtime loading.", MessageType.Warning);
-                }
-                else
-                {
-                    // Resources path is auto-populated -- assign silently, no label needed.
-                    _config.marker_icon_library_resources_path = resourcesPath;
-                }
-            }
         }
 
         private void CreateOrAssignWallIconLibrary()
@@ -59,11 +44,8 @@ namespace TileStories.Editor
                 _wallIconLibrary = created;
             }
 
-            string resourcesPath = AssetPathToResourcesPath(assetPath);
-            if (_config != null && !string.IsNullOrWhiteSpace(resourcesPath))
-                _config.marker_icon_library_resources_path = resourcesPath;
-
-            _hasUnsavedChanges = true;
+            // - its address is what the running wall reads (WallSymbolLibraries): asset state, no wall data to save
+            WallSymbolAddresses.Assign(assetPath, TileStories.Wall.WallSymbolLibraries.IconsAddress(wallName), wallName);
             EditorUtility.SetDirty(this);
             Repaint();
         }

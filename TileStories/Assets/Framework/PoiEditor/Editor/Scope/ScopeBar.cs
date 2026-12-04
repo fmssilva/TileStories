@@ -91,7 +91,7 @@ namespace TileStories.Editor
 
         // The options a new visitor starts on, from the wall's documents as they are now
         public static ScopeOptions DefaultsOf(EditorPartContext ctx) => ScopeBarRule.Defaults(ctx.Dimensions,
-            ctx.Document<AppDesignSettings>(TileStories.Wall.WallDataFileMap.AppDesignFamily), ctx.Record(AppShellRegistrations.Profiles), AppProfile.Device?.Mode);
+            ctx.Record(AppShellRegistrations.Design), ctx.Record(AppShellRegistrations.Profiles), AppProfile.Device?.Mode);
 
         // Every empty cell of the declared fields that are set
         public static List<ScopeEmptyCell> Empties(EditorPartContext ctx) =>

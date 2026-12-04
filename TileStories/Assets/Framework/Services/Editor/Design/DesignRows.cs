@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using UnityEditor;
+using TileStories.AppShell;
 using TileStories.Data;
 using TileStories.Services;
 
@@ -15,7 +16,6 @@ namespace TileStories.Editor
     // (D.app.theme.<knob> = the knob's declared path).
     public static class DesignRows
     {
-        public const string DesignFamily = "app.design";
 
         private static ThemeTable Table => ThemeController.TableOf(ThemeController.Load(ThemeController.DefaultThemeKey));
 
@@ -31,7 +31,7 @@ namespace TileStories.Editor
         public static IEnumerable<ScopeFieldValue> KnobFields(EditorPartContext ctx)
         {
             var table = Table;
-            var design = ctx.Document<AppDesignSettings>(DesignFamily);
+            var design = ctx.Record(AppShellRegistrations.Design);
             if (table == null || design?.theme?.knobs == null) yield break;
             foreach (var knob in ThemeCellRule.KnobsOf(table))
             {
@@ -122,7 +122,7 @@ namespace TileStories.Editor
         private static void DrawKnob(EditorPartContext ctx, EditorIndex.Row row)
         {
             var knob = KnobOf(row);
-            var design = ctx.Document<AppDesignSettings>(DesignFamily);
+            var design = ctx.Record(AppShellRegistrations.Design);
             if (knob == null || design == null)
             {
                 EditorRowDrawers.Passive(row, "no theme asset or no wall loaded");

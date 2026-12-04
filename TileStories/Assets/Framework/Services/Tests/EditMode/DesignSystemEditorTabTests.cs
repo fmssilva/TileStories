@@ -78,13 +78,14 @@ namespace TileStories.Editor.Tests
             var apply = typeof(POIEditorToolWindow).GetMethod("ApplyPopupEdit", Instance);
             Assert.IsNotNull(apply, "precondition: the window's popup edit scope");
             int before = _window.UndoStepsLeft;
-            apply.Invoke(_window.Editor, new object[] { (Action)(() => _window.Config.app_design.motion_reduced = "cut") });
+            var family = TileStories.AppShell.AppShellRegistrations.Design;
+            apply.Invoke(_window.Editor, new object[] { (Action)(() => _window.Record(family).motion_reduced = "cut") });
             Assert.AreEqual(before + 1, _window.UndoStepsLeft, "one Undo step");
             Assert.IsTrue(_window.Unsaved, "the wall is unsaved");
-            var texts = WallDataFiles.DocumentTexts(JsonUtility.ToJson(_window.Config));
-            StringAssert.Contains("\"motion_reduced\":\"cut\"", texts[WallDataFileMap.AppDesignFile], "it lands in app/design.json");
+            StringAssert.Contains("\"motion_reduced\": \"cut\"", TileStories.Editor.CanonicalJsonWriter.RecordText(_window.Record(family), family),
+                "it lands in app/design.json");
             yield return _window.PressUndo();
-            Assert.AreEqual("fade", _window.Config.app_design.motion_reduced, "Undo takes it back");
+            Assert.AreEqual("fade", _window.Record(family).motion_reduced, "Undo takes it back");
         }
     }
 }

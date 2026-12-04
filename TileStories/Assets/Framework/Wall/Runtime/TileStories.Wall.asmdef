@@ -7,7 +7,9 @@
         "TileStories.Services.Ui",
         "Unity.InputSystem",
         "Immersal.Core",
-        "Unity.TextMeshPro"
+        "Unity.TextMeshPro",
+        "Unity.Addressables",
+        "Unity.ResourceManager"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

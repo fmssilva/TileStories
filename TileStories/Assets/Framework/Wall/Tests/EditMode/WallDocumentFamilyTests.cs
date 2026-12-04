@@ -99,7 +99,7 @@ namespace TileStories.Editor.Tests
                 Assert.IsNotEmpty(family.Owner, family.Id);
                 Assert.AreEqual(family.IsConfig, family.RecordType == null, family.Id + ": a record family names its record, a config family none");
             }
-            CollectionAssert.AreEqual(new[] { WallDataFileMap.AppDesignFamily, "app.profiles", "app.screens", "app.policy" }, families.Where(f => f.Scope == WallDocumentScope.App).Select(f => f.Id),
+            CollectionAssert.AreEqual(new[] { "app.profiles", "app.design", "app.screens", "app.policy" }, families.Where(f => f.Scope == WallDocumentScope.App).Select(f => f.Id),
                 "the App tab's design, profiles, screens and policy files are the app's; every other family is the wall's");
 
             var time = Families.FamilyOf(WallTimeRegistrations.Time.Path);
