@@ -58,13 +58,13 @@ rowDemos(function(key){
   if(/^D\.wall\.displacement\./.test(key))return{wall:true,wait:0,act:function(){asDemoWall();if(!camFlat())camTurn(0,0,0);renderPhone(false)},ring:"#world"}});
 /* ----- Marker Config › 2.5 Displacement (Unity's DisplacementSettings, world/labels.js) ----- */
 function dispRows(){var P="D.wall.displacement";
-  return note("The wall's labels make room for each other: a label that would cover another, or another place's marker, moves; every label stays inside the screen, between the search and the action bar.")+
+  return note("The wall's labels make room for each other: a label that would cover another, another place's marker or an open panel or pointer, moves; every label stays inside the screen, between the search and the action bar. Distances are in points (pt), so a phone and a tablet keep the same spacing. Unity: the *_px fields become *_pt (M3i).")+
     row("Enable Displacement",pseg(P+".enabled",["true","false"],["On","Off"]),"Off: each label sits where its look puts it (still kept inside the screen).")+
     row("Algorithm",psel(P+".displacement_algorithm",[["candidate_position","Candidate Position"],["fixed_axis","Fixed Axis"],["force_directed","Force Directed"]]),"Candidate Position: the look's place first, then right, left, above, below and the corners, the first that is free. Fixed Axis: up and down only. Force Directed: the labels push each other apart.",true)+
     row("Who Gives Way",pseg(P+".displacement_tiebreak",["lower_priority_only","symmetric"],["Lower priority only","Symmetric"]),"Lower priority only: the higher level keeps its place. Symmetric: in reading order.",true)+
-    row("Overlap Distance (px)",pslider(P+".overlap_threshold_px",0,40,1),"The gap two labels keep between them.",true)+
-    row("Max Move (px)",pslider(P+".max_displacement_px",0,400,10),"How far a label may move; one that still overlaps beyond it is hidden.",true)+
+    row("Overlap Distance (pt)",pslider(P+".overlap_threshold_px",0,40,1),"The gap two labels keep between them.",true)+
+    row("Max Move (pt)",pslider(P+".max_displacement_px",0,400,10),"How far a label may move; one that still overlaps beyond it is hidden.",true)+
     row("Enable Leader Lines",pseg(P+".leader_lines_enabled",["true","false"],["On","Off"]),"A thin line from the place to its label once the label moved.",true)+
     row("Style",pseg(P+".leader_line_style",["straight","dashed","elbow"],["Straight","Dashed","Elbow"]),"The leader line's shape.",true)+
-    row("Min Length (px)",pslider(P+".leader_line_min_distance_px",0,200,1),"A label moved less than this has no line.",true)+
+    row("Min Length (pt)",pslider(P+".leader_line_min_distance_px",0,200,1),"A label moved less than this has no line.",true)+
     row("Opacity",pslider(P+".leader_line_opacity",0,1,0.05),"The line's opacity.",true)}

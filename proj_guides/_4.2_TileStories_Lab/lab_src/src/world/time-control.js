@@ -108,7 +108,13 @@ function tcDraw(){var T0=ui.tc;if(!T0)return;var el=ph.querySelector(".tc");if(!
   // Fun: the guide holds the ruler's thumb, a lever it pulls through time (the mascot's still on the thumb; Mascot Off: the thumb alone)
   var th=fun&&!Z&&typeof gbAzu==="function"&&gbAzu()&&typeof mascotStill==="function"?el.querySelector('[data-tc="v"] .ts-slider__thumb'):null;if(th){th.classList.add("tc__lever");th.insertAdjacentHTML("beforeend",'<span class="tc__guide">'+mascotStill()+'</span>')}
   // a journey: under the scene's top bar (clear of the guide's ledge and the dock); the ✦'s: low, above the guide and the action bar
-  if(T0.host==="journey"){el.style.bottom="";el.style.top=(wtTopBand()+48)+"px"}else{var lo=[".gbtn-wrap",".mainc .mn-bar"].map(function(q){var x=ph.querySelector(q);return x&&x.getClientRects().length?x.offsetTop:ph.offsetHeight}),b=ph.offsetHeight-Math.min.apply(null,lo)+8;el.style.top="";el.style.bottom=b+"px"}}
+  if(T0.host==="journey"){el.style.bottom="";el.style.top=(wtTopBand()+48)+"px"}else{
+    /* round V4: a bar that stands as a rail (a landscape phone) bounds the control at its side, not from below (its top is the screen's: the
+       control sat above the screen, unseen, and hid every name on the wall); the guide's button inside the rail is the rail's */
+    var bar=ph.querySelector(".mainc .mn-bar"),rail=bar&&bar.getClientRects().length&&bar.offsetHeight>bar.offsetWidth?bar.offsetLeft:null,
+      pr=ph.getBoundingClientRect(),k=pr.width/ph.offsetWidth||1,
+      lo=[".gbtn-wrap",".mainc .mn-bar"].map(function(q){var x=ph.querySelector(q),r=x&&x.getClientRects().length?x.getBoundingClientRect():null;return r&&!(rail!=null&&(r.left-pr.left)/k>=rail-1)?(r.top-pr.top)/k:ph.offsetHeight}),b=ph.offsetHeight-Math.min.apply(null,lo)+8;
+    el.style.top="";el.style.bottom=b+"px";el.style.right=rail!=null?(ph.offsetWidth-rail+8)+"px":""}}
 /* the visitor moves it (a drag, a key): the wall's time follows; Reduce Motion snaps to the nearest tick at once */
 function tcSet(f,why){var T0=ui.tc;if(!T0)return;if(T0.glide){timeGlideStop();T0.glide=null}var ix=tcIdx(),n=ix.length-1;
   if(motionOf("travel")!=="play"&&n>0)f=Math.round(f*n)/n;var v=Math.round(tcVOf(f)*100)/100;T0.lastTouch=performance.now();T0.slid.moves++;

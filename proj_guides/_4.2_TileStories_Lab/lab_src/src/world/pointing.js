@@ -49,7 +49,10 @@ function pointersFit(root){var ps=[].slice.call(root.querySelectorAll(".mn-ptr")
     /* (80 → 100 % · The map, part 3, item 222) under Today's city's bar and the direction badge under it: a pointer never sits under them */
     [".ml-bar",".gw-dir"].forEach(function(sel){var mb=ph.querySelector(sel);if(mb&&mb.getClientRects().length&&mb.offsetTop<ph.offsetHeight*0.6)t0=Math.max(t0,(mb.getBoundingClientRect().bottom-pr.top)/q+gap)});
     /* round P10.7c: over the docked summary card (world/on-tap.js) */
-    var dk=ph.querySelector(".tapc .tap-docked");if(dk&&dk.getClientRects().length)b0=Math.min(b0,(dk.getBoundingClientRect().top-pr.top)/q-gap);var
+    var dk=ph.querySelector(".tapc .tap-docked");if(dk&&dk.getClientRects().length)b0=Math.min(b0,(dk.getBoundingClientRect().top-pr.top)/q-gap);
+    /* round V4: over the ✦'s time control when it is open (the names stop there too, world/world.js wallLabelBand): a pointer showed
+       through its glass */
+    var tcm=ph.querySelector(".tc--menu");if(tcm&&tcm.getClientRects().length)b0=Math.min(b0,(tcm.getBoundingClientRect().top-pr.top)/q-gap);var
     /* a model standing on the wall and its label: a pointer that meets them goes over them (under them when there is no room above; call
        62 d), then slides off the pointers before it. The tour balloon is no obstacle (call 113 c): during a world tour the other places'
        pointers stay at their edge, dimmed like their markers (world/world-tour.css), and may pass under the balloon */
@@ -74,6 +77,11 @@ function pointersFit(root){var ps=[].slice.call(root.querySelectorAll(".mn-ptr")
     var ob=models.filter(hit)[0];if(ob){y=ob.t-gap-h/2;for(var n=0;n<placed.length;n++){var pr2=placed.filter(hit)[0];if(!pr2)break;y=pr2.t-gap-h/2}if(y-h/2<t0||models.some(hit)){el.hidden=true;return}}
     if(y+h/2>b0){el.hidden=true;return}
     el.style.left=left.toFixed(0)+"px";el.style.top=(y-h/2).toFixed(0)+"px";el.classList.add("placed");placed.push({l:left,r:left+w,t:y-h/2,b:y+h/2})})}
+/* round V4 (M3j: labels yield to keep-out boxes): an edge pointer placed on the screen is a keep-out box for the wall's names (world/
+   world.js wallLabelsDraw: a name it would cover moves beside it, its leader line drawn), so a pointer never sits over a place's name.
+   Unity: the pointer layer registers its rects in Wall's KeepOutRegistry */
+on("world.labelChrome",function(v,e){return v.concat([].map.call(ph.querySelectorAll(".mn-ptr.placed"),function(el){if(el.hidden||!el.offsetWidth)return null;
+  var x=parseFloat(el.style.left),y=parseFloat(el.style.top);return{id:"ptr",box:{x:(x-e.g.ox)/e.sc,y:(y-e.g.oy)/e.sc,w:el.offsetWidth/e.sc,h:el.offsetHeight/e.sc}}}).filter(Boolean))});
 /* Azu standing over the action bar's ✦ (its middle slot): a touch target each side of the bar's centre, as tall as him above its top
    (read from the bar, so it holds before the guide button's layer is drawn) */
 function ptrAzuBox(root,bar,rb,tt){if(!bar||!bar.getClientRects().length||typeof mainBarHasGuide!=="function"||!mainBarHasGuide())return[];var r=rb(bar),c=(r.l+r.r)/2;return[{l:c-tt,r:c+tt,t:r.t-tt*1.2,b:r.t}]}

@@ -240,8 +240,9 @@ function drawWallPoint(c,x,y,k,p,r,st){var P=st.sel?markerSelectedLook(r.o):r.o,
     c.lineWidth=1.5*k;c.strokeStyle=c32(WALL_ART.white,1);c.stroke();c.save();c.translate(bx-12*gs,by-12*gs);c.scale(gs,gs);c.lineWidth=Math.max(1.6*k,br*0.24)/gs;c.lineCap="round";c.lineJoin="round";
     c.strokeStyle=themeVar("--ts-on-status")||c32(WALL_ART.white,1);c.stroke(uiIconPath(cs.row.badge));c.restore()}
   c.restore()}
-/* a label's size: the look's, never under 13 pt (the app's floor), following the text step */
-function wallLabelPt(o){var st=parseFloat(themeVar("--ts-text-step"))||1;return Math.max(13,o.label_pt*Math.min(1.35,Math.max(0.85,st)))}
+/* a label's size: the look's, never under 13 pt (the app's floor), following the text step, then the format's body factor (round V4: a
+   tablet's names grow with every other word of the app, L3e's type scale, 1.2; they read smaller than the pointers' chips before) */
+function wallLabelPt(o){var st=parseFloat(themeVar("--ts-text-step"))||1,f=parseFloat(themeVar("--ts-fmt-body"))||1;return Math.max(13,o.label_pt*Math.min(1.35,Math.max(0.85,st)))*Math.max(1,f)}
 /* a label beside a point, the look's way (a glass chip or the words with a halo), asked for, not drawn: worldDraw collects every label of
    the frame and wallLabelsDraw places them all at once (world/labels.js: they make room for each other and stay inside the screen) */
 function drawWallLabel(e,text,x,y,k,P,alpha,anchor,p){if(alpha<=0||!text)return;var c=e.ctx,pt=wallLabelPt(P);
@@ -262,13 +263,15 @@ function wallPlateDraw(c,b,q,C,e){var k=q.k,r=b.h/2;
     if(C.motif!=="soft"&&C.tab>0){var tw=Math.min(b.w*0.45,30*k);c.beginPath();c.ellipse(b.x+b.w/2,b.y+0.5,tw/2,C.tab*k,0,Math.PI,0);c.fill()}}
   c.restore();c.fillStyle=C.plateInk}
 /* the screen's safe band in wall units: inside the phone, between the main screen's search and its action bar when they show */
-function wallLabelBand(e){var M=6,top=M,bot=e.H-M,sr=ph.querySelector(".mainc .mn-top"),br=ph.querySelector(".mainc .mn-bar"),tc=ph.querySelector(".tc--menu");
-  if(sr)top=Math.max(top,sr.offsetTop+sr.offsetHeight+M);if(br)bot=Math.min(bot,br.offsetTop-M);
+function wallLabelBand(e){var M=6,top=M,bot=e.H-M,right=e.W-M,sr=ph.querySelector(".mainc .mn-top"),br=ph.querySelector(".mainc .mn-bar"),tc=ph.querySelector(".tc--menu");
+  /* round V4: a bar that stands as a rail (a landscape phone: taller than wide) bounds the names at its side, as it bounds the pointers
+     (world/pointing.js pointersFit); a bar at the foot from below (the rail's top is the screen's, which hid every name in landscape) */
+  if(sr)top=Math.max(top,sr.offsetTop+sr.offsetHeight+M);if(br){if(br.offsetHeight>br.offsetWidth)right=Math.min(right,br.offsetLeft-M);else bot=Math.min(bot,br.offsetTop-M)}
   /* round L1c: a system notice docked under the search keeps the names below it (none peeks out behind it) */
   var sd=ph.querySelector(".ts-sysdock--top");if(sd&&sd.offsetHeight){var pr=ph.getBoundingClientRect(),q=pr.width/ph.offsetWidth||1;top=Math.max(top,(sd.getBoundingClientRect().bottom-pr.top)/q+M)}
   // round B1: the time control open low on the screen keeps the names above it
   if(tc)bot=Math.min(bot,tc.offsetTop-M);
-  return{x0:(M-e.g.ox)/e.sc,x1:(e.W-M-e.g.ox)/e.sc,y0:(top-e.g.oy)/e.sc,y1:(bot-e.g.oy)/e.sc}}
+  return{x0:(M-e.g.ox)/e.sc,x1:(right-e.g.ox)/e.sc,y0:(top-e.g.oy)/e.sc,y1:(bot-e.g.oy)/e.sc}}
 /* every label of the frame, placed (D.wall.displacement), then drawn, with its leader line when it moved */
 /* the places a phone rect covers (round P9.4, one rule for every chrome that keeps off the places: the ✦ and Azu, world/guide-button.js;
    a playing file's label, world/wall-hosts.js): a shown place's marker (a touch target round its point) or its name as placed this frame

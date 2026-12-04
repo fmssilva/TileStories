@@ -17,7 +17,7 @@
 // [regress] W's checks for these screens, ported: Skip on Choose goes on with the defaults; Settings › On the wall Off hides its area; the
 //           visitor's mini-map Off hides it while the wall is out of view, Always shows it facing the wall; Names on the wall Off draws no
 //           label; Forget clears Saved and the finds.
-// MUTATE=1 (or a list: start, onboard, you, album, labels, explore, regress): Start keeps the visitor; Choose leaves the run; the bar's You
+// MUTATE=1 (or a list: start, onboard, you, album, labels, rail, explore, regress; rail: the names reach under a sideways phone's bar): Start keeps the visitor; Choose leaves the run; the bar's You
 //   goes nowhere; a card's opening finds nothing; the labels are drawn where their looks put them; Explore lists only the places with a
 //   card; the visitor's preferences are ignored.
 const { chromium, labUrl } = require('./pw');
@@ -34,6 +34,8 @@ const { chromium, labUrl } = require('./pw');
   if (MUT.includes('onboard')) { await R('chooseRun=function(){return[]};""'); console.log('MUTATION: Choose leaves the run') }
   if (MUT.includes('you')) { await R('MAIN_BAR.you.go=function(){};""'); console.log('MUTATION: the bar\'s You goes nowhere') }
   if (MUT.includes('album')) { await R('albumFind=function(){return false};""'); console.log('MUTATION: a card\'s opening finds nothing') }
+  // round V4: a phone held sideways stands its action bar as a rail at the right: the check meets the bar's whole box (x too), and 'rail' plants names under it
+  if (MUT.includes('rail')) { await R('var __wb=wallLabelBand;wallLabelBand=function(e){var r=__wb(e);r.x1=(ph.offsetWidth-6-e.g.ox)/e.sc;return r};""'); console.log('MUTATION: the names reach under the rail') }
   if (MUT.includes('labels')) { await R('labelsPlace=function(items){return items.map(function(it){return{x:it.x,y:it.y,hidden:false,moved:0}})};""'); console.log('MUTATION: the labels sit where their looks put them') }
   if (MUT.includes('explore')) { await R('xpPlaceRows=function(){return D.wall.pois.filter(function(p){return p.card&&!p.soon}).map(function(p,i){return{title:L(p.name),attrs:\' data-xpplace="\'+p.id+\'"\'}})};""'); console.log('MUTATION: Explore lists only the places with a card') }
   if (MUT.includes('regress')) { await R('prefOf=function(){return true};""'); console.log('MUTATION: the visitor\'s preferences are ignored') }
@@ -117,7 +119,7 @@ const { chromium, labUrl } = require('./pw');
 
   // ---------- [labels] ----------
   const scan = async () => { const out = []; for (const cx of [0, 0.2, 0.4, 0.6, 0.8, 1]) for (const cy of [0, 0.5, 1]) { await R(`ui.camX=${cx};ui.camY=${cy};camPaint();renderPhone(false);""`); await W(200);
-    out.push(await J('(function(){var L=WORLD.placed.filter(function(q){return!q.hidden&&!q.off&&q.x+q.w>0&&q.x<ph.offsetWidth&&q.y+q.h>0&&q.y<ph.offsetHeight}),ov=0,cut=0,ch=[".mainc .mn-top",".mainc .mn-bar"].map(function(s){return ph.querySelector(s)}).filter(Boolean);L.forEach(function(a,i){if(a.x<0||a.y<0||a.x+a.w>ph.offsetWidth||a.y+a.h>ph.offsetHeight)cut++;ch.forEach(function(c){if(a.y<c.offsetTop+c.offsetHeight&&a.y+a.h>c.offsetTop)cut++});L.forEach(function(b,j){if(j>i&&a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h)ov++})});return[L.length,ov,cut]})()')) } return out };
+    out.push(await J('(function(){var L=WORLD.placed.filter(function(q){return!q.hidden&&!q.off&&q.x+q.w>0&&q.x<ph.offsetWidth&&q.y+q.h>0&&q.y<ph.offsetHeight}),ov=0,cut=0,ch=[".mainc .mn-top",".mainc .mn-bar"].map(function(s){return ph.querySelector(s)}).filter(Boolean);L.forEach(function(a,i){if(a.x<0||a.y<0||a.x+a.w>ph.offsetWidth||a.y+a.h>ph.offsetHeight)cut++;ch.forEach(function(c){if(a.y<c.offsetTop+c.offsetHeight&&a.y+a.h>c.offsetTop&&a.x<c.offsetLeft+c.offsetWidth&&a.x+a.w>c.offsetLeft)cut++});L.forEach(function(b,j){if(j>i&&a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h)ov++})});return[L.length,ov,cut]})()')) } return out };
   const lab = {};
   for (const dv of ['phone_p', 'phone_l']) for (const [st, md] of [['premium', 'light'], ['premium', 'dark'], ['playful', 'light'], ['playful', 'dark']]) { await R(`deviceTo("${dv}");""`); await prof(st, md); await home(); await R('ui.camZoom=1;""'); lab[dv + ' ' + st + ' ' + md] = await scan() }
   const tot = Object.values(lab).flat(), seen = tot.reduce((a, x) => a + x[0], 0), ov = tot.reduce((a, x) => a + x[1], 0), cut = tot.reduce((a, x) => a + x[2], 0);

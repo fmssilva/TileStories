@@ -24,13 +24,15 @@ function lbArea(a,b){var w=Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x),h=Math.mi
 function labelsPlace(items,obstacles,B,o,u,scr){var SB=scr||B;u=u||1;var g=(o.overlap_threshold_px||0)*u,max=(o.max_displacement_px||0)*u,out=items.map(function(){return null});
   var order=items.map(function(it,i){return i}).sort(function(a,b){var A=items[a],Bb=items[b];return o.displacement_tiebreak==="symmetric"?(A.y-Bb.y)||(A.x-Bb.x):(A.pri-Bb.pri)||(A.y-Bb.y)||(A.x-Bb.x)});
   // a hard obstacle (hard: the phone's chrome over the wall, world/map-layers.js) counts as a placed label: a label never sits under it
-  var marks=function(it){return obstacles.filter(function(m){return m.box||m.id!==it.id}).map(function(m){var b=m.box||{x:m.x-m.r,y:m.y-m.r,w:2*m.r,h:2*m.r};return m.hard?{x:b.x,y:b.y,w:b.w,h:b.h,hard:1}:b})},placed=[];
-  var cost=function(b,it){var c=0;placed.forEach(function(p){if(lbHit(b,p,g))c+=1e6+lbArea(b,p)});marks(it).forEach(function(m){if(lbHit(b,m,0))c+=(m.hard?1e6:1e3)+lbArea(b,m)});return c};
+  var marks=function(it){return obstacles.filter(function(m){return m.box||m.id!==it.id}).map(function(m){var b=m.box||{x:m.x-m.r,y:m.y-m.r,w:2*m.r,h:2*m.r};return m.hard?{x:b.x,y:b.y,w:b.w,h:b.h,hard:1}:m.box?{x:b.x,y:b.y,w:b.w,h:b.h,keep:1}:b})},placed=[];
+  /* round V4: a box (a model standing on the wall, an edge pointer) is never covered, as a label is not: a label that can only sit on one
+     hides (it once sat under the arch of a model in a crowded spot); a marker is a soft obstacle */
+  var cost=function(b,it){var c=0;placed.forEach(function(p){if(lbHit(b,p,g))c+=1e6+lbArea(b,p)});marks(it).forEach(function(m){if(lbHit(b,m,0))c+=(m.hard||m.keep?1e6:1e3)+lbArea(b,m)});return c};
   var moved=function(b,it){return Math.hypot(b.x-it.x,b.y-it.y)};
-  /* a place off the screen keeps its label where its look puts it (off the screen with it); a place under the chrome (the search, the
-     action bar) hides its label; only the places in the band make room */
+  /* a place off the screen has no label on it (round V4: a name beside a place just off the edge peeked in, cut: "llop convent"); a place
+     under the chrome (the search, the action bar) hides its label; only the places in the band make room */
   var inB=function(it,R){return it.ax>=R.x0&&it.ax<=R.x1&&it.ay>=R.y0&&it.ay<=R.y1};
-  order=order.filter(function(i){var it=items[i];if(inB(it,B))return true;out[i]={x:it.x,y:it.y,hidden:inB(it,SB),moved:0,off:!inB(it,SB)};return false});
+  order=order.filter(function(i){var it=items[i];if(inB(it,B))return true;out[i]={x:it.x,y:it.y,hidden:true,moved:0,off:!inB(it,SB)};return false});
   obstacles=obstacles.filter(function(m){return m.box?m.box.x<B.x1&&m.box.x+m.box.w>B.x0&&m.box.y<B.y1&&m.box.y+m.box.h>B.y0:m.x>=B.x0-m.r&&m.x<=B.x1+m.r&&m.y>=B.y0-m.r&&m.y<=B.y1+m.r});
   if(!o.enabled){order.forEach(function(i){var it=items[i],b=lbClamp(it,B);out[i]={x:b.x,y:b.y,hidden:false,moved:moved(b,it)/u}});return out}
   if(o.displacement_algorithm==="force_directed"){var bs=items.map(function(it){return lbClamp(it,B)}),rank={},live=order.slice();order.forEach(function(i,k){rank[i]=k});
