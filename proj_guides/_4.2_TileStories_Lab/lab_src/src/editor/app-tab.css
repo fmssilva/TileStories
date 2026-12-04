@@ -22,3 +22,10 @@
 .apshapes{display:flex;flex-wrap:wrap;gap:8px}.apshapes figure{margin:0;text-align:center}.apshapes figcaption{font-size:11px;color:var(--u-dim)}
 .apshape{width:96px;height:72px;fill:var(--u-panel2,var(--u-dim));stroke:var(--u-text);stroke-width:1.5}
 .apsurf{display:flex;gap:4px;padding:6px;border-radius:4px;background:var(--ts-sheet-open)}.apsurf .ts-panel{padding:6px 8px;min-width:44px}
+/* 1.2 Styles' tabs (V7a, editor/plan.js edTabsHtml): the strip, the style's Light ‖ Dark, a read-only pane */
+.edtabs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 10px}
+.edtabs__sep{color:#8a8f98;padding:0 2px}
+.edtabs__mode{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 8px}
+.edtabs__mode .sub{font-size:12px;color:#9aa3ad}
+.edpane--ro > div[inert]{opacity:.55}
+.apmat{display:flex;flex-direction:column;gap:2px;font-size:12px}

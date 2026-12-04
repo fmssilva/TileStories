@@ -39,7 +39,7 @@ const MUT = !!process.env.MUTATE && process.env.MUTATE !== 'v1e', MUTE = process
   const R = src => p.evaluate(s => LAB.run(s), src), W = ms => p.waitForTimeout(ms), J = src => R('Promise.resolve(' + src + ').then(function(v){return JSON.stringify(v===undefined?null:v)})').then(JSON.parse);
   await p.goto(labUrl('#probe', {})); await p.waitForFunction(() => window.LAB && window.LAB.run, null, { timeout: 90000 }); await W(1500);
   const base = (dev, st, md) => 'if(G.gd){G.gd.manual=true;if(G.gd.cur)gdStop("t15y")}P.guide.mute=true;P.introSeen=true;P.profile.asked=true;P.prefs.azuTip=true;D.guidance.on=false;D.app.welcome.on=false;D.card.hints.on=false;ui.fbx.consent=false;fbConsentDraw();' +
-    'P.profile.style="' + (st || 'premium') + '";P.profile.mode="' + (md || 'light') + '";P.profile.motion="reduced";emit("profileChanged","t15y");' +
+    'P.profile.theme="' + (st || 'premium') + '";P.profile.mode="' + (md || 'light') + '";P.profile.motion="reduced";emit("profileChanged","t15y");' +
     'G.gd.camPerm="allowed";G.gd.camLater=false;LAB.noCamera=false;LAB.noAR=false;LAB.phone.net=null;P.packs.full="none";P.prefs.arOff=false;P.prefs.azuHome=null;ui.arPop=null;if(G.on)stopTour();wtEnd();cwOff();closeOverlays();if(ui.tap)tapClose(true);setWall("lisbon");' +
     'clearTimeout(LAB.ar.tm);clearTimeout(LAB.ar.st);LAB.ar.dev="tracking";LAB.ar.lockAt=-1e9;camTurn(0,0,0);deviceTo("' + (dev || 'phone_p') + '");goScreen("main",{stop:"closed"});renderAll(false);';
   const tap = async sel => { const l = p.locator(sel + ' >> visible=true').first(); try { await l.click({ timeout: 8000 }) } catch (e) { throw new Error('tap ' + sel + ': ' + String(e.message).slice(0, 160)) } await W(350) };

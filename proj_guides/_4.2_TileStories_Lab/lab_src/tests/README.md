@@ -918,12 +918,15 @@ What each test file in this folder checks, by the modules it covers. How to run 
   [unity], [count], [accents], [proposed], [card], [call10], [call15] and [D2-D9] left): [contrast] Premium and Playful x light and dark x
   five accents composed in linear light (body 7:1 on every ground, the dark --ts-surface-2 Unity's #26231F; other text 4.5:1; On tap's
   composed bodies' words 4.5:1 on their own ground, the line's core 3:1 on its halo); [resolve] Playful's component options its cells, a
-  knob the cell of the phone's style and mode. MUTATE=1 turns both red. `tests/test10h.js` checks by real clicks [mode] Settings › Dark and the preview
+  knob the cell of the phone's Theme and mode; [palette] (V7a) each style's named palette, its roles resolving to their old values; [rekey]
+  an older config's style: cells read as their Theme's. MUTATE=1 turns each red. `tests/test10h.js` checks by real clicks [mode] Settings › Dark and the preview
   bar's ☾ swap the phone's one mode class (Unity's dark ground and ink, no Undo step), the App tab's Default mode = Dark darkens a visitor
   on Follow the phone (one step, undone); [one] no `dark` class or `.dark` rule, no `P.dark`, no card mode, accent or roundness, no
-  style but the theme's setting a token, every Editor preview marked in the phone's mode; [look] App › Look = Playful: its class, its
+  style but the theme's setting a token, every Editor preview marked in the phone's mode; [look] App › 1.1 › Theme a visitor starts on = Playful: its class (Balloons), its
   picks, Fredoka titles and the cobalt accent on the phone, Undo and Redo; [accent] App › Accent = Garden on the Story block's Open Row,
-  undone; [knobs] Roundness, Density and Glass on the card's pictures, Explore's gaps and the wall's Explore button. `MUTATE=1` keeps the
+  undone; [knobs] Roundness and Density on the card's pictures and Explore's gaps; [tabs] (V7a) 1.2 Styles' tabs move the bar's Theme, Light ‖ Dark its
+  Mode, an edit lands in that cell alone, Materials' pane, a style no Theme uses read only, 1.1 › Themes › Premium = Balloons; [index] 1.2's
+  nodes in the index's names, no Glass or Block cards row. `MUTATE=1` keeps the
   mode light, ignores the wall's picks and adds a module's own `.dark` rule: every check group turns red.
 - *Every Editor row's demo* (`editor/demo`, the rows' modules: `editor/card-tab`, `card/controls`, `card/blocks`,
   `card/pages`, `card/states`, `card/hints`, `editor/texts`, `editor/components`, `editor/marker-tab`, `mascot/face`, `guidance/editor`):

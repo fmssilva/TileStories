@@ -4,7 +4,7 @@
    F1-F30). A family module registers each of its components:
      componentDef(id, {name, family, unity, cls, parts, options:[{key, label, values, labels, def, varies, help}], props:[[name, values]],
        html(p), kit()})
-   - options: what the author picks once for the app (App › Design system › Components, D.app.components.<id>.<key>; EDITOR_INDEX 1.2):
+   - options: what the author picks once for the app (App › 1.2 Styles › Components, D.app.components.<id>.<key>; EDITOR_INDEX 1.2):
      each one a class on the part (ts-<cls>--<key>-<value>). An option that declares varies (a kind of core/scope.js: "design", Style ·
      Mode; EDITOR_INDEX §1.4, "may vary by") is a declared field: one cell per style and mode, its def a value per style ({premium, playful}:
      Playful's own values are its Playful cells, call 33 h), read through pv like every scoped value.
@@ -25,7 +25,7 @@ ui.kit={chips:[true,false,true,false],speed:1,seg:1,sw:[true,false],slide:0.46,f
 // to the scope, its default one value per style in its cells and as the style's own value (what an empty cell shows, call 37 b)
 function componentDef(id,spec){spec.id=id;COMPONENTS[id]=spec;COMP_ORDER.push(id);var o=D.app.components[id]=D.app.components[id]||{};
   (spec.options||[]).forEach(function(op){var path="D.app.components."+id+"."+op.key;if(op.varies)scopeDeclare(path,op.varies,op.def);
-    if(!o.hasOwnProperty(op.key))o[op.key]=op.def!==null&&typeof op.def==="object"?scopeFull(path,function(c){return op.def[c.style]}):op.def})}
+    if(!o.hasOwnProperty(op.key))o[op.key]=op.def!==null&&typeof op.def==="object"?scopeFull(path,function(c){return op.def[themeStyleOf(c.theme)]}):op.def})}
 // One option's definition
 function compOption(id,key){return(COMPONENTS[id].options||[]).filter(function(o){return o.key===key})[0]}
 // The value of one option the phone shows: the author's, the cell of the phone's options when the option varies (core/scope.js)

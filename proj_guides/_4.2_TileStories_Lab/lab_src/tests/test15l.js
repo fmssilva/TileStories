@@ -35,7 +35,7 @@ const { chromium, labUrl } = require('./pw');
     const walls = [['photo', 'null'], ['sun', '1'], ['shade', '0.1']], looks = [['premium', 'light'], ['premium', 'dark'], ['playful', 'light'], ['playful', 'dark']];
     const bad = [], worst = [], bright = []; let parts = 0;
     for (const [wl, cl] of walls) for (const [look, mode] of looks) {
-      await R(`P.profile.style="${look}";P.profile.mode="${mode}";P.fb.consent=null;ui.fbx.consent=false;LAB.camLight=${cl};D.app.brightLight.mode="auto";emit("profileChanged","t15l");renderAll(false);camLightPaint();""`);
+      await R(`P.profile.theme="${look}";P.profile.mode="${mode}";P.fb.consent=null;ui.fbx.consent=false;LAB.camLight=${cl};D.app.brightLight.mode="auto";emit("profileChanged","t15l");renderAll(false);camLightPaint();""`);
       for (const st of steps) {
         await R(`DS_FLOW_STEPS.concat(DS_MORE_STEPS).filter(function(s){return s[0]==="${st}"})[0][1]();camLightPaint();""`); await W(900);
         await R('window._parts=dsInkParts();dsInkHide(true);""'); await W(80);

@@ -31,7 +31,7 @@ function pointerEdge(s){var W=ph.offsetWidth,H=ph.offsetHeight,m=parseFloat(them
 /* the pointers, each the kit's Pointer (components/nav.js) at its edge point; the host's hooks: mn-ptr, its side (at-l, at-r), is-tg */
 function pointersHtml(){var P=D.app.pointing;if(!prefOf("pointers"))return"";return pointersList().map(function(o){var e=pointerEdge(o.s),cat=wallCat(o.p),name=L(o.p.name),side=e.x<ph.offsetWidth*0.3?"l":e.x>ph.offsetWidth*0.7?"r":"";
   return compHtml("pointer",{look:P.look,angle:e.a,side:side,colour:c32(cat.color,1),name:name,far:o.far||"",deg:!o.far&&P.how_far==="deg"?pointerFar(o):"",target:!!o.tg,label:nameIn(TXT("main_ptr"),"{0}",name),
-    attrs:' data-mainptr="'+esc(o.p.id)+'" style="left:'+e.x.toFixed(0)+'px;top:'+e.y.toFixed(0)+'px"',hook:"mn-ptr mn-ptr--"+P.look+(side?" at-"+side:"")+(o.tg?" is-tg":"")})}).join("")}
+    attrs:' data-mainptr="'+esc(o.p.id)+'" style="left:'+e.x.toFixed(0)+'px;top:'+e.y.toFixed(0)+'px"',hook:"ts-mat-glass ts-mat-glass--edge mn-ptr mn-ptr--"+P.look+(side?" at-"+side:"")+(o.tg?" is-tg":"")})}).join("")}
 /* after layout: each pointer inside the band between the search and the bar, then slid along its edge off the one before it */
 /* the told place's name on the wall and its marker (WORLD.told, world/world-tour.js), in the phone's px */
 function ptrToldBoxes(){var T=WORLD.told;if(!T)return[];var out=(WORLD.placed||[]).filter(function(q){return q.id===T.id&&!q.hidden&&!q.off}).map(function(q){return{l:q.x,t:q.y,r:q.x+q.w,b:q.y+q.h}}),p=placeById(T.id);

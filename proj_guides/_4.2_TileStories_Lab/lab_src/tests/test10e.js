@@ -63,10 +63,10 @@ const DEV = { phone_p: [390, 844], phone_l: [844, 390], tablet_p: [820, 1180], t
   }
   await R('deviceTo("phone_p");""');
   // ---------- [type] the tablet type scale ----------
-  const ty = JSON.parse(await R(`JSON.stringify((function(){var out=[];[["premium","m"],["playful","xl"]].forEach(function(c){P.profile.style=c[0];P.profile.text=c[1];emit("profileChanged","style");var v={};["phone_p","tablet_p","tablet_l"].forEach(function(d){deviceTo(d);renderPhone(false);var cs=getComputedStyle(ph);v[d]={title:parseFloat(cs.getPropertyValue("--ts-size-title")),body:parseFloat(cs.getPropertyValue("--ts-size-body")),fmt:+cs.getPropertyValue("--ts-fmt-type")}});
+  const ty = JSON.parse(await R(`JSON.stringify((function(){var out=[];[["premium","m"],["playful","xl"]].forEach(function(c){P.profile.theme=c[0];P.profile.text=c[1];emit("profileChanged","theme");var v={};["phone_p","tablet_p","tablet_l"].forEach(function(d){deviceTo(d);renderPhone(false);var cs=getComputedStyle(ph);v[d]={title:parseFloat(cs.getPropertyValue("--ts-size-title")),body:parseFloat(cs.getPropertyValue("--ts-size-body")),fmt:+cs.getPropertyValue("--ts-fmt-type")}});
     var F=function(id){return themeFmtK(D.theme.formats.filter(function(f){return f.format===id})[0])},kp=F("tablet-p"),kl=F("tablet-l"),near=function(a,b){return Math.abs(a-b)<=0.15};
     out.push({at:c.join(" "),v:v,ok:kp.title>1&&kp.body>1&&near(v.tablet_p.title,v.phone_p.title*kp.title)&&near(v.tablet_p.body,v.phone_p.body*kp.body)&&near(v.tablet_l.title,v.phone_p.title*kl.title)&&near(v.tablet_l.body,v.phone_p.body*kl.body)&&near(v.tablet_p.fmt*kp.body,1.4)})});
-    deviceTo("phone_p");P.profile.style="premium";P.profile.text="m";emit("profileChanged","style");return out})())`));
+    deviceTo("phone_p");P.profile.theme="premium";P.profile.text="m";emit("profileChanged","theme");return out})())`));
   ok('[type] the tablet type scale: titles x --ts-fmt-title, the rest x --ts-fmt-body over the phone (Premium M, Playful XL); the entry keeps its look', ty.length === 2 && ty.every(x => x.ok), ty);
   ok('No page errors', errs.length === 0, errs.slice(0, 5));
   console.log('TIME ' + Math.round((Date.now() - T0) / 1000) + ' s');

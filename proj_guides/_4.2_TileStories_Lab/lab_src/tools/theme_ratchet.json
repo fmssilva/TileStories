@@ -12,7 +12,8 @@
   "regions": 3
  },
  "card/controls.css": {
-  "regions": 1
+  "regions": 1,
+  "style_selectors": 5
  },
  "card/elements.js": {
   "regions": 2
@@ -22,6 +23,9 @@
  },
  "card/hints.css": {
   "regions": 1
+ },
+ "card/mini-player.css": {
+  "style_selectors": 1
  },
  "core/base.css": {
   "regions": 5
@@ -33,7 +37,8 @@
   "regions": 1
  },
  "guidance/present.css": {
-  "regions": 2
+  "regions": 2,
+  "style_selectors": 3
  },
  "guide/autotour.css": {
   "regions": 1
@@ -56,10 +61,37 @@
  "mascot/reactions.css": {
   "regions": 1
  },
+ "media/compare.css": {
+  "style_selectors": 1
+ },
  "phone/sheet.css": {
   "regions": 1
  },
+ "screen/main.css": {
+  "style_selectors": 3
+ },
  "screen/screen.css": {
   "regions": 1
+ },
+ "screen/start.css": {
+  "style_selectors": 20
+ },
+ "world/ar-states.css": {
+  "style_selectors": 2
+ },
+ "world/card-wall.css": {
+  "style_selectors": 4
+ },
+ "world/on-tap-compose.css": {
+  "style_selectors": 2
+ },
+ "world/on-tap.css": {
+  "style_selectors": 20
+ },
+ "world/wall-strip.css": {
+  "style_selectors": 5
+ },
+ "world/world-tour.css": {
+  "style_selectors": 1
  }
 }

@@ -36,8 +36,8 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
   const tap = async sel => { await p.locator(sel).first().scrollIntoViewIfNeeded(); await p.locator(sel).first().click(); await W(300) };
   const reset = 'if(G.on)stopTour();closeOverlays();LAB.previewBar=false;LAB.rowDemo=false;D.guidance.on=false;D.card.hints.on=false;P.guide={mute:true};P.introSeen=true;P.profile.asked=true;P.profile.lang="en";' +
-    'P.profile.motion="phone";LAB.phone=LAB.phone||{};LAB.phone.reduce=false;P.profile.text="m";P.profile.style="auto";P.profile.mode="phone";P.profile.audience="expert";D.wall.theme={};' +
-    'Object.assign(D.app.theme,{mode:"light",style:"premium"});SCOPE_KNOB_SLOTS.forEach(function(k){D.app.theme[k]=scopeFull("D.app.theme."+k,function(c){return themeStyleOwn(c.style,k)})});scopeExpandAll();' +
+    'P.profile.motion="phone";LAB.phone=LAB.phone||{};LAB.phone.reduce=false;P.profile.text="m";P.profile.theme="auto";P.profile.mode="phone";P.profile.audience="expert";D.wall.theme={};' +
+    'Object.assign(D.app.theme,{mode:"light",theme:"premium"});SCOPE_KNOB_SLOTS.forEach(function(k){D.app.theme[k]=scopeFull("D.app.theme."+k,function(c){return themeOwn(c.theme,k)})});scopeExpandAll();' +
     'applyTokens();pointOpen("painting");ui.device="phone_p";DEVICES.phone_p.h=844;goScreen("main",{stop:"full",reset:true});ui.tab="card";ui.level=9;renderAll(false);""';
   await R(reset); await W(500);
   if (M) {
@@ -47,7 +47,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
     console.log('MUTATION: page chips with their dot; the band on --ts-top-fade; the tip on glass; the skeleton on the surface; segments 40 px breaking words; labels in capitals; the guide slot emptied; Start 12 px; a literal and an <svg> in the scanned files');
   }
   const LOOKS = [['premium', 'light'], ['premium', 'dark'], ['playful', 'light'], ['playful', 'dark']];
-  const prof = async (look, mode, text) => { await bar(p, 'style', look); await bar(p, 'mode', mode); if (text) await bar(p, 'text', text) };
+  const prof = async (look, mode, text) => { await bar(p, 'theme', look); await bar(p, 'mode', mode); if (text) await bar(p, 'text', text) };
   const tok = (prop, name) => R(`(function(){var e=document.createElement("div");e.style.setProperty(${JSON.stringify(prop)},"var(${name})");ph.appendChild(e);var v=getComputedStyle(e).getPropertyValue(${JSON.stringify(prop)});e.remove();return v})()`);
   const cs = (sel, prop, pseudo) => R(`(function(){var e=ph.querySelector(${JSON.stringify(sel)});return e?getComputedStyle(e${pseudo ? ',' + JSON.stringify(pseudo) : ''}).getPropertyValue(${JSON.stringify(prop)}):"(none)"})()`);
   const has = sel => R(`!!ph.querySelector(${JSON.stringify(sel)})`);

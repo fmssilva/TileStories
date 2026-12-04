@@ -47,7 +47,7 @@ D.wall.medals=[{id:"explorer",name:T("Explorer","Explorador"),icon:"route",of:"r
 var GAME_MEDALS={id:"medals",kind:"medals",name:T("Medals","Medalhas")};
 ui.sticker=null;ui.alStory=null;
 /* the album shows for the visitor's style (On: Playful only, Every style, Off) */
-function albumOn(){var o=D.app.album.on;return o==="all"||o==="playful"&&profileNow().style==="playful"}
+function albumOn(){var o=D.app.album.on;return o==="all"||o==="playful"&&profileNow().theme==="playful"}
 function albumFound(id){return P.found.indexOf(id)>=0}
 /* a find found: any of its zones stamped */
 function albumFindGot(f){return f.zones.some(function(z){return albumFound("zone:"+z)})}
@@ -101,7 +101,7 @@ on("card.opened",function(why,place){if(place)albumFind(place)});
 /* a detail's stamp: only when it is found on the wall (the hunt's hold or tap names the zone) */
 function albumLook(zoneId){var f=zoneFindOf(wallFinds(),zoneId);if(!f)return false;return albumStampAdd(stampOf({kind:"look",zone:zoneId}),{kind:"find",f:f})}
 /* the sticker: the item's tile, the words, the set's count; it leaves after 2.6 s (W's: back to the wall) */
-function stickerHtml(it){var set=albumSetOf(function(q){return q.kind===it.kind&&(q.p&&it.p?q.p.id===it.p.id:q.f&&it.f?q.f.id===it.f.id:false)}),play=profileNow().style==="playful",c=set?zoneSetState(set.set,P.found,wallFinds()):null;
+function stickerHtml(it){var set=albumSetOf(function(q){return q.kind===it.kind&&(q.p&&it.p?q.p.id===it.p.id:q.f&&it.f?q.f.id===it.f.id:false)}),play=profileNow().theme==="playful",c=set?zoneSetState(set.set,P.found,wallFinds()):null;
   // round P10.7: a route's stamp says "New stamp!" and its name; round P10.7f: a medal's "New medal!"
   var mark=albumIsMark(it);
   return'<div class="al-cel" role="status" aria-live="polite"'+(mark?' data-alcel="'+esc(it.entry)+'"':"")+'>'+compHtml("panel",{kind:"solid",html:albumStamp(it,"s")+'<span class="al-cel-tx"><small class="'+compCls("type",["eyebrow"])+'">'+TXH(mark?(it.kind==="route"?"stamp_eye":"medal_eye"):play?"album_new_fun":"album_new")+'</small><b>'+esc(mark?albumItemName(it):nameIn(TXT("album_found"),"{0}",albumItemName(it)))+'</b>'+
@@ -117,7 +117,7 @@ on("renderPhone.after",function(){if(ui.sticker)stickerPaint()});
 /* a set's story: its words for the visitor (empty: no story) */
 function albumStory(z){return z&&z.story?String(L(z.story)||"").trim():""}
 /* the album screen: a panel per set, its tiles; a completed set with a story offers Hear the set's story (a line in place once heard) */
-function albumHtml(){var play=profileNow().style==="playful",c=albumCount(),fs=wallFinds();
+function albumHtml(){var play=profileNow().theme==="playful",c=albumCount(),fs=wallFinds();
   var tile=function(it){var got=albumItemGot(it);return'<div class="al-tile'+(got?" got":"")+(it.kind==="find"?" al-tile--find":"")+'">'+albumStamp(it,"m")+'<small>'+esc(got||it.kind==="find"?albumItemName(it):L(wallCat(it.p).name))+'</small></div>'};
   return'<div class="you al">'+compHtml("topBar",{form:"screen",title:TXT("album_title"),line:fmt(TXT("album_count"),fmtNum(c.got),fmtNum(c.all)),trail:"close",aria:{trail:TXT("close")},attrs:{trail:' data-album="close"'}})+
     '<p class="al-intro">'+TXH("album_intro")+'</p>'+pipe("album.top","")+albumStampsPanel()+albumSets().map(function(x){var st=zoneSetState(x.set,P.found,fs),story=st.done?albumStory(x.s):"",told=story&&ui.alStory===x.s.id;

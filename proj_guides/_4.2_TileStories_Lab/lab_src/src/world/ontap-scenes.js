@@ -141,10 +141,10 @@ AGSCENES.push({id:"ontap_recipes",where:"wall",label:"On tap · every recipe (12
   q:T("nothing: picks each recipe in Premium and Playful, light and dark, and opens the palace","nada: escolhe cada receita em Premium e Playful, claro e escuro, e abre o paço"),
   expect:T("Plaque, Balloon bunch, Bubble, Fan-out, Panel + ring, Constellation (on a phone: Single, and the Editor says so), Signpost, Pinned note, Lectern and Minimal each open beside the palace in every look, readable and in reach; Sheet with tiles docks at the foot; Card only opens the card.","Placa, Balões, Balão de fala, Leque, Painel + anel, Constelação (num telemóvel: Simples, e o Editor diz porquê), Tabuleta, Nota afixada, Púlpito e Mínimo abrem ao lado do paço em todos os aspetos, legíveis e ao alcance; Folha com mosaicos fica ao fundo; Só o cartão abre o cartão."),
   setup:otsSetup,
-  act:function(){var d={rows:[]},bad=[],st0=P.profile.style,md0=P.profile.mode,i=0,looks=[["premium","light"],["premium","dark"],["playful","light"],["playful","dark"]],all=[];
+  act:function(){var d={rows:[]},bad=[],st0=P.profile.theme,md0=P.profile.mode,i=0,looks=[["premium","light"],["premium","dark"],["playful","light"],["playful","dark"]],all=[];
     looks.forEach(function(l){TAP_RECIPES.forEach(function(r){all.push([l,r])})});
-    var step=function(){if(i>=all.length){P.profile.style=st0;P.profile.mode=md0;emit("profileChanged","style");return otsEnd([!bad.length,bad.length?bad.slice(0,4).join(" | "):all.length+" openings: every recipe in every look inside the screen, its buttons 44 pt, its words apart and 4.5:1; Card only opened the card",d])}
-      var l=all[i][0],r=all[i][1];i++;if(P.profile.style!==l[0]||P.profile.mode!==l[1]){P.profile.style=l[0];P.profile.mode=l[1];emit("profileChanged","style")}
+    var step=function(){if(i>=all.length){P.profile.theme=st0;P.profile.mode=md0;emit("profileChanged","theme");return otsEnd([!bad.length,bad.length?bad.slice(0,4).join(" | "):all.length+" openings: every recipe in every look inside the screen, its buttons 44 pt, its words apart and 4.5:1; Card only opened the card",d])}
+      var l=all[i][0],r=all[i][1];i++;if(P.profile.theme!==l[0]||P.profile.mode!==l[1]){P.profile.theme=l[0];P.profile.mode=l[1];emit("profileChanged","theme")}
       otsCell("D.app.onTap.recipe",r.key);tapClose();appTapDemo(0);
       /* Card only: no float, the place's card opened at its stop */
       if(r.parts.body==="cardonly"){var opened=!ui.tap&&ui.view==="main"&&ui.stop!=="closed";d.rows.push(l.join(" ")+" cardonly "+(opened?"the card at "+ui.stop:"no card"));if(!opened)bad.push(l.join(" ")+" Card only: the card did not open");
@@ -179,7 +179,7 @@ AGSCENES.push({id:"ontap_turn",where:"wall",label:"On tap · the phone turned 0 
 /* ----- round L3b, the developer's review (tests/test15nb presses these) ----- */
 var OTS_STEP_PT=24,OTS_COVER=0.98,OTS_TIE_PT=1.5;
 // Every compose cell back to the recipe (the look's cell), the recipe the look's default or the one named
-function otsReset(rc){otsCell("D.app.onTap.recipe",rc||TAP_STYLE_RECIPE[P.profile.style]);TAP_PART_ORDER.forEach(function(k){otsCell("D.app.onTap.compose."+k,"recipe")})}
+function otsReset(rc){otsCell("D.app.onTap.recipe",rc||TAP_STYLE_RECIPE[themeStyleOf(P.profile.theme)]);TAP_PART_ORDER.forEach(function(k){otsCell("D.app.onTap.compose."+k,"recipe")})}
 // The palace's plan now and the env the Editor greys with
 function otsPlan(){var p=placeById("ribeira_palace");return tapPlanFor(p)}
 // Paint the palace now (its entrance done, the slide settled) and read the plan
@@ -271,14 +271,14 @@ AGSCENES.push({id:"ontap_picture",where:"wall",label:"On tap · the picture cove
   q:T("nothing: opens the palace with each recipe in each look, then each Picture option on each body","nada: abre o paço com cada receita em cada aspeto, depois cada opção de Imagem em cada corpo"),
   expect:T("Every picture fills its frame (centred on the place), never sitting in a corner.","Cada imagem enche a moldura (centrada no lugar), nunca encostada a um canto."),
   setup:otsSetup,
-  act:function(){var d={n:0,worst:1},bad=[],st0=P.profile.style,md0=P.profile.mode,env;
-    [["premium","light"],["premium","dark"],["playful","light"],["playful","dark"]].forEach(function(l){P.profile.style=l[0];P.profile.mode=l[1];emit("profileChanged","style");
+  act:function(){var d={n:0,worst:1},bad=[],st0=P.profile.theme,md0=P.profile.mode,env;
+    [["premium","light"],["premium","dark"],["playful","light"],["playful","dark"]].forEach(function(l){P.profile.theme=l[0];P.profile.mode=l[1];emit("profileChanged","theme");
       TAP_RECIPES.forEach(function(R){if(R.parts.body==="cardonly")return;otsReset(R.key);tapClose();appTapDemo(0);if(!ui.tap||ui.tap.docked)return;otsPaint(false);otsCover().forEach(function(c){d.n++;d.worst=Math.min(d.worst,c);if(c<OTS_COVER)bad.push(l.join(" ")+" "+R.key+": "+(c*100).toFixed(1)+" %")})})});
-    P.profile.style="playful";P.profile.mode="light";emit("profileChanged","style");env=tapEnv();
+    P.profile.theme="playful";P.profile.mode="light";emit("profileChanged","theme");env=tapEnv();
     TAP_PARTS.body.opts.forEach(function(B){if(B.key==="cardonly"||B.key==="sheet"||B.key==="none")return;otsReset();otsCell("D.app.onTap.compose.body",B.key);
       TAP_PARTS.picture.opts.forEach(function(o){if(o.key==="none"||tapOptionWhy("picture",o.key,otsPlan().plan,env))return;otsCell("D.app.onTap.compose.picture",o.key);tapClose();appTapDemo(0);otsPaint(false);
         var cv=otsCover();if(!cv.length)bad.push(B.key+" "+o.key+": no picture drawn");cv.forEach(function(c){d.n++;d.worst=Math.min(d.worst,c);if(c<OTS_COVER)bad.push(B.key+" "+o.key+": "+(c*100).toFixed(1)+" %")})});otsCell("D.app.onTap.compose.picture","recipe")});
-    P.profile.style=st0;P.profile.mode=md0;emit("profileChanged","style");otsReset();tapClose();return otsEnd([!bad.length,bad.length?bad.slice(0,6).join(" | "):d.n+" pictures, each covers its frame (worst "+(d.worst*100).toFixed(1)+" %)",d])}});
+    P.profile.theme=st0;P.profile.mode=md0;emit("profileChanged","theme");otsReset();tapClose();return otsEnd([!bad.length,bad.length?bad.slice(0,6).join(" | "):d.n+" pictures, each covers its frame (worst "+(d.worst*100).toFixed(1)+" %)",d])}});
 
 AGSCENES.push({id:"ontap_lines",where:"wall",label:"On tap · every Line works with every body: each draws its own line from the marker to the panel, or is greyed with its reason; the Route the same",
   q:T("nothing: on each body, draws each Line, then each Route","nada: em cada corpo, desenha cada Linha, depois cada Percurso"),
@@ -295,13 +295,13 @@ AGSCENES.push({id:"ontap_selected",where:"wall",label:"On tap · selected states
   q:T("nothing: opens and closes the palace, then opens Media in each Button look","nada: abre e fecha o paço, depois abre Multimédia em cada aspeto de botão"),
   expect:T("The marker is painted and ringed while On tap is open; the Media button turns bolder with a ring while its sub-buttons show.","O marcador fica pintado e com anel com o toque aberto; o botão Multimédia fica mais forte com um anel enquanto mostra os sub-botões."),
   setup:otsSetup,
-  act:function(){var d={},bad=[],st0=P.profile.style,mpx=function(){var wc=document.getElementById("world"),p=placeById("ribeira_palace"),m=worldToScreen(p.pos.x,p.pos.y),k=wc.width/ph.offsetWidth,x=wc.getContext("2d").getImageData(Math.round(m.x*k)-10,Math.round(m.y*k)-10,20,20).data,s=[0,0,0];for(var i=0;i<x.length;i+=4){s[0]+=x[i];s[1]+=x[i+1];s[2]+=x[i+2]}return s.map(function(v){return Math.round(v/(x.length/4))})};
-    ["premium","playful"].forEach(function(st){P.profile.style=st;emit("profileChanged","style");otsReset();tapClose();worldFrame();var off=mpx();appTapDemo(0);otsPaint(false);WORLD.focusT0=-1e9;worldFrame();var on=mpx(),dl=Math.abs(on[0]-off[0])+Math.abs(on[1]-off[1])+Math.abs(on[2]-off[2]);d[st]={off:off,on:on,delta:dl};if(dl<40)bad.push(st+": the marker looks the same open ("+dl+")")});
-    P.profile.style="playful";emit("profileChanged","style");otsReset();
+  act:function(){var d={},bad=[],st0=P.profile.theme,mpx=function(){var wc=document.getElementById("world"),p=placeById("ribeira_palace"),m=worldToScreen(p.pos.x,p.pos.y),k=wc.width/ph.offsetWidth,x=wc.getContext("2d").getImageData(Math.round(m.x*k)-10,Math.round(m.y*k)-10,20,20).data,s=[0,0,0];for(var i=0;i<x.length;i+=4){s[0]+=x[i];s[1]+=x[i+1];s[2]+=x[i+2]}return s.map(function(v){return Math.round(v/(x.length/4))})};
+    ["premium","playful"].forEach(function(st){P.profile.theme=st;emit("profileChanged","theme");otsReset();tapClose();worldFrame();var off=mpx();appTapDemo(0);otsPaint(false);WORLD.focusT0=-1e9;worldFrame();var on=mpx(),dl=Math.abs(on[0]-off[0])+Math.abs(on[1]-off[1])+Math.abs(on[2]-off[2]);d[st]={off:off,on:on,delta:dl};if(dl<40)bad.push(st+": the marker looks the same open ("+dl+")")});
+    P.profile.theme="playful";emit("profileChanged","theme");otsReset();
     ["pill","roles","chips","minis"].forEach(function(lk){otsCell("D.app.onTap.compose.place",lk==="minis"?"strings":"inbody");otsCell("D.app.onTap.compose.look",lk);otsCell("D.app.onTap.compose.sub","floatup");tapClose();appTapDemo(0);otsPaint(true);
       var m=ph.querySelector('.tapc [data-tapact="media"][aria-expanded="true"]'),lab=m&&(m.querySelector(".ts-ibtn__label,.tcp-mini__word")||m),open=m&&/(ts-ibtn--open|ts-chip--open|ts-btn--open|tcp-mini--open)/.test(m.className),fw=lab?+getComputedStyle(lab).fontWeight:0;
       d[lk]={open:open,weight:fw};if(!open||fw<700)bad.push(lk+": Media open shows no open state ("+JSON.stringify(d[lk])+")")});
-    P.profile.style=st0;emit("profileChanged","style");otsReset();tapClose();return otsEnd([!bad.length,bad.length?bad.join(" | "):"the marker painted when open in both styles; Media open in the 4 Button looks",d])}});
+    P.profile.theme=st0;emit("profileChanged","theme");otsReset();tapClose();return otsEnd([!bad.length,bad.length?bad.join(" | "):"the marker painted when open in both styles; Media open in the 4 Button looks",d])}});
 
 AGSCENES.push({id:"ontap_offwall",where:"wall",label:"On tap · the view past the wall's edge: panned and turned off the picture, nothing breaks, the panel stays on the screen with its body, the pointer shows the place",
   q:T("nothing: opens the palace, then pans past the picture's left edge and turns away","nada: abre o paço, depois arrasta para lá da margem esquerda da imagem e roda"),

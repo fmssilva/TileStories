@@ -23,7 +23,7 @@ const url = labUrl('#probe');
     console.log('MUTATION: no tablet balloon width, no band, the header back, the old exit, the kinds at z 0');
   }
   const reset = (dev, look, mode) => `if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdStop("test");closeOverlays();LAB.previewBar=false;LAB.noCamera=false;LAB.noAR=false;LAB.wall="lisbon";D.guidance.on=false;D.card.hints.on=false;` +
-    `P.guide.mute=true;P.introSeen=true;P.profile.asked=true;P.profile.lang="en";P.profile.motion="reduced";P.profile.style="${look}";P.profile.mode="${mode}";P.profile.text="m";emit("profileChanged","test");` +
+    `P.guide.mute=true;P.introSeen=true;P.profile.asked=true;P.profile.lang="en";P.profile.motion="reduced";P.profile.theme="${look}";P.profile.mode="${mode}";P.profile.text="m";emit("profileChanged","test");` +
     `G.gd.camPerm="allowed";G.gd.camLater=false;if(ui.tap)tapClose(true);var pp=placeById("ribeira_palace");pp.soon=false;pp.name=T("The Ribeira Palace","O Paço da Ribeira");otsReset();` +
     `ui.device="${dev}";ui.camX=.82;ui.camY=.5;ui.camZoom=1.1;camTurn(0,0,0);arSet("tracking");LAB.ar.lockAt=-1e9;pointOpen("painting");goScreen("main",{stop:"closed",reset:true});renderAll(false);""`;
   const open = 'appTapDemo(0);if(ui.tap){ui.tap.enter=false;tapPaint()};""';

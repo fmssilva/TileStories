@@ -2,7 +2,7 @@
    P.profile: the visitor's choices, the ONE profile (merge P3.5b2a, call 32 D1): the Editor's scope bar and the phone's Settings show
    and write the same fields (Who's exploring too; Forget puts back the defaults). The five dimensions (call 33 d), then the two
    preview-only options:
-     style     premium | playful                     (the theme's style options)
+     theme     premium | playful                     (the Themes, D.app.themes: each picks a style of D.theme.styles)
      mode      light | dark | phone (a follow pick: the phone's own light or dark)
      lang      a wall language's code | phone (a follow pick: the phone's language) | "" (no pick: the wall's Opens in decides)
      audience  expert | fun                          (the age band is derived: Fun 7-11, Expert 12+; call 38: Expert · Fun)
@@ -50,12 +50,12 @@ D.app.depth={extraLevels:1,extraImp:2};
 /* where Who's exploring is asked (at the app's start: the first pages' Choose; on the first card; never) and what else Choose asks:
    D.app.onboarding, screen/choose.js */
 /* the visitor's defaults that have no other home (App › 1.1 Profiles › The visitor's defaults; the style and the mode are the wall's
-   theme picks D.app.theme.style / .mode with the wall's override, the language its Opens in, D.wall.langs.opensIn) */
+   theme picks D.app.theme.theme / .mode with the wall's override, the language its Opens in, D.wall.langs.opensIn) */
 D.app.defaultAudience="expert";D.app.defaultLength="classic";
 // The visitor's profile as a new visitor has it (Forget puts it back): each dimension's default option.
 // d: the author's data to read them from (D when omitted; Undo reads the D it replaced)
 function profileDefaults(d){d=d||D;var t=function(k){return d.wall.theme&&d.wall.theme[k]!==undefined?d.wall.theme[k]:d.app.theme[k]},l=d.wall.langs||{},m=t("mode");
-  return{style:t("style"),mode:m==="follow"?"phone":m,lang:l.opensIn==="fallback"?l.fallback:"phone",audience:d.app.defaultAudience,length:d.app.defaultLength,
+  return{theme:t("theme"),mode:m==="follow"?"phone":m,lang:l.opensIn==="fallback"?l.fallback:"phone",audience:d.app.defaultAudience,length:d.app.defaultLength,
     text:"phone",motion:"phone",asked:false,interests:[]}}
 P.profile=profileDefaults();P.profile.asked=true;   /* the Lab's visitor has answered: Try (App › Profiles) asks again */
 
@@ -64,13 +64,13 @@ function profileOne(list,pick,def){return list.indexOf(pick)>=0?pick:list.indexO
 // The audience of a profile: the pick, else the visitor's default (every word's cell reads it: services/language.js wordFor)
 function profileAudience(prof,app){return profileOne(PROFILE_AUDIENCES,prof.audience,app.defaultAudience)}
 // The visitor's options resolved, in Unity's order (the dimensions only, never a value of a field): the audience, its age band, the
-// visit length, the style, the mode, the text step. Each dimension on its own (call 36 c): the visitor's pick, else that dimension's
-// visitor default (App › 1.1). Pure: every input is an argument. wall = the wall's own defaults (wallThemeAt(null): its style and its Default Mode)
+// visit length, the Theme and its style, the mode, the text step. Each dimension on its own (call 36 c): the visitor's pick, else that dimension's
+// visitor default (App › 1.1). Pure: every input is an argument. wall = the wall's own defaults (wallThemeAt(null): its Theme and its Default Mode)
 function profileOptions(prof,app,wall,env){var r={},one=profileOne;
   r.audience=profileAudience(prof,app);
   r.ageBand=r.audience==="fun"?"7-11":"12+";
   r.length=one(PROFILE_LENGTHS,prof.length,app.defaultLength);
-  r.style=one(Object.keys(env.looks),prof.style,wall.style);
+  r.theme=one(Object.keys(env.themes),prof.theme,wall.theme);r.style=env.themes[r.theme]||"";
   /* the mode (ThemeModeRule.Shown): the visitor's, Phone = the phone's own; no pick: the wall's Default Mode (follow = the phone's), then the theme's */
   var wm=wall.mode==="follow"?env.phoneMode:wall.mode,picks=[prof.mode==="phone"?env.phoneMode:prof.mode,wm,env.themeMode];r.mode=env.modes[0];
   for(var i=0;i<picks.length;i++)if(env.modes.indexOf(picks[i])>=0){r.mode=picks[i];break}
@@ -78,10 +78,10 @@ function profileOptions(prof,app,wall,env){var r={},one=profileOne;
   return r}
 // The whole profile resolved, in Unity's order: base -> style -> mode -> knobs -> text step. Pure: every input is an argument.
 // prof = P.profile, app = D.app, wallAt(options) = the theme's picks for those options (wallThemeAt: the app's default, the wall's
-// override over it, each knob the cell of the options; wallAt(null) = the wall's own defaults only), env = {looks: {key: {}} (the style
-// options), modes: [keys], themeMode, phoneMode, phoneReduce}
-function profileResolve(prof,app,wallAt,env){var r=profileOptions(prof,app,wallAt(null),env),W=wallAt({style:r.style,mode:r.mode});
-  /* the knobs: the cell of the visitor's style and mode, and nothing over it (call 33 h: a style's own option is its cells' value; call
+// override over it, each knob the cell of the options; wallAt(null) = the wall's own defaults only), env = {themes: {theme: style key}
+// (D.app.themes), modes: [keys], themeMode, phoneMode, phoneReduce}
+function profileResolve(prof,app,wallAt,env){var r=profileOptions(prof,app,wallAt(null),env),W=wallAt({theme:r.theme,mode:r.mode});
+  /* the knobs: the cell of the visitor's Theme and mode, and nothing over it (call 33 h: its style's own option is its cells' value; call
      37 a: the audience changes no design) */
   r.picks={};SCOPE_KNOB_SLOTS.forEach(function(k){r.picks[k]=W[k]});r.picks.style=r.style;
   /* the motion: the rule's home is the motion service (reduceMotionFor): {reduce, calm, why} */
@@ -91,9 +91,9 @@ function profileResolve(prof,app,wallAt,env){var r=profileOptions(prof,app,wallA
   return r}
 // The environment the browser gives the resolver: the theme's looks and modes, the phone's appearance and Reduce Motion (the preview
 // bar's stand-in first, LAB.phone.reduce: null = this computer's own)
-function profileEnv(){var looks={};themeOptions("style").forEach(function(o){looks[o.option]={}});var W=typeof window!=="undefined"?window:{};
+function profileEnv(){var W=typeof window!=="undefined"?window:{};
   var mm=function(q){return!!(W.matchMedia&&W.matchMedia(q).matches)};
-  return{looks:looks,modes:D.theme.modes.map(function(m){return m.key}),themeMode:D.theme.defaultMode,phoneMode:mm("(prefers-color-scheme: dark)")?"dark":"light",phoneReduce:LAB.phone&&LAB.phone.reduce!=null?!!LAB.phone.reduce:mm("(prefers-reduced-motion: reduce)"),saver:!!(LAB.phone&&LAB.phone.saver)}}
+  return{themes:D.app.themes,modes:D.theme.modes.map(function(m){return m.key}),themeMode:D.theme.defaultMode,phoneMode:mm("(prefers-color-scheme: dark)")?"dark":"light",phoneReduce:LAB.phone&&LAB.phone.reduce!=null?!!LAB.phone.reduce:mm("(prefers-reduced-motion: reduce)"),saver:!!(LAB.phone&&LAB.phone.saver)}}
 // The profile the phone shows now (cheap: about 6 ms for 1000 calls, measured in the page)
 function profileNow(){return profileResolve(P.profile,D.app,wallThemeAt,profileEnv())}
 // The audience now, its definition, the visit length now (Reduce Motion as resolved: services/motion.js, motionNow)
@@ -109,7 +109,7 @@ function guideLife(){return audienceDef().mascotLife||D.guide.life}
 // One visitor choice (the bar, Settings, Who's exploring): written to P.profile, then one profileChanged. src "settings": a pick in the
 // phone's Settings (the Editor's bar may hold its own options then: editor/kit.js, profileChanging). One dimension changes alone
 function setProfile(k,v,src){emit("profileChanging",k,v,src);P.profile[k]=v;emit("profileChanged",k,src)}
-// The options of a profile on the five dimensions (the bar's tabs): the resolved style, mode, language, audience and visit length
-function profileDims(prof){var o=profileOptions(prof,D.app,wallThemeAt(null),profileEnv());return{style:o.style,mode:o.mode,lang:langResolve(prof.lang,D.wall.langs,langEnv()).lang,audience:o.audience,length:o.length}}
+// The options of a profile on the five dimensions (the bar's tabs): the resolved Theme, mode, language, audience and visit length
+function profileDims(prof){var o=profileOptions(prof,D.app,wallThemeAt(null),profileEnv());return{theme:o.theme,mode:o.mode,lang:langResolve(prof.lang,D.wall.langs,langEnv()).lang,audience:o.audience,length:o.length}}
 // Forget: every field of the visitor's profile back to a new visitor's (the visitor's defaults), and nothing in D
 function profileForget(){P.profile=profileDefaults();emit("profileChanged","forget")}

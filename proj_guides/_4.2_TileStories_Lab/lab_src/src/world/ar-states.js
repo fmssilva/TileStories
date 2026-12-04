@@ -156,7 +156,7 @@ function arStatusPanel(){var id=arNow(),s=arStatus(),M=D.app.main.arPanel,cam=ar
   if(own)acts.push({button:true,lead:{icon:"ar"},title:TXT("ar_back_on"),attrs:' data-ar="live"'});else if(!arFlat()&&!LAB.noAR)acts.push({button:true,lead:{icon:"image"},title:TXT("ar_use_photo"),attrs:' data-ar="photo"'});
   if(M.again!==false&&!arFlat()&&cam==="on")acts.push({button:true,lead:{icon:"again"},title:TXT("ar_find_again"),attrs:' data-ar="again"'});
   if(D.app.settings.wall!==false)acts.push({button:true,lead:{icon:"gear"},title:TXT("ar_settings_link"),trail:{chev:true},attrs:' data-ar="settings"'});
-  return'<div class="ar-panel" role="dialog" aria-label="'+TXH("ar_panel_title")+'">'+head+compHtml("list",{rows:rows,hook:"ar-panel__rows"})+(acts.length?compHtml("list",{rows:acts,hook:"ar-panel__acts"}):"")+'</div>'}
+  return'<div class="ar-panel ts-mat-glass ts-mat-glass--raised ts-mat-glass--read" role="dialog" aria-label="'+TXH("ar_panel_title")+'">'+head+compHtml("list",{rows:rows,hook:"ar-panel__rows"})+(acts.length?compHtml("list",{rows:acts,hook:"ar-panel__acts"}):"")+'</div>'}
 /* the panel hangs from the AR button (its trailing edge on the button's) and keeps to the room between its top and the bar below it (a
    rail at the side: the screen's foot); a phone held sideways scrolls it */
 function arPanelFit(){var pn=ph.querySelector(".ar-pop .ar-panel");if(!pn)return;var pop=pn.closest(".ar-pop"),btn=ph.querySelector('[data-ar="btn"]'),m=parseFloat(themeVar("--ts-space-2"))||8;

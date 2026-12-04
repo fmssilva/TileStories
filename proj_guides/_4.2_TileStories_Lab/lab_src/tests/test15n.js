@@ -31,8 +31,8 @@ const { chromium, labUrl } = require('./pw');
   const R = src => p.evaluate(s => LAB.run(s), src), W = ms => p.waitForTimeout(ms), J = src => R('Promise.resolve(' + src + ').then(function(v){return JSON.stringify(v===undefined?null:v)})').then(JSON.parse);
   await p.goto(labUrl('#probe', {})); await p.waitForFunction(() => window.LAB && window.LAB.run, null, { timeout: 90000 }); await W(1500);
   const base = 'if(G.gd){G.gd.manual=true;if(G.gd.cur)gdStop("t15n")}P.guide.mute=true;P.introSeen=true;P.profile.asked=true;var ob=ph.querySelector(".onb");if(ob)ob.remove();ui.fbx.consent=false;fbConsentDraw();D.app.welcome.on=false;D.wall.routeRules.ambient.on=false;setWall("lisbon");setProfile("lang","en");P.profile.audience="expert";P.profile.motion="phone";P.profile.text="m";twMotion("");emit("profileChanged","audience");closeOverlays();tapClose();ui.camZoom=1;camTurn(0,0,0);';
-  const look = (st, md) => `P.profile.style="${st}";P.profile.mode="${md}";emit("profileChanged","style");`;
-  const reset = 'otsCell("D.app.onTap.recipe",TAP_STYLE_RECIPE[P.profile.style]);TAP_PART_ORDER.forEach(function(k){otsCell("D.app.onTap.compose."+k,"recipe")});';
+  const look = (st, md) => `P.profile.theme="${st}";P.profile.mode="${md}";emit("profileChanged","theme");`;
+  const reset = 'otsCell("D.app.onTap.recipe",TAP_STYLE_RECIPE[P.profile.theme]);TAP_PART_ORDER.forEach(function(k){otsCell("D.app.onTap.compose."+k,"recipe")});';
   const scene = id => J(`Promise.resolve((function(){var s=AGSCENES.filter(function(x){return x.id==="${id}"})[0];s.setup();return s.act()})()).then(function(r){return[r[0],r[1],r[2]]})`);
   const click = async sel => { const l = p.locator(sel).first(); if (!(await l.count())) return false; await l.scrollIntoViewIfNeeded(); await l.click(); await W(350); return true };
   const undoN = () => J('undoCan().undo');
@@ -40,7 +40,7 @@ const { chromium, labUrl } = require('./pw');
 
   // ---------- [compose] every combination, both Styles ----------
   // round L2c: the merged recipes and the first run's default per Style, read on a fresh page before any reset (a hub place's tap)
-  const fresh = await J('(function(){var out={};["premium","playful"].forEach(function(st){P.profile.style=st;emit("profileChanged","style");setWall("lisbon");goScreen("main",{stop:"closed"});renderPhone(false);appTapDemo(0);out[st]={recipe:tapRecipeOf(D.wall.pois.filter(function(x){return x.id===ui.tap.id})[0]),body:ui.tap.plan.body};tapClose()});P.profile.style="premium";emit("profileChanged","style");return{fresh:out,keys:TAP_RECIPES.map(function(r){return r.key})}})()');
+  const fresh = await J('(function(){var out={};["premium","playful"].forEach(function(st){P.profile.theme=st;emit("profileChanged","theme");setWall("lisbon");goScreen("main",{stop:"closed"});renderPhone(false);appTapDemo(0);out[st]={recipe:tapRecipeOf(D.wall.pois.filter(function(x){return x.id===ui.tap.id})[0]),body:ui.tap.plan.body};tapClose()});P.profile.theme="premium";emit("profileChanged","theme");return{fresh:out,keys:TAP_RECIPES.map(function(r){return r.key})}})()');
   ok('[recipes] a fresh first run: Premium opens Fan-out (round L3b), Playful the Balloon bunch; the recipes include W\'s merged Minimal, Sheet with tiles, Card only (12)',
     fresh.fresh.premium.recipe === 'fan' && fresh.fresh.premium.body === 'card' && fresh.fresh.playful.recipe === 'balloon' && fresh.fresh.playful.body === 'balloon' && fresh.keys.length === 12 && ['minimal', 'sheet', 'cardonly'].every(k => fresh.keys.includes(k)) && !fresh.keys.includes('radial'), fresh);
   // Card only opens the card (no float to measure): the sweep takes every other body

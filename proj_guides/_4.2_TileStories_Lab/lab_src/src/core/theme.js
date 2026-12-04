@@ -175,143 +175,136 @@ D.theme={key:"default",defaultMode:"light",
     {name:"--ts-navbar-disc-raised",value:48,proposed:"developer 2026-11-17, call 15",note:"E2: the 48 pt target (Unity 40)"}]},
  modes:[{key:"light",tokens:{
     colours:[
-      {name:"--ts-bg",value:"#F4F0E8"},{name:"--ts-surface",value:"#FFFFFF"},{name:"--ts-surface-2",value:"#F4F0E8"},{name:"--ts-scrim",value:"#000000@0.7"},
-      {name:"--ts-scrim-hero",value:"#0A0806@0.94"},{name:"--ts-on-scrim",value:"#FFFFFF"},{name:"--ts-on-scrim-2",value:"#F1E9DA"},{name:"--ts-on-scrim-3",value:"#BDB6AA",proposed:true,note:"call 24 G9: the muted words on the always-dark viewer and player (a credit, a counter): 9.8:1 on the player's black, the same in both modes",unity:"ThemeAsset colour, the same in both modes"},
-      {name:"--ts-hero-glow",value:"#0A0806@0.72"},{name:"--ts-text-halo",value:"#000000@0.85"},{name:"--ts-bar",value:"#FFFFFF"},
-      {name:"--ts-button-glass",value:"#14110D@0.07"},{name:"--ts-top-shade",value:"#000000@0.5"},{name:"--ts-chrome-glass",value:"#FAF8F4@0.72"},
-      {name:"--ts-chrome-band",value:"#FAF8F4@0.94"},{name:"--ts-top-fade",value:"#F4F0E8"},{name:"--ts-navbar-glass",value:"#FAF8F4@0.72"},
+      {name:"--ts-bg",value:"--ts-pal-glass-stone-50-c"},{name:"--ts-surface",value:"--ts-pal-glass-grey-50"},{name:"--ts-surface-2",value:"--ts-pal-glass-stone-50-c"},{name:"--ts-scrim",value:"#000000@0.7"},
+      {name:"--ts-scrim-hero",value:"#0A0806@0.94"},{name:"--ts-on-scrim",value:"--ts-pal-glass-grey-50"},{name:"--ts-on-scrim-2",value:"--ts-pal-glass-stone-100"},{name:"--ts-on-scrim-3",value:"--ts-pal-glass-stone-300",proposed:true,note:"call 24 G9: the muted words on the always-dark viewer and player (a credit, a counter): 9.8:1 on the player's black, the same in both modes",unity:"ThemeAsset colour, the same in both modes"},
+      {name:"--ts-hero-glow",value:"#0A0806@0.72"},{name:"--ts-text-halo",value:"#000000@0.85"},{name:"--ts-bar",value:"--ts-pal-glass-grey-50"},
+      {name:"--ts-top-shade",value:"#000000@0.5"},{name:"--ts-chrome-glass",value:"#FAF8F4@0.72"},
+      {name:"--ts-chrome-band",value:"#FAF8F4@0.94"},{name:"--ts-top-fade",value:"--ts-pal-glass-stone-50-c"},{name:"--ts-navbar-glass",value:"#FAF8F4@0.72"},
       {name:"--ts-chrome-glass-hero",value:"#0A0806@0.92"},{name:"--ts-chrome-line-hero",value:"#FFFFFF@0.32"},
-      {name:"--ts-glass-ground",value:"#F4F0E8@0.62"},{name:"--ts-ink",value:"#14110D"},{name:"--ts-ink-2",value:"#3D362D"},
-      {name:"--ts-ink-3",value:"#4F473C"},{name:"--ts-on-accent",value:"#FFFFFF"},{name:"--ts-accent",value:"#1E3A8A"},
-      {name:"--ts-accent-text",value:"#1E3A8A"},{name:"--ts-accent-shine",value:"#2246AA"},{name:"--ts-accent-2",value:"#C9A227"},
-      {name:"--ts-line",value:"#6F665A"},{name:"--ts-hair",value:"#D9D2C6"},{name:"--ts-metal-edge",value:"#433C32"},{name:"--ts-metal-hi",value:"#FFFFFF"},
-      {name:"--ts-metal-lo",value:"#8A8276"},{name:"--ts-metal-groove",value:"#B0A89B"},{name:"--ts-elevation-1",value:"#14110D@0.2"},
-      {name:"--ts-elevation-2",value:"#14110D@0.32"},{name:"--ts-status-0",value:"#2E7D32"},{name:"--ts-status-1",value:"#7A6200"},
-      {name:"--ts-status-2",value:"#A35400"},{name:"--ts-status-3",value:"#A62B1F"},{name:"--ts-status-4",value:"#6B6B6B"},
+      {name:"--ts-glass-ground",value:"#F4F0E8@0.62"},{name:"--ts-ink",value:"--ts-pal-glass-stone-950"},{name:"--ts-ink-2",value:"--ts-pal-glass-stone-800"},
+      {name:"--ts-ink-3",value:"#4F473C"},{name:"--ts-on-accent",value:"--ts-pal-glass-grey-50"},{name:"--ts-accent",value:"--ts-pal-glass-blue-650"},
+      {name:"--ts-accent-text",value:"--ts-pal-glass-blue-650"},{name:"--ts-accent-shine",value:"#2246AA"},{name:"--ts-accent-2",value:"#C9A227"},
+      {name:"--ts-line",value:"#6F665A"},{name:"--ts-hair",value:"#D9D2C6"},{name:"--ts-elevation-1",value:"#14110D@0.2"},
+      {name:"--ts-elevation-2",value:"#14110D@0.32"},{name:"--ts-status-0",value:"--ts-pal-glass-green-650"},{name:"--ts-status-1",value:"#7A6200"},
+      {name:"--ts-status-2",value:"--ts-pal-glass-orange-700"},{name:"--ts-status-3",value:"#A62B1F"},{name:"--ts-status-4",value:"#6B6B6B"},
       /* P6.3 (call 75 a): the condition scale reads green to deep red on Unity's status roles (0-3, 4 the grey); the deep red its end */
       {name:"--ts-status-5",value:"#6B1D24",proposed:true,note:"P6.3 (call 75 a): the condition scale's last colour, deep red (Lost's badge by default), after Unity's status-3 red",unity:"ThemeAsset colour role; the badge sprite's tint"},
-      {name:"--ts-on-status",value:"#FFFFFF",proposed:true,note:"P6.3: a step's symbol on its status disc (the badge): 4.5:1 and more on each status role",unity:"ThemeAsset colour role; the badge symbol's tint"},
+      {name:"--ts-on-status",value:"--ts-pal-glass-grey-50",proposed:true,note:"P6.3: a step's symbol on its status disc (the badge): 4.5:1 and more on each status role",unity:"ThemeAsset colour role; the badge symbol's tint"},
       {name:"--ts-time-highlight",value:"#D2570F",proposed:true,awaiting:true,note:"round B2 (call 184 c): the time control's highlight, an event on the uniform ruler (the earthquake) and its zoom ruler's lens, orange in both modes; 3:1 against the glass",unity:"ThemeAsset colour role; TimeControlView's highlight band and the zoom lens"},
       {name:"--ts-time-highlight-text",value:"#B33A07",proposed:true,awaiting:true,note:"round B2: a highlight's words (its chip, its tick) on the glass, 4.5:1",unity:"ThemeAsset colour role"},
-      {name:"--ts-map-ink",value:"#FFFBF0",proposed:true,awaiting:true,note:"round B2 (_4.10 §5.2): the map layers over the painting (the art keeps its colours in light and dark, so the same value in both): today's streets and the spots, a warm white",unity:"MapLayerView's line colour"},
-      {name:"--ts-map-glow",value:"#FFB547",proposed:true,awaiting:true,note:"round B2 (_4.10 §5.2): the map layers over the painting (the art keeps its colours in light and dark, so the same value in both): the lines' soft glow, amber",unity:"MapLayerView's glow (an emissive URP ribbon)"},
-      {name:"--ts-map-water",value:"#9BEBFF",proposed:true,awaiting:true,note:"round B2 (_4.10 §5.2): the map layers over the painting (the art keeps its colours in light and dark, so the same value in both): today's shoreline, a river blue",unity:"MapLayerView's shore line"},
+      {name:"--ts-map-ink",value:"--ts-pal-glass-stone-50",proposed:true,awaiting:true,note:"round B2 (_4.10 §5.2): the map layers over the painting (the art keeps its colours in light and dark, so the same value in both): today's streets and the spots, a warm white",unity:"MapLayerView's line colour"},
+      {name:"--ts-map-glow",value:"--ts-pal-glass-orange-350",proposed:true,awaiting:true,note:"round B2 (_4.10 §5.2): the map layers over the painting (the art keeps its colours in light and dark, so the same value in both): the lines' soft glow, amber",unity:"MapLayerView's glow (an emissive URP ribbon)"},
+      {name:"--ts-map-water",value:"--ts-pal-glass-teal-200",proposed:true,awaiting:true,note:"round B2 (_4.10 §5.2): the map layers over the painting (the art keeps its colours in light and dark, so the same value in both): today's shoreline, a river blue",unity:"MapLayerView's shore line"},
       {name:"--ts-map-casing",value:"#140C04@0.78",proposed:true,awaiting:true,note:"round B3 (call 187 b): the dark casing under each map line and spot ring (the line stands out on light and dark tiles alike; the art keeps its colours in light and dark, so the same value in both)",unity:"MapLayerView's casing ribbon under the glow"},
       {name:"--ts-map-water-band",value:"#3FB8E8@0.34",proposed:true,awaiting:true,note:"round B3 (call 187 b): today's shore as a wide water band under its line (the river's edge read at a glance; the same value in both modes)",unity:"MapLayerView's shore band"},
-      {name:"--ts-map-dim",value:"#05070B",proposed:true,awaiting:true,note:"round B2 (_4.10 §5.2): the map layers over the painting (the art keeps its colours in light and dark, so the same value in both): the dim over the painting under the layers (at most 30 %, Calm 15 %: the one look rule)",unity:"MapLayerView's dim quad"},
+      {name:"--ts-map-dim",value:"--ts-pal-glass-grey-950",proposed:true,awaiting:true,note:"round B2 (_4.10 §5.2): the map layers over the painting (the art keeps its colours in light and dark, so the same value in both): the dim over the painting under the layers (at most 30 %, Calm 15 %: the one look rule)",unity:"MapLayerView's dim quad"},
       {name:"--ts-family-meta",value:"#5E574C"},{name:"--ts-family-about",value:"#7E4206"},{name:"--ts-family-media",value:"#1E4E8C"},
       {name:"--ts-family-guides",value:"#245733"},{name:"--ts-family-stories",value:"#7A2E5C"},{name:"--ts-family-ar",value:"#0F5E5A"},
       {name:"--ts-family-play",value:"#9A2F1F"},{name:"--ts-family-visit",value:"#5A4A8A"},{name:"--ts-family-community",value:"#7A4B00"},
-      {name:"--ts-family-navigation",value:"#4A5A12"},{name:"--ts-family-meta-ink",value:"#FFFFFF"},{name:"--ts-family-about-ink",value:"#FFFFFF"},
-      {name:"--ts-family-media-ink",value:"#FFFFFF"},{name:"--ts-family-guides-ink",value:"#FFFFFF"},{name:"--ts-family-stories-ink",value:"#FFFFFF"},
-      {name:"--ts-family-ar-ink",value:"#FFFFFF"},{name:"--ts-family-play-ink",value:"#FFFFFF"},{name:"--ts-family-visit-ink",value:"#FFFFFF"},
-      {name:"--ts-family-community-ink",value:"#FFFFFF"},{name:"--ts-family-navigation-ink",value:"#FFFFFF"},{name:"--ts-family-meta-text",value:"#38332C"},
+      {name:"--ts-family-navigation",value:"#4A5A12"},{name:"--ts-family-meta-ink",value:"--ts-pal-glass-grey-50"},{name:"--ts-family-about-ink",value:"--ts-pal-glass-grey-50"},
+      {name:"--ts-family-media-ink",value:"--ts-pal-glass-grey-50"},{name:"--ts-family-guides-ink",value:"--ts-pal-glass-grey-50"},{name:"--ts-family-stories-ink",value:"--ts-pal-glass-grey-50"},
+      {name:"--ts-family-ar-ink",value:"--ts-pal-glass-grey-50"},{name:"--ts-family-play-ink",value:"--ts-pal-glass-grey-50"},{name:"--ts-family-visit-ink",value:"--ts-pal-glass-grey-50"},
+      {name:"--ts-family-community-ink",value:"--ts-pal-glass-grey-50"},{name:"--ts-family-navigation-ink",value:"--ts-pal-glass-grey-50"},{name:"--ts-family-meta-text",value:"#38332C"},
       {name:"--ts-family-about-text",value:"#532902"},{name:"--ts-family-media-text",value:"#123461"},{name:"--ts-family-guides-text",value:"#163B21"},
       {name:"--ts-family-stories-text",value:"#581F41"},{name:"--ts-family-ar-text",value:"#063A37"},{name:"--ts-family-play-text",value:"#621B10"},
       {name:"--ts-family-visit-text",value:"#382D59"},{name:"--ts-family-community-text",value:"#4C2D00"},
-      {name:"--ts-family-navigation-text",value:"#2D3808"},{name:"--ts-sheet-open",value:"#F8F6F2"},{name:"--ts-locate-teal-hi",value:"#7FE3C4"},
-      {name:"--ts-locate-teal-lo",value:"#0E9A7C"},{name:"--ts-locate-teal-rim",value:"#086C56"},{name:"--ts-locate-green-hi",value:"#B8EF7A"},
-      {name:"--ts-locate-green-lo",value:"#3F9E2C"},{name:"--ts-locate-green-rim",value:"#286E1C"},{name:"--ts-locate-cyan-hi",value:"#8BE4FF"},
-      {name:"--ts-locate-cyan-lo",value:"#0A84B8"},{name:"--ts-locate-cyan-rim",value:"#076A94"},{name:"--ts-locate-disc",value:"#FFFFFF"},
-      {name:"--ts-locate-disc-edge",value:"#E7ECE9"},{name:"--ts-locate-shadow",value:"#000000@0.28"},{name:"--ts-locate-halo",value:"#000000@0.8"},
-      {name:"--ts-locate-chip",value:"#FFFFFF@0.96"},{name:"--ts-locate-chip-ink",value:"#123B32"},{name:"--ts-locate-glass",value:"#FFFFFF@0.78"},
+      {name:"--ts-family-navigation-text",value:"#2D3808"},{name:"--ts-sheet-open",value:"--ts-pal-glass-grey-50-b"},{name:"--ts-locate-teal-hi",value:"--ts-pal-glass-green-300"},
+      {name:"--ts-locate-teal-lo",value:"--ts-pal-glass-teal-650"},{name:"--ts-locate-teal-rim",value:"#086C56"},{name:"--ts-locate-green-hi",value:"--ts-pal-glass-olive-300"},
+      {name:"--ts-locate-green-lo",value:"--ts-pal-glass-green-600"},{name:"--ts-locate-green-rim",value:"#286E1C"},{name:"--ts-locate-cyan-hi",value:"--ts-pal-glass-teal-250"},
+      {name:"--ts-locate-cyan-lo",value:"--ts-pal-glass-teal-600"},{name:"--ts-locate-cyan-rim",value:"#076A94"},{name:"--ts-locate-disc",value:"--ts-pal-glass-grey-50"},
+      {name:"--ts-locate-disc-edge",value:"--ts-pal-glass-grey-100"},{name:"--ts-locate-shadow",value:"#000000@0.28"},{name:"--ts-locate-halo",value:"#000000@0.8"},
+      {name:"--ts-locate-chip",value:"#FFFFFF@0.96"},{name:"--ts-locate-chip-ink",value:"--ts-pal-glass-teal-850"},{name:"--ts-locate-glass",value:"#FFFFFF@0.78"},
       {name:"--ts-locate-glass-line",value:"#FFFFFF@0.95"},{name:"--ts-section-neutral",value:"#6B6359"},
-      {name:"--ts-family-meta-glass",value:"#DFDAD0@0.55"},{name:"--ts-family-about-glass",value:"#F0DAC0@0.55"},
-      {name:"--ts-family-media-glass",value:"#CED7E5@0.55"},{name:"--ts-family-guides-glass",value:"#CEE0CB@0.55"},
-      {name:"--ts-family-stories-glass",value:"#E4CFDF@0.55"},{name:"--ts-family-ar-glass",value:"#CCE1D8@0.55"},
-      {name:"--ts-family-play-glass",value:"#EFD0C4@0.55"},{name:"--ts-family-visit-glass",value:"#DAD2E3@0.55"},
-      {name:"--ts-family-community-glass",value:"#EDDEC2@0.55"},{name:"--ts-family-navigation-glass",value:"#DDDEC2@0.55"},
       {name:"--ts-glass-edge",value:"#FFFFFF@0.75"},{name:"--ts-glass-hi",value:"#FFFFFF@0.9"},{name:"--ts-glass-shadow",value:"#14110D@0.16"},
       {name:"--ts-correct",value:"#17541B"},{name:"--ts-wrong",value:"#8E1B12"},{name:"--ts-result-fill",value:"#1E3A8A@0.14"},
       {name:"--ts-video-letterbox",value:"#000000"},{name:"--ts-clear",value:"#000000@0"},{name:"--ts-family-about-light",value:"#E28C32@0.549019635"},
-      {name:"--ts-family-about-light-2",value:"#F0C86E@0.4509804"},{name:"--ts-family-about-sweep",value:"#FFFFFF"},
+      {name:"--ts-family-about-light-2",value:"#F0C86E@0.4509804"},{name:"--ts-family-about-sweep",value:"--ts-pal-glass-grey-50"},
       {name:"--ts-family-stories-light",value:"#AA5ABE@0.549019635"},{name:"--ts-family-stories-light-2",value:"#EB8CAA@0.4509804"},
-      {name:"--ts-family-stories-sweep",value:"#FFFFFF"},{name:"--ts-family-media-light",value:"#467DDC@0.549019635"},
-      {name:"--ts-family-media-light-2",value:"#6EC8E6@0.4509804"},{name:"--ts-family-media-sweep",value:"#FFFFFF"},
+      {name:"--ts-family-stories-sweep",value:"--ts-pal-glass-grey-50"},{name:"--ts-family-media-light",value:"#467DDC@0.549019635"},
+      {name:"--ts-family-media-light-2",value:"#6EC8E6@0.4509804"},{name:"--ts-family-media-sweep",value:"--ts-pal-glass-grey-50"},
       {name:"--ts-family-guides-light",value:"#46A564@0.549019635"},{name:"--ts-family-guides-light-2",value:"#BED26E@0.4509804"},
-      {name:"--ts-family-guides-sweep",value:"#FFFFFF"},{name:"--ts-family-play-light",value:"#DE5F46@0.549019635"},
-      {name:"--ts-family-play-light-2",value:"#F0AA5A@0.4509804"},{name:"--ts-family-play-sweep",value:"#FFFFFF"},
+      {name:"--ts-family-guides-sweep",value:"--ts-pal-glass-grey-50"},{name:"--ts-family-play-light",value:"#DE5F46@0.549019635"},
+      {name:"--ts-family-play-light-2",value:"#F0AA5A@0.4509804"},{name:"--ts-family-play-sweep",value:"--ts-pal-glass-grey-50"},
       {name:"--ts-family-visit-light",value:"#7D69D2@0.549019635"},{name:"--ts-family-visit-light-2",value:"#B496EB@0.4509804"},
-      {name:"--ts-family-visit-sweep",value:"#FFFFFF"},{name:"--ts-family-community-light",value:"#D7A03C@0.549019635"},
-      {name:"--ts-family-community-light-2",value:"#F0CD78@0.4509804"},{name:"--ts-family-community-sweep",value:"#FFFFFF"},
+      {name:"--ts-family-visit-sweep",value:"--ts-pal-glass-grey-50"},{name:"--ts-family-community-light",value:"#D7A03C@0.549019635"},
+      {name:"--ts-family-community-light-2",value:"#F0CD78@0.4509804"},{name:"--ts-family-community-sweep",value:"--ts-pal-glass-grey-50"},
       {name:"--ts-family-ar-light",value:"#32AAA0@0.549019635"},{name:"--ts-family-ar-light-2",value:"#78D7C8@0.4509804"},
-      {name:"--ts-family-ar-sweep",value:"#FFFFFF"},{name:"--ts-family-meta-light",value:"#A09178@0.549019635"},
-      {name:"--ts-family-meta-light-2",value:"#CDC3AA@0.4509804"},{name:"--ts-family-meta-sweep",value:"#FFFFFF"},
+      {name:"--ts-family-ar-sweep",value:"--ts-pal-glass-grey-50"},{name:"--ts-family-meta-light",value:"#A09178@0.549019635"},
+      {name:"--ts-family-meta-light-2",value:"#CDC3AA@0.4509804"},{name:"--ts-family-meta-sweep",value:"--ts-pal-glass-grey-50"},
       {name:"--ts-family-navigation-light",value:"#96AF3C@0.549019635"},{name:"--ts-family-navigation-light-2",value:"#C8D778@0.4509804"},
-      {name:"--ts-family-navigation-sweep",value:"#FFFFFF"},
+      {name:"--ts-family-navigation-sweep",value:"--ts-pal-glass-grey-50"},
       {name:"--ts-app-glass",value:"#FBFAF7@0.78",proposed:true,note:"the app glass over the camera (W)"},
       {name:"--ts-app-glass-edge",value:"#14110D@0.12",proposed:true,note:"its rim"},
-      {name:"--ts-dot-ok",value:"#1E8E3E",proposed:true,awaiting:true,note:"round V1c: the AR button's status dot, 3:1 on its solid ring (--ts-dot-ring) over any picture; both modes (the light glass): found (4.0:1)"},{name:"--ts-dot-look",value:"#D86A00",proposed:true,awaiting:true,note:"looking or limited, orange (3.4:1)"},{name:"--ts-dot-lost",value:"#D93025",proposed:true,awaiting:true,note:"lost, red (4.6:1)"},{name:"--ts-dot-error",value:"#7A1C1C",proposed:true,awaiting:true,note:"the camera refused or an error, dark red (10:1)"},{name:"--ts-dot-off",value:"#757575",proposed:true,awaiting:true,note:"off, grey (4.4:1)"},{name:"--ts-dot-ring",value:"#FBFAF7",proposed:true,awaiting:true,note:"the dot's solid ring (the glass's colour, opaque)"},{name:"--ts-glass-over",value:"#FBFAF7@0.55",proposed:"developer 2026-12-04 (V1 D = A + B)",note:"the light glass over pictures and the camera in light mode (30 §3.5, A); Unity (linear) #FBFAF7@0.30 = 5.4:1 under the ink on the worst pixel; every piece on it blurs what lies behind as the bar does (one density, components/surfaces.css)"},{name:"--ts-glass-over-ink",value:"#14110D",proposed:true,awaiting:true,note:"its words and icons (one ink: a second, lighter one fails 4.5:1 on black)"},{name:"--ts-glass-over-edge",value:"#FFFFFF@0.6",proposed:true,awaiting:true,note:"its thin light rim"},{name:"--ts-glass-read",value:"#FBFAF7@0.88",proposed:true,awaiting:true,note:"round V1b: the light glass under words to read over the wall (the card on the wall): denser than --ts-glass-over so a busy picture never fights the paragraph; Unity (linear) 0.62"},{name:"--ts-glass-over-shadow",value:"#14110D@0.22",proposed:"developer 2026-12-04 (V1 D = A + B)",note:"its soft shadow, fitted to the piece"},{name:"--ts-glass-over-on",value:"#FFFFFF",proposed:"developer 2026-12-04 (V1 D = A + B)",note:"round V1d: the words on a piece filled with --ts-glass-over-ink (the chosen Screen ‖ Wall, the main button over a picture)"},
-      {name:"--ts-panel",value:"#F8F6F2",proposed:true,note:"panels and sheets of the app"},
+      {name:"--ts-dot-ok",value:"#1E8E3E",proposed:true,awaiting:true,note:"round V1c: the AR button's status dot, 3:1 on its solid ring (--ts-dot-ring) over any picture; both modes (the light glass): found (4.0:1)"},{name:"--ts-dot-look",value:"#D86A00",proposed:true,awaiting:true,note:"looking or limited, orange (3.4:1)"},{name:"--ts-dot-lost",value:"#D93025",proposed:true,awaiting:true,note:"lost, red (4.6:1)"},{name:"--ts-dot-error",value:"#7A1C1C",proposed:true,awaiting:true,note:"the camera refused or an error, dark red (10:1)"},{name:"--ts-dot-off",value:"#757575",proposed:true,awaiting:true,note:"off, grey (4.4:1)"},{name:"--ts-dot-ring",value:"#FBFAF7",proposed:true,awaiting:true,note:"the dot's solid ring (the glass's colour, opaque)"},{name:"--ts-glass-over",value:"#FBFAF7@0.55",proposed:"developer 2026-12-04 (V1 D = A + B)",note:"the light glass over pictures and the camera in light mode (30 §3.5, A); Unity (linear) #FBFAF7@0.30 = 5.4:1 under the ink on the worst pixel; every piece on it blurs what lies behind as the bar does (one density, components/surfaces.css)"},{name:"--ts-glass-over-ink",value:"--ts-pal-glass-stone-950",proposed:true,awaiting:true,note:"its words and icons (one ink: a second, lighter one fails 4.5:1 on black)"},{name:"--ts-glass-over-edge",value:"#FFFFFF@0.6",proposed:true,awaiting:true,note:"its thin light rim"},{name:"--ts-glass-read",value:"#FBFAF7@0.88",proposed:true,awaiting:true,note:"round V1b: the light glass under words to read over the wall (the card on the wall): denser than --ts-glass-over so a busy picture never fights the paragraph; Unity (linear) 0.62"},{name:"--ts-glass-over-shadow",value:"#14110D@0.22",proposed:"developer 2026-12-04 (V1 D = A + B)",note:"its soft shadow, fitted to the piece"},{name:"--ts-glass-over-on",value:"--ts-pal-glass-grey-50",proposed:"developer 2026-12-04 (V1 D = A + B)",note:"round V1d: the words on a piece filled with --ts-glass-over-ink (the chosen Screen ‖ Wall, the main button over a picture)"},
+      {name:"--ts-panel",value:"--ts-pal-glass-grey-50-b",proposed:true,note:"panels and sheets of the app"},
       {name:"--ts-tonal",value:"#E9E3D8",proposed:true,note:"a tonal button"},{name:"--ts-notify",value:"#A1201A",proposed:true,note:"a notification dot"},
-      {name:"--ts-on-notify",value:"#FFFFFF",proposed:true},
+      {name:"--ts-on-notify",value:"--ts-pal-glass-grey-50",proposed:true},
       {name:"--ts-action-button",value:"#FFFFFF@0.94",proposed:true,note:"icon buttons over the camera; ink --ts-ink"},
       {name:"--ts-tag",value:"#FFFFFF@0.94",proposed:true},{name:"--ts-wall-label",value:"#FAF8F4@0.94",proposed:true,note:"a label on the wall"},
-      {name:"--ts-wall-label-ink",value:"#14110D",proposed:true},
+      {name:"--ts-wall-label-ink",value:"--ts-pal-glass-stone-950",proposed:true},
       {name:"--ts-elevation-3",value:"#14110D@0.4",proposed:true,note:"an overlay; no shadow on dark panels"},
-      {name:"--ts-outline",value:"#14110D",proposed:true,note:"the outline (width 0 in Premium)"},
+      {name:"--ts-outline",value:"--ts-pal-glass-stone-950",proposed:true,note:"the outline (width 0 in Premium)"},
       {name:"--ts-shadow-hard",value:"#000000@0",proposed:true,note:"a hard shadow (none in Premium)"},
       {name:"--ts-highlight",value:"#FFD98A@0.62",proposed:true,note:"the read-along wash; its line is --ts-accent"},
       {name:"--ts-aurora-light",value:"#000000@0",proposed:true,note:"Aurora, the dark panels living light (none in light)"},
       {name:"--ts-aurora-light-2",value:"#000000@0",proposed:true},
       {name:"--ts-picture-dim",value:"#000000@0",proposed:true,note:"call 17 F27: none in light; black at 8 % over block pictures in dark"},
-      {name:"--ts-wall-mark",value:"#F2B544",proposed:true,note:"the guide's marks on the wall (the found and near rings, the glint, the pointer): the camera is their ground, so one gold in both modes, with a --ts-chrome-glass-hero halo"},
+      {name:"--ts-wall-mark",value:"--ts-pal-glass-orange-400",proposed:true,note:"the guide's marks on the wall (the found and near rings, the glint, the pointer): the camera is their ground, so one gold in both modes, with a --ts-chrome-glass-hero halo"},
       {name:"--ts-correct-fill",value:"#17541B@0.1",proposed:true,note:"a right answer's wash (--ts-correct at 10 %): its words stay --ts-ink, 7:1"},
       {name:"--ts-wrong-fill",value:"#8E1B12@0.08",proposed:true,note:"a wrong answer's wash (--ts-wrong at 8 %)"},
-      {name:"--ts-on-media-fill",value:"#FFFFFF",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",note:"R1 §2.3: the one filled pill on a picture is white",unity:"ThemeAsset colour role"},
-      {name:"--ts-on-media-fill-ink",value:"#14110D",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",unity:"ThemeAsset colour role"},
+      {name:"--ts-on-media-fill",value:"--ts-pal-glass-grey-50",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",note:"R1 §2.3: the one filled pill on a picture is white",unity:"ThemeAsset colour role"},
+      {name:"--ts-on-media-fill-ink",value:"--ts-pal-glass-stone-950",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",unity:"ThemeAsset colour role"},
       {name:"--ts-outline-on-media",value:"#FFFFFF@0.7",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",note:"a ghost outline on a picture",unity:"ThemeAsset colour role"},
       {name:"--ts-rim-on-media",value:"#FFFFFF@0.24",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",note:"the 1 px light rim of a bleed card",unity:"ThemeAsset colour role"},
-      {name:"--ts-chip-glass-media",value:"#0A0806@0.55",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",note:"a glass disc or chip on a picture (dark glass, white glyph)",unity:"ThemeAsset colour role"},
       {name:"--ts-scrim-tint",value:"#0A0806",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",note:"the scrim's colour when the picture's record names none (a record's scrimTint wins)",unity:"TsMaskedImage _ScrimTint; MediaRecord.scrimTint"},
       {name:"--ts-label-shadow",value:"#14110D@0.28",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",note:"the soft contact shadow of a world label or panel on the wall",unity:"ContactShadow sprite tint"},
       {name:"--ts-role-story",value:"#FFFFFF@0.94",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",note:"the story action's face (Button colours: Accent = the action button's ground)",unity:"ThemeAsset colour role; ButtonView role class"},
       {name:"--ts-role-story-lip",value:"#000000@0",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",unity:"ButtonView lip tint"},
-      {name:"--ts-role-story-ink",value:"#14110D",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",unity:"ButtonView glyph tint"},
+      {name:"--ts-role-story-ink",value:"--ts-pal-glass-stone-950",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",unity:"ButtonView glyph tint"},
       {name:"--ts-role-guide",value:"#FFFFFF@0.94",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",note:"the guide action's face (Button colours: Accent = the action button's ground)",unity:"ThemeAsset colour role; ButtonView role class"},
       {name:"--ts-role-guide-lip",value:"#000000@0",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",unity:"ButtonView lip tint"},
-      {name:"--ts-role-guide-ink",value:"#14110D",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",unity:"ButtonView glyph tint"},
+      {name:"--ts-role-guide-ink",value:"--ts-pal-glass-stone-950",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",unity:"ButtonView glyph tint"},
       {name:"--ts-role-save",value:"#FFFFFF@0.94",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",note:"the save action's face (Button colours: Accent = the action button's ground)",unity:"ThemeAsset colour role; ButtonView role class"},
       {name:"--ts-role-save-lip",value:"#000000@0",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",unity:"ButtonView lip tint"},
-      {name:"--ts-role-save-ink",value:"#14110D",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",unity:"ButtonView glyph tint"},
+      {name:"--ts-role-save-ink",value:"--ts-pal-glass-stone-950",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",unity:"ButtonView glyph tint"},
       {name:"--ts-role-media",value:"#FFFFFF@0.94",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",note:"the media action's face (Button colours: Accent = the action button's ground)",unity:"ThemeAsset colour role; ButtonView role class"},
       {name:"--ts-role-media-lip",value:"#000000@0",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",unity:"ButtonView lip tint"},
-      {name:"--ts-role-media-ink",value:"#14110D",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",unity:"ButtonView glyph tint"},
+      {name:"--ts-role-media-ink",value:"--ts-pal-glass-stone-950",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",unity:"ButtonView glyph tint"},
       {name:"--ts-role-play",value:"#FFFFFF@0.94",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",note:"the play action's face (Button colours: Accent = the action button's ground)",unity:"ThemeAsset colour role; ButtonView role class"},
       {name:"--ts-role-play-lip",value:"#000000@0",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",unity:"ButtonView lip tint"},
-      {name:"--ts-role-play-ink",value:"#14110D",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",unity:"ButtonView glyph tint"},
-      {name:"--ts-system-bg",value:"#14110D",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",note:"round M2 system notices (2026-12-01): an app-state notice's solid ground (offline, back online, the flat wall, the wall out of view, the pack offer): never glass, so it never reads as a place label",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
-      {name:"--ts-system-ink",value:"#F6F1E8",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",note:"its words",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
+      {name:"--ts-role-play-ink",value:"--ts-pal-glass-stone-950",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",unity:"ButtonView glyph tint"},
+      {name:"--ts-system-bg",value:"--ts-pal-glass-stone-950",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",note:"round M2 system notices (2026-12-01): an app-state notice's solid ground (offline, back online, the flat wall, the wall out of view, the pack offer): never glass, so it never reads as a place label",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
+      {name:"--ts-system-ink",value:"--ts-pal-glass-stone-50-b",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",note:"its words",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
       {name:"--ts-system-ink-2",value:"#D9D1C3",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",note:"its second line",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
       {name:"--ts-system-info",value:"#9DB4F5",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",note:"the tone of a notice that informs (the flat wall, the wall out of view, the pack offer): its edge and icon, 3:1 on its ground",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
       {name:"--ts-system-warn",value:"#F0A04B",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",note:"the tone of a notice that warns (offline, slow network)",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
       {name:"--ts-system-ok",value:"#7FCB83",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",note:"the tone of a notice that confirms (back online)",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
       {name:"--ts-positive",value:"#2F7A4B",proposed:"round L3g (the consent's Yes: the developer 2026-12-03, green and on the right)",note:"a yes that agrees (the consent's Yes): its fill; never the view's one accent action, and never bigger than its No",unity:"ThemeAsset colour role; ButtonView ts-btn--positive"},
-      {name:"--ts-on-positive",value:"#FFFFFF",proposed:"round L3g (the consent's Yes: the developer 2026-12-03, green and on the right)",note:"its words, 4.5:1 on --ts-positive",unity:"ButtonView ts-btn--positive label"},
+      {name:"--ts-on-positive",value:"--ts-pal-glass-grey-50",proposed:"round L3g (the consent's Yes: the developer 2026-12-03, green and on the right)",note:"its words, 4.5:1 on --ts-positive",unity:"ButtonView ts-btn--positive label"},
       {name:"--ts-ontap-face",value:"#FBF8F2",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)",note:"On tap's body ground (plaque, bubble, card, lectern): opaque, the words' ground",unity:"OnTapView body tint"},
-      {name:"--ts-ontap-ink",value:"#14110D",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)",note:"the body's title"},
-      {name:"--ts-ontap-ink-2",value:"#3D362D",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)",note:"the body's line and button labels"},
+      {name:"--ts-ontap-ink",value:"--ts-pal-glass-stone-950",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)",note:"the body's title"},
+      {name:"--ts-ontap-ink-2",value:"--ts-pal-glass-stone-800",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)",note:"the body's line and button labels"},
       {name:"--ts-ontap-eye",value:"#6B4D17",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)",note:"the eyebrow (R3 §3: 13 px, 4.5:1 on the body)"},
-      {name:"--ts-ontap-gold",value:"#96702E@0.55",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)",note:"the plaque's passe-partout hairline and window edge"},
-      {name:"--ts-ontap-line",value:"#14110D",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)",note:"the line's core (R3 §2.1)",unity:"OnTapLine LineRenderer core band"},
-      {name:"--ts-ontap-halo",value:"#FFFFFF",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)",note:"the line's halo: one of the two tones always contrasts with the wall",unity:"OnTapLine halo bands"},
-      {name:"--ts-ontap-balloon",value:"#FFFFFF",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)",note:"the balloon's light side",unity:"balloon sprite tint"},
-      {name:"--ts-ontap-balloon-2",value:"#EDE4D3",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)",note:"the balloon's shaded side (the words' worst ground)"},
-      {name:"--ts-ontap-wood",value:"#EED3A6",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)",note:"the signpost's plank",unity:"plank sprite"},
-      {name:"--ts-ontap-wood-2",value:"#DDB680",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)",note:"the plank's grain (its worst ground)"},
-      {name:"--ts-ontap-wood-edge",value:"#5A3519",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)",note:"the plank's edge and the post"},
-      {name:"--ts-ontap-wood-ink",value:"#3B230F",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)",note:"the plank's title"},
-      {name:"--ts-ontap-wood-ink-2",value:"#4E3118",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)",note:"the plank's line"},
-      {name:"--ts-ontap-wood-eye",value:"#6E330D",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)",note:"the plank's eyebrow"},
-      {name:"--ts-ontap-note",value:"#FFFDF3",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)",note:"the pinned note (light: paper; dark: a chalk slate)",unity:"note sprite"},
-      {name:"--ts-ontap-note-ink",value:"#1B2A6B",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)",note:"the note's title"},
-      {name:"--ts-ontap-note-ink-2",value:"#2E3B78",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)",note:"the note's line"},
-      {name:"--ts-ontap-note-eye",value:"#A8431A",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)",note:"the note's eyebrow"},
-      {name:"--ts-ontap-note-frame",value:"#FFFDF3",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)",note:"the slate's wooden frame (dark)"},
-      {name:"--ts-ontap-tape",value:"#F6DC8C@0.78",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)",note:"the note's tape"},
-      {name:"--ts-ontap-brass",value:"#F1DC9C",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)",note:"the lectern's rod, its light side",unity:"rod LineRenderer ramp"},
-      {name:"--ts-ontap-brass-2",value:"#8A6420",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)",note:"the rod's dark side"},
-      {name:"--ts-ontap-disc-rim",value:"#14110D",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)",note:"R3 §3: a Premium-light disc on the sunlit wall keeps its edge with a 1.5 pt ink rim",unity:"ButtonView rim"}],
+      {name:"--ts-mat-brass-gold",value:"#96702E@0.55",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)",note:"the plaque's passe-partout hairline and window edge"},
+      {name:"--ts-ontap-line",value:"--ts-pal-glass-stone-950",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)",note:"the line's core (R3 §2.1)",unity:"OnTapLine LineRenderer core band"},
+      {name:"--ts-ontap-halo",value:"--ts-pal-glass-grey-50",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)",note:"the line's halo: one of the two tones always contrasts with the wall",unity:"OnTapLine halo bands"},
+      {name:"--ts-mat-balloon",value:"--ts-pal-glass-grey-50",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)",note:"the balloon's light side",unity:"balloon sprite tint"},
+      {name:"--ts-mat-balloon-2",value:"#EDE4D3",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)",note:"the balloon's shaded side (the words' worst ground)"},
+      {name:"--ts-mat-wood",value:"#EED3A6",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)",note:"the signpost's plank",unity:"plank sprite"},
+      {name:"--ts-mat-wood-2",value:"#DDB680",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)",note:"the plank's grain (its worst ground)"},
+      {name:"--ts-mat-wood-edge",value:"#5A3519",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)",note:"the plank's edge and the post"},
+      {name:"--ts-mat-wood-ink",value:"#3B230F",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)",note:"the plank's title"},
+      {name:"--ts-mat-wood-ink-2",value:"#4E3118",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)",note:"the plank's line"},
+      {name:"--ts-mat-wood-eye",value:"#6E330D",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)",note:"the plank's eyebrow"},
+      {name:"--ts-mat-paper",value:"#FFFDF3",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)",note:"the pinned note (light: paper; dark: a chalk slate)",unity:"note sprite"},
+      {name:"--ts-mat-paper-ink",value:"#1B2A6B",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)",note:"the note's title"},
+      {name:"--ts-mat-paper-ink-2",value:"#2E3B78",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)",note:"the note's line"},
+      {name:"--ts-mat-paper-eye",value:"#A8431A",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)",note:"the note's eyebrow"},
+      {name:"--ts-mat-paper-frame",value:"#FFFDF3",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)",note:"the slate's wooden frame (dark)"},
+      {name:"--ts-mat-paper-tape",value:"#F6DC8C@0.78",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)",note:"the note's tape"},
+      {name:"--ts-mat-brass",value:"#F1DC9C",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)",note:"the lectern's rod, its light side",unity:"rod LineRenderer ramp"},
+      {name:"--ts-mat-brass-2",value:"#8A6420",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)",note:"the rod's dark side"},
+      {name:"--ts-ontap-disc-rim",value:"--ts-pal-glass-stone-950",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)",note:"R3 §3: a Premium-light disc on the sunlit wall keeps its edge with a 1.5 pt ink rim",unity:"ButtonView rim"}],
     lengths:[
       {name:"--ts-rim-band",value:"3px"}],
     numbers:[
@@ -319,50 +312,44 @@ D.theme={key:"default",defaultMode:"light",
   {key:"dark",tokens:{
     colours:[
       {name:"--ts-bg",value:"#100F0D"},{name:"--ts-surface",value:"#26231F",proposed:"developer 2026-11-17, call 10"},{name:"--ts-surface-2",value:"#26231F",proposed:"developer 2026-11-17, call 10",note:"round L2b: Unity's #26231F (its measured audit, M2.0); the Lab aligned, ink-2 on it re-checked in linear light"},{name:"--ts-scrim",value:"#000000@0.7"},
-      {name:"--ts-scrim-hero",value:"#0A0806@0.94"},{name:"--ts-on-scrim",value:"#FFFFFF"},{name:"--ts-on-scrim-2",value:"#F1E9DA"},{name:"--ts-on-scrim-3",value:"#BDB6AA",proposed:true,note:"call 24 G9: the muted words on the always-dark viewer and player (a credit, a counter): 9.8:1 on the player's black, the same in both modes",unity:"ThemeAsset colour, the same in both modes"},
-      {name:"--ts-hero-glow",value:"#0A0806@0.72"},{name:"--ts-text-halo",value:"#000000@0.85"},{name:"--ts-bar",value:"#1C1A17"},
-      {name:"--ts-button-glass",value:"#FFFFFF@0.12"},{name:"--ts-top-shade",value:"#000000@0.5"},{name:"--ts-chrome-glass",value:"#1A1B1E@0.72"},
+      {name:"--ts-scrim-hero",value:"#0A0806@0.94"},{name:"--ts-on-scrim",value:"--ts-pal-glass-grey-50"},{name:"--ts-on-scrim-2",value:"--ts-pal-glass-stone-100"},{name:"--ts-on-scrim-3",value:"--ts-pal-glass-stone-300",proposed:true,note:"call 24 G9: the muted words on the always-dark viewer and player (a credit, a counter): 9.8:1 on the player's black, the same in both modes",unity:"ThemeAsset colour, the same in both modes"},
+      {name:"--ts-hero-glow",value:"#0A0806@0.72"},{name:"--ts-text-halo",value:"#000000@0.85"},{name:"--ts-bar",value:"--ts-pal-glass-grey-900"},
+      {name:"--ts-top-shade",value:"#000000@0.5"},{name:"--ts-chrome-glass",value:"#1A1B1E@0.72"},
       {name:"--ts-chrome-band",value:"#1A1B1E@0.99"},{name:"--ts-top-fade",value:"#100F0D"},{name:"--ts-navbar-glass",value:"#1A1B1E@0.98"},
       {name:"--ts-chrome-glass-hero",value:"#0A0806@0.92"},{name:"--ts-chrome-line-hero",value:"#FFFFFF@0.32"},
-      {name:"--ts-glass-ground",value:"#100F0D@0.8"},{name:"--ts-ink",value:"#F6F1E8"},{name:"--ts-ink-2",value:"#D9D1C3"},
-      {name:"--ts-ink-3",value:"#C2B9A8"},{name:"--ts-on-accent",value:"#1A1206"},{name:"--ts-accent",value:"#F2B544"},
-      {name:"--ts-accent-text",value:"#F2B544"},{name:"--ts-accent-shine",value:"#FFF1C8"},{name:"--ts-accent-2",value:"#B47828"},
-      {name:"--ts-line",value:"#9A9181"},{name:"--ts-hair",value:"#3C3A37",proposed:"developer 2026-11-17, call 10"},{name:"--ts-metal-edge",value:"#CFC6B5"},{name:"--ts-metal-hi",value:"#4A443B"},
-      {name:"--ts-metal-lo",value:"#24211D"},{name:"--ts-metal-groove",value:"#000000@0"},{name:"--ts-elevation-1",value:"#000000@0"},
+      {name:"--ts-glass-ground",value:"#100F0D@0.8"},{name:"--ts-ink",value:"--ts-pal-glass-stone-50-b"},{name:"--ts-ink-2",value:"#D9D1C3"},
+      {name:"--ts-ink-3",value:"#C2B9A8"},{name:"--ts-on-accent",value:"#1A1206"},{name:"--ts-accent",value:"--ts-pal-glass-orange-400"},
+      {name:"--ts-accent-text",value:"--ts-pal-glass-orange-400"},{name:"--ts-accent-shine",value:"#FFF1C8"},{name:"--ts-accent-2",value:"#B47828"},
+      {name:"--ts-line",value:"#9A9181"},{name:"--ts-hair",value:"#3C3A37",proposed:"developer 2026-11-17, call 10"},{name:"--ts-elevation-1",value:"#000000@0"},
       {name:"--ts-elevation-2",value:"#000000@0"},{name:"--ts-status-0",value:"#6FBF73"},{name:"--ts-status-1",value:"#C9B458"},
       {name:"--ts-status-2",value:"#E0913A"},{name:"--ts-status-3",value:"#E2735C"},{name:"--ts-status-4",value:"#8E8E8E"},
       {name:"--ts-status-5",value:"#E07A92",proposed:true,note:"P6.3 (call 75 a): the deep red in dark: a rose, light as Unity's dark status roles are (the symbol dark on it), apart from status-3's coral",unity:"ThemeAsset colour role"},
-      {name:"--ts-on-status",value:"#14110D",proposed:true,note:"P6.3: the symbol on a status disc in dark (the dark status roles are light)",unity:"ThemeAsset colour role"},
+      {name:"--ts-on-status",value:"--ts-pal-glass-stone-950",proposed:true,note:"P6.3: the symbol on a status disc in dark (the dark status roles are light)",unity:"ThemeAsset colour role"},
       {name:"--ts-time-highlight",value:"#F28C28",proposed:true,awaiting:true,note:"round B2 (call 184 c): the time control's highlight, an event on the uniform ruler (the earthquake) and its zoom ruler's lens, orange in both modes; 3:1 against the glass",unity:"ThemeAsset colour role; TimeControlView's highlight band and the zoom lens"},
       {name:"--ts-time-highlight-text",value:"#F59A3D",proposed:true,awaiting:true,note:"round B2: a highlight's words (its chip, its tick) on the glass, 4.5:1",unity:"ThemeAsset colour role"},
-      {name:"--ts-map-ink",value:"#FFFBF0",proposed:true,awaiting:true,note:"round B2 (_4.10 §5.2): the map layers over the painting (the art keeps its colours in light and dark, so the same value in both): today's streets and the spots, a warm white",unity:"MapLayerView's line colour"},
-      {name:"--ts-map-glow",value:"#FFB547",proposed:true,awaiting:true,note:"round B2 (_4.10 §5.2): the map layers over the painting (the art keeps its colours in light and dark, so the same value in both): the lines' soft glow, amber",unity:"MapLayerView's glow (an emissive URP ribbon)"},
-      {name:"--ts-map-water",value:"#9BEBFF",proposed:true,awaiting:true,note:"round B2 (_4.10 §5.2): the map layers over the painting (the art keeps its colours in light and dark, so the same value in both): today's shoreline, a river blue",unity:"MapLayerView's shore line"},
+      {name:"--ts-map-ink",value:"--ts-pal-glass-stone-50",proposed:true,awaiting:true,note:"round B2 (_4.10 §5.2): the map layers over the painting (the art keeps its colours in light and dark, so the same value in both): today's streets and the spots, a warm white",unity:"MapLayerView's line colour"},
+      {name:"--ts-map-glow",value:"--ts-pal-glass-orange-350",proposed:true,awaiting:true,note:"round B2 (_4.10 §5.2): the map layers over the painting (the art keeps its colours in light and dark, so the same value in both): the lines' soft glow, amber",unity:"MapLayerView's glow (an emissive URP ribbon)"},
+      {name:"--ts-map-water",value:"--ts-pal-glass-teal-200",proposed:true,awaiting:true,note:"round B2 (_4.10 §5.2): the map layers over the painting (the art keeps its colours in light and dark, so the same value in both): today's shoreline, a river blue",unity:"MapLayerView's shore line"},
       {name:"--ts-map-casing",value:"#140C04@0.78",proposed:true,awaiting:true,note:"round B3 (call 187 b): the dark casing under each map line and spot ring (the line stands out on light and dark tiles alike; the art keeps its colours in light and dark, so the same value in both)",unity:"MapLayerView's casing ribbon under the glow"},
       {name:"--ts-map-water-band",value:"#3FB8E8@0.34",proposed:true,awaiting:true,note:"round B3 (call 187 b): today's shore as a wide water band under its line (the river's edge read at a glance; the same value in both modes)",unity:"MapLayerView's shore band"},
-      {name:"--ts-map-dim",value:"#05070B",proposed:true,awaiting:true,note:"round B2 (_4.10 §5.2): the map layers over the painting (the art keeps its colours in light and dark, so the same value in both): the dim over the painting under the layers (at most 30 %, Calm 15 %: the one look rule)",unity:"MapLayerView's dim quad"},
+      {name:"--ts-map-dim",value:"--ts-pal-glass-grey-950",proposed:true,awaiting:true,note:"round B2 (_4.10 §5.2): the map layers over the painting (the art keeps its colours in light and dark, so the same value in both): the dim over the painting under the layers (at most 30 %, Calm 15 %: the one look rule)",unity:"MapLayerView's dim quad"},
       {name:"--ts-family-meta",value:"#C4BAA8"},{name:"--ts-family-about",value:"#E8A85A"},{name:"--ts-family-media",value:"#8DB8EA"},
       {name:"--ts-family-guides",value:"#8FD19E"},{name:"--ts-family-stories",value:"#E3A3C8"},{name:"--ts-family-ar",value:"#7FD1C9"},
       {name:"--ts-family-play",value:"#F2A38F"},{name:"--ts-family-visit",value:"#C3B5F0"},{name:"--ts-family-community",value:"#E8C27C"},
-      {name:"--ts-family-navigation",value:"#C4D678"},{name:"--ts-family-meta-ink",value:"#14110D"},{name:"--ts-family-about-ink",value:"#14110D"},
-      {name:"--ts-family-media-ink",value:"#14110D"},{name:"--ts-family-guides-ink",value:"#14110D"},{name:"--ts-family-stories-ink",value:"#14110D"},
-      {name:"--ts-family-ar-ink",value:"#14110D"},{name:"--ts-family-play-ink",value:"#14110D"},{name:"--ts-family-visit-ink",value:"#14110D"},
-      {name:"--ts-family-community-ink",value:"#14110D"},{name:"--ts-family-navigation-ink",value:"#14110D"},{name:"--ts-family-meta-text",value:"#DBD6CC"},
+      {name:"--ts-family-navigation",value:"#C4D678"},{name:"--ts-family-meta-ink",value:"--ts-pal-glass-stone-950"},{name:"--ts-family-about-ink",value:"--ts-pal-glass-stone-950"},
+      {name:"--ts-family-media-ink",value:"--ts-pal-glass-stone-950"},{name:"--ts-family-guides-ink",value:"--ts-pal-glass-stone-950"},{name:"--ts-family-stories-ink",value:"--ts-pal-glass-stone-950"},
+      {name:"--ts-family-ar-ink",value:"--ts-pal-glass-stone-950"},{name:"--ts-family-play-ink",value:"--ts-pal-glass-stone-950"},{name:"--ts-family-visit-ink",value:"--ts-pal-glass-stone-950"},
+      {name:"--ts-family-community-ink",value:"--ts-pal-glass-stone-950"},{name:"--ts-family-navigation-ink",value:"--ts-pal-glass-stone-950"},{name:"--ts-family-meta-text",value:"#DBD6CC"},
       {name:"--ts-family-about-text",value:"#F1D0B3"},{name:"--ts-family-media-text",value:"#C5D8F3"},{name:"--ts-family-guides-text",value:"#B9E0C1"},
       {name:"--ts-family-stories-text",value:"#EECDDF"},{name:"--ts-family-ar-text",value:"#B0DFDA"},{name:"--ts-family-play-text",value:"#F7CDC4"},
       {name:"--ts-family-visit-text",value:"#DAD2F5"},{name:"--ts-family-community-text",value:"#EED2A7"},
-      {name:"--ts-family-navigation-text",value:"#CEDD96"},{name:"--ts-sheet-open",value:"#1C1A17",proposed:"developer 2026-11-17, call 10"},{name:"--ts-locate-teal-hi",value:"#7FE3C4"},
-      {name:"--ts-locate-teal-lo",value:"#0E9A7C"},{name:"--ts-locate-teal-rim",value:"#7FE3C4"},{name:"--ts-locate-green-hi",value:"#B8EF7A"},
-      {name:"--ts-locate-green-lo",value:"#3F9E2C"},{name:"--ts-locate-green-rim",value:"#B8EF7A"},{name:"--ts-locate-cyan-hi",value:"#8BE4FF"},
-      {name:"--ts-locate-cyan-lo",value:"#0A84B8"},{name:"--ts-locate-cyan-rim",value:"#8BE4FF"},{name:"--ts-locate-disc",value:"#FFFFFF"},
-      {name:"--ts-locate-disc-edge",value:"#E7ECE9"},{name:"--ts-locate-shadow",value:"#000000@0.5"},{name:"--ts-locate-halo",value:"#000000@0.8"},
-      {name:"--ts-locate-chip",value:"#FFFFFF@0.96"},{name:"--ts-locate-chip-ink",value:"#123B32"},{name:"--ts-locate-glass",value:"#FFFFFF@0.78"},
-      {name:"--ts-locate-glass-line",value:"#FFFFFF@0.95"},{name:"--ts-section-neutral",value:"#CFC8BC"},{name:"--ts-family-meta-glass",value:"#282621@0.7"},
-      {name:"--ts-family-about-glass",value:"#362614@0.7"},{name:"--ts-family-media-glass",value:"#1A2332@0.7"},
-      {name:"--ts-family-guides-glass",value:"#1A2A1D@0.7"},{name:"--ts-family-stories-glass",value:"#2C1C2D@0.7"},
-      {name:"--ts-family-ar-glass",value:"#182B27@0.7"},{name:"--ts-family-play-glass",value:"#351D17@0.7"},
-      {name:"--ts-family-visit-glass",value:"#241F30@0.7"},{name:"--ts-family-community-glass",value:"#332915@0.7"},
-      {name:"--ts-family-navigation-glass",value:"#262915@0.7"},{name:"--ts-glass-edge",value:"#FFFFFF@0.14"},{name:"--ts-glass-hi",value:"#FFFFFF@0.18"},
+      {name:"--ts-family-navigation-text",value:"#CEDD96"},{name:"--ts-sheet-open",value:"--ts-pal-glass-grey-900",proposed:"developer 2026-11-17, call 10"},{name:"--ts-locate-teal-hi",value:"--ts-pal-glass-green-300"},
+      {name:"--ts-locate-teal-lo",value:"--ts-pal-glass-teal-650"},{name:"--ts-locate-teal-rim",value:"--ts-pal-glass-green-300"},{name:"--ts-locate-green-hi",value:"--ts-pal-glass-olive-300"},
+      {name:"--ts-locate-green-lo",value:"--ts-pal-glass-green-600"},{name:"--ts-locate-green-rim",value:"--ts-pal-glass-olive-300"},{name:"--ts-locate-cyan-hi",value:"--ts-pal-glass-teal-250"},
+      {name:"--ts-locate-cyan-lo",value:"--ts-pal-glass-teal-600"},{name:"--ts-locate-cyan-rim",value:"--ts-pal-glass-teal-250"},{name:"--ts-locate-disc",value:"--ts-pal-glass-grey-50"},
+      {name:"--ts-locate-disc-edge",value:"--ts-pal-glass-grey-100"},{name:"--ts-locate-shadow",value:"#000000@0.5"},{name:"--ts-locate-halo",value:"#000000@0.8"},
+      {name:"--ts-locate-chip",value:"#FFFFFF@0.96"},{name:"--ts-locate-chip-ink",value:"--ts-pal-glass-teal-850"},{name:"--ts-locate-glass",value:"#FFFFFF@0.78"},
+      {name:"--ts-locate-glass-line",value:"#FFFFFF@0.95"},{name:"--ts-section-neutral",value:"#CFC8BC"},{name:"--ts-glass-edge",value:"#FFFFFF@0.14"},{name:"--ts-glass-hi",value:"#FFFFFF@0.18"},
       {name:"--ts-glass-shadow",value:"#000000@0.35"},{name:"--ts-correct",value:"#8FD19E"},{name:"--ts-wrong",value:"#F2A38F"},
       {name:"--ts-result-fill",value:"#F2B544@0.1"},{name:"--ts-video-letterbox",value:"#000000"},{name:"--ts-clear",value:"#000000@0"},
       {name:"--ts-family-about-light",value:"#E28C32@0.419607848"},{name:"--ts-family-about-light-2",value:"#F0C86E@0.298039228"},
@@ -381,76 +368,216 @@ D.theme={key:"default",defaultMode:"light",
       {name:"--ts-family-meta-sweep",value:"#CDC3AA@0.4509804"},{name:"--ts-family-navigation-light",value:"#96AF3C@0.419607848"},
       {name:"--ts-family-navigation-light-2",value:"#C8D778@0.298039228"},{name:"--ts-family-navigation-sweep",value:"#C8D778@0.4509804"},
       {name:"--ts-app-glass",value:"#1A1B1E@0.92",proposed:true,note:"W had 0.80: over a white pixel of the camera it composes, in linear light, to 3.6:1 under the ink; 0.92 keeps ink-2 at 4.9:1"},{name:"--ts-app-glass-edge",value:"#FFFFFF@0.14",proposed:true},
-      {name:"--ts-dot-ok",value:"#1E8E3E",proposed:true,awaiting:true,note:"round V1c: the AR button's status dot, 3:1 on its solid ring (--ts-dot-ring) over any picture; both modes (the light glass): found (4.0:1)"},{name:"--ts-dot-look",value:"#D86A00",proposed:true,awaiting:true,note:"looking or limited, orange (3.4:1)"},{name:"--ts-dot-lost",value:"#D93025",proposed:true,awaiting:true,note:"lost, red (4.6:1)"},{name:"--ts-dot-error",value:"#7A1C1C",proposed:true,awaiting:true,note:"the camera refused or an error, dark red (10:1)"},{name:"--ts-dot-off",value:"#757575",proposed:true,awaiting:true,note:"off, grey (4.4:1)"},{name:"--ts-dot-ring",value:"#FBFAF7",proposed:true,awaiting:true,note:"the dot's solid ring (the glass's colour, opaque)"},{name:"--ts-glass-over",value:"#1A1B1E@0.646",proposed:"developer 2026-12-04 (V1 D = A + B)",note:"the dark glass over pictures and the camera in dark mode (30 §3.5, B): Unity (linear) #1A1B1E@0.86, light ink 4.97:1 on every picture, shaded or sunlit"},{name:"--ts-glass-over-ink",value:"#F6F1E8",proposed:"developer 2026-12-04 (V1 D = A + B)",note:"its words and icons (one light ink)"},{name:"--ts-glass-over-edge",value:"#FFFFFF@0.16",proposed:"developer 2026-12-04 (V1 D = A + B)",note:"its thin light rim"},{name:"--ts-glass-read",value:"#1A1B1E@0.79",proposed:"developer 2026-12-04 (V1 D = A + B)",note:"the dark glass under words to read over the wall (the card on the wall); Unity (linear) 0.94"},{name:"--ts-glass-over-shadow",value:"#000000@0.45",proposed:"developer 2026-12-04 (V1 D = A + B)",note:"its soft shadow"},{name:"--ts-glass-over-on",value:"#14110D",proposed:"developer 2026-12-04 (V1 D = A + B)",note:"round V1d: the words on a piece filled with --ts-glass-over-ink (the chosen Screen ‖ Wall, the main button over a picture)"},
-      {name:"--ts-panel",value:"#1C1A17",proposed:true},{name:"--ts-tonal",value:"#3A3631",proposed:"developer 2026-11-17, call 15",note:"call 15 B16: one step over the grouped box (#302D28), so a tonal button in one keeps its edge"},{name:"--ts-notify",value:"#F2B8B5",proposed:true},
+      {name:"--ts-dot-ok",value:"#1E8E3E",proposed:true,awaiting:true,note:"round V1c: the AR button's status dot, 3:1 on its solid ring (--ts-dot-ring) over any picture; both modes (the light glass): found (4.0:1)"},{name:"--ts-dot-look",value:"#D86A00",proposed:true,awaiting:true,note:"looking or limited, orange (3.4:1)"},{name:"--ts-dot-lost",value:"#D93025",proposed:true,awaiting:true,note:"lost, red (4.6:1)"},{name:"--ts-dot-error",value:"#7A1C1C",proposed:true,awaiting:true,note:"the camera refused or an error, dark red (10:1)"},{name:"--ts-dot-off",value:"#757575",proposed:true,awaiting:true,note:"off, grey (4.4:1)"},{name:"--ts-dot-ring",value:"#FBFAF7",proposed:true,awaiting:true,note:"the dot's solid ring (the glass's colour, opaque)"},{name:"--ts-glass-over",value:"#1A1B1E@0.646",proposed:"developer 2026-12-04 (V1 D = A + B)",note:"the dark glass over pictures and the camera in dark mode (30 §3.5, B): Unity (linear) #1A1B1E@0.86, light ink 4.97:1 on every picture, shaded or sunlit"},{name:"--ts-glass-over-ink",value:"--ts-pal-glass-stone-50-b",proposed:"developer 2026-12-04 (V1 D = A + B)",note:"its words and icons (one light ink)"},{name:"--ts-glass-over-edge",value:"#FFFFFF@0.16",proposed:"developer 2026-12-04 (V1 D = A + B)",note:"its thin light rim"},{name:"--ts-glass-read",value:"#1A1B1E@0.79",proposed:"developer 2026-12-04 (V1 D = A + B)",note:"the dark glass under words to read over the wall (the card on the wall); Unity (linear) 0.94"},{name:"--ts-glass-over-shadow",value:"#000000@0.45",proposed:"developer 2026-12-04 (V1 D = A + B)",note:"its soft shadow"},{name:"--ts-glass-over-on",value:"--ts-pal-glass-stone-950",proposed:"developer 2026-12-04 (V1 D = A + B)",note:"round V1d: the words on a piece filled with --ts-glass-over-ink (the chosen Screen ‖ Wall, the main button over a picture)"},
+      {name:"--ts-panel",value:"--ts-pal-glass-grey-900",proposed:true},{name:"--ts-tonal",value:"#3A3631",proposed:"developer 2026-11-17, call 15",note:"call 15 B16: one step over the grouped box (#302D28), so a tonal button in one keeps its edge"},{name:"--ts-notify",value:"#F2B8B5",proposed:true},
       {name:"--ts-on-notify",value:"#3A0A08",proposed:true},{name:"--ts-action-button",value:"#1C1A17@0.94",proposed:true},
       {name:"--ts-tag",value:"#1C1A17@0.96",proposed:true},{name:"--ts-wall-label",value:"#0A0806@0.92",proposed:true},
-      {name:"--ts-wall-label-ink",value:"#FFFFFF",proposed:true},{name:"--ts-elevation-3",value:"#000000@0",proposed:true},
-      {name:"--ts-outline",value:"#F6F1E8",proposed:true},{name:"--ts-shadow-hard",value:"#000000@0",proposed:true},
+      {name:"--ts-wall-label-ink",value:"--ts-pal-glass-grey-50",proposed:true},{name:"--ts-elevation-3",value:"#000000@0",proposed:true},
+      {name:"--ts-outline",value:"--ts-pal-glass-stone-50-b",proposed:true},{name:"--ts-shadow-hard",value:"#000000@0",proposed:true},
       {name:"--ts-highlight",value:"#F2B544@0.1",proposed:"developer 2026-11-17, call 15",note:"call 15 B26: 10 %, so the words read on it keep 7:1 on the sheet, a card and Playful's navy cards"},
       {name:"--ts-aurora-light",value:"#8B5CF6@0.2",proposed:"developer 2026-11-17, call 15",note:"call 15 B27: capped at 20 % (the secondary words 7:1 where it peaks)"},
       {name:"--ts-aurora-light-2",value:"#38BDF8@0.09",proposed:"developer 2026-11-17, call 15",note:"call 15 B28: capped at 9 %"},
       {name:"--ts-picture-dim",value:"#000000@0.08",proposed:true,note:"call 17 F27"},
-      {name:"--ts-wall-mark",value:"#F2B544",proposed:true},
+      {name:"--ts-wall-mark",value:"--ts-pal-glass-orange-400",proposed:true},
       {name:"--ts-correct-fill",value:"#8FD19E@0.1",proposed:true,note:"dark at 10 %: at 14 % the ink over a card fell to 6.6:1 (Premium) and 6.3:1 (Playful)"},{name:"--ts-wrong-fill",value:"#F2A38F@0.12",proposed:true},
-      {name:"--ts-on-media-fill",value:"#FFFFFF",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",note:"R1 §2.3: the one filled pill on a picture is white",unity:"ThemeAsset colour role"},
-      {name:"--ts-on-media-fill-ink",value:"#14110D",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",unity:"ThemeAsset colour role"},
+      {name:"--ts-on-media-fill",value:"--ts-pal-glass-grey-50",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",note:"R1 §2.3: the one filled pill on a picture is white",unity:"ThemeAsset colour role"},
+      {name:"--ts-on-media-fill-ink",value:"--ts-pal-glass-stone-950",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",unity:"ThemeAsset colour role"},
       {name:"--ts-outline-on-media",value:"#FFFFFF@0.7",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",note:"a ghost outline on a picture",unity:"ThemeAsset colour role"},
       {name:"--ts-rim-on-media",value:"#FFFFFF@0.24",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",note:"the 1 px light rim of a bleed card",unity:"ThemeAsset colour role"},
-      {name:"--ts-chip-glass-media",value:"#0A0806@0.55",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",note:"a glass disc or chip on a picture (dark glass, white glyph)",unity:"ThemeAsset colour role"},
       {name:"--ts-scrim-tint",value:"#0A0806",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",note:"the scrim's colour when the picture's record names none (a record's scrimTint wins)",unity:"TsMaskedImage _ScrimTint; MediaRecord.scrimTint"},
       {name:"--ts-label-shadow",value:"#14110D@0.28",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",note:"the soft contact shadow of a world label or panel on the wall",unity:"ContactShadow sprite tint"},
       {name:"--ts-role-story",value:"#1C1A17@0.94",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",note:"the story action's face (Button colours: Accent = the action button's ground)",unity:"ThemeAsset colour role; ButtonView role class"},
       {name:"--ts-role-story-lip",value:"#000000@0",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",unity:"ButtonView lip tint"},
-      {name:"--ts-role-story-ink",value:"#F6F1E8",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",unity:"ButtonView glyph tint"},
+      {name:"--ts-role-story-ink",value:"--ts-pal-glass-stone-50-b",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",unity:"ButtonView glyph tint"},
       {name:"--ts-role-guide",value:"#1C1A17@0.94",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",note:"the guide action's face (Button colours: Accent = the action button's ground)",unity:"ThemeAsset colour role; ButtonView role class"},
       {name:"--ts-role-guide-lip",value:"#000000@0",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",unity:"ButtonView lip tint"},
-      {name:"--ts-role-guide-ink",value:"#F6F1E8",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",unity:"ButtonView glyph tint"},
+      {name:"--ts-role-guide-ink",value:"--ts-pal-glass-stone-50-b",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",unity:"ButtonView glyph tint"},
       {name:"--ts-role-save",value:"#1C1A17@0.94",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",note:"the save action's face (Button colours: Accent = the action button's ground)",unity:"ThemeAsset colour role; ButtonView role class"},
       {name:"--ts-role-save-lip",value:"#000000@0",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",unity:"ButtonView lip tint"},
-      {name:"--ts-role-save-ink",value:"#F6F1E8",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",unity:"ButtonView glyph tint"},
+      {name:"--ts-role-save-ink",value:"--ts-pal-glass-stone-50-b",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",unity:"ButtonView glyph tint"},
       {name:"--ts-role-media",value:"#1C1A17@0.94",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",note:"the media action's face (Button colours: Accent = the action button's ground)",unity:"ThemeAsset colour role; ButtonView role class"},
       {name:"--ts-role-media-lip",value:"#000000@0",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",unity:"ButtonView lip tint"},
-      {name:"--ts-role-media-ink",value:"#F6F1E8",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",unity:"ButtonView glyph tint"},
+      {name:"--ts-role-media-ink",value:"--ts-pal-glass-stone-50-b",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",unity:"ButtonView glyph tint"},
       {name:"--ts-role-play",value:"#1C1A17@0.94",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",note:"the play action's face (Button colours: Accent = the action button's ground)",unity:"ThemeAsset colour role; ButtonView role class"},
       {name:"--ts-role-play-lip",value:"#000000@0",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",unity:"ButtonView lip tint"},
-      {name:"--ts-role-play-ink",value:"#F6F1E8",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",unity:"ButtonView glyph tint"},
-      {name:"--ts-system-bg",value:"#F6F1E8",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",note:"an app-state notice's solid ground (offline, back online, the flat wall, the wall out of view, the pack offer)",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
-      {name:"--ts-system-ink",value:"#14110D",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",note:"its words",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
-      {name:"--ts-system-ink-2",value:"#3D362D",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",note:"its second line",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
-      {name:"--ts-system-info",value:"#1E3A8A",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",note:"the tone of a notice that informs (the flat wall, the wall out of view, the pack offer): its edge and icon, 3:1 on its ground",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
-      {name:"--ts-system-warn",value:"#A35400",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",note:"the tone of a notice that warns (offline, slow network)",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
-      {name:"--ts-system-ok",value:"#2E7D32",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",note:"the tone of a notice that confirms (back online)",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
+      {name:"--ts-role-play-ink",value:"--ts-pal-glass-stone-50-b",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",unity:"ButtonView glyph tint"},
+      {name:"--ts-system-bg",value:"--ts-pal-glass-stone-50-b",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",note:"an app-state notice's solid ground (offline, back online, the flat wall, the wall out of view, the pack offer)",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
+      {name:"--ts-system-ink",value:"--ts-pal-glass-stone-950",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",note:"its words",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
+      {name:"--ts-system-ink-2",value:"--ts-pal-glass-stone-800",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",note:"its second line",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
+      {name:"--ts-system-info",value:"--ts-pal-glass-blue-650",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",note:"the tone of a notice that informs (the flat wall, the wall out of view, the pack offer): its edge and icon, 3:1 on its ground",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
+      {name:"--ts-system-warn",value:"--ts-pal-glass-orange-700",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",note:"the tone of a notice that warns (offline, slow network)",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
+      {name:"--ts-system-ok",value:"--ts-pal-glass-green-650",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",note:"the tone of a notice that confirms (back online)",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
       {name:"--ts-positive",value:"#7FCB93",proposed:"round L3g (the consent's Yes: the developer 2026-12-03, green and on the right)",note:"a yes that agrees (the consent's Yes): its fill; never the view's one accent action, and never bigger than its No",unity:"ThemeAsset colour role; ButtonView ts-btn--positive"},
       {name:"--ts-on-positive",value:"#0E1A12",proposed:"round L3g (the consent's Yes: the developer 2026-12-03, green and on the right)",note:"its words, 4.5:1 on --ts-positive",unity:"ButtonView ts-btn--positive label"},
       {name:"--ts-ontap-face",value:"#15130F",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-      {name:"--ts-ontap-ink",value:"#FFFFFF",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+      {name:"--ts-ontap-ink",value:"--ts-pal-glass-grey-50",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
       {name:"--ts-ontap-ink-2",value:"#DDD5C7",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
       {name:"--ts-ontap-eye",value:"#E2C27A",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-      {name:"--ts-ontap-gold",value:"#E2C27A@0.45",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-      {name:"--ts-ontap-line",value:"#FFFFFF",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+      {name:"--ts-mat-brass-gold",value:"#E2C27A@0.45",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+      {name:"--ts-ontap-line",value:"--ts-pal-glass-grey-50",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
       {name:"--ts-ontap-halo",value:"#14110D@0.8",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-      {name:"--ts-ontap-balloon",value:"#2E2A24",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-      {name:"--ts-ontap-balloon-2",value:"#15130F",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-      {name:"--ts-ontap-wood",value:"#6A3F1F",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-      {name:"--ts-ontap-wood-2",value:"#53301A",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-      {name:"--ts-ontap-wood-edge",value:"#2A170A",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-      {name:"--ts-ontap-wood-ink",value:"#FFF0D6",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-      {name:"--ts-ontap-wood-ink-2",value:"#F1DFC3",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-      {name:"--ts-ontap-wood-eye",value:"#F6C552",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-      {name:"--ts-ontap-note",value:"#26332D",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-      {name:"--ts-ontap-note-ink",value:"#F6F2E6",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-      {name:"--ts-ontap-note-ink-2",value:"#E3E0D3",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-      {name:"--ts-ontap-note-eye",value:"#F6C552",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-      {name:"--ts-ontap-note-frame",value:"#6B4A2A",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-      {name:"--ts-ontap-tape",value:"#F6DC8C@0.7",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-      {name:"--ts-ontap-brass",value:"#E7CF8A",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-      {name:"--ts-ontap-brass-2",value:"#A07A2C",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+      {name:"--ts-mat-balloon",value:"#2E2A24",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+      {name:"--ts-mat-balloon-2",value:"#15130F",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+      {name:"--ts-mat-wood",value:"#6A3F1F",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+      {name:"--ts-mat-wood-2",value:"#53301A",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+      {name:"--ts-mat-wood-edge",value:"#2A170A",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+      {name:"--ts-mat-wood-ink",value:"#FFF0D6",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+      {name:"--ts-mat-wood-ink-2",value:"#F1DFC3",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+      {name:"--ts-mat-wood-eye",value:"#F6C552",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+      {name:"--ts-mat-paper",value:"#26332D",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+      {name:"--ts-mat-paper-ink",value:"#F6F2E6",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+      {name:"--ts-mat-paper-ink-2",value:"#E3E0D3",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+      {name:"--ts-mat-paper-eye",value:"#F6C552",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+      {name:"--ts-mat-paper-frame",value:"#6B4A2A",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+      {name:"--ts-mat-paper-tape",value:"#F6DC8C@0.7",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+      {name:"--ts-mat-brass",value:"#E7CF8A",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+      {name:"--ts-mat-brass-2",value:"#A07A2C",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
       {name:"--ts-ontap-disc-rim",value:"#FFFFFF@0.3",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"}],
     lengths:[
       {name:"--ts-rim-band",value:"1px"}],
     numbers:[
       {name:"--ts-rim-sweep-arc",value:40},{name:"--ts-app-glass-blur",value:24,proposed:true}]}}],
+ styles:[
+  /* a style's own option of each knob (own): what an empty cell of a Theme using the style shows, never over a cell (call 37 b) */
+  {key:"glass",name:"Glass",
+   /* its reference palette (V7a): the named colours its roles point to (D.theme.modes for Glass, the base); a role with an alpha or a
+      one-off colour keeps its value. Unity: ThemeAsset palette tokens, the roles through ThemeToken.role */
+   palette:[
+    {name:"--ts-pal-glass-blue-650",value:"#1E3A8A"},
+    {name:"--ts-pal-glass-stone-50",value:"#FFFBF0"},
+    {name:"--ts-pal-glass-green-300",value:"#7FE3C4"},
+    {name:"--ts-pal-glass-green-600",value:"#3F9E2C"},
+    {name:"--ts-pal-glass-green-650",value:"#2E7D32"},
+    {name:"--ts-pal-glass-grey-100",value:"#E7ECE9"},
+    {name:"--ts-pal-glass-grey-50",value:"#FFFFFF"},
+    {name:"--ts-pal-glass-grey-950",value:"#05070B"},
+    {name:"--ts-pal-glass-olive-300",value:"#B8EF7A"},
+    {name:"--ts-pal-glass-stone-100",value:"#F1E9DA"},
+    {name:"--ts-pal-glass-orange-400",value:"#F2B544"},
+    {name:"--ts-pal-glass-orange-350",value:"#FFB547"},
+    {name:"--ts-pal-glass-orange-700",value:"#A35400"},
+    {name:"--ts-pal-glass-stone-800",value:"#3D362D"},
+    {name:"--ts-pal-glass-stone-50-b",value:"#F6F1E8"},
+    {name:"--ts-pal-glass-stone-50-c",value:"#F4F0E8"},
+    {name:"--ts-pal-glass-stone-300",value:"#BDB6AA"},
+    {name:"--ts-pal-glass-grey-50-b",value:"#F8F6F2"},
+    {name:"--ts-pal-glass-stone-950",value:"#14110D"},
+    {name:"--ts-pal-glass-grey-900",value:"#1C1A17"},
+    {name:"--ts-pal-glass-teal-250",value:"#8BE4FF"},
+    {name:"--ts-pal-glass-teal-200",value:"#9BEBFF"},
+    {name:"--ts-pal-glass-teal-600",value:"#0A84B8"},
+    {name:"--ts-pal-glass-teal-650",value:"#0E9A7C"},
+    {name:"--ts-pal-glass-teal-850",value:"#123B32"}],proposed:true,note:"the Premium default: the base, the theme as Unity has it (Unity today: the style knob's premium option)",
+   own:{accent:"heritage",roundness:"soft",density:"comfortable",motion:"follow",edges:"clear",shadows:"standard",focus:"accent",depth:"layered",voice:"editorial",motif:"arch",buttons:"accent",wobble:"neat"},
+   /* round L1b (R1 §4): Premium never overshoots: its emphasis, wobble and landing curves are the emphasized decelerate */
+   shared:{
+     easings:[
+       {name:"--ts-ease-emphasis",value:"ease-out-circ"},{name:"--ts-ease-wobble",value:"ease-out-circ"},{name:"--ts-ease-land",value:"ease-out-circ"}]},
+   modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
+  {key:"balloons",name:"Balloons",
+   palette:[
+    {name:"--ts-pal-balloons-blue-700",value:"#263070"},
+    {name:"--ts-pal-balloons-blue-750",value:"#1B2A6B"},
+    {name:"--ts-pal-balloons-blue-700-b",value:"#3B3272"},
+    {name:"--ts-pal-balloons-blue-650",value:"#2E3B78"},
+    {name:"--ts-pal-balloons-blue-750-b",value:"#1D2766"},
+    {name:"--ts-pal-balloons-blue-800",value:"#1B1446"},
+    {name:"--ts-pal-balloons-blue-800-b",value:"#182050"},
+    {name:"--ts-pal-balloons-blue-750-c",value:"#0E2466"},
+    {name:"--ts-pal-balloons-slate-900",value:"#060A22"},
+    {name:"--ts-pal-balloons-stone-50",value:"#F7F2E7"},
+    {name:"--ts-pal-balloons-stone-50-b",value:"#FFF8E1"},
+    {name:"--ts-pal-balloons-gold-200",value:"#FBE1A0"},
+    {name:"--ts-pal-balloons-gold-350",value:"#F6C552"},
+    {name:"--ts-pal-balloons-stone-50-c",value:"#FFFDF3"},
+    {name:"--ts-pal-balloons-stone-50-d",value:"#FFFDF8"},
+    {name:"--ts-pal-balloons-grey-50",value:"#FFFFFF"},
+    {name:"--ts-pal-balloons-slate-100",value:"#DCD6F5"},
+    {name:"--ts-pal-balloons-orange-200",value:"#EED3A6"},
+    {name:"--ts-pal-balloons-orange-300",value:"#DDB680"},
+    {name:"--ts-pal-balloons-stone-50-e",value:"#FFF8EC"},
+    {name:"--ts-pal-balloons-stone-50-f",value:"#FFF9EE"},
+    {name:"--ts-pal-balloons-orange-600",value:"#A8431A"},
+    {name:"--ts-pal-balloons-orange-750",value:"#5A3519"},
+    {name:"--ts-pal-balloons-orange-800",value:"#4E3118"},
+    {name:"--ts-pal-balloons-orange-850",value:"#3B230F"}],proposed:true,note:"the Playful default (Unity today: the style knob's playful option); V7d restyles it. W's Playful: text x1.0625 (precomputed), a 2 pt outline, hard shadows, rounded titles",
+   shared:{
+     numbers:[{name:"--ts-app-glass-blur",value:0,note:"V7a: the Glass knob's Solid, this style's own pick, folded in"}],
+     lengths:[
+       {name:"--ts-size-body",value:"17px"},{name:"--ts-size-body-open",value:"18px"},{name:"--ts-size-title",value:"25.5px"},
+       {name:"--ts-size-caption",value:"15px"},{name:"--ts-size-lede",value:"20px"},{name:"--ts-size-heading",value:"21px"},
+       {name:"--ts-size-hero",value:"42.5px"},{name:"--ts-size-hero-narrow",value:"36px"},{name:"--ts-size-dropcap",value:"51px"},
+       {name:"--ts-size-quote",value:"23.5px"},{name:"--ts-size-display",value:"30px"},{name:"--ts-size-chip",value:"16px"},
+       {name:"--ts-size-eyebrow",value:"14px"},{name:"--ts-size-title-large",value:"34px"},{name:"--ts-size-stat",value:"36px"},{name:"--ts-size-ornament",value:"68px"},{name:"--ts-outline-width",value:"2px"},
+       {name:"--ts-icon-stroke",value:"3px",proposed:"developer 2026-11-17, call 15",note:"call 15 B8: Playful's heavier line over Unity's 2px"},
+       {name:"--ts-size-display-xl",value:"56px"},{name:"--ts-size-panel-title",value:"27.5px"},{name:"--ts-icon-button-main",value:"56px"},{name:"--ts-lip-s",value:"3px"},{name:"--ts-lip-m",value:"4px"},{name:"--ts-lip-l",value:"6px"}]},
+   modes:[{key:"light",tokens:{
+     colours:[
+       {name:"--ts-bg",value:"--ts-pal-balloons-stone-50"},{name:"--ts-sheet-open",value:"--ts-pal-balloons-stone-50-e"},{name:"--ts-panel",value:"--ts-pal-balloons-stone-50-e"},{name:"--ts-ink",value:"--ts-pal-balloons-blue-800"},
+       {name:"--ts-ink-2",value:"--ts-pal-balloons-blue-700-b"},{name:"--ts-app-glass",value:"#FFF8EC@0.96"},{name:"--ts-app-glass-edge",value:"--ts-pal-balloons-blue-800"},
+       {name:"--ts-dot-ring",value:"--ts-pal-balloons-stone-50-e",proposed:true,awaiting:true,note:"round V1c: Playful's dot ring (its sticker's cream)"},{name:"--ts-glass-over",value:"#FFF8EC@0.86",proposed:true,awaiting:true,note:"round V1b: Playful's sticker over pictures (cream, its outline), both modes"},{name:"--ts-glass-over-ink",value:"--ts-pal-balloons-blue-800",proposed:true,awaiting:true},{name:"--ts-glass-read",value:"#FFF8EC@0.96",proposed:true,awaiting:true},{name:"--ts-glass-over-edge",value:"--ts-pal-balloons-blue-800",proposed:true,awaiting:true},{name:"--ts-glass-over-shadow",value:"--ts-pal-balloons-blue-800",proposed:"developer 2026-12-04 (V1 D = A + B)",note:"the hard shadow"},{name:"--ts-glass-over-on",value:"--ts-pal-balloons-grey-50",proposed:"developer 2026-12-04 (V1 D = A + B)",note:"round V1d: the words on a piece filled with --ts-glass-over-ink (the chosen Screen ‖ Wall, the main button over a picture)"},
+       {name:"--ts-tonal",value:"--ts-pal-balloons-stone-50-d"},{name:"--ts-outline",value:"--ts-pal-balloons-blue-800"},{name:"--ts-shadow-hard",value:"--ts-pal-balloons-blue-750-c"},
+       {name:"--ts-wall-label",value:"#FFFFFF@0.96"},{name:"--ts-wall-label-ink",value:"--ts-pal-balloons-blue-800"},
+       {name:"--ts-ontap-face",value:"--ts-pal-balloons-stone-50-f",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+       {name:"--ts-ontap-ink",value:"--ts-pal-balloons-blue-750",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+       {name:"--ts-ontap-ink-2",value:"--ts-pal-balloons-blue-650",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+       {name:"--ts-ontap-eye",value:"--ts-pal-balloons-orange-600",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+       {name:"--ts-mat-brass-gold",value:"#1B2A6B@0.35",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+       {name:"--ts-ontap-line",value:"--ts-pal-balloons-blue-750",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+       {name:"--ts-ontap-halo",value:"--ts-pal-balloons-stone-50-f",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+       {name:"--ts-mat-balloon",value:"--ts-pal-balloons-stone-50-b",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+       {name:"--ts-mat-balloon-2",value:"--ts-pal-balloons-gold-200",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+       {name:"--ts-mat-wood",value:"--ts-pal-balloons-orange-200",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+       {name:"--ts-mat-wood-2",value:"--ts-pal-balloons-orange-300",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+       {name:"--ts-mat-wood-edge",value:"--ts-pal-balloons-orange-750",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+       {name:"--ts-mat-wood-ink",value:"--ts-pal-balloons-orange-850",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+       {name:"--ts-mat-wood-ink-2",value:"--ts-pal-balloons-orange-800",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+       {name:"--ts-mat-wood-eye",value:"#6E330D",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+       {name:"--ts-mat-paper",value:"--ts-pal-balloons-stone-50-c",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+       {name:"--ts-mat-paper-ink",value:"--ts-pal-balloons-blue-750",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+       {name:"--ts-mat-paper-ink-2",value:"--ts-pal-balloons-blue-650",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+       {name:"--ts-mat-paper-eye",value:"--ts-pal-balloons-orange-600",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+       {name:"--ts-mat-paper-frame",value:"--ts-pal-balloons-stone-50-c",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+       {name:"--ts-mat-paper-tape",value:"#F6DC8C@0.78",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+       {name:"--ts-mat-brass",value:"#F1DC9C",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+       {name:"--ts-mat-brass-2",value:"#8A6420",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+       {name:"--ts-ontap-disc-rim",value:"#000000@0",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+       {name:"--ts-system-bg",value:"--ts-pal-balloons-blue-800"},{name:"--ts-system-ink",value:"--ts-pal-balloons-stone-50-e"},{name:"--ts-system-ink-2",value:"--ts-pal-balloons-slate-100"},{name:"--ts-system-info",value:"#AFC0FF"},{name:"--ts-system-warn",value:"#FFB45C"},{name:"--ts-system-ok",value:"#8FD99A"},{name:"--ts-positive",value:"#1E7D45"},{name:"--ts-on-positive",value:"--ts-pal-balloons-grey-50"}]}},{key:"dark",tokens:{
+     colours:[
+       {name:"--ts-bg",value:"#10173A"},{name:"--ts-surface",value:"--ts-pal-balloons-blue-700",proposed:"developer 2026-11-17, call 10"},{name:"--ts-surface-2",value:"--ts-pal-balloons-blue-700",proposed:"developer 2026-11-17, call 10"},{name:"--ts-bar",value:"--ts-pal-balloons-blue-700",proposed:"developer 2026-11-17, call 10"},
+       {name:"--ts-sheet-open",value:"--ts-pal-balloons-blue-800-b",proposed:"developer 2026-11-17, call 10"},{name:"--ts-panel",value:"--ts-pal-balloons-blue-800-b",proposed:"developer 2026-11-17, call 10"},{name:"--ts-ink",value:"--ts-pal-balloons-stone-50-e"},{name:"--ts-ink-2",value:"--ts-pal-balloons-slate-100"},
+       {name:"--ts-app-glass",value:"#182050@0.97",proposed:"developer 2026-11-17, call 10"},{name:"--ts-app-glass-edge",value:"--ts-pal-balloons-slate-900",proposed:"developer 2026-11-17, call 10"},
+       {name:"--ts-dot-ring",value:"--ts-pal-balloons-stone-50-e",proposed:true,awaiting:true,note:"round V1c: Playful's dot ring (its sticker's cream)"},{name:"--ts-glass-over",value:"#182050@0.658",proposed:"developer 2026-12-04 (V1 D = A + B)",note:"Playful's dark glass over pictures and the camera in dark mode (B): Unity (linear) #182050@0.86, its navy outline"},{name:"--ts-glass-over-ink",value:"--ts-pal-balloons-stone-50-e",proposed:"developer 2026-12-04 (V1 D = A + B)"},{name:"--ts-glass-read",value:"#182050@0.802",proposed:"developer 2026-12-04 (V1 D = A + B)",note:"Unity (linear) 0.94"},{name:"--ts-glass-over-edge",value:"--ts-pal-balloons-slate-900",proposed:"developer 2026-12-04 (V1 D = A + B)"},{name:"--ts-glass-over-shadow",value:"--ts-pal-balloons-slate-900",proposed:"developer 2026-12-04 (V1 D = A + B)",note:"the hard shadow"},{name:"--ts-glass-over-on",value:"--ts-pal-balloons-blue-800",proposed:"developer 2026-12-04 (V1 D = A + B)",note:"round V1d: the words on a piece filled with --ts-glass-over-ink (the chosen Screen ‖ Wall, the main button over a picture)"},{name:"--ts-tonal",value:"--ts-pal-balloons-blue-700"},
+       {name:"--ts-outline",value:"--ts-pal-balloons-slate-900",proposed:"developer 2026-11-17, call 10"},{name:"--ts-shadow-hard",value:"--ts-pal-balloons-slate-900"},{name:"--ts-action-button",value:"--ts-pal-balloons-blue-700",proposed:"developer 2026-11-17, call 10"},
+       {name:"--ts-tag",value:"--ts-pal-balloons-blue-700",proposed:"developer 2026-11-17, call 10"},{name:"--ts-wall-label",value:"#10173A@0.94",proposed:"developer 2026-11-17, call 10"},{name:"--ts-wall-label-ink",value:"--ts-pal-balloons-grey-50"},
+       {name:"--ts-ontap-face",value:"--ts-pal-balloons-blue-750-b",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+       {name:"--ts-ontap-ink",value:"#FFF4DC",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+       {name:"--ts-ontap-ink-2",value:"#E4DEF5",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+       {name:"--ts-ontap-eye",value:"--ts-pal-balloons-gold-350",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+       {name:"--ts-mat-brass-gold",value:"#F6C552@0.45",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+       {name:"--ts-ontap-line",value:"#FFE3A3",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+       {name:"--ts-ontap-halo",value:"#070B2B",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+       {name:"--ts-mat-balloon",value:"#34449F",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+       {name:"--ts-mat-balloon-2",value:"--ts-pal-balloons-blue-750-b",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+       {name:"--ts-mat-wood",value:"#6A3F1F",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+       {name:"--ts-mat-wood-2",value:"#53301A",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+       {name:"--ts-mat-wood-edge",value:"#2A170A",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+       {name:"--ts-mat-wood-ink",value:"#FFF0D6",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+       {name:"--ts-mat-wood-ink-2",value:"#F1DFC3",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+       {name:"--ts-mat-wood-eye",value:"--ts-pal-balloons-gold-350",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+       {name:"--ts-mat-paper",value:"#26332D",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+       {name:"--ts-mat-paper-ink",value:"#F6F2E6",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+       {name:"--ts-mat-paper-ink-2",value:"#E3E0D3",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+       {name:"--ts-mat-paper-eye",value:"--ts-pal-balloons-gold-350",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+       {name:"--ts-mat-paper-frame",value:"#6B4A2A",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+       {name:"--ts-mat-paper-tape",value:"#F6DC8C@0.7",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+       {name:"--ts-mat-brass",value:"#E7CF8A",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+       {name:"--ts-mat-brass-2",value:"#A07A2C",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+       {name:"--ts-ontap-disc-rim",value:"#000000@0",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
+       {name:"--ts-system-bg",value:"--ts-pal-balloons-stone-50-e"},{name:"--ts-system-ink",value:"--ts-pal-balloons-blue-800"},{name:"--ts-system-ink-2",value:"--ts-pal-balloons-blue-700-b"},{name:"--ts-system-info",value:"#2546C8"},{name:"--ts-system-warn",value:"#A35400"},{name:"--ts-system-ok",value:"#2E7D32"},{name:"--ts-positive",value:"#6FDB98"},{name:"--ts-on-positive",value:"#0F2418"}]}}],type:{"displayFont": "fredoka_semibold"},
+   own:{accent:"cobalt",roundness:"round",density:"comfortable",motion:"follow",edges:"clear",shadows:"standard",focus:"accent",depth:"flat",voice:"quiet",motif:"soft",buttons:"soft",wobble:"sketchy"},
+   /* (the component options' Playful values are the options' own Playful cells: src/components/, an option's def by style) */
+   }],
  knobs:[
   {knob:"accent",option:"heritage",
    shared:{},
@@ -487,91 +614,6 @@ D.theme={key:"default",defaultMode:"light",
        {name:"--ts-accent",value:"#2638B8"},{name:"--ts-accent-text",value:"#2638B8"},{name:"--ts-on-accent",value:"#FFFFFF"}]}},{key:"dark",tokens:{
      colours:[
        {name:"--ts-accent",value:"#FFC83D"},{name:"--ts-accent-text",value:"#FFC83D"},{name:"--ts-on-accent",value:"#1B1446"}]}}]},
-  /* a style's own option of each knob (own): what that style's new cell takes and its empty cell shows, never over a cell (call 37 b) */
-  {knob:"style",option:"premium",proposed:true,note:"the base: the theme as Unity has it",
-   own:{accent:"heritage",roundness:"soft",density:"comfortable",glass:"blur",motion:"follow",edges:"clear",cards:"medium",shadows:"standard",focus:"accent",depth:"layered",voice:"editorial",motif:"arch",buttons:"accent",wobble:"neat"},
-   /* round L1b (R1 §4): Premium never overshoots: its emphasis, wobble and landing curves are the emphasized decelerate */
-   shared:{
-     easings:[
-       {name:"--ts-ease-emphasis",value:"ease-out-circ"},{name:"--ts-ease-wobble",value:"ease-out-circ"},{name:"--ts-ease-land",value:"ease-out-circ"}]},
-   modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
-  {knob:"style",option:"playful",proposed:true,note:"W's Playful: text x1.0625 (precomputed), a 2 pt outline, hard shadows, rounded titles",
-   shared:{
-     lengths:[
-       {name:"--ts-size-body",value:"17px"},{name:"--ts-size-body-open",value:"18px"},{name:"--ts-size-title",value:"25.5px"},
-       {name:"--ts-size-caption",value:"15px"},{name:"--ts-size-lede",value:"20px"},{name:"--ts-size-heading",value:"21px"},
-       {name:"--ts-size-hero",value:"42.5px"},{name:"--ts-size-hero-narrow",value:"36px"},{name:"--ts-size-dropcap",value:"51px"},
-       {name:"--ts-size-quote",value:"23.5px"},{name:"--ts-size-display",value:"30px"},{name:"--ts-size-chip",value:"16px"},
-       {name:"--ts-size-eyebrow",value:"14px"},{name:"--ts-size-title-large",value:"34px"},{name:"--ts-size-stat",value:"36px"},{name:"--ts-size-ornament",value:"68px"},{name:"--ts-outline-width",value:"2px"},
-       {name:"--ts-icon-stroke",value:"3px",proposed:"developer 2026-11-17, call 15",note:"call 15 B8: Playful's heavier line over Unity's 2px"},
-       {name:"--ts-size-display-xl",value:"56px"},{name:"--ts-size-panel-title",value:"27.5px"},{name:"--ts-icon-button-main",value:"56px"},{name:"--ts-lip-s",value:"3px"},{name:"--ts-lip-m",value:"4px"},{name:"--ts-lip-l",value:"6px"}]},
-   modes:[{key:"light",tokens:{
-     colours:[
-       {name:"--ts-bg",value:"#F7F2E7"},{name:"--ts-sheet-open",value:"#FFF8EC"},{name:"--ts-panel",value:"#FFF8EC"},{name:"--ts-ink",value:"#1B1446"},
-       {name:"--ts-ink-2",value:"#3B3272"},{name:"--ts-app-glass",value:"#FFF8EC@0.96"},{name:"--ts-app-glass-edge",value:"#1B1446"},
-       {name:"--ts-dot-ring",value:"#FFF8EC",proposed:true,awaiting:true,note:"round V1c: Playful's dot ring (its sticker's cream)"},{name:"--ts-glass-over",value:"#FFF8EC@0.86",proposed:true,awaiting:true,note:"round V1b: Playful's sticker over pictures (cream, its outline), both modes"},{name:"--ts-glass-over-ink",value:"#1B1446",proposed:true,awaiting:true},{name:"--ts-glass-read",value:"#FFF8EC@0.96",proposed:true,awaiting:true},{name:"--ts-glass-over-edge",value:"#1B1446",proposed:true,awaiting:true},{name:"--ts-glass-over-shadow",value:"#1B1446",proposed:"developer 2026-12-04 (V1 D = A + B)",note:"the hard shadow"},{name:"--ts-glass-over-on",value:"#FFFFFF",proposed:"developer 2026-12-04 (V1 D = A + B)",note:"round V1d: the words on a piece filled with --ts-glass-over-ink (the chosen Screen ‖ Wall, the main button over a picture)"},
-       {name:"--ts-tonal",value:"#FFFDF8"},{name:"--ts-outline",value:"#1B1446"},{name:"--ts-shadow-hard",value:"#0E2466"},
-       {name:"--ts-wall-label",value:"#FFFFFF@0.96"},{name:"--ts-wall-label-ink",value:"#1B1446"},
-       {name:"--ts-ontap-face",value:"#FFF9EE",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-       {name:"--ts-ontap-ink",value:"#1B2A6B",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-       {name:"--ts-ontap-ink-2",value:"#2E3B78",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-       {name:"--ts-ontap-eye",value:"#A8431A",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-       {name:"--ts-ontap-gold",value:"#1B2A6B@0.35",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-       {name:"--ts-ontap-line",value:"#1B2A6B",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-       {name:"--ts-ontap-halo",value:"#FFF9EE",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-       {name:"--ts-ontap-balloon",value:"#FFF8E1",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-       {name:"--ts-ontap-balloon-2",value:"#FBE1A0",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-       {name:"--ts-ontap-wood",value:"#EED3A6",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-       {name:"--ts-ontap-wood-2",value:"#DDB680",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-       {name:"--ts-ontap-wood-edge",value:"#5A3519",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-       {name:"--ts-ontap-wood-ink",value:"#3B230F",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-       {name:"--ts-ontap-wood-ink-2",value:"#4E3118",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-       {name:"--ts-ontap-wood-eye",value:"#6E330D",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-       {name:"--ts-ontap-note",value:"#FFFDF3",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-       {name:"--ts-ontap-note-ink",value:"#1B2A6B",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-       {name:"--ts-ontap-note-ink-2",value:"#2E3B78",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-       {name:"--ts-ontap-note-eye",value:"#A8431A",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-       {name:"--ts-ontap-note-frame",value:"#FFFDF3",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-       {name:"--ts-ontap-tape",value:"#F6DC8C@0.78",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-       {name:"--ts-ontap-brass",value:"#F1DC9C",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-       {name:"--ts-ontap-brass-2",value:"#8A6420",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-       {name:"--ts-ontap-disc-rim",value:"#000000@0",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-       {name:"--ts-system-bg",value:"#1B1446"},{name:"--ts-system-ink",value:"#FFF8EC"},{name:"--ts-system-ink-2",value:"#DCD6F5"},{name:"--ts-system-info",value:"#AFC0FF"},{name:"--ts-system-warn",value:"#FFB45C"},{name:"--ts-system-ok",value:"#8FD99A"},{name:"--ts-positive",value:"#1E7D45"},{name:"--ts-on-positive",value:"#FFFFFF"}]}},{key:"dark",tokens:{
-     colours:[
-       {name:"--ts-bg",value:"#10173A"},{name:"--ts-surface",value:"#263070",proposed:"developer 2026-11-17, call 10"},{name:"--ts-surface-2",value:"#263070",proposed:"developer 2026-11-17, call 10"},{name:"--ts-bar",value:"#263070",proposed:"developer 2026-11-17, call 10"},
-       {name:"--ts-sheet-open",value:"#182050",proposed:"developer 2026-11-17, call 10"},{name:"--ts-panel",value:"#182050",proposed:"developer 2026-11-17, call 10"},{name:"--ts-ink",value:"#FFF8EC"},{name:"--ts-ink-2",value:"#DCD6F5"},
-       {name:"--ts-app-glass",value:"#182050@0.97",proposed:"developer 2026-11-17, call 10"},{name:"--ts-app-glass-edge",value:"#060A22",proposed:"developer 2026-11-17, call 10"},
-       {name:"--ts-dot-ring",value:"#FFF8EC",proposed:true,awaiting:true,note:"round V1c: Playful's dot ring (its sticker's cream)"},{name:"--ts-glass-over",value:"#182050@0.658",proposed:"developer 2026-12-04 (V1 D = A + B)",note:"Playful's dark glass over pictures and the camera in dark mode (B): Unity (linear) #182050@0.86, its navy outline"},{name:"--ts-glass-over-ink",value:"#FFF8EC",proposed:"developer 2026-12-04 (V1 D = A + B)"},{name:"--ts-glass-read",value:"#182050@0.802",proposed:"developer 2026-12-04 (V1 D = A + B)",note:"Unity (linear) 0.94"},{name:"--ts-glass-over-edge",value:"#060A22",proposed:"developer 2026-12-04 (V1 D = A + B)"},{name:"--ts-glass-over-shadow",value:"#060A22",proposed:"developer 2026-12-04 (V1 D = A + B)",note:"the hard shadow"},{name:"--ts-glass-over-on",value:"#1B1446",proposed:"developer 2026-12-04 (V1 D = A + B)",note:"round V1d: the words on a piece filled with --ts-glass-over-ink (the chosen Screen ‖ Wall, the main button over a picture)"},{name:"--ts-tonal",value:"#263070"},
-       {name:"--ts-outline",value:"#060A22",proposed:"developer 2026-11-17, call 10"},{name:"--ts-shadow-hard",value:"#060A22"},{name:"--ts-action-button",value:"#263070",proposed:"developer 2026-11-17, call 10"},
-       {name:"--ts-tag",value:"#263070",proposed:"developer 2026-11-17, call 10"},{name:"--ts-wall-label",value:"#10173A@0.94",proposed:"developer 2026-11-17, call 10"},{name:"--ts-wall-label-ink",value:"#FFFFFF"},
-       {name:"--ts-ontap-face",value:"#1D2766",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-       {name:"--ts-ontap-ink",value:"#FFF4DC",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-       {name:"--ts-ontap-ink-2",value:"#E4DEF5",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-       {name:"--ts-ontap-eye",value:"#F6C552",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-       {name:"--ts-ontap-gold",value:"#F6C552@0.45",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-       {name:"--ts-ontap-line",value:"#FFE3A3",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-       {name:"--ts-ontap-halo",value:"#070B2B",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-       {name:"--ts-ontap-balloon",value:"#34449F",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-       {name:"--ts-ontap-balloon-2",value:"#1D2766",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-       {name:"--ts-ontap-wood",value:"#6A3F1F",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-       {name:"--ts-ontap-wood-2",value:"#53301A",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-       {name:"--ts-ontap-wood-edge",value:"#2A170A",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-       {name:"--ts-ontap-wood-ink",value:"#FFF0D6",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-       {name:"--ts-ontap-wood-ink-2",value:"#F1DFC3",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-       {name:"--ts-ontap-wood-eye",value:"#F6C552",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-       {name:"--ts-ontap-note",value:"#26332D",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-       {name:"--ts-ontap-note-ink",value:"#F6F2E6",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-       {name:"--ts-ontap-note-ink-2",value:"#E3E0D3",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-       {name:"--ts-ontap-note-eye",value:"#F6C552",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-       {name:"--ts-ontap-note-frame",value:"#6B4A2A",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-       {name:"--ts-ontap-tape",value:"#F6DC8C@0.7",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-       {name:"--ts-ontap-brass",value:"#E7CF8A",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-       {name:"--ts-ontap-brass-2",value:"#A07A2C",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-       {name:"--ts-ontap-disc-rim",value:"#000000@0",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
-       {name:"--ts-system-bg",value:"#FFF8EC"},{name:"--ts-system-ink",value:"#1B1446"},{name:"--ts-system-ink-2",value:"#3B3272"},{name:"--ts-system-info",value:"#2546C8"},{name:"--ts-system-warn",value:"#A35400"},{name:"--ts-system-ok",value:"#2E7D32"},{name:"--ts-positive",value:"#6FDB98"},{name:"--ts-on-positive",value:"#0F2418"}]}}],type:{"displayFont": "fredoka_semibold"},
-   own:{accent:"cobalt",roundness:"round",density:"comfortable",glass:"solid",motion:"follow",edges:"clear",cards:"medium",shadows:"standard",focus:"accent",depth:"flat",voice:"quiet",motif:"soft",buttons:"soft",wobble:"sketchy"},
-   /* (the component options' Playful values are the options' own Playful cells: src/components/, an option's def by style) */
-   },
   {knob:"roundness",option:"sharp",proposed:true,
    shared:{
      lengths:[
@@ -594,15 +636,6 @@ D.theme={key:"default",defaultMode:"light",
        {name:"--ts-space-2",value:"4px",note:"call 24 G4: on the 4 pt grid (was 6)"},{name:"--ts-space-3",value:"8px"},{name:"--ts-space-4",value:"12px"},{name:"--ts-space-5",value:"16px"},
        {name:"--ts-space-6",value:"24px"},{name:"--ts-card-gutter",value:"16px",note:"call 24 G4"}]},
    modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
-  {knob:"glass",option:"blur",proposed:true,note:"the camera blurred under the app glass",
-   shared:{},
-   modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
-  /* Solid: no blur; the glass's colour stays the look's (call 15 C10: laid after the look, a tint of its own painted over Playful's) */
-  {knob:"glass",option:"solid",proposed:true,note:"no blur: the look's own glass, alone",
-   shared:{
-     numbers:[
-       {name:"--ts-app-glass-blur",value:0}]},
-   modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
   /* call 24 G2: Control edges, the role --ts-control-edge (Clear, the default: --ts-line, an edge 3:1 and more on its ground; Quiet: the hairline, the old look) */
   {knob:"edges",option:"clear",proposed:true,note:"call 24 G2: a control's only outline at 3:1 or more (--ts-line); Unity: the option's rule in Theme.default.uss",
    shared:{},
@@ -611,15 +644,6 @@ D.theme={key:"default",defaultMode:"light",
    shared:{
      colours:[
        {name:"--ts-control-edge",value:"--ts-hair"}]},
-   modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
-  /* call 24 G5: Block cards, the role --ts-radius-card (Medium, the default and the old look; Large, the design system's Roundness table) */
-  {knob:"cards",option:"medium",proposed:true,note:"call 24 G5: a block card's corner is the medium radius (the Roundness knob's m)",
-   shared:{},
-   modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
-  {knob:"cards",option:"large",proposed:true,note:"the large radius (the Roundness knob's l), as _4.1.7's Roundness table has cards and panels",
-   shared:{
-     lengths:[
-       {name:"--ts-radius-card",value:"--ts-radius-l"}]},
    modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
   /* call 24 G6: Shadows picks the recipe set (_4.1.7 §3.4); the halo ring and the text halo stay in every set */
   {knob:"shadows",option:"off",proposed:true,note:"call 24 G6: no shadow of depth (a block, a pin, a popup sit flat)",
@@ -669,7 +693,7 @@ D.theme={key:"default",defaultMode:"light",
        {name:"--ts-duration",value:"0s"},{name:"--ts-duration-fast",value:"0s"},{name:"--ts-duration-slow",value:"0s"},
        {name:"--ts-duration-slower",value:"0s"},{name:"--ts-duration-fade",value:"0s"},{name:"--ts-duration-pulse",value:"0s"},{name:"--ts-duration-drift",value:"0s"},{name:"--ts-duration-long",value:"0s"},{name:"--ts-duration-spring",value:"0s"},{name:"--ts-duration-press",value:"0s"},{name:"--ts-duration-release",value:"0s"},{name:"--ts-duration-pop",value:"0s"},{name:"--ts-duration-draw",value:"0s"},{name:"--ts-duration-reveal",value:"0s"},{name:"--ts-duration-morph",value:"0s"},{name:"--ts-duration-exit",value:"0s"},{name:"--ts-duration-celebrate",value:"0s"},{name:"--ts-stagger",value:"0s"}]},
    modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
-  /* round L1b (R1 §5, R2 §6): Depth, Type voice, Shape motif, Button colours and Wobble, each a design cell of 1.2.1 Looks */
+  /* round L1b (R1 §5, R2 §6): Depth, Type voice, Shape motif, Button colours and Wobble, each a design cell of 1.2.1 Tokens */
   {knob:"depth",option:"flat",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",note:"R1 §3: everything on the wall plane, no lean, no contact shadow",
    shared:{numbers:[{name:"--ts-depth-label",value:0},{name:"--ts-lean",value:0},{name:"--ts-contact-shadow",value:0}]},
    modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
@@ -721,24 +745,37 @@ D.theme={key:"default",defaultMode:"light",
   {knob:"sun",option:"normal",proposed:true,awaiting:true,note:"the camera's light as usual: the look's own glass",shared:{},modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
   {knob:"sun",option:"bright",proposed:true,awaiting:true,note:"Bright light (Premium): the glass near solid, the chips on a picture denser, the labels' contact shadow stronger",
    shared:{numbers:[{name:"--ts-contact-shadow",value:0.5}]},
-   modes:[{key:"light",tokens:{colours:[{name:"--ts-glass-over",value:"#FBFAF7@0.8"},{name:"--ts-app-glass",value:"#FBFAF7@0.96"},{name:"--ts-chrome-glass",value:"#FAF8F4@0.95"},{name:"--ts-glass-ground",value:"#F4F0E8@0.95"},{name:"--ts-chip-glass-media",value:"#0A0806@0.82"},{name:"--ts-label-shadow",value:"#14110D@0.5"}]}},
-     {key:"dark",tokens:{colours:[{name:"--ts-glass-over",value:"#1A1B1E@0.87"},{name:"--ts-app-glass",value:"#1A1B1E@0.97"},{name:"--ts-chrome-glass",value:"#1A1B1E@0.95"},{name:"--ts-glass-ground",value:"#100F0D@0.95"},{name:"--ts-chip-glass-media",value:"#0A0806@0.82"},{name:"--ts-label-shadow",value:"#14110D@0.5"}]}}]},
-  {knob:"sun",option:"bright",style:"playful",proposed:true,awaiting:true,note:"Bright light (Playful): its own glass, solid",
+   modes:[{key:"light",tokens:{colours:[{name:"--ts-glass-over",value:"#FBFAF7@0.8"},{name:"--ts-app-glass",value:"#FBFAF7@0.96"},{name:"--ts-chrome-glass",value:"#FAF8F4@0.95"},{name:"--ts-glass-ground",value:"#F4F0E8@0.95"},{name:"--ts-label-shadow",value:"#14110D@0.5"}]}},
+     {key:"dark",tokens:{colours:[{name:"--ts-glass-over",value:"#1A1B1E@0.87"},{name:"--ts-app-glass",value:"#1A1B1E@0.97"},{name:"--ts-chrome-glass",value:"#1A1B1E@0.95"},{name:"--ts-glass-ground",value:"#100F0D@0.95"},{name:"--ts-label-shadow",value:"#14110D@0.5"}]}}]},
+  {knob:"sun",option:"bright",style:"balloons",proposed:true,awaiting:true,note:"Bright light (Playful): its own glass, solid",
    shared:{numbers:[{name:"--ts-contact-shadow",value:0.5}]},
-   modes:[{key:"light",tokens:{colours:[{name:"--ts-glass-over",value:"#FFF8EC@0.96"},{name:"--ts-app-glass",value:"#FFF8EC@0.99"},{name:"--ts-chrome-glass",value:"#FFF8EC@0.97"},{name:"--ts-chip-glass-media",value:"#0A0806@0.82"}]}},
-     {key:"dark",tokens:{colours:[{name:"--ts-glass-over",value:"#182050@0.88"},{name:"--ts-app-glass",value:"#182050@0.99"},{name:"--ts-chrome-glass",value:"#182050@0.97"},{name:"--ts-chip-glass-media",value:"#0A0806@0.82"}]}}]}],
+   modes:[{key:"light",tokens:{colours:[{name:"--ts-glass-over",value:"#FFF8EC@0.96"},{name:"--ts-app-glass",value:"#FFF8EC@0.99"},{name:"--ts-chrome-glass",value:"#FFF8EC@0.97"}]}},
+     {key:"dark",tokens:{colours:[{name:"--ts-glass-over",value:"#182050@0.88"},{name:"--ts-app-glass",value:"#182050@0.99"},{name:"--ts-chrome-glass",value:"#182050@0.97"}]}}]}],
  type:{"displayFont": "fraunces_semibold", "displayWeight": 600, "bodyFont": "atkinson_next_regular", "bodyMediumFont": "atkinson_next_medium", "bodyBoldFont": "atkinson_next_bold"}};
-/* the theme's picks (EDITOR_INDEX D23): the app's default (D.app.theme, App › 1.2 Design system: what every wall shows and a new wall
+/* the theme's picks (EDITOR_INDEX D23): the app's default (D.app.theme, App › 1.2 Styles: what every wall shows and a new wall
    starts with; the Default Mode Phone, "follow": the phone's own light or dark appearance, call 36 a) and the wall's declared override
    (D.wall.theme, Places › 3.1 The wall › Theme: empty until the wall sets one), resolved slot by slot (P3.5b adds the profile slots).
    Unity: the app's config and WallConfigData (guess) */
-var THEME_PICKS=["mode","style","accent","roundness","density","glass","motion","edges","cards","shadows","focus","depth","voice","motif","buttons","wobble"];
-/* the style and the Default Mode are plain (no cell); each knob is born in its cells, every style's cells holding that style's own option */
-D.app.theme={mode:"follow",style:"premium"};SCOPE_KNOB_SLOTS.forEach(function(k){D.app.theme[k]=scopeFull("D.app.theme."+k,function(c){return themeStyleOwn(c.style,k)})});
-// A style's own option of one knob (the theme's: the style option's own), "" when it declares none
-function themeStyleOwn(style,k){var o=themeOption("style",style);return o&&o.own&&o.own[k]||""}
+var THEME_PICKS=["mode","theme","accent","roundness","density","motion","edges","shadows","focus","depth","voice","motif","buttons","wobble"];
+/* the Themes (V7a; App › 1.1 Profiles › Themes): the visitor's choice (Premium, Playful), the key of every design cell; each picks one style
+   of D.theme.styles. Unity: the app's config (PROPOSED: AppThemePicks.themes) over ThemeAsset.styles */
+D.app.themes={premium:"glass",playful:"balloons"};
+/* the Theme a visitor starts on and the Default Mode are plain (no cell); each knob is born in its cells, every Theme's cells holding its
+   style's own option */
+D.app.theme={mode:"follow",theme:"premium"};SCOPE_KNOB_SLOTS.forEach(function(k){D.app.theme[k]=scopeFull("D.app.theme."+k,function(c){return themeOwn(c.theme,k)})});
+// Every style's palette, one list (the names carry the style: --ts-pal-<style>-<colour>)
+function themePalettes(){return[].concat.apply([],D.theme.styles.map(function(s){return s.palette||[]}))}
+// The styles (D.theme.styles, the catalogue) and one by its key, or undefined
+function themeStyles(){return D.theme.styles}
+function themeStyle(key){return D.theme.styles.filter(function(s){return s.key===key})[0]}
+// The style a Theme uses (App › 1.1 › Themes), "" when it names none
+function themeStyleOf(theme){return D.app.themes[theme]||""}
+// A style's own option of one knob, "" when it declares none
+function themeStyleOwn(style,k){var o=themeStyle(style);return o&&o.own&&o.own[k]||""}
+// A Theme's own option of one knob: its style's (what an empty design cell of that Theme shows)
+function themeOwn(theme,k){return themeStyleOwn(themeStyleOf(theme),k)}
 D.wall.theme={};
-// The picks a wall shows for some options ({style, mode}): the app's default with the wall's own over it, one slot at a time; a knob
+// The picks a wall shows for some options ({theme, mode}): the app's default with the wall's own over it, one slot at a time; a knob
 // is a declared field (core/scope.js: design, Style · Mode), read as the cell of those options. opts null: only the wall's own
 // defaults (its look and its Default Mode, the slots that are no cell), which the profile needs before it knows the options
 function wallThemeAt(opts){var r={};THEME_PICKS.forEach(function(k){var cell=SCOPE_KNOB_SLOTS.indexOf(k)>=0;if(cell&&!opts)return;
@@ -771,7 +808,7 @@ var THEME_FONTS={fraunces_semibold:{css:'"Fraunces", Georgia, serif',file:"Fraun
   fraunces_72_semibold:{css:'"Fraunces", Georgia, serif',file:"Fraunces_72pt-SemiBold",proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page"},
   fraunces_italic:{css:'"Fraunces", Georgia, serif',file:"Fraunces_72pt-SemiBoldItalic",proposed:true,awaiting:true}};
 /* the knobs, in the order their options are laid (base -> look -> the others), and each knob's options in the Editor */
-var THEME_KNOBS=["style","accent","roundness","density","glass","motion","edges","cards","shadows","focus","depth","voice","motif","buttons","wobble"];
+var THEME_KNOBS=["style","accent","roundness","density","motion","edges","shadows","focus","depth","voice","motif","buttons","wobble"];
 /* the states the app draws in besides the knobs (not the author's picks: computed, world/bright-light.js) */
 var THEME_STATES=["sun"];
 /* the formats (round L2e; Unity: ThemeAsset.formats, FormatRule (pure: the screen's size -> a format) and the root's ts-fmt-* classes,
@@ -799,9 +836,9 @@ var THEME_KINDS=["colours","lengths","numbers","durations","easings","tints","sh
 var THEME_EASE={"ease-out-cubic":"cubic-bezier(.33,1,.68,1)","ease-in-out-cubic":"cubic-bezier(.65,0,.35,1)","ease-out-back":"cubic-bezier(.34,1.56,.64,1)","ease-out-circ":"cubic-bezier(0,.55,.45,1)","ease-in-cubic":"cubic-bezier(.32,0,.67,0)","ease-out-elastic":"linear(0,.22 6%,.73 13%,1.12 21%,1.18 25%,1.1 31%,.97 39%,.95 44%,1 55%,1.01 65%,1)","ease-out-bounce":"linear(0,.06 4%,.25 9%,.56 14%,1 20%,.81 26%,.75 29%,.81 32%,1 38%,.94 43%,.92 45%,.94 48%,1 53%,.98 60%,1)",linear:"linear",ease:"ease","ease-in":"ease-in","ease-out":"ease-out","ease-in-out":"ease-in-out"};
 
 // The options of one knob, in the table's order
-function themeOptions(knob){return D.theme.knobs.filter(function(o){return o.knob===knob})}
+function themeOptions(knob){return knob==="style"?D.theme.styles:D.theme.knobs.filter(function(o){return o.knob===knob})}
 // One option, or undefined
-function themeOption(knob,option){return themeOptions(knob).filter(function(o){return o.option===option})[0]}
+function themeOption(knob,option){return knob==="style"?themeStyle(option):themeOptions(knob).filter(function(o){return o.option===option})[0]}
 // The option of each knob the phone shows (core/profile.js: the cell of the visitor's style and mode, the wall's over the app's)
 function themePicks(){return profileNow().picks}
 // The mode the phone shows (Unity's ThemeModeRule.Shown; core/profile.js): the visitor's pick, the wall's Default Mode, the theme's own
@@ -811,7 +848,7 @@ function themeMode(){return profileNow().mode}
 function themeClasses(){var r=profileNow();return "ts-app ts-theme-"+D.theme.key+" ts-mode-"+r.mode+THEME_KNOBS.map(function(k){return " ts-"+k+"-"+(k==="motion"?motionLevelOf(r.motion):r.picks[k])}).join("")+" ts-sun-"+(typeof sunNow==="function"?sunNow():"normal")+" ts-text-"+r.text+formatClasses()}
 // The format's classes (ts-fmt-<id>, and ts-fmt-land / ts-fmt-wide for a rule two formats share)
 function formatClasses(){var f=formatNow();return" ts-fmt-"+f.format+(f.land?" ts-fmt-land":"")+(f.wide?" ts-fmt-wide":"")}
-var THEME_CLASS=/^ts-(app|theme|mode|fmt|style|accent|roundness|density|glass|motion|edges|cards|shadows|focus|depth|voice|motif|buttons|wobble|sun|text)(-|$)/;
+var THEME_CLASS=/^ts-(app|theme|mode|fmt|style|accent|roundness|density|motion|edges|shadows|focus|depth|voice|motif|buttons|wobble|sun|text)(-|$)/;
 // Mark one root with the theme's classes (its old ones swapped)
 function themeMark(el){[].slice.call(el.classList).forEach(function(c){if(THEME_CLASS.test(c))el.classList.remove(c)});themeClasses().split(" ").forEach(function(c){el.classList.add(c)})}
 // Swap the classes on every marked root (ThemeController.SetMode): nothing is rebuilt
@@ -830,10 +867,12 @@ function themeFontRule(sel,type){var d=THEME_FONTS[type.displayFont],b=THEME_FON
   if(b)out.push("--ts-font-body:"+b.css,"--ts-font-body-halo:"+b.css);if(d)out.push("--ts-font-display:"+d.css,"--ts-font-display-halo:"+d.css,"--ts-font-numerals:"+d.css);return out.length?sel+"{"+out.join(";")+"}\n":""}
 // The whole table as class rules in one style element (ThemeUssGenerator's shape, the card-level metrics, then the knob options)
 function applyTokens(){var root=".ts-app.ts-theme-"+D.theme.key,css="";
+  /* every style's palette on the root, whatever the style shown: a role points at its own style's names only (V7a) */
+  css+=themeRule(root,{colours:themePalettes()});
   D.theme.modes.forEach(function(m){css+=themeRule(root+".ts-mode-"+m.key,D.theme.shared)+themeRule(root+".ts-mode-"+m.key,m.tokens)});
   css+=themeRule(root,D.theme.card)+themeFontRule(root,D.theme.type);
   D.theme.formats.forEach(function(f){css+=themeRule(root+".ts-fmt-"+f.format,f.tokens)});
-  THEME_KNOBS.concat(THEME_STATES).forEach(function(k){themeOptions(k).forEach(function(o){var s=root+".ts-"+k+"-"+o.option+(o.style?".ts-style-"+o.style:"");css+=themeRule(s,o.shared);
+  THEME_KNOBS.concat(THEME_STATES).forEach(function(k){themeOptions(k).forEach(function(o){var s=root+".ts-"+k+"-"+(k==="style"?o.key:o.option)+(o.style?".ts-style-"+o.style:"");css+=themeRule(s,o.shared);
     (o.modes||[]).forEach(function(m){css+=themeRule(s+".ts-mode-"+m.key,m.tokens)});if(o.type)css+=themeFontRule(s,o.type)})});
   /* the services' rules over the knobs' (services/motion.js: Under Reduce Motion = Cuts) */
   css=pipe("theme.rules",css,root);
@@ -845,11 +884,11 @@ function applyTokens(){var root=".ts-app.ts-theme-"+D.theme.key,css="";
 function themeTextRules(root){var css="";Object.keys(TEXT_STEPS).forEach(function(t){var f=TEXT_STEPS[t],sel=root+".ts-text-"+t;
     css+=sel+"{--ts-text-step:"+f+"}\n";if(f!==1){
     css+=themeRule(sel,{lengths:themeSizes(D.theme.shared,f)});
-    themeOptions("style").forEach(function(o){css+=themeRule(root+".ts-style-"+o.option+".ts-text-"+t,{lengths:themeSizes(o.shared,f)})})}
+    themeStyles().forEach(function(o){css+=themeRule(root+".ts-style-"+o.key+".ts-text-"+t,{lengths:themeSizes(o.shared,f)})})}
     /* round L3e: each format's title and body factors over the step (a phone's are 1: no rule) */
     D.theme.formats.forEach(function(F){var k=themeFmtK(F);if(k.title===1&&k.body===1)return;var fs=root+".ts-fmt-"+F.format+".ts-text-"+t;
       css+=themeRule(fs,{lengths:themeSizes(D.theme.shared,f,k)});
-      themeOptions("style").forEach(function(o){css+=themeRule(root+".ts-style-"+o.option+".ts-fmt-"+F.format+".ts-text-"+t,{lengths:themeSizes(o.shared,f,k)})})})});
+      themeStyles().forEach(function(o){css+=themeRule(root+".ts-style-"+o.key+".ts-fmt-"+F.format+".ts-text-"+t,{lengths:themeSizes(o.shared,f,k)})})})});
   return css}
 // A format's title and body factors (its numbers --ts-fmt-title / --ts-fmt-body; 1 when absent)
 function themeFmtK(F){var n=(F.tokens.numbers||[]),g=function(nm){var x=n.filter(function(t){return t.name===nm})[0];return x?+x.value||1:1};return{title:g("--ts-fmt-title"),body:g("--ts-fmt-body")}}
@@ -876,6 +915,9 @@ function themeAdditions(){var out=[],seen={},tok=function(set,name){return set&&
   THEME_KINDS.forEach(function(k){(D.theme.card[k]||[]).forEach(function(t){if(t.proposed){seen[t.name]=1;row(t.name,t,t," (CardTokens)")}})});
   D.theme.modes.forEach(function(m){THEME_KINDS.forEach(function(k){(m.tokens[k]||[]).forEach(function(t){if(!t.proposed||seen[t.name])return;seen[t.name]=1;
     row(t.name,tok(themeModeSet(D.theme,"light"),t.name),tok(themeModeSet(D.theme,"dark"),t.name))})})});
+  themePalettes().forEach(function(t){out.push({kind:"token",name:t.name+" (palette)",light:t.value,dark:"",state:"approved",note:"V7a: the style's reference palette, the roles that hold its colour point to it",unity:"ThemeAsset palette token; the roles through ThemeToken.role"})});
+  D.theme.styles.forEach(function(o){out.push({kind:"option",name:"style: "+o.key,light:"",dark:"",state:"approved",note:o.note||"",unity:"ThemeAsset.styles (PROPOSED; today the style knob's option, its rule .ts-style-"+o.key+")"});
+    THEME_KINDS.forEach(function(k){(o.shared&&o.shared[k]||[]).forEach(function(t){if(typeof t.proposed==="string")row(t.name,t,t," ("+o.key+")")})})});
   D.theme.knobs.forEach(function(o){if(!o.proposed)return;out.push({kind:"option",name:o.knob+": "+o.option,light:"",dark:"",state:"approved",note:o.note||"",unity:"a ThemeKnobOption (its rule .ts-"+o.knob+"-"+o.option+" in Theme.default.uss)"});
     THEME_KINDS.forEach(function(k){(o.shared&&o.shared[k]||[]).forEach(function(t){if(typeof t.proposed==="string")row(t.name,t,t," ("+o.option+")")})})});
   Object.keys(THEME_FONTS).forEach(function(k){if(THEME_FONTS[k].proposed)out.push({kind:"font",name:k,light:THEME_FONTS[k].file,dark:"",state:"approved",note:"a font key the Playful look swaps the display face to"})});
@@ -887,9 +929,9 @@ function themeAdditions(){var out=[],seen={},tok=function(set,name){return set&&
 /* ----- the resolved table and contrast (the token test, the Editor's badge) ----- */
 // Every token's value for a mode and the knobs' picks ({look, accent, ...}; missing = the wall's), laid in Unity's order
 function themeResolve(mode,picks){var out={},lay=function(set){THEME_KINDS.forEach(function(k){(set&&set[k]||[]).forEach(function(t){out[t.name]=t.value})})};
-  lay(D.theme.shared);lay(D.theme.card);lay(themeModeSet(D.theme,mode));
-  var wd=wallThemeAt(null),look=themeOption("style",picks&&picks.style||wd.style),wt=wallThemeAt({style:look&&look.option,mode:mode});
-  THEME_KNOBS.forEach(function(k){var name=k==="style"?(look&&look.option):(picks&&picks[k])||wt[k],o=themeOption(k,name);if(!o)return;
+  lay({colours:themePalettes()});lay(D.theme.shared);lay(D.theme.card);lay(themeModeSet(D.theme,mode));
+  var wd=wallThemeAt(null),look=themeStyle(picks&&picks.style||themeStyleOf(wd.theme)),th=Object.keys(D.app.themes).filter(function(x){return look&&D.app.themes[x]===look.key})[0],wt=th?wallThemeAt({theme:th,mode:mode}):{};
+  THEME_KNOBS.forEach(function(k){var name=k==="style"?(look&&look.key):(picks&&picks[k])||wt[k],o=themeOption(k,name);if(!o)return;
     lay(o.shared);lay(themeModeSet(o,mode))});
   /* the text step last: every size times it */
   var f=picks&&TEXT_STEPS[picks.text];if(f&&f!==1)Object.keys(out).forEach(function(n){if(/^--ts-size-/.test(n))out[n]=themeStepped(out[n],f)});

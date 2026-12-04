@@ -14,9 +14,9 @@ componentDef("navBar",{name:"Navigation bar",family:"nav",cls:"ts-navbar",home:[
   options:[],
   props:[["items","its sections: name, icon, family colour, the chosen one"],["indicator","raised / pill / underline / none"],["chosenIcon","filled (in a disc) / plain"],["chosenColour","section / accent / ink"],
     ["iconColour","section / accent / neutral"],["labels","icon and text / icon / text / text on the chosen"],["shape","floating / full width"],["fill","solid / glass / clear"],["position","bottom / top"],["depth","the raised disc's lift: -1 a cradle, 0 flat, +1 a bell"],["more","the last item opens Contents"]],
-  // the bar's classes for one use (the host's element keeps its id); p: {indicator, chosenIcon, chosenColour, iconColour, labels, shape, fill, position, depth}
+  // the bar's classes for one use (the host's element keeps its id); p: {indicator, chosenIcon, chosenColour, iconColour, labels, shape, fill, position, depth, hook (the host's classes: the main bar's material)}
   barCls:function(p){var d=+p.depth||0;return compCls("navBar",["ind-"+(p.indicator||"raised"),"chosen-"+(p.chosenIcon||"filled"),"cc-"+(p.chosenColour||"section"),"ic-"+(p.iconColour||"section"),
-    "labels-"+(p.labels||"both"),"shape-"+(p.shape||"floating"),"fill-"+(p.fill||"solid"),"pos-"+(p.position||"bottom"),"depth-"+(d>0.5?"bell":d<-0.25?"cradle":d>0.05?"lift":"flat")])},
+    "labels-"+(p.labels||"both"),"shape-"+(p.shape||"floating"),"fill-"+(p.fill||"solid"),"pos-"+(p.position||"bottom"),"depth-"+(d>0.5?"bell":d<-0.25?"cradle":d>0.05?"lift":"flat")])+(p.hook?" "+p.hook:"")},
   // the labels never touch (call 91 a): the bar keeps --ts-navbar-gap between two items; when two labels at the visitor's text size come
   // closer than it (measured where the bar shows), they draw at the 13 pt floor (--ts-navbar-label) and the bar's sides narrow to
   // --ts-space-1 (ts-navbar--tight): PT at text L in both styles, PT at M in Playful. Unity: NavBarView

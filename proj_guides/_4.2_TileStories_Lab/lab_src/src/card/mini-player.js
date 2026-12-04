@@ -26,7 +26,7 @@ function miniCap(){var w=G.words||[],k=G.hl&&G.hl.k>=0?G.hl.k:0;if(!w.length)ret
   while(e<w.length-1&&!/[.!?\u2026](["\u201d\u00bb)]*)$/.test(w[e].w))e++;return w.slice(a,e+1).map(function(x){return x.w}).join(" ")}
 setInterval(function(){if(!miniOn()||!miniCapOn())return;var c=ph.querySelector(".cmini__cap"),t=miniCap();if(c&&c.textContent!==t)c.textContent=t},300);
 function miniPaint(){var o=ph.querySelector(".cmini");if(o)o.remove();ph.classList.toggle("card-min",miniOn());if(miniOn()){var d=document.createElement("div");
-  d.className="cmini cmini--card";d.setAttribute("role","region");d.setAttribute("aria-label",L(D.poi.hero.title));d.innerHTML=miniHtml();ph.appendChild(d)}
+  d.className="cmini cmini--card ts-mat-glass ts-mat-glass--raised";d.setAttribute("role","region");d.setAttribute("aria-label",L(D.poi.hero.title));d.innerHTML=miniHtml();ph.appendChild(d)}
   /* round V1d: Azu's home stands above it (world/guide-button.js), and comes back once it is gone */
   emit("miniPaint.after")}
 on("renderPhone.after",miniPaint);on("configChanged",miniPaint);on("profileChanged",miniPaint);

@@ -1,12 +1,12 @@
 /* The scope (merge P3.5b, call 33; STATE_MAP.md "The cells"): the one place a value that varies by the visitor's options is read and
-   written. Five dimensions, fixed: style, mode, lang, audience, length (the order of every cell key). Each one's options are data, read
-   from the dimension's one owner (never copied here): style = the theme's look options, mode = the theme's modes, lang = the wall's
+   written. Five dimensions, fixed: theme, mode, lang, audience, length (the order of every cell key). Each one's options are data, read
+   from the dimension's one owner (never copied here): theme = the Themes (D.app.themes, each picking a style), mode = the theme's modes, lang = the wall's
    languages, audience = D.app.audiences, length = D.app.times.
    A DECLARED field holds one cell per combination of the options of the dimensions it varies by, in place in D: its value IS its cell
-   table, {"style:premium|mode:light": "heritage", ...}. What a field varies by is declared once, by kind (SCOPE_KINDS: design = Style ·
+   table, {"theme:premium|mode:light": "heritage", ...}. What a field varies by is declared once, by kind (SCOPE_KINDS: design = Theme ·
    Mode, words = Language · Audience; call 34: what shows is a tag on the content, never a cell), or by the row itself (SCOPE_FIELDS).
    Reading: pv(path) is the cell for the phone's options, exactly, never another option's. An empty cell (call 37 b) is decided here by
-   the field's kind, in one place: a DESIGN cell shows the style's own value (scopeOwn: what the declaration names as the style's own,
+   the field's kind, in one place: a DESIGN cell shows its Theme's style's own value (scopeOwn: what the declaration names as the style's own,
    e.g. Playful's Cobalt accent, the theme's token for that style and mode); any other cell (a word, a picture) is "" and shows nothing.
    scopeCell(path) is the raw cell ("" when empty): the Editor's controls and the ⚠ read it. Writing: scopeSet(path, v) writes the current cell; with fill (0 · Editor tools › "Filling an empty field": For everyone,
    the default, ui.scopeFill) the same value goes into every other EMPTY cell of the field, and a cell that has a value is never touched;
@@ -15,11 +15,11 @@
    Unity: one ProfileValues service (plain C#: a cell table per declared field, Get(field, options) / Set(field, value, fill)) over a
    ScopeDimensions asset (the five dimensions, each pointing at its options' owner: the ThemeAsset's styles and modes, the wall's
    languages, AudienceSettings, TimeSettings) and the field declarations (an attribute on the config field, by kind). */
-var SCOPE_DIMS=["style","mode","lang","audience","length"];
+var SCOPE_DIMS=["theme","mode","lang","audience","length"];
 /* the kinds: what a field of each kind varies by (call 33 g; call 34 keeps "what shows and how much" out of the cells): design (Style ·
    Mode), words (Language · Audience: the content's words, what a visitor reads and hears about the place, merge P3.5b5) and ui (Language
    only: the app's own words, its interface) */
-var SCOPE_KINDS={design:["style","mode"],words:["lang","audience"],ui:["lang"]};
+var SCOPE_KINDS={design:["theme","mode"],words:["lang","audience"],ui:["lang"]};
 /* a word's cell key is its options alone, in the fixed order: "en|fun" for a content word, "en" for an interface word, so an interface
    word's {en, pt} is already its two cells (the word table, CardStrings) and a content word reads as its language and its audience */
 var SCOPE_WORD_KINDS={words:true,ui:true};
@@ -29,10 +29,10 @@ var SCOPE_WORD_KINDS={words:true,ui:true};
    whatever the style). The style's own value (call 37 b), what an empty design cell shows: a function of the cell's options, a value per
    style ({premium, playful}), or one value; none declared = the field's shipped value (scopeExpandAll records it). The components'
    options declare theirs on the option (varies and def, components/registry.js) */
-var SCOPE_KNOB_SLOTS=["accent","roundness","density","glass","motion","edges","cards","shadows","focus","depth","voice","motif","buttons","wobble"];
+var SCOPE_KNOB_SLOTS=["accent","roundness","density","motion","edges","shadows","focus","depth","voice","motif","buttons","wobble"];
 var SCOPE_FIELDS=[]
-  .concat(SCOPE_KNOB_SLOTS.map(function(k){return["D.app.theme."+k,"design",function(c){return themeStyleOwn(c.style,k)}]}))
-  .concat(SCOPE_KNOB_SLOTS.map(function(k){return["D.wall.theme."+k,"design",function(c){return themeStyleOwn(c.style,k)}]}))
+  .concat(SCOPE_KNOB_SLOTS.map(function(k){return["D.app.theme."+k,"design",function(c){return themeOwn(c.theme,k)}]}))
+  .concat(SCOPE_KNOB_SLOTS.map(function(k){return["D.wall.theme."+k,"design",function(c){return themeOwn(c.theme,k)}]}))
   .concat([["D.card.secCfg.start","design"],["D.card.secCfg.divSec","design"],["D.card.secCfg.divider","design"],
     ["D.card.secCfg.motion","design"],["D.card.sections.*.start","design"],["D.card.cardCfg.topBand","design"],
     ["D.guide.azuModel",["audience"]],
@@ -60,7 +60,7 @@ var SCOPE_FIELDS=[]
 function scopeDeclare(path,kind,own){SCOPE_FIELDS.push([path,kind,own]);SCOPE_DIMS_OF={};SCOPE_FIELD_OF={}}
 // The options of one dimension, from its owner
 function scopeOptions(dim){
-  if(dim==="style")return D.theme.knobs.filter(function(o){return o.knob==="style"}).map(function(o){return o.option});
+  if(dim==="theme")return Object.keys(D.app.themes);
   if(dim==="mode")return D.theme.modes.map(function(m){return m.key});
   if(dim==="lang")return(D.wall.langs&&D.wall.langs.list||[]).filter(function(l){return l&&l.code}).map(function(l){return l.code});
   if(dim==="audience")return Object.keys(D.app.audiences);
@@ -87,7 +87,7 @@ function scopeIsDesign(path){var f=scopeField(path);return!!f&&f[1]==="design"}
 var SCOPE_SHIPPED={};
 // The style's own value of a design field for some options (what its empty cell shows): its declaration's, else its shipped value
 function scopeOwn(path,ctx){var f=scopeField(path),o=f&&f[2];
-  if(typeof o==="function")return o(ctx);if(o!==null&&typeof o==="object")return o.hasOwnProperty(ctx.style)?o[ctx.style]:"";
+  if(typeof o==="function")return o(ctx);if(o!==null&&typeof o==="object"){var s=themeStyleOf(ctx.theme);return o.hasOwnProperty(s)?o[s]:""}
   if(o!==undefined)return o;return SCOPE_SHIPPED.hasOwnProperty(path)?SCOPE_SHIPPED[path]:""}
 // The cell key of a field for a context (only the dimensions the field varies by, in the fixed order), or null when ctx lacks one
 function scopeKey(path,ctx){var d=scopeDims(path);if(!d)return null;var parts=[],bare=scopeIsWord(path);
@@ -95,7 +95,7 @@ function scopeKey(path,ctx){var d=scopeDims(path);if(!d)return null;var parts=[]
 /* a word field (kind words or ui): its key is its options alone, a fill stays in its language, and the word list counts its empty cells */
 function scopeIsWord(path){var f=scopeField(path);return!!f&&SCOPE_WORD_KINDS[f[1]]===true}
 // The phone's current options (the profile resolved: core/profile.js; the language: services/language.js)
-function scopeNow(){var o=profileOptions(P.profile,D.app,wallThemeAt(null),profileEnv());return{style:o.style,mode:o.mode,lang:langNow().lang,audience:o.audience,length:o.length}}
+function scopeNow(){var o=profileOptions(P.profile,D.app,wallThemeAt(null),profileEnv());return{theme:o.theme,mode:o.mode,lang:langNow().lang,audience:o.audience,length:o.length}}
 /* a cell is empty when it holds nothing */
 function scopeEmpty(v){return v==null||v===""}
 /* the table a declared path holds now: an object, or undefined (a wall field not set); a plain value is an error, never read as a cell */
@@ -348,11 +348,13 @@ function scopeWordExpand(p,v){if(scopeField(p)[1]!=="words"||v===null||typeof v!
    of its new option, and an option left out (the old Expert's own picks, which do not carry) is dropped. Read only by scopeRekey, on
    load: no reader ever meets an old option */
 var SCOPE_RENAMED={audience:{explorer:"expert",family:"fun"}};
+/* the dimensions renamed (V7a: the visitor's Style became the Theme, its options kept): an older cell key's dimension read as its new name */
+var SCOPE_RENAMED_DIMS={style:"theme"};
 /* a cell key's options, {dim: option} */
-function scopeKeyOpts(k){var o={};k.split("|").forEach(function(x){var i=x.indexOf(":");o[x.slice(0,i)]=x.slice(i+1)});return o}
+function scopeKeyOpts(k){var o={};k.split("|").forEach(function(x){var i=x.indexOf(":"),d=x.slice(0,i);o[SCOPE_RENAMED_DIMS[d]||d]=x.slice(i+1)});return o}
 /* a table of an older config: its keys name other dimensions than its field's declaration, or an option a dimension renamed */
 function scopeOtherKeys(path,t){var d=scopeDims(path).join();return Object.keys(t).some(function(k){var o=scopeKeyOpts(k);
-  return Object.keys(o).join()!==d||Object.keys(o).some(function(dim){return SCOPE_RENAMED[dim]&&SCOPE_RENAMED[dim].hasOwnProperty(o[dim])})})}
+  return Object.keys(o).join()!==d||k.split("|").some(function(x){return SCOPE_RENAMED_DIMS.hasOwnProperty(x.slice(0,x.indexOf(":")))})||Object.keys(o).some(function(dim){return SCOPE_RENAMED[dim]&&SCOPE_RENAMED[dim].hasOwnProperty(o[dim])})})}
 // Migrate a table of an older config: its renamed options first (SCOPE_RENAMED: Explorer's cell becomes Expert's, Family's Fun's; a
 // table that names one is old, so its own "expert" is the old Expert's and is dropped); then each new cell takes the old cell of the same
 // options, the visitor's default option (App › 1.1) standing for a dimension the field no longer has (Expert for the audience, Explorer's

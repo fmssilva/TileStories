@@ -96,8 +96,8 @@ const LOOKS = half === 'looks';
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
   const tap = async sel => { await p.locator(sel).first().scrollIntoViewIfNeeded(); await p.locator(sel).first().click(); await W(250) };
   await R('if(G.on)stopTour();closeOverlays();stateHide();LAB.previewBar=false;LAB.rowDemo=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.profile.asked=true;P.profile.lang="en";' +
-    'P.profile.motion="phone";LAB.phone=LAB.phone||{};LAB.phone.reduce=false;P.profile.text="m";P.profile.style="auto";P.profile.mode="phone";P.profile.audience="expert";D.wall.theme={};' +
-    'Object.assign(D.app.theme,{mode:"light",style:"premium"});SCOPE_KNOB_SLOTS.forEach(function(k){D.app.theme[k]=scopeFull("D.app.theme."+k,function(c){return themeStyleOwn(c.style,k)})});scopeExpandAll();' +
+    'P.profile.motion="phone";LAB.phone=LAB.phone||{};LAB.phone.reduce=false;P.profile.text="m";P.profile.theme="auto";P.profile.mode="phone";P.profile.audience="expert";D.wall.theme={};' +
+    'Object.assign(D.app.theme,{mode:"light",theme:"premium"});SCOPE_KNOB_SLOTS.forEach(function(k){D.app.theme[k]=scopeFull("D.app.theme."+k,function(c){return themeOwn(c.theme,k)})});scopeExpandAll();' +
     'applyTokens();pointOpen("painting");ui.device="phone_p";DEVICES.phone_p.h=844;goScreen("main",{stop:"half",reset:true});ui.tab="card";ui.level=0;renderAll(false);""');
   await W(400);
   if (M) { await R('var st=document.createElement("style");st.textContent=".vset{background:#F8F6F2!important}#ph .kq__q{font-size:15px!important}";document.head.appendChild(st);""'); console.log('MUTATION: the Settings sheet\'s ground written #F8F6F2') }
@@ -146,7 +146,7 @@ const LOOKS = half === 'looks';
       return JSON.stringify(out)})()`)).forEach(([kind, sel, prop, v, t, alt]) => { const want = look === 'playful' && alt !== null ? alt : t; if (v !== want) blockBad.push(`${tag} | ${kind} | ${sel} ${prop} ${v} (want ${want})`) });
   }
   const fixedBad = Object.keys(fixedSeen).filter(k => new Set(fixedSeen[k]).size !== 1).map(k => k + ' ' + JSON.stringify(fixedSeen[k]));
-  await bar(p, 'motion', 'phone'); await bar(p, 'style', 'premium'); await bar(p, 'mode', 'light');
+  await bar(p, 'motion', 'phone'); await bar(p, 'theme', 'premium'); await bar(p, 'mode', 'light');
   ok(`[reach-card] every card part (${PARTS.length}), its ${PARTS.reduce((s, x) => s + x.c.length, 0)} values, in ${PROF.length} profiles set by the scope bar (${LOOKS ? 'Premium and Playful x light and dark' : 'Text S and L, Fun, Expert, Reduced'}): each equals its token as resolved for that profile`, bad.length === 0, bad.slice(0, 8));
   ok(`[reach-blocks] every block kind (${BLOCKS.length}, src/blocks/registry.js), its ${BLOCKS.reduce((n, e) => n + e.c.length, 0)} values on the demo card, in the same ${PROF.length} profiles: each equals its token as resolved for that profile`, blockBad.length === 0, blockBad.slice(0, 8));
   if (LOOKS) ok('[reach-card] ...the fixed values (the grabber over the hero, the hero\'s words and shade, the discs over the hero, the viewer) are the same in light and dark', fixedBad.length === 0, { fixedBad: fixedBad.slice(0, 4) });

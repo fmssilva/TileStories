@@ -41,7 +41,7 @@ const { chromium, labUrl } = require('./pw');
   if (MUT.includes('soon')) { await R('soonOpen=function(){};""'); console.log('MUTATION: Coming soon opens nothing') }
   if (MUT.includes('regress')) { await R('var _cuM=camUnproject;camUnproject=function(x,y){var f=_cuM(x,y);return{x:f.x+2,y:f.y}};""'); console.log('MUTATION: the inverse projection off by 2 px') }
   await R('P.gdVisitor&&(P.gdVisitor.prefs.tips="off");if(typeof gdStop==="function")gdStop("test");""');
-  const prof = (style, mode, motion) => R(`P.profile.style="${style}";P.profile.mode="${mode}";P.profile.motion="${motion || 'phone'}";emit("profileChanged","test");renderPhone(false);""`);
+  const prof = (style, mode, motion) => R(`P.profile.theme="${style}";P.profile.mode="${mode}";P.profile.motion="${motion || 'phone'}";emit("profileChanged","test");renderPhone(false);""`);
   // the page point of a phone point, of a wall point (lifted z px), of an element's centre
   const pg = (sx, sy) => J(`(function(){var r=ph.getBoundingClientRect(),q=r.width/ph.offsetWidth;return{x:r.left+${sx}*q,y:r.top+${sy}*q}})()`);
   const wallPg = async (id) => { const s = await J(`(function(){var p=D.wall.pois.filter(function(x){return x.id==="${id}"})[0],s=worldToScreen(p.pos.x,p.pos.y);return[s.x,s.y]})()`); return pg(s[0], s[1]) };

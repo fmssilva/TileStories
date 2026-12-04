@@ -167,7 +167,7 @@ const { chromium, labUrl } = require('./pw');
 
   // ---------- [flow] round L3g: the entry rethought, by real taps from Start the app ----------
   if (MUT) await R('startMaybe=function(){};fbYesNo=function(no,yes,a){return\'<div class="fb-acts fb-acts--yn">\'+compHtml("button",{label:TXT(yes),kind:"positive",attrs:\' data-fbconsent="\'+a+\'"\'})+compHtml("button",{label:TXT(no),kind:"outline",attrs:\' data-fbconsent="no"\'})+\'</div>\'};gdPagesEntry=function(){gdPagesNext()};gdCamAgain=function(){return null};""');
-  const FB = 'D.app.welcome.on=true;D.app.feedback.metrics=true;D.app.feedback.study=false;D.app.start.on=true;D.app.onboarding.layout="two";D.app.onboarding.askAudience="start";D.app.main.noCam="flat";P.profile.lang="en";P.profile.style="premium";P.profile.mode="light";P.profile.text="phone";P.fb.consent=null;LAB.noAR=false;arSet("tracking");';
+  const FB = 'D.app.welcome.on=true;D.app.feedback.metrics=true;D.app.feedback.study=false;D.app.start.on=true;D.app.onboarding.layout="two";D.app.onboarding.askAudience="start";D.app.main.noCam="flat";P.profile.lang="en";P.profile.theme="premium";P.profile.mode="light";P.profile.text="phone";P.fb.consent=null;LAB.noAR=false;arSet("tracking");';
   const now = 'JSON.stringify(0)';
   const tap = async (sel) => { try { await p.click('#ph ' + sel, { timeout: 4000 }); return true } catch (e) { return false } };
   await R(base + FB + 'gdLaunch("first");""');
@@ -182,10 +182,10 @@ const { chromium, labUrl } = require('./pw');
   ok('[flow] the consent: the question, We collect (3) and We never collect (3), the promise and the small print; No left and Yes right, the same width, Yes the positive kind; the language chip changes it at once', !!gC1 && /usage metrics/.test(gC1.t) && gC1.g.join() === '3,3' && gC1.promise && gC1.ai && gC1.right && gC1.same && gC1.pos && gC1.chip && /métricas de uso/.test(gC2.t) && gC2.lang === 'pt', [gC1, gC2]);
   await tap('.fb-consent [data-entlang="en"]'); await W(200); await tap('.fb-consent [data-fbconsent="yes"]'); await W(900);
   const gL1 = await J('({page:gdPageNow()&&gdPageNow().id,consent:P.fb.consent,pv:!!ph.querySelector(".gdpages .chs-pv"),qs:ph.querySelector(".gdpages").dataset.q,dots:ph.querySelectorAll(".gdpg-dots i").length})');
-  await tap('[data-chs="style|playful"]'); await W(250); await tap('[data-chs="mode|dark"]'); await W(250); await tap('[data-chs="text|xl"]'); await W(250);
-  const gL2 = await J('({style:profileNow().style,mode:themeMode(),text:P.profile.text,cls:ph.className.indexOf("ts-style-playful")>=0||document.querySelector(".ts-app.ts-style-playful")!==null,page:gdPageNow()&&gdPageNow().id})');
+  await tap('[data-chs="theme|playful"]'); await W(250); await tap('[data-chs="mode|dark"]'); await W(250); await tap('[data-chs="text|xl"]'); await W(250);
+  const gL2 = await J('({style:profileNow().style,mode:themeMode(),text:P.profile.text,cls:ph.className.indexOf("ts-style-balloons")>=0||document.querySelector(".ts-app.ts-style-balloons")!==null,page:gdPageNow()&&gdPageNow().id})');
   ok('[flow] after Yes the look page: its preview, the style, light or dark and the text size, three pages counted; each pick at once (Playful, Dark, XL) and the page stays', gL1.page === 'pg_choose:@look' && gL1.consent === 'yes' && gL1.pv && gL1.qs === 'style,mode,text' && gL1.dots === 3 && gL2.style === 'playful' && gL2.mode === 'dark' && gL2.text === 'xl' && gL2.page === 'pg_choose:@look', [gL1, gL2]);
-  await R('setProfile("style","premium","settings");setProfile("mode","light","settings");setProfile("text","phone","settings");renderAll(true);""');
+  await R('setProfile("theme","premium","settings");setProfile("mode","light","settings");setProfile("text","phone","settings");renderAll(true);""');
   await tap('.gdpages [data-gdpg="next"]'); await W(800);
   const gV1 = await J('({page:gdPageNow()&&gdPageNow().id,qs:ph.querySelector(".gdpages").dataset.q,title:(ph.querySelector(".gdpages .ts-type--display")||{}).textContent})');
   await tap('[data-chs="audience|fun"]'); await W(300);
@@ -261,14 +261,14 @@ const { chromium, labUrl } = require('./pw');
   await R(light + 'forgetVisitor();LAB.study.adapt=true;studyAdapt(false);P.fb.consent=null;fbConsentShow();renderPhone(true);""'); await W(300);
   await p.click('#ph .fb-consent [data-fbconsent="child"]'); await W(250);
   const g1 = await J('(ph.querySelector(".fb-consent")||{dataset:{}}).dataset.fbstep');
-  const why = await J('[(ph.querySelector(".fb-consent .fb-consent__why")||{}).textContent,langNow().lang,D.app.feedback.study,P.profile.style,P.profile.audience]');
+  const why = await J('[(ph.querySelector(".fb-consent .fb-consent__why")||{}).textContent,langNow().lang,D.app.feedback.study,P.profile.theme,P.profile.audience]');
   await p.click('#ph .fb-consent [data-fbconsent="guardian"]'); await W(250);
   const g2 = await J('(ph.querySelector(".fb-consent")||{dataset:{}}).dataset.fbstep');
   await p.click('#ph .fb-consent [data-fbconsent="assent"]'); await W(400);
   const ch = await J('({c:P.fb.consent,who:P.fb.who,id:P.fb.session,okid:studyIdOk(P.fb.session),ev:studyEvents().map(function(e){return e.feature+"."+e.ev+":"+(e.what||"")+":"+(e.adapt||"")})})');
   ok('[instruments] a child: A child, with a grown-up -> the guardian\'s consent -> the child\'s assent -> yes, as "guardian + assent"; a readable session id (AAA-AAA)',
     g1 === 'guardian' && g2 === 'assent' && ch.c === 'yes' && ch.who === 'guardian + assent' && ch.okid, { g1, g2, ch });
-  const kid = await J('[P.profile.style,P.profile.audience]');
+  const kid = await J('[P.profile.theme,P.profile.audience]');
   ok('[instruments] a child\'s visit (round L3h): the guardian\'s page says why it is there (“Under 13, you decide.”, the age from App › Feedback); after the child\'s yes the look and the visit start on Playful and Fun (their defaults)',
     why[0] === 'Under 13, you decide.' && why[1] === 'en' && !why[2] && why[3] !== 'playful' && kid[0] === 'playful' && kid[1] === 'fun', { why, kid });
   ok('[instruments] the session\'s start in its file: the consent, then the profile with Adaptive Off and the condition',
@@ -329,11 +329,11 @@ const { chromium, labUrl } = require('./pw');
   tsec('publish');
 
   // ----- [path] round L3d: the rest of the path (words, the camera's demo, the guide's place, Explore's camera row, the offer's surface, the pointers) -----
-  const BASEP = 'if(G.gd.pages)gdPagesEnd("test",false);closeOverlays();tapClose();ui.device="phone_p";P.profile.lang="en";P.profile.style="premium";P.profile.audience="expert";P.profile.asked=true;P.profile.motion="reduced";G.gd.camPerm="allowed";LAB.noCamera=false;ui.packOffer=false;emit("profileChanged","test");goScreen("main",{stop:"closed",reset:true});renderPhone(false);';
+  const BASEP = 'if(G.gd.pages)gdPagesEnd("test",false);closeOverlays();tapClose();ui.device="phone_p";P.profile.lang="en";P.profile.theme="premium";P.profile.audience="expert";P.profile.asked=true;P.profile.motion="reduced";G.gd.camPerm="allowed";LAB.noCamera=false;ui.packOffer=false;emit("profileChanged","test");goScreen("main",{stop:"closed",reset:true});renderPhone(false);';
   if (MUT) await R('D.wall.words={};gdCamDemoPick=function(){return null};gbSpot=function(){return"wall"};exploreCamRefused=function(){return false};packOfferOnWall=function(){return!!ui.packOffer};pointersFit=function(){};""');
   await R(BASEP + '""'); await W(300);
   const w1 = await J('({pt:withLang("pt",function(){return[TXT("gd_pg_hello_t"),TXT("gd_pg_guided"),TXT("gd_pg_cam_t"),TXT("onb_style"),TXT("main_bar_you")]}),fw:[D.words.tx.gd_pg_hello.en,D.words.tx.start_eyebrow.en,D.words.tx.start_line.en,wordFor(D.words.tx.onb_title,"en","","fun"),D.words.tx.onb_eyebrow.en,D.words.tx.you_line.en].join(" | "),wall:TXT("start_eyebrow"),' +
-    'aud:(function(){P.profile.style="playful";P.profile.audience="expert";var a=TXT("onb_title");P.profile.style="premium";P.profile.audience="fun";var b=TXT("onb_title");P.profile.audience="expert";return[a,b]})(),gone:["onb_title_fun","you_title_fun","you_hearts","you_stickers","you_saved_fun","you_h_fun","album_count_fun"].filter(function(k){return!!D.words.tx[k]})})');
+    'aud:(function(){P.profile.theme="playful";P.profile.audience="expert";var a=TXT("onb_title");P.profile.theme="premium";P.profile.audience="fun";var b=TXT("onb_title");P.profile.audience="expert";return[a,b]})(),gone:["onb_title_fun","you_title_fun","you_hearts","you_stickers","you_saved_fun","you_h_fun","album_count_fun"].filter(function(k){return!!D.words.tx[k]})})');
   ok('[path] PT says tu on the entry (Olá! Sou o, Guia-me, Vê, Escolhe, Tu)', /^Olá! Sou o /.test(w1.pt[0]) && w1.pt[1] === 'Guia-me' && /^Vê as histórias/.test(w1.pt[2]) && /^Escolhe/.test(w1.pt[3]) && w1.pt[4] === 'Tu', w1.pt);
   ok('[path] the framework\'s words name no wall (no Lisbon, 1755, Panorama, earthquake), and the wall\'s own word shows on the phone', !/Lisbon|1755|Panorama|earthquake/.test(w1.fw) && w1.wall === 'Lisbon · before 1755', [w1.fw, w1.wall]);
   ok('[path] Choose\'s title follows the audience, never the style (Playful + Expert: Expert\'s; Premium + Fun: Fun\'s), and the style\'s keys are gone', w1.aud[0] === 'Make the visit yours' && w1.aud[1] === 'Ready to explore Lisbon?' && w1.gone.length === 0, w1);

@@ -1,10 +1,10 @@
 // tests/bar.js: the one helper every test uses to drive the Editor's scope bar (#pbar, editor/kit.js's scopeBar) by real clicks, so a
-// change of the bar changes this file only. The bar's tabs are the five dimensions (style, mode, lang, audience, length: core/scope.js's
+// change of the bar changes this file only. The bar's tabs are the five dimensions (theme, mode, lang, audience, length: core/scope.js's
 // order, P.profile's fields), each listing only its options (no "All"; a follow pick such as Phone is not on the bar: it is the phone's
 // Settings' own), then the preview-only text and motion, and the Editor's rows "A pick in the phone's Settings" (settings|move, preview)
 // "Filling an empty field" (fill|everyone, one) and "The other language under a word" (other|shown, hidden).
 //   const { bar, barSel, barGroup, barPressed, barDefaults, barLine, barBack } = require('./bar');
-//   await bar(p, 'style', 'playful')      a real click on that option (scrolled into view first), then a short wait for the redraw
+//   await bar(p, 'theme', 'playful')      a real click on that option (scrolled into view first), then a short wait for the redraw
 //   barSel('mode', 'dark')                the option's selector, for a test that clicks it inside the page (a timed repaint)
 //   await barGroup(p, 'length')           the group's options as the bar shows them: [{v, on, off, def}], its follow tag
 //   await barDefaults(p)                  the options marked as the visitor's default, as "k|v"

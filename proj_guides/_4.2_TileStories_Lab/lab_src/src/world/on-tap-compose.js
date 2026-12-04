@@ -156,7 +156,7 @@ var TAP_RECIPES=[
   {key:"sheet",name:"Sheet with tiles",focus:"ring",parts:{layers:"single",body:"sheet",picture:"strip",place:"inbody",look:"roles",line:"none",route:"direct",tint:"look",marker:"show",sub:"inline",lift:"flat",facing:"phone",entrance:"pop",idle:"none"}},
   {key:"cardonly",name:"Card only",focus:"ring",parts:{layers:"single",body:"cardonly",picture:"none",place:"inbody",look:"pill",line:"none",route:"direct",tint:"look",marker:"show",sub:"inline",lift:"flat",facing:"phone",entrance:"pop",idle:"none"}}];
 /* each Style's default recipe (R3 §0; round L3b: Premium opens Fan-out, Plaque stays a recipe) */
-var TAP_STYLE_RECIPE={premium:"fan",playful:"balloon"};
+var TAP_STYLE_RECIPE={glass:"fan",balloons:"balloon"};
 
 /* ----- the resolver (pure; Unity OnTapComposeRule) ----- */
 function tapRecipe(key){return TAP_RECIPES.filter(function(r){return r.key===key})[0]||null}
@@ -194,8 +194,8 @@ function tapCascade(recipe,over,env){var R=tapRecipe(recipe)||TAP_RECIPES[0],pla
   return{over:o2,changes:ch}}
 
 /* ----- the data: the recipe and each part's override, design cells per Style x Mode ----- */
-scopeDeclare("D.app.onTap.recipe","design",function(c){return TAP_STYLE_RECIPE[c.style]||"plaque"});
-D.app.onTap.recipe=scopeFull("D.app.onTap.recipe",function(c){return TAP_STYLE_RECIPE[c.style]||"plaque"});
+scopeDeclare("D.app.onTap.recipe","design",function(c){return TAP_STYLE_RECIPE[themeStyleOf(c.theme)]||"plaque"});
+D.app.onTap.recipe=scopeFull("D.app.onTap.recipe",function(c){return TAP_STYLE_RECIPE[themeStyleOf(c.theme)]||"plaque"});
 D.app.onTap.compose={};
 TAP_PART_ORDER.forEach(function(k){scopeDeclare("D.app.onTap.compose."+k,"design","recipe");D.app.onTap.compose[k]=scopeFull("D.app.onTap.compose."+k,"recipe")});
 // A place's model on the wall (flat px box) and its region, the two that make the Marker part apply
@@ -254,7 +254,7 @@ function tcpPieceHtml(p,plan){return'<span class="tcp-piece tcp-piece--'+(plan.b
 function tcpRow(p,plan,btns,over){return'<div class="tap-row tcp-row">'+btns.map(function(b,i){return tcpBtn(p,b,i,plan,{over:over})}).join("")+'</div>'}
 // The body: a Card of the kit (components/surfaces.js) with its picture, its words and, in the body, the row or Media's kinds inline
 function tcpBody(p,plan,btns,ent,cls,inner){var open=ui.tap&&ui.tap.media,inl=open&&plan.sub==="inline",bleed=plan.picture==="bleed",row=plan.place==="inbody"&&btns.length?tcpRow(p,plan,btns,bleed&&tcpRamp()==="deep"):"",
-    drawn=ph.classList.contains("ts-style-playful")&&(plan.body==="plaque"||plan.body==="bubble"||plan.body==="card")&&!bleed;
+    drawn=ph.classList.contains("ts-style-balloons")&&(plan.body==="plaque"||plan.body==="bubble"||plan.body==="card")&&!bleed;
   /* round L3c: a bleeding picture keeps its own rounded frame (the look's motif at its top cut the picture's own content) */
   return compHtml("card",{layout:"tag",kind:"solid",hook:"tcp-body tap-tagp"+(drawn?" ts-drawn":"")+(cls?" "+cls:""),attrs:' data-family="content" data-seed="1"'+(p.soon?' data-tapact="soon"':p.card?' data-tapact="card"':"")+' role="group" aria-label="'+esc(L(p.name))+'"',
     thumbHtml:inner?"":tcpPic(p,plan,ent),wordsHtml:inner||tcpWords(p,plan,ent,inl),actions:(inl?tcpSub(p,plan,btns):row)})}
@@ -354,7 +354,7 @@ function tcpRampTone(smp,kind){var K=TAP_DECL.ramp,by=smp.map(function(q){return
   if(kind==="paper"){var t=l>=want?0:(want-l)/(1-l);c=c.map(function(v){return v+(1-v)*t})}else{var k=l<=want?1:want/l;c=c.map(function(v){return v*k})}
   return c.map(function(v){return Math.round(themeGamma(v))})}
 function tcpScrimFit(f){var bl=f.querySelector(".tap-bleed"),p=ui.tap&&placeById(ui.tap.id);if(!bl||!p)return;var pic=bl.querySelector(".tap-bleed__pic"),wd=bl.parentElement.querySelector(".tcp-words");if(!pic||!wd)return;
-  var w=pic.offsetWidth,h=pic.offsetHeight,land=f.classList.contains("tcp--land")&&f.classList.contains("tcp--ly-fan"),y0=land?wd.offsetLeft:wd.offsetTop,ramp=tcpRamp(),key=p.id+"|"+w+"|"+h+"|"+y0+"|"+(land?"x":"y")+"|"+themeMode()+"|"+P.profile.style+"|"+ramp,c0=TCP_SCRIM.cache[key],K=TAP_DECL.scrim,RK=TAP_DECL.ramp;
+  var w=pic.offsetWidth,h=pic.offsetHeight,land=f.classList.contains("tcp--land")&&f.classList.contains("tcp--ly-fan"),y0=land?wd.offsetLeft:wd.offsetTop,ramp=tcpRamp(),key=p.id+"|"+w+"|"+h+"|"+y0+"|"+(land?"x":"y")+"|"+themeMode()+"|"+P.profile.theme+"|"+ramp,c0=TCP_SCRIM.cache[key],K=TAP_DECL.scrim,RK=TAP_DECL.ramp;
   if(c0==null){var px=tcpScrimPixels();if(!px)return;var c=tapPictureCrop(p,w,h),pl=D.wall.plane,inks=[].map.call(wd.querySelectorAll(".tcp-title,.tcp-lede,.tcp-eye"),function(e){return themeRgbaCss(getComputedStyle(e).color)}),smp=[];
     for(var j=0;j<10;j++)for(var i=0;i<20;i++){var X=land?c.x0+(y0+(i+0.5)/20*(w-y0))/c.sc:c.x0+(i+0.5)/20*w/c.sc,Y=land?c.y0+(j+0.5)/10*h/c.sc:c.y0+(y0+(j+0.5)/10*(h-y0))/c.sc,ix=Math.min(px.w-1,Math.max(0,Math.floor(X/pl.w*px.w))),iy=Math.min(px.h-1,Math.max(0,Math.floor(Y/pl.h*px.h))),o=(iy*px.w+ix)*4;smp.push([px.data[o],px.data[o+1],px.data[o+2],1])}
     var tint=tcpRampTone(smp,ramp),a=K.max,worst=function(t){var m=1e9,g=null;smp.forEach(function(q){var u=themeOver([tint[0],tint[1],tint[2],t],q);inks.forEach(function(ink){var k=themeContrast(ink,u);if(k<m){m=k;g=u}})});return{k:m,g:g}},wr=worst(a);

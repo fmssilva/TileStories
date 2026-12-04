@@ -73,9 +73,9 @@ sectionDef("settings","visit",{name:"Your visit",line:"who is exploring, how lon
    settingsGrp(TXT("settings_length"),"vlength","length","prof",PROFILE_LENGTHS.map(function(t){return[t,TXT("length_"+t)]}),r.length)+
    '<small class="vsub">'+esc(fmt(TXT("length_minutes"),fmtNum(vtLevelMins()[r.length]||1)))+'</small>'+topics+pipe("settingsSlot.visit","")+'</section>'}});
 sectionDef("settings","look",{name:"Look and reading",line:"the style, light or dark, the text size, the language",fixed:"The text size is never hidden (accessibility).",draw:function(){
-  var langs=(D.wall.langs&&D.wall.langs.list||[]).filter(function(l){return l.code}),r=profileNow(),pr=P.profile,phone=TXT("mode_phone"),styles=themeOptions("style").map(function(o){return o.option});
-  return'<section class="vsec" data-varea="look">'+settingsArea("eye","settings_a_look","vlook")+settingsHeld(["style","mode","text"])+
-   settingsGrp(TXT("settings_style"),"vstyle","style","prof",styles.map(function(l){return[l,TXT("style_"+l)]}),r.style)+
+  var langs=(D.wall.langs&&D.wall.langs.list||[]).filter(function(l){return l.code}),r=profileNow(),pr=P.profile,phone=TXT("mode_phone"),themes=Object.keys(D.app.themes);
+  return'<section class="vsec" data-varea="look">'+settingsArea("eye","settings_a_look","vlook")+settingsHeld(["theme","mode","text"])+
+   settingsGrp(TXT("settings_style"),"vstyle","theme","prof",themes.map(function(l){return[l,TXT("style_"+l)]}),r.theme)+
    settingsGrp(TXT("settings_mode"),"vmode","mode","prof",[["phone",phone],["light",TXT("mode_light")],["dark",TXT("mode_dark")]],pr.mode)+
    settingsGrp(TXT("settings_text"),"vtext","text","prof",PROFILE_TEXTS.map(function(t){return[t,TXT("text_"+t)]}),pr.text)+
    (langs.length>1&&D.app.settings.language!==false?settingsGrp(TXT("language_switch"),"vlang","lang","vis",[["phone",phone]].concat(langs.map(function(l){return[l.code,l.name||l.code]})),pr.lang==="phone"?"phone":langNow().lang):"")+'</section>'}});

@@ -35,7 +35,7 @@ const { chromium, labUrl } = require('./pw');
   if (MUT.includes('tap')) { await R('tapAct=function(){tapClose()};""'); console.log('MUTATION: Story opens nothing') }
   if (MUT.includes('labels')) { await R('effectLabel=function(p){return p};""'); console.log('MUTATION: a knob\'s label is its code name') }
   if (MUT.includes('regress')) { await R('wallRound=function(P){return P};var _wfM=worldFromScreen;worldFromScreen=function(x,y){var w=_wfM(x,y);return{x:w.x+1,y:w.y}};""'); console.log('MUTATION: no corner smoothing; the inverse projection off') }
-  const prof = (style, mode, motion) => R(`P.profile.style="${style}";P.profile.mode="${mode}";P.profile.motion="${motion || 'phone'}";emit("profileChanged","test");""`);
+  const prof = (style, mode, motion) => R(`P.profile.theme="${style}";P.profile.mode="${mode}";P.profile.motion="${motion || 'phone'}";emit("profileChanged","test");""`);
   await R('P.gdVisitor&&(P.gdVisitor.prefs.tips="off");if(typeof gdStop==="function")gdStop("test");""');
   await prof('premium', 'light'); await R('setWall("lisbon");worldReveal();""'); await W(2500);
   // the page point of a wall point, and a pixel of the world canvas at a phone point

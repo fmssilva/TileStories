@@ -1,6 +1,6 @@
 """The review tools' shared part (ported from the World Lab's tools/review): the page over the Lab's local server, the profile
 matrix and the contact sheets. Python Playwright with the installed Edge (as the Node tests: no browser is downloaded).
-  PROFILES  rows: the audience (Family / Explorer / Expert) x the look (Premium / Playful) x light / dark x text M / XL: the visitor's
+  PROFILES  rows: the audience (Family / Explorer / Expert) x the Theme (Premium / Playful) x light / dark x text M / XL: the visitor's
             profile (P.profile, core/profile.js: the fields the profile bar and Settings write). A row is audience:look:mode:text.
   DEVICES   columns: screen/device.js's four (phone_p, phone_l, tablet_p, tablet_l).
 A cell: the state's code run in the page (#probe: LAB.run, the page's scope), then the phone's frame captured (#ph)."""
@@ -19,7 +19,7 @@ DEVICES = ['phone_p', 'phone_l', 'tablet_p', 'tablet_l']
 # the profile set as the visitor's Settings sets them
 BASE = ('if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("review",false);gdStop("review");closeOverlays();D.guidance.on=false;D.card.hints.on=false;'
         'LAB.previewBar=false;LAB.noCamera=false;LAB.wall="lisbon";ui.camX=.82;ui.camY=.5;ui.camZoom=1.1;P.guide.mute=true;P.introSeen=true;P.profile.motion="reduced";P.profile.lang="en";pointOpen("painting");'
-        'ui.device="{dev}";D.wall.theme={{}};P.profile.audience="{aud}";P.profile.length="";P.profile.style="{look}";P.profile.mode="{mode}";P.profile.text="{text}";emit("profileChanged","review");goScreen("main",{{stop:"closed",reset:true}});')
+        'ui.device="{dev}";D.wall.theme={{}};P.profile.audience="{aud}";P.profile.length="";P.profile.theme="{look}";P.profile.mode="{mode}";P.profile.text="{text}";emit("profileChanged","review");goScreen("main",{{stop:"closed",reset:true}});')
 
 
 def ensure_server():

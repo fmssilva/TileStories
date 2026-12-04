@@ -40,7 +40,7 @@ const { chromium, labUrl } = require('./pw');
   if (MUT.includes('explore')) { await R('xpPlaceRows=function(){return D.wall.pois.filter(function(p){return p.card&&!p.soon}).map(function(p,i){return{title:L(p.name),attrs:\' data-xpplace="\'+p.id+\'"\'}})};""'); console.log('MUTATION: Explore lists only the places with a card') }
   if (MUT.includes('regress')) { await R('prefOf=function(){return true};""'); console.log('MUTATION: the visitor\'s preferences are ignored') }
   await R('P.gdVisitor&&(P.gdVisitor.prefs.tips="off");if(typeof gdStop==="function")gdStop("test");D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;""');
-  const prof = (style, mode) => R(`P.profile.style="${style}";P.profile.mode="${mode}";emit("profileChanged","test");renderAll(true);""`);
+  const prof = (style, mode) => R(`P.profile.theme="${style}";P.profile.mode="${mode}";emit("profileChanged","test");renderAll(true);""`);
   const click = async sel => { const lc = p.locator('#ph ' + sel).first(); if (!(await lc.count())) return false; await lc.scrollIntoViewIfNeeded({ timeout: 3000 }).catch(() => {}); const bx = await lc.boundingBox({ timeout: 3000 }).catch(() => null); if (!bx) return false; await p.mouse.click(bx.x + bx.width / 2, bx.y + bx.height / 2); return true };
   const home = () => R('if(G.gd.pages)gdPagesEnd("test",false);G.gd.camPerm="allowed";G.gd.camLater=false;if(ui.fbx&&ui.fbx.consent)fbConsent("no");if(ui.tap)tapClose();stateHide();closeOverlays();findReset();LAB.noCamera=false;camTurn(0,0,0);setWall("lisbon");goScreen("main",{stop:"closed",reset:true});renderPhone(false);""');
   const page = () => R('var L=ph.querySelector(".gdpages:not(.gd-out)");L?L.dataset.page+(L.dataset.cam?":"+L.dataset.cam:""):""');
@@ -61,9 +61,9 @@ const { chromium, labUrl } = require('./pw');
   ok('[onboard] the first pages are one set: Choose, Azu\'s welcome, the camera, the wall (round L3g; no Who\'s exploring page of its own)', defs.join() === 'pg_choose,pg_hello,pg_camera,pg_wall', defs);
   const c0 = [await page(), await R('(ph.querySelector(".gdpages")||{dataset:{}}).dataset.q||""')];
   ok('[onboard] Choose comes first (One page: the style, light or dark, the text size, who, the language, how long and interests)', c0[0] === 'choose' && c0[1] === 'style,mode,text,aud,lang,length,interests', c0);
-  await click('.gdpages [data-chs="style|playful"]'); await W(400); await click('.gdpages [data-chs="audience|fun"]'); await W(400);
+  await click('.gdpages [data-chs="theme|playful"]'); await W(400); await click('.gdpages [data-chs="audience|fun"]'); await W(400);
   await click('.gdpages [data-chs="length|deep"]'); await W(400); await click('.gdpages [data-chs="int|architecture"]'); await W(400);
-  const c1 = await J('[P.profile.style,P.profile.audience,P.profile.length,P.profile.interests,scopeBarAt(),ph.classList.contains("ts-style-playful")||document.querySelector("#ph").className.indexOf("playful")>=0]');
+  const c1 = await J('[P.profile.theme,P.profile.audience,P.profile.length,P.profile.interests,scopeBarAt(),ph.classList.contains("ts-style-balloons")||document.querySelector("#ph").className.indexOf("playful")>=0]');
   ok('[onboard] real clicks on Choose set the profile: Playful, Fun, Deep, Architecture, and the page restyles', c1[0] === 'playful' && c1[1] === 'fun' && c1[2] === 'deep' && c1[3].join() === 'architecture' && c1[5], c1);
   ok('[onboard] the scope bar shows the same options (its Style, Audience and Visit length)', c1[4].style === 'playful' && c1[4].audience === 'fun' && c1[4].length === 'deep', c1[4]);
   await click('.gdpages [data-gdpg="next"]'); await W(500);
@@ -144,7 +144,7 @@ const { chromium, labUrl } = require('./pw');
   await home(); await fresh(); await R('D.app.start.on=false;gdLaunch("first");""'); await W(300);
   if (await R('!!ph.querySelector("[data-fbconsent=no]")')) { await click('[data-fbconsent="no"]'); await W(300) }   // round L2b's consent over the first pages
   await click('.gdpages [data-gdpg="next"]'); await W(400); await click('.gdpages [data-gdpg="skip"]'); await W(400);
-  const r1 = [await page(), ...(await J('[P.profile.audience,P.profile.asked,P.profile.style]'))];
+  const r1 = [await page(), ...(await J('[P.profile.audience,P.profile.asked,P.profile.theme]'))];
   ok('[regress] Skip on Choose keeps the defaults (Expert, asked) and goes to Azu\'s welcome (round L3g: never past it)', r1[0] === 'hello' && r1[1] === 'expert' && r1[2] === true && r1[3] === 'premium', r1);
   await R('if(G.gd.pages)gdPagesEnd("test",false);G.gd.camPerm="allowed";P.profile.asked=true;D.app.onboarding.askAudience="card";D.app.settings.wall=false;goScreen("you");openOverlay("settings");renderPhone(true);""'); await W(300);
   const r2 = await R('!ph.querySelector(\'.vset [data-varea="wall"]\')&&!!ph.querySelector(\'.vset [data-varea="sound"]\')'); await R('D.app.settings.wall=true;renderPhone(true);""');

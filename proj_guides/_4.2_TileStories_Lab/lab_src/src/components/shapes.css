@@ -1,6 +1,6 @@
 /* The shape primitives (components/shapes.js): a hand-drawn frame lays the part's ground itself, so the part's own ground, edge and
    shadow step aside while it is drawn (Playful, Wobble over 0); its words keep the padding the wobble needs (outline + wobble + 12 pt).
    A motif part (.ts-shape) is clipped by the script. Unity: RoughFrame (Painter2D) and TsMaskedImage. */
-.ts-drawn.ts-drawn--on,.ts-style-playful .ts-drawn.ts-drawn--on{border-image:none;border-color:var(--ts-clear);background-color:var(--ts-clear);box-shadow:none;
+.ts-drawn.ts-drawn--on,.ts-style-balloons .ts-drawn.ts-drawn--on{border-image:none;border-color:var(--ts-clear);background-color:var(--ts-clear);box-shadow:none;
   background-size:100% 100%;background-repeat:no-repeat   /* unity: sprite */}
 .ts-shape{overflow:hidden}

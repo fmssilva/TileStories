@@ -9,6 +9,10 @@ fails the build, and the regions are counted per file, a count that only goes do
               motion service's motionEase)
   regions     the marked regions a file holds (below): tools/theme_ratchet.json holds each file's count; a new one is an increase, so
               it shows in review
+  style_selectors  .ts-style-* selectors outside components/ (and the theme): a style's look lives in its components and materials
+              (V7 block 12, the placement rule); each file's count only goes down
+  domain_tokens    a domain's own token declared outside the theme (--ts-ontap-*, --ts-tap-*: a value a domain keeps to itself);
+              a material or a role instead; each file's count only goes down
 The four literal kinds are 0 in every file: one of them anywhere fails the build (the json never holds them: nothing re-allows one).
 The Editor (src/editor/: its skin is the Lab's, never themed) is left out, and so are two marked regions of a file: a Lab-only part
 (between the comments `LAB ONLY {` and `} LAB ONLY`: what never ships in the app: the Editor, the Lab page around the phone, the device's
@@ -41,6 +45,9 @@ MARKS = re.compile(r'/\*\s*(LAB ONLY|DATA) \{|\}\s*(LAB ONLY|DATA)\s*\*/')
 COMMENT = re.compile(r'/\*.*?\*/', re.S)
 # an easing curve written by hand: cubic-bezier(), or an animate() option's easing:"..." (easing:"cubic-bezier(...)" is one curve)
 CURVE = re.compile(r'''cubic-bezier\(|\beasing\s*:\s*["'](?!cubic-bezier)''')
+# V7a's guard (the placement rule): a style selector outside components/, a domain token declared outside the theme
+STYLE_SEL = re.compile(r'\.ts-style-[a-z]+')
+DOMAIN_TOKEN = re.compile(r'--ts-(?:ontap|tap)-[a-z0-9-]+\s*:')
 SIZE = re.compile(r'font-size:\s*(?:calc\()?([0-9.]+)px|font:[^;{}"\'<>]*?\b([0-9.]+)px')
 
 
@@ -81,27 +88,31 @@ def count(errors=None):
             t = sum(1 for m in SIZE.finditer(s) if float(m.group(1) or m.group(2)) < 13)
             d = len(DURATION.findall(s))
             e = len(CURVE.findall(s))
-            if c or t or d or e or r:
-                out[rel] = {'colours': c, 'small_type': t, 'durations': d, 'curves': e, 'regions': r}
+            y = 0 if rel.startswith('components/') else len(STYLE_SEL.findall(s))
+            k = len(DOMAIN_TOKEN.findall(s))
+            if c or t or d or e or r or y or k:
+                out[rel] = {'colours': c, 'small_type': t, 'durations': d, 'curves': e, 'regions': r, 'style_selectors': y, 'domain_tokens': k}
     return out
 
 
 LITERALS = ('colours', 'small_type', 'durations', 'curves')
-KINDS = LITERALS + ('regions',)
+RATCHETED = ('regions', 'style_selectors', 'domain_tokens')
+KINDS = LITERALS + RATCHETED
 
 
 def regions_of(now):
     """the json's shape: each file's regions (the literal kinds are never held: they are 0 everywhere)"""
-    return {f: {'regions': c['regions']} for f, c in now.items() if c['regions']}
+    return {f: {k: c[k] for k in RATCHETED if c[k]} for f, c in now.items() if any(c[k] for k in RATCHETED)}
 
 
 def lowered(now, base):
     """--lower: per file the smaller of now's regions and base's; a file at 0 leaves; a file base does not name is never added"""
     out = {}
     for f, b in base.items():
-        r = min(now.get(f, {}).get('regions', 0), b.get('regions', 0))
+        r = {k: min(now.get(f, {}).get(k, 0), b.get(k, 0)) for k in RATCHETED}
+        r = {k: v for k, v in r.items() if v}
         if r:
-            out[f] = {'regions': r}
+            out[f] = r
     return out
 
 
@@ -118,19 +129,20 @@ def main():
     up, down, lit = [], [], []
     for f, c in now.items():
         lit += ['%s %s %d' % (f, k, c[k]) for k in LITERALS if c[k]]
-        was = base.get(f, {}).get('regions', 0)
-        if c['regions'] > was:
-            up.append('%s regions %d (allowed %d)' % (f, c['regions'], was))
-        elif c['regions'] < was:
-            down.append('%s regions %d (was %d)' % (f, c['regions'], was))
+        for k in RATCHETED:
+            was = base.get(f, {}).get(k, 0)
+            if c[k] > was:
+                up.append('%s %s %d (allowed %d)' % (f, k, c[k], was))
+            elif c[k] < was:
+                down.append('%s %s %d (was %d)' % (f, k, c[k], was))
     for f, c in base.items():
         if f not in now:
             down.append('%s gone (was %s)' % (f, c))
     tot = lambda d, k: sum(v.get(k, 0) for v in d.values())
     bad = up or errors or lit
-    print('%s   theme ratchet: %d colour literals, %d phone sizes under 13 px, %d duration literals, %d easing curves (allowed 0 each) and %d marked regions in %d files (allowed %d); %d literals, %d region increases, %d counts to lower%s' % (
+    print('%s   theme ratchet: %d colour literals, %d phone sizes under 13 px, %d duration literals, %d easing curves (allowed 0 each) and %d marked regions in %d files (allowed %d), %d style selectors outside components/ (allowed %d), %d domain tokens outside the theme (allowed %d); %d literals, %d increases, %d counts to lower%s' % (
         'FAIL' if bad else 'ok', tot(now, 'colours'), tot(now, 'small_type'), tot(now, 'durations'), tot(now, 'curves'), tot(now, 'regions'), len(now),
-        tot(base, 'regions'), len(lit), len(up), len(down), ' (python tools/theme_ratchet.py --lower)' if down else ''))
+        tot(base, 'regions'), tot(now, 'style_selectors'), tot(base, 'style_selectors'), tot(now, 'domain_tokens'), tot(base, 'domain_tokens'), len(lit), len(up), len(down), ' (python tools/theme_ratchet.py --lower)' if down else ''))
     for x in lit:
         print('  literal: ' + x + ' (outside a region: a token, or a LAB ONLY / DATA region when it is the Lab\'s or art)')
     for u in up:

@@ -20,10 +20,10 @@
    offline), ConsentView, ExperimentRule, MetricsLogger. */
 COMP["ap:feedback"]=["Feedback","Feedback"];
 D.app.feedback={ages:{study:18,metrics:13},endpoint:"Web3Forms · tilestories-content",content:true,ask:"any",study:false,sus:true,ueqs:true,metrics:true,
-  experiments:[{id:"x_presence",what:"presence",on:false},{id:"x_length",what:"length",on:false},{id:"x_style",what:"style",on:false}]};
+  experiments:[{id:"x_presence",what:"presence",on:false},{id:"x_length",what:"length",on:false},{id:"x_style",what:"theme",on:false}]};
 /* the framework's options an experiment may compare (fixed: each one already a visitor's or an author's option) */
 var FB_EXP_KINDS={presence:{name:"How places show",options:["point","region"],names:["Markers","Outlines"]},
-  length:{name:"Depth",options:["quick","classic"],names:["Quick","Normal"]},style:{name:"The style",options:["premium","playful"],names:["Premium","Playful"]}};
+  length:{name:"Depth",options:["quick","classic"],names:["Quick","Normal"]},theme:{name:"The theme",options:["premium","playful"],names:["Premium","Playful"]}};
 P.fb={consent:null,who:"",id:"",session:"",variant:{},asked:{},open:{}};
 ui.fbx={consent:false,form:null,pick:false,op:null,sent:null,dry:false,opened:[]};
 LAB.outbox=[];
@@ -112,7 +112,7 @@ function fbStart(){P.fb.id=P.fb.id||fbAnonId();P.fb.session=studySessionId();P.f
   if(fbStudyOn())(fbCfg().experiments||[]).forEach(function(x){if(!(x.on===true||x.on==="true"))return;var K=FB_EXP_KINDS[x.what];if(!K)return;P.fb.variant[x.id]=fbPick(P.fb.id,{id:x.id,options:K.options})});
   fbApply();fbLog("consent","app","yes · "+(P.fb.who||"adult"));studyStartLog()}
 /* a variant applied: the profile's own options (the style, the Depth) as the visitor's pick; the presence through the world's answer */
-function fbApply(){var V=P.fb.variant;(fbCfg().experiments||[]).forEach(function(x){var v=V[x.id];if(!v)return;if(x.what==="style")setProfile("style",v,"experiment");if(x.what==="length")setProfile("length",v,"experiment")});worldKick()}
+function fbApply(){var V=P.fb.variant;(fbCfg().experiments||[]).forEach(function(x){var v=V[x.id];if(!v)return;if(x.what==="theme")setProfile("theme",v,"experiment");if(x.what==="length")setProfile("length",v,"experiment")});worldKick()}
 function fbVariantOf(what){var x=(fbCfg().experiments||[]).filter(function(e){return e.what===what})[0];return x?P.fb.variant[x.id]||"":""}
 on("world.presence",function(p){var v=fbVariantOf("presence");if(!v)return;if(v==="region")return p.world.shapes&&p.world.shapes.length?"region":undefined;return"point"});
 

@@ -13,7 +13,7 @@ function actionRole(key){var a=typeof ACTION!=="undefined"&&ACTION[key];return a
 /* the lip (R2 §2.1, Duolingo's): Under, the face over a lip of its own colour's darker shade, straight down; a press sinks the face into it
    (--ts-duration-press) and lets it back up (--ts-duration-release); Down-right, the frame's ink shadow down and to the right (the
    9-slice sprites); None, flat. Its height is the look's (--ts-lip-s / -m / -l: Premium 0). Unity: ButtonView's lip child, a translate on :active */
-var COMP_LIP={key:"lip",label:"Lip",values:["under","downright","none"],labels:["Under","Down-right","None"],def:{premium:"none",playful:"under"},varies:"design",
+var COMP_LIP={key:"lip",label:"Lip",values:["under","downright","none"],labels:["Under","Down-right","None"],def:{glass:"none",balloons:"under"},varies:"design",
   help:"What a button stands on. Under: a lip in its colour's darker shade straight under it; a press sinks the face into it in 70 ms and it comes back up in 220 ms (Playful). Down-right: the frame's ink shadow down and to the right. None: flat (Premium). The lip's height is the look's (S 3, M 4, L 6 in Playful; none in Premium)."};
 
 /* ----- Button: one per kind of action; main is the one accent fill of a view (rule D5) ----- */
@@ -49,7 +49,7 @@ function statusDotHtml(st){return'<i class="ts-ibtn__dot ts-ibtn__dot--'+st+'" a
 /* ----- Icon button: a disc in a 48 pt target; S 36 (the card's --ts-chrome-disc), M 44, L 52 (call 15 D1-D3) ----- */
 componentDef("iconButton",{name:"Icon button",family:"buttons",cls:"ts-ibtn",unity:"IconButtonView (new): the card's discs (close, settings, menu), the page bar's back, the blocks' Play",
   options:[{key:"shape",label:"Shape",values:["circle","rounded"],labels:["Circle","Rounded square"],def:"circle",help:"The disc of every icon button. Rounded square: the theme's medium radius."},
-    {key:"surface",label:"Surface",values:["glass","solid"],labels:["Glass","Solid"],def:{premium:"glass",playful:"solid"},varies:"design",
+    {key:"surface",label:"Surface",values:["glass","solid"],labels:["Glass","Solid"],def:{glass:"glass",balloons:"solid"},varies:"design",
      help:"Glass: the app glass over the camera (blurred, or a dense tint with Glass Solid). Solid: the action button's opaque ground. A look may pick its own (Playful: Solid)."},COMP_LIP],
   props:[["size","S 36 / M 44 / L 52, always in a 48 pt target"],["kind","glass (the disc) / plain (the glyph on its panel, no disc: a player's transport) / outline (a hairline ring) / main (F4: the one Play in view, the accent)"],["state","pressed / selected (✓) / disabled / more (+N) / open (round L3b: its sub-buttons are open or it is the current choice: a ring, its words bolder; kept while the group is open)"],
     ["label","words under it"],["status","round V1e: a status dot on the disc, its shape and mark and motion never colour alone: ok green filled with a slow pulse, look orange half-filled turning, limited orange half-filled still, gone red with ! blinking, error dark red with ×, off a hollow grey ring; the glyph stays the host's"],["surface","over-media: on a picture (F3), chosen by the host"]],

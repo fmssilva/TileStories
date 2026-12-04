@@ -14,7 +14,7 @@
 .ts-panel--solid{background:var(--ts-panel);box-shadow:0 0 0 var(--ts-line-width) var(--ts-hair),0 var(--ts-space-1) var(--ts-space-4) var(--ts-elevation-2)   /* unity: sprite (card_block_shadow, tinted --ts-elevation-2) */}
 /* inside a card (call 24 G10): Flat, the default, is the second surface with no rim and no shadow; Raised keeps the solid panel's own */
 .ts-panel--nested.ts-panel--inCard-flat.ts-panel--solid{background:var(--ts-surface-2);box-shadow:none}
-.ts-style-playful .ts-panel--nested.ts-panel--inCard-flat.ts-panel--solid{border-image:none;border-radius:var(--ts-radius-card);background:var(--ts-surface-2)}
+.ts-style-balloons .ts-panel--nested.ts-panel--inCard-flat.ts-panel--solid{border-image:none;border-radius:var(--ts-radius-card);background:var(--ts-surface-2)}
 /* the photo card: the words on the hero's fixed shade (a fixed rule: both modes) */
 .ts-panel--photo{min-height:var(--ts-media-height);display:flex;flex-direction:column;justify-content:flex-end;border:0;background-size:cover;background-position:center;color:var(--ts-on-scrim)}
 .ts-panel__shade{position:absolute;inset:0;background:linear-gradient(180deg,var(--ts-clear) 30%,var(--ts-hero-glow) 62%,var(--ts-scrim-hero))   /* unity: ramp (hero_scrim.png) */}
@@ -30,9 +30,9 @@
 .ts-panel--anchor::after{content:"";position:absolute;bottom:100%;left:var(--ts-space-6);border:var(--ts-bubble-tail) solid var(--ts-clear);border-top:0;border-bottom-color:var(--ts-panel)}
 .ts-panel--anchor .ts-panel__body{color:var(--ts-ink)}
 /* Playful: the panels on the paper frame (the dark one is the glazed tile); ink and photo keep their own */
-.ts-style-playful .ts-panel--solid,.ts-style-playful .ts-panel--glass{border-style:solid;border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-panel-up);overflow:visible}
-.ts-style-playful .ts-panel--anchor::after{display:none}
-.ts-style-playful .ts-panel--ink,.ts-style-playful .ts-panel--photo{border-radius:var(--ts-radius-l);box-shadow:var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard)}
+.ts-style-balloons .ts-panel--solid,.ts-style-balloons .ts-panel--glass{border-style:solid;border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-panel-up);overflow:visible}
+.ts-style-balloons .ts-panel--anchor::after{display:none}
+.ts-style-balloons .ts-panel--ink,.ts-style-balloons .ts-panel--photo{border-radius:var(--ts-radius-l);box-shadow:var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard)}
 
 /* ----- Sheet and grabber ----- */
 /* the surface every sheet shares: the card's ground, the top corners, the elevation */
@@ -76,8 +76,8 @@
 .ts-sheet__dim{position:absolute;inset:0;z-index:var(--ts-layer-sheet);background:var(--ts-scrim)}
 .ts-motion-reduced .ts-sheet{transition:none}
 /* Playful: the sheet's top edge and sides in the frame's line */
-.ts-style-playful .ts-sheet{border-style:solid;border-color:var(--ts-clear);border-width:var(--ts-outline-width) var(--ts-outline-width) 0;border-image:var(--kb-sheet);box-shadow:none}
-.ts-style-playful .ts-sheet--placed.ts-sheet--full{border-image:none;border-width:0}
+.ts-style-balloons .ts-sheet{border-style:solid;border-color:var(--ts-clear);border-width:var(--ts-outline-width) var(--ts-outline-width) 0;border-image:var(--kb-sheet);box-shadow:none}
+.ts-style-balloons .ts-sheet--placed.ts-sheet--full{border-image:none;border-width:0}
 
 /* ----- Top bar ----- */
 .ts-topbar{position:relative;display:flex;flex-direction:column;padding:0 var(--ts-space-2) var(--ts-space-2);color:var(--ts-ink);
@@ -100,7 +100,7 @@
 .ts-topbar__mid small{font:400 var(--ts-size-caption)/1.2 var(--ts-font-body);color:var(--ts-ink-2)}
 .ts-topbar__mid small b{font:700 var(--ts-size-caption)/1.2 var(--ts-font-body);color:var(--ts-ink)}
 .ts-topbar__title{padding:0 var(--ts-space-2);font:600 var(--ts-size-display)/1.1 var(--ts-font-display)}
-.ts-style-playful .ts-topbar--compact .ts-topbar__mid > b{font-family:var(--ts-font-body);font-weight:700}
+.ts-style-balloons .ts-topbar--compact .ts-topbar__mid > b{font-family:var(--ts-font-body);font-weight:700}
 
 /* ----- Dialog ----- */
 .ts-dialog__scrim{position:absolute;inset:0;z-index:var(--ts-layer-dialog);background:var(--ts-scrim)}
@@ -111,7 +111,7 @@
 .ts-dialog__body{margin:0;font:400 var(--ts-size-body)/1.5 var(--ts-font-body);color:var(--ts-ink-2)}
 .ts-dialog__actions{display:flex;justify-content:flex-end;gap:var(--ts-space-3);margin-top:var(--ts-space-2)}
 .ts-dialog--actions-stacked .ts-dialog__actions{flex-direction:column-reverse}
-.ts-style-playful .ts-dialog{border-style:solid;border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-panel-up)}
+.ts-style-balloons .ts-dialog{border-style:solid;border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-panel-up)}
 
 /* ----- Card (components/surfaces.js, round L2): its parts on the tokens; a use with its own part names (the Tile) keeps its own rules ----- */
 .ts-card__words{display:flex;flex-direction:column;gap:var(--ts-space-1);min-width:0}
@@ -134,3 +134,12 @@
    reads thinner than another. Unity: camera-glass (the camera-blur radius --ts-app-glass-blur; Glass Solid: 0) */
 .ts-pointer,.ts-ibtn--over-media .ts-ibtn__disc,.ts-btn--over-media,.ts-chip--over-media,.ts-badge--tag-glass.ts-badge--tag,.ts-badge--tag.ts-badge--glass,.cw-tog,.cmini{
   -webkit-backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px));backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px))   /* unity: camera-glass */}
+/* ----- Materials: Glass (V7a: the recipe the main screen, the Mini, the AR panel and the card on the wall copied, one class; components/
+   surfaces.js MATERIALS). The ink and the fill; --raised adds the rim and a lift fitted to the piece (--lift-s, --lift-m; the large by
+   default), --read the reading density, --edge a bordered piece's edge colour. Unity: .ts-mat-glass from ThemeAsset.surfaces ----- */
+.ts-mat-glass.ts-mat-glass{--ts-ink:var(--ts-glass-over-ink);--ts-ink-2:var(--ts-glass-over-ink);background:var(--ts-glass-over);color:var(--ts-glass-over-ink)}
+.ts-mat-glass.ts-mat-glass--raised{box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-glass-over-edge),0 var(--ts-mat-lift-y,var(--ts-space-2)) var(--ts-mat-lift-blur,var(--ts-space-5)) var(--ts-glass-over-shadow)}
+.ts-mat-glass--lift-s{--ts-mat-lift-y:var(--ts-space-1);--ts-mat-lift-blur:var(--ts-space-3)}
+.ts-mat-glass--lift-m{--ts-mat-lift-y:var(--ts-space-1);--ts-mat-lift-blur:var(--ts-space-4)}
+.ts-mat-glass.ts-mat-glass--read{background:var(--ts-glass-read)}
+.ts-mat-glass.ts-mat-glass--edge{border-color:var(--ts-glass-over-edge)}

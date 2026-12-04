@@ -79,7 +79,7 @@ on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
     prow("Underline a term",pseg("D.card.ctl.term.underline",["first","every"],["The first time on the card","Every time"]),"Repeated underlines clutter the body text."));
   setRow(d,"s5loc","Style",row("Style",pseg("D.card.ctl.locate.style",["pin","pin_label","glass"],["Floating Pin","Pin + Label","Glass + Ping"]),"Pin + Label: the pin with \"Find it on the wall\" while there is room. Glass + Ping: the pin in a glass disc that pings."));
   addRows(d,"s5loc",'<div class="note">Hidden without the camera. It does not depend on the Navigation Bar.</div>');
-  /* each card part's foldout says which component draws it (App › Design system › Components) and what its use sets; a value another
+  /* each card part's foldout says which component draws it (App › 1.2 Styles › Components) and what its use sets; a value another
      node owns is a reference row to it, never a second switch (EDITOR_INDEX §1.4) */
   addRows(d,"s5pagechrome",'<div class="note">A block may set its own page chrome (Blocks › its block › Page chrome: Override).</div>');
   addRows(d,"s5opener",edRefRow("Start","D.card.secCfg.start","4.2","s2start")+edRefRow("Motion","D.card.secCfg.motion","4.2","s2start")+edRefRow("Colour","D.card.secCfg.colour","4.2","s2tint")+edRefRow("Its eyebrow: the section's name",null,"4.2","s2cfg"));

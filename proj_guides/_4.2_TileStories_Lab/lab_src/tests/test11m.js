@@ -38,7 +38,7 @@ const fs = require('fs'), path = require('path');
     console.log('MUTATION: a Settings pick is always held (the bar never moves), and an edit lands in the phone\'s cell instead of the bar\'s');
   }
   const reset = 'if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdStop("test");closeOverlays();LAB.previewBar=false;LAB.noCamera=false;LAB.phone.lang=null;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;' +
-    'D.wall.theme={};Object.assign(D.app.theme,{mode:"light",style:"premium"});D.wall.langs.opensIn="phone";D.app.defaultAudience="expert";D.app.defaultLength="classic";' +
+    'D.wall.theme={};Object.assign(D.app.theme,{mode:"light",theme:"premium"});D.wall.langs.opensIn="phone";D.app.defaultAudience="expert";D.app.defaultLength="classic";' +
     'P.profile=profileDefaults();P.profile.asked=true;P.profile.motion="reduced";ui.scopeHold=null;ui.scopeSettings="move";' +
     'pointOpen("painting");goScreen("main",{stop:"half",reset:true});ui.tab="app";ui.level=1;ui.op={};emit("profileChanged","test");renderAll(false);""';
   await R(reset); await W(400);
@@ -62,8 +62,8 @@ const fs = require('fs'), path = require('path');
 
   // ---------- [follow] ----------
   const face = () => R('var t=[].slice.call(ph.querySelectorAll(".hero *")).filter(function(x){return[].some.call(x.childNodes,function(n){return n.nodeType===3&&/Ribeira Palace/.test(n.textContent)})})[0];t?getComputedStyle(t).fontFamily:""');
-  await bar(p, 'style', 'playful');
-  ok('[follow] Style › Playful: P.profile.style, the phone\'s ts-style-playful, its rounded titles (Fredoka)', (await R('P.profile.style')) === 'playful' && /ts-style-playful/.test(await cls()) && /Fredoka/.test(await face()));
+  await bar(p, 'theme', 'playful');
+  ok('[follow] Style › Playful: P.profile.theme, the phone\'s ts-style-balloons, its rounded titles (Fredoka)', (await R('P.profile.theme')) === 'playful' && /ts-style-balloons/.test(await cls()) && /Fredoka/.test(await face()));
   await barBack(p); await bar(p, 'mode', 'dark');
   ok('[follow] Mode › Dark: the phone\'s ts-mode-dark', (await R('P.profile.mode')) === 'dark' && /ts-mode-dark/.test(await cls()));
   await barBack(p); await bar(p, 'lang', 'pt');
@@ -87,7 +87,7 @@ const fs = require('fs'), path = require('path');
   await R('closeOverlays();ui.tab="app";ui.op={"n:1.2":true,"ap:look":true};renderEditor();""'); await W(300);
   await tap('#ed [data-set="@D.app.theme.accent"][data-v="garden"]');
   const hc = JSON.parse(await R('JSON.stringify(D.app.theme.accent)'));
-  ok('[settings] while the bar holds, an edit (App › Accent › Garden) lands in the bar\'s cell (Premium · Light), not the phone\'s (Dark)', hc['style:premium|mode:light'] === 'garden' && hc['style:premium|mode:dark'] !== 'garden', hc);
+  ok('[settings] while the bar holds, an edit (App › Accent › Garden) lands in the bar\'s cell (Premium · Light), not the phone\'s (Dark)', hc['theme:premium|mode:light'] === 'garden' && hc['theme:premium|mode:dark'] !== 'garden', hc);
   await tap('#undo');
   await tap('#pbar [data-pfhold]');
   ok('[settings] Back to the bar: the phone back on Light, no hold, no line', /ts-mode-light/.test(await cls()) && (await R('ui.scopeHold===null')) && (await barLine(p)) === '');
@@ -102,7 +102,7 @@ const fs = require('fs'), path = require('path');
   const lgp = await barGroup(p, 'lang');
   ok('[phone] Settings › Language › Phone: the bar\'s Language follows ("· Phone")', /Phone/.test(lgp.follow) && (await R('P.profile.lang')) === 'phone', lgp);
   await tap('#ph .vset [data-prof="audience|fun"]');
-  const sg = await barGroup(p, 'style'), ln = await barGroup(p, 'length');
+  const sg = await barGroup(p, 'theme'), ln = await barGroup(p, 'length');
   ok('[phone] Settings › Fun: Style stays on Premium and Visit length on Classic, no follow tag (the dimensions are independent)', sg.opts.filter(o => o.on)[0].v === 'premium' && !sg.follow && ln.opts.filter(o => o.on)[0].v === 'classic' && !ln.follow, { sg, ln });
 
   // ---------- [edit] ----------
@@ -111,7 +111,7 @@ const fs = require('fs'), path = require('path');
   await bar(p, 'mode', 'dark');
   await tap('#ed [data-set="@D.app.theme.accent"][data-v="garden"]'); await W(200);
   const acc1 = JSON.parse(await R('JSON.stringify(D.app.theme.accent)')), u1 = await R('undoPast.length');
-  ok('[edit] off a default (Mode › Dark), a click on App › Accent › Garden lands in the Premium · Dark cell only, one Undo step', acc1['style:premium|mode:dark'] === 'garden' && acc1['style:premium|mode:light'] === JSON.parse(acc0)['style:premium|mode:light'] && u1 === u0 + 1, { acc1, u0, u1 });
+  ok('[edit] off a default (Mode › Dark), a click on App › Accent › Garden lands in the Premium · Dark cell only, one Undo step', acc1['theme:premium|mode:dark'] === 'garden' && acc1['theme:premium|mode:light'] === JSON.parse(acc0)['theme:premium|mode:light'] && u1 === u0 + 1, { acc1, u0, u1 });
   ok('[edit] no view-only line or mark (the Editor edits on every option), the phone on Garden', (await barLine(p)) === '' && !(await R('ed.classList.contains("ed--viewonly")')) && /ts-accent-garden/.test(await cls()));
   await tap('#undo');
   ok('[edit] Undo puts the cell back', (await R('JSON.stringify(D.app.theme.accent)')) === acc0);
@@ -119,7 +119,7 @@ const fs = require('fs'), path = require('path');
   // merge P6.3 (call 75 d, edit in place): the style a visitor starts on is the theme's own pick, edited in 1.2 Theme and mode; 1.1's
   // defaults show it as a link row there
   await R('ui.op={"ap:look":true};renderEditor();""'); await W(200);
-  await tap('#ed [data-fo="ap:look"] [data-set="@D.app.theme.style"][data-v="playful"]');
+  await tap('#ed [data-fo="ap:look"] [data-set="@D.app.theme.theme"][data-v="playful"]');
   const dfs = await barDefaults(p);
   ok('[edit] 1.2 Theme and mode › Style a visitor starts on › Playful (a real click; 1.1\'s defaults link to it): the bar\'s default mark moves and the bar goes with it', dfs.indexOf('style|playful') >= 0 && (await barPressed(p)).indexOf('style|playful') >= 0, dfs);
   await tap('#undo');
@@ -152,7 +152,7 @@ const fs = require('fs'), path = require('path');
   const pats = [/["']look\|/, /"Appearance"/, /appearance_/, /\btime_/, /profileBar/], hits = [];
   files.forEach(f => { const s = fs.readFileSync(f, 'utf8'); pats.forEach(r => { if (r.test(s)) hits.push(path.relative(SRC, f) + ' ' + r) }) });
   ok('[names] no "look|", "Appearance", appearance_, a word key time_ or profileBar left in src/', hits.length === 0, hits);
-  const knob = await R('JSON.stringify([themeOptions("style").map(function(o){return o.option}),themeOptions("look").length,D.app.theme.style,"look" in D.app.theme])');
+  const knob = await R('JSON.stringify([themeOptions("style").map(function(o){return o.option}),themeOptions("look").length,D.app.theme.theme,"look" in D.app.theme])');
   ok('[names] the theme knob is "style" (premium, playful), no "look" knob or D.app.theme.look', knob === JSON.stringify([['premium', 'playful'], 0, 'premium', false]), knob);
   const rs = await R('JSON.stringify([TXOWN.settings_appearance,TXOWN.visitor_settings])');
   ok('[names] the framework\'s settings_appearance and visitor_settings are retired (CardStrings: PROPOSED renames)', rs === JSON.stringify(['retired', 'retired']), rs);

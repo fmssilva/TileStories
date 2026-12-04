@@ -8,7 +8,7 @@
    C#: resolves once per change, sets BlockBindContext.ReduceMotion and the root's class); the kinds map onto the family rules that exist
    (ElementMotionRule, HeroMotionRule, NavScrollRule, LocateFabRule, OpenRowMotionRule). */
 
-/* what Reduce Motion does to a transition (App › Depth and motion › Under Reduce Motion): "fade" (a 0.2 s dissolve: Apple's guidance
+/* what Reduce Motion does to a transition (App › 1.2 Styles › Effects › Under Reduce Motion): "fade" (a 0.2 s dissolve: Apple's guidance
    for Reduce Motion swaps slides and zooms for dissolves) | "cut" (instant). The theme's duration tokens follow it (core/theme.js:
    the motion knob's Reduced option and its cut set). Unity: a field of the motion knob's option (guess) */
 D.app.motion={reduced:"fade"};

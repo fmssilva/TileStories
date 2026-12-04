@@ -1,4 +1,4 @@
-/* App › 1.2.2 Tokens: every theme token by family, its value in the four looks (DEV, read only).
+/* App › 1.2.1 Tokens › Token table: every theme token by family, its value in the four looks (DEV, read only).
    Unity: ThemeAsset -> Theme.default.uss, one token of the same name each.
    The author changes the look through 1.2.1 knobs and 1.2.4 options, never a token. */
 // [key, name, test(name, kind)]: first match wins, the last is the catch-all
@@ -15,15 +15,15 @@ var TOK_FAMILIES=[["colours","Colour roles",function(n,k){return k==="colours"&&
   ["layers","Layers",function(n){return /layer|z-/.test(n)}],
   ["sizes","Sizes",function(){return true}]];
 var TOK_LOOKS=[["premium","light","Premium light"],["premium","dark","Premium dark"],["playful","light","Playful light"],["playful","dark","Playful dark"]];
-// Every token name of the table (shared, card, modes, knob options) with its kind, unique, in the table's order
+// Every token name of the table (shared, card, modes, styles, knob options) with its kind, unique, in the table's order
 function appTokenKinds(){var out={},lay=function(set){THEME_KINDS.forEach(function(k){(set&&set[k]||[]).forEach(function(t){if(!out[t.name])out[t.name]=k})})},mode=function(o){(o.modes||[]).forEach(function(m){lay(m.tokens)})};
   lay(D.theme.shared);lay(D.theme.card);mode(D.theme);
-  D.theme.knobs.forEach(function(o){lay(o.shared);mode(o)});return out}
+  D.theme.styles.concat(D.theme.knobs).forEach(function(o){lay(o.shared);mode(o)});return out}
 // One look's cell: a colour as swatch + value (+ contrast on the card's ground), else the value
 function appTokenCell(name,kind,v,ground,fam){if(v===undefined)return"-";var s=kind==="colours"?appAddVal(v):esc(String(v)),a=themeRgba(v),g=themeRgba(ground||"");
   return s+(fam==="colours"&&a&&g?" "+themeContrast(a,g).toFixed(1)+":1":"")}
 // The Tokens body: one foldout per family, one read-only row per token (additions first, then by name)
-function appTokens(){var kinds=appTokenKinds(),names=Object.keys(kinds),add={},res=TOK_LOOKS.map(function(l){return themeResolve(l[1],Object.assign({},themePicks(),{style:l[0]}))}),fams={};
+function appTokens(){var kinds=appTokenKinds(),names=Object.keys(kinds),add={},res=TOK_LOOKS.map(function(l){return themeResolve(l[1],Object.assign({},themePicks(),{style:themeStyleOf(l[0])}))}),fams={};
   themeAdditions().forEach(function(x){add[x.name]=1});
   TOK_FAMILIES.forEach(function(f){fams[f[0]]=[]});
   names.forEach(function(n){for(var i=0;i<TOK_FAMILIES.length;i++)if(TOK_FAMILIES[i][2](n,kinds[n])){fams[TOK_FAMILIES[i][0]].push(n);return}});

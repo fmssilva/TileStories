@@ -36,7 +36,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
   const tap = async sel => { await p.locator(sel).first().scrollIntoViewIfNeeded(); await p.click(sel); await W(300) };
   const reset = 'if(G.on)stopTour();closeOverlays();LAB.previewBar=false;LAB.rowDemo=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.profile.lang="en";' +
-    'P.profile.motion="phone";LAB.phone=LAB.phone||{};LAB.phone.reduce=false;P.profile.text="m";P.profile.style="auto";P.profile.mode="phone";D.wall.theme={};Object.assign(D.app.theme,{mode:"light",style:"premium"});SCOPE_KNOB_SLOTS.forEach(function(k){D.app.theme[k]=scopeFull("D.app.theme."+k,function(c){return themeStyleOwn(c.style,k)})});scopeExpandAll();' +
+    'P.profile.motion="phone";LAB.phone=LAB.phone||{};LAB.phone.reduce=false;P.profile.text="m";P.profile.theme="auto";P.profile.mode="phone";D.wall.theme={};Object.assign(D.app.theme,{mode:"light",theme:"premium"});SCOPE_KNOB_SLOTS.forEach(function(k){D.app.theme[k]=scopeFull("D.app.theme."+k,function(c){return themeOwn(c.theme,k)})});scopeExpandAll();' +
     'D.app.components.media.dim="standard";D.app.components.media.shape="rounded";D.app.components.media.bleed="off";D.card.blockDefs.sources.o.look="confidence";D.card.blockDefs.status.o.look="scale";' +
     'applyTokens();pointOpen("painting");ui.device="phone_p";DEVICES.phone_p.h=844;goScreen("main",{stop:"half",reset:true});ui.tab="app";ui.level=9;ui.op={};renderAll(false);""';
   await R(reset); await W(500);
@@ -46,7 +46,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
     console.log('MUTATION: --ts-on-scrim-3 #BDB6AB in dark; the Story picture 14 px; the quiz answers on the hairline; a 12 px block text; the audio card 14 px; no ✗; a narrow Status cell');
   }
   const LOOKS = [['premium', 'light'], ['premium', 'dark'], ['playful', 'light'], ['playful', 'dark']];
-  const prof = async (look, mode, text) => { await bar(p, 'style', look); await bar(p, 'mode', mode); if (text) await bar(p, 'text', text) };
+  const prof = async (look, mode, text) => { await bar(p, 'theme', look); await bar(p, 'mode', mode); if (text) await bar(p, 'text', text) };
   const demo = async () => { await R('closeOverlays();goScreen("democard",{stop:"full"});renderAll(false);scr.scrollTop=0;""'); await W(400) };
   const cv = names => J(`(function(){var c=getComputedStyle(ph),o={};${JSON.stringify(names)}.forEach(function(n){o[n]=c.getPropertyValue(n).trim()});return JSON.stringify(o)})()`);
   const rgb = h => { const n = parseInt(h.slice(1, 7), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255] };
@@ -203,13 +203,13 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   // ---------- [rows] ----------
   await R('ui.tab="card";ui.level=0;ui.op={};renderAll(false);""'); await W(300);
   let clicks = 0; const click = async sel => { await tap(sel); clicks++ };
-  await click('.utabs [data-tab="app"]'); await click('#ed [data-fo="n:1.2"] > summary'); await click('#ed [data-fo="ap:depth"] > summary');
+  await click('.utabs [data-tab="app"]'); await click('#ed [data-fo="n:1.2"] > summary'); await click('#ed [data-fo="ap:look"] > summary');
   const depthRows = await J('JSON.stringify(["edges","cards","shadows"].map(function(k){var e=ed.querySelector(\'[data-set="@D.app.theme.\'+k+\'"]\');return!!e&&e.getClientRects().length>0}))');
-  const c1 = clicks; const roRows = await R('var t=ed.querySelector(\'[data-fo="ap:depth"]\').textContent;["Card gutter","Chosen ring","Text halo","Tint: faint","Tint: wash","Tint: ring","Pulse","Drift","Ease in and out"].every(function(w){return t.indexOf(w)>=0})');
+  const c1 = clicks; const roRows = await R('var t=ed.querySelector(\'[data-fo="ap:look"]\').textContent;["Card gutter","Chosen ring","Text halo","Tint: faint","Tint: wash","Tint: ring","Pulse","Drift","Ease in and out"].every(function(w){return t.indexOf(w)>=0})');
   await click('#ed [data-fo="ap:comp"] > summary'); await click('#ed [data-fo="ap:c:media"] > summary');
   const media = await J('JSON.stringify(["dim","shape","bleed"].map(function(k){var e=ed.querySelector(\'[data-set="@D.app.components.media.\'+k+\'"]\');return!!e&&e.getClientRects().length>0}))');
   const c2 = clicks; await click('#ed [data-fo="ap:c:panel"] > summary'); const panel = await R('!!ed.querySelector(\'[data-set="@D.app.components.panel.inCard"]\')');
-  const node = await R(`var f=ed.querySelector('[data-fo="ap:depth"]'),n=f&&f.parentElement.closest('[data-fo^="n:"]');n?n.dataset.fo:""`);
+  const node = await R(`var f=ed.querySelector('[data-fo="ap:look"]'),n=f&&f.parentElement.closest('[data-fo^="n:"]');n?n.dataset.fo:""`);
   ok('[rows] App › 1.2 Design system: Control edges, Block cards and Shadows in Depth and motion (3 clicks from a fresh tab: the App tab, 1.2, Depth and motion), with the gutter, the ring, the text halo, the tints and the loops read only; the Media frame\'s Dim, Shape and Bleed (5: Components, Media frame); the Panel\'s Inside a card (6)',
     depthRows.every(Boolean) && roRows && c1 === 3 && media.every(Boolean) && c2 === 5 && panel && node === 'n:1.2', { depthRows, roRows, c1, media, c2, panel, node });
   ok('no page error', errs.length === 0, errs.slice(0, 3));

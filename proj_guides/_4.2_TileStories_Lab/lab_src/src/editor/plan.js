@@ -81,11 +81,20 @@ function edNodesOf(tab,parent){return ED_NODES.filter(function(n){return n.tab==
 // A node's foldout: its parts and its children nodes (a planned node: its TODO lines only), its badges kept from the foldout of today it
 // replaces; a list node: its items, the one being edited holding all of that. A built node's TODO lines go in once the joiners have
 // filled it (edTodos)
-function edNodeHtml(cx,n,body){var kids=edNodesOf(n.tab,n.id).map(function(k){return cx.drawn[k.id]}).join("");
+function edNodeHtml(cx,n,body){var ks=edNodesOf(n.tab,n.id),kids=n.tabs?edTabsHtml(n,ks,cx):ks.map(function(k){return cx.drawn[k.id]}).join("");
   if(n.planned)return plannedNode(edNodeFo(n),edNodeTitle(n),n.planned,edTodo(n),1);
   var inner=(body||"")+kids,cnt="";
   if(n.list){var its=ED_LISTS[n.items]?ED_LISTS[n.items]():[];inner=edItems(its,inner);if(n.counts){var nc=its.filter(function(it){return!it.ro}).length;cnt=edCountTag(nc+" "+n.counts[nc===1?0:1])}}
   return fo(edNodeFo(n),edNodeTitle(n),null,inner||" ",1).replace("<span class=\"sp\"></span>","<span class=\"sp\"></span>"+cnt+(cx.badge[edNodeFo(n)]||cx.badge[((ED_PLAN[n.id]||[])[0]||{}).all]||""))}
+/* a node drawn as tabs (1.2 Styles, V7a): its tab strip (ED_LISTS[n.tabs]: {tabs: [[{id, label, on, off, tip}], ...] one group each,
+   pane: the tab shown, head: what the pane opens with, ro: the pane's reason when read only}), then each child in its pane; the other panes
+   stay in the page, hidden (Find and the walks, ui.level 9, show them all). A child with no pane shows under every tab */
+function edTabsHtml(n,ks,cx){var T=ED_LISTS[n.tabs]?ED_LISTS[n.tabs]():null,all=ui.level>=9||!!String(ui.q||"").trim();
+  if(!T)return ks.map(function(k){return cx.drawn[k.id]}).join("");
+  var strip='<div class="edtabs" role="tablist" aria-label="'+esc(n.title||"")+'">'+T.tabs.map(function(g){return segOf(g.map(function(t){return{attrs:'data-edtab="'+t.id+'" role="tab"'+(t.tip?' title="'+esc(t.tip)+'"':""),label:esc(t.label),on:t.on,off:t.off}}),"pseg")}).join('<span class="edtabs__sep" aria-hidden="true">┊</span>')+'</div>';
+  var panes={};ks.forEach(function(k){var p=k.pane||"";(panes[p]=panes[p]||[]).push(cx.drawn[k.id]||"")});
+  return strip+Object.keys(panes).map(function(p){var h=panes[p].join("");if(!p)return h;var shown=p===T.pane;
+    return'<div class="edpane'+(shown&&T.ro?" edpane--ro":"")+'" data-pane="'+p+'"'+(shown||all?"":" hidden")+'>'+(shown?T.head||"":"")+(shown&&T.ro?'<div inert>'+h+'</div>':h)+'</div>'}).join("")}
 // A list node's items, each a level-2 line (its title, sub, count and the actions on its line); only the item being edited holds the
 // node's parts (they edit that item: the open point's D.poi, the one wall)
 /* a list node's items, each a level-2 line: the item being edited holds the node's parts; a read-only item (round P10.7d: 6.1's Your own

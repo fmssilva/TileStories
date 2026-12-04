@@ -10,7 +10,6 @@
 .mn-tbtns{display:flex;gap:var(--ts-space-2);flex:none;pointer-events:auto}
 .mn-tbtns .ts-ibtn{min-width:var(--ts-touch-target);min-height:var(--ts-touch-target)}
 /* the search pill over the camera: the light glass (30 §3.5), its rim and fitted shadow, in both modes */
-.mainc .mn-search .fd-box.ts-panel.ts-panel{--ts-ink:var(--ts-glass-over-ink);--ts-ink-2:var(--ts-glass-over-ink);background:var(--ts-glass-over);color:var(--ts-glass-over-ink);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-glass-over-edge),0 var(--ts-space-1) var(--ts-space-3) var(--ts-glass-over-shadow)}
 /* the mini-map: a framed thumbnail in the bottom corner (top: under the search), the camera's window bright on a shaded picture */
 .mn-map{position:absolute;right:var(--ts-space-4);bottom:calc(var(--ts-navbar-height) * 1px + var(--ts-space-5));width:calc(var(--ts-touch-target) * 3);padding:var(--ts-space-1);border:var(--ts-line-width) solid var(--ts-app-glass-edge);border-radius:var(--ts-radius-m);background:var(--ts-app-glass);cursor:pointer;appearance:none}
 .mn-map.top{bottom:auto;top:calc(var(--ts-touch-target) * 2 + var(--ts-space-4))}
@@ -26,7 +25,6 @@
 .mn-bar{position:absolute;left:0;right:0;bottom:0;height:calc(var(--ts-navbar-height) * 1px + var(--ts-space-3) * 2)}
 .mn-bar .ts-navbar__item[data-navsec="menu"]{visibility:hidden}
 /* round V1b: the bar over the camera on the light glass (30 §3.5), in both modes; Solid keeps the panel's colour */
-.mn-bar .ts-navbar--fill-glass{--ts-ink:var(--ts-glass-over-ink);--ts-ink-2:var(--ts-glass-over-ink);background:var(--ts-glass-over);color:var(--ts-glass-over-ink);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-glass-over-edge),0 var(--ts-space-1) var(--ts-space-4) var(--ts-glass-over-shadow)}
 /* the forms (MAIN_BAR_LOOK.form). Split dock: a narrower pill, the AI button raised over its middle in a glow that breathes (stopped by a
    touch, Reduce Motion, Calm) and its press answered (scale and the haptic tick, phone/feedback.js) */
 .ph:not(.ts-fmt-phone-l) .mn-bar--dock .ts-navbar:not(.ts-navbar--shape-full),.ph.ts-fmt-phone-l.ts-landbar-foot .mn-bar--dock .ts-navbar:not(.ts-navbar--shape-full){left:50%;right:auto;width:min(calc(100% - var(--ts-space-3) * 2),calc(var(--ts-touch-target) * 6.5));translate:-50% 0}
@@ -52,8 +50,8 @@
 .mn-flat{pointer-events:none}
 /* round L1b (the three families): the search is app chrome, a glass pill at the screen's edge, straight in every style (drawn = the story,
    straight = the app) */
-.mainc .mn-search .ts-panel.ts-panel,.ts-style-playful .mainc .mn-search .ts-panel.ts-panel{border-image:none;border-radius:var(--ts-pill-radius)}
-.ts-style-playful .mainc .mn-search .ts-panel.ts-panel{border-radius:calc(var(--ts-pill-radius) + var(--ts-outline-width));border:var(--ts-outline-width) solid var(--ts-outline);background:var(--ts-glass-over);box-shadow:var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard)}
+.mainc .mn-search .ts-panel.ts-panel,.ts-style-balloons .mainc .mn-search .ts-panel.ts-panel{border-image:none;border-radius:var(--ts-pill-radius)}
+.ts-style-balloons .mainc .mn-search .ts-panel.ts-panel{border-radius:calc(var(--ts-pill-radius) + var(--ts-outline-width));border:var(--ts-outline-width) solid var(--ts-outline);background:var(--ts-glass-over);box-shadow:var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard)}
 /* round L3d: the wall arrives after the first pages: its chrome by its parts, each from its own side, the bar last but Azu (tween: UiMotion
    Slide, Rise, Fade, Pop with a delay per part; Unity: USS transition-delay on the views' enter class). Cut under Reduce Motion */
 .ph.wall-enter .mn-top{animation:tsSlide var(--ts-duration-slow) var(--ts-ease) both}
@@ -68,5 +66,4 @@
 /* round V1b: the field's own buttons (mic, filters) sit on its glass, no disc of their own; the pointers' chips on the light glass; Playful's
    Solid bar is its cream sticker over the camera (the same over-picture rule, both modes) */
 .mainc .fd-box .ts-ibtn .ts-ibtn__disc{background:var(--ts-clear);box-shadow:none;color:var(--ts-glass-over-ink)}
-.mainc .ts-pointer{--ts-ink:var(--ts-glass-over-ink);--ts-ink-2:var(--ts-glass-over-ink);background:var(--ts-glass-over);color:var(--ts-glass-over-ink);border-color:var(--ts-glass-over-edge)}
-.ts-style-playful .mn-bar .ts-navbar.ts-navbar{--ts-ink:var(--ts-glass-over-ink);--ts-ink-2:var(--ts-glass-over-ink);border-image:none;border:var(--ts-outline-width) solid var(--ts-glass-over-edge);border-radius:var(--ts-radius-l);background:var(--ts-glass-over);color:var(--ts-glass-over-ink);box-shadow:var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-glass-over-shadow)}
+.ts-style-balloons .mn-bar .ts-navbar.ts-navbar{--ts-ink:var(--ts-glass-over-ink);--ts-ink-2:var(--ts-glass-over-ink);border-image:none;border:var(--ts-outline-width) solid var(--ts-glass-over-edge);border-radius:var(--ts-radius-l);background:var(--ts-glass-over);color:var(--ts-glass-over-ink);box-shadow:var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-glass-over-shadow)}

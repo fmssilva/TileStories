@@ -1,7 +1,7 @@
 /* Bright light: the camera's mean brightness past a threshold turns the app's glass near solid outdoors.
    The wall may be outdoors (the developer, round L1c): in sun the camera's picture washes the glass and the plates out, so past the
    threshold the app takes its bright-light state, in tokens only (core/theme.js, the state option sun · bright, a class on every app
-   root): the glass and the chips denser (near solid), the wall labels' contact shadow stronger. App › 1.2.1 Looks › Bright light.
+   root): the glass and the chips denser (near solid), the wall labels' contact shadow stronger. App › 1.2.1 Tokens › Glass › Bright light.
    - D.app.brightLight {mode: auto | off, threshold 0-1}: the author's rows.
    - camBrightness(): the camera frame's mean brightness, 0-1. Unity: AR Foundation light estimation,
      ARCameraFrameEventArgs.lightEstimation.averageBrightness (to check in the Unity 6.3 / AR Foundation docs: null where the platform does

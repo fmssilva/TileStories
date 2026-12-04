@@ -37,7 +37,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src', 'component
   const onKit = JSON.parse(await R('JSON.stringify([].map.call(scr.querySelectorAll(".ts-kit__comp[data-comp]"),function(s){return s.dataset.comp}))'));
   const clsOf = JSON.parse(await R('JSON.stringify([].concat.apply([],COMP_ORDER.map(function(id){return[COMPONENTS[id].cls].concat(COMPONENTS[id].parts||[])})))'));
   const roots = new Set(); Object.keys(css).forEach(f => (css[f].match(/\.ts-[a-z0-9]+(?=[\s.:,{>+~\[)_-]|--)/g) || []).forEach(c => roots.add(c.slice(1).replace(/(__|--).*$/, ''))));
-  const KNOWN = ['ts-kit', 'ts-icon', 'ts-style', 'ts-mode', 'ts-motion', 'ts-app'];
+  const KNOWN = ['ts-kit', 'ts-icon', 'ts-style', 'ts-mode', 'ts-motion', 'ts-app', 'ts-mat'];   /* ts-mat: the materials registry's classes (V7a) */
   const stray = [...roots].filter(c => !clsOf.includes(c) && !KNOWN.some(k => c === k || c.indexOf(k + '-') === 0));
   ok(`[list] every one of the ${ids.length} registered components is on the kit page and in this test; every component class in components/*.css belongs to one`, ids.length === 30 && ids.every(i => onKit.includes(i)) && stray.length === 0, { missing: ids.filter(i => !onKit.includes(i)), stray });
 
@@ -53,7 +53,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src', 'component
   const PROFILES = [['premium', 'light'], ['premium', 'dark'], ['playful', 'light'], ['playful', 'dark']];
   const strays = [], seen = {};
   for (const [look, mode] of PROFILES) {
-    await bar(p, 'style', look); await bar(p, 'mode', mode); await W(250); await R('goScreen("kit");renderPhone(false);""'); await W(300);
+    await bar(p, 'theme', look); await bar(p, 'mode', mode); await W(250); await R('goScreen("kit");renderPhone(false);""'); await W(300);
     const tok = await tokens(), prof = look + '/' + mode;
     for (const id of ids) {
       const got = await read(id); if (!got) { strays.push(prof + ' ' + id + ': not drawn'); continue }
@@ -72,7 +72,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src', 'component
   ok('[follows] each component\'s colours change with the mode (Premium, Playful) and with the look (light, dark): the profile reaches it through the tokens', still.length === 0, still.slice(0, 8));
 
   // ---------- [text] ----------
-  await bar(p, 'style', 'premium'); await bar(p, 'mode', 'light'); await W(200);
+  await bar(p, 'theme', 'premium'); await bar(p, 'mode', 'light'); await W(200);
   const fonts = () => R('goScreen("kit");renderPhone(false);JSON.stringify([].map.call(scr.querySelectorAll(".ts-kit__comp[data-comp] *"),function(e){return e.closest(".ts-kit__name,.ts-kit__label,.ts-kit__state small")||!e.childNodes.length||![].some.call(e.childNodes,function(n){return n.nodeType===3&&n.textContent.trim()})?null:parseFloat(getComputedStyle(e).fontSize)}).filter(function(x){return x}))').then(JSON.parse);
   const fM = await fonts(); await bar(p, 'text', 'l'); await W(300); const fL = await fonts(); await bar(p, 'text', 'm'); await W(200);
   const offT = fM.map((v, i) => [v, fL[i]]).filter(([m, l]) => Math.abs(l - Math.round(m * 1.2 * 10) / 10) > 0.11);
@@ -82,7 +82,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src', 'component
   const lit = [];
   Object.keys(css).forEach(f => {
     let s = css[f].replace(/\/\*[\s\S]*?\*\//g, '');
-    if (f === 'frames.css') s = s.replace(/\.ts-style-playful\{\s*--kb-[\s\S]*?\}/, '');   // the sprites' slice metadata (Unity: their import settings)
+    if (f === 'frames.css') s = s.replace(/\.ts-style-balloons\{\s*--kb-[\s\S]*?\}/, '');   // the sprites' slice metadata (Unity: their import settings)
     if (f === 'kit.css') s = s.replace(/height:320px/, '');                                // LAB: the kit's frame
     s = s.replace(/var\(--ts-app-glass-blur\) \* 1px/g, '');                            // the blur token is a number (Unity: the shader's radius)
     s = s.replace(/var\(--ts-navbar-(height|disc-raised)\) \* 1px/g, '');               // CardTokens.uss's unitless nav bar numbers (NavBarView reads them in C#)

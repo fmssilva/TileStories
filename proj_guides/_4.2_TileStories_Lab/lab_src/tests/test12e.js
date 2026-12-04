@@ -49,7 +49,7 @@ const LAB = path.join(__dirname, '..');
   if (MUT.includes('actions')) { await R('var _ma=document.createElement("style");_ma.textContent="#ph .apills{display:flex!important;flex-direction:column}";document.head.appendChild(_ma);""'); console.log('MUTATION: the actions stacked one a row') }
   if (MUT.includes('names')) { await R('placeById("domed_church").name.pt="Domed church";placeById("ribeira_palace").name.pt="The Ribeira Palace";KWORDS.related.hand=[T("Lisbon Cathedral","Lisbon Cathedral"),T("St George\'s Castle","St George\'s Castle")];""'); console.log('MUTATION: the places\' PT names in English') }
   const base = 'if(G.on)stopTour();gdStop("test");closeOverlays();D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.profile.asked=true;LAB.previewBar=false;D.guide.mascot=false;ui.device="phone_p";ui.kq={};ui.chosen={};D.wall.theme={};';
-  const prof = (style, mode, lang, text, motion) => R(base + `P.profile.style="${style}";P.profile.mode="${mode}";P.profile.lang="${lang}";P.profile.text="${text}";P.profile.motion="${motion || 'reduced'}";emit("profileChanged","test");""`);
+  const prof = (style, mode, lang, text, motion) => R(base + `P.profile.theme="${style}";P.profile.mode="${mode}";P.profile.lang="${lang}";P.profile.text="${text}";P.profile.motion="${motion || 'reduced'}";emit("profileChanged","test");""`);
   const demo = async () => { await R('closeOverlays();goScreen("democard",{stop:"full",reset:true});renderAll(false);""'); await W(500) };
   const card = async () => { await R('closeOverlays();goScreen("main",{stop:"full"});renderAll(false);scr.scrollTop=0;""'); await W(500) };
   const bid = kind => R(`(LAB.demoCard.filter(function(x){return x.kind===${JSON.stringify(kind)}})[0]||{}).id`);

@@ -7,13 +7,17 @@
 // [one] one switch: no element carries the old "dark" class, no stylesheet rule keys on .dark / .cv.dark / #ph.dark, P has no dark,
 //   the card has no mode, accent or roundness of its own, no style but the theme's sets a --ts-* token, every Editor preview (.cv)
 //   is a marked root in the phone's mode;
-// [look] App › 1.1 › The visitor's defaults › Style = Playful (a real click): the phone's style class, its rounded titles (Fredoka), its picks (cobalt, round) reach
+// [look] App › 1.1 › The visitor's defaults › Theme a visitor starts on = Playful (a real click): the phone's style class (Balloons), its rounded titles (Fredoka), its picks (cobalt, round) reach
 //   the phone; Undo (the top bar's button) returns Premium, Fraunces and heritage; Redo Playful again;
 // [accent] App › Accent = Garden (a swatch, a real click): the Story block's Open Row in Unity's garden; Undo returns heritage;
-// [knobs] App › Roundness = Sharp, Density = Compact, Glass = Solid (real clicks): the card's pictures' corners, Explore's gaps and the
-//   wall's Explore button's glass change as the table says.
-// MUTATE=1: the mode never leaves light, the wall's picks are ignored and one module keeps a dark rule of its own: [mode], [one], [look],
-//   [accent] and [knobs] turn red.
+// [knobs] App › Roundness = Sharp, Density = Compact (real clicks): the card's pictures' corners and Explore's gaps change as the table says.
+// [tabs] (V7a) 1.2 Styles: the Balloons tab moves the scope bar to Playful (the phone in Balloons), Light ‖ Dark is the bar's Mode, an
+//   edit lands in that Theme and mode's cell alone; Materials shows its pane; a style no Theme uses opens read only and moves nothing;
+//   1.1 › Themes › Premium = Balloons (a real pick) draws Premium in Balloons, one Undo step.
+// [index] (V7a) the App tab's 1.2 nodes in the index's order and names: Tokens, Elements, Components, Panels, Page templates, Effect defaults,
+//   Materials, Effects, Lab tools; no Glass or Block cards row anywhere in the Editor.
+// MUTATE=1: the mode never leaves light, the wall's picks are ignored, one module keeps a dark rule of its own and a style's tab finds no
+//   Theme: [mode], [one], [look], [accent], [knobs] and [tabs] turn red.
 const { chromium, labUrl } = require('./pw');
 const { bar } = require('./bar');
 const url = labUrl('#probe');
@@ -27,10 +31,10 @@ const url = labUrl('#probe');
   const tap = async sel => { await p.locator(sel).first().scrollIntoViewIfNeeded(); await p.click(sel); await W(350) };
   if (process.env.MUTATE) {
     await R('themeMode=function(){return"light"};themePicks=function(){return{style:"premium",accent:"heritage",roundness:"soft",density:"comfortable",glass:"blur",motion:"follow"}};var st=document.createElement("style");st.textContent=".dark .sec{color:#F00}";document.head.appendChild(st);""');
-    console.log('MUTATION: the mode never leaves light, the wall\'s picks ignored, a module\'s own .dark rule');
+    console.log('MUTATION: the mode never leaves light, the wall\'s picks ignored, a module\'s own .dark rule, a style\'s tab finds no Theme, 1.2 named Design system');
   }
   const reset = 'if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdStop("test");closeOverlays();LAB.previewBar=false;LAB.noCamera=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.profile.lang="en";P.profile.mode="phone";P.profile.motion="phone";' +
-    'D.wall.theme={};Object.assign(D.app.theme,{mode:"light",style:"premium"});SCOPE_KNOB_SLOTS.forEach(function(k){D.app.theme[k]=scopeFull("D.app.theme."+k,function(c){return themeStyleOwn(c.style,k)})});scopeExpandAll();applyTokens();pointOpen("painting");goScreen("main",{stop:"half",reset:true});ui.tab="app";ui.level=9;ui.op={};renderAll(false);undoPast.length=0;undoFuture.length=0;emit("undo.changed");""';
+    'D.wall.theme={};Object.assign(D.app.theme,{mode:"light",theme:"premium"});SCOPE_KNOB_SLOTS.forEach(function(k){D.app.theme[k]=scopeFull("D.app.theme."+k,function(c){return themeOwn(c.theme,k)})});scopeExpandAll();applyTokens();pointOpen("painting");goScreen("main",{stop:"half",reset:true});ui.tab="app";ui.level=9;ui.op={};renderAll(false);undoPast.length=0;undoFuture.length=0;emit("undo.changed");""';
   await R(reset); await W(500);
   const cls = el => R(`[].slice.call((${el}).classList).filter(function(c){return/^ts-/.test(c)}).join(" ")`);
   const look = () => R('var c=getComputedStyle(ph),s=getComputedStyle(scr);JSON.stringify({bg:s.backgroundColor==="rgba(0, 0, 0, 0)"?c.backgroundColor:s.backgroundColor,ink:c.color})').then(JSON.parse);
@@ -75,14 +79,15 @@ const url = labUrl('#probe');
   const titleFont = () => R('var t=scr.querySelector(".hero h2, .hero .w h2, .el-title, h2");t?getComputedStyle(t).fontFamily:""');
   const accentNow = () => R('getComputedStyle(ph).getPropertyValue("--ts-accent").trim()');
   const f0 = await titleFont();
-  await tap('#ed [data-set="@D.app.theme.style"][data-v="playful"]');
+  await R('ui.tab="app";ui.op=Object.assign(ui.op||{},{"ap:prof":true,"ap:defaults":true});renderEditor();""'); await W(300);
+  await tap('#ed [data-set="@D.app.theme.theme"][data-v="playful"]');
   const pl = { cls: await cls('ph'), font: await titleFont(), acc: await accentNow() };
-  ok('[look] App › 1.1 › Style = Playful (a real click): the phone\'s style class and its picks (cobalt, round, solid)', /ts-style-playful/.test(pl.cls) && /ts-accent-cobalt/.test(pl.cls) && /ts-roundness-round/.test(pl.cls) && /ts-glass-solid/.test(pl.cls), pl.cls);
+  ok('[look] App › 1.1 › Theme a visitor starts on = Playful (a real click): the phone\'s style class (Balloons) and its picks (cobalt, round); no Glass knob class', /ts-style-balloons/.test(pl.cls) && /ts-accent-cobalt/.test(pl.cls) && /ts-roundness-round/.test(pl.cls) && !/ts-glass-|ts-cards-/.test(pl.cls), pl.cls);
   ok('[look] ...its rounded titles (Fredoka) and the cobalt accent (#2638B8) on the phone', /Fredoka/.test(pl.font) && /Fraunces/.test(f0) && pl.acc === 'rgb(38, 56, 184)', [f0, pl.font, pl.acc]);
   await tap('#undo');
   const un = { cls: await cls('ph'), font: await titleFont(), acc: await accentNow() };
-  ok('[look] ...Undo (the top bar): Premium, Fraunces and heritage (#1E3A8A) again', /ts-style-premium/.test(un.cls) && /ts-accent-heritage/.test(un.cls) && /Fraunces/.test(un.font) && un.acc === 'rgb(30, 58, 138)', un);
-  await tap('#redo'); ok('[look] ...Redo: Playful again', /ts-style-playful/.test(await cls('ph')), await cls('ph'));
+  ok('[look] ...Undo (the top bar): Premium, Fraunces and heritage (#1E3A8A) again', /ts-style-glass/.test(un.cls) && /ts-accent-heritage/.test(un.cls) && /Fraunces/.test(un.font) && un.acc === 'rgb(30, 58, 138)', un);
+  await tap('#redo'); ok('[look] ...Redo: Playful again', /ts-style-balloons/.test(await cls('ph')), await cls('ph'));
   await tap('#undo');
 
   // ---------- [accent] App › Accent = Garden ----------
@@ -102,10 +107,38 @@ const url = labUrl('#probe');
   const gap = () => R('var e=scr.querySelector(".xp .ts-list");e?getComputedStyle(e).paddingLeft:"none"');
   const g0 = await gap(); await tap('#ed [data-set="@D.app.theme.density"][data-v="compact"]'); await R('goScreen("explore",{stop:"closed"});renderPhone(false);""'); await W(300); const g1 = await gap();
   ok('[knobs] Density = Compact: Explore\'s list one step tighter (its side padding --ts-space-4: 16 px -> 12 px)', g0 === '16px' && g1 === '12px', [g0, g1]);
-  await R('goScreen("main",{stop:"closed"});renderPhone(false);""'); await W(300);
+  await tap('#undo'); await tap('#undo'); await R('goScreen("main",{stop:"closed"});renderPhone(false);""'); await W(300);
   const glass = () => R('var e=ph.querySelector(".mn-searchp");e?getComputedStyle(e).backgroundColor+" | "+getComputedStyle(e).backdropFilter:"none"');
-  const s0 = await glass(); await tap('#ed [data-set="@D.app.theme.glass"][data-v="solid"]'); await R('goScreen("main",{stop:"closed"});renderPhone(false);""'); await W(300); const s1 = await glass();
-  ok('[knobs] Glass = Solid: Main AR\'s search field (a glass panel) with no blur, its glass the look\'s own (0.78 under Premium: merge plan call 15 C10), the blurred glass before (0.78, blur 28 px)', /0\.78\)/.test(s0) && /blur\(28px\)/.test(s0) && /0\.78\)/.test(s1) && /blur\(0px\)/.test(s1), [s0, s1]);
+  void glass;
+
+  // ---------- [tabs] 1.2 Styles (V7a) ----------
+  if (process.env.MUTATE) await R('appThemeUsing=function(){return""};edNode("1.2").title="Design system";""');
+  await R('P.profile.theme="premium";P.profile.mode="light";emit("profileChanged","test");ui.tab="app";ui.level=1;ui.stylesPane="style";ui.stylesTab="";ui.op=Object.assign(ui.op||{},{"n:1.2":true,"n:1.2.1":true,"ap:look":true});renderAll(false);""'); await W(400);
+  const st0 = await R('P.profile.theme+"|"+P.profile.mode'); await tap('#ed [data-edtab="style:balloons"]');
+  const tb = { prof: await R('P.profile.theme'), cls: await cls('ph'), on: await R('var b=ed.querySelector(\'[data-edtab="style:balloons"]\');b?b.getAttribute("aria-pressed"):"none"') };
+  ok('[tabs] 1.2 Styles › Balloons (a real click): the scope bar moves to Playful, the phone draws Balloons, its tab pressed', st0 === 'premium|light' && tb.prof === 'playful' && /ts-style-balloons/.test(tb.cls) && tb.on === 'true', [st0, tb]);
+  await tap('#ed [data-edmode="dark"]'); await W(300);
+  ok('[tabs] ...Light ‖ Dark = Dark: the scope bar\'s Mode, the phone dark', (await R('P.profile.mode')) === 'dark' && /ts-mode-dark/.test(await cls('ph')), await R('P.profile.mode'));
+  const n0 = await R('undoPast.length'); await R('ui.op=Object.assign(ui.op,{"n:1.2.1":true,"ap:look":true});renderEditor();""'); await W(300);
+  await tap('#ed [data-set="@D.app.theme.roundness"][data-v="sharp"]');
+  const cells = JSON.parse(await R('JSON.stringify(D.app.theme.roundness)'));
+  ok('[tabs] ...Tokens › Roundness = Sharp lands in Playful · Dark alone (Premium light keeps Soft, Playful light Round), one Undo step', cells['theme:playful|mode:dark'] === 'sharp' && cells['theme:premium|mode:light'] === 'soft' && cells['theme:playful|mode:light'] === 'round' && (await R('undoPast.length')) === n0 + 1, cells);
+  await tap('#undo'); await tap('#ed [data-edtab="pane:materials"]');
+  const pane = await R('var m=ed.querySelector(\'[data-pane="materials"]\'),s=ed.querySelector(\'[data-pane="style"]\');JSON.stringify({m:m?!m.hidden:null,s:s?!s.hidden:null,mat:!!ed.querySelector(\'[data-fo="ap:mat"]\')})').then(JSON.parse);
+  ok('[tabs] ...Materials (a real click): its pane shows (the materials registry), the style\'s pane hidden', pane.m === true && pane.s === false && pane.mat, pane);
+  await R('D.app.themes.playful="glass";emit("configChanged");ui.stylesPane="style";renderAll(false);""'); await W(300);
+  const before = await R('P.profile.theme'); await tap('#ed [data-edtab="style:balloons"]');
+  const ro = await R('var s=ed.querySelector(\'[data-pane="style"]\');JSON.stringify({ro:!!s&&s.classList.contains("edpane--ro"),inert:!!(s&&s.querySelector("[inert]")),theme:P.profile.theme})').then(JSON.parse);
+  ok('[tabs] ...a style no Theme uses (both Themes on Glass): its tab opens read only and moves nothing', ro.ro && ro.inert && ro.theme === before, ro);
+  await R('D.app.themes.playful="balloons";emit("configChanged");ui.stylesTab="";P.profile.theme="premium";P.profile.mode="light";emit("profileChanged","test");ui.op=Object.assign(ui.op,{"ap:prof":true,"ap:themes":true});renderAll(false);""'); await W(300);
+  const u0 = await R('undoPast.length'); await p.selectOption('#ed select[data-set="@D.app.themes.premium"]', 'balloons'); await W(400);
+  const th = { cls: await cls('ph'), v: await R('D.app.themes.premium'), u: await R('undoPast.length') };
+  ok('[tabs] 1.1 › Themes › Premium = Balloons (a real pick): Premium draws in Balloons, one Undo step', th.v === 'balloons' && /ts-style-balloons/.test(th.cls) && th.u === u0 + 1, th);
+  await tap('#undo'); ok('[tabs] ...Undo: Premium in Glass again', (await R('D.app.themes.premium')) === 'glass' && /ts-style-glass/.test(await cls('ph')), await cls('ph'));
+
+  // ---------- [index] the App tab's 1.2 (V7a) ----------
+  const ix = await R('JSON.stringify({kids:ED_NODES.filter(function(n){return n.parent==="1.2"}).map(function(n){return n.title}),gone:ed.textContent.indexOf("Block cards")<0&&!ed.querySelector(\'[data-set="@D.app.theme.glass"],[data-set="@D.app.theme.cards"]\'),name:edNode("1.2").title})').then(JSON.parse);
+  ok('[index] App › 1.2 Styles: Tokens, Elements, Components, Panels, Page templates, Effect defaults, Materials, Effects, Lab tools (the index\'s names); no Glass or Block cards row', ix.name === 'Styles' && ix.kids.join('|') === 'Tokens|Elements|Components|Panels|Page templates|Effect defaults|Materials|Effects|Lab tools' && ix.gone, ix);
 
   ok('No page errors', errs.length === 0, errs.slice(0, 5));
   console.log('TIME ' + Math.round((Date.now() - T0) / 1000) + ' s');

@@ -70,8 +70,8 @@ const { chromium, labUrl } = require('./pw');
     tsec('presets');
 
     // ---------- [roles] ----------
-    const roles = await J(`(function(){var o={};[["playful","light"],["premium","light"]].forEach(function(l){P.profile.style=l[0];P.profile.mode=l[1];emit("profileChanged","t15k");renderAll(false);appTapDemo(0)});return 1})()`);
-    const rd = async (look, mode) => { await R(`P.profile.style="${look}";P.profile.mode="${mode || 'light'}";emit("profileChanged","t15k");otsCell("D.app.onTap.recipe",P.profile.style==="premium"?"plaque":"bubble");TAP_PART_ORDER.forEach(function(k){otsCell("D.app.onTap.compose."+k,"recipe")});if(P.profile.style==="premium")otsCell("D.app.onTap.compose.picture","bleed");ui.camZoom=1;renderAll(false);appTapDemo(0);""`); await W(900);
+    const roles = await J(`(function(){var o={};[["playful","light"],["premium","light"]].forEach(function(l){P.profile.theme=l[0];P.profile.mode=l[1];emit("profileChanged","t15k");renderAll(false);appTapDemo(0)});return 1})()`);
+    const rd = async (look, mode) => { await R(`P.profile.theme="${look}";P.profile.mode="${mode || 'light'}";emit("profileChanged","t15k");otsCell("D.app.onTap.recipe",P.profile.theme==="premium"?"plaque":"bubble");TAP_PART_ORDER.forEach(function(k){otsCell("D.app.onTap.compose."+k,"recipe")});if(P.profile.theme==="premium")otsCell("D.app.onTap.compose.picture","bleed");ui.camZoom=1;renderAll(false);appTapDemo(0);""`); await W(900);
       return J(`(function(){var bs=[].slice.call(ph.querySelectorAll(".tapc .tap-row .tap-b"));return bs.map(function(b){var d=b.querySelector(".ts-ibtn__disc")||b,c=getComputedStyle(d),v=themeRgbaCss(c.backgroundColor);
         var mx=Math.max(v[0],v[1],v[2]),mn=Math.min(v[0],v[1],v[2]);return{a:b.dataset.tapact,bg:c.backgroundColor,sat:mx?(mx-mn)/mx:0,light:themeLum(v),pill:b.classList.contains("ts-btn")}})})()`) };
     const pl = await rd('playful'), pm = await rd('premium');
@@ -84,14 +84,14 @@ const { chromium, labUrl } = require('./pw');
     tsec('roles');
 
     // ---------- [flow] ----------
-    await R('P.profile.style="premium";P.profile.mode="light";P.profile.motion="reduced";emit("profileChanged","t15k");LAB.dsHold=700;D.app.feedback.metrics=true;P.fb.consent=null;renderAll(false);""');
+    await R('P.profile.theme="premium";P.profile.mode="light";P.profile.motion="reduced";emit("profileChanged","t15k");LAB.dsHold=700;D.app.feedback.metrics=true;P.fb.consent=null;renderAll(false);""');
     const fl = await scene('ds_flow');
     ok('[flow] ds_flow steps Start, Hello, Who\'s exploring, consent, labels, On tap and the card, never two filled buttons', fl[0] && fl[2].length === 7, fl);
     tsec('flow');
 
     // ---------- [tilt] (decision 1: words at most 1 degree; pictures, badges, stickers 1.6-2.6) ----------
     const rot = sel => 'Array.prototype.map.call(ph.querySelectorAll(' + JSON.stringify(sel) + '),function(e){var r=getComputedStyle(e).rotate;return r==="none"?0:Math.abs(parseFloat(r))})';
-    await R('P.profile.style="playful";P.profile.mode="light";P.profile.motion="reduced";emit("profileChanged","t15k");D.app.onboarding.askAudience="start";P.profile.asked=false;gdPagesPreview("pg_choose");""'); await W(900);
+    await R('P.profile.theme="playful";P.profile.mode="light";P.profile.motion="reduced";emit("profileChanged","t15k");D.app.onboarding.askAudience="start";P.profile.asked=false;gdPagesPreview("pg_choose");""'); await W(900);
     const tl = await J('({cards:' + rot('.chs .ts-choice__opt') + ',pics:' + rot('.chs .ts-choice__icon') + '})');
     await R('if(G.gd.pages)gdPagesEnd("t15k",false);goScreen("kit",{stop:"full"});renderPhone(false);""'); await W(600);
     const st = await J('(function(){var e=document.createElement("span");e.className="ts-stamp ts-stamp--s ts-stamp--got";ph.appendChild(e);var r=getComputedStyle(e).rotate;e.remove();return r==="none"?0:Math.abs(parseFloat(r))})()');
@@ -100,7 +100,7 @@ const { chromium, labUrl } = require('./pw');
 
     // ---------- [panel] (R1 checks 5, 6; R2 check 14) ----------
     // round L2b: the immersive card's checks on the parts they check (Premium: Plaque with its picture Bleed; Playful: the Bubble recipe)
-    const tapIn = async (look, mode) => { await R(`P.profile.style="${look}";P.profile.mode="${mode}";P.profile.motion="reduced";emit("profileChanged","t15k");otsCell("D.app.onTap.recipe",P.profile.style==="premium"?"plaque":"bubble");TAP_PART_ORDER.forEach(function(k){otsCell("D.app.onTap.compose."+k,"recipe")});if(P.profile.style==="premium")otsCell("D.app.onTap.compose.picture","bleed");ui.camZoom=1;goScreen("main",{stop:"closed"});renderAll(false);appTapDemo(0);""`); await W(1100); };
+    const tapIn = async (look, mode) => { await R(`P.profile.theme="${look}";P.profile.mode="${mode}";P.profile.motion="reduced";emit("profileChanged","t15k");otsCell("D.app.onTap.recipe",P.profile.theme==="premium"?"plaque":"bubble");TAP_PART_ORDER.forEach(function(k){otsCell("D.app.onTap.compose."+k,"recipe")});if(P.profile.theme==="premium")otsCell("D.app.onTap.compose.picture","bleed");ui.camZoom=1;goScreen("main",{stop:"closed"});renderAll(false);appTapDemo(0);""`); await W(1100); };
     const pn = {};
     for (const [look, mode] of [['premium', 'light'], ['premium', 'dark'], ['playful', 'light'], ['playful', 'dark']]) {
       await tapIn(look, mode);
@@ -131,7 +131,7 @@ const { chromium, labUrl } = require('./pw');
 
     // ---------- [morph] (R1 check 9) ----------
     const morphAt = async (look, motion, at) => {
-      await R(`P.profile.style="${look}";P.profile.mode="light";P.profile.motion="${motion}";emit("profileChanged","t15k");goScreen("main",{stop:"closed"});renderAll(false);appTapDemo(0);""`); await W(1400);
+      await R(`P.profile.theme="${look}";P.profile.mode="light";P.profile.motion="${motion}";emit("profileChanged","t15k");goScreen("main",{stop:"closed"});renderAll(false);appTapDemo(0);""`); await W(1400);
       await R(`window._from=tapMorphFrom();tapAct("card");setTimeout(function(){document.getAnimations().forEach(function(a){a.pause();a.currentTime=${at}});clearTimeout(ui.tapMorphT)},20);""`); await W(250);
       return J(`(function(){var m=ui.tapMorph,lay=ph.querySelector(".tap-morph"),nm=lay&&lay.querySelector(".tap-morph__name"),r=function(e){var x=e.getBoundingClientRect(),p=ph.getBoundingClientRect();return{x:x.left-p.left,y:x.top-p.top}};
         var waits=[].filter.call(ph.querySelectorAll(".tap-morph-wait"),function(e){return getComputedStyle(e).visibility==="hidden"}).length;
@@ -159,7 +159,7 @@ const { chromium, labUrl } = require('./pw');
     tsec('cues');
 
     // ---------- [focus] ----------
-    await R('P.profile.style="premium";P.profile.mode="light";emit("profileChanged","t15k");goScreen("kit",{stop:"full"});renderPhone(false);""'); await W(700);
+    await R('P.profile.theme="premium";P.profile.mode="light";emit("profileChanged","t15k");goScreen("kit",{stop:"full"});renderPhone(false);""'); await W(700);
     await p.keyboard.press('Tab');
     const fr = await J(`(function(){var out={},want=parseFloat(themeVar("--ts-focus-width"));[["button",".ts-kit .ts-btn"],["row",".ts-kit [tabindex='0']"],["slider",".ts-kit [role='slider']"]].forEach(function(k){var e=ph.querySelector(k[1]);if(!e)return;e.focus();var c=getComputedStyle(e);
         out[k[0]]={fv:e.matches(":focus-visible"),outline:parseFloat(c.outlineWidth)||0,style:c.outlineStyle,shadow:c.boxShadow!=="none"}});return{want:want,parts:out}})()`);

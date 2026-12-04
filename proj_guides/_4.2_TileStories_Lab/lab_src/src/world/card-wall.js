@@ -26,7 +26,7 @@ function cwParts(){var h=D.poi.hero,out=[{eye:L(h.eyebrow||T("","")),title:L(h.t
 function cwShow(){var p=wtPlaceOfCard();if(!p)return false;ui.cw={place:p.id,front:0,point:ui.m&&ui.m.poi||"painting"};sheetTo("closed");feedback("open");renderPhone(false);emit("cw.shown",p.id);return true}
 function cwOff(){if(!ui.cw)return;ui.cw=null;var o=ph.querySelector(".cwall");if(o)o.remove()}
 /* one part's panel (the front one with its header and next) */
-function cwPartHtml(q,i,front,n){return'<div class="cw-b'+(front?" cw-b--front":"")+'" data-cwb="'+i+'"'+(front?"":' role="button" tabindex="0" aria-label="'+esc(q.title)+'"')+'>'+
+function cwPartHtml(q,i,front,n){return'<div class="cw-b ts-mat-glass ts-mat-glass--raised ts-mat-glass--read'+(front?" cw-b--front":"")+'" data-cwb="'+i+'"'+(front?"":' role="button" tabindex="0" aria-label="'+esc(q.title)+'"')+'>'+
   (front?'<div class="cw-h">'+compHtml("iconButton",{icon:"close",size:"s",over:true,aria:TXT("card_close"),attrs:' data-cwx="1"'})+cardWhereHtml("wall",false)+'</div>':"")+
   '<small class="cw-eye">'+esc(q.eye)+'</small><b class="cw-t">'+esc(q.title)+'</b>'+(q.text?'<p class="cw-p">'+esc(q.text)+'</p>':"")+
   (front&&n>1?'<div class="cw-f"><span class="cw-n">'+(i+1)+' / '+n+'</span>'+compHtml("iconButton",{icon:"next",size:"s",over:true,aria:TXT("cw_next"),attrs:' data-cwn="1"'})+'</div>':"")+'</div>'}

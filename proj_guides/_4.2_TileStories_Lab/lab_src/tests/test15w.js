@@ -22,7 +22,7 @@ const { chromium, labUrl } = require('./pw');
     // the wall as the visitor finds it: no tour, no guide, no offer; the camera frontal; the device and the look set as Settings sets them
     const base = dev => 'if(G.on)stopTour();gdStop("t15w");closeOverlays();D.guidance.on=false;D.card.hints.on=false;LAB.previewBar=false;LAB.noCamera=false;LAB.wall="lisbon";' +
       'P.guide.mute=true;P.introSeen=true;P.profile.motion="reduced";P.profile.lang="en";var __m=sgMem();__m.offered=Object.assign(__m.offered||{},{"tod:hour":true,"tod:date":true});' +
-      'ui.device="' + dev + '";P.profile.style="premium";P.profile.mode="light";P.profile.text="m";emit("profileChanged","t15w");goScreen("main",{stop:"closed",reset:true});renderPhone(false);""';
+      'ui.device="' + dev + '";P.profile.theme="premium";P.profile.mode="light";P.profile.text="m";emit("profileChanged","t15w");goScreen("main",{stop:"closed",reset:true});renderPhone(false);""';
     // the camera centred on a wall point (plane units) at a zoom, frontal
     const at = (x, z) => 'var pl=D.wall.plane;ui.camZoom=' + z + ';ui.camYaw=ui.camPitch=ui.camRoll=0;var g=camGeom(),sx=g.W-g.dw,sy=g.H-g.dh;ui.camX=sx?Math.max(0,Math.min(1,(g.W/2-' + x + '/pl.w*g.dw)/sx)):.5;ui.camY=.5;camPaint();renderPhone(false);worldKick();""';
     if (MUT.includes('land')) await R('var __wb=wallLabelBand;wallLabelBand=function(e){var r=__wb(e),br=ph.querySelector(".mainc .mn-bar");if(br)r.y1=Math.min(r.y1,(br.offsetTop-6-e.g.oy)/e.sc);return r};""');

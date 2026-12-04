@@ -32,7 +32,7 @@ const url = labUrl('#probe');
   }
   const reset = 'if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdStop("test");closeOverlays();LAB.previewBar=true;LAB.noCamera=false;LAB.rowDemo=true;LAB.phone.reduce=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;' +
     'P.profile=profileDefaults();P.profile.asked=true;P.profile.lang="en";D.app.theme.motion=scopeFull("D.app.theme.motion","follow");D.app.motion.reduced="fade";applyTokens();' +
-    'pointOpen("painting");goScreen("main",{stop:"half",reset:true});ui.tab="app";ui.level=1;ui.op={"ap:depth":true};emit("profileChanged","test");renderAll(false);""';
+    'pointOpen("painting");goScreen("main",{stop:"half",reset:true});ui.tab="app";ui.level=1;ui.op={"ap:look":true};emit("profileChanged","test");renderAll(false);""';
   await R(reset); await W(500);
   const steps = () => R('undoPast.length');
   const undo = async () => { if (await R('!document.getElementById("undo").disabled')) await tap('#undo'); else await R('undo();""'); await W(300) };

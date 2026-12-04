@@ -146,14 +146,14 @@ window.addEventListener("load",function(){window.__drawsAtLoad=window.__edDraws.
   // ---------- [rekey] ----------
   const rk = JSON.parse(await R(`(function(){var keepS=JSON.stringify(D.guide.azuModel),keepB=JSON.stringify(D.card.cardCfg.topBand),r=[];
     D.guide.azuModel={"audience:family":"mouse","audience:explorer":"poet","audience:expert":"explorer"};
-    D.card.cardCfg.topBand={"style:premium|audience:family":"glass","style:premium|audience:explorer":"fade","style:premium|audience:expert":"none","style:playful|audience:family":"none","style:playful|audience:explorer":"glass","style:playful|audience:expert":"fade"};
+    D.card.cardCfg.topBand={"theme:premium|audience:family":"glass","theme:premium|audience:explorer":"fade","theme:premium|audience:expert":"none","theme:playful|audience:family":"none","theme:playful|audience:explorer":"glass","theme:playful|audience:expert":"fade"};
     scopeExpandAll();r.push(D.guide.azuModel,D.card.cardCfg.topBand);
     D.guide.azuModel={"audience:expert":"mouse","audience:fun":"poet"};var n=scopeExpandAll();r.push(D.guide.azuModel,n);
     D.guide.azuModel=JSON.parse(keepS);D.card.cardCfg.topBand=JSON.parse(keepB);return JSON.stringify(r)})()`));
   ok('[rekey] an older config\'s mascot cells (Family the mouse, Explorer the poet, Expert the explorer) re-key on load: Expert takes Explorer\'s (the poet), Fun Family\'s (the mouse), the old Expert\'s dropped',
     same(rk[0], { 'audience:expert': 'poet', 'audience:fun': 'mouse' }), rk[0]);
   ok('[rekey] ...a Style · Audience table with the three audiences (an older card look) re-keys to Style · Mode with Explorer\'s value of each style',
-    same(rk[1], { 'style:premium|mode:light': 'fade', 'style:premium|mode:dark': 'fade', 'style:playful|mode:light': 'glass', 'style:playful|mode:dark': 'glass' }), rk[1]);
+    same(rk[1], { 'theme:premium|mode:light': 'fade', 'theme:premium|mode:dark': 'fade', 'theme:playful|mode:light': 'glass', 'theme:playful|mode:dark': 'glass' }), rk[1]);
   ok('[rekey] ...a table already on Expert · Fun is left as it is (nothing re-keyed)', same(rk[2], { 'audience:expert': 'mouse', 'audience:fun': 'poet' }) && rk[3] === 0, rk.slice(2));
 
   // ---------- [none] ----------

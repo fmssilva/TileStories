@@ -5,9 +5,9 @@
    contrast check (tests/test15n). Unity: OnTapView's USS (one class per part), the balloon, plank and note as sprites, the strings and
    the line as LineRenderers, the entrances on UiMotion's presets, the idle through EffectDirector. */
 .tcp,.tcp-arc{--tb-face:var(--ts-ontap-face);--tb-ink:var(--ts-ontap-ink);--tb-ink-2:var(--ts-ontap-ink-2);--tb-eye:var(--ts-ontap-eye);--tcp-ground:var(--ts-ontap-face)}
-.tcp--b-signpost{--tb-face:var(--ts-ontap-wood);--tb-ink:var(--ts-ontap-wood-ink);--tb-ink-2:var(--ts-ontap-wood-ink-2);--tb-eye:var(--ts-ontap-wood-eye);--tcp-ground:var(--ts-ontap-wood-2)}
-.tcp--b-note{--tb-face:var(--ts-ontap-note);--tb-ink:var(--ts-ontap-note-ink);--tb-ink-2:var(--ts-ontap-note-ink-2);--tb-eye:var(--ts-ontap-note-eye);--tcp-ground:var(--ts-ontap-note)}
-.tcp--b-balloon{--tb-face:var(--ts-ontap-balloon);--tcp-ground:var(--ts-ontap-balloon)}
+.tcp--b-signpost{--tb-face:var(--ts-mat-wood);--tb-ink:var(--ts-mat-wood-ink);--tb-ink-2:var(--ts-mat-wood-ink-2);--tb-eye:var(--ts-mat-wood-eye);--tcp-ground:var(--ts-mat-wood-2)}
+.tcp--b-note{--tb-face:var(--ts-mat-paper);--tb-ink:var(--ts-mat-paper-ink);--tb-ink-2:var(--ts-mat-paper-ink-2);--tb-eye:var(--ts-mat-paper-eye);--tcp-ground:var(--ts-mat-paper)}
+.tcp--b-balloon{--tb-face:var(--ts-mat-balloon);--tcp-ground:var(--ts-mat-balloon)}
 /* Body colour: a role's ground and ink (Balloon, Bubble, Card) */
 .tcp--t-story .tcp-body{--tb-face:var(--ts-role-story);--ts-drawn-face:var(--ts-role-story);--tb-ink:var(--ts-role-story-ink);--tb-ink-2:var(--ts-role-story-ink);--tb-eye:var(--ts-role-story-ink);--tcp-ground:var(--ts-role-story)}
 .tapc .tcp--t-story .tcp-balloon__face{fill:var(--ts-role-story)}
@@ -42,20 +42,20 @@
 .tapc .tcp .ts-ibtn__label{color:var(--tb-ink)}
 .tapc .tcp-hit{display:inline-flex;flex:0 0 auto}
 /* Plaque and Lectern: a gold passe-partout hairline inside the edge (Premium); Card: larger corners; Bubble: the largest, its tail */
-.tapc .tcp--b-plaque .tcp-body::after,.tapc .tcp--b-lectern .tcp-body::after{content:"";position:absolute;inset:var(--ts-space-2);border:var(--ts-line-width) solid var(--ts-ontap-gold);border-radius:var(--ts-radius-s);pointer-events:none}
+.tapc .tcp--b-plaque .tcp-body::after,.tapc .tcp--b-lectern .tcp-body::after{content:"";position:absolute;inset:var(--ts-space-2);border:var(--ts-line-width) solid var(--ts-mat-brass-gold);border-radius:var(--ts-radius-s);pointer-events:none}
 .tapc .tcp--b-card .tcp-body{border-radius:var(--ts-radius-l)}
 .tapc .tcp--b-bubble .tcp-body{border-radius:var(--ts-radius-xl)}
 .tapc .tap-float.tcp--b-bubble .tap-tail{display:block;position:absolute;width:var(--ts-bubble-tail);height:var(--ts-bubble-tail);translate:-50% -50%;rotate:45deg;background:var(--tb-face);pointer-events:none}
 .tapc .tap-float.tcp:not(.tcp--b-bubble) .tap-tail{display:none}
 /* Signpost: a plank on its post, two nails */
-.tapc .tap-float.tcp--b-signpost .tcp-body{border-radius:var(--ts-radius-m);background:repeating-linear-gradient(0deg,var(--ts-ontap-wood) 0 3px,var(--ts-ontap-wood-2) 3px 7px);
-  box-shadow:0 0 0 3px var(--ts-ontap-wood-edge),0 6px 0 3px var(--ts-ontap-wood-edge)   /* unity: sprite (the plank, 9-sliced) */}
-.tapc .tcp--b-signpost .tcp-body::before,.tapc .tcp--b-signpost .tcp-body::after{content:"";position:absolute;top:var(--ts-space-2);width:var(--ts-space-2);height:var(--ts-space-2);border-radius:50%;background:var(--ts-ontap-wood-edge)}
+.tapc .tap-float.tcp--b-signpost .tcp-body{border-radius:var(--ts-radius-m);background:repeating-linear-gradient(0deg,var(--ts-mat-wood) 0 3px,var(--ts-mat-wood-2) 3px 7px);
+  box-shadow:0 0 0 3px var(--ts-mat-wood-edge),0 6px 0 3px var(--ts-mat-wood-edge)   /* unity: sprite (the plank, 9-sliced) */}
+.tapc .tcp--b-signpost .tcp-body::before,.tapc .tcp--b-signpost .tcp-body::after{content:"";position:absolute;top:var(--ts-space-2);width:var(--ts-space-2);height:var(--ts-space-2);border-radius:50%;background:var(--ts-mat-wood-edge)}
 .tapc .tcp--b-signpost .tcp-body::before{left:var(--ts-space-2)}
 .tapc .tcp--b-signpost .tcp-body::after{right:var(--ts-space-2)}
 /* Pinned note: paper and two tapes (dark: a chalk slate in its frame) */
-.tapc .tap-float.tcp--b-note .tcp-body{border-radius:var(--ts-radius-s);overflow:visible;rotate:-1.5deg;box-shadow:0 0 0 var(--ts-space-1) var(--ts-ontap-note-frame),0 var(--ts-space-3) var(--ts-space-5) var(--ts-elevation-2)   /* unity: sprite (the paper) */}
-.tapc .tcp--b-note .tcp-body::before,.tapc .tcp--b-note .tcp-body::after{content:"";position:absolute;top:calc(-1 * var(--ts-space-3));width:72px;height:var(--ts-space-5);background:var(--ts-ontap-tape);pointer-events:none}
+.tapc .tap-float.tcp--b-note .tcp-body{border-radius:var(--ts-radius-s);overflow:visible;rotate:-1.5deg;box-shadow:0 0 0 var(--ts-space-1) var(--ts-mat-paper-frame),0 var(--ts-space-3) var(--ts-space-5) var(--ts-elevation-2)   /* unity: sprite (the paper) */}
+.tapc .tcp--b-note .tcp-body::before,.tapc .tcp--b-note .tcp-body::after{content:"";position:absolute;top:calc(-1 * var(--ts-space-3));width:72px;height:var(--ts-space-5);background:var(--ts-mat-paper-tape);pointer-events:none}
 .tapc .tcp--b-note .tcp-body::before{left:calc(-1 * var(--ts-space-3));rotate:-28deg}
 .tapc .tcp--b-note .tcp-body::after{right:calc(-1 * var(--ts-space-3));rotate:26deg}
 /* Balloon: its drawn outline round the words (tcpFit), the words in its widest band */
@@ -66,16 +66,16 @@
 .tapc .tcp--b-balloon .tcp-words{align-items:center;padding:var(--ts-space-2) 0 0}
 .tapc .tcp--b-balloon .tcp-words,.tapc .tcp--b-balloon .tcp-pic{position:relative}
 .tapc .tcp-balloon{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
-.tapc .tcp-balloon__shade{fill:var(--ts-ontap-balloon-2);translate:4px 5px}
-.tapc .tcp-balloon__face{fill:var(--ts-ontap-balloon);stroke:var(--ts-ontap-line);stroke-width:2.5px}
-.tapc .tcp-balloon__tie{fill:var(--ts-ontap-balloon-2);stroke:var(--ts-ontap-line);stroke-width:2px}
+.tapc .tcp-balloon__shade{fill:var(--ts-mat-balloon-2);translate:4px 5px}
+.tapc .tcp-balloon__face{fill:var(--ts-mat-balloon);stroke:var(--ts-ontap-line);stroke-width:2.5px}
+.tapc .tcp-balloon__tie{fill:var(--ts-mat-balloon-2);stroke:var(--ts-ontap-line);stroke-width:2px}
 /* ----- the picture ----- */
 .tapc .tcp-pic{display:block;position:relative;flex:none;overflow:hidden;background:var(--ts-surface-2)}
 .tapc .tcp-pic__img,.tapc .tcp-piece .tcp-pic__img{position:absolute;inset:0;width:auto;height:auto;border-radius:0;background-color:var(--ts-surface-2);background-repeat:no-repeat}
 /* Arch window: the picture recessed behind an arch (its inner shadow over it); its img wider than the window so the parallax never shows an edge */
 .tapc .tcp-pic--arch{margin:var(--ts-space-3) var(--ts-space-3) 0;height:96px;border-radius:50% 50% var(--ts-radius-s) var(--ts-radius-s) / 46% 46% var(--ts-radius-s) var(--ts-radius-s)}
 .tapc .tcp-pic--arch .tcp-pic__img{left:calc(-1 * var(--ts-space-4));right:calc(-1 * var(--ts-space-4))}
-.tapc .tcp-pic--arch::after{content:"";position:absolute;inset:0;border-radius:50% 50% var(--ts-radius-s) var(--ts-radius-s) / 46% 46% var(--ts-radius-s) var(--ts-radius-s);box-shadow:inset 0 var(--ts-space-1) var(--ts-space-3) var(--ts-elevation-2);border:var(--ts-line-width) solid var(--ts-ontap-gold)   /* unity: sprite (TsMaskedImage's arch edge) */}
+.tapc .tcp-pic--arch::after{content:"";position:absolute;inset:0;border-radius:50% 50% var(--ts-radius-s) var(--ts-radius-s) / 46% 46% var(--ts-radius-s) var(--ts-radius-s);box-shadow:inset 0 var(--ts-space-1) var(--ts-space-3) var(--ts-elevation-2);border:var(--ts-line-width) solid var(--ts-mat-brass-gold)   /* unity: sprite (TsMaskedImage's arch edge) */}
 .tapc .tcp-pic--round{align-self:center;width:84px;height:84px;margin-top:var(--ts-space-4);border-radius:50%;box-shadow:0 0 0 3px var(--tb-ink)}
 .tapc .tcp--p-round .tcp-words{align-items:center;text-align:center}
 .tapc .tcp-pic--strip{height:96px}
@@ -130,11 +130,11 @@
 .tapc .tcp-mini--open .tcp-mini__ball{box-shadow:0 0 0 calc(var(--ts-chosen-border) + 2.5px) var(--ts-ontap-line)}
 .tapc .tcp-mini--open .tcp-mini__word,.tapc .tcp-kind--open{font-weight:800}
 .tapc .tcp-mini__word{font:700 var(--ts-size-eyebrow)/1 var(--ts-font-body);padding:var(--ts-space-1) var(--ts-space-2);border-radius:var(--ts-pill-radius);background:var(--tb-face);color:var(--tb-ink);box-shadow:0 0 0 2px var(--ts-ontap-line);white-space:nowrap}
-.tapc .tcp .tcp-chip,.tapc .tcp-arc .tcp-chip{min-height:var(--ts-touch-target);padding:0 var(--ts-space-3);border-radius:var(--ts-radius-m);background:var(--tb-face);color:var(--tb-ink);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-ontap-gold)}
+.tapc .tcp .tcp-chip,.tapc .tcp-arc .tcp-chip{min-height:var(--ts-touch-target);padding:0 var(--ts-space-3);border-radius:var(--ts-radius-m);background:var(--tb-face);color:var(--tb-ink);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-mat-brass-gold)}
 .tapc .tcp--lk-chips .tcp-row{flex-wrap:wrap}
 .tapc .tcp--lk-chips .tcp-row .tcp-hit,.tapc .tcp-grid .tcp-hit{flex:1 1 40%}
 .tapc .tcp-hit .tcp-chip{width:100%}
-.ts-style-premium .tapc .tcp .ts-ibtn__disc,.ts-style-premium .tapc .tcp-arc .ts-ibtn__disc{box-shadow:inset 0 0 0 1.5px var(--ts-ontap-disc-rim)}
+.ts-style-glass .tapc .tcp .ts-ibtn__disc,.ts-style-glass .tapc .tcp-arc .ts-ibtn__disc{box-shadow:inset 0 0 0 1.5px var(--ts-ontap-disc-rim)}
 /* ----- Layers: Fan-out's three cards, Constellation's four plates ----- */
 .tapc .tcp-plate{flex:none}
 .tapc .tcp--ly-fan .tcp-idle{display:flex;flex-direction:column;align-items:flex-start}
@@ -198,10 +198,10 @@
 .tapc svg.tcp-line path,.tapc svg.tcp-line circle{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .tapc svg.tcp-line .tcp-line__halo{stroke:var(--ts-ontap-halo);opacity:1}
 .tapc svg.tcp-line .tcp-line__core{stroke:var(--ts-ontap-line)}
-.tapc svg.tcp-line--rod .tcp-line__core{stroke:var(--ts-ontap-brass-2)}
-.tapc svg.tcp-line--rod .tcp-line__shine{stroke:var(--ts-ontap-brass)}
-.tapc svg.tcp-line--post .tcp-line__core{stroke:var(--ts-ontap-wood-edge)}
-.tapc svg.tcp-line--post .tcp-line__shine{stroke:var(--ts-ontap-wood-2)}
+.tapc svg.tcp-line--rod .tcp-line__core{stroke:var(--ts-mat-brass-2)}
+.tapc svg.tcp-line--rod .tcp-line__shine{stroke:var(--ts-mat-brass)}
+.tapc svg.tcp-line--post .tcp-line__core{stroke:var(--ts-mat-wood-edge)}
+.tapc svg.tcp-line--post .tcp-line__shine{stroke:var(--ts-mat-wood-2)}
 .tapc svg.tcp-line--pencil .tcp-line__core{stroke-dasharray:7 5}
 .tapc svg.tcp-line .tcp-line__xray{stroke:var(--ts-ontap-line);opacity:.75}
 .tapc svg.tcp-line .tcp-ring__halo{stroke:var(--ts-ontap-halo)}

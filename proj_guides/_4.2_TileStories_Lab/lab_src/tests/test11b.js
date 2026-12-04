@@ -27,8 +27,8 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
   const tap = async sel => { await p.locator(sel).first().scrollIntoViewIfNeeded(); await p.locator(sel).first().click(); await W(300) };
   const reset = 'if(G.on)stopTour();closeOverlays();stateHide();LAB.previewBar=false;LAB.rowDemo=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.profile.asked=true;P.profile.lang="en";' +
-    'P.profile.motion="phone";LAB.phone=LAB.phone||{};LAB.phone.reduce=false;P.profile.text="m";P.profile.style="auto";P.profile.mode="phone";P.profile.audience="expert";D.wall.theme={};' +
-    'Object.assign(D.app.theme,{mode:"light",style:"premium"});SCOPE_KNOB_SLOTS.forEach(function(k){D.app.theme[k]=scopeFull("D.app.theme."+k,function(c){return themeStyleOwn(c.style,k)})});scopeExpandAll();' +
+    'P.profile.motion="phone";LAB.phone=LAB.phone||{};LAB.phone.reduce=false;P.profile.text="m";P.profile.theme="auto";P.profile.mode="phone";P.profile.audience="expert";D.wall.theme={};' +
+    'Object.assign(D.app.theme,{mode:"light",theme:"premium"});SCOPE_KNOB_SLOTS.forEach(function(k){D.app.theme[k]=scopeFull("D.app.theme."+k,function(c){return themeOwn(c.theme,k)})});scopeExpandAll();' +
     'applyTokens();pointOpen("painting");ui.device="phone_p";DEVICES.phone_p.h=844;goScreen("main",{stop:"half",reset:true});ui.tab="card";ui.level=9;ui.op={s5states:true};renderAll(false);""';
   await R(reset); await W(500);
   if (M) {
@@ -38,7 +38,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   const LOOKS = [['premium', 'light'], ['premium', 'dark'], ['playful', 'light'], ['playful', 'dark']];
   // a profile to look at and edit in: the Editor edits only on the visitor's defaults (P3.5b2a: off them it is view only), so each look
   // and mode is made the default (App › 1.1 › The visitor's defaults), the scope bar then on it
-  const prof = async (look, mode, text) => { await R(`D.app.theme.style="${look}";D.app.theme.mode="${mode}";P.profile.style="${look}";P.profile.mode="${mode}";emit("profileChanged","test");renderAll(true);""`); await W(200); if (text) await bar(p, 'text', text) };
+  const prof = async (look, mode, text) => { await R(`D.app.theme.theme="${look}";D.app.theme.mode="${mode}";P.profile.theme="${look}";P.profile.mode="${mode}";emit("profileChanged","test");renderAll(true);""`); await W(200); if (text) await bar(p, 'text', text) };
   // a token as the phone resolves it, read through the same property on a probe in the phone
   const tok = (prop, name) => R(`(function(){var e=document.createElement("div");e.style.setProperty(${JSON.stringify(prop)},"var(${name})");ph.appendChild(e);var v=getComputedStyle(e).getPropertyValue(${JSON.stringify(prop)});e.remove();return v})()`);
   const cs = (sel, prop, pseudo) => R(`(function(){var e=ph.querySelector(${JSON.stringify(sel)});return e?getComputedStyle(e${pseudo ? ',' + JSON.stringify(pseudo) : ''}).getPropertyValue(${JSON.stringify(prop)}):"(none)"})()`);
@@ -102,8 +102,8 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   // the states' loops: none run under Reduced, nor under Calm (the theme's motion level, a real click on its App row)
   const loops = async () => { await tryState('loading', 'scan', 900); const n = await R('[].filter.call(ph.querySelector(".stv").getAnimations({subtree:true}),function(a){return a.playState==="running"}).length'); await R('stateHide();""'); return n };
   const nRed = await loops(); await bar(p, 'motion', 'phone'); const nOn = await loops();
-  await R('ui.tab="app";ui.level=9;ui.op={"n:1.2":true,"ap:depth":true};renderEditor();""'); await tap('#ed [data-set="@D.app.theme.motion"][data-v="calm"]'); const nCalm = await loops();
-  await R('ui.tab="app";ui.level=9;ui.op={"n:1.2":true,"ap:depth":true};renderEditor();""'); await tap('#ed [data-set="@D.app.theme.motion"][data-v="follow"]');
+  await R('ui.tab="app";ui.level=9;ui.op={"n:1.2":true,"ap:look":true};renderEditor();""'); await tap('#ed [data-set="@D.app.theme.motion"][data-v="calm"]'); const nCalm = await loops();
+  await R('ui.tab="app";ui.level=9;ui.op={"n:1.2":true,"ap:look":true};renderEditor();""'); await tap('#ed [data-set="@D.app.theme.motion"][data-v="follow"]');
   ok('[cues] ...the AR scan\'s loops (the line, the points) run with motion and stop under Reduced and under Calm', nOn > 0 && nRed === 0 && nCalm === 0, { on: nOn, reduced: nRed, calm: nCalm });
 
   // ---------- [terms] ----------

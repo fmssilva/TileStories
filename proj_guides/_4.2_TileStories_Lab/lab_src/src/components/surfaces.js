@@ -115,3 +115,21 @@ componentDef("dialog",{name:"Dialog",family:"surfaces",cls:"ts-dialog",unity:"Di
 /* the kit's dialog opens and closes from its buttons (the button component's act names the dialog) */
 on("kit.button",function(arg){if(arg==="dialog"){ui.kit.dialog=!ui.kit.dialog;return["dialog"]}});
 on("kit.iconButton",function(arg){if(arg==="sheetx"){ui.kit.sheet="peek";return["sheet"]}});
+
+/* ----- Materials (V7a, the design system's chain: Tokens -> Elements -> Components; V7 block 6): the named surfaces a style, a component
+   and a domain pick by name, each defined once: its tokens (the theme's, per style x mode: core/theme.js), its class where it is one, who
+   uses it, its Unity path. A new look of a ground is a new material here, never a property of the domain. App › 1.2 Styles › Materials
+   lists them. Unity: ThemeAsset.surfaces (PROPOSED: a SurfaceStyle list; the USS generator writes .ts-mat-<key>) ----- */
+var MATERIALS=[
+  {key:"glass",name:"Glass",cls:"ts-mat-glass",tokens:["--ts-glass-over","--ts-glass-over-ink","--ts-glass-over-edge","--ts-glass-over-shadow","--ts-glass-read","--ts-app-glass","--ts-app-glass-edge","--ts-app-glass-blur"],
+    parts:"--raised (the rim and the fitted lift: --lift-s, --lift-m, the large by default), --read (the reading density), --edge (a bordered piece's edge)",
+    uses:"the action bar, the search, the pointers, the Mini, the AR panel, the card on the wall (one class: ts-mat-glass)",unity:"colour with alpha (Native, linear blend) + the rim; the lift a 9-slice sprite (Import); no blur behind a panel (V6)"},
+  {key:"solid",name:"Solid",cls:"ts-panel--solid",tokens:["--ts-panel","--ts-hair","--ts-elevation-2"],uses:"sheets, the card, dialogs (the Panel's solid kind)",unity:"Native + a 9-slice shadow sprite"},
+  {key:"ink",name:"Ink",cls:"ts-panel--ink",tokens:["--ts-system-bg","--ts-system-ink","--ts-system-ink-2"],uses:"app-state notices, tips (the Panel's ink kind)",unity:"Native"},
+  {key:"balloon",name:"Balloon",cls:"",tokens:["--ts-mat-balloon","--ts-mat-balloon-2"],uses:"On tap's balloon body and its bunch (2.7)",unity:"a drawn 9-slice + a VectorImage shine + Painter2D strings"},
+  {key:"paper",name:"Paper",cls:"",tokens:["--ts-mat-paper","--ts-mat-paper-ink","--ts-mat-paper-ink-2","--ts-mat-paper-eye","--ts-mat-paper-frame","--ts-mat-paper-tape"],uses:"On tap's pinned note (2.7)",unity:"9-slice + a tape VectorImage + rotate"},
+  {key:"wood",name:"Wood",cls:"",tokens:["--ts-mat-wood","--ts-mat-wood-2","--ts-mat-wood-edge","--ts-mat-wood-ink","--ts-mat-wood-ink-2","--ts-mat-wood-eye"],uses:"On tap's signpost (2.7)",unity:"9-slice with the grain + nail VectorImages"},
+  {key:"brass",name:"Brass plaque",cls:"",tokens:["--ts-mat-brass","--ts-mat-brass-2","--ts-mat-brass-gold"],uses:"On tap's plaque and lectern (2.7)",unity:"9-slice"},
+  {key:"scrim",name:"Photo scrim",cls:"ts-panel--photo",tokens:["--ts-scrim-start","--ts-scrim-alpha","--ts-scrim-hero","--ts-hero-glow"],uses:"the photo card, On tap's Fan-out, the card's hero",unity:"TsMaskedImage + a 1x64 ramp"}];
+// One material by its key, or undefined
+function materialOf(key){return MATERIALS.filter(function(m){return m.key===key})[0]}

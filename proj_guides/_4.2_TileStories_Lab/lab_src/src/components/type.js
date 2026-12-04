@@ -15,7 +15,7 @@ var TYPE_ROLES=[["display","Display · 28"],["title","Title · 24"],["heading","
 function typeNoBreak(h){return String(h).replace(/[^\s<>&;]+(?:-[^\s<>&;]+)+/g,'<span class="ts-type--nobr">$&</span>')}
 /* ----- Type roles ----- */
 componentDef("type",{name:"Type roles",family:"type",cls:"ts-type",unity:"LineElement (ts-el-title / -eyebrow / -heading / -lede) and the theme's --ts-size-* tokens",
-  options:[{key:"eyebrow",label:"Small labels",values:["caps","sentence"],labels:["Capitals","Sentence case"],def:{premium:"caps",playful:"sentence"},varies:"design",
+  options:[{key:"eyebrow",label:"Small labels",values:["caps","sentence"],labels:["Capitals","Sentence case"],def:{glass:"caps",balloons:"sentence"},varies:"design",
     help:"The eyebrow over a title and every group label (Label caps: Settings' groups, See it as, a block's small heading): spaced capitals (Premium), or sentence case (Playful's own pick: its rounded face reads better that way). 13 pt either way (call 25 G23)."}],
   props:[["role","display / title / heading / body / label / chip / caption / eyebrow / label caps / stat / ornament"],["words","its text"]],
   // p: {role, text, tag (the element: div by default; a group's label a small)}

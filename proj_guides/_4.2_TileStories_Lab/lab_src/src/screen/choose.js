@@ -57,7 +57,7 @@ function chooseSec(k,word,html,opt){return'<section class="chs-q" data-chsq="'+k
 /* the questions as sections of the onboarding host: each draws its section, says when Choose asks it (offers: its Where to ask), and
    holds its own Editor rows (App › 1.3.2 › Onboarding › Questions, each item in place) */
 var CHS_ROW_WHERE=function(k,h){return row("Where to ask",pseg("D.app.onboarding."+k,ASK_WHERE.map(function(x){return x[0]}),ASK_WHERE.map(function(x){return x[1]})),h)};
-sectionDef("onboarding","style",{name:"Pick a look",line:"Premium or Playful, the page restyling as it is picked",page:"look",on:"D.app.onboarding.askStyle",draw:function(){var r=profileNow();var st=themeOptions("style").map(function(o){return o.option});return chooseSec("style","onb_style",compHtml("choice",{layout:"grid",items:st.map(function(s){return{text:TXT("style_"+s),line:TXT("onb_style_"+s),icon:s==="playful"?"sparkle":"spark",attrs:' data-chs="style|'+s+'"'}}),sel:st.indexOf(r.style)}))}});
+sectionDef("onboarding","style",{name:"Pick a look",line:"Premium or Playful, the page restyling as it is picked",page:"look",on:"D.app.onboarding.askStyle",draw:function(){var r=profileNow();var st=Object.keys(D.app.themes);return chooseSec("style","onb_style",compHtml("choice",{layout:"grid",items:st.map(function(s){return{text:TXT("style_"+s),line:TXT("onb_style_"+s),icon:s==="playful"?"sparkle":"spark",attrs:' data-chs="theme|'+s+'"'}}),sel:st.indexOf(r.theme)}))}});
   // round P10.7t (call 147 a): the visit's length is the experience's Depth, each level with its real time (the wall tour's), and Azu's word
   // on the one picked (what it means: the best of each place, more always one tap away)
 sectionDef("onboarding","length",{name:"How long",line:"Quick, Normal or Deep, with their minutes",page:"visit",offers:function(){return D.app.onboarding.askLength==="start"},
@@ -106,7 +106,7 @@ ph.addEventListener("click",function(e){var qa=e.target.closest&&e.target.closes
 function chooseDone(n){if(!n||!n.it||n.it.page!=="choose")return;var qs=n.q?(n.q.charAt(0)==="@"?chsOnPage(chooseQs(),n.q.slice(1)):[n.q]):chooseQs();if(qs.indexOf("aud")>=0)P.profile.asked=true}
 /* a child's visit (round L3h): the guardian's and the child's yes preselect Playful (the look page) and Fun (the visit page); nothing
    locked, an adult's yes keeps the app's defaults. Unity: ConsentRule's ChildPath sets the entry's profile defaults before ChooseView */
-on("fb.consent",function(v){if(v!=="yes"||P.fb.who!=="guardian + assent")return;setProfile("style","playful","settings");setProfile("audience","fun","settings");
+on("fb.consent",function(v){if(v!=="yes"||P.fb.who!=="guardian + assent")return;setProfile("theme","playful","settings");setProfile("audience","fun","settings");
   if(typeof gdLog==="function")gdLog("event","a child's visit: Playful and Fun preselected");renderAll(true);if(G.gd.pages)gdPagePaint(false)});
 /* the self-test's signature: Choose as drawn for the bar's options (its questions, its layout's run) */
 on("modelSig.before",function(cx){if(!sigWant(/^@D\.app\.onboarding\.(ask(Style|Mode|Text|Lang|Length|Interests)|quick|layout|questions)/))return;var q=chooseQs(true);cx.choose=chooseRun(true).join()+chooseHtml(q)+CHS_PAGES.map(function(x){return chooseHtml(chsOnPage(q,x),x)}).join("")});

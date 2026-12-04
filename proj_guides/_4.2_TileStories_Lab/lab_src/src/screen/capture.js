@@ -20,8 +20,8 @@
 COMP["ap:capture"]=["Screens","Capture and share"];
 D.app.capture={on:true,offer:"end",postcard:true,selfie:true,funStickers:true,card:true,rows:{time:true,strip:true,places:true,stories:true,city:true,stamps:true,score:true,photo:true}};
 /* the frame, a design pick per style (Style · Mode cells): Premium's clean tile frame, Playful's sticker frame */
-scopeDeclare("D.app.capture.frame","design",function(c){return c.style==="playful"?"stickers":"tiles"});
-D.app.capture.frame=scopeFull("D.app.capture.frame",function(c){return c.style==="playful"?"stickers":"tiles"});
+scopeDeclare("D.app.capture.frame","design",function(c){return themeStyleOf(c.theme)==="balloons"?"stickers":"tiles"});
+D.app.capture.frame=scopeFull("D.app.capture.frame",function(c){return themeStyleOf(c.theme)==="balloons"?"stickers":"tiles"});
 ["cap_offer","cap_pose_1","cap_pose_2","cap_pose_3","cap_selfie_honest","cap_card_line","cap_share_line"].forEach(function(k){scopeDeclare("D.words.tx."+k,"words")});
 ui.cap={open:null,pics:{},kept:{},said:[],shared:null,offer:false,pose:0,flash:0};ui.capVisit=null;
 var CAP_W=1080,CAP_H=1350;

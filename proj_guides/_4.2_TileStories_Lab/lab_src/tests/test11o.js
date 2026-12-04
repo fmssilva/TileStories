@@ -46,12 +46,12 @@ const fs = require('fs'), path = require('path');
   await R(reset); await W(400);
 
   // ---------- [playful] ----------
-  await bar(p, 'style', 'playful'); await bar(p, 'mode', 'light'); await open('app', 'D.app.theme.accent');
+  await bar(p, 'theme', 'playful'); await bar(p, 'mode', 'light'); await open('app', 'D.app.theme.accent');
   const c0 = await cls();
   await tap('#ed [data-set="@D.app.theme.accent"][data-v="garden"]');
   const acc = [await cls(), (await tok(['--ts-accent']))[0], await cells('D.app.theme.accent')];
   ok('[playful] Accent › Garden on Playful · Light (real clicks): the phone at once (ts-accent-garden, --ts-accent #174F33), in that cell alone (the other Playful cell keeps Cobalt)',
-    /ts-style-playful/.test(c0) && /ts-accent-cobalt/.test(c0) && /ts-accent-garden/.test(acc[0]) && isHex(acc[1], '#174F33') && acc[2]['style:playful|mode:light'] === 'garden' && acc[2]['style:playful|mode:dark'] === 'cobalt' && acc[2]['style:premium|mode:light'] === 'heritage', acc);
+    /ts-style-balloons/.test(c0) && /ts-accent-cobalt/.test(c0) && /ts-accent-garden/.test(acc[0]) && isHex(acc[1], '#174F33') && acc[2]['theme:playful|mode:light'] === 'garden' && acc[2]['theme:playful|mode:dark'] === 'cobalt' && acc[2]['theme:premium|mode:light'] === 'heritage', acc);
   await open('app', 'D.app.theme.roundness');
   await tap('#ed [data-set="@D.app.theme.roundness"][data-v="sharp"]');
   const rnd = [await cls(), (await tok(['--ts-radius-m']))[0]];
@@ -71,7 +71,7 @@ const fs = require('fs'), path = require('path');
     JSON.stringify(TOK) + '.map(function(n){return getComputedStyle(ph).getPropertyValue(n).trim()}),e?getComputedStyle(e,"::before").content:"-",d?getComputedStyle(d,"::first-letter").cssFloat:"-",s?getComputedStyle(s).display:"-",ph.dataset.orn||""])})()');
   const diff = [];
   for (const st of ['premium', 'playful']) for (const md of ['light', 'dark']) {
-    await bar(p, 'style', st); await bar(p, 'mode', md);
+    await bar(p, 'theme', st); await bar(p, 'mode', md);
     await R('goScreen("main",{stop:"full",reset:true});renderPhone(false);""'); await W(250);
     const seen = {};
     for (const a of ['expert', 'fun']) { await bar(p, 'audience', a); seen[a] = await look() }
@@ -88,21 +88,21 @@ const fs = require('fs'), path = require('path');
   const MOVED = ['D.card.secCfg.start', 'D.card.secCfg.divSec', 'D.card.secCfg.divider', 'D.card.secCfg.motion', 'D.card.cardCfg.topBand'];
   const mig = JSON.parse(await R('JSON.stringify(' + JSON.stringify(MOVED) + '.concat(D.card.sections.map(function(s,i){return"D.card.sections."+i+".start"})).map(function(p){var t=getPath(p);' +
     'return[p,(scopeDims(p)||[]).join(),Object.keys(t).sort().join(),Object.keys(t).every(function(k){return t[k]===SCOPE_SHIPPED[p]}),SCOPE_SHIPPED[p]]}))'));
-  const keys4 = 'style:playful|mode:dark,style:playful|mode:light,style:premium|mode:dark,style:premium|mode:light';
+  const keys4 = 'theme:playful|mode:dark,theme:playful|mode:light,theme:premium|mode:dark,theme:premium|mode:light';
   ok('[migrate] every moved field (the card\'s named looks, every section\'s start) declares Style · Mode and holds its four cells, each the default audience\'s (shipped) value', mig.length > 5 && mig.every(m => m[1] === 'style,mode' && m[2] === keys4 && m[3]), mig.filter(m => !(m[1] === 'style,mode' && m[2] === keys4 && m[3])).concat(mig.length ? [] : ['none']));
   const named = Object.fromEntries(mig.map(m => [m[0], m[4]]));
   ok('[migrate] ...the default audience\'s values as the phone showed them: the start Tiles, the divider None, the top band Fade', named['D.card.secCfg.start'] === 'tiles' && named['D.card.secCfg.divider'] === 'none' && named['D.card.cardCfg.topBand'] === 'fade', named);
-  const old = await R('var keep=JSON.stringify(D.card.cardCfg.topBand);D.card.cardCfg.topBand={"style:premium|audience:family":"glass","style:premium|audience:explorer":"fade","style:premium|audience:expert":"none","style:playful|audience:family":"none","style:playful|audience:explorer":"glass","style:playful|audience:expert":"fade"};' +
+  const old = await R('var keep=JSON.stringify(D.card.cardCfg.topBand);D.card.cardCfg.topBand={"theme:premium|audience:family":"glass","theme:premium|audience:explorer":"fade","theme:premium|audience:expert":"none","theme:playful|audience:family":"none","theme:playful|audience:explorer":"glass","theme:playful|audience:expert":"fade"};' +
     'scopeExpandAll();var r=JSON.stringify(D.card.cardCfg.topBand);D.card.cardCfg.topBand=JSON.parse(keep);r');
   ok('[migrate] a table still keyed by audience (an older config) is re-keyed on load: each Style · Mode cell takes Explorer\'s value of its style (Premium Fade, Playful Glass)',
-    old === JSON.stringify({ 'style:premium|mode:light': 'fade', 'style:premium|mode:dark': 'fade', 'style:playful|mode:light': 'glass', 'style:playful|mode:dark': 'glass' }), old);
+    old === JSON.stringify({ 'theme:premium|mode:light': 'fade', 'theme:premium|mode:dark': 'fade', 'theme:playful|mode:light': 'glass', 'theme:playful|mode:dark': 'glass' }), old);
 
   // ---------- [empty] ----------
   await R(reset); await W(300);
-  await bar(p, 'style', 'playful'); await bar(p, 'mode', 'dark'); await open('app', 'D.app.theme.accent');
+  await bar(p, 'theme', 'playful'); await bar(p, 'mode', 'dark'); await open('app', 'D.app.theme.accent');
   await del('#ed [data-set="@D.app.theme.accent"][aria-pressed="true"]');
   const em = JSON.parse(await R('var c=ed.querySelector(\'[data-set="@D.app.theme.accent"]\'),r=c&&c.closest(".row"),w=r&&r.querySelector(".rwarn");' +
-    'JSON.stringify([getPath("D.app.theme.accent")["style:playful|mode:dark"],ph.className.match(/ts-accent-\\w+/)[0],getComputedStyle(ph).getPropertyValue("--ts-accent").trim(),w?w.title:"",ed.querySelectorAll(\'[data-set="@D.app.theme.accent"][aria-pressed="true"]\').length])'));
+    'JSON.stringify([getPath("D.app.theme.accent")["theme:playful|mode:dark"],ph.className.match(/ts-accent-\\w+/)[0],getComputedStyle(ph).getPropertyValue("--ts-accent").trim(),w?w.title:"",ed.querySelectorAll(\'[data-set="@D.app.theme.accent"][aria-pressed="true"]\').length])'));
   ok('[empty] a cleared design cell (Delete on Accent, Playful · Dark) shows the Playful style\'s own Cobalt on the phone (ts-accent-cobalt, --ts-accent #FFC83D)', em[0] === '' && em[1] === 'ts-accent-cobalt' && isHex(em[2], '#FFC83D'), em);
   ok('[empty] ...its row\'s ⚠ says "Empty for Playful · Dark: uses the Playful style\'s value.", nothing pressed', em[3] === 'Empty for Playful \u00B7 Dark: uses the Playful style\'s value.' && em[4] === 0, em.slice(3));
   await R('undo();""'); await W(200);

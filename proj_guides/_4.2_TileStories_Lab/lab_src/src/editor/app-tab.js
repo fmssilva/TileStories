@@ -1,11 +1,11 @@
 /* The App tab (merge P1b; W's App tab, whose other sections come with W's screens in P4): Profiles (the audiences, the times and Who's
    exploring: D.app, core/profile.js), Settings (what the visitor may change: D.app.settings, merge P2.3a), and the wall's picks of the theme
    (D.app.theme over D.theme, core/theme.js; a wall's own override: Places › 3.1, wallThemeRows). Theme and mode: the wall's Default Mode, its accent (swatches: a closed list, each
-   measured), its look. Depth and motion: the knobs a look also picks (roundness, density, glass, motion level). Free colours:
+   measured), its look. Tokens: the knobs a style also picks (roundness, density, glass, motion level). Free colours:
    developer-only rows over the table's own values (LAB ONLY: in the app a wall picks options, never a colour), each with its live
    contrast composed in linear light. Every row is one Undo step; its demo shows the part it changes.
    Unity: the POI Editor's App tab; a knob a list of the ThemeAsset's ThemeKnobOptions, the wall's pick a config.json field. */
-var APP_OPT_LABEL={flat:"Flat",layered:"Layered",deep:"Deep",editorial:"Editorial",arch:"Arch",scallop:"Scallop",cartouche:"Cartouche",bold:"Bold",neat:"Neat",sketchy:"Sketchy",doodle:"Doodle",premium:"Premium",playful:"Playful",heritage:"Heritage",azulejo:"Azulejo",terracotta:"Terracotta",garden:"Garden",cobalt:"Cobalt",
+var APP_OPT_LABEL={flat:"Flat",layered:"Layered",deep:"Deep",editorial:"Editorial",arch:"Arch",scallop:"Scallop",cartouche:"Cartouche",bold:"Bold",neat:"Clean",sketchy:"Sketchy",doodle:"Doodle",premium:"Premium",playful:"Playful",heritage:"Heritage",azulejo:"Azulejo",terracotta:"Terracotta",garden:"Garden",cobalt:"Cobalt",
   sharp:"Sharp",soft:"Soft",round:"Round",comfortable:"Comfortable",compact:"Compact",blur:"Blurred camera",solid:"Solid tint",follow:"Phone",calm:"Calm",reduced:"Reduced",
   clear:"Clear",quiet:"Quiet",medium:"Medium",large:"Large",off:"Off",standard:"Standard",strong:"Strong",accent:"Accent",halo:"Halo"};
 var APP_KNOB_HELP={
@@ -13,15 +13,13 @@ var APP_KNOB_HELP={
   voice:"The display type of the entry pages (R1 §2.2). Editorial: the poster line at Display XL (64 pt Premium, 56 Playful), left-aligned, tight leading and tracking. Quiet: the hero size (40), centred, no negative tracking.",
   motif:"The shape of the story's own parts: On tap's picture, a place's name on the wall, the entry pictures (R1 §2.1; the panels' baroque frames). Arch: an arch rising over the top. Scallop: the arch in small lobes. Cartouche: a plate with its corners cut in. Soft: the Roundness set's corners. App chrome never takes it. Unity: the TsMaskedImage material.",
   buttons:"The colours of the action buttons (R2 §2.1: colour = role). Accent: every action on the action ground, the main one the accent. Soft by role: Story sky, Guide sun, Save coral, Media mint, Play grape, ink 12:1 on each, the main one still the only saturated fill. Bold by role: their mid tones.",
-  wobble:"Playful's hand-drawn frames (R2 §2.2), drawn in code along the whole edge so a long panel wobbles like a short one, three seeds so neighbours differ. Neat: 0.5 px. Sketchy: 2.5 px, and the entry cards rest tilted 1.6-2.6 degrees. Doodle: 4.5 px. Premium draws no frame. Consent and system notices stay plain in every option.",
-  style:"The app's style, every screen together. Premium: the theme as Unity has it. Playful: rounder type (Fredoka titles), text one step larger, a fine outline and hard shadows, its own warm colours. Its own Cobalt accent, Round corners and Solid glass are Playful's values of the rows below: with the scope bar on Playful, those rows edit them like any other value. More styles come as options of the same list.",
+  wobble:"Line style: the drawn frames (R2 §2.2; Clean is the data key neat), drawn in code along the whole edge so a long panel wobbles like a short one, three seeds so neighbours differ. Neat: 0.5 px. Sketchy: 2.5 px, and the entry cards rest tilted 1.6-2.6 degrees. Doodle: 4.5 px. Premium draws no frame. Consent and system notices stay plain in every option.",
+  style:"The Theme a new visitor starts on, every screen together, drawn with its style (1.1 › Themes). Premium: the theme as Unity has it. Playful: rounder type (Fredoka titles), text one step larger, a fine outline and hard shadows, its own warm colours. Its own Cobalt accent, Round corners and Solid glass are Playful's values of the rows below: with the scope bar on Playful, those rows edit them like any other value. More styles come as options of the same list.",
   roundness:"The corners of blocks, pictures, buttons and sheets: three radius sets (Sharp 4 / 8 / 12 / 16, Soft 6 / 12 / 20 / 30, Round 8 / 16 / 24 / 32).",
   density:"Inner paddings and gaps, and the card's side gutter. Compact moves each space one step down (4 / 8 / 12 / 16 / 24) and the gutter to 16; the touch targets stay 48 pt.",
   edges:"The edge of a control whose edge is its only outline: an answer, an option, a choice, the segmented control, a chip. Clear: the line colour, 3:1 or more on its ground (the design system's rule for edges). Quiet: the hairline, softer (the tonal fill still shows the shape). Dividers and panel rims keep the hairline either way.",
-  cards:"The corner of a block's card (the audio player, the quiz, a dialogue's bubble, a timeline or related tile, a callout). Pictures keep the Media frame's corner (Design system › Components › Media frame). Medium: the Roundness set's medium radius. Large: its large radius, as the design system's Roundness table has cards. Either follows Roundness.",
   shadows:"The depth under a raised part: a block card over the page, a pin, a popup. Off: everything flat. Standard: three recipes (floating, raised, overlay) on the elevation colours. Strong: the same, deeper. Dark panels have none in any set; a picture's text halo and a chosen ring stay.",
   focus:"The ring round a button, a field or a row that the keyboard or a switch control has reached (a tap shows none). Accent: the look's accent colour, 3:1 and more on every ground. Halo: the cue's halo ring, the accent at the cue's tint (60 %), softer. Unity: a 2 pt outline element on the focused control.",
-  glass:"The surface of the buttons and panels over the camera. Blurred camera: a light tint over the camera blurred behind it. Solid tint: a stronger tint with no blur (cheaper on older phones).",
   motion:"The author's level for this style and mode; a visitor never picks it (the developer, 2026-12-01). Follow: the visitor's Reduce motion decides. Calm: no loop the visitor did not start (a picture's slow zoom and pan, the pulses, the floating pins, the mascot's idle, a video's loop, a 3D model's spin); the transitions stay. Reduced: nothing travels for any visitor (no reveals, no parallax, no loops; a transition fades or cuts, the row below). Whatever is picked here, every visitor keeps Reduce motion in Settings › Sound and motion: Phone (the default) follows the phone's own accessibility setting (iOS Reduce Motion, Android Remove animations), On makes everything still for them; it only ever adds stillness to this level, never motion."};
 /* the theme's fixed values the Global Styles approvals added (merge plan call 24): read only (a fixed value, not an option: it changes
    in the table, core/theme.js), each with what it is for and its value now in the bar's profile */
@@ -51,7 +49,6 @@ var APP_FREE=[["--ts-ink","Ink (body text)","--ts-sheet-open",7],["--ts-ink-2","
 // One knob's row: its options as a segmented control, the cell of the scope bar's style and mode (a style's own option is its cells')
 function appKnobRow(k,label){var opts=themeOptions(k);
   var ctrl=pseg("D.app.theme."+k,opts.map(function(o){return o.option}),opts.map(function(o){return APP_OPT_LABEL[o.option]||o.option}));
-  if(k==="style")ctrl+=note("The visitor's own style wins over it (Settings, the scope bar); every audience starts on it.");
   return(opts.some(function(o){return o.proposed})?prow:row)(label,ctrl,APP_KNOB_HELP[k])}
 // The accent's swatches (a closed list): each option's light and dark accent, drawn from the table
 function appAccentRow(){
@@ -61,8 +58,8 @@ function appAccentRow(){
 /* ----- the wall's own theme (Places › 3.1 The wall › Theme, EDITOR_INDEX D23): "This wall uses the app's default", and each pick the
    wall declares over it, one slot at a time (Overridden · Reset). A pick the wall has not set follows App › 1.2 as it changes. The
    options are the app's other values: an override equal to the default declares nothing ----- */
-var WALL_THEME_ROWS=[["mode","Default mode"],["style","Style"],["accent","Accent"],["roundness","Roundness"],["cards","Block cards"],["density","Density"],["edges","Control edges"],["shadows","Shadows"],["glass","Glass"],["motion","Motion level"]];
-function wallThemeOpts(k){return k==="mode"?["light","follow","dark"]:themeOptions(k).map(function(o){return o.option})}
+var WALL_THEME_ROWS=[["mode","Default mode"],["theme","Theme"],["accent","Accent"],["roundness","Roundness"],["density","Density"],["edges","Control edges"],["shadows","Shadows"],["motion","Motion level"]];
+function wallThemeOpts(k){return k==="mode"?["light","follow","dark"]:k==="theme"?Object.keys(D.app.themes):themeOptions(k).map(function(o){return o.option})}
 function wallThemeLabel(k,v){return k==="mode"?{light:"Light",follow:"Phone",dark:"Dark"}[v]||v:APP_OPT_LABEL[v]||v}
 // One pick's row: As the app (its value now) or one of the app's other values; its reset when the wall has its own; its "varies" when
 // the wall's own cells differ by Style · Mode (its control is the module's, not a path's: the row passes kVaries itself)
@@ -70,9 +67,9 @@ function wallThemeRow(k,label){var app=pv("D.app.theme."+k),own=D.wall.theme[k]=
     labels=["As the app ("+wallThemeLabel(k,app)+")"].concat(vals.slice(1).map(function(v){return wallThemeLabel(k,v)})),
     mark=own!==undefined?' <span class="sct own" data-set="wallTheme.'+k+'" data-v="" role="button" tabindex="0" title="This wall has its own '+esc(label)+': Reset follows the app again">Overridden · Reset</span>':"";
   var ctrl=seg("wallTheme."+k,vals,labels,own===undefined?"":own)+mark;
-  return row(label,ctrl,"The wall's own "+label.toLowerCase()+" over the app's default (App › 1.2 Design system). As the app: this wall follows the app's value, and any change of it there.",false,kVaries("D.wall.theme."+k,ctrl))}
+  return row(label,ctrl,"The wall's own "+label.toLowerCase()+" over the app's default (App › 1.2 Styles). As the app: this wall follows the app's value, and any change of it there.",false,kVaries("D.wall.theme."+k,ctrl))}
 function wallThemeRows(){var n=Object.keys(D.wall.theme).length;
-  return note(n?"This wall overrides "+n+" of the app's theme picks; every other pick follows App › 1.2 Design system.":"This wall uses the app's default theme ("+esc(wallThemeLabel("style",D.app.theme.style))+", "+esc(wallThemeLabel("mode",D.app.theme.mode))+"): App › 1.2 Design system. A pick set here is this wall's own.")+
+  return note(n?"This wall overrides "+n+" of the app's theme picks; every other pick follows App › 1.2 Styles.":"This wall uses the app's default theme ("+esc(wallThemeLabel("theme",D.app.theme.theme))+", "+esc(wallThemeLabel("mode",D.app.theme.mode))+"): App › 1.2 Styles. A pick set here is this wall's own.")+
     WALL_THEME_ROWS.map(function(r){return wallThemeRow(r[0],r[1])}).join("")}
 edPart("wall:theme",function(){return fo("wall:theme",'Theme <span class="sub">· the app\'s default, or this wall\'s own pick, one at a time</span>',null,wallThemeRows,2)});
 on("setOpt.answer",function(key,v){var m=/^wallTheme\.(\w+)$/.exec(key);if(!m)return;var was=profileDefaults();if(v==="")delete D.wall.theme[m[1]];else scopeSet("D.wall.theme."+m[1],v,{at:scopeBarAt()});
@@ -83,7 +80,7 @@ on("setOpt.answer",function(key,v){var m=/^wallTheme\.(\w+)$/.exec(key);if(!m)re
 rowDemos(function(key){var m=/^wallTheme\.(\w+)$/.exec(key);if(m)return rowDemoOf("D.app.theme."+m[1])});
 /* the free colours save into the look and the mode of the profile bar (W's scope): Premium's are the theme's own; another look keeps
    only what differs from Premium (a knob option's mode set), marked bold with a blue bar and ↺ */
-function appFreeScope(){var r=profileNow(),o=r.style==="premium"?null:themeOption("style",r.style);return{look:r.style,mode:r.mode,opt:o,set:o?themeModeSet(o,r.mode):themeModeSet(D.theme,r.mode)}}
+function appFreeScope(){var r=profileNow(),o=r.style==="glass"?null:themeStyle(r.style);return{look:r.style,mode:r.mode,opt:o,set:o?themeModeSet(o,r.mode):themeModeSet(D.theme,r.mode)}}
 function appFreeOwn(sc,name){return!!sc.opt&&(sc.set.colours||[]).some(function(x){return x.name===name})}
 // A free colour's contrast badge: its ratio on its ground, both read in the bar's look and mode, composed in linear light
 function appBadge(f,v){var t=themeResolve(themeMode(),themePicks()),me=themeRgba(v||t[f[0]]),other=themeRgba(t[f[2]]),r=f[4]?themeContrast(other,me):themeContrast(me,other);
@@ -128,13 +125,14 @@ function appTimeTable(){var mins=vtLevelMins();return PROFILE_LENGTHS.map(functi
     row("Prepared beyond · importance",pslider("D.app.depth.extraImp",0,4,1),"How many more importance numbers than a Depth tells a card keeps one tap away (More about this place, in place, in the author's order); each further tap opens as many more, to the place's end (call 153 d). Default +2: a Quick card shows 1-3, its first More opens 4-5, the next 6-7.")}
 /* ----- The visitor's defaults (merge P3.5b2a, call 33 e; EDITOR_INDEX 1.1): each dimension's option the phone starts on, one row each,
    marked on the scope bar. A default stores nothing special (a plain value, no base): the style and the mode are the app's theme picks
-   (D.app.theme.style / .mode; a wall may start on its own, Places › 3.1), the language the wall's Opens in (D.wall.langs.opensIn), the
+   (D.app.theme.theme / .mode; a wall may start on its own, Places › 3.1), the language the wall's Opens in (D.wall.langs.opensIn), the
    audience and the visit length D.app.defaultAudience / .defaultLength. A change moves the preview onto the new default (the bar with
    it), so the phone shows what a new visitor sees ----- */
-var APP_DEFAULT_ROWS=[["style","D.app.theme.style"],["mode","D.app.theme.mode"],["lang","D.wall.langs.opensIn"],["audience","D.app.defaultAudience"],["length","D.app.defaultLength"]];
+var APP_DEFAULT_ROWS=[["theme","D.app.theme.theme"],["mode","D.app.theme.mode"],["lang","D.wall.langs.opensIn"],["audience","D.app.defaultAudience"],["length","D.app.defaultLength"]];
 function appDefaultRows(){var L=D.wall.langs||{},fb=(L.list||[]).filter(function(l){return l.code===L.fallback})[0];
-  return note("What a new visitor's phone starts on, one option per dimension, each on its own; the scope bar marks each (its dot). The style and the mode a visitor starts on are the theme's own picks, edited in App › 1.2 Theme and mode. The Editor edits on any option: an edit lands in the cell of the bar's options.")+
-    edRefRow("Style","D.app.theme.style","1.2","ap:look")+edRefRow("Mode","D.app.theme.mode","1.2","ap:look")+
+  return note("What a new visitor's phone starts on, one option per dimension, each on its own; the scope bar marks each (its dot). The Theme and the mode a visitor starts on are its first two rows. The Editor edits on any option: an edit lands in the cell of the bar's options.")+
+    row("Theme a visitor starts on",pseg("D.app.theme.theme",Object.keys(D.app.themes),Object.keys(D.app.themes).map(function(k){return APP_OPT_LABEL[k]||k})),APP_KNOB_HELP.style+" The visitor's own pick wins over it (Settings, the scope bar). Every audience starts on it. A wall may start on its own (Places › 3.1 Theme).")+
+    row("Mode a visitor starts on",pseg("D.app.theme.mode",["follow","light","dark"],["Phone","Light","Dark"]),"Light or dark until the visitor picks one in Settings (their pick wins on their phone). Phone by default: the phone's own light or dark appearance, as the visitor set it. Light or Dark: always that mode. A wall may start on its own (Places › 3.1 Theme).")+
     row("Language",pseg("D.wall.langs.opensIn",["phone","fallback"],["Phone",fb?fb.name||fb.code:"The fallback"]),"The language of a first open, before the visitor picks one in Settings (their pick wins after that). Phone: the phone's language when the wall has it (its exact locale or its code; Languages & Terms › Same language, another region), else the wall's fallback. The fallback: always the wall's fallback language (Languages & Terms). The Lab's phone: the preview bar's Phone language (This computer's by default).")+
     row("Audience",pseg("D.app.defaultAudience",PROFILE_AUDIENCES,PROFILE_AUDIENCES.map(function(a){return AUDN[a]})),"Who a new visitor is until they answer Who's exploring? (or skip it). The audience changes neither the style nor the Depth: each starts on its own default.")+
     row("Depth",pseg("D.app.defaultLength",PROFILE_LENGTHS,["Quick","Normal","Deep"]),"How long a new visitor's visit is until they pick one (Settings › How long do you have?), whatever their audience.")}
@@ -149,46 +147,82 @@ on("undo.applied",function(kind,was){var o=profileDefaults(JSON.parse(was)),n=pr
 rowDemos({"D.app.depth.extraLevels":{wall:true,wait:0,act:function(){if(LAB.wall!=="lisbon")setWall("lisbon");goScreen("main",{stop:"closed"});renderPhone(false)},ring:"#world"},"D.app.depth.extraImp":{stop:"full",wait:0,ring:".hero"}});
 rowDemos({"D.app.defaultAudience":{view:"story",stop:"full",wait:0,scroll:'[data-ref="r:r2"]',ring:'[data-ref="r:r2"]'},"D.app.defaultLength":{stop:"half",wait:0,act:function(){setOverlay("settings",true);renderPhone(true)},ring:".vset .vlength|.vset"}});
 function appProfiles(){var r=profileNow();
-  return note("Who is visiting and for how long: the visitor picks one audience and one Depth (Who's exploring?, Settings, the scope bar above); each is defined once here. An audience changes only the content (the words, what shows, the mascot, the guidance), never the design. Now: "+esc(AUDN[r.audience])+" ("+r.ageBand+"), "+esc(scopeOptName("length",r.length))+", "+esc(scopeOptName("style",r.style))+".")+
+  return note("Who is visiting and for how long: the visitor picks one audience and one Depth (Who's exploring?, Settings, the scope bar above); each is defined once here. An audience changes only the content (the words, what shows, the mascot, the guidance), never the design. Now: "+esc(AUDN[r.audience])+" ("+r.ageBand+"), "+esc(scopeOptName("length",r.length))+", "+esc(scopeOptName("theme",r.theme))+".")+
+    fo("ap:themes",'Themes <span class="sub">· '+Object.keys(D.app.themes).map(function(k){return esc(scopeOptName("theme",k))+" → "+esc((themeStyle(D.app.themes[k])||{}).name||D.app.themes[k])}).join(", ")+'</span>',null,appThemesRows,2)+
     fo("ap:defaults",'The visitor\'s defaults <span class="sub">· the option of each dimension the phone starts on</span>',null,appDefaultRows,2)+
     fo("s8look",'Audience <span class="sub">· Expert, Fun: what each changes in the content (never the design)</span>',null,appAudienceTable(),2)+
     fo("ap:time",'Depth <span class="sub">· Quick, Normal, Deep: how much of each place is told</span>',null,appTimeTable(),2)+
     pipe("appProfiles.html","")}
-// The tab
-function edApp(){var h="";
+// The tab (V7a: 1.1 Profiles with the Themes; 1.2 Styles: the style's Tokens, Elements, Components, Panels, Effect defaults; Materials;
+// Effects; Lab tools). Each section's foldouts are placed on their node by editor/tree.js's ED_PLAN
+function edApp(){var h="",grp=function(t,s){return'<div class="sub2 gth">'+t+(s?' <span class="sub">· '+s+'</span>':"")+'</div>'};
   h+=fo("ap:prof","Profiles",["new","NEW"],appProfiles,1);
-  h+=fo("ap:look",'Theme and mode <span class="sub">· the app\'s default: its mode, accent and theme (a wall may override each, Places › 3.1)</span>',["new","NEW"],
-    /* the style and the mode a new visitor starts on (call 75 d: the theme's own picks, edited here; 1.1's defaults read them) */
-    row("Style a visitor starts on",pseg("D.app.theme.style",themeOptions("style").map(function(o){return o.option}),themeOptions("style").map(function(o){return APP_OPT_LABEL[o.option]||o.option})),APP_KNOB_HELP.style+" The visitor's own pick wins over it (Settings, the scope bar). Every audience starts on it: the style has nothing to do with the audience. A wall may start on its own (Places › 3.1 Theme).")+
-    row("Mode a visitor starts on",pseg("D.app.theme.mode",["follow","light","dark"],["Phone","Light","Dark"]),"Light or dark until the visitor picks one in Settings (their pick wins on their phone). Phone by default: the phone's own light or dark appearance, as the visitor set it. Light or Dark: always that mode. A wall may start on its own (Places › 3.1 Theme).")+
-    appAccentRow()+
-    /* round L1c (the developer: the wall may be outdoors): Bright light, world/bright-light.js */
-    row("Bright light",pseg("D.app.brightLight.mode",["auto","off"],["Auto","Off"]),"Outdoors in sun the camera's picture washes the glass out. Auto (the default): past the threshold below (the camera frame's mean brightness: Unity's AR Foundation light estimation) the glass and the chips turn near solid and the wall labels' shadow stronger, in every look. Off: the look's own glass always.")+
-    row("Bright light from",pslider("D.app.brightLight.threshold",0.5,1,0.05),"The camera frame's mean brightness (0-1) at which Bright light turns on: 0.8 by default, a sunlit wall of pale tiles. Try it with Ask Azu's console › Camera light.",true),1);
-  h+=fo("ap:depth",'Depth and motion <span class="sub">· corners, spacing, edges, the focus ring, shadows, tints, glass, motion</span>',["new","NEW"],
-    appKnobRow("roundness","Roundness")+appKnobRow("cards","Block cards")+appKnobRow("density","Density")+appKnobRow("edges","Control edges")+appKnobRow("focus","Focus ring")+appKnobRow("shadows","Shadows")+
-    appKnobRow("depth","World depth")+appKnobRow("voice","Type voice")+appKnobRow("motif","Shape motif")+appKnobRow("buttons","Button colours")+appKnobRow("wobble","Wobble")+
-    appKnobRow("glass","Glass")+appKnobRow("motion","Motion level")+edRefRow("Its tokens (the card gutter, the shadows, the tints, the durations, the balloon's sizes)",null,"1.2.2","ap:tok"),1);
-  h+=fo("ap:motion",'Motion <span class="sub">· the shared enter and exit presets, and what Reduce Motion keeps</span>',["new","NEW"],appMotionRows,1);
+  h+=fo("ap:look",'Tokens <span class="sub">· the style\'s values, light and dark: palette, shape, space, lines, depth, type, glass, accessibility</span>',["new","NEW"],function(){
+    return grp("Palette","the accent and the action colours (each style\'s named palette: the token table below)")+appAccentRow()+appKnobRow("buttons","Button colours")+
+      grp("Shape")+appKnobRow("roundness","Roundness")+appKnobRow("motif","Shape motif")+
+      grp("Space")+appKnobRow("density","Density")+
+      grp("Lines")+appKnobRow("wobble","Line style")+appKnobRow("edges","Control edges")+
+      grp("Depth and shadow")+appKnobRow("shadows","Shadows")+appKnobRow("depth","World depth")+
+      grp("Type")+appKnobRow("voice","Type voice")+
+      /* round L1c (the developer: the wall may be outdoors): Bright light, world/bright-light.js; V7f moves it to 1.4 AR screen and camera */
+      grp("Glass","Bright light: the glass over the camera in sun")+
+      row("Bright light",pseg("D.app.brightLight.mode",["auto","off"],["Auto","Off"]),"Outdoors in sun the camera's picture washes the glass out. Auto (the default): past the threshold below (the camera frame's mean brightness: Unity's AR Foundation light estimation) the glass and the chips turn near solid and the wall labels' shadow stronger, in every style. Off: the style's own glass always.")+
+      row("Bright light from",pslider("D.app.brightLight.threshold",0.5,1,0.05),"The camera frame's mean brightness (0-1) at which Bright light turns on: 0.8 by default, a sunlit wall of pale tiles. Try it with Ask Azu's console › Camera light.",true)+
+      grp("Accessibility")+appKnobRow("focus","Focus ring")},1);
+  h+=fo("ap:fxdef",'Effect defaults <span class="sub">· the effect each role plays in this style unless it names its own (V7e: entrance, press, exit, sound, haptic)</span>',["new","NEW"],function(){
+    return appKnobRow("motion","Motion level")+note("V7e: the style's default effect per role (entrance, press, exit, sound, haptic) from the Effects library.")},1);
+  h+=fo("ap:motion",'Effects <span class="sub">· the shared library: the enter and exit presets, and what Reduce Motion keeps</span>',["new","NEW"],appMotionRows,1);
   h+=fo("ap:fonts",'Fonts <span class="sub">· the faces of the UI and the marker labels: one library (Unity\'s FontKeyLibrary)</span>',["new","NEW"],appFonts,1);
   h+=fo("ap:type",'Type <span class="sub">· the text steps and the type roles</span>',null,appTypeRows,1);
   h+=fo("ap:frames",'Shapes and frames <span class="sub">· the content motif, the drawn frame and its tail</span>',null,appShapeRows,1);
-  h+=fo("ap:surf",'Surfaces <span class="sub">· glass, solid, ink and the picture under them, in the four looks</span>',null,appSurfRows,1);
+  h+=fo("ap:surf",'Grounds <span class="sub">· glass, solid and ink panels in the two styles, light and dark</span>',null,appSurfRows,1);
+  h+=fo("ap:mat",'Materials <span class="sub">· '+MATERIALS.map(function(m){return m.name}).join(", ")+'</span>',["new","NEW"],appMaterials,1);
   h+=fo("ap:icons",'UI icons <span class="sub">· the one line set on the 24 grid, drawn by uiIcon()</span>',["new","NEW"],appIcons,1);
-  h+=fo("ap:comp",'Components <span class="sub">· App › Design system: the UI parts every screen and the card share</span>',["new","NEW"],appComponents,1);
+  h+=fo("ap:comp",'Components <span class="sub">· the UI parts every screen and the card share (the panels: 1.2.7)</span>',["new","NEW"],function(){return appComponents(false)},1);
+  h+=fo("ap:panels",'Panels <span class="sub">· '+APP_PANELS.map(function(id){return COMPONENTS[id].name}).join(", ")+'</span>',["new","NEW"],function(){return appComponents(true)},1);
   h+=fo("ap:set",'Settings shows <span class="sub">· its areas in order, and what the visitor may change, each switched in its own element</span>',["new","NEW"],appSettingsRows,1);
-  h+=fo("ap:tok",'Tokens <span class="sub">· developer rows: every token by family, its value in the four looks</span>',null,appTokens,1);
-  h+=fo("ap:adds",'Additions for the ThemeAsset <span class="sub">· App › Design system: every value Unity does not hold yet, and its approval</span>',["new","NEW"],appAdditions,1);
-  h+=fo("ap:free",'Free colours <span class="sub">· the table\'s values in the bar\'s look and mode, with their contrast</span>',LAB_ONLY,appFreeRows,1);
+  h+=fo("ap:tok",'Token table <span class="sub">· developer rows: every token by family (the palettes first), its value in the four looks</span>',null,appTokens,1);
+  h+=fo("ap:adds",'Additions for the ThemeAsset <span class="sub">· every value Unity does not hold yet, and its approval</span>',["new","NEW"],appAdditions,1);
+  h+=fo("ap:free",'Free colours <span class="sub">· the table\'s values in the bar\'s style and mode, with their contrast</span>',LAB_ONLY,appFreeRows,1);
   return h}
-
-/* ----- round L1c: App › 1.2.3 Primitives: the text steps (core/profile.js TEXT_STEPS), the shapes (components/shapes.js: each motif and
+/* ----- 1.2 Styles' tabs (V7a, editor/plan.js edTabsHtml): a tab per style (the scope bar's Theme using it: a pick moves the bar), + New
+   style (V7b), then Materials and Effects; inside a style, Light ‖ Dark is the scope bar's Mode. A style no Theme uses opens read only ----- */
+ui.stylesPane="style";ui.stylesTab="";
+// The Theme that uses a style, "" when none
+function appThemeUsing(style){return Object.keys(D.app.themes).filter(function(k){return D.app.themes[k]===style})[0]||""}
+// The style the Styles node shows: a tab picked for a style no Theme uses, else the bar's Theme's style
+function appStyleShown(){return ui.stylesTab&&!appThemeUsing(ui.stylesTab)&&themeStyle(ui.stylesTab)?ui.stylesTab:profileDims(scopeBarProfile()).theme&&themeStyleOf(profileDims(scopeBarProfile()).theme)}
+edList("app:styles",function(){var cur=appStyleShown(),pane=ui.stylesPane,s=themeStyle(cur),used=appThemeUsing(cur),mode=profileDims(scopeBarProfile()).mode;
+  return{pane:pane,
+    tabs:[themeStyles().map(function(o){var th=appThemeUsing(o.key);return{id:"style:"+o.key,label:o.name,on:pane==="style"&&o.key===cur,tip:th?"Used by the "+scopeOptName("theme",th)+" Theme: its tab moves the scope bar to it":"No Theme uses it: read only"}}).concat([{id:"style:new",label:"+ New style",off:true,tip:"V7b: a new style from a copy"}]),
+      [{id:"pane:materials",label:"Materials",on:pane==="materials"},{id:"pane:effects",label:"Effects",on:pane==="effects"}]],
+    ro:pane==="style"&&!used,
+    head:pane!=="style"?"":'<div class="edtabs__mode">'+segOf(["light","dark"].map(function(m){return{attrs:'data-edmode="'+m+'"',label:m==="light"?"Light":"Dark",on:mode===m}}),"pseg")+
+      '<span class="sub">'+(used?esc(s.name)+" as the "+esc(scopeOptName("theme",used))+" Theme draws it: each row edits the cell of that Theme and this mode":"No Theme uses "+esc(s?s.name:cur)+": pick it in 1.1 Profiles › Themes to edit and preview it")+'</span></div>'}});
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#ed [data-edtab],#ed [data-edmode]");if(!b||b.disabled)return;
+  if(b.dataset.edmode){scopeHoldBack();setProfile("mode",b.dataset.edmode,"bar");modeInPlace();renderEditorLater();return}
+  var q=b.dataset.edtab.split(":");if(q[0]==="pane"){ui.stylesPane=q[1];renderEditor();return}
+  ui.stylesPane="style";ui.stylesTab=q[1];var th=appThemeUsing(q[1]);if(th&&th!==profileDims(scopeBarProfile()).theme){scopeHoldBack();setProfile("theme",th,"bar");renderAll(true)}else renderEditor()});
+/* ----- 1.1 › Themes (V7a): each Theme option picks one style (a dropdown of 1.2's styles); the phone redraws in it at once ----- */
+function appThemesRows(){return note("The visitor picks a Theme (Premium or Playful: Settings, the first pages, the scope bar); each Theme draws with one style of 1.2 Styles, picked here. A design cell is the Theme's; an empty one shows its style's own value.")+
+  Object.keys(D.app.themes).map(function(k){return row(scopeOptName("theme",k),psel("D.app.themes."+k,themeStyles().map(function(s){return[s.key,s.name]})),"The style the "+scopeOptName("theme",k)+" Theme draws with ("+(k==="premium"?"Glass":"Balloons")+" by default). Unity: the app config's Theme picks over ThemeAsset.styles (PROPOSED).")}).join("")}
+/* another Theme's style changes only that Theme's phone: behaviour for the self-test's Premium phone (its demo shows it), exact key */
+BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.app\\.themes\\.playful$|"));
+rowDemos(function(key){var m=/^D\.app\.themes\.(\w+)$/.exec(key);if(m)return{stop:"half",wait:0,act:function(){P.profile.theme=m[1];emit("profileChanged","theme")},ring:".hero|.gsec"}});
+/* ----- 1.2.10 Materials (components/surfaces.js MATERIALS): each one's tokens in the bar's style and mode, its class, its users, its Unity path ----- */
+function appMaterials(){var t=themeResolve(themeMode(),themePicks());
+  return note("Each material is defined once; a style, a component and a domain pick it by name and never redefine it. A new look of a ground is a new material here.")+
+    MATERIALS.map(function(m){return fo("ap:mat:"+m.key,esc(m.name)+' <span class="sub">· '+esc(m.uses)+'</span>',null,function(){
+      return rowRo("Class",m.cls||"(drawn by its users: On tap's bodies)","The class a part takes to wear it"+(m.parts?"; its parts: "+m.parts:"")+".")+
+        row("Tokens",'<div class="apmat">'+m.tokens.map(function(n){var v=t[n];return'<span><code>'+esc(n)+'</code> '+(v!==undefined?appAddVal(String(v)):"-")+'</span>'}).join("")+'</div>',"Its tokens in the scope bar's Theme and mode (core/theme.js: per style and mode).")+
+        rowRo("Unity",m.unity,"Its Unity path (V7 block 13).")},2)}).join("")}
+/* ----- round L1c: App › 1.2.3 Elements: the text steps (core/profile.js TEXT_STEPS), the shapes (components/shapes.js: each motif and
    RoughFrame drawn here at a sample size), the surfaces (the Panel's grounds in the four looks), read only ----- */
 function appTypeRows(){return rowRo("Text steps",Object.keys(TEXT_STEPS).map(function(k){return k.toUpperCase()+" "+TEXT_STEPS[k]}).join(" · ")+" · a "+THEME_TEXT_FLOOR+" pt floor","Every size on a token times the visitor's text step (Settings), never under the floor. Unity: the .ts-text-<step> classes.")+
   edRefRow("Type roles (title, eyebrow, body…): font, size step, weight",null,"1.2.4","ap:c:type")}
 function appShapeRows(){var w=120,h=84,r=parseFloat(themeVar("--ts-radius-l"))||20,rise=parseFloat(themeVar("--ts-arch-rise"))||0.32,svg=function(d){return'<svg class="apshape" viewBox="-6 -6 '+(w+12)+' '+(h+12)+'" aria-hidden="true"><path d="'+d+'"/></svg>'};
-  return row("Content motif",'<div class="apshapes">'+["arch","scallop","cartouche","soft"].map(function(m){return'<figure>'+svg(shapePath(w,h,m,rise,r))+'<figcaption>'+esc(APP_OPT_LABEL[m]||m)+'</figcaption></figure>'}).join("")+'</div>',"The shape of the story's own parts (1.2.1 Shape motif): Arch, Scallop, Cartouche, Soft. Unity: TsMaskedImage (_Motif, _ArchRise).")+
-    row("Drawn frame",'<div class="apshapes">'+[0,1,2].map(function(k){return'<figure>'+svg(shapeRough(0,0,w,h,24,k,2.5,k===2?{side:"b",pos:w*0.4,depth:12,half:10}:null))+'<figcaption>seed '+(k+1)+(k===2?" · its tail":"")+'</figcaption></figure>'}).join("")+'</div>',"Playful's hand-drawn frame (1.2.1 Wobble), drawn in code along the whole edge from three seeds; a bubble's tail in the same outline. Unity: RoughFrame (Painter2D).")}
+  return row("Content motif",'<div class="apshapes">'+["arch","scallop","cartouche","soft"].map(function(m){return'<figure>'+svg(shapePath(w,h,m,rise,r))+'<figcaption>'+esc(APP_OPT_LABEL[m]||m)+'</figcaption></figure>'}).join("")+'</div>',"The shape of the story's own parts (1.2.1 Tokens › Shape motif): Arch, Scallop, Cartouche, Soft. Unity: TsMaskedImage (_Motif, _ArchRise).")+
+    row("Drawn frame",'<div class="apshapes">'+[0,1,2].map(function(k){return'<figure>'+svg(shapeRough(0,0,w,h,24,k,2.5,k===2?{side:"b",pos:w*0.4,depth:12,half:10}:null))+'<figcaption>seed '+(k+1)+(k===2?" · its tail":"")+'</figcaption></figure>'}).join("")+'</div>',"Playful's hand-drawn frame (1.2.1 Tokens › Line style), drawn in code along the whole edge from three seeds; a bubble's tail in the same outline. Unity: RoughFrame (Painter2D).")}
 function appSurfRows(){return row("Grounds",'<div class="apface">'+APP_LOOKS4.map(function(l){return'<span class="ts-app ts-theme-'+D.theme.key+' ts-mode-'+l[1]+' ts-style-'+l[0]+' apsurf">'+["glass","solid","ink"].map(function(k){return compHtml("panel",{kind:k,html:'<small>'+k+'</small>'})}).join("")+'</span>'}).join("")+'</div>',
     "The Panel's grounds in Premium and Playful, light and dark: glass (the app's, denser under Bright light), solid, ink (system notices). A picture lies under the immersive card's scrim (2.7). Unity: PanelView's USS classes.")}
 /* ----- The look assets (EDITOR_INDEX 1.2): Fonts and UI icons ----- */
@@ -198,12 +232,12 @@ function appSurfRows(){return row("Grounds",'<div class="apface">'+APP_LOOKS4.ma
 var APP_FACE_NAME={fraunces_semibold:"Fraunces SemiBold",atkinson_next_regular:"Atkinson Hyperlegible Next Regular",atkinson_next_medium:"Atkinson Hyperlegible Next Medium",
   atkinson_next_bold:"Atkinson Hyperlegible Next Bold",fredoka_semibold:"Fredoka SemiBold"};
 var APP_FACE_DISPLAY=["fraunces_semibold","atkinson_next_bold","fredoka_semibold"];
-var APP_LOOKS4=[["premium","light"],["premium","dark"],["playful","light"],["playful","dark"]];
+var APP_LOOKS4=[["glass","light"],["glass","dark"],["balloons","light"],["balloons","dark"]];   /* [style, mode] */
 // The path of a look's display face (Premium: the theme's base type; another look: its look option's own type)
-function appFacePath(look){if(look==="premium")return"D.theme.type.displayFont";var i=-1;D.theme.knobs.forEach(function(o,k){if(o.knob==="style"&&o.option===look)i=k});
-  var o=D.theme.knobs[i];if(o&&!o.type)o.type={};return"D.theme.knobs."+i+".type.displayFont"}
+function appFacePath(look){if(look==="glass")return"D.theme.type.displayFont";var i=-1;D.theme.styles.forEach(function(o,k){if(o.key===look)i=k});
+  var o=D.theme.styles[i];if(o&&!o.type)o.type={};return"D.theme.styles."+i+".type.displayFont"}
 // The display face a look draws (its own pick, else the theme's)
-function appFaceOf(look){var o=themeOption("style",look);return o&&o.type&&o.type.displayFont||D.theme.type.displayFont}
+function appFaceOf(look){var o=themeStyle(look);return o&&o.type&&o.type.displayFont||D.theme.type.displayFont}
 // One Aa sample: the look and mode's own root, the role's font token
 function appAa(look,mode,role){return'<span class="ts-app ts-theme-'+D.theme.key+' ts-mode-'+mode+' ts-style-'+look+' apaa apaa--'+role+'" data-aa="'+look+'|'+mode+'|'+role+'">Aa</span>'}
 /* Fonts (call 75 d, edit in place): each face row holds what it draws, next to its pick: the display face of each look (its closed
@@ -214,20 +248,20 @@ function appFonts(){var disp=function(look,label,h){return row(label,pseg(appFac
       '<div class="apface">'+appAa(look,"light","display")+appAa(look,"dark","display")+'<small>'+appFaceKey(appFaceOf(look))+'</small></div>',h)},
     body=Object.keys(THEME_FONTS).filter(function(k){return/^atkinson_next_/.test(k)});
   return note("One library for every word the app draws: the card, the screens, the guide and the marker labels on the wall. A look picks its display face from it; the body face is the same in every look (Atkinson Hyperlegible Next, for reading outdoors).")+
-    disp("premium","Display face · Premium","The titles' face under Premium: a closed choice of the theme (the library's display faces), edited for the look like the theme's other values. Its Aa in light and dark, and the Unity font key it maps to.")+
-    disp("playful","Display face · Playful","The titles' face under Playful: its rounded face by default (Fredoka), a closed choice of the theme. Its Aa in light and dark, and its Unity font key.")+
+    disp("glass","Display face · Glass","The titles' face of the Glass style: a closed choice of the theme (the library's display faces), edited for the look like the theme's other values. Its Aa in light and dark, and the Unity font key it maps to.")+
+    disp("balloons","Display face · Balloons","The titles' face of the Balloons style: its rounded face by default (Fredoka), a closed choice of the theme. Its Aa in light and dark, and its Unity font key.")+
     row("Body face",'<div class="apface">'+APP_LOOKS4.map(function(l){return appAa(l[0],l[1],"body")}).join("")+'<small>'+esc(APP_FACE_NAME.atkinson_next_regular.replace(/ Regular$/,""))+': '+body.map(function(k){return esc(APP_FACE_NAME[k].replace(/^Atkinson Hyperlegible Next /,""))+" "+appFaceKey(k)}).join(" · ")+'</small></div>',"The words' face, the same in every look and mode (its Aa in the four): Regular for reading, Medium and Bold for emphasis. Fixed: chosen for reading outdoors.")+
     edRefRow("Marker labels' font",null,"2.4","g:1")}
 /* the UI icons: components/registry.js's UI_ICONS, each drawn by uiIcon() in the phone's look (the icon line its stroke) with its name */
-function appIcons(){var line=function(look){var o=themeOption("style",look),t=o&&o.tokens&&JSON.stringify(o.tokens).match(/"--ts-icon-stroke","value":"([^"]+)"/);
+function appIcons(){var line=function(look){var o=themeStyle(look),t=o&&o.tokens&&JSON.stringify(o.tokens).match(/"--ts-icon-stroke","value":"([^"]+)"/);
     var base=(D.theme.card.lengths.filter(function(x){return x.name==="--ts-icon-stroke"})[0]||{}).value;return t?t[1]:base};
   return note("Every icon of the visitor's UI comes from this one set: lines on the 24 grid, drawn at the theme's icon line (Unity: CardIcons.VectorGlyph, and sprites where a glyph has no vector). Playful's doodles are not in this Lab yet: they live in W's prototype (_4.1.2, js/35_kids_kit.js) and come with W's screens.")+
-    rowRo("Icon line","Premium "+line("premium")+" · Playful "+line("playful"),"--ts-icon-stroke: a card metric of the theme (CardTokens.uss); the look sets its own (Playful's thicker line). It changes with the look only.")+
+    rowRo("Icon line","Glass "+line("glass")+" · Balloons "+line("balloons"),"--ts-icon-stroke: a card metric of the theme (CardTokens.uss); the look sets its own (Playful's thicker line). It changes with the look only.")+
     '<div class="'+themeClasses()+' apicons" role="list">'+Object.keys(UI_ICONS).map(function(k){return'<span class="apicon" role="listitem" data-icon="'+k+'">'+uiIcon(k)+'<small>'+esc(k)+'</small></span>'}).join("")+'</div>'}
 /* the self-test's signature: a display face reaches the phone through the theme's font rule (applyTokens), not its markup */
-on("modelSig.sig",function(h){return sigWant(/displayFont/)?h+"#faces:"+JSON.stringify({premium:appFaceOf("premium"),playful:appFaceOf("playful")}):h});
-rowDemos(function(key){if(key==="D.theme.type.displayFont"||/^D\.theme\.knobs\.\d+\.type\.displayFont$/.test(key)){var pl=key!=="D.theme.type.displayFont";
-  return{stop:"half",wait:0,act:function(){setProfile("style",pl?"playful":"premium");renderAll(true)},ring:".hero"}}});
+on("modelSig.sig",function(h){return sigWant(/displayFont/)?h+"#faces:"+JSON.stringify({glass:appFaceOf("glass"),balloons:appFaceOf("balloons")}):h});
+rowDemos(function(key){if(key==="D.theme.type.displayFont"||/^D\.theme\.styles\.\d+\.type\.displayFont$/.test(key)){var pl=key!=="D.theme.type.displayFont";
+  return{stop:"half",wait:0,act:function(){setProfile("theme",pl?"playful":"premium");renderAll(true)},ring:".hero"}}});
 
 /* ----- Additions for the ThemeAsset (App › Design system, EDITOR_INDEX 1.2; core/theme.js's themeAdditions): what Unity's
    Theme.default.asset and CardTokens.uss must take when the Lab's decisions are carried into Unity, each with its values and its state:
@@ -279,9 +313,10 @@ function compUsedRows(id,users){var ks=users[id]||[];return'<div class="note" da
   ks.map(function(k){return refRow(blockKindName(k),null,'data-gonode="4.3|bd:'+esc(k)+'"',"Go to 4.3 Blocks › "+blockKindName(k),"Opens the block on Detail Card › 4.3, where its own options are.")}).join("")}
 // The foldout: one sub-foldout per component
 /* a part's use rows (Detail Card's foldouts): the component that draws it, a reference to its own rows in 1.2, what this use sets */
-function compUseRows(id){var sp=COMPONENTS[id];return edRefRow("Drawn by: "+sp.name,null,"1.2","ap:c:"+id)+rowRo("This use sets",sp.props.map(function(p){return p[0]}).join(" · "),"Its declared properties (EDITOR_INDEX §1.4): what the card sets on its own use of the part; every other value is the component's, read from the theme.")}
-function appComponents(){return note("The app's UI kit: W's App design on the theme's tokens, with B's good options merged in and the approved options of the component gate (merge plan call 17). Each option is picked once for the app; each use sets only its declared properties. A row's ▸ opens the kit page (Lab only) at the part.")+
-  COMP_ORDER.map(function(id){return fo("ap:c:"+id,esc(COMPONENTS[id].name)+' <span class="sub">· '+esc(kitOptLine(id))+'</span>',null,function(){return appCompRows(id,compBlockUsersNow())},2)}).join("")}
+function compUseRows(id){var sp=COMPONENTS[id];return edRefRow("Drawn by: "+sp.name,null,APP_PANELS.indexOf(id)>=0?"1.2.7":"1.2.4","ap:c:"+id)+rowRo("This use sets",sp.props.map(function(p){return p[0]}).join(" · "),"Its declared properties (EDITOR_INDEX §1.4): what the card sets on its own use of the part; every other value is the component's, read from the theme.")}
+var APP_PANELS=["panel","card","sheet","topBar","dialog","message","navBar"];
+function appComponents(panels){return note("The app's UI kit: W's App design on the theme's tokens, with B's good options merged in and the approved options of the component gate (merge plan call 17). Each option is picked once for the app; each use sets only its declared properties. A row's ▸ opens the kit page (Lab only) at the part.")+
+  COMP_ORDER.filter(function(id){return(APP_PANELS.indexOf(id)>=0)===!!panels}).map(function(id){return fo("ap:c:"+id,esc(COMPONENTS[id].name)+' <span class="sub">· '+esc(kitOptLine(id))+'</span>',null,function(){return appCompRows(id,compBlockUsersNow())},2)}).join("")}
 /* opening a component's foldout shows its part on the kit page (editor/focus.js) */
 COMP_ORDER.forEach(function(id){FOCUS["ap:c:"+id]=["kit",'.ts-kit__comp[data-comp="'+id+'"]',"full"]});
 rowDemos(function(key){var m=/^D\.app\.components\.(\w+)\./.exec(key);if(m&&COMPONENTS[m[1]]){var s='.ts-kit__comp[data-comp="'+m[1]+'"]';return{view:"kit",wait:0,scroll:s,ring:s}}});
@@ -346,14 +381,12 @@ function appTapDemo(yaw){if(LAB.wall!=="lisbon")setWall("lisbon");goScreen("main
 rowDemos({
   "D.app.theme.mode":{stop:"full",wait:0,scroll:".gsec",ring:".gsec"},
   "D.app.theme.accent":{block:"story",wait:0,scroll:function(){return blockAt("story").sel.split("|")[0]+" .ts-openrow"},ring:function(){return blockAt("story").sel.split("|")[0]+" .ts-openrow"}},
-  "D.app.theme.style":{stop:"half",wait:0,ring:".hero|.gsec"},
+  "D.app.theme.theme":{stop:"half",wait:0,ring:".hero|.gsec"},
   "D.app.theme.roundness":{block:"story",wait:0},
-  "D.app.theme.cards":{block:"audio_guide",wait:0,ring:function(){return blockAt("audio_guide").sel.split("|")[0]+" .audio"}},
   "D.app.theme.edges":{block:"knowledge_check",wait:0,ring:function(){return blockAt("knowledge_check").sel.split("|")[0]+" .kq"}},
   "D.app.theme.shadows":{block:"hotspot_image",wait:0},
   "D.app.theme.focus":{stop:"half",wait:0,act:function(){var b=ph.querySelector(".ts-navbar button");if(b)b.focus({focusVisible:true})},ring:".ts-navbar"},
   "D.app.theme.density":{view:"explore",stop:"closed",wait:0,ring:".xp-list .ts-list"},
-  "D.app.theme.glass":{wall:true,wait:0,ring:".mn-bar"},
   "D.app.theme.depth":{wait:0,act:function(){appTapDemo(25)},ring:".tapc .tap-float"},
   "D.app.theme.voice":{wait:0,act:function(){startShow(null,true)},ring:".st-t"},
   "D.app.theme.motif":{wait:0,act:function(){appTapDemo(0)},ring:".tapc .tap-float"},

@@ -18,10 +18,10 @@ function mxOnWall(){return twUntil(function(){return!!ph.querySelector('[data-ws
 window.addEventListener("error",function(e){if(MX.cur)MX.errs.push(String(e&&e.message||e))});
 /* the columns: each sets the visitor's options (or does its part around the run) */
 var MX_COLS=[
-  {id:"premium_light",name:"Premium · light",set:function(){setProfile("style","premium");setProfile("mode","light")}},
-  {id:"premium_dark",name:"Premium · dark",set:function(){setProfile("style","premium");setProfile("mode","dark")}},
-  {id:"playful_light",name:"Playful · light",set:function(){setProfile("style","playful");setProfile("mode","light")}},
-  {id:"playful_dark",name:"Playful · dark",set:function(){setProfile("style","playful");setProfile("mode","dark")}},
+  {id:"premium_light",name:"Premium · light",set:function(){setProfile("theme","premium");setProfile("mode","light")}},
+  {id:"premium_dark",name:"Premium · dark",set:function(){setProfile("theme","premium");setProfile("mode","dark")}},
+  {id:"playful_light",name:"Playful · light",set:function(){setProfile("theme","playful");setProfile("mode","light")}},
+  {id:"playful_dark",name:"Playful · dark",set:function(){setProfile("theme","playful");setProfile("mode","dark")}},
   {id:"fun",name:"Fun",aud:"fun",set:function(){setProfile("audience","fun")}},
   {id:"classic",name:"Normal",set:function(){setProfile("length","classic")}},
   {id:"expert",name:"Expert",aud:"expert",set:function(){setProfile("audience","expert")}},
@@ -38,7 +38,7 @@ function mxIdle(){return!ui.route&&!G.on&&!G.scene&&!G.story&&!ui.hunt&&!ui.rall
 function mxStopAll(){try{if(ui.rsAsk){ui.rsAsk=null;rsHide()}if(ui.guess)tgEnd();if(ui.pairs){ui.pairs=null;prDraw()}if(ui.hunt)huntEnd("the scene",true);if(ui.rally)rallyEnd("the scene",true);if(ui.puzzle)puzzleEnd("the scene",true);
   if(ui.quest)questEnd("the scene",true);if(ui.sort)sortEnd("the scene",true);if(ui.tl)tlClose();if(G.story)storyEnd("the scene");if(G.scene)sceneEnd("aborted");if(ui.route)rtEndRoute("the scene");if(G.on)stopTour();
   ui.routeHeld=null;ui.routeStack=[];ph.querySelectorAll(".fam-offer").forEach(function(x){x.remove()});if(typeof rtOfferHide==="function")rtOfferHide();if(typeof wtEnd==="function")wtEnd();tapClose();gbMenu(false);setOverlay("ask",false);setOverlay("settings",false);if(ui.tc)tcHide();if(ui.city&&ui.city.on)mlClose();timeGlideStop();timeHome("home")}catch(e){MX.errs.push("stop: "+e.message)}}
-function mxBase(row){mxStopAll();MX.played="";D.app.shared.on=false;P.profile.interests=["architecture"];P.profile.audience=row.aud||"expert";P.profile.length="classic";P.profile.style="premium";P.profile.mode="light";P.profile.text="phone";
+function mxBase(row){mxStopAll();MX.played="";D.app.shared.on=false;P.profile.interests=["architecture"];P.profile.audience=row.aud||"expert";P.profile.length="classic";P.profile.theme="premium";P.profile.mode="light";P.profile.text="phone";
   twMotion("");emit("profileChanged","audience");goScreen("main",{stop:"closed"});renderPhone(false)}
 /* the ✦ menu's item pressed as a finger does */
 /* (80 → 100 %) the menu itself is a part the visitor reads: its rows are checked before the tap (MX.menuWhy, the cell's break) */
@@ -129,6 +129,6 @@ function mxRow(row){var out=[],i=0;return new Promise(function(done){(function n
 MX_ROWS.forEach(function(row){AGSCENES.push({id:row.id,where:"wall",label:"The matrix (P10.13) · "+row.name+": every column (the four looks, Fun, Normal, Expert, Quick, Calm, Reduce Motion, text L, a detour and back, time moved, two phones)",
   q:T("nothing: starts "+row.name+" from its control once for each column of the matrix","nada: começa "+row.name+" pelo seu controlo uma vez por cada coluna da matriz"),
   expect:T("Each cell works (it starts, its part sits inside the phone, it runs and ends leaving nothing behind) or is n/a with its reason.","Cada célula funciona (começa, a sua parte cabe no telemóvel, corre e acaba sem deixar nada para trás) ou é n/a com a razão."),
-  setup:function(){ctsSetup();MX.k={aud:P.profile.audience,len:P.profile.length,style:P.profile.style,mode:P.profile.mode,text:P.profile.text,fav:P.favourites.slice(),ints:(P.profile.interests||[]).slice(),sh:D.app.shared.on}},
-  act:function(){return mxRow(row).then(function(out){var k=MX.k||{};P.profile.style=k.style;P.profile.mode=k.mode;P.profile.text=k.text;P.profile.length=k.len||"classic";P.favourites=k.fav||[];P.profile.interests=k.ints||[];D.app.shared.on=k.sh;P.profile.audience=k.aud||"expert";emit("profileChanged","audience");
+  setup:function(){ctsSetup();MX.k={aud:P.profile.audience,len:P.profile.length,theme:P.profile.theme,mode:P.profile.mode,text:P.profile.text,fav:P.favourites.slice(),ints:(P.profile.interests||[]).slice(),sh:D.app.shared.on}},
+  act:function(){return mxRow(row).then(function(out){var k=MX.k||{};P.profile.theme=k.theme;P.profile.mode=k.mode;P.profile.text=k.text;P.profile.length=k.len||"classic";P.favourites=k.fav||[];P.profile.interests=k.ints||[];D.app.shared.on=k.sh;P.profile.audience=k.aud||"expert";emit("profileChanged","audience");
     var br=out.filter(function(s){return/:breaks/.test(s)});return ctsPut([br.length===0,(br.length?br.length+" breaks: "+br.join("; ")+" · ":"")+out.length+" cells: "+out.map(function(s){return s.split(" (")[0]}).join(", "),{cells:MX.table[row.id]}])})}})});

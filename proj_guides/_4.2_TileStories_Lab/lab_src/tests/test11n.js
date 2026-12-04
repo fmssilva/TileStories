@@ -51,13 +51,13 @@ const fs = require('fs'), path = require('path');
 
   // ---------- [edit] ----------
   const SH = 'D.app.theme.shadows', SHB = '#ed [data-set="@' + SH + '"]';
-  await open('app', SH); await bar(p, 'style', 'playful'); await bar(p, 'mode', 'dark');
+  await open('app', SH); await bar(p, 'theme', 'playful'); await bar(p, 'mode', 'dark');
   const u0 = await R('undoPast.length');
   await tap(SHB + '[data-v="strong"]'); await W(200);
   const c1 = await cells(SH), u1 = await R('undoPast.length');
-  ok('[edit] on Playful · Dark (the bar), Shadows › Strong (a real click) lands in that cell only; the other three keep Standard', c1['style:playful|mode:dark'] === 'strong' &&
-    ['style:premium|mode:light', 'style:premium|mode:dark', 'style:playful|mode:light'].every(k => c1[k] === 'standard'), c1);
-  ok('[edit] the phone shows it at once (ts-shadows-strong, ts-style-playful, ts-mode-dark), one Undo step', /ts-shadows-strong/.test(await cls()) && /ts-style-playful/.test(await cls()) && /ts-mode-dark/.test(await cls()) && u1 === u0 + 1, { u0, u1 });
+  ok('[edit] on Playful · Dark (the bar), Shadows › Strong (a real click) lands in that cell only; the other three keep Standard', c1['theme:playful|mode:dark'] === 'strong' &&
+    ['theme:premium|mode:light', 'theme:premium|mode:dark', 'theme:playful|mode:light'].every(k => c1[k] === 'standard'), c1);
+  ok('[edit] the phone shows it at once (ts-shadows-strong, ts-style-balloons, ts-mode-dark), one Undo step', /ts-shadows-strong/.test(await cls()) && /ts-style-balloons/.test(await cls()) && /ts-mode-dark/.test(await cls()) && u1 === u0 + 1, { u0, u1 });
   ok('[edit] the row shows the cell of the bar\'s options (Strong pressed)', await R('!!ed.querySelector(\'' + SHB.replace('#ed ', '') + '[data-v="strong"][aria-pressed="true"]\')'));
 
   // ---------- [undo] ----------
@@ -65,7 +65,7 @@ const fs = require('fs'), path = require('path');
   ok('[undo] the Undo button names the field, the value and the options: "Undo: Shadows → Strong (Playful · Dark)"', ut === '\u21B6 Undo: Shadows \u2192 Strong (Playful \u00B7 Dark)' && /Undo: Shadows → Strong \(Playful · Dark\)/.test(utitle), { ut, utitle });
   await tap('#undo');
   const c2 = await cells(SH);
-  ok('[undo] a click on Undo puts the cell back (Standard) and the phone with it', c2['style:playful|mode:dark'] === 'standard' && /ts-shadows-standard/.test(await cls()), c2);
+  ok('[undo] a click on Undo puts the cell back (Standard) and the phone with it', c2['theme:playful|mode:dark'] === 'standard' && /ts-shadows-standard/.test(await cls()), c2);
   const rt = await R('document.getElementById("redo").textContent');
   ok('[undo] Redo names the same step', rt === '\u21B7 Redo: Shadows \u2192 Strong (Playful \u00B7 Dark)', rt);
   await R('ui.tab="app";ui.op={"n:1.1":true,"ap:prof":true,"ap:defaults":true};renderEditor();""'); await W(300);
@@ -75,32 +75,32 @@ const fs = require('fs'), path = require('path');
   await tap('#undo');
 
   // ---------- [fill] ----------
-  const TB = 'D.card.cardCfg.topBand', TBB = '#ed [data-set="@' + TB + '"]', PL = 'style:premium|mode:light';
+  const TB = 'D.card.cardCfg.topBand', TBB = '#ed [data-set="@' + TB + '"]', PL = 'theme:premium|mode:light';
   await R(reset); await W(300); await bar(p, 'mode', 'light'); await open('card', TB);
   await del(TBB + '[aria-pressed="true"]');
   const f0 = await cells(TB);
   const others = o => Object.keys(o).filter(k => k !== PL);
   ok('[fill] a clear (Delete on Top band, Premium · Light) empties its own cell only: the three others keep Fade (never copied)', f0[PL] === '' && others(f0).length === 3 && others(f0).every(k => f0[k] === 'fade'), f0);
-  await bar(p, 'style', 'playful'); await bar(p, 'mode', 'dark'); await open('card', TB);
+  await bar(p, 'theme', 'playful'); await bar(p, 'mode', 'dark'); await open('card', TB);
   await tap(TBB + '[data-v="glass"]');
   const f1 = await cells(TB);
   ok('[fill] For everyone (the default): Glass on Playful · Dark also fills the empty cell (Premium · Light), never a cell that has a value',
-    f1['style:playful|mode:dark'] === 'glass' && f1[PL] === 'glass' && Object.keys(f1).filter(k => f1[k] === 'fade').length === 2, f1);
+    f1['theme:playful|mode:dark'] === 'glass' && f1[PL] === 'glass' && Object.keys(f1).filter(k => f1[k] === 'fade').length === 2, f1);
   await tap('#ed [data-set="@' + TB + '"][data-v="fade"]');   // Playful · Dark back on Fade (a value: nothing empty to fill)
-  await bar(p, 'style', 'premium'); await bar(p, 'mode', 'light'); await open('card', TB);
+  await bar(p, 'theme', 'premium'); await bar(p, 'mode', 'light'); await open('card', TB);
   await del(TBB + '[aria-pressed="true"]');
   await tap('#pbar [data-pffill="one"]');
-  await bar(p, 'style', 'playful'); await bar(p, 'mode', 'light'); await open('card', TB);
+  await bar(p, 'theme', 'playful'); await bar(p, 'mode', 'light'); await open('card', TB);
   await tap(TBB + '[data-v="glass"]');
   const f2 = await cells(TB);
   ok('[fill] Only this option (a real click on the bar): Glass on Playful · Light writes that cell alone; Premium · Light stays empty',
-    f2['style:playful|mode:light'] === 'glass' && f2[PL] === '' && (await R('ui.scopeFill')) === 'one', f2);
+    f2['theme:playful|mode:light'] === 'glass' && f2[PL] === '' && (await R('ui.scopeFill')) === 'one', f2);
   await tap('#pbar [data-pffill="everyone"]');
   const fillRow = await R('var g=document.querySelector("#pbar [data-pgrp=fill]");JSON.stringify([g&&g.querySelector(".pl").textContent,[].map.call(g?g.querySelectorAll("button"):[],function(x){return x.textContent+(x.getAttribute("aria-pressed")==="true"?"*":"")})])');
   ok('[fill] the row "Filling an empty field": For everyone (the default, pressed again) / Only this option', fillRow === JSON.stringify(['Filling an empty field', ['For everyone*', 'Only this option']]), fillRow);
 
   // ---------- [warn] ----------
-  await bar(p, 'style', 'premium'); await bar(p, 'mode', 'light'); await open('card', TB);
+  await bar(p, 'theme', 'premium'); await bar(p, 'mode', 'light'); await open('card', TB);
   const wr = await R('var c=ed.querySelector(\'[data-set="@' + TB + '"]\'),r=c&&c.closest(".row"),w=r&&r.querySelector(".rwarn");JSON.stringify([!!w,w?w.title:"",w?w.tagName:"",!!(w&&w.closest("button"))])');
   const [hasW, wTip, wTag, wBtn] = JSON.parse(wr);
   ok('[warn] the emptied cell (Premium · Light) shows the ⚠ on its row, passive (no button), its tooltip naming the options and the style\'s value', hasW && /Empty for Premium · Light: uses the Premium style's value/.test(wTip) && wTag === 'SPAN' && !wBtn, wTip);
@@ -114,7 +114,7 @@ const fs = require('fs'), path = require('path');
   ok('[warn] the phone shows the style\'s own value there (a design cell, call 37 b): the top bar past the hero has the Fade band', /ts-topbar--compact/.test(band) && /band-fade/.test(band), band);
   const cnt = await R('var e=document.querySelector("#pbar [data-pfempty]");e?e.textContent:""');
   ok('[warn] the bar counts it: "⚠ 1 empty"', cnt === '\u26A0 1 empty', cnt);
-  await bar(p, 'style', 'playful'); await bar(p, 'mode', 'dark'); await R('ui.tab="app";ui.op={};renderAll(true);""'); await W(200);
+  await bar(p, 'theme', 'playful'); await bar(p, 'mode', 'dark'); await R('ui.tab="app";ui.op={};renderAll(true);""'); await W(200);
   await tap('#pbar [data-pfempty]');
   const list = await R('JSON.stringify([].map.call(document.querySelectorAll("#pbar .pempties__row"),function(r){return[r.querySelector(".pempties__f").textContent,r.querySelector(".pempties__o").textContent]}))');
   ok('[warn] the list names the cell by its field and options: "Card layout and top band › Top band", "Premium · Light"', list === JSON.stringify([['Card layout and top band \u203A Top band', 'Premium \u00B7 Light']]), list);
@@ -138,7 +138,7 @@ const fs = require('fs'), path = require('path');
   await R('if(ui.view==="main"&&ui.stop!=="closed"&&ui.stop!=="peek"){sheetTo("peek");renderPhone(false)}var c=ph.querySelector(".mn-tbtns [data-maintop=settings]");c&&c.setAttribute("data-t11n","set");""');
   await tap('#ph [data-t11n="set"]'); await tap('#ph .vset [data-prof="audience|fun"]');
   const fam = await R('JSON.stringify(profileDims(P.profile))');
-  ok('[indep] Settings › Fun (a real tap): Fun opens Premium · Classic, the phone Premium', JSON.parse(fam).audience === 'fun' && JSON.parse(fam).style === 'premium' && JSON.parse(fam).length === 'classic' && /ts-style-premium/.test(await cls()), fam);
+  ok('[indep] Settings › Fun (a real tap): Fun opens Premium · Classic, the phone Premium', JSON.parse(fam).audience === 'fun' && JSON.parse(fam).style === 'premium' && JSON.parse(fam).length === 'classic' && /ts-style-glass/.test(await cls()), fam);
   const sty = await R('JSON.stringify([].map.call(ph.querySelectorAll(".vset [data-prof^=\\"style|\\"]"),function(e){return e.dataset.prof.split("|")[1]+":"+e.textContent.trim()}))');
   ok('[indep] Settings\' Style is Premium · Playful, no Auto', sty === JSON.stringify(['premium:Premium', 'playful:Playful']), sty);
   await R('closeOverlays();renderPhone(true);""');
@@ -146,14 +146,14 @@ const fs = require('fs'), path = require('path');
   const lgOff = await R('JSON.stringify([].map.call(document.querySelectorAll("#pbar [data-pgrp=length] button"),function(b){return b.disabled}))');
   await bar(p, 'length', 'quick');
   ok('[indep] Expert is not locked to Deep: Visit length › Quick (a real click) holds, none disabled, no lock tag', (await R('lengthNow()')) === 'quick' && lgOff === '[false,false,false]' && !(await R('!!document.querySelector("#pbar .plock")')), lgOff);
-  await bar(p, 'style', 'playful'); await bar(p, 'audience', 'fun');
+  await bar(p, 'theme', 'playful'); await bar(p, 'audience', 'fun');
   const after = JSON.parse(await R('JSON.stringify(profileDims(P.profile))'));
   await bar(p, 'audience', 'expert');
   const after2 = JSON.parse(await R('JSON.stringify(profileDims(P.profile))'));
   ok('[indep] changing the audience changes neither the style nor the visit length (Playful · Quick through Expert, Fun, Expert)', after.style === 'playful' && after.length === 'quick' && after2.style === 'playful' && after2.length === 'quick', { after, after2 });
-  await bar(p, 'style', 'premium'); await bar(p, 'audience', 'fun');
+  await bar(p, 'theme', 'premium'); await bar(p, 'audience', 'fun');
   const fam2 = JSON.parse(await R('JSON.stringify(profileDims(P.profile))'));
-  ok('[indep] Fun on Premium stays Premium (the audience never picks a style)', fam2.style === 'premium' && /ts-style-premium/.test(await cls()), fam2);
+  ok('[indep] Fun on Premium stays Premium (the audience never picks a style)', fam2.style === 'premium' && /ts-style-glass/.test(await cls()), fam2);
   ok('[indep] no "· Fun\'s" follow tag on the bar', !(await R('/Fun\'s/.test(document.getElementById("pbar").textContent)')));
   // merge P6.3 (call 75 d, edit in place): 1.1's Audience is one foldout per audience (aud:expert, aud:fun), its rows inside
   await R('ui.tab="app";ui.op={"n:1.1":true,"ap:prof":true,"s8look":true,"aud:expert":true,"aud:fun":true};renderEditor();""'); await W(300);

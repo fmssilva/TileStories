@@ -117,7 +117,8 @@
   "pol:net",
   "pol:packs",
   "ml:offer",
-  "set:downloads"
+  "set:downloads",
+  "ap:fxdef"
  ],
  "tabs": [
   {
@@ -1153,16 +1154,19 @@
      "role": "[D]",
      "owner": "services",
      "status": "decided",
-     "sub": "the audiences and the depths a visitor picks, each defined once, and the visitor's defaults",
+     "sub": "the Themes, the audiences and the depths a visitor picks, each defined once, and the visitor's defaults",
      "help": "Definition rows, never scoped by the bar (\"Defines every audience\"). What an audience or a depth changes elsewhere is that field's own cells, at its home (§1.4).",
      "block": "M2a2",
-     "shown": "built",
+     "shown": "built (part)",
      "data": [
       "D.app.audiences",
       "D.app.times",
       "D.app.depth",
       "D.app.defaultAudience",
-      "D.app.defaultLength"
+      "D.app.defaultLength",
+      "D.app.themes",
+      "D.app.theme.theme",
+      "D.app.theme.mode"
      ],
      "unity": "AudienceSettings, TimeSettings (ScopeDimensions' owners), each option's Traits record; config.json app settings",
      "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
@@ -1185,6 +1189,15 @@
        "status": "decided",
        "lab": [
         "ap:prof"
+       ]
+      },
+      {
+       "id": "ap:themes",
+       "name": "Themes",
+       "status": "decided",
+       "block": "M2.1",
+       "lab": [
+        "ap:themes"
        ]
       },
       {
@@ -1214,6 +1227,43 @@
      ],
      "rows": [
       {
+       "id": "app.profiles.themes",
+       "name": "Themes",
+       "kind": "group",
+       "status": "decided",
+       "part": "ap:themes",
+       "block": "M2.1",
+       "help": "The visitor's choice (Premium, Playful), the key of every design cell; each picks one style of 1.2 Styles.",
+       "rows": [
+        {
+         "id": "app.profiles.themes.premium",
+         "name": "Premium",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.themes.premium",
+         "part": "ap:themes",
+         "block": "M2.1",
+         "help": "The style the Premium Theme draws with: a dropdown of 1.2's styles (Glass by default).",
+         "cell": "none",
+         "default": "glass",
+         "source": "ThemeTable.Styles"
+        },
+        {
+         "id": "app.profiles.themes.playful",
+         "name": "Playful",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.themes.playful",
+         "part": "ap:themes",
+         "block": "M2.1",
+         "help": "The style the Playful Theme draws with: a dropdown of 1.2's styles (Balloons by default).",
+         "cell": "none",
+         "default": "balloons",
+         "source": "ThemeTable.Styles"
+        }
+       ]
+      },
+      {
        "id": "app.profiles.the-visitor-s-defaults",
        "name": "The visitor's defaults",
        "kind": "group",
@@ -1222,15 +1272,30 @@
        "help": "Each dimension's option the phone starts on, marked on the scope bar; a change moves the preview onto it.",
        "rows": [
         {
-         "id": "app.profiles.the-visitor-s-defaults.style-mode",
-         "name": "Style · Mode",
-         "kind": "ref",
+         "id": "app.design-system.the-style-and-the-mode-a-new-visitor-starts-on",
+         "name": "Theme a visitor starts on",
+         "kind": "row",
          "status": "decided",
-         "data": "D.app.theme.style",
+         "data": "D.app.theme.theme",
          "part": "ap:defaults",
-         "to": "app.design-system",
-         "help": "References to 1.2 › Theme and mode, their home.",
-         "shows": "app.design:theme.style"
+         "help": "Premium · Playful; a wall's own start is 3.1.1 › Theme. It varies by nothing.",
+         "field": "app.design:theme.style",
+         "source": "ThemeTable.Styles",
+         "cell": "none",
+         "default": "premium"
+        },
+        {
+         "id": "app.design-system.looks.mode-a-visitor-starts-on",
+         "name": "Mode a visitor starts on",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.theme.mode",
+         "part": "ap:defaults",
+         "help": "Light · Dark · Follow the phone. It varies by nothing.",
+         "block": "M2.0",
+         "field": "app.design:theme.mode",
+         "source": "ThemeTable.Modes",
+         "cell": "none"
         },
         {
          "id": "app.profiles.the-visitor-s-defaults.language",
@@ -1626,15 +1691,15 @@
     {
      "id": "app.design-system",
      "number": "1.2",
-     "name": "Design system",
+     "name": "Styles",
      "scope": "app",
      "role": "[D]",
      "owner": "services",
      "status": "decided",
-     "sub": "looks, tokens, primitives, components and motion: the theme every screen, the card and the guide draw with",
-     "help": "The app's default for every closed choice is here; a wall's own pick is 3.1.1 › Theme, one cell at a time. The closed choices are design cells (Style · Mode); an empty cell shows the style's own value.",
+     "sub": "Glass and Balloons, each from its tokens to its templates (light and dark), then the materials and the effects they share",
+     "help": "A style is a whole look; each Theme (1.1) picks one. Its rows are design cells (Theme · Mode): an empty cell shows the style's own value; the scope bar's Theme and Mode decide the cell edited (a style's tab moves the bar to the Theme using it). A wall's own pick is 3.1.1 › Theme. The chain: tokens, elements, components, panels, page templates; materials and effects shared.",
      "block": "M2.0",
-     "shown": "built",
+     "shown": "built (part)",
      "data": [
       "D.theme",
       "D.app.theme",
@@ -1649,7 +1714,8 @@
       "finding parts (→ 1.3.7)",
       "media looks (→ 5.2)",
       "marker symbols (→ 2.4)",
-      "a wall's own theme pick (→ 3.1.1 Theme)"
+      "a wall's own theme pick (→ 3.1.1 Theme)",
+      "a domain's own panel (→ its domain: the AR panel is 1.4's from V7f)"
      ],
      "lab": {
       "node": "1.2"
@@ -1660,12 +1726,12 @@
       {
        "id": "app.design-system.looks",
        "number": "1.2.1",
-       "name": "Looks",
+       "name": "Tokens",
        "scope": "app",
        "role": "[D]",
        "owner": "services",
        "status": "decided",
-       "sub": "the styles, the start a visitor gets and one row per closed choice (knob)",
+       "sub": "the style's values: palette, shape, space, lines, depth, type, glass and accessibility, light and dark",
        "help": "Every knob is a design cell (Style · Mode); a wall's own pick is 3.1.1 › Theme, one cell at a time.",
        "block": "M2.0",
        "shown": "built",
@@ -1677,49 +1743,34 @@
        "parts": [
         {
          "id": "ap:look",
-         "name": "Looks",
+         "name": "Tokens",
          "status": "decided",
          "lab": [
           "ap:look",
           "ap:depth"
+         ]
+        },
+        {
+         "id": "ap:tok",
+         "name": "Tokens",
+         "status": "decided",
+         "flag": "DEV",
+         "lab": [
+          "ap:tok",
+          "ap:adds"
          ]
         }
        ],
        "rows": [
         {
          "id": "app.design-system.looks.styles",
-         "name": "Styles",
+         "name": "Styles (the catalogue)",
          "kind": "list",
          "status": "decided",
-         "data": "D.theme.knobs",
+         "data": "D.theme.styles",
          "part": "ap:look",
-         "help": "Premium · Playful, declared in the ThemeAsset (a style needs its fonts, frames and contrast tests): each style's own knob options, fonts and frames, read only.",
+         "help": "Glass (the Premium default) · Balloons (the Playful default): each a whole look, its palette, its own knob options, fonts and frames; each Theme picks one (1.1 › Themes). Shown as the node's tabs; + New style comes with V7b.",
          "block": "M2.0"
-        },
-        {
-         "id": "app.design-system.the-style-and-the-mode-a-new-visitor-starts-on",
-         "name": "Style a visitor starts on",
-         "kind": "row",
-         "status": "decided",
-         "data": "D.app.theme.style",
-         "part": "ap:look",
-         "help": "Premium · Playful; a wall's own start is 3.1.1 › Theme. It varies by nothing.",
-         "field": "app.design:theme.style",
-         "source": "ThemeTable.Styles",
-         "cell": "none"
-        },
-        {
-         "id": "app.design-system.looks.mode-a-visitor-starts-on",
-         "name": "Mode a visitor starts on",
-         "kind": "row",
-         "status": "decided",
-         "data": "D.app.theme.mode",
-         "part": "ap:look",
-         "help": "Light · Dark · Follow the phone. It varies by nothing.",
-         "block": "M2.0",
-         "field": "app.design:theme.mode",
-         "source": "ThemeTable.Modes",
-         "cell": "none"
         },
         {
          "id": "app.design-system.looks.bright-light",
@@ -1752,7 +1803,7 @@
          "status": "decided",
          "data": "D.app.theme.accent",
          "part": "ap:look",
-         "help": "Heritage · Azulejo · Terracotta · Garden · Cobalt, each measured 7:1. A design cell (Style · Mode).",
+         "help": "Heritage · Azulejo · Terracotta · Garden · Cobalt, each measured 7:1. A design cell (Theme · Mode).",
          "block": "M2.0",
          "source": "ThemeTable.Knob",
          "cell": "style-mode"
@@ -1764,19 +1815,7 @@
          "status": "decided",
          "data": "D.app.theme.roundness",
          "part": "ap:look",
-         "help": "Sharp · Soft · Round: the radius steps. A design cell (Style · Mode).",
-         "block": "M2.0",
-         "source": "ThemeTable.Knob",
-         "cell": "style-mode"
-        },
-        {
-         "id": "app.design-system.looks.block-cards",
-         "name": "Block cards",
-         "kind": "row",
-         "status": "decided",
-         "data": "D.app.theme.cards",
-         "part": "ap:look",
-         "help": "Medium · Large: the card's corner. A design cell (Style · Mode).",
+         "help": "Sharp · Soft · Round: the radius steps. A design cell (Theme · Mode).",
          "block": "M2.0",
          "source": "ThemeTable.Knob",
          "cell": "style-mode"
@@ -1788,7 +1827,7 @@
          "status": "decided",
          "data": "D.app.theme.density",
          "part": "ap:look",
-         "help": "Comfortable · Compact: spaces one step down; the card gutter it sets, read only. A design cell (Style · Mode).",
+         "help": "Comfortable · Compact: spaces one step down; the card gutter it sets, read only. A design cell (Theme · Mode).",
          "block": "M2.0",
          "source": "ThemeTable.Knob",
          "cell": "style-mode"
@@ -1800,7 +1839,7 @@
          "status": "decided",
          "data": "D.app.theme.edges",
          "part": "ap:look",
-         "help": "Clear · Quiet: the controls' outline. A design cell (Style · Mode).",
+         "help": "Clear · Quiet: the controls' outline. A design cell (Theme · Mode).",
          "block": "M2.0",
          "source": "ThemeTable.Knob",
          "cell": "style-mode"
@@ -1812,7 +1851,7 @@
          "status": "decided",
          "data": "D.app.theme.focus",
          "part": "ap:look",
-         "help": "Accent · Halo: the ring every focusable part shows. A design cell (Style · Mode).",
+         "help": "Accent · Halo: the ring every focusable part shows. A design cell (Theme · Mode).",
          "block": "M2.0",
          "source": "ThemeTable.Knob",
          "cell": "style-mode"
@@ -1824,7 +1863,7 @@
          "status": "decided",
          "data": "D.app.theme.shadows",
          "part": "ap:look",
-         "help": "Off · Standard · Strong: the shadow recipes. A design cell (Style · Mode).",
+         "help": "Off · Standard · Strong: the shadow recipes. A design cell (Theme · Mode).",
          "block": "M2.0",
          "source": "ThemeTable.Knob",
          "cell": "style-mode"
@@ -1883,38 +1922,14 @@
         },
         {
          "id": "app.design-system.looks.wobble",
-         "name": "Wobble",
+         "name": "Line style",
          "kind": "row",
          "status": "decided",
          "data": "D.app.theme.wobble",
          "part": "ap:look",
-         "help": "Neat · Sketchy · Doodle: Playful's hand-drawn frames drawn in code along the whole edge (RoughFrame), three seeds, a bubble's tail in the same outline. At rest a card with words tilts at most 1 degree, a picture 1.6-2.1, a badge or sticker 2.1-2.6 (one token per kind). Consent and system notices stay plain. A design cell; Playful Sketchy.",
+         "help": "Clean · Sketchy · Doodle (the data keys neat · sketchy · doodle): a drawn frame's wobble along its whole edge. A design cell (Theme · Mode).",
          "block": "M2.0",
          "mark": "new (round L1b)",
-         "source": "ThemeTable.Knob",
-         "cell": "style-mode"
-        },
-        {
-         "id": "app.design-system.looks.glass",
-         "name": "Glass",
-         "kind": "row",
-         "status": "decided",
-         "data": "D.app.theme.glass",
-         "part": "ap:look",
-         "help": "Blur · Solid: the app glass (the dense tint in Unity). A design cell (Style · Mode).",
-         "block": "M2.0",
-         "source": "ThemeTable.Knob",
-         "cell": "style-mode"
-        },
-        {
-         "id": "app.design-system.looks.motion-level",
-         "name": "Motion level",
-         "kind": "row",
-         "status": "decided",
-         "data": "D.app.theme.motion",
-         "part": "ap:look",
-         "help": "Follow · Calm · Reduced: the motion forms and duration sets. A design cell (Style · Mode).",
-         "block": "M2.0",
          "source": "ThemeTable.Knob",
          "cell": "style-mode"
         },
@@ -1928,40 +1943,7 @@
          "block": "M2b1",
          "help": "Read only: phone or tablet, portrait or landscape, from the screen's size (shortest side 600 or more: a tablet; wider than tall: landscape); each format's tokens (the reading column, the side sheet, the bar's width, the columns, the search's width) lay the shell out for it; the safe area through SafeAreaHelper.",
          "note": "Lab: D.theme.formats + screen/formats.css (round L2e); the four formats printed in design_review/l2e/."
-        }
-       ]
-      },
-      {
-       "id": "app.design-system.tokens",
-       "number": "1.2.2",
-       "name": "Tokens",
-       "scope": "app",
-       "role": "[D]",
-       "owner": "services",
-       "status": "decided",
-       "flag": "DEV",
-       "sub": "every token by family: its value in each cell (Style · Mode), its contrast, its Addition mark",
-       "help": "Developer rows: the token tests pin them; the author changes the look only through the knobs (1.2.1) and the component options (1.2.4). A token the ThemeAsset lacks carries the Addition mark; a family's filter shows only the additions.",
-       "block": "M2.0",
-       "shown": "built",
-       "unity": "ThemeAsset → generated Theme.default.uss (ThemeUssStaleTests)",
-       "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
-       "lab": {
-        "node": "1.2.2"
-       },
-       "parts": [
-        {
-         "id": "ap:tok",
-         "name": "Tokens",
-         "status": "decided",
-         "flag": "DEV",
-         "lab": [
-          "ap:tok",
-          "ap:adds"
-         ]
-        }
-       ],
-       "rows": [
+        },
         {
          "id": "app.design-system.tokens.tokens",
          "name": "Tokens (11 families)",
@@ -1981,12 +1963,12 @@
       {
        "id": "app.design-system.primitives",
        "number": "1.2.3",
-       "name": "Primitives",
+       "name": "Elements",
        "scope": "app",
        "role": "[D]",
        "owner": "services",
        "status": "decided",
-       "sub": "fonts, text steps, type roles, the UI icons, Playful's frames and the surfaces every component stands on",
+       "sub": "text, icons and shapes: the fonts, the type steps and roles, the UI icons, the content motif and the drawn frame",
        "help": "",
        "block": "M2.0",
        "shown": "built",
@@ -2026,14 +2008,6 @@
          "status": "decided",
          "lab": [
           "ap:frames"
-         ]
-        },
-        {
-         "id": "ap:surf",
-         "name": "Surfaces",
-         "status": "decided",
-         "lab": [
-          "ap:surf"
          ]
         }
        ],
@@ -2104,15 +2078,6 @@
          "help": "9 frames × flat/raised × light/dark = 34 pictures; their 9-slice margins (DEV).",
          "block": "M2.0",
          "source": "FrameworkPaths.UiFrames"
-        },
-        {
-         "id": "app.design-system.primitives.surfaces",
-         "name": "Surfaces",
-         "kind": "passive",
-         "status": "decided",
-         "part": "ap:surf",
-         "help": "Glass · Solid · Photo · Ink grounds, elevation 1-3, the aurora light.",
-         "block": "M2.0"
         }
        ]
       },
@@ -2124,7 +2089,7 @@
        "role": "[D]",
        "owner": "services",
        "status": "decided",
-       "sub": "every shared component: its variants, parts, states, enter and exit, and the options the author picks",
+       "sub": "every shared component but the panels (1.2.7): its variants, parts, states, enter and exit, and the options the author picks",
        "help": "A part one screen alone uses stays on that screen's node (1.3); the card's own parts are 4.6's.",
        "block": "M2.0",
        "shown": "built",
@@ -2251,14 +2216,176 @@
        ]
       },
       {
-       "id": "app.design-system.motion",
-       "number": "1.2.5",
-       "name": "Motion",
+       "id": "app.design-system.panels",
+       "number": "1.2.7",
+       "name": "Panels",
        "scope": "app",
        "role": "[D]",
        "owner": "services",
        "status": "decided",
-       "sub": "the shared enter and exit presets and what Reduce Motion keeps",
+       "sub": "the generic panels: panel, card, sheet, top bar, dialog, toast and banner, the navigation bar",
+       "help": "The component registry's panel families, each configured once per style; a domain composes them (the AR panel is 1.4's, On tap's bodies 2.7's).",
+       "block": "M2.1",
+       "shown": "planned",
+       "unity": "ThemeAsset.styles and ThemeAsset.surfaces (PROPOSED, V7 block 13)",
+       "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
+       "lab": {
+        "node": "1.2.7"
+       },
+       "parts": [
+        {
+         "id": "ap:panels",
+         "name": "Panels",
+         "status": "decided",
+         "block": "M2.1",
+         "lab": [
+          "ap:panels"
+         ]
+        }
+       ],
+       "rows": [
+        {
+         "id": "app.design-system.panels.panels",
+         "name": "Panels",
+         "kind": "list",
+         "status": "decided",
+         "data": "D.app.components",
+         "part": "ap:panels",
+         "block": "M2.1",
+         "help": "Panel, Card, Sheet and grabber, Top bar, Dialog, Toast and banner, Navigation bar: one foldout each, its options (picked once for the app; a varying one per Theme · Mode cell), variants, parts, states and Unity home."
+        }
+       ]
+      },
+      {
+       "id": "app.design-system.templates",
+       "number": "1.2.8",
+       "name": "Page templates",
+       "scope": "app",
+       "role": "[D]",
+       "owner": "services",
+       "status": "planned",
+       "sub": "V7e: hero, list, form, carousel, gallery, each with its effects, linked to its uses",
+       "help": "Generic page templates a domain section composes (Entry from hero and form). Planned in V7e; nothing to edit yet.",
+       "block": "M2.1",
+       "shown": "planned",
+       "unity": "ThemeAsset.styles and ThemeAsset.surfaces (PROPOSED, V7 block 13)",
+       "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
+       "lab": {
+        "node": "1.2.8"
+       },
+       "parts": [],
+       "rows": []
+      },
+      {
+       "id": "app.design-system.effect-defaults",
+       "number": "1.2.9",
+       "name": "Effect defaults",
+       "scope": "app",
+       "role": "[D]",
+       "owner": "services",
+       "status": "decided",
+       "sub": "the style's default effect per role: today the motion level (V7e: entrance, press, exit, sound, haptic)",
+       "help": "What every component, panel and template of the style plays unless it names its own effect (V7e).",
+       "block": "M2.1",
+       "shown": "built",
+       "unity": "ThemeAsset.styles and ThemeAsset.surfaces (PROPOSED, V7 block 13)",
+       "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
+       "lab": {
+        "node": "1.2.9"
+       },
+       "parts": [
+        {
+         "id": "ap:fxdef",
+         "name": "Effect defaults",
+         "status": "decided",
+         "block": "M2.0",
+         "lab": [
+          "ap:fxdef"
+         ]
+        }
+       ],
+       "rows": [
+        {
+         "id": "app.design-system.looks.motion-level",
+         "name": "Motion level",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.theme.motion",
+         "part": "ap:fxdef",
+         "help": "Follow · Calm · Reduced: the motion forms and duration sets. A design cell (Theme · Mode).",
+         "block": "M2.0",
+         "source": "ThemeTable.Knob",
+         "cell": "style-mode"
+        }
+       ]
+      },
+      {
+       "id": "app.design-system.materials",
+       "number": "1.2.10",
+       "name": "Materials",
+       "scope": "app",
+       "role": "[D]",
+       "owner": "services",
+       "status": "decided",
+       "sub": "the named surfaces every style and domain picks: Glass, Solid, Ink, Balloon, Paper, Wood, Brass plaque, Photo scrim",
+       "help": "Each material is defined once (its tokens per style and mode, its class); a style, a component and a domain pick it by name, never redefine it. A new look of a ground is a new material here.",
+       "block": "M2.1",
+       "shown": "built (part)",
+       "unity": "ThemeAsset.styles and ThemeAsset.surfaces (PROPOSED, V7 block 13)",
+       "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
+       "lab": {
+        "node": "1.2.10"
+       },
+       "parts": [
+        {
+         "id": "ap:mat",
+         "name": "Materials",
+         "status": "decided",
+         "block": "M2.1",
+         "lab": [
+          "ap:mat"
+         ]
+        },
+        {
+         "id": "ap:surf",
+         "name": "Surfaces",
+         "status": "decided",
+         "lab": [
+          "ap:surf"
+         ],
+         "block": "M2.0"
+        }
+       ],
+       "rows": [
+        {
+         "id": "app.design-system.materials.materials",
+         "name": "Materials",
+         "kind": "view",
+         "status": "decided",
+         "part": "ap:mat",
+         "block": "M2.1",
+         "help": "Read only: each material, its tokens in the bar's Theme and mode, its class, who uses it and its Unity path (components/surfaces.js MATERIALS)."
+        },
+        {
+         "id": "app.design-system.primitives.surfaces",
+         "name": "Surfaces",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:surf",
+         "help": "Glass · Solid · Photo · Ink grounds, elevation 1-3, the aurora light.",
+         "block": "M2.0"
+        }
+       ]
+      },
+      {
+       "id": "app.design-system.motion",
+       "number": "1.2.5",
+       "name": "Effects",
+       "scope": "app",
+       "role": "[D]",
+       "owner": "services",
+       "status": "decided",
+       "sub": "the shared library: the enter and exit presets, what Reduce Motion keeps, the cues (V7e: sound and haptics join it)",
        "help": "",
        "block": "M2.0",
        "shown": "built",
@@ -14068,6 +14195,27 @@
    "was": "1.2.5",
    "why": "Moved to 1.5 › Performance as its three rows (budget, over the budget for, back after): a policy number, not a look.",
    "proposal": "L2d"
+  },
+  {
+   "id": "app.design-system.looks.block-cards",
+   "name": "Block cards",
+   "was": "1.2.1",
+   "why": "merged into Roundness: a block card's corner is the Roundness set's medium radius in every style (V7a; both styles used Medium)",
+   "proposal": "V7a"
+  },
+  {
+   "id": "app.design-system.looks.glass",
+   "name": "Glass",
+   "was": "1.2.1",
+   "why": "dropped (V7a): Unity draws no blur behind a panel (V6), so Blurred camera and Solid tint look the same on the phone; V7c's Opacity per mode, Volume and Cloud replace it",
+   "proposal": "V7a"
+  },
+  {
+   "id": "app.profiles.the-visitor-s-defaults.style-mode",
+   "name": "Style · Mode",
+   "was": "1.1",
+   "why": "replaced by the two rows themselves (V7a): the Theme and the Mode a visitor starts on live in 1.1 now",
+   "proposal": "V7a"
   }
  ],
  "renamed": [
@@ -14148,6 +14296,37 @@
    "to": "1.3.5 › Compose › Button look",
    "note": "Round L2b: a part of the On-tap composer (D.app.onTap.compose.look), set by the Recipe, overridable.",
    "proposal": "L2b"
+  },
+  {
+   "from": "Design system (1.2)",
+   "to": "Styles",
+   "proposal": "V7a"
+  },
+  {
+   "from": "Looks (1.2.1)",
+   "to": "Tokens",
+   "proposal": "V7a"
+  },
+  {
+   "from": "Primitives (1.2.3)",
+   "to": "Elements",
+   "proposal": "V7a"
+  },
+  {
+   "from": "Motion (1.2.5)",
+   "to": "Effects",
+   "proposal": "V7a"
+  },
+  {
+   "from": "Wobble",
+   "to": "Line style (Clean · Sketchy · Doodle)",
+   "proposal": "V7a"
+  },
+  {
+   "from": "Style (the visitor's dimension)",
+   "to": "Theme",
+   "note": "cells keep Unity's cell value style-mode until the Unity port",
+   "proposal": "V7a"
   }
  ],
  "moved": [
@@ -14510,6 +14689,46 @@
    "from": "0.9",
    "to": "9.4",
    "proposal": "L2d"
+  },
+  {
+   "what": "Tokens (the token table, DEV)",
+   "from": "1.2.2",
+   "to": "1.2.1",
+   "fromId": "app.design-system.tokens",
+   "id": "app.design-system.looks",
+   "proposal": "V7a"
+  },
+  {
+   "what": "Theme a visitor starts on (was Style)",
+   "from": "1.2.1",
+   "to": "1.1",
+   "fromId": "app.design-system.the-style-and-the-mode-a-new-visitor-starts-on",
+   "id": "app.design-system.the-style-and-the-mode-a-new-visitor-starts-on",
+   "proposal": "V7a"
+  },
+  {
+   "what": "Mode a visitor starts on",
+   "from": "1.2.1",
+   "to": "1.1",
+   "fromId": "app.design-system.looks.mode-a-visitor-starts-on",
+   "id": "app.design-system.looks.mode-a-visitor-starts-on",
+   "proposal": "V7a"
+  },
+  {
+   "what": "Motion level",
+   "from": "1.2.1",
+   "to": "1.2.9",
+   "fromId": "app.design-system.looks.motion-level",
+   "id": "app.design-system.looks.motion-level",
+   "proposal": "V7a"
+  },
+  {
+   "what": "Surfaces",
+   "from": "1.2.3",
+   "to": "1.2.10",
+   "fromId": "app.design-system.primitives.surfaces",
+   "id": "app.design-system.primitives.surfaces",
+   "proposal": "V7a"
   }
  ],
  "labTodos": [
@@ -15116,17 +15335,17 @@
  ],
  "counts": {
   "tabs": 10,
-  "nodes": 98,
-  "rows": 719,
+  "nodes": 101,
+  "rows": 721,
   "rowsAddedFromLog": 96,
-  "decided": 616,
+  "decided": 618,
   "unityOnly": 34,
   "later": 69,
   "itemLists": 16,
   "shown": {
-   "built": 22,
-   "built (part)": 16,
-   "planned": 51,
+   "built": 20,
+   "built (part)": 19,
+   "planned": 53,
    "later": 6,
    "LAB": 3
   },
@@ -15137,7 +15356,8 @@
  "retiredNumbers": [
   "0.9",
   "1.3.5",
-  "2.6"
+  "2.6",
+  "1.2.2"
  ],
  "keysWithoutRow": [
   {

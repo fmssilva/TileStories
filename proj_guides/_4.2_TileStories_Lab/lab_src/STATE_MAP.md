@@ -320,7 +320,7 @@ One row per key of the old root `S`, and a row for each field split off. Writers
 
 A value that varies by the visitor's options is a **declared field**: its value in `D` is its **cell table**, one cell per
 combination of the options of the dimensions it varies by, keyed in the fixed order style, mode, lang, audience, length
-(`"style:premium|mode:light"`). Its **kind** says what it varies by and what an empty cell shows (call 37): **design** varies only
+(`"theme:premium|mode:light"`). Its **kind** says what it varies by and what an empty cell shows (call 37): **design** varies only
 by Style · Mode, and its empty cell shows the style's own value (`scopeOwn`: the declaration's, e.g. a style option's `own` knob values
 or a component option's `def` by style; else the field's shipped value); **words** (the content's words) vary by Language · Audience,
 **ui** (the app's own words) by Language only, and an empty word or picture shows nothing. A word's cell key is its options alone

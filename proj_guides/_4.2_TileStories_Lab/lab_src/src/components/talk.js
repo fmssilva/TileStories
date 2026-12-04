@@ -34,9 +34,9 @@ componentDef("bubble",{name:"Bubble and chat message",family:"talk",cls:"ts-bubb
       kitRow("Chat messages",'<div class="ts-bubble__thread">'+B({chat:"guide",text:L(KIT_TALK.q)})+B({chat:"visitor",text:L(KIT_TALK.me)})+B({chat:"note",text:L(KIT_TALK.note)})+B({chat:"typing"})+'</div>',"col")}});
 
 /* ----- Choice ----- */
-var COMP_ENTER_CARDS=Object.assign({},COMP_ENTER,{def:{premium:"rise",playful:"side"},help:"How the options enter when their page appears, one after another: Playful's cards from alternating sides (R2 §3), Premium's rising. Reduce Motion: a 0.2 s fade. A redraw never replays it."});
+var COMP_ENTER_CARDS=Object.assign({},COMP_ENTER,{def:{glass:"rise",balloons:"side"},help:"How the options enter when their page appears, one after another: Playful's cards from alternating sides (R2 §3), Premium's rising. Reduce Motion: a 0.2 s fade. A redraw never replays it."});
 componentDef("choice",{name:"Choice",family:"talk",cls:"ts-choice",unity:"ChoiceView (new): card-quiz__choice (--correct / --wrong, the marks, the explanation), card-poll__option (fill, percent)",
-  options:[COMP_ENTER_CARDS,{key:"selected",label:"Selected",values:["ring","fill","pastel"],labels:["Ring and ✓","Accent fill and ✓","Role pastel and ✓"],def:{premium:"ring",playful:"pastel"},varies:"design",
+  options:[COMP_ENTER_CARDS,{key:"selected",label:"Selected",values:["ring","fill","pastel"],labels:["Ring and ✓","Accent fill and ✓","Role pastel and ✓"],def:{glass:"ring",balloons:"pastel"},varies:"design",
     help:"How a picked answer shows it before the result: the accent's ring and a ✓ (W's option card), the accent fill and a ✓, or the story role's soft colour with its lip and a ✓ (round L1b, R2 §2.3: it keeps the view's one saturated fill for its main button). A look may pick its own (Playful: Role pastel)."}],
   props:[["layout","list / grid / true-false (F26)"],["result","✓ / ✗ marks and the line (F25a)"],["picture","picture answers (F25b)"],["fill","the poll's fill and percent (F25c)"],
     ["option","an icon tile and a line under the words (W's option card: the audience, the look, the time)"]],

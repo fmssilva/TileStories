@@ -49,10 +49,10 @@
 .ts-navbar__item:focus-visible{box-shadow:0 0 0 var(--ts-focus-width) var(--ts-accent);border-radius:var(--ts-radius-m);outline:none}
 .ts-motion-reduced .ts-navbar__icon{transition:none}
 /* Playful: the bar on the paper frame; the raised disc's ink outline */
-.ts-style-playful .ts-navbar{border-style:solid;border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-panel-up)}
-.ts-style-playful .ts-navbar--shape-full,.ts-style-playful .ts-navbar--fill-clear{border-image:none;border-width:var(--ts-outline-width) 0 0;border-color:var(--ts-outline);background:var(--ts-bar)}
-.ts-style-playful .ts-navbar--fill-glass{border-image:var(--kb-panel-up);background:var(--ts-clear)}
-.ts-style-playful .ts-navbar--ind-raised .ts-navbar__item--on .ts-navbar__icon{border:var(--ts-outline-width) solid var(--ts-outline);box-shadow:var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard)}
+.ts-style-balloons .ts-navbar{border-style:solid;border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-panel-up)}
+.ts-style-balloons .ts-navbar--shape-full,.ts-style-balloons .ts-navbar--fill-clear{border-image:none;border-width:var(--ts-outline-width) 0 0;border-color:var(--ts-outline);background:var(--ts-bar)}
+.ts-style-balloons .ts-navbar--fill-glass{border-image:var(--kb-panel-up);background:var(--ts-clear)}
+.ts-style-balloons .ts-navbar--ind-raised .ts-navbar__item--on .ts-navbar__icon{border:var(--ts-outline-width) solid var(--ts-outline);box-shadow:var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard)}
 
 /* ----- Pointer: a chip with the place's category dot, its name, how far, and the arrow; a dot; an arrow ----- */
 .ts-pointer{display:flex;align-items:center;gap:var(--ts-space-1);min-height:var(--ts-touch-target);min-width:var(--ts-touch-target);box-sizing:border-box;padding:0 var(--ts-space-2);border:var(--ts-line-width) solid var(--ts-app-glass-edge);border-radius:var(--ts-pill-radius);

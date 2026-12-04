@@ -48,7 +48,8 @@ const INDEX = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', '..', 
     ['Global Scene (the tab, call 23)', /\bGlobal Scene\b/]];
   const RETIRED_IN = { guide: [['Library (Ask\'s)', /^Library$/]], app: [['Look (the theme)', /^Look( ·|$)/]] };
   // the allow list (§4.1): the mascot tile's own pattern (a glaze motif, 7.1); "Block Library" (4.3's list); the Library tab's own name
-  const ALLOW = [/Glaze, Pattern|^Pattern$|the tile's pattern|azulejo pattern/i];
+  /* V7a: App › 1.2 Styles' Effects library (the developer's V7 block 0: [Materials] [Effects]) is the approved name, not the retired one */
+  const ALLOW = [/Glaze, Pattern|^Pattern$|the tile's pattern|azulejo pattern/i, /^(1\.2\.5 · )?Effects( ·|$)|the Effects library|^Effects$/];
   const all = {}, retired = [];
   for (const t of tabs[1].map(x => x.split('|')[0])) {
     await p.click(`.utabs [data-tab="${t}"]`); await W(150);
@@ -123,19 +124,19 @@ const INDEX = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', '..', 
   ok('...its Edit in › opens 4.1 Card at Card layout and top band, where its one control is', went[0] === 'card' && went[1] && went[2], went);
 
   // ---------- 5. D23 by real clicks: the app's default, the wall's override slot by slot, Reset ----------
-  const ph = () => R('var r=document.getElementById("ph");[/ts-accent-(\\w+)/.exec(r.className)&&/ts-accent-(\\w+)/.exec(r.className)[1],/ts-mode-(\\w+)/.exec(r.className)&&/ts-mode-(\\w+)/.exec(r.className)[1],JSON.stringify({accent:pv("D.app.theme.accent"),mode:D.app.theme.mode}),JSON.stringify(Object.keys(D.wall.theme).reduce(function(o,k){o[k]=pv("D.wall.theme."+k);return o},{})),pv("D.app.theme.accent",{style:"premium",mode:"light"})]');
+  const ph = () => R('var r=document.getElementById("ph");[/ts-accent-(\\w+)/.exec(r.className)&&/ts-accent-(\\w+)/.exec(r.className)[1],/ts-mode-(\\w+)/.exec(r.className)&&/ts-mode-(\\w+)/.exec(r.className)[1],JSON.stringify({accent:pv("D.app.theme.accent"),mode:D.app.theme.mode}),JSON.stringify(Object.keys(D.wall.theme).reduce(function(o,k){o[k]=pv("D.wall.theme."+k);return o},{})),pv("D.app.theme.accent",{theme:"premium",mode:"light"})]');
   await p.click('.utabs [data-tab="app"]'); await W(150); await R('ui.level=1;ui.op={"n:1.2":true,"ap:look":true};renderEditor()');
   const u0 = await R('undoCan().undo');
   await p.click('[data-set="@D.app.theme.accent"][data-v="garden"]'); await W(250);
   const a1 = await ph();
-  ok('App › 1.2 › Theme and mode › Accent Garden (a real click): the app\'s default changes, the wall declares nothing, the phone shows Garden, one Undo step', a1[0] === 'garden' && JSON.parse(a1[2]).accent === 'garden' && a1[3] === '{}' && (await R('undoCan().undo')) === u0 + 1, a1);
+  ok('App › 1.2 Styles › Tokens › Accent Garden (a real click): the app\'s default changes, the wall declares nothing, the phone shows Garden, one Undo step', a1[0] === 'garden' && JSON.parse(a1[2]).accent === 'garden' && a1[3] === '{}' && (await R('undoCan().undo')) === u0 + 1, a1);
   await p.click('.utabs [data-tab="places"]'); await W(200); await R('ui.level=1;ui.op={"n:3.1":true,"wall:theme":true};renderEditor()');
   const opts = await R('[].map.call(ed.querySelectorAll(\'[data-set="wallTheme.accent"]\'),function(b){return b.dataset.v+"|"+b.textContent})');
   ok('Places › 3.1 The wall › Theme: Accent offers "As the app (Garden)" and the app\'s other values only (an override equal to the default declares nothing)', opts[0] === '|As the app (Garden)' && !opts.some(o => /^garden\|/.test(o)), opts);
   await p.click('[data-set="wallTheme.accent"][data-v="azulejo"]'); await W(250);
   const a2 = await ph(), mark = await R('var r=ed.querySelector(\'[data-set="wallTheme.accent"]\').closest(".row");!!r.querySelector(".sct.own")');
   ok('...Accent Azulejo there (a real click): the wall\'s own value wins on the phone, the app\'s default is unchanged, the row says Overridden · Reset', a2[0] === 'azulejo' && JSON.parse(a2[2]).accent === 'garden' && JSON.parse(a2[3]).accent === 'azulejo' && mark, a2);
-  await p.click('.utabs [data-tab="app"]'); await W(150); await R('ui.level=1;ui.op={"n:1.2":true,"ap:look":true};renderEditor()');   // the mode a visitor starts on: 1.2 Theme and mode (call 75 d)
+  await p.click('.utabs [data-tab="app"]'); await W(150); await R('ui.level=1;ui.op={"ap:prof":true,"ap:defaults":true};renderEditor()');   // the mode a visitor starts on: 1.1 › The visitor's defaults (V7a)
   await p.click('[data-set="@D.app.theme.mode"][data-v="dark"]'); await W(250);
   const a3 = await ph();
   ok('...slot by slot: App\'s Default mode Dark (a real click) reaches the phone (the wall set no mode), while the wall\'s accent still wins', a3[1] === 'dark' && a3[0] === 'azulejo', a3);

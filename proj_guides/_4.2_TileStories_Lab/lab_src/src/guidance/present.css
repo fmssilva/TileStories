@@ -384,8 +384,8 @@
 .gdpg-ways{gap:var(--ts-space-3)}
 .gdpg-ask{margin:0;text-align:center;color:var(--ts-ink);font:600 calc(var(--ts-size-lede) * var(--ts-fmt-type))/1.3 var(--ts-font-body);text-wrap:balance}
 .gdpg-ways .ts-choice{width:100%}
-.ts-style-playful .gdpg-ways .ts-choice__opt:nth-child(odd){rotate:calc(-1deg * var(--ts-tilt))}
-.ts-style-playful .gdpg-ways .ts-choice__opt:nth-child(even){rotate:calc(1deg * var(--ts-tilt))}
+.ts-style-balloons .gdpg-ways .ts-choice__opt:nth-child(odd){rotate:calc(-1deg * var(--ts-tilt))}
+.ts-style-balloons .gdpg-ways .ts-choice__opt:nth-child(even){rotate:calc(1deg * var(--ts-tilt))}
 .gdpages[data-page="hello"] .gdpg-mid{padding-bottom:var(--ts-space-2)}
 .gdpages[data-page="hello"] .gdpg-art{margin-bottom:var(--ts-space-3)}
 /* a landscape phone: Azu and his words left, the ways right */
@@ -404,7 +404,7 @@
    CameraPanelView hides the PointerLayer and the guide button while shown (display none), back at its close */
 .ph.gd-panel-up .mn-ptr,.ph.gd-panel-up .gbtn-wrap{visibility:hidden}
 .gdpg-panel > .gdpg-body{flex:none;margin:0 var(--ts-space-3) calc(var(--ts-space-3) + var(--ts-safe-bottom));padding:var(--ts-space-5);border-radius:var(--ts-radius-xl);background:var(--ts-sheet-open);box-shadow:var(--ts-shadow-floating)}
-.ts-style-playful .gdpg-panel > .gdpg-body{border:var(--ts-outline-width) solid var(--ts-outline);box-shadow:0 var(--ts-lip-m) 0 0 var(--ts-shadow-hard)}
+.ts-style-balloons .gdpg-panel > .gdpg-body{border:var(--ts-outline-width) solid var(--ts-outline);box-shadow:0 var(--ts-lip-m) 0 0 var(--ts-shadow-hard)}
 .gdpg-panel .gdpg-mid{flex:none;padding-bottom:var(--ts-space-4)}
 .gdpg-panel .gdpg-view{width:100%;margin-bottom:var(--ts-space-4)}
 .gdpg-panel .gdpg-cam{width:calc(var(--ts-touch-target) * 1.6);height:calc(var(--ts-touch-target) * 1.6);margin-bottom:var(--ts-space-3)}

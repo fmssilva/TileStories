@@ -21,7 +21,7 @@
 /* the dividers: inset (under the words), full width, or none */
 .ts-list--dividers-inset .ts-row+.ts-row .ts-row__main,.ts-list--dividers-full .ts-row+.ts-row{border-top:var(--ts-line-width) solid var(--ts-hair)}
 /* Playful: the list on the stitched card frame */
-.ts-style-playful .ts-list{border-style:solid;border-color:var(--ts-clear);border-width:var(--ts-outline-width);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-stitch-up)}
+.ts-style-balloons .ts-list{border-style:solid;border-color:var(--ts-clear);border-width:var(--ts-outline-width);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-stitch-up)}
 
 /* ----- Tile ----- */
 .ts-tile{box-sizing:border-box;display:flex;align-items:center;gap:var(--ts-space-3);width:100%;padding:var(--ts-space-2);border:var(--ts-outline-width) solid var(--ts-outline);border-radius:var(--ts-radius-l);
@@ -33,8 +33,8 @@
 .ts-tile__text small{font:400 var(--ts-size-caption)/1.3 var(--ts-font-body);color:var(--ts-ink-2)}
 .ts-tile:active{scale:.98}
 .ts-motion-reduced .ts-tile:active{scale:1}
-.ts-style-playful .ts-tile{border-style:solid;border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-stitch-up)}
-.ts-style-playful .ts-tile:active{scale:1;border-image:var(--kb-stitch);translate:var(--ts-outline-width) var(--ts-outline-width)}
+.ts-style-balloons .ts-tile{border-style:solid;border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-stitch-up)}
+.ts-style-balloons .ts-tile:active{scale:1;border-image:var(--kb-stitch);translate:var(--ts-outline-width) var(--ts-outline-width)}
 /* P3.4a2: a row that acts on a tap (a menu's entry) is a button: the row's own look, the reset a button needs */
 .ts-row--button{appearance:none;width:100%;margin:0;border:0;background:var(--ts-clear);color:var(--ts-ink);text-align:start;cursor:pointer}
 .ts-row--button:active{background:var(--ts-surface-2)}
@@ -47,7 +47,7 @@
 /* a collected stamp with no picture (a route's, a badge's: round P10.7): its glyph in the accent */
 .ts-stamp--got > .ts-icon{color:var(--ts-accent)}
 /* round L1c (decision 1): Playful's collected stamp is a sticker, at rest on its badge tilt */
-.ts-style-playful .ts-stamp--got{rotate:calc(-1deg * var(--ts-tilt-badge))}
+.ts-style-balloons .ts-stamp--got{rotate:calc(-1deg * var(--ts-tilt-badge))}
 /* a medal's own art (the Time detective's): the ink's line, the accent's hands and handle, the surface's glass, the tile's diamond faint */
 .ts-stamp__art{display:grid;place-items:center;width:72%;height:72%;color:var(--ts-ink)}
 .ts-stamp__art svg{width:100%;height:100%}
@@ -59,4 +59,4 @@
 .ts-stamp--seal-frame .ts-stamp__seal{display:none}
 .ts-stamp__seal .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size)}
 .ts-stamp--s .ts-stamp__seal{padding:var(--ts-chosen-border)}
-.ts-style-playful .ts-stamp--got{border-radius:var(--ts-radius-s)}
+.ts-style-balloons .ts-stamp--got{border-radius:var(--ts-radius-s)}

@@ -152,7 +152,7 @@ function literals(text) {
   await R(reset);
   const f1 = await focusRead();
   ok('[focus] a real Tab onto a phone button: its ring (2 px, solid) is the look\'s accent', f1 && f1.inPh && f1.fv && f1.st === 'solid' && f1.w === '2px' && near(rgb(f1.col), rgb(f1.accent), 1), f1);
-  await R('ui.tab="app";ui.level=1;ui.op={"ap:depth":true};renderEditor();""'); await W(250);
+  await R('ui.tab="app";ui.level=1;ui.op={"ap:look":true};renderEditor();""'); await W(250);
   await tap('#ed [data-set="@D.app.theme.focus"][data-v="halo"]');
   const f2 = await focusRead();
   ok('[focus] after a real click on App › 1.2 › Focus ring = Halo, the ring stays the full accent (--ts-tint-focus 100) and the halo\'s tint is the cue\'s (60 %)', f2 && f2.inPh && f2.fv && +f2.tint === 100 && (f2.halo === 'var(--ts-tint-cue)' || +f2.halo === 60), f2);
@@ -224,7 +224,7 @@ function literals(text) {
       if (vis) break; await tq(`#ed details[data-fo="${fo}"] > summary`); n++ }
     const vis = await Rq(`(function(){var r=[].filter.call(ed.querySelectorAll(".row label"),function(l){return l.textContent.indexOf(${JSON.stringify(label)})>=0&&l.checkVisibility()&&l.getBoundingClientRect().height>0})[0];return r?"1":""})()`);
     await q.close(); return vis ? n : -1 };
-  const cFocus = await clicks('app', 'Focus ring', ['ap:depth']), cPanel = await clicks('app', 'Dark panels\' light', ['ap:comp', 'ap:c:panel']);
+  const cFocus = await clicks('app', 'Focus ring', ['ap:look']), cPanel = await clicks('app', 'Dark panels\' light', ['ap:comp', 'ap:c:panel']);
   console.log('CLICKS Focus ring ' + cFocus + ', Dark panels\' light ' + cPanel);
   ok('[clicks] from a fresh tab: Focus ring in 2 clicks (App, Depth and motion), Dark panels\' light in 3 (App, Components, Panel)', cFocus === 2 && cPanel === 3, { cFocus, cPanel });
 

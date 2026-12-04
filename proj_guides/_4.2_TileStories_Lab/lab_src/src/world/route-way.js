@@ -36,7 +36,7 @@ function rtWayState(){var R=ui.route;if(R&&R.state)return{R:R,dim:false};if(type
 function rtWayPath(R){var st=R.state,seq=st.done.concat(st.order.filter(function(id){return st.done.indexOf(id)<0})),ci=st.phase==="stop"&&st.at?seq.indexOf(st.at):st.done.length-1;return{seq:seq,ci:ci}}
 function rtWayDraw(e,now){var W=rtWayState();WAY.beads=[];if(!W||LAB.wall!=="lisbon"||rtLineRule()==="off")return;var R=W.R,st=R.state,x=e.ctx,u=1/e.sc,pl=e.pl,P=rtWayPath(R),seq=P.seq,ci=P.ci;if(seq.length<1)return;
   var low=Math.max.apply(null,R.stops.map(function(q){return placeById(q.place).pos.y})),y0=Math.min(pl.h-ROUTE_WAY.foot_cm*pl.pxcm,low+ROUTE_WAY.below_cm*pl.pxcm),lane=ROUTE_WAY.lane_cm*pl.pxcm,X={};R.stops.forEach(function(s){X[s.place]=placeById(s.place).pos.x});
-  var play=profileNow().style==="playful",col=themeVar(play?"--ts-accent":"--ts-wall-mark"),halo=themeVar("--ts-chrome-glass-hero")||themeVar("--ts-scrim"),lw=(parseFloat(themeVar("--ts-balloon-string"))||2)*u;
+  var play=profileNow().style==="balloons",col=themeVar(play?"--ts-accent":"--ts-wall-mark"),halo=themeVar("--ts-chrome-glass-hero")||themeVar("--ts-scrim"),lw=(parseFloat(themeVar("--ts-balloon-string"))||2)*u;
   var telling=G.on&&ui.wt&&!ui.wt.link,alpha=W.dim?0.45:telling?0.75:1;
   // a new plan draws in (the legs ahead); Calm and Reduce Motion: at once
   var sig=seq.join(",")+"|"+st.plans;if(sig!==WAY.sig){WAY.sig=sig;WAY.t0=now}var dur=2*(themeMs("--ts-duration-long")||1100)/1000,at=motionCalm()||motionOf("entrance")!=="play"?1:Math.min(1,(now-WAY.t0)/dur);WAY.at=at;if(at<1)WORLD.busy=true;

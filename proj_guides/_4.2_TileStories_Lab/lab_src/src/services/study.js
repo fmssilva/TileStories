@@ -21,15 +21,15 @@ function studyWrite(e){var id=e&&e.session;if(!id)return false;var L0=studyFile(
 // The session's file as its events
 function studyEvents(id){return studyFile(id).map(function(l){return JSON.parse(l)})}
 // Is this profile field held (the study's lock, or Adaptive Off's fixed profile)?
-function studyHeld(k){return!!LAB.study.lock||!LAB.study.adapt&&["audience","length","style"].indexOf(k)>=0}
+function studyHeld(k){return!!LAB.study.lock||!LAB.study.adapt&&["audience","length","theme"].indexOf(k)>=0}
 // Adaptive On / Off: Off sets the visitor defaults and holds them
-function studyAdapt(on){LAB.study.adapt=!!on;if(!on){var d=profileDefaults();["audience","length","style"].forEach(function(k){setProfile(k,d[k],"study")})}renderAll(true)}
+function studyAdapt(on){LAB.study.adapt=!!on;if(!on){var d=profileDefaults();["audience","length","theme"].forEach(function(k){setProfile(k,d[k],"study")})}renderAll(true)}
 // Export sessions: this session's file as JSON lines
 function studyExport(){var id=P.fb.session;if(!id)return null;var txt=studyFile(id).join("\n")+"\n",u=URL.createObjectURL(new Blob([txt],{type:"application/x-ndjson"})),a=document.createElement("a");
   a.href=u;a.download="tilestories-session-"+id+".jsonl";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);return txt}
 // The session's start: the profile, the adaptation switch and the condition
 /* (what: the profile in short; the adaptation switch and the condition ride every event's own fields, adapt and cond) */
-function studyStartLog(){var r=profileNow();fbLog("start","session",[audienceNow(),r.length,r.style,langNow().lang].join("/"))}
+function studyStartLog(){var r=profileNow();fbLog("start","session",[audienceNow(),r.length,r.theme,langNow().lang].join("/"))}
 // The session's end (New visitor, the page left): its minutes
 function studyEnd(why){if(!P.fb.session||P.fb.consent!=="yes")return;var E=studyEvents(),t0=E.length?Date.parse(E[0].t):Date.now();fbLog("end","session",why||"",Date.now()-t0)}
 // Help and about's line: the session and the version

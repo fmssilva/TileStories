@@ -47,9 +47,8 @@
    state's head (the AR cube on a disc with its status dot, the name, the state, what to do), then one-line rows; it scrolls inside its room
    (world/ar-states.js arPanelFit). Playful: its sticker (the outline, the hard shadow). Unity: ArStatusPanelView (Native) */
 .ar-pop.ar-hint--status{flex:0 0 auto;width:min(100%,calc(var(--ts-touch-target) * 8))}
-.ar-panel{box-sizing:border-box;overflow-y:auto;padding:var(--ts-space-3);border-radius:var(--ts-radius-l);background:var(--ts-glass-read);color:var(--ts-glass-over-ink);--ts-ink:var(--ts-glass-over-ink);--ts-ink-2:var(--ts-glass-over-ink);
-  box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-glass-over-edge),0 var(--ts-space-2) var(--ts-space-5) var(--ts-glass-over-shadow)}
-.ts-style-playful .ar-panel{border:var(--ts-outline-width) solid var(--ts-glass-over-edge);box-shadow:var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-glass-over-shadow)}
+.ar-panel{box-sizing:border-box;overflow-y:auto;padding:var(--ts-space-3);border-radius:var(--ts-radius-l)}
+.ts-style-balloons .ar-panel.ts-mat-glass{border:var(--ts-outline-width) solid var(--ts-glass-over-edge);box-shadow:var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-glass-over-shadow)}
 .ar-panel__head{display:flex;align-items:center;gap:var(--ts-space-3);padding-bottom:var(--ts-space-2)}
 /* round V1e: the panel's × at the head's trailing end */
 .ar-panel__head .ar-panel__words{flex:1}
@@ -61,7 +60,7 @@
 .ar-panel__words{display:flex;flex-direction:column;gap:calc(var(--ts-space-1) * .5);min-width:0;font:400 var(--ts-size-caption)/1.3 var(--ts-font-body)}
 .ar-panel__words small{font:700 var(--ts-size-eyebrow)/1.2 var(--ts-font-body);letter-spacing:.04em;text-transform:uppercase}
 .ar-panel__words b{font:700 var(--ts-size-body)/1.25 var(--ts-font-body)}
-.ar-panel .ts-list,.ts-style-playful .ar-panel .ts-list{padding:0;border:0;border-image:none;border-radius:0;background:var(--ts-clear);box-shadow:none}
+.ar-panel .ts-list,.ts-style-balloons .ar-panel .ts-list{padding:0;border:0;border-image:none;border-radius:0;background:var(--ts-clear);box-shadow:none}
 .ar-panel .ts-row__tile{background:var(--ts-clear)}
 .ar-panel .ts-row{min-height:var(--ts-touch-target);padding-inline:0}
 .ar-panel .ts-row__tile{color:var(--ts-glass-over-ink)}

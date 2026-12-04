@@ -133,14 +133,14 @@ if (M) console.log('MUTATION: the Halo ring at the cue\'s tint, a reaction copie
   const near = (a, c, alpha) => a && c && [0, 1, 2].every(i => Math.abs(a[i] - c[i]) <= 1.01) && Math.abs(a[3] - alpha) < 0.02;
   const dist = (a, c) => Math.max(...[0, 1, 2].map(i => Math.abs(a[i] - c[i])));
   await R(reset);
-  await R('ui.tab="app";ui.level=1;ui.op={"ap:depth":true};renderEditor();""'); await W(250);
+  await R('ui.tab="app";ui.level=1;ui.op={"ap:look":true};renderEditor();""'); await W(250);
   await tap('#ed [data-set="@D.app.theme.focus"][data-v="halo"]');
   if (M) await R('D.theme.knobs.filter(function(o){return o.knob==="focus"&&o.option==="halo"})[0].shared.tints.push({name:"--ts-tint-focus",value:"--ts-tint-cue"});applyTokens();themeSwap();""');
   const haloBad = [], seen = {};
   for (const [look, mode] of [['premium', 'light'], ['premium', 'dark'], ['playful', 'light'], ['playful', 'dark']]) {
     await R(reset); await pf('style', look); await pf('mode', mode);
     /* each style and mode is its own cell (call 33): Halo is picked with the bar on each of the four, by a real click */
-    await R('ui.tab="app";ui.level=1;ui.op={"ap:depth":true};renderEditor();""'); await W(250); await tap('#ed [data-set="@D.app.theme.focus"][data-v="halo"]');
+    await R('ui.tab="app";ui.level=1;ui.op={"ap:look":true};renderEditor();""'); await W(250); await tap('#ed [data-set="@D.app.theme.focus"][data-v="halo"]');
     const f = await focusChip(); const key = look + ' ' + mode;
     if (!f || !f.fv) { haloBad.push(key + ': no focus-visible chip'); continue }
     const g = (parseFloat(f.off) + parseFloat(f.w)) * f.k, o = parseFloat(f.off) * f.k, w = parseFloat(f.w) * f.k, cx = (f.q.l + f.q.r) / 2;
@@ -167,7 +167,7 @@ if (M) console.log('MUTATION: the Halo ring at the cue\'s tint, a reaction copie
   ok('[halo] ...and 3:1 or more on every ground the phone\'s controls sit on (the theme\'s grounds, the Halo option resolved)', under.length === 0, { under, ratios: ct });
   ok('[halo] the halo is outside the ring: one element on the ring\'s outer edge, the render outside the ring tinted and the gap inside it untouched', haloBad.filter(x => /halo|gap/.test(x)).length === 0, { bad: haloBad, seen });
   await R(reset); await pf('style', 'premium'); await pf('mode', 'light');
-  await R('ui.tab="app";ui.level=1;ui.op={"ap:depth":true};renderEditor();""'); await W(250);
+  await R('ui.tab="app";ui.level=1;ui.op={"ap:look":true};renderEditor();""'); await W(250);
   await tap('#ed [data-set="@D.app.theme.focus"][data-v="accent"]');
   const fa = await focusChip();
   ok('[halo] Accent stays the default and as it was: the ring the full accent, no halo element, the halo\'s tint 0', def.focus === 'accent' && fa && fa.fv && near(rgb(fa.col), rgb(fa.accent), 1) && !fa.h && +fa.haloTint === 0, { def, fa });

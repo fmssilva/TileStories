@@ -19,7 +19,7 @@ const { chromium, labUrl } = require('./pw');
   try {
   const R = src => p.evaluate(s => LAB.run(s), src), W = ms => p.waitForTimeout(ms), J = src => R('Promise.resolve(' + src + ').then(function(v){return JSON.stringify(v===undefined?null:v)})').then(JSON.parse);
   await p.goto(labUrl('#probe', {})); await p.waitForFunction(() => window.LAB && window.LAB.run, null, { timeout: 90000 }); await W(1500);
-  const base = dev => 'if(G.gd){G.gd.manual=true;if(G.gd.cur)gdStop("t15v")}P.guide.mute=true;P.introSeen=true;P.profile.asked=true;var ob=ph.querySelector(".onb");if(ob)ob.remove();ui.fbx.consent=false;fbConsentDraw();setWall("lisbon");LAB.noCamera=false;closeOverlays();ui.device="' + dev + '";P.profile.style="premium";P.profile.mode="light";P.profile.text="m";P.profile.lang="en";P.profile.audience="expert";emit("profileChanged","t15v");goScreen("main",{stop:"closed",reset:true});renderPhone(false);';
+  const base = dev => 'if(G.gd){G.gd.manual=true;if(G.gd.cur)gdStop("t15v")}P.guide.mute=true;P.introSeen=true;P.profile.asked=true;var ob=ph.querySelector(".onb");if(ob)ob.remove();ui.fbx.consent=false;fbConsentDraw();setWall("lisbon");LAB.noCamera=false;closeOverlays();ui.device="' + dev + '";P.profile.theme="premium";P.profile.mode="light";P.profile.text="m";P.profile.lang="en";P.profile.audience="expert";emit("profileChanged","t15v");goScreen("main",{stop:"closed",reset:true});renderPhone(false);';
   const scene = id => J(`Promise.resolve((function(){var s=AGSCENES.filter(function(x){return x.id==="${id}"})[0];s.setup();return s.act()})()).then(function(r){return[r[0],r[1],r[2]]})`);
   if (MUT) {
     await R('var __sp=settingsPanel;settingsPanel=function(){return __sp().replace(/<span class="ts-sheet__dim vset-dim"[^>]*><\\/span>/,"")};var st=document.createElement("style");st.textContent=".you-stats--4{grid-template-columns:repeat(4,minmax(0,1fr))!important}";document.head.appendChild(st);""');
@@ -54,7 +54,7 @@ const { chromium, labUrl } = require('./pw');
   tsec('areas');
 
   // ---------- [you] ----------
-  const rows = dev => R(base(dev) + 'P.profile.style="playful";D.app.album.on="playful";emit("profileChanged","t15v");P.favourites=[D.wall.pois[1].id];goScreen("you");renderPhone(false);""').then(() => W(500)).then(() =>
+  const rows = dev => R(base(dev) + 'P.profile.theme="playful";D.app.album.on="playful";emit("profileChanged","t15v");P.favourites=[D.wall.pois[1].id];goScreen("you");renderPhone(false);""').then(() => W(500)).then(() =>
     J('(function(){var t=[].map.call(ph.querySelectorAll(".you-stat"),function(e){return Math.round(e.getBoundingClientRect().top)}),n=[].map.call(ph.querySelectorAll(".you-stat > b"),function(e){var r=e.getBoundingClientRect(),lh=parseFloat(getComputedStyle(e).lineHeight)||parseFloat(getComputedStyle(e).fontSize);return r.height/lh});return{n:t.length,rows:t.filter(function(v,i){return t.indexOf(v)===i}).length,lines:Math.max.apply(null,n)}})()'));
   const yp = await rows('phone_p'), yt = await rows('tablet_l');
   ok('[you] four numbers: two by two on a phone held up, one row on a tablet held sideways, each number on one line', yp.n === 4 && yp.rows === 2 && yt.rows === 1 && yp.lines < 1.6, { yp, yt });

@@ -58,7 +58,7 @@
 /* tween: each tile of the start in turn (OpenSectionView's reveal) */
 
 .ts-motion-reduced .ts-opener--reveal .ts-opener__strip svg>*{animation:none}
-.ts-style-playful .ts-opener__eyebrow{text-transform:none;letter-spacing:0;font-size:var(--ts-size-chip)}
+.ts-style-balloons .ts-opener__eyebrow{text-transform:none;letter-spacing:0;font-size:var(--ts-size-chip)}
 
 /* ----- Block frame ----- */
 .ts-frame{position:relative;box-sizing:border-box}
@@ -79,8 +79,8 @@
 .ts-frame--glass>*{position:relative}
 /* the rim: one light on the block nearest the middle, never two (D5) */
 .ts-frame--rim{border-radius:var(--ts-radius-m);box-shadow:inset 0 0 0 var(--ts-chosen-border) var(--ts-glass-edge),0 0 var(--ts-space-4) var(--ts-glass-hi)   /* unity: RimSweep shader */}
-.ts-style-playful .ts-frame--frame-featured,.ts-style-playful .ts-frame--section{border-style:solid;border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-panel-up)}
-.ts-style-playful .ts-frame--frame-quiet{border-style:solid;border-color:var(--ts-clear);border-radius:0;box-shadow:none;border-image:var(--kb-stitch)}
+.ts-style-balloons .ts-frame--frame-featured,.ts-style-balloons .ts-frame--section{border-style:solid;border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-panel-up)}
+.ts-style-balloons .ts-frame--frame-quiet{border-style:solid;border-color:var(--ts-clear);border-radius:0;box-shadow:none;border-image:var(--kb-stitch)}
 
 /* ----- Page foot ----- */
 .ts-pagefoot{display:grid;grid-template-columns:1fr 1fr;gap:var(--ts-space-3);padding:var(--ts-space-3) var(--ts-space-4) var(--ts-space-6)}
@@ -88,7 +88,7 @@
   border-radius:var(--ts-radius-m);background:var(--ts-surface-2);color:var(--ts-ink);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-hair);font:600 var(--ts-size-body)/1.3 var(--ts-font-display);cursor:pointer}
 .ts-pagefoot__link--next{text-align:right;align-items:flex-end}
 .ts-pagefoot__link small{font:700 var(--ts-size-eyebrow)/1 var(--ts-font-body);letter-spacing:var(--ts-open-eyebrow-tracking);text-transform:uppercase;color:var(--ts-ink-2)}
-.ts-style-playful .ts-pagefoot__link{border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-btn2-up);font-family:var(--ts-font-body)}
+.ts-style-balloons .ts-pagefoot__link{border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-btn2-up);font-family:var(--ts-font-body)}
 
 /* ----- Next up ----- */
 .ts-nextup{display:flex;align-items:center;justify-content:space-between;gap:var(--ts-space-3);margin:var(--ts-space-4) 0 var(--ts-space-2);padding:var(--ts-space-3) var(--ts-space-4);
@@ -97,7 +97,7 @@
 .ts-nextup__text small{font:700 var(--ts-size-eyebrow)/1 var(--ts-font-body);letter-spacing:var(--ts-open-eyebrow-tracking);text-transform:uppercase;color:var(--ts-ink-2)}
 .ts-nextup__title{font:600 var(--ts-size-body)/1.25 var(--ts-font-body)}
 .ts-nextup__text span{font:400 var(--ts-size-caption)/1.2 var(--ts-font-body);color:var(--ts-ink-2)}
-.ts-style-playful .ts-nextup{border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);border-image:var(--kb-panel)}
+.ts-style-balloons .ts-nextup{border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);border-image:var(--kb-panel)}
 
 /* ----- the kit's frames for the card parts (LAB: the kit page's own layout) ----- */
 .ts-kit__bar{position:relative;height:calc(var(--ts-navbar-height) * 1px + var(--ts-space-6));border-radius:var(--ts-radius-l);background:var(--ts-sheet-open);border:var(--ts-line-width) solid var(--ts-hair);overflow:hidden}

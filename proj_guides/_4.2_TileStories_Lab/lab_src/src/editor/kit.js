@@ -227,7 +227,7 @@ function kVariesSpot(m){var lb=m.parentNode,row=lb.parentNode,ctl=lb.nextElement
 document.addEventListener("toggle",function(e){var d=e.target;if(d.open&&d.closest&&d.closest("#ed")&&!edQuiet(d))kVariesPlace(d)},true);   /* a foldout the developer opens: its rows' marks */
 // The ⚠'s words for an empty cell, by the field's kind (core/scope.js decides what the phone shows): a design cell uses the style's own
 // value, a word or a picture shows nothing
-function scopeEmptyTip(p,at){return "Empty for "+scopeOptsName(p,at)+": "+(scopeIsDesign(p)?"uses the "+scopeOptName("style",at.style)+" style's value.":"the visitor sees nothing here. Pick a value to fill it.")}
+function scopeEmptyTip(p,at){return "Empty for "+scopeOptsName(p,at)+": "+(scopeIsDesign(p)?"uses the "+scopeOptName("theme",at.theme)+" Theme's style's value ("+((themeStyle(themeStyleOf(at.theme))||{}).name||"none")+").":"the visitor sees nothing here. Pick a value to fill it.")}
 
 /* ---------- a word (merge P3.5b4, calls 33, 35, 37 b; LANG_MOTION_MAP.md §3.1 "The word box"): ONE box in the scope bar's language.
    Language is a dimension like the others: a word ({en, pt}, its data unchanged) shows and edits the text of the bar's language, and the
@@ -376,11 +376,11 @@ function kTagDimFo(html){return html.replace('<details class="fo','<details clas
    options. Text size and Reduce motion are preview only, set apart: not dimensions. The options' words are the phone's own (the word
    table, in English, the Editor's language); the dimensions' names are the Editor's.
    Unity: the POI Editor's scope bar (an Editor tool; its preferences in EditorPrefs). */
-var SCOPE_TAB_NAME={style:"Style",mode:"Mode",lang:"Language",audience:"Audience",length:"Depth"};
+var SCOPE_TAB_NAME={theme:"Theme",mode:"Mode",lang:"Language",audience:"Audience",length:"Depth"};
 // A word of the phone's table in English (the Editor's language)
 function scopeWord(k){var w=D.words.tx[k];return w?w.en:k}
 // One option's name on the bar: the phone's own word for it (a language: its code)
-function scopeOptName(dim,v){if(dim==="lang")return String(v).toUpperCase();return scopeWord({style:"style_",mode:"mode_",audience:"aud_",length:"length_",text:"text_"}[dim]+v)}
+function scopeOptName(dim,v){if(dim==="lang")return String(v).toUpperCase();return scopeWord({theme:"style_",mode:"mode_",audience:"aud_",length:"length_",text:"text_"}[dim]+v)}
 // The options of one cell of a field, by name ("Premium · Dark"): the field's dimensions only, in the fixed order
 function scopeOptsName(path,ctx){return(scopeDims(path)||[]).map(function(d){return scopeOptName(d,ctx[d])}).join(" · ")}
 // The profile the bar shows: P.profile, or the options it holds while the phone previews a Settings pick
@@ -397,7 +397,7 @@ function scopeEmptyList(cells,words){ui.scopeEmptyRows=cells.map(function(c){var
 // The bar's HTML: the five tabs and the empty count, the preview-only options and the Editor's two preferences apart, the hold's line
 // and the list of empty cells
 function scopeBar(){var p=scopeBarProfile(),now=profileDims(p),def=profileDims(profileDefaults()),
-    opts={style:themeOptions("style").map(function(o){return o.option}),mode:D.theme.modes.map(function(m){return m.key}),
+    opts={theme:Object.keys(D.app.themes),mode:D.theme.modes.map(function(m){return m.key}),
       lang:(D.wall.langs&&D.wall.langs.list||[]).filter(function(l){return l.code}).map(function(l){return l.code}),audience:PROFILE_AUDIENCES,length:PROFILE_LENGTHS};
   var tab=function(k){var f=scopeFollow(k,p);
     return '<div class="pgrp" data-pgrp="'+k+'"><span class="pl">'+SCOPE_TAB_NAME[k]+'</span>'+

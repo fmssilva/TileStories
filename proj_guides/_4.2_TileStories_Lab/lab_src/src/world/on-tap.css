@@ -82,21 +82,21 @@
 .tapc .tap-float .tap-media--pop .tap-mediap{justify-content:space-between}
 /* the shape per Style: Premium a plaque (small corners, a thin line); Playful a bubble (large corners, its outline, a hard shadow, a tail) */
 .tapc .tap-float .tap-tagp,.tapc .tap-float .tap-capp,.tapc .tap-float .tap-mediap{border-radius:var(--ts-radius-s);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-app-glass-edge),0 var(--ts-space-1) var(--ts-space-4) var(--ts-elevation-2)}
-.ts-style-playful .tapc .tap-float .tap-tagp,.ts-style-playful .tapc .tap-float .tap-capp,.ts-style-playful .tapc .tap-float .tap-mediap{border-image:none;border:var(--ts-outline-width) solid var(--ts-outline);border-radius:var(--ts-radius-xl);background:var(--ts-app-glass);
+.ts-style-balloons .tapc .tap-float .tap-tagp,.ts-style-balloons .tapc .tap-float .tap-capp,.ts-style-balloons .tapc .tap-float .tap-mediap{border-image:none;border:var(--ts-outline-width) solid var(--ts-outline);border-radius:var(--ts-radius-xl);background:var(--ts-app-glass);
   box-shadow:var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard)}
 .tapc .tap-tail{display:none}
-.ts-style-playful .tapc .tap-tail{display:block;position:absolute;width:var(--ts-bubble-tail);height:var(--ts-bubble-tail);translate:-50% -50%;rotate:45deg;background:var(--ts-app-glass);border:0 solid var(--ts-outline);pointer-events:none}
-.ts-style-playful .tapc .tap-tail--l{border-left-width:var(--ts-outline-width);border-bottom-width:var(--ts-outline-width)}
-.ts-style-playful .tapc .tap-tail--r{border-top-width:var(--ts-outline-width);border-right-width:var(--ts-outline-width)}
-.ts-style-playful .tapc .tap-tail--t{border-top-width:var(--ts-outline-width);border-left-width:var(--ts-outline-width)}
-.ts-style-playful .tapc .tap-tail--b{border-bottom-width:var(--ts-outline-width);border-right-width:var(--ts-outline-width)}
+.ts-style-balloons .tapc .tap-tail{display:block;position:absolute;width:var(--ts-bubble-tail);height:var(--ts-bubble-tail);translate:-50% -50%;rotate:45deg;background:var(--ts-app-glass);border:0 solid var(--ts-outline);pointer-events:none}
+.ts-style-balloons .tapc .tap-tail--l{border-left-width:var(--ts-outline-width);border-bottom-width:var(--ts-outline-width)}
+.ts-style-balloons .tapc .tap-tail--r{border-top-width:var(--ts-outline-width);border-right-width:var(--ts-outline-width)}
+.ts-style-balloons .tapc .tap-tail--t{border-top-width:var(--ts-outline-width);border-left-width:var(--ts-outline-width)}
+.ts-style-balloons .tapc .tap-tail--b{border-bottom-width:var(--ts-outline-width);border-right-width:var(--ts-outline-width)}
 /* the line: halo, ink and the knot on the marker (the tour balloon's string, world/world-tour.css) */
 .tapc .tap-line{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .tapc .tap-line path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .tapc .tap-line__ink{stroke:var(--ts-on-scrim);stroke-width:var(--ts-balloon-string)}
 .tapc .tap-line__halo{stroke:var(--ts-scrim);stroke-width:calc(var(--ts-balloon-string) + 2 * var(--ts-line-width));opacity:.6}
 .tapc .tap-line__knot{fill:var(--ts-accent);stroke:var(--ts-on-scrim);stroke-width:var(--ts-line-width)}
-.ts-style-playful .tapc .tap-line__ink{stroke:var(--ts-accent)}
+.ts-style-balloons .tapc .tap-line__ink{stroke:var(--ts-accent)}
 /* the entrance (the look's form, effectGate): the float rises, its buttons pop one after another, the line draws or its coil settles */
 .tapc .tap-float,.tapc .tap-rad,.tapc .tap-ibtn,.tapc .tap-b,.tapc .tap-line__ink,.tapc .tap-line__coil{animation:none}
 /* round L1b (entrances from where things live): the line draws, then the tag grows from its marker's side (the shared Grow preset on
@@ -139,16 +139,16 @@
 /* the contact shadow a lifted float casts on the wall (Depth): soft, under it, its alpha the look's */
 .tapc .tap-shadow{position:absolute;border-radius:var(--ts-radius-l);background:var(--ts-label-shadow);opacity:calc(var(--ts-contact-shadow) / .28);filter:blur(var(--ts-space-3));pointer-events:none   /* unity: sprite (the ContactShadow quad) */}
 /* Playful's bubble is drawn (components/shapes.js): room for the wobble and the hard shadow round its words */
-.ts-style-playful .tapc .tap-float .tap-tagp.ts-drawn--on,.ts-style-playful .tapc .tap-float--drawn .tap-tagp.ts-drawn{border:0;background-color:var(--ts-clear);box-shadow:none}
-.ts-style-playful .tapc .tap-float .tap-tagp.ts-drawn--on,.ts-style-playful .tapc .tap-float--drawn .tap-tagp.ts-drawn{padding:var(--ts-space-3) var(--ts-space-4) var(--ts-space-4) var(--ts-space-3)}
+.ts-style-balloons .tapc .tap-float .tap-tagp.ts-drawn--on,.ts-style-balloons .tapc .tap-float--drawn .tap-tagp.ts-drawn{border:0;background-color:var(--ts-clear);box-shadow:none}
+.ts-style-balloons .tapc .tap-float .tap-tagp.ts-drawn--on,.ts-style-balloons .tapc .tap-float--drawn .tap-tagp.ts-drawn{padding:var(--ts-space-3) var(--ts-space-4) var(--ts-space-4) var(--ts-space-3)}
 /* round L1c: RoughFrame's tail takes its length on its side (on-tap.js tapDrawnTail moves the float so the body stays where it was solved) */
-.ts-style-playful .tapc .tap-float--drawn .tap-tagp[data-tail^="l"]{padding-left:calc(var(--ts-space-3) + var(--ts-bubble-tail))}
-.ts-style-playful .tapc .tap-float--drawn .tap-tagp[data-tail^="t"]{padding-top:calc(var(--ts-space-3) + var(--ts-bubble-tail))}
-.ts-style-playful .tapc .tap-float--drawn .tap-tagp[data-tail^="r"]{padding-right:calc(var(--ts-space-4) + var(--ts-bubble-tail))}
-.ts-style-playful .tapc .tap-float--drawn .tap-tagp[data-tail^="b"]{padding-bottom:calc(var(--ts-space-4) + var(--ts-bubble-tail))}
-.ts-style-playful .tapc .tap-tag--immersive .tap-tagp.ts-drawn--on .tap-words,.ts-style-playful .tapc .tap-tag--immersive .tap-tagp.ts-drawn--on .tap-row{padding-left:0;padding-right:0}
+.ts-style-balloons .tapc .tap-float--drawn .tap-tagp[data-tail^="l"]{padding-left:calc(var(--ts-space-3) + var(--ts-bubble-tail))}
+.ts-style-balloons .tapc .tap-float--drawn .tap-tagp[data-tail^="t"]{padding-top:calc(var(--ts-space-3) + var(--ts-bubble-tail))}
+.ts-style-balloons .tapc .tap-float--drawn .tap-tagp[data-tail^="r"]{padding-right:calc(var(--ts-space-4) + var(--ts-bubble-tail))}
+.ts-style-balloons .tapc .tap-float--drawn .tap-tagp[data-tail^="b"]{padding-bottom:calc(var(--ts-space-4) + var(--ts-bubble-tail))}
+.ts-style-balloons .tapc .tap-tag--immersive .tap-tagp.ts-drawn--on .tap-words,.ts-style-balloons .tapc .tap-tag--immersive .tap-tagp.ts-drawn--on .tap-row{padding-left:0;padding-right:0}
 /* the drawn bubble's tail is RoughFrame's own (components/shapes.js data-tail): the separate tail steps aside */
-.ts-style-playful .tapc .tap-float.tap-float--drawn .tap-tail{display:none}
+.ts-style-balloons .tapc .tap-float.tap-float--drawn .tap-tail{display:none}
 /* round L1c (R1 check 9): the morph from On tap into the card: the picture and the title travel on their own layer (tapMorph) while the
    card's hero waits hidden; Reduced cross-fades. Unity: UiMorph, USS transitions on the clones' left / top / width / height / font-size */
 .tap-morph{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:var(--ts-layer-sheet)   /* above the sheet (Unity: the layer last in the tree) */}

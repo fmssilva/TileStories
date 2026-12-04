@@ -203,7 +203,7 @@ const MUT = !!process.env.MUTATE && process.env.MUTATE !== 'v1e', MUTE = process
   await R('P.profile.motion="reduced";emit("profileChanged","t15x");""');
   const runs = looks.map(l => ['shade', '0.1', l[0], l[1]]).concat([['sun', '1', 'premium', 'light']]), worstBy = {};
   for (const [wl, cl, st, md] of runs) {
-    await R(`P.profile.style="${st}";P.profile.mode="${md}";LAB.camLight=${cl};emit("profileChanged","t15x");renderAll(false);camLightPaint();""`);
+    await R(`P.profile.theme="${st}";P.profile.mode="${md}";LAB.camLight=${cl};emit("profileChanged","t15x");renderAll(false);camLightPaint();""`);
     for (const k of Object.keys(states)) {
       await R(states[k] + 'camLightPaint();""'); await W(500);
       await R('window._parts=dsInkParts().filter(function(x){return ' + MINE.toString() + '.test(x.what)});dsInkHide(true);""'); await W(80);
@@ -214,7 +214,7 @@ const MUT = !!process.env.MUTATE && process.env.MUTATE !== 'v1e', MUTE = process
       r.worst.slice(0, 1).forEach(w => { const key = k + ' ' + st + ' ' + md + ' ' + wl; worstBy[key] = [w.what, w.ratio, w.need] });
     }
   }
-  await R('LAB.camLight=null;camLightPaint();P.profile.style="premium";P.profile.mode="light";emit("profileChanged","t15x");""');
+  await R('LAB.camLight=null;camLightPaint();P.profile.theme="premium";P.profile.mode="light";emit("profileChanged","t15x");""');
   gBad.forEach(f => console.log('GLASS FAIL ' + JSON.stringify(f)));
   Object.keys(worstBy).forEach(k => console.log('WORST ' + k + ' ' + JSON.stringify(worstBy[k])));
   ok('[glass] the round\'s pieces over pictures (top row, bar, card header, Mini, card on the wall): words 4.5:1, icons 3:1 on the worst pixel, 4 looks on a shaded wall (the dark pixels are the worst under dark ink) and Premium light on a sunlit one (' + gParts + ' parts)', gBad.length === 0 && gParts > 60, gBad.slice(0, 12));

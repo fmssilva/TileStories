@@ -75,7 +75,7 @@ const LAB = path.join(__dirname, '..');
   if (MUT.includes('ontap')) { await R('tapButtons=function(p){return tapItems(D.app.onTap.buttons.filter(function(x){return x.action!==\"media\"}).concat(D.app.onTap.media),p)};""'); console.log('MUTATION: the media flattened into the row') }
   if (MUT.includes('focus')) { await R('mediaFocus=function(){return"50% 50%"};""'); console.log('MUTATION: the crop ignores the focus point') }
   await R('P.gdVisitor&&(P.gdVisitor.prefs.tips="off");if(typeof gdStop==="function")gdStop("test");D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;LAB.previewBar=false;D.guide.mascot=false;ui.device="phone_p";""');
-  const look = async (style, mode) => { await R(`setProfile("style","${style}","test");setProfile("mode","${mode}","test");renderAll(false);""`); await W(500) };
+  const look = async (style, mode) => { await R(`setProfile("theme","${style}","test");setProfile("mode","${mode}","test");renderAll(false);""`); await W(500) };
   const card = async () => { await R('if(ui.tap)tapClose();goScreen("main",{stop:"full"});renderPhone(false);""'); await W(1500) };
   const to = async id => { await R(`var e=scr.querySelector('[data-ref="b:${id}"]');if(e)scr.scrollTop+=e.getBoundingClientRect().top-ph.getBoundingClientRect().top-200;""`); await W(1200) };
   // a part on top where the visitor taps it: its middle is the part itself

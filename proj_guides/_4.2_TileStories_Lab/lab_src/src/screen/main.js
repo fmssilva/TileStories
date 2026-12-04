@@ -29,8 +29,8 @@ var MAIN_TOP_MAX=3;
    raised in its middle, breathing Azu's glow; its ring the guide's status); pill, the glass pill alone; tabs, a tab bar (the wall a tab,
    the chosen one's highlight sliding): it reverses M2's "not a tab bar". Unity: NavBarView's form class; the glow a 9-slice sprite
    (Import), the breath a scheduled scale and opacity, the slide a translate transition (Native) */
-var MAIN_BAR_LOOK={fill:{premium:"glass",playful:"solid"},labels:{premium:"both",playful:"both"},shape:{premium:"floating",playful:"floating"},form:{premium:"dock",playful:"dock"}};
-D.app.main.bar={};Object.keys(MAIN_BAR_LOOK).forEach(function(k){var p="D.app.main.bar."+k;scopeDeclare(p,"design",MAIN_BAR_LOOK[k]);D.app.main.bar[k]=scopeFull(p,function(c){return MAIN_BAR_LOOK[k][c.style]})});
+var MAIN_BAR_LOOK={fill:{glass:"glass",balloons:"solid"},labels:{glass:"both",balloons:"both"},shape:{glass:"floating",balloons:"floating"},form:{glass:"dock",balloons:"dock"}};
+D.app.main.bar={};Object.keys(MAIN_BAR_LOOK).forEach(function(k){var p="D.app.main.bar."+k;scopeDeclare(p,"design",MAIN_BAR_LOOK[k]);D.app.main.bar[k]=scopeFull(p,function(c){return MAIN_BAR_LOOK[k][themeStyleOf(c.theme)]})});
 /* the action bar's buttons (round L2c): ItemRefs {action, icon, word, on} over the one action registry (scope app); the default bar is W's
    Explore · ✦ · You (call 55 a): Settings lives inside You. At most MAIN_BAR_MAX show (declared here: more on is an Editor warning, never a
    lock); fewer than 2 and the bar does not show. Unity: ActionBarConfig (an ItemList) drawn by NavBarView, ItemListRule.Resolve */
@@ -75,7 +75,7 @@ function mainZoom(){if(!D.app.main.zoom.buttons)return"";return'<div class="mn-z
 /* the bar in its form: tabs adds the wall as the first tab, chosen (the visitor is on it) */
 function mainBar(){var its=mainBarItems();if(its.length<2)return"";var form=pv("D.app.main.bar.form")||"dock",tabs=form==="tabs",items=its.map(function(it){var a=ACTION[it.action];return{id:it.action,label:TXT(it.word||a.word),icon:it.action==="menu"?"":uiIcon(it.icon||a.icon),colour:"ink"}});
   if(tabs)items.unshift({id:"wall",label:TXT("main_bar_wall"),icon:uiIcon("onWall"),colour:"ink",on:true});
-  return'<div class="mn-bar mn-bar--'+form+'">'+compHtml("navBar",{fill:pv("D.app.main.bar.fill"),indicator:tabs?"pill":"none",chosenIcon:"plain",chosenColour:"ink",iconColour:"neutral",labels:pv("D.app.main.bar.labels"),shape:pv("D.app.main.bar.shape"),items:items})+'</div>'}
+  return'<div class="mn-bar mn-bar--'+form+'">'+compHtml("navBar",{hook:pv("D.app.main.bar.fill")==="glass"?"ts-mat-glass ts-mat-glass--raised ts-mat-glass--lift-m":"",fill:pv("D.app.main.bar.fill"),indicator:tabs?"pill":"none",chosenIcon:"plain",chosenColour:"ink",iconColour:"neutral",labels:pv("D.app.main.bar.labels"),shape:pv("D.app.main.bar.shape"),items:items})+'</div>'}
 /* the top buttons shown (round V1b): on, registered, the first MAIN_TOP_MAX; an action on the bar too shows once, on the bar */
 function mainTopItems(){var bar=mainBarKeys();return(pv("D.app.main.top.items")||[]).filter(function(it){return it&&it.on!==false&&ACTION[it.action]&&bar.indexOf(it.action)<0}).slice(0,MAIN_TOP_MAX)}
 /* each a glass disc over the camera; the AR button is its owner's (world/ar-states.js arBtnHtml: its status dot) */

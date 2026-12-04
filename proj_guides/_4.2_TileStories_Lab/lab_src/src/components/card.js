@@ -2,7 +2,7 @@
    part for their role (the nav bar moved to components/nav.js, round L2: the action bar uses it too). Each is a component like the others (its CSS on the tokens,
    its Playful frame, its kit section), but it has no app-wide option: its variants are declared properties its use sets from the card's
    own settings (Detail Card › 4.1 / 4.2 / 4.6, D.card.*: Unity's CardConfigData), so one switch lives in one place (`home`: the 4.6
-   foldout that edits them; App › Design system › Components shows a reference row to it). Unity: LocatePin / LocateFabView,
+   foldout that edits them; App › 1.2 Styles › Components shows a reference row to it). Unity: LocatePin / LocateFabView,
    OpenRowView, SectionOpenerView, BlockFrame, PageFootView, the Next up row (Components/, never naming the card's sheet or host). */
 var KIT_CARD={about:T("About","Sobre"),stories:T("Stories","Histórias"),media:T("Media","Média"),listen:T("Listen","Ouvir"),play:T("Play","Jogar"),visit:T("Visit","Visitar"),
   more:T("More","Mais"),find:T("Find it on the wall","Encontrar na parede"),read:T("Read the story ›","Ler a história ›"),open:T("Open the timeline","Abrir a cronologia"),

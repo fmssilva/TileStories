@@ -70,7 +70,7 @@ on("world.drawUnder",function(e){var t=wlWakeT();if(t<0)return;WORLD.busy=true;v
   x.globalAlpha=a*(t<WL_WAKE.sweep?1:Math.max(0,1-(t-WL_WAKE.sweep)/0.1));x.fillStyle=gr;x.fillRect(Z.cx-Z.bw,0,Z.bw*2,pl.h);x.restore()});
 /* each place's glint: the moment the light reaches its marker (kept in ui.wl.lit), a ring opens and fades; never under Calm or Reduce Motion */
 on("world.drawOver",function(e){var t=wlWakeT();if(t<0||motionCalm()||motionOf("transition")!=="play")return;var x=e.ctx,u=1/e.sc,Z=wlSweep(e,t),now=performance.now(),lit=ui.wl.lit||(ui.wl.lit={}),
-    play=profileNow().style==="playful",col=themeVar(play?"--ts-accent":"--ts-wall-mark"),fun=audienceNow()==="fun",quiet=audienceNow()==="expert",glow=1000;
+    play=profileNow().style==="balloons",col=themeVar(play?"--ts-accent":"--ts-wall-mark"),fun=audienceNow()==="fun",quiet=audienceNow()==="expert",glow=1000;
   x.save();D.wall.pois.forEach(function(p){if(!scopeShown(p,scopeNow())||p.pos.x<Z.sp.x0||p.pos.x>Z.sp.x1)return;if(!lit[p.id]&&Z.cx>=p.pos.x)lit[p.id]=now;var at=lit[p.id]?now-lit[p.id]:-1;if(at<0||at>glow)return;var q=at/glow,r=(16+(fun?34:24)*q)*u;
     x.globalAlpha=(quiet?0.6:1)*(1-q);x.lineWidth=(fun?4:3)*u*(1-q*0.5);x.strokeStyle=col;x.beginPath();x.arc(p.pos.x,p.pos.y,r,0,7);x.stroke();
     x.globalAlpha=(quiet?0.25:0.45)*(1-q);x.fillStyle=c32(WALL_ART.white,1);x.beginPath();x.arc(p.pos.x,p.pos.y,r*0.8,0,7);x.fill()});x.restore()});

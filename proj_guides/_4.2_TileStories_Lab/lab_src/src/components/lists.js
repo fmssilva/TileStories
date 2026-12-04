@@ -10,7 +10,7 @@ var KIT_LIST={tours:T("Tours","Percursos"),toursLine:T("3 walks · 20–40 min",
 /* ----- List and row ----- */
 /* round L1c: the entrance a list's rows or a choice's options take when the surface appears (the host's enter: true), one after another
    (--ts-stagger): Rise · Alternate sides · Fade · None. A design cell: Playful's cards come from alternating sides */
-var COMP_ENTER={key:"enter",label:"Entrance",values:["rise","side","fade","none"],labels:["Rise","Alternate sides","Fade","None"],def:{premium:"rise",playful:"rise"},varies:"design",
+var COMP_ENTER={key:"enter",label:"Entrance",values:["rise","side","fade","none"],labels:["Rise","Alternate sides","Fade","None"],def:{glass:"rise",balloons:"rise"},varies:"design",
   help:"How the rows enter when their surface appears (the card opening, a page): one after another, --ts-stagger apart (at most 6). Rise: up from below. Alternate sides: from the left, then the right. Fade. None. Reduce Motion: a 0.2 s fade. A redraw never replays it."};
 componentDef("list",{name:"List and row",family:"lists",cls:"ts-list",parts:["ts-row"],unity:"ListRowView (CompactRowView lifted into Components/; result-row, nav-contents__row folded in)",
   options:[COMP_ENTER,{key:"dividers",label:"Dividers",values:["inset","full","none"],labels:["Inset","Full width","None"],def:"inset",

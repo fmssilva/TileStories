@@ -40,7 +40,7 @@ function dsFamilies(){var out={};LAB.phone.net=null;ui.net={state:null,shown:"",
     netDemo();return gsWait(600)}).then(function(){var n=ph.querySelector(".ts-message--system");out.system=dsSigns(n,n&&n.querySelector(".ts-message__text"));
     LAB.phone.net=null;ui.net={state:null,shown:"",at:0,sent:0};netPaint();
     var c=out.chrome,t=out.content,y=out.system;out.scores=c&&t&&y?{chrome_content:dsDiff(c,t),chrome_system:dsDiff(c,y),content_system:dsDiff(t,y)}:null;return out})}
-var DS_LOOKS=[["premium","light"],["premium","dark"],["playful","light"],["playful","dark"]];
+var DS_LOOKS=[["premium","light"],["premium","dark"],["playful","light"],["playful","dark"]];   /* [Theme, mode] */
 /* the first flow's steps (ds_flow, the contrast walk): each puts the phone in its state; the last ones add what the flow passes by (the
    offline notice over the labels, the card's sheet at Full with its bar) */
 var DS_FLOW_STEPS=[["start",function(){startShow(null,true)}],["hello",function(){gdPagesPreview("pg_hello")}],["choose",function(){D.app.onboarding.askAudience="start";gdPagesPreview("pg_choose")}],
@@ -113,11 +113,11 @@ AGSCENES.push({id:"ds_components",where:"wall",label:"Design system · the three
   q:T("nothing: measures the search, On tap and the offline notice in each look","nada: mede a pesquisa, o toque e o aviso offline em cada aspeto"),
   expect:T("In every look the chrome is glass or plain, sans, a pill; the content serif or rounded, an arch or drawn; the notice an ink plate, sans, straight: every two at least 2 apart.","Em cada aspeto o cromado é vidro, sans, pílula; o conteúdo serifado ou arredondado, arco ou desenhado; o aviso uma placa escura, sans, reta: cada par difere em pelo menos 2."),
   setup:function(){},
-  act:function(){var keep={style:P.profile.style,mode:P.profile.mode},res={},i=0,
-      step=function(){if(i>=DS_LOOKS.length){P.profile.style=keep.style;P.profile.mode=keep.mode;emit("profileChanged","ds");renderAll(false);
+  act:function(){var keep={theme:P.profile.theme,mode:P.profile.mode},res={},i=0,
+      step=function(){if(i>=DS_LOOKS.length){P.profile.theme=keep.theme;P.profile.mode=keep.mode;emit("profileChanged","ds");renderAll(false);
           var bad=Object.keys(res).filter(function(k){var s=res[k].scores;return!s||s.chrome_content<2||s.chrome_system<2||s.content_system<2});
           return[!bad.length,bad.length?"the families are too alike in "+bad.join(", "):"every two families apart in at least 2, in the four looks",res]}
-        var l=DS_LOOKS[i++];P.profile.style=l[0];P.profile.mode=l[1];emit("profileChanged","ds");renderAll(false);
+        var l=DS_LOOKS[i++];P.profile.theme=l[0];P.profile.mode=l[1];emit("profileChanged","ds");renderAll(false);
         return dsFamilies().then(function(o){res[l.join(" ")]=o;return step()})};
     return gsWait(200).then(step)}});
 AGSCENES.push({id:"ds_flow",where:"wall",label:"Design system · the first flow in the current look: Start, Hello, Who's exploring, consent, the AR labels and pointers, On tap, the card",
@@ -151,7 +151,7 @@ AGSCENES.push({id:"ds_sun",where:"wall",label:"Design system · the wall outdoor
       LAB.camLight=vals[i++];camLightPaint();return gsWait(600).then(function(){seen.push({light:LAB.camLight,state:sunNow(),cls:ph.classList.contains("ts-sun-bright")});return step()})};
     return gsWait(400).then(step)}});
 /* the approval sheet's rows: each value marked with the sheet's approval (or awaiting, L1c's own), its value in the four looks */
-function dsApprovalRows(){var mark=/L1c approval sheet/,rows=[],seen={},R=DS_LOOKS.map(function(l){return themeResolve(l[1],Object.assign({},themePicks(),{style:l[0]}))}),
+function dsApprovalRows(){var mark=/L1c approval sheet/,rows=[],seen={},R=DS_LOOKS.map(function(l){return themeResolve(l[1],Object.assign({},themePicks(),{style:themeStyleOf(l[0])}))}),
     put=function(t,where,state){if(seen[t.name+state])return;seen[t.name+state]=1;rows.push({name:t.name,where:where,state:state,values:R.map(function(r){return String(r[t.name]===undefined?t.value:r[t.name])})})},
     walk=function(set,where){if(!set)return;THEME_KINDS.forEach(function(k){(set[k]||[]).forEach(function(t){if(mark.test(String(t.proposed)))put(t,where,"approved");else if(t.awaiting&&/L1c/.test(t.note||""))put(t,where,"awaiting")})})};
   walk(D.theme.shared,"theme");walk(D.theme.card,"card");D.theme.modes.forEach(function(m){walk(m.tokens,"theme · "+m.key)});
@@ -167,8 +167,8 @@ AGSCENES.push({id:"ds_approve",where:"wall",label:"Design system · the approval
 AGSCENES.push({id:"ds_frameguard",where:"wall",label:"Design system · the frame guard (1.2.5): a slow phone faked (frames of 50 ms), the loops step down, least important first; fast again, they come back",
   q:T("nothing: opens the Balloon bunch (its bob), fakes 50 ms frames until On tap's idle drops to Calm, then 16 ms frames until all come back","nada: abre os balões (a oscilar), finge imagens de 50 ms até a oscilação passar a Calma, e depois 16 ms até tudo voltar"),
   expect:T("Every 2 s over budget one loop steps down: Wall Life first, then the markers, then On tap's bob (half its travel); 10 s under budget and every loop is back.","A cada 2 s acima do orçamento um ciclo desce: primeiro a vida da parede, depois os marcadores, depois a oscilação do toque (metade); 10 s abaixo e tudo volta."),
-  setup:function(){otsSetup();P.profile.style="playful";emit("profileChanged","style");otsCell("D.app.onTap.recipe","balloon");appTapDemo(0)},
+  setup:function(){otsSetup();P.profile.theme="playful";emit("profileChanged","theme");otsCell("D.app.onTap.recipe","balloon");appTapDemo(0)},
   act:function(){var d={steps:[]},t0=Date.now();LAB.frameMs=50;effectGuardTick();
     return twUntil(function(){d.steps.push(EFFECT_GUARD.steps);return EFFECT_GUARD.steps>=3},9000).then(function(r){d.slow=ui.tap&&ui.tap.idle&&ui.tap.idle.form;d.slowS=Math.round((Date.now()-t0)/100)/10;LAB.frameMs=16;t0=Date.now();
       return twUntil(function(){return EFFECT_GUARD.steps===0},12000)}).then(function(r){d.back=ui.tap&&ui.tap.idle&&ui.tap.idle.form;d.backS=Math.round((Date.now()-t0)/100)/10;LAB.frameMs=null;
-      var ok=d.slow==="calm"&&d.back==="full";P.profile.style="premium";emit("profileChanged","style");return otsEnd([ok,"50 ms frames: 3 steps in "+d.slowS+" s, the bob "+d.slow+"; 16 ms frames: back in "+d.backS+" s, the bob "+d.back,d])})}});
+      var ok=d.slow==="calm"&&d.back==="full";P.profile.theme="premium";emit("profileChanged","theme");return otsEnd([ok,"50 ms frames: 3 steps in "+d.slowS+" s, the bob "+d.slow+"; 16 ms frames: back in "+d.backS+" s, the bob "+d.back,d])})}});

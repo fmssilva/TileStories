@@ -12,7 +12,7 @@
    ED_TABS: {id, cls (the button's colour class), help (its (i): what the tab's old intro said that the line does not), src (the tab's own
    document), head / tail (parts drawn above / under the nodes), first (nodes drawn before the others: a node that borrows rows from
    another's parts), after (the pipe its joiners fill once placed)}; label and line come from the index.
-   ED_NODES: {id (the index's lab.node), tab, fo (a foldout of today kept as the node, so its open state, word owner and tests hold; else
+   ED_NODES: {id (the index's lab.node), tab, tabs (a node drawn as tabs: the ED_LISTS id of its tabs and panes; a child's pane names its tab), fo (a foldout of today kept as the node, so its open state, word owner and tests hold; else
    "n:<id>"), parent (a node inside a node), list, items and counts (a list node, Places' three and Experiences' Routes: its heading's
    name, the edList id of its items, the module's: each item a level-2 line, the one being edited holding the node's parts; the words of
    its count, one and many)}; num, title, sub, block, todo and planned (a node with no part drawn here: its milestone) come from the index.
@@ -40,9 +40,11 @@ var ED_TABS=[
   {id:"publish",cls:"pub",src:null}];
 var ED_NODES=[
   {id:"1.1",tab:"app",fo:"ap:prof"},
-  {id:"1.2",tab:"app"},
-  {id:"1.2.1",tab:"app",parent:"1.2"},{id:"1.2.2",tab:"app",parent:"1.2"},{id:"1.2.3",tab:"app",parent:"1.2"},
-  {id:"1.2.4",tab:"app",parent:"1.2"},{id:"1.2.5",tab:"app",parent:"1.2"},{id:"1.2.6",tab:"app",parent:"1.2"},
+  /* 1.2 Styles (V7a): a tab per style (the scope bar's Theme using it), then Materials and Effects; pane: the tab a child shows in */
+  {id:"1.2",tab:"app",tabs:"app:styles"},
+  {id:"1.2.1",tab:"app",parent:"1.2",pane:"style"},{id:"1.2.3",tab:"app",parent:"1.2",pane:"style"},{id:"1.2.4",tab:"app",parent:"1.2",pane:"style"},
+  {id:"1.2.7",tab:"app",parent:"1.2",pane:"style"},{id:"1.2.8",tab:"app",parent:"1.2",pane:"style"},{id:"1.2.9",tab:"app",parent:"1.2",pane:"style"},
+  {id:"1.2.10",tab:"app",parent:"1.2",pane:"materials"},{id:"1.2.5",tab:"app",parent:"1.2",pane:"effects"},{id:"1.2.6",tab:"app",parent:"1.2"},
   {id:"1.3",tab:"app"},
   {id:"1.3.1",tab:"app",parent:"1.3"},{id:"1.3.2",tab:"app",parent:"1.3"},{id:"1.3.3",tab:"app",parent:"1.3"},
   {id:"1.3.4",tab:"app",parent:"1.3"},{id:"1.3.6",tab:"app",parent:"1.3"},{id:"1.3.7",tab:"app",parent:"1.3",fo:"g:10"},
@@ -85,10 +87,12 @@ ED_NODES.forEach(function(n){var x=ED_INDEX.nodes[n.id];if(!x){n.title=n.id;cons
   n.num=x.n;n.title=x.name;n.sub=x.sub;n.block=x.block;n.shown=x.shown;n.todo=x.todo;n.scope=x.scope;if(!x.drawn&&ED_LAB_VIEWS.indexOf(n.id)<0)n.planned=x.block});
 var ED_PLAN={
   "1.1":[{all:"ap:prof"}],
-  "1.2.1":[{fo:"ap:look"},{fo:"ap:depth"}],
-  "1.2.2":[{fo:"ap:tok"},{fo:"ap:adds"}],
-  "1.2.3":[{fo:"ap:fonts"},{fo:"ap:type"},{fo:"ap:icons"},{fo:"ap:frames"},{fo:"ap:surf"}],
+  "1.2.1":[{fo:"ap:look"},{fo:"ap:tok"},{fo:"ap:adds"}],
+  "1.2.3":[{fo:"ap:fonts"},{fo:"ap:type"},{fo:"ap:icons"},{fo:"ap:frames"}],
   "1.2.4":[{fo:"ap:comp"}],
+  "1.2.7":[{fo:"ap:panels"}],
+  "1.2.9":[{fo:"ap:fxdef"}],
+  "1.2.10":[{fo:"ap:mat"},{fo:"ap:surf"}],
   "1.2.5":[{fo:"ap:motion"},{ref:"D.app.cues.haptics",to:"1.4",label:"The cues: every one, its sound, its haptic and their channels",at:"ap:uicues"}],
   "1.2.6":[{fo:"ap:free"}],
   "1.3.1":[{part:"ap:acts"}],

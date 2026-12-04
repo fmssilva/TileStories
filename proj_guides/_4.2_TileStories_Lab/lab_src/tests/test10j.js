@@ -33,7 +33,7 @@ const url = labUrl('#probe');
     console.log('MUTATION: the bar writes P.vis, Settings\' Fun is lost, Forget keeps the profile, the hero\'s button on one line with no room');
   }
   const reset = 'if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdStop("test");closeOverlays();LAB.previewBar=false;LAB.noCamera=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.profile.lang="en";' +
-    'P.profile=profileDefaults();P.profile.asked=true;P.profile.motion="reduced";D.wall.theme={};Object.assign(D.app.theme,{mode:"light",style:"premium"});SCOPE_KNOB_SLOTS.forEach(function(k){D.app.theme[k]=scopeFull("D.app.theme."+k,function(c){return themeStyleOwn(c.style,k)})});applyTokens();' +
+    'P.profile=profileDefaults();P.profile.asked=true;P.profile.motion="reduced";D.wall.theme={};Object.assign(D.app.theme,{mode:"light",theme:"premium"});SCOPE_KNOB_SLOTS.forEach(function(k){D.app.theme[k]=scopeFull("D.app.theme."+k,function(c){return themeOwn(c.theme,k)})});applyTokens();' +
     'pointOpen("painting");goScreen("main",{stop:"half",reset:true});ui.tab="app";ui.level=1;ui.op={};emit("profileChanged","test");renderAll(false);""';
   await R(reset); await W(400);
   const cls = () => R('[].slice.call(ph.classList).filter(function(c){return/^ts-/.test(c)}).join(" ")');
@@ -41,9 +41,9 @@ const url = labUrl('#probe');
   const u0 = await undoN(), c0 = await cls();
   // ---------- [bar] ----------
   const titleFace = () => R('var t=[].slice.call(ph.querySelectorAll(".hero *")).filter(function(x){return[].some.call(x.childNodes,function(n){return n.nodeType===3&&/Ribeira Palace/.test(n.textContent)})})[0];t?getComputedStyle(t).fontFamily:""');
-  await bar(p, 'style', 'playful');
+  await bar(p, 'theme', 'playful');
   const cl = await cls(), face = await titleFace();
-  ok('[bar] Look › Playful (a real click): P.profile.style, the phone\'s ts-style-playful and its picks (cobalt, round), the rounded titles (Fredoka)', (await R('P.profile.style')) === 'playful' && /ts-style-playful/.test(cl) && /ts-accent-cobalt/.test(cl) && /Fredoka/.test(face), { cl, face });
+  ok('[bar] Look › Playful (a real click): P.profile.theme, the phone\'s ts-style-balloons and its picks (cobalt, round), the rounded titles (Fredoka)', (await R('P.profile.theme')) === 'playful' && /ts-style-balloons/.test(cl) && /ts-accent-cobalt/.test(cl) && /Fredoka/.test(face), { cl, face });
   await bar(p, 'mode', 'dark');
   const sheet = await R('getComputedStyle(ph).getPropertyValue("--ts-sheet-open").trim()');
   ok('[bar] Mode › Dark: ts-mode-dark, and the phone\'s sheet is Playful\'s dark navy #182050 (W\'s, call 10)', (await R('P.profile.mode')) === 'dark' && /ts-mode-dark/.test(await cls()) && /rgb\(24, 32, 80\)/.test(sheet), sheet);
@@ -75,7 +75,7 @@ const url = labUrl('#probe');
   const prof = await R('JSON.stringify(P.profile)'), pressed = JSON.stringify(await barPressed(p));
   ok('[same] Settings › Fun, Deep, L, Dark (real taps): the same P.profile fields, and the bar shows them pressed', /"audience":"fun"/.test(prof) && /"length":"deep"/.test(prof) && /"text":"l"/.test(prof) && /"mode":"dark"/.test(prof) &&
     ['audience|fun', 'length|deep', 'text|l', 'mode|dark'].every(x => pressed.indexOf(x) >= 0), { prof, pressed });
-  await bar(p, 'style', 'premium');
+  await bar(p, 'theme', 'premium');
   ok('[same] the bar\'s Premium shows pressed in Settings (one field, two controls)', (await R('(ph.querySelector(\'[data-prof="style|premium"]\')||{}).getAttribute&&ph.querySelector(\'[data-prof="style|premium"]\').getAttribute("aria-checked")')) === 'true');
 
   // ---------- [forget] ----------
@@ -84,7 +84,7 @@ const url = labUrl('#probe');
   await tap('#ed [data-forget]');
   const pf = await R('JSON.stringify(P.profile)'), pd = await R('JSON.stringify(profileDefaults())'), dAfter = await R(dOf);
   ok('[forget] Forget (a real click): every P.profile field back to a new visitor\'s, and D unchanged (D.guidance included: an audience\'s Guidance preset is read, never written)',pf === pd && dAfter === dBefore, { pf });
-  ok('[forget] ...the phone back on the defaults\' classes (Premium, light, text M)', /ts-style-premium/.test(await cls()) && /ts-mode-light/.test(await cls()) && /ts-text-m\b/.test(await cls()), await cls());
+  ok('[forget] ...the phone back on the defaults\' classes (Premium, light, text M)', /ts-style-glass/.test(await cls()) && /ts-mode-light/.test(await cls()) && /ts-text-m\b/.test(await cls()), await cls());
 
   // ---------- [xl] measured ----------
   const measure = `(function(root){var vis=function(e){var s=getComputedStyle(e);return s.display!=="none"&&s.visibility!=="hidden"&&+s.opacity>0.05},clip=[],texts=[];
@@ -103,7 +103,7 @@ const url = labUrl('#probe');
       var w=Math.min(a.r.right,b.r.right)-Math.max(a.r.left,b.r.left),h=Math.min(a.r.bottom,b.r.bottom)-Math.max(a.r.top,b.r.top);if(w>2&&h>2)over.push(a.e.textContent.trim().slice(0,18)+" / "+b.e.textContent.trim().slice(0,18))}
     return JSON.stringify({clip:clip.slice(0,8),over:over.slice(0,8),n:texts.length})})`;
   for (const look of ['premium', 'playful']) {
-    await R(reset); await R(`P.profile.text="xl";P.profile.style="${look}";emit("profileChanged","text");goScreen("main",{stop:"full",reset:true});renderAll(false);""`); await W(500);
+    await R(reset); await R(`P.profile.text="xl";P.profile.theme="${look}";emit("profileChanged","text");goScreen("main",{stop:"full",reset:true});renderAll(false);""`); await W(500);
     const g = await R('var a=ph.querySelector(".hero .gstart"),l=document.querySelector(".ts-locate");if(!a||!l)"none";else{var r=a.getBoundingClientRect(),q=l.getBoundingClientRect();JSON.stringify({btn:[r.left,r.right,r.top,r.bottom].map(Math.round),pin:[q.left,q.right,q.top,q.bottom].map(Math.round),gap:Math.round(q.left-r.right)})}');
     const gj = g === 'none' ? null : JSON.parse(g);
     ok(`[xl] ${look}: the hero's start button clear of the Locate pin (the pin's column kept)`, !!gj && (gj.gap >= 4 || gj.pin[3] <= gj.btn[2] || gj.pin[2] >= gj.btn[3]), g);

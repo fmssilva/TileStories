@@ -23,7 +23,7 @@
 .ts-seg--selected-fill .ts-seg__item--on{background:var(--ts-accent);color:var(--ts-on-accent);box-shadow:none}
 .ts-motion-reduced .ts-seg__item{transition:background-color var(--ts-duration-fade) linear,color var(--ts-duration-fade) linear}
 /* Playful: the track on the input frame */
-.ts-style-playful .ts-seg{border-style:solid;border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-input-up)}
+.ts-style-balloons .ts-seg{border-style:solid;border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-input-up)}
 
 /* ----- Switch ----- */
 .ts-switch{position:relative;box-sizing:border-box;flex:none;width:var(--ts-switch-width);height:var(--ts-switch-height);padding:0;border:var(--ts-outline-width) solid var(--ts-outline);

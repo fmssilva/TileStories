@@ -18,7 +18,7 @@
 function pSkin(){return themeMode()!=="dark"?"light":compOptFor("panel","light",{lit:true})==="aurora"?"aurora":"dark"}
 on("dock.cls",function(c){return c+" sk-"+pSkin()});
 on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
-  addRows(d,"s7cap",edRefRow("The panels in dark mode","@D.app.components.panel.light","1.2","ap:c:panel"));
+  addRows(d,"s7cap",edRefRow("The panels in dark mode","@D.app.components.panel.light","1.2.7","ap:c:panel"));
   return d.innerHTML});
 /* the phone's signature (the self-test): the dock's surface as the visitor sees it in dark mode, where the option dresses it */
 on("modelSig.sig",function(h){return sigWant(/D\.app\.components\.panel\.light/)?h+'#skin:'+compOptFor("panel","light",{lit:true}):h});

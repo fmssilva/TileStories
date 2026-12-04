@@ -35,7 +35,7 @@ function placeCats(p){if(!p)return[];var out=[];[p.category].concat((p.also||[])
    picks one */
 var OUTLINE_LINES=[{key:"full",name:"Full line",dash:[]},{key:"dashed",name:"Dashed",dash:[7,4]},{key:"short",name:"Short dashes",dash:[2.5,3.5]},{key:"dotted",name:"Dotted",dash:[0.1,3.2]},
   {key:"broken",name:"Faint and broken",dash:[5,5,1.5,8],faint:true}];
-/* the condition's colour roles (the theme's status roles, App › 1.2 Theme and mode; Unity's ThemeAsset --ts-status-0..4 and the proposed
+/* the condition's colour roles (the theme's status roles, App › 1.2 Styles › Tokens; Unity's ThemeAsset --ts-status-0..4 and the proposed
    deep red --ts-status-5): a calm scale from green to deep red, the grey for a step that should read as neutral. A step names one; the
    marker's badge disc and the card's Status badge take it, its symbol in --ts-on-status. A fixed catalogue of roles, never a literal */
 var CONDITION_COLOURS=[{key:"--ts-status-0",name:"Green"},{key:"--ts-status-1",name:"Olive"},{key:"--ts-status-2",name:"Orange"},{key:"--ts-status-3",name:"Red"},{key:"--ts-status-5",name:"Deep red"},{key:"--ts-status-4",name:"Grey"}];

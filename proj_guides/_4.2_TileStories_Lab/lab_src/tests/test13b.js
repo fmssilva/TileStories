@@ -114,7 +114,7 @@ const { chromium, labUrl } = require('./pw');
   ok('[floor] 24 minutes on the clock, then the stop\'s end: every stop keeps its blocks, nothing dropped, no drop offer; no floor nor time-left fit (call 143 a, h)',
     JSON.stringify(fl[0]) === JSON.stringify(k0) && fl[0].every(x => x.length > 0) && fl[1] >= 3 && !fl[2] && fl[3] === 'undefined' && fl[4] === 'undefined' && fl[5] >= 24, { k0, fl });
 
-  await R('ui.wstOpen=false;setProfile("style","premium");renderAll(true);""');
+  await R('ui.wstOpen=false;setProfile("theme","premium");renderAll(true);""');
   const dl = await J('(function(){var t=rtBackLine("ribeira_palace"),L0=tpLines(t);return L0.ws.slice(L0.ls[0].a,L0.ls[0].b+1).join(" ")})()');
   ok('[marks] a line of several sentences (the welcome back) breaks its first teleprompter line at a whole sentence, never a loose comma ("' + dl + '"; the drop offer retired, call 143 h)', /[.!?]$/.test(dl), dl);
   } catch (e) { ok('the run finished: ' + e.message, false) }

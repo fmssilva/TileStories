@@ -10,7 +10,7 @@ var KIT_SPEEDS=[1,1.25,1.5,0.75];
 
 /* ----- Chip: 32 pt in a 48 pt target, 15 pt words ----- */
 componentDef("chip",{name:"Chip",family:"chips",cls:"ts-chip",unity:"ChipView (new): a Toggle (filter) or a Button (suggestion); facet-chip and card-audio__chip folded in",
-  options:[{key:"selected",label:"Selected",values:["tint","fill"],labels:["Tint","Fill"],def:{premium:"tint",playful:"fill"},varies:"design",
+  options:[{key:"selected",label:"Selected",values:["tint","fill"],labels:["Tint","Fill"],def:{glass:"tint",balloons:"fill"},varies:"design",
      help:"How a selected filter chip shows it. Tint: an accent wash and ring (quiet: the main button stays the one accent fill in view, rule D5). Fill: the accent fill. Always bold too, never colour alone. A look may pick its own (Playful: Fill)."},
     {key:"check",label:"✓ when selected",values:["on","off"],labels:["On","Off"],def:"on",help:"A ✓ before the words of a selected filter chip: the state told by a shape as well as a colour."}],
   props:[["kind","filter / suggestion (F5)"],["value","a value after the words (F6: Speed 1.25×)"],["dot","a section's dot: shown where the chips mix sections (search, filters); a page's chips hide it, the ✓ alone marks the chosen one (call 25 G13: the use's Section dot)"],["icon","an icon before the words"],["selected","a filter's state"],["surface","over-media: on a picture (F29)"]],

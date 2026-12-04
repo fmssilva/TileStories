@@ -36,7 +36,7 @@ const { chromium, labUrl } = require('./pw');
   const R = src => p.evaluate(s => LAB.run(s), src), W = ms => p.waitForTimeout(ms), J = src => R('Promise.resolve(' + src + ').then(function(v){return JSON.stringify(v===undefined?null:v)})').then(JSON.parse);
   await p.goto(labUrl('#probe', {})); await p.waitForFunction(() => window.LAB && window.LAB.run, null, { timeout: 90000 }); await W(1500);
   const base = 'if(G.gd){G.gd.manual=true;if(G.gd.cur)gdStop("t15nb")}P.guide.mute=true;P.introSeen=true;P.profile.asked=true;var ob=ph.querySelector(".onb");if(ob)ob.remove();ui.fbx.consent=false;fbConsentDraw();D.app.welcome.on=false;D.wall.routeRules.ambient.on=false;setWall("lisbon");setProfile("lang","en");P.profile.audience="expert";P.profile.motion="phone";P.profile.text="m";twMotion("reduced");emit("profileChanged","audience");closeOverlays();tapClose();ui.camZoom=1;camTurn(0,0,0);';
-  const look = (st, md) => `P.profile.style="${st}";P.profile.mode="${md}";emit("profileChanged","style");`;
+  const look = (st, md) => `P.profile.theme="${st}";P.profile.mode="${md}";emit("profileChanged","theme");`;
   const reset = 'otsReset();';
   const scene = id => J(`Promise.resolve((function(){var s=AGSCENES.filter(function(x){return x.id==="${id}"})[0];s.setup();return s.act()})()).then(function(r){return[r[0],r[1],r[2]]})`);
   const undoN = () => J('undoCan().undo');

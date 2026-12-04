@@ -78,18 +78,18 @@ const url = labUrl('#probe');
 
   // ---------- [mark] ----------
   await open('app', { 'ap:free': true });
-  await bar(p, 'style', 'playful');
+  await bar(p, 'theme', 'playful');
   const hex = '#ed input[type="text"][data-tscol="--ts-ink-2"]';
   s0 = await steps();
   await p.fill(hex, '#3B3070'); await p.press(hex, 'Enter'); await p.press(hex, 'Tab'); await W(500);
-  const own = await R('JSON.stringify((themeModeSet(themeOption("style","playful"),"light").colours||[]).filter(function(t){return t.name==="--ts-ink-2"}).map(function(t){return t.value}))');
+  const own = await R('JSON.stringify((themeModeSet(themeStyle("balloons"),"light").colours||[]).filter(function(t){return t.name==="--ts-ink-2"}).map(function(t){return t.value}))');
   const prem = await R('themeModeSet(D.theme,"light").colours.filter(function(t){return t.name==="--ts-ink-2"})[0].value');
   const mark = await R('var r=ed.querySelector(\'[data-tscol="--ts-ink-2"]\').closest(".row");r&&r.classList.contains("own")&&!!r.querySelector(".sct.own[data-tsreset]")&&getComputedStyle(r.querySelector("label")).fontWeight>=700');
   ok('[mark] Free colours, the bar on Playful (not the visitor\'s default: no view only, call 36 d): Ink-2 typed saves into Playful\'s light set (Premium\'s kept), the row marked (bold, the blue bar, ↺), one step', own === '["#3B3070"]' && prem !== '#3B3070' && mark && (await steps()) === s0 + 1, { own, prem, mark, steps: await steps() - s0 });
   s0 = await steps(); await tap('#ed [data-tsreset="--ts-ink-2"]');
-  const gone = await R('(themeModeSet(themeOption("style","playful"),"light").colours||[]).some(function(t){return t.name==="--ts-ink-2"})'), nomark = await R('!ed.querySelector(\'[data-tscol="--ts-ink-2"]\').closest(".row").classList.contains("own")');
+  const gone = await R('(themeModeSet(themeStyle("balloons"),"light").colours||[]).some(function(t){return t.name==="--ts-ink-2"})'), nomark = await R('!ed.querySelector(\'[data-tscol="--ts-ink-2"]\').closest(".row").classList.contains("own")');
   ok('[mark] ...↺: Playful\'s own value gone (Premium\'s shows), no mark, one step', gone === false && nomark && (await steps()) === s0 + 1, { gone, nomark, steps: await steps() - s0 });
-  await undo(); ok('[mark] ...Undo: the look\'s own value back', (await R('(themeModeSet(themeOption("style","playful"),"light").colours||[]).some(function(t){return t.name==="--ts-ink-2"})')) === true);
+  await undo(); ok('[mark] ...Undo: the look\'s own value back', (await R('(themeModeSet(themeStyle("balloons"),"light").colours||[]).some(function(t){return t.name==="--ts-ink-2"})')) === true);
   await undo(); await R('P.profile=profileDefaults();P.profile.asked=true;emit("profileChanged","test");renderAll(true);""');
 
   // ---------- [check] ----------

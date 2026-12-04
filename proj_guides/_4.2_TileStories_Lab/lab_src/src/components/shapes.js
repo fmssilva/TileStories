@@ -1,9 +1,9 @@
-/* The shape primitives (round L1b; App › 1.2.3 Primitives › Playful frames and Shapes; R1 §2.1, R2 §4): two drawings every content part
+/* The shape primitives (round L1b; App › 1.2.3 Elements › Playful frames and Shapes; R1 §2.1, R2 §4): two drawings every content part
    of the wall and the entry pages asks for by class, measured on its own size (compFit: they redraw when the part's size or the look
    changes, never per frame).
-   - .ts-shape: the content motif (1.2.1 Shape motif: Arch · Scallop · Cartouche · Soft), the part clipped to it. Unity: the URP UI
+   - .ts-shape: the content motif (1.2.1 Tokens › Shape motif: Arch · Scallop · Cartouche · Soft), the part clipped to it. Unity: the URP UI
      Shader Graph material TsMaskedImage (an analytic SDF: _Motif, _ArchRise, the radius), the Lab's clip a path on the element.
-   - .ts-drawn: Playful's hand-drawn frame (1.2.1 Wobble: Neat · Sketchy · Doodle), drawn in code along the whole edge from a seed, so a
+   - .ts-drawn: Playful's hand-drawn frame (1.2.1 Tokens › Line style: Clean · Sketchy · Doodle), drawn in code along the whole edge from a seed, so a
      long panel wobbles as much as a short one (a 9-slice flattens its edges): a hard shadow in the same wobble, the face with its ink
      line, a dashed inner stitch (the part's ts-drawn--stitch). Three seeds cycle (data-seed, else its place among its siblings), so
      neighbours differ. A bubble's tail (data-tail "side:pos", round L1c, R2 check 6) is part of the same outline: the body inset by
@@ -45,7 +45,7 @@ function shapesFit(root){if(!root||!root.querySelectorAll)return;
     /* Lab: the clip on the element (Unity: TsMaskedImage's SDF on the picture) */
     el.style.clipPath='path("'+shapePath(w,h,m,rise,r)+'")'});
   root.querySelectorAll(".ts-drawn").forEach(function(el,i){var w=el.offsetWidth,h=el.offsetHeight;if(!w||!h)return;var cs=getComputedStyle(el),amp=parseFloat(shapeTok(cs,"--ts-wobble"))||0,
-      play=!!(el.closest&&el.closest(".ts-style-playful"));
+      play=!!(el.closest&&el.closest(".ts-style-balloons"));
     if(!play||amp<=0){if(el.dataset.drawnk){el.dataset.drawnk="";el.style.backgroundImage="";el.classList.remove("ts-drawn--on")}return}
     var seed=el.dataset.seed!=null?+el.dataset.seed:Array.prototype.indexOf.call(el.parentNode?el.parentNode.children:[],el),
       face=shapeTok(cs,"--ts-drawn-face")||shapeTok(cs,"--ts-app-glass"),ink=shapeTok(cs,"--ts-outline"),sh=shapeTok(cs,"--ts-shadow-hard"),lw=parseFloat(shapeTok(cs,"--ts-outline-width"))||2,

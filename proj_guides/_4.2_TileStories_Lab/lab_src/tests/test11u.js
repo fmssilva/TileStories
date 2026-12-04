@@ -54,14 +54,14 @@ const fs = require('fs'), path = require('path');
   // ---------- [varies] a design option ----------
   const CS = 'D.app.components.chip.selected', CSB = '#ed [data-set="@' + CS + '"]';
   await R(CS.replace(/^/, '') + '=scopeFull("' + CS + '","tint");""');
-  await bar(p, 'style', 'premium'); await bar(p, 'mode', 'light'); await open(CS);
+  await bar(p, 'theme', 'premium'); await bar(p, 'mode', 'light'); await open(CS);
   const m0 = await markOf(CSB);
   ok('[varies] App › 1.2 › Chip › Selected with every cell Tint: no mark', m0 === null, m0);
-  await bar(p, 'style', 'playful'); await tap(CSB + '[data-v="fill"]');
+  await bar(p, 'theme', 'playful'); await tap(CSB + '[data-v="fill"]');
   const c1 = await R('JSON.stringify(getPath("' + CS + '"))').then(JSON.parse), mP = await markOf(CSB);
-  await bar(p, 'style', 'premium');
+  await bar(p, 'theme', 'premium');
   const m1 = await markOf(CSB);
-  ok('[varies] Fill clicked on Playful · Light (the bar) writes that cell only, and the row is marked "varies" there and back on Premium', c1['style:playful|mode:light'] === 'fill' && c1['style:premium|mode:light'] === 'tint' &&
+  ok('[varies] Fill clicked on Playful · Light (the bar) writes that cell only, and the row is marked "varies" there and back on Premium', c1['theme:playful|mode:light'] === 'fill' && c1['theme:premium|mode:light'] === 'tint' &&
     !!mP && !!m1 && m1[0] === 'varies', { c1, mP, m1 });
   ok('[varies] passive (a span, no button), its own look (.rvaries, not the scope slot\'s .sct); the tooltip names the options and both values in the row\'s words',
     !!m1 && m1[2] === 'SPAN' && !m1[3] && /\brvaries\b/.test(m1[4]) && !/\bsct\b/.test(m1[4]) && /^Varies by Style · Mode:/.test(m1[1]) && /Premium · Light: Tint/.test(m1[1]) && /Playful · Light: Fill/.test(m1[1]) && /Playful · Dark: Tint/.test(m1[1]), m1);
