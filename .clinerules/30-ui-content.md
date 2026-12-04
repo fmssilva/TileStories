@@ -47,6 +47,7 @@ Shared. Invariants of every screen. Concrete rules: POI Editor → `_5.1` §0 (s
 - **System status always visible** (e.g. the AR status dot; the guide's ring on the AI button).
 - Discoverable: each gesture has a visible twin; first-time hints once.
 - One way to do each thing: no duplicate controls or second homes.
+- One visual code, one meaning: e.g. a marker's outline = its category, never reused for selection (selection = lift, scale, glow or a halo outside it).
 
 ### 3.5 Layers over pictures (glass) and contrast
 - Contrast = the text or icon against the final pixels right behind it (picture + every layer composited); the layers need no contrast between themselves.
