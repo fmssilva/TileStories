@@ -990,7 +990,7 @@ The wall's default picks are design cells (Style · Mode).
 | Through time | decided | `D.wall.timeMarkers` | `mk:time` | One mode per wall: Before it was built (Hide · Ghost · Always shown); Once it is gone (Hollow · Faded); Its year by the name (Short "–year" · Full "until 1755" · On focus). *Note: This wall's example: until 1755.* |
 | A region look's media fill | later · M3 |  | `mk:looks` | Fit, opacity, plays. *Note: Designed in L3.* |
 | The wall's default label pick | decided | `markers.json › default_label_look` | `mk:looks` | Beside the marker picks; the tag on tap is 2.7's Recipe. *effect: unproven in the Lab.* *Note: No Lab key (the Lab never drew it): the Unity field its block names.* |
-| Symbols | Unity-only · M3 |  | `mk:looks` | The wall's symbol set and the outline ring sprites (MarkerAssets/), a one-POI symbol (Used by 1), the framework's symbols read only. |
+| Symbols | Unity-only · M3b |  | `mk:looks` | The wall's symbol set and the outline ring sprites (MarkerAssets/), a one-POI symbol (Used by 1), the framework's symbols read only. |
 | Markers by the visit's interest | decided | `D.wall.topicRank` | `mk:rank` | On · Off: while an interest route plays or a search filter is on, its places' markers grow (1.3x) and the rest shrink (0.8x). *Note: The Lab's label says "topic" (P6).* |
 
 #### 2.5 · Orientation · LOD · Zoom · Displacement [D]
@@ -2551,7 +2551,7 @@ Each TODO line of the Lab's `tree.js` with the round it named (rounds that will 
 | 2.3 | The tag looks, one family: label, chip, card, immersive, panel | P4 | global.labels-and-tags.the-tag-looks |
 | 2.4 | A region look's media fill: fit, opacity, plays | P5 | 2.4 › A region look's media fill (later · M3) |
 | 2.4 | The wall's default label and tag picks | P4 | 2.4 › The wall's default label pick (decided) |
-| 2.4 | Symbols: the wall's set and the outline ring sprites | P4 | 2.4 › Symbols (Unity-only · M3) |
+| 2.4 | Symbols: the wall's set and the outline ring sprites | P4 | 2.4 › Symbols (Unity-only · M3b) |
 | 1.3.7 | Voice indicator | P4 | 1.3.7 › Voice indicator (later · M10) |
 | 1.3.7 | Minimap: size, projection, bounds | P4 | 1.3.7 › Minimap: size, projection, bounds (later · M10) |
 | 2.7 | The simulated alignment error | P4 | retired: 2.7 Test |

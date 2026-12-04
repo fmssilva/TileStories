@@ -31,14 +31,15 @@ Why: the row holds four owners (the wall's data and markers, the AR session, On 
 
 ## Versions this block bumps (read `WallRegistrations.VersionOf` at the part's start; take the next number)
 
-Today (after M2a3 part 3, 367c390): wall 2, place 2, markers 2, card 2, card-library 2, terms 2, words 2, guide 1, app.design 1. Expected before M3b: M2a5 → wall 3, place 3.
+After M3b (99547b6): wall 3, place 3, markers 4, card 2, card-library 2, terms 2, words 2, guide 1, app.design 1 (its own record family). Rows below marked *(built)* are history; later parts take the next number.
 
 | Family | Step | Expected | What moves |
 |---|---|---|---|
-| `wall` | M3b step 2 | 3 → **4** | `card_settings.langs` → the wall's own `langs`; on-wall cue `tour_step` → `step`; `standM` → `stand_m` kept for the spot's default reach (absent in LivingRoom: the fixture pair proves it) |
-| `markers` | M3b step 4 | 2 → **3** | the two `*_resources_path` keys dropped; `CategoryStyleEntry.label`, `BadgeCategoryEntry.label`, `OutlineLevelEntry.label` → cells |
-| `markers` | M3i step 1 | 3 → **4** | `density_radius_px`, `overlap_threshold_px`, `max_displacement_px`, `leader_line_min_distance_px`, `double_tap_move_tolerance_px` → `_pt` on the reference height |
-| `place` | M3b step 4 | 3 → **4** | `POIData.name`, `.summary` → cells |
+| `wall` | M3b part 1 *(built)* | 2 → **3** | `card_settings.langs` → the wall's own `langs`; on-wall cue `tour_step` → `step`; `standM` → `stand_m` |
+| `markers` | M3b part 2 *(built)* | 2 → **3** | `CategoryStyleEntry.label`, `BadgeCategoryEntry.label`, `OutlineLevelEntry.label` → cells |
+| `markers` | M3b part 3 *(built)* | 3 → **4** | the two `*_resources_path` keys dropped (symbols by Addressables address `<wall id>/symbols/icons`, `/fonts`) |
+| `markers` | M3i step 1 | 4 → **5** | `density_radius_px`, `overlap_threshold_px`, `max_displacement_px`, `leader_line_min_distance_px`, `double_tap_move_tolerance_px` → `_pt` on the reference height |
+| `place` | M3b part 2 *(built)* | 2 → **3** | `POIData.name`, `.summary` → cells |
 | `app.ontap` (new) | M3d step 2 | **1** | `app/on-tap.json` (`OnTapSettings`) |
 | `wall-life` (new) | M3h step 1 | **1** | `wall-life.json` (`WallLifeDocument`) |
 | `zones` (new) | M3k step 1 | **1** | `zones/<id>.json` (`ZoneData`) |

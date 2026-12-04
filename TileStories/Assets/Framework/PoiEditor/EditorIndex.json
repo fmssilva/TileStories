@@ -94,7 +94,8 @@
   "M2b1",
   "M2b3",
   "M2a4",
-  "M2bE"
+  "M2bE",
+  "M3b"
  ],
  "indexParts": [
   "ap:look",
@@ -6261,7 +6262,7 @@
        "status": "Unity-only",
        "part": "mk:looks",
        "help": "The wall's symbol set and the outline ring sprites (MarkerAssets/), a one-POI symbol (Used by 1), the framework's symbols read only.",
-       "block": "M3"
+       "block": "M3b"
       },
       {
        "id": "global.markers.markers-by-the-visit-s-interest",
@@ -6799,7 +6800,7 @@
          "status": "decided",
          "to": "words.languages",
          "shows": "D.wall.langs",
-         "block": "M3",
+         "block": "M3b",
          "help": "Reference: the wall's languages and the one it opens in (8.1 Languages, their home). A new wall picks them first: every text has a box per language.",
          "part": null
         },
@@ -6811,7 +6812,7 @@
          "data": "D.wall",
          "part": "s1m",
          "help": "The wall's name (every language) and its config file.",
-         "block": "M3"
+         "block": "M3b"
         },
         {
          "id": "places.the-wall.identity-and-theme.media",
@@ -7777,7 +7778,7 @@
          "data": "pois[].name",
          "part": "pl:cats",
          "help": "In every language.",
-         "block": "M3"
+         "block": "M3b"
         },
         {
          "id": "places.a-poi.identity.what-it-is",
