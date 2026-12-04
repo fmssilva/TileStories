@@ -2,7 +2,6 @@
    pins, You and the route; the summary of the picked place; the list (text L: first). Fun's treasure map: big pins on the parchment. Every
    value a theme token. Unity: CityMapView (UI Toolkit USS from the same tokens). */
 .cs{display:flex;flex-direction:column;gap:var(--ts-space-3);min-height:100%;padding:var(--ts-space-4) var(--ts-space-3) calc(var(--ts-navbar-height) + var(--ts-space-4));background:var(--ts-bg);color:var(--ts-ink);overflow-y:auto}
-.cs-h{display:flex;align-items:center;gap:var(--ts-space-2)}
 .cs-switch{display:flex}
 .cs-map{position:relative;width:100%;border-radius:var(--ts-radius-l);overflow:hidden;line-height:0;box-shadow:var(--ts-elevation-1)}
 .cs-map img{position:absolute;inset:0;width:100%;height:100%}

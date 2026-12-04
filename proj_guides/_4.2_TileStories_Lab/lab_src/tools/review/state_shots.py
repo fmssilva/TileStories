@@ -47,7 +47,8 @@ STATES = {
     'camera_explore': 'gdPagesPreview("pg_camera");gdCamAsk();gdCamAnswer(false);gdCamOffGo();',
     'first_wall': 'D.guidance.on=true;gdPagesPreview("pg_camera");G.gd.pages.preview=false;gdCamAsk();gdCamAnswer(true);',
     # the shell
-    'search': 'goScreen("main",{stop:"closed"});renderPhone(false);var sb=ph.querySelector(".mn-top [data-act],.mn-top button,.mn-top");if(sb)sb.click();',
+    # the search open with "pa" typed, through the field as the console's scenes type (world/find-scenes.js fsType)
+    'search': 'goScreen("main",{stop:"closed"});renderPhone(false);fsType("pa");',
     'settings_end': 'goScreen("main",{stop:"closed"});openOverlay("settings");renderPhone(true);var v=ph.querySelector(".vset");if(v)v.scrollTop=v.scrollHeight;',
     'settings_mid': 'goScreen("main",{stop:"closed"});openOverlay("settings");renderPhone(true);var v=ph.querySelector(".vset");if(v)v.scrollTop=(v.scrollHeight-v.clientHeight)/2;',
     'offer': 'P.packs={full:"none",offered:false};ui.fbx.consent=false;LAB.phone.net=null;goScreen("main",{stop:"closed"});renderPhone(false);packOfferShow();',

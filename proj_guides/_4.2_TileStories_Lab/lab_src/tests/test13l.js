@@ -5,6 +5,8 @@
 // [keys]     real keys in the real field (Playwright's keyboard): Down names the first row (aria-activedescendant), Right its ♥, Enter adds
 //            it to My list and the rows stay, Escape closes the rows and the focus stays in the field, a second Escape clears it; the
 //            live region says the count once the typing pauses;
+// [redraw]   (round L-dup) "pa" typed on Main AR, then the phone redrawn (renderPhone), an Editor change (configChanged) and a profile
+//            change: the field keeps "pa", its rows and the focus; the same in Explore ("church"); another screen drawn over it closes it;
 // [rows]     at most 5 rows (4 at text L) when more match, Ask last; a Coming soon place has its badge and no ♥; nothing found: Azu's line
 //            and the Ask row; a typo: Did you mean with one row;
 // [profiles] Fun: the focused empty field shows Near you, no Recent; Expert: Recent (its empty line, then the place picked), with its ✕;
@@ -18,12 +20,12 @@
 //            leaves it out; Recent searches Off hides Recent; 3.3.1 › Keywords typed in place find the place; the passive lines;
 // [voice]    Azu says the no-result line the first time it shows, never twice in a visit; the voice registry holds the 22 search lines
 //            (P10.7b's 14, P10.7e's hint row and Show me).
-// MUTATE=1 (or a list: keys, live, list, recent, hidden, say, keywords): the keys move no mark; the live region stays silent; a ♥ writes
+// MUTATE=1 (or a list: keys, live, list, recent, hidden, say, keywords, redraw): the keys move no mark; a redraw closes the search; the live region stays silent; a ♥ writes
 //   nothing; nothing is remembered; a game's hidden ids are ignored; Azu says nothing; a keyword typed is not kept. Each turns its checks red.
 const { chromium, labUrl } = require('./pw');
 (async () => {
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined && !cond ? '  ' + JSON.stringify(info).slice(0, 900) : '')); };
-  const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? ['keys', 'live', 'list', 'recent', 'hidden', 'say', 'keywords'] : process.env.MUTATE.split(',')) : [];
+  const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? ['keys', 'live', 'list', 'recent', 'hidden', 'say', 'keywords', 'redraw'] : process.env.MUTATE.split(',')) : [];
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', args: ['--autoplay-policy=no-user-gesture-required'] });
   const p = await b.newPage({ viewport: { width: 1500, height: 1000 } });
   const errs = []; p.on('pageerror', e => errs.push(e.message));
@@ -37,7 +39,8 @@ const { chromium, labUrl } = require('./pw');
     if (MUT.includes('recent')) await R('findRemember=function(){};""');
     if (MUT.includes('hidden')) await R('findCtx=(function(f){return function(){var c=f();c.hidden=[];return c}})(findCtx);""');
     if (MUT.includes('say')) await R('findSayOnce=function(){};""');
-    if (MUT.includes('keywords')) await R('kWordSet=function(){};""'); };
+    if (MUT.includes('keywords')) await R('kWordSet=function(){};""');
+    if (MUT.includes('redraw')) await R('Object.defineProperty(ui.find,"hold",{get:function(){return 0},set:function(){}});""'); };
   await p.goto(labUrl('#probe')); await p.waitForFunction(() => window.LAB && window.LAB.run, null, { timeout: 90000 }); await W(1200);
   await R('if(G.gd){G.gd.manual=true;if(G.gd.cur)gdStop("t13l")}P.guide.mute=true;P.introSeen=true;D.wall.routeRules.ambient.on=false;setWall("lisbon");goScreen("main",{stop:"closed"});renderPhone(false);""'); await mutate();
   MUT.forEach(m => console.log('MUTATION: ' + m));
@@ -62,6 +65,18 @@ const { chromium, labUrl } = require('./pw');
   ok('[keys] real keys: "pal" -> ' + it0.join(', ') + '; the live region "' + k0.live + '"; Down names the row, Right its ♥, Enter adds it (the rows stay), Escape closes with the focus kept, a second Escape clears',
     /^1 (place|lugar)\./.test(k0.live) && it0[0] === 'place:ribeira_palace' && k1.ad === 'fd-main-0-0' && k2.ad === 'fd-main-0-1' && f3.join() === 'ribeira_palace' && k3.open && k3.ad === 'fd-main-0-1' &&
     !k4.open && k4.exp === 'false' && k4.focus && k4.val === 'pal' && k5.val === '' && k5.focus, { it0, k0, k1, k2, k3, f3, k4, k5 });
+
+  // ---------- [redraw] ----------
+  const st = () => J('(function(){var f=ph.querySelector(".fd-q");return{open:ui.find.open,focus:document.activeElement===f,val:f&&f.value,rows:ph.querySelectorAll(".fd-pop:not([hidden]) .fd-row").length}})()');
+  await fresh(); await typeIn('.mn-search .fd-q', 'pa'); const r0 = await st();
+  await R('renderPhone(false);""'); await W(250); const r1 = await st();
+  await R('emit("configChanged","t13l");""'); await W(250); const r2 = await st();
+  await R('emit("profileChanged","t13l");""'); await W(250); const r3 = await st();
+  await R('goScreen("explore");renderPhone(false);""'); await W(250); const r4 = await J('[ui.find.open,ph.classList.contains("ph--finding")]');
+  await fresh(); await R('cameraSet(false);""'); await W(500); await typeIn('.xp .fd-q', 'church'); await R('renderPhone(false);""'); await W(250); const r5 = await st(); await R('cameraSet(true);""'); await W(300);
+  const kept = r => r.open && r.focus && r.rows > 0;
+  ok('[redraw] "pa" (' + r0.rows + ' rows) kept with its rows and the focus through renderPhone, configChanged and profileChanged; Explore\'s "church" through renderPhone; another screen closes it',
+    kept(r0) && kept(r1) && kept(r2) && kept(r3) && [r1, r2, r3].every(r => r.val === 'pa') && r4[0] === false && r4[1] === false && kept(r5) && r5.val === 'church', { r0, r1, r2, r3, r4, r5 });
 
   // ---------- [rows] ----------
   await fresh(); await R('D.app.main.search.finds="all";""'); await typeIn('.mn-search .fd-q', 'r'); const rm = await J('[ui.find.res.all,ui.find.items.filter(function(i){return i.pick!=="ask"}).length,ui.find.items[ui.find.items.length-1].pick]');

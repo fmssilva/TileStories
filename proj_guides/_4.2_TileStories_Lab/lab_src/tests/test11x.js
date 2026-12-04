@@ -83,11 +83,11 @@ const { chromium, labUrl } = require('./pw');
   await home(); await W(300); await click('.mn-search .fd-q'); await p.keyboard.type('what is this'); await W(400); await click('.mn-search .fd-pop .fd-row:last-child .ts-row__text'); await W(500);
   ok('[chrome] a question no place answers goes to Ask about the view', await R('overlayOn("ask")'));
   await home(); await W(300); const nPtr = await R('ph.querySelectorAll(".mn-ptr").length');
-  // round P10.7c: the filter button opens the search on its chips (world/find.js); the filter lasts once the search closes
-  await click('[data-main="filter"]'); await W(300); const chips = await R('ph.querySelectorAll(".fd-chips [data-fdcat]").length');
+  // round P10.7c: the filter button opens the search on its chips (world/find.js), the row ending in More filters (round L-dup); the filter lasts once the search closes
+  await click('[data-fdfilter="main"]'); await W(300); const chips = await R('ph.querySelectorAll(".fd-chips [data-fdcat]").length'), more = await R('!!ph.querySelector(\'.fd-chips [data-fdsheet="open"]\')');
   await click('.fd-chips [data-fdcat="category_2"]'); await W(400); await R('var f=ph.querySelector(".fd-q");if(f)f.blur();""'); await W(400);
   const fl = await J('[ui.findFilter.cats.join(),pointersList().every(function(o){return o.p.category==="category_2"}),ph.querySelectorAll(".mn-ptr").length]');
-  ok('[chrome] the filter button opens the search on the category chips; a chip dims the others and the pointers keep only its places', chips === 7 && fl[0] === 'category_2' && fl[1] && fl[2] <= nPtr, [chips, fl, nPtr]);
+  ok('[chrome] the filter button opens the search on the category chips (then More filters); a chip dims the others and the pointers keep only its places', chips === 7 && more && fl[0] === 'category_2' && fl[1] && fl[2] <= nPtr, [chips, fl, nPtr]);
   await home(); await W(300); await click('.mn-bar [data-navsec="explore"]'); await W(400); const ex = await R('ui.view');
   await home(); await W(300); await click('.mn-bar [data-navsec="you"]'); await W(400); const se = await R('ui.view');
   ok('[chrome] the bar\'s Explore opens Explore and its You opens You (call 55 a: Explore · ✦ · You)', ex === 'explore' && se === 'you', [ex, se]);

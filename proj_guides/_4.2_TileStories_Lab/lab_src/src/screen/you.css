@@ -21,7 +21,6 @@
 .you-sec{display:flex;flex-direction:column;gap:var(--ts-space-2);margin-bottom:var(--ts-space-5)}
 .you-sec > b{margin:0 var(--ts-space-1)}
 .you .ts-row{cursor:pointer}
-.you .xp-h{align-items:center}
 /* the album: a panel per set, its tiles */
 .al-intro{margin:0 var(--ts-space-1) var(--ts-space-4);font:400 var(--ts-size-body)/1.4 var(--ts-font-body);color:var(--ts-ink-2)}
 .al .ts-panel{margin-bottom:var(--ts-space-4)}

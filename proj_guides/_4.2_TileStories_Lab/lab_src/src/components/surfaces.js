@@ -85,15 +85,22 @@ componentDef("topBar",{name:"Top bar",family:"surfaces",cls:"ts-topbar",unity:"P
   options:[{key:"title",label:"Title",values:["large","inline"],labels:["Large, then compact","Compact, centred"],def:"large",help:"Large: the page's title under the bar in the display face. Compact: the title in the bar, centred."},
     {key:"surface",label:"Surface",values:["fade","glass"],labels:["Fade","Glass band"],def:"fade",help:"What the bar sits on: a fade into the page (Unity's top fade) or the glass band (the card's top band)."}],
   props:[["lead","back / close: the round button at its start (S 36 in the 48 pt target)"],["title","its words"],["crumb","the pages above it (breadcrumb)"],["trail","close / settings / none: the round button at its end"],
-    ["form","compact: the title in the bar whatever the option (a band that names the open point)"],["surface","fade / glass (a use that has its own pick, the card's top band) / over-media (only its buttons, over a picture)"]],
-  // p: {title, crumb (html), lead ("back" | "close" | "none"), trail ("close" | "settings" | "none"), form ("compact"), surface, act: {lead, trail} (the host's data-act hooks), go: {lead} (the router's), aria: {lead, trail}}
-  html:function(p){var large=p.form!=="compact"&&compOpt("topBar","title")==="large",lead=p.lead||"back",trail=p.trail||"close",sf=p.surface||"",over=sf==="over-media",act=p.act||{},ar=p.aria||{},go=p.go||{};
-    var btn=function(k,a,aria,g){return k==="none"?'<span class="ts-topbar__gap"></span>':compHtml("iconButton",{icon:k==="settings"?"sliders":k,size:"s",over:over,aria:aria||L(KIT_SURF[k]||KIT_SURF.close),act:a,go:g})};
+    ["form","compact: the title in the bar whatever the option (a band that names the open point); screen: a screen's head (round L-dup: Explore, You, the album, Today's city), the title in the display face with its line under it, an optional back before it and close after it, on the page's ground (no option applies)"],
+    ["line","form screen: the caption under the title"],["attrs","{lead, trail}: the host's own attributes on its buttons (its tap hooks)"],["surface","fade / glass (a use that has its own pick, the card's top band) / over-media (only its buttons, over a picture)"]],
+  // p: {title, crumb (html), line, lead ("back" | "close" | "none"), trail ("close" | "settings" | "none"), form ("compact" | "screen"), surface, act: {lead, trail} (the host's data-act hooks), go: {lead} (the router's), aria: {lead, trail}, attrs: {lead, trail}, hook}
+  html:function(p){var large=p.form!=="compact"&&compOpt("topBar","title")==="large",lead=p.lead||"back",trail=p.trail||"close",sf=p.surface||"",over=sf==="over-media",act=p.act||{},ar=p.aria||{},go=p.go||{},at=p.attrs||{};
+    var btn=function(k,a,aria,g){return k==="none"?'<span class="ts-topbar__gap"></span>':compHtml("iconButton",{icon:k==="settings"?"sliders":k,size:"s",over:over,aria:aria||L(KIT_SURF[k]||KIT_SURF.close),act:a,go:g})},
+      sbtn=function(k,aria,x){return compHtml("iconButton",{icon:k,aria:aria||L(KIT_SURF[k]||KIT_SURF.close),attrs:x||""})};
+    /* a screen's head: one drawing for every screen page (its buttons the regular size, as the screens had them) */
+    if(p.form==="screen"){var c=COMPONENTS.topBar.cls;return'<div class="'+c+" "+c+'--screen'+(p.line?"":" "+c+"--screen-one")+(p.hook?" "+p.hook:"")+'">'+(p.lead&&p.lead!=="none"?sbtn(p.lead,ar.lead,at.lead):"")+
+      '<div class="ts-topbar__head"><b class="'+compCls("type",["display"])+'">'+esc(p.title||"")+'</b>'+(p.line?'<small class="'+compCls("type",["caption"])+'">'+esc(p.line)+'</small>':"")+'</div>'+
+      (p.trail&&p.trail!=="none"?sbtn(p.trail,ar.trail,at.trail):"")+'</div>'}
     return'<div class="'+compCls("topBar",[sf==="glass"?"band-glass":sf==="fade"?"band-fade":sf,p.form==="compact"?"compact":""])+'"><div class="ts-topbar__bar">'+btn(lead,act.lead,ar.lead,go.lead)+
       '<span class="ts-topbar__mid">'+(over?"":large?(p.crumb?'<small>'+p.crumb+'</small>':""):p.crumb?'<small>'+p.crumb+'</small>':'<b>'+esc(p.title||"")+'</b>')+'</span>'+btn(trail,act.trail,ar.trail)+'</div>'+
       (large&&!over?'<b class="ts-topbar__title">'+esc(p.title)+'</b>':"")+'</div>'},
   kit:function(){return kitRow("On a page",'<div class="ts-kit__page">'+compHtml("topBar",{title:L(KIT_SURF.palace),crumb:esc(L(KIT_SURF.palace)+" › "+L(KIT_SURF.crumb))})+'<p class="ts-kit__para">'+esc(L(KIT_SURF.churchLine))+'</p></div>',"col")+
     kitRow("A band naming the open point: compact, close and settings",'<div class="ts-kit__page">'+compHtml("topBar",{title:L(KIT_SURF.palace),lead:"close",trail:"settings",form:"compact",surface:"glass"})+'</div>',"col")+
+    kitRow("A screen's head: the title, its line, close",'<div class="ts-kit__page">'+compHtml("topBar",{form:"screen",title:L(KIT_SURF.palace),line:L(KIT_SURF.crumb),trail:"close"})+'</div>',"col")+
     kitRow("Over a picture: its buttons only",'<div class="ts-kit__pic" style="background-image:url('+mediaSrc("media:paco_hero")+')">'+compHtml("topBar",{lead:"close",trail:"settings",surface:"over-media"})+'</div>',"col")}});
 
 /* ----- Dialog ----- */

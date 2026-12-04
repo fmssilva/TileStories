@@ -95,6 +95,17 @@ sectionDef("settings","help",{name:"Help and about",line:"the welcome again, pri
 /* the self-test's signature: Settings as drawn for the bar's options (its areas, in order) */
 on("modelSig.before",function(cx){if(!sigWant(/^@D\.app\.settings\.areas/))return;cx.setareas=sectionsOf("settings",D.app.settings.areas,{}).join()});
 on("modelSig.sig",function(s,cx){return s+(cx.setareas||"")});
+/* the panel over the phone (round L-dup: its one home, its drawing, its place and its taps): drawn again at every redraw while open over
+   Main AR, You or the demo card, its scroll kept (a tap on one of its choices redraws the phone: the sheet stays where the visitor is) */
+on("renderPhone.after",function(){var vs=ph.querySelector(".vset"),top=vs?vs.scrollTop:0;[".vset",".vset-dim"].forEach(function(k){var o=ph.querySelector(k);if(o)o.remove()});
+  if((settingsHost()||ui.view==="democard")&&overlayOn("settings")){ph.insertAdjacentHTML("beforeend",settingsPanel());var nv=ph.querySelector(".vset");if(nv&&top)nv.scrollTop=top}});
+/* close (its ✕ and the dim); the visitor's own (data-vis: sounds, vibration, ambience, the language) and the profile's (data-prof: the same
+   P.profile field as the scope bar, setProfile, core/profile.js) */
+ph.addEventListener("click",function(e){var t=e.target;if(!t.closest)return;
+  if(t.closest("[data-vset-close]")){e.stopPropagation();setOverlay("settings",false);renderPhone(true);return}
+  if(!t.closest(".vset"))return;
+  var vo=t.closest("[data-vis]");if(vo){e.stopPropagation();var p=vo.dataset.vis.split("|");if(p[0]==="lang"){setProfile("lang",p[1],"settings");renderAll(true);return}if(p[0]==="sounds"||p[0]==="vibration"||p[0]==="ambience")P.vis[p[0]]=p[1]==="true";emit("profileChanged",p[0]);renderAll(true);return}
+  var pf=t.closest("[data-prof]");if(pf){e.stopPropagation();if(pf.disabled)return;var q=pf.dataset.prof.split("|");setProfile(q[0],q[1],"settings");renderAll(true);return}},true);
 /* the visitor's own preferences and topics: P, never D (no Undo step); See the welcome again: the first pages again */
 ph.addEventListener("click",function(e){var t=e.target;if(!t.closest||!t.closest(".vset"))return;
   var pf=t.closest("[data-vpref]");if(pf){e.stopPropagation();var q=pf.dataset.vpref.split("|"),k=q[0];P.prefs[k]=SETTINGS_PREF_WORDS.indexOf(k)>=0?q[1]:q[1]==="true";emit("profileChanged","prefs");renderAll(true);return}

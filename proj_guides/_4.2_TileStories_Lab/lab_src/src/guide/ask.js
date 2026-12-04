@@ -13,12 +13,18 @@ function corpus(){var out=[];
 /* a feature may answer for the scroll to a block (round 18: during a paused game the block is offered as Show me, guide/game-ask.js) */
 function goTo(ref){var a=firstAnswer("goTo.answer",ref);if(a!==undefined)return a;var c=corpus().filter(function(x){return x.ref===ref})[0];if(!c)throw new Error("unknown block "+ref);if(ui.view!==c.view){goScreen(c.view);renderPhone(false)}
   clearGuideMarks();var el=scr.querySelector('[data-ref="'+ref+'"]');if(el){el.classList.add("gfocus");scr.scrollTo({top:Math.max(0,el.offsetTop-80),behavior:scrollBehavior()});moveMascot(el)}return "Shown: "+c.title}
-function searchAnswer(q){q=pipe("searchAnswer.q",q);var words=q.toLowerCase().replace(/[^a-zà-ú0-9 ]/g," ").split(/\s+/).filter(function(w){return w.length>3});
-  var syn={earthquake:["1755","destroyed","tsunami","lost"],terramoto:["1755","destruíram","maremoto","perder"],look:["picture","before","today"],library:["books","library"],opera:["opera"],king:["king","manuel","philip"],rei:["rei","manuel","filipe"]};
-  words.slice().forEach(function(w){(syn[w]||[]).forEach(function(s){words.push(s)})});
-  var best=null,bs=0;corpus().forEach(function(c){var t=c.text.toLowerCase(),s=0;words.forEach(function(w){if(t.indexOf(w)>=0)s++});if(s>bs){bs=s;best=c}});
+/* the corpus' one matcher (round L-dup: offline Ask and the agent's search_library both read it): the question's words of 4 letters or
+   more and their synonyms, each found in an entry's text scores 1; the entries that score, best first (ties in the corpus' order), at most k */
+var CORPUS_SYN={earthquake:["1755","destroyed","tsunami","lost"],terramoto:["1755","destruíram","maremoto","perder"],look:["picture","before","today"],library:["books","library"],opera:["opera"],king:["king","manuel","philip"],rei:["rei","manuel","filipe"]};
+function corpusFind(q,k){var words=String(q||"").toLowerCase().replace(/[^a-zà-ú0-9 ]/g," ").split(/\s+/).filter(function(w){return w.length>3});
+  words.slice().forEach(function(w){(CORPUS_SYN[w]||[]).forEach(function(s){words.push(s)})});
+  return corpus().map(function(c,i){var t=c.text.toLowerCase(),s=0;words.forEach(function(w){if(t.indexOf(w)>=0)s++});return{c:c,s:s,i:i}}).filter(function(x){return x.s>0})
+    .sort(function(a,b){return b.s-a.s||a.i-b.i}).slice(0,k||1).map(function(x){return x.c})}
+function searchAnswer(q){q=pipe("searchAnswer.q",q);var best=corpusFind(q,1)[0];
   if(!best)return TXT("guide_not_found");G.askFound=best.text;goTo(best.ref);return best.text.split(/(?<=\.)\s/)[0]}
-var sampleFn=null;(window.claude&&window.claude.use?window.claude.use("sample"):Promise.resolve(null)).then(function(s){sampleFn=s}).catch(function(){});
+/* the model now (round L-dup: one handle; agent/agent.js applyProvider sets it from its provider, the published Lab's claude.use("sample")
+   or a key) */
+var sampleFn=null;
 /* (80 → 100 % · The map, part 2, item 219) an answer is open: Ask's answer card (G.askOpen, from a question, a tool such as show_today,
    or the offline reading) or Ask about the view. Every unprompted offer waits while one is open (askFree, ambFree): it comes once the
    answer closes and its own pause has passed again, or never; it never opens over an answer. Unity: AnswerOpenRule (PROPOSED) */

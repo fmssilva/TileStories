@@ -1,3 +1,16 @@
+# Plan tracker: Lab round L-dup -- Uma so versao de cada coisa (lab_src; no git)
+
+- [x] 0 docs: README link 7JRP + one-Lab line + print rule; Handoff link; state_shots search types; test11j removes its temp copy
+- [x] 0b ds-scenes dsInkMeasure: the worst pixel nearest the ink; test15l [measure] + MUTATE=measure
+- [x] 1 search survives a redraw (find.js findHold/findRefocus, main.js mainDraw); test13l [redraw] + MUTATE=redraw
+- [x] 2 search rows + defaults in find.js; one Search switch (findOn) for Main AR and Explore; EDITOR_INDEX ref row
+- [x] 3 one Filters button (data-fdfilter), chips in both popups, More filters -> the sheet on both hosts
+- [x] 4 corpusFind: one corpus matcher; one sample handle (agent.js applyProvider)
+- [x] 5 Settings: panel insertion + taps in phone/settings.js (card gear left for V1b)
+- [x] 6 top bar form screen: Explore, You, album, city heads
+- [x] 7 wall.js dead fixed markers gone
+- [x] walk prints (13 sheets + 3 reshoots); Feature tests (reds = HEAD reds, checked on a clean HEAD copy); report
+
 # Plan tracker: Unity block T2 -- Limpeza dos testes 2 · EditMode de volta a ~6 min, CORE bem abaixo dos 15 (branch unity/m2-services; no git)
 
 Stop order 1 -> 2 (top 10 first) -> 3 -> 4.

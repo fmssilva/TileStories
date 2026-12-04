@@ -87,7 +87,7 @@ function csPickHtml(){var p=ui.cityPick&&placeById(ui.cityPick);if(!p)return"";v
 function csSwitch(on){return'<div class="cs-switch">'+compHtml("segmented",{label:TXT("city_today"),items:[TXT("city_wall"),TXT("city_today")],cur:on==="wall"?0:1,attrs:[' data-csswitch="wall"',' data-csswitch="city"']})+'</div>'}
 function cityScreen(){var fun=audienceNow()==="fun",big=["l","xl"].indexOf(profileNow().text)>=0,map=csMapHtml(),list='<section class="cs-list"><b class="'+compCls("type",["eyebrow"])+'">'+TXH("city_list")+'</b>'+csListHtml()+'</section>',
     kept=csKept(),flt=kept?'<small class="cs-filtered" role="status">'+esc(fmt(TXT("city_filtered"),fmtNum(csPlaces().length),fmtNum(csPlaces(true).length)))+'</small>':"";
-  return'<div class="cs'+(fun?" cs--treasure":"")+(big?" cs--big":"")+'"><div class="cs-h">'+compHtml("iconButton",{icon:"back",aria:TXT("city_wall"),attrs:' data-csback="1"'})+'<b class="'+compCls("type",["display"])+'">'+TXH("city_title")+'</b></div>'+
+  return'<div class="cs'+(fun?" cs--treasure":"")+(big?" cs--big":"")+'">'+compHtml("topBar",{form:"screen",title:TXT("city_title"),lead:"back",trail:"none",aria:{lead:TXT("city_wall")},attrs:{lead:' data-csback="1"'}})+
     csSwitch("city")+flt+(big?list+map:map)+csLegend()+'<small class="cs-credit">'+TXH("city_credit")+'</small>'+csPickHtml()+(big?"":list)+'</div>'}
 /* (decision pass, call 229 (1): one look system for a place's state) a place's state on the map is the wall's one condition scale (Marker
    Config › 2.4 › Condition, conditionStep): each pin carries the badge the wall's marker carries (the step's symbol on a disc in its

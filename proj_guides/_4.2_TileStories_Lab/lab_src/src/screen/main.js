@@ -13,7 +13,7 @@
    - the zoom buttons (Unity's zoom_settings.show_ui_buttons), Pointing (world/pointing.js).
    Lab only: the preview bar's Phone · Scene switch (LAB.screen): Scene is W's Wall view, the wall without the app's chrome, every
    shape outlined. Unity: one UI Toolkit screen over the camera (UI/Screen/Main, new), NavBarView, MinimapView, SearchUIHost. */
-D.app.main={search:{at:"top",voice:"field",filter:true,suggest:true,finds:"all",recent:true,map:true,filters:"both"},minimap:{at:"lost",dots:true,city:"second"},near:"search",
+D.app.main={minimap:{at:"lost",dots:true,city:"second"},near:"search",
   buttons:{items:[{action:"explore",icon:"list",word:"explore_open"},{action:"menu",icon:"sparkles",word:"main_bar_guide"},{action:"you",icon:"user",word:"main_bar_you"}]},hints:{tracking:true},zoom:{buttons:false},noAR:"flat",noCam:"flat"};
 /* the action bar's look (M2, 2026-12-01; EDITOR_INDEX 1.2's "The action bar's look"): design cells (Style · Mode), each style's own value
    what an empty cell shows; edited in place on 1.3 › Main AR screen › Action bar (a reference row on 1.2). No current tab: the bar opens a
@@ -46,10 +46,9 @@ function mainOpenSearch(){var q=ph.querySelector(".mn-search .fd-q");if(q)q.focu
    the session is still finding it, round V1), else the plain one */
 function mainSearchPh(np){return D.app.main.near==="search"&&np&&(typeof arContent!=="function"||arContent()==="shown")?nameIn(TXT("main_near"),"{0}",np.name):TXT("main_search_ph")}
 /* the search field: search's own (world/find.js findFieldHtml: its suggestions, keys and live region), with the voice and filter buttons */
-function mainSearch(){var Sr=D.app.main.search;if(Sr.at==="off")return"";var ph1=mainSearchPh(mainNear());
+function mainSearch(){if(!findOn())return"";var ph1=mainSearchPh(mainNear());
   /* the voice (1.3.7 › Search box › Voice, round P10.7e): its microphone fills the field (search's own, world/find.js), or opens Ask */
-  return'<div class="mn-search">'+findFieldHtml("main",ph1,(findVoice()==="ask"?compHtml("iconButton",{icon:"mic",size:"s",aria:TXT("main_voice"),attrs:' data-main="voice"'}):findFieldTools("main"))+
-    (Sr.filter&&D.app.main.search.filters!=="off"?compHtml("iconButton",{icon:"sliders",size:"s",aria:TXT("main_filter"),attrs:' data-main="filter" aria-pressed="'+findFilterOn()+'"'}):"")+
+  return'<div class="mn-search">'+findFieldHtml("main",ph1,(findVoice()==="ask"?compHtml("iconButton",{icon:"mic",size:"s",aria:TXT("main_voice"),attrs:' data-main="voice"'})+(findFilterBtnOn()?compHtml("iconButton",{icon:"sliders",size:"s",aria:TXT("find_filters"),attrs:' data-fdfilter="main" aria-pressed="'+findFilterOn()+'"'}):""):findFieldTools("main"))+
     /* round P10.7d: the field's other tools (My list's pill, world/route-mine.js) */
     pipe("main.searchTools",""),TXT("main_search_ph"))+'</div>'}
 /* the mini-map: one element with the route's wall strip (round P10.2, Q8 a): world/wall-strip.js draws both forms */
@@ -64,13 +63,13 @@ function mainBar(){var its=mainBarItems();if(its.length<2)return"";
   return'<div class="mn-bar">'+compHtml("navBar",{fill:pv("D.app.main.bar.fill"),indicator:"none",iconColour:"neutral",labels:pv("D.app.main.bar.labels"),shape:pv("D.app.main.bar.shape"),items:its.map(function(it){var a=ACTION[it.action];return{id:it.action,label:TXT(it.word||a.word),icon:it.action==="menu"?"":uiIcon(it.icon||a.icon),colour:"ink"}})})+'</div>'}
 /* the chrome, laid over the wall (one layer, .mainc; Pointing draws its pointers in it) */
 function mainChrome(){return'<div class="mainc" data-items="'+mainBarItems().length+'"><div class="mn-top">'+mainSearch()+'</div>'+mainMinimap()+mainZoom()+pointersHtml()+mainBar()+'</div>'}
-function mainPaint(){var o=ph.querySelector(".mainc");if(o)o.remove();ph.classList.toggle("mainbar",mainBarHasGuide());ph.classList.toggle("on-scene",LAB.screen==="scene"&&ui.view==="main");
+/* the chrome drawn again: an open search keeps its field and its words (world/find.js findHold) */
+function mainPaint(){findHold(mainDraw)}
+function mainDraw(){var o=ph.querySelector(".mainc");if(o)o.remove();ph.classList.toggle("mainbar",mainBarHasGuide());ph.classList.toggle("on-scene",LAB.screen==="scene"&&ui.view==="main");
   /* a tour on the wall keeps only the pointers (call 113 c: dimmed like the markers, under the balloon; world/world-tour.js answers) */
   /* (the Time round: the pointers belong to the main screen; another screen over the wall, Explore, You, never shows them) */
   mainHint();var only=ui.view==="main"&&!mainOn()&&firstAnswer("main.pointersOnly")===true;if(!mainOn()&&!only)return;
-  var d=document.createElement("div");d.innerHTML=only?'<div class="mainc mainc--ptr">'+pointersHtml()+'</div>':mainChrome();var el=d.firstChild,w=document.getElementById("wall");ph.insertBefore(el,w?w.nextSibling:null);pointersFit(el);
-  /* the search open while the chrome is drawn again: its field keeps the focus, the caret at its end */
-  var q=ui.find.open&&ui.find.host==="main"&&el.querySelector(".fd-q");if(q&&document.activeElement!==q){q.focus({preventScroll:true});q.setSelectionRange(q.value.length,q.value.length)}}
+  var d=document.createElement("div");d.innerHTML=only?'<div class="mainc mainc--ptr">'+pointersHtml()+'</div>':mainChrome();var el=d.firstChild,w=document.getElementById("wall");ph.insertBefore(el,w?w.nextSibling:null);pointersFit(el)}
 on("renderPhone.after",function(){mainPaint();if(mainBarHasGuide()&&!ph.querySelector(".gbtn-wrap"))fabLayer()});
 /* the camera moved: the parts that read it follow (Near, the map's window, the hint, the pointers), the field keeps its focus */
 on("camPaint.after",function(){if(!mainOn())return;var a=document.activeElement,typing=a&&a.closest&&(a.classList.contains("fd-q")||a.closest(".mainc .fd--open"));if(typing)return;mainPaint()});
@@ -89,8 +88,7 @@ function mainAsk(q){findReset();renderPhone(false);camAsk(q)}
 ph.addEventListener("click",function(e){var t=e.target;if(!t.closest||!t.closest(".mainc"))return;
   var it=t.closest("[data-navsec]");if(it&&ACTION[it.dataset.navsec]){e.stopPropagation();feedback("tap");doAction(it.dataset.navsec,null,"the action bar");return}
   var b=t.closest("[data-main]");if(!b)return;e.stopPropagation();var k=b.dataset.main;
-  if(k==="filter"){feedback("tap");mainOpenSearch()}
-  else if(k==="voice"){findReset();openOverlay("ask");renderPhone(true);emit("view.opened","the search's voice")}
+  if(k==="voice"){findReset();openOverlay("ask");renderPhone(true);emit("view.opened","the search's voice")}
   else if(k==="zin"||k==="zout"){ui.camZoom=camZoomClamp(ui.camZoom*(k==="zin"?1.25:0.8));emit("phone.moved");camPaint();camLayer()}
   else if(k==="map"){var r=b.getBoundingClientRect();mainLookAt((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);renderPhone(false)}},true);
 

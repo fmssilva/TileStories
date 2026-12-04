@@ -12,7 +12,8 @@
    - ds_approve (round L1c): the approval sheet: every value the developer approved on it (the L1b tokens, knob options and faces: Fredoka,
      the Fraunces display cuts, the system notice's tokens), each with its value in the four looks, and the L1c additions still awaiting.
    - The contrast walk (dsInkParts, dsInkMeasure; tests/test15k [contrast]): every visible word and icon's ink against the real pixels behind
-     its box (a capture with the words and icons hidden), the worst pixel: words 4.5:1, large words (24 px, or 19 px bold) and icons 3:1. */
+     its box (a capture with the words and icons hidden), the worst pixel (the one nearest the ink: the darkest under dark ink, the lightest under
+     light ink, round L-dup): words 4.5:1, large words (24 px, or 19 px bold) and icons 3:1. */
 /* one part's family signs, read from what is drawn: ground (glass, paper, ink, picture), face (serif, rounded, sans), shape (pill, rect,
    arch, scallop, cartouche, drawn) */
 function dsSigns(el,textEl){if(!el)return null;var cs=getComputedStyle(el),bg=themeRgbaCss(cs.backgroundColor),r=el.getBoundingClientRect(),dark=themeMode()==="dark",
@@ -73,15 +74,17 @@ function dsInkParts(){var out=[],pr=ph.getBoundingClientRect(),tw=document.creat
       ink=cs.stroke&&cs.stroke!=="none"?cs.stroke:cs.fill&&cs.fill!=="none"?cs.fill:getComputedStyle(s).color,host=s.closest("[class]");
     out.push({what:"icon in "+(host&&host!==s?String(host.className).split(" ")[0]:"?")+(s.closest("[aria-label]")?' "'+s.closest("[aria-label]").getAttribute("aria-label").slice(0,24)+'"':""),kind:"icon",ink:dsInkRgba(ink),box:box(r)})});
   return out}
-/* The parts' contrast on a capture (png, base64) taken with dsInkHide(true): for each part the worst pixel behind its box (the lightest under
-   dark ink, the darkest under light ink), its ink composed over that pixel; resolves {parts, fails, worst} (worst: the 5 lowest ratios) */
+/* The parts' contrast on a capture (png, base64) taken with dsInkHide(true): for each part the worst pixel behind its box, the one nearest the
+   ink (round L-dup: the darkest under dark ink, the lightest under light ink; a translucent ink composed over each pixel), and the ink's
+   ratio on it; resolves {parts, fails, worst} (worst: the 5 lowest ratios). dsInkKey ranks the pixels (the lowest is the worst). */
+function dsInkRatio(ink,c){var o=ink[3]<1?themeOver(ink,c):ink,a=themeLum(o),b=themeLum(c);return(Math.max(a,b)+0.05)/(Math.min(a,b)+0.05)}
+function dsInkKey(ink,c){return dsInkRatio(ink,c)}
 function dsInkMeasure(b64,parts){return new Promise(function(res){var im=new Image();im.onload=function(){var cv=document.createElement("canvas");cv.width=im.width;cv.height=im.height;var x=cv.getContext("2d");x.drawImage(im,0,0);
     var pr=ph.getBoundingClientRect(),k=im.width/pr.width,d=x.getImageData(0,0,im.width,im.height).data,W=im.width,H=im.height;
     var rows=(parts||dsInkParts()).map(function(p){var x0=Math.max(0,Math.floor(p.box.x*k)),y0=Math.max(0,Math.floor(p.box.y*k)),x1=Math.min(W,Math.ceil((p.box.x+p.box.w)*k)),y1=Math.min(H,Math.ceil((p.box.y+p.box.h)*k)),
-        lo=[255,255,255],hi=[0,0,0],Llo=2,Lhi=-1,sum=0,cnt=0;
-      for(var yy=y0;yy<y1;yy++)for(var xx=x0;xx<x1;xx++){var i=(yy*W+xx)*4,c=[d[i],d[i+1],d[i+2]],L=themeLum(c);sum+=L;cnt++;if(L<Llo){Llo=L;lo=c}if(L>Lhi){Lhi=L;hi=c}}
-      if(!cnt)return null;var ink=p.ink,inkO=ink[3]<1?themeOver(ink,sum/cnt>0.5?hi:lo):ink,Li=themeLum(inkO),dark=Li<sum/cnt,worst=dark?hi:lo,
-        inkW=ink[3]<1?themeOver(ink,worst):ink,a=themeLum(inkW),b=themeLum(worst),ratio=(Math.max(a,b)+0.05)/(Math.min(a,b)+0.05),need=p.kind==="text"?4.5:3;
+        ink=p.ink,worst=null,kw=Infinity;
+      for(var yy=y0;yy<y1;yy++)for(var xx=x0;xx<x1;xx++){var i=(yy*W+xx)*4,c=[d[i],d[i+1],d[i+2]],kc=dsInkKey(ink,c);if(kc<kw){kw=kc;worst=c}}
+      if(!worst)return null;var inkW=ink[3]<1?themeOver(ink,worst):ink,ratio=dsInkRatio(ink,worst),need=p.kind==="text"?4.5:3;
       return{what:p.what,kind:p.kind,need:need,ratio:Math.round(ratio*100)/100,ink:inkW.slice(0,3),worst:worst}}).filter(Boolean);
     res({parts:rows.length,fails:rows.filter(function(r){return r.ratio<r.need}),worst:rows.slice().sort(function(a,b){return a.ratio/a.need-b.ratio/b.need}).slice(0,5)})};im.src="data:image/png;base64,"+b64})}
 AGSCENES.push({id:"ds_components",where:"wall",label:"Design system · the three label families (chrome, content on the wall, system notices) in the four looks, each pair apart in at least 2 of ground, face and shape",

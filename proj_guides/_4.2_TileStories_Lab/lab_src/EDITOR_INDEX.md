@@ -646,7 +646,7 @@ One registry: a domain registers its actions; every item list picks from it by s
 | › › **Places · Tours · Search** | decided |  | `ap:explore` | Places and Tours: each its section's own switch, inside Sections; Search its own row. An entry's word defaults to its target's name. |
 | › › › Places | decided | `D.app.explore.places` | `ap:explore` | Whether Explore lists the places. *options On · Off; default true.* *Note: Lab draws it as the section's switch inside Sections (no own row).* |
 | › › › Tours | decided | `D.app.explore.tours` | `ap:explore` | Whether Explore lists the tours. *options On · Off; default true.* *Note: Same: inside Sections.* |
-| › › › Search | decided | `D.app.explore.search` | `ap:explore` | One field that filters the places and tours. *options On · Off; default true.* |
+| › › › Search → g:10s | decided |  | `ap:explore` | Reference: Explore's search is the one field of App › 1.3.7 › Search box (`D.app.main.search.at` shows it on Main AR and in Explore, round L-dup). |
 | › › Stories | decided | `D.app.explore` | `ap:explore` | On · Off, inside Sections › Stories: one switch for the shelf and the card's Stories section. |
 | › › Moments → exp.moments | decided |  | `ap:explore` | Reference: the moments Explore lists are 6.3 Moments', the wall's own. *Note: Settled from the code: Explore's Moments lists the wall's moments a visitor may start (D.wall.moments, wmVisitor); D.app.explore.stories is the Stories shelf's switch.* |
 | › The shelf now (read only) | decided |  | `ap:explore` | Passive: its stories, kinds and the heard count. |

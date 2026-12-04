@@ -6,7 +6,6 @@ on("renderPhone.before",function(keep,cx){cx.top=scr.scrollTop;cx.view=ui.view;c
 on("renderPhone.after",function(keep,cx){var top=cx.top,view=cx.view,was=cx.was;if(keep&&ui.view===view){scr.scrollTop=top;shownInPlace()}
   ui.justOpened=ui.view==="main"&&ui.stop!=="closed"&&was==="closed";ui.stopMoved=ui.view==="main"&&was!==ui.stop;if(ui.stopMoved)ui.movedAt=performance.now();ui.lastStop=ui.view==="main"?ui.stop:"closed";
   if(ui.view!=="democard")ui.beforeDemo={view:ui.view,stop:ui.stop};
-  if(ui.view==="democard"&&overlayOn("settings")&&!ph.querySelector(".vset"))ph.insertAdjacentHTML("beforeend",settingsPanel());
   var gb=document.getElementById("grab");if(gb)gb.setAttribute("aria-label",TXT(ui.stop==="full"?"sheet_collapse":"sheet_expand"))});
 /* light / dark only repaints: every marked root (the phone, the Editor's previews) swaps its mode class, nothing is rebuilt */
 function modeInPlace(){themeSwap();renderPhone(true)}

@@ -72,6 +72,7 @@ if (M) console.log('MUTATION: the Halo ring at the cue\'s tint, a reaction copie
   // ---------- [publish] a temp copy of the Lab ----------
   const pub = (mutate, literal) => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'p34b3-pub-')), lab = path.join(root, 'lab_src');
+    try { // the temp copy is removed whatever happens (round L-dup: none left in %TEMP%)
     // the Lab's layout: voicebench/ with pack.py (publish.py packs the voice sets with it, merge P3.5b5) and an empty out/, music/
     fs.mkdirSync(path.join(root, 'voicebench', 'out'), { recursive: true }); fs.mkdirSync(path.join(root, 'music'));
     fs.copyFileSync(path.join(LABD, '..', 'voicebench', 'pack.py'), path.join(root, 'voicebench', 'pack.py'));
@@ -87,7 +88,8 @@ if (M) console.log('MUTATION: the Halo ring at the cue\'s tint, a reaction copie
     if (literal) fs.appendFileSync(path.join(lab, 'src', 'phone', 'sheet.css'), '\n.mutant{color:#123456}\n');
     const stage = path.join(root, 'stage');
     const r = spawnSync(PY, [path.join(lab, 'tools', 'publish.py'), '--stage', stage], { encoding: 'utf8', env: Object.assign({}, process.env, { ACORN: path.join(LABD, 'node_modules', 'acorn') }) });
-    return { code: r.status, out: ((r.stdout || '') + (r.stderr || '')).slice(-500), staged: fs.existsSync(path.join(stage, 'tilestories-lab.html')) } };
+    return { code: r.status, out: ((r.stdout || '') + (r.stderr || '')).slice(-500), staged: fs.existsSync(path.join(stage, 'tilestories-lab.html')) }
+    } finally { fs.rmSync(root, { recursive: true, force: true }) } };
   const pClean = pub(false, false), pBad = pub(M, true);
   ok('[publish] publish.py --stage on a clean copy runs the three checks and stages the page', pClean.code === 0 && pClean.staged, pClean);
   ok('[publish] with a literal outside a region (the theme ratchet failing) it refuses: exit 1, nothing staged, the failed check named', pBad.code === 1 && !pBad.staged && /refused.*the theme ratchet/.test(pBad.out), pBad);

@@ -1,8 +1,8 @@
 /* The agent's tool manifest with its policies and the tools' runner (AGTOOLS, agTools, agRunTool). */
 function agRunTool(tools,name,args){var t=(tools||[]).filter(function(x){return x.name===name})[0],out;try{out=t?t.execute(args||{}):"Error: no tool "+name}catch(e){out="Error: "+e.message}
   return Promise.resolve(out).then(function(o){return typeof o==="string"?o:JSON.stringify(o)})}
-function agSearch(q,k){var w=String(q||"").toLowerCase().split(/[^a-zà-ú0-9]+/).filter(function(x){return x.length>2});
-  return corpus().map(function(c){var t=(c.title+" "+c.text).toLowerCase(),s=0;w.forEach(function(x){if(t.indexOf(x)>=0)s++});return{c:c,s:s}}).filter(function(x){return x.s>0}).sort(function(a,b){return b.s-a.s}).slice(0,k||3).map(function(x){return x.c})}
+/* search_library: the corpus' one matcher (guide/ask.js corpusFind) */
+function agSearch(q,k){return corpusFind(q,k||3)}
 
 /* ----- the manifest: at most 9 tools (round 9 added show_how), every id an enum of real ids, each with its policy (Auto runs it, Suggest and Confirm offer it as a button) ----- */
 var AGTOOLS={search_library:{ro:true,label:"Search the library",what:"Searches the point's texts and sources; returns passages with their ids, to cite."},

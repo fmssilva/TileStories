@@ -42,7 +42,7 @@ function youHtml(){var r=profileNow(),Y=D.app.you,ps=youPlaces(),N=ps.length,fou
     compHtml("states",{form:"empty",icon:"heart",title:TXT("you_empty_t"),text:TXT("you_empty")}))+'</section>':"";
   var coll=alb?'<section class="you-sec" data-yousec="album"><b class="'+compCls("type",["eyebrow"])+'">'+TXH("you_coll")+'</b>'+compHtml("list",{rows:[{lead:{icon:"grid"},title:TXT("album_title"),line:fmt(TXT("album_count"),fmtNum(A.got),fmtNum(A.all)),trail:{chev:1},attrs:' data-you="album" tabindex="0"'}]})+'</section>':"";
   var set='<section class="you-sec" data-yousec="settings"><b class="'+compCls("type",["eyebrow"])+'">'+TXH("settings_title")+'</b>'+compHtml("list",{rows:[{lead:{icon:"gear"},title:TXT("settings_title"),line:TXT("you_set_line"),trail:{chev:1},attrs:' data-you="settings" tabindex="0"'}]})+'</section>';
-  return'<div class="you"><div class="xp-h"><b class="'+compCls("type",["display"])+'">'+TXH("you_h")+'</b>'+compHtml("iconButton",{icon:"close",aria:TXT("close"),attrs:' data-you="close"'})+'</div>'+head+saved+coll+set+'</div>'}
+  return'<div class="you">'+compHtml("topBar",{form:"screen",title:TXT("you_h"),trail:"close",aria:{trail:TXT("close")},attrs:{trail:' data-you="close"'}})+head+saved+coll+set+'</div>'}
 /* one stat tile: its icon, the number (of all), the word */
 function youStat(icon,n,of,t){return'<div class="you-stat"><span class="you-si">'+uiIcon(icon)+'</span><b>'+esc(fmtNum(n))+(of!=null?'<small> / '+esc(fmtNum(of))+'</small>':"")+'</b><small>'+esc(t)+'</small></div>'}
 screenDef("you",{name:"You",draw:youHtml});

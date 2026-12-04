@@ -33,7 +33,7 @@ edPart("ap:main",function(){var M="D.app.main";return fo("ap:main",'Main AR scre
 edPart("ap:explore",function(){var E="D.app.explore";return fo("ap:explore",'Explore menu <span class="sub">· the places, the stories, the tours and the search</span>',null,function(){
   return edRefRow("Its categories: each place's line",null,"2.1","cat:table")+note("Explore lists what there is to see, and without the camera it is the app's home. Games and Moments join it when they open something (Experiences); a wall-only feature is hidden without the camera.")+
     itemList(E+".sections","explore",0,{id:"il:xp",registry:"section",title:"Sections",item:"section",words:"inline",sub:"Explore's sections, in order: one order per audience (the scope bar), the switches shared"})+
-    row("Search",pseg(E+".search",["true","false"],["On","Off"]),"One field: it filters the places and tours; with the camera, a question no place answers goes to Ask about the view.")+
+    edRefRow("Its search field",null,"1.3.7","g:10s")+
     rowRo("The shelf now",typeof stShelfLine==="function"?stShelfLine():"","Passive: what the shelf lists (the stories across places of 6.4, every card's Story block, the album's set stories) and how many this visit has heard.")},2)});
 /* each row's demo: the main screen on the Lisbon 1755 wall, the part ringed (the wall turned away for the mini-map and the hint) */
 function amDemoWall(){if(LAB.wall!=="lisbon")setWall("lisbon");if(G.gd)G.gd.camLater=false}

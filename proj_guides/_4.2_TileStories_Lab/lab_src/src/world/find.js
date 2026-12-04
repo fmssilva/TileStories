@@ -28,9 +28,12 @@
    State: ui.find (the field now: its host, the words, open, the active row and cell, the loupe), ui.findFilter (cats, sec: lasting while the
    visit's page lives), P.findRecent; the switches are 1.3.7's (D.app.main.search: suggest, finds, recent, map, filters). Unity (PROPOSED): SearchFieldView (a TextField), SuggestionListView (a ListView of PlaceRowView, rich-text <b>),
    RecentSearches in VisitorProfile, the screen reader through Unity's accessibility hierarchy. */
-ui.find={host:"",q:"",open:false,act:-1,cell:0,items:[],live:"",loupe:null};ui.findSaid={};P.findRecent=[];ui.findFilter={cats:[],ints:[],fates:[],today:[],eras:[],sec:""};ui.findSheet=false;
+/* the field's switches (App › 1.3.7 › Search box; Unity: the Main screen's SearchBarView options): shown (at the top, on Main AR and in Explore,
+   or off), the microphone, the filter button, the suggestions, what it finds, Recent, the map, the filters */
+D.app.main.search={at:"top",voice:"field",filter:true,suggest:true,finds:"all",recent:true,map:true,filters:"both"};
+ui.find={host:"",q:"",open:false,act:-1,cell:0,items:[],live:"",loupe:null,hold:0};ui.findSaid={};P.findRecent=[];ui.findFilter={cats:[],ints:[],fates:[],today:[],eras:[],sec:""};ui.findSheet=false;
 ["find_none","find_recent_empty","main_ask_line","you_empty","find_mean","find_none_filter","find_loupe_hint","find_hint","find_mic","find_mic_listen","find_mic_none","find_det_eye","find_det_show","find_det_shown",
- "find_filters","find_sheet_cats","find_sheet_ints","find_sheet_fates","find_fate_lost","find_fate_damaged","find_fate_survived","find_sheet_today","find_today_standing","find_sheet_show","find_sheet_clear"].forEach(function(k){scopeDeclare("D.words.tx."+k,"words")});
+ "find_filters","find_more","find_sheet_cats","find_sheet_ints","find_sheet_fates","find_fate_lost","find_fate_damaged","find_fate_survived","find_sheet_today","find_sheet_eras","find_today_standing","find_sheet_show","find_sheet_clear"].forEach(function(k){scopeDeclare("D.words.tx."+k,"words")});
 /* ----- what the field finds ----- */
 /* the kinds 1.3.7 › Search box › What it finds asks for (without the camera: places only, a section or a detail has no view to turn to) */
 function findKinds(){var w=D.app.main.search.finds;if(!cameraOn())return["place"];return w==="places"?["place"]:w==="all"?["place","section","detail"]:["place","section"]}
@@ -51,6 +54,8 @@ on("configChanged",function(){FIND_INTS={k:"",v:{}}});
 /* where the visitor stands (the camera's centre along the wall, its section) and what a game hides */
 function findCtx(){var v=LAB.wall==="lisbon"?visitorAlongWall():null,x=v==null?null:v*D.wall.plane.w,s=x==null?null:wallSections().filter(function(z){return x>=z.x0&&x<z.x1})[0],h=firstAnswer("find.hidden");
   return{here:v,sec:s?s.id:"",hidden:Array.isArray(h)?h:[],kinds:findKinds(),n:findRowsMax(),filter:findFilterNow()}}
+/* the field is offered (1.3.7 › Search box › Search: one switch for Main AR and Explore, round L-dup) */
+function findOn(){return D.app.main.search.at!=="off"}
 /* the field of this host holds words */
 function findTyping(host){return ui.find.host===host&&ui.find.q.trim()!==""}
 /* the field back to rest (a pick, a screen's row) */
@@ -90,8 +95,10 @@ function findChipsHtml(host){host=host||"main";var o=findFilterLists(),f=ui.find
     chips=[compHtml("chip",{label:TXT("main_cat_all"),on:!findFilterOn(),attrs:' data-fdcat=""'})];
   if(o.sec&&f.sec){var z=zoneById(f.sec);if(z)chips.push(compHtml("chip",{label:L(z.name),on:true,attrs:' data-fdsecx="'+esc(f.sec)+'" aria-label="'+esc(nameIn(TXT("find_pill_rm"),"{0}",L(z.name)))+'"',after:uiIcon("close"),hook:"fd-secchip"}))}
   if(o.cats)D.wall.cats.forEach(function(c){var n=cnt[c.key]||0,on=f.cats.indexOf(c.key)>=0;chips.push(compHtml("chip",{label:L(c.name),value:fmtNum(n),icon:c.symbol,on:on,attrs:' data-fdcat="'+esc(c.key)+'"'+(n||on?"":' aria-disabled="true"'),hook:n||on?"":"fd-chip--none"}))});
+  /* round L-dup: the row ends in More filters, the sheet (the interests, the fates, Today, the eras) */
+  if(o.cats)chips.push(compHtml("chip",{label:TXT("find_more"),icon:"sliders",attrs:' data-fdsheet="open"',hook:"fd-more"}));
   return compHtml("chipRow",{layout:"scroll",hook:"fd-chips",chips:chips})}
-/* the lasting pill in the closed field (Main AR): the filter's first name (and how many more), its ✕ */
+/* the lasting pill in the closed field (Main AR and Explore): the filter's first name (and how many more), its ✕ */
 function findPillHtml(){if(!findFilterOn())return"";var ns=findFilterNames(),t=ns[0]+(ns.length>1?" +"+fmtNum(ns.length-1):"");
   return'<span class="fd-pill">'+esc(t)+'<button type="button" class="fd-pillx" data-fdpill="1" aria-label="'+esc(nameIn(TXT("find_pill_rm"),"{0}",ns.join(", ")))+'">'+uiIcon("close")+'</button></span>'}
 /* Azu says a line of the search the first time it shows in a visit (the guide's voice; never over another line: then it waits for the
@@ -102,14 +109,14 @@ function findCellId(host,k,c){return"fd-"+host+"-"+k+"-"+c}
 /* the field: the combobox, its popup (open while the field has the focus) and its live region. host: "main" | "explore"; ph1: its
    placeholder; tools: the host's buttons in the field (Main AR's voice and filter); label: its name for screen readers */
 function findFieldHtml(host,ph1,tools,label){var F=ui.find,mine=F.host===host,open=mine&&F.open,id="fd-pop-"+host,pop=open?findPopAll(host):"";
-  return'<div class="fd fd--'+host+(open?" fd--open":"")+'" data-fdhost="'+host+'">'+compHtml("panel",{kind:"glass",bare:true,hook:"fd-box",html:uiIcon("search")+(host==="main"&&!open?findPillHtml():"")+
+  return'<div class="fd fd--'+host+(open?" fd--open":"")+'" data-fdhost="'+host+'">'+compHtml("panel",{kind:"glass",bare:true,hook:"fd-box",html:uiIcon("search")+(!open?findPillHtml():"")+
       '<input data-visitor class="fd-q" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-haspopup="grid" aria-controls="'+id+'" aria-expanded="'+open+'"'+
       (open&&F.act>=0?' aria-activedescendant="'+findCellId(host,F.act,F.cell)+'"':"")+' aria-label="'+esc(label||ph1)+'" placeholder="'+esc(ph1)+'" value="'+esc(mine?F.q:"")+'">'+(tools||"")})+
     '<div class="fd-pop" id="'+id+'" role="grid" aria-label="'+TXH("find_rows")+'"'+(pop?"":" hidden")+'>'+pop+'</div>'+
     '<div class="fd-live" role="status" aria-live="polite">'+esc(mine?F.live:"")+'</div></div>'}
 /* the popup's whole content: over the wall (Main AR) the chips and the rows in the app's glass panel, then the map at its foot (the
    strip and its loupe: on the phone just above the keyboard); on Explore's page the rows as they are */
-function findPopAll(host){var h=findPopHtml(host);if(host!=="main")return h;var body=findChipsHtml()+h,map=D.app.main.search.map!==false&&LAB.wall==="lisbon"?wstFindHtml(lpGeom()):"";
+function findPopAll(host){var h=findPopHtml(host);if(host!=="main")return findChipsHtml(host)+h;var body=findChipsHtml()+h,map=D.app.main.search.map!==false&&LAB.wall==="lisbon"?wstFindHtml(lpGeom()):"";
   return(body?compHtml("panel",{kind:"glass",bare:true,hook:"fd-glass",html:body}):"")+(map?pipe("find.map",map):"")}
 /* a block of rows in the popup: its words above (for the eye), its name for the screen reader */
 function findGroup(title,rows){return(title?'<b class="fd-eye '+compCls("type",["eyebrow"])+'" aria-hidden="true">'+esc(title)+'</b>':"")+compHtml("list",{role:"rowgroup",label:title||"",rows:rows})}
@@ -191,11 +198,23 @@ function findAct(k,cell){var F=ui.find,it=F.items[k];if(!it)return;
   if(it.pick==="detail"){findBlur();if(ui.view!=="main")goScreen("main",{stop:"closed"});renderPhone(false);tapDetailOpen(it.id)}}
 /* the field put back to rest and its focus let go (the keyboard down), the popup closed */
 function findBlur(){var f=ph.querySelector('.fd[data-fdhost="'+(ui.find.host||"main")+'"] .fd-q');findReset();if(f){f.value="";if(document.activeElement===f)f.blur()}}
+/* a redraw with the field open (round L-dup): the old field leaves the page holding the focus, so its focusout is the redraw's, never the
+   visitor's (the field stays open); afterwards the new field takes the focus back, the caret at its end, the active row kept. Every
+   redraw of the phone (renderPhone) and of Main AR's chrome (screen/main.js mainPaint) runs inside it. Unity: the TextField keeps its
+   focus across a ListView rebuild (no redraw of the field). */
+function findHold(fn){var F=ui.find;F.hold++;try{return fn()}finally{F.hold--;if(!F.hold)findRefocus()}}
+function findRefocus(){var F=ui.find;if(!F.open||!F.host)return;var box=ph.querySelector('.fd[data-fdhost="'+F.host+'"]'),q=box&&box.querySelector(".fd-q");
+  /* the redraw took the field away (another screen, the tap's card): the search closes as a blur closes it */
+  if(!q){F.open=false;F.act=-1;F.cell=0;F.loupe=null;ph.classList.remove("ph--finding");return}if(document.activeElement===q)return;
+  var a=F.act,c=F.cell;q.focus({preventScroll:true});try{q.setSelectionRange(q.value.length,q.value.length)}catch(e){}if(a>=0&&F.items[a]){F.act=a;F.cell=c;findMark(box)}}
+/* a redraw is synchronous: whatever stopped one half-way, the hold never outlives it */
+on("renderPhone.before",function(){ui.find.hold++;clearTimeout(ui.findHoldT);ui.findHoldT=setTimeout(function(){ui.find.hold=0},0)});
+on("renderPhone.after",function(){var F=ui.find;F.hold=Math.max(0,F.hold-1);if(!F.hold)findRefocus()});
 /* the field's own field, from an event inside it */
 function findInputOf(t){return t&&t.classList&&t.classList.contains("fd-q")?t:null}
 function findHostOf(el){var b=el&&el.closest&&el.closest(".fd");return b?b.dataset.fdhost:""}
 ph.addEventListener("focusin",function(e){var t=findInputOf(e.target);if(!t)return;var F=ui.find,host=findHostOf(t);if(F.host!==host){F.host=host;F.q=t.value}F.open=true;F.act=-1;F.cell=0;findRepaint()},true);
-ph.addEventListener("focusout",function(e){var t=findInputOf(e.target);if(!t)return;var box=t.closest(".fd");if(e.relatedTarget&&box&&box.contains(e.relatedTarget))return;
+ph.addEventListener("focusout",function(e){var t=findInputOf(e.target);if(!t||ui.find.hold)return;var box=t.closest(".fd");if(e.relatedTarget&&box&&box.contains(e.relatedTarget))return;
   var F=ui.find;F.open=false;F.act=-1;var pop=box&&box.querySelector(".fd-pop");if(pop){pop.innerHTML="";pop.hidden=true}if(box){box.classList.remove("fd--open");findMark(box)}
   var xp=ph.querySelector(".xp");if(xp)xp.classList.remove("xp--finding");ph.classList.remove("ph--finding");F.loupe=null;
   /* the closed field on Main AR names a lasting filter (its pill) */
@@ -228,10 +247,13 @@ ph.addEventListener("click",function(e){var t=e.target;if(!t.closest||!t.closest
 /* ----- the microphone (round P10.7e, study _4.6 S9): the field's mic fills the field as typed text, and the finder runs on it ----- */
 /* what the field's voice does (1.3.7 › Search box › Voice): "field" (it fills the field), "ask" (it opens Ask about the view), "off" */
 function findVoice(){var v=D.app.main.search.voice;return v===true?"field":v===false?"off":v||"field"}
-/* the host's buttons in the field: its microphone (when it fills the field), and in Explore the Filters button (pressed while a filter
-   is on); Main AR adds its own (screen/main.js) */
+/* the host's buttons in the field: its microphone (when it fills the field) and the Filters button (round L-dup: one behaviour on Main AR
+   and in Explore: it opens the search on its chips, whose row ends in More filters; pressed while a filter is on; 1.3.7 › Filters button) */
+function findFilterBtnOn(){var sw=D.app.main.search;return sw.filter!==false&&(sw.filters||"both")!=="off"&&LAB.wall==="lisbon"}
 function findFieldTools(host){var h=findVoice()==="field"?compHtml("iconButton",{icon:"mic",size:"s",aria:TXT("find_mic"),attrs:' data-fdmic="'+host+'" aria-pressed="'+(ui.find.mic===host)+'"',hook:"fd-mic"}):"";
-  if(host==="explore"&&LAB.wall==="lisbon"&&findFilterLists().cats)h+=compHtml("iconButton",{icon:"sliders",size:"s",aria:TXT("find_filters"),attrs:' data-fdsheet="open" aria-pressed="'+findFilterOn()+'"'});return h}
+  if(findFilterBtnOn())h+=compHtml("iconButton",{icon:"sliders",size:"s",aria:TXT("find_filters"),attrs:' data-fdfilter="'+host+'" aria-pressed="'+findFilterOn()+'"'});return h}
+ph.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-fdfilter]");if(!b)return;e.stopPropagation();e.preventDefault();feedback("tap");
+  var q=ph.querySelector('.fd[data-fdhost="'+b.dataset.fdfilter+'"] .fd-q');if(q)q.focus({preventScroll:true})},true);
 /* the mic pressed: the field opens and the phone listens (its interim words typed in as they come); a browser with no recogniser, or one
    that cannot listen, hands over to the Lab's stand-in (phone/lab-mic.js) and says so under the field. Unity (PROPOSED): SpeechInput */
 function findMic(host){var inp=ph.querySelector('.fd[data-fdhost="'+host+'"] .fd-q');if(inp)inp.focus({preventScroll:true});var F=ui.find,Rec=window.SpeechRecognition||window.webkitSpeechRecognition,rec;
@@ -246,7 +268,7 @@ function findHeard(host,text){var F=ui.find,inp=ph.querySelector('.fd[data-fdhos
   if(inp){inp.value=F.q;if(document.activeElement!==inp)inp.focus({preventScroll:true})}findRepaint();emit("find.heard",F.q)}
 ph.addEventListener("click",function(e){var m=e.target.closest&&e.target.closest("[data-fdmic]");if(!m)return;e.stopPropagation();e.preventDefault();findMic(m.dataset.fdmic)},true);
 
-/* ----- the filter sheet (round P10.7e, study _4.7 §6.6, §9; Explore's Filters button): What it is (the categories, main and Also), What you
+/* ----- the filter sheet (round P10.7e, study _4.7 §6.6, §9; round L-dup: the chips' More filters, on Main AR and in Explore): What it is (the categories, main and Also), What you
    love (the interests the wall's places carry), In the 1755 earthquake (Lost · Damaged · Survived), Today (Still standing, round P10.7f); several at once, each chip with how
    many places it would show; Show N places, Clear all. The same filter as Search's chips (ui.findFilter, its one reader facetFilter), so
    the wall, the maps and the pointers keep it after the sheet closes. Unity (PROPOSED): FilterSheetView over FacetFilterRule ----- */
@@ -262,10 +284,11 @@ function findSheetHtml(){var E=findEntriesNow(),cx=findCtx(),f=findFilterNow(),q
     group("find_sheet_today","today",TODAYS.map(function(k){return{k:k,name:TXT("find_"+k)}}))+(findErasOn()?group("find_sheet_eras","eras",termsOf("era").map(function(t){return{k:t.id,name:L(t.name)}})):"")+
     '<div class="fd-sheeta">'+compHtml("button",{label:fmt(TXT("find_sheet_show"),fmtNum(ok)),kind:"main",width:"full",attrs:' data-fdsheet="show"'})+
       compHtml("button",{label:TXT("find_sheet_clear"),kind:"soft",width:"full",attrs:' data-fdsheet="clear"'+(findFilterOn()?"":' aria-disabled="true"')})+'</div>'})}
-function findSheetOpen(){ui.findSheet=true;findSheetPaint();emit("find.sheet",true)}
-function findSheetClose(){var was=ui.findSheet;ui.findSheet=false;var e=ph.querySelector(".fd-sheet");if(e)e.remove();if(was){emit("find.sheet",false);if(ui.view==="explore")renderPhone(false)}}
+function findSheetOpen(){var f=document.activeElement;if(findInputOf(f))f.blur();ui.findSheet=true;findSheetPaint();emit("find.sheet",true)}
+function findSheetHost(){return ui.view==="explore"||ui.view==="main"}
+function findSheetClose(){var was=ui.findSheet;ui.findSheet=false;var e=ph.querySelector(".fd-sheet");if(e)e.remove();if(was){emit("find.sheet",false);if(findSheetHost())renderPhone(false)}}
 function findSheetPaint(){var old=ph.querySelector(".fd-sheet"),sc=old?old.scrollTop:0;if(old)old.remove();if(!ui.findSheet)return;var d=document.createElement("div");d.innerHTML=findSheetHtml();var el=d.firstChild;ph.appendChild(el);el.scrollTop=sc}
-on("renderPhone.after",function(){if(ui.findSheet){if(ui.view!=="explore")findSheetClose();else findSheetPaint()}});
+on("renderPhone.after",function(){if(ui.findSheet){if(!findSheetHost())findSheetClose();else findSheetPaint()}});
 ph.addEventListener("click",function(e){var t=e.target;if(!t.closest)return;var b=t.closest("[data-fdsheet]");
   if(b){e.stopPropagation();e.preventDefault();if(b.getAttribute("aria-disabled")==="true")return;feedback("tap");var k=b.dataset.fdsheet;if(k==="open")findSheetOpen();else if(k==="clear")findFilterClear();else findSheetClose();return}
   var c=t.closest("[data-fdfacet]");if(c){e.stopPropagation();e.preventDefault();if(c.getAttribute("aria-disabled")==="true")return;feedback("tap");var q=c.dataset.fdfacet.split("|");findFacetToggle(q[0],q[1])}},true);
@@ -298,7 +321,13 @@ function findMapRows(){var G=lpGeom(),R=LOUPE_RULES,v=loupeView(G.size,G.ppm0,G.
   for(var i=0;i<pts.length;i++)for(var j=i+1;j<pts.length;j++){var d=Math.hypot(pts[i].x-pts[j].x,pts[i].y-pts[j].y);if(!best||d<best.d)best={d:d,a:pts[i].p,b:pts[j].p}}
   return rowRo("The strip and the loupe","The strip: the wall at the panel's width, or "+R.thumbMax+" pt tall for a wall nearer a square (this wall: "+Math.round(G.strip.w)+" × "+Math.round(G.strip.h)+" pt, "+n1(G.map)+" pt a metre). The loupe: a "+R.size+" pt square ("+R.sizeL+" at text L), "+R.gap+" pt above the strip, "+R.ppm+" pt a metre or the scale that keeps every pair "+R.pair+" pt apart, at most "+R.maxX+"× the strip (this wall: "+Math.round(G.ppm0)+", "+n1(v.shown)+" m shown); − / + at "+R.steps[0]+"× and "+R.steps[2]+"× against "+R.steps[1]+"×; places closer than "+R.pair+" pt are one cluster. Fun: one zoom, a round glass. Reduce Motion: a fade.","Code declarations (LOUPE_RULES, WallGeometry PROPOSED): the study's tokens, the same on every wall.")+
     rowRo("Every place can be tapped in the loupe",best?"The closest places ("+L(best.a.name)+", "+L(best.b.name)+") are "+fmtNum(Math.round(best.d*100))+" cm apart: the loupe needs "+Math.round(G.need)+" pt a metre to keep them "+R.pair+" pt apart; its default is "+Math.round(G.ppm0)+(G.ppm0*best.d>=R.pair-0.01?" (they are "+Math.round(G.ppm0*best.d)+" pt apart).":": at its default they cluster."):"Fewer than two places.","A passive check of this wall: at the loupe's default scale every two places are a whole fingertip apart.")}
-on("find.editRows",function(h){return h+findEditRows()});
+/* its parts' rows (Marker Config's registry FIND_ROWS, editor/global-tab.js, drawn on App › 1.3.7 by the tree): the Search box, the Filters button */
+FIND_ROWS["g:10s"]=function(){var M="D.app.main";
+    return row("Search",pseg(M+".search.at",["top","off"],["At the top","Off"]),"One field on Main AR and in Explore: it suggests places as the visitor types (its On tap opens), then hands any other question to Ask about the view. Off: neither screen shows it.")+
+      row("Voice",pseg(M+".search.voice",["field","ask","off"],["Fills the field","Opens Ask","Off"]),"A microphone in the field (on Main AR and in Explore). Fills the field: what the visitor says is written in the field as if typed, and the rows appear as they would for typing; a place's name picks nothing by itself. Opens Ask: it opens Ask about the view to talk. Without a microphone the visitor types.",true)+
+      row("“Near …”",pseg(M+".near",["search","off"],["In the search field","Off"]),"The place nearest the screen's centre names the search field: “Near Twin-tower church”.")+findEditRows()};
+FIND_ROWS["g:10f"]=function(){var M="D.app.main";
+    return row("Filter button",pseg(M+".search.filter",["true","false"],["On","Off"]),"A button in the search field that opens the search on its filter chips (Search box › Filters); pressed while a filter is on. Hidden when the Filters are Off.")};
 edPart("pl:keywords",function(){var p=placeEdited();if(!p)return note("This point does not stand on the wall's panorama yet: its keywords come with it.");p.keywords=p.keywords||T("","");
   var box=kWords(p.keywords,function(l){return'data-fdkw="'+esc(p.id)+'|'+l+'" aria-label="'+esc("Keywords of "+wordIn(p.name,"en")+" ("+langNameEn(l)+")")+'"'},{kind:"optional"});
   return row("Keywords",box+kWordMarks(box),"Other words a visitor may type for this place, comma-separated, in each language (the search finds it by them: App › 1.3.7). A word several places share, or one with its translations, belongs in Languages & Terms › Terms (a synonym group).")});

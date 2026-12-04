@@ -6,7 +6,10 @@ the POI Editor that configures it. It specifies the Unity app: its tokens, folde
 is an experiment until it is judged in the real scene. The plan it follows: `../../_4.2_Lab_Merge_Plan.md`; a new chat starts from
 `../../_4.2.1_Handoff.md`.
 
-- **The link:** https://claude.ai/artifact/KcnbsjhVrekYqyr43C2TKh (the page plus its files; private to the developer).
+- **The link:** https://claude.ai/artifact/7JRP5QuZwQNg3592A59ATc (the page plus its files; private to the developer; published from a
+  clean copy of HEAD, skill `lab-publish`).
+- **The one Lab:** this folder, served by `tools/serve.py` (port 8642). Every test, capture and print runs it; a copy is only a fresh
+  `git worktree` of HEAD made for a core or full run (below) and removed after it; never an older worktree, a temp stage or a scratch copy.
 - **This folder:** `lab_src/` (the code, its build, tests and tools), beside `../voicebench/` (the guide's recorded voices),
   `../music/` (the guide's music), `../sfx/` (the scenes' sound effects, `sfx/sounds.js`), `../design_review/` (the review pages the developer answers), `../research/` and `../briefs/`.
 
@@ -176,6 +179,10 @@ fix, a family of rows), counted by rounds, never by date; a prototype's tests ne
 
 ## Look
 
+- **A print presses what the developer presses:** a capture puts the phone in its state through the console's scenes (Guide › Ask Azu ›
+  console, `AGSCENES`: e.g. `fs_loupe` types "pa" into the search) or the page's own calls (`goScreen`, `openOverlay`), then waits; it
+  never redraws the phone (`renderPhone`) after an interaction it printed (a redraw is not what a visitor does), and it types through the
+  field (`fsType`), never by setting its value.
 The profile matrix (`tools/review/`, Python Playwright with the installed Edge, over the local server): rows the audience x the style
 (Premium / Playful) x light / dark x text M / XL (the visitor's `P.profile`), columns the four devices (390 x 844, 844 x 390, 820 x 1180,
 1180 x 820).

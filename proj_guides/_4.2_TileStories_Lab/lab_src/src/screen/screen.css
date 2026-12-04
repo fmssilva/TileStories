@@ -9,21 +9,17 @@
 /* Explore, from the registry (screen/explore.js): the title role, an icon button, the list of rows, the glass
    button; on the app's page ground, its space and radius the density and roundness knobs set */
 .xp{min-height:100%;box-sizing:border-box;padding:calc(var(--ts-touch-target) + var(--ts-space-2)) var(--ts-space-4) var(--ts-space-5);background:var(--ts-bg);color:var(--ts-ink)}
-.xp-h{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--ts-space-3);margin:0 var(--ts-space-1) var(--ts-space-4)}
 .xp-cam{margin:0 0 var(--ts-space-4)}
 .xp-cam .ts-list{background:var(--ts-tonal)}
-.xp-h small{display:block;margin-top:var(--ts-space-2)}
 .xp-list .ts-row{cursor:pointer}
 /* while the visitor types in its search field, the suggestions take the list's place (world/find.js) */
-.xp--finding .xp-list{display:none}
+.ph .xp.xp--finding .xp-list{display:none}   /* over the formats' own layout of the list (screen/formats.css) */
 .xp-sec{display:flex;flex-direction:column;gap:var(--ts-space-2);margin-bottom:var(--ts-space-5)}
 .xp-sec > b{margin:0 var(--ts-space-1)}
 /* round P10.7e: the places under their section's name; the filter chips under the field */
 .xp-zone{display:flex;flex-direction:column;gap:var(--ts-space-1)}
 .xp-zone + .xp-zone{margin-top:var(--ts-space-2)}
 .xp-zone__t{margin:0 var(--ts-space-1);color:var(--ts-ink-2)}
-.xp-chips{margin:var(--ts-space-2) 0 var(--ts-space-4)}
-.xp--finding .xp-chips{display:none}
 /* Explore is a screen of its own, the whole screen in every format (screen/formats.css) */
 .ph.on-explore,.ph.on-explore .scr{background:var(--ts-bg)}
 /* the phone's screen never scrolls the Lab's page behind it (a real phone has none): a scroll that reaches its end stays in it */

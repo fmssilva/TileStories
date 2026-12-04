@@ -144,20 +144,14 @@ on("renderPhone.after",function(keep){var inCard=ui.view==="main",nb=document.ge
   if(nb&&inCard){nb.innerHTML=navbar();var vis=D.card.sections.filter(shownOnBar);
     if(D.poi.card.length<c.minBlocks||vis.length<2||(c.showAt==="full"&&c.pos==="top"&&ui.stop!=="full")||(c.showFrom==="hero"&&scr.scrollTop<200))nb.style.display="none";
     nb.className=navBarCls()+(nb.classList.contains("hintring")?" hintring":"");COMPONENTS.navBar.fit(nb)}
-  /* Settings keeps its scroll across a redraw (a tap on one of its choices redraws the phone: the sheet stays where the visitor is) */
-  var vs=ph.querySelector(".vset"),vsTop=vs?vs.scrollTop:0;
-  [".vset",".vset-dim",".card-contents",".ts-sheet__head--peek"].forEach(function(k){var o=ph.querySelector(k);if(o)o.remove()});
+  [".card-contents",".ts-sheet__head--peek"].forEach(function(k){var o=ph.querySelector(k);if(o)o.remove()});
   if(inCard&&ui.stop==="peek")ph.insertAdjacentHTML("beforeend",compHtml("sheet",{part:"head",peek:true,title:L(D.poi.hero.title),line:L(UI.where)}));
-  if(settingsHost()&&overlayOn("settings")){ph.insertAdjacentHTML("beforeend",settingsPanel());var nv=ph.querySelector(".vset");if(nv&&vsTop)nv.scrollTop=vsTop}
   if(inCard&&overlayOn("contents")&&D.card.ctl.contents.on){ph.insertAdjacentHTML("beforeend",contentsSheet())}});
 scr.addEventListener("scroll",function(){if(ui.view!=="main")return;var nb=document.getElementById("navbar"),c=D.card.ctl.bar;if(nb&&c.on&&c.showFrom==="hero"&&ui.stop!=="peek"&&ui.stop!=="closed"){var was=nb.style.display;nb.style.display=scr.scrollTop<200?"none":"";if(was&&!nb.style.display)COMPONENTS.navBar.fit(nb)}
   var st=ph.querySelector(".card-sticky");if(st&&D.card.ctl.stickySlide){var y=scr.scrollTop,dir=y>(ui._lastY||0);st.classList.toggle("away",dir&&y>40&&y<scr.scrollHeight-scr.clientHeight-20);ui._lastY=y}},{passive:true});
 ph.addEventListener("click",function(e){var t=e.target;
+  /* the card's gear opens Settings (V1b deletes the gear; Settings' own taps are phone/settings.js's) */
   var ch=t.closest('[data-act="cardsettings"]');if(ch&&ui.view==="main"){e.stopPropagation();setOverlay("settings",!overlayOn("settings"));renderPhone(true);return}
-  if(t.closest("[data-vset-close]")){e.stopPropagation();setOverlay("settings",false);renderPhone(true);return}
-  var vo=t.closest("[data-vis]");if(vo){e.stopPropagation();var p=vo.dataset.vis.split("|");if(p[0]==="lang"){setProfile("lang",p[1],"settings");renderAll(true);return}if(p[0]==="sounds"||p[0]==="vibration"||p[0]==="ambience")P.vis[p[0]]=p[1]==="true";emit("profileChanged",p[0]);renderAll(true);return}
-  /* a profile choice in Settings: the same P.profile field as the profile bar (setProfile, core/profile.js) */
-  var pf=t.closest("[data-prof]");if(pf){e.stopPropagation();if(pf.disabled)return;var q=pf.dataset.prof.split("|");setProfile(q[0],q[1],"settings");renderAll(true);return}
   if(t.closest("[data-navmore]")){e.stopPropagation();setOverlay("contents",true);renderPhone(true);return}
   if(t.closest("[data-csheet-close]")){e.stopPropagation();setOverlay("contents",false);renderPhone(true);return}
   var cr=t.closest(".card-contents [data-csec]");if(cr){e.stopPropagation();setOverlay("contents",false);renderPhone(true);return}

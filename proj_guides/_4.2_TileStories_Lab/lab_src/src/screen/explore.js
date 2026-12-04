@@ -12,7 +12,7 @@
    the preview bar's Camera / No camera switch (LAB.noCamera, Lab-only) stands in for a phone without it. Without the camera the
    wall is never drawn, the card opens at Full and closing it goes back to Explore (screen/router.js's sheetTo). */
 LAB.noCamera=false;
-D.app.explore={places:true,tours:true,search:true};
+D.app.explore={places:true,tours:true};
 /* its sections' order (round L2c, App › 1.3.6 › Explore › Sections): an item list over the screens' section registry (host explore), one
    order per Audience (a declared field: Fun plays first, its games and moments before the tours); the switches (Places, Tours, Stories)
    are each section's own, shared. Unity: ExploreConfig.sections, a ProfileValues cell per audience, SectionRegistry */
@@ -67,10 +67,9 @@ function exploreCamRefused(){return camWithout()}
 function exploreCamRow(){if(!exploreCamRefused())return"";
   return'<div class="xp-cam">'+compHtml("list",{rows:[{lead:{icon:"camera"},title:TXT("explore_cam"),line:TXT("explore_cam_line"),trail:{chev:1},button:true,attrs:' data-xpcam="1"'}]})+'</div>'}
 function exploreCamOn(){return gdCamAgain("Explore: Turn on the camera")}
-function exploreScreen(){var E=D.app.explore,lis=LAB.wall==="lisbon";
-  return'<div class="xp'+(E.search&&findTyping("explore")&&ui.find.open?" xp--finding":"")+'"><div class="xp-h"><div><b class="'+compCls("type",["display"])+'">'+TXH("explore_title")+'</b><small class="'+compCls("type",["caption"])+'">'+TXH("explore_line")+'</small></div>'+
-   (cameraOn()?compHtml("iconButton",{icon:"close",aria:TXT("explore_wall"),attrs:' data-xpwall="1" title="'+TXH("explore_wall")+'"'}):"")+'</div>'+
-   exploreCamRow()+(E.search?findFieldHtml("explore",TXT("explore_search"),findFieldTools("explore")):"")+(lis&&E.places?'<div class="xp-chips">'+findChipsHtml("explore")+'</div>':"")+
+function exploreScreen(){
+  return'<div class="xp'+(findOn()&&findTyping("explore")&&ui.find.open?" xp--finding":"")+'">'+compHtml("topBar",{form:"screen",hook:"xp-h",title:TXT("explore_title"),line:TXT("explore_line"),trail:cameraOn()?"close":"none",aria:{trail:TXT("explore_wall")},attrs:{trail:' data-xpwall="1" title="'+TXH("explore_wall")+'"'}})+
+   exploreCamRow()+(findOn()?findFieldHtml("explore",TXT("explore_search"),findFieldTools("explore")):"")+
    '<div class="xp-list">'+sectionsHtml("explore",pv("D.app.explore.sections"),{})+'</div></div>'}
 /* the self-test's signature: Explore as drawn for the bar's options (its sections, in the audience's order) */
 on("modelSig.before",function(cx){if(!sigWant(/^@D\.app\.explore\./))return;cx.xp=sectionsOf("explore",pv("D.app.explore.sections"),{}).join()});

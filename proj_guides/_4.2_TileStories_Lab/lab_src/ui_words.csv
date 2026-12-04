@@ -1472,7 +1472,6 @@ main_bar_settings,,ap:main · The action bar's Settings button.,Settings,Defini�
 main_search_ph,,ap:main · The search field's placeholder on the main screen.,Search or ask,Procura ou pergunta,AppShell
 main_near,,ap:main · The search field's placeholder when a place is near the screen's centre ({0}: its name).,Near {0},Perto de {0},AppShell
 main_voice,,ap:main · The search field's voice button (it opens Ask about the view to talk).,Search by voice,Procurar por voz,AppShell
-main_filter,,ap:main · The search field's filter button (the category chips).,Filter by category,Filtrar por categoria,AppShell
 main_cat_all,,ap:main · The category filter's first chip: every place.,All,Todos,AppShell
 main_ask_q,,g:10s · The search's last row: the question handed to the guide ({0}: the words typed; {name} the mascot's name).,Ask {name}: “{0}”,Perguntar ao {name}: “{0}”,Find
 main_ask_line,,"g:10s · Under the search's Ask row: the guide's line (round P10.7b; Fun's here, Expert's in its cell), said the first time the row shows in a visit. A new voice line.","Not a place? Ask me, and I'll tell you all about what you see!","Não é um lugar? Pergunta-me, e eu conto-te tudo sobre o que vês!",Find
@@ -1522,7 +1521,8 @@ find_det_show,,g:10s · A detail's summary card: the button that turns the camer
 find_det_show.expert,,g:10s · Expert's own words (the row above: every other audience),Show me,Mostrar,Find
 find_det_shown,,g:10s · A detail's summary card: the guide's line as the detail glints after Show me. A new voice line.,"There it is, sparkling! Can you see it?","Ali está, a brilhar! Consegues vê-lo?",Find
 find_det_shown.expert,,g:10s · Expert's own words (the row above: every other audience),"Here it is, where the tiles glint.","Aqui está, onde os azulejos brilham.",Find
-find_filters,,"g:10s · Explore's filter button and the filter sheet's title (round P10.7e, _4.7 §6.6).",Filters,Filtros,Find
+find_filters,,"g:10s · The search field's filter button (Main AR and Explore) and the filter sheet's title (round P10.7e, _4.7 §6.6).",Filters,Filtros,Find
+find_more,,g:10s · The last chip of the search's filter chips: it opens the filter sheet (round L-dup).,More filters,Mais filtros,Find
 find_sheet_cats,,g:10s · The filter sheet: the categories (what a place is: Marker Config › 2.1).,What it is,O que é,Find
 find_sheet_ints,,"g:10s · The filter sheet: the interests (what the visitor cares about: Languages & Terms › Terms, kind Interest).",What you love,O que adoras,Find
 find_sheet_ints.expert,,g:10s · Expert's own words (the row above: every other audience),Interests,Interesses,Find
@@ -1532,6 +1532,7 @@ find_fate_damaged,,g:10s · The 1755 fate: every step between the first and the 
 find_fate_survived,,g:10s · The 1755 fate: the condition scale's first step.,Survived,Sobreviveu,Find
 gallery_years_today,,el:carousel · The Gallery's year band (Library › 5.2 › Carousel › Order: By date): a picture that depicts the present.,today,hoje,Card
 find_sheet_today,,"g:10s · The filter sheet (round P10.7f): whether a place still stands in the city today (its Today, Places › 3.3.1).",Today,Hoje,Find
+find_sheet_eras,,g:10f · The filter sheet's era row (Expert; 1.3.7 › Filters button › Era): the styles and periods of the wall's places.,Era,Época,Find
 find_today_standing,,g:10s · The filter sheet's Today chip: the places still standing (Today: Standing).,Still standing,Ainda de pé,Find
 find_sheet_show,,g:10s · The filter sheet's button ({0}: the places that pass).,Show {0} places,Mostrar {0} lugares,Find
 find_sheet_clear,,g:10s · The filter sheet: every filter off.,Clear all,Limpar tudo,Find

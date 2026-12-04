@@ -1,6 +1,7 @@
 /* The wall behind the card (wallLayer) and the test walls: Ribeira and Belém, pan and zoom (WALLS, camGeom, camPaint); each drag or zoom is the phone moving (phone.moved). Ask about the view > Azu comments links to the guidance that says them (Guide › 7.4 Azu speaks up › Content › What's in view). */
 function wallLayer(){var w=document.getElementById("wall");if(!w){w=document.createElement("div");w.id="wall";w.className="wall";ph.insertBefore(w,ph.firstChild.nextSibling)}
-  w.innerHTML='<button class="mk" type="button" data-marker="painting" style="left:52%;top:30%" aria-label="The Ribeira Palace"><span>'+sicon("info",20)+'</span><b>The Ribeira Palace</b></button><button class="mk dim" type="button" style="left:22%;top:58%" aria-label="Lisbon Cathedral"><span>'+sicon("star",18)+'</span><b>Lisbon Cathedral</b></button>';
+  /* its markers: world/markers.js's (wallLayer.after), in the world's point looks */
+  w.innerHTML="";
   emit("wallLayer.after",w);return w}
 /* the Lab opens on the authored wall, the Lisbon 1755 panorama (call 53 a), framed on the Ribeira Palace and the Twin-tower church */
 LAB.wall="lisbon";ui.camX=.82;ui.camY=.5;ui.camZoom=1.1;
