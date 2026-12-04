@@ -100,4 +100,4 @@ Cada passo de mandar um agente implementar uma ronda no lab ou no unity, seguir 
 - **diario de noite**: `__night_diary.md` - para anotar o que se vai fazendo e decisões tomadas quando o admin manda continuar de forma autónoma - quando admin pede resumo do que se passou, dar-lhe resumo dos detalhes e decisoes importantes e limpar o ficheiro.
 - **Lab:** https://claude.ai/artifact/7JRP5QuZwQNg3592A59ATc
 - **Kits:** `_6.8` (Serviços), `_6.9` (Parede), `_6.10` (Guia).
-- **Páginas de validação:** `_4.2_TileStories_Lab/design_review/v*_validacao.html`, publicadas como artifact.
+- **Páginas de validação:** `_4.2_TileStories_Lab/design_review/v*_validacao.html`, publicadas como artifact. Sequenciais: por cada conjunto de prints, o que estamos a ver → prints → pormenores a analisar → decisões desse conjunto (formato em `lab-round` §2).
