@@ -400,7 +400,7 @@ explore_cam,,s9explore · Explore's row at its top when the camera was refused (
 explore_cam_line,,s9explore · That row's second line.,Point at the wall and its places light up.,Aponta para a parede e os lugares acendem-se.,AppShell
 explore_wall,,s9explore · Explore's button back to the wall (with the camera).,Back to the wall,Voltar à parede,AppShell
 settings_azu_place,,s7gbtn · Settings › The guide (round V1b): where Azu rests on the wall (the twin of dragging him).,Azu's place,O lugar do Azu,Guide
-settings_azu_fab,,s7gbtn · Azu's place (round V1c): resting in the AI button.,In ✦,No ✦,Guide
+settings_azu_fab,,s7gbtn · Azu's place (round V1c): resting in the AI button.,In ✦,No botão ✦,Guide
 settings_azu_left,,s7gbtn · Azu's place: the left edge.,Left edge,Borda esquerda,Guide
 settings_azu_right,,s7gbtn · Azu's place: the right edge.,Right edge,Borda direita,Guide
 az_drag_tip,,"s7gbtn · Azu's first-time tip on the wall (round V1b, once): the visitor may drag him.","If I'm in the way, drag me to a corner.","Se eu estiver no caminho, arrasta-me para um canto.",Guide

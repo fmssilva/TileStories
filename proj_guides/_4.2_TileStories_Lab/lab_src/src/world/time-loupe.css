@@ -1,7 +1,7 @@
 /* The time loupe (world/time-loupe.js, round 80 % · Play and extras): the glass's rim over the wall (the other time is drawn inside it on
    the wall's canvas), the stop chip on its rim, its close button, "No change here" and What changed's counter. Every value a theme
    token. Unity: TimeLoupeView (a UI Toolkit ring, USS from the same tokens) over the stencil-masked TimePatch layer. */
-.tlp{position:absolute;z-index:6;box-sizing:border-box;border-radius:var(--ts-radius-round);box-shadow:inset 0 0 0 var(--ts-chosen-border) var(--ts-accent),0 0 0 var(--ts-space-1) var(--ts-app-glass),var(--ts-glass-shadow);pointer-events:none}
+.tlp{position:absolute;z-index:6;box-sizing:border-box;border-radius:var(--ts-radius-round);box-shadow:inset 0 0 0 var(--ts-chosen-border) var(--ts-accent-ring),0 0 0 var(--ts-space-1) var(--ts-app-glass),var(--ts-glass-shadow);pointer-events:none}
 .tlp__glass{position:absolute;inset:0;border-radius:var(--ts-radius-round);cursor:grab;pointer-events:auto;touch-action:none}
 .tlp__glass:active{cursor:grabbing}
 /* the rim's soft ripple while the glass rests (none under Reduce Motion) */
@@ -22,7 +22,7 @@
   background:var(--ts-surface);color:var(--ts-ink);font:700 var(--ts-size-body)/1.2 var(--ts-font-display);box-shadow:var(--ts-glass-shadow)}
 .tlp__acts{position:absolute;left:50%;top:100%;translate:-50% var(--ts-space-3);display:flex;gap:var(--ts-space-2);width:max-content;pointer-events:auto}
 /* Fun: the magic glass, a thicker rim */
-.tlp--fun{box-shadow:inset 0 0 0 calc(2 * var(--ts-chosen-border)) var(--ts-accent),0 0 0 var(--ts-space-2) var(--ts-surface),var(--ts-glass-shadow)}
+.tlp--fun{box-shadow:inset 0 0 0 calc(2 * var(--ts-chosen-border)) var(--ts-accent-ring),0 0 0 var(--ts-space-2) var(--ts-surface),var(--ts-glass-shadow)}
 .tlp--fun .tlp__stop{font-size:var(--ts-size-body)}
 /* text L: the stop chip large, under the glass (outside the circle) */
 .tlp--big .tlp__stop{top:auto;bottom:0;translate:-50% calc(100% + var(--ts-space-2));font-size:var(--ts-size-body)}

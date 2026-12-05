@@ -61,7 +61,7 @@ ok('[mode] the visitor\'s Dark over the wall\'s Light; Phone = the phone\'s own 
 const RC = (p, e) => cx.profileResolve(prof(p), D.app, cx.wallThemeAt, env(e));
 const pe = RC({ audience: 'expert' }), pf = RC({ audience: 'fun' }), py = RC({ theme: 'playful' }), pyx = RC({ theme: 'playful', audience: 'expert' });
 ok('[order] the knobs: the cell of the visitor\'s style and mode, whatever the audience (Expert and Fun on Premium: Soft, Heritage; no audience Sharp)', ['soft', 'heritage'].join() === [pe.picks.roundness, pe.picks.accent].join() && JSON.stringify(pe.picks) === JSON.stringify(pf.picks), [pe.picks, pf.picks]);
-ok('[order] ...Playful\'s cells hold the own Round of Balloons,, Cobalt (for an Expert too: the cell, nothing over it)', py.picks.roundness === 'round' && py.picks.accent === 'cobalt' && py.picks.style === 'balloons' && JSON.stringify(py.picks) === JSON.stringify(pyx.picks), [py.picks, pyx.picks]);
+ok('[order] ...Playful\'s cells hold the own Round of Balloons, Marigold (V7d) (for an Expert too: the cell, nothing over it)', py.picks.roundness === 'round' && py.picks.accent === 'marigold' && py.picks.style === 'balloons' && JSON.stringify(py.picks) === JSON.stringify(pyx.picks), [py.picks, pyx.picks]);
 const keepR = JSON.stringify(D.app.theme.roundness); D.app.theme.roundness['theme:playful|mode:light'] = 'sharp';
 ok('[order] ...a Playful cell written Sharp shows Sharp on Playful (no style pick over a cell, call 33 h)', RC({ theme: 'playful' }).picks.roundness === 'sharp', RC({ theme: 'playful' }).picks.roundness);
 D.app.theme.roundness = JSON.parse(keepR);

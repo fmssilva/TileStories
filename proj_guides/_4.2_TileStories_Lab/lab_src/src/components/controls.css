@@ -45,7 +45,7 @@
    message under it (the field's message part). Unity: SegmentedView / the Toggle / the slider's classes */
 .ts-seg--pressed .ts-seg__item--on,.ts-switch--pressed,.ts-slider--pressed .ts-slider__thumb{scale:.94}
 .ts-seg--pressed .ts-seg__item--on,.ts-slider--pressed .ts-slider__thumb{box-shadow:inset 0 0 0 var(--ts-touch-target) var(--ts-press-shade)}
-.ts-seg--focus .ts-seg__item--on,.ts-switch--focus,.ts-slider--focus .ts-slider__thumb,.ts-seg__item:focus-visible,.ts-switch:focus-visible{outline:none;box-shadow:0 0 0 var(--ts-focus-gap) var(--ts-sheet-open),0 0 0 calc(var(--ts-focus-gap) + var(--ts-focus-width)) var(--ts-accent)}
+.ts-seg--focus .ts-seg__item--on,.ts-switch--focus,.ts-slider--focus .ts-slider__thumb,.ts-seg__item:focus-visible,.ts-switch:focus-visible{outline:none;box-shadow:0 0 0 var(--ts-focus-gap) var(--ts-sheet-open),0 0 0 calc(var(--ts-focus-gap) + var(--ts-focus-width)) var(--ts-accent-ring)}
 .ts-switch:disabled{box-shadow:none}
 .ts-seg--error{box-shadow:inset 0 0 0 var(--ts-chosen-border) var(--ts-danger)}
 .ts-slider--error .ts-slider__track::before{box-shadow:inset 0 0 0 var(--ts-chosen-border) var(--ts-danger)}

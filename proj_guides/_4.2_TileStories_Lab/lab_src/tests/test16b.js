@@ -49,7 +49,7 @@ const { chromium, labUrl } = require('./pw');
     ok('[floor] specimen e, Premium dark: the floor measured on V6\'s walls (' + (f && Math.round(f.floor * 100)) + ' %, the ' + (f && f.wall) + ' wall, ' + (f && f.n) + ' letters)', !!f && f.n >= 20 && f.floor > 0.5 && f.floor <= 0.92 && !f.unreached, f);
     await R('ui.tab="app";ui.level=1;ui.stylesPane="style";ui.stylesTab="";ui.op=Object.assign(ui.op||{},{"n:1.2":true,"n:1.2.1":true,"ap:look":true});renderAll(false);""'); await W(500);
     const num = '#ed input[type="number"][data-num="@D.app.theme.glassOpacity"]';
-    const typeOp = async v => { for (let k = 0; k < 3; k++) { try { await W(500); await p.locator(num).first().scrollIntoViewIfNeeded(); await p.locator(num).first().fill(String(v)); await p.locator(num).first().press('Enter'); await W(600); return } catch (e) { if (k === 2) throw e } } };   // the floor's measure redraws the Editor once
+    const typeOp = async v => { for (let k = 0; k < 3; k++) { try { await W(500); await p.locator(num).first().scrollIntoViewIfNeeded(); await p.locator(num).first().fill(String(Math.round(v * 100))); await p.locator(num).first().press('Enter'); await W(600); return } catch (e) { if (k === 2) throw e } } };   // the floor's measure redraws the Editor once
     const lowV = f ? Math.max(0.5, Math.round((f.floor - 0.1) * 100) / 100) : 0.5;
     await typeOp(lowV);
     const w1 = await J('{v:pv("D.app.theme.glassOpacity",{theme:"premium",mode:"dark"}),warn:!!ed.querySelector("[data-glass-warn=\\"dark\\"]"),css:themeGlassAt("glass","dark").css}');
@@ -57,6 +57,8 @@ const { chromium, labUrl } = require('./pw');
     await typeOp(0.92);
     const w2 = await J('{v:pv("D.app.theme.glassOpacity",{theme:"premium",mode:"dark"}),warn:!!ed.querySelector("[data-glass-warn]")}');
     ok('[floor] at the default (0.92): no warning', !w2.warn && +w2.v === 0.92, w2);
+    const shown = await R(`(function(){var n=ed.querySelector('${num}');return n?n.value+'|'+(n.nextElementSibling?n.nextElementSibling.textContent:''):''})()`);
+    ok('[floor] the field reads as a percentage like its Light / Dark label (V7d): 92 %', shown === '92|%', shown);
 
     // ---------- [options] ----------
     await R('ui.stylesPane="materials";ui.op=Object.assign(ui.op||{},{"ap:mat":true,"ap:mat:glass":true});renderAll(false);kitSpecOpen("e");""'); await W(1200);

@@ -13,7 +13,7 @@ MODULES = ['src/core/open.js', 'src/core/assets.js', 'src/core/catalogues.js', '
            'src/editor/json.js', 'src/editor/card-tab.js', 'src/editor/demo.js', 'src/editor/global-tab.js', 'src/editor/looks.js',
            'src/editor/selftest-texts.js', 'src/phone/shell.js', 'src/screen/device.js', 'src/screen/choose.js',
            'src/components/registry.js', 'src/components/buttons.js', 'src/components/chips.js', 'src/components/controls.js', 'src/components/fields.js', 'src/components/lists.js',
-           'src/components/surfaces.js', 'src/components/messages.js', 'src/components/talk.js', 'src/components/type.js', 'src/components/media.js', 'src/components/nav.js', 'src/components/card.js', 'src/components/shapes.js', 'src/card/motion.js', 'src/card/interactions.js',
+           'src/components/surfaces.js', 'src/components/messages.js', 'src/components/talk.js', 'src/components/type.js', 'src/components/media.js', 'src/components/nav.js', 'src/components/card.js', 'src/components/shapes.js', 'src/components/frames.js', 'src/card/motion.js', 'src/card/interactions.js',
            'src/card/sections.js', 'src/phone/sheet.js', 'src/phone/feedback.js', 'src/editor/selftest.js',
            'src/editor/words-tab.js', 'src/editor/focus.js', 'src/editor/accordion.js', 'src/editor/guide-tab.js', 'src/editor/app-tab.js', 'src/editor/app-tokens.js',
            'src/card/chrome.js',

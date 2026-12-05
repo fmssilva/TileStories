@@ -141,11 +141,23 @@ on("kit.iconButton",function(arg){if(arg==="sheetx"){ui.kit.sheet="peek";return[
    lists them. Unity: ThemeAsset.surfaces (PROPOSED: a SurfaceStyle list; the USS generator writes .ts-mat-<key>) ----- */
 var MATERIALS=[
   {key:"glass",name:"Glass",cls:"ts-mat-glass",glass:true,tokens:["--ts-glass-tint","--ts-glass-opacity","--ts-glass-over","--ts-glass-over-ink","--ts-glass-over-edge","--ts-glass-volume","--ts-glass-drop","--ts-glass-over-shadow","--ts-app-glass-blur"],
-    parts:"--raised (the rim and the fitted lift: --lift-s, --lift-m, the large by default), --edge (a bordered piece's edge); --read is the one density (V7c). Its options (D.app.materials.glass): Volume, Cloud (its density between two values, still), Cloud drift",
-    uses:"the action bar, the search, the pointers, the Mini, the AR panel, the card on the wall (one class: ts-mat-glass)",unity:"colour with alpha (Native, linear blend) + the rim; the lift a 9-slice sprite (Import); no blur behind a panel (V6)"},
+    parts:"--raised (the rim and the fitted lift: --lift-s, --lift-m, the large by default), --edge (a bordered piece's edge); --read is the one density (V7c). Its options (D.app.materials.glass, declared in opts): Volume, Cloud (its density between two values, still), Cloud drift",
+    uses:"the action bar, the search, the pointers, the Mini, the AR panel, the card on the wall (one class: ts-mat-glass)",
+    opts:[{key:"volume",label:"Volume",values:["on","off"],labels:["On","Off"],def:"on",help:"A thin light rim on top, a soft inner shadow and a deeper drop shadow, so a piece stands off the wall without a denser glass (V6 d2). Unity: 9-slice sprites (Import)."},
+      {key:"cloud",label:"Cloud",values:["off","on"],labels:["Off","On"],def:"off",help:"The glass's density varies in soft, still patches between the two values below, so the camera reads as patches, not a picture behind a pane. Off by default. Unity: a UI Shader Graph material (Build, a spike)."},
+      {key:"cloudLo",label:"Cloud from",slider:[0.5,1,0.01],def:0.88,when:["cloud","on"],help:"The cloud's thinnest density (linear). The words' contrast stands on it: keep it at the readability floor or above."},
+      {key:"cloudHi",label:"Cloud to",slider:[0.5,1,0.01],def:0.98,when:["cloud","on"],help:"The cloud's densest patches (linear)."},
+      {key:"drift",label:"Cloud drift",values:["off","on"],labels:["Off","On"],def:"off",when:["cloud","on"],help:"The cloud slides slowly (about 10 px a second); still under Reduce Motion. Off by default."}],unity:"colour with alpha (Native, linear blend) + the rim; the lift a 9-slice sprite (Import); no blur behind a panel (V6)"},
   {key:"solid",name:"Solid",cls:"ts-panel--solid",tokens:["--ts-panel","--ts-hair","--ts-elevation-2"],uses:"sheets, the card, dialogs (the Panel's solid kind)",unity:"Native + a 9-slice shadow sprite"},
   {key:"ink",name:"Ink",cls:"ts-panel--ink",tokens:["--ts-system-bg","--ts-system-ink","--ts-system-ink-2"],uses:"app-state notices, tips (the Panel's ink kind)",unity:"Native"},
-  {key:"balloon",name:"Balloon",cls:"",tokens:["--ts-mat-balloon","--ts-mat-balloon-2"],uses:"On tap's balloon body and its bunch (2.7)",unity:"a drawn 9-slice + a VectorImage shine + Painter2D strings"},
+  {key:"balloon",name:"Balloon",cls:"",tokens:["--ts-mat-balloon","--ts-mat-balloon-2","--ts-outline","--ts-outline-width","--ts-shadow-hard","--ts-lip-m","--ts-shine","--ts-shine-width","--ts-wobble"],
+    uses:"the Balloons style's pieces (their drawn frames, solid and opaque), On tap's balloon body and its bunch (2.7)",
+    /* round V7d: its options (D.app.materials.balloon). Outline: the frames drawn from the tokens (components/frames.js) or W's hand-drawn
+       pieces (frames.css); the fun touches, each on its own element where it fits (the card's tape: card/chrome.css; the place's sign post:
+       world/wall-labels.css), their colours Paper's and Wood's */
+    opts:[{key:"outline",label:"Outline",values:["gen","w"],labels:["Generated","Hand-drawn W"],def:"gen",help:"The pieces' drawn frames. Generated: drawn from this style's tokens (the 2.8 pt line, the wobble, the big corners, a lip under, the shine), so a token change redraws them. Hand-drawn W: W's 17 hand-drawn pieces as they were. Unity: 9-slice sprites either way (Import)."},
+      {key:"tape",label:"Tape on the card",values:["on","off"],labels:["On","Off"],def:"on",help:"A strip of paper tape holds the card's top corner, as on a scrapbook page (Paper's tape colour). Unity: a VectorImage, rotated (Import)."},
+      {key:"post",label:"Sign post on a place",values:["selected","off"],labels:["The chosen place","Off"],def:"selected",help:"The chosen place's name on the wall hangs on a little wooden sign post (Wood's colours); the other names stay plain, so the wall is never crowded. Unity: a 9-slice board + a post VectorImage (Import)."}],unity:"a drawn 9-slice + a VectorImage shine + Painter2D strings"},
   {key:"paper",name:"Paper",cls:"",tokens:["--ts-mat-paper","--ts-mat-paper-ink","--ts-mat-paper-ink-2","--ts-mat-paper-eye","--ts-mat-paper-frame","--ts-mat-paper-tape"],uses:"On tap's pinned note (2.7)",unity:"9-slice + a tape VectorImage + rotate"},
   {key:"wood",name:"Wood",cls:"",tokens:["--ts-mat-wood","--ts-mat-wood-2","--ts-mat-wood-edge","--ts-mat-wood-ink","--ts-mat-wood-ink-2","--ts-mat-wood-eye"],uses:"On tap's signpost (2.7)",unity:"9-slice with the grain + nail VectorImages"},
   {key:"brass",name:"Brass plaque",cls:"",tokens:["--ts-mat-brass","--ts-mat-brass-2","--ts-mat-brass-gold"],uses:"On tap's plaque and lectern (2.7)",unity:"9-slice"},
@@ -156,15 +168,17 @@ function materialOf(key){var m=MATERIALS.filter(function(x){return x.key===key})
    (the rim, the inner shadow, the drop: --ts-glass-volume, --ts-glass-drop; Unity 9-slice sprites, Import), Cloud (its density varies
    between cloudLo and cloudHi in soft patches, still; Unity: a UI Shader Graph material, Build, a spike only), Cloud drift (slow; still under
    Reduce Motion). + New material copies one: {base, name, its options}, read only until a style wears it (1.2.1 Tokens › Glass) ----- */
-D.app.materials={glass:{volume:"on",cloud:"off",cloudLo:0.88,cloudHi:0.98,drift:"off"}};
+D.app.materials={};MATERIALS.forEach(function(m){if(m.opts){var o=D.app.materials[m.key]={};m.opts.forEach(function(x){o[x.key]=x.def})}});
 // A material's options (a copy's own), or null for a material without options
 function materialOpts(key){return D.app.materials[key]||null}
 // Every material: the registry's, then the copies
 function materialAll(){return MATERIALS.concat(Object.keys(D.app.materials).filter(function(k){return D.app.materials[k].base}).map(materialOf).filter(Boolean))}
 // The glass family: Glass and its copies (what a style may wear over the camera)
 function materialGlassKeys(){return materialAll().filter(function(m){return m.glass}).map(function(m){return m.key})}
-// The styles that wear a material
-function materialWornBy(key){return themeStyles().filter(function(s){return themeGlassOwn(s.key,"light")!=null&&themeStyleMaterial(s.key)===key})}
+// The styles that wear a material (a glass one only where the style draws glass)
+function materialWornBy(key){var m=materialOf(key);return themeStyles().filter(function(s){return themeStyleMaterial(s.key)===key&&(!m||!m.glass||themeGlassOwn(s.key,"light")!=null)})}
+// A material option's value for the style the phone shows ("" when that style wears another material): the fun touches and the outline read it
+function materialOptNow(key,opt){var st=profileNow().style,o=themeStyleMaterial(st)===key&&materialOpts(key);return o?o[opt]:""}
 // A copy of a material (+ New material): its options copied, its own key from its name
 function materialCopy(from,name){var k=String(name).toLowerCase().replace(/[^a-z0-9]+/g,"")||"material",b=k,n=1;while(materialOf(k))k=b+(++n);
   D.app.materials[k]=Object.assign(JSON.parse(JSON.stringify(D.app.materials[from]||{})),{base:materialOf(from)&&materialOf(from).base||from,name:name});return k}

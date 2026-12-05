@@ -8,10 +8,8 @@
 //   question and the bubbles are read by tests/test10t's scan; P3.4 adds them here with the dock as a composite);
 // [follows] each part's colours change between light and dark (Premium and Playful) and between Premium and Playful (light and dark): the
 //   look and the mode reach it through the tokens;
-// [glass] (call 15 C10) Glass Solid sets the blur to 0 and leaves the colour to the look: Paper glass's Mini under Playful (which picks
-//   Solid) shows Playful's own glass (cream in light, navy in dark) with no blur; under Premium with App › Depth and motion › Glass =
-//   Solid (a real click, one Undo step) the blur is 0 and the colour is Premium's, the same as with Blurred camera (blur 28 / 24 px).
-//   (the reset puts each style's own glass in its cells: Playful's Solid is its Playful cells since P3.5b3a, call 33 h)
+// [glass] (call 15 C10) Playful draws its own solid ground (cream, opaque in light since V7d; navy in dark) on Paper glass's Mini, with no
+//   blur (Unity never blurs behind a panel, V6). The Premium half (the Glass knob's Solid) retired with the knob (V7a).
 // MUTATE=1: the dock's Ink glass paints a literal near-black, the glass solid option lays its old tint again: [reach] and
 //   [glass] turn red.
 const { chromium, labUrl } = require('./pw');
@@ -28,8 +26,8 @@ const url = labUrl('#probe');
   const until = async (js, ms) => { const t = Date.now(); while (Date.now() - t < ms) { if (await R(js)) return true; await W(150) } return false };
   if (process.env.MUTATE) {
     await R('var st=document.createElement("style");st.textContent="#ph .gdock.lk-ink.sk-aurora,#ph .gdock.lk-ink.sk-dark,#ph .gdock.lk-ink.sk-light{background-color:#1C1A21!important}";document.head.appendChild(st);' +
-      'themeOption("glass","solid").modes[0].tokens.colours=[{name:"--ts-app-glass",value:"#FBFAF7@0.84"}];themeOption("glass","solid").modes[1].tokens.colours=[{name:"--ts-app-glass",value:"#1A1B1E@0.98"}];applyTokens();""');
-    console.log('MUTATION: Ink glass paints #1C1A21 of its own; Glass Solid lays its old tint over the look\'s glass');
+      'themeStyle("balloons").modes[0].tokens.colours.push({name:"--ts-app-glass",value:"#FFF8EC@0.84"});applyTokens();""');
+    console.log('MUTATION: Ink glass paints #1C1A21 of its own; Balloons\' light glass turns see-through');
   }
   const base = 'ui.device="phone_p";DEVICES.phone_p.h=844;if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdBeatClose();gdStop("test");if(G.ga.on)gaEnd("test");G.te.open=false;closeOverlays();' +
     'D.card.hints.on=false;LAB.previewBar=true;LAB.rowDemo=false;P.profile.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="reduced";D.app.theme.accent=scopeFull("D.app.theme.accent","heritage");applyTokens();' +
@@ -70,7 +68,9 @@ const url = labUrl('#probe');
       await R(reset); if (typeof open === 'function') await open(); else await R(open); await W(600);
       const got = await paints(sel); if (!got) { stray.push(prof + ' ' + name + ': not drawn'); continue }
       drawn[name] = (drawn[name] || 0) + 1;
-      got.filter(x => !tok[x.v]).forEach(x => stray.push(prof + ' ' + name + ' ' + x.el + ' ' + x.k + ' ' + x.v));
+      /* V7d: the same colour within 0.006 of alpha (the browser rounds a derived glass alpha: 0.9450 -> 0.945, 0.658 -> 0.66) */
+      const px = s => (/\(([^)]+)\)/.exec(String(s)) || [0, ''])[1].split(',').map(Number), near = v => { const q = px(v); return Object.keys(tok).some(k => { const r = px(k); return r.length >= 3 && r[0] === q[0] && r[1] === q[1] && r[2] === q[2] && Math.abs((r[3] === undefined ? 1 : r[3]) - (q[3] === undefined ? 1 : q[3])) <= 0.006 }) };
+      got.filter(x => !tok[x.v] && !near(x.v)).forEach(x => stray.push(prof + ' ' + name + ' ' + x.el + ' ' + x.k + ' ' + x.v));
       seen[name] = seen[name] || {}; seen[name][prof] = got.filter(x => x.k !== 'border').map(x => tok[x.v] || x.v).sort().join(',') + '|' + got.map(x => x.v).sort().join(',');
     }
   }
@@ -88,19 +88,9 @@ const url = labUrl('#probe');
   const paperMini = 'D.guide.look="paper";if(G.on)stopTour();startTour({id:"g2"});ui.dockH="mini";renderGuide();""';
   await bar(p, 'theme', 'playful'); await bar(p, 'mode', 'light'); await R(paperMini); await W(500); const plL = await glassOf();
   await bar(p, 'mode', 'dark'); await R(paperMini); await W(500); const plD = await glassOf();
-  ok('[glass] C10: Playful (it picks Glass Solid) shows its own glass on Paper glass\'s Mini (cream #FFF8EC at 96 % in light, navy #182050 at 97 % in dark), with no blur',
-    plL.bg === await want('#FFF8EC@0.96') && plD.bg === await want('#182050@0.97') && /blur\(0px\)/.test(plL.blur) && /blur\(0px\)/.test(plD.blur), { plL, plD });
-  await bar(p, 'theme', 'premium'); await bar(p, 'mode', 'light'); await R('ui.tab="app";ui.op={"ap:look":true};renderEditor();""'); await R(paperMini); await W(500);
-  const blurL = await glassOf(); const s0 = await R('undoPast.length');
-  await tap('#ed [data-set="@D.app.theme.glass"][data-v="solid"]'); await R(paperMini); await W(500); const solidL = await glassOf(); const s1 = await R('undoPast.length');
-  // each mode is its own cell (call 33): Dark gets its Solid by its own click with the bar on Dark; off the defaults the Editor is view
-  // only (P3.5b2a), so Dark is made the visitor's default first (App › 1.1 › The visitor's defaults › Mode, a real click)
-  await R('ui.tab="app";ui.op={"ap:look":true};renderEditor();""'); await tap('#ed [data-set="@D.app.theme.mode"][data-v="dark"]');   // the mode a visitor starts on: 1.2 Theme and mode (call 75 d)
-  await R('ui.tab="app";ui.op={"ap:look":true};renderEditor();""'); await tap('#ed [data-set="@D.app.theme.glass"][data-v="solid"]'); await R(paperMini); await W(500); const solidD = await glassOf();
-  ok('[glass] C10: under Premium, App › Depth and motion › Glass = Solid (a real click in light and one in dark, one Undo step each) sets the blur to 0 and keeps Premium\'s glass colour (the same as Blurred camera\'s, which blurs 28 px)',
-    (await R('pv("D.app.theme.glass")')) === 'solid' && s1 === s0 + 1 && /blur\(28px\)/.test(blurL.blur) && solidL.bg === blurL.bg && solidL.bg === await want('#FBFAF7@0.78') && /blur\(0px\)/.test(solidL.blur) &&
-    solidD.bg === await want('#1A1B1E@0.92') && /blur\(0px\)/.test(solidD.blur), { blurL, solidL, solidD, steps: [s0, s1] });
-  await R('undo();undo();undo();""'); await R(base);
+  ok('[glass] C10: Playful shows its own solid ground on Paper glass\'s Mini (cream #FFF8EC opaque in light since V7d, navy #182050 at 97 % in dark), with no blur',
+    plL.bg === await want('#FFF8EC') && plD.bg === await want('#182050@0.97') && /blur\(0px\)/.test(plL.blur) && /blur\(0px\)/.test(plD.blur), { plL, plD });
+  await bar(p, 'theme', 'premium'); await bar(p, 'mode', 'light'); await R(base);
   ok('no page error', errs.length === 0, errs.slice(0, 3));
   console.log('TIME ' + Math.round((Date.now() - T0) / 1000) + ' s');
   console.log(fails ? 'FAILED ' + fails : 'ALL PASS'); await b.close(); process.exit(fails ? 1 : 0);

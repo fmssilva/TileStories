@@ -3,11 +3,11 @@
 .gspot{position:absolute;z-index:var(--ts-layer-sheet);border-radius:var(--ts-radius-m);pointer-events:none;opacity:0;transition:opacity var(--ts-duration-slow)}
 .gspot.on{opacity:1}
 img.gzimg{transform:none!important}
-.gspot.spotlight{box-shadow:0 0 0 2px var(--ts-accent),0 0 22px 4px var(--ts-highlight),0 0 0 100vmax color-mix(in srgb,var(--ts-video-letterbox) calc(var(--scrim,.4) * 100%),var(--ts-clear))}
+.gspot.spotlight{box-shadow:0 0 0 2px var(--ts-accent-ring),0 0 22px 4px var(--ts-highlight),0 0 0 100vmax color-mix(in srgb,var(--ts-video-letterbox) calc(var(--scrim,.4) * 100%),var(--ts-clear))}
 .gspot.round{border-radius:50%}
 /* Guidance's Spotlight on an Essential tip: the same cut-out, under the bubble and Azu */
 .gspot.gdspot{z-index:var(--ts-layer-sheet);transition:opacity var(--ts-duration-slow)}
-.gspot.ring{box-shadow:0 0 0 2px var(--ts-accent),0 0 22px 4px var(--ts-highlight)}
+.gspot.ring{box-shadow:0 0 0 2px var(--ts-accent-ring),0 0 22px 4px var(--ts-highlight)}
 .gspotting .gfocus{box-shadow:none}
 .mascot.pointing .azstill{transform:rotate(-7deg)}
 /* Specific Marker > Guide script: a spot drawn on the step's picture */

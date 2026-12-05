@@ -17,7 +17,7 @@
 .fd-pop .ts-row__hit{font-weight:800}
 /* the row the keys name (aria-activedescendant): the chosen row's wash and its edge; its ♥ or ✕ ringed when the second cell is named */
 .fd-row--on{background:var(--ts-surface-2);box-shadow:inset var(--ts-chosen-border) 0 0 var(--ts-accent)}
-.fd-row--on.fd-cell1 .fav,.fd-row--on.fd-cell1 .fd-rm{box-shadow:0 0 0 var(--ts-chosen-border) var(--ts-accent);border-radius:var(--ts-radius-round)}
+.fd-row--on.fd-cell1 .fav,.fd-row--on.fd-cell1 .fd-rm{box-shadow:0 0 0 var(--ts-chosen-border) var(--ts-accent-ring);border-radius:var(--ts-radius-round)}
 /* Azu's line (no result, Recent empty): Azu's still, the words */
 .fd-azu{display:flex;align-items:center;gap:var(--ts-space-3);padding:var(--ts-space-2) var(--ts-space-3)}
 .fd-azu .azstill{flex:none;width:var(--ts-chrome-disc);height:var(--ts-chrome-disc);object-fit:contain}

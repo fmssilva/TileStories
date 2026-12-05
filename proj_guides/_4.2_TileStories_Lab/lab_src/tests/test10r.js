@@ -73,10 +73,10 @@ ok('[asked] no module decides by itself what "reduced" means: no reduceMotion() 
 
 // ---------- [tokens] ----------
 const red = cx.themeOption('motion', 'reduced'), names = cx.D.theme.shared.durations.map(t => t.name).sort();
-ok('[tokens] the knob\'s Reduced option: every duration token 0.2 s (a transition keeps a 0.2 s fade, C13), each of the theme\'s durations named', JSON.stringify(red.shared.durations.map(t => t.name).sort()) === JSON.stringify(names) && red.shared.durations.every(t => t.value === '0.2s'), red.shared.durations);
+ok('[tokens] the knob\'s Reduced option: every duration token 0.2 s (a transition keeps a 0.2 s fade, C13) but the list stagger 0 s (no cascade), each of the theme\'s durations named', JSON.stringify(red.shared.durations.map(t => t.name).sort()) === JSON.stringify(names) && red.shared.durations.every(t => t.value === (t.name === '--ts-stagger' ? '0s' : '0.2s')), red.shared.durations);
 ok('[tokens] its cut set (Under Reduce Motion = Cuts): every duration token 0 s, the same names', JSON.stringify(cx.motionCutSet().map(t => t.name).sort()) === JSON.stringify(names) && cx.motionCutSet().every(t => t.value === '0s'));
 ok('[tokens] the theme has the fade token (--ts-duration-fade 0.2 s, PROPOSED) and the Calm option (the motion knob: follow, calm, reduced)', cx.D.theme.shared.durations.some(t => t.name === '--ts-duration-fade' && t.value === '0.2s' && t.proposed) && cx.themeOptions('motion').map(o => o.option).join() === 'follow,calm,reduced');
-const env = { looks: { premium: { picks: {} } }, modes: ['light'], themeMode: 'light', phoneMode: 'light', phoneReduce: true };
+const env = { themes: { premium: 'glass' }, looks: { premium: { picks: {} } }, modes: ['light'], themeMode: 'light', phoneMode: 'light', phoneReduce: true };
 const pr = cx.profileResolve(Object.assign(cx.profileDefaults(), { motion: 'phone' }), cx.D.app, () => ({ mode: 'light', style: 'premium', accent: 'heritage', roundness: 'soft', density: 'comfortable', glass: 'blur', motion: 'calm' }), env);
 ok('[tokens] profileResolve carries the service\'s answer: the phone asking under Calm -> {reduce: true, calm: true, why: "the phone"}', pr.motion.reduce && pr.motion.calm && pr.motion.why === 'the phone', pr.motion);
 ok('[tokens] motionEase: out-cubic, in-out-cubic, out-back by Unity\'s names; the catalogue\'s overshoot and spring are both out-back, inout in-out-cubic, out out-cubic',

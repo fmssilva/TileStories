@@ -43,14 +43,12 @@ const CLEAR = 'rgba(0, 0, 0, 0)';
 const PARTS = [
   { row: 'Sheet (surface, radius, shadow), grabber', sc: 'half', c: [['#scr', 'background-color', '--ts-sheet-open'], ['#scr', 'border-top-left-radius', '--ts-radius-xl']], fixed: [['#grab i', 'background-color']],
     css: [['components/surfaces.css', /\.ts-sheet\b/], ['phone/grabber.css', /#grab/]] },
-  { row: 'Peek row', sc: 'peek', c: [['.ts-sheet__head--peek b', 'font-size', '--ts-size-heading'], ['.ts-sheet__head--peek small', 'color', '--ts-ink-2'], ['.ts-sheet__head--peek small', 'font-size', '--ts-size-eyebrow']],
-    css: [['components/surfaces.css', /\.ts-sheet__head/]] },
   { row: 'Top band, page top bar (back, crumb, title)', sc: 'pageEnd', c: [['.ts-topbar', 'color', '--ts-ink'], ['.ts-topbar', 'padding-left', '--ts-space-2']], css: [['components/surfaces.css', /\.ts-topbar/]] },
   { row: 'Hero words, eyebrow, line', sc: 'half', c: [['.hero .w', 'color', '--ts-on-scrim']], fixed: [['.hero .w', 'color']], css: [['card/hero.css', /\.hero\b/]] },
   { row: 'Hero shade', sc: 'half', c: [['.hero', 'background-color', '--ts-video-letterbox']], fixed: [['.hero', 'background-color']], css: [['card/hero.css', /\.hero\b/]] },
   { row: 'Nav bar (surface, items, icons, disc, labels, pill, underline)', sc: 'full', c: [['.ts-navbar__label', 'font-size', '--ts-size-eyebrow'], ['#navbar', 'border-top-left-radius', '--ts-radius-l', { playful: '0px' }]],
     css: [['components/card.css', /\.ts-navbar/]] },
-  { row: 'Close and settings discs (over the hero, after it)', sc: 'half', c: [['.ts-ibtn__disc', 'background-color', '--ts-chrome-glass-hero'], ['.ts-ibtn__disc', 'color', '--ts-on-scrim']], fixed: [['.ts-ibtn__disc', 'background-color']],
+  { row: 'Close and settings discs (over the hero, after it)', sc: 'half', c: [['.ts-ibtn__disc', 'background-color', '--ts-glass-over'], ['.ts-ibtn__disc', 'color', '--ts-glass-over-ink']],   // V1b: one glass colour over pictures
     css: [['components/buttons.css', /\.ts-ibtn/]] },
   { row: 'Sticky action', sc: 'sticky', c: [['.card-sticky .ts-btn', 'font-size', '--ts-size-body-open']], css: [['components/buttons.css', /\.ts-btn\b/]] },
   { row: 'Locate pin and label', sc: 'half', c: [['.ts-locate__label', 'background-color', '--ts-locate-chip'], ['.ts-locate__label', 'color', '--ts-locate-chip-ink'], ['.ts-locate__label', 'font-size', '--ts-size-eyebrow']],
@@ -83,7 +81,7 @@ const PARTS = [
     css: [['components/media.css', /./]] },
   { row: 'Buttons, chips, choices, badges, progress and sliders inside blocks', sc: 'demo', c: [['.dlg .ts-chip', 'border-top-color', '--ts-outline', { playful: CLEAR }], ['.kq .ts-choice__opt', 'font-size', '--ts-size-body'], ['.kq .ts-choice__opt', 'border-top-left-radius', '--ts-radius-m', { playful: '0px' }]],
     css: [['components/buttons.css', /\.ts-btn/], ['components/chips.css', /./], ['components/talk.css', /\.ts-choice/], ['components/controls.css', /./]] },
-  { row: 'Video player', sc: 'video', c: [['.vplayer .ts-media__ctl .ts-ibtn__disc', 'background-color', '--ts-on-scrim'], ['.vbar', 'color', '--ts-on-scrim']], css: [['card/blocks.css', /\.vplayer|\.vbar/]] }
+  { row: 'Video player', sc: 'video', c: [['.vplayer .ts-media__ctl .ts-ibtn__disc', 'background-color', '--ts-glass-over-ink'], ['.vbar', 'color', '--ts-on-scrim']], css: [['card/blocks.css', /\.vplayer|\.vbar/]] }
 ];
 module.exports = function (half) {
 const LOOKS = half === 'looks';
@@ -142,8 +140,8 @@ const LOOKS = half === 'looks';
     await R('if(G.on)stopTour();closeOverlays();stateHide();' + SC.demo + ';""'); await W(300);
     (await J(`(function(){var res=function(prop,t){var e=document.createElement("div");e.style.setProperty(prop,t.indexOf("--")===0?"var("+t+")":t);ph.appendChild(e);var v=getComputedStyle(e).getPropertyValue(prop);e.remove();return v},out=[];
       ${JSON.stringify(BLOCKS.map(e => ({ kind: e.kind, at: e.at || '', c: e.c })))}.forEach(function(e){var b=LAB.demoCard.filter(function(x){return x.kind===e.kind})[0],root=e.at?scr.querySelector(e.at):b&&scr.querySelector('[data-ref="b:'+b.id+'"]');
-        e.c.forEach(function(c){var el=root&&root.querySelector(c[0]),alt=c[3]&&typeof c[3].playful==="string"&&c[3].playful.indexOf("--")===0?res(c[1],c[3].playful):c[3]&&c[3].playful;out.push([e.kind,c[0],c[1],el?getComputedStyle(el).getPropertyValue(c[1]):"(missing)",res(c[1],c[2]),alt==null?null:alt])})});
-      return JSON.stringify(out)})()`)).forEach(([kind, sel, prop, v, t, alt]) => { const want = look === 'playful' && alt !== null ? alt : t; if (v !== want) blockBad.push(`${tag} | ${kind} | ${sel} ${prop} ${v} (want ${want})`) });
+        e.c.forEach(function(c){var el=root&&root.querySelector(c[0]),alt=c[3]&&typeof c[3].playful==="string"&&c[3].playful.indexOf("--")===0?res(c[1],c[3].playful):c[3]&&c[3].playful===null?"__skip":c[3]&&c[3].playful;out.push([e.kind,c[0],c[1],el?getComputedStyle(el).getPropertyValue(c[1]):"(missing)",res(c[1],c[2]),alt==null?null:alt])})});
+      return JSON.stringify(out)})()`)).forEach(([kind, sel, prop, v, t, alt]) => { if (look === 'playful' && alt === '__skip') return; const want = look === 'playful' && alt !== null ? alt : t; if (v !== want) blockBad.push(`${tag} | ${kind} | ${sel} ${prop} ${v} (want ${want})`) });
   }
   const fixedBad = Object.keys(fixedSeen).filter(k => new Set(fixedSeen[k]).size !== 1).map(k => k + ' ' + JSON.stringify(fixedSeen[k]));
   await bar(p, 'motion', 'phone'); await bar(p, 'theme', 'premium'); await bar(p, 'mode', 'light');

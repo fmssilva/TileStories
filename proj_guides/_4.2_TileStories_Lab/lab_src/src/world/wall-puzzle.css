@@ -10,7 +10,7 @@
 .pz-piece:nth-child(2){animation-delay:calc(var(--ts-duration-pulse) / -3)}
 .pz-piece:nth-child(3){animation-delay:calc(var(--ts-duration-pulse) / -1.5)}
 .pz-piece.is-lifted{opacity:.25;animation:none}
-.pz-piece.is-hint{box-shadow:0 0 0 calc(var(--ts-line-width) * 2) var(--ts-accent),0 var(--ts-space-1) var(--ts-space-3) var(--ts-glass-shadow)}
+.pz-piece.is-hint{box-shadow:0 0 0 calc(var(--ts-line-width) * 2) var(--ts-accent-ring),0 var(--ts-space-1) var(--ts-space-3) var(--ts-glass-shadow)}
 @keyframes pz-bob{from{translate:0 0}to{translate:0 calc(var(--ts-space-1) * -1)}}   /* tween: WallPuzzle, a piece in the tray bobbing a little, looped (none under Calm and Reduced) */
 .ts-motion-calm .pz-piece,.ts-motion-reduced .pz-piece{animation:none}
 /* the piece in the hand: on the wall, at its size there, lifted */

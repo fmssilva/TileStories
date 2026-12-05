@@ -89,7 +89,7 @@ function audWhereShow(){var w=D.app.onboarding.askAudience;P.profile.asked=false
   if(w==="start"){gdPagesPreview(chooseRun(true).filter(function(id){return id.split(":@")[1]===chsPageOf("audience")})[0]||"pg_choose");return}
   if(w==="never"){P.profile.asked=true;goScreen("main",{stop:"half"});renderPhone(false);gdChip("Where to ask · Never: no question, every visitor is "+AUDN[D.app.defaultAudience]);setTimeout(function(){gdChip(null)},3200);return}
   goScreen("main");if(ui.stop==="closed"||ui.stop==="peek")sheetTo("half");renderPhone(false)}
-rowDemos({"D.app.onboarding.askAudience":{stop:"half",act:function(){audWhereShow()},ring:".onb|.gdchip|[data-chsq=\"audience\"]"}});
+rowDemos({"D.app.onboarding.askAudience":{stop:"half",act:function(){audWhereShow()},ring:".onb|.gdchip|[data-chsq=\"aud\"]"}});
 /* the card's More about this place (round P10.7t): the prepared blocks open in place, in the author's order, for this card and visit */
 ph.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-cardmore]");if(!b)return;e.stopPropagation();e.preventDefault();feedback("tap");
   cardMoreOpen(scopeNow());renderPhone(true);emit("card.more",ui.m&&ui.m.poi||"painting")},true);

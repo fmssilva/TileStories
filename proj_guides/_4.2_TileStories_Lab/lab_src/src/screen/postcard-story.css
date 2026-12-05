@@ -10,7 +10,7 @@
 .ps-row{display:flex;gap:var(--ts-space-2);overflow-x:auto}
 .ps-t{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--ts-space-1);min-width:var(--ts-touch-target);height:var(--ts-touch-target);padding:var(--ts-space-1);
   border:var(--ts-line-width) solid var(--ts-line);border-radius:var(--ts-radius-m);background:var(--ts-surface);color:var(--ts-ink);cursor:pointer}
-.ps-t.is-on{border-color:var(--ts-accent);box-shadow:0 0 0 var(--ts-line-width) var(--ts-accent)}
+.ps-t.is-on{border-color:var(--ts-accent);box-shadow:0 0 0 var(--ts-line-width) var(--ts-accent-ring)}
 .ps-t svg{width:calc(0.7 * var(--ts-touch-target));height:calc(0.7 * var(--ts-touch-target))}
 .ps-t small{font:600 var(--ts-size-caption)/1 var(--ts-font-body)}
 .ps-br{display:block;width:calc(0.6 * var(--ts-touch-target));border-radius:var(--ts-radius-round);background:var(--ts-ink)}

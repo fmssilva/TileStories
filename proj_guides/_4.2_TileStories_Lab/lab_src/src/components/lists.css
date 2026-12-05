@@ -34,7 +34,7 @@
 .ts-tile:active{scale:.98}
 .ts-motion-reduced .ts-tile:active{scale:1}
 .ts-style-balloons .ts-tile{border-style:solid;border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-stitch-up)}
-.ts-style-balloons .ts-tile:active{scale:1;border-image:var(--kb-stitch);translate:var(--ts-outline-width) var(--ts-outline-width)}
+.ts-style-balloons .ts-tile:active{scale:1;border-image:var(--kb-stitch);translate:var(--kb-press)}
 /* P3.4a2: a row that acts on a tap (a menu's entry) is a button: the row's own look, the reset a button needs */
 .ts-row--button{appearance:none;width:100%;margin:0;border:0;background:var(--ts-clear);color:var(--ts-ink);text-align:start;cursor:pointer}
 .ts-row--button:active{background:var(--ts-surface-2)}
@@ -42,7 +42,7 @@
 /* V7b: a row's states: pressed its ground, disabled lower ink, focus an inset ring; Destructive the danger ink on its words and icon */
 .ts-row--pressed{box-shadow:inset 0 0 0 var(--ts-row-height-2) var(--ts-press-shade)}
 .ts-row--disabled{opacity:.45;cursor:default}
-.ts-row--focus,.ts-row--button:focus-visible{outline:none;box-shadow:inset 0 0 0 var(--ts-focus-width) var(--ts-accent)}
+.ts-row--focus,.ts-row--button:focus-visible{outline:none;box-shadow:inset 0 0 0 var(--ts-focus-width) var(--ts-accent-ring)}
 .ts-row--destructive,.ts-row--destructive .ts-row__tile{color:var(--ts-danger)}
 .ts-row--chosen{background:var(--ts-surface-2);box-shadow:inset var(--ts-chosen-border) 0 0 var(--fam,var(--ts-accent))}
 /* the Stamp (merge P6.4): a square tile of the wall; collected, the accent frame and the ✓ seal; not yet, the dashed slot and the symbol */

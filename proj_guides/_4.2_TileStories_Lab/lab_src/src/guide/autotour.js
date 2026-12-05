@@ -358,8 +358,8 @@ function tourFromCard(card,story,lang,o){
   for(var ti=0;ti<tls.length&&!tl;ti++){var tx=tls[(seed+atIntroSalt("teaser")+ti)%tls.length];if(!cover.length||atWords(head+" "+tlx(tx.text,10))<=o.teaserCap)tl=tx}
   if(!tl)tl=tls[(seed+atIntroSalt("teaser"))%Math.max(1,tls.length)]||{key:null,i:-1,text:wordIn(atTxDef("at_in_teaser_1")||{en:"{time}: {0}.",pt:"{time}: {0}."},lang)};
   var tease=function(n){if(!cover.length)return head;return head+" "+tlx(tl.text,n)};
-  var rest=steps.slice(1).map(function(s){return s.text}),mins=atMins(atSecs([tease(2)].concat(rest),o.speed));
-  for(var it=0;it<3;it++){var m2=atMins(atSecs([tease(mins)].concat(rest),o.speed));if(m2===mins)break;mins=m2}
+  var rest=steps.slice(1).map(function(s){return s.text}),mins=o.mins||atMins(atSecs([tease(2)].concat(rest),o.speed));
+  for(var it=0;it<3&&!o.mins;it++){var m2=atMins(atSecs([tease(mins)].concat(rest),o.speed));if(m2===mins)break;mins=m2}
   teaser.text=tease(mins);teaser.at={key:"a0",block:null,kind:"header",rule:"teaser",lk:null,body:teaser.text,gen:true,hook:hookSrc,mins:mins,tk:tl.key,ti:tl.i};
   steps.skipped=skipped;steps.said=dup;return steps}
 
@@ -413,7 +413,12 @@ function atOpts(poi,lang){var p=pointOf(poi),hero=p.hero||{},cfg=D.guide,proper=
 function atHash(t){var s=langCodes().map(function(l){return String(t&&t[l]||"")}).join(""),h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return String(h)}
 /* the tour made from a point's card, in every language (EN's steps, each language's line), with its stored AI lines while the box is ticked */
 function atSteps(poi,raw){poi=poi||ui.m&&ui.m.poi||"painting";var p=pointOf(poi),langs=langCodes(),by={};
-  langs.forEach(function(l){by[l]=tourFromCard(p.card||[],p.story||[],l,atOpts(poi,l))});var base=by.en||by[langs[0]],ai=atTour(poi).ai||{};
+  langs.forEach(function(l){by[l]=tourFromCard(p.card||[],p.story||[],l,atOpts(poi,l))});
+  /* round V7d: one length in every language, the tour's own sum (the longest language's: never promise less than is said); each
+     language's teaser says it, and the hero, the menu and the invitation read it (tourMinutes.answer), never a second sum */
+  var mx=Math.max.apply(null,langs.map(function(l){return by[l][0]&&by[l][0].at&&by[l][0].at.mins||0}));
+  if(mx)langs.forEach(function(l){if(by[l][0].at.mins!==mx)by[l]=tourFromCard(p.card||[],p.story||[],l,Object.assign(atOpts(poi,l),{mins:mx}))});
+  var base=by.en||by[langs[0]],ai=atTour(poi).ai||{};
   var out=base.map(function(st){var t={},lk={},dp={},hasD=false;langs.forEach(function(l){var m=by[l].filter(function(x){return x.id===st.id})[0];t[l]=m?m.text:st.text;lk[l]=m&&m.at?m.at.link||"":"";
       /* round 17: each language's deep part (Tell me more), its units with their fact keys */
       dp[l]=m&&m.at&&m.at.deep?{kind:m.at.deep.kind,units:m.at.deep.units,text:m.at.deepText||"",lead:m.at.deep.lead||null}:null;if(dp[l])hasD=true});
@@ -431,7 +436,7 @@ on("point.opened",function(id,from){var ft=atTour(from);if(!atIsGen(D.tour.guide
   D.tour.guideSteps=t.src==="written"&&t.written?t.written:atSteps(id);ui.sel.gstep=null});
 on("renderPhone.before",function(){atActivate()});
 on("tourMinutes.answer",function(id){var poi=id||ui.m&&ui.m.poi||"painting";if(!POINTS[poi])return;if(poi===(ui.m&&ui.m.poi||"painting")?atSrc(poi)==="written":atTour(poi).src==="written"&&atTour(poi).written)return;
-  return atMins(atSecs(atSteps(poi).map(function(s){return L(s.text)}),typeof guideSpeed==="function"?guideSpeed():1))});
+  var st=atSteps(poi);return st[0]&&st[0].at&&st[0].at.mins||atMins(atSecs(st.map(function(s){return L(s.text)}),typeof guideSpeed==="function"?guideSpeed():1))});
 /* a demo plays the tour made from the card even where the written one is the point's: for that tour only */
 on("startTour.before",function(){if(!G.atForce||ui.howSaved)return;var poi=ui.m&&ui.m.poi||"painting";if(!atIsGen(D.tour.guideSteps)){atTour(poi).written=D.tour.guideSteps;D.tour.guideSteps=atSteps(poi);G.atSwapped=true}});
 on("stopTour.after",function(){G.atForce=false;G.atIntroForce=null;if(G.atSwapped){G.atSwapped=false;var t=atTour();if(t.written)D.tour.guideSteps=t.written}});

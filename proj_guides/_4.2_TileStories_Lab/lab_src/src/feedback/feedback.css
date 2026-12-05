@@ -6,7 +6,7 @@
 .fb-foot__eye{color:var(--ts-ink-2)}
 .fb-foot__acts{display:flex;flex-wrap:wrap;gap:var(--ts-space-2)}
 /* the pick mode: every block a target, its edge lit */
-.fb-picking .item[data-ref^="b:"]{box-shadow:0 0 0 calc(2 * var(--ts-line-width)) var(--ts-accent);border-radius:var(--ts-radius-m);cursor:pointer}
+.fb-picking .item[data-ref^="b:"]{box-shadow:0 0 0 calc(2 * var(--ts-line-width)) var(--ts-accent-ring);border-radius:var(--ts-radius-m);cursor:pointer}
 .fb-pick.ts-message{position:absolute;left:var(--ts-space-3);right:var(--ts-space-3);bottom:var(--ts-space-3);z-index:var(--ts-layer-toast)}
 .fb-form.ts-panel,.fb-op.ts-panel{position:absolute;left:var(--ts-space-3);right:var(--ts-space-3);bottom:var(--ts-space-3);max-height:calc(100% - 2 * var(--ts-touch-target));z-index:var(--ts-layer-dialog);overflow:auto}
 .fb-acts{display:flex;flex-wrap:wrap;gap:var(--ts-space-2);margin-top:var(--ts-space-2)}

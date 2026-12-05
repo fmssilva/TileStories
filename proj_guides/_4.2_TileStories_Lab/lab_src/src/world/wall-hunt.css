@@ -17,7 +17,7 @@
 .hunt-still{margin:0;font:400 var(--ts-size-caption)/1.3 var(--ts-font-body);color:var(--ts-ink-2)}
 .hunt-tiles{display:flex;gap:var(--ts-space-1);overflow-x:auto}
 .hunt-tile{flex:none;display:grid;place-items:center;width:var(--ts-touch-target);height:var(--ts-touch-target);padding:0;border:0;border-radius:var(--ts-radius-s);background-color:var(--ts-app-glass);background-repeat:no-repeat;color:var(--ts-ink);font:700 var(--ts-size-body)/1 var(--ts-font-body);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-hair);cursor:pointer;appearance:none}
-.hunt-tile.is-cur{box-shadow:inset 0 0 0 calc(var(--ts-line-width) * 2) var(--ts-accent)}
+.hunt-tile.is-cur{box-shadow:inset 0 0 0 calc(var(--ts-line-width) * 2) var(--ts-accent-ring)}
 .hunt-tile.got{color:var(--ts-on-accent)}
 .hunt-tile.got .ts-icon{padding:var(--ts-space-1);border-radius:var(--ts-radius-round);background:var(--ts-accent)}
 /* while the hunt plays the wall is for looking: a model standing on it (the palace rises) keeps showing but takes no drag, so a drag

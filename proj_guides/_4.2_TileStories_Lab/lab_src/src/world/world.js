@@ -255,13 +255,25 @@ function wallLabelFont(P,pt,k){return(P.label_face==="display"?600:700)+" "+(pt*
    face (serif in Premium, Fredoka in Playful), tied to its place; Premium tops it with the motif's small arch tab, Playful draws its edge
    by hand (the same RoughFrame as its panels). A lift (Depth: Layered +1 cm) casts a soft contact shadow under it on the wall. Unity:
    WallLabelView (world-space UI Toolkit): the plate a 9-slice sprite or RoughFrame, the tab a sprite, the shadow a quad at z 0 */
-function wallPlateDraw(c,b,q,C,e){var k=q.k,r=b.h/2;
+function wallPlateDraw(c,b,q,C,e){var k=q.k,r=b.h/2,post=C.drawn&&q.p&&wallPostOn(q.p);
+  if(post)return wallPostDraw(c,b,q,C);
   if(C.lift>0){c.save();c.shadowColor=C.shadow;c.shadowBlur=8*k*e.sc*e.dpr;c.shadowOffsetY=C.lift*2*k*e.sc*e.dpr;c.fillStyle=C.shadow;c.beginPath();c.roundRect(b.x+2*k,b.y+2*k,b.w-4*k,b.h-4*k,r);c.fill();c.restore()}
   c.save();c.fillStyle=C.plate;c.strokeStyle=C.outline;
   if(C.drawn&&C.wobble>0){var pth=new Path2D(shapeRough(b.x,b.y,b.w,b.h,r,(q.p?q.p.id.length:0),Math.min(C.wobble,2)*k));c.fill(pth);c.lineWidth=1.5*k;c.lineJoin="round";c.stroke(pth)}
   else{c.beginPath();c.roundRect(b.x,b.y,b.w,b.h,C.motif==="soft"?r:Math.min(r,6*k));c.fill();
     if(C.motif!=="soft"&&C.tab>0){var tw=Math.min(b.w*0.45,30*k);c.beginPath();c.ellipse(b.x+b.w/2,b.y+0.5,tw/2,C.tab*k,0,Math.PI,0);c.fill()}}
   c.restore();c.fillStyle=C.plateInk}
+/* round V7d: the fun touch Sign post (Materials › Balloon): the chosen place's name (the one On tap opened, else the card's) hangs on a
+   little wooden sign post, Wood's colours, its words Wood's ink; the other names stay plain paper. Unity: WallLabelView's board a 9-slice
+   sprite (the grain), the post and the nails a VectorImage (Import) */
+function wallPostOn(p){if(!ph.classList.contains("ts-touch-post"))return false;var cp=typeof pointPlace==="function"&&pointPlace();return!!firstAnswer("world.placeSelected",p)||!!(cp&&cp.id===p.id)}
+function wallPostDraw(c,b,q,C){var k=q.k,r=Math.min(b.h/2,5*k),W={wood:themeVar("--ts-mat-wood"),wood2:themeVar("--ts-mat-wood-2"),edge:themeVar("--ts-mat-wood-edge"),ink:themeVar("--ts-mat-wood-ink")},
+    pw=4*k,ph2=Math.max(14*k,b.h*0.9),cx=b.x+b.w/2,seed=q.p?q.p.id.length:0;
+  c.save();c.lineJoin="round";c.lineWidth=1.5*k;c.strokeStyle=W.edge;
+  c.fillStyle=W.wood2;c.beginPath();c.rect(cx-pw/2,b.y+b.h-2*k,pw,ph2);c.fill();c.stroke();   /* the post, behind the board */
+  var pth=new Path2D(shapeRough(b.x,b.y,b.w,b.h,r,seed,Math.min(C.wobble,2)*k));c.fillStyle=W.wood;c.fill(pth);c.stroke(pth);
+  c.fillStyle=W.edge;[b.x+3.5*k,b.x+b.w-3.5*k].forEach(function(x){c.beginPath();c.arc(x,b.y+b.h/2,1.2*k,0,7);c.fill()});   /* the nails */
+  c.restore();c.fillStyle=W.ink}
 /* the screen's safe band in wall units: inside the phone, between the main screen's search and its action bar when they show */
 /* round V1d: the bottom sheets over the wall (the Mini: card/mini-player.js; the time control open low: world/time-control.js). The names keep
    above them (a place under one hides its name; wallLabelBand) and Azu's home stands above one (world/guide-button.js azHomeBox), back once

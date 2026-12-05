@@ -54,7 +54,7 @@ const INDEX = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', '..', 
 
   // ---------- [todo] every node draws its TODO lines (its index node's later rows), each with its milestone; a planned node dimmed ----------
   // a milestone: M1-M15, M2.0 and M2's rounds M2a-M2c (round L2d); a node over several lists them ("M2 · M14")
-  const ROUND = /^M(1[0-5]|[1-9]|2\.0|2[abc])( · M(1[0-5]|[1-9]|2\.0|2[abc]))*$/;
+  const ROUND = /^M(1[0-5]|[1-9]|2\.[0-9]|2[abc])( · M(1[0-5]|[1-9]|2\.[0-9]|2[abc]))*$/;   // M2.1: 1.2.8 Page templates, planned (V7e)
   const data = await R('ED_NODES.filter(function(n){return n.planned||(n.todo&&n.todo.length)}).map(function(n){return{id:n.id,tab:n.tab,planned:n.planned||null,todo:(n.todo||[]).map(function(t){return t[0]+"|"+t[1]})}})');
   ok(`[todo] ${data.filter(d => d.planned).length} planned nodes (no part drawn here), each with its milestone; ${data.length} nodes with TODO lines from the index, each with a milestone`,
     data.filter(d => d.planned).length > 0 && data.filter(d => d.planned).every(d => ROUND.test(d.planned)) && data.every(d => d.todo.every(x => ROUND.test(x.split('|')[1]) && x.split('|')[0].length > 2)), data.filter(d => d.planned && !ROUND.test(d.planned) || d.todo.some(x => !ROUND.test(x.split('|')[1]))).map(d => d.id));

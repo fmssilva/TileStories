@@ -9,10 +9,10 @@
 .ts-chip__dot{width:var(--ts-dot-size);height:var(--ts-dot-size);border-radius:var(--ts-radius-round);flex:none}
 .ts-chip__value{font-weight:700;color:var(--ts-accent-text)}
 /* selected: always bold; Tint = the accent's wash and a ring, Fill = the accent */
-.ts-chip--on{font-weight:700;background:var(--ts-result-fill);box-shadow:inset 0 0 0 var(--ts-chosen-border) var(--ts-accent)}
+.ts-chip--on{font-weight:700;background:var(--ts-result-fill);box-shadow:inset 0 0 0 var(--ts-chosen-border) var(--ts-accent-ring)}
 .ts-chip--selected-fill.ts-chip--on{background:var(--ts-accent);color:var(--ts-on-accent);box-shadow:none}
 /* open (round L3b): its group shown or the current choice: bold and the accent's ring, as selected (a suggestion too) */
-.ts-chip--open{font-weight:700;box-shadow:inset 0 0 0 var(--ts-chosen-border) var(--ts-accent)}
+.ts-chip--open{font-weight:700;box-shadow:inset 0 0 0 var(--ts-chosen-border) var(--ts-accent-ring)}
 /* a suggestion acts on a tap: the card's surface and the accent's words, no selected state */
 .ts-chip--suggestion{background:var(--ts-surface);color:var(--ts-accent-text)}
 .ts-chip--suggestion:active{scale:.97}
@@ -23,10 +23,10 @@
 .ts-chip--destructive{background:var(--ts-danger);color:var(--ts-on-danger);box-shadow:none}
 .ts-chip--pressed{scale:.97;box-shadow:inset 0 0 0 var(--ts-touch-target) var(--ts-press-shade)}
 .ts-chip--disabled,.ts-chip:disabled{opacity:.45;cursor:default;box-shadow:none}
-.ts-chip--focus,.ts-chip:focus-visible{outline:none;box-shadow:0 0 0 var(--ts-focus-gap) var(--ts-sheet-open),0 0 0 calc(var(--ts-focus-gap) + var(--ts-focus-width)) var(--ts-accent)}
+.ts-chip--focus,.ts-chip:focus-visible{outline:none;box-shadow:0 0 0 var(--ts-focus-gap) var(--ts-sheet-open),0 0 0 calc(var(--ts-focus-gap) + var(--ts-focus-width)) var(--ts-accent-ring)}
 .ts-style-balloons .ts-chip.ts-chip--warning,.ts-style-balloons .ts-chip.ts-chip--destructive{border-image:none;border-color:var(--ts-outline);border-radius:var(--ts-chip-radius)}
 .ts-style-balloons .ts-chip.ts-chip--warning{background:var(--ts-warning);color:var(--ts-on-warning)}.ts-style-balloons .ts-chip.ts-chip--destructive{background:var(--ts-danger);color:var(--ts-on-danger)}
-.ts-style-balloons .ts-chip--pressed{scale:1;border-image:var(--kb-chip);translate:var(--ts-outline-width) var(--ts-outline-width)}
+.ts-style-balloons .ts-chip--pressed{scale:1;border-image:var(--kb-chip);translate:var(--kb-press)}
 .ts-chip--over-media{background:var(--ts-glass-over);color:var(--ts-glass-over-ink);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-glass-over-edge),0 var(--ts-space-1) var(--ts-space-3) var(--ts-glass-over-shadow)}
 .ts-motion-reduced .ts-chip{transition:background-color var(--ts-duration-fade) linear,color var(--ts-duration-fade) linear}
 .ts-motion-reduced .ts-chip--suggestion:active{scale:1}
@@ -34,7 +34,7 @@
 .ts-style-balloons .ts-chip{border-style:solid;border-width:var(--ts-outline-width);border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-chip-up)}
 .ts-style-balloons .ts-chip--on{border-image:var(--kb-chip-on-up);color:var(--ts-on-accent)}
 .ts-style-balloons .ts-chip--suggestion{color:var(--ts-accent-text)}
-.ts-style-balloons .ts-chip:active{scale:1;border-image:var(--kb-chip);translate:var(--ts-outline-width) var(--ts-outline-width)}
+.ts-style-balloons .ts-chip:active{scale:1;border-image:var(--kb-chip);translate:var(--kb-press)}
 .ts-style-balloons .ts-chip--on:active{border-image:var(--kb-chip-on)}
 .ts-style-balloons .ts-chip--over-media{border-image:none;border-width:0;border-radius:var(--ts-chip-radius);background:var(--ts-glass-over);color:var(--ts-glass-over-ink);box-shadow:inset 0 0 0 var(--ts-outline-width) var(--ts-glass-over-edge)}
 

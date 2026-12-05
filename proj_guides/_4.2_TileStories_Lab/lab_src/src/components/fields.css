@@ -14,7 +14,7 @@
 .ts-field__clear{display:grid;place-items:center;flex:none;width:var(--ts-icon-size);height:var(--ts-icon-size);color:var(--ts-ink-2)}
 .ts-field__clear .ts-icon{width:var(--ts-space-4);height:var(--ts-space-4)}
 /* the states: focus the accent's ring, error the error edge with its message (a ! and words: never colour alone), disabled lower ink */
-.ts-field--focus,.ts-field:focus-within{box-shadow:inset 0 0 0 var(--ts-focus-width) var(--ts-accent)}
+.ts-field--focus,.ts-field:focus-within{box-shadow:inset 0 0 0 var(--ts-focus-width) var(--ts-accent-ring)}
 .ts-field--error{box-shadow:inset 0 0 0 var(--ts-chosen-border) var(--ts-danger)}
 .ts-field--disabled{opacity:.45;box-shadow:none}
 .ts-field--loading{cursor:progress}

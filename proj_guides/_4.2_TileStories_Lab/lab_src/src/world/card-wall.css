@@ -28,5 +28,9 @@
 .ts-style-balloons .cw-b--front{position:relative;rotate:-1.2deg}
 .ts-style-balloons .cw-b--front::before{content:"";position:absolute;left:50%;top:calc(var(--ts-space-2) * -1);width:var(--ts-space-4);height:var(--ts-space-4);translate:-50% 0;border-radius:var(--ts-radius-round);
   background:var(--ts-accent);box-shadow:inset 0 0 0 var(--ts-outline-width) var(--ts-glass-over-edge)}
+/* round V7d: the fun touch Tape on the card (Materials › Balloon, on by default): a strip of paper tape holds the note's top-left corner
+   in place of the pin (Paper's tape colour, the same strip as On tap's pinned note). Unity: a VectorImage, rotated (Import) */
+.ts-touch-tape .cw-b--front::before{left:calc(var(--ts-space-3) * -1);top:calc(var(--ts-space-2) * -1);width:calc(var(--ts-touch-target) * 1.5);height:var(--ts-space-5);translate:0 0;rotate:-28deg;border-radius:0;
+  background:var(--ts-mat-paper-tape);box-shadow:none}
 .ts-style-balloons .cw-t{font-family:var(--ts-font-display)}
 .ph.ts-motion-reduced .cw-stack{animation:tsFade var(--ts-duration) linear both}

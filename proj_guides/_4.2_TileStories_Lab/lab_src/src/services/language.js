@@ -55,10 +55,12 @@ function langLocale(code){code=code||langNow().lang;var l=(D.wall.langs.list||[]
 // A language's name: the wall's, else the Add list's, else its code
 function langName(code){code=code||langNow().lang;var l=(D.wall.langs.list||[]).filter(function(x){return x.code===code})[0],r=LANGPICK.filter(function(x){return x[0]===code})[0];return l&&l.name||r&&r[1]||String(code||"")}
 // The wall's languages, each with its readiness for visitors (Languages & Terms › Ready for visitors): its words (have of all, a content word in every audience; the
-// retired ones left out), each published voice set's lines in it, the grammar pack's missing parts
-function langsOffered(){var keys=Object.keys(D.words.tx).filter(function(k){return typeof TXOWN==="undefined"||TXOWN[k]!=="retired"}),ok=function(v){return v!=null&&String(v).trim()!==""};
+// retired ones left out; an audience a word leaves empty in every language says nothing there by design, e.g. Expert's show beat), each published
+// voice set's lines in it, the grammar pack's missing parts
+function langsOffered(){var keys=Object.keys(D.words.tx).filter(function(k){return typeof TXOWN==="undefined"||TXOWN[k]!=="retired"}),ok=function(v){return v!=null&&String(v).trim()!==""},
+    none=function(k,a){return(D.wall.langs.list||[]).every(function(l){return!ok(scopeWordCell(D.words.tx[k],{lang:l.code,audience:a}))})};
   return(D.wall.langs.list||[]).map(function(l){return{code:l.code,name:l.name,locale:langLocaleOf(l),
-    words:{have:keys.filter(function(k){return PROFILE_AUDIENCES.every(function(a){return ok(scopeWordCell(D.words.tx[k],{lang:l.code,audience:a}))})}).length,all:keys.length},
+    words:{have:keys.filter(function(k){return PROFILE_AUDIENCES.every(function(a){return ok(scopeWordCell(D.words.tx[k],{lang:l.code,audience:a}))||none(k,a)})}).length,all:keys.length},
     voices:voiceSets().filter(function(s){return!s.private&&!VOICE_DEV_ONLY[s.provider]}).map(function(s){var c=voiceCoverageIn(s.id,l.code);return{id:s.id,name:voiceSetVoices(s.id),have:c.have,all:c.all}}),
     pack:langPackMissing(l.code)}})}
 // The AI's language: how a museum guide speaks it (the agent's pack), else its name and its locale

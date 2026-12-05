@@ -11,13 +11,13 @@
 /* the map: the wall's picture (a band, or the Lab's thumbnail), shaded so its marks read; a touch scrubs (never a pick) */
 .fdm-map{position:relative;flex:none;border-radius:var(--ts-radius-s);background-size:100% 100%;cursor:ew-resize;touch-action:none;outline:none}
 .fdm-map::before{content:"";position:absolute;inset:0;border-radius:var(--ts-radius-s);background:var(--ts-scrim);opacity:.3}
-.fdm-map:focus-visible{box-shadow:0 0 0 var(--ts-chosen-border) var(--ts-accent)}
+.fdm-map:focus-visible{box-shadow:0 0 0 var(--ts-chosen-border) var(--ts-accent-ring)}
 .fdm-view{position:absolute;box-sizing:border-box;border:var(--ts-line-width) solid var(--ts-on-scrim);border-radius:var(--ts-radius-s);background:var(--ts-highlight);pointer-events:none}
 .fdm-sec{position:absolute;top:0;bottom:0;width:var(--ts-line-width);background:var(--ts-on-scrim);opacity:.55;pointer-events:none}
 /* a place: a dot; the typed words' matches lit and larger, the focused row's ringed, the filter's others and the unmatched dimmed */
 .fdm-pt{position:absolute;width:var(--ts-space-2);height:var(--ts-space-2);translate:-50% -50%;border-radius:50%;background:var(--ts-on-scrim);box-shadow:0 0 0 var(--ts-line-width) var(--ts-scrim);pointer-events:none}
 .fdm-pt.is-hit{width:var(--ts-space-3);height:var(--ts-space-3);background:var(--ts-accent);box-shadow:0 0 0 var(--ts-line-width) var(--ts-on-scrim)}
-.fdm-pt.is-on{box-shadow:0 0 0 var(--ts-chosen-border) var(--ts-on-scrim),0 0 0 calc(var(--ts-chosen-border) * 2) var(--ts-accent)}
+.fdm-pt.is-on{box-shadow:0 0 0 var(--ts-chosen-border) var(--ts-on-scrim),0 0 0 calc(var(--ts-chosen-border) * 2) var(--ts-accent-ring)}
 .fdm-pt.dim{opacity:.35}
 .fdm-fav{position:absolute;left:50%;bottom:100%;translate:-50% 0;display:grid;color:var(--ts-on-scrim)}
 .fdm-fav .ts-icon{width:var(--ts-space-3);height:var(--ts-space-3);fill:currentColor}

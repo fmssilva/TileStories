@@ -43,7 +43,7 @@ const url = labUrl('#probe');
   const titleFace = () => R('var t=[].slice.call(ph.querySelectorAll(".hero *")).filter(function(x){return[].some.call(x.childNodes,function(n){return n.nodeType===3&&/Ribeira Palace/.test(n.textContent)})})[0];t?getComputedStyle(t).fontFamily:""');
   await bar(p, 'theme', 'playful');
   const cl = await cls(), face = await titleFace();
-  ok('[bar] Look › Playful (a real click): P.profile.theme, the phone\'s ts-style-balloons and its picks (cobalt, round), the rounded titles (Fredoka)', (await R('P.profile.theme')) === 'playful' && /ts-style-balloons/.test(cl) && /ts-accent-cobalt/.test(cl) && /Fredoka/.test(face), { cl, face });
+  ok('[bar] Look › Playful (a real click): P.profile.theme, the phone\'s ts-style-balloons and its picks (marigold, round), the rounded titles (Fredoka)', (await R('P.profile.theme')) === 'playful' && /ts-style-balloons/.test(cl) && /ts-accent-marigold/.test(cl) && /Fredoka/.test(face), { cl, face });
   await bar(p, 'mode', 'dark');
   const sheet = await R('getComputedStyle(ph).getPropertyValue("--ts-sheet-open").trim()');
   ok('[bar] Mode › Dark: ts-mode-dark, and the phone\'s sheet is Playful\'s dark navy #182050 (W\'s, call 10)', (await R('P.profile.mode')) === 'dark' && /ts-mode-dark/.test(await cls()) && /rgb\(24, 32, 80\)/.test(sheet), sheet);

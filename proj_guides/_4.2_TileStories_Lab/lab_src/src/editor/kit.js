@@ -52,7 +52,9 @@ function swatchRow(key,opts,cur){return segOf(opts.map(function(o){return{attrs:
 
 /* ---------- numbers, text, colour, files ---------- */
 // A slider and its typed number: one Undo step per drag (the write point's step closes at the drag's change)
-function slider(key,min,max,step,val,adv){return '<div class="sl2"><input type="range" data-num="'+key+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'" aria-label="'+key+'"><input class="u" type="number" data-num="'+key+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'" aria-label="'+key+'"></div>'+(adv?note(adv,"warn"):"")}
+// pct (V7d): the number field reads as a percentage (0.88 shows 88 %; data-scale 100, the value written divided back)
+function slider(key,min,max,step,val,adv,pct){var k=pct?100:1,r=function(x){return Math.round(x*k*1000)/1000};
+  return '<div class="sl2"><input type="range" data-num="'+key+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'" aria-label="'+key+'"><input class="u" type="number" data-num="'+key+'"'+(pct?' data-scale="100"':"")+' min="'+r(min)+'" max="'+r(max)+'" step="'+r(step)+'" value="'+r(val)+'" aria-label="'+key+'">'+(pct?'<span class="sub">%</span>':"")+'</div>'+(adv?note(adv,"warn"):"")}
 // A field: type (text, number, date, file) and the module's attributes (its data-*, value, placeholder...)
 function kInput(type,attrs){return '<input class="u" type="'+type+'" '+attrs+'>'}
 // A field, a text area's or a select's opening tag with the module's own attributes (its data-*, value, placeholder, type; the options
@@ -130,7 +132,7 @@ function pval(v){return v==="true"?true:v==="false"?false:v}
 function pvBar(path){return scopeDims(path)?scopeCell(path,scopeBarAt()):pv(path)}
 function pseg(path,vals,labels){return seg("@"+path,vals,labels,String(pvBar(path)))}
 function psel(path,opts){var v=pvBar(path);return sel("@"+path,v===""&&scopeDims(path)?[["","Empty"]].concat(opts):opts,String(v))}
-function pslider(path,min,max,step){return slider("@"+path,min,max,step,pvBar(path))}
+function pslider(path,min,max,step,pct){return slider("@"+path,min,max,step,pvBar(path),null,pct)}
 
 /* ---------- the ⚠ on an empty cell (merge P3.5b2b, call 33 c): a passive mark after a declared row's label when its cell for the bar's
    options is empty; no button, its tooltip names the options and what the phone shows (a design cell the style's own value, a word or

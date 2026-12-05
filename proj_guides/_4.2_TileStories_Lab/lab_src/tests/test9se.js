@@ -86,7 +86,7 @@ const CAP = process.env.CAP || '', REPS = +process.env.REPS || 6;
   ok('[article] EN: a name mid-sentence takes "the" ("That\'s the Torreão right there"; after a colon too; the hunt\'s "Find the Tagus…"), at the start kept ("The Torreão has a story"), a name with no article as written',
     en[0] === "That's the Torreão right there. Want the story? Tap me." && en[1] === 'The Torreão has a story. A tour of 3 minutes?' && en[2] === 'In the middle: the Torreão. Tap to hear more.' && en[3] === "That's Ribeira Palace right there. Want the story? Tap me." && en[4] === 'Want a treasure hunt? Find the Tagus and its ships on the wall.', en);
   ok('[article] PT: O / A / Os / As become o / a / os / as mid-sentence ("Ali está o Torreão"), at the start kept ("O Torreão tem uma história", "As arcadas…")',
-    pt[0] === 'Ali está o Torreão. Queres a história? Toca-me.' && pt[1] === 'O Torreão tem uma história. Uma visita de 3 minutos?' && pt[2] === 'Ao centro: a ermida no alto. Toca para saber mais.' && pt[3] === 'Ali está os Jerónimos. Queres a história? Toca-me.' && /^As arcadas tem uma história/.test(pt[4]), pt);
+    pt[0] === 'Ali está o Torreão. Queres a história? Toca-me.' && pt[1] === 'O Torreão tem uma história. Uma visita de 3 minutos?' && pt[2] === 'Ao centro: a ermida no alto. Toca para saber mais.' && pt[3] === 'Ali estão os Jerónimos. Queres a história? Toca-me.' && /^As arcadas têm uma história/.test(pt[4]), pt);
   // on the page: Azu's remark about the Torreão on the wall (the Torreão in the middle), the marker's label as written
   const pg = {};
   for (const lang of ['en', 'pt']) {

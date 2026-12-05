@@ -354,7 +354,6 @@ the test checks that it does not (with the rule's reason); -- = has nothing that
 |---|---|---|---|---|---|
 | **Card chrome** | | | | | |
 | Sheet (surface, radius, shadow), grabber | ✓ | ✓ | -- | ✓ roundness | ✓ the stop transition |
-| Peek row | ✓ | ✓ | ✓ | ✓ | -- |
 | Top band, page top bar (back, crumb, title) | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Hero words, eyebrow, line | ✓ face | fixed (words on a photo, both modes) | ✓ | ✓ type step | ✓ hero motion |
 | Hero shade | -- | fixed (`--ts-scrim-hero`) | -- | -- | -- |

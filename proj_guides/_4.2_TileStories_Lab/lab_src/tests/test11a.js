@@ -206,7 +206,9 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   const open = async id => { if (!(await R(`var d=ed.querySelector('[data-fo="${id}"]');!!d&&d.open`))) await click(`#ed [data-fo="${id}"] > summary`) };
   await click('.utabs [data-tab="app"]'); await open('n:1.2'); await open('n:1.2.1'); await open('ap:look');
   const depthRows = await J('JSON.stringify(["edges","shadows"].map(function(k){var e=ed.querySelector(\'[data-set="@D.app.theme.\'+k+\'"]\');return!!e&&e.getClientRects().length>0}))');
-  const c1 = clicks; await open('ap:tok'); const roRows = await R('var t=ed.querySelector(\'[data-fo="ap:tok"]\').textContent;["--ts-card-gutter","--ts-chosen-border","--ts-text-halo","--ts-tint-faint","--ts-tint-wash","--ts-tint-ring","--ts-ease-in-out"].every(function(w){return t.indexOf(w)>=0})');
+  const c1 = clicks; await open('ap:tok');
+  for (const fam of await R('JSON.stringify([].slice.call(ed.querySelectorAll(\'[data-fo^="ap:tok:"]\')).map(function(d){return d.dataset.fo}))').then(JSON.parse)) { if (!(await R(`var d=ed.querySelector('[data-fo="${fam}"]');!!d&&d.open`))) await tap(`#ed [data-fo="${fam}"] > summary`) }   // each family's own fold, not counted (V7d: the token names in its rows)
+  const roRows = await R('var t=ed.querySelector(\'[data-fo="ap:tok"]\').textContent;["--ts-card-gutter","--ts-chosen-border","--ts-text-halo","--ts-tint-faint","--ts-tint-wash","--ts-tint-ring","--ts-ease-in-out"].every(function(w){return t.indexOf(w)>=0})');
   await open('n:1.2.4'); await open('ap:comp'); await open('ap:c:media');
   const media = await J('JSON.stringify(["dim","shape","bleed"].map(function(k){var e=ed.querySelector(\'[data-set="@D.app.components.media.\'+k+\'"]\');return!!e&&e.getClientRects().length>0}))');
   const c2 = clicks; await open('n:1.2.7'); await open('ap:panels'); await open('ap:c:panel'); const c3 = clicks; const panel = await R('!!ed.querySelector(\'[data-set="@D.app.components.panel.inCard"]\')');

@@ -48,7 +48,7 @@
 /* disabled: lower ink, no shadow and no lip, no press (V7b: never colour alone) */
 .ts-btn:disabled,.ts-btn--disabled{opacity:.45;cursor:default;scale:1}
 .ts-btn--disabled:not(.ts-btn--outline):not(.ts-btn--chrome){box-shadow:none}
-.ts-btn--focus,.ts-btn:focus-visible{box-shadow:0 0 0 var(--ts-focus-gap) var(--ts-sheet-open),0 0 0 calc(var(--ts-focus-gap) + var(--ts-focus-width)) var(--ts-accent);outline:none}
+.ts-btn--focus,.ts-btn:focus-visible{box-shadow:0 0 0 var(--ts-focus-gap) var(--ts-sheet-open),0 0 0 calc(var(--ts-focus-gap) + var(--ts-focus-width)) var(--ts-accent-ring);outline:none}
 /* done (F2): Unity's Collect look, the tonal ground, an accent ✓ and the done words; never a second strong fill */
 .ts-btn__mark{display:inline-grid;color:var(--ts-accent-text)}
 /* over a picture (round V1b, 30 §3.5): the light glass, its dark ink, a thin light rim and a fitted soft shadow, in both modes (white words on
@@ -64,9 +64,9 @@
 .ts-style-balloons .ts-btn--text,.ts-style-balloons .ts-btn--soft{border-image:none;border-width:0}
 .ts-style-balloons .ts-btn--text{color:var(--ts-accent-text)}.ts-style-balloons .ts-btn--soft{color:var(--ts-ink-2)}
 .ts-style-balloons .ts-btn--over-media{border-image:none;border-width:0;border-radius:var(--ts-pill-radius);background:var(--ts-glass-over);color:var(--ts-glass-over-ink);box-shadow:inset 0 0 0 var(--ts-outline-width) var(--ts-glass-over-edge),var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-glass-over-shadow)}
-.ts-style-balloons .ts-btn:active,.ts-style-balloons .ts-btn--pressed{scale:1;border-image:var(--kb-btn2);translate:var(--ts-outline-width) var(--ts-outline-width)}
+.ts-style-balloons .ts-btn:active,.ts-style-balloons .ts-btn--pressed{scale:1;border-image:var(--kb-btn2);translate:var(--kb-press)}
 .ts-style-balloons .ts-btn--main:active,.ts-style-balloons .ts-btn--main.ts-btn--pressed{border-image:var(--kb-btn)}
-.ts-style-balloons .ts-btn--focus{box-shadow:0 0 0 var(--ts-space-1) var(--ts-accent)}
+.ts-style-balloons .ts-btn--focus{box-shadow:0 0 0 var(--ts-space-1) var(--ts-accent-ring)}
 
 /* ----- Icon button: a disc in a 48 pt target ----- */
 .ts-ibtn{box-sizing:border-box;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--ts-space-1);min-width:var(--ts-touch-target);
@@ -92,10 +92,10 @@
    = a lift and a halo outside it, never the outline, which is category): an icon button whose panel is open (the AR button, the gear, the
    guide's AI button: the end of this file) lifts and wears an accent halo outside a gap of glass. Unity: ButtonView / IconButtonView
    :checked class (the label's weight; the disc's translate and a halo: a second border on a wrapper, Native) */
-.ts-btn--open{font-weight:800;box-shadow:0 0 0 var(--ts-chosen-border) var(--ts-accent)}
+.ts-btn--open{font-weight:800;box-shadow:0 0 0 var(--ts-chosen-border) var(--ts-accent-ring)}
 .ts-btn--main.ts-btn--open{box-shadow:inset 0 0 0 var(--ts-chosen-border) var(--ts-on-accent)}
 .ts-ibtn--open .ts-ibtn__label{font-weight:800}
-.ts-ibtn--selected .ts-ibtn__disc{box-shadow:inset 0 0 0 var(--ts-chosen-border) var(--ts-accent),var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard);color:var(--ts-accent-text)}
+.ts-ibtn--selected .ts-ibtn__disc{box-shadow:inset 0 0 0 var(--ts-chosen-border) var(--ts-accent-ring),var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard);color:var(--ts-accent-text)}
 .ts-ibtn__mark{position:absolute;top:calc(var(--ts-space-1) * -1);right:calc(var(--ts-space-1) * -1);display:grid;place-items:center;width:var(--ts-space-4);height:var(--ts-space-4);border-radius:var(--ts-radius-round);background:var(--ts-accent);color:var(--ts-on-accent)}
 .ts-ibtn__mark .ts-icon{width:var(--ts-space-3);height:var(--ts-space-3)}
 .ts-ibtn:disabled{opacity:.45;cursor:default}
@@ -105,7 +105,7 @@
 .ts-ibtn--warning .ts-ibtn__disc{background:var(--ts-warning);color:var(--ts-on-warning);-webkit-backdrop-filter:none;backdrop-filter:none}
 .ts-ibtn--destructive .ts-ibtn__disc{background:var(--ts-danger);color:var(--ts-on-danger);-webkit-backdrop-filter:none;backdrop-filter:none}
 .ts-ibtn--content:not(.ts-ibtn--main):not(.ts-ibtn--plain):not(.ts-ibtn--outline):not(.ts-ibtn--positive):not(.ts-ibtn--warning):not(.ts-ibtn--destructive) .ts-ibtn__disc{background:var(--ts-tonal);color:var(--ts-ink);-webkit-backdrop-filter:none;backdrop-filter:none}
-.ts-ibtn--focus .ts-ibtn__disc,.ts-ibtn:focus-visible .ts-ibtn__disc{box-shadow:0 0 0 var(--ts-focus-gap) var(--ts-sheet-open),0 0 0 calc(var(--ts-focus-gap) + var(--ts-focus-width)) var(--ts-accent)}
+.ts-ibtn--focus .ts-ibtn__disc,.ts-ibtn:focus-visible .ts-ibtn__disc{box-shadow:0 0 0 var(--ts-focus-gap) var(--ts-sheet-open),0 0 0 calc(var(--ts-focus-gap) + var(--ts-focus-width)) var(--ts-accent-ring)}
 .ts-ibtn:focus-visible{outline:none}
 .ts-ibtn:disabled .ts-ibtn__disc{box-shadow:none}
 /* selected on a filled kind keeps its kind's ink (the ✓ and the ring say it); Playful's selected glyph takes the ink */
@@ -181,9 +181,9 @@
 .ts-style-balloons .ts-btn--lip-none:not(.ts-btn--text):not(.ts-btn--soft):not(.ts-btn--over-media){border-image:none;border:var(--ts-outline-width) solid var(--ts-outline);border-radius:var(--ts-pill-radius);background:var(--ts-tonal);color:var(--ts-ink);box-shadow:none}
 .ts-style-balloons .ts-btn--lip-none.ts-btn--main{background:var(--ts-accent);color:var(--ts-on-accent)}
 /* V7b: Playful's lip keeps the focus ring and the selected ring beside it (the lip's shadow would hide them): the lip, then the ring */
-.ts-style-balloons .ts-btn--lip-under.ts-btn--focus{box-shadow:0 var(--ts-lip-m) 0 0 var(--role-lip, var(--ts-hair)),0 var(--ts-lip-m) 0 var(--ts-outline-width) var(--ts-outline),0 0 0 calc(var(--ts-focus-gap) + var(--ts-focus-width)) var(--ts-accent)}
-.ts-style-balloons .ts-btn--lip-under.ts-btn--main.ts-btn--focus{box-shadow:0 var(--ts-lip-m) 0 0 var(--ts-shadow-hard),0 var(--ts-lip-m) 0 var(--ts-outline-width) var(--ts-outline),0 0 0 calc(var(--ts-focus-gap) + var(--ts-focus-width)) var(--ts-accent)}
-.ts-style-balloons .ts-btn--lip-under.ts-btn--open{box-shadow:0 var(--ts-lip-m) 0 0 var(--role-lip, var(--ts-hair)),0 var(--ts-lip-m) 0 var(--ts-outline-width) var(--ts-outline),0 0 0 var(--ts-chosen-border) var(--ts-accent)}
+.ts-style-balloons .ts-btn--lip-under.ts-btn--focus{box-shadow:0 var(--ts-lip-m) 0 0 var(--role-lip, var(--ts-hair)),0 var(--ts-lip-m) 0 var(--ts-outline-width) var(--ts-outline),0 0 0 calc(var(--ts-focus-gap) + var(--ts-focus-width)) var(--ts-accent-ring)}
+.ts-style-balloons .ts-btn--lip-under.ts-btn--main.ts-btn--focus{box-shadow:0 var(--ts-lip-m) 0 0 var(--ts-shadow-hard),0 var(--ts-lip-m) 0 var(--ts-outline-width) var(--ts-outline),0 0 0 calc(var(--ts-focus-gap) + var(--ts-focus-width)) var(--ts-accent-ring)}
+.ts-style-balloons .ts-btn--lip-under.ts-btn--open{box-shadow:0 var(--ts-lip-m) 0 0 var(--role-lip, var(--ts-hair)),0 var(--ts-lip-m) 0 var(--ts-outline-width) var(--ts-outline),0 0 0 var(--ts-chosen-border) var(--ts-accent-ring)}
 .ts-style-balloons .ts-btn--lip-under.ts-btn--main.ts-btn--open{box-shadow:0 var(--ts-lip-m) 0 0 var(--ts-shadow-hard),0 var(--ts-lip-m) 0 var(--ts-outline-width) var(--ts-outline),inset 0 0 0 var(--ts-chosen-border) var(--ts-on-accent)}
 /* the one loud action on a picture (R1 §2.3): white filled (the accent fails on a photo's worst pixel); Playful keeps its main with its lip */
 .ts-btn--main.ts-btn--over-media{background:var(--ts-on-media-fill);color:var(--ts-on-media-fill-ink);box-shadow:none}
@@ -201,6 +201,22 @@
 .ts-style-balloons :is(.ts-btn--positive,.ts-btn--warning,.ts-btn--destructive):active,.ts-style-balloons :is(.ts-btn--positive,.ts-btn--warning,.ts-btn--destructive).ts-btn--pressed{box-shadow:none;translate:0 var(--ts-lip-m)}
 /* ----- round V1c: the one open / selected state of a button that opens a panel (the AR button, the gear, the guide's AI button): a lift and a
    halo outside a gap of glass (30 §3.4); Playful keeps its hard shadow under the lift. tween: IconButtonView :checked (translate) ----- */
-.ts-ibtn.ts-ibtn--open .ts-ibtn__disc,.gbtn.gbtn--open{translate:0 calc(var(--ts-space-1) * -0.5);box-shadow:0 0 0 var(--ts-focus-gap) var(--ts-dot-ring),0 0 0 calc(var(--ts-focus-gap) + var(--ts-chosen-border)) var(--ts-accent),0 var(--ts-space-2) var(--ts-space-4) var(--ts-glass-over-shadow);transition:translate var(--ts-duration-fast) var(--ts-ease)}
-.ts-style-balloons .ts-ibtn.ts-ibtn--open .ts-ibtn__disc,.ts-style-balloons .gbtn.gbtn--open{box-shadow:0 0 0 var(--ts-focus-gap) var(--ts-dot-ring),0 0 0 calc(var(--ts-focus-gap) + var(--ts-chosen-border)) var(--ts-accent),var(--ts-outline-width) calc(var(--ts-outline-width) * 2) 0 var(--ts-glass-over-shadow)}
+.ts-ibtn.ts-ibtn--open .ts-ibtn__disc,.gbtn.gbtn--open{translate:0 calc(var(--ts-space-1) * -0.5);box-shadow:0 0 0 var(--ts-focus-gap) var(--ts-dot-ring),0 0 0 calc(var(--ts-focus-gap) + var(--ts-chosen-border)) var(--ts-accent-ring),0 var(--ts-space-2) var(--ts-space-4) var(--ts-glass-over-shadow);transition:translate var(--ts-duration-fast) var(--ts-ease)}
+.ts-style-balloons .ts-ibtn.ts-ibtn--open .ts-ibtn__disc,.ts-style-balloons .gbtn.gbtn--open{box-shadow:0 0 0 var(--ts-focus-gap) var(--ts-dot-ring),0 0 0 calc(var(--ts-focus-gap) + var(--ts-chosen-border)) var(--ts-accent-ring),var(--ts-outline-width) calc(var(--ts-outline-width) * 2) 0 var(--ts-glass-over-shadow)}
 .ts-motion-reduced .ts-ibtn.ts-ibtn--open .ts-ibtn__disc,.ts-motion-reduced .gbtn.gbtn--open{transition:none}
+/* ----- round V7d: Outline Generated (App › 1.2 Styles › Materials › Balloon; components/frames.js). A lip-under button's and a disc's face
+   keeps its colour (its kind, its role: Native background + radius) and its lip (the box-shadow: Unity the lip child); the generated line
+   sprite draws over them the wobbly line, the lip's line and the shine; a press swaps it for the flat one as the face sinks. unity: sprite ----- */
+.ts-frames-gen .ts-btn--lip-under:not(.ts-btn--text):not(.ts-btn--soft):not(.ts-btn--over-media){border-color:var(--ts-clear);border-radius:var(--ts-pill-radius);border-image:var(--kg-pill-up)}
+.ts-frames-gen .ts-btn--lip-under.ts-btn--s:not(.ts-btn--text):not(.ts-btn--soft):not(.ts-btn--over-media){border-image:var(--kg-pill-up-s)}
+.ts-frames-gen .ts-btn--lip-under.ts-btn--l:not(.ts-btn--text):not(.ts-btn--soft):not(.ts-btn--over-media){border-image:var(--kg-pill-up-l)}
+.ts-frames-gen .ts-btn--lip-under:not(.ts-btn--text):not(.ts-btn--soft):not(.ts-btn--over-media):is(:active,.ts-btn--pressed){border-image:var(--kg-pill)}
+/* the lip's own colour under the face (its line is the sprite's): the role's lip, else the hard shadow; S, M and L at their lips */
+.ts-frames-gen .ts-btn--lip-under:not(.ts-btn--text):not(.ts-btn--soft):not(.ts-btn--over-media):not(:active):not(.ts-btn--pressed):not(.ts-btn--disabled){box-shadow:0 var(--ts-lip-m) 0 0 var(--role-lip, var(--ts-shadow-hard))}
+.ts-frames-gen .ts-btn--lip-under.ts-btn--s:not(.ts-btn--text):not(.ts-btn--soft):not(.ts-btn--over-media):not(:active):not(.ts-btn--pressed):not(.ts-btn--disabled){box-shadow:0 var(--ts-lip-s) 0 0 var(--role-lip, var(--ts-shadow-hard))}
+.ts-frames-gen .ts-btn--lip-under.ts-btn--l:not(.ts-btn--text):not(.ts-btn--soft):not(.ts-btn--over-media):not(:active):not(.ts-btn--pressed):not(.ts-btn--disabled){box-shadow:0 var(--ts-lip-l) 0 0 var(--role-lip, var(--ts-shadow-hard))}
+.ts-frames-gen .ts-btn--lip-under.ts-btn--focus:not(.ts-btn--text):not(.ts-btn--soft):not(.ts-btn--over-media){box-shadow:0 var(--ts-lip-m) 0 0 var(--role-lip, var(--ts-shadow-hard)),0 0 0 calc(var(--ts-focus-gap) + var(--ts-focus-width)) var(--ts-accent-ring)}
+.ts-frames-gen .ts-btn--lip-under.ts-btn--open:not(.ts-btn--text):not(.ts-btn--soft):not(.ts-btn--over-media){box-shadow:0 var(--ts-lip-m) 0 0 var(--role-lip, var(--ts-shadow-hard)),0 0 0 var(--ts-chosen-border) var(--ts-accent-ring)}
+.ts-frames-gen .ts-ibtn--lip-under:not(.ts-ibtn--plain):not(.ts-ibtn--outline):not(.ts-ibtn--over-media) .ts-ibtn__disc{border-color:var(--ts-clear);border-image:var(--kg-pill-up)}
+.ts-frames-gen .ts-ibtn--lip-under:not(.ts-ibtn--plain):not(.ts-ibtn--outline):not(.ts-ibtn--over-media):not(.ts-ibtn--open):not(:active):not(.ts-ibtn--pressed) .ts-ibtn__disc{box-shadow:0 var(--ts-lip-m) 0 0 var(--role-lip, var(--ts-shadow-hard))}
+.ts-frames-gen .ts-ibtn--lip-under:not(.ts-ibtn--plain):not(.ts-ibtn--outline):not(.ts-ibtn--over-media):is(:active,.ts-ibtn--pressed) .ts-ibtn__disc{border-image:var(--kg-pill)}

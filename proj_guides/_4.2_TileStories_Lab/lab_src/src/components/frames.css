@@ -1,4 +1,5 @@
-/* Playful's 9-slice kit (COMPONENT_MAP decision 6; W's kids_00_kit.css): hand-drawn frames, each flat and raised (_up: the ink shadow
+/* Playful's 9-slice kit, Hand-drawn W (round V7d: Materials › Balloon › Outline; Generated writes the same variables from the tokens,
+   components/frames.js) (COMPONENT_MAP decision 6; W's kids_00_kit.css): hand-drawn frames, each flat and raised (_up: the ink shadow
    baked in, down-right, so the sprite reaches past the part by the outset), light and dark (-d). The sprites are files in
    assets/playful/ (W's media/KIDS_FRAME_*, decoded). A frame carries the part's fill: the part itself lays no ground and no border colour.
    Pressed = the flat sprite moved by the outline's width (the part sinks into its shadow). Unity: the same PNGs with -unity-slice-*
@@ -26,4 +27,5 @@
   --kb-panel-b:var(--k-panel-b) 48 fill / 24px / 0 stretch;--kb-panel-b-up:var(--k-panel-b-up) 48 54 56 48 fill / 24px 27px 28px 24px / 0 3px 4px 0 stretch;
   --kb-stitch:var(--k-stitch) 48 fill / 24px / 0 stretch;--kb-stitch-up:var(--k-stitch-up) 48 54 56 48 fill / 24px 27px 28px 24px / 0 3px 4px 0 stretch;
   --kb-input:var(--k-input) 32 fill / 16px / 0 stretch;--kb-input-up:var(--k-input-up) 32 36 38 32 fill / 16px 18px 19px 16px / 0 2px 3px 0 stretch;
-  --kb-sheet:var(--k-sheet) 72 72 8 72 / 36px 36px 4px 36px / 0 stretch}
+  --kb-sheet:var(--k-sheet) 72 72 8 72 / 36px 36px 4px 36px / 0 stretch;
+  --kb-press:var(--ts-outline-width) var(--ts-outline-width)}   /* a press sinks a framed part into its shadow (W: down-right; generated: straight down into its lip, components/frames.js) */

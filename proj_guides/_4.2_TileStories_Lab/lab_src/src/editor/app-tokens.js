@@ -33,4 +33,4 @@ function appTokens(){var kinds=appTokenKinds(),names=Object.keys(kinds),add={},r
       return L.map(function(n){var r=APP_TOKEN_ROWS[n],vs=res.map(function(m){return m[n]}),same=vs.every(function(v){return v===vs[0]}),
         cells=same?appTokenCell(n,kinds[n],vs[0],res[0]["--ts-sheet-open"],f[0])+" <small>all looks</small>":
           TOK_LOOKS.map(function(l,i){return"<small>"+l[2]+"</small> "+appTokenCell(n,kinds[n],vs[i],res[i]["--ts-sheet-open"],f[0])}).join(" &middot; ");
-        return row(r?r[0]:n.replace("--ts-",""),'<span class="ro" data-tok="'+n+'">'+cells+'</span>'+(add[n]?" "+badge("new","Addition"):""),r?r[1]:"Its value per look; Unity: the ThemeAsset token of the same name.")}).join("")},2)}).join("")}
+        return row(r?r[0]:n.replace("--ts-",""),'<span class="ro" data-tok="'+n+'"><code>'+n+'</code> '+cells+'</span>'+(add[n]?" "+badge("new","Addition"):""),r?r[1]:"Its value per look; Unity: the ThemeAsset token of the same name.")}).join("")},2)}).join("")}

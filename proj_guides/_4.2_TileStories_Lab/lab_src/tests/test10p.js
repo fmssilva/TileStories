@@ -55,7 +55,7 @@ const url = labUrl('#probe');
   ok('[click] a tour step (started by a real tap): the speed chip 1,5×, its caption in Portuguese', st[0] === '1,5×' && st[1] && st[1].indexOf(st[2].slice(0, 20)) >= 0, [st[0], st[2]]);
   await R('stopTour();goScreen("main",{stop:"half"});D.guidance.on=true;renderAll(false);gdDemoItem("gbhint");""'); await until('!!ph.querySelector(".gdbub,.gbubble,.gd-bub")', 3000); await W(300);
   const tip = await R('var e=ph.querySelector(".gdbub,.gbubble,.gd-bub");[e&&e.textContent.replace(/\\s+/g," ").trim(),langNow().lang]');
-  ok('[click] a tip in Portuguese', tip[0] && /Toque|toque/.test(tip[0]), tip);
+  ok('[click] a tip in Portuguese', tip[0] && /Toca|toca|Toque|toque/.test(tip[0]), tip);   // PT-PT: Toca (tu)
   await R('D.guidance.on=false;' + 'goScreen("main",{stop:"full"});renderAll(false);startTour();firstAnswer("tourEnd.answer",D.tour.guideSteps[D.tour.guideSteps.length-1]);""'); await until('!!ph.querySelector(".tepanel")', 4000); await W(400);
   const te = await R('var e=ph.querySelector(".tepanel");[e&&e.textContent.replace(/\\s+/g," ").slice(0,300),withLang("pt",function(){return TXT("te_ask_ph")}).split("{")[0].trim().slice(0,12)]');
   ok('[click] the tour\'s end in Portuguese', te[0] && /Pergunte|Visita|Começar/.test(te[0]), te);

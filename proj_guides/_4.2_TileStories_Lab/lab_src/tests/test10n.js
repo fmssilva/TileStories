@@ -40,13 +40,13 @@ const url = labUrl('#probe');
 
   // ---------- [offer] ----------
   const off = await R('voicesOffered().map(function(id){if(id==="device")return[id,1,1];var c=voiceCoverage(id);return[id,c.have,c.all]})');
-  ok('[offer] every voice offered to visitors covers every line in every language (and the phone\'s voice is offered)', off.length >= 3 && off.every(x => x[1] === x[2]) && off.some(x => x[0] === 'azure-sonia-raquel') && off.some(x => x[0] === 'device'), off);
-  await R('var s=voiceSets().filter(function(x){return x.id==="azure-sonia-raquel"})[0],l=voiceLines({lang:"pt"}).filter(function(x){return x.how!=="live"})[3];window.__k=fnvKey("pt|"+l.text);window.__f=s.files[__k];delete s.files[__k];renderAll(false)');
-  const off2 = await R('[voicesOffered().indexOf("azure-sonia-raquel"),voiceOfferWords("azure-sonia-raquel")]');
+  ok('[offer] every voice offered to visitors covers every line in every language (and the phone\'s voice is offered)', off.length >= 2 && off.every(x => x[1] === x[2]) && off.some(x => x[0] === 'azure-ryan-duarte') && off.some(x => x[0] === 'device'), off);   // V7d: only Ryan · Duarte is rendered (decided)
+  await R('var s=voiceSets().filter(function(x){return x.id==="azure-ryan-duarte"})[0],l=voiceLines({lang:"pt"}).filter(function(x){return x.how!=="live"})[3];window.__k=fnvKey("pt|"+l.text);window.__f=s.files[__k];delete s.files[__k];renderAll(false)');
+  const off2 = await R('[voicesOffered().indexOf("azure-ryan-duarte"),voiceOfferWords("azure-ryan-duarte")]');
   await R('if(G.on)stopTour();setOverlay("menu",false);goScreen("main",{stop:"full"});renderAll(false);scr.scrollTop=900;fabLayer()'); await W(400); await tap('#ph .gbtn'); await tap('#ph [data-gbgo="settings"]');
-  const shown = await R('[!!ph.querySelector(\'[data-gset="voice|azure-sonia-raquel"]\'),!!ph.querySelector(\'[data-gset="voice|azure-ryan-duarte"]\'),!!ph.querySelector(\'[data-gset="voice|device"]\')]');
-  ok('[offer] Sonia · Raquel one line short: it leaves the offer, the Editor says so, and Settings › The guide (real taps) no longer shows it', off2[0] < 0 && /^\d+ of \d+ lines · not offered to visitors/.test(off2[1]) && !shown[0] && shown[1] && shown[2], { off2, shown });
-  await R('voiceSets().filter(function(x){return x.id==="azure-sonia-raquel"})[0].files[__k]=__f;setOverlay("settings",false);renderAll(false)');
+  const shown = await R('[!!ph.querySelector(\'[data-gset="voice|azure-ryan-duarte"]\'),!!ph.querySelector(\'[data-gset="voice|azure-sonia-raquel"]\'),!!ph.querySelector(\'[data-gset="voice|device"]\')]');
+  ok('[offer] Ryan · Duarte one line short: it leaves the offer, the Editor says so, and Settings › The guide (real taps) no longer shows it', off2[0] < 0 && /^\d+ of \d+ lines · not offered to visitors/.test(off2[1]) && !shown[0] && !shown[1] && shown[2], { off2, shown });   // Sonia · Raquel is not offered either; the phone's voice stays
+  await R('voiceSets().filter(function(x){return x.id==="azure-ryan-duarte"})[0].files[__k]=__f;setOverlay("settings",false);renderAll(false)');
   const dev = await R('voiceSets().filter(function(s){return s.provider==="eleven"||s.private}).map(function(s){return[s.id.slice(0,12),voicesOffered().indexOf(s.id),voiceOfferWords(s.id)]})');
   ok('[offer] ElevenLabs and Edge are never offered; the Editor says developer-only', dev.length >= 1 && dev.every(x => x[1] < 0 && /developer-only, not offered to visitors/.test(x[2])), dev);
 
@@ -63,7 +63,7 @@ const url = labUrl('#probe');
 
   // ---------- [composed] ----------
   const cp = await R('voiceCoverage("").composed.map(function(x){return x.owner+"|"+x.how+"|"+x.where.slice(0,40)})');
-  ok('[composed] the live lines are listed with how they speak and their owner: the answers (guide/ask), the points in view (world/camera-ask), a year\'s distance and the false taps past the bound (guidance/present)', cp.length === 4 && cp.every(x => /\|live\|/.test(x)) && cp.some(x => /^guide\/ask/.test(x)) && cp.some(x => /^world\/camera-ask/.test(x)) && cp.filter(x => /^guidance\/present/.test(x)).length === 2, cp);
+  ok('[composed] the live lines are listed with how they speak and their owner: the answers (guide/ask), the points in view and the time left asked, Expert and Fun (world/camera-ask, 3), a year\'s distance and the false taps past the bound (guidance/present)', cp.length === 6 && cp.filter(x => /^world\/camera-ask/.test(x)).length === 3 && cp.every(x => /\|live\|/.test(x)) && cp.some(x => /^guide\/ask/.test(x)) && cp.some(x => /^world\/camera-ask/.test(x)) && cp.filter(x => /^guidance\/present/.test(x)).length === 2, cp);
   const bd = await R('var sc=voiceLines({lang:"en"}),has=function(re){return sc.filter(function(x){return re.test(x.where)&&x.how==="recorded"}).length};[has(/The quiz · the score/),has(/the result: none caught of/),has(/the quiz\'s callback/),has(/false taps$/),has(/Tell me on Guess the year/),has(/the flipped card\'s back/)]');
   ok('[composed] the bounded counts are recorded lines: the quiz\'s score for 2 and 3 questions (7), Don\'t say it!\'s result per slip count, its callback, the false taps 3-12, Tell me on Guess the year, a flipped card\'s back', bd[0] === 7 && bd[1] >= 1 && bd[2] >= 2 && bd[3] === 10 && bd[4] >= 1 && bd[5] >= 1, bd);
   /* the beats said in turn: the quiz's score then the callback; Don't say it!'s result then the false taps (each its own say) */

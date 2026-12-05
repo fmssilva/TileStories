@@ -7,7 +7,7 @@
 /* round 16b: the teaser's pictures cover the hero (118% of its width left a landscape picture short of a tall hero: a dark band under it) */
 .hero.teasing{animation:kb var(--ts-duration-pulse) ease-in-out infinite alternate;background-size:cover}
 @keyframes kb{from{background-position:40% 45%}to{background-position:60% 55%}}
-.gfocus{box-shadow:0 0 0 3px var(--ts-accent),0 0 0 9px var(--ts-highlight);border-radius:var(--ts-radius-m);transition:box-shadow var(--ts-duration-slow)}
+.gfocus{box-shadow:0 0 0 3px var(--ts-accent-ring),0 0 0 9px var(--ts-highlight);border-radius:var(--ts-radius-m);transition:box-shadow var(--ts-duration-slow)}
 .gw{transition:color var(--ts-duration-fast),background var(--ts-duration-fast);border-radius:var(--ts-radius-s)}
 .gw.done{opacity:.95} .gw.on{background:var(--ts-highlight);color:var(--ts-ink);box-shadow:0 0 0 2px var(--ts-highlight)}
 .el-par .gw.done,.el-lede .gw.done{color:var(--ts-ink)} .el-par .gw:not(.done):not(.on),.el-lede .gw:not(.done):not(.on){color:var(--ts-ink-2)}

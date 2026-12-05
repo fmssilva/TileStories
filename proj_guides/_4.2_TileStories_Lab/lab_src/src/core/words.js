@@ -51,7 +51,7 @@ var LABSTR=[["tour_promise", "gd:i:quizpromise", "The quiz promise, after the in
  ["explore_cam_line","s9explore","That row's second line.","Point at the wall and its places light up.","Aponta para a parede e os lugares acendem-se.","","Camera row · line"],
  ["explore_wall","s9explore","Explore's button back to the wall (with the camera).","Back to the wall","Voltar à parede","","Back button"],
  ["settings_azu_place", "s7gbtn", "Settings › The guide (round V1b): where Azu rests on the wall (the twin of dragging him).", "Azu's place", "O lugar do Azu", "", "Settings · Azu's place"],
- ["settings_azu_fab", "s7gbtn", "Azu's place (round V1c): resting in the AI button.", "In ✦", "No ✦", "", "Azu's place · in the AI button"],
+ ["settings_azu_fab", "s7gbtn", "Azu's place (round V1c): resting in the AI button.", "In ✦", "No botão ✦", "", "Azu's place · in the AI button"],
  ["settings_azu_left", "s7gbtn", "Azu's place: the left edge.", "Left edge", "Borda esquerda", "", "Azu's place · left"],
  ["settings_azu_right", "s7gbtn", "Azu's place: the right edge.", "Right edge", "Borda direita", "", "Azu's place · right"],
  ["az_drag_tip", "s7gbtn", "Azu's first-time tip on the wall (round V1b, once): the visitor may drag him.", "If I'm in the way, drag me to a corner.", "Se eu estiver no caminho, arrasta-me para um canto.", "", "Azu · drag tip"],
@@ -1809,8 +1809,19 @@ var NAME_JOIN={a:{o:"ao",a:"à",os:"aos",as:"às"},de:{o:"do",a:"da",os:"dos",as
 function nameJoin(before,mid,lang){var J=langPack("name.join",lang);if(!J)return[before,mid];var arts=Object.keys(J[Object.keys(J)[0]]).sort(function(a,b){return b.length-a.length});
   var m=new RegExp("(^|\\s)("+Object.keys(J).join("|")+")\\s+$","i").exec(before),n=new RegExp("^("+arts.join("|")+")(?=\\s)").exec(mid);if(!m||!n)return[before,mid];
   var w=J[m[2].toLowerCase()][n[1]],up=/^\p{Lu}/u.test(m[2]);return[before.slice(0,m.index+m[1].length),(up?w.charAt(0).toUpperCase()+w.slice(1):w)+mid.slice(n[1].length)]}
-on("lang.packs",function(R){R.add("name.article",NAME_ART,null,"a point's name mid-sentence: its article lower-cased");R.add("name.join",{en:null,pt:NAME_JOIN},null,"a preposition joined to a name's article")});
-function nameIn(t,slot,name,lang){t=String(t);var out="",i=0,j;while((j=t.indexOf(slot,i))>=0){if(slotAtStart(t,j))out+=t.slice(i,j)+String(name==null?"":name);else{var pr=nameJoin(out+t.slice(i,j),nameMid(name,lang),lang);out=pr[0]+pr[1]}i=j+slot.length}return out+t.slice(i)}
+on("lang.packs",function(R){R.add("name.article",NAME_ART,null,"a point's name mid-sentence: its article lower-cased");R.add("name.join",{en:null,pt:NAME_JOIN},null,"a preposition joined to a name's article");
+  R.add("name.agree",{en:null,pt:NAME_AGREE.pt},null,"a plural name's verb in the plural")});
+function nameIn(t,slot,name,lang){t=String(t);var out="",i=0,j,A=nameAgree(name,lang);while((j=t.indexOf(slot,i))>=0){var bf=A?A(t.slice(i,j),-1):t.slice(i,j),af=t.slice(j+slot.length);
+    if(A){var a2=A(af,1);t=t.slice(0,j+slot.length)+a2}
+    if(slotAtStart(t,j))out+=bf+String(name==null?"":name);else{var pr=nameJoin(out+bf,nameMid(name,lang),lang);out=pr[0]+pr[1]}i=j+slot.length}return out+t.slice(i)}
+/* round V7d: in Portuguese a plural name (Os Jerónimos, As arcadas) takes the plural of the verb that touches its slot ("Ali estão os
+   Jerónimos", "As arcadas têm uma história"); a grammar pack (name.agree), a language with none keeps the words as written. Unity: the same
+   rule in CardStrings.Format's name slots */
+var NAME_AGREE={pt:{plural:/^(Os|As|Uns|Umas)(?=\s)/i,verbs:{"está":"estão","tem":"têm","é":"são","fica":"ficam","foi":"foram","era":"eram"}}};
+// The agreement of one name in a language: null, or fn(text, side) that swaps the verb at the end (side -1) or the start (side 1) of a text
+function nameAgree(name,lang){var P=langPack("name.agree",lang);if(!P||!P.plural.test(String(name==null?"":name).trim()))return null;
+  return function(s,side){var re=side<0?/(^|\s)(\S+)(\s+)$/:/^(\s+)(\S+)(?=[\s.,!?…:;]|$)/,m=re.exec(s);if(!m)return s;var w=m[2],k=w.toLowerCase(),v=P.verbs[k];if(!v)return s;
+    v=w.charAt(0)!==k.charAt(0)?v.charAt(0).toUpperCase()+v.slice(1):v;return side<0?s.slice(0,m.index+m[1].length)+v+m[3]:m[1]+v+s.slice(m[0].length)}}
 Object.defineProperty(UI,"read",{get:function(){var o={};langCodes().forEach(function(c){var w=D.words.tx.open_row_story[c];o[c]=w?fmt(wordFor(D.words.tx.open_row_meta,c),w,fmt(wordFor(D.words.tx.reading_minutes,c),4)):""});return o}});
 Object.defineProperty(UI,"open",{get:function(){return D.words.tx.open_block_button}});
 Object.defineProperty(UI,"demo",{get:function(){return D.words.tx.test_demo_title}});

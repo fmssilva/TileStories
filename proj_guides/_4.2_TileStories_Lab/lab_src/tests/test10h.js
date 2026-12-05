@@ -7,7 +7,7 @@
 // [one] one switch: no element carries the old "dark" class, no stylesheet rule keys on .dark / .cv.dark / #ph.dark, P has no dark,
 //   the card has no mode, accent or roundness of its own, no style but the theme's sets a --ts-* token, every Editor preview (.cv)
 //   is a marked root in the phone's mode;
-// [look] App › 1.1 › The visitor's defaults › Theme a visitor starts on = Playful (a real click): the phone's style class (Balloons), its rounded titles (Fredoka), its picks (cobalt, round) reach
+// [look] App › 1.1 › The visitor's defaults › Theme a visitor starts on = Playful (a real click): the phone's style class (Balloons), its rounded titles (Fredoka), its picks (marigold, round) reach
 //   the phone; Undo (the top bar's button) returns Premium, Fraunces and heritage; Redo Playful again;
 // [accent] App › Accent = Garden (a swatch, a real click): the Story block's Open Row in Unity's garden; Undo returns heritage;
 // [knobs] App › Roundness = Sharp, Density = Compact (real clicks): the card's pictures' corners and Explore's gaps change as the table says.
@@ -82,8 +82,8 @@ const url = labUrl('#probe');
   await R('ui.tab="app";ui.op=Object.assign(ui.op||{},{"ap:prof":true,"ap:defaults":true});renderEditor();""'); await W(300);
   await tap('#ed [data-set="@D.app.theme.theme"][data-v="playful"]');
   const pl = { cls: await cls('ph'), font: await titleFont(), acc: await accentNow() };
-  ok('[look] App › 1.1 › Theme a visitor starts on = Playful (a real click): the phone\'s style class (Balloons) and its picks (cobalt, round); no Glass knob class', /ts-style-balloons/.test(pl.cls) && /ts-accent-cobalt/.test(pl.cls) && /ts-roundness-round/.test(pl.cls) && !/ts-glass-|ts-cards-/.test(pl.cls), pl.cls);
-  ok('[look] ...its rounded titles (Fredoka) and the cobalt accent (#2638B8) on the phone', /Fredoka/.test(pl.font) && /Fraunces/.test(f0) && pl.acc === 'rgb(38, 56, 184)', [f0, pl.font, pl.acc]);
+  ok('[look] App › 1.1 › Theme a visitor starts on = Playful (a real click): the phone\'s style class (Balloons) and its picks (marigold, round); no Glass knob class', /ts-style-balloons/.test(pl.cls) && /ts-accent-marigold/.test(pl.cls) && /ts-roundness-round/.test(pl.cls) && !/ts-glass-|ts-cards-/.test(pl.cls), pl.cls);
+  ok('[look] ...its rounded titles (Fredoka) and the marigold accent (#FFB14A, V7d) on the phone', /Fredoka/.test(pl.font) && /Fraunces/.test(f0) && pl.acc === 'rgb(255, 177, 74)', [f0, pl.font, pl.acc]);
   await tap('#undo');
   const un = { cls: await cls('ph'), font: await titleFont(), acc: await accentNow() };
   ok('[look] ...Undo (the top bar): Premium, Fraunces and heritage (#1E3A8A) again', /ts-style-glass/.test(un.cls) && /ts-accent-heritage/.test(un.cls) && /Fraunces/.test(un.font) && un.acc === 'rgb(30, 58, 138)', un);

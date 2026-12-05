@@ -70,7 +70,7 @@ D.theme={key:"default",defaultMode:"light",
     /* call 24 (the Global Styles approvals): the type sizes the blocks need and the table lacked (G3), the block cards' corner (G5) */
     {name:"--ts-size-stat",value:"34px",proposed:true,note:"call 24 G3: a big number (Quick Facts, the quiz's score). Unity: a ThemeAsset length and .ts-type--stat",unity:"ThemeAsset length; USS .ts-type--stat"},
     {name:"--ts-size-ornament",value:"64px",proposed:true,note:"call 24 G3: a picture's placeholder initial, the quote mark. Unity: a ThemeAsset length and .ts-type--ornament",unity:"ThemeAsset length; USS .ts-type--ornament"},
-    {name:"--ts-radius-card",value:"--ts-radius-m",proposed:true,note:"call 24 G5: a role, not a value: the Editor option Block cards resolves it (Medium = --ts-radius-m, today's look; Large = --ts-radius-l, the design system's Roundness table), so the Roundness knob still reaches it",unity:"ThemeAsset length written var(--ts-radius-m) in Theme.default.uss; the cards knob's option rule"}],
+    {name:"--ts-radius-card",value:"--ts-radius-m",proposed:true,note:"call 24 G5: a role, not a value: the medium radius (V7a folded the old card-corner option into the style's Roundness), so the Roundness knob reaches it",unity:"ThemeAsset length written var(--ts-radius-m) in Theme.default.uss; the cards knob's option rule"}],
   /* call 24 G2: the edge of a control whose edge is its only outline (an answer, an option, a choice, the segmented, the chip). A role
      resolved by the Editor option Control edges: Clear = --ts-line (3:1 and more on every ground), Quiet = --ts-hair (the old look) */
   colours:[
@@ -183,7 +183,7 @@ D.theme={key:"default",defaultMode:"light",
       {name:"--ts-chrome-glass-hero",value:"#0A0806@0.92"},{name:"--ts-chrome-line-hero",value:"#FFFFFF@0.32"},{name:"--ts-on-scrim-ground",value:"#FFFFFF@0.06",proposed:"round V7c (light overlays in linear light)",note:"a light ground under words on the hero scrim (the tour buttons): 6 % in linear light keeps --ts-on-scrim at 4.5:1 over a sunlit picture; the hero line (32 %) under them read 2.2:1 once composed linearly. The Lab composes in sRGB, so it shows fainter than Unity",unity:"ThemeAsset colour role"},
       {name:"--ts-glass-ground",value:"#F4F0E8@0.62"},{name:"--ts-ink",value:"--ts-pal-glass-stone-950"},{name:"--ts-ink-2",value:"--ts-pal-glass-stone-800"},
       {name:"--ts-ink-3",value:"#4F473C"},{name:"--ts-on-accent",value:"--ts-pal-glass-grey-50"},{name:"--ts-accent",value:"--ts-pal-glass-blue-650"},
-      {name:"--ts-accent-text",value:"--ts-pal-glass-blue-650"},{name:"--ts-accent-shine",value:"#2246AA"},{name:"--ts-accent-2",value:"#C9A227"},
+      {name:"--ts-accent-text",value:"--ts-pal-glass-blue-650"},{name:"--ts-accent-shine",value:"#2246AA"},{name:"--ts-accent-2",value:"#C9A227"},{name:"--ts-accent-ring",value:"--ts-accent",proposed:"V7d",note:"the ring of a chosen or focused piece (3:1): the accent, or a deeper shade where the accent is a light fill (Marigold)",unity:"ThemeAsset colour role"},
       {name:"--ts-line",value:"#6F665A"},{name:"--ts-hair",value:"#D9D2C6"},{name:"--ts-elevation-1",value:"#14110D@0.2"},
       {name:"--ts-elevation-2",value:"#14110D@0.32"},{name:"--ts-status-0",value:"--ts-pal-glass-green-650"},{name:"--ts-status-1",value:"#7A6200"},
       {name:"--ts-status-2",value:"--ts-pal-glass-orange-700"},{name:"--ts-status-3",value:"#A62B1F"},{name:"--ts-status-4",value:"#6B6B6B"},
@@ -319,7 +319,7 @@ D.theme={key:"default",defaultMode:"light",
       {name:"--ts-chrome-glass-hero",value:"#0A0806@0.92"},{name:"--ts-chrome-line-hero",value:"#FFFFFF@0.32"},{name:"--ts-on-scrim-ground",value:"#FFFFFF@0.06",proposed:"round V7c (light overlays in linear light)",note:"a light ground under words on the hero scrim (the tour buttons): 6 % in linear light keeps --ts-on-scrim at 4.5:1 over a sunlit picture; the hero line (32 %) under them read 2.2:1 once composed linearly. The Lab composes in sRGB, so it shows fainter than Unity",unity:"ThemeAsset colour role"},
       {name:"--ts-glass-ground",value:"#100F0D@0.8"},{name:"--ts-ink",value:"--ts-pal-glass-stone-50-b"},{name:"--ts-ink-2",value:"#D9D1C3"},
       {name:"--ts-ink-3",value:"#C2B9A8"},{name:"--ts-on-accent",value:"#1A1206"},{name:"--ts-accent",value:"--ts-pal-glass-orange-400"},
-      {name:"--ts-accent-text",value:"--ts-pal-glass-orange-400"},{name:"--ts-accent-shine",value:"#FFF1C8"},{name:"--ts-accent-2",value:"#B47828"},
+      {name:"--ts-accent-text",value:"--ts-pal-glass-orange-400"},{name:"--ts-accent-shine",value:"#FFF1C8"},{name:"--ts-accent-2",value:"#B47828"},{name:"--ts-accent-ring",value:"--ts-accent",proposed:"V7d"},
       {name:"--ts-line",value:"#9A9181"},{name:"--ts-hair",value:"#3C3A37",proposed:"developer 2026-11-17, call 10"},{name:"--ts-elevation-1",value:"#000000@0"},
       {name:"--ts-elevation-2",value:"#000000@0"},{name:"--ts-status-0",value:"#6FBF73"},{name:"--ts-status-1",value:"#C9B458"},
       {name:"--ts-status-2",value:"#E0913A"},{name:"--ts-status-3",value:"#E2735C"},{name:"--ts-status-4",value:"#8E8E8E"},
@@ -489,6 +489,8 @@ D.theme={key:"default",defaultMode:"light",
        shadows:[{name:"--ts-glass-volume",value:"inset 0 1.5px 0 rgba(255,255,255,.38), inset 0 0 0 1px rgba(255,255,255,.10), inset 0 16px 18px -14px rgba(255,255,255,.14), inset 0 -14px 18px -10px rgba(0,0,0,.55)",proposed:"developer 2026-12-05 (V7c: d2, V6's values)",lab:true,note:"d2's volume: the thin light rim on top, the soft glow under it, the inner shadow at the foot",unity:"glass_volume_dark (9-slice sprite)"},
          {name:"--ts-glass-drop",value:"0 10px 24px -6px rgba(0,0,0,.55), 0 2px 4px rgba(0,0,0,.35)",proposed:"developer 2026-12-05 (V7c: d2)",lab:true,note:"d2's deeper drop shadow",unity:"glass_drop_dark (a blurred 9-slice sprite)"}]}}]},
   {key:"balloons",name:"Balloons",
+   /* round V7d: it wears the Balloon material (components/surfaces.js MATERIALS: its frames and its fun touches) */
+   material:"balloon",
    palette:[
     {name:"--ts-pal-balloons-blue-700",value:"#263070"},
     {name:"--ts-pal-balloons-blue-750",value:"#1B2A6B"},
@@ -514,7 +516,10 @@ D.theme={key:"default",defaultMode:"light",
     {name:"--ts-pal-balloons-orange-600",value:"#A8431A"},
     {name:"--ts-pal-balloons-orange-750",value:"#5A3519"},
     {name:"--ts-pal-balloons-orange-800",value:"#4E3118"},
-    {name:"--ts-pal-balloons-orange-850",value:"#3B230F"}],proposed:true,note:"the Playful default (Unity today: the style knob's playful option); V7d restyles it. W's Playful: text x1.0625 (precomputed), a 2 pt outline, hard shadows, rounded titles",
+    {name:"--ts-pal-balloons-orange-850",value:"#3B230F"},
+    {name:"--ts-pal-balloons-orange-400",value:"#FFB14A",proposed:"V7d (V8: the Balloons main)"},
+    {name:"--ts-pal-balloons-orange-700",value:"#C25E00",proposed:"V7d: the main's ring, 3:1 on the cream grounds"},
+    {name:"--ts-pal-balloons-orange-750-b",value:"#9C4A00",proposed:"V7d: the main as text, 4.5:1 on the cream grounds"}],proposed:true,note:"the Playful default (Unity today: the style knob's playful option); V7d restyles it. W's Playful: text x1.0625 (precomputed), a 2 pt outline, hard shadows, rounded titles",
    shared:{
      numbers:[{name:"--ts-app-glass-blur",value:0,note:"V7a: the Glass knob's Solid, this style's own pick, folded in"}],
      lengths:[
@@ -522,16 +527,20 @@ D.theme={key:"default",defaultMode:"light",
        {name:"--ts-size-caption",value:"15px"},{name:"--ts-size-lede",value:"20px"},{name:"--ts-size-heading",value:"21px"},
        {name:"--ts-size-hero",value:"42.5px"},{name:"--ts-size-hero-narrow",value:"36px"},{name:"--ts-size-dropcap",value:"51px"},
        {name:"--ts-size-quote",value:"23.5px"},{name:"--ts-size-display",value:"30px"},{name:"--ts-size-chip",value:"16px"},
-       {name:"--ts-size-eyebrow",value:"14px"},{name:"--ts-size-title-large",value:"34px"},{name:"--ts-size-stat",value:"36px"},{name:"--ts-size-ornament",value:"68px"},{name:"--ts-outline-width",value:"2px"},
+       {name:"--ts-size-eyebrow",value:"14px"},{name:"--ts-size-title-large",value:"34px"},{name:"--ts-size-stat",value:"36px"},{name:"--ts-size-ornament",value:"68px"},{name:"--ts-outline-width",value:"2.8px",proposed:"V7d (V8: the drawn line 2.8 px)"},
        {name:"--ts-icon-stroke",value:"3px",proposed:"developer 2026-11-17, call 15",note:"call 15 B8: Playful's heavier line over Unity's 2px"},
-       {name:"--ts-size-display-xl",value:"56px"},{name:"--ts-size-panel-title",value:"27.5px"},{name:"--ts-icon-button-main",value:"56px"},{name:"--ts-lip-s",value:"3px"},{name:"--ts-lip-m",value:"4px"},{name:"--ts-lip-l",value:"6px"}]},
+       {name:"--ts-size-display-xl",value:"56px"},{name:"--ts-size-panel-title",value:"27.5px"},{name:"--ts-icon-button-main",value:"56px"},{name:"--ts-lip-s",value:"3px"},{name:"--ts-lip-m",value:"4px"},{name:"--ts-lip-l",value:"6px"},
+       {name:"--ts-shine-width",value:"2px",proposed:"V7d",note:"the inner highlight: a short white stroke inside a piece's top-left corner (V8: the balloon's shine)",unity:"baked in the 9-slice sprite's corner (Import)"}]},
    modes:[{key:"light",tokens:{
      colours:[
+       {name:"--ts-shine",value:"#FFFFFF@0.8",proposed:"V7d",note:"the inner highlight's colour",unity:"baked in the sprite"},
+       /* V7d (the developer: solid and opaque): the grounds Balloons used to take from the base's glass, opaque here */
+       {name:"--ts-action-button",value:"--ts-pal-balloons-stone-50-e",proposed:"V7d: opaque"},{name:"--ts-chrome-glass",value:"--ts-pal-balloons-stone-50-e",proposed:"V7d: opaque"},{name:"--ts-chrome-band",value:"--ts-pal-balloons-stone-50-e",proposed:"V7d: opaque"},{name:"--ts-navbar-glass",value:"--ts-pal-balloons-stone-50-e",proposed:"V7d: opaque"},{name:"--ts-glass-ground",value:"--ts-pal-balloons-stone-50-e",proposed:"V7d: opaque"},{name:"--ts-tag",value:"--ts-pal-balloons-grey-50",proposed:"V7d: opaque"},{name:"--ts-locate-chip",value:"--ts-pal-balloons-grey-50",proposed:"V7d: opaque"},{name:"--ts-locate-glass",value:"--ts-pal-balloons-grey-50",proposed:"V7d: opaque"},{name:"--ts-chrome-glass-hero",value:"--ts-pal-balloons-blue-800",proposed:"V7d: opaque (the Ink panel and the hero's chrome: navy, solid)"},
        {name:"--ts-bg",value:"--ts-pal-balloons-stone-50"},{name:"--ts-sheet-open",value:"--ts-pal-balloons-stone-50-e"},{name:"--ts-panel",value:"--ts-pal-balloons-stone-50-e"},{name:"--ts-ink",value:"--ts-pal-balloons-blue-800"},
-       {name:"--ts-ink-2",value:"--ts-pal-balloons-blue-700-b"},{name:"--ts-app-glass",value:"#FFF8EC@0.96"},{name:"--ts-app-glass-edge",value:"--ts-pal-balloons-blue-800"},
-       {name:"--ts-dot-ring",value:"--ts-pal-balloons-stone-50-e",proposed:true,awaiting:true,note:"round V1c: Playful's dot ring (its sticker's cream)"},{name:"--ts-glass-over",value:"#FFF8EC@0.86",proposed:true,awaiting:true,note:"round V1b: Playful's sticker over pictures (cream, its outline), both modes"},{name:"--ts-glass-over-ink",value:"--ts-pal-balloons-blue-800",proposed:true,awaiting:true},{name:"--ts-glass-read",value:"#FFF8EC@0.96",proposed:true,awaiting:true},{name:"--ts-glass-over-edge",value:"--ts-pal-balloons-blue-800",proposed:true,awaiting:true},{name:"--ts-glass-over-shadow",value:"--ts-pal-balloons-blue-800",proposed:"developer 2026-12-04 (V1 D = A + B)",note:"the hard shadow"},{name:"--ts-glass-over-on",value:"--ts-pal-balloons-grey-50",proposed:"developer 2026-12-04 (V1 D = A + B)",note:"round V1d: the words on a piece filled with --ts-glass-over-ink (the chosen Screen ‖ Wall, the main button over a picture)"},
+       {name:"--ts-ink-2",value:"--ts-pal-balloons-blue-700-b"},{name:"--ts-app-glass",value:"--ts-pal-balloons-stone-50-e",proposed:"V7d: Balloons is solid and opaque"},{name:"--ts-app-glass-edge",value:"--ts-pal-balloons-blue-800"},
+       {name:"--ts-dot-ring",value:"--ts-pal-balloons-stone-50-e",proposed:true,awaiting:true,note:"round V1c: Playful's dot ring (its sticker's cream)"},{name:"--ts-glass-over",value:"--ts-pal-balloons-stone-50-e",proposed:"V7d: opaque (Balloons is solid); round V1b: Playful's sticker over pictures (cream, its outline)"},{name:"--ts-glass-over-ink",value:"--ts-pal-balloons-blue-800",proposed:true,awaiting:true},{name:"--ts-glass-read",value:"--ts-pal-balloons-stone-50-e",proposed:"V7d: opaque"},{name:"--ts-glass-over-edge",value:"--ts-pal-balloons-blue-800",proposed:true,awaiting:true},{name:"--ts-glass-over-shadow",value:"--ts-pal-balloons-blue-800",proposed:"developer 2026-12-04 (V1 D = A + B)",note:"the hard shadow"},{name:"--ts-glass-over-on",value:"--ts-pal-balloons-grey-50",proposed:"developer 2026-12-04 (V1 D = A + B)",note:"round V1d: the words on a piece filled with --ts-glass-over-ink (the chosen Screen ‖ Wall, the main button over a picture)"},
        {name:"--ts-tonal",value:"--ts-pal-balloons-stone-50-d"},{name:"--ts-outline",value:"--ts-pal-balloons-blue-800"},{name:"--ts-shadow-hard",value:"--ts-pal-balloons-blue-750-c"},
-       {name:"--ts-wall-label",value:"#FFFFFF@0.96"},{name:"--ts-wall-label-ink",value:"--ts-pal-balloons-blue-800"},
+       {name:"--ts-wall-label",value:"--ts-pal-balloons-grey-50",proposed:"V7d: opaque"},{name:"--ts-wall-label-ink",value:"--ts-pal-balloons-blue-800"},
        {name:"--ts-ontap-face",value:"--ts-pal-balloons-stone-50-f",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
        {name:"--ts-ontap-ink",value:"--ts-pal-balloons-blue-750",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
        {name:"--ts-ontap-ink-2",value:"--ts-pal-balloons-blue-650",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
@@ -589,7 +598,7 @@ D.theme={key:"default",defaultMode:"light",
        {name:"--ts-mat-brass-2",value:"#A07A2C",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
        {name:"--ts-ontap-disc-rim",value:"#000000@0",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
        {name:"--ts-system-bg",value:"--ts-pal-balloons-stone-50-e"},{name:"--ts-system-ink",value:"--ts-pal-balloons-blue-800"},{name:"--ts-system-ink-2",value:"--ts-pal-balloons-blue-700-b"},{name:"--ts-system-info",value:"#2546C8"},{name:"--ts-system-warn",value:"#A35400"},{name:"--ts-system-ok",value:"#2E7D32"},{name:"--ts-positive",value:"#6FDB98"},{name:"--ts-on-positive",value:"#0F2418"},{name:"--ts-warning",value:"#F5B451",proposed:"round V7b (the kinds Warning and Destructive)",note:"the Warning kind's fill (a button, a chip, a dialog's main button): a step that needs care; its ink 4.5:1 on it",unity:"ThemeAsset colour role; ButtonView ts-btn--warning"},{name:"--ts-on-warning",value:"#2A1800",proposed:"round V7b (the kinds Warning and Destructive)"},{name:"--ts-danger",value:"#F2867E",proposed:"round V7b (the kinds Warning and Destructive)",note:"the Destructive kind's fill (delete, stop for good) and the error tone (a field's error, an error notice): its ink 4.5:1 on it",unity:"ThemeAsset colour role; ButtonView ts-btn--destructive, FieldView ts-field--error"},{name:"--ts-on-danger",value:"#2B0A07",proposed:"round V7b (the kinds Warning and Destructive)"}]}}],type:{"displayFont": "fredoka_semibold"},
-   own:{accent:"cobalt",roundness:"round",density:"comfortable",motion:"follow",edges:"clear",shadows:"standard",focus:"accent",depth:"flat",voice:"quiet",motif:"soft",buttons:"soft",wobble:"sketchy"},
+   own:{accent:"marigold",roundness:"round",density:"comfortable",motion:"follow",edges:"clear",shadows:"standard",focus:"accent",depth:"flat",voice:"quiet",motif:"soft",buttons:"soft",wobble:"sketchy"},
    /* (the component options' Playful values are the options' own Playful cells: src/components/, an option's def by style) */
    }],
  knobs:[
@@ -628,6 +637,13 @@ D.theme={key:"default",defaultMode:"light",
        {name:"--ts-accent",value:"#2638B8"},{name:"--ts-accent-text",value:"#2638B8"},{name:"--ts-on-accent",value:"#FFFFFF"}]}},{key:"dark",tokens:{
      colours:[
        {name:"--ts-accent",value:"#FFC83D"},{name:"--ts-accent-text",value:"#FFC83D"},{name:"--ts-on-accent",value:"#1B1446"}]}}]},
+  {knob:"accent",option:"marigold",proposed:"V7d (V8: the Balloons main, orange with navy ink)",note:"the main fill orange with navy words (9.4:1); as text and as a ring a deeper orange (5.9:1 and 4.1:1 on the cream grounds)",
+   shared:{},
+   modes:[{key:"light",tokens:{
+     colours:[
+       {name:"--ts-accent",value:"--ts-pal-balloons-orange-400"},{name:"--ts-accent-text",value:"--ts-pal-balloons-orange-750-b"},{name:"--ts-on-accent",value:"--ts-pal-balloons-blue-800"},{name:"--ts-accent-ring",value:"--ts-pal-balloons-orange-700"}]}},{key:"dark",tokens:{
+     colours:[
+       {name:"--ts-accent",value:"--ts-pal-balloons-orange-400"},{name:"--ts-accent-text",value:"#FFC46B"},{name:"--ts-on-accent",value:"--ts-pal-balloons-blue-800"}]}}]},
   {knob:"roundness",option:"sharp",proposed:true,
    shared:{
      lengths:[
@@ -639,7 +655,7 @@ D.theme={key:"default",defaultMode:"light",
   {knob:"roundness",option:"round",proposed:true,
    shared:{
      lengths:[
-       {name:"--ts-radius-s",value:"8px"},{name:"--ts-radius-m",value:"16px"},{name:"--ts-radius-l",value:"24px"},{name:"--ts-radius-xl",value:"32px"}]},
+       {name:"--ts-radius-s",value:"8px"},{name:"--ts-radius-m",value:"16px"},{name:"--ts-radius-l",value:"30px",proposed:"V7d (V8: Balloons' big radii 30-34)"},{name:"--ts-radius-xl",value:"34px",proposed:"V7d"}]},
    modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
   {knob:"density",option:"comfortable",proposed:true,note:"the theme's own spaces",
    shared:{},
@@ -763,7 +779,7 @@ D.theme={key:"default",defaultMode:"light",
      {key:"dark",tokens:{colours:[{name:"--ts-glass-over",value:"#1A1B1E@0.87"},{name:"--ts-app-glass",value:"#1A1B1E@0.97"},{name:"--ts-chrome-glass",value:"#1A1B1E@0.95"},{name:"--ts-glass-ground",value:"#100F0D@0.95"},{name:"--ts-label-shadow",value:"#14110D@0.5"}]}}]},
   {knob:"sun",option:"bright",style:"balloons",proposed:true,awaiting:true,note:"Bright light (Playful): its own glass, solid",
    shared:{numbers:[{name:"--ts-contact-shadow",value:0.5}]},
-   modes:[{key:"light",tokens:{colours:[{name:"--ts-glass-over",value:"#FFF8EC@0.96"},{name:"--ts-app-glass",value:"#FFF8EC@0.99"},{name:"--ts-chrome-glass",value:"#FFF8EC@0.97"}]}},
+   modes:[{key:"light",tokens:{colours:[{name:"--ts-glass-over",value:"--ts-pal-balloons-stone-50-e"},{name:"--ts-app-glass",value:"--ts-pal-balloons-stone-50-e"},{name:"--ts-chrome-glass",value:"--ts-pal-balloons-stone-50-e"}]}},
      {key:"dark",tokens:{colours:[{name:"--ts-glass-over",value:"#182050@0.88"},{name:"--ts-app-glass",value:"#182050@0.99"},{name:"--ts-chrome-glass",value:"#182050@0.97"}]}}]}],
  type:{"displayFont": "fraunces_semibold", "displayWeight": 600, "bodyFont": "atkinson_next_regular", "bodyMediumFont": "atkinson_next_medium", "bodyBoldFont": "atkinson_next_bold"}};
 /* the theme's picks (EDITOR_INDEX D23): the app's default (D.app.theme, App › 1.2 Styles: what every wall shows and a new wall
@@ -865,7 +881,10 @@ function themePicks(){return profileNow().picks}
 function themeMode(){return profileNow().mode}
 // The classes of a root that draws the app (ThemeController.Apply): ts-app, the theme, the mode, one per knob, the text step. The
 // motion's class is the resolved level (services/motion.js: the knob's pick, the visitor's Reduced, the phone's), never the pick alone
-function themeClasses(){var r=profileNow();return "ts-app ts-theme-"+D.theme.key+" ts-mode-"+r.mode+THEME_KNOBS.map(function(k){return " ts-"+k+"-"+(k==="motion"?motionLevelOf(r.motion):r.picks[k])}).join("")+(r.style!==r.picks.style?" ts-style-"+r.style:"")+" ts-sun-"+(typeof sunNow==="function"?sunNow():"normal")+" ts-text-"+r.text+formatClasses()+themeGlassClasses(r)}
+function themeClasses(){var r=profileNow();return "ts-app ts-theme-"+D.theme.key+" ts-mode-"+r.mode+THEME_KNOBS.map(function(k){return " ts-"+k+"-"+(k==="motion"?motionLevelOf(r.motion):r.picks[k])}).join("")+(r.style!==r.picks.style?" ts-style-"+r.style:"")+" ts-sun-"+(typeof sunNow==="function"?sunNow():"normal")+" ts-text-"+r.text+formatClasses()+themeGlassClasses(r)+themeTouchClasses(r)}
+/* round V7d: the fun touches of the material the style wears (components/surfaces.js, Balloon's options): ts-touch-tape (the card's tape),
+   ts-touch-post (the chosen place's sign post); a style wearing another material has none */
+function themeTouchClasses(r){var o=typeof materialOpts==="function"&&materialOpts(themeStyleMaterial(r.style));if(!o)return"";return(o.outline==="gen"&&r.mode==="light"?" ts-frames-gen":"")   /* light only until Stage 2 draws the dark set (dark keeps W's) */+(o.tape==="on"?" ts-touch-tape":"")+(o.post==="selected"?" ts-touch-post":"")}
 /* round V7c: the glass material's options on the app root (components/surfaces.js materialOpts): ts-glass-vol, ts-glass-cloud, ts-glass-drift */
 function themeGlassClasses(r){var s=themeStyle(r.style),m=s&&themeGlassOwn(r.style,r.mode)!=null&&typeof materialOpts==="function"?materialOpts(themeStyleMaterial(r.style)):null;if(!m)return"";
   return(m.volume==="on"?" ts-glass-vol":"")+(m.cloud==="on"?" ts-glass-cloud":"")+(m.cloud==="on"&&m.drift==="on"?" ts-glass-drift":"")}
@@ -873,7 +892,7 @@ function themeGlassClasses(r){var s=themeStyle(r.style),m=s&&themeGlassOwn(r.sty
 function themeStyleMaterial(style){var s=themeStyle(style),n=0;while(s&&n++<8){if(s.material)return s.material;s=s.base&&themeStyle(s.base)}return"glass"}
 // The format's classes (ts-fmt-<id>, and ts-fmt-land / ts-fmt-wide for a rule two formats share)
 function formatClasses(){var f=formatNow();return" ts-fmt-"+f.format+(f.land?" ts-fmt-land":"")+(f.wide?" ts-fmt-wide":"")}
-var THEME_CLASS=/^ts-(app|theme|mode|fmt|style|accent|roundness|density|motion|edges|shadows|focus|depth|voice|motif|buttons|wobble|sun|text|glass)(-|$)/;
+var THEME_CLASS=/^ts-(app|theme|mode|fmt|style|accent|roundness|density|motion|edges|shadows|focus|depth|voice|motif|buttons|wobble|sun|text|glass|touch|frames)(-|$)/;
 // Mark one root with the theme's classes (its old ones swapped)
 function themeMark(el){[].slice.call(el.classList).forEach(function(c){if(THEME_CLASS.test(c))el.classList.remove(c)});themeClasses().split(" ").forEach(function(c){el.classList.add(c)})}
 // Swap the classes on every marked root (ThemeController.SetMode): nothing is rebuilt

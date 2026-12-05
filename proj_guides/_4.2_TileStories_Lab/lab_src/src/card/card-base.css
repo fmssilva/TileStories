@@ -58,7 +58,7 @@
 /* the Pin look (merge P6.0, H2): Plate, the action button's ground and the ink (both modes); Section colour, the section's colour and the
    ink on it. A chosen pin (its note open) wears the accent's ring and stops breathing */
 .hs--section .pin{color:var(--ts-on-accent)}.hs--section .pin::before{background:var(--fam,var(--ts-accent))}
-.hs .pin--on::before{animation:none;box-shadow:var(--ts-shadow-floating),0 0 0 var(--ts-choice-border) var(--ts-accent)}
+.hs .pin--on::before{animation:none;box-shadow:var(--ts-shadow-floating),0 0 0 var(--ts-choice-border) var(--ts-accent-ring)}
 .hs .pop b{margin-right:var(--ts-space-1)}
 /* tween: the pin's ring breathes (a loop: still under Calm and Reduced) */
 @keyframes pinp{0%,100%{box-shadow:var(--ts-shadow-floating),0 0 0 0 var(--ts-on-scrim)}50%{box-shadow:var(--ts-shadow-floating),0 0 0 var(--ts-space-2) var(--ts-clear)}}

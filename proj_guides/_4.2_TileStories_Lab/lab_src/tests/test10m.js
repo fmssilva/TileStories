@@ -1,12 +1,12 @@
 // test10m (Playwright + the installed Edge): node tests/test10m.js -> PASS/FAIL per check. Merge round P2.1: the one voice service by
 // real input (services/voice.js, world/guide-button.js's Settings › The guide, phone/settings.js's Forget, guide/controls.js, guide/game-ask.js,
 // guidance/catalog.js's gdInForce). The audio really plays (the recorded sets' MP3s); every speaker is read in voiceNow().
-// [every] Settings › The guide (opened by real taps on the ✦ and its menu) › Sonia · Raquel: every speaker then speaks in Sonia · Raquel:
+// [every] Settings › The guide (opened by real taps on the ✦ and its menu) › Ryan · Duarte: every speaker then speaks in Ryan · Duarte:
 //   a tour step (Start by a real tap), a spoken tip, a game's beat, an answer, the tour's end, Back to the game; the author's set
 //   (D.guide.voice.set) untouched. The phone's voice (a real tap): every speaker on the device, the answers included (call 12).
 // [forget] Detail Card › Saved answers › Forget (a real click): P.guide cleared (the voice, the speed, the mute), the author's Ryan · Duarte
 //   speaks again.
-// [keep] with Sonia · Raquel, a recorded step: Pause and Play (real taps) keep the same audio and source; 10 s back (a real tap) seeks the
+// [keep] with Ryan · Duarte, a recorded step: Pause and Play (real taps) keep the same audio and source; 10 s back (a real tap) seeks the
 //   clip, still recorded; the speed chip (a real tap) changes the clip's rate and P.guide.speed, still recorded; Back to the game (asking
 //   during a game, then the Back chip's real tap): the step's line goes on RECORDED from its word (VOICE_MAP's open item: it was the device
 //   voice from a stale copy), its audio at that word's time.
@@ -62,13 +62,13 @@ const url = labUrl('#probe');
   await openGuideSettings();
   /* a set that left the offer (a line with no recording, services/voice-coverage.js) is not pickable: the file says so as a check and
      goes on (call 103: its lines wait for the developer's render) */
-  const srOff = await R('[voicesOffered().indexOf("azure-sonia-raquel")>=0,voiceOfferWords("azure-sonia-raquel"),!!ph.querySelector(\'#ph [data-gset="voice|azure-sonia-raquel"]\')]');
-  if (!srOff[0]) ok('[every] Sonia · Raquel is offered to visitors, so Settings › The guide can pick it (not offered: ' + srOff[1] + '; Settings shows it: ' + srOff[2] + ')', false, srOff);
-  else await tap('#ph [data-gset="voice|azure-sonia-raquel"]');
+  const srOff = await R('[voicesOffered().indexOf("azure-ryan-duarte")>=0,voiceOfferWords("azure-ryan-duarte"),!!ph.querySelector(\'#ph [data-gset="voice|azure-ryan-duarte"]\')]');
+  if (!srOff[0]) ok('[every] Ryan · Duarte is offered to visitors, so Settings › The guide can pick it (not offered: ' + srOff[1] + '; Settings shows it: ' + srOff[2] + ')', false, srOff);
+  else await tap('#ph [data-gset="voice|azure-ryan-duarte"]');
   const pv = await R('[P.guide.voice,JSON.stringify(D.guide.voice)]'); await R('setOverlay("settings",false);renderAll(false)');
-  if (srOff[0]) ok('[every] Settings › The guide › Sonia · Raquel (real taps): the visitor\'s choice in P.guide.voice, D.guide.voice untouched', pv[0] === 'azure-sonia-raquel' && pv[1] === d0, pv);
+  if (srOff[0]) ok('[every] Settings › The guide › Ryan · Duarte (real taps): the visitor\'s choice in P.guide.voice, D.guide.voice untouched', pv[0] === 'azure-ryan-duarte' && pv[1] === d0, pv);
   const s1 = srOff[0] ? await all() : {}, names = srOff[0] ? Object.keys(s1) : [];
-  if (srOff[0]) ok('[every] ...every speaker speaks in Sonia · Raquel (a step, a spoken tip, a beat, an answer, the tour\'s end, Back to the game: recorded)', names.every(k => s1[k] && s1[k][0] === 'recorded' && s1[k][1] === 'Sonia · Raquel (Azure)'), s1);
+  if (srOff[0]) ok('[every] ...every speaker speaks in Ryan · Duarte (a step, a spoken tip, a beat, an answer, the tour\'s end, Back to the game: recorded)', names.every(k => s1[k] && s1[k][0] === 'recorded' && s1[k][1] === 'Ryan · Duarte (Azure)'), s1);
   await openGuideSettings(); await tap('#ph [data-gset="voice|device"]'); await R('setOverlay("settings",false);renderAll(false)');
   const s2 = await all(), n2 = names.length ? names : Object.keys(s2);
   ok('[every] The phone\'s voice (a real tap): every speaker on the device, the answer included (one setting changes every speaker)', n2.length > 0 && n2.every(k => s2[k] && s2[k][0] === 'device'), s2);
@@ -83,17 +83,17 @@ const url = labUrl('#probe');
   ok('[forget] Forget (a real click): P.guide cleared (voice, speed, mute), the author\'s Ryan · Duarte speaks again', fg[0] === '{}' && fg[1] === 1 && st && st[0] === 'recorded' && st[1] === 'Ryan · Duarte (Azure)', { fg, st });
 
   // ---------- [keep] ----------
-  await R(base + ';P.guide.voice="azure-sonia-raquel"'); await R('scr.scrollTop=0;renderPhone(false)'); await tap('#ph .hero [data-g="start"]');
+  await R(base + ';P.guide.voice="azure-ryan-duarte"'); await R('scr.scrollTop=0;renderPhone(false)'); await tap('#ph .hero [data-g="start"]');
   await R('stopSpeech();G.paused=false;G.i=D.tour.guideSteps.findIndex(function(s){return s.id==="g5"});runStep()');
   await until('G.recAudio&&G.recAudio.currentTime>1.2', 8000);
   const a0 = await R('window.A0=G.recAudio;[voiceNow().src,voiceNow().by]');
   await tap('#ph [data-g="pause"]'); await W(400); const k1 = await R('[G.paused,G.recAudio===A0,A0.paused,A0.currentTime]'); await W(400);
   await tap('#ph [data-g="play"]'); await W(600); const k2 = await R('[G.paused,G.recAudio===A0,!A0.paused,A0.currentTime,voiceNow().src]');
-  ok('[keep] Pause and Play (real taps): the same recorded audio holds, then plays on from where it was (Sonia · Raquel)', a0[0] === 'recorded' && a0[1] === 'Sonia · Raquel (Azure)' && k1[0] && k1[1] && k1[2] && !k2[0] && k2[1] && k2[2] && k2[3] > k1[3] && k2[4] === 'recorded', { a0, k1, k2 });
+  ok('[keep] Pause and Play (real taps): the same recorded audio holds, then plays on from where it was (Ryan · Duarte)', a0[0] === 'recorded' && a0[1] === 'Ryan · Duarte (Azure)' && k1[0] && k1[1] && k1[2] && !k2[0] && k2[1] && k2[2] && k2[3] > k1[3] && k2[4] === 'recorded', { a0, k1, k2 });
   await until('A0.currentTime>3', 6000);
   await tap('#ph [data-g="back10"]'); await W(700);
   const k3 = await R('var s=G.seekedTo,w=s&&G.recWords&&G.recWords[s.k];[voiceNow().src,voiceNow().by,s&&s.j,s&&s.k,!!G.recAudio&&!!w&&G.recAudio.currentTime>=w[0]-0.05]');
-  ok('[keep] 10 s back (a real tap): the tour goes back to the step and word 10 s earlier, its clip seeked to that word, still recorded in Sonia · Raquel', k3[0] === 'recorded' && k3[1] === 'Sonia · Raquel (Azure)' && k3[2] >= 0 && k3[4], k3);
+  ok('[keep] 10 s back (a real tap): the tour goes back to the step and word 10 s earlier, its clip seeked to that word, still recorded in Ryan · Duarte', k3[0] === 'recorded' && k3[1] === 'Ryan · Duarte (Azure)' && k3[2] >= 0 && k3[4], k3);
   await R('ui.dockH="peek";renderGuide()'); await W(300); await tap('#ph [data-g="speed"]'); await W(300); const k4 = await R('[!!G.recAudio,G.recAudio&&G.recAudio.playbackRate,P.guide.speed,voiceNow().src,D.guide.voice.speed]');
   ok('[keep] the speed chip (a real tap): the clip\'s rate is the next speed of the preset, the visitor\'s (P.guide.speed), still recorded, D untouched', k4[0] && k4[1] === 1.25 && k4[2] === 1.25 && k4[3] === 'recorded' && k4[4] === 1, k4);
   await R('P.guide.speed=null;voiceSpeed(1);stopSpeech();G.paused=false;G.i=D.tour.guideSteps.findIndex(function(s){return s.id==="g5"});runStep()'); await until('G.recAudio&&G.recAudio.currentTime>2&&G.hl&&G.hl.k>4', 8000);
@@ -103,7 +103,7 @@ const url = labUrl('#probe');
   if (chip) await tap('#ph [data-ga="back"]'); else await R('gaBack("Back to the game")');
   await until('voiceSaying(TXT0)&&G.recAudio', 8000); await W(300);
   const k5 = await R('var n=voiceNow(),w=G.recWords&&G.recWords[K0];[n&&n.src,n&&n.by,voiceSaying(TXT0),!!G.recAudio,G.recAudio&&w?G.recAudio.currentTime>=w[0]-0.05:false,G.paused]');
-  ok('[keep] Back to the game (asking during a game, then Back): the step\'s line goes on recorded in Sonia · Raquel from its word, its clip at that word\'s time (never the device voice)', kk[0] && kk[2] && k5[0] === 'recorded' && k5[1] === 'Sonia · Raquel (Azure)' && k5[2] && k5[3] && k5[4] && !k5[5], { kk, k5, chip });
+  ok('[keep] Back to the game (asking during a game, then Back): the step\'s line goes on recorded in Ryan · Duarte from its word, its clip at that word\'s time (never the device voice)', kk[0] && kk[2] && k5[0] === 'recorded' && k5[1] === 'Ryan · Duarte (Azure)' && k5[2] && k5[3] && k5[4] && !k5[5], { kk, k5, chip });
   await R('stopTour()');
 
   // ---------- [published] ----------

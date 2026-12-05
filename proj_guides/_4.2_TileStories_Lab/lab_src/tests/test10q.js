@@ -39,7 +39,7 @@ const url = labUrl('#probe');
   // ---------- [editor] ----------
   await R(BASE + 'ui.tab="guide";ui.op={s7mascot:true,"gt:voice":true};renderEditor();""'); await W(300);
   const rows = await R('[].map.call(ed.querySelectorAll(\'[data-fo="gt:voice"] > .inner > .row\'),function(r){var l=r.querySelector("label");return{t:l.firstChild?l.firstChild.textContent:"",cut:l.scrollWidth>l.clientWidth+1||l.scrollHeight>l.clientHeight+1,rd:l.classList.contains("rd"),key:rowKey(r)}})');
-  const want = ['The voice', 'Visitor may change it', 'Offered to visitors', 'Coverage', 'Speaking now', 'Speeds', 'Speed', 'Visitor may change it', 'A line with no recording', 'Voice in this browser', 'Spoken answer', 'Voice of the answers', 'Music bed', 'Visitor may change it', 'Music volume', 'Under the voice', 'Track', 'Playing now'];
+  const want = ['The voice', 'Visitor may change it', 'Offered to visitors', 'Coverage', 'Speaking now', 'Speeds', 'Speed', 'Visitor may change it', 'A line with no recording', 'The cameo voice', 'Voice in this browser', 'Spoken answer', 'Voice of the answers', 'Music bed', 'Visitor may change it', 'Music volume', 'Under the voice', 'Track', 'Playing now'];
   ok('[editor] Voice and guide holds its rows in order, the music under the voice', JSON.stringify(rows.map(r => r.t)) === JSON.stringify(want), rows.map(r => r.t));
   ok('[editor] every label reads whole (none cut: "A line with no recording", "Voice of the answers")', rows.every(r => !r.cut), rows.filter(r => r.cut).map(r => r.t));
   ok('[editor] every row with a key has its ▸ (its demo)', rows.every(r => !r.key || r.rd), rows.filter(r => r.key && !r.rd).map(r => r.t));
@@ -94,8 +94,8 @@ const url = labUrl('#probe');
 
   // ---------- [carry] ----------
   const once = await R('["en","pt"].map(function(l){return withLang(l,function(){var B={};return TXT("tour_word_none1")})})');
-  const reg = await R('var v=voiceLines().filter(function(x){return/Don.t say it! · the result: none caught of 1$/.test(x.where)});[v.map(function(x){return x.lang+"|"+x.text}),v.every(function(x){return vsCovered(x,voiceSets().filter(function(s){return s.id==="azure-ryan-duarte"})[0])&&vsCovered(x,voiceSets().filter(function(s){return s.id==="azure-sonia-raquel"})[0])}),voiceLines().filter(function(x){return/\\b1 (times|vezes)\\b/.test(x.text)}).map(function(x){return x.text})]');
-  ok('[carry] Don\'t say it! said once, none caught: "once" in English and "uma vez" in Portuguese, recorded in both offered sets; no line says "1 times" / "1 vezes"', /once/.test(once[0]) && !/times|\{0\}/.test(once[0]) && /uma vez/.test(once[1]) && !/vezes|\{0\}/.test(once[1]) && reg[0].length === 2 && reg[0].every(x => /once|uma vez/.test(x)) && reg[1] && reg[2].length === 0, [once, reg]);
+  const reg = await R('var v=voiceLines().filter(function(x){return/Don.t say it! · the result: none caught of 1$/.test(x.where)});[v.map(function(x){return x.lang+"|"+x.text}),v.every(function(x){return vsCovered(x,voiceSets().filter(function(s){return s.id==="azure-ryan-duarte"})[0])}),voiceLines().filter(function(x){return/\\b1 (times|vezes)\\b/.test(x.text)}).map(function(x){return x.text})]');
+  ok('[carry] Don\'t say it! said once, none caught: "once" in English and "uma vez" in Portuguese, recorded in the offered set (Ryan · Duarte, the one rendered); no line says "1 times" / "1 vezes"', /once/.test(once[0]) && !/times|\{0\}/.test(once[0]) && /uma vez/.test(once[1]) && !/vezes|\{0\}/.test(once[1]) && reg[0].length === 2 && reg[0].every(x => /once|uma vez/.test(x)) && reg[1] && reg[2].length === 0, [once, reg]);
   const inv = fs.readFileSync(path.join(__dirname, '..', 'tools', 'review', 'inventory.json'), 'utf8');
   ok('[carry] tools/review/inventory.json no longer lists D.guide.voiceSet (it lists Voice and guide and App › Settings)', !/voiceSet/.test(inv) && /"gt:voice"/.test(inv) && /"ap:set"/.test(inv));
 

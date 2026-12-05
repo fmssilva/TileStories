@@ -86,7 +86,7 @@ button.ts-message--system{cursor:pointer}
 .ts-badge{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--ts-space-1);padding:var(--ts-space-1) var(--ts-space-2);border-radius:var(--ts-chip-radius);
   border:var(--ts-outline-width) solid var(--ts-outline);font:700 var(--ts-size-eyebrow)/1 var(--ts-font-body);white-space:nowrap}
 .ts-badge .ts-icon{width:var(--ts-space-3);height:var(--ts-space-3)}
-.ts-badge--accent{background:var(--ts-result-fill);color:var(--ts-accent-text);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-accent)}
+.ts-badge--accent{background:var(--ts-result-fill);color:var(--ts-accent-text);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-accent-ring)}
 .ts-badge--soft{background:var(--ts-surface-2);color:var(--ts-ink)}
 /* correct (F18, answers only): its wash, its ring and a ✓; the words keep the ink (7:1) */
 .ts-badge--correct{background:var(--ts-correct-fill);color:var(--ts-ink);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-correct)}
