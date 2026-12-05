@@ -1,5 +1,5 @@
 # Plano Unity · Kit de efeitos de UI (FX)
-Estado: plano validado pelo Arquiteto a 05 dez; **falta o teu OK**. O FX1 já arrancou por ser seguro: é aditivo, só toca na galeria de componentes e não muda nenhum ecrã.
+Estado: **aprovado pelo developer a 05 dez.** O FX1 já arrancou por ser seguro: é aditivo, só toca na galeria de componentes e não muda nenhum ecrã.
 
 ## O que já existe no Unity (reaproveita-se)
 - **Entradas e saídas:** 9 presets (`EnterExitPresetRule`), tocados por `UiMotion` (transições USS).
@@ -69,3 +69,9 @@ Se fechares e reabrires um painel depressa, o elemento é apagado: o `UiMotion` 
 
 ## O que o Lab fornece
 A V7e construída (biblioteca, 14 papéis por estilo, classes de premir, valores dos presets novos, zonas dos 6 modelos), mais a exportação `effects.json` com um teste de paridade.
+
+## Acrescentos do developer (05 dez)
+- **Mostrar a funcionar:** no fim de cada passo, uma página demo (a galeria) e/ou uma página real da app, com prints e uma gravação curta ou tiras de imagens densas.
+- **Efeitos modernos, suaves e uau:** antes de fixar curvas e durações, pesquisar a melhor prática (molas, easing enfatizado do Material 3, molas da Apple, transformação de contentor = abrir a partir da origem, listas em escada, molas que se podem interromper, durações por tamanho). O Vidro é calmo, sem ultrapassar; os Balões têm uma mola suave.
+- **Uma biblioteca como base, se reduzir erros:** avaliar LitMotion e PrimeTween (C#, MIT) contra o motor próprio: estilos de UI Toolkit, relógio controlável nos testes, cancelamento, alocações, risco para a build de segunda. Adotar já só se não mexer na estabilidade; senão, depois de segunda, com a fachada `UiEffects` igual.
+

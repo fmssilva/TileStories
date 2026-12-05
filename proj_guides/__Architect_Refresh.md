@@ -126,7 +126,7 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 
 ### 10.1 A correr
 - Lab (src): **E1 · Topo do Editor arrumado** (plano aprovado a 04 dez, refeito sobre a HEAD; prioridade do developer).
-- Unity: **FX1 · Kit de efeitos, parte 1** (regras puras + motor na galeria, sem ligar ecrãs; mais a correção do UiMotion que apagava um elemento fechado e reaberto depressa). Verde até domingo à noite, senão para; a build é na segunda. Plano: `plans/FX_kit_efeitos_plano.md` (enviado; falta o OK dele).
+- Unity: **FX1 · Kit de efeitos, parte 1** (regras puras + motor na galeria, sem ligar ecrãs; mais a correção do UiMotion que apagava um elemento fechado e reaberto depressa). Verde até domingo à noite, senão para; a build é na segunda. Plano `plans/FX_kit_efeitos_plano.md` ✅ aprovado (05 dez), com pesquisa de boas práticas, avaliação de LitMotion/PrimeTween e demos em páginas reais em cada passo.
 - Estudo: **V7d2 · Estilos certos** (Fase 0): auditoria dos defaults decididos (V1, V2/On tap, V6, V8, global_styles…) vs o Lab; Balões desenhados à mão (pincel, irregular, algumas peças rodadas, mais cor, sem bolinhas laranja); Vidro claro um pouco mais transparente (~82 %); tablet sem margens; onde ficam os botões principais de cada estilo.
 
 ### 10.2 Unity (fila)
