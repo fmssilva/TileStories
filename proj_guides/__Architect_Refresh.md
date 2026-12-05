@@ -124,6 +124,7 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 
 ### 10.1 A correr
 - Lab (src): **E1 · Topo do Editor arrumado** (plano aprovado a 04 dez, refeito sobre a HEAD; prioridade do developer).
+- Plano Unity (só leitura): **kit de efeitos de UI** (existe/não existe, API, modelos, testes em páginas reais).
 - Estudo: **V7d2 · Estilos certos** (Fase 0): auditoria dos defaults decididos (V1, V2/On tap, V6, V8, global_styles…) vs o Lab; Balões desenhados à mão (pincel, irregular, algumas peças rodadas, mais cor, sem bolinhas laranja); Vidro claro um pouco mais transparente (~82 %); tablet sem margens; onde ficam os botões principais de cada estilo.
 
 ### 10.2 Unity (fila)
@@ -152,7 +153,7 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 ### 10.3 Lab (fila)
 1. **E1 · Topo do Editor arrumado** 🔨.
 2. **V7d2 · Estilos certos** 🔨 Fase 0 → página → build (correções dos defaults, Balões à mão, Vidro claro ~82 %, clicar num estilo mostra-o no telemóvel).
-3. **V7e · Efeitos e modelos** ✅ maqueta aprovada (05 dez; ele afina os valores no Editor) → build (lista de 12; Modelos numa tab partilhada).
+3. **V7e · Efeitos e modelos** ✅ maqueta aprovada (05 dez; ele afina os valores no Editor) → build leve no Lab: biblioteca, linhas, presets simples, modelos (lista de 12; Modelos numa tab partilhada). O motor robusto e os testes dos efeitos ficam no Unity (kit de efeitos).
 4. **V7f · Ecrã RA** ✅ V1f4 aprovada (os 2 pontos: linha de cima fica; ícone "pôr na parede" mais claro) + V9 world container → build. Depois Entrada, Definições e Tu.
 5. **V7g · Tab 6** (Explorar e Procurar, 6.5) + o resto da tab App.
 6. **Confirmação da tab App com o V1 e o V2** (decisão de 05 dez): páginas no telemóvel ao alto × Premium/Playful × claro/escuro: (a) da entrada ao ecrã RA principal; (b) o ecrã RA em pormenor: On tap, tablet no mundo, guia IA. Tudo a usar as fontes da tab App (elementos, componentes, painéis, modelos).
