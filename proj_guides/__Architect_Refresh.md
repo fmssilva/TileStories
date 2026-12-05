@@ -151,7 +151,7 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 
 ### 10.3 Lab (fila)
 1. **E1 · Topo do Editor arrumado** ✅ 357d291 (patch do índice aplicado na V7e, passo 0).
-2. **V7d2 · Estilos certos** 👀 página `CPsfFsh9QPoN7ojjgLc8Eo` (auditoria: 46 decisões, 30 ✅, 16 ❌; Balões à mão + 7 cores por papel; Vidro claro 82 %; Balões escuro opaco; tablet sem margens; chip «A ver» + Essenciais do estilo) → build (lista de 11; a seguir ao E1).
+2. **V7d2 · Estilos certos** ✅ aprovada 05 dez (+ brilho/bolhas de volume no claro e no escuro; escuro também Playful, opaco e colorido; um pouco mais de cor; a barra fica no ecrã RA) → build a seguir à V7e (brief `scratchpad/v7d2_go.md`). Página `CPsfFsh9QPoN7ojjgLc8Eo` (auditoria: 46 decisões, 30 ✅, 16 ❌; Balões à mão + 7 cores por papel; Vidro claro 82 %; Balões escuro opaco; tablet sem margens; chip «A ver» + Essenciais do estilo) → build (lista de 11; a seguir ao E1).
 3. **V7e · Efeitos e modelos** 🔨 a construir · maqueta aprovada (05 dez; ele afina os valores no Editor) → build leve no Lab: biblioteca, linhas, presets simples, modelos (lista de 12; Modelos numa tab partilhada). O motor robusto e os testes dos efeitos ficam no Unity (kit de efeitos).
 4. **V7f · Ecrã RA** ✅ V1f4 aprovada (os 2 pontos: linha de cima fica; ícone "pôr na parede" mais claro) + V9 world container → build. Depois Entrada, Definições e Tu.
 5. **V7g · Tab 6** (Explorar e Procurar, 6.5) + o resto da tab App.
@@ -180,7 +180,7 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 | V3 Definições, Ajuda, Explorar, Tu · `EE18nfKnLXVXTH3pRfzKuR` | absorvida pela V7f/V7g (não pedir à parte) |
 | V4 marcadores na parede real + portas · `7qqd6djnZATBhRkSg4Hp2b` | absorvida pela V9 + V7f (não pedir à parte) |
 | V7e efeitos + modelos (maqueta) · `55vyAdWjGLcaUGa7ZLcYs4` | ✅ 05 dez |
-| V7d2 estilos certos (auditoria + maqueta) · `CPsfFsh9QPoN7ojjgLc8Eo` | 👀 aberta |
+| V7d2 estilos certos (auditoria + maqueta) · `CPsfFsh9QPoN7ojjgLc8Eo` | ✅ 05 dez, com acrescentos |
 | V6 estilos · V7 bloco 0 · V8 catálogo · Eficiência · V9 mundo | ✅ |
 
 ### 10.5 Conteúdo que ele decide
