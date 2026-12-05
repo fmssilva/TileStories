@@ -123,8 +123,9 @@ Cada passo de mandar um agente implementar uma ronda no lab ou no unity, seguir 
 Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que falta. O `__Architect_Todo.md` aponta para aqui.
 
 ### 10.1 A correr
-- Lab: **V7d · Balões em todo o Playful** + página Vidro + Balões (Base dos dois estilos). Passo 0: vermelhos antigos + minutos dos tours.
-- Nada mais. V1f4 pronta, à espera dele.
+- Lab (src): **voz** · regravar 4 frases PT (Duarte) mudadas pela V7d + "têm" no plural composto.
+- Estudo: **V7e · Fase 0** · maqueta integrada dos Efeitos e dos Modelos de página.
+- Publicação do Lab com a V7c + V7d.
 
 ### 10.2 Unity (fila)
 1. **DeviceBuild:** domingo 6 dez à noite (FULL verde a 05 dez; a chave colada uma vez no painel).
@@ -149,9 +150,9 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 - FULL: partir a PlayMode da Framework em grupos de ≤ 15 min.
 
 ### 10.3 Lab (fila)
-1. **V7d · Balões** 🔨 → página Vidro + Balões para ele.
+1. **V7d · Balões** ✅ c474ec1 → página Vidro + Balões 👀 `KPSp7mbrwDoVb9XcyTvou6`.
 2. **V1f4 · maqueta final integrada** 👀 à espera dele: `TFc2G8uHxcmZUWqGA5brPi`. A lista de construção final está no `scratchpad/v7f_items.md` (secção V1f4).
-3. **V7e · Efeitos e modelos de página** (movimento, som, háptica; esqueletos).
+3. **V7e · Efeitos e modelos de página** 🔨 Fase 0 maqueta → página → build.
 4. **V7f · Secções de domínio:**
    - **Ecrã RA:** o compositor, com V1f + V1f2 + V1f3 + V9 (world container, regras do mundo na 2.5 «No mundo»).
    - **Entrada:** inclui confirmar que os ecrãs de entrada (L3g) não partiram com os tokens globais.
@@ -164,10 +165,10 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 9. **Palavras** (parte Lab) + **Histórias, secções do cartão e Explorar** (estrutura).
 
 **Verificações pendentes no Lab:**
-- Os vermelhos da V7d (passo 0).
+- Vermelhos que ficaram após a V7d: test9t (minutos por língua → regra única; [intro] linha repetida entre dois tours; [one fact]); test11l [one]; test11z [ontap] (L3h); test10p erro antigo "label"; test10i/10j mudados para Marigold, por correr no próximo CORE; test10x pode querer as 3 linhas Materials › Balloon.
 - O Torreão tem uma 3.ª parte funda: é intencional?
 - O FULL do Lab: depois da V7e, à noite.
-- Republicar o Lab depois da V7d.
+- Lab republicado com a V7d: em curso.
 
 ### 10.4 Páginas de decisão em mãos (no máximo 2 abertas para ele)
 | Página | Estado |
@@ -177,7 +178,7 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 | V1f2 · `CjS6bdxWT9NZ2irw3tJT4z` | ✅ com os 5 comentários (no `v7f_items.md`); falta o tablet |
 | V1f3 tablet na parede · `VXKea7iP5oFVgm6CqQyjT3` | ✅ comentada → V1f4 |
 | V1f4 maqueta final integrada · `TFc2G8uHxcmZUWqGA5brPi` | 👀 aberta |
-| V7c + V7d Vidro + Balões | 🔨 → aberta quando a V7d acabar |
+| V7c + V7d Vidro + Balões · `KPSp7mbrwDoVb9XcyTvou6` | 👀 aberta |
 | V2 On tap + Vida da parede · `X4JiAswzn76xTT197HHnNX` | ✅ → V2b |
 | V3 Definições, Ajuda, Explorar, Tu · `EE18nfKnLXVXTH3pRfzKuR` | absorvida pela V7f/V7g (não pedir à parte) |
 | V4 marcadores na parede real + portas · `7qqd6djnZATBhRkSg4Hp2b` | absorvida pela V9 + V7f (não pedir à parte) |
@@ -199,7 +200,7 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
   - dois testes pesados ao mesmo tempo.
 - **Contadores:**
   - Unity: último FULL a 05 dez, 05:41 (4211/0); 0 rondas desde.
-  - Lab: último CORE a 05 dez (fila da V7b2 + o resto na V7c); 0 rondas desde. FULL do Lab por marcar.
+  - Lab: último CORE a 05 dez (fila da V7b2 + o resto na V7c); 1 ronda desde (V7d). FULL do Lab por marcar.
 
 ### 10.7 Revisão diária da eficiência
 Última: 05 dez (fila do CORE parada; regras dos testes; Fase 0 maqueta).
