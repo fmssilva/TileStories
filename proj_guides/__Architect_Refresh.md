@@ -126,7 +126,6 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 
 ### 10.1 A correr
 - Lab (src): **V7f1 · Ecrã RA, parte 1** (um Mini com dois estados, cápsula do guia, "Parar a visita?", miniatura de média, painel do guia fixo, Azu a entrar no botão, o compositor do ecrã RA no Editor). Brief `scratchpad/v7f1_go.md`.
-- Publicação do Lab (V7d2 + V7e + E1).
 
 ### 10.2 Unity (fila)
 1. **DeviceBuild + sessão no tablet:** segunda 7 dez, a build feita no próprio dia, antes da sessão (FULL verde a 05 dez; a chave colada uma vez no painel; `_6.15/T4_monday_checklist.md`).
@@ -167,7 +166,7 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 - O FULL do Lab: depois da V7e, à noite.
 - Exportação do tema (`export_lab_theme.js`, metade do tema) parte desde a V7a (`themeOption('style')`): portar para os registos de estilo na próxima ronda de kit.
 - **Auto-teste do Lab com 1410 «NO EFFECT»** (places, library, exp; já existiam a 30 nov / 1 dez; ~259 novos em `D.wall.time.*`, `captions.place`, `underRiver`): uma ronda de triagem (o self-test não vê o efeito ou a linha não faz nada?). Testes antigos talvez desatualizados pelo E1: test11n, test9y, test13d, test9l, test9k.
-- Lab republicado: v29 (V7c + V7d), 05 dez.
+- Lab republicado: v33 (E1 + V7e + V7d2 + vozes), 05 dez.
 
 ### 10.4 Páginas de decisão em mãos (no máximo 2 abertas para ele)
 | Página | Estado |
