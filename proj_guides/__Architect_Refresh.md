@@ -209,6 +209,7 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 
 ### 10.7 Revisão diária da eficiência
 Última: 05 dez (fila do CORE parada; regras dos testes; Fase 0 maqueta).
+- 05 dez, noite: o agente do CORE do Lab voltou 2× antes do fim sem triagem → o CORE do Lab corre num script meu em segundo plano (cópia + lock por ficheiro) e a triagem é minha (~10 min com os .json); sem agente.
 
 ### 10.8 Antigos do Todo, por confirmar
 - Migração das descrições (953 com mais de 15 palavras) → depois STRICT.
