@@ -125,7 +125,7 @@ Cada passo de mandar um agente implementar uma ronda no lab ou no unity, seguir 
 Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que falta. O `__Architect_Todo.md` aponta para aqui.
 
 ### 10.1 A correr
-- Lab (src): **V7e · Efeitos e modelos (leve)**: passo 0 = aplicar o patch do índice do E1 (0.9, inline, movidas) + test10x; depois biblioteca, papéis, presets simples, modelos numa tab partilhada, vibrações só pelo buzz(), exportação `effects.json` para o Unity.
+- Lab (src): **V7d2 · Estilos certos** (passo 0: linhas da V7e no índice + test15k/15i/9n; depois Balões à mão com brilho e cor, escuro opaco, Vidro 82 %, tablet, chip «A ver», Essenciais do estilo, os ~60 looks locais para os componentes).
 
 ### 10.2 Unity (fila)
 1. **DeviceBuild + sessão no tablet:** segunda 7 dez, a build feita no próprio dia, antes da sessão (FULL verde a 05 dez; a chave colada uma vez no painel; `_6.15/T4_monday_checklist.md`).
@@ -151,8 +151,8 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 
 ### 10.3 Lab (fila)
 1. **E1 · Topo do Editor arrumado** ✅ 357d291 (patch do índice aplicado na V7e, passo 0).
-2. **V7d2 · Estilos certos** ✅ aprovada 05 dez (+ brilho/bolhas de volume no claro e no escuro; escuro também Playful, opaco e colorido; um pouco mais de cor; a barra fica no ecrã RA) → build a seguir à V7e (brief `scratchpad/v7d2_go.md`). Página `CPsfFsh9QPoN7ojjgLc8Eo` (auditoria: 46 decisões, 30 ✅, 16 ❌; Balões à mão + 7 cores por papel; Vidro claro 82 %; Balões escuro opaco; tablet sem margens; chip «A ver» + Essenciais do estilo) → build (lista de 11; a seguir ao E1).
-3. **V7e · Efeitos e modelos** 🔨 a construir · maqueta aprovada (05 dez; ele afina os valores no Editor) → build leve no Lab: biblioteca, linhas, presets simples, modelos (lista de 12; Modelos numa tab partilhada). O motor robusto e os testes dos efeitos ficam no Unity (kit de efeitos).
+2. **V7d2 · Estilos certos** 🔨 a construir · aprovada 05 dez (+ brilho/bolhas de volume no claro e no escuro; escuro também Playful, opaco e colorido; um pouco mais de cor; a barra fica no ecrã RA) → build a seguir à V7e (brief `scratchpad/v7d2_go.md`). Página `CPsfFsh9QPoN7ojjgLc8Eo` (auditoria: 46 decisões, 30 ✅, 16 ❌; Balões à mão + 7 cores por papel; Vidro claro 82 %; Balões escuro opaco; tablet sem margens; chip «A ver» + Essenciais do estilo) → build (lista de 11; a seguir ao E1).
+3. **V7e · Efeitos e modelos** ✅ 57d4c7c (biblioteca, 14 papéis, picks, premir por classes, vibração só pelo buzz, 6 modelos numa tab partilhada, mestres na 1.5, `effects.json` para o Unity; abrir página 0,42 s / fechar 0,3 s por julgar a olho) · maqueta aprovada (05 dez; ele afina os valores no Editor) → build leve no Lab: biblioteca, linhas, presets simples, modelos (lista de 12; Modelos numa tab partilhada). O motor robusto e os testes dos efeitos ficam no Unity (kit de efeitos).
 4. **V7f · Ecrã RA** ✅ V1f4 aprovada (os 2 pontos: linha de cima fica; ícone "pôr na parede" mais claro) + V9 world container → build. Depois Entrada, Definições e Tu.
 5. **V7g · Tab 6** (Explorar e Procurar, 6.5) + o resto da tab App.
 6. **Confirmação da tab App com o V1 e o V2** (decisão de 05 dez): páginas no telemóvel ao alto × Premium/Playful × claro/escuro: (a) da entrada ao ecrã RA principal; (b) o ecrã RA em pormenor: On tap, tablet no mundo, guia IA. Tudo a usar as fontes da tab App (elementos, componentes, painéis, modelos).
@@ -164,6 +164,7 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 - Vermelhos que ficaram após a V7d: test9t (minutos por língua → regra única; [intro] linha repetida entre dois tours; [one fact]); test11l [one]; test11z [ontap] (L3h); test10p erro antigo "label" + [locale] espera 2 linhas "Ready for visitors" e agora há 3 (desatualizado); test10i/10j mudados para Marigold, por correr no próximo CORE; test10x pode querer as 3 linhas Materials › Balloon.
 - O Torreão tem uma 3.ª parte funda: é intencional?
 - O FULL do Lab: depois da V7e, à noite.
+- Exportação do tema (`export_lab_theme.js`, metade do tema) parte desde a V7a (`themeOption('style')`): portar para os registos de estilo na próxima ronda de kit.
 - **Auto-teste do Lab com 1410 «NO EFFECT»** (places, library, exp; já existiam a 30 nov / 1 dez; ~259 novos em `D.wall.time.*`, `captions.place`, `underRiver`): uma ronda de triagem (o self-test não vê o efeito ou a linha não faz nada?). Testes antigos talvez desatualizados pelo E1: test11n, test9y, test13d, test9l, test9k.
 - Lab republicado: v29 (V7c + V7d), 05 dez.
 
