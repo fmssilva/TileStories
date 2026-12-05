@@ -128,7 +128,6 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 
 ### 10.1 A correr
 - Lab (src): **V7g0 · Correções do CORE** (4 reais: página > 8 MB, título repetido na 2.5, 2 cores do painel do guia, erro «label»; 12 testes desatualizados; test15x reescrito; Aurora só no Vidro) · brief `scratchpad/v7g0_go.md`.
-- Lab (maqueta, sem src): **V7g · Explorar, Procurar, Definições e Tu** (Fase 0, skill design-study; absorve a V3) → `design_review/v7g_explorar_procurar.html` · brief `scratchpad/v7g_go.md`.
 
 ### 10.2 Unity (fila)
 1. **DeviceBuild + sessão no tablet:** segunda 7 dez, a build feita no próprio dia, antes da sessão (FULL verde a 05 dez; a chave colada uma vez no painel; `_6.15/T4_monday_checklist.md`).
@@ -158,7 +157,7 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 2b. **V7d2 · Estilos certos** ✅ 93d07a7 (página construída `QQw9Lt5ijXNe5MQw3x16a1`); faltam: tablet com a imagem até à borda (→ V7f2), os ~60 looks de domínio + 12 verificações JS + album.js (→ V7d3 limpeza), Aurora como material, Balão como material escolhível, Foco e Nível de movimento para a 1.5 (→ V7d3) · aprovada 05 dez (+ brilho/bolhas de volume no claro e no escuro; escuro também Playful, opaco e colorido; um pouco mais de cor; a barra fica no ecrã RA) → build a seguir à V7e (brief `scratchpad/v7d2_go.md`). Página `CPsfFsh9QPoN7ojjgLc8Eo` (auditoria: 46 decisões, 30 ✅, 16 ❌; Balões à mão + 7 cores por papel; Vidro claro 82 %; Balões escuro opaco; tablet sem margens; chip «A ver» + Essenciais do estilo) → build (lista de 11; a seguir ao E1).
 3. **V7e · Efeitos e modelos** ✅ 57d4c7c (biblioteca, 14 papéis, picks, premir por classes, vibração só pelo buzz, 6 modelos numa tab partilhada, mestres na 1.5, `effects.json` para o Unity; abrir página 0,42 s / fechar 0,3 s por julgar a olho) · maqueta aprovada (05 dez; ele afina os valores no Editor) → build leve no Lab: biblioteca, linhas, presets simples, modelos (lista de 12; Modelos numa tab partilhada). O motor robusto e os testes dos efeitos ficam no Unity (kit de efeitos).
 4. **V7f · Ecrã RA** ✅ V7f1 d4422c3 (Mini em 2 estados no lugar da barra, cápsula, parar, miniatura, painel fixo, halo do Azu, compositor em 1.3.4; página `design_review/v7f1_validacao.html`); ✅ V7f2 7fecfa2 (tabela 2.5 «No mundo», uma faixa + um solver, painel de parede 60 cm / 20–60 % / teto 30° / pinça e arrastar, tablet com o cartão a sério sem botões, On tap como conteúdo (mínimo 0,92 para os toques de 44 pt), 4.9 «Na parede»; página `design_review/v7f2_validacao.html`) (world container no Lab, tablet, tabela 2.5 «No mundo», On tap como conteúdo) · ✅ V1f4 aprovada (os 2 pontos: linha de cima fica; ícone "pôr na parede" mais claro) + V9 world container → build. Depois Entrada, Definições e Tu.
-5. **V7g · Tab 6** (Explorar e Procurar, 6.5) + Definições e Tu (absorve a V3): maqueta a correr → OK dele → build no Lab.
+5. **V7g · Tab 6** (Explorar e Procurar, 6.5) + Definições e Tu (absorve a V3): maqueta ✅ feita (página `24GhPbq3q54KATBmV8Z9vb`) → OK dele → build no Lab (ferramentas de captura em `scratchpad/v7g/`). Notas minhas para o build: Playful, a folha da pesquisa tem de ser creme (não branca); espaço entre a porta e «Places» no Explorar.
 6. **Confirmação da tab App com o V1 e o V2** (decisão de 05 dez): páginas no telemóvel ao alto × Premium/Playful × claro/escuro: (a) da entrada ao ecrã RA principal; (b) o ecrã RA em pormenor: On tap, tablet no mundo, guia IA. Tudo a usar as fontes da tab App (elementos, componentes, painéis, modelos).
 7. **V3 e V4 pelo processo normal:** maqueta ao alto → OK → Lab → variantes.
 8. **V2b · On tap final** (dentro do world container); **Palavras** + **Histórias, secções do cartão e Explorar**.
@@ -189,6 +188,7 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 | V7e efeitos + modelos (maqueta) · `55vyAdWjGLcaUGa7ZLcYs4` | ✅ 05 dez |
 | V7d2 estilos certos (auditoria + maqueta) · `CPsfFsh9QPoN7ojjgLc8Eo` | ✅ 05 dez, com acrescentos |
 | V7d2 construído (4 colunas: Premium/Playful × claro/escuro) · `QQw9Lt5ijXNe5MQw3x16a1` | 👀 aberta |
+| V7g Explorar, Procurar, Tu, Definições (maqueta) · `24GhPbq3q54KATBmV8Z9vb` | 👀 aberta (4 perguntas: porta no Explorar = componente da 6.1; esconder engrenagem e RA ao procurar; o mapa como linha da folha; nós 6.5 e 1.10 movidos) |
 | V6 estilos · V7 bloco 0 · V8 catálogo · Eficiência · V9 mundo | ✅ |
 
 ### 10.5 Conteúdo que ele decide
