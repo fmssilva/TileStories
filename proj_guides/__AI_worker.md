@@ -25,7 +25,8 @@ Worker only. You build one round, as the Architect's subagent. The developer nev
 - **ctx.py runs** (fallback `10` §0).
 - (Lab) `python build.py`, checks at 0.
 - **No opening test run** unless the TEST PLAN asks (last commit = green baseline).
-- **Tests = exactly the TEST PLAN.** Never widen on your own: no CORE or FULL it does not name (a whole EditMode run counts as CORE), no extra suites. A reason to widen → write it in the report (the Architect decides). Each run in the report: tier, what, time.
+- **Decisions first:** before planning, read your domain's section of `proj_guides/_4.2_TileStories_Lab/design_review/DECISIONS.md` (every decision taken, with its page and the developer's comments). Never re-decide or contradict a line there; a conflict → your report.
+- **Tests = exactly the TEST PLAN.** Never widen on your own. **CORE and FULL are forbidden to workers** (a whole EditMode run, `run_tests --core`, a whole-tab Lab sweep beyond the named tabs all count); only the Architect orders them, by name in the brief. No extra suites. A reason to widen → write it in the report (the Architect decides). Each run in the report: tier, what, time.
 
 ## 3. STEP 1 · Plan (concise; goes in the report)
 1. **Audit disk** for every file touched; summaries are unverified.
