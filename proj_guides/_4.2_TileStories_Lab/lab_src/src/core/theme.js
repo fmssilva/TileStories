@@ -121,7 +121,7 @@ D.theme={key:"default",defaultMode:"light",
     {name:"--ts-spring-damping",value:0.9,proposed:"Architect 2026-12-01 (design delegated), L1c sheet, on the M2.0 page",note:"R1 §4: damping of both springs (1 under Calm)",unity:"UiSpring damping"},
     {name:"--ts-alpha-faint",value:0.55,proposed:true,note:"P6.3 (call 75 b): a faint line, Lost's outline (Faint and broken): the marker's ring and the card's sample of it at this opacity",unity:"ThemeAsset number; the ring sprite's tint alpha"}],
   durations:[
-    {name:"--ts-duration",value:"0.22s"},{name:"--ts-duration-fast",value:"0.12s",proposed:true},{name:"--ts-duration-slow",value:"0.36s",proposed:true},
+    {name:"--ts-duration",value:"0.22s"},{name:"--ts-duration-fast",value:"0.12s",proposed:true},{name:"--ts-duration-slow",value:"0.36s",proposed:true},{name:"--ts-duration-page-open",value:"0.42s",proposed:"V7e",note:"a page opening out of its preview (Android's container transform is about 0.3 s; 0.42 s keeps the zoom readable)",unity:"OriginZoomRule open length"},{name:"--ts-duration-page-close",value:"0.3s",proposed:"V7e",note:"a page folding back into its preview",unity:"OriginZoomRule close length"},
     {name:"--ts-duration-slower",value:"0.5s",proposed:true},{name:"--ts-duration-fade",value:"0.2s",proposed:true},
     /* call 24 G7: the loops (a pulse, a picture's slow drift): they keep obeying Calm and Reduced, which stop every loop the visitor did
        not start (services/motion.js, motionOf("ambient loop")); Reduced lists them at the fade's 0.2 s only so no duration escapes it */
@@ -716,11 +716,11 @@ D.theme={key:"default",defaultMode:"light",
   {knob:"motion",option:"reduced",proposed:true,note:"still for every visitor: transitions fade (or cut)",
    shared:{
      durations:[
-       {name:"--ts-duration",value:"0.2s"},{name:"--ts-duration-fast",value:"0.2s"},{name:"--ts-duration-slow",value:"0.2s"},
+       {name:"--ts-duration",value:"0.2s"},{name:"--ts-duration-fast",value:"0.2s"},{name:"--ts-duration-slow",value:"0.2s"},{name:"--ts-duration-page-open",value:"0.2s"},{name:"--ts-duration-page-close",value:"0.2s"},
        {name:"--ts-duration-slower",value:"0.2s"},{name:"--ts-duration-fade",value:"0.2s"},{name:"--ts-duration-pulse",value:"0.2s"},{name:"--ts-duration-drift",value:"0.2s"},{name:"--ts-duration-long",value:"0.2s"},{name:"--ts-duration-spring",value:"0.2s"},{name:"--ts-duration-press",value:"0.2s"},{name:"--ts-duration-release",value:"0.2s"},{name:"--ts-duration-pop",value:"0.2s"},{name:"--ts-duration-draw",value:"0.2s"},{name:"--ts-duration-reveal",value:"0.2s"},{name:"--ts-duration-morph",value:"0.2s"},{name:"--ts-duration-exit",value:"0.2s"},{name:"--ts-duration-celebrate",value:"0.2s"},{name:"--ts-stagger",value:"0s"}]},
    cut:{
      durations:[
-       {name:"--ts-duration",value:"0s"},{name:"--ts-duration-fast",value:"0s"},{name:"--ts-duration-slow",value:"0s"},
+       {name:"--ts-duration",value:"0s"},{name:"--ts-duration-fast",value:"0s"},{name:"--ts-duration-slow",value:"0s"},{name:"--ts-duration-page-open",value:"0s"},{name:"--ts-duration-page-close",value:"0s"},
        {name:"--ts-duration-slower",value:"0s"},{name:"--ts-duration-fade",value:"0s"},{name:"--ts-duration-pulse",value:"0s"},{name:"--ts-duration-drift",value:"0s"},{name:"--ts-duration-long",value:"0s"},{name:"--ts-duration-spring",value:"0s"},{name:"--ts-duration-press",value:"0s"},{name:"--ts-duration-release",value:"0s"},{name:"--ts-duration-pop",value:"0s"},{name:"--ts-duration-draw",value:"0s"},{name:"--ts-duration-reveal",value:"0s"},{name:"--ts-duration-morph",value:"0s"},{name:"--ts-duration-exit",value:"0s"},{name:"--ts-duration-celebrate",value:"0s"},{name:"--ts-stagger",value:"0s"}]},
    modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
   /* round L1b (R1 §5, R2 §6): Depth, Type voice, Shape motif, Button colours and Wobble, each a design cell of 1.2.1 Tokens */

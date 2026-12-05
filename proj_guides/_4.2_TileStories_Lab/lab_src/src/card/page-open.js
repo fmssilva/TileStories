@@ -10,8 +10,8 @@
    Unity: the page's root VisualElement (or a RectTransform) tweened from the preview's worldBound (translate and scale, DOTween,
    the same curve), the card's ScrollView kept under it; the same tap's handler opens it, the back button's closes it. */
 var PO={rec:null,last:null,log:[]};
-// The opening's and the closing's length: the theme's slower (open) and slow (close) durations (the tour's hand waits on the same)
-function poMs(dir){return motionMs(dir==="open"?"slower":"slow")}
+// The opening's and the closing's length: the page tokens, 0.42 s open and 0.3 s close (V7e; the tour's hand waits on the same)
+function poMs(dir){return motionMs(dir==="open"?"page-open":"page-close")}
 function poRect(el){var p=ph.getBoundingClientRect(),q=p.width/ph.offsetWidth||1,r=el.getBoundingClientRect(),s=scr.getBoundingClientRect(),t=Math.max(r.top,s.top),b=Math.min(r.bottom,s.bottom);
   return{l:(r.left-p.left)/q,t:(t-p.top)/q,w:r.width/q,h:Math.max(0,b-t)/q,seen:b-t>24}}
 /* a tap: noted before any handler (the window's capture), used by the redraw it causes */

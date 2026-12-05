@@ -34,7 +34,7 @@ componentDef("bubble",{name:"Bubble and chat message",family:"talk",cls:"ts-bubb
       kitRow("Chat messages",'<div class="ts-bubble__thread">'+B({chat:"guide",text:L(KIT_TALK.q)})+B({chat:"visitor",text:L(KIT_TALK.me)})+B({chat:"note",text:L(KIT_TALK.note)})+B({chat:"typing"})+'</div>',"col")}});
 
 /* ----- Choice ----- */
-var COMP_ENTER_CARDS=Object.assign({},COMP_ENTER,{def:{glass:"rise",balloons:"side"},help:"How the options enter when their page appears, one after another: Playful's cards from alternating sides (R2 §3), Premium's rising. Reduce Motion: a 0.2 s fade. A redraw never replays it."});
+var COMP_ENTER_CARDS=Object.assign({},COMP_ENTER,{help:"How the options enter when their page appears, one after another: Playful's cards from alternating sides (R2 §3), Premium's rising. Reduce Motion: a 0.2 s fade. A redraw never replays it."});
 componentDef("choice",{name:"Choice",family:"talk",cls:"ts-choice",unity:"ChoiceView (new): card-quiz__choice (--correct / --wrong, the marks, the explanation), card-poll__option (fill, percent)",
   options:[COMP_ENTER_CARDS,{key:"selected",label:"Selected",values:["ring","fill","pastel"],labels:["Ring and ✓","Accent fill and ✓","Role pastel and ✓"],def:{glass:"ring",balloons:"pastel"},varies:"design",
     help:"How a picked answer shows it before the result: the accent's ring and a ✓ (W's option card), the accent fill and a ✓, or the story role's soft colour with its lip and a ✓ (round L1b, R2 §2.3: it keeps the view's one saturated fill for its main button). A look may pick its own (Playful: Role pastel)."}],
@@ -42,7 +42,7 @@ componentDef("choice",{name:"Choice",family:"talk",cls:"ts-choice",unity:"Choice
     ["option","an icon tile and a line under the words (W's option card: the audience, the look, the time)"]],
   // p: {layout, items:[{text, line, icon, pic, pct, attrs (the host's data hooks)}], sel, correct, explain, poll, kit}
   html:function(p){var lay=p.layout||"list",res=p.correct!=null&&p.sel>=0,mark=function(k){return'<span class="ts-choice__mark ts-choice__mark--'+k+'">'+uiIcon(k==="wrong"?"close":"check")+'</span>'};
-    var en=p.enter?compOpt("choice","enter"):"";
+    var en=p.enter?fxEnterCls("choice","enter","enter_list"):"";
     return'<div class="'+compCls("choice",[lay])+'" role="radiogroup">'+p.items.map(function(it,i){var st=res?(i===p.correct?"correct":i===p.sel?"wrong":""):i===p.sel?"on":"";
       return'<button type="button" role="radio" aria-checked="'+(i===p.sel)+'" class="ts-choice__opt'+(st?" ts-choice__opt--"+st:"")+(p.poll?" ts-choice__opt--poll":"")+(en&&en!=="none"?" "+uiEnterCls(en,i):"")+'"'+(p.kit?' data-kit="choice:'+p.kit+"."+i+'"':"")+(p.poll?' style="--p:'+it.pct+'%"':en&&en!=="none"?' style="--i:'+Math.min(i,6)+'"':"")+(it.attrs||"")+'>'+
         (p.poll?'<i class="ts-choice__fill"></i>':"")+(it.pic?'<span class="ts-choice__pic" style="background-image:url('+it.pic+')"></span>':"")+(it.icon?'<span class="ts-choice__icon">'+uiIcon(it.icon)+'</span>':"")+

@@ -45,7 +45,7 @@ KINDS = {"row", "pick", "ref", "passive", "itemList", "list", "preset", "words",
 TAB_FIELDS = {"id", "number", "name", "labTab", "owner", "block", "shown", "line", "help", "nodes"}
 NODE_FIELDS = {"id", "number", "name", "role", "owner", "status", "sub", "help", "block", "shown", "data", "unity", "test", "lab", "parts", "rows",
                "note", "unityTool", "flag", "never", "nodes", "list", "was", "scope"}
-PART_FIELDS = {"id", "name", "status", "lab", "block", "flag", "owner", "was"}
+PART_FIELDS = {"id", "name", "status", "lab", "block", "flag", "owner", "was", "inline", "drawnInside"}
 ROW_FIELDS = {"id", "name", "kind", "status", "data", "part", "help", "block", "note", "mark", "flag", "addedFromLog", "rows", "to", "owner", "unity",
               "registry", "scope", "max", "pending", "check", "until", "when", "effect", "options", "range", "cell", "default", "source", "shows",
               "reads", "does", "asks", "element", "keys", "show", "item", "usedBy", "deleteAsks", "presets", "parts", "link", "cascade",
@@ -567,6 +567,19 @@ def index_part_problems(data):
     return bad
 
 
+def same_name(a, b):
+    """Two titles the same to a reader: case, a leading The / A / Its and a final s ignored (the inline rule)."""
+    f = lambda x: re.sub(r"s$", "", re.sub(r"^(the|a|its) ", "", x.strip().lower()))
+    return f(a) == f(b)
+
+
+def inline_warnings(data):
+    """A built node whose only part is not inline (its options sit one fold deeper than they need)."""
+    nodes, _rows = walk_index(data)
+    return ["node %s %s: its only part %s is not inline" % (n["number"], n["name"], n["parts"][0]["id"])
+            for _t, n in nodes if str(n.get("shown", "")).startswith("built") and len(n.get("parts", [])) == 1 and not n["parts"][0].get("inline")]
+
+
 def schema_problems(data):
     """The schema's named errors, and the scope list for the blocks outside STRICT_BLOCKS (printed, never an error)."""
     bad, loose = [], []
@@ -586,6 +599,10 @@ def schema_problems(data):
             for k in p:
                 if k not in PART_FIELDS:
                     bad.append("part %s: unknown field %s" % (p["id"], k))
+            if not p.get("inline") and not n.get("list") and same_name(p.get("name", ""), n["name"]):   # a list node's items part is the list itself
+                bad.append("part %s of node %s: named as its node (%s): mark it inline or rename it" % (p["id"], n["number"], p.get("name")))
+        if sum(1 for p in n.get("parts", []) if p.get("inline")) > 1:
+            bad.append("node %s: more than one inline part" % n["number"])
         ids[n["id"]] = n
         ids[n["number"]] = n
     for n, r, _ in rows:
@@ -856,6 +873,8 @@ def main():
             return 1
         nodes, tabs = derive_shown(data, src)
     print("keys with no row yet: %d lines, each with its round (EDITOR_INDEX.md 4.9.1)" % len(data.get("keysWithoutRow", [])))
+    for x in inline_warnings(data):
+        print("warn inline: " + x)
     if loose:
         print("scope: %d rows outside blocks M2.0 / M2 whose data root disagrees with their node's scope (their blocks move them):" % len(loose))
         for x in loose:

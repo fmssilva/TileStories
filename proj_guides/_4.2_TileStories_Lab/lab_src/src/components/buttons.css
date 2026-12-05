@@ -41,7 +41,6 @@
    the size's min-height */
 .ts-btn--full{height:auto;min-height:var(--ts-touch-target);white-space:normal;text-align:center;line-height:1.2;padding-block:var(--ts-space-1)}
 .ts-btn--full.ts-btn--s{min-height:var(--ts-button-height-s)}.ts-btn--full.ts-btn--l{min-height:var(--ts-button-height-l)}
-.ts-btn:active,.ts-btn--pressed{scale:.97}
 /* V7b: pressed also takes the press shade over its ground (a tint child in Unity), so a still print tells it from Normal */
 .ts-btn--pressed{box-shadow:inset 0 0 0 var(--ts-touch-target) var(--ts-press-shade)}
 .ts-btn--outline.ts-btn--pressed{box-shadow:inset 0 0 0 var(--ts-choice-border) var(--ts-ink),inset 0 0 0 var(--ts-touch-target) var(--ts-press-shade)}
@@ -55,7 +54,6 @@
    a see-through dark glass need ~84 % tint over white tiles: black again) */
 .ts-btn--over-media{background:var(--ts-glass-over);color:var(--ts-glass-over-ink);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-glass-over-edge),0 var(--ts-space-1) var(--ts-space-3) var(--ts-glass-over-shadow)}
 .ts-motion-reduced .ts-btn{transition:background-color var(--ts-duration-fade) linear,color var(--ts-duration-fade) linear}
-.ts-motion-reduced .ts-btn:active,.ts-motion-reduced .ts-btn--pressed{scale:1}
 
 /* Playful: the button frames; main on the accent frame, the others on the paper one; a press sinks it into its shadow */
 .ts-style-balloons .ts-btn{border-style:solid;border-width:var(--ts-outline-width);border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-btn2-up);
@@ -64,7 +62,7 @@
 .ts-style-balloons .ts-btn--text,.ts-style-balloons .ts-btn--soft{border-image:none;border-width:0}
 .ts-style-balloons .ts-btn--text{color:var(--ts-accent-text)}.ts-style-balloons .ts-btn--soft{color:var(--ts-ink-2)}
 .ts-style-balloons .ts-btn--over-media{border-image:none;border-width:0;border-radius:var(--ts-pill-radius);background:var(--ts-glass-over);color:var(--ts-glass-over-ink);box-shadow:inset 0 0 0 var(--ts-outline-width) var(--ts-glass-over-edge),var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-glass-over-shadow)}
-.ts-style-balloons .ts-btn:active,.ts-style-balloons .ts-btn--pressed{scale:1;border-image:var(--kb-btn2);translate:var(--kb-press)}
+.ts-style-balloons .ts-btn:active,.ts-style-balloons .ts-btn--pressed{border-image:var(--kb-btn2)}
 .ts-style-balloons .ts-btn--main:active,.ts-style-balloons .ts-btn--main.ts-btn--pressed{border-image:var(--kb-btn)}
 .ts-style-balloons .ts-btn--focus{box-shadow:0 0 0 var(--ts-space-1) var(--ts-accent-ring)}
 

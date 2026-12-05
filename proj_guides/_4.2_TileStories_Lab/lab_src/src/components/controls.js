@@ -24,7 +24,7 @@ componentDef("segmented",{name:"Segmented",family:"controls",cls:"ts-seg",unity:
 
 /* ----- Switch: 52 x 32, a 24 knob; the whole row is its target ----- */
 componentDef("switch",{name:"Switch",family:"controls",cls:"ts-switch",unity:"a Toggle restyled (track and knob); card-feedback__vote--on folded in",
-  options:[{key:"mark",label:"✓ on the knob",values:["off","on"],labels:["Off","On"],def:"off",help:"A ✓ on the knob while the switch is on: the state told by a shape as well as the knob's side and the accent."}],
+  options:[fxPickOption("pressHaptic","press_haptic","Press haptic"),{key:"mark",label:"✓ on the knob",values:["off","on"],labels:["Off","On"],def:"off",help:"A ✓ on the knob while the switch is on: the state told by a shape as well as the knob's side and the accent."}],
   variants:{states:["normal","selected","pressed","disabled","focus"]},
   sample:function(v){return{on:v.state!=="normal",label:L(KIT_CTL.sound),disabled:v.state==="disabled",state:v.state==="pressed"||v.state==="focus"?v.state:""}},
   props:[["on","its state"],["disabled","not now"],["state","pressed / focus"]],

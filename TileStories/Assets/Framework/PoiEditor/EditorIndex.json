@@ -84,7 +84,8 @@
   "until": "the row (or item list) that replaces this one when it is built; until then both stand, marked",
   "when": "the state this row applies in (e.g. source = written); dead otherwise",
   "effect": "\"unproven in the Lab\": the data shape is decided, the behaviour is its block's to build (the Lab's self-test lists it apart, never as a failure)",
-  "moved": "a node or row that changed place: its old number, its new one, `fromId` (a node's old id, resolved by `to` and `until`) and `id` (the id now; a row keeps its id); `retiredNumbers` are never used again"
+  "moved": "a node or row that changed place: its old number, its new one, `fromId` (a node's old id, resolved by `to` and `until`) and `id` (the id now; a row keeps its id); `retiredNumbers` are never used again",
+  "inline": "a part's flag: true = the part IS its node's own body, never a foldout of its own inside it (no title repeated inside itself, no invented level). Its options show when the node opens. The Lab gives the node the part's foldout id (ED_NODES fo) and spreads its body ({all} or {inline}); Unity draws the node as a foldout and the part's drawer without its own FramedFoldout header (EditorPartContext inline). At most one inline part per node, drawn first."
  },
  "builtBlocks": [
   "M1",
@@ -166,7 +167,8 @@
        "status": "decided",
        "lab": [
         "editor/shell.js"
-       ]
+       ],
+       "inline": true
       }
      ],
      "rows": [
@@ -272,7 +274,8 @@
        "status": "decided",
        "lab": [
         "editor/kit.js"
-       ]
+       ],
+       "inline": true
       }
      ],
      "rows": [
@@ -406,71 +409,6 @@
        "help": "A mark on a row whose field varies by a dimension the bar is on (\"varies by Style\"); a row that does not vary carries no mark on Language and Mode (the Editing line says it once)."
       },
       {
-       "id": "tools.the-scope-bar.filling-an-empty-field",
-       "name": "Filling an empty field",
-       "kind": "row",
-       "status": "decided",
-       "data": "ui.scopeFill",
-       "part": "tools:scope",
-       "help": "For everyone (the default: a value written for one option also goes into every other option's empty cell; a cell that has a value is never touched; a clear is never copied) · Only this option.",
-       "options": [
-        {
-         "key": "everyone",
-         "name": "For everyone"
-        },
-        {
-         "key": "one",
-         "name": "Only this option"
-        }
-       ],
-       "cell": "none",
-       "default": "everyone"
-      },
-      {
-       "id": "tools.the-scope-bar.a-pick-in-the-phone-s-settings",
-       "name": "A pick in the phone's Settings",
-       "kind": "row",
-       "status": "decided",
-       "data": "ui.scopeSettings",
-       "part": "tools:scope",
-       "help": "Moves the bar (the default) · Only previews (the bar keeps its options; a line says so, with Back to the bar).",
-       "options": [
-        {
-         "key": "move",
-         "name": "Moves the bar"
-        },
-        {
-         "key": "preview",
-         "name": "Only previews"
-        }
-       ],
-       "cell": "none",
-       "default": "move",
-       "note": "Row listed ui.scopeHold, but that is the derived hold (profile copy or null); the stored choice is ui.scopeSettings."
-      },
-      {
-       "id": "tools.the-scope-bar.the-other-language-under-a-word",
-       "name": "The other language under a word",
-       "kind": "row",
-       "status": "decided",
-       "data": "ui.wordOther",
-       "part": "tools:scope",
-       "help": "Shown (the default: under each word's box, the same word in the other language, muted and read only) · Hidden.",
-       "options": [
-        {
-         "key": "shown",
-         "name": "Shown"
-        },
-        {
-         "key": "hidden",
-         "name": "Hidden"
-        }
-       ],
-       "cell": "none",
-       "default": "shown",
-       "block": "M2a3"
-      },
-      {
        "id": "tools.the-scope-bar.text-size",
        "name": "Text size",
        "kind": "passive",
@@ -491,12 +429,12 @@
     {
      "id": "tools.the-preview-bar",
      "number": "0.4",
-     "name": "Preview",
+     "name": "Phone preview",
      "scope": "editor",
      "role": "[R]",
      "owner": "editor",
      "status": "decided",
-     "sub": "the phone's simulated settings: Also in Unity (a toolbar strip) and Lab only",
+     "sub": "the phone's simulated state, in groups: The phone, Time, Dev panel (Unity: its equivalents) and Lab only",
      "help": "One strip at the top of the Editor, folded by default (its state remembered): Also in Unity (each control names Unity's equivalent) and a Lab-only sub-fold.",
      "block": "M2",
      "shown": "planned",
@@ -531,26 +469,6 @@
      ],
      "rows": [
       {
-       "id": "tools.the-preview-bar.follow-my-edits",
-       "name": "Follow my edits",
-       "kind": "row",
-       "status": "decided",
-       "data": "LAB",
-       "part": "tools:preview",
-       "help": "The phone shows the part being edited. Unity: the POI Editor's live push and its focus.",
-       "block": "M2"
-      },
-      {
-       "id": "tools.the-preview-bar.start-the-app-a-later-launch",
-       "name": "Start the app · A later launch",
-       "kind": "row",
-       "status": "decided",
-       "data": "LAB",
-       "part": "tools:preview",
-       "help": "Start the app (a first run: the visitor reset) and Open again (a later launch). Unity: Play mode with a First run toggle (the visitor reset).",
-       "block": "M2"
-      },
-      {
        "id": "tools.the-preview-bar.device-camera",
        "name": "Device · Camera",
        "kind": "row",
@@ -558,16 +476,6 @@
        "data": "LAB",
        "part": "tools:preview",
        "help": "The device (phone or tablet, turned) and AR / No AR, Camera / No camera. Unity: the Device Simulator (native); No AR and No camera: our simulation, AR Foundation's XR Simulation in the Editor.",
-       "block": "M2"
-      },
-      {
-       "id": "tools.the-preview-bar.lab-wall-long-wall",
-       "name": "Wall",
-       "kind": "row",
-       "status": "decided",
-       "data": "LAB",
-       "part": "tools:preview",
-       "help": "Which wall the phone stands at (the Lab's walls). Unity: the demo-wall pick and an XR Simulation environment.",
        "block": "M2"
       },
       {
@@ -654,7 +562,7 @@
       },
       {
        "id": "tools.the-preview-bar.sound-replay-stand-ins",
-       "name": "Sound on · Replay · the stand-ins",
+       "name": "Sound on · the stand-ins",
        "kind": "row",
        "status": "decided",
        "flag": "LAB",
@@ -696,7 +604,7 @@
      "owner": "editor",
      "status": "decided",
      "sub": "the outline, the accordion bar, Open to level, Find, the demos",
-     "help": "A tab opens as an outline: its level-1 nodes open, each level-2 part one collapsed line with its count; nothing deeper. The Editor remembers what was opened. Planned nodes are dimmed with their status.",
+     "help": "A tab opens on its first line and one collapsed line per node: its number, name, sub-line, scope chip and count. Nothing opens by itself (Open to level: Closed, the default). The Editor remembers what was opened.",
      "block": "M1",
      "shown": "built",
      "data": [
@@ -714,7 +622,8 @@
        "status": "decided",
        "lab": [
         "editor/plan.js"
-       ]
+       ],
+       "inline": true
       }
      ],
      "rows": [
@@ -726,15 +635,6 @@
        "data": "ui",
        "part": "tools:nav",
        "help": "Each tab's first line, its nodes in this index's order, counts (\"12 POIs\", \"7 parts\"), planned nodes and their later rows."
-      },
-      {
-       "id": "tools.editor-navigation.the-accordion-bar",
-       "name": "The accordion bar",
-       "kind": "row",
-       "status": "decided",
-       "data": "ui",
-       "part": "tools:nav",
-       "help": "Collapse all · One open at a time."
       },
       {
        "id": "tools.editor-navigation.open-to-level-find",
@@ -752,7 +652,7 @@
          "status": "decided",
          "part": "tools:nav",
          "block": "M2",
-         "help": "How deep the foldouts open by default.",
+         "help": "How deep the foldouts open. Closed (the default): every node one line. 1 the nodes, 2 their foldouts, 3 one level more.",
          "data": "ui.level",
          "options": [
           {
@@ -773,7 +673,7 @@
           }
          ],
          "cell": "none",
-         "default": 1,
+         "default": "0",
          "note": "Control gives strings '0'..'3'; shell.js:136 stores +v (a number)."
         },
         {
@@ -799,15 +699,6 @@
        "part": "tools:nav",
        "help": "The Places outline draws only the rows on screen: at most 16 ms per repaint at 300 places with one POI open.",
        "block": "M2"
-      },
-      {
-       "id": "tools.editor-navigation.show-each-row-s-demo",
-       "name": "Show each row's demo",
-       "kind": "row",
-       "status": "decided",
-       "data": "LAB.rowDemo",
-       "part": "tools:nav",
-       "help": "A ▶ beside a row plays its demo on the phone. Unity: each section's Test sub-foldout and its demo hook."
       },
       {
        "id": "tools.editor-navigation.each-tab-s-json-box",
@@ -851,7 +742,8 @@
       {
        "id": "tools:diff",
        "name": "Profile differences",
-       "status": "later"
+       "status": "later",
+       "inline": true
       }
      ],
      "rows": [
@@ -892,7 +784,8 @@
        "status": "Unity-only",
        "lab": [
         "world/geometry.js"
-       ]
+       ],
+       "inline": true
       }
      ],
      "rows": [
@@ -1122,7 +1015,8 @@
        "id": "tools:assistant",
        "name": "The assistant's panel",
        "status": "later",
-       "flag": "LAB"
+       "flag": "LAB",
+       "inline": true
       }
      ],
      "rows": [
@@ -1138,6 +1032,140 @@
       }
      ],
      "unity": "PoiEditor/Editor/Assistant"
+    },
+    {
+     "number": "0.10",
+     "id": "tools.editor-preferences",
+     "name": "Editor preferences",
+     "scope": "editor",
+     "role": "[R]",
+     "owner": "editor",
+     "status": "decided",
+     "block": "M1 · M2a2",
+     "sub": "how the Editor behaves on this computer, never saved to the wall",
+     "help": "One fold between the scope bar (Edit as) and the tabs, beside the Phone preview, folded by default and remembered. Each preference is the Editor's own (EditorPrefs), never in a wall's data.",
+     "unity": "a fold under the scope bar; each row an EditorPrefs key (ScopeBarPrefs holds Fill and Settings today)",
+     "lab": {
+      "node": null,
+      "module": "src/editor/prefs.js (edPref registry)"
+     },
+     "parts": [
+      {
+       "id": "tools:prefs",
+       "name": "Editor preferences",
+       "status": "decided",
+       "inline": true
+      }
+     ],
+     "rows": [
+      {
+       "id": "tools.the-scope-bar.filling-an-empty-field",
+       "name": "Filling an empty field",
+       "kind": "row",
+       "status": "decided",
+       "data": "ui.scopeFill",
+       "part": "tools:prefs",
+       "help": "For everyone (the default: a value written for one option also goes into every other option's empty cell; a cell that has a value is never touched; a clear is never copied) · Only this option.",
+       "options": [
+        {
+         "key": "everyone",
+         "name": "For everyone"
+        },
+        {
+         "key": "one",
+         "name": "Only this option"
+        }
+       ],
+       "cell": "none",
+       "default": "everyone"
+      },
+      {
+       "id": "tools.the-scope-bar.a-pick-in-the-phone-s-settings",
+       "name": "A pick in the phone's Settings",
+       "kind": "row",
+       "status": "decided",
+       "data": "ui.scopeSettings",
+       "part": "tools:prefs",
+       "help": "Moves the bar (the default) · Only previews (the bar keeps its options; a line says so, with Back to the bar).",
+       "options": [
+        {
+         "key": "move",
+         "name": "Moves the bar"
+        },
+        {
+         "key": "preview",
+         "name": "Only previews"
+        }
+       ],
+       "cell": "none",
+       "default": "move",
+       "note": "Row listed ui.scopeHold, but that is the derived hold (profile copy or null); the stored choice is ui.scopeSettings."
+      },
+      {
+       "id": "tools.the-scope-bar.the-other-language-under-a-word",
+       "name": "The other language under a word",
+       "kind": "row",
+       "status": "decided",
+       "data": "ui.wordOther",
+       "part": "tools:prefs",
+       "help": "Shown (the default: under each word's box, the same word in the other language, muted and read only) · Hidden.",
+       "options": [
+        {
+         "key": "shown",
+         "name": "Shown"
+        },
+        {
+         "key": "hidden",
+         "name": "Hidden"
+        }
+       ],
+       "cell": "none",
+       "default": "shown",
+       "block": "M2a3"
+      },
+      {
+       "id": "tools.the-preview-bar.follow-my-edits",
+       "name": "Follow my edits",
+       "kind": "row",
+       "status": "decided",
+       "data": "LAB.focusOn",
+       "part": "tools:prefs",
+       "help": "The phone shows the part being edited. Unity: the POI Editor's live push and its focus.",
+       "block": "M2",
+       "default": "true"
+      },
+      {
+       "id": "tools.editor-navigation.show-each-row-s-demo",
+       "name": "Show each row's demo",
+       "kind": "row",
+       "status": "decided",
+       "data": "LAB.rowDemo",
+       "part": "tools:prefs",
+       "help": "A ▶ beside a row plays its demo on the phone. Unity: each section's Test sub-foldout and its demo hook.",
+       "default": "true"
+      },
+      {
+       "id": "tools.editor-preferences.one-section-open-at-a-time",
+       "name": "One section open at a time",
+       "kind": "row",
+       "status": "decided",
+       "data": "ui.accOne",
+       "part": "tools:prefs",
+       "help": "Opening a section folds the others. Off by default.",
+       "default": "false",
+       "options": [
+        {
+         "key": "false",
+         "name": "Off"
+        },
+        {
+         "key": "true",
+         "name": "On"
+        }
+       ]
+      }
+     ],
+     "shown": "planned"
     }
    ]
   },
@@ -1195,7 +1223,8 @@
        "status": "decided",
        "lab": [
         "ap:prof"
-       ]
+       ],
+       "inline": true
       },
       {
        "id": "ap:themes",
@@ -1740,7 +1769,7 @@
        "sub": "the style's values: palette, shape, space, lines, depth, type, glass and accessibility, light and dark",
        "help": "Every knob is a design cell (Style · Mode); a wall's own pick is 3.1.1 › Theme, one cell at a time.",
        "block": "M2.0",
-       "shown": "built",
+       "shown": "built (part)",
        "unity": "ThemeAsset (styles, knobs, options); ThemeController sets the root classes",
        "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
        "lab": {
@@ -1754,17 +1783,23 @@
          "lab": [
           "ap:look",
           "ap:depth"
-         ]
+         ],
+         "inline": true
         },
         {
          "id": "ap:tok",
-         "name": "Tokens",
+         "name": "Token table",
          "status": "decided",
          "flag": "DEV",
          "lab": [
           "ap:tok",
           "ap:adds"
          ]
+        },
+        {
+         "id": "ap:adds",
+         "name": "Additions for the ThemeAsset",
+         "status": "decided"
         }
        ],
        "rows": [
@@ -2143,7 +2178,8 @@
          "status": "decided",
          "lab": [
           "ap:comp"
-         ]
+         ],
+         "inline": true
         }
        ],
        "rows": [
@@ -2352,7 +2388,8 @@
          "block": "M2.1",
          "lab": [
           "ap:panels"
-         ]
+         ],
+         "inline": true
         }
        ],
        "rows": [
@@ -2383,26 +2420,6 @@
        ]
       },
       {
-       "id": "app.design-system.templates",
-       "number": "1.2.8",
-       "name": "Page templates",
-       "scope": "app",
-       "role": "[D]",
-       "owner": "services",
-       "status": "planned",
-       "sub": "V7e: hero, list, form, carousel, gallery, each with its effects, linked to its uses",
-       "help": "Generic page templates a domain section composes (Entry from hero and form). Planned in V7e; nothing to edit yet.",
-       "block": "M2.1",
-       "shown": "planned",
-       "unity": "ThemeAsset.styles and ThemeAsset.surfaces (PROPOSED, V7 block 13)",
-       "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
-       "lab": {
-        "node": "1.2.8"
-       },
-       "parts": [],
-       "rows": []
-      },
-      {
        "id": "app.design-system.effect-defaults",
        "number": "1.2.9",
        "name": "Effect defaults",
@@ -2410,7 +2427,7 @@
        "role": "[D]",
        "owner": "services",
        "status": "decided",
-       "sub": "the style's default effect per role: today the motion level (V7e: entrance, press, exit, sound, haptic)",
+       "sub": "the style's default per role from the library: 9 motions, 3 sounds, 2 haptics",
        "help": "What every component, panel and template of the style plays unless it names its own effect (V7e).",
        "block": "M2.1",
        "shown": "built",
@@ -2427,7 +2444,8 @@
          "block": "M2.0",
          "lab": [
           "ap:fxdef"
-         ]
+         ],
+         "inline": true
         }
        ],
        "rows": [
@@ -2444,6 +2462,37 @@
          "cell": "style-mode"
         }
        ]
+      },
+      {
+       "id": "app.design-system.templates",
+       "number": "1.2.8",
+       "name": "Page templates",
+       "scope": "app",
+       "role": "[D]",
+       "owner": "services",
+       "status": "decided",
+       "sub": "six generic skeletons a page picks: each its zones (a pick of 1.2.4 / 1.2.7, On or Off) and its effects by role",
+       "help": "A tab shared by every style, beside Materials and Effects: the structure is the same in every style; the style dresses it and gives the effects' defaults. A page picks a template (the Detail Card Sheet page; a story, a block's page and a term Full page with hero; Explore and You List page; Settings Form page; the AR screen AR screen).",
+       "block": "M2.1",
+       "shown": "planned",
+       "unity": "one UXML per template with named zones + PageTemplate (ScriptableObject: zone -> component, effects)",
+       "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
+       "lab": {
+        "node": "1.2.8"
+       },
+       "parts": [
+        {
+         "id": "ap:tpl",
+         "name": "Page templates",
+         "status": "decided",
+         "block": "M2.1",
+         "inline": true,
+         "lab": [
+          "ap:tpl"
+         ]
+        }
+       ],
+       "rows": []
       },
       {
        "id": "app.design-system.materials",
@@ -2470,7 +2519,8 @@
          "block": "M2.1",
          "lab": [
           "ap:mat"
-         ]
+         ],
+         "inline": true
         }
        ],
        "rows": [
@@ -2617,7 +2667,7 @@
        "role": "[D]",
        "owner": "services",
        "status": "decided",
-       "sub": "the shared library: the enter and exit presets, what Reduce Motion keeps, the cues (V7e: sound and haptics join it)",
+       "sub": "the shared library: motion, sound and haptic presets, each with its Reduce Motion form; what Reduce Motion keeps",
        "help": "",
        "block": "M2.0",
        "shown": "built",
@@ -2633,7 +2683,8 @@
          "status": "decided",
          "lab": [
           "ap:motion"
-         ]
+         ],
+         "inline": true
         }
        ],
        "rows": [
@@ -2709,7 +2760,8 @@
          "flag": "LAB",
          "lab": [
           "ap:free"
-         ]
+         ],
+         "inline": true
         }
        ],
        "rows": [
@@ -2801,7 +2853,8 @@
          "status": "decided",
          "lab": [
           "ap:acts"
-         ]
+         ],
+         "inline": true
         }
        ],
        "rows": [
@@ -2838,6 +2891,12 @@
         "node": "1.3.2"
        },
        "parts": [
+        {
+         "id": "gd:launch",
+         "name": "Start the app",
+         "status": "decided",
+         "block": "M2"
+        },
         {
          "id": "ap:start",
          "name": "Start",
@@ -2877,6 +2936,16 @@
         }
        ],
        "rows": [
+        {
+         "id": "tools.the-preview-bar.start-the-app-a-later-launch",
+         "name": "Start the app · A later launch",
+         "kind": "row",
+         "status": "decided",
+         "data": "LAB.gdLaunch",
+         "part": "gd:launch",
+         "help": "Start the app (a first run: the visitor reset) and Open again (a later launch). Unity: Play mode with a First run toggle (the visitor reset).",
+         "block": "M2"
+        },
         {
          "id": "app.screens.start",
          "name": "Start",
@@ -3835,7 +3904,8 @@
          "status": "decided",
          "lab": [
           "ap:main"
-         ]
+         ],
+         "inline": true
         },
         {
          "id": "ap:bar",
@@ -4416,7 +4486,8 @@
          "status": "Unity-only",
          "lab": [
           "g:10"
-         ]
+         ],
+         "inline": true
         },
         {
          "id": "g:10s",
@@ -4554,7 +4625,7 @@
      "shown": "built (part)",
      "data": [
       "D.app.cues",
-      "D.app.sound"
+      "D.app.effects.sound"
      ],
      "unity": "AudioSource one-shots; native haptics",
      "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
@@ -4592,93 +4663,6 @@
       }
      ],
      "rows": [
-      {
-       "id": "app.sound-and-haptics.haptics-on",
-       "name": "Haptics",
-       "kind": "row",
-       "status": "decided",
-       "data": "D.app.cues.haptics",
-       "part": "ap:uicues",
-       "block": "M2",
-       "help": "Small vibrations on taps and moments; the visitor can turn them off in Settings › Sound and motion › Vibration (shown while this is On).",
-       "options": [
-        {
-         "key": true,
-         "name": "On"
-        },
-        {
-         "key": false,
-         "name": "Off"
-        }
-       ],
-       "cell": "none",
-       "default": true
-      },
-      {
-       "id": "app.sound-and-haptics.haptics-strength",
-       "name": "Strength",
-       "kind": "row",
-       "status": "decided",
-       "data": "D.app.cues.hapticsStrength",
-       "part": "ap:uicues",
-       "block": "M2",
-       "help": "How strong every haptic is: Soft · Medium · Strong.",
-       "options": [
-        {
-         "key": "soft",
-         "name": "Soft"
-        },
-        {
-         "key": "medium",
-         "name": "Medium"
-        },
-        {
-         "key": "strong",
-         "name": "Strong"
-        }
-       ],
-       "cell": "none",
-       "default": "medium"
-      },
-      {
-       "id": "app.sound-and-haptics.sounds",
-       "name": "Sounds",
-       "kind": "row",
-       "status": "decided",
-       "data": "D.app.cues.sound",
-       "part": "ap:uicues",
-       "block": "M2",
-       "help": "Short UI sounds, Off by default (a museum visitor may have the sound on); never with the phone on silent; the visitor can turn them off in Settings › Sound and motion › Sounds.",
-       "options": [
-        {
-         "key": true,
-         "name": "On"
-        },
-        {
-         "key": false,
-         "name": "Off"
-        }
-       ],
-       "cell": "none",
-       "default": false
-      },
-      {
-       "id": "app.sound-and-haptics.volume",
-       "name": "Volume",
-       "kind": "row",
-       "status": "decided",
-       "data": "D.app.cues.volume",
-       "part": "ap:uicues",
-       "block": "M2",
-       "help": "The cues' level, under which each cue's own volume sits.",
-       "range": {
-        "min": 0,
-        "max": 1,
-        "step": 0.05
-       },
-       "cell": "none",
-       "default": 0.5
-      },
       {
        "id": "app.sound-and-haptics.the-cues",
        "name": "The cues",
@@ -4828,7 +4812,7 @@
        "name": "UI sounds",
        "kind": "row",
        "status": "decided",
-       "data": "D.app.sound.sounds[].vol",
+       "data": "D.app.effects.sound[].vol",
        "part": "s4h",
        "help": "Named sounds, look assets.",
        "block": "M2",
@@ -4884,6 +4868,14 @@
      },
      "parts": [
       {
+       "id": "pol:fxmasters",
+       "name": "Sound and vibration",
+       "status": "decided",
+       "lab": [
+        "pol:fxmasters"
+       ]
+      },
+      {
        "id": "pol:fx",
        "name": "What plays at once",
        "status": "decided",
@@ -4935,6 +4927,93 @@
       }
      ],
      "rows": [
+      {
+       "id": "app.sound-and-haptics.haptics-on",
+       "name": "Haptics",
+       "kind": "row",
+       "status": "decided",
+       "data": "D.app.cues.haptics",
+       "part": "pol:fxmasters",
+       "block": "M2",
+       "help": "Small vibrations on taps and moments; the visitor can turn them off in Settings › Sound and motion › Vibration (shown while this is On).",
+       "options": [
+        {
+         "key": true,
+         "name": "On"
+        },
+        {
+         "key": false,
+         "name": "Off"
+        }
+       ],
+       "cell": "none",
+       "default": true
+      },
+      {
+       "id": "app.sound-and-haptics.haptics-strength",
+       "name": "Strength",
+       "kind": "row",
+       "status": "decided",
+       "data": "D.app.cues.hapticsStrength",
+       "part": "pol:fxmasters",
+       "block": "M2",
+       "help": "How strong every haptic is: Soft · Medium · Strong.",
+       "options": [
+        {
+         "key": "soft",
+         "name": "Soft"
+        },
+        {
+         "key": "medium",
+         "name": "Medium"
+        },
+        {
+         "key": "strong",
+         "name": "Strong"
+        }
+       ],
+       "cell": "none",
+       "default": "medium"
+      },
+      {
+       "id": "app.sound-and-haptics.sounds",
+       "name": "Sounds",
+       "kind": "row",
+       "status": "decided",
+       "data": "D.app.cues.sound",
+       "part": "pol:fxmasters",
+       "block": "M2",
+       "help": "Short UI sounds, Off by default (a museum visitor may have the sound on); never with the phone on silent; the visitor can turn them off in Settings › Sound and motion › Sounds.",
+       "options": [
+        {
+         "key": true,
+         "name": "On"
+        },
+        {
+         "key": false,
+         "name": "Off"
+        }
+       ],
+       "cell": "none",
+       "default": false
+      },
+      {
+       "id": "app.sound-and-haptics.volume",
+       "name": "Volume",
+       "kind": "row",
+       "status": "decided",
+       "data": "D.app.cues.volume",
+       "part": "pol:fxmasters",
+       "block": "M2",
+       "help": "The cues' level, under which each cue's own volume sits.",
+       "range": {
+        "min": 0,
+        "max": 1,
+        "step": 0.05
+       },
+       "cell": "none",
+       "default": 0.5
+      },
       {
        "id": "app.policy.what-plays-at-once",
        "name": "What plays at once",
@@ -5551,7 +5630,8 @@
       {
        "id": "ap:everywall",
        "name": "On every wall",
-       "status": "later"
+       "status": "later",
+       "inline": true
       }
      ],
      "rows": [
@@ -5617,7 +5697,8 @@
        "lab": [
         "ap:feedback"
        ],
-       "block": "M2a1"
+       "block": "M2a1",
+       "inline": true
       }
      ],
      "rows": [
@@ -5928,7 +6009,8 @@
        "lab": [
         "exp:sharedplay"
        ],
-       "was": "6.0"
+       "was": "6.0",
+       "inline": true
       }
      ],
      "rows": [
@@ -6028,7 +6110,8 @@
          "owner": "album",
          "lab": [
           "s7end"
-         ]
+         ],
+         "inline": true
         }
        ],
        "rows": [
@@ -6143,7 +6226,8 @@
          "owner": "album",
          "lab": [
           "ap:capture"
-         ]
+         ],
+         "inline": true
         },
         {
          "id": "ap:capstory",
@@ -6318,7 +6402,8 @@
          "owner": "album",
          "lab": [
           "ap:album"
-         ]
+         ],
+         "inline": true
         }
        ],
        "rows": [
@@ -6417,7 +6502,8 @@
        "lab": [
         "cat:table",
         "g:1"
-       ]
+       ],
+       "inline": true
       }
      ],
      "rows": [
@@ -6470,7 +6556,8 @@
        "status": "Unity-only",
        "lab": [
         "g:6"
-       ]
+       ],
+       "inline": true
       },
       {
        "id": "lv:looks",
@@ -6542,7 +6629,8 @@
        "status": "Unity-only",
        "lab": [
         "g:0"
-       ]
+       ],
+       "inline": true
       },
       {
        "id": "tag:playing",
@@ -6882,7 +6970,8 @@
        "status": "decided",
        "lab": [
         "tap:looks"
-       ]
+       ],
+       "inline": true
       }
      ],
      "rows": [
@@ -7377,7 +7466,8 @@
          "status": "decided",
          "lab": [
           "wall:scale"
-         ]
+         ],
+         "inline": true
         }
        ],
        "rows": [
@@ -7551,7 +7641,8 @@
          "status": "decided",
          "lab": [
           "wall:time"
-         ]
+         ],
+         "inline": true
         }
        ],
        "rows": [
@@ -7710,7 +7801,7 @@
        "parts": [
         {
          "id": "wall:onwall",
-         "name": "On the wall",
+         "name": "Media here",
          "status": "decided",
          "lab": [
           "wall:onwall"
@@ -7862,7 +7953,8 @@
          "status": "decided",
          "lab": [
           "wall:questions"
-         ]
+         ],
+         "inline": true
         },
         {
          "id": "wall:knowledge",
@@ -7944,7 +8036,8 @@
          "lab": [
           "wall:geo"
          ],
-         "owner": "map"
+         "owner": "map",
+         "inline": true
         }
        ],
        "rows": [
@@ -8079,7 +8172,8 @@
        "status": "decided",
        "lab": [
         "pl:zones"
-       ]
+       ],
+       "inline": true
       }
      ],
      "rows": [
@@ -8510,7 +8604,8 @@
          "status": "decided",
          "lab": [
           "pl:look"
-         ]
+         ],
+         "inline": true
         }
        ],
        "rows": [
@@ -8597,7 +8692,8 @@
          "status": "decided",
          "lab": [
           "pl:mediarefs"
-         ]
+         ],
+         "inline": true
         },
         {
          "id": "pl:make",
@@ -8666,7 +8762,8 @@
          "status": "decided",
          "lab": [
           "pl:onwall"
-         ]
+         ],
+         "inline": true
         }
        ],
        "rows": [
@@ -9017,7 +9114,8 @@
          "status": "decided",
          "lab": [
           "m3"
-         ]
+         ],
+         "inline": true
         },
         {
          "id": "s7end:here",
@@ -9186,7 +9284,8 @@
        "lab": [
         "s1"
        ],
-       "block": "M1"
+       "block": "M1",
+       "inline": true
       },
       {
        "id": "s1snd",
@@ -9377,7 +9476,8 @@
        "lab": [
         "s2"
        ],
-       "block": "M1"
+       "block": "M1",
+       "inline": true
       }
      ],
      "rows": [
@@ -9460,7 +9560,8 @@
        "lab": [
         "s3"
        ],
-       "block": "M1"
+       "block": "M1",
+       "inline": true
       },
       {
        "id": "n:guideon",
@@ -9608,7 +9709,7 @@
      "block": "M12",
      "shown": "planned",
      "data": [
-      "D.blocks.motions",
+      "D.app.effects.motion",
       "D.blocks.inter",
       "D.blocks.effects"
      ],
@@ -9625,7 +9726,8 @@
        "status": "decided",
        "lab": [
         "s4"
-       ]
+       ],
+       "inline": true
       }
      ],
      "rows": [
@@ -9634,7 +9736,7 @@
        "name": "Card motions",
        "kind": "list",
        "status": "decided",
-       "data": "D.blocks.motions",
+       "data": "D.app.effects.motion",
        "part": "s4",
        "help": "Entrance, transition, with the scroll, emphasis, imported, by itself."
       },
@@ -9663,7 +9765,7 @@
        "status": "decided",
        "part": "s4",
        "help": "Imported animation files, edge strips, divider pictures.",
-       "data": "D.blocks.motions",
+       "data": "D.app.effects.motion",
        "note": "Settled from the code: an imported animation is a motion of type imported (D.blocks.motions); edge strips and dividers are the effects' (D.blocks.effects)."
       },
       {
@@ -9785,7 +9887,8 @@
        "lab": [
         "s5"
        ],
-       "block": "M1"
+       "block": "M1",
+       "inline": true
       }
      ],
      "rows": [
@@ -9924,7 +10027,8 @@
        "status": "decided",
        "lab": [
         "s8"
-       ]
+       ],
+       "inline": true
       },
       {
        "id": "s8topics",
@@ -9989,7 +10093,8 @@
        "flag": "LAB",
        "lab": [
         "s0"
-       ]
+       ],
+       "inline": true
       }
      ],
      "rows": [
@@ -10054,7 +10159,8 @@
        "status": "decided",
        "lab": [
         "ml:all"
-       ]
+       ],
+       "inline": true
       },
       {
        "id": "mk:queue",
@@ -11052,7 +11158,8 @@
       {
        "id": "lib:stock",
        "name": "Framework stock",
-       "status": "Unity-only"
+       "status": "Unity-only",
+       "inline": true
       }
      ],
      "rows": [
@@ -11088,7 +11195,8 @@
       {
        "id": "lib:kits",
        "name": "Wall Kits",
-       "status": "later"
+       "status": "later",
+       "inline": true
       }
      ],
      "rows": [
@@ -11134,7 +11242,8 @@
        "status": "decided",
        "lab": [
         "ml:packs"
-       ]
+       ],
+       "inline": true
       },
       {
        "id": "ml:offer",
@@ -11224,7 +11333,8 @@
       {
        "id": "lib:credits",
        "name": "Labels, credits and partners",
-       "status": "later"
+       "status": "later",
+       "inline": true
       }
      ],
      "rows": [
@@ -11486,7 +11596,8 @@
        "owner": "stories",
        "lab": [
         "gt:stories"
-       ]
+       ],
+       "drawnInside": "exp:storyrules"
       }
      ],
      "rows": [
@@ -11636,7 +11747,8 @@
        "status": "decided",
        "lab": [
         "exp:route"
-       ]
+       ],
+       "inline": true
       }
      ],
      "rows": [
@@ -11828,7 +11940,8 @@
        "status": "decided",
        "lab": [
         "exp:game"
-       ]
+       ],
+       "inline": true
       },
       {
        "id": "exp:challenge",
@@ -11951,7 +12064,8 @@
        "status": "decided",
        "lab": [
         "exp:moment"
-       ]
+       ],
+       "inline": true
       }
      ],
      "rows": [
@@ -12083,7 +12197,8 @@
        "status": "decided",
        "lab": [
         "exp:story"
-       ]
+       ],
+       "inline": true
       }
      ],
      "rows": [
@@ -12182,7 +12297,8 @@
       {
        "id": "gd:media",
        "name": "Media",
-       "status": "later"
+       "status": "later",
+       "inline": true
       }
      ],
      "rows": [
@@ -12409,7 +12525,8 @@
           "set:guide.speed",
           "set:guide.music"
          ],
-         "block": "M5a"
+         "block": "M5a",
+         "inline": true
         }
        ],
        "rows": [
@@ -12785,7 +12902,8 @@
          "status": "decided",
          "lab": [
           "gt:gestures"
-         ]
+         ],
+         "inline": true
         }
        ],
        "rows": [
@@ -12863,7 +12981,8 @@
          "status": "decided",
          "lab": [
           "gt:ladder"
-         ]
+         ],
+         "inline": true
         }
        ],
        "rows": [
@@ -13239,7 +13358,8 @@
        "status": "decided",
        "lab": [
         "gd:g:ontour"
-       ]
+       ],
+       "inline": true
       },
       {
        "id": "s7coach",
@@ -13635,7 +13755,8 @@
        "flag": "LAB",
        "lab": [
         "gt0"
-       ]
+       ],
+       "inline": true
       },
       {
        "id": "s7vtest",
@@ -13657,6 +13778,16 @@
       }
      ],
      "rows": [
+      {
+       "id": "guide.test.start-the-app",
+       "name": "Start the app: a first run · a later launch",
+       "kind": "ref",
+       "status": "decided",
+       "flag": "LAB",
+       "part": "gt0",
+       "to": "1.3.2",
+       "help": "Edit in Apps › 1.3.2 Start and first run › Start the app."
+      },
       {
        "id": "guide.test.the-lab-s-wall",
        "name": "The Lab's wall",
@@ -13737,7 +13868,8 @@
        "status": "decided",
        "lab": [
         "w1"
-       ]
+       ],
+       "inline": true
       }
      ],
      "rows": [
@@ -13814,7 +13946,8 @@
        "status": "decided",
        "lab": [
         "w2"
-       ]
+       ],
+       "inline": true
       }
      ],
      "rows": [
@@ -13924,7 +14057,8 @@
        "status": "decided",
        "lab": [
         "w3"
-       ]
+       ],
+       "inline": true
       }
      ],
      "rows": [
@@ -14054,7 +14188,8 @@
        "id": "pub:setup",
        "name": "Setup",
        "status": "decided",
-       "block": "M2c"
+       "block": "M2c",
+       "inline": true
       }
      ],
      "rows": [
@@ -14098,7 +14233,8 @@
        "id": "pub:content",
        "name": "Content",
        "status": "decided",
-       "block": "M3"
+       "block": "M3",
+       "inline": true
       },
       {
        "id": "tools:ready",
@@ -14156,7 +14292,8 @@
        "id": "pub:words",
        "name": "Words",
        "status": "decided",
-       "block": "M2c"
+       "block": "M2c",
+       "inline": true
       }
      ],
      "rows": [
@@ -14199,7 +14336,8 @@
        "id": "pub:media-and-rights",
        "name": "Media and rights",
        "status": "decided",
-       "block": "M2"
+       "block": "M2",
+       "inline": true
       }
      ],
      "rows": [
@@ -14251,7 +14389,8 @@
        "id": "pub:size-and-budget",
        "name": "Size and budget",
        "status": "decided",
-       "block": "M2"
+       "block": "M2",
+       "inline": true
       }
      ],
      "rows": [
@@ -14293,7 +14432,8 @@
        "id": "pub:data-checks",
        "name": "Data checks",
        "status": "decided",
-       "block": "M2c"
+       "block": "M2c",
+       "inline": true
       }
      ],
      "rows": [
@@ -14335,7 +14475,8 @@
        "id": "pub:before-a-build",
        "name": "Before a build",
        "status": "decided",
-       "block": "M2c"
+       "block": "M2c",
+       "inline": true
       },
       {
        "id": "pub:build",
@@ -14764,6 +14905,20 @@
    "was": "1.1",
    "why": "replaced by the two rows themselves (V7a): the Theme and the Mode a visitor starts on live in 1.1 now",
    "proposal": "V7a"
+  },
+  {
+   "id": "tools.the-preview-bar.lab-wall-long-wall",
+   "name": "0.4 › Wall",
+   "was": "0.4",
+   "why": "a copy of 0.1's wall picker (the one home)",
+   "proposal": "E1"
+  },
+  {
+   "id": "tools.editor-navigation.the-accordion-bar",
+   "name": "0.6 › The accordion bar",
+   "was": "0.6",
+   "why": "Collapse all = Open to level › Closed now (a copy); One section open at a time moved to 0.9",
+   "proposal": "E1"
   }
  ],
  "renamed": [
@@ -14875,6 +15030,21 @@
    "to": "Theme",
    "note": "cells keep Unity's cell value style-mode until the Unity port",
    "proposal": "V7a"
+  },
+  {
+   "from": "Tokens (part ap:tok, 1.2.1)",
+   "to": "Token table",
+   "proposal": "E1"
+  },
+  {
+   "from": "On the wall (part wall:onwall, 3.1.5)",
+   "to": "Media here",
+   "proposal": "E1"
+  },
+  {
+   "from": "Sound on · Replay · the stand-ins (0.4)",
+   "to": "Sound on · the stand-ins",
+   "proposal": "E1"
   }
  ],
  "moved": [
@@ -15277,6 +15447,86 @@
    "fromId": "app.design-system.primitives.surfaces",
    "id": "app.design-system.primitives.surfaces",
    "proposal": "V7a"
+  },
+  {
+   "what": "Filling an empty field",
+   "from": "0.2",
+   "to": "0.10",
+   "fromId": "tools.the-scope-bar.filling-an-empty-field",
+   "id": "tools.the-scope-bar.filling-an-empty-field",
+   "proposal": "E1"
+  },
+  {
+   "what": "A pick in the phone's Settings",
+   "from": "0.2",
+   "to": "0.10",
+   "fromId": "tools.the-scope-bar.a-pick-in-the-phone-s-settings",
+   "id": "tools.the-scope-bar.a-pick-in-the-phone-s-settings",
+   "proposal": "E1"
+  },
+  {
+   "what": "The other language under a word",
+   "from": "0.2",
+   "to": "0.10",
+   "fromId": "tools.the-scope-bar.the-other-language-under-a-word",
+   "id": "tools.the-scope-bar.the-other-language-under-a-word",
+   "proposal": "E1"
+  },
+  {
+   "what": "Follow my edits",
+   "from": "0.4",
+   "to": "0.10",
+   "fromId": "tools.the-preview-bar.follow-my-edits",
+   "id": "tools.the-preview-bar.follow-my-edits",
+   "proposal": "E1"
+  },
+  {
+   "what": "Show each row's demo",
+   "from": "0.6",
+   "to": "0.10",
+   "fromId": "tools.editor-navigation.show-each-row-s-demo",
+   "id": "tools.editor-navigation.show-each-row-s-demo",
+   "proposal": "E1"
+  },
+  {
+   "what": "Start the app · A later launch",
+   "from": "0.4",
+   "to": "1.3.2",
+   "fromId": "tools.the-preview-bar.start-the-app-a-later-launch",
+   "id": "tools.the-preview-bar.start-the-app-a-later-launch",
+   "proposal": "E1"
+  },
+  {
+   "what": "Haptics",
+   "from": "1.4",
+   "to": "1.5",
+   "fromId": "app.sound-and-haptics.haptics-on",
+   "id": "app.sound-and-haptics.haptics-on",
+   "proposal": "V7e"
+  },
+  {
+   "what": "Strength",
+   "from": "1.4",
+   "to": "1.5",
+   "fromId": "app.sound-and-haptics.haptics-strength",
+   "id": "app.sound-and-haptics.haptics-strength",
+   "proposal": "V7e"
+  },
+  {
+   "what": "Sounds",
+   "from": "1.4",
+   "to": "1.5",
+   "fromId": "app.sound-and-haptics.sounds",
+   "id": "app.sound-and-haptics.sounds",
+   "proposal": "V7e"
+  },
+  {
+   "what": "Volume",
+   "from": "1.4",
+   "to": "1.5",
+   "fromId": "app.sound-and-haptics.volume",
+   "id": "app.sound-and-haptics.volume",
+   "proposal": "V7e"
   }
  ],
  "labTodos": [
@@ -15883,7 +16133,7 @@
  ],
  "counts": {
   "tabs": 10,
-  "nodes": 101,
+  "nodes": 102,
   "rows": 745,
   "rowsAddedFromLog": 96,
   "decided": 641,
@@ -15891,9 +16141,9 @@
   "later": 66,
   "itemLists": 16,
   "shown": {
-   "built": 24,
-   "built (part)": 23,
-   "planned": 45,
+   "built": 23,
+   "built (part)": 24,
+   "planned": 46,
    "later": 6,
    "LAB": 3
   },

@@ -84,7 +84,8 @@ function compPickProps(id,key,p){var op=compOption(id,key),m=op&&/^configured:(\
 /* an option's choices now ([value, name, why not]): its values, or for a pick the items configured one level down: "materials" (1.2.10:
    the ones the component cannot wear greyed with the reason), "type" (1.2.3's type roles it offers), "configured:<id>" (that component's
    configured items) */
-function compOptChoices(id,op){var s=op.source||"",m=/^configured:(\w+)$/.exec(s);
+function compOptChoices(id,op){var s=op.source||"",m=/^configured:(\w+)$/.exec(s),fx=/^effect:(\w+)$/.exec(s);
+  if(fx){var r=fxRole(fx[1]),d=fxPreset(r[2],fxStyleRole(fxStyleNow(),fx[1]));return[["style","From the style ("+(d?d.name:"none")+")",""]].concat(fxChoices(fx[1]).map(function(p){return[p.id,p.name,""]}))}
   if(s==="materials")return MATERIALS.map(function(x){return[x.key,x.name,op.wears.indexOf(x.key)>=0?"":"not on a "+COMPONENTS[id].name.toLowerCase()+" yet (V7d)"]});
   if(s==="type")return op.roles.map(function(k){var r=TYPE_ROLES.filter(function(x){return x[0]===k})[0];return[k,r?r[1]:k,""]});
   if(m)return compConfigured(m[1]).filter(function(c){return!op.kinds||op.kinds.indexOf(c.kind)>=0}).map(function(c){return[c.key,c.name,""]});

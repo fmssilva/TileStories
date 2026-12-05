@@ -241,7 +241,7 @@ function listen(hold){var R=window.SpeechRecognition||window.webkitSpeechRecogni
   rec.onerror=function(e){G.rec=null;heard(null,e.error)};rec.onend=function(){if(G.rec!==rec)return;G.rec=null;heard(got,null)};
   try{rec.start();G.talk="listening";earcon(true);haptic();renderGuide()}catch(e){heard(null,"start")}}
 function heard(q,err){if(firstAnswer("heard.answer",q,err)!==undefined)return;if(q&&q.trim()){G.talk="idle";earcon(false);ask(q);return}
-  G.talk="notheard";if(err&&err!=="no-speech"&&err!=="aborted"){G.micNote=micBlockedNote();ui.dockH="full";G.askOpen=true}renderGuide();try{if(navigator.vibrate)navigator.vibrate([10,60,10])}catch(e){}
+  G.talk="notheard";if(err&&err!=="no-speech"&&err!=="aborted"){G.micNote=micBlockedNote();ui.dockH="full";G.askOpen=true}renderGuide();buzz("double");
   setTimeout(function(){if(G.talk==="notheard"){G.talk="idle";renderGuide();var i=ph.querySelector("#gq");if(i&&ui.dockH==="full")i.focus({preventScroll:true})}},2200)}
 var talkDown=null;
 ph.addEventListener("pointerdown",function(e){var t=e.target.closest("[data-talk]");if(!t)return;e.preventDefault();e.stopPropagation();var mode=D.guide.talk;

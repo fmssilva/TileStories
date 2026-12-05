@@ -30,7 +30,7 @@ function azBubble(txt,ms){var m=azuEl();if(!m)return;var o=ph.querySelector(".az
 /* a reaction: its class on Azu (mascot/reactions.css moves the live canvas or the still), the mouth in its shape */
 function azReact(cls,ms,mood){var m=azuEl();if(!m)return;m.classList.remove("r-giggle","r-spin","r-jump","r-wink","r-blush","r-fall","r-laugh","r-eat","r-drink");void m.offsetWidth;
   if(motionOf("mascot")==="play"||cls==="r-wink"||cls==="r-blush")m.classList.add(cls);if(mood)azMouth(mood);clearTimeout(G.reactT);G.reactT=setTimeout(function(){m.classList.remove(cls);azApply()},ms||800)}
-function haptic(){try{if(navigator.vibrate)navigator.vibrate(12)}catch(e){}}
+function haptic(){buzz("light")}
 /* round V1c: the tap-the-mascot "hey?" is gone (a tap on him opens the AI panel, world/guide-button.js) */
 var POKES=["r-giggle","r-spin","r-jump","r-wink","r-blush"];
 function azPoke(){haptic();var calm=guideLife()!=="lively",pool=calm?["r-wink","r-blush"]:POKES.filter(function(x){return(G.lastPokes||[]).indexOf(x)<0}),r=pool[Math.floor(Math.random()*pool.length)];

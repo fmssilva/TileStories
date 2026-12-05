@@ -43,7 +43,7 @@ var ED_NODES=[
   /* 1.2 Styles (V7a): a tab per style (the scope bar's Theme using it), then Materials and Effects; pane: the tab a child shows in */
   {id:"1.2",tab:"app",tabs:"app:styles"},
   {id:"1.2.1",tab:"app",parent:"1.2",pane:"style",fo:"ap:look"},{id:"1.2.3",tab:"app",parent:"1.2",pane:"style"},{id:"1.2.4",tab:"app",parent:"1.2",pane:"style",fo:"ap:comp"},
-  {id:"1.2.7",tab:"app",parent:"1.2",pane:"style",fo:"ap:panels"},{id:"1.2.8",tab:"app",parent:"1.2",pane:"style"},{id:"1.2.9",tab:"app",parent:"1.2",pane:"style",fo:"ap:fxdef"},
+  {id:"1.2.7",tab:"app",parent:"1.2",pane:"style",fo:"ap:panels"},{id:"1.2.9",tab:"app",parent:"1.2",pane:"style",fo:"ap:fxdef"},{id:"1.2.8",tab:"app",parent:"1.2",pane:"templates",fo:"ap:tpl"},
   {id:"1.2.10",tab:"app",parent:"1.2",pane:"materials",fo:"ap:mat"},{id:"1.2.5",tab:"app",parent:"1.2",pane:"effects",fo:"ap:motion"},{id:"1.2.6",tab:"app",parent:"1.2",fo:"ap:free"},
   {id:"1.3",tab:"app"},
   {id:"1.3.1",tab:"app",parent:"1.3",fo:"ap:acts"},{id:"1.3.2",tab:"app",parent:"1.3"},{id:"1.3.3",tab:"app",parent:"1.3",fo:"n:setyou"},
@@ -94,6 +94,7 @@ var ED_PLAN={
   "1.2.4":[{all:"ap:comp"}],
   "1.2.7":[{all:"ap:panels"}],
   "1.2.9":[{all:"ap:fxdef"}],
+  "1.2.8":[{all:"ap:tpl"}],
   "1.2.10":[{all:"ap:mat"}],
   "1.2.5":[{all:"ap:motion"},{ref:"D.app.cues.haptics",to:"1.4",label:"The cues: every one, its sound, its haptic and their channels",at:"ap:uicues"}],
   "1.2.6":[{all:"ap:free"}],
@@ -115,7 +116,7 @@ var ED_PLAN={
   "7.4":[{ref:"D.guidance.kinds",to:"1.3.2",label:"First pages",at:"gd:g:pages"},{part:"exp:offers"}],
   /* Performance (round L2d): the frame guard (drawn in 1.2.5's motion foldout) and Bright light's threshold (1.2.1's looks) borrowed by key */
   "9.1":[{inline:"pub:9.1"}],"9.2":[{inline:"pub:9.2"}],"9.3":[{inline:"pub:9.3"}],"9.4":[{inline:"pub:9.4"}],"9.5":[{inline:"pub:9.5"}],"9.6":[{inline:"pub:9.6"}],"9.7":[{inline:"pub:9.7"}],
-  "1.5":[{part:"pol:fx"},{part:"pol:unprompted"},{part:"pol:comfort"},{part:"s1c"},{part:"pol:net"},{part:"pol:packs"},
+  "1.5":[{part:"pol:fxmasters"},{part:"pol:fx"},{part:"pol:unprompted"},{part:"pol:comfort"},{part:"s1c"},{part:"pol:net"},{part:"pol:packs"},
     {fo:"pol:perf",t:"Performance",s:"the phone's tier, the frame guard, Bright light's threshold",parts:[{from:"ap:motion",borrow:true},{row:/^D\.app\.effectPolicy\.guard\./},
       {from:"ap:look",borrow:true},{row:"D.app.brightLight.threshold"}]}],
   "1.7":[{inline:"ap:feedback"}],

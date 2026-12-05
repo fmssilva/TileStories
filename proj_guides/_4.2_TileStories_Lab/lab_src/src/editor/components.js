@@ -33,7 +33,7 @@ function interDemo(x){var b="",o=x.o;
   if(x.id==="hotspots")b=renderEl("hotspot",{o:{pulse:"pulse"}},{},0,false);
   return '<div class="item" data-ref="i:'+x.id+'"><div class="mdemo"><div class="mhead"><div><b>'+esc(x.name)+'</b><span class="mpath">'+(x.id==="scrub"?"BUILD":"NATIVE")+'</span><small>'+esc(x.h)+'</small></div></div>'+b+'</div></div>';}
 function effectDemo(f){return '<div class="item" data-ref="f:'+f.id+'"><div class="fx"><div class="cap">'+esc(f.name)+' <small>· '+({edge:"edge",line:"line divider",light:"light",moving:"moving"})[f.grp]+'</small></div>'+effectArt(f)+'</div></div>'}
-function motionOpts(type,withFamily){var a=[];if(withFamily)a.push(["family","Family's ("+((motionById(D.blocks.family)||{}).name||"(missing)")+")"]);D.blocks.motions.forEach(function(m){if(m.type===type)a.push([m.id,m.name])});a.push(["none","None"]);return a}
+function motionOpts(type,withFamily){var a=[];if(withFamily)a.push(["family","Family's ("+((motionById(D.blocks.family)||{}).name||"(missing)")+")"]);D.app.effects.motion.forEach(function(m){if(m.type===type)a.push([m.id,m.name])});a.push(["none","None"]);return a}
 function matchQ(name){var q=ui.q.trim().toLowerCase();return !q||name.toLowerCase().indexOf(q)>=0}
 function matches(name,cat){var q=ui.q.trim().toLowerCase();return (ui.cat==="All"||cat===ui.cat)&&(!q||name.toLowerCase().indexOf(q)>=0)}
 function advice(m){if(m.type==="entrance"&&m.dur>600)return "Long for an entrance: the visitor waits "+m.dur+" ms to read. Fine for one hero moment.";if(m.type==="transition"&&m.dur>900)return "A slow turn: good for a story mode, tiring for a quick swipe.";if(m.type==="entrance"&&m.dist>80)return "A long travel: a dramatic entrance.";return ""}
@@ -59,10 +59,10 @@ function edCardV3(){var h='';
   var mb=row("Motion Family",sel("family",motionOpts("entrance",false),D.blocks.family),"The card's default entrance.")+
    row("Replay",seg("replay",["every","once"],["Every Pass","Once"],D.blocks.replay),"Every Pass: scrolling down plays an entrance, scrolling back up undoes it, down again replays. Once: it stays. One choice for the whole card (Reveal follows it).")+
    '<div class="note fixed">One hard rule: Reduce Motion shows everything whole at once and stops loops. Everything else is yours; warnings are advice.</div>';
-  Object.keys(TYPES).forEach(function(t){var inner="";D.blocks.motions.filter(function(m){return m.type===t&&matchQ(m.name)}).forEach(function(m){var u=effectUsesOf(m.id).length;
+  Object.keys(TYPES).forEach(function(t){var inner="";D.app.effects.motion.filter(function(m){return m.type===t&&matchQ(m.name)}).forEach(function(m){var u=effectUsesOf(m.id).length;
      inner+=fo("mo:"+m.id,esc(m.name)+' <span class="sub">· '+esc(motionSummary(m))+' · used '+u+'</span>',[PATH[m.id]==="imp"?"bro":PATH[m.id]==="bld"?"bld":"nat",({nat:"NATIVE",bld:"BUILD",imp:"IMPORT"})[PATH[m.id]||"bld"]],motionBody(m)+'<div class="btnrow"><button class="del" type="button" data-del="motion" data-id="'+m.id+'" '+(u?"disabled title=\"In use\"":"")+'>Delete</button></div>',9,ui.sel.layer==="motion"&&ui.sel.motion===m.id)});
     inner+='<div class="btnrow"><button class="ubtn sm" type="button" data-add="motion" data-type="'+t+'">+ New '+TYPES[t].toLowerCase()+' preset</button></div>';
-    mb+=fo("mt:"+t,TYPES[t]+' <span class="sub">· '+D.blocks.motions.filter(function(m){return m.type===t}).length+'</span>',null,inner,3)});
+    mb+=fo("mt:"+t,TYPES[t]+' <span class="sub">· '+D.app.effects.motion.filter(function(m){return m.type===t}).length+'</span>',null,inner,3)});
   mb+='<div class="tip"><b>Making a motion.</b> + New makes a named preset of a type: that covers most needs. Imported animation brings motion made elsewhere (Rive, Lottie, a video with alpha, or a Unity prefab\'s Animation) with a trigger. A new kind of movement in code is a motion type registered like an element kind.</div>';
   b+=fo("motion","Motion",["new","NEW"],mb,2);
   /* Interaction */
@@ -92,7 +92,7 @@ function edCardV3(){var h='';
     if(st&&kindOfStyle(st.id)===K.k){sb+=row("Name",kField('data-text="style" value="'+esc(st.name)+'"'),"The name rows and block layouts pick.");
       (OPTS[K.k]||[]).forEach(function(k){var dd=OPTDEF[k];if(k==="turn"&&st.o.calltap!=="flip")return;if(k==="uses"){sb+=row(dd.l,sel("style.uses",D.blocks.effects.filter(function(f){return f.grp==="edge"||f.grp==="line"}).map(function(f){return[f.id,f.name+" ("+(f.grp==="edge"?"edge":"line")+")"]}),st.o.uses),dd.h,true);return}sb+=row(dd.l,seg("o."+k,dd.v,dd.vl,st.o[k]),dd.h,true)});
       sb+=row("Entrance",sel("style.enter",motionOpts("entrance",true),st.enter),"How it comes into view.",true);
-      if(K.k==="carousel"&&st.o.layout==="one")sb+=row("Transition",sel("style.turn",motionOpts("transition",false).filter(function(x){return x[0]!=="none"}),st.turn||"t_slide"),"How one picture gives way to the next.",true);
+      if(K.k==="carousel"&&st.o.layout==="one")sb+=row("Transition",sel("style.turn",motionOpts("transition",false).filter(function(x){return x[0]!=="none"}),st.turn||"swipe"),"How one picture gives way to the next.",true);
       if(MEDIA[K.k]&&K.k!=="carousel")sb+=row("With the scroll",sel("style.scroll",motionOpts("scroll",false),st.scroll||"none"),"Parallax, a slow zoom or growing in.",true);
       var u2=styleUses(st.id);sb+='<div class="btnrow"><button class="ubtn sm" type="button" data-def="'+st.id+'"'+(st.def?" disabled":"")+'>&#9733; Make default</button><button class="ubtn sm" type="button" data-add="style">+ Add style (copy)</button><button class="del" type="button" data-del="style" data-id="'+st.id+'" '+(u2||st.def?"disabled":"")+'>Delete</button></div>';}
     inner+=fo("el:"+K.k,'<span class="foth cv '+themeClasses()+'"><span class="tin" style="display:block">'+renderEl(K.k,d,{},0,true)+'</span></span><span class="kicon'+(cat==="Media"?" m":cat==="Structure"?" s":cat==="Interactive"?" p":"")+'">'+K.ab+'</span>'+esc(K.n)+' <span class="sub">· '+sts.length+' style'+(sts.length>1?"s":"")+'</span>',null,cards+sb,9,ui.sel.layer==="style"&&ui.sel.kind===K.k)});

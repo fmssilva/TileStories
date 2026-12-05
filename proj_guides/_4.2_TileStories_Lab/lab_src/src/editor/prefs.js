@@ -1,4 +1,4 @@
-/* 0.9 Editor preferences (round E1): how the Editor behaves on this computer, never saved to the wall. One fold between the scope bar
+/* 0.10 Editor preferences (round E1; 0.9 is a retired number): how the Editor behaves on this computer, never saved to the wall. One fold between the scope bar
    (Edit as) and the tabs, beside the Phone preview, folded by default and remembered. A registry: each owner joins its preference with
    edPref(id, {label, options [[value, words]], get, set, help}) and keeps its state (kit.js: Filling an empty field, A pick in the phone's
    Settings, The other language under a word; editor/demo.js: Show each row's demo; editor/shell.js: Follow my edits; editor/accordion.js:

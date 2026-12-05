@@ -108,18 +108,15 @@ on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
 /* Sound and haptics: App › 1.4, drawn alone (edPart: the App tab never builds the card's document). Two parts: ap:uicues, every Cue
    (the one list D.app.cues.cues, round L2d: the design system's six and the others in one place) with the channels (Haptics, its
    strength, Sounds, the volume); s4h, the UI sounds and the audio mix. phone/feedback.js holds the data and the rules; 1.2.5 refers here */
-function hapName(k){var h=HAPS.filter(function(x){return x[0]===k})[0];return h?h[1]:k}
+function hapName(k){var h=fxPreset("haptic",k);return h?h.name:k}
 function sndName(k){var s=sndOpts().filter(function(x){return x[0]===k})[0];return s?s[1]:k}
 /* the cues' channels (App › 1.2.5 › Cues, the record's home: Unity's app_design.cues): Haptics and its strength, Sounds and its volume */
 function cueChannelRows(){return row("Haptics",pseg("D.app.cues.haptics",["true","false"],["On","Off"]),"Small vibrations on taps and moments. The visitor can turn them off in Settings › Sound and motion › Vibration (shown while this is On).")+
       row("Strength",pseg("D.app.cues.hapticsStrength",["soft","medium","strong"],["Soft","Medium","Strong"]),"",true)+row("Sounds",pseg("D.app.cues.sound",["true","false"],["On","Off"]),"Short UI sounds. Off by default: a visitor in a museum may have the sound on. Never with the phone on silent. The visitor can turn them off in Settings › Sound and motion › Sounds (shown while this is On): it mutes the cues, the scenes and the sound of the place, never the guide or the vibration.")+
       row("Volume",pslider("D.app.cues.volume",0,1,0.05),"",true)}
-edPart("s4h",function(){var fb=fo("snd:sounds",'UI sounds <span class="sub">· '+D.app.sound.sounds.length+' named sounds, each a look asset</span>',null,function(){
-        return D.app.sound.sounds.map(function(s,i){var n=D.app.cues.cues.filter(function(c){return c.snd===s.id}).length;
-          return fo("snd:s:"+s.id,esc(s.name)+' <span class="sub">· used by '+n+(n===1?" cue":" cues")+'</span>',null,function(){
-            return row("Volume",pslider("D.app.sound.sounds."+i+".vol",0,1,0.05),"This sound's own level, under the app's Volume. Unity: the clip's AudioSource volume.")+
-              rowRo("Its file","Lab: drawn by Web Audio · Unity: ui_"+s.id+".ogg, a look asset","One short file a sound; a sound the author replaces keeps its name, so every cue that picks it follows.")+
-              row("Try",'<button class="ubtn sm" type="button" data-trysnd="'+s.id+'">Play '+esc(s.name)+'</button>',"Plays it even with Sounds Off (the Editor's preview).")},3)}).join("")},3)+
+/* 1.5 › Sound and vibration (V7e): the app's masters, policy over every cue and effect */
+edPart("pol:fxmasters",function(){return fo("pol:fxmasters",'Sound and vibration <span class="sub">· the app\'s masters: haptics and their strength, sounds and their volume</span>',null,cueChannelRows,2)});
+edPart("s4h",function(){var fb=rowRo("UI sounds","the library's sound table (1.2.5): each named sound, its file and its volume","Their one home is the shared library under App › 1.2 Styles; a cue here picks one by its name.")+
       fo("snd:mix",'The audio mix <span class="sub">· the voice first: what ducks under it</span>',null,function(){
         return note("One rule for the whole app: while the guide speaks, everything else steps back. Unity: one AudioMixer, the guide's snapshot.")+
           edRefRow("Under the voice: the music, a scene's sounds, the sound of the place","D.guide.musicDuck","7.1","gt:voice")+
@@ -131,12 +128,12 @@ edPart("s4h",function(){var fb=fo("snd:sounds",'UI sounds <span class="sub">· '
    pattern, its sound (a draft file, or the stand-in, said), who plays it, Try. A card, a game, a screen or the mascot picks one by its name */
 edPart("ap:uicues",function(){return fo("ap:uicues",'Cues <span class="sub">· '+D.app.cues.cues.length+' named moments, each a sound and a haptic, and their channels</span>',null,function(){
   return note("Every moment the visitor makes answers in under 100 ms, seen, heard and felt. Quiet by default (Sounds below is Off until a wall turns it on); the phone on silent, or the visitor's Sounds and Vibration Off, keeps them quiet; Reduce Motion keeps them. A card's events pick theirs in Detail Card › 4.1 › Sound. Unity: UiCueService (AudioSource.PlayOneShot, ui_&lt;id&gt;.ogg) and the native haptics plugin (iOS UIImpactFeedbackGenerator, Android VibrationEffect); the record app/sound.json's cues.")+
-    cueChannelRows()+
+    edRefRow("The channels: Haptics, Strength, Sounds, Volume","D.app.cues.sound","1.5","pol:fxmasters")+
     D.app.cues.cues.map(function(ev,i){var q="D.app.cues.cues."+i+".";
       return fo("cue:"+ev.id,esc(ev.ev.split(":")[0])+' <span class="sub">· '+(ev.on===false?"Off":esc(hapName(ev.hap))+" · "+esc(sndName(ev.snd)))+'</span>',null,function(){
         return row("On",pseg(q+"on",["true","false"],["On","Off"]),"Off: this moment stays quiet and still (no sound, no haptic).")+
           row("Volume",pslider(q+"vol",0,1,0.05),"Its own level, under the app's Volume (above).",true)+
-          row("Haptic",psel(q+"hap",HAPS),"The vibration, in ms on and off: "+hapPattern(ev.hap)+". The Lab buzzes on Android Chrome and rings the phone where it would.")+
+          row("Haptic",psel(q+"hap",hapOpts()),"The vibration, in ms on and off: "+hapPattern(ev.hap)+". The Lab buzzes on Android Chrome and rings the phone where it would.")+
           row("Sound",psel(q+"snd",sndOpts()),"Now from "+sndFrom(ev.snd)+".")+
           rowRo("Played by",cuePlayedBy(ev.id),"The events that play it.")+
           row("Try",'<button class="del" type="button" data-try="'+ev.id+'">Try</button>',"Plays the cue as the visitor gets it (the channels and the visitor's switches apply).")},3)}).join("")},1)});

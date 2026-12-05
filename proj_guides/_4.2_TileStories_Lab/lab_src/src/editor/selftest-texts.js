@@ -39,8 +39,10 @@ function stwActIn(T,a,res){var tab=T.tab,before=stwBefore(T),state=stateJson(),l
    shown only by a behaviour, a part the Lab does not draw, a term no card text links. Such a field is judged on the signature's four
    views alone (sigViews: "changes the phone" when they differ, else this): its whole signature (every extra screen, each one restyling
    the page) could only move it between two results that are both fine. Every other field (a word the card must show) keeps the whole
-   signature, so a NO EFFECT is still found. This halves the texts' walk (the guide's and the Texts check's lines are mostly tour lines) */
-function stwSoft(a,k){if(k&&/^s7/.test(TXOWN[k])&&!TX_EXPECT[k])return"behaviour (shown during the tour)";if(k&&TX_DOM[k])return"behaviour ("+TX_DOM[k]+")";
+   signature, so a NO EFFECT is still found. This halves the texts' walk (the guide's and the Texts check's lines are mostly tour lines). The Phone preview's
+   words (s0bar) in another language than English are Editor chrome: the preview speaks English only (round E1) */
+function stwSoft(a,k){if(k&&TXOWN[k]==="s0bar"&&a.lang&&a.lang!==PV_LANG)return"Editor chrome (the Phone preview is English only)";
+  if(k&&/^s7/.test(TXOWN[k])&&!TX_EXPECT[k])return"behaviour (shown during the tour)";if(k&&TX_DOM[k])return"behaviour ("+TX_DOM[k]+")";
   if(k&&!TX_EXPECT[k])return"elsewhere (its part is not drawn on the Lab's card)";if(/^loc:(gstep|gmore|gafter|gask|teq|quiz|guess|find):/.test(a.key))return"behaviour (shown during the tour)";
   if(/^(term:|loc:term:)/.test(a.key)&&!termUses(byId(D.wall.terms,a.key.replace(/^loc:/,"").split(":")[1].split("|")[0])||{words:""}).n)return"elsewhere (no card text links this term)";return""}
 /* in one go (the Editor's Run the self-test, the checks' probes) */

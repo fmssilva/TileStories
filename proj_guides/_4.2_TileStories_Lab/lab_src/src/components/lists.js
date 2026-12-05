@@ -10,8 +10,7 @@ var KIT_LIST={remove:T("Remove from my list","Tirar da minha lista"),tours:T("To
 /* ----- List and row ----- */
 /* round L1c: the entrance a list's rows or a choice's options take when the surface appears (the host's enter: true), one after another
    (--ts-stagger): Rise · Alternate sides · Fade · None. A design cell: Playful's cards come from alternating sides */
-var COMP_ENTER={key:"enter",label:"Entrance",values:["rise","side","fade","none"],labels:["Rise","Alternate sides","Fade","None"],def:{glass:"rise",balloons:"rise"},varies:"design",
-  help:"How the rows enter when their surface appears (the card opening, a page): one after another, --ts-stagger apart (at most 6). Rise: up from below. Alternate sides: from the left, then the right. Fade. None. Reduce Motion: a 0.2 s fade. A redraw never replays it."};
+var COMP_ENTER=fxPickOption("enter","enter_list","Entrance","How the rows enter when their surface appears (the card opening, a page): one after another, --ts-stagger apart (at most 6). From the style: its List entry (Glass Rise, Balloons Alternate sides). Reduce Motion: a 0.2 s fade. A redraw never replays it.");
 componentDef("list",{name:"List and row",family:"lists",cls:"ts-list",parts:["ts-row"],unity:"ListRowView (CompactRowView lifted into Components/; result-row, nav-contents__row folded in)",
   options:[COMP_ENTER,{key:"dividers",label:"Dividers",values:["inset","full","none"],labels:["Inset","Full width","None"],def:"inset",
     help:"The line between two rows. Inset: under the words only (the leading part stands free). Full width: across the row. None: the rows' spacing alone."}],
@@ -22,7 +21,7 @@ componentDef("list",{name:"List and row",family:"lists",cls:"ts-list",parts:["ts
   // role "grid" (round P10.7b: search's suggestions, the APG grid combobox): each row a row, its words a gridcell (r.cell its id, the
   // field's aria-activedescendant), a trailing control the host's second cell (the ♥)
   html:function(p){var grid=p.role==="grid"||p.role==="rowgroup",rr=p.role==="menu"?"menuitem":grid?"row":"listitem";return'<div class="'+compCls("list",[],p)+'" role="'+(p.role||"list")+'"'+(p.label?' aria-label="'+esc(p.label)+'"':"")+(p.attrs||"")+'>'+p.rows.map(function(r,i){var tg=r.button?"button":"div";var lead=r.lead||{},tr=r.trail||{},tick='<span class="ts-row__tick'+(r.read?" ts-row__tick--read":"")+'">'+(r.read?uiIcon("check"):"")+'</span>';
-      var en=p.enter?compOpt("list","enter"):"";
+      var en=p.enter?fxEnterCls("list","enter","enter_list"):"";
       return'<'+tg+(r.button?' type="button"':"")+' role="'+rr+'" class="ts-row'+(en&&en!=="none"?" "+uiEnterCls(en,i):"")+(r.line||lead.pic||lead.crop?" ts-row--two":"")+(r.indent?" ts-row--indent":"")+(r.button?" ts-row--button":"")+(r.chosen?" ts-row--chosen":"")+(r.state?" ts-row--"+r.state:"")+(r.destructive?" ts-row--destructive":"")+(r.hook?" "+r.hook:"")+'"'+(r.button&&r.chosen!=null?' aria-pressed="'+!!r.chosen+'"':"")+(r.button&&r.state==="disabled"?" disabled":"")+(en&&en!=="none"?' style="--i:'+Math.min(i,6)+'"':"")+(r.attrs||"")+'>'+(r.tick==="start"?tick:"")+
         (lead.icon?'<span class="ts-row__tile">'+uiIcon(lead.icon)+'</span>':lead.dot?'<span class="ts-row__dot"></span>':lead.pic?'<span class="ts-row__pic" style="background-image:url('+lead.pic+')"></span>':lead.crop?'<span class="ts-row__pic" style="'+lead.crop+'"></span>':"")+
         '<span class="ts-row__main"><span class="ts-row__text"'+(grid?' role="gridcell"'+(r.cell?' id="'+esc(r.cell)+'"':""):"")+'><b>'+(r.titleHtml!=null?r.titleHtml:esc(r.title))+'</b>'+(r.line?'<small>'+(r.lineIcon?uiIcon(r.lineIcon):"")+esc(r.line)+'</small>':"")+'</span>'+

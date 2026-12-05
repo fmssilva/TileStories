@@ -47,7 +47,7 @@ var OPTDEF={
 
 /* ---------- motion ---------- */
 var TYPES={entrance:"Entrance",transition:"Transition",scroll:"With the scroll",emphasis:"Emphasis",imported:"Imported animation"};
-var PATH={rise:"nat",slide:"nat",pop:"nat",fade:"nat",tilt:"nat",wipe:"nat",words:"nat",letters:"nat",t_slide:"nat",t_cube:"bld",t_deck:"nat",t_flip:"bld",t_fade:"nat",t_zoom:"nat",
+var PATH={rise:"nat",slide:"nat",slide_in:"nat",pop:"nat",fade:"nat",tilt:"nat",wipe:"nat",words:"nat",letters:"nat",swipe:"nat",cube:"bld",card_deck:"nat",flip:"bld",cross_fade:"nat",zoom_through:"nat",
  parallax:"nat",zoom:"nat",scalein:"nat",shine:"nat",pulse:"nat",float:"nat",im_tile:"imp",im_ship:"imp",im_dust:"imp",im_door:"nat"};
 var GONE="Became block layouts: Rich Text, Pull Quote, Process Steps, Fun Fact, Person. Merged: Story Chapters into Story, Zoom Image into Gallery, Show On Wall into the Locate Button, Swatches into an element. (Developer, 2026-10-31.)";
 var GROUPS=["about","stories","media","listen","play","visit"];
@@ -60,7 +60,7 @@ var FIELDS={title:[["text","ltext","Text"]],eyebrow:[["text","ltext","Text"]],he
 function styleById(id){for(var k in D.blocks.styles){var a=D.blocks.styles[k];for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i]}return null}
 function kindOfStyle(id){for(var k in D.blocks.styles){if(D.blocks.styles[k].some(function(s){return s.id===id}))return k}return null}
 function defStyle(kind){var a=D.blocks.styles[kind]||[];for(var i=0;i<a.length;i++)if(a[i].def)return a[i];return a[0]}
-function motionById(id){return byId(D.blocks.motions,id)} function effectById(id){return byId(D.blocks.effects,id)} function patternById(id){return byId(D.blocks.patterns,id)} function interById(id){return byId(D.blocks.inter,id)}
+function motionById(id){return byId(D.app.effects.motion,id)} function effectById(id){return byId(D.blocks.effects,id)} function patternById(id){return byId(D.blocks.patterns,id)} function interById(id){return byId(D.blocks.inter,id)}
 function styleUses(id){var n=0;D.blocks.patterns.forEach(function(p){p.rows.forEach(function(r){if(r.style===id)n++})});D.poi.story.forEach(function(r){if(!r.pattern&&(r.style===id||(!r.style&&defStyle(r.kind).id===id)))n++});return n}
 function patternUses(id){return D.poi.story.filter(function(r){return r.pattern===id}).length+D.poi.card.filter(function(b){return b.pattern===id}).length}
 /* ----- demo content of each element: what it shows in the Editor's previews and the demo card (never in the app) ----- */

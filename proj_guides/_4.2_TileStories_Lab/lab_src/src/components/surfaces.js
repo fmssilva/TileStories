@@ -18,7 +18,7 @@ var KIT_SURF={relig:T("Religious · lost in 1755","Religioso · perdido em 1755"
 componentDef("panel",{name:"Panel",family:"surfaces",cls:"ts-panel",unity:"PanelView (new): glass is the dense tint until the camera-blur shader exists (_4.1.7 §3.2)",
   /* call 28 G36: one option for the dark panels' light, picked per use: the uses that take it (lit: the guide's panel and teleprompter,
      guide/panel-look.js) show the option; every other panel is None */
-  options:[{key:"light",label:"Dark panels' light",values:["none","aurora"],labels:["None","Aurora"],def:"aurora",pick:function(p,v){return p.lit?v:"none"},
+  options:[fxPickOption("enter","enter_panel","Entrance"),{key:"light",label:"Dark panels' light",values:["none","aurora"],labels:["None","Aurora"],def:"aurora",pick:function(p,v){return p.lit?v:"none"},
     help:"The light on the guide's panels when the app is dark: its panel (the Mini, the open panel) and its teleprompter, the uses that take this option. Aurora (the default): a slow coloured light drifting behind the words, its two lights capped so the words keep 7:1 (call 15 B27 / B28). None: the panel alone. Every other panel (the tour end, a term's popup, Ask about the view, a lost card) is always None. Off in light mode, where it would only tint."},
     {key:"popup",label:"Popup material",source:"materials",wears:["solid","glass","ink"],def:"solid",
       help:"The popup: a panel anchored to the part it explains (a term's definition, F15), as one of 1.2.10's materials: Solid (the default), Glass or Ink. A use that names its own material keeps it. + New… opens Materials."},
@@ -64,7 +64,7 @@ componentDef("card",{name:"Card",family:"surfaces",cls:"ts-card",home:{node:"2.7
 /* ----- Sheet and grabber ----- */
 var SHEET_STOPS=["peek","half","full"];
 componentDef("sheet",{name:"Sheet and grabber",family:"surfaces",cls:"ts-sheet",unity:"SheetView (host-free, in Components/; PoiCardSheetView uses it); SheetStopRule's stops",
-  options:[{key:"grabber",label:"Grabber",values:["on","off"],labels:["On","Off"],def:"on",help:"The handle on the sheet's top (36 x 5 pt in a 48 pt target, call 15 E4); a tap moves it one stop. Off: the sheet moves by its own controls."},
+  options:[fxPickOption("enter","enter_panel","Entrance"),{key:"grabber",label:"Grabber",values:["on","off"],labels:["On","Off"],def:"on",help:"The handle on the sheet's top (36 x 5 pt in a 48 pt target, call 15 E4); a tap moves it one stop. Off: the sheet moves by its own controls."},
     {key:"opensAt",label:"Opens at",values:["peek","half","full"],labels:["Peek","Half","Full"],def:"half",help:"The stop a sheet opens at: Peek (its title row), Half, Full (the scrim behind it)."},
     compMaterialOption(["solid","glass"],"solid","What a sheet wears: Solid, the card's ground (the default), or Glass.")],
   /* V7b: its states: its rows, loading (the skeleton), empty, error (Try again); drawn in a small screen each */
@@ -114,7 +114,7 @@ componentDef("topBar",{name:"Top bar",family:"surfaces",cls:"ts-topbar",unity:"P
 
 /* ----- Dialog ----- */
 componentDef("dialog",{name:"Dialog",family:"surfaces",cls:"ts-dialog",unity:"DialogView (new) on the overlay layer (CardMenuOverlay's scrim and panel)",
-  options:[{key:"actions",label:"Actions",values:["side","stacked"],labels:["Side by side","Stacked"],def:"side",help:"Its one or two buttons: side by side at the end, or stacked full width (long words, text L)."},
+  options:[fxPickOption("enter","enter_panel","Entrance"),{key:"actions",label:"Actions",values:["side","stacked"],labels:["Side by side","Stacked"],def:"side",help:"Its one or two buttons: side by side at the end, or stacked full width (long words, text L)."},
     /* V7b, the chain: a panel picks configured components and a material */
     {key:"main",label:"Main button",source:"configured:button",def:"main",help:"The button its main action is drawn with (the last one: Keep going): one of 1.2.4's configured buttons (Primary by default). A Warning or Destructive dialog draws it in its own kind. + New… makes a named copy of the one picked and opens it in 1.2.4."},
     {key:"other",label:"Other button",source:"configured:button",def:"text",help:"The button its other action is drawn with (Stop, Cancel): one of 1.2.4's configured buttons (Text by default). + New… makes a named copy and opens it."},

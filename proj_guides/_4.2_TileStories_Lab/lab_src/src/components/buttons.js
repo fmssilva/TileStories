@@ -20,6 +20,7 @@ var COMP_LIP={key:"lip",label:"Lip",values:["under","downright","none"],labels:[
 componentDef("button",{name:"Button",family:"buttons",cls:"ts-btn",unity:"ButtonView (new): a Button + ts-btn--<kind>--<size>; .card-pill folded in",
   options:[{key:"shape",label:"Shape",values:["pill","rounded"],labels:["Pill","Rounded"],def:"pill",
     help:"The corners of every button. Pill: half the height (Unity's --ts-pill-radius 24). Rounded: the theme's medium radius, which follows the wall's Roundness. Playful draws its own frame either way."},COMP_LIP,
+    fxPickOption("press","press","Press motion"),fxPickOption("pressSound","tap_sound","Press sound"),fxPickOption("pressHaptic","press_haptic","Press haptic"),fxPickOption("enter","enter_content","Entrance"),
     compMaterialOption(["glass","solid"],{glass:"glass",balloons:"solid"},"What a Secondary, Quiet, Outline or Text button wears in the app chrome (over the camera): Glass, the light glass of every piece over the camera; Solid, the action buttons' opaque ground. Primary, Success, Warning and Destructive keep their fill there."),
     {key:"type",label:"Label type",source:"type",roles:["label","chip","caption"],def:"label",
      help:"The type role of a medium button's words, from 1.2.3 Type: Label (16 bold, the default), Chip (15) or Caption (14). Small and large buttons keep their size's. + New… opens Type."}],
@@ -33,7 +34,7 @@ componentDef("button",{name:"Button",family:"buttons",cls:"ts-btn",unity:"Button
   // p: {label, kind, size, icon, width, state, over, kit, act (the host's hook: data-act), attrs (the host's data hooks), hook (its class names),
   //    after (the host's live child inside it: a countdown bar)}
   html:function(p){var st=p.state||"",kind=st==="done"?"done":p.kind||"main";
-    return'<button type="button" class="'+compCls("button",[kind,p.size&&p.size!=="m"?p.size:"",p.width==="full"?"full":"",st&&st!=="done"?st:"",p.over?"over-media":"",p.role?"role":"",p.role?"role-"+p.role:"",p.context==="chrome"?"chrome":""],Object.assign({},p,{kind:kind}))+'"'+(st==="disabled"?" disabled":"")+(st==="loading"?' aria-busy="true"':"")+(p.kit?' data-kit="button:'+p.kit+'"':"")+(p.act?' data-act="'+p.act+'"':"")+(p.attrs||"")+'>'+
+    return'<button type="button" class="'+compCls("button",[kind,p.size&&p.size!=="m"?p.size:"",p.width==="full"?"full":"",st&&st!=="done"?st:"",p.over?"over-media":"",p.role?"role":"",p.role?"role-"+p.role:"",p.context==="chrome"?"chrome":""],Object.assign({},p,{kind:kind}))+" "+fxPressCls("button")+'"'+(st==="disabled"?" disabled":"")+(st==="loading"?' aria-busy="true"':"")+(p.kit?' data-kit="button:'+p.kit+'"':"")+(p.act?' data-act="'+p.act+'"':"")+(p.attrs||"")+'>'+
       (st==="done"?'<span class="ts-btn__mark">'+uiIcon("check")+'</span>':st==="loading"?'<span class="ts-state__spin ts-state__spin--s" aria-hidden="true"></span>':p.icon?uiIcon(p.icon):"")+'<span>'+esc(p.label)+'</span>'+(p.after||"")+'</button>'},
   kit:function(){var b=function(p){return compHtml("button",p)},o=L(KIT_BTN.open);
     return kitRow("Main · one per view",kitState(b({label:o}),"Normal")+kitState(b({label:o,state:"pressed"}),"Pressed")+kitState(b({label:o,state:"disabled"}),"Disabled")+kitState(b({label:o,state:"focus"}),"Focused")+kitState(b({label:L(KIT_BTN.then),kind:"tonal",state:"open"}),"Open"))+

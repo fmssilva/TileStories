@@ -42,6 +42,9 @@ CUES = {
     'reward': lambda: tone(0.7, [(0, 1047, 0.7, 0.18, 'sine'), (0.08, 1319, 0.7, 0.2, 'sine'), (0.16, 1568, 0.8, 0.3, 'sine')]),
     'hmm': lambda: tone(0.26, [(0, 330, 0.8, 0.12, 'sine'), (0.1, 262, 0.7, 0.12, 'sine')]),
     'page': lambda: tone(0.18, [(0, 1800, 0.12, 0.03, 'sine')], noise=0.9, seed=7),
+    # V7e, Balloons' drafts: Pop (a round bubble pop: a quick falling blip) and Boop (a soft low two-note bump)
+    'pop': lambda: tone(0.09, [(0, 900, 0.8, 0.02, 'sine'), (0.008, 600, 0.6, 0.025, 'sine')], noise=0.15, seed=11),
+    'boop': lambda: tone(0.22, [(0, 392, 0.7, 0.06, 'sine'), (0.07, 523, 0.6, 0.08, 'sine')]),
 }
 
 

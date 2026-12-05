@@ -10,7 +10,7 @@ var KIT_SPEEDS=[1,1.25,1.5,0.75];
 
 /* ----- Chip: 32 pt in a 48 pt target, 15 pt words ----- */
 componentDef("chip",{name:"Chip",family:"chips",cls:"ts-chip",unity:"ChipView (new): a Toggle (filter) or a Button (suggestion); facet-chip and card-audio__chip folded in",
-  options:[{key:"selected",label:"Selected",values:["tint","fill"],labels:["Tint","Fill"],def:{glass:"tint",balloons:"fill"},varies:"design",
+  options:[fxPickOption("press","press","Press motion"),{key:"selected",label:"Selected",values:["tint","fill"],labels:["Tint","Fill"],def:{glass:"tint",balloons:"fill"},varies:"design",
      help:"How a selected filter chip shows it. Tint: an accent wash and ring (quiet: the main button stays the one accent fill in view, rule D5). Fill: the accent fill. Always bold too, never colour alone. A look may pick its own (Playful: Fill)."},
     {key:"check",label:"✓ when selected",values:["on","off"],labels:["On","Off"],def:"on",help:"A ✓ before the words of a selected filter chip: the state told by a shape as well as a colour."}],
   /* V7b: an input chip (a pick the visitor made, its ✕ takes it away) and the Warning and Error tones; a suggestion acts, never selected */

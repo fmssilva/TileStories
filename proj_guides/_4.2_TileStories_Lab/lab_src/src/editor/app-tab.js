@@ -170,9 +170,9 @@ function edApp(){var h="",grp=function(t,s){return'<div class="sub2 gth">'+t+(s?
       row("Bright light from",pslider("D.app.brightLight.threshold",0.5,1,0.05),"The camera frame's mean brightness (0-1) at which Bright light turns on: 0.8 by default, a sunlit wall of pale tiles. Try it with Ask Azu's console › Camera light.",true)+
       grp("Balloon","the drawn pieces: the line, the lip, the shine, the corners; the frames and the fun touches (Materials › Balloon)")+appBalloonRows()+
       grp("Accessibility")+appKnobRow("focus","Focus ring")},1);
-  h+=fo("ap:fxdef",'Effect defaults <span class="sub">· the effect each role plays in this style unless it names its own (V7e: entrance, press, exit, sound, haptic)</span>',["new","NEW"],function(){
-    return appKnobRow("motion","Motion level")+note("V7e: the style's default effect per role (entrance, press, exit, sound, haptic) from the Effects library.")},1);
-  h+=fo("ap:motion",'Effects <span class="sub">· the shared library: the enter and exit presets, and what Reduce Motion keeps</span>',["new","NEW"],appMotionRows,1);
+  h+=fo("ap:fxdef",'Effect defaults <span class="sub">· the effect each role plays in this style unless a part picks its own: 9 motions, 3 sounds, 2 haptics</span>',["new","NEW"],fxDefaultRows,1);
+  h+=fo("ap:motion",'Effects <span class="sub">· the shared library: motion, sound and haptic presets, each style\'s defaults from it</span>',["new","NEW"],fxLibraryRows,1);
+  h+=fo("ap:tpl",'Page templates <span class="sub">· six skeletons: their zones and effects; a page picks one</span>',["new","NEW"],tplRows,1);
   h+=fo("ap:fonts",'Fonts <span class="sub">· the faces of the UI and the marker labels: one library (Unity\'s FontKeyLibrary)</span>',["new","NEW"],appFonts,1);
   h+=fo("ap:type",'Type <span class="sub">· the text steps and the type roles</span>',null,appTypeRows,1);
   h+=fo("ap:frames",'Shapes and frames <span class="sub">· the content motif, the drawn frame and its tail</span>',null,appShapeRows,1);
@@ -195,7 +195,7 @@ function appStyleShown(){return ui.stylesTab&&!appThemeUsing(ui.stylesTab)&&them
 edList("app:styles",function(){var cur=appStyleShown(),pane=ui.stylesPane,s=themeStyle(cur),used=appThemeUsing(cur),mode=profileDims(scopeBarProfile()).mode;
   return{pane:pane,
     tabs:[themeStyles().map(function(o){var th=appThemeUsing(o.key);return{id:"style:"+o.key,label:o.name,on:pane==="style"&&o.key===cur,tip:th?"Used by the "+scopeOptName("theme",th)+" Theme: its tab moves the scope bar to it":"No Theme uses it: read only"}}).concat([{id:"style:new",label:"+ New style",tip:"A new style, a copy of one you pick: its name, its palette, its own options"}]),
-      [{id:"pane:materials",label:"Materials",on:pane==="materials"},{id:"pane:effects",label:"Effects",on:pane==="effects"}]],
+      [{id:"pane:materials",label:"Materials",on:pane==="materials"},{id:"pane:effects",label:"Effects",on:pane==="effects"},{id:"pane:templates",label:"Templates",on:pane==="templates"}]],
     ro:pane==="style"&&!used,roHtml:pane==="style"&&!used&&s?appStyleOwnRows(s):"",
     head:pane!=="style"?"":'<div class="edtabs__mode">'+segOf(["light","dark"].map(function(m){return{attrs:'data-edmode="'+m+'"',label:m==="light"?"Light":"Dark",on:mode===m}}),"pseg")+
       '<span class="sub">'+(used?esc(s.name)+" as the "+esc(scopeOptName("theme",used))+" Theme draws it: each row edits the cell of that Theme and this mode":"No Theme uses "+esc(s?s.name:cur)+": pick it in 1.1 Profiles › Themes to edit and preview it")+'</span></div>'}});
@@ -384,6 +384,8 @@ function appCompRows(id,users){var sp=COMPONENTS[id];
       /* a pick (V7b, the chain): a dropdown of the items configured one level down, the ones that cannot be picked greyed with why, then + New… */
       ctrl=op.source?psel(path,compOptChoices(id,op).map(function(c){return[c[0],c[1]+(c[2]?" · "+c[2]:""),!!c[2]]}).concat([["__new","+ New…"]])):
         op.values.length>4?psel(path,op.values.map(function(v,i){return[v,op.labels[i]]})):pseg(path,op.values,op.labels);
+    /* an effect pick set on the part (V7e): "set here ↺" puts it back to the style's */
+    if(/^effect:/.test(op.source||"")&&pvBar(path)!=="style")ctrl+=' <button type="button" class="ubtn sm" data-set="@'+path+'" data-v="style" title="Back to the style\'s">set here ↺</button>';
     return row(op.label,ctrl,op.help+(op.varies?" Varies by style and mode (EDITOR_INDEX §1.4): each keeps its own value; this row edits the profile bar's.":""))}).join("")+compUsedRows(id,users||{})+
     /* a part with no app-wide option: its uses' settings are edited where they are used (the card's on Detail Card, the action bar's on
        1.3.4); here, a reference row to each (round L2: home may list several users) */
@@ -442,6 +444,7 @@ on("setOpt.answer",function(key,v){if(v!=="__new")return;var m=/^@D\.app\.compon
   var c=/^configured:(\w+)$/.exec(op.source),path=key.slice(1);
   if(c){var nk=appCfgAdd(c[1],pvBar(path));scopeSet(path,nk,{at:scopeBarAt()});renderPhone(true);appOpenLevel("style","1.2.4",["ap:comp","ap:c:"+c[1],"ap:cfg:"+c[1],"ap:cfg:"+c[1]+":"+nk]);return true}
   if(op.source==="materials"){appOpenLevel("materials","1.2.10",["ap:mat"]);return true}
+  var fx=/^effect:(\w+)$/.exec(op.source);if(fx){var ch=fxRole(fx[1])[2],u=edUndoOpen(false),nk=fxNew(ch,fxResolve(fx[1],pvBar(path)));scopeSet(path,nk,{at:scopeBarAt()});edUndoClose(u);renderPhone(true);appOpenLevel("effects","1.2.5",["ap:motion","fx:"+ch]);return true}
   appOpenLevel("style","1.2.3",["ap:type"]);return true});
 ed.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-cfgadd],[data-cfgdel]");if(!a)return;e.preventDefault();e.stopPropagation();var u=edUndoOpen(false,a);
   if(a.dataset.cfgadd){var id=a.dataset.cfgadd,nk=appCfgAdd(id,compConfigured(id)[0].key);ui.op["ap:cfg:"+id]=true;ui.op["ap:cfg:"+id+":"+nk]=true}
@@ -461,18 +464,6 @@ function appComponents(panels){return note("The app's UI kit: W's App design on 
 COMP_ORDER.forEach(function(id){FOCUS["ap:c:"+id]=[compSpecView(id),'.ts-kit__comp[data-comp="'+id+'"]',"full"]});
 rowDemos(function(key){var m=/^D\.app\.components\.(\w+)\./.exec(key);if(m&&COMPONENTS[m[1]]){var s='.ts-kit__comp[data-comp="'+m[1]+'"]';return{view:compSpecView(m[1]),wait:0,scroll:s,ring:s}}});
 
-/* ----- Under Reduce Motion (services/motion.js, merge plan call 13): what a transition does for a visitor with Reduce Motion (the
-   visitor's, the phone's, or the level Reduced). Fades: a 0.2 s dissolve (the default: Apple's guidance swaps slides and zooms for
-   dissolves); Cuts: at once (Unity's About.uss and CardPagerView today). The theme's duration tokens follow it ----- */
-function appMotionRows(){var m=motionNow();
-  return note("The shared enter and exit presets: every surface that enters names one (On tap, a notice, a bubble, a list), on the motion tokens of 1.2.2; Calm keeps them with no overshoot, Reduced makes each a 0.2 s fade, Still shows at once. Fixed values of the design system: change a token, never a preset's own number.")+
-    MOTION_PRESETS.map(function(x){return rowRo((x.key==="exit"?"Exit · ":"Entrance · ")+x.name.replace(/^Exit /,""),x.from+" · "+x.dur+" · "+x.ease,"Used by: "+x.uses+". Calm: the same with no overshoot; Reduced: a 0.2 s fade; Still: shown at once. Unity: UiMotion."+(x.key==="exit"?"Exit":"Enter")+"(el, "+x.key+") (EnterExitPresetRule).")}).join("")+
-    row("Under Reduce Motion, a transition",pseg("D.app.motion.reduced",["fade","cut"],["Fades","Cuts"]),"What a page opening, a carousel's turn, the dock's morph and an entrance do when Reduce Motion is on (the visitor's, the phone's, or Motion level Reduced). Fades: a 0.2 s dissolve, nothing travels (the default). Cuts: at once, no dissolve. A loop stops and a scroll jumps either way.")+
-    note("Now on the phone: "+esc(APP_OPT_LABEL[motionLevelOf(m)])+(m.why?" ("+esc(m.why)+")":"")+". The profile bar's Motion and the preview bar's Phone motion preview the visitor's and the phone's.")+
-    /* round L2b: the frame guard (core/effects.js frameGuardStep; Unity EffectDirector, M3): the effects' live budget; placed on 1.5 › Performance by the tree */
-    row("Frame budget (ms)",pslider("D.app.effectPolicy.guard.budget_ms",16,50,1),"The longest a frame may take (33 ms: 30 frames a second). Over it for the time below, the loops in view drop one form, the least important first: Wall Life, then the markers' effects, then an opened panel's idle; Full becomes Calm, Calm becomes still. The Thursday device sessions set the real values; the Lab feeds it the console's fake frame time only (Ask the guide › ds_frameguard).")+
-    row("Over the budget for (s)",pslider("D.app.effectPolicy.guard.over_s",1,5,0.5),"How long the frames must stay over the budget before a loop steps down (2 s); each further stretch steps down the next.",true)+
-    row("Back after (s)",pslider("D.app.effectPolicy.guard.back_s",5,20,1),"How long the frames must stay under the budget before every loop comes back to its own form (10 s).",true)}
 /* ----- Settings (W's App › Settings and You; merge plan §5 calls 4 and 12; call 75 d, edit in place): which choices the visitor's Settings
    offers. Each switch sits inside the element it offers (its home: [key, its label there, its help, the Settings group's ring, the node,
    the foldout]): the guide's voice, speed, captions, music and mascot in Guide › 7.1 ("Visitor may change it"), Haptics and sounds in

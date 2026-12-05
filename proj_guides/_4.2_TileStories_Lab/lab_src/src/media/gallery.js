@@ -35,8 +35,8 @@ function carouselStill(st,c){var o=st.o,ci=c.imgs||D.poi.galleryImgs,arch=o.fram
 function galleryCapHtml(ref){var r=mediaRec(ref),cap=r&&r.caption?L(r.caption):"";return'<p class="ts-media__caption ts-gallery__cap" data-gcap="'+esc(ref||"")+'">'+(cap?esc(cap)+(mediaCredit(r)?' <small>'+esc(mediaCredit(r))+'</small>':""):"")+'</p>'}
 /* One at a time, live: the frame the turn plays in (card/motion.js initTransitions fills it), the counter on each frame, and Previous / Next,
    the shared Icon button (outline, on the card's panel: no button of the block's own, P6.6), under it (phone/shell.js turns on data-turn) */
-function galleryOne(st,ci){var tm=effectResolve({look:st.turn||"t_slide"});   /* the deck's stacked cards are the look's layout, not a played value */
-  return'<div class="trv'+(tm&&tm.style==="deck"?" deck":"")+'" data-trv="'+(tm?tm.id:"t_slide")+'" data-imgs="'+ci.join(",")+'" data-swipe="1"></div><div class="ts-gallery__turn">'+compHtml("iconButton",{icon:"back",kind:"outline",aria:TXT("carousel_prev"),attrs:' data-turn="-1"'})+compHtml("iconButton",{icon:"chev",kind:"outline",aria:TXT("carousel_next"),attrs:' data-turn="1"'})+'</div>'}
+function galleryOne(st,ci){var tm=effectResolve({look:st.turn||"swipe"});   /* the deck's stacked cards are the look's layout, not a played value */
+  return'<div class="trv'+(tm&&tm.style==="deck"?" deck":"")+'" data-trv="'+(tm?tm.id:"swipe")+'" data-imgs="'+ci.join(",")+'" data-swipe="1"></div><div class="ts-gallery__turn">'+compHtml("iconButton",{icon:"back",kind:"outline",aria:TXT("carousel_prev"),attrs:' data-turn="-1"'})+compHtml("iconButton",{icon:"chev",kind:"outline",aria:TXT("carousel_next"),attrs:' data-turn="1"'})+'</div>'}
 /* the Peek strip's dots follow its scroll (M1): the lit dot is the frame nearest the strip's inset (its scroll padding) */
 function galleryDotsFollow(c){if(!c.classList||!c.classList.contains("el-car"))return;var m=c.parentNode&&c.parentNode.querySelector(":scope > .cmarks:not(.n)")||{querySelectorAll:function(){return[]}};
   var x0=c.getBoundingClientRect().left+(parseFloat(getComputedStyle(c).scrollPaddingInlineStart)||0),best=0,bd=Infinity;[].forEach.call(c.children,function(f,i){var d=Math.abs(f.getBoundingClientRect().left-x0);if(d<bd){bd=d;best=i}});
@@ -86,7 +86,7 @@ ph.addEventListener("pointerdown",function(e){var v=e.target.closest&&e.target.c
     if(n&&Math.abs(dx)>=GALLERY_SWIPE&&Math.abs(dx)>Math.abs(dy)){ui.viewerSwiped=true;ui.viewerAt=(ui.viewerAt+(dx<0?1:-1)+n)%n;feedback("slide");renderPhone(false);setTimeout(function(){ui.viewerSwiped=false},0)}};
   document.addEventListener("pointerup",up,true)},true);
 /* ----- the Gallery page and its pictures in the Editor ----- */
-function galleryScreen(){emitLatestFirst("galleryScreen.before");return pipe("galleryScreen.html",topbar(esc(L(secById("media").name))+" &#8250; <b>"+TXH("gallery_name")+"</b>")+'<div class="pg"><div class="blk">'+galleryOrder(D.poi.galleryImgs,galleryPageOrder()).map(function(g,i){return renderEl("picture",defStyle("picture"),{img:g,cap:T("Picture "+(i+1),"Imagem "+(i+1))},i)}).join("")+'</div></div>')}
+function galleryScreen(){emitLatestFirst("galleryScreen.before");return pipe("galleryScreen.html",tplHtml("gallery",esc(L(secById("media").name))+" &#8250; <b>"+TXH("gallery_name")+"</b>")+'<div class="blk">'+galleryOrder(D.poi.galleryImgs,galleryPageOrder()).map(function(g,i){return renderEl("picture",defStyle("picture"),{img:g,cap:T("Picture "+(i+1),"Imagem "+(i+1))},i)}).join("")+'</div></div>')}
 ed.addEventListener("click",function(e){var g=e.target.closest("[data-gal]");if(!g)return;e.stopPropagation();var a=D.poi.galleryImgs,i=a.indexOf(g.dataset.gal);if(i>=0)a.splice(i,1);else a.push(g.dataset.gal);D.poi.galleryImgs=a;renderEditor();goScreen("gallery");renderPhone(false)},true);
 
 screenDef("gallery",{name:"The gallery page",draw:galleryScreen});

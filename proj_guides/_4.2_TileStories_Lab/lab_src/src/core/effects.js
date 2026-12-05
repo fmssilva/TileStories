@@ -32,7 +32,7 @@ var EFFECT_INTENSITY={soft:0.6,normal:1,strong:1.4};
    (services/motion.js MOTION_KINDS: a look may name its own, look.motion; none = it never moves), its declared knobs, where they sit
    (at "o": look.o; else on the look itself), its duration knob (the Reduced form's "fade"), its strength knobs (intensity) and its
    looks. Unity: EffectLibrary's kinds ----- */
-function effectBlocks(list,f){return function(){return(D.blocks[list]||[]).filter(f)}}
+function effectBlocks(list,f){return function(){return(list==="motions"?D.app.effects.motion:D.blocks[list]||[]).filter(f)}}
 function effectLib(kind){return function(){return((D.effects&&D.effects.looks)||[]).filter(function(l){return l.kind===kind})}}
 var EFFECT_KINDS={
   "entrance":      {name:"Card motions · Entrance",home:"4.4",surface:"card",motion:"entrance",knobs:["from","dist","dur","ease","stagger","pieces","rot"],dur:"dur",looks:effectBlocks("motions",function(m){return m.type==="entrance"})},

@@ -20,7 +20,9 @@ var PV_GROUP={devbtns:"phone",camera:"phone",noar:"phone",phoneLang:"phone",phon
 var PV_GROUPS=[["phone","The phone"],["time","Time"],["dev","Dev panel"]];
 // one control's key: its data-pt, the device group
 function pvKey(el){return el.dataset&&el.dataset.pt||(el.classList.contains("devbtns")?"devbtns":"")}
-function ptool(){return withLang("en",ptoolHtml)}
+// The language the Preview speaks: the Editor's, English (its words are Editor chrome, never the wall's)
+var PV_LANG="en";
+function ptool(){return withLang(PV_LANG,ptoolHtml)}
 function ptoolHtml(){
   var flat=pipe("ptool.html",'<button type="button" data-pt="phoneLang" aria-pressed="'+!!LAB.phone.lang+'" title="'+TXH("pbar_tip_phone")+'">'+esc(fmt(TXT("pbar_phone"),LAB.phone.lang||TXT("pbar_phone_here")))+'</button>'+
    '<button type="button" data-pt="phoneReduce" aria-pressed="'+(LAB.phone.reduce!=null)+'" title="'+TXH("pbar_tip_reduce")+'">'+esc(fmt(TXT("pbar_reduce"),TXT(LAB.phone.reduce==null?"pbar_phone_here":LAB.phone.reduce?"pbar_reduce_on":"pbar_reduce_off")))+'</button>'+

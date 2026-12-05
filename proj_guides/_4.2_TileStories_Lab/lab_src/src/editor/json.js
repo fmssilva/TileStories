@@ -1,7 +1,7 @@
 /* The JSON views of the Editor (bcJson, markerJson, refreshJson, refreshJsonV4). */
 function jsonBox(t,obj){return'<div class="json"><div class="jh"><span>'+esc(t)+'</span><span>live</span></div><pre>'+esc(JSON.stringify(obj,null,2))+'</pre></div>'}
 function bcJson(){var es={};for(var k in D.blocks.styles)es[k]=D.blocks.styles[k].map(function(s){var o={key:s.id,name:s.name};for(var x in s.o)o[x]=s.o[x];o.entrance=s.enter;if(s.scroll)o.scroll=s.scroll;if(s.turn)o.transition=s.turn;if(s.def)o["default"]=true;return o});
-  return{motion_family:D.blocks.family,replay:D.blocks.replay,motions:D.blocks.motions.map(function(m){var o={key:m.id};for(var x in m)if(x!=="id")o[x]=m[x];return o}),interactions:D.blocks.inter.map(function(x){return{key:x.id,options:x.o}}),
+  return{motion_family:D.blocks.family,replay:D.blocks.replay,motions:D.app.effects.motion.filter(function(m){return m.type}).map(function(m){var o={key:m.id};for(var x in m)if(x!=="id")o[x]=m[x];return o}),interactions:D.blocks.inter.map(function(x){return{key:x.id,options:x.o}}),
    effects:D.blocks.effects.map(function(f){return{key:f.id,group:f.grp,options:f.o}}),element_styles:es,patterns:D.blocks.patterns.map(function(p){return{key:p.id,name:p.name,host:p.host,rows:p.rows.map(function(r){return r.row?{row:r.row,kind:r.kind}:{element:r.kind,style:r.style}})}})}}
 function markerJson(){return{blocks:D.poi.card.map(function(b){var o={kind:b.kind,group:b.grp,entrance:b.enter,tap:b.tap};if(b.tap==="page")o.open_row=b.orow;if(b.pattern)o.pattern=b.pattern;return o}),
   story_page:D.poi.story.map(function(r){return r.pattern?{pattern:r.pattern,slots:r.slots}:{element:r.kind,style:r.style||undefined,content:r.c}})}}
