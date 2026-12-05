@@ -126,13 +126,12 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 
 ### 10.1 A correr
 - Lab (src): **E1 · Topo do Editor arrumado** (plano aprovado a 04 dez, refeito sobre a HEAD; prioridade do developer).
-- Unity: **FX1 · Kit de efeitos, parte 1** (regras puras + motor na galeria, sem ligar ecrãs; mais a correção do UiMotion que apagava um elemento fechado e reaberto depressa). Verde até domingo à noite, senão para; a build é na segunda. Plano `plans/FX_kit_efeitos_plano.md` ✅ aprovado (05 dez), com pesquisa de boas práticas, avaliação de LitMotion/PrimeTween e demos em páginas reais em cada passo.
 
 ### 10.2 Unity (fila)
 1. **DeviceBuild + sessão no tablet:** segunda 7 dez, a build feita no próprio dia, antes da sessão (FULL verde a 05 dez; a chave colada uma vez no painel; `_6.15/T4_monday_checklist.md`).
 3. **Port da tab App:** depois de ele validar a tab App toda. Inclui o ThemeAsset (estilos, paletas, materiais), `export_lab_theme.js`, o Style → Theme, ThemeParity dos tokens da V7c e as listas `V7a_unity_followup.md` e V7b.
 4. **World container** (V9): inventário de tudo o que já existe (LOD, orientação, tamanho, colocação, linhas, prioridade) e o plano de limpeza → `plans/WC_world_container_plano.md` (pronto, enviado; 9 duplicações, passos W0-W10, 12 decisões) → **validação dele antes de qualquer código**.
-4b. **Kit de efeitos de UI (motor; pedido do developer, 05 dez; plano aprovado: E1-E9; FX1 = E1 + E2 + correção do UiMotion, a correr; E3-E9 depois de segunda):** uma API pronta a usar (abrir a partir da origem: o botão + o painel, o resto automático; aparecer suave; parallax; carrossel; som e vibração por papel), presets da biblioteca da V7e, os modelos de página (UXML + PageTemplate) validados em páginas reais (cartão, etiquetas, painéis, o Mini), testes PlayMode + capturas, robusto para não ter de voltar a testar. No Lab fica só a biblioteca, as linhas e presets simples (movimento a 60 %). Plano primeiro.
+4b. **Kit de efeitos de UI (motor; pedido do developer, 05 dez; plano aprovado: E1-E9; FX1 = E1 + E2 + correção do UiMotion ✅ 1dae136, só na galeria; E3-E9 depois de segunda. Perguntas abertas: abrir página 0,5 s vs ~0,3 s (o Lab decide na V7e); premir no Vidro quase invisível; LitMotion reavaliar depois de segunda; cubic-bezier duplicado (Services pode usar LookKit?)):** uma API pronta a usar (abrir a partir da origem: o botão + o painel, o resto automático; aparecer suave; parallax; carrossel; som e vibração por papel), presets da biblioteca da V7e, os modelos de página (UXML + PageTemplate) validados em páginas reais (cartão, etiquetas, painéis, o Mini), testes PlayMode + capturas, robusto para não ter de voltar a testar. No Lab fica só a biblioteca, as linhas e presets simples (movimento a 60 %). Plano primeiro.
 5. **Peles à espera da tua validação:** avisos da RA (M3c), Vida da parede (M3h: parte das linhas + modelos), On tap (depois da V2b), tempo (M4), tour + voz (M5a), inquéritos (M13).
 6. **Motores novos:** parados até a tab App ficar validada (decisão de 05 dez).
 
@@ -198,7 +197,7 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
   - uma ronda à espera de uma fila de testes (a fila vai no fim da ronda seguinte);
   - dois testes pesados ao mesmo tempo.
 - **Contadores:**
-  - Unity: último FULL a 05 dez, 05:41 (4211/0); 0 rondas desde.
+  - Unity: último FULL a 05 dez, 05:41 (4211/0); 1 ronda desde (FX1, + guardas de estado estático, pureza e tokens verdes).
   - Lab: último CORE a 05 dez (fila da V7b2 + o resto na V7c); 1 ronda desde (V7d). FULL do Lab por marcar.
 
 ### 10.7 Revisão diária da eficiência
