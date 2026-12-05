@@ -29,3 +29,10 @@
 .edtabs__mode .sub{font-size:12px;color:#9aa3ad}
 .edpane--ro > div[inert]{opacity:.55}
 .apmat{display:flex;flex-direction:column;gap:2px;font-size:12px}
+.apmat .tsw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;box-shadow:0 0 0 1px var(--u-edge)}
+/* V7b2: a read-only style's palette, a swatch grid */
+.appal{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px 6px;width:100%}
+.appal__c{display:flex;flex-direction:column;gap:2px;min-width:0;font-size:11px;line-height:1.25}
+.appal__c i{display:block;height:30px;border-radius:4px;box-shadow:0 0 0 1px var(--u-edge)}
+.appal__c small{color:var(--u-text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.appal__c code{color:var(--u-dim);font-size:10px}

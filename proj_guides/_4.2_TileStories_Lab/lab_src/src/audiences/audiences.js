@@ -81,7 +81,7 @@ ed.addEventListener("keydown",function(e){if(!ui.impOpen)return;var tbl=e.target
   if(/^[0-9]$/.test(e.key)){e.preventDefault();var c=cs[(+e.key||10)-1];if(c)c.click();return}
   if(e.key==="ArrowRight"||e.key==="ArrowDown"){e.preventDefault();if(cs.length)cs[Math.min(cs.length-1,i+1)].focus()}else if(e.key==="ArrowLeft"||e.key==="ArrowUp"){e.preventDefault();if(cs.length)cs[Math.max(0,i-1)].focus()}},true);
 ed.addEventListener("click",function(e){var t=e.target.closest("[data-onbtry]");if(!t)return;e.stopPropagation();audWhereShow()},true);
-BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("D\\.card\\.ctl\\.jump\\.","D\\.card\\.ctl\\.jump\\.|D\\.app\\.onboarding\\.askAudience|D\\.app\\.audiences\\.\\w+\\.(character|mascotLife)|D\\.app\\.times\\."));
+BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("D\\.card\\.ctl\\.jump\\.","D\\.card\\.ctl\\.jump\\.|D\\.app\\.onboarding\\.askAudience|D\\.app\\.audiences\\.\\w+\\.(character|mascotLife)"));
 /* each row's demo: the card as that audience sees it; the first-card question */
 /* Where to ask (and its Try): where the question appears now. At the app's start: the first pages from Who's exploring (Guide › Guidance ›
    First pages); On the first card: the card's screen; Never: no question, a chip says so */

@@ -193,7 +193,7 @@ function askTodayTool(add){var ids=(D.wall.pois||[]).filter(function(p){return p
 /* without the live agent: "where is … today" (or "onde fica … hoje") naming a place of the wall */
 function askTodayOffline(q){if(typeof agLive==="function"&&agLive())return;var s=String(q||"").toLowerCase();if(!/\b(today|now|hoje|agora)\b/.test(s)||!/\b(where|onde)\b/.test(s))return;
   var p=(D.wall.pois||[]).filter(function(x){if(!placeTodaySpot(x))return false;var n=L(x.name).toLowerCase().replace(/^(the|o|a|os|as) /,"");return n&&s.indexOf(n)>=0||s.indexOf(String(x.id).split("_")[0])>=0&&String(x.id).split("_")[0].length>3})[0];return p?askTodayGo(p):undefined}
-on("ask.answer",function(q){var w=askTodayOffline(q);if(!w)return;G.askOpen=true;G.answer=w;renderGuide();say(w,function(){},function(){},{kind:"line"});emit("ask.today",ui.askTodayLast);return true});
+on("ask.answer",function(q){var w=askTodayOffline(q);if(!w)return;askAnswerNow(q,w);emit("ask.today",ui.askTodayLast);return true});
 
 /* ----- the route's end (M11, _4.10 §5.4): once a visit, a route walked to its end offers today's city, or Go see it for its last stop ----- */
 on("route.ended",function(why,R){if(why!=="end"||!R||R.abandon||!R.state||!(R.state.done||[]).length||LAB.wall!=="lisbon"||ui.gw.routeEnd)return;var last=R.stops&&R.stops[R.stops.length-1],p=last&&placeById(last.place);

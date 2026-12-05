@@ -36,7 +36,7 @@
 .ts-state__tiles i{width:var(--ts-space-5);height:var(--ts-space-5);border-radius:var(--ts-radius-s);background:radial-gradient(circle at 0 0,var(--ts-accent) 0 26%,transparent 28%),radial-gradient(circle at 100% 100%,var(--ts-accent) 0 26%,transparent 28%),radial-gradient(circle,var(--ts-accent) 0 16%,transparent 19%),var(--ts-result-fill);box-shadow:inset 0 0 0 var(--ts-line-width) color-mix(in srgb,var(--ts-accent) calc(var(--ts-tint-ring) * 1%),transparent);animation:tsBreathe var(--ts-duration-slower) var(--ts-ease) infinite alternate}
 /* round L2f: Playful's tiles hop, outlined and a little tilted (Premium's breathe in, calm). tween: a staggered hop (translate + opacity) */
 /* (a rounded square, 28 % of its side: Playful's own radii would make the tile a disc and lose the azulejo's corners) */
-.ts-style-balloons .ts-state__tiles i{border-radius:28%;box-shadow:inset 0 0 0 var(--ts-outline-width) var(--ts-outline);animation-name:tsHop;animation-timing-function:var(--ts-ease-emphasis)}
+.ts-style-balloons .ts-state__tiles i{border-radius:var(--ts-radius-m);box-shadow:inset 0 0 0 var(--ts-outline-width) var(--ts-outline);animation-name:tsHop;animation-timing-function:var(--ts-ease-emphasis)}
 .ts-style-balloons .ts-state__tiles i:nth-child(odd){rotate:calc(-4deg * var(--ts-tilt))}
 .ts-style-balloons .ts-state__tiles i:nth-child(even){rotate:calc(4deg * var(--ts-tilt))}
 /* tween: a staggered hop */ @keyframes tsHop{from{translate:0 0;opacity:.7}to{translate:0 calc(-1 * var(--ts-space-2));opacity:1}}

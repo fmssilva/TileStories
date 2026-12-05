@@ -51,7 +51,7 @@ componentDef("choice",{name:"Choice",family:"talk",cls:"ts-choice",unity:"Choice
       (res&&p.explain?'<p class="ts-choice__line">'+esc(p.explain[p.sel===p.correct?0:1])+'</p>':"")},
   kit:function(){var K=ui.kit,men=[{text:L(KIT_TALK.m1)},{text:L(KIT_TALK.m2)},{text:L(KIT_TALK.m3)}];
     return kitRow(L(KIT_TALK.q)+" · "+L(KIT_TALK.again),compHtml("choice",{items:men,sel:K.choice,correct:K.result?0:null,explain:[L(KIT_TALK.yes),L(KIT_TALK.why)],kit:"q"}),"col")+
-      kitRow("Picture answers (F25b), a grid (F26)",compHtml("choice",{layout:"grid",items:[{text:"1700",pic:mediaSrc("media:paco_before_1755")},{text:"1800",pic:mediaSrc("media:paco_gallery_1")}],sel:0}),"col")+
+      kitRow("Picture answers (F25b), a grid (F26)",compHtml("choice",{layout:"grid",enter:true,items:[{text:"1700",pic:mediaSrc("media:paco_before_1755")},{text:"1800",pic:mediaSrc("media:paco_gallery_1")}],sel:0}),"col")+
       kitRow("The poll's result (F25c)",compHtml("choice",{items:[{text:L(KIT_TALK.rebuild),pct:64},{text:L(KIT_TALK.leave),pct:36}],sel:0,poll:true}),"col")+
       kitRow("True / false (F26)",compHtml("choice",{layout:"tf",items:[{text:L(KIT_TALK.tru)},{text:L(KIT_TALK.fal)}],sel:-1}),"col")},
   /* the quiz: a first tap picks (selected), a second shows the result, a third resets */

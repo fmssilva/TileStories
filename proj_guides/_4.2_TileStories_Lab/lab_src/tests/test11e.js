@@ -133,8 +133,9 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   const lab = [];
   for (const [l, m] of LOOKS) {
     await prof(l, m); await openSet();
-    lab.push(await J(`(function(){var s=[].slice.call(ph.querySelectorAll(".vset small.ts-type--labelCaps"));return JSON.stringify({look:"${l}",n:s.length,tt:s.map(function(x){return getComputedStyle(x).textTransform}).filter(function(v,i,a){return a.indexOf(v)===i}),plain:[].filter.call(ph.querySelectorAll(".vset small:not(.ts-type):not(.vsub):not(.vcredit)"),function(x){return!x.closest(".vlink")&&!x.closest(".ts-sheet__head")}).map(function(x){return x.className+":"+x.textContent.slice(0,20)})})})()`));
+    lab.push(await J(`(function(){var s=[].slice.call(ph.querySelectorAll(".vset small.ts-type--labelCaps"));return JSON.stringify({look:"${l}",n:s.length,tt:s.map(function(x){return getComputedStyle(x).textTransform}).filter(function(v,i,a){return a.indexOf(v)===i}),plain:[].filter.call(ph.querySelectorAll(".vset small:not(.ts-type):not(.vsub):not(.vcredit)"),function(x){return!x.closest(".vlink")&&!x.closest(".ts-sheet__head")&&!x.closest(".vdown")}).map(function(x){return x.className+":"+x.textContent.slice(0,20)})})})()`));
   }
+  // V7b2: the visit pack's row (services/packs.js .vdown) carries its state on a small line: a value, not a group label
   ok('[labels] G23: every group label of Settings is the Label caps role: capitals in Premium, sentence case in Playful', lab.every(x => x.n >= 10 && !x.plain.length && x.tt.length === 1 && x.tt[0] === (x.look === 'premium' ? 'uppercase' : 'none')), lab);
 
   // ---------- [settings-guide] ----------

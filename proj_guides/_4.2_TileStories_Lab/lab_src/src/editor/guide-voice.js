@@ -57,7 +57,7 @@ rowDemos({"mp:offer":{wait:0,act:function(){setOverlay("settings",true);renderPh
 rowDemos(function(key){if(/^D\.guide\.voice\.device\./.test(key))return{tour:"g1",ring:".gbubble|.gdock"}});
 /* the App's Settings (what the visitor may change) and the voice's keys are behaviour for the self-test: their rows change the phone
    through Settings › The guide, its own demo */
-BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.app\\.settings\\.|"));
+BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.app\\.settings\\.guide\\.(captions|mascot|music|speed|voice)$|"));
 /* the cameo lines registered (each story's cameo beats, each language and audience: the registry's lines with a cameo recipe) */
 function gvCameoCount(){var n=0;(typeof storyList==="function"?storyList():[]).forEach(function(s){(s&&s.beats||[]).forEach(function(b){if(storyCameoRecipe(b.teller))n++})});return n+(n===1?" beat":" beats")}
 /* The cameo voice's demo: Pombal's line (S1) said in the man's cameo voice, the wig on the guide while it speaks, the guide ringed */

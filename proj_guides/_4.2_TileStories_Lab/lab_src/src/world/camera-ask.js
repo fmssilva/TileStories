@@ -80,7 +80,7 @@ function camTimeAsk(q){var m=q?askMinutes(q):null;if(!m)return false;if(ui.route
 /* the time left asked during a route: the notch nearest the minutes (never a cut), Azu says so */
 function askTimeLeft(m){var R=ui.route,line=fmt(TXT("ask_time_left"),fmtNum(m.min));vtTargetNear(R.id,m.min*60,line);emit("ask.timeLeft",m.min);return line}
 /* the dock's Ask during a route hears a time the same way (guide/ask.js ask.answer): the answer in the dock, said */
-on("ask.answer",function(q){var m=q?askMinutes(q):null;if(!m||!ui.route||!rtRoute(ui.route.id))return;var t=askTimeLeft(m);G.askOpen=true;G.answer=t;renderGuide();say(t,function(){},function(){},{kind:"line"});return true});
+on("ask.answer",function(q){var m=q?askMinutes(q):null;if(!m||!ui.route||!rtRoute(ui.route.id))return;askAnswerNow(q,askTimeLeft(m));return true});
 /* the point the treasure hunt asks for (the Tagus, else the last in view): also named by the guidance's hunt invitation ({thing}) */
 function camHuntPick(Pl){return Pl.filter(function(p){return p.id==="river"})[0]||Pl[Pl.length-1]||null}
 function camAsk(q,kind){if(!kind&&camTimeAsk(q))return;if(firstAnswer("camAsk.answer",q,kind)!==undefined)return;setOverlay("ask",true);G.cam.busy=true;G.cam.lit=[];G.cam.hunt=null;G.cam.offer=null;camLayer();

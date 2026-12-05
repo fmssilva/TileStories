@@ -50,7 +50,9 @@ TX_DOM.mascot_water="shown in the water break's bubble, between two tour steps";
 TX_DOM.gd_hunt="shown in the treasure hunt invitation (Fun, after a card)";TX_DOM.gd_season_antonio="shown as the seasonal line in its window of dates";TX_DOM.gd_season_xmas=TX_DOM.gd_season_antonio;TX_DOM.gd_season_1755=TX_DOM.gd_season_antonio;
 ["ptj_painting_1","ptj_torreao_1","ptj_river_1"].forEach(function(k){TX_DOM[k]="shown in its point's joke when the point settles in the middle"});
 TX_DOM.gd_fewer="shown after a long press on a tip";TX_DOM.gd_fewer_yes="shown after a long press on a tip";TX_DOM.gd_fewer_no="shown after a long press on a tip";
-BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.guidance\\.|"));
+/* the self-test: the Guidance's keys are behaviour (when a tip shows, not how the phone looks at rest), each by its exact shape (V7b2:
+   no root mask: a new field is walked until it joins this list) */
+BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.guidance\\.((on|pace|remember|cueRoom|fewer|freshTau|learnDismiss|learnIgnore|lessLook|lessOnAsked|showLess|tryMenu)|kinds\\.\\d+\\.(on|groups\\.\\d+\\.(on|cap|every|gap|inMenu|inSettings|life|perTour|weight))|items\\.[^.]+\\.(about|afterDismiss|afterPrev|again|along|answers|azGesture|azu|beforeEnd|btnWord|button|calm|cardLine|doneWhen|duringTour|essential|expert|expires|falseTaps|focus|form|gesture|giveUp|goes|group|hasUsed|hintAfter|idleFor|importance|inTry|langChip|latePause|lively|max|minNarr|minSteps|mustSee|notAfter|notBefore|notSolemn|notUsed|on|onScreen|place|points|pokes|props|qMin|qn|scores|screen|seasons\\.\\d+\\.solemn|showMe|shows|slipBack|spoken|stillFor|talkFor|tapWin|teaches|visitIs|waits|waitsFirst|when))$|"));
 /* the visit's time as the Log and the visitor read it: m:ss */
 function gdClock(ms){var s=Math.max(0,Math.round(ms/1000));return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
 /* ----- the rows ----- */

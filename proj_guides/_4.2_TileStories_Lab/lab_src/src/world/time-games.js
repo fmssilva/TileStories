@@ -80,7 +80,7 @@ function askTimeTool(add){var A=axisOf("years");if(!A)return;var ids=A.stops.map
 /* without the live agent (the Lab offline, the tests): the same words read by parseAskTime, the same move */
 function askTimeOffline(q){if(typeof agLive==="function"&&agLive())return;var t=parseAskTime(q);if(!t||!/\b(show|see|was|what|mostr|ver|era|como)\b/i.test(String(q)))return;ui.askTimeLast={q:q,t:t};return askTimeGo(t)}
 on("camAsk.answer",function(q){var w=askTimeOffline(q);if(!w)return;G.cam.answer=w;G.cam.busy=false;setOverlay("ask",true);camLayer();say(w,function(){},function(){},{kind:"line"});emit("ask.time",ui.askTimeLast);return true});
-on("ask.answer",function(q){var w=askTimeOffline(q);if(!w)return;G.askOpen=true;G.answer=w;renderGuide();say(w,function(){},function(){},{kind:"line"});emit("ask.time",ui.askTimeLast);return true});
+on("ask.answer",function(q){var w=askTimeOffline(q);if(!w)return;askAnswerNow(q,w);emit("ask.time",ui.askTimeLast);return true});
 
 /* ----- G6: the postcard's stamp, and its postmark drawn on the window's corner ----- */
 function capTimeStamp(){var TS=timeState(),A=axisOf("years"),st=A?A.stops[timeStop(A,TS.years)]:null,D0=axisOf("day"),ds=D0?D0.stops[timeStop(D0,TS.day)]:null,yr=st?(st.date==="today"?L(st.name):st.date):"";

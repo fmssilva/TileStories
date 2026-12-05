@@ -52,6 +52,7 @@ const url = labUrl('#probe');
   await p.waitForTimeout(700);
   ok('...the words heard are asked', await R('[].some.call(ph.querySelectorAll(".gm-me"),function(e){return e.textContent==="What was inside?"})'));
   await R('stopTour();startTour()'); await p.waitForTimeout(300); await R('pauseTour();ui.dockH="peek";renderGuide()');
+  await p.locator('#ph .gd-talk').waitFor({ state: 'visible', timeout: 5000 });   // V7b2: the Peek redraws after the restart; wait for its talk button
   const tb = await p.locator('#ph .gd-talk').boundingBox(); await p.mouse.move(tb.x + 28, tb.y + 28); await p.mouse.down(); await p.waitForTimeout(900);
   const hold = await R('[G.talk,!!G.rec&&G.rec.continuous]'); await p.mouse.up(); await p.waitForTimeout(300);
   ok('Hold: listens while held (continuous), sends on release', hold[0] === 'listening' && hold[1] && await R('ph.querySelectorAll(".gm-me").length>=1'), hold);
@@ -74,7 +75,8 @@ const url = labUrl('#probe');
   await R('stopTour();D.guide.panel="dock"');
   // 8. the Editor
   // round 14: The tour's order is Narration, Captions, Focus, A quiz's wait, Guide panel, then Ways in (the Guide button inside it)
-  ok('Editor: Guide panel in The tour after Captions and A quiz\'s wait, then Ways in, its rows and its words', await R('ui.tab="guide";renderEditor();var f=ed.querySelector(\'[data-fo="s7dock"]\'),A=function(a,b){return !!(a&&b&&(a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING))};!!f&&f.closest(\'[data-fo="gt1"]\')&&A(ed.querySelector(\'[data-fo="s7cap"]\'),f)&&A(ed.querySelector(\'[data-fo="s7coach"]\'),f)&&f.nextElementSibling===ed.querySelector(\'[data-fo="gt:ways"]\')&&!!ed.querySelector(\'[data-fo="gt:ways"] [data-fo="s7gbtn"]\')&&["Panel","Starts at","The mascot\'s own words","Talk button","Sounds","Suggested questions"].every(function(t){return f.textContent.indexOf(t)>=0})&&(TXO.s7dock||[]).length===30'));  // round 11: 11 new words of the panel (dock_speed, dock_readall…); round 21: back and forward 10 s (dock_back10, dock_fwd10)
+  // V7b2: no s7coach foldout any more (A quiz's wait has no row of its own; its words live in the texts)
+  ok('Editor: Guide panel in The tour after Captions, then Ways in, its rows and its words', await R('ui.tab="guide";renderEditor();var f=ed.querySelector(\'[data-fo="s7dock"]\'),A=function(a,b){return !!(a&&b&&(a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING))};!!f&&f.closest(\'[data-fo="gt1"]\')&&A(ed.querySelector(\'[data-fo="s7cap"]\'),f)&&f.nextElementSibling===ed.querySelector(\'[data-fo="gt:ways"]\')&&!!ed.querySelector(\'[data-fo="gt:ways"] [data-fo="s7gbtn"]\')&&["Panel","Starts at","The mascot\'s own words","Talk button","Sounds","Suggested questions"].every(function(t){return f.textContent.indexOf(t)>=0})&&(TXO.s7dock||[]).length===30'));  // round 11: 11 new words of the panel (dock_speed, dock_readall…); round 21: back and forward 10 s (dock_back10, dock_fwd10)
   await R('ui.tab="places";ui.op.m3=true;renderEditor()');
   await p.locator('input[data-gask="0|en"]').fill('When was it built?'); await R('startTour();ui.dockH="peek";renderGuide()'); await p.waitForTimeout(200);
   ok('Specific Marker: a suggested question, typed, on its chip', await R('ph.querySelector(\'[data-chip="0"]\').textContent') === 'When was it built?');

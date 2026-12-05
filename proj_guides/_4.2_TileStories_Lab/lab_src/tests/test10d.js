@@ -19,7 +19,8 @@ const url = labUrl('#probe');
   await p.goto(url, { timeout: 90000 }); await p.waitForFunction(() => window.LAB && window.LAB.run, null, { timeout: 60000 }); await p.evaluate(() => window.LAB.run('setWall("ribeira");""')); await p.waitForTimeout(600);
   const R = src => p.evaluate(s => LAB.run(s), src), W = ms => p.waitForTimeout(ms), T0 = Date.now();
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
-  const tap = async sel => { await p.click(sel); await W(350) };
+  // the ✦ on the wall breathes (screen/main.css barOrb, an endless scale since V1b): never "stable" for Playwright, so its tap is forced (it lands at its centre)
+  const tap = async sel => { await p.click(sel, /gbtn/.test(sel) ? { force: true } : {}); await W(350) };
   // the preview bar (a Lab tool floating over the phone's top) shown only to press its own buttons
   const pbar = async sel => { await R('LAB.previewBar=true;renderPhone(true);""'); await p.click(sel); await W(350); await R('LAB.previewBar=false;renderPhone(true);""'); await W(150) };
   // the events, as the page tells them: each change's kind and ids

@@ -68,18 +68,19 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   }
   // each role through its Editor option (App › 1.2 Design system › Depth and motion), real clicks
   await prof('premium', 'light');
-  await tap('#ed [data-set="@D.app.theme.edges"][data-v="quiet"]'); await tap('#ed [data-set="@D.app.theme.cards"][data-v="large"]');
+  /* V7b2: no Block cards knob since V7a (--ts-radius-card is the radius m in every look) */
+  await tap('#ed [data-set="@D.app.theme.edges"][data-v="quiet"]');
   await tap('#ed [data-set="@D.app.theme.shadows"][data-v="off"]'); await tap('#ed [data-set="@D.app.theme.density"][data-v="compact"]');
   const o1 = await cv(TOK);
   await tap('#ed [data-set="@D.app.theme.shadows"][data-v="strong"]'); const o2 = await cv(['--ts-shadow-raised']);
-  await tap('#ed [data-set="@D.app.theme.edges"][data-v="clear"]'); await tap('#ed [data-set="@D.app.theme.cards"][data-v="medium"]');
+  await tap('#ed [data-set="@D.app.theme.edges"][data-v="clear"]');
   await tap('#ed [data-set="@D.app.theme.shadows"][data-v="standard"]'); await tap('#ed [data-set="@D.app.theme.density"][data-v="comfortable"]');
   const o0 = await cv(TOK);
-  const viaRows = o1['--ts-control-edge'] === o1['--ts-hair'] && o1['--ts-radius-card'] === o1['--ts-radius-l'] && o1['--ts-shadow-raised'] === 'none' && o1['--ts-shadow-floating'] === 'none' &&
+  const viaRows = o1['--ts-control-edge'] === o1['--ts-hair'] && o1['--ts-radius-card'] === o1['--ts-radius-m'] && o1['--ts-shadow-raised'] === 'none' && o1['--ts-shadow-floating'] === 'none' &&
     o1['--ts-shadow-ring'] !== 'none' && o1['--ts-card-gutter'] === '16px' && o1['--ts-space-2'] === '4px' && /24px/.test(o2['--ts-shadow-raised']) &&
     o0['--ts-control-edge'] === o0['--ts-line'] && o0['--ts-radius-card'] === o0['--ts-radius-m'] && /16px/.test(o0['--ts-shadow-raised']) && o0['--ts-card-gutter'] === '20px';
   ok('[tokens] every G1-G12 token and role in Premium and Playful x light and dark has its approved value (Stat 34 / 36, Ornament 64 / 68, Pulse 1.8 s, Drift 26 s, ease-in-out-cubic, tints 7 / 14 / 30, on-scrim-3 #BDB6AA in both modes, gutter 20, the dim 0 / 8 %, the recipes)', tokBad.length === 0, tokBad.slice(0, 6));
-  ok('[tokens] ...each role resolves through its Editor option (real clicks): Quiet = the hairline, Large = radius l, Shadows Off = none (the ring stays), Strong deeper, Compact: the gutter 16 and the small step 4; back: Clear = the line, Medium = radius m', viaRows,
+  ok('[tokens] ...each role resolves through its Editor option (real clicks): Quiet = the hairline, the card radius m (no knob), Shadows Off = none (the ring stays), Strong deeper, Compact: the gutter 16 and the small step 4; back: Clear = the line', viaRows,
     { quiet: o1['--ts-control-edge'], hair: o1['--ts-hair'], card: o1['--ts-radius-card'], l: o1['--ts-radius-l'], off: o1['--ts-shadow-raised'], strong: o2['--ts-shadow-raised'], gut: o1['--ts-card-gutter'], s2: o1['--ts-space-2'] });
 
   // ---------- [media] ----------
@@ -157,18 +158,17 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   const okR = new Set(Object.values(T).concat(['50%']));
   const offTok = k0.filter(([c, r]) => !okR.has(r));
   await tap('#ed [data-set="@D.app.theme.roundness"][data-v="sharp"]'); await demo(); const k1 = await radii();
-  await tap('#ed [data-set="@D.app.theme.roundness"][data-v="soft"]'); await tap('#ed [data-set="@D.app.theme.cards"][data-v="large"]'); await demo(); const k2 = await radii();
-  await tap('#ed [data-set="@D.app.theme.cards"][data-v="medium"]');
+  await tap('#ed [data-set="@D.app.theme.roundness"][data-v="soft"]'); await demo(); const k2 = await radii();
   const knobBad = [];
   k0.forEach(([c, r], i) => { const s = k1[i] && k1[i][1]; if ([T['--ts-radius-s'], T['--ts-radius-m'], T['--ts-radius-l']].includes(r) && s === r) knobBad.push('roundness ' + c + ' ' + r) });
   const cards0 = k0.filter(([c]) => /^(audio|kq|tcard|rcard|nextalong|flip|anim|el-callout)\b/.test(c)), cards2 = k2.filter(([c]) => /^(audio|kq|tcard|rcard|nextalong|flip|anim|el-callout)\b/.test(c));
-  if (!cards0.length || !cards2.every(([c, r]) => r === T['--ts-radius-l'])) knobBad.push('cards ' + JSON.stringify(cards2.slice(0, 4)));
+  if (!cards0.length || !cards2.every(([c, r]) => r === T['--ts-radius-m'])) knobBad.push('cards ' + JSON.stringify(cards2.slice(0, 4)));   // the block cards on the radius m (Soft)
   const pad = () => J('(function(){var a=scr.querySelector(".audio"),g=scr.querySelector(".gsec"),f=scr.querySelector(".fbk .thumbs2 button")||a;return JSON.stringify({audio:getComputedStyle(a).paddingLeft,gutter:getComputedStyle(g).paddingLeft,btn:getComputedStyle(f).paddingLeft})})()');
   const d0 = await pad(); await tap('#ed [data-set="@D.app.theme.density"][data-v="compact"]'); await demo(); const d1 = await pad(); await tap('#ed [data-set="@D.app.theme.density"][data-v="comfortable"]');
   const shad = () => J(`JSON.stringify([".deck .cd",".scrub .step",".postcard",".hs .pop"].map(function(s){var e=scr.querySelector(s);return[s,e?getComputedStyle(e).boxShadow:null]}).concat([[".hs .pin::before",(function(){var e=scr.querySelector(".hs .pin");return e?getComputedStyle(e,"::before").boxShadow:null})()]]))`);
   await demo(); const h0 = await shad(); await tap('#ed [data-set="@D.app.theme.shadows"][data-v="off"]'); await demo(); const h1 = await shad(); await tap('#ed [data-set="@D.app.theme.shadows"][data-v="standard"]');
   const shOn = h0.filter(([s, v]) => v && v !== 'none'), shOff = h1.filter(([s, v]) => v && v !== 'none' && !/ 0px 0px 0px 0px/.test(v));
-  ok(`[knobs] every block radius of the demo card (${k0.length}) is a radius token; Roundness = Sharp (a real click) changes each one on the s / m / l set; Block cards = Large gives the block cards radius l`, offTok.length === 0 && k0.length > 30 && knobBad.length === 0, { offTok: offTok.slice(0, 5), knobBad: knobBad.slice(0, 5) });
+  ok(`[knobs] every block radius of the demo card (${k0.length}) is a radius token; Roundness = Sharp (a real click) changes each one on the s / m / l set; the block cards stand on the radius m`, offTok.length === 0 && k0.length > 30 && knobBad.length === 0, { offTok: offTok.slice(0, 5), knobBad: knobBad.slice(0, 5) });
   ok('[knobs] Density Compact (a real click) reaches the block padding (12 -> 8) and the gutter (20 -> 16)', d0.audio === '12px' && d1.audio === '8px' && d0.gutter === '20px' && d1.gutter === '16px', { d0, d1 });
   ok('[knobs] Shadows Off (a real click) takes every block shadow away (the deck, the scroll story\'s step, the postcard, the hotspot\'s pin and popup)', shOn.length >= 2 && shOff.length === 0, { on: shOn.map(x => x[0]), off: shOff });
 
@@ -204,13 +204,13 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   await R('ui.tab="card";ui.level=0;ui.op={};renderAll(false);""'); await W(300);
   let clicks = 0; const click = async sel => { await tap(sel); clicks++ };
   await click('.utabs [data-tab="app"]'); await click('#ed [data-fo="n:1.2"] > summary'); await click('#ed [data-fo="ap:look"] > summary');
-  const depthRows = await J('JSON.stringify(["edges","cards","shadows"].map(function(k){var e=ed.querySelector(\'[data-set="@D.app.theme.\'+k+\'"]\');return!!e&&e.getClientRects().length>0}))');
+  const depthRows = await J('JSON.stringify(["edges","shadows"].map(function(k){var e=ed.querySelector(\'[data-set="@D.app.theme.\'+k+\'"]\');return!!e&&e.getClientRects().length>0}))');
   const c1 = clicks; const roRows = await R('var t=ed.querySelector(\'[data-fo="ap:look"]\').textContent;["Card gutter","Chosen ring","Text halo","Tint: faint","Tint: wash","Tint: ring","Pulse","Drift","Ease in and out"].every(function(w){return t.indexOf(w)>=0})');
   await click('#ed [data-fo="ap:comp"] > summary'); await click('#ed [data-fo="ap:c:media"] > summary');
   const media = await J('JSON.stringify(["dim","shape","bleed"].map(function(k){var e=ed.querySelector(\'[data-set="@D.app.components.media.\'+k+\'"]\');return!!e&&e.getClientRects().length>0}))');
   const c2 = clicks; await click('#ed [data-fo="ap:c:panel"] > summary'); const panel = await R('!!ed.querySelector(\'[data-set="@D.app.components.panel.inCard"]\')');
   const node = await R(`var f=ed.querySelector('[data-fo="ap:look"]'),n=f&&f.parentElement.closest('[data-fo^="n:"]');n?n.dataset.fo:""`);
-  ok('[rows] App › 1.2 Design system: Control edges, Block cards and Shadows in Depth and motion (3 clicks from a fresh tab: the App tab, 1.2, Depth and motion), with the gutter, the ring, the text halo, the tints and the loops read only; the Media frame\'s Dim, Shape and Bleed (5: Components, Media frame); the Panel\'s Inside a card (6)',
+  ok('[rows] App › 1.2 Design system: Control edges and Shadows in Depth and motion (3 clicks from a fresh tab: the App tab, 1.2, Depth and motion), with the gutter, the ring, the text halo, the tints and the loops read only; the Media frame\'s Dim, Shape and Bleed (5: Components, Media frame); the Panel\'s Inside a card (6)',
     depthRows.every(Boolean) && roRows && c1 === 3 && media.every(Boolean) && c2 === 5 && panel && node === 'n:1.2', { depthRows, roRows, c1, media, c2, panel, node });
   ok('no page error', errs.length === 0, errs.slice(0, 3));
   console.log('TIME ' + Math.round((Date.now() - T0) / 1000) + ' s');

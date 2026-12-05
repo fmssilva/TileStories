@@ -92,8 +92,8 @@ const url = labUrl('#probe');
   await tapK(`${sec('iconButton')} [data-kit="iconButton:fav"]`); kit.fav = await R(`document.querySelector('${sec('iconButton')} [data-kit="iconButton:fav"]').getAttribute("aria-pressed")`);
   const hs = []; for (let i = 0; i < 3; i++) { hs.push(await R(`[document.querySelector('${sec('sheet')} .ts-sheet').className.match(/ts-sheet--(peek|half|full)/)[1],Math.round(document.querySelector('${sec('sheet')} .ts-sheet').getBoundingClientRect().height)]`)); await tapK(`${sec('sheet')} [data-kit="sheet:next"]`); await W(450) }
   kit.sheet = hs;
-  await tapK(`${sec('dialog')} [data-kit="button:dialog"]`); const dOpen = await R(`!!document.querySelector('${sec('dialog')} .ts-dialog')`);
-  await tapK(`${sec('dialog')} .ts-dialog [data-kit="button:dialog"]`); kit.dialog = [dOpen, await R(`!!document.querySelector('${sec('dialog')} .ts-dialog')`)];
+  await tapK(`${sec('dialog')} [data-kit="button:dialog"]`); const dOpen = await R(`!!document.querySelector('${sec('dialog')} .ts-dialog:not(.ts-dialog--inline)')`);   /* V7b: the section also draws its variants inline */
+  await tapK(`${sec('dialog')} .ts-dialog [data-kit="button:dialog"]`); kit.dialog = [dOpen, await R(`!!document.querySelector('${sec('dialog')} .ts-dialog:not(.ts-dialog--inline)')`)];
   await tapK(`${sec('message')} [data-kit="button:toast"]`); kit.toast = await R(`!!document.querySelector('${sec('message')} .ts-message--toast')`);
   await tapK(`${sec('choice')} [data-kit="choice:q.1"]`); const c1 = await R(`!!document.querySelector('${sec('choice')} [data-kit="choice:q.1"].ts-choice__opt--on')`);
   await tapK(`${sec('choice')} [data-kit="choice:q.1"]`); const c2 = await R(`[!!document.querySelector('${sec('choice')} .ts-choice__opt--wrong .ts-choice__mark--wrong'),!!document.querySelector('${sec('choice')} .ts-choice__opt--correct .ts-choice__mark--correct'),(document.querySelector('${sec('choice')} .ts-choice__line')||{}).textContent||""]`);

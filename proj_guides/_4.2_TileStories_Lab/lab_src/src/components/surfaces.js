@@ -60,7 +60,7 @@ componentDef("card",{name:"Card",family:"surfaces",cls:"ts-card",home:{node:"2.7
       C=function(p){return compHtml("card",Object.assign({thumb:mediaSrc("media:paco_gallery_2"),eyebrow:L(KIT_SURF.relig),icon:"church",title:L(KIT_SURF.church),line:L(KIT_SURF.tap),actions:acts},p))};
     return kitRow("Tag: its picture, its words, its actions (On tap)",'<div class="ts-kit__pic" style="background-image:url('+mediaSrc("media:paco_gallery_3")+')">'+C({layout:"tag"})+'</div>',"col")+
       kitRow("Summary: the thumb beside the words, its ✕ (the docked card)",'<div class="ts-kit__pic" style="background-image:url('+mediaSrc("media:paco_gallery_3")+')">'+C({layout:"summary",close:true})+'</div>',"col")+
-      kitRow("Tile: a pressable row (the Tile's Surface)",C({layout:"tile",hook:compCls("tile"),actions:"",eyebrow:""}),"col")}});
+      kitRow("Tile: a pressable row (the Tile's Surface, drawn by the Tile)",compHtml("tile",{pic:mediaSrc("media:paco_gallery_2"),name:L(KIT_SURF.church),line:L(KIT_SURF.tap)}),"col")}});
 /* ----- Sheet and grabber ----- */
 var SHEET_STOPS=["peek","half","full"];
 componentDef("sheet",{name:"Sheet and grabber",family:"surfaces",cls:"ts-sheet",unity:"SheetView (host-free, in Components/; PoiCardSheetView uses it); SheetStopRule's stops",

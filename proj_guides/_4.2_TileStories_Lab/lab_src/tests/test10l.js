@@ -25,8 +25,9 @@ if (process.env.MUTATE) {
   mut.forEach(m => { if (src.indexOf(m[0]) < 0) { console.log('MUTATION NOT APPLIED: ' + m[0]); process.exit(1) } src = src.replace(m[0], m[1]) });
   console.log('MUTATION: answers as lines, the phone\'s voice not for answers, the live voice not the set\'s, the visitor\'s speed ignored');
 }
-// the page's shared names the file calls as it loads (stubs): renderEditorLater since P3.5b3b (call 39 a: one Editor redraw for the late arrivals)
-const cx = { window: {}, document: {}, on() {}, scriptFirst() {}, renderEditor() {}, renderEditorLater() {}, labLocal() { return true }, setInterval() {}, console, TextEncoder };
+// the page's shared names the file calls as it loads (stubs): renderEditorLater since P3.5b3b (call 39 a: one Editor redraw for the late arrivals);
+// offlineFormDef since round L2e (services/offline.js: the voice's offline and slow forms)
+const cx = { window: {}, document: {}, on() {}, scriptFirst() {}, renderEditor() {}, renderEditorLater() {}, offlineFormDef() {}, labLocal() { return true }, setInterval() {}, console, TextEncoder };
 vm.createContext(cx); vm.runInContext(src, cx);
 const V = o => Object.assign({ set: 'azure-ryan-duarte', live: { provider: 'set', ids: {}, model: 'eleven_flash_v2_5' }, device: { en: '', pt: '' }, noRec: 'voice', speed: 1, speeds: 'wide', answers: { spoken: true } }, o || {});
 const SETS = [

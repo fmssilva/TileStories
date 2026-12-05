@@ -120,7 +120,7 @@
 /* ----- Card (components/surfaces.js, round L2): its parts on the tokens; a use with its own part names (the Tile) keeps its own rules ----- */
 .ts-card__words{display:flex;flex-direction:column;gap:var(--ts-space-1);min-width:0}
 .ts-card--layout-tag .ts-card__words,.ts-card--layout-summary .ts-card__head{padding:var(--ts-space-3)}
-.ts-card__eyebrow{font:700 var(--ts-size-eyebrow)/1.2 var(--ts-font-body);color:var(--ts-ink-2);text-transform:uppercase;letter-spacing:.06em}
+.ts-card__eyebrow{font:700 var(--ts-size-eyebrow)/1.2 var(--ts-font-body);color:var(--ts-ink-2);text-transform:uppercase;letter-spacing:var(--ts-eyebrow-tracking)}
 .ts-card__eyebrow .ts-icon{width:var(--ts-size-chip);height:var(--ts-size-chip);vertical-align:text-bottom;margin-inline-end:var(--ts-space-1)}
 .ts-card--layout-tag .ts-card__title,.ts-card--layout-summary .ts-card__title{font:700 var(--ts-size-panel-title)/1.08 var(--ts-font-display);color:var(--ts-ink)}
 .ts-card--layout-summary .ts-card__title{font-size:var(--ts-size-body)}

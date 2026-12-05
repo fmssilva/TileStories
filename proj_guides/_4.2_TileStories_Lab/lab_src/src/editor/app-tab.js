@@ -115,7 +115,7 @@ function appAudienceTable(){var cell=function(a,f,opts){return psel("D.app.audie
    importances one tap away on the card). One foldout each, its line its name and its real time */
 var LENGTH_NAMES={quick:"Quick",classic:"Normal",deep:"Deep"};
 /* the traits (round L2c) change what behaviour reads (the order, the words, the play), not a drawing: behaviour for the self-test */
-BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.app\\.(audiences|times)\\.\\w+\\.traits\\.|"));
+BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.app\\.(audiences|times)\\.\\w+\\.traits\\.(asides|scenes|distance|plainTime|playFirst|rewards)$|D\\.app\\.times\\.\\w+\\.places$|"));
 function appTimeTable(){var mins=vtLevelMins();return PROFILE_LENGTHS.map(function(k){var d=depthOf(k);return fo("len:"+k,'<b>'+LENGTH_NAMES[k]+'</b> <span class="uses">· importance 1-'+DEPTH_LEVELS[k]+' · the wall tour about '+mins[k]+' min</span>'+(k===D.app.defaultLength?' <span class="sub">· the default</span>':""),null,function(){
     return rowRo("Tells","importance 1-"+DEPTH_LEVELS[k]+(k==="deep"?" (everything)":"")+" · its cards keep 1-"+d.imp+" (the next one tap away)","Code tokens (round P10.7t): "+PROFILE_LENGTHS.map(function(x){return LENGTH_NAMES[x]+": importance 1-"+DEPTH_LEVELS[x]}).join(" · ")+". The visitor sets the time; nothing is cut for them. Each block's importance is its dropdown (Places › the POI › Card, Guide script).")+
       row("Asides",pseg("D.app.times."+k+".traits.asides",["true","false"],["Told","None"]),"Trait: a story's callback at a link and its end's question, told at this Depth or not (Quick: none). Content, never a look.")+
@@ -203,12 +203,15 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
   var q=b.dataset.edtab.split(":");if(q[0]==="pane"){ui.stylesPane=q[1];renderEditor();return}
   if(q[1]==="new"){appNewStyleOpen();return}
   ui.stylesPane="style";ui.stylesTab=q[1];var th=appThemeUsing(q[1]);if(th&&th!==profileDims(scopeBarProfile()).theme){scopeHoldBack();setProfile("theme",th,"bar");renderAll(true)}else renderEditor()});
+/* a style's palette as a grid of swatches: each named colour a tile (its swatch, its name without --ts-pal-<style>-, its value) */
+function appPalGrid(s){var pre="--ts-pal-"+s.key+"-";return'<div class="appal">'+(s.palette||[]).map(function(x){var v=String(x.value),c=themeRgba(v),n=x.name.indexOf(pre)===0?x.name.slice(pre.length):x.name;
+  return'<span class="appal__c" title="'+esc(x.name)+'"><i style="background:'+(c?themeCss(v,"colours"):"transparent")+'"></i><small>'+esc(n)+'</small><code>'+esc(v)+'</code></span>'}).join("")+'</div>'}
 /* ----- V7b: a style no Theme uses, read only: its own values (its own option of each knob, its palette, its tokens per mode), never the
    bar's Theme's ----- */
 function appStyleOwnRows(s){var sw=function(L){return'<div class="apmat">'+(L||[]).map(function(x){return'<span><code>'+esc(x.name)+'</code> '+appAddVal(String(x.value))+'</span>'}).join("")+'</div>'},
     lab={};WALL_THEME_ROWS.forEach(function(r){lab[r[0]]=r[1]});
   return'<div class="edstyle-own" data-style-own="'+esc(s.key)+'">'+row("Its own options",'<div class="apmat">'+Object.keys(s.own||{}).map(function(k){return'<span>'+esc(lab[k]||(k.charAt(0).toUpperCase()+k.slice(1)))+': <b>'+esc(APP_OPT_LABEL[s.own[k]]||s.own[k])+'</b></span>'}).join("")+'</div>',"What an empty cell of a Theme using it shows: its own option of each knob.")+
-    row("Its palette",sw(s.palette),"Its named colours (--ts-pal-"+s.key+"-*): what its roles point to.")+
+    row("Its palette",appPalGrid(s),"Its named colours (--ts-pal-"+s.key+"-*): what its roles point to.")+
     ["colours","lengths","numbers","easings"].filter(function(f){return s.shared&&s.shared[f]&&s.shared[f].length}).map(function(f){return row("Shared · "+f,sw(s.shared[f]),"Its values in both modes.")}).join("")+
     (s.modes||[]).map(function(m){var L=[].concat.apply([],Object.keys(m.tokens||{}).map(function(f){return m.tokens[f]}));return row((m.key==="dark"?"Dark":"Light")+" · its roles",L.length?sw(L):'<span class="ro">the base\'s (none of its own)</span>',"Its role tokens in this mode; none: the base theme's.")}).join("")+
     (s.base?rowRo("Copied from",themeStyle(s.base)?themeStyle(s.base).name:s.base,"A copy draws with its base's style rules until V7d moves them into tokens."):"")+'</div>'}
@@ -430,6 +433,8 @@ var APP_SET_AREA={wall:"On the wall",sound:"Haptics and sounds",downloads:"Downl
 function appSetRow(k){var r=APP_SET_ROWS.filter(function(x){return x[0]===k})[0];return r?row(r[1],pseg("D.app.settings."+r[0],["true","false"],["Yes","No"]),r[2])+pipe("appSetRow."+k,""):""}
 APP_SET_ROWS.forEach(function(r){edPart("set:"+r[0],function(){return appSetRow(r[0])})});
 // Settings shows: each area, offered or not, read only, a link to the element that offers it
+/* the self-test: Settings' switches are behaviour (what the visitor may change shows in Settings, each row's own demo) */
+BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.app\\.settings\\.(ambience|downloads|help|wall|areas\\.\\d+\\.on)$|"));
 function appSettingsRows(){return itemList("D.app.settings.areas","settings",0,{id:"il:setareas",registry:"section",title:"Areas",item:"area",words:"inline",sub:"Settings' areas, in order; Look and reading and Sound and motion always shown (accessibility)"})+note("What the visitor's Settings offers. Each choice is switched inside the element it offers (Visitor may change it); here they are read only. Reduce Motion and the text size are always offered (accessibility is never hidden).")+
   APP_SET_ROWS.map(function(r){return edRefRow(APP_SET_AREA[r[0]],"D.app.settings."+r[0],r[4],r[5])}).join("")}
 // a row's demo: the visitor's Settings opened at its group (an area of the list: Settings at its top)

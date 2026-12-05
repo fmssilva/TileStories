@@ -30,6 +30,10 @@ var sampleFn=null;
    answer closes and its own pause has passed again, or never; it never opens over an answer. Unity: AnswerOpenRule (PROPOSED) */
 function answerOpen(){return!!G.askOpen||typeof overlayOn==="function"&&overlayOn("ask")}
 /* round 18: the point askPrompt.text (guide/game-ask.js adds the game on screen and its rule) */
+/* an answer a domain gives at once, offline (the route's minutes, today's city, a year on the wall: their ask.answer handlers): the
+   question and the answer join the conversation as any answer does, then it is shown and said (round V7b2) */
+function askAnswerNow(q,w){if(G.thread){G.thread.push({who:"me",text:String(q).trim()});G.thread.push({who:"azu",text:w});if(G.thread.length>60)G.thread.splice(0,G.thread.length-60)}
+  G.askOpen=true;G.answer=w;renderGuide();say(w,function(){},function(){},{kind:"line"})}
 function ask(q){if(firstAnswer("ask.answer",q)!==undefined||!q||!q.trim())return;emitLatestFirst("ask.before",q);pauseTour();G.askOpen=true;G.busy=true;G.answer=TXT("guide_thinking");renderGuide();
   /* round 18 (the Architect): every answer passes answer.text before it is shown or said (a paused game's answer never in it, guide/game-ask.js) */
   /* the search's and the model's words are answers (the live voice first); "not found" is a fixed line, recorded like any other */

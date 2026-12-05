@@ -137,7 +137,7 @@ rowDemos({"D.wall.langs.opensIn":{stop:"half",wait:0,act:function(){setProfile("
 rowDemos(function(key){var m=/^D\.wall\.langs\.list\.(\d+)\.locale$/.exec(key);if(!m)return;return{tour:"g1",act:function(){var l=D.wall.langs.list[+m[1]];if(l)setProfile("lang",l.code);renderGuide()},ring:".gd-speed|.gdock"}});
 on("refreshJsonV4.answer",function(){if(ui.tab==="words"){var pre=ed.querySelector(".json pre");if(pre)pre.textContent=JSON.stringify(wordsJson(),null,2);return true}});
 /* ----- self-test: every text, demo field, term and term page must reach the phone (or say why not) ----- */
-BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.wall\\.langs\\.|"));
+BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.wall\\.langs\\.(opensIn|fallback|near|list\\.\\d+\\.locale)$|D\\.app\\.settings\\.language$|"));
 /* ----- Languages & Terms › 8.2 Terms: the facets' kinds (round P10.7f, call 145 g, 147 Q2; _4.7 §6.4, §6.6) ----- */
 /* how many places (or finds, for a motif) hold a facet term: "Used by n places" */
 function facetTermUses(t){var k=(TERM_FACET_KINDS.filter(function(x){return x.kind===t.kind})[0]||{}).facet;if(!k)return 0;return sgPlaces().filter(function(p){return(p.vals[k]||[]).indexOf(t.id)>=0}).length}

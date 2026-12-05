@@ -154,6 +154,7 @@ var CARDTAB_DEMOS={
   "D.card.secCfg.look":{stop:"full",wait:0,scroll:".gsec",ring:".gsec"},
   "D.card.secCfg.tint":{stop:"full",wait:0,scroll:'[data-ref="sec:stories"]',ring:'[data-ref="sec:stories"]'},
   "D.card.ctl.top.title":{stop:"full",past:true,wait:0,ring:"#topband .ts-topbar__mid|#topband .ts-topbar"},
+  "D.card.ctl.top.where":{stop:"full",past:true,wait:0,ring:"#topband .cw-tog__b|#topband .ts-topbar"},
   "D.card.ctl.bar.on":{stop:"full",past:true,wait:0,ring:barRing},"D.card.ctl.bar.pos":{stop:"full",past:true,wait:0,ring:barRing},
   "D.card.ctl.bar.depth":{stop:"full",past:true,wait:0,ring:barRing},"D.card.ctl.bar.iconColour":{stop:"full",past:true,wait:0,ring:barRing},
   "D.card.ctl.jump.motion":{stop:"full",past:true,wait:0,act:function(){var b=ph.querySelector('#navbar [data-navsec="media"]');if(b)b.click()},ringAfter:700,ring:'[data-ref="sec:media"]'},

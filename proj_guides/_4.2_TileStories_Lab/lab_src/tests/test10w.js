@@ -37,12 +37,16 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src', 'component
   const onKit = JSON.parse(await R('JSON.stringify([].map.call(scr.querySelectorAll(".ts-kit__comp[data-comp]"),function(s){return s.dataset.comp}))'));
   const clsOf = JSON.parse(await R('JSON.stringify([].concat.apply([],COMP_ORDER.map(function(id){return[COMPONENTS[id].cls].concat(COMPONENTS[id].parts||[])})))'));
   const roots = new Set(); Object.keys(css).forEach(f => (css[f].match(/\.ts-[a-z0-9]+(?=[\s.:,{>+~\[)_-]|--)/g) || []).forEach(c => roots.add(c.slice(1).replace(/(__|--).*$/, ''))));
-  const KNOWN = ['ts-kit', 'ts-icon', 'ts-style', 'ts-mode', 'ts-motion', 'ts-app', 'ts-mat'];   /* ts-mat: the materials registry's classes (V7a) */
+  const KNOWN = ['ts-kit', 'ts-icon', 'ts-style', 'ts-mode', 'ts-motion', 'ts-app', 'ts-mat',   /* ts-mat: the materials registry's classes (V7a) */
+    'ts-buttons', 'ts-voice',     /* the Buttons and Voice knobs' classes on the phone's root, as ts-style (core/theme.js) */
+    'ts-shape', 'ts-drawn',       /* the shape primitives (components/shapes.js, 1.2.3 Primitives): a motif's clip, Playful's drawn frame */
+    'ts-sysdock'];                /* the system notices' docks (components/messages.js sysNotice): where a Toast stands, no part of its own */
   const stray = [...roots].filter(c => !clsOf.includes(c) && !KNOWN.some(k => c === k || c.indexOf(k + '-') === 0));
   ok(`[list] every one of the ${ids.length} registered components is on the kit page and in this test; every component class in components/*.css belongs to one`, ids.length === 33 && ids.every(i => onKit.includes(i)) && stray.length === 0, { missing: ids.filter(i => !onKit.includes(i)), stray });
 
   // ---------- [reach] [follows] ----------
-  const tokens = () => R(`(function(){var v=themeResolve(themeMode(),Object.assign({},themePicks(),{text:profileNow().text})),c={},l={};Object.keys(v).forEach(function(n){var x=String(v[n]);if(themeRgba(x))c[themeCss(x,"colours").replace(/\\s+/g,"")]=n;else if(/^-?[0-9.]+(px|%)$/.test(x))l[x]=n});return JSON.stringify({c:c,l:l})})()`).then(JSON.parse);
+  const qa = v => String(v).replace(/rgba\((\d+),(\d+),(\d+),([0-9.]+)\)/, (m, r, g, b, a) => 'rgba(' + r + ',' + g + ',' + b + ',' + Math.round(Math.round(+a * 255) / 255 * 1000) / 1000 + ')');
+  const tokens = () => R(`(function(){var v=themeResolve(themeMode(),Object.assign({},themePicks(),{text:profileNow().text})),c={},l={};Object.keys(v).forEach(function(n){var x=String(v[n]);if(themeRgba(x))c[themeCss(x,"colours").replace(/\\s+/g,"")]=n;else if(/^-?[0-9.]+(px|%)$/.test(x))l[x]=n});return JSON.stringify({c:c,l:l})})()`).then(JSON.parse).then(t => { const c = {}; Object.keys(t.c).forEach(k => { c[qa(k)] = t.c[k] }); t.c = c; return t });
   const read = id => R(`(function(){var s=scr.querySelector('.ts-kit__comp[data-comp="${id}"]');if(!s)return"null";var out=[];
     [].forEach.call(s.querySelectorAll("*"),function(e){var cn=typeof e.className==="string"?e.className:"";if(e.closest(".ts-kit__name")||/(^|\\s)ts-kit__/.test(cn)||e.closest("svg")&&e.tagName!=="svg")return;var cs=getComputedStyle(e);if(cs.display==="none"||cs.visibility==="hidden")return;
       var add=function(k,v){v=String(v).replace(/\\s+/g,"");if(!v||/rgba\\(\\d+,\\d+,\\d+,0\\)/.test(v)||v==="transparent")return;out.push({k:k,v:v,el:(cn||e.tagName).slice(0,36)})};
@@ -59,7 +63,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src', 'component
       const got = await read(id); if (!got) { strays.push(prof + ' ' + id + ': not drawn'); continue }
       got.forEach(x => {
         const isC = x.k === 'color' || x.k === 'background' || x.k === 'border';
-        if (isC ? !tok.c[x.v] : !tok.l[x.v]) strays.push(prof + ' ' + id + ' ' + x.el + ' ' + x.k + ' ' + x.v);
+        if (isC ? !tok.c[qa(x.v)] : !tok.l[x.v]) strays.push(prof + ' ' + id + ' ' + x.el + ' ' + x.k + ' ' + x.v);
       });
       seen[id] = seen[id] || {}; seen[id][prof] = got.filter(x => x.k === 'color' || x.k === 'background').map(x => x.v).sort().join(',');
     }

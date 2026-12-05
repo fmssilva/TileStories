@@ -16,7 +16,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:calc(15px*var(--ts-text
 :root{
   --bg:#E9ECF2; --ink:#151B27; --muted:#556079; --accent:#1F4FA3; --rule:#CBD2DE;
   --u-bg:#383838; --u-dark:#282828; --u-field:#2A2A2A; --u-edge:#1B1B1B; --u-text:#D2D2D2; --u-dim:#9A9A9A;
-  --u-btn:#585858; --u-btn-hi:#676767; --u-sel:#2C5D87; --u-help:#9DB7DA; --u-warn:#E8B04A; --u-new:#7FD38F;
+  --u-btn:#585858; --u-btn-hi:#676767; --u-sel:#2C5D87; --u-help:#9DB7DA; --u-warn:#E8B04A; --u-new:#7FD38F; --u-bad:#6B2A24; --u-bad-ink:#FFD9D2;
   --u-global:#1F3B66; --u-specific:#1E5A2A; --u-card:#5A3A12;
   --u-line:#3A3A3A; --u-panel:#383838;
 }
@@ -310,6 +310,8 @@ select.u{background-image:linear-gradient(45deg,transparent 50%,#bbb 50%),linear
 .uses{color:var(--u-dim)}
 .del{appearance:none;border:1px solid var(--u-edge);background:var(--u-btn);color:#ddd;min-width:22px;height:19px;border-radius:3px;cursor:pointer;font-size:calc(11px*var(--ts-text-step,1));padding:0 4px}
 .del:disabled{opacity:.35;cursor:not-allowed}
+/* destructive (V7b2): every Delete / Remove in the Editor is red: a deep red ground, light ink (9:1) */
+.del,.ubtn.del{background:var(--u-bad);border-color:#8A3A30;color:var(--u-bad-ink)} .del:not(:disabled):hover,.ubtn.del:not(:disabled):hover{background:#80332A}
 .btnrow{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
 .json{margin:10px 0 0;background:#1E1E1E;border:1px solid #111;border-radius:4px;max-height:240px;overflow:auto}
 .json pre{margin:0;padding:8px 10px;font:calc(11px*var(--ts-text-step,1))/1.45 var(--mono);color:#C9D7C3;white-space:pre}

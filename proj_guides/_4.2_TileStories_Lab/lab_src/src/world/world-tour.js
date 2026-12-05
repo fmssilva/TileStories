@@ -392,6 +392,11 @@ rowDemos(function(key){
   m=/^D\.wall\.(standM|leashM)$/.exec(key);if(m)return{wall:true,wait:0,act:function(){wtDemoTour("g3");setTimeout(function(){camTurn(16,0,0)},900)},ring:".wtour"};
   m=/^D\.card\.blockDefs\.(\w+)\.stage$/.exec(key);if(m)return{wall:true,wait:0,act:function(){wtDemoTour({quick_facts:"g1",before_after:"g6",model_3d:"g0",inline:"g2"}[m[1]]||"g1")},ring:function(){var t=typeof wsTold==="function"&&wsTold(),q=t&&t.getBoundingClientRect(),P=ph.getBoundingClientRect();return q&&q.width>0&&q.height>0&&q.bottom>P.top&&q.top<P.bottom&&q.right>P.left&&q.left<P.right?".wt-stage .wt-cmp|.wt-stage .wt-fact|.wt-stage .wt-flip|[data-m3dwall]":".wt-ball"}};
   m=/^(?:D\.tour\.guideSteps|ui\.fullSteps)\.(\d+)\.where$/.exec(key);if(m){var st=(ui.fullSteps||D.tour.guideSteps)[+m[1]];return st?{wall:true,wait:0,act:function(){wtDemoTour(st.id)},ring:function(){var t=typeof wsTold==="function"&&wsTold(),q=t&&t.getBoundingClientRect(),P=ph.getBoundingClientRect();return q&&q.width>0&&q.height>0&&q.bottom>P.top&&q.top<P.bottom&&q.right>P.left&&q.left<P.right?".wt-stage .wt-cmp|.wt-stage .wt-fact|.wt-stage .wt-flip|[data-m3dwall]":".wt-ball"}}:null}});
+/* the self-test (editor/selftest.js): the tour on the wall as planned for the open card's place: where On tap's Tour plays, and each
+   step's and each block's stage with the balloon's size; Where the tour plays, the sizes and 4.3's In the world change it */
+on("modelSig.sig",function(h){if(!sigWant(/^@D\.(guide\.(tourWhere|wtSize\.)|card\.blockDefs\.\w+\.stage$)/))return h;var p=wtPlaceOfCard();if(!p)return h;
+  var sts=D.tour.guideSteps.concat((D.poi.card||[]).map(function(b){return{ref:"b:"+b.id}}));
+  return h+"#wt:"+wtCan(p.id)+":"+JSON.stringify(sts.map(function(st){var s=wtStageOf(st,p);return[s.stage,s.fell,balloonSizeFor(s.stage,wtAsks(st),D.guide.wtSize)]}))});
 function k2ring(k){return k==="phoneUp"?".wt-tip|.wtour":k==="tilt"||k==="lower"?".wtour":".wt-dock|.wt-ball"}
 /* the one unprompted manager's record(s) of this module (services/unprompted.js, round L2e) */
 unpromptedDef("tour.lookback",{cls:"notice",priority:12,pace:"own",name:"Look back at the wall; You can lower the phone (45 s)",node:"1.5",unity:"WorldTourComfortRule"});

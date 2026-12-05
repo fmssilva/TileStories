@@ -32,7 +32,7 @@ const url = labUrl('#probe');
   const steps = () => R('undoPast.length');
 
   // ---------- [seg] ----------
-  await open('app', { 'ap:look': true });   // the mode a visitor starts on: 1.2 Theme and mode (call 75 d)
+  await open('app', { 'ap:prof': true, 'ap:defaults': true });   // the mode a visitor starts on: 1.1 Profiles › The visitor's defaults (V7a moved it from 1.2)
   let s0 = await steps(); await tap('#ed [data-set="@D.app.theme.mode"][data-v="dark"]');
   ok('[seg] Theme and mode › Mode a visitor starts on › Dark: D.app.theme.mode, the phone dark (its demo: the card at Full), one step', (await R('D.app.theme.mode')) === 'dark' && /ts-mode-dark/.test(await R('ph.className')) && (await R('ui.stop')) === 'full' && (await steps()) === s0 + 1, [await R('ui.stop'), await steps() - s0]);
   await undo(); ok('[seg] ...Undo: Phone again (the Default mode follows the phone, call 36 a: here its light)', (await R('D.app.theme.mode')) === 'follow' && /ts-mode-light/.test(await R('ph.className')), [await R('D.app.theme.mode'), await R('ph.className.match(/ts-mode-\\w+/)[0]')]);
