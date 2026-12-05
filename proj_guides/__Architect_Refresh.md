@@ -124,7 +124,7 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 
 ### 10.1 A correr
 - Lab (src): **E1 · Topo do Editor arrumado** (plano aprovado a 04 dez, refeito sobre a HEAD; prioridade do developer).
-- Plano Unity (só leitura): **kit de efeitos de UI** (existe/não existe, API, modelos, testes em páginas reais).
+- Unity: **FX1 · Kit de efeitos, parte 1** (regras puras + motor na galeria, sem ligar ecrãs; mais a correção do UiMotion que apagava um elemento fechado e reaberto depressa). Antes do DeviceBuild; parar às 15h de domingo se não estiver verde.
 - Estudo: **V7d2 · Estilos certos** (Fase 0): auditoria dos defaults decididos (V1, V2/On tap, V6, V8, global_styles…) vs o Lab; Balões desenhados à mão (pincel, irregular, algumas peças rodadas, mais cor, sem bolinhas laranja); Vidro claro um pouco mais transparente (~82 %); tablet sem margens; onde ficam os botões principais de cada estilo.
 
 ### 10.2 Unity (fila)
@@ -132,7 +132,7 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 2. **Sessão no tablet:** segunda 7 dez (`_6.15/T4_monday_checklist.md`).
 3. **Port da tab App:** depois de ele validar a tab App toda. Inclui o ThemeAsset (estilos, paletas, materiais), `export_lab_theme.js`, o Style → Theme, ThemeParity dos tokens da V7c e as listas `V7a_unity_followup.md` e V7b.
 4. **World container** (V9): `WallPanelView`, `WorldSpotRule`, `ScreenBandRule`, `WallPanelSizeRule`, `WallPanelTurnRule`. Depois da V7f.
-4b. **Kit de efeitos de UI (motor; pedido do developer, 05 dez):** uma API pronta a usar (abrir a partir da origem: o botão + o painel, o resto automático; aparecer suave; parallax; carrossel; som e vibração por papel), presets da biblioteca da V7e, os modelos de página (UXML + PageTemplate) validados em páginas reais (cartão, etiquetas, painéis, o Mini), testes PlayMode + capturas, robusto para não ter de voltar a testar. No Lab fica só a biblioteca, as linhas e presets simples (movimento a 60 %). Plano primeiro.
+4b. **Kit de efeitos de UI (motor; pedido do developer, 05 dez; plano aprovado: E1-E9; FX1 = E1 + E2 + correção do UiMotion, a correr; E3-E9 depois de segunda):** uma API pronta a usar (abrir a partir da origem: o botão + o painel, o resto automático; aparecer suave; parallax; carrossel; som e vibração por papel), presets da biblioteca da V7e, os modelos de página (UXML + PageTemplate) validados em páginas reais (cartão, etiquetas, painéis, o Mini), testes PlayMode + capturas, robusto para não ter de voltar a testar. No Lab fica só a biblioteca, as linhas e presets simples (movimento a 60 %). Plano primeiro.
 5. **Peles à espera da tua validação:** avisos da RA (M3c), Vida da parede (M3h: parte das linhas + modelos), On tap (depois da V2b), tempo (M4), tour + voz (M5a), inquéritos (M13).
 6. **Motores novos:** parados até a tab App ficar validada (decisão de 05 dez).
 
