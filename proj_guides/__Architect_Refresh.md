@@ -127,7 +127,6 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 ### 10.1 A correr
 - Lab (src): **E1 · Topo do Editor arrumado** (plano aprovado a 04 dez, refeito sobre a HEAD; prioridade do developer).
 - Unity: **FX1 · Kit de efeitos, parte 1** (regras puras + motor na galeria, sem ligar ecrãs; mais a correção do UiMotion que apagava um elemento fechado e reaberto depressa). Verde até domingo à noite, senão para; a build é na segunda. Plano `plans/FX_kit_efeitos_plano.md` ✅ aprovado (05 dez), com pesquisa de boas práticas, avaliação de LitMotion/PrimeTween e demos em páginas reais em cada passo.
-- Estudo: **V7d2 · Estilos certos** (Fase 0): auditoria dos defaults decididos (V1, V2/On tap, V6, V8, global_styles…) vs o Lab; Balões desenhados à mão (pincel, irregular, algumas peças rodadas, mais cor, sem bolinhas laranja); Vidro claro um pouco mais transparente (~82 %); tablet sem margens; onde ficam os botões principais de cada estilo.
 
 ### 10.2 Unity (fila)
 1. **DeviceBuild + sessão no tablet:** segunda 7 dez, a build feita no próprio dia, antes da sessão (FULL verde a 05 dez; a chave colada uma vez no painel; `_6.15/T4_monday_checklist.md`).
@@ -153,7 +152,7 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 
 ### 10.3 Lab (fila)
 1. **E1 · Topo do Editor arrumado** 🔨.
-2. **V7d2 · Estilos certos** 🔨 Fase 0 → página → build (correções dos defaults, Balões à mão, Vidro claro ~82 %, clicar num estilo mostra-o no telemóvel).
+2. **V7d2 · Estilos certos** 👀 página `CPsfFsh9QPoN7ojjgLc8Eo` (auditoria: 46 decisões, 30 ✅, 16 ❌; Balões à mão + 7 cores por papel; Vidro claro 82 %; Balões escuro opaco; tablet sem margens; chip «A ver» + Essenciais do estilo) → build (lista de 11; a seguir ao E1).
 3. **V7e · Efeitos e modelos** ✅ maqueta aprovada (05 dez; ele afina os valores no Editor) → build leve no Lab: biblioteca, linhas, presets simples, modelos (lista de 12; Modelos numa tab partilhada). O motor robusto e os testes dos efeitos ficam no Unity (kit de efeitos).
 4. **V7f · Ecrã RA** ✅ V1f4 aprovada (os 2 pontos: linha de cima fica; ícone "pôr na parede" mais claro) + V9 world container → build. Depois Entrada, Definições e Tu.
 5. **V7g · Tab 6** (Explorar e Procurar, 6.5) + o resto da tab App.
@@ -181,6 +180,7 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 | V3 Definições, Ajuda, Explorar, Tu · `EE18nfKnLXVXTH3pRfzKuR` | absorvida pela V7f/V7g (não pedir à parte) |
 | V4 marcadores na parede real + portas · `7qqd6djnZATBhRkSg4Hp2b` | absorvida pela V9 + V7f (não pedir à parte) |
 | V7e efeitos + modelos (maqueta) · `55vyAdWjGLcaUGa7ZLcYs4` | ✅ 05 dez |
+| V7d2 estilos certos (auditoria + maqueta) · `CPsfFsh9QPoN7ojjgLc8Eo` | 👀 aberta |
 | V6 estilos · V7 bloco 0 · V8 catálogo · Eficiência · V9 mundo | ✅ |
 
 ### 10.5 Conteúdo que ele decide
