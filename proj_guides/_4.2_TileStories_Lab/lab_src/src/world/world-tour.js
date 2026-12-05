@@ -141,7 +141,7 @@ function wtLookChanged(was,st){var w=ui.wt;emit("wt.look",st,was);
 var WT_GAP=28;
 function wtHomeSolve(p){var sz=wtBoxSize(ui.wt.size),W=ph.offsetWidth,H=ph.offsetHeight,pb=wtPlaceBox(p),a=worldToScreen(pb.x0,pb.y0),z=worldToScreen(pb.x1,pb.y1),
     Bx={l:Math.min(a.x,z.x),t:Math.min(a.y,z.y),r:Math.max(a.x,z.x),b:Math.max(a.y,z.y)},cx=(Bx.l+Bx.r)/2,cy=(Bx.t+Bx.b)/2,G=WT_GAP,w=sz.w,h=sz.h,
-    band={x0:16,y0:wtTopBand(),x1:W-16,y1:H-wtFootBand()},az=wtAzuSize(),
+    band={x0:16,y0:worldBand().y0,x1:W-16,y1:H-worldBand().foot},az=wtAzuSize(),
     others=(WORLD.placed||[]).filter(function(q){return!q.hidden&&!q.off}).map(function(q){return{x:q.x,y:q.y,w:q.w,h:q.h,own:q.id===p.id}}),
     marks=D.wall.pois.filter(function(q){return q!==p&&scopeShown(q,scopeNow())}).map(function(q){var s=worldToScreen(q.pos.x,q.pos.y),r=(parseFloat(themeVar("--ts-touch-target"))||48)/2;return{x:s.x-r,y:s.y-r,w:2*r,h:2*r}}),
     feet={right:{x:Bx.r+az*0.45-az/2,y:Bx.b-az,w:az,h:az},left:{x:Bx.l-az*0.45-az/2,y:Bx.b-az,w:az,h:az}},
@@ -162,9 +162,6 @@ function wtHomeSolve(p){var sz=wtBoxSize(ui.wt.size),W=ph.offsetWidth,H=ph.offse
 function wtBoxSize(size){var bead=parseFloat(themeVar("--ts-balloon-bead"))||48,cw=parseFloat(themeVar("--ts-balloon-caption"))||260;
   // the Caption's height as drawn (its words take one line or two), else two lines' worth
   if(size==="bead")return{w:bead,h:bead};if(size==="caption")return{w:cw,h:ui.wt&&ui.wt.measured&&ui.wt.measured.caption||96};return{w:cw,h:Math.round(ph.offsetHeight*(parseFloat(themeVar("--ts-balloon-panel"))||60)/100)}}
-/* the band the balloon keeps to: under the main screen's search and the route's wall strip (round P10.2), over the dock */
-function wtTopBand(){var top=ph.getBoundingClientRect().top,b=16;[".mainc .mn-top",".wstrip"].forEach(function(s){var t=ph.querySelector(s);if(t&&t.getClientRects().length)b=Math.max(b,Math.round(t.getBoundingClientRect().bottom-top)+8)});return b}
-function wtFootBand(){var d=ph.querySelector(".gdock");if(!d||!d.getClientRects().length)return 24;return Math.round(ph.getBoundingClientRect().bottom-d.getBoundingClientRect().top)+12}
 
 /* ----- the drawing ----- */
 /* not an icon (the tour string, a route line driven by the walk): drawn here, Unity Painter2D */
@@ -180,7 +177,7 @@ function wtDraw(force){var w=ui.wt,p=wtPlace();if(!w||!p)return;var l=wtLayer(),
   ph.classList.toggle("wt-ba",!!w.stage&&w.stage.kind==="before_after"&&w.stage.stage==="wall");
   var W=ph.offsetWidth,H=ph.offsetHeight,P=worldToScreen(p.pos.x,p.pos.y),path=l.querySelector(".wt-string .wt-line"),svg=l.querySelector(".wt-string");
   svg.setAttribute("viewBox","0 0 "+W+" "+H);
-  if(tied){var b=l.querySelector(".wt-ball");if(!b)return;var A=worldToScreen(w.s.x,w.s.y),bw=b.offsetWidth,bh=b.offsetHeight,x=Math.max(12,Math.min(W-12-bw,A.x-bw/2)),y=Math.max(wtTopBand(),Math.min(H-wtFootBand()-bh,A.y-bh/2));
+  if(tied){var b=l.querySelector(".wt-ball");if(!b)return;var A=worldToScreen(w.s.x,w.s.y),bw=b.offsetWidth,bh=b.offsetHeight,x=Math.max(12,Math.min(W-12-bw,A.x-bw/2)),y=Math.max(worldBand().y0,Math.min(H-worldBand().foot-bh,A.y-bh/2));
     b.style.left=x.toFixed(1)+"px";b.style.top=y.toFixed(1)+"px";if(w.fade&&performance.now()-w.fade<40)b.classList.add("wt-fadein");w.ballBox={l:x,t:y,r:x+bw,b:y+bh};
     // the balloon placed for the height it has: drawn at another, its home is solved again (its spring glides there)
     w.measured=w.measured||{};if(size==="caption"&&Math.abs((w.measured.caption||96)-bh)>4){w.measured.caption=bh;w.rehome=true}
@@ -229,7 +226,7 @@ function wtDockHtml(p){var nm=L(p.name),lk=ui.wt.link,side=ui.wt.side==="left"?"
 function wtDockSide(){var p=wtPlace();if(!p)return"left";var P=worldToScreen(p.pos.x,p.pos.y);return P.x<ph.offsetWidth/2?"left":"right"}
 /* the dock point: the screen's edge on the line from the centre to the place, inset; it shrinks as the place nears (MRTK's
    DirectionalIndicator), the arrow turned to the place */
-function wtDockPlace(d,P,W,H){if(!d)return;var cx=W/2,cy=H/2,dx=P.x-cx,dy=P.y-cy,top=wtTopBand()+28,bot=H-wtFootBand()-96,m=48,tx=dx?((dx>0?W-m:m)-cx)/dx:Infinity,ty=dy?((dy>0?bot:top)-cy)/dy:Infinity,t=Math.min(Math.abs(tx),Math.abs(ty));
+function wtDockPlace(d,P,W,H){if(!d)return;var cx=W/2,cy=H/2,dx=P.x-cx,dy=P.y-cy,top=worldBand().y0+28,bot=H-worldBand().foot-96,m=48,tx=dx?((dx>0?W-m:m)-cx)/dx:Infinity,ty=dy?((dy>0?bot:top)-cy)/dy:Infinity,t=Math.min(Math.abs(tx),Math.abs(ty));
   if(!isFinite(t))t=0;var x=cx+dx*t,y=cy+dy*t,far=Math.hypot(Math.max(0,-P.x,P.x-W),Math.max(0,-P.y,P.y-H)),k=0.9+0.1*Math.min(1,far/W),hw=d.offsetWidth*k/2;
   // the pill kept inside the screen (its name never cut at the edge)
   x=Math.max(12+hw,Math.min(W-12-hw,x));
@@ -247,7 +244,7 @@ function wtAzu(p,P,st){if(guideSetting("mascot")===false||ui.wt.end){azWallOff()
   if(lookAwayTied(st)||st==="lowered"){to=wtAzuLedge(p,size)}
   // away: the edge lean on the place's side, under the docked Bead (never on it), its share in view the edge record's
   else{var sd=wtDockSide(),e=azEdgeNow(),iv=e&&e.in_view?+e.in_view:0.6,da=ui.wt.dockAt||{y:P.y};to={x:sd==="left"?size*(iv-0.5):W-size*(iv-0.5),y:da.y+size+28}}
-  to.y=Math.max(wtTopBand()+size,Math.min(H-wtFootBand(),to.y));var hop=ui.wt.hop;ui.wt.hop=false;azWallStand(to,size,hop,null,!!ui.wt.link);ui.wt.azu={x:to.x,y:to.y,size:size};
+  to.y=Math.max(worldBand().y0+size,Math.min(H-worldBand().foot,to.y));var hop=ui.wt.hop;ui.wt.hop=false;azWallStand(to,size,hop,null,!!ui.wt.link);ui.wt.azu={x:to.x,y:to.y,size:size};
   G.azLookAt={x:P.x,y:P.y,key:"wt:place",at:performance.now()}}
 /* Azu's ledge on the balloon's side (call 110 c): beside the place's box at its foot when the balloon is beside it; on its top ledge,
    next to the balloon, when the balloon floats above it. Then Azu keeps off the balloon, the step's stage (the facts, the wipe, the

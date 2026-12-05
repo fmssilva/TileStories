@@ -1,0 +1,10 @@
+/* The wall panel (world/wall-panel.js, round V7f2): the frame every content stands in on the wall, and its line to the place. The line is
+   the Line class's (its width from cm on the real wall, at least its min px), its skin the style's: the glass's ink over a halo of the
+   surface (two lines: one of the two tones always holds on the wall). Under an open control the panel hides (its class's Hides under controls). Unity:
+   WallPanelView, WorldLineView (a LineRenderer, TransformZ) (Native). */
+.wpanel{position:absolute;box-sizing:border-box;transform-origin:50% 50%}
+.wpanel.wp--under{visibility:hidden}
+.wp-line{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.wp-line line{stroke-linecap:round}
+.wp-line .wp-line__halo{stroke:var(--ts-surface);opacity:.85}
+.wp-line .wp-line__core{stroke:var(--ts-glass-over-ink)}

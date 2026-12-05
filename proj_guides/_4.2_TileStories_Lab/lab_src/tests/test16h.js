@@ -73,7 +73,7 @@ const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? FAM : process.env
 
   // ---------- [popout] ----------
   await tour(); await R('G.explicitPause=true;pauseTour();G.explicitPause=false;var j=D.tour.guideSteps.findIndex(function(s){return s.id==="g6"});stopSpeech();G.i=j;runStep();G.explicitPause=true;pauseTour();G.explicitPause=false;""'); await W(400);
-  const p1 = await J('(function(){var m=ph.querySelector(".mpop"),c=ph.querySelector(".cmini");if(!m||!c)return null;var a=phRect(m),b=phRect(c);return{t:m.textContent,above:a.t+a.h<=b.t+1,sheet:WALL_SHEETS.indexOf(".mpop")>=0}})()');
+  const p1 = await J('(function(){var m=ph.querySelector(".mpop"),c=ph.querySelector(".cmini");if(!m||!c)return null;var a=phRect(m),b=phRect(c);return{t:m.textContent,above:a.t+a.h<=b.t+1,sheet:WORLD_CONTROLS.indexOf(".mpop")>=0}})()');
   await tap('.mpop'); await W(300); const p3 = await J('ui.stop');
   await tour(); await R('G.explicitPause=true;pauseTour();G.explicitPause=false;var j=D.tour.guideSteps.findIndex(function(s){return s.id==="g6"});stopSpeech();G.i=j;runStep();""'); await W(300);
   await R('var j=D.tour.guideSteps.findIndex(function(s){return s.id==="g9"});stopSpeech();G.i=j;runStep();G.explicitPause=true;pauseTour();G.explicitPause=false;""'); await W(400);

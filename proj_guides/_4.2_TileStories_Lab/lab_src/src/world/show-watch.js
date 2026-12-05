@@ -71,7 +71,7 @@ function wchSpotTick(s){var g=spotGuide(wchView(),s.span,wchBest(s.span)),sp=s.s
   wchDraw("spot",'<div class="wch-meter" role="status"><b>'+esc(fmt(TXT("sw_spot_meter"),pc+" %"))+'</b><i style="--wch-k:'+Math.min(1,g.fit).toFixed(2)+'"></i></div>'+arrow+
     compHtml("chip",{label:TXT("sw_spot_here"),attrs:' data-wch="here"'}));
   // under the scene's top bar (its Skip), clear of the search field
-  var el=WCH.el.spot;if(el)el.style.top=(wtTopBand()+56)+"px"}
+  var el=WCH.el.spot;if(el)el.style.top=(worldBand().y0+56)+"px"}
 function wchSpotDone(why){var s=G.scene;if(!s||s.hold!=="spot")return;s.hold="";s.spot.done=why;ph.classList.remove("wch-spotting");wchDraw("spot",null);wsLog(s,"good spot",why);s.last=performance.now()}
 
 /* ----- the aim target (on the wall): a pilot's sight on the shot playing, an arrow at the edge when it is off the screen ----- */

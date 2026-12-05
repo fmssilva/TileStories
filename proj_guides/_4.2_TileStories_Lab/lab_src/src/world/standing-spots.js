@@ -67,7 +67,7 @@ function ssTick(){var st=ui.ss.stand;if(st&&performance.now()-st.t0>SS_RULES.hol
   if(ui.ss.back&&!was)emit("ss.back",Math.round(ssDistNow()*100)/100);
   var el=ph.querySelector(".ss-pill"),pill=on?ssPillHtml():null;if(!pill){if(el)el.remove();ui.ss.shown="";return}
   if(!el){el=document.createElement("div");el.className="ss-pill";el.setAttribute("role","status");ph.appendChild(el)}
-  if(el._h!==pill.h){el.innerHTML=pill.h;el._h=pill.h}el.dataset.ss=pill.k;ui.ss.shown=pill.k;el.style.top=(wtTopBand()+8)+"px"}
+  if(el._h!==pill.h){el.innerHTML=pill.h;el._h=pill.h}el.dataset.ss=pill.k;ui.ss.shown=pill.k;el.style.top=(worldBand().y0+8)+"px"}
 setInterval(ssTick,200);
 /* a tap on the stand pill closes it (A step back stays while the phone is too close) */
 ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest(".ss-pill");if(!t||t.dataset.ss!=="stand")return;e.stopPropagation();ui.ss.stand=null;ssTick()},true);

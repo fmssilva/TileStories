@@ -25,7 +25,7 @@ const { chromium, labUrl } = require('./pw');
       'ui.device="' + dev + '";P.profile.theme="premium";P.profile.mode="light";P.profile.text="m";emit("profileChanged","t15w");goScreen("main",{stop:"closed",reset:true});renderPhone(false);""';
     // the camera centred on a wall point (plane units) at a zoom, frontal
     const at = (x, z) => 'var pl=D.wall.plane;ui.camZoom=' + z + ';ui.camYaw=ui.camPitch=ui.camRoll=0;var g=camGeom(),sx=g.W-g.dw,sy=g.H-g.dh;ui.camX=sx?Math.max(0,Math.min(1,(g.W/2-' + x + '/pl.w*g.dw)/sx)):.5;ui.camY=.5;camPaint();renderPhone(false);worldKick();""';
-    if (MUT.includes('land')) await R('var __wb=wallLabelBand;wallLabelBand=function(e){var r=__wb(e),br=ph.querySelector(".mainc .mn-bar");if(br)r.y1=Math.min(r.y1,(br.offsetTop-6-e.g.oy)/e.sc);return r};""');
+    if (MUT.includes('land')) await R('var __wb=worldBand;worldBand=function(o){var r=__wb(o),e=o&&o.units,br=ph.querySelector(".mainc .mn-bar");if(e&&br)r.y1=Math.min(r.y1,(br.offsetTop-6-e.g.oy)/e.sc);return r};""');
     if (MUT.includes('keepout')) await R('extPoint("world.labelChrome").length=0;""');
     if (MUT.includes('timeland')) await R('var __td=tcDraw;tcDraw=function(){var r=__td.apply(null,arguments),el=ph.querySelector(".tc--menu");if(el){el.style.bottom=(ph.offsetHeight+8)+"px";el.style.right=""}return r};""');
     if (MUT.includes('offedge')) await R('var __lp=labelsPlace;labelsPlace=function(){var r=__lp.apply(null,arguments);r.forEach(function(x){if(x&&x.off)x.hidden=false});return r};""');

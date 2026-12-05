@@ -1,0 +1,109 @@
+// test16i (Playwright + the installed Edge, about 2 min): node tests/test16i.js -> PASS/FAIL per check. Round V7f2, the AR screen part 2: the
+// world's classes and the wall panel (world/world.js D.wall.world, worldBand, worldSizeFrac, worldTurn, WORLD_LADDER; world/wall-panel.js;
+// world/card-wall.js the tablet; card/mini-player.js Back to its place; world/on-tap.js as the panel's content).
+// [band]    one band: the old bands are gone; the Mini and the guide's panel bound it; with the guide's panel open no name placed meets it
+//           and every marker under it hides.
+// [solver]  one solver: On tap's float and the tablet both place through wpSpotSolve (the old solvers gone).
+// [size]    the V9 table: 0.8 m 60 %, 1 m 48 %, 1.5 m 32 %, 2.4 m and 3 m 20 %; the tablet at 2 m drawn at 24 % (the console's scene).
+// [turn]    cap 30: yaw 0/20/30/45/-60 -> 0/20/30/30/-30; the tablet and On tap at 45 deg turn 30 (seen at 15).
+// [ladder]  open panel › Azu › markers › labels; a marker under the tablet hides (its own anchor never), no name meets the tablet.
+// [tablet]  the card's Wall toggle by a real click: the card itself inside the frame, no header, no buttons, the hero to the edge, the
+//           Mini on the wall; with the guide on a step that reads its block, the sentence lit.
+// [moved]   a real drag moves the tablet: Back to its place in the Mini; its tap puts it back and the button goes; a double tap does too.
+// MUTATE=1 (or a list of the families): one break per family turns its check red. Redo by hand: Ask Azu's console, scenes v1b_cardwall,
+// v7f2_dist1-3, ontap_turn.
+const { chromium, labUrl } = require('./pw');
+const FAM = ['band', 'solver', 'size', 'turn', 'ladder', 'tablet', 'moved'];
+const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? FAM : process.env.MUTATE.split(',')) : [];
+(async () => {
+  const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' });
+  const p = await b.newPage({ viewport: { width: 1400, height: 900 } });
+  const errs = []; p.on('pageerror', e => errs.push(e.message));
+  await p.goto(labUrl('#probe'), { timeout: 90000 }); await p.waitForFunction(() => window.LAB && window.LAB.run, null, { timeout: 60000 }); await p.waitForTimeout(600);
+  const R = src => p.evaluate(s => LAB.run(s), src), J = src => R('JSON.stringify(' + src + ')').then(JSON.parse), W = ms => p.waitForTimeout(ms), T0 = Date.now();
+  let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info).slice(0, 1200) : '')); };
+  const tsec = n => console.log('TIME ' + n + ' ' + Math.round((Date.now() - T0) / 1000) + ' s');
+  if (MUT.includes('band')) await R('WORLD_CONTROLS=".cmini";""');
+  if (MUT.includes('solver')) await R('wpPlace=function(st,w,h){var A=worldToScreen(0,0);return{b:{x:20,y:200,w:w,h:h},A:A,E:A,side:null,turn:0,seen:0}};""');
+  if (MUT.includes('size')) await R('D.wall.world.panel.size.min=0;""');
+  if (MUT.includes('turn')) await R('D.wall.world.panel.turn.mode="face";""');
+  if (MUT.includes('ladder')) await R('WORLD_LADDER=["marker","label","panel","azu"];""');
+  if (MUT.includes('tablet')) await R('var st=document.createElement("style");st.textContent=".cw-card .ts-topbar{display:flex!important}";document.head.appendChild(st);""');
+  if (MUT.includes('moved')) await R('wpMoved=function(){return false};""');
+  if (MUT.length) console.log('MUTATION: ' + MUT.join(', '));
+  await R('ui.device="phone_p";if(G.gd){G.gd.manual=true;if(G.gd.cur)gdStop("t16i")}if(G.on)stopTour();closeOverlays();LAB.previewBar=false;P.profile.lang="en";P.profile.text="m";P.profile.motion="reduced";P.profile.theme="premium";P.guide.mute=true;P.guide.captions=true;P.introSeen=true;P.profile.asked=true;D.guidance.on=false;D.app.welcome.on=false;D.card.hints.on=false;G.gd.camPerm="allowed";P.prefs.azuTip=true;on("unprompted.busy",function(){return"t16i"});emit("profileChanged","t16i");renderAll(false);""');
+  const base = 'LAB.wpDist=null;if(G.on)stopTour();hideStopUi();if(typeof cwOff==="function")cwOff();closeOverlays();if(ui.tap)tapClose(true);if(LAB.wall!=="lisbon")setWall("lisbon");LAB.ar.dev="tracking";camTurn(0,0,0);goScreen("main",{stop:"closed"});renderPhone(false);""';
+  const tap = async sel => { const r = await J(`(function(){var e=ph.querySelector(${JSON.stringify(sel)});if(!e||!e.getClientRects().length)return null;var b=e.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2,h=document.elementFromPoint(x,y);return{x:x,y:y,own:!!h&&(e===h||e.contains(h))}})()`); if (!r) return false;
+    if (r.own) await p.mouse.click(r.x, r.y); else await R(`ph.querySelector(${JSON.stringify(sel)}).click();""`); await W(250); return true };
+  const toWall = async () => { await R(base); await R('pointOpen("painting");goScreen("main",{stop:"half"});renderPhone(false);""'); await W(400); const t = await tap('.ts-topbar [data-cw="wall"]'); await W(500); return t };
+  const scene = async id => { await R(`window.__sc=null;var s=AGSCENES.filter(function(x){return x.id==="${id}"})[0];s.setup();Promise.resolve(s.act()).then(function(r){if(s.end)s.end();window.__sc=r});""`);
+    for (let i = 0; i < 80; i++) { const r = await J('window.__sc'); if (r) return r; await W(100) } return [false, 'no answer'] };
+
+  // ---------- [band] ----------
+  await R(base); await W(300); await tap('.gbtn-wrap.onwall .gbtn'); await W(700); await R('worldKick();""'); await W(500);
+  const bd = await J('(function(){var g=ph.querySelector(".gbmenu.gb-sheet"),c=g?phRect(g):null,B=worldBand(),lab=(WORLD.placed||[]).filter(function(q){return!q.hidden&&c&&q.x<c.l+c.w&&q.x+q.w>c.l&&q.y<c.t+c.h&&q.y+q.h>c.t}).map(function(q){return q.id}),under=D.wall.pois.filter(function(q){var P=worldToScreen(q.pos.x,q.pos.y);return c&&P.x>c.l&&P.x<c.l+c.w&&P.y>c.t&&P.y<c.t+c.h}),hid=under.filter(function(q){return firstAnswer("world.placeMarker",q)==="hide"}).length;return{panel:c,y1:B.y1,names:lab,under:under.length,hid:hid,gone:[typeof wallLabelBand,typeof wallUnderSheet,typeof tapBand,typeof wtTopBand,typeof wtFootBand]}})()');
+  ok('[band] one band (wallLabelBand, wallUnderSheet, tapBand, wtTopBand, wtFootBand gone); the guide panel bounds it; no name placed meets the panel; every marker under it hides',
+    bd.panel && bd.gone.every(x => x === 'undefined') && bd.y1 <= bd.panel.t && bd.names.length === 0 && bd.under > 0 && bd.hid === bd.under, bd);
+  tsec('band');
+
+  // ---------- [solver] ----------
+  await R(base); await R('window.__n=0;window.__s=wpSpotSolve;wpSpotSolve=function(){__n++;return __s.apply(null,arguments)};""');
+  await R('tapOpen("ribeira_palace");""'); await W(700); const n1 = await J('[__n,!!(ui.tap&&ui.tap.spot&&ui.tap.spot.side)]');
+  await R('__n=0;""'); await toWall(); const n2 = await J('[__n,!!ph.querySelector(".cwall .wpanel"),typeof tapSpotSolve,typeof wtHomeSolve]');
+  await R('wpSpotSolve=__s;""');
+  ok('[solver] one solver: On tap\'s float and the tablet both place through wpSpotSolve (tapSpotSolve gone)', n1[0] > 0 && n1[1] && n2[0] > 0 && n2[1] && n2[2] === 'undefined', { n1, n2 });
+  tsec('solver');
+
+  // ---------- [size] ----------
+  const sz = await J('[0.8,1,1.5,2.4,3].map(function(d){return Math.round(worldSizePx("panel",d,390)/390*100)})');
+  const s2 = await scene('v7f2_dist2');
+  ok('[size] V9\'s table: 0.8 m 60 %, 1 m 48 %, 1.5 m 32 %, 2.4 m and 3 m 20 %; the tablet at 2 m drawn at 24 % of the width', JSON.stringify(sz) === '[60,48,32,20,20]' && s2[0] === true, { sz, s2 });
+  tsec('size');
+
+  // ---------- [turn] ----------
+  const tn = await J('[0,20,30,45,-60].map(function(y){return worldTurn(y,"panel")})');
+  await toWall(); await R('camTurn(45,0,0);""'); await W(400); const tt = await J('{turn:ui.cw.at.turn,seen:ui.cw.at.seen,tf:ph.querySelector(".cwall .wpanel").style.transform}');
+  await R(base + ';camTurn(45,0,0);tapOpen("ribeira_palace");""'); await W(700); const to = await J('ui.tap&&ui.tap.spot&&{wall:ui.tap.spot.wall,hinge:ui.tap.spot.hinge,seen:ui.tap.spot.seen}'); await R('camTurn(0,0,0);""');
+  ok('[turn] cap 30: yaw 0/20/30/45/-60 turn 0/20/30/30/-30; at 45 deg the tablet and On tap turn 30 toward the phone, seen at 15',
+    JSON.stringify(tn) === '[0,20,30,30,-30]' && tt.turn === 30 && Math.abs(tt.seen - 15) < 0.01 && /rotateY/.test(tt.tf) && to && to.wall && Math.abs(to.hinge - 30) < 0.5 && Math.abs(to.seen - 15) < 0.5, { tn, tt, to });
+  tsec('turn');
+
+  // ---------- [ladder] ----------
+  await toWall(); await W(300);
+  // the tablet moved over another place's marker (the visitor's own drag), then the frame placed again
+  const ld = await J('(function(){var a=ui.cw.place,t=phRect(ph.querySelector(".cwall .wpanel")),q=D.wall.pois.filter(function(x){if(x.id===a)return false;var P=worldToScreen(x.pos.x,x.pos.y);return P.x>20&&P.x<370&&P.y>130&&P.y<700})[0];if(!q)return null;var P=worldToScreen(q.pos.x,q.pos.y);ui.cw.dx+=P.x-(t.l+t.w/2);ui.cw.dy+=P.y-(t.t+t.h/2);cwPlace(ph.querySelector(".cwall"));worldKick();return q.id})()');
+  await W(600);
+  const lg = await J(`(function(){var c=phRect(ph.querySelector(".cwall .wpanel")),q=placeById(${JSON.stringify(ld)}),an=placeById(ui.cw.place),names=(WORLD.placed||[]).filter(function(L){return!L.hidden&&L.x<c.l+c.w&&L.x+L.w>c.l&&L.y<c.t+c.h&&L.y+L.h>c.t}).map(function(L){return L.id});
+    return{order:[worldGivesWay("label","marker"),worldGivesWay("marker","azu"),worldGivesWay("azu","panel"),worldGivesWay("panel","label"),worldGivesWay("line","panel")],under:q&&firstAnswer("world.placeMarker",q),anchor:an&&firstAnswer("world.placeMarker",an),names:names,hidden:ph.querySelector(".cwall .wpanel").classList.contains("wp--under")}})()`);
+  ok('[ladder] open panel › Azu › markers › labels (lines never move); a marker under the tablet hides, its anchor never; no name meets the tablet',
+    !!ld && JSON.stringify(lg.order) === '[true,true,true,false,false]' && lg.under === 'hide' && lg.anchor !== 'hide' && lg.names.length === 0 && !lg.hidden, { ld, lg });
+  tsec('ladder');
+
+  // ---------- [tablet] ----------
+  const tw = await toWall();
+  const tb = await J('(function(){var t=ph.querySelector(".cwall .wpanel"),cl=t&&t.querySelector(".cw-clip"),h=t&&t.querySelector(".cw-card .hero"),vis=function(s){return t?[].filter.call(t.querySelectorAll(s),function(x){return x.getClientRects().length&&getComputedStyle(x).display!=="none"}).length:-1};if(!t)return null;var a=phRect(cl),c=phRect(h);return{btns:vis("button,.ts-ibtn"),head:vis(".ts-topbar"),nav:vis(".ts-navbar"),edge:[Math.abs(a.l-c.l),Math.abs(a.l+a.w-c.l-c.w),Math.abs(a.t-c.t)],mini:!!ph.querySelector(".cmini.cmini--wall"),stop:ui.stop,scale:ui.cw.z}})()');
+  await R('var m=null;[].forEach.call(ph.querySelectorAll(".ts-topbar [data-act=cardmin]"),function(b){if(b.getClientRects().length)m=m||b});""');
+  await R(base); await R('pointOpen("painting");goScreen("main",{stop:"half"});renderPhone(false);startTour();""'); await W(1200);
+  await tap('.ts-topbar [data-act="cardmin"]'); await W(500); await tap('.cmini [data-cmini="wall"]'); await W(600);
+  await R('var j=D.tour.guideSteps.findIndex(function(st){return!st.text&&/^r:/.test(st.ref)});stopSpeech();G.i=j;runStep();""'); await W(1500);
+  const gl = await J('{on:!!ui.cw,tour:G.on,told:ui.cw&&ui.cw.told,lit:ui.cw&&ui.cw.lit,mark:!!ph.querySelector(".cwall mark.cw-lit"),cap:!!ph.querySelector(".cmini .cmini__cap")}'); await R('if(G.on)stopTour();""');
+  ok('[tablet] the card\'s Wall toggle (a real click): the card itself in the frame (no header, no nav bar, no buttons), the hero to the frame\'s edge, the Mini on the wall; with the guide on a step reading its block, the tablet lit there and the caption in the Mini',
+    tw && tb && tb.btns === 0 && tb.head === 0 && tb.nav === 0 && tb.edge.every(x => x < 1.5) && tb.mini && tb.stop === 'closed' && gl.on && gl.tour && /^r:/.test(gl.told) && gl.lit.length > 20 && gl.mark && gl.cap, { tb, gl });
+  tsec('tablet');
+
+  // ---------- [moved] ----------
+  await toWall(); const c0 = await J('(function(){var t=ph.querySelector(".cwall .wpanel"),b=t.getBoundingClientRect();for(var i=1;i<10;i++)for(var j=1;j<10;j++){var x=b.left+b.width*i/10,y=b.top+b.height*j/10,h=document.elementFromPoint(x,y);if(h&&t.contains(h))return{x:x,y:y}}return{x:b.left+b.width/2,y:b.top+b.height/2,none:true}})()');
+  await p.mouse.move(c0.x, c0.y); await p.mouse.down(); await p.mouse.move(c0.x + 20, c0.y - 30, { steps: 5 }); await p.mouse.move(c0.x + 40, c0.y - 80, { steps: 6 }); await p.mouse.up(); await W(300);
+  const m1 = await J('{moved:wpMoved(ui.cw),dy:ui.cw.dy,home:!!ph.querySelector(\'.cmini [data-cmini="home"]\')}');
+  await tap('.cmini [data-cmini="home"]'); await W(300); const m2 = await J('{moved:wpMoved(ui.cw),home:!!ph.querySelector(\'.cmini [data-cmini="home"]\')}');
+  await p.mouse.move(c0.x, c0.y); await p.mouse.down(); await p.mouse.move(c0.x - 40, c0.y - 60, { steps: 6 }); await p.mouse.up(); await W(200);
+  const c1 = await J('(function(){var t=ph.querySelector(".cwall .wpanel"),b=t.getBoundingClientRect();for(var i=1;i<10;i++)for(var j=1;j<10;j++){var x=b.left+b.width*i/10,y=b.top+b.height*j/10,h=document.elementFromPoint(x,y);if(h&&t.contains(h))return{x:x,y:y}}return{x:b.left+b.width/2,y:b.top+b.height/2,none:true}})()');
+  await p.mouse.click(c1.x, c1.y); await W(80); await p.mouse.click(c1.x, c1.y); await W(300); const m3 = await J('{moved:wpMoved(ui.cw),home:!!ph.querySelector(\'.cmini [data-cmini="home"]\')}');
+  ok('[moved] a real drag moves the tablet and Back to its place shows in the Mini; its tap puts it back (the button goes); a double tap does too',
+    m1.moved && m1.dy < -40 && m1.home && !m2.moved && !m2.home && !m3.moved && !m3.home, { m1, m2, m3 });
+  tsec('moved');
+
+  await R(base);
+  ok('no page errors', !errs.length, errs.slice(0, 3));
+  console.log(fails ? 'FAILED ' + fails : 'ALL PASS'); await b.close(); process.exit(fails ? 1 : 0);
+})();

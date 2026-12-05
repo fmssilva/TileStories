@@ -62,7 +62,7 @@ var ED_NODES=[
   /* the index's 3.3.6 Card and 3.3.7 Guide script: the Lab keeps their ids (3.3.7, 3.3.8: links and tests name them), the index gives their numbers */
   {id:"3.3.7",tab:"places",parent:"3.3",fo:"n:3.3.7"},{id:"3.3.8",tab:"places",parent:"3.3",fo:"m3"},
   {id:"4.1",tab:"card",fo:"s1"},{id:"4.2",tab:"card",fo:"s2"},{id:"4.3",tab:"card",fo:"s3"},{id:"4.4",tab:"card",fo:"s4"},{id:"4.5",tab:"card"},
-  {id:"4.6",tab:"card",fo:"s5"},{id:"4.7",tab:"card",fo:"s8"},
+  {id:"4.6",tab:"card",fo:"s5"},{id:"4.7",tab:"card",fo:"s8"},{id:"4.9",tab:"card",fo:"cw:onwall"},
   /* the index's 4.8 Test: each tab's Test node last */
   {id:"4.0",tab:"card",fo:"s0"},
   {id:"5.1",tab:"library",fo:"ml:all"},{id:"5.2",tab:"library"},{id:"5.3",tab:"library"},{id:"5.4",tab:"library"},{id:"5.5",tab:"library",fo:"ml:packs"},{id:"5.6",tab:"library"},{id:"5.7",tab:"library"},
@@ -124,7 +124,7 @@ var ED_PLAN={
   "2.2":[{all:"g:6"},{part:"lv:looks"}],
   "2.3":[{all:"g:0"},{part:"tag:playing"},{part:"lb:numbers"}],
   "2.4":[{part:"mk:looks"},{part:"cond:table"},{part:"mk:time"},{part:"mk:rank"},{fo:"g:1"},{fo:"g:3"},{fo:"g:4"},{fo:"g:5"}],
-  "2.5":[{fo:"g:2"},{fo:"g:7"},{fo:"g:8"},{fo:"g:9"}],
+  "2.5":[{part:"g:world"},{fo:"g:2"},{fo:"g:7"},{fo:"g:8"},{fo:"g:9"}],
   "6.0":[{part:"exp:shared"},{part:"exp:gamerules"},{part:"exp:suggest"},{part:"exp:storyrules"},
     {fo:"gt:stories",t:"Stories' words",s:"the story words: the kinds, people say, Look up, Another story here, the offer",parts:[{words:"gt:stories"}]}],
   "6.2":[{part:"exp:game"},{part:"exp:challenge"}],
@@ -158,6 +158,7 @@ var ED_PLAN={
   "4.5":[{part:"tpl:starters"}],
   "4.6":[{all:"s5"}],
   "4.7":[{all:"s8"},{part:"s8topics"}],
+  "4.9":[{inline:"cw:onwall"}],
   "5.2":[{fo:"lk:looks",src:"library"},{fo:"eg:Media",src:"library"},{fo:"eg:Interactive",src:"library"},{fo:"s5viewer",src:"card"}],
   "7.1.1":[{fo:"s7who"},
     {fo:"gt:look",t:"Look",s:"what the mascot is: its character and its 3D model",parts:[{from:"s7mascot",borrow:true},"Character",{part:"set:guide.mascot"},"Model","Props",

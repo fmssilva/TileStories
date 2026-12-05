@@ -81,7 +81,7 @@ function swStop(id){var SN=SW.src[id];if(!SN)return;try{SN.gn.gain.setTargetAtTi
 setInterval(swTick,SOUND_WALK.tick_ms);
 /* the caption on the phone (the captions' place: under the top band, at the left) */
 function swCaption(t){var e=ph.querySelector(".sw-cap");if(!t){if(e)e.remove();return}if(!e){e=document.createElement("div");e.className="sw-cap";e.setAttribute("aria-live","polite");ph.appendChild(e)}
-  if(e.textContent!==t)e.textContent=t;e.style.top=(wtTopBand()+parseFloat(themeVar("--ts-touch-target")||48))+"px"}
+  if(e.textContent!==t)e.textContent=t;e.style.top=(worldBand().y0+parseFloat(themeVar("--ts-touch-target")||48))+"px"}
 /* the visitor's Sounds switch (Settings › Sound and motion) shows while the wall's sections have sounds: the walk can be turned off */
 on("settings.sounds",function(v){return v||swSections().some(function(s){return!!s.snd.clip})});
 /* what the walk does now (the tests, the console, the Editor's line) */

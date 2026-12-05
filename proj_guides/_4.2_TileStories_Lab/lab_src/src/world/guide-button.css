@@ -78,3 +78,6 @@
 .gbtn.gb-drop{scale:1.08;box-shadow:0 0 0 var(--ts-space-1) var(--ts-surface),0 0 0 calc(var(--ts-space-1) + var(--ts-line-width) * 4) var(--ts-accent)}
 /* the capsule in the AI button's slot (Mini position Above the bar) */
 .gbtn-wrap .gb-gcapsule{scale:1.18}
+/* round V7f2: a two-line row's icon tile on its title's line (centred on the title, never between the two lines) */
+.gbmenu .ts-row--two{align-items:flex-start}
+.gbmenu .ts-row--two .ts-row__tile{margin-top:calc(var(--ts-space-3) + var(--ts-size-body) * 0.625 - var(--ts-chrome-disc) / 2)}

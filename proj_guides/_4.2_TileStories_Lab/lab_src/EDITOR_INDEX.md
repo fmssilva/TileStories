@@ -107,7 +107,7 @@ No tag means every depth and every audience.
 
 ## 4 · The tree
 
-Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 102 nodes, 764 rows (660 decided, 38 Unity-only, 66 later; 16 item lists). Nodes shown: 23 built, 24 built (part), 46 planned, 6 later, 3 LAB.
+Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 103 nodes, 773 rows (669 decided, 38 Unity-only, 66 later; 16 item lists). Nodes shown: 22 built, 25 built (part), 47 planned, 6 later, 3 LAB.
 Status: **decided** = settled in the Lab (data shape, rows, flow, look, Unity path): build it as written; **Unity-only** = Unity holds it already or builds it its own way (no Lab design: drawn locked or absent in the Lab); **later** = Unity backlog: not designed in the Lab; its block says when. A row's **Part** is the id of the hand-written part that draws it (§5.8).
 Shown: **built** = every part is drawn in Unity (a drawer, or a live row of the index); built (part): some are; **planned** = decided, waits for its milestone; **later** = designed in the Lab round before its milestone; **LAB** = only the Lab draws it; **generated** = a node's and a tab's `shown` is written by render_index.py from the C# sources (the [EditorPart] and [EditorRow] ids, the rows with a `field`), never typed; --check fails on a stale value; EditorShownRule is its twin in C#. The Editor dims every part without a registered drawer and shows its milestone as a chip; EditorPartRegistry fails a part whose block is in BuiltBlocks without a drawer.
 Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2's step 0, the design system; M2a · M2b · M2c = M2's three rounds); LAB = never built; none = no Unity part. A node or tab over several milestones lists them ("M1 · M12"); its parts and rows carry their own.
@@ -116,9 +116,9 @@ Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2
 
 - **0 · Editor tools**: 0.1 Editing (M1, built) · 0.2 The scope bar (M2a2, built) · 0.4 Phone preview (M2, planned) · 0.6 Editor navigation (M1, built) · 0.3 Profile differences (M14, later) · 0.5 The Scene view (M1, built) · 0.7 Unity's developer chrome (M1, built) · 0.8 The assistant's panel (M14, later) · 0.10 Editor preferences (M1 · M2a2, planned)
 - **1 · App**: 1.1 Profiles (M2a2, built (part)) · 1.2 Styles (M2.0, built (part)) [1.2.1 Tokens (M2.0, built (part)) · 1.2.3 Elements (M2.0, built) · 1.2.4 Components (M2.0, built) · 1.2.7 Panels (M2.1, planned) · 1.2.9 Effect defaults (M2.1, built) · 1.2.8 Page templates (M2.1, planned) · 1.2.10 Materials (M2.1, built) · 1.2.5 Effects (M2.0, built) · 1.2.6 Lab tools (none, LAB)] · 1.3 Screens (M2.0, built (part)) [1.3.1 Actions (M2.0, built) · 1.3.2 Start and first run (M2a, built (part)) · 1.3.3 Settings and You (M2.0 · M2, built (part)) · 1.3.4 Main AR screen (M2, built (part)) · 1.3.6 Explore and Today's city (M2 · M9, planned) · 1.3.7 Find (M10, built (part))] · 1.4 Sound and haptics (M2, built (part)) · 1.5 Policy (M2, built (part)) · 1.6 On every wall (M14, later) · 1.7 Feedback (M2 · M13, built) · 1.8 Together (M8, planned) · 1.9 After the visit (M11, planned) [1.9.1 What next? (M11, planned) · 1.9.2 Capture and share (M11, planned) · 1.9.3 Album (M11, planned)]
-- **2 · Marker Config**: 2.1 Categories (M3, built) · 2.2 Hierarchy Levels (M3, built (part)) · 2.3 Labels and tags (M3, built (part)) · 2.4 Markers (M3, built (part)) · 2.5 Orientation · LOD · Zoom · Displacement (M3, built) · 2.7 On tap (M3, planned)
+- **2 · Marker Config**: 2.1 Categories (M3, built) · 2.2 Hierarchy Levels (M3, built (part)) · 2.3 Labels and tags (M3, built (part)) · 2.4 Markers (M3, built (part)) · 2.5 In the world (M3, built (part)) · 2.7 On tap (M3, planned)
 - **3 · Places**: 3.1 The wall (M3, built (part)) [3.1.1 Identity and theme (M3, planned) · 3.1.2 Tracking (M3, built) · 3.1.3 Standing (M3, planned) · 3.1.4 The wall's time (M4, built) · 3.1.5 On the wall (M3, planned) · 3.1.6 Questions (M7, built (part)) · 3.1.7 Georeference (M9, planned)] · 3.2 A zone (M3, built (part)) · 3.3 A POI (M3, built (part)) [3.3.1 Identity (M3, built (part)) · 3.3.2 Position and shape (M3, planned) · 3.3.3 Marker look (M3, planned) · 3.3.4 Media (M3, planned) · 3.3.5 On the wall (M3, planned) · 3.3.6 Card (M3 · M6 · M12, planned) · 3.3.7 Guide script (M5, planned)]
-- **4 · Detail Card**: 4.1 Card (M1 · M12, built (part)) · 4.2 Sections (M1 · M12, built) · 4.3 Blocks (M1 · M12, built (part)) · 4.4 Motion and card effects (M12, planned) · 4.5 Templates (M1 · M12, built (part)) · 4.6 Card Controls (M1 · M2.0 · M12, built) · 4.7 See it as (M12, planned) · 4.8 Test (none, LAB)
+- **4 · Detail Card**: 4.1 Card (M1 · M12, built (part)) · 4.2 Sections (M1 · M12, built) · 4.3 Blocks (M1 · M12, built (part)) · 4.4 Motion and card effects (M12, planned) · 4.5 Templates (M1 · M12, built (part)) · 4.6 Card Controls (M1 · M2.0 · M12, built) · 4.7 See it as (M12, planned) · 4.9 On the wall (M2, planned) · 4.8 Test (none, LAB)
 - **5 · Library**: 5.1 All media (M2, planned) · 5.2 Media looks (M2, planned) · 5.3 Framework stock (M2, built) · 5.4 Wall Kits (M14, later) · 5.5 Packs (M2, built (part)) · 5.6 Labels, credits and partners (M14, later) · 5.7 Authoring (M14, planned)
 - **6 · Experiences**: 6.0 Shared rules (M6 · M7 · M10, planned) · 6.1 Routes (M10, planned) · 6.2 Games (M7, planned) · 6.3 Moments (M6, planned) · 6.4 Stories (M6, planned)
 - **7 · Guide**: 7.0 Media (M14, later) · 7.1 The mascot (M5, built (part)) [7.1.1 Who and look (M5, planned) · 7.1.2 Voice and guide (M5, built) · 7.1.3 Speech on screen and captions (M5, planned) · 7.1.4 Manner and moments (M5, planned) · 7.1.5 Gestures (M5, planned) · 7.1.6 Asking the visitor (M5, planned)] · 7.2 The tour (M5, built (part)) · 7.3 Games on the tour (M7, planned) · 7.4 The mascot speaks up (M5, planned) · 7.5 Ask the mascot (M5 · M15, planned) · 7.6 Test (none, LAB)
@@ -1084,20 +1084,26 @@ The wall's default picks are design cells (Style · Mode).
 | Symbols | Unity-only · M3b |  | `mk:looks` | The wall's symbol set and the outline ring sprites (MarkerAssets/), a one-POI symbol (Used by 1), the framework's symbols read only. |
 | Markers by the visit's interest | decided | `D.wall.topicRank` | `mk:rank` | On · Off: while an interest route plays or a search filter is on, its places' markers grow (1.3x) and the rest shrink (0.8x). *Note: The Lab's label says "topic" (P6).* |
 
-#### 2.5 · Orientation · LOD · Zoom · Displacement [D]
+#### 2.5 · In the world [D]
 
-*how markers face, thin out, zoom and make room*
+*every piece on the wall by its class (turn, size, who gives way, under controls); how markers face, thin out, zoom and make room*
 
-Unity's existing sections, kept as they are (the Lab draws them locked).
+The world's classes first (Wall panel, Azu + balloon, Marker, Label, Line, Patch: each piece declares its class in code and reads its row, no per-piece override), then Unity's existing sections, kept as they are (the Lab draws them locked).
 
-- **Scope:** Wall · **Owner:** The wall · **Status:** Unity-only · **Block:** M3 · **Shown:** built
-- **Data:** `orientation_settings`, `lod_settings`, `zoom_settings`, `displacement_settings`
-- **Parts, in order:** `g:2` Orientation (Unity-only) · `g:7` LOD (Unity-only) · `g:8` Zoom (Unity-only) · `g:9` Displacement (Unity-only)
-- **Unity:** Orientation.cs, LodZoom.cs, Displacement.cs
+- **Scope:** Wall · **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** built (part) 4 of 5
+- **Data:** `world.json (world_classes)`, `orientation_settings`, `lod_settings`, `zoom_settings`, `displacement_settings`
+- **Parts, in order:** `g:world` The world's classes (M3) · `g:2` Orientation (Unity-only) · `g:7` LOD (Unity-only) · `g:8` Zoom (Unity-only) · `g:9` Displacement (Unity-only)
+- **Unity:** WorldDocument + WorldClasses (Wall/Runtime/Rules/World); Orientation.cs, LodZoom.cs, Displacement.cs
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
 
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
+| Wall panel | decided | `D.wall.world.panel` | `g:world` | On tap's float and the card on the wall: turns toward the camera up to 30 deg (Turn toward me 0-90: 0 lies on the wall, 90 always faces the phone); 60 cm on the real wall, 20-60 % of the screen's width, its content drawn at its own width (the card: 390 px) and scaled as a whole; gives way to nobody (the focus); hides under an open control; its line at most 60 cm. Passive: readable up to ~1.1 m. Columns: Turn (mode + cap) · Size (cm · min · max) · Gives way to (read only, the one ladder) · Under an open control. |
+| Azu + balloon | decided | `D.wall.world.azu` | `g:world` | The tour on the wall: faces the camera; 15 cm, 64-96 px on the screen; gives way to an open panel; hides under an open control. Columns: Turn (mode + cap) · Size (cm · min · max) · Gives way to (read only, the one ladder) · Under an open control. |
+| Marker | decided | `D.wall.world.marker` | `g:world` | The places' points: face the camera, up = the world's; cm per level (2.2) with a 44 px minimum (data: drawn from the tablet session); give way to an open panel and Azu; hide under an open control. Columns: Turn (mode + cap) · Size (cm · min · max) · Gives way to (read only, the one ladder) · Under an open control. |
+| Label | decided | `D.wall.world.label` | `g:world` | The places' names: turn as their marker, the marker's ratio; give way to an open panel, Azu and the markers; hide under an open control. Columns: Turn (mode + cap) · Size (cm · min · max) · Gives way to (read only, the one ladder) · Under an open control. |
+| Line | decided | `D.wall.world.line` | `g:world` | Routes, strings, leader lines: on the wall's plane, 0.4 cm thick (at least 1 px); never move; fade under an open control. Columns: Turn (mode + cap) · Size (cm · min · max) · Gives way to (read only, the one ladder) · Under an open control. |
+| Patch | decided | `D.wall.world.patch` | `g:world` | Time's repaints, scenes: on the wall's plane, exact cm on the tiles; never move; stay under an open control. Columns: Turn (mode + cap) · Size (cm · min · max) · Gives way to (read only, the one ladder) · Under an open control. |
 | Orientation | Unity-only · M3 | `orientation_settings` | `g:2` | How markers, labels and badges face the camera. |
 | LOD | Unity-only · M3 | `lod_settings` | `g:7` | How much detail shows with the distance. |
 | Zoom | Unity-only · M3 | `zoom_settings` | `g:8` | Range and gestures; the markers follow the zoom. |
@@ -1131,11 +1137,10 @@ What a tap on a place shows: its looks [D], the app's default, and the Immersive
 | Compose › Marker with a model or region | decided | `D.app.onTap.compose.marker` | `tap:looks` | Show (the default: the marker in its selected state while On tap is open) · Small dot · Hide (greyed with the arc). The wall's; a place may pick its own, 3.3.3. |
 | Compose › Sub-buttons open | decided | `D.app.onTap.compose.sub` | `tap:looks` | Inline swap (greyed on a balloon) · Arc fan · Ring turn (with the arc only) · Float up. |
 | Compose › Lift | decided | `D.app.onTap.compose.lift` | `tap:looks` | Flat on the wall · Lifted in front (10 cm, capped) · Layered pieces (the picture, the words and the buttons each a plane at its depth, real parallax; needs pieces apart). Fan-out's default: Layered. |
-| Compose › Facing | decided | `D.app.onTap.compose.facing` | `tap:looks` | Wall (sticky, hinge past 30 deg) · Phone. |
 | Compose › Entrance | decided | `D.app.onTap.compose.entrance` | `tap:looks` | Grow from the line's end · Inflate · Pop · Swing · Slap · Fly from the marker. |
 | Compose › Idle motion | decided | `D.app.onTap.compose.idle` | `tap:looks` | None · Bob · Sway (one of the 3 loops in view; Calm half, Reduce Motion still). |
-| Hinge · line widths (read only) | decided |  | `tap:looks` | Read only, from the code: the hinge at 30 deg; the line 3 pt with a 2 pt halo, the ring 24 pt, the joint 9 pt; the bunch (a small balloon 6 pt off the body, its seeded size, its tie on the main string 16-34 pt from the body); the lift (10 cm, at most 12; layered: the picture 0.35, the words 0.65, the buttons 1 of it). *source OnTapFacingRule, OnTapLine, OnTapBunchRule, OnTapDecl.* |
-| Line at most | decided | `D.app.onTap.line_cm` | `tap:looks` | How far from its place the tag may stand, in cm on the real wall (60 by default): the side with the most free wall; none that near, it keeps its body and stays inside the screen (only Sheet docks). |
+| Line widths (read only) | decided |  | `tap:looks` | Read only, from the code: the line 3 pt with a 2 pt halo, the ring 24 pt, the joint 9 pt; the bunch (a small balloon 6 pt off the body, its seeded size, its tie on the main string 16-34 pt from the body); the lift (10 cm, at most 12; layered: the picture 0.35, the words 0.65, the buttons 1 of it). *source OnTapFacingRule, OnTapLine, OnTapBunchRule, OnTapDecl.* |
+| Place, size and turn → global.orientation-lod-zoom-displacement | decided |  | `tap:looks` | Reference: where the float stands, its size, its turn toward the phone and its line are the Wall panel's (In the world › Wall panel): On tap is the wall panel's content, at the same scale as the card on the wall (never under its 44 pt targets). |
 | Buttons (item list) | decided | `D.app.onTap.buttons` | `tap:looks` | The row a tap on a place shows, left to right: each button's action, icon and label (one field per language, in its own item); Save holds its Saved label; the Media item holds its sub-buttons. At most 5 shown, never wrapping. *Item list: ActionRegistry, scope place, at most 5.* |
 | Buttons › Save › Label when saved | decided | `D.words.tx.tap_saved` | `tap:looks` | In the Save button's item: its words once the place is in My list, in every language. |
 | Buttons › Media › Its sub-buttons (item list) | decided | `D.app.onTap.media` | `tap:looks` | Inside the Media button's item (locality): what Media offers, each with its action, icon and label; one medium shows its own button, several open from Media (Compose › Sub-buttons open). *Item list: ActionRegistry, scope place, at most 5.* |
@@ -1689,6 +1694,25 @@ The lens settings; the list is 8.2's kind Interest; the chips offer only the int
 |---|---|---|---|---|
 | Lenses | decided | `D.card.lensCfg` | `s8` | On · Off, the minimum interests, on the story page too, shown from. |
 | The wall's interests → words.terms | decided |  | `s8topics` | Passive: read from 8.2 (kind Interest). |
+
+#### 4.9 · On the wall [D]
+
+*the card as the tablet beside its place: what it shows*
+
+Presentation only: the card on the wall is the phone's card itself, drawn at 390 px and scaled; which blocks it shows. Its place, size and turn are the Wall panel's (2.5).
+
+- **Scope:** App · **Owner:** The card · **Status:** decided · **Block:** M2 · **Shown:** planned
+- **Data:** `D.card.onWall`
+- **Parts, in order:** `cw:onwall` On the wall (M2)
+- **Unity:** CardOnWallView (inside WallPanelView)
+- **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
+
+| Row | Status | Data | Part | What it is |
+|---|---|---|---|---|
+| What it shows (read only) | decided |  | `cw:onwall` | The phone's card itself at 390 px, scaled as a whole: no header, nav bar, grab handle, margin or buttons; the hero's picture to the frame's edge. Its controls are the Mini's (4.1). |
+| Show blocks up to | decided | `D.card.onWall.imp` | `cw:onwall` | Which blocks the tablet shows, by each block's importance (tags.imp): the visitor's Tells by default (their Depth now); the card on the screen keeps them all. *options The visitor's Tells · Importance 1-3 · 1-6 · Every block; default "tells".* |
+| The guide's sentence (read only) | decided |  | `cw:onwall` | With the guide the tablet scrolls to the told block; the sentence said is lit there only when the step reads the block's own words; the caption stays in the Mini's row 2. |
+| Place, size and turn → global.orientation-lod-zoom-displacement | decided |  | `cw:onwall` | Reference: the Wall panel's (In the world › Wall panel): 60 cm, 20-60 % of the screen, Turn toward me, the line. |
 
 #### 4.8 · Test [R] LAB
 
@@ -2532,6 +2556,7 @@ What the clean-ups retired, renamed and moved: version 0 from the Lab's tree and
 | 0.4 › Wall | 0.4 | a copy of 0.1's wall picker (the one home) | E1 |
 | 0.6 › The accordion bar | 0.6 | Collapse all = Open to level › Closed now (a copy); One section open at a time moved to 0.9 | E1 |
 | 1.2.5 › Enter and exit presets | 1.2.5 | the Motion table (1.2.5) lists every preset with its values | V7e |
+| 2.7 › Compose › Facing | 2.7 | the Wall panel class's Turn toward me (2.5) decides: 90 = it always faces the phone, less = it turns toward the phone up to its cap | V7f2 |
 
 **Renamed**
 
@@ -2559,6 +2584,8 @@ What the clean-ups retired, renamed and moved: version 0 from the Lab's tree and
 | Tokens (part ap:tok, 1.2.1) | Token table |  | E1 |
 | On the wall (part wall:onwall, 3.1.5) | Media here |  | E1 |
 | Sound on · Replay · the stand-ins (0.4) | Sound on · the stand-ins |  | E1 |
+| Orientation · LOD · Zoom · Displacement (2.5) | In the world | The world's classes first, then Orientation · LOD · Zoom · Displacement as they were (the V9 study, option B). | V7f2 |
+| Hinge · line widths (2.7) | Line widths | The hinge is gone: the Wall panel class's turn (2.5). | V7f2 |
 
 **Moved**
 
@@ -2631,6 +2658,7 @@ What the clean-ups retired, renamed and moved: version 0 from the Lab's tree and
 | Strength | 1.4 | 1.5 | V7e |
 | Sounds | 1.4 | 1.5 | V7e |
 | Volume | 1.4 | 1.5 | V7e |
+| Line at most | 2.7 | 2.5 | V7f2 |
 
 ### 4.9.1 · Lab keys with no row yet
 

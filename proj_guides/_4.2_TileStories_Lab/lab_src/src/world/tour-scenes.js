@@ -106,14 +106,14 @@ AGSCENES.push({id:"tw_spot",where:"wall",label:"Tour on the wall · the spotligh
       gap=b?Math.max(B.l-b.r,b.l-B.r,B.t-b.b,b.t-B.b,0):999,others=(WORLD.placed||[]).filter(function(q){return q.id!==p.id&&!q.hidden&&!q.off}).map(function(q){return{l:q.x,t:q.y,r:q.x+q.w,b:q.y+q.h}}),
       over=others.filter(function(o){return twHit(o,b)}).length,azb=az?{l:az.x-az.size*0.4,t:az.y-az.size,r:az.x+az.size*0.4,b:az.y}:null,cx=(B.l+B.r)/2,bside=b?((b.l+b.r)/2<cx?"left":"right"):"",
       azNear=!!az&&!!b&&Math.min(Math.abs(az.x-b.l),Math.abs(az.x-b.r),Math.abs(az.x-(b.l+b.r)/2))<=b.r-b.l,ptr=[].map.call(ph.querySelectorAll(".mn-ptr"),function(e){return+getComputedStyle(e).opacity}),
-      paused=lifeNow().filter(function(x){return x.paused==="outside the told place"}).length,inA=twAlpha(cx,(B.t+B.b)/2),outA=twAlpha(12,wtTopBand()+12),slen=+ph.querySelector(".wtour").dataset.slen;
+      paused=lifeNow().filter(function(x){return x.paused==="outside the told place"}).length,inA=twAlpha(cx,(B.t+B.b)/2),outA=twAlpha(12,worldBand().y0+12),slen=+ph.querySelector(".wtour").dataset.slen;
     var d={gap:Math.round(gap),over:over,slen:slen,azu:az&&Math.round(az.size),azOnBall:twHit(azb,b),azNear:azNear,side:[ui.wt.side,bside],ptr:ptr,paused:paused,alpha:[inA,outA],spot:ph.classList.contains("wt-spot")};
     var A=d.spot&&paused>=3&&ptr.every(function(o){return o<0.9})&&gap<=Math.max(72,(az?az.size:0)+16)&&over===0&&slen>=16&&!!az&&az.size>=64&&az.size<=96&&!d.azOnBall&&azNear;
     // As is: nothing dims; the tram (Arched gate's, on the riverside road) fades out wherever it would cover the palace or its name
     D.app.effectPolicy.tour="asis";var R=LIFE.run.ag1;if(R)R.next=0;var bad=0,seen=0,hid=0;
     return twUntil(function(){var t=WORLD.told,dr=LIFE.drawn.ag1;if(t&&dr&&dr.at!==TWSC.lastAt){TWSC.lastAt=dr.at;seen++;/* the boxes the frame itself kept off (round P10.9: the told place's label still settling between the draw and this check made a flaky red) */var av=dr.av&&dr.av.length?dr.av:t.box&&t.label?[t.box,t.label]:[t.box];var hit=av.some(function(q){return q&&dr.x0<q.x1&&q.x0<dr.x1&&dr.y0<q.y1&&q.y0<dr.y1});if(hit){hid++;if(dr.a>0.01)bad++}}return false},5000).then(function(){
       // the spot's own share of the canvas: its alpha against As is's, outside the place and inside it
-      var inB=twAlpha(cx,(B.t+B.b)/2),outB=twAlpha(12,wtTopBand()+12);d.asis={spot:ph.classList.contains("wt-spot"),alpha:[inB,outB],tram:{frames:seen,inside:hid,shownInside:bad}};
+      var inB=twAlpha(cx,(B.t+B.b)/2),outB=twAlpha(12,worldBand().y0+12);d.asis={spot:ph.classList.contains("wt-spot"),alpha:[inB,outB],tram:{frames:seen,inside:hid,shownInside:bad}};
       if(!(outA-outB>=60&&inA-inB<=20))A=false;var Bk=!d.asis.spot&&seen>0&&bad===0;D.app.effectPolicy.tour="dim";
       twDrag(260,0);return gsWait(1600).then(function(){var dk=ph.querySelector(".wt-dock"),nm=dk&&dk.querySelector(".wt-dockn"),ar=dk&&dk.querySelector(".wt-arrow"),db=twBox(".wt-dock");
         d.dock={state:ui.wt.look.state,name:nm?nm.textContent:"",arrow:!!ar,w:db?Math.round(db.r-db.l):0,inside:db?db.l>=0&&db.r<=ph.offsetWidth:false};

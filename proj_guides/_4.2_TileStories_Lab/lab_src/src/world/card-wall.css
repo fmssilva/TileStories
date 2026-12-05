@@ -1,36 +1,27 @@
-/* The card on the wall (world/card-wall.js): one structure, two skins. Premium: a clean light-glass panel (30 §3.5: dark ink, a thin light
-   rim, a soft shadow fitted to it); Playful: the same panel as a pinned note (cream, its outline, a hard shadow, a pin, a slight turn).
-   The reading sizes are the card's. Fan: the parts behind are smaller and set back (scale, translate, a darker tint: no 3D transform, no
-   z-index; the DOM order is the depth). Unity: CardOnWallView's USS (Native). */
+/* The card on the wall, the tablet (world/card-wall.js, round V7f2): the phone's card at its 390 px inside the wall panel's frame
+   (world/wall-panel.css), scaled as a whole. Its frame leaves out what belongs to the phone's sheet: the header, the nav bar, the grab
+   handle, the margin and every button (its controls are the Mini's); the hero's picture runs to the frame's edge. The skin is the style's:
+   Premium a thin dense-glass edge with volume (the read glass, its light rim on the top edge, a shadow fitted to it); Playful the hand-drawn
+   Balloon frame, a strip of tape on its corner and a -2 deg tilt. Unity: CardOnWallView's USS over the card's own (Native); the Balloon
+   frame a 9-slice sprite (Import). */
 .cwall{position:absolute;inset:0;z-index:6;pointer-events:none}
-.cw-str{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.cw-str line{stroke:var(--ts-glass-over);stroke-width:calc(var(--ts-line-width) * 2);stroke-linecap:round}
-.cw-stack{position:absolute;width:min(calc(100% - var(--ts-space-4) * 2),calc(var(--ts-touch-target) * 7.2));pointer-events:auto;animation:tsPop var(--ts-duration-slow) var(--ts-ease) both}
-.cw-b{box-sizing:border-box;padding:var(--ts-space-3) var(--ts-space-4) var(--ts-space-4);border-radius:var(--ts-radius-l)}
-.cw-h{display:flex;align-items:center;justify-content:space-between;gap:var(--ts-space-2);margin:0 calc(var(--ts-space-2) * -1) var(--ts-space-2)}
-.cw-eye{display:block;font:700 var(--ts-size-eyebrow)/1.3 var(--ts-font-body);letter-spacing:.06em;text-transform:uppercase}
-.cw-t{display:block;margin:var(--ts-space-1) 0 var(--ts-space-2);font:600 var(--ts-size-heading)/1.15 var(--ts-font-display)}
-.cw-p{margin:0;font:400 var(--ts-size-body)/1.45 var(--ts-font-body);display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
-.cw-f{display:flex;align-items:center;justify-content:flex-end;gap:var(--ts-space-2);margin-top:var(--ts-space-2)}
-.cw-n{font:600 var(--ts-size-caption)/1 var(--ts-font-body);font-variant-numeric:tabular-nums}
-/* Fan: the parts behind, up and to the side, smaller and dimmer; a tap brings one forward */
-.cwall--fan .cw-stack{display:grid}
-.cwall--fan .cw-stack > *{grid-area:1 / 1}
-.cw-depth{pointer-events:auto;transform-origin:50% 0}
-.cw-depth--1{translate:calc(var(--ts-space-5) * 1.5) calc(var(--ts-space-6) * -1.4);scale:.88}
-.cw-depth--2{translate:calc(var(--ts-space-5) * 3) calc(var(--ts-space-6) * -2.6);scale:.76}
-.cw-depth .cw-b{--ts-mat-lift-y:var(--ts-space-1);--ts-mat-lift-blur:var(--ts-space-3)}
-.cw-depth .cw-b{cursor:pointer;max-height:calc(var(--ts-touch-target) * 2);overflow:hidden}
-.cw-depth .cw-eye{display:none}
-.cw-depth .cw-p{display:none}
-/* Playful: the pinned note */
-.ts-style-balloons .cw-b.ts-mat-glass{border-radius:var(--ts-radius-m);box-shadow:inset 0 0 0 var(--ts-outline-width) var(--ts-glass-over-edge),var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-glass-over-shadow)}
-.ts-style-balloons .cw-b--front{position:relative;rotate:-1.2deg}
-.ts-style-balloons .cw-b--front::before{content:"";position:absolute;left:50%;top:calc(var(--ts-space-2) * -1);width:var(--ts-space-4);height:var(--ts-space-4);translate:-50% 0;border-radius:var(--ts-radius-round);
-  background:var(--ts-accent);box-shadow:inset 0 0 0 var(--ts-outline-width) var(--ts-glass-over-edge)}
-/* round V7d: the fun touch Tape on the card (Materials › Balloon, on by default): a strip of paper tape holds the note's top-left corner
-   in place of the pin (Paper's tape colour, the same strip as On tap's pinned note). Unity: a VectorImage, rotated (Import) */
-.ts-touch-tape .cw-b--front::before{left:calc(var(--ts-space-3) * -1);top:calc(var(--ts-space-2) * -1);width:calc(var(--ts-touch-target) * 1.5);height:var(--ts-space-5);translate:0 0;rotate:-28deg;border-radius:0;
-  background:var(--ts-mat-paper-tape);box-shadow:none}
-.ts-style-balloons .cw-t{font-family:var(--ts-font-display)}
-.ph.ts-motion-reduced .cw-stack{animation:tsFade var(--ts-duration) linear both}
+.cw-tab{pointer-events:auto;touch-action:pan-y;animation:tsPop var(--ts-duration-slow) var(--ts-ease) both}
+.cw-clip{position:absolute;inset:0;overflow:hidden;border-radius:var(--ts-radius-m)}
+.cw-card{position:absolute;left:0;top:0;transform-origin:0 0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;container-type:inline-size;container-name:card;background:var(--ts-sheet-open);color:var(--ts-ink)}
+.cw-card::-webkit-scrollbar{display:none}
+/* the phone's sheet only: its header, the grab handle, the buttons, the open rows' chevrons stay on the phone */
+.cw-card .ts-topbar,.cw-card .ts-grabber,.cw-card #grab,.cw-card button,.cw-card .ts-ibtn,.cw-card .hact,.cw-card .gstart,.cw-card .ts-openrow__go{display:none!important}
+.cw-card .hero{margin:0;border-radius:0}
+/* the sentence the guide says, when the step reads the block's own words */
+mark.cw-lit{background:color-mix(in srgb,var(--ts-accent) 22%,var(--ts-clear));color:var(--ts-ink);border-bottom:var(--ts-line-width) solid var(--ts-accent);border-radius:var(--ts-radius-xs);padding:0 var(--ts-line-width)}
+/* Premium: the dense glass edge (the read glass), its rim, light on the top edge, the shadow fitted to the piece */
+.cw-tab{padding:var(--ts-space-1);border-radius:calc(var(--ts-radius-m) + var(--ts-space-1));background:var(--ts-glass-read);
+  box-shadow:inset 0 var(--ts-line-width) 0 var(--ts-glass-over-edge),0 0 0 var(--ts-line-width) var(--ts-glass-over-edge),0 var(--ts-space-2) var(--ts-space-5) var(--ts-glass-over-shadow)}
+.cw-tab > .cw-clip{inset:var(--ts-space-1)}
+/* Playful: the hand-drawn Balloon frame, the tape, a slight tilt */
+.ts-style-balloons .cw-tab{padding:var(--ts-space-2);border-radius:0;background:var(--ts-clear);box-shadow:none;border:var(--ts-space-2) solid var(--ts-clear);border-image:var(--kb-panel-up);rotate:-2deg}
+.ts-style-balloons .cw-tab > .cw-clip{inset:0;border-radius:var(--ts-radius-s)}
+.ts-touch-tape .cw-tab::before{content:"";position:absolute;z-index:1;left:calc(var(--ts-space-4) * -1);top:calc(var(--ts-space-2) * -1);width:calc(var(--ts-touch-target) * 1.4);height:var(--ts-space-5);rotate:-28deg;background:var(--ts-mat-paper-tape)}
+.ph.ts-motion-reduced .cw-tab{animation:tsFade var(--ts-duration) linear both}
+/* a story's row the guide tells, under the Story block's opening (the card's body type) */
+.cw-told{margin:var(--ts-space-3) var(--ts-space-4) 0;font:400 var(--ts-size-body)/1.5 var(--ts-font-body);color:var(--ts-ink)}

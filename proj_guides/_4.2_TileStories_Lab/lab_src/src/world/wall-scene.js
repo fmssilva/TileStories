@@ -126,7 +126,7 @@ on("wt.balloon",function(){var s=G.scene;if(!s)return;
   if(s.phase==="lines"&&s.plan.version==="fun"&&!s.sc.kind)return'<span class="ws-gaiola">'+uiIcon("landmark")+'<span>'+esc(TXT("ws_gaiola_ph"))+'</span></span>';return""});
 function wsTop(on){var l=ph.querySelector(".wtour"),t=ph.querySelector(".ws-top");if(!on){if(t)t.remove();return}if(!l&&!G.scene.sc.kind)return;if(!t){t=document.createElement("div");t.className="ws-top"+(l?"":" ws-top--free");(l||ph).appendChild(t)}
   // the label: the scene's record's, or the act playing's (ws.topLabel: world/wall-acts.js); Skip while it plays
-  var lab=firstAnswer("ws.topLabel",G.scene);t.innerHTML=(lab!=null?lab:G.scene.sc.record?compHtml("recon",{id:G.scene.sc.record}):"")+(G.scene.phase==="play"?compHtml("chip",{label:TXT("ws_skip"),attrs:' data-ws="skip"'}):"");t.style.top=wtTopBand()+"px"}
+  var lab=firstAnswer("ws.topLabel",G.scene);t.innerHTML=(lab!=null?lab:G.scene.sc.record?compHtml("recon",{id:G.scene.sc.record}):"")+(G.scene.phase==="play"?compHtml("chip",{label:TXT("ws_skip"),attrs:' data-ws="skip"'}):"");t.style.top=worldBand().y0+"px"}
 ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-ws]");if(!t||!G.scene)return;e.stopPropagation();e.preventDefault();var k=t.dataset.ws;
   if(k==="show"||k==="tell"){feedback("tap");if(k==="show"){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume()}catch(x){}}wsChoose(k,"the visitor's tap")}else if(k==="skip"){feedback("tap");sceneSkip()}},true);
 

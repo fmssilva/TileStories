@@ -274,3 +274,13 @@ Regras de leitura
 - Nomes na parede placas escuras (V1b D) vs mesmo vidro (V6/V7d2) — ganha V7d2
 - Mini leitor à parte (L2c §4) vs um Mini com duas faces (V1f2) — ganha V1f2
 - Níveis «Lab a 100 %» / «80 %» / «pronto quando decidido» vs tabela 100/90/80/70/60/30 (Eficiência) — ganha a tabela
+
+## V7f2 (05 dez, construída no Lab; rec. até ao OK)
+- Tabela de classes do mundo `D.wall.world` (Painel, Azu+balão, Marcador, Etiqueta, Linha, Remendo) em Marker Config › 2.5 «In the world», cada classe uma linha recolhida; «Cede a» só leitura — V7f2 (rec.)
+- Uma faixa livre `worldBand` (substitui wallLabelBand, wallUnderSheet, tapBand, wtTopBand/wtFootBand) e controlos abertos `WORLD_CONTROLS` (Mini, folhas, painel do guia, pop-out, pergunta de parar, dock, palavras do guia) — V7f2 (rec.)
+- Um solver `wpSpotSolve` para o On tap e o tablet; o do balão do Azu (wtHomeSolve) fica para a ronda seguinte — V7f2 (rec.)
+- Escala única do painel (60 cm ↔ 390 px) com piso de toque de 44 pt para o On tap (no telemóvel fica sempre a 0,92) — V7f2 (rec.; pergunta)
+- Tablet: página de 560 px de desenho; um dedo rola, dois dedos/rato movem e redimensionam, duplo toque repõe; esconde-se só quando um controlo lhe tapa o meio — V7f2 (rec.)
+- Linha de história contada (r:) no tablet: as palavras por baixo da abertura do bloco História, frase acesa (no Unity abre a página da história) — V7f2 (rec.)
+- Nó novo 4.9 «On the wall» antes do 4.8 Test (numeração a decidir) — V7f2 (rec.)
+- Tamanho do marcador: só dados (min 44 px na classe; cm por nível em 2.2), sem desenho novo antes da sessão de tablet — V7f2

@@ -68,7 +68,7 @@
 /* a detail's card (round P10.7e): its words clear of the ✕ */
 .tapdet .tap-words{padding-right:var(--ts-touch-target)}
 
-/* ----- round M2: the float in the world (world/on-tap.js tapPaint: its spot from tapSpotSolve) ----- */
+/* ----- round M2: the float in the world (world/on-tap.js tapPaint: its spot from world/wall-panel.js wpSpotSolve) ----- */
 .tapc .tap-float{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:flex-start;gap:var(--ts-space-2);width:max-content;max-width:calc(100% - 2 * var(--ts-space-4));transform-origin:0 0}
 .tapc .tap-float > *{pointer-events:auto}
 .tapc .tap-plane{position:absolute;pointer-events:none}

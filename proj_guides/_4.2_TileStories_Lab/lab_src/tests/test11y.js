@@ -35,7 +35,7 @@ const { chromium, labUrl } = require('./pw');
   if (MUT.includes('you')) { await R('MAIN_BAR.you.go=function(){};""'); console.log('MUTATION: the bar\'s You goes nowhere') }
   if (MUT.includes('album')) { await R('albumFind=function(){return false};""'); console.log('MUTATION: a card\'s opening finds nothing') }
   // round V4: a phone held sideways stands its action bar as a rail at the right: the check meets the bar's whole box (x too), and 'rail' plants names under it
-  if (MUT.includes('rail')) { await R('var __wb=wallLabelBand;wallLabelBand=function(e){var r=__wb(e);r.x1=(ph.offsetWidth-6-e.g.ox)/e.sc;return r};""'); console.log('MUTATION: the names reach under the rail') }
+  if (MUT.includes('rail')) { await R('var __wb=worldBand;worldBand=function(o){var r=__wb(o),e=o&&o.units;if(e)r.x1=(ph.offsetWidth-6-e.g.ox)/e.sc;return r};""'); console.log('MUTATION: the names reach under the rail') }
   if (MUT.includes('labels')) { await R('labelsPlace=function(items){return items.map(function(it){return{x:it.x,y:it.y,hidden:false,moved:0}})};""'); console.log('MUTATION: the labels sit where their looks put them') }
   if (MUT.includes('explore')) { await R('xpPlaceRows=function(){return D.wall.pois.filter(function(p){return p.card&&!p.soon}).map(function(p,i){return{title:L(p.name),attrs:\' data-xpplace="\'+p.id+\'"\'}})};""'); console.log('MUTATION: Explore lists only the places with a card') }
   if (MUT.includes('regress')) { await R('prefOf=function(){return true};""'); console.log('MUTATION: the visitor\'s preferences are ignored') }

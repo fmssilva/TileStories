@@ -43,14 +43,14 @@ function pointersFit(root){var ps=[].slice.call(root.querySelectorAll(".mn-ptr")
     sideL=parseFloat(themeVar("--ts-safe-left"))||0,sideR=rail!=null?ph.offsetWidth-rail:(parseFloat(themeVar("--ts-safe-right"))||0),
     t0=(top?top.getBoundingClientRect().bottom-pr.top:0)/q+gap,b0=(bar&&rail==null?bar.getBoundingClientRect().top-pr.top:pr.height)/q-gap,
     /* during a tour on the wall (the pointers alone, call 113 c): between the tour's top band and its dock */
-    tour=root.classList.contains("mainc--ptr")&&typeof wtTopBand==="function";if(tour){t0=wtTopBand();b0=ph.offsetHeight-wtFootBand()}
+    tour=root.classList.contains("mainc--ptr")&&typeof worldBand==="function";if(tour){t0=worldBand().y0;b0=ph.offsetHeight-worldBand().foot}
     /* round P10.2: under the route's wall strip */
     var ws=ph.querySelector(".wstrip");if(ws&&ws.getClientRects().length)t0=Math.max(t0,(ws.getBoundingClientRect().bottom-pr.top)/q+gap);
     /* (80 → 100 % · The map, part 3, item 222) under Today's city's bar and the direction badge under it: a pointer never sits under them */
     [".ml-bar",".gw-dir"].forEach(function(sel){var mb=ph.querySelector(sel);if(mb&&mb.getClientRects().length&&mb.offsetTop<ph.offsetHeight*0.6)t0=Math.max(t0,(mb.getBoundingClientRect().bottom-pr.top)/q+gap)});
     /* round P10.7c: over the docked summary card (world/on-tap.js) */
     var dk=ph.querySelector(".tapc .tap-docked");if(dk&&dk.getClientRects().length)b0=Math.min(b0,(dk.getBoundingClientRect().top-pr.top)/q-gap);
-    /* round V4: over the ✦'s time control when it is open (the names stop there too, world/world.js wallLabelBand): a pointer showed
+    /* round V4: over the ✦'s time control when it is open (the names stop there too, world/world.js worldBand): a pointer showed
        through its glass */
     var tcm=ph.querySelector(".tc--menu");if(tcm&&tcm.getClientRects().length)b0=Math.min(b0,(tcm.getBoundingClientRect().top-pr.top)/q-gap);var
     /* a model standing on the wall and its label: a pointer that meets them goes over them (under them when there is no room above; call

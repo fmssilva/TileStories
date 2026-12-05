@@ -115,7 +115,7 @@ function tlDraw(){var T0=ui.tl;if(!T0)return;var el=ph.querySelector(".tlp");if(
 function tlListDraw(){var T0=ui.tl,x=T0?tlList():null,el=ph.querySelector(".tlp-list");if(!x){if(el)el.remove();return}
   if(!el){el=document.createElement("div");el.className="tlp-list";el.setAttribute("role","region");ph.appendChild(el)}el.setAttribute("aria-label",fmt(TXT(x.kind==="stayed"?"tl_list_stayed":"tl_list_head"),x.name));
   var low=T0.y<ph.offsetHeight*0.5;el.classList.toggle("tlp-list--low",low);el.classList.toggle("tlp-list--still",motionOf("transition")!=="play");
-  el.style.top=low?"":(wtTopBand()+parseFloat(themeVar("--ts-touch-target")||48))+"px";el.style.bottom=low?(ph.offsetHeight*0.14).toFixed(0)+"px":"";
+  el.style.top=low?"":(worldBand().y0+parseFloat(themeVar("--ts-touch-target")||48))+"px";el.style.bottom=low?(ph.offsetHeight*0.14).toFixed(0)+"px":"";
   var h='<b class="'+compCls("type",["eyebrow"])+'">'+esc(fmt(TXT(x.kind==="stayed"?"tl_list_stayed":"tl_list_head"),x.name))+'</b>'+
     compHtml("list",{rows:x.rows.map(function(r){return{tick:"start",read:r.found,title:r.name,line:r.how,attrs:' data-tlrow="'+esc(r.id)+'"'}})});
   if(el._h!==h){el._h=h;el.innerHTML=h}}

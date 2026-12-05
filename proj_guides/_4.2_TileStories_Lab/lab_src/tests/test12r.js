@@ -53,7 +53,7 @@ const { chromium, labUrl } = require('./pw');
   const s1 = await J('(function(){var p=twPlace(),pb=wtPlaceBox(p),a=worldToScreen(pb.x0,pb.y0),z=worldToScreen(pb.x1,pb.y1),B={l:Math.min(a.x,z.x),t:Math.min(a.y,z.y),r:Math.max(a.x,z.x),b:Math.max(a.y,z.y)},b=ui.wt.ballBox,az=ui.wt.azu,' +
     'others=(WORLD.placed||[]).filter(function(q){return q.id!==p.id&&!q.hidden&&!q.off}).map(function(q){return{l:q.x,t:q.y,r:q.x+q.w,b:q.y+q.h}});' +
     'return{B:B,ball:b,azu:az,others:others,gap:Math.max(B.l-b.r,b.l-B.r,B.t-b.b,b.t-B.b,0),slen:+ph.querySelector(".wtour").dataset.slen,paused:lifeNow().filter(function(x){return x.paused==="outside the told place"}).length,' +
-    'alpha:[twAlpha((B.l+B.r)/2,(B.t+B.b)/2),twAlpha(12,wtTopBand()+12)],spot:ph.classList.contains("wt-spot")}})()');
+    'alpha:[twAlpha((B.l+B.r)/2,(B.t+B.b)/2),twAlpha(12,worldBand().y0+12)],spot:ph.classList.contains("wt-spot")}})()');
   const azb = s1.azu ? { l: s1.azu.x - s1.azu.size * 0.4, t: s1.azu.y - s1.azu.size, r: s1.azu.x + s1.azu.size * 0.4, b: s1.azu.y } : null;
   const near = !!s1.azu && !!s1.ball && Math.abs(s1.azu.y - s1.ball.b) <= s1.azu.size * 1.2 + (s1.B.b - s1.B.t) && Math.min(Math.abs(s1.azu.x - s1.ball.l), Math.abs(s1.azu.x - s1.ball.r)) <= s1.azu.size * 1.5;
   ok('[spot] the balloon close to the palace (a string\'s gap, or Azu\'s height and 16 px when Azu stands between), its string seen (16 px or more), on no other place\'s name (the pointers may pass under it, call 113 c); Azu beside it (64-96 pt), never on it',
@@ -61,7 +61,7 @@ const { chromium, labUrl } = require('./pw');
   // App › 1.5 Policy › During a tour: As is (its row by a real click: [editor]; a row's click plays its demo, which ends the tour)
   await R('D.app.effectPolicy.tour="asis";worldKick();""');
   await until('!ph.classList.contains("wt-spot")', 4000); await W(300);
-  const s2 = await J(`(function(){var B=${JSON.stringify(s1.B)};return{pol:D.app.effectPolicy.tour,alpha:[twAlpha((B.l+B.r)/2,(B.t+B.b)/2),twAlpha(12,wtTopBand()+12)],spot:ph.classList.contains("wt-spot"),paused:lifeNow().filter(function(x){return x.paused==="outside the told place"}).length}})()`);
+  const s2 = await J(`(function(){var B=${JSON.stringify(s1.B)};return{pol:D.app.effectPolicy.tour,alpha:[twAlpha((B.l+B.r)/2,(B.t+B.b)/2),twAlpha(12,worldBand().y0+12)],spot:ph.classList.contains("wt-spot"),paused:lifeNow().filter(function(x){return x.paused==="outside the told place"}).length}})()`);
   ok('[spot] Dimmed (the default): the wall outside the palace dims (its alpha over As is\'s by 60 or more), inside it not, the loops outside pause; As is: nothing dims, nothing pauses, the tour going on',
     s1.spot && s1.paused >= 3 && s1.alpha[1] - s2.alpha[1] >= 60 && s1.alpha[0] - s2.alpha[0] <= 20 && s2.pol === 'asis' && !s2.spot && s2.paused === 0 && (await R('G.on&&!!ui.wt')), { dim: s1.alpha, asis: s2 });
 

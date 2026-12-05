@@ -84,7 +84,7 @@ function mlBar(){var el=ph.querySelector(".ml-bar"),C=ui.city,show=C.on&&C.shown
     // (80 → 100 % · The map, part 2) Expert's sources line under the city in 3D: where its shapes and heights come from
     (C.layers.city3d&&audienceNow()==="expert"&&typeof GEO_HEIGHTS_LAB!=="undefined"?'<div class="ml-bar__sources">'+esc(fmt(TXT("ml_city3d_sources"),fmtNum(GEO_HEIGHTS_LAB.b.length)))+'</div>':"")+
     (inv.length?'<div class="ml-bar__inview">'+esc(fmt(TXT("ml_inview"),fmtList(inv.slice(0,ML_RULES.inview).concat(inv.length>ML_RULES.inview?[fmt(TXT("ml_more"),inv.length-ML_RULES.inview)]:[]))))+'</div>':"");
-  var sr=ph.querySelector(".mainc .mn-top");el.style.top=(sr&&sr.getClientRects().length?sr.offsetTop+sr.offsetHeight+8:wtTopBand()+8)+"px"}
+  var sr=ph.querySelector(".mainc .mn-top");el.style.top=(sr&&sr.getClientRects().length?sr.offsetTop+sr.offsetHeight+8:worldBand().y0+8)+"px"}
 /* the streets in view (text L's list): every baked street with a stretch on the screen, by class, each name once */
 function mlInView(){var B=geoRebake(),seen={},out=[];B.streets.slice().sort(function(a,b){return a.c-b.c}).forEach(function(w){if(seen[w.n])return;if(w.pts.some(function(q){var s=worldToScreen(q[0],q[1]);return s.x>0&&s.x<ph.offsetWidth&&s.y>0&&s.y<ph.offsetHeight})){seen[w.n]=1;out.push(w.n)}});return out}
 
@@ -105,7 +105,7 @@ on("world.drawUnder",function(e,now){var U=mlUses();ML.pend=[];if(!U.length||!wo
    (WORLD.placed), the phone's chrome (mlChromeBoxes) and each other, the most important first (the edge arrow's, the place in focus, the
    shore's, the spots', then the streets'); (80 → 100 % · The map, part 3) each tries its forms in turn (a spot: its two lines, its first,
    its short form), and one that finds no room for any is left out: its full words come with its focus */
-on("world.drawOver",function(e){var rank={edge:-1,old:-0.2,shore:0,spot:1,street:2},fr=function(q){return rank[q.kind]-(q.id&&q.id===WORLD.focus?0.5:0)},P=(ML.pend||[]).slice().sort(function(p,q){return fr(p)-fr(q)});ML.labels=[];ML.forms={};ML.boxes=[];ML.edgeRect=null;if(!P.length)return;var x=e.ctx,u=1/e.sc,env=ML.env||{a:1},taken=[],band=wallLabelBand(e),halo=themeVar("--ts-text-halo"),count={};
+on("world.drawOver",function(e){var rank={edge:-1,old:-0.2,shore:0,spot:1,street:2},fr=function(q){return rank[q.kind]-(q.id&&q.id===WORLD.focus?0.5:0)},P=(ML.pend||[]).slice().sort(function(p,q){return fr(p)-fr(q)});ML.labels=[];ML.forms={};ML.boxes=[];ML.edgeRect=null;if(!P.length)return;var x=e.ctx,u=1/e.sc,env=ML.env||{a:1},taken=[],band=worldBand({m:6,units:e}),halo=themeVar("--ts-text-halo"),count={};
   D.wall.pois.forEach(function(p){if(scopeShown(p,scopeNow()))taken.push({x0:p.pos.x-16*u,y0:p.pos.y-16*u,x1:p.pos.x+16*u,y1:p.pos.y+16*u})});
   (WORLD.placed||[]).forEach(function(L0){if(!L0.hidden)taken.push({x0:(L0.x-e.g.ox)/e.sc,y0:(L0.y-e.g.oy)/e.sc,x1:(L0.x+L0.w-e.g.ox)/e.sc,y1:(L0.y+L0.h-e.g.oy)/e.sc})});
   // (80 → 100 % · The map, part 3) the phone's chrome is taken; the edge arrow's words alone pass under You are here (it makes room for them)
@@ -142,7 +142,7 @@ function mlFont(w,k){var pt=wallLabelPt({label_pt:13})*(k||1);return w+" "+(pt/(
 /* today's streets: each class a width (primary the knob's, secondary and tertiary thinner); their names asked for, the most important
    first (class, then the longest stretch on the screen), along their longest straight stretch (level when steep), at most the look's
    (Fun and text L 3) */
-function mlStreets(e,SS,r,u){var x=e.ctx,w=(+r.o.width_pt||2)*u,cas=(+r.o.casing_pt||0)*u,ink=themeVar("--ts-map-ink"),gl=themeVar("--ts-map-glow"),k=[1,1,0.8,0.62],by={},band=wallLabelBand(e),pt=wallLabelPt({label_pt:13});
+function mlStreets(e,SS,r,u){var x=e.ctx,w=(+r.o.width_pt||2)*u,cas=(+r.o.casing_pt||0)*u,ink=themeVar("--ts-map-ink"),gl=themeVar("--ts-map-glow"),k=[1,1,0.8,0.62],by={},band=worldBand({m:6,units:e}),pt=wallLabelPt({label_pt:13});
   SS.forEach(function(s){mlCasing(x,s.pts,w*k[s.c],cas)});
   var chalk=mlChalkOn(r);ML.chalk=chalk;SS.forEach(function(s){if(chalk)mlChalk(x,s.pts,w*k[s.c],ink);else mlLine(x,s.pts,w*k[s.c],+r.o.glow_pt||0,ink,gl,e.dpr);
     for(var i=0;i<s.pts.length-1;i++){var a=s.pts[i],b=s.pts[i+1],L0=Math.hypot(b[0]-a[0],b[1]-a[1]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2];if(m[0]<band.x0||m[0]>band.x1||m[1]<band.y0||m[1]>band.y1)continue;
@@ -156,7 +156,7 @@ function mlStreets(e,SS,r,u){var x=e.ctx,w=(+r.o.width_pt||2)*u,cas=(+r.o.casing
 function mlShore(e,SS,r,u){var x=e.ctx,col=themeVar("--ts-map-water"),w=(+r.o.width_pt||3)*u,bw=(+r.o.band_pt||0)*u;ML.shorePts=0;
   SS.forEach(function(s){if(bw>0&&s.pts.length>1){mlPath(x,s.pts);x.save();x.strokeStyle=themeVar("--ts-map-water-band");x.lineWidth=bw;x.stroke();x.restore()}mlCasing(x,s.pts,w,(+r.o.casing_pt||0)*u)});
   SS.forEach(function(s){ML.shorePts+=s.pts.length;if(mlChalkOn(r))mlChalk(x,s.pts,w,col);else mlLine(x,s.pts,w,+r.o.glow_pt||0,col,col,e.dpr)});
-  var s0=SS[0];if(!s0||!(+r.o.labels>0))return;var band=wallLabelBand(e),in_=s0.pts.filter(function(q){return q[0]>band.x0+30*u&&q[0]<band.x1-30*u});if(!in_.length)return;var pt=wallLabelPt({label_pt:13});
+  var s0=SS[0];if(!s0||!(+r.o.labels>0))return;var band=worldBand({m:6,units:e}),in_=s0.pts.filter(function(q){return q[0]>band.x0+30*u&&q[0]<band.x1-30*u});if(!in_.length)return;var pt=wallLabelPt({label_pt:13});
   ML.pend.unshift({kind:"shore",max:1,lines:[TXT("ml_shore_tag")],font:[mlFont(700)],pt:pt,col:col,at:[0.5,0.3,0.7,0.15,0.85].map(function(f){var q=in_[Math.floor(f*(in_.length-1))];return{x:q[0],y:q[1]-pt*u*0.9}})})}
 /* each place's spot today: its dot by its state (standing a solid dot, in part a half, gone a dotted ring), a dashed leader from its
    marker (Calm none), and its words asked for: Fun the stamp, Expert its name today; then its distance from here (Fun a walk) */

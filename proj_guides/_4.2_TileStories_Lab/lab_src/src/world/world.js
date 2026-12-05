@@ -276,36 +276,82 @@ function wallPostDraw(c,b,q,C){var k=q.k,r=Math.min(b.h/2,5*k),W={wood:themeVar(
   var pth=new Path2D(shapeRough(b.x,b.y,b.w,b.h,r,seed,Math.min(C.wobble,2)*k));c.fillStyle=W.wood;c.fill(pth);c.stroke(pth);
   c.fillStyle=W.edge;[b.x+3.5*k,b.x+b.w-3.5*k].forEach(function(x){c.beginPath();c.arc(x,b.y+b.h/2,1.2*k,0,7);c.fill()});   /* the nails */
   c.restore();c.fillStyle=W.ink}
-/* the screen's safe band in wall units: inside the phone, between the main screen's search and its action bar when they show */
-/* round V1d: the bottom sheets over the wall (the Mini: card/mini-player.js; the time control open low: world/time-control.js). The names keep
-   above them (a place under one hides its name; wallLabelBand) and Azu's home stands above one (world/guide-button.js azHomeBox), back once
-   it is gone. -> the highest top (phone px) of a shown sheet across [l, r], else null. Unity: the AppShell's bottom-sheet rects */
-/* round V7f1: the media pop-out, the stop question over the Mini and the guide's fixed panel too (things under an open control hide) */
-var WALL_SHEETS=".cmini,.tc--menu,.mpop,.ph.stop-asking .gstopask,.gbmenu.gb-sheet";
-/* round V1e: a marker under a shown sheet hides too (the crown on a tablet met the Mini's top): its touch box (phone px) meets a sheet's
-   rect; the rects read once a frame. Unity: the same rects against the markers' screen boxes */
-var WS_CACHE={t:-1,r:22,rects:[]};
-function wallSheetRects(){var t=performance.now();if(t-WS_CACHE.t>12){WS_CACHE.t=t;WS_CACHE.r=Math.max(22,(parseFloat(themeVar("--ts-touch-target"))||44)/2);
-  WS_CACHE.rects=[].filter.call(ph.querySelectorAll(WALL_SHEETS),function(el){return el.getClientRects().length}).map(phRect)}return WS_CACHE}
-function wallUnderSheet(x,y){var c=wallSheetRects(),r=c.r;return c.rects.some(function(b){return x+r>b.l&&x-r<b.l+b.w&&y+r>b.t&&y-r<b.t+b.h})}
-on("world.placeMarker",function(p){var P=worldToScreen(p.pos.x,p.pos.y);if(wallUnderSheet(P.x,P.y))return"hide"});
-on("miniPaint.after",function(){WS_CACHE.t=-1;if(typeof worldKick==="function")worldKick()});
-/* round V7f1: the pieces drawn over the wall in the page (the pointers' chips, a model's name, a reconstruction label) hide under a shown
-   sheet too, never peeking through its glass; a sheet's own pieces stay. Unity: the same rects against those elements' world bounds */
-var WS_UNDER=".mn-ptr,.ts-model-wall__label,.ts-recon";
-function wallSheetHide(){var R=[].filter.call(ph.querySelectorAll(WALL_SHEETS),function(el){return el.getClientRects().length}).map(phRect);
-  [].forEach.call(ph.querySelectorAll(WS_UNDER),function(el){if(el.closest(WALL_SHEETS))return;var hit=false;if(R.length){var b=phRect(el);hit=R.some(function(c){return b.l<c.l+c.w&&b.l+b.w>c.l&&b.t<c.t+c.h&&b.t+b.h>c.t})}el.classList.toggle("ws-under",hit)})}
-["miniPaint.after","fabLayer.after","camPaint.after","renderPhone.after"].forEach(function(ev){on(ev,function(){setTimeout(wallSheetHide,0)})});
-function wallSheetTop(l,r){var t=null;[].forEach.call(ph.querySelectorAll(WALL_SHEETS),function(el){if(!el.getClientRects().length)return;var b=phRect(el);if(b.l<r&&b.l+b.w>l&&(t===null||b.t<t))t=b.t});return t}
-function wallLabelBand(e){var M=6,top=M,bot=e.H-M,right=e.W-M,sr=ph.querySelector(".mainc .mn-top"),br=ph.querySelector(".mainc .mn-bar"),sh=wallSheetTop(0,e.W);
-  /* round V4: a bar that stands as a rail (a landscape phone: taller than wide) bounds the names at its side, as it bounds the pointers
-     (world/pointing.js pointersFit); a bar at the foot from below (the rail's top is the screen's, which hid every name in landscape) */
-  if(sr)top=Math.max(top,sr.offsetTop+sr.offsetHeight+M);if(br){if(br.offsetHeight>br.offsetWidth)right=Math.min(right,br.offsetLeft-M);else bot=Math.min(bot,br.offsetTop-M)}
-  /* round L1c: a system notice docked under the search keeps the names below it (none peeks out behind it) */
-  var sd=ph.querySelector(".ts-sysdock--top");if(sd&&sd.offsetHeight){var pr=ph.getBoundingClientRect(),q=pr.width/ph.offsetWidth||1;top=Math.max(top,(sd.getBoundingClientRect().bottom-pr.top)/q+M)}
-  // round B1: the time control open low on the screen keeps the names above it; round V1d: the Mini too (WALL_SHEETS)
-  if(sh!==null)bot=Math.min(bot,sh-M);
-  return{x0:(M-e.g.ox)/e.sc,x1:(right-e.g.ox)/e.sc,y0:(top-e.g.oy)/e.sc,y1:(bot-e.g.oy)/e.sc}}
+/* ----- the world's classes (round V7f2, the V9 study: the world tokens; Unity WorldClasses' defaults + the wall's world.json, family "world").
+   Every piece put on the wall declares its class in code and reads its row, never a field of its own (no per-piece override): the wall
+   panel (On tap's float and the card on the wall: world/wall-panel.js), Azu and his balloon (the tour on the wall), the places' markers,
+   their names, the lines (routes, strings, leader lines) and the patches (Time's repaints, scenes). A row: turn {mode, cap (deg)}; size
+   {cm on the real wall, min and max on the screen, each in px or % of its width, null = none}; hide: under an open control the piece
+   hides, fades or stays. Who gives way is the one ladder (WORLD_LADDER), never a cell. Marker Config › 2.5 In the world draws the table
+   (editor/world-rows.js). Unity: WorldClassEntry, WorldSizeRule, WorldTurnRule, PriorityLadder (Wall/Runtime/Rules/World) ----- */
+D.wall.world={
+  panel:{turn:{mode:"cap",cap:30},size:{cm:60,min:20,min_u:"%",max:60,max_u:"%"},hide:"hide",line_cm:60},
+  azu:{turn:{mode:"face",cap:90},size:{cm:15,min:64,min_u:"px",max:96,max_u:"px"},hide:"hide"},
+  marker:{turn:{mode:"up",cap:90},size:{cm:null,min:44,min_u:"px",max:null,max_u:"px"},hide:"hide"},
+  label:{turn:{mode:"inherit",cap:null},size:{cm:null,min:null,min_u:"px",max:null,max_u:"px"},hide:"hide"},
+  line:{turn:{mode:"plane",cap:0},size:{cm:0.4,min:1,min_u:"px",max:null,max_u:"px"},hide:"fade"},
+  patch:{turn:{mode:"plane",cap:0},size:{cm:null,min:null,min_u:"px",max:null,max_u:"px"},hide:"stay"}};
+/* the classes in the table's order: their names and who declares them (passive, the code's) */
+var WORLD_CLASSES=[{key:"panel",name:"Wall panel",who:"On tap, the card on the wall"},{key:"azu",name:"Azu + balloon",who:"the tour on the wall"},
+  {key:"marker",name:"Marker",who:"the places' points"},{key:"label",name:"Label",who:"the places' names"},{key:"line",name:"Line",who:"routes, strings, leader lines"},
+  {key:"patch",name:"Patch",who:"Time's repaints, scenes"}];
+/* the one ladder: an open panel › Azu › the markers › the labels; lines and patches never move. Among markers their level decides
+   (places.js levelRank); a tie: the lower priority gives way (Unity's default lower_priority_only, V9 §5) */
+var WORLD_LADDER=["panel","azu","marker","label"];
+/* does class a give way to class b? lines and patches never move; a class off the ladder gives way to nobody */
+function worldGivesWay(a,b){var i=WORLD_LADDER.indexOf(a),j=WORLD_LADDER.indexOf(b);return i>=0&&j>=0&&i>j}
+/* the classes a class gives way to, by name (the table's read-only column) */
+function worldGivesWayTo(a){var i=WORLD_LADDER.indexOf(a);if(i<0)return"never moves";if(i===0)return"nobody (it is the focus)";
+  return WORLD_LADDER.slice(0,i).map(function(k){return WORLD_CLASSES.filter(function(c){return c.key===k})[0].name}).join(", ")}
+/* the camera's horizontal field of view (deg) the size rule assumes (a phone's main camera, ~64; Unity: the AR camera's own) */
+var WORLD_FOV_DEG=64;
+/* the share of the screen's width cm on the real wall take at d metres (pure; Unity WorldSizeRule): 60 cm at 1 m = 0.48 */
+function worldSizeFrac(cm,d){return cm/100/(Math.max(0.05,d)*2*Math.tan(WORLD_FOV_DEG/2*Math.PI/180))}
+/* a class's size on a screen W px wide at d metres, its min and max applied (px or % of W); unclamped: the raw size */
+function worldSizePx(k,d,W){var z=D.wall.world[k].size,px=worldSizeFrac(+z.cm||0,d)*W,lim=function(v,u){return v==null?null:u==="%"?v/100*W:+v},lo=lim(z.min,z.min_u),hi=lim(z.max,z.max_u);
+  if(hi!=null)px=Math.min(px,hi);if(lo!=null)px=Math.max(px,lo);return px}
+/* how far a class's piece turns toward the camera, seen at yaw deg (pure; Unity WorldTurnRule): cap = up to its cap, face / up = all the
+   way, plane = none, inherit = its marker's (null) */
+function worldTurn(yaw,k){var t=D.wall.world[k].turn;if(t.mode==="cap"){var c=Math.abs(+t.cap||0);return Math.max(-c,Math.min(c,yaw))}return t.mode==="face"||t.mode==="up"?yaw:t.mode==="plane"?0:null}
+/* the visitor's distance to the wall (m), as the camera sees it: where 1 cm of the real wall is this many px (the Lab's camera has no
+   depth: its zoom stands in for walking closer). Lab only: LAB.wpDist (the console's scenes) sets a distance */
+function worldDistance(){if(LAB.wpDist)return LAB.wpDist;var g=camGeom(),pxcm=modelWallCm()*g.dw/D.wall.plane.w;return ph.offsetWidth/(pxcm*100*2*Math.tan(WORLD_FOV_DEG/2*Math.PI/180))}
+
+/* ----- the one free band (round V7f2, V9; Unity ScreenBandRule): the screen less its margin, the top row (the search, the route's strip, a
+   notice docked under the search), the bar at the foot (or its rail at the side) and every open control low on the screen. Every class
+   reads it: the names keep inside it (wallLabelsDraw), the wall panel's solver (world/wall-panel.js), Azu's balloon (world/world-tour.js),
+   the time control and the chips over the wall. Every open control (the Mini, the sheets, the guide's panel, the media pop-out, the stop
+   question, the dock, the tour's words: WORLD_CONTROLS) hides what its class hides under it (worldUnderControl, worldHideUnder). Round V1d-V7f1's rule,
+   now one function. m: the margin (px, the space-4 token by default). -> {x0, y0, x1, y1, foot (px under y1), controls [{l,t,w,h}]} in the
+   phone's px; o.units: a world frame e -> the band in wall units ----- */
+var WORLD_CONTROLS=".cmini,.tc--menu,.mpop,.ph.stop-asking .gstopask,.gbmenu.gb-sheet,.gdock,.gtele";
+var WC_CACHE={t:-1,rects:[]};
+/* the open controls' rects (phone px), read once a frame */
+function worldControls(){var t=performance.now();if(t-WC_CACHE.t>12){WC_CACHE.t=t;WC_CACHE.rects=[].filter.call(ph.querySelectorAll(WORLD_CONTROLS),function(el){return el.getClientRects().length}).map(phRect)}return WC_CACHE.rects}
+function worldBand(o){o=o||{};var W=ph.offsetWidth,H=ph.offsetHeight,m=o.m!=null?o.m:(parseFloat(themeVar("--ts-space-4"))||16),gap=parseFloat(themeVar("--ts-space-2"))||8,
+    top=m,bot=H-m,right=W-m,C=worldControls();
+  [".mainc .mn-top",".wstrip",".ts-sysdock--top"].forEach(function(s){var el=ph.querySelector(s);if(!el||!el.getClientRects().length)return;var b=phRect(el);if(b.h)top=Math.max(top,b.t+b.h+gap)});
+  /* round V4: a bar that stands as a rail (a landscape phone: taller than wide) bounds the band at its side, else from below */
+  var br=ph.querySelector(".mainc .mn-bar");if(br&&br.getClientRects().length){var bb=phRect(br);if(bb.h>bb.w)right=Math.min(right,bb.l-gap);else if(bb.h)bot=Math.min(bot,bb.t-gap)}
+  /* an open control standing on the foot (the Mini, a sheet, the guide's panel, the pop-out over the Mini) bounds it from below */
+  C.forEach(function(b){if(b.t+b.h>H*0.6)bot=Math.min(bot,b.t-gap)});bot=Math.max(top,bot);
+  var r={x0:m,y0:top,x1:right,y1:bot,foot:H-bot,controls:C},e=o.units;
+  return e?{x0:(r.x0-e.g.ox)/e.sc,x1:(r.x1-e.g.ox)/e.sc,y0:(r.y0-e.g.oy)/e.sc,y1:(r.y1-e.g.oy)/e.sc}:r}
+/* a point (phone px) under an open control, its touch target round it (a marker's box) */
+function worldUnderControl(x,y){var r=Math.max(22,(parseFloat(themeVar("--ts-touch-target"))||44)/2);return worldControls().some(function(b){return x+r>b.l&&x-r<b.l+b.w&&y+r>b.t&&y-r<b.t+b.h})}
+/* a box (phone px) meeting an open control */
+function worldBoxUnder(b){return worldControls().some(function(c){return b.l<c.l+c.w&&b.l+b.w>c.l&&b.t<c.t+c.h&&b.t+b.h>c.t})}
+/* a marker under an open control hides (the Marker class hides; the open panel's own anchor never: world/wall-panel.js) */
+on("world.placeMarker",function(p){if(D.wall.world.marker.hide!=="hide")return;var P=worldToScreen(p.pos.x,p.pos.y);if(worldUnderControl(P.x,P.y)&&!firstAnswer("world.anchorOf",p.id))return"hide"});
+on("miniPaint.after",function(){WC_CACHE.t=-1;if(typeof worldKick==="function")worldKick()});
+/* round V7f1: the pieces drawn over the wall in the page (the pointers' chips, a model's name, a reconstruction label, the names' plates)
+   hide under an open control too, never peeking through its glass; a control's own pieces stay. Unity: the same rects against those
+   elements' world bounds */
+var WORLD_UNDER=".mn-ptr,.ts-model-wall__label,.ts-recon";
+function worldHideUnder(){WC_CACHE.t=-1;var pb=typeof wpOpenBox==="function"&&typeof cwOn==="function"&&cwOn()?wpOpenBox():null;
+  [].forEach.call(ph.querySelectorAll(WORLD_UNDER),function(el){if(el.closest(WORLD_CONTROLS))return;var b=phRect(el);
+    /* round V7f2: the ladder: a label gives way to the open wall panel too */
+    el.classList.toggle("ws-under",worldBoxUnder(b)||!!pb&&worldGivesWay("label","panel")&&b.l<pb.l+pb.w&&b.l+b.w>pb.l&&b.t<pb.t+pb.h&&b.t+b.h>pb.t)})}
+["miniPaint.after","fabLayer.after","camPaint.after","renderPhone.after"].forEach(function(ev){on(ev,function(){setTimeout(worldHideUnder,0)})});
 /* every label of the frame, placed (D.wall.displacement), then drawn, with its leader line when it moved */
 /* the places a phone rect covers (round P9.4, one rule for every chrome that keeps off the places: the ✦ and Azu, world/guide-button.js;
    a playing file's label, world/wall-hosts.js): a shown place's marker (a touch target round its point) or its name as placed this frame
@@ -318,14 +364,16 @@ function worldPlacesUnder(a,m,marksOnly){m=m==null?4:m;var r=Math.max(22,(parseF
 function wallLabelsDraw(e){var L0=WORLD.labels;WORLD.labels=[];WORLD.placed=[];if(!L0.length)return;var o=D.wall.displacement,u=1/e.sc,c=e.ctx,C=worldColours();
   var items=L0.map(function(q,i){return{id:q.p?q.p.id:"l"+i,x:q.box.x,y:q.box.y,w:q.box.w,h:q.box.h,ax:q.p?q.p.pos.x:q.box.x,ay:q.p?q.p.pos.y:q.box.y,r:q.P.size_pt/2*q.k,pri:q.p?levelRank(q.p):LEVEL_RANK_NONE}});
   var obs=items.filter(function(it,i){return L0[i].p&&placePresence(L0[i].p)!=="region"}).map(function(it){return{id:it.id,x:it.ax,y:it.ay,r:it.r}}).concat(modelWallBoxes(),wlAzuBoxes(),pipe("world.labelChrome",[],e));
-  var res=labelsPlace(items,obs,wallLabelBand(e),o,u,{x0:-e.g.ox/e.sc,x1:(e.W-e.g.ox)/e.sc,y0:-e.g.oy/e.sc,y1:(e.H-e.g.oy)/e.sc});
+  var res=labelsPlace(items,obs,worldBand({m:6,units:e}),o,u,{x0:-e.g.ox/e.sc,x1:(e.W-e.g.ox)/e.sc,y0:-e.g.oy/e.sc,y1:(e.H-e.g.oy)/e.sc});
   // round P10.6 (call 137 b): a feature reads where the labels landed (the welcome: a label with no free spot beside Azu moves Azu)
   emit("wall.labelsPlaced",items,res,obs);
   L0.forEach(function(q,i){var r=res[i],P=q.P,k=q.k,b={x:r.x,y:r.y,w:q.box.w,h:q.box.h},y=b.y+b.h/2;WORLD.placed.push({fam:P.label_style==="plate"?{family:"content",ground:"paper",face:P.label_face==="display"?"display":"body",shape:C.drawn&&C.wobble>0?"drawn":C.motif==="soft"?"pill":"arch"}:null,id:items[i].id,text:q.text,x:(b.x*e.sc+e.g.ox),y:(b.y*e.sc+e.g.oy),w:b.w*e.sc,h:b.h*e.sc,hidden:r.hidden,off:!!r.off,moved:r.moved,
       /* round L1c: its ink and its words' size on the phone, for the contrast walk (components/ds-scenes.js) */
       ink:P.label_style==="plate"||P.label_style==="chip"?C.labelInk:C.mode==="light"?c32(WALL_ART.under,1):c32(WALL_ART.white,1),px:q.pt*k*e.sc,
       /* round V1d: the words' own box (the plate's or chip's padding off; the halo text's smaller lead), for the contrast walk */
-      tb:(function(){var px=q.pt*k*e.sc,pl=P.label_style==="plate"||P.label_style==="chip"?q.padX:q.padX*0.3;return{x:(b.x+pl)*e.sc+e.g.ox,y:y*e.sc+e.g.oy-px/2,w:(b.w-2*pl)*e.sc,h:px}})()});if(r.hidden)return;
+      tb:(function(){var px=q.pt*k*e.sc,pl=P.label_style==="plate"||P.label_style==="chip"?q.padX:q.padX*0.3;return{x:(b.x+pl)*e.sc+e.g.ox,y:y*e.sc+e.g.oy-px/2,w:(b.w-2*pl)*e.sc,h:px}})()});
+    /* round V7f2: a name meeting an open control hides (the Label class hides under controls: one band rule, never a corner peeking out) */
+    var L1=WORLD.placed[WORLD.placed.length-1];if(!r.hidden&&D.wall.world.label.hide==="hide"&&worldBoxUnder({l:L1.x,t:L1.y,w:L1.w,h:L1.h}))r.hidden=L1.hidden=true;if(r.hidden)return;
     c.save();c.globalAlpha=q.alpha;
     if(o.enabled&&o.leader_lines_enabled&&q.p&&r.moved>o.leader_line_min_distance_px){var tx=Math.max(b.x,Math.min(b.x+b.w,q.p.pos.x)),ty=Math.max(b.y,Math.min(b.y+b.h,q.p.pos.y));
       c.save();c.globalAlpha=q.alpha*o.leader_line_opacity;c.strokeStyle=C.labelInk;c.lineWidth=1.2*k;if(o.leader_line_style==="dashed")c.setLineDash([3*k,3*k]);c.beginPath();c.moveTo(q.p.pos.x,q.p.pos.y);

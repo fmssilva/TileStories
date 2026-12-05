@@ -108,7 +108,7 @@ function tcDraw(){var T0=ui.tc;if(!T0)return;var el=ph.querySelector(".tc");if(!
   // Fun: the guide holds the ruler's thumb, a lever it pulls through time (the mascot's still on the thumb; Mascot Off: the thumb alone)
   var th=fun&&!Z&&typeof gbAzu==="function"&&gbAzu()&&typeof mascotStill==="function"?el.querySelector('[data-tc="v"] .ts-slider__thumb'):null;if(th){th.classList.add("tc__lever");th.insertAdjacentHTML("beforeend",'<span class="tc__guide">'+mascotStill()+'</span>')}
   // a journey: under the scene's top bar (clear of the guide's ledge and the dock); the ✦'s: low, above the guide and the action bar
-  if(T0.host==="journey"){el.style.bottom="";el.style.top=(wtTopBand()+48)+"px"}else{
+  if(T0.host==="journey"){el.style.bottom="";el.style.top=(worldBand().y0+48)+"px"}else{
     /* round V4: a bar that stands as a rail (a landscape phone) bounds the control at its side, not from below (its top is the screen's: the
        control sat above the screen, unseen, and hid every name on the wall); the guide's button inside the rail is the rail's */
     var bar=ph.querySelector(".mainc .mn-bar"),rail=bar&&bar.getClientRects().length&&bar.offsetHeight>bar.offsetWidth?bar.offsetLeft:null,

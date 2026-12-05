@@ -17,14 +17,14 @@
    - Data: D.app.onTap.recipe (a design cell per Style x Mode) and D.app.onTap.compose.<part> (a design cell each: "recipe", or an
      option: an overridden part); a level's and a place's own recipe (Marker Config › 2.2 › a level's On tap, Places › the place: l.tap,
      p.world.tap, "" = the app's), the place's over its level's over the app's; a place's Marker with a model (p.world.tapMarker).
-   - TAP_DECL: the code declarations the Editor shows as passive rows (the hinge, the line's widths, the ring and the joint, the idle's caps).
+   - TAP_DECL: the code declarations the Editor shows as passive rows (the line's widths, the ring and the joint, the idle's caps).
    The drawing (tcp*: the bodies, pictures, buttons, layers, sub-buttons, the line and its route, the arc) is world/on-tap.js tapPaint's,
    for every recipe: Sheet draws the docked card with the buttons as tiles, Card only opens the card at Half (no float).
    Unity (M3, _6.9): OnTapComposeRule + the registries (plain C#, EditMode-tested exhaustively), OnTapView (World Space UI Toolkit),
-   OnTapLine (LineRenderer: halo, core, the x-ray pass), OnTapArcRule, OnTapFacingRule (the hinge), the idle through EffectDirector. */
+   OnTapLine (LineRenderer: halo, core, the x-ray pass), OnTapArcRule, the idle through EffectDirector. */
 
 /* ----- the code declarations (R3 §2-§3; passive rows on 2.7): pt on the phone at the default zoom ----- */
-var TAP_DECL={hinge_deg:30,line_pt:{straight:3,string:3,spring:2.5,rod:4,post:11,pencil:3},halo_pt:2,ring_pt:24,ring_show_pt:54,ring_dot_pt:6,joint_pt:9,
+var TAP_DECL={line_pt:{straight:3,string:3,spring:2.5,rod:4,post:11,pencil:3},halo_pt:2,ring_pt:24,ring_show_pt:54,ring_dot_pt:6,joint_pt:9,
   xray_dash_pt:5,xray_alpha:0.75,elbow_pt:16,idle_max_pt:4,idle_max_deg:3,idle_hold_s:1,
   /* the bunch (round L3b): a small balloon's gap to the body, its seeded sizes (a share of --ts-ontap-mini, one per slot, stable), where
      each tie meets the main string (pt from the body's tie), the free arcs either side of a balloon's main string (deg, 0 = right, 90 = down), the picture balloon's angle (a panel's hang in a row under it) */
@@ -57,7 +57,7 @@ function tcpBunchK(){return ui.tap&&ui.tap.land?TAP_DECL.bunch.land_k:1}
 /* ----- the registries: one per part, in the order they resolve (a part's needs read only the parts before it). Body is first and has
    no needs: a dependent option that cannot work with the parts before it is greyed with its reason (the Editor) and never picked; the
    body never yields (round L3b, the developer's review 2026-12-02). A body names the parts it draws (uses); the others are not used ----- */
-var TAP_PART_ORDER=["body","layers","tint","picture","place","look","line","route","marker","sub","lift","facing","entrance","idle"];
+var TAP_PART_ORDER=["body","layers","tint","picture","place","look","line","route","marker","sub","lift","entrance","idle"];
 var TAP_FLOATS=["plaque","bubble","card","lectern","balloon","signpost","note"];
 var TAP_PLATES={part:"body",in:["plaque","bubble","card"],why:"needs a Plaque, Bubble or Card body (flat plates)"};
 var TAP_NOT_BALLOON={part:"body",not:["balloon"],why:"a balloon holds only its words"};
@@ -125,9 +125,6 @@ var TAP_PARTS={
     {key:"lifted",name:"Lifted in front",unity:"the panel's World Space UIDocument at z = TAP_DECL.lift_cm (capped), a ContactShadow quad at z 0, the line's end at the panel's z",cost:"light"},
     {key:"layered",name:"Layered pieces",unity:"each piece its own World Space UIDocument at its depth (TAP_DECL.layer_k of the lift), the AR camera's parallax; the line a world-space LineRenderer to the piece it meets",cost:"medium",
       needs:[{any:[{part:"layers",not:["single"]},{part:"place",in:["beside","strings"]},{part:"picture",in:["piece"]}],why:"needs pieces apart: Fan-out or Constellation, buttons beside or on strings, or a picture piece"}]}]},
-  facing:{name:"Facing",help:"Wall: the panel lies on the wall beside the place and stays there as the phone moves; past 30 deg it hinges on its near edge toward the phone. Phone: it always faces the screen.",opts:[
-    {key:"wall",name:"Wall (sticky, hinge past 30 deg)",unity:"OnTapFacingRule: on the wall's plane; past the hinge angle it turns on its near edge",cost:"light"},
-    {key:"phone",name:"Phone",unity:"the panel's transform turned to the camera",cost:"light"}]},
   entrance:{name:"Entrance",help:"How the panel arrives, after the line draws (Reduce Motion: a fade).",opts:[
     {key:"grow",name:"Grow from the line's end",unity:"UiMotion Grow at the joint's pivot",cost:"light"},
     {key:"inflate",name:"Inflate",unity:"scale 0.08 to 1 with an overshoot, from its knot",cost:"light"},
@@ -142,19 +139,19 @@ var TAP_PARTS={
 
 /* ----- the recipes: one pick sets every part (data: a new recipe is one record) ----- */
 var TAP_RECIPES=[
-  {key:"plaque",name:"Plaque",focus:"spotlight",parts:{layers:"single",body:"plaque",picture:"arch",place:"inbody",look:"pill",line:"straight",route:"around",tint:"look",marker:"show",sub:"inline",lift:"flat",facing:"wall",entrance:"grow",idle:"none"}},
-  {key:"balloon",name:"Balloon bunch",focus:"none",parts:{layers:"single",body:"balloon",picture:"piece",place:"strings",look:"minis",line:"string",route:"around",tint:"look",marker:"show",sub:"floatup",lift:"flat",facing:"wall",entrance:"inflate",idle:"bob"}},
-  {key:"bubble",name:"Bubble",focus:"ring",parts:{layers:"single",body:"bubble",picture:"none",place:"inbody",look:"roles",line:"string",route:"around",tint:"look",marker:"show",sub:"inline",lift:"flat",facing:"wall",entrance:"pop",idle:"none"}},
-  {key:"fan",name:"Fan-out (Floating panels)",focus:"pulse",parts:{layers:"fan",body:"card",picture:"bleed",place:"inbody",look:"pill",line:"string",route:"around",tint:"look",marker:"show",sub:"inline",lift:"layered",facing:"wall",entrance:"fly",idle:"none"}},
-  {key:"ring",name:"Panel + ring (Radial)",focus:"ring",parts:{layers:"single",body:"card",picture:"round",place:"arc",look:"roles",line:"straight",route:"around",tint:"look",marker:"show",sub:"ringturn",lift:"flat",facing:"wall",entrance:"pop",idle:"none"}},
-  {key:"constellation",name:"Constellation",focus:"pulse",parts:{layers:"constellation",body:"card",picture:"strip",place:"inbody",look:"chips",line:"straight",route:"around",tint:"look",marker:"show",sub:"inline",lift:"flat",facing:"wall",entrance:"fly",idle:"none"}},
-  {key:"signpost",name:"Signpost",focus:"none",parts:{layers:"single",body:"signpost",picture:"none",place:"inbody",look:"roles",line:"post",route:"direct",tint:"look",marker:"show",sub:"inline",lift:"flat",facing:"wall",entrance:"swing",idle:"sway"}},
-  {key:"note",name:"Pinned note",focus:"none",parts:{layers:"single",body:"note",picture:"none",place:"inbody",look:"roles",line:"pencil",route:"around",tint:"look",marker:"show",sub:"inline",lift:"flat",facing:"wall",entrance:"slap",idle:"none"}},
-  {key:"lectern",name:"Lectern",focus:"none",parts:{layers:"single",body:"lectern",picture:"strip",place:"inbody",look:"pill",line:"rod",route:"direct",tint:"look",marker:"show",sub:"inline",lift:"flat",facing:"wall",entrance:"grow",idle:"none"}},
+  {key:"plaque",name:"Plaque",focus:"spotlight",parts:{layers:"single",body:"plaque",picture:"arch",place:"inbody",look:"pill",line:"straight",route:"around",tint:"look",marker:"show",sub:"inline",lift:"flat",entrance:"grow",idle:"none"}},
+  {key:"balloon",name:"Balloon bunch",focus:"none",parts:{layers:"single",body:"balloon",picture:"piece",place:"strings",look:"minis",line:"string",route:"around",tint:"look",marker:"show",sub:"floatup",lift:"flat",entrance:"inflate",idle:"bob"}},
+  {key:"bubble",name:"Bubble",focus:"ring",parts:{layers:"single",body:"bubble",picture:"none",place:"inbody",look:"roles",line:"string",route:"around",tint:"look",marker:"show",sub:"inline",lift:"flat",entrance:"pop",idle:"none"}},
+  {key:"fan",name:"Fan-out (Floating panels)",focus:"pulse",parts:{layers:"fan",body:"card",picture:"bleed",place:"inbody",look:"pill",line:"string",route:"around",tint:"look",marker:"show",sub:"inline",lift:"layered",entrance:"fly",idle:"none"}},
+  {key:"ring",name:"Panel + ring (Radial)",focus:"ring",parts:{layers:"single",body:"card",picture:"round",place:"arc",look:"roles",line:"straight",route:"around",tint:"look",marker:"show",sub:"ringturn",lift:"flat",entrance:"pop",idle:"none"}},
+  {key:"constellation",name:"Constellation",focus:"pulse",parts:{layers:"constellation",body:"card",picture:"strip",place:"inbody",look:"chips",line:"straight",route:"around",tint:"look",marker:"show",sub:"inline",lift:"flat",entrance:"fly",idle:"none"}},
+  {key:"signpost",name:"Signpost",focus:"none",parts:{layers:"single",body:"signpost",picture:"none",place:"inbody",look:"roles",line:"post",route:"direct",tint:"look",marker:"show",sub:"inline",lift:"flat",entrance:"swing",idle:"sway"}},
+  {key:"note",name:"Pinned note",focus:"none",parts:{layers:"single",body:"note",picture:"none",place:"inbody",look:"roles",line:"pencil",route:"around",tint:"look",marker:"show",sub:"inline",lift:"flat",entrance:"slap",idle:"none"}},
+  {key:"lectern",name:"Lectern",focus:"none",parts:{layers:"single",body:"lectern",picture:"strip",place:"inbody",look:"pill",line:"rod",route:"direct",tint:"look",marker:"show",sub:"inline",lift:"flat",entrance:"grow",idle:"none"}},
   /* W's looks, merged (round L2c): Minimal (a small card, chips), Sheet with tiles, Card only */
-  {key:"minimal",name:"Minimal",focus:"ring",parts:{layers:"single",body:"card",picture:"none",place:"inbody",look:"chips",line:"straight",route:"around",tint:"look",marker:"show",sub:"inline",lift:"flat",facing:"wall",entrance:"pop",idle:"none"}},
-  {key:"sheet",name:"Sheet with tiles",focus:"ring",parts:{layers:"single",body:"sheet",picture:"strip",place:"inbody",look:"roles",line:"none",route:"direct",tint:"look",marker:"show",sub:"inline",lift:"flat",facing:"phone",entrance:"pop",idle:"none"}},
-  {key:"cardonly",name:"Card only",focus:"ring",parts:{layers:"single",body:"cardonly",picture:"none",place:"inbody",look:"pill",line:"none",route:"direct",tint:"look",marker:"show",sub:"inline",lift:"flat",facing:"phone",entrance:"pop",idle:"none"}}];
+  {key:"minimal",name:"Minimal",focus:"ring",parts:{layers:"single",body:"card",picture:"none",place:"inbody",look:"chips",line:"straight",route:"around",tint:"look",marker:"show",sub:"inline",lift:"flat",entrance:"pop",idle:"none"}},
+  {key:"sheet",name:"Sheet with tiles",focus:"ring",parts:{layers:"single",body:"sheet",picture:"strip",place:"inbody",look:"roles",line:"none",route:"direct",tint:"look",marker:"show",sub:"inline",lift:"flat",entrance:"pop",idle:"none"}},
+  {key:"cardonly",name:"Card only",focus:"ring",parts:{layers:"single",body:"cardonly",picture:"none",place:"inbody",look:"pill",line:"none",route:"direct",tint:"look",marker:"show",sub:"inline",lift:"flat",entrance:"pop",idle:"none"}}];
 /* each Style's default recipe (R3 §0; round L3b: Premium opens Fan-out, Plaque stays a recipe) */
 var TAP_STYLE_RECIPE={glass:"fan",balloons:"balloon"};
 
@@ -180,6 +177,9 @@ function tapComposeResolve(recipe,over,env){var R=tapRecipe(recipe)||TAP_RECIPES
     var ok=P.opts.filter(function(o){return!tapNeedFail(o,plan,env)});if(!ok.length){plan[part]=want;unused.push(part);return}
     var got=!tapNeedFail(tapDef(part,R.parts[part]),plan,env)?R.parts[part]:ok[0].key;plan[part]=got;
     warns.push({part:part,want:want,got:got,text:tapDef(part,want).name+" ("+f.why+"): using "+tapDef(part,got).name})});
+  /* round V7f2: the panel's facing is no part: the Wall panel class's turn (Marker Config › 2.5 In the world) decides; 90 deg = it always
+     faces the phone, less = it lies on the wall and turns toward the phone up to its cap (world/world.js worldTurn) */
+  plan.facing=(+D.wall.world.panel.turn.cap||0)>=90||D.wall.world.panel.turn.mode==="face"?"phone":"wall";
   return{recipe:R.key,plan:plan,warns:warns,unused:unused}}
 // Why an option cannot be picked on a plan (its first failed need's reason, the phone's needs ignored: they yield on their own), "" when it can
 function tapOptionWhy(part,key,plan,env){var f=tapNeedFail(tapDef(part,key),plan,env||{},true);return f?f.why:""}
@@ -199,7 +199,7 @@ D.app.onTap.recipe=scopeFull("D.app.onTap.recipe",function(c){return TAP_STYLE_R
 D.app.onTap.compose={};
 TAP_PART_ORDER.forEach(function(k){scopeDeclare("D.app.onTap.compose."+k,"design","recipe");D.app.onTap.compose[k]=scopeFull("D.app.onTap.compose."+k,"recipe")});
 // A place's model on the wall (flat px box) and its region, the two that make the Marker part apply
-function tapModelBox(p){var m=modelWallBoxes().filter(function(x){return x.id==="m3d:"+p.id})[0];return m?tapFlatBox({x0:m.box.x,y0:m.box.y,x1:m.box.x+m.box.w,y1:m.box.y+m.box.h}):null}
+function tapModelBox(p){var m=modelWallBoxes().filter(function(x){return x.id==="m3d:"+p.id})[0];return m?wpFlatBox({x0:m.box.x,y0:m.box.y,x1:m.box.x+m.box.w,y1:m.box.y+m.box.h}):null}
 function tapHasRegion(p){return placePresence(p)!=="point"&&!!placeBox(p)}
 // The overrides now (ctx: the options; the place's own marker pick wins over the wall's cell)
 function tapOver(p,ctx){var o={};TAP_PART_ORDER.forEach(function(k){var v=pv("D.app.onTap.compose."+k,ctx);if(v&&v!=="recipe")o[k]=v});var m=p&&p.world&&p.world.tapMarker;if(m)o.marker=m;return o}
@@ -293,7 +293,7 @@ function tcpFit(f,plan){
   var rw=f.querySelector(".tcp-plate--on .tcp-row");if(rw){rw.classList.remove("tcp-row--tight","tcp-row--wrap");if(rw.scrollWidth>rw.clientWidth+1){rw.classList.add("tcp-row--tight");if(rw.scrollWidth>rw.clientWidth+1)rw.classList.add("tcp-row--wrap")}}
   var onr=f.querySelector(".tcp-plate--on"),pc=f.querySelector(".tcp-plate--words");if(pc)pc.style.paddingBottom=onr?onr.offsetHeight+"px":"";
   /* a piece taller than the screen's band gives up clear picture first (never under TAP_DECL.ramp.min_clear_pt), before it is drawn smaller */
-  var pw=pc&&f.classList.contains("tcp--p-bleed")&&!f.classList.contains("tcp--land")&&pc.querySelector(".tcp-words");if(pw){pw.style.marginTop="";var bd0=tapBand(),ov=f.offsetHeight-(bd0.y1-bd0.y0)/TAP_SCALE.fit;
+  var pw=pc&&f.classList.contains("tcp--p-bleed")&&!f.classList.contains("tcp--land")&&pc.querySelector(".tcp-words");if(pw){pw.style.marginTop="";var bd0=worldBand(),ov=f.offsetHeight-(bd0.y1-bd0.y0)/TAP_SCALE.fit;
     if(ov>0)pw.style.marginTop=Math.max(TAP_DECL.ramp.min_clear_pt,parseFloat(getComputedStyle(pw).marginTop)-ov).toFixed(0)+"px"}
   tcpBunchFit(f,plan);tcpPicturesFit(f);tcpScrimFit(f);
   /* Media's kinds over the body (arc fan, float up) stand just above the row, so they never cover its buttons */
@@ -370,8 +370,8 @@ function tcpScrimFit(f){var bl=f.querySelector(".tap-bleed"),p=ui.tap&&placeById
   f.style.setProperty("--tcp-scrim-a",c0.a.toFixed(2));f.dataset.scrim=c0.a.toFixed(2);f.dataset.ramp=ramp}
 // Where the line meets the float (px of its layer; b the float's box there, s its scale): a balloon's tie, else the nearest point of the
 // body (a bunch's core) to the marker
-function tcpJoint(f,b,A,s){var ball=f.querySelector(".tcp--b-balloon .tcp-body"),core=f.querySelector(".tcp-bunch__core")||ball,c=core&&tcpIn(f,core);if(!c)return tapNear(b,A.x,A.y);
-  var bx={x:b.x+c.x*s,y:b.y+c.y*s,w:c.w*s,h:c.h*s};if(ball&&ball.querySelector(".tcp-balloon")){var t=tcpIn(f,ball);return{x:b.x+(t.x+t.w/2)*s,y:b.y+(t.y+t.h+9)*s}}return tapNear(bx,A.x,A.y)}
+function tcpJoint(f,b,A,s){var ball=f.querySelector(".tcp--b-balloon .tcp-body"),core=f.querySelector(".tcp-bunch__core")||ball,c=core&&tcpIn(f,core);if(!c)return wpNear(b,A.x,A.y);
+  var bx={x:b.x+c.x*s,y:b.y+c.y*s,w:c.w*s,h:c.h*s};if(ball&&ball.querySelector(".tcp-balloon")){var t=tcpIn(f,ball);return{x:b.x+(t.x+t.w/2)*s,y:b.y+(t.y+t.h+9)*s}}return wpNear(bx,A.x,A.y)}
 // The bunch's ties, drawn in the bunch itself (they turn with it, under the balloons): from each small balloon's foot to its point on the
 // main string (TAP_DECL.bunch.tie_pt along it from the body's end); pts the main string's points and org the float's corner, px of the
 // line's layer, s the float's scale. The main string keeps its shape (Unity: a LineRenderer each, OnTapBunchRule's tie points)

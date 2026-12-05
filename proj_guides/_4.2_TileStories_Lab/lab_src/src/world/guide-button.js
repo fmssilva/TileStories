@@ -87,7 +87,7 @@ function placeNear(d){var w=ph.querySelector(".gbtn-wrap");if(!w)return;var pr=p
 /* ----- round V7f1 (the V1f4 mockup): the guide panel's one place, whoever opens it (the AI button or Azu): App › 1.3.4 › Composer ›
    Guide panel. Sheet above the bar (the default): full width at the screen's sides, its foot above the bar (or the Mini in its place),
    its height --ts-guide-panel-h (a share of the screen, 46 %), the rows scrolling inside it. Centred card: the same height, centred
-   between the top row and the bar. Things under it hide (world/world.js WALL_SHEETS). It still grows out of whoever opened it
+   between the top row and the bar. Things under it hide (world/world.js WORLD_CONTROLS). It still grows out of whoever opened it
    (gbGrowFrom: the page opens from its origin). Unity: GuidePanelView placed by the AppShell over the NavBarView (Native) ----- */
 function gbPanelPlace(d){if(!d)return;var gp=D.app.main.guidePanel,H=ph.offsetHeight,m=parseFloat(themeVar("--ts-space-3"))||12,g=parseFloat(themeVar("--ts-space-2"))||8,
     bar=ph.querySelector(".mn-bar .ts-navbar")||ph.querySelector(".cmini"),bb=bar&&bar.getClientRects().length?phRect(bar):null,foot=bb&&bb.w>bb.h?bb.t-g:H-m,top=parseFloat(themeVar("--ts-touch-target"))*2||88,
@@ -216,8 +216,8 @@ function azHomeBox(h,w,hh){var W=ph.offsetWidth,H=ph.offsetHeight,t=parseFloat(t
   /* round V1d: the lean starts at the safe inset (a landscape phone's cut-out side), never under it */
   var sl=parseFloat(themeVar("--ts-safe-left"))||0,sr=parseFloat(themeVar("--ts-safe-right"))||0;
   var x=h.side==="left"?(rail&&bb.l<W/2?bb.l+bb.w+m:sl-(1-AZ_DRAG.inView)*w):(rail&&bb.l>W/2?bb.l-m-w:W-sr-AZ_DRAG.inView*w);
-  /* round V1d: a bottom sheet under him (the Mini: world/world.js WALL_SHEETS) lifts him above it; gone, he is back at his height */
-  var sh=wallSheetTop(x,x+w);if(sh!==null)hi=Math.min(hi,sh-hh-m);
+  /* round V1d: a bottom sheet under him (the Mini: world/world.js WORLD_CONTROLS) lifts him above it; gone, he is back at his height */
+  var sh=null;worldControls().forEach(function(b){if(b.l<x+w&&b.l+b.w>x&&b.t+b.h>H*0.6&&(sh===null||b.t<sh))sh=b.t});if(sh!==null)hi=Math.min(hi,sh-hh-m);
   return{x:x,y:Math.max(lo,Math.min(hi,h.y*H))}}
 /* after each draw: the mascot taken out of the ✦'s group to his home */
 function azHomePlace(){var az=ph.querySelector(".gbtn-wrap.onwall .azfab, .azfab.az-free"),h=azHome();if(!az||!gbOn())return;

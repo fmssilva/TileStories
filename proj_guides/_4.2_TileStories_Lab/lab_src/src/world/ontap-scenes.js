@@ -31,7 +31,7 @@ function otsRow(){var bs=[].slice.call(ph.querySelectorAll(".tapc .tap-row [data
 function otsWorld(p){var f=ph.querySelector(".tapc .tap-float");if(!f)return{none:true};var b=otsBox(f),g=parseFloat(themeVar("--ts-space-1"))||4,hit=function(r){return lbHit(b,r,-g)},
     ob=wtPlaceBox(p),a=worldToScreen(ob.x0,ob.y0),z=worldToScreen(ob.x1,ob.y1),own={x:Math.min(a.x,z.x),y:Math.min(a.y,z.y),w:Math.abs(z.x-a.x),h:Math.abs(z.y-a.y)},
     marks=D.wall.pois.filter(function(q){return q!==p&&scopeShown(q,scopeNow())}).map(function(q){var s=worldToScreen(q.pos.x,q.pos.y);return{x:s.x-4,y:s.y-4,w:8,h:8,id:q.id}}),
-    models=[].map.call(ph.querySelectorAll("[data-m3dwall]"),otsBox).filter(function(r){return r.w>0}),bd=tapBand(),k=ph.querySelector(".tapc .tap-line__knot,.tapc .tcp-ring"),kb=k?otsBox(k):null,M=worldToScreen(p.pos.x,p.pos.y);
+    models=[].map.call(ph.querySelectorAll("[data-m3dwall]"),otsBox).filter(function(r){return r.w>0}),bd=worldBand(),k=ph.querySelector(".tapc .tap-line__knot,.tapc .tcp-ring"),kb=k?otsBox(k):null,M=worldToScreen(p.pos.x,p.pos.y);
   return{box:b,own:hit(own),marks:marks.filter(hit).map(function(m){return m.id}),models:models.filter(hit).length,band:b.x>=bd.x0-1&&b.x+b.w<=bd.x1+1&&b.y>=bd.y0-1&&b.y+b.h<=bd.y1+1,
     knot:kb?Math.round(Math.hypot(kb.x+kb.w/2-M.x,kb.y+kb.h/2-M.y)):null,spot:ui.tap&&ui.tap.spot,plane:!!ph.querySelector(".tapc .tap-plane"),tf:(ph.querySelector(".tapc .tap-plane")||{style:{}}).style.transform||""}}
 function otsWorldBad(w,max){return w.none?"no float":w.own?"the float covers its own place":w.marks.length?"the float covers "+w.marks.join():w.models?"the float covers a standing model":!w.band?"the float leaves the band":
@@ -60,10 +60,10 @@ AGSCENES.push({id:"ot_world",where:"wall",label:"On tap in the world · beside i
   q:T("nothing: taps the Ribeira Palace from the front, turns the phone 30°, then with Line at most 20 cm taps it again","nada: toca no Paço da Ribeira de frente, roda o telemóvel 30°, e com Linha no máximo 20 cm toca outra vez"),
   expect:T("The tag lies on the wall beside the palace, its line from the marker, covering neither the palace, its model, another marker, the search nor the bar; turned, it turns with the wall, the line still on the marker; with 20 cm there is no free spot that near, yet the panel keeps its body and stays inside the screen (it never turns into the docked card).","A etiqueta fica na parede ao lado do paço, com a linha a partir do marcador, sem tapar o paço, o modelo, outro marcador, a pesquisa nem a barra; rodado, roda com a parede e a linha continua no marcador; com 20 cm não há lugar livre tão perto, mas o painel mantém o corpo e fica dentro do ecrã (nunca passa a cartão em baixo)."),
   setup:otsSetup,
-  act:function(){var d={},bad=function(why){return otsEnd([false,why,d])},p=placeById("ribeira_palace");otsCell("D.app.onTap.compose.facing","wall");D.app.onTap.line_cm=60;appTapDemo(0);
+  act:function(){var d={},bad=function(why){return otsEnd([false,why,d])},p=placeById("ribeira_palace");D.wall.world.panel.turn.cap=30;D.wall.world.panel.line_cm=60;appTapDemo(0);
     return gsWait(700).then(function(){d.front=otsWorld(p);var w=otsWorldBad(d.front,60);if(w)return bad("from the front: "+w);if(!d.front.plane)return bad("the float is not on the wall's plane");
       camTurn(30,0,0);renderPhone(false);return gsWait(700)}).then(function(r){if(Array.isArray(r))return r;d.turned=otsWorld(p);var w=otsWorldBad(d.turned,60);if(w&&!(w==="the float covers its own place"&&d.turned.spot&&d.turned.spot.clamped))return bad("turned 30°: "+w);if(!/rotateY\(30/.test(d.turned.tf))return bad("turned, the float does not lie on the wall ("+d.turned.tf+")");
-      camTurn(0,0,0);tapClose();D.app.onTap.line_cm=20;tapOpen("ribeira_palace");return gsWait(700)}).then(function(r){if(Array.isArray(r))return r;var w=otsWorld(p),R=tapRecipe(tapRecipeOf(p));d.near={docked:!!ph.querySelector(".tapc .tap-docked"),body:ui.tap&&ui.tap.plan&&ui.tap.plan.body,band:w.band};
+      camTurn(0,0,0);tapClose();D.wall.world.panel.line_cm=20;tapOpen("ribeira_palace");return gsWait(700)}).then(function(r){if(Array.isArray(r))return r;var w=otsWorld(p),R=tapRecipe(tapRecipeOf(p));d.near={docked:!!ph.querySelector(".tapc .tap-docked"),body:ui.tap&&ui.tap.plan&&ui.tap.plan.body,band:w.band};
       if(d.near.docked||d.near.body!==R.parts.body||!d.near.band)return bad("with Line at most 20 cm the panel did not keep its body inside the screen ("+JSON.stringify(d.near)+")");
       return otsEnd([true,"front: on the wall, side "+d.front.spot.side+", the line "+Math.round(d.front.spot.cm)+" cm, its knot on the marker; turned 30°: "+d.turned.spot.side+", "+Math.round(d.turned.spot.cm)+" cm; Line at most 20 cm: the same "+d.near.body+" inside the screen",d])})}});
 
@@ -107,7 +107,7 @@ function otsGroundOf(el){for(var e=el;e&&e!==ph&&!e.classList.contains("tapc");e
 function otsSeen(el){if(!el.getClientRects().length)return false;for(var e=el,a=1;e&&e!==ph;e=e.parentElement){var cs=getComputedStyle(e);if(cs.visibility==="hidden"||cs.display==="none")return false;a*=parseFloat(cs.opacity);if(a<0.5)return false}return true}
 // The open layer's measures (the composed float, its arc, Media's kinds): {none, docked, band, small, overlap, low, plan, warns}
 function otsComposeMeasure(){var c=ph.querySelector(".tapc:not(.tapdet)");if(!c||!ui.tap)return{none:true};if(ui.tap.docked)return{docked:true,plan:ui.tap.plan,warns:(ui.tap.warns||[]).map(function(w){return w.text})};
-  var bd=tapBand(),out={band:true,small:[],overlap:[],low:[],plan:ui.tap.plan,warns:(ui.tap.warns||[]).map(function(w){return w.text}),boxes:0};
+  var bd=worldBand(),out={band:true,small:[],overlap:[],low:[],plan:ui.tap.plan,warns:(ui.tap.warns||[]).map(function(w){return w.text}),boxes:0};
   [].forEach.call(c.querySelectorAll(".tap-float,.tcp-arcb,.tcp-over"),function(e){if(!otsSeen(e))return;var b=otsBox(e);out.boxes++;if(b.x<bd.x0-1||b.y<bd.y0-1||b.x+b.w>bd.x1+1||b.y+b.h>bd.y1+1){out.band=false;out.out=b}});
   [].forEach.call(c.querySelectorAll("[data-tapact]"),function(e){if(e.matches(".tcp-body,.tap-tag,.tap-pic,.tap-words")||!otsSeen(e))return;var b=otsBox(e);if(b.w<OTS_TOUCH-0.5||b.h<OTS_TOUCH-0.5)out.small.push(e.dataset.tapact+" "+Math.round(b.w)+"x"+Math.round(b.h))});
   /* each word's box in its own layout (inside the float: offsets from the float, so a turned plate, the sway or a tilted note is the
@@ -166,14 +166,14 @@ AGSCENES.push({id:"ontap_matrix",where:"wall",label:"On tap · every part's opti
       if(got!==o.key&&!named.length&&ui.tap.plan&&(ui.tap.plan.unused||[]).indexOf(k)<0&&tapUses(ui.tap.plan,k))bad.push(k+" "+o.name+": changed to "+got+" with no warning");var w=otsComposeBad(m);if(w)bad.push(k+" "+o.name+": "+w);return gsWait(80).then(step)};
     return step()}});
 
-AGSCENES.push({id:"ontap_turn",where:"wall",label:"On tap · the phone turned 0 to 60 deg: the panel stays on the wall; past 30 deg it hinges toward the phone, never seen past 30",
+AGSCENES.push({id:"ontap_turn",where:"wall",label:"On tap · the phone turned 0 to 60 deg: the panel stays on the wall and turns toward the phone up to the Wall panel's cap (30 deg)",
   q:T("nothing: opens the palace and turns the phone from 0 to 60 degrees","nada: abre o paço e roda o telemóvel de 0 a 60 graus"),
-  expect:T("Up to 30 degrees the panel lies flat on the wall; past it, it turns on its near edge so it is seen at 30 degrees at most; its line stays on the marker.","Até 30 graus o painel fica na parede; depois roda sobre a aresta mais próxima e nunca se vê a mais de 30 graus; a linha fica no marcador."),
+  expect:T("The panel turns toward the phone as it turns, up to 30 degrees (In the world › Wall panel › Turn); past it, it is seen at the rest of the angle; its line stays on the marker.","O painel roda para o telemóvel até 30 graus (No mundo › Painel na parede › Virar); depois vê-se com o resto do ângulo; a linha fica no marcador."),
   setup:otsSetup,
-  act:function(){var d={rows:[]},bad=[],yaws=[0,15,30,45,60],i=0;otsCell("D.app.onTap.compose.facing","wall");appTapDemo(0);
-    var step=function(){if(i>=yaws.length){camTurn(0,0,0);return otsEnd([!bad.length,bad.length?bad.join(" | "):"0-60 deg: on the wall, hinged past "+TAP_DECL.hinge_deg+" deg, seen at most "+TAP_DECL.hinge_deg+" deg",d])}
+  act:function(){var d={rows:[]},bad=[],yaws=[0,15,30,45,60],i=0,cap=D.wall.world.panel.turn.cap;appTapDemo(0);
+    var step=function(){if(i>=yaws.length){camTurn(0,0,0);return otsEnd([!bad.length,bad.length?bad.join(" | "):"0-60 deg: on the wall, turned toward the phone up to "+cap+" deg (the Wall panel class's cap), seen at yaw minus the turn",d])}
       var y=yaws[i++];camTurn(y,0,0);if(ui.tap){ui.tap.enter=false;tapPaint()}var s=ui.tap&&ui.tap.spot;d.rows.push(y+" deg: "+(s?(s.wall?"wall":"phone")+" hinge "+(s.hinge||0).toFixed(0)+" seen "+(s.seen==null?"-":s.seen.toFixed(0)):"docked"));
-      if(s&&s.wall&&s.seen!=null&&s.seen>TAP_DECL.hinge_deg+0.5)bad.push(y+" deg: seen at "+s.seen.toFixed(1));return gsWait(250).then(step)};
+      if(s&&s.wall&&(Math.abs((s.hinge||0)-Math.min(cap,y))>0.5||s.seen==null||Math.abs(s.seen-(y-Math.min(cap,y)))>0.5))bad.push(y+" deg: turned "+(s.hinge||0).toFixed(1)+", seen at "+(s.seen==null?"-":s.seen.toFixed(1)));return gsWait(250).then(step)};
     return step()}});
 
 /* ----- round L3b, the developer's review (tests/test15nb presses these) ----- */
@@ -198,7 +198,7 @@ function otsSig(){var c=ph.querySelector(".tapc:not(.tapdet)");if(!c)return"none
 function otsHash(t){var h=0;for(var i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))%1000003;return h}
 // Each part's state where its options show: Sub-buttons with Media open, Facing turned, Lift turned (its parallax); the Entrance and the
 // Idle are motion: drawn with motion on (the entrance as it opens)
-var OTS_PART_STATE={sub:{media:true},facing:{yaw:40},lift:{yaw:25},entrance:{motion:true,enter:true},idle:{motion:true}};
+var OTS_PART_STATE={sub:{media:true},lift:{yaw:25},entrance:{motion:true,enter:true},idle:{motion:true}};
 
 AGSCENES.push({id:"ontap_bodystays",where:"wall",label:"On tap · the body never changes: on every body, every option of every other part that can be picked leaves the body as it is; a greyed one forced in: the dependent yields, the body stays",
   q:T("nothing: on each body, picks each option of each other part and opens the palace","nada: em cada corpo, escolhe cada opção de cada outra parte e abre o paço"),
@@ -232,7 +232,7 @@ AGSCENES.push({id:"ontap_turnsweep",where:"wall",label:"On tap · turning the ph
   q:T("nothing: opens the palace with each recipe and turns the phone side to side, then up and down","nada: abre o paço com cada receita e roda o telemóvel de lado a lado, depois para cima e para baixo"),
   expect:T("The panel keeps its body at every angle (no docked card), slides to stay inside the screen and rests on the edge on its marker's side; its line follows.","O painel mantém o corpo em todos os ângulos (nenhum cartão em baixo), desliza para ficar dentro do ecrã e encosta à margem do lado do marcador; a linha acompanha."),
   setup:otsSetup,
-  act:function(){var d={rows:[],worst:0},bad=[],bd=tapBand();
+  act:function(){var d={rows:[],worst:0},bad=[],bd=worldBand();
     TAP_RECIPES.forEach(function(R){if(R.parts.body==="cardonly"||R.parts.body==="sheet")return;otsReset(R.key);tapClose();camTurn(0,0,0);appTapDemo(0);otsPaint(false);var body=ui.tap.plan.body,prev=null,mx=0;
       var poses=[];for(var y=0;y>=-60;y-=5)poses.push([y,0]);for(y=-55;y<=60;y+=5)poses.push([y,0]);for(y=55;y>=0;y-=5)poses.push([y,0]);for(var t=5;t<=40;t+=5)poses.push([0,t]);for(t=35;t>=-40;t-=5)poses.push([0,t]);
       poses.forEach(function(ps){camTurn(ps[0],ps[1],0);if(!ui.tap)return;otsPaint(false);var f=ph.querySelector(".tapc .tap-float");
@@ -307,7 +307,7 @@ AGSCENES.push({id:"ontap_offwall",where:"wall",label:"On tap · the view past th
   q:T("nothing: opens the palace, then pans past the picture's left edge and turns away","nada: abre o paço, depois arrasta para lá da margem esquerda da imagem e roda"),
   expect:T("The view passes the edge; the panel keeps its body inside the screen, resting on the edge on its marker's side; with the marker off the screen the pointer names the palace.","A vista passa a margem; o painel mantém o corpo dentro do ecrã, encostado do lado do marcador; com o marcador fora do ecrã o ponteiro aponta o paço."),
   setup:otsSetup,
-  act:function(){var d={rows:[]},bad=[],bd=tapBand();otsReset();tapClose();ui.camZoom=1.6;appTapDemo(0);otsPaint(false);var body=ui.tap.plan.body;
+  act:function(){var d={rows:[]},bad=[],bd=worldBand();otsReset();tapClose();ui.camZoom=1.6;appTapDemo(0);otsPaint(false);var body=ui.tap.plan.body;
     [[-0.5,0.5,0,0],[1.5,0.5,0,0],[-0.6,-0.4,30,10],[1.6,1.4,-45,-20]].forEach(function(v){ui.camX=camPanClamp(v[0]);ui.camY=camPanClamp(v[1]);camTurn(v[2],v[3],0);if(!ui.tap){bad.push("On tap closed at "+v);return}otsPaint(false);
       var f=ph.querySelector(".tapc .tap-float"),b=f&&otsBox(f),p=placeById("ribeira_palace"),s=worldToScreen(p.pos.x,p.pos.y),off=s.behind||s.x<0||s.x>ph.offsetWidth||s.y<0||s.y>ph.offsetHeight,tg=firstAnswer("pointers.target");
       d.rows.push(v.join(",")+": camX "+ui.camX.toFixed(2)+(off?" marker off":"")+(b?" float "+Math.round(b.x)+","+Math.round(b.y):" no float"));

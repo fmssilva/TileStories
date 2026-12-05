@@ -59,7 +59,7 @@ var LABSTR=[["tour_promise", "gd:i:quizpromise", "The quiz promise, after the in
  ["cw_group", "s5top", "The Screen ‖ Wall toggle's name (round V1b).", "Where the card shows", "Onde o cartão aparece", "", "Screen ‖ Wall · name"],
  ["cw_screen", "s5top", "The toggle's Screen: the card on the phone's screen.", "Screen", "Ecrã", "", "Screen ‖ Wall · Screen"],
  ["cw_wall", "s5top", "The toggle's Wall: the card on the wall beside its place (a tour moves there at its step).", "Wall", "Parede", "", "Screen ‖ Wall · Wall"],
- ["cw_next", "gt:world", "The card on the wall: the next part.", "Next part", "Parte seguinte", "", "Card on the wall · next"],
+ ["cw_home", "s1mini", "The Mini's Back to its place while the card on the wall is moved or sized by the visitor (round V7f2): the panel back at its spot and size.", "Back to its place", "De volta ao lugar", "", "Mini · back to its place"],
  ["mini_wall_line", "s1mini", "The Mini's line while the card is on the wall (round V7f1): a tap on the name reads it on the screen.", "On the wall · tap to read it here", "Na parede · toca para ler aqui", "", "Mini · on the wall"],
  ["mini_to_wall", "s1mini", "The Mini's button that puts the card on the wall beside its place (round V7f1).", "Put it on the wall", "Pôr na parede", "", "Mini · put on the wall"],
  ["mini_off_wall", "s1mini", "The Mini's ⌄ while the card is on the wall: the card back to the Mini (round V7f1).", "Take it off the wall", "Tirar da parede", "", "Mini · off the wall"],

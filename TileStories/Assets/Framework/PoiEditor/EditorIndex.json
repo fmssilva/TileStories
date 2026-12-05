@@ -7165,27 +7165,37 @@
     {
      "id": "global.orientation-lod-zoom-displacement",
      "number": "2.5",
-     "name": "Orientation · LOD · Zoom · Displacement",
+     "name": "In the world",
      "scope": "wall",
      "role": "[D]",
      "owner": "wall",
-     "status": "Unity-only",
-     "sub": "how markers face, thin out, zoom and make room",
-     "help": "Unity's existing sections, kept as they are (the Lab draws them locked).",
+     "status": "decided",
+     "sub": "every piece on the wall by its class (turn, size, who gives way, under controls); how markers face, thin out, zoom and make room",
+     "help": "The world's classes first (Wall panel, Azu + balloon, Marker, Label, Line, Patch: each piece declares its class in code and reads its row, no per-piece override), then Unity's existing sections, kept as they are (the Lab draws them locked).",
      "block": "M3",
-     "shown": "built",
+     "shown": "built (part)",
      "data": [
+      "world.json (world_classes)",
       "orientation_settings",
       "lod_settings",
       "zoom_settings",
       "displacement_settings"
      ],
-     "unity": "Orientation.cs, LodZoom.cs, Displacement.cs",
+     "unity": "WorldDocument + WorldClasses (Wall/Runtime/Rules/World); Orientation.cs, LodZoom.cs, Displacement.cs",
      "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
      "lab": {
       "node": "2.5"
      },
      "parts": [
+      {
+       "id": "g:world",
+       "name": "The world's classes",
+       "status": "decided",
+       "lab": [
+        "g:world"
+       ],
+       "block": "M3"
+      },
       {
        "id": "g:2",
        "name": "Orientation",
@@ -7220,6 +7230,72 @@
       }
      ],
      "rows": [
+      {
+       "id": "global.orientation-lod-zoom-displacement.world.wall-panel",
+       "name": "Wall panel",
+       "kind": "row",
+       "status": "decided",
+       "data": "D.wall.world.panel",
+       "part": "g:world",
+       "help": "On tap's float and the card on the wall: turns toward the camera up to 30 deg (Turn toward me 0-90: 0 lies on the wall, 90 always faces the phone); 60 cm on the real wall, 20-60 % of the screen's width, its content drawn at its own width (the card: 390 px) and scaled as a whole; gives way to nobody (the focus); hides under an open control; its line at most 60 cm. Passive: readable up to ~1.1 m. Columns: Turn (mode + cap) · Size (cm · min · max) · Gives way to (read only, the one ladder) · Under an open control.",
+       "block": "M3",
+       "mark": "new (round V7f2)"
+      },
+      {
+       "id": "global.orientation-lod-zoom-displacement.world.azu-and-balloon",
+       "name": "Azu + balloon",
+       "kind": "row",
+       "status": "decided",
+       "data": "D.wall.world.azu",
+       "part": "g:world",
+       "help": "The tour on the wall: faces the camera; 15 cm, 64-96 px on the screen; gives way to an open panel; hides under an open control. Columns: Turn (mode + cap) · Size (cm · min · max) · Gives way to (read only, the one ladder) · Under an open control.",
+       "block": "M3",
+       "mark": "new (round V7f2)"
+      },
+      {
+       "id": "global.orientation-lod-zoom-displacement.world.marker",
+       "name": "Marker",
+       "kind": "row",
+       "status": "decided",
+       "data": "D.wall.world.marker",
+       "part": "g:world",
+       "help": "The places' points: face the camera, up = the world's; cm per level (2.2) with a 44 px minimum (data: drawn from the tablet session); give way to an open panel and Azu; hide under an open control. Columns: Turn (mode + cap) · Size (cm · min · max) · Gives way to (read only, the one ladder) · Under an open control.",
+       "block": "M3",
+       "mark": "new (round V7f2)"
+      },
+      {
+       "id": "global.orientation-lod-zoom-displacement.world.label",
+       "name": "Label",
+       "kind": "row",
+       "status": "decided",
+       "data": "D.wall.world.label",
+       "part": "g:world",
+       "help": "The places' names: turn as their marker, the marker's ratio; give way to an open panel, Azu and the markers; hide under an open control. Columns: Turn (mode + cap) · Size (cm · min · max) · Gives way to (read only, the one ladder) · Under an open control.",
+       "block": "M3",
+       "mark": "new (round V7f2)"
+      },
+      {
+       "id": "global.orientation-lod-zoom-displacement.world.line",
+       "name": "Line",
+       "kind": "row",
+       "status": "decided",
+       "data": "D.wall.world.line",
+       "part": "g:world",
+       "help": "Routes, strings, leader lines: on the wall's plane, 0.4 cm thick (at least 1 px); never move; fade under an open control. Columns: Turn (mode + cap) · Size (cm · min · max) · Gives way to (read only, the one ladder) · Under an open control.",
+       "block": "M3",
+       "mark": "new (round V7f2)"
+      },
+      {
+       "id": "global.orientation-lod-zoom-displacement.world.patch",
+       "name": "Patch",
+       "kind": "row",
+       "status": "decided",
+       "data": "D.wall.world.patch",
+       "part": "g:world",
+       "help": "Time's repaints, scenes: on the wall's plane, exact cm on the tiles; never move; stay under an open control. Columns: Turn (mode + cap) · Size (cm · min · max) · Gives way to (read only, the one ladder) · Under an open control.",
+       "block": "M3",
+       "mark": "new (round V7f2)"
+      },
       {
        "id": "global.orientation-lod-zoom-displacement.orientation",
        "name": "Orientation",
@@ -7451,17 +7527,6 @@
        "unity": "World Space UIDocuments at their z; OnTapLine to the lifted joint"
       },
       {
-       "id": "global.on-tap.compose.facing",
-       "name": "Compose › Facing",
-       "kind": "row",
-       "status": "decided",
-       "data": "D.app.onTap.compose.facing",
-       "part": "tap:looks",
-       "help": "Wall (sticky, hinge past 30 deg) · Phone.",
-       "block": "M3",
-       "mark": "new (round L2b)"
-      },
-      {
        "id": "global.on-tap.compose.entrance",
        "name": "Compose › Entrance",
        "kind": "row",
@@ -7485,26 +7550,27 @@
       },
       {
        "id": "global.on-tap.hinge-and-line-widths",
-       "name": "Hinge · line widths",
+       "name": "Line widths",
        "kind": "passive",
        "status": "decided",
        "part": "tap:looks",
-       "help": "Read only, from the code: the hinge at 30 deg; the line 3 pt with a 2 pt halo, the ring 24 pt, the joint 9 pt; the bunch (a small balloon 6 pt off the body, its seeded size, its tie on the main string 16-34 pt from the body); the lift (10 cm, at most 12; layered: the picture 0.35, the words 0.65, the buttons 1 of it).",
+       "help": "Read only, from the code: the line 3 pt with a 2 pt halo, the ring 24 pt, the joint 9 pt; the bunch (a small balloon 6 pt off the body, its seeded size, its tie on the main string 16-34 pt from the body); the lift (10 cm, at most 12; layered: the picture 0.35, the words 0.65, the buttons 1 of it).",
        "unity": "OnTapFacingRule, OnTapLine constants",
        "block": "M3",
        "mark": "changed (round L3b)",
        "source": "OnTapFacingRule, OnTapLine, OnTapBunchRule, OnTapDecl"
       },
       {
-       "id": "global.on-tap.line-at-most",
-       "name": "Line at most",
-       "kind": "row",
+       "id": "global.on-tap.place-size-and-turn",
+       "name": "Place, size and turn",
+       "kind": "ref",
        "status": "decided",
-       "data": "D.app.onTap.line_cm",
        "part": "tap:looks",
-       "help": "How far from its place the tag may stand, in cm on the real wall (60 by default): the side with the most free wall; none that near, it keeps its body and stays inside the screen (only Sheet docks).",
+       "help": "Reference: where the float stands, its size, its turn toward the phone and its line are the Wall panel's (In the world › Wall panel): On tap is the wall panel's content, at the same scale as the card on the wall (never under its 44 pt targets).",
        "block": "M3",
-       "mark": "changed (round L3b)"
+       "to": "global.orientation-lod-zoom-displacement",
+       "shows": "D.wall.world.panel",
+       "mark": "new (round V7f2)"
       },
       {
        "id": "global.on-tap.buttons",
@@ -10406,6 +10472,104 @@
       }
      ],
      "unity": "Card/Editor/SeeItAs"
+    },
+    {
+     "id": "card.on-the-wall",
+     "number": "4.9",
+     "name": "On the wall",
+     "scope": "app",
+     "role": "[D]",
+     "owner": "card",
+     "status": "decided",
+     "sub": "the card as the tablet beside its place: what it shows",
+     "help": "Presentation only: the card on the wall is the phone's card itself, drawn at 390 px and scaled; which blocks it shows. Its place, size and turn are the Wall panel's (2.5).",
+     "block": "M2",
+     "shown": "planned",
+     "data": [
+      "D.card.onWall"
+     ],
+     "unity": "CardOnWallView (inside WallPanelView)",
+     "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
+     "lab": {
+      "node": "4.9"
+     },
+     "parts": [
+      {
+       "id": "cw:onwall",
+       "name": "On the wall",
+       "status": "decided",
+       "lab": [
+        "cw:onwall"
+       ],
+       "inline": true,
+       "block": "M2"
+      }
+     ],
+     "rows": [
+      {
+       "id": "card.on-the-wall.what-it-shows",
+       "name": "What it shows",
+       "kind": "passive",
+       "status": "decided",
+       "part": "cw:onwall",
+       "help": "The phone's card itself at 390 px, scaled as a whole: no header, nav bar, grab handle, margin or buttons; the hero's picture to the frame's edge. Its controls are the Mini's (4.1).",
+       "block": "M2",
+       "mark": "new (round V7f2)"
+      },
+      {
+       "id": "card.on-the-wall.show-blocks-up-to",
+       "name": "Show blocks up to",
+       "kind": "row",
+       "status": "decided",
+       "data": "D.card.onWall.imp",
+       "part": "cw:onwall",
+       "help": "Which blocks the tablet shows, by each block's importance (tags.imp): the visitor's Tells by default (their Depth now); the card on the screen keeps them all.",
+       "options": [
+        {
+         "key": "tells",
+         "name": "The visitor's Tells"
+        },
+        {
+         "key": "3",
+         "name": "Importance 1-3"
+        },
+        {
+         "key": "6",
+         "name": "1-6"
+        },
+        {
+         "key": "10",
+         "name": "Every block"
+        }
+       ],
+       "cell": "none",
+       "default": "tells",
+       "block": "M2",
+       "mark": "new (round V7f2)"
+      },
+      {
+       "id": "card.on-the-wall.the-guide-s-sentence",
+       "name": "The guide's sentence",
+       "kind": "passive",
+       "status": "decided",
+       "part": "cw:onwall",
+       "help": "With the guide the tablet scrolls to the told block; the sentence said is lit there only when the step reads the block's own words; the caption stays in the Mini's row 2.",
+       "block": "M2",
+       "mark": "new (round V7f2)"
+      },
+      {
+       "id": "card.on-the-wall.place-size-and-turn",
+       "name": "Place, size and turn",
+       "kind": "ref",
+       "status": "decided",
+       "part": "cw:onwall",
+       "help": "Reference: the Wall panel's (In the world › Wall panel): 60 cm, 20-60 % of the screen, Turn toward me, the line.",
+       "block": "M2",
+       "to": "global.orientation-lod-zoom-displacement",
+       "shows": "D.wall.world.panel",
+       "mark": "new (round V7f2)"
+      }
+     ]
     },
     {
      "id": "card.test",
@@ -15272,6 +15436,13 @@
    "was": "1.2.5",
    "why": "the Motion table (1.2.5) lists every preset with its values",
    "proposal": "V7e"
+  },
+  {
+   "id": "global.on-tap.compose.facing",
+   "name": "2.7 › Compose › Facing",
+   "was": "2.7",
+   "why": "the Wall panel class's Turn toward me (2.5) decides: 90 = it always faces the phone, less = it turns toward the phone up to its cap",
+   "proposal": "V7f2"
   }
  ],
  "renamed": [
@@ -15398,6 +15569,18 @@
    "from": "Sound on · Replay · the stand-ins (0.4)",
    "to": "Sound on · the stand-ins",
    "proposal": "E1"
+  },
+  {
+   "from": "Orientation · LOD · Zoom · Displacement (2.5)",
+   "to": "In the world",
+   "note": "The world's classes first, then Orientation · LOD · Zoom · Displacement as they were (the V9 study, option B).",
+   "proposal": "V7f2"
+  },
+  {
+   "from": "Hinge · line widths (2.7)",
+   "to": "Line widths",
+   "note": "The hinge is gone: the Wall panel class's turn (2.5).",
+   "proposal": "V7f2"
   }
  ],
  "moved": [
@@ -15880,6 +16063,14 @@
    "fromId": "app.sound-and-haptics.volume",
    "id": "app.sound-and-haptics.volume",
    "proposal": "V7e"
+  },
+  {
+   "what": "Line at most",
+   "from": "2.7",
+   "to": "2.5",
+   "fromId": "global.on-tap.line-at-most",
+   "id": "global.orientation-lod-zoom-displacement.world.wall-panel",
+   "proposal": "V7f2"
   }
  ],
  "labTodos": [
@@ -16486,17 +16677,17 @@
  ],
  "counts": {
   "tabs": 10,
-  "nodes": 102,
-  "rows": 764,
+  "nodes": 103,
+  "rows": 773,
   "rowsAddedFromLog": 96,
-  "decided": 660,
+  "decided": 669,
   "unityOnly": 38,
   "later": 66,
   "itemLists": 16,
   "shown": {
-   "built": 23,
-   "built (part)": 24,
-   "planned": 46,
+   "built": 22,
+   "built (part)": 25,
+   "planned": 47,
    "later": 6,
    "LAB": 3
   },

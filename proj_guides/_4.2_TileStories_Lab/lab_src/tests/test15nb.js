@@ -142,7 +142,7 @@ const { chromium, labUrl } = require('./pw');
     await R(base + look(st, md) + reset + 'deviceTo("phone_l");""'); await W(200);
     for (const [yaw, media] of [[0, false], [-40, false], [40, false], [0, true]]) {
       await R('tapClose(true);appTapDemo(' + yaw + ');ui.tap.enter=false;' + (media ? 'ui.tap.media=true;' : '') + 'tapPaint();""'); await W(250);
-      land.push(await J(`(function(){var f=ph.querySelector(".tapc .tap-float"),bd=tapBand(),pr=ph.getBoundingClientRect(),q=pr.width/ph.offsetWidth,r=f&&f.getBoundingClientRect(),b=r&&{l:(r.left-pr.left)/q,t:(r.top-pr.top)/q,r:(r.right-pr.left)/q,b:(r.bottom-pr.top)/q},
+      land.push(await J(`(function(){var f=ph.querySelector(".tapc .tap-float"),bd=worldBand(),pr=ph.getBoundingClientRect(),q=pr.width/ph.offsetWidth,r=f&&f.getBoundingClientRect(),b=r&&{l:(r.left-pr.left)/q,t:(r.top-pr.top)/q,r:(r.right-pr.left)/q,b:(r.bottom-pr.top)/q},
         bl=f&&f.querySelector(".tap-bleed__pic"),wd=f&&f.querySelector(".tcp-plate--words .tcp-words"),gw=ph.querySelector(".gw-dir"),gr=gw&&gw.getBoundingClientRect();
         return{at:"${st} ${md} ${yaw}${media ? ' media' : ''}",docked:!!(ui.tap&&ui.tap.docked),land:!!(f&&f.classList.contains("tcp--land")),inBand:!!b&&b.l>=bd.x0-2&&b.r<=bd.x1+2&&b.t>=bd.y0-2&&b.b<=bd.y1+2,
           picLeft:!wd||!bl||wd.getBoundingClientRect().left>bl.getBoundingClientRect().left+bl.getBoundingClientRect().width*0.4,foot:!gw||(gw.classList.contains("gw-dir--foot")&&(gr.top-pr.top)/q>=bd.y1)}})()`));

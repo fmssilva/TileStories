@@ -243,6 +243,8 @@ const BEFORE = { rows: ["Fixed rules|", "Voice|D.guide.voice", "Speaking now|", 
   // P9.0 (calls 106 a, 108): 7.2 › In the world is new: Where the tour plays (On the wall / In the card) and the balloon's three sizes
   // (world/world-tour.js: While the wall acts, While the guide tells, While the step asks)
   BEFORE.rows = BEFORE.rows.concat(['Where the tour plays|D.guide.tourWhere', 'While the wall acts|D.guide.wtSize.wall', 'While the guide tells|D.guide.wtSize.tell', 'While the step asks|D.guide.wtSize.ask']);
+  // round V7f1: the AI button's side and moving Azu went to App › 1.3.4 › Composer, the Mini's controls to Detail Card › 4.1; round V7f2: the card on the wall's form is gone
+  BEFORE.rows = BEFORE.rows.filter(r => !/\|D\.guide\.(gbSide|azuDrag|miniCtl|cwForm)$/.test(r));
   const fosIn = await R(`${JSON.stringify(BEFORE.fos)}.filter(function(id){return!ed.querySelector('[data-fo="'+id+'"]')})`);
   ok(`...it holds every former 6 · Guide row: ${BEFORE.rows.length} before, ${after.length} now, the same rows (and the ${BEFORE.fos.length} foldouts)`, sortJ(after) === sortJ(BEFORE.rows) && fosIn.length === 0, { missing: BEFORE.rows.filter(r => after.indexOf(r) < 0), extra: after.filter(r => BEFORE.rows.indexOf(r) < 0), fosIn });
   await R('ui.tab="card";renderEditor()');
