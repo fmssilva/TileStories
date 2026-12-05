@@ -629,9 +629,10 @@ TileStories/Assets/Framework/Services/Dev/ComponentGallery/Backdrop.jpg	the gall
 TileStories/Assets/Framework/Services/Runtime/Rules/Scope	pure rules: the scope's cells, dimensions and declared fields (M2 kit)
 TileStories/Assets/Framework/Services/Runtime/Rules/Motion	pure rules: Reduce Motion and Calm, what each motion kind does (M2 kit)
 TileStories/Assets/Framework/Services/Runtime/Rules/Profile	pure rules: the visitor's profile; the text steps (M2 kit)
-TileStories/Assets/Framework/Services/Runtime/Rules/Effects	pure rules: the effects' kinds and forms (M2 kit)
+TileStories/Assets/Framework/Services/Runtime/Rules/Effects	pure rules: the effects' kinds and forms; the Effects library's roles and curves
 TileStories/Assets/Framework/Services/Runtime/Ui/Actions	the app's one action registry and the item list every host holds (design system kit)
 TileStories/Assets/Framework/Services/Runtime/Ui/Motion	the shared enter and exit presets on the motion tokens (design system kit)
+TileStories/Assets/Framework/Services/Runtime/Ui/Effects	the effects' player: UiEffectDriver, EffectHandle, the UiEffects facade
 TileStories/Assets/Framework/Services/Runtime/Ui/Theme/Rules	the theme table's pure rules: resolve, design cells, the one generated sheet
 TileStories/Assets/Framework/Services/Runtime/Ui/Components	the component kit: one view per component, one USS per family, tokens only
 TileStories/Assets/Framework/Services/Runtime/Ui/Components/Buttons	Button and Icon button, their family USS

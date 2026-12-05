@@ -43,6 +43,9 @@ namespace TileStories.AppShell
             new Entry(typeof(DeviceAttitude), DeviceAttitude.ResetStaticState, "_users"),
             // - the app's design picks and cues, the action registry: applied from the wall's app/design.json, built at boot
             new Entry(typeof(UiCueService), UiCueService.ResetStaticState, "Settings", "Haptics", "Last", "_lastAt", "_source", "Clips"),
+            // - the UI's motion players: each element's latest UiMotion play, the effects' driver and library
+            new Entry(typeof(UiMotion), UiMotion.ResetStaticState, "_plays"),
+            new Entry(typeof(UiEffects), UiEffects.ResetStaticState, "Driver", "Library"),
             new Entry(typeof(AppActions), AppActions.ResetStaticState, "Current"),
             new Entry(typeof(BrightLightReader), BrightLightReader.ResetStaticState, "_settings"),
             new Entry(typeof(TsNotice), TsNotice.ResetStaticState, "AppLook", "AppLookChanged"),

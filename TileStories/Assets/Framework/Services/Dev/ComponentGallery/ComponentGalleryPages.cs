@@ -30,6 +30,8 @@ namespace TileStories.DevTools
                 case ComponentGalleryHarness.Page.Overlays: return Overlays(backdrop);
                 case ComponentGalleryHarness.Page.Media: return Media(backdrop);
                 case ComponentGalleryHarness.Page.Downloads: return Downloads(backdrop);
+                case ComponentGalleryHarness.Page.Effects: return ComponentGalleryEffects.Build(backdrop);
+                case ComponentGalleryHarness.Page.EffectsDense: return ComponentGalleryEffects.BuildDense(backdrop);
                 default: return Kit();
             }
         }

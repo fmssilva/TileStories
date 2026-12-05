@@ -4,9 +4,9 @@ using System.Linq;
 
 namespace TileStories.Services
 {
-    // The shared enter and exit presets and how each plays now (M2 step 0 #5; decision 4; UiMotion.Enter / Exit read it). It never
-    // decides what "reduced" means: MotionRule.Of(the preset's kind) does, and the look's own gate (EffectGateRule) may only ask for
-    // something quieter.
+    // The shared enter and exit presets and how each plays now (M2 step 0 #5; decision 4; UiMotion.Enter / Exit read it; the presets
+    // are the Effects library's, EffectLibraryDefaults). It never decides what "reduced" means: MotionRule.Of(the preset's kind) does,
+    // and the look's own gate (EffectGateRule) may only ask for something quieter.
     //   - Play (Follow, and Calm: an entrance is not a loop, so it plays) -> the preset: its move, its duration and easing tokens, a
     //     row's stagger;
     //   - Fade (Reduced, Under Reduce Motion = Fades) -> opacity only, --ts-duration-fade, linear, no stagger, nothing travels;
@@ -19,20 +19,10 @@ namespace TileStories.Services
         // A row's stagger stops growing at its sixth item (the Lab's min(--i, 6))
         public const int StaggerCap = 6;
 
-        // The nine presets, the Lab's MOTION_PRESETS (services/motion.js, round L1b: final). Premium never overshoots: its emphasis,
-        // wobble and landing curves are ease-out-circ; Calm's are ease-out-cubic; Playful keeps out-back (Pop, Grow) and the bounce (Drop).
-        public static readonly IReadOnlyList<EnterExitPreset> Presets = new[]
-        {
-            new EnterExitPreset("rise", "Rise", false, PresetMove.Rise, "--ts-space-3", 1, "--ts-duration-slow", "--ts-ease"),
-            new EnterExitPreset("pop", "Pop", false, PresetMove.Scale, "", 0.92, "--ts-duration-pop", "--ts-ease-emphasis", "--ts-stagger"),
-            new EnterExitPreset("fade", "Fade", false, PresetMove.None, "", 1, "--ts-duration", "--ts-ease"),
-            new EnterExitPreset("grow", "Grow from its anchor", false, PresetMove.Scale, "", 0.6, "--ts-duration-slow", "--ts-ease-emphasis", atAnchor: true),
-            new EnterExitPreset("reveal", "Reveal", false, PresetMove.Reveal, "", 1, "--ts-duration-reveal", "--ts-ease-emphasis-out"),
-            new EnterExitPreset("drop", "Drop in", false, PresetMove.Drop, "--ts-space-6", 1, "--ts-duration-slower", "--ts-ease-land"),
-            new EnterExitPreset("slide", "Slide from its edge", false, PresetMove.Slide, "--ts-space-3", 1, "--ts-duration", "--ts-ease"),
-            new EnterExitPreset("side", "Alternate sides", false, PresetMove.Side, "--ts-space-6", 1, "--ts-duration-slow", "--ts-ease-emphasis-out", tiltToken: "--ts-tilt"),
-            new EnterExitPreset("exit_fade", "Exit fade", true, PresetMove.None, "", 1, "--ts-duration-exit", "--ts-ease-exit"),
-        };
+        // The nine presets, the Lab's MOTION_PRESETS (services/motion.js, round L1b: final), read from the Effects library (its presets
+        // with an EnterExitShape, in its order: EffectLibraryDefaults owns their values)
+        public static readonly IReadOnlyList<EnterExitPreset> Presets =
+            EffectLibraryDefaults.Shared.Motion.Where(m => m.Shape != null).Select(EnterExitPreset.Of).ToArray();
 
         // The surfaces that had no entrance or exit and take a preset (M2 step 0 #5): toast, dialog, panel, bubble, notice
         public static readonly IReadOnlyDictionary<string, (string enter, string exit)> Surfaces = new Dictionary<string, (string, string)>

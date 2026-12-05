@@ -56,3 +56,15 @@
 .cg-bullet > .ts-type { flex-shrink: 1; margin-right: var(--ts-space-2); }
 .cg-wide { align-self: stretch; }
 .cg-offer { margin: var(--ts-space-3); }
+
+/* The Effects page: a row per role, five stages per row; the pieces each family plays on */
+.cg-fx-row { margin-bottom: var(--ts-space-3); }
+.cg-fx-row > .ts-type--caption { margin-bottom: var(--ts-space-1); }
+.cg-fx-strip { flex-direction: row; }
+.cg-fx-stage { flex-grow: 1; flex-basis: 0; height: var(--ts-pill-min-width); margin-right: var(--ts-space-1); overflow: hidden; align-items: center; justify-content: center; background-color: var(--ts-surface-2); border-width: var(--ts-line-width); border-color: var(--ts-hair); border-top-left-radius: var(--ts-radius-s); border-top-right-radius: var(--ts-radius-s); border-bottom-left-radius: var(--ts-radius-s); border-bottom-right-radius: var(--ts-radius-s); }
+.cg-fx-subject { width: 60%; height: 50%; background-color: var(--ts-accent); border-top-left-radius: var(--ts-radius-m); border-top-right-radius: var(--ts-radius-m); border-bottom-left-radius: var(--ts-radius-m); border-bottom-right-radius: var(--ts-radius-m); }
+.cg-fx-preview { position: absolute; left: 10%; bottom: 10%; width: 40%; height: 30%; background-color: var(--ts-accent); border-top-left-radius: var(--ts-radius-s); border-top-right-radius: var(--ts-radius-s); border-bottom-left-radius: var(--ts-radius-s); border-bottom-right-radius: var(--ts-radius-s); }
+.cg-fx-page { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: var(--ts-surface); border-width: var(--ts-line-width); border-color: var(--ts-hair); border-top-width: var(--ts-space-3); border-top-color: var(--ts-accent); }
+.cg-fx-slide { position: absolute; left: 10%; top: 10%; right: 10%; bottom: 10%; background-color: var(--ts-accent); border-top-left-radius: var(--ts-radius-m); border-top-right-radius: var(--ts-radius-m); border-bottom-left-radius: var(--ts-radius-m); border-bottom-right-radius: var(--ts-radius-m); }
+.cg-fx-slide--next { background-color: var(--ts-ink-3); }
+.cg-fx-picture { position: absolute; left: 0; right: 0; top: -50%; bottom: -50%; -unity-background-scale-mode: scale-and-crop; background-color: var(--ts-ink-3); }

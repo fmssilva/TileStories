@@ -1,21 +1,8 @@
 namespace TileStories.Services
 {
-    // How a preset moves besides its opacity: not at all, rising from below by a distance, growing from a scale, revealed upward
-    // through its frame, dropping in from above, sliding in from the top edge, or coming in from the side tilted (every other one
-    // from the right)
-    public enum PresetMove
-    {
-        None,
-        Rise,
-        Scale,
-        Reveal,
-        Drop,
-        Slide,
-        Side,
-    }
-
     // One shared enter or exit preset (M2 step 0 #5, decision 4; round L1b: Rise, Pop, Fade, Grow, Reveal, Drop, Slide, Side + an exit
-    // Fade, on the motion tokens; they replace the ~31 feature-local keyframes). Its values are token names, so the knobs, Calm's
+    // Fade, on the motion tokens; they replace the ~31 feature-local keyframes). Read from the Effects library's MotionPreset
+    // (EnterExitPresetRule.Presets; PresetMove lives with the library's records). Its values are token names, so the knobs, Calm's
     // curves, Reduced's 0.2 s set and the cut set reach it; only the scale it grows from is its own number. Its motion kind is what
     // MotionRule gates it by.
     public sealed class EnterExitPreset
@@ -53,6 +40,14 @@ namespace TileStories.Services
             EaseToken = easeToken;
             StaggerToken = staggerToken ?? "";
             MotionKind = motionKind;
+        }
+
+        // The library's enter or exit preset as the USS-transition player reads it (its EnterExitShape)
+        public static EnterExitPreset Of(MotionPreset m)
+        {
+            if (m?.Shape == null) throw new System.ArgumentException("motion: \"" + m?.Key + "\" is no shared enter or exit preset (no EnterExitShape)");
+            return new EnterExitPreset(m.Key, m.Name, m.IsExit, m.Shape.Move, m.DistanceToken, m.Shape.FromScale, m.DurationToken,
+                m.EaseToken, m.StaggerToken, m.MotionKind, m.AtAnchor, m.TiltToken);
         }
 
         // The USS classes UiMotion adds: the start (the from-state and the transition), then on the next frame the end; an exit is

@@ -73,6 +73,7 @@ namespace TileStories.Services
 
         // - the Phase A galleries (40-testing 4.4)
         public const string CardGalleryScene = CardDev + "/CardGallery/CardGalleryScene.unity";
+        public const string ComponentGalleryScene = ServicesRoot + "/Dev/ComponentGallery/ComponentGalleryScene.unity";
         public const string CardNavGalleryScene = CardDev + "/CardNavGallery/CardNavGalleryScene.unity";
         public const string GalleryBackdrop = WallDev + "/MarkerGallery/Backdrops/backdrop.png";
     }

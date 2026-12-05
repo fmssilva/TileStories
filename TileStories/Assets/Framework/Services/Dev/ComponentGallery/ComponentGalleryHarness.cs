@@ -17,7 +17,7 @@ namespace TileStories.DevTools
     [RequireComponent(typeof(UIDocument))]
     public sealed class ComponentGalleryHarness : MonoBehaviour
     {
-        public enum Page { Kit, Start, Hello, Choose, Consent, Settings, Controls, Lists, Talk, Overlays, Media, Downloads, Guardian, Assent, Camera, CameraOff }
+        public enum Page { Kit, Start, Hello, Choose, Consent, Settings, Controls, Lists, Talk, Overlays, Media, Downloads, Guardian, Assent, Camera, CameraOff, Effects, EffectsDense }
 
         public static readonly (string style, string mode)[] Looks =
             { ("premium", "light"), ("premium", "dark"), ("playful", "light"), ("playful", "dark") };
@@ -82,8 +82,8 @@ namespace TileStories.DevTools
         }
 
         // Render every look of each page in every format into TestEvidence/DesignSystem/<page>_<look>_<format>.png (Play Mode: the
-        // panel draws into its texture on the next frames)
-        public IEnumerator Capture(Page[] pages, Action<string> done)
+        // panel draws into its texture on the next frames); looks / formats (indexes, names) narrow it
+        public IEnumerator Capture(Page[] pages, Action<string> done, int[] looks = null, string[] formats = null)
         {
             var doc = GetComponent<UIDocument>();
             var shared = doc.panelSettings;
@@ -94,6 +94,7 @@ namespace TileStories.DevTools
             {
                 foreach (var (fname, w, h) in Formats)
                 {
+                    if (formats != null && Array.IndexOf(formats, fname) < 0) continue;
                     _formatClasses = ScreenFormatRule.Classes(ScreenFormatRule.Of(w, h, ScreenFormats.Defaults()));
                     var settings = Instantiate(shared);
                     var rt = new RenderTexture(w * 2, h * 2, 24, RenderTextureFormat.ARGB32);
@@ -103,6 +104,7 @@ namespace TileStories.DevTools
                     foreach (var p in pages)
                     for (int i = 0; i < Looks.Length; i++)
                     {
+                        if (looks != null && Array.IndexOf(looks, i) < 0) continue;
                         page = p;
                         look = i;
                         Build();

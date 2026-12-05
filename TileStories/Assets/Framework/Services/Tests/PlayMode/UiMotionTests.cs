@@ -10,7 +10,7 @@ namespace TileStories.Tests
 {
     // UiMotion on a real panel: presets end shown; Reduce Motion is a 0.2 s fade.
     // UiMotion on a real panel: every enter preset ends at opacity 1 within its duration at each motion level; Reduce Motion plays a
-    // 0.2 s fade that moves nothing; an exit removes its element; Cuts shows it at once. One UIDocument on the shared PanelSettings,
+    // 0.2 s fade that moves nothing; an exit removes its element, unless an enter follows it; Cuts shows it at once. One UIDocument on the shared PanelSettings,
     // marked with the theme, so the values are the theme's tokens (the kit's EnterExitPresetRuleTests own the plans' numbers).
     [Category("Services")]
     public class UiMotionTests
@@ -145,6 +145,26 @@ namespace TileStories.Tests
             while (box.parent != null && Time.realtimeSinceStartup - start < 2f) yield return null;
             Assert.IsNull(box.parent, "removed once faded");
             Assert.LessOrEqual(Time.realtimeSinceStartup - start, (float)plan.DurationS + EndToleranceS, "within its duration");
+        }
+
+        // A quick close-then-reopen: Exit then Enter on one element; the exit's timer and end never fire for it, so the element stays
+        // on its parent and ends shown (before the play token, the exit's timer removed it)
+        [UnityTest]
+        public IEnumerator ExitThenEnter_TheElementStays_AndEndsShown()
+        {
+            ThemeController.SetMotion(MotionLevel.Follow, false);
+            var box = NewBox();
+            yield return null;
+            var exit = UiMotion.Exit(box);
+            yield return null;
+            bool entered = false;
+            var enter = UiMotion.Enter(box, "fade", done: () => entered = true);
+            float wait = (float)(System.Math.Max(exit.DurationS, enter.DurationS + enter.DelayS)) + EndToleranceS + 0.2f;
+            float start = Time.realtimeSinceStartup;
+            while (Time.realtimeSinceStartup - start < wait) yield return null;
+            Assert.AreSame(_root, box.parent, "the element stays on its parent after the exit's time");
+            Assert.IsTrue(entered, "the enter ended");
+            Assert.AreEqual(1f, box.resolvedStyle.opacity, 1e-3f, "shown");
         }
 
         // Under Reduce Motion = Cuts an enter is shown at once: no frame at a lower opacity

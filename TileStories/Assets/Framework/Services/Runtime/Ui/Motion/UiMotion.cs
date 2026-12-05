@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -12,7 +13,8 @@ namespace TileStories.Services
     // from the theme the element sits under (ThemeController.TryResolverFor) and the motion from ThemeController (its level, Cuts), so the
     // knobs, Calm and Reduce Motion reach every surface. An enter hands the element back to its USS at its end (inline values cleared);
     // an exit removes it (or calls `done`). Cut and Still apply the end state at once. The pivot (0..1 of the element's box) is where a
-    // scale grows from and where a tilt turns: a marker, a bubble's tail.
+    // scale grows from and where a tilt turns: a marker, a bubble's tail. A newer play on the same element drops the older one's timer
+    // and callbacks (its play token): a quick close-then-reopen keeps the element.
     public static class UiMotion
     {
         // The classes a playing element carries (EnterExitPreset.StartClass / EndClass): hooks for a screen's own USS and for tests
@@ -28,6 +30,16 @@ namespace TileStories.Services
             new StylePropertyName("opacity"), new StylePropertyName("translate"), new StylePropertyName("scale"), new StylePropertyName("rotate"),
         };
         private static readonly List<StylePropertyName> FadingOnly = new List<StylePropertyName> { new StylePropertyName("opacity") };
+
+        // Each element's latest play: an older play whose token is no longer here ends nothing and calls nothing
+        private static PlayTokens _plays = new PlayTokens();
+
+        // The latest play token per element, weakly held (a gone element takes its entry with it); one object, so the tests' statics
+        // snapshot keeps it whole
+        private sealed class PlayTokens
+        {
+            public readonly ConditionalWeakTable<VisualElement, object> Latest = new ConditionalWeakTable<VisualElement, object>();
+        }
 
         // Play the enter preset `key` on `el` (index = its place in a staggered row); pivot (0..1) for a growth or a tilt; floor = the
         // look's own gate (EffectForm), which may only quieten it
@@ -87,35 +99,39 @@ namespace TileStories.Services
         {
             if (el == null) throw new ArgumentNullException(nameof(el));
             var plan = PlanFor(el, preset, index, floor);
+            var token = new object();
+            _plays.Latest.Remove(el);
+            _plays.Latest.Add(el, token);
             Clear(el);
             if (plan.Form == PresetForm.Cut || plan.Form == PresetForm.Still || plan.DurationS <= 0)
             {
                 // - at its end at once: an enter shows, an exit goes
-                End(el, plan, done);
+                End(el, plan, done, token);
                 return plan;
             }
             el.AddToClassList(PlayingClass);
             el.AddToClassList(plan.StartClass);
             SetFrom(el, plan, pivot);
-            if (el.panel != null) Begin(el, plan, done, 0);
+            if (el.panel != null) Begin(el, plan, done, 0, token);
             else
             {
                 // - not shown yet: it starts once it is on a panel (its from-state is resolved there)
                 EventCallback<AttachToPanelEvent> attach = null;
-                attach = _ => { el.UnregisterCallback(attach); Begin(el, plan, done, 0); };
+                attach = _ => { el.UnregisterCallback(attach); if (IsLatest(el, token)) Begin(el, plan, done, 0, token); };
                 el.RegisterCallback(attach);
             }
             return plan;
         }
 
         // Wait for the from-state to be resolved, then set the transition and the end state, and end it when it is done
-        private static void Begin(VisualElement el, EnterExitPlan plan, Action done, int tick)
+        private static void Begin(VisualElement el, EnterExitPlan plan, Action done, int tick, object token)
         {
             el.schedule.Execute(() =>
             {
+                if (!IsLatest(el, token)) return;
                 if (!Mathf.Approximately(el.resolvedStyle.opacity, (float)plan.FromOpacity) && tick + 1 < ResolveTicks)
                 {
-                    Begin(el, plan, done, tick + 1);
+                    Begin(el, plan, done, tick + 1, token);
                     return;
                 }
                 el.style.transitionProperty = plan.Travels ? Moving : FadingOnly;
@@ -133,7 +149,7 @@ namespace TileStories.Services
                 {
                     if (ended) return;
                     ended = true;
-                    End(el, plan, done);
+                    End(el, plan, done, token);
                 }
                 EventCallback<TransitionEndEvent> onEnd = null;
                 onEnd = e =>
@@ -183,13 +199,21 @@ namespace TileStories.Services
             el.style.rotate = level;
         }
 
-        // Done: an enter is handed back to its USS (shown), an exit stays transparent until `done` removes it
-        private static void End(VisualElement el, EnterExitPlan plan, Action done)
+        // Done: an enter is handed back to its USS (shown), an exit stays transparent until `done` removes it; a play a newer one
+        // replaced does nothing (the newer one owns the element now)
+        private static void End(VisualElement el, EnterExitPlan plan, Action done, object token)
         {
+            if (!IsLatest(el, token)) return;
+            _plays.Latest.Remove(el);
             Clear(el);
             if (plan.ToOpacity <= 0) el.style.opacity = (float)plan.ToOpacity;
             done?.Invoke();
         }
+
+        private static bool IsLatest(VisualElement el, object token) => _plays.Latest.TryGetValue(el, out var latest) && ReferenceEquals(latest, token);
+
+        // Back to a fresh domain (StaticState.ResetAll)
+        public static void ResetStaticState() => _plays = new PlayTokens();
 
         // No inline motion left: the element's own USS decides its look again
         private static void Clear(VisualElement el)
