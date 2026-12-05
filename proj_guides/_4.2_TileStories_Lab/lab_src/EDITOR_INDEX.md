@@ -24,7 +24,7 @@ The map of the POI Editor: every tab, node and row, with one home each. It is M1
 - **Flags:** **DEV** a developer row that also exists in Unity and never ships · **LAB** only the Lab has it; Unity never builds it.
 - **In a row's name:** **bold** a group, › a row inside it, → N a reference to node N, [V] a view, (list) an accordion of items, (Aa) a word bar, (button) an action, (read only) a passive line.
 
-**How a tab draws (the outline).** A tab opens on its first line, its level-1 nodes open, and each level-2 part as one collapsed line with its count ("12 POIs", "7 parts"). Nothing deeper opens by itself. A list node (The wall, Zones, POIs, Routes, Games, Moments, Stories) opens on its items; an item opens on its numbered sections. A later node is drawn dimmed, with its rows. The Editor remembers what was opened.
+**How a tab draws (the outline).** A tab opens on its first line and one collapsed line per node with its count ("12 POIs", "7 parts"): Open to level Closed, the default (round E1). Nothing opens by itself; opening a node shows its options at once (a part named as its node is the node's own body, `inline`), never its title again. A list node (The wall, Zones, POIs, Routes, Games, Moments, Stories) opens on its items; an item opens on its numbered sections. A later node is drawn dimmed, with its rows. The Editor remembers what was opened.
 
 ---
 

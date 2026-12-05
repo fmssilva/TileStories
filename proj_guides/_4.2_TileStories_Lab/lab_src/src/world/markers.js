@@ -41,8 +41,6 @@ on("camLayer.after",function(){var pins=ph.querySelector(".campins");if(!pins||L
 var WALL_CYCLE=["lisbon","ribeira","belem"];
 function setWall(w){if(G.on)stopTour();LAB.wall=w;if(ui.wl)ui.wl.azSwap=false;goScreen("main",{stop:"closed"});setOverlay("ask",false);G.cam.lit=[];G.cam.offer=null;G.cam.hunt=null;
   ui.camX=w==="belem"?.35:w==="lisbon"?.82:.4;ui.camY=.5;ui.camZoom=w==="lisbon"?1.1:1;if(typeof tapClose==="function"&&ui.tap)tapClose();renderAll(true)}
-on("ptool.html",function(h){var w=WALL_CYCLE.indexOf(LAB.wall)>=0?LAB.wall:"lisbon";return h+'<button type="button" data-pt="wall" aria-pressed="'+(w!=="lisbon")+'" title="'+TXH("pbar_tip_wall")+'">'+TXH("pbar_wall_"+w)+'</button>'});
-document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-pt="wall"]');if(!b)return;e.stopPropagation();e.preventDefault();setWall(WALL_CYCLE[(WALL_CYCLE.indexOf(LAB.wall)+1)%WALL_CYCLE.length])},true);
 
 /* ----- the test scene: a finger drags the wall, the wheel zooms; each marker and pin must stay on its place in the picture ----- */
 function phPoint(e){var r=e.getBoundingClientRect(),p=ph.getBoundingClientRect(),q=p.width/ph.offsetWidth;return{x:(r.left+r.width/2-p.left)/q,y:(r.top+r.height/2-p.top)/q}}

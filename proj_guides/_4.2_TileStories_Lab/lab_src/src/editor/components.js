@@ -48,15 +48,10 @@ function motionBody(m){var ans=firstAnswer("motionBody.answer",m);if(ans!==undef
   else b+=row("Period (ms)",slider("motion.dur",600,6000,50,m.dur),"One loop; loops stop under Reduce Motion.",true);
   return b;}
 function edCardV3(){var h='';
-  /* Editor view: how foldouts behave + find */
-  h+='<div class="fo" style="padding:6px 8px">'+row("Foldouts",seg("ui.single",["false","true"],["Many open","One at a time"],String(ui.single)),"Editor preference (not saved to the wall): one open at a time closes the others at the same level.")+
-   row("Open to level",seg("ui.level",["0","1","2","3"],["Closed","1","2","3"],String(ui.level)),"How deep the foldouts open by default.")+
-   '<div class="filters">'+kField('data-q="1" placeholder="Find a part..." value="'+esc(ui.q)+'"')+["All"].concat(CATS).map(function(c){return'<button class="chip" type="button" data-cat="'+c+'" aria-pressed="'+(ui.cat===c)+'">'+c+'</button>'}).join("")+'</div></div>';
   h+=locked("Card Components")+locked("Sections")+locked("Navigation Bar")+locked("Locate Button");
   var b="";
   b+=fo("test","Test",["test","TEST"],row("Show the components demo",seg("test.on",["true","false"],["On","Off"],String(LAB.test.on)),"Adds a test block at the top of the chosen marker's About, in Scene and Play only. Never saved to the marker.")+
      row("On marker",sel("test.poi",POIS,LAB.test.poi),"Which marker's card shows the demo. The Ribeira Palace is the reference card.",true)+
-     row("Focus on what I edit",seg("focusOn",["true","false"],["On","Off"],String(LAB.focusOn)),"The demo jumps to the part you edit, marks it EDITING and dims the rest.",true)+
      '<div class="note">Theme, Reduce Motion, language and screen are on the phone\'s floating Preview bar (Play Mode).</div>'+
      fo("how1","How to Scene Test","",'<div class="tip">LivingRoomScene, the marker above, its card preview: the orange tile is first in About. Edit any part: the demo jumps to it.</div>',9)+
      fo("how2","How to Playmode Test","",'<div class="tip">Play, tap the marker, open the card, tap the orange tile. Use the floating Preview bar: Light / Dark, Reduce, EN / PT, Focus, screen.</div>',9),2);

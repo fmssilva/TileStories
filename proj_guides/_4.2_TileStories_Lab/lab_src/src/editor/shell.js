@@ -88,7 +88,7 @@ ed.addEventListener("toggle",function(e){var d=e.target;if(!d.dataset||!d.datase
   if(!d.open||quiet)return;
   /* a foldout whose body is drawn only when open (kit.js fo(), a function body) was drawn closed: once every toggle listener has run, if
      none drew the Editor again (the foldout is still on the page, still empty), draw it so the body fills */
-  var inn=d.querySelector(":scope > .inner");if(inn&&!inn.innerHTML.trim())setTimeout(function(){if(d.isConnected&&inn.isConnected&&!inn.innerHTML.trim())renderEditor()},0);
+  var inn=d.querySelector(":scope > .inner"),lazy=function(){return!inn.innerHTML.trim()||!!inn.querySelector(":scope > .edlazy")};if(inn&&lazy())setTimeout(function(){if(d.isConnected&&inn.isConnected&&lazy())renderEditor()},0);
   if(ui.single){var par=d.parentElement;Array.prototype.forEach.call(par.children,function(s){if(s!==d&&s.tagName==="DETAILS"&&s.open){s.open=false;ui.op[s.dataset.fo]=false}})}
   var k=id.split(":");
   if(k[0]==="el"){ui.sel.kind=k[1];if(kindOfStyle(ui.sel.style)!==k[1])ui.sel.style=defStyle(k[1]).id;ui.sel.layer="style";markCur();show("demo","s:"+ui.sel.style)}
@@ -128,11 +128,12 @@ ed.addEventListener("click",function(e){var t=e.target;
   var ca=t.closest("[data-cadd]");if(ca){var nb={id:nid("b"),kind:ca.dataset.cadd,grp:"about",enter:"family",tap:"nothing",orow:"plain"};if(nb.kind==="inline")nb.pattern="pt3";D.poi.card.push(nb);ui.sel.cblock=nb.id;renderAll(true);show("main","b:"+nb.id);return}
   var pk=t.closest("[data-pick]");if(pk&&!t.closest("select,input,textarea,button")){if(pk.dataset.pick==="row"){ui.sel.row=pk.dataset.id;ui.sel.picker=null;renderEditor();show("story","r:"+ui.sel.row)}else{ui.sel.cblock=pk.dataset.id;renderEditor();show("main","b:"+ui.sel.cblock)}}});
 function swap(a,i,j){var x=a[i];a[i]=a[j];a[j]=x}
+/* 0.9 Editor preferences (E1): Follow my edits, its one home (it was on the Preview and Detail Card › 4.8 Test) */
+edPref("focus",{label:"Follow my edits",options:[["true","On"],["false","Off"]],get:function(){return String(!!LAB.focusOn)},set:function(v){LAB.focusOn=v==="true";renderAll(true)},
+  help:"On (the default): the phone jumps to the part you edit, marks it EDITING and dims the rest. Off: the phone stays where it is. Unity: the POI Editor's live push and its focus."});
 function setOpt(key,v){if(firstAnswer("setOpt.answer",key,v)!==undefined)return;
   if(key==="test.on"){LAB.test.on=v==="true";renderEditor();goScreen("main");renderPhone(false);return}
-  if(key==="focusOn"){LAB.focusOn=v==="true";renderAll(true);return}
   if(key==="replay"){D.blocks.replay=v;renderAll(true);return}
-  if(key==="ui.single"){ui.single=v==="true";renderEditor();return}
   /* Open to level: every foldout of this tab at that depth (what was opened or closed here is forgotten; the other tabs keep theirs) */
   if(key==="ui.level"){ui.level=+v;ed.querySelectorAll("details[data-fo]").forEach(function(d){delete ui.op[d.dataset.fo]});renderEditor();return}
   if(key.indexOf("cb.")===0){var b=byId(D.poi.card,ui.sel.cblock);cbSet(b,key.slice(3),v);renderAll(true);show("main","b:"+b.id);return}

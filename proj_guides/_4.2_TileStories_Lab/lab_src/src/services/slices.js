@@ -33,7 +33,7 @@ var SESSION_STATE=[{key:"P.suggest",module:"world/suggest-moments.js",why:"the v
 var LAB_STORES=[
   {key:"lab.agentKeys",why:"this computer's provider keys for Ask (the Lab's engine panel); never the visitor's"},
   {key:"tsVoiceRatings",why:"the voice bench's ratings (Guide › Test), the developer's own"},
-  {key:"tilestories.lab.",why:"the Lab column's width, the preview bar's fold (phone/lab-column.js labStore, phone/preview-bar.js) and Aim off the wall (world/camera.js)"}];
+  {key:"tilestories.lab.",why:"the Lab column's width, the preview bar's fold (phone/lab-column.js labStore, phone/preview-bar.js), Edit as's and the Editor preferences' folds (editor/kit.js, editor/prefs.js) and Aim off the wall (world/camera.js)"}];
 /* one browser store's keys dropped by prefix, and its in-memory twin (G.svMem: the storage blocked) by the test given */
 function sliceDropStore(prefix,memTest){Object.keys(G.svMem||{}).forEach(function(k){if(memTest(k))delete G.svMem[k]});var s=typeof svStore==="function"?svStore():null;if(!s)return;
   try{var ks=[];for(var i=0;i<s.length;i++){var k=s.key(i);if(k&&k.indexOf(prefix)===0)ks.push(k)}ks.forEach(function(k){s.removeItem(k)})}catch(e){}}
@@ -58,7 +58,7 @@ ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest
   ui.nvAsk=v==="ask";renderPhone(true)},true);
 /* the Editor: App › 1.3.3 › Help and about: the New visitor row (its demo opens the confirm) and what the app remembers, one line a slice */
 on("appSetRow.help",function(h){return h+row("New visitor",'<button class="ubtn sm" type="button" data-nvtry="1">Show the confirm</button>',"Settings › Help and about: one confirm, then the visitor starts again: every saved slice but the downloads is cleared, a new anonymous id, consent asked again. The Editor's Forget (Detail Card › Test) does the same.")+
-  SAVE_SLICES.map(function(s){return rowRo("Remembers: "+s.id,s.keys.concat(s.stores||[]).join(", ")+(s.forget==="keep"?" · kept by New visitor":" · cleared by New visitor"),"Read only: the slice "+s.id+" ("+s.owner+"), declared in services/slices.js; Unity's SaveSliceRegistry registers the same.")}).join("")+
-  rowRo("Remembers: this visit only","P.suggest · cleared by New visitor, never saved","Read only: the visit's memory, session only by design.")});
+  fo("set:remembers",'What the app remembers <span class="sub">· one line a saved slice: what New visitor clears or keeps</span>',null,function(){return SAVE_SLICES.map(function(s){return rowRo("Remembers: "+s.id,s.keys.concat(s.stores||[]).join(", ")+(s.forget==="keep"?" · kept by New visitor":" · cleared by New visitor"),"Read only: the slice "+s.id+" ("+s.owner+"), declared in services/slices.js; Unity's SaveSliceRegistry registers the same.")}).join("")+
+  rowRo("Remembers: this visit only","P.suggest · cleared by New visitor, never saved","Read only: the visit's memory, session only by design.")},3)});
 ed.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-nvtry]");if(!t)return;e.stopPropagation();ui.nvAsk=true;setOverlay("settings",true);renderPhone(true);
   var v=ph.querySelector(".vset"),g=v&&v.querySelector(".vnewvisitor");if(v&&g)v.scrollTop=Math.max(0,g.offsetTop-60)},true);

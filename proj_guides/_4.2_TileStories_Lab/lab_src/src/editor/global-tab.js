@@ -6,7 +6,7 @@ function edGlobal(){var h="";
    h+=fo("g:"+i,'<span class="acct">'+esc(g[0])+'</span> <span class="sub">· '+esc(g[1])+'</span>',srch||i===9?["ext","EXTENDED"]:["","EXISTING"],body,1)});
   return h}
 /* ----- Marker Config: Unity's sections, the top level only ----- */
-var GSECS=[["Labels, Text & Fonts","the marker labels' words, sizes and fonts"],["Marker","shape, icon and the category table"],["Orientation","how markers, labels and badges face the camera"],
+var GSECS=[["Labels, Text & Fonts","the marker labels' words, sizes and fonts"],["Unity's Marker section","shape, icon and the category table"],["Orientation","how markers, labels and badges face the camera"],
  ["Badge","the second sign on a marker, and its table"],["Outline","the ring around a marker, and its levels"],["Marker effects","glow, pulse and the other marker effects, with their Test grid"],
  ["Hierarchy Levels","what shows at each level of the wall"],["LOD","how much detail shows with the distance"],["Zoom","how far the visitor zooms, and its steps"],
  ["Displacement","how labels make room for each other"],["Select, Filter & Search","selection, search, filters, results, minimap, voice, keyword fields"]];

@@ -154,7 +154,7 @@ function wrUseRows(b,u){var kind=(effectLook(u.look)||{}).kind||"wall life",m3=k
   (m3?"":row("Points at the content",pseg(b+".points",["true","false"],["Yes","No"]),"Yes: it shows what the guide is telling (the ships at the quay as the guide says “river”), so every audience sees it at its step. No: decoration, played for Fun only (the look-and-point rule: motion that refers helps, decoration does not)."))+
   /* a template that plays a file: what it plays now and Make media for this use (media/make.js) */
   pipe("wrUseRows.after","",b,u)}
-edPart("wall:onwall",function(){var cost=effectCost(effectWallUses());return fo("wall:onwall",'On the wall <span class="sub">· its Media here, and the budget</span>',null,function(){
+edPart("wall:onwall",function(){var cost=effectCost(effectWallUses());return fo("wall:onwall",'Media here <span class="sub">· what plays on the wall, and the budget</span>',null,function(){
   return rowRo("Budget",cost+" of "+D.wall.budget+" points","Every use on the wall (the wall's own and its places') counts its look's cost class; the build fails a wall over its budget.")+
     (D.wall.onWall||[]).map(function(u,i){return fo("ow:"+u.id,esc(u.name),null,function(){return wrUseRows("D.wall.onWall."+i,u)},3)}).join("")+pipe("wallOnWall.after","")},2)});
 

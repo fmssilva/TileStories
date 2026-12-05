@@ -10,8 +10,8 @@ function edCardDoc(part){var h="";if(part==="guide")return pipe("edCard.html",h,
   /* 0. Test */
   h+=fo("s0","Test",["test","TEST"],
     row("Show the demo card",pseg("LAB.test.on",["true","false"],["On","Off"]),"Adds the Block Components demo block at the top of the chosen marker's first section, in Scene and Play only.")+
-    row("On marker",sel("test.poi",POIS,LAB.test.poi),"The reference card: the Ribeira Palace.",true)+row("Follow my edits",seg("focusOn",["true","false"],["On","Off"],String(LAB.focusOn)),"The demo jumps to the part you edit and dims the rest.",true)+
-    '<div class="note">On the phone: the floating Preview bar (focus, the devices, the camera, the phone\'s language). The visitor\'s language, look, mode and text: the profile bar above the tabs.</div>',1);
+    row("On marker",sel("test.poi",POIS,LAB.test.poi),"The reference card: the Ribeira Palace.",true)+
+    '<div class="note">Above the tabs: Edit as (the visitor\'s style, mode, language, audience, depth, text and motion), the Phone preview (the device, the camera, the clock) and the Editor preferences (Follow my edits, Show each row\'s demo).</div>',1);
   /* 1. Card */
   var c1=fo("s1a","Sheet",null,row("Enable Detail Card",pseg("D.card.cardCfg.enabled",["true","false"],["On","Off"]),"Off: tapping a marker shows only its label.")+
      row("Opens at",pseg("D.card.cardCfg.openAt",["peek","half","full"],["Mini","Half","Full"]),"The stop the card opens at. Mini: the card minimised above the action bar (its ⌄), the wall in view; a landscape phone opens its side panel.")+row("Half height max",pslider("D.card.cardCfg.halfMax",0.4,0.8,0.01),"The Half stop's share of the screen.")+
@@ -56,10 +56,10 @@ function edCardDoc(part){var h="";if(part==="guide")return pipe("edCard.html",h,
     var page=bd.page?row("Page chrome",seg("@"+q+"chrome",["inherit","override"],["As in Navigation &amp; Controls","Override"],bd.chrome),"The top bar, breadcrumb and Previous / Next of its page.")+row("Starts with",'<span class="uses">'+(k==="story"?"Chapter Opener (block layout)":"its own layout")+'</span>',"A new page of this block starts with these rows (a template).")
       :'<div class="note">This block has no page: everything shows on the card.</div>';
     bl+=fo("bd:"+k,'<b>'+esc(blockKindName(k))+'</b> <span class="sub">· in '+esc(L(secById(secOfKind(k)).name))+'</span>',null,'<div class="sub2">Preview · on the card</div>'+prev+'<div class="sub2">Full page</div>'+page,9,true)}
-  bc+=fo("s3b","Blocks <span class=\"sub\">· the Block Library: preview + full page defaults</span>",["ext","EXTENDED"],bl,2);
+  bc+=fo("s3b","Block Library <span class=\"sub\">· each block kind: preview + full page defaults</span>",["ext","EXTENDED"],bl,2);
   h+=fo("s3","Blocks",["new","NEW"],bc,1);
   /* 4. Motion and card effects */
-  var me=fo("s4m","Motion",["new","NEW"],extractInner(elv,"motion"),2)+fo("s4i","Interaction",["new","NEW"],extractInner(elv,"interaction"),2)+fo("s4f","Card effects",["ext","EXTENDED"],extractInner(elv,"effects"),2);
+  var me=fo("s4m","Card motions",["new","NEW"],extractInner(elv,"motion"),2)+fo("s4i","Interaction",["new","NEW"],extractInner(elv,"interaction"),2)+fo("s4f","Card effects",["ext","EXTENDED"],extractInner(elv,"effects"),2);
   h+=fo("s4","Motion and card effects",["new","NEW"],me,1);
   /* 5. Navigation & Controls */
   var b=D.card.ctl.bar,nc=fo("s5bar","Navigation Bar",null,row("Enabled",pseg("D.card.ctl.bar.on",["true","false"],["On","Off"]),"The bar of sections.")+row("Position",pseg("D.card.ctl.bar.pos",["bottom","top"],["Bottom","Top"]),"")+

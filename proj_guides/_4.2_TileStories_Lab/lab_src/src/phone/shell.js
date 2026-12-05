@@ -57,8 +57,6 @@ function show(view,ref){if(noDraw){goScreen(view);return}if(ref&&view==="demo")L
 /* replay: jump back without a transition, then play forward */
 function replayIn(root){var els=root.querySelectorAll(".mv");els.forEach(function(el){el.style.transition="none";el.classList.remove("in")});void root.offsetWidth;
   requestAnimationFrame(function(){els.forEach(function(el){el.style.transition=""});requestAnimationFrame(function(){els.forEach(function(el){el.classList.add("in")})})})}
-/* the preview bar's Focus (docked above the phone, outside it) */
-document.addEventListener("click",function(e){var pt=e.target.closest&&e.target.closest('#ptool [data-pt="focusOn"]');if(pt){e.stopPropagation();LAB.focusOn=!LAB.focusOn;renderAll(true)}},true);
 ph.addEventListener("click",function(e){var t=e.target;
   /* a tap inside an embedded block (call 68) stays in it: never its host's page (H1: the host opens from its Open Row only) */
   var g=t.closest("[data-go]"),nest=t.closest("[data-nest]");if(g&&!t.closest(".kq,[data-hspot]")&&!nestKeeps(t,g)){goScreen(g.dataset.go,{draw:true});return}

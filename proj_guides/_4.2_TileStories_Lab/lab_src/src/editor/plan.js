@@ -35,7 +35,7 @@ function edTodo(n){return(n.todo||[]).map(function(t){return todoLine(t[0],t[1])
 var ED_PLACED=null;
 function edPlaced(){if(ED_PLACED)return ED_PLACED;var P={fo:{},row:{},re:[]};
   var walk=function(parts,node){(parts||[]).forEach(function(p){if(!p||typeof p!=="object")return;
-    if(p.fo){P.fo[p.fo]=node;walk(p.parts,node);walk(p.add,node)}if(p.all)P.fo[p.all]=node;if(p.part)P.fo[p.part]=node;
+    if(p.fo){P.fo[p.fo]=node;walk(p.parts,node);walk(p.add,node)}if(p.all)P.fo[p.all]=node;if(p.part)P.fo[p.part]=node;if(p.inline)P.fo[p.inline]=node;walk(p.addIn,node);
     if(p.row){if(p.row instanceof RegExp)P.re.push([p.row,node]);else P.row[p.row]=node}})};
   ED_NODES.forEach(function(n){P.fo[edNodeFo(n)]=n.id;walk(ED_PLAN[n.id],n.id)});return ED_PLACED=P}
 // The node a foldout or a row is placed on by the plan (null: where its module draws it)
@@ -55,8 +55,13 @@ function edBody(cx,parts){var h="";(parts||[]).forEach(function(p){
   if(typeof p==="string"){var r=edRowByLabel(cx.from,p);if(r){r.remove();h+=r.outerHTML}return}
   if(p.row){if(!cx.from)return;[].slice.call(cx.from.querySelectorAll(":scope > .row")).forEach(function(r){var k=rowKey(r);if(k&&(p.row instanceof RegExp?p.row.test(k):k===p.row)){r.remove();h+=r.outerHTML}});return}
   if(p.all){var el=cx.el[p.all],box=cx.box[p.all];if(!el)return;cx.badge[p.all]=[].map.call(el.querySelectorAll(":scope > summary > .badge"),function(b){return b.outerHTML}).join("");el.remove();
-    if(box)[].slice.call(box.children).forEach(function(x){x.remove();h+=x.outerHTML});return}
-  if(p.part){var dr=ED_PARTS[p.part];if(dr)h+=dr();else console.warn("Editor tree: the part "+p.part+" is not registered (edPart)");return}
+    if(box&&box.children.length)[].slice.call(box.children).forEach(function(x){x.remove();h+=x.outerHTML});else h+=ED_LAZY;return}
+  if(p.inline){h+=edInline(cx,p.inline);return}
+  if(p.part){var dr=ED_PARTS[p.part];if(!dr){console.warn("Editor tree: the part "+p.part+" is not registered (edPart)");return}var ph=dr();
+    /* addIn (E1): what is inner to the part drawn inside it (Stories' words in Stories), only when it is open (a closed lazy body stays empty, so
+       its opening still fills it) */
+    if(p.addIn&&ph){var pd=document.createElement("div");pd.innerHTML=ph;var pin=pd.querySelector('[data-fo="'+cssq(p.part)+'"][open] > .inner'),ad=pin?edBody(cx,p.addIn):"";if(ad){pin.insertAdjacentHTML("beforeend",ad);ph=pd.innerHTML}}
+    h+=ph;return}
   if(p.ref){h+=edRefRow(p.label,p.ref,p.to,p.at);return}
   if(p.from){cx.from=cx.box[p.from]||null;if(p.borrow)return;if(cx.el[p.from])cx.el[p.from].remove();if(cx.from&&cx.srcs.indexOf(p.from)<0)cx.srcs.push(p.from);return}
   if(p.h){h+='<div class="sub2 gth">'+p.h+(p.s?' <span class="sub">· '+p.s+'</span>':"")+(p.lab?' '+labOnlyTag():"")+'</div>';return}
@@ -68,6 +73,22 @@ function edBody(cx,parts){var h="";(parts||[]).forEach(function(p){
     if(!p.parts){if(!e)return;if(p.add){var a=edBody(cx,p.add),inn=e.querySelector(":scope > .inner");if(inn&&a)inn.insertAdjacentHTML("beforeend",a)}h+=e.outerHTML;return}
     var keep=cx.from,inner=edBody(cx,p.parts);cx.from=keep;if(!inner.replace(/<div class="sub2 gth">[\s\S]*?<\/div>/g,"").trim())return;
     h+=fo(p.fo,esc(p.t)+' <span class="sub">· '+esc(p.s)+'</span>',p.badge||null,inner,p.deep?3:2)}});return h}
+/* an inline part (E1, the index's part `inline`): the part IS its node's body, never a foldout of its own inside it (no title repeated
+   inside itself, no invented level). Its foldout id is the node's (ED_NODES fo), so its open state, its word owner and its tests hold:
+   a source document's foldout (as {all}) or a part drawn alone (edPart), its body spread into the node, its header badges kept */
+function edInline(cx,id){var el=cx.el[id],box=cx.box[id];
+  if(!el&&ED_PARTS[id]){var d=document.createElement("div");d.innerHTML=ED_PARTS[id]();el=d.querySelector('[data-fo="'+cssq(id)+'"]');box=el&&el.querySelector(":scope > .inner");
+    if(!el)return d.innerHTML}   /* a part that draws rows only (no foldout): its rows */
+  if(!el){console.warn("Editor tree: the inline part "+id+" is not drawn");return""}
+  cx.badge[id]=[].map.call(el.querySelectorAll(":scope > summary > .badge"),function(b){return b.outerHTML}).join("");el.remove();
+  var h="";if(box&&box.children.length)[].slice.call(box.children).forEach(function(x){x.remove();h+=x.outerHTML});else h=ED_LAZY;return h}
+/* the mark of a node's own body not drawn yet (a lazy body, drawn closed): the node's opening draws it (editor/shell.js's toggle) */
+var ED_LAZY='<div class="edlazy" hidden></div>';
+/* a node's foldout draws its lazy body by the node's place in the tree (an inline part's body is the node's): Open to level 1 fills
+   the level-1 nodes, 2 their children; nothing opens by itself at the default, Closed (E1) */
+var ED_NODE_FO=null;
+on("isOpen.answer",function(id,depth){if(!ED_NODE_FO){ED_NODE_FO={};ED_NODES.forEach(function(n){var par=n.parent&&edNode(n.parent);ED_NODE_FO[edNodeFo(n)]=n.parent?(par&&par.list?3:2):1})}
+  var lv=ED_NODE_FO[id];if(lv)return ui.level>=lv});
 // Whatever a source the rows were taken from still holds once its node is drawn: never lost, said in the console
 function edLeft(cx,where){var h="";cx.srcs.forEach(function(s){var b=cx.box[s];if(!b)return;[].slice.call(b.children).forEach(function(x){if(!x.classList.contains("row")&&!x.matches("details,.note,table,div"))return;
   if(edPlacedElsewhere(x,where.node))return;
@@ -127,7 +148,8 @@ function edDrawAt(tab){var T=edTab(tab)||ED_TABS[0];edWasMap();
     if(!x.matches(".row,details,.note,table,div"))return;console.warn("Editor tree: "+(x.dataset.fo||(x.querySelector("label")||{}).textContent||x.className)+" has no place in ED_PLAN (tab "+T.label+")");rest+=x.outerHTML;x.remove()});
   var h=kFirstLine(T.id,T.line,T.help)+accBar();edNodesOf(T.id).forEach(function(n){h+=edNodeHtml(cx,n,body[n.id])});
   if(rest)h+='<div class="edleft" data-node="?"><div class="sub2 gth">Not placed yet <span class="sub">· a part with no place in the Editor\'s tree (editor/tree.js, ED_PLAN)</span></div>'+rest+'</div>';
-  h+=json;(T.tail||[]).forEach(function(p){if(p.part&&ED_PARTS[p.part])h+=ED_PARTS[p.part]()});if(T.after)h=pipe(T.after,h);
+  /* the tab's json box (0.6, DEV): one folded line at the tab's end (E1: everything folds; it opens at the walk's depth only) */
+  if(json)h+=fo("edjson:"+T.id,'Json box <span class="sub">· what this tab stores, read only</span>',["dev","DEV"],json,9);(T.tail||[]).forEach(function(p){if(p.part&&ED_PARTS[p.part])h+=ED_PARTS[p.part]()});if(T.after)h=pipe(T.after,h);
   var t=document.createElement("div");t.innerHTML=h;edMark(t,T.id);edTodos(t,T.id);edDepths(t);edFind(t);accCount(t);return t.innerHTML}
 /* each node's foldout carries its id; a part placed on another node of this tab's draw (a joiner's late row) is taken out */
 function edMark(t,tab){ED_NODES.forEach(function(n){if(n.tab!==tab)return;var x=t.querySelector('[data-fo="'+cssq(edNodeFo(n))+'"]');if(x)x.dataset.node=n.id});
@@ -137,14 +159,9 @@ function edMark(t,tab){ED_NODES.forEach(function(n){if(n.tab!==tab)return;var x=
 function edDepths(t){t.querySelectorAll("details[data-fo]").forEach(function(x){var id=x.dataset.fo,n=1,p=x.parentElement&&x.parentElement.closest("details[data-fo]");
   while(p){n++;p=p.parentElement&&p.parentElement.closest("details[data-fo]")}
   var dp=Math.max(n,+x.dataset.depth||0);ED_DEPTH_RULES.forEach(function(r){if(r[0].test(id))dp=r[1](n)});if(ED_DEEP[id])dp=n+1;x.dataset.depth=dp;
-  if(isOpen(id,dp)&&!edOutlineShut(x,dp))x.setAttribute("open","");else x.removeAttribute("open")});
+  if(isOpen(id,dp))x.setAttribute("open","");else x.removeAttribute("open")});
   /* a foldout opened (a link, a step, Go to, a saved state) opens the nodes and foldouts that hold it: its place in the tree is in view */
   t.querySelectorAll("details[data-fo]").forEach(function(x){if(ui.op[x.dataset.fo]!==true)return;var p=x.parentElement&&x.parentElement.closest("details[data-fo]");while(p){p.setAttribute("open","");p=p.parentElement&&p.parentElement.closest("details[data-fo]")}})}
-/* the outline's one exception (EDITOR_INDEX §0.1): at level 1, a level-1 node that holds no level-2 part (only rows, or only TODO
-   lines) stays one collapsed line with its count, so the first sight never shows fields; a list node shows its list. A node the developer
-   opened or closed keeps it (ui.op) */
-function edOutlineShut(x,dp){var nd=x.dataset.node&&edNode(x.dataset.node);if(dp!==1||!nd||ui.level>=2||ui.op.hasOwnProperty(x.dataset.fo)||nd.list)return false;
-  return!x.querySelector(":scope > .inner > details[data-fo]")}
 /* Find (0 · Editor tools): every tab's rows and foldouts by their words; a match opens its foldouts, the rest step aside */
 function edFind(t){var q=String(ui.q||"").trim().toLowerCase();if(!q)return;var hit=function(el){return el&&el.textContent.toLowerCase().indexOf(q)>=0};
   t.querySelectorAll(".row").forEach(function(r){if(!hit(r.querySelector("label"))&&!hit(r.querySelector(".uses")))r.classList.add("edhide")});

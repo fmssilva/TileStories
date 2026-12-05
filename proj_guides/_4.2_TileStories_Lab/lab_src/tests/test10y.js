@@ -1,8 +1,8 @@
 // test10y (Playwright + the installed Edge): node test10y.js -> PASS/FAIL per check. Merge P3.5a2, the Editor as an outline (EDITOR_INDEX
 // v2.3 §0.1, §0.2, §4.3; editor/tree.js, editor/plan.js, editor/accordion.js, editor/marker-tab.js, core/content.js's poiList, screen/explore.js).
-// [outline] each tab by a real click on its button (fresh: level 1, nothing opened): its first line is EditorIndex.json's (tabs[].line), word for word; every
-//   level-1 node open when it holds a level-2 part or is a list, else one collapsed line; every level-2 part one collapsed line; nothing
-//   deeper open; each level-1 line that holds something has its count.
+// [outline] each tab by a real click on its button (fresh: the page's default, Open to level Closed, round E1; nothing opened): its first
+//   line is EditorIndex.json's (tabs[].line), word for word; every level-1 node one collapsed line; nothing under it open; each level-1
+//   line that holds something has its count.
 // [todo] every node draws exactly its TODO lines (ED_NODES' todo: its index node's later rows, EditorIndex.json), each with the milestone
 //   that builds it (M1-M15, M2.0); a node the Lab draws no part of is one dimmed line, PLANNED · its milestone (and the console scene
 //   ed_planned shows it).
@@ -11,7 +11,7 @@
 //   phone's current point (its card on the phone) and shows its sections 3.3.1-3.3.7 (the index's numbers), collapsed; Move later (a real click) moves it in the
 //   list and in the phone's Explore numbering, one Undo step, and Undo (a real click) puts it back.
 // [name] no Editor label of the eight tabs says "Global Scene" (Marker Config, call 23).
-// MUTATE=1: a level-2 part opens by default (Detail Card › 4.1 › Sheet), the engine drops each node's last TODO line, Move earlier / later
+// MUTATE=1: a level-2 part opens by default (Detail Card › 4.1 › Sheet, inside its closed node), the engine drops each node's last TODO line, Move earlier / later
 // writes nothing, and the tab is called Global Scene again: [outline], [todo], [places] and [name] turn red.
 const { chromium, labUrl } = require('./pw');
 const fs = require('fs'), path = require('path');
@@ -31,7 +31,7 @@ const INDEX = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', '..', 
       'poiMove=function(){return true};ED_TABS[1].label="Global Scene";document.querySelector(\'.utab[data-tab="global"]\').textContent="Global Scene";""');
     console.log('MUTATION: Sheet opens by default, each node\'s last TODO line dropped, Move earlier / later writes nothing, the tab called Global Scene');
   }
-  await R('LAB.rowDemo=false;D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;ui.view="main";ui.stop="closed";ui.level=1;ui.op={};renderPhone(false);""');
+  await R('LAB.rowDemo=false;D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;ui.view="main";ui.stop="closed";ui.op={};renderPhone(false);""');
 
   // ---------- [outline] each tab at first open, by a real click on its button ----------
   const FIRST = {}; INDEX.tabs.filter(t => t.labTab).forEach(t => { FIRST[t.number] = [t.name, t.line] });
@@ -39,15 +39,15 @@ const INDEX = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', '..', 
   for (const [i, [t, label]] of tabs.entries()) {
     await p.click(`.utabs [data-tab="${t}"]`); await W(250);
     const r = await R(`var lv1=[].map.call(ed.querySelectorAll(":scope > details[data-node]"),function(d){var nd=edNode(d.dataset.node),parts=!!d.querySelector(":scope > .inner > details[data-fo]"),body=parts||!!d.querySelector(":scope > .inner > .row, :scope > .inner > .todo, :scope > .inner > table, :scope > .inner > div"),n=d.querySelector(":scope > summary > .accn");
-        return{id:nd.id,open:d.open,want:parts||!!nd.list,body:!!d.querySelector(":scope > .inner > .row, :scope > .inner > .todo")||parts,count:n?n.textContent:""}});
+        return{id:nd.id,open:d.open,want:false,body:!!d.querySelector(":scope > .inner > .row, :scope > .inner > .todo")||parts,count:n?n.textContent:""}});
       var lv2=[].filter.call(ed.querySelectorAll(":scope > details[data-node] > .inner > details[data-fo]"),function(d){return d.open}).map(function(d){return d.dataset.fo});
       var deep=[].filter.call(ed.querySelectorAll(":scope > details[data-node] > .inner > details[data-fo] details[open]"),function(){return true}).map(function(d){return d.dataset.fo||d.className});
-      var f=ed.querySelector(":scope > .edfirst .edfirst__t");[lv1,lv2,deep,f?f.textContent:null,ui.tab]`);
+      var f=ed.querySelector(":scope > .edfirst .edfirst__t");[lv1,lv2,deep,f?f.textContent:null,ui.tab,ui.level]`);
     const bad1 = r[0].filter(n => n.open !== n.want).map(n => n.id + (n.open ? ' open' : ' shut'));
     const want = FIRST[i + 1] || [];
     ok(`[outline] ${label} (a real click on its tab): its first line is EditorIndex.json's (${want[0]}), word for word`, r[4] === t && r[3] === want[1], [r[3], want[1]]);
-    ok(`[outline] ${label}: ${r[0].length} level-1 nodes, open when they hold a level-2 part or a list (${r[0].filter(n => n.open).length} open), the rest one collapsed line; every level-2 part collapsed; nothing deeper open`,
-      r[0].length > 0 && bad1.length === 0 && r[1].length === 0 && r[2].length === 0, { bad1, lv2: r[1], deep: r[2] });
+    ok(`[outline] ${label}: Open to level Closed, its ${r[0].length} level-1 nodes each one collapsed line (${r[0].filter(n => n.open).length} open); nothing under them open`,
+      r[5] === 0 && r[0].length > 0 && bad1.length === 0 && r[1].length === 0 && r[2].length === 0, { level: r[5], bad1, lv2: r[1], deep: r[2] });
     ok(`[outline] ${label}: every level-1 line that holds something says its count`, r[0].every(n => !n.body || /^\d+ /.test(n.count)), r[0].map(n => n.id + ':' + n.count));
   }
   tsec('outline');

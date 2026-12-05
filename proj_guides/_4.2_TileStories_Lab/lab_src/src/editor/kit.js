@@ -407,29 +407,30 @@ function scopeBar(){var p=scopeBarProfile(),now=profileDims(p),def=profileDims(p
       (f?'<span class="pauto" data-follow="'+k+'">· '+esc(f)+'</span>':"")+'</div>'};
   var prev=function(k,label,vals,words){return '<div class="pgrp" data-pgrp="'+k+'"><span class="pl">'+label+'</span>'+
       segOf(vals.map(function(v,i){return{attrs:'data-pf="'+k+'|'+v+'"',label:esc(words[i]),on:p[k]===v}}),"pseg")+'</div>'};
-  var pref=function(k,label,tip,attr,vals,cur){return '<div class="pgrp pgrp--pick" data-pgrp="'+k+'" title="'+esc(tip)+'"><span class="pl">'+label+'</span>'+
-      segOf(vals.map(function(o){return{attrs:attr+'="'+o[0]+'"',label:o[1],on:cur===o[0]}}),"pseg")+'</div>'};
   var empty=scopeEmptyAll(),words=wordsEmptyAll(),n=empty.length+words.length,open=!!ui.scopeEmptyOpen&&n>0,
     count=n?'<button type="button" class="pempty" data-pfempty="1" aria-expanded="'+open+'" title="Cells that hold nothing (a design cell shows the style\'s value; a word or a picture, nothing). Open the list">&#9888; '+n+' empty</button>':"",
     line=ui.scopeHold?'<div class="pline" role="status" data-hold="1"><b>The phone previews a pick in its Settings:</b> the bar keeps its options, and edits land in them <button type="button" class="pbtn" data-pfhold="back">Back to the bar</button></div>':"";
-  return '<div class="ptabs">'+SCOPE_DIMS.map(tab).join("")+count+'</div>'+(open?scopeEmptyList(empty,words):"")+
+  var sum=SCOPE_DIMS.map(function(k){return scopeOptName(k,now[k])+(scopeFollow(k,p)?" (Phone)":"")}).concat(["Text "+scopeWord("text_"+p.text),"Motion "+(p.motion==="reduced"?scopeWord("reduce_on"):scopeWord("mode_phone"))]).join(" · ")+(n?" · \u26A0 "+n+" empty":""),
+    head='<button type="button" class="pbar__head" data-editas="1" aria-expanded="'+!!LAB.editAsOpen+'"><b>Edit as</b> <span class="sub">· '+(LAB.editAsOpen?"the options an edit lands in, and what the phone shows":esc(sum))+'</span></button>';
+  if(!LAB.editAsOpen)return head+line;
+  return head+'<div class="ptabs">'+SCOPE_DIMS.map(tab).join("")+count+'</div>'+(open?scopeEmptyList(empty,words):"")+
     '<div class="papart"><span class="pl pl--apart" title="Not dimensions: no value is ever written per text size or motion; they only change what the phone shows">Preview only</span>'+
       prev("text","Text size",PROFILE_TEXTS,PROFILE_TEXTS.map(function(t){return scopeWord("text_"+t)}))+
-      prev("motion","Reduce motion",PROFILE_MOTIONS,[scopeWord("mode_phone"),scopeWord("reduce_on")])+
-      pref("settings","A pick in the phone's Settings","Moves the bar (the default): the bar and the phone's Settings are one profile. Only previews: the phone shows the pick, the bar keeps its options (edits land in them) until Back to the bar.",
-        "data-pfset",[["move","Moves the bar"],["preview","Only previews"]],ui.scopeSettings)+
-      pref("fill","Filling an empty field","For everyone (the default): a value written for one option also goes into every other option's cell that is empty; a cell that has a value is never touched. Only this option: the value goes into the bar's cell alone. A cleared field (Delete on its control, or its text emptied) empties only its cell: a clear is never copied.",
-        "data-pffill",[["everyone","For everyone"],["one","Only this option"]],ui.scopeFill)+
-      pref("other","The other language under a word","Shown (the default): under each word's box, the same word in the other language, read only, to translate against. Hidden: the box alone.",
-        "data-pfother",[["shown","Shown"],["hidden","Hidden"]],ui.wordOther)+'</div>'+line}
-/* 0 · Editor tools › "A pick in the phone's Settings": Moves the bar (default) | Only previews; "Filling an empty field": For everyone
-   (default) | Only this option (core/scope.js's scopeSet reads it); "The other language under a word": Shown (default) | Hidden
-   (kWords reads ui.wordOther). Editor preferences, never in D */
+      prev("motion","Reduce motion",PROFILE_MOTIONS,[scopeWord("mode_phone"),scopeWord("reduce_on")])+'</div>'+line}
+/* 0.9 Editor preferences (E1, editor/prefs.js), the bar's own three: "A pick in the phone's Settings": Moves the bar (default) | Only
+   previews; "Filling an empty field": For everyone (default) | Only this option (core/scope.js's scopeSet reads it); "The other language
+   under a word": Shown (default) | Hidden (kWords reads ui.wordOther). Editor preferences, never in D */
 ui.scopeSettings="move";ui.scopeHold=null;ui.scopeFill="everyone";ui.scopeEmptyOpen=false;
+edPref("fill",{label:"Filling an empty field",options:[["everyone","For everyone"],["one","Only this option"]],get:function(){return ui.scopeFill},set:function(v){ui.scopeFill=v;renderScopeBar()},
+  help:"For everyone (the default): a value written for one option also goes into every other option's cell that is empty; a cell that has a value is never touched. Only this option: the value goes into the bar's cell alone. A cleared field (Delete on its control, or its text emptied) empties only its cell: a clear is never copied."});
+edPref("settings",{label:"A pick in the phone's Settings",options:[["move","Moves the bar"],["preview","Only previews"]],get:function(){return ui.scopeSettings},set:function(v){ui.scopeSettings=v;if(v==="move")scopeHoldBack();renderScopeBar()},
+  help:"Moves the bar (the default): the bar and the phone's Settings are one profile. Only previews: the phone shows the pick, the bar keeps its options (edits land in them) until Back to the bar."});
+edPref("other",{label:"The other language under a word",options:[["shown","Shown"],["hidden","Hidden"]],get:function(){return ui.wordOther||"shown"},set:function(v){ui.wordOther=v;renderEditor()},
+  help:"Shown (the default): under each word's box, the same word in the other language, read only, to translate against. Hidden: the box alone."});
+/* Edit as folded or open (open by default, remembered on this computer) */
+var EDITAS_KEY="tilestories.lab.editas";LAB.editAsOpen=labStore(EDITAS_KEY)!=="folded";
 // Draw the bar above the tabs
-function renderScopeBar(){var b=document.getElementById("pbar");if(!b){var t=document.querySelector(".utabs");if(!t)return;b=document.createElement("div");b.id="pbar";b.className="pbar";
-    b.setAttribute("aria-label","The scope bar: the options the Editor edits and the phone previews");t.before(b)}
-  b.innerHTML=scopeBar()}
+function renderScopeBar(){var b=document.getElementById("pbar");if(!b)return;b.classList.toggle("open",!!LAB.editAsOpen);b.innerHTML=scopeBar()}
 on("renderEditor.after",renderScopeBar);on("profileChanged",renderScopeBar);
 /* Only previews: the bar holds the profile as it was before the first Settings pick changes it */
 on("profileChanging",function(k,v,src){if(src==="settings"&&ui.scopeSettings==="preview"&&!ui.scopeHold)ui.scopeHold=JSON.parse(JSON.stringify(P.profile))});
@@ -438,10 +439,8 @@ function scopeHoldBack(){if(!ui.scopeHold)return;var h=ui.scopeHold;ui.scopeHold
 // Open one empty cell: the bar on its options (the hold left), its row opened in its tab and marked
 function scopeEmptyGo(e){ui.scopeHold=null;ui.scopeEmptyOpen=false;Object.keys(e.ctx).forEach(function(d){P.profile[d]=e.ctx[d]});emit("profileChanged","bar");
   if(e.go){goLoc(e.go);renderPhone(true)}else if(e.row)edOpenRow(e.row);else renderAll(true)}
-document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#pbar [data-pf],#pbar [data-pfhold],#pbar [data-pfset],#pbar [data-pffill],#pbar [data-pfother],#pbar [data-pfempty],#pbar [data-pfgo]");if(!t||t.disabled)return;
-  if(t.dataset.pfset){ui.scopeSettings=t.dataset.pfset;if(ui.scopeSettings==="move")scopeHoldBack();renderScopeBar();return}
-  if(t.dataset.pffill){ui.scopeFill=t.dataset.pffill;renderScopeBar();return}
-  if(t.dataset.pfother){ui.wordOther=t.dataset.pfother;renderEditor();return}
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#pbar [data-pf],#pbar [data-pfhold],#pbar [data-editas],#pbar [data-pfempty],#pbar [data-pfgo]");if(!t||t.disabled)return;
+  if(t.dataset.editas){LAB.editAsOpen=!LAB.editAsOpen;labStore(EDITAS_KEY,LAB.editAsOpen?"open":"folded");renderScopeBar();return}
   if(t.dataset.pfempty){ui.scopeEmptyOpen=!ui.scopeEmptyOpen;renderScopeBar();return}
   if(t.dataset.pfgo){var it=(ui.scopeEmptyRows||[])[+t.dataset.pfgo];if(it)scopeEmptyGo(it);return}
   if(t.dataset.pfhold){scopeHoldBack();renderAll(true);return}

@@ -9,8 +9,11 @@
 // Open one at a time opens Card at its foldout by a real click); and D23 by real clicks: the app's default (App › 1.2) reaches the
 // phone, a wall's override (Places › 3.1 › Theme) wins one slot at a time, its Reset falls back to the app's value, one Undo step each;
 // [once] every part ED_PLAN places is drawn exactly once on its node (no silent drop); Find redraws once the typing pauses.
-// MUTATE=1 node test10x.js drops a part from ED_PLAN (Components, from 1.2.4 Components) and renames a node (4.6 Card Controls): the checks named
-// [plan] and [parity] turn red. MUTATE2=1 gives a reference row's target the key fo (the clash that once dropped First pages): [once] turns red.
+// [inline] (round E1, the index's part `inline`, render_index.py's check) every part the index marks inline is drawn as its node's own
+// foldout (no foldout of that id inside it); [nodup] on every tab at level 9 no foldout inside a node repeats the node's title, and no
+// node (not a list) holds one foldout and nothing else.
+// MUTATE=1 node test10x.js drops a part from ED_PLAN (Components, from 1.2.4 Components) and renames a node (4.6 Card Controls), and wraps
+// 1.3.4's part again (its node n:1.3.4): the checks named [plan], [parity] and [nodup] turn red. MUTATE2=1 gives a reference row's target the key fo (the clash that once dropped First pages): [once] turns red.
 const { chromium, labUrl } = require('./pw');
 const fs = require('fs'), path = require('path');
 const url = labUrl('#probe');
@@ -25,8 +28,8 @@ const INDEX = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', '..', 
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
   const T0 = Date.now(), tsec = s => console.log('TIME ' + s + ' ' + Math.round((Date.now() - T0) / 1000) + ' s');
   if (process.env.MUTATE) {
-    await R('ED_PLAN["1.2.4"]=ED_PLAN["1.2.4"].filter(function(x){return x.fo!=="ap:comp"});ED_PLACED=null;ED_PATHS=null;edNode("4.6").title="Navigation"');
-    console.log('MUTATION: Components left out of 1.2.4 Components; 4.6 renamed Navigation');
+    await R('ED_PLAN["1.2.4"]=ED_PLAN["1.2.4"].filter(function(x){return x.all!=="ap:comp"});ED_PLAN["1.3.4"]=[{part:"ap:main"}];edNode("1.3.4").fo=undefined;ED_PLACED=null;ED_PATHS=null;ED_NODE_FO=null;edNode("4.6").title="Navigation"');
+    console.log('MUTATION: Components left out of 1.2.4 Components; 1.3.4 wraps ap:main again; 4.6 renamed Navigation');
   }
   if (process.env.MUTATE2) {
     await R('ED_PLAN["1.3"][0].parts[1].fo="gd:g:pages";ED_PLACED=null;ED_PATHS=null');
@@ -158,6 +161,26 @@ const INDEX = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', '..', 
   const fd = await R('var b=ed.querySelector(\'[data-fo="ap:c:button"]\');[window.__fr,!!b&&b.open&&!b.classList.contains("edhide"),!!ed.querySelector(\'[data-fo="ap:prof"].edhide\'),document.activeElement&&document.activeElement.dataset.q==="1",ui.q]');
   ok('Find: "Button" typed in one go redraws the tab once, after the pause (250 ms), not on each key; Components › Button open, Profiles stepped aside, the field keeps the focus', during === 0 && fd[0] === 1 && fd[1] && fd[2] && fd[3] && fd[4] === 'Button', [during, fd]);
   await R('ui.q="";renderEditor()');
+
+  // ---------- 7. [inline] and [nodup] (round E1): a node's options at once, never its title again inside it ----------
+  const INL = [];
+  (function walk(ns) { (ns || []).forEach(n => { (n.parts || []).forEach(pt => { if (pt.inline && n.lab && n.lab.node) INL.push([n.lab.node, pt.id, n.number]) }); walk(n.nodes) }) })([].concat(...INDEX.tabs.map(t => t.nodes || [])));
+  // a node's parts in the index (a node whose other parts are not built yet keeps its one foldout: 4.5 Templates); a registry list's item
+  // keeps its registry name (1.2.7 Panels › the Panel component)
+  const PARTS = {}; (function walk(ns) { (ns || []).forEach(n => { if (n.lab && n.lab.node) PARTS[n.lab.node] = (n.parts || []).length; walk(n.nodes) }) })([].concat(...INDEX.tabs.map(t => t.nodes || [])));
+  const inl = [], dup = [], wrap = [];
+  for (const t of tabs[1].map(x => x.split('|')[0])) {
+    await p.click(`.utabs [data-tab="${t}"]`); await W(150); await R('ui.level=9;ui.op={};renderEditor()');
+    const r = await R(`var PARTS=${JSON.stringify(PARTS)},T=function(s){var c=s.cloneNode(true);c.querySelectorAll(".sub,.badge,.accn,.edscope,.foact").forEach(function(x){x.remove()});return c.textContent.replace(/^[\\d.]+ · /,"").trim().toLowerCase().replace(/^(the|a|its) /,"").replace(/s$/,"")};
+      var inl=${JSON.stringify(INL)}.filter(function(x){var n=ed.querySelector('[data-node="'+x[0]+'"]');return n&&n.querySelector('[data-fo="'+x[1]+'"]')&&n.dataset.fo!==x[1]}).map(function(x){return x[2]+" "+x[1]}),dup=[],wrap=[];
+      ed.querySelectorAll("details[data-node]").forEach(function(n){var me=T(n.querySelector(":scope > summary")),nd=edNode(n.dataset.node);
+        [].forEach.call(n.querySelectorAll(":scope > .inner details[data-fo]"),function(d){if(d.dataset.node||/^ap:c:/.test(d.dataset.fo))return;var own=d.parentElement.closest("details[data-node]");if(own!==n)return;if(T(d.querySelector(":scope > summary"))===me)dup.push(n.dataset.node+" > "+d.dataset.fo)});
+        var kids=[].filter.call(n.querySelectorAll(":scope > .inner > *"),function(x){return!x.matches(".todo")});if(nd&&!nd.list&&!nd.tabs&&(PARTS[n.dataset.node]||0)<=1&&kids.length===1&&kids[0].matches("details[data-fo]:not([data-node])"))wrap.push(n.dataset.node+" > "+kids[0].dataset.fo)});[inl,dup,wrap]`);
+    inl.push(...r[0]); dup.push(...r[1]); wrap.push(...r[2]);
+  }
+  ok(`[inline] every part the index marks inline (${INL.length}) is drawn as its node's own foldout`, inl.length === 0, inl);
+  ok('[nodup] no foldout inside a node repeats the node\'s title, on every tab', dup.length === 0, dup);
+  ok('[nodup] no node (not a list) holds one foldout and nothing else (an invented level)', wrap.length === 0, wrap);
 
   ok('No page error', errs.length === 0, errs.slice(0, 3));
   console.log(fails ? `FAILED ${fails}` : 'ALL PASS');

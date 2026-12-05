@@ -110,7 +110,7 @@ var D={
 /* P.guide: the visitor's guide choices over the author's (where D.app.settings.guide offers them): voice (a set id or "device"), speed,
    captions, music (a track id or "off"), musicVol (0-100), mute (the dock's sound button); Forget clears them all */
 var P={guide:{}};
-var ui={tab:"card",step:1,view:"demo",single:false,level:1,q:"",cat:"All",op:{},
+var ui={tab:"card",step:1,view:"demo",single:false,level:0,q:"",cat:"All",op:{},
  sel:{layer:"motion",kind:"callout",style:"st10",motion:"rise",inter:"flip",effect:"e_arches",pattern:"pt1",block:"story",row:"r1",cblock:"b_story",picker:null}};
 var LAB={screen:"phone",focusOn:true,focusRef:null,test:{on:false,poi:"painting"}};
 /* the whole state as one JSON (the self-test's base and its restore: every root's keys put back as they were) */

@@ -39,7 +39,6 @@ var LABSTR=[["tour_promise", "gd:i:quizpromise", "The quiz promise, after the in
  
  
  
- ["pbar_focus","s0bar","The Focus button: the demo jumps to the part being edited.","Follow my edits","Seguir as edições","","Focus button"],
  ["pbar_dev_phone","s0bar","The device buttons: the phone's tooltip (a click picks it; a second click turns it).","Phone · click again: portrait / landscape","Telemóvel · clique de novo: vertical / horizontal","","Device button (phone)"],
  ["pbar_dev_tablet","s0bar","The device buttons: the tablet's tooltip (a click picks it; a second click turns it).","Tablet · click again: portrait / landscape","Tablet · clique de novo: vertical / horizontal","","Device button (tablet)"],
  ["pbar_camera","s0bar","The camera button while the phone has its camera (the wall, the AR view).","Camera","Câmara","","Camera button (on)"],
@@ -123,7 +122,6 @@ var LABSTR=[["tour_promise", "gd:i:quizpromise", "The quiz promise, after the in
  
  
  
- ["pbar_tip_focus","s0bar","The Focus button's tooltip.","Follow my edits: the phone jumps to the part being edited","Seguir as edições: o telefone salta para a parte em edição","","Focus button tooltip"],
  ["pbar_tip_camera","s0bar","The camera button's tooltip.","The phone's camera: on (the wall) or off (Explore)","A câmara do telemóvel: ligada (a parede) ou desligada (Explorar)","","Camera button tooltip"],
  ["term_crumb","s5termpage","The word for the glossary in the term page's breadcrumb.","Glossary","Glossário","","Breadcrumb word"],
  ["carousel_prev","el:carousel","The carousel's previous-picture button (screen readers).","Previous picture","Imagem anterior","","Previous button name"],
@@ -469,9 +467,9 @@ var LABSTR=[["tour_promise", "gd:i:quizpromise", "The quiz promise, after the in
   ["ga_kind_story", "s7gask", "Asking during a game: the story page named in the hint ladder.", "The story", "A história", "", "Block · The story"],
   ["ga_kind_status", "s7gask", "Asking during a game: a block named in the hint ladder (Status).", "Status", "Estado", "", "Block · Status"],
   ["ga_kind_video", "s7gask", "Asking during a game: a block named in the hint ladder (Video).", "Video", "Vídeo", "", "Block · Video"],
-  ["pbar_phone", "s0bar", "The preview bar's phone language (developer-only): the language the Lab's phone says it has; {0} the locale.", "Phone: {0}", "Telefone: {0}", "", "Phone language"],
+  ["pbar_phone", "s0bar", "The preview bar's phone language (developer-only): the language the Lab's phone says it has; {0} the locale.", "Language: {0}", "Telefone: {0}", "", "Phone language"],
   ["pbar_phone_here", "s0bar", "The phone language button when it follows this computer's own language.", "this computer's", "deste computador", "", "Phone language · this computer's"],
-  ["pbar_reduce", "s0bar", "The preview bar's phone Reduce Motion (developer-only): the setting the Lab's phone says it has; {0} this computer's, Off or On.", "Phone motion: {0}", "Movimento do telefone: {0}", "", "Phone Reduce Motion"],
+  ["pbar_reduce", "s0bar", "The preview bar's phone Reduce Motion (developer-only): the setting the Lab's phone says it has; {0} this computer's, Off or On.", "Reduce Motion: {0}", "Movimento do telefone: {0}", "", "Phone Reduce Motion"],
   ["pbar_reduce_off", "s0bar", "The phone Reduce Motion button when the phone does not ask for it.", "moving", "com movimento", "", "Phone Reduce Motion · off"],
   ["pbar_reduce_on", "s0bar", "The phone Reduce Motion button when the phone asks for it.", "Reduce Motion", "Reduzir movimento", "", "Phone Reduce Motion · on"],
   ["pbar_tip_reduce", "s0bar", "The phone Reduce Motion button's tooltip.", "The phone's Reduce Motion (a stand-in, never in the app): this computer's, off or on. A visitor whose Motion is The phone's follows it.", "A opção Reduzir movimento do telefone (um substituto, nunca na app): a deste computador, desligada ou ligada. Um visitante cujo Movimento é O do telefone segue-a.", "", "Phone Reduce Motion · tooltip"],

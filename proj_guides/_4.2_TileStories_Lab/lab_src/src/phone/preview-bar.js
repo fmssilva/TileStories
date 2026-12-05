@@ -1,4 +1,4 @@
-/* The Preview (ptool), the Editor panel's top strip, folded by default: the Lab's tools for the phone: focus, and (their modules join it) the devices (screen/device.js),
+/* The Phone preview (ptool; round E1: its groups The phone, Time, Dev panel and Lab only), the Editor panel's top strip, folded by default: the Lab's tools for the phone: focus, and (their modules join it) the devices (screen/device.js),
    the camera (screen/explore.js), the wall (world/markers.js), the phone's language (LAB.phone.lang: This computer's, en-GB, pt-PT,
    pt-BR, fr-FR; the language service reads it before the browser's) and the phone's Reduce Motion (LAB.phone.reduce: This computer's,
    Off, On; the profile reads it before the browser's). The visitor's profile (look, mode, audience, time, text, motion, language)
@@ -8,22 +8,26 @@ LAB.previewBar=true;
    langEnv reads it before navigator.language), its Reduce Motion (core/profile.js's profileEnv reads it before matchMedia) and its
    network (services/network.js's netNow reads it before navigator.onLine: mobile data, slow, offline) */
 LAB.phone={lang:null,reduce:null,net:null};
-/* the Preview's controls (round L2: the developer's addendum, 2026-12-01): every module joins the flat list (ptool.html), then each control
-   goes to its group: "Also in Unity" (its tooltip names Unity's equivalent: PV_UNITY) or the "Lab only" sub-fold (LAB) */
-var PV_UNITY={gdlaunch:"Play mode with a First run toggle (the visitor reset)",focusOn:"the POI Editor's live push and its focus",devbtns:"Unity's Device Simulator (native)",
+/* the Preview's controls (round L2: the developer's addendum, 2026-12-01; E1: grouped by what they stand in for): every module joins the
+   flat list (ptool.html), then each control goes to its group (PV_GROUP: The phone, Time, Dev panel; its tooltip names Unity's equivalent,
+   PV_UNITY) or the "Lab only" sub-fold (LAB). The words are the Editor's, in English, whatever the phone's language (withLang) */
+var PV_UNITY={devbtns:"Unity's Device Simulator (native)",
   phoneLang:"the Localization package's Game-view locale menu",phoneReduce:"our simulated Reduce Motion (the Preview strip)",phoneNet:"our simulated network (the Preview strip)",
-  hour:"our clock override (the Preview strip)",rtclock:"our clock override (the Preview strip)",noar:"our No AR simulation; AR Foundation's XR Simulation in the Editor",
-  camera:"our No AR simulation; AR Foundation's XR Simulation in the Editor",wall:"the demo-wall pick and an XR Simulation environment",researcher:"the dev panel's researcher tools (developer builds only, behind a gesture)",phoneSaver:"our simulated battery saver (the dev panel)",phoneCall:"our simulated call (the dev panel)"};
-// one control's key: its data-pt, the start buttons, the device group, the replay
-function pvKey(el){return el.dataset&&el.dataset.pt||(el.classList.contains("gdlaunch")?"gdlaunch":el.classList.contains("devbtns")?"devbtns":el.dataset&&el.dataset.ereplay?"ereplay":"")}
-function ptool(){
-  var flat=pipe("ptool.html",'<button type="button" data-pt="focusOn" aria-pressed="'+LAB.focusOn+'" title="'+TXH("pbar_tip_focus")+'">'+TXH("pbar_focus")+'</button>'+
-   '<button type="button" data-pt="phoneLang" aria-pressed="'+!!LAB.phone.lang+'" title="'+TXH("pbar_tip_phone")+'">'+esc(fmt(TXT("pbar_phone"),LAB.phone.lang||TXT("pbar_phone_here")))+'</button>'+
+  hour:"our clock override (the Preview strip)",today:"our clock override (the Preview strip)",rtclock:"our clock override (the Preview strip)",noar:"our No AR simulation; AR Foundation's XR Simulation in the Editor",
+  camera:"our No AR simulation; AR Foundation's XR Simulation in the Editor",researcher:"the dev panel's researcher tools (developer builds only, behind a gesture)",phoneSaver:"our simulated battery saver (the dev panel)",phoneCall:"our simulated call (the dev panel)"};
+var PV_GROUP={devbtns:"phone",camera:"phone",noar:"phone",phoneLang:"phone",phoneReduce:"phone",hour:"time",today:"time",rtclock:"time",
+  phoneNet:"dev",phoneSaver:"dev",phoneCall:"dev",researcher:"dev"};
+var PV_GROUPS=[["phone","The phone"],["time","Time"],["dev","Dev panel"]];
+// one control's key: its data-pt, the device group
+function pvKey(el){return el.dataset&&el.dataset.pt||(el.classList.contains("devbtns")?"devbtns":"")}
+function ptool(){return withLang("en",ptoolHtml)}
+function ptoolHtml(){
+  var flat=pipe("ptool.html",'<button type="button" data-pt="phoneLang" aria-pressed="'+!!LAB.phone.lang+'" title="'+TXH("pbar_tip_phone")+'">'+esc(fmt(TXT("pbar_phone"),LAB.phone.lang||TXT("pbar_phone_here")))+'</button>'+
    '<button type="button" data-pt="phoneReduce" aria-pressed="'+(LAB.phone.reduce!=null)+'" title="'+TXH("pbar_tip_reduce")+'">'+esc(fmt(TXT("pbar_reduce"),TXT(LAB.phone.reduce==null?"pbar_phone_here":LAB.phone.reduce?"pbar_reduce_on":"pbar_reduce_off")))+'</button>'+
    '<button type="button" data-pt="phoneNet" aria-pressed="'+!!LAB.phone.net+'" title="'+TXH("pbar_tip_net")+'">'+esc(fmt(TXT("pbar_net"),TXT(LAB.phone.net?"pbar_net_"+LAB.phone.net:"pbar_phone_here")))+'</button>'),
-    box=document.createElement("div"),un=[],lab=[];box.innerHTML=flat;
-  [].slice.call(box.children).forEach(function(el){var k=pvKey(el),u=PV_UNITY[k];if(u){el.title=(el.title?el.title+" · ":"")+"Unity: "+u;un.push(el.outerHTML)}else lab.push(el.outerHTML)});
-  return'<div class="pv-group" role="group" aria-label="Also in Unity"><span class="pv-h">Also in Unity</span>'+un.join("")+'</div>'+
+    box=document.createElement("div"),grp={},lab=[];box.innerHTML=flat;
+  [].slice.call(box.children).forEach(function(el){var k=pvKey(el),u=PV_UNITY[k],g=PV_GROUP[k];if(u)el.title=(el.title?el.title+" · ":"")+"Unity: "+u;if(g)(grp[g]=grp[g]||[]).push(el.outerHTML);else lab.push(el.outerHTML)});
+  return PV_GROUPS.map(function(g){return grp[g[0]]?'<div class="pv-group" role="group" data-pvg="'+g[0]+'" aria-label="'+g[1]+'"><span class="pv-h">'+g[1]+'</span>'+grp[g[0]].join("")+'</div>':""}).join("")+
     '<div class="pv-lab'+(LAB.pvLabOpen?" open":"")+'"><button type="button" class="pv-lab__head" data-pvlab="1" aria-expanded="'+!!LAB.pvLabOpen+'"><span class="lab">LAB</span> Lab only <span class="sub">· Unity has its own (the Scene view, XR Simulation&#39;s camera)</span></button><div class="pv-group" role="group" aria-label="Lab only">'+lab.join("")+
     '<span class="pv-note">'+TXH("pbar_standins")+'</span></div></div>'}
 /* its own key (lab-column.js's LABCOL_KEY is set later in the page) */
