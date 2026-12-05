@@ -114,6 +114,7 @@ Report extras: <numbers>. System notes: <yes every 4-5 rounds | no>.
 
 ## 8. Recurring
 - **`__Architect_Todo.md`:** re-read each session + after compaction; tick only done + verified. (Diary = what happened; Todo = what's left.)
+- **Process efficiency, at least once a day:** timeline of the day's rounds, time per phase (plan · build · walk · tests · lock waits), tokens, unrequested test runs (CORE/full/EditMode half not in the brief), repair-only rounds, idle lanes. One fix each, in the rules + chat; date in the diary.
 - **Self-review every 4-5 rounds:** `guidelines-review` SELF on reports' system notes + diary; propose in chat; date in the Todo.
 - **Maintenance every 12-15 rounds** (+ before close-out): `test-suite-review` → `code-health-review` → `guidelines-review` FULL.
 - **FULL after merged blocks** (§4).

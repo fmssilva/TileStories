@@ -83,6 +83,8 @@ Cada passo de mandar um agente implementar uma ronda no lab ou no unity, seguir 
   - kits, briefs e validações correm ao lado.
 - Rondas até ~350 mil tokens; parar um worker a ~450 mil.
 - **Unity aberto há mais de 12 h** → reiniciar antes de uma ronda ou de testes pesados (pacote §6).
+- **Eficiência do processo, pelo menos 1× por dia:** linha do tempo das rondas, tempo por fase (plano · build · volta visual · testes · espera do lock), tokens, testes globais não pedidos, rondas só de reparação, pistas paradas. Uma correção por problema, nas regras e no chat; data no diário.
+- **Testes só os do brief, nomeados.** Um EditMode inteiro conta como CORE. Nunca um CORE "na mesma ronda" por segurança; nunca bloquear uma ronda à espera de uma fila de testes: vão no fim da ronda seguinte.
 - **Uma coisa pesada de cada vez:** o lock `ts_heavy.lock`, ≥ 1,5 GB livres. Nunca dois testes pesados ao mesmo tempo.
 
 ## 6. Git e segurança
