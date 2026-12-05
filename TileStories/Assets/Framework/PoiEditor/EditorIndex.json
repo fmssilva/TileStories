@@ -1814,6 +1814,39 @@
          "block": "M2.0"
         },
         {
+         "id": "app.design-system.looks.style-essentials",
+         "name": "Style essentials",
+         "kind": "group",
+         "status": "decided",
+         "part": "ap:look",
+         "block": "M2.1",
+         "mark": "new (round V7d2)",
+         "help": "The top group of a style's Tokens: its main choices together, each row the cell it always had: Opacity per mode (Glass opacity; Balloons opaque), Line (Materials › Balloon › Outline), Corners (Roundness), Line style and the Tilt it sets, Accent, Role colours (Button colours) with the seven roles' swatches and contrast, the Balloon values (line, lip, shine, corners, fill), Tape on the card, Sign post on a place. Nothing copied.",
+         "unity": "POI Editor 1.2 Styles: the same ThemeAsset and MaterialAsset cells, drawn together"
+        },
+        {
+         "id": "app.design-system.looks.tilt",
+         "name": "Tilt",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:look",
+         "block": "M2.1",
+         "mark": "new (round V7d2)",
+         "help": "Read only: the resting tilt of the loose pieces (the Mini, the tags, the tablet on the wall, a dialog's panel; its buttons straight), set by Line style (--ts-tilt: Sketchy and Doodle 1.4 degrees, Neat 0). Sheets and rows of buttons never tilt.",
+         "unity": "style.rotate on the loose pieces' roots, from the ThemeAsset's --ts-tilt"
+        },
+        {
+         "id": "app.design-system.looks.seven-roles",
+         "name": "The seven roles",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:look",
+         "block": "M2.1",
+         "mark": "new (round V7d2)",
+         "help": "Read only: Main, Story, Save, Media, Play, Guide and Destructive in the shown style and mode, each a swatch with its words' contrast (4.5:1 at least). Balloons: orange, sky, mint, pink, grape, sun, red with white ink; dark: the deep tones with cream ink.",
+         "unity": "ThemeAsset --ts-accent and --ts-role-* (ButtonView role classes)"
+        },
+        {
          "id": "app.design-system.looks.glass-material",
          "name": "Glass material",
          "kind": "row",
@@ -2148,7 +2181,7 @@
          "kind": "passive",
          "status": "decided",
          "part": "ap:frames",
-         "help": "9 frames × flat/raised × light/dark = 34 pictures; their 9-slice margins (DEV).",
+         "help": "The Balloon frames: drawn per style and mode from the tokens (Materials › Balloon › Outline: Hand-drawn, Brush, Generated; each piece a 9-slice sprite with its line, lip and shine), or W's 9 frames x flat/raised x light/dark = 34 pictures (Hand-drawn W); their 9-slice margins (DEV).",
          "block": "M2.0",
          "source": "FrameworkPaths.UiFrames"
         }
@@ -2360,6 +2393,44 @@
          "mark": "new (round V7b)",
          "help": "The field family: the text field and the search box (the AR screen's top row only places it): Form (plain, outlined; a design cell), Material (app chrome); states empty, focus, filled, error (a ! and its message), disabled, loading. The guide's ask bar, Find's search, the tour end's ask and the postcard's words take its input part.",
          "unity": "Services/Runtime/Ui/Components/Fields/FieldView (new): a TextField restyled"
+        },
+        {
+         "id": "app.design-system.ui-components.effects",
+         "name": "Effects",
+         "kind": "pick",
+         "status": "decided",
+         "data": "D.app.components.<component>.<effect>",
+         "part": "ap:comp",
+         "block": "M2.1",
+         "mark": "new (round V7e)",
+         "registry": "1.2.5 Effects",
+         "default": "From the style (1.2.9)",
+         "help": "In each component: Button (Press motion, Press sound, Press haptic, Entrance), Chip (Press motion), Switch (Press haptic), Panel, Sheet, Dialog, Toast and banner (Entrance), List and row, Choice (Entrance): From the style, a preset of the role, or + New… (a copy in 1.2.5); a set value shows ↺.",
+         "unity": "EffectRoleRule.Resolve(pick, style)"
+        },
+        {
+         "id": "app.design-system.ui-components.type-highlight",
+         "name": "Type roles › Highlight",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.components.type.highlight",
+         "part": "ap:comp",
+         "block": "M2.1",
+         "mark": "new (round V7d2)",
+         "help": "Off · Brush: the screen's one marked line (the card's eyebrow; a tag or a quote that asks for it) on a painted brush stroke in the Guide colour, its words the Guide ink. Glass Off, Balloons Brush. Unity: a 9-slice sprite behind the label (Import).",
+         "field": "app.design:component.type.highlight",
+         "cell": "style-mode",
+         "options": [
+          {
+           "key": "off",
+           "name": "Off"
+          },
+          {
+           "key": "brush",
+           "name": "Brush"
+          }
+         ],
+         "default": "Glass: Off; Balloons: Brush"
         }
        ]
       },
@@ -2450,6 +2521,20 @@
        ],
        "rows": [
         {
+         "id": "app.design-system.effect-defaults.per-role",
+         "name": "Effect per role",
+         "kind": "list",
+         "status": "decided",
+         "data": "D.theme.styles[].effects",
+         "part": "ap:fxdef",
+         "block": "M2.1",
+         "mark": "new (round V7e)",
+         "registry": "1.2.5 Effects (the role's channel and family)",
+         "default": "Glass: rise, grow, rise, exit_fade, dim_shrink, shine, zoom_preview, swipe, parallax, tick, open, found, selection, success; Balloons: bounce_in, bounce_anchor, side, shrink_away, lip_down, wiggle, pop_page, card_deck, parallax_soft, pop, boop, reward, light, reward",
+         "help": "One line per role (Content enters, A panel enters, A list enters, Something leaves, A press, Attention, A page opens, A carousel turns, Parallax, Tap sound, Open sound, Success sound, Press haptic, Success haptic): the style's preset from the library.",
+         "unity": "ThemeAsset.styles[i].effects (EffectRoleRule)"
+        },
+        {
          "id": "app.design-system.looks.motion-level",
          "name": "Motion level",
          "kind": "row",
@@ -2492,7 +2577,20 @@
          ]
         }
        ],
-       "rows": []
+       "rows": [
+        {
+         "id": "app.design-system.templates.list",
+         "name": "Templates",
+         "kind": "list",
+         "status": "decided",
+         "data": "D.app.templates",
+         "part": "ap:tpl",
+         "block": "M2.1",
+         "mark": "new (round V7e)",
+         "help": "Sheet page, Full page with hero, List page, Carousel page, Form page, AR screen: each its name, every zone On or Off with its part, its entry, page open and close, hero parallax, list entry, and the pages that use it; + New template.",
+         "unity": "PageTemplate (zone -> component, effects)"
+        }
+       ]
       },
       {
        "id": "app.design-system.materials",
@@ -2656,6 +2754,86 @@
            "name": "On"
           }
          ]
+        },
+        {
+         "id": "app.design-system.materials.balloon-outline",
+         "name": "Balloon › Outline",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.materials.balloon.outline",
+         "part": "ap:mat",
+         "block": "M2.1",
+         "mark": "new (round V7d, rows V7d2)",
+         "help": "The Balloon pieces' drawn frames, from the style's tokens in both modes: Hand-drawn (a wavy thin-thick line with a few short breaks, the default), Brush (bigger swings, no breaks), Generated (an even line), Hand-drawn W (W's 34 pictures). Unity: 9-slice sprites (Import).",
+         "field": "app.design:material.balloon.outline",
+         "cell": "none",
+         "options": [
+          {
+           "key": "hand",
+           "name": "Hand-drawn"
+          },
+          {
+           "key": "brush",
+           "name": "Brush"
+          },
+          {
+           "key": "gen",
+           "name": "Generated"
+          },
+          {
+           "key": "w",
+           "name": "Hand-drawn W"
+          }
+         ],
+         "default": "hand"
+        },
+        {
+         "id": "app.design-system.materials.balloon-tape",
+         "name": "Balloon › Tape on the card",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.materials.balloon.tape",
+         "part": "ap:mat",
+         "block": "M2.1",
+         "mark": "new (round V7d, rows V7d2)",
+         "help": "A strip of paper tape holds the card's top corner (Paper's tape colour). Unity: a VectorImage, rotated (Import).",
+         "field": "app.design:material.balloon.tape",
+         "cell": "none",
+         "options": [
+          {
+           "key": "on",
+           "name": "On"
+          },
+          {
+           "key": "off",
+           "name": "Off"
+          }
+         ],
+         "default": "on"
+        },
+        {
+         "id": "app.design-system.materials.balloon-post",
+         "name": "Balloon › Sign post on a place",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.materials.balloon.post",
+         "part": "ap:mat",
+         "block": "M2.1",
+         "mark": "new (round V7d, rows V7d2)",
+         "help": "The chosen place's name hangs on a little wooden sign post (Wood's colours). Unity: a 9-slice board + a post VectorImage (Import).",
+         "field": "app.design:material.balloon.post",
+         "cell": "none",
+         "options": [
+          {
+           "key": "selected",
+           "name": "The chosen place"
+          },
+          {
+           "key": "off",
+           "name": "Off"
+          }
+         ],
+         "default": "selected"
         }
        ]
       },
@@ -2689,14 +2867,40 @@
        ],
        "rows": [
         {
-         "id": "app.design-system.motion.enter-and-exit-presets",
-         "name": "Enter and exit presets",
+         "id": "app.design-system.effects.motion",
+         "name": "Motion",
          "kind": "list",
          "status": "decided",
-         "data": "D.theme",
+         "data": "D.app.effects.motion",
          "part": "ap:motion",
-         "help": "Rise · Pop · Fade · Grow from its anchor · Reveal · Drop in · Slide from its edge · Alternate sides · Exit fade: what each moves from, its duration and easing tokens (read only); Calm without overshoot, Reduced a 0.2 s fade, Still none.",
-         "block": "M2.0"
+         "help": "Every motion preset once: its family, duration and ease tokens, its Reduce Motion form and where it is used; a ▸ each; + New motion (a copy).",
+         "block": "M2.0",
+         "mark": "new (round V7e)",
+         "unity": "EffectLibrary.Motion (MotionPreset)"
+        },
+        {
+         "id": "app.design-system.effects.sound",
+         "name": "Sound",
+         "kind": "list",
+         "status": "decided",
+         "data": "D.app.effects.sound",
+         "part": "ap:motion",
+         "help": "The named UI sounds: the file, its own volume (under the app's), where it is used; ▸; + New sound.",
+         "block": "M2.0",
+         "mark": "new (round V7e)",
+         "unity": "EffectLibrary.Sound (SoundPreset)"
+        },
+        {
+         "id": "app.design-system.effects.haptic",
+         "name": "Haptic",
+         "kind": "list",
+         "status": "decided",
+         "data": "D.app.effects.haptic",
+         "part": "ap:motion",
+         "help": "The named haptic patterns in ms; ▸; + New haptic.",
+         "block": "M2.0",
+         "mark": "new (round V7e)",
+         "unity": "EffectLibrary.Haptic (HapticPreset)"
         },
         {
          "id": "app.design-system.motion.under-reduce-motion",
@@ -4810,20 +5014,13 @@
       {
        "id": "app.sound-and-haptics.ui-sounds",
        "name": "UI sounds",
-       "kind": "row",
+       "kind": "ref",
        "status": "decided",
-       "data": "D.app.effects.sound[].vol",
+       "to": "app.design-system.effects.sound",
+       "shows": "D.app.effects.sound",
        "part": "s4h",
-       "help": "Named sounds, look assets.",
        "block": "M2",
-       "range": {
-        "min": 0,
-        "max": 1,
-        "step": 0.05
-       },
-       "cell": "none",
-       "default": 1,
-       "note": "Row's old data D.app.sound.sounds is the registry (13 sounds); its only editable key is each sound's own volume."
+       "help": "Reference: the named UI sounds and their volumes are 1.2.5 Effects › Sound's (the one home)."
       },
       {
        "id": "app.sound-and-haptics.the-audio-mix",
@@ -14919,6 +15116,13 @@
    "was": "0.6",
    "why": "Collapse all = Open to level › Closed now (a copy); One section open at a time moved to 0.9",
    "proposal": "E1"
+  },
+  {
+   "id": "app.design-system.motion.enter-and-exit-presets",
+   "name": "1.2.5 › Enter and exit presets",
+   "was": "1.2.5",
+   "why": "the Motion table (1.2.5) lists every preset with its values",
+   "proposal": "V7e"
   }
  ],
  "renamed": [
@@ -16134,9 +16338,9 @@
  "counts": {
   "tabs": 10,
   "nodes": 102,
-  "rows": 745,
+  "rows": 757,
   "rowsAddedFromLog": 96,
-  "decided": 641,
+  "decided": 653,
   "unityOnly": 38,
   "later": 66,
   "itemLists": 16,
@@ -16147,7 +16351,7 @@
    "later": 6,
    "LAB": 3
   },
-  "retired": 52,
+  "retired": 53,
   "labTodos": 100,
   "labParts": 180
  },

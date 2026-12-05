@@ -32,6 +32,8 @@
 /* Playful: the panels on the paper frame (the dark one is the glazed tile); ink and photo keep their own */
 .ts-style-balloons .ts-panel--solid,.ts-style-balloons .ts-panel--glass{border-style:solid;border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-panel-up);overflow:visible}
 .ts-style-balloons .ts-panel--anchor::after{display:none}
+/* V7d2: Balloons wears no glass: a Glass piece over the camera (the Mini, the AR panel, the card on the wall) on the drawn panel frame */
+.ts-frames-gen .ts-mat-glass.ts-mat-glass:not(.ts-pointer){border:var(--ts-outline-width) solid var(--ts-clear);background:var(--ts-clear);box-shadow:none;border-image:var(--kb-panel-up)}
 .ts-style-balloons .ts-panel--ink,.ts-style-balloons .ts-panel--scrim{border-radius:var(--ts-radius-l);box-shadow:var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard)}
 
 /* ----- Sheet and grabber ----- */
@@ -115,7 +117,9 @@
 .ts-dialog--inline{position:relative;left:auto;right:auto;top:auto;translate:none;width:100%}
 .ts-dialog__mark{display:inline-grid;margin-right:var(--ts-space-2)}
 .ts-dialog--warning .ts-dialog__mark{color:var(--ts-warning)}.ts-dialog--destructive .ts-dialog__mark{color:var(--ts-danger)}
-.ts-style-balloons .ts-dialog{border-style:solid;border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-panel-up)}
+.ts-style-balloons .ts-dialog{border-style:solid;border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-panel-up);rotate:calc(-0.7deg * var(--ts-tilt))}
+/* V7d2: a dialog is a loose piece: its panel rests tilted (about -1 degree), its buttons straight */
+.ts-style-balloons .ts-dialog__actions{rotate:calc(0.7deg * var(--ts-tilt))}
 
 /* ----- Card (components/surfaces.js, round L2): its parts on the tokens; a use with its own part names (the Tile) keeps its own rules ----- */
 .ts-card__words{display:flex;flex-direction:column;gap:var(--ts-space-1);min-width:0}

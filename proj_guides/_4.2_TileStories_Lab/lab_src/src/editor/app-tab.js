@@ -158,17 +158,17 @@ function appProfiles(){var r=profileNow();
 function edApp(){var h="",grp=function(t,s){return'<div class="sub2 gth">'+t+(s?' <span class="sub">· '+s+'</span>':"")+'</div>'};
   h+=fo("ap:prof","Profiles",["new","NEW"],appProfiles,1);
   h+=fo("ap:look",'Tokens <span class="sub">· the style\'s values, light and dark: palette, shape, space, lines, depth, type, glass, accessibility</span>',["new","NEW"],function(){
-    return grp("Palette","the accent and the action colours (each style\'s named palette: the token table below)")+appAccentRow()+appKnobRow("buttons","Button colours")+
-      grp("Shape")+appKnobRow("roundness","Roundness")+appKnobRow("motif","Shape motif")+
+    return grp("Style essentials","the style\'s main choices together: each row edits the cell it always had (the knobs, the glass, Materials › Balloon)")+appEssentials()+
+      grp("Shape")+appKnobRow("motif","Shape motif")+
       grp("Space")+appKnobRow("density","Density")+
-      grp("Lines")+appKnobRow("wobble","Line style")+appKnobRow("edges","Control edges")+
+      grp("Lines")+appKnobRow("edges","Control edges")+
       grp("Depth and shadow")+appKnobRow("shadows","Shadows")+appKnobRow("depth","World depth")+
       grp("Type")+appKnobRow("voice","Type voice")+
       /* round L1c (the developer: the wall may be outdoors): Bright light, world/bright-light.js; V7f moves it to 1.4 AR screen and camera */
-      grp("Glass","the glass over the camera: its material, its opacity per mode; Bright light in sun")+appGlassRows()+
+      grp("Bright light","in sun the glass and the chips turn near solid")+
       row("Bright light",pseg("D.app.brightLight.mode",["auto","off"],["Auto","Off"]),"Outdoors in sun the camera's picture washes the glass out. Auto (the default): past the threshold below (the camera frame's mean brightness: Unity's AR Foundation light estimation) the glass and the chips turn near solid and the wall labels' shadow stronger, in every style. Off: the style's own glass always.")+
       row("Bright light from",pslider("D.app.brightLight.threshold",0.5,1,0.05),"The camera frame's mean brightness (0-1) at which Bright light turns on: 0.8 by default, a sunlit wall of pale tiles. Try it with Ask Azu's console › Camera light.",true)+
-      grp("Balloon","the drawn pieces: the line, the lip, the shine, the corners; the frames and the fun touches (Materials › Balloon)")+appBalloonRows()+
+
       grp("Accessibility")+appKnobRow("focus","Focus ring")},1);
   h+=fo("ap:fxdef",'Effect defaults <span class="sub">· the effect each role plays in this style unless a part picks its own: 9 motions, 3 sounds, 2 haptics</span>',["new","NEW"],fxDefaultRows,1);
   h+=fo("ap:motion",'Effects <span class="sub">· the shared library: motion, sound and haptic presets, each style\'s defaults from it</span>',["new","NEW"],fxLibraryRows,1);
@@ -197,8 +197,8 @@ edList("app:styles",function(){var cur=appStyleShown(),pane=ui.stylesPane,s=them
     tabs:[themeStyles().map(function(o){var th=appThemeUsing(o.key);return{id:"style:"+o.key,label:o.name,on:pane==="style"&&o.key===cur,tip:th?"Used by the "+scopeOptName("theme",th)+" Theme: its tab moves the scope bar to it":"No Theme uses it: read only"}}).concat([{id:"style:new",label:"+ New style",tip:"A new style, a copy of one you pick: its name, its palette, its own options"}]),
       [{id:"pane:materials",label:"Materials",on:pane==="materials"},{id:"pane:effects",label:"Effects",on:pane==="effects"},{id:"pane:templates",label:"Templates",on:pane==="templates"}]],
     ro:pane==="style"&&!used,roHtml:pane==="style"&&!used&&s?appStyleOwnRows(s):"",
-    head:pane!=="style"?"":'<div class="edtabs__mode">'+segOf(["light","dark"].map(function(m){return{attrs:'data-edmode="'+m+'"',label:m==="light"?"Light":"Dark",on:mode===m}}),"pseg")+
-      '<span class="sub">'+(used?esc(s.name)+" as the "+esc(scopeOptName("theme",used))+" Theme draws it: each row edits the cell of that Theme and this mode":"No Theme uses "+esc(s?s.name:cur)+": pick it in 1.1 Profiles › Themes to edit and preview it")+'</span></div>'}});
+    head:'<div class="edtabs__mode"><span class="ap-seeing" data-seeing="1">Showing: '+esc((themeStyle(profileNow().style)||{}).name||profileNow().style)+" · "+(profileNow().mode==="dark"?"Dark":"Light")+'</span>'+segOf(["light","dark"].map(function(m){return{attrs:'data-edmode="'+m+'"',label:m==="light"?"Light":"Dark",on:mode===m}}),"pseg")+
+      (pane!=="style"?"":'<span class="sub">'+(used?esc(s.name)+" as the "+esc(scopeOptName("theme",used))+" Theme draws it: each row edits the cell of that Theme and this mode":"No Theme uses "+esc(s?s.name:cur)+": pick it in 1.1 Profiles › Themes to edit and preview it")+'</span>')+'</div>'}});
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#ed [data-edtab],#ed [data-edmode]");if(!b||b.disabled)return;
   if(b.dataset.edmode){scopeHoldBack();setProfile("mode",b.dataset.edmode,"bar");modeInPlace();renderEditorLater();return}
   var q=b.dataset.edtab.split(":");if(q[0]==="pane"){ui.stylesPane=q[1];renderEditor();return}
@@ -295,10 +295,27 @@ function appBalloonRows(){var st=appStyleShown(),s=themeStyle(st),nm=s?s.name:st
     lab=function(k){var d=materialOf("balloon").opts.filter(function(x){return x.key===k})[0];return d.labels[d.values.indexOf(o[k])]||o[k]};
   return rowRo("Line",v("--ts-outline-width")+" · "+v("--ts-outline")+" · wobble "+v("--ts-wobble")+" px","The drawn line round every piece: its width, its colour, its wobble (Line style above). Unity: baked in the 9-slice sprites.")+
     rowRo("Lip",v("--ts-lip-s")+" · "+v("--ts-lip-m")+" · "+v("--ts-lip-l")+" · "+v("--ts-shadow-hard"),"The lip straight under a piece (S, M, L) and the hard shadow's colour; a press sinks the face into it.")+
-    rowRo("Shine",v("--ts-shine")+" · "+v("--ts-shine-width"),"The inner highlight: a short white stroke inside a piece's top-left corner.")+
+    rowRo("Shine",v("--ts-shine"),"The glossy bubble: a soft oval of this colour inside every piece's top-left corner (buttons, chips, tags, panels), in both modes.")+
     rowRo("Corners",v("--ts-radius-l")+" · "+v("--ts-radius-xl"),"The big round corners (Roundness above: Round).")+
-    rowRo("Fill",v("--ts-app-glass")+" · "+v("--ts-panel"),"Solid and opaque: the pieces over the camera and the panels.")+
-    rowRo("Frames",lab("outline")+" · tape: "+lab("tape").toLowerCase()+" · sign post: "+lab("post").toLowerCase(),"Its options live in Materials › Balloon: the frames (generated or W's hand-drawn), the tape on the card, the sign post on the chosen place.")}
+    rowRo("Fill",v("--ts-app-glass")+" · "+v("--ts-panel"),"Solid and opaque: the pieces over the camera and the panels.")}
+/* ----- V7d2: Style essentials, the top group of a style's Tokens (1.2.1): its main choices together, each drawn once here and editing the
+   cell it always had: the opacity per mode (the Glass opacity, or Balloon's opaque), the line (Materials › Balloon › Outline, the same
+   D.app.materials cell as 1.2.10), the corners (Roundness), the tilt (Line style), the accent, the seven role colours (Button colours),
+   the volume and shine, the fun touches. Unity: the POI Editor's 1.2 Styles, the same ThemeAsset cells ----- */
+var APP_ROLES=[["main","Main","--ts-accent","--ts-on-accent"],["story","Story","--ts-role-story","--ts-role-story-ink"],["save","Save","--ts-role-save","--ts-role-save-ink"],["media","Media","--ts-role-media","--ts-role-media-ink"],
+  ["play","Play","--ts-role-play","--ts-role-play-ink"],["guide","Guide","--ts-role-guide","--ts-role-guide-ink"],["destructive","Destructive","--ts-role-destructive","--ts-role-destructive-ink"]];
+// The seven role colours of a resolved style x mode as swatches, each with its ink's contrast
+function appRoleSwatches(T){return'<span class="appal" data-roles="1">'+APP_ROLES.map(function(r){var f=T[r[2]]||(r[0]==="destructive"?T["--ts-danger"]:""),k=T[r[3]]||(r[0]==="destructive"?T["--ts-on-danger"]:""),a=themeRgba(f||""),b=themeRgba(k||"");
+  return'<span class="appal__c" data-role="'+r[0]+'"><i style="background:'+(a?themeCss(f,"colours"):"transparent")+'"></i><small>'+r[1]+'</small><code>'+(a&&b?themeContrast(b,a).toFixed(1)+":1":"-")+'</code></span>'}).join("")+'</span>'}
+function appEssentials(){var st=appStyleShown(),s=themeStyle(st),mode=profileDims(scopeBarProfile()).mode,T=themeResolve(mode,{style:st}),bal=themeStyleMaterial(st)==="balloon",m=materialOf("balloon"),o=materialOpts("balloon")||{},
+    opt=function(k){return m.opts.filter(function(x){return x.key===k})[0]};
+  return'<div class="ap-ess" data-essentials="'+esc(st)+'">'+
+    (bal?rowRo("Opacity","opaque · Light and Dark","Balloon is solid: no piece shows the camera through it, in either mode (the camera is never read through a Balloons piece).")+
+      row("Line",pseg("D.app.materials.balloon.outline",opt("outline").values,opt("outline").labels),opt("outline").help):appGlassRows())+
+    appKnobRow("roundness","Corners")+appKnobRow("wobble","Line style")+
+    rowRo("Tilt",(parseFloat(T["--ts-tilt"])||0)+"° on loose pieces","The Mini, the tags, the tablet on the wall and a dialog\'s panel rest tilted by about this much (Line style sets it); sheets and rows of buttons never tilt.")+
+    appAccentRow()+appKnobRow("buttons","Role colours")+row("The seven roles",appRoleSwatches(T),"Main, Story, Save, Media, Play, Guide and Destructive in "+esc(s?s.name:st)+" · "+(mode==="dark"?"Dark":"Light")+", each with its words\' contrast (4.5:1 at least).")+
+    (bal?appBalloonRows()+row(opt("tape").label,pseg("D.app.materials.balloon.tape",opt("tape").values,opt("tape").labels),opt("tape").help)+row(opt("post").label,pseg("D.app.materials.balloon.post",opt("post").values,opt("post").labels),opt("post").help):"")+'</div>'}
 /* ----- 1.2.10 Materials (components/surfaces.js MATERIALS): each one's tokens in the bar's style and mode, its class, its users, its Unity path ----- */
 function appMaterials(){var t=themeResolve(themeMode(),themePicks());
   return note("Each material is defined once; a style, a component and a domain pick it by name and never redefine it. A new look of a ground is a new material here.")+

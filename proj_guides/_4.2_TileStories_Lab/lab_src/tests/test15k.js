@@ -4,10 +4,10 @@
 //            name) and system notices (offline) each read from what the phone draws (ground, face, shape); every two families differ in
 //            at least 2 of the 3; no notice is glass, serif or drawn; no chrome takes the motif; the content is serif (Premium) or drawn
 //            (Playful). Scores printed as FAMILIES lines for the report.
-// [presets]  services/motion.js MOTION_PRESETS: each preset's class plays its own keyframe on its duration and easing tokens (no literal);
+// [presets]  the Effects library's nine enter and exit presets (services/fx-library.js D.app.effects.motion): each preset's class plays its own keyframe on its duration and easing tokens (no literal);
 //            under Reduce Motion every preset is the 0.2 s fade; Still (fx-still) none.
 // [roles]    On tap in Playful (Button colours Soft by role): its row's discs take at least 3 role colours, exactly one saturated fill (the
-//            main, Story); in Premium (Accent) every disc keeps the action ground and the first action is the white pill on the picture.
+//            main: Marigold since V7d); in Premium (Accent) every disc keeps the action ground and the first action is the white pill on the picture.
 // [flow]     ds_flow in Premium light: Start, Hello, Who's exploring, the consent, the labels, On tap, the card, never two filled buttons.
 // Round L1c (the kit finished on the flow):
 // [tilt]     Playful: Choose's cards (words) rest at most 1 degree, their pictograms 1.6-2.6, a collected stamp (a sticker) 1.6-2.6: one token per kind.
@@ -55,10 +55,10 @@ const { chromium, labUrl } = require('./pw');
     tsec('families');
 
     // ---------- [presets] ----------
-    const pre = await J(`(function(){P.profile.motion="phone";emit("profileChanged","t15k");renderAll(false);var host=document.createElement("div");ph.appendChild(host);var out={};
-      MOTION_PRESETS.forEach(function(x){var e=document.createElement("div");host.appendChild(e);if(x.key==="exit")e.className="ts-exit--fade";else uiEnter(e,x.key,2);var c=getComputedStyle(e);out[x.key]={name:c.animationName,dur:c.animationDuration,ease:c.animationTimingFunction,
+    const pre = await J(`(function(){P.profile.motion="phone";emit("profileChanged","t15k");renderAll(false);var host=document.createElement("div");ph.appendChild(host);var out={};var PRE=["rise","pop","fade","grow","reveal","drop","slide","side","exit_fade"].map(function(k){var m=fxPreset("motion",k);return{key:k==="exit_fade"?"exit":k,dur:m.durationToken}});
+      PRE.forEach(function(x){var e=document.createElement("div");host.appendChild(e);if(x.key==="exit")e.className="ts-exit--fade";else uiEnter(e,x.key,2);var c=getComputedStyle(e);out[x.key]={name:c.animationName,dur:c.animationDuration,ease:c.animationTimingFunction,
         want:themeVar(x.dur),delay:c.animationDelay}});
-      P.profile.motion="reduced";emit("profileChanged","t15k");var red={};[].forEach.call(host.children,function(e,i){var c=getComputedStyle(e);red[MOTION_PRESETS[i].key]=c.animationName+" "+c.animationDuration});
+      P.profile.motion="reduced";emit("profileChanged","t15k");var red={};[].forEach.call(host.children,function(e,i){var c=getComputedStyle(e);red[PRE[i].key]=c.animationName+" "+c.animationDuration});
       host.classList.add("fx-still");var still=[].map.call(host.children,function(e){return getComputedStyle(e).animationName});host.remove();return{full:out,red:red,still:still}})()`);
     const keyOf = { rise: 'tsRise', pop: 'tsPop', fade: 'tsFade', grow: 'tsGrow', reveal: 'tsReveal', drop: 'tsDrop', slide: 'tsSlide', side: 'tsSide', exit: 'tsOut' };
     const badFull = Object.keys(pre.full).filter(k => pre.full[k].name !== keyOf[k] || parseFloat(pre.full[k].dur) !== parseFloat(pre.full[k].want));
@@ -75,8 +75,8 @@ const { chromium, labUrl } = require('./pw');
       return J(`(function(){var bs=[].slice.call(ph.querySelectorAll(".tapc .tap-row .tap-b"));return bs.map(function(b){var d=b.querySelector(".ts-ibtn__disc")||b,c=getComputedStyle(d),v=themeRgbaCss(c.backgroundColor);
         var mx=Math.max(v[0],v[1],v[2]),mn=Math.min(v[0],v[1],v[2]);return{a:b.dataset.tapact,bg:c.backgroundColor,sat:mx?(mx-mn)/mx:0,light:themeLum(v),pill:b.classList.contains("ts-btn")}})})()`) };
     const pl = await rd('playful'), pm = await rd('premium');
-    const plBg = new Set(pl.map(x => x.bg)), saturated = pl.filter(x => x.sat > 0.55 && x.light < 0.2);
-    ok('[roles] Playful: On tap\'s discs take at least 3 role colours, exactly one saturated fill (Story)', pl.length >= 4 && plBg.size >= 4 && saturated.length === 1 && saturated[0].a === 'card', pl);
+    const plBg = new Set(pl.map(x => x.bg)), saturated = pl.filter(x => x.sat > 0.55);
+    ok('[roles] Playful: On tap\'s discs take at least 3 role colours, exactly one saturated fill (the main: Marigold, V7d)', pl.length >= 4 && plBg.size >= 4 && saturated.length === 1 && saturated[0].a === 'card', pl);
     // round L3c: the bleed's ramp follows the Mode: paper under dark words in light (the pill the accent), deep under light words in dark (the pill white)
     const pmd = await rd('premium', 'dark'); await R('P.profile.mode="light";emit("profileChanged","t15k");""');
     ok('[roles] Premium: the first action is the one filled pill on the picture (the accent on the paper ramp in light, white on the deep ramp in dark), the others keep one ground', pm.length >= 4 && pm[0].pill && pm[0].light < 0.2 && new Set(pm.slice(1).map(x => x.bg)).size === 1 &&

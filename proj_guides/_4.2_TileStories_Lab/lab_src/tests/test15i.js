@@ -15,7 +15,7 @@
 //            the visitor keeps Reduce motion;
 // [ontap]    1.3 › On tap has its Aa (14 words); a ⚠ empty row of the scope bar's list for an On tap word (a real click) opens the App tab
 //            at On tap with its words open (and a Settings word at Settings), never the Detail Card tab;
-// [sound]    1.4: the UI sounds and the Cues as accordions (no table); a cue's Try (a real click) plays it; 4.1 › Sound (a real pick) changes
+// [sound]    1.4: the Cues as accordions (no table); UI sounds a reference line to the library (1.2.5, round V7e: its Sound table is test16f's); a cue's Try (a real click) plays it; 4.1 › Sound (a real pick) changes
 //            the cue the card's open plays; UI sounds under the voice are quieter;
 // [packs]    after the consent on Wi-Fi the offer shows once; on mobile data Settings › Downloads › Download (a real click) waits for Wi-Fi,
 //            Wi-Fi again downloads it; Remove; a budget under the pack's size warns on 5.5; Sound of the place Off (a real click) silences
@@ -134,17 +134,17 @@ const { chromium, labUrl } = require('./pw');
   tsec('ontap');
 
   // ---------- [sound] ----------
-  await R(base + '""'); await edOpen('app', { 'n:1.4': true, s4h: true, 'ap:uicues': true, 'snd:sounds': true, 'snd:mix': true });
-  const s4 = await J('(function(){var f=ed.querySelector(\'[data-fo="s4h"]\');return f?{tables:f.querySelectorAll("table").length,sounds:f.querySelectorAll(\'details[data-fo^="snd:s:"]\').length,cues:ed.querySelectorAll(\'[data-fo="ap:uicues"] details[data-fo^="cue:"]\').length,mix:!!f.querySelector(\'[data-set="@D.app.sound.underVoice"]\')}:null})()');
+  await R(base + '""'); await edOpen('app', { 'n:1.4': true, s4h: true, 'ap:uicues': true, 'snd:mix': true });
+  const s4 = await J('(function(){var f=ed.querySelector(\'[data-fo="s4h"]\');return f?{tables:f.querySelectorAll("table").length,sounds:f.querySelectorAll(\'details[data-fo^="snd:s:"]\').length,cues:ed.querySelectorAll(\'[data-fo="ap:uicues"] details[data-fo^="cue:"]\').length,cuesN:D.app.cues.cues.length,ref:/the library\'s sound table \\(1\\.2\\.5\\)/.test(f.textContent),mix:!!f.querySelector(\'[data-fo="snd:mix"]\')&&/Under the voice/.test(f.textContent)}:null})()');
   await R('D.app.cues.haptics=true;ui.fbLast=null;""'); await edOpen('app', { 'n:1.4': true, 'ap:uicues': true, 'cue:right': true });
   await click('[data-fo="cue:right"] [data-try="right"]', '#ed '); const tr = await J('ui.fbLast');
   await edOpen('card', { s1: true, s1snd: true }); await W(300);
   const sel = '#ed [data-fo="s1snd"] select[data-sel="@D.card.sound.open"]'; let picked = false;
   if (await p.locator(sel).count()) { await p.locator(sel).scrollIntoViewIfNeeded(); await p.selectOption(sel, 'collect'); await W(400); picked = true }
   await R('feedback("open");""'); const fo1 = await J('ui.fbLast');
-  await R('D.card.sound.open="open";G.utter={};""'); const qg = await J('sndGain("chime")'); await R('G.utter=null;""');
-  ok('[sound] 1.4: UI sounds (13) and every Cue (13, round L2d: the six UI cues with the others) as accordions, no table, the mix\'s UI sounds row; a cue\'s Try (a real click) plays it (Success); 4.1 › Sound (a real pick: A stamp collected) makes the card\'s open play that cue; UI sounds under the voice at half',
-    s4 && s4.tables === 0 && s4.sounds === 13 && s4.cues === 13 && s4.mix && tr && tr.cue === 'right' && tr.hap === 'success' && picked && fo1 && fo1.cue === 'collect' && qg === 0.5, { s4, tr, picked, fo1, qg });
+  await R('D.card.sound.open="open";G.utter={};""'); const qg = await J('sndGain("chime")'), qx = await J('fxPreset("sound","chime").vol*D.guide.musicDuck/100'); await R('G.utter=null;""');
+  ok('[sound] 1.4: every Cue (D.app.cues, 16 since V7e) as accordions, no table; UI sounds one reference line to 1.2.5 (no list of its own); the mix\'s Under the voice row; a cue\'s Try (a real click) plays it (Success); 4.1 › Sound (a real pick: A stamp collected) makes the card\'s open play that cue; UI sounds under the voice at Under the voice (7.1, D.guide.musicDuck)',
+    s4 && s4.tables === 0 && s4.sounds === 0 && s4.ref && s4.cues >= 13 && s4.cues === s4.cuesN && s4.mix && tr && tr.cue === 'right' && tr.hap === 'success' && picked && fo1 && fo1.cue === 'collect' && Math.abs(qg - qx) < 1e-9 && qg < 1, { s4, tr, picked, fo1, qg, qx });
   tsec('sound');
 
   // ---------- [packs] ----------

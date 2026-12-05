@@ -8,7 +8,7 @@
 .gtele.tl-in{animation:tsRise var(--ts-duration-slow) var(--ts-ease)}
 .gtele.tl-out{opacity:0;transform:translateY(16px);transition:opacity var(--ts-duration) ease-in,transform var(--ts-duration) ease-in}
 
-.tl-glass{position:absolute;inset:0;overflow:hidden;background:var(--ts-panel);-webkit-backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px));backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px));
+.tl-glass{position:absolute;inset:0;overflow:hidden;background:var(--ts-panel);
   -webkit-mask-image:linear-gradient(180deg,transparent 0,black 22px);mask-image:linear-gradient(180deg,transparent 0,black 22px)/* unity: camera-glass (the app glass under the strip) */}
 .tl-glow{position:absolute;inset:-25% -10%;background:none;animation:tldrift var(--ts-duration-drift) ease-in-out infinite alternate}
 @keyframes tldrift{from{transform:translate3d(-5%,3%,0) scale(1)}to{transform:translate3d(6%,-4%,0) scale(1.1)}}

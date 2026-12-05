@@ -3,8 +3,9 @@
 // [balloontok] Balloons light is solid and opaque (the app pieces, the sticker over pictures and the camera, the panels: alpha 1), its line
 //              2.8 px (V8), its corners big (Round: 30 and 34), its main Marigold (#FFB14A, navy words 4.5:1 and more), its accent as text
 //              4.5:1 and its ring 3:1 on the cream grounds; Glass's ring stays its accent.
-// [frames]     the generated frames are drawn from the tokens: each piece's face its token, the line --ts-outline at 2 x --ts-outline-width,
-//              a lip straight under (its slices and its outset at the lip), the shine in the corner; the line sprites carry no fill; with
+// [frames]     the drawn frames come from the tokens: each piece's face its token; Generated: the line --ts-outline stroked at 2 x
+//              --ts-outline-width; Hand-drawn (V7d2, the default): the line as filled ribbons of --ts-outline; a lip straight under (its slices and
+//              its outset at the lip), the shine oval in the corner; the line sprites carry no fill; written per mode (light and dark); with
 //              Outline Hand-drawn W nothing is written (W's variables stay).
 // MUTATE=opaque: Balloons' light pieces see-through -> [balloontok] red. MUTATE=frames: the lip and the shine dropped -> [frames] red.
 const fs = require('fs'), path = require('path'), vm = require('vm');
@@ -30,19 +31,22 @@ ok('[balloontok] Glass\'s ring is its accent (the alias: nothing changes in Prem
 
 // ---------- [frames] ----------
 const piece = k => cx.FRAME_GEN.filter(g => g.k === k)[0], dec = u => decodeURIComponent(u.slice(u.indexOf(',') + 1, -2));
-const up = cx.frameSprite(B, piece('btn'), true), flat = cx.frameSprite(B, piece('btn'), false), svgU = dec(up.uri), svgF = dec(flat.uri);
+const up = cx.frameSprite(B, piece('btn'), true, false, 'gen'), flat = cx.frameSprite(B, piece('btn'), false, false, 'gen'), svgU = dec(up.uri), svgF = dec(flat.uri);
+const hand = dec(cx.frameSprite(B, piece('btn'), true, false, 'hand').uri);
 const lw = parseFloat(B['--ts-outline-width']) * 2, lip = parseFloat(B['--ts-lip-m']) * 2;
-ok('[frames] the main button\'s sprite: its face the accent, its line --ts-outline at 2 x the line width (2x sprites), its lip under (a second path, the sprite taller by the lip), the shine in the corner',
-  svgU.indexOf('fill="' + B['--ts-accent'].toLowerCase() + '"') >= 0 && svgU.indexOf('stroke="' + B['--ts-outline'].toLowerCase() + '" stroke-width="' + lw + '"') >= 0 && (svgU.match(/<path /g) || []).length === 3 &&
-  (svgF.match(/<path /g) || []).length === 2 && up.L === lip && /stroke-linecap="round"/.test(svgU), { L: up.L, paths: [(svgU.match(/<path /g) || []).length, (svgF.match(/<path /g) || []).length] });
-const bu = cx.frameBundle('V', up), bl = cx.frameBundle('V', cx.frameSprite(B, { k: 'pill', w: 200, h: 112, r: 56, lip: '--ts-lip-m' }, true, true), true);
+ok('[frames] the main button\'s sprite (Generated): its face the accent, its line --ts-outline at 2 x the line width (2x sprites), its lip under (a second path, the sprite taller by the lip), the shine oval in the corner; Hand-drawn: the line as filled ribbons of --ts-outline, the same face and shine',
+  svgU.indexOf('fill="' + B['--ts-accent'].toLowerCase() + '"') >= 0 && svgU.indexOf('stroke="' + B['--ts-outline'].toLowerCase() + '" stroke-width="' + lw.toFixed(1) + '"') >= 0 && (svgU.match(/<path /g) || []).length === 2 &&
+  (svgF.match(/<path /g) || []).length === 1 && up.L === lip && /<ellipse /.test(svgU) && /<ellipse /.test(svgF) &&
+  hand.indexOf('fill="' + B['--ts-accent'].toLowerCase() + '"') >= 0 && hand.indexOf('fill="' + B['--ts-outline'].toLowerCase() + '"') >= 0 && !/stroke-width/.test(hand) && /<ellipse /.test(hand),
+  { L: up.L, paths: [(svgU.match(/<path /g) || []).length, (svgF.match(/<path /g) || []).length] });
+const bu = cx.frameBundle('V', up), bl = cx.frameBundle('V', cx.frameSprite(B, { k: 'pill', w: 200, h: 112, r: 56, lip: '--ts-lip-m' }, true, true, 'hand'), true);
 ok('[frames] its bundle: the slices s s s+lip s, the widths half, the outset the lip below; a line sprite carries no fill and an outset all round',
   bu === 'V ' + up.s + ' ' + up.s + ' ' + (up.s + lip) + ' ' + up.s + ' fill / ' + up.s / 2 + 'px ' + up.s / 2 + 'px ' + (up.s + lip) / 2 + 'px ' + up.s / 2 + 'px / 0px 0px ' + (lip / 2) + 'px 0px stretch' && up.s === 56 + up.o && !/ fill /.test(bl) && /\/ [1-9][0-9.]*px [1-9]/.test(bl), [bu, bl]);
 const rules = o => { cx.D.app.materials = { balloon: { outline: o } }; vm.runInContext('materialOpts=function(k){return D.app.materials[k]||null}', cx); return H['theme.rules'].reduce((c, f) => f(c, '.R'), '') };
 cx.themeStyleMaterial = cx.themeStyleMaterial;   // core/theme.js reads the style's material (Balloons: balloon)
-const gen = rules('gen'), w = rules('w');
-ok('[frames] Outline Generated writes the pieces\' variables per mode (and the accent pieces per Accent option); Hand-drawn W writes none (W\'s stay)',
-  /\.R\.ts-style-balloons\.ts-mode-light\{--k-btn2:url/.test(gen) && !/\.ts-mode-dark/.test(gen) && /\.ts-accent-marigold\{--k-btn:url/.test(gen) && /--kg-pill-up-l:/.test(gen) && !/ts-style-glass/.test(gen) && w === '', { gen: gen.length, w: w.length });
+const gen = rules('gen'), hd = rules('hand'), w = rules('w');
+ok('[frames] Outline Generated and Hand-drawn write the pieces\' variables per mode, light and dark (and the accent pieces per Accent option); Hand-drawn W writes none (W\'s stay)',
+  /\.R\.ts-style-balloons\.ts-mode-light\{--k-btn2:url/.test(gen) && /\.R\.ts-style-balloons\.ts-mode-dark\{--k-btn2:url/.test(gen) && /\.ts-mode-dark\{--k-btn2:url/.test(hd) && hd !== gen && /\.ts-accent-marigold\{--k-btn:url/.test(gen) && /--kg-pill-up-l:/.test(gen) && !/ts-style-glass/.test(gen) && w === '', { gen: gen.length, w: w.length });
 
 console.log('TIME ' + ((Date.now() - T0) / 1000).toFixed(1) + ' s');
 console.log(fails ? 'FAILED ' + fails : 'ALL PASS'); process.exit(fails ? 1 : 0);

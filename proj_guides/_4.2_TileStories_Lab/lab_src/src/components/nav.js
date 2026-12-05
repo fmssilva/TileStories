@@ -46,11 +46,11 @@ componentDef("navBar",{name:"Navigation bar",family:"nav",cls:"ts-navbar",home:[
 componentDef("pointer",{name:"Pointer",family:"nav",cls:"ts-pointer",home:{node:"1.3.4",fo:"ap:point",label:"Pointing"},
   unity:"PointerView (Services/Runtime/Ui/Components/Navigation/): a Button with its dot, name, distance and the arrow (its rotate); the pointer layer of the main screen places it",
   options:[],
-  props:[["look","chip with the name / dot / arrow"],["angle","the arrow's turn (degrees, toward the place)"],["side","left / right / middle: the arrow on the edge's side"],["colour","its category's dot"],["name","the place's name"],["far","how far: a distance (the target) or degrees to turn"],["target","the one target (the route's next, the search's pick): ringed in the accent"]],
+  props:[["look","chip with the name / dot / arrow"],["angle","the arrow's turn (degrees, toward the place)"],["side","left / right / middle: the arrow on the edge's side"],["colour","its category's dot"],["kind","its place's kind, 0-4: Playful tints the tag with that role colour (no dot)"],["name","the place's name"],["far","how far: a distance (the target) or degrees to turn"],["target","the one target (the route's next, the search's pick): ringed in the accent"]],
   // p: {look, angle, side ("l" | "r" | ""), colour (css), name, far, deg, target, label (its screen-reader words), attrs, hook}
   html:function(p){var lk=p.look||"chip",arrow='<span class="ts-pointer__arrow mn-chev" style="transform:rotate('+(+p.angle||0).toFixed(0)+'deg)">'+uiIcon("chev")+'</span>',
       dot='<i class="ts-pointer__dot mn-cd" style="background:'+p.colour+'"></i>',r=p.side==="r";
-    return'<button type="button" class="'+compCls("pointer",["look-"+lk,p.side?"at-"+p.side:"",p.target?"target":""],p)+'"'+(p.attrs||"")+' aria-label="'+esc(p.label||p.name||"")+'">'+
+    return'<button type="button" class="'+compCls("pointer",["look-"+lk,p.side?"at-"+p.side:"",p.target?"target":"",p.kind!=null?"kind-"+p.kind:""],p)+'"'+(p.attrs||"")+' aria-label="'+esc(p.label||p.name||"")+'">'+
       (lk==="dot"?dot:lk==="arrow"?arrow:(r?"":arrow)+dot+'<span class="ts-pointer__name mn-pn">'+esc(p.name)+'</span>'+(p.far?'<small class="ts-pointer__far mn-far">'+esc(p.far)+'</small>':p.deg?'<small class="ts-pointer__deg">'+esc(p.deg)+'</small>':"")+(r?arrow:""))+'</button>'},
   kit:function(){var P=function(p,n){return kitState(compHtml("pointer",Object.assign({colour:"var(--ts-family-stories)",name:L(KIT_NAV.place),angle:180},p)),n)};
     return kitRow("Chip, dot, arrow",'<div class="ts-kit__pic" style="background-image:url('+mediaSrc("media:paco_gallery_1")+')">'+P({},L(KIT_NAV.chip))+P({look:"dot"},L(KIT_NAV.dot))+P({look:"arrow"},L(KIT_NAV.arrow))+'</div>')+

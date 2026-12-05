@@ -193,7 +193,7 @@ function drawWallFill(e,p,F,g,A,idle,t,I,per){var x=e.ctx,px=e.pl.pxcm,pl=e.pl,m
    (false: no condition ring, a place before the scene's year through time)} ----- */
 function worldColours(){var m=themeMode();return{mode:m,glass:themeVar("--ts-app-glass"),surface:themeVar("--ts-surface"),ink:themeVar("--ts-ink"),accent:themeVar("--ts-accent"),label:themeVar("--ts-glass-over"),labelInk:themeVar("--ts-glass-over-ink"),
   plate:themeVar("--ts-wall-label"),plateInk:themeVar("--ts-wall-label-ink"),outline:themeVar("--ts-outline"),shadow:themeVar("--ts-label-shadow"),wobble:parseFloat(themeVar("--ts-wobble"))||0,tab:parseFloat(themeVar("--ts-tab-rise"))||0,
-  drawn:ph.classList.contains("ts-style-balloons"),motif:(/(?:^|\s)ts-motif-(\w+)/.exec(ph.className)||[])[1]||"soft",lift:parseFloat(themeVar("--ts-depth-label"))||0}}
+  drawn:ph.classList.contains("ts-style-balloons"),kinds:["story","save","guide","media","play"].map(function(k){return[themeVar("--ts-role-"+k),themeVar("--ts-role-"+k+"-ink")]}),motif:(/(?:^|\s)ts-motif-(\w+)/.exec(ph.className)||[])[1]||"soft",lift:parseFloat(themeVar("--ts-depth-label"))||0}}
 /* round L3b: the marker's selected state (its On tap open): painted (the disc in its category's colour, its symbol light), a ring in the
    line's ink over its halo round it (the same two tones the line ties to it), both styles, every recipe. Unity: MarkerView's selected
    state (its material's fill and ring, the line's tokens) */
@@ -258,11 +258,13 @@ function wallLabelFont(P,pt,k){return(P.label_face==="display"?600:700)+" "+(pt*
 function wallPlateDraw(c,b,q,C,e){var k=q.k,r=b.h/2,post=C.drawn&&q.p&&wallPostOn(q.p);
   if(post)return wallPostDraw(c,b,q,C);
   if(C.lift>0){c.save();c.shadowColor=C.shadow;c.shadowBlur=8*k*e.sc*e.dpr;c.shadowOffsetY=C.lift*2*k*e.sc*e.dpr;c.fillStyle=C.shadow;c.beginPath();c.roundRect(b.x+2*k,b.y+2*k,b.w-4*k,b.h-4*k,r);c.fill();c.restore()}
-  c.save();c.fillStyle=C.plate;c.strokeStyle=C.outline;
+  /* V7d2, Playful: the plate tinted by its place's kind (the five role tints, the same as the tags), its words the tint's ink */
+  var kt=C.drawn&&q.p&&C.kinds?C.kinds[Math.max(0,D.wall.cats.indexOf(wallCat(q.p)))%5]:null;
+  c.save();c.fillStyle=kt?kt[0]:C.plate;c.strokeStyle=C.outline;
   if(C.drawn&&C.wobble>0){var pth=new Path2D(shapeRough(b.x,b.y,b.w,b.h,r,(q.p?q.p.id.length:0),Math.min(C.wobble,2)*k));c.fill(pth);c.lineWidth=1.5*k;c.lineJoin="round";c.stroke(pth)}
   else{c.beginPath();c.roundRect(b.x,b.y,b.w,b.h,C.motif==="soft"?r:Math.min(r,6*k));c.fill();
     if(C.motif!=="soft"&&C.tab>0){var tw=Math.min(b.w*0.45,30*k);c.beginPath();c.ellipse(b.x+b.w/2,b.y+0.5,tw/2,C.tab*k,0,Math.PI,0);c.fill()}}
-  c.restore();c.fillStyle=C.plateInk}
+  c.restore();c.fillStyle=kt?kt[1]:C.plateInk}
 /* round V7d: the fun touch Sign post (Materials › Balloon): the chosen place's name (the one On tap opened, else the card's) hangs on a
    little wooden sign post, Wood's colours, its words Wood's ink; the other names stay plain paper. Unity: WallLabelView's board a 9-slice
    sprite (the grain), the post and the nails a VectorImage (Import) */

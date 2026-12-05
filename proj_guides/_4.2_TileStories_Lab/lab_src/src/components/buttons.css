@@ -191,7 +191,8 @@
 /* Playful positive: the positive fill on the outline, its hard lip under it (the lip-under form: no frame image of its own) */
 .ts-style-balloons :is(.ts-btn--positive,.ts-btn--warning,.ts-btn--destructive),.ts-style-balloons .ts-btn--lip-under:is(.ts-btn--positive,.ts-btn--warning,.ts-btn--destructive){border-image:none;border-color:var(--ts-outline);border-radius:var(--ts-radius-l) var(--ts-radius-m) var(--ts-radius-l) var(--ts-radius-m);background:var(--ts-positive);color:var(--ts-on-positive);box-shadow:0 var(--ts-lip-m) 0 0 var(--ts-shadow-hard)}
 .ts-style-balloons .ts-btn--warning,.ts-style-balloons .ts-btn--lip-under.ts-btn--warning{background:var(--ts-warning);color:var(--ts-on-warning)}
-.ts-style-balloons .ts-btn--destructive,.ts-style-balloons .ts-btn--lip-under.ts-btn--destructive{background:var(--ts-danger);color:var(--ts-on-danger)}
+/* V7d2: Destructive is the seventh role colour (red, white ink: --ts-role-destructive under Button colours Soft; else the danger fill) */
+.ts-style-balloons .ts-btn--destructive,.ts-style-balloons .ts-btn--lip-under.ts-btn--destructive{--role-lip:var(--ts-role-destructive-lip, var(--ts-shadow-hard));background:var(--ts-role-destructive, var(--ts-danger));color:var(--ts-role-destructive-ink, var(--ts-on-danger))}
 /* the chrome's Solid material over Playful's frames and its lip-under form (their own clear ground would leave the words on the camera) */
 .ts-style-balloons .ts-btn--chrome.ts-btn--material-solid:is(.ts-btn--tonal,.ts-btn--soft,.ts-btn--text,.ts-btn--outline){border-image:none;border:var(--ts-outline-width) solid var(--ts-outline);border-radius:var(--ts-pill-radius);background:var(--ts-action-button);color:var(--ts-ink)}
 .ts-style-balloons .ts-btn--disabled,.ts-style-balloons .ts-btn--lip-under.ts-btn--disabled{box-shadow:none;border-image:none;border-color:var(--ts-hair)}

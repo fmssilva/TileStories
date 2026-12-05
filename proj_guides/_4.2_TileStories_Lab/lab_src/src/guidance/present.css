@@ -384,8 +384,8 @@
 .gdpg-ways{gap:var(--ts-space-3)}
 .gdpg-ask{margin:0;text-align:center;color:var(--ts-ink);font:600 calc(var(--ts-size-lede) * var(--ts-fmt-type))/1.3 var(--ts-font-body);text-wrap:balance}
 .gdpg-ways .ts-choice{width:100%}
-.ts-style-balloons .gdpg-ways .ts-choice__opt:nth-child(odd){rotate:calc(-1deg * var(--ts-tilt))}
-.ts-style-balloons .gdpg-ways .ts-choice__opt:nth-child(even){rotate:calc(1deg * var(--ts-tilt))}
+.ts-style-balloons .gdpg-ways .ts-choice__opt:nth-child(odd){rotate:calc(-0.571deg * var(--ts-tilt))}
+.ts-style-balloons .gdpg-ways .ts-choice__opt:nth-child(even){rotate:calc(0.571deg * var(--ts-tilt))}
 .gdpages[data-page="hello"] .gdpg-mid{padding-bottom:var(--ts-space-2)}
 .gdpages[data-page="hello"] .gdpg-art{margin-bottom:var(--ts-space-3)}
 /* a landscape phone: Azu and his words left, the ways right */

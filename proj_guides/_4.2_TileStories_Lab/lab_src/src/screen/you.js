@@ -23,7 +23,7 @@ function favHeart(p,cell){var on=favOn(p.id);return compHtml("iconButton",{icon:
   attrs:' data-fav="'+esc(p.id)+'" aria-pressed="'+on+'"'+(cell?' role="gridcell" id="'+esc(cell)+'" tabindex="-1"':"")})}
 /* the wall's places a visitor can find (the authored wall's, a Lab wall's points) */
 function youPlaces(){return LAB.wall==="lisbon"?D.wall.pois.filter(function(p){return scopeShown(p,scopeNow())}):[]}
-function youHtml(){var r=profileNow(),Y=D.app.you,ps=youPlaces(),N=ps.length,found=ps.filter(function(p){return albumFound(p.id)}).length,favs=ps.filter(function(p){return favOn(p.id)}),play=r.style==="playful",
+function youHtml(){var r=profileNow(),Y=D.app.you,ps=youPlaces(),N=ps.length,found=ps.filter(function(p){return albumFound(p.id)}).length,favs=ps.filter(function(p){return favOn(p.id)}),play=r.audience==="fun",   /* the mascot as the avatar is content: the Fun audience (style = design, audience = content) */
     alb=albumOn(),A=alb?albumCount():null,
     /* round P10.5 (G7): Expert has no stickers; its count is the album's, places and details seen on the wall */
     ex=audienceNow()==="expert",seen=ex?albumCount():null;

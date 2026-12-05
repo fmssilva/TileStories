@@ -37,7 +37,7 @@
 .azfab canvas{display:block;overflow:visible}
 .azbub.byfab{border-radius:var(--ts-radius-m) var(--ts-radius-m) var(--ts-radius-m) var(--ts-radius-s);max-width:230px}
 /* the ✦'s menu: the app glass (a panel over the card or the camera follows the mode), 44 px items, their icons in the accent */
-.gbmenu{position:absolute;z-index:var(--ts-layer-cue);display:flex;flex-direction:column;gap:var(--ts-chosen-border);min-width:224px;max-width:300px;padding:var(--ts-space-1);border-radius:var(--ts-radius-l);background:var(--ts-app-glass);border:var(--ts-line-width) solid var(--ts-app-glass-edge);box-shadow:var(--ts-shadow-overlay);-webkit-backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px));backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px));animation:tsRise var(--ts-duration) ease/* unity: camera-glass (the app glass: the camera-blur shader, Glass Solid 0) */}
+.gbmenu{position:absolute;z-index:var(--ts-layer-cue);display:flex;flex-direction:column;gap:var(--ts-chosen-border);min-width:224px;max-width:300px;padding:var(--ts-space-1);border-radius:var(--ts-radius-l);background:var(--ts-app-glass);border:var(--ts-line-width) solid var(--ts-app-glass-edge);box-shadow:var(--ts-shadow-overlay);animation:tsRise var(--ts-duration) ease/* unity: camera-glass (the app glass: the camera-blur shader, Glass Solid 0) */}
 /* P3.4a2: the entries are the List's rows (components/lists.js); the menu keeps its glass and its place by the ✦ */
 .gbmenu .ts-row{flex-shrink:0;padding:0 var(--ts-space-3);border-radius:var(--ts-radius-m)}
 .gbmenu>*{flex-shrink:0}/* P10.13 review: the menu scrolls inside its room (a max-height); its rows keep their height, never squeezed into each other at text L */

@@ -429,7 +429,7 @@ function heroMotion(){var m=kopt("header","motion");if(m==="none")return"none";v
 on("cardScreen.html",function(h){var d=document.createElement("div");d.innerHTML=h;var hero=d.querySelector(".hero");
   if(hero){var lk=kopt("header","look"),w=hero.querySelector(".w"),hm=heroMotion();hero.classList.add("hl-"+lk,"hw-"+kopt("header","words"),"hm-"+hm,"ht-"+kopt("header","title"),"hd-"+kopt("header","depth"));if(hm==="none")hero.classList.add("fx-still");
     /* P6.2: the eyebrow is the Type roles' eyebrow (its Small labels option), the era's digits on the numerals face */
-    var ey=w&&w.querySelector("small");if(ey){ey.className=compCls("type",["eyebrow"],{hook:"hero__eyebrow"});ey.innerHTML=ey.innerHTML.replace(/\d+/g,'<span class="hero__num">$&</span>')}
+    var ey=w&&w.querySelector("small");if(ey){ey.className=compCls("type",["eyebrow","mark"],{hook:"hero__eyebrow"});ey.innerHTML=ey.innerHTML.replace(/\d+/g,'<span class="hero__num">$&</span>')}
     if(lk==="text")hero.style.backgroundImage="none";
     // Split then and now: the Header's own pictures (80 → 100 %: were code literals): Then (D.poi.hero.then) and the Second picture (pic2)
     if(lk==="split")hero.insertAdjacentHTML("afterbegin",'<div class="hsplit"><span style="background-image:url('+mediaSrc(D.poi.hero.then||D.poi.hero.pic)+')">'+compHtml("badge",{text:TXT("header_then"),tag:true,glass:true})+'</span><span style="background-image:url('+mediaSrc(D.poi.hero.pic2||D.poi.hero.pic)+')">'+compHtml("badge",{text:TXT("header_now"),tag:true,glass:true})+'</span></div>');

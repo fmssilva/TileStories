@@ -40,7 +40,7 @@
 .tlp--still .tlp__arrow .ts-icon{animation:none}
 /* Expert's list: the changes of the section under the glass, each found ticked and its How we know, on the screen's other half */
 .tlp-list{position:absolute;z-index:6;left:var(--ts-space-4);right:var(--ts-space-4);box-sizing:border-box;max-height:38%;overflow:auto;padding:var(--ts-space-3) var(--ts-space-3) var(--ts-space-2);
-  border-radius:var(--ts-radius-m);background:var(--ts-app-glass);color:var(--ts-ink);box-shadow:var(--ts-glass-shadow);backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px));   /* unity: camera-glass */
+  border-radius:var(--ts-radius-m);background:var(--ts-app-glass);color:var(--ts-ink);box-shadow:var(--ts-glass-shadow);
   animation:tsFade var(--ts-duration-fade) var(--ts-ease) both}
 .tlp-list .ts-type--eyebrow{display:block;margin-bottom:var(--ts-space-1)}
 .tlp-list .ts-row small{white-space:normal}

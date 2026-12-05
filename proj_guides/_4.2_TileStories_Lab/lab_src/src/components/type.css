@@ -14,6 +14,9 @@
 .ts-type--chip{font:500 var(--ts-size-chip)/1.2 var(--ts-font-body)}
 .ts-type--caption{font:400 var(--ts-size-caption)/1.35 var(--ts-font-body);color:var(--ts-ink-2)}
 .ts-type--eyebrow{font:700 var(--ts-size-eyebrow)/1.2 var(--ts-font-body);color:var(--ts-ink-2)}
+/* V7d2: the Highlight Brush on the screen's one marked line (components/frames.js draws --k-brush from the Guide colour, per mode) */
+.ts-type--highlight-brush.ts-type--mark{display:inline-block;padding:var(--ts-space-1) var(--ts-space-2);margin-inline-start:calc(var(--ts-space-2) * -1);background:var(--k-brush) center / 100% 100% no-repeat;color:var(--ts-role-guide-ink);
+  --ts-on-scrim:var(--ts-role-guide-ink);--ts-ink-2:var(--ts-role-guide-ink)}   /* a host colouring its label through these tokens (the hero over its picture) gets the brush's ink */
 .ts-type--eyebrow-caps.ts-type--eyebrow{letter-spacing:var(--ts-open-eyebrow-tracking);text-transform:uppercase}
 /* call 24 G3: the roles a block needs */
 .ts-type--labelCaps{font:700 var(--ts-size-eyebrow)/1.2 var(--ts-font-body);letter-spacing:var(--ts-open-eyebrow-tracking);text-transform:uppercase;color:var(--ts-ink-2)}
@@ -37,8 +40,8 @@
 /* round L2f: Playful's tiles hop, outlined and a little tilted (Premium's breathe in, calm). tween: a staggered hop (translate + opacity) */
 /* (a rounded square, 28 % of its side: Playful's own radii would make the tile a disc and lose the azulejo's corners) */
 .ts-style-balloons .ts-state__tiles i{border-radius:var(--ts-radius-m);box-shadow:inset 0 0 0 var(--ts-outline-width) var(--ts-outline);animation-name:tsHop;animation-timing-function:var(--ts-ease-emphasis)}
-.ts-style-balloons .ts-state__tiles i:nth-child(odd){rotate:calc(-4deg * var(--ts-tilt))}
-.ts-style-balloons .ts-state__tiles i:nth-child(even){rotate:calc(4deg * var(--ts-tilt))}
+.ts-style-balloons .ts-state__tiles i:nth-child(odd){rotate:calc(-2.286deg * var(--ts-tilt))}
+.ts-style-balloons .ts-state__tiles i:nth-child(even){rotate:calc(2.286deg * var(--ts-tilt))}
 /* tween: a staggered hop */ @keyframes tsHop{from{translate:0 0;opacity:.7}to{translate:0 calc(-1 * var(--ts-space-2));opacity:1}}
 /* G20 Plain: W's plain squares, the accent */
 .ts-state--tiles-plain .ts-state__tiles i{background:var(--ts-accent);box-shadow:none}

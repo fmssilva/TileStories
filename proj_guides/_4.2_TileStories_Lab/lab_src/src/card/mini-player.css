@@ -5,6 +5,7 @@
   box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;min-height:var(--ts-row-height-2);padding:0 var(--ts-space-2);border-radius:var(--ts-radius-xl);
   font-family:var(--ts-font-body);animation:tsRise var(--ts-duration-slow) var(--ts-ease) both}
 .ph.bar-dock .cmini{bottom:calc(var(--ts-navbar-height) * 1px + var(--ts-space-3) * 2 + var(--ts-space-5))}
+.cmini{rotate:calc(-0.5deg * var(--ts-tilt))}   /* V7d2: a loose piece rests tilted (Playful about -0.7 degree; Premium 0) */
 .ts-style-balloons .cmini{box-shadow:inset 0 0 0 var(--ts-outline-width) var(--ts-glass-over-edge),var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-glass-over-shadow)}
 .cmini .gd-mrow{display:flex;align-items:center;gap:var(--ts-space-1);min-width:0}
 .cmini .gd-line{flex:1;min-width:0;min-height:var(--ts-touch-target);display:flex;flex-direction:column;justify-content:center;cursor:pointer;padding:0 var(--ts-space-1)}

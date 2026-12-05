@@ -98,9 +98,7 @@
 .gd-aa[aria-pressed=false] b{text-decoration:line-through;text-decoration-thickness:var(--ts-chosen-border)}
 
 /* ===== A · Paper glass: the card's paper as glass ===== */
-.gdock.lk-paper{background:var(--ts-app-glass);border:var(--ts-line-width) solid var(--ts-app-glass-edge);box-shadow:0 14px 34px var(--ts-elevation-2),inset 0 1px 0 var(--ts-glass-hi);
-  -webkit-backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px));backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px))
-  /* unity: camera-glass (the camera-blur shader, its radius --ts-app-glass-blur; Glass Solid: 0) */}
+.gdock.lk-paper{background:var(--ts-app-glass);border:var(--ts-line-width) solid var(--ts-app-glass-edge);box-shadow:0 14px 34px var(--ts-elevation-2),inset 0 1px 0 var(--ts-glass-hi)}
 .gdock.lk-paper.h-mini{left:12px;right:12px;bottom:16px;height:var(--ts-row-height-2);border-radius:var(--ts-radius-xl);padding:0 var(--ts-space-2) 0 var(--ts-space-3);justify-content:center}
 .lk-paper .gd-line{display:flex;flex-direction:column;gap:var(--ts-chosen-border)}
 .lk-paper .gd-line .gd-stop{display:flex;align-items:center;gap:var(--ts-space-2);font:600 var(--ts-size-eyebrow)/var(--ts-size-body) var(--ts-font-body);color:var(--ts-ink-2)}

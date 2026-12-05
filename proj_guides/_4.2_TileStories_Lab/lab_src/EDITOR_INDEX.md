@@ -107,7 +107,7 @@ No tag means every depth and every audience.
 
 ## 4 · The tree
 
-Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 102 nodes, 745 rows (641 decided, 38 Unity-only, 66 later; 16 item lists). Nodes shown: 23 built, 24 built (part), 46 planned, 6 later, 3 LAB.
+Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 102 nodes, 757 rows (653 decided, 38 Unity-only, 66 later; 16 item lists). Nodes shown: 23 built, 24 built (part), 46 planned, 6 later, 3 LAB.
 Status: **decided** = settled in the Lab (data shape, rows, flow, look, Unity path): build it as written; **Unity-only** = Unity holds it already or builds it its own way (no Lab design: drawn locked or absent in the Lab); **later** = Unity backlog: not designed in the Lab; its block says when. A row's **Part** is the id of the hand-written part that draws it (§5.8).
 Shown: **built** = every part is drawn in Unity (a drawer, or a live row of the index); built (part): some are; **planned** = decided, waits for its milestone; **later** = designed in the Lab round before its milestone; **LAB** = only the Lab draws it; **generated** = a node's and a tab's `shown` is written by render_index.py from the C# sources (the [EditorPart] and [EditorRow] ids, the rows with a `field`), never typed; --check fails on a stale value; EditorShownRule is its twin in C#. The Editor dims every part without a registered drawer and shows its milestone as a chip; EditorPartRegistry fails a part whose block is in BuiltBlocks without a drawer.
 Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2's step 0, the design system; M2a · M2b · M2c = M2's three rounds); LAB = never built; none = no Unity part. A node or tab over several milestones lists them ("M1 · M12"); its parts and rows carry their own.
@@ -415,6 +415,9 @@ Every knob is a design cell (Style · Mode); a wall's own pick is 3.1.1 › Them
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
 | Styles (the catalogue) (list) | decided | `D.theme.styles` | `ap:look` | Glass (the Premium default) · Balloons (the Playful default): each a whole look, its palette, its own knob options, fonts and frames; each Theme picks one (1.1 › Themes). Shown as the node's tabs; + New style comes with V7b. |
+| **Style essentials** | decided |  | `ap:look` | The top group of a style's Tokens: its main choices together, each row the cell it always had: Opacity per mode (Glass opacity; Balloons opaque), Line (Materials › Balloon › Outline), Corners (Roundness), Line style and the Tilt it sets, Accent, Role colours (Button colours) with the seven roles' swatches and contrast, the Balloon values (line, lip, shine, corners, fill), Tape on the card, Sign post on a place. Nothing copied. |
+| Tilt (read only) | decided |  | `ap:look` | Read only: the resting tilt of the loose pieces (the Mini, the tags, the tablet on the wall, a dialog's panel; its buttons straight), set by Line style (--ts-tilt: Sketchy and Doodle 1.4 degrees, Neat 0). Sheets and rows of buttons never tilt. |
+| The seven roles (read only) | decided |  | `ap:look` | Read only: Main, Story, Save, Media, Play, Guide and Destructive in the shown style and mode, each a swatch with its words' contrast (4.5:1 at least). Balloons: orange, sky, mint, pink, grape, sun, red with white ink; dark: the deep tones with cream ink. |
 | Glass material | decided | `D.theme.styles.<style>.material` | `ap:look` | The material the style's glass pieces wear over the camera (the bar, the top buttons, the labels, the chips, the Mini, the panels): Glass or a copy of it (1.2.10). Greyed for a style that draws its own ground (Balloons' sticker). *field app.design:glass.material; source 1.2.10 Materials (the glass family).* |
 | Glass opacity | decided | `D.app.theme.glassOpacity` | `ap:look` | How much of the camera the glass hides, in linear light (Unity's alpha as is): one density for every glass piece; a design cell per Theme and Mode (Light ‖ Dark picks the cell; the other mode shown beside it). Defaults: light 88 %, dark 92 % (d2). Under the readability floor measured on the sunlit and shaded walls (each letter: 95 % of its strokes at 4.5:1, none under 3:1) the row warns; never a block. *field app.design:glass.opacity; cell style-mode; range 0.5-1.* |
 | Bright light | decided | `D.app.brightLight.mode` | `ap:look` | Auto · Off: outdoors in sun, past its threshold (the camera frame's mean brightness: AR Foundation light estimation) the glass and the chips turn near solid and the wall labels' contact shadow stronger, in every look; tokens only (the sun state). Off: the look's own glass. *field app.design:bright_light.mode; options Auto · Off; default "auto".* |
@@ -449,7 +452,7 @@ Every knob is a design cell (Style · Mode); a wall's own pick is 3.1.1 › Them
 | UI icons (read only) | decided |  | `ap:icons` | The one line set. |
 | Playful's doodles in UI icons | later · M15 |  | `ap:icons` | W's kids kit as Playful's icon set. *Note: Designed in L15.* |
 | Shapes (read only) | decided |  | `ap:frames` | The content motif (Arch · Scallop · Cartouche · Soft: TsMaskedImage) and Playful's drawn frame from three seeds with a bubble's tail in the same outline (RoughFrame), drawn as samples. *source ThemeTable.Options.* |
-| Playful frames (read only) | decided |  | `ap:frames` | 9 frames × flat/raised × light/dark = 34 pictures; their 9-slice margins (DEV). *source FrameworkPaths.UiFrames.* |
+| Playful frames (read only) | decided |  | `ap:frames` | The Balloon frames: drawn per style and mode from the tokens (Materials › Balloon › Outline: Hand-drawn, Brush, Generated; each piece a 9-slice sprite with its line, lip and shine), or W's 9 frames x flat/raised x light/dark = 34 pictures (Hand-drawn W); their 9-slice margins (DEV). *source FrameworkPaths.UiFrames.* |
 
 ##### 1.2.4 · Components [D]
 
@@ -477,6 +480,8 @@ A part one screen alone uses stays on that screen's node (1.3); the card's own p
 | Label type (pick) | decided | `D.app.components.button.type` | `ap:comp` | The type role of a medium button's words, from 1.2.3's type roles; small and large keep their size's. *default "label".* |
 | Configured (list) | decided | `D.app.components.<component>.configured` | `ap:comp` | Inside each component's foldout: its kinds, then its named copies (Name, Kind, Context; red Delete, a pick of it falls back to the first kind; + New configured …): what a panel's pick (1.2.7) lists. + New… on a pick adds a copy of the one picked here and opens it. |
 | Text field and search box (list) | decided | `D.app.components.field` | `ap:comp` | The field family: the text field and the search box (the AR screen's top row only places it): Form (plain, outlined; a design cell), Material (app chrome); states empty, focus, filled, error (a ! and its message), disabled, loading. The guide's ask bar, Find's search, the tour end's ask and the postcard's words take its input part. |
+| Effects (pick) | decided | `D.app.components.<component>.<effect>` | `ap:comp` | In each component: Button (Press motion, Press sound, Press haptic, Entrance), Chip (Press motion), Switch (Press haptic), Panel, Sheet, Dialog, Toast and banner (Entrance), List and row, Choice (Entrance): From the style, a preset of the role, or + New… (a copy in 1.2.5); a set value shows ↺. *default "From the style (1.2.9)".* |
+| Type roles › Highlight | decided | `D.app.components.type.highlight` | `ap:comp` | Off · Brush: the screen's one marked line (the card's eyebrow; a tag or a quote that asks for it) on a painted brush stroke in the Guide colour, its words the Guide ink. Glass Off, Balloons Brush. Unity: a 9-slice sprite behind the label (Import). *field app.design:component.type.highlight; cell style-mode; options Off · Brush; default "Glass: Off; Balloons: Brush".* |
 
 ##### 1.2.7 · Panels [D]
 
@@ -507,6 +512,7 @@ What every component, panel and template of the style plays unless it names its 
 
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
+| Effect per role (list) | decided | `D.theme.styles[].effects` | `ap:fxdef` | One line per role (Content enters, A panel enters, A list enters, Something leaves, A press, Attention, A page opens, A carousel turns, Parallax, Tap sound, Open sound, Success sound, Press haptic, Success haptic): the style's preset from the library. *default "Glass: rise, grow, rise, exit_fade, dim_shrink, shine, zoom_preview, swipe, parallax, tick, open, found, selection, success; Balloons: bounce_in, bounce_anchor, side, shrink_away, lip_down, wiggle, pop_page, card_deck, parallax_soft, pop, boop, reward, light, reward".* |
 | Motion level | decided | `D.app.theme.motion` | `ap:fxdef` | Follow · Calm · Reduced: the motion forms and duration sets. A design cell (Theme · Mode). *source ThemeTable.Knob; cell style-mode.* |
 
 ##### 1.2.8 · Page templates [D]
@@ -519,6 +525,10 @@ A tab shared by every style, beside Materials and Effects: the structure is the 
 - **Parts, in order:** `ap:tpl` Page templates (M2.1)
 - **Unity:** one UXML per template with named zones + PageTemplate (ScriptableObject: zone -> component, effects)
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
+
+| Row | Status | Data | Part | What it is |
+|---|---|---|---|---|
+| Templates (list) | decided | `D.app.templates` | `ap:tpl` | Sheet page, Full page with hero, List page, Carousel page, Form page, AR screen: each its name, every zone On or Off with its part, its entry, page open and close, hero parallax, list entry, and the pages that use it; + New template. |
 
 ##### 1.2.10 · Materials [D]
 
@@ -541,6 +551,9 @@ Each material is defined once (its tokens per style and mode, its class); a styl
 | Cloud from | decided | `D.app.materials.glass.cloudLo` | `ap:mat` | The cloud's thinnest density (linear, 88 % by default); greyed while the cloud is off; under the readability floor it warns. *field app.design:material.cloud_lo; range 0.5-1.* |
 | Cloud to | decided | `D.app.materials.glass.cloudHi` | `ap:mat` | The cloud's densest patches (linear, 98 % by default); greyed while the cloud is off. *field app.design:material.cloud_hi; range 0.5-1.* |
 | Cloud drift | decided | `D.app.materials.glass.drift` | `ap:mat` | Off (the default) · On: the cloud slides slowly (about 10 px a second); still under Reduce Motion; greyed while the cloud is off. *field app.design:material.drift; options Off · On.* |
+| Balloon › Outline | decided | `D.app.materials.balloon.outline` | `ap:mat` | The Balloon pieces' drawn frames, from the style's tokens in both modes: Hand-drawn (a wavy thin-thick line with a few short breaks, the default), Brush (bigger swings, no breaks), Generated (an even line), Hand-drawn W (W's 34 pictures). Unity: 9-slice sprites (Import). *field app.design:material.balloon.outline; options Hand-drawn · Brush · Generated · Hand-drawn W; default "hand".* |
+| Balloon › Tape on the card | decided | `D.app.materials.balloon.tape` | `ap:mat` | A strip of paper tape holds the card's top corner (Paper's tape colour). Unity: a VectorImage, rotated (Import). *field app.design:material.balloon.tape; options On · Off; default "on".* |
+| Balloon › Sign post on a place | decided | `D.app.materials.balloon.post` | `ap:mat` | The chosen place's name hangs on a little wooden sign post (Wood's colours). Unity: a 9-slice board + a post VectorImage (Import). *field app.design:material.balloon.post; options The chosen place · Off; default "selected".* |
 
 ##### 1.2.5 · Effects [D]
 
@@ -553,7 +566,9 @@ Each material is defined once (its tokens per style and mode, its class); a styl
 
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
-| Enter and exit presets (list) | decided | `D.theme` | `ap:motion` | Rise · Pop · Fade · Grow from its anchor · Reveal · Drop in · Slide from its edge · Alternate sides · Exit fade: what each moves from, its duration and easing tokens (read only); Calm without overshoot, Reduced a 0.2 s fade, Still none. |
+| Motion (list) | decided | `D.app.effects.motion` | `ap:motion` | Every motion preset once: its family, duration and ease tokens, its Reduce Motion form and where it is used; a ▸ each; + New motion (a copy). |
+| Sound (list) | decided | `D.app.effects.sound` | `ap:motion` | The named UI sounds: the file, its own volume (under the app's), where it is used; ▸; + New sound. |
+| Haptic (list) | decided | `D.app.effects.haptic` | `ap:motion` | The named haptic patterns in ms; ▸; + New haptic. |
 | Under Reduce Motion | decided | `D.app.motion.reduced` | `ap:motion` | What still moves when the visitor asks for less motion: a fade, or nothing. *field app.design:motion_reduced; options Fades · Cuts; default "fade".* |
 | Sound and haptics → app.sound-and-haptics | decided |  | `ap:motion` | Reference: every cue (its sound, its haptic) and their channels are 1.4 Sound and haptics'. |
 
@@ -773,7 +788,7 @@ A Cue is a named haptic plus a sound that a game, a card, a screen or an On-tap 
 | › Sound (pick) | decided | `D.app.cues.cues[].snd` | `ap:uicues` | One of the UI sounds below, or None. *default "none".* *Note: Options are the UI sounds registry, names never ids; per-cue defaults differ.* |
 | › Played by (read only) | decided |  | `ap:uicues` | Read only: the events that play it. *source CueRegistry.* |
 | › Try (button) | decided |  | `ap:uicues` | Plays the cue as the visitor gets it. |
-| UI sounds | decided | `D.app.effects.sound[].vol` | `s4h` | Named sounds, look assets. *range 0-1; default 1.* *Note: Row's old data D.app.sound.sounds is the registry (13 sounds); its only editable key is each sound's own volume.* |
+| UI sounds → app.design-system.effects.sound | decided |  | `s4h` | Reference: the named UI sounds and their volumes are 1.2.5 Effects › Sound's (the one home). |
 | The audio mix (read only) | decided |  | `s4h` | Read only: one table, the voice first, then a scene's sounds, the music bed, the sound of the place, UI sounds; one ducking rule: while the guide speaks every other layer plays at Under the voice (Guide 7.1). *source MixLayers.* *Note: Lab: phone/feedback.js MIX_LAYERS + mixGain (round L2e); D.app.sound.underVoice retired, merged into Under the voice (D.guide.musicDuck).* |
 
 #### 1.5 · Policy [R]
@@ -2509,6 +2524,7 @@ What the clean-ups retired, renamed and moved: version 0 from the Lab's tree and
 | Style · Mode | 1.1 | replaced by the two rows themselves (V7a): the Theme and the Mode a visitor starts on live in 1.1 now | V7a |
 | 0.4 › Wall | 0.4 | a copy of 0.1's wall picker (the one home) | E1 |
 | 0.6 › The accordion bar | 0.6 | Collapse all = Open to level › Closed now (a copy); One section open at a time moved to 0.9 | E1 |
+| 1.2.5 › Enter and exit presets | 1.2.5 | the Motion table (1.2.5) lists every preset with its values | V7e |
 
 **Renamed**
 

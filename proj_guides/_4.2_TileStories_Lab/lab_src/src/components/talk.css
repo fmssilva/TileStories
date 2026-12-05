@@ -94,7 +94,8 @@
 .ts-choice__fill{position:absolute;left:0;top:0;bottom:0;width:var(--p);background:var(--ts-result-fill)}
 .ts-choice__pct{position:relative;font-weight:700}
 .ts-motion-reduced .ts-choice__opt{transition:none}
-.ts-style-balloons .ts-choice__opt{border-style:solid;border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-btn2-up)}
+/* a choice is a card, not a pill: the panel's frame (a pill sprite's round ends leave no side to stretch on a tall card) */
+.ts-style-balloons .ts-choice__opt{border-style:solid;border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-panel-b-up)}
 .ts-style-balloons .ts-choice__opt--on{border-image:var(--kb-chip-on-up);color:var(--ts-on-accent)}
 .ts-style-balloons .ts-choice__opt--poll.ts-choice__opt--on{border-image:var(--kb-btn2-up);color:var(--ts-ink)}
 .ts-style-balloons .ts-choice__opt--correct,.ts-style-balloons .ts-choice__opt--wrong{border-image:none;border-color:var(--ts-outline);border-radius:var(--ts-radius-m)}

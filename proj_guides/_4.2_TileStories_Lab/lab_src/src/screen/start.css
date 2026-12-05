@@ -40,7 +40,7 @@
 .ts-style-balloons .st-hill{display:block;position:absolute;left:-18%;right:-18%;bottom:calc(-1 * var(--ts-space-5));border-radius:50% 50% 0 0 / calc(var(--ts-touch-target) * 2) calc(var(--ts-touch-target) * 2) 0 0   /* unity: sprite (a hill: an ellipse's top, Painter2D arc) */}
 .ts-style-balloons .st-hill--back{top:0;background:var(--ts-accent);border:var(--ts-outline-width) solid var(--ts-outline);rotate:-3deg;translate:-4% 0}
 .ts-style-balloons .st-hill--front{top:var(--ts-space-5);background:var(--ts-sheet-open);border:var(--ts-outline-width) solid var(--ts-outline)}
-.ts-style-balloons .st .st-t{rotate:calc(-1.5deg * var(--ts-tilt))}
+.ts-style-balloons .st .st-t{rotate:calc(-0.857deg * var(--ts-tilt))}
 .ph.ts-fmt-land.ts-style-balloons .st-in{padding-top:calc(var(--ts-touch-target) * 1.5)}
 .ph.ts-fmt-land.ts-style-balloons .st-hill{left:-8%;right:-8%;border-radius:50% 50% 0 0 / calc(var(--ts-touch-target) * 1.4) calc(var(--ts-touch-target) * 1.4) 0 0}
 /* ----- the entry's backdrop (screen/start.js entryBgHtml): the wall's picture, alive, under a veil of the page's ground. --ent-band: where
@@ -77,10 +77,10 @@
 /* round L1b (R1 §2.8, R2 §2.7): the poster line in the look's Type voice (Editorial: Display XL, left-aligned, tight; Quiet: the hero size,
    centred) and, on the picture, the one loud action white (Premium) or the main with its lip (Playful). Choose's cards rest tilted in
    Playful (a card with words at most 1 degree: --ts-tilt x the place's factor; its pictogram its own --ts-tilt-picture) and enter from alternating sides */
-.ts-style-balloons .chs .ts-choice__opt:nth-child(4n+1){rotate:calc(-1.05deg * var(--ts-tilt))}
-.ts-style-balloons .chs .ts-choice__opt:nth-child(4n+2){rotate:calc(1.24deg * var(--ts-tilt))}
-.ts-style-balloons .chs .ts-choice__opt:nth-child(4n+3){rotate:calc(-.76deg * var(--ts-tilt))}
-.ts-style-balloons .chs .ts-choice__opt:nth-child(4n+4){rotate:calc(.86deg * var(--ts-tilt))}
+.ts-style-balloons .chs .ts-choice__opt:nth-child(4n+1){rotate:calc(-0.6deg * var(--ts-tilt))}
+.ts-style-balloons .chs .ts-choice__opt:nth-child(4n+2){rotate:calc(0.709deg * var(--ts-tilt))}
+.ts-style-balloons .chs .ts-choice__opt:nth-child(4n+3){rotate:calc(-0.434deg * var(--ts-tilt))}
+.ts-style-balloons .chs .ts-choice__opt:nth-child(4n+4){rotate:calc(0.491deg * var(--ts-tilt))}
 .ts-style-balloons .chs .ts-choice__opt:nth-child(odd) .ts-choice__icon{rotate:calc(1deg * var(--ts-tilt-picture))}
 .ts-style-balloons .chs .ts-choice__opt:nth-child(even) .ts-choice__icon{rotate:calc(-1deg * var(--ts-tilt-picture))}
 
@@ -95,7 +95,7 @@
 .chs-pv__t{font:600 var(--ts-size-body)/1.2 var(--ts-font-display);color:var(--ts-ink)}
 .chs-pv__l{font:400 var(--ts-size-caption)/1.3 var(--ts-font-body);color:var(--ts-ink-2)}
 .ts-style-balloons .chs-pv{border:var(--ts-outline-width) solid var(--ts-outline);box-shadow:0 var(--ts-lip-m) 0 0 var(--ts-shadow-hard)}
-.ts-style-balloons .chs-pv__card{border:var(--ts-outline-width) solid var(--ts-outline);border-radius:var(--ts-radius-l) var(--ts-radius-m) var(--ts-radius-l) var(--ts-radius-m);box-shadow:0 var(--ts-lip-s) 0 0 var(--ts-shadow-hard);rotate:calc(-1deg * var(--ts-tilt))}
+.ts-style-balloons .chs-pv__card{border:var(--ts-outline-width) solid var(--ts-outline);border-radius:var(--ts-radius-l) var(--ts-radius-m) var(--ts-radius-l) var(--ts-radius-m);box-shadow:0 var(--ts-lip-s) 0 0 var(--ts-shadow-hard);rotate:calc(-0.571deg * var(--ts-tilt))}
 .chs-lede{color:var(--ts-ink-2)}
 /* the look page: the segmented answers fill their row */
 .chs .ts-seg{width:100%}

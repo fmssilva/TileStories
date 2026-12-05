@@ -69,4 +69,18 @@
 .ts-pointer--look-dot,.ts-pointer--look-arrow{justify-content:center;padding:0}
 /* the one target (the route's next, the place picked in the search): ringed in the accent */
 .ts-pointer--target{border-color:var(--ts-accent);box-shadow:0 0 0 var(--ts-line-width) var(--ts-accent-ring)}
+/* V7d2, Playful: a tag is tinted by its place's kind (one of five role tints, ts-pointer--kind-N; the tint says the kind, so no dot that
+   reads as a status), drawn with the hand line and its lip (.ts-frames-gen), resting tilted by --ts-tilt (a loose piece). Unity: PointerView
+   with the kind's tint class, the line sprite (Import), style.rotate */
+.ts-style-balloons .ts-pointer--kind-0{--tag:var(--ts-role-story);--tag-lip:var(--ts-role-story-lip);--tag-ink:var(--ts-role-story-ink)}
+.ts-style-balloons .ts-pointer--kind-1{--tag:var(--ts-role-save);--tag-lip:var(--ts-role-save-lip);--tag-ink:var(--ts-role-save-ink)}
+.ts-style-balloons .ts-pointer--kind-2{--tag:var(--ts-role-guide);--tag-lip:var(--ts-role-guide-lip);--tag-ink:var(--ts-role-guide-ink)}
+.ts-style-balloons .ts-pointer--kind-3{--tag:var(--ts-role-media);--tag-lip:var(--ts-role-media-lip);--tag-ink:var(--ts-role-media-ink)}
+.ts-style-balloons .ts-pointer--kind-4{--tag:var(--ts-role-play);--tag-lip:var(--ts-role-play-lip);--tag-ink:var(--ts-role-play-ink)}
+.ts-style-balloons .ts-pointer.ts-pointer{background:var(--tag, var(--ts-app-glass));color:var(--tag-ink, var(--ts-ink))}
+.ts-style-balloons .ts-pointer small{color:var(--tag-ink, var(--ts-ink-2))}
+.ts-style-balloons .ts-pointer__dot{display:none}
+.ts-frames-gen .ts-pointer:not(.ts-pointer--look-dot):not(.ts-pointer--look-arrow){border:var(--ts-outline-width) solid var(--ts-clear);border-image:var(--kg-pill-up-s);box-shadow:0 var(--ts-lip-s) 0 0 var(--tag-lip, var(--ts-shadow-hard))}
+.ts-style-balloons .ts-pointer:nth-of-type(odd){rotate:calc(-0.7deg * var(--ts-tilt))}
+.ts-style-balloons .ts-pointer:nth-of-type(even){rotate:calc(0.6deg * var(--ts-tilt))}
 
