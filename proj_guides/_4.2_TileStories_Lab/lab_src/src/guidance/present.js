@@ -512,7 +512,7 @@ function gdPagePaint(anim){var Pl=G.gd.pages,n=gdPageNow();if(!Pl||!n||noDraw)re
   var mid='<div class="gdpg-mid'+(kind==="camera"&&!off?" gdpg-mid--demo":"")+'">'+art+'<div class="gdpg-words">'+(t&&gdHasWords(t)?'<h2 class="gdpg-t">'+TXH(t)+'</h2>':"")+(s&&gdHasWords(s)?'<p class="gdpg-l">'+TXH(s)+'</p>':"")+'</div></div>';
   var sys=kind==="camera"&&Pl.cam==="prompt"?gdPgSys(it):kind==="camera"&&Pl.cam==="settings"?gdPgSet():"";
   /* a redraw that changes nothing keeps the page as it is (an entrance or Azu's forming goes on) */
-  var html=top+'<div class="gdpg-body">'+mid+foot+'</div>'+sys;if(!anim&&Lr._html===html)return;Lr._html=html;Lr.innerHTML=html;
+  var html=top+'<div class="gdpg-body'+(panel?" ts-mat-solid--lip":"")+'">'+mid+foot+'</div>'+sys;if(!anim&&Lr._html===html)return;Lr._html=html;Lr.innerHTML=html;
   var body=Lr.querySelector(".gdpg-body"),al=Lr.querySelector(".gdpg-alert,.gdpg-set");
   gdCamDemoPaint(Lr);if(anim)gdPgEnter(Lr);
   if(al&&motionOf("transition")==="play"&&al.animate)al.animate([{opacity:0,scale:".94"},{opacity:1,scale:"1"}],{duration:motionMs("fade"),easing:motionEase("out")});

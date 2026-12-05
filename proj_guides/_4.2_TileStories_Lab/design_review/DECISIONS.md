@@ -284,3 +284,16 @@ Regras de leitura
 - Linha de história contada (r:) no tablet: as palavras por baixo da abertura do bloco História, frase acesa (no Unity abre a página da história) — V7f2 (rec.)
 - Nó novo 4.9 «On the wall» antes do 4.8 Test (numeração a decidir) — V7f2 (rec.)
 - Tamanho do marcador: só dados (min 44 px na classe; cm por nível em 2.2), sem desenho novo antes da sessão de tablet — V7f2
+
+## V7d3 (05 dez, limpeza dos estilos; rec. até ao OK)
+- Um domínio nunca pergunta em que estilo está: usa um componente, um material ou um token de papel, e o estilo decide; ratchet em `tools/theme_ratchet.py` (seletores `.ts-style-` fora de components/ e verificações de estilo nos scripts dos domínios: só descem; ficam 10 e 4, todos do On tap e do serviço de efeitos) — V7d3 (rec.)
+- Peças sobre a câmara: partes do material Vidro que o estilo veste (`--outline` toggle e Mini, `--straight` pesquisa e barra, `__item`/`__pick` o escolhido do toggle); peça sólida elevada `--lip`/`--lip-s`; moldura do tablet `ts-mat-frame` — V7d3 (rec.)
+- Colinas da entrada = forma em components/shapes.css, mostradas pelo token `--ts-hills` (0 Premium, 1 Playful); linhas na parede por papel: `--ts-wall-string` (fio do balão, linha do On tap) e `--ts-wall-route` (rota, faixa da parede, boas-vindas) — V7d3 (rec.)
+- Álbum = conteúdo: «Só Diversão» (público Fun) por omissão, nunca pelo estilo (substitui «Só Playful») — V7d3 (rec.)
+- Aurora = opção do material Vidro (Materiais › Vidro › Aurora, ligada por omissão; sai a opção do Painel); por agora aplica-se aos painéis do guia em todos os estilos, como antes — V7d3 (rec.; pergunta)
+- Balão = material escolhível por componente (classe `ts-mat-balloon`: face do balão, linha e lábio do estilo); omissões iguais (Balões → Sólido) — V7d3 (rec.)
+- Anel de foco e Nível de movimento passam para 1.5 Política › Acessibilidade e movimento (índice: `moved`, ids mantidos) — V7d3 (V8 #9, V7 #7)
+- Um solver: o lugar do balão do Azu vem do wpSpotSolve, os pés do Azu como obstáculos por candidato (substitui wtHomeSolve próprio) — V7d3 (rec.)
+- Linha do tablet: chips e nomes de modelos que ela cruza escondem-se; nomes da parede afastam-se dela (a escada) — V7d3 (rec.)
+- Aresta do tablet Premium: 1 px de vidro denso + aro + luz no topo + sombra (≤ 3 px visíveis, sem margem branca) — V7d3 (Dev V7f2)
+- Linha de história contada no tablet: fica como substituto do Lab sob o bloco História; no Unity o toque abre a página da história — V7d3 (Dev V7f2)

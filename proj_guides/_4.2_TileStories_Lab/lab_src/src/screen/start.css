@@ -7,8 +7,10 @@
 /* the band at the foot: the page's ground under the words at --ts-scrim-alpha (words 4.5:1 on the picture's worst pixel), ramped to clear
    over its top padding in four eased steps: the picture is never under a blob */
 .st-in{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;padding:calc(var(--ts-touch-target) * 3.5) var(--ts-space-5) calc(var(--ts-space-6) + var(--ts-safe-bottom, 0px));
-  background:linear-gradient(to top,color-mix(in srgb,var(--ts-bg) 96%,transparent) 0,color-mix(in srgb,var(--ts-bg) calc(var(--ts-scrim-alpha) * 100%),transparent) calc(100% - var(--ts-touch-target) * 3.5),color-mix(in srgb,var(--ts-bg) 62%,transparent) calc(100% - var(--ts-touch-target) * 2.6),color-mix(in srgb,var(--ts-bg) 34%,transparent) calc(100% - var(--ts-touch-target) * 1.6),color-mix(in srgb,var(--ts-bg) 10%,transparent) calc(100% - var(--ts-touch-target) * .6),var(--ts-clear) 100%)   /* unity: ramp (a vertical ramp sprite, 9-sliced: the ramp, then the solid part; tinted --ts-bg) */}
-.st-hill{display:none}
+  background:linear-gradient(to top,color-mix(in srgb,var(--ts-bg) calc(96% * (1 - var(--ts-hills))),transparent) 0,color-mix(in srgb,var(--ts-bg) calc(calc(var(--ts-scrim-alpha) * 100%) * (1 - var(--ts-hills))),transparent) calc(100% - var(--ts-touch-target) * 3.5),color-mix(in srgb,var(--ts-bg) calc(62% * (1 - var(--ts-hills))),transparent) calc(100% - var(--ts-touch-target) * 2.6),color-mix(in srgb,var(--ts-bg) calc(34% * (1 - var(--ts-hills))),transparent) calc(100% - var(--ts-touch-target) * 1.6),color-mix(in srgb,var(--ts-bg) calc(10% * (1 - var(--ts-hills))),transparent) calc(100% - var(--ts-touch-target) * .6),var(--ts-clear) 100%)   /* unity: ramp (a vertical ramp sprite, 9-sliced: the ramp, then the solid part; tinted --ts-bg) */}
+.st-hill{bottom:calc(-1 * var(--ts-space-5))}
+.st-hill--back{top:0;translate:-4% 0}
+.st-hill--front{top:var(--ts-space-5)}
 .st-col{position:relative;display:flex;flex-direction:column;gap:var(--ts-space-5);width:100%;max-width:var(--ts-fmt-column)}
 .st-words{display:flex;flex-direction:column;align-items:center;gap:var(--ts-space-2);text-align:center;min-width:0}
 .st-act{display:flex;flex-direction:column;gap:var(--ts-space-4);width:100%;max-width:var(--ts-fmt-search);align-self:center}
@@ -35,27 +37,24 @@
 .ph.ts-fmt-land .st-words{flex:1 1 0;align-items:flex-start;text-align:left}
 .ph.ts-fmt-land .st-act{flex:0 0 var(--ts-fmt-search);width:var(--ts-fmt-search);align-self:flex-end}
 .ph.ts-fmt-land .st-load{justify-content:flex-start}
-/* ----- Playful: two layered hills in its own colours (the accent behind, tilted; the panel in front, outlined), the words bold on the panel ----- */
-.ts-style-balloons .st-in{background:none;padding-top:calc(var(--ts-touch-target) * 1.9)}
-.ts-style-balloons .st-hill{display:block;position:absolute;left:-18%;right:-18%;bottom:calc(-1 * var(--ts-space-5));border-radius:50% 50% 0 0 / calc(var(--ts-touch-target) * 2) calc(var(--ts-touch-target) * 2) 0 0   /* unity: sprite (a hill: an ellipse's top, Painter2D arc) */}
-.ts-style-balloons .st-hill--back{top:0;background:var(--ts-accent);border:var(--ts-outline-width) solid var(--ts-outline);rotate:-3deg;translate:-4% 0}
-.ts-style-balloons .st-hill--front{top:var(--ts-space-5);background:var(--ts-sheet-open);border:var(--ts-outline-width) solid var(--ts-outline)}
-.ts-style-balloons .st .st-t{rotate:calc(-0.857deg * var(--ts-tilt))}
-.ph.ts-fmt-land.ts-style-balloons .st-in{padding-top:calc(var(--ts-touch-target) * 1.5)}
-.ph.ts-fmt-land.ts-style-balloons .st-hill{left:-8%;right:-8%;border-radius:50% 50% 0 0 / calc(var(--ts-touch-target) * 1.4) calc(var(--ts-touch-target) * 1.4) 0 0}
+/* ----- the hills (components/shapes.css .ts-hill, where the style shows them): their room on the Start (--ts-hills: 0 or 1) ----- */
+.st-in{padding-top:calc(var(--ts-touch-target) * (3.5 - 1.6 * var(--ts-hills)))}
+.ph.ts-fmt-land .st-in.st-in{padding-top:calc(var(--ts-touch-target) * (2.5 - var(--ts-hills)))}
+.ph.ts-fmt-land .st-hill{left:-8%;right:-8%;border-radius:50% 50% 0 0 / calc(var(--ts-touch-target) * 1.4) calc(var(--ts-touch-target) * 1.4) 0 0}
+.st .st-t{rotate:calc(-0.857deg * var(--ts-tilt))}
 /* ----- the entry's backdrop (screen/start.js entryBgHtml): the wall's picture, alive, under a veil of the page's ground. --ent-band: where
    the veil reaches its full 90 %; --ent-a0: the veil at the very top. A page with a figure (Hello, the camera) keeps a clear band; a page of
    words keeps the picture faint behind them ----- */
 .ent-pic,.ent-veil{position:absolute;inset:0;pointer-events:none}
 .ent-pic{background-size:cover;background-position:30% 35%;animation:st-drift var(--ts-duration-drift) var(--ts-ease-in-out) infinite alternate}
 .ent-veil{background:linear-gradient(to bottom,color-mix(in srgb,var(--ts-sheet-open) var(--ent-a0,40%),transparent) 0,color-mix(in srgb,var(--ts-sheet-open) calc(var(--ent-a0,40%) + (90% - var(--ent-a0,40%)) * .25),transparent) calc(var(--ent-band,24%) * .4),color-mix(in srgb,var(--ts-sheet-open) calc(var(--ent-a0,40%) + (90% - var(--ent-a0,40%)) * .7),transparent) calc(var(--ent-band,24%) * .75),color-mix(in srgb,var(--ts-sheet-open) 90%,transparent) var(--ent-band,24%),color-mix(in srgb,var(--ts-sheet-open) 90%,transparent) 100%)   /* unity: ramp (a vertical ramp sprite tinted --ts-sheet-open, over the picture) */}
-.ent-hill{display:none;position:absolute;pointer-events:none}
-/* Playful's figure pages: the ground rises as two hills over the picture (the accent behind, tilted; the page's ground in front, outlined) */
-.ts-style-balloons .ent-figure > .ent-veil{display:none}
-.ts-style-balloons .ent-figure > .ent-pic{bottom:auto;height:calc(var(--ent-band) + var(--ts-touch-target))}
-.ts-style-balloons .ent-figure > .ent-hill{display:block;left:-18%;right:-18%;top:calc(var(--ent-band) - var(--ts-touch-target));bottom:0;border:var(--ts-outline-width) solid var(--ts-outline);border-radius:50% 50% 0 0 / calc(var(--ts-touch-target) * 2) calc(var(--ts-touch-target) * 2) 0 0   /* unity: sprite (a hill: an ellipse's top) */}
-.ts-style-balloons .ent-figure > .ent-hill--back{background:var(--ts-accent);rotate:-3deg;translate:-3% calc(-1 * var(--ts-space-4))}
-.ts-style-balloons .ent-figure > .ent-hill--front{background:var(--ts-sheet-open)}
+.ent-hill{display:none}
+/* a figure page: the ground rises as the hills over the picture where the style shows them (--ts-hills 1: the veil steps aside, the picture
+   ends under the hills) */
+.ent-figure > .ent-veil{opacity:calc(1 - var(--ts-hills))}
+.ent-figure > .ent-pic{bottom:auto;height:calc(100% - var(--ts-hills) * (100% - var(--ent-band) - var(--ts-touch-target)))}
+.ent-figure > .ent-hill{display:block;top:calc(var(--ent-band) - var(--ts-touch-target));bottom:0}
+.ent-figure > .ent-hill--back{translate:-3% calc(-1 * var(--ts-space-4))}
 /* round V1e: a page of words reaches the veil's full density above its first words (its eyebrow read 3.8:1 in dark mode over the photo) */
 .fb-page.ent-words,.onb.ent-words{--ent-band:14%}
 /* a landscape phone: the words fill the height, so the picture stays faint all the way; a figure page keeps a shorter band */
@@ -77,12 +76,12 @@
 /* round L1b (R1 §2.8, R2 §2.7): the poster line in the look's Type voice (Editorial: Display XL, left-aligned, tight; Quiet: the hero size,
    centred) and, on the picture, the one loud action white (Premium) or the main with its lip (Playful). Choose's cards rest tilted in
    Playful (a card with words at most 1 degree: --ts-tilt x the place's factor; its pictogram its own --ts-tilt-picture) and enter from alternating sides */
-.ts-style-balloons .chs .ts-choice__opt:nth-child(4n+1){rotate:calc(-0.6deg * var(--ts-tilt))}
-.ts-style-balloons .chs .ts-choice__opt:nth-child(4n+2){rotate:calc(0.709deg * var(--ts-tilt))}
-.ts-style-balloons .chs .ts-choice__opt:nth-child(4n+3){rotate:calc(-0.434deg * var(--ts-tilt))}
-.ts-style-balloons .chs .ts-choice__opt:nth-child(4n+4){rotate:calc(0.491deg * var(--ts-tilt))}
-.ts-style-balloons .chs .ts-choice__opt:nth-child(odd) .ts-choice__icon{rotate:calc(1deg * var(--ts-tilt-picture))}
-.ts-style-balloons .chs .ts-choice__opt:nth-child(even) .ts-choice__icon{rotate:calc(-1deg * var(--ts-tilt-picture))}
+.chs .ts-choice__opt:nth-child(4n+1){rotate:calc(-0.6deg * var(--ts-tilt))}
+.chs .ts-choice__opt:nth-child(4n+2){rotate:calc(0.709deg * var(--ts-tilt))}
+.chs .ts-choice__opt:nth-child(4n+3){rotate:calc(-0.434deg * var(--ts-tilt))}
+.chs .ts-choice__opt:nth-child(4n+4){rotate:calc(0.491deg * var(--ts-tilt))}
+.chs .ts-choice__opt:nth-child(odd) .ts-choice__icon{rotate:calc(1deg * var(--ts-tilt-picture))}
+.chs .ts-choice__opt:nth-child(even) .ts-choice__icon{rotate:calc(-1deg * var(--ts-tilt-picture))}
 
 /* ----- round L3g: the entry rethought ----- */
 /* one journey: the screen that leaves fades over the next (screen/start.js entryGhost); it takes no touch */
@@ -91,11 +90,9 @@
 .chs-pv{position:relative;display:block;width:100%;aspect-ratio:16/6;margin-top:var(--ts-space-3);border-radius:var(--ts-radius-l);overflow:hidden;background:var(--ts-surface-2);box-shadow:var(--ts-shadow-raised),0 0 0 var(--ts-outline-width) var(--ts-outline)}
 .chs-pv__pic{position:absolute;inset:0;background-repeat:no-repeat}
 .chs-pv__mk{position:absolute;translate:-50% -50%}
-.chs-pv__card{position:absolute;right:var(--ts-space-3);bottom:var(--ts-space-3);max-width:62%;display:flex;flex-direction:column;gap:var(--ts-space-1);padding:var(--ts-space-2) var(--ts-space-3);border-radius:var(--ts-radius-m);background:var(--ts-sheet-open);color:var(--ts-ink);box-shadow:var(--ts-shadow-floating)}
+.chs-pv__card{rotate:calc(-0.571deg * var(--ts-tilt));position:absolute;right:var(--ts-space-3);bottom:var(--ts-space-3);max-width:62%;display:flex;flex-direction:column;gap:var(--ts-space-1);padding:var(--ts-space-2) var(--ts-space-3);border-radius:var(--ts-radius-m);background:var(--ts-sheet-open);color:var(--ts-ink);box-shadow:var(--ts-shadow-floating)}
 .chs-pv__t{font:600 var(--ts-size-body)/1.2 var(--ts-font-display);color:var(--ts-ink)}
 .chs-pv__l{font:400 var(--ts-size-caption)/1.3 var(--ts-font-body);color:var(--ts-ink-2)}
-.ts-style-balloons .chs-pv{border:var(--ts-outline-width) solid var(--ts-outline);box-shadow:0 var(--ts-lip-m) 0 0 var(--ts-shadow-hard)}
-.ts-style-balloons .chs-pv__card{border:var(--ts-outline-width) solid var(--ts-outline);border-radius:var(--ts-radius-l) var(--ts-radius-m) var(--ts-radius-l) var(--ts-radius-m);box-shadow:0 var(--ts-lip-s) 0 0 var(--ts-shadow-hard);rotate:calc(-0.571deg * var(--ts-tilt))}
 .chs-lede{color:var(--ts-ink-2)}
 /* the look page: the segmented answers fill their row */
 .chs .ts-seg{width:100%}

@@ -16,7 +16,7 @@
 .ts-compare__label .ts-badge{white-space:normal;line-height:1.25}
 .ts-compare__label--then{left:var(--ts-space-3)}
 .ts-compare__label--now{right:var(--ts-space-3)}
-.ts-style-balloons .ts-compare__knob{border:var(--ts-outline-width) solid var(--ts-outline)}
+.ts-compare__knob.ts-compare__knob{border:var(--ts-outline-width) solid var(--ts-outline)}
 /* the full-screen host: the shared frame (media/media.css .ts-media-view), the wipe filling it */
 .ts-compare--full{flex:1;min-height:0;width:100%;height:100%}
 .ts-compare--full .ts-compare__label{top:auto;bottom:calc(var(--ts-space-6) * 2)}

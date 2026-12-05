@@ -109,7 +109,7 @@ function findCellId(host,k,c){return"fd-"+host+"-"+k+"-"+c}
 /* the field: the combobox, its popup (open while the field has the focus) and its live region. host: "main" | "explore"; ph1: its
    placeholder; tools: the host's buttons in the field (Main AR's voice and filter); label: its name for screen readers */
 function findFieldHtml(host,ph1,tools,label){var F=ui.find,mine=F.host===host,open=mine&&F.open,id="fd-pop-"+host,pop=open?findPopAll(host):"";
-  return'<div class="fd fd--'+host+(open?" fd--open":"")+'" data-fdhost="'+host+'">'+compHtml("panel",{kind:"glass",bare:true,hook:"fd-box"+(host==="main"?" ts-mat-glass ts-mat-glass--raised ts-mat-glass--lift-s":""),html:uiIcon("search")+(!open?findPillHtml():"")+
+  return'<div class="fd fd--'+host+(open?" fd--open":"")+'" data-fdhost="'+host+'">'+compHtml("panel",{kind:"glass",bare:true,hook:"fd-box"+(host==="main"?" ts-mat-glass ts-mat-glass--raised ts-mat-glass--lift-s ts-mat-glass--straight":""),html:uiIcon("search")+(!open?findPillHtml():"")+
       compHtml("field",{part:"input",kind:"search",inputHook:"fd-q",placeholder:ph1,value:mine?F.q:"",attrs:' autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-haspopup="grid" aria-controls="'+id+'" aria-expanded="'+open+'"'+
       (open&&F.act>=0?' aria-activedescendant="'+findCellId(host,F.act,F.cell)+'"':"")+' aria-label="'+esc(label||ph1)+'"'})+(tools||"")})+
     '<div class="fd-pop" id="'+id+'" role="grid" aria-label="'+TXH("find_rows")+'"'+(pop?"":" hidden")+'>'+pop+'</div>'+

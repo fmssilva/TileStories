@@ -92,7 +92,7 @@ function compOptChoices(id,op){var s=op.source||"",m=/^configured:(\w+)$/.exec(s
   return(op.values||[]).map(function(v,i){return[v,(op.labels||[])[i]||v,""]})}
 // The Material option a component declares (V7b, the chain: the material it wears in the app chrome, from 1.2.10)
 function compMaterialOption(wears,def,help){return{key:"material",label:"Material",source:"materials",wears:wears,def:def,varies:"design",
-  help:(help||"The material it wears in the app chrome (over the camera).")+" A dropdown of 1.2.10's materials; one it cannot wear yet is greyed with the reason. + New… opens Materials."}}
+  help:(help||"The material it wears in the app chrome (over the camera).")+" Balloon: the balloon's face, the line and the hard lip (V7d3). A dropdown of 1.2.10's materials; one it cannot wear yet is greyed with the reason. + New… opens Materials."}}
 
 /* ----- the fits: a component whose form depends on its measured size (a chip row that overflows, a segmented group whose words do not
    fit) registers one measure; they run whenever the phone's parts change (a draw, an overlay, the guide's layer: the observer's callback,

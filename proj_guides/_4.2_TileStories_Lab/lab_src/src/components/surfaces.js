@@ -16,19 +16,17 @@ var KIT_SURF={relig:T("Religious · lost in 1755","Religioso · perdido em 1755"
 
 /* ----- Panel ----- */
 componentDef("panel",{name:"Panel",family:"surfaces",cls:"ts-panel",unity:"PanelView (new): glass is the dense tint until the camera-blur shader exists (_4.1.7 §3.2)",
-  /* call 28 G36: one option for the dark panels' light, picked per use: the uses that take it (lit: the guide's panel and teleprompter,
-     guide/panel-look.js) show the option; every other panel is None */
-  options:[fxPickOption("enter","enter_panel","Entrance"),{key:"light",label:"Dark panels' light",values:["none","aurora"],labels:["None","Aurora"],def:"aurora",pick:function(p,v){return p.lit?v:"none"},
-    help:"The light on the guide's panels when the app is dark: its panel (the Mini, the open panel) and its teleprompter, the uses that take this option. Aurora (the default): a slow coloured light drifting behind the words, its two lights capped so the words keep 7:1 (call 15 B27 / B28). None: the panel alone. Every other panel (the tour end, a term's popup, Ask about the view, a lost card) is always None. Off in light mode, where it would only tint."},
-    {key:"popup",label:"Popup material",source:"materials",wears:["solid","glass","ink"],def:"solid",
+  /* call 28 G36 (V7d3: the light is the Glass material's Aurora option, 1.2.10): only the uses that take it (lit: the guide's panel and
+     teleprompter, guide/panel-look.js) show it; every other panel is None */
+  options:[fxPickOption("enter","enter_panel","Entrance"),{key:"popup",label:"Popup material",source:"materials",wears:["solid","glass","ink"],def:"solid",
       help:"The popup: a panel anchored to the part it explains (a term's definition, F15), as one of 1.2.10's materials: Solid (the default), Glass or Ink. A use that names its own material keeps it. + New… opens Materials."},
     {key:"inCard",label:"Inside a card",values:["flat","raised"],labels:["Flat","Raised"],def:"flat",
       help:"A solid panel inside a card or a block (a block's facts, a quote box). Flat: the second surface, no rim and no shadow, so a block never stacks card on card (call 24 G10; Playful's own rule: nested panels sit flat). Raised: the rim and the raised shadow, as a panel on its own."}],
-  props:[["kind","its material, a key of 1.2.10's (glass / solid / scrim: the photo card / ink, F13); an anchored panel (the popup) without one takes the Popup material"],["lit","a use that takes the Dark panels' light (the guide's panel and teleprompter); every other panel is None (G36)"],["anchor","points at the part it explains (F15)"],["nested","inside a card or a block (the host says so): Inside a card applies"],["content","art (an icon or the mascot, first), eyebrow, title, words, buttons"]],
+  props:[["kind","its material, a key of 1.2.10's (glass / solid / scrim: the photo card / ink, F13); an anchored panel (the popup) without one takes the Popup material"],["lit","a use that takes the dark panels' light (the guide's panel and teleprompter: Materials › Glass › Aurora); every other panel is None (G36)"],["anchor","points at the part it explains (F15)"],["nested","inside a card or a block (the host says so): Inside a card applies"],["content","art (an icon or the mascot, first), eyebrow, title, words, buttons"]],
   // p: {kind, lead (html: an icon or the mascot, first), eyebrow, title, body, pic, anchor, nested, html (more inside), attrs (the host's hooks),
   //    hook (its class names), bare (the host's parts straight inside the panel, no padded column: a panel the host lays out itself)}
   html:function(p){var k=p.kind||(p.anchor?compOpt("panel","popup"):"solid");
-    return'<div class="'+compCls("panel",[k,p.anchor?"anchor":"",p.nested?"nested":""],p)+'"'+(k==="scrim"&&p.pic?' style="background-image:url('+p.pic+')"':"")+(p.attrs||"")+'>'+(k==="scrim"?'<span class="ts-panel__shade"></span>':"")+
+    return'<div class="'+compCls("panel",[k,p.anchor?"anchor":"",p.nested?"nested":"","light-"+panelLight(p)],p)+'"'+(k==="scrim"&&p.pic?' style="background-image:url('+p.pic+')"':"")+(p.attrs||"")+'>'+(k==="scrim"?'<span class="ts-panel__shade"></span>':"")+
       (p.bare?(p.html||"")+'</div>':'<div class="ts-panel__in">'+(p.lead?'<span class="ts-panel__lead">'+p.lead+'</span>':"")+(p.eyebrow?'<small class="ts-panel__eyebrow">'+esc(p.eyebrow)+'</small>':"")+(p.title?'<b class="ts-panel__title">'+esc(p.title)+'</b>':"")+(p.body?'<p class="ts-panel__body">'+esc(p.body)+'</p>':"")+(p.html||"")+'</div></div>')},
   kit:function(){var P=function(p){return compHtml("panel",p)};
     return kitRow("Glass and solid",'<div class="ts-kit__pic" style="background-image:url('+mediaSrc("media:paco_gallery_3")+')">'+P({kind:"glass",title:L(KIT_SURF.glassT),body:L(KIT_SURF.glassL)})+'</div>'+P({kind:"solid",title:L(KIT_SURF.solidT),body:L(KIT_SURF.solidL),html:'<div class="ts-panel__btns">'+compHtml("button",{label:L(KIT_BTN.open)})+compHtml("button",{label:L(KIT_BTN.save),kind:"tonal"})+'</div>'}),"col")+
@@ -66,7 +64,7 @@ var SHEET_STOPS=["peek","half","full"];
 componentDef("sheet",{name:"Sheet and grabber",family:"surfaces",cls:"ts-sheet",unity:"SheetView (host-free, in Components/; PoiCardSheetView uses it); SheetStopRule's stops",
   options:[fxPickOption("enter","enter_panel","Entrance"),{key:"grabber",label:"Grabber",values:["on","off"],labels:["On","Off"],def:"on",help:"The handle on the sheet's top (36 x 5 pt in a 48 pt target, call 15 E4); a tap moves it one stop. Off: the sheet moves by its own controls."},
     {key:"opensAt",label:"Opens at",values:["peek","half","full"],labels:["Peek","Half","Full"],def:"half",help:"The stop a sheet opens at: Peek (its title row), Half, Full (the scrim behind it)."},
-    compMaterialOption(["solid","glass"],"solid","What a sheet wears: Solid, the card's ground (the default), or Glass.")],
+    compMaterialOption(["solid","glass","balloon"],"solid","What a sheet wears: Solid, the card's ground (the default), or Glass.")],
   /* V7b: its states: its rows, loading (the skeleton), empty, error (Try again); drawn in a small screen each */
   wearsAlways:true,
   variants:{states:["normal","loading","empty","error"]},
@@ -118,7 +116,7 @@ componentDef("dialog",{name:"Dialog",family:"surfaces",cls:"ts-dialog",unity:"Di
     /* V7b, the chain: a panel picks configured components and a material */
     {key:"main",label:"Main button",source:"configured:button",def:"main",help:"The button its main action is drawn with (the last one: Keep going): one of 1.2.4's configured buttons (Primary by default). A Warning or Destructive dialog draws it in its own kind. + New… makes a named copy of the one picked and opens it in 1.2.4."},
     {key:"other",label:"Other button",source:"configured:button",def:"text",help:"The button its other action is drawn with (Stop, Cancel): one of 1.2.4's configured buttons (Text by default). + New… makes a named copy and opens it."},
-    compMaterialOption(["solid","glass"],"solid","What a dialog wears: Solid (the default) or Glass.")],
+    compMaterialOption(["solid","glass","balloon"],"solid","What a dialog wears: Solid (the default) or Glass.")],
   /* V7b: a dialog's kinds (Warning: a step that needs care; Destructive: it cannot be undone, its main button the danger fill) and its loading state (the main button's spinner) */
   wearsAlways:true,
   variants:{kinds:[["normal","Dialog","tonal"],["warning","Warning dialog","warning"],["destructive","Destructive dialog","destructive"]],states:["normal","loading"]},
@@ -141,17 +139,18 @@ on("kit.iconButton",function(arg){if(arg==="sheetx"){ui.kit.sheet="peek";return[
    lists them. Unity: ThemeAsset.surfaces (PROPOSED: a SurfaceStyle list; the USS generator writes .ts-mat-<key>) ----- */
 var MATERIALS=[
   {key:"glass",name:"Glass",cls:"ts-mat-glass",glass:true,tokens:["--ts-glass-tint","--ts-glass-opacity","--ts-glass-over","--ts-glass-over-ink","--ts-glass-over-edge","--ts-glass-volume","--ts-glass-drop","--ts-glass-over-shadow","--ts-app-glass-blur"],
-    parts:"--raised (the rim and the fitted lift: --lift-s, --lift-m, the large by default), --edge (a bordered piece's edge); --read is the one density (V7c). Its options (D.app.materials.glass, declared in opts): Volume, Cloud (its density between two values, still), Cloud drift",
+    parts:"--raised (the rim and the fitted lift: --lift-s, --lift-m, the large by default), --edge (a bordered piece's edge); --read is the one density (V7c). Its options (D.app.materials.glass, declared in opts): Volume, Cloud (its density between two values, still), Aurora (the guide's dark panels), Cloud drift",
     uses:"the action bar, the search, the pointers, the Mini, the AR panel, the card on the wall (one class: ts-mat-glass)",
     opts:[{key:"volume",label:"Volume",values:["on","off"],labels:["On","Off"],def:"on",help:"A thin light rim on top, a soft inner shadow and a deeper drop shadow, so a piece stands off the wall without a denser glass (V6 d2). Unity: 9-slice sprites (Import)."},
       {key:"cloud",label:"Cloud",values:["off","on"],labels:["Off","On"],def:"off",help:"The glass's density varies in soft, still patches between the two values below, so the camera reads as patches, not a picture behind a pane. Off by default. Unity: a UI Shader Graph material (Build, a spike)."},
       {key:"cloudLo",label:"Cloud from",slider:[0.5,1,0.01],def:0.88,when:["cloud","on"],help:"The cloud's thinnest density (linear). The words' contrast stands on it: keep it at the readability floor or above."},
       {key:"cloudHi",label:"Cloud to",slider:[0.5,1,0.01],def:0.98,when:["cloud","on"],help:"The cloud's densest patches (linear)."},
-      {key:"drift",label:"Cloud drift",values:["off","on"],labels:["Off","On"],def:"off",when:["cloud","on"],help:"The cloud slides slowly (about 10 px a second); still under Reduce Motion. Off by default."}],unity:"colour with alpha (Native, linear blend) + the rim; the lift a 9-slice sprite (Import); no blur behind a panel (V6)"},
+      {key:"drift",label:"Cloud drift",values:["off","on"],labels:["Off","On"],def:"off",when:["cloud","on"],help:"The cloud slides slowly (about 10 px a second); still under Reduce Motion. Off by default."},
+      {key:"aurora",label:"Aurora",values:["on","off"],labels:["On","Off"],def:"on",help:"In dark mode the guide's panels (its open panel, the Mini, the teleprompter) carry a slow coloured light drifting behind the words, its two lights capped so the words keep 7:1 (call 15 B27 / B28). Off: the panel alone. Never in light mode, where it would only tint; every other panel never takes it. Unity: a gradient sprite under the words (Import)."}],unity:"colour with alpha (Native, linear blend) + the rim; the lift a 9-slice sprite (Import); no blur behind a panel (V6)"},
   {key:"solid",name:"Solid",cls:"ts-panel--solid",tokens:["--ts-panel","--ts-hair","--ts-elevation-2"],uses:"sheets, the card, dialogs (the Panel's solid kind)",unity:"Native + a 9-slice shadow sprite"},
   {key:"ink",name:"Ink",cls:"ts-panel--ink",tokens:["--ts-system-bg","--ts-system-ink","--ts-system-ink-2"],uses:"app-state notices, tips (the Panel's ink kind)",unity:"Native"},
-  {key:"balloon",name:"Balloon",cls:"",tokens:["--ts-mat-balloon","--ts-mat-balloon-2","--ts-outline","--ts-outline-width","--ts-shadow-hard","--ts-lip-m","--ts-shine","--ts-wobble"],
-    uses:"the Balloons style's pieces (their drawn frames, solid and opaque), On tap's balloon body and its bunch (2.7)",
+  {key:"balloon",name:"Balloon",cls:"ts-mat-balloon",tokens:["--ts-mat-balloon","--ts-mat-balloon-2","--ts-outline","--ts-outline-width","--ts-shadow-hard","--ts-lip-m","--ts-shine","--ts-wobble"],
+    uses:"the Balloons style's pieces (their drawn frames, solid and opaque), On tap's balloon body and its bunch (2.7); a component's Material pick (ts-mat-balloon: the balloon's face, the line, the hard lip)",
     /* round V7d: its options (D.app.materials.balloon). Outline: the frames drawn from the tokens (components/frames.js) or W's hand-drawn
        pieces (frames.css); the fun touches, each on its own element where it fits (the card's tape: card/chrome.css; the place's sign post:
        world/wall-labels.css), their colours Paper's and Wood's */
@@ -170,6 +169,8 @@ function materialOf(key){var m=MATERIALS.filter(function(x){return x.key===key})
    Reduce Motion). + New material copies one: {base, name, its options}, read only until a style wears it (1.2.1 Tokens › Glass) ----- */
 D.app.materials={};MATERIALS.forEach(function(m){if(m.opts){var o=D.app.materials[m.key]={};m.opts.forEach(function(x){o[x.key]=x.def})}});
 // A material's options (a copy's own), or null for a material without options
+// The dark panels' light of one panel use: Aurora when the use takes it (p.lit) and Glass's Aurora is on, else none (its class ts-panel--light-*)
+function panelLight(p){return p&&p.lit&&(materialOpts("glass")||{}).aurora!=="off"?"aurora":"none"}
 function materialOpts(key){return D.app.materials[key]||null}
 // Every material: the registry's, then the copies
 function materialAll(){return MATERIALS.concat(Object.keys(D.app.materials).filter(function(k){return D.app.materials[k].base}).map(materialOf).filter(Boolean))}
@@ -177,8 +178,10 @@ function materialAll(){return MATERIALS.concat(Object.keys(D.app.materials).filt
 function materialGlassKeys(){return materialAll().filter(function(m){return m.glass}).map(function(m){return m.key})}
 // The styles that wear a material (a glass one only where the style draws glass)
 function materialWornBy(key){var m=materialOf(key);return themeStyles().filter(function(s){return themeStyleMaterial(s.key)===key&&(!m||!m.glass||themeGlassOwn(s.key,"light")!=null)})}
+// Whether the style the phone shows wears a material (V7d3: a domain asks the material, never the style: the Balloon's drawn plates and strings)
+function materialWornNow(key){return themeStyleMaterial(profileNow().style)===key}
 // A material option's value for the style the phone shows ("" when that style wears another material): the fun touches and the outline read it
-function materialOptNow(key,opt){var st=profileNow().style,o=themeStyleMaterial(st)===key&&materialOpts(key);return o?o[opt]:""}
+function materialOptNow(key,opt){var o=materialWornNow(key)&&materialOpts(key);return o?o[opt]:""}
 // A copy of a material (+ New material): its options copied, its own key from its name
 function materialCopy(from,name){var k=String(name).toLowerCase().replace(/[^a-z0-9]+/g,"")||"material",b=k,n=1;while(materialOf(k))k=b+(++n);
   D.app.materials[k]=Object.assign(JSON.parse(JSON.stringify(D.app.materials[from]||{})),{base:materialOf(from)&&materialOf(from).base||from,name:name});return k}

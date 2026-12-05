@@ -20,7 +20,7 @@ function cwShow(){var p=wtPlaceOfCard();if(!p)return false;ui.cw={place:p.id,poi
 function cwOff(){if(!ui.cw)return;ui.cw=null;var o=ph.querySelector(".cwall");if(o)o.remove()}
 /* the panel: the line to its place, the frame (the skin) and the card at its design size */
 function cwHtml(){return'<div class="cwall" role="region" aria-label="'+esc(L(D.poi.hero.title))+'"><svg class="wp-line" aria-hidden="true"><line class="wp-line__halo"/><line class="wp-line__core"/></svg>'+
-  '<div class="wpanel cw-tab" data-wp="card"><div class="cw-clip"><div class="cw-card" style="width:'+WP_DESIGN_W+'px;height:'+CW_DESIGN_H+'px">'+cwCardHtml()+'</div></div></div></div>'}
+  '<div class="wpanel cw-tab ts-mat-frame" data-wp="card"><div class="cw-clip ts-mat-frame__clip"><div class="cw-card" style="width:'+WP_DESIGN_W+'px;height:'+CW_DESIGN_H+'px">'+cwCardHtml()+'</div></div></div></div>'}
 function cwCardHtml(){CW_DRAWING=true;try{return cardScreen()}finally{CW_DRAWING=false}}
 /* its place: the wall panel's (size, spot, turn, the visitor's move), the card scaled into it, the line to the place; under an open control it hides */
 function cwPlace(el){if(!el||!ui.cw)return;var tab=el.querySelector(".wpanel"),card=el.querySelector(".cw-card"),k=wpScale(),r=wpPlace(ui.cw,WP_DESIGN_W*k,CW_DESIGN_H*k);

@@ -254,7 +254,7 @@ function tcpPieceHtml(p,plan){return'<span class="tcp-piece tcp-piece--'+(plan.b
 function tcpRow(p,plan,btns,over){return'<div class="tap-row tcp-row">'+btns.map(function(b,i){return tcpBtn(p,b,i,plan,{over:over})}).join("")+'</div>'}
 // The body: a Card of the kit (components/surfaces.js) with its picture, its words and, in the body, the row or Media's kinds inline
 function tcpBody(p,plan,btns,ent,cls,inner){var open=ui.tap&&ui.tap.media,inl=open&&plan.sub==="inline",bleed=plan.picture==="bleed",row=plan.place==="inbody"&&btns.length?tcpRow(p,plan,btns,bleed&&tcpRamp()==="deep"):"",
-    drawn=ph.classList.contains("ts-style-balloons")&&(plan.body==="plaque"||plan.body==="bubble"||plan.body==="card")&&!bleed;
+    drawn=materialWornNow("balloon")&&(plan.body==="plaque"||plan.body==="bubble"||plan.body==="card")&&!bleed;
   /* round L3c: a bleeding picture keeps its own rounded frame (the look's motif at its top cut the picture's own content) */
   return compHtml("card",{layout:"tag",kind:"solid",hook:"tcp-body tap-tagp"+(drawn?" ts-drawn":"")+(cls?" "+cls:""),attrs:' data-family="content" data-seed="1"'+(p.soon?' data-tapact="soon"':p.card?' data-tapact="card"':"")+' role="group" aria-label="'+esc(L(p.name))+'"',
     thumbHtml:inner?"":tcpPic(p,plan,ent),wordsHtml:inner||tcpWords(p,plan,ent,inl),actions:(inl?tcpSub(p,plan,btns):row)})}

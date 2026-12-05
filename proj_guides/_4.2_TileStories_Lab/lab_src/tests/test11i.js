@@ -189,11 +189,11 @@ function literals(text) {
     await R('stopTour();G.te.poi=svPoi();G.te.open="open";teDraw();""'); await W(400);
     const e = await J('var e=ph.querySelector(".tepanel");JSON.stringify({cls:e?(e.className.match(/ts-panel--light-\\w+/)||[""])[0]:"missing",before:e?getComputedStyle(e,"::before").content:"missing"})');
     await pf('mode', 'light'); return Object.assign(a, { other: e }) };
-  const gone = await J('JSON.stringify({gone:D.guide.darkPanels===undefined,def:COMPONENTS.panel.options[0].def})');
-  ok('[darkpanels] D.guide.darkPanels is gone; the panel\'s Dark panels\' light defaults to Aurora (the guide as before)', gone.gone && gone.def === 'aurora', gone);
+  const gone = await J('JSON.stringify({gone:D.guide.darkPanels===undefined,def:D.app.materials.glass.aurora})');
+  ok('[darkpanels] D.guide.darkPanels is gone; the panel\'s Dark panels\' light defaults to Aurora (the guide as before)', gone.gone && gone.def === 'on', gone);
   const d1 = await dpRead();
   ok('[darkpanels] in dark mode the guide\'s panel and teleprompter show Aurora, and the tour end\'s panel None', d1.dock === 'sk-aurora' && d1.tele === 'sk-aurora' && /gradient/.test(d1.glow) && /gradient/.test(d1.dockLight) && d1.other.cls === 'ts-panel--light-none' && d1.other.before === 'none', d1);
-  const optClick = async v => { await R('ui.tab="app";ui.level=1;ui.op={"ap:comp":true,"ap:c:panel":true};renderEditor();""'); await W(250); await tap(`#ed [data-set="@D.app.components.panel.light"][data-v="${v}"]`) };
+  const optClick = async v => { await R('ui.tab="app";ui.level=1;ui.op={"ap:mat":true};renderEditor();""'); await W(250); await tap(`#ed [data-set="@D.app.materials.glass.aurora"][data-v="${v === 'none' ? 'off' : 'on'}"]`) };
   await optClick('none'); const d2 = await dpRead();
   await optClick('aurora'); const d3 = await dpRead();
   ok('[darkpanels] a real click on 1.2\'s Dark panels\' light = None changes the guide\'s panels only (the panel alone, the old Ink glass); Aurora puts them back; the tour end stays None',

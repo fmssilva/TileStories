@@ -320,6 +320,8 @@ function scopeEmptyAll(){var out=[];SCOPE_FIELDS.forEach(function(f){if(SCOPE_WO
     scopeCells(p).forEach(function(c){if(c.empty)out.push({path:p,key:c.key,ctx:c.ctx})})})});return out}
 // A full table: the same value in every cell of the field, or v(options) per cell
 function scopeFull(path,v){var t={};scopeCombos(scopeDims(path)).forEach(function(c){t[scopeKey(path,c)]=typeof v==="function"?v(c):v});return t}
+// Every cell of a declared field filled with its declaration's own value per style (V7d3: a per-style default table, never asked at draw time)
+function scopeFullOwn(path){return scopeFull(path,function(c){return scopeOwn(path,c)})}
 // On load: every declared field still holding a plain value (the shipped defaults, an older config, a restored list) is expanded into
 // its cells, the value the phone showed for every combination (recorded as its shipped value), the stores of what shows become tags
 // first (scopeTagsMigrate); a table keyed by other dimensions (an

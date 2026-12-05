@@ -50,8 +50,7 @@
 .mn-flat{pointer-events:none}
 /* round L1b (the three families): the search is app chrome, a glass pill at the screen's edge, straight in every style (drawn = the story,
    straight = the app) */
-.mainc .mn-search .ts-panel.ts-panel,.ts-style-balloons .mainc .mn-search .ts-panel.ts-panel{border-image:none;border-radius:var(--ts-pill-radius)}
-.ts-style-balloons .mainc .mn-search .ts-panel.ts-panel{border-radius:calc(var(--ts-pill-radius) + var(--ts-outline-width));border:var(--ts-outline-width) solid var(--ts-outline);background:var(--ts-glass-over);box-shadow:var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard)}
+.mainc .mn-search .ts-panel.ts-panel{border-image:none;border-radius:var(--ts-pill-radius)}
 /* round L3d: the wall arrives after the first pages: its chrome by its parts, each from its own side, the bar last but Azu (tween: UiMotion
    Slide, Rise, Fade, Pop with a delay per part; Unity: USS transition-delay on the views' enter class). Cut under Reduce Motion */
 .ph.wall-enter .mn-top{animation:tsSlide var(--ts-duration-slow) var(--ts-ease) both}
@@ -65,5 +64,5 @@
 .ph.ts-fmt-phone-p .mainc .fd:not(.fd--open) [data-fdfilter][aria-pressed="false"]{display:none}
 /* round V1b: the field's own buttons (mic, filters) sit on its glass, no disc of their own; the pointers' chips on the light glass; Playful's
    Solid bar is its cream sticker over the camera (the same over-picture rule, both modes) */
+.mn-bar .ts-navbar.ts-navbar{border-radius:var(--ts-radius-l)}
 .mainc .fd-box .ts-ibtn .ts-ibtn__disc{background:var(--ts-clear);box-shadow:none;color:var(--ts-glass-over-ink)}
-.ts-style-balloons .mn-bar .ts-navbar.ts-navbar{--ts-ink:var(--ts-glass-over-ink);--ts-ink-2:var(--ts-glass-over-ink);border-image:none;border:var(--ts-outline-width) solid var(--ts-glass-over-edge);border-radius:var(--ts-radius-l);background:var(--ts-glass-over);color:var(--ts-glass-over-ink);box-shadow:var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-glass-over-shadow)}

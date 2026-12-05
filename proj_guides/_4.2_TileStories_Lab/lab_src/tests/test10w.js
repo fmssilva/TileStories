@@ -29,7 +29,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src', 'component
     console.log('MUTATION: a literal chip ground and button radius; the tile left off the kit page');
   }
   await R('ui.device="phone_p";DEVICES.phone_p.h=844;if(G.on)stopTour();closeOverlays();D.guidance.on=false;D.card.hints.on=false;LAB.previewBar=false;LAB.rowDemo=false;P.profile.lang="en";P.guide.mute=true;' +
-    'P.profile.motion="reduced";P.profile.text="m";ui.kit.toast=true;ui.kit.dialog=true;ui.kit.choice=1;ui.kit.result=false;D.app.components.panel.light="aurora";ui.kit.all=true;goScreen("kit",{reset:true});renderAll(false);""');
+    'P.profile.motion="reduced";P.profile.text="m";ui.kit.toast=true;ui.kit.dialog=true;ui.kit.choice=1;ui.kit.result=false;D.app.materials.glass.aurora="on";ui.kit.all=true;goScreen("kit",{reset:true});renderAll(false);""');
   await W(500);
   const ids = JSON.parse(await R('JSON.stringify(COMP_ORDER)'));
 

@@ -75,9 +75,9 @@ sectionDef("onboarding","lang",{name:"Language",line:"The app's language (and th
    and the text size just picked (the camera's demo's band: guidance/present.js gdCamDemoPick). Unity: a small EntryPreview element (an
    Image with a uv rect, one marker view, a label) on the theme's variables (Native) */
 function choosePreview(){var d=typeof gdCamDemoPick==="function"?gdCamDemoPick():null;if(!d)return"";var o=d.ms[1]||d.ms[0];
-  return'<div class="chs-pv" aria-hidden="true"><span class="chs-pv__pic" style="background-image:url('+startPicUrl()+');background-size:'+d.size+';background-position:'+d.pos+'"></span>'+
+  return'<div class="chs-pv ts-mat-solid--lip" aria-hidden="true"><span class="chs-pv__pic" style="background-image:url('+startPicUrl()+');background-size:'+d.size+';background-position:'+d.pos+'"></span>'+
     '<span class="gdpg-view__mk chs-pv__mk" data-cdmk="'+esc(o.m.id)+'" style="left:'+o.x.toFixed(1)+'%;top:'+o.y.toFixed(1)+'%"><canvas></canvas></span>'+
-    '<span class="chs-pv__card"><b class="chs-pv__t">'+esc(L(o.m.name))+'</b><span class="chs-pv__l">'+TXH("onb_sample_l")+'</span></span></div>'}
+    '<span class="chs-pv__card ts-mat-solid--lip-s"><b class="chs-pv__t">'+esc(L(o.m.name))+'</b><span class="chs-pv__l">'+TXH("onb_sample_l")+'</span></span></div>'}
 /* the page: its head (the look page: the welcome, its title and the preview; the visit page and one page: its title), its questions, the note on the last page; the guidance's layer adds the dots, Let's go and Skip */
 function chooseHtml(qs,pg){var look=pg==="look",last=pg!=="look";
   var head=look?'<small class="'+compCls("type",["eyebrow"])+'">'+TXH("onb_eyebrow")+'</small><b class="'+compCls("type",["display"])+'">'+TXH("onb_look_t")+'</b><span class="chs-lede '+compCls("type",["caption"])+'">'+TXH("onb_look_l")+'</span>'+choosePreview():

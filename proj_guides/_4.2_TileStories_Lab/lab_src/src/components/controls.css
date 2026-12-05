@@ -13,6 +13,8 @@
 .ts-seg--selected-thumb:not(.ts-seg--list) .ts-seg__item--on .ts-icon{display:none}
 /* the list of rows: one row a choice, the chosen one with its ✓ (Unity: the list component) */
 .ts-seg--list{flex-direction:column;gap:0;padding:0;border-radius:var(--ts-radius-m);background:var(--ts-clear)}
+/* Playful: a group drawn as a list of rows (G22) leaves the input frame for the list's own rows */
+.ts-style-balloons .ts-seg.ts-seg--list{border-image:none;border-width:0;box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-control-edge)}
 .ts-seg--list .ts-seg__item{justify-content:flex-start;min-height:var(--ts-touch-target);padding:var(--ts-space-2) var(--ts-space-3);border-radius:0;text-align:left;color:var(--ts-ink)}
 .ts-seg--list .ts-seg__item+.ts-seg__item{box-shadow:0 calc(-1 * var(--ts-line-width)) 0 var(--ts-hair)}
 .ts-seg--list .ts-seg__item:not(.ts-seg__item--on)::before{content:"";flex:none;width:var(--ts-icon-size)}

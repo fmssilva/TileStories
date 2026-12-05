@@ -11,6 +11,9 @@ fails the build, and the regions are counted per file, a count that only goes do
               it shows in review
   style_selectors  .ts-style-* selectors outside components/ (and the theme): a style's look lives in its components and materials
               (V7 block 12, the placement rule); each file's count only goes down
+  style_checks     a domain's script asking which style it is in (round V7d3: classList.contains("ts-style-..."), profileNow().style,
+              profileNow().theme compared, themeStyleOf()) outside components/, the theme and the scope's resolver (core/scope.js): a
+              domain uses a component, a material (materialWornNow) or a role token, and the style decides; each file's count only goes down
   domain_tokens    a domain's own token declared outside the theme (--ts-ontap-*, --ts-tap-*: a value a domain keeps to itself);
               a material or a role instead; each file's count only goes down
 The four literal kinds are 0 in every file: one of them anywhere fails the build (the json never holds them: nothing re-allows one).
@@ -47,6 +50,8 @@ COMMENT = re.compile(r'/\*.*?\*/', re.S)
 CURVE = re.compile(r'''cubic-bezier\(|\beasing\s*:\s*["'](?!cubic-bezier)''')
 # V7a's guard (the placement rule): a style selector outside components/, a domain token declared outside the theme
 STYLE_SEL = re.compile(r'\.ts-style-[a-z]+')
+STYLE_CHECK = re.compile(r'''classList\.contains\(\s*["']ts-style-|profileNow\(\)\.style\b|profileNow\(\)\.theme\s*[!=]==?|themeStyleOf\(''')
+STYLE_CHECK_FREE = ('core/scope.js',)
 DOMAIN_TOKEN = re.compile(r'--ts-(?:ontap|tap)-[a-z0-9-]+\s*:')
 SIZE = re.compile(r'font-size:\s*(?:calc\()?([0-9.]+)px|font:[^;{}"\'<>]*?\b([0-9.]+)px')
 
@@ -90,13 +95,14 @@ def count(errors=None):
             e = len(CURVE.findall(s))
             y = 0 if rel.startswith('components/') else len(STYLE_SEL.findall(s))
             k = len(DOMAIN_TOKEN.findall(s))
-            if c or t or d or e or r or y or k:
-                out[rel] = {'colours': c, 'small_type': t, 'durations': d, 'curves': e, 'regions': r, 'style_selectors': y, 'domain_tokens': k}
+            j = 0 if rel.startswith('components/') or rel in STYLE_CHECK_FREE or not f.endswith('.js') else len(STYLE_CHECK.findall(s))
+            if c or t or d or e or r or y or k or j:
+                out[rel] = {'colours': c, 'small_type': t, 'durations': d, 'curves': e, 'regions': r, 'style_selectors': y, 'domain_tokens': k, 'style_checks': j}
     return out
 
 
 LITERALS = ('colours', 'small_type', 'durations', 'curves')
-RATCHETED = ('regions', 'style_selectors', 'domain_tokens')
+RATCHETED = ('regions', 'style_selectors', 'domain_tokens', 'style_checks')
 KINDS = LITERALS + RATCHETED
 
 
@@ -140,9 +146,9 @@ def main():
             down.append('%s gone (was %s)' % (f, c))
     tot = lambda d, k: sum(v.get(k, 0) for v in d.values())
     bad = up or errors or lit
-    print('%s   theme ratchet: %d colour literals, %d phone sizes under 13 px, %d duration literals, %d easing curves (allowed 0 each) and %d marked regions in %d files (allowed %d), %d style selectors outside components/ (allowed %d), %d domain tokens outside the theme (allowed %d); %d literals, %d increases, %d counts to lower%s' % (
+    print('%s   theme ratchet: %d colour literals, %d phone sizes under 13 px, %d duration literals, %d easing curves (allowed 0 each) and %d marked regions in %d files (allowed %d), %d style selectors outside components/ (allowed %d), %d style checks in domain scripts (allowed %d), %d domain tokens outside the theme (allowed %d); %d literals, %d increases, %d counts to lower%s' % (
         'FAIL' if bad else 'ok', tot(now, 'colours'), tot(now, 'small_type'), tot(now, 'durations'), tot(now, 'curves'), tot(now, 'regions'), len(now),
-        tot(base, 'regions'), tot(now, 'style_selectors'), tot(base, 'style_selectors'), tot(now, 'domain_tokens'), tot(base, 'domain_tokens'), len(lit), len(up), len(down), ' (python tools/theme_ratchet.py --lower)' if down else ''))
+        tot(base, 'regions'), tot(now, 'style_selectors'), tot(base, 'style_selectors'), tot(now, 'style_checks'), tot(base, 'style_checks'), tot(now, 'domain_tokens'), tot(base, 'domain_tokens'), len(lit), len(up), len(down), ' (python tools/theme_ratchet.py --lower)' if down else ''))
     for x in lit:
         print('  literal: ' + x + ' (outside a region: a token, or a LAB ONLY / DATA region when it is the Lab\'s or art)')
     for u in up:

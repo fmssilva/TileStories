@@ -15,8 +15,8 @@
 //          (dark pixels: the worst under dark ink) and Premium light on a sunlit one: words 4.5:1, icons and large words 3:1.
 // [card]   the card's header in its order (X left, the Screen ‖ Wall toggle, ⌄ right); ⌄ minimises it: the Mini above the bar, the wall's
 //          top row and bar back, the guide talking on, its dock giving the slot; ⌃ opens it at Half; X closes it and stops the guide (its
-//          toast offers Continue); Wall: a tour moves to the wall at its step, a story becomes the card on the wall (Panel; Fan: a tap on a
-//          part behind brings it forward); Screen brings the card back. Round V1e: the toggle's icons onScreen ‖ onWall (the Mini's one alone,
+//          toast offers Continue); Wall: a tour moves to the wall at its step, a story becomes the card on the wall (round V7d3: the tablet, the card
+//          itself in the wall panel, no header on it, the Mini on the wall); the Mini's title brings the card back. Round V1e: the toggle's icons onScreen ‖ onWall (the Mini's one alone,
 //          the Tab bar's Wall the same onWall); the Mini shows Pause while the guide says a line outside a tour, Pause holds it, Play goes on.
 // [azu]    the console's v1b_azu_drag (a real pointer drag): Azu at the edge, kept after a redraw; Settings › The guide › Azu's place.
 // [rows]   each new Editor row changes the phone: Top buttons (AR off), Action bar › Form (tabs), Screen and wall toggle (hidden),
@@ -133,13 +133,16 @@ const MUT = !!process.env.MUTATE && process.env.MUTATE !== 'v1e', MUTE = process
   const order = await J('(function(){var q=function(s){var e=ph.querySelector(".scr > .ts-topbar--over-media "+s)||ph.querySelector(".ts-topbar--over-media "+s);return e?Math.round(e.getBoundingClientRect().left):null};return{x:q(\'[data-act="cardclose"]\'),t:q(".cw-tog"),m:q(\'[data-act="cardmin"]\'),gear:!!ph.querySelector(\'[data-act="cardsettings"]\')}})()');
   await R('startTour();""'); await W(900);
   await tap('#ph [data-act="cardmin"]'); await W(300);
+  await R('D.app.main.miniPlayer="above";miniPaint();""'); await W(300);   // round V7d3: the Mini's place Above the bar (the default replaces it: test16i)
   const mini = await J('({stop:ui.stop,on:G.on,mini:!!ph.querySelector(".cmini"),top:!!ph.querySelector(".mainc .mn-search"),bar:!!ph.querySelector(".mainc .mn-bar"),dock:(function(){var d=ph.querySelector(".gdock");return!d||getComputedStyle(d).display==="none"})(),' +
     'above:(function(){var m=ph.querySelector(".cmini"),n=ph.querySelector(".mn-bar .ts-navbar");return!!m&&!!n&&m.getBoundingClientRect().bottom<=n.getBoundingClientRect().top+1})()})');
-  await tap('#ph .cmini [data-cw="wall"]'); await W(600);
+  await tap('#ph .cmini [data-cmini="wall"]'); await W(600);
   const toWall = await J('({wt:!!ui.wt&&ui.wt.where,stop:ui.stop,on:G.on})');
   await R('if(ui.wt)wtToCard();""'); await W(500);
   const backCard = await J('({stop:ui.stop,where:ui.wt&&ui.wt.where})');
   await tap('#ph [data-act="cardclose"]'); await W(300);
+  // round V7d3: X with the guide talking asks first (V1f4, D.guide.stopUndo Ask first): its Stop stops and closes
+  if (await J('!!ph.querySelector(".gstopask [data-gstop=yes]")')) { await tap('#ph .gstopask [data-gstop="yes"]'); await W(300) }
   const closed = await J('({stop:ui.stop,on:G.on,toast:!!ph.querySelector(".gtcont,[data-gstop]")})');
   await R(base('phone_p') + 'pointOpen("painting");goScreen("main",{stop:"half"});renderPhone(false);""'); await W(400);
   await tap('#ph [data-act="cardmin"]'); await tap('#ph .cmini [data-cmini="open"]');
@@ -148,14 +151,12 @@ const MUT = !!process.env.MUTATE && process.env.MUTATE !== 'v1e', MUTE = process
   const ICON = k => 'uiIconInner("' + k + '")';
   const tg = await J('(function(){var s=function(q){var e=ph.querySelector(q);return e?e.querySelector("svg").innerHTML:null};return{head:s(\'.ts-topbar [data-cw="wall"]\')===' + ICON('onWall') + ',headScreen:s(\'.ts-topbar [data-cw="screen"]\')===' + ICON('onScreen') + '}})()');
   await tap('#ph .ts-topbar [data-cw="wall"]'); await W(400);
-  const cw = await J('({panel:!!ph.querySelector(".cwall .cw-b--front"),stop:ui.stop,title:(ph.querySelector(".cw-t")||{}).textContent})');
-  await R('D.guide.cwForm="fan";cwPaint();""'); await W(300);
-  const fan0 = await J('({parts:ph.querySelectorAll(".cwall .cw-b").length,front:ui.cw.front})');
-  await tap('#ph .cwall .cw-depth .cw-b'); const fan1 = await J('ui.cw.front');
-  await R('D.guide.cwForm="panel";cwPaint();""'); await tap('#ph .cwall [data-cw="screen"]'); await W(400);
+  // round V7d3: the tablet (V7f2): the card itself in the wall panel, no header and no buttons on it; the Mini's title brings it back
+  const cw = await J('({panel:!!ph.querySelector(".cwall .wpanel .cw-card"),btns:[].filter.call(ph.querySelectorAll(".cwall .wpanel .ts-topbar"),function(t){return t.getClientRects().length&&getComputedStyle(t).display!=="none"}).length,mini:!!ph.querySelector(".cmini"),stop:ui.stop})');
+  await tap('#ph .cmini [data-cmini="open"]'); await W(400);
   const back = await J('({stop:ui.stop,cw:!!ph.querySelector(".cwall")})');
   await R(base('phone_p') + 'pointOpen("painting");goScreen("main",{stop:"half"});renderPhone(false);""'); await W(400); await tap('#ph [data-act="cardmin"]'); await W(300);
-  const talk = { idle: await J('({pp:!!ph.querySelector(".cmini [data-g]"),cw:(function(){var e=ph.querySelector(\'.cmini [data-cw="wall"] svg\');return!!e&&e.innerHTML===' + ICON('onWall') + '})()})') };
+  const talk = { idle: await J('({pp:!!ph.querySelector(".cmini [data-g]"),cw:(function(){var e=ph.querySelector(\'.cmini [data-cmini="wall"] svg\');return!!e&&e.innerHTML===' + ICON('onWall') + '})()})') };
   await R('say("The palace stood here until the earthquake of 1755, when the river took most of it away.",function(){},function(){},{kind:"answer"});""'); await W(400);
   talk.on = await J('({pp:!!ph.querySelector(\'.cmini [data-g="pause"]\'),talks:voiceTalking()})');
   if (talk.on.pp) { await tap('#ph .cmini [data-g="pause"]'); await W(300) }
@@ -168,10 +169,11 @@ const MUT = !!process.env.MUTATE && process.env.MUTATE !== 'v1e', MUTE = process
   await R('D.app.main.bar.form=scopeFull("D.app.main.bar.form",function(c){return"dock"});renderPhone(false);""');
   ok('[card] round V1e: Screen ‖ Wall draws onScreen ‖ onWall (the Mini its onWall alone, the Tab bar\'s Wall onWall); the Mini shows Pause while the guide says a line outside a tour, Pause holds it (Play), Play goes on; none once it is said',
     tg.head && tg.headScreen && tg.tab && !talk.idle.pp && talk.idle.cw && talk.on.pp && talk.on.talks && talk.paused.paused && talk.paused.play && !talk.resumed.paused && talk.resumed.pp && !talk.after, { tg, talk });
-  ok('[card] the header X · Screen ‖ Wall · ⌄ (no gear); ⌄ the Mini above the bar with the top row and bar back, the guide on, its dock away; Wall moves the tour to the wall, ⌤ back; X closes and stops the guide (Continue offered); ⌃ opens at Half; a story to the wall (Fan: a tap brings a part forward); Screen back at Half',
+  ok('[card] the header X · Screen ‖ Wall · ⌄ (no gear); ⌄ the Mini above the bar with the top row and bar back, the guide on, its dock away; Wall moves the tour to the wall, ⌤ back; X closes and stops the guide (Continue offered); ⌃ opens at Half; a story to the wall (the tablet: the card in the wall panel, no header, the Mini); the Mini\'s title back at Half',
     order.x < order.t && order.t < order.m && !order.gear && mini.stop === 'peek' && mini.on && mini.mini && mini.top && mini.bar && mini.dock && mini.above && toWall.wt === 'wall' && toWall.stop === 'closed' && toWall.on &&
-    backCard.stop === 'half' && closed.stop === 'closed' && !closed.on && closed.toast && reopen === 'half' && cw.panel && cw.stop === 'closed' && fan0.parts >= 3 && fan1 !== fan0.front && back.stop === 'half' && !back.cw,
-    { order, mini, toWall, backCard, closed, reopen, cw, fan0, fan1, back });
+    backCard.stop === 'half' && closed.stop === 'closed' && !closed.on && closed.toast && reopen === 'half' && cw.panel && cw.btns === 0 && cw.mini && cw.stop === 'closed' && back.stop === 'half' && !back.cw,
+    { order, mini, toWall, backCard, closed, reopen, cw, back });
+  await R('D.app.main.miniPlayer="bar";""');
   tsec('card');
 
   // ---------- [azu] ----------

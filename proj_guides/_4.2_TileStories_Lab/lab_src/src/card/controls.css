@@ -12,8 +12,6 @@
 .vset .vswitch{display:flex;align-items:center;justify-content:space-between;gap:var(--ts-space-3);min-height:var(--ts-touch-target);font:400 var(--ts-size-body)/1.3 var(--ts-font-body)}
 /* the guide's section in Settings (its groups by the slot settingsSlot.guide: the segmented and the switch, as every group): its title */
 .vset .vguide>h3{margin:var(--ts-space-6) 0 0;padding-top:var(--ts-space-4);box-shadow:0 calc(-1 * var(--ts-line-width)) 0 var(--ts-hair)}
-/* Playful: a group drawn as a list of rows (G22) leaves the input frame for the list's own rows */
-.ts-style-balloons .ts-seg.ts-seg--list{border-image:none;border-width:0;box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-control-edge)}
 .secdiv{margin:0 0 4px}.secdiv .el-div{margin:0 var(--ts-card-gutter)}
 #ph.strips-whole .el-car .fr,#ph.strips-whole .hstrip > *{flex-basis:100%!important}
 
@@ -25,13 +23,9 @@
 .cw-tog__b{appearance:none;border:0;display:inline-flex;align-items:center;gap:var(--ts-space-1);min-height:var(--ts-touch-target);min-width:var(--ts-touch-target);
   padding:0 var(--ts-space-3);border-radius:var(--ts-pill-radius);background:var(--ts-clear);color:var(--ts-glass-over-ink);font:500 var(--ts-size-caption)/1 var(--ts-font-body);cursor:pointer;transition:background-color var(--ts-duration-fast) var(--ts-ease)}
 .cw-tog__b .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size)}
-.cw-tog__b--on{background:var(--ts-glass-read);color:var(--ts-glass-over-ink);font-weight:700;box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-glass-over-edge),0 var(--ts-space-1) var(--ts-space-2) var(--ts-glass-over-shadow)}
 .cw-tog:not(.cw-tog--icons){padding:calc(var(--ts-space-1) * .5)}
-.ts-style-balloons .cw-tog__b{font-weight:700}.ts-style-balloons .cw-tog__b--on{background:var(--ts-glass-over-ink);color:var(--ts-glass-over-on);box-shadow:none}
 /* the icons form: only a wrapper round one icon button (components/buttons.js), no glass of its own */
 .cw-tog.cw-tog--icons{background:var(--ts-clear);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-.ts-style-balloons .cw-tog{box-shadow:inset 0 0 0 var(--ts-outline-width) var(--ts-glass-over-edge),var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-glass-over-shadow)}
-.ts-style-balloons .cw-tog.cw-tog--icons{box-shadow:none}
 .ts-topbar--over-media .ts-topbar__mid{display:flex;justify-content:center}
 /* the card's header over the hero sits a step under the sheet's grabber (the toggle in the middle met its line) */
 .scr > .ts-topbar--over-media .ts-topbar__bar{translate:0 var(--ts-handle-height)}

@@ -12,11 +12,11 @@ function cardPinnedPair(){return compHtml("topBar",{lead:"close",trail:"down",su
    when the card's place is on the wall (Detail Card › 4.6 › Top Bar › Screen and wall toggle). icons: the Mini's, icons only. Unity: a
    SegmentedView of two IconButtonViews on the light glass. Round V1e: its icons onScreen ‖ onWall, each read alone (the Mini shows one) */
 function cardWhereHtml(now,icons){if(!D.card.ctl.top.where||typeof cwCan!=="function"||!(now==="wall"||cwCan()||typeof wtInCard==="function"&&wtInCard()))return"";var b=function(k,ic){var on=now===k;
-    return'<button type="button" class="cw-tog__b'+(on?" cw-tog__b--on":"")+'" data-cw="'+k+'" aria-pressed="'+on+'" aria-label="'+TXH("cw_"+k)+'">'+uiIcon(ic)+(icons?"":'<span>'+TXH("cw_"+k)+'</span>')+'</button>'};
+    return'<button type="button" class="cw-tog__b ts-mat-glass__item'+(on?" cw-tog__b--on ts-mat-glass__pick":"")+'" data-cw="'+k+'" aria-pressed="'+on+'" aria-label="'+TXH("cw_"+k)+'">'+uiIcon(ic)+(icons?"":'<span>'+TXH("cw_"+k)+'</span>')+'</button>'};
   /* icons (the Mini, the band): one button, the other place (room is short there; the full pair is on the header); round V1e: the same icon
      button as its neighbours (the Mini's X and ⌃: its disc was a wider pill off its glyph) */
   if(icons){var k=now==="wall"?"screen":"wall";return'<span class="cw-tog cw-tog--icons" role="group" aria-label="'+TXH("cw_group")+'">'+compHtml("iconButton",{icon:k==="screen"?"onScreen":"toWall",size:"s",aria:TXT("cw_"+k),attrs:' data-cw="'+k+'" aria-pressed="false"'})+'</span>'}
-  return'<span class="cw-tog" role="group" aria-label="'+TXH("cw_group")+'">'+b("screen","onScreen")+b("wall","toWall")+'</span>'}
+  return'<span class="cw-tog ts-mat-glass--outline" role="group" aria-label="'+TXH("cw_group")+'">'+b("screen","onScreen")+b("wall","toWall")+'</span>'}
 function topBand(){var b=document.getElementById("topband");if(!b){b=document.createElement("div");b.id="topband";ph.appendChild(b)}
   var show=ui.view==="main"&&ui.stop==="full"&&scr.scrollTop>230;b.style.display=show?"":"none";
   b.innerHTML=compHtml("topBar",{lead:"close",trail:"down",pre:cardWhereHtml("screen",true),form:"compact",title:D.card.ctl.top.title?L(D.poi.hero.title):"",surface:pv("D.card.cardCfg.topBand"),act:CARD_TOP_ACT,aria:cardTopAria()});emit("topBand.after")}

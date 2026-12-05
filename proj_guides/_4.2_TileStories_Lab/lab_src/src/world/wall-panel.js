@@ -38,13 +38,14 @@ function wpObstacles(p){var g=camGeom(),pl=D.wall.plane,r=(parseFloat(themeVar("
 /* the nearest point of a box to a point */
 function wpNear(b,x,y){return{x:Math.max(b.x,Math.min(b.x+b.w,x)),y:Math.max(b.y,Math.min(b.y+b.h,y))}}
 /* the one solver (Unity WorldSpotRule, from OnTapSpotRule): w, h the panel's px; o its look (place: auto / above / below; gap); maxPx the line's reach;
-   extra: boxes of its own parts it keeps clear of (the composer's arc round the marker).
+   extra: boxes of its own parts it keeps clear of (the composer's arc round the marker), or a callback (box, side) giving one candidate's
+   own obstacles (the tour balloon: Azu's feet, round V7d3).
    For each side (right, left, above, below and the four corners; a look's Tag place keeps it above or below) and each slide along it (12 px steps, the middle first), the
    nearest offset whose box is clear of every obstacle and inside the band (its corners on the screen as the phone holds it); among the
    sides' first fits, the one with the most free wall round it wins, a shorter line next, the side shown before kept while it fits. None
    within maxPx: null (the docked card) */
 var WP_SIDES=[["r",1,0],["l",-1,0],["t",0,-1],["b",0,1],["tr",1,-1],["tl",-1,-1],["br",1,1],["bl",-1,1]];
-function wpSpotSolve(p,w,h,o,maxPx,prev,extra){var g=camGeom(),pl=D.wall.plane,A={x:g.ox+p.pos.x/pl.w*g.dw,y:g.oy+p.pos.y/pl.h*g.dh},obs=wpObstacles(p).concat(extra||[]),band=worldBand(),ins=+o.inset||0,gap=parseFloat(themeVar("--ts-space-2"))||8,
+function wpSpotSolve(p,w,h,o,maxPx,prev,extra){var g=camGeom(),pl=D.wall.plane,A={x:g.ox+p.pos.x/pl.w*g.dw,y:g.oy+p.pos.y/pl.h*g.dh},obs=wpObstacles(p).concat(Array.isArray(extra)?extra:[]),xf=typeof extra==="function"?extra:null,band=worldBand(),ins=+o.inset||0,gap=parseFloat(themeVar("--ts-space-2"))||8,
     W=ph.offsetWidth,H=ph.offsetHeight,flat=camFlat(),step=6,best=null,d0=Math.max(gap,+o.gap||0);
   if(ins)band={x0:band.x0+ins,y0:band.y0+ins,x1:band.x1-ins,y1:band.y1-ins};
   var inBand=function(b){if(flat)return b.x>=band.x0&&b.x+b.w<=band.x1&&b.y>=band.y0&&b.y+b.h<=band.y1;
@@ -58,7 +59,7 @@ function wpSpotSolve(p,w,h,o,maxPx,prev,extra){var g=camGeom(),pl=D.wall.plane,A
       if(sd[2]===0){b.x=sd[1]>0?A.x+d:A.x-d-w;b.y=A.y-h/2+sl}else if(sd[1]===0){b.y=sd[2]>0?A.y+d:A.y-d-h;b.x=A.x-w/2+sl}
       else{var q=d*Math.SQRT1_2;b.x=sd[1]>0?A.x+q:A.x-q-w;b.y=sd[2]>0?A.y+q:A.y-q-h}
       var E=wpNear(b,A.x,A.y),len=Math.hypot(E.x-A.x,E.y-A.y);if(len>maxPx)continue;
-      if(obs.some(function(r){return lbHit(b,r,gap)}))continue;if(!inBand(b))continue;
+      if(obs.some(function(r){return lbHit(b,r,gap)}))continue;if(xf&&xf(b,k).some(function(r){return lbHit(b,r,gap)}))continue;if(!inBand(b))continue;
       if(o.near){var dn=Math.hypot(b.x-o.near.x,b.y-o.near.y);if(dn<nd){nd=dn;fit={b:b,E:E,len:len,side:k}}}else fit={b:b,E:E,len:len,side:k}}
     if(!fit)return;var sc=free(fit.b)-fit.len*0.25+(k===prev?40:0);if(!best||sc>best.sc)best=Object.assign(fit,{sc:sc})});
   return best?Object.assign(best,{A:A}):null}
@@ -117,6 +118,13 @@ function wpAnchorId(){return typeof cwOn==="function"&&cwOn()?ui.cw.place:ui.tap
 on("world.anchorOf",function(id){if(id===wpAnchorId())return true});
 on("world.placeMarker",function(p){if(!worldGivesWay("marker","panel")||p.id===wpAnchorId()||!(typeof cwOn==="function"&&cwOn()))return;var b=wpOpenBox();if(!b)return;
   var P=worldToScreen(p.pos.x,p.pos.y),r=Math.max(22,(parseFloat(themeVar("--ts-touch-target"))||44)/2);if(P.x+r>b.l&&P.x-r<b.l+b.w&&P.y+r>b.t&&P.y-r<b.t+b.h)return"hide"});
-/* the names keep off it (a hard box: labelsPlace hides a name with no free spot) */
-on("world.labelChrome",function(v,e){if(!worldGivesWay("label","panel")||!(typeof cwOn==="function"&&cwOn()))return v;var b=wpOpenBox();if(!b)return v;var g=6;
-  return v.concat([{id:"panel",hard:true,box:{x:(b.l-g-e.g.ox)/e.sc,y:(b.t-g-e.g.oy)/e.sc,w:(b.w+2*g)/e.sc,h:(b.h+2*g)/e.sc}}])});
+/* round V7d3: the open panel's line (its anchor A to its end E on the frame, phone px), or null: the pieces over the wall give way to it too */
+function wpOpenLine(){var r=typeof cwOn==="function"&&cwOn()&&ui.cw&&ui.cw.at;return r&&r.A&&r.E&&ph.querySelector(".cwall .wpanel:not(.wp--under)")?{A:r.A,E:r.E}:null}
+/* does a segment L {A, E} cross a box {l, t, w, h} grown by g px (the slab test: the segment clipped by the box's four sides) */
+function wpSegHits(L,b,g){var x0=b.l-g,y0=b.t-g,x1=b.l+b.w+g,y1=b.t+b.h+g,dx=L.E.x-L.A.x,dy=L.E.y-L.A.y,t0=0,t1=1;
+  return[[-dx,L.A.x-x0],[dx,x1-L.A.x],[-dy,L.A.y-y0],[dy,y1-L.A.y]].every(function(q){if(q[0]===0)return q[1]>=0;var t=q[1]/q[0];if(q[0]<0){if(t>t1)return false;if(t>t0)t0=t}else{if(t<t0)return false;if(t<t1)t1=t}return true})}
+/* the names keep off it and off its line (hard boxes: labelsPlace moves a name to a free spot, or hides one with none); the line as small
+   boxes every 16 px along it */
+on("world.labelChrome",function(v,e){if(!worldGivesWay("label","panel")||!(typeof cwOn==="function"&&cwOn()))return v;var b=wpOpenBox();if(!b)return v;var g=6,L=wpOpenLine(),out=[{id:"panel",hard:true,box:{x:(b.l-g-e.g.ox)/e.sc,y:(b.t-g-e.g.oy)/e.sc,w:(b.w+2*g)/e.sc,h:(b.h+2*g)/e.sc}}];
+  if(L){var n=Math.max(1,Math.ceil(Math.hypot(L.E.x-L.A.x,L.E.y-L.A.y)/16)),r=8;for(var i=1;i<n;i++){var x=L.A.x+(L.E.x-L.A.x)*i/n,y=L.A.y+(L.E.y-L.A.y)*i/n;out.push({id:"panel-line",hard:true,box:{x:(x-r-e.g.ox)/e.sc,y:(y-r-e.g.oy)/e.sc,w:2*r/e.sc,h:2*r/e.sc}})}}
+  return v.concat(out)});

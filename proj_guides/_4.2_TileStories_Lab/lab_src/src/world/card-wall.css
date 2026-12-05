@@ -14,13 +14,6 @@
 .cw-card .hero{margin:0;border-radius:0}
 /* the sentence the guide says, when the step reads the block's own words */
 mark.cw-lit{background:color-mix(in srgb,var(--ts-accent) 22%,var(--ts-clear));color:var(--ts-ink);border-bottom:var(--ts-line-width) solid var(--ts-accent);border-radius:var(--ts-radius-xs);padding:0 var(--ts-line-width)}
-/* Premium: the dense glass edge (the read glass), its rim, light on the top edge, the shadow fitted to the piece */
-.cw-tab{padding:var(--ts-space-1);border-radius:calc(var(--ts-radius-m) + var(--ts-space-1));background:var(--ts-glass-read);
-  box-shadow:inset 0 var(--ts-line-width) 0 var(--ts-glass-over-edge),0 0 0 var(--ts-line-width) var(--ts-glass-over-edge),0 var(--ts-space-2) var(--ts-space-5) var(--ts-glass-over-shadow)}
-.cw-tab > .cw-clip{inset:var(--ts-space-1)}
-/* Playful: the hand-drawn Balloon frame, the tape, a slight tilt */
-.ts-style-balloons .cw-tab{padding:var(--ts-space-2);border-radius:0;background:var(--ts-clear);box-shadow:none;border:var(--ts-space-2) solid var(--ts-clear);border-image:var(--kb-panel-up);rotate:-2deg}
-.ts-style-balloons .cw-tab > .cw-clip{inset:0;border-radius:var(--ts-radius-s)}
 .ts-touch-tape .cw-tab::before{content:"";position:absolute;z-index:1;left:calc(var(--ts-space-4) * -1);top:calc(var(--ts-space-2) * -1);width:calc(var(--ts-touch-target) * 1.4);height:var(--ts-space-5);rotate:-28deg;background:var(--ts-mat-paper-tape)}
 .ph.ts-motion-reduced .cw-tab{animation:tsFade var(--ts-duration) linear both}
 /* a story's row the guide tells, under the Story block's opening (the card's body type) */

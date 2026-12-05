@@ -41,7 +41,7 @@ componentDef("list",{name:"List and row",family:"lists",cls:"ts-list",parts:["ts
 
 /* ----- Tile: the compact card (Nearby, the timeline's and Related's cards in P6) ----- */
 componentDef("tile",{name:"Tile",family:"lists",cls:"ts-tile",unity:"TileView (new): card-related cards and card-timeline events (P6)",
-  options:[compMaterialOption(["solid","glass"],"solid","What every tile wears: Solid, the card's surface (the default); Glass, the app glass, for tiles over the camera.")],
+  options:[compMaterialOption(["solid","glass","balloon"],"solid","What every tile wears: Solid, the card's surface (the default); Glass, the app glass, for tiles over the camera.")],
   props:[["thumb","its picture"],["name","its title"],["line","one line under it"]],
   // p: {pic, name, line}
   // the Card's tile layout (components/surfaces.js, round L2): its thumb, title and line under the Tile's own part names

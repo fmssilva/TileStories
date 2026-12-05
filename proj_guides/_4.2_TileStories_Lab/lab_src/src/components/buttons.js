@@ -21,7 +21,7 @@ componentDef("button",{name:"Button",family:"buttons",cls:"ts-btn",unity:"Button
   options:[{key:"shape",label:"Shape",values:["pill","rounded"],labels:["Pill","Rounded"],def:"pill",
     help:"The corners of every button. Pill: half the height (Unity's --ts-pill-radius 24). Rounded: the theme's medium radius, which follows the wall's Roundness. Playful draws its own frame either way."},COMP_LIP,
     fxPickOption("press","press","Press motion"),fxPickOption("pressSound","tap_sound","Press sound"),fxPickOption("pressHaptic","press_haptic","Press haptic"),fxPickOption("enter","enter_content","Entrance"),
-    compMaterialOption(["glass","solid"],{glass:"glass",balloons:"solid"},"What a Secondary, Quiet, Outline or Text button wears in the app chrome (over the camera): Glass, the light glass of every piece over the camera; Solid, the action buttons' opaque ground. Primary, Success, Warning and Destructive keep their fill there."),
+    compMaterialOption(["glass","solid","balloon"],{glass:"glass",balloons:"solid"},"What a Secondary, Quiet, Outline or Text button wears in the app chrome (over the camera): Glass, the light glass of every piece over the camera; Solid, the action buttons' opaque ground. Primary, Success, Warning and Destructive keep their fill there."),
     {key:"type",label:"Label type",source:"type",roles:["label","chip","caption"],def:"label",
      help:"The type role of a medium button's words, from 1.2.3 Type: Label (16 bold, the default), Chip (15) or Caption (14). Small and large buttons keep their size's. + New… opens Type."}],
   /* V7b: the kinds (their names in the Editor; the keys are Unity's classes), the states, the contexts; a filled kind keeps its fill in the chrome */
@@ -57,7 +57,7 @@ function statusDotHtml(st){return'<i class="ts-ibtn__dot ts-ibtn__dot--'+st+'" a
 /* ----- Icon button: a disc in a 48 pt target; S 36 (the card's --ts-chrome-disc), M 44, L 52 (call 15 D1-D3) ----- */
 componentDef("iconButton",{name:"Icon button",family:"buttons",cls:"ts-ibtn",unity:"IconButtonView (new): the card's discs (close, settings, menu), the page bar's back, the blocks' Play",
   options:[{key:"shape",label:"Shape",values:["circle","rounded"],labels:["Circle","Rounded square"],def:"circle",help:"The disc of every icon button. Rounded square: the theme's medium radius."},
-    compMaterialOption(["glass","solid"],{glass:"glass",balloons:"solid"},"The disc of a Secondary icon button in the app chrome (its uses over the camera: the default). Glass: the app glass (blurred, or a dense tint with Glass Solid). Solid: the action button's opaque ground. A style may pick its own (Balloons: Solid)."),COMP_LIP],
+    compMaterialOption(["glass","solid","balloon"],{glass:"glass",balloons:"solid"},"The disc of a Secondary icon button in the app chrome (its uses over the camera: the default). Glass: the app glass (blurred, or a dense tint with Glass Solid). Solid: the action button's opaque ground. A style may pick its own (Balloons: Solid)."),COMP_LIP],
   /* V7b: an icon button has no words, so no Text kind (Quiet is its words-free form); its uses sit in the chrome unless they say content */
   variants:{kinds:[["main","Primary","main"],["glass","Secondary","tonal"],["plain","Quiet","soft"],["outline","Outline","outline"],["text","Text","text"],["positive","Success","positive"],["warning","Warning","warning"],["destructive","Destructive","destructive"]],
     states:["normal","pressed","selected","disabled","focus","loading"],contexts:["chrome","content"],

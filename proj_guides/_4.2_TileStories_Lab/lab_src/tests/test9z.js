@@ -53,7 +53,7 @@ const url = labUrl('#probe');
     D.card.hints.on=false;LAB.previewBar=false;P.profile.lang="${(o && o.lang) || 'en'}";P.guide.mute=true;P.introSeen=true;P.profile.motion="${(o && o.reduce)?"reduced":"phone"}";P.profile.mode="${(!!(o && o.dark)) ? 'dark' : 'phone'}";D.app.theme.mode="${o && o.dark ? 'dark' : 'light'}";
     D.guide.voice.set="device";D.guide.panel="dock";D.guide.dockStart="mini";D.guide.miniCtl="pause";D.guide.captions=true;D.guide.pWords="prompter";D.guide.look="ink";D.guide.voice.speed=1;P.guide.speed=null;
     D.guide.music=false;P.guide.music=null;LAB.rowDemo=false;LAB.gdSR=false;D.guide.mascot=true;D.guide.hl="comet";D.guide.trail=6;D.guide.glide=true;D.guide.highlight=true;
-    D.guide.tourWords="${(o && o.words) || 'tele'}";D.guide.teleH=184;D.app.components.panel.light="${(o && o.skin) === 'dark' ? 'none' : 'aurora'}";D.guide.bubbleOut="beside";D.guide.ask="search";sampleFn=null;D.guide.voice.answers.spoken=false;
+    D.guide.tourWords="${(o && o.words) || 'tele'}";D.guide.teleH=184;D.app.materials.glass.aurora="${(o && o.skin) === 'dark' ? 'off' : 'on'}";D.guide.bubbleOut="beside";D.guide.ask="search";sampleFn=null;D.guide.voice.answers.spoken=false;
     D.guidance.on=true;D.guidance.kinds.forEach(function(k){k.on=false});G.gd.manual=true;G.gd.demo=false;gdChip(null);ui.view="main";ui.stop="full";renderAll(false);""`;
   const tourAt = (id, h) => R(`startTour({id:"${id}"});ui.dockH="${h}";renderGuide();""`);
   const HLP = '(function(){var o={};ph.querySelectorAll("[data-hlp]").forEach(function(e){o[e.dataset.hlp]=(o[e.dataset.hlp]||0)+1});return JSON.stringify(o)})()';
@@ -232,7 +232,7 @@ const url = labUrl('#probe');
   await pick('A tip\'s bubble', 'Above the mascot'); ed.boDemo = await demo('A tip\'s bubble'); ed.boSeen = await R('var b=ph.querySelector(".gdbub");b?b.dataset.tail:""');
   ok('[editor] Speech on screen holds the highlighter\'s rows and the new ones; each changes what the visitor sees (the bubble instead of the strip, the strip again, its height 150 px, the tip\'s bubble above the mascot) and its ▸ plays it',
     ed.rows.every(Boolean) && ed.bub === 'bubble' && /found/.test(ed.bubDemo) && ed.bubSeen[1] === false && /found/.test(ed.teleDemo) && ed.teleSeen && /found/.test(ed.hDemo) && Math.abs(ed.hSeen - 150) <= 1 && ed.skRef === '1.2|ap:c:panel' && /found/.test(ed.boDemo) && ed.boSeen === 'down', ed);
-  await R('D.guide.teleH=184;D.app.components.panel.light="aurora";D.guide.bubbleOut="beside";D.guide.tourWords="tele";if(G.on)stopTour();gdStop("test");""');
+  await R('D.guide.teleH=184;D.app.materials.glass.aurora="on";D.guide.bubbleOut="beside";D.guide.tourWords="tele";if(G.on)stopTour();gdStop("test");""');
   tsec('editor');
 
   ok('No page errors', errs.length === 0, errs.slice(0, 5));

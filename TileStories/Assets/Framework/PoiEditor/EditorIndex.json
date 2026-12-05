@@ -1951,18 +1951,6 @@
          "cell": "style-mode"
         },
         {
-         "id": "app.design-system.looks.focus-ring",
-         "name": "Focus ring",
-         "kind": "row",
-         "status": "decided",
-         "data": "D.app.theme.focus",
-         "part": "ap:look",
-         "help": "Accent · Halo: the ring every focusable part shows. A design cell (Theme · Mode).",
-         "block": "M2.0",
-         "source": "ThemeTable.Knob",
-         "cell": "style-mode"
-        },
-        {
          "id": "app.design-system.looks.shadows",
          "name": "Shadows",
          "kind": "row",
@@ -2349,7 +2337,7 @@
          "addInPlace": "+ New… opens Materials (a new material from V7c)",
          "cell": "style-mode",
          "default": "Glass (Balloons: Solid; Sheet, Dialog, Tile: Solid)",
-         "help": "In each component that sits over the camera (button, icon button, field, sheet, dialog, tile): the material it wears in the app chrome, a dropdown of 1.2.10's materials; one it cannot wear yet greyed with the reason (V7d)."
+         "help": "In each component that sits over the camera (button, icon button, field, sheet, dialog, tile): the material it wears in the app chrome, a dropdown of 1.2.10's materials (Glass, Solid, Balloon: the balloon's face, the line and the hard lip, round V7d3); one it cannot wear yet greyed with the reason (V7d)."
         },
         {
          "id": "app.design-system.ui-components.label-type",
@@ -2501,7 +2489,7 @@
        "sub": "the style's default per role from the library: 9 motions, 3 sounds, 2 haptics",
        "help": "What every component, panel and template of the style plays unless it names its own effect (V7e).",
        "block": "M2.1",
-       "shown": "built",
+       "shown": "planned",
        "unity": "ThemeAsset.styles and ThemeAsset.surfaces (PROPOSED, V7 block 13)",
        "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
        "lab": {
@@ -2533,18 +2521,6 @@
          "default": "Glass: rise, grow, rise, exit_fade, dim_shrink, shine, zoom_preview, swipe, parallax, tick, open, found, selection, success; Balloons: bounce_in, bounce_anchor, side, shrink_away, lip_down, wiggle, pop_page, card_deck, parallax_soft, pop, boop, reward, light, reward",
          "help": "One line per role (Content enters, A panel enters, A list enters, Something leaves, A press, Attention, A page opens, A carousel turns, Parallax, Tap sound, Open sound, Success sound, Press haptic, Success haptic): the style's preset from the library.",
          "unity": "ThemeAsset.styles[i].effects (EffectRoleRule)"
-        },
-        {
-         "id": "app.design-system.looks.motion-level",
-         "name": "Motion level",
-         "kind": "row",
-         "status": "decided",
-         "data": "D.app.theme.motion",
-         "part": "ap:fxdef",
-         "help": "Follow · Calm · Reduced: the motion forms and duration sets. A design cell (Theme · Mode).",
-         "block": "M2.0",
-         "source": "ThemeTable.Knob",
-         "cell": "style-mode"
         }
        ]
       },
@@ -2752,6 +2728,29 @@
           {
            "key": "on",
            "name": "On"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.materials.glass-aurora",
+         "name": "Aurora",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.materials.glass.aurora",
+         "part": "ap:mat",
+         "block": "M2.1",
+         "mark": "new (round V7d3)",
+         "help": "On (the default) · Off: in dark mode the guide's panels (its open panel, the Mini, the teleprompter) carry a slow coloured light behind the words, capped so the words keep 7:1; never in light mode, never on another panel. Was the Panel's Dark panels' light (1.2.7). Unity: a gradient sprite (Import).",
+         "field": "app.design:material.aurora",
+         "cell": "none",
+         "options": [
+          {
+           "key": "on",
+           "name": "On"
+          },
+          {
+           "key": "off",
+           "name": "Off"
           }
          ]
         },
@@ -5189,6 +5188,14 @@
      },
      "parts": [
       {
+       "id": "pol:access",
+       "name": "Accessibility and motion",
+       "status": "decided",
+       "lab": [
+        "pol:access"
+       ]
+      },
+      {
        "id": "pol:fxmasters",
        "name": "Sound and vibration",
        "status": "decided",
@@ -5248,6 +5255,30 @@
       }
      ],
      "rows": [
+      {
+       "id": "app.design-system.looks.focus-ring",
+       "name": "Focus ring",
+       "kind": "row",
+       "status": "decided",
+       "data": "D.app.theme.focus",
+       "part": "pol:access",
+       "help": "Accent · Halo: the ring every focusable part shows. A design cell (Theme · Mode). On 1.5 Policy with the app's other switches (round V7d3).",
+       "block": "M2.0",
+       "source": "ThemeTable.Knob",
+       "cell": "style-mode"
+      },
+      {
+       "id": "app.design-system.looks.motion-level",
+       "name": "Motion level",
+       "kind": "row",
+       "status": "decided",
+       "data": "D.app.theme.motion",
+       "part": "pol:access",
+       "help": "Follow · Calm · Reduced: the motion forms and duration sets. A design cell (Theme · Mode). On 1.5 Policy with the app's other switches (round V7d3).",
+       "block": "M2.0",
+       "source": "ThemeTable.Knob",
+       "cell": "style-mode"
+      },
       {
        "id": "app.sound-and-haptics.haptics-on",
        "name": "Haptics",
@@ -16071,6 +16102,22 @@
    "fromId": "global.on-tap.line-at-most",
    "id": "global.orientation-lod-zoom-displacement.world.wall-panel",
    "proposal": "V7f2"
+  },
+  {
+   "what": "Focus ring",
+   "from": "1.2.1",
+   "to": "1.5",
+   "fromId": "app.design-system.looks.focus-ring",
+   "id": "app.design-system.looks.focus-ring",
+   "proposal": "V7d3"
+  },
+  {
+   "what": "Motion level",
+   "from": "1.2.9",
+   "to": "1.5",
+   "fromId": "app.design-system.looks.motion-level",
+   "id": "app.design-system.looks.motion-level",
+   "proposal": "V7d3"
   }
  ],
  "labTodos": [
@@ -16678,16 +16725,16 @@
  "counts": {
   "tabs": 10,
   "nodes": 103,
-  "rows": 773,
+  "rows": 774,
   "rowsAddedFromLog": 96,
-  "decided": 669,
+  "decided": 670,
   "unityOnly": 38,
   "later": 66,
   "itemLists": 16,
   "shown": {
-   "built": 22,
+   "built": 21,
    "built (part)": 25,
-   "planned": 47,
+   "planned": 48,
    "later": 6,
    "LAB": 3
   },

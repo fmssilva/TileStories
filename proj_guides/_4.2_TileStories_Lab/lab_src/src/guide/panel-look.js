@@ -15,10 +15,10 @@
 /* The mode decides the panels (the one dark mode, merge P1b.1): Light glass in light mode; in dark mode the panel component's Dark panels'
    light (App › 1.2 › Components › Panel, call 28 G36: one option, the guide's panels the uses that take it): Aurora (the default) or None
    (the panel alone, the old Ink glass). No panel has a light / dark setting of its own; Guide › 7.2 shows a reference to the option. */
-function pSkin(){return themeMode()!=="dark"?"light":compOptFor("panel","light",{lit:true})==="aurora"?"aurora":"dark"}
+function pSkin(){return themeMode()!=="dark"?"light":panelLight({lit:true})==="aurora"?"aurora":"dark"}
 on("dock.cls",function(c){return c+" sk-"+pSkin()});
 on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
-  addRows(d,"s7cap",edRefRow("The panels in dark mode","@D.app.components.panel.light","1.2.7","ap:c:panel"));
+  addRows(d,"s7cap",edRefRow("The panels in dark mode","@D.app.materials.glass.aurora","1.2.10","ap:mat"));
   return d.innerHTML});
 /* the phone's signature (the self-test): the dock's surface as the visitor sees it in dark mode, where the option dresses it */
 on("modelSig.sig",function(h){return sigWant(/D\.app\.components\.panel\.light/)?h+'#skin:'+compOptFor("panel","light",{lit:true}):h});

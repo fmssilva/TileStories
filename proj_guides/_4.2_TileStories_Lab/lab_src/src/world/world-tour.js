@@ -131,33 +131,22 @@ function wtLookChanged(was,st){var w=ui.wt;emit("wt.look",st,was);
   if(st==="away"&&guideSetting("mascot")!==false)gesturePlay("edge",{why:"the place is out of view"});
   if(lookAwayTied(st)&&w.held&&G.on){w.held=false;G.waiting=false;tourNextLater(400)}
   w.key=""}
-/* the balloon's rest point beside the place, on its free side: the labels solver's candidates in phone px (the place's marker and a
-   model standing there are obstacles), turned into the wall's units so it stays on the wall */
-/* call 110 b-c: the balloon close to its place, on its free side. The candidates (the labels solver's order: right, left, the four
-   corners, above, below) stand a string's gap (WT_GAP) from the place's box (its marker, a model standing there); each costs what it
-   covers (another place's label or marker, the place's own name, Azu standing at the box's foot on that side: the balloon and Azu read
-   together, never on each other) and how far the screen's band pushed it; the cheapest wins. Unity: TourBalloon's placement over the
-   MarkerOverlapResolver's boxes */
+/* call 110 b-c, round V7d3: the balloon close to its place, on its free side, placed by the one solver (world/wall-panel.js wpSpotSolve:
+   a string's gap (WT_GAP) off its place, clear of the place's box, the other markers, the models and the controls, inside the free band).
+   Azu's feet are the balloon's extra obstacles, one candidate at a time (wtAzuObstacles): the balloon and Azu read together, never on
+   each other. No fit within the line's reach: the nearest fit; none at all: centred above. Unity: WorldSpotRule with an obstacles callback */
 var WT_GAP=28;
-function wtHomeSolve(p){var sz=wtBoxSize(ui.wt.size),W=ph.offsetWidth,H=ph.offsetHeight,pb=wtPlaceBox(p),a=worldToScreen(pb.x0,pb.y0),z=worldToScreen(pb.x1,pb.y1),
-    Bx={l:Math.min(a.x,z.x),t:Math.min(a.y,z.y),r:Math.max(a.x,z.x),b:Math.max(a.y,z.y)},cx=(Bx.l+Bx.r)/2,cy=(Bx.t+Bx.b)/2,G=WT_GAP,w=sz.w,h=sz.h,
-    band={x0:16,y0:worldBand().y0,x1:W-16,y1:H-worldBand().foot},az=wtAzuSize(),
-    others=(WORLD.placed||[]).filter(function(q){return!q.hidden&&!q.off}).map(function(q){return{x:q.x,y:q.y,w:q.w,h:q.h,own:q.id===p.id}}),
-    marks=D.wall.pois.filter(function(q){return q!==p&&scopeShown(q,scopeNow())}).map(function(q){var s=worldToScreen(q.pos.x,q.pos.y),r=(parseFloat(themeVar("--ts-touch-target"))||48)/2;return{x:s.x-r,y:s.y-r,w:2*r,h:2*r}}),
-    feet={right:{x:Bx.r+az*0.45-az/2,y:Bx.b-az,w:az,h:az},left:{x:Bx.l-az*0.45-az/2,y:Bx.b-az,w:az,h:az}},
-    mas=guideSetting("mascot")!==false,Ga=mas?Math.max(G,az+8):G,
-    // above the place: centred, Azu standing on its top ledge under the balloon's end (the gap a figure's height); never hugging the
-    // screen's edge, where the balloon could not move with the wall
-    C=[[Bx.r+G,cy-h/2],[Bx.l-G-w,cy-h/2],[Bx.r+G,Bx.t-h*0.6],[Bx.l-G-w,Bx.t-h*0.6],[Bx.r+G,Bx.b-h*0.4],[Bx.l-G-w,Bx.b-h*0.4],[cx-w/2,Bx.t-Ga-h],[cx-w/2,Bx.b+G]];
-  var best=null;C.forEach(function(c,i){var b={x:Math.max(band.x0,Math.min(band.x1-w,c[0])),y:Math.max(band.y0,Math.min(band.y1-h,c[1])),w:w,h:h},side=c[2]==="r"?"right":c[2]==="l"?"left":b.x+w/2<cx?"left":"right",
-      cost=i+Math.hypot(b.x-c[0],b.y-c[1])*2+(lbHit(b,{x:Bx.l,y:Bx.t,w:Bx.r-Bx.l,h:Bx.b-Bx.t},4)?1e6:0),
-      fz=c[2]?{x:c[2]==="r"?b.x+w+4:b.x-4-az,y:Bx.t-az,w:az,h:az}:feet[side];
-    // Azu's own place must be on the screen (its end of the balloon, or the foot on its side)
-    if(mas&&c[2]&&(fz.x<band.x0-az*0.1||fz.x+fz.w>band.x1+az*0.1))cost+=1e6;
-    others.concat(marks).concat(mas&&!c[2]?[fz]:[]).forEach(function(o){if(lbHit(b,o,6))cost+=1e3+lbArea(b,o)});
-    if(!best||cost<best.cost)best={b:b,cost:cost,side:side,i:i}});
-  ui.wt.side=best.side;ui.wt.homeAt=best.i;ui.wt.refit=true;
-  return worldFromScreen(best.b.x+w/2,best.b.y+h/2)}
+/* Azu's feet for one candidate (box, side): on a side or a corner Azu stands at the balloon's end over the place's top and must be on the
+   screen (else the candidate is blocked); above or below, Azu stands at the place's foot on the balloon's side (an obstacle). Mascot Off: none */
+function wtAzuObstacles(p,az,x0,x1){var pb=wtPlaceBox(p),a=worldToScreen(pb.x0,pb.y0),z=worldToScreen(pb.x1,pb.y1),l=Math.min(a.x,z.x),r=Math.max(a.x,z.x),bt=Math.max(a.y,z.y);
+  return function(b,k){if(guideSetting("mascot")===false)return[];
+    if(k!=="t"&&k!=="b"){var x=k.indexOf("r")>=0?b.x+b.w+4:b.x-4-az;return x<x0-az*0.1||x+az>x1+az*0.1?[b]:[]}
+    var right=b.x+b.w/2>=(l+r)/2;return[{x:(right?r+az*0.45:l-az*0.45)-az/2,y:bt-az,w:az,h:az}]}}
+function wtHomeSolve(p){var sz=wtBoxSize(ui.wt.size),az=wtAzuSize(),W=ph.offsetWidth,o={gap:WT_GAP},xf=wtAzuObstacles(p,az,16,W-16),prev=ui.wt.side==="left"?"l":ui.wt.side==="right"?"r":"",
+    sv=wpSpotSolve(p,sz.w,sz.h,o,wpReachPx(),prev,xf)||wpSpotSolve(p,sz.w,sz.h,o,1e4,prev,xf),A=worldToScreen(p.pos.x,p.pos.y);
+  var b=sv?sv.b:{x:A.x-sz.w/2,y:A.y-WT_GAP-sz.h,w:sz.w,h:sz.h},k=sv?sv.side:"t";
+  ui.wt.side=k.indexOf("l")>=0?"left":k.indexOf("r")>=0?"right":b.x+b.w/2<A.x?"left":"right";ui.wt.homeAt=k;ui.wt.refit=true;
+  return worldFromScreen(b.x+b.w/2,b.y+b.h/2)}
 /* the balloon's box (px, the pt the tokens give) per size */
 function wtBoxSize(size){var bead=parseFloat(themeVar("--ts-balloon-bead"))||48,cw=parseFloat(themeVar("--ts-balloon-caption"))||260;
   // the Caption's height as drawn (its words take one line or two), else two lines' worth

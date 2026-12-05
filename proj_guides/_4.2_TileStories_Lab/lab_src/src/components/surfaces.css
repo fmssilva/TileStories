@@ -159,5 +159,33 @@
   background:var(--ts-glass-cloud-img) 0 0/var(--ts-glass-cloud-size) var(--ts-glass-cloud-size),var(--ts-glass-cloud-lo)}
 .ts-glass-drift .ts-mat-glass.ts-mat-glass,.ts-glass-drift .ts-pointer,.ts-glass-drift .ts-ibtn--over-media .ts-ibtn__disc,.ts-glass-drift .ts-btn--over-media,.ts-glass-drift .ts-chip--over-media,.ts-glass-drift .cw-tog{animation:ts-glass-drift calc(var(--ts-duration-slow) * var(--ts-glass-drift-k)) linear infinite}
 .ts-motion-reduced.ts-glass-drift .ts-mat-glass.ts-mat-glass,.ts-motion-reduced.ts-glass-drift .ts-pointer,.ts-motion-reduced.ts-glass-drift .ts-ibtn--over-media .ts-ibtn__disc,.ts-motion-reduced.ts-glass-drift .ts-btn--over-media,.ts-motion-reduced.ts-glass-drift .ts-chip--over-media,.ts-motion-reduced.ts-glass-drift .cw-tog{animation:none}
+/* ----- round V7d3: the parts of the over-camera material the style dresses (a domain wears the part; it never asks its style) -----
+   --outline: a piece with a layout of its own (the Screen | Wall toggle, the Mini): Balloons its line as an inner ring and the hard offset
+     shadow; Glass keeps its rim and fitted shadow.
+   --straight: app chrome kept straight in every style (the search, the action bar, the AR panel: drawn = the story, straight = the app):
+     Balloons the glass ground, its line as a border and the hard offset shadow, never a drawn frame.
+   __item / __pick: an item of a glass group and the one picked (Glass: the denser read glass, its rim, the fitted shadow, bolder words;
+     Balloons: the ink fill). Unity: ThemeAsset.surfaces' parts (PROPOSED), USS classes of the material */
+.ts-style-balloons .ts-mat-glass--outline.ts-mat-glass--outline{box-shadow:inset 0 0 0 var(--ts-outline-width) var(--ts-glass-over-edge),var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-glass-over-shadow)}
+.ts-style-balloons .ts-mat-glass--straight.ts-mat-glass--straight.ts-mat-glass--straight{--ts-ink:var(--ts-glass-over-ink);--ts-ink-2:var(--ts-glass-over-ink);border-image:none;border:var(--ts-outline-width) solid var(--ts-glass-over-edge);
+  background:var(--ts-glass-over);color:var(--ts-glass-over-ink);box-shadow:var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-glass-over-shadow)}
+.ts-mat-glass__pick.ts-mat-glass__pick{background:var(--ts-glass-read);color:var(--ts-glass-over-ink);font-weight:700;box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-glass-over-edge),0 var(--ts-space-1) var(--ts-space-2) var(--ts-glass-over-shadow)}
+.ts-style-balloons .ts-mat-glass__item.ts-mat-glass__item{font-weight:700}
+.ts-style-balloons .ts-mat-glass__pick.ts-mat-glass__pick{background:var(--ts-glass-over-ink);color:var(--ts-glass-over-on);box-shadow:none}
+/* round V7d3: the Balloon material picked by a component (1.2.4 › Material): the balloon's face, the style's line and its hard lip (the
+   line and the lip are the style's tokens: none in Premium). Unity: a 9-slice balloon sprite (Import) */
+.ts-mat-balloon.ts-mat-balloon{background:var(--ts-mat-balloon);border:var(--ts-outline-width) solid var(--ts-outline);box-shadow:0 var(--ts-lip-m) 0 0 var(--ts-shadow-hard)}
+/* ----- round V7d3: the raised solid piece (a page's panel over its picture, a sample card): Glass its own soft shadow (the host's);
+   Balloons the line and the hard lip under it (--lip-s: the small lip and the hand-cut corners). Unity: 9-slice sprites (Import) ----- */
+.ts-style-balloons .ts-mat-solid--lip.ts-mat-solid--lip{border:var(--ts-outline-width) solid var(--ts-outline);box-shadow:0 var(--ts-lip-m) 0 0 var(--ts-shadow-hard)}
+.ts-style-balloons .ts-mat-solid--lip-s.ts-mat-solid--lip-s{border:var(--ts-outline-width) solid var(--ts-outline);border-radius:var(--ts-radius-l) var(--ts-radius-m) var(--ts-radius-l) var(--ts-radius-m);box-shadow:0 var(--ts-lip-s) 0 0 var(--ts-shadow-hard)}
+/* ----- round V7d3: the frame round a page shown on the wall (the tablet): Glass a thin dense edge (<= 3 px visible: no margin, the volume
+   in its rim, the light on its top edge and the fitted shadow); Balloons the hand-drawn Balloon frame, slightly tilted. __clip: the page
+   inside it. Unity: a 9-slice frame sprite per material (Import) ----- */
+.ts-mat-frame{padding:var(--ts-line-width);border-radius:calc(var(--ts-radius-m) + var(--ts-line-width));background:var(--ts-glass-read);
+  box-shadow:inset 0 var(--ts-line-width) 0 var(--ts-glass-over-edge),0 0 0 var(--ts-line-width) var(--ts-glass-over-edge),0 var(--ts-space-1) var(--ts-space-2) var(--ts-glass-over-shadow),0 var(--ts-space-2) var(--ts-space-5) var(--ts-glass-over-shadow)}
+.ts-mat-frame > .ts-mat-frame__clip{inset:var(--ts-line-width);border-radius:var(--ts-radius-m)}
+.ts-style-balloons .ts-mat-frame{padding:var(--ts-space-2);border-radius:0;background:var(--ts-clear);box-shadow:none;border:var(--ts-space-2) solid var(--ts-clear);border-image:var(--kb-panel-up);rotate:-2deg}
+.ts-style-balloons .ts-mat-frame > .ts-mat-frame__clip{inset:0;border-radius:var(--ts-radius-s)}
 /* tween: the cloud material's noise offset over time (UI Shader Graph, its Time node), a spike */
 @keyframes ts-glass-drift{to{background-position:var(--ts-glass-cloud-size) calc(var(--ts-glass-cloud-size) * 0.4),0 0}}

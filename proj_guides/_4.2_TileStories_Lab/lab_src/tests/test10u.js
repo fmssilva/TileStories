@@ -31,7 +31,7 @@ const url = labUrl('#probe');
   }
   const base = 'ui.device="phone_p";DEVICES.phone_p.h=844;if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdBeatClose();gdStop("test");if(G.ga.on)gaEnd("test");G.te.open=false;closeOverlays();' +
     'D.card.hints.on=false;LAB.previewBar=true;LAB.rowDemo=false;P.profile.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="reduced";D.app.theme.accent=scopeFull("D.app.theme.accent","heritage");applyTokens();' +
-    'D.guide.voice.set="device";D.guide.panel="dock";D.guide.dockStart="mini";D.guide.mascot=true;D.app.components.panel.light="aurora";D.guidance.on=true;D.guidance.kinds.forEach(function(k){k.on=false});G.gd.manual=true;' +
+    'D.guide.voice.set="device";D.guide.panel="dock";D.guide.dockStart="mini";D.guide.mascot=true;D.app.materials.glass.aurora="on";D.guidance.on=true;D.guidance.kinds.forEach(function(k){k.on=false});G.gd.manual=true;' +
     'pointOpen("painting");goScreen("main",{stop:"full",reset:true});ui.tab="app";ui.level=1;ui.op={"ap:look":true};renderAll(false);""';
   await R(base); await W(500);
   // the theme's resolved colours for the profile the phone shows, as the browser computes them (rgb / rgba strings)

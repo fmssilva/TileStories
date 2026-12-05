@@ -193,7 +193,7 @@ function drawWallFill(e,p,F,g,A,idle,t,I,per){var x=e.ctx,px=e.pl.pxcm,pl=e.pl,m
    (false: no condition ring, a place before the scene's year through time)} ----- */
 function worldColours(){var m=themeMode();return{mode:m,glass:themeVar("--ts-app-glass"),surface:themeVar("--ts-surface"),ink:themeVar("--ts-ink"),accent:themeVar("--ts-accent"),label:themeVar("--ts-glass-over"),labelInk:themeVar("--ts-glass-over-ink"),
   plate:themeVar("--ts-wall-label"),plateInk:themeVar("--ts-wall-label-ink"),outline:themeVar("--ts-outline"),shadow:themeVar("--ts-label-shadow"),wobble:parseFloat(themeVar("--ts-wobble"))||0,tab:parseFloat(themeVar("--ts-tab-rise"))||0,
-  drawn:ph.classList.contains("ts-style-balloons"),kinds:["story","save","guide","media","play"].map(function(k){return[themeVar("--ts-role-"+k),themeVar("--ts-role-"+k+"-ink")]}),motif:(/(?:^|\s)ts-motif-(\w+)/.exec(ph.className)||[])[1]||"soft",lift:parseFloat(themeVar("--ts-depth-label"))||0}}
+  drawn:materialWornNow("balloon"),kinds:["story","save","guide","media","play"].map(function(k){return[themeVar("--ts-role-"+k),themeVar("--ts-role-"+k+"-ink")]}),motif:(/(?:^|\s)ts-motif-(\w+)/.exec(ph.className)||[])[1]||"soft",lift:parseFloat(themeVar("--ts-depth-label"))||0}}
 /* round L3b: the marker's selected state (its On tap open): painted (the disc in its category's colour, its symbol light), a ring in the
    line's ink over its halo round it (the same two tones the line ties to it), both styles, every recipe. Unity: MarkerView's selected
    state (its material's fill and ring, the line's tokens) */
@@ -347,10 +347,10 @@ on("miniPaint.after",function(){WC_CACHE.t=-1;if(typeof worldKick==="function")w
    hide under an open control too, never peeking through its glass; a control's own pieces stay. Unity: the same rects against those
    elements' world bounds */
 var WORLD_UNDER=".mn-ptr,.ts-model-wall__label,.ts-recon";
-function worldHideUnder(){WC_CACHE.t=-1;var pb=typeof wpOpenBox==="function"&&typeof cwOn==="function"&&cwOn()?wpOpenBox():null;
+function worldHideUnder(){WC_CACHE.t=-1;var pb=typeof wpOpenBox==="function"&&typeof cwOn==="function"&&cwOn()?wpOpenBox():null,ln=pb&&typeof wpOpenLine==="function"?wpOpenLine():null;
   [].forEach.call(ph.querySelectorAll(WORLD_UNDER),function(el){if(el.closest(WORLD_CONTROLS))return;var b=phRect(el);
-    /* round V7f2: the ladder: a label gives way to the open wall panel too */
-    el.classList.toggle("ws-under",worldBoxUnder(b)||!!pb&&worldGivesWay("label","panel")&&b.l<pb.l+pb.w&&b.l+b.w>pb.l&&b.t<pb.t+pb.h&&b.t+b.h>pb.t)})}
+    /* round V7f2: the ladder: a label gives way to the open wall panel too; round V7d3: and to its line (a chip or a model's name it crosses) */
+    el.classList.toggle("ws-under",worldBoxUnder(b)||!!pb&&worldGivesWay("label","panel")&&(b.l<pb.l+pb.w&&b.l+b.w>pb.l&&b.t<pb.t+pb.h&&b.t+b.h>pb.t||!!ln&&wpSegHits(ln,b,2)))})}
 ["miniPaint.after","fabLayer.after","camPaint.after","renderPhone.after"].forEach(function(ev){on(ev,function(){setTimeout(worldHideUnder,0)})});
 /* every label of the frame, placed (D.wall.displacement), then drawn, with its leader line when it moved */
 /* the places a phone rect covers (round P9.4, one rule for every chrome that keeps off the places: the ✦ and Azu, world/guide-button.js;

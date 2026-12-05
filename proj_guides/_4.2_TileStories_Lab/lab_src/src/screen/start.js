@@ -39,9 +39,9 @@ function entryGhost(el){if(motionOf("transition")!=="play"||!el||!el.cloneNode)r
 /* the entry's backdrop (round L2f): every entry page (the first pages, the consent, Who's exploring) stands on the wall's picture, drifting
    slowly, under a veil of the page's ground: clear at the top, the ground at 90 % from the band down (the words' 4.5:1 kept). Playful's
    Hello and camera page: two hills instead of the veil. Unity: one EntryBackdrop element (an Image, a ramp sprite, two hill sprites) */
-function entryBgHtml(){return'<span class="ent-pic" style="background-image:url('+startPicUrl()+')"></span><span class="ent-hill ent-hill--back"></span><span class="ent-hill ent-hill--front"></span><span class="ent-veil"></span>'}
+function entryBgHtml(){return'<span class="ent-pic" style="background-image:url('+startPicUrl()+')"></span><span class="ent-hill ent-hill--back ts-hill ts-hill--back"></span><span class="ent-hill ent-hill--front ts-hill ts-hill--front"></span><span class="ent-veil"></span>'}
 function startHtml(){var St=D.app.start;
-  return'<div class="st"><span class="st-pic" style="background-image:url('+startPicUrl()+')"></span><div class="st-in"><span class="st-hill st-hill--back"></span><span class="st-hill st-hill--front"></span><div class="st-col">'+
+  return'<div class="st"><span class="st-pic" style="background-image:url('+startPicUrl()+')"></span><div class="st-in"><span class="st-hill st-hill--back ts-hill ts-hill--back"></span><span class="st-hill st-hill--front ts-hill ts-hill--front"></span><div class="st-col">'+
     '<div class="st-words"><small class="'+compCls("type",["eyebrow"])+'">'+TXH("start_eyebrow")+'</small><b class="st-t '+compCls("type",["display-xl"])+'">'+TXH("start_title")+'</b><p class="st-line">'+TXH("start_line")+'</p></div>'+
     '<div class="st-act"><div class="st-load">'+compHtml("states",{form:"loading",look:"tiles"})+(St.lines?'<p class="st-ld '+compCls("type",["caption"])+'">'+TXH("start_loading")+'</p>':"")+'</div></div></div></div></div>'}
 screenDef("start",{name:"Start",draw:startHtml});

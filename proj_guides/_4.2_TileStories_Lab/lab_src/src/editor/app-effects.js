@@ -29,10 +29,9 @@ function fxLibraryRows(){var m=motionNow();
     row("Frame budget (ms)",pslider("D.app.effectPolicy.guard.budget_ms",16,50,1),"The longest a frame may take (33 ms: 30 frames a second). Over it for the time below, the loops in view drop one form, the least important first: Wall Life, then the markers' effects, then an opened panel's idle; Full becomes Calm, Calm becomes still. The Thursday device sessions set the real values; the Lab feeds it the console's fake frame time only (Ask the guide › ds_frameguard).")+
     row("Over the budget for (s)",pslider("D.app.effectPolicy.guard.over_s",1,5,0.5),"How long the frames must stay over the budget before a loop steps down (2 s); each further stretch steps down the next.",true)+
     row("Back after (s)",pslider("D.app.effectPolicy.guard.back_s",5,20,1),"How long the frames must stay under the budget before every loop comes back to its own form (10 s).",true)}
-// 1.2.9 Effect defaults: the style's Motion level, then its default per role (the style the Styles node shows)
+// 1.2.9 Effect defaults: the style's default per role (its Motion level is 1.5 Policy's, V7d3) (the style the Styles node shows)
 function fxDefaultRows(){var s=themeStyle(appStyleShown())||D.theme.styles[0],i=D.theme.styles.indexOf(s),grp=function(t,x){return'<div class="sub2 gth">'+t+(x?' <span class="sub">· '+x+'</span>':"")+'</div>'};
-  return appKnobRow("motion","Motion level")+
-    note("What every component, panel and page template of "+esc(s.name)+" plays unless it picks its own (a part's pick shows set here ↺). ▸ plays it on the phone's kit.")+
+  return note("What every component, panel and page template of "+esc(s.name)+" plays unless it picks its own (a part's pick shows set here ↺). ▸ plays it on the phone's kit.")+
     ["motion","sound","haptic"].map(function(ch){return grp(FX_CH_NAME[ch])+FX_ROLES.filter(function(r){return r[2]===ch}).map(function(r){
       return row(r[1],psel("D.theme.styles."+i+".effects."+r[0],fxChoices(r[0]).map(function(p){return[p.id,p.name]})),
         "The "+esc(s.name)+" style's "+r[1].toLowerCase()+": a preset of 1.2.5's "+FX_CH_NAME[ch].toLowerCase()+" table"+(r[3]?" ("+FX_FAMILY_NAME[r[3]]+")":"")+". Unity: ThemeAsset.styles["+i+"].effects."+r[0]+".")}).join("")}).join("")}

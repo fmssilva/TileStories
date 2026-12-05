@@ -8,11 +8,10 @@
 /* the string: the needle turned soft (its sag and width from world/balloon-leash.js); Playful's a ribbon in the accent */
 .wtour .wt-string,.wtour .wt-leads{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .wtour .wt-string path{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.wtour .wt-string .wt-line{stroke:var(--ts-on-scrim)}
+.wtour .wt-string .wt-line{stroke:var(--ts-wall-string)}
 /* its halo (call 110 b): the string's dark edge, so it reads over a pale wall and a dark one; the knot ties it to the place */
 .wtour .wt-string .wt-halo{stroke:var(--ts-scrim)}
 .wtour .wt-string .wt-knot{fill:var(--ts-accent);stroke:var(--ts-on-scrim);stroke-width:var(--ts-line-width)}
-.ts-style-balloons .wtour .wt-string .wt-line{stroke:var(--ts-accent)}
 /* the balloon: its box from the tokens, opaque over the camera (the solid panel: Premium paper, Playful its sticker) */
 .wtour .wt-ball{position:absolute;left:0;top:0;width:max-content;max-width:var(--ts-balloon-caption)}
 .wtour .wt-ballp{display:flex;align-items:center;gap:var(--ts-space-2);padding:var(--ts-space-2) var(--ts-space-3);border-radius:var(--ts-radius-l);box-shadow:var(--ts-elevation-2)}

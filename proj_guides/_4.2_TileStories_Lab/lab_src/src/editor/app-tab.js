@@ -167,9 +167,7 @@ function edApp(){var h="",grp=function(t,s){return'<div class="sub2 gth">'+t+(s?
       /* round L1c (the developer: the wall may be outdoors): Bright light, world/bright-light.js; V7f moves it to 1.4 AR screen and camera */
       grp("Bright light","in sun the glass and the chips turn near solid")+
       row("Bright light",pseg("D.app.brightLight.mode",["auto","off"],["Auto","Off"]),"Outdoors in sun the camera's picture washes the glass out. Auto (the default): past the threshold below (the camera frame's mean brightness: Unity's AR Foundation light estimation) the glass and the chips turn near solid and the wall labels' shadow stronger, in every style. Off: the style's own glass always.")+
-      row("Bright light from",pslider("D.app.brightLight.threshold",0.5,1,0.05),"The camera frame's mean brightness (0-1) at which Bright light turns on: 0.8 by default, a sunlit wall of pale tiles. Try it with Ask Azu's console › Camera light.",true)+
-
-      grp("Accessibility")+appKnobRow("focus","Focus ring")},1);
+      row("Bright light from",pslider("D.app.brightLight.threshold",0.5,1,0.05),"The camera frame's mean brightness (0-1) at which Bright light turns on: 0.8 by default, a sunlit wall of pale tiles. Try it with Ask Azu's console › Camera light.",true)},1);
   h+=fo("ap:fxdef",'Effect defaults <span class="sub">· the effect each role plays in this style unless a part picks its own: 9 motions, 3 sounds, 2 haptics</span>',["new","NEW"],fxDefaultRows,1);
   h+=fo("ap:motion",'Effects <span class="sub">· the shared library: motion, sound and haptic presets, each style\'s defaults from it</span>',["new","NEW"],fxLibraryRows,1);
   h+=fo("ap:tpl",'Page templates <span class="sub">· six skeletons: their zones and effects; a page picks one</span>',["new","NEW"],tplRows,1);

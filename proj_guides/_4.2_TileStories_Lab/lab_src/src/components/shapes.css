@@ -4,3 +4,10 @@
 .ts-drawn.ts-drawn--on,.ts-style-balloons .ts-drawn.ts-drawn--on{border-image:none;border-color:var(--ts-clear);background-color:var(--ts-clear);box-shadow:none;
   background-size:100% 100%;background-repeat:no-repeat   /* unity: sprite */}
 .ts-shape{overflow:hidden}
+/* round V7d3: the hills (Start, the entry's figure pages): a picture page's ground rising in two layered hills, the accent behind
+   (tilted), the page's ground in front, both outlined. The style decides through --ts-hills (0 Premium: never seen; 1 Playful); the
+   host places them and makes room with the same number. Unity: two sprites (an ellipse's top, a Painter2D arc), shown by the style */
+.ts-hill{position:absolute;left:-18%;right:-18%;pointer-events:none;opacity:var(--ts-hills);border:var(--ts-outline-width) solid var(--ts-outline);
+  border-radius:50% 50% 0 0 / calc(var(--ts-touch-target) * 2) calc(var(--ts-touch-target) * 2) 0 0}
+.ts-hill--back{background:var(--ts-accent);rotate:-3deg}
+.ts-hill--front{background:var(--ts-sheet-open)}

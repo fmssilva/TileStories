@@ -76,6 +76,8 @@
   transition:scale var(--ts-duration-fast) var(--ts-ease),background-color var(--ts-duration) var(--ts-ease)}
 .ts-ibtn__disc b{font:700 var(--ts-size-chip)/1 var(--ts-font-body)}
 .ts-ibtn--shape-rounded .ts-ibtn__disc{border-radius:var(--ts-radius-m)}
+/* V7d3: the Balloon material picked (its face, the style's line and its hard lip; Unity: a 9-slice balloon sprite) */
+.ts-ibtn--material-balloon.ts-ibtn--material-balloon .ts-ibtn__disc.ts-ibtn__disc{background:var(--ts-mat-balloon);border:var(--ts-outline-width) solid var(--ts-outline);box-shadow:0 var(--ts-lip-s) 0 0 var(--ts-shadow-hard);-webkit-backdrop-filter:none;backdrop-filter:none}
 .ts-ibtn--material-solid .ts-ibtn__disc{background:var(--ts-action-button);-webkit-backdrop-filter:none;backdrop-filter:none}
 .ts-ibtn--s .ts-ibtn__disc{width:var(--ts-chrome-disc);height:var(--ts-chrome-disc)}
 .ts-ibtn--l .ts-ibtn__disc{width:var(--ts-icon-button-l);height:var(--ts-icon-button-l)}

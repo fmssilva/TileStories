@@ -215,7 +215,7 @@ const BEFORE = { rows: ["Fixed rules|", "Voice|D.guide.voice", "Speaking now|", 
   // round 20 (the review): Wall (the Lab) moved to 6 · Preview & Test (a Lab stand-in), Knowledge's unnamed row is What is sent, Start the guide glows is new
   BEFORE.rows = BEFORE.rows.filter(r => r !== 'Wall (the Lab)|LAB.wall').map(r => r === '|' ? 'What is sent|' : r).concat(['Start the guide glows|D.guide.heroGlow']);
   // round 21: Speech on screen's new rows (where the words go during a tour, the teleprompter's height, a tip's bubble, the panels' look)
-  BEFORE.rows = BEFORE.rows.concat(['Words during a tour|D.guide.tourWords', 'Its height|D.guide.teleH', "A tip's bubble|D.guide.bubbleOut", "The panels in dark mode|D.app.components.panel.light"]);
+  BEFORE.rows = BEFORE.rows.concat(['Words during a tour|D.guide.tourWords', 'Its height|D.guide.teleH', "A tip's bubble|D.guide.bubbleOut", "The panels in dark mode|D.app.materials.glass.aurora"]);
   // round 22: the dimming is now an option of Focus (Dim the rest became How dark); the tour's movement rows are new
   BEFORE.rows = BEFORE.rows.map(r => r === 'Dim the rest|D.guide.scrim' ? 'How dark|D.guide.scrim' : r).concat(["The visitor's hand|D.guide.hand", 'Show blocks in use|D.guide.inUse', 'The scroll|D.guide.scroll']);
   // merge P2.3a: 1 · The mascot › Voice and guide gathers the voice's rows and the music (Offered to visitors new, the link row Voice and
@@ -229,7 +229,7 @@ const BEFORE = { rows: ["Fixed rules|", "Voice|D.guide.voice", "Speaking now|", 
   BEFORE.rows = BEFORE.rows.map(r => r === 'The mascot comments|D.guidance.kinds.1.groups.0.on' ? 'The mascot comments|' : r);
   // merge P3.4 (cdb8305): The panels in dark mode is the Panel component's option, shown here as a reference row (App › 1.2 ›
   // Components › Panel edits it): no key; (f4aae3c) Where the mascot waits while the words scroll is new
-  BEFORE.rows = BEFORE.rows.map(r => r === 'The panels in dark mode|D.app.components.panel.light' ? 'The panels in dark mode|' : r).concat(['Where the mascot waits while the words scroll|D.guide.azuWait']);
+  BEFORE.rows = BEFORE.rows.map(r => r === 'The panels in dark mode|D.app.materials.glass.aurora' ? 'The panels in dark mode|' : r).concat(['Where the mascot waits while the words scroll|D.guide.azuWait']);
   // merge P6.3 (call 75 d, edit in place): App › Settings' switches sit inside the element they offer: the guide's five in 7.1 ("Visitor
   // may change it" beside the voice, the speed, the captions, the music and the mascot; App › Settings reads them as links)
   BEFORE.rows = BEFORE.rows.concat(['voice', 'speed', 'captions', 'music', 'mascot'].map(k => 'Visitor may change it|D.app.settings.guide.' + k));
