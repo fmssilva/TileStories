@@ -131,6 +131,7 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 2. **Sessão no tablet:** segunda 7 dez (`_6.15/T4_monday_checklist.md`).
 3. **Port da tab App:** depois de ele validar a tab App toda. Inclui o ThemeAsset (estilos, paletas, materiais), `export_lab_theme.js`, o Style → Theme, ThemeParity dos tokens da V7c e as listas `V7a_unity_followup.md` e V7b.
 4. **World container** (V9): `WallPanelView`, `WorldSpotRule`, `ScreenBandRule`, `WallPanelSizeRule`, `WallPanelTurnRule`. Depois da V7f.
+4b. **Kit de efeitos de UI (motor; pedido do developer, 05 dez):** uma API pronta a usar (abrir a partir da origem: o botão + o painel, o resto automático; aparecer suave; parallax; carrossel; som e vibração por papel), presets da biblioteca da V7e, os modelos de página (UXML + PageTemplate) validados em páginas reais (cartão, etiquetas, painéis, o Mini), testes PlayMode + capturas, robusto para não ter de voltar a testar. No Lab fica só a biblioteca, as linhas e presets simples (movimento a 60 %). Plano primeiro.
 5. **Peles à espera da tua validação:** avisos da RA (M3c), Vida da parede (M3h: parte das linhas + modelos), On tap (depois da V2b), tempo (M4), tour + voz (M5a), inquéritos (M13).
 6. **Motores novos:** parados até a tab App ficar validada (decisão de 05 dez).
 
@@ -208,3 +209,15 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 - Voz: regravar o `rt_ambient`.
 - Places tab: desenhar só as linhas visíveis.
 - Ligação Sentry.
+
+### 10.9 Docs de validação · reconfirmar com os estilos finais (depois da tab App)
+Tudo está em `_4.2_TileStories_Lab/design_review/`. Cada grupo é reconfirmado numa página nova, com os estilos finais (telemóvel ao alto × Premium/Playful × claro/escuro), e só mostra o que mudou ou partiu.
+| Grupo | Docs de origem | Quando | Estado |
+|---|---|---|---|
+| A · Da entrada ao ecrã RA | l2e_ok, l2f_ok, l3d_ok, l3e_ok, l3g_ok, screens_1, main_ar_1, v1_validacao, v1b_validacao | confirmação V1 (a) | ⏳ |
+| B · O ecrã RA em pormenor | v1f…v1f4, v2 (On tap + Vida da parede), l3b_ok (toque), l3f_ok (estados RA), world_1, v4 (marcadores), v9 | confirmação V2 (b) | ⏳ |
+| C · O cartão e os blocos | blocks_1…7, media_1, media_2, library_1 | depois da V7f (página "o cartão com os estilos finais") | ⏳ |
+| D · Definições, Ajuda, Explorar, Tu | v3 | processo normal V3 (maqueta primeiro) | ⏳ |
+| E · Marcadores e portas no mundo | v4 + v9 | processo normal V4 (dentro do world container) | ⏳ |
+| F · Fundações, absorvidas pela tab App (não reconfirmar) | theme_proposals, component_options, global_styles 1-4, p32_approvals, effects_1, l2c_ok, v6, v7, v8, v7c, v7d, v7e, eficiencia | já decididas; a V7d2 audita os defaults | histórico |
+| G · Editor e dados (sem aspeto a reconfirmar) | scope_bar 1-12, vocabularies 1-2 | só se o E1 mudar a barra de cima | histórico |
