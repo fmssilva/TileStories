@@ -1,0 +1,140 @@
+<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>V9 · Tokens do mundo</title><style>:root{--bg:#F6F5F2;--card:#FFFFFF;--fg:#1B1A18;--muted:#5D5A54;--line:#D8D4CC;--soft:#ECE9E3;--link:#1E4E8C;--ok:#1D6331;--ok-bg:#E2F0E5;--warn:#7A4B00;--warn-bg:#FBEFD9;--bad:#B3261E;--acc:#1E4E8C;--acc2:#B0702A;
+  --f-body:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--f-display:Georgia,"Times New Roman",serif;color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;--ok:#8FD19E;--ok-bg:#1B3122;--warn:#F3C982;--warn-bg:#36290F;--bad:#F2B8B5;--acc:#8DB8EA;--acc2:#E5B275;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;--ok:#8FD19E;--ok-bg:#1B3122;--warn:#F3C982;--warn-bg:#36290F;--bad:#F2B8B5;--acc:#8DB8EA;--acc2:#E5B275;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.55}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 16px 64px}
+h1{font-family:var(--f-display);font-weight:600;font-size:clamp(26px,5vw,34px);margin:0 0 8px;line-height:1.2}
+h2{font-family:var(--f-display);font-weight:600;font-size:clamp(20px,4vw,25px);margin:0 0 6px;line-height:1.25}
+.lede{margin:0;max-width:80ch;color:var(--muted)}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}nav.toc a{padding:6px 12px;border-radius:999px;background:var(--soft);text-decoration:none;color:var(--fg);font-size:14px}
+.blk{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 16px;margin-top:22px}
+.blk h4{margin:16px 0 4px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.blk ul,.blk ol{margin:4px 0 0 20px;padding:0}.blk li{margin:4px 0;max-width:92ch}
+code{font-family:Consolas,"Cascadia Mono",monospace;font-size:.9em;background:var(--soft);padding:0 4px;border-radius:4px}
+.tw{overflow-x:auto;margin-top:8px}table{border-collapse:collapse;width:100%;font-size:14px;min-width:620px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{color:var(--muted);font-weight:600;font-size:13px}
+.rec{display:inline-block;padding:0 8px;border-radius:999px;background:var(--ok-bg);color:var(--ok);font-size:12px;font-weight:600;margin-left:4px}
+.q{background:var(--warn-bg);color:var(--fg);border-radius:8px;padding:8px 12px;margin-top:10px;font-size:14px}
+.opt{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:10px}
+.opt>div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.opt>div.win{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.opt b{display:block;margin-bottom:4px}.opt ul{margin:2px 0 0 18px}
+svg{max-width:100%;height:auto;display:block;margin-top:10px}
+svg text{fill:var(--fg);font-family:var(--f-body);font-size:13px}svg .m{fill:var(--muted);font-size:12px}
+svg .bx{fill:var(--soft);stroke:var(--line)}svg .bw{fill:var(--ok-bg);stroke:var(--ok)}svg .ln{stroke:var(--muted);fill:none;stroke-width:1.5}
+svg .ac{stroke:var(--acc);fill:none;stroke-width:2}svg .ac2{stroke:var(--acc2);fill:none;stroke-width:2}svg .dot{fill:var(--acc2)}
+</style></head><body><div class="wrap">
+<h1>V9 · Tokens do mundo e o painel na parede</h1>
+<p class="lede">Estudo (só leitura, 05 dez). Tudo o que se põe na parede resolve sozinho as mesmas quatro coisas: para onde vira, que tamanho tem, quem tem prioridade e como se desvia. Proposta: uma só tabela de regras por <b>classe</b> de peça, na parede, e um componente <b>Painel na parede</b> que leva essas regras já feitas.</p>
+<nav class="toc"><a href="#hoje">1 · Hoje</a><a href="#onde">2 · Onde vivem</a><a href="#painel">3 · O painel</a><a href="#migrar">4 · Migração</a><a href="#perg">5 · Perguntas</a></nav>
+
+<section class="blk" id="hoje"><h2>1 · Hoje: a mesma regra resolvida várias vezes</h2>
+<div class="tw"><table><thead><tr><th>Regra</th><th>Lab (ficheiro · função)</th><th>Unity (Wall)</th><th>Duplicado</th></tr></thead><tbody>
+<tr><td>Escolher o lado livre</td><td><code>labels.js labelsPlace</code> · <code>on-tap.js tapSpotSolve</code> · <code>world-tour.js wtHomeSolve</code> · <code>card-wall.js cwPlace</code></td><td><code>MarkerOverlapResolver</code> · <code>OnTapSpotRule</code></td><td>4 solvers no Lab, 2 no Unity</td></tr>
+<tr><td>Zona livre do ecrã (esconder sob controlos)</td><td><code>world.js wallLabelBand</code>, <code>wallUnderSheet</code> · <code>on-tap.js tapBand</code> · <code>world-tour.js wtTopBand/wtFootBand</code> · <code>cwPlace</code> (contas próprias)</td><td>nenhuma ainda</td><td>5 faixas diferentes</td></tr>
+<tr><td>Tamanho</td><td><code>TAP_SCALE</code> (ecrã × zoom) · <code>wtAzuSize</code> (15 cm, 64–96 px) · cartão (px de leitura) · marcador <code>size_pt</code> (ecrã)</td><td><code>HierarchyLevelEntry.size_cm</code> (cm reais)</td><td>4 regras; marcador em pt no Lab e em cm no Unity</td></tr>
+<tr><td>cm reais → px</td><td><code>tapReachPx</code>, <code>tapDepth</code> (<code>modelWallCm</code>) · <code>wtAzuSize</code> (<code>pxcm</code> à mão) · <code>model.js</code> <code>height_cm</code></td><td><code>WallPlaneData</code> (3.1.2)</td><td>3 conversões</td></tr>
+<tr><td>Virar</td><td><code>TAP_DECL.hinge_deg</code> + parte Facing do composer (Wall · Phone) · cartão “billboarded” · Azu sprite</td><td><code>OnTapFacingRule</code>, <code>OnTapDecl.HingeDeg</code> · <code>OrientationSettings.facing_mode</code> (marcadores)</td><td>3 sistemas</td></tr>
+<tr><td>Linha até ao marcador</td><td>linha do On tap (<code>D.app.onTap.line_cm</code>, <code>TAP_DECL.line_pt</code>) · fio do cartão (<code>.cw-str</code>) · linhas guia das etiquetas · fio do balão (<code>balloon-leash.js</code>, metros)</td><td><code>MarkerLeaderLine</code> · <code>DisplacementSettings.leader_line_*</code> · <code>OnTapSettings.line_cm</code></td><td>4 linhas, 3 unidades</td></tr>
+<tr><td>Prioridade</td><td><code>places.js levelRank</code> (bom: um só) · desempate <code>lower_priority_only</code></td><td><code>MarkerHierarchyResolver</code> · desempate <code>symmetric</code></td><td>predefinição diferente; painel e balão ignoram a prioridade</td></tr>
+<tr><td>LOD</td><td>nenhum (só zoom; a secção “LOD” é rótulo)</td><td><code>LODController</code>, <code>LodSettings.bands</code> (distância → nº visível)</td><td>só marcadores; fica no Unity</td></tr>
+</tbody></table></div>
+<ul><li>As casas também se cruzam: Marker Config › 2.5 (parede) tem Orientação · LOD · Zoom · Deslocamento; 2.7 On tap é de âmbito App; “Line at most” vive em <code>D.app.onTap</code>; o cartão na parede em Guia › 7.2.</li>
+<li>Nenhuma vista do Unity existe ainda (<code>OnTapView</code>, <code>CardOnWallView</code>, balão: PROPOSTOS): unir agora custa pouco.</li></ul>
+</section>
+
+<section class="blk" id="onde"><h2>2 · Onde vivem os tokens do mundo</h2>
+<p>Um token do mundo = uma linha por classe: <b>Virar</b> (modo + ângulo) · <b>Tamanho</b> (cm reais, mín. e máx. no ecrã) · <b>Cede a</b> (degrau na escada de prioridade) · <b>Esconde sob controlos</b>.</p>
+<div class="opt">
+<div><b>A · App › 1.2 Estilos, separador “Mundo”</b><ul><li>+ um estilo pode virar mais (Playful).</li><li>− mudar de tema mudaria comportamento; LOD e desvio não são aparência.</li><li>− cm dependem da parede; o Unity guarda isto na parede.</li></ul></div>
+<div class="win"><b>B · Parede: Marker Config › 2.5 vira “No mundo”</b> <span class="rec">recomendado</span><ul><li>+ já é a casa de Orientação · LOD · Zoom · Deslocamento (<code>WallConfigData</code>).</li><li>+ os cm leem a escala da parede (3.1.2): dono mais baixo que serve todos.</li><li>− uma 2.ª parede repete valores (predefinições no código resolvem).</li></ul></div>
+<div><b>C · App › 1.3 “Parede”, com modo “Como a App · Própria” na parede</b><ul><li>+ mesma sensação em todas as paredes.</li><li>− move 3 registos do Unity da parede para a App; o piloto tem 1 parede: o modo nunca seria usado.</li></ul></div>
+</div>
+<svg viewBox="0 0 760 170" role="img" aria-label="Camadas: código, parede 2.5, componente, estilo">
+<rect class="bx" x="10" y="20" width="160" height="56" rx="8"/><text x="22" y="44">Predefinições</text><text class="m" x="22" y="62">no código (registo)</text>
+<rect class="bw" x="210" y="20" width="200" height="56" rx="8"/><text x="222" y="44">2.5 No mundo (parede)</text><text class="m" x="222" y="62">uma linha por classe</text>
+<rect class="bx" x="450" y="20" width="300" height="56" rx="8"/><text x="462" y="44">Componente declara a classe</text><text class="m" x="462" y="62">no código: On tap → Painel, Azu → Azu…</text>
+<path class="ln" d="M170 48h40M410 48h40"/><path class="ln" d="M204 44l6 4-6 4M444 44l6 4-6 4"/>
+<rect class="bx" x="450" y="104" width="300" height="56" rx="8"/><text x="462" y="128">1.2 Estilos › Componentes</text><text class="m" x="462" y="146">só a pele: vidro, papel, traço da linha</text>
+<path class="ln" d="M600 104V76" stroke-dasharray="4 4"/><text class="m" x="210" y="128">comportamento ≠ aparência:</text><text class="m" x="210" y="146">a pele nunca muda regras</text>
+</svg>
+<h4>Classes e valores por omissão</h4>
+<div class="tw"><table><thead><tr><th>Classe</th><th>Quem a declara</th><th>Virar</th><th>Tamanho</th><th>Cede a</th><th>Esconde sob controlos</th></tr></thead><tbody>
+<tr><td>Painel na parede</td><td>On tap, cartão na parede</td><td>até 30°</td><td>60 cm · 20–60 % da largura</td><td>ninguém (é o foco)</td><td>sim</td></tr>
+<tr><td>Azu + balão</td><td>visita no mundo</td><td>de frente</td><td>15 cm · 64–96 px</td><td>painel aberto</td><td>sim</td></tr>
+<tr><td>Marcador</td><td>marcadores</td><td>de frente, cima = mundo</td><td>cm por nível · mín. 44 px</td><td>painel, Azu</td><td>sim</td></tr>
+<tr><td>Etiqueta</td><td>nomes</td><td>herda do marcador</td><td>rácio do marcador</td><td>painel, Azu, marcadores</td><td>sim</td></tr>
+<tr><td>Linha</td><td>rotas, fios, linhas guia</td><td>no plano da parede</td><td>espessura em cm · mín. px</td><td>não se move</td><td>esbate</td></tr>
+<tr><td>Remendo</td><td>tempo, cena</td><td>no plano (fixo)</td><td>cm exatos (sobre os azulejos)</td><td>nunca se move</td><td>não (é a parede)</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Casa:</b> parede, 2.5 “No mundo”; a App só tem as predefinições do código; App › 1.3 ganha uma linha que aponta para 2.5. <span class="rec">B</span></li>
+<li><b>Exceções:</b> o componente declara a classe no código; o Editor edita só a linha da classe; sem botão de exceção por campo nem por componente. <span class="rec">modos, não cliques</span></li>
+<li><b>Escada de prioridade:</b> Painel aberto › Azu › Marcadores › Etiquetas; Linhas e Remendos nunca se mexem. Dentro dos marcadores manda <code>levelRank</code>. <span class="rec">uma escada</span></li>
+<li><b>LOD:</b> fica por distância nos marcadores (Unity, sessão de 7 dez); as outras classes só têm o mín. no ecrã. <span class="rec">sem LOD novo</span></li>
+</ul>
+</section>
+
+<section class="blk" id="painel"><h2>3 · O componente Painel na parede</h2>
+<svg viewBox="0 0 760 230" role="img" aria-label="Anatomia do painel: marcador, linha, caixa, conteúdo, limites">
+<rect class="bx" x="0" y="0" width="760" height="230" rx="10" opacity=".5"/>
+<circle class="dot" cx="120" cy="160" r="9"/><text class="m" x="86" y="190">marcador</text>
+<path class="ac2" d="M128 154 L300 92"/><text class="m" x="170" y="140">linha (≤ 60 cm)</text>
+<rect class="bw" x="300" y="30" width="230" height="150" rx="10"/>
+<rect class="bx" x="316" y="46" width="198" height="118" rx="6"/><text x="330" y="72">conteúdo</text><text class="m" x="330" y="92">cartão, flutuante do On tap…</text><text class="m" x="330" y="110">desenhado a 240 px fixos</text><text class="m" x="330" y="128">escala como imagem</text>
+<path class="ac" d="M300 200h230"/><path class="ac" d="M300 194v12M530 194v12"/><text class="m" x="330" y="222">60 cm reais → 20–60 % do ecrã</text>
+<path class="ac" d="M580 60 q40 40 0 90"/><path class="ac" d="M574 146l6 5 2-8"/><text class="m" x="600" y="100">vira até 30°</text>
+<text class="m" x="600" y="130">pinça · arrastar</text><text class="m" x="600" y="160">some sob controlos</text>
+</svg>
+<div class="tw"><table><thead><tr><th>O painel é dono de</th><th>O conteúdo é dono de</th></tr></thead><tbody>
+<tr><td>âncora + linha ao marcador (comprimento máx., traço da pele)</td><td>a sua disposição à largura de desenho</td></tr>
+<tr><td>o lado livre (um só solver) e o lado mantido</td><td>os seus botões, a rolagem, as palavras</td></tr>
+<tr><td>tamanho: cm → px, limite mín./máx., escala uniforme</td><td>o que mostra em cada passo (guia, ‹ ›)</td></tr>
+<tr><td>virar para mim 0–90°</td><td>a pele do conteúdo (vem do estilo)</td></tr>
+<tr><td>pinça e arrastar do visitante (duplo toque repõe)</td><td>toques dentro do conteúdo</td></tr>
+<tr><td>esconder sob controlos (a zona livre única)</td><td>—</td></tr>
+</tbody></table></div>
+<h4>Decisões</h4>
+<ul>
+<li><b>Um componente:</b> o flutuante do On tap e o cartão na parede passam a conteúdos do mesmo painel. <span class="rec">assim</span></li>
+<li><b>Virar 0–90°:</b> é um teto de rotação: rotação = yaw limitado a ±30°. Hoje a dobra limita o ângulo de vista (roda só depois dos 30°): é outra conta e sai. <span class="rec">teto, 30°</span></li>
+<li><b>Tamanho:</b> 60 cm, entre 20 % e 60 % da largura; conteúdo desenhado a 240 px fixos e escalado inteiro. <span class="rec">assim + aviso</span></li>
+<li><b>Legibilidade:</b> câmara ~64° → 60 cm ocupam 0,48 ÷ d da largura. Texto M (16 px a 240 px) fica ≥ 11 px até ~1,1 m; mais longe lê-se com a pinça. Linha passiva no Editor diz “legível até ~1,1 m”.</li>
+<li><b>Pele:</b> 1.2 Estilos › Componentes, contexto mundo: Premium vidro denso, Playful papel; a pele nunca muda regras. <span class="rec">assim</span></li>
+</ul>
+<div class="tw"><table><thead><tr><th>Distância</th><th>60 cm ocupam</th><th>Fica (ecrã 390 px)</th><th>Texto M</th></tr></thead><tbody>
+<tr><td>0,8 m</td><td>60 %</td><td>234 px (teto)</td><td>15,6 px</td></tr>
+<tr><td>1 m</td><td>48 %</td><td>187 px</td><td>12,5 px</td></tr>
+<tr><td>1,5 m</td><td>32 %</td><td>125 px</td><td>8,3 px</td></tr>
+<tr><td>2,4 m ou mais</td><td>≤ 20 %</td><td>78 px (chão)</td><td>5,2 px · pinça</td></tr>
+</tbody></table></div>
+<h4>Caminho Unity</h4>
+<ul>
+<li><code>WallPanelView</code>: UIDocument em world space (<code>PanelRenderMode.WorldSpace</code>, <code>worldSpaceSize</code> fixo = 240 px de desenho), escala do transform por <code>WallPanelSizeRule</code>. Nativo.</li>
+<li><code>WallPanelTurnRule</code> nasce de <code>OnTapFacingRule</code> (teto em vez de dobra); <code>WorldSpotRule</code> nasce de <code>OnTapSpotRule</code>; <code>ScreenBandRule</code> nova (C# puro, EditMode).</li>
+<li>Linha: um <code>LineRenderer</code> (alinhamento TransformZ, plano da parede), partilhado com <code>MarkerLeaderLine</code>.</li>
+<li>Pinça e arrastar: EnhancedTouch, projeção no plano da parede (raycast). <code>OnTapView</code> e <code>CardOnWallView</code> passam a conteúdos.</li>
+</ul>
+</section>
+
+<section class="blk" id="migrar"><h2>4 · Migração</h2>
+<ol>
+<li>Novo registo das classes: Lab <code>D.wall.world</code> (<code>world/world.js</code>, que já tem a faixa); Unity <code>WallConfigData.world_classes</code>.</li>
+<li><code>D.app.onTap.line_cm</code> e <code>OnTapSettings.line_cm</code> → linha da classe Painel; sai a linha “Line at most” de 2.7.</li>
+<li>Saem <code>TAP_DECL.hinge_deg</code>, <code>OnTapDecl.HingeDeg</code> e a parte Facing do composer → “Virar para mim” da classe.</li>
+<li>Sai <code>D.guide.cwForm</code> (Painel · Leque): a forma vem do estilo (já decidido no V1f2).</li>
+<li><code>tapSpotSolve</code> + <code>wtHomeSolve</code> + <code>cwPlace</code> → um solver; Unity <code>OnTapSpotRule</code> → <code>WorldSpotRule</code>. <code>labelsPlace</code> / <code>MarkerOverlapResolver</code> ficam (algoritmos das etiquetas), a ler a mesma faixa e escada.</li>
+<li><code>wallLabelBand</code> + <code>wallUnderSheet</code> + <code>tapBand</code> + <code>wtTopBand/wtFootBand</code> + contas do <code>cwPlace</code> → uma faixa (<code>ScreenBandRule</code>).</li>
+<li><code>TAP_SCALE</code> + <code>wtAzuSize</code> + tamanhos do cartão → uma regra de tamanho por classe, com uma só conversão cm → px (<code>modelWallCm</code>).</li>
+<li>Fios: <code>.cw-str</code>, linha do On tap, linhas guia → um componente de linha (pele no estilo, comprimento na classe); o balão guarda a trela (comportamento do Azu).</li>
+<li>Editor: 2.5 renomeado “No mundo” (tabela de classes primeiro, depois LOD · Zoom · Deslocamento); 1.3 com linha de referência; 1.2 › Componentes ganha Painel na parede (só pele).</li>
+</ol>
+</section>
+
+<section class="blk" id="perg"><h2>5 · Perguntas (recomendação tomada)</h2>
+<div class="q"><b>Desempate entre etiquetas:</b> o Lab cede a de menor prioridade, o Unity é simétrico. Recomendo <b>menor prioridade cede</b> nos dois (a escada fica uma só).</div>
+<div class="q"><b>Tamanho do marcador:</b> o Lab usa pt de ecrã, o Unity cm reais por nível. Recomendo <b>cm por nível com mínimo de 44 px</b> (toque), igual em ambos.</div>
+<div class="q"><b>Chão de 20 %:</b> a 20 % o texto M tem ~5 px. Recomendo manter os 20 % como pediste, com a linha passiva de legibilidade e a pinça; alternativa: chão a 45 % (legível sempre, tapa mais parede).</div>
+</section>
+</div></body></html>
