@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V7c Vidro</title>
+<style>
+:root{--bg:#f6f4ef;--fg:#1d1b18;--mut:#5d574e;--card:#fff;--line:#ddd6ca;--acc:#1e3a8a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16150f;--fg:#efe9df;--mut:#b4ab9c;--card:#211f1a;--line:#3a362e;--acc:#9db4ff}}
+:root[data-theme="dark"]{--bg:#16150f;--fg:#efe9df;--mut:#b4ab9c;--card:#211f1a;--line:#3a362e;--acc:#9db4ff}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:20px;margin:36px 0 8px;border-top:1px solid var(--line);padding-top:20px}
+.sub{color:var(--mut)}ul{margin:6px 0 10px 20px;padding:0}li{margin:2px 0}
+.prints{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;max-width:100%}
+figure img{display:block;max-width:100%;height:auto;border-radius:6px}figure.ph img{width:260px}figure.ed img{width:520px}
+figcaption{font-size:13px;color:var(--mut);margin-top:6px;max-width:520px}
+.dec{background:var(--card);border-left:4px solid var(--acc);padding:8px 12px;border-radius:6px;margin:8px 0}
+</style></head><body><main>
+<h1>V7c · O estilo Vidro</h1>
+<p class="sub">Fase 1 · Base: telemóvel ao alto, EN, texto M; Premium (Vidro) claro e escuro, Playful (Balões) claro.</p>
+
+<h2>1 · O vidro claro e o escuro no ecrã de RA</h2>
+<ul><li>O ecrã de RA real (espécime e): a linha de cima, o painel do botão RA, os nomes, o Mini, a barra.</li>
+<li>Claro: vidro denso a 88 % (linear) com volume suave. Escuro: d2, 92 % com aro de luz, sombra interior e sombra projetada.</li>
+<li>Uma só densidade: todas as peças leem o mesmo token (o teste não encontra densidades próprias).</li></ul>
+<div class="prints">
+<figure class="ph"><img src="v7c/e_premium_light_photo.png" alt=""><figcaption>Vidro claro · parede como fotografada</figcaption></figure>
+<figure class="ph"><img src="v7c/e_premium_dark_photo.png" alt=""><figcaption>Vidro escuro (d2) · parede como fotografada</figcaption></figure>
+<figure class="ph"><img src="v7c/e_playful_light_photo.png" alt=""><figcaption>Balões claro: o autocolante próprio, sem vidro</figcaption></figure>
+</div>
+<p><b>A verificar:</b> o claro está denso de mais ou certo? O volume claro (aro branco, sombra leve) lê-se como peça?</p>
+<div class="dec">Valores do volume claro (propostos por mim): aro branco 70 % em cima, anel 40 %, sombra interior 10 %, sombra projetada 22 %. Recomendo: manter.</div>
+
+<h2>2 · Sol e sombra (espécimes d e e)</h2>
+<ul><li>As paredes do V6: foto × 2,2 em luz linear (sol, azulejos brancos saturados) e × 0,45 (sombra).</li>
+<li>Limite medido pela regra por letra: claro 21 % (na sombra), escuro 86 % (ao sol). Os valores por defeito (88 / 92 %) passam.</li></ul>
+<div class="prints">
+<figure class="ph"><img src="v7c/e_premium_light_sun.png" alt=""><figcaption>Claro · sol</figcaption></figure>
+<figure class="ph"><img src="v7c/e_premium_light_shade.png" alt=""><figcaption>Claro · sombra</figcaption></figure>
+<figure class="ph"><img src="v7c/e_premium_dark_sun.png" alt=""><figcaption>Escuro · sol</figcaption></figure>
+<figure class="ph"><img src="v7c/e_premium_dark_shade.png" alt=""><figcaption>Escuro · sombra</figcaption></figure>
+<figure class="ph"><img src="v7c/d_premium_light_2.png" alt=""><figcaption>d · página de conteúdo, claro</figcaption></figure>
+<figure class="ph"><img src="v7c/d_premium_dark_2.png" alt=""><figcaption>d · página de conteúdo, escuro</figcaption></figure>
+</div>
+<div class="dec">A luz da câmara do Lab tem agora nos extremos as paredes do V6 (0 = sombra, 1 = sol). Recomendo: manter (um só critério de stress).</div>
+
+<h2>3 · O cursor da opacidade e o aviso</h2>
+<ul><li>1.2 Styles › Glass › Tokens › Glass: um cursor na célula Light ‖ Dark; o outro modo ao lado.</li>
+<li>Abaixo do limite medido aparece um aviso; o valor fica (nunca bloqueia).</li></ul>
+<div class="prints">
+<figure class="ed"><img src="v7c/slider_under_floor_editor.png" alt=""><figcaption>Abaixo do limite: o aviso</figcaption></figure>
+<figure class="ph"><img src="v7c/slider_under_floor_phone.png" alt=""><figcaption>Abaixo do limite, ao sol</figcaption></figure>
+<figure class="ph"><img src="v7c/slider_at_floor_phone.png" alt=""><figcaption>No limite (86 %)</figcaption></figure>
+<figure class="ph"><img src="v7c/slider_default_phone.png" alt=""><figcaption>Por defeito (92 %)</figcaption></figure>
+<figure class="ph"><img src="v7c/slider_max_phone.png" alt=""><figcaption>Máximo (100 %)</figcaption></figure>
+</div>
+
+<h2>4 · Volume, nuvem e deriva</h2>
+<ul><li>Opções do material Vidro (1.2 › Materials › Glass): Volume (ligado), Nuvem (desligada, 88-98 %), Deriva (desligada; parada com Movimento reduzido).</li>
+<li>No Unity: volume = sprites 9-slice; nuvem e deriva = material UI Shader Graph (só spike).</li></ul>
+<div class="prints">
+<figure class="ph"><img src="v7c/opt_volume_off_dark.png" alt=""><figcaption>Escuro · sem volume</figcaption></figure>
+<figure class="ph"><img src="v7c/opt_volume_on_dark.png" alt=""><figcaption>Escuro · com volume</figcaption></figure>
+<figure class="ph"><img src="v7c/opt_cloud_on_dark.png" alt=""><figcaption>Escuro · nuvem</figcaption></figure>
+<figure class="ph"><img src="v7c/opt_drift_dark_t3.png" alt=""><figcaption>Escuro · deriva, 3 s depois</figcaption></figure>
+<figure class="ph"><img src="v7c/opt_volume_off_light.png" alt=""><figcaption>Claro · sem volume</figcaption></figure>
+<figure class="ph"><img src="v7c/opt_volume_on_light.png" alt=""><figcaption>Claro · com volume</figcaption></figure>
+</div>
+<div class="dec">Nuvem: ficar como opção desligada por defeito. Recomendo: sim (no vidro denso quase não se vê).</div>
+
+<h2>5 · O Editor</h2>
+<div class="prints">
+<figure class="ed"><img src="v7c/editor_tokens_glass_premium.png" alt=""><figcaption>Tokens › Glass (Premium)</figcaption></figure>
+<figure class="ed"><img src="v7c/editor_tokens_glass_playful.png" alt=""><figcaption>Tokens › Glass (Balões: linhas a cinzento, com a razão)</figcaption></figure>
+<figure class="ed"><img src="v7c/editor_materials_glass.png" alt=""><figcaption>Materials › Glass e + New material</figcaption></figure>
+</div>
+
+<h2>O que mudou</h2>
+<ul><li>Opacidade do vidro por modo (linear) com cursor e aviso; volume, nuvem e deriva como opções do material.</li>
+<li>Regra por letra na medição de contraste; limite medido nas paredes de sol e sombra.</li>
+<li>Espécimes d e e; + New material; os botões da visita guiada com um fundo claro seguro em luz linear.</li></ul>
+<h2>Onde abrir no Lab</h2>
+<ul><li>App › 1.2 Styles › Glass › Tokens › Glass (▸ abre o espécime e).</li><li>App › 1.2 Styles › Materials › Glass.</li>
+<li>Ask Azu › consola: ds_spec_e, ds_spec_e_sun, ds_spec_e_shade, ds_spec_d.</li></ul>
+</main></body></html>

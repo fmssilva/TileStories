@@ -60,7 +60,7 @@ const url = labUrl('#probe');
   const lead = (t, l) => LEADS[l].some(x => x && String(t).indexOf(x) === 0);
   const strays = []; for (const poi in TOURS) for (const l of ['en', 'pt']) dp(poi, l).forEach(s => norm(s.deep).split(' ').forEach(w => { if (w && !/^\d+$/.test(w) && TOURS[poi][l].have.indexOf(' ' + w + ' ') < 0) strays.push(poi + ':' + l + ':' + w); }));
   ok('[deep] each step\'s deep part is the words its rule left out: the Torreão\'s text its further sentence ("In the paintings of the river front…"), each gallery its pictures\' own captions after a lead of its set (round 17b: "Swipe through and you\'ll find the square with the palace…, then …"), EN and PT; only the card\'s words and the deep words',
-    !!torText && /^In the paintings of the river front, it is the tower with the dome/.test(torText.deep) && !!torGal && lead(torGal.deep, 'en') && !!ribGal && lead(ribGal.deep, 'en') && /the square with the palace and its corner tower by the river, then /.test(ribGal.deep) && !/painting of/i.test(ribGal.deep) && dp('torreao', 'pt').length === 2 && lead(dp('river', 'pt')[0].deep, 'pt') && !strays.length,
+    !!torText && /^In the paintings of the river front, it is the tower with the dome/.test(torText.deep) && !!torGal && lead(torGal.deep, 'en') && !!ribGal && lead(ribGal.deep, 'en') && /the square with the palace and its corner tower by the river, then /.test(ribGal.deep) && !/painting of/i.test(ribGal.deep) && dp('torreao', 'pt').length === 3 && lead(dp('river', 'pt')[0].deep, 'pt') && !strays.length,
     { torText: torText && torText.deep, torGal: torGal && torGal.deep, strays: strays.slice(0, 6) });
   const noDeep = []; for (const poi in TOURS) TOURS[poi].en.steps.forEach(s => { if (s.deep && (/^(teaser|end|open)$/.test(s.act) || s.kind === 'knowledge_check' || s.kind === 'timeline' || s.kind === 'before_after')) noDeep.push(poi + ':' + s.id); });
   const ribPar = TOURS.painting.en.steps.filter(s => s.act === 'read' && /^a:r:/.test(s.id));
@@ -107,7 +107,7 @@ const url = labUrl('#probe');
   const listNote = await R('ui.tab="guide";ui.op={};ui.op.gt1=true;ui.op.s7auto=true;ui.level=3;pointOpen("torreao");ui.view="main";ui.stop="full";renderAll(false);var n=[].filter.call(ed.querySelectorAll(\'[data-fo="s7auto"] .note\'),function(x){return/^The tour made from/.test(x.textContent)})[0];var m=ed.querySelectorAll(\'[data-fo="s7auto"] .attbl .atmore\');JSON.stringify({note:n?n.textContent:"",more:[].map.call(m,function(x){return x.textContent}),len:[].map.call(ed.querySelectorAll(\'[data-fo="s7auto"] .attbl .atmorelen\'),function(x){return x.textContent}),hero:(scr.querySelector(".hero .gstart")||{}).textContent})');
   const ln = JSON.parse(listNote), tm = TOURS.torreao.en;
   ok('[minutes] the tour\'s length is the short version\'s (tourMinutes = the short lines\' own sum, the hero\'s "· short"); the Editor\'s step list shows both lengths and each deep part under its step',
-    tm.min === tm.shortMin && /· short$/.test(ln.hero) && /with every Tell me more \(2 steps\) about \d+ min/.test(ln.note) && ln.more.length === 2 && ln.len.length === 2 && /^\+\d+ w · \d+ s$/.test(ln.len[0]), { min: tm.min, short: tm.shortMin, ln });
+    tm.min === tm.shortMin && /· short$/.test(ln.hero) && /with every Tell me more \(3 steps\) about \d+ min/.test(ln.note) && ln.more.length === 3 && ln.len.length === 3 && /^\+\d+ w · \d+ s$/.test(ln.len[0]), { min: tm.min, short: tm.shortMin, ln });
   await R('pointOpen("painting");ui.tab="card";renderAll(false);""');
   tsec('deep');
 

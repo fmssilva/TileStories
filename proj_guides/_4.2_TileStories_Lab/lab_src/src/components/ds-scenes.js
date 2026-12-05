@@ -76,12 +76,13 @@ function dsInkClip(el,r){var l=r.left,t=r.top,R=r.right,b=r.bottom;for(var e=el;
     var q=e.getBoundingClientRect();l=Math.max(l,q.left);t=Math.max(t,q.top);R=Math.min(R,q.right);b=Math.min(b,q.bottom)}
   return R-l<1||b-t<1?null:{left:l,top:t,right:R,bottom:b,width:R-l,height:b-t}}
 // Every visible word and icon: {what, kind (text | large | icon), ink, box (page px, relative to the phone)}
-function dsInkParts(){dsInkFlat(true);var out=[],pr=ph.getBoundingClientRect(),tw=document.createTreeWalker(ph,NodeFilter.SHOW_TEXT),n,box=function(r){return{x:r.left-pr.left,y:r.top-pr.top,w:r.width,h:r.height}};
+function dsInkParts(o){dsInkFlat(true);var out=[],pr=ph.getBoundingClientRect(),lt=o&&o.letters,tw=document.createTreeWalker(ph,NodeFilter.SHOW_TEXT),n,box=function(r){return{x:r.left-pr.left,y:r.top-pr.top,w:r.width,h:r.height}};
   /* round V1b: each line's own box (a wrapped, centred text's union box reached past its round balloon onto the outline: 1.00:1) */
   while((n=tw.nextNode())){if(!n.nodeValue.trim())continue;var el=n.parentElement;if(!el||el.closest("svg,style,script,.tap-morph,.hapring"))continue;var rg=document.createRange();rg.selectNodeContents(n);
     var cs=getComputedStyle(el),fs=parseFloat(cs.fontSize),big=fs>=24||fs>=18.66&&+cs.fontWeight>=700;
     [].forEach.call(rg.getClientRects(),function(lr){var r=dsInkClip(el,lr);if(!r||r.width<2||!dsInkShown(el,r))return;
-      out.push({what:(el.className&&String(el.className).split(" ")[0]||el.tagName.toLowerCase())+' "'+n.nodeValue.trim().slice(0,28)+'"',kind:big?"large":"text",ink:dsInkRgba(cs.color),box:box(r)})})}
+      var q={what:(el.className&&String(el.className).split(" ")[0]||el.tagName.toLowerCase())+' "'+n.nodeValue.trim().slice(0,28)+'"',kind:big?"large":"text",ink:dsInkRgba(cs.color),box:box(r)};
+      if(lt){var k=pr.width/ph.offsetWidth;q.letters=dsLetterBoxes(n,pr).map(function(L){return{x:L.x*k,y:L.y*k,w:L.w*k,h:L.h*k}}).filter(function(L){return L.x+L.w>q.box.x&&L.x<q.box.x+q.box.w&&L.y+L.h>q.box.y&&L.y<q.box.y+q.box.h})}out.push(q)})}
   /* the wall's labels, drawn on the world layer (world/world.js WORLD.placed: their box, ink and size) */
   var wc=ph.querySelector("#world,.world");   /* round V1c: the world layer is #world (".world" found none: no wall label was counted) */
   /* round V1d: measured on its words' own box (q.tb: inside the plate), as a DOM text's line box */
@@ -100,15 +101,67 @@ function dsInkParts(){dsInkFlat(true);var out=[],pr=ph.getBoundingClientRect(),t
    ratio on it; resolves {parts, fails, worst} (worst: the 5 lowest ratios). dsInkKey ranks the pixels (the lowest is the worst). */
 function dsInkRatio(ink,c){var o=ink[3]<1?themeOver(ink,c):ink,a=themeLum(o),b=themeLum(c);return(Math.max(a,b)+0.05)/(Math.min(a,b)+0.05)}
 function dsInkKey(ink,c){return dsInkRatio(ink,c)}
-function dsInkMeasure(b64,parts){return new Promise(function(res){var im=new Image();im.onload=function(){var cv=document.createElement("canvas");cv.width=im.width;cv.height=im.height;var x=cv.getContext("2d");x.drawImage(im,0,0);
-    var pr=ph.getBoundingClientRect(),k=im.width/pr.width,d=x.getImageData(0,0,im.width,im.height).data,W=im.width,H=im.height;
+/* ----- round V7c: the rule per letter (30 §3.5, WCAG F83 "behind each letter"): in each letter at least 95 % of its stroke pixels at the
+   threshold and none under 3:1 (icons and large words: 95 % at 3:1). The worst pixel stays the quick first pass: a part that passes it is
+   done; a part that fails it is measured letter by letter ----- */
+function dsLetterPass(rs,need){if(!rs||!rs.length)return true;var ok=0,lo=Infinity;rs.forEach(function(r){if(r>=need)ok++;if(r<lo)lo=r});return ok/rs.length>=0.95&&(need<=3||lo>=3)}
+// Each letter's box of a text node (phone px), for the rule per letter
+function dsLetterBoxes(n,pr){var out=[],t=n.nodeValue,k=pr.width/ph.offsetWidth;for(var i=0;i<t.length;i++){if(/\s/.test(t[i]))continue;var r=document.createRange();r.setStart(n,i);r.setEnd(n,i+1);var b=r.getBoundingClientRect();
+    if(b.width>0.5&&b.height>0.5)out.push({ch:t[i],x:(b.left-pr.left)/k,y:(b.top-pr.top)/k,w:b.width/k,h:b.height/k})}return out}
+// A letter's stroke pixels, drawn in its own font on a canvas at scale sc: [[x, y] in phone px] (ink coverage at least half)
+function dsLetterStrokes(L,font,sc){sc=sc||2;var W=Math.ceil(L.w*sc)+2,H=Math.ceil(L.h*sc)+2,cv=document.createElement("canvas");cv.width=W;cv.height=H;var x=cv.getContext("2d");x.scale(sc,sc);x.font=font;x.textBaseline="alphabetic";   /* the canvas's own default fill: opaque black, the mask's ink */
+  var m=x.measureText(L.ch),asc=m.actualBoundingBoxAscent||L.h*0.7,des=m.actualBoundingBoxDescent||0;x.fillText(L.ch,0,(L.h+asc-des)/2);var d=x.getImageData(0,0,W,H).data,out=[];
+  for(var yy=0;yy<H;yy++)for(var xx=0;xx<W;xx++)if(d[(yy*W+xx)*4+3]>=128)out.push([L.x+xx/sc,L.y+yy/sc]);return out}
+/* the glass pieces' letters on the phone now: every word whose nearest painted ground is the glass (--ts-glass-over: the material's class
+   and the pieces that paint it), with its ink and its need */
+function dsGlassColour(tok){var t=document.createElement("i");t.style.cssText="position:absolute;background:var("+(tok||"--ts-glass-over")+")";ph.appendChild(t);var c=getComputedStyle(t).backgroundColor;t.remove();return c}
+function dsGroundOf(el){for(var e=el;e&&e!==ph;e=e.parentElement){var c=getComputedStyle(e).backgroundColor;if(dsInkRgba(c)[3]>0.02)return{el:e,c:c}}return null}
+function dsGlassLetters(){var gc=dsGlassColour(),pr=ph.getBoundingClientRect(),tw=document.createTreeWalker(ph,NodeFilter.SHOW_TEXT),n,out=[];
+  while((n=tw.nextNode())){if(!n.nodeValue.trim())continue;var el=n.parentElement;if(!el||el.closest("svg,style,script"))continue;var g=dsGroundOf(el);if(!g||g.c!==gc)continue;
+    var r=el.getBoundingClientRect();if(!dsInkShown(el,r))continue;var cs=getComputedStyle(el),fs=parseFloat(cs.fontSize),big=fs>=24||fs>=18.66&&+cs.fontWeight>=700,font=cs.fontStyle+" "+cs.fontWeight+" "+cs.fontSize+" "+cs.fontFamily;
+    dsLetterBoxes(n,pr).forEach(function(L){L.font=font;L.ink=dsInkRgba(cs.color);L.need=big?3:4.5;out.push(L)})}return out}
+/* ----- the readability floor of the glass (round V7c; App › 1.2.1 Tokens › Glass's warning): the lowest linear opacity at which every letter
+   on the glass passes the rule per letter, on V6's walls: the camera's picture (UI hidden) times 2.2 in linear light, clipped (sun: the white
+   tiles at 255, the worst under light ink) and times 0.45 (shade: the worst under dark ink). Composed as Unity does, in linear light,
+   analytically (no capture): the tint at the opacity over each stroke pixel's wall. The volume and the blur are not counted ----- */
+function glassFloorCalc(wall,letters,tint,walls){var W=wall.width,H=wall.height,d=wall.data,tl=[0,1,2].map(function(i){return themeLin(tint[i])}),res={floor:0,wall:"",n:letters.length,unreached:false};
+  var Ls=letters.map(function(L){var il=themeLum(L.ink),px=dsLetterStrokes(L,L.font).map(function(p){var x=Math.max(0,Math.min(W-1,Math.round(p[0]))),y=Math.max(0,Math.min(H-1,Math.round(p[1]))),i=(y*W+x)*4;return[themeLin(d[i]),themeLin(d[i+1]),themeLin(d[i+2])]});return{il:il,need:L.need,px:px}}).filter(function(x){return x.px.length>=3});
+  (walls||[["sun",2.2],["shade",0.45]]).forEach(function(w){var pass=function(op){return Ls.every(function(L){return dsLetterPass(L.px.map(function(p){var c=[0,1,2].map(function(i){return op*tl[i]+(1-op)*Math.min(1,p[i]*w[1])}),
+        ul=0.2126*c[0]+0.7152*c[1]+0.0722*c[2];return(Math.max(ul,L.il)+0.05)/(Math.min(ul,L.il)+0.05)}),L.need)})},lo=0,hi=1;
+    if(!pass(1)){res.unreached=true;res.floor=1;res.wall=w[0];return}if(pass(0))return;for(var k=0;k<9;k++){var m=(lo+hi)/2;if(pass(m))hi=m;else lo=m}var f=Math.ceil(hi*100)/100;if(f>res.floor){res.floor=f;res.wall=w[0]}});
+  if(!res.wall){res.wall="sun"}return res}
+// Measure the floor of the style and mode the phone shows now (the camera's picture from screen/clip.js's frame, the letters on the glass)
+function glassFloorMeasure(){var r=profileNow(),g=themeGlassAt(r.style,r.mode);if(!g)return Promise.resolve(null);var letters=dsGlassLetters();if(!letters.length)return Promise.resolve(null);
+  return clipFrame({camera:true}).then(function(u){return new Promise(function(res){if(!u){res(null);return}var im=new Image();im.onload=function(){var cv=document.createElement("canvas");cv.width=im.width;cv.height=im.height;var x=cv.getContext("2d");x.drawImage(im,0,0);
+    var f=glassFloorCalc(x.getImageData(0,0,im.width,im.height),letters,themeRgba(g.tint));f.style=r.style;f.mode=r.mode;ui.glassFloor=ui.glassFloor||{};ui.glassFloor[r.style+"|"+r.mode]=f;emit("glassFloor.measured",f);res(f)};im.src=u})})}
+var GLASS_FLOOR_T=0;
+function glassFloorSoon(){clearTimeout(GLASS_FLOOR_T);GLASS_FLOOR_T=setTimeout(function(){glassFloorMeasure().then(function(f){if(f&&typeof renderEditorLater==="function")renderEditorLater()})},700)}
+/* every translucent ground right over the camera on the phone now (Main AR; a part that sits on another ground, the ✦ on the bar, is that
+   ground's): the ones whose colour is not the glass token (one density: none) */
+function glassLocalDensities(){var gc=dsGlassColour(),ab=dsGlassColour("--ts-action-button"),out=[],painted=function(e){for(var q=e.parentElement;q&&q!==ph;q=q.parentElement)if(dsInkRgba(getComputedStyle(q).backgroundColor)[3]>0.05)return true;return false};
+  ph.querySelectorAll("*").forEach(function(e){if(e.closest(".scr,.ts-sheet,#world,svg"))return;var cs=getComputedStyle(e),c=dsInkRgba(cs.backgroundColor);if(c[3]<0.05||c[3]>0.99||painted(e)||cs.backgroundColor===ab)return;   /* the AI button: a control's own fill (V1c), not glass */
+    var r=e.getBoundingClientRect();if(!dsInkShown(e,r)||r.width<8||r.height<8)return;if(cs.backgroundColor!==gc)out.push((String(e.className)||e.tagName).split(" ")[0]+" "+cs.backgroundColor)});return out}
+AGSCENES.push({id:"ds_spec_d",where:"wall",label:"Design system · specimen d · a content page: the card page at Full (title, lede, quote, gallery, list, map) in the look the phone shows",
+  q:T("nothing: opens the card page","nada: abre a página do cartão"),expect:T("The demo card at Full, its blocks in the current style and mode.","O cartão de demonstração em Inteiro, com os blocos no estilo e modo atuais."),setup:function(){},
+  act:function(){kitSpecOpen("d");return gsWait(400).then(function(){var n=scr.querySelectorAll('[data-ref^="b:"]').length;return[ui.view==="democard"&&ui.stop==="full"&&n>0,"the card page at Full, "+n+" blocks",n]})}});
+[["e","",""],["e_sun",1," · on the sunlit wall"],["e_shade",0," · on the shaded wall"]].forEach(function(v){AGSCENES.push({id:"ds_spec_"+v[0],where:"wall",label:"Design system · specimen e · the AR screen over the wall"+v[2]+": top row, AR panel, labels, Mini, bar; the glass's readability floor measured",
+  q:T("nothing: opens the AR screen","nada: abre o ecrã de RA"),expect:T("Main AR with the AR panel open and the Mini; the glass one density; the floor measured (App › 1.2.1 Tokens › Glass).","O ecrã de RA com o painel aberto e o Mini; o vidro numa só densidade; o limite medido."),setup:function(){},
+  act:function(){kitSpecOpen("e",v[1]===""?undefined:v[1]);return gsWait(900).then(glassFloorMeasure).then(function(f){var loc=glassLocalDensities();return[!!f&&!loc.length,f?"floor "+Math.round(f.floor*100)+" % ("+f.wall+" wall, "+f.n+" letters); local densities: "+(loc.length?loc.join(", "):"none"):"no glass letters measured",{floor:f,local:loc}]})}})});
+function dsInkMeasure(b64,parts,b64ink){var ld=function(s){return new Promise(function(r){if(!s){r(null);return}var i=new Image();i.onload=function(){r(i)};i.src="data:image/png;base64,"+s})};
+  return ld(b64ink).then(function(imk){return new Promise(function(res){var im=new Image();im.onload=function(){var cv=document.createElement("canvas");cv.width=im.width;cv.height=im.height;var x=cv.getContext("2d");x.drawImage(im,0,0);
+    var pr=ph.getBoundingClientRect(),k=im.width/pr.width,d=x.getImageData(0,0,im.width,im.height).data,W=im.width,H=im.height,dk=null;
+    if(imk){var cvk=document.createElement("canvas");cvk.width=W;cvk.height=H;var xk=cvk.getContext("2d");xk.drawImage(imk,0,0,W,H);dk=xk.getImageData(0,0,W,H).data}
+    /* the rule per letter on one part: each letter's strokes (the capture with the ink against the one without: coverage at least half) */
+    var perLetter=function(p,need){if(!dk||!p.letters||!p.letters.length)return null;var il=themeLum(p.ink),bad=0;p.letters.forEach(function(L){var rs=[],x0=Math.max(0,Math.floor(L.x*k)),y0=Math.max(0,Math.floor(L.y*k)),x1=Math.min(W,Math.ceil((L.x+L.w)*k)),y1=Math.min(H,Math.ceil((L.y+L.h)*k));
+        for(var yy=y0;yy<y1;yy++)for(var xx=x0;xx<x1;xx++){var i=(yy*W+xx)*4,u=themeLum([d[i],d[i+1],d[i+2]]),f=themeLum([dk[i],dk[i+1],dk[i+2]]),dd=il-u;if(Math.abs(dd)<0.01||(f-u)/dd<0.5)continue;rs.push((Math.max(il,u)+0.05)/(Math.min(il,u)+0.05))}
+        if(rs.length>=3&&!dsLetterPass(rs,need))bad++});return bad};
     /* round V1b: the box inset by 1 px (its rounding never reaches a neighbour's rim or ink), kept at least one pixel */
     var rows=(parts||dsInkParts()).map(function(p){var ins=p.box.w>3&&p.box.h>3?1:0,x0=Math.max(0,Math.floor((p.box.x+ins)*k)),y0=Math.max(0,Math.floor((p.box.y+ins)*k)),x1=Math.min(W,Math.ceil((p.box.x+p.box.w-ins)*k)),y1=Math.min(H,Math.ceil((p.box.y+p.box.h-ins)*k)),
         ink=p.ink,worst=null,kw=Infinity;
       for(var yy=y0;yy<y1;yy++)for(var xx=x0;xx<x1;xx++){var i=(yy*W+xx)*4,c=[d[i],d[i+1],d[i+2]],kc=dsInkKey(ink,c);if(kc<kw){kw=kc;worst=c}}
-      if(!worst)return null;var inkW=ink[3]<1?themeOver(ink,worst):ink,ratio=dsInkRatio(ink,worst),need=p.kind==="text"?4.5:3;
-      return{what:p.what,kind:p.kind,need:need,ratio:Math.round(ratio*100)/100,ink:inkW.slice(0,3),worst:worst}}).filter(Boolean);
-    res({parts:rows.length,fails:rows.filter(function(r){return r.ratio<r.need}),worst:rows.slice().sort(function(a,b){return a.ratio/a.need-b.ratio/b.need}).slice(0,5)})};im.src="data:image/png;base64,"+b64})}
+      if(!worst)return null;var inkW=ink[3]<1?themeOver(ink,worst):ink,ratio=dsInkRatio(ink,worst),need=p.kind==="text"?4.5:3,lb=ratio<need?perLetter(p,need):null;
+      return{what:p.what,kind:p.kind,need:need,ratio:Math.round(ratio*100)/100,ink:inkW.slice(0,3),worst:worst,letters:lb===null?undefined:lb===0?"pass":lb+" failed"}}).filter(Boolean);
+    res({parts:rows.length,fails:rows.filter(function(r){return r.ratio<r.need&&r.letters!=="pass"}),byLetter:rows.filter(function(r){return r.letters==="pass"}).length,worst:rows.slice().sort(function(a,b){return a.ratio/a.need-b.ratio/b.need}).slice(0,5)})};im.src="data:image/png;base64,"+b64})})}
 AGSCENES.push({id:"ds_components",where:"wall",label:"Design system · the three label families (chrome, content on the wall, system notices) in the four looks, each pair apart in at least 2 of ground, face and shape",
   q:T("nothing: measures the search, On tap and the offline notice in each look","nada: mede a pesquisa, o toque e o aviso offline em cada aspeto"),
   expect:T("In every look the chrome is glass or plain, sans, a pill; the content serif or rounded, an arch or drawn; the notice an ink plate, sans, straight: every two at least 2 apart.","Em cada aspeto o cromado é vidro, sans, pílula; o conteúdo serifado ou arredondado, arco ou desenhado; o aviso uma placa escura, sans, reta: cada par difere em pelo menos 2."),
@@ -174,7 +227,7 @@ AGSCENES.push({id:"ds_frameguard",where:"wall",label:"Design system · the frame
       var ok=d.slow==="calm"&&d.back==="full";P.profile.theme="premium";emit("profileChanged","theme");return otsEnd([ok,"50 ms frames: 3 steps in "+d.slowS+" s, the bob "+d.slow+"; 16 ms frames: back in "+d.backS+" s, the bob "+d.back,d])})}});
 /* the specimens (V7b, the developer presses them from the console as test15z does): each opens its specimen screen and counts its variants
    drawn and the ones not offered (each with its reason); the contrast of every variant is test15z's [variants] (dsInkParts on each cell) */
-KIT_SPECS.forEach(function(x){AGSCENES.push({id:"ds_spec_"+x[0],where:"wall",label:"Design system · specimen "+x[0]+" · "+x[1].toLowerCase()+": every kind × state × context of its families, in the look the phone shows",
+KIT_SPECS.filter(function(x){return!/[de]/.test(x[0])}).forEach(function(x){AGSCENES.push({id:"ds_spec_"+x[0],where:"wall",label:"Design system · specimen "+x[0]+" · "+x[1].toLowerCase()+": every kind × state × context of its families, in the look the phone shows",
   q:T("nothing: opens the specimen","nada: abre o espécime"),
   expect:T("Every variant drawn under its state's name; a variant that does not exist is a dash with its reason; app chrome over a camera picture.","Cada variante desenhada sob o nome do seu estado; uma variante que não existe é um traço com a razão; o cromo da app sobre uma imagem da câmara."),
   setup:function(){},

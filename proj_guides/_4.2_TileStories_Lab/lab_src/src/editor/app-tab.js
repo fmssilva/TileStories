@@ -165,7 +165,7 @@ function edApp(){var h="",grp=function(t,s){return'<div class="sub2 gth">'+t+(s?
       grp("Depth and shadow")+appKnobRow("shadows","Shadows")+appKnobRow("depth","World depth")+
       grp("Type")+appKnobRow("voice","Type voice")+
       /* round L1c (the developer: the wall may be outdoors): Bright light, world/bright-light.js; V7f moves it to 1.4 AR screen and camera */
-      grp("Glass","Bright light: the glass over the camera in sun")+
+      grp("Glass","the glass over the camera: its material, its opacity per mode; Bright light in sun")+appGlassRows()+
       row("Bright light",pseg("D.app.brightLight.mode",["auto","off"],["Auto","Off"]),"Outdoors in sun the camera's picture washes the glass out. Auto (the default): past the threshold below (the camera frame's mean brightness: Unity's AR Foundation light estimation) the glass and the chips turn near solid and the wall labels' shadow stronger, in every style. Off: the style's own glass always.")+
       row("Bright light from",pslider("D.app.brightLight.threshold",0.5,1,0.05),"The camera frame's mean brightness (0-1) at which Bright light turns on: 0.8 by default, a sunlit wall of pale tiles. Try it with Ask Azu's console › Camera light.",true)+
       grp("Accessibility")+appKnobRow("focus","Focus ring")},1);
@@ -237,12 +237,54 @@ function appThemesRows(){return note("The visitor picks a Theme (Premium or Play
 /* another Theme's style changes only that Theme's phone: behaviour for the self-test's Premium phone (its demo shows it), exact key */
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.app\\.themes\\.playful$|"));
 rowDemos(function(key){var m=/^D\.app\.themes\.(\w+)$/.exec(key);if(m)return{stop:"half",wait:0,act:function(){P.profile.theme=m[1];emit("profileChanged","theme")},ring:".hero|.gsec"}});
+/* ----- round V7c: 1.2.1 Tokens › Glass: the material the style wears over the camera and its opacity, a design cell per Theme and Mode (the
+   Light ‖ Dark above picks the mode; the other mode's value beside it), with the readability floor's warning (a warning, never a block).
+   A style that wears no glass (Balloons' sticker) shows the rows greyed with the reason ----- */
+function appGlassPct(v){return Math.round(+v*100)+" %"}
+function appGlassRows(){var st=appStyleShown(),s=themeStyle(st),mode=profileDims(scopeBarProfile()).mode,other=mode==="dark"?"light":"dark",g=themeGlassAt(st,mode),i=themeStyles().indexOf(s);
+  if(!g)return rowRo("Glass material","none: its own ground","Greyed: "+(s?s.name:st)+" draws its own ground over the camera (its sticker), not a glass material; a style that wears Glass offers it.")+
+    rowRo("Glass opacity","not offered","Greyed: no glass in "+(s?s.name:st)+" (its sticker's density is its own token).");
+  var go=themeGlassAt(st,other),fl=(ui.glassFloor||{})[st+"|"+mode],low=fl&&g.op<fl.floor-1e-9;
+  return row("Glass material",psel("D.theme.styles."+i+".material",materialGlassKeys().map(function(k){return[k,materialOf(k).name]})),"The material its glass pieces wear over the camera (the bar, the top buttons, the labels, the chips, the Mini, the panels): Glass or a copy of it (1.2 Styles › Materials). Its volume, cloud and drift are the material's.")+
+    row("Glass opacity · "+(mode==="dark"?"Dark":"Light"),pslider("D.app.theme.glassOpacity",0.5,1,0.01)+' <span class="sub" data-glass-other="'+other+'">'+(other==="dark"?"Dark":"Light")+": "+appGlassPct(go.op)+'</span>',
+      "How much of the camera the glass hides, in linear light (Unity's alpha as is): one density for every glass piece. Light ‖ Dark above picks the mode it edits; "+appGlassPct(g.own)+" is the style's own. "+
+      (fl?"Readability floor: "+appGlassPct(fl.floor)+", measured on the "+fl.wall+" wall (each letter: 95 % of its strokes at 4.5:1, none under 3:1).":"Its readability floor is measured when its ▸ opens the AR screen."))+
+    (low?note('<span data-glass-warn="'+mode+'">Under the readability floor: on the '+esc(fl.wall)+" wall the words on the glass need "+appGlassPct(fl.floor)+" at least. A warning: the value is kept.</span>","warn"):"")}
+/* + New material (V7c): a copy of a glass material, its options yours; read only until a style wears it (Tokens › Glass › Glass material) */
+function appNewMatOpen(){ui.nm={name:"",from:"glass",err:""};
+  kPopup({id:"newmat",title:"A new material",message:"A copy of the material you pick; no part wears it until a style picks it in Tokens › Glass.",fields:appNewMatFields,
+    buttons:[{label:"Create material",act:"create",kind:"main",def:true,ok:appNewMatValid},{label:"Cancel",act:"cancel"}],on:appNewMatAct})}
+function appNewMatFields(){var N=ui.nm;return row("Name",kField('data-nm="name" value="'+esc(N.name)+'" aria-label="The new material\'s name" placeholder="Frosted"'),"Its name in Materials and in a style's Glass material pick.")+
+  row("Copy of",kSelect('data-nm="from" aria-label="The material it copies"',materialGlassKeys().map(function(k){return[k,materialOf(k).name]}),N.from),"The material whose options it starts from.")+(N.err?note(esc(N.err),"warn"):"")}
+function appNewMatValid(){var n=String(ui.nm.name||"").trim().toLowerCase();return!!n&&!materialAll().some(function(m){return m.name.toLowerCase()===n})}
+function appNewMatAct(act){if(act!=="create"){ui.nm=null;return true}if(!appNewMatValid()){ui.nm.err="Give it a name no material has.";return false}
+  var u=edUndoOpen(false),k=materialCopy(ui.nm.from,String(ui.nm.name).trim());edUndoClose(u);ui.nm=null;ui.op["ap:mat:"+k]=true;renderAll(true);return true}
+ed.addEventListener("input",function(e){var t=e.target;if(!ui.nm||!t.dataset||t.dataset.nm!=="name")return;ui.nm.name=t.value;ui.nm.err="";kPopupSync()},true);
+ed.addEventListener("change",function(e){var t=e.target;if(!ui.nm||!t.dataset||t.dataset.nm!=="from")return;ui.nm.from=t.value},true);
+ed.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#ed [data-matnew]");if(b){e.preventDefault();appNewMatOpen()}});
+// A glass material's options (Volume, Cloud and its density, Cloud drift); read only while no style wears it
+function appMatOptRows(m){var o=materialOpts(m.key);if(!o||!m.glass)return"";var by=materialWornBy(m.key),p="D.app.materials."+m.key+".",lo=Math.min(+o.cloudLo,+o.cloudHi),
+    fl=Object.keys(ui.glassFloor||{}).map(function(k){return ui.glassFloor[k].floor}).reduce(function(a,b){return Math.max(a,b)},0);
+  if(!by.length)return rowRo("Worn by","no style yet","Read only until a style wears it (1.2.1 Tokens › Glass › Glass material).")+
+    rowRo("Volume",o.volume==="on"?"On":"Off","")+rowRo("Cloud",o.cloud==="on"?"On, "+appGlassPct(o.cloudLo)+" to "+appGlassPct(o.cloudHi):"Off","")+rowRo("Cloud drift",o.drift==="on"?"On":"Off","");
+  return rowRo("Worn by",by.map(function(s){return s.name}).join(", "),"The styles whose glass pieces wear it.")+
+    row("Volume",pseg(p+"volume",["on","off"],["On","Off"]),"A thin light rim on top, a soft inner shadow and a deeper drop shadow, so a piece stands off the wall without a denser glass (V6 d2). Unity: 9-slice sprites (Import).")+
+    row("Cloud",pseg(p+"cloud",["off","on"],["Off","On"]),"The glass's density varies in soft, still patches between the two values below, so the camera reads as patches, not a picture behind a pane. Off by default. Unity: a UI Shader Graph material (Build, a spike).")+
+    (o.cloud!=="on"?rowRo("Cloud from · to",appGlassPct(o.cloudLo)+" to "+appGlassPct(o.cloudHi),"Greyed: only with the cloud on.",true)+rowRo("Cloud drift",o.drift==="on"?"On":"Off","Greyed: only with the cloud on.",true):
+    row("Cloud from",pslider(p+"cloudLo",0.5,1,0.01),"The cloud's thinnest density (linear). The words' contrast stands on it: keep it at the readability floor or above.",true)+
+    (o.cloud==="on"&&fl&&lo<fl-1e-9?note('<span data-cloud-warn="1">The cloud\'s thinnest density is under the readability floor ('+appGlassPct(fl)+"). A warning: the value is kept.</span>","warn"):"")+
+    row("Cloud to",pslider(p+"cloudHi",0.5,1,0.01),"The cloud's densest patches (linear).",true)+
+    row("Cloud drift",pseg(p+"drift",["off","on"],["Off","On"]),"The cloud slides slowly (about 10 px a second); still under Reduce Motion. Off by default.",true))}
+/* the glass's opacity changes a colour token only (--ts-glass-over): the self-test's phone signature reads no computed colour, so it is classed
+   behaviour for the self-test (exact key); test16b [floor] and [onetoken] prove its effect on the phone */
+BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.app\\.theme\\.glassOpacity$|"));
+rowDemos(function(key){if(key==="D.app.theme.glassOpacity"||/^D\.theme\.styles\.\d+\.material$/.test(key)||/^D\.app\.materials\./.test(key))return{wall:true,wait:0,act:function(){kitSpecOpen("e")},ring:".ar-panel|.cmini"}});
 /* ----- 1.2.10 Materials (components/surfaces.js MATERIALS): each one's tokens in the bar's style and mode, its class, its users, its Unity path ----- */
 function appMaterials(){var t=themeResolve(themeMode(),themePicks());
   return note("Each material is defined once; a style, a component and a domain pick it by name and never redefine it. A new look of a ground is a new material here.")+
-    (ui.matNew?note("+ New… on a Material pick opened Materials: a new material is made here from V7c (Glass: its opacity per mode, volume and cloud); today each one is declared in code (components/surfaces.js MATERIALS).","warn"):"")+
-    MATERIALS.map(function(m){return fo("ap:mat:"+m.key,esc(m.name)+' <span class="sub">· '+esc(m.uses)+'</span>',null,function(){
-      return rowRo("Class",m.cls||"(drawn by its users: On tap's bodies)","The class a part takes to wear it"+(m.parts?"; its parts: "+m.parts:"")+".")+
+    '<p><button type="button" class="ubtn sm" data-matnew="1">+ New material</button></p>'+
+    materialAll().map(function(m){return fo("ap:mat:"+m.key,esc(m.name)+' <span class="sub">· '+esc(m.uses)+'</span>',null,function(){
+      return appMatOptRows(m)+rowRo("Class",m.cls||"(drawn by its users: On tap's bodies)","The class a part takes to wear it"+(m.parts?"; its parts: "+m.parts:"")+".")+
         row("Tokens",'<div class="apmat">'+m.tokens.map(function(n){var v=t[n];return'<span><code>'+esc(n)+'</code> '+(v!==undefined?appAddVal(String(v)):"-")+'</span>'}).join("")+'</div>',"Its tokens in the scope bar's Theme and mode (core/theme.js: per style and mode).")+
         appMatLooks(m)+rowRo("Unity",m.unity,"Its Unity path (V7 block 13).")},2)}).join("")}
 /* ----- round L1c: App › 1.2.3 Elements: the text steps (core/profile.js TEXT_STEPS), the shapes (components/shapes.js: each motif and
@@ -379,7 +421,7 @@ function appOpenLevel(pane,node,ids){ui.stylesPane=pane;ids.forEach(function(x){
 on("setOpt.answer",function(key,v){if(v!=="__new")return;var m=/^@D\.app\.components\.(\w+)\.(\w+)$/.exec(key);if(!m)return;var op=compOption(m[1],m[2]);if(!op||!op.source)return true;
   var c=/^configured:(\w+)$/.exec(op.source),path=key.slice(1);
   if(c){var nk=appCfgAdd(c[1],pvBar(path));scopeSet(path,nk,{at:scopeBarAt()});renderPhone(true);appOpenLevel("style","1.2.4",["ap:comp","ap:c:"+c[1],"ap:cfg:"+c[1],"ap:cfg:"+c[1]+":"+nk]);return true}
-  if(op.source==="materials"){ui.matNew=true;appOpenLevel("materials","1.2.10",["ap:mat"]);return true}
+  if(op.source==="materials"){appOpenLevel("materials","1.2.10",["ap:mat"]);return true}
   appOpenLevel("style","1.2.3",["ap:type"]);return true});
 ed.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-cfgadd],[data-cfgdel]");if(!a)return;e.preventDefault();e.stopPropagation();var u=edUndoOpen(false,a);
   if(a.dataset.cfgadd){var id=a.dataset.cfgadd,nk=appCfgAdd(id,compConfigured(id)[0].key);ui.op["ap:cfg:"+id]=true;ui.op["ap:cfg:"+id+":"+nk]=true}

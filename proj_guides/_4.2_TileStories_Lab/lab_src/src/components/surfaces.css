@@ -147,3 +147,13 @@
 .ts-mat-glass--lift-m{--ts-mat-lift-y:var(--ts-space-1);--ts-mat-lift-blur:var(--ts-space-4)}
 .ts-mat-glass.ts-mat-glass--read{background:var(--ts-glass-read)}
 .ts-mat-glass.ts-mat-glass--edge{border-color:var(--ts-glass-over-edge)}
+/* round V7c: the Glass material's options, as root classes (core/theme.js themeGlassClasses; only a style that wears Glass): Volume (the rim,
+   the inner shadow, the drop: 9-slice sprites in Unity), Cloud (a still noise of density between Lo and Hi over the lower one: UI Shader
+   Graph, a spike), Cloud drift (slow, still under Reduce Motion). Every glass piece: the class and the pieces on --ts-glass-over above */
+.ts-glass-vol .ts-mat-glass.ts-mat-glass,.ts-glass-vol .ts-pointer,.ts-glass-vol .ts-ibtn--over-media .ts-ibtn__disc,.ts-glass-vol .ts-btn--over-media,.ts-glass-vol .ts-chip--over-media,.ts-glass-vol .cw-tog{box-shadow:var(--ts-glass-volume),var(--ts-glass-drop)}
+.ts-glass-cloud .ts-mat-glass.ts-mat-glass,.ts-glass-cloud .ts-pointer,.ts-glass-cloud .ts-ibtn--over-media .ts-ibtn__disc,.ts-glass-cloud .ts-btn--over-media,.ts-glass-cloud .ts-chip--over-media,.ts-glass-cloud .cw-tog{
+  background:var(--ts-glass-cloud-img) 0 0/var(--ts-glass-cloud-size) var(--ts-glass-cloud-size),var(--ts-glass-cloud-lo)}
+.ts-glass-drift .ts-mat-glass.ts-mat-glass,.ts-glass-drift .ts-pointer,.ts-glass-drift .ts-ibtn--over-media .ts-ibtn__disc,.ts-glass-drift .ts-btn--over-media,.ts-glass-drift .ts-chip--over-media,.ts-glass-drift .cw-tog{animation:ts-glass-drift calc(var(--ts-duration-slow) * var(--ts-glass-drift-k)) linear infinite}
+.ts-motion-reduced.ts-glass-drift .ts-mat-glass.ts-mat-glass,.ts-motion-reduced.ts-glass-drift .ts-pointer,.ts-motion-reduced.ts-glass-drift .ts-ibtn--over-media .ts-ibtn__disc,.ts-motion-reduced.ts-glass-drift .ts-btn--over-media,.ts-motion-reduced.ts-glass-drift .ts-chip--over-media,.ts-motion-reduced.ts-glass-drift .cw-tog{animation:none}
+/* tween: the cloud material's noise offset over time (UI Shader Graph, its Time node), a spike */
+@keyframes ts-glass-drift{to{background-position:var(--ts-glass-cloud-size) calc(var(--ts-glass-cloud-size) * 0.4),0 0}}

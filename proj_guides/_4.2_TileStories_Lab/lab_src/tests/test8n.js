@@ -13,9 +13,9 @@ const url = labUrl('#probe');
   const pg = await R('var h=document.querySelector(".wrap > header"),r=ph.getBoundingClientRect();[h?getComputedStyle(h).display:"none",Math.round(r.top),Math.round(r.height),ph.offsetWidth,ph.offsetHeight]');
   ok('The page: no title above the phone; the phone is 390 x 844 and its frame fits the window (900 - 48 >= 844: at its size)', pg[0] === 'none' && pg[1] < 40 && pg[3] === 390 && pg[4] === 844 && pg[2] === 844, pg);
   await p.setViewportSize({ width: 1400, height: 760 }); await p.waitForTimeout(900);
-  const sh = await R('var c=labColumnBox();[ph.offsetHeight,Math.round(ph.getBoundingClientRect().height),c&&Math.round(Math.min(c.h,c.w/390*844))]');
+  const sh = await R('var c=labColumnBox(),st=document.querySelector(".grid.lab-col .stagebg");[ph.offsetHeight,Math.round(ph.getBoundingClientRect().height),c&&Math.round(c.h),!!st&&st.scrollHeight>st.clientHeight]');
   // P10.2 part 10 (merge plan item 124 h): the phone fits its column (the window under the page's top, the stage's room, the bar under it)
-  ok('...a shorter window: the same 844 px phone, its frame scaled to fit its column (P10.2 part 10: the column\'s room, not the window less 48)', sh[0] === 844 && sh[2] > 0 && sh[2] < 844 && Math.abs(sh[1] - sh[2]) <= 1, sh);
+  ok('...a shorter window: the same 844 px phone at its column\'s width (call 153 b: scale 1 at the default width), the column scrolling (its room under 844)', sh[0] === 844 && sh[1] === 844 && sh[2] > 0 && sh[2] < 844 && sh[3] === true, sh);
   await p.setViewportSize({ width: 1400, height: 900 }); await p.waitForTimeout(400);
   // 2. the introduction: first tour only, with the point's name; Azu walks in
   await R('P.guide.mute=true;startTour()'); await p.waitForTimeout(150);

@@ -140,8 +140,8 @@ on("kit.iconButton",function(arg){if(arg==="sheetx"){ui.kit.sheet="peek";return[
    uses it, its Unity path. A new look of a ground is a new material here, never a property of the domain. App › 1.2 Styles › Materials
    lists them. Unity: ThemeAsset.surfaces (PROPOSED: a SurfaceStyle list; the USS generator writes .ts-mat-<key>) ----- */
 var MATERIALS=[
-  {key:"glass",name:"Glass",cls:"ts-mat-glass",tokens:["--ts-glass-over","--ts-glass-over-ink","--ts-glass-over-edge","--ts-glass-over-shadow","--ts-glass-read","--ts-app-glass","--ts-app-glass-edge","--ts-app-glass-blur"],
-    parts:"--raised (the rim and the fitted lift: --lift-s, --lift-m, the large by default), --read (the reading density), --edge (a bordered piece's edge)",
+  {key:"glass",name:"Glass",cls:"ts-mat-glass",glass:true,tokens:["--ts-glass-tint","--ts-glass-opacity","--ts-glass-over","--ts-glass-over-ink","--ts-glass-over-edge","--ts-glass-volume","--ts-glass-drop","--ts-glass-over-shadow","--ts-app-glass-blur"],
+    parts:"--raised (the rim and the fitted lift: --lift-s, --lift-m, the large by default), --edge (a bordered piece's edge); --read is the one density (V7c). Its options (D.app.materials.glass): Volume, Cloud (its density between two values, still), Cloud drift",
     uses:"the action bar, the search, the pointers, the Mini, the AR panel, the card on the wall (one class: ts-mat-glass)",unity:"colour with alpha (Native, linear blend) + the rim; the lift a 9-slice sprite (Import); no blur behind a panel (V6)"},
   {key:"solid",name:"Solid",cls:"ts-panel--solid",tokens:["--ts-panel","--ts-hair","--ts-elevation-2"],uses:"sheets, the card, dialogs (the Panel's solid kind)",unity:"Native + a 9-slice shadow sprite"},
   {key:"ink",name:"Ink",cls:"ts-panel--ink",tokens:["--ts-system-bg","--ts-system-ink","--ts-system-ink-2"],uses:"app-state notices, tips (the Panel's ink kind)",unity:"Native"},
@@ -150,5 +150,34 @@ var MATERIALS=[
   {key:"wood",name:"Wood",cls:"",tokens:["--ts-mat-wood","--ts-mat-wood-2","--ts-mat-wood-edge","--ts-mat-wood-ink","--ts-mat-wood-ink-2","--ts-mat-wood-eye"],uses:"On tap's signpost (2.7)",unity:"9-slice with the grain + nail VectorImages"},
   {key:"brass",name:"Brass plaque",cls:"",tokens:["--ts-mat-brass","--ts-mat-brass-2","--ts-mat-brass-gold"],uses:"On tap's plaque and lectern (2.7)",unity:"9-slice"},
   {key:"scrim",name:"Photo scrim",cls:"ts-panel--scrim",tokens:["--ts-scrim-start","--ts-scrim-alpha","--ts-scrim-hero","--ts-hero-glow"],uses:"the photo card, On tap's Fan-out, the card's hero",unity:"TsMaskedImage + a 1x64 ramp"}];
-// One material by its key, or undefined
-function materialOf(key){return MATERIALS.filter(function(m){return m.key===key})[0]}
+// One material by its key, or undefined (a copy: its own record, the base's class, tokens and Unity path)
+function materialOf(key){var m=MATERIALS.filter(function(x){return x.key===key})[0];if(m)return m;var c=D.app.materials[key],b=c&&c.base&&materialOf(c.base);return b?Object.assign({},b,{key:key,name:c.name,base:c.base,uses:"a copy of "+b.name+": worn by no part until a style picks it"}):undefined}
+/* ----- round V7c: the materials' options, data (App › 1.2 Styles › Materials; Unity: ThemeAsset.surfaces' options, PROPOSED). Glass: Volume
+   (the rim, the inner shadow, the drop: --ts-glass-volume, --ts-glass-drop; Unity 9-slice sprites, Import), Cloud (its density varies
+   between cloudLo and cloudHi in soft patches, still; Unity: a UI Shader Graph material, Build, a spike only), Cloud drift (slow; still under
+   Reduce Motion). + New material copies one: {base, name, its options}, read only until a style wears it (1.2.1 Tokens › Glass) ----- */
+D.app.materials={glass:{volume:"on",cloud:"off",cloudLo:0.88,cloudHi:0.98,drift:"off"}};
+// A material's options (a copy's own), or null for a material without options
+function materialOpts(key){return D.app.materials[key]||null}
+// Every material: the registry's, then the copies
+function materialAll(){return MATERIALS.concat(Object.keys(D.app.materials).filter(function(k){return D.app.materials[k].base}).map(materialOf).filter(Boolean))}
+// The glass family: Glass and its copies (what a style may wear over the camera)
+function materialGlassKeys(){return materialAll().filter(function(m){return m.glass}).map(function(m){return m.key})}
+// The styles that wear a material
+function materialWornBy(key){return themeStyles().filter(function(s){return themeGlassOwn(s.key,"light")!=null&&themeStyleMaterial(s.key)===key})}
+// A copy of a material (+ New material): its options copied, its own key from its name
+function materialCopy(from,name){var k=String(name).toLowerCase().replace(/[^a-z0-9]+/g,"")||"material",b=k,n=1;while(materialOf(k))k=b+(++n);
+  D.app.materials[k]=Object.assign(JSON.parse(JSON.stringify(D.app.materials[from]||{})),{base:materialOf(from)&&materialOf(from).base||from,name:name});return k}
+/* the cloud (Lab: a tile of soft noise over the glass's lower density, each pixel's alpha the CSS alpha of its linear opacity between Lo and
+   Hi; Unity: the UI Shader Graph material samples a 256² noise texture): written per glass style and mode with the theme's rules */
+var MAT_CLOUD={};
+function matCloudImg(tint,lo,hi){var key=tint+"|"+lo+"|"+hi;if(MAT_CLOUD[key])return MAT_CLOUD[key];var N=128,cv=document.createElement("canvas");cv.width=cv.height=N;var x=cv.getContext("2d");if(!x)return"none";
+  var im=x.createImageData(N,N),c=themeRgba(tint)||[0,0,0,1],a0=themeRgba(themeGlassCss(tint,lo))[3],seed=7,rnd=function(){seed=(seed*16807)%2147483647;return seed/2147483647},v=new Float32Array(N*N),mn=9,mx=-9;
+  [[4,1],[8,0.5],[16,0.25]].forEach(function(o){var n=o[0],g=[];for(var i=0;i<n*n;i++)g.push(rnd());for(var y=0;y<N;y++)for(var xx=0;xx<N;xx++){var fx=xx/N*n,fy=y/N*n,ix=Math.floor(fx),iy=Math.floor(fy),tx=fx-ix,ty=fy-iy,
+      sx=tx*tx*(3-2*tx),sy=ty*ty*(3-2*ty),a=g[iy%n*n+ix%n],b=g[iy%n*n+(ix+1)%n],cc=g[(iy+1)%n*n+ix%n],d=g[(iy+1)%n*n+(ix+1)%n];v[y*N+xx]+=o[1]*((a*(1-sx)+b*sx)*(1-sy)+(cc*(1-sx)+d*sx)*sy)}});
+  for(var i=0;i<N*N;i++){mn=Math.min(mn,v[i]);mx=Math.max(mx,v[i])}
+  for(i=0;i<N*N;i++){var t=themeRgba(themeGlassCss(tint,lo+(hi-lo)*(v[i]-mn)/(mx-mn||1)))[3],e=a0>=1?0:Math.max(0,Math.min(1,(t-a0)/(1-a0)));im.data[i*4]=c[0];im.data[i*4+1]=c[1];im.data[i*4+2]=c[2];im.data[i*4+3]=Math.round(e*255)}
+  x.putImageData(im,0,0);return MAT_CLOUD[key]="url("+cv.toDataURL("image/png")+")"}
+on("theme.rules",function(css,root){themeStyles().forEach(function(s){var m=materialOpts(themeStyleMaterial(s.key));if(!m||m.cloud!=="on")return;D.theme.modes.forEach(function(md){var g=themeGlassAt(s.key,md.key);if(!g)return;
+    var lo=Math.min(+m.cloudLo,+m.cloudHi),hi=Math.max(+m.cloudLo,+m.cloudHi),sel=root+".ts-style-"+s.key+".ts-mode-"+md.key+".ts-glass-cloud";
+    css+=sel+"{--ts-glass-cloud-lo:"+themeCss(themeGlassCss(g.tint,lo),"colours")+";--ts-glass-cloud-img:"+matCloudImg(g.tint,lo,hi)+"}\n"+sel+".ts-sun-bright{--ts-glass-cloud-lo:var(--ts-glass-over);--ts-glass-cloud-img:none}\n"})});return css});

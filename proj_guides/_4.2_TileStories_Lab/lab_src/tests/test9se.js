@@ -53,11 +53,11 @@ const CAP = process.env.CAP || '', REPS = +process.env.REPS || 6;
     off[theme + ' wall'] = JSON.parse(await R(btn));
     await R(base({ theme, mascot: false, gbtn: 'azu' }) + wall); await until('!!ph.querySelector(".gbtn-wrap .gbtn")', 3000); await W(200);
     off[theme + ' wall, Azu only'] = JSON.parse(await R(btn));
-    await R(base({ theme }) + card); await until('!!ph.querySelector(".azfab")', 3000); await W(200); on[theme + ' card'] = JSON.parse(await R(btn));
+    await R(base({ theme }) + card); await until('!!ph.querySelector(".gbtn-wrap .gbtn")', 3000); await W(200); on[theme + ' card'] = JSON.parse(await R(btn));
     await R(base({ theme }) + wall); await until('!!ph.querySelector(".azfab")', 3000); await W(200); on[theme + ' wall'] = JSON.parse(await R(btn));
   }
   ok('[mascot off] Mascot Off: the ✦ alone on the card (past the hero) and on the wall, light and dark: no Azu picture beside it (Guide button = Azu only: the ✦ then)', Object.values(off).every(x => x.star && !x.azu && x.kids.join() === 'gbtn'), off);
-  ok('...the mascot on: nothing changes (Azu beside the ✦ on the card and the wall)', Object.values(on).every(x => x.star && x.azu), on);
+  ok('...the mascot on: the ✦ on the card and the wall, Azu beside it on the wall only (L3d: on the card he yields, its Start the guide carries him)', Object.entries(on).every(([k, x]) => x.star && x.azu === /wall/.test(k)), on);
   const bub = {};
   for (const theme of LT) for (const [id, kind] of [['tapmarker', 'app'], ['inview', 'content']]) {
     await R(base({ theme, mascot: false }) + wall + `D.guidance.kinds.forEach(function(k){k.on=k.id==="${kind}"});` + show(id)); await until('!!ph.querySelector(".gdbub:not(.gd-out)")', 3000); await W(700);
@@ -86,7 +86,7 @@ const CAP = process.env.CAP || '', REPS = +process.env.REPS || 6;
   ok('[article] EN: a name mid-sentence takes "the" ("That\'s the Torreão right there"; after a colon too; the hunt\'s "Find the Tagus…"), at the start kept ("The Torreão has a story"), a name with no article as written',
     en[0] === "That's the Torreão right there. Want the story? Tap me." && en[1] === 'The Torreão has a story. A tour of 3 minutes?' && en[2] === 'In the middle: the Torreão. Tap to hear more.' && en[3] === "That's Ribeira Palace right there. Want the story? Tap me." && en[4] === 'Want a treasure hunt? Find the Tagus and its ships on the wall.', en);
   ok('[article] PT: O / A / Os / As become o / a / os / as mid-sentence ("Ali está o Torreão"), at the start kept ("O Torreão tem uma história", "As arcadas…")',
-    pt[0] === 'Ali está o Torreão. Quer a história? Toque-me.' && pt[1] === 'O Torreão tem uma história. Uma visita de 3 minutos?' && pt[2] === 'Ao centro: a ermida no alto. Toque para saber mais.' && pt[3] === 'Ali está os Jerónimos. Quer a história? Toque-me.' && /^As arcadas tem uma história/.test(pt[4]), pt);
+    pt[0] === 'Ali está o Torreão. Queres a história? Toca-me.' && pt[1] === 'O Torreão tem uma história. Uma visita de 3 minutos?' && pt[2] === 'Ao centro: a ermida no alto. Toca para saber mais.' && pt[3] === 'Ali está os Jerónimos. Queres a história? Toca-me.' && /^As arcadas tem uma história/.test(pt[4]), pt);
   // on the page: Azu's remark about the Torreão on the wall (the Torreão in the middle), the marker's label as written
   const pg = {};
   for (const lang of ['en', 'pt']) {

@@ -107,7 +107,7 @@ No tag means every depth and every audience.
 
 ## 4 · The tree
 
-Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 101 nodes, 737 rows (633 decided, 38 Unity-only, 66 later; 16 item lists). Nodes shown: 24 built, 23 built (part), 45 planned, 6 later, 3 LAB.
+Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 101 nodes, 745 rows (641 decided, 38 Unity-only, 66 later; 16 item lists). Nodes shown: 24 built, 23 built (part), 45 planned, 6 later, 3 LAB.
 Status: **decided** = settled in the Lab (data shape, rows, flow, look, Unity path): build it as written; **Unity-only** = Unity holds it already or builds it its own way (no Lab design: drawn locked or absent in the Lab); **later** = Unity backlog: not designed in the Lab; its block says when. A row's **Part** is the id of the hand-written part that draws it (§5.8).
 Shown: **built** = every part is drawn in Unity (a drawer, or a live row of the index); built (part): some are; **planned** = decided, waits for its milestone; **later** = designed in the Lab round before its milestone; **LAB** = only the Lab draws it; **generated** = a node's and a tab's `shown` is written by render_index.py from the C# sources (the [EditorPart] and [EditorRow] ids, the rows with a `field`), never typed; --check fails on a stale value; EditorShownRule is its twin in C#. The Editor dims every part without a registered drawer and shows its milestone as a chip; EditorPartRegistry fails a part whose block is in BuiltBlocks without a drawer.
 Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2's step 0, the design system; M2a · M2b · M2c = M2's three rounds); LAB = never built; none = no Unity part. A node or tab over several milestones lists them ("M1 · M12"); its parts and rows carry their own.
@@ -404,6 +404,8 @@ Every knob is a design cell (Style · Mode); a wall's own pick is 3.1.1 › Them
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
 | Styles (the catalogue) (list) | decided | `D.theme.styles` | `ap:look` | Glass (the Premium default) · Balloons (the Playful default): each a whole look, its palette, its own knob options, fonts and frames; each Theme picks one (1.1 › Themes). Shown as the node's tabs; + New style comes with V7b. |
+| Glass material | decided | `D.theme.styles.<style>.material` | `ap:look` | The material the style's glass pieces wear over the camera (the bar, the top buttons, the labels, the chips, the Mini, the panels): Glass or a copy of it (1.2.10). Greyed for a style that draws its own ground (Balloons' sticker). *field app.design:glass.material; source 1.2.10 Materials (the glass family).* |
+| Glass opacity | decided | `D.app.theme.glassOpacity` | `ap:look` | How much of the camera the glass hides, in linear light (Unity's alpha as is): one density for every glass piece; a design cell per Theme and Mode (Light ‖ Dark picks the cell; the other mode shown beside it). Defaults: light 88 %, dark 92 % (d2). Under the readability floor measured on the sunlit and shaded walls (each letter: 95 % of its strokes at 4.5:1, none under 3:1) the row warns; never a block. *field app.design:glass.opacity; cell style-mode; range 0.5-1.* |
 | Bright light | decided | `D.app.brightLight.mode` | `ap:look` | Auto · Off: outdoors in sun, past its threshold (the camera frame's mean brightness: AR Foundation light estimation) the glass and the chips turn near solid and the wall labels' contact shadow stronger, in every look; tokens only (the sun state). Off: the look's own glass. *field app.design:bright_light.mode; options Auto · Off; default "auto".* |
 | Accent | decided | `D.app.theme.accent` | `ap:look` | Heritage · Azulejo · Terracotta · Garden · Cobalt, each measured 7:1. A design cell (Theme · Mode). *source ThemeTable.Knob; cell style-mode.* |
 | Roundness | decided | `D.app.theme.roundness` | `ap:look` | Sharp · Soft · Round: the radius steps. A design cell (Theme · Mode). *source ThemeTable.Knob; cell style-mode.* |
@@ -521,6 +523,12 @@ Each material is defined once (its tokens per style and mode, its class); a styl
 |---|---|---|---|---|
 | Materials [V] | decided |  | `ap:mat` | Read only: each material, its tokens in the bar's Theme and mode, its class, who uses it and its Unity path (components/surfaces.js MATERIALS). |
 | Surfaces (read only) | decided |  | `ap:mat` | Glass · Solid · Ink: each material's foldout shows a panel of it in the four looks (V7b: the Grounds foldout folded in); elevation 1-3, the aurora light. |
+| + New material (button) | decided |  | `ap:mat` | A copy of a glass material, its name yours; read only until a style wears it (1.2.1 Tokens › Glass › Glass material). Create material · Cancel. |
+| Volume | decided | `D.app.materials.glass.volume` | `ap:mat` | On (the default) · Off: a thin light rim on top, a soft inner shadow and a deeper drop shadow on every glass piece. Unity: 9-slice sprites (Import). *field app.design:material.volume; options On · Off.* |
+| Cloud | decided | `D.app.materials.glass.cloud` | `ap:mat` | Off (the default) · On: the glass's density varies in soft, still patches between Cloud from and Cloud to. Unity: a UI Shader Graph material (Build, a spike only). *field app.design:material.cloud; options Off · On.* |
+| Cloud from | decided | `D.app.materials.glass.cloudLo` | `ap:mat` | The cloud's thinnest density (linear, 88 % by default); greyed while the cloud is off; under the readability floor it warns. *field app.design:material.cloud_lo; range 0.5-1.* |
+| Cloud to | decided | `D.app.materials.glass.cloudHi` | `ap:mat` | The cloud's densest patches (linear, 98 % by default); greyed while the cloud is off. *field app.design:material.cloud_hi; range 0.5-1.* |
+| Cloud drift | decided | `D.app.materials.glass.drift` | `ap:mat` | Off (the default) · On: the cloud slides slowly (about 10 px a second); still under Reduce Motion; greyed while the cloud is off. *field app.design:material.drift; options Off · On.* |
 
 ##### 1.2.5 · Effects [D]
 

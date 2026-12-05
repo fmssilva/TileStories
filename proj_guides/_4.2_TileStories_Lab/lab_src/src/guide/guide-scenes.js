@@ -11,6 +11,8 @@ function gsSpeaking(){return!!(G.utter||G.timer||G.recAudio)}
 /* the set-ups: the card at Full, the tour at a step (the dock at a height), or the card scrolled past the hero */
 function gsTour(id,h){setWall("ribeira");goScreen("main",{stop:"full"});P.introSeen=true;renderPhone(false);startTour();var j=D.tour.guideSteps.findIndex(function(s){return s.id===id});if(j>0){stopSpeech();G.i=j;runStep()}ui.dockH=h||"mini";renderGuide()}
 function gsPast(){setWall("ribeira");goScreen("main",{stop:"full"});renderPhone(false);scr.scrollTop=900;fabLayer()}
+/* the wall with the card closed: where the mascot stands beside the ✦ (L3d: on the card he yields) */
+function gsWall(){setWall("ribeira");goScreen("main",{stop:"closed"});renderPhone(false);fabLayer()}
 /* the ✦ past the hero, once the card has settled (it may still be rising): set up again until it shows, at most 2 s */
 function gsGbtn(){var t0=performance.now();return new Promise(function(res){(function w(){if(ph.querySelector(".gbtn")||performance.now()-t0>2000){res(!!ph.querySelector(".gbtn"));return}if(!G.on){scr.scrollTop=900;fabLayer()}setTimeout(w,150)})()})}
 /* waits until the voice reaches word k of the line (or ms pass) */
@@ -51,12 +53,12 @@ var GSCENES=[
       gsTap(".gbtn");gsTap('[data-gbgo="ask"]');res.push(G.on&&ui.dockH==="full"&&!!ph.querySelector(".gd-form"));stopTour();scr.scrollTop=900;fabLayer();
       gsTap(".gbtn");gsTap('[data-gbgo="tour"]');res.push(G.on&&!G.paused);var ans="Menu: "+items.join(", ")+"; settings "+(res[0]?"open at the guide's group":"not open")+"; ask "+(res[1]?"opens the conversation":"no")+"; tour "+(res[2]?"starts":"no")+".";
       return items.join()==="tour,ask,how,try,settings"&&res.every(Boolean)?[true,"the ✦'s menu has its five items and each acts",ans]:[false,"an item is missing or does not act",ans]})}},
-  {id:"g_azu",label:"Guide · a tap on the mascot plays (never the menu)",setup:function(){D.guide.azuTap="play";gsPast()},
-    q:T("nothing: taps the mascot beside the ✦ once","nada: toca uma vez na mascote ao lado do ✦"),
+  {id:"g_azu",where:"wall",label:"Guide · a tap on the mascot plays (never the menu)",setup:function(){D.guide.azuTap="play";gsWall()},
+    q:T("nothing: taps the mascot beside the ✦ on the wall once","nada: toca uma vez na mascote ao lado do ✦ na parede"),
     expect:T("The mascot reacts (a poke); the ✦'s menu stays closed.","A mascote reage (um toque); o menu do ✦ fica fechado."),
     act:function(){return gsGbtn().then(function(){var a=ph.querySelector(".azfab");if(!a)return[false,"no mascot beside the ✦",""];var n=G.pokes||0;gsTouch(a);
       return gsWait(120).then(function(){var r=(ph.querySelector(".azfab").className.match(/r-\w+/)||[""])[0],ans="Pokes "+n+" → "+(G.pokes||0)+(r?", "+r:"")+"; the menu "+(overlayOn("menu")?"opened":"closed")+".";return(G.pokes||0)===n+1&&!overlayOn("menu")&&!ph.querySelector(".gbmenu")?[true,"The mascot plays and the menu stays closed",ans]:[false,"the tap did not play, or opened the menu",ans]})})}},
-  {id:"g_hint",label:"Guide · The mascot points at the ✦, once a visit",setup:function(){D.guide.azuTap="play";D.guide.life="lively";G.pokes=0;gsPast();gdResetVisitor()},
+  {id:"g_hint",where:"wall",label:"Guide · The mascot points at the ✦, once a visit",setup:function(){D.guide.azuTap="play";D.guide.life="lively";G.pokes=0;gsWall();gdResetVisitor()},
     q:T("nothing: pokes the mascot four times, then four more","nada: toca na mascote quatro vezes e depois mais quatro"),
     expect:T("After a few pokes the mascot points at the ✦ and says “Need anything? Tap ✦.”; it does not say it again in this visit.","Após alguns toques a mascote aponta para o ✦ e diz “Precisa de alguma coisa? Toque em ✦.”; não volta a dizê-lo nesta visita."),
     act:function(){var hint=gdLine(D.guidance.items.gbhint),seen=0,poke=function(n){var p=Promise.resolve();for(var i=0;i<n;i++)p=p.then(function(){gsTouch(ph.querySelector(".azfab"));return gsWait(650)});return p};
@@ -64,7 +66,7 @@ var GSCENES=[
       var look=function(){var b=ph.querySelector(".gdbub:not(.gd-out) button[data-gdbub]");return!!b&&b.textContent===hint},wait=function(ms){var t0=performance.now();return new Promise(function(res){(function w(){if(look()||performance.now()-t0>ms){res();return}setTimeout(w,60)})()})},shown=function(){return gdVisitOf(P.gdVisitor,"gbhint").shown};
       return gsGbtn().then(function(){return poke(4)}).then(function(){return wait(8000)}).then(function(){seen=look()?1:0;var pt=!!ph.querySelector(".azfab.point-gb"),n1=shown();return poke(4).then(function(){return gsWait(1300)}).then(function(){var again=shown()>n1;
         var ans="After 4 pokes: "+(seen?"the hint":"no hint")+(pt?", the mascot's arm towards the ✦":"")+"; after 4 more: "+(again?"said again":"not again")+".";return seen&&pt&&!again?[true,"the hint comes once, pointing at the ✦",ans]:[false,"the hint is missing, does not point, or came twice",ans]})})}}];
-GSCENES.forEach(function(s){s.where="card";AGSCENES.push(s)});
+GSCENES.forEach(function(s){s.where=s.where||"card";AGSCENES.push(s)});
 /* round V1b: the visitor moves Azu (world/guide-button.js azHomePlace) */
 /* Ask Azu's console: Azu moved by a real drag, as the visitor does it (the V1b prints) */
 AGSCENES.push({id:"v1b_azu_drag",where:"wall",label:"V1b · move Azu: drag him from beside the ✦ to the right edge, then to the left; he stays there after a redraw",

@@ -180,7 +180,7 @@ D.theme={key:"default",defaultMode:"light",
       {name:"--ts-hero-glow",value:"#0A0806@0.72"},{name:"--ts-text-halo",value:"#000000@0.85"},{name:"--ts-bar",value:"--ts-pal-glass-grey-50"},
       {name:"--ts-top-shade",value:"#000000@0.5"},{name:"--ts-chrome-glass",value:"#FAF8F4@0.72"},
       {name:"--ts-chrome-band",value:"#FAF8F4@0.94"},{name:"--ts-top-fade",value:"--ts-pal-glass-stone-50-c"},{name:"--ts-navbar-glass",value:"#FAF8F4@0.72"},
-      {name:"--ts-chrome-glass-hero",value:"#0A0806@0.92"},{name:"--ts-chrome-line-hero",value:"#FFFFFF@0.32"},
+      {name:"--ts-chrome-glass-hero",value:"#0A0806@0.92"},{name:"--ts-chrome-line-hero",value:"#FFFFFF@0.32"},{name:"--ts-on-scrim-ground",value:"#FFFFFF@0.06",proposed:"round V7c (light overlays in linear light)",note:"a light ground under words on the hero scrim (the tour buttons): 6 % in linear light keeps --ts-on-scrim at 4.5:1 over a sunlit picture; the hero line (32 %) under them read 2.2:1 once composed linearly. The Lab composes in sRGB, so it shows fainter than Unity",unity:"ThemeAsset colour role"},
       {name:"--ts-glass-ground",value:"#F4F0E8@0.62"},{name:"--ts-ink",value:"--ts-pal-glass-stone-950"},{name:"--ts-ink-2",value:"--ts-pal-glass-stone-800"},
       {name:"--ts-ink-3",value:"#4F473C"},{name:"--ts-on-accent",value:"--ts-pal-glass-grey-50"},{name:"--ts-accent",value:"--ts-pal-glass-blue-650"},
       {name:"--ts-accent-text",value:"--ts-pal-glass-blue-650"},{name:"--ts-accent-shine",value:"#2246AA"},{name:"--ts-accent-2",value:"#C9A227"},
@@ -316,7 +316,7 @@ D.theme={key:"default",defaultMode:"light",
       {name:"--ts-hero-glow",value:"#0A0806@0.72"},{name:"--ts-text-halo",value:"#000000@0.85"},{name:"--ts-bar",value:"--ts-pal-glass-grey-900"},
       {name:"--ts-top-shade",value:"#000000@0.5"},{name:"--ts-chrome-glass",value:"#1A1B1E@0.72"},
       {name:"--ts-chrome-band",value:"#1A1B1E@0.99"},{name:"--ts-top-fade",value:"#100F0D"},{name:"--ts-navbar-glass",value:"#1A1B1E@0.98"},
-      {name:"--ts-chrome-glass-hero",value:"#0A0806@0.92"},{name:"--ts-chrome-line-hero",value:"#FFFFFF@0.32"},
+      {name:"--ts-chrome-glass-hero",value:"#0A0806@0.92"},{name:"--ts-chrome-line-hero",value:"#FFFFFF@0.32"},{name:"--ts-on-scrim-ground",value:"#FFFFFF@0.06",proposed:"round V7c (light overlays in linear light)",note:"a light ground under words on the hero scrim (the tour buttons): 6 % in linear light keeps --ts-on-scrim at 4.5:1 over a sunlit picture; the hero line (32 %) under them read 2.2:1 once composed linearly. The Lab composes in sRGB, so it shows fainter than Unity",unity:"ThemeAsset colour role"},
       {name:"--ts-glass-ground",value:"#100F0D@0.8"},{name:"--ts-ink",value:"--ts-pal-glass-stone-50-b"},{name:"--ts-ink-2",value:"#D9D1C3"},
       {name:"--ts-ink-3",value:"#C2B9A8"},{name:"--ts-on-accent",value:"#1A1206"},{name:"--ts-accent",value:"--ts-pal-glass-orange-400"},
       {name:"--ts-accent-text",value:"--ts-pal-glass-orange-400"},{name:"--ts-accent-shine",value:"#FFF1C8"},{name:"--ts-accent-2",value:"#B47828"},
@@ -472,8 +472,22 @@ D.theme={key:"default",defaultMode:"light",
    /* round L1b (R1 §4): Premium never overshoots: its emphasis, wobble and landing curves are the emphasized decelerate */
    shared:{
      easings:[
-       {name:"--ts-ease-emphasis",value:"ease-out-circ"},{name:"--ts-ease-wobble",value:"ease-out-circ"},{name:"--ts-ease-land",value:"ease-out-circ"}]},
-   modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
+       {name:"--ts-ease-emphasis",value:"ease-out-circ"},{name:"--ts-ease-wobble",value:"ease-out-circ"},{name:"--ts-ease-land",value:"ease-out-circ"}],
+     /* round V7c: the cloud's tile and its drift (one tile in 26 s: about 10 px a second) */
+     lengths:[{name:"--ts-glass-cloud-size",value:"256px",proposed:"V7c",note:"the cloud's noise tile on the screen",unity:"the cloud material's _NoiseScale"}],
+     numbers:[{name:"--ts-glass-drift-k",value:72,proposed:"V7c",note:"the drift's period in slow durations: one tile in about 26 s (72 x --ts-duration-slow 0.36 s; about 10 px a second, V6 c); still under Reduce Motion (no animation)",unity:"the cloud material's _Drift speed"}]},
+   /* round V7c (the developer): the glass over the camera, one density per mode. Its tint and its opacity in linear light (Unity's alpha
+      as is; the Lab's --ts-glass-over is derived from them, themeGlassAt); the opacity a design cell (D.app.theme.glassOpacity, 1.2.1 Tokens ›
+      Glass), this its own value; its volume: a thin light rim on top, a soft inner shadow, a deeper drop (Unity: 9-slice sprites, Import) */
+   material:"glass",
+   modes:[{key:"light",tokens:{colours:[{name:"--ts-glass-tint",value:"#FBFAF7",proposed:"developer 2026-12-05 (V7c)",note:"the light glass's colour, opaque (its alpha: --ts-glass-opacity)",unity:"ThemeAsset colour role; the glass's background-color"}],
+       numbers:[{name:"--ts-glass-opacity",value:0.88,proposed:"developer 2026-12-05 (V7c: dense light glass, the V8 value)",note:"linear light, Unity's alpha as is; the Lab's CSS alpha is derived (themeGlassCss)",unity:"ThemeAsset number; the glass's background alpha"}],
+       shadows:[{name:"--ts-glass-volume",value:"inset 0 1.5px 0 rgba(255,255,255,.7), inset 0 0 0 1px rgba(255,255,255,.4), inset 0 -12px 16px -10px rgba(20,17,13,.10)",proposed:"V7c, values to judge",lab:true,note:"the light volume: a white rim on top, a faint inner shade at the foot",unity:"glass_volume_light (9-slice sprite over the ground)"},
+         {name:"--ts-glass-drop",value:"0 8px 20px -6px rgba(20,17,13,.22), 0 1px 3px rgba(20,17,13,.14)",proposed:"V7c, values to judge",lab:true,note:"the light drop shadow",unity:"glass_drop_light (a blurred 9-slice sprite behind)"}]}},
+     {key:"dark",tokens:{colours:[{name:"--ts-glass-tint",value:"#1A1B1E",proposed:"developer 2026-12-05 (V7c: d2)",note:"the dark glass's colour, opaque",unity:"ThemeAsset colour role"}],
+       numbers:[{name:"--ts-glass-opacity",value:0.92,proposed:"developer 2026-12-05 (V7c: d2, dense uniform dark glass)",note:"linear light, Unity's alpha as is",unity:"ThemeAsset number"}],
+       shadows:[{name:"--ts-glass-volume",value:"inset 0 1.5px 0 rgba(255,255,255,.38), inset 0 0 0 1px rgba(255,255,255,.10), inset 0 16px 18px -14px rgba(255,255,255,.14), inset 0 -14px 18px -10px rgba(0,0,0,.55)",proposed:"developer 2026-12-05 (V7c: d2, V6's values)",lab:true,note:"d2's volume: the thin light rim on top, the soft glow under it, the inner shadow at the foot",unity:"glass_volume_dark (9-slice sprite)"},
+         {name:"--ts-glass-drop",value:"0 10px 24px -6px rgba(0,0,0,.55), 0 2px 4px rgba(0,0,0,.35)",proposed:"developer 2026-12-05 (V7c: d2)",lab:true,note:"d2's deeper drop shadow",unity:"glass_drop_dark (a blurred 9-slice sprite)"}]}}]},
   {key:"balloons",name:"Balloons",
    palette:[
     {name:"--ts-pal-balloons-blue-700",value:"#263070"},
@@ -763,6 +777,9 @@ D.app.themes={premium:"glass",playful:"balloons"};
 /* the Theme a visitor starts on and the Default Mode are plain (no cell); each knob is born in its cells, every Theme's cells holding its
    style's own option */
 D.app.theme={mode:"follow",theme:"premium"};SCOPE_KNOB_SLOTS.forEach(function(k){D.app.theme[k]=scopeFull("D.app.theme."+k,function(c){return themeOwn(c.theme,k)})});
+/* round V7c: the glass's opacity (1.2.1 Tokens › Glass), a design cell per Theme and Mode; empty = its style's own (--ts-glass-opacity) */
+scopeDeclare("D.app.theme.glassOpacity","design",function(c){return themeGlassOwn(themeStyleOf(c.theme),c.mode)});
+D.app.theme.glassOpacity=scopeFull("D.app.theme.glassOpacity",function(c){return themeGlassOwn(themeStyleOf(c.theme),c.mode)});
 // Every style's palette, one list (the names carry the style: --ts-pal-<style>-<colour>)
 function themePalettes(){return[].concat.apply([],D.theme.styles.map(function(s){return s.palette||[]}))}
 // The styles (D.theme.styles, the catalogue) and one by its key, or undefined
@@ -848,10 +865,15 @@ function themePicks(){return profileNow().picks}
 function themeMode(){return profileNow().mode}
 // The classes of a root that draws the app (ThemeController.Apply): ts-app, the theme, the mode, one per knob, the text step. The
 // motion's class is the resolved level (services/motion.js: the knob's pick, the visitor's Reduced, the phone's), never the pick alone
-function themeClasses(){var r=profileNow();return "ts-app ts-theme-"+D.theme.key+" ts-mode-"+r.mode+THEME_KNOBS.map(function(k){return " ts-"+k+"-"+(k==="motion"?motionLevelOf(r.motion):r.picks[k])}).join("")+(r.style!==r.picks.style?" ts-style-"+r.style:"")+" ts-sun-"+(typeof sunNow==="function"?sunNow():"normal")+" ts-text-"+r.text+formatClasses()}
+function themeClasses(){var r=profileNow();return "ts-app ts-theme-"+D.theme.key+" ts-mode-"+r.mode+THEME_KNOBS.map(function(k){return " ts-"+k+"-"+(k==="motion"?motionLevelOf(r.motion):r.picks[k])}).join("")+(r.style!==r.picks.style?" ts-style-"+r.style:"")+" ts-sun-"+(typeof sunNow==="function"?sunNow():"normal")+" ts-text-"+r.text+formatClasses()+themeGlassClasses(r)}
+/* round V7c: the glass material's options on the app root (components/surfaces.js materialOpts): ts-glass-vol, ts-glass-cloud, ts-glass-drift */
+function themeGlassClasses(r){var s=themeStyle(r.style),m=s&&themeGlassOwn(r.style,r.mode)!=null&&typeof materialOpts==="function"?materialOpts(themeStyleMaterial(r.style)):null;if(!m)return"";
+  return(m.volume==="on"?" ts-glass-vol":"")+(m.cloud==="on"?" ts-glass-cloud":"")+(m.cloud==="on"&&m.drift==="on"?" ts-glass-drift":"")}
+// The glass material a style wears (its own pick, else its base's; "glass" by default)
+function themeStyleMaterial(style){var s=themeStyle(style),n=0;while(s&&n++<8){if(s.material)return s.material;s=s.base&&themeStyle(s.base)}return"glass"}
 // The format's classes (ts-fmt-<id>, and ts-fmt-land / ts-fmt-wide for a rule two formats share)
 function formatClasses(){var f=formatNow();return" ts-fmt-"+f.format+(f.land?" ts-fmt-land":"")+(f.wide?" ts-fmt-wide":"")}
-var THEME_CLASS=/^ts-(app|theme|mode|fmt|style|accent|roundness|density|motion|edges|shadows|focus|depth|voice|motif|buttons|wobble|sun|text)(-|$)/;
+var THEME_CLASS=/^ts-(app|theme|mode|fmt|style|accent|roundness|density|motion|edges|shadows|focus|depth|voice|motif|buttons|wobble|sun|text|glass)(-|$)/;
 // Mark one root with the theme's classes (its old ones swapped)
 function themeMark(el){[].slice.call(el.classList).forEach(function(c){if(THEME_CLASS.test(c))el.classList.remove(c)});themeClasses().split(" ").forEach(function(c){el.classList.add(c)})}
 // Swap the classes on every marked root (ThemeController.SetMode): nothing is rebuilt
@@ -877,6 +899,9 @@ function applyTokens(){var root=".ts-app.ts-theme-"+D.theme.key,css="";
   D.theme.formats.forEach(function(f){css+=themeRule(root+".ts-fmt-"+f.format,f.tokens)});
   THEME_KNOBS.concat(THEME_STATES).forEach(function(k){themeOptions(k).forEach(function(o){var s=root+".ts-"+k+"-"+(k==="style"?o.key:o.option)+(o.style?".ts-style-"+o.style:"");css+=themeRule(s,o.shared);
     (o.modes||[]).forEach(function(m){css+=themeRule(s+".ts-mode-"+m.key,m.tokens)});if(o.type)css+=themeFontRule(s,o.type)})});
+  /* round V7c: each glass style's derived glass per mode (one density: the reading glass is the same), Bright light's floor over it */
+  themeStyles().forEach(function(s){D.theme.modes.forEach(function(m){var g=themeGlassAt(s.key,m.key);if(!g)return;var sel=root+".ts-style-"+s.key+".ts-mode-"+m.key,c=themeCss(g.css,"colours");
+    css+=sel+"{--ts-glass-over:"+c+";--ts-glass-read:"+c+"}\n"+sel+".ts-sun-bright{--ts-glass-over:"+themeCss(g.bright,"colours")+";--ts-glass-read:"+themeCss(g.bright,"colours")+"}\n"})});
   /* the services' rules over the knobs' (services/motion.js: Under Reduce Motion = Cuts) */
   css=pipe("theme.rules",css,root);
   css+=themeTextRules(root);
@@ -936,11 +961,30 @@ function themeResolve(mode,picks){var out={},lay=function(set){THEME_KINDS.forEa
   var wd=wallThemeAt(null),look=themeStyle(picks&&picks.style||themeStyleOf(wd.theme)),th=Object.keys(D.app.themes).filter(function(x){return look&&D.app.themes[x]===look.key})[0],wt=th?wallThemeAt({theme:th,mode:mode}):{};
   THEME_KNOBS.forEach(function(k){var name=k==="style"?(look&&look.key):(picks&&picks[k])||wt[k],o=themeOption(k,name);if(!o)return;
     lay(o.shared);lay(themeModeSet(o,mode))});
+  /* round V7c: the style's derived glass (themeGlassAt) */
+  var gl=look&&themeGlassAt(look.key,mode);if(gl){out["--ts-glass-over"]=gl.css;out["--ts-glass-read"]=gl.css}
   /* the text step last: every size times it */
   var f=picks&&TEXT_STEPS[picks.text];if(f&&f!==1)Object.keys(out).forEach(function(n){if(/^--ts-size-/.test(n))out[n]=themeStepped(out[n],f)});
   /* a role last: the value of the token it names, as the browser resolves var() */
   Object.keys(out).forEach(function(n){var v=out[n],k=0;while(themeRef(v)&&out[v]!==undefined&&k++<4)v=out[v];out[n]=v});
   return out}
+/* ----- round V7c: the glass over the camera (one density, 30 §3.5). A style draws it when its mode sets carry --ts-glass-tint and
+   --ts-glass-opacity (Glass and its copies; Balloons keeps its own sticker). The opacity is linear (Unity blends in linear light, so its
+   alpha is the opacity as is); the Lab composes in sRGB, so its CSS alpha is the one that gives the same pixel over the ink's worst
+   ground: white under the dark glass's light ink, black under the light glass's dark ink (V1d: linear 0.86 -> 0.646). Bright light
+   raises it to THEME_GLASS_BRIGHT at least (a floor, never lower). Unity: ThemeAsset glass (tint, opacity) on .ts-mat-glass ----- */
+var THEME_GLASS_BRIGHT=0.96;
+// A style's own glass opacity in a mode (its base's when it has none), null when it draws no glass
+function themeGlassOwn(style,mode){var s=themeStyle(style),n=0;while(s&&n++<8){var t=themeModeSet(s,mode),x=t&&(t.numbers||[]).filter(function(q){return q.name==="--ts-glass-opacity"})[0];if(x)return+x.value;s=s.base&&themeStyle(s.base)}return null}
+function themeGlassTint(style,mode){var s=themeStyle(style),n=0;while(s&&n++<8){var t=themeModeSet(s,mode),x=t&&(t.colours||[]).filter(function(q){return q.name==="--ts-glass-tint"})[0];if(x)return x.value;s=s.base&&themeStyle(s.base)}return null}
+// The Lab's CSS colour for a tint at a linear opacity (see above): "#RRGGBB@a"
+function themeGlassCss(tint,op){var c=themeRgba(tint)||[0,0,0,1],lt=themeLum(c),dark=lt<0.18,lu=dark?1:0,lc=op*lt+(1-op)*lu,st=themeGamma(lt),sc=themeGamma(lc),su=dark?255:0,
+    a=su===st?1:(su-sc)/(su-st);return String(tint).slice(0,7)+"@"+(Math.round(Math.max(0,Math.min(1,a))*1000)/1000)}
+// The glass a style draws in a mode now: its tint, its opacity (the cell of the Theme using it, else its own), the CSS colour, Bright light's
+function themeGlassAt(style,mode){var own=themeGlassOwn(style,mode),tint=themeGlassTint(style,mode);if(own==null||!tint)return null;
+  var th=Object.keys(D.app.themes).filter(function(k){return D.app.themes[k]===style})[0],op=own;
+  if(th&&typeof pv==="function"){var v=pv("D.app.theme.glassOpacity",{theme:th,mode:mode});if(v!==""&&v!=null&&!isNaN(+v))op=+v}
+  return{tint:tint,op:op,own:own,css:themeGlassCss(tint,op),bright:themeGlassCss(tint,Math.max(op,THEME_GLASS_BRIGHT))}}
 // The token set of `mode` in the theme or in a knob option
 function themeModeSet(o,mode){var m=(o.modes||[]).filter(function(x){return x.key===mode})[0];return m&&m.tokens}
 // "#RRGGBB" / "#RRGGBB@a" -> [r, g, b, a]

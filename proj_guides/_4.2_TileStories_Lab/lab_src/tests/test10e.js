@@ -50,8 +50,8 @@ const DEV = { phone_p: [390, 844], phone_l: [844, 390], tablet_p: [820, 1180], t
         stops.peek.top === want2.peek && stops.half.top === want2.half && stops.full.top === want2.full && stops.closed.top >= h && stops.peek.w === sw && stops.half.grab, { stops, want2, sw });
     } else {
       const sw = d.side;   // the format's side sheet (--ts-fmt-side-sheet: 360 on a phone, 440 on a tablet)
-      ok(`[land] ${want}: a full-height side sheet at the right (top 0, ${sw} px wide, left ${w - sw}) at Peek, Half and Full; closed off the trailing edge, sideways (top 0, left >= ${w}); no grabber`,
-        sw >= 360 && ['peek', 'half', 'full'].every(s => stops[s].top === 0 && stops[s].w === sw && stops[s].left === w - sw && !stops[s].grab) && stops.closed.top === 0 && stops.closed.x >= w, { stops, sw });
+      ok(`[land] ${want}: a full-height side sheet at the right (top 0, ${sw} px wide, left ${w - sw}) at Half and Full; at Peek (the Mini, V1d) and closed off the trailing edge (left >= ${w}); no grabber`,
+        sw >= 360 && ['half', 'full'].every(s => stops[s].top === 0 && stops[s].w === sw && stops[s].left === w - sw && stops[s].x === w - sw && !stops[s].grab) && !stops.peek.grab && stops.peek.x >= w && stops.closed.x >= w, { stops, sw });
     }
     // the guide: the tour from the hero's Start, its dock inside the phone, the card too
     await R('sheetTo("full");renderPhone(false);scr.scrollTop=0;""'); await W(400);

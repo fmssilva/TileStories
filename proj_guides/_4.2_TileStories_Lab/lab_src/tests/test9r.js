@@ -33,7 +33,7 @@ const R13 = JSON.parse(fs.readFileSync(path.join(__dirname, 'guide_rows_r13.json
   const secs = await R('[].map.call(ed.querySelectorAll(":scope > details[data-fo]"),function(d){return d.dataset.fo+"|"+d.querySelector(":scope > summary").textContent.split(" · ").slice(0,2).join(" · ")})');
   ok('The Guide\'s nodes in the index\'s order (merge P3.5a, editor/tree.js): 7.0 Media (planned), 7.1 The mascot, 7.2 The tour, 7.3 Games on the tour, 7.4 The mascot speaks up, 7.5 Ask the mascot, 7.6 Test (Mascot and Fun › On the tour keep their ids as nodes)',
     JSON.stringify(secs) === JSON.stringify(['n:7.0|7.0 · Media', 's7mascot|7.1 · The mascot', 'gt1|7.2 · The tour', 'gd:g:ontour|7.3 · Games on the tour', 'gt4|7.4 · The mascot speaks up', 'gt3|7.5 · Ask the mascot', 'gt0|7.6 · Test']), secs);
-  const PARENT = { s7vtest: 'gt0', 'gd:sim': 'gt0', 'gd:visitor': 'gt0', 'gt:tools': 'gt:look', s7cap: 's7mascot', s7focus: 'gt1', s7coach: 'gt1', s7dock: 'gt1', 'gt:ways': 'gt1',
+  const PARENT = { s7vtest: 'gt0', 'gd:sim': 'gt0', 'gd:visitor': 'gt0', 'gt:tools': 'gt:look', s7cap: 'n:7.1.3', s7focus: 'gt1', s7coach: 'gd:g:ontour', s7dock: 'gt1', 'gt:ways': 'gt1',
     s7gbtn: 'gt:ways', s7hero: 'gt:ways', s7resume: 'gt:ways', 'gd:pair:quizpromise': 'gd:g:ontour', 'gd:i:quizpromise': 'gd:pair:quizpromise', 'gd:i:quizfinale': 'gd:pair:quizpromise',
     'gd:i:guessyear': 'gd:g:ontour', 'gd:i:dontsay': 'gd:g:ontour', 'gd:i:findwall': 'gd:g:ontour', 'gd:var:water': 'gd:g:ontour', 'gd:i:water': 'gd:var:water', 'gd:i:cookie': 'gd:var:water',
     'gd:overall': 'gt4', 'gd:app': 'gt4', 'gd:content': 'gt4', 'gd:fun': 'gt4', 'gd:seq': 'gt4', 'gd:g:play': 'gd:fun', s7ask: 'gt3', s7cam: 's7ask', 'gt:know': 'gt3', s7agent: 'gt3' };

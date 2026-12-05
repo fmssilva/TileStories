@@ -76,7 +76,7 @@ const url = labUrl('#probe');
   ok('[same] Settings › Fun, Deep, L, Dark (real taps): the same P.profile fields, and the bar shows them pressed', /"audience":"fun"/.test(prof) && /"length":"deep"/.test(prof) && /"text":"l"/.test(prof) && /"mode":"dark"/.test(prof) &&
     ['audience|fun', 'length|deep', 'text|l', 'mode|dark'].every(x => pressed.indexOf(x) >= 0), { prof, pressed });
   await bar(p, 'theme', 'premium');
-  ok('[same] the bar\'s Premium shows pressed in Settings (one field, two controls)', (await R('(ph.querySelector(\'[data-prof="style|premium"]\')||{}).getAttribute&&ph.querySelector(\'[data-prof="style|premium"]\').getAttribute("aria-checked")')) === 'true');
+  ok('[same] the bar\'s Premium shows pressed in Settings (one field, two controls)', (await R('(ph.querySelector(\'[data-prof="theme|premium"]\')||{}).getAttribute&&ph.querySelector(\'[data-prof="theme|premium"]\').getAttribute("aria-checked")')) === 'true');
 
   // ---------- [forget] ----------
   const dOf = 'JSON.stringify(D)', dBefore = await R(dOf);

@@ -63,13 +63,13 @@ const url = labUrl('#probe');
   const one = JSON.parse(await R(`(function(){var rules=[];[].forEach.call(document.styleSheets,function(s){var rs;try{rs=s.cssRules}catch(e){return}
     (function walk(list){[].forEach.call(list,function(r){if(r.cssRules&&!r.selectorText)walk(r.cssRules);if(r.selectorText&&/(^|[\\s,>+~])\\.dark\\b|\\.cv\\.dark|#ph\\.dark/.test(r.selectorText))rules.push(r.selectorText.slice(0,80))})})(rs)});
     var tokenSetters=0;[].forEach.call(document.styleSheets,function(s){if(s.ownerNode&&s.ownerNode.id==="ts-theme")return;var rs;try{rs=s.cssRules}catch(e){return}
-      (function walk(list){[].forEach.call(list,function(r){if(r.cssRules&&!r.selectorText)walk(r.cssRules);if(r.style)for(var i=0;i<r.style.length;i++)if(/^--ts-/.test(r.style[i]))tokenSetters++})})(rs)});
-    [].forEach.call(document.querySelectorAll("[style]"),function(e){for(var i=0;i<e.style.length;i++)if(/^--ts-/.test(e.style[i]))tokenSetters++});
+      (function walk(list){[].forEach.call(list,function(r){if(r.cssRules&&!r.selectorText)walk(r.cssRules);if(r.style)for(var i=0;i<r.style.length;i++)if(/^--ts-/.test(r.style[i])&&!/^--ts-safe-/.test(r.style[i])&&!/^\\s*var\\(--ts-/.test(r.style.getPropertyValue(r.style[i])))tokenSetters++})})(rs)});
+    [].forEach.call(document.querySelectorAll("[style]"),function(e){for(var i=0;i<e.style.length;i++)if(/^--ts-/.test(e.style[i])&&!/^--ts-safe-/.test(e.style[i])&&!/^\\s*var\\(--ts-/.test(e.style.getPropertyValue(e.style[i])))tokenSetters++});
     var cvs=[].slice.call(ed.querySelectorAll(".cv")),mode="ts-mode-"+themeMode();
     return JSON.stringify({darkEls:document.querySelectorAll(".dark").length,rules:rules,pDark:"dark" in P,card:["mode","accent","round"].filter(function(k){return k in D.card.cardCfg}),motionLevel:"motionLevel" in D.card,tokenSetters:tokenSetters,
       cvs:cvs.length,cvsMarked:cvs.filter(function(c){return c.classList.contains("ts-app")&&c.classList.contains(mode)}).length})})()`));
   ok('[one] no element with the old "dark" class, no rule keyed on .dark / .cv.dark / #ph.dark', one.darkEls === 0 && one.rules.length === 0, one.rules.slice(0, 5));
-  ok('[one] no P.dark; the card has no mode, accent or roundness of its own, no motion level; no style but the theme\'s sets a --ts-* token', !one.pDark && one.card.length === 0 && !one.motionLevel && one.tokenSetters === 0, one);
+  ok('[one] no P.dark; the card has no mode, accent or roundness of its own, no motion level; no rule but the theme\'s gives a --ts-* token a value (a material re-pointing its ink, V7a, and the device\'s insets apart)', !one.pDark && one.card.length === 0 && !one.motionLevel && one.tokenSetters === 0, one);
   await R('ui.tab="card";renderEditor();P.profile.mode="dark";emit("profileChanged","mode");modeInPlace();""'); await W(300);
   const pv = JSON.parse(await R('var cvs=[].slice.call(ed.querySelectorAll(".cv"));JSON.stringify({n:cvs.length,dark:cvs.filter(function(c){return c.classList.contains("ts-app")&&c.classList.contains("ts-mode-dark")}).length})'));
   ok('[one] every Editor preview (.cv) is a marked root and swaps to dark with the phone', pv.n > 20 && pv.dark === pv.n, pv);
@@ -128,10 +128,10 @@ const url = labUrl('#probe');
   ok('[tabs] ...Materials (a real click): its pane shows (the materials registry), the style\'s pane hidden', pane.m === true && pane.s === false && pane.mat, pane);
   await R('D.app.themes.playful="glass";emit("configChanged");ui.stylesPane="style";renderAll(false);""'); await W(300);
   const before = await R('P.profile.theme'); await tap('#ed [data-edtab="style:balloons"]');
-  const ro = await R('var s=ed.querySelector(\'[data-pane="style"]\');JSON.stringify({ro:!!s&&s.classList.contains("edpane--ro"),inert:!!(s&&s.querySelector("[inert]")),theme:P.profile.theme})').then(JSON.parse);
-  ok('[tabs] ...a style no Theme uses (both Themes on Glass): its tab opens read only and moves nothing', ro.ro && ro.inert && ro.theme === before, ro);
+  const ro = await R('var s=ed.querySelector(\'[data-pane="style"]\');JSON.stringify({ro:!!s&&s.classList.contains("edpane--ro"),own:!!(s&&s.querySelector("[data-style-own]")),ctl:s?s.querySelectorAll("[data-style-own] input,[data-style-own] select,[data-style-own] [data-set],[data-style-own] [data-sel]").length:-1,theme:P.profile.theme})').then(JSON.parse);
+  ok('[tabs] ...a style no Theme uses (both Themes on Glass): its tab opens read only (its own values, no control: V7b) and moves nothing', ro.ro && ro.own && ro.ctl === 0 && ro.theme === before, ro);
   await R('D.app.themes.playful="balloons";emit("configChanged");ui.stylesTab="";P.profile.theme="premium";P.profile.mode="light";emit("profileChanged","test");ui.op=Object.assign(ui.op,{"ap:prof":true,"ap:themes":true});renderAll(false);""'); await W(300);
-  const u0 = await R('undoPast.length'); await p.selectOption('#ed select[data-set="@D.app.themes.premium"]', 'balloons'); await W(400);
+  const u0 = await R('undoPast.length'); await p.selectOption('#ed select[data-sel="@D.app.themes.premium"]', 'balloons'); await W(400);
   const th = { cls: await cls('ph'), v: await R('D.app.themes.premium'), u: await R('undoPast.length') };
   ok('[tabs] 1.1 › Themes › Premium = Balloons (a real pick): Premium draws in Balloons, one Undo step', th.v === 'balloons' && /ts-style-balloons/.test(th.cls) && th.u === u0 + 1, th);
   await tap('#undo'); ok('[tabs] ...Undo: Premium in Glass again', (await R('D.app.themes.premium')) === 'glass' && /ts-style-glass/.test(await cls('ph')), await cls('ph'));

@@ -208,11 +208,19 @@ function kitSection(id){var sp=COMPONENTS[id];return'<section class="ts-kit__com
    node's ▶ on the Game view */
 /* the parts whose variants take the specimen's whole width (a row, a group, a panel), one under the other */
 var KIT_WIDE=["list","segmented","slider","field","dialog","navBar","message","sheet"];
-var KIT_SPECS=[["a","Buttons and controls"],["b","Panels and surfaces"],["c","Type and icons"]],KIT_VIEW={a:"kit",b:"kit_b",c:"kit_c"};
+var KIT_SPECS=[["a","Buttons and controls"],["b","Panels and surfaces"],["c","Type and icons"],["d","A content page"],["e","The AR screen over the wall"]],KIT_VIEW={a:"kit",b:"kit_b",c:"kit_c",d:"democard",e:"main"};
+/* round V7c: specimens d and e are the real screens opened in their state (never a second drawing of them): d the card page at Full (title,
+   lede, quote, gallery, list, map: the demo card's blocks), e Main AR over the wall (the top row, the AR button and its panel open, the wall's
+   labels, the Mini, the bar); a Sun / Shade pick (Ask Azu's console: the camera light, LAB.camLight 1 / 0). Each Glass row's ▸ opens e */
+function kitSpecOpen(k,light){if(k==="d"){if(G.on)stopTour();if(ui.tap)tapClose();closeOverlays();goScreen("democard",{stop:"full"});renderPhone(false);return}
+  if(k!=="e"){goScreen(KIT_VIEW[k],{stop:"full",draw:true});return}
+  if(light!==undefined){LAB.camLight=light;camLightPaint()}
+  if(G.on)stopTour();closeOverlays();miniDemo();ui.arPop=null;renderPhone(false);var b=ph.querySelector('[data-ar="btn"]');if(b)b.click();   /* the AR button's panel opened fresh (a tap on an open one closes it) */
+  if(typeof glassFloorSoon==="function")glassFloorSoon()}
 /* spec "all" (Lab only, ui.kit.all: the checks' one read of every component, test10v / test10w): the three specimens on one page */
 function kitScreen(spec){spec=spec||"a";var r=profileNow(),st=themeStyle(r.style),all=spec==="all";
   return'<div class="ts-kit" data-spec="'+spec+'"><div class="ts-kit__head"><small>Design system · Lab</small><b>'+esc(all?"Every specimen":KIT_SPECS.filter(function(x){return x[0]===spec})[0][1])+'</b><span>'+esc((st?st.name:r.style)+" · "+(r.mode==="dark"?"Dark":"Light"))+'</span>'+
-    '<div class="ts-kit__specs" role="tablist">'+KIT_SPECS.map(function(x){return'<button type="button" role="tab" aria-selected="'+(x[0]===spec)+'" class="ts-kit__spec'+(x[0]===spec?" ts-kit__spec--on":"")+'" data-go="'+KIT_VIEW[x[0]]+'">'+esc(x[0]+" · "+x[1])+'</button>'}).join("")+'</div></div>'+
+    '<div class="ts-kit__specs" role="tablist">'+KIT_SPECS.map(function(x){return'<button type="button" role="tab" aria-selected="'+(x[0]===spec)+'" class="ts-kit__spec'+(x[0]===spec?" ts-kit__spec--on":"")+'" '+(/[de]/.test(x[0])?'data-kitspec="'+x[0]+'"':'data-go="'+KIT_VIEW[x[0]]+'"')+'>'+esc(x[0]+" · "+x[1])+'</button>'}).join("")+'</div></div>'+
     COMP_FAMILIES.filter(function(f){return all||f[2]===spec}).map(function(f){var ids=COMP_ORDER.filter(function(id){return COMPONENTS[id].family===f[0]});return ids.length?'<h2 class="ts-kit__fam">'+esc(f[1])+'</h2>'+ids.map(kitSection).join(""):""}).join("")+
     (spec==="b"||all?kitMaterials():"")+(spec==="c"||all?kitIcons()+kitSteps():"")+'</div>'}
 // Specimen b's materials: each material with a class, a panel of it on a camera picture (the grounds, side by side)
@@ -225,6 +233,7 @@ function kitSteps(){return'<h2 class="ts-kit__fam">Text steps</h2>'+Object.keys(
 screenDef("kit",{name:"Specimen a · buttons and controls (Lab only)",draw:function(){return kitScreen(ui.kit.all?"all":"a")}});
 screenDef("kit_b",{name:"Specimen b · panels and surfaces (Lab only)",draw:function(){return kitScreen("b")}});
 screenDef("kit_c",{name:"Specimen c · type and icons (Lab only)",draw:function(){return kitScreen("c")}});
+ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-kitspec]");if(!t)return;e.preventDefault();e.stopPropagation();kitSpecOpen(t.dataset.kitspec)},true);
 // Redraw one component's section in place (a tap on the kit changes only its part)
 function kitRedraw(id){var s=scr.querySelector('.ts-kit__comp[data-comp="'+id+'"]');if(s)s.outerHTML=kitSection(id)}
 /* a tap on a part of the kit: its component's act(el) changes ui.kit and says which sections to redraw */

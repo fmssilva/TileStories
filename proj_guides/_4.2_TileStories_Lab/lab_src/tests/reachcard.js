@@ -112,8 +112,8 @@ const LOOKS = half === 'looks';
     return JSON.stringify(${JSON.stringify(pt.c)}.map(function(c){var e=ph.querySelector(c[0]);var a=c[3]&&typeof c[3].playful==="string"&&c[3].playful.indexOf("--")===0?res(c[1],c[3].playful):null;return[c[0],c[1],e?getComputedStyle(e).getPropertyValue(c[1]):"(missing)",res(c[1],c[2]),a]}))})()`);
   const readSel = list => J(`JSON.stringify(${JSON.stringify(list)}.map(function(c){var e=ph.querySelector(c[0]);return e?getComputedStyle(e).getPropertyValue(c[1]):"(missing)"}))`);
   // the profiles, each set by the scope bar's real clicks
-  const PROF = LOOKS ? [['style', 'premium', 'mode', 'light'], ['style', 'premium', 'mode', 'dark'], ['style', 'playful', 'mode', 'light'], ['style', 'playful', 'mode', 'dark']] :
-    [['style', 'premium', 'mode', 'light', 'text', 's'], ['text', 'l'], ['text', 'm', 'audience', 'fun'], ['audience', 'expert'], ['audience', 'expert', 'motion', 'reduced']];
+  const PROF = LOOKS ? [['theme', 'premium', 'mode', 'light'], ['theme', 'premium', 'mode', 'dark'], ['theme', 'playful', 'mode', 'light'], ['theme', 'playful', 'mode', 'dark']] :
+    [['theme', 'premium', 'mode', 'light', 'text', 's'], ['text', 'l'], ['text', 'm', 'audience', 'fun'], ['audience', 'expert'], ['audience', 'expert', 'motion', 'reduced']];
   const bad = [], fixedSeen = {}, redBad = [], blockBad = [];
   let look = 'premium', mode = 'light';
   // §4's cells: a part whose cell for an option is "--" has nothing that option changes, so that profile skips it
@@ -121,7 +121,7 @@ const LOOKS = half === 'looks';
   (CM4.slice(CM4.indexOf('## 4 · The reach test'), CM4.indexOf('## 5 ·')).match(/^\| [^*|].*$/gm) || []).forEach(r => { const c = r.split('|').slice(1, -1).map(x => x.trim()); CELLS[c[0]] = c });
   const COL = { text: 3, audience: 4, motion: 5 };
   for (const pr of PROF) {
-    for (let i = 0; i < pr.length; i += 2) { await bar(p, pr[i], pr[i + 1]); if (pr[i] === 'style') look = pr[i + 1]; if (pr[i] === 'mode') mode = pr[i + 1] }
+    for (let i = 0; i < pr.length; i += 2) { await bar(p, pr[i], pr[i + 1]); if (pr[i] === 'theme') look = pr[i + 1]; if (pr[i] === 'mode') mode = pr[i + 1] }
     const tag = pr.join(' ');
     for (const pt of PARTS) {
       if (pt.only === 'look' && pr[0] !== 'look') continue;

@@ -17,7 +17,9 @@ function camBrightness(){return LAB.camLight==null?0.5:+LAB.camLight}
 // The light state the app draws in now: bright past the threshold (Auto), else normal
 function sunNow(){var b=D.app.brightLight;return b&&b.mode!=="off"&&camBrightness()>=+b.threshold?"bright":"normal"}
 // Lab: expose the camera's picture to the camera light (dark below 0.5, washed out to white above), then the state's class on every root
-function camLightPaint(){var c=document.getElementById("camera"),v=LAB.camLight;if(c)c.style.filter=v==null?"":v>=0.5?"brightness("+(1+(v-0.5)*4.4).toFixed(2)+") contrast("+(1-(v-0.5)*1.3).toFixed(2)+")":"brightness("+(v/0.5).toFixed(2)+")";
+/* round V7c: its two ends are V6's walls, the contrast walk's stress walls: 0 the shaded wall (the picture x 0.45 in linear light), 1 the
+   sunlit one (x 2.2, the white tiles clipped); a CSS brightness works on sRGB values, so each factor is its sRGB equivalent (k^(1/2.2)) */
+function camLightPaint(){var c=document.getElementById("camera"),v=LAB.camLight,k=v==null?1:v>=0.5?1+(v-0.5)*2*(2.2-1):0.45+v*2*(1-0.45);if(c)c.style.filter=v==null?"":"brightness("+Math.pow(k,1/2.2).toFixed(3)+")";
   if(ph.classList.contains("ts-sun-bright")!==(sunNow()==="bright"))themeSwap()}
 on("renderPhone.after",function(){camLightPaint()});
 on("configChanged",function(){camLightPaint()});

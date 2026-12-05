@@ -203,15 +203,16 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   // ---------- [rows] ----------
   await R('ui.tab="card";ui.level=0;ui.op={};renderAll(false);""'); await W(300);
   let clicks = 0; const click = async sel => { await tap(sel); clicks++ };
-  await click('.utabs [data-tab="app"]'); await click('#ed [data-fo="n:1.2"] > summary'); await click('#ed [data-fo="ap:look"] > summary');
+  const open = async id => { if (!(await R(`var d=ed.querySelector('[data-fo="${id}"]');!!d&&d.open`))) await click(`#ed [data-fo="${id}"] > summary`) };
+  await click('.utabs [data-tab="app"]'); await open('n:1.2'); await open('n:1.2.1'); await open('ap:look');
   const depthRows = await J('JSON.stringify(["edges","shadows"].map(function(k){var e=ed.querySelector(\'[data-set="@D.app.theme.\'+k+\'"]\');return!!e&&e.getClientRects().length>0}))');
-  const c1 = clicks; const roRows = await R('var t=ed.querySelector(\'[data-fo="ap:look"]\').textContent;["Card gutter","Chosen ring","Text halo","Tint: faint","Tint: wash","Tint: ring","Pulse","Drift","Ease in and out"].every(function(w){return t.indexOf(w)>=0})');
-  await click('#ed [data-fo="ap:comp"] > summary'); await click('#ed [data-fo="ap:c:media"] > summary');
+  const c1 = clicks; await open('ap:tok'); const roRows = await R('var t=ed.querySelector(\'[data-fo="ap:tok"]\').textContent;["--ts-card-gutter","--ts-chosen-border","--ts-text-halo","--ts-tint-faint","--ts-tint-wash","--ts-tint-ring","--ts-ease-in-out"].every(function(w){return t.indexOf(w)>=0})');
+  await open('n:1.2.4'); await open('ap:comp'); await open('ap:c:media');
   const media = await J('JSON.stringify(["dim","shape","bleed"].map(function(k){var e=ed.querySelector(\'[data-set="@D.app.components.media.\'+k+\'"]\');return!!e&&e.getClientRects().length>0}))');
-  const c2 = clicks; await click('#ed [data-fo="ap:c:panel"] > summary'); const panel = await R('!!ed.querySelector(\'[data-set="@D.app.components.panel.inCard"]\')');
+  const c2 = clicks; await open('n:1.2.7'); await open('ap:panels'); await open('ap:c:panel'); const c3 = clicks; const panel = await R('!!ed.querySelector(\'[data-set="@D.app.components.panel.inCard"]\')');
   const node = await R(`var f=ed.querySelector('[data-fo="ap:look"]'),n=f&&f.parentElement.closest('[data-fo^="n:"]');n?n.dataset.fo:""`);
-  ok('[rows] App › 1.2 Design system: Control edges and Shadows in Depth and motion (3 clicks from a fresh tab: the App tab, 1.2, Depth and motion), with the gutter, the ring, the text halo, the tints and the loops read only; the Media frame\'s Dim, Shape and Bleed (5: Components, Media frame); the Panel\'s Inside a card (6)',
-    depthRows.every(Boolean) && roRows && c1 === 3 && media.every(Boolean) && c2 === 5 && panel && node === 'n:1.2', { depthRows, roRows, c1, media, c2, panel, node });
+  ok('[rows] App › 1.2 Design system: Control edges and Shadows in Depth and motion (4 clicks: the App tab, 1.2, 1.2.1, Tokens), the gutter, the ring, the text halo, the tints and the loops read only in its Token table (V7a); the Media frame\'s Dim, Shape and Bleed (8 with the Token table: 1.2.4, Components, Media frame); the Panel\'s Inside a card (11: 1.2.7, Panels, Panel)',
+    depthRows.every(Boolean) && roRows && c1 === 4 && media.every(Boolean) && c2 === 8 && c3 === 11 && panel && node === 'n:1.2.1', { depthRows, roRows, c1, media, c2, c3, panel, node });
   ok('no page error', errs.length === 0, errs.slice(0, 3));
   console.log('TIME ' + Math.round((Date.now() - T0) / 1000) + ' s');
   console.log(fails ? 'FAILED ' + fails : 'ALL PASS'); await b.close(); process.exit(fails ? 1 : 0);

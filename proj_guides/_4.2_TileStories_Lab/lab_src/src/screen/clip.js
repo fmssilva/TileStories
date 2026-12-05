@@ -18,10 +18,11 @@ function clipRec(){var C=ui.clip;C.step="rec";C.left=CLIP_RULES.seconds;C.frame=
   C.t=setInterval(function(){if(!ui.clip){return}C.left--;if(C.left<=0){clearInterval(C.t);C.step="preview";emit("clip.done")}clipDraw()},1000)}
 /* the preview's frame: the wall as the phone sees it (the camera's picture and the world's layer), the Lab's stand-in for the recorded
    video's first frame; async (the picture is read from its file) */
-function clipFrame(){var cam=document.getElementById("camera"),w=document.getElementById("world"),m=cam&&/url\(["']?([^"')]+)["']?\)/.exec(cam.style.backgroundImage||"");
+// opts.camera: the camera's picture alone (no world layer: the glass's readability floor, components/ds-scenes.js)
+function clipFrame(opts){var cam=document.getElementById("camera"),w=opts&&opts.camera?null:document.getElementById("world"),m=cam&&/url\(["']?([^"')]+)["']?\)/.exec(cam.style.backgroundImage||"");
   var bp=cam?cam.style.backgroundPosition.split(" ").map(parseFloat):[0,0],bs=cam?cam.style.backgroundSize.split(" ").map(parseFloat):[0,0];
   return(m?capImg(m[1]):Promise.resolve(null)).then(function(im){try{var cv=document.createElement("canvas");cv.width=ph.offsetWidth;cv.height=ph.offsetHeight;var c=cv.getContext("2d");
-    if(im&&bs[0])c.drawImage(im,bp[0]||0,bp[1]||0,bs[0],bs[1]||bs[0]*im.naturalHeight/im.naturalWidth);if(w&&w.width)c.drawImage(w,0,0,cv.width,cv.height);return cv.toDataURL("image/png")}catch(e){return""}})}
+    var gm=opts&&opts.camera&&typeof camGeom==="function"?camGeom():null;if(im&&gm)c.drawImage(im,gm.ox,gm.oy,gm.dw,gm.dh);else if(im&&bs[0])c.drawImage(im,bp[0]||0,bp[1]||0,bs[0],bs[1]||bs[0]*im.naturalHeight/im.naturalWidth);if(w&&w.width)c.drawImage(w,0,0,cv.width,cv.height);return cv.toDataURL("image/png")}catch(e){return""}})}
 function clipHtml(){var C=ui.clip,b=function(k,w,kind,ic){return compHtml("button",{label:TXT(w),kind:kind,size:"s",icon:ic,attrs:' data-clip="'+k+'"'})};
   if(C.step==="ready")return'<p class="clip-line '+compCls("type",["body"])+'">'+esc(fmt(TXT("clip_mock"),fmtNum(CLIP_RULES.seconds)))+'</p><div class="cap-acts">'+b("rec","clip_rec","main","play")+b("close","cap_not_now","soft")+'</div>';
   if(C.step==="rec")return'<div class="clip-rec" role="timer"><i class="clip-dot" aria-hidden="true"></i><b>'+esc(fmt(TXT("clip_left"),fmtNum(C.left)))+'</b></div><div class="cap-acts">'+b("stop","clip_stop","soft","stop")+'</div>';

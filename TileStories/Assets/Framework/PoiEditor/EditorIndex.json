@@ -1779,6 +1779,38 @@
          "block": "M2.0"
         },
         {
+         "id": "app.design-system.looks.glass-material",
+         "name": "Glass material",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.theme.styles.<style>.material",
+         "part": "ap:look",
+         "help": "The material the style's glass pieces wear over the camera (the bar, the top buttons, the labels, the chips, the Mini, the panels): Glass or a copy of it (1.2.10). Greyed for a style that draws its own ground (Balloons' sticker).",
+         "block": "M2.0",
+         "mark": "new (round V7c)",
+         "field": "app.design:glass.material",
+         "cell": "none",
+         "source": "1.2.10 Materials (the glass family)"
+        },
+        {
+         "id": "app.design-system.looks.glass-opacity",
+         "name": "Glass opacity",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.theme.glassOpacity",
+         "part": "ap:look",
+         "help": "How much of the camera the glass hides, in linear light (Unity's alpha as is): one density for every glass piece; a design cell per Theme and Mode (Light ‖ Dark picks the cell; the other mode shown beside it). Defaults: light 88 %, dark 92 % (d2). Under the readability floor measured on the sunlit and shaded walls (each letter: 95 % of its strokes at 4.5:1, none under 3:1) the row warns; never a block.",
+         "block": "M2.0",
+         "mark": "new (round V7c)",
+         "field": "app.design:glass.opacity",
+         "cell": "style-mode",
+         "range": {
+          "min": 0.5,
+          "max": 1,
+          "step": 0.01
+         }
+        },
+        {
          "id": "app.design-system.looks.bright-light",
          "name": "Bright light",
          "kind": "row",
@@ -2459,6 +2491,121 @@
          "part": "ap:mat",
          "help": "Glass · Solid · Ink: each material's foldout shows a panel of it in the four looks (V7b: the Grounds foldout folded in); elevation 1-3, the aurora light.",
          "block": "M2.0"
+        },
+        {
+         "id": "app.design-system.materials.new",
+         "name": "+ New material",
+         "kind": "action",
+         "status": "decided",
+         "part": "ap:mat",
+         "block": "M2.1",
+         "mark": "new (round V7c)",
+         "help": "A copy of a glass material, its name yours; read only until a style wears it (1.2.1 Tokens › Glass › Glass material). Create material · Cancel."
+        },
+        {
+         "id": "app.design-system.materials.glass-volume",
+         "name": "Volume",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.materials.glass.volume",
+         "part": "ap:mat",
+         "block": "M2.1",
+         "mark": "new (round V7c)",
+         "help": "On (the default) · Off: a thin light rim on top, a soft inner shadow and a deeper drop shadow on every glass piece. Unity: 9-slice sprites (Import).",
+         "field": "app.design:material.volume",
+         "cell": "none",
+         "options": [
+          {
+           "key": "on",
+           "name": "On"
+          },
+          {
+           "key": "off",
+           "name": "Off"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.materials.glass-cloud",
+         "name": "Cloud",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.materials.glass.cloud",
+         "part": "ap:mat",
+         "block": "M2.1",
+         "mark": "new (round V7c)",
+         "help": "Off (the default) · On: the glass's density varies in soft, still patches between Cloud from and Cloud to. Unity: a UI Shader Graph material (Build, a spike only).",
+         "field": "app.design:material.cloud",
+         "cell": "none",
+         "options": [
+          {
+           "key": "off",
+           "name": "Off"
+          },
+          {
+           "key": "on",
+           "name": "On"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.materials.glass-cloud-from",
+         "name": "Cloud from",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.materials.glass.cloudLo",
+         "part": "ap:mat",
+         "block": "M2.1",
+         "mark": "new (round V7c)",
+         "help": "The cloud's thinnest density (linear, 88 % by default); greyed while the cloud is off; under the readability floor it warns.",
+         "field": "app.design:material.cloud_lo",
+         "cell": "none",
+         "range": {
+          "min": 0.5,
+          "max": 1,
+          "step": 0.01
+         }
+        },
+        {
+         "id": "app.design-system.materials.glass-cloud-to",
+         "name": "Cloud to",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.materials.glass.cloudHi",
+         "part": "ap:mat",
+         "block": "M2.1",
+         "mark": "new (round V7c)",
+         "help": "The cloud's densest patches (linear, 98 % by default); greyed while the cloud is off.",
+         "field": "app.design:material.cloud_hi",
+         "cell": "none",
+         "range": {
+          "min": 0.5,
+          "max": 1,
+          "step": 0.01
+         }
+        },
+        {
+         "id": "app.design-system.materials.glass-drift",
+         "name": "Cloud drift",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.materials.glass.drift",
+         "part": "ap:mat",
+         "block": "M2.1",
+         "mark": "new (round V7c)",
+         "help": "Off (the default) · On: the cloud slides slowly (about 10 px a second); still under Reduce Motion; greyed while the cloud is off.",
+         "field": "app.design:material.drift",
+         "cell": "none",
+         "options": [
+          {
+           "key": "off",
+           "name": "Off"
+          },
+          {
+           "key": "on",
+           "name": "On"
+          }
+         ]
         }
        ]
       },
@@ -15737,9 +15884,9 @@
  "counts": {
   "tabs": 10,
   "nodes": 101,
-  "rows": 737,
+  "rows": 745,
   "rowsAddedFromLog": 96,
-  "decided": 633,
+  "decided": 641,
   "unityOnly": 38,
   "later": 66,
   "itemLists": 16,

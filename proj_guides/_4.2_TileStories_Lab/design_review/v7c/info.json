@@ -1,0 +1,101 @@
+{
+ "e_premium_light_photo": {
+  "floor": {
+   "floor": 0.21,
+   "wall": "shade",
+   "n": 226,
+   "unreached": false,
+   "style": "glass",
+   "mode": "light"
+  },
+  "local": [],
+  "cls": "ph cv pinnames testwall mainbar bar-dock card-min ts-app ts-theme-default ts-mode-light ts-style-glass ts-accent-heritage ts-roundness-soft ts-density-comfortable ts-motion-reduced ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-layered ts-voice-editorial ts-motif-arch ts-buttons-accent ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-glass-vol"
+ },
+ "e_premium_light_sun": {
+  "floor": {
+   "floor": 0.21,
+   "wall": "shade",
+   "n": 226,
+   "unreached": false,
+   "style": "glass",
+   "mode": "light"
+  },
+  "local": [],
+  "cls": "ph cv pinnames testwall mainbar bar-dock card-min ts-app ts-theme-default ts-mode-light ts-style-glass ts-accent-heritage ts-roundness-soft ts-density-comfortable ts-motion-reduced ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-layered ts-voice-editorial ts-motif-arch ts-buttons-accent ts-wobble-neat ts-sun-bright ts-text-m ts-fmt-phone-p ts-glass-vol"
+ },
+ "e_premium_light_shade": {
+  "floor": {
+   "floor": 0.21,
+   "wall": "shade",
+   "n": 226,
+   "unreached": false,
+   "style": "glass",
+   "mode": "light"
+  },
+  "local": [],
+  "cls": "ph cv pinnames testwall mainbar bar-dock card-min ts-app ts-theme-default ts-mode-light ts-style-glass ts-accent-heritage ts-roundness-soft ts-density-comfortable ts-motion-reduced ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-layered ts-voice-editorial ts-motif-arch ts-buttons-accent ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-glass-vol"
+ },
+ "e_premium_dark_photo": {
+  "floor": {
+   "floor": 0.86,
+   "wall": "sun",
+   "n": 226,
+   "unreached": false,
+   "style": "glass",
+   "mode": "dark"
+  },
+  "local": [],
+  "cls": "ph cv pinnames testwall mainbar bar-dock card-min ts-app ts-theme-default ts-mode-dark ts-style-glass ts-accent-heritage ts-roundness-soft ts-density-comfortable ts-motion-reduced ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-layered ts-voice-editorial ts-motif-arch ts-buttons-accent ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-glass-vol"
+ },
+ "e_premium_dark_sun": {
+  "floor": {
+   "floor": 0.86,
+   "wall": "sun",
+   "n": 226,
+   "unreached": false,
+   "style": "glass",
+   "mode": "dark"
+  },
+  "local": [],
+  "cls": "ph cv pinnames testwall mainbar bar-dock card-min ts-app ts-theme-default ts-mode-dark ts-style-glass ts-accent-heritage ts-roundness-soft ts-density-comfortable ts-motion-reduced ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-layered ts-voice-editorial ts-motif-arch ts-buttons-accent ts-wobble-neat ts-sun-bright ts-text-m ts-fmt-phone-p ts-glass-vol"
+ },
+ "e_premium_dark_shade": {
+  "floor": {
+   "floor": 0.86,
+   "wall": "sun",
+   "n": 226,
+   "unreached": false,
+   "style": "glass",
+   "mode": "dark"
+  },
+  "local": [],
+  "cls": "ph cv pinnames testwall mainbar bar-dock card-min ts-app ts-theme-default ts-mode-dark ts-style-glass ts-accent-heritage ts-roundness-soft ts-density-comfortable ts-motion-reduced ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-layered ts-voice-editorial ts-motif-arch ts-buttons-accent ts-wobble-neat ts-sun-normal ts-text-m ts-fmt-phone-p ts-glass-vol"
+ },
+ "e_playful_light_photo": {
+  "floor": null,
+  "local": [
+   "ar-panel rgba(255, 248, 236, 0.96)"
+  ],
+  "cls": "ph cv pinnames testwall mainbar bar-dock card-min ts-app ts-theme-default ts-mode-light ts-style-balloons ts-accent-cobalt ts-roundness-round ts-density-comfortable ts-motion-reduced ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-sketchy ts-sun-normal ts-text-m ts-fmt-phone-p"
+ },
+ "e_playful_light_sun": {
+  "floor": null,
+  "local": [],
+  "cls": "ph cv pinnames testwall mainbar bar-dock card-min ts-app ts-theme-default ts-mode-light ts-style-balloons ts-accent-cobalt ts-roundness-round ts-density-comfortable ts-motion-reduced ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-sketchy ts-sun-bright ts-text-m ts-fmt-phone-p"
+ },
+ "e_playful_light_shade": {
+  "floor": null,
+  "local": [
+   "ar-panel rgba(255, 248, 236, 0.96)"
+  ],
+  "cls": "ph cv pinnames testwall mainbar bar-dock card-min ts-app ts-theme-default ts-mode-light ts-style-balloons ts-accent-cobalt ts-roundness-round ts-density-comfortable ts-motion-reduced ts-edges-clear ts-shadows-standard ts-focus-accent ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-sketchy ts-sun-normal ts-text-m ts-fmt-phone-p"
+ },
+ "floorDark": {
+  "floor": 0.86,
+  "wall": "sun",
+  "n": 226,
+  "unreached": false,
+  "style": "glass",
+  "mode": "dark"
+ }
+}

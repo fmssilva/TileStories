@@ -98,7 +98,7 @@ const url = labUrl('#probe');
   t('Card Controls › Glossary popup › Opens as ▸: the story, a term tapped, its popup ringed', await label('card', 'D.card.ctl.term.opens'), /^story\/full$/, /gpop/);
   t('Card Controls › Loading & states › Loader shows after ▸: the loader after that wait, ringed', await label('card', 'D.card.states.after'), /^main\/half$/, /stv/);
   // App › Profiles (the audiences' rows, through the same runner)
-  t('App › Profiles › Who\'s exploring › Where to ask ▸: the card at Half, the question ringed', await label('app', 'D.app.onboarding.askAudience', null, 'ui.op["ap:prof"]=true;ui.op.s8onb=true'), /^main\/half$/, /onb|gdchip/);
+  t('App › Profiles › Who\'s exploring › Where to ask ▸ (At the app\'s start, L3g: the visit page over the wall): the question ringed', await label('app', 'D.app.onboarding.askAudience', null, 'ui.op["ap:prof"]=true;ui.op.s8onb=true'), /^main\/(half|closed)$/, /onb|gdchip|chsq/);
   // Guide › 0 · Preview & Test (rows with no @ path: their first control's key)
   t('Guide › Simulate a visit › The visitor (change): the phone plays its first two minutes ×10', await change('guide', 'ui.gdSim', 'expert'), /^main\/closed$/, /gdchip|gdbub/); await R('LAB.gdSim="first"');
   t('Guide › The visitor › Screen reader on ▸: a tip announced, not spoken', await label('guide', 'ui.gdSR'), /^main\/closed$/, /gdbub|gdchip/);

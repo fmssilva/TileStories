@@ -16,7 +16,7 @@
 .gbar{position:absolute;left:10px;right:10px;bottom:14px;z-index:13;background:var(--ts-chrome-glass-hero);border-radius:var(--ts-radius-l);padding:var(--ts-space-2) var(--ts-space-2);box-shadow:var(--ts-shadow-overlay)}
 .gseg{display:flex;gap:var(--ts-space-1);margin-bottom:var(--ts-space-2)} .gseg i{flex:1;height:3px;border-radius:var(--ts-radius-s);background:var(--ts-chrome-line-hero)} .gseg i.done{background:var(--ts-on-scrim-2)} .gseg i.now{background:var(--ts-on-scrim)}
 .gbtns{display:flex;gap:var(--ts-space-1);justify-content:space-between;align-items:center}
-.gbtns button{appearance:none;min-width:36px;height:36px;border-radius:var(--ts-pill-radius);border:0;background:var(--ts-chrome-line-hero);color:var(--ts-on-scrim);font:700 var(--ts-size-eyebrow)/1 var(--ts-font-body);cursor:pointer;padding:0 var(--ts-space-2)}
+.gbtns button{appearance:none;min-width:36px;height:36px;border-radius:var(--ts-pill-radius);border:0;background:var(--ts-on-scrim-ground);color:var(--ts-on-scrim);font:700 var(--ts-size-eyebrow)/1 var(--ts-font-body);cursor:pointer;padding:0 var(--ts-space-2)}
 .gbtns button[aria-pressed="false"]{opacity:.55}
 .gbtns .askb{background:var(--ts-on-scrim);color:var(--ts-chrome-glass-hero);padding:0 var(--ts-space-3)}
 .gcoach{position:absolute;left:50%;transform:translateX(-50%);z-index:12;background:var(--ts-accent);color:var(--ts-on-accent);font:700 var(--ts-size-eyebrow)/1 var(--ts-font-body);padding:var(--ts-space-2) var(--ts-space-3);border-radius:var(--ts-pill-radius);box-shadow:var(--ts-shadow-raised);animation:coach var(--ts-duration-pulse) ease-in-out infinite;pointer-events:none}
