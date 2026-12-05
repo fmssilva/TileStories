@@ -123,7 +123,6 @@ Cada passo de mandar um agente implementar uma ronda no lab ou no unity, seguir 
 Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que falta. O `__Architect_Todo.md` aponta para aqui.
 
 ### 10.1 A correr
-- Lab (src): **voz** · regravar 4 frases PT (Duarte) mudadas pela V7d + "têm" no plural composto.
 - Estudo: **V7e · Fase 0** · maqueta integrada dos Efeitos e dos Modelos de página.
 
 ### 10.2 Unity (fila)
@@ -164,7 +163,7 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 9. **Palavras** (parte Lab) + **Histórias, secções do cartão e Explorar** (estrutura).
 
 **Verificações pendentes no Lab:**
-- Vermelhos que ficaram após a V7d: test9t (minutos por língua → regra única; [intro] linha repetida entre dois tours; [one fact]); test11l [one]; test11z [ontap] (L3h); test10p erro antigo "label"; test10i/10j mudados para Marigold, por correr no próximo CORE; test10x pode querer as 3 linhas Materials › Balloon.
+- Vermelhos que ficaram após a V7d: test9t (minutos por língua → regra única; [intro] linha repetida entre dois tours; [one fact]); test11l [one]; test11z [ontap] (L3h); test10p erro antigo "label" + [locale] espera 2 linhas "Ready for visitors" e agora há 3 (desatualizado); test10i/10j mudados para Marigold, por correr no próximo CORE; test10x pode querer as 3 linhas Materials › Balloon.
 - O Torreão tem uma 3.ª parte funda: é intencional?
 - O FULL do Lab: depois da V7e, à noite.
 - Lab republicado: v29 (V7c + V7d), 05 dez.
