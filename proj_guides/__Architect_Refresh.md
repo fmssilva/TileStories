@@ -127,7 +127,8 @@ Cada passo de mandar um agente implementar uma ronda no lab ou no unity, seguir 
 Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que falta. O `__Architect_Todo.md` aponta para aqui.
 
 ### 10.1 A correr
-- Lab (src): **V7f2 · Ecrã RA, parte 2** (passo 0: g_hint do test9dd, ícones do painel, etiquetas sob o painel, nome cortado no Mini, halo, test9r/9e; depois tabela «No mundo» 2.5, uma faixa + um solver, o painel de parede, o tablet sem botões e com a imagem até à borda, On tap como conteúdo, 4.x «Na parede»). Brief `scratchpad/v7f2_go.md`.
+- Lab (src): **V7d3 · Limpeza** (os ~60 looks locais e 12 verificações JS → componentes, com catraca; Aurora e Balão como materiais; Foco e Nível de movimento → 1.5; wtHomeSolve no solver único; linha do tablet sobre o chip; borda Premium do tablet mais fina; halo do Azu; test15x).
+- **CORE do Lab** (ordenado por mim; 6 rondas desde o último) numa cópia da HEAD 7fecfa2, ficheiro a ficheiro, só triagem (velho vs real) → `scratchpad/core_1205.md`.
 
 ### 10.2 Unity (fila)
 1. **DeviceBuild + sessão no tablet:** segunda 7 dez, a build feita no próprio dia, antes da sessão (FULL verde a 05 dez; a chave colada uma vez no painel; `_6.15/T4_monday_checklist.md`).
@@ -155,7 +156,7 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 1. **E1 · Topo do Editor arrumado** ✅ 357d291 (patch do índice aplicado na V7e, passo 0).
 2. **V7d2 · Estilos certos** ✅ 93d07a7 (página construída `QQw9Lt5ijXNe5MQw3x16a1`); faltam: tablet com a imagem até à borda (→ V7f2), os ~60 looks de domínio + 12 verificações JS + album.js (→ V7d3 limpeza), Aurora como material, Balão como material escolhível, Foco e Nível de movimento para a 1.5 (→ V7d3) · aprovada 05 dez (+ brilho/bolhas de volume no claro e no escuro; escuro também Playful, opaco e colorido; um pouco mais de cor; a barra fica no ecrã RA) → build a seguir à V7e (brief `scratchpad/v7d2_go.md`). Página `CPsfFsh9QPoN7ojjgLc8Eo` (auditoria: 46 decisões, 30 ✅, 16 ❌; Balões à mão + 7 cores por papel; Vidro claro 82 %; Balões escuro opaco; tablet sem margens; chip «A ver» + Essenciais do estilo) → build (lista de 11; a seguir ao E1).
 3. **V7e · Efeitos e modelos** ✅ 57d4c7c (biblioteca, 14 papéis, picks, premir por classes, vibração só pelo buzz, 6 modelos numa tab partilhada, mestres na 1.5, `effects.json` para o Unity; abrir página 0,42 s / fechar 0,3 s por julgar a olho) · maqueta aprovada (05 dez; ele afina os valores no Editor) → build leve no Lab: biblioteca, linhas, presets simples, modelos (lista de 12; Modelos numa tab partilhada). O motor robusto e os testes dos efeitos ficam no Unity (kit de efeitos).
-4. **V7f · Ecrã RA** ✅ V7f1 d4422c3 (Mini em 2 estados no lugar da barra, cápsula, parar, miniatura, painel fixo, halo do Azu, compositor em 1.3.4; página `design_review/v7f1_validacao.html`); 🔨 V7f2 a construir (world container no Lab, tablet, tabela 2.5 «No mundo», On tap como conteúdo) · ✅ V1f4 aprovada (os 2 pontos: linha de cima fica; ícone "pôr na parede" mais claro) + V9 world container → build. Depois Entrada, Definições e Tu.
+4. **V7f · Ecrã RA** ✅ V7f1 d4422c3 (Mini em 2 estados no lugar da barra, cápsula, parar, miniatura, painel fixo, halo do Azu, compositor em 1.3.4; página `design_review/v7f1_validacao.html`); ✅ V7f2 7fecfa2 (tabela 2.5 «No mundo», uma faixa + um solver, painel de parede 60 cm / 20–60 % / teto 30° / pinça e arrastar, tablet com o cartão a sério sem botões, On tap como conteúdo (mínimo 0,92 para os toques de 44 pt), 4.9 «Na parede»; página `design_review/v7f2_validacao.html`) (world container no Lab, tablet, tabela 2.5 «No mundo», On tap como conteúdo) · ✅ V1f4 aprovada (os 2 pontos: linha de cima fica; ícone "pôr na parede" mais claro) + V9 world container → build. Depois Entrada, Definições e Tu.
 5. **V7g · Tab 6** (Explorar e Procurar, 6.5) + o resto da tab App.
 6. **Confirmação da tab App com o V1 e o V2** (decisão de 05 dez): páginas no telemóvel ao alto × Premium/Playful × claro/escuro: (a) da entrada ao ecrã RA principal; (b) o ecrã RA em pormenor: On tap, tablet no mundo, guia IA. Tudo a usar as fontes da tab App (elementos, componentes, painéis, modelos).
 7. **V3 e V4 pelo processo normal:** maqueta ao alto → OK → Lab → variantes.
@@ -203,7 +204,7 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
   - dois testes pesados ao mesmo tempo.
 - **Contadores:**
   - Unity: último FULL a 05 dez, 05:41 (4211/0); 1 ronda desde (FX1, + guardas de estado estático, pureza e tokens verdes).
-  - Lab: último CORE a 05 dez (fila da V7b2 + o resto na V7c); 1 ronda desde (V7d). FULL do Lab por marcar.
+  - Lab: CORE a correr (05 dez, noite) numa cópia da 7fecfa2; FULL do Lab por marcar.
 
 ### 10.7 Revisão diária da eficiência
 Última: 05 dez (fila do CORE parada; regras dos testes; Fase 0 maqueta).
