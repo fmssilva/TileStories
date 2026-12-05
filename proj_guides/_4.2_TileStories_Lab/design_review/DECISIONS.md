@@ -1,0 +1,276 @@
+# DECISIONS — registo único das decisões de design e funcionalidade (até 05 dez 2026, 17:30)
+
+Regras de leitura
+- Uma linha por decisão: `decisão — página/fonte (data)`. A página mais recente ganha; `(substitui X)` diz o que mudou.
+- «Dev» = comentário do developer na página publicada (texto lido como dados). Comentários só existem nas páginas V1, V1f, V1f2 e V1f3 (as outras não têm).
+- Fontes: V1 = `v1_validacao`/`v1b_validacao` (V1b-V1e) · V1f/V1f2/V1f3/V1f4 · V2, V3, V4, V6, V7, V7c, V7d, V7d2, V7e, V8, V9 · Eficiência · L2c-L3g (`l*_ok`) · P3-P6 (Nov, EN) · `__Architect_Refresh.md` §10 · `.clinerules/30` §3 · `v7f_items.md`.
+- «Recomendado» sem OK explícito do developer vem marcado (rec.). Uma decisão por página não está confirmada se a página não consta como ✅ no Refresh §10.4.
+
+## Processo e regras de design
+- Estados das páginas: V1 ✅ (V1e); V1f substituída pela V1f2; V1f2 ✅; V1f3 ✅ → V1f4; V1f4 ✅ 05 dez; V7c+V7d Premium ok; V2 ✅ → V2b; V3 e V4 absorvidas pela V7f/V7g e V9+V7f; V6, V7 bloco 0, V8, Eficiência, V9 ✅; V7e ✅; V7d2 ✅ com acrescentos; V7d2 construída (`QQw9Lt5ijXNe5MQw3x16a1`) aberta — Refresh §10.4 (05 dez)
+- Tabela de níveis do Lab: dados/linhas/palavras 100 %, fluxo 90 %, look 80 % (só Base), tablet/deitado 70 %, movimento 60 %, média 30 %; AR/dispositivo/desempenho = spikes Unity — Eficiência §3 (04 dez) (substitui «Lab a 100 %», «80 %» e «pronto quando decidido»)
+- Cada bloco Unity = motor (dados, regras, serviços, linhas do Editor, testes; entra com dados+linhas decididos) + pele (vistas; só depois de validar a Base) — Eficiência §5 (04 dez)
+- Blocos técnicos (AR, serviços, rede, exportação, voz, inquéritos, testes) sem página para o developer — Eficiência (04 dez)
+- No máximo 2 páginas de decisão abertas para o developer, pela fila Unity; cada decisão com predefinição — Eficiência; Refresh §10.4 (04-05 dez)
+- Lab Fase 1 Base (telemóvel ao alto, Premium+Playful, claro, EN, M) até aprovar; Fase 2 só onde o layout muda e superfícies novas no escuro; S/L, PT, Fun por verificação automática — Eficiência §5 (04 dez)
+- O Lab é a fonte de dados, palavras, tokens, ícones e regras; o Unity regenera (nunca copia valores à mão) — Eficiência (04 dez)
+- Perguntas de dispositivo = spikes no Unity, na sessão de tablet; nunca no Lab — Eficiência (04 dez)
+- Ideia nova a meio de um bloco entra na fila do Lab, não no bloco; fluxos repensados vão ao Lab antes do brief Unity — Eficiência (04 dez)
+- Decidir de cima para baixo com ecrãs inteiros (espécimes), guardar de baixo para cima (paleta → papéis → materiais → componentes → espécimes) — V7 §1 (04 dez)
+- Estilo = desenho (Premium/Vidro, Playful/Balões, claro/escuro); Público = conteúdo (Expert/Fun, profundidade); nunca misturar — V7 §9 (04 dez)
+- Um look novo entra primeiro no sistema (material/variante de componente); domínios nunca o definem; ratchet contra regras locais — V7 §12 (04 dez)
+- Palavra da dimensão do visitante: «Theme» (Tema); células presas ao Tema, vazia = valor do estilo — V7 tabela decisões 1-2 (rec., 04 dez)
+- 1.2 só genérico, painéis de domínio no seu domínio; 1.3 Pages → 1.3 Entry · 1.4 AR screen and camera · 1.10 Settings and You; Explorar e Procurar = 6.5 «Explore and Find» — V7 decisões 4-6 (rec., 04 dez)
+- Efeitos como escolhas + interruptores globais (Reduce Motion, Sons, Háptica) no 1.5; modelos ligados («from the template / set here ↺») — V7 decisões 7-8 (04 dez)
+- Ordem das rondas V7a → V7g, uma de cada vez — V7 decisão 10 (04 dez)
+- Uma só maneira de fazer cada coisa; uma só casa por elemento; sem botão de exceção por campo (modos, não cliques) — V7; V9 (04-05 dez)
+- Contraste: regra por letra (95 % dos píxeis de cada letra a 4,5:1, nenhum abaixo de 3:1; pior píxel primeiro); o piso medido avisa, nunca bloqueia — V6 §2 (04 dez)
+- «Avisos nunca vidro» (Tinta sólida); folhas, cartão e diálogos = Sólido — V7d2 auditoria (05 dez)
+- Escuro «a sério» (peças escuras menos transparentes, volume), nunca peças Premium dentro do Playful (teste `[nomix]`) — Dev V1 (04 dez) + V6
+- Design serve o uso: wow nunca custa leitura, facilidade ou velocidade; controlo e liberdade (entrar, sair, voltar, parar, minimizar, uma forma óbvia); estado do sistema sempre visível; um código visual, um significado — `.clinerules/30` §3 (05 dez)
+- Efeitos vêm da biblioteca Effects partilhada; partes e modelos escolhem um preset, nunca um efeito local; Reduce Motion = parado, sem molas — `.clinerules/30` §3.3 (05 dez)
+- Todos os avisos devem poder fechar: pelo menos «OK» ou «X» — Dev V1 (04 dez) (a confirmar na V7f; ver Abertas)
+- Escopo: nomes e política das dimensões da barra de âmbito (Style, Mode, Language, Audience, Visit length), sem «All», cada opção com o seu valor; Audiência = Expert e Fun; «What shows» = tags no conteúdo — Scope bar 1 (20 nov, calls 33-34)
+- Valores globais aprovados: P3.3b (12), P3.4 (12), P3.4b (12), P3.4b2/b3 (7, G38 anel segue a forma, G39 sombra sobre média no escuro); P3.2 registo de componentes «as built» — global_styles 1-4, p32_approvals (18-19 nov)
+
+## Estilos (Premium/Vidro, Playful/Balões)
+- Premium = Vidro; Playful = Balões (um só conjunto Playful em todo o lado; Papel e Madeira ficam como materiais só do On tap; «Sólido» é material, não estilo) — V6 §3, V8 (04 dez)
+- Vidro: uma só densidade em tudo o que está sobre a câmara (barra, botões, nomes, etiquetas, Mini, painéis do guia); sem desfoque por trás (Unity não o faz) — V6 §1-2, V7d2 (04-05 dez)
+- Vidro claro 82 % (substitui 88 % de V7c/V7d); vidro escuro d2 = 92 % + volume; luz forte = estado automático, vidro 96 % — V7d2 (05 dez)
+- Volume claro: aro branco 70 %, anel 40 %, sombra interior 10 %, projetada 22 %; Nuvem e Deriva = opções do material, desligadas por defeito, paradas com Reduzir movimento — V7c/V7d (05 dez)
+- Ícone IA no vidro claro = tinta no disco claro (ouro só no escuro); painéis do vidro raio 22; Aurora = opção do vidro escuro — V7d2/V8 (05 dez)
+- Nomes na parede = mesmo vidro e densidade das peças (substitui «placas escuras do V4», V1b D) — V6 §2 dec. 2, V7d2 (05 dez)
+- Balões claro: sólido e opaco, sem desfoque; traço 2,8, cantos 30-34, lábio duro, brilho oval em cima à esquerda — V7d, V7d2 (05 dez)
+- Balões escuro: opaco, balões de cor funda sobre navy, tinta creme (substitui vidro navy a 66 % da call 10) — V7d2 (05 dez)
+- Linha do Balões por omissão = Traço à mão (onda + espessura fina-grossa + pequenas falhas); Pincel e Gerada ficam em Materiais › Balão › Contorno (substitui «Gerado por omissão» da V7d); W (17 peças) como opção — V7d2 (05 dez)
+- Principal Playful = Marigold #FFB14A com tinta navy (9,4:1); anel de seleção #C25E00 (substitui Cobalto) — V7d, V8 (05 dez)
+- 7 cores por papel: Principal laranja, História céu, Guardar menta/verde, Media rosa, Ouvir uva, Guia sol, Apagar vermelho (tinta branca) — V7d2 (05 dez) (Dev V1 pediu cor por tipo de botão e botões Playful nunca misturados com Premium)
+- Etiquetas da parede tingidas por tipo de lugar (5 tintas de papel), sem pontos de estado; Mini e etiquetas rodados ±1,4° (só peças soltas; barra e linhas de botões nunca rodam); diálogo −1° — V7d2 (05 dez)
+- Realce de pincel só em sobretítulos, etiquetas e citações, um por ecrã; gotas/carinhas = toque opcional desligado — V7d2 (05 dez)
+- Fita no cartão na parede (ligada por omissão) e placa de madeira só no lugar escolhido — V7d (05 dez)
+- Traço à mão também nas peças das páginas sólidas (botões, cartões, segmentados) — V7d2 (05 dez)
+- Playful/Premium dividem estrutura, ordem e tamanhos de leitura; o estilo só veste — `.clinerules/30` §3.2 (05 dez)
+- Playful: fonte Fredoka + Atkinson, texto ×1,06, ícones 3 px; Premium: Fraunces + Atkinson, acento Heritage azul, arco, sem overshoot — V7d2 auditoria ✅ (05 dez)
+- Etiquetas: maiúsculas no Premium, frase no Playful — V7d2 auditoria (05 dez)
+- Premium segmentado: polegar elevado; botões Playful pastel por papel — V7d2 auditoria (05 dez)
+- Fim do slider/«Solid», Glass Blur/Solid, 10 `family-*-glass` e 53 tokens sem leitor: saem; Focus ring e Motion level → 1.5; Block cards → Roundness; Luz forte = estado — V8 inventário, V7 P8/P10 (04 dez)
+- Auditoria V7d2: 46 decisões, 30 ✅ no estilo global, 16 ❌ a corrigir (~60 looks locais, 6 receitas de vidro, 12 testes JS de estilo) — V7d2 (05 dez)
+- Desfoque com a câmara reduzida = spike Unity só se a nuvem não chegar no tablet — V6 (04 dez)
+
+## tab App (estrutura, componentes, efeitos, modelos)
+- Árvore: 1.1 Tells/público · 1.2 Styles (Glass, Balloons, Materials, Effects, Templates) · 1.3 Entry/On tap · 1.4 AR screen and camera · 1.5 Policy · 1.10 Settings and You — V7 (rec., 04 dez)
+- 1.2 Styles: chip «A ver: <estilo> · <modo>» sempre visível ao lado de Light ‖ Dark — V7d2 (05 dez)
+- 1.2.1 Tokens abre com «Style essentials» (opacidade, linha, cantos, rotação, acento, cores por papel, volume, toques divertidos); cada linha é a mesma célula que já existe, sem duplicar — V7d2 (05 dez)
+- Material «Balão» escolhível por componente; opções Contorno, Fita, Poste com linhas no índice — V7d2 (05 dez) (por fazer)
+- Efeitos: uma biblioteca partilhada D.app.effects {motion, sound, haptic}; o estilo só escolhe os defaults; os looks do cartão (4.4) fundem-se nela — V7e (05 dez)
+- 14 papéis de efeito por estilo (1.2.9): entrar, sair, premir, atenção, página, carrossel, parallax, som, háptica; Vidro calmo (Rise, Dim and shrink, Tick), Balões saltitão (Bounce in, Lip down, Pop) — V7e (05 dez)
+- Escolha num componente = menu da biblioteca + «From the style» + «+ New…»; «set here ↺» para exceções por tipo — V7e (05 dez)
+- Premir: Balões = Lip down (Squash opção); Vidro = Dim and shrink (hoje 3 % quase invisível) — V7e (05 dez)
+- Novos presets: Bounce in, Bounce from its anchor, Shrink away, Squash, Wiggle, Pop page, Parallax soft; sons Pop e Boop (rascunho) — V7e (05 dez)
+- Háptica só pelo serviço `buzz()`; as 6 cues de UI passam a papéis de som/háptica do estilo; canais e volume no 1.5 — V7e (05 dez)
+- Abrir/fechar página: o painel zoom a partir do botão de origem e volta a ele; valores 0,42 s / 0,3 s julgados a olho — V7e; `.clinerules/30` §3.3 (05 dez)
+- Modelos de página (1.2.8): 6 genéricos — Sheet page, Full page with hero, List page, Carousel page, Form page, AR screen; zonas com On/Off; parallax = efeito da zona Herói, default no estilo; separador partilhado «Templates» ao lado de Materials e Effects — V7e P2-P4 (05 dez)
+- O conteúdo é sempre do domínio; as páginas escolhem modelo (cartão→Sheet; história/termo→Full; Explorar, Tu→List; Definições→Form; RA→AR screen) — V7e (05 dez)
+- Efeitos no Unity: simples = USS transitions; vários passos = DOTween; abrir página = DOTween do worldBound; motor robusto no kit de efeitos (E1-E9; FX1 feito) — V7e; Refresh §10.2 4b (05 dez)
+- Componente «Painel na parede» (wall panel) reutilizável na tab App, contexto mundo: âncora+linha, regra de tamanho, virar para mim, pinça/arrastar, esconder sob controlos — Dev V1f2 + V9 (05 dez)
+- Botões e componentes: o conjunto de botões e painéis Playful decide-se uma vez e usa-se em todo o lado — Dev V1 (04 dez)
+- Pele de componentes (contexto mundo): Premium vidro denso, Playful papel; a pele nunca muda regras — V9 (05 dez)
+- Paleta de referência pequena por pele; papéis de sistema apontam para ela (Playful de 96-238 valores para paleta + escolhas) — V7 P1 (rec. A, 04 dez)
+- Confirmação final da tab App com V1+V2 em telemóvel ao alto × Premium/Playful × claro/escuro — Refresh §10.3 item 6 (05 dez)
+- Port da tab App (ThemeAsset, export_lab_theme.js, ThemeParity) só depois de o developer validar toda a tab — Refresh §10.2 (05 dez)
+
+## Entrada e onboarding
+- Ordem nova: arranque (≥1,2 s, sem botão) → consentimento → o teu estilo → a tua visita → boas-vindas do Azu → parede com painel da câmara → câmara a encontrar a parede; cinco toques até à parede — L3g (03 dez)
+- Start: imagem da parede grande e viva, texto numa faixa da cor da página em rampa; Playful com duas colinas; sem mancha preta — L2f (02 dez)
+- Start sem botão «Começar»; «Holds at least» 0,6-3 s (1.3.2) — L3g (03 dez) (substitui o botão da L2f)
+- Consentimento: página própria calma; «Podemos recolher métricas de uso para melhorar a app?»; listas «Recolhemos» / «Nunca recolhemos»; Sim (verde, à direita) e Não (esquerda, tinta cheia) do mesmo tamanho; cor diz qual é qual — L3g (03 dez)
+- Criança: o adulto decide primeiro (diz porquê: «Para menores de 13 anos, és tu quem decide.», 18 no modo estudo), depois a criança; depois O teu estilo = Playful e A tua visita = Divertido por omissão — L2f, L3g (L3h) (03 dez)
+- Saber mais: três grupos curtos, interruptor e Fechar sempre à vista — L3d (03 dez)
+- Olá: Azu maior, entrada em fases (barra, Azu, título, frase, botões 0-700 ms); deitado centrado; Olá → Escolhe por fases — L3d, L3e (03 dez)
+- Quem explora: título segue o público (Especialista «Faz a visita à tua medida», Diversão «Pronto para explorar Lisboa?»), não o estilo — L3d (03 dez)
+- Palavras que dizem cidade/data são da parede (WordTable parede > app > framework); framework sem cidade; PT em «tu» — L3d (03 dez)
+- Câmara recusada: um foco (ícone+título), «Abrir definições» principal, «Explorar sem câmara» como texto — L3e (03 dez)
+- Boas-vindas da parede: frase do Azu, porta recomendada a toda a largura («Fazer a visita · 6 min»), rota temática contornada, desafio do mês numa linha — L3e (03 dez)
+- Ofertas e avisos um de cada vez; «Levas a visita contigo?» sai com On tap aberto e sem rede — L3e (03 dez)
+- Escala de letra no tablet: títulos ×1,25, corpo ×1,2 (telemóvel ×1) — L3e (03 dez)
+- Formatos: lado menor ≥600 = tablet; mais largo que alto = deitado; tokens por formato; um gestor para tudo o que aparece sem pedir (36 itens, aviso do sistema primeiro, depois um de cada vez) — L2e (02 dez)
+- Hierarquia de entrada: perguntas do Escolher, áreas das Definições e secções do Explorar são listas de secções (registo de secções) — L2c (01 dez)
+- Dev: a mesma entrada «Onboarding: Make it yours» — onboarding sólido, botão principal azul (Premium) / laranja com traço à mão (Playful), entrada Rise / Bounce in — V7d2 (05 dez)
+- Entrada, Definições e Tu refeitas com a V7f depois do Ecrã RA — Refresh §10.3 item 4 (05 dez)
+
+## Ecrã RA (barra, Mini/folha minimizada, guia, Azu, avisos RA)
+- Barra: Dock dividido (guia ao meio com anel) por omissão; Pílula e Separadores ficam como opções — V1b C (04 dez); Dev «Dock parece bem»
+- Botão IA na barra só é o botão IA normal; o Azu nunca entra na barra como botão extra: pode entrar dentro do botão IA substituindo a estrela (aro tracejado «larga aqui»), ou flutuar por cima — Dev V1b (04 dez) + V1f4 (05 dez)
+- Azu por omissão em baixo à esquerda, a flutuar por cima da barra, nunca ocupa lugar; arrasto com encaixe na borda mais próxima; o autor escolhe a casa de partida (Flutuante em baixo à esquerda · No botão IA) — V1b G/H (04 dez), V1f2 (05 dez)
+- Azu arrastado para cima do botão IA substitui a estrela; durante a fala o ícone mexe — Dev V1 (05 dez) + V1f4
+- Painel do guia = folha fixa por cima da barra, sempre do mesmo tamanho e no mesmo sítio, aberto pelo botão IA (substitui o painel que se ajustava aos marcadores) — Dev V1 + V1f4 (05 dez)
+- Painel do guia por agora = o menu de hoje (Começar/Continuar, Perguntar, Pergunta sobre a vista, o que a parede oferece); desenho completo na fase do guia IA — V1b H (04 dez)
+- Linha de cima ao alto: pesquisa nas margens da barra, roda e botão RA à direita; filtros escondidos até abrir a pesquisa — V1b A (04 dez)
+- Deitado: linha de cima centrada com pesquisa esticada, largura máxima ~620 (≈10 cm), linha e barra com a mesma largura; telemóvel deitado com barra em coluna à direita, controlos juntos junto à coluna — V1b (04 dez) + Dev V1 (opção A)
+- Botão RA: cubo dentro dos 4 cantos da câmara (AR) / cubo sobre setas (3D); o mesmo cubo em todos os estados, o estado diz-se pelo ponto; um toque abre o painel «Estado da RA» (fecha só com toque); letras no ícone visíveis ≥32 px — V1b B/C (04 dez); 3D substitui o antigo em todo o lado
+- Aviso com duas escolhas: uma linha (cinzento à esquerda, verde à direita), opção do Editor; Dev: texto mais claro («visitar com a imagem da parede, sem localização RA»), possível «Keep AR on» verde — V1b B (04 dez)
+- Dev: ícone de aviso RA constante com pulso lento quando vivo e piscar mais forte em aviso/erro; avisos de ≈5 s — V1 comments (04 dez) (a confirmar; ver Abertas)
+- Definições › RA: grupo «RA» (Câmara · Foto da parede) dentro de «Na parede» — V1b (04 dez)
+- Ordem de avisos: um de cada vez; oferta do guia afasta-se enquanto a dica AR está à vista; sem AR ≠ sem câmara (mantêm-se as duas); começa sempre por «a procurar» e toca «encontrada»; sem AR nunca «Turn on the camera»; «longe demais» esconde os marcadores, os outros avisos mantêm-nos — V1 §rec. (03 dez)
+- Estados AR: à procura (4 cantos respiram, frase aos 3 s), encontrada (cantos abrem, só visual), perdida (razões: lado, escuro, rápido, longe; «Um passo atrás» é aviso próprio; a reencontrar 4 s), parede plana sem RA (foto arrastável, mínimo 45 % da altura) — L3f (03 dez)
+- Mini (folha minimizada) fica NO LUGAR da barra principal por omissão; X fecha e a barra volta; «por cima da barra» = opção no Editor — V1f2/V1f4 (05 dez) (substitui V1b «folha pequena acima da barra»)
+- Um só Mini com duas faces (cartão e guia); o dock deixa de ter Mini de parede; o mini leitor da L2c funde-se nele — V1f2, Dev V1f (05 dez) (substitui L2c §4)
+- Mini = linha 1: X · foto+nome (tocar = abre no ecrã) · cápsula do guia + −10 s (à direita do título, longe do X) · «pôr na parede» (minimizado) ou ⌄ (na parede); linha 2: legenda compacta só quando o guia fala — V1f4, Dev V1f2 (05 dez) (substitui cápsula «à esquerda» da V1f2)
+- Legenda ao vivo (2 linhas, largura toda, margens pequenas) substitui a linha «Azu is telling…»; sem legendas, a linha do lugar; ⌃ sai da cara do guia — V1f2, Dev (05 dez)
+- Cápsula do guia = um componente (cara do Azu, onda ao falar, anel = progresso da visita, toque = pausa/continuar, −10 s) usado no Mini, no botão IA; pode vir a dar para o tablet — V1f2 (05 dez)
+- «Por cima da barra» (opção): a cápsula vive no botão IA; −10 s e legenda ficam no Mini; botão IA mantém o anel durante a visita — V1f2/V1f4 (05 dez)
+- X com guia a falar → folha pequena «Stop the visit?» [Continue the visit] [Stop] sem bloquear o ecrã; guia calado → fecha logo; o aviso de 5 s com «Continue» passa a opção; `D.guide.stopUndo` por omissão «Ask first» — V1f2/V1f4, Dev V1f (05 dez) (substitui «X para e fecha»)
+- Caixa da imagem: o Mini mostra uma caixa extensível quando o passo do guia aponta para um bloco com imagem/vídeo, até ao passo seguinte; toque abre o cartão a meio nesse bloco; automática, sem marca por bloco — V1f2, Dev V1f (05 dez)
+- O que fica por baixo de um controlo aberto esconde-se (nomes, marcadores, etiquetas, ponteiros); a âncora do tablet nunca se esconde — V1b H, V1f4 (05 dez) (substitui V4 #3 «sobe com linha fina»)
+- Cabeçalho do cartão: X à esquerda (fecha e para o guia; com guia a falar pede confirmação), Ecrã ‖ Parede ao meio, ⌄ à direita (minimiza, guia continua); deslizar para baixo = minimizar — V1b E, `.clinerules/30` §3.4 (04-05 dez)
+- Ícones Ecrã/Parede: «ecrã com cartão» / «alvo com seta» (cena no mundo) — V1b E (rec. A, 04 dez); Dev pediu mais claro («world scene») e o ícone «pôr na parede» mais claro — V1 comments, V1f4 (04-05 dez)
+- O botão Ecrã ‖ Parede mais suave; linha de topo do cartão mais minimalista e leve — Dev V1f2 (05 dez)
+- Mini mostra pausa sempre que o guia fala (não só numa visita) — V1b E (04 dez)
+- Modos de ver: Premium = painéis de vidro denso; deitado, tablet — folha lateral, carril, colunas; Mini leitor no tablet — L2e (02 dez)
+- Dev V1: ordem X · toggle mundo/ecrã · minimizar bem; toggle mais suave — V1 comments (04 dez)
+- Editor: compositor do ecrã RA em App › AR screen and camera (posição da folha, Azu, painel do guia, sítio da cápsula); conteúdo do Mini no 4.1 — V1f4 (05 dez) (substitui 1.3.4 «Mini player's place»)
+
+## Cartão (blocos, média, na parede)
+- Cartão deitado: folha lateral/centrada, altura Half/Full não aplicável deitado; Opens at Peek deitado abre sempre o painel — V1 (03 dez)
+- Blocos: nome do visitante por tipo de bloco (sem nomes do Editor), linha de rótulo por bloco, Open Row words, faixas de swipe — P6.1 (23 nov)
+- Os blocos configuram-se só no cartão (cada bloco já tem pré-visualização e página); a parede mostra o mesmo cartão — V1f2 C (05 dez); Dev pediu uma casa só por bloco (preview + página inteira) — ver Abertas
+- Cartão na parede = o cartão do telemóvel inteiro (390 px de desenho) escalado como imagem, no contentor do mundo; texto M fixo; só a largura muda as linhas — V1f2/V1f3/V1f4 (05 dez)
+- Tablet/painel = só pele do estilo (Premium vidro denso 88 %/92 % [valor pré-V7d2]; Playful painel desenhado à mão); ligado ao marcador por uma linha — V1f2, V1f4 (05 dez) (substitui Painel vs Leque da V1b F: Leque/Painel e `D.guide.cwForm` saem)
+- Tablet sem cabeçalho, sem barra do cartão, sem botões, sem pega; imagem do herói até à borda (sem margem); Premium aresta fina com volume e luz, Playful moldura à mão — V1f3/V1f4, Dev V1f3 (05 dez)
+- Controlos do tablet vivem no ecrã (o Mini no estado «na parede»): X · lugar (tocar = ecrã) · Ecrã‖Parede/⌄ — V1f3 C (05 dez) (substitui cabeçalho X·Ecrã‖Parede·⌄ no tablet da V1f2)
+- Barra de secções do cartão: nenhuma na parede (o tablet rola pelos blocos; secções = tocar no lugar → ecrã) — V1f3 §1 D (05 dez)
+- Gestos do tablet: pinça (tamanho), arrastar, rolar, duplo toque repõe; depois de mexer só aparece «Back to its place» no ecrã — V1f3 §2 (05 dez)
+- Com o guia: o tablet rola até ao bloco contado; frase acesa no bloco só quando o passo lê o texto do bloco (2 de 12), legenda sempre na 2.ª linha do Mini — V1f3 §4 (05 dez) (substitui legenda dentro do tablet e a opção «linha/palavras/ambas»)
+- Dev: andar pelo cartão como no cartão normal (scroll), sem tamanho de ecrã por bloco — Dev V1f3 (05 dez)
+- Ecrã do tablet: cartão fixo; a 20 % as letras são pequenas, o visitante aproxima-se ou faz zoom direto — Dev V1f2 (05 dez) (substitui limite inferior 40 %/55 %)
+- Ações do cartão (Story/Guia/Guardar/Media) no On tap mantêm as cores por papel — L3b (02 dez)
+- Média: 3D é um componente único (cartão, ecrã inteiro, na parede só gira em torno do eixo); 360 com arrasto; modelo stand-in do azulejo até haver modelo patrimonial — P5.1 (22 nov)
+- Biblioteca: os stand-ins 3D e o quarto 360 e a voz ElevenLabs em revisão ficam como rascunhos aprovados para o Lab — P5.3 (22 nov)
+- O Lab média = só rascunhos baratos; sem finais nem rigor histórico — memória (prototype-media-drafts-only)
+- Cartão Half: foto domina, sobretítulo com realce de pincel (Playful), estrutura igual nos dois estilos — V7d2 (05 dez)
+
+## On tap
+- Premium ao tocar = Leque; Playful = cacho de balões; propriedade `onTap` em cada estilo (sai o mapa de domínio) — L3b, V2, V8 #11, V7d2 (05 dez)
+- Corpo é a primeira linha de Compor e nunca muda sozinho; opções impossíveis ficam a cinzento com a razão — L3b §1 (02 dez)
+- Rodar o telemóvel nunca muda o corpo; o painel desliza para dentro do ecrã — L3b §2 (02 dez)
+- Balões: um só fio principal do marcador ao balão principal; pequenos amarram-se ao fio, tamanhos ligeiramente diferentes — L3b §3 (02 dez)
+- Cores: pequenos balões = cores de papel (História céu, Guia sol, Guardar coral, Multimédia menta, Jogar uva); «Cor do corpo» no balão principal — L3b §4 (02 dez)
+- Imagem em todas as receitas enche a moldura; marcador visível e selecionado (cor da categoria + anel); todas as Linhas com todos os corpos; botão aberto/escolhido mais forte — L3b §5-8 (02 dez)
+- On tap deitado: Premium Fan-out numa só peça larga; Multimédia aberto substitui a frase pelos tipos — L3e §6 (03 dez)
+- Virar para mim: um só slider 0-90° (0 = no plano da parede, 90 = sempre para a câmara), por omissão 30°, é um teto de rotação, partilhado pelo On tap e pelo painel na parede, guardado em App › 1.3 On tap — V1f2/V9 (05 dez) (substitui `Facing` Wall/Phone e `TAP_DECL.hinge_deg`)
+- «Line at most» do On tap passa a linha da classe Painel (sai de 2.7) — V9 (05 dez)
+- On tap = conteúdo do mesmo painel na parede (world container); final em V2b — V9, Refresh §10.3 (05 dez)
+- V2 recomendações (rec., V2 ✅ → V2b): leitor «Go see it» esconde-se enquanto o On tap está aberto deitado; «No corpo» a cinzento em Balão; no Leque só Cartão se escolhe; a pílula vai sempre ao primeiro botão; a imagem voa já dentro da peça; texto L/XL → etiquetas uma linha por baixo — V2 (04 dez)
+- Orçamento da Vida da parede passa a valor editável; índice sem linhas repetidas (só em Performance e 7.2); cena «Wall Life · how many at once» no Ask Azu — V2 B (rec., 04 dez)
+- Vida da parede = 7 tipos como registos (Repintar, Animação plana, Peça com dobradiça, Agente num caminho, Partículas, Pontos de luz, Convidado no ecrã) com 3 níveis Baixo/Médio/Alto — L3f §4 (03 dez)
+
+## Parede e mundo (marcadores, etiquetas, LOD, world container)
+- Um world container / «Painel na parede» para On tap e cartão na parede (outros depois); conteúdo com a sua largura de desenho, escalado inteiro — V9, Dev (05 dez)
+- Tokens do mundo: tabela por classe de peça (Painel, Azu+balão, Marcador, Etiqueta, Linha, Remendo) com Virar, Tamanho, Cede a, Esconde sob controlos; casa = parede, 2.5 renomeado «No mundo» (opção B); App só tem predefinições do código — V9 §2, Dev (05 dez)
+- Escada de prioridade: Painel aberto › Azu › Marcadores › Etiquetas; Linhas e Remendos nunca se mexem; um só solver de lado livre e uma só faixa livre — V9 (05 dez)
+- Tamanho do painel: 60 cm reais, entre 20 % e 60 % da largura do ecrã, conteúdo desenhado a 240 px escalado; chão 20 % com pinça (alternativa 45 % rejeitada); linha passiva «legível até ~1,1 m» — V9, Dev V1f2/V1f3 (05 dez)
+- Tamanho do marcador: cm por nível com mínimo 44 px em ambos; desempate «menor prioridade cede» nos dois — V9 §5 (rec., 05 dez)
+- LOD fica por distância nos marcadores (Unity, sessão 7 dez); sem LOD novo para as outras classes — V9 (05 dez)
+- Linhas (fio do cartão, On tap, linhas guia) → um componente de linha, pele no estilo, comprimento na classe — V9 §4 (05 dez)
+- Migração: `D.wall.world` no Lab, `WallConfigData.world_classes` no Unity; 9 duplicações, passos W0-W10, 12 decisões — plano `WC_world_container_plano.md`; a validação dele antes de qualquer código — Refresh §10.2 (05 dez)
+- Dev: possível «wall settings» na tab App (tokens de direção, tamanho, LOD, prioridades), estudo sem prioridade — Dev V1f3 (05 dez) → V9 (resposta B)
+- Marcadores: nomes de tamanho fixo no ecrã (como no Lab); um nome sob painel aberto esconde-se (V1f4) — V4 #1, V1f4 (04-05 dez)
+- Selo de estado nos marcadores ligado nos aspetos pequenos; nível apagado = aspeto por omissão + aviso nomeado no Editor; LOD afinada na sessão de 7 jan; 2.5 Deslocamento vivo no Lab — V4 #2,#4,#5,#8 (rec., 04 dez)
+- Etiqueta do modelo 3D respeita as zonas a evitar — V4 #7 (rec., 04 dez)
+- Contraste: a ferramenta do Lab deve medir o pior caso, não o melhor — V4 #9 (rec., 04 dez)
+- Em XL a coluna da barra mostra só ícones — V4 #10 (rec., 04 dez)
+
+## Tempo
+- Controlo do tempo aberto em baixo empurra o Azu para cima; o painel do tempo é uma folha como o Mini — V1b H (04 dez)
+- O painel do tempo aberto no tablet não esconde os nomes: sobem com linha fina (rec.; a V1f4 prefere esconder sob folha) — V4 #3 (04 dez) → ver Contradições
+- «Tempo em palavras simples» e distâncias em metros/passos como traços de público — L2c §7 (01 dez)
+- Pendentes Unity do tempo: ordem do 3.3.1, linha «The axes», looks da hora do dia, dono do `time.grows`; M4 pele à espera da validação — Refresh §10.2 (05 dez)
+- Não foram encontradas páginas de design_review dedicadas ao Tempo; verificar `_4.12` / decisões M4
+
+## Guia e voz
+- Guia = centro da app; anel do botão IA mostra o que ele faz; Azu com voz mexe quando fala — V1b C, Dev V1f (04-05 dez)
+- Uma só folha de minimizar: a do cartão, com ou sem guia a falar; a legenda é a linha de baixo; sem «Azu is telling…» — Dev V1f, V1f2 (05 dez)
+- Visita: 12 passos, 10 com frase escrita para a visita, 2 que leem o texto do bloco — V1f3 §4 (05 dez)
+- Conteúdo do painel do guia = menu de hoje até à fase do guia IA — V1b H (04 dez)
+- Velocidade do guia: 6 segmentos 0.5×-2× contra o kit (2-5): tirar 0.75× ou lista, quando o M5 chegar — V3 #12 (rec., 04 dez)
+- Voz do guia: lines novas renderizadas sem perguntar; só Ryan · Duarte desde 2026-11-27 — memória (render-guide-voice-lines-by-default)
+- O tom do guia nas ligações das visitas e introduções: caloroso, nunca «Agora + nome do bloco» — memória (guide-words-warm)
+- Onde a visita toca (Tablet · Balão) fica no Guia 7.2; tablet e balão são formas do estilo — V1f2 (05 dez)
+- Tour: «Azu» fala por público; «Returning visitor» deixa de ser perfil — scope_bar_1 (20 nov)
+- Primeira dica depois do arranque um passo depois; abertura não inicia o ritmo; «Fun» numa parede Solemn = 0 dicas Fun — scope_bar_10 (22 nov)
+- Dica do primeiro uso (arrastar o Azu) sobre a barra → entrar no botão IA — Dev V1 (05 dez)
+
+## Definições, Explorar, Tu
+- Definições = coluna de 560 ao centro mesmo no tablet; duas colunas só depois do piloto — V3 #3 (rec., 04 dez)
+- Segmentado demasiado estreito passa a lista (todos os tamanhos); «Português» sem «(Portugal)» quando há só um português — V3 #1-2 (rec., 04 dez)
+- «Novo visitante» pergunta no sítio (sem diálogo); acertar o bloco Unity (TsDialog → no sítio); a app recomeça após «Começar de novo» — V3 #4 (rec., 04 dez; L2d)
+- 15 linhas «Remembers» numa secção fechada no fim do 1.3.3; Transferências / Som do lugar dentro dos seus itens — V3 #5-6 (rec., 04 dez)
+- Tu deitado: painel em coluna esquerda, lista e Definições ao lado; fichas das categorias seguem a Pesquisa; frase própria «Ainda não há lugares para ver aqui.»; «Em breve» sem câmara abre por cima de Explorar escurecido — V3 #8-11 (rec., 04 dez)
+- Selo «Em breve» não aperta o nome do lugar — V3 #7 (rec., 04 dez)
+- Explorar: 1, 2, 2, 3 colunas por formato; 6.5 Explore and Find com secções dos domínios (Places, Routes, Games, Moments, Stories, My list) — L2e, V7 (rec.) (02-04 dez)
+- Estilo e público separados no perfil; Definições mostram o estilo escolhido — scope_bar, V7d2 (nov-dez)
+- Tab 6 (Explorar e Procurar) + resto da tab App em V7g — Refresh §10.3 (05 dez)
+
+## Inquéritos e estudo
+- Instrumentos do estudo: código de sessão legível (ex. K7M-3PQ) em Definições › Ajuda e sobre, barra de pré-visualização e em cada evento; um ficheiro por sessão (JSON por linha); sem consentimento nada se escreve — L2e §3 (02 dez)
+- Lista de eventos v1: sessão, consentimento, perfil, cartão (tempo e blocos), visita, tempo, pesquisa, estado RA e tempo de frame, marca do investigador, coisas sem pedir, erro — L2e §3 (02 dez)
+- Consentimento PT com «tu»; adulto diz sim; criança leva ao responsável e depois ao assentimento; modo de estudo (18) — L2e/L3g (02-03 dez)
+- Inquéritos (SUS-PT, UEQ-S PT, saída, contexto, conhecimento): conteúdo decidido na semana antes dos testes; motor pronto; M13c com o PUB — Refresh §10.5 (05 dez)
+- Licenças em falta avisam, nunca bloqueiam — memória (licences-are-warnings)
+
+## Editor (topo, linhas, índice)
+- Editor rápido: modos (barra de âmbito), declarações no código, sinais passivos; nunca botão de exceção por campo — memória (editor-fast-no-per-field-clicks)
+- Edição no sítio: lista = o seu acordeão; opções dentro do elemento que configuram; sem tabelas-resumo — memória (editor-edit-in-place)
+- Nomes, não ids, em avisos, notas, popups e dropdowns; texto de ajuda agnóstico da app — memória
+- E1 Topo do Editor arrumado ✅ — Refresh §10.3 (05 dez)
+- Barra de âmbito Editor: cinco dimensões, cada opção com o seu valor, preview partilhado com as Definições; «varies» em cada linha que varia (ponto onde a palavra não cabe) — scope_bar_2-12 (20-22 nov)
+- Compositor do ecrã RA em App › AR screen and camera; 4.x «On the wall» (tamanho, linha, filtro de importância `tags.imp` por omissão = Tells do visitante); `D.guide.miniCtl` → 4.1; ref do slider «Virar para mim» no 4.x — V1f2/V1f4 (05 dez)
+- «Guide button side» e «The visitor may move Azu» → App — v7f_items (05 dez)
+- Editor 2.5 «No mundo» com tabela de classes primeiro, depois LOD·Zoom·Deslocamento — V9 (05 dez)
+- Aviso/notice Essenciais do estilo; uma só célula por valor; um Undo — V7d2 (05 dez)
+- Auditoria/lab: o `render_index.py` verifica cada chave do índice; Plano Lab→Unity separador só de leitura — L2c (01 dez)
+- Escolhas por omissão: «Opens at», altura Half/Full deitado ficam só com ajuda — V1 (03 dez)
+- Sem botão por campo; texto guia por elemento; contagem de cliques — memória (editor-*)
+
+## Unity (planos aprovados)
+- Sessão no tablet segunda 7 dez; DeviceBuild no próprio dia; FULL verde a 05 dez (4211/0) — Refresh §10.2 (05 dez)
+- Ordem: motor (M3c, M3h, M3k, M4, M5 voz/Ask, M13) antes de peles; peles M2b4-6 e On tap só depois da V7d — Eficiência #6/#8 (04 dez)
+- Port da tab App depois de validada; motores novos parados até aí — Refresh §10.2 (05 dez)
+- World container: plano pronto, só depois da validação dele — Refresh §10.2 (05 dez)
+- Kit de efeitos de UI: plano aprovado E1-E9; FX1 feito (1dae136, só galeria); E3-E9 depois de segunda — Refresh §10.2 4b (05 dez)
+- Views Unity: MiniPlayerView (estado OnWall), GuideCapsuleView (anel Painter2D, onda pelo nível da voz), CardOnWallView/WallPanelView em UIDocument world space, WallPanelSizeRule/TurnRule/WorldSpotRule/ScreenBandRule — V1f2/V1f3/V9 (05 dez)
+- Linha à mão → sprite 9-slice (mesmo SVG rasterizado); sem shader; nuvem/deriva = material UI Shader Graph (spike) — V6, V7d2 (04-05 dez)
+- Pontas soltas: M3c fora do `builtBlocks`; marcadores pequenos sem RA; Adaptive Performance depois de 7 dez; fixar GUIDs dos grupos de voz; FULL PlayMode em grupos ≤15 min — Refresh §10.2 (05 dez)
+- Escala de testes: funcionalidade por ronda, CORE a cada 4-5, FULL a cada 12-15 ou véspera de build — Refresh §10.6 (05 dez)
+
+## Abertas (por decidir ou por confirmar)
+- Página V7d2 construída (`QQw9Lt5ijXNe5MQw3x16a1`): 4 colunas Premium/Playful × claro/escuro, aberta para ver — Refresh §10.4
+- Tablet com a imagem até à borda ainda não construído (→ V7f2) — V7d2 (05 dez)
+- V1f4: «linha de cima escondida nos estados da parede?» (fica, salvo colisão) e ícone «pôr na parede» mais claro — V1f4 (05 dez)
+- Dev V1f3: reutilizar o cartão do Mini como base do tablet (diferença?) e símbolo de ecrã no tablet — comentários por responder (05 dez)
+- Dev V1f2: um só lugar por bloco para preview + página + flags Mini/mundo (em vez de secção «On the wall» a repetir blocos) — pendente (05 dez)
+- Dev V1f2: botão de pausa e −10 s no tablet, legendas como opção no Editor — substituído pela V1f3/V1f4 (tablet sem botões); confirmar
+- Dev V1: tamanho fixo do painel do guia (resolvido: folha fixa); Azu «dentro do botão IA» vs «flutuar»: resolvido; avisos RA com «X/OK» e pulso do ícone: por confirmar
+- Dev V1: botões de bloco anterior/seguinte no tablet — retirados na V1f3 (sem botões); confirmar
+- Abrir página 0,5 s vs ~0,3 s; premir no Vidro quase invisível; LitMotion reavaliar depois de segunda; cubic-bezier duplicado — Refresh §10.2 4b / V7e
+- V7d3: ~60 looks de domínio + 12 verificações JS + album.js; Aurora como material; Balão como material escolhível; Foco e Nível de movimento → 1.5 — Refresh §10.3
+- V7d2: 11 itens da lista de construção por fazer (Balões escuro opaco, vidro 82 %, linha à mão, rotação, cores, etiquetas tingidas, pincel, tablet, chip+Essenciais, looks locais, material Balão) — V7d2 (05 dez)
+- V9: 12 decisões do plano `WC_world_container_plano.md` por validar antes de código; chão 20 % vs 45 % do tamanho — V9 §5
+- V2 (9 pontos), V3 (12 pontos), V4 (10 pontos): recomendações dadas; V2 → V2b; V3/V4 absorvidas pela V7f/V7g — confirmar item a item
+- V2b On tap final (dentro do world container); Palavras; Histórias, secções do cartão e Explorar — Refresh §10.3 item 8
+- Minutos dos tours de uma só fonte; 3.ª parte funda do Torreão — Refresh §10.5
+- Tabela de testes Lab: vermelhos pendentes (test9t, 11l, 11z, 10p, 10i/10j, 10x) e 1410 «NO EFFECT» do auto-teste — Refresh §10.3
+- Variantes (tablet/deitado) e confirmação final de combinações: feitas no Unity — Refresh §10.3 item 9
+
+## Contradições entre páginas (o que ganha)
+- Mini «acima da barra» (V1b) vs «no lugar da barra» (V1f2/V1f4) — ganha V1f4
+- Cápsula à esquerda (V1f2) vs à direita do título (Dev V1f2, V1f4) — ganha V1f4
+- Painel/Leque escolha do Editor (V1b F) vs forma vem do estilo (V1f2, V9) — ganha V1f2/V9
+- Limite de tamanho 40 %/55 % (V1f2) vs 20-60 % + pinça (Dev V1f2, V9, V1f4) — ganha V9/V1f4
+- Cabeçalho X·Ecrã‖Parede·⌄ no tablet e barra do cartão (V1f2) vs tablet sem botões, controlos no Mini (V1f3/V1f4) — ganha V1f4
+- Dois botões Ecrã e Parede + cápsula (V1f3) vs um só «pôr na parede»/⌄ (V1f4) — ganha V1f4
+- Nome sob painel aberto sobe com linha fina (V4 #3) vs esconde-se (V1b H, V1f4) — ganha V1f4
+- Vidro claro 88 % (V1b, V7c, V7d) vs 82 % (V7d2); Balões escuro vidro navy 66 % (call 10) vs opaco (V7d2); contorno Gerado (V7d) vs Traço à mão (V7d2); principal Cobalto vs Marigold (V7d/V8) — ganha V7d2
+- Nomes na parede placas escuras (V1b D) vs mesmo vidro (V6/V7d2) — ganha V7d2
+- Mini leitor à parte (L2c §4) vs um Mini com duas faces (V1f2) — ganha V1f2
+- Níveis «Lab a 100 %» / «80 %» / «pronto quando decidido» vs tabela 100/90/80/70/60/30 (Eficiência) — ganha a tabela
