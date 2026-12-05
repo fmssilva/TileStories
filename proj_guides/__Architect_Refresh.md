@@ -127,7 +127,7 @@ Cada passo de mandar um agente implementar uma ronda no lab ou no unity, seguir 
 Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que falta. O `__Architect_Todo.md` aponta para aqui.
 
 ### 10.1 A correr
-- Lab (src): **V7g0 · Correções do CORE** (4 reais: página > 8 MB, título repetido na 2.5, 2 cores do painel do guia, erro «label»; 12 testes desatualizados; test15x reescrito; Aurora só no Vidro) · brief `scratchpad/v7g0_go.md`.
+- Lab (src): **V7g1 · bugs reais do CORE** (duração do tour igual em todas as línguas; dica do ✦ depois da piada; células escuras Premium/Playful independentes; texto marigold → anel #C25E00; vermelhos que ficaram) · brief `scratchpad/v7g1_go.md`.
 
 ### 10.2 Unity (fila)
 1. **DeviceBuild + sessão no tablet:** segunda 7 dez, a build feita no próprio dia, antes da sessão (FULL verde a 05 dez; a chave colada uma vez no painel; `_6.15/T4_monday_checklist.md`).
@@ -153,6 +153,7 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 
 ### 10.3 Lab (fila)
 1. **E1 · Topo do Editor arrumado** ✅ 357d291 (patch do índice aplicado na V7e, passo 0).
+1b. **V7g0 · Correções do CORE** ✅ 0010eae (página 8,2 → 6,6 MB com `tools/trim_page.js`; erro «label» = nextUp com palavra vazia; Aurora só no Vidro; 2.5 título; test15x no V1f4; 14 testes verdes; o resto → V7g1).
 2. **V7d3 · Limpeza** ✅ 15dac89 (catraca 65→10 seletores e 12→4 verificações; Aurora opção do Vidro; Balão escolhível; Foco e Movimento na 1.5 `pol:access`; um solver com os pés do Azu; a linha do tablet esconde chips; borda Premium 1 px; prints `design_review/v7d3/`).
 2b. **V7d2 · Estilos certos** ✅ 93d07a7 (página construída `QQw9Lt5ijXNe5MQw3x16a1`); faltam: tablet com a imagem até à borda (→ V7f2), os ~60 looks de domínio + 12 verificações JS + album.js (→ V7d3 limpeza), Aurora como material, Balão como material escolhível, Foco e Nível de movimento para a 1.5 (→ V7d3) · aprovada 05 dez (+ brilho/bolhas de volume no claro e no escuro; escuro também Playful, opaco e colorido; um pouco mais de cor; a barra fica no ecrã RA) → build a seguir à V7e (brief `scratchpad/v7d2_go.md`). Página `CPsfFsh9QPoN7ojjgLc8Eo` (auditoria: 46 decisões, 30 ✅, 16 ❌; Balões à mão + 7 cores por papel; Vidro claro 82 %; Balões escuro opaco; tablet sem margens; chip «A ver» + Essenciais do estilo) → build (lista de 11; a seguir ao E1).
 3. **V7e · Efeitos e modelos** ✅ 57d4c7c (biblioteca, 14 papéis, picks, premir por classes, vibração só pelo buzz, 6 modelos numa tab partilhada, mestres na 1.5, `effects.json` para o Unity; abrir página 0,42 s / fechar 0,3 s por julgar a olho) · maqueta aprovada (05 dez; ele afina os valores no Editor) → build leve no Lab: biblioteca, linhas, presets simples, modelos (lista de 12; Modelos numa tab partilhada). O motor robusto e os testes dos efeitos ficam no Unity (kit de efeitos).
@@ -171,7 +172,7 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 - O FULL do Lab: depois da V7e, à noite.
 - Exportação do tema (`export_lab_theme.js`, metade do tema) parte desde a V7a (`themeOption('style')`): portar para os registos de estilo na próxima ronda de kit.
 - **Auto-teste do Lab com 1410 «NO EFFECT»** (places, library, exp; já existiam a 30 nov / 1 dez; ~259 novos em `D.wall.time.*`, `captions.place`, `underRiver`): uma ronda de triagem (o self-test não vê o efeito ou a linha não faz nada?). Testes antigos talvez desatualizados pelo E1: test11n, test9y, test13d, test9l, test9k.
-- Lab republicado: v33 (E1 + V7e + V7d2 + vozes), 05 dez.
+- Lab republicado: v34 (V7f1 + V7f2 + V7d3 + V7g0), 05 dez, noite.
 
 ### 10.4 Páginas de decisão em mãos (no máximo 2 abertas para ele)
 | Página | Estado |
