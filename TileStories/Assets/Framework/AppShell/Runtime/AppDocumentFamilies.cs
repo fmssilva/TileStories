@@ -18,6 +18,7 @@ namespace TileStories.AppShell
             WallTimeRegistrations.Register(families);
             GeoRegistrations.Register(families);
             AppShellRegistrations.Register(families);
+            TileStories.Feedback.FeedbackRegistrations.Register(families);
             return families;
         }
     }

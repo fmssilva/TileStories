@@ -1,0 +1,376 @@
+{
+  "format": "app.feedback",
+  "version": 1,
+  "context": {
+    "items": [
+      {
+        "id": "visitor",
+        "options": [
+          {
+            "id": "tourist",
+            "text": [
+              {
+                "key": "en",
+                "value": "Tourist"
+              },
+              {
+                "key": "pt"
+              }
+            ]
+          },
+          {
+            "id": "local",
+            "text": [
+              {
+                "key": "en",
+                "value": "Local resident"
+              },
+              {
+                "key": "pt"
+              }
+            ]
+          }
+        ],
+        "text": [
+          {
+            "key": "en",
+            "value": "Are you a tourist or a local resident?"
+          },
+          {
+            "key": "pt"
+          }
+        ],
+        "type": "choice"
+      },
+      {
+        "id": "age",
+        "options": [
+          {
+            "id": "u18",
+            "text": [
+              {
+                "key": "en",
+                "value": "<18"
+              },
+              {
+                "key": "pt"
+              }
+            ]
+          },
+          {
+            "id": "18_24",
+            "text": [
+              {
+                "key": "en",
+                "value": "18–24"
+              },
+              {
+                "key": "pt"
+              }
+            ]
+          },
+          {
+            "id": "25_39",
+            "text": [
+              {
+                "key": "en",
+                "value": "25–39"
+              },
+              {
+                "key": "pt"
+              }
+            ]
+          },
+          {
+            "id": "40_59",
+            "text": [
+              {
+                "key": "en",
+                "value": "40–59"
+              },
+              {
+                "key": "pt"
+              }
+            ]
+          },
+          {
+            "id": "60",
+            "text": [
+              {
+                "key": "en",
+                "value": "60+"
+              },
+              {
+                "key": "pt"
+              }
+            ]
+          }
+        ],
+        "text": [
+          {
+            "key": "en",
+            "value": "Approximate age band"
+          },
+          {
+            "key": "pt"
+          }
+        ],
+        "type": "choice"
+      },
+      {
+        "id": "first",
+        "options": [
+          {
+            "id": "yes",
+            "text": [
+              {
+                "key": "en",
+                "value": "Yes"
+              },
+              {
+                "key": "pt"
+              }
+            ]
+          },
+          {
+            "id": "no",
+            "text": [
+              {
+                "key": "en",
+                "value": "No"
+              },
+              {
+                "key": "pt"
+              }
+            ]
+          }
+        ],
+        "text": [
+          {
+            "key": "en",
+            "value": "Is this your first time seeing this wall?"
+          },
+          {
+            "key": "pt"
+          }
+        ],
+        "type": "choice"
+      },
+      {
+        "id": "group",
+        "options": [
+          {
+            "id": "alone",
+            "text": [
+              {
+                "key": "en",
+                "value": "Alone"
+              },
+              {
+                "key": "pt"
+              }
+            ]
+          },
+          {
+            "id": "couple",
+            "text": [
+              {
+                "key": "en",
+                "value": "As a couple"
+              },
+              {
+                "key": "pt"
+              }
+            ]
+          },
+          {
+            "id": "family",
+            "text": [
+              {
+                "key": "en",
+                "value": "With family"
+              },
+              {
+                "key": "pt"
+              }
+            ]
+          },
+          {
+            "id": "friends",
+            "text": [
+              {
+                "key": "en",
+                "value": "With friends"
+              },
+              {
+                "key": "pt"
+              }
+            ]
+          }
+        ],
+        "text": [
+          {
+            "key": "en",
+            "value": "Are you here alone / as a couple / with family / with friends?"
+          },
+          {
+            "key": "pt"
+          }
+        ],
+        "type": "choice"
+      },
+      {
+        "id": "interest",
+        "options": [
+          {
+            "id": "yes",
+            "text": [
+              {
+                "key": "en",
+                "value": "Yes"
+              },
+              {
+                "key": "pt"
+              }
+            ]
+          },
+          {
+            "id": "no",
+            "text": [
+              {
+                "key": "en",
+                "value": "No"
+              },
+              {
+                "key": "pt"
+              }
+            ]
+          }
+        ],
+        "required": false,
+        "text": [
+          {
+            "key": "en",
+            "value": "Any prior interest in local history?"
+          },
+          {
+            "key": "pt"
+          }
+        ],
+        "type": "choice"
+      }
+    ]
+  },
+  "exit": {
+    "items": [
+      {
+        "id": "relevant",
+        "hi": [
+          {
+            "key": "en"
+          },
+          {
+            "key": "pt"
+          }
+        ],
+        "lo": [
+          {
+            "key": "en"
+          },
+          {
+            "key": "pt"
+          }
+        ],
+        "points": 5,
+        "text": [
+          {
+            "key": "en",
+            "value": "Did the content feel relevant to what interested you?"
+          },
+          {
+            "key": "pt"
+          }
+        ]
+      },
+      {
+        "id": "fav",
+        "required": false,
+        "text": [
+          {
+            "key": "en",
+            "value": "What was your favourite part or feature?"
+          },
+          {
+            "key": "pt"
+          }
+        ],
+        "type": "text"
+      },
+      {
+        "id": "confusing",
+        "required": false,
+        "text": [
+          {
+            "key": "en",
+            "value": "Was anything confusing or frustrating?"
+          },
+          {
+            "key": "pt"
+          }
+        ],
+        "type": "text"
+      },
+      {
+        "id": "recommend",
+        "options": [
+          {
+            "id": "yes",
+            "text": [
+              {
+                "key": "en",
+                "value": "Yes"
+              },
+              {
+                "key": "pt"
+              }
+            ]
+          },
+          {
+            "id": "maybe",
+            "text": [
+              {
+                "key": "en",
+                "value": "Maybe"
+              },
+              {
+                "key": "pt"
+              }
+            ]
+          },
+          {
+            "id": "no",
+            "text": [
+              {
+                "key": "en",
+                "value": "No"
+              },
+              {
+                "key": "pt"
+              }
+            ]
+          }
+        ],
+        "text": [
+          {
+            "key": "en",
+            "value": "Would you recommend this to a friend visiting the site?"
+          },
+          {
+            "key": "pt"
+          }
+        ],
+        "type": "choice"
+      }
+    ]
+  }
+}

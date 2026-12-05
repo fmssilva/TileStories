@@ -27,16 +27,20 @@ namespace TileStories.AppShell
             ComposeSurveys();
         }
 
-        // The surveys over the session: the framework's questionnaires (the opinion, SUS, UEQ-S) and the default plan until the app's
-        // feedback settings carry them (M13b); each answer a line of the session's file
+        // The surveys over the session: the framework's questionnaires (the opinion, SUS, UEQ-S) with the app's and the wall's feedback
+        // records as AppFeedbackHost took them last (exit, context, the knowledge check, the plan), read at each call; each answer a
+        // line of the session's file. A Yes in study mode makes the surveys before the visit pending (AppFeedbackHost.Answered).
         public static void ComposeSurveys()
         {
             var set = WordFileSet.Load();
-            IReadOnlyList<Questionnaire> questionnaires = StandardInstruments.Build(set != null ? set.Read() : null);
-            var plan = new SurveyPlan();
-            AppFeedback.Surveys = new SurveyFlow(() => questionnaires, () => plan, () => AppConsent.StudyOn,
+            IReadOnlyList<Questionnaire> standard = StandardInstruments.Build(set != null ? set.Read() : null);
+            AppFeedback.Surveys = new SurveyFlow(() => SurveySetRule.Of(standard, AppFeedbackHost.App, AppFeedbackHost.Wall),
+                () => AppFeedbackHost.App.plan ?? new SurveyPlan(), () => AppConsent.StudyOn,
                 () => AppMetrics.Session?.SessionFileText() ?? "",
                 (feature, ev, what, text) => AppMetrics.Session?.Log(feature, ev, what, text: text) ?? false);
+            if (AppMetrics.Session == null) return;
+            AppMetrics.Session.Answered -= AppFeedbackHost.Answered;
+            AppMetrics.Session.Answered += AppFeedbackHost.Answered;
         }
 
         // New visitor: the one act for the researcher's panel, the visitor's Settings and the Editor's Forget

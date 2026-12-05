@@ -20,6 +20,7 @@ namespace TileStories.AppShell
             TileStories.Wall.WallRegistrations.Register(things);
             TileStories.WallTime.WallTimeRegistrations.Register(things);
             TileStories.Guide.GuideRegistrations.Register(things);
+            TileStories.Feedback.FeedbackRegistrations.Register(things);
             return things;
         }
 

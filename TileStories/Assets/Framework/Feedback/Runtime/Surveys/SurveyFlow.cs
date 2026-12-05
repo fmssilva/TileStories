@@ -10,7 +10,8 @@ namespace TileStories.Feedback
     //   - Start(moment): the moment's runs (SurveyPlanRule); the first not finished becomes Current (`survey start`, or `survey
     //     resume` when the file shows it started). A moment whose every run is finished is never asked again (null).
     //   - Next(): the current run finishes (its scores) and the next one opens; null once the moment is done.
-    //   - Resume(): at a relaunch, a moment the file shows started and not finished goes on at its next question.
+    //   - Resume(): at a relaunch, a moment the file shows started and not finished goes on at its next question (the visit's end
+    //     first: a visit whose surveys after it started never goes back to the ones before it).
     //   - The session's file is the one record (SurveyResumeRule): nothing else remembers where a survey stood.
     // Plain C#: the questionnaires, the plan, study mode, the file's text and the writer are handed in. The app's one is
     // AppFeedback.Surveys (composed by AppShell's AppStudy).
@@ -57,7 +58,8 @@ namespace TileStories.Feedback
         // At a relaunch: go on with a moment the file shows started and not finished; null when none
         public QuestionnaireRun Resume()
         {
-            foreach (string moment in new[] { SurveyPlanRule.Before, SurveyPlanRule.After })
+            // - the visit's end first: once the surveys after it started, the ones before it are never asked again
+            foreach (string moment in new[] { SurveyPlanRule.After, SurveyPlanRule.Before })
             {
                 Read(moment);
                 if (!SurveyResumeRule.InProgress(Runs, _states)) continue;

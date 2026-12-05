@@ -9,7 +9,9 @@ namespace TileStories.Data
     // questionnaire engine (TileStories.Feedback).
     //   - A standard instrument (SUS, UEQ-S) is built from Feedback's own words (StandardInstruments): its words the standard's, never
     //     edited nor reworded; `draft_languages` names a language whose words are not yet the validated version (a warning).
-    //   - An authored one (exit, context, the wall's knowledge check) comes from the app's or the wall's data (M13b).
+    //   - An authored one (exit, context, the wall's knowledge check) comes from the app's or the wall's data (app/feedback.json,
+    //     feedback.json: FeedbackSettings).
+    //   - Its words vary by language only: every visitor of a study is asked the same words.
     // Inert: the rules are SurveyAnswerRule, QuestionnaireScoreRule, SurveyPlanRule (TileStories.Feedback).
     [Serializable]
     public class Questionnaire
@@ -31,6 +33,9 @@ namespace TileStories.Data
 
         // Languages whose words are a draft, not the validated version: a warning until the validated words are put in
         public List<string> draft_languages = new List<string>();
+
+        // Off: kept in the plan, never asked (App > 1.7 > The surveys)
+        public bool on = true;
 
         public List<QuestionnaireItem> items = new List<QuestionnaireItem>();
     }
@@ -71,12 +76,12 @@ namespace TileStories.Data
         public bool not_sure;
 
         // The question; text_after: its rewording after the visit (the knowledge check; empty = the same words)
-        [Scoped(ScopeKind.Words)] public List<ScopeCell> text = new List<ScopeCell>();
-        [Scoped(ScopeKind.Words)] public List<ScopeCell> text_after = new List<ScopeCell>();
+        [Scoped(ScopeKind.Ui)] public List<ScopeCell> text = new List<ScopeCell>();
+        [Scoped(ScopeKind.Ui)] public List<ScopeCell> text_after = new List<ScopeCell>();
 
         // A scale's two ends; a pair's left and right words
-        [Scoped(ScopeKind.Words)] public List<ScopeCell> lo = new List<ScopeCell>();
-        [Scoped(ScopeKind.Words)] public List<ScopeCell> hi = new List<ScopeCell>();
+        [Scoped(ScopeKind.Ui)] public List<ScopeCell> lo = new List<ScopeCell>();
+        [Scoped(ScopeKind.Ui)] public List<ScopeCell> hi = new List<ScopeCell>();
     }
 
     // One option of a choice
@@ -84,11 +89,11 @@ namespace TileStories.Data
     public class ChoiceOption
     {
         public string id = "";
-        [Scoped(ScopeKind.Words)] public List<ScopeCell> text = new List<ScopeCell>();
+        [Scoped(ScopeKind.Ui)] public List<ScopeCell> text = new List<ScopeCell>();
     }
 
     // Which questionnaires run, in order, before the visit (after the study's Yes) and after it (the researcher's End the visit,
-    // later the visitor's Finish): App > 1.7 (M13b). A questionnaire absent or empty is skipped.
+    // later the visitor's Finish): App > 1.7 > The surveys. A questionnaire absent, empty or Off is skipped.
     [Serializable]
     public class SurveyPlan
     {

@@ -38,7 +38,7 @@ namespace TileStories.Editor.Tests
         {
             var json = (JsonObject)JsonTree.Parse(File.ReadAllText(EditorPaths.EditorIndex));
             CollectionAssert.AreEqual(((JsonArray)json.Get("builtBlocks")).Items.Select(b => ((JsonString)b).Value), EditorPartRegistry.BuiltBlocks, "the index's builtBlocks");
-            CollectionAssert.AreEqual(new[] { "M1", "M2.0", "M2a1", "M2a2", "M2b1", "M2b3", "M2a4", "M2bE", "M3b", "M4", "M5a", "M5a2" }, Index.BuiltBlocks);
+            CollectionAssert.AreEqual(new[] { "M1", "M2.0", "M2a1", "M2a2", "M2b1", "M2b3", "M2a4", "M2bE", "M3b", "M4", "M5a", "M5a2", "M13" }, Index.BuiltBlocks);
             var row = Index.AllNodes().Single(n => n.Number == "1.5").Rows.SelectMany(r => r.Rows).Single(r => r.Id == "app.policy.performance.bright-light-from");
             Assert.AreEqual(("row", "none", "0.8", "app.design:bright_light.threshold", "pol:perf"), (row.Kind, row.Cell, row.Default, row.Field, row.Part),
                 "kind, cell, default and field; a nested row takes its parent's part");

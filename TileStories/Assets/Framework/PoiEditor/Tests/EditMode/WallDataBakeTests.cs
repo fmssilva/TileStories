@@ -65,8 +65,8 @@ namespace TileStories.Editor.Tests
         {
             var result = WallDataBaker.Bake(TestPaths.WallData, TestPaths.Wall, Out);
             Assert.IsFalse(result.Refused);
-            CollectionAssert.AreEqual(new[] { WallTimeRegistrations.Time.Path, "geo.json", "app/screens.json" }, result.RecordFiles,
-                "the wall's time, its georeference (M4) and the app's screens (Start's picture): its record families with a file");
+            CollectionAssert.AreEqual(new[] { WallTimeRegistrations.Time.Path, "geo.json", "app/screens.json", "app/feedback.json" }, result.RecordFiles,
+                "the wall's time, its georeference (M4), the app's screens (Start's picture) and the app's feedback record (M13: the exit and context questions): its record families with a file");
             string authored = File.ReadAllText(Path.Combine(TestPaths.WallData, WallTimeRegistrations.Time.Path));
             string baked = File.ReadAllText(Path.Combine(Out, WallTimeRegistrations.Time.Path));
             Assert.AreEqual(JsonTree.Parse(authored).ToCompact(), baked, "the authored document without its white space");

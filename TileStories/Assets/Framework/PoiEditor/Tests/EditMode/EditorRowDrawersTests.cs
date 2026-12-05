@@ -291,6 +291,16 @@ namespace TileStories.Editor.Tests
                 Assert.AreEqual(node.Parts.Single(p => p.Id == part).Name, _foldouts[part], part + ": drawn from its rows, its foldout named by the index");
                 foreach (var row in node.RowsOf(part).Where(r => r.Flag != EditorIndex.FlagLab))
                 {
+                    if (row.Kind == EditorIndex.KindGroup && EditorRowDispatch.IsLive(Index, node, row))
+                    {
+                        Assert.IsFalse(_drawn.Any(x => x.Id == row.Id && x.Family == "planned"), row.Id + ": a live group is a foldout, never dimmed");
+                        continue;
+                    }
+                    if (!live.ContainsKey(row.Id) && EditorRowDispatch.IsBound(row))
+                    {
+                        Assert.IsFalse(_drawn.Any(x => x.Id == row.Id && x.Family == "planned"), row.Id + ": a bound row draws live (Feedback's own tests own its controls)");
+                        continue;
+                    }
                     var d = _drawn.Single(x => x.Id == row.Id);
                     if (live.TryGetValue(row.Id, out string value))
                         Assert.AreEqual((row.Name, row.Help, "passive", value), (d.Label, d.Help, d.Family, d.Value), row.Id + ": the index's name and (i), its registry's value");
@@ -305,7 +315,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(3, live.Keys.Count(id => _drawn.Any(d => d.Id == id)), "the three rows are drawn");
             // - 1.3.3's row has its drawer and its value; in the index it sits inside another part's item list, so its part draws no row yet
             Assert.IsTrue(EditorRowRegistry.Drawers.ContainsKey("app.screens.settings-and-you.what-the-app-remembers"));
-            Assert.Greater(dimmed, 5, "precondition: the parts' other rows were checked");
+            Assert.GreaterOrEqual(dimmed, 5, "precondition: the parts' other rows were checked (the later blocks' and the consent's words)");
             StringAssert.Contains("card open / close", live["app.feedback.event-list"]);
             StringAssert.Contains("build", live["app.feedback.the-event-s-fields"]);
             CollectionAssert.Contains(StudyRows.RemembersLines(), ("study", "Services . kept by New visitor"));

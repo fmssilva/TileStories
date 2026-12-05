@@ -21,7 +21,7 @@ namespace TileStories.Guide
     //     visit. Continue: this visit's Stop goes back to its sentence; an earlier visit's place says "Where we were: ..." first.
     //   - The told place: Start and each step set Wall Life's told place (EffectDirector.Told: the spotlight), Stop and End clear it.
     //   - Events: tour start, step, skip (a step left before its line ended), stop, complete (what: place/step), answer (what:
-    //     question=option, the tour end's questions on the place's script).
+    //     question=option, the tour end's questions on the place's script); TourEnded for the app (the opinion's ask).
     // Started from the dev panel's Start the tour until the hero's button and the guide's panel (the skin) are built.
     [DisallowMultipleComponent]
     public sealed class GuideTourHost : MonoBehaviour
@@ -56,6 +56,10 @@ namespace TileStories.Guide
         public Func<string> Visit = () => AppVisit.Clock != null && AppVisit.Clock.T0 > 0 ? AppVisit.Clock.T0.ToString() : RunVisit;
 
         public TourCaption Caption { get; private set; }
+
+        // Raised at a tour's real end (its last step heard; never a Stop), with the place toured: the opinion's ask follows it
+        // (AppShell's AppFeedbackHost)
+        public event Action<POIData> TourEnded;
 
         // The guide's voice and the tour's runner (null until the first tour or UseOutput)
         public GuideVoiceService Voice { get; private set; }
@@ -218,6 +222,7 @@ namespace TileStories.Guide
             SetTold("");
             _stop = null;
             Forget(Place);
+            TourEnded?.Invoke(Place);
         }
 
         private void Forget(POIData place) => DeviceStateStore.Current?.Remove(GuideRegistrations.TourPlaceKey(place.id));

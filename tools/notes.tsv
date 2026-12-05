@@ -672,9 +672,11 @@ TileStories/Assets/Apps/LivingRoom/Data/words/card.json	LivingRoom's five words 
 TileStories/Assets/Framework/Album	the album, keepsakes and What next (M11): today only its interface words
 TileStories/Assets/Framework/Album/Runtime	the domain's runtime: today only its words
 TileStories/Assets/Framework/Feedback	consent, opinion and corrections, the study's surveys (M13): the questionnaire engine, its rules and words
+TileStories/Assets/Apps/LivingRoom/Data/app/feedback.json	App > 1.7 Feedback: the exit survey and context questions, EN seeded, PT a draft
+TileStories/Assets/Framework/Feedback/Editor	Feedback's Editor rows, validator rules and live push (TileStories.Editor by .asmref)
 TileStories/Assets/Framework/Feedback/Runtime	assembly TileStories.Feedback (L14, namespace TileStories.Feedback): the surveys, their registrations, AppFeedback
-TileStories/Assets/Framework/Feedback/Runtime/Data	the questionnaire records (TileStories.Data by .asmref): Questionnaire, its items and options, the survey plan
-TileStories/Assets/Framework/Feedback/Runtime/Rules	pure: answers, scores, the plan, the resume and the study sheet
+TileStories/Assets/Framework/Feedback/Runtime/Data	the questionnaire and feedback records (TileStories.Data by .asmref): Questionnaire, the survey plan, app/feedback.json, feedback.json
+TileStories/Assets/Framework/Feedback/Runtime/Rules	pure: answers, scores, plan, resume, study sheet, the visit's set, the opinion's moment
 TileStories/Assets/Framework/Feedback/Runtime/Surveys	the questionnaire engine: a run, a moment's flow, the framework's questionnaires
 TileStories/Assets/Framework/Feedback/Tests	Feedback's tests (the test assemblies by .asmref)
 TileStories/Assets/Framework/Feedback/Tests/EditMode	the surveys' rules and engine on a temp folder (TileStories.Editor.Tests by .asmref)

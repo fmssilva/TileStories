@@ -2,6 +2,7 @@
     "name": "TileStories.Feedback",
     "rootNamespace": "TileStories.Feedback",
     "references": [
+        "TileStories.Wall",
         "TileStories.Data",
         "TileStories.Services"
     ],

@@ -98,7 +98,8 @@
   "M3b",
   "M4",
   "M5a",
-  "M5a2"
+  "M5a2",
+  "M13"
  ],
  "indexParts": [
   "ap:look",
@@ -122,7 +123,8 @@
   "set:downloads",
   "ap:fxdef",
   "gt:voice",
-  "gt:resume"
+  "gt:resume",
+  "wall:knowledge"
  ],
  "tabs": [
   {
@@ -5480,7 +5482,7 @@
        "data": "D.app.feedback.endpoint",
        "part": "ap:feedback",
        "help": "The form service and its form's name (Unity: Web3Forms, to the museum's email).",
-       "block": "M13"
+       "block": "M13c"
       },
       {
        "id": "app.feedback.suggest-a-correction-add-something",
@@ -5490,7 +5492,7 @@
        "data": "D.app.feedback.content",
        "part": "ap:feedback",
        "help": "On · Off: every card's foot; a correction picks its block, then the field, the text now and the text proposed, the language and the app's version. Read by a person, applied by hand.",
-       "block": "M13"
+       "block": "M13c"
       },
       {
        "id": "app.feedback.ask-for-an-opinion",
@@ -5499,8 +5501,25 @@
        "status": "decided",
        "data": "D.app.feedback.ask",
        "part": "ap:feedback",
-       "help": "At a tour's or a route's end · At a route's end only · Never: five stars and a comment under What next?'s keepsakes, once a visit.",
-       "block": "M13"
+       "help": "At a tour's or a route's end (the default) . At a route's end only . Never: five stars and a comment under What next?'s keepsakes, once a visit. Never in study mode: a study visit ends by the researcher's End the visit, whose surveys hold the opinion.",
+       "block": "M13",
+       "options": [
+        {
+         "key": "any",
+         "name": "At a tour's or a route's end"
+        },
+        {
+         "key": "route",
+         "name": "At a route's end only"
+        },
+        {
+         "key": "never",
+         "name": "Never"
+        }
+       ],
+       "cell": "none",
+       "default": "any",
+       "field": "app.feedback:ask"
       },
       {
        "id": "app.feedback.study-mode",
@@ -5509,8 +5528,64 @@
        "status": "decided",
        "data": "D.app.feedback.study",
        "part": "ap:feedback",
-       "help": "Off · On, with SUS and UEQ-S after the stars (their words the standard's, never edited).",
-       "block": "M13"
+       "help": "Off . On: the surveys before the visit (after the visitor's Yes) and after it (the researcher's End the visit), in The surveys' order; study mode and the condition ride every event.",
+       "block": "M13",
+       "options": [
+        {
+         "key": false,
+         "name": "Off"
+        },
+        {
+         "key": true,
+         "name": "On"
+        }
+       ],
+       "cell": "none",
+       "default": false,
+       "field": "app.feedback:study"
+      },
+      {
+       "id": "app.feedback.the-surveys",
+       "name": "The surveys",
+       "kind": "list",
+       "status": "Unity-only",
+       "part": "ap:feedback",
+       "block": "M13",
+       "owner": "feedback",
+       "help": "An accordion: each questionnaire (the opinion, SUS, UEQ-S, the exit survey, the context questions, the wall's knowledge check) with its moment (before the visit, after it, not asked), its order and On . Off. SUS and UEQ-S are read only (their words the standard's, a draft warning until the validated translation is in); the exit and context questions are edited in place."
+      },
+      {
+       "id": "app.feedback.adaptation",
+       "name": "Adaptation: who decides",
+       "kind": "row",
+       "status": "Unity-only",
+       "part": "ap:feedback",
+       "block": "M13",
+       "owner": "feedback",
+       "options": [
+        {
+         "key": "researcher",
+         "name": "Researcher"
+        },
+        {
+         "key": "auto",
+         "name": "Automatic"
+        }
+       ],
+       "cell": "none",
+       "default": "researcher",
+       "field": "app.feedback:assign",
+       "help": "Study mode: Researcher (the default) sets each visitor's condition on the researcher's panel, balanced by hand. Automatic: the visitor's Yes picks it from the anonymous id, kept for the visit."
+      },
+      {
+       "id": "app.feedback.study-sheet",
+       "name": "The study sheet",
+       "kind": "action",
+       "status": "Unity-only",
+       "part": "ap:feedback",
+       "block": "M13",
+       "owner": "feedback",
+       "help": "Pick a folder of session files pulled from the device: one row per session file (the scores, the condition, every answer) is written to tilestories-study-sheet.csv in that folder."
       },
       {
        "id": "app.feedback.compared-the-experiments",
@@ -5520,7 +5595,7 @@
        "data": "D.app.feedback.experiments",
        "part": "ap:feedback",
        "help": "An accordion: How places show (Markers · Outlines), Depth (Quick · Normal), The style (Premium · Playful); each Off · On; one option a visitor, from the anonymous id, kept for the visit, logged on every event. It picks any declared scope field.",
-       "block": "M13"
+       "block": "M13c"
       },
       {
        "id": "app.feedback.automatic-metrics",
@@ -5543,7 +5618,8 @@
         }
        ],
        "cell": "none",
-       "default": true
+       "default": true,
+       "field": "app.feedback:metrics"
       },
       {
        "id": "app.feedback.the-event-s-fields",
@@ -5614,7 +5690,8 @@
          },
          "cell": "none",
          "default": 18,
-         "help": "18 (the research norm); the ethics approval may change it."
+         "help": "18 (the research norm); the ethics approval may change it.",
+         "field": "app.feedback:ages.study"
         },
         {
          "id": "app.feedback.ages.metrics",
@@ -5631,7 +5708,8 @@
          },
          "cell": "none",
          "default": 13,
-         "help": "13 (Portugal's digital consent age, Lei 58/2019)."
+         "help": "13 (Portugal's digital consent age, Lei 58/2019).",
+         "field": "app.feedback:ages.metrics"
         }
        ]
       },
@@ -7621,7 +7699,7 @@
        "sub": "the bank of questions about several places",
        "help": "Read by the quiz rally, Guess the year and Knowledge Check blocks. One question record with its Kind (one WallQuestion), the place's own questions included (3.3.7).",
        "block": "M7",
-       "shown": "planned",
+       "shown": "built (part)",
        "data": [
         "D.wall.questions"
        ],
@@ -7638,6 +7716,13 @@
          "lab": [
           "wall:questions"
          ]
+        },
+        {
+         "id": "wall:knowledge",
+         "name": "Knowledge check",
+         "status": "Unity-only",
+         "block": "M13",
+         "owner": "feedback"
         }
        ],
        "rows": [
@@ -7671,6 +7756,16 @@
          "part": "wall:questions",
          "help": "The question, It shows, The explanation, Shown: Guess the year asks it.",
          "addedFromLog": "2.29.0"
+        },
+        {
+         "id": "places.the-wall.questions.knowledge-check",
+         "name": "Knowledge check",
+         "kind": "list",
+         "status": "Unity-only",
+         "part": "wall:knowledge",
+         "block": "M13",
+         "owner": "feedback",
+         "help": "The wall's questions asked before and after the visit in study mode: each its question, its words after the visit (the same content reworded), its type, its options, the right one and Not sure. None: the knowledge check is skipped (a warning)."
         }
        ]
       },
@@ -15642,16 +15737,16 @@
  "counts": {
   "tabs": 10,
   "nodes": 101,
-  "rows": 733,
+  "rows": 737,
   "rowsAddedFromLog": 96,
   "decided": 633,
-  "unityOnly": 34,
+  "unityOnly": 38,
   "later": 66,
   "itemLists": 16,
   "shown": {
    "built": 24,
-   "built (part)": 22,
-   "planned": 46,
+   "built (part)": 23,
+   "planned": 45,
    "later": 6,
    "LAB": 3
   },

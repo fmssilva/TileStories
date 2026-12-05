@@ -1,18 +1,18 @@
+using TileStories.Data;
 using TileStories.Services;
 
 namespace TileStories.AppShell
 {
     // The consent's settings the app reads: the metrics on, study mode, the ages that may say yes alone, who assigns the adaptation.
-    // The port the consent's page and the launch read (App > 1.7 Automatic metrics; the Lab's D.app.feedback metrics, study, ages).
-    // Without the wall's record (M2a6 feeds it) the kit's defaults: the metrics On, study mode Off, the study's age 18, the metrics' 13.
+    // The port the consent's page and the launch read, fed from the wall's app/feedback.json when the wall loads (AppFeedbackHost:
+    // App > 1.7 Automatic metrics, Study mode, Who may say yes alone, Adaptation: who decides). Before a wall's record: the record's
+    // own defaults (the metrics On, study mode Off, the study's age 18, the metrics' 13, the researcher assigns).
     public static class AppConsent
     {
-        public const int StudyAgeDefault = 18, MetricsAgeDefault = 13;
-
         public static bool MetricsOn { get; set; } = true;
         public static bool StudyOn { get; set; }
-        public static int StudyAge { get; set; } = StudyAgeDefault;
-        public static int MetricsAge { get; set; } = MetricsAgeDefault;
+        public static int StudyAge { get; set; } = new FeedbackAges().study;
+        public static int MetricsAge { get; set; } = new FeedbackAges().metrics;
 
         // Study mode's adaptation switch: false = the researcher sets it (the default, balanced by hand); true = a study Yes picks it
         // from the anonymous id (ExperimentRule)
@@ -21,14 +21,19 @@ namespace TileStories.AppShell
         // The age from which a visitor says yes alone (study mode: the study's)
         public static int AloneAge => ConsentFlowRule.AloneAge(StudyOn, StudyAge, MetricsAge);
 
-        // Back to a fresh domain (StaticState.ResetAll)
-        public static void ResetStaticState()
+        // Take the app's feedback record (a wall's load, a live push; null: the defaults)
+        public static void Use(AppFeedbackSettings record)
         {
-            MetricsOn = true;
-            StudyOn = false;
-            StudyAge = StudyAgeDefault;
-            MetricsAge = MetricsAgeDefault;
-            AdaptationAuto = false;
+            record = record ?? new AppFeedbackSettings();
+            var ages = record.ages ?? new FeedbackAges();
+            MetricsOn = record.metrics;
+            StudyOn = record.study;
+            StudyAge = ages.study;
+            MetricsAge = ages.metrics;
+            AdaptationAuto = record.assign == AdaptationAssign.Auto;
         }
+
+        // Back to a fresh domain (StaticState.ResetAll)
+        public static void ResetStaticState() => Use(null);
     }
 }

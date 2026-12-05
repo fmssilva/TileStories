@@ -60,8 +60,8 @@ namespace TileStories.Editor.Tests
         {
             var composed = AppUnprompted.Build().All;
             CollectionAssert.AreEquivalent(new[] { "net.notice", "net.say", "pack.offer", "power.saver", "audio.call", "bright.light", "consent", "main.hint", "time.offer", "time.grows",
-                    "voice.none", "voice.failed" },
-                composed.Select(d => d.Id).ToList(), "Services' six, AppShell's consent, Wall's main AR screen hint, WallTime's offer and remark, the Guide voice's two");
+                    "voice.none", "voice.failed", "opinion" },
+                composed.Select(d => d.Id).ToList(), "Services' six, AppShell's consent, Wall's main AR screen hint, WallTime's offer and remark, the Guide voice's two, Feedback's opinion");
             var lab = LabUnpromptedFixture.Records.ToDictionary(r => r.Id);
             // - the Lab's `unity` column named the owner before it was built; Unity's real class (the Lab's parity: __mixed_TODOs.md)
             var built = new Dictionary<string, string> { ["voice.none"] = "GuideVoicePlayer", ["voice.failed"] = "GuideVoiceService" };

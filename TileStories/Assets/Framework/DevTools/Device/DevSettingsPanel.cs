@@ -12,7 +12,7 @@ namespace TileStories.DevTools
     // The development build's developer settings, opened by a tap on the frame-time read-out.
     //   - Study (the researcher's controls): the session id and the version stamp, the consent (Yes starts a session and its file, No
     //     writes nothing), Adaptive On / Off (recorded on every event), New visitor (one confirm: Start again / Cancel) and Export
-    //     sessions (the session files handed to the device's share sheet).
+    //     sessions (the session files handed to the device's share sheet); End the visit and the surveys' status (StudySurveySection).
     //   - Network: the phone's reading, the stand-in (Phone's own, Wi-Fi, Mobile data, Slow, Offline: AppNetwork.Service.StandIn), the
     //     notice now and its tap (OK / the mark), what waits to be sent.
     //   - Packs: the visit pack's row as Settings shows it (DownloadsView), the source (every medium installed, or the stand-in download:
@@ -73,6 +73,7 @@ namespace TileStories.DevTools
         public Button StartAgainButton { get; }
         public Button CancelButton { get; }
         public Button ExportButton { get; }
+        public StudySurveySection Surveys { get; }
 
         // The Network section's parts: the phone's reading, the stand-in's five buttons (Phone's own first), the notice and its tap,
         // the outbox's waiting count
@@ -176,6 +177,9 @@ namespace TileStories.DevTools
             confirmButtons.Add(StartAgainButton); confirmButtons.Add(CancelButton);
             _confirmRow.Add(confirmButtons);
             Add(_confirmRow);
+
+            Surveys = new StudySurveySection();
+            Add(Surveys);
 
             var exportRow = Row("study-export-row", 8);
             ExportButton = Action("Export sessions", "study-export", ExportSessions);

@@ -74,7 +74,10 @@ namespace TileStories.Editor.Tests
             foreach (var moment in new[] { ValidationMoment.Load, ValidationMoment.Save, ValidationMoment.Build })
             {
                 var findings = WallDataValidator.Run(TestPaths.WallData, moment);
-                Assert.AreEqual(2, findings.Count, moment + ": the two config warnings the wall had (a POI with no level, a custom symbol unset)");
+                // - Feedback's four (M13b): no knowledge items yet, the exit survey and the context questions' words drafts (EN, PT)
+                var feedback = findings.Where(f => f.File == "app/feedback.json" || f.File == "feedback.json").ToList();
+                Assert.AreEqual(4, feedback.Count, moment + ": Feedback's warnings: " + string.Join(" | ", feedback.Select(f => f.Message)));
+                Assert.AreEqual(2, findings.Count - feedback.Count, moment + ": the two config warnings the wall had (a POI with no level, a custom symbol unset)");
                 Assert.IsTrue(findings.All(f => !f.IsError && f.File != WallTimeRegistrations.Time.Path), moment.ToString());
             }
         }

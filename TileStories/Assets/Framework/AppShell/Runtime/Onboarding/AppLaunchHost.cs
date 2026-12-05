@@ -152,6 +152,8 @@ namespace TileStories.AppShell
                 ClearPages();
                 if (router.View == "") router.Go(RouterRule.Main, RouterRule.Closed, true);
                 if (router.View == RouterRule.Main) AppVisitHost.WallShows();
+                // - the wall's feedback records again (the launch read them before its consent page)
+                session.StartCoroutine(AppFeedbackHost.Read(session));
                 return;
             }
             _launched = true;
@@ -159,9 +161,11 @@ namespace TileStories.AppShell
             session.StartCoroutine(Launch(session));
         }
 
-        // Read the wall's screens settings, then launch
+        // Read the wall's feedback records (the consent's settings, a survey to resume) and its screens settings, then launch
         private static IEnumerator Launch(WallSession session)
         {
+            var feedback = AppFeedbackHost.Read(session);
+            while (feedback.MoveNext()) yield return feedback.Current;
             AppScreensSettings record = null;
             var read = session.Documents.Read(AppShellRegistrations.Screens, r => record = r);
             while (read.MoveNext()) yield return read.Current;

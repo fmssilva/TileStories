@@ -9,7 +9,7 @@ namespace TileStories.Feedback
     //   - after the visit (the researcher's End the visit, later the visitor's Finish): the plan's `after` (the knowledge check, the
     //     opinion, SUS, UEQ-S, the exit survey). A tour's end never ends a study visit.
     //   - Outside study mode only a questionnaire asked outside it runs (the opinion, after the visit); nothing before.
-    //   - A questionnaire the plan names but nobody holds, or with no items, is skipped.
+    //   - A questionnaire the plan names but nobody holds, with no items, or Off, is skipped.
     //   - A run is named after its questionnaire; the knowledge check runs twice, "know.pre" and "know.post".
     // Pure: the plan, study mode and the questionnaires are arguments.
     public static class SurveyPlanRule
@@ -26,7 +26,7 @@ namespace TileStories.Feedback
             foreach (string id in ids ?? new List<string>())
             {
                 var q = questionnaires.FirstOrDefault(x => x != null && x.id == id);
-                if (q == null || q.items == null || q.items.Count == 0) continue;
+                if (q == null || !q.on || q.items == null || q.items.Count == 0) continue;
                 if (!studyOn && (q.study_only || moment == Before)) continue;
                 string run = RunId(q, moment);
                 if (r.Any(x => x.Item1 == run)) continue;

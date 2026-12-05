@@ -107,7 +107,7 @@ No tag means every depth and every audience.
 
 ## 4 · The tree
 
-Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 101 nodes, 733 rows (633 decided, 34 Unity-only, 66 later; 16 item lists). Nodes shown: 24 built, 22 built (part), 46 planned, 6 later, 3 LAB.
+Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 101 nodes, 737 rows (633 decided, 38 Unity-only, 66 later; 16 item lists). Nodes shown: 24 built, 23 built (part), 45 planned, 6 later, 3 LAB.
 Status: **decided** = settled in the Lab (data shape, rows, flow, look, Unity path): build it as written; **Unity-only** = Unity holds it already or builds it its own way (no Lab design: drawn locked or absent in the Lab); **later** = Unity backlog: not designed in the Lab; its block says when. A row's **Part** is the id of the hand-written part that draws it (§5.8).
 Shown: **built** = every part is drawn in Unity (a drawer, or a live row of the index); built (part): some are; **planned** = decided, waits for its milestone; **later** = designed in the Lab round before its milestone; **LAB** = only the Lab draws it; **generated** = a node's and a tab's `shown` is written by render_index.py from the C# sources (the [EditorPart] and [EditorRow] ids, the rows with a `field`), never typed; --check fails on a stale value; EditorShownRule is its twin in C#. The Editor dims every part without a registered drawer and shows its milestone as a chip; EditorPartRegistry fails a part whose block is in BuiltBlocks without a drawer.
 Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2's step 0, the design system; M2a · M2b · M2c = M2's three rounds); LAB = never built; none = no Unity part. A node or tab over several milestones lists them ("M1 · M12"); its parts and rows carry their own.
@@ -117,7 +117,7 @@ Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2
 - **0 · Editor tools**: 0.1 Editing (M1, built) · 0.2 The scope bar (M2a2, built) · 0.4 Preview (M2, planned) · 0.6 Editor navigation (M1, built) · 0.3 Profile differences (M14, later) · 0.5 The Scene view (M1, built) · 0.7 Unity's developer chrome (M1, built) · 0.8 The assistant's panel (M14, later)
 - **1 · App**: 1.1 Profiles (M2a2, built (part)) · 1.2 Styles (M2.0, built (part)) [1.2.1 Tokens (M2.0, built) · 1.2.3 Elements (M2.0, built) · 1.2.4 Components (M2.0, built) · 1.2.7 Panels (M2.1, planned) · 1.2.8 Page templates (M2.1, planned) · 1.2.9 Effect defaults (M2.1, built) · 1.2.10 Materials (M2.1, built) · 1.2.5 Effects (M2.0, built) · 1.2.6 Lab tools (none, LAB)] · 1.3 Screens (M2.0, built (part)) [1.3.1 Actions (M2.0, built) · 1.3.2 Start and first run (M2a, built (part)) · 1.3.3 Settings and You (M2.0 · M2, built (part)) · 1.3.4 Main AR screen (M2, built (part)) · 1.3.6 Explore and Today's city (M2 · M9, planned) · 1.3.7 Find (M10, built (part))] · 1.4 Sound and haptics (M2, built (part)) · 1.5 Policy (M2, built (part)) · 1.6 On every wall (M14, later) · 1.7 Feedback (M2 · M13, built) · 1.8 Together (M8, planned) · 1.9 After the visit (M11, planned) [1.9.1 What next? (M11, planned) · 1.9.2 Capture and share (M11, planned) · 1.9.3 Album (M11, planned)]
 - **2 · Marker Config**: 2.1 Categories (M3, built) · 2.2 Hierarchy Levels (M3, built (part)) · 2.3 Labels and tags (M3, built (part)) · 2.4 Markers (M3, built (part)) · 2.5 Orientation · LOD · Zoom · Displacement (M3, built) · 2.7 On tap (M3, planned)
-- **3 · Places**: 3.1 The wall (M3, built (part)) [3.1.1 Identity and theme (M3, planned) · 3.1.2 Tracking (M3, built) · 3.1.3 Standing (M3, planned) · 3.1.4 The wall's time (M4, built) · 3.1.5 On the wall (M3, planned) · 3.1.6 Questions (M7, planned) · 3.1.7 Georeference (M9, planned)] · 3.2 A zone (M3, built (part)) · 3.3 A POI (M3, built (part)) [3.3.1 Identity (M3, built (part)) · 3.3.2 Position and shape (M3, planned) · 3.3.3 Marker look (M3, planned) · 3.3.4 Media (M3, planned) · 3.3.5 On the wall (M3, planned) · 3.3.6 Card (M3 · M6 · M12, planned) · 3.3.7 Guide script (M5, planned)]
+- **3 · Places**: 3.1 The wall (M3, built (part)) [3.1.1 Identity and theme (M3, planned) · 3.1.2 Tracking (M3, built) · 3.1.3 Standing (M3, planned) · 3.1.4 The wall's time (M4, built) · 3.1.5 On the wall (M3, planned) · 3.1.6 Questions (M7, built (part)) · 3.1.7 Georeference (M9, planned)] · 3.2 A zone (M3, built (part)) · 3.3 A POI (M3, built (part)) [3.3.1 Identity (M3, built (part)) · 3.3.2 Position and shape (M3, planned) · 3.3.3 Marker look (M3, planned) · 3.3.4 Media (M3, planned) · 3.3.5 On the wall (M3, planned) · 3.3.6 Card (M3 · M6 · M12, planned) · 3.3.7 Guide script (M5, planned)]
 - **4 · Detail Card**: 4.1 Card (M1 · M12, built (part)) · 4.2 Sections (M1 · M12, built) · 4.3 Blocks (M1 · M12, built (part)) · 4.4 Motion and card effects (M12, planned) · 4.5 Templates (M1 · M12, built (part)) · 4.6 Card Controls (M1 · M2.0 · M12, built) · 4.7 See it as (M12, planned) · 4.8 Test (none, LAB)
 - **5 · Library**: 5.1 All media (M2, planned) · 5.2 Media looks (M2, planned) · 5.3 Framework stock (M2, built) · 5.4 Wall Kits (M14, later) · 5.5 Packs (M2, built (part)) · 5.6 Labels, credits and partners (M14, later) · 5.7 Authoring (M14, planned)
 - **6 · Experiences**: 6.0 Shared rules (M6 · M7 · M10, planned) · 6.1 Routes (M10, planned) · 6.2 Games (M7, planned) · 6.3 Moments (M6, planned) · 6.4 Stories (M6, planned)
@@ -845,16 +845,19 @@ One event schema (id, session, event, feature, audience, look, depth, language, 
 |---|---|---|---|---|
 | Where messages go | decided | `D.app.feedback.endpoint` | `ap:feedback` | The form service and its form's name (Unity: Web3Forms, to the museum's email). |
 | Suggest a correction · Add something | decided | `D.app.feedback.content` | `ap:feedback` | On · Off: every card's foot; a correction picks its block, then the field, the text now and the text proposed, the language and the app's version. Read by a person, applied by hand. |
-| Ask for an opinion | decided | `D.app.feedback.ask` | `ap:feedback` | At a tour's or a route's end · At a route's end only · Never: five stars and a comment under What next?'s keepsakes, once a visit. |
-| Study mode | decided | `D.app.feedback.study` | `ap:feedback` | Off · On, with SUS and UEQ-S after the stars (their words the standard's, never edited). |
+| Ask for an opinion | decided | `D.app.feedback.ask` | `ap:feedback` | At a tour's or a route's end (the default) . At a route's end only . Never: five stars and a comment under What next?'s keepsakes, once a visit. Never in study mode: a study visit ends by the researcher's End the visit, whose surveys hold the opinion. *field app.feedback:ask; options At a tour's or a route's end · At a route's end only · Never; default "any".* |
+| Study mode | decided | `D.app.feedback.study` | `ap:feedback` | Off . On: the surveys before the visit (after the visitor's Yes) and after it (the researcher's End the visit), in The surveys' order; study mode and the condition ride every event. *field app.feedback:study; options Off · On; default false.* |
+| The surveys (list) | Unity-only · M13 |  | `ap:feedback` | An accordion: each questionnaire (the opinion, SUS, UEQ-S, the exit survey, the context questions, the wall's knowledge check) with its moment (before the visit, after it, not asked), its order and On . Off. SUS and UEQ-S are read only (their words the standard's, a draft warning until the validated translation is in); the exit and context questions are edited in place. |
+| Adaptation: who decides | Unity-only · M13 |  | `ap:feedback` | Study mode: Researcher (the default) sets each visitor's condition on the researcher's panel, balanced by hand. Automatic: the visitor's Yes picks it from the anonymous id, kept for the visit. *field app.feedback:assign; options Researcher · Automatic; default "researcher".* |
+| The study sheet (button) | Unity-only · M13 |  | `ap:feedback` | Pick a folder of session files pulled from the device: one row per session file (the scores, the condition, every answer) is written to tilestories-study-sheet.csv in that folder. |
 | Compared (the experiments) | decided | `D.app.feedback.experiments` | `ap:feedback` | An accordion: How places show (Markers · Outlines), Depth (Quick · Normal), The style (Premium · Playful); each Off · On; one option a visitor, from the anonymous id, kept for the visit, logged on every event. It picks any declared scope field. |
-| Automatic metrics | decided | `D.app.feedback.metrics` | `ap:feedback` | On, after consent (the default) · Off (a wall with no analytics account). *options On, after consent · Off; default true.* |
+| Automatic metrics | decided | `D.app.feedback.metrics` | `ap:feedback` | On, after consent (the default) · Off (a wall with no analytics account). *field app.feedback:metrics; options On, after consent · Off; default true.* |
 | The event's fields (read only) **DEV** | decided |  | `ap:feedback` | Read only: the one schema. |
 | The consent's words (Aa) | decided | `D.words.tx` | `ap:feedback` | Aa. *cell language; default null.* |
 | The live log **LAB** | decided | `LAB` | `ap:feedback` | The outbox, Export JSON, the sheet's CSV. |
 | **Who may say yes alone** | decided |  | `ap:feedback` | The age from which a visitor consents alone (study mode: the study's; else the metrics'); younger: the guardian's consent, then the child's assent. |
-| › In study mode | decided | `D.app.feedback.ages.study` | `ap:feedback` | 18 (the research norm); the ethics approval may change it. *range 13-21; default 18.* |
-| › For the metrics | decided | `D.app.feedback.ages.metrics` | `ap:feedback` | 13 (Portugal's digital consent age, Lei 58/2019). *range 13-18; default 13.* |
+| › In study mode | decided | `D.app.feedback.ages.study` | `ap:feedback` | 18 (the research norm); the ethics approval may change it. *field app.feedback:ages.study; range 13-21; default 18.* |
+| › For the metrics | decided | `D.app.feedback.ages.metrics` | `ap:feedback` | 13 (Portugal's digital consent age, Lei 58/2019). *field app.feedback:ages.metrics; range 13-18; default 13.* |
 | The event list v1 (read only) **DEV** | decided |  | `ap:feedback` | Read only: each event a feature and an ev, with the session id, the version and build; a block adds its own when it is built. *source EventListV1.* |
 | The session's file (read only) **DEV** | decided |  | `ap:feedback` | Read only: one JSON line an event, one file a session on the tablet; nothing without consent; Export sessions shares it (no cable). *source SessionFileSink.* |
 | The guardian's consent and the child's assent (Aa) | decided | `D.words.tx` | `ap:feedback` | Their words, in every language (the child's in a child's words). *cell language.* *Note: Interface words: cell = language only.* |
@@ -1112,7 +1115,7 @@ Open a POI to edit it: it becomes the POI the phone shows. Move earlier / Move l
 
 The wall's item opens on its sections 3.1.1-3.1.6, collapsed.
 
-- **Scope:** Wall · **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** built (part) 2 of 13 · **A list:** The wall (wall, walls)
+- **Scope:** Wall · **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** built (part) 3 of 14 · **A list:** The wall (wall, walls)
 - **Data:** `D.wall`
 - **Unity:** WallConfigData, ImmersalWallTracker
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
@@ -1245,9 +1248,9 @@ Every use is edited on its target. The budget counts the wall's uses (25, approv
 
 Read by the quiz rally, Guess the year and Knowledge Check blocks. One question record with its Kind (one WallQuestion), the place's own questions included (3.3.7).
 
-- **Scope:** Wall · **Owner:** Play · **Status:** decided · **Block:** M7 · **Shown:** planned
+- **Scope:** Wall · **Owner:** Play · **Status:** decided · **Block:** M7 · **Shown:** built (part) 1 of 2
 - **Data:** `D.wall.questions`
-- **Parts, in order:** `wall:questions` Questions
+- **Parts, in order:** `wall:questions` Questions · `wall:knowledge` Knowledge check (new; Unity-only; M13; Feedback)
 - **Unity:** WallQuestion (one record, its Kind)
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
 
@@ -1256,6 +1259,7 @@ Read by the quiz rally, Guess the year and Knowledge Check blocks. One question 
 | Each question (list) | decided | `D.wall.questions` | `wall:questions` | In place: its answer (a place or a section), its choices, its explanation, Fun · Expert, every language, Shown. |
 | Kind Where today | decided | `D.wall.questions` | `wall:questions` | Its answers are today's spots: Its spots (each spot's name in every language and its picker) and + Add a spot (named after the nearest named place). |
 | Kind Year | decided | `D.wall.questions` | `wall:questions` | The question, It shows, The explanation, Shown: Guess the year asks it. |
+| Knowledge check (list) | Unity-only · M13 |  | `wall:knowledge` | The wall's questions asked before and after the visit in study mode: each its question, its words after the visit (the same content reworded), its type, its options, the right one and Not sure. None: the knowledge check is skipped (a warning). |
 
 ##### 3.1.7 · Georeference [I]
 

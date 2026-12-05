@@ -58,6 +58,7 @@ namespace TileStories.AppShell
             // - the study's session (composed at boot) and New visitor's listeners
             new Entry(typeof(AppMetrics), AppMetrics.ResetStaticState, "Session"),
             new Entry(typeof(TileStories.Feedback.AppFeedback), TileStories.Feedback.AppFeedback.ResetStaticState, "Surveys"),
+            new Entry(typeof(AppFeedbackHost), AppFeedbackHost.ResetStaticState, "_app", "_wall", "_tours"),
             new Entry(typeof(VisitorReset), VisitorReset.ResetStaticState, "Done"),
             // - the visitor's profile service and the device's appearance port (composed at boot), the data it resolves from
             new Entry(typeof(AppProfile), AppProfile.ResetStaticState, "Service", "Device"),
