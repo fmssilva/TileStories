@@ -1815,9 +1815,9 @@ function nameIn(t,slot,name,lang){t=String(t);var out="",i=0,j,A=nameAgree(name,
     if(A){var a2=A(af,1);t=t.slice(0,j+slot.length)+a2}
     if(slotAtStart(t,j))out+=bf+String(name==null?"":name);else{var pr=nameJoin(out+bf,nameMid(name,lang),lang);out=pr[0]+pr[1]}i=j+slot.length}return out+t.slice(i)}
 /* round V7d: in Portuguese a plural name (Os Jerónimos, As arcadas) takes the plural of the verb that touches its slot ("Ali estão os
-   Jerónimos", "As arcadas têm uma história"); a grammar pack (name.agree), a language with none keeps the words as written. Unity: the same
+   Jerónimos", "As arcadas têm uma história"; a name of the form "X e Y" is plural too: "O Tejo e os seus navios têm"); a grammar pack (name.agree), a language with none keeps the words as written. Unity: the same
    rule in CardStrings.Format's name slots */
-var NAME_AGREE={pt:{plural:/^(Os|As|Uns|Umas)(?=\s)/i,verbs:{"está":"estão","tem":"têm","é":"são","fica":"ficam","foi":"foram","era":"eram"}}};
+var NAME_AGREE={pt:{plural:/^(Os|As|Uns|Umas)(?=\s)|\s+e\s+\S/i,verbs:{"está":"estão","tem":"têm","é":"são","fica":"ficam","foi":"foram","era":"eram"}}};
 // The agreement of one name in a language: null, or fn(text, side) that swaps the verb at the end (side -1) or the start (side 1) of a text
 function nameAgree(name,lang){var P=langPack("name.agree",lang);if(!P||!P.plural.test(String(name==null?"":name).trim()))return null;
   return function(s,side){var re=side<0?/(^|\s)(\S+)(\s+)$/:/^(\s+)(\S+)(?=[\s.,!?…:;]|$)/,m=re.exec(s);if(!m)return s;var w=m[2],k=w.toLowerCase(),v=P.verbs[k];if(!v)return s;

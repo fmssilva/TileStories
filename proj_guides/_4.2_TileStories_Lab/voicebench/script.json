@@ -163,7 +163,7 @@
  {
   "key": "l23",
   "lang": "en",
-  "text": "The Ribeira Palace: for about 250 years the kings of Portugal lived by the river, in a palace that opened straight onto the Tagus. Join me for a tour of about 2 minutes: its story, a before and after, and a question to finish.",
+  "text": "The Ribeira Palace: for about 250 years the kings of Portugal lived by the river, in a palace that opened straight onto the Tagus. Join me for a tour of about 3 minutes: its story, a before and after, and a question to finish.",
   "where": "The tour of The Ribeira Palace (from its card) · step 1",
   "owner": "guide/tour"
  },
@@ -10023,7 +10023,7 @@
  {
   "key": "l1425",
   "lang": "pt",
-  "text": "O Paço da Ribeira: durante cerca de 250 anos, os reis de Portugal viveram à beira do rio, num palácio aberto diretamente para o Tejo. Vem comigo numa visita de uns 2 minutos: a sua história, um antes e depois e uma pergunta para terminar.",
+  "text": "O Paço da Ribeira: durante cerca de 250 anos, os reis de Portugal viveram à beira do rio, num palácio aberto diretamente para o Tejo. Vem comigo numa visita de uns 3 minutos: a sua história, um antes e depois e uma pergunta para terminar.",
   "where": "The tour of The Ribeira Palace (from its card) · step 1",
   "owner": "guide/tour"
  },
@@ -10177,7 +10177,7 @@
  {
   "key": "l1447",
   "lang": "pt",
-  "text": "O Tejo e os seus navios: onde chegavam os navios das viagens. Preparei-te uma visita curta: as suas datas, as suas imagens e uma pergunta para terminar.",
+  "text": "O Tejo e os seus navios: onde chegavam os navios das viagens. Preparei-te uma visita de uns 2 minutos: as suas datas, as suas imagens e uma pergunta para terminar.",
   "where": "The tour of The Tagus and its ships (from its card) · step 1",
   "owner": "guide/tour"
  },
@@ -10576,7 +10576,7 @@
  {
   "key": "l1504",
   "lang": "pt",
-  "text": "Ali está o Tejo e os seus navios. Queres a história? Toca-me.",
+  "text": "Ali estão o Tejo e os seus navios. Queres a história? Toca-me.",
   "where": "The mascot's tip “{point} in the middle” on The Tagus and its ships",
   "owner": "guidance/catalog"
  },
@@ -10597,7 +10597,7 @@
  {
   "key": "l1507",
   "lang": "pt",
-  "text": "Ali está as arcadas. Queres a história? Toca-me.",
+  "text": "Ali estão as arcadas. Queres a história? Toca-me.",
   "where": "The mascot's tip “{point} in the middle” on The arcades",
   "owner": "guidance/catalog"
  },
@@ -10828,7 +10828,7 @@
  {
   "key": "l1540",
   "lang": "pt",
-  "text": "Uma visita curta ao Tejo e os seus navios?",
+  "text": "O Tejo e os seus navios têm uma história. Uma visita de 2 minutos?",
   "where": "A tour of The Tagus and its ships? (the invitation)",
   "owner": "guidance/catalog"
  },
