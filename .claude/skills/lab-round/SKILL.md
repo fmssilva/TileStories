@@ -8,6 +8,7 @@ description: A TileStories Lab round (HTML prototype, proj_guides/_4.2_TileStori
 - Name the decision the round settles (data, Editor rows, flow, look, Unity path).
 
 ## 1. Per feature, in order
+- **Stage 0 · Mockup first** (the developer, 2026-12-05): a new feature or a redesign starts as a quick mockup study: phone portrait Base, every control, state and option visible, real components and tokens injected into a clean build (never saved to src). One PT page; the developer decides (1-2 cheap passes). Only then the Lab build. Small fixes skip it.
 - **Two stages** (the developer, 2026-12-04):
   - **Stage 1 · Base** = phone portrait · Premium + Playful · light · EN · text M. Build the whole feature (every panel, page, state, Editor row) only here. Propose the design options the framework should offer (Editor options) + the recommended default; the Unity path named. Walk, prints and page in Base only; tests = the logic + the critical path. The developer validates function, flow, panels, placement and look here. Commit.
   - **Stage 2 · Variants** (only after he approves Base): only layouts that change (tablet, landscape) and new surfaces in dark. Text S/L, PT, Fun: checked automatically (cuts, contrast), no prints for him (Unity walks every variant). Page = only what changes and what broke. Commit.

@@ -1,5 +1,8 @@
 # The Architect's high-level to-do
 
+> **2026-12-05: o quadro vivo está em `__Architect_Refresh.md` §10** (Unity, Lab, páginas, testes, por confirmar). Este ficheiro fica como histórico; não acrescentar aqui.
+
+
 The big tasks across rounds. Re-read at session start and after a compaction. Tick only when done and verified. The diary records what happened; this file what is still to do.
 
 ## Now

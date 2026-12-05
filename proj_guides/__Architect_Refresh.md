@@ -25,7 +25,9 @@ Ler depois de cada compactação e sempre que o developer pedir. Em caso de dúv
 
 ## 3. Como trabalhamos (a big picture)
 1. **O Lab primeiro.** Cada domínio é desenhado e decidido no Lab, e o Unity só implementa.
-2. **Duas fases no Lab** (o developer, 2026-12-04; `lab-round` §1):
+2. **Fase 0 · Maqueta primeiro** (o developer, 2026-12-05): feature nova ou redesenho começa por uma maqueta rápida (telemóvel ao alto, Base, todos os controlos, estados e opções à vista, componentes reais injetados num build limpo, nada gravado no src) → página → ele decide (1-2 passagens baratas) → só então o Lab constrói. Correções pequenas saltam este passo.
+   **Sequência global mais rápida:** maqueta Base → decisão → motor Unity pode arrancar (dados + linhas decididos) → Lab constrói a Base → OK dele → pele Unity; a Fase 2 do Lab corre em paralelo e é automática.
+2b. **Duas fases no Lab** (o developer, 2026-12-04; `lab-round` §1):
    - **Fase 1 · Base** = telemóvel ao alto · Premium + Playful · claro · EN · texto M. A feature toda (painéis, páginas, estados, linhas do Editor) só aqui; o agente propõe as boas opções de design para o framework + a recomendada por omissão; caminho Unity nomeado. Eu valido (prints, cada linha do Editor, limpo) → página → **ele valida** função, fluxo, painéis, onde fica cada coisa, look. Commit.
    - **Fase 2 · Variantes**, só depois da aprovação e só para layouts que mudam e superfícies novas em escuro; texto P/G, PT e Fun verificados automaticamente (cortes, contraste), sem prints para ele (o Unity percorre cada variante); página só com o que muda ou partiu. Commit.
 3. **Página de validação** (artifact, PT-PT, sequencial): os prints da fase, o que confirmar, onde abrir no Lab e as decisões com recomendação.
@@ -116,3 +118,95 @@ Cada passo de mandar um agente implementar uma ronda no lab ou no unity, seguir 
 - **Lab:** https://claude.ai/artifact/7JRP5QuZwQNg3592A59ATc
 - **Kits:** `_6.8` (Serviços), `_6.9` (Parede), `_6.10` (Guia).
 - **Páginas de validação:** `_4.2_TileStories_Lab/design_review/v*_validacao.html`, publicadas como artifact. Sequenciais: por cada conjunto de prints, o que estamos a ver → prints → pormenores a analisar → decisões desse conjunto (formato em `lab-round` §2). Concisas: bullets simples com as ideias importantes, nunca prosa densa nem manual.
+
+## 10. Quadro de trabalho (a casa única das filas; atualizado a cada ronda)
+Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que falta. O `__Architect_Todo.md` aponta para aqui.
+
+### 10.1 A correr
+- Lab: **V7d · Balões em todo o Playful** + página Vidro + Balões (Base dos dois estilos). Passo 0: vermelhos antigos + minutos dos tours.
+- Estudo: **V1f3 · tablet na parede** (maqueta: barra do cartão, comandos, linha de cima, legenda, controlo do guia).
+
+### 10.2 Unity (fila)
+1. **DeviceBuild:** domingo 6 dez à noite (FULL verde a 05 dez; a chave colada uma vez no painel).
+2. **Sessão no tablet:** segunda 7 dez (`_6.15/T4_monday_checklist.md`).
+3. **Port da tab App:** depois de ele validar a tab App toda. Inclui o ThemeAsset (estilos, paletas, materiais), `export_lab_theme.js`, o Style → Theme, ThemeParity dos tokens da V7c e as listas `V7a_unity_followup.md` e V7b.
+4. **World container** (V9): `WallPanelView`, `WorldSpotRule`, `ScreenBandRule`, `WallPanelSizeRule`, `WallPanelTurnRule`. Depois da V7f.
+5. **Peles à espera da tua validação:** avisos da RA (M3c), Vida da parede (M3h: parte das linhas + modelos), On tap (depois da V2b), tempo (M4), tour + voz (M5a), inquéritos (M13).
+6. **Motores novos:** parados até a tab App ficar validada (decisão de 05 dez).
+
+**Pontas soltas no Unity:**
+- M3c fora do `builtBlocks`.
+- Marcadores pequenos na parede sem RA.
+- Tempo:
+  - a ordem do 3.3.1;
+  - a linha «The axes»;
+  - o port dos looks da hora do dia;
+  - o dono do `time.grows`.
+- Adaptive Performance provider: depois da sessão de 7 dez.
+- README do kit do guia: reescrever as linhas da voz do telemóvel (`_6.10` §3 l79, §5 Q6 l128-129, §6 l152 e l164).
+- Fixar os GUIDs dos grupos de voz (`__mixed_TODOs`).
+- M13c (correções, experiências, envio): com o PUB.
+- FULL: partir a PlayMode da Framework em grupos de ≤ 15 min.
+
+### 10.3 Lab (fila)
+1. **V7d · Balões** 🔨 → página Vidro + Balões para ele.
+2. **V1f3 · tablet na parede** 🔨 → página para ele.
+3. **V7e · Efeitos e modelos de página** (movimento, som, háptica; esqueletos).
+4. **V7f · Secções de domínio:**
+   - **Ecrã RA:** o compositor, com V1f + V1f2 + V1f3 + V9 (world container, regras do mundo na 2.5 «No mundo»).
+   - **Entrada:** inclui confirmar que os ecrãs de entrada (L3g) não partiram com os tokens globais.
+   - **Definições e Tu.**
+   - Lista de construção em `scratchpad/v7f_items.md`, a passar para o brief.
+5. **V7g · Tab 6** (Explorar e Procurar, 6.5) + o resto da tab App.
+6. **Fase 2 da tab App:** tablet/deitado só onde o layout muda; escuro nas superfícies novas.
+7. **V2b · On tap final:** já dentro do world container.
+8. **Topo do Editor arrumado** (plano aprovado).
+9. **Palavras** (parte Lab) + **Histórias, secções do cartão e Explorar** (estrutura).
+
+**Verificações pendentes no Lab:**
+- Os vermelhos da V7d (passo 0).
+- O Torreão tem uma 3.ª parte funda: é intencional?
+- O FULL do Lab: depois da V7e, à noite.
+- Republicar o Lab depois da V7d.
+
+### 10.4 Páginas de decisão em mãos (no máximo 2 abertas para ele)
+| Página | Estado |
+|---|---|
+| V1 ecrã da parede · `1awbpSdgZSnpSk4V8mvKSV` | ✅ decidida (V1e) |
+| V1f · `Dnod2yGTvuzyZKsrqmfLd5` | ✅ substituída pela V1f2 |
+| V1f2 · `CjS6bdxWT9NZ2irw3tJT4z` | ✅ com os 5 comentários (no `v7f_items.md`); falta o tablet |
+| V1f3 tablet na parede | 🔨 → aberta |
+| V7c + V7d Vidro + Balões | 🔨 → aberta quando a V7d acabar |
+| V2 On tap + Vida da parede · `X4JiAswzn76xTT197HHnNX` | ✅ → V2b |
+| V3 Definições, Ajuda, Explorar, Tu · `EE18nfKnLXVXTH3pRfzKuR` | absorvida pela V7f/V7g (não pedir à parte) |
+| V4 marcadores na parede real + portas · `7qqd6djnZATBhRkSg4Hp2b` | absorvida pela V9 + V7f (não pedir à parte) |
+| V6 estilos · V7 bloco 0 · V8 catálogo · Eficiência · V9 mundo | ✅ |
+
+### 10.5 Conteúdo que ele decide
+- **Inquéritos** (SUS-PT, UEQ-S PT, saída, contexto, conhecimento): na semana antes dos testes. O motor está pronto.
+- **Minutos dos tours de uma só fonte:** V7d passo 0. Uma 3.ª parte funda no Torreão: a confirmar.
+
+### 10.6 Escala de testes
+- **Funcionalidade:** em cada ronda, só os ficheiros que o brief nomeia.
+- **CORE:** a cada 4–5 rondas.
+  - Unity ≤ 15 min. Um EditMode inteiro conta como CORE.
+  - Lab: ficheiro a ficheiro, com o lock por ficheiro.
+- **FULL:** a cada 12–15 rondas, ou na véspera de uma build para o tablet. Em partes de ≤ 15 min, com o lock por parte.
+- **Nunca:**
+  - um CORE «por segurança»;
+  - uma ronda à espera de uma fila de testes (a fila vai no fim da ronda seguinte);
+  - dois testes pesados ao mesmo tempo.
+- **Contadores:**
+  - Unity: último FULL a 05 dez, 05:41 (4211/0); 0 rondas desde.
+  - Lab: último CORE a 05 dez (fila da V7b2 + o resto na V7c); 0 rondas desde. FULL do Lab por marcar.
+
+### 10.7 Revisão diária da eficiência
+Última: 05 dez (fila do CORE parada; regras dos testes; Fase 0 maqueta).
+
+### 10.8 Antigos do Todo, por confirmar
+- Migração das descrições (953 com mais de 15 palavras) → depois STRICT.
+- Reexportar o kit M3 depois da L2c (`LabComposeExpected.cs`).
+- Os renomes pequenos (POISearchIndex → SearchIndex…).
+- Voz: regravar o `rt_ambient`.
+- Places tab: desenhar só as linhas visíveis.
+- Ligação Sentry.
