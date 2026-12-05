@@ -26,6 +26,8 @@ Ler depois de cada compactação e sempre que o developer pedir. Em caso de dúv
 ## 3. Como trabalhamos (a big picture)
 1. **O Lab primeiro.** Cada domínio é desenhado e decidido no Lab, e o Unity só implementa.
 2. **Fase 0 · Maqueta primeiro** (o developer, 2026-12-05; como: skill `design-study`, com a minuta fixa: por ecrã → versão recomendada + bullets + print → opções com etiquetas → decisões com "Recomendado: …"): feature nova ou redesenho começa por uma maqueta rápida (telemóvel ao alto, Base, todos os controlos, estados e opções à vista, componentes reais injetados num build limpo, nada gravado no src) → página → ele decide (1-2 passagens baratas) → só então o Lab constrói. Correções pequenas saltam este passo. **Partir do conjunto recomendado:** primeiro uma maqueta integrada com todas as recomendações juntas e o ecrã inteiro bom; as opções de cada pergunta são variações desse conjunto, nunca do estado básico de hoje; cada estudo acaba com a maqueta final integrada.
+   **Visual no Lab, funcionalidade no Unity** (o developer, 05 dez): o aspeto decide-se em maquetas e no Lab (rápido); os motores e a funcionalidade (efeitos, world container, regras) implementam-se e testam-se logo no Unity, salvo quando vale testar antes no Lab ou num Lab local.
+   **Planos Unity sempre para ele:** cada plano que um agente devolve e eu valido vira um resumo PT-PT em `_6.15_Foundation_Review/plans/<bloco>_plano.md`, enviado no chat (SendUserFile). Posso avançar se for seguro (aditivo, sem risco de duplicar uma pasta já feita); ele confirma sempre.
    **Sequência global mais rápida:** maqueta Base → decisão → motor Unity pode arrancar (dados + linhas decididos) → Lab constrói a Base → OK dele → pele Unity; a Fase 2 do Lab corre em paralelo e é automática.
 2b. **Duas fases no Lab** (o developer, 2026-12-04; `lab-round` §1):
    - **Fase 1 · Base** = telemóvel ao alto · Premium + Playful · claro · EN · texto M. A feature toda (painéis, páginas, estados, linhas do Editor) só aqui; o agente propõe as boas opções de design para o framework + a recomendada por omissão; caminho Unity nomeado. Eu valido (prints, cada linha do Editor, limpo) → página → **ele valida** função, fluxo, painéis, onde fica cada coisa, look. Commit.
@@ -124,14 +126,13 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 
 ### 10.1 A correr
 - Lab (src): **E1 · Topo do Editor arrumado** (plano aprovado a 04 dez, refeito sobre a HEAD; prioridade do developer).
-- Unity: **FX1 · Kit de efeitos, parte 1** (regras puras + motor na galeria, sem ligar ecrãs; mais a correção do UiMotion que apagava um elemento fechado e reaberto depressa). Antes do DeviceBuild; parar às 15h de domingo se não estiver verde.
+- Unity: **FX1 · Kit de efeitos, parte 1** (regras puras + motor na galeria, sem ligar ecrãs; mais a correção do UiMotion que apagava um elemento fechado e reaberto depressa). Verde até domingo à noite, senão para; a build é na segunda. Plano: `plans/FX_kit_efeitos_plano.md` (enviado; falta o OK dele).
 - Estudo: **V7d2 · Estilos certos** (Fase 0): auditoria dos defaults decididos (V1, V2/On tap, V6, V8, global_styles…) vs o Lab; Balões desenhados à mão (pincel, irregular, algumas peças rodadas, mais cor, sem bolinhas laranja); Vidro claro um pouco mais transparente (~82 %); tablet sem margens; onde ficam os botões principais de cada estilo.
 
 ### 10.2 Unity (fila)
-1. **DeviceBuild:** domingo 6 dez à noite (FULL verde a 05 dez; a chave colada uma vez no painel).
-2. **Sessão no tablet:** segunda 7 dez (`_6.15/T4_monday_checklist.md`).
+1. **DeviceBuild + sessão no tablet:** segunda 7 dez, a build feita no próprio dia, antes da sessão (FULL verde a 05 dez; a chave colada uma vez no painel; `_6.15/T4_monday_checklist.md`).
 3. **Port da tab App:** depois de ele validar a tab App toda. Inclui o ThemeAsset (estilos, paletas, materiais), `export_lab_theme.js`, o Style → Theme, ThemeParity dos tokens da V7c e as listas `V7a_unity_followup.md` e V7b.
-4. **World container** (V9): `WallPanelView`, `WorldSpotRule`, `ScreenBandRule`, `WallPanelSizeRule`, `WallPanelTurnRule`. Depois da V7f.
+4. **World container** (V9): inventário de tudo o que já existe (LOD, orientação, tamanho, colocação, linhas, prioridade) e o plano de limpeza → `plans/WC_world_container_plano.md` → **validação dele antes de qualquer código**. Plano a correr (só leitura).
 4b. **Kit de efeitos de UI (motor; pedido do developer, 05 dez; plano aprovado: E1-E9; FX1 = E1 + E2 + correção do UiMotion, a correr; E3-E9 depois de segunda):** uma API pronta a usar (abrir a partir da origem: o botão + o painel, o resto automático; aparecer suave; parallax; carrossel; som e vibração por papel), presets da biblioteca da V7e, os modelos de página (UXML + PageTemplate) validados em páginas reais (cartão, etiquetas, painéis, o Mini), testes PlayMode + capturas, robusto para não ter de voltar a testar. No Lab fica só a biblioteca, as linhas e presets simples (movimento a 60 %). Plano primeiro.
 5. **Peles à espera da tua validação:** avisos da RA (M3c), Vida da parede (M3h: parte das linhas + modelos), On tap (depois da V2b), tempo (M4), tour + voz (M5a), inquéritos (M13).
 6. **Motores novos:** parados até a tab App ficar validada (decisão de 05 dez).
