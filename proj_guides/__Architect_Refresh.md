@@ -128,7 +128,6 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 
 ### 10.1 A correr
 - Lab (src): **V7d3 · Limpeza** (os ~60 looks locais e 12 verificações JS → componentes, com catraca; Aurora e Balão como materiais; Foco e Nível de movimento → 1.5; wtHomeSolve no solver único; linha do tablet sobre o chip; borda Premium do tablet mais fina; halo do Azu; test15x).
-- **CORE do Lab** (ordenado por mim; 6 rondas desde o último) numa cópia da HEAD 7fecfa2, ficheiro a ficheiro, só triagem (velho vs real) → `scratchpad/core_1205.md`.
 
 ### 10.2 Unity (fila)
 1. **DeviceBuild + sessão no tablet:** segunda 7 dez, a build feita no próprio dia, antes da sessão (FULL verde a 05 dez; a chave colada uma vez no painel; `_6.15/T4_monday_checklist.md`).
@@ -164,6 +163,8 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 9. **Variantes (tablet, deitado):** a Fase 2 do Lab só onde o layout muda; a confirmação final de todas as combinações é feita no Unity (capturas + tablet).
 
 **Verificações pendentes no Lab:**
+- Passo 0 da V7g: os vermelhos do CORE de 05 dez (`scratchpad/core_1205.md`).
+- Receita da cópia do CORE: juntar `TileStories/Assets/Framework/Services/Runtime/Ui/Theme/Generated/` ao `git archive`.
 - Vermelhos que ficaram após a V7d: test9t (minutos por língua → regra única; [intro] linha repetida entre dois tours; [one fact]); test11l [one]; test11z [ontap] (L3h); test10p erro antigo "label" + [locale] espera 2 linhas "Ready for visitors" e agora há 3 (desatualizado); test10i/10j mudados para Marigold, por correr no próximo CORE; test10x pode querer as 3 linhas Materials › Balloon.
 - O Torreão tem uma 3.ª parte funda: é intencional?
 - O FULL do Lab: depois da V7e, à noite.
@@ -204,7 +205,7 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
   - dois testes pesados ao mesmo tempo.
 - **Contadores:**
   - Unity: último FULL a 05 dez, 05:41 (4211/0); 1 ronda desde (FX1, + guardas de estado estático, pureza e tokens verdes).
-  - Lab: CORE a correr (05 dez, noite) numa cópia da 7fecfa2; FULL do Lab por marcar.
+  - Lab: último CORE a 05 dez, noite (cópia da 7fecfa2): 22 verdes, 17 vermelhos = 4 reais (página 8,2 MB > 8 MB; 2.5 título repetido; 2 cores do painel do guia fora da tabela; erro «label») + 12 desatualizados pelas V7f1/V7f2/V7d2/E1 + 1 ambiente (test10g quer o Theme.default.uss na cópia) → passo 0 da V7g. 0 rondas desde. FULL do Lab por marcar.
 
 ### 10.7 Revisão diária da eficiência
 Última: 05 dez (fila do CORE parada; regras dos testes; Fase 0 maqueta).
