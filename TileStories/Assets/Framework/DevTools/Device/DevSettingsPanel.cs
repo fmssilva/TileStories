@@ -25,7 +25,7 @@ namespace TileStories.DevTools
     //   - Ask's Anthropic API key and the live voice's Azure key + region, each pasted once and kept in the device's secure storage
     //     (DeviceSecrets, SecretKeySection); a field never shows a stored key and the panel never logs one; Remove forgets it.
     //   - Media spike (M2a5 part 1, temporary): a video, a picture and a sound from Addressables groups, timed (MediaSpikeSection).
-    //   - Play the tour's first step (the walking skeleton's voiced step, TourStepVoice, until the hero's tour button is built).
+    //   - Start the tour: the wall's first written tour, from its start (GuideTourHost), until the hero's tour button is built.
     // Development builds only (TileStories.DevTools); a release build has no such panel. Developer English, no visitor words.
     public sealed class DevSettingsPanel : VisualElement
     {
@@ -50,7 +50,7 @@ namespace TileStories.DevTools
         public Button SaveButton => AskKey.SaveButton;
         public Button RemoveButton => AskKey.RemoveButton;
         public Button CloseButton { get; }
-        public Button TourStepButton { get; }
+        public Button TourButton { get; }
         // The Media spike section (M2a5 part 1): the video from an Addressables group, played on the tablet
         public MediaSpikeSection MediaSpike { get; }
         // The tablet session's measures (T4): the tracking log, the frame-time runs, the contrast capture
@@ -315,12 +315,12 @@ namespace TileStories.DevTools
             Add(VoiceKey);
 
             // ---- Guide ----
-            Add(Section("Guide: the tour's first step"));
-            Add(Text("Says the first step of the wall's first written tour from the voice pack, its caption following the voice.", 12,
+            Add(Section("Guide: the tour"));
+            Add(Text("Starts the wall's first written tour from its start: each step said by the guide's voice, its caption following the voice.", 12,
                 FontStyle.Normal, Dim));
-            TourStepButton = Action("Play the tour's first step", "tour-step-play", PlayTourStep);
-            TourStepButton.style.marginTop = 8;
-            Add(TourStepButton);
+            TourButton = Action("Start the tour", "tour-start", StartTour);
+            TourButton.style.marginTop = 8;
+            Add(TourButton);
             // ---- Media spike (M2a5 part 1, temporary) ----
             Add(Section("Media spike"));
             MediaSpike = new MediaSpikeSection(() => parent);
@@ -518,13 +518,13 @@ namespace TileStories.DevTools
 
         // ---- Guide and Ask ----
 
-        // Close the panel and say the tour's first step (the scene's TourStepVoice); a scene without one says so
-        public void PlayTourStep()
+        // Close the panel and start the wall's first written tour (the scene's GuideTourHost); a scene without one says so
+        public void StartTour()
         {
-            var voice = UnityEngine.Object.FindAnyObjectByType<TourStepVoice>();
-            if (voice == null) { Status.text = "This scene has no tour step."; return; }
+            var host = UnityEngine.Object.FindAnyObjectByType<GuideTourHost>();
+            if (host == null) { Status.text = "This scene has no tour host."; return; }
             style.display = DisplayStyle.None;
-            voice.PlayFirstStep();
+            host.StartTour();
         }
 
         // Keep the pasted Ask key and empty the field; a blank field stores nothing

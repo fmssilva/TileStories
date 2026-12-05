@@ -129,7 +129,7 @@ namespace TileStories.AppShell
         {
             if (_waysSlot == null) return;
             string name = AppWords.Get("mascot_called");
-            _title.Words = AppWords.Get("gd_pg_hello_t").Replace(TourLineRule.NameSlot, name);
+            _title.Words = AppWords.Get("gd_pg_hello_t").Replace(TourPlanRule.NameSlot, name);
             _line.Words = AppWords.Get("gd_pg_hello");
             _ask.Words = AppWords.Get("gd_pg_ask");
             UIAccessibility.SetRoleAndLabel(this, "dialog", _title.Words);

@@ -499,6 +499,7 @@ GameObject:
   - component: {fileID: 961549858}
   - component: {fileID: 961549860}
   - component: {fileID: 961549861}
+  - component: {fileID: 961549862}
   m_Layer: 0
   m_Name: WallSession
   m_TagString: Untagged
@@ -552,6 +553,7 @@ MonoBehaviour:
   moveSpeed: 2
   lookSensitivity: 2
   rollSpeed: 45
+  lockEveryS: 0.5
 --- !u!114 &961549861
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -567,6 +569,21 @@ MonoBehaviour:
   _wallSession: {fileID: 961549858}
   _camera: {fileID: 0}
   _clusterPrefab: {fileID: 6562719482188906945, guid: a55c05809a6d1ee4d971208f12ed29ba, type: 3}
+--- !u!114 &961549862
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 961549856}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d03998c6e8dede4894e09a256f3a1db, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TileStories.Guide::TileStories.Guide.GuideTourHost
+  document: {fileID: 1604849443}
+  styleSheet: {fileID: 7433441132597879392, guid: c4ee6b71942ebd144af5d515984fc07d, type: 3}
+  voiceSource: {fileID: 1604849442}
 --- !u!1 &992810842
 GameObject:
   m_ObjectHideFlags: 0
@@ -815,7 +832,6 @@ GameObject:
   - component: {fileID: 1604849444}
   - component: {fileID: 1604849443}
   - component: {fileID: 1604849442}
-  - component: {fileID: 1604849441}
   m_Layer: 0
   m_Name: TourStep
   m_TagString: Untagged
@@ -823,22 +839,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1604849441
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1604849440}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1d03998c6e8dede4894e09a256f3a1db, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: TileStories.Guide::TileStories.Guide.TourStepVoice
-  document: {fileID: 1604849443}
-  wallSession: {fileID: 961549858}
-  styleSheet: {fileID: 7433441132597879392, guid: c4ee6b71942ebd144af5d515984fc07d, type: 3}
-  voiceSource: {fileID: 1604849442}
 --- !u!82 &1604849442
 AudioSource:
   m_ObjectHideFlags: 0

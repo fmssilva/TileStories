@@ -77,7 +77,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(3, yes.Query<TsIcon>().ToList().Count, "three collected lines, each with its check");
             Assert.AreEqual(3, no.Query<TsIcon>().ToList().Count, "three never-collected lines, each with its cross");
             Assert.AreEqual(AppWords.Get("fb_consent_promise"), v.Promise.Words);
-            Assert.AreEqual(AppWords.Get("fb_consent_ai").Replace(TourLineRule.NameSlot, AppWords.Get("mascot_called")), v.AiLine.Words, "the AI line, the guide's name filled");
+            Assert.AreEqual(AppWords.Get("fb_consent_ai").Replace(TourPlanRule.NameSlot, AppWords.Get("mascot_called")), v.AiLine.Words, "the AI line, the guide's name filled");
             Assert.IsFalse(v.AgeLine.ClassListContains(EntryPageView.Block + "__off"), "who may say yes alone shows");
             StringAssert.Contains("13", v.AgeLine.Words, "the age line names the age");
             Assert.IsFalse(v.MoreButton.parent.ClassListContains(EntryPageView.Block + "__off"), "More and A child show");

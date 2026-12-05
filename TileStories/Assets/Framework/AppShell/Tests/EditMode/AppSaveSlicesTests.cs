@@ -14,7 +14,7 @@ namespace TileStories.Editor.Tests
         [Test]
         public void TheComposedSlices_AreServicesThenCardThenFindThenGuide()
         {
-            CollectionAssert.AreEqual(new[] { "profile", "prefs", "consent", "packs", "study", "card", "find", "guidance" },
+            CollectionAssert.AreEqual(new[] { "profile", "prefs", "consent", "packs", "study", "card", "find", "guide", "guidance" },
                 AppSaveSlices.Build().All.Select(s => s.Id).ToList());
         }
 
@@ -26,7 +26,7 @@ namespace TileStories.Editor.Tests
             var study = composed.Of(SaveSlices.Study);
             Assert.AreEqual(("Services", ForgetKind.Keep), (study.Owner, study.Forget), "the study's slice is Services' and kept");
             CollectionAssert.AreEqual(new[] { "packs", "study" }, composed.Forget().Keep, "New visitor keeps the downloads and the study's own");
-            CollectionAssert.AreEqual(new[] { "profile", "prefs", "consent", "card", "find", "guidance" }, composed.Forget().Clear);
+            CollectionAssert.AreEqual(new[] { "profile", "prefs", "consent", "card", "find", "guide", "guidance" }, composed.Forget().Clear);
         }
 
         [Test]
@@ -51,6 +51,8 @@ namespace TileStories.Editor.Tests
                 (ServicesSaveKeys.Condition, "study"),
                 (ServicesSaveKeys.ProfilePrefix + "audience", "profile"),
                 (ServicesSaveKeys.PacksPrefix + "base", "packs"),
+                (TileStories.Guide.GuideRegistrations.TourPlaceKey("painting"), "guide"),
+                (TileStories.Guide.GuideRegistrations.Visits, "guidance"),
             };
             foreach (var (key, slice) in keys) Assert.AreEqual(slice, slices.OwnerOf(key)?.Id, key);
             CollectionAssert.IsEmpty(slices.Undeclared(keys.Select(k => k.Key)));

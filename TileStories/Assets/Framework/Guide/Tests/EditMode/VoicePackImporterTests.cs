@@ -7,13 +7,15 @@ using UnityEditor.AddressableAssets;
 using UnityEngine;
 using TileStories.Data;
 using TileStories.Services;
+using TileStories.AppShell;
 using TileStories.Tests;
 
 namespace TileStories.Editor.Tests
 {
     // The voice packs made again from the Lab's rendered lines (VoicePackImporter, VoicebenchSets) on the real voicebench output and
-    // the real LivingRoom: the reader keeps voicebench's keys and word times, the wall's tours ask for exactly their lines, and an
-    // import leaves the clip, its manifest and their Addressables entries where the voiced step loads them, the same on every run.
+    // the real LivingRoom: the reader keeps voicebench's keys and word times, the wall asks for every registered line (AppSpokenLines),
+    // a line no set rendered is reported by its source, and an import leaves the clips, their manifest and exactly their Addressables
+    // entries where the voice loads them, the same on every run.
     [Category("Guide")]
     public class VoicePackImporterTests
     {
@@ -35,30 +37,44 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void TheWallsTours_AskForTheirLines_ByLanguage_WithTheMascotsName()
+        public void TheWallsLines_AreEverySourcesInEachLanguage_WithTheMascotsName()
         {
             var wall = TestWall.Load();
             var lines = VoicePackImporter.LinesOf(wall, WordKeyChecks.Framework);
             CollectionAssert.AreEquivalent(new[] { "en", "pt" }, lines.Keys);
-            Assert.AreEqual(4, lines["en"].Count, "the step's Expert and Fun lines, then Azu's welcome's line and question");
-            Assert.IsTrue(lines["en"].Contains(("97798edb", LabVoiceLines.Hi().text)));
+            CollectionAssert.AreEqual(new[] { "guide.tours", "guide.recaps", "guide.intros", "appshell.hello" }, AppSpokenLines.Build().Sources,
+                "Guide's sources, then AppShell's");
+            foreach (var lang in lines)
+                CollectionAssert.AreEquivalent(new[] { "guide.tours", "guide.recaps", "guide.intros", "appshell.hello" }, lang.Value.Select(l => l.Source).Distinct(),
+                    lang.Key + ": every source says lines in it");
+            var tour = lines["en"].Where(l => l.Source == "guide.tours").ToList();
+            Assert.AreEqual(2, tour.Count, "the reference step's Expert and Fun lines");
+            Assert.IsTrue(tour.Any(l => l.Key == "97798edb" && l.Text == LabVoiceLines.Hi().text));
             // - the app's spoken words in each wall language: the wall's own line over the framework's
             var words = WordKeyChecks.Framework.WithWall(wall.card_settings.strings);
             foreach (string lang in new[] { "en", "pt" })
                 foreach (string key in TileStories.AppShell.HelloVoice.Keys)
                 {
                     string text = words.Get(key, lang, "");
-                    Assert.IsTrue(lines[lang].Contains((VoiceLineKey.Key(lang, text), text)), lang + " " + key + ": " + text);
+                    Assert.IsTrue(lines[lang].Any(l => l.Source == "appshell.hello" && l.Key == VoiceLineKey.Key(lang, text)), lang + " " + key + ": " + text);
                 }
-            Assert.IsTrue(lines["pt"].All(l => !l.Text.Contains("{name}")));
+            Assert.IsTrue(lines["en"].Any(l => l.Source == "guide.recaps" && l.Text == words.Get("sv_changed", "en", "")), "the changed tour's line");
+            var intros = lines["en"].Where(l => l.Source == "guide.intros").ToList();
+            Assert.IsTrue(intros.Any(l => l.Text == "Some facts to keep in mind as we go."), "a set's line with no name");
+            Assert.IsTrue(intros.Any(l => l.Text.Contains("St George's Castle")), "a named line, the lamp's name filled (its tour is from its card)");
+            Assert.IsFalse(intros.Any(l => l.Where.Contains("(" + ReferenceCard.Golden + ")")), "a place with a written tour says no intro lines");
+            Assert.IsTrue(lines.Values.SelectMany(l => l).All(l => !l.Text.Contains("{name}") && !l.Text.Contains("{point}")), "every slot filled");
+            Assert.AreEqual(lines.Values.Sum(l => l.Count), lines.Values.SelectMany(l => l).Select(l => l.Lang + l.Key).Distinct().Count(), "each line once");
         }
 
         [Test]
         public void AnImport_LeavesTheClipAndManifest_AtTheirAddresses_TheSameEveryRun()
         {
             var first = VoicePackImporter.ImportAll();
-            Assert.IsEmpty(first.Missing, "every line of the wall's tours is rendered in its voice set");
             CollectionAssert.Contains(first.Imported, "azure-ryan-duarte/en/97798edb");
+            Assert.IsFalse(first.Missing.Any(m => m.StartsWith("guide.tours:") || m.StartsWith("appshell.hello:")), "every tour and welcome line is rendered");
+            Assert.IsTrue(first.Missing.Any(m => m.StartsWith("guide.intros:")), "a line no set rendered (a LivingRoom place's intro) is reported by its source");
+            StringAssert.Contains("guide.intros ", first.ToString(), "the log line counts the missing by source");
 
             string folder = EditorPaths.DefaultWallFolder + "/" + VoicePackImporter.ContentVoiceFolder + "/azure-ryan-duarte/en";
             var manifest = JsonUtility.FromJson<VoiceSetManifest>(File.ReadAllText(folder + "/" + VoicePackImporter.ManifestFile));
@@ -73,7 +89,9 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("azure-ryan-duarte/en/97798edb", group.entries.Single(e => e.guid == clipGuid).address);
             Assert.AreEqual(VoiceLineKey.ManifestAddressOf("azure-ryan-duarte", "en"),
                 group.entries.Single(e => e.guid == AssetDatabase.AssetPathToGUID(folder + "/manifest.json")).address);
-            Assert.AreEqual(5, group.entries.Count, "exactly the tour's two lines, Azu's welcome's two and the manifest");
+            int en = first.Imported.Count(i => i.StartsWith("azure-ryan-duarte/en/"));
+            Assert.GreaterOrEqual(en, 4, "the tour's two lines and Azu's welcome's two at least");
+            Assert.AreEqual(en + 1, group.entries.Count, "exactly the lines imported and the manifest");
             Assert.AreEqual(UnityEditor.AddressableAssets.Settings.AddressableAssetSettings.PlayerBuildOption.BuildWithPlayer,
                 settings.BuildAddressablesWithPlayerBuild, "a device build builds the packs");
 

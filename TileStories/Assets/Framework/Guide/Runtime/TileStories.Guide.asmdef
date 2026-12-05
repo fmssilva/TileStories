@@ -2,6 +2,7 @@
     "name": "TileStories.Guide",
     "rootNamespace": "TileStories.Guide",
     "references": [
+        "TileStories.WallTime",
         "TileStories.Wall",
         "TileStories.Data",
         "TileStories.Services",

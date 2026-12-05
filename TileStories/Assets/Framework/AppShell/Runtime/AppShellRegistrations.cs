@@ -1,10 +1,13 @@
+using System.Collections.Generic;
+using System.Linq;
 using TileStories.Data;
+using TileStories.Guide;
 using TileStories.Services;
 using TileStories.Wall;
 
 namespace TileStories.AppShell
 {
-    // AppShell's registrations: its app documents, its screens, its overlay and the consent's unprompted record.
+    // AppShell's registrations: its app documents, its screens, its overlay, the consent's unprompted record, Azu's welcome's lines.
     // AppShell's registrations: the app documents Services owns (Services sits under Wall and cannot name a family).
     // AppDocumentFamilies.Build calls Register; a host reads its record through WallSession.Documents.
     public static class AppShellRegistrations
@@ -26,6 +29,10 @@ namespace TileStories.AppShell
             new WallDocumentFamily<PolicySettings>("app.policy", "app/policy.json", 1, "Services", WallDocumentScope.App);
 
         private const string Owner = "AppShell";
+
+        // The lines Azu says on his welcome (HelloVoice.Keys), in every wall language, his name filled
+        public static void Register(SpokenLineRegistry lines) =>
+            lines.Register("appshell.hello", c => c.Langs.SelectMany(lang => HelloVoice.Keys.Select(k => new SpokenLine("appshell.hello", "Azu's welcome (" + k + ")", lang, c.Say(k, lang)))));
 
         // Register the app's families
         public static void Register(WallDocumentFamilyRegistry families)

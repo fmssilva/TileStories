@@ -14,6 +14,28 @@ namespace TileStories.Data
         // written | card (the tour made from the card, the default of a place with no written tour)
         public string source = "card";
         public List<GuideStep> steps = new List<GuideStep>();
+
+        // The tour's end's own questions (3.3.7 > The tour's end's own questions): each answer is a study event (tour answer); their
+        // view is the tour end's skin
+        public List<TourQuestion> questions = new List<TourQuestion>();
+    }
+
+    // One question at the tour's end: its id, its words and its options
+    [Serializable]
+    public class TourQuestion
+    {
+        public string id = "";
+        [Scoped(ScopeKind.Words)]
+        public List<ScopeCell> text = new List<ScopeCell>();
+        public List<TourQuestionOption> options = new List<TourQuestionOption>();
+    }
+
+    [Serializable]
+    public class TourQuestionOption
+    {
+        public string id = "";
+        [Scoped(ScopeKind.Words)]
+        public List<ScopeCell> text = new List<ScopeCell>();
     }
 
     [Serializable]
@@ -44,7 +66,8 @@ namespace TileStories.Data
         // The line's kind: "" (normal) | "secret" (the Secret line's recipe: whispered EN, soft PT)
         public string recipe = "";
 
-        // Who hears it (Shown: importance against Depth, the audiences, Never): the `tags` field arrives with M2's ShownTags, its record
+        // Who hears it (Shown: importance against Depth, the audiences, Never; empty: everyone)
+        public ShownTags tags;
 
         // Where it plays (the stage ladder: around | through | out | wall | balloon | full | card); "" = from its kind
         public string where = "";

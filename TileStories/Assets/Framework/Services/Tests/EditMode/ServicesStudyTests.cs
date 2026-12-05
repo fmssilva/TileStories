@@ -44,14 +44,18 @@ namespace TileStories.Editor.Tests
             var lab = LabStudyFixture.Events.Select(f => f.Feature + ":" + string.Join("+", f.Evs) + ":" + f.Block + ":" + f.Fields).ToArray();
             // - Unity ahead of the Lab: time travel (travel, travel_end) declared in Unity first (M4, 2026-12-04); the Lab's line is the old
             //   one until its parity round (__mixed_TODOs.md)
-            // - the voice's events (M5a) are Unity's own too: the Lab logs none
+            // - the voice's events (M5a) are Unity's own too: the Lab logs none; the tour end's answers (M5a2) are Unity's first
             var kit = EventListV1.Reference.Where(d => d.Feature != "place" && d.Feature != "voice")
-                .Select(d => d.Feature == "time" ? "time:change:M4:what: the axis = the year, by whom" : d.Feature + ":" + string.Join("+", d.Evs) + ":" + d.Block + ":" + d.Fields).ToArray();
+                .Select(d => d.Feature == "time" ? "time:change:M4:what: the axis = the year, by whom"
+                    : d.Feature == "tour" ? "tour:start+step+skip+stop+complete:M5a:what: the step; skip = a step left before its line ended"
+                    : d.Feature + ":" + string.Join("+", d.Evs) + ":" + d.Block + ":" + d.Fields).ToArray();
             Assert.AreEqual(lab, kit, "STUDY_EVENTS: features, events, blocks and fields in the Lab's order");
             var time = EventListV1.Reference.Single(d => d.Feature == "time");
             Assert.AreEqual(("change+travel+travel_end", "M4", "WallTime"), (string.Join("+", time.Evs), time.Block, time.Owner), "time travel, Unity's own");
             var voice = EventListV1.Reference.Single(d => d.Feature == "voice");
             Assert.AreEqual(("live+cached+none", "M5a", "Guide"), (string.Join("+", voice.Evs), voice.Block, voice.Owner), "the voice's events, Unity's own");
+            var tour = EventListV1.Reference.Single(d => d.Feature == "tour");
+            Assert.AreEqual(("start+step+skip+stop+complete+answer", "Guide"), (string.Join("+", tour.Evs), tour.Owner), "the tour end's answers, Unity's first");
             var place = EventListV1.Reference.Single(d => d.Feature == "place");
             Assert.AreEqual(("tap", "M2a", "Wall"), (string.Join("+", place.Evs), place.Block, place.Owner), "place tap kept (D3), before card");
             Assert.IsTrue(EventListV1.Reference.All(d => d.Owner != ""), "each feature names the owner that registers it");

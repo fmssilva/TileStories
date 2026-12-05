@@ -97,7 +97,8 @@
   "M2bE",
   "M3b",
   "M4",
-  "M5a"
+  "M5a",
+  "M5a2"
  ],
  "indexParts": [
   "ap:look",
@@ -120,7 +121,8 @@
   "ml:offer",
   "set:downloads",
   "ap:fxdef",
-  "gt:voice"
+  "gt:voice",
+  "gt:resume"
  ],
  "tabs": [
   {
@@ -12655,7 +12657,7 @@
      "status": "decided",
      "sub": "the story told: from the card, focus, the panel, the ways in, in the world and its end",
      "block": "M5",
-     "shown": "planned",
+     "shown": "built (part)",
      "data": [
       "D.guide",
       "D.tour.tours",
@@ -12730,9 +12732,17 @@
        "lab": [
         "gt:ways",
         "s7gbtn",
-        "s7hero",
-        "s7resume"
+        "s7hero"
        ]
+      },
+      {
+       "id": "gt:resume",
+       "name": "The saved place",
+       "status": "decided",
+       "lab": [
+        "s7resume"
+       ],
+       "block": "M5a2"
       },
       {
        "id": "gt:world",
@@ -12827,9 +12837,63 @@
        "status": "decided",
        "data": "D.guide",
        "part": "gt:ways",
-       "help": "The Guide button (icon, side, label folds), the ✦ menu and its entries (Things to try, How to use the card, What next?, Today's city), Start the guide glows, Continue the tour; the ✦ menu at Half shows the card's own items only (a fixed rule).",
+       "help": "The Guide button (icon, side, label folds), the ✦ menu and its entries (Things to try, How to use the card, What next?, Today's city), Start the guide glows; the ✦ menu at Half shows the card's own items only (a fixed rule).",
        "until": "guide.the-tour.the-star-menu",
        "note": "Split in L5: one key per row (the Guide's 89 D.guide.* keys)."
+      },
+      {
+       "id": "guide.the-tour.continue-the-tour",
+       "name": "Continue the tour",
+       "kind": "row",
+       "status": "decided",
+       "data": "D.guide.svOn",
+       "part": "gt:resume",
+       "block": "M5a2",
+       "help": "On: a tour left before its end (Stop, the card closed, another place, the app left) is offered on the next visit too, as \"Continue the tour (step 5 of 13)\" beside \"Start again\", the mascot saying \"Where we were: ...\" first; a tour changed since starts again and says so once. Off: only a Stop in this visit is offered, back to its sentence.",
+       "field": "guide:tour.resume",
+       "cell": "none",
+       "default": true,
+       "options": [
+        {
+         "key": true,
+         "name": "On"
+        },
+        {
+         "key": false,
+         "name": "Off"
+        }
+       ]
+      },
+      {
+       "id": "guide.the-tour.forget-after",
+       "name": "Forget after",
+       "kind": "row",
+       "status": "decided",
+       "data": "D.guide.svForget",
+       "part": "gt:resume",
+       "block": "M5a2",
+       "help": "How long a place kept from an earlier visit is offered; older, the tour starts from its start.",
+       "field": "guide:tour.forget",
+       "cell": "none",
+       "default": "7",
+       "options": [
+        {
+         "key": "1",
+         "name": "1 day"
+        },
+        {
+         "key": "7",
+         "name": "7 days"
+        },
+        {
+         "key": "30",
+         "name": "30 days"
+        },
+        {
+         "key": "never",
+         "name": "Never"
+        }
+       ]
       },
       {
        "id": "guide.the-tour.the-star-menu",
@@ -15578,16 +15642,16 @@
  "counts": {
   "tabs": 10,
   "nodes": 101,
-  "rows": 731,
+  "rows": 733,
   "rowsAddedFromLog": 96,
-  "decided": 631,
+  "decided": 633,
   "unityOnly": 34,
   "later": 66,
   "itemLists": 16,
   "shown": {
    "built": 24,
-   "built (part)": 21,
-   "planned": 47,
+   "built (part)": 22,
+   "planned": 46,
    "later": 6,
    "LAB": 3
   },

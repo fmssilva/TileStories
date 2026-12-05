@@ -80,6 +80,11 @@ namespace TileStories.Data
         public string balloon_wall = "bead";
         public string balloon_tell = "caption";
         public string balloon_ask = "panel";
+
+        // Ways in > Continue the tour (row continue-the-tour): a tour left before its end is offered on the next visit too (within
+        // the visit a Stop is always offered); Forget after (row forget-after): 1 | 7 | 30 days | never
+        public bool resume = true;
+        public string forget = "7";
     }
 
     // 7.4 Azu's offers (guide.the-mascot-speaks-up.azu-s-offers) and the ambient offer's switch (6.0 Routes > The ambient offer)

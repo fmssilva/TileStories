@@ -66,6 +66,28 @@ namespace TileStories.Guide
         public int PartOffset => _at >= 0 && _at < _parts.Count ? _parts[_at].Offset : 0;
         public int PartCount => _parts.Count;
 
+        // The line's length in seconds at speed 1 over the parts here (the tour's seek across steps), and where the head is in it
+        public double Length
+        {
+            get
+            {
+                double s = 0;
+                foreach (var p in _parts) if (p.Ready) s += p.Length;
+                return s;
+            }
+        }
+
+        public double Elapsed
+        {
+            get
+            {
+                if (_at < 0 || _at >= _parts.Count) return Ended ? Length : 0;
+                double before = 0;
+                for (int j = 0; j < _at; j++) before += _parts[j].Length;
+                return before + (_started ? PartTime(_parts[_at]) : 0);
+            }
+        }
+
         // A word said (index in Words), the line said to its end, the "no voice" notice up or down, a seek (the head's new word)
         public event Action<int> Word;
         public event Action Finished;

@@ -356,10 +356,10 @@ namespace TileStories.Editor.Tests
             // Block templates are Editor presets the card never reads; a block made from one is a pois[].card edit, live like any
             // (LivePlayModeStoryEditorTests.FromATemplate_...)
             { "card_settings.block_templates", "Editor-only presets: no runtime reader (LivePlayModeStoryEditorTests)" },
-            // The guide: read when a tour step plays (TourStepVoice), never pushed into a running scene until the guide's block
-            // builds its Editor rows (TourStepVoiceSceneTests, VoicePackImporterTests)
-            { "pois[].tour", "the guide script: read when the step plays (TourStepVoiceSceneTests)" },
-            { "guide", "the guide's settings: read when a step plays (TourStepVoiceSceneTests)" },
+            // The guide: read when a tour step plays (GuideTourHost), never pushed into a running scene until the guide's block
+            // builds its Editor rows (GuideTourSceneTests, VoicePackImporterTests)
+            { "pois[].tour", "the guide script: read when the step plays (GuideTourSceneTests)" },
+            { "guide", "the guide's settings: read when a step plays (GuideTourSceneTests)" },
             // A place's Wall Life uses: the effect director reads them at each wall load and respawn (EffectDirectorSceneTests); no
             // Editor row writes them until 3.3.5's lists are built (M3h step 5), then their live push joins this matrix
             { "pois[].on_wall", "Wall Life uses: read by the effect director at load (EffectDirectorSceneTests); 3.3.5's rows not built yet" },

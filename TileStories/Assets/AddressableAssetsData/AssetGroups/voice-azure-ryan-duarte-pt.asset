@@ -15,8 +15,50 @@ MonoBehaviour:
   m_GroupName: voice-azure-ryan-duarte-pt
   m_GUID: ca099c2ca8da5de4398064ca6748d3b1
   m_SerializeEntries:
+  - m_GUID: 3d6bf3ab738587abd7196bbbab78e5e9
+    m_Address: azure-ryan-duarte/pt/13d3610d
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 421fa45fa103dbcdc882946c40328bb5
+    m_Address: azure-ryan-duarte/pt/6c06d714
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 44e54597456032de374c63a03ae26846
+    m_Address: azure-ryan-duarte/pt/47242c9f
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 500609dfa3271a384d369910fe58982f
+    m_Address: azure-ryan-duarte/pt/23402884
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 6004f5d3bda418a3491041bb0b35fefb
+    m_Address: azure-ryan-duarte/pt/7069bb28
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 6258f034a366554b1a56582e5c27befa
     m_Address: azure-ryan-duarte/pt/cf0a806a
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7c2cd39eece46747f4ed715b81f439e0
+    m_Address: azure-ryan-duarte/pt/90ec59fa
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8a926c0853ccd91cca4024dd1520ba77
+    m_Address: azure-ryan-duarte/pt/e819f7b2
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -27,14 +69,32 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: a9f0075749e9417db0d46dcf6529706d
+    m_Address: azure-ryan-duarte/pt/33bec394
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: cbae26be12e99e9910d5c9ff158925e6
     m_Address: azure-ryan-duarte/pt/manifest
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: ce7dd8e725a44da94b92aa8baa71b088
+    m_Address: azure-ryan-duarte/pt/06d5b33a
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: cfeeb5a99830e7b54c7a2ad320d09ab5
     m_Address: azure-ryan-duarte/pt/aa9c1f4e
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d90a0a64a2fb1af3d3a332ea5142a7ed
+    m_Address: azure-ryan-duarte/pt/7350cbda
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

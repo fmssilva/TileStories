@@ -12,16 +12,17 @@ using TileStories.Data;
 using TileStories.AppShell;
 using TileStories.Guide;
 using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Editor
 {
     // A wall's voice packs, made again from the Lab's rendered lines (Guide kit README section 3 "The voice"; _6.0 section 9: the packs
-    // stay out of git, regenerable from the words). For each wall: every line its written tours say (each step's cells, {name} filled)
-    // and the app's spoken words (Azu's welcome, AppShell's HelloVoice.Keys, per wall language)
+    // stay out of git, regenerable from the words). For each wall: every line the guide can say (AppSpokenLines: each domain's
+    // registered lines -- Guide's tours, recaps, intro sets and end lines; AppShell's Azu's welcome -- per wall language, {name} filled)
     // is keyed (VoiceLineKey), found in the guide's voice set in voicebench/out, and its clip copied to
     // Apps/<Wall>/Content/Voice/<set>/<lang>/<key>.mp3 beside that language's manifest.json (git-ignored); the Addressables group
-    // voice-<set>-<lang> then holds exactly those files, at <set>/<lang>/<key> and <set>/<lang>/manifest. A line the set never rendered
-    // is reported, not invented: no paid call is ever made here.
+    // voice-<set>-<lang> (made here, git-ignored too) then holds exactly those files, at <set>/<lang>/<key> and <set>/<lang>/manifest.
+    // A line the set never rendered is reported by its source, not invented: no paid call is ever made here.
     // Run by TileStories > Voice > Import voice packs and by DeviceBuild before every device build (a fresh clone has no packs).
     public static class VoicePackImporter
     {
@@ -29,14 +30,16 @@ namespace TileStories.Editor
         public const string ManifestFile = "manifest.json";
         public const string GroupPrefix = "voice-";
 
-        // What one import did
+        // What one import did: the lines put in the packs, the lines no set rendered ("<wall> <lang> <source>: \"words\"")
         public sealed class Report
         {
             public readonly List<string> Imported = new List<string>();
             public readonly List<string> Missing = new List<string>();
 
+            // One line: the count in the packs, and the lines not rendered counted by source
             public override string ToString() =>
-                "[Voice] " + Imported.Count + " line(s) in the packs" + (Missing.Count > 0 ? "; not rendered: " + string.Join(" | ", Missing) : "");
+                "[Voice] " + Imported.Count + " line(s) in the packs" + (Missing.Count == 0 ? "" : "; not rendered: " + string.Join(", ",
+                    Missing.GroupBy(m => m.Split(':')[0]).Select(g => g.Key + " " + g.Count())));
         }
 
         [MenuItem("TileStories/Voice/Import voice packs")]
@@ -53,36 +56,17 @@ namespace TileStories.Editor
             return report;
         }
 
-        // The lines one wall says, by language: its written tours' and the app's spoken words, (key, text) with the mascot's name filled in
-        public static Dictionary<string, List<(string Key, string Text)>> LinesOf(WallConfigData config, WordTable framework)
+        // The lines one wall says, by language: every registered line (AppSpokenLines) in the wall's languages, with its source
+        public static Dictionary<string, List<SpokenLine>> LinesOf(WallConfigData config, WordTable framework)
         {
-            var byLang = new Dictionary<string, List<(string, string)>>();
-            var words = (framework ?? AppWordsHost.Framework).WithWall(config.card_settings.strings);
-            foreach (var place in config.pois ?? new List<POIData>())
-                foreach (var step in place?.tour?.steps ?? new List<GuideStep>())
-                    foreach (var cell in step?.text ?? new List<ScopeCell>())
-                    {
-                        if (cell == null || string.IsNullOrWhiteSpace(cell.value)) continue;
-                        string[] scope = cell.key.Split('|');
-                        string lang = scope[0];
-                        string name = words.Get(CardStrings.Keys.MascotCalled, lang, scope.Length > 1 ? scope[1] : "");
-                        string text = cell.value.Replace(TourLineRule.NameSlot, name).Trim();
-                        if (!byLang.TryGetValue(lang, out var list)) byLang[lang] = list = new List<(string, string)>();
-                        string key = VoiceLineKey.Key(lang, text, step.recipe);
-                        if (!list.Any(l => l.Item1 == key)) list.Add((key, text));
-                    }
-            // - the app's spoken words (Azu's welcome, HelloVoice.Keys) in every wall language: the wall's own line over the framework's
-            foreach (var language in config.langs?.list ?? new List<WallLanguage>())
-                foreach (string wordKey in HelloVoice.Keys)
-                {
-                    string lang = language.code;
-                    string text = words.Get(wordKey, lang, "").Replace(TourLineRule.NameSlot, words.Get(CardStrings.Keys.MascotCalled, lang, "")).Trim();
-                    if (text.Length == 0) continue;
-                    if (!byLang.TryGetValue(lang, out var list)) byLang[lang] = list = new List<(string, string)>();
-                    string key = VoiceLineKey.Key(lang, text);
-                    if (!list.Any(l => l.Item1 == key)) list.Add((key, text));
-                }
-            return byLang;
+            var context = new SpokenLineContext
+            {
+                Config = config,
+                Words = (framework ?? AppWordsHost.Framework).WithWall(config.card_settings.strings),
+                Langs = WallLanguageRule.Codes(config.langs),
+                Audiences = new ProfilesDefinition().audiences.Select(a => a.id).ToList(),
+            };
+            return AppSpokenLines.Build().Collect(context).GroupBy(l => l.Lang).ToDictionary(g => g.Key, g => g.ToList());
         }
 
         private static void Import(string wallFolder, List<VoicebenchSets.Set> sets, Report report)
@@ -95,7 +79,7 @@ namespace TileStories.Editor
             if (lines.Count == 0) return;
             if (set == null)
             {
-                report.Missing.Add(Path.GetFileName(wallFolder) + ": no voice set " + setId + " in voicebench");
+                report.Missing.Add("set: " + Path.GetFileName(wallFolder) + " has no voice set " + setId + " in voicebench");
                 return;
             }
 
@@ -106,11 +90,12 @@ namespace TileStories.Editor
                 Directory.CreateDirectory(folder);
                 var entries = new List<VoiceLineEntry>();
                 var files = new List<(string, string)>();
-                foreach (var (key, text) in lang.Value)
+                foreach (var line in lang.Value)
                 {
+                    string key = line.Key;
                     if (!set.Files.TryGetValue(key, out var file) || file.Lang != lang.Key)
                     {
-                        report.Missing.Add(Path.GetFileName(wallFolder) + " " + lang.Key + " \"" + text + "\"");
+                        report.Missing.Add(line.Source + ": " + Path.GetFileName(wallFolder) + " " + lang.Key + " \"" + line.Text + "\"");
                         continue;
                     }
                     string clip = folder + "/" + key + Path.GetExtension(file.Src);

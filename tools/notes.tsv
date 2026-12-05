@@ -770,3 +770,5 @@ TileStories/Assets/Apps/LivingRoom/Data/geo.json	the wall's georeference (WallGe
 TileStories/Assets/Framework/Guide/Runtime/Records	the guide's rule records (voice plan, sources, device facts)
 TileStories/Assets/Framework/Guide/Runtime/Rules	pure rules: Guide (Rules/<Feature>/, 10 S1.4)
 TileStories/Assets/Framework/Services/Editor/Secrets	the Editor's local keys file reader (Play Mode only, never in a build)
+TileStories/Assets/Framework/Guide/Runtime/Tour	the tour: its runner and its host on the session, the caption in Screen/
+TileStories/Assets/Framework/Guide/Runtime/Voice	the guide's one voice: the service, its player, the live voice, the packs, the spoken lines

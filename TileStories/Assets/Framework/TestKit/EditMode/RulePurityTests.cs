@@ -82,7 +82,7 @@ namespace TileStories.Editor.Tests
             var found = Scan(FrameworkPaths.Framework, RuntimeFolders());
             Assert.Greater(found.Rules, 140, "the scan read every file of the Rules/ folders and the rule-named files elsewhere");
             foreach (string example in new[] { "Card/Runtime/Rules/Sheet/SheetStopRule.cs", "Wall/Runtime/Rules/MarkerOverlapResolver.cs",
-                         "Guide/Runtime/Tour/TourLineRule.cs",
+                         "Guide/Runtime/Rules/Tour/TourPlanRule.cs",
                          // - the Wall kit's rules not named *Rule (WallUnits, WallLifeDirector; OnTapDecl lives in OnTapComposeRule) and its records
                          "Wall/Runtime/Rules/Units/WallUnits.cs", "Wall/Runtime/Rules/WallLife/WallLifeDirector.cs",
                          "Wall/Runtime/Rules/OnTap/OnTapComposeRule.cs", "Wall/Runtime/Records/OnTapComposeRecords.cs" })

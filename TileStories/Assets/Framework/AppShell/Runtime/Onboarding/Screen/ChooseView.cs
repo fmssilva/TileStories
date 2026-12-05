@@ -221,7 +221,7 @@ namespace TileStories.AppShell
                 kv.Value.Head.Words = AppWords.Get(HeadWord(q));
                 // - the language's note names the guide ("{name} speaks it too")
                 if (kv.Value.Note != null)
-                    kv.Value.Note.Words = q == OnboardingQuestions.Lang ? AppWords.Get("onb_lang_l").Replace(TourLineRule.NameSlot, AppWords.Get("mascot_called")) : AppWords.Get("onb_aud_note");
+                    kv.Value.Note.Words = q == OnboardingQuestions.Lang ? AppWords.Get("onb_lang_l").Replace(TourPlanRule.NameSlot, AppWords.Get("mascot_called")) : AppWords.Get("onb_aud_note");
             }
             Label(OnboardingQuestions.Style, _options.Styles, s => "style_" + s, s => "onb_style_" + s, now.Style);
             Label(OnboardingQuestions.Audience, _options.Audiences, a => "aud_" + a, a => "aud_" + a + "_line", now.Audience);

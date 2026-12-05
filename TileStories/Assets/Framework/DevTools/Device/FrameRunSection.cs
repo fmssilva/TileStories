@@ -154,9 +154,9 @@ namespace TileStories.DevTools
             }
             else if (scene == FrameRunRule.Tour)
             {
-                var voice = UnityEngine.Object.FindAnyObjectByType<TourStepVoice>();
-                if (voice == null) return "this scene has no tour step";
-                voice.PlayFirstStep();
+                var host = UnityEngine.Object.FindAnyObjectByType<GuideTourHost>();
+                if (host == null) return "this scene has no tour host";
+                host.StartTour();
             }
             return null;
         }

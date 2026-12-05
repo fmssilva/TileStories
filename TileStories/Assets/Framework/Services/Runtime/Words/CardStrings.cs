@@ -278,7 +278,7 @@ namespace TileStories.Services
             public const string TimeDone = "time_done";
             public const string TimeChip = "time_chip";
             public const string TimeChipBack = "time_chip_back";
-            // - the guide: the mascot's name, said in its lines where they write {name} (Guide, TourLineRule)
+            // - the guide: the mascot's name, said in its lines where they write {name} (Guide, TourPlanRule)
             public const string MascotCalled = "mascot_called";
 
             public static readonly IReadOnlyList<string> All = new[]

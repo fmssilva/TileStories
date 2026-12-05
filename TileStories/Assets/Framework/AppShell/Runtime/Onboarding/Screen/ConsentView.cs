@@ -159,7 +159,7 @@ namespace TileStories.AppShell
         }
 
         // A word with the guide's name filled
-        private static string Named(string key) => AppWords.Get(key).Replace(TourLineRule.NameSlot, AppWords.Get("mascot_called"));
+        private static string Named(string key) => AppWords.Get(key).Replace(TourPlanRule.NameSlot, AppWords.Get("mascot_called"));
 
         // One line: its mark on a disc, its words (the guide's name filled)
         private static VisualElement Line(string key, string icon)
