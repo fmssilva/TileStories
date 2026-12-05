@@ -306,7 +306,7 @@ on("selfTestWords.before",function(){if(LAB.wall==="lisbon")setWall("ribeira")})
 /* ----- Marker Config › 2.5 In the world (round V7f2, the V9 study): the world's classes first (world/world.js D.wall.world), each an
    accordion whose collapsed line is the table's row (Turn · Size · Gives way to · Under controls), then Orientation · LOD · Zoom ·
    Displacement as they are. A piece declares its class in code; no per-piece field. Unity: WorldDocument (world.json), WorldClassEntry ----- */
-COMP["g:world"]=["Marker Config","In the world"];
+COMP["g:world"]=["Marker Config","The world's classes"];
 var WR_TURN_MODES=[["cap","Toward the camera, up to a cap"],["face","Faces the camera"],["up","Faces the camera, up = the world's"],["plane","Lies on the wall"],["inherit","As its marker"]];
 /* a class's row as one line (its foldout's title): its turn, its size, who it gives way to, under an open control */
 function wrWorldSum(k){var r=D.wall.world[k],t=r.turn,z=r.size,u=function(v,un){return v==null?"":v+(un==="%"?" %":" px")};
@@ -314,7 +314,7 @@ function wrWorldSum(k){var r=D.wall.world[k],t=r.turn,z=r.size,u=function(v,un){
     size=(k==="marker"?"cm per level":k==="label"?"the marker's ratio":k==="patch"?"exact cm on the tiles":z.cm+" cm")+(z.min!=null||z.max!=null?" · "+(z.min!=null?u(z.min,z.min_u):"")+(z.max!=null?"–"+u(z.max,z.max_u):"")+" on the screen":"");
   return turn+" · "+size+" · gives way to "+worldGivesWayTo(k)+" · "+(r.hide==="hide"?"hides under controls":r.hide==="fade"?"fades under controls":"stays under controls")}
 var WR_SIZE_RANGE={panel:{cm:[20,120,5],min:[10,60,5],max:[30,90,5]},azu:{cm:[5,40,1],min:[44,120,4],max:[64,160,4]},marker:{min:[44,96,2]},line:{cm:[0.1,2,0.1],min:[1,6,0.5]}};
-edPart("g:world",function(){return fo("g:world",'In the world <span class="sub">· every piece on the wall by its class: how it turns, its size, who gives way, under an open control</span>',null,function(){
+edPart("g:world",function(){return fo("g:world",'The world\'s classes <span class="sub">· every piece on the wall by its class: how it turns, its size, who gives way, under an open control</span>',null,function(){
   return WORLD_CLASSES.map(function(c){var k=c.key,b="D.wall.world."+k,r=D.wall.world[k],R=WR_SIZE_RANGE[k]||{},z=r.size;
     return fo("gw:"+k,esc(c.name)+' <span class="sub">· '+esc(wrWorldSum(k))+'</span>',null,function(){
       return rowRo("Who declares it",c.who+" (in code)","Each piece declares its class in code and reads this row; no piece has a value of its own (modes, not per-piece overrides).")+

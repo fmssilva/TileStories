@@ -72,6 +72,6 @@ componentDef("nextUp",{name:"Next up",family:"card",cls:"ts-nextup",home:{node:"
   options:[],
   props:[["next","the next section and block, its place on the card (left out under Pages)"],["end","at the card's end: the end's words, no button"]],
   // p: {eyebrow, title, line, button:{label, attrs}} | {end}
-  html:function(p){return'<div class="'+compCls("nextUp",[p.end?"end":""])+'">'+(p.end?'<b class="ts-nextup__title">'+esc(p.end)+'</b>':
+  html:function(p){var end=p.end!=null;/* an end word empty in this language (TXT's "") is still the end: no button */return'<div class="'+compCls("nextUp",[end?"end":""])+'">'+(end?'<b class="ts-nextup__title">'+esc(p.end)+'</b>':
     '<div class="ts-nextup__text"><small>'+esc(p.eyebrow)+'</small><b class="ts-nextup__title">'+esc(p.title)+'</b>'+(p.line?'<span>'+esc(p.line)+'</span>':"")+'</div>'+compHtml("button",{label:p.button.label,kind:"outline",size:"s",act:p.button.act}))+'</div>'},
   kit:function(){return kitRow("At a section's end; at the card's end",compHtml("nextUp",{eyebrow:L(KIT_CARD.upNext),title:L(KIT_CARD.where),line:L(KIT_CARD.pos),button:{label:L(KIT_CARD.next)+" ›"}})+compHtml("nextUp",{end:L(KIT_CARD.end)}),"col")}});

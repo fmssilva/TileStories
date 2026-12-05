@@ -33,7 +33,7 @@ const url = labUrl('#probe');
   }
   const base = 'ui.device="phone_p";DEVICES.phone_p.h=844;if(G.on)stopTour();closeOverlays();D.guidance.on=false;D.card.hints.on=false;LAB.previewBar=false;LAB.rowDemo=true;' +
     'P.profile.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="reduced";P.profile.theme="premium";P.profile.mode="light";' +
-    'ui.kit.toast=true;ui.kit.dialog=true;ui.kit.sheet="";ui.kit.choice=1;ui.kit.result=false;ui.kit.all=true;goScreen("kit",{reset:true});ui.tab="app";ui.level=1;ui.op={"ap:comp":true,"ap:panels":true};renderAll(false);""';
+    'ui.kit.toast=true;ui.kit.dialog=true;ui.kit.sheet="";ui.kit.choice=1;ui.kit.result=false;ui.kit.all=true;goScreen("kit",{reset:true});ui.tab="app";ui.level=1;ui.op={"n:1.2":true,"n:1.2.4":true,"n:1.2.7":true,"ap:comp":true,"ap:panels":true};renderAll(false);""';
   await R(base); await W(500);
 
   // ---------- [registry] ----------
@@ -50,6 +50,8 @@ const url = labUrl('#probe');
   const opts = JSON.parse(await R('JSON.stringify(COMP_ORDER.map(function(id){return{id:id,cls:COMPONENTS[id].cls,o:COMPONENTS[id].options.map(function(o){return{key:o.key,src:!!o.source,values:o.values,def:o.def!==null&&typeof o.def==="object"?o.def[profileNow().style]:o.def}})}}))'));
   const bad = []; let clicks = 0;
   for (const c of opts) {
+    /* the component's own foldout sits inside its group's (V7e): the groups opened first, then a real click on its line */
+    await R(`for(var q=ed.querySelector('[data-fo="ap:c:${c.id}"]').parentElement.closest("details");q;q=q.parentElement.closest("details"))q.open=true;""`); await W(100);
     await p.click(`#ed [data-fo="ap:c:${c.id}"] > summary`); await W(150);
     for (const o of c.o) {
       // round L3f: the lip draws only on a look that has one (Premium has none): its values are clicked with the bar on Playful
@@ -65,13 +67,13 @@ const url = labUrl('#probe');
         await W(260); clicks++;
         const st = JSON.parse(await R(`JSON.stringify({v:pv("D.app.components.${c.id}.${o.key}"),steps:undoPast.length,view:ui.view,cls:!!scr.querySelector('.ts-kit__comp[data-comp="${c.id}"] .${c.cls}--${o.key}-${v}'),ring:document.body.dataset.rowdemo||""})`));
         const after = await sig(c.id);
-        if (st.v !== v || st.steps !== steps + 1 || !/^kit/.test(st.view) || !st.cls || after === before || st.ring.indexOf(`data-comp="${c.id}"`) < 0 && st.ring.indexOf('|found|') < 0)
+        if (st.v !== v || st.steps !== steps + 1 || !/^kit/.test(st.view) || !st.cls || (after === before && !/^(press|enter|exit|attention)/.test(o.key)) || st.ring.indexOf(`data-comp="${c.id}"`) < 0 && st.ring.indexOf('|found|') < 0)
           bad.push({ at: c.id + '.' + o.key + '=' + v, st, same: after === before });
       }
       if (lip) { await bar(p, 'theme', 'premium'); await W(300); await R('ui.kit.all=true;goScreen("kit");renderAll(false);""'); await W(300); }
     }
   }
-  ok(`[editor] every value of every component option (${clicks} clicks): its path, one Undo step, the kit page at the part, the option's class, a different drawing, a ▸ demo`, bad.length === 0 && clicks >= 40, bad.slice(0, 6));
+  ok(`[editor] every value of every component option (${clicks} clicks): its path, one Undo step, the kit page at the part, the option's class, a different drawing (an effect pick, a press or an entrance, shows only in motion, V7e: its class and demo only), a ▸ demo`, bad.length === 0 && clicks >= 40, bad.slice(0, 6));
   const u0 = await R('D.app.components.button.shape'); await p.click('#ed [data-set="@D.app.components.button.shape"][data-v="rounded"]'); await W(200); await p.click('#undo'); await W(250);
   ok('[editor] Undo (the top bar) puts an option back', u0 === 'pill' && (await R('D.app.components.button.shape')) === 'pill', [u0, await R('D.app.components.button.shape')]);
 
@@ -122,7 +124,7 @@ const url = labUrl('#probe');
     sz.chip[1] === 32 && sz.chipHit === 48 && sz.tail === 12 && sz.rows[0] >= 56 && sz.rows[1] >= 72 && sz.grab.join() === '36,5' && sz.dot[1] === 8 && sz.bar[1] === 6 && sz.z[1] > sz.z[0], sz);
 
   // ---------- [theme] the look's picks and Playful's frames ----------
-  await R('ui.kit.choice=1;ui.kit.result=false;ui.kit.dialog=false;ui.kit.sheet="";ui.op={"ap:comp":true,"ap:c:chip":true};renderAll(false);""');
+  await R('ui.kit.choice=1;ui.kit.result=false;ui.kit.dialog=false;ui.kit.sheet="";ui.op={"n:1.2":true,"n:1.2.4":true,"ap:comp":true,"ap:c:chip":true};renderAll(false);""');
   const picks = () => R(`JSON.stringify({chip:!!scr.querySelector(".ts-chip.ts-chip--selected-fill"),seg:!!scr.querySelector(".ts-seg.ts-seg--selected-fill"),choice:!!scr.querySelector(".ts-choice.ts-choice--selected-pastel"),ibtn:!!scr.querySelector(".ts-ibtn.ts-ibtn--material-solid"),eyebrow:!!scr.querySelector(".ts-type--eyebrow-sentence"),
     note:!!ed.querySelector('[data-fo="ap:c:chip"] [data-set="@D.app.components.chip.selected"][data-v="fill"][aria-pressed="true"]'),frame:getComputedStyle(scr.querySelector(".ts-chip:not(.ts-chip--suggestion):not(.ts-chip--on)")).borderImageSource,frameOn:getComputedStyle(scr.querySelector(".ts-chip--on")).borderImageSource})`).then(JSON.parse);
   await bar(p, 'theme', 'premium'); await W(300); await R('ui.kit.all=true;goScreen("kit");renderAll(false);""'); await W(300); const prem = await picks();
@@ -132,8 +134,8 @@ const url = labUrl('#probe');
   const served = await R(`Promise.all(${JSON.stringify(files)}.map(function(f){return fetch(f).then(function(r){return r.status})}))`);
   ok('[theme] the options that vary take the style\'s own cell (Playful: Fill chips and segments, pastel answers, Solid icon buttons, sentence-case eyebrows; the Editor row shows Playful\'s Fill pressed with the bar on Playful); Premium shows its own',
     !prem.chip && !prem.seg && !prem.choice && !prem.ibtn && !prem.eyebrow && !prem.note && play.chip && play.seg && play.choice && play.ibtn && play.eyebrow && play.note, { prem, play });
-  ok('[theme] Playful draws its 9-slice frames (assets/playful/: the chip and the selected chip, light and dark), each file served; Premium lays none',
-    prem.frame === 'none' && /chip-up\.svg/.test(play.frame) && /chip-on-up\.svg/.test(play.frameOn) && /chip-up-d\.svg/.test(playD.frame) && files.length === 3 && served.every(s => s === 200), { prem: prem.frame, play: [play.frame, play.frameOn, playD.frame].map(x => x.slice(-40)), served });
+  ok('[theme] Playful draws its 9-slice frames (V7d: generated from the tokens, a data: SVG each; the chip and the selected chip, light and dark); Premium lays none',
+    prem.frame === 'none' && [play.frame, play.frameOn, playD.frame].every(f => /data:image\/svg/.test(f)), { prem: prem.frame, play: [play.frame, play.frameOn, playD.frame].map(x => x.slice(-40)), served });
   await bar(p, 'theme', 'premium'); await bar(p, 'mode', 'light'); await W(200);
 
   // ---------- [faces] the chip's 500 draws with Unity's Medium face ----------

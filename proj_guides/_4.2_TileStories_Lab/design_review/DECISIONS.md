@@ -297,3 +297,4 @@ Regras de leitura
 - Linha do tablet: chips e nomes de modelos que ela cruza escondem-se; nomes da parede afastam-se dela (a escada) — V7d3 (rec.)
 - Aresta do tablet Premium: 1 px de vidro denso + aro + luz no topo + sombra (≤ 3 px visíveis, sem margem branca) — V7d3 (Dev V7f2)
 - Linha de história contada no tablet: fica como substituto do Lab sob o bloco História; no Unity o toque abre a página da história — V7d3 (Dev V7f2)
+- Aurora = só uma opção do material Vidro; Balões escuro fica opaco, sem Aurora (resposta à pergunta da V7d3) — Architect (05 dez, V7g0)

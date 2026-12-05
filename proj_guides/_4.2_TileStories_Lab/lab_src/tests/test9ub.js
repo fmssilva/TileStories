@@ -35,7 +35,7 @@ const url = labUrl('#probe');
   const keep5 = async (id) => { await R('ui.view="main";ui.stop="full";renderPhone(false);scr.scrollTop=0;""'); await heroStart(); await jump(id || 'a:t_gal'); await R('stopTour();""'); };
   await keep5(); await visit();
   const day = n => R(`(function(){var d=new Date(Date.now()+${n}*864e5);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")})()`);
-  const setDay = async n => { const v = await day(n); await R('ui.tab="guide";ui.op={};ui.op.gt0=true;ui.level=3;renderEditor();""'); const inp = p.locator('input.gdtoday'); await inp.scrollIntoViewIfNeeded(); await inp.fill(v); await inp.dispatchEvent('change'); await W(200); };
+  const setDay = async n => { const v = await day(n); await R('LAB.previewBar=true;LAB.pvOpen=true;pvPaint();""'); const inp = p.locator('#ptool [data-pttoday]'); await inp.fill(v); await inp.dispatchEvent('change'); await W(200); await R('LAB.previewBar=false;pvPaint();""'); };
   const forget = async v => { await R('ui.tab="guide";ui.op={};ui.op.gt1=true;ui.op["gt:ways"]=true;ui.op.s7resume=true;ui.level=3;renderEditor();""'); const s = p.locator('select[data-sel="@D.guide.svForget"]'); await s.scrollIntoViewIfNeeded(); await s.selectOption(v); await W(200); };
   const offered = () => R('ui.view="main";ui.stop="full";renderPhone(false);!!scr.querySelector(".hero .gcont")');
   await setDay(6); const e6 = await offered(); await setDay(8); const e8 = await offered();

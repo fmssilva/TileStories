@@ -8,7 +8,7 @@
 //   question and the bubbles are read by tests/test10t's scan; P3.4 adds them here with the dock as a composite);
 // [follows] each part's colours change between light and dark (Premium and Playful) and between Premium and Playful (light and dark): the
 //   look and the mode reach it through the tokens;
-// [glass] (call 15 C10) Playful draws its own solid ground (cream, opaque in light since V7d; navy in dark) on Paper glass's Mini, with no
+// [glass] (call 15 C10) Playful draws its own solid ground (cream, opaque in light since V7d; opaque deep navy #262E6B in dark since V7d2) on Paper glass's Mini, with no
 //   blur (Unity never blurs behind a panel, V6). The Premium half (the Glass knob's Solid) retired with the knob (V7a).
 // MUTATE=1: the dock's Ink glass paints a literal near-black, the glass solid option lays its old tint again: [reach] and
 //   [glass] turn red.
@@ -88,8 +88,8 @@ const url = labUrl('#probe');
   const paperMini = 'D.guide.look="paper";if(G.on)stopTour();startTour({id:"g2"});ui.dockH="mini";renderGuide();""';
   await bar(p, 'theme', 'playful'); await bar(p, 'mode', 'light'); await R(paperMini); await W(500); const plL = await glassOf();
   await bar(p, 'mode', 'dark'); await R(paperMini); await W(500); const plD = await glassOf();
-  ok('[glass] C10: Playful shows its own solid ground on Paper glass\'s Mini (cream #FFF8EC opaque in light since V7d, navy #182050 at 97 % in dark), with no blur',
-    plL.bg === await want('#FFF8EC') && plD.bg === await want('#182050@0.97') && /blur\(0px\)/.test(plL.blur) && /blur\(0px\)/.test(plD.blur), { plL, plD });
+  ok('[glass] C10: Playful shows its own solid ground on Paper glass\'s Mini (cream #FFF8EC opaque in light since V7d, opaque deep navy #262E6B in dark since V7d2: Balloons dark is opaque), with no blur',
+    plL.bg === await want('#FFF8EC') && plD.bg === await want('#262E6B') && [plL.blur, plD.blur].every(b => !b || b === 'none' || /blur\(0px\)/.test(b)), { plL, plD });
   await bar(p, 'theme', 'premium'); await bar(p, 'mode', 'light'); await R(base);
   ok('no page error', errs.length === 0, errs.slice(0, 3));
   console.log('TIME ' + Math.round((Date.now() - T0) / 1000) + ' s');

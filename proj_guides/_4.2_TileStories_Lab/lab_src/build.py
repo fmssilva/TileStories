@@ -200,6 +200,10 @@ def build():
     named = sorted(set(ASSET_REF.findall(js + css)))
     missing = [a for a in named if not os.path.isfile(os.path.join(D, a))]
     assert not missing, 'the page names files that assets/ lacks: ' + ', '.join(missing)
+    # the page carries no full-line comment, indentation or trailing space (tools/trim_page.js proves the tokens are the same): the page's size cap counts them
+    r = subprocess.run(['node', os.path.join(D, 'tools', 'trim_page.js')], input=js.encode('utf-8'), capture_output=True)
+    assert r.returncode == 0, 'tools/trim_page.js: ' + r.stderr.decode('utf-8', 'replace')
+    js = r.stdout.decode('utf-8')
     html = rd('src', 'page', 'head.html') + '<style>' + css + '</style>\n' + rd('src', 'page', 'page.html') + '\n<script>\n' + js + '\n</script>\n'
     io.open(os.path.join(D, 'tilestories-lab.html'), 'w', encoding='utf-8').write(html)
     size = sum(os.path.getsize(os.path.join(D, a)) for a in named)

@@ -69,7 +69,6 @@
  },
  "src/guide/panel-look.css": {
   "@keyframes untagged": 1,
-  "backdrop-filter (camera glass only)": 1,
   "gradient untagged": 1,
   "inherit": 1,
   "soft box-shadow untagged": 2

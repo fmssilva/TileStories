@@ -79,7 +79,7 @@ function literals(text) {
     'D.app.motion.reduced="fade";D.guide.voice.set="device";D.guide.panel="dock";D.guide.mascot=true;D.guide.look="ink";D.guide.tourWords="prompter";' +
     'pointOpen("painting");ui.device="phone_p";DEVICES.phone_p.h=844;goScreen("main",{stop:"full",reset:true});emit("profileChanged","motion");renderAll(false);""';
   const pf = async (k, v) => { await bar(p, k, v) };
-  await R(reset); await pf('style', 'premium'); await pf('mode', 'light'); await pf('text', 'm');
+  await R(reset); await pf('theme', 'premium'); await pf('mode', 'light'); await pf('text', 'm');
   if (M) {
     await R('var __m=document.createElement("style");__m.id="__mut";__m.textContent="#ph .gdbub.gd-in{animation-duration:.25s!important}:where(.ts-app) button:focus-visible{outline-color:#6FA8FF!important}#ph .gdbeat.ts-bubble{padding:18px 18px 16px;gap:12px}";document.head.appendChild(__m);' +
       'D.theme.shared.durations.filter(function(t){return t.name==="--ts-duration-long"})[0].value="1.3s";applyTokens();' +

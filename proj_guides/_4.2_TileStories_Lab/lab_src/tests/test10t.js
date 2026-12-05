@@ -11,10 +11,10 @@
 //   word inks, a word's tail share), and every --ts-* it reads exists in the table (core/theme.js) or is a font token;
 // [darks] (DESIGN_REVIEW I12, call 10) no visitor file keeps B's old dark grounds (#0F1012, #221D45, #141312, #1C1A21, #16181C, #26232B,
 //   #1F1D1A, #1C1B19, #2C2834) outside the LAB ONLY regions (the phone's bezel is one: base.css's .ph);
-// [glass] (call 15 C10) the guide's glass panels blur by --ts-app-glass-blur (Glass Solid sets it to 0) and are tagged for Unity's
-//   camera-blur shader; no fixed blur radius is left.
+// [glass] (V7d2, Glass one density at 82 % without blur: Unity never blurs behind a panel) no guide file draws a backdrop blur; the
+//   glass is a density, never a radius.
 // MUTATE=1: a palette variable declared back in the dock, a literal in the teleprompter, an unknown --ts- name in the ✦'s CSS, B's old
-//   #1C1A21 in the beats, a fixed blur in the panels: every check turns red.
+//   #1C1A21 in the beats, a blur planted in the panels: every check turns red.
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const SRC = path.join(__dirname, '..', 'src');
 let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
@@ -31,8 +31,8 @@ if (process.env.MUTATE) {
   text['guide/teleprompter.css'] = text['guide/teleprompter.css'].replace('color:var(--ts-ink)}', 'color:#F4F1EA}');
   text['world/guide-button.css'] = text['world/guide-button.css'].replace('var(--ts-accent)', 'var(--ts-accent-gold)');
   text['guidance/present.css'] = text['guidance/present.css'].replace('.gdbeat p{margin:0}', '.gdbeat p{margin:0;background:#1C1A21}');
-  text['guide/panel-look.css'] = text['guide/panel-look.css'].split('blur(calc(var(--ts-app-glass-blur) * 1px))').join('blur(22px)');
-  console.log('MUTATION: --ink declared in the dock, a literal in the teleprompter, --ts-accent-gold in the ✦, #1C1A21 in the beats, a fixed blur in the panels');
+  text['guide/panel-look.css'] += '.gdock{backdrop-filter:blur(22px)}';
+  console.log('MUTATION: --ink declared in the dock, a literal in the teleprompter, --ts-accent-gold in the ✦, #1C1A21 in the beats, a blur planted in the panels');
 }
 const COL = /(?<![&\w])#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![\w-])|\b(?:rgba?|hsla?)\(/g;
 // one CSS rule (or one JS line) per item, with the selector, so a LAB part is named by its selector
@@ -67,11 +67,15 @@ cx.FIELDS = {}; vm.createContext(cx); vm.runInContext(fs.readFileSync(path.join(
 const known = new Set(['--ts-font-body', '--ts-font-display', '--ts-font-body-halo', '--ts-font-display-halo', '--ts-text-step']);
 const walk = set => cx.THEME_KINDS.forEach(k => (set && set[k] || []).forEach(t => known.add(t.name)));
 walk(cx.D.theme.shared); walk(cx.D.theme.card); cx.D.theme.modes.forEach(m => walk(m.tokens)); cx.D.theme.knobs.forEach(o => { walk(o.shared); (o.modes || []).forEach(m => walk(m.tokens)) });
+// the format table's own tokens (core/theme.js D.theme.formats: --ts-fmt-type, the column, the bar's width ...)
+cx.D.theme.formats.forEach(f => walk(f.tokens));
 // the named non-colour slots a guide file may read: fonts, the dock's and the strip's positions and sizes, the highlighter's word inks
 // (each set to a --ts-* ink), a word's tail share, the band's measured ground, the spotlight's authored dim, the card's family wash,
 // and the Editor's own colours its LAB ONLY tables read (--u-*: the dim words, the edges, the buttons, and since merge P3.5b6 the ⚠ of
-// a made step kept whole over the limit, call 42 b), and the reach of Less's hit area (--less-u, -r, -d: lengths gdLessAt measures)
-const SLOTS = ['body', 'display', 'mono', 'gd-bt-top', 'ga-top', 'tlh', 'tlb', 'tlpl', 'tlpr', 'tly', 'hlun', 'hlink', 't', 'gbband', 'scrim', 'famtint', 'u-dim', 'u-edge', 'u-btn', 'u-warn', 'i', 'less-u', 'less-r', 'less-d'];
+// a made step kept whole over the limit, call 42 b), and the reach of Less's hit area (--less-u, -r, -d: lengths gdLessAt measures), and --x (a share the page sets inline: the compare wipe's, a tip tag's place; a length, never a colour)
+const SLOTS = ['body', 'display', 'mono', 'gd-bt-top', 'ga-top', 'tlh', 'tlb', 'tlpl', 'tlpr', 'tly', 'hlun', 'hlink', 't', 'gbband', 'scrim', 'famtint', 'u-dim', 'u-edge', 'u-btn', 'u-warn', 'i', 'less-u', 'less-r', 'less-d', 'x'];
+// the --ts-* lengths the screen's own code writes on the phone (not the theme's): the device's safe-area insets (screen/device.js) and the guide panel's measured height (world/guide-button.js gbPanelPlace)
+['--ts-safe-top', '--ts-safe-right', '--ts-safe-bottom', '--ts-safe-left', '--ts-guide-panel-h'].forEach(n => known.add(n));
 const unknown = [], other = [];
 FILES.forEach(f => (text[f].match(/var\(--([\w-]+)/g) || []).forEach(m => { const n = '--' + m.slice(6); if (/^--ts-/.test(n)) { if (!known.has(n)) unknown.push(f + ' ' + n) } else if (!SLOTS.includes(n.slice(2))) other.push(f + ' ' + n) }));
 ok('[roles] every --ts-* a guide file reads is in the table (or a font token)', unknown.length === 0, [...new Set(unknown)].slice(0, 6));
@@ -86,9 +90,8 @@ visitor.forEach(f => { const s = text[f] || fs.readFileSync(path.join(SRC, f), '
 ok(`[darks] no visitor file (${visitor.length}) keeps B's old dark grounds (I12: the dark is call 10's, on the tokens) outside its LAB ONLY regions`, darks.length === 0, darks.slice(0, 6));
 
 // ---------- [glass] ----------
-const glassRules = []; let fixed = [];
-FILES.filter(f => f.endsWith('.css')).forEach(f => text[f].split('}').forEach(r => { if (/backdrop-filter\s*:\s*blur/.test(r)) { glassRules.push(f + ' ' + r.trim().slice(0, 40)); if (!/blur\(calc\(var\(--ts-app-glass-blur\)/.test(r) || !/unity: camera-glass/.test(r) && !/unity: camera-glass/.test(text[f])) fixed.push(f + ': ' + r.trim().slice(0, 80)) } }));
-// (merge P3.4a2: the Stop toast's and Ask about the view's glass are the Message's and the Panel's now, in components/*.css: 4 rules here)
-ok(`[glass] every blur in the guide (${glassRules.length} rules) is the app glass's (--ts-app-glass-blur: Glass Solid makes it 0) and tagged for Unity's camera-blur shader`, glassRules.length >= 4 && fixed.length === 0, fixed.slice(0, 4));
+const glassRules = [];
+FILES.filter(f => f.endsWith('.css')).forEach(f => text[f].split('}').forEach(r => { if (/backdrop-filter\s*:\s*blur/.test(r)) glassRules.push(f + ': ' + r.trim().slice(0, 80)) }));
+ok('[glass] no guide file draws a backdrop blur (V7d2: the glass is one density, 82 % light, without blur; Unity never blurs behind a panel)', glassRules.length === 0, glassRules.slice(0, 4));
 console.log('TIME ' + Math.round((Date.now() - T0) / 1000) + ' s');
 console.log(fails ? 'FAILED ' + fails : 'ALL PASS'); process.exit(fails ? 1 : 0);

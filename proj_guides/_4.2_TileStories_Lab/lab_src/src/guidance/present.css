@@ -152,11 +152,11 @@
 .gdpg-cam svg{width:58px;height:58px;fill:none;stroke:var(--ts-accent);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
 /* round L3d: the camera page's demo: a viewfinder over a band of the wall, three markers appearing, one opening its name (still, all
    shown, under Reduce Motion). Unity: an Image (uv rect), marker views, a label; the loop is the MotionService's (Native) */
-.gdpg-view{position:relative;flex:none;width:min(100%,calc(var(--ts-thumb-size) * 5 * var(--ts-fmt-type)));aspect-ratio:16/9;margin-bottom:var(--ts-space-5);border-radius:var(--ts-radius-xl);overflow:hidden;background:var(--ts-surface-2);box-shadow:var(--ts-shadow-floating),0 0 0 var(--ts-outline-width) var(--ts-outline)}
+.gdpg-view{position:relative;flex:none;width:min(100%,calc(var(--ts-thumb-size) * 5 * var(--ts-fmt-type)));aspect-ratio:16/9;margin-bottom:var(--ts-space-5);border-radius:var(--ts-radius-xl);overflow:hidden;background:var(--ts-surface-2);box-shadow:var(--ts-shadow-floating),0 0 0 var(--ts-outline-width) var(--ts-outline)   /* unity: sprite (the shadow as a tinted sprite) */}
 .gdpg-view__pic{position:absolute;inset:0;background-repeat:no-repeat}
 .gdpg-view__mk{position:absolute;display:block;translate:-50% -50%;pointer-events:none}
 .gdpg-view__mk canvas{display:block}
-.gdpg-view__tag{position:absolute;left:var(--x);translate:-50% calc(var(--ts-space-5) + var(--ts-space-1));max-width:80%;padding:var(--ts-space-1) var(--ts-space-3);border-radius:var(--ts-pill-radius);background:var(--ts-sheet-open);color:var(--ts-ink);box-shadow:var(--ts-shadow-raised),0 0 0 var(--ts-outline-width) var(--ts-outline);font:700 var(--ts-size-caption)/1.3 var(--ts-font-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gdpg-view__tag{position:absolute;left:var(--x);translate:-50% calc(var(--ts-space-5) + var(--ts-space-1));max-width:80%;padding:var(--ts-space-1) var(--ts-space-3);border-radius:var(--ts-pill-radius);background:var(--ts-sheet-open);color:var(--ts-ink);box-shadow:var(--ts-shadow-raised),0 0 0 var(--ts-outline-width) var(--ts-outline);font:700 var(--ts-size-caption)/1.3 var(--ts-font-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis   /* unity: sprite (the shadow as a tinted sprite) */}
 .gdpg-view__tag.at-l{left:var(--ts-space-3);translate:0 calc(var(--ts-space-5) + var(--ts-space-1))}
 .gdpg-view__tag.at-r{left:auto;right:var(--ts-space-3);translate:0 calc(var(--ts-space-5) + var(--ts-space-1))}
 .gdpg-view__c{position:absolute;width:var(--ts-space-5);height:var(--ts-space-5);border:0 solid var(--ts-on-media-fill);opacity:.9}
@@ -403,7 +403,7 @@
 /* round L3h: while the camera's panel is up, the wall's pointers and the ✦ under it step away (half-hidden chips read as broken). Unity:
    CameraPanelView hides the PointerLayer and the guide button while shown (display none), back at its close */
 .ph.gd-panel-up .mn-ptr,.ph.gd-panel-up .gbtn-wrap{visibility:hidden}
-.gdpg-panel > .gdpg-body{flex:none;margin:0 var(--ts-space-3) calc(var(--ts-space-3) + var(--ts-safe-bottom));padding:var(--ts-space-5);border-radius:var(--ts-radius-xl);background:var(--ts-sheet-open);box-shadow:var(--ts-shadow-floating)}
+.gdpg-panel > .gdpg-body{flex:none;margin:0 var(--ts-space-3) calc(var(--ts-space-3) + var(--ts-safe-bottom));padding:var(--ts-space-5);border-radius:var(--ts-radius-xl);background:var(--ts-sheet-open);box-shadow:var(--ts-shadow-floating)   /* unity: sprite (the shadow as a tinted sprite) */}
 .gdpg-panel .gdpg-mid{flex:none;padding-bottom:var(--ts-space-4)}
 .gdpg-panel .gdpg-view{width:100%;margin-bottom:var(--ts-space-4)}
 .gdpg-panel .gdpg-cam{width:calc(var(--ts-touch-target) * 1.6);height:calc(var(--ts-touch-target) * 1.6);margin-bottom:var(--ts-space-3)}

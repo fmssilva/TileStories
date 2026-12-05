@@ -70,7 +70,7 @@
 /* his first-time tip: a light-glass bubble above him (30 §3.5) */
 .az-tip{position:absolute;z-index:13;max-width:calc(var(--ts-touch-target) * 5);padding:var(--ts-space-2) var(--ts-space-3);border-radius:var(--ts-radius-l);background:var(--ts-glass-read);color:var(--ts-glass-over-ink);font:600 var(--ts-size-caption)/1.35 var(--ts-font-body);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-glass-over-edge),0 var(--ts-space-1) var(--ts-space-3) var(--ts-glass-over-shadow);pointer-events:none;animation:tsPop var(--ts-duration-slow) var(--ts-ease) both}
 .ph.ts-motion-reduced .az-tip{animation:tsFade var(--ts-duration) linear both}
-.azfab.az-snap{transition:left var(--ts-duration-slow) var(--ts-ease-out-back, var(--ts-ease)),top var(--ts-duration-slow) var(--ts-ease)}
+.azfab.az-snap{transition:left var(--ts-duration-slow) var(--ts-ease-emphasis),top var(--ts-duration-slow) var(--ts-ease)}
 .ph.ts-motion-reduced .azfab.az-snap{transition:none}
 /* round V7f1: the guide panel's one place (gbPanelPlace): a sheet above the bar, full width, --ts-guide-panel-h high; or a centred card */
 .gbmenu.gb-sheet{min-width:0;height:var(--ts-guide-panel-h);max-height:var(--ts-guide-panel-h);box-sizing:border-box;border-radius:var(--ts-radius-xl)}

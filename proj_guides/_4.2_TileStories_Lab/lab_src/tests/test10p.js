@@ -21,7 +21,7 @@ const url = labUrl('#probe');
 (async () => {
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', args: ['--autoplay-policy=no-user-gesture-required'] });
   const p = await b.newPage({ viewport: { width: 1500, height: 1000 } });
-  const errs = []; p.on('pageerror', e => errs.push(e.message));
+  const errs = []; p.on('pageerror', e => errs.push(e.message + ' @ ' + String(e.stack).split('\n').slice(1, 4).map(x => x.trim()).join(' | ')));
   await p.goto(url, { timeout: 120000 }); await p.waitForFunction(() => window.LAB && window.LAB.run, null, { timeout: 90000 }); await p.waitForTimeout(600);
   const R = src => p.evaluate(s => LAB.run(s), src), W = ms => p.waitForTimeout(ms), T0 = Date.now();
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info).slice(0, 700) : '')); };
@@ -95,7 +95,7 @@ const url = labUrl('#probe');
   const lc = await R('[D.wall.langs.list[1].locale,ph.getAttribute("lang"),langLocale(),agContext("card").language]');
   await tap('#undo'); const lc2 = await R('[D.wall.langs.list[1].locale,ph.getAttribute("lang")]');
   ok('[locale] Portuguese\'s locale pt-BR (a real pick): the phone\'s lang, the recognition\'s and the AI\'s locale; Undo: pt-PT', lc.every(x => x === 'pt-BR') && lc2[0] === 'pt-PT' && lc2[1] === 'pt-PT', [lc, lc2]);
-  const rd = await R('[].map.call(ed.querySelectorAll(".row"),function(r){var l=r.querySelector("label");return l&&/^Ready for visitors/.test(l.textContent)?l.textContent+": "+r.textContent.replace(/\\s+/g," ").slice(0,60):null}).filter(Boolean)');
+  const rd = await R('[].map.call(ed.querySelectorAll(".row"),function(r){var l=r.querySelector("label");return l&&/^Ready for visitors$/.test(l.textContent)?l.textContent+": "+r.textContent.replace(/\\s+/g," ").slice(0,60):null}).filter(Boolean)');
   ok('[locale] Ready for visitors: English and Portuguese Ready (every word, a voice at 100 %, their packs)', rd.length === 2 && rd.every(x => /visitorsReady/.test(x.replace(/\s/g, '')) && !/Not ready/.test(x)), rd);
 
   // ---------- [nopack] ----------
@@ -103,7 +103,7 @@ const url = labUrl('#probe');
   ok('[nopack] the Add list: no right-to-left language (Arabic, Hebrew), French offered', pick.indexOf('ar') < 0 && pick.indexOf('he') < 0 && pick.indexOf('fr') >= 0, pick.length);
   await p.locator('#langpick').selectOption('fr'); await tap('[data-langadd]');
   await tap('[data-fo="lang:fr"] > summary');   // its own foldout (8.1, call 75 d)
-  const fr = await R('var l=D.wall.langs.list.filter(function(x){return x.code==="fr"})[0],r=[].filter.call(ed.querySelectorAll(\'[data-fo="lang:fr"] .row\'),function(r){var b=r.querySelector("label");return b&&/^Ready for visitors/.test(b.textContent)})[0];[l&&l.locale,r&&r.textContent.replace(/\\s+/g," ")]');
+  const fr = await R('var l=D.wall.langs.list.filter(function(x){return x.code==="fr"})[0],r=[].filter.call(ed.querySelectorAll(\'[data-fo="lang:fr"] .row\'),function(r){var b=r.querySelector("label");return b&&/^Ready for visitors$/.test(b.textContent)})[0];[l&&l.locale,r&&r.textContent.replace(/\\s+/g," ")]');
   ok('[nopack] French added (a real pick and click): fr-FR, Ready for visitors Not ready, no grammar pack', fr[0] === 'fr-FR' && /Not ready/.test(fr[1]) && /grammar pack: none/.test(fr[1]), fr);
   await R('setOverlay("settings",true);renderPhone(true);""'); await tap('.vset .vlang [data-vis="lang|fr"]');
   const fx = await R('[langNow().lang,nameIn("On y voit {point} au loin.","{point}","The Torreão"),nameIn("Look at {point} there.","{point}","The Torreão","en"),fmtList(["A","B","C"]),spd(1.5),ph.getAttribute("lang")]');

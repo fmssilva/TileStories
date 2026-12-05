@@ -190,7 +190,7 @@ const BEFORE = { rows: ["Fixed rules|", "Voice|D.guide.voice", "Speaking now|", 
   ok('Marker Config has no Onboarding hints (the map: The start is the Guide\'s): The start opens in Guide › 7.4 The mascot speaks up', g11[0] && went[0] === 'guide' && went[1] && went[2] === '7.4', [g11, went]);
   const words = await R('[TXOWN.wall_tip,TXOWN.gd_opening,TXOWN.gd_opening_back,wordFor(D.words.tx.gd_opening,"pt").length>10,wordFor(D.words.tx.wall_tip,"pt"),ownerName("gd:i:tapmarker")]');
   // a tip's words are content words since merge P3.5b7 (Language · Audience): the PT read through the cell
-  ok('The words in Languages & Terms, owned by their items (Tap a marker reuses wall_tip), in each language', words[0] === 'gd:i:tapmarker' && words[1] === 'gd:i:opening' && words[2] === 'gd:i:opening' && words[3] && words[4] === 'Toque aqui.' && /Guide › The mascot speaks up › The start › Tap a marker/.test(words[5]), words);
+  ok('The words in Languages & Terms, owned by their items (Tap a marker reuses wall_tip), in each language', words[0] === 'gd:i:tapmarker' && words[1] === 'gd:i:opening' && words[2] === 'gd:i:opening' && words[3] && words[4] === 'Toca aqui.' && /Guide › The mascot speaks up › The start › Tap a marker/.test(words[5]), words);
   }
   if (PART2) {
   // ---------- 10. the Guide tab: its sections; every former 6 · Guide row, the same rows ----------

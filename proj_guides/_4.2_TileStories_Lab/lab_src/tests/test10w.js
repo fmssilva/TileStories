@@ -40,6 +40,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src', 'component
   const KNOWN = ['ts-kit', 'ts-icon', 'ts-style', 'ts-mode', 'ts-motion', 'ts-app', 'ts-mat',   /* ts-mat: the materials registry's classes (V7a) */
     'ts-buttons', 'ts-voice',     /* the Buttons and Voice knobs' classes on the phone's root, as ts-style (core/theme.js) */
     'ts-shape', 'ts-drawn',       /* the shape primitives (components/shapes.js, 1.2.3 Primitives): a motif's clip, Playful's drawn frame */
+    'ts-frames', 'ts-hill', 'ts-glass',   /* V7d / V7d3: Balloons' generated 9-slice frames, the entry's hill shape (components/shapes.css), the Glass material's own classes: parts of no component */
     'ts-sysdock'];                /* the system notices' docks (components/messages.js sysNotice): where a Toast stands, no part of its own */
   const stray = [...roots].filter(c => !clsOf.includes(c) && !KNOWN.some(k => c === k || c.indexOf(k + '-') === 0));
   ok(`[list] every one of the ${ids.length} registered components is on the kit page and in this test; every component class in components/*.css belongs to one`, ids.length === 33 && ids.every(i => onKit.includes(i)) && stray.length === 0, { missing: ids.filter(i => !onKit.includes(i)), stray });

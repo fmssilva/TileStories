@@ -14,7 +14,7 @@
 // [tabs] (V7a) 1.2 Styles: the Balloons tab moves the scope bar to Playful (the phone in Balloons), Light ‖ Dark is the bar's Mode, an
 //   edit lands in that Theme and mode's cell alone; Materials shows its pane; a style no Theme uses opens read only and moves nothing;
 //   1.1 › Themes › Premium = Balloons (a real pick) draws Premium in Balloons, one Undo step.
-// [index] (V7a) the App tab's 1.2 nodes in the index's order and names: Tokens, Elements, Components, Panels, Page templates, Effect defaults,
+// [index] (V7a) the App tab's 1.2 nodes in the index's order and names: Tokens, Elements, Components, Panels, Effect defaults, Page templates,
 //   Materials, Effects, Lab tools; no Glass or Block cards row anywhere in the Editor.
 // MUTATE=1: the mode never leaves light, the wall's picks are ignored, one module keeps a dark rule of its own and a style's tab finds no
 //   Theme: [mode], [one], [look], [accent], [knobs] and [tabs] turn red.
@@ -138,7 +138,7 @@ const url = labUrl('#probe');
 
   // ---------- [index] the App tab's 1.2 (V7a) ----------
   const ix = await R('JSON.stringify({kids:ED_NODES.filter(function(n){return n.parent==="1.2"}).map(function(n){return n.title}),gone:ed.textContent.indexOf("Block cards")<0&&!ed.querySelector(\'[data-set="@D.app.theme.glass"],[data-set="@D.app.theme.cards"]\'),name:edNode("1.2").title})').then(JSON.parse);
-  ok('[index] App › 1.2 Styles: Tokens, Elements, Components, Panels, Page templates, Effect defaults, Materials, Effects, Lab tools (the index\'s names); no Glass or Block cards row', ix.name === 'Styles' && ix.kids.join('|') === 'Tokens|Elements|Components|Panels|Page templates|Effect defaults|Materials|Effects|Lab tools' && ix.gone, ix);
+  ok('[index] App › 1.2 Styles: Tokens, Elements, Components, Panels, Effect defaults, Page templates, Materials, Effects, Lab tools (the index\'s names); no Glass or Block cards row', ix.name === 'Styles' && ix.kids.join('|') === 'Tokens|Elements|Components|Panels|Effect defaults|Page templates|Materials|Effects|Lab tools' && ix.gone, ix);
 
   ok('No page errors', errs.length === 0, errs.slice(0, 5));
   console.log('TIME ' + Math.round((Date.now() - T0) / 1000) + ' s');

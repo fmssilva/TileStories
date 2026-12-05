@@ -5,7 +5,7 @@
 // [dim]    by real taps on a tablet held sideways: the card's gear opens Settings, a tap beside the sheet (on the dim) closes it.
 // [help]   How to use the card is one more Help and about row (a chevron row), never an outlined button.
 // [areas]  App › 1.3.3 › Settings shows › Areas: the item list, its fixed areas (Look and reading, Sound and motion) always on.
-// [you]    You's four numbers (Playful, the album's) two by two on a phone held up, one row on a tablet held sideways; no number
+// [you]    You's four numbers (the Expert's three and the album's: Album On = All; since V7d3 the album is content, never the style's) two by two on a phone held up, one row on a tablet held sideways; no number
 //          broken over two lines.
 // MUTATE=1: Settings without its dim and You's four numbers in one row: [scene], [dim] and [you] fail.
 const { chromium, labUrl } = require('./pw');
@@ -54,7 +54,7 @@ const { chromium, labUrl } = require('./pw');
   tsec('areas');
 
   // ---------- [you] ----------
-  const rows = dev => R(base(dev) + 'P.profile.theme="playful";D.app.album.on="fun";emit("profileChanged","t15v");P.favourites=[D.wall.pois[1].id];goScreen("you");renderPhone(false);""').then(() => W(500)).then(() =>
+  const rows = dev => R(base(dev) + 'P.profile.theme="playful";D.app.album.on="all";emit("profileChanged","t15v");P.favourites=[D.wall.pois[1].id];goScreen("you");renderPhone(false);""').then(() => W(500)).then(() =>
     J('(function(){var t=[].map.call(ph.querySelectorAll(".you-stat"),function(e){return Math.round(e.getBoundingClientRect().top)}),n=[].map.call(ph.querySelectorAll(".you-stat > b"),function(e){var r=e.getBoundingClientRect(),lh=parseFloat(getComputedStyle(e).lineHeight)||parseFloat(getComputedStyle(e).fontSize);return r.height/lh});return{n:t.length,rows:t.filter(function(v,i){return t.indexOf(v)===i}).length,lines:Math.max.apply(null,n)}})()'));
   const yp = await rows('phone_p'), yt = await rows('tablet_l');
   ok('[you] four numbers: two by two on a phone held up, one row on a tablet held sideways, each number on one line', yp.n === 4 && yp.rows === 2 && yt.rows === 1 && yp.lines < 1.6, { yp, yt });

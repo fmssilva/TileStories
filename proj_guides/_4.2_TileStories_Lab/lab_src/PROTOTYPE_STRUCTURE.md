@@ -185,7 +185,7 @@ lives, so a change goes to one place. Update it in the same round as every chang
   has its words and faces even opened from disk. The pictures, the mascot's GLBs and their thumbnails are files in `assets/` beside
   the page (the pictures live there; `build.py` copies the mascot's to `assets/mascot/` and writes each model also as a script,
   `assets/mascot/<id>.glb.js`, that registers its bytes in `window.AZ3D_GLB`: the artifact host serves no `.glb`), named by their
-  paths in the code; a path `assets/` lacks fails the build. It never rewrites code. The Lab runs over http: `tools/serve.py` on this computer (the
+  paths in the code; a path `assets/` lacks fails the build. It never rewrites code, but for one step: `tools/trim_page.js` (V7g0) takes the page's script free of comments, blank lines, indentation and trailing spaces (never a line inside a template literal or a string), proving the token stream is the same, so the page stays under test10c's 8 MB cap (8.2 MB before, 6.6 MB after); `src/` keeps its comments. The Lab runs over http: `tools/serve.py` on this computer (the
   developer's Lab, the tests, the self-test) and the published artifact (the page and its files). Opened from disk (`file://`) it
   still runs, the 3D mascot too (its script loads from disk), but a picture drawn on a canvas cannot be read back (Photo of the view,
   the mascot's measured figure): the Editor says so on one line at that moment ("Open with tools/serve.py for Photo of the view and the measured mascot").

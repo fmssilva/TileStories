@@ -1,12 +1,12 @@
 // test10s (Playwright + the installed Edge): node tests/test10s.js -> PASS/FAIL per check. Merge round P2.3b: the motion levels, the
 // phone's Reduce Motion and the Editor's motion rows, by real clicks (services/motion.js, core/theme.js's resolved class,
 // editor/app-tab.js, editor/kit.js's profile bar, phone/preview-bar.js), LANG_MOTION_MAP.md §4 and §5: the motion's reach test.
-// [levels] App › Depth and motion › Motion level (a real click on each option): Follow moves (loops running on the card); Calm puts
+// [levels] App › 1.5 Policy › Accessibility and motion › Motion level (moved there by V7d3) (a real click on each option): Follow moves (loops running on the card); Calm puts
 //   ts-motion-calm on the phone, no loop runs (no infinite animation on the phone) and the page opening still zooms (a transform
 //   animation); Reduced puts ts-motion-reduced, the duration tokens at 0.2 s, and the page opening, a tour step, the dock and the
 //   sheet hold only finite opacity animations of at most 0.2 s (nothing travels: the sheet's stop jumps); each click one Undo step,
 //   and Undo returns the level and the class;
-// [cuts] App › Depth and motion › Under Reduce Motion = Cuts (a real click): one Undo step; its demo opens the Story's page under
+// [cuts] App › 1.2 Styles › Effects › Under Reduce Motion = Cuts (a real click): one Undo step; its demo opens the Story's page under
 //   Reduced and it cuts (no animation at all), the duration tokens at 0 s; Undo: Fades again, the tokens at 0.2 s;
 // [phone] the preview bar's Phone motion (real clicks: This computer's -> moving -> Reduce Motion): with the visitor's pick The
 //   phone's, the phone follows it (ts-motion-reduced, why "the phone"; the scope bar's Reduce motion stays on Phone), takes no Undo step; the visitor's
@@ -32,7 +32,7 @@ const url = labUrl('#probe');
   }
   const reset = 'if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdStop("test");closeOverlays();LAB.previewBar=true;LAB.noCamera=false;LAB.rowDemo=true;LAB.phone.reduce=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;' +
     'P.profile=profileDefaults();P.profile.asked=true;P.profile.lang="en";D.app.theme.motion=scopeFull("D.app.theme.motion","follow");D.app.motion.reduced="fade";applyTokens();' +
-    'pointOpen("painting");goScreen("main",{stop:"half",reset:true});ui.tab="app";ui.level=1;ui.op={"ap:look":true};emit("profileChanged","test");renderAll(false);""';
+    'pointOpen("painting");goScreen("main",{stop:"half",reset:true});ui.tab="app";ui.level=1;ui.stylesPane="effects";ui.stylesTab="";ui.op={"n:1.5":true,"pol:access":true,"n:1.2":true,"n:1.2.5":true,"ap:motion":true};emit("profileChanged","test");renderAll(false);""';
   await R(reset); await W(500);
   const steps = () => R('undoPast.length');
   const undo = async () => { if (await R('!document.getElementById("undo").disabled')) await tap('#undo'); else await R('undo();""'); await W(300) };

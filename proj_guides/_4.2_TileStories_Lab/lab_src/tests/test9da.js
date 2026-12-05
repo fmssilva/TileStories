@@ -121,7 +121,7 @@ const MP3 = fs.readFileSync(path.join(OUT, fs.readdirSync(OUT).filter(f => f.end
   await tap('[data-gbgo="tour"]'); await W(300);
   ok('...its Continue the tour (step N of M) (the step\'s name under it) goes back to that step and sentence', /^Continue the tour \(step\s\d+\sof\s\d+\)./.test(mi) && await R(`G.on&&D.tour.guideSteps[G.i].id==="${at[0]}"&&G.hl.k>=${at[2]}&&G.hl.k<${at[1]}`), mi);
   await tourAt('g5', 'mini'); await R('D.guide.stopUndo="ask"'); await W(600); await tap('.gd-mini [data-g="stop"]'); await W(200);
-  ok('Stop = Ask first: the tour pauses and asks "Stop the tour?"', await R('G.on&&G.paused&&!!ph.querySelector(".gstopask")&&/Stop the tour\\?/.test(ph.querySelector(".gstopask").textContent)'));
+  ok('Stop = Ask first: the tour pauses and asks "Stop the visit?" (V7f1: the small sheet)', await R('G.on&&G.paused&&!!ph.querySelector(".gstopask")&&/Stop the visit\\?/.test(ph.querySelector(".gstopask").textContent)'));
   await tap('[data-gstop="no"]'); await W(250); ok('...Keep listening: it goes on', await R('G.on&&!G.paused&&!ph.querySelector(".gstopask")'));
   await tap('.gd-mini [data-g="stop"]'); await W(200); await tap('[data-gstop="yes"]'); await W(250);
   ok('...Stop: it stops, with no toast', await R('!G.on&&!ph.querySelector(".gtoast")&&!ph.querySelector(".gstopask")'));

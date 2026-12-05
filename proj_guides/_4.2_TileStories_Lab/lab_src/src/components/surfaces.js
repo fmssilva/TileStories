@@ -170,7 +170,8 @@ function materialOf(key){var m=MATERIALS.filter(function(x){return x.key===key})
 D.app.materials={};MATERIALS.forEach(function(m){if(m.opts){var o=D.app.materials[m.key]={};m.opts.forEach(function(x){o[x.key]=x.def})}});
 // A material's options (a copy's own), or null for a material without options
 // The dark panels' light of one panel use: Aurora when the use takes it (p.lit) and Glass's Aurora is on, else none (its class ts-panel--light-*)
-function panelLight(p){return p&&p.lit&&(materialOpts("glass")||{}).aurora!=="off"?"aurora":"none"}
+/* Aurora is Glass's option only (DECISIONS V7g0): Balloons dark stays opaque, never lit */
+function panelLight(p){return p&&p.lit&&profileNow().styleKey==="glass"&&(materialOpts("glass")||{}).aurora!=="off"?"aurora":"none"}
 function materialOpts(key){return D.app.materials[key]||null}
 // Every material: the registry's, then the copies
 function materialAll(){return MATERIALS.concat(Object.keys(D.app.materials).filter(function(k){return D.app.materials[k].base}).map(materialOf).filter(Boolean))}

@@ -65,7 +65,7 @@ const url = labUrl('#probe');
   ok('[bar] Audience › Fun: the Visit length tab stays free (no option disabled, the visitor\'s own still pressed, no lock: call 36 c), the quiz block shown (no audience hides it)', lock === JSON.stringify(['quick', 'classic', 'deep'].map(v => 'length|' + v + (v === len0 ? ':on' : ''))) && quiz !== 'none' && quiz !== 'absent', { lock, len0, quiz });
   await bar(p, 'audience', 'expert'); await bar(p, 'length', 'quick');
   ok('[bar] Expert › Time › Quick: unlocked, P.profile.length quick', (await R('P.profile.length')) === 'quick' && (await R('lengthNow()')) === 'quick');
-  ok('[bar] every pick is the visitor\'s: no Undo step taken (P, never D), the bar above the Editor\'s tabs', (await undoN()) === u0 && (await R('!!document.querySelector(".pbar + .utabs")')), await undoN());
+  ok('[bar] every pick is the visitor\'s: no Undo step taken (P, never D), the bar above the Editor\'s tabs', (await undoN()) === u0 && (await R('!!document.querySelector(".pbar + .edfolds + .utabs")')), await undoN());
 
   // ---------- [same] ----------
   await R(reset); await W(300);

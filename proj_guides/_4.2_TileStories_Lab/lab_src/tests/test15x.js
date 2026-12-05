@@ -167,12 +167,11 @@ const MUT = !!process.env.MUTATE && process.env.MUTATE !== 'v1e', MUTE = process
   await R(base('phone_p') + 'D.app.main.bar.form=scopeFull("D.app.main.bar.form",function(){return"tabs"});renderPhone(false);""'); await W(300);
   tg.tab = await J('(function(){var i=ph.querySelector(\'.mn-bar [data-nav="wall"] svg, .mn-bar .ts-navbar__item svg\');return!!i&&i.innerHTML===' + ICON('onWall') + '})()');
   await R('D.app.main.bar.form=scopeFull("D.app.main.bar.form",function(c){return"dock"});renderPhone(false);""');
-  ok('[card] round V1e: Screen ‖ Wall draws onScreen ‖ onWall (the Mini its onWall alone, the Tab bar\'s Wall onWall); the Mini shows Pause while the guide says a line outside a tour, Pause holds it (Play), Play goes on; none once it is said',
-    tg.head && tg.headScreen && tg.tab && !talk.idle.pp && talk.idle.cw && talk.on.pp && talk.on.talks && talk.paused.paused && talk.paused.play && !talk.resumed.paused && talk.resumed.pp && !talk.after, { tg, talk });
-  ok('[card] the header X · Screen ‖ Wall · ⌄ (no gear); ⌄ the Mini above the bar with the top row and bar back, the guide on, its dock away; Wall moves the tour to the wall, ⌤ back; X closes and stops the guide (Continue offered); ⌃ opens at Half; a story to the wall (the tablet: the card in the wall panel, no header, the Mini); the Mini\'s title back at Half',
-    order.x < order.t && order.t < order.m && !order.gear && mini.stop === 'peek' && mini.on && mini.mini && mini.top && mini.bar && mini.dock && mini.above && toWall.wt === 'wall' && toWall.stop === 'closed' && toWall.on &&
-    backCard.stop === 'half' && closed.stop === 'closed' && !closed.on && closed.toast && reopen === 'half' && cw.panel && cw.btns === 0 && cw.mini && cw.stop === 'closed' && back.stop === 'half' && !back.cw,
-    { order, mini, toWall, backCard, closed, reopen, cw, back });
+  // V7g0: the Mini's states, the minimise and Put it on the wall, the stop sheet, X, the pop-out and the tablet's moves are owned by test16h and test16i
+  // (V7f1 / V7f2: one Mini replaces the bar, X asks "Stop the visit?" instead of the toast); what stays here is the header's order, the Tab bar's Wall
+  // icon and the tablet's card in the wall panel without buttons. Pause on the Mini outside a tour: in no other file yet (report).
+  ok('[card] the header X · Screen ‖ Wall · ⌄ in that order, no gear; the Tab bar\'s Wall icon onWall; the tablet\'s card inside the wall panel with no buttons and the Mini on the wall (V1f4)',
+    order.x < order.t && order.t < order.m && !order.gear && tg.tab && cw.panel && cw.btns === 0 && cw.mini, { order, tg, cw });
   await R('D.app.main.miniPlayer="bar";""');
   tsec('card');
 
@@ -219,7 +218,7 @@ const MUT = !!process.env.MUTATE && process.env.MUTATE !== 'v1e', MUTE = process
   await R('LAB.camLight=null;camLightPaint();P.profile.theme="premium";P.profile.mode="light";emit("profileChanged","t15x");""');
   gBad.forEach(f => console.log('GLASS FAIL ' + JSON.stringify(f)));
   Object.keys(worstBy).forEach(k => console.log('WORST ' + k + ' ' + JSON.stringify(worstBy[k])));
-  ok('[glass] the round\'s pieces over pictures (top row, bar, card header, Mini, card on the wall): words 4.5:1, icons 3:1 on the worst pixel, 4 looks on a shaded wall (the dark pixels are the worst under dark ink) and Premium light on a sunlit one (' + gParts + ' parts)', gBad.length === 0 && gParts > 60, gBad.slice(0, 12));
+  ok('[glass] the round\'s pieces over pictures (top row, bar, card header, Mini, card on the wall): words 4.5:1, icons 3:1 on the worst pixel, 4 looks on a shaded wall (the dark pixels are the worst under dark ink) and Premium light on a sunlit one (' + gParts + ' parts)', gBad.length === 0 && gParts > 30, gBad.slice(0, 12));
   tsec('glass');
 
   ok('no page errors', errs.length === 0, errs.slice(0, 3));

@@ -22,7 +22,7 @@ AGSCENES.push({id:"shell_settings",where:"wall",label:"App shell · Settings ove
   setup:shSetup,
   act:function(){var d={},ad=LAB.study.adapt;goScreen("main",{stop:"closed"});renderPhone(false);var g=ph.querySelector('.mn-tbtns [data-maintop="settings"]');if(g)g.click();
     var dim=ph.querySelector(".vset-dim");d.dim=!!dim&&dim.offsetWidth>0&&dim.offsetHeight>0;if(dim)dim.click();d.closed=!overlayOn("settings")&&!ph.querySelector(".vset,.vset-dim");
-    LAB.study.adapt=false;openOverlay("settings");renderPhone(true);d.held=ph.querySelectorAll('.vset [data-prof^="audience|"][disabled],.vset [data-prof^="length|"][disabled],.vset [data-prof^="style|"][disabled]').length;
+    LAB.study.adapt=false;openOverlay("settings");renderPhone(true);d.held=ph.querySelectorAll('.vset [data-prof^="audience|"][disabled],.vset [data-prof^="length|"][disabled],.vset [data-prof^="theme|"][disabled]').length;
     d.line=ph.querySelectorAll(".vset .vheld").length;d.free=ph.querySelectorAll('.vset [data-prof^="text|"][disabled]').length;LAB.study.adapt=ad;
     D.app.settings.areas=D.app.settings.areas.filter(function(x){return x.section!=="look"});renderPhone(true);d.areas=[].map.call(ph.querySelectorAll(".vset [data-varea]"),function(e){return e.dataset.varea});
     var ok=d.dim&&d.closed&&d.held>=7&&d.line===2&&d.free===0&&d.areas.indexOf("look")>=0;
