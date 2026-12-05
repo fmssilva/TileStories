@@ -171,9 +171,11 @@ Object.assign(UI_ICONS,{phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.
   chatOff:'<path d="M4 5h16v10H9l-5 4z"/><path d="M5 3.5L19 18.5"/>',navArrow:'<path d="M12 3l6.5 15.5L12 15l-6.5 3.5z"/>',
   /* round V1e: where the card shows (the Screen ‖ Wall toggle, the Tab bar's Wall, the tour balloon's way to the card): one meaning, one icon each */
   onScreen:'<rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/><path d="M6.5 12.5h11"/><path class="ts-icon__fine" d="M9.2 15.5h5.6M9.2 18h3.6"/>',
+  /* round V7f1: put on the wall (a card, an arrow, the wall's bricks), clearer than onWall's target for the act of moving the card there */
+  toWall:'<rect x="2.6" y="6.6" width="7.4" height="10.8" rx="1.6"/><path d="M11.4 12h5.2M14.6 9.6l2.4 2.4-2.4 2.4"/><path d="M20.4 3v18"/><path class="ts-icon__fine" d="M20.4 7.5h1.8M20.4 12h1.8M20.4 16.5h1.8"/>',
   onWall:'<circle cx="12" cy="12" r="8.2"/><path d="M12 1.8v2.6M12 19.6v2.6M1.8 12h2.6M19.6 12h2.6"/><path class="ts-icon__solid" d="M12 7.4l3.6 8.6-3.6-2.1-3.6 2.1z"/>'});
 // the glyphs this set added for the card's states and panels (P3.3b2), listed in the ThemeAsset's additions for Unity's CardIcons
-var UI_ICON_NEW=["anchor","bridge","tilde","crack","ruins","gone","list","frame","people","compass","expert","down","pause","stop","prev","next","mute","keyboard","send","all","lines","wave","back10","fwd10","again","chat","eye","help","try","sparkles","user","grid","thumbUp","thumbDown","phone","tablet","cameraOff","chatOff","navArrow","model3d","onScreen","onWall","alert"];
+var UI_ICON_NEW=["anchor","bridge","tilde","crack","ruins","gone","list","frame","people","compass","expert","down","pause","stop","prev","next","mute","keyboard","send","all","lines","wave","back10","fwd10","again","chat","eye","help","try","sparkles","user","grid","thumbUp","thumbDown","phone","tablet","cameraOff","chatOff","navArrow","model3d","onScreen","onWall","toWall","alert"];
 // One icon (currentColor, the theme's icon line); mod "fill": the glyph filled as well (the dock's transport, the ✦ mark, the quiz star);
 // px: a use's own size (the section icons' 14-48, as their sicon() had it; Unity: the VectorImage element's size)
 function uiIcon(k,mod,px){return'<svg class="ts-icon'+(mod?" ts-icon--"+mod:"")+'" viewBox="0 0 24 24"'+(px?' style="width:'+px+'px;height:'+px+'px"':"")+' aria-hidden="true">'+(UI_ICONS[k]||"")+'</svg>'}

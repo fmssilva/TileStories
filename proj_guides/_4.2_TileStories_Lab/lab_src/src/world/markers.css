@@ -1,2 +1,4 @@
 /* v8v: a marker sits on its point: the circle's centre is the place in the picture, the name hangs below */
 .wall .mk{transform:translate(-50%,calc(var(--mk-s) / -2))}
+/* round V7f1: a piece over the wall under a shown sheet (world/world.js wallSheetHide) */
+.ws-under{visibility:hidden!important}

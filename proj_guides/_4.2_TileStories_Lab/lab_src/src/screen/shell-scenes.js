@@ -48,15 +48,15 @@ AGSCENES.push({id:"shell_lists",where:"wall",label:"App shell · three hosts, on
     d.fun=secs("fun");d.expert=secs("expert");var gi=function(l){var g=l.indexOf("games"),t=l.indexOf("tour");return g<0||t<0?"":g<t?"before":"after"};
     var ok=d.choose[0]==="length"&&d.areas[0]==="sound"&&gi(d.fun)==="before"&&gi(d.expert)==="after";
     return Promise.resolve(shEnd([ok,ok?"Choose: "+d.choose.join(", ")+"; Settings: "+d.areas[0]+" first; Explore: games "+gi(d.fun)+" the tours for Fun, "+gi(d.expert)+" for Expert":"the lists: "+JSON.stringify(d),d]))}});
-AGSCENES.push({id:"shell_mini",where:"wall",label:"App shell · the card minimised (round V1b): ⌄ in the card's header, the Mini above the bar with the wall's chrome back, ⌃ opens it again, X closes it",
+AGSCENES.push({id:"shell_mini",where:"wall",label:"App shell · the card minimised (rounds V1b, V7f1): ⌄ in the card's header, the Mini in the bar's place with the wall's top row back, a tap on its name opens it again, X closes it",
   q:T("nothing: opens the Ribeira Palace's card, presses ⌄, then ⌃, then ⌄ and X","nada: abre o cartão do Paço da Ribeira, carrega em ⌄, depois ⌃, depois ⌄ e X"),
-  expect:T("⌄: the card leaves, a small sheet above the action bar with the place's name, the search and the bar back; ⌃: the card at Half again; X: the card closed, no Mini.","⌄: o cartão sai, uma folha pequena acima da barra com o nome do sítio, a pesquisa e a barra de volta; ⌃: o cartão a Meio outra vez; X: o cartão fechado, sem Mini."),
+  expect:T("⌄: the card leaves, a small sheet in the action bar's place with the place's name, the search back; a tap on the name: the card at Half again; X: the card closed, no Mini.","⌄: o cartão sai, uma folha pequena no lugar da barra com o nome do sítio, a pesquisa de volta; um toque no nome: o cartão a Meio outra vez; X: o cartão fechado, sem Mini."),
   setup:shSetup,
   act:function(){var d={};pointOpen("painting");goScreen("main",{stop:"half"});renderPhone(false);var m=ph.querySelector('[data-act="cardmin"]');if(!m)return Promise.resolve(shEnd([false,"no ⌄ in the card's header",d]));m.click();
-    d.min=ui.stop;d.mini=!!ph.querySelector(".cmini");d.chrome=!!ph.querySelector(".mainc .mn-search")&&!!ph.querySelector(".mainc .mn-bar");var o=ph.querySelector('.cmini [data-cmini="open"]');if(o)o.click();d.open=ui.stop;
+    d.min=ui.stop;d.mini=!!ph.querySelector(".cmini");d.chrome=!!ph.querySelector(".mainc .mn-search")&&!ph.querySelector(".mainc .mn-bar")===(D.app.main.miniPlayer!=="above");var o=ph.querySelector('.cmini [data-cmini="open"]');if(o)o.click();d.open=ui.stop;
     m=ph.querySelector('[data-act="cardmin"]');if(m)m.click();var x=ph.querySelector('.cmini [data-cmini="close"]');if(x)x.click();d.closed=ui.stop;d.gone=!ph.querySelector(".cmini");
     var ok=d.min==="peek"&&d.mini&&d.chrome&&d.open==="half"&&d.closed==="closed"&&d.gone;
-    return Promise.resolve(shEnd([ok,ok?"⌄: the Mini with the wall's chrome; ⌃: Half; X: closed":"the Mini: "+JSON.stringify(d),d]))}});
+    return Promise.resolve(shEnd([ok,ok?"⌄: the Mini with the wall's top row; its name: Half; X: closed":"the Mini: "+JSON.stringify(d),d]))}});
 AGSCENES.push({id:"net_forms",where:"wall",label:"Without a network · each screen offline (Main AR, Explore, the card, You, Ask): what it shows and the forms the registry lists for it",
   q:T("nothing: drops the network, then visits each screen","nada: corta a rede e visita cada ecrã"),
   expect:T("Main AR and Explore the offline notice; the card its offline state; You works as usual; Ask its offline reading; each screen's forms listed.","O ecrã AR e Explorar o aviso; o cartão o seu estado sem rede; Você igual; Perguntar a leitura sem rede; as formas de cada ecrã listadas."),

@@ -121,7 +121,8 @@ function stopTour(){emitLatestFirst("stopTour.before");clearTimeout(G.nextT);G.n
    preview or the page's back, the app's own opening plays, then it runs this step again); the scroll is the tour's natural scroll
    (guide/tour-scroll.js's tourScroll) */
 function runStep(){var wall=G.on&&tourOnWall();if(G.on&&!wall&&firstAnswer("runStep.travel",D.tour.guideSteps[G.i])===true)return;clearTimeout(G.nextT);G.nextT=null;emitLatestFirst("runStep.before");var st=G.on&&D.tour.guideSteps[G.i];if(G.on&&!st)stopTour();else if(st){G.waiting=false;
-  if(!wall&&ui.view!==st.view){goScreen(st.view);renderPhone(false)}
+  /* round V7f1: the card minimised or on the wall stays the Mini through the tour: a step never opens another screen under it */
+  if(!wall&&ui.view!==st.view&&!(typeof miniOn==="function"&&miniOn())){goScreen(st.view);renderPhone(false)}
   clearGuideMarks();var el=wall?null:st.ref==="hero"?scr.querySelector(".hero"):scr.querySelector('[data-ref="'+st.ref+'"]');
   if(el){el.classList.add("gfocus");var y=el.getBoundingClientRect().top-scr.getBoundingClientRect().top+scr.scrollTop-80;tourScroll(Math.max(0,st.ref==="hero"?0:y))}
   if(st.act==="teaser")teaser(true);

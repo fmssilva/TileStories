@@ -1,25 +1,40 @@
-/* The Mini player (card/mini-player.js): the minimised card, a light-glass pill docked above the action bar (30 §3.5: dark ink, a thin
-   light rim, a fitted soft shadow); the guide's progress along its foot. Its row in the card header's order: X · the place · Play/Pause ·
-   Screen ‖ Wall · ⌃. Unity: MiniPlayerView's USS (Native) */
+/* The Mini (card/mini-player.js): a light-glass sheet at the screen's foot (30 §3.5: dark ink, a thin light rim, a fitted soft shadow).
+   Row 1: X · the photo and name · the capsule and -10 s while the guide talks · Put it on the wall or ⌄; row 2: the caption, full width.
+   Replaces the bar (the default, and always on the wall): it stands in the bar's place; Above the bar: over it. The media pop-out sits
+   just above it. Unity: MiniPlayerView's and MediaPopOutView's USS (Native) */
 .cmini{position:absolute;z-index:var(--ts-layer-guide);left:var(--ts-space-3);right:var(--ts-space-3);bottom:calc(var(--ts-navbar-height) * 1px + var(--ts-space-3) * 2 + var(--ts-space-2));
   box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;min-height:var(--ts-row-height-2);padding:0 var(--ts-space-2);border-radius:var(--ts-radius-xl);
-  font-family:var(--ts-font-body);animation:tsRise var(--ts-duration-slow) var(--ts-ease) both}
+  font-family:var(--ts-font-body);color:var(--ts-glass-over-ink)}
 .ph.bar-dock .cmini{bottom:calc(var(--ts-navbar-height) * 1px + var(--ts-space-3) * 2 + var(--ts-space-5))}
+/* in the bar's place: the bar's own foot margin */
+.ph .cmini.cmini--bar{bottom:calc(var(--ts-safe-bottom, 0px) + var(--ts-space-3))}
 .cmini{rotate:calc(-0.5deg * var(--ts-tilt))}   /* V7d2: a loose piece rests tilted (Playful about -0.7 degree; Premium 0) */
 .ts-style-balloons .cmini{box-shadow:inset 0 0 0 var(--ts-outline-width) var(--ts-glass-over-edge),var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-glass-over-shadow)}
 .cmini .gd-mrow{display:flex;align-items:center;gap:var(--ts-space-1);min-width:0}
-.cmini .gd-line{flex:1;min-width:0;min-height:var(--ts-touch-target);display:flex;flex-direction:column;justify-content:center;cursor:pointer;padding:0 var(--ts-space-1)}
-/* the live caption (round V1b, the developer: deaf visitors follow the guide while the card is minimised; Captions Off hides it) */
-.cmini__cap{margin:0 var(--ts-space-2) var(--ts-space-2);font:500 var(--ts-size-caption)/1.35 var(--ts-font-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmini .gd-line{flex:1;min-width:0;min-height:var(--ts-touch-target);display:flex;align-items:center;gap:var(--ts-space-2);cursor:pointer;padding:0 var(--ts-space-1)}
+.cmini__words{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
+/* the live caption: two lines at most, full width, small margins (deaf visitors follow the guide; Captions Off hides it) */
+.cmini__cap{margin:0 var(--ts-space-2) var(--ts-space-2);font:500 var(--ts-size-caption)/1.35 var(--ts-font-body);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .cmini .gd-mt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:700 var(--ts-size-body)/1.2 var(--ts-font-body)}
+/* while the guide talks the name keeps one line (the caption row says the rest) */
+.cmini--cap .gd-mt{-webkit-line-clamp:1}
 .cmini__time{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:var(--ts-size-caption)}
 .cmini__pic{flex:none;width:var(--ts-chrome-disc);height:var(--ts-chrome-disc);border-radius:var(--ts-radius-m);overflow:hidden;background:var(--ts-surface-2)}
 .cmini__pic img{width:100%;height:100%;object-fit:cover;display:block}
 .cmini .ts-ibtn .ts-ibtn__disc{background:var(--ts-clear);box-shadow:none;color:var(--ts-glass-over-ink)}
-.cmini__prog{position:absolute;left:var(--ts-space-4);right:var(--ts-space-4);bottom:0}
-/* while it shows, the guide's dock gives it the slot (one Mini); the tour's figure, which follows the card's blocks, steps out with them:
-   Azu at his home on the wall is the one Azu (round V1d) */
-.ph.card-min .gbtn-wrap.intour,.ph.card-min .gdock,.ph.card-min .gtele,.ph.card-min .gdbub,.ph.card-min .gd-morph,.ph.card-min .mascot{display:none}
-.ph.ts-motion-reduced .cmini{animation:tsFade var(--ts-duration) linear both}
+/* while it shows, the guide's dock gives it the slot (one Mini: the dock is not drawn, guide/dock.js); the tour's figure, which follows the
+   card's blocks, steps out with them: Azu at his home on the wall is the one Azu (round V1d) */
+.ph.card-min .gbtn-wrap.intour,.ph.card-min .gtele,.ph.card-min .gdbub,.ph.card-min .gd-morph,.ph.card-min .mascot{display:none}
+/* the Mini in the bar's place: the AI button steps out with the bar (Azu stays at his home above it) */
+.ph.mini-bar .gbtn-wrap.onwall{display:none}
 /* the card's sheet itself stays out of view while it is the Mini (its header's row reached the screen's foot) */
 .ph.card-min .scr{visibility:hidden}
+/* the media pop-out: the picture, "Azu is showing" and its name, the open chevron; just above the Mini at its leading edge */
+.mpop{position:absolute;z-index:var(--ts-layer-guide);left:var(--ts-space-3);max-width:calc(var(--ts-touch-target) * 6);box-sizing:border-box;display:flex;align-items:center;gap:var(--ts-space-2);
+  padding:var(--ts-space-1);border-radius:var(--ts-radius-l);font-family:var(--ts-font-body);color:var(--ts-glass-over-ink);cursor:pointer;rotate:calc(0.6deg * var(--ts-tilt))}
+.mpop__pic{flex:none;width:calc(var(--ts-touch-target) * 1.45);height:calc(var(--ts-touch-target) * 1.1);border-radius:var(--ts-radius-m);overflow:hidden;background:var(--ts-surface-2)}
+.mpop__pic img{width:100%;height:100%;object-fit:cover;display:block}
+.mpop__w{flex:1;min-width:0}
+.mpop__w small{display:block;font:500 var(--ts-size-caption)/1.3 var(--ts-font-body)}
+.mpop__w b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:700 var(--ts-size-body)/1.2 var(--ts-font-body)}
+.mpop .ts-ibtn .ts-ibtn__disc{background:var(--ts-clear);box-shadow:none;color:var(--ts-glass-over-ink)}

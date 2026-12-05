@@ -20,7 +20,12 @@ D.app.main={minimap:{at:"lost",dots:true,city:"second"},near:"search",
   top:{items:[{action:"settings",icon:"gear",word:"main_bar_settings"},{action:"arstatus",icon:"ar",word:"ar_btn"}]},
   /* round V1e: a phone held sideways: the bar a rail at the trailing side (the height is the scarce side) or a bar at the foot, centred at
      the format's max width (App › 1.3.4 › Action bar › A phone held sideways). Unity: FormatRule's class ts-landbar-foot on the root */
-  landBar:"rail"};
+  landBar:"rail",
+  /* round V7f1: the AR screen's composer (App › 1.3.4 › Composer): where the Mini stands (bar: in the bar's place, the default; above:
+     over the bar, the capsule in the AI button: card/mini-player.js), where Azu starts (float: at his home bottom left; btn: in the AI
+     button: world/guide-button.js azIn; the visitor's own place wins), the guide panel's place and height (world/guide-button.js
+     gbPanelPlace). Unity: ArScreenComposerConfig (app/screens.json) */
+  miniPlayer:"bar",azuStart:"float",guidePanel:{place:"sheet",h:46}};
 var MAIN_TOP_MAX=3;
 /* the action bar's look (M2, 2026-12-01; EDITOR_INDEX 1.2's "The action bar's look"): design cells (Style · Mode), each style's own value
    what an empty cell shows; edited in place on 1.3 › Main AR screen › Action bar (a reference row on 1.2). No current tab: the bar opens a
@@ -38,7 +43,8 @@ var MAIN_BAR_MAX=5;
 /* the map as an action (the action bar's items): the search opened on its map */
 actionDef("map",{name:"Open the search's map",icon:"compass",word:"main_bar_map",scopes:["app"],run:function(){mainOpenSearch();return true}});
 /* the chrome shows on the main screen with the camera, while no card, tour, tap or panel covers the wall (the ✦ menu keeps it) */
-/* round V1b: also while the card is minimised (the Mini above the bar), its tour talking on; never while the card is on the wall */
+/* round V1b: also while the card is minimised (the Mini above the bar), its tour talking on; round V7f1: and while the card is on the wall
+   (the top row stays in every Mini state) */
 function mainOn(){return ui.view==="main"&&(ui.stop==="closed"||ui.stop==="peek")&&cameraOn()&&LAB.screen!=="scene"&&(!G.on||ui.stop==="peek")&&firstAnswer("main.covered")!==true&&!ui.tap&&!overlayOn("ask")&&!overlayOn("settings")&&!overlayOn("contents")}
 /* the bar's buttons shown: on, registered and fitting the app's lists, the first MAIN_BAR_MAX (their icon and words: the item's, else its action's) */
 function mainBarItems(){return(pv("D.app.main.buttons.items")||[]).filter(function(it){var a=it&&ACTION[it.action];return it.on!==false&&a&&(!a.scopes||a.scopes.indexOf("app")>=0)}).slice(0,MAIN_BAR_MAX)}
@@ -82,7 +88,8 @@ function mainTopItems(){var bar=mainBarKeys();return(pv("D.app.main.top.items")|
 function mainTopBtns(){var its=mainTopItems();if(!its.length)return"";return'<div class="mn-tbtns">'+its.map(function(it){var a=ACTION[it.action];
   return it.action==="arstatus"?arBtnHtml():compHtml("iconButton",{icon:it.icon||a.icon,over:true,aria:TXT(it.word||a.word),attrs:' data-maintop="'+it.action+'"'})}).join("")+'</div>'}
 /* the chrome, laid over the wall (one layer, .mainc; Pointing draws its pointers in it); the top row: the search, the top buttons, the AR panel */
-function mainChrome(){return'<div class="mainc" data-items="'+mainBarItems().length+'"><div class="mn-top">'+mainSearch()+mainTopBtns()+arPanelHtml()+'</div>'+mainMinimap()+mainZoom()+pointersHtml()+mainBar()+'</div>'}
+/* round V7f1: the Mini in the bar's place (card/mini-player.js miniReplacesBar): no bar under it */
+function mainChrome(){return'<div class="mainc" data-items="'+mainBarItems().length+'"><div class="mn-top">'+mainSearch()+mainTopBtns()+arPanelHtml()+'</div>'+mainMinimap()+mainZoom()+pointersHtml()+(typeof miniReplacesBar==="function"&&miniReplacesBar()?"":mainBar())+'</div>'}
 /* the chrome drawn again: an open search keeps its field and its words (world/find.js findHold) */
 function mainPaint(){findHold(mainDraw)}
 /* the self-test sees A phone held sideways (V7b): the phone's class it toggles, which only a landscape phone shows */

@@ -1,0 +1,17 @@
+/* The guide capsule (guide/capsule.js): Azu's face in a 44 px circle (the touch target), the progress ring round it, the voice wave on a
+   small accent disc at its foot (the pause glyph's place while paused), -10 s beside it. Unity: GuideCapsuleView's USS (Native) */
+.gcapsule{position:relative;flex:none;display:inline-flex;align-items:center;gap:var(--ts-space-1)}
+.gcapsule__face{position:relative;flex:none;width:var(--ts-touch-target);height:var(--ts-touch-target);padding:0;border:0;border-radius:var(--ts-radius-round);background:var(--ts-surface);cursor:pointer;overflow:visible}
+.gcapsule__fc{position:absolute;inset:var(--ts-space-1);border-radius:var(--ts-radius-round);overflow:hidden;background:var(--ts-surface-2)}
+.gcapsule__fc>*{width:100%;height:100%;display:block}
+.gcapsule__ring{position:absolute;inset:0;width:100%;height:100%;rotate:-90deg}
+.gcapsule__ring circle{fill:none;stroke-width:3}
+.gcapsule__ring .tr{stroke:var(--ts-line);opacity:.35}
+.gcapsule__ring .pg{stroke:var(--ts-accent);stroke-linecap:round}
+.gcapsule__wv,.gcapsule__pz{position:absolute;right:calc(var(--ts-space-1) * -1);bottom:calc(var(--ts-space-1) * -1);width:var(--ts-space-5);height:var(--ts-space-5);box-sizing:border-box;border-radius:var(--ts-radius-round);
+  display:flex;align-items:center;justify-content:center;gap:2px;background:var(--ts-accent);color:var(--ts-on-accent);box-shadow:0 0 0 2px var(--ts-surface)}
+.gcapsule__wv i{display:block;width:2px;height:60%;border-radius:1px;background:currentColor;transform-origin:50% 50%;transform:scaleY(.3)}
+.gcapsule__pz .ts-icon{width:14px;height:14px}
+/* paused: the face dims (the glyph says Resume; the colour is never the only sign) */
+.gcapsule__face--paused .gcapsule__fc{opacity:.55}
+.gcapsule__b10{flex:none}

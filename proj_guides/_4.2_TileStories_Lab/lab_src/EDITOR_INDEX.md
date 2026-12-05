@@ -107,7 +107,7 @@ No tag means every depth and every audience.
 
 ## 4 · The tree
 
-Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 102 nodes, 757 rows (653 decided, 38 Unity-only, 66 later; 16 item lists). Nodes shown: 23 built, 24 built (part), 46 planned, 6 later, 3 LAB.
+Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 102 nodes, 764 rows (660 decided, 38 Unity-only, 66 later; 16 item lists). Nodes shown: 23 built, 24 built (part), 46 planned, 6 later, 3 LAB.
 Status: **decided** = settled in the Lab (data shape, rows, flow, look, Unity path): build it as written; **Unity-only** = Unity holds it already or builds it its own way (no Lab design: drawn locked or absent in the Lab); **later** = Unity backlog: not designed in the Lab; its block says when. A row's **Part** is the id of the hand-written part that draws it (§5.8).
 Shown: **built** = every part is drawn in Unity (a drawer, or a live row of the index); built (part): some are; **planned** = decided, waits for its milestone; **later** = designed in the Lab round before its milestone; **LAB** = only the Lab draws it; **generated** = a node's and a tab's `shown` is written by render_index.py from the C# sources (the [EditorPart] and [EditorRow] ids, the rows with a `field`), never typed; --check fails on a stale value; EditorShownRule is its twin in C#. The Editor dims every part without a registered drawer and shows its milestone as a chip; EditorPartRegistry fails a part whose block is in BuiltBlocks without a drawer.
 Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2's step 0, the design system; M2a · M2b · M2c = M2's three rounds); LAB = never built; none = no Unity part. A node or tab over several milestones lists them ("M1 · M12"); its parts and rows carry their own.
@@ -592,7 +592,7 @@ Each material is defined once (its tokens per style and mode, its class); a styl
 
 Each screen's options sit inside the element they configure. On tap also defines its looks [D].
 
-- **Scope:** App · **Owner:** Screens and the phone · **Status:** decided · **Block:** M2.0 · **Shown:** built (part) 7 of 21
+- **Scope:** App · **Owner:** Screens and the phone · **Status:** decided · **Block:** M2.0 · **Shown:** built (part) 7 of 22
 - **Unity:** Runtime/UI/Screen (UI Toolkit screens)
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
 - **Never owns:** the first run's options (→ 1.1, 8.2, 8.1); the mascot's look and tips (→ 7.1, 7.4); tag looks (→ 2.3); the finding parts (→ 1.3.7); the Mini player itself (→ 4.1); the medals (→ 6.2); what an entry opens (→ Experiences, Places)
@@ -685,11 +685,11 @@ One registry: a domain registers its actions; every item list picks from it by s
 
 ##### 1.3.4 · Main AR screen [D]
 
-*the wall in the camera: the action bar, pointers, the hint, the strip, the zoom*
+*the wall in the camera: the composer (the Mini, the AI button, Azu, the guide panel), the action bar, pointers, the hint, the strip, the zoom*
 
-- **Scope:** App · **Owner:** Screens and the phone · **Status:** decided · **Block:** M2 · **Shown:** built (part) 1 of 2
+- **Scope:** App · **Owner:** Screens and the phone · **Status:** decided · **Block:** M2 · **Shown:** built (part) 1 of 3
 - **Data:** `D.app.main`, `D.app.pointing`
-- **Parts, in order:** `ap:main` Main AR screen · `ap:bar` The action bar
+- **Parts, in order:** `ap:main` Main AR screen · `ap:arcomp` Composer (M2) · `ap:bar` The action bar
 - **Unity:** Runtime/UI/Screen (UI Toolkit screens)
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
 
@@ -709,7 +709,13 @@ One registry: a domain registers its actions; every item list picks from it by s
 | The finding parts → app.screens.find | decided |  | `ap:main` | One reference row: each finding part's switch, place and words are 1.3.7 Find's. |
 | Where am I · the wall strip | decided | `D.app.main` | `ap:main` | The mini-map and the route's wall strip are one element: folded to a bar, open on a tap. |
 | The wall's welcome → exp.routes | decided |  | `ap:main` | Reference: the wall's welcome (On · Off, the wake, Play, Watch the wall, its words) is the routes' (6.1); this screen only shows it. *Note: Lab: D.app.welcome, drawn in ap:main; its key moves with its block (M10, owner routes).* |
-| The Mini player's place | decided | `D.app.main.miniPlayer` | `ap:main` | Where the card's audio plays on after the card closes (4.1 › Mini player › Shown): The guide's Mini slot (the default: in the guide panel's Look, above the action bar; a tour takes the slot) · Under the search (a slim bar at the top, whatever the Look). *options The guide's Mini slot · Under the search; default "guide".* |
+| Mini position | decided | `D.app.main.miniPlayer` | `ap:arcomp` | Where the Mini (the card minimised, or on the wall) stands: Replaces the bar (the default: the action bar and its AI button give it their place; the guide capsule sits in the Mini) · Above the bar (the bar stays; the capsule sits in the AI button, -10 s and the caption in the Mini). On the wall it always takes the bar's place; the top row stays in every state. *options Replaces the bar · Above the bar; default "bar".* |
+| The guide capsule (read only) | decided |  | `ap:arcomp` | Passive: one component (Azu's face, the tour's progress as a ring, the voice wave; a tap pauses or resumes, -10 s beside it), in the Mini or in the AI button as the Mini position says. Unity: GuideCapsuleView. |
+| Azu starts | decided | `D.app.main.azuStart` | `ap:arcomp` | Where Azu stands when a visitor first meets the wall: Floating, bottom left (the default) · In the AI button. The visitor's own place wins (a drag, Settings › The guide › Azu's place). *options Floating, bottom left · In the AI button; default "float".* |
+| The visitor may move Azu | decided | `D.guide.azuDrag` | `ap:arcomp` | On: a drag moves Azu to either edge and he stays there; carried over the AI button, a "drop here" halo rings it and let go there he jumps in. Off: he stays where the author put him. *options On · Off; default true.* |
+| AI button side | decided | `D.guide.gbSide` | `ap:arcomp` | Where the AI button stands when the bar does not hold it (on the card, during a tour at Compact): bottom left (the default) or bottom right; Azu beside it, on the inside. *options Left · Right; default "left".* |
+| Guide panel | decided | `D.app.main.guidePanel.place` | `ap:arcomp` | Where the guide panel opens, the same place whoever opens it (the AI button or Azu), growing out of the one tapped: Sheet above the bar (the default, full width) · Centred card. What stands under it hides. *options Sheet above the bar · Centred card; default "sheet".* |
+| Guide panel height | decided | `D.app.main.guidePanel.h` | `ap:arcomp` | The panel's height as a share of the screen (46 % by default, the token --ts-guide-panel-h), never past the top row; its rows scroll inside it. *range 30-60 %; default 46.* |
 
 ##### 1.3.6 · Explore and Today's city [D]
 
@@ -1548,6 +1554,7 @@ The card's default-look picks (the sheet and top band) are design cells (Style �
 | Card layout | decided | `D.card.cardCfg` | `s1` | Scroll · Accordion, Open one at a time, top band, swipe strips. |
 | Next card peek | decided | `D.card.cardCfg` | `s1` | At Peek a chip names the next place in the wall's order; a tap opens its card at Half. |
 | Mini player → app.design-system.ui-components | decided |  | `s1` | Reference: the Mini player is one shared component (1.2.4 › Mini player): its look, resume and keeping the audio; its place on the main screen is 1.3.4's. |
+| Mini player › Controls while the guide talks | decided | `D.guide.miniCtl` | `s1` | Row 1 of the Mini while the guide talks, minimised or on the wall: the capsule and -10 s (the default) · the capsule, -10 s and Stop · Tap on the line (no buttons). Row 2 is the live caption. The guide panel's Mini in the card takes the same choice. *options The capsule and -10 s · The capsule, -10 s and Stop · Tap on the line; default "pause".* |
 | Look | decided | `D.card.cardCfg` | `s1` | The sheet and top band picks. |
 | Mode a visitor starts on → app.design-system.looks | decided |  | `s1` | Reference: light or dark until the visitor picks is 1.2.1 Looks' (its one row). |
 | **Sound** | decided |  | `s1snd` | The cue each card event plays (one pick each from 1.4's cues, with its own Try). |
@@ -2653,7 +2660,7 @@ Each TODO line of the Lab's `tree.js` with the round it named (rounds that will 
 | 1.2 | What a theme changes (V9): Premium's or Playful's own values across the wall | P3.5b | retired: What an audience changes (V8) · What a theme changes (V9) · What a visit length changes (V11) |
 | 1.2 | Playful's doodles in UI icons (W's kids kit) | P4 | 1.2.3 › Playful's doodles in UI icons (later · M15) |
 | 1.2 | The action bar's look | P4 | 1.3.4 › Action bar › Fill · Labels · Shape (decided) |
-| 1.3 | Main AR screen: the Mini player's place | P6 | 1.3.4 › The Mini player's place (decided) |
+| 1.3 | Main AR screen: the Mini player's place | P6 | 1.3.4 › Mini position (decided) |
 | 1.3 | Explore menu: Games and Moments, the order by audience, Longest tour | after P6 | app.screens.explore-menu.games-the-order-by-audience |
 | 1.3 | Album: the Collection games (6.2) | after P6 | retired: Collections (6.2), Album: the Collection games (1.3), a Collection's reward (6.0) |
 | 1.3 | Settings and You: Downloads, Detail level, Sound of the place, hand gestures | after P6 | 1.3.3 › Downloads (decided) |

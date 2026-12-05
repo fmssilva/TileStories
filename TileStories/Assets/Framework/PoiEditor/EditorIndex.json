@@ -4088,7 +4088,7 @@
        "role": "[D]",
        "owner": "screens",
        "status": "decided",
-       "sub": "the wall in the camera: the action bar, pointers, the hint, the strip, the zoom",
+       "sub": "the wall in the camera: the composer (the Mini, the AI button, Azu, the guide panel), the action bar, pointers, the hint, the strip, the zoom",
        "help": "",
        "block": "M2",
        "shown": "built (part)",
@@ -4110,6 +4110,15 @@
           "ap:main"
          ],
          "inline": true
+        },
+        {
+         "id": "ap:arcomp",
+         "name": "Composer",
+         "status": "decided",
+         "lab": [
+          "ap:arcomp"
+         ],
+         "block": "M2"
         },
         {
          "id": "ap:bar",
@@ -4368,25 +4377,140 @@
         },
         {
          "id": "app.screens.main-ar-screen.the-mini-player-s-place",
-         "name": "The Mini player's place",
+         "name": "Mini position",
          "kind": "row",
          "status": "decided",
-         "part": "ap:main",
-         "help": "Where the card's audio plays on after the card closes (4.1 › Mini player › Shown): The guide's Mini slot (the default: in the guide panel's Look, above the action bar; a tour takes the slot) · Under the search (a slim bar at the top, whatever the Look).",
+         "part": "ap:arcomp",
+         "help": "Where the Mini (the card minimised, or on the wall) stands: Replaces the bar (the default: the action bar and its AI button give it their place; the guide capsule sits in the Mini) · Above the bar (the bar stays; the capsule sits in the AI button, -10 s and the caption in the Mini). On the wall it always takes the bar's place; the top row stays in every state.",
          "block": "M2",
          "data": "D.app.main.miniPlayer",
          "options": [
           {
-           "key": "guide",
-           "name": "The guide's Mini slot"
+           "key": "bar",
+           "name": "Replaces the bar"
           },
           {
-           "key": "top",
-           "name": "Under the search"
+           "key": "above",
+           "name": "Above the bar"
           }
          ],
          "cell": "none",
-         "default": "guide"
+         "default": "bar"
+        },
+        {
+         "id": "app.screens.main-ar-screen.the-guide-capsule",
+         "name": "The guide capsule",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:arcomp",
+         "help": "Passive: one component (Azu's face, the tour's progress as a ring, the voice wave; a tap pauses or resumes, -10 s beside it), in the Mini or in the AI button as the Mini position says. Unity: GuideCapsuleView.",
+         "block": "M2"
+        },
+        {
+         "id": "app.screens.main-ar-screen.azu-starts",
+         "name": "Azu starts",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:arcomp",
+         "help": "Where Azu stands when a visitor first meets the wall: Floating, bottom left (the default) · In the AI button. The visitor's own place wins (a drag, Settings › The guide › Azu's place).",
+         "block": "M2",
+         "data": "D.app.main.azuStart",
+         "options": [
+          {
+           "key": "float",
+           "name": "Floating, bottom left"
+          },
+          {
+           "key": "btn",
+           "name": "In the AI button"
+          }
+         ],
+         "cell": "none",
+         "default": "float"
+        },
+        {
+         "id": "app.screens.main-ar-screen.the-visitor-may-move-azu",
+         "name": "The visitor may move Azu",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:arcomp",
+         "help": "On: a drag moves Azu to either edge and he stays there; carried over the AI button, a \"drop here\" halo rings it and let go there he jumps in. Off: he stays where the author put him.",
+         "block": "M2",
+         "data": "D.guide.azuDrag",
+         "options": [
+          {
+           "key": true,
+           "name": "On"
+          },
+          {
+           "key": false,
+           "name": "Off"
+          }
+         ],
+         "cell": "none",
+         "default": true
+        },
+        {
+         "id": "app.screens.main-ar-screen.ai-button-side",
+         "name": "AI button side",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:arcomp",
+         "help": "Where the AI button stands when the bar does not hold it (on the card, during a tour at Compact): bottom left (the default) or bottom right; Azu beside it, on the inside.",
+         "block": "M2",
+         "data": "D.guide.gbSide",
+         "options": [
+          {
+           "key": "left",
+           "name": "Left"
+          },
+          {
+           "key": "right",
+           "name": "Right"
+          }
+         ],
+         "cell": "none",
+         "default": "left"
+        },
+        {
+         "id": "app.screens.main-ar-screen.guide-panel",
+         "name": "Guide panel",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:arcomp",
+         "help": "Where the guide panel opens, the same place whoever opens it (the AI button or Azu), growing out of the one tapped: Sheet above the bar (the default, full width) · Centred card. What stands under it hides.",
+         "block": "M2",
+         "data": "D.app.main.guidePanel.place",
+         "options": [
+          {
+           "key": "sheet",
+           "name": "Sheet above the bar"
+          },
+          {
+           "key": "card",
+           "name": "Centred card"
+          }
+         ],
+         "cell": "none",
+         "default": "sheet"
+        },
+        {
+         "id": "app.screens.main-ar-screen.guide-panel-height",
+         "name": "Guide panel height",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:arcomp",
+         "help": "The panel's height as a share of the screen (46 % by default, the token --ts-guide-panel-h), never past the top row; its rows scroll inside it.",
+         "block": "M2",
+         "data": "D.app.main.guidePanel.h",
+         "range": {
+          "min": 30,
+          "max": 60,
+          "step": 1,
+          "unit": "%"
+         },
+         "cell": "none",
+         "default": 46
         }
        ]
       },
@@ -9535,6 +9659,31 @@
        "to": "app.design-system.ui-components",
        "shows": "D.card.cardCfg",
        "block": "M1"
+      },
+      {
+       "id": "card.card.mini-player.controls-while-the-guide-talks",
+       "name": "Mini player › Controls while the guide talks",
+       "kind": "row",
+       "status": "decided",
+       "part": "s1",
+       "help": "Row 1 of the Mini while the guide talks, minimised or on the wall: the capsule and -10 s (the default) · the capsule, -10 s and Stop · Tap on the line (no buttons). Row 2 is the live caption. The guide panel's Mini in the card takes the same choice.",
+       "data": "D.guide.miniCtl",
+       "options": [
+        {
+         "key": "pause",
+         "name": "The capsule and -10 s"
+        },
+        {
+         "key": "pausestop",
+         "name": "The capsule, -10 s and Stop"
+        },
+        {
+         "key": "line",
+         "name": "Tap on the line"
+        }
+       ],
+       "cell": "none",
+       "default": "pause"
       },
       {
        "id": "card.card.look",
@@ -16338,9 +16487,9 @@
  "counts": {
   "tabs": 10,
   "nodes": 102,
-  "rows": 757,
+  "rows": 764,
   "rowsAddedFromLog": 96,
-  "decided": 653,
+  "decided": 660,
   "unityOnly": 38,
   "later": 66,
   "itemLists": 16,

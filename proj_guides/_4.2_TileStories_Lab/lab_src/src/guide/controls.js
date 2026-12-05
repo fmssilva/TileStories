@@ -1,7 +1,8 @@
 /* The tour's Stop and Previous: Stop with its Undo toast (or Ask first) and the resume point (the step and the sentence); Previous replays the sentence being said.
    Round 17b (the developer, 2026-11-12): the toast offers the one way back into a stopped tour (guide/saved-place.js's svOffer): "Continue the
    tour (step 5 of 13)", back to the step and the sentence, and "Start again", the same words as the ✦ menu, the hero and the invitation. */
-D.guide.stopUndo="toast";G.resumeAt=null;
+/* round V7f1 (the V1f4 mockup): Ask first is the default; the Undo toast an option */
+D.guide.stopUndo="ask";G.resumeAt=null;G.stopFrom=null;
 /* ----- the resume point: where the visitor's Stop left the tour, the step and the first word of the sentence being said, for its point. It
    is kept after the toast is gone (the ✦ menu, the hero and the invitation offer Continue the tour) until the tour is continued, reaches
    its end or starts again from its start ----- */
@@ -15,15 +16,16 @@ on("runStep.after",function(){var st=D.tour.guideSteps[G.i];if(st&&st.act==="end
    the one offer's words). Ask first: the tour pauses and asks ----- */
 /* P3.4a2: both are the Message (components/messages.js): the question a toast with its two answers (role alertdialog); the stopped toast its
    words, Continue the main button the full row under them, then one quiet line (Start again · What next?) */
+/* round V7f1: the question is a small sheet over the Mini (or the panel's foot): Continue the visit · Stop, the visit going on first */
 function stopUiHtml(kind){if(kind==="ask")return compHtml("message",{form:"toast",text:TXT("guide_stop_ask"),role:"alertdialog",hook:"gstopask",attrs:' aria-label="'+TXH("guide_stop_ask")+'"',
-    actions:[{label:TXT("guide_stop_yes"),kind:"main",size:"s",attrs:' data-gstop="yes"'},{label:TXT("guide_stop_no"),kind:"tonal",size:"s",attrs:' data-gstop="no"'}]});
+    actions:[{label:TXT("guide_stop_no"),kind:"tonal",size:"s",attrs:' data-gstop="no"'},{label:TXT("guide_stop_yes"),kind:"main",size:"s",attrs:' data-gstop="yes"'}]});
   /* a route's stop stopped (round P10.1): the route's own offer, "Continue the tour (stop 2 of 4)" (stopToast.offer: world/route-resume.js) */
   var ro=firstAnswer("stopToast.offer"),of=ro||svOffer()||{n:G.i+1,of:Math.max(1,svTour().length)};
   /* round 17c (the developer): under the gold Continue, one quiet line: Start again and What next? (the tour's end panel, paused: guide/tour-end.js) */
   return compHtml("message",{form:"toast",stack:true,text:TXT("guide_stopped"),role:"status",hook:"gtoast gtsv",attrs:' aria-label="'+TXH("guide_stopped")+'"',
     actions:[{label:ro?ro.label:svLabel(of),kind:"main",size:"s",width:"full",hook:"gtcont",attrs:' data-gstop="resume"'}],
     quiet:[{label:TXT("sv_again"),kind:"soft",size:"s",hook:"gtagain",attrs:' data-gstop="again"'}].concat(typeof teOpenPaused==="function"&&D.guide.teOn?[{label:TXT("te_title"),kind:"soft",size:"s",hook:"gtnext",attrs:' data-gstop="next"'}]:[])})}
-function hideStopUi(){clearTimeout(G.toastT);ph.querySelectorAll(".gtoast,.gstopask").forEach(function(x){x.remove()})}
+function hideStopUi(){clearTimeout(G.toastT);ph.classList.remove("stop-asking");ph.querySelectorAll(".gtoast,.gstopask").forEach(function(x){x.remove()})}
 /* above whatever is at the foot of the phone: the dock, the guide's button, the Navigation Bar */
 /* the message's Place option (Toasts appear: at the bottom, at the top): at the top it sits under the card's top bar (F17) */
 function placeStopUi(d){var pr=ph.getBoundingClientRect(),q=pr.height/ph.offsetHeight,top=ph.offsetHeight-12;
@@ -31,13 +33,19 @@ function placeStopUi(d){var pr=ph.getBoundingClientRect(),q=pr.height/ph.offsetH
   /* only what stands under the message lifts it (round V1: a landscape phone's ✦ sits in the rail at the trailing edge, beside the message, and
      lifted it over the notices under the search) */
   var dr=d.getBoundingClientRect();
-  [ph.querySelector(".gdock"),ph.querySelector(".gbtn-wrap"),ph.querySelector(".gbubble"),document.getElementById("navbar")].forEach(function(e){if(!e||getComputedStyle(e).display==="none")return;var r=e.getBoundingClientRect();if(r.height&&r.top>pr.top+pr.height/2&&r.left<dr.right&&r.right>dr.left)top=Math.min(top,(r.top-pr.top)/q)});
+  /* round V7f1: the Mini too (the question sits just above it; it stays until answered) */
+  [ph.querySelector(".gdock"),ph.querySelector(".gbtn-wrap"),ph.querySelector(".gbubble"),ph.querySelector(".cmini"),document.getElementById("navbar")].forEach(function(e){if(!e||getComputedStyle(e).display==="none")return;var r=e.getBoundingClientRect();if(r.height&&r.top>pr.top+pr.height/2&&r.left<dr.right&&r.right>dr.left)top=Math.min(top,(r.top-pr.top)/q)});
   d.style.bottom=Math.round(ph.offsetHeight-top+10)+"px"}
-function stopUi(kind){hideStopUi();var w=document.createElement("div");w.innerHTML=stopUiHtml(kind);var d=w.firstChild;ph.appendChild(d);placeStopUi(d);if(kind!=="ask")G.toastT=setTimeout(hideStopUi,5000);return d}
+function stopUi(kind){hideStopUi();var w=document.createElement("div");w.innerHTML=stopUiHtml(kind);var d=w.firstChild;ph.appendChild(d);placeStopUi(d);if(kind!=="ask")G.toastT=setTimeout(hideStopUi,5000);
+  else{ph.classList.add("stop-asking");fxPlay(d,fxResolve("enter_panel"))}return d}
+/* round V7f1: X on the Mini while the tour plays: Ask first pauses and asks (the Mini stays until it is answered); the toast stops at once */
+on("miniClose.answer",function(){if(!G.on||D.guide.stopUndo!=="ask")return;G.stopFrom="mini";G.explicitPause=true;pauseTour();G.explicitPause=false;stopUi("ask");return true});
+/* Stop answered from the Mini: the card goes with the tour (closed, or off the wall) */
+function stopFromMini(){if(G.stopFrom!=="mini")return;G.stopFrom=null;if(typeof mpopHide==="function")mpopHide();if(typeof cwOn==="function"&&cwOn())cwOff();sheetTo("closed");renderPhone(false)}
 on("stopTap.answer",function(){if(!G.on)return;if(D.guide.stopUndo==="ask"){G.explicitPause=true;pauseTour();G.explicitPause=false;stopUi("ask");return true}
   keepResume();stopTour();stopUi("toast");return true});
 ph.addEventListener("click",function(e){var t=e.target.closest("[data-gstop]");if(!t)return;e.stopPropagation();var k=t.dataset.gstop;
-  if(k==="resume"){if(firstAnswer("stopToast.continue")===true){hideStopUi();return}svContinue();return}if(k==="again"){hideStopUi();if(firstAnswer("stopToast.again")===true)return;startTour();return}if(k==="next"){hideStopUi();teOpenPaused();return}hideStopUi();if(k==="yes"){keepResume();stopTour()}else if(k==="no")resumeTour()},true);
+  if(k==="resume"){if(firstAnswer("stopToast.continue")===true){hideStopUi();return}svContinue();return}if(k==="again"){hideStopUi();if(firstAnswer("stopToast.again")===true)return;startTour();return}if(k==="next"){hideStopUi();teOpenPaused();return}hideStopUi();if(k==="yes"){keepResume();stopTour();stopFromMini()}else if(k==="no"){G.stopFrom=null;resumeTour();if(typeof miniPaint==="function")miniPaint()}},true);
 /* a start from the start (not a demo's tour) is Start again: this visit's place goes (round 17b; the next visit's: guide/saved-place.js) */
 on("startTour.before",function(from){hideStopUi();if(!from&&!(G.demoTour||G.atForce||ui.howSaved))G.resumeAt=null});
 /* ----- Previous: mid-sentence it says the sentence again from its first word; a second tap within 2 s goes to the step before ----- */
@@ -51,7 +59,7 @@ on("modelSig.sig",function(h){return sigWant(/D\.guide\.stopUndo/)?h+"#stop:"+st
 
 /* Editor: Guide tab > Guide panel gets Stop */
 on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
-  addRows(d,"s7dock",row("Stop",pseg("D.guide.stopUndo",["toast","ask"],["Undo toast","Ask first"]),"Undo toast: Stop ends the tour at once, with no question, and a toast says “Tour stopped” with “Continue the tour (step 5 of 13)” and “Start again” for 5 s; Continue goes back to the step and the sentence it stopped at. The place is kept after the toast is gone: the ✦ menu, the hero and the invitation offer the same (Ways in › Continue the tour). Ask first: the tour pauses and asks “Stop the tour?” (Stop / Keep listening). Previous, mid-sentence, says the sentence again; a second tap within 2 s goes to the step before."),"The mascot's own words");
+  addRows(d,"s7dock",row("Stop",pseg("D.guide.stopUndo",["ask","toast"],["Ask first","Undo toast"]),"Ask first (the default): X on the Mini, or Stop, pauses the guide and a small sheet asks “Stop the visit?” (Continue the visit / Stop); the Mini stays until it is answered; with the guide silent X closes at once. Undo toast: Stop ends the tour at once, with no question, and a toast says “Tour stopped” with “Continue the tour (step 5 of 13)” and “Start again” for 5 s; Continue goes back to the step and the sentence it stopped at. The place is kept after the toast is gone: the ✦ menu, the hero and the invitation offer the same (Ways in › Continue the tour). Previous, mid-sentence, says the sentence again; a second tap within 2 s goes to the step before."),"The mascot's own words");
   return d.innerHTML});
 /* the row's demo: Stop pressed mid-sentence at Mini: the toast, or the question */
 rowDemos({"D.guide.stopUndo":{tour:"g5",dock:"mini",act:function(){var b=ph.querySelector('.gd-mini [data-g="stop"]')||ph.querySelector('.gd-ctl [data-g="stop"]');if(b)b.click()},ring:".gtoast|.gstopask"}});

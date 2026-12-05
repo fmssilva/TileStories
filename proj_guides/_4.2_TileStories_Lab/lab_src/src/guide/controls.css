@@ -3,3 +3,5 @@
 /* P3.4a2: the toast and the question are the Message (components/messages.js); here only their place over the phone's foot */
 .gtoast,.gstopask{position:absolute;left:var(--ts-space-3);right:var(--ts-space-3);z-index:17}
 .ts-motion-reduced .gtoast,.ts-motion-reduced .gstopask{animation:none}
+/* round V7f1: while the stop question shows over the Mini, the media pop-out steps back (the question is the one thing to answer) */
+.ph.stop-asking .mpop{display:none}

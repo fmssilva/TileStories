@@ -27,7 +27,7 @@ function cwShow(){var p=wtPlaceOfCard();if(!p)return false;ui.cw={place:p.id,fro
 function cwOff(){if(!ui.cw)return;ui.cw=null;var o=ph.querySelector(".cwall");if(o)o.remove()}
 /* one part's panel (the front one with its header and next) */
 function cwPartHtml(q,i,front,n){return'<div class="cw-b ts-mat-glass ts-mat-glass--raised ts-mat-glass--read'+(front?" cw-b--front":"")+'" data-cwb="'+i+'"'+(front?"":' role="button" tabindex="0" aria-label="'+esc(q.title)+'"')+'>'+
-  (front?'<div class="cw-h">'+compHtml("iconButton",{icon:"close",size:"s",over:true,aria:TXT("card_close"),attrs:' data-cwx="1"'})+cardWhereHtml("wall",false)+'</div>':"")+
+  /* round V7f1: no header on the wall: X, Screen and ⌄ are the Mini's (card/mini-player.js), one control each */
   '<small class="cw-eye">'+esc(q.eye)+'</small><b class="cw-t">'+esc(q.title)+'</b>'+(q.text?'<p class="cw-p">'+esc(q.text)+'</p>':"")+
   (front&&n>1?'<div class="cw-f"><span class="cw-n">'+(i+1)+' / '+n+'</span>'+compHtml("iconButton",{icon:"next",size:"s",over:true,aria:TXT("cw_next"),attrs:' data-cwn="1"'})+'</div>':"")+'</div>'}
 function cwHtml(){var parts=cwParts(),f=Math.min(ui.cw.front,parts.length-1),fan=D.guide.cwForm==="fan",h="";
@@ -50,10 +50,8 @@ on("camPaint.after",function(){if(cwOn())cwPlace(ph.querySelector(".cwall"))});
 /* another screen, a marker's card, a tour: the panel goes */
 on("screenChanged",function(d){if(ui.cw&&(ui.view!=="main"||ui.stop!=="closed"))cwOff()});
 on("tap.opened",cwOff);
-/* the wall's chrome stays away while the card is on the wall (it is the card, open) */
-on("main.covered",function(){if(cwOn())return true});
+/* round V7f1: the wall's top row stays while the card is on the wall; the Mini stands in the bar's place (card/mini-player.js) */
 ph.addEventListener("click",function(e){var t=e.target;if(!t.closest||!t.closest(".cwall"))return;
-  if(t.closest("[data-cwx]")){e.stopPropagation();cwOff();if(G.on&&firstAnswer("stopTap.answer")===undefined)stopTour();feedback("tap");renderPhone(false);return}
   if(t.closest("[data-cwn]")){e.stopPropagation();ui.cw.front=(ui.cw.front+1)%cwParts().length;feedback("tap");cwPaint();return}
   var b=t.closest(".cw-b:not(.cw-b--front)");if(b){e.stopPropagation();ui.cw.front=+b.dataset.cwb;feedback("tap");cwPaint();return}},true);
 /* Where a story opens: On the wall (On tap's Story; never a marker's own tap while the camera is off) */
@@ -68,8 +66,8 @@ on("modelSig.sig",function(h){if(!sigWant(/^@D\.guide\.(cwForm|storyWhere)/))ret
 /* Ask Azu's console: the card on the wall in its two forms (the V1b prints), by the toggle as the visitor presses it */
 AGSCENES.push({id:"v1b_cardwall",where:"wall",label:"V1b · the card on the wall: the card's Screen ‖ Wall toggle, then the panel beside its place (Panel, then Fan)",
   q:T("nothing: opens the Ribeira Palace's card and presses Wall in its header","nada: abre o cartão do Paço da Ribeira e carrega em Parede no cabeçalho"),
-  expect:T("The card goes; a panel beside the place, tied by a string, its title and its first part readable; Fan: the parts fanned behind it; Screen brings the card back.","O cartão sai; um painel ao lado do sítio, preso por um fio, com o título e a primeira parte legíveis; Leque: as partes em leque atrás; Ecrã traz o cartão de volta."),
+  expect:T("The card goes; a panel beside the place, tied by a string, its title and its first part readable, the Mini at the foot; Fan: the parts fanned behind it; a tap on the Mini's name brings the card back.","O cartão sai; um painel ao lado do sítio, preso por um fio, com o título e a primeira parte legíveis, o Mini em baixo; Leque: as partes em leque atrás; um toque no nome do Mini traz o cartão de volta."),
   setup:function(){if(G.on)stopTour();if(typeof wtEnd==="function")wtEnd();cwOff();if(LAB.wall!=="lisbon")setWall("lisbon");if(ui.tap)tapClose(true);pointOpen("painting");goScreen("main",{stop:"half"});renderAll(false)},
   act:function(){var d={},b=ph.querySelector('.ts-topbar [data-cw="wall"]');if(!b)return Promise.resolve([false,"no Wall in the card's header",d]);b.click();
     return gsWait(500).then(function(){var s=ph.querySelector(".cwall .cw-stack");d.panel=!!s;d.card=ui.stop;var r=s&&s.getBoundingClientRect(),P=ph.getBoundingClientRect();d.inside=!!r&&r.left>=P.left-1&&r.right<=P.right+1;
-      if(!d.panel||d.card!=="closed"||!d.inside)return[false,"the panel beside the place",d];var sc=ph.querySelector('.cwall [data-cw="screen"]');sc.click();return gsWait(500).then(function(){d.back=ui.stop;return[d.back==="half"&&!ph.querySelector(".cwall"),"the card on the wall and back",d]})})}});
+      d.mini=!!ph.querySelector(".cmini.cmini--wall");if(!d.panel||d.card!=="closed"||!d.inside||!d.mini)return[false,"the panel beside the place, the Mini on the wall",d];var sc=ph.querySelector('.cmini [data-cmini="open"]');sc.click();return gsWait(500).then(function(){d.back=ui.stop;return[d.back==="half"&&!ph.querySelector(".cwall"),"the card on the wall and back",d]})})}});

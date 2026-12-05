@@ -280,7 +280,8 @@ function wallPostDraw(c,b,q,C){var k=q.k,r=Math.min(b.h/2,5*k),W={wood:themeVar(
 /* round V1d: the bottom sheets over the wall (the Mini: card/mini-player.js; the time control open low: world/time-control.js). The names keep
    above them (a place under one hides its name; wallLabelBand) and Azu's home stands above one (world/guide-button.js azHomeBox), back once
    it is gone. -> the highest top (phone px) of a shown sheet across [l, r], else null. Unity: the AppShell's bottom-sheet rects */
-var WALL_SHEETS=".cmini,.tc--menu";
+/* round V7f1: the media pop-out, the stop question over the Mini and the guide's fixed panel too (things under an open control hide) */
+var WALL_SHEETS=".cmini,.tc--menu,.mpop,.ph.stop-asking .gstopask,.gbmenu.gb-sheet";
 /* round V1e: a marker under a shown sheet hides too (the crown on a tablet met the Mini's top): its touch box (phone px) meets a sheet's
    rect; the rects read once a frame. Unity: the same rects against the markers' screen boxes */
 var WS_CACHE={t:-1,r:22,rects:[]};
@@ -289,6 +290,12 @@ function wallSheetRects(){var t=performance.now();if(t-WS_CACHE.t>12){WS_CACHE.t
 function wallUnderSheet(x,y){var c=wallSheetRects(),r=c.r;return c.rects.some(function(b){return x+r>b.l&&x-r<b.l+b.w&&y+r>b.t&&y-r<b.t+b.h})}
 on("world.placeMarker",function(p){var P=worldToScreen(p.pos.x,p.pos.y);if(wallUnderSheet(P.x,P.y))return"hide"});
 on("miniPaint.after",function(){WS_CACHE.t=-1;if(typeof worldKick==="function")worldKick()});
+/* round V7f1: the pieces drawn over the wall in the page (the pointers' chips, a model's name, a reconstruction label) hide under a shown
+   sheet too, never peeking through its glass; a sheet's own pieces stay. Unity: the same rects against those elements' world bounds */
+var WS_UNDER=".mn-ptr,.ts-model-wall__label,.ts-recon";
+function wallSheetHide(){var R=[].filter.call(ph.querySelectorAll(WALL_SHEETS),function(el){return el.getClientRects().length}).map(phRect);
+  [].forEach.call(ph.querySelectorAll(WS_UNDER),function(el){if(el.closest(WALL_SHEETS))return;var hit=false;if(R.length){var b=phRect(el);hit=R.some(function(c){return b.l<c.l+c.w&&b.l+b.w>c.l&&b.t<c.t+c.h&&b.t+b.h>c.t})}el.classList.toggle("ws-under",hit)})}
+["miniPaint.after","fabLayer.after","camPaint.after","renderPhone.after"].forEach(function(ev){on(ev,function(){setTimeout(wallSheetHide,0)})});
 function wallSheetTop(l,r){var t=null;[].forEach.call(ph.querySelectorAll(WALL_SHEETS),function(el){if(!el.getClientRects().length)return;var b=phRect(el);if(b.l<r&&b.l+b.w>l&&(t===null||b.t<t))t=b.t});return t}
 function wallLabelBand(e){var M=6,top=M,bot=e.H-M,right=e.W-M,sr=ph.querySelector(".mainc .mn-top"),br=ph.querySelector(".mainc .mn-bar"),sh=wallSheetTop(0,e.W);
   /* round V4: a bar that stands as a rail (a landscape phone: taller than wide) bounds the names at its side, as it bounds the pointers

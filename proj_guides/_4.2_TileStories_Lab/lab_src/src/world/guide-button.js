@@ -32,16 +32,18 @@ function gbSpot(tour){return tour&&!(ui.view==="main"&&ui.stop==="peek")?"tour":
 /* round V1c (the developer): the bar's middle is the AI button only; the mascot stands apart on the wall (at his home: world/guide-button.js
    azHome; with Guide button = The mascot only he is still the button). fab: fabLayer's copy (a minimised tour's included), taken away at
    its next draw: never a hidden copy left behind */
+/* round V7f1: with the Mini above the bar and the guide talking, the AI button's slot holds the guide capsule (guide/capsule.js) */
+function gbCapsuleHere(tour){return!!tour&&typeof miniOn==="function"&&miniOn()&&!miniReplacesBar()&&D.guide.miniCtl!=="line"}
 function gbWrapHtml(tour,fab){var place=gbSpot(tour),wall=place==="wall",az=gbAzu()&&wall&&!(gbOn()&&azIn())?'<button type="button" class="azfab'+(wall?" onwall":"")+'" aria-label="'+TXH("fab_label")+'">'+mascotStill()+'</button>':"",
     pz=tour&&ui.dockH==="compact"?'<button type="button" class="gb-pause" data-g="'+(G.paused?"play":"pause")+'" aria-label="'+(G.paused?TXH("guide_ctrl_play"):TXH("guide_ctrl_pause"))+'">'+uiIcon(G.paused?"play":"pause")+'</button>':"";
-  return'<div class="gbtn-wrap side-'+D.guide.gbSide+(wall?" onwall":"")+(tour&&!fab?" intour":tour?" gb-mintour":"")+(place==="foot"?" gb-infoot":place==="head"?" gb-inhead":"")+'" data-gbplace="'+place+'">'+(gbOn()||!wall?gbHtml(tour):"")+pz+az+'</div>'}
+  return'<div class="gbtn-wrap side-'+D.guide.gbSide+(wall?" onwall":"")+(tour&&!fab?" intour":tour?" gb-mintour":"")+(place==="foot"?" gb-infoot":place==="head"?" gb-inhead":"")+'" data-gbplace="'+place+'">'+(gbCapsuleHere(tour)?gcapHtml({hook:"gb-gcapsule"}):gbOn()||!wall?gbHtml(tour):"")+pz+az+'</div>'}
 function fabLayer(){emitLatestFirst("fabLayer.before");ph.querySelectorAll(".gbtn-wrap:not(.intour),.gbmenu").forEach(function(x){x.remove()});
   /* round V1b: a tour playing with the card minimised keeps the button in the bar's slot, its ring the tour's progress (status in view) */
   var minTour=G.on&&ui.view==="main"&&ui.stop==="peek";
   if(!(ui.view==="main"||ui.view==="explore"&&!cameraOn())||G.on&&!minTour||G.gb.tour&&!minTour||(overlayOn("ask")&&ui.stop==="closed")||(ui.stop!=="closed"&&heroStartSeen())){setOverlay("menu",false);gbBand();return}
   var xh=gbSpot(false)==="head"&&ph.querySelector(".xp-h");if(xh){var xc=xh.querySelector("[data-xpwall]");(xc||xh).insertAdjacentHTML(xc?"beforebegin":"beforeend",gbWrapHtml(false))}
   else ph.insertAdjacentHTML("beforeend",gbWrapHtml(minTour,true));
-  if(overlayOn("menu")){ph.insertAdjacentHTML("beforeend",gbMenuHtml());var gm=ph.querySelector(".gbmenu");placeNear(gm);gbGrowFrom(gm)}
+  if(overlayOn("menu")){ph.insertAdjacentHTML("beforeend",gbMenuHtml());var gm=ph.querySelector(".gbmenu");gbPanelPlace(gm);gbGrowFrom(gm)}
   gbClear();gbFootAlign();gbAvoid();gbBand();emit("fabLayer.after")}
 /* on a sheet the ✦ stands in the card's own bar when that bar is the sheet's foot (Half: Close · ✦ … Contents), right after Close, on the
    bar's line; with the bar up at the head (Full) it keeps the foot's leading corner (the style sheet's place) */
@@ -75,20 +77,24 @@ seenLabel({label:function(){return ph.querySelector(".gbtn:not(.tour) .gb-lab")}
   done:function(){return G.gb.folded},add:function(ms){return G.gb.shown+=ms},fold:function(){G.gb.folded=true;var l=ph.querySelector(".gbtn:not(.tour) .gb-lab");if(l)l.classList.add("fold")}});
 /* the menu just above the ✦ and Azu, on their side */
 var GB_NOTCH=47,GB_MENU_MIN=160;
-function placeNear(d){var az=d&&d.classList.contains("gbmenu")&&G.gb.from==="azu"&&ph.querySelector(".azfab.az-free");if(az){gbBesideAzu(d,az);return}var w=ph.querySelector(".gbtn-wrap");if(!w)return;var pr=ph.getBoundingClientRect(),q=pr.height/ph.offsetHeight,r=w.getBoundingClientRect();
+function placeNear(d){var w=ph.querySelector(".gbtn-wrap");if(!w)return;var pr=ph.getBoundingClientRect(),q=pr.height/ph.offsetHeight,r=w.getBoundingClientRect();
   d.style.bottom=Math.round((pr.bottom-r.top)/q+8)+"px";if(D.guide.gbSide==="right"){d.style.right=Math.round((pr.right-r.right)/q)+"px";d.style.left="auto"}else{d.style.left=Math.round((r.left-pr.left)/q)+"px";d.style.right="auto"}
   /* the menu stays inside the phone's side margins: aligned to a ✦ near the edge (the wall's corner), its 224 px could run past it */
   /* (P10.13: every domain offers its row here (time, the map, the games, the moments, stories): on the wall the menu can grow past the
      phone's top; it keeps to the room above the ✦, under the notch (47 px), and scrolls inside it) */
   var room=Math.floor((r.top-pr.top)/q-8-GB_NOTCH);d.style.maxHeight=Math.max(GB_MENU_MIN,room)+"px";d.style.overflowY="auto";
   var m=parseFloat(themeVar("--ts-space-2"))||8,W=ph.offsetWidth,x=d.offsetLeft,dw=d.offsetWidth;if(x+dw>W-m){d.style.left=Math.max(m,W-m-dw)+"px";d.style.right="auto"}else if(x<m){d.style.left=m+"px";d.style.right="auto"}}
-/* round V1c: the AI panel opened by the mascot comes out of him: above him at his side while there is room (it scrolls inside it), else
-   beside him on his inner side, its middle at his; always between the top row and the bar (a rail at the side: the screen's foot) */
-function gbBesideAzu(d,az){var a=phRect(az),W=ph.offsetWidth,H=ph.offsetHeight,m=parseFloat(themeVar("--ts-space-2"))||8,bar=ph.querySelector(".mn-bar .ts-navbar"),bb=bar&&bar.getClientRects().length?phRect(bar):null,
-    lo=GB_NOTCH,hi=(bb&&bb.w>bb.h?bb.t:H)-m,right=a.l+a.w/2>W/2,above=a.t-m-lo;d.style.overflowY="auto";d.style.right="auto";
-  if(above>=GB_MENU_MIN*1.5){d.style.maxHeight=Math.floor(above)+"px";d.style.top="auto";d.style.bottom=Math.round(H-a.t+m)+"px";var w0=d.offsetWidth;d.style.left=Math.round(right?W-m-w0:m)+"px";return}
-  d.style.maxHeight=Math.max(GB_MENU_MIN,hi-lo)+"px";d.style.bottom="auto";var dw=d.offsetWidth,dh=d.offsetHeight,x=right?a.l-m-dw:a.l+a.w+m;x=Math.max(m,Math.min(W-m-dw,x));
-  d.style.left=Math.round(x)+"px";d.style.top=Math.round(Math.max(lo,Math.min(hi-dh,a.t+a.h/2-dh/2)))+"px"}
+/* ----- round V7f1 (the V1f4 mockup): the guide panel's one place, whoever opens it (the AI button or Azu): App › 1.3.4 › Composer ›
+   Guide panel. Sheet above the bar (the default): full width at the screen's sides, its foot above the bar (or the Mini in its place),
+   its height --ts-guide-panel-h (a share of the screen, 46 %), the rows scrolling inside it. Centred card: the same height, centred
+   between the top row and the bar. Things under it hide (world/world.js WALL_SHEETS). It still grows out of whoever opened it
+   (gbGrowFrom: the page opens from its origin). Unity: GuidePanelView placed by the AppShell over the NavBarView (Native) ----- */
+function gbPanelPlace(d){if(!d)return;var gp=D.app.main.guidePanel,H=ph.offsetHeight,m=parseFloat(themeVar("--ts-space-3"))||12,g=parseFloat(themeVar("--ts-space-2"))||8,
+    bar=ph.querySelector(".mn-bar .ts-navbar")||ph.querySelector(".cmini"),bb=bar&&bar.getClientRects().length?phRect(bar):null,foot=bb&&bb.w>bb.h?bb.t-g:H-m,top=parseFloat(themeVar("--ts-touch-target"))*2||88,
+    h=Math.round(Math.min(foot-top,H*Math.max(20,Math.min(80,+gp.h||46))/100));
+  ph.style.setProperty("--ts-guide-panel-h",h+"px");d.classList.add("gb-sheet");d.classList.toggle("gb-sheet--card",gp.place==="card");
+  d.style.left=d.style.right=m+"px";d.style.width="auto";d.style.maxWidth="none";d.style.overflowY="auto";
+  if(gp.place==="card"){d.style.bottom="auto";d.style.top=Math.round(top+(foot-top-h)/2)+"px";return}d.style.top="auto";d.style.bottom=Math.round(H-foot)+"px"}
 /* ----- the ✦'s menu: Start (or Resume) the tour, Ask by typing or talking, Ask about the view (on the wall), How does this work? (Guide ›
    Guidance › How to use the card, In the ✦ menu: on the card it walks the card, on the wall one bubble says how the wall works), Things to
    try (round 9: Guide › Guidance › Overall › Things to try, In the ✦ menu: the checklist of the App items that teach; it opens whatever the
@@ -180,8 +186,6 @@ on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;v
   dk.insertAdjacentHTML("afterend",comp("s7gbtn","the visitor's own way in, always in one place, and the mascot beside it",
     row("Guide button",pseg("D.guide.gbtn",["both","azu","star"],["✦ and the mascot beside it","The mascot only","✦ only"]),"✦ and the mascot beside it: two roles. The ✦ is the visitor's: a tap opens its menu (Start or Resume the tour, Ask by typing or talking, Ask about the view on the wall, the guide's settings); during a tour it shows the progress as a ring and a tap shows or hides the dock. The mascot beside it takes the initiative (its remarks on the view and the hint to the ✦, said through Guide › 7.4 The mascot speaks up) and a tap on the mascot plays (Guide › 7.1 The mascot › Tap on the mascot). The mascot only: the mascot is the button, as before: a tap opens the menu, three taps and a long press still play; during a tour the mascot is the guide, and a tap at Compact brings the dock back. ✦ only: no mascot outside the tour; the guide's tips and remarks show as plain bubbles, signed with a small ✦. With Mascot Off (1 · The mascot) the ✦ shows alone whatever this says, and the plain bubbles carry the same ✦. On the card it shows once the hero's Start the guide is out of sight; on the wall, in the corner.")+
     row("Icon",pseg("D.guide.gbIcon",["star","face","word"],["✦","The mascot's face","The word"]),"What the button shows: the ✦ (the guide's own sign, gold on the dock's dark), the mascot's face (a small tile), or the word (Guide, never folded; during a tour the progress is a line under it).",true)+
-    row("The visitor may move Azu",pseg("D.guide.azuDrag",["true","false"],["On","Off"]),"On: a drag moves the mascot beside the ✦ on the wall to either edge, at any height between the top row and the bar, and he stays there (its twin: Settings › The guide › Azu's place). Tips and tours still move him, and bring him back.")+
-    row("Side",pseg("D.guide.gbSide",["left","right"],["Left","Right"]),"Bottom left (the thumb of a right hand reaches the card's middle; the Locate Button keeps its place) or bottom right. The mascot stands beside it, on the inside.",true)+
     row("Label folds after 4 s",pseg("D.guide.gbFold",["true","false"],["On","Off"]),"On: the button says Guide beside the ✦ for 4 s of being seen (time counts only while it shows), then folds into the ✦, once a visit: the Locate Button's rule and code. Off: the word stays.",true)+
     '<div class="note">Unity: a UI Toolkit Button in the card\'s root, absolutely placed above the Navigation Bar (or the dock); the ring is drawn by generateVisualContent with Painter2D (Arc and Stroke, checked), its end angle the tour\'s progress; the label folds by a USS transition on width and opacity.</div>'));
   var f=innerOf(d,"s7gbtn");if(f)f.insertAdjacentHTML("beforeend",ownbar("s7gbtn")+ownPanels("s7gbtn"));return d.innerHTML});
@@ -204,7 +208,7 @@ var AZ_DRAG={slop:8,inView:0.75,home:{side:"left",y:0.9}};
 /* his place now (round V1c: never inside the AI button's group): the visitor's {side, y}, else his default edge; {side:"btn"}: he rests in
    the AI button (azIn) */
 function azHome(){var h=D.guide.azuDrag&&P.prefs.azuHome||null;return h&&h.side!=="btn"?h:AZ_DRAG.home}
-function azIn(){var h=P.prefs.azuHome;return!!(h&&h.side==="btn"&&gbOn()&&gbAzu()&&ui.view==="main"&&(ui.stop==="closed"||ui.stop==="peek"))}
+function azIn(){var h=P.prefs.azuHome||(D.app.main.azuStart==="btn"?{side:"btn"}:null);return!!(h&&h.side==="btn"&&gbOn()&&gbAzu()&&ui.view==="main"&&(ui.stop==="closed"||ui.stop==="peek"))}
 /* the free place's box for a home: the edge lean at its height, inside the band between the top row and the bar */
 function azHomeBox(h,w,hh){var W=ph.offsetWidth,H=ph.offsetHeight,t=parseFloat(themeVar("--ts-touch-target"))||44,lo=t*2.5,hi=H-hh-(parseFloat(themeVar("--ts-navbar-height"))||64)-t;
   /* round V1c: a rail at that side (a phone held sideways): he leans in from the rail's edge, never over it; with no bar under him he may go lower */
@@ -231,7 +235,8 @@ function gbSlotAlign(){var w=ph.querySelector(".gbtn-wrap.onwall:not(.intour)"),
 on("fabLayer.after",gbSlotAlign);
 on("fabLayer.after",azHomePlace);on("miniPaint.after",azHomePlace);
 /* round V1c: the AI panel opened by the mascot is placed once he stands at his home (after the draw that takes him out of the group) */
-on("fabLayer.after",function(){var gm=ph.querySelector(".gbmenu");if(gm&&G.gb.from==="azu"){placeNear(gm);gbGrowFrom(gm)}});
+/* round V7f1: the panel opened by Azu grows out of him once he stands at his home (its place is the same: gbPanelPlace) */
+on("fabLayer.after",function(){var gm=ph.querySelector(".gbmenu");if(gm&&G.gb.from==="azu")gbGrowFrom(gm)});
 /* the first time Azu stands on the wall with the bar (the visitor may move him): his tip, once, said and shown beside him (P.prefs.azuTip;
    Forget clears it). Unity: a guidance tip (once) on the mascot (Native) */
 function azTip(){var az=ph.querySelector(".gbtn-wrap.onwall .azfab");if(!az||!D.guide.azuDrag||P.prefs.azuTip||!mainOn()||G.on||D.guidance.on===false||G.gd&&G.gd.manual||typeof unpromptedMayNow==="function"&&!unpromptedMayNow("azu.tip"))return;P.prefs.azuTip=true;if(typeof unpromptedAfter==="function")unpromptedAfter("azu.tip","shown");
@@ -248,14 +253,18 @@ on("fabLayer.before",function(){ph.querySelectorAll(".azfab.az-free").forEach(fu
 ph.addEventListener("pointerdown",function(e){var az=e.target.closest&&e.target.closest(".azfab");if(!az||!D.guide.azuDrag||e.button>0)return;var pr=ph.getBoundingClientRect(),q=pr.width/ph.offsetWidth||1,
     r=az.getBoundingClientRect(),dx=(e.clientX-r.left)/q,dy=(e.clientY-r.top)/q,x0=e.clientX,y0=e.clientY,moved=false;
   function mv(ev){if(!moved&&Math.hypot(ev.clientX-x0,ev.clientY-y0)<AZ_DRAG.slop*q)return;if(!moved){moved=true;if(!az.classList.contains("az-free")){az.classList.add("az-free");ph.appendChild(az)}az.classList.add("az-carried");az.classList.remove("az-snap")}
-    az.style.left=Math.round((ev.clientX-pr.left)/q-dx)+"px";az.style.top=Math.round((ev.clientY-pr.top)/q-dy)+"px"}
-  function up(ev){document.removeEventListener("pointermove",mv,true);document.removeEventListener("pointerup",up,true);if(!moved)return;az.classList.remove("az-carried");
+    az.style.left=Math.round((ev.clientX-pr.left)/q-dx)+"px";az.style.top=Math.round((ev.clientY-pr.top)/q-dy)+"px";gbDropHalo(ev)}
+  function up(ev){document.removeEventListener("pointermove",mv,true);document.removeEventListener("pointerup",up,true);gbDropHalo(null);if(!moved)return;az.classList.remove("az-carried");
     var cx=(ev.clientX-pr.left)/q-dx+az.offsetWidth/2,gb=ph.querySelector(".gbtn-wrap.onwall .gbtn"),gr=gb&&gb.getBoundingClientRect();
     az.dataset.dragged="1";setTimeout(function(){delete az.dataset.dragged},0);feedback("tap");
     if(gr&&ev.clientX>=gr.left-12&&ev.clientX<=gr.right+12&&ev.clientY>=gr.top-12&&ev.clientY<=gr.bottom+12){azJump(true);return}
     P.prefs.azuHome={side:cx<ph.offsetWidth/2?"left":"right",y:Math.round(((ev.clientY-pr.top)/q-dy)/ph.offsetHeight*1000)/1000};
     az.classList.add("az-snap");azHomePlace();emit("profileChanged","prefs")}
   document.addEventListener("pointermove",mv,true);document.addEventListener("pointerup",up,true)},true);
+/* round V7f1: while Azu is carried over the AI button (its hit area, 12 px round it), a dashed "drop here" halo rings it, playing the
+   style's Attention once as it appears. Unity: a ring sprite on the button (Import; UI Toolkit has no dashed border), the Attention preset */
+function gbDropOver(ev){var gb=ph.querySelector(".gbtn-wrap.onwall .gbtn"),gr=gb&&gb.getBoundingClientRect();return gr&&ev.clientX>=gr.left-12&&ev.clientX<=gr.right+12&&ev.clientY>=gr.top-12&&ev.clientY<=gr.bottom+12?gb:null}
+function gbDropHalo(ev){var gb=ev&&gbDropOver(ev),was=ph.querySelector(".gbtn.gb-drop");if(was&&was!==gb)was.classList.remove("gb-drop");if(gb&&!gb.classList.contains("gb-drop")){gb.classList.add("gb-drop");fxPlay(gb,fxResolve("attention"))}}
 /* a drag is not a tap */
 ph.addEventListener("click",function(e){var az=e.target.closest&&e.target.closest(".azfab");if(az&&az.dataset.dragged){e.stopPropagation();e.preventDefault()}},true);
 /* the twin in Settings › The guide */
@@ -285,4 +294,6 @@ ph.addEventListener("pointerdown",function(e){var gb=e.target.closest&&e.target.
 ph.addEventListener("click",function(e){var gb=e.target.closest&&e.target.closest(".gbtn.gb-rest");if(gb&&gb.dataset.dragged){e.stopPropagation();e.preventDefault()}},true);
 function azDragDemo(){if(G.on)stopTour();if(LAB.wall!=="lisbon")setWall("lisbon");if(ui.tap)tapClose();goScreen("main",{stop:"closed"});P.prefs.azuHome={side:"right",y:0.55};renderPhone(false)}
 rowDemos(function(key){if(key==="D.guide.azuDrag")return{wall:true,wait:0,act:azDragDemo,ring:".azfab"}});
+/* round V7f1: the composer's Azu and panel rows reach the phone's signature (where Azu starts, the panel's place and height) */
+on("modelSig.sig",function(h){if(!sigWant(/^@D\.app\.main\.(azuStart|guidePanel)/))return h;var k=P.prefs.azuHome;P.prefs.azuHome=null;var x="#azstart:"+(D.app.main.azuStart==="btn"?"btn":"float")+"#panel:"+D.app.main.guidePanel.place+"|"+D.app.main.guidePanel.h;P.prefs.azuHome=k;return h+x});
 on("modelSig.sig",function(h){if(!sigWant(/^@D\.guide\.azuDrag/))return h;return h+"#azdrag:"+D.guide.azuDrag+JSON.stringify(azHome())});

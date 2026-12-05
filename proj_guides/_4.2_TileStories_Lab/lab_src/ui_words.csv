@@ -409,6 +409,14 @@ cw_group,,s5top · The Screen ‖ Wall toggle's name (round V1b).,Where the card
 cw_screen,,s5top · The toggle's Screen: the card on the phone's screen.,Screen,Ecrã,Card
 cw_wall,,s5top · The toggle's Wall: the card on the wall beside its place (a tour moves there at its step).,Wall,Parede,Card
 cw_next,,gt:world · The card on the wall: the next part.,Next part,Parte seguinte,Guide
+mini_wall_line,,s1mini · The Mini's line while the card is on the wall (round V7f1): a tap on the name reads it on the screen.,On the wall · tap to read it here,Na parede · toca para ler aqui,Card
+mini_to_wall,,s1mini · The Mini's button that puts the card on the wall beside its place (round V7f1).,Put it on the wall,Pôr na parede,Card
+mini_off_wall,,s1mini · The Mini's ⌄ while the card is on the wall: the card back to the Mini (round V7f1).,Take it off the wall,Tirar da parede,Card
+mini_open_here,,"s1mini · The Mini's photo and name, for a screen reader: a tap opens the card on the screen (round V7f1).",Open the card here,Abrir o cartão aqui,Card
+gcap_pause,,s7tour · The guide capsule's tap while Azu speaks (round V7f1): it pauses him.,Pause Azu,Pausar o Azu,Guide
+gcap_resume,,s7tour · The guide capsule's tap while Azu is paused (round V7f1): he goes on.,Resume Azu,Continuar o Azu,Guide
+mpop_eyebrow,,s1mini · The media pop-out above the Mini (round V7f1): the line over the picture's name while Azu shows it.,Azu is showing,O Azu está a mostrar,Card
+mpop_open,,s1mini · The media pop-out's button: the card opens at Half at that block.,Open it in the card,Abrir no cartão,Card
 mini_step,,s1mini · The Mini's line while the guide plays (round V1b): the step.,Step {0} of {1},Passo {0} de {1},Card
 open_row_expand,,s5expand · The words of a preview that expands in place.,See more,Ver mais,Card
 term_eyebrow,,s5termpage · The line over a term's title on its page.,GLOSSARY,GLOSSÁRIO,Card
@@ -530,9 +538,9 @@ settings_music_off,,s5settings · The guide's music: none.,Off,Desligada,Card
 settings_music_credits,,s5settings · The guide's music: the credits the tracks' licences ask for.,Music credits,Créditos da música,Card
 settings_music_vol,,s5settings · The guide's music: its volume.,Music volume,Volume da música,Card
 guide_stopped,,"s7tour · The toast after Stop, for 5 s.",Tour stopped,Visita interrompida,Guide
-guide_stop_ask,,s7tour · With Stop = Ask first: the question before stopping.,Stop the tour?,Parar a visita?,Guide
+guide_stop_ask,,"s7tour · With Stop = Ask first (the default, round V7f1): the small sheet's question before stopping (X on the Mini, the panel's Stop).",Stop the visit?,Parar a visita?,Guide
 guide_stop_yes,,s7tour · Its button that stops.,Stop,Parar,Guide
-guide_stop_no,,s7tour · Its button that goes on.,Keep listening,Continuar a ouvir,Guide
+guide_stop_no,,s7tour · Its button that goes on.,Continue the visit,Continuar a visita,Guide
 gb_label,,"s7gbtn · The guide's button's label, beside the ✦ until it folds (or the button itself with Icon = The word).",Guide,Guia,Guide
 gb_name,,"s7gbtn · The guide's button, for a screen reader (outside a tour).","The guide: tour, questions, settings","O guia: visita, perguntas, definições",Guide
 gb_toggle,,"s7gbtn · The guide's button during a tour, for a screen reader.",Show or hide the guide,Mostrar ou esconder o guia,Guide
