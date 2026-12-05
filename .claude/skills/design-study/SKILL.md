@@ -1,0 +1,70 @@
+---
+name: design-study
+description: TileStories Stage 0 design study - a quick mockup page for deciding structure, design and features before any Lab build; recommended whole first, then options, clear labels, the fixed page template, design + motion principles, capture method. Must-read for every mockup or decision page.
+---
+
+# Design study (Stage 0 · mockup first)
+
+The developer set this flow on 2026-12-05. It comes before every Lab build of a new feature or redesign. Small fixes skip it.
+
+## 1. Order
+1. **Existing first.** For each part, name the owner file + function, or write "none found" + the searches. List the duplications (the same rule or look in two places).
+2. **The recommended whole.** Pick the best option for EVERY open question, then compose them into one clean mockup.
+   - The whole screen must look good: no collisions, no leftover old pieces, nothing left for "the build will fix it".
+   - Never show options on top of today's basic state.
+3. **Options as variations of that whole.** Change one thing at a time. The recommended one is always shown first.
+4. **End with the final integrated mockup** (all recommendations together), plus the Lab build list and the Unity path per piece.
+
+## 2. The page (PT-PT, `design_review/<round>_<name>.html`), exactly this shape
+```
+# <Título do estudo>   (one line: what is decided, ~N min to read)
+## <Ecrã ou feature X> · Versão recomendada
+- 3-6 short bullets: what to look at
+- [print(s): Premium | Playful side by side]
+## <X> · Opções também analisadas
+### Opção A (recomendada) · <name> — print
+### Opção B · <name> — print — why not (one line)
+### Opção C · <name> — print — why not
+## <X> · Decisões a confirmar
+- <decision> → **Recomendado: <option>** (one line why)
+(repeat the block for each screen/feature)
+# Maqueta final integrada
+# O que construir (Lab) · Caminho Unity
+```
+
+**Labels:**
+- Every print caption names its version: "Opção B · Painel de vidro". The recommended print carries a visible **RECOMENDADO** tag.
+- Every decision line ends with "Recomendado: …". The reader must never wonder which one is the default.
+- Specimen or variant pages say which is the default in the caption itself (e.g. "a · Botões — Gerado (por omissão)").
+
+**Concise:** bullets, one line per decision, no prose. Each block is readable in about 1-2 minutes.
+
+## 3. Design principles (judge every mockup against them)
+- **Design serves use** (`30` §3). Wow never costs reading, ease or speed.
+- **Look:** modern, immersive, minimal, with depth.
+  - Big images behind; pieces with volume on top (edge, soft shadow fitted to the piece); one focal point.
+  - The style is a skin over the same structure.
+  - Premium is calm (dense glass, `30` §3.5).
+  - Playful is lively: hand-drawn, irregular, brush-like lines of varying width, slightly rotated cards, more colour (role colours per button kind), solid with volume and depth. Occasional fun touches (balloon, sign post, tape). No small dots that read as status badges.
+- **Contrast on the real pixels behind:** text ≥ 4.5:1 (target 5:1), the per-letter rule on the sun wall; Bright light.
+- **Motion and interaction:** every tap answers (scale, sound, haptic); pieces leave and return to where they come from; parallax and depth; short and interruptible; Reduce Motion respected.
+  - Show motion as a 3-4 frame strip (start, mid, end) or a short loop, with its preset name (from the V7e Effects library).
+  - Each template and component in the mockup names its effects (entry, press, page open, parallax, sound, haptic).
+- **UX:** control and freedom (enter, leave, back, undo, stop, minimise); the system state always visible; one way to do each thing; thumb reach; 44 px targets; world-space buttons never carry essential controls (they shrink with distance).
+- **Editor:** each option the mockup shows has a home row (lowest owner, domain-centric), edited in place. No per-field override buttons.
+
+## 4. Capture method
+- **Build:** a clean copy of HEAD:
+  - `git archive HEAD proj_guides/_4.2_TileStories_Lab tools proj_guides/_6.0_Unity_Implementation_Plan.md | tar -x` into a short temp path;
+  - copy in `lab_src/node_modules`, `lab_src/assets`, `proj_guides/mascote/3d`, the CardMedia folder, and `EditorIndex.json` from HEAD;
+  - run `python build.py`;
+  - serve it on its own port.
+  - Never use the repo's lab_src (a builder may be in it). Close the server when done.
+- **Mockups:** inject new pieces into the DOM by a capture script, using the real components and tokens. Never save to src.
+- **Lock:** take the heavy lock per batch (`%TEMP%/ts_heavy.lock`, owner "lab | study | <round> | time | token", ≥ 3 GB free). Release only your own token. Keep batches short.
+- **Prints:**
+  - Base: phone portrait, Premium + Playful, light, EN, M. Add dark only for new surfaces over the camera.
+  - JPEG for screens. Crop and zoom insets for small controls.
+
+## 5. Return
+The page path; one line per decision with its recommendation; the Lab build list; the Unity path; open risks. Commit nothing (the Architect commits and publishes).
