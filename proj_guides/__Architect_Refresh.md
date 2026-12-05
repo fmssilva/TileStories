@@ -124,7 +124,7 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 
 ### 10.1 A correr
 - Lab: **V7d · Balões em todo o Playful** + página Vidro + Balões (Base dos dois estilos). Passo 0: vermelhos antigos + minutos dos tours.
-- Estudo: **V1f3 · tablet na parede** (maqueta: barra do cartão, comandos, linha de cima, legenda, controlo do guia).
+- Nada mais. V1f3 pronta, à espera dele.
 
 ### 10.2 Unity (fila)
 1. **DeviceBuild:** domingo 6 dez à noite (FULL verde a 05 dez; a chave colada uma vez no painel).
@@ -150,7 +150,7 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 
 ### 10.3 Lab (fila)
 1. **V7d · Balões** 🔨 → página Vidro + Balões para ele.
-2. **V1f3 · tablet na parede** 🔨 → página para ele.
+2. **V1f3 · tablet na parede** 👀 à espera dele: `VXKea7iP5oFVgm6CqQyjT3`.
 3. **V7e · Efeitos e modelos de página** (movimento, som, háptica; esqueletos).
 4. **V7f · Secções de domínio:**
    - **Ecrã RA:** o compositor, com V1f + V1f2 + V1f3 + V9 (world container, regras do mundo na 2.5 «No mundo»).
@@ -175,7 +175,7 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 | V1 ecrã da parede · `1awbpSdgZSnpSk4V8mvKSV` | ✅ decidida (V1e) |
 | V1f · `Dnod2yGTvuzyZKsrqmfLd5` | ✅ substituída pela V1f2 |
 | V1f2 · `CjS6bdxWT9NZ2irw3tJT4z` | ✅ com os 5 comentários (no `v7f_items.md`); falta o tablet |
-| V1f3 tablet na parede | 🔨 → aberta |
+| V1f3 tablet na parede · `VXKea7iP5oFVgm6CqQyjT3` | 👀 aberta |
 | V7c + V7d Vidro + Balões | 🔨 → aberta quando a V7d acabar |
 | V2 On tap + Vida da parede · `X4JiAswzn76xTT197HHnNX` | ✅ → V2b |
 | V3 Definições, Ajuda, Explorar, Tu · `EE18nfKnLXVXTH3pRfzKuR` | absorvida pela V7f/V7g (não pedir à parte) |
