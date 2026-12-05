@@ -34,7 +34,7 @@ Ler depois de cada compactação e sempre que o developer pedir. Em caso de dúv
 6. **Brief para o Unity** → builder Opus → volta visual → testes → commit por caminho → `update-ref`.
 7. **Sempre à frente do Unity: 2 motores prontos + 2 peles validadas por ele** (contados em separado). Se faltarem, aviso logo e digo o que tem de ir ver ao Lab.
 8. **Motor e pele.** Cada bloco Unity = motor (dados, regras do kit, serviços, linhas do Editor, testes) + pele (vistas). O motor arranca quando dados + linhas estão decididos (verificação técnica do Arquiteto); a pele espera a validação da Base por ele.
-9. **Blocos técnicos sem página para ele:** AR, serviços, rede, exportação, voz, inquéritos, testes. Basta a revisão do Arquiteto.
+9. **Blocos técnicos sem página para ele:** AR, serviços, rede, exportação, voz, inquéritos, testes. Mas antes de lançar e ao voltar: orientação curta no chat (o quê, como, o que já existe e se reusa, o que é novo). Simples, sem duplicação, sem exageros.
 10. **No máximo 2 páginas de validação abertas para ele**, pela ordem da fila do Unity; cada decisão com valor por omissão.
 11. **Tabela de fidelidade no Lab** (substitui "100 %", "80 %" e "pronto quando decidido"):
    - dados e linhas do Editor 100 %; palavras 100 %;
