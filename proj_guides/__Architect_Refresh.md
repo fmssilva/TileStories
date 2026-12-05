@@ -123,7 +123,7 @@ Cada passo de mandar um agente implementar uma ronda no lab ou no unity, seguir 
 Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que falta. O `__Architect_Todo.md` aponta para aqui.
 
 ### 10.1 A correr
-- Estudo: **V7e · Fase 0** · maqueta integrada dos Efeitos e dos Modelos de página.
+- Nada a correr. À espera das decisões dele (V1f4, Vidro + Balões, V7e).
 
 ### 10.2 Unity (fila)
 1. **DeviceBuild:** domingo 6 dez à noite (FULL verde a 05 dez; a chave colada uma vez no painel).
@@ -150,7 +150,7 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 ### 10.3 Lab (fila)
 1. **V7d · Balões** ✅ c474ec1 → página Vidro + Balões 👀 `KPSp7mbrwDoVb9XcyTvou6`.
 2. **V1f4 · maqueta final integrada** 👀 à espera dele: `TFc2G8uHxcmZUWqGA5brPi`. A lista de construção final está no `scratchpad/v7f_items.md` (secção V1f4).
-3. **V7e · Efeitos e modelos de página** 🔨 Fase 0 maqueta → página → build.
+3. **V7e · Efeitos e modelos de página** 👀 maqueta `55vyAdWjGLcaUGa7ZLcYs4` (3.ª página, a seguir às duas abertas) → build (lista de 12 itens no relatório; Modelos numa tab partilhada = mudança no índice).
 4. **V7f · Secções de domínio:**
    - **Ecrã RA:** o compositor, com V1f + V1f2 + V1f3 + V9 (world container, regras do mundo na 2.5 «No mundo»).
    - **Entrada:** inclui confirmar que os ecrãs de entrada (L3g) não partiram com os tokens globais.
@@ -180,6 +180,7 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 | V2 On tap + Vida da parede · `X4JiAswzn76xTT197HHnNX` | ✅ → V2b |
 | V3 Definições, Ajuda, Explorar, Tu · `EE18nfKnLXVXTH3pRfzKuR` | absorvida pela V7f/V7g (não pedir à parte) |
 | V4 marcadores na parede real + portas · `7qqd6djnZATBhRkSg4Hp2b` | absorvida pela V9 + V7f (não pedir à parte) |
+| V7e efeitos + modelos (maqueta) · `55vyAdWjGLcaUGa7ZLcYs4` | ⏳ na fila (3.ª) |
 | V6 estilos · V7 bloco 0 · V8 catálogo · Eficiência · V9 mundo | ✅ |
 
 ### 10.5 Conteúdo que ele decide
