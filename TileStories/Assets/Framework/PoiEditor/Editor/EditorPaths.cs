@@ -35,5 +35,9 @@ namespace TileStories.Editor
         // - the Lab's rendered voice lines (voicesets.js and one folder of clips per set), outside the Unity project: the source the
         //   voice packs are made from (VoicePackImporter)
         public const string VoicebenchOut = "../proj_guides/_4.2_TileStories_Lab/voicebench/out";
+
+        // - the workspace's API keys, outside the Unity project and git-ignored (`.secrets/keys.env`, NAME=value lines): read only by
+        //   the Editor's Play Mode (LocalSecretsFile) and the build's secret check, never copied into Assets/ or a build
+        public const string LocalSecretsFile = "../.secrets/keys.env";
     }
 }

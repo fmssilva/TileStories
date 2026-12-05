@@ -99,6 +99,35 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("No key stored.", panel.Status.text);
         }
 
+        // The live voice's Azure key + region (M5a): the same field, beside Ask's, each its own; a key from the Editor's local file is
+        // read through the store's fallback and never shown
+        [Test]
+        public void VoiceKeyField_StoresTheKeyAndRegion_ApartFromAsks_RemoveForgetsBoth()
+        {
+            var store = new MemorySecretStore();
+            var panel = new DevSettingsPanel(store);
+            Assert.AreEqual("No key stored.", panel.VoiceKey.Status.text);
+            Assert.IsTrue(panel.VoiceKey.KeyField.isPasswordField);
+            panel.VoiceKey.KeyField.value = " az-test-key ";
+            panel.VoiceKey.Extra(SecretNames.AzureSpeechRegion).value = " westeurope ";
+            panel.VoiceKey.Save();
+            Assert.AreEqual(("az-test-key", "westeurope"), (store.Get(SecretNames.AzureSpeechKey), store.Get(SecretNames.AzureSpeechRegion)));
+            Assert.AreEqual(("A key is stored on this device.", "No key stored."), (panel.VoiceKey.Status.text, panel.Status.text), "Ask's key is its own");
+            Assert.AreEqual("", panel.VoiceKey.KeyField.value);
+            panel.VoiceKey.Remove();
+            Assert.AreEqual((false, false), (store.Has(SecretNames.AzureSpeechKey), store.Has(SecretNames.AzureSpeechRegion)));
+
+            var local = new MemorySecretStore(name => name == SecretNames.AzureSpeechKey ? "from-the-file" : null);
+            Assert.AreEqual((true, false), (local.Has(SecretNames.AzureSpeechKey), local.Has(SecretNames.AskApiKey)), "the fallback answers its names only");
+            local.Remove(SecretNames.AzureSpeechKey);
+            Assert.IsFalse(local.Has(SecretNames.AzureSpeechKey), "a removed name never asks the fallback again");
+            CollectionAssert.AreEqual(new[] { "AZURE_SPEECH_KEY", "AZURE_SPEECH_REGION" },
+                new[] { LocalSecretsFile.FileNameOf[SecretNames.AzureSpeechKey], LocalSecretsFile.FileNameOf[SecretNames.AzureSpeechRegion] });
+            var parsed = LocalSecretsFile.Parse("# keys\nAZURE_SPEECH_KEY=\"abc\"\r\n\nAZURE_SPEECH_REGION = westeurope\nBROKEN\n");
+            Assert.AreEqual(("abc", "westeurope", 2), (parsed["AZURE_SPEECH_KEY"], parsed["AZURE_SPEECH_REGION"], parsed.Count));
+            Assert.IsNull(LocalSecretsFile.Get(SecretNames.AzureSpeechKey), "outside Play Mode (and in any test run) the file is never read");
+        }
+
         [Test]
         public void TheBuildNumber_IsTheCommitCount_NeverBelowTheStoredOne_AndTheStoredOneWithoutGit()
         {

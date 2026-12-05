@@ -26,19 +26,17 @@ namespace TileStories.Data
         public List<IntroSet> intro_sets = new List<IntroSet>();
     }
 
-    // 7.1.2 Voice and guide (guide.the-mascot.voice-and-guide). Lab D.guide.voice (VOICE_MAP section 2)
+    // 7.1.2 Voice and guide (guide.the-mascot.voice-and-guide). Lab D.guide.voice (VOICE_MAP section 2). Never the device's voice
+    // (_6.0 section 9): a rendered clip, else Azure live in the set's voice, else the words alone (guide.json 2).
     [Serializable]
     public class GuideVoiceSettings
     {
-        // The voice set id (its Addressables pack per language); "device" = the phone's voice for every line and answer
+        // The voice set id (its Addressables pack per language)
         public string set = "azure-ryan-duarte";
         public LiveVoiceSettings live = new LiveVoiceSettings();
 
-        // The device voice per language ({key: lang, value: the voice's name}; none = the best for the accent)
-        [Scoped(ScopeDimension.Lang)]
-        public List<ScopeCell> device = new List<ScopeCell>();
-
-        // A line with no recording (row a-line-with-no-recording): "voice" (live, then the device) | "silent" (the words by time)
+        // A line with no recording (row a-line-with-no-recording): "voice" (the live voice, then the words alone) | "captions" (the
+        // words alone)
         public string no_rec = "voice";
 
         // The default speed and the AudioSpeedRule preset (Services.AudioSpeedRule: narration | wide | off)
@@ -49,14 +47,14 @@ namespace TileStories.Data
         public bool answers_spoken = true;
     }
 
-    // The live voice (Lab D.guide.voice.live): "set" derives the provider and voices from the set (the default); "azure" | "eleven"
-    // name a provider with its own ids; "device" never speaks live. No voice id is in code; no key anywhere in data.
+    // The live voice (Lab D.guide.voice.live): always Azure, in the set's own voice for the language; an Azure voice name per
+    // language here speaks instead when the set has none (an ElevenLabs or Gemini set). No key anywhere in data.
     [Serializable]
     public class LiveVoiceSettings
     {
-        public string provider = "set";
+        // Azure voice names by language ({key: lang, value: "pt-PT-DuarteNeural"}); empty = the set's voices, else Azure's default
+        [Scoped(ScopeDimension.Lang)]
         public List<ScopeCell> ids = new List<ScopeCell>();
-        public string model = "eleven_flash_v2_5";
     }
 
     // 7.2 The tour (guide.the-tour; row tour-from-the-card) and 7.2's In the world. Lab D.guide.at* (src/guide/autotour.js)

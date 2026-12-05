@@ -47,8 +47,8 @@ namespace TileStories.Editor.Tests
             var declarations = ScopedFields.Declarations;
             Assert.AreEqual(ScopeKind.Design, declarations.Find("KnobCells.cells")?.Kind, "the theme's knob cells are Design");
             Assert.AreEqual(ScopeKind.Words, declarations.Find("GuideStep.text")?.Kind, "a guide line is Language x Audience");
-            CollectionAssert.AreEqual(new[] { ScopeDimension.Lang }, declarations.Find("GuideVoiceSettings.device")?.Dimensions, "the device voice is by language");
-            Assert.IsNull(declarations.Find("LiveVoiceSettings.ids"), "an allow-listed field declares nothing");
+            CollectionAssert.AreEqual(new[] { ScopeDimension.Lang }, declarations.Find("LiveVoiceSettings.ids")?.Dimensions, "the live voice's names are by language");
+            Assert.IsNull(declarations.Find("TourSettings.kind_rules"), "an allow-listed field declares nothing");
         }
 
         // A planted Design field that is set: its three other cells (2 styles x 2 modes) are counted by the bar, in a list and in a

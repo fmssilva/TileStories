@@ -72,6 +72,7 @@ namespace TileStories.Editor
                 [("markers", 2)] = PlainNamesToCells.Apply,
                 [("markers", 3)] = SymbolPathsDropped.Apply,
                 [("time", 1)] = TimeNamesToWords.Apply,
+                [("guide", 1)] = GuideVoiceNeverTheDevice.Apply,
             };
 
         // A file of the family from its version up to the family's
@@ -352,6 +353,30 @@ namespace TileStories.Editor
             cell.Set("key", new JsonString(key));
             cell.Set("value", new JsonString(value));
             return cell;
+        }
+    }
+
+    // guide 1 -> 2: never the device's voice (_6.0 section 9). voice.device (the phone's voice per language) goes; voice.set "device"
+    // goes (the default set speaks); A line with no recording "silent" becomes "captions" (the words alone) and "device" becomes
+    // "voice" (live, then the words alone); the live voice is always Azure: live.provider and live.model go, and live.ids go with an
+    // ElevenLabs provider (its ids are no Azure voices). Every other member is kept as it is, in its place.
+    public static class GuideVoiceNeverTheDevice
+    {
+        public static JsonObject Apply(JsonObject doc, string family, MigrationContext context)
+        {
+            if (!(doc.Get("voice") is JsonObject voice)) return doc;
+            voice.Remove("device");
+            if ((voice.Get("set") as JsonString)?.Value == "device") voice.Remove("set");
+            string noRec = (voice.Get("no_rec") as JsonString)?.Value;
+            if (noRec == "silent") voice.Set("no_rec", new JsonString("captions"));
+            else if (noRec == "device") voice.Set("no_rec", new JsonString("voice"));
+            if (voice.Get("live") is JsonObject live)
+            {
+                if ((live.Get("provider") as JsonString)?.Value == "eleven") live.Remove("ids");
+                live.Remove("provider");
+                live.Remove("model");
+            }
+            return doc;
         }
     }
 

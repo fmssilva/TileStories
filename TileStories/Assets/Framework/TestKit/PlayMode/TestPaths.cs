@@ -21,5 +21,7 @@ namespace TileStories.Tests
         public const string WallData = WallFolder + "/Data";
         public const string WallScene = WallFolder + "/" + Wall + "Scene.unity";
         public const string WallCardMedia = WallFolder + "/Resources/" + Wall + "/CardMedia";
+        // - the wall's voice packs (git-ignored, made by VoicePackImporter): <set>/<lang>/<key>.mp3 + manifest.json
+        public const string WallVoice = WallFolder + "/Content/Voice";
     }
 }

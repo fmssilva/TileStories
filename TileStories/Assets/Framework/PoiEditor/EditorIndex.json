@@ -96,7 +96,8 @@
   "M2a4",
   "M2bE",
   "M3b",
-  "M4"
+  "M4",
+  "M5a"
  ],
  "indexParts": [
   "ap:look",
@@ -118,7 +119,8 @@
   "pol:packs",
   "ml:offer",
   "set:downloads",
-  "ap:fxdef"
+  "ap:fxdef",
+  "gt:voice"
  ],
  "tabs": [
   {
@@ -11909,7 +11911,7 @@
    "labTab": "guide",
    "owner": "guide",
    "block": "M5",
-   "shown": "planned",
+   "shown": "built (part)",
    "line": "The mascot and everything it says or does on its own. What it says about one place is in Places › that POI › Guide script.",
    "help": "Any value keyed by a place is not the Guide's: it lives in Places › the POI › Guide script, shown here read only with Edit ›.",
    "nodes": [
@@ -11982,7 +11984,7 @@
      "help": "The mascot's character and liveliness vary by Audience (cells); its default look pick by Style.",
      "note": "Split into numbered sections (P19).",
      "block": "M5",
-     "shown": "planned",
+     "shown": "built (part)",
      "data": [
       "D.guide"
      ],
@@ -12141,7 +12143,7 @@
        "status": "decided",
        "sub": "its voice and who may hear which, its speed, the answers, the music under it",
        "block": "M5",
-       "shown": "planned",
+       "shown": "built",
        "data": [
         "D.guide.voice"
        ],
@@ -12162,36 +12164,120 @@
           "set:guide.voice",
           "set:guide.speed",
           "set:guide.music"
-         ]
+         ],
+         "block": "M5a"
         }
        ],
        "rows": [
         {
          "id": "guide.the-mascot.voice-and-guide.the-voice",
-         "name": "The voice",
+         "name": "The voice set",
          "kind": "row",
          "status": "decided",
-         "data": "D.guide.voice",
+         "data": "D.guide.voice.set",
          "part": "gt:voice",
-         "help": "The voice set (Visitor may change it), Offered to visitors, Coverage, Speaking now."
+         "help": "The rendered voice the guide speaks in, a pack per language. A line the set has no recording of is said live in the set's own voice (Azure), else shown as words alone; never the phone's voice.",
+         "block": "M5a",
+         "field": "guide:voice.set",
+         "source": "GuideVoiceSets",
+         "cell": "none",
+         "default": "azure-ryan-duarte"
+        },
+        {
+         "id": "guide.the-mascot.voice-and-guide.offered-to-visitors",
+         "name": "Offered to visitors",
+         "kind": "row",
+         "status": "decided",
+         "part": "gt:voice",
+         "block": "M5b",
+         "data": "D.guide.voice",
+         "help": "The sets a visitor may pick in Settings > The guide: only sets that cover every line."
+        },
+        {
+         "id": "guide.the-mascot.voice-and-guide.coverage",
+         "name": "Coverage",
+         "kind": "passive",
+         "status": "decided",
+         "part": "gt:voice",
+         "block": "M5a2",
+         "help": "Every line the guide can say, its owner, and whether the set has its recording."
+        },
+        {
+         "id": "guide.the-mascot.voice-and-guide.speaking-now",
+         "name": "Speaking now",
+         "kind": "passive",
+         "status": "decided",
+         "part": "gt:voice",
+         "block": "M5a2",
+         "help": "While the app plays: the line being said, its source (recording, live, words alone) and why the sources before it did not speak."
         },
         {
          "id": "guide.the-mascot.voice-and-guide.speeds-speed",
-         "name": "Speeds · Speed",
+         "name": "Speeds",
          "kind": "row",
          "status": "decided",
-         "data": "D.guide.voice",
+         "data": "D.guide.voice.speeds",
          "part": "gt:voice",
-         "help": "The offered speeds and the default (Visitor may change it)."
+         "help": "The speeds the speed button offers; Off keeps the voice at its normal speed.",
+         "block": "M5a",
+         "field": "guide:voice.speeds",
+         "cell": "none",
+         "default": "wide",
+         "options": [
+          {
+           "key": "narration",
+           "name": "Narration (0.75x to 1.5x)"
+          },
+          {
+           "key": "wide",
+           "name": "Wide (0.5x to 2x)"
+          },
+          {
+           "key": "off",
+           "name": "Off (normal speed only)"
+          }
+         ]
+        },
+        {
+         "id": "guide.the-mascot.voice-and-guide.speed",
+         "name": "Speed",
+         "kind": "row",
+         "status": "decided",
+         "part": "gt:voice",
+         "block": "M5a",
+         "data": "D.guide.voice.speed",
+         "field": "guide:voice.speed",
+         "cell": "none",
+         "default": 1,
+         "range": {
+          "min": 0.5,
+          "max": 2,
+          "step": 0.25
+         },
+         "help": "The speed a visitor starts at (the visitor may change it where Settings offers it)."
         },
         {
          "id": "guide.the-mascot.voice-and-guide.a-line-with-no-recording",
          "name": "A line with no recording",
          "kind": "row",
          "status": "decided",
-         "data": "D.guide.voice",
+         "data": "D.guide.voice.noRec",
          "part": "gt:voice",
-         "help": "What plays when a line has no render."
+         "help": "What plays when a line has no recording in the set (an edited or new line): the set's own voice made live, cached on the device; offline or failing, the words alone with a notice.",
+         "block": "M5a",
+         "field": "guide:voice.no_rec",
+         "cell": "none",
+         "default": "voice",
+         "options": [
+          {
+           "key": "voice",
+           "name": "Live voice, then words"
+          },
+          {
+           "key": "captions",
+           "name": "Words only"
+          }
+         ]
         },
         {
          "id": "guide.the-mascot.voice-and-guide.the-cameo-voice",
@@ -12200,7 +12286,8 @@
          "status": "decided",
          "part": "gt:voice",
          "help": "Passive: a man's cameo is the set's voice lowered (pitch −10 %, rate −8 %); a woman's is the set's other voice.",
-         "addedFromLog": "2.25.0"
+         "addedFromLog": "2.25.0",
+         "block": "M5b"
         },
         {
          "id": "guide.the-mascot.voice-and-guide.spoken-answer-voice-of-the-answers",
@@ -12209,18 +12296,18 @@
          "status": "decided",
          "data": "D.guide.voice",
          "part": "gt:voice",
-         "help": "How Ask's answers sound."
+         "help": "How Ask's answers sound.",
+         "block": "M5c"
         },
         {
          "id": "guide.the-mascot.voice-and-guide.elevenlabs-model",
          "name": "Voice render model",
-         "kind": "row",
+         "kind": "passive",
          "status": "decided",
          "flag": "DEV",
-         "data": "D.guide.voice",
          "part": "gt:voice",
-         "help": "The render engine's model.",
-         "note": "This wall's example: ElevenLabs."
+         "help": "Read only: the engine that says a line live, always Azure, in the set's own voice per language.",
+         "block": "M5a"
         },
         {
          "id": "guide.the-mascot.voice-and-guide.voice-in-this-browser",
@@ -12240,7 +12327,8 @@
          "data": "D.guide",
          "part": "gt:voice",
          "help": "Music bed (Visitor may change it), Music volume, Under the voice, Track (a pick from 7.0; its credit is the file's record), Playing now.",
-         "note": "Split in L5: one key per row (the Guide's 89 D.guide.* keys)."
+         "note": "Split in L5: one key per row (the Guide's 89 D.guide.* keys).",
+         "block": "M5b"
         }
        ]
       },
@@ -15490,16 +15578,16 @@
  "counts": {
   "tabs": 10,
   "nodes": 101,
-  "rows": 727,
+  "rows": 731,
   "rowsAddedFromLog": 96,
-  "decided": 627,
+  "decided": 631,
   "unityOnly": 34,
   "later": 66,
   "itemLists": 16,
   "shown": {
-   "built": 23,
-   "built (part)": 20,
-   "planned": 49,
+   "built": 24,
+   "built (part)": 21,
+   "planned": 47,
    "later": 6,
    "LAB": 3
   },

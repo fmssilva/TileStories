@@ -23,6 +23,25 @@ namespace TileStories.Editor.Tests
             return config;
         }
 
+        // A key in a build: the keys file's NAME_KEY values of 16+ characters are looked for, ids and regions are not; a file holding one
+        // is named, never the value
+        [Test]
+        public void SecretsInAssets_TheKeysAreLookedFor_AFileHoldingOneIsNamed_NeverTheKey()
+        {
+            var keysFile = new System.Collections.Generic.Dictionary<string, string>
+            {
+                ["AZURE_SPEECH_KEY"] = "0123456789abcdef0123", ["AZURE_SPEECH_REGION"] = "westeurope-region-long",
+                ["ELEVENLABS_VOICE_PT"] = "voice-id-0123456789", ["SHORT_KEY"] = "abc",
+            };
+            var values = DevFeatureBuildGuard.SecretValues(keysFile);
+            CollectionAssert.AreEqual(new[] { "0123456789abcdef0123" }, values, "only a key's value, long enough to be one");
+            var files = new[] { ("Assets/a.json", "{\"k\":\"0123456789abcdef0123\"}"), ("Assets/b.json", "{\"region\":\"westeurope-region-long\"}") };
+            var found = DevFeatureBuildGuard.FilesHoldingSecrets(files, values);
+            CollectionAssert.AreEqual(new[] { "Assets/a.json" }, found);
+            Assert.IsFalse(found.Any(f => f.Contains("0123456789")), "the path, never the value");
+            CollectionAssert.IsEmpty(SecretsBuildCheck.Find(Application.dataPath), "the project holds no key of this machine's keys file");
+        }
+
         [Test]
         public void PreviewOn_DevelopmentBuild_IsReported_WithTheHowToDisableText()
         {

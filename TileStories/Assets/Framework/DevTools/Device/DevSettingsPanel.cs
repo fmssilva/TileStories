@@ -22,8 +22,8 @@ namespace TileStories.DevTools
     //   - Tracking spike, Frame time, Contrast capture (the tablet session's measures, T4): TrackingSpikeSection, FrameRunSection,
     //     ContrastCaptureSection; each writes its lines to the log (adb logcat -s TileStories).
     //   - Logs: one switch per LogDomain (DevLog.Enabled: the detail lines, off by default).
-    //   - Ask's Anthropic API key, pasted once and kept in the device's secure storage (DeviceSecrets); the field never shows a
-    //     stored key and the panel never logs one; Remove forgets it.
+    //   - Ask's Anthropic API key and the live voice's Azure key + region, each pasted once and kept in the device's secure storage
+    //     (DeviceSecrets, SecretKeySection); a field never shows a stored key and the panel never logs one; Remove forgets it.
     //   - Media spike (M2a5 part 1, temporary): a video, a picture and a sound from Addressables groups, timed (MediaSpikeSection).
     //   - Play the tour's first step (the walking skeleton's voiced step, TourStepVoice, until the hero's tour button is built).
     // Development builds only (TileStories.DevTools); a release build has no such panel. Developer English, no visitor words.
@@ -38,16 +38,17 @@ namespace TileStories.DevTools
         private readonly Func<IReadOnlyList<string>> _newVisitor;
         private readonly Func<NetworkService> _network;
         private readonly ScrollView _scroll;
-        private readonly TextField _keyField;
-        private readonly Label _status;
         private readonly VisualElement _newVisitorRow, _confirmRow;
 
         public override VisualElement contentContainer => _scroll != null ? _scroll.contentContainer : this;
 
-        public TextField KeyField => _keyField;
-        public Label Status => _status;
-        public Button SaveButton { get; }
-        public Button RemoveButton { get; }
+        // Ask's key (the first) and the live voice's Azure key + region
+        public SecretKeySection AskKey { get; }
+        public SecretKeySection VoiceKey { get; }
+        public TextField KeyField => AskKey.KeyField;
+        public Label Status => AskKey.Status;
+        public Button SaveButton => AskKey.SaveButton;
+        public Button RemoveButton => AskKey.RemoveButton;
         public Button CloseButton { get; }
         public Button TourStepButton { get; }
         // The Media spike section (M2a5 part 1): the video from an Addressables group, played on the tablet
@@ -303,20 +304,15 @@ namespace TileStories.DevTools
             Add(Text("Kept encrypted in this device's keystore, never in the build, git or a log. Unused until the guide's Ask.", 12,
                 FontStyle.Normal, Dim));
 
-            _keyField = new TextField { name = "ask-key-field", isPasswordField = true, maskChar = '*' };
-            _keyField.style.marginTop = 8; _keyField.style.marginLeft = 0; _keyField.style.marginRight = 0;
-            Add(_keyField);
+            AskKey = new SecretKeySection(_secrets, SecretNames.AskApiKey, "ask-key");
+            Add(AskKey);
 
-            var row = Row("ask-key-buttons", 8);
-            SaveButton = Action("Save key", "ask-key-save", SaveKey);
-            RemoveButton = Action("Remove key", "ask-key-remove", RemoveKey);
-            row.Add(SaveButton); row.Add(RemoveButton);
-            Add(row);
-
-            _status = Text("", 13, FontStyle.Normal, Good);
-            _status.name = "ask-key-status";
-            _status.style.marginTop = 10;
-            Add(_status);
+            // ---- the guide's live voice ----
+            Add(Section("Guide: Azure speech key (the live voice)"));
+            Add(Text("Says the lines the voice pack lacks, in the set's voice. Kept encrypted in this device's keystore, never in the build, " +
+                "git or a log. Region: the Azure resource's, e.g. westeurope.", 12, FontStyle.Normal, Dim));
+            VoiceKey = new SecretKeySection(_secrets, SecretNames.AzureSpeechKey, "voice-key", (SecretNames.AzureSpeechRegion, "Region"));
+            Add(VoiceKey);
 
             // ---- Guide ----
             Add(Section("Guide: the tour's first step"));
@@ -405,7 +401,8 @@ namespace TileStories.DevTools
         // Show the session, the consent, the switch and the files as they are now; and whether a key is stored (never the key)
         public void Refresh()
         {
-            _status.text = _secrets.Has(SecretNames.AskApiKey) ? "A key is stored on this device." : "No key stored.";
+            AskKey.Refresh();
+            VoiceKey.Refresh();
             var session = _session();
             if (session == null)
             {
@@ -525,29 +522,16 @@ namespace TileStories.DevTools
         public void PlayTourStep()
         {
             var voice = UnityEngine.Object.FindAnyObjectByType<TourStepVoice>();
-            if (voice == null) { _status.text = "This scene has no tour step."; return; }
+            if (voice == null) { Status.text = "This scene has no tour step."; return; }
             style.display = DisplayStyle.None;
             voice.PlayFirstStep();
         }
 
-        // Keep the pasted key and empty the field; a blank field stores nothing
-        public void SaveKey()
-        {
-            string key = (_keyField.value ?? "").Trim();
-            if (key.Length == 0) { _status.text = "Paste a key first."; return; }
-            bool kept = _secrets.Put(SecretNames.AskApiKey, key);
-            _keyField.SetValueWithoutNotify("");
-            if (kept) Refresh();
-            else _status.text = "The device refused to store the key.";
-        }
+        // Keep the pasted Ask key and empty the field; a blank field stores nothing
+        public void SaveKey() => AskKey.Save();
 
-        // Forget the stored key
-        public void RemoveKey()
-        {
-            _secrets.Remove(SecretNames.AskApiKey);
-            _keyField.SetValueWithoutNotify("");
-            Refresh();
-        }
+        // Forget the stored Ask key
+        public void RemoveKey() => AskKey.Remove();
 
         // ---- the panel's parts ----
 

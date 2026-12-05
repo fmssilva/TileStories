@@ -19,6 +19,7 @@ namespace TileStories.AppShell
             AppShellRegistrations.Register(things);
             TileStories.Wall.WallRegistrations.Register(things);
             TileStories.WallTime.WallTimeRegistrations.Register(things);
+            TileStories.Guide.GuideRegistrations.Register(things);
             return things;
         }
 
@@ -34,7 +35,12 @@ namespace TileStories.AppShell
             Host.Drawing("consent", () => AppLaunchHost.Host != null && AppLaunchHost.Host.EntryPage is ConsentView);
             VisitorReset.Done -= OnNewVisitor;
             VisitorReset.Done += OnNewVisitor;
+            TileStories.Guide.GuideVoiceService.Notice -= OnVoiceNotice;
+            TileStories.Guide.GuideVoiceService.Notice += OnVoiceNotice;
         }
+
+        // The guide's voice raised or lowered one of its system notices
+        private static void OnVoiceNotice(string id, bool on) => Host?.SystemNotice(id, on);
 
         // A first page other than the consent shows (the consent itself holds the slot as its client)
         private static bool FirstPagesRun()

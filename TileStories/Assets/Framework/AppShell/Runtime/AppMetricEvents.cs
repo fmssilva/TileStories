@@ -20,6 +20,7 @@ namespace TileStories.AppShell
             WallTimeRegistrations.Register(events);
             CardRegistrations.Register(events);
             FindRegistrations.Register(events);
+            TileStories.Guide.GuideRegistrations.Register(events);
             return events;
         }
     }

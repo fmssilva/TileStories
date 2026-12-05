@@ -62,6 +62,7 @@ namespace TileStories.Services
             D("place", "tap", M2a, "what: the place's id (the visitor tapped its marker; a search result's select is not a tap)", "Wall"),
             D("card", "open close", M2a, "what: the place; close: ms = the dwell, n = the blocks reached", "Card"),
             D("tour", "start step skip stop complete", "M5a", "what: the step; skip = a step left before its line ended", "Guide"),
+            D("voice", "live cached none", "M5a", VoiceFields, "Guide"),
             D("route", "open complete time skip stop", "M10", "what: the route; ms its time", "Routes"),
             D("time", "change travel travel_end", "M4", TimeFields, "WallTime"),
             D("search", "use", M2a, "what: text / voice / filter (never the words typed)", "Find"),
@@ -81,6 +82,10 @@ namespace TileStories.Services
         // time's fields: the Lab's `change`, and Unity's time travel (declared in Unity first, M4 2026-12-04; the Lab's parity is a TODO)
         public const string TimeFields = "change: what = the axis = the year, by whom (never the Editor's moves); travel: what = the highlight whose "
             + "zoom opened; travel_end: what = it, ms = the time in it";
+
+        // voice's fields (declared in Unity first, M5a 2026-12-05; the Lab logs no voice event yet: its parity is a TODO)
+        public const string VoiceFields = "live / cached: a line said by the live voice, made now or from the cache; what = its sentences, ms = to "
+            + "its first sound, n = its sentences; none: a line said by its words alone, what = why (never the words)";
 
         // The v1 freeze (the schema freezes before 17 Dec): the features of M2a and of M2b's researcher's mark
         public static IReadOnlyList<MetricEventDecl> V1 => Reference.Where(d => d.Block == M2a || d.Block == M2b).ToList();

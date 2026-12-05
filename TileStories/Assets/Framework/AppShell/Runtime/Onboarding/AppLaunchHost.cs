@@ -601,7 +601,7 @@ namespace TileStories.AppShell
             var r = _state != null ? _state.Pages : null;
             if (r != null) view.SetProgress(r.I, r.Run.Count);
             SetLanguages(view);
-            if (_host != null) view.UseVoice(new HelloVoice(_host, new UnityAudioOutput(VoiceSource()), _wall != null ? _wall.Config?.guide?.voice?.set : null));
+            if (_host != null) view.UseVoice(new HelloVoice(_host, new UnityAudioOutput(VoiceSource()), _wall != null ? _wall.Config?.guide?.voice : null));
             return view;
         }
 

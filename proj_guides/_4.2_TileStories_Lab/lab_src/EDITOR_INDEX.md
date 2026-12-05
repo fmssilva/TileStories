@@ -107,7 +107,7 @@ No tag means every depth and every audience.
 
 ## 4 · The tree
 
-Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 101 nodes, 727 rows (627 decided, 34 Unity-only, 66 later; 16 item lists). Nodes shown: 23 built, 20 built (part), 49 planned, 6 later, 3 LAB.
+Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 101 nodes, 731 rows (631 decided, 34 Unity-only, 66 later; 16 item lists). Nodes shown: 24 built, 21 built (part), 47 planned, 6 later, 3 LAB.
 Status: **decided** = settled in the Lab (data shape, rows, flow, look, Unity path): build it as written; **Unity-only** = Unity holds it already or builds it its own way (no Lab design: drawn locked or absent in the Lab); **later** = Unity backlog: not designed in the Lab; its block says when. A row's **Part** is the id of the hand-written part that draws it (§5.8).
 Shown: **built** = every part is drawn in Unity (a drawer, or a live row of the index); built (part): some are; **planned** = decided, waits for its milestone; **later** = designed in the Lab round before its milestone; **LAB** = only the Lab draws it; **generated** = a node's and a tab's `shown` is written by render_index.py from the C# sources (the [EditorPart] and [EditorRow] ids, the rows with a `field`), never typed; --check fails on a stale value; EditorShownRule is its twin in C#. The Editor dims every part without a registered drawer and shows its milestone as a chip; EditorPartRegistry fails a part whose block is in BuiltBlocks without a drawer.
 Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2's step 0, the design system; M2a · M2b · M2c = M2's three rounds); LAB = never built; none = no Unity part. A node or tab over several milestones lists them ("M1 · M12"); its parts and rows carry their own.
@@ -121,7 +121,7 @@ Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2
 - **4 · Detail Card**: 4.1 Card (M1 · M12, built (part)) · 4.2 Sections (M1 · M12, built) · 4.3 Blocks (M1 · M12, built (part)) · 4.4 Motion and card effects (M12, planned) · 4.5 Templates (M1 · M12, built (part)) · 4.6 Card Controls (M1 · M2.0 · M12, built) · 4.7 See it as (M12, planned) · 4.8 Test (none, LAB)
 - **5 · Library**: 5.1 All media (M2, planned) · 5.2 Media looks (M2, planned) · 5.3 Framework stock (M2, built) · 5.4 Wall Kits (M14, later) · 5.5 Packs (M2, built (part)) · 5.6 Labels, credits and partners (M14, later) · 5.7 Authoring (M14, planned)
 - **6 · Experiences**: 6.0 Shared rules (M6 · M7 · M10, planned) · 6.1 Routes (M10, planned) · 6.2 Games (M7, planned) · 6.3 Moments (M6, planned) · 6.4 Stories (M6, planned)
-- **7 · Guide**: 7.0 Media (M14, later) · 7.1 The mascot (M5, planned) [7.1.1 Who and look (M5, planned) · 7.1.2 Voice and guide (M5, planned) · 7.1.3 Speech on screen and captions (M5, planned) · 7.1.4 Manner and moments (M5, planned) · 7.1.5 Gestures (M5, planned) · 7.1.6 Asking the visitor (M5, planned)] · 7.2 The tour (M5, planned) · 7.3 Games on the tour (M7, planned) · 7.4 The mascot speaks up (M5, planned) · 7.5 Ask the mascot (M5 · M15, planned) · 7.6 Test (none, LAB)
+- **7 · Guide**: 7.0 Media (M14, later) · 7.1 The mascot (M5, built (part)) [7.1.1 Who and look (M5, planned) · 7.1.2 Voice and guide (M5, built) · 7.1.3 Speech on screen and captions (M5, planned) · 7.1.4 Manner and moments (M5, planned) · 7.1.5 Gestures (M5, planned) · 7.1.6 Asking the visitor (M5, planned)] · 7.2 The tour (M5, planned) · 7.3 Games on the tour (M7, planned) · 7.4 The mascot speaks up (M5, planned) · 7.5 Ask the mascot (M5 · M15, planned) · 7.6 Test (none, LAB)
 - **8 · Languages & Terms**: 8.1 Languages (M2a3, planned) · 8.2 Terms (M2, built) · 8.3 Texts check (M2, built)
 - **9 · Publish**: 9.1 Setup (M2c, planned) · 9.2 Content (M3, built) · 9.3 Words (M2c, planned) · 9.4 Media and rights (M2 · M14, planned) · 9.5 Size and budget (M2 · M3, planned) · 9.6 Data checks (M2c, planned) · 9.7 Before a build (M2c, planned)
 
@@ -1965,7 +1965,7 @@ One Story record on beats (When + Where + What), read by one function. The first
 
 ### Tab 7 · Guide
 
-**Block:** M5 · **Shown:** planned
+**Block:** M5 · **Shown:** built (part)
 
 > The mascot and everything it says or does on its own. What it says about one place is in Places › that POI › Guide script.
 
@@ -1995,7 +1995,7 @@ Their records are Library › 5.1's today.
 
 The mascot's character and liveliness vary by Audience (cells); its default look pick by Style.
 
-- **Scope:** App · **Owner:** The guide · **Status:** decided · **Block:** M5 · **Shown:** planned
+- **Scope:** App · **Owner:** The guide · **Status:** decided · **Block:** M5 · **Shown:** built (part) 1 of 10
 - **Data:** `D.guide`
 - **Unity:** GuideConfig, GuideVoiceSettings
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
@@ -2027,20 +2027,24 @@ The mascot's character and liveliness vary by Audience (cells); its default look
 
 *its voice and who may hear which, its speed, the answers, the music under it*
 
-- **Scope:** App · **Owner:** The guide · **Status:** decided · **Block:** M5 · **Shown:** planned
+- **Scope:** App · **Owner:** The guide · **Status:** decided · **Block:** M5 · **Shown:** built
 - **Data:** `D.guide.voice`
-- **Parts, in order:** `gt:voice` Voice and guide (Lab: `gt:voice`, `s7vg`, `s7voice`, `set:guide.voice`, `set:guide.speed`, `set:guide.music`)
+- **Parts, in order:** `gt:voice` Voice and guide (Lab: `gt:voice`, `s7vg`, `s7voice`, `set:guide.voice`, `set:guide.speed`, `set:guide.music`; M5a)
 - **Unity:** GuideVoiceService, GuideVoiceSettings
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
 
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
-| The voice | decided | `D.guide.voice` | `gt:voice` | The voice set (Visitor may change it), Offered to visitors, Coverage, Speaking now. |
-| Speeds · Speed | decided | `D.guide.voice` | `gt:voice` | The offered speeds and the default (Visitor may change it). |
-| A line with no recording | decided | `D.guide.voice` | `gt:voice` | What plays when a line has no render. |
+| The voice set | decided | `D.guide.voice.set` | `gt:voice` | The rendered voice the guide speaks in, a pack per language. A line the set has no recording of is said live in the set's own voice (Azure), else shown as words alone; never the phone's voice. *field guide:voice.set; source GuideVoiceSets; default "azure-ryan-duarte".* |
+| Offered to visitors | decided | `D.guide.voice` | `gt:voice` | The sets a visitor may pick in Settings > The guide: only sets that cover every line. |
+| Coverage (read only) | decided |  | `gt:voice` | Every line the guide can say, its owner, and whether the set has its recording. |
+| Speaking now (read only) | decided |  | `gt:voice` | While the app plays: the line being said, its source (recording, live, words alone) and why the sources before it did not speak. |
+| Speeds | decided | `D.guide.voice.speeds` | `gt:voice` | The speeds the speed button offers; Off keeps the voice at its normal speed. *field guide:voice.speeds; options Narration (0.75x to 1.5x) · Wide (0.5x to 2x) · Off (normal speed only); default "wide".* |
+| Speed | decided | `D.guide.voice.speed` | `gt:voice` | The speed a visitor starts at (the visitor may change it where Settings offers it). *field guide:voice.speed; range 0.5-2; default 1.* |
+| A line with no recording | decided | `D.guide.voice.noRec` | `gt:voice` | What plays when a line has no recording in the set (an edited or new line): the set's own voice made live, cached on the device; offline or failing, the words alone with a notice. *field guide:voice.no_rec; options Live voice, then words · Words only; default "voice".* |
 | The cameo voice (read only) | decided |  | `gt:voice` | Passive: a man's cameo is the set's voice lowered (pitch −10 %, rate −8 %); a woman's is the set's other voice. |
 | Spoken answer · Voice of the answers | decided | `D.guide.voice` | `gt:voice` | How Ask's answers sound. |
-| Voice render model **DEV** | decided | `D.guide.voice` | `gt:voice` | The render engine's model. *Note: This wall's example: ElevenLabs.* |
+| Voice render model (read only) **DEV** | decided |  | `gt:voice` | Read only: the engine that says a line live, always Azure, in the set's own voice per language. |
 | Voice in this browser **LAB** | decided | `LAB` | `gt:voice` | The browser's own voice. |
 | Music | decided | `D.guide` | `gt:voice` | Music bed (Visitor may change it), Music volume, Under the voice, Track (a pick from 7.0; its credit is the file's record), Playing now. *Note: Split in L5: one key per row (the Guide's 89 D.guide.* keys).* |
 

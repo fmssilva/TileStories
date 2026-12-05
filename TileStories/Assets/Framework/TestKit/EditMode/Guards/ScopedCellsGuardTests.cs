@@ -18,7 +18,6 @@ namespace TileStories.Editor.Tests
         // - "Type.field": the cell fields keyed by something the bar does not hold, each with why
         private static readonly Dictionary<string, string> NotScoped = new()
         {
-            ["LiveVoiceSettings.ids"] = "the live voice's ids, keyed by provider and language pair: no dimension of the bar",
             ["TourSettings.kind_rules"] = "what the guide does per block kind, keyed by the kind: no dimension of the bar",
             ["AskSettings.policies"] = "each tool's policy, keyed by the tool's name: no dimension of the bar",
         };

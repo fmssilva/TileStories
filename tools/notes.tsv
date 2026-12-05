@@ -767,3 +767,6 @@ TileStories/Assets/Framework/Geo/Runtime/Site	the wall's site to its time: GeoSi
 TileStories/Assets/Framework/Geo/Runtime/TileStories.Geo.asmdef	assembly TileStories.Geo: references WallTime, Wall, Data, Services
 TileStories/Assets/Framework/Geo/Runtime/Data/Geo.Runtime.Data.asmref	joins this folder to TileStories.Data (by GUID)
 TileStories/Assets/Apps/LivingRoom/Data/geo.json	the wall's georeference (WallGeoreference): its site (the Lab's Madre de Deus, Facing not verified), read by GeoSiteHost for the sun
+TileStories/Assets/Framework/Guide/Runtime/Records	the guide's rule records (voice plan, sources, device facts)
+TileStories/Assets/Framework/Guide/Runtime/Rules	pure rules: Guide (Rules/<Feature>/, 10 S1.4)
+TileStories/Assets/Framework/Services/Editor/Secrets	the Editor's local keys file reader (Play Mode only, never in a build)

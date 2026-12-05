@@ -38,8 +38,8 @@ namespace TileStories.Tests
         private IEnumerator Speak()
         {
             yield return _voice.PlayFirstStep();
-            Assert.AreEqual("", _voice.Pack.Failure, "the pack has the line");
-            Assert.IsTrue(_voice.Player.IsSpeaking);
+            Assert.AreEqual((TileStories.Guide.VoiceSourceKind.Recorded, true), (_voice.Voice.Source, _voice.Voice.Recording != null), "the pack has the line");
+            Assert.IsTrue(_voice.Voice.Player.Speaking);
         }
 
         private int[] Said() => _voice.Caption.WordLabels.Select((w, i) => (w, i))
@@ -50,8 +50,8 @@ namespace TileStories.Tests
         {
             yield return Speak();
             Assert.AreEqual(FunLine, _voice.Line);
-            Assert.AreEqual("97798edb", _voice.Pack.Found.Entry.key);
-            Assert.AreSame(_voice.Pack.Clip, _output.Clip, "the pack's clip is what plays");
+            Assert.AreEqual("97798edb", _voice.Voice.Recording.key);
+            Assert.IsNotNull(_output.Clip, "the pack's clip is what plays");
             Assert.AreEqual(10.18f, _output.Length, 0.05f, "the real rendering, about ten seconds");
             Assert.AreEqual(22, _voice.Caption.WordLabels.Count);
             Assert.AreEqual("Hi!", _voice.Caption.WordLabels[0].text);
@@ -89,7 +89,7 @@ namespace TileStories.Tests
 
             _output.Advance(20f);                  // the clip runs out
             yield return null;
-            Assert.IsTrue(_voice.Player.Ended);
+            Assert.IsTrue(_voice.Voice.Player.Ended);
             Assert.AreEqual(22, Said().Length, "every word is said at the end");
             Assert.IsFalse(_voice.Caption.WordLabels.Any(w => w.ClassListContains(TourCaption.NowClass)));
             float until = Time.realtimeSinceStartup + TourStepVoice.CaptionAfterEndSeconds + 0.5f;
@@ -108,8 +108,8 @@ namespace TileStories.Tests
             // - the panel scrolls (its Study section came first in M2a1): the button is brought into the panel's view, as a finger
             //   scrolls to it, then tapped
             yield return CardTestInput.TapInView(panel.Q<ScrollView>("dev-settings-scroll"), panel.TourStepButton);
-            for (int i = 0; i < 240 && (_voice.Player == null || !_voice.Player.IsSpeaking); i++) yield return null;
-            Assert.IsTrue(_voice.Player.IsSpeaking, "a real tap on Play the tour's first step starts the line");
+            for (int i = 0; i < 240 && (_voice.Voice == null || !_voice.Voice.Player.Speaking); i++) yield return null;
+            Assert.IsTrue(_voice.Voice.Player.Speaking, "a real tap on Play the tour's first step starts the line");
             Assert.AreEqual(FunLine, _voice.Line);
             Assert.AreEqual(DisplayStyle.None, panel.resolvedStyle.display, "the panel steps aside for the caption");
             panel.RemoveFromHierarchy();

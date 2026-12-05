@@ -63,6 +63,30 @@ namespace TileStories.Editor
             },
         };
 
+        // A key in a build (_6.0 section 9, 00 section 3: never): the values of the workspace's keys file worth looking for, every
+        // NAME_KEY line's value of MinSecretLength characters or more (voice ids and regions are no secrets)
+        public const int MinSecretLength = 16;
+
+        public static List<string> SecretValues(IReadOnlyDictionary<string, string> keysFile)
+        {
+            var values = new List<string>();
+            if (keysFile == null) return values;
+            foreach (var pair in keysFile)
+                if (pair.Key.EndsWith("_KEY") && (pair.Value ?? "").Length >= MinSecretLength) values.Add(pair.Value);
+            return values;
+        }
+
+        // The paths of the files (path, text) that hold one of the values; never the value itself
+        public static List<string> FilesHoldingSecrets(IEnumerable<(string Path, string Text)> files, IReadOnlyCollection<string> values)
+        {
+            var found = new List<string>();
+            if (files == null || values == null || values.Count == 0) return found;
+            foreach (var (path, text) in files)
+                foreach (string v in values)
+                    if (!string.IsNullOrEmpty(text) && text.Contains(v)) { found.Add(path); break; }
+            return found;
+        }
+
         // Messages for every switch that is ON and would take effect in this kind of build
         public static List<string> ActiveMessages(WallConfigData config, bool developmentBuild)
         {

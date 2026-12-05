@@ -13,12 +13,14 @@
     "mascot": { "type": "object", "description": "7.1.1 who and look: the prefab's address, props; the character varies by Audience (a row's own list, EDITOR_INDEX §1.4)" },
     "voice": {
       "type": "object",
-      "description": "7.1.2",
+      "description": "7.1.2 (GuideVoiceSettings, guide.json 2): never the device's voice; a rendered clip, else Azure live in the set's voice, else the words alone",
       "properties": {
         "set": { "type": "string", "description": "the voice set id (Content/Voice/<set>/<lang>/manifest.json)" },
-        "live": { "type": "boolean" }, "device": { "type": "boolean" }, "no_rec": { "type": "string" },
-        "speed": { "type": "number", "minimum": 0.5, "maximum": 2 }, "speeds": { "type": "array", "items": { "type": "number" } },
-        "answers": { "type": "string" }
+        "live": { "type": "object", "description": "always Azure (LiveVoiceSettings)", "additionalProperties": false,
+          "properties": { "ids": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/LangCell" }, "description": "an Azure voice name per language, when the set names none" } } },
+        "no_rec": { "type": "string", "enum": ["voice", "captions"], "description": "a line with no recording: the live voice, then the words alone | the words alone" },
+        "speed": { "type": "number", "minimum": 0.5, "maximum": 2 }, "speeds": { "type": "string", "enum": ["narration", "wide", "off"] },
+        "answers_spoken": { "type": "boolean" }
       },
       "additionalProperties": false
     },

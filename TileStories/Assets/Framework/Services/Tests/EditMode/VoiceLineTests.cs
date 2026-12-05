@@ -106,6 +106,21 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(3.0, ReadAlongRule.Head(2, 3.5, 3, false, 10, true, 1), "never behind its word");
             Assert.AreEqual(4 - 1e-6, ReadAlongRule.Head(0, 3.5, 3, false, 10, false, 16), 1e-9, "Reduce Motion steps word by word");
         }
+
+        // A live clip has no word times (Azure's REST voice): its seconds shared by characters, a mark's pause weighing 4 more; the
+        // words alone at 170 a minute
+        [Test]
+        public void ReadAlong_ALiveClipsTimes_ByCharacters_APausePerMark_TheWordsAloneByTheMinute()
+        {
+            var t = ReadAlongRule.EstimateTimes(new[] { "Hi", "there,", "Azu." }, 2.3);
+            // - weights: Hi 3, there, 7 + 4, Azu. 5 + 4 = 23 characters for 2.3 s: 0.1 s each
+            CollectionAssert.AreEqual(new[] { 0, 0.3, 0.3, 1.4, 1.4, 2.3 }, t.Select(x => System.Math.Round(x, 3)).ToArray());
+            Assert.AreEqual(1, ReadAlongRule.WordAt(t, 1.0), "the word being said at 1 s: there,");
+            CollectionAssert.IsEmpty(ReadAlongRule.EstimateTimes(new string[0], 3));
+            var w = ReadAlongRule.TimedTimes(3);
+            Assert.AreEqual(6, w.Count);
+            Assert.AreEqual(3 * 60.0 / VoiceLineKey.WordsPerMinute, w[5], 1e-5, "the third word ends at three words' time");
+        }
     }
 
     // Four lines of the voice set azure-ryan-duarte, as voicebench rendered them (key, text, word times; the Guide kit's

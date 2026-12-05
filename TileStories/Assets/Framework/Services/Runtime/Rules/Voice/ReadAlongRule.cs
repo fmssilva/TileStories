@@ -8,8 +8,9 @@ namespace TileStories.Services
     // for every place that lights the words (the captions, the balloon, the teleprompter, the block's own text).
     //   - A recorded line: the clip's clock against the line's word times; the word is the last one started (20 ms early); every word
     //     passed since the last frame is lit in order (a slow frame never skips one); a seek starts the clip at its word's start.
-    //   - The device voice: its word events; a voice that sends none for 1.2 s is followed by the time, by characters.
-    //   - No voice at all (Silent, muted): the words by time, 170 a minute at the speed.
+    //   - A live line (Azure's REST voice, no word times): its clip's seconds shared by characters (EstimateTimes), sentence by sentence.
+    //   - No voice at all (the words alone): the words by time, 170 a minute at the speed (TimedTimes).
+    //   - The Lab's device-voice kernels (DeviceWordMs, Pace, FollowTheTime) stay for parity; Unity never speaks with the device's voice.
     //   - Between two words the head glides through the word (at most 97 % of it) when the motion kind "follow the voice" plays
     //     (M2's MotionRule: Calm still glides, Reduce Motion steps word by word); whether it glides (the kit's Glides) arrives with
     //     MotionRule in M2, so Head takes `glide` from its caller until then.
@@ -60,6 +61,47 @@ namespace TileStories.Services
 
         // A word's length in ms with no word times: 170 a minute at the speed (Lab wordMs's base)
         public static double TimedWordMs(double speed) => 60000 / (VoiceLineKey.WordsPerMinute * (speed > 0 ? speed : 1));
+
+        // A sentence mark (. , ; : ! ? and the ellipsis) weighs this many characters more: the voice pauses on it
+        public const int PauseChars = 4;
+
+        // Word times for a clip that came without them (Azure's REST voice gives the audio only): the clip's seconds shared by each
+        // word's characters (+1 for its space, + PauseChars after a mark), flat s0, e0, s1, e1, ... at speed 1
+        public static List<float> EstimateTimes(IReadOnlyList<string> words, double clipSecs)
+        {
+            var o = new List<float>();
+            int n = words?.Count ?? 0;
+            if (n == 0) return o;
+            var weight = new double[n];
+            double total = 0;
+            for (int j = 0; j < n; j++)
+            {
+                string w = words[j] ?? "";
+                weight[j] = w.Length + 1 + (w.Length > 0 && ".,;:!?\u2026".IndexOf(w[w.Length - 1]) >= 0 ? PauseChars : 0);
+                total += weight[j];
+            }
+            double t = 0, per = Math.Max(0, clipSecs) / total;
+            for (int j = 0; j < n; j++)
+            {
+                o.Add((float)t);
+                t += weight[j] * per;
+                o.Add((float)t);
+            }
+            return o;
+        }
+
+        // Word times with no clip at all (the words alone): 170 a minute at speed 1, flat s0, e0, ...
+        public static List<float> TimedTimes(int count)
+        {
+            var o = new List<float>();
+            double w = TimedWordMs(1) / 1000;
+            for (int j = 0; j < count; j++)
+            {
+                o.Add((float)(j * w));
+                o.Add((float)((j + 1) * w));
+            }
+            return o;
+        }
 
         // The device voice's word in ms: its characters at the measured pace (ms a character), else the timed word's sixth
         public static double DeviceWordMs(string word, double msPerChar, double speed) =>
