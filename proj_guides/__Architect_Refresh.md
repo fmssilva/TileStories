@@ -125,7 +125,6 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 ### 10.1 A correr
 - Lab (src): **voz** · regravar 4 frases PT (Duarte) mudadas pela V7d + "têm" no plural composto.
 - Estudo: **V7e · Fase 0** · maqueta integrada dos Efeitos e dos Modelos de página.
-- Publicação do Lab com a V7c + V7d.
 
 ### 10.2 Unity (fila)
 1. **DeviceBuild:** domingo 6 dez à noite (FULL verde a 05 dez; a chave colada uma vez no painel).
@@ -168,7 +167,7 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 - Vermelhos que ficaram após a V7d: test9t (minutos por língua → regra única; [intro] linha repetida entre dois tours; [one fact]); test11l [one]; test11z [ontap] (L3h); test10p erro antigo "label"; test10i/10j mudados para Marigold, por correr no próximo CORE; test10x pode querer as 3 linhas Materials › Balloon.
 - O Torreão tem uma 3.ª parte funda: é intencional?
 - O FULL do Lab: depois da V7e, à noite.
-- Lab republicado com a V7d: em curso.
+- Lab republicado: v29 (V7c + V7d), 05 dez.
 
 ### 10.4 Páginas de decisão em mãos (no máximo 2 abertas para ele)
 | Página | Estado |
