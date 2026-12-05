@@ -46,6 +46,24 @@ namespace TileStories.Services
             }
         }
 
+        // One session's file as written so far; "" when it has none or it cannot be read
+        public string ReadAll(string sessionId)
+        {
+            if (string.IsNullOrEmpty(sessionId)) return "";
+            lock (_writeLock)
+            {
+                try
+                {
+                    string path = PathOf(sessionId);
+                    return File.Exists(path) ? File.ReadAllText(path) : "";
+                }
+                catch (Exception x) when (x is IOException || x is UnauthorizedAccessException)
+                {
+                    return "";
+                }
+            }
+        }
+
         // Every file name in the sessions folder with its last write time (the export's listing)
         public List<(string Name, DateTime WrittenUtc)> Listing()
         {

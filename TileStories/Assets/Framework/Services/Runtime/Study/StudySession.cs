@@ -9,7 +9,9 @@ namespace TileStories.Services
     //   - Nothing is written before a Yes nor after a No. A Yes makes the session id and writes `app consent`, then `session start`.
     //   - The answer, the anonymous id, the session id and its start live in the visitor's store (the consent slice): a relaunch
     //     finds them and goes on in the same file. Only New visitor (VisitorReset) ends a session.
-    //   - The adaptation switch and the condition are the study's (the study slice, kept by New visitor) and ride every event.
+    //   - The adaptation switch and the condition are the study's (the study slice, kept by New visitor) and ride every event. In study
+    //     mode every event also says so (`study`) and carries the experiment's variant (ExperimentRule: `adapt`); the researcher sets the
+    //     switch (the default) or, with automatic assignment, a study Yes picks it from the anonymous id.
     // Plain C#: the store, the folder, the clock and the random source are handed in. The app's one is AppMetrics.Session.
     public sealed class StudySession
     {
@@ -32,6 +34,9 @@ namespace TileStories.Services
         // composition
         public Func<ProfileOptions> Profile;
         public Func<string> Language;
+        // Study mode (App > 1.7 Study mode) and the adaptation's automatic assignment, set by the composition (off when unset)
+        public Func<bool> StudyMode;
+        public Func<bool> AutoAssign;
 
         // Raised after the researcher's adaptation switch was set (the profile service resolves again)
         public event Action AdaptationChanged;
@@ -102,6 +107,9 @@ namespace TileStories.Services
             // - a Yes over an open session (the panel pressed twice) goes on in it: one session, one file
             if (SessionId == "")
             {
+                // - automatic assignment: this visitor's condition from the anonymous id, before `session start` carries it
+                if ((StudyMode?.Invoke() ?? false) && (AutoAssign?.Invoke() ?? false))
+                    Adaptation = ExperimentRule.Pick(AnonymousId, ExperimentRule.Adapt, ExperimentRule.AdaptOptions) == ExperimentRule.On;
                 store.Set(ServicesSaveKeys.Session, SessionIdRule.New(_random));
                 store.Set(ServicesSaveKeys.SessionStarted, _now().Ticks.ToString(CultureInfo.InvariantCulture));
                 Log("app", "consent", StudyEventRule.ConsentWhat(who));
@@ -112,16 +120,19 @@ namespace TileStories.Services
             Answered?.Invoke(ConsentAnswer.Yes);
         }
 
-        // Write one declared event to the session's file; false when nothing was written (no Yes, no session, an undeclared pair)
-        public bool Log(string feature, string ev, string what = null, double? ms = null, int? n = null)
+        // Write one declared event to the session's file; false when nothing was written (no Yes, no session, an undeclared pair).
+        // text: a survey answer the visitor typed (local only, MetricsEventRule.LocalOnlyFields)
+        public bool Log(string feature, string ev, string what = null, double? ms = null, int? n = null, string text = null)
         {
             if (!SessionLineRule.MayWrite(Consent) || SessionId == "") return false;
+            bool study = StudyMode?.Invoke() ?? false;
             var visit = new MetricsVisit
             {
                 Id = AnonymousId, Session = SessionId, Look = Look?.Invoke() ?? "", Lang = Lang ?? "",
                 Adapt = StudyEventRule.Adapt(Adaptation), Cond = Condition, App = AppVersion, Build = Build,
+                Study = study, Variant = study ? ExperimentRule.Variant(Adaptation) : null,
             };
-            var e = MetricsEventRule.CleanDeclared(visit, _events, feature, ev, what, ms, n, _now().ToString("yyyy-MM-ddTHH:mm:ss.fffZ", CultureInfo.InvariantCulture));
+            var e = MetricsEventRule.CleanDeclared(visit, _events, feature, ev, what, ms, n, _now().ToString("yyyy-MM-ddTHH:mm:ss.fffZ", CultureInfo.InvariantCulture), text);
             if (e == null)
             {
                 // - a pair no owner declared: said once, never written
@@ -145,6 +156,9 @@ namespace TileStories.Services
             store.Remove(ServicesSaveKeys.Session);
             store.Remove(ServicesSaveKeys.SessionStarted);
         }
+
+        // The open session's file as written so far ("" before a Yes or without a file): the surveys' resume reads it
+        public string SessionFileText() => SessionId == "" ? "" : Sink.ReadAll(SessionId);
 
         // A new anonymous id for the next visitor (New visitor, after the consent slice was cleared)
         public void NewAnonymousId() => _store().Set(ServicesSaveKeys.AnonymousId, ConsentRule.NewAnonymousId(_random));

@@ -228,7 +228,7 @@ namespace TileStories.Tests
             yield return null;
             yield return null;
 
-            CollectionAssert.AreEqual(new[] { "profile", "prefs", "consent", "card", "find", "guidance" }, cleared);
+            CollectionAssert.AreEqual(new[] { "profile", "prefs", "consent", "card", "find", "guide", "guidance" }, cleared);
             Assert.IsNull(Card.ShownPoiId, "the open card closed");
             Assert.IsNull(SelectionEventBus.CurrentPoiId);
             Assert.AreEqual(-1, new CardLocalState(DeviceStateStore.Current, wall).Answer("lamp", "block_43", 0), "the answer is gone");

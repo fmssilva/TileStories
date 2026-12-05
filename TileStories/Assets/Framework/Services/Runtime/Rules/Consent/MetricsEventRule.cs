@@ -27,7 +27,7 @@ namespace TileStories.Services
         public int? Build;
     }
 
-    // One event, in the one schema: only ids and numbers, never a name nor the words typed
+    // One event, in the one schema: only ids and numbers, never a name nor the words typed (but `text`: a typed survey answer, local only)
     public sealed class MetricsEvent
     {
         public int V;
@@ -37,6 +37,8 @@ namespace TileStories.Services
         public string Ev = "";
         public string Feature = "";
         public string What = "";
+        // A survey answer the visitor typed (M13): the local study file only, never sent (ForRemote drops it in any mode)
+        public string Text = "";
         public int? Ms;
         // A count (a card's close carries the blocks reached, _6.0 §4.6)
         public int? N;
@@ -68,19 +70,23 @@ namespace TileStories.Services
     {
         public const int Schema = 1;
         public const int WhatMax = 40;
+        public const int TextMax = 2000;
 
-        // The event's fields, in order: what a sender writes, nothing else (the Lab's FB_EVENT_FIELDS)
+        // The event's fields, in order: what a sender writes, nothing else (the Lab's FB_EVENT_FIELDS, plus Unity's `text`, M13)
         public static readonly string[] Fields =
-            { "v", "id", "session", "t", "ev", "feature", "what", "ms", "n", "aud", "look", "len", "lang", "adapt", "cond", "variant", "study", "app", "build" };
+            { "v", "id", "session", "t", "ev", "feature", "what", "text", "ms", "n", "aud", "look", "len", "lang", "adapt", "cond", "variant", "study", "app", "build" };
 
         // The study's own fields: written to the local study file under the study's consent; never sent to a remote service outside
         // study mode (_6.0 §9 Privacy; the Lab's fbLog drops these six from the remote copy)
         public static readonly string[] ProfileFields = { "aud", "look", "len", "lang", "adapt", "cond" };
 
+        // The fields that never leave the device, in any mode: a typed survey answer (M13)
+        public static readonly string[] LocalOnlyFields = { "text" };
+
         // One event of the declared list (EventListV1 and each block's own), null for a pair the list does not declare. what: an id or
         // a score, at most 40 characters; ms: whole milliseconds, never negative; n: a count, never negative; t: the port's time stamp
         public static MetricsEvent CleanDeclared(MetricsVisit visit, MetricEventList list, string feature, string ev, string what = null,
-            double? ms = null, int? n = null, string t = "")
+            double? ms = null, int? n = null, string t = "", string text = null)
         {
             if (list == null || !list.IsDeclared(feature, ev)) return null;
             visit = visit ?? new MetricsVisit();
@@ -93,6 +99,7 @@ namespace TileStories.Services
                 Ev = ev,
                 Feature = feature ?? "",
                 What = what == null ? "" : what.Length > WhatMax ? what.Substring(0, WhatMax) : what,
+                Text = text == null ? "" : text.Length > TextMax ? text.Substring(0, TextMax) : text,
                 Aud = visit.Audience ?? "",
                 Look = visit.Look ?? "",
                 Len = visit.Length ?? "",
@@ -109,13 +116,14 @@ namespace TileStories.Services
             return e;
         }
 
-        // What a remote sender may carry (_6.0 §9 Privacy): outside study mode the study's own fields are dropped; the local study file
-        // keeps the event whole (SessionLineRule)
+        // What a remote sender may carry (_6.0 §9 Privacy): outside study mode the study's own fields are dropped; a typed answer
+        // (LocalOnlyFields) is dropped in every mode; the local study file keeps the event whole (SessionLineRule)
         public static MetricsEvent ForRemote(MetricsEvent e)
         {
             if (e == null) return null;
             var r = e.Copy();
             if (e.Study != true) r.Aud = r.Look = r.Len = r.Lang = r.Adapt = r.Cond = "";
+            r.Text = "";
             return r;
         }
 
@@ -136,6 +144,7 @@ namespace TileStories.Services
             Add("ev", e.Ev);
             Add("feature", e.Feature);
             Add("what", e.What);
+            Add("text", e.Text);
             Add("ms", e.Ms);
             Add("n", e.N);
             Add("aud", e.Aud);

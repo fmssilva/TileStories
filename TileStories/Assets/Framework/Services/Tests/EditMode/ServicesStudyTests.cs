@@ -44,8 +44,10 @@ namespace TileStories.Editor.Tests
             var lab = LabStudyFixture.Events.Select(f => f.Feature + ":" + string.Join("+", f.Evs) + ":" + f.Block + ":" + f.Fields).ToArray();
             // - Unity ahead of the Lab: time travel (travel, travel_end) declared in Unity first (M4, 2026-12-04); the Lab's line is the old
             //   one until its parity round (__mixed_TODOs.md)
-            // - the voice's events (M5a) are Unity's own too: the Lab logs none; the tour end's answers (M5a2) are Unity's first
-            var kit = EventListV1.Reference.Where(d => d.Feature != "place" && d.Feature != "voice")
+            // - the voice's events (M5a) are Unity's own too: the Lab logs none; the tour end's answers (M5a2) are Unity's first; the
+            //   surveys' lines and the knowledge scores (M13a) are Unity's first too
+            var unityFirst = new[] { "place", "voice", "survey", "know_pre", "know_post" };
+            var kit = EventListV1.Reference.Where(d => !unityFirst.Contains(d.Feature))
                 .Select(d => d.Feature == "time" ? "time:change:M4:what: the axis = the year, by whom"
                     : d.Feature == "tour" ? "tour:start+step+skip+stop+complete:M5a:what: the step; skip = a step left before its line ended"
                     : d.Feature + ":" + string.Join("+", d.Evs) + ":" + d.Block + ":" + d.Fields).ToArray();
@@ -91,7 +93,9 @@ namespace TileStories.Editor.Tests
         [Test]
         public void Lines_AreTheLabsOwn_FieldByField_TheUndeclaredDropped()
         {
-            CollectionAssert.AreEqual(LabStudyFixture.Fields, MetricsEventRule.Fields, "FB_EVENT_FIELDS, in order");
+            // - plus Unity's `text` after what (a typed survey answer, M13a; local only): the Lab's parity is a TODO
+            CollectionAssert.AreEqual(LabStudyFixture.Fields, MetricsEventRule.Fields.Where(f => f != "text"), "FB_EVENT_FIELDS, in order");
+            Assert.AreEqual("text", MetricsEventRule.Fields[System.Array.IndexOf(MetricsEventRule.Fields, "what") + 1]);
             var list = EventListV1.Registry();
             foreach (var c in LabStudyFixture.Lines)
             {
@@ -153,6 +157,37 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("v,id,session,ev,feature,what,app,build", string.Join(",", MetricsEventRule.Pairs(remote).Select(p => p.Key)));
             var study = MetricsEventRule.ForRemote(MetricsEventRule.CleanDeclared(Visit(true), list, "card", "open", "x"));
             Assert.AreEqual(("fun", "playful · dark", "classic", "pt", "on"), (study.Aud, study.Look, study.Len, study.Lang, study.Adapt), "study mode, under the study's consent");
+        }
+
+        [Test]
+        public void Privacy_ATypedSurveyAnswer_StaysInTheLocalFile_NeverSent_InAnyMode()
+        {
+            var list = EventListV1.Registry(EventListV1.Reference);
+            foreach (bool studyMode in new[] { false, true })
+            {
+                var e = MetricsEventRule.CleanDeclared(Visit(studyMode), list, "survey", "answer", "exit.fav=text", text: "the arched gate");
+                Assert.AreEqual("the arched gate", e.Text, "the local event keeps the words");
+                StringAssert.Contains("\"text\":\"the arched gate\"", SessionLineRule.Line(e), "the session's file holds them");
+                var remote = MetricsEventRule.ForRemote(e);
+                Assert.AreEqual("", remote.Text, "study mode " + studyMode + ": a remote copy never carries them");
+                Assert.IsFalse(MetricsEventRule.Pairs(remote).Any(p => p.Key == "text"));
+                Assert.AreEqual("the arched gate", e.Text, "a copy was cleaned");
+            }
+            CollectionAssert.AreEqual(new[] { "text" }, MetricsEventRule.LocalOnlyFields);
+            var longText = MetricsEventRule.CleanDeclared(Visit(true), list, "survey", "answer", "exit.fav=text", text: new string('x', MetricsEventRule.TextMax + 5));
+            Assert.AreEqual(MetricsEventRule.TextMax, longText.Text.Length, "capped");
+        }
+
+        [Test]
+        public void Experiment_TheLabsHashAndPick_TheSameIdAlwaysTheSameOption()
+        {
+            // - the Lab's fbHash / fbPick, run in Node on the Lab's own feedback-plan.js (2026-12-05)
+            Assert.AreEqual(new uint[] { 2166136261, 1073185832, 2676081032, 3900332208 },
+                new[] { "", "v-abc|adapt", "v-k7m3pq2xyz|adapt", "\u00e7\u00e3o" }.Select(ExperimentRule.Hash).ToArray());
+            Assert.AreEqual("off on off on off on off on",
+                string.Join(" ", new[] { "v-a", "v-b", "v-c", "v-d", "v-e", "v-f", "v-g", "v-h" }.Select(id => ExperimentRule.Pick(id, ExperimentRule.Adapt, ExperimentRule.AdaptOptions))));
+            Assert.IsNull(ExperimentRule.Pick("v-a", "x", new string[0]));
+            Assert.AreEqual("on", ExperimentRule.Variant(true)["adapt"]);
         }
 
         [Test]

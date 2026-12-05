@@ -506,6 +506,188 @@
       "where": "The guardian's consent: why this page exists ({0}: the age a visitor may say yes alone, App › Feedback › ages; study mode the study's).",
       "cells": [{"key": "en", "value": "Under {0}, you decide."}, {"key": "pt", "value": "Para menores de {0} anos, és tu quem decide."}],
       "lab": [{"key": "en", "value": "Under {0}, you decide."}, {"key": "pt", "value": "Para menores de {0} anos, és tu quem decide."}]
+    },
+    {
+      "key": "fb_sus_1",
+      "owner": "ap:feedback",
+      "where": "The SUS, statement 1 (Brooke 1996, \"app\" for \"system\"; the standard's words, never edited). PT: a draft until SUS-PT (Martins et al. 2015) is put in.",
+      "cells": [{"key": "en", "value": "I think that I would like to use this app frequently."}, {"key": "pt", "value": "Acho que gostaria de usar esta app com frequência."}],
+      "lab": []
+    },
+    {
+      "key": "fb_sus_2",
+      "owner": "ap:feedback",
+      "where": "The SUS, statement 2 (Brooke 1996, \"app\" for \"system\"; the standard's words, never edited). PT: a draft until SUS-PT (Martins et al. 2015) is put in.",
+      "cells": [{"key": "en", "value": "I found the app unnecessarily complex."}, {"key": "pt", "value": "Achei a app desnecessariamente complexa."}],
+      "lab": []
+    },
+    {
+      "key": "fb_sus_3",
+      "owner": "ap:feedback",
+      "where": "The SUS, statement 3 (Brooke 1996, \"app\" for \"system\"; the standard's words, never edited). PT: a draft until SUS-PT (Martins et al. 2015) is put in.",
+      "cells": [{"key": "en", "value": "I thought the app was easy to use."}, {"key": "pt", "value": "Achei a app fácil de usar."}],
+      "lab": []
+    },
+    {
+      "key": "fb_sus_4",
+      "owner": "ap:feedback",
+      "where": "The SUS, statement 4 (Brooke 1996, \"app\" for \"system\"; the standard's words, never edited). PT: a draft until SUS-PT (Martins et al. 2015) is put in.",
+      "cells": [{"key": "en", "value": "I think that I would need the support of a technical person to be able to use this app."}, {"key": "pt", "value": "Acho que precisaria da ajuda de um técnico para conseguir usar esta app."}],
+      "lab": []
+    },
+    {
+      "key": "fb_sus_5",
+      "owner": "ap:feedback",
+      "where": "The SUS, statement 5 (Brooke 1996, \"app\" for \"system\"; the standard's words, never edited). PT: a draft until SUS-PT (Martins et al. 2015) is put in.",
+      "cells": [{"key": "en", "value": "I found the various functions in this app were well integrated."}, {"key": "pt", "value": "Achei que as várias funções desta app estavam bem integradas."}],
+      "lab": []
+    },
+    {
+      "key": "fb_sus_6",
+      "owner": "ap:feedback",
+      "where": "The SUS, statement 6 (Brooke 1996, \"app\" for \"system\"; the standard's words, never edited). PT: a draft until SUS-PT (Martins et al. 2015) is put in.",
+      "cells": [{"key": "en", "value": "I thought there was too much inconsistency in this app."}, {"key": "pt", "value": "Achei que havia demasiada inconsistência nesta app."}],
+      "lab": []
+    },
+    {
+      "key": "fb_sus_7",
+      "owner": "ap:feedback",
+      "where": "The SUS, statement 7 (Brooke 1996, \"app\" for \"system\"; the standard's words, never edited). PT: a draft until SUS-PT (Martins et al. 2015) is put in.",
+      "cells": [{"key": "en", "value": "I would imagine that most people would learn to use this app very quickly."}, {"key": "pt", "value": "Imagino que a maioria das pessoas aprenderia a usar esta app muito depressa."}],
+      "lab": []
+    },
+    {
+      "key": "fb_sus_8",
+      "owner": "ap:feedback",
+      "where": "The SUS, statement 8 (Brooke 1996, \"app\" for \"system\"; the standard's words, never edited). PT: a draft until SUS-PT (Martins et al. 2015) is put in.",
+      "cells": [{"key": "en", "value": "I found the app very cumbersome to use."}, {"key": "pt", "value": "Achei a app muito complicada de usar."}],
+      "lab": []
+    },
+    {
+      "key": "fb_sus_9",
+      "owner": "ap:feedback",
+      "where": "The SUS, statement 9 (Brooke 1996, \"app\" for \"system\"; the standard's words, never edited). PT: a draft until SUS-PT (Martins et al. 2015) is put in.",
+      "cells": [{"key": "en", "value": "I felt very confident using the app."}, {"key": "pt", "value": "Senti-me muito confiante a usar a app."}],
+      "lab": []
+    },
+    {
+      "key": "fb_sus_10",
+      "owner": "ap:feedback",
+      "where": "The SUS, statement 10 (Brooke 1996, \"app\" for \"system\"; the standard's words, never edited). PT: a draft until SUS-PT (Martins et al. 2015) is put in.",
+      "cells": [{"key": "en", "value": "I needed to learn a lot of things before I could get going with this app."}, {"key": "pt", "value": "Precisei de aprender muitas coisas antes de conseguir usar esta app."}],
+      "lab": []
+    },
+    {
+      "key": "fb_ueq_1_lo",
+      "owner": "ap:feedback",
+      "where": "The UEQ-S, pair 1, its left word (Schrepp et al. 2017; the standard's words, never edited). PT: a draft until the UEQ's official Portuguese is put in.",
+      "cells": [{"key": "en", "value": "obstructive"}, {"key": "pt", "value": "obstrutiva"}],
+      "lab": []
+    },
+    {
+      "key": "fb_ueq_1_hi",
+      "owner": "ap:feedback",
+      "where": "The UEQ-S, pair 1, its right word (Schrepp et al. 2017; the standard's words, never edited). PT: a draft until the UEQ's official Portuguese is put in.",
+      "cells": [{"key": "en", "value": "supportive"}, {"key": "pt", "value": "condutora"}],
+      "lab": []
+    },
+    {
+      "key": "fb_ueq_2_lo",
+      "owner": "ap:feedback",
+      "where": "The UEQ-S, pair 2, its left word (Schrepp et al. 2017; the standard's words, never edited). PT: a draft until the UEQ's official Portuguese is put in.",
+      "cells": [{"key": "en", "value": "complicated"}, {"key": "pt", "value": "complicada"}],
+      "lab": []
+    },
+    {
+      "key": "fb_ueq_2_hi",
+      "owner": "ap:feedback",
+      "where": "The UEQ-S, pair 2, its right word (Schrepp et al. 2017; the standard's words, never edited). PT: a draft until the UEQ's official Portuguese is put in.",
+      "cells": [{"key": "en", "value": "easy"}, {"key": "pt", "value": "fácil"}],
+      "lab": []
+    },
+    {
+      "key": "fb_ueq_3_lo",
+      "owner": "ap:feedback",
+      "where": "The UEQ-S, pair 3, its left word (Schrepp et al. 2017; the standard's words, never edited). PT: a draft until the UEQ's official Portuguese is put in.",
+      "cells": [{"key": "en", "value": "inefficient"}, {"key": "pt", "value": "ineficiente"}],
+      "lab": []
+    },
+    {
+      "key": "fb_ueq_3_hi",
+      "owner": "ap:feedback",
+      "where": "The UEQ-S, pair 3, its right word (Schrepp et al. 2017; the standard's words, never edited). PT: a draft until the UEQ's official Portuguese is put in.",
+      "cells": [{"key": "en", "value": "efficient"}, {"key": "pt", "value": "eficiente"}],
+      "lab": []
+    },
+    {
+      "key": "fb_ueq_4_lo",
+      "owner": "ap:feedback",
+      "where": "The UEQ-S, pair 4, its left word (Schrepp et al. 2017; the standard's words, never edited). PT: a draft until the UEQ's official Portuguese is put in.",
+      "cells": [{"key": "en", "value": "confusing"}, {"key": "pt", "value": "confusa"}],
+      "lab": []
+    },
+    {
+      "key": "fb_ueq_4_hi",
+      "owner": "ap:feedback",
+      "where": "The UEQ-S, pair 4, its right word (Schrepp et al. 2017; the standard's words, never edited). PT: a draft until the UEQ's official Portuguese is put in.",
+      "cells": [{"key": "en", "value": "clear"}, {"key": "pt", "value": "evidente"}],
+      "lab": []
+    },
+    {
+      "key": "fb_ueq_5_lo",
+      "owner": "ap:feedback",
+      "where": "The UEQ-S, pair 5, its left word (Schrepp et al. 2017; the standard's words, never edited). PT: a draft until the UEQ's official Portuguese is put in.",
+      "cells": [{"key": "en", "value": "boring"}, {"key": "pt", "value": "aborrecida"}],
+      "lab": []
+    },
+    {
+      "key": "fb_ueq_5_hi",
+      "owner": "ap:feedback",
+      "where": "The UEQ-S, pair 5, its right word (Schrepp et al. 2017; the standard's words, never edited). PT: a draft until the UEQ's official Portuguese is put in.",
+      "cells": [{"key": "en", "value": "exciting"}, {"key": "pt", "value": "emocionante"}],
+      "lab": []
+    },
+    {
+      "key": "fb_ueq_6_lo",
+      "owner": "ap:feedback",
+      "where": "The UEQ-S, pair 6, its left word (Schrepp et al. 2017; the standard's words, never edited). PT: a draft until the UEQ's official Portuguese is put in.",
+      "cells": [{"key": "en", "value": "not interesting"}, {"key": "pt", "value": "desinteressante"}],
+      "lab": []
+    },
+    {
+      "key": "fb_ueq_6_hi",
+      "owner": "ap:feedback",
+      "where": "The UEQ-S, pair 6, its right word (Schrepp et al. 2017; the standard's words, never edited). PT: a draft until the UEQ's official Portuguese is put in.",
+      "cells": [{"key": "en", "value": "interesting"}, {"key": "pt", "value": "interessante"}],
+      "lab": []
+    },
+    {
+      "key": "fb_ueq_7_lo",
+      "owner": "ap:feedback",
+      "where": "The UEQ-S, pair 7, its left word (Schrepp et al. 2017; the standard's words, never edited). PT: a draft until the UEQ's official Portuguese is put in.",
+      "cells": [{"key": "en", "value": "conventional"}, {"key": "pt", "value": "convencional"}],
+      "lab": []
+    },
+    {
+      "key": "fb_ueq_7_hi",
+      "owner": "ap:feedback",
+      "where": "The UEQ-S, pair 7, its right word (Schrepp et al. 2017; the standard's words, never edited). PT: a draft until the UEQ's official Portuguese is put in.",
+      "cells": [{"key": "en", "value": "inventive"}, {"key": "pt", "value": "original"}],
+      "lab": []
+    },
+    {
+      "key": "fb_ueq_8_lo",
+      "owner": "ap:feedback",
+      "where": "The UEQ-S, pair 8, its left word (Schrepp et al. 2017; the standard's words, never edited). PT: a draft until the UEQ's official Portuguese is put in.",
+      "cells": [{"key": "en", "value": "usual"}, {"key": "pt", "value": "comum"}],
+      "lab": []
+    },
+    {
+      "key": "fb_ueq_8_hi",
+      "owner": "ap:feedback",
+      "where": "The UEQ-S, pair 8, its right word (Schrepp et al. 2017; the standard's words, never edited). PT: a draft until the UEQ's official Portuguese is put in.",
+      "cells": [{"key": "en", "value": "leading edge"}, {"key": "pt", "value": "inovadora"}],
+      "lab": []
     }
   ]
 }

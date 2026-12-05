@@ -77,6 +77,9 @@ namespace TileStories.Services
             D("sus", "answer", "M13", "what: the SUS score", "Feedback"),
             D("ueq_p", "answer", "M13", "what: UEQ-S pragmatic", "Feedback"),
             D("ueq_h", "answer", "M13", "what: UEQ-S hedonic", "Feedback"),
+            D("survey", "start answer resume complete", "M13", SurveyFields, "Feedback"),
+            D("know_pre", "answer", "M13", "what: the knowledge check's score before the visit (right/scored)", "Feedback"),
+            D("know_post", "answer", "M13", "what: the knowledge check's score after the visit (right/scored)", "Feedback"),
         };
 
         // time's fields: the Lab's `change`, and Unity's time travel (declared in Unity first, M4 2026-12-04; the Lab's parity is a TODO)
@@ -90,6 +93,10 @@ namespace TileStories.Services
         // voice's fields (declared in Unity first, M5a 2026-12-05; the Lab logs no voice event yet: its parity is a TODO)
         public const string VoiceFields = "live / cached: a line said by the live voice, made now or from the cache; what = its sentences, ms = to "
             + "its first sound, n = its sentences; none: a line said by its words alone, what = why (never the words)";
+
+        // survey's fields (declared in Unity first, M13a 2026-12-05; the Lab logs none yet: its parity is a TODO)
+        public const string SurveyFields = "start / resume / complete: what = the run (sus, know.pre...); answer: what = run.item=value, a typed "
+            + "answer's words in text (local only)";
 
         // The v1 freeze (the schema freezes before 17 Dec): the features of M2a and of M2b's researcher's mark
         public static IReadOnlyList<MetricEventDecl> V1 => Reference.Where(d => d.Block == M2a || d.Block == M2b).ToList();

@@ -671,8 +671,14 @@ TileStories/Assets/Apps/LivingRoom/Data/words	the wall's own wording of interfac
 TileStories/Assets/Apps/LivingRoom/Data/words/card.json	LivingRoom's five words (the Size Comparison's object names and its kind's name), EN and PT
 TileStories/Assets/Framework/Album	the album, keepsakes and What next (M11): today only its interface words
 TileStories/Assets/Framework/Album/Runtime	the domain's runtime: today only its words
-TileStories/Assets/Framework/Feedback	consent, opinion and corrections (M13): today only its interface words
-TileStories/Assets/Framework/Feedback/Runtime	the domain's runtime: today only its words
+TileStories/Assets/Framework/Feedback	consent, opinion and corrections, the study's surveys (M13): the questionnaire engine, its rules and words
+TileStories/Assets/Framework/Feedback/Runtime	assembly TileStories.Feedback (L14, namespace TileStories.Feedback): the surveys, their registrations, AppFeedback
+TileStories/Assets/Framework/Feedback/Runtime/Data	the questionnaire records (TileStories.Data by .asmref): Questionnaire, its items and options, the survey plan
+TileStories/Assets/Framework/Feedback/Runtime/Rules	pure: answers, scores, the plan, the resume and the study sheet
+TileStories/Assets/Framework/Feedback/Runtime/Surveys	the questionnaire engine: a run, a moment's flow, the framework's questionnaires
+TileStories/Assets/Framework/Feedback/Tests	Feedback's tests (the test assemblies by .asmref)
+TileStories/Assets/Framework/Feedback/Tests/EditMode	the surveys' rules and engine on a temp folder (TileStories.Editor.Tests by .asmref)
+TileStories/Assets/Framework/Feedback/Tests/PlayMode	the surveys on the real LivingRoomScene, killed mid-survey (TileStories.Tests.Runtime by .asmref)
 TileStories/Assets/Framework/Games	the wall's games (M7): today only its interface words
 TileStories/Assets/Framework/Games/Runtime	the domain's runtime: today only its words
 TileStories/Assets/Framework/Geo	the city and its map layers (M9); since M4 the wall's georeference record (geo.json) and its site handed to the wall's time

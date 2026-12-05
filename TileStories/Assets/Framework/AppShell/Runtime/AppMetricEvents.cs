@@ -1,4 +1,5 @@
 using TileStories.Card;
+using TileStories.Feedback;
 using TileStories.Find;
 using TileStories.Services;
 using TileStories.Wall;
@@ -21,6 +22,7 @@ namespace TileStories.AppShell
             CardRegistrations.Register(events);
             FindRegistrations.Register(events);
             TileStories.Guide.GuideRegistrations.Register(events);
+            FeedbackRegistrations.Register(events);
             return events;
         }
     }

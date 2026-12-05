@@ -7,6 +7,7 @@
         "TileStories.WallTime",
         "TileStories.Geo",
         "TileStories.Guide",
+        "TileStories.Feedback",
         "TileStories.Find",
         "TileStories.Data",
         "TileStories.Services.Ui",

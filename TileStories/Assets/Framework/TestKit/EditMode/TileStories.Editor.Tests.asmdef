@@ -10,6 +10,7 @@
         "TileStories.WallTime",
         "TileStories.Geo",
         "TileStories.Guide",
+        "TileStories.Feedback",
         "Unity.Addressables",
         "Unity.Addressables.Editor",
         "TileStories.Find",

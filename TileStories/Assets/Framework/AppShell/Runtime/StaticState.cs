@@ -52,11 +52,12 @@ namespace TileStories.AppShell
             new Entry(typeof(AppLaunch), AppLaunch.ResetStaticState, "Preset"),
             // - the guide's voice: its notices' one listener (AppUnprompted)
             new Entry(typeof(TileStories.Guide.GuideVoiceService), TileStories.Guide.GuideVoiceService.ResetStaticState, "Notice"),
-            new Entry(typeof(AppConsent), AppConsent.ResetStaticState, "MetricsOn", "StudyOn", "StudyAge", "MetricsAge"),
+            new Entry(typeof(AppConsent), AppConsent.ResetStaticState, "MetricsOn", "StudyOn", "StudyAge", "MetricsAge", "AdaptationAuto"),
             new Entry(typeof(AppLaunchHost), AppLaunchHost.ResetStaticState, "_state", "_config", "_host", "_launched", "_settings", "_wall", "_hold", "_wasChild", "_privacy", "_asking", "_shown", "Finding"),
             new Entry(typeof(CameraAccess), CameraAccess.ResetStaticState, "_port"),
             // - the study's session (composed at boot) and New visitor's listeners
             new Entry(typeof(AppMetrics), AppMetrics.ResetStaticState, "Session"),
+            new Entry(typeof(TileStories.Feedback.AppFeedback), TileStories.Feedback.AppFeedback.ResetStaticState, "Surveys"),
             new Entry(typeof(VisitorReset), VisitorReset.ResetStaticState, "Done"),
             // - the visitor's profile service and the device's appearance port (composed at boot), the data it resolves from
             new Entry(typeof(AppProfile), AppProfile.ResetStaticState, "Service", "Device"),

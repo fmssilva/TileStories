@@ -2,6 +2,7 @@
     "name": "TileStories.AppShell",
     "rootNamespace": "TileStories.AppShell",
     "references": [
+        "TileStories.Feedback",
         "TileStories.Card",
         "TileStories.Guide",
         "TileStories.Find",
