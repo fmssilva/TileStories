@@ -25,7 +25,7 @@ Ler depois de cada compactação e sempre que o developer pedir. Em caso de dúv
 
 ## 3. Como trabalhamos (a big picture)
 1. **O Lab primeiro.** Cada domínio é desenhado e decidido no Lab, e o Unity só implementa.
-2. **Fase 0 · Maqueta primeiro** (o developer, 2026-12-05): feature nova ou redesenho começa por uma maqueta rápida (telemóvel ao alto, Base, todos os controlos, estados e opções à vista, componentes reais injetados num build limpo, nada gravado no src) → página → ele decide (1-2 passagens baratas) → só então o Lab constrói. Correções pequenas saltam este passo.
+2. **Fase 0 · Maqueta primeiro** (o developer, 2026-12-05): feature nova ou redesenho começa por uma maqueta rápida (telemóvel ao alto, Base, todos os controlos, estados e opções à vista, componentes reais injetados num build limpo, nada gravado no src) → página → ele decide (1-2 passagens baratas) → só então o Lab constrói. Correções pequenas saltam este passo. **Partir do conjunto recomendado:** primeiro uma maqueta integrada com todas as recomendações juntas e o ecrã inteiro bom; as opções de cada pergunta são variações desse conjunto, nunca do estado básico de hoje; cada estudo acaba com a maqueta final integrada.
    **Sequência global mais rápida:** maqueta Base → decisão → motor Unity pode arrancar (dados + linhas decididos) → Lab constrói a Base → OK dele → pele Unity; a Fase 2 do Lab corre em paralelo e é automática.
 2b. **Duas fases no Lab** (o developer, 2026-12-04; `lab-round` §1):
    - **Fase 1 · Base** = telemóvel ao alto · Premium + Playful · claro · EN · texto M. A feature toda (painéis, páginas, estados, linhas do Editor) só aqui; o agente propõe as boas opções de design para o framework + a recomendada por omissão; caminho Unity nomeado. Eu valido (prints, cada linha do Editor, limpo) → página → **ele valida** função, fluxo, painéis, onde fica cada coisa, look. Commit.
@@ -124,7 +124,7 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 
 ### 10.1 A correr
 - Lab: **V7d · Balões em todo o Playful** + página Vidro + Balões (Base dos dois estilos). Passo 0: vermelhos antigos + minutos dos tours.
-- Nada mais. V1f3 pronta, à espera dele.
+- Estudo: **V1f4 · maqueta final integrada** (todas as recomendações juntas, 10 estados × Premium/Playful).
 
 ### 10.2 Unity (fila)
 1. **DeviceBuild:** domingo 6 dez à noite (FULL verde a 05 dez; a chave colada uma vez no painel).
@@ -150,7 +150,7 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 
 ### 10.3 Lab (fila)
 1. **V7d · Balões** 🔨 → página Vidro + Balões para ele.
-2. **V1f3 · tablet na parede** 👀 à espera dele: `VXKea7iP5oFVgm6CqQyjT3`.
+2. **V1f4 · maqueta final integrada** 🔨 (V1f + V1f2 + V1f3 + V9 + os 3 comentários da V1f3) → página para ele.
 3. **V7e · Efeitos e modelos de página** (movimento, som, háptica; esqueletos).
 4. **V7f · Secções de domínio:**
    - **Ecrã RA:** o compositor, com V1f + V1f2 + V1f3 + V9 (world container, regras do mundo na 2.5 «No mundo»).
@@ -175,7 +175,8 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 | V1 ecrã da parede · `1awbpSdgZSnpSk4V8mvKSV` | ✅ decidida (V1e) |
 | V1f · `Dnod2yGTvuzyZKsrqmfLd5` | ✅ substituída pela V1f2 |
 | V1f2 · `CjS6bdxWT9NZ2irw3tJT4z` | ✅ com os 5 comentários (no `v7f_items.md`); falta o tablet |
-| V1f3 tablet na parede · `VXKea7iP5oFVgm6CqQyjT3` | 👀 aberta |
+| V1f3 tablet na parede · `VXKea7iP5oFVgm6CqQyjT3` | ✅ comentada → V1f4 |
+| V1f4 maqueta final integrada | 🔨 → aberta |
 | V7c + V7d Vidro + Balões | 🔨 → aberta quando a V7d acabar |
 | V2 On tap + Vida da parede · `X4JiAswzn76xTT197HHnNX` | ✅ → V2b |
 | V3 Definições, Ajuda, Explorar, Tu · `EE18nfKnLXVXTH3pRfzKuR` | absorvida pela V7f/V7g (não pedir à parte) |
