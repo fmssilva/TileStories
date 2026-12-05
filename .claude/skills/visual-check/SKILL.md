@@ -12,7 +12,7 @@ Rules: `40` §1, §5.
 - **Four formats:** phone + tablet × portrait + landscape (§3).
 - **Lab:** by stage (`lab-round` §1): Stage 1 Base only (phone portrait, Premium + Playful, light, EN, M); the rest in Stage 2. Unity: every variant (the Lab decided them).
 - **Every Editor row of the element** and of its sub-parts: change it, print the phone: the effect shows at once? Any option pickable with the others adjusting, never blocked by a side effect? A row with no visible effect = defect or delete. Too many rows = say which to drop.
-- **Judge each print as a designer** against `30` §3 (references §3.1; design serves use: an effect that costs reading or ease fails): modern, minimal, wow, immersive, depth, living motion; Premium = one calm piece, the picture large, text on a soft gradient (never a dark blob, never two boxes that read as a broken design); Playful = bold, rounded, layered, colourful.
+- **Judge each print as a designer** against `30` §3 (references §3.1; design serves use: an effect that costs reading or ease fails): modern, minimal, wow, immersive, depth, living motion; Premium = one calm piece, the picture large, text on a soft gradient (never a dark blob, never two boxes that read as a broken design); Playful = solid, hand-drawn (irregular panels, brush line of varying width, a few rotated pieces), colour with meaning, depth; fun touches only now and then (`30` §3.2).
   - spread and grouping: nothing piled up, nothing covering text, related things together, equal gaps;
   - scrim: the lightest that keeps 4.5:1, a smooth ramp; in light mode try a light scrim + dark text;
   - one focal point; nothing clipped; contrast on the real pixels (`30` §3 glass rule); targets ≥ 44 pt;

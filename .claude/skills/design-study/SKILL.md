@@ -39,7 +39,7 @@ The developer set this flow on 2026-12-05. It comes before every Lab build of a 
 
 **Concise:** bullets, one line per decision, no prose. Each block is readable in about 1-2 minutes.
 
-## 3. Design principles (judge every mockup against them)
+## 3. Design principles (judge every mockup against them; full rule `30` §3)
 - **Design serves use** (`30` §3). Wow never costs reading, ease or speed.
 - **Look:** modern, immersive, minimal, with depth.
   - Big images behind; pieces with volume on top (edge, soft shadow fitted to the piece); one focal point.

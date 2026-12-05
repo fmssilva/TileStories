@@ -18,6 +18,8 @@ Shared. Invariants of every screen. Concrete rules: POI Editor → `_5.1` §0 (s
 ## 3. Design quality (the bar every print is judged against)
 **First principle: design serves use.** Wow never costs readability, ease or speed; the use itself must feel satisfying and interesting. An effect that hides text, slows a task or confuses → redesign it.
 
+Design and decision mockups: skill `design-study` (recommended whole first, labelled options, "Recomendado").
+
 ### 3.1 References (open them before designing; judge every print against them)
 - `design_examples/ex_imgs/`:
   - `Before_After_immersive_premium_big_images_*` (light, dark, light_glass), `before_after_big_images_glass_components`: a boxed card becomes one immersive piece: the picture large, text on a soft gradient, few glass buttons;
@@ -26,18 +28,21 @@ Shared. Invariants of every screen. Concrete rules: POI Editor → `_5.1` §0 (s
   - `AR_world_cards_floating_various_components_1`: pieces floating in the world off a card;
   - `premium_light_dark_text_on_paper_map_card`: Premium text on paper and map, light + dark.
 - `design_examples/kids_styles/` (`animals_jungle`, `duolingo_colors_textures`, `playfull_1`): Playful = bold flat shapes, rounded, layered, strong colour, textures.
+- `design_examples/playful_balloons/` (the developer, 2026-12-05; README): the Balloons direction: a colour per button kind, hand-drawn wobbly panels, brush-stroke shapes.
 - `design_examples/motion/MOTION_PATTERNS.md` (16 patterns + rules; numbers are estimates) + `frames/` (parallax, filmstrip, bento, depth).
 
 ### 3.2 Look: modern, immersive, minimal, depth
 - Big pictures behind; pieces over them with volume: glass / translucency, a thin light rim, a soft shadow fitted to the piece.
 - One focal point per screen; few solid buttons; every element earns its place; no generic template layouts.
-- **Premium** = one calm piece, restrained colour, the picture leads. **Playful** = bold, rounded, colourful, layered.
+- **Premium (Glass)** = one calm piece, restrained colour, the picture leads; dense glass with volume (rim, inner shadow, drop shadow).
+- **Playful (Balloons)** = solid and opaque, hand-drawn: irregular wobbly panels, a brush-like line of varying width, a few pieces slightly rotated, depth and volume (lip, hard shadow, shine), still minimal. More colour, with meaning (a colour per action or role). Occasional fun touches (balloon, sign post, tape, the little drops), never everywhere; no small dots that read as status badges.
 - **Style is a skin over one structure:** layout, reading order and reading sizes stay; Playful dresses them (e.g. a card shown on the wall: Premium = a clean glass panel; Playful = the same panel as a signpost or a pinned note).
 - Progressive disclosure: marker/label first, card on request.
 
 ### 3.3 Motion: alive, never in the way
 - Every touch answers: press scale, highlight, haptic tick, sound where it helps.
-- Transitions say where things come from and go: expand from the origin, fold back into it (e.g. the AR panel zooms out of the AR button and returns to it).
+- Transitions say where things come from and go: expand from the origin, fold back into it (e.g. the AR panel zooms out of the AR button and returns to it). One ready add-on: given the origin and the target, the open/close zoom is automatic.
+- Every effect comes from the shared Effects library (1.2 › Effects: motion, sound, haptic presets; each style picks its defaults per role); parts and page templates pick a preset, never a local one-off.
 - Depth, 3D, parallax for wow; short and interruptible; Reduce Motion = still, no springs.
 
 ### 3.4 UX: usable, clear, free
@@ -55,7 +60,7 @@ Shared. Invariants of every screen. Concrete rules: POI Editor → `_5.1` §0 (s
 - A container needs its own 3:1 edge only when its shape is the only cue (an input field, a toggle's state); a labelled button does not.
 - Measure on the worst pixels behind (sunlit white tile under light text, dark blue under dark text), not the average.
 - The rule per letter (2026-12-04, WCAG F83 "behind each letter"): in each letter ≥ 95 % of its stroke pixels at the threshold, none under 3:1; the worst-pixel check is the quick first pass (passes = done).
-- Over the camera or a photo, one glass per mode: light mode **light glass + dark ink** (~30 % linear tint ≈ 6:1); dark mode **dark glass + light ink** at 86 % linear (white tiles in sun need ~84 %). One density: every piece on it (bar, top buttons, labels, chips, Mini) the same tint and blur.
+- Over the camera or a photo, one glass per mode: light mode **light glass + dark ink**; dark mode **dark glass + light ink**. The density is the style's opacity token per mode (Glass: light 88 %, maybe ~82 % pending V7d2; dark 92 % linear; 1.2 Styles › Glass › Tokens, with the measured per-letter floor as a warning). One density: every piece on it (bar, top buttons, labels, chips, Mini) reads the same token.
 - The lightest tint that keeps it; blur and soft text shadow help but are not counted; Bright light may raise the tint.
 - Unity path: tint + rim + shadow native; backdrop blur = a downsampled camera texture (Build, mobile cost).
 
