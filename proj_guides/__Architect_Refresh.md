@@ -141,7 +141,7 @@ Regras novas de 06 dez: ordem de cada feature (tab App como está → override �
 
 ### 10.1 A correr
 - Feito 06 dez: APPU-1b (motor do tema) + V9L2 (world container: regras gerais em 2.5, cada cliente no seu nó) → 9ee061e. test9z [bubble] fica (antigo, dobra na próxima ronda do tour).
-- Unity: **CORE** (mandado por mim, triagem sem correções). Vermelhos já decididos → passo 0 da APPU-2: contraste do marigold pelo papel, famílias de etiquetas Playful claro, contagens do EditorRowDrawersTests.
+- Unity: livre até ao teu OK à V7i (APPU-2 pele). CORE 06 dez + APPU-1c feitos.
 - Lab (src): **V7i** (tab App à mão; `scratchpad/v7i_go.md`); plano para mim primeiro.
 - Páginas abertas para ele: confirmação A+B 2.ª passagem `7fHzb7NnCXqneMrzU3or6h`; V7g `24GhPbq3q54KATBmV8Z9vb` (em pausa); V2b2 `EQvYbRdE3SKWSd7MWXhAMX` (comentada, em pausa).
 
@@ -154,6 +154,7 @@ Regras novas de 06 dez: ordem de cada feature (tab App como está → override �
 6. **Motores novos:** parados até a tab App ficar validada (decisão de 05 dez).
 
 **Pontas soltas no Unity:**
+- APPU-1c ✅ db61a63 (EditMode 3257/3262; PlayMode tema+galeria verdes menos o TheThreeLabelFamilies → APPU-2). Fica: TaxonomyTableClickTests.OutlineLabelCell (antigo; palpite: célula abaixo dos 900 px do host) · a dobra 0.10 Preferências do Editor por construir (topo do Editor, C1-C4; o ScopeBar passa a 7 grupos) · drawers mortos looks.focus-ring/motion-level (revisão de código) · o guarda de literais conta transformações calculadas (revisão de testes).
 - M3c fora do `builtBlocks`.
 - Marcadores pequenos na parede sem RA.
 - Tempo:
