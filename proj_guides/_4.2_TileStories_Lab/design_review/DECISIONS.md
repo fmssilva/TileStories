@@ -67,6 +67,7 @@ Regras de leitura
 - Desfoque com a câmara reduzida = spike Unity só se a nuvem não chegar no tablet — V6 (04 dez)
 
 ## tab App (estrutura, componentes, efeitos, modelos)
+- **V7i-A auditoria (06 dez) → decidido (Arq., recomendações):** Playful escuro com a linha à mão em creme (hoje #060A22, invisível); UM gerador `handShape` para qualquer forma (caixa, círculo, pílula, balão com cauda, anel de estado, colina, Sub-row), a face segue a linha, brilho pintado variado; estados à mão (nunca anéis CSS); realce = pincelada a sério ligada por `mark`; `.ts-drawn` funde-se no gerador; saem os looks locais do On tap. Unity: Painter2D via `TsRoughFrame` (substitui «linha à mão = sprite 9-slice» da V6/V7d2; sprites só se o tablet falhar).
 - Árvore: 1.1 Tells/público · 1.2 Styles (Glass, Balloons, Materials, Effects, Templates) · 1.3 Entry/On tap · 1.4 AR screen and camera · 1.5 Policy · 1.10 Settings and You — V7 (rec., 04 dez)
 - 1.2 Styles: chip «A ver: <estilo> · <modo>» sempre visível ao lado de Light ‖ Dark — V7d2 (05 dez)
 - 1.2.1 Tokens abre com «Style essentials» (opacidade, linha, cantos, rotação, acento, cores por papel, volume, toques divertidos); cada linha é a mesma célula que já existe, sem duplicar — V7d2 (05 dez)
@@ -353,3 +354,11 @@ Regras de leitura
 - Escolha cinzenta dos avisos RA: «Use the wall photo» / «Usar a foto da parede» (uma linha) — V7h0 ponto aberto (V7h1)
 - Um separador de 1.2 com um só nó (Materials, Effects, Templates) abre-o sozinho (Aurora a 3 cliques) — V7h0 ponto aberto (V7h1)
 - O balão da dica acompanha o salto do Azu: quando o seu lado sairia do ecrã passa para o outro lado da cabeça (cauda virada) até caber — test9z [bubble] (V7h1)
+
+## V9L2 (06 dez, world container: cada cliente no seu domínio; rec. até ao OK)
+- 2.5 «In the world» = só «General rules» (margem da faixa, quem cede só leitura, teto de virar por omissão, sob um controlo aberto por omissão, «legível até ~1,1 m») + lista só de leitura «quem usa e o que muda» com › para cada cliente; as linhas sem célula própria nomeadas com a sua casa (linha do On tap → 2.7, linhas guia → 2.5 Displacement, fio do balão → 7.2, rotas → 6.1) — Dev 06 dez (V9L2)
+- Cada cliente tem «In the world» no seu nó: On tap 2.7 (`D.app.onTap.world`), cartão na parede 4.9 (`D.card.onWall.world`, com «Its line» dentro: `.line`), Azu 7.1 (`D.guide.azu.world`), marcadores 2.4, etiquetas 2.3, remendos 3.1.4; campo vazio herda (cliente › contentor › código), mostrado a cinzento; valor posto com «Own · Reset» (a marca do Tema da parede) — V9L2 (rec.)
+- Um resolvedor `worldClassOf` (Lab) = `WorldClasses` + world.json + o ficheiro do dono (Unity); omissões só no código (`WORLD_DEF`), nunca editadas — V9L2
+- Dados no Lab: `D.card.onWall.world` (não `D.card.onTheWall`): o objeto do 4.9 já existia; no Unity a chave do ficheiro é `card.json › onTheWall.world` — V9L2 (rec.; pergunta)
+- Teto de virar: só a classe «cap» o usa; vem do contentor (30); Azu/marcador/linha/remendo deixam de ter teto próprio (kit: `WorldClasses` com `null`) — V9L2
+- Playful: as ferramentas do campo de pesquisa (micro, Filtros) sem anel, lábio nem fundo próprios (contexto `field` do Icon button); Premium mantém o disco — V7h1 rec. b (V9L2)
