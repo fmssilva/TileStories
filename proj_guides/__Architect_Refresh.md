@@ -130,7 +130,6 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 
 ### 10.1 A correr
 - Lab (src): **V7h1 · comentários da confirmação A+B** · `scratchpad/v7h1_go.md`.
-- Lab (maqueta, sem src): **V2b2 · On tap só com elementos da tab App** (estado «selecionado» do botão; componente novo «Linha que abre»; balões com o material Balão) · `scratchpad/v2b2_go.md`.
 - **Unity: APPU-1 · A0 exportação em JSON + A1 motor do tema** (plano primeiro, depois o meu go; CORE no fim, por mim) · `scratchpad/appu1_go.md`.
 
 ### 10.2 Unity (fila)
@@ -199,7 +198,8 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 | Confirmação da tab App A+B · `LpggXKXXx7U9FbFyzKje52` | comentada 06 dez (6 fios: On tap → V2b; o resto → V7h1) |
 | World container · decisões · `AsnaFkC2V1NZrMkGhpb1WS` | ✅ 06 dez (página refeita: Editor e código com a tab inteira e as pastas da raiz) |
 | Tab App · estado · `763CC1zXytJc8HJT1Kowec` | 👀 informativa |
-| V2b On tap final (maqueta) · `XGmJNuv69PbFAmCmS63DTZ` | comentada 06 dez → V2b2 (só elementos da tab App) |
+| V2b On tap final (maqueta) · `XGmJNuv69PbFAmCmS63DTZ` | comentada 06 dez → substituída pela V2b2 |
+| V2b2 On tap só com elementos da tab App · `EQvYbRdE3SKWSd7MWXhAMX` | 👀 aberta (selecionado = cheio/invertido; componente «Sub-row»; Balão › Volume por omissão; um só padrão nos 2 estilos; nota minha: no cacho do Playful faltou a linha à mão) |
 | V7g Explorar, Procurar, Tu, Definições (maqueta) · `24GhPbq3q54KATBmV8Z9vb` | 👀 aberta (4 perguntas: porta no Explorar = componente da 6.1; esconder engrenagem e RA ao procurar; o mapa como linha da folha; nós 6.5 e 1.10 movidos) |
 | V6 estilos · V7 bloco 0 · V8 catálogo · Eficiência · V9 mundo | ✅ |
 
