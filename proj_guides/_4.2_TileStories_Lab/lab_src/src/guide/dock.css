@@ -14,7 +14,7 @@
 .gd-av{width:var(--ts-touch-target);height:var(--ts-touch-target);border-radius:50%;background:var(--ts-surface-2);display:grid;place-items:center;overflow:hidden;flex:none}
 /* P3.4b2: an avatar's art is its disc less a space-1, in every Look (the disc on a size token) */
 .gd-av svg,.gd-av img{width:calc(100% - var(--ts-space-1));height:calc(100% - var(--ts-space-1));display:block;object-fit:contain}
-.gd-bars{display:inline-flex;align-items:center;gap:var(--ts-space-1);height:20px;color:var(--ts-accent);flex:none}
+.gd-bars{display:inline-flex;align-items:center;gap:var(--ts-space-1);height:20px;color:var(--ts-accent-ring);flex:none}
 .gd-bars i{display:block;width:3px;height:100%;border-radius:var(--ts-radius-s);background:currentColor;transform:scaleY(.18);will-change:transform}
 .gd-line{flex:1;min-width:0;cursor:pointer}
 .gd-mini{display:flex;gap:var(--ts-space-1);flex:none;align-items:center}
@@ -231,7 +231,7 @@
 
 .gbubble .gcap{position:static;inset:auto;background:none;box-shadow:none;padding:0;border-radius:0;max-height:none;color:var(--ts-ink);font:500 var(--ts-size-chip)/1.45 var(--ts-font-body)}
 .gbubble .gw.gb-off{display:none}
-.gbubble .gnovoice{color:var(--ts-ink-2)}.gbubble .gcap em{color:var(--ts-accent)}
+.gbubble .gnovoice{color:var(--ts-ink-2)}.gbubble .gcap em{color:var(--ts-accent-text)}
 .ts-motion-reduced .gbubble,.ts-motion-reduced .gd-talk,.ts-motion-reduced .gd-talk .ring,.ts-motion-reduced .gd-tp.tp-up{animation:none!important}.ts-motion-reduced .sk-knob,.ts-motion-reduced .gd-mprog b,.ts-motion-reduced .gd-ring .pg{transition:none}
 .ts-motion-reduced .gdock>*{transition:none}
 /* Azu's state follows the talk: the still leans in to listen (the 3D model plays its listen clip) */
@@ -251,7 +251,7 @@
 /* guidance round 12: the quiz's star at the end of the progress line (Fun › On the tour), in every Look and height: Open's bar keeps 26 px
    for it at its end; Mini puts it at the end of its line (Paper glass, Player sheet), on Azu's ring (Ink glass) or on the capsule
    (Teleprompter). Pending (the promise said, not yet answered): faded. Unity: a VectorImage at the end of the progress element */
-.gd-qstar{display:grid;place-items:center;width:22px;height:22px;color:var(--ts-accent);flex:none;pointer-events:none}
+.gd-qstar{display:grid;place-items:center;width:22px;height:22px;color:var(--ts-accent-ring);flex:none;pointer-events:none}
 .gd-qstar svg{width:20px;height:20px;fill:currentColor}
 .gd-qstar.pend{opacity:.5}
 .gd-seek.qs{margin-right:var(--ts-space-5)}

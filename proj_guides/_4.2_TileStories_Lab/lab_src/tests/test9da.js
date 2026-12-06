@@ -36,6 +36,9 @@ const MP3 = fs.readFileSync(path.join(OUT, fs.readdirSync(OUT).filter(f => f.end
   // the device voice, muted: its words go on by time (one every ~350 ms), the same on every run
   const base = 'D.card.hints.on=false;LAB.previewBar=false;P.profile.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";D.guide.voice.set="device";D.guide.panel="dock";D.guide.dockStart="mini";D.guide.miniCtl="pausestop";D.guide.swipeCompact=true;D.guide.stopUndo="toast";D.guide.gbtn="both";D.guide.gbIcon="star";D.guide.gbSide="left";D.guide.gbFold=true;D.guide.azuTap="play";D.guide.life="lively";D.poi.solemn=false;D.guide.captions=true;G.resumeAt=null;hideStopUi();LAB.wall="ribeira";setOverlay("ask",false);setOverlay("settings",false);';
   const tourAt = async (id, h) => { await R(base + `if(G.on)stopTour();ui.view="main";ui.stop="full";renderAll(false);startTour();var j=D.tour.guideSteps.findIndex(function(s){return s.id==="${id}"});if(j>0){stopSpeech();G.i=j;runStep()}ui.dockH="${h || 'mini'}";renderGuide()`); await W(500); };
+  /* V7g1: since V1c the mascot stands apart on the WALL (gbWrapHtml: .azfab only where the ✦ sits on the wall, the card closed or peeking): its taps and the hint are pressed there; the visitor has had the opening tips (else the opening holds the stage and the pace holds the hint for the visit's first minute) */
+  const onWall = async () => { await R(base + 'if(G.on)stopTour();setOverlay("menu",false);ui.view="main";ui.stop="closed";renderAll(false);fabLayer()'); await W(400); };
+  const opened = 'gdResetVisitor();["opening","tapmarker"].forEach(function(id){var e=gdEM(id);e.done=true;e.by="card";gdVM(id).shown=1});gdStop("t");P.gdVisitor.visit.starts=[];';
   const past = async () => { await R(base + 'if(G.on)stopTour();setOverlay("menu",false);ui.view="main";ui.stop="full";renderAll(false);scr.scrollTop=900;fabLayer()'); await W(400); };
 
   const T0 = Date.now(), tsec = s => console.log('TIME ' + s + ' ' + Math.round((Date.now() - T0) / 1000) + ' s');
@@ -185,15 +188,15 @@ const MP3 = fs.readFileSync(path.join(OUT, fs.readdirSync(OUT).filter(f => f.end
 
   tsec('the ✦ and its menu');
   // ---------- Azu: a tap plays; the menu only when asked; the hint ----------
-  await past(); await R('D.guide.azuTap="play"'); const pk0 = await R('G.pokes||0'); await tap('.azfab'); await W(150);
+  await onWall(); await R('D.guide.azuTap="play"'); const pk0 = await R('G.pokes||0'); await tap('.azfab'); await W(150);
   ok('A tap on Azu (Tap on Azu = Play): it plays (a poke), never the menu', await R('G.pokes||0') === pk0 + 1 && await R('!overlayOn("menu")&&!ph.querySelector(".gbmenu")'));
   await R('D.guide.azuTap="menu";G.taps=[]'); await W(1300); await tap('.azfab'); await W(200);
   ok('...Tap on Azu = Opens the menu: the ✦\'s menu opens', await R('!!ph.querySelector(".gbmenu")'));
-  await past(); await R('D.guide.azuTap="point";G.taps=[]'); await tap('.azfab'); await W(300);
+  await onWall(); await R('D.guide.azuTap="point";G.taps=[]'); await tap('.azfab'); await W(300);
   ok('...Tap on Azu = Points to the ✦ button: Azu points at the ✦ and says "Need anything? Tap ✦."', await R('ph.querySelector(".azfab").classList.contains("point-gb")&&(ph.querySelector(".gdbub:not(.gd-out) button[data-gdbub]")||{}).textContent==="Need anything? Tap ✦."'));
   await R('D.guide.azuTap="play"'); await tourAt('g1', 'mini'); const pk1 = await R('G.pokes||0'); await tap('.mascot'); await W(150);
   ok('...during the tour, a tap on the guide\'s Azu plays too and leaves the dock as it is', await R('G.pokes||0') === pk1 + 1 && await R('ui.dockH==="mini"&&!G.paused'));
-  await past(); await R('D.guide.gbtn="azu";fabLayer()'); await W(150); await tap('.azfab'); await W(200);
+  await onWall(); await R('D.guide.gbtn="azu";fabLayer()'); await W(150); await tap('.azfab'); await W(200);
   ok('Guide button = Azu only: no ✦; Azu is the button, its tap opens the menu', await R('!ph.querySelector(".gbtn")&&!!ph.querySelector(".gbmenu")'));
   await past(); await R('D.guide.gbtn="star";fabLayer()'); await W(150);
   ok('Guide button = ✦ only: the ✦, no Azu beside it', await R('!!ph.querySelector(".gbtn")&&!ph.querySelector(".azfab")'));
@@ -201,13 +204,13 @@ const MP3 = fs.readFileSync(path.join(OUT, fs.readdirSync(OUT).filter(f => f.end
   const pokeN = async n => { for (let i = 0; i < n; i++) { await tap('.azfab'); await W(650); } };
   // (guidance round 3: the hint is Guide › Guidance › The wall › The ✦: its bubble, once a visit in the visitor's memory; it waits for Azu's own joke)
   const hintN = 'gdVisitOf(P.gdVisitor,"gbhint").shown';
-  await past(); await R('gdStop("t");gdResetVisitor();D.guidance.items.gbhint.on=true;G.pokes=0'); await pokeN(4); await until(hintN + '===1', 8000); await W(300);
+  await onWall(); await R('gdStop("t");' + opened + 'D.guidance.items.gbhint.on=true;G.pokes=0'); await pokeN(4); await until(hintN + '===1', 8000); await W(300);
   const h1 = await R('[(ph.querySelector(".gdbub:not(.gd-out) button[data-gdbub]")||{}).textContent==="Need anything? Tap ✦.",ph.querySelector(".azfab").classList.contains("point-gb"),' + hintN + '===1]');
   await pokeN(4); await W(1300);
   ok('The hint: after a few pokes Azu points at the ✦ and says it; not again in the visit', h1.every(Boolean) && await R(hintN + '===1'), h1);
-  await past(); await R('gdStop("t");gdResetVisitor();G.pokes=0;P.profile.motion="reduced";renderPhone(true);scr.scrollTop=900;fabLayer()'); await W(200); await pokeN(4); await until(hintN + '===1', 8000); await W(300);
+  await onWall(); await R('gdStop("t");' + opened + 'G.pokes=0;P.profile.motion="reduced";renderPhone(true);fabLayer()'); await W(200); await pokeN(4); await until(hintN + '===1', 8000); await W(300);
   ok('...under Reduce Motion: the words only, nothing moves (no arm)', await R(hintN + '===1&&!!ph.querySelector(".gdbub")&&!ph.querySelector(".azfab.point-gb")&&!G.pointTo'));
-  await past(); await R('gdStop("t");gdResetVisitor();G.pokes=0;D.guide.life="calm"'); await pokeN(4); await W(1300);
+  await onWall(); await R('gdStop("t");' + opened + 'G.pokes=0;D.guide.life="calm"'); await pokeN(4); await W(1300);
   ok('...Calm: never by itself', await R(hintN + '===0'));
   await R('D.guide.life="lively";gdStop("t");gdVM("gbhint").shown=1');
 

@@ -6,4 +6,4 @@
 .tocheck{font:600 10.5px/1 var(--mono);background:#4A3A12;color:#F2C14E;padding:2px 5px;border-radius:3px;margin-left:4px}.warnrow{color:#F2A35E}
 .cmin{margin-left:auto;font-size:12px;color:var(--ts-ink-2)}.cmin + .ctick{margin-left:8px}
 /* D5: one accent fill in view; the others are outlined */
-.collect button{background:transparent!important;color:var(--ts-accent)!important;border:1.5px solid var(--ts-accent)!important}.resume button{white-space:nowrap}
+.collect button{background:transparent!important;color:var(--ts-accent-text)!important;border:1.5px solid var(--ts-accent)!important}.resume button{white-space:nowrap}

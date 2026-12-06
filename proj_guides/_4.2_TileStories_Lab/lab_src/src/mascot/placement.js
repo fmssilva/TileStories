@@ -149,6 +149,8 @@ AGSCENES.push({id:"az_sit",where:"card",label:"Mascot · sits on the told block'
   expect:T("The mascot behind the card, its head and shoulders over the card's visible edge, its hands resting in front of it; on no word and no picture.","A mascote atrás do cartão, a cabeça e os ombros por cima da margem visível, as mãos pousadas à frente; sobre nenhuma palavra e nenhuma imagem."),
   setup:function(){gsTour("g2","mini")},
   /* once the tour's scroll has landed and the mascot stands (guide/tour-scroll.js TS.landedAt), paused */
-  act:function(){return gdScWait(function(){return azScReady(true)},10000).then(function(){pauseTour();var el=stepEl(D.tour.guideSteps[G.i]),sp=el?azPeek(el,{hold:true,key:"step:"+G.i}):null;return gsWait(900).then(function(){
+  act:function(){return gdScWait(function(){return azScReady(true)},10000).then(function(){
+    /* V7g1: the block paints once its entrance has run (a block at opacity 0 has no surface: azSitOn answered "nothing paints" in one run in eight) */
+    return gdScWait(function(){var e=stepEl(D.tour.guideSteps[G.i]);return!!(e&&azSurface(e))},3000)}).then(function(){pauseTour();var el=stepEl(D.tour.guideSteps[G.i]),sp=el?azPeek(el,{hold:true,forced:true,key:"step:"+G.i}):null;return gsWait(900).then(function(){
       var s=G.azSit,ans=sp?"The mascot sits on the card's top edge, "+Math.round(sp.x-gdPR(el).l)+" px from its left"+(s&&s.front?", its front arm drawn in front":"")+".":"No free point on the card's top edge ("+(G.azSitWhy||"no block")+").";
       var ok=!!(s&&s.hold&&ph.querySelector(".azsit"));azSitEnd(false);if(G.on)stopTour();return ok?[true,"the sit on the told block's visible edge",ans]:[false,"the mascot did not sit",ans]})})}});

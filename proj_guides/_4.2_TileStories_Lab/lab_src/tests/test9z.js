@@ -113,9 +113,10 @@ const url = labUrl('#probe');
   await tap('.gdock .gd-ctl [data-g="back10"]'); await W(150); await until(landed, 6000);
   const s2 =JSON.parse(await R('JSON.stringify({i:G.i,to:G.seekedTo,el:dkElapsed(dkTimes()),shown:(ph.querySelector(".gdock .gd-time[data-t=el]")||{}).textContent})'));
   const mm = s => { const a = String(s || '').split(':'); return +a[0] * 60 + +a[1]; };
+  /* V7g1: a landing is on a WORD (seekLand): up to a word's length before the time sought; the device voice's longest words and the pause after them reach 1.3 s (1.22 s measured, every run), so 1.5, not 1.2 */
   ok('[seek] forward 10 s (a real tap) lands 10 s on along the tour\'s timeline, in the next step, the time shown there; back 10 s lands back in the step before',
-    s1.to && Math.abs(s1.to.t - (s0.el + 10)) < 0.8 && s1.i === s0.i + 1 && Math.abs(s1.el - s1.to.t) < 1.2 && Math.abs(mm(s1.shown) - s1.to.t) <= 1.5 &&
-    s2.to && Math.abs(s2.to.t - (s1.el - 10)) < 0.8 && s2.i === s0.i && Math.abs(s2.el - s2.to.t) < 1.2, { prep, s0, s1, s2 });
+    s1.to && Math.abs(s1.to.t - (s0.el + 10)) < 0.8 && s1.i === s0.i + 1 && Math.abs(s1.el - s1.to.t) < 1.5 && Math.abs(mm(s1.shown) - s1.to.t) <= 1.5 &&
+    s2.to && Math.abs(s2.to.t - (s1.el - 10)) < 0.8 && s2.i === s0.i && Math.abs(s2.el - s2.to.t) < 1.5, { prep, s0, s1, s2 });
   await R('ui.dockH="mini";renderGuide();""'); await W(600); const m0 = await R('dkElapsed(dkTimes())');
   const mb = await tap('.gdock .gd-mini [data-g="back10"]'); await W(250); const m1 = JSON.parse(await R('JSON.stringify({to:G.seekedTo,el:dkElapsed(dkTimes()),h:ui.dockH,line:ph.querySelectorAll(".gdock.h-mini .gd-mrow").length})'));
   ok('[seek] the Mini\'s back 10 s (a real tap): 10 s back on the timeline, the Mini still one row', mb && m1.to && Math.abs(m1.to.t - Math.max(0, m0 - 10)) < 0.8 && Math.abs(m1.el - m1.to.t) < 1.2 && m1.h === 'mini' && m1.line === 1, { m0, m1 });
@@ -231,7 +232,7 @@ const url = labUrl('#probe');
   ed.skRef = await R('var r=[].filter.call(ed.querySelectorAll(\'[data-fo="gt:speech"] .row.ref\'),function(x){var l=x.querySelector("label");return l&&l.textContent==="The panels in dark mode"})[0];r?r.querySelector("[data-gonode]").dataset.gonode:""');
   await pick('A tip\'s bubble', 'Above the mascot'); ed.boDemo = await demo('A tip\'s bubble'); ed.boSeen = await R('var b=ph.querySelector(".gdbub");b?b.dataset.tail:""');
   ok('[editor] Speech on screen holds the highlighter\'s rows and the new ones; each changes what the visitor sees (the bubble instead of the strip, the strip again, its height 150 px, the tip\'s bubble above the mascot) and its ▸ plays it',
-    ed.rows.every(Boolean) && ed.bub === 'bubble' && /found/.test(ed.bubDemo) && ed.bubSeen[1] === false && /found/.test(ed.teleDemo) && ed.teleSeen && /found/.test(ed.hDemo) && Math.abs(ed.hSeen - 150) <= 1 && ed.skRef === '1.2|ap:c:panel' && /found/.test(ed.boDemo) && ed.boSeen === 'down', ed);
+    ed.rows.every(Boolean) && ed.bub === 'bubble' && /found/.test(ed.bubDemo) && ed.bubSeen[1] === false && /found/.test(ed.teleDemo) && ed.teleSeen && /found/.test(ed.hDemo) && Math.abs(ed.hSeen - 150) <= 1 && /^1\.2(\.\d+)?\|ap:(mat|c:panel)$/.test(ed.skRef) && /found/.test(ed.boDemo) && ed.boSeen === 'down', ed);
   await R('D.guide.teleH=184;D.app.materials.glass.aurora="on";D.guide.bubbleOut="beside";D.guide.tourWords="tele";if(G.on)stopTour();gdStop("test");""');
   tsec('editor');
 

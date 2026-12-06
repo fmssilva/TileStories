@@ -19,7 +19,7 @@
 .rl-score b{font:700 var(--ts-size-stat)/1 var(--ts-font-body);color:var(--ts-ink)}
 .rl-score b small{font-size:var(--ts-size-title);color:var(--ts-ink-2)}
 .rl-score span{font:400 var(--ts-size-caption)/1.3 var(--ts-font-body);color:var(--ts-ink-2)}
-.rl-stars{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:var(--ts-space-1);color:var(--ts-accent)}
+.rl-stars{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:var(--ts-space-1);color:var(--ts-accent-ring)}
 .rl-stars b{color:var(--ts-ink);font:600 var(--ts-size-caption)/1.3 var(--ts-font-body)}
 /* text L: the choices wrap one a line */
 .rl-card--l .rl-choices{flex-wrap:wrap}.rl-card--l .rl-or{flex-basis:100%}.rl-card--l .rl-ch{flex:1 1 100%;white-space:normal;text-align:left}
@@ -30,5 +30,5 @@
 .rl-paused .rl-card,.rl-paused .gdseek{opacity:.35}
 /* (80 → 100 % · The map, part 2, M16) Expert's pin to drag onto the painting, and the pin following the finger */
 .rl-drag{display:flex;margin-top:var(--ts-space-2)}
-.rl-drag-pin{position:absolute;translate:-50% -100%;width:var(--ts-touch-target);height:var(--ts-touch-target);display:grid;place-items:center;color:var(--ts-accent);pointer-events:none;z-index:9}
+.rl-drag-pin{position:absolute;translate:-50% -100%;width:var(--ts-touch-target);height:var(--ts-touch-target);display:grid;place-items:center;color:var(--ts-accent-ring);pointer-events:none;z-index:9}
 .rl-drag-pin svg{width:100%;height:100%}

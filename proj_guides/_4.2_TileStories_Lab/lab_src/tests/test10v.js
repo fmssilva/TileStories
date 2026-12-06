@@ -67,13 +67,13 @@ const url = labUrl('#probe');
         await W(260); clicks++;
         const st = JSON.parse(await R(`JSON.stringify({v:pv("D.app.components.${c.id}.${o.key}"),steps:undoPast.length,view:ui.view,cls:!!scr.querySelector('.ts-kit__comp[data-comp="${c.id}"] .${c.cls}--${o.key}-${v}'),ring:document.body.dataset.rowdemo||""})`));
         const after = await sig(c.id);
-        if (st.v !== v || st.steps !== steps + 1 || !/^kit/.test(st.view) || !st.cls || (after === before && !/^(press|enter|exit|attention)/.test(o.key)) || st.ring.indexOf(`data-comp="${c.id}"`) < 0 && st.ring.indexOf('|found|') < 0)
+        if (st.v !== v || st.steps !== steps + 1 || !/^kit/.test(st.view) || !st.cls || (after === before && !/^(press|enter|exit|attention|highlight)/.test(o.key)) || st.ring.indexOf(`data-comp="${c.id}"`) < 0 && st.ring.indexOf('|found|') < 0)
           bad.push({ at: c.id + '.' + o.key + '=' + v, st, same: after === before });
       }
       if (lip) { await bar(p, 'theme', 'premium'); await W(300); await R('ui.kit.all=true;goScreen("kit");renderAll(false);""'); await W(300); }
     }
   }
-  ok(`[editor] every value of every component option (${clicks} clicks): its path, one Undo step, the kit page at the part, the option's class, a different drawing (an effect pick, a press or an entrance, shows only in motion, V7e: its class and demo only), a ▸ demo`, bad.length === 0 && clicks >= 40, bad.slice(0, 6));
+  ok(`[editor] every value of every component option (${clicks} clicks): its path, one Undo step, the kit page at the part, the option's class, a different drawing (an effect pick, a press, an entrance or the brush highlight, shows only in motion, V7e: its class and demo only), a ▸ demo`, bad.length === 0 && clicks >= 40, bad.slice(0, 6));
   const u0 = await R('D.app.components.button.shape'); await p.click('#ed [data-set="@D.app.components.button.shape"][data-v="rounded"]'); await W(200); await p.click('#undo'); await W(250);
   ok('[editor] Undo (the top bar) puts an option back', u0 === 'pill' && (await R('D.app.components.button.shape')) === 'pill', [u0, await R('D.app.components.button.shape')]);
 

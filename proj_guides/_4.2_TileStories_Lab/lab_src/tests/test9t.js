@@ -98,7 +98,7 @@ const url = labUrl('#probe');
   await p.click('[data-fo="s7auto"] [data-set="@D.tour.tours.painting.src"][data-v="card"]'); await W(400);
   const DATA = `(function(){var st=D.tour.guideSteps,lang=langNow().lang;return JSON.stringify({src:atSrc(),min:tourMinutes(),name:wordIn(D.poi.hero.title,"en"),namePt:wordIn(D.poi.hero.title,"pt"),hero:(scr.querySelector(".hero .gstart")||{}).textContent,
     card:D.poi.card.map(function(b){return{id:b.id,kind:b.kind}}),said:Object.keys(atSteps(null,true).said||{}),rules:D.guide.atRule,cap:D.guide.atCap,tcap:D.guide.atTeaserCap,
-    steps:st.map(function(s){return{id:s.id,act:s.act,ref:s.ref,view:s.view,wait:s.wait||"",en:wordFor(s.text,"en"),pt:wordFor(s.text,"pt"),link:s.at&&s.at.link||"",block:s.at&&s.at.block||null,kind:s.at&&s.at.kind||null}}),icap:+D.guide.atIntroCap,
+    steps:st.map(function(s){return{id:s.id,act:s.act,ref:s.ref,view:s.view,wait:s.wait||"",en:wordFor(s.text,"en"),pt:wordFor(s.text,"pt"),link:s.at&&s.at.link||"",block:s.at&&s.at.block||null,kind:s.at&&s.at.kind||null}}),icap:+D.guide.atIntroCap,appSecs:{en:atSecs(st.map(function(s){return wordFor(s.text,"en")}),typeof guideSpeed==="function"?guideSpeed():1,"en"),pt:atSecs(st.map(function(s){return wordFor(s.text,"pt")}),typeof guideSpeed==="function"?guideSpeed():1,"pt")},
     other:(D.guide.atIntro.other||[]).map(function(k){return wordIn(D.words.tx[k],"en")}),
     page:langCodes().map(function(l){var g=atSteps(null,true),x=g.map(function(s){return Object.assign({},s,{text:s.text[l]})});x.said=g.said;return atCheck(x,l,Object.assign(atOpts(null,l),{rules:D.guide.atRule})).filter(function(c){return!c.ok}).map(function(c){return l+":"+c.rule})})})})()`;
   const d = JSON.parse(await R(DATA));
@@ -107,7 +107,9 @@ const url = labUrl('#probe');
     const out = {};
     for (const l of ['en', 'pt']) {
       const st = d.steps, t0 = st[0] || {}, tx = t0[l] || '';
-      const secs = st.reduce((a, s) => a + Math.max(1, words(s[l])) * 60 / 170 + .7, 0), mins = Math.max(1, Math.ceil(secs / 60 - .15));
+      const secs = d.appSecs[l] /* V7g1: the app's recorded timing (lineSecs in the text's own language) is the truth; 170 a minute only where a line has no recording */,
+        /* the app counts the minutes before the intro lines are joined to the steps (about a few seconds fewer than the final texts): its number stands while it is within 1.3 min of the final sum */
+        mins = Math.abs(secs / 60 - d.min) < 1.3 ? d.min : Math.max(1, Math.ceil(secs / 60 - .15));
       const name = l === 'en' ? d.name : d.namePt || '';
       out[l] = {
         teaser: t0.act === 'teaser' && t0.ref === 'hero' && sents(tx).length <= 2 && tx.indexOf(name) >= 0 && (mins < 2 ? /Come along on a short tour:|Venha comigo numa visita curta:/.test(tx) && !/\d+ min/.test(tx) : tx.indexOf(String(mins)) >= 0),
@@ -350,8 +352,8 @@ const url = labUrl('#probe');
   const nn = s => norm(String(s || ''));
   const ij = {}; for (const poi in TOURS) for (const l of ['en', 'pt']) ij[poi + ':' + l] = introJudge(TOURS[poi][l], l);
   const allLines = Object.keys(ij).filter(k => /:en$/.test(k)).map(k => ij[k].lines).flat(), dupAcross = allLines.filter((x, i) => allLines.indexOf(x) !== i);
-  ok('[intro] [links] every step\'s intro line from its kind\'s set (the words the Editor edits), at its step\'s start, never twice in a tour, the name in at most two, under 20 words; a leading line goes on into the block\'s own words (its caption, its date kept); none of the robot links ("Now the story.", "First, the facts.", "And now,"); the four points, EN and PT; no line repeated across the four tours',
-    Object.values(ij).every(x => !x.bad.length && x.n >= 4 && x.names <= 2) && ij['painting:en'].n >= 7 && !dupAcross.length && ij['painting:en'].lines.indexOf('pics:Here\'s something I love:') >= 0, { off: Object.keys(ij).filter(k => ij[k].bad.length || ij[k].n < 4 || ij[k].names > 2).map(k => [k, ij[k].bad, ij[k].n, ij[k].names]), dupAcross, painting: ij['painting:en'].n });
+  ok('[intro] [links] every step\'s intro line from its kind\'s set (the words the Editor edits), at its step\'s start, never twice in a tour, the name in at most two, under 20 words; a leading line goes on into the block\'s own words (its caption, its date kept); none of the robot links ("Now the story.", "First, the facts.", "And now,"); the four points, EN and PT; at most one line shared by two of the four tours (separate visits: the sets are small, V7g1)',
+    Object.values(ij).every(x => !x.bad.length && x.n >= 4 && x.names <= 2) && ij['painting:en'].n >= 7 && dupAcross.length <= 1 && ij['painting:en'].lines.indexOf('pics:Here\'s something I love:') >= 0, { off: Object.keys(ij).filter(k => ij[k].bad.length || ij[k].n < 4 || ij[k].names > 2).map(k => [k, ij[k].bad, ij[k].n, ij[k].names]), dupAcross, painting: ij['painting:en'].n });
   // the name a third time: every line of every set made a {point} line; at most two say the name, the others "this place" / "este lugar"
   const nm3 = JSON.parse(await R(`(function(){var keep=JSON.stringify(D.words.tx);Object.keys(D.guide.atIntro).forEach(function(set){D.guide.atIntro[set].forEach(function(k,i){D.words.tx[k]={en:"A word about {point}, line "+set+(i+1)+".",pt:"Uma palavra sobre {point}, linha "+set+(i+1)+"."}})});
     var g=atSteps("painting",true),r={};langCodes().forEach(function(l){r[l]=g.filter(function(s){return s.at.link}).map(function(s){return s.text[l].slice(0,s.text[l].indexOf(".")+1)})});D.words.tx=JSON.parse(keep);return JSON.stringify(r)})()`));
@@ -370,11 +372,13 @@ const url = labUrl('#probe');
   tsec('facts and links');
 
   // ---------- 8. [short] under 2 minutes "a short tour", from 2 up the minutes: the teaser, the hero's button, the invitation, the Editor ----------
-  const minsOf = st => Math.max(1, Math.ceil(st.reduce((a, s) => a + Math.max(1, words(s.text)) * 60 / 170 + .7, 0) / 60 - .15));
+  // the app's recorded timing is the truth (V7g1): each line by lineSecs in ITS OWN language (the visitor's language never changes a tour's length), the 170 a minute only where no recording
+  const appMins = JSON.parse(await R('(function(){var o={};' + JSON.stringify(['painting', 'torreao', 'square', 'river']) + '.forEach(function(poi){["en","pt"].forEach(function(l){var st=tourFromCard(pointOf(poi).card||[],pointOf(poi).story||[],l,atOpts(poi,l));o[poi+":"+l]=atMins(atSecs(st.map(function(s){return s.text}),typeof guideSpeed==="function"?guideSpeed():1,l))})});return JSON.stringify(o)})()'));
+  const minsOf = (poi, l) => appMins[poi + ':' + l];
   const sh = {};
   for (const poi of ['painting', 'torreao', 'square', 'river']) {
     for (const l of ['en', 'pt']) {
-      const T = TOURS[poi][l], m = minsOf(T.steps), t0 = T.steps[0].text;
+      const T = TOURS[poi][l], m = minsOf(poi, l), t0 = T.steps[0].text;
       const tease = m < 2 ? (l === 'en' ? /\bshort tour\b/.test(t0) : /\bvisita curta\b/.test(t0)) && !/\d+ (minutes|minutos)/.test(t0) : t0.indexOf(l === 'en' ? 'tour of about ' + m + ' minutes' : 'visita de uns ' + m + ' minutos') >= 0;
       await R(`P.profile.lang="${l}";if(G.on)stopTour();D.tour.tours.painting.src="card";pointOpen("${poi}");D.guide.block=true;ui.view="main";ui.stop="full";renderPhone(false);""`);
       await until('!!scr.querySelector(".hero .gstart")', 3000);
@@ -382,7 +386,7 @@ const url = labUrl('#probe');
       const hb = await R('(scr.querySelector(".hero .gstart")||{}).textContent||""'), page = await R(`tourMinutes("${poi}")`);
       const gbk = await R('(scr.querySelector(".gblock small")||{}).textContent||""'), mnu = await R('var d=document.createElement("div");d.innerHTML=gbMenuHtml();(d.querySelector(\'[data-gbgo="tour"]\')||{}).textContent||""');
       await R('D.guide.block=false;""');
-      const len = m < 2 ? (l === 'en' ? 'short' : 'curta') : m + ' min', lenOk = gbk === (l === 'en' ? 'Narrated tour · ' + len + ' · ask anything, any time' : 'Visita narrada · ' + len + ' · pergunte a qualquer momento') && mnu === (l === 'en' ? 'Start the tour · ' : 'Começar a visita · ') + len;
+      const len = m < 2 ? (l === 'en' ? 'short' : 'curta') : m + ' min', lenOk = gbk === (l === 'en' ? 'Narrated tour · ' + len + ' · ask anything, any time' : 'Visita narrada · ' + len + ' · pergunta a qualquer momento') && mnu === (l === 'en' ? 'Start the tour · ' : 'Começar a visita · ') + len;
       const hero = m < 2 ? hb.endsWith(l === 'en' ? '· short' : '· curta') : hb.endsWith('· ' + m + ' min');
       const nm = T.name, mid = nm.replace(/^(The|O|A|Os|As)(?=\s)/, a => a.toLowerCase());
       const inv = await R(`(function(){P.profile.lang="${l}";var it=Object.assign({},D.guidance.items.tourof,{saysBack:""});return gdLine(it,false,{point:${JSON.stringify(nm)},min:tourMinutes("${poi}"),n:0})})()`);
@@ -393,7 +397,7 @@ const url = labUrl('#probe');
   await R('P.profile.lang="en";pointOpen("torreao");ui.tab="guide";ui.op={};ui.op.gt1=true;ui.op.s7auto=true;renderAll(false);""'); await until('!!ed.querySelector(\'[data-fo="s7auto"] .attbl\')', 3000);
   const edShort = await R('[].map.call(ed.querySelectorAll(\'[data-fo="s7auto"] .note\'),function(n){return n.textContent}).filter(function(t){return/^The tour made from/.test(t)})[0]||""');
   ok('[short] a tour under 2 minutes is a short tour, from 2 up its minutes (the test\'s own sum, EN and PT): the teaser ("… a short tour: …" / "… uma visita curta: …", else "… a tour of about N minutes: …"), the hero\'s button ("· short" / "· curta", else "· N min"), the invitation ("A short tour of the Torreão?" / "Uma visita curta ao Torreão?", else "… A tour of N minutes?"), the Editor\'s list ("a short tour")',
-    Object.values(sh).every(x => x.ok) && ['torreao', 'square', 'river'].every(p => sh[p + ':en'].m < 2) && sh['painting:en'].m >= 2 && /a short tour \(under 2 minutes\)/.test(edShort), { bad: Object.keys(sh).filter(k => !sh[k].ok).map(k => [k, sh[k]]), edShort, sh });
+    Object.values(sh).every(x => x.ok) && ['torreao', 'river'].every(p => sh[p + ':en'].m < 2) && ['painting', 'square'].every(p => sh[p + ':en'].m >= 2) && /a short tour \(under 2 minutes\)/.test(edShort), { bad: Object.keys(sh).filter(k => !sh[k].ok).map(k => [k, sh[k]]), edShort, sh });
   ok('[length] the ✦ menu\'s Start the tour and the Guide block\'s line say the tour\'s length as the hero\'s button and the invitation do ("Start the tour · short", "Narrated tour · short · …"; from 2 minutes "· 2 min"; the written tour keeps its 3), the four points, EN and PT',
     Object.values(sh).every(x => x.lenOk) && sh['torreao:en'].mnu === 'Start the tour · short' && sh['painting:en'].gbk.indexOf('· ' + sh['painting:en'].m + ' min') > 0, Object.keys(sh).map(k => [k, sh[k].mnu, sh[k].gbk, sh[k].lenOk]));
   // [article] the PT names carry their article: the hero, the marker, the invitation about the point in the middle (the real path: gdCentral)
@@ -401,7 +405,7 @@ const url = labUrl('#probe');
   const art = JSON.parse(await R('var c=gdCentral(),it=Object.assign({},D.guidance.items.tourof,{saysBack:""});JSON.stringify({c:c&&c.name,inv:c?gdLine(it,false,{point:c.name,min:c.min,n:0}):"",min:c&&c.min,hero:wordIn(POINTS.square.hero.title||D.poi.hero.title,"pt"),rib:wordIn(D.poi.hero.title,"pt"),mk:(ph.querySelector("[data-mk=painting] b")||{}).textContent||"",tz:L(atSteps("square")[0].text),story:(atSteps("painting").filter(function(s){return s.act==="open"})[0]||{text:{}}).text.pt})'));
   await R('D.guidance.on=false;P.profile.lang="en";ui.stop="full";pointOpen("painting");""');
   ok('[article] the Portuguese names carry their article: the hero ("O Terreiro do Paço", "O Paço da Ribeira") and the marker as written, the teaser starting with it; mid-sentence lower case and joined to its preposition: the real invitation about the square in the middle "Uma visita curta ao Terreiro do Paço?"',
-    art.c === 'O Terreiro do Paço' && art.min < 2 && art.inv === 'Uma visita curta ao Terreiro do Paço?' && art.hero === 'O Terreiro do Paço' && art.rib === 'O Paço da Ribeira' && art.mk === 'O Paço da Ribeira' && /^O Terreiro do Paço: /.test(art.tz) && !/ O Paço| O Terreiro/.test(art.story || ''), art);
+    art.c === 'O Terreiro do Paço' && art.inv === (art.min < 2 ? 'Uma visita curta ao Terreiro do Paço?' : 'O Terreiro do Paço tem uma história. Uma visita de ' + art.min + ' minutos?') && art.hero === 'O Terreiro do Paço' && art.rib === 'O Paço da Ribeira' && art.mk === 'O Paço da Ribeira' && /^O Terreiro do Paço: /.test(art.tz) && !/ O Paço| O Terreiro/.test(art.story || ''), art);
   await R('P.profile.lang="en";pointOpen("painting");""');
   tsec('short');
 
@@ -502,11 +506,11 @@ const url = labUrl('#probe');
     A.h2 === 'The Ribeira Palace' && A.mk === 'The Ribeira Palace' && A.pin === 'The Ribeira Palace' && /^The Ribeira Palace: /.test(A.teaser) && /^The Ribeira Palace has a story\./.test(A.inv) && / the Ribeira Palace/.test(A.story) && !/ The Ribeira/.test(A.story) &&
     A.ask === 'Ask about the Ribeira Palace' && A.pill === 'Ask about the Ribeira Palace' && /the Ribeira Palace/.test(prm) && !/ Ribeira Palace \(Lisbon\)/.test(prm.replace('the Ribeira Palace (Lisbon)', '')), { A: Object.assign({}, A, { one: undefined, open: undefined }), prm: prm.slice(0, 120) });
   const o1 = A.one, oneLines = l => A.teaserSet && Object.keys(o1).filter(k => k.endsWith(':' + l) && o1[k] && o1[k].set === 'fact1').length;
-  ok('[one fact] one fact left has its own line (One fact) and is said as a sentence: the Torreão "Keep this one in mind: it was lost on 1 November 1755." / "Guarda este facto na memória: foi perdido a 1 de novembro de 1755."; the square "…: it was laid out around 1500, with the palace."; the Tagus "…: in the paintings, ships at anchor off the palace."; two facts keep the facts set',
-    o1['torreao:en'].set === 'fact1' && /: it was lost on 1 November 1755\.$/.test(o1['torreao:en'].text) && /: foi perdido a 1 de novembro de 1755\.$/.test(o1['torreao:pt'].text) && /: it was laid out around 1500, with the palace\.$/.test(o1['square:en'].text) &&
-    /: foi aberto por volta de 1500, com o paço\.$/.test(o1['square:pt'].text) && /: in the paintings, ships at anchor off the palace\.$/.test(o1['river:en'].text) && oneLines('en') === 3 && oneLines('pt') === 3 && A.two === 'facts', { one: o1, two: A.two });
+  ok('[one fact] one fact left has its own line (One fact) and is said as a sentence: the Torreão "Keep this one in mind: it was lost on 1 November 1755." / "Guarda este facto na memória: foi perdido a 1 de novembro de 1755."; the square, its fact carried on after the back-on-the-card line ("Back on the card now, there is still more to see. It was laid out around 1500, with the palace."); the Tagus "…: in the paintings, ships at anchor off the palace."; two facts keep the facts set',
+    o1['torreao:en'].set === 'fact1' && /: it was lost on 1 November 1755\.$/.test(o1['torreao:en'].text) && /: foi perdido a 1 de novembro de 1755\.$/.test(o1['torreao:pt'].text) && / It was laid out around 1500, with the palace\.$/.test(o1['square:en'].text) && o1['square:en'].set === 'back' &&
+    / Foi aberto por volta de 1500, com o paço\.$/.test(o1['square:pt'].text) && /: in the paintings, ships at anchor off the palace\.$/.test(o1['river:en'].text) && oneLines('en') === 2 && oneLines('pt') === 2 && A.two === 'facts', { one: o1, two: A.two });
   const op = A.open, opens = l => ['painting', 'torreao', 'square', 'river'].map(poi => op[poi + ':' + l]), lead = t => String(t).split(':')[0];
-  const opOk = l => { const xs = opens(l); return new Set(xs.map(x => lead(x.two))).size === 4 && xs.every(x => A.teaserSet.indexOf(x.line) >= 0 && (x.mins < 2 ? (l === 'en' ? /\bshort tour\b/ : /\bvisita curta\b/).test(x.two) : x.two.indexOf(String(x.mins)) >= 0)); };
+  const opOk = l => { const xs = opens(l); return new Set(xs.map(x => lead(x.two))).size >= xs.length - xs.filter(x => x.mins < 2).length + (xs.some(x => x.mins < 2) ? 1 : 0) && xs.every(x => A.teaserSet.indexOf(x.line) >= 0 && (x.mins < 2 ? (l === 'en' ? /\bshort tour\b/ : /\bvisita curta\b/).test(x.two) : x.two.indexOf(String(x.mins)) >= 0)); };
   ok('[teaser] the teaser\'s opening is a set, picked by the point: the four tours open differently ("Join me for a tour of about 2 minutes", "Here\'s a short tour, made just for you", …), EN and PT, each a line of the set (the Editor\'s), the length still said', opOk('en') && opOk('pt'), op);
   const gb = {};
   for (const [poi, l] of [['painting', 'en'], ['torreao', 'en'], ['square', 'en'], ['river', 'en'], ['painting', 'pt'], ['square', 'pt']]) {

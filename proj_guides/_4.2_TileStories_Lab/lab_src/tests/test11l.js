@@ -48,6 +48,11 @@
 //   compared part by part with the tree's): one named change only: Explore's "A tour of the wall" says the plan's honest minutes (#away:
 //   the plan fitted to the time left from where the visitor stands, Deep at its own pace; Classic 6 -> 7 min, Fun's Quick 5 -> 4 min). The
 //   Lab's phone column (part 10) is outside the signature.
+//   Recorded again in V7g1 on its tree: the test drove the profile by a field that no longer exists (pf.style, since V7a pf.theme), so for
+//   many rounds Premium and Playful signed the same phone and its [one] saw one dark cell shared by both (a Playful-dark edit "changed"
+//   Premium-dark: the same combinations twice, not a shared cell). The test now sets pf.theme and writes its cells by {theme, mode}; [one]
+//   passes as designed (12 combinations each, the other 36 as before). The base predates V7 (the themes' own looks, V7d-V7d3's tokens,
+//   Marigold, the new entry): all 48 differ from it, by those intended changes, so it is recorded again here.
 // MUTATE=1: one reader skips its move (a section's start read as the raw field, not through pv): [same] turns red.
 const fs = require('fs'), path = require('path');
 const { chromium, labUrl } = require('./pw');
@@ -70,7 +75,7 @@ const BASE = path.join(__dirname, 'test11l_base.json');
   // pinned by test11m: the base is recorded again without it, on P3.5b2a's base commit, whose phone is b1's); the profile's fields as the page names them (style / length, or the
   // base commit's look / time when recording), the mascot's model through pv where the page has it (its source read as the base had it: the
   // 3D model, "glb", the one source since call 93)
-  await R(`window.__t11l=function(c){var pf=P.profile;if("style" in pf){pf.style=c[0];pf.length=c[3]}else{pf.look=c[0];pf.time=c[3]}pf.mode=c[1];pf.audience=(window.__t11lAud||{})[c[2]]||c[2];pf.lang=c[4];
+  await R(`window.__t11l=function(c){var pf=P.profile;if("theme" in pf){pf.theme=c[0];pf.length=c[3]}else if("style" in pf){pf.style=c[0];pf.length=c[3]}else{pf.look=c[0];pf.time=c[3]}pf.mode=c[1];pf.audience=(window.__t11lAud||{})[c[2]]||c[2];pf.lang=c[4];
       emit("profileChanged","test");var _sp=settingsPanel;settingsPanel=function(){return""};var az=typeof pv==="function"?["glb",pv("D.guide.azuModel")]:[D.guide.azuStyle,D.guide.azuModel];
       var s=(modelSig()+"|"+themeClasses()+"|"+az.join(",")).replace(/ data-prof="[^"]*"/g,"").replace(/ [(]the look's[)]/g,"").replace(/ts-style-/g,"ts-look-").replace(/="Settings"/g,'="Card settings"').replace(/="Definições"/g,'="Definições do cartão"'),h=5381;settingsPanel=_sp;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return(h>>>0).toString(36)+"."+s.length};
     if(G.on)stopTour();closeOverlays();LAB.previewBar=false;LAB.rowDemo=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.profile.asked=true;
@@ -107,8 +112,8 @@ const BASE = path.join(__dirname, 'test11l_base.json');
     ok(`[one] ${label}: exactly its ${want.length} combinations change, the other ${combos.length - want.length} are as before`, want.length > 0 && d.length === want.length && want.every(k => d.indexOf(k) >= 0), { changed: d.length, want: want.length, extra: d.filter(k => want.indexOf(k) < 0).slice(0, 3) });
   };
   const line = await R('D.blocks.effects.filter(function(f){return f.grp==="line"})[0].id');
-  await one('the divider between blocks for Playful · Dark (' + line + ')', 'D.card.secCfg.divider', { style: 'playful', mode: 'dark' }, line, c => c[0] === 'playful' && c[1] === 'dark');
-  await one('the accent for Premium · dark (Garden)', 'D.app.theme.accent', { style: 'premium', mode: 'dark' }, 'garden', c => c[0] === 'premium' && c[1] === 'dark');
+  await one('the divider between blocks for Playful · Dark (' + line + ')', 'D.card.secCfg.divider', { theme: 'playful', mode: 'dark' }, line, c => c[0] === 'playful' && c[1] === 'dark');
+  await one('the accent for Premium · dark (Garden)', 'D.app.theme.accent', { theme: 'premium', mode: 'dark' }, 'garden', c => c[0] === 'premium' && c[1] === 'dark');
   await one('the mascot for Expert (the poet; it varies by audience alone)', 'D.guide.azuModel', { audience: 'expert' }, 'poet', c => c[2] === 'expert');
   const d1 = diff(await sigs(), base);
   ok('[one] ...each put back: all ' + combos.length + ' combinations sign as before again', d1.length === 0, d1.slice(0, 4));

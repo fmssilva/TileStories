@@ -18,7 +18,7 @@
 /* Azu's remark: a › after its words says a tap does more (Unity: a second Label, the glyph in --ts-accent); narrower, so its two lines
    share the words (no word left alone on the second; Unity: the same max-width in USS) */
 .gdbub.gd-more{max-width:min(296px,calc(100% - 24px))}
-.gdbub.gd-more button::after{content:"\00a0\203A";color:var(--ts-accent);font-weight:800}
+.gdbub.gd-more button::after{content:"\00a0\203A";color:var(--ts-accent-text);font-weight:800}
 .gdbub.gd-in{animation:gdin var(--ts-duration) var(--ts-ease)}
 .gdbub.gd-out{opacity:0;transform:scale(.97);transition:opacity var(--ts-duration-fade) var(--ts-ease),transform var(--ts-duration-fade) var(--ts-ease),translate var(--ts-duration-fade) var(--ts-ease)}
 @keyframes gdin{from{opacity:0;transform:scale(.94)}}   /* tween: MotionService, the bubble's scale .94 -> 1 and its opacity */
@@ -142,7 +142,7 @@
 .gdpg-skip{appearance:none;align-self:center;border:0;background:none;color:var(--ts-ink);font:600 calc(15px*var(--ts-text-step,1))/1 var(--body);min-height:44px;min-width:88px;padding:0 16px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 /* Hello's Azu: the tile it forms from, and Azu (still: no tile) */
 .gdpg-art{position:relative;flex:none;width:calc(180px*var(--ts-fmt-type));height:calc(180px*var(--ts-fmt-type));margin-bottom:22px}
-.gdpg-tile{position:absolute;inset:12%;color:var(--ts-accent);border-radius:20px;overflow:hidden;background:var(--ts-sheet-open);box-shadow:0 0 0 1.5px var(--ts-line)}
+.gdpg-tile{position:absolute;inset:12%;color:var(--ts-accent-ring);border-radius:20px;overflow:hidden;background:var(--ts-sheet-open);box-shadow:0 0 0 1.5px var(--ts-line)}
 .gdpg-tile svg{display:block;width:100%;height:100%}
 .gdpg-art.gd-formed .gdpg-tile,.gdpg-art[data-azu="still"] .gdpg-tile,.gdpg-art[data-azu="appear"] .gdpg-tile{opacity:0}
 .gdpg-azu{position:absolute;inset:0;display:grid;place-items:center;transform-origin:50% 90%}
@@ -226,7 +226,7 @@
 .gdtry-tick{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--ts-hair);box-sizing:border-box;display:grid;place-items:center;font:700 var(--ts-size-eyebrow)/1 var(--body)}
 .gdtry-row.done .gdtry-tick{background:var(--ts-ink);border-color:var(--ts-ink);color:var(--ts-sheet-open)}
 .gdtry-w{flex:1;min-width:0;font:500 calc(15px*var(--ts-text-step,1))/1.3 var(--body)}
-.gdtry-show{flex:none;appearance:none;border:0;background:transparent;color:var(--ts-accent);border-radius:12px;min-height:44px;padding:0 6px 0 14px;font:700 calc(14px*var(--ts-text-step,1))/1 var(--body);cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.gdtry-show{flex:none;appearance:none;border:0;background:transparent;color:var(--ts-accent-text);border-radius:12px;min-height:44px;padding:0 6px 0 14px;font:700 calc(14px*var(--ts-text-step,1))/1 var(--body);cursor:pointer;display:inline-flex;align-items:center;gap:5px}
 .gdtry-show span{font-size:calc(19px*var(--ts-text-step,1));line-height:0}
 .gdtry-row.done .gdtry-show{color:var(--ts-ink-2);font-weight:600}
 .ts-motion-reduced .gdtry{animation:none}

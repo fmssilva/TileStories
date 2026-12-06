@@ -22,7 +22,7 @@
 .fb-oprow{display:flex;align-items:center;justify-content:space-between;gap:var(--ts-space-2);padding:var(--ts-space-2) 0;color:var(--ts-ink-2)}
 .fb-stars{display:flex;gap:var(--ts-space-1)}
 .fb-star{display:grid;place-items:center;width:var(--ts-touch-target);height:var(--ts-touch-target);padding:0;border:0;border-radius:var(--ts-radius-round);background:var(--ts-clear);color:var(--ts-ink-3);cursor:pointer}
-.fb-star.is-on{color:var(--ts-accent)}
+.fb-star.is-on{color:var(--ts-accent-ring)}
 .fb-star .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size)}
 /* the questionnaires: a statement, then its points between the two ends */
 .fb-q{margin:var(--ts-space-2) 0 0;padding:0 0 0 var(--ts-space-4);display:flex;flex-direction:column;gap:var(--ts-space-3);color:var(--ts-ink);font:var(--ts-size-caption)/1.4 var(--ts-font-body)}

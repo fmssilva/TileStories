@@ -80,7 +80,7 @@
 /* picked: the accent's ring and a ✓ (W), or the accent fill and a ✓ */
 .ts-choice__opt--on{box-shadow:inset 0 0 0 var(--ts-choice-border) var(--ts-accent-ring)}
 .ts-choice--selected-fill .ts-choice__opt--on{background:var(--ts-accent);color:var(--ts-on-accent);box-shadow:none}
-.ts-choice--selected-fill .ts-choice__opt--on .ts-choice__mark--on{background:var(--ts-on-accent);color:var(--ts-accent)}
+.ts-choice--selected-fill .ts-choice__opt--on .ts-choice__mark--on{background:var(--ts-on-accent);color:var(--ts-accent-ring)}
 /* the result (F25a): a ring, a wash and a mark, never colour alone; the line under it */
 .ts-choice__opt--correct{background:var(--ts-correct-fill);box-shadow:inset 0 0 0 var(--ts-choice-border) var(--ts-correct)}
 .ts-choice__opt--wrong{background:var(--ts-wrong-fill);box-shadow:inset 0 0 0 var(--ts-choice-border) var(--ts-wrong)}

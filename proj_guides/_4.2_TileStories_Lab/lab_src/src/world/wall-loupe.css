@@ -42,7 +42,7 @@
 .fdl-disc .ts-icon{width:calc(var(--ts-touch-target) * .34);height:calc(var(--ts-touch-target) * .34)}
 .fdl-pt.is-hit .fdl-disc{border-color:var(--ts-on-accent);background:var(--ts-accent);color:var(--ts-on-accent)}
 .fdl-pt.dim .fdl-disc{opacity:.7}
-.fdl-fav{position:absolute;right:calc(var(--ts-space-1) * -1);top:calc(var(--ts-space-1) * -1);display:grid;color:var(--ts-accent)}
+.fdl-fav{position:absolute;right:calc(var(--ts-space-1) * -1);top:calc(var(--ts-space-1) * -1);display:grid;color:var(--ts-accent-ring)}
 .fdl-fav .ts-icon{width:var(--ts-space-3);height:var(--ts-space-3);fill:currentColor}
 .fdl-name{position:absolute;left:50%;top:calc(50% + var(--ts-touch-target) * .3);translate:-50% 0;padding:0 var(--ts-space-1);border-radius:var(--ts-radius-s);background:var(--ts-scrim);
   color:var(--ts-on-scrim);font:700 var(--ts-size-caption)/1.3 var(--ts-font-body);white-space:nowrap;pointer-events:none}

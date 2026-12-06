@@ -39,7 +39,7 @@
 /* the card's Today Map, real: the static map, today's spot (the pin), the painted spot (a hollow ring), You (an edge arrow off the map) */
 .tmap-real{line-height:0}
 .tmap-real img{width:100%;height:auto;display:block}
-.tmap-real__pin{position:absolute;translate:-50% -100%;color:var(--ts-accent);line-height:0}
+.tmap-real__pin{position:absolute;translate:-50% -100%;color:var(--ts-accent-ring);line-height:0}
 .tmap-real__pin .ts-icon{width:var(--ts-icon-button-m);height:var(--ts-icon-button-m)}
 .tmap-real__painted{position:absolute;width:var(--ts-dot-size);height:var(--ts-dot-size);translate:-50% -50%;border-radius:var(--ts-radius-round);
   border:var(--ts-outline-width) dashed var(--ts-ink);background:var(--ts-clear) /* unity: sprite (a dashed ring) */}

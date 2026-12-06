@@ -16,9 +16,9 @@ function azSitFig(){var c=Azu3D.canvas(),i=!c&&ph.querySelector(".mascot .azstil
    edge and the front arm below it (azSitArm: drawn in front of the block, so it too keeps off the words); the obstacles the words of the
    card that show and its pictures (a picture's subject is never covered: the picture's whole box, as Unity's Image / background has no
    subject box) */
-function azSitOn(el){if(!el||!el.getClientRects().length)return null;var e=azSurface(el),sb=gdPR(scr),top=sb.t,pr=ph.getBoundingClientRect(),lo=(freeHeight().bottom-pr.top)/(pr.height/ph.offsetHeight);
+function azSitOn(el){G.azSitWhy="";if(!el||!el.getClientRects().length)return null;var e=azSurface(el),sb=gdPR(scr),top=sb.t,pr=ph.getBoundingClientRect(),lo=(freeHeight().bottom-pr.top)/(pr.height/ph.offsetHeight);
   /* the edge in the card's free height (below its top bar's band, above the dock and the foot) */
-  if(!e||e.t<top+AZ_SIT.h-6||e.t>Math.min(sb.b,lo))return null;
+  if(!e||e.t<top+AZ_SIT.h-6||e.t>Math.min(sb.b,lo)){G.azSitWhy=!e?"nothing in this block paints":"this block's top edge is outside the card's free height ("+Math.round(e.t)+" px, free "+Math.round(top+AZ_SIT.h-6)+" to "+Math.round(Math.min(sb.b,lo))+")";return null}
   return azSitSpot(e,wordBoxes(el).concat(azPictures()),AZ_SIT.w,AZ_SIT.h,azSitFig(),azSitArm(),{W:ph.offsetWidth,topMin:top})}
 /* the front arm's opaque part as a share of the sit box (the model's front-arm mesh drawn alone, mascot/azu3d.js), or null where the 3D
    does not draw or the model has no front arm */
@@ -29,10 +29,10 @@ function azPictures(){var sb=gdPR(scr),out=[];scr.querySelectorAll("img,canvas,v
    it follows each frame (a sheet that moves, a scroll, a sticky section). The sit draws its front arm in front of the block (call 96 b):
    a second box, .azsit-front, over the card at the figure's own place, unclipped, that mascot/azu3d.js fills with the front-arm mesh
    alone (a second pass of the same canvas); so the figure reads as sitting on the edge, not peeking over it. Unity: the MascotFront
-   camera's RenderTexture in a RawImage after the card, at the MascotBack one's place. Returns the spot, or null when the edge has no
+   camera's RenderTexture in a RawImage after the card, at the MascotBack one's place. o.forced (a scene's sit, mascot/placement.js az_sit): the placer never takes it down (it ends only by azSitEnd). Returns the spot, or null when the edge has no
    free point */
 function azPeek(el,o){o=o||{};azSitEnd();el=el||stepEl(D.tour.guideSteps[G.i])||scr.querySelector('[data-ref^="b:"]');if(!el)return null;
-  var sp=azSitOn(el);G.azSitWhy=sp?"":"this block's edge has words";if(!sp)return null;
+  var sp=azSitOn(el);if(!sp){G.azSitWhy=G.azSitWhy||"this block's edge has words";return null}
   var box=document.createElement("div");box.className="azpeek"+(o.hold?" azsit":"");box.setAttribute("aria-hidden","true");var inner=document.createElement("div");inner.className="azpeek-in";
   inner.innerHTML=mascotStill();box.appendChild(inner);var e0=gdPR(el),dx=sp.x-e0.l,dy=sp.y-e0.t,front=null;
   if(o.hold){front=document.createElement("div");front.className="azsit-front";front.setAttribute("aria-hidden","true")}
@@ -40,7 +40,7 @@ function azPeek(el,o){o=o||{};azSitEnd();el=el||stepEl(D.tour.guideSteps[G.i])||
   ph.appendChild(box);if(front)ph.appendChild(front);az3dPlace();var follow=function(){if(!box.isConnected)return;var r=gdPR(el);
     box.style.top=(r.t+dy-AZ_SIT.h)+"px";box.style.left=(r.l+dx)+"px";
     if(front){var c=gdPR(inner);front.style.top=c.t+"px";front.style.left=c.l+"px"}requestAnimationFrame(follow)};follow();
-  G.azSit={el:el,box:box,front:front,spot:sp,hold:!!o.hold,key:o.key||""};
+  G.azSit={el:el,box:box,front:front,spot:sp,hold:!!o.hold,key:o.key||"",forced:!!o.forced};
   if(motionOf("mascot")==="play")requestAnimationFrame(function(){box.classList.add("up")});else box.classList.add("up");
   if(!o.hold)setTimeout(function(){if(G.azSit&&G.azSit.box===box)azSitEnd(true)},2600);return sp}
 /* the peek or the sit ends: it sinks back (sink) or goes at once; the tour's figure shows again */

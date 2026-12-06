@@ -20,7 +20,7 @@
 /* the loader and its line: one quiet row */
 .st-load{display:flex;align-items:center;justify-content:center;gap:var(--ts-space-3);min-height:var(--ts-space-5)}
 .st .st-ld{margin:0;color:var(--ts-ink-2);text-align:left;font-size:calc(var(--ts-size-caption) * (1 + var(--ts-fmt-type)) / 2)}
-.st .ts-state{color:var(--ts-accent);flex:none}
+.st .ts-state{color:var(--ts-accent-ring);flex:none}
 .ph.on-start,.ph.on-start .scr{background:var(--ts-bg)}
 .ph.on-start .scr{overflow:hidden}
 /* Premium's Editorial voice: the words left-aligned, the loader's row with them */

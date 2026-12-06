@@ -51,7 +51,7 @@
 .ts-stamp--s{width:var(--ts-thumb-size)}.ts-stamp--m{width:100%}.ts-stamp--l{width:calc(var(--ts-thumb-size) * 2)}
 .ts-stamp > .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size)}.ts-stamp--l > .ts-icon{width:var(--ts-audio-glyph);height:var(--ts-audio-glyph)}
 /* a collected stamp with no picture (a route's, a badge's: round P10.7): its glyph in the accent */
-.ts-stamp--got > .ts-icon{color:var(--ts-accent)}
+.ts-stamp--got > .ts-icon{color:var(--ts-accent-ring)}
 /* round L1c (decision 1): Playful's collected stamp is a sticker, at rest on its badge tilt */
 .ts-style-balloons .ts-stamp--got{rotate:calc(-1deg * var(--ts-tilt-badge))}
 /* a medal's own art (the Time detective's): the ink's line, the accent's hands and handle, the surface's glass, the tile's diamond faint */

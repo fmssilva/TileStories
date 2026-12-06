@@ -119,18 +119,18 @@ function literals(text) {
   if (!eq(mv.ring, sec(mv.want.pulse) / 2)) motionBad.push('ring ' + mv.ring);
   if (!eq(mv.seek, mv.want.pulse)) motionBad.push('seek ' + mv.seek);
   if (!eq(mv.beat[0], mv.want.base)) motionBad.push('beat ' + mv.beat);
-  if (!(eq(mv.pip[0], mv.want.slow) && cb(mv.pip[1]) === cb('cubic-bezier(0.34,1.56,0.64,1)'))) motionBad.push('pip ' + mv.pip);
+  if (!(eq(mv.pip[0], mv.want.slow) && cb(mv.pip[1]) === cb(mv.want.emph))) motionBad.push('pip ' + mv.pip);
   if (!eq(mv.onbeat, mv.want.slow)) motionBad.push('Azu on the beat ' + mv.onbeat);
   if (!mv.swipe.split(',').every(x => eq(x, mv.want.slow))) motionBad.push('demo swipe ' + mv.swipe);
   // the page opening and closing, by a real tap on the Story's preview and the page's Back
   await R(reset); await R('scr.scrollTop=0;var g=scr.querySelector(\'[data-go="story"]\');if(g)g.scrollIntoView({block:"center"});""'); await W(400);
   await p.locator('#scr [data-go="story"]').first().click(); await W(120);
-  const po = await J('var a=PO.anims&&PO.anims[0];JSON.stringify({view:ui.view,ms:a?a.effect.getTiming().duration:-1,ease:a?a.effect.getTiming().easing:"",want:motionMs("slower"),wantEase:motionEase("out")})');
+  const po = await J('var a=PO.anims&&PO.anims[0];JSON.stringify({view:ui.view,ms:a?a.effect.getTiming().duration:-1,ease:a?a.effect.getTiming().easing:"",want:motionMs("page-open"),wantEase:motionEase("out")})');
   await W(700); await p.locator('#ph [data-go="main"]').first().click(); await W(120);
-  const pc2 = await J('var a=PO.anims&&PO.anims[0];JSON.stringify({view:ui.view,ms:a?a.effect.getTiming().duration:-1,ease:a?a.effect.getTiming().easing:"",want:motionMs("slow"),wantEase:motionEase("inout")})');
-  if (!(po.view === 'story' && po.ms === po.want && po.ms === 500 && cb(po.ease) === cb(po.wantEase))) motionBad.push('page opening ' + JSON.stringify(po));
-  if (!(pc2.view === 'main' && pc2.ms === pc2.want && pc2.ms === 360 && cb(pc2.ease) === cb(pc2.wantEase))) motionBad.push('page closing ' + JSON.stringify(pc2));
-  ok('[motion] the changed values on the phone equal their tokens (the tip in and out, the marker\'s ring, the seek ring on the pulse, the beat card, the pip, Azu on the beat, the demo swipe, the page\'s opening 500 and closing 360 by a real tap)', motionBad.length === 0, { bad: motionBad, mv, po, pc2 });
+  const pc2 = await J('var a=PO.anims&&PO.anims[0];JSON.stringify({view:ui.view,ms:a?a.effect.getTiming().duration:-1,ease:a?a.effect.getTiming().easing:"",want:motionMs("page-close"),wantEase:motionEase("inout")})');
+  if (!(po.view === 'story' && po.ms === po.want && po.ms === 420 && cb(po.ease) === cb(po.wantEase))) motionBad.push('page opening ' + JSON.stringify(po));
+  if (!(pc2.view === 'main' && pc2.ms === pc2.want && pc2.ms === 300 && cb(pc2.ease) === cb(pc2.wantEase))) motionBad.push('page closing ' + JSON.stringify(pc2));
+  ok('[motion] the changed values on the phone equal their tokens (the tip in and out, the marker\'s ring, the seek ring on the pulse, the beat card, the pip, Azu on the beat, the demo swipe, the page\'s opening 420 and closing 300 by a real tap)', motionBad.length === 0, { bad: motionBad, mv, po, pc2 });
 
   // [focus]: a real Tab from the See it as label onto its first chip
   const focusRead = async () => {
@@ -141,7 +141,7 @@ function literals(text) {
     await p.mouse.click(box.x, box.y); await W(150);
     let st = null;
     for (let i = 0; i < 6; i++) { await p.keyboard.press('Tab'); await W(120);
-      st = await J('var a=document.activeElement,s=a?getComputedStyle(a):null;JSON.stringify({inPh:!!(a&&ph.contains(a)),tag:a?a.tagName:"",fv:!!(a&&a.matches(":focus-visible")),col:s?s.outlineColor:"",w:s?s.outlineWidth:"",st:s?s.outlineStyle:"",accent:themeVar("--ts-accent"),tint:themeVar("--ts-tint-focus"),halo:themeVar("--ts-tint-focus-halo")})');
+      st = await J('var a=document.activeElement,s=a?getComputedStyle(a):null;JSON.stringify({inPh:!!(a&&ph.contains(a)),tag:a?a.tagName:"",fv:!!(a&&a.matches(":focus-visible")),col:s?s.outlineColor:"",w:s?s.outlineWidth:"",st:s?s.outlineStyle:"",sh:s?s.boxShadow:"",ring:themeVar("--ts-accent-ring")||themeVar("--ts-accent"),fw:themeVar("--ts-focus-width"),fg:themeVar("--ts-focus-gap"),accent:themeVar("--ts-accent"),tint:themeVar("--ts-tint-focus"),halo:themeVar("--ts-tint-focus-halo")})');
       if (st.inPh && st.tag === 'BUTTON') break }
     return st;
   };
@@ -151,15 +151,18 @@ function literals(text) {
   const near = (a, b2, alpha) => a && b2 && [0, 1, 2].every(i => Math.abs(a[i] - b2[i]) <= 1.01) && Math.abs(a[3] - alpha) < 0.02;
   await R(reset);
   const f1 = await focusRead();
-  ok('[focus] a real Tab onto a phone button: its ring (2 px, solid) is the look\'s accent', f1 && f1.inPh && f1.fv && f1.st === 'solid' && f1.w === '2px' && near(rgb(f1.col), rgb(f1.accent), 1), f1);
-  await R('ui.tab="app";ui.level=1;ui.op={"ap:look":true};renderEditor();""'); await W(250);
+  /* V7g1: since V7d3 the ring is drawn by the part as two box-shadows (the sheet's colour for the gap, then --ts-accent-ring for the width: components/*.css), never an outline */
+  const ringOf = f => { if (!f || !f.sh) return null; const m = [...f.sh.matchAll(/(rgba?\([^)]*\)|color\([^)]*\))\s+0px\s+0px\s+0px\s+([\d.]+)px/g)].map(x => ({ c: rgb(x[1]), spread: +x[2] })); return m.length >= 2 ? m[m.length - 1] : null };
+  const r1 = ringOf(f1);
+  ok('[focus] a real Tab onto a phone button: its ring (the part\'s two shadows: the gap, then the width, V7d3) is the look\'s accent ring colour', f1 && f1.inPh && f1.fv && f1.st === 'none' && r1 && near(r1.c, rgb(f1.ring), 1) && Math.abs(r1.spread - (parseFloat(f1.fg) + parseFloat(f1.fw))) < 0.5, { f1, r1 });
+  await R('ui.tab="app";ui.level=1;ui.stylesPane="effects";ui.stylesTab="";ui.op={"n:1.5":true,"pol:access":true,"n:1.2":true,"n:1.2.5":true,"ap:motion":true};renderEditor();""'); await W(250);
   await tap('#ed [data-set="@D.app.theme.focus"][data-v="halo"]');
   const f2 = await focusRead();
   ok('[focus] after a real click on App › 1.2 › Focus ring = Halo, the ring stays the full accent (--ts-tint-focus 100) and the halo\'s tint is the cue\'s (60 %)', f2 && f2.inPh && f2.fv && +f2.tint === 100 && (f2.halo === 'var(--ts-tint-cue)' || +f2.halo === 60), f2);
-  ok('[focus] ...its colour is the accent at 1', f2 && near(rgb(f2.col), rgb(f2.accent), 1), f2);
+  ok('[focus] ...its colour is the accent ring at 1 (the outer shadow)', f2 && ringOf(f2) && near(ringOf(f2).c, rgb(f2.ring), 1), f2);
   await tap('#ed [data-set="@D.app.theme.focus"][data-v="accent"]');
-  const ct = await J('var G4=[["premium","light"],["premium","dark"],["playful","light"],["playful","dark"]],GR=["--ts-bg","--ts-surface","--ts-surface-2","--ts-sheet-open","--ts-panel","--ts-tonal","--ts-bar"],out={};' +
-    'G4.forEach(function(lm){var look=themeOption("style",lm[0]),pk=Object.assign({style:lm[0]},look.picks||{}),t=themeResolve(lm[1],pk),a=themeRgba(t["--ts-accent"]),r={};' +
+  const ct = await J('var G4=[["glass","light"],["glass","dark"],["balloons","light"],["balloons","dark"]],GR=["--ts-bg","--ts-surface","--ts-surface-2","--ts-sheet-open","--ts-panel","--ts-tonal","--ts-bar"],out={};' +
+    'G4.forEach(function(lm){var look=themeOption("style",lm[0]),pk=Object.assign({style:lm[0]},look.picks||{}),t=themeResolve(lm[1],pk),a=themeRgba(t["--ts-accent-ring"]||t["--ts-accent"]),r={};' +
     'GR.forEach(function(g){var c=themeRgba(t[g]);if(!c)return;var base=c[3]<1?themeOver(c,themeRgba(t["--ts-bg"])):c;r[g]=[+themeContrast(a,base).toFixed(2)]});out[lm.join(" ")]=r});JSON.stringify(out)');
   const accentFail = [];
   Object.entries(ct).forEach(([k, r]) => Object.entries(r).forEach(([g, v]) => { if (v[0] < 3) accentFail.push(k + ' ' + g + ' ' + v[0]) }));
@@ -174,7 +177,7 @@ function literals(text) {
     'JSON.stringify({cls:c.className,pt:s.paddingTop,pl:s.paddingLeft,gap:s.rowGap,sh:s.boxShadow,want:{s4:themeVar("--ts-space-4"),s3:themeVar("--ts-space-3"),sh:getComputedStyle(pr).boxShadow},sign:!!c.querySelector(".ts-bubble__sign"),signText:(c.querySelector(".ts-bubble__sign")||{}).textContent,bad:bad})');
   ok('[floating] the beat card is the Bubble with its Floating form: padding space-4, gap space-3, the overlay shadow, the ✦ eyebrow', /ts-bubble--form-floating/.test(fl.cls) && fl.pt === fl.want.s4 && fl.pl === fl.want.s4 && fl.gap === fl.want.s3 && fl.sh === fl.want.sh && fl.sh !== 'none' && fl.sign, fl);
   ok('[floating] no guide rule sets the beat card\'s padding, gap or shadow (the Ink look)', fl.bad.length === 0, fl.bad);
-  await R('ui.tab="app";ui.level=1;ui.op={"ap:comp":true,"ap:c:bubble":true};renderEditor();""'); await W(250);
+  await R('ui.tab="app";ui.level=1;ui.stylesPane="style";ui.stylesTab="";ui.op={"n:1.2":true,"n:1.2.4":true,"ap:comp":true,"ap:c:bubble":true};renderEditor();""'); await W(250);
   await tap('#ed [data-set="@D.app.components.bubble.form"][data-v="floating"]');
   const kitF = await J('var h=compHtml("bubble",{text:"x"});JSON.stringify({kit:/form-floating/.test(h)})');
   await tap('#ed [data-set="@D.app.components.bubble.form"][data-v="speech"]');
@@ -193,7 +196,7 @@ function literals(text) {
   ok('[darkpanels] D.guide.darkPanels is gone; the panel\'s Dark panels\' light defaults to Aurora (the guide as before)', gone.gone && gone.def === 'on', gone);
   const d1 = await dpRead();
   ok('[darkpanels] in dark mode the guide\'s panel and teleprompter show Aurora, and the tour end\'s panel None', d1.dock === 'sk-aurora' && d1.tele === 'sk-aurora' && /gradient/.test(d1.glow) && /gradient/.test(d1.dockLight) && d1.other.cls === 'ts-panel--light-none' && d1.other.before === 'none', d1);
-  const optClick = async v => { await R('ui.tab="app";ui.level=1;ui.op={"ap:mat":true};renderEditor();""'); await W(250); await tap(`#ed [data-set="@D.app.materials.glass.aurora"][data-v="${v === 'none' ? 'off' : 'on'}"]`) };
+  const optClick = async v => { await R('ui.tab="app";ui.level=1;ui.stylesPane="style";ui.stylesTab="";ui.op={"n:1.2":true,"ap:mat":true};renderEditor();""'); await W(250); await tap(`#ed [data-set="@D.app.materials.glass.aurora"][data-v="${v === 'none' ? 'off' : 'on'}"]`) };
   await optClick('none'); const d2 = await dpRead();
   await optClick('aurora'); const d3 = await dpRead();
   ok('[darkpanels] a real click on 1.2\'s Dark panels\' light = None changes the guide\'s panels only (the panel alone, the old Ink glass); Aurora puts them back; the tour end stays None',
@@ -224,9 +227,9 @@ function literals(text) {
       if (vis) break; await tq(`#ed details[data-fo="${fo}"] > summary`); n++ }
     const vis = await Rq(`(function(){var r=[].filter.call(ed.querySelectorAll(".row label"),function(l){return l.textContent.indexOf(${JSON.stringify(label)})>=0&&l.checkVisibility()&&l.getBoundingClientRect().height>0})[0];return r?"1":""})()`);
     await q.close(); return vis ? n : -1 };
-  const cFocus = await clicks('app', 'Focus ring', ['ap:look']), cPanel = await clicks('app', 'Dark panels\' light', ['ap:comp', 'ap:c:panel']);
+  const cFocus = await clicks('app', 'Focus ring', ['n:1.5', 'pol:access']), cPanel = await clicks('app', 'Dark panels\' light', ['n:1.2', 'ap:mat', 'ap:comp', 'ap:c:panel']);
   console.log('CLICKS Focus ring ' + cFocus + ', Dark panels\' light ' + cPanel);
-  ok('[clicks] from a fresh tab: Focus ring in 2 clicks (App, Depth and motion), Dark panels\' light in 3 (App, Components, Panel)', cFocus === 2 && cPanel === 3, { cFocus, cPanel });
+  ok('[clicks] from a fresh tab: Focus ring in 3 clicks (App, Effects, Accessibility and motion: V7d3 moved it to 1.5), Dark panels\' light within 4 (App, 1.2, then its material or the Panel component: V7d3)', cFocus === 3 && cPanel > 0 && cPanel <= 4, { cFocus, cPanel });
 
   await R(reset);
   ok('no page errors', errs.length === 0, errs.slice(0, 5));

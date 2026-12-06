@@ -370,7 +370,7 @@ function azuPlace(m,ty,el,stay){var fb=freeHeight(),pr=ph.getBoundingClientRect(
   /* then the sit on the told block's top edge (mascot/peek.js: a free point of the edge), before the left edge's change of side */
   var y1=stay?cur:Math.max(70,Math.min(lo,ty-27)),covered=azuOver(m,y,wordBoxes(el)).length,ed=covered?azuEdgeTry(m,y1,70,lo,el,["right"]):null,key="step:"+G.i;
   if(!ed&&covered&&el&&G.on){if(G.azSit&&G.azSit.hold&&G.azSit.key===key)return cur;if(!G.azSitNo||G.azSitNo!==key){if(azPeek(el,{hold:true,key:key}))return cur;G.azSitNo=key}}
-  if(G.azSit&&G.azSit.hold)azSitEnd(false);
+  if(G.azSit&&G.azSit.hold&&!G.azSit.forced)azSitEnd(false);
   if(!ed&&covered)ed=azuEdgeTry(m,y1,70,lo,el,["left"]);
   if(ed){azuEdgeSet(m,ed,el);if(Math.abs(cur-ed.y)>2)azuTopTo(m,ed.y);return ed.y}
   if(m.dataset.azPlace)azuEdgeSet(m,null,el);

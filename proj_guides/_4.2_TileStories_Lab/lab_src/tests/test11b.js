@@ -96,14 +96,14 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   // call 25 G16-G17: under Reduced the ring holds at the cue tint (no longer the halo ring's 30 %)
   const ringTok = await R('(function(){var e=document.createElement("div");e.style.boxShadow="0 0 0 var(--ts-chosen-border) color-mix(in srgb,var(--ts-accent) calc(var(--ts-tint-cue) * 1%),transparent)";ph.appendChild(e);var v=getComputedStyle(e).boxShadow;e.remove();return v})()');
   const c1 = await cue();
-  const redOk = c1.tip.tipAnim === 'hintfade' && c1.tip.ring === 'none' && c1.tip.ringShadow === ringTok && c1.glow.anim === 'none' && c1.glow.bg === wash && c1.glow.hold >= 2000 && c1.sweep.skipBa === 0 && c1.sweep.skipStrip === 0;
+  const redOk = /^(hintfade|tsFade)$/.test(c1.tip.tipAnim) && c1.tip.ring === 'none' && c1.tip.ringShadow === ringTok && c1.glow.anim === 'none' && c1.glow.bg === wash && c1.glow.hold >= 2000 && c1.sweep.skipBa === 0 && c1.sweep.skipStrip === 0;
   ok('[cues] ...under Reduce Motion (a real click): the tip only fades, the ring holds still at the cue tint while the tip shows (call 25 G17), the glow stands as the ring tint for its 2 s, the sweep and the slide do not play', redOk,
     { tip: c1.tip.tipAnim, ring: c1.tip.ring, shadow: c1.tip.ringShadow, ringTok, glow: [c1.glow.anim, c1.glow.bg, wash, c1.glow.hold], skip: [c1.sweep.skipBa, c1.sweep.skipStrip] });
   // the states' loops: none run under Reduced, nor under Calm (the theme's motion level, a real click on its App row)
   const loops = async () => { await tryState('loading', 'scan', 900); const n = await R('[].filter.call(ph.querySelector(".stv").getAnimations({subtree:true}),function(a){return a.playState==="running"}).length'); await R('stateHide();""'); return n };
   const nRed = await loops(); await bar(p, 'motion', 'phone'); const nOn = await loops();
-  await R('ui.tab="app";ui.level=9;ui.op={"n:1.2":true,"ap:look":true};renderEditor();""'); await tap('#ed [data-set="@D.app.theme.motion"][data-v="calm"]'); const nCalm = await loops();
-  await R('ui.tab="app";ui.level=9;ui.op={"n:1.2":true,"ap:look":true};renderEditor();""'); await tap('#ed [data-set="@D.app.theme.motion"][data-v="follow"]');
+  await R('ui.tab="app";ui.level=1;ui.stylesPane="effects";ui.stylesTab="";ui.op={"n:1.5":true,"pol:access":true,"n:1.2":true,"n:1.2.5":true,"ap:motion":true};renderEditor();""'); await tap('#ed [data-set="@D.app.theme.motion"][data-v="calm"]'); const nCalm = await loops();
+  await R('ui.tab="app";ui.level=1;ui.stylesPane="effects";ui.stylesTab="";ui.op={"n:1.5":true,"pol:access":true,"n:1.2":true,"n:1.2.5":true,"ap:motion":true};renderEditor();""'); await tap('#ed [data-set="@D.app.theme.motion"][data-v="follow"]');
   ok('[cues] ...the AR scan\'s loops (the line, the points) run with motion and stop under Reduced and under Calm', nOn > 0 && nRed === 0 && nCalm === 0, { on: nOn, reduced: nRed, calm: nCalm });
 
   // ---------- [terms] ----------
@@ -141,10 +141,8 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   const eyeS = parseFloat(await tok('font-size', '--ts-size-eyebrow'));
   if (!lens || !lens.row || lens.chips < 4 || lens.lbl !== eyeS || lens.min < 13) panBad.push('see it as ' + JSON.stringify(lens) + ' eyebrow ' + eyeS);
   await bar(p, 'text', 'm');
-  await R('ui.tab="app";ui.level=9;ui.op={"n:1.3":true,"n:onb":true,"s8onb":true};renderEditor();""'); await tap('#ed [data-onbtry]'); await W(400);
-  const who = await J('(function(){var o=ph.querySelector(".onb");if(!o)return"null";return JSON.stringify({opts:o.querySelectorAll(".ts-choice__opt[data-onb] .ts-choice__icon svg.ts-icon").length,skip:!!o.querySelector(".ts-btn--text[data-onb=skip]"),title:getComputedStyle(o.querySelector(".onb-t")).fontSize,bg:getComputedStyle(o).backgroundColor})})()');
-  if (!who || who.opts !== 2 || !who.skip || who.title !== await tok('font-size', '--ts-size-title') || who.bg !== await tok('background-color', '--ts-sheet-open')) panBad.push("who's exploring " + JSON.stringify(who));
-  await p.locator('#ph .onb [data-onb="fun"]').click(); await W(400);
+  /* V7g1: the old "Who's exploring" screen (its two icons, Skip, title and ground) went with L3g's entry: the audience is picked on "A tua visita", whose looks test9l / test15q own; here the audience is set as the test sets Expert below */
+  await R('closeOverlays();setProfile("audience","fun");""'); await W(400);
   /* a tap on Fun changes no design (call 37 a: the audience changes only content): no ornament, the opener's eyebrow and the phone's
      classes as Expert's */
   const eyeOf = async () => { await R('goScreen("main",{stop:"full"});renderAll(false);""'); await W(300); return J('(function(){var e=scr.querySelector(".ts-opener__eyebrow");return JSON.stringify({aud:audienceNow(),orn:ph.dataset.orn||"",cls:ph.className,bg:e?getComputedStyle(e,"::before").backgroundImage+" | "+getComputedStyle(e,"::before").backgroundColor:null})})()') };
@@ -158,19 +156,21 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
     panBad.length === 0, panBad.slice(0, 5));
 
   // ---------- [assets] ----------
-  await R('closeOverlays();goScreen("main",{stop:"half"});ui.tab="card";ui.level=0;ui.op={};renderAll(false);""'); await W(300);
+  await R('closeOverlays();goScreen("main",{stop:"half"});ui.tab="card";ui.level=0;ui.op={};ui.stylesPane="style";ui.stylesTab="";renderAll(false);""'); await W(300);
   let clicks = 0; const click = async sel => { await tap(sel); clicks++ };
   await click('.utabs [data-tab="app"]');
   await click('#ed [data-fo="n:1.2"] > summary');
+  await click('#ed [data-fo="n:1.2.3"] > summary');
   await click('#ed [data-fo="ap:fonts"] > summary'); const cF = clicks;
   const aa = await J('JSON.stringify([].map.call(ed.querySelectorAll("[data-aa]"),function(e){return[e.dataset.aa,getComputedStyle(e).fontFamily]}))');
-  const want = { premium: await R('THEME_FONTS[appFaceOf("premium")].css.split(",")[0]'), playful: await R('THEME_FONTS[appFaceOf("playful")].css.split(",")[0]'), body: await R('THEME_FONTS[D.theme.type.bodyFont].css.split(",")[0]') };
+  const want = { glass: await R('THEME_FONTS[appFaceOf("glass")].css.split(",")[0]'), balloons: await R('THEME_FONTS[appFaceOf("balloons")].css.split(",")[0]'), body: await R('THEME_FONTS[D.theme.type.bodyFont].css.split(",")[0]') };
   const aaBad = aa.filter(([k, f]) => { const [l, , r] = k.split('|'); const q = x => String(x).replace(/["']/g, '').trim(); return q(f.split(',')[0]) !== q(r === 'body' ? want.body : want[l]) });
   const faces = await R('ed.querySelectorAll(\'[data-fo="ap:fonts"] [data-face]\').length'), nodeF = await R('var f=ed.querySelector(\'[data-fo="ap:fonts"]\'),n=f&&f.parentElement.closest(\'[data-fo^="n:"]\');n?n.dataset.fo:""');
   const ref = await R('!!ed.querySelector(\'[data-fo="ap:fonts"] [data-gonode^="2.4"]\')');
-  await R('ui.tab="card";ui.level=0;ui.op={};renderAll(false);""'); await W(200); clicks = 0;
+  await R('ui.tab="card";ui.level=0;ui.op={};ui.stylesPane="style";ui.stylesTab="";renderAll(false);""'); await W(200); clicks = 0;
   await click('.utabs [data-tab="app"]');
   await click('#ed [data-fo="n:1.2"] > summary');
+  await click('#ed [data-fo="n:1.2.3"] > summary');
   await click('#ed [data-fo="ap:icons"] > summary'); const cI = clicks;
   const icons = await J('JSON.stringify([].map.call(ed.querySelectorAll(".apicon[data-icon]"),function(e){var s=e.querySelector("svg.ts-icon");var t=document.createElement("span");t.innerHTML=UI_ICONS[e.dataset.icon]?uiIcon(e.dataset.icon):"";var w=t.firstChild;return[e.dataset.icon,!!s&&!!w&&s.outerHTML===w.outerHTML&&s.getBoundingClientRect().width>0,e.textContent]}))');
   const ROUND = ['list', 'frame', 'people', 'compass', 'expert', 'check', 'close', 'cloud', 'sliders'];
@@ -178,10 +178,10 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   const RF = ['card/states.js', 'card/hints.js', 'card/terms.js', 'phone/settings.js', 'audiences/audiences.js', 'audiences/lenses.js', 'screen/explore.js'];
   const inline = RF.filter(f => /<svg/.test(fs.readFileSync(path.join(SRC, f), 'utf8')));
   const todo = /Fonts and UI icons/.test(fs.readFileSync(path.join(SRC, 'editor/tree.js'), 'utf8'));
-  ok(`[assets] App › 1.2 Fonts (${cF} clicks from a fresh tab): the ${faces} faces with their roles and Unity keys, the display face per look, the marker labels a reference to 2.4; each Aa sample in its look's font token (display: Premium ${want.premium}, Playful ${want.playful}; body ${want.body})`,
-    aa.length === 8 && aaBad.length === 0 && faces >= 5 && cF <= 3 && nodeF === 'n:1.2' && ref, { aaBad, cF, faces, nodeF, ref });
+  ok(`[assets] App › 1.2 Fonts (${cF} clicks from a fresh tab): the ${faces} faces with their roles and Unity keys, the display face per look, the marker labels a reference to 2.4; each Aa sample in its look's font token (display: Premium ${want.glass}, Playful ${want.balloons}; body ${want.body})`,
+    aa.length === 8 && aaBad.length === 0 && faces >= 5 && cF <= 4 && nodeF === 'n:1.2.3' && ref, { aaBad, cF, faces, nodeF, ref });
   ok(`[assets] App › 1.2 UI icons (${cI} clicks): every icon of UI_ICONS (${icons.length}) drawn by uiIcon() with its name, this round's icons among them; no inline <svg> icon in this round's files; 1.2's TODO line gone`,
-    icons.length >= 25 && iconBad.length === 0 && cI <= 3 && inline.length === 0 && !todo, { iconBad: iconBad.slice(0, 5), cI, inline, todo });
+    icons.length >= 25 && iconBad.length === 0 && cI <= 4 && inline.length === 0 && !todo, { iconBad: iconBad.slice(0, 5), cI, inline, todo });
 
   ok('no page error', errs.length === 0, errs.slice(0, 3));
   console.log('TIME ' + Math.round((Date.now() - T0) / 1000) + ' s');

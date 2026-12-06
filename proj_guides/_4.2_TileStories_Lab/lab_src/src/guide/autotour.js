@@ -106,8 +106,8 @@ on("lang.packs",function(R){var NEVER=/(?!)/;
   R.add("at.numw",AT_NUMW,{},"numbers in words");R.add("at.ref",AT_REF,NEVER,"a year after before or after");
   R.add("at.this",{en:[],pt:[[/\b([Dd])e este\b/g,"$1este"],[/\bem este\b/g,"neste"],[/\bEm este\b/g,"Neste"]]},[],"a preposition joined to this");
   R.add("at.decadeYear",{en:false,pt:true},false,"a decade read by its year");R.add("at.linkWords",{en:"",pt:" deste neste"},"","the link words' joined forms")});
-/* a tour's seconds at a voice's speed: each line by the one estimator (services/voice.js lineSecs: its rendered words, else 170 a minute) */
-function atSecs(texts,speed){return texts.reduce(function(a,t){return a+lineSecs(t||" ",speed||1)},0)}
+/* a tour's seconds at a voice's speed, the lines in language lang (the text's own, never the visitor's: one length in every language): each line by the one estimator (services/voice.js lineSecs: its rendered words, else 170 a minute) */
+function atSecs(texts,speed,lang){return texts.reduce(function(a,t){return a+lineSecs(t||" ",speed||1,lang)},0)}
 function atMins(secs){return Math.max(1,Math.ceil(secs/60-.15))}
 /* a story row's words, in one language: a paragraph, a heading, a before and after, or what it shows (its short title, its text, a caption) */
 function atRowSays(r,lang){var x=function(o){var t=wordIn(o,lang);return typeof plainTerms==="function"?plainTerms(t):t};
@@ -358,8 +358,8 @@ function tourFromCard(card,story,lang,o){
   for(var ti=0;ti<tls.length&&!tl;ti++){var tx=tls[(seed+atIntroSalt("teaser")+ti)%tls.length];if(!cover.length||atWords(head+" "+tlx(tx.text,10))<=o.teaserCap)tl=tx}
   if(!tl)tl=tls[(seed+atIntroSalt("teaser"))%Math.max(1,tls.length)]||{key:null,i:-1,text:wordIn(atTxDef("at_in_teaser_1")||{en:"{time}: {0}.",pt:"{time}: {0}."},lang)};
   var tease=function(n){if(!cover.length)return head;return head+" "+tlx(tl.text,n)};
-  var rest=steps.slice(1).map(function(s){return s.text}),mins=o.mins||atMins(atSecs([tease(2)].concat(rest),o.speed));
-  for(var it=0;it<3&&!o.mins;it++){var m2=atMins(atSecs([tease(mins)].concat(rest),o.speed));if(m2===mins)break;mins=m2}
+  var rest=steps.slice(1).map(function(s){return s.text}),mins=o.mins||atMins(atSecs([tease(2)].concat(rest),o.speed,lang));
+  for(var it=0;it<3&&!o.mins;it++){var m2=atMins(atSecs([tease(mins)].concat(rest),o.speed,lang));if(m2===mins)break;mins=m2}
   teaser.text=tease(mins);teaser.at={key:"a0",block:null,kind:"header",rule:"teaser",lk:null,body:teaser.text,gen:true,hook:hookSrc,mins:mins,tk:tl.key,ti:tl.i};
   steps.skipped=skipped;steps.said=dup;return steps}
 
