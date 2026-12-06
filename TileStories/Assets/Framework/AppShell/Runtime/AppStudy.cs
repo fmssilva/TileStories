@@ -16,7 +16,7 @@ namespace TileStories.AppShell
             AppMetrics.Session = new StudySession(() => DeviceStateStore.Current, () => DeviceStateStore.Root, AppMetricEvents.Build(),
                 AppVersion.Version, AppVersion.Build())
             {
-                Look = () => ThemeController.Style + " · " + ThemeController.Mode,
+                Look = () => ThemeController.Theme + " · " + ThemeController.Mode,
                 Profile = () => AppProfileHost.Service.Resolved.Options,
                 Language = () => AppProfileHost.Service.Language.Lang,
                 StudyMode = () => AppConsent.StudyOn,

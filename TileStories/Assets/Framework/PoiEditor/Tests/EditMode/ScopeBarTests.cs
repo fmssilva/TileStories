@@ -45,7 +45,7 @@ namespace TileStories.Editor.Tests
         public void SetUp()
         {
             (_fill, _settings) = (ScopeBarPrefs.Fill, ScopeBarPrefs.Settings);
-            (_style, _mode, _text, _motion, _cut) = (ThemeController.Style, ThemeController.Mode, ThemeController.Text, ThemeController.Motion, ThemeController.ReduceCut);
+            (_style, _mode, _text, _motion, _cut) = (ThemeController.Theme, ThemeController.Mode, ThemeController.Text, ThemeController.Motion, ThemeController.ReduceCut);
             ScopeBarPrefs.Fill = ScopeBarPrefs.FillEveryone;
             ScopeBarPrefs.Settings = ScopeBarPrefs.SettingsMove;
             ResetTheBar();
@@ -67,7 +67,7 @@ namespace TileStories.Editor.Tests
             ResetTheBar();
             (ScopeBarPrefs.Fill, ScopeBarPrefs.Settings) = (_fill, _settings);
             AppProfileHost.Service.Forget();
-            ThemeController.SetStyle(_style);
+            ThemeController.SetTheme(_style);
             ThemeController.SetMode(_mode);
             ThemeController.SetText(_text);
             ThemeController.SetMotion(_motion, _cut);
@@ -195,7 +195,7 @@ namespace TileStories.Editor.Tests
                         yield return Click("mode|" + mode);
                         yield return Click("language|" + lang);
                         var at = PartHost.Scope;
-                        Assert.AreEqual((style, mode, lang), (at.Style, at.Mode, at.Lang), "the three clicks are the window's scope");
+                        Assert.AreEqual((style, mode, lang), (at.Theme, at.Mode, at.Lang), "the three clicks are the window's scope");
                         CollectionAssert.AreEqual(new[] { style }, OnOf("style"));
                         CollectionAssert.AreEqual(new[] { mode }, OnOf("mode"));
                         CollectionAssert.AreEqual(new[] { lang }, OnOf("language"));
@@ -240,7 +240,7 @@ namespace TileStories.Editor.Tests
             yield return Click("fill|" + ScopeBarPrefs.FillOne);
             Assert.AreEqual(ScopeBarPrefs.FillOne, ScopeBarPrefs.Fill, "the click is the Editor's preference");
             CollectionAssert.AreEqual(new[] { ScopeBarPrefs.FillOne }, OnOf("fill"));
-            string pickA = knobA.Options.First(o => o != knobA.OwnByStyle[PartHost.Scope.Style]);
+            string pickA = knobA.Options.First(o => o != knobA.OwnByStyle[PartHost.Scope.Theme]);
             Pick(first.Id, pickA);
             yield return Repaint();
             Assert.AreEqual(1, Cells(knobA.Key).cells.Count(c => c.value != ""), "Only this option: the bar's cell alone");
@@ -248,14 +248,14 @@ namespace TileStories.Editor.Tests
 
             yield return Click("fill|" + ScopeBarPrefs.FillEveryone);
             Assert.AreEqual(ScopeBarPrefs.FillEveryone, ScopeBarPrefs.Fill);
-            Pick(second.Id, knobB.Options.First(o => o != knobB.OwnByStyle[PartHost.Scope.Style]));
+            Pick(second.Id, knobB.Options.First(o => o != knobB.OwnByStyle[PartHost.Scope.Theme]));
             yield return Repaint();
             Assert.AreEqual(4, Cells(knobB.Key).cells.Count(c => c.value != ""), "For everyone: the pick fills the field's empty cells");
             Assert.AreEqual("(!) 3 empty", _bar["n-empty"].Name, "the count did not rise");
 
             // - For everyone never touches a cell that holds a value
             yield return Click("style|" + Table.Styles.Last());
-            string other = knobA.Options.First(o => o != pickA && o != knobA.OwnByStyle[PartHost.Scope.Style]);
+            string other = knobA.Options.First(o => o != pickA && o != knobA.OwnByStyle[PartHost.Scope.Theme]);
             Pick(first.Id, other);
             yield return Repaint();
             var cells = Cells(knobA.Key).cells;
@@ -271,7 +271,7 @@ namespace TileStories.Editor.Tests
             var row = Node("1.2.1").RowsOf("ap:look").First(r => r.HasCell);
             var knob = DesignRows.KnobOf(row);
             var at = PartHost.Scope;
-            string own = knob.OwnByStyle[at.Style];
+            string own = knob.OwnByStyle[at.Theme];
             Assert.AreEqual(EditorRowDrawers.StyleOwnKey, _rows.Single(d => d.Id == row.Id).Value, "an empty cell shows the style's own, the first choice");
             Assert.AreEqual(row.Name, _rows.Single(d => d.Id == row.Id).Label, "its label is the index's name");
             Assert.IsFalse(_varies.ContainsKey(row.Id), "a field with no cell does not vary");
@@ -327,7 +327,7 @@ namespace TileStories.Editor.Tests
 
             yield return Click("empty|2");
             var target = empties[2].Options;
-            Assert.AreEqual((target.Style, target.Mode), (PartHost.Scope.Style, PartHost.Scope.Mode), "the bar is on the cell's options");
+            Assert.AreEqual((target.Theme, target.Mode), (PartHost.Scope.Theme, PartHost.Scope.Mode), "the bar is on the cell's options");
             Assert.AreEqual("app", (string)typeof(POIEditorToolWindow).GetField("_selectedTab", Instance).GetValue(_window.Editor), "the row's tab is shown");
             Assert.IsTrue(EditorPartContext.IsOpen("ap:look", null), "and its part is open");
             Assert.IsFalse(_bar.ContainsKey("empty|0"), "the list closed");
@@ -347,8 +347,8 @@ namespace TileStories.Editor.Tests
             var r = service.Resolved.Options;
             return " [shared state: session " + (AppMetrics.Session == null ? "null" : "adaptation " + AppMetrics.Session.Adaptation)
                 + "; same service " + ReferenceEquals(service, AppProfile.Service) + "; heard " + ReferenceEquals(S("_heard"), service)
-                + "; profile " + service.Profile.style + "/" + service.Profile.mode + "/" + service.Profile.audience
-                + "; resolved " + r.Style + "/" + r.Mode + "/" + r.Audience + "; scope " + PartHost.Scope
+                + "; profile " + service.Profile.theme + "/" + service.Profile.mode + "/" + service.Profile.audience
+                + "; resolved " + r.Theme + "/" + r.Mode + "/" + r.Audience + "; scope " + PartHost.Scope
                 + "; appMoved " + S("_appMoved") + "; appSeen " + S("_appSeen") + "; applying " + S("_applying") + "; holding " + ScopeBar.Holding
                 + "; settings " + ScopeBarPrefs.Settings + "; modes " + string.Join(",", PartHost.Dimensions.Options(ScopeDimension.Mode))
                 + "; store " + DeviceStateStore.Current?.GetHashCode() + "; editors " + Resources.FindObjectsOfTypeAll<POIEditorToolWindow>().Length + "]";
@@ -366,8 +366,8 @@ namespace TileStories.Editor.Tests
             // - a bar pick previews in the app, as the bar's
             yield return Click("style|playful");
             yield return Click("audience|fun");
-            Assert.AreEqual(("playful", "fun"), (service.Profile.style, service.Profile.audience), "the app's profile took the bar's picks" + SharedState(service));
-            Assert.AreEqual("playful", ThemeController.Style, "and shows them");
+            Assert.AreEqual(("playful", "fun"), (service.Profile.theme, service.Profile.audience), "the app's profile took the bar's picks" + SharedState(service));
+            Assert.AreEqual("playful", ThemeController.Theme, "and shows them");
 
             // - Moves the bar (the default): a pick in the app's Settings moves the bar
             service.Set(ProfileService.Mode, "dark", ProfileService.SettingsSource);

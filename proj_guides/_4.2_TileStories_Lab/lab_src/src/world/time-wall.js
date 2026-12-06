@@ -14,6 +14,8 @@
    - the When rows: 3.3.1 a place's Lost (beside Built, editor/world-rows.js), a use's When (its cue's row), a block's and a story row's
      When (beside Shown and Topics: the data only, the card reads it later), a record's Depicts (Library › All media).
    Unity: MarkerPresenter's time layer (over the LOD's show and hide) reading PlaceTimeRule; EffectCue Time and date reading TimeTag.Fits. */
+/* Time's patches' own values in the world container (round V9L2): Places › 3.1.4 The wall's time › In the world; empty = the container's */
+D.wall.time.patches={world:worldCell("patch")};
 ["tm_grow","tm_lost","tm_lost_tag","tm_lost_short"].forEach(function(k){scopeDeclare("D.words.tx."+k,"words")});
 /* Marker Config › Markers: the wall's one mode before a place was built, and the Lost look (a mode for the wall, never per place) */
 /* (80 → 100 % · The wall and Time, B1's To 100 %: several long "· until 1755" names crowded the long wall's labels) tag: the year by a lost

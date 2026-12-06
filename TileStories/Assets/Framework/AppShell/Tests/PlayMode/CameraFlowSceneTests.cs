@@ -198,10 +198,10 @@ namespace TileStories.Tests
             // - round L3g: the language left the quick icons (the visit page asks it, the top chip changes it)
             Assert.IsNull(choose.QuickChip(AppShellActions.Language), "no language among the quick icons");
             yield return Tap(choose.Choice(OnboardingQuestions.Style).Query<Button>(className: "ts-choice__opt").ToList()[1]);
-            Assert.AreEqual("playful", service.Profile.style);
-            Assert.IsTrue(Host.Root.ClassListContains("ts-style-playful"), "the page restyles in the same frame");
+            Assert.AreEqual("playful", service.Profile.theme);
+            Assert.IsTrue(Host.Root.ClassListContains("ts-style-balloons"), "the page restyles in the same frame");
             service.Set(ProfileService.Text, "", ProfileService.SettingsSource);
-            service.Set(ProfileService.Style, "", ProfileService.SettingsSource);
+            service.Set(ProfileService.Theme, "", ProfileService.SettingsSource);
             service.Set(ProfileService.Mode, "", ProfileService.SettingsSource);
             service.Set(ProfileService.Lang, "", ProfileService.SettingsSource);
         }
@@ -311,7 +311,7 @@ namespace TileStories.Tests
                 AppLaunchHost.Ready();
                 yield return Frames();
                 var service = AppProfileHost.Service;
-                Assert.AreEqual(("expert", false), (service.Profile.audience, Host.Root.ClassListContains("ts-style-playful")), "precondition: an adult's defaults");
+                Assert.AreEqual(("expert", false), (service.Profile.audience, Host.Root.ClassListContains("ts-style-balloons")), "precondition: an adult's defaults");
                 var consent = Host.EntryPage as ConsentView;
                 Assert.IsNotNull(consent, "precondition: the consent's page");
                 yield return Tap(consent.ChildButton);
@@ -322,14 +322,14 @@ namespace TileStories.Tests
                 var choose = Host.EntryPage as ChooseView;
                 Assert.IsNotNull(choose, "the child's yes: the pages");
                 Assert.AreEqual("@look", AppFlowRule.PageNow(AppLaunchHost.State, new AppFlowConfig()).Question, "the look page first");
-                Assert.AreEqual(("playful", "fun"), (service.Profile.style, service.Profile.audience), "Playful and Fun, as the child's own picks");
-                Assert.IsTrue(Host.Root.ClassListContains("ts-style-playful"), "the look page shows in Playful");
+                Assert.AreEqual(("playful", "fun"), (service.Profile.theme, service.Profile.audience), "Playful and Fun, as the child's own picks");
+                Assert.IsTrue(Host.Root.ClassListContains("ts-style-balloons"), "the look page shows in Playful");
             }
             finally
             {
                 AppMetrics.Session = session;
                 var service = AppProfileHost.Service;
-                service.Set(ProfileService.Style, "", ProfileService.SettingsSource);
+                service.Set(ProfileService.Theme, "", ProfileService.SettingsSource);
                 service.Set(ProfileService.Audience, "", ProfileService.SettingsSource);
             }
         }

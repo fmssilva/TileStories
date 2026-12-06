@@ -1,0 +1,1999 @@
+{
+ "source": "TileStories Lab, src/services/fx-library.js (round V7e)",
+ "motion": [
+  {
+   "key": "rise",
+   "name": "Rise",
+   "family": "Enter",
+   "motionKind": "entrance",
+   "reduced": "0.2 s fade",
+   "keyframes": [
+    {
+     "at": 0,
+     "opacity": 0,
+     "x": 0,
+     "y": 1,
+     "scaleX": 1,
+     "scaleY": 1,
+     "rotateDeg": 0
+    },
+    {
+     "at": 1,
+     "opacity": 1,
+     "x": 0,
+     "y": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "rotateDeg": 0
+    }
+   ],
+   "durationToken": "--ts-duration-slow",
+   "easeToken": "--ts-ease",
+   "unit": "Distance",
+   "distanceToken": "--ts-space-3",
+   "tiltToken": "",
+   "staggerToken": "",
+   "atAnchor": false,
+   "alternates": false,
+   "loop": false,
+   "factor": 0,
+   "provisional": false,
+   "card": {
+    "type": "entrance",
+    "from": "below",
+    "dist": 12,
+    "durMs": 360,
+    "ease": "out"
+   }
+  },
+  {
+   "key": "pop",
+   "name": "Pop",
+   "family": "Enter",
+   "motionKind": "entrance",
+   "reduced": "0.2 s fade",
+   "keyframes": [
+    {
+     "at": 0,
+     "opacity": 0,
+     "x": 0,
+     "y": 0,
+     "scaleX": 0.92,
+     "scaleY": 0.92,
+     "rotateDeg": 0
+    },
+    {
+     "at": 1,
+     "opacity": 1,
+     "x": 0,
+     "y": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "rotateDeg": 0
+    }
+   ],
+   "durationToken": "--ts-duration-pop",
+   "easeToken": "--ts-ease-emphasis",
+   "unit": "Distance",
+   "distanceToken": "",
+   "tiltToken": "",
+   "staggerToken": "--ts-stagger",
+   "atAnchor": false,
+   "alternates": false,
+   "loop": false,
+   "factor": 0,
+   "provisional": false,
+   "card": {
+    "type": "entrance",
+    "from": "scale",
+    "dist": 0,
+    "durMs": 280,
+    "ease": "overshoot"
+   }
+  },
+  {
+   "key": "fade",
+   "name": "Fade",
+   "family": "Enter",
+   "motionKind": "entrance",
+   "reduced": "0.2 s fade",
+   "keyframes": [
+    {
+     "at": 0,
+     "opacity": 0,
+     "x": 0,
+     "y": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "rotateDeg": 0
+    },
+    {
+     "at": 1,
+     "opacity": 1,
+     "x": 0,
+     "y": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "rotateDeg": 0
+    }
+   ],
+   "durationToken": "--ts-duration",
+   "easeToken": "--ts-ease",
+   "unit": "Distance",
+   "distanceToken": "",
+   "tiltToken": "",
+   "staggerToken": "",
+   "atAnchor": false,
+   "alternates": false,
+   "loop": false,
+   "factor": 0,
+   "provisional": false,
+   "card": {
+    "type": "entrance",
+    "from": "none",
+    "dist": 0,
+    "durMs": 220,
+    "ease": "out"
+   }
+  },
+  {
+   "key": "grow",
+   "name": "Grow from its anchor",
+   "family": "Enter",
+   "motionKind": "entrance",
+   "reduced": "0.2 s fade",
+   "keyframes": [
+    {
+     "at": 0,
+     "opacity": 0,
+     "x": 0,
+     "y": 0,
+     "scaleX": 0.6,
+     "scaleY": 0.6,
+     "rotateDeg": 0
+    },
+    {
+     "at": 1,
+     "opacity": 1,
+     "x": 0,
+     "y": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "rotateDeg": 0
+    }
+   ],
+   "durationToken": "--ts-duration-slow",
+   "easeToken": "--ts-ease-emphasis",
+   "unit": "Distance",
+   "distanceToken": "",
+   "tiltToken": "",
+   "staggerToken": "",
+   "atAnchor": true,
+   "alternates": false,
+   "loop": false,
+   "factor": 0,
+   "provisional": false,
+   "card": null
+  },
+  {
+   "key": "reveal",
+   "name": "Reveal",
+   "family": "Enter",
+   "motionKind": "entrance",
+   "reduced": "0.2 s fade",
+   "keyframes": [
+    {
+     "at": 0,
+     "opacity": 0,
+     "x": 0,
+     "y": 1,
+     "scaleX": 1,
+     "scaleY": 1,
+     "rotateDeg": 0
+    },
+    {
+     "at": 1,
+     "opacity": 1,
+     "x": 0,
+     "y": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "rotateDeg": 0
+    }
+   ],
+   "durationToken": "--ts-duration-reveal",
+   "easeToken": "--ts-ease-emphasis-out",
+   "unit": "Element",
+   "distanceToken": "",
+   "tiltToken": "",
+   "staggerToken": "",
+   "atAnchor": false,
+   "alternates": false,
+   "loop": false,
+   "factor": 0,
+   "provisional": false,
+   "card": null
+  },
+  {
+   "key": "drop",
+   "name": "Drop in",
+   "family": "Enter",
+   "motionKind": "entrance",
+   "reduced": "0.2 s fade",
+   "keyframes": [
+    {
+     "at": 0,
+     "opacity": 0,
+     "x": 0,
+     "y": -1,
+     "scaleX": 1,
+     "scaleY": 1,
+     "rotateDeg": 0
+    },
+    {
+     "at": 1,
+     "opacity": 1,
+     "x": 0,
+     "y": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "rotateDeg": 0
+    }
+   ],
+   "durationToken": "--ts-duration-slower",
+   "easeToken": "--ts-ease-land",
+   "unit": "Distance",
+   "distanceToken": "--ts-space-6",
+   "tiltToken": "",
+   "staggerToken": "",
+   "atAnchor": false,
+   "alternates": false,
+   "loop": false,
+   "factor": 0,
+   "provisional": false,
+   "card": null
+  },
+  {
+   "key": "slide",
+   "name": "Slide from its edge",
+   "family": "Enter",
+   "motionKind": "entrance",
+   "reduced": "0.2 s fade",
+   "keyframes": [
+    {
+     "at": 0,
+     "opacity": 0,
+     "x": 0,
+     "y": -1,
+     "scaleX": 1,
+     "scaleY": 1,
+     "rotateDeg": 0
+    },
+    {
+     "at": 1,
+     "opacity": 1,
+     "x": 0,
+     "y": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "rotateDeg": 0
+    }
+   ],
+   "durationToken": "--ts-duration",
+   "easeToken": "--ts-ease",
+   "unit": "Distance",
+   "distanceToken": "--ts-space-3",
+   "tiltToken": "",
+   "staggerToken": "",
+   "atAnchor": false,
+   "alternates": false,
+   "loop": false,
+   "factor": 0,
+   "provisional": false,
+   "card": null
+  },
+  {
+   "key": "side",
+   "name": "Alternate sides",
+   "family": "Enter",
+   "motionKind": "entrance",
+   "reduced": "0.2 s fade",
+   "keyframes": [
+    {
+     "at": 0,
+     "opacity": 0,
+     "x": -1,
+     "y": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "rotateDeg": -1
+    },
+    {
+     "at": 1,
+     "opacity": 1,
+     "x": 0,
+     "y": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "rotateDeg": 0
+    }
+   ],
+   "durationToken": "--ts-duration-slow",
+   "easeToken": "--ts-ease-emphasis-out",
+   "unit": "Distance",
+   "distanceToken": "--ts-space-6",
+   "tiltToken": "--ts-tilt",
+   "staggerToken": "",
+   "atAnchor": false,
+   "alternates": true,
+   "loop": false,
+   "factor": 0,
+   "provisional": false,
+   "card": null
+  },
+  {
+   "key": "bounce_in",
+   "name": "Bounce in",
+   "family": "Enter",
+   "motionKind": "entrance",
+   "reduced": "0.2 s fade",
+   "keyframes": [
+    {
+     "at": 0,
+     "opacity": 0,
+     "x": 0,
+     "y": 0,
+     "scaleX": 0.6,
+     "scaleY": 0.6,
+     "rotateDeg": 0
+    },
+    {
+     "at": 0.25,
+     "opacity": 1,
+     "x": 0,
+     "y": 0,
+     "scaleX": 0.7,
+     "scaleY": 0.7,
+     "rotateDeg": 0
+    },
+    {
+     "at": 0.7,
+     "opacity": 1,
+     "x": 0,
+     "y": 0,
+     "scaleX": 1.07,
+     "scaleY": 1.07,
+     "rotateDeg": 0
+    },
+    {
+     "at": 1,
+     "opacity": 1,
+     "x": 0,
+     "y": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "rotateDeg": 0
+    }
+   ],
+   "durationToken": "--ts-duration-reveal",
+   "easeToken": "--ts-ease",
+   "unit": "Distance",
+   "distanceToken": "",
+   "tiltToken": "",
+   "staggerToken": "",
+   "atAnchor": false,
+   "alternates": false,
+   "loop": false,
+   "factor": 0,
+   "provisional": true,
+   "card": null
+  },
+  {
+   "key": "bounce_anchor",
+   "name": "Bounce from its anchor",
+   "family": "Enter",
+   "motionKind": "entrance",
+   "reduced": "0.2 s fade",
+   "keyframes": [
+    {
+     "at": 0,
+     "opacity": 0,
+     "x": 0,
+     "y": 0,
+     "scaleX": 0.6,
+     "scaleY": 0.6,
+     "rotateDeg": 0
+    },
+    {
+     "at": 0.25,
+     "opacity": 1,
+     "x": 0,
+     "y": 0,
+     "scaleX": 0.7,
+     "scaleY": 0.7,
+     "rotateDeg": 0
+    },
+    {
+     "at": 0.7,
+     "opacity": 1,
+     "x": 0,
+     "y": 0,
+     "scaleX": 1.07,
+     "scaleY": 1.07,
+     "rotateDeg": 0
+    },
+    {
+     "at": 1,
+     "opacity": 1,
+     "x": 0,
+     "y": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "rotateDeg": 0
+    }
+   ],
+   "durationToken": "--ts-duration-reveal",
+   "easeToken": "--ts-ease",
+   "unit": "Distance",
+   "distanceToken": "",
+   "tiltToken": "",
+   "staggerToken": "",
+   "atAnchor": true,
+   "alternates": false,
+   "loop": false,
+   "factor": 0,
+   "provisional": true,
+   "card": null
+  },
+  {
+   "key": "exit_fade",
+   "name": "Exit fade",
+   "family": "Exit",
+   "motionKind": "entrance",
+   "reduced": "0.2 s fade",
+   "keyframes": [
+    {
+     "at": 0,
+     "opacity": 1,
+     "x": 0,
+     "y": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "rotateDeg": 0
+    },
+    {
+     "at": 1,
+     "opacity": 0,
+     "x": 0,
+     "y": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "rotateDeg": 0
+    }
+   ],
+   "durationToken": "--ts-duration-exit",
+   "easeToken": "--ts-ease-exit",
+   "unit": "Distance",
+   "distanceToken": "",
+   "tiltToken": "",
+   "staggerToken": "",
+   "atAnchor": false,
+   "alternates": false,
+   "loop": false,
+   "factor": 0,
+   "provisional": false,
+   "card": null
+  },
+  {
+   "key": "shrink_away",
+   "name": "Shrink away",
+   "family": "Exit",
+   "motionKind": "entrance",
+   "reduced": "0.2 s fade",
+   "keyframes": [
+    {
+     "at": 0,
+     "opacity": 1,
+     "x": 0,
+     "y": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "rotateDeg": 0
+    },
+    {
+     "at": 1,
+     "opacity": 0,
+     "x": 0,
+     "y": 0,
+     "scaleX": 0.9,
+     "scaleY": 0.9,
+     "rotateDeg": 0
+    }
+   ],
+   "durationToken": "--ts-duration-exit",
+   "easeToken": "--ts-ease-exit",
+   "unit": "Distance",
+   "distanceToken": "",
+   "tiltToken": "",
+   "staggerToken": "",
+   "atAnchor": false,
+   "alternates": false,
+   "loop": false,
+   "factor": 0,
+   "provisional": true,
+   "card": null
+  },
+  {
+   "key": "dim_shrink",
+   "name": "Dim and shrink",
+   "family": "Press",
+   "motionKind": "feedback",
+   "reduced": "Still (the shade stays)",
+   "keyframes": [
+    {
+     "at": 0,
+     "opacity": 1,
+     "x": 0,
+     "y": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "rotateDeg": 0
+    },
+    {
+     "at": 0.3,
+     "opacity": 1,
+     "x": 0,
+     "y": 0,
+     "scaleX": 0.97,
+     "scaleY": 0.97,
+     "rotateDeg": 0
+    },
+    {
+     "at": 1,
+     "opacity": 1,
+     "x": 0,
+     "y": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "rotateDeg": 0
+    }
+   ],
+   "durationToken": "--ts-duration-release",
+   "easeToken": "--ts-ease",
+   "unit": "Distance",
+   "distanceToken": "",
+   "tiltToken": "",
+   "staggerToken": "",
+   "atAnchor": false,
+   "alternates": false,
+   "loop": false,
+   "factor": 0,
+   "provisional": true,
+   "card": null
+  },
+  {
+   "key": "lip_down",
+   "name": "Lip down",
+   "family": "Press",
+   "motionKind": "feedback",
+   "reduced": "Still (the shade stays)",
+   "keyframes": [
+    {
+     "at": 0,
+     "opacity": 1,
+     "x": 0,
+     "y": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "rotateDeg": 0
+    },
+    {
+     "at": 0.3,
+     "opacity": 1,
+     "x": 0,
+     "y": 1,
+     "scaleX": 1,
+     "scaleY": 1,
+     "rotateDeg": 0
+    },
+    {
+     "at": 1,
+     "opacity": 1,
+     "x": 0,
+     "y": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "rotateDeg": 0
+    }
+   ],
+   "durationToken": "--ts-duration-release",
+   "easeToken": "--ts-ease",
+   "unit": "Distance",
+   "distanceToken": "--ts-lip-m",
+   "tiltToken": "",
+   "staggerToken": "",
+   "atAnchor": false,
+   "alternates": false,
+   "loop": false,
+   "factor": 0,
+   "provisional": true,
+   "card": null
+  },
+  {
+   "key": "squash",
+   "name": "Squash",
+   "family": "Press",
+   "motionKind": "feedback",
+   "reduced": "Still (the shade stays)",
+   "keyframes": [
+    {
+     "at": 0,
+     "opacity": 1,
+     "x": 0,
+     "y": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "rotateDeg": 0
+    },
+    {
+     "at": 0.3,
+     "opacity": 1,
+     "x": 0,
+     "y": 0,
+     "scaleX": 1.04,
+     "scaleY": 0.94,
+     "rotateDeg": 0
+    },
+    {
+     "at": 1,
+     "opacity": 1,
+     "x": 0,
+     "y": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "rotateDeg": 0
+    }
+   ],
+   "durationToken": "--ts-duration-release",
+   "easeToken": "--ts-ease",
+   "unit": "Distance",
+   "distanceToken": "",
+   "tiltToken": "",
+   "staggerToken": "",
+   "atAnchor": false,
+   "alternates": false,
+   "loop": false,
+   "factor": 0,
+   "provisional": true,
+   "card": null
+  },
+  {
+   "key": "shine",
+   "name": "Shine",
+   "family": "Attention",
+   "motionKind": "cue",
+   "reduced": "Hold, then fade",
+   "keyframes": [
+    {
+     "at": 0,
+     "opacity": 1,
+     "x": 0,
+     "y": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "rotateDeg": 0
+    },
+    {
+     "at": 0.5,
+     "opacity": 1,
+     "x": 0,
+     "y": 0,
+     "scaleX": 1.03,
+     "scaleY": 1.03,
+     "rotateDeg": 0
+    },
+    {
+     "at": 1,
+     "opacity": 1,
+     "x": 0,
+     "y": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "rotateDeg": 0
+    }
+   ],
+   "durationToken": "--ts-duration-pulse",
+   "easeToken": "--ts-ease-in-out",
+   "unit": "Distance",
+   "distanceToken": "",
+   "tiltToken": "",
+   "staggerToken": "",
+   "atAnchor": false,
+   "alternates": false,
+   "loop": false,
+   "factor": 0,
+   "provisional": false,
+   "card": {
+    "type": "emphasis",
+    "durMs": 1800,
+    "style": "shine"
+   }
+  },
+  {
+   "key": "wiggle",
+   "name": "Wiggle",
+   "family": "Attention",
+   "motionKind": "cue",
+   "reduced": "Hold, then fade",
+   "keyframes": [
+    {
+     "at": 0,
+     "opacity": 1,
+     "x": 0,
+     "y": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "rotateDeg": 0
+    },
+    {
+     "at": 0.2,
+     "opacity": 1,
+     "x": 0,
+     "y": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "rotateDeg": 3
+    },
+    {
+     "at": 0.4,
+     "opacity": 1,
+     "x": 0,
+     "y": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "rotateDeg": -3
+    },
+    {
+     "at": 0.6,
+     "opacity": 1,
+     "x": 0,
+     "y": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "rotateDeg": 3
+    },
+    {
+     "at": 0.8,
+     "opacity": 1,
+     "x": 0,
+     "y": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "rotateDeg": -3
+    },
+    {
+     "at": 1,
+     "opacity": 1,
+     "x": 0,
+     "y": 0,
+     "scaleX": 1,
+     "scaleY": 1,
+     "rotateDeg": 0
+    }
+   ],
+   "durationToken": "--ts-duration-slower",
+   "easeToken": "--ts-ease-in-out",
+   "unit": "Distance",
+   "distanceToken": "",
+   "tiltToken": "",
+   "staggerToken": "",
+   "atAnchor": false,
+   "alternates": false,
+   "loop": false,
+   "factor": 0,
+   "provisional": true,
+   "card": null
+  },
+  {
+   "key": "zoom_preview",
+   "name": "Zoom from its preview",
+   "family": "Page",
+   "motionKind": "transition",
+   "reduced": "0.2 s fade",
+   "keyframes": [],
+   "durationToken": "--ts-duration-page-open",
+   "easeToken": "--ts-ease",
+   "unit": "Distance",
+   "distanceToken": "",
+   "tiltToken": "",
+   "staggerToken": "",
+   "atAnchor": false,
+   "alternates": false,
+   "loop": false,
+   "factor": 0,
+   "provisional": false,
+   "card": null
+  },
+  {
+   "key": "pop_page",
+   "name": "Pop page",
+   "family": "Page",
+   "motionKind": "transition",
+   "reduced": "0.2 s fade",
+   "keyframes": [],
+   "durationToken": "--ts-duration-page-open",
+   "easeToken": "--ts-ease",
+   "unit": "Distance",
+   "distanceToken": "",
+   "tiltToken": "",
+   "staggerToken": "",
+   "atAnchor": false,
+   "alternates": false,
+   "loop": false,
+   "factor": 0.03,
+   "provisional": true,
+   "card": null
+  },
+  {
+   "key": "slide_in",
+   "name": "Slide In",
+   "family": "Enter",
+   "motionKind": "entrance",
+   "reduced": "0.2 s fade",
+   "keyframes": [],
+   "durationToken": "",
+   "easeToken": "",
+   "unit": "Distance",
+   "distanceToken": "",
+   "tiltToken": "",
+   "staggerToken": "",
+   "atAnchor": false,
+   "alternates": false,
+   "loop": false,
+   "factor": 0,
+   "provisional": false,
+   "card": {
+    "type": "entrance",
+    "from": "left",
+    "dist": 40,
+    "durMs": 450,
+    "ease": "out"
+   }
+  },
+  {
+   "key": "tilt",
+   "name": "Tilt In",
+   "family": "Enter",
+   "motionKind": "entrance",
+   "reduced": "0.2 s fade",
+   "keyframes": [],
+   "durationToken": "",
+   "easeToken": "",
+   "unit": "Distance",
+   "distanceToken": "",
+   "tiltToken": "",
+   "staggerToken": "",
+   "atAnchor": false,
+   "alternates": false,
+   "loop": false,
+   "factor": 0,
+   "provisional": false,
+   "card": {
+    "type": "entrance",
+    "from": "below",
+    "dist": 24,
+    "durMs": 520,
+    "ease": "spring"
+   }
+  },
+  {
+   "key": "wipe",
+   "name": "Wipe",
+   "family": "Enter",
+   "motionKind": "entrance",
+   "reduced": "0.2 s fade",
+   "keyframes": [],
+   "durationToken": "",
+   "easeToken": "",
+   "unit": "Distance",
+   "distanceToken": "",
+   "tiltToken": "",
+   "staggerToken": "",
+   "atAnchor": false,
+   "alternates": false,
+   "loop": false,
+   "factor": 0,
+   "provisional": false,
+   "card": {
+    "type": "entrance",
+    "from": "wipe",
+    "dist": 0,
+    "durMs": 700,
+    "ease": "out"
+   }
+  },
+  {
+   "key": "words",
+   "name": "Build by Words",
+   "family": "Enter",
+   "motionKind": "entrance",
+   "reduced": "0.2 s fade",
+   "keyframes": [],
+   "durationToken": "",
+   "easeToken": "",
+   "unit": "Distance",
+   "distanceToken": "",
+   "tiltToken": "",
+   "staggerToken": "",
+   "atAnchor": false,
+   "alternates": false,
+   "loop": false,
+   "factor": 0,
+   "provisional": false,
+   "card": {
+    "type": "entrance",
+    "from": "below",
+    "dist": 10,
+    "durMs": 380,
+    "ease": "out"
+   }
+  },
+  {
+   "key": "letters",
+   "name": "Build by Letters",
+   "family": "Enter",
+   "motionKind": "entrance",
+   "reduced": "0.2 s fade",
+   "keyframes": [],
+   "durationToken": "",
+   "easeToken": "",
+   "unit": "Distance",
+   "distanceToken": "",
+   "tiltToken": "",
+   "staggerToken": "",
+   "atAnchor": false,
+   "alternates": false,
+   "loop": false,
+   "factor": 0,
+   "provisional": false,
+   "card": {
+    "type": "entrance",
+    "from": "below",
+    "dist": 8,
+    "durMs": 300,
+    "ease": "overshoot"
+   }
+  },
+  {
+   "key": "swipe",
+   "name": "Swipe",
+   "family": "Carousel",
+   "motionKind": "transition",
+   "reduced": "0.2 s fade",
+   "keyframes": [],
+   "durationToken": "--ts-duration-slow",
+   "easeToken": "--ts-ease",
+   "unit": "Distance",
+   "distanceToken": "",
+   "tiltToken": "",
+   "staggerToken": "",
+   "atAnchor": false,
+   "alternates": false,
+   "loop": false,
+   "factor": 0,
+   "provisional": false,
+   "card": {
+    "type": "transition",
+    "durMs": 450,
+    "ease": "out",
+    "style": "slide"
+   }
+  },
+  {
+   "key": "cube",
+   "name": "Cube",
+   "family": "Carousel",
+   "motionKind": "transition",
+   "reduced": "0.2 s fade",
+   "keyframes": [],
+   "durationToken": "",
+   "easeToken": "",
+   "unit": "Distance",
+   "distanceToken": "",
+   "tiltToken": "",
+   "staggerToken": "",
+   "atAnchor": false,
+   "alternates": false,
+   "loop": false,
+   "factor": 0,
+   "provisional": false,
+   "card": {
+    "type": "transition",
+    "durMs": 650,
+    "ease": "inout",
+    "style": "cube"
+   }
+  },
+  {
+   "key": "card_deck",
+   "name": "Card Deck",
+   "family": "Carousel",
+   "motionKind": "transition",
+   "reduced": "0.2 s fade",
+   "keyframes": [],
+   "durationToken": "--ts-duration-slow",
+   "easeToken": "--ts-ease",
+   "unit": "Distance",
+   "distanceToken": "",
+   "tiltToken": "",
+   "staggerToken": "",
+   "atAnchor": false,
+   "alternates": false,
+   "loop": false,
+   "factor": 0,
+   "provisional": false,
+   "card": {
+    "type": "transition",
+    "durMs": 600,
+    "ease": "out",
+    "style": "deck"
+   }
+  },
+  {
+   "key": "flip",
+   "name": "Flip",
+   "family": "Carousel",
+   "motionKind": "transition",
+   "reduced": "0.2 s fade",
+   "keyframes": [],
+   "durationToken": "",
+   "easeToken": "",
+   "unit": "Distance",
+   "distanceToken": "",
+   "tiltToken": "",
+   "staggerToken": "",
+   "atAnchor": false,
+   "alternates": false,
+   "loop": false,
+   "factor": 0,
+   "provisional": false,
+   "card": {
+    "type": "transition",
+    "durMs": 650,
+    "ease": "inout",
+    "style": "flip"
+   }
+  },
+  {
+   "key": "cross_fade",
+   "name": "Cross-fade",
+   "family": "Carousel",
+   "motionKind": "transition",
+   "reduced": "0.2 s fade",
+   "keyframes": [],
+   "durationToken": "--ts-duration",
+   "easeToken": "--ts-ease",
+   "unit": "Distance",
+   "distanceToken": "",
+   "tiltToken": "",
+   "staggerToken": "",
+   "atAnchor": false,
+   "alternates": false,
+   "loop": false,
+   "factor": 0,
+   "provisional": false,
+   "card": {
+    "type": "transition",
+    "durMs": 500,
+    "ease": "inout",
+    "style": "fade"
+   }
+  },
+  {
+   "key": "zoom_through",
+   "name": "Zoom Through",
+   "family": "Carousel",
+   "motionKind": "transition",
+   "reduced": "0.2 s fade",
+   "keyframes": [],
+   "durationToken": "",
+   "easeToken": "",
+   "unit": "Distance",
+   "distanceToken": "",
+   "tiltToken": "",
+   "staggerToken": "",
+   "atAnchor": false,
+   "alternates": false,
+   "loop": false,
+   "factor": 0,
+   "provisional": false,
+   "card": {
+    "type": "transition",
+    "durMs": 550,
+    "ease": "out",
+    "style": "zoom"
+   }
+  },
+  {
+   "key": "parallax",
+   "name": "Parallax",
+   "family": "Parallax",
+   "motionKind": "scroll effect",
+   "reduced": "Off",
+   "keyframes": [],
+   "durationToken": "",
+   "easeToken": "",
+   "unit": "Distance",
+   "distanceToken": "",
+   "tiltToken": "",
+   "staggerToken": "",
+   "atAnchor": false,
+   "alternates": false,
+   "loop": false,
+   "factor": 0.18,
+   "provisional": false,
+   "card": {
+    "type": "scroll",
+    "style": "parallax"
+   }
+  },
+  {
+   "key": "parallax_soft",
+   "name": "Parallax soft",
+   "family": "Parallax",
+   "motionKind": "scroll effect",
+   "reduced": "Off",
+   "keyframes": [],
+   "durationToken": "",
+   "easeToken": "",
+   "unit": "Distance",
+   "distanceToken": "",
+   "tiltToken": "",
+   "staggerToken": "",
+   "atAnchor": false,
+   "alternates": false,
+   "loop": false,
+   "factor": 0.1,
+   "provisional": true,
+   "card": {
+    "type": "scroll",
+    "style": "parallax"
+   }
+  },
+  {
+   "key": "zoom",
+   "name": "Zoom with the scroll",
+   "family": null,
+   "motionKind": "scroll effect",
+   "reduced": "Off",
+   "keyframes": [],
+   "durationToken": "",
+   "easeToken": "",
+   "unit": "Distance",
+   "distanceToken": "",
+   "tiltToken": "",
+   "staggerToken": "",
+   "atAnchor": false,
+   "alternates": false,
+   "loop": false,
+   "factor": 0.08,
+   "provisional": false,
+   "card": {
+    "type": "scroll",
+    "style": "zoom"
+   }
+  },
+  {
+   "key": "scalein",
+   "name": "Grow In",
+   "family": null,
+   "motionKind": "scroll effect",
+   "reduced": "Off",
+   "keyframes": [],
+   "durationToken": "",
+   "easeToken": "",
+   "unit": "Distance",
+   "distanceToken": "",
+   "tiltToken": "",
+   "staggerToken": "",
+   "atAnchor": false,
+   "alternates": false,
+   "loop": false,
+   "factor": 0.12,
+   "provisional": false,
+   "card": {
+    "type": "scroll",
+    "style": "scalein"
+   }
+  },
+  {
+   "key": "self_zoom",
+   "name": "Slow Zoom",
+   "family": null,
+   "motionKind": "ambient loop",
+   "reduced": "Off",
+   "keyframes": [],
+   "durationToken": "",
+   "easeToken": "",
+   "unit": "Distance",
+   "distanceToken": "",
+   "tiltToken": "",
+   "staggerToken": "",
+   "atAnchor": false,
+   "alternates": false,
+   "loop": true,
+   "factor": 0,
+   "provisional": false,
+   "card": {
+    "type": "self",
+    "durMs": 28000,
+    "style": "zoom"
+   }
+  },
+  {
+   "key": "self_pan",
+   "name": "Pan",
+   "family": null,
+   "motionKind": "ambient loop",
+   "reduced": "Off",
+   "keyframes": [],
+   "durationToken": "",
+   "easeToken": "",
+   "unit": "Distance",
+   "distanceToken": "",
+   "tiltToken": "",
+   "staggerToken": "",
+   "atAnchor": false,
+   "alternates": false,
+   "loop": true,
+   "factor": 0,
+   "provisional": false,
+   "card": {
+    "type": "self",
+    "durMs": 26000,
+    "style": "pan"
+   }
+  },
+  {
+   "key": "pulse",
+   "name": "Pulse",
+   "family": "Attention",
+   "motionKind": "ambient loop",
+   "reduced": "Off",
+   "keyframes": [],
+   "durationToken": "",
+   "easeToken": "",
+   "unit": "Distance",
+   "distanceToken": "",
+   "tiltToken": "",
+   "staggerToken": "",
+   "atAnchor": false,
+   "alternates": false,
+   "loop": true,
+   "factor": 0,
+   "provisional": false,
+   "card": {
+    "type": "emphasis",
+    "durMs": 1800,
+    "style": "pulse"
+   }
+  },
+  {
+   "key": "float",
+   "name": "Float",
+   "family": "Attention",
+   "motionKind": "ambient loop",
+   "reduced": "Off",
+   "keyframes": [],
+   "durationToken": "",
+   "easeToken": "",
+   "unit": "Distance",
+   "distanceToken": "",
+   "tiltToken": "",
+   "staggerToken": "",
+   "atAnchor": false,
+   "alternates": false,
+   "loop": true,
+   "factor": 0,
+   "provisional": false,
+   "card": {
+    "type": "emphasis",
+    "durMs": 2600,
+    "style": "float"
+   }
+  },
+  {
+   "key": "im_tile",
+   "name": "Azulejo Draws Itself",
+   "family": null,
+   "motionKind": "entrance",
+   "reduced": "0.2 s fade",
+   "keyframes": [],
+   "durationToken": "",
+   "easeToken": "",
+   "unit": "Distance",
+   "distanceToken": "",
+   "tiltToken": "",
+   "staggerToken": "",
+   "atAnchor": false,
+   "alternates": false,
+   "loop": false,
+   "factor": 0,
+   "provisional": false,
+   "card": {
+    "type": "imported"
+   }
+  },
+  {
+   "key": "im_ship",
+   "name": "Caravel Sails In",
+   "family": null,
+   "motionKind": "scroll effect",
+   "reduced": "Off",
+   "keyframes": [],
+   "durationToken": "",
+   "easeToken": "",
+   "unit": "Distance",
+   "distanceToken": "",
+   "tiltToken": "",
+   "staggerToken": "",
+   "atAnchor": false,
+   "alternates": false,
+   "loop": false,
+   "factor": 0,
+   "provisional": false,
+   "card": {
+    "type": "imported"
+   }
+  },
+  {
+   "key": "im_dust",
+   "name": "Gold Dust",
+   "family": null,
+   "motionKind": "ambient loop",
+   "reduced": "Off",
+   "keyframes": [],
+   "durationToken": "",
+   "easeToken": "",
+   "unit": "Distance",
+   "distanceToken": "",
+   "tiltToken": "",
+   "staggerToken": "",
+   "atAnchor": false,
+   "alternates": false,
+   "loop": true,
+   "factor": 0,
+   "provisional": false,
+   "card": {
+    "type": "imported"
+   }
+  },
+  {
+   "key": "im_door",
+   "name": "Palace Door Opens",
+   "family": null,
+   "motionKind": "transition",
+   "reduced": "0.2 s fade",
+   "keyframes": [],
+   "durationToken": "",
+   "easeToken": "",
+   "unit": "Distance",
+   "distanceToken": "",
+   "tiltToken": "",
+   "staggerToken": "",
+   "atAnchor": false,
+   "alternates": false,
+   "loop": false,
+   "factor": 0,
+   "provisional": false,
+   "card": {
+    "type": "imported"
+   }
+  }
+ ],
+ "sound": [
+  {
+   "key": "tick",
+   "name": "Tick",
+   "clip": "tick",
+   "file": "ui/tick.wav",
+   "volume": 1,
+   "provisional": false
+  },
+  {
+   "key": "pop",
+   "name": "Pop",
+   "clip": "pop",
+   "file": "ui/pop.wav",
+   "volume": 1,
+   "provisional": true
+  },
+  {
+   "key": "open",
+   "name": "Open",
+   "clip": "open",
+   "file": "ui/open.wav",
+   "volume": 1,
+   "provisional": false
+  },
+  {
+   "key": "boop",
+   "name": "Boop",
+   "clip": "boop",
+   "file": "ui/boop.wav",
+   "volume": 1,
+   "provisional": true
+  },
+  {
+   "key": "found",
+   "name": "Found",
+   "clip": "found",
+   "file": "ui/found.wav",
+   "volume": 1,
+   "provisional": false
+  },
+  {
+   "key": "reward",
+   "name": "Reward chime",
+   "clip": "reward",
+   "file": "ui/reward.wav",
+   "volume": 1,
+   "provisional": false
+  },
+  {
+   "key": "hmm",
+   "name": "Hmm (soft oops)",
+   "clip": "hmm",
+   "file": "ui/hmm.wav",
+   "volume": 1,
+   "provisional": false
+  },
+  {
+   "key": "page",
+   "name": "Page turn",
+   "clip": "page",
+   "file": "ui/page.wav",
+   "volume": 1,
+   "provisional": false
+  },
+  {
+   "key": "whoosh",
+   "name": "Whoosh",
+   "clip": "",
+   "file": "",
+   "volume": 1,
+   "provisional": false
+  },
+  {
+   "key": "chime",
+   "name": "Chime",
+   "clip": "",
+   "file": "",
+   "volume": 1,
+   "provisional": false
+  },
+  {
+   "key": "buzz",
+   "name": "Soft buzz",
+   "clip": "",
+   "file": "",
+   "volume": 1,
+   "provisional": false
+  },
+  {
+   "key": "stamp",
+   "name": "Stamp",
+   "clip": "",
+   "file": "",
+   "volume": 1,
+   "provisional": false
+  },
+  {
+   "key": "ping",
+   "name": "Ping",
+   "clip": "",
+   "file": "",
+   "volume": 1,
+   "provisional": false
+  },
+  {
+   "key": "knock",
+   "name": "Knock on the glass",
+   "clip": "",
+   "file": "",
+   "volume": 1,
+   "provisional": false
+  },
+  {
+   "key": "rumble",
+   "name": "Low rumble",
+   "clip": "",
+   "file": "",
+   "volume": 1,
+   "provisional": false
+  },
+  {
+   "key": "listen_up",
+   "name": "Mic opens (a rising note)",
+   "clip": "",
+   "file": "",
+   "volume": 1,
+   "provisional": false
+  },
+  {
+   "key": "listen_down",
+   "name": "Mic closes (a falling note)",
+   "clip": "",
+   "file": "",
+   "volume": 1,
+   "provisional": false
+  },
+  {
+   "key": "rise_tick",
+   "name": "Rise tick",
+   "clip": "",
+   "file": "",
+   "volume": 1,
+   "provisional": false
+  }
+ ],
+ "haptic": [
+  {
+   "key": "selection",
+   "name": "Selection tick",
+   "kind": "Selection",
+   "ms": [
+    8
+   ]
+  },
+  {
+   "key": "light",
+   "name": "Light",
+   "kind": "Light",
+   "ms": [
+    12
+   ]
+  },
+  {
+   "key": "medium",
+   "name": "Medium",
+   "kind": "Medium",
+   "ms": [
+    22
+   ]
+  },
+  {
+   "key": "heavy",
+   "name": "Heavy",
+   "kind": "Heavy",
+   "ms": [
+    40
+   ]
+  },
+  {
+   "key": "success",
+   "name": "Success",
+   "kind": "Success",
+   "ms": [
+    14,
+    60,
+    22
+   ]
+  },
+  {
+   "key": "reward",
+   "name": "Reward (success twice)",
+   "kind": "Reward",
+   "ms": [
+    14,
+    60,
+    22,
+    90,
+    14,
+    60,
+    22
+   ]
+  },
+  {
+   "key": "warning",
+   "name": "Warning",
+   "kind": "Warning",
+   "ms": [
+    30,
+    50,
+    30
+   ]
+  },
+  {
+   "key": "double",
+   "name": "Double knock",
+   "kind": "Double",
+   "ms": [
+    14,
+    90,
+    14
+   ]
+  },
+  {
+   "key": "rumble",
+   "name": "Rumble",
+   "kind": "Rumble",
+   "ms": [
+    36,
+    40,
+    24
+   ]
+  }
+ ],
+ "roles": [
+  {
+   "key": "enter_content",
+   "name": "Content enters",
+   "channel": "Motion",
+   "family": "Enter"
+  },
+  {
+   "key": "enter_panel",
+   "name": "A panel enters",
+   "channel": "Motion",
+   "family": "Enter"
+  },
+  {
+   "key": "enter_list",
+   "name": "A list enters",
+   "channel": "Motion",
+   "family": "Enter"
+  },
+  {
+   "key": "exit",
+   "name": "Something leaves",
+   "channel": "Motion",
+   "family": "Exit"
+  },
+  {
+   "key": "press",
+   "name": "A press",
+   "channel": "Motion",
+   "family": "Press"
+  },
+  {
+   "key": "attention",
+   "name": "Attention",
+   "channel": "Motion",
+   "family": "Attention"
+  },
+  {
+   "key": "page",
+   "name": "A page opens",
+   "channel": "Motion",
+   "family": "Page"
+  },
+  {
+   "key": "carousel_turn",
+   "name": "A carousel turns",
+   "channel": "Motion",
+   "family": "Carousel"
+  },
+  {
+   "key": "parallax",
+   "name": "Parallax",
+   "channel": "Motion",
+   "family": "Parallax"
+  },
+  {
+   "key": "tap_sound",
+   "name": "Tap sound",
+   "channel": "Sound",
+   "family": null
+  },
+  {
+   "key": "open_sound",
+   "name": "Open sound",
+   "channel": "Sound",
+   "family": null
+  },
+  {
+   "key": "success_sound",
+   "name": "Success sound",
+   "channel": "Sound",
+   "family": null
+  },
+  {
+   "key": "press_haptic",
+   "name": "Press haptic",
+   "channel": "Haptic",
+   "family": null
+  },
+  {
+   "key": "success_haptic",
+   "name": "Success haptic",
+   "channel": "Haptic",
+   "family": null
+  }
+ ],
+ "defaults": {
+  "glass": {
+   "enter_content": "rise",
+   "enter_panel": "grow",
+   "enter_list": "rise",
+   "exit": "exit_fade",
+   "press": "dim_shrink",
+   "attention": "shine",
+   "page": "zoom_preview",
+   "carousel_turn": "swipe",
+   "parallax": "parallax",
+   "tap_sound": "tick",
+   "open_sound": "open",
+   "success_sound": "found",
+   "press_haptic": "selection",
+   "success_haptic": "success"
+  },
+  "balloons": {
+   "enter_content": "bounce_in",
+   "enter_panel": "bounce_anchor",
+   "enter_list": "side",
+   "exit": "shrink_away",
+   "press": "lip_down",
+   "attention": "wiggle",
+   "page": "pop_page",
+   "carousel_turn": "card_deck",
+   "parallax": "parallax_soft",
+   "tap_sound": "pop",
+   "open_sound": "boop",
+   "success_sound": "reward",
+   "press_haptic": "light",
+   "success_haptic": "reward"
+  }
+ },
+ "templates": [
+  {
+   "key": "sheet",
+   "name": "Sheet page",
+   "zones": [
+    {
+     "key": "head",
+     "name": "Head",
+     "part": "topBar",
+     "on": true
+    },
+    {
+     "key": "hero",
+     "name": "Hero",
+     "part": "media",
+     "on": true
+    },
+    {
+     "key": "body",
+     "name": "Body",
+     "part": "content",
+     "on": true
+    },
+    {
+     "key": "foot",
+     "name": "Foot",
+     "part": "button",
+     "on": true
+    }
+   ],
+   "effects": {
+    "entry": "style",
+    "open": "style",
+    "parallax": "style",
+    "list": "style"
+   },
+   "pages": [
+    "card"
+   ]
+  },
+  {
+   "key": "full",
+   "name": "Full page with hero",
+   "zones": [
+    {
+     "key": "top",
+     "name": "Top bar",
+     "part": "topBar",
+     "on": true
+    },
+    {
+     "key": "hero",
+     "name": "Hero",
+     "part": "media",
+     "on": true
+    },
+    {
+     "key": "body",
+     "name": "Body",
+     "part": "content",
+     "on": true
+    },
+    {
+     "key": "next",
+     "name": "Next",
+     "part": "button",
+     "on": true
+    }
+   ],
+   "effects": {
+    "entry": "style",
+    "open": "style",
+    "parallax": "style",
+    "list": "style"
+   },
+   "pages": [
+    "story",
+    "kpage",
+    "term"
+   ]
+  },
+  {
+   "key": "list",
+   "name": "List page",
+   "zones": [
+    {
+     "key": "top",
+     "name": "Top bar",
+     "part": "topBar",
+     "on": true
+    },
+    {
+     "key": "search",
+     "name": "Search",
+     "part": "field",
+     "on": true
+    },
+    {
+     "key": "sections",
+     "name": "Sections of rows",
+     "part": "listRow",
+     "on": true
+    },
+    {
+     "key": "empty",
+     "name": "Empty",
+     "part": "message",
+     "on": true
+    }
+   ],
+   "effects": {
+    "entry": "style",
+    "open": "style",
+    "parallax": "style",
+    "list": "style"
+   },
+   "pages": [
+    "explore",
+    "you"
+   ]
+  },
+  {
+   "key": "carousel",
+   "name": "Carousel page",
+   "zones": [
+    {
+     "key": "top",
+     "name": "Top bar",
+     "part": "topBar",
+     "on": true
+    },
+    {
+     "key": "strip",
+     "name": "Strip",
+     "part": "media",
+     "on": true
+    },
+    {
+     "key": "caption",
+     "name": "Caption",
+     "part": "content",
+     "on": true
+    },
+    {
+     "key": "dots",
+     "name": "Dots",
+     "part": "content",
+     "on": true
+    },
+    {
+     "key": "actions",
+     "name": "Actions",
+     "part": "button",
+     "on": true
+    }
+   ],
+   "effects": {
+    "entry": "style",
+    "open": "style",
+    "parallax": "style",
+    "list": "style"
+   },
+   "pages": [
+    "gallery"
+   ]
+  },
+  {
+   "key": "form",
+   "name": "Form page",
+   "zones": [
+    {
+     "key": "head",
+     "name": "Head",
+     "part": "topBar",
+     "on": true
+    },
+    {
+     "key": "groups",
+     "name": "Groups (segmented, switches, chips)",
+     "part": "content",
+     "on": true
+    },
+    {
+     "key": "button",
+     "name": "Button",
+     "part": "button",
+     "on": true
+    }
+   ],
+   "effects": {
+    "entry": "style",
+    "open": "style",
+    "parallax": "style",
+    "list": "style"
+   },
+   "pages": [
+    "settings"
+   ]
+  },
+  {
+   "key": "ar",
+   "name": "AR screen",
+   "zones": [
+    {
+     "key": "topline",
+     "name": "Top line",
+     "part": "topBar",
+     "on": true
+    },
+    {
+     "key": "wall",
+     "name": "Wall",
+     "part": "content",
+     "on": true
+    },
+    {
+     "key": "status",
+     "name": "Status",
+     "part": "message",
+     "on": true
+    },
+    {
+     "key": "sheet",
+     "name": "Sheet",
+     "part": "sheet",
+     "on": true
+    },
+    {
+     "key": "guide",
+     "name": "Guide",
+     "part": "content",
+     "on": true
+    },
+    {
+     "key": "bar",
+     "name": "Bar",
+     "part": "navBar",
+     "on": true
+    }
+   ],
+   "effects": {
+    "entry": "style",
+    "open": "style",
+    "parallax": "style",
+    "list": "style"
+   },
+   "pages": [
+    "main"
+   ]
+  }
+ ]
+}

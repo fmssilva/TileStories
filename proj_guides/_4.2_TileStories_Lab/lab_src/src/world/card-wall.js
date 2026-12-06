@@ -23,7 +23,7 @@ function cwHtml(){return'<div class="cwall" role="region" aria-label="'+esc(L(D.
   '<div class="wpanel cw-tab ts-mat-frame" data-wp="card"><div class="cw-clip ts-mat-frame__clip"><div class="cw-card" style="width:'+WP_DESIGN_W+'px;height:'+CW_DESIGN_H+'px">'+cwCardHtml()+'</div></div></div></div>'}
 function cwCardHtml(){CW_DRAWING=true;try{return cardScreen()}finally{CW_DRAWING=false}}
 /* its place: the wall panel's (size, spot, turn, the visitor's move), the card scaled into it, the line to the place; under an open control it hides */
-function cwPlace(el){if(!el||!ui.cw)return;var tab=el.querySelector(".wpanel"),card=el.querySelector(".cw-card"),k=wpScale(),r=wpPlace(ui.cw,WP_DESIGN_W*k,CW_DESIGN_H*k);
+function cwPlace(el){if(!el||!ui.cw)return;var tab=el.querySelector(".wpanel"),card=el.querySelector(".cw-card"),k=wpScale("cardwall"),r=wpPlace(ui.cw,WP_DESIGN_W*k,CW_DESIGN_H*k);
   if(!r){tab.classList.add("wp--under");return}ui.cw.at=r;var b=r.b,z=b.w/WP_DESIGN_W;
   tab.style.left=b.x.toFixed(1)+"px";tab.style.top=b.y.toFixed(1)+"px";tab.style.width=b.w.toFixed(1)+"px";tab.style.height=b.h.toFixed(1)+"px";
   /* the card fills the frame's inside exactly (the skin's edge round it): its 390 px scaled to the clip, its page as tall as the clip */
@@ -71,12 +71,13 @@ on("modelSig.sig",function(h){if(!sigWant(/^@D\.(guide\.storyWhere|card\.onWall\
 /* ----- the card's 4.9 On the wall (presentation only): which blocks the tablet shows, by importance (a block's tags.imp, D.card.onWall.imp:
    "tells" = the visitor's Tells now, else up to 1-3) ----- */
 D.card.onWall={imp:"tells"};
-/* its Editor node, Detail Card › 4.9 On the wall: presentation only (what the tablet shows); its place, size and turn are the Wall panel's */
+/* the tablet's own values as a wall panel, and its line's (round V9L2): Detail Card › 4.9 On the wall › In the world; empty = the container's */
+D.card.onWall.world=worldCell("panel");D.card.onWall.world.line=worldCell("line");
+/* its Editor node, Detail Card › 4.9 On the wall: what the tablet shows; its place, size and turn: its In the world part (editor/world-rows.js wcPart) */
 edPart("cw:onwall",function(){return fo("cw:onwall",'On the wall <span class="sub">· the card as the tablet beside its place: what it shows</span>',null,function(){
   return rowRo("What it shows","the card itself at 390 px, scaled; no header, nav bar or buttons","The phone's card, drawn at its own width and scaled as a whole; the hero's picture to the frame's edge. Its controls are the Mini's (4.1).")+
     row("Show blocks up to",pseg("D.card.onWall.imp",["tells","3","6","10"],["The visitor's Tells","Importance 1-3","1-6","Every block"]),"Which blocks the tablet shows, by each block's importance (its tags): the visitor's Tells by default (their Depth now: Quick 1-3, Normal 1-6, Deep all); the card on the screen keeps them all.")+
-    rowRo("The guide's sentence","lit on the tablet only when the step reads the block's own words","With the guide, the tablet scrolls to the block the step tells; the sentence said is lit there only when the step reads that block's text; the caption stays in the Mini's row 2.")+
-    edRefRow("Place, size and turn: In the world › Wall panel",null,"2.5","g:world")},2)});
+    rowRo("The guide's sentence","lit on the tablet only when the step reads the block's own words","With the guide, the tablet scrolls to the block the step tells; the sentence said is lit there only when the step reads that block's text; the caption stays in the Mini's row 2.")},2)});
 /* the importance the tablet shows up to (Tells: the visitor's Depth now, core/scope.js depthTh) */
 function cwImpMax(){var v=D.card.onWall.imp;return v==="tells"?depthTh(scopeNow().length):+v||10}
 /* the blocks of the card the tablet shows (their ids), in order */

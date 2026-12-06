@@ -423,7 +423,7 @@ namespace TileStories.AppShell
             }
             var options = new ChooseOptions
             {
-                Styles = ctx.Styles, Audiences = ctx.Audiences, Lengths = ctx.Lengths, Languages = codes, LanguageNames = names, Place = PlaceName(),
+                Styles = ctx.Themes, Audiences = ctx.Audiences, Lengths = ctx.Lengths, Languages = codes, LanguageNames = names, Place = PlaceName(),
             };
             bool quick = qs.Count > 1 || Settings.onboarding.layout != "each" || (qs.Count > 0 && qs[0] == OnboardingQuestions.Style);
             var view = new ChooseView(Picture(), qs, options, quick ? (System.Func<IReadOnlyList<QuickIcon>>)QuickIcons : null, Quick, Pick,
@@ -456,7 +456,7 @@ namespace TileStories.AppShell
         public static void Pick(string question, string value)
         {
             var service = AppProfileHost.Service;
-            if (question == OnboardingQuestions.Style) service?.Set(ProfileService.Style, value, ProfileService.SettingsSource);
+            if (question == OnboardingQuestions.Style) service?.Set(ProfileService.Theme, value, ProfileService.SettingsSource);
             else if (question == OnboardingQuestions.Mode) service?.Set(ProfileService.Mode, value, ProfileService.SettingsSource);
             else if (question == OnboardingQuestions.Text) service?.Set(ProfileService.Text, value, ProfileService.SettingsSource);
             else if (question == OnboardingQuestions.Lang) service?.Set(ProfileService.Lang, value, ProfileService.SettingsSource);
@@ -685,7 +685,7 @@ namespace TileStories.AppShell
         {
             var service = AppProfileHost.Service;
             if (service == null) return;
-            service.Set(ProfileService.Style, ChildPathPresets.Style, ProfileService.SettingsSource);
+            service.Set(ProfileService.Theme, ChildPathPresets.Style, ProfileService.SettingsSource);
             service.Set(ProfileService.Audience, ChildPathPresets.Audience, ProfileService.SettingsSource);
             if (_state != null) _state.Audience = ChildPathPresets.Audience;
         }

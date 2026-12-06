@@ -31,7 +31,7 @@ namespace TileStories.Editor.Tests
             DeviceStateStore.Current = _store;
             _camBefore = CameraAccess.Port;
             CameraAccess.Port = _cam = new StandInCameraPermission();
-            (_style, _mode, _text) = (ThemeController.Style, ThemeController.Mode, ThemeController.Text);
+            (_style, _mode, _text) = (ThemeController.Theme, ThemeController.Mode, ThemeController.Text);
             _device = AppProfile.Device;
             AppProfile.Device = new StandInDeviceAppearance();
             AppProfileHost.Compose();
@@ -50,7 +50,7 @@ namespace TileStories.Editor.Tests
             AppScreens.ResetStaticState();
             ScreenRouter.ResetStaticState();
             AppActions.ResetStaticState();
-            ThemeController.SetStyle(_style);
+            ThemeController.SetTheme(_style);
             ThemeController.SetMode(_mode);
             ThemeController.SetText(_text);
         }
@@ -108,11 +108,11 @@ namespace TileStories.Editor.Tests
             var look = v.Choice(OnboardingQuestions.Style);
             int resolves = AppProfile.Service.Resolves;
             look.Select(1, true);
-            Assert.AreEqual("playful", AppProfile.Service.Profile.style, "the pick is the visitor's look");
+            Assert.AreEqual("playful", AppProfile.Service.Profile.theme, "the pick is the visitor's look");
             Assert.AreEqual(resolves + 1, AppProfile.Service.Resolves, "one change, resolved once");
-            Assert.AreEqual("playful", ThemeController.Style, "the theme restyles at once");
+            Assert.AreEqual("playful", ThemeController.Theme, "the theme restyles at once");
             look.Select(0, true);
-            Assert.AreEqual("premium", AppProfile.Service.Profile.style);
+            Assert.AreEqual("premium", AppProfile.Service.Profile.theme);
         }
 
         [Test]
@@ -348,10 +348,10 @@ namespace TileStories.Editor.Tests
                 AppLaunchHost.Hold();
                 AppLaunchHost.Ready();
                 Assert.AreEqual("expert", AppProfile.Service.Profile.audience, "precondition: the default audience");
-                Assert.AreNotEqual("playful", AppProfile.Service.Profile.style, "precondition: not Playful yet");
+                Assert.AreNotEqual("playful", AppProfile.Service.Profile.theme, "precondition: not Playful yet");
                 AppLaunchHost.Answer(true, ConsentWho.GuardianAssent);
-                Assert.AreEqual(("playful", "fun"), (AppProfile.Service.Profile.style, AppProfile.Service.Profile.audience), "a child's yes: Playful and Fun");
-                Assert.AreEqual("playful", ThemeController.Style, "the theme restyles at once");
+                Assert.AreEqual(("playful", "fun"), (AppProfile.Service.Profile.theme, AppProfile.Service.Profile.audience), "a child's yes: Playful and Fun");
+                Assert.AreEqual("playful", ThemeController.Theme, "the theme restyles at once");
             }
             finally
             {

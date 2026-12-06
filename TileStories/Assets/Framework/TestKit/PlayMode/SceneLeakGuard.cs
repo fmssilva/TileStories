@@ -33,7 +33,7 @@ namespace TileStories.Tests
             r["card"] = sheet == null ? "none" : sheet.IsOpen ? "open on " + card.ShownPoiId + " at " + sheet.Stop : "closed";
             // - a query or a filter left on keeps a result set on the markers: the next test's selection dims nothing it expects
             r["search"] = search == null ? "none" : "query '" + search.Query + "', " + (search.Tray?.Selection.Count ?? 0) + " filters";
-            r["theme"] = ThemeController.CurrentMode + " / " + ThemeController.Style + " / " + ThemeController.Text + " / " + ThemeController.Motion
+            r["theme"] = ThemeController.CurrentMode + " / " + ThemeController.Theme + " / " + ThemeController.Text + " / " + ThemeController.Motion
                 + (ThemeController.SunBright ? " / bright" : "");
             if (cam != null)
             {

@@ -14,8 +14,8 @@
 // The (?) help: its text opens under the row (shell.js's click)
 function help(t){return '<button class="help" type="button" data-help="'+esc(t)+'" aria-label="Help">?</button>'}
 // A row: label, control, help; ind = indented (a conditional row); mark = the scope slot after the label (lookMark, or a row's own
-// "varies" over several fields: kVaries); a declared field whose cells differ adds "varies" (rowVaries), its empty cell the ⚠ (rowWarn)
-function row(label,ctrl,h,ind,mark){return '<div class="row'+(ind?" ind":"")+(mark?" scoped"+(mark.indexOf("sct own")>=0?" own":""):"")+'"><label>'+esc(label)+(mark||"")+rowVaries(ctrl,mark)+rowWarn(ctrl)+'</label><div>'+ctrl+'</div>'+(h?help(h):"<span></span>")+'</div>'}
+// "varies" over several fields: kVaries; "sct inh": an empty field that inherits, its value greyed, "sct own": set here); a declared field whose cells differ adds "varies" (rowVaries), its empty cell the ⚠ (rowWarn)
+function row(label,ctrl,h,ind,mark){return '<div class="row'+(ind?" ind":"")+(mark?" scoped"+(mark.indexOf("sct own")>=0?" own":mark.indexOf("sct inh")>=0?" inh":""):"")+'"><label>'+esc(label)+(mark||"")+rowVaries(ctrl,mark)+rowWarn(ctrl)+'</label><div>'+ctrl+'</div>'+(h?help(h):"<span></span>")+'</div>'}
 // A read-only row (W's ro): a value shown, never edited
 // A reference row (EDITOR_INDEX §1.1): a value whose home is another node, read only, and the way there ("Edit in … ›"); never a second control
 function refRow(label,value,goAttrs,goLabel,h){return '<div class="row ref"><label>'+esc(label)+'</label><div>'+(value!=null?'<span class="uses">'+esc(value)+'</span> ':"")+'<button class="ubtn sm" type="button" '+goAttrs+'>'+esc(goLabel)+' &#8250;</button></div>'+(h?help(h):"<span></span>")+'</div>'}

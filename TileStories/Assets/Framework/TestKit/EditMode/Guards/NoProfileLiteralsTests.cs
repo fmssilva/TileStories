@@ -12,26 +12,24 @@ namespace TileStories.Editor.Tests
     // Behaviour never reads a profile option's name: no such literal in runtime code.
     // (_6.0 section 3, "Scope model".) No quoted literal equal to a declared style, audience or depth option in the runtime's code
     // outside Data/. The names are read from where they are declared, never typed
-    // here: the styles from the theme's `style` knob (Theme.default.asset); audience and depth join when M2 declares them. A look or a
-    // text that differs by option is a cell (ProfileValues), never an `if (style == "playful")`. Today's hits = a ratchet list that
+    // here: the Themes from the theme asset's Themes (Theme.default.asset); audience and depth join when M2 declares them. A look or a
+    // text that differs by option is a cell (ProfileValues), never an `if (theme == "playful")`. Today's hits = a ratchet list that
     // only shrinks. Comments are blanked; a literal is matched whole, case-insensitively.
     [Category("TestKit")]
     public class NoProfileLiteralsTests
     {
-        private const string StyleKnob = "style";
-
         // - "path relative to Framework/ | literal": the runtime's option-name literals today, each with why (empty: none)
         private static readonly Dictionary<string, string> Ratchet = new();
 
         private static readonly Regex Comment = new(@"//[^\n]*|/\*.*?\*/", RegexOptions.Singleline);
         private static readonly Regex Literal = new(@"@?""(?<text>(?:[^""\\\n]|\\.)*)""");
 
-        // The declared option names: the theme's style options (audience and depth: M2)
+        // The declared option names: the theme's Themes (audience and depth: M2)
         private static List<string> DeclaredNames()
         {
             var theme = AssetDatabase.LoadAssetAtPath<ThemeAsset>(FrameworkPaths.ThemeDefaultAsset);
             Assert.IsNotNull(theme, "precondition: the shipped theme loads from " + FrameworkPaths.ThemeDefaultAsset);
-            return theme.Knobs.Where(k => k.knob == StyleKnob).Select(k => k.option).Where(o => !string.IsNullOrEmpty(o)).Distinct().ToList();
+            return theme.Themes.Select(t => t.theme).Where(o => !string.IsNullOrEmpty(o)).Distinct().ToList();
         }
 
         // "path | literal" for every quoted literal of the sources equal to one of the names (comments blanked)

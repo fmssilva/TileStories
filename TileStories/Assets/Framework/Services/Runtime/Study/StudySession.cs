@@ -115,7 +115,7 @@ namespace TileStories.Services
                 Log("app", "consent", StudyEventRule.ConsentWhat(who));
                 var profile = Profile?.Invoke();
                 if (Language != null) Lang = Language() ?? Lang;
-                Log("session", "start", StudyEventRule.StartWhat(profile?.Audience, profile?.Length, profile?.Style ?? Look?.Invoke(), Lang));
+                Log("session", "start", StudyEventRule.StartWhat(profile?.Audience, profile?.Length, profile?.Theme ?? Look?.Invoke(), Lang));
             }
             Answered?.Invoke(ConsentAnswer.Yes);
         }

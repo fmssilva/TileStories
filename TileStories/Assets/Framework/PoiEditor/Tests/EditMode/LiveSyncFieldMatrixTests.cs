@@ -240,10 +240,11 @@ namespace TileStories.Editor.Tests
             yield return CardRow("pois[].card", c => P(c).card.blocks.Add(new BlockInstanceData { key = "block_live_sync", kind = "show_on_wall" }));
         }
 
-        // App > 1.2 Design system (app/design.json): what the running app shows -- the style, a knob, Reduce Motion's cut, the cues'
-        // settings, bright light's and the app-state notices' look -- read off ThemeController, UiCueService, BrightLightReader and TsNotice
+        // App > 1.1 Themes and 1.2 Design system (app/design.json): what the running app shows -- the Theme and the style it wears, a knob,
+        // Reduce Motion's cut, the cues' settings, bright light's and the app-state notices' look -- read off ThemeController,
+        // UiCueService, BrightLightReader and TsNotice
         private static string DesignProbe(WallSession session, MarkerView marker) =>
-            ThemeController.Style + "|" + ThemeController.KnobShown("accent") + "|" + ThemeController.ReduceCut + "|"
+            ThemeController.Theme + "|" + ThemeController.StyleShown + "|" + ThemeController.KnobShown("accent") + "|" + ThemeController.ReduceCut + "|"
             + JsonUtility.ToJson(UiCueService.Settings) + "|" + JsonUtility.ToJson(TileStories.AppShell.BrightLightReader.Settings) + "|" + TsNotice.AppLook;
 
         // A row of app/design.json: its own record, not the config
@@ -252,10 +253,11 @@ namespace TileStories.Editor.Tests
 
         private static IEnumerable<Row> DesignRows()
         {
+            yield return DesignRow("themes", d => d.themes.premium = "balloons");
             yield return DesignRow("theme", d =>
             {
-                d.theme.style = "playful";
-                d.theme.knobs.Add(new KnobCells { knob = "accent", cells = new List<ScopeCell> { new ScopeCell("style:playful|mode:light", "terracotta") } });
+                d.theme.theme = "playful";
+                d.theme.knobs.Add(new KnobCells { knob = "accent", cells = new List<ScopeCell> { new ScopeCell("theme:playful|mode:light", "terracotta") } });
             });
             yield return DesignRow("bright_light", d => d.bright_light.threshold = 0.5f);
             yield return DesignRow("motion_reduced", d => d.motion_reduced = TileStories.AppShell.AppDesignHost.Cut);

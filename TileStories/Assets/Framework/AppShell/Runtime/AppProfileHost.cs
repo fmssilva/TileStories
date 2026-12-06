@@ -125,10 +125,10 @@ namespace TileStories.AppShell
                 DefaultAudience = _profiles.default_audience ?? "",
                 DefaultLength = _profiles.default_length ?? "",
                 AgeBands = audiences.Where(a => !string.IsNullOrEmpty(a.id)).GroupBy(a => a.id).ToDictionary(g => g.Key, g => g.First().age_band ?? ""),
-                Styles = table != null ? table.Styles : new string[0],
+                Themes = table != null ? table.Themes : new string[0],
                 Modes = theme != null ? theme.ModeKeys : new string[0],
                 ThemeMode = theme != null ? theme.DefaultMode : "",
-                WallStyle = !string.IsNullOrEmpty(_design.theme?.style) ? _design.theme.style : table?.Styles.FirstOrDefault() ?? "",
+                WallTheme = !string.IsNullOrEmpty(_design.theme?.theme) ? _design.theme.theme : table?.Themes.FirstOrDefault() ?? "",
                 WallMode = _design.theme?.mode ?? "",
                 PhoneMode = device?.Mode ?? "",
                 PhoneReduce = device?.ReduceMotion ?? false,
@@ -148,7 +148,7 @@ namespace TileStories.AppShell
             var service = AppProfile.Service;
             if (service == null) return;
             var resolved = service.Resolved;
-            ThemeController.SetStyle(resolved.Options.Style);
+            ThemeController.SetTheme(resolved.Options.Theme);
             if (resolved.Options.Mode != "") ThemeController.SetMode(resolved.Options.Mode);
             ThemeController.SetText(service.Profile.text == VisitorProfile.Phone ? AppProfile.Device?.TextStep ?? TextStepRule.Medium : resolved.Options.Text);
             ThemeController.SetMotion(MotionRule.LevelOf(resolved.Motion), _design.motion_reduced == AppDesignHost.Cut);

@@ -223,7 +223,7 @@ namespace TileStories.AppShell
                 if (kv.Value.Note != null)
                     kv.Value.Note.Words = q == OnboardingQuestions.Lang ? AppWords.Get("onb_lang_l").Replace(TourPlanRule.NameSlot, AppWords.Get("mascot_called")) : AppWords.Get("onb_aud_note");
             }
-            Label(OnboardingQuestions.Style, _options.Styles, s => "style_" + s, s => "onb_style_" + s, now.Style);
+            Label(OnboardingQuestions.Style, _options.Styles, s => "style_" + s, s => "onb_style_" + s, now.Theme);
             Label(OnboardingQuestions.Audience, _options.Audiences, a => "aud_" + a, a => "aud_" + a + "_line", now.Audience);
             Label(OnboardingQuestions.Length, _options.Lengths, LengthWord, _ => "", now.Length);
             var modeWords = new List<string>();

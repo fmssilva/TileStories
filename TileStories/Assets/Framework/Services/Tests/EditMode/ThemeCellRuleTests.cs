@@ -17,7 +17,7 @@ namespace TileStories.Editor.Tests
             new Dictionary<string, string> { ["premium"] = "straight", ["playful"] = "spring" });
 
         private static List<ScopeCell> Cells(params (string style, string mode, string value)[] c) =>
-            c.Select(x => new ScopeCell("style:" + x.style + "|mode:" + x.mode, x.value)).ToList();
+            c.Select(x => new ScopeCell("theme:" + x.style + "|mode:" + x.mode, x.value)).ToList();
 
         [Test]
         public void OnTapsLine_EmptyCells_EachStylesOwn_PremiumStraight_PlayfulSpring()
@@ -62,25 +62,25 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void TheThemesKnobs_ReadFromTheTable_EachStylesOwnFromItsStyleOption()
+        public void TheThemesKnobs_ReadFromTheTable_EachThemesOwnFromTheStyleItWears()
         {
-            var knobs = ThemeCellRule.KnobsOf(LabThemeFixture.Table());
-            CollectionAssert.AreEqual(ThemeTable.KnobOrder.Skip(1), knobs.Select(k => k.Key), "the fourteen slots (the Lab's SCOPE_KNOB_SLOTS)");
+            var knobs = ThemeCellRule.KnobsOf(LabThemeJson.Load().Table);
+            CollectionAssert.AreEqual(ThemeTable.KnobOrder.Skip(1), knobs.Select(k => k.Key), "the twelve slots (the Lab's SCOPE_KNOB_SLOTS)");
             CollectionAssert.AreEqual(ScopeDeclarations.KnobSlots, knobs.Select(k => k.Key), "the table's knobs are exactly the M2 kit's scope slots");
             var accent = knobs.First(k => k.Key == "accent");
-            CollectionAssert.AreEqual(new[] { "heritage", "azulejo", "terracotta", "garden", "cobalt" }, accent.Options);
-            Assert.AreEqual(("heritage", "cobalt"), (accent.OwnByStyle["premium"], accent.OwnByStyle["playful"]));
+            CollectionAssert.AreEqual(new[] { "heritage", "azulejo", "terracotta", "garden", "cobalt", "marigold" }, accent.Options);
+            Assert.AreEqual(("heritage", "marigold"), (accent.OwnByStyle["premium"], accent.OwnByStyle["playful"]), "Premium wears Glass, Playful Balloons");
             var at = ThemeCellRule.KnobsAt(knobs, new Dictionary<string, List<ScopeCell>> { ["accent"] = Cells(("premium", "dark", "garden")) }, null);
             var premiumDark = at("premium", "dark");
-            Assert.AreEqual(("garden", "soft", "blur"), (premiumDark["accent"], premiumDark["roundness"], premiumDark["glass"]));
+            Assert.AreEqual(("garden", "soft"), (premiumDark["accent"], premiumDark["roundness"]));
             var playful = at("playful", "light");
-            Assert.AreEqual(("cobalt", "round", "solid"), (playful["accent"], playful["roundness"], playful["glass"]));
+            Assert.AreEqual(("marigold", "round"), (playful["accent"], playful["roundness"]));
         }
 
         [Test]
         public void TheFiveL1bKnobs_DepthVoiceMotifButtonsWobble_EachStylesOwnDefault()
         {
-            var knobs = ThemeCellRule.KnobsOf(LabThemeFixture.Table());
+            var knobs = ThemeCellRule.KnobsOf(LabThemeJson.Load().Table);
             var at = ThemeCellRule.KnobsAt(knobs, null, null);
             foreach (var mode in new[] { "light", "dark" })
             {
@@ -97,7 +97,7 @@ namespace TileStories.Editor.Tests
         public void ANewField_EveryCellTheStylesOwn_InEveryMode()
         {
             var full = ThemeCellRule.Full(Line, Dims);
-            CollectionAssert.AreEqual(new[] { "style:premium|mode:light=straight", "style:premium|mode:dark=straight", "style:playful|mode:light=spring", "style:playful|mode:dark=spring" },
+            CollectionAssert.AreEqual(new[] { "theme:premium|mode:light=straight", "theme:premium|mode:dark=straight", "theme:playful|mode:light=spring", "theme:playful|mode:dark=spring" },
                 full.Select(c => c.key + "=" + c.value));
         }
     }

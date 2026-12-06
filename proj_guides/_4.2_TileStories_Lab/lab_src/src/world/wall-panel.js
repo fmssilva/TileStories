@@ -1,7 +1,8 @@
 /* The wall panel (round V7f2, the V9 study and the V1f4 mockup; Unity WallPanelView, a world-space UIDocument): the world container, one
    component for every panel put on the wall beside a place. Its contents are On tap's float (world/on-tap.js) and the card on the wall
    (world/card-wall.js); each content keeps its own layout at its design width (the card: the phone's 390 px) and is scaled as a whole.
-   The panel owns, from its class's row (Marker Config › 2.5 In the world › Wall panel, D.wall.world.panel):
+   The panel owns, from its client's class (world/world.js worldClassOf: On tap's In the world in 2.7, the card on the wall's in 4.9, each
+   empty field the container's, Marker Config › 2.5):
    - the anchor (its place's marker, which never hides: world.anchorOf) and the line to it, at most the class's line (cm on the real wall);
    - the spot: one solver (wpSpotSolve: the side with the most free wall, kept while it fits) inside the one band (world/world.js worldBand);
    - its size: 60 cm on the real wall, between 20 and 60 % of the screen's width (worldSizePx), one scale for its content (wpScale);
@@ -14,12 +15,13 @@
 
 /* the design width every content is drawn at (the phone card's) */
 var WP_DESIGN_W=390;
-/* the panel's width on the screen now (px): 60 cm at the visitor's distance, clamped to 20-60 % of the screen */
-function wpPanelPx(){return worldSizePx("panel",worldDistance(),ph.offsetWidth)}
-/* the one scale of every content (design px -> screen px) */
-function wpScale(){return wpPanelPx()/WP_DESIGN_W}
-/* the line's reach in the flat frame's px: the Wall panel class's line, in cm on the real wall (the wall's scale: media/model.js modelWallCm) */
-function wpReachPx(){var g=camGeom();return(+D.wall.world.panel.line_cm||60)*modelWallCm()*g.dw/D.wall.plane.w}
+/* a client's panel width on the screen now (px): 60 cm at the visitor's distance, clamped to 20-60 % of the screen (c: "ontap" or "cardwall") */
+function wpPanelPx(c){return worldSizePx(c||"cardwall",worldDistance(),ph.offsetWidth)}
+/* the one scale of a client's content (design px -> screen px) */
+function wpScale(c){return wpPanelPx(c)/WP_DESIGN_W}
+/* the line's reach in the flat frame's px: a client's line, in cm on the real wall (the wall's scale: media/model.js modelWallCm); a client
+   with no line of its own (Azu's balloon) the Wall panel's default */
+function wpReachPx(c){var g=camGeom();return worldClassOf(c||"cardwall").line_cm*modelWallCm()*g.dw/D.wall.plane.w}
 /* ----- the spot in the world (round M2; round V7f2: the wall panel's, every content's): where the panel stands, in the flat frame's px (the wall seen from the front at this pan and
    zoom: world/wall.js camGeom), so it stays on the wall as the phone turns ----- */
 /* a wall box (units) in the flat frame's px */
@@ -67,7 +69,7 @@ function wpSpotSolve(p,w,h,o,maxPx,prev,extra){var g=camGeom(),pl=D.wall.plane,A
 /* ----- placing a panel: its box on the screen (px), solved, then the visitor's move and size on top ----- */
 /* st: the panel's state {place, side, dx, dy, zoom} (a content's: ui.cw); w, h the box at the panel's scale. Returns {b (screen px), A (the
    anchor on the screen), E (the line's end on the box), side, turn, seen} or null (no room: the content docks or hides) */
-function wpPlace(st,w,h){var p=placeById(st.place);if(!p)return null;var gap=parseFloat(themeVar("--ts-space-6"))||32,sp=wpSpotSolve(p,w,h,{gap:gap},wpReachPx(),st.side)||wpSpotSolve(p,w,h,{gap:gap},1e4,st.side);
+function wpPlace(st,w,h){var p=placeById(st.place);if(!p)return null;var gap=parseFloat(themeVar("--ts-space-6"))||32,sp=wpSpotSolve(p,w,h,{gap:gap},wpReachPx("cardwall"),st.side)||wpSpotSolve(p,w,h,{gap:gap},1e4,st.side);
   var A=worldToScreen(p.pos.x,p.pos.y),bd=worldBand(),b;
   if(sp){var c=camProject(sp.b.x+sp.b.w/2,sp.b.y+sp.b.h/2,0);b={x:c.x-w/2,y:c.y-h/2,w:w,h:h};st.side=sp.side}
   else b={x:A.x<ph.offsetWidth/2?A.x+gap:A.x-gap-w,y:A.y-h/2,w:w,h:h};
@@ -76,7 +78,7 @@ function wpPlace(st,w,h){var p=placeById(st.place);if(!p)return null;var gap=par
   b.x=Math.max(x0,Math.min(x1-w,b.x));b.y=Math.max(bd.y0,Math.min(Math.max(bd.y0,bd.y1-h),b.y));
   /* the visitor's own move and size (pinch about the box's middle) */
   var z=st.zoom||1;if(z!==1){var cx=b.x+w/2,cy=b.y+h/2;b={x:cx-w*z/2,y:cy-h*z/2,w:w*z,h:h*z}}b.x+=st.dx||0;b.y+=st.dy||0;
-  var yaw=ui.camYaw||0,turn=worldTurn(yaw,"panel");
+  var yaw=ui.camYaw||0,turn=worldTurn(yaw,"cardwall");
   return{b:b,A:A,E:wpNear(b,A.x,A.y),side:st.side,turn:turn,seen:yaw-turn}}
 /* moved by the visitor (a drag or a pinch): only then does Back to its place show (in the Mini) */
 function wpMoved(st){return!!st&&(Math.abs(st.dx||0)>0.5||Math.abs(st.dy||0)>0.5||Math.abs((st.zoom||1)-1)>0.005)}
@@ -106,9 +108,9 @@ function wpGestures(el,st,repaint){var pts={},g0=null,lastTap=0,T=parseFloat(the
 
 /* hidden under an open control: a control over the panel's middle (a sheet, the guide's panel opening over it); an edge tucked under the
    Mini by the visitor's move does not hide it */
-function wpUnder(b){var cx=b.x+b.w/2,cy=b.y+b.h/2;return D.wall.world.panel.hide==="hide"&&worldControls().some(function(c){return cx>c.l&&cx<c.l+c.w&&cy>c.t&&cy<c.t+c.h})}
-/* ----- the line to the anchor: the Line class's width (cm on the real wall, at least its min px), the style's skin (world/wall-panel.css) ----- */
-function wpLineWidth(){var z=D.wall.world.line.size,g=camGeom(),px=(+z.cm||0)*modelWallCm()*g.dw/D.wall.plane.w;return Math.max(+z.min||1,Math.min(6,px))}
+function wpUnder(b){var cx=b.x+b.w/2,cy=b.y+b.h/2;return worldClassOf("cardwall").hide==="hide"&&worldControls().some(function(c){return cx>c.l&&cx<c.l+c.w&&cy>c.t&&cy<c.t+c.h})}
+/* ----- the line to the anchor: the card on the wall's line (the Line class: cm on the real wall, at least its min px), the style's skin (world/wall-panel.css) ----- */
+function wpLineWidth(){var z=worldClassOf("cardline").size,g=camGeom(),px=(+z.cm||0)*modelWallCm()*g.dw/D.wall.plane.w;return Math.max(+z.min||1,Math.min(6,px))}
 /* the halo each side of the line's core (px) */
 var WP_HALO_PX=1.5;
 

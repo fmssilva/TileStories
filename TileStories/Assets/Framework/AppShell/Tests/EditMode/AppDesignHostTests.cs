@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
+using UnityEngine.UIElements;
 using TileStories.AppShell;
 using TileStories.Card;
 using TileStories.Data;
@@ -22,7 +23,7 @@ namespace TileStories.Editor.Tests
         [SetUp]
         public void SetUp()
         {
-            _styleBefore = ThemeController.Style;
+            _styleBefore = ThemeController.Theme;
             _motionBefore = ThemeController.Motion;
             _cutBefore = ThemeController.ReduceCut;
         }
@@ -31,7 +32,8 @@ namespace TileStories.Editor.Tests
         public void TearDown()
         {
             ThemeController.SetAppCells(null);
-            ThemeController.SetStyle(_styleBefore);
+            ThemeController.SetThemeStyles(null);
+            ThemeController.SetTheme(_styleBefore);
             ThemeController.SetMotion(_motionBefore, _cutBefore);
             UiCueService.Apply(null);
             SelectionEventBus.ResetState();
@@ -63,7 +65,7 @@ namespace TileStories.Editor.Tests
             StringAssert.Contains("\"format\": \"app.design\"", fresh);
             StringAssert.DoesNotContain("motion_reduced", fresh, "all defaults: only the header");
             design.motion_reduced = AppDesignHost.Cut;
-            design.theme.knobs.Add(new KnobCells { knob = "accent", cells = new List<ScopeCell> { new ScopeCell("style:premium|mode:light", "cobalt") } });
+            design.theme.knobs.Add(new KnobCells { knob = "accent", cells = new List<ScopeCell> { new ScopeCell("theme:premium|mode:light", "cobalt") } });
             string text = CanonicalJsonWriter.RecordText(design, family);
             StringAssert.Contains("\"motion_reduced\": \"cut\"", text);
             StringAssert.DoesNotContain("bright_light", text, "a group at its defaults is not written");
@@ -79,12 +81,12 @@ namespace TileStories.Editor.Tests
         public void Apply_TheKnobsCells_TheStartStyle_ReduceMotionsCut_AndTheCues()
         {
             var design = new AppDesignSettings();
-            design.theme.style = "playful";
-            design.theme.knobs.Add(new KnobCells { knob = "accent", cells = new List<ScopeCell> { new ScopeCell("style:playful|mode:" + ThemeController.CurrentMode, "terracotta") } });
+            design.theme.theme = "playful";
+            design.theme.knobs.Add(new KnobCells { knob = "accent", cells = new List<ScopeCell> { new ScopeCell("theme:playful|mode:" + ThemeController.CurrentMode, "terracotta") } });
             design.motion_reduced = AppDesignHost.Cut;
             design.cues.sound = true;
             AppDesignHost.Apply(design);
-            Assert.AreEqual("playful", ThemeController.Style, "the start style");
+            Assert.AreEqual("playful", ThemeController.Theme, "the start style");
             Assert.AreEqual("terracotta", ThemeController.KnobShown("accent"), "the accent cell for Playful in this mode");
             Assert.AreEqual("sketchy", ThemeController.KnobShown("wobble"), "a knob with no cells shows Playful's own");
             Assert.IsTrue(ThemeController.ReduceCut, "Under Reduce Motion = Cuts");
@@ -92,7 +94,41 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(UiCueService.Settings.sound, "the cues' settings reach the service");
             design.theme.knobs.Clear();
             AppDesignHost.Apply(design);
-            Assert.AreEqual("cobalt", ThemeController.KnobShown("accent"), "no cells: Playful's own accent again");
+            string own = ThemeController.OwnPicks(ThemeController.Load(ThemeController.DefaultThemeKey), "playful")["accent"];
+            Assert.AreNotEqual("terracotta", own, "precondition: Playful's own accent is not the cell's");
+            Assert.AreEqual(own, ThemeController.KnobShown("accent"), "no cells: Playful's own accent again (its style's, read from the theme)");
+        }
+
+        // App > 1.1 Themes: the wall's own Theme -> style map over the theme asset's; the root's style class and the knobs' own follow it
+        [Test]
+        public void Apply_TheStyleEachThemeWears_TheWallsPickOverTheAssets_AnEmptyOrUnknownOneTheAssets()
+        {
+            // - a root marked in the look shown now (a root with no panel is not re-marked later: mark it again after each push)
+            var root = new VisualElement();
+            var design = new AppDesignSettings();
+            design.theme.theme = "premium";
+            AppDesignHost.Apply(design);
+            ThemeController.Apply(root);
+            Assert.AreEqual("glass", ThemeController.StyleShown, "precondition: Premium wears the asset's Glass");
+            Assert.IsTrue(root.ClassListContains("ts-style-glass"), "precondition: the root wears Glass");
+            Assert.AreNotEqual("sketchy", ThemeController.KnobShown("wobble"), "precondition: Glass's own wobble is not Balloons'");
+
+            design.themes.premium = "balloons";
+            AppDesignHost.Apply(design);
+            ThemeController.Apply(root);
+            Assert.AreEqual("balloons", ThemeController.StyleShown, "the wall's pick: Premium wears Balloons");
+            Assert.IsTrue(root.ClassListContains("ts-style-balloons") && !root.ClassListContains("ts-style-glass"), "the root wears Balloons");
+            Assert.AreEqual("sketchy", ThemeController.KnobShown("wobble"), "the knobs show Balloons' own");
+            Assert.AreEqual("premium", ThemeController.Theme, "the Theme stays the visitor's");
+
+            design.themes.premium = "paper";
+            AppDesignHost.Apply(design);
+            Assert.AreEqual("glass", ThemeController.StyleShown, "a style the catalogue lacks: the asset's");
+            design.themes.premium = "";
+            AppDesignHost.Apply(design);
+            ThemeController.Apply(root);
+            Assert.AreEqual("glass", ThemeController.StyleShown, "an empty pick: the asset's");
+            Assert.IsTrue(root.ClassListContains("ts-style-glass"), "the root wears Glass again");
         }
     }
 }

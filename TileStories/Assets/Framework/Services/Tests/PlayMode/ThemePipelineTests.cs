@@ -54,14 +54,17 @@ namespace TileStories.Tests
             var root = Card.GetComponent<UIDocument>().rootVisualElement;
             var colours = Theme.Mode(Theme.DefaultMode).tokens.colours;
             Assert.Greater(colours.Count, 30, "precondition: the theme's colours");
+            // - the look's value as C# resolves the asset (a role reads its palette colour; the shown style's values lie over the mode's)
+            Assert.IsTrue(ThemeController.TryResolverFor(root, out var look), "precondition: the marked root's look resolves");
             foreach (var token in colours)
             {
                 Assert.IsTrue(root.customStyle.TryGetValue(new CustomStyleProperty<Color>(token.name), out var resolved),
                     token.name + ": the panel resolves it on the marked root (the generated rule reached the panel through TileStoriesTheme.tss)");
-                Assert.AreEqual((Color32)token.value, (Color32)resolved, token.name + ": the stylesheet and C# hold the same colour");
-                Assert.AreEqual(token.value.a, resolved.a, 1e-6f, token.name + ": the same alpha");
+                Assert.IsTrue(look.TryColour(token.name, out var asset), token.name + ": the asset's look holds it");
+                Assert.AreEqual((Color32)asset, (Color32)resolved, token.name + ": the stylesheet and C# hold the same colour");
+                Assert.AreEqual(asset.a, resolved.a, 1e-6f, token.name + ": the same alpha");
                 Assert.IsTrue(CardTokenColours.TryResolve(Card.Sheet.Root, token.name, out var read), token.name + ": C# reads it from the card");
-                Assert.AreEqual(token.value, read, token.name + ": C# reads the asset's value");
+                Assert.AreEqual(asset, read, token.name + ": C# reads the asset's value");
             }
         }
 

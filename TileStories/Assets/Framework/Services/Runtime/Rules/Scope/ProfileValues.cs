@@ -184,7 +184,7 @@ namespace TileStories.Services
         {
             switch (d)
             {
-                case ScopeDimension.Style: return "style";
+                case ScopeDimension.Theme: return "theme";
                 case ScopeDimension.Mode: return "mode";
                 case ScopeDimension.Lang: return "lang";
                 case ScopeDimension.Audience: return "audience";

@@ -99,37 +99,6 @@ namespace TileStories.Editor
             finally { EditorGUIUtility.labelWidth = labelWidth; }
         }
 
-        // ---- 1.2.5 Motion: the presets' values (DesignRows draws them) ----
-
-        // The theme's values as a style shows them (its own knob options) in the theme's default mode, read the way UiMotion reads them
-        internal static System.Func<string, string> TokenReaderFor(string style)
-        {
-            var theme = ThemeController.Load(ThemeController.DefaultThemeKey);
-            if (theme == null) return n => "";
-            var classes = ThemeController.Classes(theme, style, theme.DefaultMode, ThemeController.OwnPicks(theme, style), MotionLevel.Follow,
-                TextStepRule.Medium, false, false);
-            var resolver = theme.ResolverFor(theme.DefaultMode, classes.Where(c => c.StartsWith("ts-")).Select(c => c.Substring(3)));
-            return n =>
-            {
-                if (resolver.TryPixels(n, out float px)) return px.ToString("0.##", CultureInfo.InvariantCulture) + " px";
-                if (resolver.TryEasing(n, out var e)) return System.Text.RegularExpressions.Regex.Replace(e.ToString(), "(?<=[a-z])(?=[A-Z])", " ").ToLowerInvariant();
-                return resolver.TryNumber(n, out float v) ? v.ToString("0.###", CultureInfo.InvariantCulture) : "";
-            };
-        }
-
-        // "rise 12 px . 0.36 s . ease out cubic; Calm the same; Reduced a 0.2 s fade (or a cut)"
-        // Between a preset's values: the middle dot (the Editor font has it)
-        internal const string ValueGap = " \u00b7 ";
-
-        internal static string PresetLine(EnterExitPreset p, System.Func<string, string> read)
-        {
-            string move = p.Move == PresetMove.None ? "opacity only"
-                : p.Move == PresetMove.Scale ? "grows from " + p.FromScale.ToString("0.##", CultureInfo.InvariantCulture) + (p.AtAnchor ? " at its anchor" : "")
-                : p.Move.ToString().ToLowerInvariant() + (p.DistanceToken != "" ? " " + read(p.DistanceToken) : "");
-            return move + ValueGap + read(p.DurationToken) + " s" + ValueGap + read(p.EaseToken) + (p.StaggerToken != "" ? ValueGap + "a row staggered by " + read(p.StaggerToken) + " s" : "")
-                + "; Calm the same; Reduced a " + read(EnterExitPresetRule.FadeDuration) + " s fade (or a cut)";
-        }
-
         [EditorPart("ap:uicues")]
         private void DrawCuesPart() => _showCues = DrawFramedFoldout(ref _showCues, DrawCuesSection, "Cues", FoldoutDefaultColor);
 

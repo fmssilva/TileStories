@@ -8,7 +8,7 @@
     border-top-left-radius: var(--ts-radius-l); border-top-right-radius: var(--ts-radius-l);
     border-bottom-left-radius: var(--ts-radius-l); border-bottom-right-radius: var(--ts-radius-l);
 }
-.ts-style-playful .cam-view { border-width: var(--ts-outline-width); }
+.ts-style-balloons .cam-view { border-width: var(--ts-outline-width); }
 /* the band of the wall's picture: the picture scaled up, a strip of its middle in view */
 .cam-view__pic {
     position: absolute; left: -40%; top: -60%; width: 230%; height: 230%;
@@ -54,7 +54,7 @@
     border-top-left-radius: var(--ts-radius-l); border-top-right-radius: var(--ts-radius-l);
     border-bottom-left-radius: var(--ts-radius-l); border-bottom-right-radius: var(--ts-radius-l);
 }
-.ts-style-playful .cam__off { border-width: var(--ts-outline-width); border-color: var(--ts-ink); }
+.ts-style-balloons .cam__off { border-width: var(--ts-outline-width); border-color: var(--ts-ink); }
 .cam__off > .ts-icon { width: var(--ts-touch-target); height: var(--ts-touch-target); color: var(--ts-ink); -unity-background-image-tint-color: var(--ts-ink); }
 /* the off page's words sit a little lower: the disc on the band's edge, the title under it (the Lab's figure page) */
 .cam.cam--off .entry-page__fig { padding-top: var(--ts-entry-figure); }
@@ -90,7 +90,7 @@
     border-top-left-radius: var(--ts-radius-xl); border-top-right-radius: var(--ts-radius-xl);
     border-bottom-left-radius: var(--ts-radius-xl); border-bottom-right-radius: var(--ts-radius-xl);
 }
-.ts-style-playful .entry-page--panel .entry-page__body { border-width: var(--ts-outline-width); border-color: var(--ts-outline); border-bottom-width: var(--ts-lip-m); }
+.ts-style-balloons .entry-page--panel .entry-page__body { border-width: var(--ts-outline-width); border-color: var(--ts-outline); border-bottom-width: var(--ts-lip-m); }
 .entry-page--panel .entry-page__mid { flex-grow: 0; }
 .entry-page--panel .entry-page__fig { padding-bottom: var(--ts-space-4); }
 .cam.entry-page--panel.cam--off .entry-page__fig { padding-top: 0; }

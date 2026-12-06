@@ -303,32 +303,70 @@ on("modelSig.sig",function(h){return sigWant(/^@D\.app\.effectPolicy/)?h+"#polic
    from running out: a row's demo left on the Lisbon 1755 wall (its Wall Life loops forever) goes back to the card's wall first */
 on("selfTestWords.before",function(){if(LAB.wall==="lisbon")setWall("ribeira")});
 
-/* ----- Marker Config › 2.5 In the world (round V7f2, the V9 study): the world's classes first (world/world.js D.wall.world), each an
-   accordion whose collapsed line is the table's row (Turn · Size · Gives way to · Under controls), then Orientation · LOD · Zoom ·
-   Displacement as they are. A piece declares its class in code; no per-piece field. Unity: WorldDocument (world.json), WorldClassEntry ----- */
-COMP["g:world"]=["Marker Config","The world's classes"];
+/* ----- the world container in the Editor (round V7f2, the V9 study; round V9L2, the developer 06 dec: each client in its own domain).
+   Marker Config › 2.5 In the world holds only the container's general rules (the screen band, who gives way, the default turn cap, what a
+   piece does under an open control, how far it reads) and a read-only list of who uses it and what each changed, each a link to its node.
+   Each client edits its own values in an "In the world" part on its own node (wcPart): On tap (2.7), the card on the wall and its line
+   (4.9), Azu (7.1), the markers (2.4), the labels (2.3), Time's patches (3.1.4). An empty field inherits (client › container › code,
+   world/world.js worldClassOf) and shows the inherited value greyed; a set value carries "Own · Reset" (a wall's theme pick's mark, 3.1 ›
+   Theme). Unity: WorldDocument (world.json) for the rules, each owner's file for its cell (guide.json, markers.json, card.json,
+   time.json, app/screens.json); WorldClassEntry ----- */
+COMP["g:world"]=["Marker Config","In the world: general rules"];
 var WR_TURN_MODES=[["cap","Toward the camera, up to a cap"],["face","Faces the camera"],["up","Faces the camera, up = the world's"],["plane","Lies on the wall"],["inherit","As its marker"]];
-/* a class's row as one line (its foldout's title): its turn, its size, who it gives way to, under an open control */
-function wrWorldSum(k){var r=D.wall.world[k],t=r.turn,z=r.size,u=function(v,un){return v==null?"":v+(un==="%"?" %":" px")};
-  var turn=t.mode==="cap"?"turns up to "+t.cap+"°":WR_TURN_MODES.filter(function(m){return m[0]===t.mode})[0][1].toLowerCase(),
-    size=(k==="marker"?"cm per level":k==="label"?"the marker's ratio":k==="patch"?"exact cm on the tiles":z.cm+" cm")+(z.min!=null||z.max!=null?" · "+(z.min!=null?u(z.min,z.min_u):"")+(z.max!=null?"–"+u(z.max,z.max_u):"")+" on the screen":"");
-  return turn+" · "+size+" · gives way to "+worldGivesWayTo(k)+" · "+(r.hide==="hide"?"hides under controls":r.hide==="fade"?"fades under controls":"stays under controls")}
+var WR_HIDE=[["hide","Hides"],["fade","Fades"],["stay","Stays"]];
 var WR_SIZE_RANGE={panel:{cm:[20,120,5],min:[10,60,5],max:[30,90,5]},azu:{cm:[5,40,1],min:[44,120,4],max:[64,160,4]},marker:{min:[44,96,2]},line:{cm:[0.1,2,0.1],min:[1,6,0.5]}};
-edPart("g:world",function(){return fo("g:world",'The world\'s classes <span class="sub">· every piece on the wall by its class: how it turns, its size, who gives way, under an open control</span>',null,function(){
-  return WORLD_CLASSES.map(function(c){var k=c.key,b="D.wall.world."+k,r=D.wall.world[k],R=WR_SIZE_RANGE[k]||{},z=r.size;
-    return fo("gw:"+k,esc(c.name)+' <span class="sub">· '+esc(wrWorldSum(k))+'</span>',null,function(){
-      return rowRo("Who declares it",c.who+" (in code)","Each piece declares its class in code and reads this row; no piece has a value of its own (modes, not per-piece overrides).")+
-        (r.turn.mode==="inherit"?rowRo("Turn","As its marker","A name turns with its marker (Orientation, below)."):
-          row("Turn",psel(b+".turn.mode",WR_TURN_MODES.filter(function(m){return m[0]!=="inherit"})),"How the piece turns as the visitor walks round: toward the camera up to a cap, always facing it (up = the world's: a marker stays upright), or lying on the wall's plane."))+
-        (r.turn.mode==="cap"?row(k==="panel"?"Turn toward me":"Turn, at most",pslider(b+".turn.cap",0,90,5),"0: it lies on the wall; 90: it always faces the phone; between: it turns toward the phone up to this angle and the rest of the angle is seen (30 by default, the V9 study). On tap and the card on the wall share it."):"")+
-        (k==="marker"?edRefRow("Size on the wall: cm per level",null,"2.2","g:6"):R.cm?row("Size on the wall (cm)",pslider(b+".size.cm",R.cm[0],R.cm[1],R.cm[2]),k==="panel"?"The panel's width on the real wall: 60 cm by default; its content is drawn at its own width (the card: 390 px) and scaled as a whole.":"Its size on the real wall."):rowRo("Size",k==="label"?"the marker's ratio":"exact cm on the tiles","Declared by the piece: "+(k==="label"?"a name follows its marker's size.":"a patch covers its tiles exactly.")))+
-        (R.min?row("At least on the screen ("+z.min_u+")",pslider(b+".size.min",R.min[0],R.min[1],R.min[2]),k==="panel"?"Its floor as a share of the screen's width (20 % by default: far away the words are small; the visitor walks closer or pinches).":k==="marker"?"A tap target never under 44 px (the data: drawn from the tablet session).":"Never smaller than this on the screen."):"")+
-        (R.max?row("At most on the screen ("+z.max_u+")",pslider(b+".size.max",R.max[0],R.max[1],R.max[2]),"Never larger than this on the screen."):"")+
-        rowRo("Gives way to",worldGivesWayTo(k),"The one ladder, in code: an open panel › Azu › the markers › the labels; lines and patches never move. Among markers the level decides; a tie: the lower priority gives way.")+
-        row("Under an open control",pseg(b+".hide",["hide","fade","stay"],["Hides","Fades","Stays"]),"What it does under an open control (the Mini, a sheet, the guide's panel, the pop-out): the one free band (world/world.js worldBand).")+
-        (k==="panel"?row("Line, at most (cm)",pslider(b+".line_cm",20,150,5),"How far from its place the panel may stand, in cm on the real wall (60 by default): the side with the most free wall within it, clear of the place, the other markers, the search and the bar.")+
-          rowRo("Readable","up to about 1.1 m","Passive: text M at 60 cm and 20 % of the screen reads down to ~11 px at about 1.1 m; farther, the visitor walks closer or pinches."):"")},3)}).join("")},2)});
-function wrWorldDemo(){cwDemo()}
-rowDemos(function(key){if(/^D\.wall\.world\./.test(key))return{wall:true,wait:0,act:wrWorldDemo,ring:".cwall .wpanel"}});
-/* the self-test's signature: the wall panel as placed (its box, scale and turn), the markers and names hidden this frame */
-on("modelSig.sig",function(h){if(!sigWant(/^@D\.wall\.world\./))return h;var t=ph.querySelector(".cwall .wpanel");return h+"#world:"+(t?t.style.cssText+(t.classList.contains("wp--under")?"under":""):"")+":"+(WORLD.placed||[]).filter(function(q){return q.hidden}).length+":"+wpScale().toFixed(3)});
+function wcSet(v){return v!=null&&v!==""}
+function wcName(list,k){var m=list.filter(function(x){return x[0]===k})[0];return m?m[1]:String(k)}
+/* a number row on a path whose empty value inherits: the slider at the inherited value, greyed, "inherits" after the label (its tooltip
+   says from where); set, "Own · Reset" (empties it) */
+function wcNum(label,path,r,inh,from,h,unit){var v=getPath(path),own=wcSet(v),
+    mark=own?'<span class="sct own" data-set="wc.reset" data-v="'+esc(path)+'" role="button" tabindex="0" title="Set here: Reset empties it, so it inherits '+esc(inh+(unit||""))+' from '+esc(from)+' again">Own · Reset</span>':
+      '<span class="sct inh" title="Empty: it inherits '+esc(inh+(unit||""))+' from '+esc(from)+'">inherits</span>';
+  return row(label,slider("@"+path,r[0],r[1],r[2],own?v:inh),h,false,mark)}
+/* a choice row on a path whose empty value inherits: "As … (the inherited choice)" first, pressed while empty */
+function wcSeg(label,path,list,inhKey,from,h,first){var v=getPath(path),cur=wcSet(v)?String(v):"";
+  return row(label,seg("@"+path,[""].concat(list.map(function(x){return x[0]})),[first||"As "+from+" ("+wcName(list,inhKey)+")"].concat(list.map(function(x){return x[1]})),cur),h)}
+/* where an empty field of a client inherits from: the container when it sets that rule, else the framework's default */
+function wcFrom(rule){var W=D.wall.world;return rule==="cap"&&wcSet(W.turn.cap)||rule==="hide"&&wcSet(W.hide)?"the wall's rule":"the default"}
+/* ----- 2.5's general rules ----- */
+edPart("g:world",function(){return fo("g:world",'General rules <span class="sub">· for every piece on the wall; each piece\'s own values sit in its own node</span>',null,function(){
+  var W=D.wall.world,tok=parseFloat(themeVar("--ts-space-4"))||16;
+  return wcNum("Screen band margin (px)","D.wall.world.band.margin",[0,40,2],tok,"the theme (space-4)","The free band every piece keeps inside: the screen less this margin, the top row (the search, a route's strip, a notice under the search), the bar and every open control low on the screen (the Mini, a sheet, the guide's panel, the pop-out). Empty: the theme's space-4."," px")+
+    rowRo("Who gives way","an open panel › Azu › the markers › the labels; lines and patches never move","The one ladder, in code (never a cell): a piece lower on it moves or hides for one higher. Among markers the level decides; a tie: the lower priority gives way.")+
+    wcNum("Turn, at most (default)","D.wall.world.turn.cap",[0,90,5],WORLD_RULES_DEF.turn.cap,"the default","Every piece that turns toward the camera up to a cap (the wall panel) takes this cap unless its own In the world sets one: 0 lies on the wall, 90 always faces the phone, between it turns up to this angle and the rest of the angle is seen (30 by default, the V9 study).","°")+
+    wcSeg("Under an open control (default)","D.wall.world.hide",WR_HIDE,"","each piece's own","What a piece does under an open control (the Mini, a sheet, the guide's panel, the pop-out) unless its own In the world says: empty, each class's default (panels, Azu, markers and names hide; lines fade; patches stay).","Each piece's own")+
+    rowRo("Readable","up to about 1.1 m","Passive: text M on a 60 cm panel at 20 % of the screen reads down to ~11 px at about 1.1 m; farther, the visitor walks closer or pinches.")+
+    '<div class="sub2 gth">Who uses it and what it changes <span class="sub">· read only; each one\'s values in its own node</span></div>'+
+    WORLD_CLIENTS.map(function(c){var ch=worldChanged(c.key),cl=WORLD_CLASSES.filter(function(x){return x.key===c.cls})[0].name;
+      return edRefRow(c.name===cl?c.name:c.name+" · "+cl,null,c.node,"wc:"+c.key).replace('<div><button','<div><span class="uses">'+esc(ch.length?ch.join(", "):"inherits everything")+'</span> <button')}).join("")+
+    WORLD_LINES.map(function(l){return l.node==="2.5"?rowRo(l.name+" · Line",l.at+", below","Its home is on this node."):edRefRow(l.name+" · Line ("+l.at+")",null,l.node)}).join("")},2)});
+/* ----- each client's In the world part, on its own node ----- */
+function wcPart(key){var c=worldClient(key),k=c.cls,b=c.path,own=getPath(b)||{},inh=worldClassOf(key,true),now=worldClassOf(key),R=WR_SIZE_RANGE[k]||{},z=inh.size,
+    u=function(x){return x==="%"?" %":" px"},h="";
+  if(k==="label")h+=rowRo("Turn","As its marker","A name turns with its marker (2.4 › In the world).");
+  else if(k==="line"||k==="patch")h+=rowRo("Turn","Lies on the wall","Declared by the piece: it lies on the wall's plane.");
+  else{h+=wcSeg("Turn",b+".turn.mode",WR_TURN_MODES.filter(function(m){return m[0]!=="inherit"}),inh.turn.mode,"the default","How it turns as the visitor walks round: toward the camera up to a cap, always facing it (up = the world's: a marker stays upright), or lying on the wall's plane.");
+    if(now.turn.mode==="cap")h+=wcNum("Turn, at most",b+".turn.cap",[0,90,5],inh.turn.cap,wcFrom("cap"),"0: it lies on the wall; 90: it always faces the phone; between: it turns toward the phone up to this angle and the rest of the angle is seen. Empty: the wall's rule (2.5), else 30.","°")}
+  if(k==="marker")h+=edRefRow("Size on the wall: cm per level",null,"2.2","g:6");
+  else if(R.cm)h+=wcNum("Size on the wall (cm)",b+".size.cm",R.cm,z.cm,"the default",k==="panel"?"Its width on the real wall: 60 cm by default; its content is drawn at its own width (the card: 390 px) and scaled as a whole.":k==="azu"?"Azu's height on the real wall (15 cm by default).":"Its width on the real wall.");
+  else h+=rowRo("Size",k==="label"?"the marker's ratio":"exact cm on the tiles","Declared by the piece: "+(k==="label"?"a name follows its marker's size.":"a patch covers its tiles exactly."));
+  if(R.min)h+=wcNum("At least on the screen ("+z.min_u+")",b+".size.min",R.min,z.min,"the default",k==="panel"?"Its floor as a share of the screen's width (20 % by default: far away the words are small; the visitor walks closer or pinches).":k==="marker"?"A tap target never under 44 px.":"Never smaller than this on the screen.",u(z.min_u));
+  if(R.max)h+=wcNum("At most on the screen ("+z.max_u+")",b+".size.max",R.max,z.max,"the default","Never larger than this on the screen.",u(z.max_u));
+  h+=wcSeg("Under an open control",b+".hide",WR_HIDE,inh.hide,wcFrom("hide"),"What it does under an open control (the Mini, a sheet, the guide's panel, the pop-out). Empty: the wall's rule (2.5), else its class's default.");
+  if(k==="panel")h+=wcNum("Line, at most (cm)",b+".line_cm",[20,150,5],inh.line_cm,"the default","How far from its place it may stand, in cm on the real wall (60 by default): the side with the most free wall within it, clear of the place, the other markers, the search and the bar."," cm");
+  h+=rowRo("Gives way to",worldGivesWayTo(k),"The one ladder (Marker Config › 2.5 In the world): an open panel › Azu › the markers › the labels; lines and patches never move.");
+  return h+edRefRow("General rules: the screen band, the ladder, the defaults",null,"2.5","g:world")}
+WORLD_CLIENTS.forEach(function(c){COMP["wc:"+c.key]=[c.name,"In the world"];
+  edPart("wc:"+c.key,function(){return fo("wc:"+c.key,(c.key==="cardline"?'Its line <span class="sub">· from the tablet to its place':'In the world <span class="sub">· its turn, size and place among the pieces on the wall')+'; empty = the general rules (2.5)</span>',null,function(){return wcPart(c.key)},2)})});
+/* Own · Reset: the field empties and inherits again (one Undo step) */
+on("setOpt.answer",function(key,v){if(key!=="wc.reset")return;setPath(v,null);renderAll(true);show("main");return true});
+/* the demos: a panel's on the wall (the card on the wall, or On tap's float: world-rows' own D.app.onTap demo), Azu's a tour on the wall,
+   the rules, the markers', the labels' and the patches' the card on the wall over the places (its line too) */
+rowDemos(function(key){if(/^D\.guide\.azu\.world\./.test(key))return{wall:true,wait:0,act:function(){wtDemoTour("g3")},ring:".azfab|.wt-ball"};
+  if(/^D\.(wall\.(world|markers\.world|labels\.world|time\.patches\.world)|card\.onWall\.world)\./.test(key))return{wall:true,wait:0,act:function(){cwDemo()},ring:".cwall .wpanel"}});
+/* the self-test's signature: what each client's readers make of its class (the panels' scale, reach and turn at 30°, the tablet as placed
+   and under a control, its line, Azu's size, what hides under the open panel), and the band */
+on("modelSig.sig",function(h){if(!sigWant(/^@D\.(wall\.(world|markers|labels|time\.patches)|app\.onTap\.world|card\.onWall\.world|guide\.azu)\./))return h;var t=ph.querySelector(".cwall .wpanel"),B=worldBand();
+  return h+"#world:"+(t?t.style.cssText+(t.classList.contains("wp--under")?"under":""):"")+":"+(WORLD.placed||[]).filter(function(q){return q.hidden}).length+":"+
+    JSON.stringify([["ontap","cardwall"].map(function(c){return[wpScale(c).toFixed(3),Math.round(wpReachPx(c)),worldTurn(30,c)]}),wpLineWidth().toFixed(2),Math.round(wtAzuSize()),
+      worldClassOf("markers").hide,worldClassOf("labels").hide,worldClassOf("cardwall").hide,[B.x0,B.y0,B.x1,B.y1].map(Math.round)])});

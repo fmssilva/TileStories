@@ -93,7 +93,7 @@
 .nav-tabs__tab--icon.nav-tabs__tab--current,
 .nav-tabs__tab--icon.nav-tabs__tab--current:hover,
 .nav-tabs__tab--icon.nav-tabs__tab--current:active {
-    background-color: var(--ts-button-glass);
+    background-color: var(--ts-tonal);
 }
 
 .nav-tabs__tab--icon .nav-tabs__underline {
@@ -928,7 +928,7 @@
 
 /* Playful (M2.0, the Lab's components/card.css and nav.css): Next up on the flat panel frame; the card's full-width bar under the
    frame's ink line along its top */
-.ts-style-playful .nav-next-up { border-top-width: 0; background-color: var(--ts-clear); }
-.ts-style-playful.ts-mode-light .nav-next-up { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/panel.png#panel"); }
-.ts-style-playful.ts-mode-dark .nav-next-up { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/panel-d.png#panel-d"); }
-.ts-style-playful .nav-bar__surface { border-top-width: var(--ts-outline-width); border-color: var(--ts-outline); }
+.ts-style-balloons .nav-next-up { border-top-width: 0; background-color: var(--ts-clear); }
+.ts-style-balloons.ts-mode-light .nav-next-up { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/panel.png#panel"); }
+.ts-style-balloons.ts-mode-dark .nav-next-up { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/panel-d.png#panel-d"); }
+.ts-style-balloons .nav-bar__surface { border-top-width: var(--ts-outline-width); border-color: var(--ts-outline); }

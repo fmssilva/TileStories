@@ -12,7 +12,7 @@ namespace TileStories.Editor.Tests
     public class EffectRoleRuleTests
     {
         private static EffectLibrary Lib => EffectLibraryDefaults.Shared;
-        private static readonly string[] Styles = { EffectLibraryDefaults.Premium, EffectLibraryDefaults.Playful };
+        private static readonly string[] Styles = { EffectLibraryDefaults.Glass, EffectLibraryDefaults.Balloons };
 
         [Test]
         public void FourteenRoles_NineMotion_ThreeSounds_TwoHaptics()
@@ -48,27 +48,27 @@ namespace TileStories.Editor.Tests
         {
             string Of(string style, string role) => EffectRoleRule.Resolve(Lib, style, role).Key;
             CollectionAssert.AreEqual(new[] { "rise", "grow", "rise", "exit_fade", "dim_shrink", "shine", "zoom_preview", "swipe", "parallax", "tick", "open", "found", "selection_tick", "success" },
-                EffectRoles.All.Select(r => Of(EffectLibraryDefaults.Premium, r)));
+                EffectRoles.All.Select(r => Of(EffectLibraryDefaults.Glass, r)));
             CollectionAssert.AreEqual(new[] { "bounce_in", "bounce_anchor", "side", "shrink_away", "lip_down", "wiggle", "pop_page", "card_deck", "parallax_soft", "pop", "boop", "reward_chime", "light", "reward" },
-                EffectRoles.All.Select(r => Of(EffectLibraryDefaults.Playful, r)));
+                EffectRoles.All.Select(r => Of(EffectLibraryDefaults.Balloons, r)));
         }
 
         [Test]
         public void APartsOwnPick_Wins_FromTheStyleTakesTheDefault()
         {
-            var own = EffectRoleRule.Resolve(Lib, EffectLibraryDefaults.Premium, EffectRoles.Press, "squash");
+            var own = EffectRoleRule.Resolve(Lib, EffectLibraryDefaults.Glass, EffectRoles.Press, "squash");
             Assert.AreEqual(("squash", false), (own.Key, own.FromStyle));
             foreach (string style in new[] { null, "", EffectRoleRule.FromTheStyle })
-                Assert.AreEqual("dim_shrink", EffectRoleRule.Resolve(Lib, EffectLibraryDefaults.Premium, EffectRoles.Press, style).Key);
-            Assert.AreEqual("hmm", EffectRoleRule.Resolve(Lib, EffectLibraryDefaults.Playful, EffectRoles.SuccessSound, "hmm").Sound.Key);
+                Assert.AreEqual("dim_shrink", EffectRoleRule.Resolve(Lib, EffectLibraryDefaults.Glass, EffectRoles.Press, style).Key);
+            Assert.AreEqual("hmm", EffectRoleRule.Resolve(Lib, EffectLibraryDefaults.Balloons, EffectRoles.SuccessSound, "hmm").Sound.Key);
         }
 
         [Test]
         public void APickFromAnotherShelf_OrAnUnknownStyle_IsAnError()
         {
-            Assert.Throws<ArgumentException>(() => EffectRoleRule.Resolve(Lib, EffectLibraryDefaults.Premium, EffectRoles.EnterContent, "dim_shrink"), "a press preset for an entrance");
-            Assert.Throws<ArgumentException>(() => EffectRoleRule.Resolve(Lib, EffectLibraryDefaults.Premium, EffectRoles.PressHaptic, "tick"), "a sound for a haptic");
-            Assert.Throws<ArgumentException>(() => EffectRoleRule.Resolve(Lib, EffectLibraryDefaults.Premium, EffectRoles.Press, "nope"), "no such preset");
+            Assert.Throws<ArgumentException>(() => EffectRoleRule.Resolve(Lib, EffectLibraryDefaults.Glass, EffectRoles.EnterContent, "dim_shrink"), "a press preset for an entrance");
+            Assert.Throws<ArgumentException>(() => EffectRoleRule.Resolve(Lib, EffectLibraryDefaults.Glass, EffectRoles.PressHaptic, "tick"), "a sound for a haptic");
+            Assert.Throws<ArgumentException>(() => EffectRoleRule.Resolve(Lib, EffectLibraryDefaults.Glass, EffectRoles.Press, "nope"), "no such preset");
             Assert.Throws<ArgumentException>(() => EffectRoleRule.Resolve(Lib, "neon", EffectRoles.Press), "no such style");
         }
 
@@ -88,9 +88,9 @@ namespace TileStories.Editor.Tests
         {
             foreach (string role in EffectRoles.Motion)
             {
-                var glass = EffectRoleRule.Resolve(Lib, EffectLibraryDefaults.Premium, role).Motion;
+                var glass = EffectRoleRule.Resolve(Lib, EffectLibraryDefaults.Glass, role).Motion;
                 if (glass.Keyframes.Count == 0) continue;
-                // - the Premium theme's emphasis ease is ease-out-circ (LabThemeExpected); a literal curve is its own
+                // - the Premium theme's emphasis ease is ease-out-circ (theme.json); a literal curve is its own
                 string ease = glass.EaseToken.StartsWith("--") ? "ease-out-circ" : glass.EaseToken;
                 double peak = Enumerable.Range(0, 201).Select(i => EffectCurveRule.Sample(glass, MotionForm.Play, i / 200.0, ease).ScaleX).Max();
                 double top = glass.Keyframes.Max(k => k.ScaleX);
@@ -98,7 +98,7 @@ namespace TileStories.Editor.Tests
             }
             foreach (string role in new[] { EffectRoles.EnterContent, EffectRoles.EnterPanel })
             {
-                var b = EffectRoleRule.Resolve(Lib, EffectLibraryDefaults.Playful, role).Motion;
+                var b = EffectRoleRule.Resolve(Lib, EffectLibraryDefaults.Balloons, role).Motion;
                 double peak = Enumerable.Range(0, 201).Select(i => EffectCurveRule.Sample(b, MotionForm.Play, i / 200.0, b.EaseToken).ScaleX).Max();
                 Assert.Greater(peak, 1.01, "Balloons " + role + " (" + b.Name + "): swells past rest");
                 Assert.Less(peak, 1.06, "...gently");

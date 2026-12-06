@@ -21,7 +21,7 @@ namespace TileStories.Editor
         public const string FlagDev = "DEV";
         public const string KindRow = "row", KindPick = "pick", KindCue = "cue", KindMedia = "media";
         public const string KindRef = "ref", KindPassive = "passive", KindGroup = "group", KindList = "list";
-        public const string CellNone = "none", CellStyleMode = "style-mode";
+        public const string CellNone = "none", CellThemeMode = "theme-mode";
 
         public const string ScopeApp = "app", ScopeWall = "wall", ScopeEditor = "editor";
 

@@ -149,6 +149,8 @@
 .ts-ibtn--plain.ts-ibtn--over-media .ts-ibtn__disc,.ts-ibtn--outline.ts-ibtn--over-media .ts-ibtn__disc{background:var(--ts-clear);color:var(--ts-on-scrim)}
 .ts-ibtn--main.ts-ibtn--over-media .ts-ibtn__disc{background:var(--ts-glass-over-ink);color:var(--ts-glass-over-on);box-shadow:0 var(--ts-space-1) var(--ts-space-3) var(--ts-glass-over-shadow)}
 .ts-style-balloons .ts-ibtn--plain .ts-ibtn__disc,.ts-style-balloons .ts-ibtn--outline .ts-ibtn__disc{border-color:var(--ts-clear)}
+/* round V9L2: a field's own tools (the search's mic and Filters) in Playful: the glyph on the field, no drawn ring, lip or ground of their own (the field is the piece) */
+.ts-style-balloons .ts-ibtn--in-field.ts-ibtn--in-field .ts-ibtn__disc{background:var(--ts-clear);border-color:var(--ts-clear);box-shadow:none}
 
 /* ----- round L1b: colour = role (App › 1.2.1 Button colours; R2 §2.1). An action's button takes its role's face, lip and ink (Soft by
    role, Bold by role); Accent leaves every action on the action ground, the main one the accent. Unity: ButtonView / IconButtonView's
@@ -218,6 +220,6 @@
 .ts-frames-gen .ts-btn--lip-under.ts-btn--l:not(.ts-btn--text):not(.ts-btn--soft):not(.ts-btn--over-media):not(:active):not(.ts-btn--pressed):not(.ts-btn--disabled){box-shadow:0 var(--ts-lip-l) 0 0 var(--role-lip, var(--ts-shadow-hard))}
 .ts-frames-gen .ts-btn--lip-under.ts-btn--focus:not(.ts-btn--text):not(.ts-btn--soft):not(.ts-btn--over-media){box-shadow:0 var(--ts-lip-m) 0 0 var(--role-lip, var(--ts-shadow-hard)),0 0 0 calc(var(--ts-focus-gap) + var(--ts-focus-width)) var(--ts-accent-ring)}
 .ts-frames-gen .ts-btn--lip-under.ts-btn--open:not(.ts-btn--text):not(.ts-btn--soft):not(.ts-btn--over-media){box-shadow:0 var(--ts-lip-m) 0 0 var(--role-lip, var(--ts-shadow-hard)),0 0 0 var(--ts-chosen-border) var(--ts-accent-ring)}
-.ts-frames-gen .ts-ibtn--lip-under:not(.ts-ibtn--plain):not(.ts-ibtn--outline):not(.ts-ibtn--over-media) .ts-ibtn__disc{border-color:var(--ts-clear);border-image:var(--kg-pill-up)}
-.ts-frames-gen .ts-ibtn--lip-under:not(.ts-ibtn--plain):not(.ts-ibtn--outline):not(.ts-ibtn--over-media):not(.ts-ibtn--open):not(:active):not(.ts-ibtn--pressed) .ts-ibtn__disc{box-shadow:0 var(--ts-lip-m) 0 0 var(--role-lip, var(--ts-shadow-hard))}
-.ts-frames-gen .ts-ibtn--lip-under:not(.ts-ibtn--plain):not(.ts-ibtn--outline):not(.ts-ibtn--over-media):is(:active,.ts-ibtn--pressed) .ts-ibtn__disc{border-image:var(--kg-pill)}
+.ts-frames-gen .ts-ibtn--lip-under:not(.ts-ibtn--plain):not(.ts-ibtn--outline):not(.ts-ibtn--over-media):not(.ts-ibtn--in-field) .ts-ibtn__disc{border-color:var(--ts-clear);border-image:var(--kg-pill-up)}
+.ts-frames-gen .ts-ibtn--lip-under:not(.ts-ibtn--plain):not(.ts-ibtn--outline):not(.ts-ibtn--over-media):not(.ts-ibtn--in-field):not(.ts-ibtn--open):not(:active):not(.ts-ibtn--pressed) .ts-ibtn__disc{box-shadow:0 var(--ts-lip-m) 0 0 var(--role-lip, var(--ts-shadow-hard))}
+.ts-frames-gen .ts-ibtn--lip-under:not(.ts-ibtn--plain):not(.ts-ibtn--outline):not(.ts-ibtn--over-media):not(.ts-ibtn--in-field):is(:active,.ts-ibtn--pressed) .ts-ibtn__disc{border-image:var(--kg-pill)}

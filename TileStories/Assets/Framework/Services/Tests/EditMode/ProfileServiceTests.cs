@@ -26,8 +26,8 @@ namespace TileStories.Editor.Tests
                 Audiences = new[] { "expert", "fun" }, Lengths = new[] { "quick", "normal", "deep" },
                 DefaultAudience = "expert", DefaultLength = "normal",
                 AgeBands = new Dictionary<string, string> { ["expert"] = "12+", ["fun"] = "7-11" },
-                Styles = new[] { "premium", "playful" }, Modes = new[] { "light", "dark" }, ThemeMode = "light",
-                WallStyle = "premium", WallMode = "light", PhoneMode = "light",
+                Themes = new[] { "premium", "playful" }, Modes = new[] { "light", "dark" }, ThemeMode = "light",
+                WallTheme = "premium", WallMode = "light", PhoneMode = "light",
             };
             _knobs = new Dictionary<string, string> { ["motion"] = "follow" };
             _adaptive = true;
@@ -43,6 +43,18 @@ namespace TileStories.Editor.Tests
         {
             (_languages.Phone, _languages.OpensIn, _languages.Near) = (phone, opensIn, near);
             return Service().Language;
+        }
+
+        // A profile saved before the Theme rename (V7a 9): its pick under "style" is read as the Theme, and the next Theme pick drops it
+        [Test]
+        public void AProfileSavedBeforeTheRename_ItsStylePick_IsTheTheme_UntilTheNextPick()
+        {
+            _store.Set(ProfileService.Key("style"), "playful");
+            Assert.AreEqual("playful", Service().Stored().theme, "the old key reads as the Theme");
+            Assert.AreEqual("playful", Service().Resolved.Options.Theme, "and resolves");
+            Service().Set(ProfileService.Theme, "premium", ProfileService.SettingsSource);
+            Assert.AreEqual("premium", Service().Stored().theme);
+            Assert.IsFalse(_store.TryGet(ProfileService.Key("style"), out string _), "the old key is gone");
         }
 
         // The language, resolved once with the profile: no pick, the phone's language when the wall has it (another region by
@@ -105,7 +117,7 @@ namespace TileStories.Editor.Tests
         {
             var service = Service();
             var o = service.Resolved.Options;
-            Assert.AreEqual(("expert", "12+", "normal", "premium", "light", "m"), (o.Audience, o.AgeBand, o.Length, o.Style, o.Mode, o.Text));
+            Assert.AreEqual(("expert", "12+", "normal", "premium", "light", "m"), (o.Audience, o.AgeBand, o.Length, o.Theme, o.Mode, o.Text));
             Assert.AreEqual("phone", service.Profile.lang, "the language follows the phone (the wall's Opens in: Phone)");
             Assert.IsFalse(service.Resolved.Motion.Reduce);
             CollectionAssert.IsEmpty(_store.Keys, "reading the profile writes nothing");
@@ -124,13 +136,13 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(resolves + 1, service.Resolves, "asking again resolves nothing");
             Assert.IsTrue(_store.TryGet("ts.profile.audience", out string stored) && stored == "fun", "the pick is in the profile slice");
 
-            service.Set(ProfileService.Style, "playful", "settings");
+            service.Set(ProfileService.Theme, "playful", "settings");
             service.Set(ProfileService.Mode, "dark", "settings");
             service.Set(ProfileService.Length, "deep", "settings");
             service.Set(ProfileService.Lang, "pt", "settings");
             service.Set(ProfileService.Text, "xl", "settings");
             var relaunched = Service().Resolved.Options;
-            Assert.AreEqual(("fun", "deep", "playful", "dark", "xl"), (relaunched.Audience, relaunched.Length, relaunched.Style, relaunched.Mode, relaunched.Text));
+            Assert.AreEqual(("fun", "deep", "playful", "dark", "xl"), (relaunched.Audience, relaunched.Length, relaunched.Theme, relaunched.Mode, relaunched.Text));
             Assert.AreEqual("pt", Service().Profile.lang);
             Assert.AreEqual(1.36, relaunched.Step, 1e-9);
         }
@@ -205,11 +217,11 @@ namespace TileStories.Editor.Tests
             var service = Service();
             service.Set(ProfileService.Audience, "fun", "settings");
             var first = service.Resolved.Options;
-            service.Set(ProfileService.Style, "playful", "settings");
+            service.Set(ProfileService.Theme, "playful", "settings");
             service.Set(ProfileService.Mode, "dark", "settings");
             var second = service.Resolved.Options;
-            Assert.AreEqual(("expert", "normal", "premium", "light"), (first.Audience, first.Length, first.Style, first.Mode), "the defaults");
-            Assert.AreEqual((first.Audience, first.Length, first.Style, first.Mode, first.Text), (second.Audience, second.Length, second.Style, second.Mode, second.Text));
+            Assert.AreEqual(("expert", "normal", "premium", "light"), (first.Audience, first.Length, first.Theme, first.Mode), "the defaults");
+            Assert.AreEqual((first.Audience, first.Length, first.Theme, first.Mode, first.Text), (second.Audience, second.Length, second.Theme, second.Mode, second.Text));
             Assert.AreEqual("expert", service.Profile.audience, "the profile in force is the defaults'");
             CollectionAssert.IsEmpty(_logged, "no profile change while Adaptive is off");
             Assert.AreEqual("fun", service.Stored().audience, "the picks are stored");
@@ -217,7 +229,7 @@ namespace TileStories.Editor.Tests
             // - the switch is read at each resolve: On shows the stored picks
             _adaptive = true;
             service.Refresh();
-            Assert.AreEqual(("fun", "playful", "dark"), (service.Resolved.Options.Audience, service.Resolved.Options.Style, service.Resolved.Options.Mode));
+            Assert.AreEqual(("fun", "playful", "dark"), (service.Resolved.Options.Audience, service.Resolved.Options.Theme, service.Resolved.Options.Mode));
         }
 
         [Test]

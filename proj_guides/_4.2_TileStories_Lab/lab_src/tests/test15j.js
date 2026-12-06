@@ -94,16 +94,16 @@ const { chromium, labUrl } = require('./pw');
   ok('[world] ot_world: ' + wo[1], wo[0] === true, wo);
   await R(base + 'ui.tab="global";ui.level=9;ui.q="";ui.op={"n:2.7":true,"tap:looks":true,"tapc:compose":true};renderEditor();appTapDemo(30);""'); await W(700);
   const w0 = await J('[!!ph.querySelector(".tapc .tap-plane"),undoCan().undo]');
-  // round V7f2: Facing left the composer: the Wall panel class's Turn toward me (2.5 In the world) at 90 makes the float face the phone
-  await R('edGoNode("2.5");""'); await W(800); await R('["g:world","gw:panel"].forEach(function(id){var f=ed.querySelector("[data-fo=\'"+id+"\']");if(f&&!f.open)f.querySelector("summary").click()});""'); await W(500);
-  const capIn = p.locator('#ed input.u[data-num="@D.wall.world.panel.turn.cap"]').first();
+  // round V7f2: Facing left the composer: On tap's In the world › Turn, at most (2.7; round V9L2) at 90 makes the float face the phone
+  await R('edGoNode("2.7|wc:ontap");""'); await W(800); await R('["wc:ontap"].forEach(function(id){var f=ed.querySelector("[data-fo=\'"+id+"\']");if(f&&!f.open)f.querySelector("summary").click()});""'); await W(500);
+  const capIn = p.locator('#ed input.u[data-num="@D.app.onTap.world.turn.cap"]').first();
   const fOk = await capIn.fill('90').then(() => capIn.press('Enter')).then(() => true, () => false); await W(400); await R('ui.tab="global";ui.op["n:2.7"]=true;ui.op["tap:looks"]=true;ui.op["tapc:compose"]=true;renderEditor();if(!ui.tap)appTapDemo(30);""'); await W(700);
-  const w1 = await J('(function(){var f=ph.querySelector(".tapc .tap-float");return{pl:D.wall.world.panel.turn.cap,plane:!!ph.querySelector(".tapc .tap-plane"),tf:f?getComputedStyle(f).transform:"",line:!!ph.querySelector(".tapc > .tap-line"),u:undoCan().undo,facing:!!ed.querySelector("[data-sel=\'@D.app.onTap.compose.facing\']")}})()');
+  const w1 = await J('(function(){var f=ph.querySelector(".tapc .tap-float");return{pl:worldClassOf("ontap").turn.cap,plane:!!ph.querySelector(".tapc .tap-plane"),tf:f?getComputedStyle(f).transform:"",line:!!ph.querySelector(".tapc > .tap-line"),u:undoCan().undo,facing:!!ed.querySelector("[data-sel=\'@D.app.onTap.compose.facing\']")}})()');
   const lOk = await p.locator('#ed [data-sel="@D.app.onTap.compose.line"]').first().selectOption('none').then(() => true, () => false); await W(400); await R('if(!ui.tap)appTapDemo(30);""'); await W(500);
   const w2 = await J('{line:pv("D.app.onTap.compose.line"),drawn:!!ph.querySelector(".tapc .tap-line"),u:undoCan().undo}');
   await p.keyboard.press('Control+z'); await W(300); await p.keyboard.press('Control+z'); await W(400);
-  const w3 = await J('[D.wall.world.panel.turn.cap,pv("D.app.onTap.compose.line")]');
-  ok('[world] 2.5 › In the world › Wall panel › Turn toward me 90 (typed, turned 30°; round V7f2: no Facing in the 2.7 Compose): no plane, the float upright, its line on the screen; Line None (a real click): no line; each one Undo step, Undo puts both back',
+  const w3 = await J('[worldClassOf("ontap").turn.cap,pv("D.app.onTap.compose.line")]');
+  ok('[world] 2.7 › In the world › Turn, at most 90 (typed, turned 30°; round V7f2: no Facing in the 2.7 Compose): no plane, the float upright, its line on the screen; Line None (a real click): no line; each one Undo step, Undo puts both back',
     w0[0] && fOk && w1.pl === 90 && !w1.facing && !w1.plane && /^(none|matrix\()/.test(w1.tf) && w1.line && w1.u === w0[1] + 1 && lOk && w2.line === 'none' && !w2.drawn && w2.u === w0[1] + 2 && w3[0] === 30 && w3[1] === 'recipe', { w0, fOk, w1, lOk, w2, w3 });
   // round L1c: the palace in the middle of the view (at the wall's default pan Playful's float, its 56 disc and 1.6 x title, docks at the foot)
   const cells = await J('(function(){var out={};["premium","playful"].forEach(function(st){P.profile.theme=st;emit("profileChanged","theme");tapClose();camTurn(0,0,0);appTapDemo(0);var l=ph.querySelector(".tapc .tap-line");out[st]=[ui.tap&&ui.tap.plan&&ui.tap.plan.line,l?l.getAttribute("class"):""]});P.profile.theme="premium";emit("profileChanged","theme");tapClose();return out})()');
@@ -132,7 +132,7 @@ const { chromium, labUrl } = require('./pw');
     const r = await J('(function(){' + setup + 'var out={spot:0,dock:0,none:0,cm:[]};D.wall.pois.forEach(function(q){if(!q.card||q.soon)return;tapClose();mainLookAt(q.pos.x/D.wall.plane.w,q.pos.y/D.wall.plane.h);camTurn(0,0,0);renderPhone(false);tapOpen(q.id);' +
       'if(!ui.tap)out.none++;else if(ui.tap.docked)out.dock++;else{out.spot++;out.cm.push(Math.round(ui.tap.spot.cm))}});tapClose();return out})()');
     console.log('REACH ' + label + ': ' + r.spot + ' free spots, ' + r.dock + ' docked (line ' + r.cm.join(',') + ' cm)'); return r };
-  await R(base + 'D.wall.world.panel.line_cm=60;""');
+  await R(base + 'D.app.onTap.world.line_cm=null;""');
   const rs = await reach('', 'the short wall, 60 cm');
   const rr = await reach('if(!LAB.realLength)rtRealLength(true);', 'the 22.5 m wall (Real length), 60 cm');
   await R('if(LAB.realLength)rtRealLength(false);""');

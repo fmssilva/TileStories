@@ -18,8 +18,8 @@
 .ts-type--ornament { font-size: var(--ts-size-ornament); color: var(--ts-accent-text); }
 
 /* the look's eyebrow: Premium caps and tracked, Playful sentence case */
-.ts-style-premium .ts-type--eyebrow { --ts-type-caps: 1; letter-spacing: var(--ts-open-eyebrow-tracking); }
-.ts-style-playful .ts-type--eyebrow { --ts-type-caps: 0; letter-spacing: 0; }
+.ts-style-glass .ts-type--eyebrow { --ts-type-caps: 1; letter-spacing: var(--ts-open-eyebrow-tracking); }
+.ts-style-balloons .ts-type--eyebrow { --ts-type-caps: 0; letter-spacing: 0; }
 
 /* the tiles loader: five azulejo tiles (the accent's two corner quarters and its centre dot on its wash), each swinging between
    its low form and its full form (TsTiles flips ts-tiles__tile--low per tile, in turn). Premium breathes; Playful hops. Each loader
@@ -57,8 +57,8 @@
 .ts-tiles__tile--low { opacity: var(--ts-alpha-faint); }
 /* Playful: outlined rounded squares (28 % of the side: its own radii would make a disc and lose the corners), a little tilted,
    hopping: the low form sits a step down, the row keeps that room at its foot */
-.ts-style-playful .ts-tiles { padding-bottom: var(--ts-space-2); }
-.ts-style-playful .ts-tiles__tile {
+.ts-style-balloons .ts-tiles { padding-bottom: var(--ts-space-2); }
+.ts-style-balloons .ts-tiles__tile {
     border-top-left-radius: 28%;
     border-top-right-radius: 28%;
     border-bottom-left-radius: 28%;
@@ -67,9 +67,9 @@
     border-color: var(--ts-outline);
     transition-timing-function: var(--ts-ease-emphasis);
 }
-.ts-style-playful .ts-tiles__tile--odd { rotate: -4deg; }
-.ts-style-playful .ts-tiles__tile--even { rotate: 4deg; }
-.ts-style-playful .ts-tiles__tile--low { translate: 0 var(--ts-space-2); }
+.ts-style-balloons .ts-tiles__tile--odd { rotate: -4deg; }
+.ts-style-balloons .ts-tiles__tile--even { rotate: 4deg; }
+.ts-style-balloons .ts-tiles__tile--low { translate: 0 var(--ts-space-2); }
 
 /* the spinner: a round track, its top quarter the accent, turning (TsSpinner restarts the turn each beat) */
 .ts-spinner {

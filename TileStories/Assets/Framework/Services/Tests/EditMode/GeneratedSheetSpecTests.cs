@@ -7,27 +7,30 @@ using TileStories.Services;
 namespace TileStories.Editor.Tests
 {
     // The one generated sheet (core/theme.js applyTokens, themeTextRules, themeClasses; services/motion.js's cut rule; M2 step 0 #2):
-    // the same rules, in the same order, with the same declarations as the Lab writes (LabThemeExpected.Sheet, written by the Lab);
-    // root classes only; what USS writes and what it never does; the classes an app root carries
+    // the same rules, in the same order, with the same declarations as the Lab writes (theme.json's expected sheet, written by the Lab;
+    // its format rules aside: Unity writes its own from the asset's formats); root classes only; what USS writes and what it never does;
+    // the classes an app root carries
     [Category("Services")]
     public class GeneratedSheetSpecTests
     {
-        private static List<SheetRule> Rules() => GeneratedSheetSpec.Rules(LabThemeFixture.Table());
+        private static ThemeTable Table => LabThemeJson.Load().Table;
+        private static List<SheetRule> Rules() => GeneratedSheetSpec.Rules(Table);
 
         [Test]
         public void TheSheet_TheLabsRules_InItsOrder_WithItsDeclarations()
         {
             var mine = Rules().Where(r => !r.Selector.Contains(GeneratedSheetSpec.ReduceCutClass)).ToList();
-            var lab = LabThemeExpected.Sheet;
-            CollectionAssert.AreEqual(lab.Select(r => r[0]), mine.Select(r => r.Selector), "40 rules: modes, card and font, knobs, text steps");
+            var lab = LabThemeJson.Load().Sheet.Where(r => !r.Key.Contains(GeneratedSheetSpec.FormatClassPrefix)).ToList();
+            Assert.Greater(lab.Count, 60, "precondition: the Lab's sheet");
+            CollectionAssert.AreEqual(lab.Select(r => r.Key), mine.Select(r => r.Selector), "the palettes, modes, card and font, the styles and knobs, the glass, text steps");
             for (int i = 0; i < lab.Count; i++)
             {
-                var want = lab[i].Skip(1).Select(d => (name: d.Substring(0, d.IndexOf(':')), value: d.Substring(d.IndexOf(':') + 1))).ToList();
+                var want = lab[i].Value.Select(d => (name: d.Substring(0, d.IndexOf(':')), value: d.Substring(d.IndexOf(':') + 1))).ToList();
                 var got = mine[i].Declarations;
-                CollectionAssert.AreEqual(want.Select(w => w.name), got.Select(g => g.Name), lab[i][0]);
+                CollectionAssert.AreEqual(want.Select(w => w.name), got.Select(g => g.Name), lab[i].Key);
                 for (int k = 0; k < want.Count; k++)
                     if (got[k].Kind.HasValue)
-                        Assert.AreEqual(want[k].value, got[k].Css, lab[i][0] + " " + want[k].name);
+                        Assert.AreEqual(want[k].value, got[k].Css, lab[i].Key + " " + want[k].name);
             }
         }
 
@@ -38,7 +41,7 @@ namespace TileStories.Editor.Tests
             var cut = rules.Where(r => r.Selector.Contains(GeneratedSheetSpec.ReduceCutClass)).ToList();
             Assert.AreEqual(1, cut.Count);
             Assert.AreEqual(".ts-app.ts-theme-default.ts-motion-reduced.ts-reduce-cut", cut[0].Selector);
-            CollectionAssert.AreEqual(LabThemeExpected.CutSet, cut[0].Declarations.Select(d => d.Name + ":" + d.Uss));
+            CollectionAssert.AreEqual(LabThemeJson.Load().CutSet, cut[0].Declarations.Select(d => d.Name + ":" + d.Uss));
             Assert.Greater(rules.IndexOf(cut[0]), rules.FindIndex(r => r.Selector.EndsWith(".ts-motion-reduced")), "after the Reduced option it overrides");
         }
 
@@ -58,8 +61,8 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(decl.Any(d => d.InUss && d.Kind == TokenKind.Tints), "tints are numbers the sheet holds");
             var ease = decl.First(d => d.Name == "--ts-ease-emphasis");
             Assert.AreEqual(("ease-out-back", "cubic-bezier(.34,1.56,.64,1)"), (ease.Uss, ease.Css));
-            Assert.AreEqual("rgba(20, 17, 13, 0.07)", decl.First(d => d.Name == "--ts-button-glass").Uss);
-            Assert.AreEqual("rgb(244, 240, 232)", decl.First(d => d.Name == "--ts-bg").Uss, "Theme.default.uss's own form");
+            Assert.AreEqual("rgba(5, 7, 11, 0.1)", decl.First(d => d.Name == "--ts-press-shade").Uss);
+            Assert.AreEqual("var(--ts-pal-glass-stone-50-c)", decl.First(d => d.Name == "--ts-bg").Uss, "a role names its palette colour (V7a)");
             Assert.AreEqual("var(--ts-line)", decl.First(d => d.Name == "--ts-control-edge").Uss);
             Assert.AreEqual("16px", decl.First(d => d.Name == "--ts-space-4").Uss);
         }
@@ -71,41 +74,59 @@ namespace TileStories.Editor.Tests
             var root = rules.Where(r => r.Selector == ".ts-app.ts-theme-default").SelectMany(r => r.Declarations).ToList();
             Assert.AreEqual("atkinson_next_regular", root.First(d => d.Name == "--ts-font-body").Uss);
             Assert.AreEqual("fraunces_semibold", root.First(d => d.Name == "--ts-font-display").Uss);
-            var playful = rules.Where(r => r.Selector == ".ts-app.ts-theme-default.ts-style-playful").SelectMany(r => r.Declarations).ToList();
+            var playful = rules.Where(r => r.Selector == ".ts-app.ts-theme-default.ts-style-balloons").SelectMany(r => r.Declarations).ToList();
             Assert.AreEqual("fredoka_semibold", playful.First(d => d.Name == "--ts-font-display").Uss);
             Assert.IsFalse(playful.Any(d => d.Name == "--ts-font-body"), "Playful keeps the body face");
-            Assert.IsEmpty(GeneratedSheetSpec.Rules(LabThemeFixture.Table(), k => k != "fredoka_semibold")
-                .Where(r => r.Selector == ".ts-app.ts-theme-default.ts-style-playful").SelectMany(r => r.Declarations).Where(d => d.Name.StartsWith("--ts-font")),
+            Assert.IsEmpty(GeneratedSheetSpec.Rules(Table, k => k != "fredoka_semibold")
+                .Where(r => r.Selector == ".ts-app.ts-theme-default.ts-style-balloons").SelectMany(r => r.Declarations).Where(d => d.Name.StartsWith("--ts-font")),
                 "a face the library lacks writes no font token");
         }
 
         [Test]
         public void TheSunState_NotAKnob_LaidAfterTheKnobs_PlayfulsOwnBrightOverThePremiumOne()
         {
-            CollectionAssert.AreEqual(LabThemeExpected.States, ThemeTable.StateOrder, "the Lab's THEME_STATES");
+            CollectionAssert.AreEqual(LabThemeJson.Load().States, ThemeTable.StateOrder, "the Lab's THEME_STATES");
             CollectionAssert.IsEmpty(ThemeTable.KnobOrder.Intersect(ThemeTable.StateOrder), "a state has no cell and no scope slot");
             var sel = Rules().Select(r => r.Selector).ToList();
             const string root = ".ts-app.ts-theme-default";
-            foreach (var s in new[] { ".ts-sun-bright.ts-style-playful" })
+            foreach (var s in new[] { ".ts-sun-bright.ts-style-balloons" })
                 Assert.Contains(root + s, sel);
             Assert.IsFalse(sel.Contains(root + ".ts-sun-normal"), "Normal lays nothing: an empty rule is not written");
             Assert.Greater(sel.IndexOf(root + ".ts-sun-bright"), sel.IndexOf(root + ".ts-wobble-doodle"), "after the last knob");
-            Assert.Greater(sel.IndexOf(root + ".ts-sun-bright.ts-style-playful"), sel.IndexOf(root + ".ts-sun-bright"), "the style's own after the shared one");
-            Assert.Less(sel.IndexOf(root + ".ts-sun-bright.ts-style-playful"), sel.IndexOf(root + ".ts-text-s"), "before the text steps");
-            var glass = Rules().First(r => r.Selector == root + ".ts-sun-bright.ts-style-playful.ts-mode-light").Declarations.First(d => d.Name == "--ts-app-glass");
-            Assert.AreEqual("rgba(255, 248, 236, 0.99)", glass.Uss);
+            Assert.Greater(sel.IndexOf(root + ".ts-sun-bright.ts-style-balloons"), sel.IndexOf(root + ".ts-sun-bright"), "the style's own after the shared one");
+            Assert.Less(sel.IndexOf(root + ".ts-sun-bright.ts-style-balloons"), sel.IndexOf(root + ".ts-text-s"), "before the text steps");
+            Assert.IsTrue(sel.Contains(root + ".ts-sun-bright.ts-style-balloons.ts-mode-light"), "Balloons' own bright, per mode");
+        }
+
+        [Test]
+        public void TheGlass_EachGlassStyleAndMode_ItsDerivedDensity_ThenBrightLightsFloor()
+        {
+            const string root = ".ts-app.ts-theme-default";
+            var rules = Rules();
+            var light = rules.Last(r => r.Selector == root + ".ts-style-glass.ts-mode-light").Declarations.Where(d => d.Name == GlassRule.Over).ToList();
+            Assert.AreEqual("rgba(251, 250, 247, 0.916)", light.Last().Uss, "Glass light: 82 % linear");
+            var bright = rules.First(r => r.Selector == root + ".ts-style-glass.ts-mode-light.ts-sun-bright").Declarations;
+            CollectionAssert.AreEqual(new[] { GlassRule.Over, GlassRule.Read }, bright.Select(d => d.Name));
+            Assert.AreEqual("rgba(251, 250, 247, 0.984)", bright[0].Uss, "bright light: 96 % at least");
+            Assert.IsFalse(rules.Any(r => r.Selector.StartsWith(root + ".ts-style-balloons.ts-mode-") && r.Selector.EndsWith(".ts-sun-bright")), "Balloons draws no derived glass");
+            Assert.AreEqual(root, rules[0].Selector, "the palettes first, on the root");
+            Assert.IsTrue(rules[0].Declarations.All(d => d.Name.StartsWith("--ts-pal-")), "every style's palette, whatever the style shown");
         }
 
         [Test]
         public void TheRootClasses_TheModeEachKnobTheResolvedMotionTheStep_AndCutWhenAsked()
         {
-            var t = LabThemeFixture.Table();
-            var picks = ThemeTableRuleTests.Picks(LabThemeExpected.Looks[3][2]);
+            var t = Table;
+            var picks = ThemeTableRuleTests.Picks(3);
             var c = GeneratedSheetSpec.RootClasses(t, "dark", picks, MotionLevel.Reduced, "phone", false);
-            Assert.AreEqual("ts-app ts-theme-default ts-mode-dark ts-style-playful ts-accent-cobalt ts-roundness-round ts-density-comfortable " +
-                "ts-glass-solid ts-motion-reduced ts-edges-clear ts-cards-medium ts-shadows-standard ts-focus-accent " +
-                "ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-sketchy ts-sun-normal ts-text-m", string.Join(" ", c),
-                "the motion's class is the resolved level, not the pick (follow); Phone is M; the light state is Normal unless told");
+            Assert.AreEqual("ts-app ts-theme-default ts-mode-dark ts-style-balloons ts-accent-marigold ts-roundness-round ts-density-comfortable " +
+                "ts-motion-reduced ts-edges-clear ts-shadows-standard ts-focus-accent " +
+                "ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-sketchy ts-sun-normal ts-text-m " +
+                "ts-frames-gen ts-touch-tape ts-touch-post ts-touch-catdot", string.Join(" ", c),
+                "the motion's class is the resolved level, not the pick (follow); Phone is M; the light state is Normal unless told; Balloon's touches");
+            var glass = GeneratedSheetSpec.RootClasses(t, "light", ThemeTableRuleTests.Picks(0), MotionLevel.Follow, "m", false);
+            CollectionAssert.Contains(glass, "ts-glass-vol", "Glass's Volume (On by default)");
+            CollectionAssert.IsEmpty(glass.Where(x => x.StartsWith("ts-touch-") || x == "ts-frames-gen"), "a style wearing Glass has no Balloon touches");
             StringAssert.Contains(" ts-sun-bright ts-text-l", " " + string.Join(" ", GeneratedSheetSpec.RootClasses(t, "dark", picks, MotionLevel.Reduced, "l", false, "bright")), "Bright light: one class, before the step");
             Assert.AreEqual("ts-reduce-cut", GeneratedSheetSpec.RootClasses(t, "dark", picks, MotionLevel.Reduced, "l", true).Last());
             foreach (var k in ThemeTable.KnobOrder.Where(k => k != "motion"))

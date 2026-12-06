@@ -20,10 +20,10 @@
 .entry-page__choice .ts-choice__sub { white-space: normal; }
 
 /* Playful: the cards lean a little, alternately */
-.ts-style-playful .chs .ts-tilt-a { rotate: -0.8deg; }
-.ts-style-playful .chs .ts-tilt-b { rotate: 0.8deg; }
-.ts-style-playful .chs .ts-tilt-c { rotate: 0.6deg; }
-.ts-style-playful .chs .ts-tilt-d { rotate: -0.6deg; }
+.ts-style-balloons .chs .ts-tilt-a { rotate: -0.8deg; }
+.ts-style-balloons .chs .ts-tilt-b { rotate: 0.8deg; }
+.ts-style-balloons .chs .ts-tilt-c { rotate: 0.6deg; }
+.ts-style-balloons .chs .ts-tilt-d { rotate: -0.6deg; }
 
 /* a tablet in portrait: the page's reading column; a landscape tablet: the questions, the foot beside them (round L3g) */
 .ts-fmt-tablet-p .chs .entry-page__body { width: 100%; max-width: var(--ts-fmt-column); align-self: center; }
@@ -74,8 +74,8 @@
 .chs-pv__card--none { display: none; }
 .chs .chs-pv__t { color: var(--ts-ink); -unity-font-style: bold; white-space: normal; }
 .chs .chs-pv__l { color: var(--ts-ink-2); white-space: normal; margin-top: var(--ts-space-1); }
-.ts-style-playful .chs-pv { border-width: var(--ts-outline-width); border-color: var(--ts-outline); border-bottom-width: var(--ts-lip-m); }
-.ts-style-playful .chs-pv__card { border-width: var(--ts-outline-width); border-color: var(--ts-outline); rotate: -1deg; }
+.ts-style-balloons .chs-pv { border-width: var(--ts-outline-width); border-color: var(--ts-outline); border-bottom-width: var(--ts-lip-m); }
+.ts-style-balloons .chs-pv__card { border-width: var(--ts-outline-width); border-color: var(--ts-outline); rotate: -1deg; }
 /* a landscape screen's band is short for its card: the place's name alone (on a tablet two lines and its line crowded the band and
    clipped Playful's tilted name) */
 .ts-fmt-land .chs .chs-pv__l { display: none; }

@@ -44,7 +44,7 @@ namespace TileStories.Services
         // One value per style (a component option's def): {premium: "tint", playful: "fill"}; a style it lacks gives ""
         public static Func<ScopeOptions, string> OwnByStyle(IReadOnlyDictionary<string, string> byStyle)
         {
-            return o => byStyle != null && byStyle.TryGetValue(o.Style, out var v) ? v : "";
+            return o => byStyle != null && byStyle.TryGetValue(o.Theme, out var v) ? v : "";
         }
 
         // The same value for every style
@@ -54,7 +54,7 @@ namespace TileStories.Services
         {
             switch (kind)
             {
-                case ScopeKind.Design: return new[] { ScopeDimension.Style, ScopeDimension.Mode };
+                case ScopeKind.Design: return new[] { ScopeDimension.Theme, ScopeDimension.Mode };
                 case ScopeKind.Words: return new[] { ScopeDimension.Lang, ScopeDimension.Audience };
                 default: return new[] { ScopeDimension.Lang };
             }
@@ -72,9 +72,9 @@ namespace TileStories.Services
     // declaration clears what was remembered.
     public sealed class ScopeDeclarations
     {
-        // The theme's 14 design knobs, the slots a style's look sets (the Lab's SCOPE_KNOB_SLOTS; app and wall theme fields)
+        // The theme's 12 design knobs, the slots a style's look sets (the Lab's SCOPE_KNOB_SLOTS; app and wall theme fields)
         public static readonly string[] KnobSlots =
-            { "accent", "roundness", "density", "glass", "motion", "edges", "cards", "shadows", "focus",
+            { "accent", "roundness", "density", "motion", "edges", "shadows", "focus",
               "depth", "voice", "motif", "buttons", "wobble" };
 
         private readonly List<ScopeField> fields = new List<ScopeField>();

@@ -331,7 +331,7 @@ namespace TileStories.Editor
             string path = row.Data.StartsWith("D.") ? row.Data.Substring(2) : row.Data;
             switch (row.Cell)
             {
-                case EditorIndex.CellStyleMode: return new ScopeField(path, ScopeKind.Design);
+                case EditorIndex.CellThemeMode: return new ScopeField(path, ScopeKind.Design);
                 case "audience": return new ScopeField(path, ScopeDimension.Audience);
                 case "depth": return new ScopeField(path, ScopeDimension.Length);
                 case "audience-depth": return new ScopeField(path, ScopeDimension.Audience, ScopeDimension.Length);

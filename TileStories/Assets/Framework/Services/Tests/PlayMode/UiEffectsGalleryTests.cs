@@ -34,7 +34,7 @@ namespace TileStories.Tests
         private MotionLevel _motionBefore;
         private bool _cutBefore;
 
-        private static readonly string[] Styles = { EffectLibraryDefaults.Premium, EffectLibraryDefaults.Playful };
+        private static readonly string[] Styles = { EffectLibraryDefaults.Glass, EffectLibraryDefaults.Balloons };
         private static IEnumerable<string> MotionRoles => EffectRoles.Motion;
 
         [UnitySetUp]
@@ -88,7 +88,9 @@ namespace TileStories.Tests
             stage.style.top = 0;
             stage.style.width = StageW;
             stage.style.height = StageH;
-            ThemeController.ApplyLook(stage, style, "light");
+            // - the look of the Theme that wears `style` (Premium -> Glass, Playful -> Balloons)
+            var table = ThemeController.TableOf(ThemeController.Load(ThemeController.DefaultThemeKey));
+            ThemeController.ApplyLook(stage, table.Themes.First(t => table.StyleOf(t) == style), "light");
             _layer.Add(stage);
             return stage;
         }
@@ -304,7 +306,7 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator ExitThenEnter_TheElementStays()
         {
-            var stage = Stage(EffectLibraryDefaults.Playful);
+            var stage = Stage(EffectLibraryDefaults.Balloons);
             var el = Box(stage, "subject", 100, 300, 160, 100);
             yield return null;
             UiEffects.Exit(el);

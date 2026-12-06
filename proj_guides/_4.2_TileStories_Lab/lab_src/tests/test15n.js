@@ -133,7 +133,7 @@ const { chromium, labUrl } = require('./pw');
   const tn = await scene('ontap_turn');
   ok('[turn] ontap_turn: ' + tn[1], tn[0] === true, tn);
   await R(base + look('premium', 'light') + reset + 'otsCell("D.app.onTap.recipe","plaque");""');
-  const hw = await J('(function(){var w=function(y){camTurn(y,0,0);tapClose();appTapDemo(y);ui.tap.enter=false;tapPaint();var f=ph.querySelector(".tapc .tap-float");return{w:f?f.getBoundingClientRect().width:0,s:ui.tap.spot&&{wall:ui.tap.spot.wall,hinge:ui.tap.spot.hinge,seen:ui.tap.spot.seen}}};var k=D.wall.world.panel.turn.cap;D.wall.world.panel.turn.cap=30;var c=w(45);D.wall.world.panel.turn.cap=0;var n=w(45);D.wall.world.panel.turn.cap=k;camTurn(0,0,0);tapClose();return{c:c,n:n}})()');
+  const hw = await J('(function(){var w=function(y){camTurn(y,0,0);tapClose();appTapDemo(y);ui.tap.enter=false;tapPaint();var f=ph.querySelector(".tapc .tap-float");return{w:f?f.getBoundingClientRect().width:0,s:ui.tap.spot&&{wall:ui.tap.spot.wall,hinge:ui.tap.spot.hinge,seen:ui.tap.spot.seen}}};var k=worldClassOf("ontap").turn.cap;D.app.onTap.world.turn.cap=30;var c=w(45);D.app.onTap.world.turn.cap=0;var n=w(45);D.app.onTap.world.turn.cap=k;camTurn(0,0,0);tapClose();return{c:c,n:n}})()');
   ok('[turn] at 45 deg the plaque on the wall turns 30 deg toward the phone (the Wall panel class cap, round V7f2): seen at 15, wider on the screen than the same panel left flat on the wall (cap 0)',
     hw.c.s && hw.c.s.wall && Math.abs(hw.c.s.hinge - 30) < 0.5 && Math.abs(hw.c.s.seen - 15) < 0.5 && hw.n.s && hw.n.s.hinge === 0 && hw.c.w > hw.n.w * 1.03, hw);
   tsec('turn');

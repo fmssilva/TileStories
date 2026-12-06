@@ -390,7 +390,10 @@ TileStories/Assets/Framework/Services/Editor	Editor tools of the shared services
 TileStories/Assets/Framework/Services/Editor/Fonts	the static font atlases' builder and the shipped characters it builds them from
 TileStories/Assets/Framework/Services/Editor/Media	the stock media library generator, the .vtt importer and the media spike's two Addressables groups (M2a5 part 1, temporary)
 TileStories/Assets/Framework/Services/Editor/Media/CardMediaLibraryGenerator.cs	Menu "TileStories/Dev/Regenerate Default Media Library": writes 6 pictures + a README (Texture2D.EncodeToPNG), 2 audio clips + one .vtt
-TileStories/Assets/Framework/Services/Editor/Theme	the theme stylesheet's generator, the theme asset's inspector and the hero title measure
+TileStories/Assets/Framework/Services/Editor/Theme	the Lab theme's importer and reader, the stylesheet's generator, the theme asset's inspector, the hero title measure
+TileStories/Assets/Framework/Services/Editor/Theme/LabExport	Editor-only import source: the Lab's theme.json + effects.json, written by lab_src/tools/export_lab_theme.js, never by hand
+TileStories/Assets/Framework/Services/Editor/Theme/LabExport/theme.json	the Lab's theme (tokens, styles, palettes, Themes, materials) and its own resolve
+TileStories/Assets/Framework/Services/Editor/Theme/LabExport/effects.json	the Lab's Effects library: presets, the 14 roles, each style's defaults, the page templates
 TileStories/Assets/Framework/Services/Editor/Theme/ThemeAssetEditor.cs	the ThemeAsset Inspector: the values, whether the generated USS still matches them, and the Regenerate USS button (no menu item)
 TileStories/Assets/Framework/Services/Editor/Theme/ThemeUssGenerator.cs	Generate(theme, assetPath) -> the theme USS text: the colours per mode, the faces (--ts-font-body / -display) and their halo twins (--ts-font-body-halo / -display-halo)
 TileStories/Assets/Framework/Services/LookKit	assembly TileStories.LookKit: reusable UI Toolkit effects; references nothing of the project, the runtime references it

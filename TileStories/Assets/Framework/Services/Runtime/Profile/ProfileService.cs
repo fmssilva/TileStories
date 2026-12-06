@@ -18,15 +18,17 @@ namespace TileStories.Services
     // read as they are at each resolve. The app's one is AppProfile.Service.
     public sealed class ProfileService
     {
-        public const string Style = "style", Mode = "mode", Lang = "lang", Audience = "audience", Length = "length", Text = "text", Motion = "motion";
+        public const string Theme = "theme", Mode = "mode", Lang = "lang", Audience = "audience", Length = "length", Text = "text", Motion = "motion";
         // The fields a pick may set, in the profile's order
-        public static readonly IReadOnlyList<string> Fields = new[] { Style, Mode, Lang, Audience, Length, Text, Motion };
+        public static readonly IReadOnlyList<string> Fields = new[] { Theme, Mode, Lang, Audience, Length, Text, Motion };
         // The source of a pick the study makes: never written as a visitor's change
         public const string StudySource = "study";
         // The sources of a visitor's pick in the app's settings (the card's Aa) and of the POI Editor's scope bar
         public const string SettingsSource = "settings";
         public const string BarSource = "bar";
         private const string Asked = "asked", Interests = "interests";
+        // The Theme pick's key before the rename (call V7a 9): read, never written
+        private const string OldTheme = "style";
 
         private readonly Func<ICardStateStore> _store;
         private readonly Func<ProfileContext> _context;
@@ -88,7 +90,8 @@ namespace TileStories.Services
         {
             var store = _store();
             var p = Defaults();
-            p.style = Read(store, Style, p.style);
+            // - a profile saved before the Theme rename holds the pick under "style": read once, written back under "theme" by the next pick
+            p.theme = Read(store, Theme, Read(store, OldTheme, p.theme));
             p.mode = Read(store, Mode, p.mode);
             p.lang = Read(store, Lang, p.lang);
             p.audience = Read(store, Audience, p.audience);
@@ -116,6 +119,8 @@ namespace TileStories.Services
             var store = _store();
             if (string.IsNullOrEmpty(value)) store.Remove(Key(field));
             else store.Set(Key(field), value);
+            // - the Theme's old key goes with the first Theme pick (it is only ever read as the fallback)
+            if (field == Theme) store.Remove(Key(OldTheme));
             string what = StudyEventRule.ProfileChangeWhat(field, value, source);
             if (what != null && _adaptive()) _logChange?.Invoke(what);
             Refresh();

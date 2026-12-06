@@ -73,6 +73,7 @@ namespace TileStories.Editor
                 [("markers", 3)] = SymbolPathsDropped.Apply,
                 [("time", 1)] = TimeNamesToWords.Apply,
                 [("guide", 1)] = GuideVoiceNeverTheDevice.Apply,
+                [("app.design", 1)] = DesignStyleToTheme.Apply,
             };
 
         // A file of the family from its version up to the family's
@@ -360,6 +361,31 @@ namespace TileStories.Editor
     // goes (the default set speaks); A line with no recording "silent" becomes "captions" (the words alone) and "device" becomes
     // "voice" (live, then the words alone); the live voice is always Azure: live.provider and live.model go, and live.ids go with an
     // ElevenLabs provider (its ids are no Azure voices). Every other member is kept as it is, in its place.
+    // app.design 1 -> 2: the visitor's Style dimension is the Theme (V7a item 9; Premium and Playful each wear a style of the catalogue).
+    // `theme.style` (the start pick) becomes `theme.theme`; every knob cell's key `style:<theme>|...` becomes `theme:<theme>|...`. The
+    // options keep their keys (premium, playful); every other member is kept as it is, in its place.
+    public static class DesignStyleToTheme
+    {
+        public const string OldDimension = "style:", Dimension = "theme:";
+
+        public static JsonObject Apply(JsonObject doc, string family, MigrationContext context)
+        {
+            if (!(doc.Get("theme") is JsonObject theme)) return doc;
+            if (theme.Has("style"))
+            {
+                var kept = new JsonObject();
+                foreach (var m in theme.Members) kept.Set(m.Key == "style" ? "theme" : m.Key, m.Value);
+                foreach (var key in theme.Keys.ToList()) theme.Remove(key);
+                foreach (var m in kept.Members) theme.Set(m.Key, m.Value);
+            }
+            foreach (var knob in ((theme.Get("knobs") as JsonArray)?.Items ?? new List<JsonNode>()).OfType<JsonObject>())
+                foreach (var cell in ((knob.Get("cells") as JsonArray)?.Items ?? new List<JsonNode>()).OfType<JsonObject>())
+                    if (cell.Get("key") is JsonString k && k.Value.StartsWith(OldDimension))
+                        cell.Set("key", new JsonString(Dimension + k.Value.Substring(OldDimension.Length)));
+            return doc;
+        }
+    }
+
     public static class GuideVoiceNeverTheDevice
     {
         public static JsonObject Apply(JsonObject doc, string family, MigrationContext context)

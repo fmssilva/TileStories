@@ -30,7 +30,7 @@ on("wallLayer.after",function(w){w.querySelectorAll(".mk").forEach(function(b){b
   w.querySelectorAll("[data-mk]").forEach(function(b){var m=wallMarkers().filter(function(x){return x.id===b.dataset.mk})[0];if(m)markerPaint(b,m)});
   placeMarkers()});
 function placeMarkers(){var w=document.getElementById("wall");if(!w)return;var ms=wallMarkers();
-  w.querySelectorAll("[data-mk]").forEach(function(b){var m=ms.filter(function(x){return x.id===b.dataset.mk})[0];if(!m)return;var s=poiScreen(m);b.style.left=s.x.toFixed(1)+"px";b.style.top=s.y.toFixed(1)+"px";b.hidden=D.wall.world.marker.hide==="hide"&&worldUnderControl(s.x,s.y)&&!firstAnswer("world.anchorOf",m.id)})}
+  w.querySelectorAll("[data-mk]").forEach(function(b){var m=ms.filter(function(x){return x.id===b.dataset.mk})[0];if(!m)return;var s=poiScreen(m);b.style.left=s.x.toFixed(1)+"px";b.style.top=s.y.toFixed(1)+"px";b.hidden=worldClassOf("markers").hide==="hide"&&worldUnderControl(s.x,s.y)&&!firstAnswer("world.anchorOf",m.id)})}
 on("camPaint.after",function(){placeMarkers()});
 /* the Ribeira wall shows its points too (named, as Names on the points says); the marker's own point gives way to the marker */
 on("camLayer.after",function(){var pins=ph.querySelector(".campins");if(!pins||LAB.wall!=="ribeira")return;pins.hidden=false;
@@ -38,6 +38,8 @@ on("camLayer.after",function(){var pins=ph.querySelector(".campins");if(!pins||L
 
 /* ----- the Wall switch on the preview bar: the card's wall, the Belém test wall, the Lisbon 1755 panorama (the authored wall's picture,
    world/world.js), in turn, one tap from anywhere ----- */
+/* the markers' own values in the world container (round V9L2): Marker Config › 2.4 Markers › In the world; empty = the container's (world/world.js worldClassOf) */
+D.wall.markers={world:worldCell("marker")};
 var WALL_CYCLE=["lisbon","ribeira","belem"];
 function setWall(w){if(G.on)stopTour();LAB.wall=w;if(ui.wl)ui.wl.azSwap=false;goScreen("main",{stop:"closed"});setOverlay("ask",false);G.cam.lit=[];G.cam.offer=null;G.cam.hunt=null;
   ui.camX=w==="belem"?.35:w==="lisbon"?.82:.4;ui.camY=.5;ui.camZoom=w==="lisbon"?1.1:1;if(typeof tapClose==="function"&&ui.tap)tapClose();renderAll(true)}

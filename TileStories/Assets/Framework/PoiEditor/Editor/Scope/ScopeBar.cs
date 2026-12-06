@@ -39,7 +39,7 @@ namespace TileStories.Editor
         // One group: its index row, its dimension and the profile field a pick previews as
         private static readonly (string Row, ScopeDimension Dim, string Field)[] Dims =
         {
-            ("style", ScopeDimension.Style, ProfileService.Style),
+            ("style", ScopeDimension.Theme, ProfileService.Theme),
             ("mode", ScopeDimension.Mode, ProfileService.Mode),
             ("language", ScopeDimension.Lang, ProfileService.Lang),
             ("audience", ScopeDimension.Audience, ProfileService.Audience),
@@ -278,7 +278,7 @@ namespace TileStories.Editor
             var options = service.Resolved.Options;
             switch (dimension)
             {
-                case ScopeDimension.Style: return options.Style;
+                case ScopeDimension.Theme: return options.Theme;
                 case ScopeDimension.Mode: return options.Mode;
                 case ScopeDimension.Lang: return service.Profile.lang == LanguageRule.FollowPhone ? "" : service.Profile.lang ?? "";
                 case ScopeDimension.Audience: return options.Audience;
@@ -454,7 +454,7 @@ namespace TileStories.Editor
         public static ScopeOptions Defaults(ScopeDimensions dimensions, AppDesignSettings design, ProfilesDefinition profiles, string phoneMode)
         {
             return new ScopeOptions(
-                ProfileRule.One(dimensions.Options(ScopeDimension.Style), design?.theme?.style, ""),
+                ProfileRule.One(dimensions.Options(ScopeDimension.Theme), design?.theme?.theme, ""),
                 ProfileRule.Mode(dimensions.Options(ScopeDimension.Mode), "", design?.theme?.mode ?? "", "", phoneMode ?? ""),
                 ProfileRule.One(dimensions.Options(ScopeDimension.Lang), "", ""),
                 ProfileRule.One(dimensions.Options(ScopeDimension.Audience), profiles?.default_audience, ""),

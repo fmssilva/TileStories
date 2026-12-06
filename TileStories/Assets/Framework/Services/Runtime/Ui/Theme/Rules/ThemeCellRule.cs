@@ -33,19 +33,25 @@ namespace TileStories.Services
             return new CellValue(own, own != "" ? CellSource.StyleOwn : CellSource.None, raw);
         }
 
-        // The look a visitor starts on: the author's start style and mode, an empty one the theme's first style / default mode
-        public static ScopeOptions StartLook(ThemeTable table, string style, string mode) =>
-            new ScopeOptions(string.IsNullOrEmpty(style) ? table.Styles.FirstOrDefault() ?? "" : style,
+        // The look a visitor starts on: the author's start Theme and mode, an empty one the theme's first Theme / default mode
+        public static ScopeOptions StartLook(ThemeTable table, string theme, string mode) =>
+            new ScopeOptions(string.IsNullOrEmpty(theme) ? table.Themes.FirstOrDefault() ?? "" : theme,
                 string.IsNullOrEmpty(mode) ? table.DefaultMode : mode);
 
         // The theme's knobs as design fields, read from the table (never copied): each knob's options in the table's order, each
-        // style's own option from its style option (the Lab's themeStyleOwn); path: app.theme.<knob>
+        // Theme's own option from the style it wears (the Lab's themeOwn); path: app.theme.<knob>
         public static List<KnobDef> KnobsOf(ThemeTable table)
         {
-            var styles = table.Options("style");
             return ThemeTable.KnobOrder.Where(k => k != "style").Select(k => new KnobDef(k, "app.theme." + k, k,
                 table.Options(k).Select(o => o.Option),
-                styles.ToDictionary(s => s.Option, s => s.Own.TryGetValue(k, out var v) ? v : ""))).ToList();
+                table.Themes.ToDictionary(th => th, th => OwnOf(table, th, k)))).ToList();
+        }
+
+        // A Theme's own option of a knob: the one its style declares ("" when none)
+        public static string OwnOf(ThemeTable table, string theme, string knob)
+        {
+            var style = table.StyleOfTheme(theme);
+            return style != null && style.Own.TryGetValue(knob, out var v) ? v : "";
         }
 
         // The theme's picks for a style and a mode (ProfileRule.Resolve's knobsAt): each knob's cell, the wall's slot over the app's
@@ -59,7 +65,7 @@ namespace TileStories.Services
 
         // A new field's cells (a style added, a new app): each style's own in every mode (the Lab's scopeFull with themeStyleOwn)
         public static List<ScopeCell> Full(KnobDef knob, ScopeDimensions dimensions) =>
-            ProfileValues.Full(Field(knob), dimensions, o => knob.OwnByStyle.TryGetValue(o.Style, out var v) ? v : "");
+            ProfileValues.Full(Field(knob), dimensions, o => knob.OwnByStyle.TryGetValue(o.Theme, out var v) ? v : "");
 
         // The Editor's warnings for one field's cells: a cell that names no option of the knob, named by the field and the look
         public static List<string> Problems(KnobDef knob, IReadOnlyList<ScopeCell> cells, ScopeDimensions dimensions)
@@ -67,7 +73,7 @@ namespace TileStories.Services
             var result = new List<string>();
             foreach (var c in ProfileValues.AllCells(cells, Field(knob), dimensions))
                 if (!c.Empty && !knob.IsOption(c.Value))
-                    result.Add(knob.Name + " (" + c.Options.Style + ", " + c.Options.Mode + "): \"" + c.Value +
+                    result.Add(knob.Name + " (" + c.Options.Theme + ", " + c.Options.Mode + "): \"" + c.Value +
                         "\" is not one of its options (" + string.Join(", ", knob.Options) + "); it shows the style's own");
             return result;
         }

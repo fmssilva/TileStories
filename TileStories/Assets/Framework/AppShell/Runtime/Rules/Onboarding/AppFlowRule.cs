@@ -57,7 +57,7 @@ namespace TileStories.AppShell
 
         // A question's options from the profile's dimensions (the styles, the audiences, the depths) and the wall's interests
         public static IReadOnlyList<string> Options(string question, ScopeDimensions dims, IReadOnlyList<string> wallInterests) =>
-            question == Style ? dims.Options(ScopeDimension.Style) : question == Audience ? dims.Options(ScopeDimension.Audience) :
+            question == Style ? dims.Options(ScopeDimension.Theme) : question == Audience ? dims.Options(ScopeDimension.Audience) :
             question == Length ? dims.Options(ScopeDimension.Length) :
             question == Interests ? wallInterests ?? Array.Empty<string>() : (IReadOnlyList<string>)Array.Empty<string>();
     }

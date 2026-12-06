@@ -103,7 +103,7 @@ namespace TileStories.Services
     // One option of a knob (Unity's ThemeKnobOption): the values it lays over the theme's, shared and per mode; the motion knob's
     // Reduced option also holds its cut set (Under Reduce Motion = Cuts); a style option holds its own option of every other knob
     // (what a new cell of that style starts with and an empty one shows) and may lay its own display face
-    public sealed class KnobOptionDef
+    public class KnobOptionDef
     {
         public readonly string Knob;
         public readonly string Option;
@@ -135,14 +135,73 @@ namespace TileStories.Services
         public TokenSet ModeOrNull(string mode) => Modes.FirstOrDefault(x => x.Key == mode)?.Tokens;
     }
 
+    // One style of the catalogue (the Lab's D.theme.styles: Glass, Balloons): laid as the "style" knob's option (ts-style-<key>), its own
+    // option of every knob, its display face, its shared and per-mode values; plus its name, the style it copies (base), the material its
+    // pieces wear and its reference palette (--ts-pal-<style>-<colour>, on every root whatever the style shown: a role names its own style's)
+    public sealed class StyleDef : KnobOptionDef
+    {
+        public readonly string Name;
+        public readonly string Base;
+        public readonly string Material;
+        public readonly TokenSet Palette = new TokenSet();
+
+        public StyleDef(string key, string name, string baseStyle = "", string material = "", TokenState state = TokenState.Unity)
+            : base("style", key, state)
+        {
+            Name = name ?? "";
+            Base = baseStyle ?? "";
+            Material = material ?? "";
+        }
+    }
+
+    // One named surface (the Lab's MATERIALS + D.app.materials, App > 1.2.10): its key, name, class and its options with their values now
+    public sealed class MaterialDef
+    {
+        public readonly string Key;
+        public readonly string Name;
+        public readonly string Class;
+        // Glass and its copies: what a style may wear over the camera
+        public readonly bool Glass;
+        public readonly List<MaterialOptionDef> Options = new List<MaterialOptionDef>();
+
+        public MaterialDef(string key, string name, string cls = "", bool glass = false)
+        {
+            Key = key ?? "";
+            Name = name ?? "";
+            Class = cls ?? "";
+            Glass = glass;
+        }
+
+        // An option's value ("" when the material has no such option)
+        public string Opt(string key) => Options.FirstOrDefault(o => o.Key == key)?.Value ?? "";
+    }
+
+    // One option of a material: its closed values (empty for a number) and its value
+    public sealed class MaterialOptionDef
+    {
+        public readonly string Key;
+        public readonly string Name;
+        public readonly IReadOnlyList<string> Values;
+        public readonly string Value;
+
+        public MaterialOptionDef(string key, string name, IEnumerable<string> values, string value)
+        {
+            Key = key ?? "";
+            Name = name ?? "";
+            Values = (values ?? Enumerable.Empty<string>()).ToList();
+            Value = value ?? "";
+        }
+    }
+
     // The theme as data (the Lab's D.theme, the ThemeAsset's shape plus the kinds it lacks): the shared values, the card-level
     // metrics (CardTokens.uss), one set per mode, the knobs' options and the type. What the generator (GeneratedSheetSpec), the
     // parity test (ThemeTableRule) and the cells (ThemeCellRule) read.
     public sealed class ThemeTable
     {
         // The knobs, in the order their options are laid (base -> look -> the others): the Lab's THEME_KNOBS
+        // ("style" lays the shown style of the catalogue, StyleDefs)
         public static readonly string[] KnobOrder =
-            { "style", "accent", "roundness", "density", "glass", "motion", "edges", "cards", "shadows", "focus", "depth", "voice", "motif", "buttons", "wobble" };
+            { "style", "accent", "roundness", "density", "motion", "edges", "shadows", "focus", "depth", "voice", "motif", "buttons", "wobble" };
 
         // The light states: not knobs (no cell, no scope slot), set on the root from what the camera sees (round L1c: "sun", class
         // ts-sun-normal or ts-sun-bright, from BrightLightRule); laid after the knobs: the Lab's THEME_STATES
@@ -154,6 +213,10 @@ namespace TileStories.Services
         public readonly TokenSet Card = new TokenSet();
         public readonly List<ThemeModeSet> Modes = new List<ThemeModeSet>();
         public readonly List<KnobOptionDef> Knobs = new List<KnobOptionDef>();
+        // The style catalogue, the Themes (the visitor's options, each wearing one style: Premium -> Glass), the materials
+        public readonly List<StyleDef> StyleDefs = new List<StyleDef>();
+        public readonly List<KeyValuePair<string, string>> ThemeStyles = new List<KeyValuePair<string, string>>();
+        public readonly List<MaterialDef> Materials = new List<MaterialDef>();
         public ThemeTypeDef Type = new ThemeTypeDef("");
         // The screen's formats and their rule (ScreenFormatRule); none on a table that is not a ThemeAsset's (the Lab's own)
         public readonly List<ScreenFormat> Formats = new List<ScreenFormat>();
@@ -181,13 +244,50 @@ namespace TileStories.Services
 
         public TokenSet ModeOrNull(string mode) => Modes.FirstOrDefault(m => m.Key == mode)?.Tokens;
 
-        // One knob's options, in the table's order
-        public IReadOnlyList<KnobOptionDef> Options(string knob) => Knobs.Where(o => o.Knob == knob).ToList();
+        // One knob's options, in the table's order ("style": the catalogue)
+        public IReadOnlyList<KnobOptionDef> Options(string knob) =>
+            knob == "style" ? StyleDefs.Cast<KnobOptionDef>().ToList() : Knobs.Where(o => o.Knob == knob).ToList();
 
-        public KnobOptionDef Option(string knob, string option) => Knobs.FirstOrDefault(o => o.Knob == knob && o.Option == option && o.Style == "");
+        public KnobOptionDef Option(string knob, string option) =>
+            knob == "style" ? Style(option) : Knobs.FirstOrDefault(o => o.Knob == knob && o.Option == option && o.Style == "");
 
-        // The style options (the scope's Style dimension) and the modes (its Mode dimension), each read from here, never copied
-        public IReadOnlyList<string> Styles => Options("style").Select(o => o.Option).ToList();
+        public StyleDef Style(string key) => StyleDefs.FirstOrDefault(s => s.Option == key);
+
+        // The style a Theme wears ("" for a Theme the table lacks)
+        public string StyleOf(string theme) => ThemeStyles.FirstOrDefault(kv => kv.Key == theme).Value ?? "";
+
+        // The style a Theme wears, as its record (null for a Theme the table lacks)
+        public StyleDef StyleOfTheme(string theme) => Style(StyleOf(theme));
+
+        // A wall's own Theme -> style map laid over the table's (app/design.json themes): each pair of a Theme the table has and a style
+        // of its catalogue replaces that Theme's style; an empty or unknown one leaves the table's
+        public void Wear(IEnumerable<KeyValuePair<string, string>> styles)
+        {
+            foreach (var kv in styles ?? Enumerable.Empty<KeyValuePair<string, string>>())
+            {
+                int at = ThemeStyles.FindIndex(t => t.Key == kv.Key);
+                if (at >= 0 && !string.IsNullOrEmpty(kv.Value) && Style(kv.Value) != null)
+                    ThemeStyles[at] = new KeyValuePair<string, string>(kv.Key, kv.Value);
+            }
+        }
+
+        public MaterialDef Material(string key) => Materials.FirstOrDefault(m => m.Key == key);
+
+        // The material a style wears: its own, else its base's; Glass by default (the Lab's themeStyleMaterial)
+        public MaterialDef MaterialOf(string style)
+        {
+            var s = Style(style);
+            for (int hops = 0; s != null && hops < 8; hops++)
+            {
+                if (s.Material != "") return Material(s.Material);
+                s = s.Base != "" ? Style(s.Base) : null;
+            }
+            return Material("glass");
+        }
+
+        // The catalogue's keys, the Themes (the scope's Theme dimension) and the modes (its Mode dimension), each read from here, never copied
+        public IReadOnlyList<string> Styles => StyleDefs.Select(o => o.Option).ToList();
+        public IReadOnlyList<string> Themes => ThemeStyles.Select(kv => kv.Key).ToList();
         public IReadOnlyList<string> ModeKeys => Modes.Select(m => m.Key).ToList();
     }
 

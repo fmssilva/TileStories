@@ -250,8 +250,8 @@ function findVoice(){var v=D.app.main.search.voice;return v===true?"field":v===f
 /* the host's buttons in the field: its microphone (when it fills the field) and the Filters button (round L-dup: one behaviour on Main AR
    and in Explore: it opens the search on its chips, whose row ends in More filters; pressed while a filter is on; 1.3.7 › Filters button) */
 function findFilterBtnOn(){var sw=D.app.main.search;return sw.filter!==false&&(sw.filters||"both")!=="off"&&LAB.wall==="lisbon"}
-function findFieldTools(host){var h=findVoice()==="field"?compHtml("iconButton",{icon:"mic",size:"s",aria:TXT("find_mic"),attrs:' data-fdmic="'+host+'" aria-pressed="'+(ui.find.mic===host)+'"',hook:"fd-mic"}):"";
-  if(findFilterBtnOn())h+=compHtml("iconButton",{icon:"sliders",size:"s",aria:TXT("find_filters"),attrs:' data-fdfilter="'+host+'" aria-pressed="'+findFilterOn()+'"'});return h}
+function findFieldTools(host){var h=findVoice()==="field"?compHtml("iconButton",{icon:"mic",size:"s",aria:TXT("find_mic"),context:"field",attrs:' data-fdmic="'+host+'" aria-pressed="'+(ui.find.mic===host)+'"',hook:"fd-mic"}):"";
+  if(findFilterBtnOn())h+=compHtml("iconButton",{icon:"sliders",size:"s",aria:TXT("find_filters"),context:"field",attrs:' data-fdfilter="'+host+'" aria-pressed="'+findFilterOn()+'"'});return h}
 ph.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-fdfilter]");if(!b)return;e.stopPropagation();e.preventDefault();feedback("tap");
   var q=ph.querySelector('.fd[data-fdhost="'+b.dataset.fdfilter+'"] .fd-q');if(q)q.focus({preventScroll:true})},true);
 /* the mic pressed: the field opens and the phone listens (its interim words typed in as they come); a browser with no recogniser, or one

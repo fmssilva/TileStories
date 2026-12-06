@@ -17,12 +17,12 @@ namespace TileStories.Services
         public string DefaultLength = "";
         // Each audience's age band (App > 1.1 The audiences: Expert 12+, Fun 7-11)
         public IReadOnlyDictionary<string, string> AgeBands = new Dictionary<string, string>();
-        // The theme's style options and modes, and its own default mode
-        public IReadOnlyList<string> Styles = new string[0];
+        // The theme's Themes (each wears a style) and modes, and its own default mode
+        public IReadOnlyList<string> Themes = new string[0];
         public IReadOnlyList<string> Modes = new string[0];
         public string ThemeMode = "";
-        // The wall's theme picks (the app's default, the wall's override): its style and its Default Mode ("follow" = the phone's)
-        public string WallStyle = "";
+        // The wall's theme picks (the app's default, the wall's override): its Theme and its Default Mode ("follow" = the phone's)
+        public string WallTheme = "";
         public string WallMode = "";
         // The phone: its light or dark, and its Reduce Motion
         public string PhoneMode = "";
@@ -51,13 +51,13 @@ namespace TileStories.Services
         public string Audience = "";
         public string AgeBand = "";
         public string Length = "";
-        public string Style = "";
+        public string Theme = "";
         public string Mode = "";
         public string Text = TextStepRule.Medium;
         public double Step = 1;
 
         // The scope options for the cells, with the language resolved by LanguageRule
-        public ScopeOptions ToScope(string lang) => new ScopeOptions(Style, Mode, lang, Audience, Length);
+        public ScopeOptions ToScope(string lang) => new ScopeOptions(Theme, Mode, lang, Audience, Length);
     }
 
     // The whole profile resolved: the options, the theme's knobs for the visitor's style and mode, and the motion
@@ -74,13 +74,13 @@ namespace TileStories.Services
     public static class ProfileRule
     {
         // A new visitor's profile (the Lab's profileDefaults; Forget puts it back): each dimension's default option, plain values.
-        // The style and the mode are the wall's theme picks (a "follow" mode is the phone's), the language Opens in (the fallback's
+        // The Theme and the mode are the wall's theme picks (a "follow" mode is the phone's), the language Opens in (the fallback's
         // code, or the phone's), the audience and the Depth App > 1.1's defaults
         public static VisitorProfile Defaults(ProfileContext context, OpensIn opensIn, string fallbackLang)
         {
             return new VisitorProfile
             {
-                style = context.WallStyle ?? "",
+                theme = context.WallTheme ?? "",
                 mode = context.WallMode == "follow" ? VisitorProfile.Phone : context.WallMode ?? "",
                 lang = opensIn == OpensIn.Fallback ? fallbackLang ?? "" : LanguageRule.FollowPhone,
                 audience = context.DefaultAudience ?? "",
@@ -123,24 +123,24 @@ namespace TileStories.Services
             o.Audience = One(context.Audiences, profile.audience, context.DefaultAudience);
             o.AgeBand = context.AgeBands != null && context.AgeBands.TryGetValue(o.Audience, out var band) ? band : "";
             o.Length = One(context.Lengths, profile.length, context.DefaultLength);
-            o.Style = One(context.Styles, profile.style, context.WallStyle);
+            o.Theme = One(context.Themes, profile.theme, context.WallTheme);
             o.Mode = Mode(context.Modes, profile.mode, context.WallMode, context.ThemeMode, context.PhoneMode);
             o.Text = TextStepRule.TextOf(profile.text);
             o.Step = TextStepRule.Step(o.Text);
             return o;
         }
 
-        // The whole profile, in Unity's order: base -> style -> mode -> knobs -> text step. knobsAt(style, mode) is the theme's picks
-        // for those options (each knob the cell of the style and mode: ProfileValues.Get over the theme's fields); nothing goes over a
+        // The whole profile, in Unity's order: base -> Theme -> mode -> knobs -> text step. knobsAt(theme, mode) is the theme's picks
+        // for those options (each knob the cell of the Theme and mode: ProfileValues.Get over the theme's fields); nothing goes over a
         // cell (call 33 h), and the audience changes no design value (call 37 a)
         public static ResolvedProfile Resolve(VisitorProfile profile, ProfileContext context,
             Func<string, string, IReadOnlyDictionary<string, string>> knobsAt)
         {
             var r = new ResolvedProfile { Options = Options(profile, context) };
-            var knobs = knobsAt?.Invoke(r.Options.Style, r.Options.Mode) ?? new Dictionary<string, string>();
+            var knobs = knobsAt?.Invoke(r.Options.Theme, r.Options.Mode) ?? new Dictionary<string, string>();
             foreach (var k in ScopeDeclarations.KnobSlots)
                 r.Picks[k] = knobs.TryGetValue(k, out var v) ? v ?? "" : "";
-            r.Picks["style"] = r.Options.Style;
+            r.Picks["theme"] = r.Options.Theme;
             r.Motion = MotionRule.For(MotionRule.ParsePick(profile.motion), MotionRule.ParseLevel(r.Picks["motion"]), context.PhoneReduce);
             return r;
         }

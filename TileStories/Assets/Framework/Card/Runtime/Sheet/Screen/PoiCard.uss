@@ -327,7 +327,7 @@
     padding: var(--ts-space-4);
     background-color: var(--ts-surface);
     border-width: var(--ts-line-width);
-    border-color: var(--ts-metal-edge);
+    border-color: var(--ts-line);
     border-radius: var(--ts-radius-l);
 }
 
@@ -684,7 +684,7 @@
     padding: var(--ts-space-4);
     background-color: var(--ts-surface);
     border-width: var(--ts-line-width);
-    border-color: var(--ts-metal-edge);
+    border-color: var(--ts-line);
     border-radius: var(--ts-radius-l);
 }
 
@@ -722,10 +722,10 @@
     right: 0;
     bottom: 0;
     border-width: var(--ts-rim-band);
-    border-top-color: var(--ts-metal-hi);
-    border-left-color: var(--ts-metal-hi);
-    border-bottom-color: var(--ts-metal-lo);
-    border-right-color: var(--ts-metal-lo);
+    border-top-color: var(--ts-surface);
+    border-left-color: var(--ts-surface);
+    border-bottom-color: var(--ts-line);
+    border-right-color: var(--ts-line);
     border-radius: var(--ts-radius-l);
 }
 
@@ -737,7 +737,7 @@
     right: var(--ts-rim-band);
     bottom: var(--ts-rim-band);
     border-width: var(--ts-line-width);
-    border-color: var(--ts-metal-groove);
+    border-color: var(--ts-hair);
     border-radius: var(--ts-frame-groove-radius);
 }
 
@@ -1177,9 +1177,9 @@
 
 /* Playful (M2.0, the Lab's components/card.css): a block card on the hand-drawn panel frame (panel-up per mode, a 9-slice that carries
    the fill and the baked shadow); the metal rim, groove and soft shadow are Premium's */
-.ts-style-playful .card-block-slot--framed { border-width: 0; background-color: var(--ts-clear); border-radius: 0; }
-.ts-style-playful.ts-mode-light .card-block-slot--framed { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/panel-up.png#panel-up"); }
-.ts-style-playful.ts-mode-dark .card-block-slot--framed { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/panel-up-d.png#panel-up-d"); }
-.ts-style-playful .card-block-slot--framed > .card-block-frame__rim,
-.ts-style-playful .card-block-slot--framed > .card-block-frame__groove,
-.ts-style-playful .card-block-slot--framed > .card-block-frame__shadow { display: none; }
+.ts-style-balloons .card-block-slot--framed { border-width: 0; background-color: var(--ts-clear); border-radius: 0; }
+.ts-style-balloons.ts-mode-light .card-block-slot--framed { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/panel-up.png#panel-up"); }
+.ts-style-balloons.ts-mode-dark .card-block-slot--framed { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/panel-up-d.png#panel-up-d"); }
+.ts-style-balloons .card-block-slot--framed > .card-block-frame__rim,
+.ts-style-balloons .card-block-slot--framed > .card-block-frame__groove,
+.ts-style-balloons .card-block-slot--framed > .card-block-frame__shadow { display: none; }

@@ -11,8 +11,8 @@ namespace TileStories.Services
     // a page 0.5 s (the Lab's). Every preset's Reduce Motion form is its motion kind's (MotionRule). Pure: Shared is read only.
     public static class EffectLibraryDefaults
     {
-        public const string Premium = "premium";
-        public const string Playful = "playful";
+        public const string Glass = "glass";
+        public const string Balloons = "balloons";
 
         // Built once; nothing writes it
         public static readonly EffectLibrary Shared = Build();
@@ -125,7 +125,7 @@ namespace TileStories.Services
         private static IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>> Defaults() =>
             new Dictionary<string, IReadOnlyDictionary<string, string>>
             {
-                [Premium] = new Dictionary<string, string>
+                [Glass] = new Dictionary<string, string>
                 {
                     [EffectRoles.EnterContent] = "rise", [EffectRoles.EnterPanel] = "grow", [EffectRoles.EnterList] = "rise",
                     [EffectRoles.Exit] = "exit_fade", [EffectRoles.Press] = "dim_shrink", [EffectRoles.Attention] = "shine",
@@ -133,7 +133,7 @@ namespace TileStories.Services
                     [EffectRoles.TapSound] = "tick", [EffectRoles.OpenSound] = "open", [EffectRoles.SuccessSound] = "found",
                     [EffectRoles.PressHaptic] = "selection_tick", [EffectRoles.SuccessHaptic] = "success",
                 },
-                [Playful] = new Dictionary<string, string>
+                [Balloons] = new Dictionary<string, string>
                 {
                     [EffectRoles.EnterContent] = "bounce_in", [EffectRoles.EnterPanel] = "bounce_anchor", [EffectRoles.EnterList] = "side",
                     [EffectRoles.Exit] = "shrink_away", [EffectRoles.Press] = "lip_down", [EffectRoles.Attention] = "wiggle",

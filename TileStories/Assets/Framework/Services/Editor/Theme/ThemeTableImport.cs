@@ -10,17 +10,59 @@ using TileStories.Services;
 namespace TileStories.Editor
 {
     // Lays the Lab's theme table into the ThemeAsset, keeping Unity's named exceptions.
-    // Lays a ThemeTable (the Lab's theme, from the kit's exporter) into a ThemeAsset: every token, option, style's own picks, cut set
-    // and display face, each value parsed into the asset's kind. Lab-only tokens stay out. Notes the asset already holds are kept by
-    // name. One Undo step. Run again when the Lab's theme moves; the parity test then shows nothing left.
+    // Lays a ThemeTable (the Lab's theme.json, LabThemeJson) into a ThemeAsset: every token, knob option, cut set, the style catalogue
+    // (own picks, face, palette, material), the Themes and the materials' options, each value parsed into the asset's kind. Lab-only
+    // tokens stay out. Notes the asset already holds are kept by name. One Undo step. Menu: TileStories > Theme > Import the Lab's
+    // theme (then Regenerate USS in the asset's Inspector); ThemeParityTests then shows nothing left.
     public static class ThemeTableImport
     {
+        public const string AssetPath = "Assets/Framework/Services/Runtime/Resources/TileStories/Themes/Theme.default.asset";
+
+        // Import LabExport/theme.json into the shipped theme asset and regenerate its stylesheet
+        [MenuItem("TileStories/Theme/Import the Lab's theme")]
+        public static void ImportShipped()
+        {
+            var asset = AssetDatabase.LoadAssetAtPath<ThemeAsset>(AssetPath) ?? throw new InvalidOperationException("no theme asset at " + AssetPath);
+            Apply(asset, LabThemeJson.Load().Table);
+            AssetDatabase.SaveAssetIfDirty(asset);
+            ThemeUssGenerator.Write(asset);
+            UnityEngine.Debug.Log("[Theme] imported " + LabThemeJson.ThemePath + " into " + AssetPath + " and regenerated its stylesheet");
+        }
+
         // Where Unity keeps its own value over the Lab's, each with its reason (the parity test lists these as the named differences):
         // mode ("" = shared), token, Unity's value as the Lab writes it
         public static readonly (string mode, string token, string value, string reason)[] UnityKeeps =
         {
             ("dark", "--ts-surface-2", "#26231F", "the Lab's #302D28 fails Unity's linear-light contrast audit (ThemeContrastTests): --ts-line 4.40, " +
                 "status-3 4.47, status-4 4.18 under 4.5; --ts-wrong 6.80 under 7; --ts-ink-2 APCA 74.6 under 75"),
+        };
+
+        // Tokens the Lab retired that a Unity reader still draws with, each until the round that moves its reader (the parity test lists
+        // them as named differences): mode, token, Unity's value as the Lab writes it, reason
+        private const string CardSheetGlass = "the card's closed section sheets are their family's glass (SectionSheets, D8); the Lab retired the family " +
+            "glass with V7a: out when the card's restyle moves the sheets onto a material";
+        public static readonly (string mode, string token, string value, string reason)[] UnityAdds =
+        {
+            ("light", "--ts-family-meta-glass", "#DFDAD0@0.55", CardSheetGlass),
+            ("dark", "--ts-family-meta-glass", "#282621@0.7", CardSheetGlass),
+            ("light", "--ts-family-about-glass", "#F0DAC0@0.55", CardSheetGlass),
+            ("dark", "--ts-family-about-glass", "#362614@0.7", CardSheetGlass),
+            ("light", "--ts-family-media-glass", "#CED7E5@0.55", CardSheetGlass),
+            ("dark", "--ts-family-media-glass", "#1A2332@0.7", CardSheetGlass),
+            ("light", "--ts-family-guides-glass", "#CEE0CB@0.55", CardSheetGlass),
+            ("dark", "--ts-family-guides-glass", "#1A2A1D@0.7", CardSheetGlass),
+            ("light", "--ts-family-stories-glass", "#E4CFDF@0.55", CardSheetGlass),
+            ("dark", "--ts-family-stories-glass", "#2C1C2D@0.7", CardSheetGlass),
+            ("light", "--ts-family-ar-glass", "#CCE1D8@0.55", CardSheetGlass),
+            ("dark", "--ts-family-ar-glass", "#182B27@0.7", CardSheetGlass),
+            ("light", "--ts-family-play-glass", "#EFD0C4@0.55", CardSheetGlass),
+            ("dark", "--ts-family-play-glass", "#351D17@0.7", CardSheetGlass),
+            ("light", "--ts-family-visit-glass", "#DAD2E3@0.55", CardSheetGlass),
+            ("dark", "--ts-family-visit-glass", "#241F30@0.7", CardSheetGlass),
+            ("light", "--ts-family-community-glass", "#EDDEC2@0.55", CardSheetGlass),
+            ("dark", "--ts-family-community-glass", "#332915@0.7", CardSheetGlass),
+            ("light", "--ts-family-navigation-glass", "#DDDEC2@0.55", CardSheetGlass),
+            ("dark", "--ts-family-navigation-glass", "#262915@0.7", CardSheetGlass),
         };
 
         // Replace the asset's values with the table's
@@ -36,7 +78,13 @@ namespace TileStories.Editor
                 var set = keep.mode == "" ? shared : keep.mode == "card" ? card : modes.First(m => m.key == keep.mode).tokens;
                 if (!Keep(set, keep.token, keep.value)) throw new ArgumentException("Unity keeps " + keep.token + " in " + keep.mode + ", which the table lacks");
             }
-            var knobs = table.Knobs.Select(o => new ThemeKnobOption
+            foreach (var add in UnityAdds)
+            {
+                var set = modes.First(m => m.key == add.mode).tokens;
+                if (set.colours.Any(t => t.name == add.token)) throw new ArgumentException("Unity adds " + add.token + ", which the table now holds: drop it from UnityAdds");
+                set.colours.Add(new ThemeToken<Color> { name = add.token, value = Colour(new TokenDef(add.token, TokenKind.Colours, add.value)), note = add.reason });
+            }
+            var knobs = table.Knobs.Where(o => o.Knob != "style").Select(o => new ThemeKnobOption
             {
                 knob = o.Knob,
                 option = o.Option,
@@ -45,19 +93,45 @@ namespace TileStories.Editor
                 shared = SetOf(o.Shared, notes),
                 modes = o.Modes.Select(m => new ThemeMode { key = m.Key, tokens = SetOf(m.Tokens, notes) }).ToList(),
                 cut = o.Cut != null ? SetOf(o.Cut, notes) : new ThemeTokenSet(),
-                own = o.Own.Select(kv => new ThemeKnobOwn { knob = kv.Key, option = kv.Value }).Concat(OwnBeyondTheKnobs(asset, o)).ToList(),
                 displayFont = o.Type?.DisplayFont ?? "",
             }).ToList();
+            var styles = table.StyleDefs.Select(st => new ThemeStyle
+            {
+                key = st.Option,
+                name = st.Name,
+                @base = st.Base,
+                material = st.Material,
+                state = st.State,
+                own = st.Own.Select(kv => new ThemeKnobOwn { knob = kv.Key, option = kv.Value }).Concat(OwnBeyondTheKnobs(asset, table, st)).ToList(),
+                displayFont = st.Type?.DisplayFont ?? "",
+                palette = SetOf(st.Palette, notes),
+                shared = SetOf(st.Shared, notes),
+                modes = st.Modes.Select(m => new ThemeMode { key = m.Key, tokens = SetOf(m.Tokens, notes) }).ToList(),
+            }).ToList();
+            var themes = table.ThemeStyles.Select(kv => new ThemeOfStyle { theme = kv.Key, style = kv.Value }).ToList();
+            var materials = table.Materials.Select(m => new ThemeMaterial
+            {
+                key = m.Key,
+                name = m.Name,
+                cls = m.Class,
+                glass = m.Glass,
+                options = m.Options.Select(o => new ThemeMaterialOption { key = o.Key, name = o.Name, values = o.Values.ToList(), value = o.Value }).ToList(),
+            }).ToList();
             Undo.RecordObject(asset, "Import the Lab's theme");
-            asset.ReplaceValues(shared, card, modes, knobs);
+            asset.ReplaceValues(shared, card, modes, knobs, styles, themes, materials);
             EditorUtility.SetDirty(asset);
         }
 
         // A style's own picks the asset holds for keys that are no theme knob (data another domain declares on the style, e.g. On tap's
         // recipe, OnTapComposeRule.StyleRecipeKey): the Lab's theme table does not carry them, so a re-import keeps them
-        private static IEnumerable<ThemeKnobOwn> OwnBeyondTheKnobs(ThemeAsset asset, KnobOptionDef option) =>
-            (asset.Knobs.FirstOrDefault(k => k.knob == option.Knob && k.option == option.Option && k.style == option.Style)?.own ?? new List<ThemeKnobOwn>())
-            .Where(own => !ThemeTable.KnobOrder.Contains(own.knob) && !option.Own.ContainsKey(own.knob));
+        private static IEnumerable<ThemeKnobOwn> OwnBeyondTheKnobs(ThemeAsset asset, ThemeTable table, StyleDef style) =>
+            // - an asset from before the catalogue held them on the style knob's option of the Theme wearing this style
+            (asset.Styles.FirstOrDefault(s => s.key == style.Option)?.own
+                ?? asset.Knobs.FirstOrDefault(k => k.knob == "style" && table.StyleOf(k.option) == style.Option)?.own ?? new List<ThemeKnobOwn>())
+            .Where(own => !ThemeTable.KnobOrder.Contains(own.knob) && !RetiredKnobs.Contains(own.knob) && !style.Own.ContainsKey(own.knob));
+
+        // Knobs the Lab retired (V7a: Glass -> the material's Glass opacity, Block cards -> Roundness): an old style's pick of them is dropped
+        private static readonly string[] RetiredKnobs = { "glass", "cards" };
 
         // Unity's own value of one token over the table's, in its kind (a colour, a length or a number)
         private static bool Keep(ThemeTokenSet set, string name, string value)

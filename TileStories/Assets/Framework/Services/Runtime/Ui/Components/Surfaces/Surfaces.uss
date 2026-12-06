@@ -19,12 +19,12 @@
 .ts-panel--ink .ts-type--caption, .ts-panel--ink .ts-type--eyebrow { color: var(--ts-on-scrim-2); }
 .ts-panel--nested { background-color: var(--ts-surface-2); border-width: 0; }
 
-.ts-style-playful .ts-panel { border-width: 0; background-color: var(--ts-clear); }
-.ts-style-playful .ts-panel > .ts-frame { display: flex; }
-.ts-style-playful.ts-mode-light .ts-panel > .ts-frame { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/panel-up.png#panel-up"); }
-.ts-style-playful.ts-mode-dark .ts-panel > .ts-frame { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/panel-up-d.png#panel-up-d"); }
-.ts-style-playful .ts-panel--nested > .ts-frame { display: none; }
-.ts-style-playful .ts-panel--nested { background-color: var(--ts-surface-2); }
+.ts-style-balloons .ts-panel { border-width: 0; background-color: var(--ts-clear); }
+.ts-style-balloons .ts-panel > .ts-frame { display: flex; }
+.ts-style-balloons.ts-mode-light .ts-panel > .ts-frame { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/panel-up.png#panel-up"); }
+.ts-style-balloons.ts-mode-dark .ts-panel > .ts-frame { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/panel-up-d.png#panel-up-d"); }
+.ts-style-balloons .ts-panel--nested > .ts-frame { display: none; }
+.ts-style-balloons .ts-panel--nested { background-color: var(--ts-surface-2); }
 
 /* ----- Sheet and grabber: the card's ground with the top corners at its host's foot; Peek, Half, Full (the scrim behind) ----- */
 .ts-sheet__layer { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
@@ -60,10 +60,10 @@
 .ts-sheet__body { flex-grow: 1; }
 .ts-motion-reduced .ts-sheet { transition-duration: 0s; }
 /* Playful: the sheet's top edge and sides in the frame's line */
-.ts-style-playful .ts-sheet { border-top-width: 0; }
-.ts-style-playful .ts-sheet > .ts-frame { display: flex; }
-.ts-style-playful.ts-mode-light .ts-sheet > .ts-frame { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/sheet.png#sheet"); }
-.ts-style-playful.ts-mode-dark .ts-sheet > .ts-frame { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/sheet-d.png#sheet-d"); }
+.ts-style-balloons .ts-sheet { border-top-width: 0; }
+.ts-style-balloons .ts-sheet > .ts-frame { display: flex; }
+.ts-style-balloons.ts-mode-light .ts-sheet > .ts-frame { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/sheet.png#sheet"); }
+.ts-style-balloons.ts-mode-dark .ts-sheet > .ts-frame { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/sheet-d.png#sheet-d"); }
 
 /* ----- Top bar: a round button at each end, the title in the bar (compact) or large under it; fade, glass band or over a picture ----- */
 .ts-topbar { --ts-topbar-fade: var(--ts-top-fade); padding: 0 var(--ts-space-2) var(--ts-space-2) var(--ts-space-2); }
@@ -98,7 +98,7 @@
 .ts-dialog__actions > .ts-btn { margin-left: var(--ts-space-3); }
 .ts-dialog--stacked .ts-dialog__actions { flex-direction: column-reverse; }
 .ts-dialog--stacked .ts-dialog__actions > .ts-btn { margin-left: 0; margin-top: var(--ts-space-3); }
-.ts-style-playful .ts-dialog { border-width: 0; background-color: var(--ts-clear); border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
-.ts-style-playful .ts-dialog > .ts-frame { display: flex; }
-.ts-style-playful.ts-mode-light .ts-dialog > .ts-frame { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/panel-up.png#panel-up"); }
-.ts-style-playful.ts-mode-dark .ts-dialog > .ts-frame { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/panel-up-d.png#panel-up-d"); }
+.ts-style-balloons .ts-dialog { border-width: 0; background-color: var(--ts-clear); border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.ts-style-balloons .ts-dialog > .ts-frame { display: flex; }
+.ts-style-balloons.ts-mode-light .ts-dialog > .ts-frame { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/panel-up.png#panel-up"); }
+.ts-style-balloons.ts-mode-dark .ts-dialog > .ts-frame { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/panel-up-d.png#panel-up-d"); }

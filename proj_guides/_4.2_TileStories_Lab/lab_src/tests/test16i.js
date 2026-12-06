@@ -1,5 +1,5 @@
 // test16i (Playwright + the installed Edge, about 2 min): node tests/test16i.js -> PASS/FAIL per check. Round V7f2, the AR screen part 2: the
-// world's classes and the wall panel (world/world.js D.wall.world, worldBand, worldSizeFrac, worldTurn, WORLD_LADDER; world/wall-panel.js;
+// world's classes and the wall panel (world/world.js WORLD_DEF, D.wall.world, worldClassOf, worldBand, worldSizeFrac, worldTurn, WORLD_LADDER; world/wall-panel.js;
 // world/card-wall.js the tablet; card/mini-player.js Back to its place; world/on-tap.js as the panel's content).
 // [band]    one band: the old bands are gone; the Mini and the guide's panel bound it; with the guide's panel open no name placed meets it
 //           and every marker under it hides.
@@ -15,10 +15,14 @@
 // [redraw]  the guide's panel open, the pointers drawn again (an AR state's redraw): every pointer meeting the panel stays hidden.
 // [azu]     Azu at his home: the whole figure on the screen; the tablet with its place off the screen keeps a touch target of its line
 //           in view, and Azu never stands on it.
+// Round V9L2 (each client in its own domain):
+// [clients] by real typing in the Editor: Azu's own size (7.1 › In the world) makes him bigger on the wall and no other client moves;
+//           the wall's default cap (2.5 › General rules) reaches On tap and the tablet while their cells are empty; On tap's own cap
+//           wins over it for On tap only; Own · Reset (a real click) empties Azu's size again: it inherits 15 cm; each one Undo step.
 // MUTATE=1 (or a list of the families): one break per family turns its check red. Redo by hand: Ask Azu's console, scenes v1b_cardwall,
 // v7f2_dist1-3, ontap_turn.
 const { chromium, labUrl } = require('./pw');
-const FAM = ['band', 'solver', 'size', 'turn', 'ladder', 'tablet', 'moved', 'ontap', 'redraw', 'azu'];
+const FAM = ['band', 'solver', 'size', 'turn', 'ladder', 'tablet', 'moved', 'ontap', 'redraw', 'azu', 'clients'];
 const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? FAM : process.env.MUTATE.split(',')) : [];
 (async () => {
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' });
@@ -30,8 +34,9 @@ const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? FAM : process.env
   const tsec = n => console.log('TIME ' + n + ' ' + Math.round((Date.now() - T0) / 1000) + ' s');
   if (MUT.includes('band')) await R('WORLD_CONTROLS=".cmini";""');
   if (MUT.includes('solver')) await R('wpPlace=function(st,w,h){var A=worldToScreen(0,0);return{b:{x:20,y:200,w:w,h:h},A:A,E:A,side:null,turn:0,seen:0}};""');
-  if (MUT.includes('size')) await R('D.wall.world.panel.size.min=0;""');
-  if (MUT.includes('turn')) await R('D.wall.world.panel.turn.mode="face";""');
+  if (MUT.includes('size')) await R('WORLD_DEF.panel.size.min=0;""');
+  if (MUT.includes('turn')) await R('WORLD_DEF.panel.turn.mode="face";""');
+  if (MUT.includes('clients')) await R('var _wco=worldClassOf;worldClassOf=function(k){return _wco(k,true)};""');
   if (MUT.includes('ladder')) await R('WORLD_LADDER=["marker","label","panel","azu"];""');
   if (MUT.includes('tablet')) await R('var st=document.createElement("style");st.textContent=".cw-card .ts-topbar{display:flex!important}";document.head.appendChild(st);""');
   if (MUT.includes('moved')) await R('wpMoved=function(){return false};""');
@@ -131,6 +136,26 @@ const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? FAM : process.env
   const az2 = await J('(function(){var a=ph.querySelector(".azfab"),ln=wpOpenLine(),r=ui.cw&&ui.cw.at;if(!a||!ln||!r)return null;var b=phRect(a);return{offscreen:r.A.x<0,stub:Math.round(r.E.x),onLine:wpSegHits(ln,b,2),az:[b.l,b.t,b.w,b.h].map(Math.round)}})()');
   await R('cwOff();renderPhone(false);""');
   ok('[azu] Azu at his home: the whole figure on the screen; the tablet with its place off the screen keeps a touch target of its line in view (44 px) and Azu never stands on it', !!az1 && az1.l >= 0 && az1.r <= az1.W && !!az2 && az2.offscreen && az2.stub >= 44 && !az2.onLine, { az1, az2 });
+  // ---------- [clients] (round V9L2) ----------
+  await R(base + ';D.guide.azu.world=worldCell("azu");D.app.onTap.world=worldCell("panel");D.wall.world.turn.cap=null;""'); await W(300);
+  const typeIn = async (spec, path, v) => { await R(`edGoNode(${JSON.stringify(spec)});""`); await W(700);
+    const inp = p.locator(`#ed input.u[data-num="@${path}"]`).first(); const okk = await inp.fill(String(v)).then(() => inp.press('Enter')).then(() => true, () => false); await W(400); return okk };
+  const kc0 = await J('{azu:Math.round(wtAzuSize()),cm:worldClassOf("azu").size.cm,others:JSON.stringify(["ontap","cardwall","markers","labels","patches","cardline"].map(function(k){return worldClassOf(k)})),u:undoCan().undo}');
+  const kt1 = await typeIn('7.1|wc:azu', 'D.guide.azu.world.size.cm', 30) && await typeIn('7.1|wc:azu', 'D.guide.azu.world.size.max', 140);
+  const kc1 = await J('{azu:Math.round(wtAzuSize()),cm:worldClassOf("azu").size.cm,own:D.guide.azu.world.size.cm,others:JSON.stringify(["ontap","cardwall","markers","labels","patches","cardline"].map(function(k){return worldClassOf(k)})),u:undoCan().undo,mark:!!ed.querySelector(\'[data-fo="wc:azu"] [data-set="wc.reset"][data-v="D.guide.azu.world.size.cm"]\'),grey:!!ed.querySelector(\'[data-fo="wc:azu"] .row.inh [data-num="@D.guide.azu.world.size.min"]\')}');
+  const kt2 = await typeIn('2.5|g:world', 'D.wall.world.turn.cap', 45);
+  const kc2 = await J('[worldClassOf("ontap").turn.cap,worldClassOf("cardwall").turn.cap,worldTurn(60,"ontap")]');
+  const kt3 = await typeIn('2.7|wc:ontap', 'D.app.onTap.world.turn.cap', 20);
+  const kc3 = await J('[worldClassOf("ontap").turn.cap,worldClassOf("cardwall").turn.cap,worldTurn(60,"ontap"),worldTurn(60,"cardwall")]');
+  await R('edGoNode("7.1|wc:azu");""'); await W(700); const ku4 = await J('undoCan().undo');
+  const ked0 = await J('(function(){var e=ed.querySelector(\'[data-fo="wc:azu"] [data-set="wc.reset"][data-v="D.guide.azu.world.size.cm"]\');return!!e})()');
+  if (ked0) { const b = await J('(function(){var e=ed.querySelector(\'[data-fo="wc:azu"] [data-set="wc.reset"][data-v="D.guide.azu.world.size.cm"]\'),r=e.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2}})()'); await p.mouse.click(b.x, b.y); await W(500) }
+  const kc4 = await J('{own:D.guide.azu.world.size.cm,cm:worldClassOf("azu").size.cm,u:undoCan().undo}');
+  await R('D.guide.azu.world=worldCell("azu");D.app.onTap.world=worldCell("panel");D.wall.world.turn.cap=null;""');
+  ok('[clients] Azu\'s own size typed in 7.1 (30 cm, at most 140 px): bigger on the wall, no other client changes, Own · Reset on it and the empty at-least greyed; the wall\'s cap 45 (2.5) reaches On tap and the tablet; On tap\'s own 20 wins for On tap only; Own · Reset (a real click) empties Azu\'s size (15 cm again); one Undo step each',
+    kt1 && kt2 && kt3 && kc0.cm === 15 && kc1.cm === 30 && kc1.own === 30 && kc1.azu > kc0.azu && kc1.others === kc0.others && kc1.mark && kc1.grey && kc1.u === kc0.u + 2 &&
+    JSON.stringify(kc2) === '[45,45,45]' && JSON.stringify(kc3) === '[20,45,20,45]' && kc4.own === null && kc4.cm === 15 && kc4.u === ku4 + 1, { kc0: { azu: kc0.azu, cm: kc0.cm, u: kc0.u }, kc1: { azu: kc1.azu, cm: kc1.cm, own: kc1.own, same: kc1.others === kc0.others, mark: kc1.mark, grey: kc1.grey, u: kc1.u }, kc2, kc3, ku4, kc4, ked0 });
+  tsec('clients');
   ok('no page errors', !errs.length, errs.slice(0, 3));
   console.log(fails ? 'FAILED ' + fails : 'ALL PASS'); await b.close(); process.exit(fails ? 1 : 0);
 })();

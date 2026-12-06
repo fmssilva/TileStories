@@ -29,7 +29,7 @@
   "help": "the (i) text the author reads in the Editor",
   "note": "for the developer only: the clean-up's why, the Lab's own names; never shown to the author",
   "kind": {
-   "row": "a closed choice, a switch or a number: `data` (its exact path), `options` [{key, name}] or `range` {min, max, step, unit}, `default`; with `cell` (style-mode, audience, depth, audience-depth, language) a design or content cell",
+   "row": "a closed choice, a switch or a number: `data` (its exact path), `options` [{key, name}] or `range` {min, max, step, unit}, `default`; with `cell` (theme-mode, audience, depth, audience-depth, language) a design or content cell",
    "pick": "a pick from a registry of named things (a look, a category, a term, a level): `data`, `registry` (its home), `addInPlace`, `default`",
    "ref": "a reference row: read only, Edit in … › to its home (`to`: a node or a row; `shows`: the value printed)",
    "passive": "a read-only line: a code declaration, a count, a derived state (`source`: the Unity type or rule)",
@@ -112,6 +112,7 @@
   "ap:comp",
   "ap:feedback",
   "set:help",
+  "ap:themes",
   "ap:defaults",
   "s8look",
   "ap:time",
@@ -281,7 +282,7 @@
      "rows": [
       {
        "id": "tools.the-scope-bar.style",
-       "name": "Style",
+       "name": "Theme",
        "kind": "row",
        "status": "decided",
        "part": "tools:scope",
@@ -1191,7 +1192,7 @@
      "sub": "the Themes, the audiences and the depths a visitor picks, each defined once, and the visitor's defaults",
      "help": "Definition rows, never scoped by the bar (\"Defines every audience\"). What an audience or a depth changes elsewhere is that field's own cells, at its home (§1.4).",
      "block": "M2a2",
-     "shown": "built (part)",
+     "shown": "built",
      "data": [
       "D.app.audiences",
       "D.app.times",
@@ -1230,7 +1231,7 @@
        "id": "ap:themes",
        "name": "Themes",
        "status": "decided",
-       "block": "M2.1",
+       "block": "M2.0",
        "lab": [
         "ap:themes"
        ]
@@ -1267,7 +1268,7 @@
        "kind": "group",
        "status": "decided",
        "part": "ap:themes",
-       "block": "M2.1",
+       "block": "M2.0",
        "help": "The visitor's choice (Premium, Playful), the key of every design cell; each picks one style of 1.2 Styles.",
        "rows": [
         {
@@ -1277,11 +1278,12 @@
          "status": "decided",
          "data": "D.app.themes.premium",
          "part": "ap:themes",
-         "block": "M2.1",
+         "block": "M2.0",
          "help": "The style the Premium Theme draws with: a dropdown of 1.2's styles (Glass by default).",
          "cell": "none",
-         "default": "glass",
-         "source": "ThemeTable.Styles"
+         "default": "",
+         "source": "ThemeTable.Styles",
+         "field": "app.design:themes.premium"
         },
         {
          "id": "app.profiles.themes.playful",
@@ -1290,11 +1292,12 @@
          "status": "decided",
          "data": "D.app.themes.playful",
          "part": "ap:themes",
-         "block": "M2.1",
+         "block": "M2.0",
          "help": "The style the Playful Theme draws with: a dropdown of 1.2's styles (Balloons by default).",
          "cell": "none",
-         "default": "balloons",
-         "source": "ThemeTable.Styles"
+         "default": "",
+         "source": "ThemeTable.Styles",
+         "field": "app.design:themes.playful"
         }
        ]
       },
@@ -1314,8 +1317,8 @@
          "data": "D.app.theme.theme",
          "part": "ap:defaults",
          "help": "Premium · Playful; a wall's own start is 3.1.1 › Theme. It varies by nothing.",
-         "field": "app.design:theme.style",
-         "source": "ThemeTable.Styles",
+         "field": "app.design:theme.theme",
+         "source": "ThemeTable.Themes",
          "cell": "none",
          "default": ""
         },
@@ -1769,7 +1772,7 @@
        "sub": "the style's values: palette, shape, space, lines, depth, type, glass and accessibility, light and dark",
        "help": "Every knob is a design cell (Style · Mode); a wall's own pick is 3.1.1 › Theme, one cell at a time.",
        "block": "M2.0",
-       "shown": "built (part)",
+       "shown": "built",
        "unity": "ThemeAsset (styles, knobs, options); ThemeController sets the root classes",
        "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
        "lab": {
@@ -1799,7 +1802,8 @@
         {
          "id": "ap:adds",
          "name": "Additions for the ThemeAsset",
-         "status": "decided"
+         "status": "decided",
+         "flag": "LAB"
         }
        ],
        "rows": [
@@ -1854,9 +1858,8 @@
          "data": "D.theme.styles.<style>.material",
          "part": "ap:look",
          "help": "The material the style's glass pieces wear over the camera (the bar, the top buttons, the labels, the chips, the Mini, the panels): Glass or a copy of it (1.2.10). Greyed for a style that draws its own ground (Balloons' sticker).",
-         "block": "M2.0",
+         "block": "M2.1",
          "mark": "new (round V7c)",
-         "field": "app.design:glass.material",
          "cell": "none",
          "source": "1.2.10 Materials (the glass family)"
         },
@@ -1868,10 +1871,9 @@
          "data": "D.app.theme.glassOpacity",
          "part": "ap:look",
          "help": "How much of the camera the glass hides, in linear light (Unity's alpha as is): one density for every glass piece; a design cell per Theme and Mode (Light ‖ Dark picks the cell; the other mode shown beside it). Defaults: light 88 %, dark 92 % (d2). Under the readability floor measured on the sunlit and shaded walls (each letter: 95 % of its strokes at 4.5:1, none under 3:1) the row warns; never a block.",
-         "block": "M2.0",
+         "block": "M2.1",
          "mark": "new (round V7c)",
-         "field": "app.design:glass.opacity",
-         "cell": "style-mode",
+         "cell": "theme-mode",
          "range": {
           "min": 0.5,
           "max": 1,
@@ -1912,7 +1914,7 @@
          "help": "Heritage · Azulejo · Terracotta · Garden · Cobalt, each measured 7:1. A design cell (Theme · Mode).",
          "block": "M2.0",
          "source": "ThemeTable.Knob",
-         "cell": "style-mode"
+         "cell": "theme-mode"
         },
         {
          "id": "app.design-system.looks.roundness",
@@ -1924,7 +1926,7 @@
          "help": "Sharp · Soft · Round: the radius steps. A design cell (Theme · Mode).",
          "block": "M2.0",
          "source": "ThemeTable.Knob",
-         "cell": "style-mode"
+         "cell": "theme-mode"
         },
         {
          "id": "app.design-system.looks.density",
@@ -1936,7 +1938,7 @@
          "help": "Comfortable · Compact: spaces one step down; the card gutter it sets, read only. A design cell (Theme · Mode).",
          "block": "M2.0",
          "source": "ThemeTable.Knob",
-         "cell": "style-mode"
+         "cell": "theme-mode"
         },
         {
          "id": "app.design-system.looks.control-edges",
@@ -1948,7 +1950,7 @@
          "help": "Clear · Quiet: the controls' outline. A design cell (Theme · Mode).",
          "block": "M2.0",
          "source": "ThemeTable.Knob",
-         "cell": "style-mode"
+         "cell": "theme-mode"
         },
         {
          "id": "app.design-system.looks.shadows",
@@ -1960,7 +1962,7 @@
          "help": "Off · Standard · Strong: the shadow recipes. A design cell (Theme · Mode).",
          "block": "M2.0",
          "source": "ThemeTable.Knob",
-         "cell": "style-mode"
+         "cell": "theme-mode"
         },
         {
          "id": "app.design-system.looks.world-depth",
@@ -1973,7 +1975,7 @@
          "block": "M2.0",
          "mark": "new (round L1b)",
          "source": "ThemeTable.Knob",
-         "cell": "style-mode"
+         "cell": "theme-mode"
         },
         {
          "id": "app.design-system.looks.voice",
@@ -1986,7 +1988,7 @@
          "block": "M2.0",
          "mark": "new (round L1b)",
          "source": "ThemeTable.Knob",
-         "cell": "style-mode"
+         "cell": "theme-mode"
         },
         {
          "id": "app.design-system.looks.motif",
@@ -1999,7 +2001,7 @@
          "block": "M2.0",
          "mark": "new (round L1b)",
          "source": "ThemeTable.Knob",
-         "cell": "style-mode"
+         "cell": "theme-mode"
         },
         {
          "id": "app.design-system.looks.buttons",
@@ -2012,7 +2014,7 @@
          "block": "M2.0",
          "mark": "new (round L1b)",
          "source": "ThemeTable.Knob",
-         "cell": "style-mode"
+         "cell": "theme-mode"
         },
         {
          "id": "app.design-system.looks.wobble",
@@ -2025,7 +2027,7 @@
          "block": "M2.0",
          "mark": "new (round L1b)",
          "source": "ThemeTable.Knob",
-         "cell": "style-mode"
+         "cell": "theme-mode"
         },
         {
          "id": "app.design-system.looks.formats-the-tablet-layout",
@@ -2335,7 +2337,7 @@
          "mark": "new (round V7b)",
          "registry": "1.2.10 Materials",
          "addInPlace": "+ New… opens Materials (a new material from V7c)",
-         "cell": "style-mode",
+         "cell": "theme-mode",
          "default": "Glass (Balloons: Solid; Sheet, Dialog, Tile: Solid)",
          "help": "In each component that sits over the camera (button, icon button, field, sheet, dialog, tile): the material it wears in the app chrome, a dropdown of 1.2.10's materials (Glass, Solid, Balloon: the balloon's face, the line and the hard lip, round V7d3); one it cannot wear yet greyed with the reason (V7d)."
         },
@@ -2406,8 +2408,7 @@
          "block": "M2.1",
          "mark": "new (round V7d2)",
          "help": "Off · Brush: the screen's one marked line (the card's eyebrow; a tag or a quote that asks for it) on a painted brush stroke in the Guide colour, its words the Guide ink. Glass Off, Balloons Brush. Unity: a 9-slice sprite behind the label (Import).",
-         "field": "app.design:component.type.highlight",
-         "cell": "style-mode",
+         "cell": "theme-mode",
          "options": [
           {
            "key": "off",
@@ -2473,7 +2474,7 @@
          "mark": "new (round V7b)",
          "registry": "1.2.4 Configured (a button) · 1.2.10 Materials",
          "addInPlace": "+ New… makes a named copy of the one picked and opens it in 1.2.4",
-         "cell": "style-mode",
+         "cell": "theme-mode",
          "help": "The chain: a panel picks configured components and a material. Dialog: Main button (Primary), Other button (Text), Material (Solid); a Warning or Destructive dialog draws its main button in its own kind. Toast and banner: Action button (Text). Sheet: Material (Solid). Panel: Popup material (Solid; the anchored panel, a term's definition)."
         }
        ]
@@ -2636,7 +2637,6 @@
          "block": "M2.1",
          "mark": "new (round V7c)",
          "help": "On (the default) · Off: a thin light rim on top, a soft inner shadow and a deeper drop shadow on every glass piece. Unity: 9-slice sprites (Import).",
-         "field": "app.design:material.volume",
          "cell": "none",
          "options": [
           {
@@ -2659,7 +2659,6 @@
          "block": "M2.1",
          "mark": "new (round V7c)",
          "help": "Off (the default) · On: the glass's density varies in soft, still patches between Cloud from and Cloud to. Unity: a UI Shader Graph material (Build, a spike only).",
-         "field": "app.design:material.cloud",
          "cell": "none",
          "options": [
           {
@@ -2682,7 +2681,6 @@
          "block": "M2.1",
          "mark": "new (round V7c)",
          "help": "The cloud's thinnest density (linear, 88 % by default); greyed while the cloud is off; under the readability floor it warns.",
-         "field": "app.design:material.cloud_lo",
          "cell": "none",
          "range": {
           "min": 0.5,
@@ -2700,7 +2698,6 @@
          "block": "M2.1",
          "mark": "new (round V7c)",
          "help": "The cloud's densest patches (linear, 98 % by default); greyed while the cloud is off.",
-         "field": "app.design:material.cloud_hi",
          "cell": "none",
          "range": {
           "min": 0.5,
@@ -2718,7 +2715,6 @@
          "block": "M2.1",
          "mark": "new (round V7c)",
          "help": "Off (the default) · On: the cloud slides slowly (about 10 px a second); still under Reduce Motion; greyed while the cloud is off.",
-         "field": "app.design:material.drift",
          "cell": "none",
          "options": [
           {
@@ -2741,7 +2737,6 @@
          "block": "M2.1",
          "mark": "new (round V7d3)",
          "help": "On (the default) · Off: in dark mode the guide's panels (its open panel, the Mini, the teleprompter) carry a slow coloured light behind the words, capped so the words keep 7:1; never in light mode, never on another panel. Was the Panel's Dark panels' light (1.2.7). Unity: a gradient sprite (Import).",
-         "field": "app.design:material.aurora",
          "cell": "none",
          "options": [
           {
@@ -2764,7 +2759,6 @@
          "block": "M2.1",
          "mark": "new (round V7d, rows V7d2)",
          "help": "The Balloon pieces' drawn frames, from the style's tokens in both modes: Hand-drawn (a wavy thin-thick line with a few short breaks, the default), Brush (bigger swings, no breaks), Generated (an even line), Hand-drawn W (W's 34 pictures). Unity: 9-slice sprites (Import).",
-         "field": "app.design:material.balloon.outline",
          "cell": "none",
          "options": [
           {
@@ -2796,7 +2790,29 @@
          "block": "M2.1",
          "mark": "new (round V7d, rows V7d2)",
          "help": "A strip of paper tape holds the card's top corner (Paper's tape colour). Unity: a VectorImage, rotated (Import).",
-         "field": "app.design:material.balloon.tape",
+         "cell": "none",
+         "options": [
+          {
+           "key": "on",
+           "name": "On"
+          },
+          {
+           "key": "off",
+           "name": "Off"
+          }
+         ],
+         "default": "on"
+        },
+        {
+         "id": "app.design-system.materials.balloon-catdot",
+         "name": "Balloon › Category dot on names",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.materials.balloon.catdot",
+         "part": "ap:mat",
+         "block": "M2.1",
+         "mark": "new (round V7h1)",
+         "help": "The places' names on the wall and the pointers to places off the screen carry their category's colour dot, ringed in the tag's ink (a category, never a status). Unity: WallLabelView's and PointerView's dot, a VectorImage.",
          "cell": "none",
          "options": [
           {
@@ -2820,7 +2836,6 @@
          "block": "M2.1",
          "mark": "new (round V7d, rows V7d2)",
          "help": "The chosen place's name hangs on a little wooden sign post (Wood's colours). Unity: a 9-slice board + a post VectorImage (Import).",
-         "field": "app.design:material.balloon.post",
          "cell": "none",
          "options": [
           {
@@ -4269,7 +4284,7 @@
              "name": "Solid"
             }
            ],
-           "cell": "style-mode",
+           "cell": "theme-mode",
            "default": "glass",
            "defaultBy": {
             "premium": "glass",
@@ -4295,7 +4310,7 @@
              "name": "Icon only"
             }
            ],
-           "cell": "style-mode",
+           "cell": "theme-mode",
            "default": "both",
            "defaultBy": {
             "premium": "both",
@@ -4321,7 +4336,7 @@
              "name": "Full width"
             }
            ],
-           "cell": "style-mode",
+           "cell": "theme-mode",
            "default": "floating",
            "defaultBy": {
             "premium": "floating",
@@ -5265,7 +5280,7 @@
        "help": "Accent · Halo: the ring every focusable part shows. A design cell (Theme · Mode). On 1.5 Policy with the app's other switches (round V7d3).",
        "block": "M2.0",
        "source": "ThemeTable.Knob",
-       "cell": "style-mode"
+       "cell": "theme-mode"
       },
       {
        "id": "app.design-system.looks.motion-level",
@@ -5277,7 +5292,7 @@
        "help": "Follow · Calm · Reduced: the motion forms and duration sets. A design cell (Theme · Mode). On 1.5 Policy with the app's other switches (round V7d3).",
        "block": "M2.0",
        "source": "ThemeTable.Knob",
-       "cell": "style-mode"
+       "cell": "theme-mode"
       },
       {
        "id": "app.sound-and-haptics.haptics-on",
@@ -6999,6 +7014,15 @@
        "lab": [
         "lb:numbers"
        ]
+      },
+      {
+       "id": "wc:labels",
+       "name": "In the world",
+       "status": "decided",
+       "lab": [
+        "wc:labels"
+       ],
+       "block": "M3"
       }
      ],
      "rows": [
@@ -7032,6 +7056,17 @@
        "part": "lb:numbers",
        "help": "Off · On: each place's name on the wall starts with its number, the same as Today's city's pins.",
        "addedFromLog": "2.37.0"
+      },
+      {
+       "id": "global.orientation-lod-zoom-displacement.world.label",
+       "name": "In the world",
+       "kind": "row",
+       "status": "decided",
+       "data": "D.wall.labels.world",
+       "part": "wc:labels",
+       "help": "The places' names: turn as their marker and the marker's ratio (declared, read only) · Under an open control; an empty field inherits the general rules (2.5 In the world), else the framework's default (WorldClasses), shown greyed; a set value carries Own · Reset. Default: hide.",
+       "block": "M3",
+       "mark": "moved (round V9L2)"
       }
      ]
     },
@@ -7104,6 +7139,15 @@
        "lab": [
         "mk:rank"
        ]
+      },
+      {
+       "id": "wc:markers",
+       "name": "In the world",
+       "status": "decided",
+       "lab": [
+        "wc:markers"
+       ],
+       "block": "M3"
       }
      ],
      "rows": [
@@ -7190,6 +7234,31 @@
        "help": "On · Off: while an interest route plays or a search filter is on, its places' markers grow (1.3x) and the rest shrink (0.8x).",
        "note": "The Lab's label says \"topic\" (P6).",
        "addedFromLog": "2.37.0"
+      },
+      {
+       "id": "global.orientation-lod-zoom-displacement.world.marker",
+       "name": "In the world",
+       "kind": "row",
+       "status": "decided",
+       "data": "D.wall.markers.world",
+       "part": "wc:markers",
+       "help": "The places' markers: Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control (size: cm per level, 2.2; at least 44 px); an empty field inherits the general rules (2.5 In the world), else the framework's default (WorldClasses), shown greyed; a set value carries Own · Reset. Defaults: face the camera, up = the world's, hide.",
+       "block": "M3",
+       "mark": "moved (round V9L2)",
+       "rows": [
+        {
+         "id": "global.orientation-lod-zoom-displacement.world.marker.not-in-the-lab",
+         "name": "In the world › Turn · At least on the screen",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.wall.markers.world.turn.mode, D.wall.markers.world.turn.cap, D.wall.markers.world.size.min",
+         "part": "wc:markers",
+         "help": "Data only before the tablet session (V7f2): W5 (markers enter the container) builds the 44 px floor and the turn.",
+         "block": "M3",
+         "effect": "unproven in the Lab",
+         "mark": "new (round V9L2)"
+        }
+       ]
       }
      ]
     },
@@ -7201,12 +7270,12 @@
      "role": "[D]",
      "owner": "wall",
      "status": "decided",
-     "sub": "every piece on the wall by its class (turn, size, who gives way, under controls); how markers face, thin out, zoom and make room",
-     "help": "The world's classes first (Wall panel, Azu + balloon, Marker, Label, Line, Patch: each piece declares its class in code and reads its row, no per-piece override), then Unity's existing sections, kept as they are (the Lab draws them locked).",
+     "sub": "the general rules of every piece on the wall (band, ladder, defaults) and who uses them; how markers face, thin out, zoom and make room",
+     "help": "Only the world container's general rules (the screen band, who gives way, the default turn cap, under an open control, how far it reads) and a read-only list of who uses it, each a link to its own In the world; then Unity's existing sections, kept as they are (the Lab draws them locked).",
      "block": "M3",
      "shown": "built (part)",
      "data": [
-      "world.json (world_classes)",
+      "world.json (band, turn cap, under controls)",
       "orientation_settings",
       "lod_settings",
       "zoom_settings",
@@ -7220,7 +7289,7 @@
      "parts": [
       {
        "id": "g:world",
-       "name": "The world's classes",
+       "name": "General rules",
        "status": "decided",
        "lab": [
         "g:world"
@@ -7262,70 +7331,96 @@
      ],
      "rows": [
       {
-       "id": "global.orientation-lod-zoom-displacement.world.wall-panel",
-       "name": "Wall panel",
+       "id": "global.orientation-lod-zoom-displacement.world.screen-band",
+       "name": "Screen band margin",
        "kind": "row",
        "status": "decided",
-       "data": "D.wall.world.panel",
+       "data": "D.wall.world.band.margin",
        "part": "g:world",
-       "help": "On tap's float and the card on the wall: turns toward the camera up to 30 deg (Turn toward me 0-90: 0 lies on the wall, 90 always faces the phone); 60 cm on the real wall, 20-60 % of the screen's width, its content drawn at its own width (the card: 390 px) and scaled as a whole; gives way to nobody (the focus); hides under an open control; its line at most 60 cm. Passive: readable up to ~1.1 m. Columns: Turn (mode + cap) · Size (cm · min · max) · Gives way to (read only, the one ladder) · Under an open control.",
+       "range": {
+        "min": 0,
+        "max": 40,
+        "step": 2,
+        "unit": "px"
+       },
+       "help": "The free band every piece keeps inside: the screen less this margin, the top row, the bar and every open control low on the screen. Empty: the theme's space-4 (16 px). Unity: ScreenBandRule.",
        "block": "M3",
-       "mark": "new (round V7f2)"
+       "mark": "new (round V9L2)"
       },
       {
-       "id": "global.orientation-lod-zoom-displacement.world.azu-and-balloon",
-       "name": "Azu + balloon",
-       "kind": "row",
+       "id": "global.orientation-lod-zoom-displacement.world.who-gives-way",
+       "name": "Who gives way (read only)",
+       "kind": "passive",
        "status": "decided",
-       "data": "D.wall.world.azu",
        "part": "g:world",
-       "help": "The tour on the wall: faces the camera; 15 cm, 64-96 px on the screen; gives way to an open panel; hides under an open control. Columns: Turn (mode + cap) · Size (cm · min · max) · Gives way to (read only, the one ladder) · Under an open control.",
+       "source": "PriorityLadder",
+       "help": "The one ladder, in code: an open panel › Azu › the markers › the labels; lines and patches never move; among markers the level, a tie the lower priority.",
        "block": "M3",
-       "mark": "new (round V7f2)"
+       "mark": "new (round V9L2)"
       },
       {
-       "id": "global.orientation-lod-zoom-displacement.world.marker",
-       "name": "Marker",
+       "id": "global.orientation-lod-zoom-displacement.world.turn-cap",
+       "name": "Turn, at most (default)",
        "kind": "row",
        "status": "decided",
-       "data": "D.wall.world.marker",
+       "data": "D.wall.world.turn.cap",
        "part": "g:world",
-       "help": "The places' points: face the camera, up = the world's; cm per level (2.2) with a 44 px minimum (data: drawn from the tablet session); give way to an open panel and Azu; hide under an open control. Columns: Turn (mode + cap) · Size (cm · min · max) · Gives way to (read only, the one ladder) · Under an open control.",
+       "range": {
+        "min": 0,
+        "max": 90,
+        "step": 5,
+        "unit": "deg"
+       },
+       "help": "The cap every capped piece takes unless its own In the world sets one. Empty: 30 (WorldClasses).",
        "block": "M3",
-       "mark": "new (round V7f2)"
+       "mark": "new (round V9L2)"
       },
       {
-       "id": "global.orientation-lod-zoom-displacement.world.label",
-       "name": "Label",
+       "id": "global.orientation-lod-zoom-displacement.world.under-controls",
+       "name": "Under an open control (default)",
        "kind": "row",
        "status": "decided",
-       "data": "D.wall.world.label",
+       "data": "D.wall.world.hide",
        "part": "g:world",
-       "help": "The places' names: turn as their marker, the marker's ratio; give way to an open panel, Azu and the markers; hide under an open control. Columns: Turn (mode + cap) · Size (cm · min · max) · Gives way to (read only, the one ladder) · Under an open control.",
+       "options": [
+        {
+         "key": "hide",
+         "name": "Hides"
+        },
+        {
+         "key": "fade",
+         "name": "Fades"
+        },
+        {
+         "key": "stay",
+         "name": "Stays"
+        }
+       ],
+       "help": "What a piece does under an open control unless its own In the world says. Empty: each class's default (panels, Azu, markers, names hide; lines fade; patches stay).",
        "block": "M3",
-       "mark": "new (round V7f2)"
+       "mark": "new (round V9L2)"
       },
       {
-       "id": "global.orientation-lod-zoom-displacement.world.line",
-       "name": "Line",
-       "kind": "row",
+       "id": "global.orientation-lod-zoom-displacement.world.readable",
+       "name": "Readable (read only)",
+       "kind": "passive",
        "status": "decided",
-       "data": "D.wall.world.line",
        "part": "g:world",
-       "help": "Routes, strings, leader lines: on the wall's plane, 0.4 cm thick (at least 1 px); never move; fade under an open control. Columns: Turn (mode + cap) · Size (cm · min · max) · Gives way to (read only, the one ladder) · Under an open control.",
+       "source": "WallPanelSizeRule",
+       "help": "Text M on a 60 cm panel at 20 % of the screen reads down to ~11 px at about 1.1 m; farther, the visitor walks closer or pinches.",
        "block": "M3",
-       "mark": "new (round V7f2)"
+       "mark": "new (round V9L2)"
       },
       {
-       "id": "global.orientation-lod-zoom-displacement.world.patch",
-       "name": "Patch",
-       "kind": "row",
+       "id": "global.orientation-lod-zoom-displacement.world.who-uses-it",
+       "name": "Who uses it and what it changes",
+       "kind": "view",
        "status": "decided",
-       "data": "D.wall.world.patch",
        "part": "g:world",
-       "help": "Time's repaints, scenes: on the wall's plane, exact cm on the tiles; never move; stay under an open control. Columns: Turn (mode + cap) · Size (cm · min · max) · Gives way to (read only, the one ladder) · Under an open control.",
+       "source": "WorldClasses",
+       "help": "Read only: each client (On tap, the card on the wall and its line, Azu, the markers, the labels, Time's patches) with what its own cell changes, a › to its node; the other lines named with their homes.",
        "block": "M3",
-       "mark": "new (round V7f2)"
+       "mark": "new (round V9L2)"
       },
       {
        "id": "global.orientation-lod-zoom-displacement.orientation",
@@ -7400,6 +7495,15 @@
         "tap:looks"
        ],
        "inline": true
+      },
+      {
+       "id": "wc:ontap",
+       "name": "In the world",
+       "status": "decided",
+       "lab": [
+        "wc:ontap"
+       ],
+       "block": "M3"
       }
      ],
      "rows": [
@@ -7592,18 +7696,6 @@
        "source": "OnTapFacingRule, OnTapLine, OnTapBunchRule, OnTapDecl"
       },
       {
-       "id": "global.on-tap.place-size-and-turn",
-       "name": "Place, size and turn",
-       "kind": "ref",
-       "status": "decided",
-       "part": "tap:looks",
-       "help": "Reference: where the float stands, its size, its turn toward the phone and its line are the Wall panel's (In the world › Wall panel): On tap is the wall panel's content, at the same scale as the card on the wall (never under its 44 pt targets).",
-       "block": "M3",
-       "to": "global.orientation-lod-zoom-displacement",
-       "shows": "D.wall.world.panel",
-       "mark": "new (round V7f2)"
-      },
-      {
        "id": "global.on-tap.buttons",
        "name": "Buttons",
        "kind": "itemList",
@@ -7676,6 +7768,31 @@
        "part": "tap:looks",
        "help": "Under Compose › Body: its badge and its line, each in every language.",
        "mark": "changed (round L3b)"
+      },
+      {
+       "id": "global.orientation-lod-zoom-displacement.world.wall-panel",
+       "name": "In the world",
+       "kind": "row",
+       "status": "decided",
+       "data": "D.app.onTap.world",
+       "part": "wc:ontap",
+       "help": "On tap's float as a wall panel: Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (cm); an empty field inherits the general rules (2.5 In the world), else the framework's default (WorldClasses), shown greyed; a set value carries Own · Reset. Defaults: turns toward the camera up to 30°, 60 cm, 20-60 % of the screen, hides, line 60 cm.",
+       "block": "M3",
+       "mark": "moved (round V9L2)",
+       "rows": [
+        {
+         "id": "global.orientation-lod-zoom-displacement.world.wall-panel.not-in-the-lab",
+         "name": "In the world › Under an open control",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.onTap.world.hide",
+         "part": "wc:ontap",
+         "help": "On tap's float under an open control: its block (W7, On tap as the panel's content) builds it.",
+         "block": "M3",
+         "effect": "unproven in the Lab",
+         "mark": "new (round V9L2)"
+        }
+       ]
       }
      ]
     }
@@ -8041,7 +8158,7 @@
        "help": "One clock per wall, written only through one setter; every surface reads it. The time control offers the stops.",
        "note": "Time is one of the domains, and a findable node (P4; editor.md §8 #2).",
        "block": "M4",
-       "shown": "built",
+       "shown": "built (part)",
        "data": [
         "D.wall.time",
         "D.wall.dateSounds",
@@ -8061,6 +8178,15 @@
           "wall:time"
          ],
          "inline": true
+        },
+        {
+         "id": "wc:patches",
+         "name": "In the world",
+         "status": "decided",
+         "lab": [
+          "wc:patches"
+         ],
+         "block": "M3"
         }
        ],
        "rows": [
@@ -8189,6 +8315,31 @@
          "help": "The sun reads the site (3.1.7 › The site).",
          "note": "Replaces SUN_RULES; geo.json site (GeoSiteHost hands it to the wall's time).",
          "block": "M4"
+        },
+        {
+         "id": "global.orientation-lod-zoom-displacement.world.patch",
+         "name": "In the world",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.wall.time.patches.world",
+         "part": "wc:patches",
+         "help": "Time's patches (repaints, scenes): on the wall's plane and exact cm on the tiles (declared, read only) · Under an open control; an empty field inherits the general rules (2.5 In the world), else the framework's default (WorldClasses), shown greyed; a set value carries Own · Reset. Default: stay.",
+         "block": "M3",
+         "mark": "moved (round V9L2)",
+         "rows": [
+          {
+           "id": "global.orientation-lod-zoom-displacement.world.patch.not-in-the-lab",
+           "name": "In the world › Under an open control",
+           "kind": "row",
+           "status": "decided",
+           "data": "D.wall.time.patches.world.hide",
+           "part": "wc:patches",
+           "help": "No patch in the Lab hides under a control: W10 (patches declare their class) builds it.",
+           "block": "M3",
+           "effect": "unproven in the Lab",
+           "mark": "new (round V9L2)"
+          }
+         ]
         }
        ]
       },
@@ -10534,6 +10685,24 @@
        ],
        "inline": true,
        "block": "M2"
+      },
+      {
+       "id": "wc:cardwall",
+       "name": "In the world",
+       "status": "decided",
+       "lab": [
+        "wc:cardwall"
+       ],
+       "block": "M3"
+      },
+      {
+       "id": "wc:cardline",
+       "name": "Its line",
+       "status": "decided",
+       "lab": [
+        "wc:cardline"
+       ],
+       "block": "M3"
       }
      ],
      "rows": [
@@ -10589,16 +10758,40 @@
        "mark": "new (round V7f2)"
       },
       {
-       "id": "card.on-the-wall.place-size-and-turn",
-       "name": "Place, size and turn",
-       "kind": "ref",
+       "id": "card.on-the-wall.in-the-world",
+       "name": "In the world",
+       "kind": "row",
        "status": "decided",
-       "part": "cw:onwall",
-       "help": "Reference: the Wall panel's (In the world › Wall panel): 60 cm, 20-60 % of the screen, Turn toward me, the line.",
-       "block": "M2",
-       "to": "global.orientation-lod-zoom-displacement",
-       "shows": "D.wall.world.panel",
-       "mark": "new (round V7f2)"
+       "data": "D.card.onWall.world",
+       "part": "wc:cardwall",
+       "help": "The card on the wall (the tablet) as a wall panel: Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (cm); an empty field inherits the general rules (2.5 In the world), else the framework's default (WorldClasses), shown greyed; a set value carries Own · Reset. Defaults: turns toward the camera up to 30°, 60 cm, 20-60 % of the screen, hides, line 60 cm.",
+       "block": "M3",
+       "mark": "new (round V9L2)"
+      },
+      {
+       "id": "global.orientation-lod-zoom-displacement.world.line",
+       "name": "In the world › Its line",
+       "kind": "row",
+       "status": "decided",
+       "data": "D.card.onWall.world.line",
+       "part": "wc:cardline",
+       "help": "The line from the tablet to its place (the Line class): on the wall's plane (read only) · Size (cm, at least px) · Under an open control; an empty field inherits the general rules (2.5 In the world), else the framework's default (WorldClasses), shown greyed; a set value carries Own · Reset. Defaults: 0.4 cm, at least 1 px, fades. The other lines keep their homes (2.5 lists them).",
+       "block": "M3",
+       "mark": "moved (round V9L2)",
+       "rows": [
+        {
+         "id": "global.orientation-lod-zoom-displacement.world.line.not-in-the-lab",
+         "name": "In the world › Its line › Under an open control",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.card.onWall.world.line.hide",
+         "part": "wc:cardline",
+         "help": "The line under an open control: W6 (the lines draw with WorldLineView) builds it.",
+         "block": "M3",
+         "effect": "unproven in the Lab",
+         "mark": "new (round V9L2)"
+        }
+       ]
       }
      ]
     },
@@ -12894,8 +13087,44 @@
      "lab": {
       "node": "7.1"
      },
-     "parts": [],
-     "rows": [],
+     "parts": [
+      {
+       "id": "wc:azu",
+       "name": "In the world",
+       "status": "decided",
+       "lab": [
+        "wc:azu"
+       ],
+       "block": "M3"
+      }
+     ],
+     "rows": [
+      {
+       "id": "global.orientation-lod-zoom-displacement.world.azu-and-balloon",
+       "name": "In the world",
+       "kind": "row",
+       "status": "decided",
+       "data": "D.guide.azu.world",
+       "part": "wc:azu",
+       "help": "Azu and his balloon on the wall: Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control; an empty field inherits the general rules (2.5 In the world), else the framework's default (WorldClasses), shown greyed; a set value carries Own · Reset. Defaults: faces the camera, 15 cm, 64-96 px, hides. Size: wtAzuSize.",
+       "block": "M3",
+       "mark": "moved (round V9L2)",
+       "rows": [
+        {
+         "id": "global.orientation-lod-zoom-displacement.world.azu-and-balloon.not-in-the-lab",
+         "name": "In the world › Turn · Under an open control",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.guide.azu.world.turn.mode, D.guide.azu.world.turn.cap, D.guide.azu.world.hide",
+         "part": "wc:azu",
+         "help": "The Lab's Azu is a figure that always faces the phone and never hides under a control: W10 (Azu declares his class) builds it.",
+         "block": "M3",
+         "effect": "unproven in the Lab",
+         "mark": "new (round V9L2)"
+        }
+       ]
+      }
+     ],
      "nodes": [
       {
        "id": "guide.the-mascot.who-and-look",
@@ -15474,6 +15703,20 @@
    "was": "2.7",
    "why": "the Wall panel class's Turn toward me (2.5) decides: 90 = it always faces the phone, less = it turns toward the phone up to its cap",
    "proposal": "V7f2"
+  },
+  {
+   "id": "global.on-tap.place-size-and-turn",
+   "name": "2.7 · Place, size and turn",
+   "was": "2.7",
+   "why": "its own In the world part on this node holds the panel's place, size and turn (the developer, 06 dec: each client in its own domain)",
+   "proposal": "V9L2"
+  },
+  {
+   "id": "card.on-the-wall.place-size-and-turn",
+   "name": "4.9 · Place, size and turn",
+   "was": "4.9",
+   "why": "its own In the world part on this node holds the panel's place, size and turn (the developer, 06 dec: each client in its own domain)",
+   "proposal": "V9L2"
   }
  ],
  "renamed": [
@@ -15612,6 +15855,12 @@
    "to": "Line widths",
    "note": "The hinge is gone: the Wall panel class's turn (2.5).",
    "proposal": "V7f2"
+  },
+  {
+   "from": "The world's classes (2.5)",
+   "to": "General rules",
+   "note": "2.5 keeps only the container's general rules and a read-only list of its clients; each client's values moved to its own node (the developer, 06 dec).",
+   "proposal": "V9L2"
   }
  ],
  "moved": [
@@ -16118,6 +16367,54 @@
    "fromId": "app.design-system.looks.motion-level",
    "id": "app.design-system.looks.motion-level",
    "proposal": "V7d3"
+  },
+  {
+   "what": "In the world (wall-panel)",
+   "from": "2.5",
+   "to": "2.7",
+   "fromId": "global.orientation-lod-zoom-displacement.world.wall-panel",
+   "id": "global.orientation-lod-zoom-displacement.world.wall-panel",
+   "proposal": "V9L2"
+  },
+  {
+   "what": "In the world (azu-and-balloon)",
+   "from": "2.5",
+   "to": "7.1",
+   "fromId": "global.orientation-lod-zoom-displacement.world.azu-and-balloon",
+   "id": "global.orientation-lod-zoom-displacement.world.azu-and-balloon",
+   "proposal": "V9L2"
+  },
+  {
+   "what": "In the world (marker)",
+   "from": "2.5",
+   "to": "2.4",
+   "fromId": "global.orientation-lod-zoom-displacement.world.marker",
+   "id": "global.orientation-lod-zoom-displacement.world.marker",
+   "proposal": "V9L2"
+  },
+  {
+   "what": "In the world (label)",
+   "from": "2.5",
+   "to": "2.3",
+   "fromId": "global.orientation-lod-zoom-displacement.world.label",
+   "id": "global.orientation-lod-zoom-displacement.world.label",
+   "proposal": "V9L2"
+  },
+  {
+   "what": "In the world › Its line (line)",
+   "from": "2.5",
+   "to": "4.9",
+   "fromId": "global.orientation-lod-zoom-displacement.world.line",
+   "id": "global.orientation-lod-zoom-displacement.world.line",
+   "proposal": "V9L2"
+  },
+  {
+   "what": "In the world (patch)",
+   "from": "2.5",
+   "to": "3.1.4",
+   "fromId": "global.orientation-lod-zoom-displacement.world.patch",
+   "id": "global.orientation-lod-zoom-displacement.world.patch",
+   "proposal": "V9L2"
   }
  ],
  "labTodos": [
@@ -16725,15 +17022,15 @@
  "counts": {
   "tabs": 10,
   "nodes": 103,
-  "rows": 774,
+  "rows": 785,
   "rowsAddedFromLog": 96,
-  "decided": 670,
+  "decided": 681,
   "unityOnly": 38,
   "later": 66,
   "itemLists": 16,
   "shown": {
-   "built": 21,
-   "built (part)": 25,
+   "built": 22,
+   "built (part)": 24,
    "planned": 48,
    "later": 6,
    "LAB": 3

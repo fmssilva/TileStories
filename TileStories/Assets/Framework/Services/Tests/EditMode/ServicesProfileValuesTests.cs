@@ -20,7 +20,7 @@ namespace TileStories.Editor.Tests
             aud = new ScopeField("t.aud", ScopeDimension.Audience);
             design = new ScopeField("t.design", ScopeKind.Design, ScopeField.OwnByStyle(new Dictionary<string, string> { { "premium", "fade" }, { "playful", "wave" } }));
             words = new ScopeField("t.words", ScopeKind.Words);
-            mixed = new ScopeField("t.mixed", ScopeDimension.Audience, ScopeDimension.Style);
+            mixed = new ScopeField("t.mixed", ScopeDimension.Audience, ScopeDimension.Theme);
         }
 
         private static ScopeOptions A(string audience) => new ScopeOptions(audience: audience);
@@ -44,7 +44,7 @@ namespace TileStories.Editor.Tests
         [Test]
         public void Read_AnEmptyDesignCell_ShowsTheStylesOwnValue()
         {
-            var cells = LabScopeFixture.Cells("style:premium|mode:light", "glass", "style:premium|mode:dark", "");
+            var cells = LabScopeFixture.Cells("theme:premium|mode:light", "glass", "theme:premium|mode:dark", "");
             Assert.AreEqual("glass", ProfileValues.Get(cells, design, LabScopeFixture.Now()));
             Assert.AreEqual("fade", ProfileValues.Get(cells, design, LabScopeFixture.Now(mode: "dark")), "call 37 b: Premium's own");
             Assert.AreEqual("wave", ProfileValues.Get(cells, design, LabScopeFixture.Now(style: "playful")), "Playful's own");
@@ -54,7 +54,7 @@ namespace TileStories.Editor.Tests
         [Test]
         public void Read_AFieldIgnoresTheDimensionsItDoesNotVaryBy()
         {
-            var cells = ProfileValues.Full(design, dims, o => o.Style + "-" + o.Mode);
+            var cells = ProfileValues.Full(design, dims, o => o.Theme + "-" + o.Mode);
             foreach (var a in new[] { "expert", "fun" })
             foreach (var l in new[] { "en", "pt" })
             foreach (var n in new[] { "quick", "deep" })
@@ -93,11 +93,11 @@ namespace TileStories.Editor.Tests
         {
             var cells = new List<ScopeCell>();
             ProfileValues.Set(cells, design, dims, LabScopeFixture.Now(), "round", fill: false);
-            Assert.AreEqual("round", LabScopeFixture.ValueOf(cells, "style:premium|mode:light"));
+            Assert.AreEqual("round", LabScopeFixture.ValueOf(cells, "theme:premium|mode:light"));
             Assert.AreEqual(3, ProfileValues.AllCells(cells, design, dims).Count(c => c.Empty), "the other three stay empty");
-            ProfileValues.Set(cells, design, dims, LabScopeFixture.Now().Over(new ScopeOptions(style: "playful", mode: "dark")), "sharp", false);
-            Assert.AreEqual("sharp", LabScopeFixture.ValueOf(cells, "style:playful|mode:dark"), "the bar's options, not the phone's");
-            Assert.AreEqual("round", LabScopeFixture.ValueOf(cells, "style:premium|mode:light"));
+            ProfileValues.Set(cells, design, dims, LabScopeFixture.Now().Over(new ScopeOptions(theme: "playful", mode: "dark")), "sharp", false);
+            Assert.AreEqual("sharp", LabScopeFixture.ValueOf(cells, "theme:playful|mode:dark"), "the bar's options, not the phone's");
+            Assert.AreEqual("round", LabScopeFixture.ValueOf(cells, "theme:premium|mode:light"));
         }
 
         [Test]
@@ -107,7 +107,7 @@ namespace TileStories.Editor.Tests
             var all = ProfileValues.AllCells(cells, mixed, dims);
             Assert.AreEqual(4, all.Count, "2 styles x 2 audiences");
             Assert.IsTrue(all.All(c => c.Value == "tiles"));
-            Assert.AreEqual("style:premium|audience:expert", cells[0].key, "cells kept in the combinations' order");
+            Assert.AreEqual("theme:premium|audience:expert", cells[0].key, "cells kept in the combinations' order");
         }
 
         [Test]
@@ -124,16 +124,16 @@ namespace TileStories.Editor.Tests
         public void Write_WithNoCellForTheOptions_IsAnError()
         {
             Assert.Throws<System.InvalidOperationException>(() =>
-                ProfileValues.Set(new List<ScopeCell>(), design, dims, new ScopeOptions(style: "premium"), "x", false));
+                ProfileValues.Set(new List<ScopeCell>(), design, dims, new ScopeOptions(theme: "premium"), "x", false));
         }
 
         [Test]
         public void Cells_OnePerCombination_WithKeyOptionsAndEmptiness()
         {
-            var cells = LabScopeFixture.Cells("style:premium|mode:light", "a", "style:playful|mode:dark", "b");
+            var cells = LabScopeFixture.Cells("theme:premium|mode:light", "a", "theme:playful|mode:dark", "b");
             var all = ProfileValues.AllCells(cells, design, dims);
             Assert.AreEqual(4, all.Count);
-            Assert.IsTrue(all.All(c => c.Key == "style:" + c.Options.Style + "|mode:" + c.Options.Mode));
+            Assert.IsTrue(all.All(c => c.Key == "theme:" + c.Options.Theme + "|mode:" + c.Options.Mode));
             Assert.AreEqual(2, all.Count(c => c.Empty));
             Assert.AreEqual(4, ProfileValues.AllCells(null, words, dims).Count, "en, pt x 2 audiences");
             Assert.AreEqual(0, ProfileValues.AllCells(cells, null, dims).Count, "an undeclared field has no cells");
@@ -154,7 +154,7 @@ namespace TileStories.Editor.Tests
         {
             var values = new[]
             {
-                new ScopeFieldValue("t.design", design, LabScopeFixture.Cells("style:premium|mode:light", "a", "style:playful|mode:dark", "b")),
+                new ScopeFieldValue("t.design", design, LabScopeFixture.Cells("theme:premium|mode:light", "a", "theme:playful|mode:dark", "b")),
                 new ScopeFieldValue("t.words", words, LabScopeFixture.Cells("en|expert", "Hi")),
                 new ScopeFieldValue("t.mixed", mixed, ProfileValues.Full(mixed, dims, o => "x")),
                 new ScopeFieldValue("wall.theme.accent", design, null),
@@ -172,8 +172,8 @@ namespace TileStories.Editor.Tests
             var accent = new ScopeField("app.theme.accent", ScopeKind.Design);
             Assert.IsTrue(ProfileValues.Expand(accent, dims, "heritage").All(c => c.value == "heritage"));
             Assert.AreEqual(4, ProfileValues.Expand(accent, dims, "heritage").Count);
-            var full = ProfileValues.Full(design, dims, o => o.Style == "playful" ? "fill" : "tint");
-            Assert.AreEqual("style:premium|mode:light=tint;style:premium|mode:dark=tint;style:playful|mode:light=fill;style:playful|mode:dark=fill",
+            var full = ProfileValues.Full(design, dims, o => o.Theme == "playful" ? "fill" : "tint");
+            Assert.AreEqual("theme:premium|mode:light=tint;theme:premium|mode:dark=tint;theme:playful|mode:light=fill;theme:playful|mode:dark=fill",
                 string.Join(";", full.Select(c => c.key + "=" + c.value)));
         }
     }

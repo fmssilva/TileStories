@@ -143,7 +143,7 @@ function wtAzuObstacles(p,az,x0,x1){var pb=wtPlaceBox(p),a=worldToScreen(pb.x0,p
     if(k!=="t"&&k!=="b"){var x=k.indexOf("r")>=0?b.x+b.w+4:b.x-4-az;return x<x0-az*0.1||x+az>x1+az*0.1?[b]:[]}
     var right=b.x+b.w/2>=(l+r)/2;return[{x:(right?r+az*0.45:l-az*0.45)-az/2,y:bt-az,w:az,h:az}]}}
 function wtHomeSolve(p){var sz=wtBoxSize(ui.wt.size),az=wtAzuSize(),W=ph.offsetWidth,o={gap:WT_GAP},xf=wtAzuObstacles(p,az,16,W-16),prev=ui.wt.side==="left"?"l":ui.wt.side==="right"?"r":"",
-    sv=wpSpotSolve(p,sz.w,sz.h,o,wpReachPx(),prev,xf)||wpSpotSolve(p,sz.w,sz.h,o,1e4,prev,xf),A=worldToScreen(p.pos.x,p.pos.y);
+    sv=wpSpotSolve(p,sz.w,sz.h,o,wpReachPx("azu"),prev,xf)||wpSpotSolve(p,sz.w,sz.h,o,1e4,prev,xf),A=worldToScreen(p.pos.x,p.pos.y);
   var b=sv?sv.b:{x:A.x-sz.w/2,y:A.y-WT_GAP-sz.h,w:sz.w,h:sz.h},k=sv?sv.side:"t";
   ui.wt.side=k.indexOf("l")>=0?"left":k.indexOf("r")>=0?"right":b.x+b.w/2<A.x?"left":"right";ui.wt.homeAt=k;ui.wt.refit=true;
   return worldFromScreen(b.x+b.w/2,b.y+b.h/2)}
@@ -226,8 +226,10 @@ function wtDockPlace(d,P,W,H){if(!d)return;var cx=W/2,cy=H/2,dx=P.x-cx,dy=P.y-cy
   d.style.left=x.toFixed(1)+"px";d.style.top=y.toFixed(1)+"px";d.style.setProperty("--wtk",k.toFixed(3));d.style.setProperty("--wta",(Math.atan2(dy,dx)*180/Math.PI).toFixed(1)+"deg");d.dataset.k=k.toFixed(2);ui.wt.dockAt={x:x,y:y}}
 /* Azu: on the ledge by the place while the string holds (a hop from the guide's button the first time), at the edge when away; Mascot
    Off: none (the Bead only); never under 64 pt, never inside the place's box, never on the pointers at the screen's edge (round P10.0) */
-/* Azu's size on the wall: 30 cm of the wall at half, never under 64 pt nor over 96 pt */
-function wtAzuSize(){var g=camGeom(),k=g.dw/D.wall.plane.w;return Math.max(64,Math.min(96,30*D.wall.plane.pxcm*k*0.5))}
+/* Azu's own values in the world container (round V9L2): Guide › 7.1 The mascot › In the world; empty = the container's */
+D.guide.azu={world:worldCell("azu")};
+/* Azu's size on the wall: his class's cm of the wall (15), between its min and max on the screen (64-96 px) */
+function wtAzuSize(){var g=camGeom(),k=g.dw/D.wall.plane.w,z=worldClassOf("azu").size;return worldClamp((+z.cm||0)*D.wall.plane.pxcm*k,z,ph.offsetWidth)}
 function wtAzu(p,P,st){if(guideSetting("mascot")===false||ui.wt.end){azWallOff();return}var W=ph.offsetWidth,H=ph.offsetHeight,size=wtAzuSize(),to;
   // call 110 c: on the balloon's side of the place, so Azu and the words read together
   if(lookAwayTied(st)||st==="lowered"){to=wtAzuLedge(p,size)}

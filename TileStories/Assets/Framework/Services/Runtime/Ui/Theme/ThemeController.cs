@@ -6,7 +6,8 @@ using UnityEngine.UIElements;
 namespace TileStories.Services
 {
     // Marks a screen's root with the app's look: the root classes of the ONE generated sheet (GeneratedSheetSpec.RootClasses) -- ts-app,
-    // ts-theme-<key>, ts-mode-<mode>, one ts-<knob>-<option> per knob, ts-sun-<state>, ts-text-<step>, ts-reduce-cut -- so every element
+    // ts-theme-<key>, ts-mode-<mode>, ts-style-<the style the shown Theme wears>, one ts-<knob>-<option> per knob, ts-sun-<state>,
+    // ts-text-<step>, the material's classes (ts-glass-*, ts-touch-*, ts-frames-gen), ts-reduce-cut -- so every element
     // under the root inherits the look's tokens. Every UIDocument host calls Apply on its root as it builds (PoiCardHost, SearchUIHost,
     // ZoomControlView, the galleries); C# reads the theme an element sits under through TryResolverFor. A change (mode, style, a knob,
     // text size, motion, bright light) swaps classes on every marked root: no rebuild, every var() re-resolves on the next style pass;
@@ -16,13 +17,15 @@ namespace TileStories.Services
         // The mode every marked screen shows ("" = the theme's own default, until a host picks one through SetMode)
         public static string Mode { get; private set; } = "";
 
-        // The style every marked screen shows ("" = the theme's first style)
-        public static string Style { get; private set; } = "";
+        // The Theme every marked screen shows (Premium, Playful; "" = the theme's first Theme): it wears one style of the catalogue
+        public static string Theme { get; private set; } = "";
 
         // The knob picks over the style's own (a wall's or the visitor's), the text step, the motion level, Cuts, bright light
         private static readonly Dictionary<string, string> Picks = new();
-        // The app's knob cells (app/design.json: Style x Mode per knob; null = each style's own), under the picks above
+        // The app's knob cells (app/design.json: Theme x Mode per knob; null = each style's own), under the picks above
         private static IReadOnlyDictionary<string, List<ScopeCell>> AppCells;
+        // The wall's own Theme -> style map (app/design.json themes; empty = the theme asset's): laid over every table TableOf builds
+        private static readonly Dictionary<string, string> ThemeStyles = new();
         public static string Text { get; private set; } = TextStepRule.Medium;
         public static MotionLevel Motion { get; private set; } = MotionLevel.Follow;
         public static bool ReduceCut { get; private set; }
@@ -63,7 +66,11 @@ namespace TileStories.Services
         public static ThemeTable TableOf(ThemeAsset theme)
         {
             if (theme == null) return null;
-            if (!Tables.TryGetValue(theme.Key, out var t) || t == null) Tables[theme.Key] = t = theme.ToTable();
+            if (!Tables.TryGetValue(theme.Key, out var t) || t == null)
+            {
+                Tables[theme.Key] = t = theme.ToTable();
+                t.Wear(ThemeStyles);
+            }
             return t;
         }
 
@@ -77,14 +84,14 @@ namespace TileStories.Services
             if (!Marked.Contains(root)) Marked.Add(root);
         }
 
-        // Mark a root with one fixed look (a gallery's column, a print): its own style and mode, the style's own picks; it never follows
-        // the app's changes
-        public static void ApplyLook(VisualElement root, string style, string mode, string text = TextStepRule.Medium, bool sunBright = false)
+        // Mark a root with one fixed look (a gallery's column, a print): a Theme and mode, its style's own picks; it never follows the
+        // app's changes
+        public static void ApplyLook(VisualElement root, string themeKey, string mode, string text = TextStepRule.Medium, bool sunBright = false)
         {
             var theme = Load(DefaultThemeKey);
             if (theme == null) return;
             Marked.Remove(root);
-            Mark(root, Classes(theme, style, mode, OwnPicks(theme, style), MotionLevel.Follow, text, false, sunBright));
+            Mark(root, Classes(theme, themeKey, mode, OwnPicks(theme, themeKey), MotionLevel.Follow, text, false, sunBright));
         }
 
         // Show every marked screen in `mode`, one of the default theme's modes ("" = the theme's default; an unknown mode changes nothing)
@@ -97,14 +104,24 @@ namespace TileStories.Services
             Remark(theme, ShownMode(theme) != before);
         }
 
-        // Show every marked screen in `style` ("" = the theme's first); the knobs follow the style's own options under the set picks
-        public static void SetStyle(string style)
+        // Show every marked screen in the Theme `themeKey` ("" = the theme's first); the knobs follow its style's own options under the set picks
+        public static void SetTheme(string themeKey)
         {
             var theme = Load(DefaultThemeKey);
-            if (theme == null || (style.Length > 0 && TableOf(theme).Option("style", style) == null)) return;
-            bool moved = ShownStyle(theme) != (style.Length > 0 ? style : FirstStyle(theme));
-            Style = style;
+            if (theme == null || (themeKey.Length > 0 && TableOf(theme).StyleOfTheme(themeKey) == null)) return;
+            bool moved = ShownTheme(theme) != (themeKey.Length > 0 ? themeKey : FirstTheme(theme));
+            Theme = themeKey;
             Remark(theme, moved);
+        }
+
+        // The style the shown Theme wears (glass, balloons; "" without a theme): what a style's defaults are read by (the effects' roles)
+        public static string StyleShown
+        {
+            get
+            {
+                var theme = Load(DefaultThemeKey);
+                return theme != null ? TableOf(theme).StyleOf(ShownTheme(theme)) : "";
+            }
         }
 
         // Pick one knob's option over the style's own ("" = back to the style's own)
@@ -116,6 +133,18 @@ namespace TileStories.Services
             else if (TableOf(theme).Option(knob, option) != null) Picks[knob] = option;
             else return;
             Remark(theme, true);
+        }
+
+        // The style each Theme wears on this wall (AppDesignHost, a live push: app/design.json themes; null or an empty pick = the theme
+        // asset's): the tables are rebuilt with it, every marked root re-marked
+        public static void SetThemeStyles(IEnumerable<KeyValuePair<string, string>> styles)
+        {
+            var now = (styles ?? Enumerable.Empty<KeyValuePair<string, string>>()).Where(kv => !string.IsNullOrEmpty(kv.Value)).ToList();
+            if (now.Count == ThemeStyles.Count && now.All(kv => ThemeStyles.TryGetValue(kv.Key, out var v) && v == kv.Value)) return;
+            ThemeStyles.Clear();
+            foreach (var kv in now) ThemeStyles[kv.Key] = kv.Value;
+            Tables.Clear();
+            Remark(Load(DefaultThemeKey), true);
         }
 
         // The app's knob cells (AppDesignHost, a live push): each knob's option for the shown style and mode, an empty cell the style's own
@@ -161,9 +190,10 @@ namespace TileStories.Services
         public static void ResetStaticState()
         {
             Mode = "";
-            Style = "";
+            Theme = "";
             Picks.Clear();
             AppCells = null;
+            ThemeStyles.Clear();
             Text = TextStepRule.Medium;
             Motion = MotionLevel.Follow;
             ReduceCut = false;
@@ -175,18 +205,18 @@ namespace TileStories.Services
             Tables.Clear();
         }
 
-        // The classes a root carries for one look (GeneratedSheetSpec.RootClasses over the theme's table)
-        public static List<string> Classes(ThemeAsset theme, string style, string mode, IReadOnlyDictionary<string, string> picks,
+        // The classes a root carries for one look (GeneratedSheetSpec.RootClasses over the theme's table): the Theme's style as ts-style-*
+        public static List<string> Classes(ThemeAsset theme, string themeKey, string mode, IReadOnlyDictionary<string, string> picks,
             MotionLevel motion, string text, bool reduceCut, bool sunBright)
         {
-            var all = new Dictionary<string, string>(picks ?? new Dictionary<string, string>()) { ["style"] = style };
+            var all = new Dictionary<string, string>(picks ?? new Dictionary<string, string>()) { ["style"] = TableOf(theme).StyleOf(themeKey) };
             return GeneratedSheetSpec.RootClasses(TableOf(theme), mode, all, motion, text, reduceCut, sunBright ? "bright" : "normal", Format?.Classes);
         }
 
-        // A style's own option of every knob (what its look starts with)
-        public static Dictionary<string, string> OwnPicks(ThemeAsset theme, string style)
+        // A Theme's own option of every knob (its style's: what its look starts with)
+        public static Dictionary<string, string> OwnPicks(ThemeAsset theme, string themeKey)
         {
-            var o = TableOf(theme)?.Option("style", style);
+            var o = TableOf(theme)?.StyleOfTheme(themeKey);
             return o != null ? new Dictionary<string, string>(o.Own) : new Dictionary<string, string>();
         }
 
@@ -198,15 +228,15 @@ namespace TileStories.Services
         }
 
         private static List<string> ClassesNow(ThemeAsset theme) =>
-            Classes(theme, ShownStyle(theme), ShownMode(theme), PicksNow(theme), Motion, Text, ReduceCut, SunBright);
+            Classes(theme, ShownTheme(theme), ShownMode(theme), PicksNow(theme), Motion, Text, ReduceCut, SunBright);
 
-        // Every knob's option for the shown style and mode: the app's cells (or the style's own), the picks over them
+        // Every knob's option for the shown Theme and mode: the app's cells (or its style's own), the picks over them
         private static Dictionary<string, string> PicksNow(ThemeAsset theme)
         {
-            string style = ShownStyle(theme), mode = ShownMode(theme);
+            string shown = ShownTheme(theme), mode = ShownMode(theme);
             var picks = AppCells != null
-                ? new Dictionary<string, string>(ThemeCellRule.KnobsAt(ThemeCellRule.KnobsOf(TableOf(theme)), AppCells, null)(style, mode))
-                : OwnPicks(theme, style);
+                ? new Dictionary<string, string>(ThemeCellRule.KnobsAt(ThemeCellRule.KnobsOf(TableOf(theme)), AppCells, null)(shown, mode))
+                : OwnPicks(theme, shown);
             foreach (var p in Picks) picks[p.Key] = p.Value;
             return picks;
         }
@@ -223,7 +253,7 @@ namespace TileStories.Services
         // One look on a root: the look classes it had go, the new ones come (one theme, one mode, one option per knob, never doubled)
         private static void Mark(VisualElement root, List<string> classes)
         {
-            var prefixes = classes.Select(PrefixOf).Where(p => p != null).Distinct().ToList();
+            var prefixes = classes.Select(PrefixOf).Where(p => p != null).Concat(GeneratedSheetSpec.MaterialClassPrefixes).Distinct().ToList();
             foreach (string old in root.GetClasses().Where(c => c == GeneratedSheetSpec.ReduceCutClass || prefixes.Any(c.StartsWith)).ToList())
                 root.RemoveFromClassList(old);
             foreach (string c in classes) root.AddToClassList(c);
@@ -237,8 +267,8 @@ namespace TileStories.Services
             return dash > 0 ? c.Substring(0, dash + 1) : null;
         }
 
-        private static string FirstStyle(ThemeAsset theme) => TableOf(theme)?.Styles.FirstOrDefault() ?? "";
-        private static string ShownStyle(ThemeAsset theme) => Style.Length > 0 ? Style : FirstStyle(theme);
+        private static string FirstTheme(ThemeAsset theme) => TableOf(theme)?.Themes.FirstOrDefault() ?? "";
+        private static string ShownTheme(ThemeAsset theme) => Theme.Length > 0 ? Theme : FirstTheme(theme);
         // The mode marked roots carry: the one SetMode chose, else the theme's default
         private static string ShownMode(ThemeAsset theme) => Mode.Length > 0 ? Mode : theme.DefaultMode;
 

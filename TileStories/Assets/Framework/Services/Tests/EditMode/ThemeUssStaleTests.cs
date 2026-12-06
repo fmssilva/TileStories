@@ -65,24 +65,29 @@ namespace TileStories.Tests
             finally { Object.DestroyImmediate(copy); }
         }
 
+        // The accent is a role (var(--ts-pal-...)): its value lives in the palette colour it reads, so that colour's own line is the one that
+        // changes, and every role reading it follows through var() with no line of its own
         [Test]
         public void AValueChangedInTheAsset_ChangesExactlyItsOwnLine()
         {
             var copy = Object.Instantiate(Theme());
             try
             {
-                var colours = copy.Mode(copy.DefaultMode).tokens.colours;
-                int accent = colours.FindIndex(t => t.name == "--ts-accent");
-                Assert.GreaterOrEqual(accent, 0, "precondition: the default mode holds --ts-accent");
-                var token = colours[accent];
+                var accent = copy.Mode(copy.DefaultMode).tokens.colours.Find(t => t.name == "--ts-accent");
+                StringAssert.StartsWith("--ts-pal-", accent.role, "precondition: the default mode's --ts-accent reads a palette colour");
+                var palette = copy.Styles.Select(s => s.palette.colours).First(c => c.Exists(t => t.name == accent.role));
+                int at = palette.FindIndex(t => t.name == accent.role);
+                var token = palette[at];
+                Assert.IsTrue(string.IsNullOrEmpty(token.role), "precondition: " + accent.role + " is a plain value");
                 token.value = new Color(1f, 0f, 1f, 0.5f);
-                colours[accent] = token;
+                palette[at] = token;
 
                 string[] before = ThemeUssGenerator.Generate(Theme(), AssetPath).Split('\n'), after = ThemeUssGenerator.Generate(copy, AssetPath).Split('\n');
                 Assert.AreEqual(before.Length, after.Length, "the same lines");
                 var changed = Enumerable.Range(0, before.Length).Where(i => before[i] != after[i]).ToList();
                 Assert.AreEqual(1, changed.Count, "exactly one line changes");
-                Assert.AreEqual("    --ts-accent: rgba(255, 0, 255, 0.5);", after[changed[0]], "the accent's line, with the new value");
+                Assert.AreEqual("    " + accent.role + ": rgba(255, 0, 255, 0.5);", after[changed[0]], "the palette colour's line, with the new value");
+                Assert.IsTrue(after.Contains("    --ts-accent: var(" + accent.role + ");"), "the accent follows it through var()");
             }
             finally { Object.DestroyImmediate(copy); }
         }

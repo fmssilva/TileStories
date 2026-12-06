@@ -77,6 +77,7 @@
 .row.scoped.own>label{font-weight:700;color:#fff}
 .row.scoped.own::before{content:"";position:absolute;left:-7px;top:2px;bottom:2px;width:2px;background:#3C9AE8;border-radius:1px}
 .row .ro{color:var(--u-dim)}
+.row.inh>div .sl2{opacity:.5}   /* an empty field that inherits: its inherited value greyed (the world container's In the world parts) */
 summary .foact{display:inline-flex;gap:4px;margin-right:6px}
 /* a reference row: a link to the value's home, never a field */
 .row.ref>div{display:flex;align-items:center;gap:6px;flex-wrap:wrap}

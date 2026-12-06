@@ -10,6 +10,8 @@
    - Overlap distance: the gap kept between two labels (px); Max Move: beyond it a label that still overlaps is hidden.
    - Leader lines: a thin line from the place to its moved label (Straight / Dashed / Elbow), once it moved further than Min Length.
    Unity: MarkerOverlapResolver (the same fields, screen space). */
+/* the names' own values in the world container (round V9L2): Marker Config › 2.3 Labels and tags › In the world; empty = the container's */
+D.wall.labels={world:worldCell("label")};
 D.wall.displacement={enabled:true,overlap_threshold_px:6,displacement_algorithm:"candidate_position",displacement_tiebreak:"lower_priority_only",max_displacement_px:120,
   leader_lines_enabled:true,leader_line_style:"straight",leader_line_min_distance_px:15,leader_line_opacity:0.7};
 /* two boxes {x,y,w,h} overlap, with a gap g kept between them */

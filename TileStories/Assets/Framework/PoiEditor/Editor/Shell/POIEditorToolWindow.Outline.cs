@@ -166,7 +166,7 @@ namespace TileStories.Editor
                 get
                 {
                     var profiles = _window.Documents.Record(TileStories.AppShell.AppShellRegistrations.Profiles);
-                    return new ScopeDimensions(ScopeTheme?.Styles, ScopeTheme?.ModeKeys, _window.Documents.Languages,
+                    return new ScopeDimensions(ScopeTheme?.Themes, ScopeTheme?.ModeKeys, _window.Documents.Languages,
                         profiles.audiences?.Where(a => !string.IsNullOrEmpty(a.id)).Select(a => a.id),
                         profiles.depths?.Where(d => !string.IsNullOrEmpty(d.id)).Select(d => d.id));
                 }

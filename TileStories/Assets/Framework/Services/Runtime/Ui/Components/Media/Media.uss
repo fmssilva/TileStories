@@ -36,4 +36,4 @@
 .ts-media__caption { margin: var(--ts-space-2) 0 0 0; padding: 0; font-size: var(--ts-size-caption); color: var(--ts-ink-2); white-space: normal; }
 .ts-media__caption--none { display: none; }
 /* Playful: the sticker outline over the picture, on its hard shadow */
-.ts-style-playful .ts-media__frame { border-width: var(--ts-outline-width); border-bottom-width: var(--ts-lip-s); border-color: var(--ts-outline); border-bottom-color: var(--ts-shadow-hard); }
+.ts-style-balloons .ts-media__frame { border-width: var(--ts-outline-width); border-bottom-width: var(--ts-lip-s); border-color: var(--ts-outline); border-bottom-color: var(--ts-shadow-hard); }

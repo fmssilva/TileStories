@@ -45,11 +45,11 @@ namespace TileStories.Editor.Tests
         {
             foreach (var a in new[] { "expert", "fun" })
             {
-                Assert.AreEqual("premium", R(LabScopeFixture.Profile(a, style: "")).Options.Style, "Fun is not Playful of its own");
-                Assert.AreEqual("playful", R(LabScopeFixture.Profile(a, style: ""), LabScopeFixture.Context(wallStyle: "playful")).Options.Style);
+                Assert.AreEqual("premium", R(LabScopeFixture.Profile(a, style: "")).Options.Theme, "Fun is not Playful of its own");
+                Assert.AreEqual("playful", R(LabScopeFixture.Profile(a, style: ""), LabScopeFixture.Context(wallStyle: "playful")).Options.Theme);
             }
-            Assert.AreEqual("premium", R(LabScopeFixture.Profile("fun", style: "premium")).Options.Style);
-            Assert.AreEqual("playful", R(LabScopeFixture.Profile("expert", style: "playful")).Options.Style);
+            Assert.AreEqual("premium", R(LabScopeFixture.Profile("fun", style: "premium")).Options.Theme);
+            Assert.AreEqual("playful", R(LabScopeFixture.Profile("expert", style: "playful")).Options.Theme);
         }
 
         [Test]
@@ -68,15 +68,16 @@ namespace TileStories.Editor.Tests
         {
             var e = R(LabScopeFixture.Profile("expert"));
             var f = R(LabScopeFixture.Profile("fun"));
-            Assert.AreEqual("soft,heritage,blur", e.Picks["roundness"] + "," + e.Picks["accent"] + "," + e.Picks["glass"]);
+            Assert.AreEqual("soft,heritage", e.Picks["roundness"] + "," + e.Picks["accent"]);
             Assert.AreEqual(string.Join(";", e.Picks.Select(p => p.Key + "=" + p.Value)), string.Join(";", f.Picks.Select(p => p.Key + "=" + p.Value)), "call 37 a: the audience changes no design");
             var py = R(LabScopeFixture.Profile("fun", style: "playful"));
             var pyx = R(LabScopeFixture.Profile("expert", style: "playful"));
-            Assert.AreEqual("round,cobalt,solid", py.Picks["roundness"] + "," + py.Picks["accent"] + "," + py.Picks["glass"]);
+            Assert.AreEqual("round,cobalt", py.Picks["roundness"] + "," + py.Picks["accent"]);
             Assert.AreEqual(string.Join(";", py.Picks.Select(p => p.Key + "=" + p.Value)), string.Join(";", pyx.Picks.Select(p => p.Key + "=" + p.Value)));
             Assert.AreEqual("sharp", R(LabScopeFixture.Profile(style: "playful"), playfulRoundness: "sharp").Picks["roundness"], "a Playful cell written Sharp shows Sharp (call 33 h)");
-            Assert.AreEqual("playful", py.Picks["style"]);
-            Assert.AreEqual(14 + 1, py.Picks.Count, "the 14 knobs and the style");
+            Assert.AreEqual("playful", py.Picks["theme"]);
+            Assert.AreEqual(ScopeDeclarations.KnobSlots.Length + 1, py.Picks.Count, "the 12 knobs and the Theme");
+            Assert.AreEqual(12, ScopeDeclarations.KnobSlots.Length, "precondition: the 12 knob slots (style, glass and cards left with the style catalogue)");
         }
 
         [Test]
@@ -117,9 +118,9 @@ namespace TileStories.Editor.Tests
             var c = LabScopeFixture.Context();
             var d = ProfileRule.Defaults(c, OpensIn.Phone, "en");
             Assert.AreEqual("premium|light|phone|expert|normal|phone|phone|False|0",
-                string.Join("|", d.style, d.mode, d.lang, d.audience, d.length, d.text, d.motion, d.asked, d.interests.Count));
+                string.Join("|", d.theme, d.mode, d.lang, d.audience, d.length, d.text, d.motion, d.asked, d.interests.Count));
             var follow = ProfileRule.Defaults(LabScopeFixture.Context(wallStyle: "playful", wallMode: "follow"), OpensIn.Fallback, "en");
-            Assert.AreEqual("playful|phone|en", follow.style + "|" + follow.mode + "|" + follow.lang, "a follow mode is the phone's; Opens in the fallback");
+            Assert.AreEqual("playful|phone|en", follow.theme + "|" + follow.mode + "|" + follow.lang, "a follow mode is the phone's; Opens in the fallback");
         }
 
         [Test]
@@ -128,19 +129,19 @@ namespace TileStories.Editor.Tests
             var c = LabScopeFixture.Context();
             var p = ProfileRule.Defaults(c, OpensIn.Phone, "en");
             var before = ProfileRule.Options(p, c);
-            Assert.AreEqual("premium normal", before.Style + " " + before.Length);
+            Assert.AreEqual("premium normal", before.Theme + " " + before.Length);
             var fun = p.Copy();
             fun.audience = "fun";
             var after = ProfileRule.Options(fun, c);
             Assert.AreEqual("fun", after.Audience);
-            Assert.AreEqual(before.Style + " " + before.Length + " " + before.Mode, after.Style + " " + after.Length + " " + after.Mode);
+            Assert.AreEqual(before.Theme + " " + before.Length + " " + before.Mode, after.Theme + " " + after.Length + " " + after.Mode);
         }
 
         [Test]
         public void Options_GiveTheScopesCellOptions()
         {
             var o = ProfileRule.Options(LabScopeFixture.Profile("fun", "deep", "playful", "dark"), LabScopeFixture.Context()).ToScope("pt");
-            Assert.AreEqual("playful|dark|pt|fun|deep", string.Join("|", o.Style, o.Mode, o.Lang, o.Audience, o.Length));
+            Assert.AreEqual("playful|dark|pt|fun|deep", string.Join("|", o.Theme, o.Mode, o.Lang, o.Audience, o.Length));
         }
     }
 }

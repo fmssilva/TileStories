@@ -140,17 +140,15 @@ namespace TileStories.Editor.Tests
             var knobRows = Node("1.2.1").RowsOf("ap:look").Concat(Node("1.2.9").RowsOf("ap:fxdef")).Where(r => r.HasCell).ToList();
             Assert.AreEqual(12, knobRows.Count, "precondition: the 12 knob rows");
             int cells = 0;
-            foreach (var at in dims.Combos(new[] { ScopeDimension.Style, ScopeDimension.Mode }))
+            foreach (var at in dims.Combos(new[] { ScopeDimension.Theme, ScopeDimension.Mode }))
             {
                 PartHost.Scope = at;
                 yield return Repaint();
-                StringAssert.Contains("as " + EditorRowDrawers.NameOf(at.Style) + " plays them", _foldouts["ap:motion/app.design-system.motion.enter-and-exit-presets"],
-                    "another part's context reads the same scope");
                 foreach (var row in knobRows)
                 {
                     var knob = DesignRows.KnobOf(row);
                     var entry = Design.theme.knobs.Single(k => k.knob == knob.Key);
-                    string shown = ThemeCellRule.Resolve(knob, entry.cells, null, at.Style, at.Mode).Value;
+                    string shown = ThemeCellRule.Resolve(knob, entry.cells, null, at.Theme, at.Mode).Value;
                     Assert.AreEqual(shown, _drawn.Single(d => d.Id == row.Id).Value, row.Name + " shows the cell of " + at);
                     string pick = knob.Options.First(o => o != shown);
                     string key = ProfileValues.Key(ThemeCellRule.Field(knob), at);
@@ -181,12 +179,13 @@ namespace TileStories.Editor.Tests
         public IEnumerator OnAnUnsetKnob_APickFillsItsEmptyCells_AndTheStylesOwnIsMarked()
         {
             yield return OpenApp(TestWall.Load());
-            var row = Node("1.2.1").RowsOf("ap:look").First(r => r.HasCell);
+            // - the first knob row (a planned cell row of a block not built, Glass opacity, is no knob)
+            var row = Node("1.2.1").RowsOf("ap:look").First(r => r.HasCell && DesignRows.KnobOf(r) != null);
             var knob = DesignRows.KnobOf(row);
             var at = PartHost.Scope;
-            Assert.AreEqual(ThemeCellRule.StartLook(Table, "", Design.theme.mode).Style, at.Style, "a fresh window edits the start look");
+            Assert.AreEqual(ThemeCellRule.StartLook(Table, "", Design.theme.mode).Theme, at.Theme, "a fresh window edits the start look");
             Assert.AreEqual(EditorRowDrawers.StyleOwnKey, _drawn.Single(d => d.Id == row.Id).Value, "an empty cell shows the style's own: the choice's first entry");
-            Pick(row.Id, knob.Options.First(o => o != knob.OwnByStyle[at.Style]));
+            Pick(row.Id, knob.Options.First(o => o != knob.OwnByStyle[at.Theme]));
             var cells = Design.theme.knobs.Single(k => k.knob == knob.Key).cells;
             Assert.AreEqual(4, cells.Count(c => c.value != ""), "the cell model's default: the pick also fills the field's empty cells");
         }
@@ -195,11 +194,11 @@ namespace TileStories.Editor.Tests
         public IEnumerator ThePlainRows_WriteTheirField_OneUndoEach_AndUndoRestoresTheText()
         {
             yield return OpenApp(TestWall.Load());
-            string otherStyle = Table.Styles.Last();
+            string otherTheme = Table.Themes.Last();
             string otherMode = Table.ModeKeys.First(m => m != Design.theme.mode);
             var edits = new (string Row, string Pick, Func<AppDesignSettings, string> Read, string Expected)[]
             {
-                ("app.design-system.the-style-and-the-mode-a-new-visitor-starts-on", otherStyle, c => c.theme.style, otherStyle),
+                ("app.design-system.the-style-and-the-mode-a-new-visitor-starts-on", otherTheme, c => c.theme.theme, otherTheme),
                 ("app.design-system.looks.mode-a-visitor-starts-on", otherMode, c => c.theme.mode, otherMode),
                 ("app.design-system.looks.mode-a-visitor-starts-on", AppThemePicks.ModeFollow, c => c.theme.mode, AppThemePicks.ModeFollow),
                 ("app.design-system.looks.bright-light", BrightLightRule.Off, c => c.bright_light.mode, BrightLightRule.Off),

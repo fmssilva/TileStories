@@ -57,9 +57,9 @@ namespace TileStories.Editor.Tests
         public void APlantedDesignField_ThatIsSet_ItsEmptyCellsAreCountedByTheBar()
         {
             var document = new PlantedDocument();
-            document.top.look.Add(new ScopeCell("style:premium|mode:light", "glass"));
+            document.top.look.Add(new ScopeCell("theme:premium|mode:light", "glass"));
             document.items.Add(new PlantedDesign());
-            document.items.Add(new PlantedDesign { look = { new ScopeCell("style:playful|mode:dark", "fill") } });
+            document.items.Add(new PlantedDesign { look = { new ScopeCell("theme:playful|mode:dark", "fill") } });
             document.line.Add(new ScopeCell("en|expert", "Hello"));
             var ctx = new EditorPartContext("test:scoped", new Host { Planted = document });
 
@@ -76,7 +76,7 @@ namespace TileStories.Editor.Tests
         public void TheThemesKnobs_AreSkipped_TheirOwnerYieldsThem()
         {
             var design = new AppDesignSettings();
-            design.theme.knobs.Add(new KnobCells { knob = "accent", cells = { new ScopeCell("style:premium|mode:light", "cobalt") } });
+            design.theme.knobs.Add(new KnobCells { knob = "accent", cells = { new ScopeCell("theme:premium|mode:light", "cobalt") } });
             CollectionAssert.IsEmpty(ScopedFields.Walk("app.design", design), "the knobs are counted once, by their own provider");
         }
     }

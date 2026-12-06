@@ -41,6 +41,8 @@ var TAP_ROW_MAX=5;
 D.app.onTap={buttons:[{action:"card",icon:"lines",word:"tap_story"},{action:"guide",icon:"spark",word:"tap_guide"},{action:"save",icon:"heart",word:"tap_save"},{action:"media",icon:"image",word:"tap_media"}],
   media:[{action:"then_now",icon:"compare",word:"tap_then_now"},{action:"gallery",icon:"gallery",word:"tap_gallery"},{action:"model_screen",icon:"model3d",word:"tap_3d"},{action:"pano",icon:"compass",word:"tap_360"}],
   found:[{action:"card",icon:"lines",word:"tap_story"},{action:"save",icon:"heart",word:"tap_save"},{action:"take",icon:"route",word:"tap_take"}]};
+/* On tap's own values as a wall panel (round V9L2): Marker Config › 2.7 On tap › In the world; empty = the container's (world/world.js worldClassOf) */
+D.app.onTap.world=worldCell("panel");
 /* the float's Line, Picture, Button look and Facing are parts of the composer (world/on-tap-compose.js: a Recipe per Style, each part
    a design cell of its own) */
 /* the float's size: the tokens' at the default zoom, growing with a closer view up to max (never under the tokens': readable) */
@@ -217,7 +219,7 @@ function tapPaint(){var old=ph.querySelector(".tapc:not(.tapdet):not(.tapc--gone
   if(!fl){ui.tap.spot=null;if(arc){var ar=tcpArc(p,plan,btns,sw,band,1,{x:0,y:0});d.insertAdjacentHTML("beforeend",'<div class="tcp-arc">'+ar.html+'</div>');ui.tap.arc={box:ar.box,down:ar.down}}return}
   /* the float measured at its tokens' size, then its spot: kept as the phone turns, slid into the screen when the pose pushes it out */
   var f=document.createElement("div");f.className="tap-float"+tcpClass(plan,ui.tap.media)+(materialWornNow("balloon")&&parseFloat(themeVar("--ts-wobble"))>0&&plan.body==="bubble"&&plan.layers==="single"&&plan.picture!=="bleed"?" tap-float--drawn":"");
-  f.innerHTML=fl;d.appendChild(f);tcpFit(f,plan);var fw=f.offsetWidth,fh=f.offsetHeight,s=Math.max(TAP_SCALE.fit,Math.min(wpScale(),(band.x1-band.x0)/fw,(band.y1-band.y0)/fh)),
+  f.innerHTML=fl;d.appendChild(f);tcpFit(f,plan);var fw=f.offsetWidth,fh=f.offsetHeight,s=Math.max(TAP_SCALE.fit,Math.min(wpScale("ontap"),(band.x1-band.x0)/fw,(band.y1-band.y0)/fh)),
     onWall=plan.facing!=="phone";
   /* where the body stands inside the float (a bunch's core): Media opening keeps it there (tapSpotKeep) */
   var cr0=f.querySelector(".tcp-bunch__core"),ca0=cr0&&tcpIn(f,cr0);ui.tap.anchor=ca0?{x:ca0.x*s,y:ca0.y*s}:{x:0,y:0};
@@ -226,7 +228,7 @@ function tapPaint(){var old=ph.querySelector(".tapc:not(.tapdet):not(.tapc--gone
   if(!sp){f.remove();d.remove();dock();ui.tap.warns.push({part:"body",text:"No room on this screen for the float ("+Math.round(fw*s)+" × "+Math.round(fh*s)+" pt, the screen leaves "+Math.round(band.x1-band.x0)+" × "+Math.round(band.y1-band.y0)+"): docked at the foot"});return}
   if(!sp.wall)onWall=false;
   var E=tcpJoint(f,sp.b,sp.A,s);
-  ui.tap.side=sp.side;ui.tap.spot={side:sp.side,len:sp.len,cm:sp.len/(wpReachPx()/(+D.wall.world.panel.line_cm||60)),s:s,wall:onWall,x:sp.b.x,y:sp.b.y,w:sp.b.w,h:sp.b.h,A:sp.A,E:E,clamped:sp.clamped,target:sp.target};
+  ui.tap.side=sp.side;ui.tap.spot={side:sp.side,len:sp.len,cm:sp.len/(wpReachPx("ontap")/worldClassOf("ontap").line_cm),s:s,wall:onWall,x:sp.b.x,y:sp.b.y,w:sp.b.w,h:sp.b.h,A:sp.A,E:E,clamped:sp.clamped,target:sp.target};
   f.insertAdjacentHTML("beforeend",tapTailHtml(sp.b,E,s));f.style.transform=s!==1?"scale("+s.toFixed(3)+")":"";
   /* the entrance's pivot: where the line meets the float (it grows from its marker's side); Fly: from the marker */
   f.style.setProperty("--ox",((E.x-sp.b.x)/s).toFixed(1)+"px");f.style.setProperty("--oy",((E.y-sp.b.y)/s).toFixed(1)+"px");
@@ -264,12 +266,12 @@ function tapSpotKeep(p,w,h,o,extra){var g=camGeom(),pl=D.wall.plane,A={x:g.ox+p.
   if(K&&K.key!==key&&K.md!==md&&K.an){var cb={x:A.x+K.dx+K.an.x-an.x,y:A.y+K.dy+K.an.y-an.y,w:w,h:h},cc=tapClampFlat(cb);
     if(cc.wall&&!wpObstacles(p).concat(extra||[]).some(function(r){return lbHit(cc.b,r,0)})){K.dx=cb.x-A.x;K.dy=cb.y-A.y;K.key=key}}
   if(K){K.an=an;K.md=md}
-  if(!K||K.key!==key){var sv=wpSpotSolve(p,w,h,Object.assign({},o,{inset:TAP_TURN_ROOM}),wpReachPx(),ui.tap.side,extra)||wpSpotSolve(p,w,h,o,wpReachPx(),ui.tap.side,extra),gap=parseFloat(themeVar("--ts-space-2"))||8,b0=sv?sv.b:o.place==="below"?{x:A.x-w/2,y:Math.max(A.y+gap*3,bd.y1-h)}:{x:A.x-w/2,y:Math.min(A.y-gap*3-h,bd.y0)};
+  if(!K||K.key!==key){var sv=wpSpotSolve(p,w,h,Object.assign({},o,{inset:TAP_TURN_ROOM}),wpReachPx("ontap"),ui.tap.side,extra)||wpSpotSolve(p,w,h,o,wpReachPx("ontap"),ui.tap.side,extra),gap=parseFloat(themeVar("--ts-space-2"))||8,b0=sv?sv.b:o.place==="below"?{x:A.x-w/2,y:Math.max(A.y+gap*3,bd.y1-h)}:{x:A.x-w/2,y:Math.min(A.y-gap*3-h,bd.y0)};
     /* no free spot: as far above its marker as the screen lets it (below when the look asks), then slid into the screen: it covers as
        little of its place as it can */
     K=ui.tap.keep={key:key,dx:b0.x-A.x,dy:b0.y-A.y,side:sv?sv.side:o.place==="below"?"b":"t",an:an,md:md}}
   var home={x:A.x+K.dx,y:A.y+K.dy,w:w,h:h},c=tapClampFlat(home);
-  if(c.moved){var sv2=wpSpotSolve(p,w,h,Object.assign({},o,{only:K.side,near:c.b}),wpReachPx(),K.side,extra);if(sv2&&Math.hypot(sv2.b.x-c.b.x,sv2.b.y-c.b.y)<TAP_NEAR_MAX)c={b:sv2.b,wall:true,moved:true}}
+  if(c.moved){var sv2=wpSpotSolve(p,w,h,Object.assign({},o,{only:K.side,near:c.b}),wpReachPx("ontap"),K.side,extra);if(sv2&&Math.hypot(sv2.b.x-c.b.x,sv2.b.y-c.b.y)<TAP_NEAR_MAX)c={b:sv2.b,wall:true,moved:true}}
   var T=c.b,now=performance.now(),SL=ui.tap.slide,red=motionNow().reduce||!motionMs("slow");
   /* the shown box eases to the target, in its offset from the marker (a pan carries it with the wall at once; only the clamp's move is
      eased); a moving target restarts the ease from where the float is seen now */
@@ -321,7 +323,7 @@ function tcpScreenBox(b){var c=[[b.x,b.y],[b.x+b.w,b.y],[b.x,b.y+b.h],[b.x+b.w,b
    piece the line meets (0: flat). Unity: World Space UIDocuments at their z, LeanToCameraRule, WallPanelTurnRule, a ContactShadow
    quad at z 0, the picture's quad behind the panel; the AR camera does the parallax */
 function tapDepth(pl,f,sp,m,s,plan){var g=camGeom(),K=TAP_DECL.layer_k,cm=plan.lift==="flat"?0:Math.min(TAP_DECL.lift_cm,TAP_DECL.lift_max_cm),px=cm*modelWallCm()*g.dw/D.wall.plane.w,yaw=ui.camYaw||0,
-    layered=plan.lift==="layered",lean=Math.max(-1,Math.min(1,(parseFloat(themeVar("--ts-lean"))||0)))*yaw,mx=parseFloat(themeVar("--ts-lean-max"))||25,hinge=plan.facing==="wall"?worldTurn(yaw,"panel"):0,tilt=plan.body==="lectern"?9:0,ox=yaw>0?f.offsetWidth:0,sc=s!==1?" scale("+s.toFixed(3)+")":"";
+    layered=plan.lift==="layered",lean=Math.max(-1,Math.min(1,(parseFloat(themeVar("--ts-lean"))||0)))*yaw,mx=parseFloat(themeVar("--ts-lean-max"))||25,hinge=plan.facing==="wall"?worldTurn(yaw,"ontap"):0,tilt=plan.body==="lectern"?9:0,ox=yaw>0?f.offsetWidth:0,sc=s!==1?" scale("+s.toFixed(3)+")":"";
   lean=layered?0:Math.max(-mx,Math.min(mx,lean));if(hinge)lean=0;
   var hz=hinge?" translateX("+ox+"px) rotateY("+(-hinge).toFixed(2)+"deg) translateX("+(-ox)+"px)":"",tz=tilt?" rotateX("+tilt+"deg)":"",sh=null;
   if(px&&camFlat()){pl.style.transform="perspective("+camFocal().toFixed(1)+"px)"}

@@ -217,8 +217,8 @@ namespace TileStories.Editor.Tests
             var context = new ProfileContext
             {
                 Audiences = new[] { "expert", "fun" }, Lengths = new[] { "quick", "normal", "deep" }, DefaultAudience = "expert", DefaultLength = "normal",
-                AgeBands = new Dictionary<string, string>(), Styles = new[] { "premium" }, Modes = new[] { "light" }, ThemeMode = "light",
-                WallStyle = "premium", WallMode = "light", PhoneMode = "light",
+                AgeBands = new Dictionary<string, string>(), Themes = new[] { "premium" }, Modes = new[] { "light" }, ThemeMode = "light",
+                WallTheme = "premium", WallMode = "light", PhoneMode = "light",
             };
             var languages = new LanguageContext { Languages = new[] { new LanguageOption("en"), new LanguageOption("pt") }, Fallback = "en" };
             AppProfile.Service = new ProfileService(() => _store, () => context, (style, mode) => new Dictionary<string, string>(), null, null, () => languages);

@@ -185,7 +185,7 @@ namespace TileStories.Editor.Tests
         public void TheSessionStart_CarriesTheResolvedProfile_AudienceDepthStyleLanguage()
         {
             var session = Session();
-            session.Profile = () => new ProfileOptions { Audience = "fun", Length = "deep", Style = "playful", Mode = "dark" };
+            session.Profile = () => new ProfileOptions { Audience = "fun", Length = "deep", Theme = "playful", Mode = "dark" };
             session.Look = () => "playful · dark";
             session.Lang = "pt";
             session.Answer(true);

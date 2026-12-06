@@ -179,7 +179,7 @@ function tapComposeResolve(recipe,over,env){var R=tapRecipe(recipe)||TAP_RECIPES
     warns.push({part:part,want:want,got:got,text:tapDef(part,want).name+" ("+f.why+"): using "+tapDef(part,got).name})});
   /* round V7f2: the panel's facing is no part: the Wall panel class's turn (Marker Config › 2.5 In the world) decides; 90 deg = it always
      faces the phone, less = it lies on the wall and turns toward the phone up to its cap (world/world.js worldTurn) */
-  plan.facing=(+D.wall.world.panel.turn.cap||0)>=90||D.wall.world.panel.turn.mode==="face"?"phone":"wall";
+  var wt=worldClassOf("ontap").turn;plan.facing=(+wt.cap||0)>=90||wt.mode==="face"?"phone":"wall";
   return{recipe:R.key,plan:plan,warns:warns,unused:unused}}
 // Why an option cannot be picked on a plan (its first failed need's reason, the phone's needs ignored: they yield on their own), "" when it can
 function tapOptionWhy(part,key,plan,env){var f=tapNeedFail(tapDef(part,key),plan,env||{},true);return f?f.why:""}

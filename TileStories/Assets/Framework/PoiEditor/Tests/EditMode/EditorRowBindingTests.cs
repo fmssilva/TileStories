@@ -39,8 +39,8 @@ namespace TileStories.Editor.Tests
         public void ARowBoundOnce_ByItsFieldOrByItsDrawer_IsFine()
         {
             CollectionAssert.IsEmpty(Problems(Row("one", "\"field\":\"doc:text\",\"default\":\"a\"," + Choice)
-                + "," + Row("two", "\"cell\":\"style-mode\",\"source\":\"Owner.List\"")
-                + "," + Row("three", "\"field\":\"doc:cells\",\"cell\":\"style-mode\",\"source\":\"Owner.List\""), "two"));
+                + "," + Row("two", "\"cell\":\"theme-mode\",\"source\":\"Owner.List\"")
+                + "," + Row("three", "\"field\":\"doc:cells\",\"cell\":\"theme-mode\",\"source\":\"Owner.List\""), "two"));
         }
 
         [Test]
@@ -48,7 +48,7 @@ namespace TileStories.Editor.Tests
         {
             StringAssert.Contains("no binding", Problems(Row("one", Choice)).Single(), "a value row of an index part with neither");
             StringAssert.Contains("does not resolve (no field)", Problems(Row("one", "\"field\":\"doc:wrong\"," + Choice)).Single(), "a wrong path");
-            StringAssert.Contains("cell 'style-mode' on a plain String", Problems(Row("one", "\"field\":\"doc:text\",\"cell\":\"style-mode\",\"source\":\"Owner.List\"")).Single(),
+            StringAssert.Contains("cell 'theme-mode' on a plain String", Problems(Row("one", "\"field\":\"doc:text\",\"cell\":\"theme-mode\",\"source\":\"Owner.List\"")).Single(),
                 "a cell on a scalar");
             StringAssert.Contains("never both", Problems(Row("one", "\"field\":\"doc:text\"," + Choice), "one").Single(), "both bindings");
             StringAssert.Contains("[EditorRow(\"ghost\")]: no row of the index", Problems(Row("one", "\"field\":\"doc:text\"," + Choice), "ghost").Single(), "an unknown id");

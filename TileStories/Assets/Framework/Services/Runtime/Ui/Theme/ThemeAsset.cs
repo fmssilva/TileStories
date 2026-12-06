@@ -7,11 +7,11 @@ using UnityEngine.UIElements;
 namespace TileStories.Services
 {
     // The app's look as DATA (_3.3 R12.1, M2.0): the ONE source of every token a screen draws with -- the shared values, the card-level
-    // metrics, each mode's colours, every knob's options (the styles with their own picks and face, the accents, the Reduced cut set, the
-    // sun state). Readers: the Editor generates the ONE theme USS from it (ThemeUssGenerator over ThemeAssetTable.ToTable ->
+    // metrics, each mode's colours, the style catalogue (Glass, Balloons: own picks, face, palette, material), the Themes a visitor picks
+    // (Premium -> Glass), the materials and their options, every knob's options (the accents, the Reduced cut set, the sun state). Readers: the Editor generates the ONE theme USS from it (ThemeUssGenerator over ThemeAssetTable.ToTable ->
     // Generated/Theme.<key>.uss, reached by every UI Toolkit panel through TileStoriesTheme.tss), and C# reads it through ThemeResolver
     // (never from a stylesheet: a custom property is only in the customStyle of the element that declares it, R8 S1). Loaded at runtime
-    // by key from Resources/TileStories/Themes/Theme.<key> (ThemeController.Load). Values come from the Lab (ThemeTableImport).
+    // by key from Resources/TileStories/Themes/Theme.<key> (ThemeController.Load). Values come from the Lab's theme.json (ThemeTableImport).
     [CreateAssetMenu(fileName = "Theme.default", menuName = "TileStories/Theme")]
     public sealed class ThemeAsset : ScriptableObject
     {
@@ -30,8 +30,17 @@ namespace TileStories.Services
         [Tooltip("One entry per mode (dark, light): that mode's colours")]
         [SerializeField] private List<ThemeMode> modes = new();
 
-        [Tooltip("Every knob's options (style, accent, roundness, ... wobble) and the light states (sun): each a set of values laid over the theme's under its root class ts-<knob>-<option>")]
+        [Tooltip("Every knob's options (accent, roundness, ... wobble) and the light states (sun): each a set of values laid over the theme's under its root class ts-<knob>-<option>")]
         [SerializeField] private List<ThemeKnobOption> knobs = new();
+
+        [Tooltip("The style catalogue (Glass, Balloons): each laid under ts-style-<key>, with its own picks, face, palette and material")]
+        [SerializeField] private List<ThemeStyle> styles = new();
+
+        [Tooltip("The Themes a visitor picks (Premium, Playful) and the style each wears")]
+        [SerializeField] private List<ThemeOfStyle> themes = new();
+
+        [Tooltip("The named surfaces (Glass, Solid, Ink, Balloon, Paper, Wood, Brass, Photo scrim) and their options' values")]
+        [SerializeField] private List<ThemeMaterial> materials = new();
 
         [Tooltip("The two type roles (display, body): font keys of the font library and the selectors that speak in the display face")]
         [SerializeField] private ThemeType type = new();
@@ -51,6 +60,9 @@ namespace TileStories.Services
         public ThemeTokenSet Card => card;
         public IReadOnlyList<ThemeMode> Modes => modes;
         public IReadOnlyList<ThemeKnobOption> Knobs => knobs;
+        public IReadOnlyList<ThemeStyle> Styles => styles;
+        public IReadOnlyList<ThemeOfStyle> Themes => themes;
+        public IReadOnlyList<ThemeMaterial> Materials => materials;
         // The keys of the theme's modes, in the asset's order (what ProfileRule.Mode chooses among)
         public IReadOnlyList<string> ModeKeys => modes.ConvertAll(m => m.key);
 
@@ -63,26 +75,36 @@ namespace TileStories.Services
         // The resolver of `modeKey` (a mode this theme has) with no knob laid, or null
         public ThemeResolver ResolverFor(string modeKey) => ResolverFor(modeKey, null);
 
-        // The resolver of `modeKey` with the knob options `picked` names ("accent-cobalt", "style-playful": a root's classes less "ts-")
-        // laid over it in the knobs' order, or null when the theme has no such mode
+        // The resolver of `modeKey` with the options `picked` names ("style-glass", "accent-cobalt", "sun-bright": a root's classes less
+        // "ts-") laid over it in the Lab's order -- every palette, the shared values, the card, the mode, the style, the knobs, the light
+        // states, the style's derived glass (GlassRule) -- or null when the theme has no such mode
         public ThemeResolver ResolverFor(string modeKey, IEnumerable<string> picked)
         {
             if (string.IsNullOrEmpty(modeKey)) return null;
             var mode = Mode(modeKey);
             if (mode == null) return null;
             var on = new HashSet<string>(picked ?? Enumerable.Empty<string>());
+            var style = styles.Find(s => on.Contains("style-" + s.key));
             var laid = ThemeTable.KnobOrder.Concat(ThemeTable.StateOrder)
                 .SelectMany(k => knobs.Where(o => o.knob == k && on.Contains(k + "-" + o.option) && (string.IsNullOrEmpty(o.style) || on.Contains("style-" + o.style))))
                 .ToList();
-            string cacheKey = modeKey + "|" + string.Join(",", laid.Select(o => o.knob + "-" + o.option + "." + o.style));
+            string cacheKey = modeKey + "|" + style?.key + "|" + string.Join(",", laid.Select(o => o.knob + "-" + o.option + "." + o.style));
             _resolvers ??= new Dictionary<string, ThemeResolver>();
             if (_resolvers.TryGetValue(cacheKey, out var resolver)) return resolver;
-            var sets = new List<ThemeTokenSet> { shared, card, mode.tokens };
+            var sets = styles.Select(s => s.palette).ToList();
+            sets.AddRange(new[] { shared, card, mode.tokens });
+            if (style != null)
+            {
+                sets.Add(style.shared);
+                sets.Add(style.modes.Find(m => m.key == modeKey)?.tokens);
+            }
             foreach (var o in laid)
             {
                 sets.Add(o.shared);
                 sets.Add(o.modes.Find(m => m.key == modeKey)?.tokens);
             }
+            var glass = style != null ? GlassRule.At(this.ToTable(), style.key, modeKey) : null;
+            if (glass != null) sets.Add(GlassSet(on.Contains("sun-bright") ? glass.Bright : glass.Css));
             resolver = new ThemeResolver(sets.ToArray());
             _resolvers[cacheKey] = resolver;
             return resolver;
@@ -90,15 +112,30 @@ namespace TileStories.Services
 
 #if UNITY_EDITOR
         // Replace every value at once (ThemeTableImport: the Lab's theme); the key, default mode and type stay
-        public void ReplaceValues(ThemeTokenSet newShared, ThemeTokenSet newCard, List<ThemeMode> newModes, List<ThemeKnobOption> newKnobs)
+        public void ReplaceValues(ThemeTokenSet newShared, ThemeTokenSet newCard, List<ThemeMode> newModes, List<ThemeKnobOption> newKnobs,
+            List<ThemeStyle> newStyles, List<ThemeOfStyle> newThemes, List<ThemeMaterial> newMaterials)
         {
             shared = newShared;
             card = newCard;
             modes = newModes;
             knobs = newKnobs;
+            styles = newStyles;
+            themes = newThemes;
+            materials = newMaterials;
             _resolvers = null;
         }
 #endif
+
+        // The derived glass as a set (--ts-glass-over and --ts-glass-read: the one density), from the Lab's "#RRGGBB@a"
+        private static ThemeTokenSet GlassSet(string css)
+        {
+            var c = ThemeTableRule.Rgba(css);
+            var colour = new Color((float)(c[0] / 255.0), (float)(c[1] / 255.0), (float)(c[2] / 255.0), (float)c[3]);
+            var set = new ThemeTokenSet();
+            set.colours.Add(new ThemeToken<Color> { name = GlassRule.Over, value = colour });
+            set.colours.Add(new ThemeToken<Color> { name = GlassRule.Read, value = colour });
+            return set;
+        }
 
         private void OnValidate() => _resolvers = null;
 
@@ -217,5 +254,57 @@ namespace TileStories.Services
     {
         public string knob;
         public string option;
+    }
+
+    // One style of the catalogue (Glass, Balloons): its values laid under ts-style-<key>, its own picks, face, palette and material
+    [Serializable]
+    public sealed class ThemeStyle
+    {
+        public string key;
+        public string name;
+        [Tooltip("The style this one copies (its values under its own); empty for a root style")]
+        public string @base = "";
+        [Tooltip("The material its pieces wear (1.2.10); empty: its base's, else Glass")]
+        public string material = "";
+        public TokenState state;
+        [Tooltip("Its own option of every knob (what a Theme wearing it starts with, and an empty cell shows), and data other domains declare on it")]
+        public List<ThemeKnobOwn> own = new();
+        [Tooltip("Its display face (a font key), laid as --ts-font-display under its class; empty: the theme's")]
+        public string displayFont = "";
+        [Tooltip("Its reference palette (--ts-pal-<style>-<colour>): on every root, whatever the style shown")]
+        public ThemeTokenSet palette = new();
+        public ThemeTokenSet shared = new();
+        public List<ThemeMode> modes = new();
+    }
+
+    // One Theme a visitor picks (Premium) and the style it wears (glass)
+    [Serializable]
+    public struct ThemeOfStyle
+    {
+        public string theme;
+        public string style;
+    }
+
+    // One named surface and its options (App > 1.2.10 Materials)
+    [Serializable]
+    public sealed class ThemeMaterial
+    {
+        public string key;
+        public string name;
+        [Tooltip("Its USS class (ts-mat-glass); empty: drawn by its domain's own parts")]
+        public string cls = "";
+        [Tooltip("Glass or a copy of it: what a style may wear over the camera")]
+        public bool glass;
+        public List<ThemeMaterialOption> options = new();
+    }
+
+    // One option of a material: its closed values (none for a number) and its value
+    [Serializable]
+    public sealed class ThemeMaterialOption
+    {
+        public string key;
+        public string name;
+        public List<string> values = new();
+        public string value = "";
     }
 }

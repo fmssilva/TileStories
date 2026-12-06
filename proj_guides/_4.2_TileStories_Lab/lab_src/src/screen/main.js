@@ -69,7 +69,7 @@ function mainSearchPh(np){return D.app.main.near==="search"&&np&&(typeof arConte
 /* the search field: search's own (world/find.js findFieldHtml: its suggestions, keys and live region), with the voice and filter buttons */
 function mainSearch(){if(!findOn())return"";var ph1=mainSearchPh(mainNear());
   /* the voice (1.3.7 › Search box › Voice, round P10.7e): its microphone fills the field (search's own, world/find.js), or opens Ask */
-  return'<div class="mn-search">'+findFieldHtml("main",ph1,(findVoice()==="ask"?compHtml("iconButton",{icon:"mic",size:"s",aria:TXT("main_voice"),attrs:' data-main="voice"'}):"")+findFieldTools("main")+
+  return'<div class="mn-search">'+findFieldHtml("main",ph1,(findVoice()==="ask"?compHtml("iconButton",{icon:"mic",size:"s",aria:TXT("main_voice"),context:"field",attrs:' data-main="voice"'}):"")+findFieldTools("main")+
     /* round P10.7d: the field's other tools (My list's pill, world/route-mine.js) */
     pipe("main.searchTools",""),TXT("main_search_ph"))+'</div>'}
 /* the mini-map: one element with the route's wall strip (round P10.2, Q8 a): world/wall-strip.js draws both forms */

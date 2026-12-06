@@ -113,7 +113,7 @@ namespace TileStories.Services
             for (var e = el; e != null; e = e.parent)
                 foreach (string c in e.GetClasses())
                     if (c.StartsWith(StyleClassPrefix)) return c.Substring(StyleClassPrefix.Length);
-            return ThemeController.Style != "" ? ThemeController.Style : EffectLibraryDefaults.Premium;
+            return ThemeController.StyleShown != "" ? ThemeController.StyleShown : EffectLibraryDefaults.Glass;
         }
 
         // What a preset does now under the app's motion (Reduce Motion, Calm, Cuts)

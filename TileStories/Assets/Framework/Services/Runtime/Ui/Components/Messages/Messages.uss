@@ -44,7 +44,7 @@
 .ts-message--ok > .ts-message__status { background-color: var(--ts-system-ok); }
 .ts-message--ok > .ts-message__icon > .ts-icon { color: var(--ts-system-ok); }
 /* a notice's own actions on its inverse plate: the plate's words, bold (never the accent: it fails on the inverse ground) */
-.ts-message--system .ts-btn--text > .ts-btn__words, .ts-style-playful .ts-message--system .ts-btn--text > .ts-btn__words { color: var(--ts-system-ink); -unity-font-style: bold; }
+.ts-message--system .ts-btn--text > .ts-btn__words, .ts-style-balloons .ts-message--system .ts-btn--text > .ts-btn__words { color: var(--ts-system-ink); -unity-font-style: bold; }
 /* the app-state notices' three looks (App > 1.2.4 Components > App-state notices): Status disc (the icon in a round disc of its
    colour, the plate's larger corners), Edge strip (its colour down the left edge and on the icon), Icon tile (the icon in a small square) */
 .ts-message--system.ts-message--notice-disc { border-left-width: 0; padding-left: var(--ts-space-2); border-top-left-radius: var(--ts-radius-m); border-top-right-radius: var(--ts-radius-m); border-bottom-left-radius: var(--ts-radius-m); border-bottom-right-radius: var(--ts-radius-m); }
@@ -113,7 +113,7 @@
 .ts-badge--tag.ts-badge--glass { background-color: var(--ts-chrome-glass-hero); }
 .ts-badge--tag.ts-badge--glass > .ts-badge__words { color: var(--ts-on-scrim); }
 /* Playful: a badge sits on its hard shadow (a lip: no box-shadow in USS) */
-.ts-style-playful .ts-badge--accent, .ts-style-playful .ts-badge--soft, .ts-style-playful .ts-badge--correct { border-width: var(--ts-line-width); border-bottom-width: var(--ts-lip-s); border-color: var(--ts-outline); border-bottom-color: var(--ts-shadow-hard); }
+.ts-style-balloons .ts-badge--accent, .ts-style-balloons .ts-badge--soft, .ts-style-balloons .ts-badge--correct { border-width: var(--ts-line-width); border-bottom-width: var(--ts-lip-s); border-color: var(--ts-outline); border-bottom-color: var(--ts-shadow-hard); }
 
 /* ----- Progress: a bar, segments or a ring round an icon; the count in words ----- */
 .ts-progress { flex-direction: row; align-items: center; width: 100%; }

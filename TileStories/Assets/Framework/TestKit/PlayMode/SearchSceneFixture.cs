@@ -266,7 +266,7 @@ namespace TileStories.Tests
             {
                 Config = ConfigCopy(),
                 Statics = StaticSnapshot.Take(),
-                ThemeMode = ThemeController.Mode, ThemeStyle = ThemeController.Style, ThemeText = ThemeController.Text,
+                ThemeMode = ThemeController.Mode, ThemeStyle = ThemeController.Theme, ThemeText = ThemeController.Text,
                 ThemeMotion = ThemeController.Motion, ThemeReduceCut = ThemeController.ReduceCut, ThemeSunBright = ThemeController.SunBright,
                 CameraPlace = Cam.transform.position,
                 CameraTurn = Cam.transform.rotation,
@@ -334,7 +334,7 @@ namespace TileStories.Tests
         {
             var at = _atLoad;
             if (ThemeController.Mode != at.ThemeMode) ThemeController.SetMode(at.ThemeMode);
-            if (ThemeController.Style != at.ThemeStyle) ThemeController.SetStyle(at.ThemeStyle);
+            if (ThemeController.Theme != at.ThemeStyle) ThemeController.SetTheme(at.ThemeStyle);
             if (ThemeController.Text != at.ThemeText) ThemeController.SetText(at.ThemeText);
             if (ThemeController.Motion != at.ThemeMotion || ThemeController.ReduceCut != at.ThemeReduceCut)
                 ThemeController.SetMotion(at.ThemeMotion, at.ThemeReduceCut);

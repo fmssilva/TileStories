@@ -12,12 +12,12 @@ namespace TileStories.Editor.Tests
     [Category("Services")]
     public class EnterExitPresetRuleTests
     {
-        // look: 0 Premium light, 2 Playful light (LabThemeExpected.Looks)
+        // look: 0 Premium light, 2 Playful light (theme.json's looks)
         private static Func<string, string> Tokens(string motion = "follow", int look = 0)
         {
-            var picks = ThemeTableRuleTests.Picks(LabThemeExpected.Looks[look][2]);
+            var picks = ThemeTableRuleTests.Picks(look);
             picks["motion"] = motion;
-            var r = ThemeTableRule.Resolve(LabThemeFixture.Table(), "light", picks);
+            var r = ThemeTableRule.Resolve(LabThemeJson.Load().Table, "light", picks);
             return n => r[n];
         }
 
@@ -152,8 +152,8 @@ namespace TileStories.Editor.Tests
         {
             var left = PlanOf("side", 0, "follow", 2);
             var right = PlanOf("side", 1, "follow", 2);
-            Assert.AreEqual((-32d, -0.8, 0.36, "ts-enter-side"), (left.FromTranslateX, left.FromRotateDeg, left.DurationS, left.StartClass));
-            Assert.AreEqual((32d, 0.8, "ts-enter-side-r", "ts-enter-side-r--in"), (right.FromTranslateX, right.FromRotateDeg, right.StartClass, right.EndClass));
+            Assert.AreEqual((-32d, -1.4, 0.36, "ts-enter-side"), (left.FromTranslateX, left.FromRotateDeg, left.DurationS, left.StartClass));
+            Assert.AreEqual((32d, 1.4, "ts-enter-side-r", "ts-enter-side-r--in"), (right.FromTranslateX, right.FromRotateDeg, right.StartClass, right.EndClass));
             Assert.AreEqual(0d, PlanOf("side", 1).FromRotateDeg, "Premium's tilt is 0");
         }
 

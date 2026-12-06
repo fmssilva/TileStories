@@ -7,7 +7,7 @@ namespace TileStories.Services
     // exploring show and write these same fields. Plain values only: a resolved value (the mode, Reduce Motion, the text step) is
     // computed by ProfileRule, never stored. Forget puts back ProfileRule.Defaults. Saved on the device (Services/Saves), never in a
     // wall's data.
-    //   style     premium | playful                       (design)
+    //   theme     premium | playful (each wears a style)  (design)
     //   mode      light | dark | phone (the phone's own)   (design)
     //   lang      a wall language's code | phone | ""     ("" = no pick: the wall's Opens in decides)
     //   audience  expert | fun                            (content)
@@ -20,7 +20,7 @@ namespace TileStories.Services
     {
         public const string Phone = "phone";
 
-        public string style = "";
+        public string theme = "";
         public string mode = Phone;
         public string lang = "";
         public string audience = "";

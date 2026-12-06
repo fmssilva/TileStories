@@ -37,6 +37,23 @@ namespace TileStories.Services
                 foreach (var own in k.own) o.Own[own.knob] = own.option;
                 if (!string.IsNullOrEmpty(k.displayFont)) o.Type = new ThemeTypeDef(k.displayFont);
             }
+            foreach (var st in asset.Styles)
+            {
+                var d = new StyleDef(st.key, st.name, st.@base, st.material, st.state);
+                t.StyleDefs.Add(d);
+                Fill(d.Palette, st.palette);
+                Fill(d.Shared, st.shared);
+                foreach (var m in st.modes) Fill(d.ModeSet(m.key), m.tokens);
+                foreach (var own in st.own) d.Own[own.knob] = own.option;
+                if (!string.IsNullOrEmpty(st.displayFont)) d.Type = new ThemeTypeDef(st.displayFont);
+            }
+            foreach (var th in asset.Themes) t.ThemeStyles.Add(new KeyValuePair<string, string>(th.theme, th.style));
+            foreach (var m in asset.Materials)
+            {
+                var d = new MaterialDef(m.key, m.name, m.cls, m.glass);
+                foreach (var o in m.options) d.Options.Add(new MaterialOptionDef(o.key, o.name, o.values, o.value));
+                t.Materials.Add(d);
+            }
             return t;
         }
 

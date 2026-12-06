@@ -69,6 +69,23 @@ namespace TileStories.Editor.Tests
         private static readonly string[] AtTwo = { "words", "card", "card-library", "terms", "guide" };
 
         [Test]
+        public void TheDesign_V1ToV2_TheStyleDimensionIsTheTheme_ThroughTheRegisteredStep()
+        {
+            const string v1 = "{\"theme\":{\"style\":\"playful\",\"mode\":\"light\",\"knobs\":[{\"knob\":\"accent\",\"cells\":[{\"key\":\"style:premium|mode:light\",\"value\":\"garden\"}," +
+                "{\"key\":\"style:playful|mode:dark\",\"value\":\"cobalt\"}]}]},\"motion_reduced\":\"cut\"}";
+            var v2 = WallDataMigrator.Migrate((JsonObject)JsonTree.Parse(v1), "app.design", 1, 2);
+            var theme = (JsonObject)v2.Get("theme");
+            CollectionAssert.AreEqual(new[] { "theme", "mode", "knobs" }, theme.Keys, "the start pick renamed in its place");
+            Assert.AreEqual("playful", ((JsonString)theme.Get("theme")).Value);
+            var cells = ((JsonArray)((JsonObject)((JsonArray)theme.Get("knobs")).Items[0]).Get("cells")).Items.Cast<JsonObject>().Select(c => ((JsonString)c.Get("key")).Value + "=" + ((JsonString)c.Get("value")).Value);
+            CollectionAssert.AreEqual(new[] { "theme:premium|mode:light=garden", "theme:playful|mode:dark=cobalt" }, cells, "every cell re-keyed, its value kept");
+            Assert.AreEqual("cut", ((JsonString)v2.Get("motion_reduced")).Value, "the rest kept");
+            var record = UnityEngine.JsonUtility.FromJson<TileStories.Services.AppDesignSettings>(JsonTree.Canonical(v2));
+            Assert.AreEqual(("playful", "theme:playful|mode:dark"), (record.theme.theme, record.theme.knobs[0].cells[1].key), "the record reads the migrated file");
+            Assert.AreEqual(2, TileStories.AppShell.AppShellRegistrations.Design.Version, "app.design is at 2");
+        }
+
+        [Test]
         public void EveryConfigFamily_HasItsOwnVersion_FromTheTable()
         {
             foreach (var family in WallRegistrations.ConfigFamilies)

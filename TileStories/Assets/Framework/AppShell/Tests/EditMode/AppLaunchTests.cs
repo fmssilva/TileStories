@@ -142,9 +142,9 @@ namespace TileStories.Editor.Tests
             var tabletP = rules.First(r => r.Selector == ".ts-app.ts-theme-default.ts-fmt-tablet-p");
             Assert.AreEqual("640px", tabletP.Declarations.First(d => d.Name == ScreenFormats.Column).Uss);
             Assert.AreEqual("1.4", tabletP.Declarations.First(d => d.Name == ScreenFormats.Type).Uss);
-            var entry = rules.First(r => r.Selector.EndsWith(".ts-style-premium.ts-voice-editorial.ts-fmt-tablet-l.ts-text-m"));
+            var entry = rules.First(r => r.Selector.EndsWith(".ts-style-glass.ts-voice-editorial.ts-fmt-tablet-l.ts-text-m"));
             Assert.AreEqual("89.6px", entry.Declarations.First(d => d.Name == GeneratedSheetSpec.EntryTitle).Uss, "Display XL 64 x 1.4");
-            var phoneL = rules.First(r => r.Selector.EndsWith(".ts-style-premium.ts-voice-editorial.ts-fmt-phone-l.ts-text-m"));
+            var phoneL = rules.First(r => r.Selector.EndsWith(".ts-style-glass.ts-voice-editorial.ts-fmt-phone-l.ts-text-m"));
             Assert.AreEqual("54.4px", phoneL.Declarations.First(d => d.Name == GeneratedSheetSpec.EntryTitle).Uss, "a landscape phone: x .85");
             var classes = GeneratedSheetSpec.RootClasses(table, "light", null, MotionLevel.Follow, "m", true, "normal",
                 ScreenFormatRule.Classes(table.Formats.First(f => f.format == ScreenFormats.TabletLandscape)));

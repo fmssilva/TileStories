@@ -27,11 +27,11 @@ namespace TileStories.Editor.Tests
         public static readonly ClassRow[] Classes = new[]
         {
             new ClassRow { Key = "panel", Turn = "cap", Cap = 30, Cm = 60, Min = 20, MinUnit = "%", Max = 60, MaxUnit = "%", Hide = "hide", LineCm = 60 },
-            new ClassRow { Key = "azu", Turn = "face", Cap = 90, Cm = 15, Min = 64, MinUnit = "px", Max = 96, MaxUnit = "px", Hide = "hide", LineCm = null },
-            new ClassRow { Key = "marker", Turn = "up", Cap = 90, Cm = null, Min = 44, MinUnit = "px", Max = null, MaxUnit = "px", Hide = "hide", LineCm = null },
+            new ClassRow { Key = "azu", Turn = "face", Cap = null, Cm = 15, Min = 64, MinUnit = "px", Max = 96, MaxUnit = "px", Hide = "hide", LineCm = null },
+            new ClassRow { Key = "marker", Turn = "up", Cap = null, Cm = null, Min = 44, MinUnit = "px", Max = null, MaxUnit = "px", Hide = "hide", LineCm = null },
             new ClassRow { Key = "label", Turn = "inherit", Cap = null, Cm = null, Min = null, MinUnit = "px", Max = null, MaxUnit = "px", Hide = "hide", LineCm = null },
-            new ClassRow { Key = "line", Turn = "plane", Cap = 0, Cm = 0.4, Min = 1, MinUnit = "px", Max = null, MaxUnit = "px", Hide = "fade", LineCm = null },
-            new ClassRow { Key = "patch", Turn = "plane", Cap = 0, Cm = null, Min = null, MinUnit = "px", Max = null, MaxUnit = "px", Hide = "stay", LineCm = null },
+            new ClassRow { Key = "line", Turn = "plane", Cap = null, Cm = 0.4, Min = 1, MinUnit = "px", Max = null, MaxUnit = "px", Hide = "fade", LineCm = null },
+            new ClassRow { Key = "patch", Turn = "plane", Cap = null, Cm = null, Min = null, MinUnit = "px", Max = null, MaxUnit = "px", Hide = "stay", LineCm = null },
         };
 
         public static readonly string[][] ClassNames = new[]

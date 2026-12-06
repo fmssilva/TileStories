@@ -210,7 +210,7 @@ namespace TileStories.DevTools
         }
 
         // The look's own pick for a selected segment (Premium a raised thumb, Playful the accent fill: the Lab's def per style)
-        private static string SegmentPick(VisualElement under) => under.ClassListContains("ts-style-playful") ? "fill" : "thumb";
+        private static string SegmentPick(VisualElement under) => under.ClassListContains("ts-style-balloons") ? "fill" : "thumb";
 
         // ----- Controls: the segmented control and the slider -----
         private static VisualElement Controls()

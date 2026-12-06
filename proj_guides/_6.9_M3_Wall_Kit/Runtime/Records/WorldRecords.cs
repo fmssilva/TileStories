@@ -82,14 +82,14 @@ namespace TileStories.Wall
         {
             new WorldClassEntry(Panel, "Wall panel", "On tap, the card on the wall", WorldTurnMode.Cap, 30, 60,
                 new WorldLimit(20, WorldUnit.Percent), new WorldLimit(60, WorldUnit.Percent), WorldHide.Hide, 60),
-            new WorldClassEntry(Azu, "Azu + balloon", "the tour on the wall", WorldTurnMode.Face, 90, 15,
+            new WorldClassEntry(Azu, "Azu + balloon", "the tour on the wall", WorldTurnMode.Face, null, 15,
                 new WorldLimit(64, WorldUnit.Px), new WorldLimit(96, WorldUnit.Px), WorldHide.Hide),
-            new WorldClassEntry(Marker, "Marker", "the places' points", WorldTurnMode.Up, 90, null,
+            new WorldClassEntry(Marker, "Marker", "the places' points", WorldTurnMode.Up, null, null,
                 new WorldLimit(44, WorldUnit.Px), null, WorldHide.Hide),
             new WorldClassEntry(Label, "Label", "the places' names", WorldTurnMode.Inherit, null, null, null, null, WorldHide.Hide),
-            new WorldClassEntry(Line, "Line", "routes, strings, leader lines", WorldTurnMode.Plane, 0, 0.4,
+            new WorldClassEntry(Line, "Line", "routes, strings, leader lines", WorldTurnMode.Plane, null, 0.4,
                 new WorldLimit(1, WorldUnit.Px), null, WorldHide.Fade),
-            new WorldClassEntry(Patch, "Patch", "Time's repaints, scenes", WorldTurnMode.Plane, 0, null, null, null, WorldHide.Stay),
+            new WorldClassEntry(Patch, "Patch", "Time's repaints, scenes", WorldTurnMode.Plane, null, null, null, null, WorldHide.Stay),
         };
 
         public static WorldClassEntry Of(string key) => All.FirstOrDefault(c => c.Key == key);

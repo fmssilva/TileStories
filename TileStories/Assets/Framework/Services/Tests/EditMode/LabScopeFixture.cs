@@ -28,10 +28,10 @@ namespace TileStories.Editor.Tests
                 DefaultAudience = "expert",
                 DefaultLength = "normal",
                 AgeBands = new Dictionary<string, string> { { "expert", "12+" }, { "fun", "7-11" } },
-                Styles = new[] { "premium", "playful" },
+                Themes = new[] { "premium", "playful" },
                 Modes = new[] { "light", "dark" },
                 ThemeMode = "light",
-                WallStyle = wallStyle,
+                WallTheme = wallStyle,
                 WallMode = wallMode,
                 PhoneMode = phoneMode,
                 PhoneReduce = phoneReduce,
@@ -41,7 +41,7 @@ namespace TileStories.Editor.Tests
         public static VisitorProfile Profile(string audience = "expert", string length = "normal", string style = "premium",
             string mode = "phone", string text = "phone", string motion = "phone")
         {
-            return new VisitorProfile { audience = audience, length = length, style = style, mode = mode, text = text, motion = motion };
+            return new VisitorProfile { audience = audience, length = length, theme = style, mode = mode, text = text, motion = motion };
         }
 
         // The theme's knobs: each knob the cell of the style and mode (Playful's own cells: Round, Cobalt, Solid), motion `motion`
@@ -49,8 +49,8 @@ namespace TileStories.Editor.Tests
             string playfulRoundness = "round")
         {
             return (style, mode) => style == "playful"
-                ? new Dictionary<string, string> { { "accent", "cobalt" }, { "roundness", playfulRoundness }, { "glass", "solid" }, { "density", "comfortable" }, { "motion", motion } }
-                : new Dictionary<string, string> { { "accent", "heritage" }, { "roundness", "soft" }, { "glass", "blur" }, { "density", "comfortable" }, { "motion", motion } };
+                ? new Dictionary<string, string> { { "accent", "cobalt" }, { "roundness", playfulRoundness }, { "density", "comfortable" }, { "motion", motion } }
+                : new Dictionary<string, string> { { "accent", "heritage" }, { "roundness", "soft" }, { "density", "comfortable" }, { "motion", motion } };
         }
 
         public static List<ScopeCell> Cells(params string[] keyValues)

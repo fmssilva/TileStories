@@ -10,9 +10,9 @@ using TileStories.Wall;
 namespace TileStories.AppShell
 {
     // Applies the wall's app/design.json to the theme, the motion, the cues and bright light.
-    // Applies the wall's app/design.json (AppDesignSettings) to the running app: the knobs' cells to ThemeController, the start style,
-    // the motion level and Reduce Motion's transition through the visitor's profile (AppProfileHost.UseDesign: the style and the
-    // motion knob's option are the author's side of it), the UI cues to UiCueService, bright light to the AR camera's BrightLightReader,
+    // Applies the wall's app/design.json (AppDesignSettings) to the running app: the style each Theme wears and the knobs' cells to
+    // ThemeController, the start Theme, the motion level and Reduce Motion's transition through the visitor's profile
+    // (AppProfileHost.UseDesign: the Theme and the motion knob's option are the author's side of it), the UI cues to UiCueService, bright light to the AR camera's BrightLightReader,
     // and the app-state notices' look to TsNotice. It reads the record through the session (WallSession.Documents) when a scene with a
     // wall loads, and applies it again on each live push from the POI Editor (LivePlayModeDesignApplier).
     public static class AppDesignHost
@@ -50,6 +50,7 @@ namespace TileStories.AppShell
         public static void Apply(AppDesignSettings design)
         {
             design ??= new AppDesignSettings();
+            ThemeController.SetThemeStyles(design.themes?.Picked());
             ThemeController.SetAppCells(CellsOf(design.theme));
             // - the style, the text step and the motion are the visitor's profile's: the design is its author's side
             AppProfileHost.UseDesign(design);

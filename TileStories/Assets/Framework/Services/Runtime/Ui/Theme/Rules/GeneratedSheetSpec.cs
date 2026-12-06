@@ -37,10 +37,14 @@ namespace TileStories.Services
     // sheets and no PanelSettings swap rebuilds the UI). Which root classes it writes, in which order, with which tokens: the Lab's
     // core/theme.js applyTokens, themeTextRules and themeClasses, and services/motion.js's cut rule. ThemeUssGenerator writes these
     // rules (its value forms, notes and font urls are its own); ThemeController sets RootClasses on every app root. In order:
+    //   0. .ts-app.ts-theme-<key> {every style's palette} (a role names its own style's colours, whatever the style shown);
     //   1. each mode: .ts-app.ts-theme-<key>.ts-mode-<m> {the shared values}, then the same selector {the mode's values};
     //   2. .ts-app.ts-theme-<key> {the card-level metrics}, then its font rule (the type's keys);
     //   3. each knob in ThemeTable.KnobOrder, then each light state (StateOrder: sun), each option: .ts-<knob>-<option> {its shared values}, .ts-<knob>-<option>.ts-mode-<m>
-    //      {its mode's}, and its font rule when it lays a face (Playful's Fredoka); an option of one style adds .ts-style-<s>;
+    //      {its mode's}, and its font rule when it lays a face (Balloons' Fredoka); the "style" knob's options are the catalogue's styles
+    //      (.ts-style-glass); an option of one style adds .ts-style-<s>;
+    //   3b. each style that draws glass, each mode: .ts-style-<s>.ts-mode-<m> {--ts-glass-over, --ts-glass-read}, then the same
+    //      .ts-sun-bright {Bright light's floor} (GlassRule);
     //   4. the cut set: .ts-motion-reduced.ts-reduce-cut {every duration 0 s} (Unity: always written, the root carries ts-reduce-cut
     //      when Under Reduce Motion is Cuts; the Lab writes it only then);
     //   5. each text step: .ts-text-<t> {--ts-text-step}, and when the step is not 1 every --ts-size-* of the shared values times it,
@@ -89,6 +93,9 @@ namespace TileStories.Services
             {
                 if (r.Declarations.Count > 0) rules.Add(r);
             }
+            var palette = new TokenSet();
+            foreach (var st in table.StyleDefs) foreach (var t in st.Palette.All) palette.Add(t);
+            Add(Tokens(root, palette));
             foreach (var m in table.Modes)
             {
                 Add(Tokens(root + ".ts-mode-" + m.Key, table.Shared));
@@ -103,6 +110,15 @@ namespace TileStories.Services
                     Add(Tokens(s, o.Shared));
                     foreach (var m in o.Modes) Add(Tokens(s + ".ts-mode-" + m.Key, m.Tokens));
                     if (o.Type != null) Add(Font(s, o.Type, fontKnown));
+                }
+            foreach (var st in table.StyleDefs)
+                foreach (var m in table.Modes)
+                {
+                    var g = GlassRule.At(table, st.Option, m.Key);
+                    if (g == null) continue;
+                    string sel = root + ".ts-style-" + st.Option + ".ts-mode-" + m.Key;
+                    Add(Glass(sel, g.Css));
+                    Add(Glass(sel + ".ts-sun-bright", g.Bright));
                 }
             var cut = table.Option("motion", "reduced")?.Cut;
             if (cut != null) Add(Tokens(root + ".ts-motion-reduced." + ReduceCutClass, cut));
@@ -206,7 +222,32 @@ namespace TileStories.Services
             foreach (var s in ThemeTable.StateOrder) c.Add("ts-" + s + "-" + (sun == "bright" ? "bright" : "normal"));
             c.Add("ts-text-" + TextStepRule.TextOf(text));
             if (format != null) c.AddRange(format);
+            c.AddRange(MaterialClasses(table, picks != null && picks.TryGetValue("style", out var style) ? style : "", mode));
             if (reduceCut) c.Add(ReduceCutClass);
+            return c;
+        }
+
+        // The families of the material classes: a root drops them all before laying the new style's (a style may carry none)
+        public static readonly string[] MaterialClassPrefixes = { "ts-glass-", "ts-touch-", "ts-frames-" };
+
+        // The classes of the material a style wears (the Lab's themeGlassClasses and themeTouchClasses): Glass's options where the style
+        // draws glass (ts-glass-vol, -cloud, -drift), Balloon's fun touches (ts-touch-tape, -post, -catdot) and its drawn frames
+        // (ts-frames-gen: any outline but W's pieces); none for another material
+        public static List<string> MaterialClasses(ThemeTable table, string style, string mode)
+        {
+            var c = new List<string>();
+            var m = table?.MaterialOf(style);
+            if (m == null) return c;
+            if (m.Glass && GlassRule.Own(table, style, mode) != null)
+            {
+                if (m.Opt("volume") == "on") c.Add("ts-glass-vol");
+                if (m.Opt("cloud") == "on") c.Add("ts-glass-cloud");
+                if (m.Opt("cloud") == "on" && m.Opt("drift") == "on") c.Add("ts-glass-drift");
+            }
+            if (m.Opt("outline") != "" && m.Opt("outline") != "w") c.Add("ts-frames-gen");
+            if (m.Opt("tape") == "on") c.Add("ts-touch-tape");
+            if (m.Opt("post") == "selected") c.Add("ts-touch-post");
+            if (m.Opt("catdot") == "on") c.Add("ts-touch-catdot");
             return c;
         }
 
@@ -246,6 +287,15 @@ namespace TileStories.Services
             if (set == null) return r;
             foreach (var t in set.InOrder())
                 r.Declarations.Add(new SheetDeclaration(t.Name, Uss(t.Value, t.Kind), Css(t.Value, t.Kind), t.Kind, InUss(t)));
+            return r;
+        }
+
+        // The derived glass's rule: the over-the-camera glass and the reading glass at one density
+        private static SheetRule Glass(string selector, string css)
+        {
+            var r = new SheetRule(selector);
+            foreach (var n in new[] { GlassRule.Over, GlassRule.Read })
+                r.Declarations.Add(new SheetDeclaration(n, Uss(css, TokenKind.Colours), Css(css, TokenKind.Colours), TokenKind.Colours, true));
             return r;
         }
 

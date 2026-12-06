@@ -60,9 +60,26 @@ namespace TileStories.Editor
             return Name(knob);
         }
 
+        // The style catalogue (1.1 Themes: the style each Theme wears, the row's field naming the Theme: app.design:themes.<theme>),
+        // first the theme asset's own for that Theme ("", what an empty pick wears: "Glass (the theme's own)")
         [EditorRowOptions("ThemeTable.Styles")]
-        private static IReadOnlyList<EditorIndex.Option> Styles(EditorPartContext ctx, EditorIndex.Row row) =>
-            (Table?.Styles ?? new List<string>()).Select(s => new EditorIndex.Option(s, Name(s))).ToList();
+        private static IReadOnlyList<EditorIndex.Option> Styles(EditorPartContext ctx, EditorIndex.Row row)
+        {
+            var table = Table;
+            if (table == null) return new List<EditorIndex.Option>();
+            string themeKey = (row?.Field ?? "").Split('.').Last();
+            var asset = ThemeController.Load(ThemeController.DefaultThemeKey);
+            string own = asset != null ? asset.Themes.FirstOrDefault(t => t.theme == themeKey).style ?? "" : "";
+            var options = new List<EditorIndex.Option>();
+            if (own != "") options.Add(new EditorIndex.Option("", (table.Style(own)?.Name ?? Name(own)) + " (the theme's own)"));
+            options.AddRange(table.Styles.Select(s => new EditorIndex.Option(s, table.Style(s)?.Name ?? Name(s))));
+            return options;
+        }
+
+        // The Themes a visitor picks (the Theme a visitor starts on)
+        [EditorRowOptions("ThemeTable.Themes")]
+        private static IReadOnlyList<EditorIndex.Option> Themes(EditorPartContext ctx, EditorIndex.Row row) =>
+            (Table?.Themes ?? new List<string>()).Select(s => new EditorIndex.Option(s, Name(s))).ToList();
 
         // The mode a visitor starts on: the theme's modes, then the phone's own
         [EditorRowOptions("ThemeTable.Modes")]
@@ -85,12 +102,18 @@ namespace TileStories.Editor
                 EditorGUILayout.HelpBox("No theme asset: the looks cannot be shown.", MessageType.Info);
                 return;
             }
-            var styles = table.Options("style");
+            var styles = table.StyleDefs;
             if (!ctx.Foldout(row.Id, row.Name + " (" + styles.Count + ")")) return;
+            // - each style: its name, the Themes wearing it, its material, then its own option of every knob
             using (new EditorGUI.IndentLevelScope())
                 foreach (var s in styles)
-                    EditorGUILayout.LabelField(Name(s.Option), string.Join(" . ", ThemeTable.KnobOrder.Where(k => s.Own.ContainsKey(k))
-                        .Select(k => KnobRowName(k) + " " + Name(s.Own[k]))), EditorStyles.wordWrappedMiniLabel);
+                {
+                    var worn = table.Themes.Where(th => table.StyleOf(th) == s.Option).Select(Name).ToList();
+                    string head = s.Name + (worn.Count > 0 ? " (" + string.Join(", ", worn) + ")" : " (no Theme wears it)");
+                    var parts = new List<string> { "Material " + (table.MaterialOf(s.Option)?.Name ?? "-") };
+                    parts.AddRange(ThemeTable.KnobOrder.Where(k => s.Own.ContainsKey(k)).Select(k => KnobRowName(k) + " " + Name(s.Own[k])));
+                    EditorGUILayout.LabelField(head, string.Join(" \u00b7 ", parts), EditorStyles.wordWrappedMiniLabel);
+                }
         }
 
         [EditorRow("app.design-system.looks.formats-the-tablet-layout")]
@@ -224,21 +247,6 @@ namespace TileStories.Editor
                     EditorGUILayout.LabelField(family, variants, EditorStyles.wordWrappedMiniLabel);
                 var node = EditorIndex.Shared.AllNodes().First(n => EditorIndex.AllRows(n.Rows).Contains(row));
                 foreach (var inner in row.Rows) EditorRowDispatch.DrawOne(ctx, EditorIndex.Shared, node, inner);
-            }
-        }
-
-        // ---- 1.2.5 Motion ----
-
-        [EditorRow("app.design-system.motion.enter-and-exit-presets")]
-        private static void DrawPresets(EditorPartContext ctx, EditorIndex.Row row)
-        {
-            string style = ctx.Scope.Style;
-            if (!ctx.Foldout(row.Id, row.Name + " (" + EnterExitPresetRule.Presets.Count + "), as " + Name(style) + " plays them")) return;
-            using (new EditorGUI.IndentLevelScope())
-            {
-                var read = POIEditorToolWindow.TokenReaderFor(style);
-                foreach (var p in EnterExitPresetRule.Presets)
-                    EditorGUILayout.LabelField(p.Name + ": " + POIEditorToolWindow.PresetLine(p, read), EditorStyles.wordWrappedMiniLabel);
             }
         }
     }

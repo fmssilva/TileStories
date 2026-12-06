@@ -8,30 +8,37 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // The Lab to Unity theme parity test: every look's tokens and the sheet.
-    // The Lab -> Unity parity test (M2 step 0 #1, the port of test10g): the shipped ThemeAsset, read as a table, resolves every look
-    // exactly as the Lab does (LabThemeExpected, written by the Lab itself), and writes the Lab's sheet. Lab-only tokens (a shadow's
-    // geometry, the layers) are not the asset's.
+    // The Lab to Unity theme parity test: every look's tokens and the sheet, against theme.json.
+    // The Lab -> Unity parity test (the port of test10g): the shipped ThemeAsset, read as a table, resolves every look exactly as the Lab
+    // does (theme.json's expected looks, written by the Lab itself) and writes the Lab's sheet. Lab-only tokens (a shadow's geometry,
+    // the layers) are not the asset's; Unity's named differences are ThemeTableImport.UnityKeeps (a value) and UnityAdds (a token the Lab
+    // retired that a Unity reader still draws with).
     [Category("Services")]
     public class ThemeParityTests
     {
-        private const string AssetPath = "Assets/Framework/Services/Runtime/Resources/TileStories/Themes/Theme.default.asset";
+        private const string AssetPath = ThemeTableImport.AssetPath;
 
         private static ThemeAsset Theme() => AssetDatabase.LoadAssetAtPath<ThemeAsset>(AssetPath);
 
-        // The Lab's table without its Lab-only tokens (with Unity's kept values: what the asset holds)
-        private static ThemeTable LabWithoutLabOnly(bool unityKeeps = false)
+        private static bool Named(string token, string mode, string value) =>
+            ThemeTableImport.UnityKeeps.Concat(ThemeTableImport.UnityAdds).Any(k => k.token == token && (k.mode == "" || k.mode == "card" || k.mode == mode) &&
+                string.Equals(k.value, value, System.StringComparison.OrdinalIgnoreCase));
+
+        // The Lab's table without its Lab-only tokens, with Unity's named differences when asked (what the asset holds)
+        private static ThemeTable LabWithoutLabOnly(bool unityNamed = false)
         {
-            var lab = LabThemeFixture.Table();
+            var lab = LabThemeJson.Load().Table;
             var t = new ThemeTable(lab.Key, lab.DefaultMode) { Type = lab.Type };
             void Copy(TokenSet from, TokenSet to, string mode = null)
             {
                 foreach (var d in from.All)
                 {
                     if (d.LabOnly) continue;
-                    var keep = ThemeTableImport.UnityKeeps.FirstOrDefault(k => unityKeeps && k.token == d.Name && mode != null && k.mode == mode);
+                    var keep = ThemeTableImport.UnityKeeps.FirstOrDefault(k => unityNamed && k.token == d.Name && mode != null && k.mode == mode);
                     to.Add(keep.token != null ? new TokenDef(d.Name, d.Kind, keep.value, d.State) : d);
                 }
+                if (unityNamed && mode != null)
+                    foreach (var add in ThemeTableImport.UnityAdds.Where(a => a.mode == mode)) to.Add(new TokenDef(add.token, TokenKind.Colours, add.value));
             }
             Copy(lab.Shared, t.Shared, "");
             Copy(lab.Card, t.Card, "card");
@@ -43,8 +50,18 @@ namespace TileStories.Editor.Tests
                 Copy(o.Shared, c.Shared);
                 foreach (var m in o.Modes) Copy(m.Tokens, c.ModeSet(m.Key));
                 if (o.Cut != null) Copy(o.Cut, c.Cut = new TokenSet());
-                foreach (var kv in o.Own) c.Own[kv.Key] = kv.Value;
             }
+            foreach (var st in lab.StyleDefs)
+            {
+                var c = new StyleDef(st.Option, st.Name, st.Base, st.Material, st.State) { Type = st.Type };
+                t.StyleDefs.Add(c);
+                Copy(st.Palette, c.Palette);
+                Copy(st.Shared, c.Shared);
+                foreach (var m in st.Modes) Copy(m.Tokens, c.ModeSet(m.Key));
+                foreach (var kv in st.Own) c.Own[kv.Key] = kv.Value;
+            }
+            t.ThemeStyles.AddRange(lab.ThemeStyles);
+            t.Materials.AddRange(lab.Materials);
             return t;
         }
 
@@ -55,31 +72,47 @@ namespace TileStories.Editor.Tests
             var table = Theme().ToTable();
             var lab = LabWithoutLabOnly();
             var differ = new List<string>();
-            int labOnly = 0, kept = 0;
-            int matched = 0;
-            foreach (var look in LabThemeExpected.Looks)
+            int labOnly = 0, kept = 0, matched = 0;
+            foreach (var look in LabThemeJson.Load().Looks)
             {
-                var picks = ThemeTableRuleTests.Picks(look[2]);
-                string text = picks.TryGetValue("text", out var t) ? t : TextStepRule.Medium;
-                var mine = ThemeTableRule.Resolve(table, look[1], picks, text);
-                var held = ThemeTableRule.Resolve(lab, look[1], picks, text);
-                foreach (var line in look.Skip(3))
+                string text = look.Picks.TryGetValue("text", out var t) ? t : TextStepRule.Medium;
+                var mine = ThemeTableRule.Resolve(table, look.Mode, look.Picks, text);
+                var held = ThemeTableRule.Resolve(lab, look.Mode, look.Picks, text);
+                foreach (var kv in look.Values)
                 {
-                    int eq = line.IndexOf('=');
-                    string name = line.Substring(0, eq), want = line.Substring(eq + 1);
+                    string name = kv.Key, want = kv.Value;
                     // - a value only a Lab-only token gives (a shadow's geometry, a layer) is not the asset's to hold
                     if (!string.Equals(held[name], want, System.StringComparison.OrdinalIgnoreCase)) { labOnly++; continue; }
                     string got = mine[name];
-                    if (ThemeTableImport.UnityKeeps.Any(k => k.token == name && (k.mode == "" || k.mode == "card" || k.mode == look[1]) &&
-                        string.Equals(k.value, got, System.StringComparison.OrdinalIgnoreCase))) { kept++; continue; }
+                    if (Named(name, look.Mode, got)) { kept++; continue; }
                     if (got != null && string.Equals(got, want, System.StringComparison.OrdinalIgnoreCase)) matched++;
-                    else differ.Add(look[0] + " " + name + ": Lab " + want + ", Unity " + (got ?? "(missing)"));
+                    else differ.Add(look.Name + " " + name + ": Lab " + want + ", Unity " + (got ?? "(missing)"));
                 }
             }
-            Assert.Greater(matched, 6 * 300, "precondition: six looks of 300+ tokens each were compared");
+            Assert.Greater(matched, 6 * 400, "precondition: six looks of 400+ tokens each were compared");
             Assert.Less(labOnly, 6 * 15, "precondition: only the Lab-only values are left out");
             TestContext.WriteLine("[Parity] " + matched + " values match, " + differ.Count + " differ, " + kept + " Unity keeps, " + labOnly + " Lab-only (6 looks)");
             Assert.IsEmpty(differ, differ.Count + " differ (" + matched + " match):\n" + string.Join("\n", differ.Take(40)));
+        }
+
+        // The asset holds the Lab's catalogue, Themes and materials as the Lab does
+        [Test]
+        public void TheCatalogue_TheThemes_TheMaterials_AsTheLabHoldsThem()
+        {
+            var mine = Theme().ToTable();
+            var lab = LabThemeJson.Load().Table;
+            CollectionAssert.AreEqual(lab.Styles, mine.Styles, "the style catalogue");
+            CollectionAssert.AreEqual(lab.ThemeStyles, mine.ThemeStyles, "each Theme's style");
+            CollectionAssert.AreEqual(lab.Materials.Select(m => m.Key + ":" + string.Join(",", m.Options.Select(o => o.Key + "=" + o.Value))),
+                mine.Materials.Select(m => m.Key + ":" + string.Join(",", m.Options.Select(o => o.Key + "=" + o.Value))), "the materials and their options");
+            foreach (var s in lab.StyleDefs)
+            {
+                var m = mine.Style(s.Option);
+                CollectionAssert.IsSubsetOf(s.Own.ToList(), m.Own.ToList(), s.Option + ": its own picks (data other domains declare may follow)");
+                Assert.AreEqual(s.Material, m.Material, s.Option + ": its material");
+            }
+            CollectionAssert.IsEmpty(mine.Knobs.Where(o => o.Knob == "style" || o.Knob == "glass" || o.Knob == "cards").Select(o => o.Knob + "-" + o.Option),
+                "no style knob option (the catalogue holds the styles), no Glass, no Block cards (V7a)");
         }
 
         // The card-level metrics have one home, the theme: CardTokens.uss no longer declares any of them
@@ -106,7 +139,7 @@ namespace TileStories.Editor.Tests
             List<(string sel, List<string> decls)> Uss(ThemeTable t) => GeneratedSheetSpec.Rules(t).Where(r => !r.Selector.Contains(GeneratedSheetSpec.FormatClassPrefix))
                 .Select(r => (r.Selector, r.Declarations.Where(d => d.InUss).Select(d => d.Name + ":" + d.Uss.ToLowerInvariant()).ToList()))
                 .Where(r => r.Item2.Count > 0).ToList();
-            var want = Uss(LabWithoutLabOnly(unityKeeps: true));
+            var want = Uss(LabWithoutLabOnly(unityNamed: true));
             var got = Uss(Theme().ToTable());
             Assert.Greater(want.Count, 40, "precondition: the Lab's sheet");
             CollectionAssert.AreEqual(want.Select(r => r.sel), got.Select(r => r.sel), "the rules, in the Lab's order");

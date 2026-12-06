@@ -1,4 +1,4 @@
-// Throwaway: runs the Lab's own world container functions (src/world/world.js: D.wall.world, worldSizePx, worldTurn, worldGivesWay,
+// Throwaway: runs the Lab's own world container functions (src/world/world.js: WORLD_DEF, D.wall.world, worldClassOf, worldSizePx, worldTurn, worldGivesWay,
 // worldGivesWayTo, worldBand, worldDistance; src/world/wall-panel.js: wpSpotSolve, wpNear, wpReachPx, wpLineWidth; src/world/labels.js:
 // lbHit; read only) in a Node sandbox on fixed scenes, and writes what they answer as Tests/EditMode/LabWorldExpected.cs, so the kit's
 // World rules are checked against the Lab itself (WC-W0). The DOM, the camera and the obstacles are the scene's (stubs: a flat frame of
@@ -10,14 +10,21 @@ const world = rd('world/world.js'), panel = rd('world/wall-panel.js'), labels = 
 const pick = (src, re, what) => { const m = re.exec(src); if (!m) throw new Error('not found: ' + what); return m[0]; };
 const code = [
   pick(labels, /function lbHit\(a,b,g\)\{[^\n]*\}/, 'lbHit'),
-  pick(world, /D\.wall\.world=\{[\s\S]*?patch:\{[^\n]*\}\};/, 'D.wall.world'),
+  pick(world, /var WORLD_DEF=\{[\s\S]*?patch:\{[^\n]*\}\};/, 'WORLD_DEF'),
+  pick(world, /var WORLD_RULES_DEF=[^\n]*/, 'WORLD_RULES_DEF'),
+  pick(world, /D\.wall\.world=\{[^\n]*/, 'D.wall.world'),
+  pick(world, /function worldCell\([^\n]*/, 'worldCell'),
+  pick(world, /var WORLD_CLIENTS=\[[\s\S]*?\}\];/, 'WORLD_CLIENTS'),
+  pick(world, /function worldClient\([^\n]*/, 'worldClient'),
+  pick(world, /function worldClassOf\(key,bare\)\{[\s\S]*?line_cm\}\}/, 'worldClassOf'),
+  pick(world, /function worldClamp\([\s\S]*?return px\}/, 'worldClamp'),
   pick(world, /var WORLD_CLASSES=\[[\s\S]*?\}\];/, 'WORLD_CLASSES'),
   pick(world, /var WORLD_LADDER=[^\n]*/, 'WORLD_LADDER'),
   pick(world, /function worldGivesWay\(a,b\)\{[^\n]*\}/, 'worldGivesWay'),
   pick(world, /function worldGivesWayTo\(a\)\{[\s\S]*?\.join\(", "\)\}/, 'worldGivesWayTo'),
   pick(world, /var WORLD_FOV_DEG=\d+;/, 'WORLD_FOV_DEG'),
   pick(world, /function worldSizeFrac\([^\n]*/, 'worldSizeFrac'),
-  pick(world, /function worldSizePx\([\s\S]*?return px\}/, 'worldSizePx'),
+  pick(world, /function worldSizePx\([^\n]*/, 'worldSizePx'),
   pick(world, /function worldTurn\([^\n]*/, 'worldTurn'),
   pick(world, /function worldDistance\(\)\{[^\n]*/, 'worldDistance'),
   pick(world, /var WORLD_CONTROLS=[^\n]*/, 'WORLD_CONTROLS'),
@@ -27,7 +34,7 @@ const code = [
   pick(panel, /var WP_SIDES=[^\n]*/, 'WP_SIDES'),
   pick(panel, /function wpNear\([^\n]*/, 'wpNear'),
   pick(panel, /function wpSpotSolve\([\s\S]*?return best\?Object\.assign\(best,\{A:A\}\):null\}/, 'wpSpotSolve'),
-  pick(panel, /function wpReachPx\(\)\{[^\n]*/, 'wpReachPx'),
+  pick(panel, /function wpReachPx\(c\)\{[^\n]*/, 'wpReachPx'),
   pick(panel, /function wpLineWidth\(\)\{[^\n]*/, 'wpLineWidth'),
 ].join('\n');
 
@@ -40,7 +47,8 @@ const ctx = { Math, Object, Array, performance: { now: () => (clock += 100) }, L
     querySelector(sel) { const r = sel === '.mainc .mn-bar' ? this.bar : this.rows[sel]; return r ? el(r) : null; },
     querySelectorAll() { return this.ctrl.map(el); } },
   phRect: e => e.r, themeVar: n => ({ '--ts-space-2': '8', '--ts-space-4': '16' }[n] || ''), camGeom: () => ({ ox: 0, oy: 0, dw: W, dh: H }),
-  camFlat: () => true, camProject: (x, y) => ({ x: x * 0.9 + 20, y: y * 0.9 + 30, behind: y > 720 }), modelWallCm: () => 1, wpObstacles: () => [] };
+  camFlat: () => true, camProject: (x, y) => ({ x: x * 0.9 + 20, y: y * 0.9 + 30, behind: y > 720 }), modelWallCm: () => 1, wpObstacles: () => [],
+  getPath: p => p.split('.').slice(1).reduce((o, k) => (o == null ? undefined : o[k]), ctx.D) };
 vm.createContext(ctx);
 vm.runInContext(code, ctx);
 
@@ -51,11 +59,11 @@ const arr = r => 'new double[] { ' + r.join(', ') + ' }';
 const L = [];
 const out = (...a) => L.push(...a);
 
-// ----- 1 · the class table (D.wall.world) -----
+// ----- 1 · the class table (WORLD_DEF under the container's empty rules: worldClassOf by class) -----
 const rows = ['panel', 'azu', 'marker', 'label', 'line', 'patch'].map(k => {
-  const w = ctx.D.wall.world[k], z = w.size || {};
-  return `            new ClassRow { Key = ${q(k)}, Turn = ${q(w.turn.mode)}, Cap = ${n(w.turn.cap)}, Cm = ${n(z.cm)}, Min = ${n(z.min)}, MinUnit = ${q(z.min_u)}, ` +
-    `Max = ${n(z.max)}, MaxUnit = ${q(z.max_u)}, Hide = ${q(w.hide)}, LineCm = ${n(w.line_cm)} },`;
+  const w = ctx.worldClassOf(k), z = w.size || {};
+  return `            new ClassRow { Key = ${q(k)}, Turn = ${q(w.turn.mode)}, Cap = ${n(w.turn.mode === 'cap' ? w.turn.cap : null)}, Cm = ${n(z.cm)}, Min = ${n(z.min)}, MinUnit = ${q(z.min_u)}, ` +
+    `Max = ${n(z.max)}, MaxUnit = ${q(z.max_u)}, Hide = ${q(w.hide)}, LineCm = ${n(k === 'panel' ? w.line_cm : null)} },`;
 });
 const names = ctx.WORLD_CLASSES.map(c => `            new[] { ${q(c.key)}, ${q(c.name)}, ${q(c.who)} },`);
 
@@ -65,17 +73,17 @@ const dists = [0.05, 0.3, 0.8, 1, 1.2, 1.5, 2, 2.4, 4, 10], widths = [390, 834];
 ['panel', 'azu', 'marker', 'label', 'line', 'patch'].forEach(k => widths.forEach(Wd => dists.forEach(d =>
   sizes.push([k, null, d, Wd, ctx.worldSizePx(k, d, Wd)]))));
 [3, 8, 20].forEach(cm => {
-  const keep = ctx.D.wall.world.marker.size.cm; ctx.D.wall.world.marker.size.cm = cm;
+  const keep = ctx.WORLD_DEF.marker.size.cm; ctx.WORLD_DEF.marker.size.cm = cm;
   widths.forEach(Wd => [0.5, 1, 2, 5].forEach(d => sizes.push(['marker', cm, d, Wd, ctx.worldSizePx('marker', d, Wd)])));
-  ctx.D.wall.world.marker.size.cm = keep;
+  ctx.WORLD_DEF.marker.size.cm = keep;
 });
 
 // ----- 3 · turns -----
 const turns = [];
 ['panel', 'azu', 'marker', 'label', 'line', 'patch'].forEach(k => [-90, -60, -45, -30, 0, 15, 20, 30, 45, 60, 90].forEach(y => turns.push([k, y, ctx.worldTurn(y, k)])));
-const cap0 = ctx.D.wall.world.panel.turn.cap;
-[0, 20, 45, 90].forEach(c => { ctx.D.wall.world.panel.turn.cap = c; [-60, 0, 20, 45, 60].forEach(y => turns.push(['panel@' + c, y, ctx.worldTurn(y, 'panel')])); });
-ctx.D.wall.world.panel.turn.cap = cap0;
+const cap0 = ctx.D.wall.world.turn.cap;
+[0, 20, 45, 90].forEach(c => { ctx.D.wall.world.turn.cap = c; [-60, 0, 20, 45, 60].forEach(y => turns.push(['panel@' + c, y, ctx.worldTurn(y, 'panel')])); });
+ctx.D.wall.world.turn.cap = cap0;
 
 // ----- 4 · the band: the screen, its top rows, its bar, its open controls -----
 const bar = (w, h, y) => ({ l: 0, t: y, w, h });
@@ -173,12 +181,12 @@ const spots = SPOTS.map(([name, bn, a, o, obs, w, h, look, maxPx, prev, proj, oc
 ctx.camFlat = () => true;
 const scales = [];
 [[1, 390, 390, 60], [0.5, 390, 390, 60], [1, 390, 390, 20], [2, 800, 390, 30], [1.6, 600, 800, 45], [1, 390, 390, 0]].forEach(([upc, dw, pw, line]) => {
-  ctx.camGeom = () => ({ ox: 0, oy: 0, dw, dh: H }); ctx.D.wall.plane.w = pw; ctx.modelWallCm = () => upc; ctx.D.wall.world.panel.line_cm = line;
+  ctx.camGeom = () => ({ ox: 0, oy: 0, dw, dh: H }); ctx.D.wall.plane.w = pw; ctx.modelWallCm = () => upc; ctx.D.card = { onWall: { world: { line_cm: line } } };
   const pxcm = upc * dw / pw;
   scales.push(`            new ScaleCase { Kind = "reach", UnitsPerCm = ${n(upc)}, FrameW = ${dw}, PlaneW = ${pw}, LineCm = ${n(line)}, PxPerCm = ${n(pxcm)}, Reach = ${n(ctx.wpReachPx())}, ` +
     `Distance = ${n(ctx.worldDistance())}, DistanceW = ${n(ctx.ph.offsetWidth)} },`);
   [[0.4, 1], [0.4, 3], [2, 1], [0.1, 1.5], [10, 1]].forEach(([cm, mn]) => {
-    ctx.D.wall.world.line.size.cm = cm; ctx.D.wall.world.line.size.min = mn;
+    ctx.WORLD_DEF.line.size.cm = cm; ctx.WORLD_DEF.line.size.min = mn;
     scales.push(`            new ScaleCase { Kind = "width", UnitsPerCm = ${n(upc)}, FrameW = ${dw}, PlaneW = ${pw}, LineCm = ${n(cm)}, Min = ${n(mn)}, PxPerCm = ${n(pxcm)}, Width = ${n(ctx.wpLineWidth())} },`);
   });
 });

@@ -320,14 +320,14 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("note", OnTapComposeRule.RecipeOf(s, styles, "premium", "light", "note", "signpost"), "a place's own pick wins over its level's");
             Assert.AreEqual("signpost", OnTapComposeRule.RecipeOf(s, styles, "premium", "light", "", "signpost"), "\"\" = its level's");
             Assert.AreEqual("fan", OnTapComposeRule.RecipeOf(s, styles, "premium", "light", "nosuch", ""), "an unknown pick is passed over");
-            s.recipe.Add(new ScopeCell("style:premium|mode:light", "signpost"));
+            s.recipe.Add(new ScopeCell("theme:premium|mode:light", "signpost"));
             var plan = OnTapComposeRule.PlanFor(s, styles, "premium", "light", "", new TapEnv(390, true));
             Assert.AreEqual(("signpost", "signpost", "post"), (plan.Recipe, plan[OnTapComposeRule.Body], plan[OnTapComposeRule.Line]), "test15n [recipes]: one pick sets every part");
             Assert.AreEqual("fan", OnTapComposeRule.RecipeOf(s, styles, "premium", "dark"), "a cell per Style x Mode");
             Assert.AreEqual("bubble", OnTapComposeRule.PlanFor(s, styles, "premium", "light", "", new TapEnv(390, true), "bubble").Recipe, "PlanFor takes the place's pick");
 
-            s.compose.Add(new TapComposeCells { part = "place", cells = { new ScopeCell("style:premium|mode:dark", "arc") } });
-            s.compose.Add(new TapComposeCells { part = "marker", cells = { new ScopeCell("style:premium|mode:dark", "hide") } });
+            s.compose.Add(new TapComposeCells { part = "place", cells = { new ScopeCell("theme:premium|mode:dark", "arc") } });
+            s.compose.Add(new TapComposeCells { part = "marker", cells = { new ScopeCell("theme:premium|mode:dark", "hide") } });
             var over = OnTapComposeRule.OverridesOf(s, styles, "premium", "dark");
             CollectionAssert.AreEquivalent(new Dictionary<string, string> { ["place"] = "arc", ["marker"] = "hide" }, over, "the overridden rows (their dots)");
             var hd = OnTapComposeRule.PlanFor(s, styles, "premium", "dark", "", new TapEnv(390, true), "plaque");
@@ -338,7 +338,7 @@ namespace TileStories.Editor.Tests
 
             s.compose[1].cells[0].value = OnTapComposeRule.FromRecipe;
             Assert.IsFalse(OnTapComposeRule.OverridesOf(s, styles, "premium", "dark").ContainsKey("marker"), "Back to the recipe clears it");
-            s.compose.Add(new TapComposeCells { part = "look", cells = { new ScopeCell("style:premium|mode:dark", "glass") } });
+            s.compose.Add(new TapComposeCells { part = "look", cells = { new ScopeCell("theme:premium|mode:dark", "glass") } });
             Assert.AreEqual("Button look: no option glass: using the recipe's Pill + glass discs",
                 OnTapComposeRule.PlanFor(s, styles, "premium", "dark", "", new TapEnv(390, true), "plaque").Warnings.First().Text, "an unknown cell is named, never silent");
 

@@ -142,7 +142,7 @@ namespace TileStories.Tests
             foreach (string style in new[] { "premium", "playful" })
                 foreach (string mode in new[] { "light", "dark" })
                 {
-                    ThemeController.SetStyle(style);
+                    ThemeController.SetTheme(style);
                     ThemeController.SetMode(mode);
                     foreach (string look in TsNotice.Looks)
                     {

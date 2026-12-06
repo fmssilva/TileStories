@@ -35,15 +35,14 @@ namespace TileStories.Tests
             public override string ToString() => $"{Name} {Value:0.00} (needs {Bar:0.#})";
         }
 
-        // Every pair of `mode` (with `accent`'s values laid over it, or none), named "<mode>[/<accent>]: <fg> on <bg> <kind>"
+        // Every pair of `mode` (with `accent`'s values laid over it, or none), named "<mode>[/<accent>]: <fg> on <bg> <kind>". Read through
+        // the theme's resolver, as the app reads it: a colour that is a role (a palette colour, --ts-pal-*) counts with its target's value
         public static List<Pair> Measure(ThemeAsset theme, string mode, ThemeKnobOption accent = null)
         {
-            var colours = new Dictionary<string, Color>();
-            foreach (var t in theme.Mode(mode).tokens.colours) colours[t.name] = t.value;
-            var over = accent?.modes.Find(m => m.key == mode);
-            if (over != null) foreach (var t in over.tokens.colours) colours[t.name] = t.value;
+            var look = theme.ResolverFor(mode, accent != null ? new[] { accent.knob + "-" + accent.option } : null);
             string tag = mode + (accent != null ? "/" + accent.option : "") + ": ";
-            Color C(string name) { Assert.IsTrue(colours.ContainsKey(name), tag + "the theme defines " + name); return colours[name]; }
+            Assert.IsNotNull(look, tag + "the theme has the mode");
+            Color C(string name) { Assert.IsTrue(look.TryColour(name, out var c), tag + "the theme defines " + name); return c; }
 
             var pairs = new List<Pair>();
             foreach (string ink in TextRoles)
@@ -179,6 +178,7 @@ namespace TileStories.Tests
             Assert.GreaterOrEqual(at, 0, "precondition: the set holds " + name);
             var token = colours[at];
             token.value = value;
+            token.role = null;
             colours[at] = token;
         }
     }
