@@ -24,6 +24,8 @@
 /* while it shows, the guide's dock gives it the slot (one Mini: the dock is not drawn, guide/dock.js); the tour's figure, which follows the
    card's blocks, steps out with them: Azu at his home on the wall is the one Azu (round V1d) */
 .ph.card-min .gbtn-wrap.intour,.ph.card-min .gtele,.ph.card-min .gdbub,.ph.card-min .gd-morph,.ph.card-min .mascot{display:none}
+/* round V7h0: the Mini on the wall carries the caption: the tour's strip steps out there too (the tour's figure stays: it is the one Azu on the wall) */
+.ph.mini-wall .gtele{display:none}
 /* the Mini in the bar's place: the AI button steps out with the bar (Azu stays at his home above it) */
 .ph.mini-bar .gbtn-wrap.onwall{display:none}
 /* the card's sheet itself stays out of view while it is the Mini (its header's row reached the screen's foot) */

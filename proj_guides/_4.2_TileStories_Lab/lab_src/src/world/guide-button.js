@@ -196,26 +196,27 @@ rowDemos({"D.guide.gbtn":{past:true,ring:".gbtn-wrap"},"D.guide.gbIcon":{past:tr
   "D.guide.gbFold":{past:true,act:function(){G.gb.folded=false;G.gb.shown=0;fabLayer()},ring:".gbtn|.gbtn-wrap"}});
 
 /* ----- round V1b (the developer: "Azu often blocks the screen"): the visitor moves Azu. A drag of the mascot beside the ✦ on the wall (8 px
-   or more; a tap stays a tap) carries him under the finger; let go, he snaps to the nearer side's edge, leaning in from it (three
-   quarters in view, mascot/placement.js's edge lean), at the height he was let go, kept between the top row and the action bar, and
+   or more; a tap stays a tap) carries him under the finger; let go, he snaps to the nearer side's edge (his whole figure a
+   space-2 inside it, round V7h0), at the height he was let go, kept between the top row and the action bar, and
    stays there (P.prefs.azuHome {side, y: a share of the screen's height}; Forget clears it). The visible twin: Settings › The guide ›
    Azu's place (Beside the ✦, Left edge, Right edge). Guide › 7.1 › The visitor may move Azu (On by default). A tip or a tour moves him
    from there as before; Reduce Motion: no spring. Unity: AzuDragRule (UITK PointerDown/Move/Up with CapturePointer, a critically damped
    spring in a scheduled update: Native), VisitorProfile's azu_home */
 D.guide.azuDrag=true;
 /* round V1d (the developer): his default home is the bottom left, floating above the bar (it was the right edge); never a slot in the bar */
-var AZ_DRAG={slop:8,inView:0.75,home:{side:"left",y:0.9}};
+var AZ_DRAG={slop:8,home:{side:"left",y:0.9}};
 /* his place now (round V1c: never inside the AI button's group): the visitor's {side, y}, else his default edge; {side:"btn"}: he rests in
    the AI button (azIn) */
 function azHome(){var h=D.guide.azuDrag&&P.prefs.azuHome||null;return h&&h.side!=="btn"?h:AZ_DRAG.home}
 function azIn(){var h=P.prefs.azuHome||(D.app.main.azuStart==="btn"?{side:"btn"}:null);return!!(h&&h.side==="btn"&&gbOn()&&gbAzu()&&ui.view==="main"&&(ui.stop==="closed"||ui.stop==="peek"))}
-/* the free place's box for a home: the edge lean at its height, inside the band between the top row and the bar */
+/* the free place's box for a home: at its side's edge, at its height, inside the band between the top row and the bar */
 function azHomeBox(h,w,hh){var W=ph.offsetWidth,H=ph.offsetHeight,t=parseFloat(themeVar("--ts-touch-target"))||44,lo=t*2.5,hi=H-hh-(parseFloat(themeVar("--ts-navbar-height"))||64)-t;
   /* round V1c: a rail at that side (a phone held sideways): he leans in from the rail's edge, never over it; with no bar under him he may go lower */
   var bar=ph.querySelector(".mn-bar .ts-navbar"),bb=bar&&bar.getClientRects().length?phRect(bar):null,rail=bb&&bb.h>bb.w,m=parseFloat(themeVar("--ts-space-2"))||8;if(rail)hi=H-hh-t;
   /* round V1d: the lean starts at the safe inset (a landscape phone's cut-out side), never under it */
   var sl=parseFloat(themeVar("--ts-safe-left"))||0,sr=parseFloat(themeVar("--ts-safe-right"))||0;
-  var x=h.side==="left"?(rail&&bb.l<W/2?bb.l+bb.w+m:sl-(1-AZ_DRAG.inView)*w):(rail&&bb.l>W/2?bb.l-m-w:W-sr-AZ_DRAG.inView*w);
+  /* round V7h0 (decided: the whole figure, floating above the bar): his box a space-2 inside the safe edge, never leaning past it */
+  var x=h.side==="left"?(rail&&bb.l<W/2?bb.l+bb.w+m:sl+m):(rail&&bb.l>W/2?bb.l-m-w:W-sr-m-w);
   /* round V1d: a bottom sheet under him (the Mini: world/world.js WORLD_CONTROLS) lifts him above it; gone, he is back at his height */
   var sh=null;worldControls().forEach(function(b){if(b.l<x+w&&b.l+b.w>x&&b.t+b.h>H*0.6&&(sh===null||b.t<sh))sh=b.t});if(sh!==null)hi=Math.min(hi,sh-hh-m);
   return{x:x,y:Math.max(lo,Math.min(hi,h.y*H))}}
@@ -223,7 +224,10 @@ function azHomeBox(h,w,hh){var W=ph.offsetWidth,H=ph.offsetHeight,t=parseFloat(t
 function azHomePlace(){var az=ph.querySelector(".gbtn-wrap.onwall .azfab, .azfab.az-free"),h=azHome();if(!az||!gbOn())return;
   if(!az.classList.contains("az-free")){az.classList.add("az-free");ph.appendChild(az)}var b=azHomeBox(h,az.offsetWidth,az.offsetHeight);
   /* round V1d: never over a place's marker: he rises in 8 px steps (up to three touch targets); still over one, a tap passes through him */
-  var w=az.offsetWidth,hh=az.offsetHeight,under=function(y){return worldOn()&&ui.stop==="closed"?worldPlacesUnder({l:b.x,t:y,w:w,h:hh},4,true).length:0},y=b.y,top=Math.max(0,b.y-3*(parseFloat(themeVar("--ts-touch-target"))||44));
+  /* round V7h0: the open panel (the card on the wall, On tap) and its line come first on the ladder: he rises off them too */
+  var pb=typeof wpOpenBox==="function"?wpOpenBox():null,ln=pb&&typeof wpOpenLine==="function"?wpOpenLine():null,
+    onPanel=function(y){var a={l:b.x,t:y,w:w,h:hh};return!!pb&&(a.l<pb.l+pb.w&&a.l+a.w>pb.l&&a.t<pb.t+pb.h&&a.t+a.h>pb.t||!!ln&&wpSegHits(ln,a,2))};
+  var w=az.offsetWidth,hh=az.offsetHeight,under=function(y){return(worldOn()&&ui.stop==="closed"?worldPlacesUnder({l:b.x,t:y,w:w,h:hh},4,true).length:0)+(onPanel(y)?1:0)},y=b.y,top=Math.max(0,b.y-3*(parseFloat(themeVar("--ts-touch-target"))||44));
   while(under(y)&&y-8>=top)y-=8;if(under(y))y=b.y;
   az.style.left=Math.round(b.x)+"px";az.style.top=Math.round(y)+"px";az.classList.toggle("az-left",h.side==="left");az.classList.toggle("gb-through",!!under(y))}
 /* round V1c (the bar rechecked with the AI button alone): on the wall the AI button stands on its own slot's centre, whatever the bar's
@@ -234,6 +238,8 @@ function gbSlotAlign(){var w=ph.querySelector(".gbtn-wrap.onwall:not(.intour)"),
   if(bar.width>=bar.height)w.style.marginLeft=Math.round((c.left+c.width/2-a.left-a.width/2)/q)+"px";else w.style.marginTop=Math.round((c.top+c.height/2-a.top-a.height/2)/q)+"px"}
 on("fabLayer.after",gbSlotAlign);
 on("fabLayer.after",azHomePlace);on("miniPaint.after",azHomePlace);
+/* round V7h0: the card on the wall is drawn after the bar (renderPhone.after): his place again once it stands, so he rises off it and its line */
+on("renderPhone.after",function(){if(typeof cwOn==="function"&&cwOn())setTimeout(azHomePlace,0)});on("cw.shown",function(){setTimeout(azHomePlace,0)});on("wp.moved",function(){setTimeout(azHomePlace,0)});
 /* round V1c: the AI panel opened by the mascot is placed once he stands at his home (after the draw that takes him out of the group) */
 /* round V7f1: the panel opened by Azu grows out of him once he stands at his home (its place is the same: gbPanelPlace) */
 on("fabLayer.after",function(){var gm=ph.querySelector(".gbmenu");if(gm&&G.gb.from==="azu")gbGrowFrom(gm)});

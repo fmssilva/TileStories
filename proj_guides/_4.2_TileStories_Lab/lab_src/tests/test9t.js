@@ -25,6 +25,9 @@
 //   one, at most 6 words before the content, none of round 16's generic links, never twice in a row, EN and PT; the Editor's list shows each
 //   link with its source.
 // [short] under 2 minutes "a short tour" (the teaser, the hero's button, the invitation, the Editor), from 2 up the minutes, EN and PT.
+// [one length] (V7h0) one tour length in every language, from one source: the wall's first language's recorded timing; with the
+//   Portuguese lines made three times as long, the PT teaser and tourMinutes still say the English number. MUTATE=1: the wall's first
+//   language read as the last (the length from Portuguese) turns it red.
 // [hero words] the hero's words (its eyebrow, title, line) clear of the panel, the bubble and Azu at the teaser at Mini (G15.hero, round
 //   15's family), the four tours and the written tour's g0; the hero's Start button hidden while a tour plays, back after it.
 // [crop] each new point's hero, a crop of the wall painting around its own point (the wall's file, its size and offset by the test's own
@@ -98,7 +101,7 @@ const url = labUrl('#probe');
   await p.click('[data-fo="s7auto"] [data-set="@D.tour.tours.painting.src"][data-v="card"]'); await W(400);
   const DATA = `(function(){var st=D.tour.guideSteps,lang=langNow().lang;return JSON.stringify({src:atSrc(),min:tourMinutes(),name:wordIn(D.poi.hero.title,"en"),namePt:wordIn(D.poi.hero.title,"pt"),hero:(scr.querySelector(".hero .gstart")||{}).textContent,
     card:D.poi.card.map(function(b){return{id:b.id,kind:b.kind}}),said:Object.keys(atSteps(null,true).said||{}),rules:D.guide.atRule,cap:D.guide.atCap,tcap:D.guide.atTeaserCap,
-    steps:st.map(function(s){return{id:s.id,act:s.act,ref:s.ref,view:s.view,wait:s.wait||"",en:wordFor(s.text,"en"),pt:wordFor(s.text,"pt"),link:s.at&&s.at.link||"",block:s.at&&s.at.block||null,kind:s.at&&s.at.kind||null}}),icap:+D.guide.atIntroCap,appSecs:{en:atSecs(st.map(function(s){return wordFor(s.text,"en")}),typeof guideSpeed==="function"?guideSpeed():1,"en"),pt:atSecs(st.map(function(s){return wordFor(s.text,"pt")}),typeof guideSpeed==="function"?guideSpeed():1,"pt")},
+    steps:st.map(function(s){return{id:s.id,act:s.act,ref:s.ref,view:s.view,wait:s.wait||"",en:wordFor(s.text,"en"),pt:wordFor(s.text,"pt"),link:s.at&&s.at.link||"",block:s.at&&s.at.block||null,kind:s.at&&s.at.kind||null}}),icap:+D.guide.atIntroCap,first:langCodes()[0],appSecs:{en:atSecs(st.map(function(s){return wordFor(s.text,"en")}),typeof guideSpeed==="function"?guideSpeed():1,"en"),pt:atSecs(st.map(function(s){return wordFor(s.text,"pt")}),typeof guideSpeed==="function"?guideSpeed():1,"pt")},
     other:(D.guide.atIntro.other||[]).map(function(k){return wordIn(D.words.tx[k],"en")}),
     page:langCodes().map(function(l){var g=atSteps(null,true),x=g.map(function(s){return Object.assign({},s,{text:s.text[l]})});x.said=g.said;return atCheck(x,l,Object.assign(atOpts(null,l),{rules:D.guide.atRule})).filter(function(c){return!c.ok}).map(function(c){return l+":"+c.rule})})})})()`;
   const d = JSON.parse(await R(DATA));
@@ -107,7 +110,7 @@ const url = labUrl('#probe');
     const out = {};
     for (const l of ['en', 'pt']) {
       const st = d.steps, t0 = st[0] || {}, tx = t0[l] || '';
-      const secs = d.appSecs[l] /* V7g1: the app's recorded timing (lineSecs in the text's own language) is the truth; 170 a minute only where a line has no recording */,
+      const secs = d.appSecs[d.first] /* V7h0: one length in every language, from the wall's first language's recorded timing (lineSecs in its own language); 170 a minute only where a line has no recording */,
         /* the app counts the minutes before the intro lines are joined to the steps (about a few seconds fewer than the final texts): its number stands while it is within 1.3 min of the final sum */
         mins = Math.abs(secs / 60 - d.min) < 1.3 ? d.min : Math.max(1, Math.ceil(secs / 60 - .15));
       const name = l === 'en' ? d.name : d.namePt || '';
@@ -372,9 +375,9 @@ const url = labUrl('#probe');
   tsec('facts and links');
 
   // ---------- 8. [short] under 2 minutes "a short tour", from 2 up the minutes: the teaser, the hero's button, the invitation, the Editor ----------
-  // the app's recorded timing is the truth (V7g1): each line by lineSecs in ITS OWN language (the visitor's language never changes a tour's length), the 170 a minute only where no recording
+  // the app's recorded timing is the truth: each line by lineSecs in its own language, the 170 a minute only where no recording; one length in every language, the wall's first language's (V7h0)
   const appMins = JSON.parse(await R('(function(){var o={};' + JSON.stringify(['painting', 'torreao', 'square', 'river']) + '.forEach(function(poi){["en","pt"].forEach(function(l){var st=tourFromCard(pointOf(poi).card||[],pointOf(poi).story||[],l,atOpts(poi,l));o[poi+":"+l]=atMins(atSecs(st.map(function(s){return s.text}),typeof guideSpeed==="function"?guideSpeed():1,l))})});return JSON.stringify(o)})()'));
-  const minsOf = (poi, l) => appMins[poi + ':' + l];
+  const first = await R('langCodes()[0]'), minsOf = (poi, l) => appMins[poi + ':' + first];
   const sh = {};
   for (const poi of ['painting', 'torreao', 'square', 'river']) {
     for (const l of ['en', 'pt']) {
@@ -400,6 +403,15 @@ const url = labUrl('#probe');
     Object.values(sh).every(x => x.ok) && ['torreao', 'river'].every(p => sh[p + ':en'].m < 2) && ['painting', 'square'].every(p => sh[p + ':en'].m >= 2) && /a short tour \(under 2 minutes\)/.test(edShort), { bad: Object.keys(sh).filter(k => !sh[k].ok).map(k => [k, sh[k]]), edShort, sh });
   ok('[length] the ✦ menu\'s Start the tour and the Guide block\'s line say the tour\'s length as the hero\'s button and the invitation do ("Start the tour · short", "Narrated tour · short · …"; from 2 minutes "· 2 min"; the written tour keeps its 3), the four points, EN and PT',
     Object.values(sh).every(x => x.lenOk) && sh['torreao:en'].mnu === 'Start the tour · short' && sh['painting:en'].gbk.indexOf('· ' + sh['painting:en'].m + ' min') > 0, Object.keys(sh).map(k => [k, sh[k].mnu, sh[k].gbk, sh[k].lenOk]));
+  // [one length] the Portuguese lines made three times as long (their recorded timing, lineSecs): every language still says the first language's minutes
+  const oneLen = JSON.parse(await R(`(function(){var _ls=lineSecs,_lc=langCodes;lineSecs=function(t,s,l){return _ls(t,s,l)*((l||langNow().lang)==="pt"?3:1)};
+    if(${!!process.env.MUTATE})langCodes=function(){return _lc().slice().reverse()};
+    try{if(G.on)stopTour();D.tour.tours.painting.src="card";pointOpen("painting");var poi="painting",own=function(l){var st=tourFromCard(pointOf(poi).card||[],pointOf(poi).story||[],l,atOpts(poi,l));return atMins(atSecs(st.map(function(s){return s.text}),1,l))},
+      st=atSteps(poi),o={en:own("en"),pt:own("pt"),mins:tourMinutes(poi),said:{}};["en","pt"].forEach(function(l){var m=/(\\d+) (minutes|minutos)/.exec(wordFor(st[0].text,l))||[];o.said[l]=m[1]?+m[1]:(/short tour|visita curta/.test(wordFor(st[0].text,l))?1:0)});return JSON.stringify(o)}
+    finally{lineSecs=_ls;langCodes=_lc}})()`));
+  const want = oneLen.en, shortOk = n => want < 2 ? n === 1 : n === want;
+  ok('[one length] one tour length in every language from one source: with the Portuguese lines three times as long (PT alone would say ' + oneLen.pt + ' min), tourMinutes and the EN and PT teasers say the English number (' + oneLen.en + ' min)',
+    oneLen.pt > oneLen.en && oneLen.mins === want && shortOk(oneLen.said.en) && shortOk(oneLen.said.pt), oneLen);
   // [article] the PT names carry their article: the hero, the marker, the invitation about the point in the middle (the real path: gdCentral)
   await R('P.profile.lang="pt";if(G.on)stopTour();D.guidance.on=true;ui.stop="closed";pointOpen("painting");setWall("ribeira");gdResetVisitor();gdSimAim("square");renderPhone(false);""'); await W(300);
   const art = JSON.parse(await R('var c=gdCentral(),it=Object.assign({},D.guidance.items.tourof,{saysBack:""});JSON.stringify({c:c&&c.name,inv:c?gdLine(it,false,{point:c.name,min:c.min,n:0}):"",min:c&&c.min,hero:wordIn(POINTS.square.hero.title||D.poi.hero.title,"pt"),rib:wordIn(D.poi.hero.title,"pt"),mk:(ph.querySelector("[data-mk=painting] b")||{}).textContent||"",tz:L(atSteps("square")[0].text),story:(atSteps("painting").filter(function(s){return s.act==="open"})[0]||{text:{}}).text.pt})'));

@@ -15,7 +15,7 @@
 //   click on 1.2's Dark panels' light = None changes the guide's panels only; 7.2 shows the reference to 1.2 and its button goes there;
 // [shadows] present.css's depth shadows are on --ts-shadow-* and each such rule is tagged unity: sprite, every @keyframes has its own tween:
 //   tag, and in dark mode the strip's word card has no shadow (the elevation colours are clear);
-// [clicks] the clicks from a fresh tab to the two new or changed rows (Focus ring; Dark panels' light), and to 7.2's reference.
+// [clicks] the clicks from a fresh tab to the two new or changed rows (Focus ring; Aurora (1.2 › Materials › Glass)), and to 7.2's reference.
 // MUTATE=1: a duration literal put back (in a copy of present.css's text and on the phone), the long token at 1.3 s with the glint's 1100
 // put back, #6FA8FF put back on the phone's ring, the guide's padding rule put back on the beat card, the guide's dark-panels row put back,
 // a tween: tag taken out: [long], [motion], [focus], [floating], [darkpanels] and [shadows] turn red.
@@ -196,18 +196,18 @@ function literals(text) {
   ok('[darkpanels] D.guide.darkPanels is gone; the panel\'s Dark panels\' light defaults to Aurora (the guide as before)', gone.gone && gone.def === 'on', gone);
   const d1 = await dpRead();
   ok('[darkpanels] in dark mode the guide\'s panel and teleprompter show Aurora, and the tour end\'s panel None', d1.dock === 'sk-aurora' && d1.tele === 'sk-aurora' && /gradient/.test(d1.glow) && /gradient/.test(d1.dockLight) && d1.other.cls === 'ts-panel--light-none' && d1.other.before === 'none', d1);
-  const optClick = async v => { await R('ui.tab="app";ui.level=1;ui.stylesPane="style";ui.stylesTab="";ui.op={"n:1.2":true,"ap:mat":true};renderEditor();""'); await W(250); await tap(`#ed [data-set="@D.app.materials.glass.aurora"][data-v="${v === 'none' ? 'off' : 'on'}"]`) };
+  const optClick = async v => { await R('ui.tab="app";ui.level=1;ui.stylesPane="materials";ui.stylesTab="";ui.op={"n:1.2":true,"ap:mat":true,"ap:mat:glass":true};renderEditor();""'); await W(250); await tap(`#ed [data-set="@D.app.materials.glass.aurora"][data-v="${v === 'none' ? 'off' : 'on'}"]`) };
   await optClick('none'); const d2 = await dpRead();
   await optClick('aurora'); const d3 = await dpRead();
-  ok('[darkpanels] a real click on 1.2\'s Dark panels\' light = None changes the guide\'s panels only (the panel alone, the old Ink glass); Aurora puts them back; the tour end stays None',
+  ok('[darkpanels] a real click on 1.2 › Materials › Glass › Aurora = Off changes the guide\'s panels only (the panel alone, the old Ink glass); Aurora puts them back; the tour end stays None',
     d2.dock === 'sk-dark' && d2.tele === 'sk-dark' && d2.other.cls === 'ts-panel--light-none' && d3.dock === 'sk-aurora' && d3.other.cls === 'ts-panel--light-none', { none: d2, aurora: d3 });
   /* the reference sits where the row was: Guide › 7.1 The mascot › Speech on screen › The panels (the index lists "in dark" under 7.2) */
   await R('ui.tab="guide";ui.op={};ui.op.s7mascot=true;ui.op["gt:speech"]=true;ui.level=9;renderEditor();""'); await W(400);
   const refs = await J('var F=ed.querySelector("[data-fo=\\"gt:speech\\"]"),hit=F&&[].filter.call(F.querySelectorAll(".row.ref"),function(r){var l=r.querySelector("label");return l&&l.textContent==="The panels in dark mode"})[0];' +
     'var real=F?[].filter.call(F.querySelectorAll(".row:not(.ref) label"),function(l){return l.textContent==="The panels in dark mode"}).length:-1;JSON.stringify({ref:!!hit,go:hit?hit.querySelector("[data-gonode]").dataset.gonode:"",real:real})');
   let wentTo = null;
-  if (refs.ref) { await tap('#ed [data-fo="gt:speech"] .row.ref [data-gonode="1.2|ap:c:panel"]'); wentTo = await J('JSON.stringify({tab:ui.tab,open:!!(ui.op&&ui.op["ap:c:panel"])})') }
-  ok('[darkpanels] the Guide tab (7.1 › Speech on screen, where the row was) shows the panels in dark mode as a reference to 1.2 (no row of its own), and its button opens App › 1.2 › Panel', refs.ref && refs.real === 0 && refs.go === '1.2|ap:c:panel' && wentTo && wentTo.tab === 'app', { refs, wentTo });
+  if (refs.ref) { await tap('#ed [data-fo="gt:speech"] .row.ref [data-gonode="1.2.10|ap:mat"]'); wentTo = await J('JSON.stringify({tab:ui.tab,open:!!(ui.op&&ui.op["ap:mat"])})') }
+  ok('[darkpanels] the Guide tab (7.1 › Speech on screen, where the row was) shows the panels in dark mode as a reference to 1.2 (no row of its own), and its button opens App › 1.2.10 Materials (V7d3: Aurora is the Glass material\'s option)', refs.ref && refs.real === 0 && refs.go === '1.2.10|ap:mat' && wentTo && wentTo.tab === 'app' && wentTo.open, { refs, wentTo });
 
   // [shadows] in dark mode the strip's word card has no shadow (the elevation colours are clear), in light it has the raised one
   const strip = async mode => { await R(reset); await pf('mode', mode);
@@ -224,12 +224,12 @@ function literals(text) {
     const Rq = s => q.evaluate(x => LAB.run(x), s), tq = async sel => { await q.locator(sel).first().scrollIntoViewIfNeeded(); await q.locator(sel).first().click(); await q.waitForTimeout(250) };
     let n = 0; await tq(`.utabs [data-tab="${tab}"]`); n++;
     for (const fo of opens) { const vis = await Rq(`(function(){var r=[].filter.call(ed.querySelectorAll(".row label"),function(l){return l.textContent.indexOf(${JSON.stringify(label)})>=0&&l.checkVisibility()&&l.getBoundingClientRect().height>0})[0];return r?"1":""})()`);
-      if (vis) break; await tq(`#ed details[data-fo="${fo}"] > summary`); n++ }
+      if (vis) break; await tq(/^tab:/.test(fo) ? `#ed [data-edtab="${fo.slice(4)}"]` : `#ed details[data-fo="${fo}"] > summary`); n++ }
     const vis = await Rq(`(function(){var r=[].filter.call(ed.querySelectorAll(".row label"),function(l){return l.textContent.indexOf(${JSON.stringify(label)})>=0&&l.checkVisibility()&&l.getBoundingClientRect().height>0})[0];return r?"1":""})()`);
     await q.close(); return vis ? n : -1 };
-  const cFocus = await clicks('app', 'Focus ring', ['n:1.5', 'pol:access']), cPanel = await clicks('app', 'Dark panels\' light', ['n:1.2', 'ap:mat', 'ap:comp', 'ap:c:panel']);
-  console.log('CLICKS Focus ring ' + cFocus + ', Dark panels\' light ' + cPanel);
-  ok('[clicks] from a fresh tab: Focus ring in 3 clicks (App, Effects, Accessibility and motion: V7d3 moved it to 1.5), Dark panels\' light within 4 (App, 1.2, then its material or the Panel component: V7d3)', cFocus === 3 && cPanel > 0 && cPanel <= 4, { cFocus, cPanel });
+  const cFocus = await clicks('app', 'Focus ring', ['n:1.5', 'pol:access']), cPanel = await clicks('app', 'Aurora', ['n:1.2', 'tab:pane:materials', 'ap:mat', 'ap:mat:glass']);
+  console.log('CLICKS Focus ring ' + cFocus + ', Aurora ' + cPanel);
+  ok('[clicks] from a fresh tab: Focus ring in 3 clicks (App, Effects, Accessibility and motion: V7d3 moved it to 1.5), Aurora in 5 (App, 1.2, Materials, Materials\' fold, Glass: V7d3 made it the Glass material\'s option)', cFocus === 3 && cPanel > 0 && cPanel <= 5, { cFocus, cPanel });
 
   await R(reset);
   ok('no page errors', errs.length === 0, errs.slice(0, 5));

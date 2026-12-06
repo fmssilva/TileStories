@@ -63,7 +63,7 @@ function fbListsHtml(){return'<div class="fb-consent__gs">'+fbGroupHtml("fb_cons
   '<p class="fb-consent__promise">'+TXH("fb_consent_promise")+'</p><p class="fb-consent__ai">'+TXH("fb_consent_ai")+'</p>'}
 /* the answer's two buttons (round L3g, the developer: Yes green and on the right; No on the left, a real button): the same size, side by
    side, the colour alone saying which is which (a consent freely given: never a bigger Yes, never a faint No) */
-function fbYesNo(no,yes,yesAct){return'<div class="fb-acts fb-acts--yn">'+compHtml("button",{label:TXT(no),kind:"outline",attrs:' data-fbconsent="no"'})+compHtml("button",{label:TXT(yes),kind:"positive",attrs:' data-fbconsent="'+yesAct+'"'})+'</div>'}
+function fbYesNo(no,yes,yesAct){return'<div class="fb-acts fb-acts--yn">'+compHtml("button",{label:TXT(no),kind:"outline",role:"story",attrs:' data-fbconsent="no"'})+compHtml("button",{label:TXT(yes),kind:"positive",attrs:' data-fbconsent="'+yesAct+'"'})+'</div>'}
 function fbLinesHtml(keys,texts){return'<ul class="fb-consent__lines">'+texts.map(function(t,i){return'<li><span class="fb-consent__ic">'+uiIcon(FB_LINE_ICON[keys[i]]||"info")+'</span><span>'+esc(t)+'</span></li>'}).join("")+'</ul>'}
 /* the consent's page (round L2f): one calm page in the sheet's ground, never a panel over another screen: the words (eyebrow, title, the
    age line, the lines) and the foot (Yes and No the same size, side by side; then the links). A landscape screen puts the foot beside

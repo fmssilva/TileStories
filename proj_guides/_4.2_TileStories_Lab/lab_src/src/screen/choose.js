@@ -69,7 +69,7 @@ var CHS_TEXTS=["s","m","l","xl"];
 sectionDef("onboarding","text",{name:"Text size",line:"S, M, L or XL, every word on the page at that size at once",page:"look",on:"D.app.onboarding.askText",
   draw:function(){var t=P.profile.text==="phone"?"m":P.profile.text;return chooseSec("text","onb_text",compHtml("segmented",{items:CHS_TEXTS.map(function(x){return TXT("text_"+x)}),cur:CHS_TEXTS.indexOf(t),label:TXT("onb_text"),attrs:CHS_TEXTS.map(function(x){return' data-chs="text|'+x+'"'})}))}});
 sectionDef("onboarding","lang",{name:"Language",line:"The app's language (and the guide's voice), when the wall has more than one",page:"visit",on:"D.app.onboarding.askLang",offers:function(){return langCodes().length>1},
-  draw:function(){var ls=langCodes();return chooseSec("lang","onb_lang",compHtml("segmented",{items:ls.map(function(l){return langName(l)}),cur:ls.indexOf(langNow().lang),label:TXT("onb_lang"),attrs:ls.map(function(l){return' data-chs="lang|'+l+'"'})})+
+  draw:function(){var ls=langCodes();return chooseSec("lang","onb_lang",compHtml("segmented",{items:ls.map(function(l){return langShown(l)}),cur:ls.indexOf(langNow().lang),label:TXT("onb_lang"),attrs:ls.map(function(l){return' data-chs="lang|'+l+'"'})})+
     '<small class="chs-note '+compCls("type",["caption"])+'">'+TXH("onb_lang_l")+'</small>')}});
 /* the look page's live preview (round L3g): a band of the wall with one of its markers and a place's words, drawn in the look, the mode
    and the text size just picked (the camera's demo's band: guidance/present.js gdCamDemoPick). Unity: a small EntryPreview element (an

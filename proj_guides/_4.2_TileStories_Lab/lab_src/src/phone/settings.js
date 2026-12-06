@@ -78,7 +78,7 @@ sectionDef("settings","look",{name:"Look and reading",line:"the style, light or 
    settingsGrp(TXT("settings_style"),"vstyle","theme","prof",themes.map(function(l){return[l,TXT("style_"+l)]}),r.theme)+
    settingsGrp(TXT("settings_mode"),"vmode","mode","prof",[["phone",phone],["light",TXT("mode_light")],["dark",TXT("mode_dark")]],pr.mode)+
    settingsGrp(TXT("settings_text"),"vtext","text","prof",PROFILE_TEXTS.map(function(t){return[t,TXT("text_"+t)]}),pr.text)+
-   (langs.length>1&&D.app.settings.language!==false?settingsGrp(TXT("language_switch"),"vlang","lang","vis",[["phone",phone]].concat(langs.map(function(l){return[l.code,l.name||l.code]})),pr.lang==="phone"?"phone":langNow().lang):"")+'</section>'}});
+   (langs.length>1&&D.app.settings.language!==false?settingsGrp(TXT("language_switch"),"vlang","lang","vis",[["phone",phone]].concat(langs.map(function(l){return[l.code,langShown(l.code)||l.code]})),pr.lang==="phone"?"phone":langNow().lang):"")+'</section>'}});
 sectionDef("settings","wall",{name:"On the wall",line:"the mini-map, names, arrows, life on the tiles",on:"D.app.settings.wall",at:["Visitor may change On the wall","D.app.settings.wall","1.3.4","ap:main"],draw:function(){var R=P.prefs;
   return'<section class="vsec" data-varea="wall">'+settingsArea("map","settings_a_wall","vwall")+
      settingsGrp(TXT("settings_minimap"),"vminimap","minimap","vpref",[["auto",TXT("settings_minimap_auto")],["always",TXT("settings_minimap_always")],["off",TXT("settings_off")]],R.minimap)+'<small class="vsub">'+TXH("settings_minimap_line")+'</small>'+

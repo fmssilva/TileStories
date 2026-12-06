@@ -54,6 +54,10 @@ function langNow(){if(LANG_FORCE)return{lang:LANG_FORCE,locale:langLocale(LANG_F
 function langLocale(code){code=code||langNow().lang;var l=(D.wall.langs.list||[]).filter(function(x){return x.code===code})[0];return l?langLocaleOf(l):langLocales(code)[0]}
 // A language's name: the wall's, else the Add list's, else its code
 function langName(code){code=code||langNow().lang;var l=(D.wall.langs.list||[]).filter(function(x){return x.code===code})[0],r=LANGPICK.filter(function(x){return x[0]===code})[0];return l&&l.name||r&&r[1]||String(code||"")}
+// A language's name as the visitor reads it (the language segments of Onboarding and Settings): the wall's name, its region in brackets
+// dropped when no other wall language shares its base ("Português", unless the wall also has Brazilian Portuguese; V3 #2)
+function langShown(code){var n=langName(code),l=(D.wall.langs.list||[]).filter(function(x){return x.code===code})[0],base=function(x){return String(langLocaleOf(x)||x.code).split("-")[0]};
+  if(!l||(D.wall.langs.list||[]).some(function(x){return x!==l&&base(x)===base(l)}))return n;return n.replace(/\s*\([^)]*\)\s*$/,"")}
 // The wall's languages, each with its readiness for visitors (Languages & Terms › Ready for visitors): its words (have of all, a content word in every audience; the
 // retired ones left out; an audience a word leaves empty in every language says nothing there by design, e.g. Expert's show beat), each published
 // voice set's lines in it, the grammar pack's missing parts

@@ -71,7 +71,9 @@ function wpPlace(st,w,h){var p=placeById(st.place);if(!p)return null;var gap=par
   var A=worldToScreen(p.pos.x,p.pos.y),bd=worldBand(),b;
   if(sp){var c=camProject(sp.b.x+sp.b.w/2,sp.b.y+sp.b.h/2,0);b={x:c.x-w/2,y:c.y-h/2,w:w,h:h};st.side=sp.side}
   else b={x:A.x<ph.offsetWidth/2?A.x+gap:A.x-gap-w,y:A.y-h/2,w:w,h:h};
-  b.x=Math.max(bd.x0,Math.min(bd.x1-w,b.x));b.y=Math.max(bd.y0,Math.min(Math.max(bd.y0,bd.y1-h),b.y));
+  /* round V7h0: its place off the screen (the solver found no spot in reach): the panel keeps a touch target of its line in view on that side */
+  var stub=parseFloat(themeVar("--ts-touch-target"))||44,x0=bd.x0+(A.x<bd.x0?stub:0),x1=bd.x1-(A.x>bd.x1?stub:0);
+  b.x=Math.max(x0,Math.min(x1-w,b.x));b.y=Math.max(bd.y0,Math.min(Math.max(bd.y0,bd.y1-h),b.y));
   /* the visitor's own move and size (pinch about the box's middle) */
   var z=st.zoom||1;if(z!==1){var cx=b.x+w/2,cy=b.y+h/2;b={x:cx-w*z/2,y:cy-h*z/2,w:w*z,h:h*z}}b.x+=st.dx||0;b.y+=st.dy||0;
   var yaw=ui.camYaw||0,turn=worldTurn(yaw,"panel");
@@ -116,7 +118,7 @@ function wpOpenBox(){var el=ph.querySelector(".cwall .wpanel:not(.wp--under)")||
 /* the place the open panel hangs from: its marker never hides */
 function wpAnchorId(){return typeof cwOn==="function"&&cwOn()?ui.cw.place:ui.tap&&!ui.tap.docked?ui.tap.id:null}
 on("world.anchorOf",function(id){if(id===wpAnchorId())return true});
-on("world.placeMarker",function(p){if(!worldGivesWay("marker","panel")||p.id===wpAnchorId()||!(typeof cwOn==="function"&&cwOn()))return;var b=wpOpenBox();if(!b)return;
+on("world.placeMarker",function(p){if(!worldGivesWay("marker","panel")||p.id===wpAnchorId())return;var b=wpOpenBox();if(!b)return;
   var P=worldToScreen(p.pos.x,p.pos.y),r=Math.max(22,(parseFloat(themeVar("--ts-touch-target"))||44)/2);if(P.x+r>b.l&&P.x-r<b.l+b.w&&P.y+r>b.t&&P.y-r<b.t+b.h)return"hide"});
 /* round V7d3: the open panel's line (its anchor A to its end E on the frame, phone px), or null: the pieces over the wall give way to it too */
 function wpOpenLine(){var r=typeof cwOn==="function"&&cwOn()&&ui.cw&&ui.cw.at;return r&&r.A&&r.E&&ph.querySelector(".cwall .wpanel:not(.wp--under)")?{A:r.A,E:r.E}:null}
@@ -124,7 +126,7 @@ function wpOpenLine(){var r=typeof cwOn==="function"&&cwOn()&&ui.cw&&ui.cw.at;re
 function wpSegHits(L,b,g){var x0=b.l-g,y0=b.t-g,x1=b.l+b.w+g,y1=b.t+b.h+g,dx=L.E.x-L.A.x,dy=L.E.y-L.A.y,t0=0,t1=1;
   return[[-dx,L.A.x-x0],[dx,x1-L.A.x],[-dy,L.A.y-y0],[dy,y1-L.A.y]].every(function(q){if(q[0]===0)return q[1]>=0;var t=q[1]/q[0];if(q[0]<0){if(t>t1)return false;if(t>t0)t0=t}else{if(t<t0)return false;if(t<t1)t1=t}return true})}
 /* the names keep off it and off its line (hard boxes: labelsPlace moves a name to a free spot, or hides one with none); the line as small
-   boxes every 16 px along it */
-on("world.labelChrome",function(v,e){if(!worldGivesWay("label","panel")||!(typeof cwOn==="function"&&cwOn()))return v;var b=wpOpenBox();if(!b)return v;var g=6,L=wpOpenLine(),out=[{id:"panel",hard:true,box:{x:(b.l-g-e.g.ox)/e.sc,y:(b.t-g-e.g.oy)/e.sc,w:(b.w+2*g)/e.sc,h:(b.h+2*g)/e.sc}}];
+   boxes every 16 px along it. Round V7h0: On tap's float too (wpOpenBox: the one open panel), never only the card on the wall */
+on("world.labelChrome",function(v,e){if(!worldGivesWay("label","panel"))return v;var b=wpOpenBox();if(!b)return v;var g=6,L=wpOpenLine(),out=[{id:"panel",hard:true,box:{x:(b.l-g-e.g.ox)/e.sc,y:(b.t-g-e.g.oy)/e.sc,w:(b.w+2*g)/e.sc,h:(b.h+2*g)/e.sc}}];
   if(L){var n=Math.max(1,Math.ceil(Math.hypot(L.E.x-L.A.x,L.E.y-L.A.y)/16)),r=8;for(var i=1;i<n;i++){var x=L.A.x+(L.E.x-L.A.x)*i/n,y=L.A.y+(L.E.y-L.A.y)*i/n;out.push({id:"panel-line",hard:true,box:{x:(x-r-e.g.ox)/e.sc,y:(y-r-e.g.oy)/e.sc,w:2*r/e.sc,h:2*r/e.sc}})}}
   return v.concat(out)});

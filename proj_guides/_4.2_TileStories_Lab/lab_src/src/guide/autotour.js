@@ -414,9 +414,9 @@ function atHash(t){var s=langCodes().map(function(l){return String(t&&t[l]||"")}
 /* the tour made from a point's card, in every language (EN's steps, each language's line), with its stored AI lines while the box is ticked */
 function atSteps(poi,raw){poi=poi||ui.m&&ui.m.poi||"painting";var p=pointOf(poi),langs=langCodes(),by={};
   langs.forEach(function(l){by[l]=tourFromCard(p.card||[],p.story||[],l,atOpts(poi,l))});
-  /* round V7d: one length in every language, the tour's own sum (the longest language's: never promise less than is said); each
-     language's teaser says it, and the hero, the menu and the invitation read it (tourMinutes.answer), never a second sum */
-  var mx=Math.max.apply(null,langs.map(function(l){return by[l][0]&&by[l][0].at&&by[l][0].at.mins||0}));
+  /* round V7d, V7h0: one length in every language, from one source: the wall's first language's recorded timing (its words as said);
+     each language's teaser says it, and the hero, the menu and the invitation read it (tourMinutes.answer), never a second sum */
+  var mx=by[langs[0]][0]&&by[langs[0]][0].at&&by[langs[0]][0].at.mins||0;
   if(mx)langs.forEach(function(l){if(by[l][0].at.mins!==mx)by[l]=tourFromCard(p.card||[],p.story||[],l,Object.assign(atOpts(poi,l),{mins:mx}))});
   var base=by.en||by[langs[0]],ai=atTour(poi).ai||{};
   var out=base.map(function(st){var t={},lk={},dp={},hasD=false;langs.forEach(function(l){var m=by[l].filter(function(x){return x.id===st.id})[0];t[l]=m?m.text:st.text;lk[l]=m&&m.at?m.at.link||"":"";

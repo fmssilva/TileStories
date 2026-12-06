@@ -19,6 +19,8 @@
 .ts-message__place{position:absolute;left:var(--ts-space-4);right:var(--ts-space-4);bottom:var(--ts-space-4);z-index:var(--ts-layer-toast);display:flex;justify-content:center}
 .ts-message__place--top{bottom:auto;top:var(--ts-space-4)}
 .ts-style-balloons .ts-message{border-style:solid;border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-panel-b-up)}
+/* round V7h0: the drawn frame paints a band inside the box (its border-image width): a toast's words and buttons keep clear of it */
+.ts-style-balloons .ts-message--toast{padding-inline:var(--ts-space-5)}
 .ts-style-balloons .ts-message--cue-ink.ts-message--cue{border-image:none;border-color:var(--ts-outline);border-radius:var(--ts-pill-radius);background:var(--ts-ink);box-shadow:var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard)}
 
 /* ----- an app-state notice (form system, round M2): solid, never glass, small corners, its status colour on its edge (Edge strip) or
@@ -74,9 +76,12 @@ button.ts-message--system{cursor:pointer}
 .ts-message--pick > .ts-message__icon{margin-top:calc(var(--ts-space-1) * .5)}
 .ts-message__pick{flex:1 1 100%;display:flex;flex-direction:column;align-items:stretch;gap:var(--ts-space-2)}
 .ts-message__pick .ts-btn--positive{align-self:flex-end}
+/* round V7h0: One row stays one row (decided V1b): the grey choice takes the room the main one leaves and its words wrap inside it
+   (Playful's wider buttons, text L), never past the screen. Unity: the grey ButtonView flex-grow 1, flex-basis 0, its label whiteSpace Normal (Native) */
 .ts-message--choice-row .ts-message__pick{flex-direction:row;align-items:stretch;justify-content:space-between}
-.ts-message--choice-row .ts-message__pick .ts-btn--tonal{flex:1 1 auto}
+.ts-message--choice-row .ts-message__pick .ts-btn--tonal{flex:1 1 0;min-width:0}
 .ts-message--choice-row .ts-message__pick .ts-btn--positive{flex:0 0 auto;align-self:stretch}
+.ts-message__pick .ts-btn{white-space:normal;height:auto;min-height:var(--ts-touch-target);text-align:center}
 .ts-message__x{appearance:none;flex:none;display:grid;place-items:center;width:var(--ts-touch-target);height:var(--ts-touch-target);margin:calc(var(--ts-space-2) * -1) calc(var(--ts-space-2) * -1) calc(var(--ts-space-2) * -1) 0;
   padding:0;border:0;border-radius:var(--ts-radius-round);background:var(--ts-clear);color:var(--ts-ink);cursor:pointer}
 .ts-message__x .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size)}

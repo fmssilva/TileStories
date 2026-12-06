@@ -9,7 +9,8 @@
 //          opens the good session's panel; Use the wall's photo -> the flat wall (dot off), Back to AR -> finding the wall again. Round V1e:
 //          a trouble state's notice offers the grey Visit with the wall photo, no AR across it and Keep AR on (positive) under it, and a ×;
 //          Keep AR on and × fold it (AR stays on); Pointed away only the ×, The camera off Turn on and the ×; the row Offer the wall's photo
-//          Off: the × alone; the photo choice is the flat wall.
+//          Off: the × alone; the photo choice is the flat wall. Round V7h0 [ar fit]: Playful (light, text M and L), each trouble notice with
+//          its choice (no wall, too dark, too far) inside the phone: the notice, its × and Keep AR on within the screen, still one row.
 // [glass]  every word and icon on the round's pieces over pictures (the top row, the bar, the card header over the hero, the Mini, the
 //          card on the wall) measured on what is drawn (components/ds-scenes.js dsInkMeasure, the worst pixel), the 4 looks on a shaded wall
 //          (dark pixels: the worst under dark ink) and Premium light on a sunlit one: words 4.5:1, icons and large words 3:1.
@@ -22,7 +23,7 @@
 // [rows]   each new Editor row changes the phone: Top buttons (AR off), Action bar › Form (tabs), Screen and wall toggle (hidden),
 //          The card on the wall (fan), Where a story opens (wall), The visitor may move Azu (off).
 // MUTATE=1: the gear opens nothing, Too dark shows a green dot, X keeps the guide talking, the glass transparent, Azu cannot be moved:
-//   [top], [ar], [card], [glass], [azu] go red. MUTATE=v1e: the top row back at the leading edge in landscape, the notices without their
+//   [top], [ar], [card], [glass], [azu] go red; and the choice row's buttons kept on one unwrapped line: [ar fit] goes red. MUTATE=v1e: the top row back at the leading edge in landscape, the notices without their
 //   choice and ×, the Mini's Pause only in a tour: [top], [ar], [card] go red.
 const { chromium, labUrl } = require('./pw');
 const MUT = !!process.env.MUTATE && process.env.MUTATE !== 'v1e', MUTE = process.env.MUTATE === 'v1e';
@@ -42,7 +43,7 @@ const MUT = !!process.env.MUTATE && process.env.MUTATE !== 'v1e', MUTE = process
   const scene = id => J(`Promise.resolve((function(){var s=AGSCENES.filter(function(x){return x.id==="${id}"})[0];s.setup();return s.act()})()).then(function(r){return[r[0],r[1],r[2]]})`);
   if (MUT) {
     await R('ACTION.settings.run=function(){return true};AR_DOT.dark="ok";cardCloseStop=function(){sheetTo("closed");renderPhone(false)};D.guide.azuDrag=false;' +
-      'var st=document.createElement("style");st.textContent=".ts-app,.ts-app *{--ts-glass-over:rgba(0,0,0,0)!important}";document.head.appendChild(st);""');
+      'var st=document.createElement("style");st.textContent=".ts-app,.ts-app *{--ts-glass-over:rgba(0,0,0,0)!important}.ts-message__pick .ts-btn{white-space:nowrap!important}.ts-message--choice-row .ts-message__pick .ts-btn--tonal{flex:1 1 auto!important}.ar-pop{min-width:auto!important}";document.head.appendChild(st);""');
     console.log('MUTATION: the gear opens nothing, Too dark green, X keeps the guide, the glass transparent, Azu fixed');
   }
   if (MUTE) {
@@ -122,6 +123,16 @@ const MUT = !!process.env.MUTATE && process.env.MUTATE !== 'v1e', MUTE = process
     !!nt.away && nt.away.x && !nt.away.photo && !nt.awayX && !!nt.camoff && nt.camoff.on && nt.camoff.x && !nt.camoff.photo && !!nt.rowOff && nt.rowOff.x && !nt.rowOff.photo && !nt.rowOff.keep &&
     nt.photo.id === 'flat' && nt.photo.off && nt.photo.flat;
   await R('AR_RULES.fold_s=5;P.prefs.arOff=false;""');
+  // [ar fit] (V7h0) Playful's wider buttons and text L: each trouble notice inside the phone, its x and Keep AR on on the screen, one row
+  const FIT = '(function(){var p=ph.querySelector(".ar-pop:not(.ar-pop--out)");if(!p)return null;var W=ph.offsetWidth,b=phRect(p),k=p.querySelector(\'[data-ar="keep"]\'),x=p.querySelector(\'[data-ar="x"]\'),g=p.querySelector(\'[data-ar="photo"]\');if(!k||!x||!g)return{miss:true};var kb=phRect(k),xb=phRect(x),gb=phRect(g);' +
+    'return{W:W,r:Math.round(b.l+b.w),kr:Math.round(kb.l+kb.w),xr:Math.round(xb.l+xb.w),row:Math.abs(kb.t-gb.t)<2,inside:b.l>=0&&b.l+b.w<=W+0.5&&kb.l+kb.w<=W+0.5&&xb.l+xb.w<=W+0.5}})()';
+  const fit = {};
+  for (const tx of ['m', 'l']) for (const st of ['nowall', 'dark', 'far']) {
+    await R(base('phone_p') + 'AR_RULES.fold_s=60;D.app.components.message.choice="row";P.profile.theme="playful";P.profile.text="' + tx + '";emit("profileChanged","t15x");arSet("' + st + '");""'); await W(1500);
+    fit[st + ':' + tx] = await J(FIT) }
+  await R('AR_RULES.fold_s=5;P.profile.theme="premium";P.profile.text="m";emit("profileChanged","t15x");""');
+  ok('[ar fit] Playful, text M and L: each trouble notice with its choice (no wall, too dark, too far) inside the phone, its x and Keep AR on on the screen, the two choices still one row',
+    Object.keys(fit).length === 6 && Object.values(fit).every(f => f && !f.miss && f.inside && f.row), fit);
   ok('[ar] round V1e: the icon stays the AR cube in every state; a trouble state offers the grey photo choice and Keep AR on under the words, side by side (One row, the default; Stacked: the grey one across, Keep AR on under it), and a x; Keep AR on and x fold it (AR stays on); Pointed away only the x, The camera off Turn on and the x; Offer the wall\'s photo Off: the x alone; the photo choice is the flat wall',
     Object.values(icons).every(Boolean) && ntOk, { icons, nt });
   ok('[ar] the AR button: each state\'s dot and glyph, the words out of the button (its origin inside it), folded back after their time (the dot stays amber), a tap opens AR is on; Use the wall\'s photo is the flat wall (dot off), Back to AR finds the wall again',

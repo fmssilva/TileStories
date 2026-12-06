@@ -10,10 +10,15 @@
 // [tablet]  the card's Wall toggle by a real click: the card itself inside the frame, no header, no buttons, the hero to the edge, the
 //           Mini on the wall; with the guide on a step that reads its block, the sentence lit.
 // [moved]   a real drag moves the tablet: Back to its place in the Mini; its tap puts it back and the button goes; a double tap does too.
+// Round V7h0 (the App tab confirmation's breaks):
+// [ontap]   Premium: On tap's float is the open panel too: no name placed meets its glass.
+// [redraw]  the guide's panel open, the pointers drawn again (an AR state's redraw): every pointer meeting the panel stays hidden.
+// [azu]     Azu at his home: the whole figure on the screen; the tablet with its place off the screen keeps a touch target of its line
+//           in view, and Azu never stands on it.
 // MUTATE=1 (or a list of the families): one break per family turns its check red. Redo by hand: Ask Azu's console, scenes v1b_cardwall,
 // v7f2_dist1-3, ontap_turn.
 const { chromium, labUrl } = require('./pw');
-const FAM = ['band', 'solver', 'size', 'turn', 'ladder', 'tablet', 'moved'];
+const FAM = ['band', 'solver', 'size', 'turn', 'ladder', 'tablet', 'moved', 'ontap', 'redraw', 'azu'];
 const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? FAM : process.env.MUTATE.split(',')) : [];
 (async () => {
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' });
@@ -30,6 +35,9 @@ const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? FAM : process.env
   if (MUT.includes('ladder')) await R('WORLD_LADDER=["marker","label","panel","azu"];""');
   if (MUT.includes('tablet')) await R('var st=document.createElement("style");st.textContent=".cw-card .ts-topbar{display:flex!important}";document.head.appendChild(st);""');
   if (MUT.includes('moved')) await R('wpMoved=function(){return false};""');
+  if (MUT.includes('ontap')) await R('wpOpenBox=function(){var el=ph.querySelector(".cwall .wpanel:not(.wp--under)");return el&&el.getClientRects().length?phRect(el):null};""');
+  if (MUT.includes('redraw')) await R('var _pf=pointersFit;pointersFit=function(r){var h=worldHideUnder;worldHideUnder=function(){};try{_pf(r)}finally{worldHideUnder=h}};""');
+  if (MUT.includes('azu')) await R('var _hb=azHomeBox;azHomeBox=function(h,w,hh){var r=_hb(h,w,hh);r.x-=20;return r};""');
   if (MUT.length) console.log('MUTATION: ' + MUT.join(', '));
   await R('ui.device="phone_p";if(G.gd){G.gd.manual=true;if(G.gd.cur)gdStop("t16i")}if(G.on)stopTour();closeOverlays();LAB.previewBar=false;P.profile.lang="en";P.profile.text="m";P.profile.motion="reduced";P.profile.theme="premium";P.guide.mute=true;P.guide.captions=true;P.introSeen=true;P.profile.asked=true;D.guidance.on=false;D.app.welcome.on=false;D.card.hints.on=false;G.gd.camPerm="allowed";P.prefs.azuTip=true;on("unprompted.busy",function(){return"t16i"});emit("profileChanged","t16i");renderAll(false);""');
   const base = 'LAB.wpDist=null;if(G.on)stopTour();hideStopUi();if(typeof cwOff==="function")cwOff();closeOverlays();if(ui.tap)tapClose(true);if(LAB.wall!=="lisbon")setWall("lisbon");LAB.ar.dev="tracking";camTurn(0,0,0);goScreen("main",{stop:"closed"});renderPhone(false);""';
@@ -104,6 +112,25 @@ const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? FAM : process.env
   tsec('moved');
 
   await R(base);
+  // ---------- V7h0: [ontap] [redraw] [azu] (the conf_ab print's state: the Lisbon wall, the painting's card, the screen reset) ----------
+  const V7 = 'if(G.on)stopTour();cwOff();if(ui.tap)tapClose(true);closeOverlays();setOverlay("menu",false);setWall("lisbon");P.profile.theme="premium";P.profile.mode="light";P.prefs.azuHome=null;emit("profileChanged","t16i");LAB.wpDist=0;camTurn(0,0,0);ui.camX=.82;ui.camY=.5;ui.camZoom=1.1;pointOpen("painting");LAB.ar.dev="tracking";goScreen("main",{stop:"closed",reset:true});renderPhone(false);';
+  await R(V7 + '""'); await W(800);
+  const pre = await J('(WORLD.placed||[]).filter(function(L){return!L.hidden&&L.x>-50&&L.x<400}).map(function(L){return{t:L.text,l:L.x,r:L.x+L.w,y:L.y,b:L.y+L.h}})');
+  await R('var q=D.wall.pois.filter(function(x){return x.card==="painting"&&!x.soon})[0];tapOpen(q.id);""'); await W(1300);
+  const ot = await J('(function(){var f=ph.querySelector(".tapc:not(.tapc--gone) .tap-float");if(!f)return null;var b=phRect(f);return{float:[b.l,b.t,b.w,b.h].map(Math.round),names:(WORLD.placed||[]).filter(function(L){return!L.hidden&&L.x<b.l+b.w&&L.x+L.w>b.l&&L.y<b.t+b.h&&L.y+L.h>b.t}).map(function(L){return L.text}),chrome:pipe("world.labelChrome",[],{g:{ox:0,oy:0},sc:1}).filter(function(c){return c.id==="panel"}).map(function(c){return[c.box.x,c.box.y,c.box.w,c.box.h].map(Math.round)})}})()');
+  const met = ot ? pre.filter(n => n.l < ot.float[0] + ot.float[2] && n.r > ot.float[0] && n.y < ot.float[1] + ot.float[3] && n.b > ot.float[1]).map(n => n.t) : [], hard = ot && ot.chrome.length === 1 && Math.abs(ot.chrome[0][0] - (ot.float[0] - 6)) <= 1 && Math.abs(ot.chrome[0][2] - (ot.float[2] + 12)) <= 1;
+  ok('[ontap] Premium: On tap\'s float is the open panel too: no name placed meets its glass (the float, 6 px round it, is a hard box for the names: they move or hide), no name meets it', !!ot && hard && ot.names.length === 0, { ot, met });
+  await R(V7 + '""'); await W(300); await p.click('#ph [data-gbtn]'); await W(900);
+  await R('mainPaint();""'); await W(150);
+  const rd = await J('(function(){var m=ph.querySelector(".gbmenu");if(!m)return null;var b=phRect(m),meet=[].filter.call(ph.querySelectorAll(".mn-ptr"),function(e){var r=phRect(e);return r.w&&r.l<b.l+b.w&&r.l+r.w>b.l&&r.t<b.t+b.h&&r.t+r.h>b.t});return{meet:meet.length,shown:meet.filter(function(e){return getComputedStyle(e).visibility!=="hidden"}).length}})()');
+  await R('setOverlay("menu",false);fabLayer();""');
+  ok('[redraw] the guide\'s panel open, the pointers drawn again (mainPaint, as an AR state\'s timer does): every pointer meeting the panel stays hidden', !!rd && rd.meet > 0 && rd.shown === 0, rd);
+  await R(V7 + '""'); await W(600);
+  const az1 = await J('(function(){var a=ph.querySelector(".azfab");if(!a)return null;var b=phRect(a);return{l:Math.round(b.l),r:Math.round(b.l+b.w),W:ph.offsetWidth}})()');
+  await R('cwDemo();ui.camX=.98;ui.camZoom=1.6;renderPhone(false);""'); await W(1300);
+  const az2 = await J('(function(){var a=ph.querySelector(".azfab"),ln=wpOpenLine(),r=ui.cw&&ui.cw.at;if(!a||!ln||!r)return null;var b=phRect(a);return{offscreen:r.A.x<0,stub:Math.round(r.E.x),onLine:wpSegHits(ln,b,2),az:[b.l,b.t,b.w,b.h].map(Math.round)}})()');
+  await R('cwOff();renderPhone(false);""');
+  ok('[azu] Azu at his home: the whole figure on the screen; the tablet with its place off the screen keeps a touch target of its line in view (44 px) and Azu never stands on it', !!az1 && az1.l >= 0 && az1.r <= az1.W && !!az2 && az2.offscreen && az2.stub >= 44 && !az2.onLine, { az1, az2 });
   ok('no page errors', !errs.length, errs.slice(0, 3));
   console.log(fails ? 'FAILED ' + fails : 'ALL PASS'); await b.close(); process.exit(fails ? 1 : 0);
 })();

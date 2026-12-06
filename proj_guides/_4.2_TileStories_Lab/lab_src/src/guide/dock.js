@@ -217,7 +217,8 @@ function placeBubble(){var b=ph.querySelector(".gbubble"),d=ph.querySelector(".g
 /* the free height for the block being told: above the dock and the bubble */
 /* round 19: a beat card of the games on the tour (not one sent away) is part of what covers the card's foot, so the step's words (the hero's at the
    teaser) are placed above it too (print 17) */
-function freeHeight(){var box=scr.getBoundingClientRect(),lo=box.bottom;[".gcap",".gbar",".gdock",".gbubble:not(.gb-head)",".gbtn-wrap.intour",".gtmore",".gdbeat:not(.bt-away)",".gtele:not(.tl-out)"].forEach(function(s){var e=ph.querySelector(s);if(e){var r=e.getBoundingClientRect();if(r.height)lo=Math.min(lo,r.top)}});return{top:box.top,bottom:lo}}
+/* (round V7h0: the Mini on the wall bounds it too: the tour's figure stands above it, never under the screen) */
+function freeHeight(){var box=scr.getBoundingClientRect(),lo=box.bottom;[".gcap",".gbar",".gdock",".gbubble:not(.gb-head)",".gbtn-wrap.intour",".gtmore",".gdbeat:not(.bt-away)",".gtele:not(.tl-out)",".cmini"].forEach(function(s){var e=ph.querySelector(s);if(e){var r=e.getBoundingClientRect();if(r.height)lo=Math.min(lo,r.top)}});return{top:box.top,bottom:lo}}
 /* keep the talk state and the bubble's place in step with the voice */
 /* a bubble shows one sentence at a time (2 lines at most), the sentence being said */
 function bubbleSentence(){var b=ph.querySelector(".gbubble .gcap");if(!b)return;var ws=b.querySelectorAll(".gw"),k=Math.max(0,G.hl&&G.hl.k>=0?G.hl.k:0),sid=[],n=0;

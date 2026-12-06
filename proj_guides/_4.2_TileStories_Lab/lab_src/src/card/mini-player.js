@@ -43,7 +43,7 @@ function miniCapOn(){return G.on&&guideSetting("captions")!==false}
 function miniCap(){var w=G.words||[],k=G.hl&&G.hl.k>=0?G.hl.k:0;if(!w.length)return"";var a=typeof sentenceStart==="function"?sentenceStart(k):Math.max(0,k-6),e=a;
   while(e<w.length-1&&!/[.!?…](["”»)]*)$/.test(w[e].w))e++;return w.slice(a,e+1).map(function(x){return x.w}).join(" ")}
 setInterval(function(){if(!miniOn()||!miniCapOn())return;var c=ph.querySelector(".cmini__cap"),t=miniCap();if(c&&c.textContent!==t)c.textContent=t},300);
-function miniPaint(){var o=ph.querySelector(".cmini"),had=!!o;if(o)o.remove();ph.classList.toggle("card-min",ui.view==="main"&&ui.stop==="peek");ph.classList.toggle("mini-bar",miniReplacesBar());
+function miniPaint(){var o=ph.querySelector(".cmini"),had=!!o;if(o)o.remove();ph.classList.toggle("card-min",ui.view==="main"&&ui.stop==="peek");ph.classList.toggle("mini-wall",miniWall());ph.classList.toggle("mini-bar",miniReplacesBar());
   if(miniOn()){var d=document.createElement("div");d.className="cmini cmini--card ts-mat-glass ts-mat-glass--raised"+(miniReplacesBar()?" cmini--bar":"")+(miniWall()?" cmini--wall":"")+(miniCapOn()?" cmini--cap":"");d.setAttribute("role","region");d.setAttribute("aria-label",L(D.poi.hero.title));d.innerHTML=miniHtml();ph.appendChild(d);
     /* it enters as a panel (the style's Effect defaults, 1.2.9) the first time it shows, never at a redraw */
     if(!had&&!ui.miniShown)fxPlay(d,fxResolve("enter_panel"));ui.miniShown=true}else ui.miniShown=false;

@@ -36,7 +36,7 @@
 /* round V1b: the AR panel under the top row, zooming out of the AR button (its origin the button's centre, the row's trailing end) and
    folding back into it; Reduce Motion: a fade. The animation's negative delay (world/ar-states.js) keeps its time across a redraw.
    tween: ArStateHintView (scale, opacity; transform-origin on the button) */
-.ar-pop{flex:1 0 100%;pointer-events:auto;transform-origin:calc(100% - var(--ts-touch-target) / 2) calc(var(--ts-touch-target) / -2 - var(--ts-space-2));animation:arPopIn var(--ts-duration-slow) var(--ts-ease) both}
+.ar-pop{flex:1 0 100%;min-width:0;max-width:100%;pointer-events:auto;transform-origin:calc(100% - var(--ts-touch-target) / 2) calc(var(--ts-touch-target) / -2 - var(--ts-space-2));animation:arPopIn var(--ts-duration-slow) var(--ts-ease) both}
 .ar-pop--out{animation-name:arPopOut;pointer-events:none}
 @keyframes arPopIn{0%{opacity:0;scale:.12}100%{opacity:1;scale:1}}   /* tween: ArStateHintView in (scale from the AR button, opacity) */
 @keyframes arPopOut{0%{opacity:1;scale:1}100%{opacity:0;scale:.12}}   /* tween: ArStateHintView out (scale into the AR button, opacity) */

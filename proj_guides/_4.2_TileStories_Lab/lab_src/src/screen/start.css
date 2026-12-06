@@ -87,10 +87,12 @@
 /* one journey: the screen that leaves fades over the next (screen/start.js entryGhost); it takes no touch */
 .ent-ghost{z-index:calc(var(--ts-layer-dialog) + 2);pointer-events:none}
 /* the look page's live preview: a band of the wall, one marker and a place's words, in the look, the mode and the text size just picked */
-.chs-pv{position:relative;display:block;width:100%;aspect-ratio:16/6;margin-top:var(--ts-space-3);border-radius:var(--ts-radius-l);overflow:hidden;background:var(--ts-surface-2);box-shadow:var(--ts-shadow-raised),0 0 0 var(--ts-outline-width) var(--ts-outline)}
-.chs-pv__pic{position:absolute;inset:0;background-repeat:no-repeat}
+/* round V7h0: the place's words sit in the flow at the band's foot end (grid), so the band grows when they need more than its ratio
+   (Playful's larger type): never touching its top. Unity: EntryPreview a flex column, min-height by the ratio (Native) */
+.chs-pv{position:relative;box-sizing:border-box;display:grid;align-items:end;justify-items:end;padding:var(--ts-space-3);width:100%;aspect-ratio:16/6;margin-top:var(--ts-space-3);border-radius:var(--ts-radius-l);background:var(--ts-surface-2);box-shadow:var(--ts-shadow-raised),0 0 0 var(--ts-outline-width) var(--ts-outline)}
+.chs-pv__pic{position:absolute;inset:0;border-radius:var(--ts-radius-l);background-repeat:no-repeat}
 .chs-pv__mk{position:absolute;translate:-50% -50%}
-.chs-pv__card{rotate:calc(-0.571deg * var(--ts-tilt));position:absolute;right:var(--ts-space-3);bottom:var(--ts-space-3);max-width:62%;display:flex;flex-direction:column;gap:var(--ts-space-1);padding:var(--ts-space-2) var(--ts-space-3);border-radius:var(--ts-radius-m);background:var(--ts-sheet-open);color:var(--ts-ink);box-shadow:var(--ts-shadow-floating)}
+.chs-pv__card{rotate:calc(-0.571deg * var(--ts-tilt));position:relative;max-width:72%;display:flex;flex-direction:column;gap:var(--ts-space-1);padding:var(--ts-space-2) var(--ts-space-3);border-radius:var(--ts-radius-m);background:var(--ts-sheet-open);color:var(--ts-ink);box-shadow:var(--ts-shadow-floating)}
 .chs-pv__t{font:600 var(--ts-size-body)/1.2 var(--ts-font-display);color:var(--ts-ink)}
 .chs-pv__l{font:400 var(--ts-size-caption)/1.3 var(--ts-font-body);color:var(--ts-ink-2)}
 .chs-lede{color:var(--ts-ink-2)}
@@ -106,5 +108,6 @@
 .ph:not(.ts-fmt-wide):not(.ts-fmt-land) .chs-pv{aspect-ratio:16/5}
 .ph.ts-fmt-land .chs--look .chs-pv{aspect-ratio:16/9;align-self:center}
 .ph.ts-fmt-phone-l .chs-pv__l{display:none}
-.ph.ts-fmt-phone-l .chs-pv__card{right:var(--ts-space-2);bottom:var(--ts-space-2);max-width:72%;padding:var(--ts-space-1) var(--ts-space-2)}
+.ph.ts-fmt-phone-l .chs-pv{padding:var(--ts-space-2)}
+.ph.ts-fmt-phone-l .chs-pv__card{max-width:72%;padding:var(--ts-space-1) var(--ts-space-2)}
 .ph.ts-fmt-phone-l .chs-pv__t{font-size:var(--ts-size-caption)}

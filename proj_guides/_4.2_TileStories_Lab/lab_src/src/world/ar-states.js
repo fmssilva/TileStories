@@ -26,7 +26,7 @@ var AR_RULES={find_words_s:3,lost_fade_s:1,again_words_s:4,lock_ms:700,flat_min:
 /* each state: its words (none · after a delay · now · a mark · its owner's), its visual (scan · lock · flat · none), the markers, its
    notice's icon and words, and what Unity reads for it */
 var AR_STATES=[
-  {id:"finding",name:"Finding the wall",words:"after",after:"find_words_s",visual:"scan",markers:"hidden",icon:"scan",title:"ar_find",line:"ar_find_line",unity:"Localising"},
+  {id:"finding",name:"Finding the wall",words:"after",after:"find_words_s",before:"mark",visual:"scan",markers:"hidden",icon:"scan",title:"ar_find",line:"ar_find_line",unity:"Localising"},
   {id:"found",name:"Wall found",words:"none",visual:"lock",markers:"fade in",unity:"the lock (Localising or Relocalising → Tracking)"},
   {id:"away",name:"Pointed away",words:"now",visual:"none",markers:"off the screen",icon:"scan",title:"main_hint",line:"main_hint_line",unity:"Tracking · LookAwayRule Away"},
   {id:"dark",name:"Too dark",words:"now",visual:"none",markers:"shown",icon:"sun",title:"ar_dark",line:"ar_dark_line",unity:"Limited · InsufficientLight"},
@@ -34,7 +34,7 @@ var AR_STATES=[
   {id:"far",name:"Too far",words:"now",visual:"none",markers:"hidden",icon:"frame",title:"ar_far",line:"ar_far_line",unity:"Limited · InsufficientFeatures, the wall's plane past its reach"},
   {id:"close",name:"Too close",words:"its owner",visual:"none",markers:"shown",owner:"spot.back",unity:"StandingSpotRule (safety)"},
   {id:"nowall",name:"Lost the wall",words:"after",after:"lost_fade_s",visual:"none",markers:"hidden after 1 s",icon:"scan",title:"main_hint",line:"main_hint_line",unity:"ArSessionState Lost, no reason known"},
-  {id:"reloc",name:"Finding it again",words:"after",after:"again_words_s",visual:"scan",markers:"ghosted",icon:"scan",title:"ar_again",line:"ar_again_line",unity:"Relocalising"},
+  {id:"reloc",name:"Finding it again",words:"after",after:"again_words_s",before:"mark",visual:"scan",markers:"ghosted",icon:"scan",title:"ar_again",line:"ar_again_line",unity:"Relocalising"},
   {id:"flat",name:"A phone without AR",words:"mark",visual:"flat",markers:"shown",icon:"grid",title:"main_flat",unity:"ARSession None / Unsupported"},
   {id:"camoff",name:"The camera off",words:"now",visual:"flat",markers:"shown",icon:"camera",title:"ar_camoff",line:"ar_camoff_line",action:"ar_camoff_on",unity:"CameraUnavailable, permission revoked"},
   /* round L3g: the camera not on yet (Continue without camera, or refused at its panel): the wall's photo, one quiet mark with Turn on the camera */
@@ -70,7 +70,8 @@ function arPick(){return D.app.main.arPanel.photo!==false&&!LAB.noAR&&!(P.prefs&
 function arCloseP(){return{aria:TXT("ar_close"),attrs:' data-ar="x"'}}
 function arHintHtml(){var id=arNow(),s=arState(id);if(!s||s.words==="none"||s.words==="its owner")return["",""];
   if(s.words==="mark"){if(id==="nocam"&&G.gd&&G.gd.pages)return["",""];return[compHtml("message",{form:"system",tone:"info",icon:s.icon,compact:true,text:TXT(s.title),actions:s.action?[{label:TXT(s.action),attrs:' data-ar="cam"'}]:null}),"mn-flat ar-hint ar-hint--"+id]}
-  if(id!=="camoff"&&!D.app.main.hints.tracking)return["",""];if(s.words==="after"&&arFor()<AR_RULES[s.after])return["",""];
+  /* round V7h0 (the state always in view): before its delay a state with before "mark" shows its title as the quiet one-line mark */
+  if(id!=="camoff"&&!D.app.main.hints.tracking)return["",""];if(s.words==="after"&&arFor()<AR_RULES[s.after])return s.before==="mark"?[compHtml("message",{form:"system",tone:"info",icon:s.icon,compact:true,text:TXT(s.title)}),"mn-flat ar-hint ar-hint--"+id+" ar-hint--mark"]:["",""];
   return[compHtml("message",{form:"system",tone:id==="camoff"?"warn":"info",icon:s.icon,text:TXT(s.title),sub:TXT(s.line),hook:"mn-hintp",actions:s.action?[{label:TXT(s.action),attrs:' data-ar="on"'}]:null,pick:AR_PICK.indexOf(id)>=0?arPick():null,close:arCloseP()}),
     "mn-hint ar-hint ar-hint--"+id+" ts-sysdock__item--wide"]}
 /* words show over the wall now (Azu steps back, nothing unprompted starts; the mark is not words) */
@@ -163,7 +164,8 @@ function arPanelFit(){var pn=ph.querySelector(".ar-pop .ar-panel");if(!pn)return
   if(pop&&btn){pop.style.marginLeft="";var pr=phRect(pop),br=phRect(btn),ml=br.l+br.w-(pr.l+pr.w);if(ml>0)pop.style.marginLeft=Math.round(ml)+"px"}
   var r=phRect(pn),bar=ph.querySelector(".mn-bar .ts-navbar"),bb=bar&&bar.getClientRects().length?phRect(bar):null,b=bb&&bb.w>bb.h?bb.t:ph.offsetHeight-(parseFloat(themeVar("--ts-safe-bottom"))||0);
   pn.style.maxHeight=Math.max(160,Math.floor(b-r.t-m))+"px"}
-function arPanelHtml(){var w=arPanelWords(),id=arNow(),now=performance.now(),P0=ui.arPop;
+/* (round V7h0: a state's mark and its notice after the delay are two panels: the notice comes out of the button anew, with its own time) */
+function arPanelHtml(){var w=arPanelWords(),id=arNow()+(/ar-hint--mark/.test(w[1]||"")?":mark":""),now=performance.now(),P0=ui.arPop;
   if(!w[0]){if(P0&&!P0.asked)ui.arPop=null;if(!P0||!P0.asked)return""}
   if(!P0||P0.id!==id&&!P0.asked){P0=ui.arPop={id:id,t0:now};if(AR_STAY.indexOf(id)<0){clearTimeout(LAB.ar.fold);LAB.ar.fold=setTimeout(arFold,AR_RULES.fold_s*1000)}}
   if(!w[0])return"";var out=P0.fold?now-P0.fold:-1,dur=themeMs("--ts-duration-slow")||350;if(out>=dur)return"";

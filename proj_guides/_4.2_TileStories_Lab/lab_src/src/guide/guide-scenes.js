@@ -77,4 +77,4 @@ AGSCENES.push({id:"v1b_azu_drag",where:"wall",label:"V1b · move Azu: drag him f
       ev=function(t,x,y,el){(el||document).dispatchEvent(new PointerEvent(t,{bubbles:true,clientX:x,clientY:y,pointerId:1,button:0}))},x=r.left+r.width/2,y=r.top+r.height/2,tx=P0.right-20,ty=P0.top+P0.height*0.45;
     ev("pointerdown",x,y,az);for(var i=1;i<=6;i++)ev("pointermove",x+(tx-x)*i/6,y+(ty-y)*i/6);ev("pointerup",tx,ty);
     return gsWait(500).then(function(){d.home=P.prefs.azuHome;renderPhone(false);return gsWait(200)}).then(function(){var a=ph.querySelector(".azfab"),q=a&&a.getBoundingClientRect();d.free=!!a&&a.classList.contains("az-free");
-      d.edge=!!q&&q.right>P0.right-2&&q.left<P0.right;return[!!d.home&&d.home.side==="right"&&d.free&&d.edge,"Azu at the right edge after a drag and a redraw",d]})}});
+      /* round V7h0: at the edge = his whole figure a space-2 inside it (never leaning past) */var k=P0.width/ph.offsetWidth,m=(parseFloat(themeVar("--ts-space-2"))||8)*k;d.edge=!!q&&q.right<=P0.right+0.5&&q.right>=P0.right-m-2*k;return[!!d.home&&d.home.side==="right"&&d.free&&d.edge,"Azu at the right edge after a drag and a redraw",d]})}});

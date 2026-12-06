@@ -76,7 +76,9 @@ function pointersFit(root){var ps=[].slice.call(root.querySelectorAll(".mn-ptr")
     // pushed back onto an obstacle by a pointer before it (round P10.2: Azu over the bar): go up over both instead
     var ob=models.filter(hit)[0];if(ob){y=ob.t-gap-h/2;for(var n=0;n<placed.length;n++){var pr2=placed.filter(hit)[0];if(!pr2)break;y=pr2.t-gap-h/2}if(y-h/2<t0||models.some(hit)){el.hidden=true;return}}
     if(y+h/2>b0){el.hidden=true;return}
-    el.style.left=left.toFixed(0)+"px";el.style.top=(y-h/2).toFixed(0)+"px";el.classList.add("placed");placed.push({l:left,r:left+w,t:y-h/2,b:y+h/2})})}
+    el.style.left=left.toFixed(0)+"px";el.style.top=(y-h/2).toFixed(0)+"px";el.classList.add("placed");placed.push({l:left,r:left+w,t:y-h/2,b:y+h/2})});
+  /* round V7h0: every redraw of the pointers (a state, a setting, the camera) hides those under an open control at once (world/world.js) */
+  if(typeof worldHideUnder==="function")worldHideUnder()}
 /* round V4 (M3j: labels yield to keep-out boxes): an edge pointer placed on the screen is a keep-out box for the wall's names (world/
    world.js wallLabelsDraw: a name it would cover moves beside it, its leader line drawn), so a pointer never sits over a place's name.
    Unity: the pointer layer registers its rects in Wall's KeepOutRegistry */
