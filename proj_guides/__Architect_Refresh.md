@@ -140,8 +140,9 @@ Sequência:
 Regras novas de 06 dez: ordem de cada feature (tab App como está → override → propor elemento); verificar as condições do agente antes de lançar; 4 dimensões nas páginas; uma ideia uma vez; domínios com limites; palavras dele no DECISIONS no mesmo dia.
 
 ### 10.1 A correr
-- Unity: **APPU-1b** (motor do tema; ~115 ficheiros por commitar desde a APPU-1; retomado depois do reinício) · `scratchpad/appu1b_go.md`.
-- Lab (src): **V9L2** (estrutura do world container; já ia a meio, acaba e não se lança mais nada do mundo) · `scratchpad/v9l2_go.md`. Depois do commit: lançar a **V7i**.
+- Feito 06 dez: APPU-1b (motor do tema) + V9L2 (world container: regras gerais em 2.5, cada cliente no seu nó) → 9ee061e. test9z [bubble] fica (antigo, dobra na próxima ronda do tour).
+- Unity: **CORE** (mandado por mim, triagem sem correções). Vermelhos já decididos → passo 0 da APPU-2: contraste do marigold pelo papel, famílias de etiquetas Playful claro, contagens do EditorRowDrawersTests.
+- Lab (src): **V7i** (tab App à mão; `scratchpad/v7i_go.md`); plano para mim primeiro.
 - Páginas abertas para ele: confirmação A+B 2.ª passagem `7fHzb7NnCXqneMrzU3or6h`; V7g `24GhPbq3q54KATBmV8Z9vb` (em pausa); V2b2 `EQvYbRdE3SKWSd7MWXhAMX` (comentada, em pausa).
 
 ### 10.2 Unity (fila)
