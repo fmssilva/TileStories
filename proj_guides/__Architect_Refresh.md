@@ -127,7 +127,8 @@ Cada passo de mandar um agente implementar uma ronda no lab ou no unity, seguir 
 Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que falta. O `__Architect_Todo.md` aponta para aqui.
 
 ### 10.1 A correr
-- Lab (src): **V7h0 · Limpar antes de mostrar** (7 coisas partidas que a confirmação A+B encontrou: avisos RA cortados no Playful; etiquetas através do vidro Premium; Azu cortado à esquerda; textos do onboarding Playful; procura da parede sem palavras; linha do tablet; folga do «Parar» e «Não» escuro + duração dos tours num só número + test11i) e volta a capturar a página `conf_ab_validacao.html` · brief `scratchpad/v7h0_go.md`. Depois: publicar a confirmação A+B para ele.
+- Nada no Lab: à espera das decisões dele (V7g maqueta; confirmação A+B).
+- Servidor `tools/serve.py` PID 36684 (porta 8642) deixado pela V7h0; o agente não o pôde parar; perguntar ao developer.
 
 ### 10.2 Unity (fila)
 1. **DeviceBuild + sessão no tablet:** segunda 7 dez, a build feita no próprio dia, antes da sessão (FULL verde a 05 dez; a chave colada uma vez no painel; `_6.15/T4_monday_checklist.md`).
@@ -153,6 +154,7 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 
 ### 10.3 Lab (fila)
 1. **E1 · Topo do Editor arrumado** ✅ 357d291 (patch do índice aplicado na V7e, passo 0).
+0. **V7h0 · Limpar antes de mostrar** ✅ c9c8d76 (avisos RA cabem; o vidro esconde nomes; Azu inteiro; linha «Looking for the tiles»; linha do tablet; uma só duração dos tours; onboarding Playful) · **Confirmação A+B publicada** `LpggXKXXx7U9FbFyzKje52` (24 ecrãs × 4 looks). Fica: test9z [bubble] (tempo do salto da bolha, `guidance/present.js`) → passo 0 do build da V7g; Aurora a 5 cliques (abrir a dobra sozinha); palavras «Use the wall photo».
 1a. **V7g1 · bugs reais** ✅ 13956c7 (dica e sentar do Azu: causas reais eram a cena e a opacidade; texto de acento = `--ts-accent-text` 5,9:1, o anel #C25E00 só em ícones (4,1:1); test11l e test10g liam chaves mortas (`style`, `look`) e foram corrigidos). **Para o passo 0 do build da V7g:** duração dos tours = UM número para todas as línguas, de uma só fonte (a V7g1 deixou cada língua com a sua, contra a regra da V7d); test11i pára em [darkpanels] (linha Aurora em ap:mat); test9z [bubble] 165 px.
 1b. **V7g0 · Correções do CORE** ✅ 0010eae (página 8,2 → 6,6 MB com `tools/trim_page.js`; erro «label» = nextUp com palavra vazia; Aurora só no Vidro; 2.5 título; test15x no V1f4; 14 testes verdes; o resto → V7g1).
 2. **V7d3 · Limpeza** ✅ 15dac89 (catraca 65→10 seletores e 12→4 verificações; Aurora opção do Vidro; Balão escolhível; Foco e Movimento na 1.5 `pol:access`; um solver com os pés do Azu; a linha do tablet esconde chips; borda Premium 1 px; prints `design_review/v7d3/`).
@@ -189,7 +191,8 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 | V4 marcadores na parede real + portas · `7qqd6djnZATBhRkSg4Hp2b` | absorvida pela V9 + V7f (não pedir à parte) |
 | V7e efeitos + modelos (maqueta) · `55vyAdWjGLcaUGa7ZLcYs4` | ✅ 05 dez |
 | V7d2 estilos certos (auditoria + maqueta) · `CPsfFsh9QPoN7ojjgLc8Eo` | ✅ 05 dez, com acrescentos |
-| V7d2 construído (4 colunas: Premium/Playful × claro/escuro) · `QQw9Lt5ijXNe5MQw3x16a1` | 👀 aberta |
+| V7d2 construído (4 colunas: Premium/Playful × claro/escuro) · `QQw9Lt5ijXNe5MQw3x16a1` | substituída pela confirmação A+B |
+| Confirmação da tab App A+B · `LpggXKXXx7U9FbFyzKje52` | 👀 aberta |
 | V7g Explorar, Procurar, Tu, Definições (maqueta) · `24GhPbq3q54KATBmV8Z9vb` | 👀 aberta (4 perguntas: porta no Explorar = componente da 6.1; esconder engrenagem e RA ao procurar; o mapa como linha da folha; nós 6.5 e 1.10 movidos) |
 | V6 estilos · V7 bloco 0 · V8 catálogo · Eficiência · V9 mundo | ✅ |
 
@@ -228,8 +231,8 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 Tudo está em `_4.2_TileStories_Lab/design_review/`. Cada grupo é reconfirmado numa página nova, com os estilos finais (telemóvel ao alto × Premium/Playful × claro/escuro), e só mostra o que mudou ou partiu.
 | Grupo | Docs de origem | Quando | Estado |
 |---|---|---|---|
-| A · Da entrada ao ecrã RA | l2e_ok, l2f_ok, l3d_ok, l3e_ok, l3g_ok, screens_1, main_ar_1, v1_validacao, v1b_validacao | confirmação V1 (a) | ⏳ |
-| B · O ecrã RA em pormenor | v1f…v1f4, v2 (On tap + Vida da parede), l3b_ok (toque), l3f_ok (estados RA), world_1, v4 (marcadores), v9 | confirmação V2 (b) | ⏳ |
+| A · Da entrada ao ecrã RA | l2e_ok, l2f_ok, l3d_ok, l3e_ok, l3g_ok, screens_1, main_ar_1, v1_validacao, v1b_validacao | confirmação V1 (a) | 👀 página `LpggXKXXx7U9FbFyzKje52` |
+| B · O ecrã RA em pormenor | v1f…v1f4, v2 (On tap + Vida da parede), l3b_ok (toque), l3f_ok (estados RA), world_1, v4 (marcadores), v9 | confirmação V2 (b) | 👀 mesma página |
 | C · O cartão e os blocos | blocks_1…7, media_1, media_2, library_1 | depois da V7f (página "o cartão com os estilos finais") | ⏳ |
 | D · Definições, Ajuda, Explorar, Tu | v3 | processo normal V3 (maqueta primeiro) | ⏳ |
 | E · Marcadores e portas no mundo | v4 + v9 | processo normal V4 (dentro do world container) | ⏳ |
