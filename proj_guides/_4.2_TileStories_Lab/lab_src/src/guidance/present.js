@@ -146,13 +146,21 @@ function gdPresent(c){gdClearEls();var it=c.item,az=gdMascot();
    placed, and goes on following after the hop until the tip is placed again from where Azu landed (gdPlacedWhen). Where the 3D does not
    draw, the still's box carries it and it lands on its solved place) */
 function gdHeadPt(az){var cv=Azu3D.canvas(),h=Azu3D.state().headAt;if(!az||!cv||!h||!az.contains(cv))return null;var C=gdPR(cv);return{x:C.l+h.x*(C.r-C.l),y:C.t+h.y*(C.b-C.t)}}
-function gdBubFollow(c,az,B,dx,dy,ms){var t0=performance.now(),W=ph.offsetWidth,H=ph.offsetHeight,p0=null,o0=null;
+/* round V7h1: where its place beside the head would leave the phone (Azu still at his home, a tip far off), the bubble takes the head's
+   other side (its tail flipped, its tip on the head box's far edge) until its own side fits again: never pushed off the head by the phone's edge */
+function gdBubFollow(c,az,B,dx,dy,ms){var t0=performance.now(),W=ph.offsetWidth,H=ph.offsetHeight,p0=null,o0=null,b0=ph.querySelector(".gdbub:not(.gd-out)"),side0=b0?b0.dataset.tail:"";
   (function fol(){var b=ph.querySelector(".gdbub:not(.gd-out)");if(!b||G.gd.cur!==c||c.placedAt)return;var a=gdMascot()||az,tr=String(getComputedStyle(a).translate||"0px 0px").split(" ").map(parseFloat),x=isFinite(tr[0])?tr[0]:0,y=isFinite(tr[1])?tr[1]:0,
       past=performance.now()-t0>=ms+40,p=gdHeadPt(a),l,t;
     /* the bone's point from the first frame the live canvas draws in the host (it moves there as the tip begins) */
     if(p&&!p0){p0=p;o0={l:B.l+x-dx,t:B.t+y-dy}}if(!p0)p=null;
     if(p){l=o0.l+p.x-p0.x;t=o0.t+p.y-p0.y}else if(past){l=B.l;t=B.t}else{l=B.l+x-dx;t=B.t+y-dy}
-    l=Math.max(GD_GUT,Math.min(W-GD_GUT-b.offsetWidth,l));t=Math.max(44,Math.min(H-GD_GUT-b.offsetHeight,t));
+    var bw=b.offsetWidth,bh=b.offsetHeight,cl=function(v){return Math.max(GD_GUT,Math.min(W-GD_GUT-bw,v))},ct=function(v){return Math.max(44,Math.min(H-GD_GUT-bh,v))},tail=side0;
+    var hz=side0==="left"||side0==="right";if(hz&&Math.abs(cl(l)-l)>2||(side0==="up"||side0==="down")&&Math.abs(ct(t)-t)>2)tail={left:"right",right:"left",up:"down",down:"up"}[side0];
+    if(side0&&b.dataset.tail!==tail)b.dataset.tail=tail;
+    /* flipped: the tail's tip just inside the head box's far edge (its reach past the bubble's edge read from the drawn tail) */
+    if(tail!==side0){var hd=gdHeadOf(gdFigure(a)||gdPR(a)),tl=b.querySelector(".gdtail"),T=tl?gdPR(tl):null,Bb=gdPR(b),ext=!T?0:tail==="left"?Bb.l-T.l:tail==="right"?T.r-Bb.r:tail==="up"?Bb.t-T.t:T.b-Bb.b;
+      if(tail==="left")l=hd.r-2+ext;else if(tail==="right")l=hd.l+2-ext-bw;else if(tail==="up")t=hd.b-2+ext;else t=hd.t+2-ext-bh}
+    l=cl(l);t=ct(t);
     b.style.left=Math.round(l)+"px";b.style.top=Math.round(t)+"px";if(!(past&&!p)&&performance.now()-t0<ms+1700)requestAnimationFrame(fol)})()}
 /* the rings: on a marker it sits in the wall's layer under the markers, so the marker and its name are drawn over it (never covered; a
    redrawn wall gets it back); round the ✦ it sits just under the button's own layer */

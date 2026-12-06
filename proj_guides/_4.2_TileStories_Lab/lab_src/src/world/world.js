@@ -247,9 +247,12 @@ function wallLabelPt(o){var st=parseFloat(themeVar("--ts-text-step"))||1,f=parse
    the frame and wallLabelsDraw places them all at once (world/labels.js: they make room for each other and stay inside the screen) */
 function drawWallLabel(e,text,x,y,k,P,alpha,anchor,p){if(alpha<=0||!text)return;var c=e.ctx,pt=wallLabelPt(P);
   c.save();c.font=wallLabelFont(P,pt,k);var tw=c.measureText(text).width;c.restore();
-  var padX=10*k,hg=(pt+12)*k,w=P.label_style==="chip"||P.label_style==="plate"?tw+2*padX:tw+0.6*padX,lx=anchor==="center"?x-w/2:x;
+  /* round V7h1: Balloon's Category dot (ts-touch-catdot) before a plate's words: its category's colour, ringed in the plate's ink */
+  var padX=10*k,hg=(pt+12)*k,dot=P.label_style==="plate"&&p&&ph.classList.contains("ts-touch-catdot")?pt*0.5*k:0,dg=dot?pt*0.4*k:0,w=(P.label_style==="chip"||P.label_style==="plate"?tw+2*padX:tw+0.6*padX)+dot+dg,lx=anchor==="center"?x-w/2:x;
   if(anchor==="center"&&p&&y+hg/2>(e.H-e.g.oy)/e.sc)y=p.pos.y-(y-p.pos.y);
-  WORLD.labels.push({text:text,P:P,k:k,alpha:alpha,p:p,pt:pt,padX:padX,box:{x:lx,y:y-hg/2,w:w,h:hg}})}
+  WORLD.labels.push({text:text,P:P,k:k,alpha:alpha,p:p,pt:pt,padX:padX,dot:dot,dg:dg,box:{x:lx,y:y-hg/2,w:w,h:hg}})}
+/* the category dot (round V7h1): the category's colour, ringed in the ink the plate set (its fillStyle) */
+function wallCatDot(c,x,y,q){var ink=c.fillStyle;c.save();c.beginPath();c.arc(x,y,q.dot/2,0,7);c.fillStyle=c32(wallCat(q.p).color,1);c.fill();c.lineWidth=1.5*q.k;c.strokeStyle=ink;c.stroke();c.restore()}
 function wallLabelFont(P,pt,k){return(P.label_face==="display"?600:700)+" "+(pt*k)+"px "+themeVar(P.label_face==="display"?"--ts-font-display":"--ts-font-body")}
 /* round L1b (the three families): a place's name on the wall is the content family, the story's own words: a paper plate, the display
    face (serif in Premium, Fredoka in Playful), tied to its place; Premium tops it with the motif's small arch tab, Playful draws its edge
@@ -371,7 +374,7 @@ function wallLabelsDraw(e){var L0=WORLD.labels;WORLD.labels=[];WORLD.placed=[];i
       /* round L1c: its ink and its words' size on the phone, for the contrast walk (components/ds-scenes.js) */
       ink:P.label_style==="plate"||P.label_style==="chip"?C.labelInk:C.mode==="light"?c32(WALL_ART.under,1):c32(WALL_ART.white,1),px:q.pt*k*e.sc,
       /* round V1d: the words' own box (the plate's or chip's padding off; the halo text's smaller lead), for the contrast walk */
-      tb:(function(){var px=q.pt*k*e.sc,pl=P.label_style==="plate"||P.label_style==="chip"?q.padX:q.padX*0.3;return{x:(b.x+pl)*e.sc+e.g.ox,y:y*e.sc+e.g.oy-px/2,w:(b.w-2*pl)*e.sc,h:px}})()});
+      tb:(function(){var px=q.pt*k*e.sc,pl=P.label_style==="plate"||P.label_style==="chip"?q.padX:q.padX*0.3,dd=(q.dot||0)+(q.dg||0);return{x:(b.x+pl+dd)*e.sc+e.g.ox,y:y*e.sc+e.g.oy-px/2,w:(b.w-2*pl-dd)*e.sc,h:px}})()});
     /* round V7f2: a name meeting an open control hides (the Label class hides under controls: one band rule, never a corner peeking out) */
     var L1=WORLD.placed[WORLD.placed.length-1];if(!r.hidden&&D.wall.world.label.hide==="hide"&&worldBoxUnder({l:L1.x,t:L1.y,w:L1.w,h:L1.h}))r.hidden=L1.hidden=true;if(r.hidden)return;
     c.save();c.globalAlpha=q.alpha;
@@ -379,7 +382,7 @@ function wallLabelsDraw(e){var L0=WORLD.labels;WORLD.labels=[];WORLD.placed=[];i
       c.save();c.globalAlpha=q.alpha*o.leader_line_opacity;c.strokeStyle=C.labelInk;c.lineWidth=1.2*k;if(o.leader_line_style==="dashed")c.setLineDash([3*k,3*k]);c.beginPath();c.moveTo(q.p.pos.x,q.p.pos.y);
       if(o.leader_line_style==="elbow")c.lineTo(q.p.pos.x,ty);c.lineTo(tx,ty);c.stroke();c.restore()}
     c.font=wallLabelFont(P,q.pt,k);c.textBaseline="middle";
-    if(P.label_style==="plate"){wallPlateDraw(c,b,q,C,e);if(!LAB.inkHide)c.fillText(q.text,b.x+q.padX,y+0.5*k)}
+    if(P.label_style==="plate"){wallPlateDraw(c,b,q,C,e);if(q.dot)wallCatDot(c,b.x+q.padX+q.dot/2,y,q);if(!LAB.inkHide)c.fillText(q.text,b.x+q.padX+(q.dot?q.dot+q.dg:0),y+0.5*k)}
     else if(P.label_style==="chip"){c.save();c.shadowColor=c32(WALL_ART.black,0.25);c.shadowBlur=6*k*e.sc*e.dpr;c.shadowOffsetY=1.5*k*e.sc*e.dpr;c.fillStyle=C.label;c.beginPath();c.roundRect(b.x,b.y,b.w,b.h,b.h/2);c.fill();c.restore();
       c.fillStyle=C.labelInk;if(!LAB.inkHide)c.fillText(q.text,b.x+q.padX,y+0.5*k)}
     else{c.lineJoin="round";c.lineWidth=4*k;c.strokeStyle=C.mode==="light"?c32(WALL_ART.white,0.92):c32(WALL_ART.night,0.85);c.strokeText(q.text,b.x+q.padX*0.3,y);c.fillStyle=C.mode==="light"?c32(WALL_ART.under,1):c32(WALL_ART.white,1);if(!LAB.inkHide)c.fillText(q.text,b.x+q.padX*0.3,y)}

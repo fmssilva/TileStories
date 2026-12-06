@@ -79,7 +79,9 @@
 .ts-style-balloons .ts-pointer--kind-4{--tag:var(--ts-role-play);--tag-lip:var(--ts-role-play-lip);--tag-ink:var(--ts-role-play-ink)}
 .ts-style-balloons .ts-pointer.ts-pointer{background:var(--tag, var(--ts-app-glass));color:var(--tag-ink, var(--ts-ink))}
 .ts-style-balloons .ts-pointer small{color:var(--tag-ink, var(--ts-ink-2))}
-.ts-style-balloons .ts-pointer__dot{display:none}
+.ts-style-balloons:not(.ts-touch-catdot) .ts-pointer__dot{display:none}
+/* round V7h1 (the developer, 06 Dec): Balloon's Category dot: the category's colour on the tint, ringed in the tag's ink (seen on any tint) */
+.ts-touch-catdot .ts-pointer__dot{box-shadow:0 0 0 var(--ts-outline-width) var(--tag-ink, var(--ts-ink))}
 .ts-frames-gen .ts-pointer:not(.ts-pointer--look-dot):not(.ts-pointer--look-arrow){border:var(--ts-outline-width) solid var(--ts-clear);border-image:var(--kg-pill-up-s);box-shadow:0 var(--ts-lip-s) 0 0 var(--tag-lip, var(--ts-shadow-hard))}
 .ts-style-balloons .ts-pointer:nth-of-type(odd){rotate:calc(-0.7deg * var(--ts-tilt))}
 .ts-style-balloons .ts-pointer:nth-of-type(even){rotate:calc(0.6deg * var(--ts-tilt))}

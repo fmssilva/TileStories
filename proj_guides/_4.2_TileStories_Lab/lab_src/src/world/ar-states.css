@@ -36,12 +36,10 @@
 /* round V1b: the AR panel under the top row, zooming out of the AR button (its origin the button's centre, the row's trailing end) and
    folding back into it; Reduce Motion: a fade. The animation's negative delay (world/ar-states.js) keeps its time across a redraw.
    tween: ArStateHintView (scale, opacity; transform-origin on the button) */
-.ar-pop{flex:1 0 100%;min-width:0;max-width:100%;pointer-events:auto;transform-origin:calc(100% - var(--ts-touch-target) / 2) calc(var(--ts-touch-target) / -2 - var(--ts-space-2));animation:arPopIn var(--ts-duration-slow) var(--ts-ease) both}
-.ar-pop--out{animation-name:arPopOut;pointer-events:none}
-@keyframes arPopIn{0%{opacity:0;scale:.12}100%{opacity:1;scale:1}}   /* tween: ArStateHintView in (scale from the AR button, opacity) */
-@keyframes arPopOut{0%{opacity:1;scale:1}100%{opacity:0;scale:.12}}   /* tween: ArStateHintView out (scale into the AR button, opacity) */
-.ph.ts-motion-reduced .ar-pop{animation-name:tsFade}
-.ph.ts-motion-reduced .ar-pop--out{animation-name:tsFade;animation-direction:reverse}
+/* round V7h1: its motion is the style's "A panel enters" preset (ts-enter--<preset>, services/motion.css) from --ox / --oy (the button's
+   centre, world/ar-states.js arPopOrigin; this fallback until the first fit); the fold the same preset reversed */
+.ar-pop{flex:1 0 100%;min-width:0;max-width:100%;pointer-events:auto;--ox:calc(100% - var(--ts-touch-target) / 2);--oy:calc(var(--ts-touch-target) / -2 - var(--ts-space-2))}
+.ar-pop--out{animation-direction:reverse;pointer-events:none}
 .ar-pop .ts-msg{margin:0}
 /* round V1c: the AR status panel: the light glass under words (30 §3.5: --ts-glass-read, its dark ink, the thin rim, a fitted shadow); the
    state's head (the AR cube on a disc with its status dot, the name, the state, what to do), then one-line rows; it scrolls inside its room

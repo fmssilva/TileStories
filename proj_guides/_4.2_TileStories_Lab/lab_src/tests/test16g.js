@@ -9,13 +9,15 @@
 // [tilt]        Playful: the pointers, the Mini and a dialog's panel rest tilted (0.3-2 degrees), a dialog's buttons straight, the bar, the
 //               sheet and a row of buttons never; Premium: nothing tilts.
 // [shine]       Playful light and dark: the line sprite of the lip-under buttons and the panel's frame carry the shine (an oval of --ts-shine).
-// [nodots]      Playful: no category dot on a tag, each tag tinted by its kind (a role tint, not the glass); Premium keeps the dot.
+// [catdot]      Playful (Balloon's Category dot, on by default; the developer, 06 Dec): every tag tinted by its kind (a role tint, not the
+//               glass) carries its category's colour dot, ringed in the tag's ink, and the wall's names make room for theirs; Off: none;
+//               Premium keeps the dot on its pointers.
 // [essentials]  App › 1.2.1 Tokens › Style essentials by real clicks: on Balloons its Line (Brush) writes Materials › Balloon's outline (the one
 //               cell 1.2.10 shows) in one Undo step; the chip says what the phone shows and follows Light ‖ Dark; on Glass the opacity row.
-// MUTATE=1 (or a list: onedensity, balloonsdark, roles, tilt, shine, nodots, essentials): one break per family turns its check red.
+// MUTATE=1 (or a list: onedensity, balloonsdark, roles, tilt, shine, catdot, essentials): one break per family turns its check red.
 const { chromium, labUrl } = require('./pw');
 const { bar } = require('./bar');
-const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? ['onedensity', 'balloonsdark', 'roles', 'tilt', 'shine', 'nodots', 'essentials'] : process.env.MUTATE.split(',')) : [];
+const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? ['onedensity', 'balloonsdark', 'roles', 'tilt', 'shine', 'catdot', 'essentials'] : process.env.MUTATE.split(',')) : [];
 (async () => {
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' });
   const p = await b.newPage({ viewport: { width: 1400, height: 900 } });
@@ -30,7 +32,7 @@ const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? ['onedensity', 'b
   if (MUT.includes('roles')) await R('themeOptions("buttons").filter(function(o){return o.option==="soft"})[0].modes[0].tokens.colours.forEach(function(t){if(t.name==="--ts-role-destructive-ink")t.value="#1B1446"});applyTokens();""');
   if (MUT.includes('tilt')) await css('.ts-style-balloons .ts-navbar{rotate:1deg!important}');
   if (MUT.includes('shine')) await R('frameShine=function(){return""};applyTokens();""');
-  if (MUT.includes('nodots')) await css('.ts-style-balloons .ts-pointer__dot{display:block!important}');
+  if (MUT.includes('catdot')) await css('.ts-touch-catdot .ts-pointer__dot{display:none!important}');
   if (MUT.includes('essentials')) await R('D.app.v7fake={outline:"hand"};var _e=appEssentials;appEssentials=function(){return _e().replace(/D\\.app\\.materials\\.balloon\\.outline/g,"D.app.v7fake.outline")};""');
   if (MUT.length) console.log('MUTATION: ' + MUT.join(', '));
   await R('ui.device="phone_p";DEVICES.phone_p.h=844;if(G.gd){G.gd.manual=true;if(G.gd.cur)gdStop("t16g")}if(G.on)stopTour();closeOverlays();LAB.previewBar=false;P.profile.lang="en";P.profile.text="m";P.guide.mute=true;P.introSeen=true;P.profile.asked=true;D.guidance.on=false;D.app.welcome.on=false;D.card.hints.on=false;G.gd.camPerm="allowed";renderAll(false);""');
@@ -113,18 +115,23 @@ const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? ['onedensity', 'b
     ['light', 'dark'].every(m => sh[m].pill >= 0.5 && sh[m].panel >= 0.5 && sh[m].chip >= 0.5), sh);
   tsec('shine');
 
-  // ---------- [nodots] ----------
+  // ---------- [catdot] ----------
   const dots = {};
-  for (const s of ['playful', 'premium']) {
-    await bar(p, 'theme', s); await bar(p, 'mode', 'light'); await arMini();
-    dots[s] = await J(`(function(){var glass=getComputedStyle(ph).getPropertyValue("--ts-app-glass").trim(),o={dots:0,ptr:0,tints:[]};ph.querySelectorAll(".ts-pointer").forEach(function(e){if(!e.getClientRects().length)return;o.ptr++;
-      var d=e.querySelector(".ts-pointer__dot");if(d&&d.getClientRects().length&&getComputedStyle(d).display!=="none")o.dots++;o.tints.push(getComputedStyle(e).backgroundColor)});
+  for (const s of ['playful', 'premium', 'off']) {
+    if (s === 'off') await R('D.app.materials.balloon.catdot="off";renderAll(false);""');
+    await bar(p, 'theme', s === 'off' ? 'playful' : s); await bar(p, 'mode', 'light'); await arMini(); await W(400);
+    dots[s] = await J(`(function(){var o={dots:0,ringed:0,cat:0,ptr:0,tints:[],names:0,room:0};ph.querySelectorAll(".ts-pointer").forEach(function(e){if(!e.getClientRects().length)return;o.ptr++;
+      var d=e.querySelector(".ts-pointer__dot");if(d&&d.getClientRects().length&&getComputedStyle(d).display!=="none"&&d.offsetWidth>=8){o.dots++;if(/rgb/.test(getComputedStyle(d).boxShadow))o.ringed++;var p=placeById(e.dataset.mainptr),t=document.createElement("i");if(p){t.style.color=c32(wallCat(p).color,1);ph.appendChild(t);if(getComputedStyle(t).color===getComputedStyle(d).backgroundColor)o.cat++;t.remove()}}o.tints.push(getComputedStyle(e).backgroundColor)});
+      /* the wall's names: a plate's words start past its dot (their lead over the padding), read from where they landed */
+      (WORLD.placed||[]).forEach(function(q){if(q.hidden||q.off||!q.fam||!q.tb)return;o.names++;if((q.tb.x-q.x)/q.px>1.2)o.room++});
       var n=function(v){var c=themeRgba(v)||themeRgbaCss(v);return c?c.slice(0,3).join(","):v};o.tints=o.tints.map(n);o.roleTints=["story","save","guide","media","play"].map(function(k){return n(getComputedStyle(ph).getPropertyValue("--ts-role-"+k).trim())});return o})()`);
   }
-  const dp = dots.playful;
-  ok('[nodots] Playful: no category dot on a tag, each tag tinted by its kind (one of the five role tints); Premium keeps its dots',
-    dp.ptr >= 2 && dp.dots === 0 && dp.tints.every(t => dp.roleTints.includes(t)) && dots.premium.ptr >= 2 && dots.premium.dots === dots.premium.ptr, dots);
-  tsec('nodots');
+  const dp = dots.playful, df = dots.off;
+  await R('D.app.materials.balloon.catdot="on";renderAll(false);""');
+  ok('[catdot] Playful: each tag tinted by its kind (one of the five role tints) carries its category\'s colour dot, ringed; the wall\'s names make room for theirs; Off: none; Premium keeps its dots',
+    dp.ptr >= 2 && dp.dots === dp.ptr && dp.ringed === dp.ptr && dp.cat === dp.ptr && dp.tints.every(t => dp.roleTints.includes(t)) && dp.names >= 1 && dp.room === dp.names &&
+    df.ptr >= 2 && df.dots === 0 && df.room === 0 && dots.premium.ptr >= 2 && dots.premium.dots === dots.premium.ptr && dots.premium.room === 0, dots);
+  tsec('catdot');
 
   // ---------- [essentials] ----------
   await bar(p, 'theme', 'playful'); await bar(p, 'mode', 'light');

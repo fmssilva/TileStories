@@ -10,9 +10,14 @@
 // [panel]    the guide panel opened by the AI button and by Azu: the same rect, a full-width sheet above the bar.
 // [position] App › 1.3.4 › Composer › Mini position by real clicks: Above the bar puts the capsule in the AI button (the bar back, -10 s
 //            in the Mini); Replaces the bar brings it into the Mini; one Undo step.
+// [onbar]    round V7h1 (the developer, 06 Dec): a place tapped (On tap open): the bar stays, the AI button in its middle slot (never a lone
+//            corner button), the top row gives the top to On tap; the bar's Explore by a real tap goes to Explore; Azu carried over the bar's
+//            AI button: the drop halo's accent ring (not the orb's glow).
+// [toprow]   round V7h1: the top row at rest on a phone held upright: the filters button in the field, "Search or ask" whole beside it
+//            and the mic, Settings a gear (a cog, not rays).
 // MUTATE=1 (or a list of the families): one break per family turns its check red. Redo by hand: Ask Azu's console, scenes shell_mini and v1b_cardwall.
 const { chromium, labUrl } = require('./pw');
-const FAM = ['mini', 'capsule', 'stop', 'popout', 'panel', 'position'];
+const FAM = ['mini', 'capsule', 'stop', 'popout', 'panel', 'position', 'onbar', 'toprow'];
 const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? FAM : process.env.MUTATE.split(',')) : [];
 (async () => {
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' });
@@ -29,6 +34,8 @@ const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? FAM : process.env
   if (MUT.includes('popout')) await R('stepMediaOf=function(){return null};""');
   if (MUT.includes('panel')) await R('var _gp=gbPanelPlace;gbPanelPlace=function(d){_gp(d);if(G.gb.from==="azu"){d.style.bottom="auto";d.style.top="60px"}};""');
   if (MUT.includes('position')) await R('gbCapsuleHere=function(){return false};""');
+  if (MUT.includes('onbar')) await R('var _mb=mainBarOn;mainBarOn=function(){return _mb()&&!ui.tap};""');
+  if (MUT.includes('toprow')) await R('var st=document.createElement("style");st.textContent=".mainc .fd:not(.fd--open) [data-fdfilter][aria-pressed=false]{display:none!important}";document.head.appendChild(st);""');
   if (MUT.length) console.log('MUTATION: ' + MUT.join(', '));
   if (!MUT.includes('stop')) await R('D.guide.stopUndo="ask";""');
   await R('ui.device="phone_p";if(G.gd){G.gd.manual=true;if(G.gd.cur)gdStop("t16h")}if(G.on)stopTour();closeOverlays();LAB.previewBar=false;P.profile.lang="en";P.profile.text="m";P.profile.motion="reduced";P.guide.mute=true;P.guide.captions=true;P.introSeen=true;P.profile.asked=true;D.guidance.on=false;D.app.welcome.on=false;D.card.hints.on=false;G.gd.camPerm="allowed";P.prefs.azuTip=true;on("unprompted.busy",function(){return"t16h prints"});P.prefs.azuHome=null;D.app.main.miniPlayer="bar";if(LAB.wall!=="lisbon")setWall("lisbon");renderAll(false);""');
@@ -101,6 +108,24 @@ const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? FAM : process.env
     v1 === 'above' && q1.btn && !q1.mini && q1.b10 && q1.bar && !q2.btn && q2.mini && !q2.bar && v3 === 'above', { v1, q1, q2, v3 });
   await R('D.app.main.miniPlayer="bar";' + base);
   tsec('position');
+
+  // ---------- [onbar] ----------
+  await R(base); await W(400); await R('var q=D.wall.pois.filter(function(x){return x.card==="painting"&&!x.soon})[0];tapOpen(q.id);""'); await W(900);
+  const ob = await J('(function(){var bar=ph.querySelector(".mainc .mn-bar .ts-navbar"),g=ph.querySelector(".gbtn-wrap.onwall .gbtn");if(!bar||!g||!g.getClientRects().length)return{bar:!!bar,gb:!!g,tap:!!ui.tap};var B=phRect(bar),G1=phRect(g),cx=G1.l+G1.w/2,cy=G1.t+G1.h/2;' +
+    'return{tap:!!ui.tap,inBar:cx>B.l+B.w*0.3&&cx<B.l+B.w*0.7&&cy>B.t-G1.h/2&&cy<B.t+B.h,top:!!ph.querySelector(".mainc .mn-top")}})()');
+  const halo = await J('(function(){var g=ph.querySelector(".gbtn-wrap.onwall .gbtn");if(!g)return null;var r=g.getBoundingClientRect();gbDropHalo({clientX:r.left+r.width/2,clientY:r.top+r.height/2});var sh=getComputedStyle(g).boxShadow,ac=themeRgbaCss(getComputedStyle(ph).getPropertyValue("--ts-accent").trim()),on=g.classList.contains("gb-drop");g.classList.remove("gb-drop");return{on:on,ring:!!ac&&sh.indexOf(ac.slice(0,3).join(", "))>=0,sh:sh.slice(0,160)}})()');
+  await tap('.mainc .mn-bar [data-navsec="explore"]'); await W(500); const ex = await J('{view:ui.view,tap:!!ui.tap}');
+  ok('[onbar] On tap open: the bar stays with the AI button in its middle slot (no lone corner button), the top row gives the top to On tap; the bar\'s Explore (a real tap) opens Explore; Azu over the AI button: the drop halo\'s accent ring',
+    ob && ob.tap && ob.inBar && !ob.top && halo && halo.on && halo.ring && ex.view === 'explore' && !ex.tap, { ob, halo, ex });
+  tsec('onbar');
+
+  // ---------- [toprow] ----------
+  await R(base); await W(500);
+  const tr = await J('(function(){var q=ph.querySelector(".mainc .fd-q"),f=ph.querySelector(".mainc [data-fdfilter]"),m=ph.querySelector(".mainc .fd-mic"),s=document.createElement("span"),cs=getComputedStyle(q);s.textContent=q.placeholder;s.style.font=cs.font;s.style.position="absolute";s.style.whiteSpace="nowrap";ph.appendChild(s);var need=s.getBoundingClientRect().width/(ph.getBoundingClientRect().width/ph.offsetWidth);s.remove();' +
+    'var gear=ph.querySelector(\'[data-maintop="settings"] svg\');return{filter:!!f&&!!f.getClientRects().length&&getComputedStyle(f).display!=="none",mic:!!m,ph:q.placeholder,need:Math.round(need),have:Math.round(phRect(q).w),cog:!!gear&&!!gear.querySelector("path")&&gear.querySelector("path").getAttribute("d").split("L").length>=24}})()');
+  ok('[toprow] at rest on a phone held upright: the filters button in the field beside the mic, "Search or ask" whole (its width fits), Settings a gear (a cog)',
+    tr.filter && tr.mic && tr.ph === 'Search or ask' && tr.have >= tr.need && tr.cog, tr);
+  tsec('toprow');
 
   ok('no page errors', !errs.length, errs.slice(0, 3));
   console.log(fails ? 'FAILED ' + fails : 'ALL PASS'); await b.close(); process.exit(fails ? 1 : 0);

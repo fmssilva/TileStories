@@ -2149,7 +2149,7 @@ ar_st_gone,,ap:main · The AR button's state: the wall is lost.,the wall is lost
 ar_st_off,,ap:main · The AR button's state: AR is off (the wall's photo).,off: the wall's photo,desligada: a foto da parede,AppShell
 ar_ok,,ap:main · The AR panel opened by a tap on a good session.,AR is on,A RA está ligada,AppShell
 ar_ok_line,,ap:main · The line under AR is on.,Tap a place to learn more about it,Toca num lugar para saberes mais sobre ele,AppShell
-ar_use_photo,,ap:main · The visitor turns AR off and sees the wall's photo (the flat wall): the AR notices' grey choice (round V1e) and the AR status panel's row.,"Visit with the wall photo, no AR","Visitar com a foto da parede, sem RA",AppShell
+ar_use_photo,,ap:main · The visitor turns AR off and sees the wall's photo (the flat wall): the AR notices' grey choice (round V1e) and the AR status panel's row.,Use the wall photo,Usar a foto da parede,AppShell
 ar_keep,,ap:main · The AR notices' primary choice (round V1e): AR stays on and the notice folds back into the AR button.,Keep AR on,Manter a RA,AppShell
 ar_close,,ap:main · The × on an AR notice and on the AR status panel (round V1e): it closes it (screen readers).,Close,Fechar,AppShell
 ar_back_on,,ap:main · The AR panel's button on the visitor's own flat wall: AR again.,Back to AR,Voltar à RA,AppShell

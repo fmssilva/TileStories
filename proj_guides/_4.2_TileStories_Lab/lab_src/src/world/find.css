@@ -4,6 +4,9 @@
 .fd{position:relative;display:flex;flex-direction:column;gap:var(--ts-space-2)}
 .fd-box{display:flex;align-items:center;gap:var(--ts-space-2);min-height:var(--ts-touch-target);padding:0 var(--ts-space-1) 0 var(--ts-space-4);border-radius:var(--ts-pill-radius)}
 .fd-box > .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size);flex:none;color:var(--ts-ink-2)}
+/* round V7h1: an empty field keeps its words' room (the browser's clear button reserves its place even when empty; it shows once typed).
+   Browser-only (Unity's TextField has none) */
+.fd-q:placeholder-shown::-webkit-search-cancel-button{display:none}
 /* the search's input is the field's (components/fields.js: part input, V7b) */
 .fd--explore{margin:0 0 var(--ts-space-4)}
 .fd-pop[hidden]{display:none}

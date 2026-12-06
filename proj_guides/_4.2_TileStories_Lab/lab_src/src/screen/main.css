@@ -30,6 +30,8 @@
 .ph:not(.ts-fmt-phone-l) .mn-bar--dock .ts-navbar:not(.ts-navbar--shape-full),.ph.ts-fmt-phone-l.ts-landbar-foot .mn-bar--dock .ts-navbar:not(.ts-navbar--shape-full){left:50%;right:auto;width:min(calc(100% - var(--ts-space-3) * 2),calc(var(--ts-touch-target) * 6.5));translate:-50% 0}
 .ph.mainbar.bar-dock .gbtn-wrap.onwall .gbtn.gbtn:not(.gbtn--open){box-shadow:0 0 0 calc(var(--ts-line-width) * 3) var(--ts-glass-over),0 0 var(--ts-space-4) var(--ts-space-1) var(--ts-accent);animation:barOrb var(--ts-duration-pulse) ease-in-out infinite}
 @keyframes barOrb{0%,100%{scale:1}50%{scale:1.06}}   /* tween: NavBarView AI orb breath (scale; the glow sprite's alpha) */
+/* round V7h1: Azu carried over the bar's AI button: the drop halo (world/guide-button.css .gb-drop) replaces the orb's glow and breath */
+.ph.mainbar.bar-dock .gbtn-wrap.onwall .gbtn.gbtn.gb-drop{scale:1.08;box-shadow:0 0 0 var(--ts-space-1) var(--ts-surface),0 0 0 calc(var(--ts-space-1) + var(--ts-line-width) * 4) var(--ts-accent);animation:none}
 .ph.ts-motion-reduced.bar-dock .gbtn-wrap.onwall .gbtn.gbtn,.ph.ts-motion-calm.bar-dock .gbtn-wrap.onwall .gbtn.gbtn,.ph.bar-dock .gbtn-wrap.onwall .gbtn.gbtn:active{animation:none}
 .mn-bar .ts-navbar__item:active .ts-navbar__icon{scale:.92;transition:scale var(--ts-duration-fast) var(--ts-ease)}
 /* Tab bar: the chosen tab's highlight (the indicator pill) slides in; the wall is its first tab */
@@ -59,10 +61,12 @@
 .ph.wall-enter .gbtn-wrap.onwall .gbtn{animation:tsFade var(--ts-duration-slow) var(--ts-ease) var(--ts-duration) both}
 .ph.wall-enter .gbtn-wrap.onwall .azfab{animation:tsPop var(--ts-duration-slow) var(--ts-ease) var(--ts-duration-slow) both}
 .ph.ts-motion-reduced.wall-enter .mn-top,.ph.ts-motion-reduced.wall-enter .mn-ptr,.ph.ts-motion-reduced.wall-enter .mn-bar,.ph.ts-motion-reduced.wall-enter .gbtn-wrap *{animation:none}
-/* round V1b: a phone held upright has room for the field's words only without the filter button at rest (the field's own tap opens the
-   same chips); it shows while the search is open, and at rest while a filter is on (its state stays in view) */
-.ph.ts-fmt-phone-p .mainc .fd:not(.fd--open) [data-fdfilter][aria-pressed="false"]{display:none}
 /* round V1b: the field's own buttons (mic, filters) sit on its glass, no disc of their own; the pointers' chips on the light glass; Playful's
    Solid bar is its cream sticker over the camera (the same over-picture rule, both modes) */
 .mn-bar .ts-navbar.ts-navbar{border-radius:var(--ts-radius-l)}
 .mainc .fd-box .ts-ibtn .ts-ibtn__disc{background:var(--ts-clear);box-shadow:none;color:var(--ts-glass-over-ink)}
+/* round V7h1 (the filters button always in the field, the developer 06 Dec): the field's tools sit tight (their 48 pt targets side by side,
+   the field's end padding theirs) so a phone held upright keeps "Search or ask" whole beside the mic and the filters */
+.mainc .fd-box{gap:var(--ts-space-1);padding-inline-end:0}
+.mainc .fd-box > .ts-icon{margin-inline-end:var(--ts-space-1)}
+.mainc .fd-box .ts-ibtn + .ts-ibtn{margin-inline-start:calc(var(--ts-space-1) * -1)}

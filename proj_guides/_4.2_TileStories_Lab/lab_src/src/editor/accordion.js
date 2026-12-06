@@ -15,7 +15,8 @@
 function accOn(){return true}
 /* the outline (EDITOR_INDEX §0.1): Closed (level 0, the default since round E1) keeps every node one line; level 1 opens every tab's
    level-1 nodes, level 2 their parts, the self-test's walk (level 9) every one; a foldout the developer opened or closed keeps it (ui.op, before this answer: per foldout, so per tab) */
-on("isOpen.answer",function(id,depth){if(depth===1&&accOn())return ui.level>=1});
+/* (round V7h1: closed hands on to the tree's own answer, editor/plan.js: a pane's lone node opens by itself) */
+on("isOpen.answer",function(id,depth){if(depth===1&&accOn())return ui.level>=1||undefined});
 /* the tab's top, 0 · Editor tools (EDITOR_INDEX §4.0, Editor navigation): Open to level, Find (every row and foldout of the tab by its
    words) and the Detail Card's category chips */
 function accBar(){return'<div class="accbar" role="toolbar" aria-label="Editor tools"><span class="acclab">Open to level</span>'+seg("ui.level",["0","1","2","3"],["Closed","1","2","3"],String(ui.level))+

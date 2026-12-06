@@ -886,8 +886,9 @@ function themeMode(){return profileNow().mode}
 // motion's class is the resolved level (services/motion.js: the knob's pick, the visitor's Reduced, the phone's), never the pick alone
 function themeClasses(){var r=profileNow();return "ts-app ts-theme-"+D.theme.key+" ts-mode-"+r.mode+THEME_KNOBS.map(function(k){return " ts-"+k+"-"+(k==="motion"?motionLevelOf(r.motion):r.picks[k])}).join("")+(r.style!==r.picks.style?" ts-style-"+r.style:"")+" ts-sun-"+(typeof sunNow==="function"?sunNow():"normal")+" ts-text-"+r.text+formatClasses()+themeGlassClasses(r)+themeTouchClasses(r)}
 /* round V7d: the fun touches of the material the style wears (components/surfaces.js, Balloon's options): ts-touch-tape (the card's tape),
-   ts-touch-post (the chosen place's sign post); a style wearing another material has none */
-function themeTouchClasses(r){var o=typeof materialOpts==="function"&&materialOpts(themeStyleMaterial(r.style));if(!o)return"";return(o.outline&&o.outline!=="w"?" ts-frames-gen":"")   /* the drawn frames, both modes (V7d2) */+(o.tape==="on"?" ts-touch-tape":"")+(o.post==="selected"?" ts-touch-post":"")}
+   ts-touch-post (the chosen place's sign post), ts-touch-catdot (round V7h1: the category dot on names and pointers); a style wearing
+   another material has none */
+function themeTouchClasses(r){var o=typeof materialOpts==="function"&&materialOpts(themeStyleMaterial(r.style));if(!o)return"";return(o.outline&&o.outline!=="w"?" ts-frames-gen":"")   /* the drawn frames, both modes (V7d2) */+(o.tape==="on"?" ts-touch-tape":"")+(o.post==="selected"?" ts-touch-post":"")+(o.catdot==="on"?" ts-touch-catdot":"")}
 /* round V7c: the glass material's options on the app root (components/surfaces.js materialOpts): ts-glass-vol, ts-glass-cloud, ts-glass-drift */
 function themeGlassClasses(r){var s=themeStyle(r.style),m=s&&themeGlassOwn(r.style,r.mode)!=null&&typeof materialOpts==="function"?materialOpts(themeStyleMaterial(r.style)):null;if(!m)return"";
   return(m.volume==="on"?" ts-glass-vol":"")+(m.cloud==="on"?" ts-glass-cloud":"")+(m.cloud==="on"&&m.drift==="on"?" ts-glass-drift":"")}

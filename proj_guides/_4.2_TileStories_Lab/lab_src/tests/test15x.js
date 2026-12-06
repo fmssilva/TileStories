@@ -11,6 +11,8 @@
 //          Keep AR on and × fold it (AR stays on); Pointed away only the ×, The camera off Turn on and the ×; the row Offer the wall's photo
 //          Off: the × alone; the photo choice is the flat wall. Round V7h0 [ar fit]: Playful (light, text M and L), each trouble notice with
 //          its choice (no wall, too dark, too far) inside the phone: the notice, its × and Keep AR on within the screen, still one row.
+//          Round V7h1: while a panel or notice shows the AR button shows open, and the panel plays the style's "A panel enters" preset
+//          (services/fx-library.js enter_panel) from the button. MUTATE=v7h1: the button never open, the panel on a local fade: [ar] red.
 // [glass]  every word and icon on the round's pieces over pictures (the top row, the bar, the card header over the hero, the Mini, the
 //          card on the wall) measured on what is drawn (components/ds-scenes.js dsInkMeasure, the worst pixel), the 4 looks on a shaded wall
 //          (dark pixels: the worst under dark ink) and Premium light on a sunlit one: words 4.5:1, icons and large words 3:1.
@@ -26,7 +28,7 @@
 //   [top], [ar], [card], [glass], [azu] go red; and the choice row's buttons kept on one unwrapped line: [ar fit] goes red. MUTATE=v1e: the top row back at the leading edge in landscape, the notices without their
 //   choice and ×, the Mini's Pause only in a tour: [top], [ar], [card] go red.
 const { chromium, labUrl } = require('./pw');
-const MUT = !!process.env.MUTATE && process.env.MUTATE !== 'v1e', MUTE = process.env.MUTATE === 'v1e';
+const MUT = !!process.env.MUTATE && process.env.MUTATE !== 'v1e' && process.env.MUTATE !== 'v7h1', MUTE = process.env.MUTATE === 'v1e', MUTH = process.env.MUTATE === 'v7h1';
 (async () => {
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined && !cond ? '  ' + JSON.stringify(info).slice(0, 1600) : '')); };
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' });
@@ -46,6 +48,7 @@ const MUT = !!process.env.MUTATE && process.env.MUTATE !== 'v1e', MUTE = process
       'var st=document.createElement("style");st.textContent=".ts-app,.ts-app *{--ts-glass-over:rgba(0,0,0,0)!important}.ts-message__pick .ts-btn{white-space:nowrap!important}.ts-message--choice-row .ts-message__pick .ts-btn--tonal{flex:1 1 auto!important}.ar-pop{min-width:auto!important}";document.head.appendChild(st);""');
     console.log('MUTATION: the gear opens nothing, Too dark green, X keeps the guide, the glass transparent, Azu fixed');
   }
+  if (MUTH) { await R('var _ab=arBtnHtml;arBtnHtml=function(){return _ab().replace("ts-ibtn--open","")};arPopFx=function(){return{cls:"fade",ms:220}};""'); console.log('MUTATION v7h1: the AR button never open, the panel on a fade') }
   if (MUTE) {
     await R('var st=document.createElement("style");st.textContent=".ph.ts-fmt-land .mn-top,.ph.ts-fmt-tablet-p .mn-top{left:16px!important;translate:none!important;width:auto!important;right:auto!important}";document.head.appendChild(st);arPick=function(){return null};arCloseP=function(){return null};miniTalks=function(){return G.on};""');
     console.log('MUTATION (V1e): the top row at the leading edge, no choice and no x on the notices, Pause only in a tour');
@@ -90,9 +93,11 @@ const MUT = !!process.env.MUTATE && process.env.MUTATE !== 'v1e', MUTE = process
     await R(base('phone_p') + `AR_RULES.fold_s=1;arSet("${dev}");""`); await W(dev === 'finding' ? 3300 : dev === 'reloc' ? 4300 : dev === 'nowall' ? 1300 : 200);
     const s = await J('(function(){var b=ph.querySelector(\'[data-ar="btn"]\'),d=b&&b.querySelector(".ts-ibtn__dot"),pop=ph.querySelector(".ar-pop");if(!b)return null;var br=b.getBoundingClientRect(),o=null;' +
       'if(pop){pop.getAnimations().forEach(function(a){a.finish()});var pr=pop.getBoundingClientRect(),cs=getComputedStyle(pop).transformOrigin.split(" ").map(parseFloat);o={x:pr.left+cs[0],y:pr.top+cs[1]}}' +
-      'return{dot:d?d.className.replace("ts-ibtn__dot ts-ibtn__dot--",""):"",path:b.querySelector("svg").innerHTML.length,pop:!!pop,from:o?o.x>=br.left-2&&o.x<=br.right+2&&o.y>=br.top-2&&o.y<=br.bottom+2:null,aria:b.getAttribute("aria-label")}})()');
+      'return{dot:d?d.className.replace("ts-ibtn__dot ts-ibtn__dot--",""):"",path:b.querySelector("svg").innerHTML.length,pop:!!pop,from:o?o.x>=br.left-2&&o.x<=br.right+2&&o.y>=br.top-2&&o.y<=br.bottom+2:null,aria:b.getAttribute("aria-label"),' +
+      'open:b.classList.contains("ts-ibtn--open"),role:pop?pop.classList.contains("ts-enter--"+fxPreset("motion",fxResolve("enter_panel")).cls):null}})()');
     if (!s || s.dot !== want[dev][0]) arBad.push([dev, 'dot', s]);
     if (dev !== 'tracking' && (!s.pop || !s.from)) arBad.push([dev, 'the panel from the button', s]);
+    if (s && s.pop && (!s.open || !s.role)) arBad.push([dev, 'the button open, the panel on the role\'s preset', s]);
   }
   await R(base('phone_p') + 'AR_RULES.fold_s=1;arSet("dark");""'); await W(1700);
   const folded = await J('({pop:!!ph.querySelector(".ar-pop:not(.ar-pop--out)"),dot:(ph.querySelector(\'[data-ar="btn"] .ts-ibtn__dot\')||{}).className})');
@@ -124,7 +129,7 @@ const MUT = !!process.env.MUTATE && process.env.MUTATE !== 'v1e', MUTE = process
     nt.photo.id === 'flat' && nt.photo.off && nt.photo.flat;
   await R('AR_RULES.fold_s=5;P.prefs.arOff=false;""');
   // [ar fit] (V7h0) Playful's wider buttons and text L: each trouble notice inside the phone, its x and Keep AR on on the screen, one row
-  const FIT = '(function(){var p=ph.querySelector(".ar-pop:not(.ar-pop--out)");if(!p)return null;var W=ph.offsetWidth,b=phRect(p),k=p.querySelector(\'[data-ar="keep"]\'),x=p.querySelector(\'[data-ar="x"]\'),g=p.querySelector(\'[data-ar="photo"]\');if(!k||!x||!g)return{miss:true};var kb=phRect(k),xb=phRect(x),gb=phRect(g);' +
+  const FIT = '(function(){var p=ph.querySelector(".ar-pop:not(.ar-pop--out)");if(!p)return null;p.getAnimations().forEach(function(a){a.finish()});var W=ph.offsetWidth,b=phRect(p),k=p.querySelector(\'[data-ar="keep"]\'),x=p.querySelector(\'[data-ar="x"]\'),g=p.querySelector(\'[data-ar="photo"]\');if(!k||!x||!g)return{miss:true};var kb=phRect(k),xb=phRect(x),gb=phRect(g);' +
     'return{W:W,r:Math.round(b.l+b.w),kr:Math.round(kb.l+kb.w),xr:Math.round(xb.l+xb.w),row:Math.abs(kb.t-gb.t)<2,inside:b.l>=0&&b.l+b.w<=W+0.5&&kb.l+kb.w<=W+0.5&&xb.l+xb.w<=W+0.5}})()';
   const fit = {};
   for (const tx of ['m', 'l']) for (const st of ['nowall', 'dark', 'far']) {

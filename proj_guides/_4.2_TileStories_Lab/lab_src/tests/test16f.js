@@ -6,23 +6,24 @@
 //   (the source); the mascot's tap haptic and the dock's go through buzz: quiet with the visitor's Vibration Off. [zones] the story, a block's
 //   page, a term and the gallery draw their template's Top bar then the body, the same in Glass and Balloons; Top bar Off drops it, Undo puts it
 //   back. [play] every preset of 1.2.5's three tables has its ▸ and a motion's ▸ plays it. [export] export_lab_theme.js's effects.json holds the
-//   page's library, roles and defaults (a round trip).
+//   page's library, roles and defaults (a round trip). [theme] its theme.json holds every style, palette colour, material and Theme of the page.
 const { chromium, labUrl } = require('./pw');
 const fs = require('fs'), path = require('path'), os = require('os'), cp = require('child_process');
 const SRC = path.join(__dirname, '..', 'src'), MUT = !!process.env.MUTATE;
 (async () => {
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info).slice(0, 400) : '')) };
   const T0 = Date.now(), tsec = s => console.log('TIME ' + s + ' ' + Math.round((Date.now() - T0) / 1000) + ' s');
-  if (MUT) console.log('MUTATION: a duplicate preset name, a role left out of Balloons, the press class dropped, buzz deaf to the visitor\'s switch, the story without its template, a ▸ removed, an exported preset lost');
+  if (MUT) console.log('MUTATION: a duplicate preset name, a role left out of Balloons, the press class dropped, buzz deaf to the visitor\'s switch, the story without its template, a ▸ removed, an exported preset lost, an exported style lost');
   // ---------- [buzz] the source: one haptic path ----------
   const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
   const vib = walk(SRC).filter(f => /\.js$/.test(f) && !/phone[\\/]feedback\.js$/.test(f) && /navigator\.vibrate\s*\(/.test(fs.readFileSync(f, 'utf8'))).map(f => path.relative(SRC, f));
   ok('[buzz] no navigator.vibrate outside phone/feedback.js (mascot/play.js and guide/dock.js call buzz)', vib.length === 0, vib);
   // ---------- [export] effects.json from the Lab's source ----------
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'v7e-')), kit = path.join(__dirname, '..', '..', '..', '_6.13_Design_System_Kit');
-  cp.execFileSync('node', [path.join(kit, '_compile_check', 'export_lab_theme.js'), SRC, kit], { env: Object.assign({}, process.env, { EFFECTS_ONLY: '1', EFFECTS_OUT: tmp }), stdio: 'pipe' });
-  const FX = JSON.parse(fs.readFileSync(path.join(tmp, 'effects.json'), 'utf8')); fs.rmSync(tmp, { recursive: true, force: true });
-  if (MUT) FX.motion.pop();
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'v7e-'));
+  cp.execFileSync('node', [path.join(__dirname, '..', 'tools', 'export_lab_theme.js'), SRC, tmp], { stdio: 'pipe' });
+  const FX = JSON.parse(fs.readFileSync(path.join(tmp, 'effects.json'), 'utf8')), TH = JSON.parse(fs.readFileSync(path.join(tmp, 'theme.json'), 'utf8')).theme;
+  fs.rmSync(tmp, { recursive: true, force: true });
+  if (MUT) { FX.motion.pop(); TH.styles.pop(); }
 
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' });
   const p = await b.newPage({ viewport: { width: 1400, height: 1400 } });
@@ -86,6 +87,10 @@ const SRC = path.join(__dirname, '..', 'src'), MUT = !!process.env.MUTATE;
   tsec('play');
 
   // ---------- [export] the round trip ----------
+  const th = await R('[D.theme.styles.map(function(s){return s.key}),[].concat.apply([],D.theme.styles.map(function(s){return(s.palette||[]).map(function(t){return t.name+"="+t.value})})),materialAll().map(function(m){return m.key}),D.app.themes]');
+  ok('[theme] theme.json (export_lab_theme.js) holds every style, palette colour, material and Theme of the Lab', JSON.stringify(TH.styles.map(x => x.key)) === JSON.stringify(th[0]) &&
+    JSON.stringify([].concat(...TH.styles.map(x => x.palette.map(t => t.name + '=' + t.value)))) === JSON.stringify(th[1]) && JSON.stringify(TH.materials.map(x => x.key)) === JSON.stringify(th[2]) &&
+    JSON.stringify(TH.themes) === JSON.stringify(th[3]), [TH.styles.map(x => x.key), th[0], TH.materials.length, th[2].length]);
   const pg = await R('[D.app.effects.motion.map(function(x){return x.id}),D.app.effects.sound.map(function(x){return x.id}),D.app.effects.haptic.filter(function(x){return x.id!=="none"}).map(function(x){return x.id}),FX_ROLES.map(function(r){return r[0]}),FX_STYLE_DEFAULTS]');
   ok('[export] effects.json (export_lab_theme.js) holds the page\'s library (motion, sound, haptic keys in order), its 14 roles and both styles\' defaults', JSON.stringify(FX.motion.map(x => x.key)) === JSON.stringify(pg[0]) && JSON.stringify(FX.sound.map(x => x.key)) === JSON.stringify(pg[1]) &&
     JSON.stringify(FX.haptic.map(x => x.key)) === JSON.stringify(pg[2]) && JSON.stringify(FX.roles.map(x => x.key)) === JSON.stringify(pg[3]) && JSON.stringify(FX.defaults) === JSON.stringify(pg[4]), [FX.motion.length, pg[0].length]);

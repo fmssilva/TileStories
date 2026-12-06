@@ -160,18 +160,23 @@ function arStatusPanel(){var id=arNow(),s=arStatus(),M=D.app.main.arPanel,cam=ar
   return'<div class="ar-panel ts-mat-glass ts-mat-glass--raised ts-mat-glass--read" role="dialog" aria-label="'+TXH("ar_panel_title")+'">'+head+compHtml("list",{rows:rows,hook:"ar-panel__rows"})+(acts.length?compHtml("list",{rows:acts,hook:"ar-panel__acts"}):"")+'</div>'}
 /* the panel hangs from the AR button (its trailing edge on the button's) and keeps to the room between its top and the bar below it (a
    rail at the side: the screen's foot); a phone held sideways scrolls it */
-function arPanelFit(){var pn=ph.querySelector(".ar-pop .ar-panel");if(!pn)return;var pop=pn.closest(".ar-pop"),btn=ph.querySelector('[data-ar="btn"]'),m=parseFloat(themeVar("--ts-space-2"))||8;
+function arPanelFit(){arPopOrigin();var pn=ph.querySelector(".ar-pop .ar-panel");if(!pn)return;var pop=pn.closest(".ar-pop"),btn=ph.querySelector('[data-ar="btn"]'),m=parseFloat(themeVar("--ts-space-2"))||8;
   if(pop&&btn){pop.style.marginLeft="";var pr=phRect(pop),br=phRect(btn),ml=br.l+br.w-(pr.l+pr.w);if(ml>0)pop.style.marginLeft=Math.round(ml)+"px"}
   var r=phRect(pn),bar=ph.querySelector(".mn-bar .ts-navbar"),bb=bar&&bar.getClientRects().length?phRect(bar):null,b=bb&&bb.w>bb.h?bb.t:ph.offsetHeight-(parseFloat(themeVar("--ts-safe-bottom"))||0);
   pn.style.maxHeight=Math.max(160,Math.floor(b-r.t-m))+"px"}
 /* (round V7h0: a state's mark and its notice after the delay are two panels: the notice comes out of the button anew, with its own time) */
+/* round V7h1 (the developer, 06 Dec): every AR panel and notice comes out of the AR button and folds back into it by the style's "A panel
+   enters" preset (services/fx-library.js, enter_panel: Glass Grow, Balloons Bounce from its anchor) at the button's centre, the fold
+   the same preset played in reverse; the button shows open meanwhile (screen/main.js draws the panel first). Unity: the role's DOTween
+   on scale and opacity, its pivot the button's centre (worldBound), Rewind on the fold */
+function arPopFx(){var m=fxPreset("motion",fxResolve("enter_panel"));return{cls:m&&m.cls?m.cls:"grow",ms:themeMs(m&&m.durationToken||"--ts-duration-slow")||350}}
 function arPanelHtml(){var w=arPanelWords(),id=arNow()+(/ar-hint--mark/.test(w[1]||"")?":mark":""),now=performance.now(),P0=ui.arPop;
   if(!w[0]){if(P0&&!P0.asked)ui.arPop=null;if(!P0||!P0.asked)return""}
   if(!P0||P0.id!==id&&!P0.asked){P0=ui.arPop={id:id,t0:now};if(AR_STAY.indexOf(id)<0){clearTimeout(LAB.ar.fold);LAB.ar.fold=setTimeout(arFold,AR_RULES.fold_s*1000)}}
-  if(!w[0])return"";var out=P0.fold?now-P0.fold:-1,dur=themeMs("--ts-duration-slow")||350;if(out>=dur)return"";
+  if(!w[0])return"";var fx=arPopFx(),out=P0.fold?now-P0.fold:-1,dur=fx.ms;if(out>=dur)return"";
   var k=out>=0?"out":"in",t=out>=0?out:now-P0.t0;
-  return'<div class="ar-pop ar-pop--'+k+" "+w[1].replace("ts-sysdock__item--wide","")+'" role="status" style="animation-delay:-'+Math.round(Math.min(t,dur))+'ms">'+w[0]+'</div>'}
-function arFold(){var P0=ui.arPop;if(!P0||P0.fold)return;P0.fold=performance.now();arRefresh();setTimeout(function(){if(ui.arPop===P0){ui.arPop={id:P0.id,t0:P0.t0,fold:P0.fold,gone:true};arRefresh()}},(themeMs("--ts-duration-slow")||350)+40)}
+  return'<div class="ar-pop ar-pop--'+k+" ts-enter ts-enter--"+fx.cls+" "+w[1].replace("ts-sysdock__item--wide","")+'" role="status" style="animation-delay:-'+Math.round(Math.min(t,dur))+'ms">'+w[0]+'</div>'}
+function arFold(){var P0=ui.arPop;if(!P0||P0.fold)return;P0.fold=performance.now();arRefresh();setTimeout(function(){if(ui.arPop===P0){ui.arPop={id:P0.id,t0:P0.t0,fold:P0.fold,gone:true};arRefresh()}},arPopFx().ms+40)}
 /* the AR button as an action (screen/main.js's top buttons): its panel opened or folded */
 actionDef("arstatus",{name:"The AR status (its panel)",icon:"ar",word:"ar_btn",face:"the AR cube with its status dot (V7b: the icon is its state, never picked)",scopes:["app"],run:function(){arTap();return true}});
 /* round V1c: a tap while a state's own words show opens the status panel in their place (with The state's words only: it folds them) */
@@ -186,7 +191,11 @@ ph.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest
   if(k==="phoneset"){if(arNow()==="camoff")arSet("reloc");else gdCamAgain("the AR panel: the camera");return}
   if(k==="again"){arSet("reloc");clearTimeout(LAB.ar.st);LAB.ar.st=setTimeout(function(){if(LAB.ar.dev==="reloc")arSet("tracking")},AR_RULES.start_ms);return}
   setOverlay("settings",true);renderPhone(true);var v=ph.querySelector(".vset"),g=v&&v.querySelector(".var");if(g){var hd=v.querySelector("[class*='ts-sheet__head']"),vr=v.getBoundingClientRect(),q=vr.height/v.offsetHeight||1;v.scrollTop=Math.max(0,v.scrollTop+(g.getBoundingClientRect().top-vr.top)/q-(hd?hd.offsetHeight:0)-(parseFloat(themeVar("--ts-space-6"))||32));g.classList.remove("pfocus");void g.offsetWidth;g.classList.add("pfocus");setTimeout(function(){g.classList.remove("pfocus")},1800)}},true);
-on("ar.state",function(){requestAnimationFrame(arPanelFit)});
+on("ar.state",function(){requestAnimationFrame(arPanelFit)});on("main.drawn",arPanelFit);
+/* the pop's origin: the AR button's centre in the pop's own box */
+/* (layout offsets, never the drawn rects: a pop caught mid-entrance is scaled) */
+function arPopOrigin(){var pop=ph.querySelector(".ar-pop"),btn=ph.querySelector('[data-ar="btn"]');if(!pop||!btn)return;var o=function(e){var x=0,y=0;for(;e;e=e.offsetParent){x+=e.offsetLeft;y+=e.offsetTop}return{x:x,y:y}},a=o(btn),m=o(pop);
+  pop.style.setProperty("--ox",Math.round(a.x+btn.offsetWidth/2-m.x)+"px");pop.style.setProperty("--oy",Math.round(a.y+btn.offsetHeight/2-m.y)+"px")}
 /* round V1e: Keep AR on and the × fold the notice (or the panel) back into the AR button; it stays folded while the state lasts */
 ph.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-ar="keep"],[data-ar="x"]');if(!b)return;e.stopPropagation();feedback("tap");arFold()},true);
 /* a touch anywhere off the panel and its button folds it (pointerdown: the wall's own taps stop their clicks) */

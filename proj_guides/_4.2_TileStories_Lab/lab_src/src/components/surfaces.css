@@ -155,6 +155,8 @@
    the inner shadow, the drop: 9-slice sprites in Unity), Cloud (a still noise of density between Lo and Hi over the lower one: UI Shader
    Graph, a spike), Cloud drift (slow, still under Reduce Motion). Every glass piece: the class and the pieces on --ts-glass-over above */
 .ts-glass-vol .ts-mat-glass.ts-mat-glass,.ts-glass-vol .ts-pointer,.ts-glass-vol .ts-ibtn--over-media .ts-ibtn__disc,.ts-glass-vol .ts-btn--over-media,.ts-glass-vol .ts-chip--over-media,.ts-glass-vol .cw-tog{box-shadow:var(--ts-glass-volume),var(--ts-glass-drop)}
+/* round V7h1: a glass button that opens a panel (the AR button, the gear) keeps its open ring over the volume (components/buttons.css's open state) */
+.ts-glass-vol .ts-ibtn--open.ts-ibtn--over-media .ts-ibtn__disc{box-shadow:0 0 0 var(--ts-focus-gap) var(--ts-dot-ring),0 0 0 calc(var(--ts-focus-gap) + var(--ts-chosen-border)) var(--ts-accent-ring),var(--ts-glass-volume),var(--ts-glass-drop)}
 .ts-glass-cloud .ts-mat-glass.ts-mat-glass,.ts-glass-cloud .ts-pointer,.ts-glass-cloud .ts-ibtn--over-media .ts-ibtn__disc,.ts-glass-cloud .ts-btn--over-media,.ts-glass-cloud .ts-chip--over-media,.ts-glass-cloud .cw-tog{
   background:var(--ts-glass-cloud-img) 0 0/var(--ts-glass-cloud-size) var(--ts-glass-cloud-size),var(--ts-glass-cloud-lo)}
 .ts-glass-drift .ts-mat-glass.ts-mat-glass,.ts-glass-drift .ts-pointer,.ts-glass-drift .ts-ibtn--over-media .ts-ibtn__disc,.ts-glass-drift .ts-btn--over-media,.ts-glass-drift .ts-chip--over-media,.ts-glass-drift .cw-tog{animation:ts-glass-drift calc(var(--ts-duration-slow) * var(--ts-glass-drift-k)) linear infinite}

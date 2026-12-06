@@ -277,11 +277,12 @@ function appMatWarn(m,x,o){if(!m.glass||x.key!=="cloudLo"||o.cloud!=="on")return
    behaviour for the self-test (exact key); test16b [floor] and [onetoken] prove its effect on the phone */
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.app\\.theme\\.glassOpacity$|"));
 /* the Balloon material's options change the Balloons phone only (its frames' variables, its touches' classes): the self-test's phone is Premium,
-   so they are classed behaviour (exact keys); test16d [touches] proves each one on the Playful phone by real clicks */
-BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.app\\.materials\\.balloon\\.(outline|tape|post)$|"));
+   so they are classed behaviour (exact keys); test16d [touches] proves each one on the Playful phone by real clicks (Category dot: test16g [catdot]) */
+BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.app\\.materials\\.balloon\\.(outline|tape|catdot|post)$|"));
 rowDemos(function(key){if(key==="D.app.materials.balloon.outline")return{wait:0,act:function(){kitSpecOpen("a")},ring:".ts-btn"};
   if(key==="D.app.materials.balloon.tape")return{wall:true,wait:0,act:function(){cwDemo()},ring:".cw-b--front"};
-  if(key==="D.app.materials.balloon.post")return{wall:true,wait:0,act:function(){kitSpecOpen("e")},ring:"#world"}});
+  if(key==="D.app.materials.balloon.post")return{wall:true,wait:0,act:function(){kitSpecOpen("e")},ring:"#world"};
+  if(key==="D.app.materials.balloon.catdot")return{wall:true,wait:0,act:function(){goScreen("main",{stop:"closed"});renderPhone(false)},ring:".mn-ptr|#world"}});
 rowDemos(function(key){if(key==="D.app.theme.glassOpacity"||/^D\.theme\.styles\.\d+\.material$/.test(key)||/^D\.app\.materials\./.test(key))return{wall:true,wait:0,act:function(){kitSpecOpen("e")},ring:".ar-panel|.cmini"}});
 /* ----- round V7d: 1.2.1 Tokens › Balloon: the style's drawn pieces, its own values in the bar's mode (the line, the wobble, the lips, the
    hard shadow, the shine, the big corners: core/theme.js, Balloons) and the material's options (Materials › Balloon). A style that wears
@@ -313,7 +314,7 @@ function appEssentials(){var st=appStyleShown(),s=themeStyle(st),mode=profileDim
     appKnobRow("roundness","Corners")+appKnobRow("wobble","Line style")+
     rowRo("Tilt",(parseFloat(T["--ts-tilt"])||0)+"° on loose pieces","The Mini, the tags, the tablet on the wall and a dialog\'s panel rest tilted by about this much (Line style sets it); sheets and rows of buttons never tilt.")+
     appAccentRow()+appKnobRow("buttons","Role colours")+row("The seven roles",appRoleSwatches(T),"Main, Story, Save, Media, Play, Guide and Destructive in "+esc(s?s.name:st)+" · "+(mode==="dark"?"Dark":"Light")+", each with its words\' contrast (4.5:1 at least).")+
-    (bal?appBalloonRows()+row(opt("tape").label,pseg("D.app.materials.balloon.tape",opt("tape").values,opt("tape").labels),opt("tape").help)+row(opt("post").label,pseg("D.app.materials.balloon.post",opt("post").values,opt("post").labels),opt("post").help):"")+'</div>'}
+    (bal?appBalloonRows()+row(opt("tape").label,pseg("D.app.materials.balloon.tape",opt("tape").values,opt("tape").labels),opt("tape").help)+row(opt("catdot").label,pseg("D.app.materials.balloon.catdot",opt("catdot").values,opt("catdot").labels),opt("catdot").help)+row(opt("post").label,pseg("D.app.materials.balloon.post",opt("post").values,opt("post").labels),opt("post").help):"")+'</div>'}
 /* ----- 1.2.10 Materials (components/surfaces.js MATERIALS): each one's tokens in the bar's style and mode, its class, its users, its Unity path ----- */
 function appMaterials(){var t=themeResolve(themeMode(),themePicks());
   return note("Each material is defined once; a style, a component and a domain pick it by name and never redefine it. A new look of a ground is a new material here.")+

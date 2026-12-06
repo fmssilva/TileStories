@@ -87,8 +87,11 @@ var ED_LAZY='<div class="edlazy" hidden></div>';
 /* a node's foldout draws its lazy body by the node's place in the tree (an inline part's body is the node's): Open to level 1 fills
    the level-1 nodes, 2 their children; nothing opens by itself at the default, Closed (E1) */
 var ED_NODE_FO=null;
-on("isOpen.answer",function(id,depth){if(!ED_NODE_FO){ED_NODE_FO={};ED_NODES.forEach(function(n){var par=n.parent&&edNode(n.parent);ED_NODE_FO[edNodeFo(n)]=n.parent?(par&&par.list?3:2):1})}
-  var lv=ED_NODE_FO[id];if(lv)return ui.level>=lv});
+/* round V7h1: a tab's pane holding a single node (1.2's Materials, Effects, Templates) opens it by itself: the pane is that node */
+var ED_LONE=null;
+on("isOpen.answer",function(id,depth){if(!ED_NODE_FO){ED_NODE_FO={};ED_LONE={};ED_NODES.forEach(function(n){var par=n.parent&&edNode(n.parent);ED_NODE_FO[edNodeFo(n)]=n.parent?(par&&par.list?3:2):1;
+    if(par&&par.tabs&&n.pane&&ED_NODES.filter(function(k){return k.parent===n.parent&&k.pane===n.pane}).length===1)ED_LONE[edNodeFo(n)]=true})}
+  var lv=ED_NODE_FO[id];if(lv)return ED_LONE[id]||ui.level>=lv});
 // Whatever a source the rows were taken from still holds once its node is drawn: never lost, said in the console
 function edLeft(cx,where){var h="";cx.srcs.forEach(function(s){var b=cx.box[s];if(!b)return;[].slice.call(b.children).forEach(function(x){if(!x.classList.contains("row")&&!x.matches("details,.note,table,div"))return;
   if(edPlacedElsewhere(x,where.node))return;

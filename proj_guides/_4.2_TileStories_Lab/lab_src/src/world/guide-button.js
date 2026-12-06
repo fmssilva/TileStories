@@ -6,7 +6,7 @@ COMP.s7gbtn=["Guide","Guide button"];
 /* not an icon (the guide button's face, the mascot): drawn here, Unity a sprite */
 var GBFACE='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="4.6" style="fill:var(--ts-surface);stroke:var(--ts-accent)" stroke-width="1.8"/><circle cx="9.2" cy="11" r="1.7" style="fill:var(--ts-ink)"/><circle cx="14.8" cy="11" r="1.7" style="fill:var(--ts-ink)"/><path d="M9.3 15q2.7 2.1 5.4 0" style="stroke:var(--ts-ink)" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>';
 /* the ✦ menu's glyphs (uiIcon(): components/registry.js) */
-var GBICO={again:"again",quiz:"star",tour:"play",ask:"chat",view:"eye",settings:"sliders",how:"help",try:"try",next:"compass"};
+var GBICO={again:"again",quiz:"star",tour:"play",ask:"chat",view:"eye",settings:"gear",how:"help",try:"try",next:"compass"};
 /* guidance round 15b, the developer (2026-11-11): Mascot Off (Guide › 7.1 Azu › Mascot) is the ✦ alone: no Azu picture beside it, on the
    card and on the wall (Guide button = Azu only shows the ✦ then); a guide bubble with no Azu beside it carries a small ✦ (guidance/present.js) */
 function gbOn(){return D.guide.gbtn!=="azu"||guideSetting("mascot")===false}
