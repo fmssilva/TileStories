@@ -127,7 +127,7 @@ Cada passo de mandar um agente implementar uma ronda no lab ou no unity, seguir 
 Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que falta. O `__Architect_Todo.md` aponta para aqui.
 
 ### 10.1 A correr
-- Lab (src): **V7g1 · bugs reais do CORE** (duração do tour igual em todas as línguas; dica do ✦ depois da piada; células escuras Premium/Playful independentes; texto marigold → anel #C25E00; vermelhos que ficaram) · brief `scratchpad/v7g1_go.md`.
+- Lab (capturas, sem src): **Confirmação da tab App · grupos A e B** (4 colunas Premium/Playful × claro/escuro; da entrada ao ecrã RA + o ecrã RA em pormenor) → `design_review/conf_ab_validacao.html` · brief `scratchpad/conf_ab_go.md`. Publicar só depois da V7g decidida (máx. 2 páginas).
 
 ### 10.2 Unity (fila)
 1. **DeviceBuild + sessão no tablet:** segunda 7 dez, a build feita no próprio dia, antes da sessão (FULL verde a 05 dez; a chave colada uma vez no painel; `_6.15/T4_monday_checklist.md`).
@@ -153,6 +153,7 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 
 ### 10.3 Lab (fila)
 1. **E1 · Topo do Editor arrumado** ✅ 357d291 (patch do índice aplicado na V7e, passo 0).
+1a. **V7g1 · bugs reais** ✅ 13956c7 (dica e sentar do Azu: causas reais eram a cena e a opacidade; texto de acento = `--ts-accent-text` 5,9:1, o anel #C25E00 só em ícones (4,1:1); test11l e test10g liam chaves mortas (`style`, `look`) e foram corrigidos). **Para o passo 0 do build da V7g:** duração dos tours = UM número para todas as línguas, de uma só fonte (a V7g1 deixou cada língua com a sua, contra a regra da V7d); test11i pára em [darkpanels] (linha Aurora em ap:mat); test9z [bubble] 165 px.
 1b. **V7g0 · Correções do CORE** ✅ 0010eae (página 8,2 → 6,6 MB com `tools/trim_page.js`; erro «label» = nextUp com palavra vazia; Aurora só no Vidro; 2.5 título; test15x no V1f4; 14 testes verdes; o resto → V7g1).
 2. **V7d3 · Limpeza** ✅ 15dac89 (catraca 65→10 seletores e 12→4 verificações; Aurora opção do Vidro; Balão escolhível; Foco e Movimento na 1.5 `pol:access`; um solver com os pés do Azu; a linha do tablet esconde chips; borda Premium 1 px; prints `design_review/v7d3/`).
 2b. **V7d2 · Estilos certos** ✅ 93d07a7 (página construída `QQw9Lt5ijXNe5MQw3x16a1`); faltam: tablet com a imagem até à borda (→ V7f2), os ~60 looks de domínio + 12 verificações JS + album.js (→ V7d3 limpeza), Aurora como material, Balão como material escolhível, Foco e Nível de movimento para a 1.5 (→ V7d3) · aprovada 05 dez (+ brilho/bolhas de volume no claro e no escuro; escuro também Playful, opaco e colorido; um pouco mais de cor; a barra fica no ecrã RA) → build a seguir à V7e (brief `scratchpad/v7d2_go.md`). Página `CPsfFsh9QPoN7ojjgLc8Eo` (auditoria: 46 decisões, 30 ✅, 16 ❌; Balões à mão + 7 cores por papel; Vidro claro 82 %; Balões escuro opaco; tablet sem margens; chip «A ver» + Essenciais do estilo) → build (lista de 11; a seguir ao E1).
@@ -212,6 +213,7 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 
 ### 10.7 Revisão diária da eficiência
 Última: 05 dez (fila do CORE parada; regras dos testes; Fase 0 maqueta).
+- 06 dez: V7g0 e V7g1 (testes) ~370k cada, acima dos briefs (200-220k): cada teste desatualizado pede ciclos de reexecução. Correção: testes desatualizados vão no passo 0 da ronda de build do domínio (o builder já os percorre), não em rondas só de testes; orçamento com paragem dura.
 - 05 dez, noite: o agente do CORE do Lab voltou 2× antes do fim sem triagem → o CORE do Lab corre num script meu em segundo plano (cópia + lock por ficheiro) e a triagem é minha (~10 min com os .json); sem agente.
 
 ### 10.8 Antigos do Todo, por confirmar
