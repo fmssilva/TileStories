@@ -131,7 +131,6 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 ### 10.1 A correr
 - **Unity: APPU-1b · acabar a APPU-1** (a APPU-1 parou no orçamento, ~99 caminhos por commitar: exportação JSON, catálogo de estilos, GlassRule, import, Style → Theme + migração v1→2; faltam 5 vermelhos, a PlayMode, o test16f, as linhas 1.1 Temas e a linha catdot no índice) · `scratchpad/appu1b_go.md`. Depois: o CORE (por mim).
 - Lab (src): **V9L2 · clientes do world container no seu domínio** (+ bolha do test9z, anéis do campo de pesquisa Playful, reexportar a paridade do kit) · `scratchpad/v9l2_go.md`.
-- Lab (capturas): **Confirmação A+B, 2.ª passagem** (sem On tap) → `design_review/conf_ab2_validacao.html` · `scratchpad/conf_ab2_go.md`.
 - Servidor `tools/serve.py` PID 10272 deixado pela V7h1: perguntar ao developer se fecho.
 
 ### 10.2 Unity (fila)
@@ -174,6 +173,7 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 9. **Variantes (tablet, deitado):** a Fase 2 do Lab só onde o layout muda; a confirmação final de todas as combinações é feita no Unity (capturas + tablet).
 
 **Verificações pendentes no Lab:**
+- Da 2.ª passagem A+B: duração do tour 6 min (boas-vindas do Azu) vs 3 min (menu ✦ «Start the tour») → uma fonte (guide/autotour.js); pesquisa aberta no Playful com teclado: o painel sobrepõe e 2 linhas de foco laranja → no build da V7g (find.css/find.js); A3 Playful pouco espaço entre «Let's go» e o tamanho do texto.
 - Passo 0 da V7g: os vermelhos do CORE de 05 dez (`scratchpad/core_1205.md`).
 - Receita da cópia do CORE: juntar `TileStories/Assets/Framework/Services/Runtime/Ui/Theme/Generated/` ao `git archive`.
 - Vermelhos que ficaram após a V7d: test9t (minutos por língua → regra única; [intro] linha repetida entre dois tours; [one fact]); test11l [one]; test11z [ontap] (L3h); test10p erro antigo "label" + [locale] espera 2 linhas "Ready for visitors" e agora há 3 (desatualizado); test10i/10j mudados para Marigold, por correr no próximo CORE; test10x pode querer as 3 linhas Materials › Balloon.
@@ -198,7 +198,8 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 | V7e efeitos + modelos (maqueta) · `55vyAdWjGLcaUGa7ZLcYs4` | ✅ 05 dez |
 | V7d2 estilos certos (auditoria + maqueta) · `CPsfFsh9QPoN7ojjgLc8Eo` | ✅ 05 dez, com acrescentos |
 | V7d2 construído (4 colunas: Premium/Playful × claro/escuro) · `QQw9Lt5ijXNe5MQw3x16a1` | substituída pela confirmação A+B |
-| Confirmação da tab App A+B · `LpggXKXXx7U9FbFyzKje52` | comentada 06 dez (6 fios: On tap → V2b; o resto → V7h1) |
+| Confirmação da tab App A+B · `LpggXKXXx7U9FbFyzKje52` | comentada 06 dez → substituída pela 2.ª passagem |
+| Confirmação A+B · 2.ª passagem · `7fHzb7NnCXqneMrzU3or6h` | 👀 aberta (sem On tap nem pesquisa aberta) |
 | World container · decisões · `AsnaFkC2V1NZrMkGhpb1WS` | ✅ 06 dez (página refeita: Editor e código com a tab inteira e as pastas da raiz) |
 | Tab App · estado · `763CC1zXytJc8HJT1Kowec` | 👀 informativa |
 | V2b On tap final (maqueta) · `XGmJNuv69PbFAmCmS63DTZ` | comentada 06 dez → substituída pela V2b2 |
