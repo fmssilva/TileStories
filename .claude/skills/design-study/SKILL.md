@@ -29,13 +29,20 @@ The developer set this flow on 2026-12-05. It comes before every Lab build of a 
 - <decision> → **Recomendado: <option>** (one line why)
 (repeat the block for each screen/feature)
 # Maqueta final integrada
-# No Editor · onde se configura
-- the nodes and rows, by number and name from the CURRENT `lab_src/EDITOR_INDEX.md` tree (re-read it; never from memory or old pages): new / moved / renamed / removed
-- the flow: how the developer configures the feature, step by step, with clicks counted; reference rows (›) to other nodes
-- print(s) of the Editor rows (Lab Editor or an injected mockup)
-# Na estrutura do código · onde se implementa
-- Lab: the folders/modules that own it (`src/<domain>/…`), what is added, moved, deleted
-- Unity: the domain folders (`Framework/<Domain>/Runtime/Rules|Records|…`), data files, what is added, moved, deleted (from `_6.0_Unity_Implementation_Plan.md` and the block's plan)
+# No Editor
+## O que muda e detalhes importantes
+- 3-5 bullets in plain words: what changes, the important details, the developer's flow with clicks counted
+## Estrutura recomendada da tab
+- the WHOLE tab as a tree (`.tree` monospace block): every level-1 node collapsed (▸), and only the node(s) this feature touches opened (▾) down to their rows; mark new (green) / changed (orange) / removed (struck); other tabs touched shown the same way on one line each
+- names and numbers from the CURRENT `lab_src/EDITOR_INDEX.md` (re-read it; never from memory or old pages); a print of the Lab rows only if it adds something
+# Na estrutura do código
+## O que muda e detalhes importantes
+- 3-5 bullets: what changes, the flow (who calls whom, per frame/event), data files
+## Estrutura de pastas
+- one tree from the root (`TileStories/Assets/Framework/`) down to the level the feature touches: sibling domains/folders on one collapsed line, the touched path opened to file level; same colour marks; then the Lab tree (`lab_src/src/<domain>/`) the same way
+- folder names from the disk (`ls`), never invented
+
+**One mention per idea:** each fact appears once on the page (no repeating the decisions in the Editor or code sections, no "what it is" twice). Sections say only what is new to them.
 # O que construir (Lab) · Caminho Unity
 - reminder line: **after approval, update** `EDITOR_INDEX.md` + `EditorIndex.json` (index rules), `PROTOTYPE_STRUCTURE.md`, and the Unity structure in `_6.0_Unity_Implementation_Plan.md` / the block plan
 ```

@@ -1,5 +1,5 @@
 # Plano Unity · WC · O contentor do mundo (Painel na parede)
-Estado: plano (05 dez), só leitura do código; validado pelo Arquiteto. **Nenhum passo arranca antes do teu OK**, nem o W0. Base: V9 (tokens do mundo) e V1f4 (o tablet na parede).
+Estado: **aprovado pelo developer a 06 dez (as 12 recomendações).** W0 já; W1-W10 depois da sessão de 7 dez. Base: V9 (tokens do mundo) e V1f4 (o tablet na parede).
 
 ## Em resumo
 - No Unity há 9 regras repetidas: lado livre, faixa do ecrã, vizinhos no ecrã, virar, tamanho, cm→px, linhas, desempate e pinça.

@@ -128,12 +128,14 @@ Cada passo de mandar um agente implementar uma ronda no lab ou no unity, seguir 
 Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que falta. O `__Architect_Todo.md` aponta para aqui.
 
 ### 10.1 A correr
-- Lab (src): **V7h1 · comentários da confirmação A+B** (✦ sempre na barra; painéis RA saem do botão RA e ele fica selecionado; ícone dos filtros; roda dentada; bolinha da categoria nas etiquetas Playful; «Use the wall photo»; bolha do Azu no salto) · `scratchpad/v7h1_go.md`.
+- Lab (src): **V7h1 · comentários da confirmação A+B** · `scratchpad/v7h1_go.md`.
+- Plano Unity (só leitura): **APPU · tab App + elementos globais → entrada até ao ecrã RA → topo do Editor** (ordem dele, 06 dez) → `_6.15/plans/APP_tab_plano.md` · `scratchpad/appu_plan_go.md`.
+- Kit (fora do Unity): **WC-W0 · o kit do world container** (aprovado 06 dez) em `_6.9_M3_Wall_Kit/` · `scratchpad/wc_w0_go.md`.
 
 ### 10.2 Unity (fila)
 1. **DeviceBuild + sessão no tablet:** segunda 7 dez, a build feita no próprio dia, antes da sessão (FULL verde a 05 dez; a chave colada uma vez no painel; `_6.15/T4_monday_checklist.md`).
-3. **Port da tab App:** depois de ele validar a tab App toda. Inclui o ThemeAsset (estilos, paletas, materiais), `export_lab_theme.js`, o Style → Theme, ThemeParity dos tokens da V7c e as listas `V7a_unity_followup.md` e V7b.
-4. **World container** (V9): inventário de tudo o que já existe (LOD, orientação, tamanho, colocação, linhas, prioridade) e o plano de limpeza → `plans/WC_world_container_plano.md` (pronto, enviado; 9 duplicações, passos W0-W10, 12 decisões) → **validação dele antes de qualquer código**.
+3. **Port da tab App = prioridade 1 depois de segunda** (Dev 06 dez: tab App e elementos globais → entrada até ao ecrã RA → topo do Editor E1); plano APPU a ser feito; página de estado `763CC1zXytJc8HJT1Kowec`. Inclui o ThemeAsset (estilos, paletas, materiais), `export_lab_theme.js`, o Style → Theme, ThemeParity dos tokens da V7c e as listas `V7a_unity_followup.md` e V7b.
+4. **World container** ✅ aprovado 06 dez (12 recomendações; W0 kit a correr; W1-W10 depois de 7 dez). (V9): inventário de tudo o que já existe (LOD, orientação, tamanho, colocação, linhas, prioridade) e o plano de limpeza → `plans/WC_world_container_plano.md` (pronto, enviado; 9 duplicações, passos W0-W10, 12 decisões) → **validação dele antes de qualquer código**.
 4b. **Kit de efeitos de UI (motor; pedido do developer, 05 dez; plano aprovado: E1-E9; FX1 = E1 + E2 + correção do UiMotion ✅ 1dae136, só na galeria; E3-E9 depois de segunda. Perguntas abertas: abrir página 0,5 s vs ~0,3 s (o Lab decide na V7e); premir no Vidro quase invisível; LitMotion reavaliar depois de segunda; cubic-bezier duplicado (Services pode usar LookKit?)):** uma API pronta a usar (abrir a partir da origem: o botão + o painel, o resto automático; aparecer suave; parallax; carrossel; som e vibração por papel), presets da biblioteca da V7e, os modelos de página (UXML + PageTemplate) validados em páginas reais (cartão, etiquetas, painéis, o Mini), testes PlayMode + capturas, robusto para não ter de voltar a testar. No Lab fica só a biblioteca, as linhas e presets simples (movimento a 60 %). Plano primeiro.
 5. **Peles à espera da tua validação:** avisos da RA (M3c), Vida da parede (M3h: parte das linhas + modelos), On tap (depois da V2b), tempo (M4), tour + voz (M5a), inquéritos (M13).
 6. **Motores novos:** parados até a tab App ficar validada (decisão de 05 dez).
@@ -193,7 +195,8 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 | V7d2 estilos certos (auditoria + maqueta) · `CPsfFsh9QPoN7ojjgLc8Eo` | ✅ 05 dez, com acrescentos |
 | V7d2 construído (4 colunas: Premium/Playful × claro/escuro) · `QQw9Lt5ijXNe5MQw3x16a1` | substituída pela confirmação A+B |
 | Confirmação da tab App A+B · `LpggXKXXx7U9FbFyzKje52` | comentada 06 dez (6 fios: On tap → V2b; o resto → V7h1) |
-| World container · decisões · `AsnaFkC2V1NZrMkGhpb1WS` | 👀 aberta (12 decisões; 5 técnicas; + Editor e código) |
+| World container · decisões · `AsnaFkC2V1NZrMkGhpb1WS` | ✅ 06 dez (página refeita: Editor e código com a tab inteira e as pastas da raiz) |
+| Tab App · estado · `763CC1zXytJc8HJT1Kowec` | 👀 informativa |
 | V2b On tap final (maqueta) · `XGmJNuv69PbFAmCmS63DTZ` | 👀 aberta (8 decisões; casa do On tap = 2.7) |
 | V7g Explorar, Procurar, Tu, Definições (maqueta) · `24GhPbq3q54KATBmV8Z9vb` | 👀 aberta (4 perguntas: porta no Explorar = componente da 6.1; esconder engrenagem e RA ao procurar; o mapa como linha da folha; nós 6.5 e 1.10 movidos) |
 | V6 estilos · V7 bloco 0 · V8 catálogo · Eficiência · V9 mundo | ✅ |

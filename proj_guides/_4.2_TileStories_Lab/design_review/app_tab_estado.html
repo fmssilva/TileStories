@@ -1,0 +1,43 @@
+<!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tab App estado</title><style>
+:root{--bg:#f6f3ee;--fg:#1b1b1f;--mut:#5b5d66;--card:#fff;--line:#e2ddd3;--ok:#0f6b3a;--wait:#8a5a00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15161a;--fg:#ecebe8;--mut:#a3a5ad;--card:#1f2026;--line:#33343c;--ok:#6fd39b;--wait:#e3b45c}}
+:root[data-theme="dark"]{--bg:#15161a;--fg:#ecebe8;--mut:#a3a5ad;--card:#1f2026;--line:#33343c;--ok:#6fd39b;--wait:#e3b45c}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,Segoe UI,sans-serif}
+main{max-width:980px;margin:0 auto;padding:24px 16px 64px}h1{font-size:26px;margin:0 0 4px}h2{font-size:20px;margin:0 0 8px}
+.sub{color:var(--mut);margin:0 0 20px}section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 18px}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-top:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.ok{color:var(--ok);font-weight:700}.w{color:var(--wait);font-weight:700}ol{padding-left:22px}li{margin:5px 0}a{color:inherit}
+@media (max-width:600px){td,th{padding:6px 4px;font-size:14px}}
+</style></head><body><main>
+<h1>Tab App · o que falta aprovar</h1>
+<p class="sub">Estado a 06 dez, e a ordem para o Unity que pediste: tab App e elementos globais → entrada até ao ecrã RA → topo do Editor.</p>
+
+<section><h2>Já aprovado e construído no Lab</h2>
+<table>
+<tr><th>Parte</th><th>O que é</th><th></th></tr>
+<tr><td>Estrutura da tab</td><td>Tokens → Elements → Components → Panels → Templates → Screens; escolhas por menus do nível de baixo + «+ New…»</td><td class="ok">✅</td></tr>
+<tr><td>Estilos</td><td>Premium = Vidro denso com volume; Playful = Balões sólidos desenhados à mão, 7 cores por papel, escuro opaco</td><td class="ok">✅</td></tr>
+<tr><td>Materiais, efeitos e modelos</td><td>Uma biblioteca de efeitos (movimento, som, vibração) com 14 papéis por estilo; 6 modelos de página; materiais Vidro (com Aurora) e Balão</td><td class="ok">✅</td></tr>
+<tr><td>Ecrã RA (V1f4)</td><td>Mini no lugar da barra, cápsula do guia, painel do guia, tablet na parede</td><td class="ok">✅</td></tr>
+<tr><td>World container</td><td>As 12 decisões</td><td class="ok">✅ hoje</td></tr>
+<tr><td>Topo do Editor (E1)</td><td>A barra de cima arrumada</td><td class="ok">✅</td></tr>
+</table></section>
+
+<section><h2>Falta a tua aprovação</h2>
+<table>
+<tr><th>Página</th><th>O que decides</th><th>Estado</th></tr>
+<tr><td><a href="https://claude.ai/artifact/LpggXKXXx7U9FbFyzKje52">Confirmação A+B</a></td><td>Da entrada ao ecrã RA e o ecrã RA em pormenor, nas 4 combinações (Premium/Playful × claro/escuro)</td><td class="w">os teus 6 comentários estão a ser corrigidos (V7h1); depois mando a 2.ª passagem, sem o On tap</td></tr>
+<tr><td><a href="https://claude.ai/artifact/24GhPbq3q54KATBmV8Z9vb">V7g · maqueta</a></td><td>Explorar, Procurar, Tu e Definições (o último pedaço da tab App)</td><td class="w">à tua espera; depois o build no Lab, com a renumeração do Editor (1.3 Entrada · 1.4 Ecrã RA e câmara · 1.10 Definições e Tu · 6.5 Explorar e Procurar)</td></tr>
+<tr><td>Valores pequenos</td><td>Abrir página 0,42 s (ou ~0,3 s); premir no Vidro quase invisível; «Use the wall photo» no aviso RA</td><td class="w">afinas no Editor; os valores por omissão ficam assim se não disseres nada</td></tr>
+</table>
+<p class="sub" style="margin-top:8px">Fora da tab App, mas a seguir: <a href="https://claude.ai/artifact/XGmJNuv69PbFAmCmS63DTZ">V2b · On tap</a> (Marker Config 2.7) e o grupo C (o cartão e os blocos com os estilos finais).</p></section>
+
+<section><h2>A ordem no Unity</h2>
+<ol>
+<li><b>Segunda, 7 dez:</b> a build para o tablet e a sessão na parede impressa (já preparada).</li>
+<li><b>Tab App e elementos globais:</b> o tema (estilos, paletas, materiais), os tokens, os componentes, a biblioteca de efeitos e os modelos de página, lidos do Lab (<code>effects.json</code> e a exportação do tema). O plano está a ser preparado agora e mando-to para confirmares antes de qualquer código.</li>
+<li><b>Entrada da app até ao ecrã RA:</b> arranque → consentimento → o teu estilo → a tua visita → boas-vindas do Azu → painel da câmara → ecrã RA. Começa depois de aprovares a confirmação A+B.</li>
+<li><b>Topo do Editor no Unity</b> (o E1 do Lab), em paralelo com o 2, porque é só Editor.</li>
+<li>Em paralelo: o world container W0 (o kit, fora do Unity) já hoje; o W1 e seguintes depois de segunda.</li>
+</ol></section>
+</main></body></html>

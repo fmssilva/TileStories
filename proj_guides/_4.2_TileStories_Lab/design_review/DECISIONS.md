@@ -9,6 +9,7 @@ Regras de leitura
 ## Processo e regras de design
 - **Domínios com limites (Dev 06 dez):** cada agente/ronda tem um domínio e limites claros; uma página de confirmação não mostra o que outro domínio vai refazer (ex.: On tap → V2b); os domínios ajustam-se de vez em quando (agora: world container). Tudo o que o developer diz entra aqui no mesmo dia, com as palavras dele.
 - **Guias de decisão mostram sempre o Editor e o código (Dev 06 dez):** onde se configura (nós e linhas pela árvore ATUAL do `EDITOR_INDEX.md`, o fluxo com cliques, prints) e onde se implementa (pastas Lab e Unity, o que nasce/muda/sai); depois da aprovação, atualizar o índice do Editor (`EDITOR_INDEX.md` + `EditorIndex.json`), o `PROTOTYPE_STRUCTURE.md` e a estrutura do plano Unity — skill design-study §2.
+- **Forma das secções Editor e código (Dev 06 dez):** cada coisa dita uma só vez na página; Editor = «O que muda e detalhes importantes» + «Estrutura recomendada da tab» (a tab inteira com o nível 1 colapsado e só o nó da feature aberto); código = «O que muda» (fluxo, dados) + «Estrutura de pastas» da raiz até ao nível da feature — skill design-study §2.
 - **Por aplicar no índice:** a renumeração da V7 (1.3 Entrada · 1.4 Ecrã RA e câmara · 1.10 Definições e Tu; 6.5 Explorar e Procurar) — vai com a V7g; o «AR screen and camera» ainda é 1.3.4.
 - Estados das páginas: V1 ✅ (V1e); V1f substituída pela V1f2; V1f2 ✅; V1f3 ✅ → V1f4; V1f4 ✅ 05 dez; V7c+V7d Premium ok; V2 ✅ → V2b; V3 e V4 absorvidas pela V7f/V7g e V9+V7f; V6, V7 bloco 0, V8, Eficiência, V9 ✅; V7e ✅; V7d2 ✅ com acrescentos; V7d2 construída (`QQw9Lt5ijXNe5MQw3x16a1`) aberta — Refresh §10.4 (05 dez)
 - Tabela de níveis do Lab: dados/linhas/palavras 100 %, fluxo 90 %, look 80 % (só Base), tablet/deitado 70 %, movimento 60 %, média 30 %; AR/dispositivo/desempenho = spikes Unity — Eficiência §3 (04 dez) (substitui «Lab a 100 %», «80 %» e «pronto quando decidido»)
@@ -258,6 +259,8 @@ Regras de leitura
 - Sem botão por campo; texto guia por elemento; contagem de cliques — memória (editor-*)
 
 ## Unity (planos aprovados)
+- **World container aprovado (Dev 06 dez): as 12 recomendações do `WC_world_container_plano.md`.** W0 (kit) já; W1-W10 depois da sessão de 7 dez; nada nos marcadores antes. Página `AsnaFkC2V1NZrMkGhpb1WS`.
+- **Prioridade Unity (Dev 06 dez):** 1) tab App e todos os elementos globais (tokens, estilos, materiais, componentes, efeitos, modelos); 2) a entrada da app até ao ecrã RA; 3) o topo do Editor (E1) no Unity. Plano primeiro, para ele confirmar.
 - Sessão no tablet segunda 7 dez; DeviceBuild no próprio dia; FULL verde a 05 dez (4211/0) — Refresh §10.2 (05 dez)
 - Ordem: motor (M3c, M3h, M3k, M4, M5 voz/Ask, M13) antes de peles; peles M2b4-6 e On tap só depois da V7d — Eficiência #6/#8 (04 dez)
 - Port da tab App depois de validada; motores novos parados até aí — Refresh §10.2 (05 dez)
@@ -280,7 +283,6 @@ Regras de leitura
 - Abrir página 0,5 s vs ~0,3 s; premir no Vidro quase invisível; LitMotion reavaliar depois de segunda; cubic-bezier duplicado — Refresh §10.2 4b / V7e
 - V7d3: ~60 looks de domínio + 12 verificações JS + album.js; Aurora como material; Balão como material escolhível; Foco e Nível de movimento → 1.5 — Refresh §10.3
 - V7d2: 11 itens da lista de construção por fazer (Balões escuro opaco, vidro 82 %, linha à mão, rotação, cores, etiquetas tingidas, pincel, tablet, chip+Essenciais, looks locais, material Balão) — V7d2 (05 dez)
-- V9: 12 decisões do plano `WC_world_container_plano.md` por validar antes de código; chão 20 % vs 45 % do tamanho — V9 §5
 - V2 (9 pontos), V3 (12 pontos), V4 (10 pontos): recomendações dadas; V2 → V2b; V3/V4 absorvidas pela V7f/V7g — confirmar item a item
 - V2b On tap final (dentro do world container); Palavras; Histórias, secções do cartão e Explorar — Refresh §10.3 item 8
 - Minutos dos tours de uma só fonte; 3.ª parte funda do Torreão — Refresh §10.5
@@ -324,3 +326,13 @@ Regras de leitura
 - Aresta do tablet Premium: 1 px de vidro denso + aro + luz no topo + sombra (≤ 3 px visíveis, sem margem branca) — V7d3 (Dev V7f2)
 - Linha de história contada no tablet: fica como substituto do Lab sob o bloco História; no Unity o toque abre a página da história — V7d3 (Dev V7f2)
 - Aurora = só uma opção do material Vidro; Balões escuro fica opaco, sem Aurora (resposta à pergunta da V7d3) — Architect (05 dez, V7g0)
+
+## V7h1 (06 dez, comentários da confirmação A+B construídos no Lab; rec. até ao OK)
+- Barra principal fica com o On tap aberto (Explorar · ✦ · Tu): o ✦ nunca fica sozinho num canto; a linha de cima cede o topo ao leitor do On tap; formas do On tap ao pé ficam acima da barra — Dev 06 dez (V7h1)
+- Painéis e avisos RA saem do botão RA com o papel de efeito «A panel enters» do estilo (Vidro: Grow; Balões: Bounce from its anchor), centro no botão; voltam a ele com o mesmo preset ao contrário; botão RA selecionado enquanto aberto (também no Vidro, anel por cima do volume) — Dev 06 dez (V7h1) (substitui os keyframes locais arPopIn/arPopOut)
+- Filtros sempre no campo de pesquisa (ecrã RA e Explorar): perdeu-se na V1b (35c06c0, regra que os escondia em repouso no telemóvel ao alto); ferramentas do campo juntas para «Search or ask» caber inteiro — Dev 06 dez (V7h1) (substitui V1b A «filtros escondidos até abrir a pesquisa»)
+- Definições = roda dentada (ícone `gear` desenhado como roda de 8 dentes, já não raios de sol); o menu do ✦ usa o mesmo ícone para as definições do guia — Dev 06 dez (V7h1)
+- Playful: nomes da parede e setas levam a bolinha da cor da categoria, com aro na tinta da etiqueta; opção do material Balão «Category dot on names» (On por omissão); Premium sem mudança (as setas já a tinham) — Dev 06 dez (V7h1)
+- Escolha cinzenta dos avisos RA: «Use the wall photo» / «Usar a foto da parede» (uma linha) — V7h0 ponto aberto (V7h1)
+- Um separador de 1.2 com um só nó (Materials, Effects, Templates) abre-o sozinho (Aurora a 3 cliques) — V7h0 ponto aberto (V7h1)
+- O balão da dica acompanha o salto do Azu: quando o seu lado sairia do ecrã passa para o outro lado da cabeça (cauda virada) até caber — test9z [bubble] (V7h1)
