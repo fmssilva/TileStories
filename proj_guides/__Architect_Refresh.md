@@ -127,7 +127,7 @@ Cada passo de mandar um agente implementar uma ronda no lab ou no unity, seguir 
 Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que falta. O `__Architect_Todo.md` aponta para aqui.
 
 ### 10.1 A correr
-- Lab (capturas, sem src): **Confirmação da tab App · grupos A e B** (4 colunas Premium/Playful × claro/escuro; da entrada ao ecrã RA + o ecrã RA em pormenor) → `design_review/conf_ab_validacao.html` · brief `scratchpad/conf_ab_go.md`. Publicar só depois da V7g decidida (máx. 2 páginas).
+- Lab (src): **V7h0 · Limpar antes de mostrar** (7 coisas partidas que a confirmação A+B encontrou: avisos RA cortados no Playful; etiquetas através do vidro Premium; Azu cortado à esquerda; textos do onboarding Playful; procura da parede sem palavras; linha do tablet; folga do «Parar» e «Não» escuro + duração dos tours num só número + test11i) e volta a capturar a página `conf_ab_validacao.html` · brief `scratchpad/v7h0_go.md`. Depois: publicar a confirmação A+B para ele.
 
 ### 10.2 Unity (fila)
 1. **DeviceBuild + sessão no tablet:** segunda 7 dez, a build feita no próprio dia, antes da sessão (FULL verde a 05 dez; a chave colada uma vez no painel; `_6.15/T4_monday_checklist.md`).
