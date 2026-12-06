@@ -55,6 +55,8 @@ The developer set this flow on 2026-12-05. It comes before every Lab build of a 
 **Concise:** bullets, one line per decision, no prose. Each block is readable in about 1-2 minutes.
 
 ## 3. Design principles (judge every mockup against them; full rule `30` §3)
+- **Fundamental: only the App tab's styles and elements.** Every piece in a mockup is a real App tab component/material/state (selected, pressed, open…), injected as is. A missing element is designed AS an App tab element (shown in the 1.2 tree on the page), never as a domain look. An improvement is offered as "novo default na tab App" or "override deste elemento" for the developer to pick.
+
 - **Design serves use** (`30` §3). Wow never costs reading, ease or speed.
 - **Look:** modern, immersive, minimal, with depth.
   - Big images behind; pieces with volume on top (edge, soft shadow fitted to the piece); one focal point.

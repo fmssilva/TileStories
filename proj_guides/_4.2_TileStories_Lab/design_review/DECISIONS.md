@@ -7,6 +7,7 @@ Regras de leitura
 - «Recomendado» sem OK explícito do developer vem marcado (rec.). Uma decisão por página não está confirmada se a página não consta como ✅ no Refresh §10.4.
 
 ## Processo e regras de design
+- **REGRA FUNDAMENTAL de design (Dev 06 dez):** todo o design usa os estilos e elementos definidos na tab App (tokens, elementos, componentes, painéis, materiais, efeitos). Nenhum domínio desenha o seu próprio botão, balão, separador ou estado. Se algo pode ficar melhor, propõe-se como mudança do default na tab App (para todos) ou como override desse elemento, e ele decide. Ex.: o On tap tinha uma receita própria (`TAP_STYLE_RECIPE` + 7 regras `ts-style-*` em on-tap.css) e balões sem o material Balão → mate, sem brilho nem volume.
 - **Domínios com limites (Dev 06 dez):** cada agente/ronda tem um domínio e limites claros; uma página de confirmação não mostra o que outro domínio vai refazer (ex.: On tap → V2b); os domínios ajustam-se de vez em quando (agora: world container). Tudo o que o developer diz entra aqui no mesmo dia, com as palavras dele.
 - **Guias de decisão mostram sempre o Editor e o código (Dev 06 dez):** onde se configura (nós e linhas pela árvore ATUAL do `EDITOR_INDEX.md`, o fluxo com cliques, prints) e onde se implementa (pastas Lab e Unity, o que nasce/muda/sai); depois da aprovação, atualizar o índice do Editor (`EDITOR_INDEX.md` + `EditorIndex.json`), o `PROTOTYPE_STRUCTURE.md` e a estrutura do plano Unity — skill design-study §2.
 - **Forma das secções Editor e código (Dev 06 dez):** cada coisa dita uma só vez na página; Editor = «O que muda e detalhes importantes» + «Estrutura recomendada da tab» (a tab inteira com o nível 1 colapsado e só o nó da feature aberto); código = «O que muda» (fluxo, dados) + «Estrutura de pastas» da raiz até ao nível da feature — skill design-study §2.
@@ -188,6 +189,8 @@ Regras de leitura
   - tirar o Azu a espreitar: um só modelo do Azu; a vida da parede depois.
 - **Dev 06 dez (confirmação A+B):** «toda a crítica ao On tap para onde foi?»: o On tap só se mostra na V2b (domínio próprio, dentro do world container); as outras páginas não o mostram.
 
+- **Dev 06 dez (V2b maqueta):** o On tap usa os elementos da tab App: o botão «selecionado» vem do componente (só contorno, ou cheio/invertido como o Guia? → decidir na tab App, não no On tap); os balões do Playful com o material Balão (volume, brilho, lábio, vida), nada mate; «carregar num botão abre uma linha por baixo, o botão fica com estilo de separador e uma linha/sombra envolve a 2.ª linha» = um componente novo da tab App (1.2.4), não um desenho do On tap.
+
 ## Parede e mundo (marcadores, etiquetas, LOD, world container)
 - Um world container / «Painel na parede» para On tap e cartão na parede (outros depois); conteúdo com a sua largura de desenho, escalado inteiro — V9, Dev (05 dez)
 - Tokens do mundo: tabela por classe de peça (Painel, Azu+balão, Marcador, Etiqueta, Linha, Remendo) com Virar, Tamanho, Cede a, Esconde sob controlos; casa = parede, 2.5 renomeado «No mundo» (opção B); App só tem predefinições do código — V9 §2, Dev (05 dez)
@@ -205,6 +208,8 @@ Regras de leitura
 - Em XL a coluna da barra mostra só ícones — V4 #10 (rec., 04 dez)
 
 - **Dev 06 dez:** no Playful as etiquetas da parede levam a bolinha de cor da categoria do lugar (é categoria, não estado; os pontos de estado continuam proibidos) — confirmação A+B
+
+- **Dev 06 dez (world container, a confirmar a forma):** o contentor tem os configs gerais (faixa, ordem de quem cede, escala, teto por omissão, esconder sob controlos, legibilidade) e cada cliente (Azu e balão, marcadores, etiquetas, painel na parede, linhas, remendos) configura os seus valores no SEU domínio, herdando a omissão do contentor (célula vazia = omissão, como as células do Tema); nunca ir a outra tab para configurar o Azu. Recomendado: 2.5 «In the world» = só as regras gerais + uma tabela só de leitura «quem usa e o que muda» com › para cada cliente; cada cliente ganha uma parte «In the world» no seu nó (Azu → 7.1; marcadores → 2.4; etiquetas → 2.3; painel → 2.7 On tap e 4.9; linhas → onde vive cada linha; remendos → 3.1.4). Muda a decisão 6 do WC e o passo W4; a ordem de quem cede continua uma só, no contentor.
 
 ## Tempo
 - Controlo do tempo aberto em baixo empurra o Azu para cima; o painel do tempo é uma folha como o Mini — V1b H (04 dez)

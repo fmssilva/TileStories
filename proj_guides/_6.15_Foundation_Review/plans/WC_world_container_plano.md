@@ -1,5 +1,5 @@
 # Plano Unity · WC · O contentor do mundo (Painel na parede)
-Estado: **aprovado pelo developer a 06 dez (as 12 recomendações).** W0 já; W1-W10 depois da sessão de 7 dez. Base: V9 (tokens do mundo) e V1f4 (o tablet na parede).
+Estado: **aprovado pelo developer a 06 dez (as 12 recomendações)**, com uma mudança dele no Editor (06 dez): a 2.5 guarda só as regras gerais do contentor + uma tabela só de leitura «quem usa e o que muda»; cada cliente (Azu, marcadores, etiquetas, painel, linhas, remendos) configura os seus valores no seu nó, herdando a omissão (célula vazia = omissão). Afeta o W4 e a decisão 6. W0 já; W1-W10 depois da sessão de 7 dez. Base: V9 (tokens do mundo) e V1f4 (o tablet na parede).
 
 ## Em resumo
 - No Unity há 9 regras repetidas: lado livre, faixa do ecrã, vizinhos no ecrã, virar, tamanho, cm→px, linhas, desempate e pinça.
