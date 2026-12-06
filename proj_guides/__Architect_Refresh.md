@@ -54,6 +54,7 @@ Ler depois de cada compactação e sempre que o developer pedir. Em caso de dúv
 
 
 ## 4. Cada ronda
+**Antes de lançar qualquer agente (o developer, 06 dez):** o agente tem as condições para fazer bem à primeira? As entradas estão decididas e estáveis (nenhuma página por validar de que dependa; a base do Lab boa o suficiente para o Unity)? Se não, primeiro a base, depois o agente. Unity e Lab em paralelo só quando o Unity não depende do que o Lab ainda vai mudar (motores e dados sim; pele não).
 Cada passo de mandar um agente implementar uma ronda no lab ou no unity, seguir esta sequencia: 
 - Dar-lhe o briefingue do worker com a tarefa a fazer para ele ler regras contexto e analisar estrutura de lab ou projeto unity consoante onde vai implementar e pedir para: 
   a) analisar lab/projeto e ver o melhor plano de implementaçao dessas features

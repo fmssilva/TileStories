@@ -18,7 +18,7 @@ Shared. Invariants of every screen. Concrete rules: POI Editor → `_5.1` §0 (s
 ## 3. Design quality (the bar every print is judged against)
 **First principle: design serves use.** Wow never costs readability, ease or speed; the use itself must feel satisfying and interesting. An effect that hides text, slows a task or confuses → redesign it.
 
-**Fundamental rule: build only from the App tab's styles and elements** (tokens, elements, components, panels, materials, effects). A domain never draws its own button, balloon, tab, selected state or look; it picks a component/material/kind and the style decides. A better look is proposed as a new App tab default (for all) or as that element's override, and the developer decides. Check: no `ts-style-*` selector or style switch in the domain (ratchet `tools/theme_ratchet.py`).
+**Fundamental rule: build only from the App tab's styles and elements** (tokens, elements, components, panels, materials, effects). A domain never draws its own button, balloon, tab, selected state or look; it picks a component/material/kind and the style decides. Order for every feature (developer, 06 Dec): 1) use the App tab's elements as they are; 2) if better, override one of that element's configs; 3) if needed, propose a new element/skeleton for the App tab (for this feature and future ones). The developer decides 2 and 3. Check: no `ts-style-*` selector or style switch in the domain (ratchet `tools/theme_ratchet.py`).
 
 Design and decision mockups: skill `design-study` (recommended whole first, labelled options, "Recomendado").
 
