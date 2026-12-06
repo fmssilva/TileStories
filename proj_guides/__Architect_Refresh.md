@@ -131,6 +131,8 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 ### 10.1 A correr
 - **Unity: APPU-1b · acabar a APPU-1** (a APPU-1 parou no orçamento, ~99 caminhos por commitar: exportação JSON, catálogo de estilos, GlassRule, import, Style → Theme + migração v1→2; faltam 5 vermelhos, a PlayMode, o test16f, as linhas 1.1 Temas e a linha catdot no índice) · `scratchpad/appu1b_go.md`. Depois: o CORE (por mim).
 - Lab (src): **V9L2 · clientes do world container no seu domínio** (+ bolha do test9z, anéis do campo de pesquisa Playful, reexportar a paridade do kit) · `scratchpad/v9l2_go.md`.
+- Lab (capturas): **V7i-A · auditoria do Playful à mão na tab App** (todos os elementos × claro/escuro; o que é desenhado a computador; proposta de uma fonte para a linha à mão em qualquer forma) · `scratchpad/v7i_audit_go.md`.
+- **PAUSA (Dev 06 dez): design dos domínios parado até a tab App estar feita e validada** — builds V2b e V7g esperam; continuam os motores (Unity APPU-1b, V9L2 estrutura).
 - Servidor `tools/serve.py` PID 10272 deixado pela V7h1: perguntar ao developer se fecho.
 
 ### 10.2 Unity (fila)
@@ -203,7 +205,7 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 | World container · decisões · `AsnaFkC2V1NZrMkGhpb1WS` | ✅ 06 dez (página refeita: Editor e código com a tab inteira e as pastas da raiz) |
 | Tab App · estado · `763CC1zXytJc8HJT1Kowec` | 👀 informativa |
 | V2b On tap final (maqueta) · `XGmJNuv69PbFAmCmS63DTZ` | comentada 06 dez → substituída pela V2b2 |
-| V2b2 On tap só com elementos da tab App · `EQvYbRdE3SKWSd7MWXhAMX` | 👀 aberta (selecionado = cheio/invertido; componente «Sub-row»; Balão › Volume por omissão; um só padrão nos 2 estilos; nota minha: no cacho do Playful faltou a linha à mão) |
+| V2b2 On tap só com elementos da tab App · `EQvYbRdE3SKWSd7MWXhAMX` | comentada 06 dez (Sub-row B com 2 linhas, levantada; sem média dentro do painel; realce e Playful escuro a computador → tab App primeiro) · antes: aberta (selecionado = cheio/invertido; componente «Sub-row»; Balão › Volume por omissão; um só padrão nos 2 estilos; nota minha: no cacho do Playful faltou a linha à mão) |
 | V7g Explorar, Procurar, Tu, Definições (maqueta) · `24GhPbq3q54KATBmV8Z9vb` | 👀 aberta (4 perguntas: porta no Explorar = componente da 6.1; esconder engrenagem e RA ao procurar; o mapa como linha da folha; nós 6.5 e 1.10 movidos) |
 | V6 estilos · V7 bloco 0 · V8 catálogo · Eficiência · V9 mundo | ✅ |
 

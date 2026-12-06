@@ -192,6 +192,13 @@ Regras de leitura
 
 - **Dev 06 dez (V2b maqueta):** o On tap usa os elementos da tab App: o botão «selecionado» vem do componente (só contorno, ou cheio/invertido como o Guia? → decidir na tab App, não no On tap); os balões do Playful com o material Balão (volume, brilho, lábio, vida), nada mate; «carregar num botão abre uma linha por baixo, o botão fica com estilo de separador e uma linha/sombra envolve a 2.ª linha» = um componente novo da tab App (1.2.4), não um desenho do On tap.
 
+- **Dev 06 dez (V2b2):**
+  - «Linha que abre» = opção B (sublinhado) com DUAS linhas: uma curta debaixo do botão (Média) e outra longa a toda a largura da tabela; regra geral: a sub-linha logo debaixo do seu botão, botão + sub-linha levantados (z por cima de tudo), podem tapar os vizinhos (o About continua tocável se visível); alternativa a experimentar: abertura radial ao lado, rotação e distância ajustadas ao espaço;
+  - escolher um média NÃO muda a imagem do painel do On tap (sem tocar dentro do painel: complexidade a mais); abre como hoje;
+  - o realce «tinta atrás das letras» no balão principal é uma elipse a computador: tem de ser pintado à mão;
+  - o Playful escuro continua «desenhado a computador»: a causa está no estilo global (tab App), não no On tap.
+- **Dev 06 dez: pausa no design dos domínios até a tab App estar feita e validada** (Playful à mão em TODOS os elementos, claro e escuro). Continuam os motores (Unity do tema, estrutura do world container); os builds V2b e V7g esperam.
+
 ## Parede e mundo (marcadores, etiquetas, LOD, world container)
 - Um world container / «Painel na parede» para On tap e cartão na parede (outros depois); conteúdo com a sua largura de desenho, escalado inteiro — V9, Dev (05 dez)
 - Tokens do mundo: tabela por classe de peça (Painel, Azu+balão, Marcador, Etiqueta, Linha, Remendo) com Virar, Tamanho, Cede a, Esconde sob controlos; casa = parede, 2.5 renomeado «No mundo» (opção B); App só tem predefinições do código — V9 §2, Dev (05 dez)
