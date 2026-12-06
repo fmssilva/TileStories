@@ -95,7 +95,7 @@ namespace TileStories.Editor.Tests
         // The open wall's design with every knob's four cells filled (each style's own), so a pick can change one cell only
         private ScopeDimensions FillEveryKnob()
         {
-            var dims = new ScopeDimensions(Table.Styles, Table.ModeKeys, null, null, null);
+            var dims = new ScopeDimensions(Table.Themes, Table.ModeKeys, null, null, null);
             foreach (var knob in ThemeCellRule.KnobsOf(Table))
                 Design.theme.knobs.Add(new KnobCells { knob = knob.Key, cells = ThemeCellRule.Full(knob, dims) });
             return dims;
@@ -106,20 +106,29 @@ namespace TileStories.Editor.Tests
         {
             yield return OpenApp(TestWall.Load());
             Assert.AreEqual("Tokens", _foldouts["ap:look"], "the part's foldout is named by the index");
-            var rows = Node("1.2.1").RowsOf("ap:look").ToList();
-            Assert.AreEqual(14, rows.Count, "precondition: Styles, Bright light, 11 knobs, Formats");
+            var node = Node("1.2.1");
+            var rows = node.RowsOf("ap:look").ToList();
+            var live = rows.Skip(1).Where(r => EditorRowDispatch.IsLive(Index, node, r)).ToList();
+            var choices = live.Take(live.Count - 1).ToList();
+            Assert.AreEqual(("app.design-system.looks.styles", "app.design-system.looks.formats-the-tablet-layout"), (rows[0].Id, live.Last().Id),
+                "precondition: Styles first, Formats the last built row");
+            Assert.AreEqual(choices.Count - 1, choices.Count(r => DesignRows.KnobOf(r) != null), "precondition: the other built, bound rows are Bright light and the knobs");
             // - Styles is its own view (a foldout); every other row goes through a family drawer or the dimmed line
-            Assert.AreEqual(rows[0].Name + " (" + Table.Styles.Count + ")", _foldouts["ap:look/" + rows[0].Id]);
+            Assert.AreEqual(rows[0].Name + " (" + Table.StyleDefs.Count + ")", _foldouts["ap:look/" + rows[0].Id]);
             var drawn = _drawn.Where(d => rows.Any(r => r.Id == d.Id)).ToList();
             CollectionAssert.AreEqual(rows.Skip(1).Select(r => r.Id), drawn.Select(d => d.Id), "the index's order");
-            foreach (var row in rows.Skip(1).Take(12))
+            foreach (var row in choices)
             {
                 var d = drawn.Single(x => x.Id == row.Id);
                 Assert.AreEqual((row.Name, row.Help, "choice"), (d.Label, d.Help, d.Family), row.Id + ": the index's name and (i)");
             }
-            Assert.AreEqual(("passive", rows[13].Name, DesignRows.FormatsLine(Table)), (drawn[12].Family, drawn[12].Label, drawn[12].Value),
+            foreach (var row in rows.Skip(1).Except(live))
+                Assert.AreEqual(("planned", EditorRowDispatch.PlannedLine(node, row)), (drawn.Single(x => x.Id == row.Id).Family, drawn.Single(x => x.Id == row.Id).Label),
+                    row.Id + ": a row not built or not bound is its dimmed line");
+            var formats = drawn.Single(x => x.Id == live.Last().Id);
+            Assert.AreEqual(("passive", live.Last().Name, DesignRows.FormatsLine(Table)), (formats.Family, formats.Label, formats.Value),
                 "the Formats line is read only: the theme's four formats, each with its column and type factor");
-            StringAssert.Contains("Tablet, portrait (column 640px, type 1.4)", drawn[12].Value);
+            StringAssert.Contains("Tablet, portrait (column 640px, type 1.4)", formats.Value);
             Assert.IsFalse(drawn.Any(d => d.Family == "number"), "1.2.1 draws no slider");
 
             var perf = _drawn.Where(d => Node("1.5").RowsOf("pol:perf").SelectMany(g => g.Rows).Any(r => r.Id == d.Id)).ToList();
@@ -136,9 +145,12 @@ namespace TileStories.Editor.Tests
         {
             yield return OpenApp(TestWall.Load());
             var dims = FillEveryKnob();
-            // - 1.2.1's eleven knobs and 1.2.9's Motion level
-            var knobRows = Node("1.2.1").RowsOf("ap:look").Concat(Node("1.2.9").RowsOf("ap:fxdef")).Where(r => r.HasCell).ToList();
-            Assert.AreEqual(12, knobRows.Count, "precondition: the 12 knob rows");
+            // - every built, bound cell row of 1.2.1 and 1.2.9: each a knob
+            var knobRows = new[] { (Node("1.2.1"), "ap:look"), (Node("1.2.9"), "ap:fxdef") }
+                .SelectMany(p => p.Item1.RowsOf(p.Item2).Where(r => r.HasCell && EditorRowDispatch.IsLive(Index, p.Item1, r))).ToList();
+            Assert.AreEqual(ThemeCellRule.KnobsOf(Table).Count(k => knobRows.Any(r => DesignRows.KnobOf(r)?.Key == k.Key)), knobRows.Count,
+                "precondition: the built, bound cell rows are the knob rows, one each");
+            Assert.Greater(knobRows.Count, 0, "precondition: the index has knob rows");
             int cells = 0;
             foreach (var at in dims.Combos(new[] { ScopeDimension.Theme, ScopeDimension.Mode }))
             {
@@ -331,7 +343,8 @@ namespace TileStories.Editor.Tests
                 Assert.IsFalse(EditorPartRegistry.Drawers.ContainsKey(part), part + ": no hand drawer, drawn from its rows");
             var primitives = DrawnOrder(Node("1.2.3")).ToList();
             var components = DrawnOrder(Node("1.2.4")).ToList();
-            Assert.AreEqual((7, 12), (primitives.Count, components.Count), "precondition: 1.2.3's seven rows, 1.2.4's twelve lines (a list stands for its nested rows, or itself with none)");
+            Assert.IsTrue(primitives.Any(r => EditorRowDispatch.IsLive(Index, Node("1.2.3"), r)) && components.Any(r => EditorRowDispatch.IsLive(Index, Node("1.2.4"), r)),
+                "precondition: 1.2.3 and 1.2.4 each hold built, bound rows (a list stands for its nested rows, or itself with none)");
             foreach (var (node, rows) in new[] { (Node("1.2.3"), primitives), (Node("1.2.4"), components) })
             {
                 var drawn = _drawn.Where(d => rows.Any(r => r.Id == d.Id)).ToList();

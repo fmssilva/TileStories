@@ -129,12 +129,17 @@ namespace TileStories.Services
         // The derived glass as a set (--ts-glass-over and --ts-glass-read: the one density), from the Lab's "#RRGGBB@a"
         private static ThemeTokenSet GlassSet(string css)
         {
-            var c = ThemeTableRule.Rgba(css);
-            var colour = new Color((float)(c[0] / 255.0), (float)(c[1] / 255.0), (float)(c[2] / 255.0), (float)c[3]);
+            var colour = ColourOf(css);
             var set = new ThemeTokenSet();
             set.colours.Add(new ThemeToken<Color> { name = GlassRule.Over, value = colour });
             set.colours.Add(new ThemeToken<Color> { name = GlassRule.Read, value = colour });
             return set;
+        }
+
+        public static Color ColourOf(string css)
+        {
+            var c = ThemeTableRule.Rgba(css) ?? throw new System.ArgumentException("'" + css + "' is not a colour");
+            return new Color((float)(c[0] / 255.0), (float)(c[1] / 255.0), (float)(c[2] / 255.0), (float)c[3]);
         }
 
         private void OnValidate() => _resolvers = null;

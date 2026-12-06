@@ -127,7 +127,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator TheBar_ListsEachOwnersOptions_NamedByTheIndex_OnTheVisitorsDefaults_EachDefaultDotted()
         {
             yield return Open(TestWall.Load());
-            CollectionAssert.AreEqual(Table.Styles, OptionsOf("style"), "the theme's styles");
+            CollectionAssert.AreEqual(Table.Themes, OptionsOf("style"), "the theme's Themes");
             CollectionAssert.AreEqual(Table.ModeKeys, OptionsOf("mode"), "the theme's modes");
             CollectionAssert.AreEqual(WallLanguageRule.Codes(_window.Config.langs), OptionsOf("language"), "the wall's languages");
             CollectionAssert.AreEqual(new[] { "expert", "fun" }, OptionsOf("audience"), "the record's audiences");
@@ -172,7 +172,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator AClickOnEachOption_SetsTheOneScope_EveryCellRowReadsAndEdits_AndTheWallIsUntouched()
         {
             var config = TestWall.Load();
-            var dims = new ScopeDimensions(Table.Styles, Table.ModeKeys, null, null, null);
+            var dims = new ScopeDimensions(Table.Themes, Table.ModeKeys, null, null, null);
             var knobs = ThemeCellRule.KnobsOf(Table).Where(k => k.Options.Count >= 2).ToList();
             // - every knob's four cells differ from cell to cell where its options allow
             yield return Open(config, "app", design =>
@@ -187,7 +187,7 @@ namespace TileStories.Editor.Tests
             var knobRows = Node("1.2.1").RowsOf("ap:look").Where(r => r.HasCell && knobs.Any(k => k.Key == DesignRows.KnobOf(r)?.Key)).ToList();
             Assert.GreaterOrEqual(knobRows.Count, 10, "precondition: the knob rows");
             int combos = 0;
-            foreach (string style in Table.Styles)
+            foreach (string style in Table.Themes)
                 foreach (string mode in Table.ModeKeys)
                     foreach (string lang in WallLanguageRule.Codes(config.langs).Take(2))
                     {
@@ -233,7 +233,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator FillingAnEmptyField_OnlyThisOptionLeavesTheOthersEmpty_AndTheCountRises_ForEveryoneFillsOnlyEmptyCells()
         {
             yield return Open(TestWall.Load());
-            var rows = Node("1.2.1").RowsOf("ap:look").Where(r => r.HasCell).ToList();
+            var rows = Node("1.2.1").RowsOf("ap:look").Where(r => r.HasCell && DesignRows.KnobOf(r) != null).ToList();
             var (first, second) = (rows[0], rows[1]);
             var (knobA, knobB) = (DesignRows.KnobOf(first), DesignRows.KnobOf(second));
 
@@ -254,7 +254,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("(!) 3 empty", _bar["n-empty"].Name, "the count did not rise");
 
             // - For everyone never touches a cell that holds a value
-            yield return Click("style|" + Table.Styles.Last());
+            yield return Click("style|" + Table.Themes.Last());
             string other = knobA.Options.First(o => o != pickA && o != knobA.OwnByStyle[PartHost.Scope.Theme]);
             Pick(first.Id, other);
             yield return Repaint();
@@ -268,7 +268,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator StylesOwn_EmptiesOneCell_InOneUndo_AndVaries_ShowsExactlyWhileTheCellsDiffer()
         {
             yield return Open(TestWall.Load());
-            var row = Node("1.2.1").RowsOf("ap:look").First(r => r.HasCell);
+            var row = Node("1.2.1").RowsOf("ap:look").First(r => r.HasCell && DesignRows.KnobOf(r) != null);
             var knob = DesignRows.KnobOf(row);
             var at = PartHost.Scope;
             string own = knob.OwnByStyle[at.Theme];
@@ -280,7 +280,7 @@ namespace TileStories.Editor.Tests
             Pick(row.Id, pick);
             yield return Repaint();
             Assert.AreEqual(pick, _rows.Single(d => d.Id == row.Id).Value);
-            bool stylesDiffer = Table.Styles.Select(s => knob.OwnByStyle[s]).Distinct().Count() > 1;
+            bool stylesDiffer = Table.Themes.Select(s => knob.OwnByStyle[s]).Distinct().Count() > 1;
             Assert.IsFalse(_varies.ContainsKey(row.Id), "For everyone filled the four cells with one value: no mark");
 
             int undo = _window.UndoStepsLeft;
@@ -307,10 +307,10 @@ namespace TileStories.Editor.Tests
         public IEnumerator TheEmptyCount_OpensTheList_ByRowNameAndOptions_AndALine_PutsTheBarThere_AndOpensTheRow()
         {
             var config = TestWall.Load();
-            var row = Node("1.2.1").RowsOf("ap:look").First(r => r.HasCell);
+            var row = Node("1.2.1").RowsOf("ap:look").First(r => r.HasCell && DesignRows.KnobOf(r) != null);
             var knob = DesignRows.KnobOf(row);
             var field = ThemeCellRule.Field(knob);
-            var first = new ScopeOptions(Table.Styles[0], Table.ModeKeys[0]);
+            var first = new ScopeOptions(Table.Themes[0], Table.ModeKeys[0]);
             EditorPartContext.SetOpen("ap:look", null, false);
             yield return Open(config, "global", design =>
                 design.theme.knobs.Add(new KnobCells { knob = knob.Key, cells = new List<ScopeCell> { new ScopeCell(ProfileValues.Key(field, first), knob.Options[0]) } }));
@@ -452,9 +452,10 @@ namespace TileStories.Editor.Tests
                     Assert.LessOrEqual(_window.Local(new Vector2(rects.Max(r => r.xMax), 0f)).x, width, group.Key + " at " + width + ": inside the window");
                     Assert.IsTrue(rects.All(r => r.width >= 20f && r.height >= 14f), group.Key + ": every option is a real target");
                 }
-                foreach (string label in new[] { "Style", "Mode", "Language", "Audience", "Depth" })
+                foreach (string row in new[] { "style", "mode", "language", "audience", "depth" })
                 {
-                    string first = _bar.Keys.First(k => k.StartsWith(ScopeBar.Row(label == "Depth" ? "depth" : label.ToLowerInvariant()) == null ? "" : (label == "Depth" ? "depth" : label.ToLowerInvariant()) + "|"));
+                    string label = ScopeBar.Row(row).Name;
+                    string first = _bar.Keys.First(k => k.StartsWith(row + "|"));
                     Assert.AreEqual(Mathf.Round(_window.RectOf(Key("label|" + label)).y), Mathf.Round(_window.RectOf(Key(first)).y), 2f, label + ": its name sits on its options' row");
                 }
             }

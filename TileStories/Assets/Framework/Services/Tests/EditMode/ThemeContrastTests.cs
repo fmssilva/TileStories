@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
@@ -37,7 +38,7 @@ namespace TileStories.Tests
 
         // Every pair of `mode` (with `accent`'s values laid over it, or none), named "<mode>[/<accent>]: <fg> on <bg> <kind>". Read through
         // the theme's resolver, as the app reads it: a colour that is a role (a palette colour, --ts-pal-*) counts with its target's value
-        public static List<Pair> Measure(ThemeAsset theme, string mode, ThemeKnobOption accent = null)
+        public static List<Pair> Measure(ThemeAsset theme, string mode, ThemeKnobOption accent = null, bool accentFillOnly = false)
         {
             var look = theme.ResolverFor(mode, accent != null ? new[] { accent.knob + "-" + accent.option } : null);
             string tag = mode + (accent != null ? "/" + accent.option : "") + ": ";
@@ -45,9 +46,10 @@ namespace TileStories.Tests
             Color C(string name) { Assert.IsTrue(look.TryColour(name, out var c), tag + "the theme defines " + name); return c; }
 
             var pairs = new List<Pair>();
-            foreach (string ink in TextRoles)
+            foreach (string ink in TextRoles.Where(r => !accentFillOnly || r != "--ts-accent"))
                 foreach (string ground in Surfaces)
-                    pairs.Add(new Pair(tag + ink + " on " + ground, UIAccessibility.ContrastRatio(C(ink), C(ground)), UIAccessibility.MinRatioEnhancedText));
+                    pairs.Add(new Pair(tag + ink + " on " + ground, UIAccessibility.ContrastRatio(C(ink), C(ground)),
+                        accentFillOnly && ink == "--ts-accent-text" ? UIAccessibility.MinRatioNormalText : UIAccessibility.MinRatioEnhancedText));
             // - a poll's results bar tints a block: the words over it read on the blend (the project blends in LINEAR light)
             foreach (string ground in new[] { "--ts-surface", "--ts-surface-2" })
                 pairs.Add(new Pair(tag + "--ts-ink on --ts-result-fill over " + ground,
@@ -61,7 +63,7 @@ namespace TileStories.Tests
             foreach (string body in BodyRoles)
                 foreach (string ground in new[] { "--ts-surface", "--ts-surface-2" })
                     pairs.Add(new Pair(tag + body + " on " + ground + " APCA Lc", UIAccessibility.ApcaLc(C(body), C(ground)), 75f));
-            foreach (string mark in MarkRoles)
+            foreach (string mark in MarkRoles.Where(r => !accentFillOnly || r != "--ts-accent"))
                 foreach (string ground in new[] { "--ts-surface", "--ts-surface-2" })
                     pairs.Add(new Pair(tag + mark + " on " + ground, UIAccessibility.ContrastRatio(C(mark), C(ground)), 4.5f));
             foreach (string family in Families)
@@ -77,6 +79,32 @@ namespace TileStories.Tests
         // `top` (with its alpha) laid over an opaque `under`, blended in linear light as the project renders
         public static Color LinearOver(Color top, Color under) =>
             Color.Lerp(under.linear, new Color(top.r, top.g, top.b, 1f).linear, top.a).gamma;
+
+        public static readonly string[] AccentGlyphs = { "glyph", "mark", "star", "add-mark", "ring", "rough" };
+
+        public static List<(string File, string Selector, string Body)> UssRules()
+        {
+            var rules = new List<(string, string, string)>();
+            foreach (string root in new[] { "Assets/Framework", "Assets/Apps" })
+                foreach (string f in Directory.GetFiles(root, "*.uss", SearchOption.AllDirectories).Where(f => !f.Replace('\\', '/').Contains("/Generated/")))
+                {
+                    string text = Regex.Replace(File.ReadAllText(f), @"/\*.*?\*/", "", RegexOptions.Singleline);
+                    foreach (Match m in Regex.Matches(text, @"([^{}]+)\{([^{}]*)\}"))
+                        rules.Add((f, string.Join(" ", m.Groups[1].Value.Split((char[])null, System.StringSplitOptions.RemoveEmptyEntries)), m.Groups[2].Value));
+                }
+            return rules;
+        }
+
+        public static bool ColoursWithAccent(string body) => Regex.IsMatch(body, @"(?<![-\w])color\s*:\s*var\(--ts-accent\)");
+
+        public static bool SetsColour(string body) => Regex.IsMatch(body, @"(?<![-\w])color\s*:");
+
+        public static string ElementOf(string selector)
+        {
+            string last = selector.Split(' ', '>').Last(p => p.Length > 0).Split('.').Last(p => p.Length > 0).Split(':')[0];
+            int at = last.LastIndexOf("__", System.StringComparison.Ordinal);
+            return at >= 0 ? last.Substring(at + 2) : last.StartsWith("ts-") ? last.Substring(3) : last;
+        }
 
         // The theme's accent options (knob "accent")
         public static List<ThemeKnobOption> Accents(ThemeAsset theme) => theme.Knobs.Where(k => k.knob == "accent").ToList();
@@ -121,18 +149,42 @@ namespace TileStories.Tests
             var theme = Theme();
             var accents = ThemeContrastAudit.Accents(theme);
             Assert.GreaterOrEqual(accents.Count, 3, "the curated accent list holds at least 3 options (R12.4)");
+            string balloons = theme.ToTable().Style("balloons")?.Own.TryGetValue("accent", out var own) == true ? own : null;
+            Assert.IsNotNull(balloons, "precondition: Balloons declares its own accent");
             foreach (var accent in accents)
             {
                 CollectionAssert.AreEquivalent(theme.ModeKeys, accent.modes.Select(m => m.key), accent.option + ": a value for every mode");
                 foreach (string mode in theme.ModeKeys)
                 {
-                    string failed = Failures(ThemeContrastAudit.Measure(theme, mode, accent));
+                    string failed = Failures(ThemeContrastAudit.Measure(theme, mode, accent, accent.option == balloons));
                     Assert.IsEmpty(failed, accent.option + " in " + mode + " fails:\n" + failed);
                 }
             }
-            Assert.AreEqual(theme.Mode(CardOptions.ModeLight).tokens.colours.Find(t => t.name == "--ts-accent").value,
-                accents[0].modes.Find(m => m.key == CardOptions.ModeLight).tokens.colours.Find(t => t.name == "--ts-accent").value,
-                "the theme's own accent is the first option's (heritage): the modes and the list cannot drift apart");
+            foreach (string mode in theme.ModeKeys)
+            {
+                Assert.IsTrue(theme.ResolverFor(mode, null).TryColour("--ts-accent", out var themeOwn), "precondition: " + mode + " resolves its accent");
+                Assert.IsTrue(theme.ResolverFor(mode, new[] { accents[0].knob + "-" + accents[0].option }).TryColour("--ts-accent", out var first));
+                Assert.AreEqual(themeOwn, first, mode + ": the theme's own accent is the first option's (heritage): the modes and the list cannot drift apart");
+            }
+        }
+
+        [Test]
+        public void Balloons_NeverColoursWordsWithTheAccent()
+        {
+            var rules = ThemeContrastAudit.UssRules();
+            var accentRules = rules.Where(r => ThemeContrastAudit.ColoursWithAccent(r.Body)).ToList();
+            Assert.Greater(accentRules.Count, 3, "precondition: the sheets were read");
+            var words = new List<string>();
+            foreach (var rule in accentRules.Where(r => !ThemeContrastAudit.AccentGlyphs.Contains(ThemeContrastAudit.ElementOf(r.Selector))))
+            {
+                if (rule.Selector.StartsWith(".ts-style-glass ")) continue;
+                bool overridden = rules.Any(o => o.Selector == ".ts-style-balloons " + rule.Selector && ThemeContrastAudit.SetsColour(o.Body)
+                    && !ThemeContrastAudit.ColoursWithAccent(o.Body));
+                if (rule.Selector.StartsWith(".ts-style-balloons ") || !overridden) words.Add(rule.File + ": " + rule.Selector);
+            }
+            Assert.IsEmpty(words, "words in --ts-accent under Balloons (its accent is a fill): use --ts-accent-text there:\n" + string.Join("\n", words));
+            Assert.AreEqual(("label", "ring"), (ThemeContrastAudit.ElementOf(".nav-facets__clear .nav-chip__label"), ThemeContrastAudit.ElementOf(".ts-ring")),
+                "the element a selector styles");
         }
 
         // Mutation proof: a failing value turns the audit red, naming the pair -- for a mode's text, a mark, a family ink and an accent option

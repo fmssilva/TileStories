@@ -39,7 +39,7 @@ namespace TileStories.AppShell
             new Entry(typeof(SelectionEventBus), SelectionEventBus.ResetStaticState,
                 "CurrentPoiId", "OnMarkerSelected", "OnSelectionCleared", "OnClusterSelected"),
             new Entry(typeof(ARZoomState), ARZoomState.ResetStaticState, "ZoomFactor"),
-            new Entry(typeof(ThemeController), ThemeController.ResetStaticState, "Mode", "Style", "Picks", "AppCells", "Text", "Motion", "ReduceCut", "SunBright", "Format", "FormatChanged", "ModeChanged", "Marked", "Tables"),
+            new Entry(typeof(ThemeController), ThemeController.ResetStaticState, "Mode", "Theme", "Picks", "AppCells", "ThemeStyles", "Text", "Motion", "ReduceCut", "SunBright", "Format", "FormatChanged", "ModeChanged", "Marked", "Tables"),
             new Entry(typeof(DeviceAttitude), DeviceAttitude.ResetStaticState, "_users"),
             // - the app's design picks and cues, the action registry: applied from the wall's app/design.json, built at boot
             new Entry(typeof(UiCueService), UiCueService.ResetStaticState, "Settings", "Haptics", "Last", "_lastAt", "_source", "Clips"),

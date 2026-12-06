@@ -26,7 +26,7 @@ namespace TileStories.Editor
             Apply(asset, LabThemeJson.Load().Table);
             AssetDatabase.SaveAssetIfDirty(asset);
             ThemeUssGenerator.Write(asset);
-            UnityEngine.Debug.Log("[Theme] imported " + LabThemeJson.ThemePath + " into " + AssetPath + " and regenerated its stylesheet");
+            TsLog.Info("[Theme] imported " + LabThemeJson.ThemePath + " into " + AssetPath + " and regenerated its stylesheet");
         }
 
         // Where Unity keeps its own value over the Lab's, each with its reason (the parity test lists these as the named differences):
@@ -193,11 +193,8 @@ namespace TileStories.Editor
         private static ThemeToken<T> Tok<T>(TokenDef t, T value, string role, string note) =>
             new ThemeToken<T> { name = t.Name, value = value, role = role, state = t.State, note = note };
 
-        private static Color Colour(TokenDef t)
-        {
-            var c = ThemeTableRule.Rgba(t.Value) ?? throw new ArgumentException(t.Name + ": '" + t.Value + "' is not a colour");
-            return new Color((float)(c[0] / 255.0), (float)(c[1] / 255.0), (float)(c[2] / 255.0), (float)c[3]);
-        }
+        private static Color Colour(TokenDef t) =>
+            ThemeTableRule.Rgba(t.Value) != null ? ThemeAsset.ColourOf(t.Value) : throw new ArgumentException(t.Name + ": '" + t.Value + "' is not a colour");
 
         private static ThemeLength Length(TokenDef t)
         {

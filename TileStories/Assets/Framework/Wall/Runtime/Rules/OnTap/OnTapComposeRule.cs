@@ -169,10 +169,10 @@ namespace TileStories.Wall
         // R3 §0; round L3b: Premium opens Fan-out, Plaque stays a recipe), read like a theme knob's own (ThemeCellRule.KnobsOf)
         public const string StyleRecipeKey = "onTapRecipe";
 
-        // Each style's own recipe, read from the theme's style options (a style that declares none: "")
+        // Each Theme's own recipe, read from the style it wears (a style that declares none: "")
         public static IReadOnlyDictionary<string, string> StyleRecipeOf(ThemeTable table) =>
             table == null ? new Dictionary<string, string>()
-            : table.Options("style").ToDictionary(s => s.Option, s => s.Own.TryGetValue(StyleRecipeKey, out var v) ? v : "");
+            : table.Themes.ToDictionary(t => t, t => table.StyleOfTheme(t)?.Own.TryGetValue(StyleRecipeKey, out var v) == true ? v : "");
 
         // The Recipe row: a design cell per Style x Mode, each style's own recipe (D.app.onTap.recipe)
         public static KnobDef RecipeDef(IReadOnlyDictionary<string, string> styleRecipe) =>

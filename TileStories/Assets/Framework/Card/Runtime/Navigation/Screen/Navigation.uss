@@ -211,6 +211,10 @@
     -unity-font-style: bold;
 }
 
+.ts-style-balloons .nav-facets__clear .nav-chip__label {
+    color: var(--ts-accent-text);
+}
+
 /* icon_tabs_chips: the chip row sits right under the tabs */
 .nav-tabs-chips .nav-chips__viewport {
     padding-bottom: var(--ts-space-1);

@@ -24,6 +24,7 @@ namespace TileStories.Editor
     {
         public const string PartId = "tools:scope";
         public const string NodeId = "tools.the-scope-bar";
+        public const string PrefsNodeId = "tools.editor-preferences";
         public const string DefaultTip = "The visitor's default (App > 1.1 Profiles)";
         public const string PreviewOnly = "Preview only";
         public const string PreviewOnlyTip = "Not dimensions: no value is ever written per text size or motion; they only change what the running app shows";
@@ -77,10 +78,13 @@ namespace TileStories.Editor
             if (_rows == null)
             {
                 _rows = new Dictionary<string, EditorIndex.Row>();
-                var node = EditorIndex.Shared.Find(NodeId).Node;
-                if (node != null)
-                    foreach (var row in EditorIndex.AllRows(node.Rows))
-                        if (row.Id.StartsWith(NodeId + ".", StringComparison.Ordinal)) _rows[row.Id.Substring(NodeId.Length + 1)] = row;
+                foreach (string id in new[] { NodeId, PrefsNodeId })
+                {
+                    var node = EditorIndex.Shared.Find(id).Node;
+                    if (node != null)
+                        foreach (var row in EditorIndex.AllRows(node.Rows))
+                            if (row.Id.StartsWith(NodeId + ".", StringComparison.Ordinal)) _rows[row.Id.Substring(NodeId.Length + 1)] = row;
+                }
             }
             return _rows.TryGetValue(key, out var found) ? found : null;
         }

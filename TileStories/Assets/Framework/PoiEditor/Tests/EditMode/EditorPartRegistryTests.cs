@@ -30,7 +30,7 @@ namespace TileStories.Editor.Tests
             CollectionAssert.AreEqual(new[] { "tools", "app", "global", "places", "card", "library", "exp", "guide", "words", "publish" }, Index.Tabs.Select(t => t.Id));
             Assert.Greater(Index.AllNodes().Count(), 70);
             var time = Index.AllNodes().Single(n => n.Id == "places.the-wall.the-wall-s-time");
-            Assert.AreEqual(("3.1.4", "wall:time"), (time.Number, time.Parts.Single().Id));
+            Assert.AreEqual(("3.1.4", "wall:time"), (time.Number, time.Parts[0].Id));
         }
 
         [Test]
@@ -47,7 +47,7 @@ namespace TileStories.Editor.Tests
             CollectionAssert.AreEqual(new[] { "auto:Auto", "off:Off" }, light.Options.Select(o => o.Key + ":" + o.Name), "its typed options");
             StringAssert.StartsWith("Auto", light.Help, "the (i) text");
             var onboarding = Index.AllNodes().Single(n => n.Number == "1.3.2");
-            Assert.AreEqual("M2b1", onboarding.BlockOf(onboarding.Parts[0]), "a part's own block wins over its node's");
+            Assert.AreEqual("M2b1", onboarding.BlockOf(onboarding.Parts.Single(p => p.Id == "ap:start")), "a part's own block wins over its node's");
         }
 
         [Test]
