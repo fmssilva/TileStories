@@ -130,7 +130,6 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 ### 10.1 A correr
 - Lab (src): **V7h1 · comentários da confirmação A+B** (✦ sempre na barra; painéis RA saem do botão RA e ele fica selecionado; ícone dos filtros; roda dentada; bolinha da categoria nas etiquetas Playful; «Use the wall photo»; bolha do Azu no salto) · `scratchpad/v7h1_go.md`.
 - Lab (maqueta, sem src): **V2b · On tap final** dentro do world container, com as notas dele de 04 dez (Guia · Sobre · Média · Guardar; Média em 2.ª linha no mesmo painel; sem «Go see it») · `scratchpad/v2b_go.md` → `design_review/v2b_on_tap.html`.
-- Servidor `tools/serve.py` PID 36684 (porta 8642) deixado pela V7h0: perguntado ao developer.
 
 ### 10.2 Unity (fila)
 1. **DeviceBuild + sessão no tablet:** segunda 7 dez, a build feita no próprio dia, antes da sessão (FULL verde a 05 dez; a chave colada uma vez no painel; `_6.15/T4_monday_checklist.md`).
