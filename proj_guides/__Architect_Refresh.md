@@ -129,7 +129,6 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 
 ### 10.1 A correr
 - Lab (src): **V7h1 · comentários da confirmação A+B** (✦ sempre na barra; painéis RA saem do botão RA e ele fica selecionado; ícone dos filtros; roda dentada; bolinha da categoria nas etiquetas Playful; «Use the wall photo»; bolha do Azu no salto) · `scratchpad/v7h1_go.md`.
-- Lab (maqueta, sem src): **V2b · On tap final** dentro do world container, com as notas dele de 04 dez (Guia · Sobre · Média · Guardar; Média em 2.ª linha no mesmo painel; sem «Go see it») · `scratchpad/v2b_go.md` → `design_review/v2b_on_tap.html`.
 
 ### 10.2 Unity (fila)
 1. **DeviceBuild + sessão no tablet:** segunda 7 dez, a build feita no próprio dia, antes da sessão (FULL verde a 05 dez; a chave colada uma vez no painel; `_6.15/T4_monday_checklist.md`).
@@ -194,7 +193,8 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 | V7d2 estilos certos (auditoria + maqueta) · `CPsfFsh9QPoN7ojjgLc8Eo` | ✅ 05 dez, com acrescentos |
 | V7d2 construído (4 colunas: Premium/Playful × claro/escuro) · `QQw9Lt5ijXNe5MQw3x16a1` | substituída pela confirmação A+B |
 | Confirmação da tab App A+B · `LpggXKXXx7U9FbFyzKje52` | comentada 06 dez (6 fios: On tap → V2b; o resto → V7h1) |
-| World container · decisões · `AsnaFkC2V1NZrMkGhpb1WS` | 👀 aberta (12 decisões; 5 técnicas) |
+| World container · decisões · `AsnaFkC2V1NZrMkGhpb1WS` | 👀 aberta (12 decisões; 5 técnicas; + Editor e código) |
+| V2b On tap final (maqueta) · `XGmJNuv69PbFAmCmS63DTZ` | 👀 aberta (8 decisões; casa do On tap = 2.7) |
 | V7g Explorar, Procurar, Tu, Definições (maqueta) · `24GhPbq3q54KATBmV8Z9vb` | 👀 aberta (4 perguntas: porta no Explorar = componente da 6.1; esconder engrenagem e RA ao procurar; o mapa como linha da folha; nós 6.5 e 1.10 movidos) |
 | V6 estilos · V7 bloco 0 · V8 catálogo · Eficiência · V9 mundo | ✅ |
 
