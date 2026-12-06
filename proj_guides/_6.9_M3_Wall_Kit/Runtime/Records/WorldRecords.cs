@@ -1,0 +1,187 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace TileStories.Wall
+{
+    // The world container's records (WC-W0, 2026-12-06; the V9 study's tokens, the V1f4 mockup, plan WC_world_container_plano.md; the Lab's
+    // D.wall.world, src/world/world.js, and wall-panel.js). Unity: Wall/Runtime/Records/WorldRecords.cs. The wall's world.json (WorldDocument,
+    // W4) will hold the values; until then WorldClasses holds the defaults, which the document's missing file falls back to.
+
+    // How a class turns toward the camera as the phone goes round the wall (the Lab's turn.mode)
+    //   Plane: lies on the wall (wall_fixed); Cap: follows the phone's yaw up to a cap in degrees (yaw_capped, the new mode);
+    //   Face / Up: all the way (yaw_only / always_facing_camera; Up also keeps the piece upright: the view's job);
+    //   Inherit: the piece takes its marker's turn (a label)
+    public enum WorldTurnMode { Plane, Cap, Face, Up, Inherit }
+
+    // What a class does under an open control: hides, fades or stays (the Lab's hide)
+    public enum WorldHide { Hide, Fade, Stay }
+
+    // A size limit's unit: screen px, or percent of the screen's width
+    public enum WorldUnit { Px, Percent }
+
+    public readonly struct WorldLimit
+    {
+        public readonly double Value;
+        public readonly WorldUnit Unit;
+
+        public WorldLimit(double value, WorldUnit unit)
+        {
+            Value = value;
+            Unit = unit;
+        }
+
+        // The limit in px on a screen this wide
+        public double Px(double screenW) => Unit == WorldUnit.Percent ? Value / 100 * screenW : Value;
+    }
+
+    // One row of the world's class table (Marker Config > 2.5 In the world): how a kind of piece put on the wall turns, how big it is, and
+    // what it does under a control. A piece declares its class in code and reads this row, never a field of its own
+    //   Cm: its size on the real wall (null: the piece brings its own, a marker's level); Min / Max: the screen's limits (null: none);
+    //   LineCm: the longest line to its anchor on the real wall (the panel's), null for the others
+    public sealed class WorldClassEntry
+    {
+        public readonly string Key;
+        public readonly string Name;
+        public readonly string Who;
+        public readonly WorldTurnMode TurnMode;
+        public readonly double? TurnCap;
+        public readonly double? Cm;
+        public readonly WorldLimit? Min;
+        public readonly WorldLimit? Max;
+        public readonly WorldHide Hide;
+        public readonly double? LineCm;
+
+        public WorldClassEntry(string key, string name, string who, WorldTurnMode turnMode, double? turnCap, double? cm, WorldLimit? min,
+            WorldLimit? max, WorldHide hide, double? lineCm = null)
+        {
+            Key = key;
+            Name = name;
+            Who = who;
+            TurnMode = turnMode;
+            TurnCap = turnCap;
+            Cm = cm;
+            Min = min;
+            Max = max;
+            Hide = hide;
+            LineCm = lineCm;
+        }
+    }
+
+    // The class table's defaults, in the table's order (the Lab's D.wall.world and WORLD_CLASSES; V9 sections 2 and 5)
+    public static class WorldClasses
+    {
+        public const string Panel = "panel";
+        public const string Azu = "azu";
+        public const string Marker = "marker";
+        public const string Label = "label";
+        public const string Line = "line";
+        public const string Patch = "patch";
+
+        public static readonly IReadOnlyList<WorldClassEntry> All = new[]
+        {
+            new WorldClassEntry(Panel, "Wall panel", "On tap, the card on the wall", WorldTurnMode.Cap, 30, 60,
+                new WorldLimit(20, WorldUnit.Percent), new WorldLimit(60, WorldUnit.Percent), WorldHide.Hide, 60),
+            new WorldClassEntry(Azu, "Azu + balloon", "the tour on the wall", WorldTurnMode.Face, 90, 15,
+                new WorldLimit(64, WorldUnit.Px), new WorldLimit(96, WorldUnit.Px), WorldHide.Hide),
+            new WorldClassEntry(Marker, "Marker", "the places' points", WorldTurnMode.Up, 90, null,
+                new WorldLimit(44, WorldUnit.Px), null, WorldHide.Hide),
+            new WorldClassEntry(Label, "Label", "the places' names", WorldTurnMode.Inherit, null, null, null, null, WorldHide.Hide),
+            new WorldClassEntry(Line, "Line", "routes, strings, leader lines", WorldTurnMode.Plane, 0, 0.4,
+                new WorldLimit(1, WorldUnit.Px), null, WorldHide.Fade),
+            new WorldClassEntry(Patch, "Patch", "Time's repaints, scenes", WorldTurnMode.Plane, 0, null, null, null, WorldHide.Stay),
+        };
+
+        public static WorldClassEntry Of(string key) => All.FirstOrDefault(c => c.Key == key);
+    }
+
+    // The visitor's own mark on a panel (the Lab's ui.cw / wpMoved, wpHome): the side the solver gave it last (kept while it fits), the
+    // visitor's drag (px, the phone's frame) and pinch (a factor on the panel's own size). Moved shows "Back to its place" (in the Mini)
+    public sealed class WallPanelState
+    {
+        // The visitor's pinch: at most this much smaller or bigger than the panel's own size (the Lab's WP_ZOOM)
+        public const double ZoomMin = 0.6;
+        public const double ZoomMax = 3;
+
+        public string Place = "";
+        public string Side;
+        public double Dx;
+        public double Dy;
+        public double Zoom = 1;
+
+        public bool Moved => Math.Abs(Dx) > 0.5 || Math.Abs(Dy) > 0.5 || Math.Abs(Zoom - 1) > 0.005;
+
+        // The pinch's factor kept inside its limits
+        public static double ClampZoom(double z) => Math.Max(ZoomMin, Math.Min(ZoomMax, z));
+
+        // Back to its place: the solver's spot and size again (a double tap)
+        public void Home()
+        {
+            Dx = 0;
+            Dy = 0;
+            Zoom = 1;
+        }
+    }
+
+    // A piece standing on the screen, for the ladder: its class and its box (the frame's px)
+    public readonly struct WorldOccupant
+    {
+        public readonly string Class;
+        public readonly SpotBox Box;
+
+        public WorldOccupant(string cls, SpotBox box)
+        {
+            Class = cls;
+            Box = box;
+        }
+
+        // Its step on the ladder (0 = the open panel; -1 = never moves)
+        public int Step => PriorityLadder.StepOf(Class);
+    }
+
+    // Where a look's Tag place keeps the solver's sides (the Lab's o.place: auto / above / below)
+    public enum SpotPlace { Auto, Above, Below }
+
+    // What a panel asks of the free-side solver beyond its size (the Lab's wpSpotSolve `o`): Place keeps only the sides that hold it; Gap
+    // the look's distance from the anchor (px); Inset shrinks the band all round; Only tries one side; Near takes the free fit nearest to a
+    // box (the kept spot pushed by the pose: no jump) instead of the first
+    public readonly struct WorldSpotLook
+    {
+        public readonly SpotPlace Place;
+        public readonly double Gap;
+        public readonly double Inset;
+        public readonly string Only;
+        public readonly SpotBox? Near;
+
+        public WorldSpotLook(SpotPlace place = SpotPlace.Auto, double gap = 0, double inset = 0, string only = null, SpotBox? near = null)
+        {
+            Place = place;
+            Gap = gap;
+            Inset = inset;
+            Only = only;
+            Near = near;
+        }
+    }
+
+    // The solver's answer: the box, the line's end on it (the nearest point to the anchor), the anchor, the line's length (px), the side
+    // taken and its score
+    public sealed class WorldSpot
+    {
+        public readonly SpotBox Box;
+        public readonly SpotPoint End;
+        public readonly SpotPoint Anchor;
+        public readonly double Length;
+        public readonly string Side;
+        public readonly double Score;
+
+        public WorldSpot(SpotBox box, SpotPoint end, SpotPoint anchor, double length, string side, double score)
+        {
+            Box = box;
+            End = end;
+            Anchor = anchor;
+            Length = length;
+            Side = side;
+            Score = score;
+        }
+    }
+}

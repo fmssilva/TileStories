@@ -22,6 +22,10 @@ CREC = 'Runtime/Records/OnTapComposeRecords.cs'
 # The device tier's V mutations moved with DeviceTierRule to the M2 Services kit (_6.8 _compile_check/mutate.py, DT1-DT13), 2026-12-02
 WLL, WLT, WLD = R + 'WallLife/WallLifeLookRule.cs', R + 'WallLife/WallLifeTriggerRule.cs', R + 'WallLife/WallLifeDirector.cs'
 FREC = 'Runtime/Records/WallFaceRecords.cs'
+# WC-W0 (the world container, 2026-12-06): the free-side solver, the band, size, turn, the ladder, the scale, the panel's state
+WSP, SBR, WSZ = R + 'World/WorldSpotRule.cs', R + 'World/ScreenBandRule.cs', R + 'World/WorldSizeRule.cs'
+WTR, WLD2, WSC = R + 'World/WallPanelTurnRule.cs', R + 'World/PriorityLadder.cs', R + 'World/ScreenScale.cs'
+WREC = 'Runtime/Records/WorldRecords.cs'
 M = [
     # Geometry (src/world/geometry.js)
     ('G1 a path\'s ends follow the default', GEO, 'if (shape.type == "path" && (i == 0 || i == n - 1)) return "sharp";', 'if (false) return "sharp";'),
@@ -385,6 +389,34 @@ M = [
     ('WW6 the welcome with the wall out of view', WWR, 'if (f.WallAway) return "the wall is out of view";', ''),
     ('WW7 the wake ignores Reduce Motion', WWR, 'motionPlays ? WakeS : WakeReducedS', 'WakeS'),
     ('WW8 the welcome over a route offer', WWR, 'if (f.OfferShown) return "a route\'s offer shows";', ''),
+    ('WD1 the side is always the first that fits', WSP, 'if (best == null || sc > best.Score) best = new WorldSpot', 'if (best == null) best = new WorldSpot'),
+    ('WD2 the solver blind to obstacles', WSP, 'if (obstacles.Any(r => Hit(b, r, gap))) continue;', ''),
+    ('WD3 the band without the bar', SBR, 'else bot = Math.Min(bot, bb.T - gap);', 'else { }'),
+    ('WD4 a rail is a bar at the foot', SBR, 'if (bb.H > bb.W) right = Math.Min(right, bb.L - gap);', 'if (false) right = 0;'),
+    ('WD5 every control bounds the band', SBR, 'if (c.T + c.H > screenH * LowShare) bot', 'if (true) bot'),
+    ('WD6 the band may invert', SBR, 'bot = Math.Max(top, bot);', ''),
+    ('WD7 a hidden row takes room', SBR, 'if (b.H > 0) top = Math.Max', 'if (true) top = Math.Max'),
+    ("WD8 the notch's insets unseen", SBR, 'double top = margin + insets.Top,', 'double top = margin,'),
+    ('WD9 the size without a maximum', WSZ, 'if (c.Max.HasValue) px = Math.Min(px, c.Max.Value.Px(screenW));', ''),
+    ('WD10 the size without a minimum', WSZ, 'if (c.Min.HasValue) px = Math.Max(px, c.Min.Value.Px(screenW));', ''),
+    ('WD11 a percent read as px', WREC, 'Unit == WorldUnit.Percent ? Value / 100 * screenW : Value;', 'Value;'),
+    ('WD12 the distance may be zero', WSZ, 'Math.Max(0.05, d)', 'd'),
+    ('WD13 the turn without a cap', WTR, 'return Math.Max(-c, Math.Min(c, yaw));', 'return yaw;'),
+    ('WD14 the seen angle added', WTR, 'public static double Seen(double yaw, double turn) => yaw - turn;', 'public static double Seen(double yaw, double turn) => yaw + turn;'),
+    ('WD15 the ladder upside down', WLD2, 'return i >= 0 && j >= 0 && i > j;', 'return i >= 0 && j >= 0 && i < j;'),
+    ('WD16 a tie gives way', WLD2, 'rankA > rankB ? -1 : rankA < rankB ? 1 : 0;', 'rankA >= rankB ? -1 : 1;'),
+    ('WD17 the sticky side not kept', WSP, '(k == prev ? StickyBonus : 0)', '0'),
+    ('WD18 boxes touch with no gap', WSP, 'a.X < b.X + b.W + g && b.X < a.X + a.W + g && a.Y < b.Y + b.H + g && b.Y < a.Y + a.H + g;', 'a.X < b.X + b.W && b.X < a.X + a.W && a.Y < b.Y + b.H && b.Y < a.Y + a.H;'),
+    ('WD19 a corner behind the camera is fine', WSP, 'if (s.Behind || s.X < band.X0', 'if (s.X < band.X0'),
+    ('WD20 the inset unseen', WSP, 'var bd = look.Inset != 0 ?', 'var bd = false ?'),
+    ('WD21 Near takes none', WSP, 'if (dn < nearest)', 'if (dn > nearest)'),
+    ("WD22 a candidate's own obstacles unseen", WSP, 'if (own != null && own(b, k).Any(r => Hit(b, r, gap))) continue;', ''),
+    ('WD23 the tag place unseen', WSP, 'look.Place == SpotPlace.Above && !k.Contains("t") || ', ''),
+    ('WD24 no reach reads as none', WSC, '(lineCm.HasValue && lineCm.Value > 0 ? lineCm.Value : DefaultReachCm)', '(lineCm ?? 0)'),
+    ('WD25 the line wider than 6', WSC, 'Math.Min(LineMaxPx, cm * pxPerCm)', 'cm * pxPerCm'),
+    ('WD26 the marker without its minimum', WREC, 'new WorldLimit(44, WorldUnit.Px), null, WorldHide.Hide),', 'null, null, WorldHide.Hide),'),
+    ('WD27 a pinch alone is not a move', WREC, ' || Math.Abs(Zoom - 1) > 0.005;', ';'),
+    ("WD28 the panel's ceiling 45 %", WREC, 'new WorldLimit(60, WorldUnit.Percent), WorldHide.Hide, 60)', 'new WorldLimit(45, WorldUnit.Percent), WorldHide.Hide, 60)'),
 ]
 
 

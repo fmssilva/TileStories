@@ -356,3 +356,43 @@ The Lab's AR layer sits over §6's `ArSessionRule` (the six states of the wall's
 3. `arNow` puts No camera yet before Flat: on a phone without AR whose camera permission is not given, the mark is "Turn on the camera", which can only show the panel (the session never starts on that phone). Recommended: Flat before No camera yet when the phone has no AR.
 4. `arContent` hides the markers for Too far, while `ArSessionStep.ContentShown` (Limited) shows them: the kit's `Content` is the markers' answer and `ContentShown` stays the session's own; a test names the one place they differ.
 5. `AR_STATES.markers` says Too far "hidden" and Pointed away "off the screen": the Lab's text only; `arContent` is what the page does.
+
+## 14 · `src/world/world.js` (the world's classes, size, turn, band, ladder) and `world/wall-panel.js` → `Rules/World/` (WC-W0, 2026-12-06; Lab round V7f2)
+
+The world container: one place for the nine rules that Unity repeats (plan `_6.15_Foundation_Review/plans/WC_world_container_plano.md`; its 12 decisions approved 2026-12-06). Unity paths: `Wall/Runtime/Rules/World/` (every rule below but `ScreenBandRule`), `Wall/Runtime/Records/WorldRecords.cs`, `Services/Runtime/Ui/Shared/ScreenBandRule.cs` (beside `SafeAreaHelper`; its records `ScreenRect`, `ScreenInsets`, `ScreenBand` live in the same file: Services cannot see Wall's `SpotBox`).
+
+| Lab | C# |
+|---|---|
+| `D.wall.world` (`panel`, `azu`, `marker`, `label`, `line`, `patch`: turn, size, hide, `line_cm`) | `WorldClasses.All` (→ `WorldClassEntry`, `WorldTurnMode`, `WorldHide`, `WorldUnit`, `WorldLimit`); the wall's `world.json` (W4) overrides the defaults |
+| `WORLD_CLASSES` (name, who declares it) | `WorldClassEntry.Name`, `.Who` |
+| `wpSpotSolve`, `WP_SIDES`, `wpNear`, `lbHit`, the solver's `free` | `WorldSpotRule.Solve` (→ `WorldSpot`, `WorldSpotLook`, `SpotPlace`), `Sides`, `Near`, `Hit`, `Free` (the same solver as `OnTapSpotRule.Solve`, plus `Inset`, `Only`, `Near` and a candidate's own obstacles; W1 deletes `OnTapSpotRule`) |
+| `wpSpotSolve`'s `o.place`, `o.gap`, `o.inset`, `o.only`, `o.near`, the `extra` callback (Azu's feet) | `WorldSpotLook.Place`, `.Gap`, `.Inset`, `.Only`, `.Near`; the `own` callback |
+| `worldBand`, `worldControls`, `WORLD_CONTROLS` | `ScreenBandRule.Of(screenW, screenH, margin, gap, topRows, bar, controls, insets)` → `ScreenBand`; the host measures the rectangles |
+| the notch (Lab: the status dock is a top row) | `ScreenBandRule.Of`'s `insets` (Unity's `SafeAreaHelper`) on top of the margin |
+| `worldUnderControl`, `worldBoxUnder`, `wpUnder` | `ScreenBandRule.UnderControl`, `BoxUnder`, `MiddleUnder` |
+| `tapBand`'s numbers (retired in the Lab) | `ScreenBandRule` replaces `SpotBand.Of` (W1) |
+| `worldSizeFrac`, `worldSizePx`, `WORLD_FOV_DEG`, a marker's level cm under the class's limits | `WorldSizeRule.Frac`, `Px`, `PxForCm`, `FovDeg`, `MinMarkerPx` |
+| `WP_DESIGN_W`, `wpScale` | `WorldSizeRule.DesignWidth` (390), `DesignScale` |
+| `worldTurn`, `on-tap-compose.js`'s `plan.facing` | `WallPanelTurnRule.Turn`, `FacesPhone`; `Seen` (the wpPlace `yaw - turn`) |
+| `WORLD_LADDER`, `worldGivesWay`, `worldGivesWayTo` | `PriorityLadder.Steps`, `StepOf`, `GivesWay`, `GivesWayTo` |
+| `levelRank`'s tie (`displacement_tiebreak: lower_priority_only`) | `PriorityLadder.WhoYields` (`symmetric` stays `DisplacementTieBreakStrategy`'s until W5) |
+| `wpReachPx`, `wpLineWidth`, `worldDistance` | `ScreenScale.ReachPx`, `LineWidthPx`, `DistanceM`, `PxPerCm`; `CmToM`, `MToCm`, `CmToPx`, `PxToCm` (the one conversion) |
+| `wpMoved`, `wpHome`, `WP_ZOOM`, `ui.cw`'s `side`, `dx`, `dy`, `zoom` | `WallPanelState` (`Moved`, `Home`, `ClampZoom`, `ZoomMin`, `ZoomMax`) |
+| the ladder's boxes (`world.placeMarker`, `world.labelChrome`) | `WorldOccupant` (class + box + `Step`); the pass that uses it is W5's |
+| `wpPlace` (solve, fall back to the band's side, the stub in view, the visitor's move and size) | **not ported**: `WallPanelView`'s (W2); it calls `WorldSpotRule` and `ScreenBandRule` |
+| `wpGestures` (pinch, drag, double tap) | **not ported**: `PinchRule` (W8) over EnhancedTouch |
+| `wpObstacles`, `wpFlatBox`, `wpFlatOfRect` | **not ported**: the host measures them (as `tapObstacles`) |
+| `wpOpenBox`, `wpAnchorId`, `wpOpenLine`, `wpSegHits` | **not ported**: the view's (W2) and the marker pass's (W5) |
+| `ScreenNeighbours`, `WorldLineView` | **not in W0**: W5 and W6 (plan) |
+
+**Checks.** The Lab's own functions, run in a Node sandbox on fixed scenes (`_compile_check/export_lab_world.js <lab src> <kit>` writes `Tests/EditMode/LabWorldExpected.cs`: the class table, 144 sizes, 86 turns, 18 screens' bands, 38 free-side scenes whose bands are those screens', 36 scale cases, 49 ladder pairs):
+
+| Plan test | C# |
+|---|---|
+| free side: the moved cases, obstacles, band | `WallWorldSpotRuleTests.*` (the cases of `WallOnTapSpotRuleTests` that call `Solve`: the scenes, docked, sticky, tag place, projection; plus obstacles, band, own obstacles, `Near`, `Only`, inset) |
+| band: notch, bar, half sheet, Mini; phone and tablet; portrait and landscape | `WallScreenBandRuleTests.*` |
+| size table V9 (0.8 m 60 %, 1 m 48 %, 1.5 m 32 %, 2.4 m 20 %) and the 44 px minimum | `WallWorldSizeTurnRuleTests.ThePanel_V9sTable_*`, `TheMarker_NeverUnder44px_*` |
+| the cap: yaw 0, 20, 30, 45, -60 give 0, 20, 30, 30, -30 | `WallWorldSizeTurnRuleTests.ThePanelsCap_*` |
+| the ladder | `WallWorldLadderScaleTests.TheLadder_*`, `AmongMarkers_*` |
+| one planted break per family, seen red once | `mutate.py` WD1-WD28 (spot, band, size, turn, ladder, scale, state) |
+| `ScreenNeighbours`, migration v4 to v5 and `world.json`, `RulePurityTests` over `Rules/World/` | **builder's** (W5, W4, W1) |
