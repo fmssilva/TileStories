@@ -129,8 +129,10 @@ Cada passo de mandar um agente implementar uma ronda no lab ou no unity, seguir 
 Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que falta. O `__Architect_Todo.md` aponta para aqui.
 
 ### 10.1 A correr
-- Lab (src): **V7h1 · comentários da confirmação A+B** · `scratchpad/v7h1_go.md`.
-- **Unity: APPU-1 · A0 exportação em JSON + A1 motor do tema** (plano primeiro, depois o meu go; CORE no fim, por mim) · `scratchpad/appu1_go.md`.
+- **Unity: APPU-1 · A0 exportação em JSON + A1 motor do tema** (+ verificar as camadas dos dados) · `scratchpad/appu1_go.md`.
+- Lab (src): **V9L2 · clientes do world container no seu domínio** (+ bolha do test9z, anéis do campo de pesquisa Playful, reexportar a paridade do kit) · `scratchpad/v9l2_go.md`.
+- Lab (capturas): **Confirmação A+B, 2.ª passagem** (sem On tap) → `design_review/conf_ab2_validacao.html` · `scratchpad/conf_ab2_go.md`.
+- Servidor `tools/serve.py` PID 10272 deixado pela V7h1: perguntar ao developer se fecho.
 
 ### 10.2 Unity (fila)
 1. **DeviceBuild + sessão no tablet:** adiada (Dev 06 dez) para o fim da semana de 7-11 dez; a build no próprio dia, depois de um FULL (a chave colada uma vez no painel; `_6.15/T4_monday_checklist.md`).
@@ -156,6 +158,7 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 
 ### 10.3 Lab (fila)
 1. **E1 · Topo do Editor arrumado** ✅ 357d291 (patch do índice aplicado na V7e, passo 0).
+00. **V7h1 · comentários A+B** ✅ db7194c (✦ fica na barra com o On tap; painéis RA saem do botão RA e ele fica selecionado; filtros no campo; roda dentada; bolinha da categoria no Playful (opção do material Balão); «Use the wall photo»; Materiais abre sozinho, Aurora a 3 cliques).
 0. **V7h0 · Limpar antes de mostrar** ✅ c9c8d76 (avisos RA cabem; o vidro esconde nomes; Azu inteiro; linha «Looking for the tiles»; linha do tablet; uma só duração dos tours; onboarding Playful) · **Confirmação A+B publicada** `LpggXKXXx7U9FbFyzKje52` (24 ecrãs × 4 looks). Fica: test9z [bubble] (tempo do salto da bolha, `guidance/present.js`) → passo 0 do build da V7g; Aurora a 5 cliques (abrir a dobra sozinha); palavras «Use the wall photo».
 1a. **V7g1 · bugs reais** ✅ 13956c7 (dica e sentar do Azu: causas reais eram a cena e a opacidade; texto de acento = `--ts-accent-text` 5,9:1, o anel #C25E00 só em ícones (4,1:1); test11l e test10g liam chaves mortas (`style`, `look`) e foram corrigidos). **Para o passo 0 do build da V7g:** duração dos tours = UM número para todas as línguas, de uma só fonte (a V7g1 deixou cada língua com a sua, contra a regra da V7d); test11i pára em [darkpanels] (linha Aurora em ap:mat); test9z [bubble] 165 px.
 1b. **V7g0 · Correções do CORE** ✅ 0010eae (página 8,2 → 6,6 MB com `tools/trim_page.js`; erro «label» = nextUp com palavra vazia; Aurora só no Vidro; 2.5 título; test15x no V1f4; 14 testes verdes; o resto → V7g1).
