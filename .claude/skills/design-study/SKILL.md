@@ -42,7 +42,14 @@ The developer set this flow on 2026-12-05. It comes before every Lab build of a 
 - one tree from the root (`TileStories/Assets/Framework/`) down to the level the feature touches: sibling domains/folders on one collapsed line, the touched path opened to file level; same colour marks; then the Lab tree (`lab_src/src/<domain>/`) the same way
 - folder names from the disk (`ls`), never invented
 
-**One mention per idea:** each fact appears once on the page (no repeating the decisions in the Editor or code sections, no "what it is" twice). Sections say only what is new to them.
+**Four dimensions on every decision page:** design (the screens) · Editor · code structure · data. **One mention per idea:** each fact appears once on the page (no repeating the decisions in the Editor or code sections, no "what it is" twice). Sections say only what is new to them.
+# Nos dados
+## O que muda e detalhes importantes
+- where each config and content lives, by layer: **framework default** (`Framework/<Domain>/Runtime/…`, shipped, read-only to the developer) → **app** (`Apps/<App>/Data/app/<owner>.json`) → **wall** (`Data/<owner>.json`, `places/<id>.json`, …) → **visitor** (profile slice); media = record in `Data/media/<home>.json` + file in `Content/Media/<home>/`
+- what the Editor writes when the developer changes a row (a cell in the app or wall file; never the framework default); empty = inherits the layer below; generated files (never edited)
+- follow `_6.0_Unity_Implementation_Plan.md` §3 (lowest owner, one owner per file, ids not names); say any new file/family and its migration
+## Estrutura dos dados
+- one tree from `Assets/` down to the files the feature reads/writes: `Framework/…` defaults, `Apps/<App>/Data/…`, `Content/…`, marked new/changed/removed, with the key path of each value (e.g. `design.json › theme.cells[...]`)
 # O que construir (Lab) · Caminho Unity
 - reminder line: **after approval, update** `EDITOR_INDEX.md` + `EditorIndex.json` (index rules), `PROTOTYPE_STRUCTURE.md`, and the Unity structure in `_6.0_Unity_Implementation_Plan.md` / the block plan
 ```

@@ -128,6 +128,31 @@ figcaption{color:var(--mut);font-size:13px;margin-top:4px}ul{margin:6px 0 0;padd
 <p class="legend"><span class="n">verde</span> novo · <span class="m">laranja</span> mudado/movido · <span class="o">riscado</span> sai</p>
 </section>
 
+<section><h2>Nos dados</h2>
+<h3>O que muda e detalhes importantes</h3>
+<ul>
+<li>As omissões vêm no framework, no código (<code>WorldClasses</code>): nunca se editam lá.</li>
+<li>As regras gerais do contentor que a parede mude vão para <code>world.json</code>, um ficheiro novo da parede.</li>
+<li>Os valores de cada cliente (a tua mudança de hoje) vão para o ficheiro do dono: o Azu no <code>guide.json</code>, os marcadores e as etiquetas no <code>markers.json</code>, o tablet no <code>card.json</code>, os remendos no <code>time.json</code>, o On tap no <code>app/screens.json</code> (é da app). Cada um numa parte <code>world</code>.</li>
+<li>Campo vazio = herda o contentor, que herda o framework. O Editor só escreve o que mudas.</li>
+<li>A largura da linha guia sai do <code>markers.json</code> (v4 → v5) para a classe Linha, com migração.</li>
+</ul>
+<h3>Estrutura dos dados</h3>
+<div class="tree"><b>TileStories/Assets/</b>
+├─ <b>Framework/Wall/Runtime/Rules/World/</b>
+│   └─ <span class="n">WorldClasses</span>         as omissões (painel 60 cm · 20–60 % · teto 30° …), em código
+└─ <b>Apps/&lt;App&gt;/Data/</b>
+    ├─ <b>app/</b>
+    │   └─ screens.json        › onTap.<span class="n">world</span> { turnCap, sizeCm … }        (On tap: da app)
+    ├─ <span class="n">world.json</span>  v1          regras gerais da parede: faixa, legibilidade, teto por omissão
+    ├─ guide.json             › azu.<span class="n">world</span> { cm, minPx, maxPx }
+    ├─ markers.json  <span class="m">v4 → v5</span>   › levels[].size_cm (mín. 44 px) · labels.<span class="n">world</span> · <span class="o">leader_line_width</span>
+    ├─ card.json              › onTheWall { blocksUpTo, <span class="n">world</span> }                  (4.9 · o tablet)
+    └─ time.json              › patches.<span class="n">world</span>
+<span class="c">vazio = herda world.json → WorldClasses</span></div>
+<p class="legend"><span class="n">verde</span> novo · <span class="m">laranja</span> mudado · <span class="o">riscado</span> sai</p>
+</section>
+
 <section><h2>A seguir</h2>
 <ul>
 <li>Agora: W0, o kit (registos e regras puras com testes, fora do Unity).</li>
