@@ -265,6 +265,7 @@ Regras de leitura
 
 ## Unity (planos aprovados)
 - **World container aprovado (Dev 06 dez): as 12 recomendações do `WC_world_container_plano.md`.** W0 (kit) já; W1-W10 depois da sessão de 7 dez; nada nos marcadores antes. Página `AsnaFkC2V1NZrMkGhpb1WS`.
+- **Build/sessão do tablet adiada (Dev 06 dez) para o fim da semana de 7-11 dez.** O Unity avança já: tab App + elementos globais, depois a entrada até ao ecrã RA; o On tap e o tablet no mundo depois do world container. Plano APPU aceite com as recomendações; o aspeto aplica-se já (estilos aprovados), os acertos da 2.ª passagem A+B entram depois como correções.
 - **Prioridade Unity (Dev 06 dez):** 1) tab App e todos os elementos globais (tokens, estilos, materiais, componentes, efeitos, modelos); 2) a entrada da app até ao ecrã RA; 3) o topo do Editor (E1) no Unity. Plano primeiro, para ele confirmar.
 - Sessão no tablet segunda 7 dez; DeviceBuild no próprio dia; FULL verde a 05 dez (4211/0) — Refresh §10.2 (05 dez)
 - Ordem: motor (M3c, M3h, M3k, M4, M5 voz/Ask, M13) antes de peles; peles M2b4-6 e On tap só depois da V7d — Eficiência #6/#8 (04 dez)
