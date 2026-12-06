@@ -129,7 +129,7 @@ Cada passo de mandar um agente implementar uma ronda no lab ou no unity, seguir 
 Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que falta. O `__Architect_Todo.md` aponta para aqui.
 
 ### 10.1 A correr
-- **Unity: APPU-1 · A0 exportação em JSON + A1 motor do tema** (+ verificar as camadas dos dados) · `scratchpad/appu1_go.md`.
+- **Unity: APPU-1b · acabar a APPU-1** (a APPU-1 parou no orçamento, ~99 caminhos por commitar: exportação JSON, catálogo de estilos, GlassRule, import, Style → Theme + migração v1→2; faltam 5 vermelhos, a PlayMode, o test16f, as linhas 1.1 Temas e a linha catdot no índice) · `scratchpad/appu1b_go.md`. Depois: o CORE (por mim).
 - Lab (src): **V9L2 · clientes do world container no seu domínio** (+ bolha do test9z, anéis do campo de pesquisa Playful, reexportar a paridade do kit) · `scratchpad/v9l2_go.md`.
 - Lab (capturas): **Confirmação A+B, 2.ª passagem** (sem On tap) → `design_review/conf_ab2_validacao.html` · `scratchpad/conf_ab2_go.md`.
 - Servidor `tools/serve.py` PID 10272 deixado pela V7h1: perguntar ao developer se fecho.
@@ -226,6 +226,7 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 
 ### 10.7 Revisão diária da eficiência
 Última: 05 dez (fila do CORE parada; regras dos testes; Fase 0 maqueta).
+- 06 dez: APPU-1 usou 550k (limite 450k) e parou com 5 vermelhos; o renome Style → Theme (~60 ficheiros) pesou. Correção: rondas Unity grandes partidas em 2 desde o brief (motor / renome+Editor).
 - 06 dez: V7g0 e V7g1 (testes) ~370k cada, acima dos briefs (200-220k): cada teste desatualizado pede ciclos de reexecução. Correção: testes desatualizados vão no passo 0 da ronda de build do domínio (o builder já os percorre), não em rondas só de testes; orçamento com paragem dura.
 - 05 dez, noite: o agente do CORE do Lab voltou 2× antes do fim sem triagem → o CORE do Lab corre num script meu em segundo plano (cópia + lock por ficheiro) e a triagem é minha (~10 min com os .json); sem agente.
 
