@@ -129,12 +129,20 @@ Cada passo de mandar um agente implementar uma ronda no lab ou no unity, seguir 
 ## 10. Quadro de trabalho (a casa única das filas; atualizado a cada ronda)
 Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que falta. O `__Architect_Todo.md` aponta para aqui.
 
+### 10.0 FOCO ÚNICO (o developer, 06 dez) — ler primeiro
+**Acabar a tab App e os ecrãs da entrada até ao ecrã RA básico, no Lab e no Unity, telemóvel ao alto. Mais nada até estar tudo bem nas 4 dimensões (design · Editor · código · dados).** Sem On tap, cartão na parede, Mini extras, V7g, world container (W1+), variantes.
+Sequência:
+1. Lab V7i (brief `scratchpad/v7i_go.md`; plano para mim primeiro): o gerador à mão para todas as formas, escuro em creme, estados à mão, pincel, Sub-row, sair os looks locais do On tap → página da tab App inteira + entrada até ao ecrã RA (4 colunas) → **OK dele**.
+2. Unity APPU-1b (a correr: só o motor do tema) → CORE (por mim) → commit.
+3. Unity APPU-2: a pele da tab App (Painter2D via TsRoughFrame = o mesmo gerador; componentes, materiais, efeitos E3/E4, modelos E7) depois do OK do passo 1.
+4. Lab: ecrãs da entrada até ao ecrã RA com a tab App final (verificar; já existem) · Unity: B1-B5 do plano APPU (entrada → ecrã RA básico) + C1-C4 topo do Editor → página Unity 4 colunas → OK dele.
+5. Depois: revisão dos docs (conciso, uma casa por regra), código sem comentários (`20` §3), e só então world container W1+, On tap, cartão, V7g, variantes.
+Regras novas de 06 dez: ordem de cada feature (tab App como está → override → propor elemento); verificar as condições do agente antes de lançar; 4 dimensões nas páginas; uma ideia uma vez; domínios com limites; palavras dele no DECISIONS no mesmo dia.
+
 ### 10.1 A correr
-- **Unity: APPU-1b · acabar a APPU-1** (a APPU-1 parou no orçamento, ~99 caminhos por commitar: exportação JSON, catálogo de estilos, GlassRule, import, Style → Theme + migração v1→2; faltam 5 vermelhos, a PlayMode, o test16f, as linhas 1.1 Temas e a linha catdot no índice) · `scratchpad/appu1b_go.md`. Depois: o CORE (por mim).
-- Lab (src): **V9L2 · clientes do world container no seu domínio** (+ bolha do test9z, anéis do campo de pesquisa Playful, reexportar a paridade do kit) · `scratchpad/v9l2_go.md`.
-- Lab (capturas): **V7i-A · auditoria do Playful à mão na tab App** (todos os elementos × claro/escuro; o que é desenhado a computador; proposta de uma fonte para a linha à mão em qualquer forma) · `scratchpad/v7i_audit_go.md`.
-- **PAUSA (Dev 06 dez): design dos domínios parado até a tab App estar feita e validada** — builds V2b e V7g esperam; continuam os motores (Unity APPU-1b, V9L2 estrutura).
-- Servidor `tools/serve.py` PID 10272 deixado pela V7h1: perguntar ao developer se fecho.
+- Unity: **APPU-1b** (motor do tema; ~115 ficheiros por commitar desde a APPU-1; retomado depois do reinício) · `scratchpad/appu1b_go.md`.
+- Lab (src): **V9L2** (estrutura do world container; já ia a meio, acaba e não se lança mais nada do mundo) · `scratchpad/v9l2_go.md`. Depois do commit: lançar a **V7i**.
+- Páginas abertas para ele: confirmação A+B 2.ª passagem `7fHzb7NnCXqneMrzU3or6h`; V7g `24GhPbq3q54KATBmV8Z9vb` (em pausa); V2b2 `EQvYbRdE3SKWSd7MWXhAMX` (comentada, em pausa).
 
 ### 10.2 Unity (fila)
 1. **DeviceBuild + sessão no tablet:** adiada (Dev 06 dez) para o fim da semana de 7-11 dez; a build no próprio dia, depois de um FULL (a chave colada uma vez no painel; `_6.15/T4_monday_checklist.md`).
