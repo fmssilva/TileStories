@@ -234,10 +234,11 @@ Regras novas de 06 dez: ordem de cada feature (tab App como está → override �
   - uma ronda à espera de uma fila de testes (a fila vai no fim da ronda seguinte);
   - dois testes pesados ao mesmo tempo.
 - **Contadores:**
-  - Unity: último FULL a 05 dez, 05:41 (4211/0); 1 ronda desde (FX1, + guardas de estado estático, pureza e tokens verdes).
+  - Unity: CORE 06 dez em 9ee061e (PlayMode 94/94; EditMode 3237/3261, 20 vermelhos → APPU-1c). Último FULL a 05 dez, 05:41 (4211/0); 1 ronda desde (FX1, + guardas de estado estático, pureza e tokens verdes).
   - Lab: último CORE a 05 dez, noite (cópia da 7fecfa2): 22 verdes, 17 vermelhos = 4 reais (página 8,2 MB > 8 MB; 2.5 título repetido; 2 cores do painel do guia fora da tabela; erro «label») + 12 desatualizados pelas V7f1/V7f2/V7d2/E1 + 1 ambiente (test10g quer o Theme.default.uss na cópia) → passo 0 da V7g. 0 rondas desde. FULL do Lab por marcar.
 
 ### 10.7 Revisão diária da eficiência
+- 06 dez: a APPU-1b correu só uma seleção nomeada e deixou 14 vermelhos que o CORE apanhou (ScopeBar, StaticState, UiKitGuard, EditorPartRegistry…) → nos briefs de motor de tema/índice, nomear também os testes de quem lê o que mudou (scope bar, registo de partes, guardas). Ronda APPU-1c a corrigir.
 Última: 05 dez (fila do CORE parada; regras dos testes; Fase 0 maqueta).
 - 06 dez: APPU-1 usou 550k (limite 450k) e parou com 5 vermelhos; o renome Style → Theme (~60 ficheiros) pesou. Correção: rondas Unity grandes partidas em 2 desde o brief (motor / renome+Editor).
 - 06 dez: V7g0 e V7g1 (testes) ~370k cada, acima dos briefs (200-220k): cada teste desatualizado pede ciclos de reexecução. Correção: testes desatualizados vão no passo 0 da ronda de build do domínio (o builder já os percorre), não em rondas só de testes; orçamento com paragem dura.
