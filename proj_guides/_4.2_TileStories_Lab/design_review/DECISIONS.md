@@ -8,6 +8,8 @@ Regras de leitura
 
 ## Processo e regras de design
 - **Domínios com limites (Dev 06 dez):** cada agente/ronda tem um domínio e limites claros; uma página de confirmação não mostra o que outro domínio vai refazer (ex.: On tap → V2b); os domínios ajustam-se de vez em quando (agora: world container). Tudo o que o developer diz entra aqui no mesmo dia, com as palavras dele.
+- **Guias de decisão mostram sempre o Editor e o código (Dev 06 dez):** onde se configura (nós e linhas pela árvore ATUAL do `EDITOR_INDEX.md`, o fluxo com cliques, prints) e onde se implementa (pastas Lab e Unity, o que nasce/muda/sai); depois da aprovação, atualizar o índice do Editor (`EDITOR_INDEX.md` + `EditorIndex.json`), o `PROTOTYPE_STRUCTURE.md` e a estrutura do plano Unity — skill design-study §2.
+- **Por aplicar no índice:** a renumeração da V7 (1.3 Entrada · 1.4 Ecrã RA e câmara · 1.10 Definições e Tu; 6.5 Explorar e Procurar) — vai com a V7g; o «AR screen and camera» ainda é 1.3.4.
 - Estados das páginas: V1 ✅ (V1e); V1f substituída pela V1f2; V1f2 ✅; V1f3 ✅ → V1f4; V1f4 ✅ 05 dez; V7c+V7d Premium ok; V2 ✅ → V2b; V3 e V4 absorvidas pela V7f/V7g e V9+V7f; V6, V7 bloco 0, V8, Eficiência, V9 ✅; V7e ✅; V7d2 ✅ com acrescentos; V7d2 construída (`QQw9Lt5ijXNe5MQw3x16a1`) aberta — Refresh §10.4 (05 dez)
 - Tabela de níveis do Lab: dados/linhas/palavras 100 %, fluxo 90 %, look 80 % (só Base), tablet/deitado 70 %, movimento 60 %, média 30 %; AR/dispositivo/desempenho = spikes Unity — Eficiência §3 (04 dez) (substitui «Lab a 100 %», «80 %» e «pronto quando decidido»)
 - Cada bloco Unity = motor (dados, regras, serviços, linhas do Editor, testes; entra com dados+linhas decididos) + pele (vistas; só depois de validar a Base) — Eficiência §5 (04 dez)

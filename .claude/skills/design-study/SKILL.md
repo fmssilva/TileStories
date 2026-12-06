@@ -29,7 +29,15 @@ The developer set this flow on 2026-12-05. It comes before every Lab build of a 
 - <decision> → **Recomendado: <option>** (one line why)
 (repeat the block for each screen/feature)
 # Maqueta final integrada
+# No Editor · onde se configura
+- the nodes and rows, by number and name from the CURRENT `lab_src/EDITOR_INDEX.md` tree (re-read it; never from memory or old pages): new / moved / renamed / removed
+- the flow: how the developer configures the feature, step by step, with clicks counted; reference rows (›) to other nodes
+- print(s) of the Editor rows (Lab Editor or an injected mockup)
+# Na estrutura do código · onde se implementa
+- Lab: the folders/modules that own it (`src/<domain>/…`), what is added, moved, deleted
+- Unity: the domain folders (`Framework/<Domain>/Runtime/Rules|Records|…`), data files, what is added, moved, deleted (from `_6.0_Unity_Implementation_Plan.md` and the block's plan)
 # O que construir (Lab) · Caminho Unity
+- reminder line: **after approval, update** `EDITOR_INDEX.md` + `EditorIndex.json` (index rules), `PROTOTYPE_STRUCTURE.md`, and the Unity structure in `_6.0_Unity_Implementation_Plan.md` / the block plan
 ```
 
 **Labels:**
