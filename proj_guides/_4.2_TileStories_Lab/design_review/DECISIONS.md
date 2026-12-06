@@ -7,6 +7,7 @@ Regras de leitura
 - «Recomendado» sem OK explícito do developer vem marcado (rec.). Uma decisão por página não está confirmada se a página não consta como ✅ no Refresh §10.4.
 
 ## Processo e regras de design
+- **Domínios com limites (Dev 06 dez):** cada agente/ronda tem um domínio e limites claros; uma página de confirmação não mostra o que outro domínio vai refazer (ex.: On tap → V2b); os domínios ajustam-se de vez em quando (agora: world container). Tudo o que o developer diz entra aqui no mesmo dia, com as palavras dele.
 - Estados das páginas: V1 ✅ (V1e); V1f substituída pela V1f2; V1f2 ✅; V1f3 ✅ → V1f4; V1f4 ✅ 05 dez; V7c+V7d Premium ok; V2 ✅ → V2b; V3 e V4 absorvidas pela V7f/V7g e V9+V7f; V6, V7 bloco 0, V8, Eficiência, V9 ✅; V7e ✅; V7d2 ✅ com acrescentos; V7d2 construída (`QQw9Lt5ijXNe5MQw3x16a1`) aberta — Refresh §10.4 (05 dez)
 - Tabela de níveis do Lab: dados/linhas/palavras 100 %, fluxo 90 %, look 80 % (só Base), tablet/deitado 70 %, movimento 60 %, média 30 %; AR/dispositivo/desempenho = spikes Unity — Eficiência §3 (04 dez) (substitui «Lab a 100 %», «80 %» e «pronto quando decidido»)
 - Cada bloco Unity = motor (dados, regras, serviços, linhas do Editor, testes; entra com dados+linhas decididos) + pele (vistas; só depois de validar a Base) — Eficiência §5 (04 dez)
@@ -130,6 +131,15 @@ Regras de leitura
 - Dev V1: ordem X · toggle mundo/ecrã · minimizar bem; toggle mais suave — V1 comments (04 dez)
 - Editor: compositor do ecrã RA em App › AR screen and camera (posição da folha, Azu, painel do guia, sítio da cápsula); conteúdo do Mini no 4.1 — V1f4 (05 dez) (substitui 1.3.4 «Mini player's place»)
 
+- **Dev 06 dez (confirmação A+B):**
+  - o botão ✦ (IA) vive sempre na barra principal (Explorar · ✦ · Tu), nunca sozinho num canto; as maquetas partem do Lab com as recomendações finais;
+  - os painéis RA saem do botão RA e voltam para ele; enquanto um está aberto, o botão RA fica selecionado (automático);
+  - pesquisa: o ícone dos filtros está sempre no campo (perdeu-se numa versão);
+  - Definições: o ícone é uma roda dentada, não o sol.
+
+## Conceitos e palavras (glossário, 04 dez)
+- Casa completa: `proj_guides/_4.12_Decision_Sheets.md` (secção do glossário). Resumo: **Sobre ⓘ** (o On tap abre o cartão em Sobre: título, Ficha técnica, estado, «Sabias que?»); secções do cartão **Sobre · Ler · Ver · Histórias · Jogar · Visitar**; **História** = só narrativas em passos, título próprio + etiqueta **Verídica · Lenda · Insólita · Imaginada**, alcance lugar/vários/zona/parede; «Curiosidade» só no «Sabias que?»; **percurso** com **paragens** (sai rota/volta); o guia = «com o guia» / «Conta-me» com **passos**; «visita» = o teu tempo na parede; sempre «tu» — Dev + Arq (04 dez)
+
 ## Cartão (blocos, média, na parede)
 - Cartão deitado: folha lateral/centrada, altura Half/Full não aplicável deitado; Opens at Peek deitado abre sempre o painel — V1 (03 dez)
 - Blocos: nome do visitante por tipo de bloco (sem nomes do Editor), linha de rótulo por bloco, Open Row words, faixas de swipe — P6.1 (23 nov)
@@ -164,6 +174,17 @@ Regras de leitura
 - Orçamento da Vida da parede passa a valor editável; índice sem linhas repetidas (só em Performance e 7.2); cena «Wall Life · how many at once» no Ask Azu — V2 B (rec., 04 dez)
 - Vida da parede = 7 tipos como registos (Repintar, Animação plana, Peça com dobradiça, Agente num caminho, Partículas, Pontos de luz, Convidado no ecrã) com 3 níveis Baixo/Médio/Alto — L3f §4 (03 dez)
 
+- **Dev V2 (04 dez), as notas dele (perdidas até 06 dez; ganham sobre o resto da secção):**
+  - botões: no máximo 4-5, numa só linha; ordem **Guia · Sobre · Média · Guardar**; o botão «Story» acabou (glossário: **Sobre ⓘ** abre o cartão); confirmar qual o principal (Guia em vez de Sobre?) e o que abre um toque na imagem/painel;
+  - **Média abre uma 2.ª linha no mesmo painel** (Then & now, Galeria, 3D, 360) com um «funil» translúcido ou separador com linha por baixo a juntar os sub-botões, ↑ recolhe; Média fica selecionado e os outros botões principais continuam ativos; nunca abre outra página;
+  - **sai o painel «2.8 km · Go see it»** do On tap (demasiado forte; os links vivem no bloco Visitar do cartão);
+  - a linha guia na cor do painel; o contorno do marcador (categoria) não se mexe;
+  - a etiqueta é clicável → On tap; toque no modelo 3D / região também abre;
+  - Playful: os balões pequenos abraçam o principal de forma assimétrica até à foto, linhas curvas naturais; experimentar um leque em arco para o 2.º nível; tamanhos proporcionais (também nos outros corpos);
+  - guardado = coração cheio (vermelho no Playful; Premium a decidir); sombra irregular atrás do texto (ver custo);
+  - tirar o Azu a espreitar: um só modelo do Azu; a vida da parede depois.
+- **Dev 06 dez (confirmação A+B):** «toda a crítica ao On tap para onde foi?»: o On tap só se mostra na V2b (domínio próprio, dentro do world container); as outras páginas não o mostram.
+
 ## Parede e mundo (marcadores, etiquetas, LOD, world container)
 - Um world container / «Painel na parede» para On tap e cartão na parede (outros depois); conteúdo com a sua largura de desenho, escalado inteiro — V9, Dev (05 dez)
 - Tokens do mundo: tabela por classe de peça (Painel, Azu+balão, Marcador, Etiqueta, Linha, Remendo) com Virar, Tamanho, Cede a, Esconde sob controlos; casa = parede, 2.5 renomeado «No mundo» (opção B); App só tem predefinições do código — V9 §2, Dev (05 dez)
@@ -179,6 +200,8 @@ Regras de leitura
 - Etiqueta do modelo 3D respeita as zonas a evitar — V4 #7 (rec., 04 dez)
 - Contraste: a ferramenta do Lab deve medir o pior caso, não o melhor — V4 #9 (rec., 04 dez)
 - Em XL a coluna da barra mostra só ícones — V4 #10 (rec., 04 dez)
+
+- **Dev 06 dez:** no Playful as etiquetas da parede levam a bolinha de cor da categoria do lugar (é categoria, não estado; os pontos de estado continuam proibidos) — confirmação A+B
 
 ## Tempo
 - Controlo do tempo aberto em baixo empurra o Azu para cima; o painel do tempo é uma folha como o Mini — V1b H (04 dez)
@@ -263,6 +286,7 @@ Regras de leitura
 - Variantes (tablet/deitado) e confirmação final de combinações: feitas no Unity — Refresh §10.3 item 9
 
 ## Contradições entre páginas (o que ganha)
+- V7d2 «etiquetas sem pontos» vs Dev 06 dez «bolinha da categoria no Playful» → ganha o Dev 06 dez (a cor da categoria é um ponto; estado nunca).
 - Mini «acima da barra» (V1b) vs «no lugar da barra» (V1f2/V1f4) — ganha V1f4
 - Cápsula à esquerda (V1f2) vs à direita do título (Dev V1f2, V1f4) — ganha V1f4
 - Painel/Leque escolha do Editor (V1b F) vs forma vem do estilo (V1f2, V9) — ganha V1f2/V9

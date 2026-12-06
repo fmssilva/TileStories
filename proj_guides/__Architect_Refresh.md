@@ -29,6 +29,7 @@ Ler depois de cada compactação e sempre que o developer pedir. Em caso de dúv
    **Visual no Lab, funcionalidade no Unity** (o developer, 05 dez): o aspeto decide-se em maquetas e no Lab (rápido); os motores e a funcionalidade (efeitos, world container, regras) implementam-se e testam-se logo no Unity, salvo quando vale testar antes no Lab ou num Lab local.
    **Planos Unity sempre para ele:** cada plano que um agente devolve e eu valido vira um resumo PT-PT em `_6.15_Foundation_Review/plans/<bloco>_plano.md`, enviado no chat (SendUserFile). Posso avançar se for seguro (aditivo, sem risco de duplicar uma pasta já feita); ele confirma sempre.
    **Sequência global mais rápida:** maqueta Base → decisão → motor Unity pode arrancar (dados + linhas decididos) → Lab constrói a Base → OK dele → pele Unity; a Fase 2 do Lab corre em paralelo e é automática.
+2a. **Domínios com limites** (o developer, 06 dez): cada ronda/agente tem um domínio e limites claros; uma página de confirmação nunca mostra o que outro domínio vai refazer (On tap → V2b; world container antes dos componentes do mundo); ajustar os domínios de vez em quando. **Tudo o que ele diz vai para o DECISIONS no mesmo dia, com as palavras dele** (as notas do On tap de 04 dez perderam-se: só as minhas recomendações tinham entrado). As maquetas e confirmações partem do Lab com as recomendações finais.
 2b. **Duas fases no Lab** (o developer, 2026-12-04; `lab-round` §1):
    - **Fase 1 · Base** = telemóvel ao alto · Premium + Playful · claro · EN · texto M. A feature toda (painéis, páginas, estados, linhas do Editor) só aqui; o agente propõe as boas opções de design para o framework + a recomendada por omissão; caminho Unity nomeado. Eu valido (prints, cada linha do Editor, limpo) → página → **ele valida** função, fluxo, painéis, onde fica cada coisa, look. Commit.
    - **Fase 2 · Variantes**, só depois da aprovação e só para layouts que mudam e superfícies novas em escuro; texto P/G, PT e Fun verificados automaticamente (cortes, contraste), sem prints para ele (o Unity percorre cada variante); página só com o que muda ou partiu. Commit.
@@ -127,8 +128,9 @@ Cada passo de mandar um agente implementar uma ronda no lab ou no unity, seguir 
 Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que falta. O `__Architect_Todo.md` aponta para aqui.
 
 ### 10.1 A correr
-- Nada no Lab: à espera das decisões dele (V7g maqueta; confirmação A+B).
-- Servidor `tools/serve.py` PID 36684 (porta 8642) deixado pela V7h0; o agente não o pôde parar; perguntar ao developer.
+- Lab (src): **V7h1 · comentários da confirmação A+B** (✦ sempre na barra; painéis RA saem do botão RA e ele fica selecionado; ícone dos filtros; roda dentada; bolinha da categoria nas etiquetas Playful; «Use the wall photo»; bolha do Azu no salto) · `scratchpad/v7h1_go.md`.
+- Lab (maqueta, sem src): **V2b · On tap final** dentro do world container, com as notas dele de 04 dez (Guia · Sobre · Média · Guardar; Média em 2.ª linha no mesmo painel; sem «Go see it») · `scratchpad/v2b_go.md` → `design_review/v2b_on_tap.html`.
+- Servidor `tools/serve.py` PID 36684 (porta 8642) deixado pela V7h0: perguntado ao developer.
 
 ### 10.2 Unity (fila)
 1. **DeviceBuild + sessão no tablet:** segunda 7 dez, a build feita no próprio dia, antes da sessão (FULL verde a 05 dez; a chave colada uma vez no painel; `_6.15/T4_monday_checklist.md`).
@@ -192,7 +194,8 @@ Atualizado: 2026-12-05. O diário diz o que aconteceu; este quadro diz o que fal
 | V7e efeitos + modelos (maqueta) · `55vyAdWjGLcaUGa7ZLcYs4` | ✅ 05 dez |
 | V7d2 estilos certos (auditoria + maqueta) · `CPsfFsh9QPoN7ojjgLc8Eo` | ✅ 05 dez, com acrescentos |
 | V7d2 construído (4 colunas: Premium/Playful × claro/escuro) · `QQw9Lt5ijXNe5MQw3x16a1` | substituída pela confirmação A+B |
-| Confirmação da tab App A+B · `LpggXKXXx7U9FbFyzKje52` | 👀 aberta |
+| Confirmação da tab App A+B · `LpggXKXXx7U9FbFyzKje52` | comentada 06 dez (6 fios: On tap → V2b; o resto → V7h1) |
+| World container · decisões · `AsnaFkC2V1NZrMkGhpb1WS` | 👀 aberta (12 decisões; 5 técnicas) |
 | V7g Explorar, Procurar, Tu, Definições (maqueta) · `24GhPbq3q54KATBmV8Z9vb` | 👀 aberta (4 perguntas: porta no Explorar = componente da 6.1; esconder engrenagem e RA ao procurar; o mapa como linha da folha; nós 6.5 e 1.10 movidos) |
 | V6 estilos · V7 bloco 0 · V8 catálogo · Eficiência · V9 mundo | ✅ |
 

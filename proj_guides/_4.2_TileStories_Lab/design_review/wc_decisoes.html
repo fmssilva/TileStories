@@ -1,0 +1,60 @@
+<!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>World container decisões</title><style>
+:root{--bg:#f6f3ee;--fg:#1b1b1f;--mut:#5b5d66;--card:#fff;--line:#e2ddd3;--acc:#1E3A8A;--rec:#0f6b3a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15161a;--fg:#ecebe8;--mut:#a3a5ad;--card:#1f2026;--line:#33343c;--acc:#8DB8EA;--rec:#6fd39b}}
+:root[data-theme="dark"]{--bg:#15161a;--fg:#ecebe8;--mut:#a3a5ad;--card:#1f2026;--line:#33343c;--acc:#8DB8EA;--rec:#6fd39b}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,Segoe UI,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 64px}h1{font-size:26px;margin:0 0 4px}h2{font-size:19px;margin:0 0 8px}
+.sub{color:var(--mut);margin:0 0 20px}section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 18px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}figure{margin:0}img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{color:var(--mut);font-size:13px;margin-top:4px}ul{margin:6px 0 0;padding-left:20px}li{margin:4px 0}
+ol{padding-left:22px}ol li{margin:10px 0}.rec{color:var(--rec);font-weight:600}.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:0 8px;margin-left:6px;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-top:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+</style></head><body><main>
+<h1>World container · as decisões para o Unity</h1>
+<p class="sub">O que é, como já ficou no Lab (V7f2), e 12 decisões antes de qualquer código no Unity. Cada uma com a recomendação. ~6 min.</p>
+
+<section><h2>O que é, em palavras simples</h2>
+<ul>
+<li>Tudo o que aparece <b>pendurado na parede</b> (o tablet com o cartão, o On tap, o Azu e o balão, marcadores, etiquetas, linhas, remendos do tempo) passa a seguir <b>as mesmas regras</b>: onde se põe, que tamanho tem, quanto roda para ti, quem dá lugar a quem e o que se esconde por baixo dos controlos.</li>
+<li>Uma <b>tabela única</b> no Editor (2.5 «In the world»): uma linha por tipo de peça.</li>
+<li>No Unity hoje essas regras existem <b>9 vezes repetidas</b> (lado livre, faixa do ecrã, vizinhos, virar, tamanho, cm→px, linhas, desempate, pinça). O plano deixa <b>uma casa para cada</b>.</li>
+<li><b>Nada muda nos marcadores antes de segunda</b>: o tamanho e o LOD medem-se no tablet nesse dia.</li>
+</ul></section>
+
+<section><h2>O tablet na parede (já decidido, V1f4; assim no Lab)</h2>
+<div class="row"><figure><img src="wc_dec/f2_00.jpg" alt="Premium"><figcaption>Premium: aresta de vidro denso, sem margem</figcaption></figure><figure><img src="wc_dec/f2_01.jpg" alt="Playful"><figcaption>Playful: moldura à mão, fita, −2°</figcaption></figure></div>
+<ul><li>O cartão a sério, sem cabeçalho, barra, pega nem botões; «Back to its place» vive no Mini.</li></ul></section>
+
+<section><h2>Tamanho: 60 cm reais, entre 20 % e 60 % do ecrã</h2>
+<div class="row"><figure><img src="wc_dec/f2_06.jpg" alt="1 m"><figcaption>1 m · 48 % do ecrã</figcaption></figure><figure><img src="wc_dec/f2_07.jpg" alt="2 m"><figcaption>2 m · 24 %</figcaption></figure><figure><img src="wc_dec/f2_08.jpg" alt="3 m"><figcaption>3 m · fica no chão de 20 %</figcaption></figure></div>
+<ul><li>Perto, não passa de 60 %; longe, nunca abaixo de 20 % (legível até ~1,1 m, depois a pinça aumenta).</li></ul></section>
+
+<section><h2>Virar para mim: um só teto de rotação</h2>
+<div class="row"><figure><img src="wc_dec/f2_09.jpg" alt="0"><figcaption>0°: fica no plano da parede</figcaption></figure><figure><img src="wc_dec/f2_10.jpg" alt="30"><figcaption>30° (omissão)</figcaption></figure><figure><img src="wc_dec/f2_11.jpg" alt="90"><figcaption>90°: sempre de frente</figcaption></figure></div>
+<ul><li>Um slider 0-90°, partilhado por todas as peças-painel (substitui a «dobra» do On tap).</li></ul></section>
+
+<section><h2>A tabela no Editor (2.5 «In the world»)</h2>
+<figure><img src="wc_dec/f2_14.jpg" alt="2.5"><figcaption>Uma linha por classe: Painel na parede · Azu + balão · Marcador · Etiqueta · Linha · Remendo</figcaption></figure>
+<ul><li>Colunas: Virar · Tamanho (cm, mín. px, máx. %) · Cede a (só leitura) · Esconde-se sob controlos.</li><li>Ordem de quem cede: painel aberto › Azu › marcadores › etiquetas; linhas e remendos nunca mexem.</li></ul></section>
+
+<section><h2>As 12 decisões</h2>
+<p class="sub">As marcadas <span class="tag">técnica</span> são minhas se não disseres nada; as outras mudam o que vês.</p>
+<ol>
+<li><b>Largura de desenho do conteúdo:</b> o cartão desenha-se a 390 px (a largura do telemóvel) e depois encolhe como imagem; o V9 dizia 240 px. <span class="rec">Recomendado: 390 px</span> (é o cartão do telemóvel, igual).</li>
+<li><b>Uma escala só para tudo o que vai no painel:</b> 60 cm ↔ 390 px. O On tap, mais estreito, fica proporcionalmente mais pequeno, com as letras do mesmo tamanho real. <span class="rec">Recomendado: assim</span>. (O desenho do On tap em si decide-se na V2b.)</li>
+<li><b>Chão de 20 %</b> com a linha «legível até ~1,1 m» e a pinça. <span class="rec">Recomendado: manter</span>.</li>
+<li><b>Desempate</b> quando duas peças disputam o lugar: cede a de menor prioridade (como no Lab); «os dois afastam-se» fica como opção. <span class="rec">Recomendado: sim, depois de segunda</span>.</li>
+<li><b>Tamanho dos marcadores:</b> cm por nível, com mínimo de 44 px no ecrã (para se poder tocar). <span class="rec">Recomendado: sim, com os números medidos na segunda</span>.</li>
+<li><b>Nós do Editor:</b> 2.5 chama-se «In the world»; nó novo 4.x «On the wall» (no cartão); «Wall panel» na 1.2. <span class="rec">Recomendado: assim</span> (mudam o teu índice).</li>
+<li><b>Ordem:</b> passos W0-W2 já (W2 só no ramo); tudo o que toca marcadores depois de segunda; o resto do Lab antes do W4. <span class="rec">Recomendado: assim</span>.</li>
+<li><b>Onde vive o código:</b> dentro da Parede (`Rules/World/` + `world.json`); só a faixa do ecrã e a pinça nos Serviços. <span class="rec">Recomendado: assim</span> <span class="tag">técnica</span></li>
+<li><b>Virar:</b> uma só regra para marcadores e painéis (mais um modo «com teto»); a dobra do On tap sai. <span class="rec">Recomendado: assim</span> <span class="tag">técnica</span></li>
+<li><b>Distância à parede e camadas</b> passam a ser do painel. <span class="rec">Recomendado: manter as duas</span> <span class="tag">técnica</span></li>
+<li><b>«Cede a» na tabela é só leitura</b> (a ordem é uma só, no código). <span class="rec">Recomendado: só leitura</span> <span class="tag">técnica</span></li>
+<li><b>Painéis em UI Toolkit no mundo</b> (o cartão já é UI Toolkit; os marcadores continuam como estão). <span class="rec">Recomendado: sim</span> <span class="tag">técnica</span></li>
+</ol>
+<p>Basta responder «OK a tudo» ou dizer os números que mudam. Plano inteiro: <code>_6.15_Foundation_Review/plans/WC_world_container_plano.md</code>.</p></section>
+
+<section><h2>Depois do teu OK</h2>
+<ul><li>Unity: W0-W2 (aditivo, sem tocar nos marcadores) a seguir à sessão de segunda.</li><li>Lab: a V2b · On tap final é desenhada <b>dentro</b> deste contentor (com as tuas notas de 04 dez).</li></ul></section>
+</main></body></html>
