@@ -1,5 +1,5 @@
 # Contentor no mundo · plano completo (v1)
-Ler com `_estudos.md` (estudos e racional). Decisões: `design_review/decisions/wall-panel.md` (WP), `ontap.md` (OT), `app-tab.md` (AT). Plano Unity antigo: `_6.15/plans/WC_world_container_plano.md` (W0-W10; este doc substitui a sua secção «Editor e dados» e a ordem W4-W10). Nada se constrói antes do OK do developer a este doc.
+Ler com `_estudos.md` (estudos e racional). Decisões: `design_review/decisions/wall-panel.md` (WP), `ontap.md` (OT), `app-tab.md` (AT). Plano Unity antigo: `_6.15/plans/WC_world_container_plano.md` (W0-W10; este doc substitui a sua secção «Editor e dados» e a ordem W4-W10). Confirmado 07 dez: construir por esta ordem; On tap a seguir (Lab ~50 %, testes mínimos; Unity 100 %, telemóvel vertical primeiro).
 
 ## 1. Big picture
 - **O que é:** um componente da tab App (WP-33/34/67) que põe qualquer peça no mundo ao lado de um lugar: âncora + linha + lugar + tamanho + virar + gestos + esconder + guiar quando o lugar sai do ecrã. O cliente só traz o conteúdo.
@@ -202,7 +202,7 @@ _6.9_M3_Wall_Kit/_compile_check/export_lab_world.js ~ regex para D.app.world
 | W5/W6/W8/W9 | marcadores, linhas guia, pinça única, cm → m (plano WC, números da sessão) | como no plano WC | — |
 | W10 | Azu, remendos, objeto 3D declaram a classe quando forem construídos | — | — |
 
-## 10. Decisões a confirmar
+## 10. Decisões (D1-D8 confirmadas pelo developer 07 dez, as recomendações)
 - **D1 · Patch WCL por commitar:** manter como base (implementa WP-59/63/64/67/68 já decididos; as causas medidas: o tablet caía no recurso cego porque o próprio lugar deixava 199/325 px; a linha estava acima do modelo). Repor só o desenho da linha perdido. **Recomendado: manter.**
 - **D2 · Objeto 3D como cliente (WP-69):** o contentor leva um objeto 3D com as mesmas regras; nova classe «3D object» (cm do modelo, 20-60 %, teto 30°), nó 5.2 › In the world. **Recomendado: sim; construir no Unity com o domínio da média 3D (W10), sem maqueta Lab antes.**
 - **D3 · Um só «Guiar na borda»:** a trela da visita (`balloon-leash`), o espremer 2→4 m do On tap e os apontadores de lugares fora do ecrã são o mesmo mecanismo; um `EdgeGuideRule` + um Indicador de borda (1.2.4), 2 m / 4 m na 1.2.11. **Recomendado: fundir (AT-24 já pede «sem 2.º mecanismo»).**
