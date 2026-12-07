@@ -1,30 +1,35 @@
 ---
 name: guidelines-review
-description: TileStories rule-system review - SELF mode every 4-5 rounds (wasted calls/tokens, repeated errors, rules unclear or ignored, chat noise, from report system notes + diary); FULL mode every 12-15 rounds or after an upgrade (one home per rule, contradictions, workarounds re-tested, budgets). Architect.
+description: TileStories rule-system review - keep the rules few, clear and v1 so agents read the right context, plan well and never duplicate; the doc hierarchy, what each layer holds, the checks and the fix. Architect runs it (or briefs one Sonnet/Opus worker with this skill).
 ---
 
-# Guidelines review (Architect)
-- Scope: `CLAUDE.md`, `.clinerules/`, packets, skills, `_5.1` §0, memory index.
-- Nothing applied before approval; then apply, date in `__Architect_Todo.md`, commit "Tidy the project guidelines".
-- **Who:** worker writes system notes in its report every 4-5 rounds (`round-close`); Architect reviews (SELF/FULL), proposes in chat, applies.
-- **Apply as v1** (`00` §5): edit the rule in place; no changelog, no history lines, no review files left behind (delete the proposal docs once applied).
+# Guidelines review
+**Goal:** agents do the work right the first time with the fewest tokens and calls. Rules say only what an agent needs; nothing else.
 
-## SELF (every 4-5 rounds)
-1. Next round asks for system notes (`round-close` §16).
-2. Read the last 4-5 reports + notes, your reviews, the diary.
-3. Find: wasted calls/tokens (polls, retries, re-reads, waits, oversized briefs) · repeated errors + the preventing rule · rules ignored/misread (fix the rule) · contradictions · lessons only in memory/kits · your chat noise.
-4. Propose in chat: file + section, ADD/MODIFY/REMOVE/MOVE, exact text, evidence. Few strong changes; "none" is valid.
+## The doc hierarchy (one home per thing)
+1. `proj_guides/__Architect_Refresh.md`: the top scheme. Summary of the whole way of working (process, order, limits) + the live board (§10).
+2. Roles: `__AI_Architect.md` (orchestrate, brief, check, talk to the developer) · `__AI_worker.md` (plan, build, prove).
+3. Guidelines: `.clinerules/` (process, structure, code, UI, Unity, safety): the "how", one topic per file.
+4. Skills: `.claude/skills/`: one recipe per kind of round.
+5. Domain docs: `design_review/decisions/<domain>.md` (decision IDs + [ ]) and the domain's decision page; the structures: Lab `PROTOTYPE_STRUCTURE.md` + `EDITOR_INDEX.md`, Unity `_6.0_Unity_Implementation_Plan.md` + `EditorIndex.json`.
+- `CLAUDE.md` = only the pointer to 1-2 (auto-loaded by every agent); no rules of its own.
 
-## FULL (every 12-15 rounds, monthly, after Unity/package/MCP/Claude Code upgrades)
-1. Inventory sizes; sections grown without new rules.
-2. One home per rule (both → `.clinerules`; one role → its packet; a moment → a skill; a domain → its guide); decide contradictions.
-3. Re-test workarounds (capture recipes, batch fallback, focus, MCP quirks): smallest check; delete/rewrite.
-4. Still followed? Sample 5 reports/reviews.
-5. **Budgets** (`ctx.py --budget`, warns): worker always-read ≤ ~66 k chars, Architect ≤ ~86 k, `CLAUDE.md` ≤ ~2 k. Each role reads only its own + shared rules. Only the Architect raises a cap, in that commit.
-6. Every rule-map line (worker packet §8) and pointer resolves.
+## What every rule set must force
+- Read before planning: the Refresh, the role, the domain's decisions file, the structure docs of the folders touched.
+- Base first: what exists (code, Editor rows, data, pages) with paths; duplicates → merge or delete step.
+- Plan to the Architect with every decision ID ticked; nothing built before the go (skins/pages: the developer's OK).
+- Structure grows simpler: domain-centric; templates, skeletons and general configs in one known place, instances apply them; no second copy of a look, rule, row or datum.
+- Tests = the feature's own. CORE/FULL only when the Architect orders a round for it.
+- Fewest tokens and calls; reports short.
 
-## Judging a lesson
-- Promote if: recurred, needed repeated correction, material impact, closes a gap, prevents a class, or the developer corrected it plainly. Isolated slips stay out.
-- No invented evidence; no pure rewordings.
-- Class: rule · packet · skill · template · local.
-- **Result:** short change list (exact text + evidence), ending "These are proposals; they wait for the developer's approval."
+## Checks (each finding → fix in place)
+- Too long or vague: cut to bullets; one idea per line; no prose, no examples unless one prevents a known error.
+- History anywhere (dates of who said what, "changed from", "was"): delete. Keep only "don't do X: it caused Y" where needed.
+- One rule in two homes or contradicting: keep the lowest right home, point the other to it.
+- Invented work: extra security, data-protection, licence or review steps nobody asked for → delete (the real ones live in `.clinerules/50` and stay).
+- Stale facts (retired docs, done rounds, old values): fix or delete.
+- Structures vs the repo (folders, Editor tab tree, data layers): match them.
+- Working files: no shared tracker; each agent keeps its plan in its report and its own scratch; the Architect's board is Refresh §10.
+
+## Output
+- Edit in place, v1. Report: files changed, one line each; real choices as questions with a recommendation. No audit files left behind.

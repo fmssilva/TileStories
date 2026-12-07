@@ -2,6 +2,9 @@
 Ler depois de cada compactação e sempre que o developer pedir. Resumo PT das regras; em caso de dúvida, as casas completas ganham (`__AI_Architect.md`, `__AI_worker.md`, `.clinerules/`, skills).
 
 ## 1. Falar com o developer
+- **Chat: explicar uma vez, só com a resposta final recomendada.** Nada de opções ou estudos a meio; sem repetir texto; nomes claros dos docs (o domínio em palavras, não só o código).
+- **Docs e regras sempre versão 1:** sem históricos nem changelogs em lado nenhum; só «não fazer X porque deu o problema Y» quando for preciso.
+- **Um doc de decisão por domínio, melhorado a cada ronda** (republicar por cima), em vez de um doc novo por ronda.
 - PT-PT, curto. Uma linha por lançamento; explicar cada ronda uma vez, quando volta.
 - **Em cada relatório, o ponto de situação:**
   - o que está a correr;
@@ -126,10 +129,12 @@ Atualizado: 08 dez. O que aconteceu vai para o diário.
 ### 10.0 Foco (o developer, 08 dez)
 **A tab App está feita; melhora só quando um domínio precisa. Um domínio de cada vez, bem feito uma vez: doc de decisão do domínio (com a lista de IDs) → ele valida no Lab → build.** Docs: barra de navegação · On tap + Sub-row + linha + Balão · tablet no mundo + Mini.
 
-### 10.1 A correr / à espera dele
-- **NB2** (Unity, Opus): barra levantar vs afundar nos dois estilos, escolhido + CTA (CTA um pouco maior), sobre a APPU-2g por commitar → página `nb2_barra_navegacao.html` → OK dele → ronda a/b/c.
-- **OT1** (Lab, Opus, maqueta numa cópia limpa): doc final do On tap + Sub-row + linha + Balão, as 16 ❌ da V2c corrigidas, perguntas OT-C1..C5 → página `ot1_on_tap.html` → OK dele → build.
-- **A seguir:** doc tablet no mundo + Mini (WP; pergunta da foto no Mini, WP-02/54, 04, 20, 28, 19).
+### 10.1 A correr / à espera dele (08 dez, tarde)
+- **NB3 · barra de navegação final** (Unity, o agente da NB2 retomado; brief na mensagem): NB-18 só o escolhido deforma, o CTA não (maior, aceso); NB-19 afundar nos 2 estilos; NB-20 um deslizador −1..1 (−1 afunda, 0 nada, 1 eleva) no elemento 1.2.4, padrão −1, o cartão lê o mesmo. Linhas do Editor 1.2.4/1.3.4 + render_index --check. Na árvore sem commit: APPU-2g + NB2 + NB3 → eu vejo os prints `design_review/nb2/final_*.jpg` e faço o commit. Páginas: barra única Lab `XbvP8JjfiqaJCNHYfCxVa6` (V7m, ✅ ele «pode ficar assim no Lab»), NB1 `7dCVy7i7rbPrMTBxet3gXx`, NB2 `FppodhQhxwtaCrBuC9i9mL` (✅ aprovado com os 3 comentários).
+- **OT1 · doc final do On tap + Sub-row + linha + Balão** (Lab, Opus, maqueta em cópia limpa, `scratchpad/ot1_go.md`): parte 1 feita (cacho preso na mão da linha, assimétrico, Guia acento, linha na cor do painel, sem anel); parte 2 a correr → página `ot1_on_tap.html` → publicar → OK dele → build no Lab.
+- **Skill guidelines-review reescrita** (hierarquia: Refresh = esquema de topo → papéis → .clinerules → skills → docs do domínio; CLAUDE.md só ponteiro) → mostrar-lhe → depois um agente limpa as regras com ela.
+- **Propostas a ele:** CLAUDE.md reduzido a ponteiro (é lido por todos os agentes automaticamente); apagar `__curr_plan_tracker.md` (cada agente guarda o plano no relatório e no seu scratch).
+- **A seguir:** doc tablet no mundo + Mini (WP; pergunta da foto no Mini; WP-02/54, 04, 20, 28, 19). A V2c (página «Ecrã RA em pormenor») fica substituída pelo OT1 e pelo doc do tablet + Mini.
 - **Unity CORE de 08 dez** (c6a687c, XML `scratchpad/core_unity_1208.xml`): 8 cliques IMGUI «probe saw no rect» (Hierarchy 5, LodZoom 1, Taxonomy 3) → ronda à parte; PlayMode por correr.
 - **Lab, vermelhos por triar:** test15k [tail] (cauda do balão 13,5 px), test15nb (faixa/Main), test15j/15i/12a (outros domínios ou desatualizados) → baseline HEAD de 15k/15nb/15c.
 - **Densidade do vidro Premium escuro no Unity** (sem desfoque deixa ver o fundo; opacidade = Lab 0,92) → decidir com prints.

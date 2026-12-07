@@ -20,6 +20,9 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] NB-15 · Deformação da barra no escolhido e no CTA: Levantar | Afundar (berço), um valor por estilo (1.2.4 Barra de navegação › Deformação); rec. Levantar nos dois (o CTA fica mais alto; no Afundar o disco tapa o berço) · rec. NB2 · NB2 prints · components/nav.css
 - [ ] NB-16 · O CTA aceso deforma a barra em repouso; disco do CTA maior que o escolhido (+8, `--ts-navbar-hi-grow`), à mesma profundidade; escolhido noutro = duas deformações; CTA escolhido = uma + anel · Arq. 07 dez (nota NB2) · NB2 · components/nav.css
 - [ ] NB-17 · Por confirmar: «Raised Depth» do cartão passa a 0..1 (a direção é a Deformação); até lá um valor negativo afunda · rec. ronda futura do cartão · NB2 · —
+- [ ] NB-18 · Só o escolhido deforma a barra; o CTA aceso não deforma (fica maior, aceso, com volume) · Dev 08 dez ✅ · comentário NB2 · TsNavBar
+- [ ] NB-19 · Escolhido = afundar (berço) nos dois estilos · Dev 08 dez ✅ · comentário NB2 · TsNavBar
+- [ ] NB-20 · Deformação = um só deslizador −1..1 (−1 afunda, 0 não deforma, 1 eleva), no elemento da tab App; padrão −1; substitui a opção Levantar/Afundar e o NB-17 · Dev 08 dez ✅ · comentário NB2 · TsNavBar, 1.2.4
 
 ## Rejeitado / substituído
 - [ ] NB-50 · 1.º item do cartão escolhido por omissão; separador «Parede» sempre escolhido · ❌ substituído por NB-02 · V7m · —
