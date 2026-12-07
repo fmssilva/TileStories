@@ -131,14 +131,16 @@ Atualizado: 08 dez.
 
 ### 10.3 Domínios ativos (o developer, 08 dez: um domínio de cada vez, bem feito uma vez)
 - **Barra de navegação** ✅ no Unity (commit df60639; NB-18/19/20; prints `design_review/nb2/final_*.jpg`; página NB2 `FppodhQhxwtaCrBuC9i9mL` aprovada). Pendentes: `domains/navbar/_todo.md`. Fecho quando ele disser.
-- **On tap + Sub-row + linha + Balão:** doc de decisão final (OT1, commit 1622769, página `CNQVs17VQXoJCwtYiHSH1H`) → à espera do OK dele → build no Lab (ferramentas a portar: `scratchpad/ot1/inject.js`, `inject2.js`; cópia limpa em `%TEMP%/ot1h`, apagar a junção node_modules, não o alvo).
-- **Tablet no mundo + Mini** (WP): o doc a seguir (pergunta da foto no Mini; WP-02/54, 04, 20, 28, 19). A V2c fica substituída pelo OT1 e por este doc.
+- **Contentor no mundo (Unity):** W1+W2+WC3+WC4 feitos (7601ea3, 6456643, 666acfa, 1063bcb): regras, painel, linha, gestos, aspeto, registo das linhas do ecrã, dados (world.json, app/on-tap.json, card on_the_wall), Editor 2.5/2.7/4.9. Abertos: 2 reds de scroll do cartão (SCROLL-FIX a correr); 2 escritores da barra de pesquisa (cartão vs ecrã principal) → OK dele; W7 = conteúdos (On tap, cartão), scroll de 1 dedo, botão Voltar no Mini, fusão OnTapFacingRule com a reexportação do On tap; foto da parede 1280 px suave.
+- **On tap + componentes da tab App:** OT5 final (8a2fb16, página `CNQVs17VQXoJCwtYiHSH1H`) → OK dele → Unity dentro do contentor (rascunhos ButtonStateRule/TsHalo em `scratchpad/uot1/`).
+- **Cartão no mundo (tablet + Mini + guia, ecrã ↔ parede):** WP1 (690b610, página `9TRXHQxMCE95R8UyXSFMz4`, plano Unity T1-T6) → OK dele.
 - **Densidade do vidro Premium escuro no Unity** (sem desfoque deixa ver o fundo; opacidade = Lab 0,92) → decidir com prints.
 
 ### 10.4 Páginas de decisão (máximo 2 abertas para ele)
 | Página | Estado |
 |---|---|
-| On tap OT1 · `CNQVs17VQXoJCwtYiHSH1H` | 👀 aberta |
+| On tap OT5 · `CNQVs17VQXoJCwtYiHSH1H` | 👀 aberta (decisões finais) |
+| Cartão no mundo WP1 · `9TRXHQxMCE95R8UyXSFMz4` | 👀 aberta |
 | Confirmação A+B · 2.ª passagem · `7fHzb7NnCXqneMrzU3or6h` | 👀 aberta (sem On tap nem pesquisa aberta) |
 | V7g Explorar, Procurar, Tu, Definições (maqueta) · `24GhPbq3q54KATBmV8Z9vb` | 👀 aberta (4 perguntas: porta no Explorar = componente da 6.1; esconder engrenagem e RA ao procurar; o mapa como linha da folha; nós 6.5 e 1.10 movidos) |
 | Tab App · estado · `763CC1zXytJc8HJT1Kowec` | informativa |
