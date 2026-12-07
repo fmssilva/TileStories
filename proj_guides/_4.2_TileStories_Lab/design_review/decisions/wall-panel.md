@@ -72,6 +72,8 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] WP-62 · Ecrã → parede: o tablet nasce do botão tocado (Parede no cabeçalho, CA-01, ou «pôr na parede» no Mini, WP-29), voa a crescer até ao lugar e a linha desenha-se do marcador no fim; ⌄/Ecrã fazem o caminho inverso até ao botão (novo face a WP-30, que só cobre a entrada do Mini); Premium Rise, Playful Bounce from its anchor, Reduzir = fade · rec. · WP1 · world/card-wall.js cwShow/cwOff
 - [ ] WP-63 · O painel nunca fica mais alto que a faixa (telemóvel deitado, folhas abertas): o painel inteiro encolhe, uma só escala · Arq. 07 dez (rec.) · WC3 · Wall/Runtime/Panel/World/WallPanelView.cs Capped
 - [ ] WP-64 · Peças do ecrã ao lado (botões de zoom, botão do guia, dock) registam-se como obstáculos: o solver afasta-se delas, nunca as esconde (Lab wpObstacles) · Arq. 07 dez (rec.) · WC3 · Wall/Runtime/Panel/World/WorldLayer.cs
+- [ ] WP-65 · Linhas «In the world» no Editor: um campo vazio mostra o valor herdado a cinzento com «inherits» (a dica diz de onde: 2.5 ou o framework); um valor próprio mostra «Own · Reset» (Reset esvazia); números em campo (snap ao passo), sem slider; cada linha do índice desenha só o seu campo (o «Under an open control» do On tap e da linha é a sua sub-linha) · Arq. 07 dez (go WC4) · WC4 · Wall/Editor/WorldRows.cs Inherit
+- [ ] WP-66 · O ▶ por elemento em 2.5 (abrir o painel demo em Play) passa para a W7 · Arq. 07 dez (go WC4) · W7 · —
 
 ## Rejeitado / substituído
 ### Tablet (o cartão na parede)

@@ -55,6 +55,17 @@ namespace TileStories.Data
         // The Locate Button's look (_3.3 P3d review b; Detail Card > Locate Button): the card's "Show me where it is" pin. Whether it shows
         // at all is the Navigation Bar's Locate Button switch (navigation.bar.locate_button). An old config loads with the defaults
         public CardLocateSettings locate = new();
+        // The card on the wall (Detail Card > 4.9 On the wall; WP-12): its In the world cells, empty fields inherit (WorldClassResolver)
+        public CardOnTheWall on_the_wall = new();
+    }
+
+    // The card on the wall's two clients of the world container: the tablet as a wall panel (class "panel") and its line to the place
+    // (class "line": its line_cm stays empty, a line has none)
+    [Serializable]
+    public class CardOnTheWall
+    {
+        public WorldCell world = new();
+        public WorldCell line = new();
     }
 
     // The Locate Button's options (LocateFabRule reads each with its default; an unknown value is read as the default)

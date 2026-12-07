@@ -40,12 +40,24 @@ namespace TileStories.Wall
         public static readonly WallItemsFamily<ZoneData> Zones =
             new WallItemsFamily<ZoneData>("zone", "zones", 1, Owner, WallDocumentScope.Wall, zone => zone.id);
 
+        // The world container's general rules: Apps/<Wall>/Data/world.json (Marker Config > 2.5 In the world; WP-60). A missing file =
+        // every rule empty = the framework's (WorldClassResolver)
+        public static readonly WallDocumentFamily<WorldDocument> World =
+            new WallDocumentFamily<WorldDocument>("world", "world.json", 1, Owner, WallDocumentScope.Wall);
+
+        // On tap's app settings: Apps/<Wall>/Data/app/on-tap.json (OnTapSettings: its item lists, its In the world cell, the composer).
+        // A missing file = the framework's defaults
+        public static readonly WallDocumentFamily<OnTapSettings> OnTap =
+            new WallDocumentFamily<OnTapSettings>("app.on-tap", "app/on-tap.json", 1, Owner, WallDocumentScope.App);
+
         // Register Wall's families
         public static void Register(WallDocumentFamilyRegistry families)
         {
             foreach (var family in ConfigFamilies) families.Add(family);
             families.Add(Life);
             families.Add(Zones);
+            families.Add(World);
+            families.Add(OnTap);
         }
 
         // place tap: the visitor tapped a place's marker (MarkerSelectable); ar state: the AR session's state changed (WallArSession: what =

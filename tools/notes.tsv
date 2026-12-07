@@ -4,6 +4,10 @@
 # row in the same round; ctx.py --check lists rows whose path is gone. First version migrated from the hand-written tree of
 # .clinerules/10-structure.md section 5 (tools/ctx_migration_check.py proves nothing was lost).
 .clinerules	the guideline files (00 process, 10 structure, 20 code quality, 30 UI, 40 testing, 50 tools, 60 finishing)
+TileStories/Assets/Framework/Wall/Runtime/Lines	the wall's drawn lines: one line from a panel to its place (WorldLineView)
+TileStories/Assets/Framework/Wall/Runtime/Lines/World	the scene side of the lines: LineRenderer views in the markers' layer
+TileStories/Assets/Framework/Wall/Runtime/Panel	the wall panel: any content put on the wall beside a place (world container)
+TileStories/Assets/Framework/Wall/Runtime/Panel/World	the scene side: WallPanelView, WorldLayer (band, screen rows, world.json), WallPanel.uss
 proj_guides	domain design docs (_0_work_plan.md, _2.1 through _2.6, _2.2.4 effects, _5.1)
 report	thesis report sources
 TileStories/Assets	the Unity project's assets: Framework/ (the same for every wall), Apps/ (one folder per wall), StreamingAssets/ (generated device copies) and the third-party / Unity-generated folders

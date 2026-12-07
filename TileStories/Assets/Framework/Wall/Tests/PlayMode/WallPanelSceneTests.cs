@@ -9,6 +9,7 @@ using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
 using TileStories.Services;
+using TileStories.Data;
 using TileStories.Wall;
 using TouchPhase = UnityEngine.InputSystem.TouchPhase;
 
@@ -41,6 +42,7 @@ namespace TileStories.Tests
             _panels.Clear();
             // - the world layer stays: the screen's owners registered their rows on it once
             if (Session != null) WallArSessionHost.Of(Session).ShowFlat(false);
+            if (Session != null) WorldLayer.Of(Session).Use(null);
             if (_screen != null && _screen.added) InputSystem.RemoveDevice(_screen);
             _input?.Dispose();
             yield return null;
@@ -60,7 +62,7 @@ namespace TileStories.Tests
             var anchor = Session.SpawnedMarkers.Where(m => m != null && m.gameObject.activeInHierarchy)
                 .OrderBy(m => Vector2.Distance(cam.WorldToScreenPoint(m.transform.position), mid)).First();
             var content = role == "card" ? WallPanelDemo.Card(Session, anchor.PoiId) : Stub(design, role);
-            var view = WallPanelView.Make(Session, anchor.PoiId, WorldClasses.Of(WorldClasses.Panel), content, design);
+            var view = WallPanelView.Make(Session, anchor.PoiId, WorldClasses.Panel, null, content, design);
             Assert.IsNotNull(view, "the panel was made beside " + anchor.PoiId);
             _panels.Add(view);
             for (int i = 0; i < 4; i++) yield return null;
@@ -173,8 +175,8 @@ namespace TileStories.Tests
             var (pos, rot) = (cam.position, cam.rotation);
             foreach (var (yaw, cap, turn) in new[] { (0f, 30.0, 0.0), (20f, 30.0, 20.0), (45f, 30.0, 30.0), (-60f, 30.0, -30.0), (45f, 0.0, 0.0), (45f, 90.0, 45.0) })
             {
-                v.Class = new WorldClassEntry(WorldClasses.Panel, "Wall panel", "test", WorldTurnMode.Cap, cap, 60,
-                    new WorldLimit(20, WorldUnit.Percent), new WorldLimit(60, WorldUnit.Percent), WorldHide.Hide, 60);
+                var own = new WorldCell { turn_cap = (float)cap };
+                v.Cell = () => own;
                 cam.SetPositionAndRotation(pos, rot);
                 cam.RotateAround(pivot, up, yaw);
                 yield return Frames(2);
@@ -186,6 +188,35 @@ namespace TileStories.Tests
                 if (yaw == 45f && cap == 30.0) yield return Print("wc_turn_45");
             }
             cam.SetPositionAndRotation(pos, rot);
+        }
+
+        // world.json's rules (WorldLayer.Use: the read, the Editor's live push) reach the panel the next frame, under its client's cell (WP-60)
+        [UnityTest]
+        public IEnumerator TheWallsGeneralRules_ReachThePanelNextFrame_UnderItsClientsCell()
+        {
+            yield return Panel(new Vector2(390, 560));
+            var v = View;
+            var layer = WorldLayer.Of(Session);
+            var cam = Camera.main.transform;
+            var (pos, rot) = (cam.position, cam.rotation);
+            cam.RotateAround(AnchorOf(v).transform.position, Session.MarkerSpawnRoot.up, 45f);
+            yield return Frames(2);
+            Assert.AreEqual(30, v.Turn, 0.5, "no world.json: the code's 30");
+            layer.Use(new WorldDocument { turn_cap = 10 });
+            yield return Frames(2);
+            Assert.AreEqual(10, v.Turn, 0.5, "the wall's default cap");
+            var own = new WorldCell { turn_cap = 20 };
+            v.Cell = () => own;
+            yield return Frames(2);
+            Assert.AreEqual(20, v.Turn, 0.5, "the client's own over the wall's rule");
+            cam.SetPositionAndRotation(pos, rot);
+
+            var f = ScreenFrame.Of(Camera.main);
+            var plain = layer.Band(f);
+            layer.Use(new WorldDocument { band_margin = 40 });
+            var wide = layer.Band(f);
+            Assert.AreEqual(24, wide.X0 - plain.X0, 0.5, "the band's margin from world.json (16 -> 40)");
+            Assert.AreEqual(24, plain.X1 - wide.X1, 0.5);
         }
 
         [UnityTest]
@@ -391,8 +422,8 @@ namespace TileStories.Tests
             v.Hold(WallPanelDemo.Card(Session, v.AnchorId), WallPanelDemo.CardSize);
             // - about 40 % of the width with the wall's photo still sharp (it is 1280 px across the whole wall): zoom 4 (1.8 m) and the
             //   panel's own size set to 90 cm, as its client's In the world may (the skin read at a size the visitor reads it)
-            v.Class = new WorldClassEntry(WorldClasses.Panel, "Wall panel", "test", WorldTurnMode.Cap, 30, 90,
-                new WorldLimit(20, WorldUnit.Percent), new WorldLimit(60, WorldUnit.Percent), WorldHide.Hide, 60);
+            var big = new WorldCell { size_cm = 90 };
+            v.Cell = () => big;
             ARZoomState.SetZoom(4f, 1f, 12f);
             yield return Frames(4);
             Assert.AreEqual(v.PanelPt, v.Box.W, 0.5, "the card in the same container: the panel's width");

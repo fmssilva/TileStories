@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Data;
 using TileStories.Services;
 
 namespace TileStories.Wall
@@ -17,12 +18,11 @@ namespace TileStories.Wall
     // wall-panel.js wpObstacles): each owner of a screen row registers its own rectangle once (Add, one call for every kind), in the screen
     // UI's points (ScreenFrame.RectOf(element): null while hidden), so the wall never reads their domains: Find its search row, AppShell
     // the bar and the guide's panel, Card the sheet and the Mini, Wall's zoom buttons. The band is ScreenBandRule's of those rectangles and
-    // the notch (Screen.safeArea). It also owns the world-space panel settings every WallPanelView shares (the screen UI's theme, render
-    // mode World Space).
+    // the notch (Screen.safeArea). It holds the wall's general rules (world.json, WorldDocument: read once, a live push replaces it) every
+    // panel resolves its class over, and the world-space panel settings every WallPanelView shares (the screen UI's theme, World Space).
     public sealed class WorldLayer : MonoBehaviour
     {
-        // The band's margin and gap (pt: --ts-space-4 and --ts-space-2, the Lab's worldBand)
-        public const double Margin = 16;
+        // The band's gap (pt: --ts-space-2, the Lab's worldBand); its margin is world.json's (WorldClassResolver.MarginOf)
         public const double Gap = 8;
 
         private readonly List<(WorldRow role, Func<ScreenRect?> rect)> _rows = new();
@@ -31,15 +31,36 @@ namespace TileStories.Wall
 
         public WallSession Session { get; private set; }
         public IReadOnlyList<WallPanelView> Panels => _panels;
+        // The wall's general rules now (world.json; empty until read = the framework's)
+        public WorldDocument World { get; private set; } = new();
 
         public static WorldLayer Of(WallSession session)
         {
             if (session == null) return null;
             var layer = session.GetComponent<WorldLayer>();
-            if (layer == null) layer = session.gameObject.AddComponent<WorldLayer>();
+            if (layer != null) return layer;
+            layer = session.gameObject.AddComponent<WorldLayer>();
             layer.Session = session;
+            if (layer.isActiveAndEnabled) layer.StartCoroutine(layer.Read());
             return layer;
         }
+
+        private System.Collections.IEnumerator Read()
+        {
+            WorldDocument record = null;
+            var read = Session.Documents.Read(WallRegistrations.World, r => record = r);
+            while (read.MoveNext()) yield return read.Current;
+            if (!_held) Use(record);
+        }
+
+        // Use these general rules now (the read, a live push from the Editor, a test: a push before the read ends wins); null = the framework's
+        public void Use(WorldDocument world)
+        {
+            World = world ?? new WorldDocument();
+            _held = true;
+        }
+
+        private bool _held;
 
         // A screen row, its rectangle asked each frame (null or no size: not on the screen); returns its removal
         public Action Add(WorldRow role, Func<ScreenRect?> rect)
@@ -72,7 +93,7 @@ namespace TileStories.Wall
                 ? new ScreenInsets(safe.xMin * f.PtPerPx, (Screen.height - safe.yMax) * f.PtPerPx, (Screen.width - safe.xMax) * f.PtPerPx, safe.yMin * f.PtPerPx)
                 : default;
             var bars = Rows(WorldRow.Bar);
-            return ScreenBandRule.Of(f.W, f.H, Margin, Gap, Rows(WorldRow.Top), bars.Count > 0 ? bars[0] : (ScreenRect?)null, Rows(WorldRow.Control), insets);
+            return ScreenBandRule.Of(f.W, f.H, WorldClassResolver.MarginOf(World), Gap, Rows(WorldRow.Top), bars.Count > 0 ? bars[0] : (ScreenRect?)null, Rows(WorldRow.Control), insets);
         }
 
         internal void Join(WallPanelView panel)

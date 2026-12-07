@@ -151,7 +151,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(TapFloatPlacement.Wall, OnTapRule.FloatPlacementOf(OnTapComposeRule.Resolve("plaque", null, new TapEnv(390))[OnTapComposeRule.Facing], false));
             Assert.AreEqual(TapFloatPlacement.Phone, OnTapRule.FloatPlacementOf("phone", false), "the Facing part Phone");
             Assert.AreEqual(TapFloatPlacement.Phone, OnTapRule.FloatPlacementOf("wall", true), "Floating panels always face the phone");
-            Assert.AreEqual(60f, new OnTapSettings().line_cm);
+            Assert.AreEqual(60, WorldClassResolver.Of(WorldClasses.Panel, new OnTapSettings().world).LineCm, "its line: the panel class's 60 cm (WP-46)");
         }
 
         [Test]

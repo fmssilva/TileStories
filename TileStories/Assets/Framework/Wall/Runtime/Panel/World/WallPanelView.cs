@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Data;
 using TileStories.Services;
 using EnhancedTouch = UnityEngine.InputSystem.EnhancedTouch;
 using InputTouchPhase = UnityEngine.InputSystem.TouchPhase;
@@ -11,7 +12,8 @@ namespace TileStories.Wall
     // The wall panel: any content put on the wall beside a place, sized, turned and placed by the world container's rules each frame.
     // The world container (plan WC "O contentor", WP-33..59; the Lab's wall-panel.js wpPlace / wpGestures / wpUnder; V9, V1f4): one
     // component for every panel on the wall (On tap's float, the card on the wall). The content keeps its own layout at its design size
-    // (390 px wide: the phone card's) and is scaled as a whole; the panel owns, from its client's class (WorldClassEntry):
+    // (390 px wide: the phone card's) and is scaled as a whole; the panel owns, from its client's class (WorldClassEntry, resolved each
+    // frame by WorldClassResolver: the client's cell (Cell, LineCell: live Editor edits show at once) > world.json > WorldClasses):
     //   - the anchor (the place's marker, which never hides) and one line to it (WorldLineView) toward the panel's centre, behind its edge,
     //     at most the class's line (cm);
     //   - the spot: WorldSpotRule's free side in the flat frame, kept while it fits, inside the one band (WorldLayer), a touch target of
@@ -55,8 +57,13 @@ namespace TileStories.Wall
         private bool _wasMoved;
         private ScreenFrame _frame;
 
-        public WorldClassEntry Class { get; set; }
-        public WorldClassEntry LineClass { get; set; } = WorldClasses.Of(WorldClasses.Line);
+        // The client's class key (a panel's: "panel") and its cells, asked each frame (null = all empty: the wall's rules, then the code's)
+        public string ClassKey { get; private set; }
+        public Func<WorldCell> Cell { get; set; }
+        public Func<WorldCell> LineCell { get; set; }
+        // This frame's classes: the panel's and its line's
+        public WorldClassEntry Class { get; private set; }
+        public WorldClassEntry LineClass { get; private set; }
         public WallPanelState State { get; } = new();
         public Vector2 DesignSize { get; private set; }
         public VisualElement Content { get; private set; }
@@ -83,11 +90,11 @@ namespace TileStories.Wall
         // Moved by the visitor (true) or back to its place (false): the Mini's Back to its place follows it
         public event Action<bool> MovedChanged;
 
-        // A panel beside the place `poiId` holding `content` drawn at `designSize` (px), of class `cls`; null without the place's marker or
-        // the world panel settings
-        public static WallPanelView Make(WallSession session, string poiId, WorldClassEntry cls, VisualElement content, Vector2 designSize)
+        // A panel beside the place `poiId` holding `content` drawn at `designSize` (px), of class `cls` (a WorldClasses key) with its
+        // client's cell; null without the place's marker, the world panel settings or a known class
+        public static WallPanelView Make(WallSession session, string poiId, string cls, Func<WorldCell> cell, VisualElement content, Vector2 designSize)
         {
-            if (session == null || content == null || cls == null) return null;
+            if (session == null || content == null || WorldClasses.Of(cls) == null) return null;
             var layer = WorldLayer.Of(session);
             var settings = layer.WorldSettings();
             MarkerView anchor = null;
@@ -103,7 +110,9 @@ namespace TileStories.Wall
             view._session = session;
             view._layer = layer;
             view._anchor = anchor;
-            view.Class = cls;
+            view.ClassKey = cls;
+            view.Cell = cell;
+            view.Resolve();
             view._doc = go.AddComponent<UIDocument>();
             view._doc.panelSettings = settings;
             view._doc.worldSpaceSizeMode = UIDocument.WorldSpaceSizeMode.Fixed;
@@ -196,11 +205,20 @@ namespace TileStories.Wall
         private void LateUpdate()
         {
             var cam = Camera.main;
-            if (cam == null || _anchor == null || Class == null) return;
+            if (cam == null || _anchor == null) return;
+            Resolve();
             _frame = ScreenFrame.Of(cam);
             var fr = new WallPanelFrame(cam, _session.MarkerSpawnRoot, _anchor.transform.position, _frame);
             if (Placed) Gestures();
             Place(fr);
+        }
+
+        // This frame's classes over the client's cells and the wall's general rules
+        private void Resolve()
+        {
+            var world = _layer != null ? _layer.World : null;
+            Class = WorldClassResolver.Of(ClassKey, Cell?.Invoke(), world);
+            LineClass = WorldClassResolver.Of(WorldClasses.Line, LineCell?.Invoke(), world);
         }
 
         // The visitor's fingers on the box: two pinch and move it, a second tap inside the double tap's time sends it home

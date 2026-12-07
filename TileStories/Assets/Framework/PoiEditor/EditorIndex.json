@@ -7726,7 +7726,7 @@
        "kind": "passive",
        "status": "decided",
        "part": "g:world",
-       "source": "WallPanelSizeRule",
+       "source": "WorldSizeRule",
        "help": "Text M on a 60 cm panel at 20 % of the screen reads down to ~11 px at about 1.1 m; farther, the visitor walks closer or pinches.",
        "block": "M3",
        "mark": "new (round V9L2)"
