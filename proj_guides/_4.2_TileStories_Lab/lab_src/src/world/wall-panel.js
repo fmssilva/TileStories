@@ -54,7 +54,7 @@ function wpNear(b,x,y){return{x:Math.max(b.x,Math.min(b.x+b.w,x)),y:Math.max(b.y
    own obstacles (the tour balloon: Azu's feet, round V7d3); o.hard: only the hard obstacles (the soft ones give way).
    For each side (right, left, above, below and the four corners; a look's Tag place keeps it above or below) and each slide along it (12 px steps, the middle first), the
    nearest offset whose box is clear of every obstacle and inside the band (its corners on the screen as the phone holds it); among the
-   sides' first fits, the one with the most free wall round it wins, a shorter line next, the side shown before kept while it fits. None
+   sides' first fits, the one with the most free wall round it wins, a shorter line next, the side shown before kept while it fits (o.hold: a client taking over the place's container holds it hard, D8). None
    within maxPx: null (the docked card) */
 var WP_SIDES=[["r",1,0],["l",-1,0],["t",0,-1],["b",0,1],["tr",1,-1],["tl",-1,-1],["br",1,1],["bl",-1,1]];
 function wpSpotSolve(p,w,h,o,maxPx,prev,extra){var g=camGeom(),pl=D.wall.plane,A={x:g.ox+p.pos.x/pl.w*g.dw,y:g.oy+p.pos.y/pl.h*g.dh},obs=wpObstacles(p).filter(function(r){return!(o.hard&&r.soft)}).concat(Array.isArray(extra)?extra:[]),xf=typeof extra==="function"?extra:null,band=worldBand(),ins=+o.inset||0,gap=parseFloat(themeVar("--ts-space-2"))||8,
@@ -73,7 +73,7 @@ function wpSpotSolve(p,w,h,o,maxPx,prev,extra){var g=camGeom(),pl=D.wall.plane,A
       var E=wpNear(b,A.x,A.y),len=Math.hypot(E.x-A.x,E.y-A.y);if(len>maxPx)continue;
       if(obs.some(function(r){return lbHit(b,r,gap)}))continue;if(xf&&xf(b,k).some(function(r){return lbHit(b,r,gap)}))continue;if(!inBand(b))continue;
       if(o.near){var dn=Math.hypot(b.x-o.near.x,b.y-o.near.y);if(dn<nd){nd=dn;fit={b:b,E:E,len:len,side:k}}}else fit={b:b,E:E,len:len,side:k}}
-    if(!fit)return;var sc=free(fit.b)-fit.len*0.25+(k===prev?40:0);if(!best||sc>best.sc)best=Object.assign(fit,{sc:sc})});
+    if(!fit)return;var sc=free(fit.b)-fit.len*0.25+(k===prev?(o.hold?400:40):0);if(!best||sc>best.sc)best=Object.assign(fit,{sc:sc})});
   return best?Object.assign(best,{A:A}):null}
 /* round WCL, the fit ladder over the one solver (WP-68; Unity WorldSpotRule): every obstacle; then the soft ones give way (the other
    places' markers and models, hidden under the panel by the ladder); then the panel shrinks, one scale in WP_FIT_STEP steps, down to its
@@ -89,7 +89,7 @@ function wpSpotFit(p,w,h,o,maxPx,prev,extra,floorW){var sp=wpSpotSolve(p,w,h,o,m
 /* st: the panel's state {place, side, dx, dy, zoom} (a content's: ui.cw); w, h the box at the panel's scale; c the client's key. Returns
    {b (screen px), A (the anchor on the screen), E (the line's end on the box), side, turn, seen, k (the fit's scale, WP-68)} or null */
 function wpPlace(st,w,h,c){c=c||"cardwall";var p=placeById(st.place);if(!p)return null;var gap=parseFloat(themeVar("--ts-space-6"))||32,fl=wpFloorPx(c),
-    sp=wpSpotFit(p,w,h,{gap:gap},wpReachPx(c),st.side,null,fl)||wpSpotFit(p,w,h,{gap:gap},1e4,st.side,null,fl),k=sp?sp.k:1;w*=k;h*=k;
+    sp=wpSpotFit(p,w,h,{gap:gap,hold:!!st.hold},wpReachPx(c),st.side,null,fl)||wpSpotFit(p,w,h,{gap:gap,hold:!!st.hold},1e4,st.side,null,fl),k=sp?sp.k:1;w*=k;h*=k;
   var A=worldToScreen(p.pos.x,p.pos.y),bd=worldBand(),b;
   if(sp){var q=camProject(sp.b.x+sp.b.w/2,sp.b.y+sp.b.h/2,0);b={x:q.x-w/2,y:q.y-h/2,w:w,h:h};st.side=sp.side}
   else b={x:A.x<ph.offsetWidth/2?A.x+gap:A.x-gap-w,y:A.y-h/2,w:w,h:h};
@@ -208,3 +208,8 @@ function wpSegHits(L,b,g){var x0=b.l-g,y0=b.t-g,x1=b.l+b.w+g,y1=b.t+b.h+g,dx=L.E
 on("world.labelChrome",function(v,e){if(!worldGivesWay("label","panel"))return v;var b=wpOpenBox();if(!b)return v;var g=6,L=wpOpenLine(),out=[{id:"panel",hard:true,box:{x:(b.l-g-e.g.ox)/e.sc,y:(b.t-g-e.g.oy)/e.sc,w:(b.w+2*g)/e.sc,h:(b.h+2*g)/e.sc}}];
   if(L){var n=Math.max(1,Math.ceil(Math.hypot(L.E.x-L.A.x,L.E.y-L.A.y)/16)),r=8;for(var i=1;i<n;i++){var x=L.A.x+(L.E.x-L.A.x)*i/n,y=L.A.y+(L.E.y-L.A.y)*i/n;out.push({id:"panel-line",hard:true,box:{x:(x-r-e.g.ox)/e.sc,y:(y-r-e.g.oy)/e.sc,w:2*r/e.sc,h:2*r/e.sc}})}}
   return v.concat(out)});
+/* D8 (round WC-L2): one panel per place. On tap opening where the tablet stands swaps the content in the same container (its side kept);
+   the tablet opening where On tap stands does the same; a panel opening on another place closes the open one (the ladder holds one open
+   panel, WP-48). Unity: WallPanelHost, one container per place */
+on("tap.opened",function(id){if(!ui.cw)return;var sd=ui.cw.place===id?ui.cw.side:null;cwOff();if(sd&&ui.tap){ui.tap.side=sd;ui.tap.hold=true;ui.tap.keep=null;tapPaint()}});
+on("cw.shown",function(id){if(!ui.tap)return;var sd=ui.tap.id===id?ui.tap.side:null;tapClose(true);if(sd&&ui.cw){ui.cw.side=sd;ui.cw.hold=true;renderPhone(false)}});

@@ -52,13 +52,38 @@ componentDef("pointer",{name:"Pointer",family:"nav",cls:"ts-pointer",home:{node:
   options:[],
   props:[["look","chip with the name / dot / arrow"],["angle","the arrow's turn (degrees, toward the place)"],["side","left / right / middle: the arrow on the edge's side"],["colour","its category's dot"],["kind","its place's kind, 0-4: Playful tints the tag with that role colour (no dot)"],["name","the place's name"],["far","how far: a distance (the target) or degrees to turn"],["target","the one target (the route's next, the search's pick): ringed in the accent"]],
   // p: {look, angle, side ("l" | "r" | ""), colour (css), name, far, deg, target, label (its screen-reader words), attrs, hook}
-  html:function(p){var lk=p.look||"chip",arrow='<span class="ts-pointer__arrow mn-chev" style="transform:rotate('+(+p.angle||0).toFixed(0)+'deg)">'+uiIcon("chev")+'</span>',
+  html:function(p){var lk=p.look||"chip",arrow='<span class="ts-pointer__arrow mn-chev">'+edgeChevron(+p.angle||0)+'</span>',
       dot='<i class="ts-pointer__dot mn-cd" style="background:'+p.colour+'"></i>',r=p.side==="r";
     return'<button type="button" class="'+compCls("pointer",["look-"+lk,p.side?"at-"+p.side:"",p.target?"target":"",p.kind!=null?"kind-"+p.kind:""],p)+'"'+(p.attrs||"")+' aria-label="'+esc(p.label||p.name||"")+'">'+
       (lk==="dot"?dot:lk==="arrow"?arrow:(r?"":arrow)+dot+'<span class="ts-pointer__name mn-pn">'+esc(p.name)+'</span>'+(p.far?'<small class="ts-pointer__far mn-far">'+esc(p.far)+'</small>':p.deg?'<small class="ts-pointer__deg">'+esc(p.deg)+'</small>':"")+(r?arrow:""))+'</button>'},
   kit:function(){var P=function(p,n){return kitState(compHtml("pointer",Object.assign({colour:"var(--ts-family-stories)",name:L(KIT_NAV.place),angle:180},p)),n)};
     return kitRow("Chip, dot, arrow",'<div class="ts-kit__pic" style="background-image:url('+mediaSrc("media:paco_gallery_1")+')">'+P({},L(KIT_NAV.chip))+P({look:"dot"},L(KIT_NAV.dot))+P({look:"arrow"},L(KIT_NAV.arrow))+'</div>')+
       kitRow("The target, with its distance; how far to turn",'<div class="ts-kit__pic" style="background-image:url('+mediaSrc("media:paco_gallery_1")+')">'+P({target:true,far:L(KIT_NAV.far),side:"r",angle:0},L(KIT_NAV.target))+P({deg:"40°",side:"l"},L(KIT_NAV.turn))+'</div>')}});
+/* ----- Edge indicator (round WC-L2; AT-41/42/43, D3: one piece for the open panel's guide, the tour's Bead and the pointers): where a
+   place's line leaves the screen, a 26 pt chevron, gold with a dark outline on a dark plate (3:1 and more whatever the wall behind),
+   pointing out, and the edge's gold glow there (its peak at the point, a mid light along the edge: --ts-glow-edge-peak / -mid per look x
+   mode). Its stages (world/edge-guide.js): Edge the chevron soft (half light), blinking; Squeeze the chevron blinking and the glow lit
+   (Premium fixed, Playful blinking with it); Burst the small panel at that edge (photo clipped round, the name never clipped: the pill
+   grows, a gold ring --ts-glow-ring-*), the chevron blinking (1.2 s) between the screen's edge and the photo, the glow fixed. The
+   chevron alone is the pointers' and the tour Bead's arrow (edgeChevron). Unity: EdgeIndicatorView (Services/Runtime/Ui/Components/
+   Edge/): the glow painted bands (generateVisualContent), the chevron a vector, the blink a UiMotion loop on its opacity ----- */
+var EDGE_CHEV='<path d="M9 5l7 7-7 7"/>';
+/* the chevron (pointing right at 0 degrees, turned by deg), on its plate */
+function edgeChevron(deg,hook){return'<span class="ts-edge__chev'+(hook?" "+hook:"")+'" aria-hidden="true"><svg viewBox="0 0 24 24" style="transform:rotate('+(+deg||0).toFixed(0)+'deg)"><circle class="ts-edge__plate" cx="12" cy="12" r="11"/><circle class="ts-edge__plate ts-edge__plate--2" cx="12" cy="12" r="10.4"/><g class="ts-edge__out">'+EDGE_CHEV+'</g><g class="ts-edge__in">'+EDGE_CHEV+'</g></svg></span>'}
+var KIT_EDGE={edge:T("Edge: under 2 m","Borda: menos de 2 m"),squeeze:T("Squeeze: 2 to 4 m","Espremer: 2 a 4 m"),burst:T("Burst: 4 m, the small panel","Rebentar: 4 m, o painel pequeno")};
+componentDef("edge",{name:"Edge indicator",family:"nav",cls:"ts-edge",home:{node:"1.2.11",fo:"ap:world",label:"Guiding to the place"},
+  unity:"EdgeIndicatorView (Services/Runtime/Ui/Components/Edge/): the chevron, the edge glow and the small panel; its owner sets the stage, side and point each frame (EdgeGuideRule)",
+  options:[],
+  props:[["stage","edge / squeeze / burst (world/edge-guide.js)"],["side","l / r / t / b: the edge the line leaves by"],["cx, cy","the chevron's middle (px)"],["name","the place's name (burst)"],["photo","its picture's style (burst)"],["label","the small panel's screen-reader words"]],
+  // p: {stage, side, cx, cy, name, photo, label, attrs, hook}
+  html:function(p){var s=p.side||"l",st=p.stage||"edge",hz=s==="l"||s==="r",cx=+p.cx||0,cy=+p.cy||0,
+      glow='<span class="ts-edge__glow ts-edge__glow--'+s+'" style="'+(hz?"top:"+(cy-170).toFixed(0):"left:"+(cx-170).toFixed(0))+'px"></span>',
+      chev='<span class="ts-edge__at" style="left:'+cx.toFixed(0)+'px;top:'+cy.toFixed(0)+'px">'+edgeChevron(edgeChevronDeg(s))+'</span>',small="";
+    if(st==="burst"&&p.name){var gap=EDGE_RULE.chevron_pt+14,pos=s==="l"?"left:"+gap+"px;top:"+cy.toFixed(0)+"px":s==="r"?"right:"+gap+"px;top:"+cy.toFixed(0)+"px":"left:"+cx.toFixed(0)+"px;top:"+(s==="t"?cy+EDGE_RULE.chevron_pt/2+6:cy-EDGE_RULE.chevron_pt/2-6).toFixed(0)+"px";
+      small='<button type="button" class="ts-edge__small ts-mat-glass ts-mat-glass--edge ts-edge__small--'+s+'" style="'+pos+'"'+(p.attrs||"")+' aria-label="'+esc(p.label||p.name)+'"><span class="ts-edge__photo" style="'+(p.photo||"")+'"></span><b class="ts-edge__name">'+esc(p.name)+'</b></button>'}
+    return'<div class="'+compCls("edge",["stage-"+st,"at-"+s],p)+'">'+(st==="edge"?"":glow)+small+chev+'</div>'},
+  kit:function(){var pic=function(st){return'<div class="ts-kit__pic ts-edge-kit" style="background-image:url('+mediaSrc("media:paco_gallery_1")+')">'+compHtml("edge",{stage:st,side:"l",cx:16,cy:90,name:st==="burst"?L(KIT_NAV.place):"",photo:"background:var(--ts-wall-mark)"})+'</div>'};
+    return kitRow(L(KIT_EDGE.edge),pic("edge"))+kitRow(L(KIT_EDGE.squeeze),pic("squeeze"))+kitRow(L(KIT_EDGE.burst),pic("burst"))}});
 var KIT_SUB={guide:T("Guide","Guia"),about:T("About","Sobre"),media:T("Media","Média"),save:T("Save","Guardar"),then:T("Then & now","Antes e agora"),gallery:T("Gallery","Galeria"),m3d:T("3D","3D"),pano:T("360","360")};
 componentDef("subRow",{name:"Sub-row",family:"nav",cls:"ts-subrow",unity:"SubRowView (new): a row of buttons whose open one shows its second row under it, the short and long lines drawn by TsRoughFrame",
   options:[{key:"layout",label:"Layout",values:["row","radial"],labels:["Row","Radial"],def:"row",help:"Where the second row stands: under the row on one line, scrolling sideways with a mist at its far edge when it does not fit (the default), or Radial: on an arc beside the open button (a bunch of round buttons)."},{key:"lines",label:"Lines",values:["both","long"],labels:["Short + long","Long only"],def:"both",help:"How the open button joins its second row (V2b2 B): a short line under the open button and a long line across the row (the default), or the long line alone. The open button and its row are raised above the rest; the other buttons stay tappable."}],

@@ -94,7 +94,7 @@ function tapLineLayer(fxc){var el=ui.tap&&ui.tap.lineAt!=null?performance.now()-
     l=wpLineLayer("tap",fxc.replace(" tapc--enter","")+(on?" wp-lines--enter":""));l.style.setProperty("--wl-el",(on?Math.round(el):0)+"ms");return l}
 /* the body's centre (the bunch's core, else the body, else the float) on a box b at scale s: where the line ends (OT-59) */
 function tapBodyCentre(f,b,s){var e=f.querySelector(".tcp-bunch__core")||f.querySelector(".tcp-body"),c=e&&tcpIn(f,e);return c?{x:b.x+(c.x+c.w/2)*s,y:b.y+(c.y+c.h/2)*s}:{x:b.x+b.w/2,y:b.y+b.h/2}}
-function tapClose(now){var was=ui.tap;ui.tap=null;WORLD.focus=null;var l=ph.querySelector(".tapc:not(.tapdet):not(.tapc--gone)");if(l)tapExit(l,now);else wpLineClear("tap");worldKick();if(was)emit("tap.closed",was.id)}
+function tapClose(now){var was=ui.tap;ui.tap=null;edgeGuideClear("tap");WORLD.focus=null;var l=ph.querySelector(".tapc:not(.tapdet):not(.tapc--gone)");if(l)tapExit(l,now);else wpLineClear("tap");worldKick();if(was)emit("tap.closed",was.id)}
 function tapExit(l,now){var ms=now||motionNow().reduce?0:motionMs("exit");tapGone();if(!ms||!l.querySelector(".tap-float")){l.remove();wpLineClear("tap");return}wpLineClear("tap",ms);
   l.classList.remove("tapc--enter");l.classList.add("tapc--gone");ph.classList.add("tap-leaving");setTimeout(function(){l.remove();if(!ph.querySelector(".tapc--gone"))ph.classList.remove("tap-leaving")},ms+30)}
 /* round V2: while a float recedes the phone carries tap-leaving: the off-screen pointers wait for it, then fade in (Unity: PointerView
@@ -246,7 +246,9 @@ function tapPaint(){var old=ph.querySelector(".tapc:not(.tapdet):not(.tapc--gone
     var Cs=tapBodyCentre(f,bs,s);tapLineLayer(fxc).innerHTML=wpLineSvg(sw,Cs,plan,s,null,null,wpLineHoles(p));if(plan.line!=="none")tcpTiesDraw(f,tcpLinePts(sw,Cs,plan,s),bs,s,plan);
     if(arc){var ar2=tcpArc(p,plan,btns,sw,band,1,{x:0,y:0});d.insertAdjacentHTML("beforeend",'<div class="tcp-arc">'+ar2.html+'</div>');ui.tap.arc={box:ar2.box,down:ar2.down}}
     ui.tap.spot.wall=false;ui.tap.spot.x=bs.x;ui.tap.spot.y=bs.y}
-  tcpIdleApply(f,plan)}
+  tcpIdleApply(f,plan);
+  /* round WC-L2: its place off the screen, guided at the edge (world/edge-guide.js: pressed, squeezed, the small panel) */
+  edgeGuideApply("tap",ui.tap.id,f)}
 /* round L3b (the developer's review: turning the phone never changes the body): the float's spot, kept. It is solved on opening and when
    its size or the zoom changes; as the phone turns or pans it keeps its place beside the marker (the offset on the wall), and when the pose
    pushes it out of the screen's band it takes a free spot on its own side (the solver kept to that side), else slides back inside
@@ -262,7 +264,7 @@ function tapSpotKeep(p,w,h,o,extra){var g=camGeom(),pl=D.wall.plane,A={x:g.ox+p.
   if(K&&K.key!==key&&K.md!==md&&K.an){var cb={x:A.x+K.dx+K.an.x-an.x,y:A.y+K.dy+K.an.y-an.y,w:w,h:h},cc=wpClampBand(cb);
     if(cc.wall&&!wpObstacles(p).concat(extra||[]).some(function(r){return lbHit(cc.b,r,0)})){K.dx=cb.x-A.x;K.dy=cb.y-A.y;K.key=key}}
   if(K){K.an=an;K.md=md}
-  if(!K||K.key!==key){var sv=wpSpotSolve(p,w,h,Object.assign({},o,{inset:TAP_TURN_ROOM}),wpReachPx("ontap"),ui.tap.side,extra)||wpSpotSolve(p,w,h,o,wpReachPx("ontap"),ui.tap.side,extra),gap=parseFloat(themeVar("--ts-space-2"))||8,b0=sv?sv.b:o.place==="below"?{x:A.x-w/2,y:Math.max(A.y+gap*3,bd.y1-h)}:{x:A.x-w/2,y:Math.min(A.y-gap*3-h,bd.y0)};
+  if(!K||K.key!==key){var sv=wpSpotSolve(p,w,h,Object.assign({},o,{inset:TAP_TURN_ROOM,hold:!!ui.tap.hold}),wpReachPx("ontap"),ui.tap.side,extra)||wpSpotSolve(p,w,h,Object.assign({},o,{hold:!!ui.tap.hold}),wpReachPx("ontap"),ui.tap.side,extra),gap=parseFloat(themeVar("--ts-space-2"))||8,b0=sv?sv.b:o.place==="below"?{x:A.x-w/2,y:Math.max(A.y+gap*3,bd.y1-h)}:{x:A.x-w/2,y:Math.min(A.y-gap*3-h,bd.y0)};
     /* no free spot: as far above its marker as the screen lets it (below when the look asks), then slid into the screen: it covers as
        little of its place as it can */
     K=ui.tap.keep={key:key,dx:b0.x-A.x,dy:b0.y-A.y,side:sv?sv.side:o.place==="below"?"b":"t",an:an,md:md}}

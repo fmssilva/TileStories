@@ -17,7 +17,7 @@ function cwCan(){return ui.view==="main"&&LAB.wall==="lisbon"&&!!wtPlaceOfCard()
 /* the tablet's page height in the card's design px (390 wide: the V1f4 mockup's page); the card scrolls inside it */
 var CW_DESIGN_H=560;
 function cwShow(){var p=wtPlaceOfCard();if(!p)return false;ui.cw={place:p.id,point:ui.m&&ui.m.poi||"painting",side:null,dx:0,dy:0,zoom:1,scroll:0};sheetTo("closed");feedback("open");renderPhone(false);emit("cw.shown",p.id);return true}
-function cwOff(){if(!ui.cw)return;ui.cw=null;var o=ph.querySelector(".cwall");if(o)o.remove();wpLineClear("cw")}
+function cwOff(){if(!ui.cw)return;ui.cw=null;edgeGuideClear("cw");var o=ph.querySelector(".cwall");if(o)o.remove();wpLineClear("cw")}
 /* the panel: the line to its place, the frame (the skin) and the card at its design size */
 function cwHtml(){return'<div class="cwall" role="region" aria-label="'+esc(L(D.poi.hero.title))+'">'+
   '<div class="wpanel cw-tab ts-mat-frame" data-wp="card"><div class="cw-clip ts-mat-frame__clip"><div class="cw-card" style="width:'+WP_DESIGN_W+'px;height:'+CW_DESIGN_H+'px">'+cwCardHtml()+'</div></div></div></div>'}
@@ -28,14 +28,16 @@ function cwCardHtml(){CW_DRAWING=true;try{return cardScreen()}finally{CW_DRAWING
    left); the solver and the band take the panel with it (round WC-L2: the tape never touches the search's row) */
 function cwOutset(tab){return tab&&tab.closest(".ts-touch-tape")?parseFloat(themeVar("--ts-space-5"))||24:0}
 function cwPlace(el){if(!el||!ui.cw)return;var tab=el.querySelector(".wpanel"),card=el.querySelector(".cw-card"),k=wpScale("cardwall",CW_DESIGN_H),o=cwOutset(tab),r=wpPlace(ui.cw,WP_DESIGN_W*k+o,CW_DESIGN_H*k+o,"cardwall");
-  if(!r){tab.classList.add("wp--under");wpLineClear("cw");return}ui.cw.at=r;var b={x:r.b.x+o,y:r.b.y+o,w:r.b.w-o,h:r.b.h-o},z=b.w/WP_DESIGN_W;
+  if(!r){tab.classList.add("wp--under");wpLineClear("cw");edgeGuideClear("cw");return}ui.cw.at=r;var b={x:r.b.x+o,y:r.b.y+o,w:r.b.w-o,h:r.b.h-o},z=b.w/WP_DESIGN_W;
   tab.style.left=b.x.toFixed(1)+"px";tab.style.top=b.y.toFixed(1)+"px";tab.style.width=b.w.toFixed(1)+"px";tab.style.height=b.h.toFixed(1)+"px";
   /* the card fills the frame's inside exactly (the skin's edge round it): its 390 px scaled to the clip, its page as tall as the clip */
   var clip=el.querySelector(".cw-clip");z=(clip.offsetWidth||b.w)/WP_DESIGN_W;card.style.height=((clip.offsetHeight||b.h)/z).toFixed(1)+"px";card.style.transform="scale("+z.toFixed(4)+")";ui.cw.z=z;
   /* the turn: the panel turns toward the phone up to its cap; the rest of the angle is seen (the Lab's stand-in: the browser's 3D) */
   tab.style.transform=Math.abs(r.seen)>0.2?"perspective("+camFocal().toFixed(0)+"px) rotateY("+(-r.seen).toFixed(2)+"deg)":"";
   var under=wpUnder(b,"cardwall");tab.classList.toggle("wp--under",under);
-  wpLineLayer("cw").innerHTML=under?"":wpLineSvg(r.A,{x:b.x+b.w/2,y:b.y+b.h/2},CW_LINE,1,null,wpLineWidth(),wpLineHoles(placeById(ui.cw.place)))}
+  wpLineLayer("cw").innerHTML=under?"":wpLineSvg(r.A,{x:b.x+b.w/2,y:b.y+b.h/2},CW_LINE,1,null,wpLineWidth(),wpLineHoles(placeById(ui.cw.place)));
+  /* round WC-L2 (D5): the tablet guided at the edge as On tap is (world/edge-guide.js) */
+  edgeGuideApply("cw",ui.cw.place,tab)}
 /* the tablet's line: straight, its place's centre to its own (the one line's plan) */
 var CW_LINE={line:"straight"};
 function cwPaint(){var o=ph.querySelector(".cwall");if(o)o.remove();if(!cwOn()){wpLineClear("cw");return}var d=document.createElement("div");d.innerHTML=cwHtml();var el=d.firstChild,w=document.getElementById("world");

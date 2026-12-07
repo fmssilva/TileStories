@@ -711,8 +711,13 @@ What each test file in this folder checks, by the modules it covers. How to run 
   block's top where it is over it; Calm lower and still clear; Reduce Motion a fade with no arc; [editor] 7.1 › Gestures' three placement
   records with their ▶ and Unity keys, Lean on the edge's ▶ (a real click) taking Azu to its case, the sit's passive mark on a block whose
   edge has words (the gallery's step).
-  `tests/test12o.js` (Node only, under a second): the tour on the wall's pure rules run as the page runs them (`world/balloon-leash.js`,
-  `world/look-away.js`, `world/tour-stage.js`): [leash] the leash from the standing spot's angle and back, the dead zone, the anchor at
+  `tests/test16m.js` (Node only, under a second; round WC-L2): Guiding to the place's pure rule (`world/edge-guide.js`): [stage] In view ·
+  Edge < 2 m · Squeeze 2-4 m · Burst ≥ 4 m (behind the phone too), another pair moves the steps; [edges] the first crossing, four edges
+  and the corners; [look] Away/Lost burst, Lowered rests; [lights] the squeeze 1 -> 0.7, the blink, the chevron and glow lights. MUTATE.
+  `tests/wcl2_prints.js` (Playwright, ~2 min): the WC-L2 prints (design_review/wcl2/) with their measured claims, the small panel's tap
+  (WP-71), D8.
+  `tests/test12o.js` (Node only, under a second): the tour on the wall's pure rules run as the page runs them (`world/edge-guide.js`: the leash and
+  the look-away, folded there in WC-L2; `world/tour-stage.js`): [leash] the leash from the standing spot's angle and back, the dead zone, the anchor at
   home in it and clamped to the leash out of it; [spring] critically damped (never past its target, within 2 % at 0.35 s, one long frame
   the same: the closed form), Fun's one soft overshoot, the string's sag and thinning; [look] the five states, the grace, the Lowered
   hold, the return only in the dead zone, which steps wait; [stage] the step's Where, its kind's, the balloon, the missing part one stage

@@ -1,5 +1,5 @@
 // test12o (Node only, no browser): node tests/test12o.js -> PASS/FAIL per check. Round P9.0 (call 106): the world tour's pure rules,
-// run as the page runs them (vm): src/world/balloon-leash.js (BalloonLeashRule), src/world/look-away.js (LookAwayRule) and
+// run as the page runs them (vm): src/world/edge-guide.js (BalloonLeashRule, LookAwayRule; round WC-L2 folded them there) and
 // src/world/tour-stage.js (TourStageResolver).
 // [leash]   the leash from the standing spot's angle (2.6 m at 25 degrees -> 1.2 m, and back 25 degrees); the dead zone is the middle
 //           share each way; in the dead zone the anchor rests at home; out of it, it goes toward the look but never past the leash
@@ -20,7 +20,7 @@ const LAB = path.join(__dirname, '..');
 let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
 const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? ['leash', 'spring', 'look', 'stage'] : process.env.MUTATE.split(',')) : [];
 const cx = { Math, Infinity }; vm.createContext(cx);
-['world/balloon-leash.js', 'world/look-away.js', 'world/tour-stage.js'].forEach(f => vm.runInContext(fs.readFileSync(path.join(LAB, 'src', f), 'utf8'), cx));
+['world/edge-guide.js', 'world/tour-stage.js'].forEach(f => vm.runInContext(fs.readFileSync(path.join(LAB, 'src', f), 'utf8'), cx));
 const run = s => vm.runInContext(s, cx);
 if (MUT.includes('leash')) { run('leashTarget=function(home,place,look,leash,dead){return dead?{x:home.x,y:home.y}:{x:look.x,y:look.y,reach:1,past:false}}'); console.log('MUTATION: the leash clamp ignored'); }
 if (MUT.includes('spring')) { run('var _sa=springAxis;springAxis=function(x,v,to,dt,s,z){return _sa(x,v,to,dt,s,0.4)}'); console.log('MUTATION: the spring underdamped for everyone'); }

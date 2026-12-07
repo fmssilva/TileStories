@@ -78,6 +78,9 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] WP-68 · Sem espaço livre: (1) todos os obstáculos, (2) os moles cedem pela escada, (3) o painel encolhe em passos de 4 % até ao piso, (4) nunca sobre o próprio lugar → guiar na borda · Arq. 07 dez · WCL · world/wall-panel.js wpSpotFit
 - [ ] WP-69 · Adaptador de conteúdo: o contentor dá caixa, escala e virar; o cliente enche com um documento de UI ou um objeto 3D (classe «3D object», nó 5.2 › In the world) · rec. (plano D2) · plano WC · Wall/Runtime/Panel/World/IWallPanelContent.cs
 - [ ] WP-70 · Classe «3D object» fora da escada (como linhas e remendos: nunca cede) até o domínio da média 3D decidir; «Bursts at» tem de ser maior que «Squeezed from», senão aviso na linha e valem os 2 m / 4 m do código · rec. (WC-L1) · world/world.js worldGuide, WORLD_LADDER
+- [ ] WP-71 · Painel pequeno (rebentar, ≥ 4 m): um toque abre o cartão do sítio a meio (Half); o painel aberto fecha (nunca voo da câmara de volta nem desligar o guiar) · rec. (WC-L2) · world/edge-guide.js edgeOpenCard
+- [ ] WP-72 · Guiar na borda: o painel (On tap e tablet, D5) desliza para a borda por onde a linha sai e encosta-se a ela, a 38 pt do ecrã (a sala do chevron), nos primeiros 0,5 m fora do ecrã; depois espreme-se (AT-34) · rec. (WC-L2b) · world/edge-guide.js edgePress
+- [ ] WP-73 · Um painel por lugar (D8): quando o On tap e o tablet trocam de conteúdo no mesmo lugar, o contentor mantém o lado com força (o solver só o larga se já não couber) · rec. (WC-L2b) · world/wall-panel.js wpSpotSolve (o.hold), cwShow/tapOpen
 
 ## Rejeitado / substituído
 ### Tablet (o cartão na parede)
