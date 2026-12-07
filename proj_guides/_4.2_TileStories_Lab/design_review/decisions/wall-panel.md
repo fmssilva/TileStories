@@ -67,6 +67,9 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] WP-57 · Confirmar que o world container está bem feito no Lab, para todos os componentes do mundo o usarem (Lab e Unity) · Dev 07 dez · DEC:423 · world/wall-panel.js
 - [ ] WP-58 · Ficam fora do contentor (não são painéis): etiquetas de factos do palco e balão preso do Azu; para a ronda do Azu · rec. · V2c §0 · world/world-stage.js, world/balloon-leash.js
 - [ ] WP-59 · Linha: sem anel no marcador e sem rota à volta do modelo; vai ao centro e passa atrás (→ OT-59, AT-23) · Dev 07 dez · world/wall-panel.js wpLineSvg
+- [ ] WP-60 · Casa dos dados do contentor (fixa WP-56): `world.json` do muro (WorldDocument, família «world»), um ficheiro por muro; sem ficheiro = os valores do código (WorldClasses); `WallConfigData.world_classes` não nasce · Main 07 dez (plano WC aprovado) · WC W4 · Wall/Runtime/Records/WorldRecords.cs
+- [ ] WP-61 · Azu com um painel aberto (responde a WP-C7): cede para a borda livre (lado oposto ao tablet, acima do Mini), nunca sobre o tablet nem a linha; estados com peças da tab App: a falar = onda da cápsula ao lado dele, a ouvir (Ask) = anel do acento a pulsar + micro, parado = nada; sem balão do Azu enquanto o tablet mostra o bloco contado · rec. · WP1 · world/guide-button.js azHomePlace
+- [ ] WP-62 · Ecrã → parede: o tablet nasce do botão tocado (Parede no cabeçalho, CA-01, ou «pôr na parede» no Mini, WP-29), voa a crescer até ao lugar e a linha desenha-se do marcador no fim; ⌄/Ecrã fazem o caminho inverso até ao botão (novo face a WP-30, que só cobre a entrada do Mini); Premium Rise, Playful Bounce from its anchor, Reduzir = fade · rec. · WP1 · world/card-wall.js cwShow/cwOff
 
 ## Rejeitado / substituído
 ### Tablet (o cartão na parede)
@@ -99,10 +102,10 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] WP-C2 · Chave dos dados: `D.card.onWall.world` (Lab) vs `onTheWall.world` (Unity) · rec.: alinhar o Lab ao Unity na ronda de dados · V9L2 · —
 
 ### Mini (folha minimizada; é também a faixa de controlos do tablet)
-- [ ] WP-C3 · Foto com a cápsula: V1f4 ✅ «X · foto e nome» em todos os estados vs build V7f2 «sem foto enquanto a cápsula ou Back to its place aparecem» (o nome lia «The…») · rec.: confirmar com ele; até lá o build (nome ganha espaço); a página V1f4 é que tem o ✅ · V1f4, mini-player.js · —
-- [ ] WP-C4 · Caixa da imagem diz «Azu is showing …» vs WP-19 «sem Azu is telling…» · rec.: a caixa mostra só o título do bloco (o Azu já se vê na cápsula) · V2c print c_mini_image · —
-- [ ] WP-C5 · Ícone «pôr na parede» e ícones Ecrã/Parede mais claros (Dev V1, V1f4) · por responder · V1, V1f4 (casa: card.md) · —
+- [ ] WP-C3 · Foto com a cápsula: V1f4 ✅ «X · foto e nome» em todos os estados vs build V7f2 «sem foto enquanto a cápsula ou Back to its place aparecem» (o nome lia «The…») · rec.: confirmar com ele; até lá o build (nome ganha espaço); a página V1f4 é que tem o ✅ · V1f4, mini-player.js · — · WP1 rec.: sem foto só enquanto a cápsula ou «Back to its place» aparecem (o nome lê-se inteiro); prints wp1/minig vs miniphoto
+- [ ] WP-C4 · Caixa da imagem diz «Azu is showing …» vs WP-19 «sem Azu is telling…» · rec.: a caixa mostra só o título do bloco (o Azu já se vê na cápsula) · V2c print c_mini_image · — · WP1 rec. confirmada: só o título do bloco (print wp1/miniimg)
+- [ ] WP-C5 · Ícone «pôr na parede» e ícones Ecrã/Parede mais claros (Dev V1, V1f4) · por responder · V1, V1f4 (casa: card.md) · — · WP1 rec.: ícone novo da tab App (1.2.3) «on the wall» = cartão a descer para a grelha de azulejos (A); B pionés
 
 ### World container (regras partilhadas pelo tablet e pelo On tap)
 - [ ] WP-C6 · Escala única com piso 44 pt (WP-42) foi pergunta na V7f2 · por confirmar · V7f2 · —
-- [ ] WP-C7 · Escada «Painel aberto › Azu» (WP-48) vs prints V2c: o Azu flutuante fica por cima do tablet e do cartão acostado · rec.: o Azu cede (encosta à borda livre) enquanto um painel está aberto · V2c c_wall_*, t_docked · —
+- [ ] WP-C7 · Escada «Painel aberto › Azu» (WP-48) vs prints V2c: o Azu flutuante fica por cima do tablet e do cartão acostado · rec.: o Azu cede (encosta à borda livre) enquanto um painel está aberto · V2c c_wall_*, t_docked · — · WP1 → WP-61
