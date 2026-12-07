@@ -94,7 +94,7 @@ namespace TileStories.Services
             for (int i = 0; i < _cells.Count; i++)
             {
                 _cells[i].EnableInClassList(Block + "__cell--open", i == _open);
-                _buttons[i].EnableInClassList(TsButton.Block + "--open", i == _open);
+                _buttons[i].Selected = i == _open;
             }
             Tab.RemoveFromHierarchy();
             if (_open >= 0) _cells[_open].Add(Tab);

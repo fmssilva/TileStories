@@ -1,0 +1,157 @@
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace TileStories.Services
+{
+    // The gold light round a lit part: a crisp ring and a soft halo (Premium), a thin rim, two gold glows and three sparks (Playful).
+    // The App tab's CTA light (AT-25, AT-43; the OT5 board, design_review/ot5/src/inject4.js .ot3-cta / .ot3-sp, inject8.js X.halo /
+    // X.drop): the wall's gold (--ts-wall-mark) round the part's own shape, a disc or a pill, painted only OUTSIDE it (even-odd bands),
+    // so it may sit inside the part it lights; its strengths are GlowRule's for the look it sits under (glass or not, light or dark).
+    // One owner: buttons, icon buttons and the navigation bar's lit item. Fills its parent; never takes a tap.
+    [UxmlElement]
+    public partial class TsHalo : VisualElement
+    {
+        public const string Block = "ts-halo";
+        public const string Disc = "disc", Pill = "pill";
+        // The bands a soft glow is drawn in (a smooth fall-off at a few fills)
+        private const int Bands = 7;
+        // Playful's rim: a drop-shadow of 1.5 px blur round the part (the board's drop-shadow(0 0 1.5px rim))
+        private const float RimPx = 1.5f;
+        private const float SparkEdgeAlpha = 0.55f;
+
+        private string _shape = Disc;
+
+        public TsHalo()
+        {
+            name = "halo";
+            AddToClassList(Block);
+            pickingMode = PickingMode.Ignore;
+            generateVisualContent += Paint;
+            RegisterCallback<AttachToPanelEvent>(_ => MarkDirtyRepaint());
+            RegisterCallback<GeometryChangedEvent>(_ => MarkDirtyRepaint());
+        }
+
+        // The shape it lights: a disc (an ellipse in its box) or a pill
+        [UxmlAttribute] public string Shape { get => _shape; set { _shape = value == Pill ? Pill : Disc; MarkDirtyRepaint(); } }
+
+        // What the last paint used (read by the tests): the gold, the look's glows, whether it drew sparks
+        public Color Gold { get; private set; }
+        public GlowRule.GlowLook Look { get; private set; }
+        public bool Glass { get; private set; }
+        public bool Dark { get; private set; }
+        // Playful's rim (white in light: --ts-shine; cream in dark: the mode's light ink) and the sparks' edge (--ts-outline)
+        private Color _rim, _edge;
+        public int Paints { get; private set; }
+
+        // The look the halo sits under: glass = the style draws glass, dark = the mode's ink is light
+        public bool Resolve()
+        {
+            if (!ThemeController.TryResolverFor(this, out var theme)) return false;
+            Gold = theme.TryColour("--ts-wall-mark", out var g) ? g : Gold;
+            Glass = theme.TryNumber(GlassRule.Opacity, out _);
+            Dark = theme.TryColour("--ts-ink", out var ink) && ButtonStateRule.Luminance(ink) > 0.5f;
+            Look = GlowRule.Of(Glass, Dark);
+            _rim = Dark ? (theme.TryColour("--ts-ink", out var cream) ? cream : Gold) : (theme.TryColour("--ts-shine", out var shine) ? shine : Gold);
+            _edge = theme.TryColour("--ts-outline", out var outline) ? outline : Gold;
+            return true;
+        }
+
+        private void Paint(MeshGenerationContext mgc)
+        {
+            var r = contentRect;
+            if (r.width <= 1f || r.height <= 1f || !Resolve()) return;
+            var p = mgc.painter2D;
+            var g = Look;
+            if (g.Rim)
+            {
+                // - a drop-shadow's blur radius reaches about twice as far, fading
+                Glow(p, r, 0f, g.Drop2 * 2f, g.Drop2A);
+                Glow(p, r, 0f, g.Drop1 * 2f, g.Drop1A);
+                Band(p, r, 0f, RimPx, WithAlpha(_rim, g.RimA));
+                Sparks(p, r);
+            }
+            else
+            {
+                Glow(p, r, g.HaloSpread, g.HaloBlur, g.HaloA);
+                if (g.HaloSpread > 0f) Band(p, r, 0f, g.HaloSpread, WithAlpha(Gold, g.HaloA));
+                Band(p, r, 0f, g.RingW, WithAlpha(Gold, g.RingA));
+            }
+            Paints++;
+        }
+
+        // A soft glow from `from` px out over `blur` px, its alpha falling smoothly to nothing
+        private void Glow(Painter2D p, Rect r, float from, float blur, float alpha)
+        {
+            if (blur <= 0f || alpha <= 0f) return;
+            for (int i = 0; i < Bands; i++)
+            {
+                float t0 = (float)i / Bands, t1 = (float)(i + 1) / Bands, fall = 1f - (t0 + t1) * 0.5f;
+                Band(p, r, from + blur * t0, from + blur * t1, WithAlpha(Gold, alpha * fall * fall));
+            }
+        }
+
+        // The band between the shape grown by `inner` and by `outer` (px), filled even-odd: never over the shape itself
+        private void Band(Painter2D p, Rect r, float inner, float outer, Color c)
+        {
+            if (outer <= inner || c.a <= 0f) return;
+            p.BeginPath();
+            Outline(p, r, outer);
+            Outline(p, r, inner);
+            p.fillColor = c;
+            p.Fill(FillRule.OddEven);
+        }
+
+        private void Outline(Painter2D p, Rect r, float grow)
+        {
+            var g = new Rect(r.x - grow, r.y - grow, r.width + 2 * grow, r.height + 2 * grow);
+            if (_shape == Pill)
+            {
+                float rad = Mathf.Min(g.width, g.height) * 0.5f;
+                p.MoveTo(new Vector2(g.xMin + rad, g.yMin));
+                p.LineTo(new Vector2(g.xMax - rad, g.yMin));
+                p.Arc(new Vector2(g.xMax - rad, g.center.y), rad, -90f, 90f);
+                p.LineTo(new Vector2(g.xMin + rad, g.yMax));
+                p.Arc(new Vector2(g.xMin + rad, g.center.y), rad, 90f, 270f);
+                p.ClosePath();
+                return;
+            }
+            const int n = 48;
+            for (int i = 0; i < n; i++)
+            {
+                float a = 2f * Mathf.PI * i / n;
+                var pt = new Vector2(g.center.x + g.width * 0.5f * Mathf.Cos(a), g.center.y + g.height * 0.5f * Mathf.Sin(a));
+                if (i == 0) p.MoveTo(pt); else p.LineTo(pt);
+            }
+            p.ClosePath();
+        }
+
+        // Three short gold ticks off the top trailing corner with a thin ink edge (the board's .ot3-sp: 3 x 9, 9 x 3, 3 x 7 px)
+        private void Sparks(Painter2D p, Rect r)
+        {
+            var o = new Vector2(r.xMax - r.width * 0.06f, r.yMin - r.height * 0.06f);
+            float k = Mathf.Clamp(r.width / 46f, 0.6f, 1.4f);
+            Vector2[] from = { new(-1f, -2f), new(4f, 3f), new(-6f, 1f) };
+            Vector2[] to = { new(-1f, -10f), new(11f, -1f), new(-10f, -5f) };
+            var edge = WithAlpha(_edge, SparkEdgeAlpha);
+            for (int i = 0; i < 3; i++)
+            {
+                p.BeginPath();
+                p.MoveTo(o + from[i] * k);
+                p.LineTo(o + to[i] * k);
+                p.lineCap = LineCap.Round;
+                p.strokeColor = edge;
+                p.lineWidth = 4.6f * k;
+                p.Stroke();
+                p.strokeColor = WithAlpha(Gold, 1f);
+                p.lineWidth = 3f * k;
+                p.Stroke();
+            }
+        }
+
+        private static Color WithAlpha(Color c, float a)
+        {
+            c.a = a;
+            return c;
+        }
+    }
+}

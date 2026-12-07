@@ -116,9 +116,6 @@ namespace TileStories.Services
         private static readonly CustomStyleProperty<float> CradleGapToken = new("--ts-navbar-cradle-gap");
         private static readonly CustomStyleProperty<float> PillInsetToken = new("--ts-navbar-pill-inset");
         private static readonly CustomStyleProperty<float> HiGrowToken = new("--ts-navbar-hi-grow");
-        private static readonly CustomStyleProperty<float> HiGapToken = new("--ts-navbar-hi-gap");
-        private static readonly CustomStyleProperty<float> HiRingToken = new("--ts-navbar-hi-ring");
-        private static readonly CustomStyleProperty<float> HiGlowToken = new("--ts-navbar-hi-glow");
 
         private const float EdgeStep = 2f;
         private readonly List<Item> _items = new();
@@ -156,7 +153,6 @@ namespace TileStories.Services
             Disc.Add(DiscIcon);
             Add(Disc);
             Hi = Part("hi", PickingMode.Position);
-            Hi.generateVisualContent += PaintHi;
             Hi.AddManipulator(new Clickable(() => Tapped?.Invoke(HighlightIndex)));
             HiFace = Part("hi-face", PickingMode.Ignore);
             HiFace.Add(TsParts.Frame());
@@ -362,9 +358,9 @@ namespace TileStories.Services
             if (playful) discInk = Colour("--ts-on-accent");
             Disc.style.backgroundColor = playful ? default : chosenColour;
             _icons.Tint(DiscIcon, discInk);
-            HiFace.style.backgroundColor = playful ? default : Colour("--ts-accent");
-            _icons.Tint(HiIcon, Colour("--ts-on-accent"));
-            Hi.MarkDirtyRepaint();
+            // - the lit item wears the App tab's states (AT-25, OT-78): CTA = its normal face lit gold; chosen too = CTA + Selected, the strong face
+            ButtonStates.Show(Hi, Block + "__hi", HiFace, ButtonStateRule.Of(HighlightIndex >= 0, HighlightChosen), "", TsHalo.Disc);
+            _icons.Tint(HiIcon, Colour(HighlightChosen ? "--ts-on-accent" : "--ts-ink"));
             var wash = chosenColour;
             wash.a = overImage ? 0.2f : 0.12f;
             Pill.style.backgroundColor = wash;
@@ -506,40 +502,6 @@ namespace TileStories.Services
         private float Rise(float discRadius) =>
             NavBarShapeRule.EdgeRise(Shown.Depth, discRadius, Token(CradleGapToken));
 
-        private void PaintHi(MeshGenerationContext mgc)
-        {
-            if (HighlightIndex < 0) return;
-            var painter = mgc.painter2D;
-            var centre = new Vector2(HiSize * 0.5f, HiSize * 0.5f);
-            float radius = HiSize * 0.5f;
-            if (!Playful)
-            {
-                float glow = Token(HiGlowToken);
-                var tint = Colour("--ts-accent-ring");
-                const int steps = 6;
-                tint.a = 0.5f * tint.a / steps;
-                for (int i = steps; i >= 1; i--)
-                {
-                    painter.BeginPath();
-                    painter.Arc(centre, radius + glow * i / steps, 0f, 360f);
-                    painter.fillColor = tint;
-                    painter.Fill();
-                }
-            }
-            if (!HighlightChosen) return;
-            float gap = Token(HiGapToken), ring = Token(HiRingToken);
-            painter.BeginPath();
-            painter.Arc(centre, radius + gap * 0.5f, 0f, 360f);
-            painter.strokeColor = Colour("--ts-dot-ring");
-            painter.lineWidth = gap;
-            painter.Stroke();
-            painter.BeginPath();
-            painter.Arc(centre, radius + gap + ring * 0.5f, 0f, 360f);
-            painter.strokeColor = Colour("--ts-accent-ring");
-            painter.lineWidth = ring;
-            painter.Stroke();
-        }
-
         private void PaintSurface(MeshGenerationContext mgc)
         {
             if (PaintedPath.Count == 0) return;
@@ -557,15 +519,18 @@ namespace TileStories.Services
         {
             if (fill == null && line == null) return;
             painter.BeginPath();
+            Vector2 start = default, at = default;
             foreach (var c in path)
             {
                 switch (c.Op)
                 {
-                    case NavBarShapeRule.Op.Move: painter.MoveTo(c.P1 + offset); break;
-                    case NavBarShapeRule.Op.Line: painter.LineTo(c.P1 + offset); break;
-                    case NavBarShapeRule.Op.Quad: painter.QuadraticCurveTo(c.P1 + offset, c.P2 + offset); break;
-                    case NavBarShapeRule.Op.Cubic: painter.BezierCurveTo(c.P1 + offset, c.P2 + offset, c.P3 + offset); break;
-                    case NavBarShapeRule.Op.Close: painter.ClosePath(); break;
+                    case NavBarShapeRule.Op.Move: painter.MoveTo(start = at = c.P1 + offset); break;
+                    case NavBarShapeRule.Op.Line: painter.LineTo(at = c.P1 + offset); break;
+                    case NavBarShapeRule.Op.Quad: painter.QuadraticCurveTo(c.P1 + offset, at = c.P2 + offset); break;
+                    case NavBarShapeRule.Op.Cubic: painter.BezierCurveTo(c.P1 + offset, c.P2 + offset, at = c.P3 + offset); break;
+                    // - a path already back at its start: closing it again adds a zero-length side whose join the stroke draws as a
+                    //   hairline spike up the left edge (navbar _todo «Premium: hairline on the left edge»); the fill closes it anyway
+                    case NavBarShapeRule.Op.Close: if ((at - start).sqrMagnitude > 1e-4f) painter.ClosePath(); break;
                 }
             }
             if (fill.HasValue)

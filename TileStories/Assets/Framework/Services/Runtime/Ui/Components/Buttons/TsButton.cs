@@ -35,6 +35,8 @@ namespace TileStories.Services
             Size = size;
             // - the kit's press: every button answers with the Tap cue (seen, heard, felt)
             clicked += () => UiCueService.Play(UiCueRule.Tap);
+            // - a role's strong face is computed from the look it sits under
+            ButtonStates.Hook(this, ShowState);
         }
 
         [UxmlAttribute] public string Words { get => _words.text; set => _words.text = value ?? ""; }
@@ -52,8 +54,15 @@ namespace TileStories.Services
                 foreach (string r in Roles) RemoveFromClassList(Block + "--role-" + r);
                 EnableInClassList(Block + "--role", _role != "");
                 if (_role != "") AddToClassList(Block + "--role-" + _role);
+                ShowState();
             }
         }
+
+        // The App tab's states (AT-25): CTA = lit gold, a touch bigger; Selected = painted strong (its role's tone, else the accent)
+        public bool Cta { get => _cta; set { _cta = value; ShowState(); } }
+        public bool Selected { get => _selected; set { _selected = value; ShowState(); } }
+        public ButtonStateRule.State State => ButtonStateRule.Of(_cta, _selected);
+        private bool _cta, _selected;
 
         // The icon before the words (a UiIcons key), "" for none
         [UxmlAttribute]
@@ -76,6 +85,8 @@ namespace TileStories.Services
         // A gallery's still states: drawn pressed or focused without a finger or a keyboard
         public bool ShowPressed { get => ClassListContains(TsParts.PressedClass); set => EnableInClassList(TsParts.PressedClass, value); }
         public bool ShowFocus { get => ClassListContains(TsParts.FocusClass); set => EnableInClassList(TsParts.FocusClass, value); }
+
+        private void ShowState() => ButtonStates.Show(this, Block, this, State, _role, TsHalo.Pill, _words, _icon);
 
         private static string Pick(string[] values, string value, string fallback) => Array.IndexOf(values, value) >= 0 ? value : fallback;
     }

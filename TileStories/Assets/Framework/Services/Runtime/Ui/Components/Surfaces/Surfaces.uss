@@ -155,3 +155,6 @@
     --hand-shine: "none";
 }
 .ts-hill--back > .ts-frame { --hand-face: var(--ts-accent); }
+
+/* TsHalo: the gold light round a lit part, filling the part it lights and painted outside it only (GlowRule) */
+.ts-halo { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }

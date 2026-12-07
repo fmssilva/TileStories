@@ -34,6 +34,7 @@ namespace TileStories.DevTools
                 case ComponentGalleryHarness.Page.EffectsDense: return ComponentGalleryEffects.BuildDense(backdrop);
                 case ComponentGalleryHarness.Page.Nav: return Nav(backdrop);
                 case ComponentGalleryHarness.Page.Fields: return Fields(backdrop);
+                case ComponentGalleryHarness.Page.States: return States(backdrop);
                 default: return Kit();
             }
         }
@@ -389,6 +390,57 @@ namespace TileStories.DevTools
                 new TsText("Closed", "caption"), SubRow(-1, ""),
                 new TsText("Lines: long only", "caption"), SubRow(2, "long")));
             return page;
+        }
+
+        // ----- States: the App tab's button states (AT-25, AT-32, AT-43; the OT5 board design_review/ot5/st__*.jpg) -----
+        // Normal · CTA · Selected · CTA + Selected for the icon button (a role and the Guide), the Button, then On tap's row in place and
+        // the bar: Explore chosen with the ✦ lit, then the ✦ chosen (its strong face, still lit)
+        private static readonly string[] StateNames = { "Normal", "CTA", "Selected", "CTA + Sel." };
+
+        private static VisualElement States(Texture2D backdrop)
+        {
+            var page = Page();
+            VisualElement IconRow(string icon, string role, string words)
+            {
+                var row = Row();
+                for (int k = 0; k < 4; k++)
+                    row.Add(Labeled(StateNames[k], new TsIconButton(icon, "glass") { Role = role, Label = words, Cta = k % 2 == 1, Strong = k >= 2 }));
+                return row;
+            }
+            var buttons = Row();
+            for (int k = 0; k < 4; k++)
+                buttons.Add(new TsButton("Guide", "tonal", "s") { Icon = "spark", Role = "guide", Cta = k % 2 == 1, Selected = k >= 2 });
+            var onTap = Picture(backdrop);
+            onTap.style.height = StyleKeyword.Auto;
+            var panel = new TsPanel("glass");
+            panel.Add(Row(new TsIconButton("spark", "glass") { Role = "guide", Label = "Guide", Cta = true },
+                new TsIconButton("info", "glass") { Role = "story", Label = "About" },
+                new TsIconButton("image", "glass") { Role = "media", Label = "Media", Strong = true },
+                new TsIconButton("heart", "glass") { Role = "save", Label = "Save" }));
+            onTap.Add(panel);
+            page.Add(Section("States",
+                new TsText("Icon button: Normal, CTA, Selected, CTA + Selected", "caption"), IconRow("image", "media", "Media"),
+                new TsText("Icon button, the Guide", "caption"), IconRow("spark", "guide", "Guide"),
+                new TsText("Button, the Guide", "caption"), buttons,
+                new TsText("In place: On tap's row (Guide lit, Media open)", "caption"), onTap,
+                new TsText("Bar: Explore chosen, the ✦ lit", "caption"), MainBar(0, 1),
+                new TsText("Bar: the ✦ chosen (lit and strong)", "caption"), MainBar(1, 1)));
+            return page;
+        }
+
+        // The main bar (Explore · ✦ · You) with `chosen` chosen and `lit` lit
+        private static VisualElement MainBar(int chosen, int lit)
+        {
+            var bar = new TsNavBar();
+            const string accent = "--ts-accent";
+            var items = new List<TsNavBar.ItemLook>();
+            foreach (var (words, icon) in new[] { ("Explore", "list"), ("", "sparkles"), ("You", "user") })
+                items.Add(new TsNavBar.ItemLook { Words = words, Icon = icon, SelectedIcon = icon, IconToken = NavBarLookRule.IconToken(NavBarLookRule.IconNeutral, accent),
+                    ChosenToken = accent, ChosenWordsToken = "--ts-ink", DiscInkToken = NavBarLookRule.InkOn(accent) });
+            // - the main screen's look: Playful's bar solid (known once the bar sits under its look's root)
+            bar.RegisterCallback<AttachToPanelEvent>(_ => bar.Show(new TsNavBar.Look { Fill = bar.Playful ? TsNavBar.FillSolid : TsNavBar.FillGlass, Indicator = TsNavBar.IndicatorRaised }, items));
+            bar.RegisterCallback<GeometryChangedEvent>(_ => { if (bar.HighlightIndex != lit) bar.Highlight(lit); if (bar.ChosenIndex != chosen) bar.Choose(chosen); });
+            return El("cg-navbar", bar);
         }
 
         private static VisualElement Pointers(Texture2D backdrop)

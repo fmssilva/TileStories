@@ -327,7 +327,7 @@ namespace TileStories.Tests
                 yield return null;
                 Assert.AreEqual(0, told, $"{l}: a tap on Guide while Media is open opens Guide (the others stay tappable)");
                 Assert.AreSame(row.Cells[0], row.Tab.parent, $"{l}: the short line moves under the open button");
-                Assert.IsTrue(row.Buttons[0].ClassListContains("ts-btn--open") && !row.Buttons[1].ClassListContains("ts-btn--open"), $"{l}: one open button");
+                Assert.IsTrue(row.Buttons[0].Selected && row.Buttons[0].ClassListContains("ts-btn--strong") && !row.Buttons[1].Selected, $"{l}: one open button");
                 Assert.AreEqual(Visibility.Visible, row.Tab.resolvedStyle.visibility, $"{l}: Lines Both: the short line shows");
                 Assert.Greater(row.Tab.layout.width, 0f, $"{l}: the short line spans its button");
                 Assert.Greater(row.Rule.layout.width, row.Tab.layout.width, $"{l}: the long line runs across the row, wider than the short one");

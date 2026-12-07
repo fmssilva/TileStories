@@ -77,23 +77,29 @@
     border-radius: var(--ts-tab-underline);
 }
 
-.ts-navbar { --ts-navbar-hi-grow: 8; --ts-navbar-hi-gap: 2; --ts-navbar-hi-ring: 2; --ts-navbar-hi-glow: 14; }
+.ts-navbar { --ts-navbar-hi-grow: 8; }
 .ts-navbar__hi { position: absolute; display: none; }
-.ts-navbar__hi-face { align-items: center; justify-content: center; }
+/* the lit item (AT-25, OT-78): the CTA's normal face lit gold (TsHalo); chosen too, the strong accent face (ButtonStates) */
+.ts-navbar__hi-face { align-items: center; justify-content: center; background-color: var(--ts-sheet-open); }
+.ts-navbar__hi--strong > .ts-navbar__hi-face { background-color: var(--ts-accent); }
+.ts-style-balloons .ts-navbar__hi-face { background-color: var(--ts-clear); }
 .ts-navbar__hi-face > .ts-volume { display: none; }
 .ts-glass-vol .ts-navbar__hi-face > .ts-volume { display: flex; --vol: "solid"; }
 .ts-style-balloons .ts-navbar__hi-face > .ts-frame {
     display: flex;
     --hand: "circle";
-    --hand-face: var(--ts-accent);
+    --hand-face: var(--ts-mat-balloon);
     --hand-lip: "--ts-outline-width";
     --hand-lip-x: "--ts-outline-width";
     --hand-lip-col: var(--ts-shadow-hard);
     --hand-volume: "on";
 }
+.ts-style-balloons .ts-navbar__hi--strong > .ts-navbar__hi-face > .ts-frame { --hand-face: var(--ts-accent); }
 
 .ts-style-balloons .ts-navbar__frame {
     display: flex;
+    /* the shine stays in the bar's corner, never over the first item (navbar _todo) */
+    --hand-shine: "corner";
     --hand: "box";
     --hand-r: "--ts-radius-xl";
     --hand-face: var(--ts-navbar-glass);

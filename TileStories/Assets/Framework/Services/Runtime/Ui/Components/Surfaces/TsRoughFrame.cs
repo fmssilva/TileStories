@@ -63,6 +63,9 @@ namespace TileStories.Services
         }
 
         [UxmlAttribute] public int Seed { get => _seed; set { _seed = value; Refresh(); } }
+        // A face its part computes (a button's strong role tone, ButtonStateRule) over the USS --hand-face; null = the USS face
+        public Color? FaceOverride { get => _faceOverride; set { if (_faceOverride == value) return; _faceOverride = value; Refresh(); } }
+        private Color? _faceOverride;
         [UxmlAttribute] public float TailAt { get => _tailAt; set { _tailAt = value; Refresh(); } }
         [UxmlAttribute] public float Tail { get => _tail; set { _tail = Mathf.Max(0f, value); Refresh(); } }
         [UxmlAttribute] public string TailSide { get => _tailSide; set { _tailSide = Array.IndexOf(Sides, value) >= 0 ? value : "bottom"; Refresh(); } }
@@ -149,13 +152,13 @@ namespace TileStories.Services
                 Shape = kind, W = w, H = h, R = radius, Seed = _seed >= 0 ? _seed : AutoSeed(),
                 Lw = Px(theme, "--ts-outline-width") * _c.Line, Lo = line.lo, Hi = line.hi, Breaks = _c.HasBreaks ? _c.Breaks : line.breaks,
                 Amp = Mathf.Min(wobble, Mathf.Min(w, h) * 0.06f), Lip = Px(theme, _c.Lip), LipDx = Px(theme, _c.LipX),
-                Face = _c.Face, Ink = _c.HasInk ? _c.Ink : Colour(theme, "--ts-outline"),
+                Face = _faceOverride ?? _c.Face, Ink = _c.HasInk ? _c.Ink : Colour(theme, "--ts-outline"),
                 InkAlt = Clean(_c.InkSwap) == "off" ? System.Array.Empty<Color>() : new[] { Colour(theme, "--ts-outline"), Colour(theme, "--ts-shadow-hard"), Colour(theme, "--ts-ink"), Colour(theme, "--ts-sheet-open") },
                 Ground = Colour(theme, "--ts-bg"),
                 LipCol = _c.HasLipCol ? _c.LipCol : Colour(theme, "--ts-shadow-hard"),
                 Shine = !line.volume || Clean(_c.Shine) == "none" ? default : Colour(theme, "--ts-shine"),
                 Volume = line.volume && Clean(_c.Volume) == "on", Ring = _c.Ring, RingGap = Px(theme, "--ts-focus-gap") is var g && g > 0 ? g : 3,
-                OpenBottom = Clean(_c.Open) == "b", Stitch = Clean(_c.Stitch) == "on",
+                OpenBottom = Clean(_c.Open) == "b", Stitch = Clean(_c.Stitch) == "on", ShineCorner = Clean(_c.Shine) == "corner",
                 Edge = _edge, EdgeStep = _edgeStep, EdgeSide = _edgeSide, EdgeKey = _edgeKey,
             };
             if (_tailAt >= 0f)

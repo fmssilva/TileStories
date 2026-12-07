@@ -39,6 +39,8 @@ namespace TileStories.Services
             Size = size;
             // - the kit's press: every icon button answers with the Tap cue (seen, heard, felt)
             clicked += () => UiCueService.Play(UiCueRule.Tap);
+            // - a role's strong face is computed from the look it sits under
+            ButtonStates.Hook(this, ShowState);
         }
 
         [UxmlAttribute] public string Icon { get => _icon.Key; set { _icon.Key = value; _icon.Filled = _kind == "main" && value == "play"; } }
@@ -63,8 +65,34 @@ namespace TileStories.Services
         public string Status { get => _dot.Status; set => _dot.Status = value; }
         public TsStatusDot Dot => _dot;
 
-        public bool Open { get => ClassListContains(Block + "--open"); set => EnableInClassList(Block + "--open", value); }
+        // The action's role colour (story, guide, save, media, play; TsButton.Roles), "" for none: the Normal face's tint when the look's
+        // hues are on, the strong Selected tone
+        [UxmlAttribute]
+        public string Role
+        {
+            get => _role;
+            set
+            {
+                _role = Array.IndexOf(TsButton.Roles, value) >= 0 ? value : "";
+                foreach (string r in TsButton.Roles) RemoveFromClassList(Block + "--role-" + r);
+                if (_role != "") AddToClassList(Block + "--role-" + _role);
+                ShowState();
+            }
+        }
+
+        // The App tab's states (AT-25): CTA = lit gold, a touch bigger; Strong = Selected, painted strong (its role's tone, else the accent).
+        // Open (a panel it opened is up: the AR pop, a Sub-row) is the Selected state.
+        public bool Cta { get => _cta; set { _cta = value; ShowState(); } }
+        public bool Strong { get => _strong; set { _strong = value; ShowState(); } }
+        public bool Open { get => _strong; set => Strong = value; }
+        public ButtonStateRule.State State => ButtonStateRule.Of(_cta, _strong);
+        private bool _cta, _strong;
+        private string _role = "";
+
+        // A field's tool that is on (the search box's Filters): the field's own look (Fields.uss), not the App tab's Selected
         public bool Selected { get => ClassListContains(Block + "--selected"); set => EnableInClassList(Block + "--selected", value); }
+        private void ShowState() => ButtonStates.Show(this, Block, _disc, State, _role, TsHalo.Disc, _icon);
+
         public bool ShowPressed { get => ClassListContains(TsParts.PressedClass); set => EnableInClassList(TsParts.PressedClass, value); }
         public bool ShowFocus { get => ClassListContains(TsParts.FocusClass); set => EnableInClassList(TsParts.FocusClass, value); }
     }
