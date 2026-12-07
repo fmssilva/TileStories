@@ -1,5 +1,14 @@
 # Refresh do Arquiteto — a única fonte de acompanhamento
-Ler depois de cada compactação e sempre que o developer pedir. §1-§9 = a maneira de trabalhar (resumo PT; em caso de dúvida ganham as casas completas: `__AI_Architect.md`, `__AI_worker.md`, `.clinerules/`, skills). §10 = o quadro: big picture, fidelidade, domínios ativos, filas, cadência. Sem diário: o registo é o chat.
+Ler depois de cada compactação e sempre que o developer pedir. §0-§8 = a maneira de trabalhar (resumo PT; em caso de dúvida ganham as casas completas: `__AI_Architect.md`, `__AI_worker.md`, `.clinerules/`, skills). §10 = o quadro: big picture, fidelidade, domínios ativos, filas, cadência. Sem diário: o registo é o chat.
+
+## 0. Ciclo de cada domínio (o mais importante; casa: `.clinerules/00` §6)
+1. **Maqueta no Lab** (Fase 0, telemóvel ao alto; skill `design-study`: princípios de design, conjunto recomendado primeiro, quatro dimensões) → **ele valida a página de decisão**.
+2. **Construção no Lab** até à tabela de fidelidade (§10.2).
+3. **Unity:** motor + todas as boas opções no Editor.
+4. **Limpar o domínio, só quando ele diz** («vamos ao próximo»; skill `domain-review`): plano final `domains/<d>/_<d>.md`, `_todo.md`, arquivo; apagar a info dos docs e pastas antigas.
+- **Em cada passo:** o que já existe (código, linhas do Editor, dados, páginas) → IDs de decisão marcados → duplicações → quatro dimensões (design · Editor · código · dados) → plano para mim → go.
+- **Um doc de decisão por domínio:** o mesmo ficheiro e a mesma página, melhorados e republicados em cada ronda.
+- **Comentários dele:** o agente lê os não resolvidos → cada um vira linha de ID no ficheiro de decisões e entra na página (decisões no topo da secção) → resolve o comentário (nunca apagar). A ronda seguinte só vê comentários novos.
 
 ## 1. Falar com o developer
 - **Chat: explicar uma vez, só com a resposta final recomendada.** Nada de opções ou estudos a meio; sem repetir texto; nomes claros dos docs (o domínio em palavras, não só o código).
@@ -12,7 +21,7 @@ Ler depois de cada compactação e sempre que o developer pedir. §1-§9 = a man
 - Modo contínuo: não parar à espera. Decidir pela recomendação e reportar.
 
 ## 2. Como trabalhamos
-1. **O Lab primeiro.** Cada domínio é desenhado e decidido no Lab; o Unity só implementa. Ciclo do domínio: §9.
+1. **O Lab primeiro.** Cada domínio é desenhado e decidido no Lab; o Unity só implementa. Ciclo do domínio: §0.
 2. **Fase 0 · Maqueta primeiro** (skill `design-study`: por ecrã → versão recomendada + bullets + print → opções com etiquetas → decisões com "Recomendado: …"): feature nova ou redesenho começa por uma maqueta rápida (telemóvel ao alto, Base, todos os controlos, estados e opções à vista, componentes reais injetados num build limpo, nada gravado no src) → página → ele decide (1-2 passagens baratas) → só então o Lab constrói. Correções pequenas saltam este passo.
    - **Quatro dimensões em cada página de decisão:** design · Editor (tab inteira, nível 1 colapsado) · código (pastas desde a raiz) · dados (default do framework → app → parede → visitante; média = registo + ficheiro; o que o Editor escreve; `_6.0` §3). Depois do OK: índice do Editor, `PROTOTYPE_STRUCTURE.md` e o plano Unity.
    - **Partir do conjunto recomendado:** primeiro uma maqueta integrada com todas as recomendações; as opções são variações desse conjunto; cada estudo acaba com a maqueta final integrada.
@@ -63,7 +72,7 @@ Ler depois de cada compactação e sempre que o developer pedir. §1-§9 = a man
 
 ## 4. Custos e paralelo
 - **Nunca Fable.** Opus para o difícil e o design; Sonnet para seguir padrões; Haiku para pesquisas.
-- **O máximo de paralelo que for seguro:** um só dono do Unity; um só builder do Lab em `src/`; briefs, páginas e validações correm ao lado.
+- **O máximo de paralelo, MAS**: a) que for seguro: um só dono do Unity; um só builder do Lab em `src/`; briefs, páginas e validações correm ao lado; b) que tenha as condições para fazer bem a tarefa à primeira (exemplo só depois de tudo bem confirmado de design e feature é que avança - não "ir fazendo e depois corrige-se - prioridade fazer bem com minimo de tokens)
 - Rondas até ~350 mil tokens; parar um worker a ~450 mil.
 - **Unity aberto há mais de 12 h** → reiniciar antes de uma ronda ou de testes pesados (pacote §6).
 - **Uma coisa pesada de cada vez:** o lock `ts_heavy.lock`, ≥ 1,5 GB livres. Nunca dois testes pesados ao mesmo tempo.
@@ -96,12 +105,6 @@ Ler depois de cada compactação e sempre que o developer pedir. §1-§9 = a man
 - **Kits antigos (só referência):** `_6.8` (Serviços), `_6.9` (Parede), `_6.10` (Guia).
 - **Páginas de validação:** `_4.2_TileStories_Lab/design_review/`, publicadas como artifact. Sequenciais: por cada conjunto de prints, o que estamos a ver → prints → pormenores a analisar → decisões desse conjunto (formato em `lab-round` §2). Concisas: bullets simples.
 
-## 9. Ciclo do domínio (casa: `.clinerules/00` §6)
-- Maqueta Fase 0 (telemóvel ao alto) → ele valida a página de decisão → Lab até à tabela de fidelidade (§10.2) → Unity (todas as opções, motor) → fecho.
-- Cada passo: base → IDs marcados → duplicações → quatro dimensões → plano para mim → go.
-- Um doc de decisão por domínio, o mesmo ficheiro melhorado e republicado.
-- **Fecho só quando ele diz** («vamos ao próximo»); receita: skill `domain-review` (fecho do domínio).
-
 ## 10. Quadro (só o que falta; atualizado a cada ronda)
 Atualizado: 08 dez.
 
@@ -115,7 +118,7 @@ Atualizado: 08 dez.
   5. M5 · guia de IA: tour, Azu, Ask — por fazer.
   6. M10 · percursos e pesquisa — por fazer.
   7. M13 · inquéritos e estudo — motor pronto; perguntas na semana antes dos testes.
-  8. PR · semana de prontidão (18-22 jan).
+  8. PR · semana de prontidão (25-30 jan).
 - **Depois dos testes:** M2c Editor e Publicar → M14a Chafariz (fevereiro) → PUB, o servidor intermédio do Ask → M12a → M6 momentos → M7 jogos → M8 jogar em grupo → M9 a cidade hoje → M11 álbum → M12b → M14b → M15 lançamento.
 
 ### 10.2 Tabela de fidelidade (quando o Lab está «feito» para um domínio)
