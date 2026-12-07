@@ -35,5 +35,16 @@
 .ts-media__ctl--expand { right: var(--ts-space-1); bottom: var(--ts-space-1); }
 .ts-media__caption { margin: var(--ts-space-2) 0 0 0; padding: 0; font-size: var(--ts-size-caption); color: var(--ts-ink-2); white-space: normal; }
 .ts-media__caption--none { display: none; }
-/* Playful: the sticker outline over the picture, on its hard shadow */
-.ts-style-balloons .ts-media__frame { border-width: var(--ts-outline-width); border-bottom-width: var(--ts-lip-s); border-color: var(--ts-outline); border-bottom-color: var(--ts-shadow-hard); }
+/* Playful: the generator's sticker outline over the picture, on its lip */
+.ts-style-balloons .ts-media__frame { overflow: visible; }
+.ts-style-balloons .ts-media__frame > .ts-frame {
+    display: flex;
+    --hand: "box";
+    --hand-r: "--ts-radius-m";
+    --hand-face: var(--ts-clear);
+    --hand-lip: "--ts-outline-width";
+    --hand-lip-x: "--ts-outline-width";
+    --hand-lip-col: var(--ts-shadow-hard);
+    --hand-shine: "none";
+}
+.ts-style-balloons .ts-media--shape-arch > .ts-media__frame > .ts-frame { display: none; }

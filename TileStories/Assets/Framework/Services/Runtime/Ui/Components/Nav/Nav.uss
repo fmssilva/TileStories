@@ -1,0 +1,34 @@
+/* Nav (the Lab's components/nav.css): the Sub-row; Playful lines by the hand generator. */
+
+.ts-subrow { width: 100%; }
+.ts-subrow__main { flex-direction: row; flex-wrap: wrap; align-items: flex-start; }
+.ts-subrow__cell { flex-direction: column; align-items: stretch; margin: var(--ts-space-1) var(--ts-space-2) var(--ts-space-2) 0; }
+.ts-subrow__cell--open { margin-top: 0; padding-bottom: var(--ts-space-1); }
+.ts-subrow__tab {
+    height: var(--ts-chosen-border);
+    margin: var(--ts-space-1) var(--ts-space-2) 0 var(--ts-space-2);
+    border-top-left-radius: var(--ts-radius-s);
+    border-top-right-radius: var(--ts-radius-s);
+    border-bottom-left-radius: var(--ts-radius-s);
+    border-bottom-right-radius: var(--ts-radius-s);
+    background-color: var(--ts-accent-ring);
+}
+.ts-subrow--lines-long .ts-subrow__tab { visibility: hidden; }
+.ts-subrow__row { display: none; flex-direction: column; }
+.ts-subrow--open > .ts-subrow__row { display: flex; }
+.ts-subrow__rule {
+    height: var(--ts-line-width);
+    margin-bottom: var(--ts-space-2);
+    border-top-left-radius: var(--ts-radius-s);
+    border-top-right-radius: var(--ts-radius-s);
+    border-bottom-left-radius: var(--ts-radius-s);
+    border-bottom-right-radius: var(--ts-radius-s);
+    background-color: var(--ts-hair);
+}
+.ts-subrow__subs { flex-direction: row; flex-wrap: wrap; }
+.ts-subrow__subs > .ts-btn { margin: 0 var(--ts-space-2) var(--ts-space-2) 0; }
+
+.ts-style-balloons .ts-subrow__tab { height: var(--ts-space-2); background-color: var(--ts-clear); }
+.ts-style-balloons .ts-subrow__tab > .ts-frame { display: flex; --hand: "pill"; --hand-face: var(--ts-accent); --hand-lip: "0"; --hand-lw: 0.6; --hand-shine: "none"; }
+.ts-style-balloons .ts-subrow__rule { height: var(--ts-space-2); background-color: var(--ts-clear); }
+.ts-style-balloons .ts-subrow__rule > .ts-frame { display: flex; --hand: "pill"; --hand-face: var(--ts-ink); --hand-ink: var(--ts-ink); --hand-lip: "0"; --hand-lw: 0.5; --hand-shine: "none"; --hand-breaks: 0; }

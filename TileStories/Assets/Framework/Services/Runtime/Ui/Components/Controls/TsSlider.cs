@@ -35,7 +35,9 @@ namespace TileStories.Services
             // - the knob: a 28 pt disc centred in Unity's dragger, which spans the 48 pt target's height (Unity moves the dragger)
             var knob = new VisualElement { name = "knob", pickingMode = PickingMode.Ignore };
             knob.AddToClassList(Block + "__knob");
+            knob.Add(TsParts.Frame());
             _slider.Q(className: Slider.draggerUssClassName)?.Add(knob);
+            _slider.Q(className: Slider.trackerUssClassName)?.Insert(0, TsParts.Frame());
             _slider.RegisterValueChangedCallback(e => ShowValue());
             Add(_slider);
             _valueText = valueText;

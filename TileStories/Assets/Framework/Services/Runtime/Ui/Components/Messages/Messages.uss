@@ -69,6 +69,16 @@
 }
 .ts-style-balloons .ts-message--warn.ts-message--system > .ts-frame { --hand-ink: var(--ts-system-warn); }
 .ts-style-balloons .ts-message--ok.ts-message--system > .ts-frame { --hand-ink: var(--ts-system-ok); }
+.ts-style-balloons .ts-message--toast { border-color: var(--ts-clear); background-color: var(--ts-clear); }
+.ts-style-balloons .ts-message--toast > .ts-frame {
+    display: flex;
+    --hand: "pill";
+    --hand-r: "--ts-radius-xl";
+    --hand-face: var(--ts-tonal);
+    --hand-lip: "--ts-lip-m";
+    --hand-lip-col: var(--ts-shadow-hard);
+}
+.ts-style-balloons .ts-message--toast.ts-message--stack > .ts-frame { --hand: "box"; }
 /* the compact mark: one line, its touch target; the wide form: the dock's full width; stacked: the actions a full row under the words */
 .ts-message--compact { align-self: flex-start; padding-top: 0; padding-bottom: 0; padding-right: var(--ts-space-4); }
 .ts-message--compact > .ts-message__words, .ts-message--compact > .ts-message__text > .ts-message__words { font-size: var(--ts-size-caption); }
@@ -127,8 +137,20 @@
 .ts-badge--tag > .ts-badge__words { color: var(--ts-ink); }
 .ts-badge--tag.ts-badge--glass { background-color: var(--ts-chrome-glass-hero); }
 .ts-badge--tag.ts-badge--glass > .ts-badge__words { color: var(--ts-on-scrim); }
-/* Playful: a badge sits on its hard shadow (a lip: no box-shadow in USS) */
-.ts-style-balloons .ts-badge--accent, .ts-style-balloons .ts-badge--soft, .ts-style-balloons .ts-badge--correct { border-width: var(--ts-line-width); border-bottom-width: var(--ts-lip-s); border-color: var(--ts-outline); border-bottom-color: var(--ts-shadow-hard); }
+/* Playful: a badge is a hand pill on its lip, on the face its form gives (a dot and a tag stay flat) */
+.ts-style-balloons .ts-badge--accent, .ts-style-balloons .ts-badge--soft, .ts-style-balloons .ts-badge--correct { border-color: var(--ts-clear); background-color: var(--ts-clear); }
+.ts-style-balloons .ts-badge--accent > .ts-frame, .ts-style-balloons .ts-badge--soft > .ts-frame, .ts-style-balloons .ts-badge--correct > .ts-frame {
+    display: flex;
+    --hand: "pill";
+    --hand-face: var(--ts-result-fill);
+    --hand-lip: "--ts-outline-width";
+    --hand-lip-x: "--ts-outline-width";
+    --hand-lip-col: var(--ts-shadow-hard);
+    --hand-lw: 0.75;
+    --hand-shine: "none";
+}
+.ts-style-balloons .ts-badge--soft > .ts-frame { --hand-face: var(--ts-surface-2); }
+.ts-style-balloons .ts-badge--correct > .ts-frame { --hand-face: var(--ts-correct-fill); --hand-ink: var(--ts-correct); }
 
 /* ----- Progress: a bar, segments or a ring round an icon; the count in words ----- */
 .ts-progress { flex-direction: row; align-items: center; width: 100%; }

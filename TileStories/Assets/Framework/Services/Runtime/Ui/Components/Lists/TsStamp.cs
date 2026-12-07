@@ -29,9 +29,11 @@ namespace TileStories.Services
         {
             AddToClassList(Block);
             pickingMode = PickingMode.Ignore;
+            Add(TsParts.Frame());
             _glyph.AddToClassList(Block + "__glyph");
             Add(_glyph);
             _seal.AddToClassList(Block + "__seal");
+            _seal.Add(TsParts.Frame());
             _seal.Add(new TsIcon("check"));
             Add(_seal);
             Symbol = symbol;

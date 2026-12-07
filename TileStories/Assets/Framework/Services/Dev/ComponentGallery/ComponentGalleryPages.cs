@@ -32,6 +32,7 @@ namespace TileStories.DevTools
                 case ComponentGalleryHarness.Page.Downloads: return Downloads(backdrop);
                 case ComponentGalleryHarness.Page.Effects: return ComponentGalleryEffects.Build(backdrop);
                 case ComponentGalleryHarness.Page.EffectsDense: return ComponentGalleryEffects.BuildDense(backdrop);
+                case ComponentGalleryHarness.Page.Nav: return Nav();
                 default: return Kit();
             }
         }
@@ -181,6 +182,7 @@ namespace TileStories.DevTools
             scroll.Add(Section("Choices", list, grid));
 
             scroll.Add(Section("Type",
+                new TsText("Marked line (mark: the Highlight)", "caption"), new TsMark("Religious \u00b7 lost in 1755", "eyebrow"),
                 new TsText("TileStories", "display-xl"), new TsText("Make the visit yours", "display"), new TsText("A title", "title"),
                 new TsText("A heading", "heading"), new TsText("Body: the words a block tells, in the body face.", "body"),
                 new TsText("A label", "label"), new TsText("A caption under a picture", "caption"), new TsText("An eyebrow", "eyebrow")));
@@ -352,6 +354,29 @@ namespace TileStories.DevTools
                 new TsText("Content motifs (TsMaskedImage): soft, arch, scallop, cartouche", "caption"), motifs,
                 new TsText("The look's own motif, with the hero scrim", "caption"), look));
             return page;
+        }
+
+        private static VisualElement Nav()
+        {
+            var page = Page();
+            page.Add(Section("Nav",
+                new TsText("Sub-row", "title"),
+                new TsText("Media open: its second row", "caption"), SubRow(2, ""),
+                new TsText("Closed", "caption"), SubRow(-1, ""),
+                new TsText("Lines: long only", "caption"), SubRow(2, "long")));
+            return page;
+        }
+
+        private static SubRowView SubRow(int open, string lines)
+        {
+            var row = new SubRowView { Lines = lines };
+            row.AddButton("Guide", "spark", "guide");
+            row.AddButton("About", "info", "story");
+            row.AddButton("Media", "image", "media");
+            row.AddButton("Save", "heart", "save");
+            foreach (string sub in new[] { "Then & now", "Gallery", "3D", "360" }) row.AddSub(sub);
+            row.Open = open;
+            return row;
         }
 
         // ----- Start: the real view (AppShell's StartView) with its words from the word table, a first run -----

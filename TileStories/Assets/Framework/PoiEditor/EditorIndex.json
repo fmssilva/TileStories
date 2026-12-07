@@ -2290,6 +2290,8 @@
          "block": "M2.1",
          "mark": "new (round V7i)",
          "data": "D.app.components.subRow",
+         "field": "app.design:components.subRow",
+         "cell": "none",
          "help": "A row of buttons whose open one shows its sub-buttons in a second row: a short line under the open button and a long line across the row, the open button raised above the rest; About stays selectable. Lines: Both (the default) · Long only.",
          "note": "Built in the Lab (V7i): components/nav.js, nav.css. Unity: SubRowView.",
          "options": [
@@ -2659,7 +2661,7 @@
          "part": "ap:mat",
          "block": "M2.1",
          "mark": "new (round V7c)",
-         "help": "On (the default) · Off: a thin light rim on top, a soft inner shadow and a deeper drop shadow on every glass piece. Unity: 9-slice sprites (Import).",
+         "help": "On (the default) · Off: a line with shine on top, a soft shade at the foot and an edge shadow fitted to the piece, on every glass piece and on the style's solid panels over the picture. Unity: border colours, one gradient sprite, one blurred 9-slice shadow sprite (Import).",
          "cell": "none",
          "options": [
           {
@@ -2812,6 +2814,7 @@
          "part": "ap:mat",
          "block": "M2.1",
          "mark": "new (round V7i)",
+         "unity": "planned: its data lives in ThemeAsset.materials (balloon options, imported from theme.json), not in AppDesignSettings; Unity has no Materials drawer yet (ap:mat is not an index part). HandLine.For reads the value at runtime.",
          "help": "Hand-drawn: the line's thinnest point, a share of the style's line width (0.62 by default); greyed unless the outline is Hand-drawn.",
          "cell": "none",
          "range": {
@@ -2830,6 +2833,7 @@
          "part": "ap:mat",
          "block": "M2.1",
          "mark": "new (round V7i)",
+         "unity": "planned: its data lives in ThemeAsset.materials (balloon options, imported from theme.json), not in AppDesignSettings; Unity has no Materials drawer yet (ap:mat is not an index part). HandLine.For reads the value at runtime.",
          "help": "Hand-drawn: the line's thickest point, a share of the style's line width (1.32 by default); greyed unless the outline is Hand-drawn.",
          "cell": "none",
          "range": {
@@ -2848,6 +2852,7 @@
          "part": "ap:mat",
          "block": "M2.1",
          "mark": "new (round V7i)",
+         "unity": "planned: its data lives in ThemeAsset.materials (balloon options, imported from theme.json), not in AppDesignSettings; Unity has no Materials drawer yet (ap:mat is not an index part). HandLine.For reads the value at runtime.",
          "help": "Hand-drawn: short gaps in the line, per 300 px of edge (1 by default); greyed unless the outline is Hand-drawn.",
          "cell": "none",
          "range": {
@@ -2866,6 +2871,7 @@
          "part": "ap:mat",
          "block": "M2.1",
          "mark": "new (round V7i)",
+         "unity": "planned: its data lives in ThemeAsset.materials (balloon options, imported from theme.json), not in AppDesignSettings; Unity has no Materials drawer yet (ap:mat is not an index part). HandLine.For reads the value at runtime.",
          "help": "On (the default) · Off: each Balloon face carries a soft shade along its lower edge and a painted shine stroke, so the pieces read as inflated. Unity: drawn by TsRoughFrame (Painter2D).",
          "cell": "none",
          "options": [

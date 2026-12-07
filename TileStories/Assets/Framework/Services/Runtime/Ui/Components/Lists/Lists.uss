@@ -53,12 +53,18 @@
 .ts-tile:active, .ts-tile.ts--pressed { scale: 0.98 0.98; }
 .ts-motion-reduced .ts-tile:active, .ts-motion-reduced .ts-tile.ts--pressed { scale: 1 1; }
 .ts-style-balloons .ts-tile { border-width: 0; background-color: var(--ts-clear); border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
-.ts-style-balloons .ts-tile > .ts-frame { display: flex; }
-.ts-style-balloons.ts-mode-light .ts-tile > .ts-frame { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/stitch-up.png#stitch-up"); }
-.ts-style-balloons.ts-mode-dark .ts-tile > .ts-frame { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/stitch-up-d.png#stitch-up-d"); }
-.ts-style-balloons.ts-mode-light .ts-tile:active > .ts-frame, .ts-style-balloons.ts-mode-light .ts-tile.ts--pressed > .ts-frame { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/stitch.png#stitch"); }
-.ts-style-balloons.ts-mode-dark .ts-tile:active > .ts-frame, .ts-style-balloons.ts-mode-dark .ts-tile.ts--pressed > .ts-frame { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/stitch-d.png#stitch-d"); }
-.ts-style-balloons .ts-tile:active, .ts-style-balloons .ts-tile.ts--pressed { scale: 1 1; translate: var(--ts-outline-width) var(--ts-outline-width); }
+.ts-style-balloons .ts-tile > .ts-frame {
+    display: flex;
+    --hand: "box";
+    --hand-r: "--ts-radius-xl";
+    --hand-face: var(--ts-surface);
+    --hand-lip: "--ts-lip-m";
+    --hand-lip-col: var(--ts-shadow-hard);
+    --hand-stitch: "on";
+}
+.ts-style-balloons .ts-tile--glass > .ts-frame { --hand-face: var(--ts-app-glass); }
+.ts-style-balloons .ts-tile:active > .ts-frame, .ts-style-balloons .ts-tile.ts--pressed > .ts-frame { --hand-lip: "0"; }
+.ts-style-balloons .ts-tile:active, .ts-style-balloons .ts-tile.ts--pressed { scale: 1 1; translate: 0 var(--ts-lip-m); }
 .ts-style-balloons .ts-tile__pic { margin: var(--ts-space-2) var(--ts-space-3) var(--ts-space-2) var(--ts-space-2); }
 
 /* ----- Stamp: a square tile of the wall; collected the accent frame and the seal, not yet the slot and its symbol ----- */
@@ -101,5 +107,18 @@
 .ts-stamp--s > .ts-stamp__seal { padding: var(--ts-chosen-border); }
 .ts-stamp--got > .ts-stamp__seal { display: flex; }
 .ts-stamp--seal-frame > .ts-stamp__seal { display: none; }
+.ts-style-balloons .ts-stamp { border-color: var(--ts-clear); }
+.ts-style-balloons .ts-stamp > .ts-frame {
+    display: flex;
+    --hand: "box";
+    --hand-r: "--ts-radius-m";
+    --hand-face: var(--ts-clear);
+    --hand-ink: var(--ts-hair);
+    --hand-lip: "0";
+    --hand-breaks: 2;
+}
+.ts-style-balloons .ts-stamp--got > .ts-frame { --hand-ink: var(--ts-accent); --hand-lip: "--ts-outline-width"; --hand-lip-x: "--ts-outline-width"; }
+.ts-style-balloons .ts-stamp__seal { border-color: var(--ts-clear); background-color: var(--ts-clear); }
+.ts-style-balloons .ts-stamp__seal > .ts-frame { display: flex; --hand: "circle"; --hand-face: var(--ts-accent); --hand-lip: "0"; --hand-lw: 0.7; }
 .ts-style-balloons .ts-stamp--got { --ts-stamp-tilt: var(--ts-tilt-badge); border-top-left-radius: var(--ts-radius-s); border-top-right-radius: var(--ts-radius-s); border-bottom-left-radius: var(--ts-radius-s); border-bottom-right-radius: var(--ts-radius-s); }
 .ts-style-glass .ts-stamp--got { border-width: var(--ts-chosen-border); }

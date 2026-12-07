@@ -57,6 +57,7 @@ namespace TileStories.AppShell
             UiCueService.Apply(design.cues);
             BrightLightReader.Apply(design.bright_light);
             TsNotice.UseLook(design.components != null ? design.components.notice : null);
+            SubRowView.UseLines(design.components != null ? design.components.subRow : null);
         }
 
         // The knobs that hold cells, by knob; null when none does (every knob shows its style's own)

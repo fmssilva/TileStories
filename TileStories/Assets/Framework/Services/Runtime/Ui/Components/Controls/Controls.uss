@@ -35,6 +35,22 @@
 .ts-switch:checked > .unity-toggle__input { background-color: var(--ts-accent); }
 .ts-switch:checked .ts-switch__knob { align-self: flex-end; background-color: var(--ts-on-accent); }
 .ts-motion-reduced .ts-switch__knob { transition-duration: 0s; }
+.ts-style-balloons .ts-switch > .unity-toggle__input { justify-content: flex-start; border-color: var(--ts-clear); background-color: var(--ts-clear); }
+.ts-style-balloons .ts-switch > .unity-toggle__input > .ts-frame {
+    display: flex;
+    --hand: "pill";
+    --hand-face: var(--ts-line);
+    --hand-lip: "--ts-outline-width";
+    --hand-lip-x: "--ts-outline-width";
+    --hand-lip-col: var(--ts-shadow-hard);
+    --hand-lw: 0.85;
+}
+.ts-style-balloons .ts-switch:checked > .unity-toggle__input { justify-content: flex-end; background-color: var(--ts-clear); }
+.ts-style-balloons .ts-switch:checked > .unity-toggle__input > .ts-frame { --hand-face: var(--ts-accent); }
+.ts-style-balloons .ts-switch:focus > .unity-toggle__input > .ts-frame, .ts-style-balloons .ts-switch.ts--focus > .unity-toggle__input > .ts-frame { --hand-ring: var(--ts-accent-ring); }
+.ts-style-balloons .ts-switch__knob { background-color: var(--ts-clear); }
+.ts-style-balloons .ts-switch:checked .ts-switch__knob { background-color: var(--ts-clear); }
+.ts-style-balloons .ts-switch__knob > .ts-frame { display: flex; --hand: "circle"; --hand-face: var(--ts-surface); --hand-lip: "0"; --hand-lw: 0.7; }
 
 /* ----- Segmented: 2-5 segments in a 40 pt track; the chosen one bold on a raised thumb, or the accent with its check ----- */
 .ts-seg {
@@ -145,6 +161,18 @@
     background-color: var(--ts-surface);
 }
 .ts-slider__track .unity-base-slider__dragger-border { display: none; }
+.ts-style-balloons .ts-slider__track .unity-base-slider__tracker { border-color: var(--ts-clear); background-color: var(--ts-clear); }
+.ts-style-balloons .ts-slider__track .unity-base-slider__tracker > .ts-frame { display: flex; --hand: "pill"; --hand-face: var(--ts-surface-2); --hand-lip: "0"; --hand-lw: 0.7; --hand-shine: "none"; }
+.ts-style-balloons .ts-slider__knob { border-color: var(--ts-clear); background-color: var(--ts-clear); }
+.ts-style-balloons .ts-slider__knob > .ts-frame {
+    display: flex;
+    --hand: "circle";
+    --hand-face: var(--ts-surface);
+    --hand-lip: "--ts-outline-width";
+    --hand-lip-x: "--ts-outline-width";
+    --hand-lip-col: var(--ts-shadow-hard);
+}
+.ts-style-balloons .ts-slider:focus .ts-slider__knob > .ts-frame, .ts-style-balloons .ts-slider.ts--focus .ts-slider__knob > .ts-frame, .ts-style-balloons .ts-slider.ts--pressed .ts-slider__knob > .ts-frame { --hand-ring: var(--ts-accent-ring); }
 /* the marks (F8): the answer's pin across the track, its words above it; the ends' words under the track */
 .ts-slider__pin { position: absolute; top: var(--ts-space-2); bottom: var(--ts-space-2); width: var(--ts-chosen-border); background-color: var(--ts-correct); }
 .ts-slider__pin-words { position: absolute; bottom: 100%; left: 0; translate: -50% 0; font-size: var(--ts-size-eyebrow); -unity-font-style: bold; color: var(--ts-correct); padding: 0; margin: 0; white-space: nowrap; }

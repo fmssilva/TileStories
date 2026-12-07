@@ -269,8 +269,7 @@ namespace TileStories.Services
                     mix.a = 1f;
                     Add(geo, fd, mix);
                     double up = Math.Max(2, s.Lw * 1.3);
-                    var raised = Clip(Face(G.C, 0, -up), fd);
-                    if (raised.Length > 2) Add(geo, raised, s.Face);
+                    Add(geo, Raised(G.C, up), s.Face);
                 }
                 else Add(geo, fd, s.Face);
             }
@@ -418,32 +417,11 @@ namespace TileStories.Services
             geo.Top = 2; geo.Right = o; geo.Bottom = 2; geo.Left = o;
         }
 
-        private static Vector2[] Clip(Vector2[] subject, Vector2[] clip)
+        private static Vector2[] Raised(double[][] C, double up)
         {
-            var output = new List<Vector2>(subject);
-            float area = 0;
-            for (int i = 0; i < clip.Length; i++) { var a = clip[i]; var b = clip[(i + 1) % clip.Length]; area += a.x * b.y - b.x * a.y; }
-            float sign = area >= 0 ? 1 : -1;
-            for (int i = 0; i < clip.Length && output.Count > 0; i++)
-            {
-                Vector2 a = clip[i], b = clip[(i + 1) % clip.Length];
-                bool Inside(Vector2 p) => sign * ((b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x)) >= 0;
-                var input = output;
-                output = new List<Vector2>();
-                for (int j = 0; j < input.Count; j++)
-                {
-                    Vector2 cur = input[j], prev = input[(j + input.Count - 1) % input.Count];
-                    bool ci = Inside(cur), pi = Inside(prev);
-                    if (ci != pi)
-                    {
-                        Vector2 d1 = cur - prev, d2 = b - a;
-                        float den = d1.x * d2.y - d1.y * d2.x;
-                        if (Mathf.Abs(den) > 1e-6f) { float t = ((a.x - prev.x) * d2.y - (a.y - prev.y) * d2.x) / den; output.Add(prev + d1 * t); }
-                    }
-                    if (ci) output.Add(cur);
-                }
-            }
-            return output.ToArray();
+            var pts = new Vector2[C.Length];
+            for (int i = 0; i < C.Length; i++) pts[i] = V(C[i][0], C[i][1] - up * Math.Max(0, C[i][3]));
+            return pts;
         }
     }
 }

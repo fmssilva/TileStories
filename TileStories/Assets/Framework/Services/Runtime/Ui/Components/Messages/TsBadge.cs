@@ -23,6 +23,7 @@ namespace TileStories.Services
         {
             AddToClassList(Block);
             pickingMode = PickingMode.Ignore;
+            Add(TsParts.Frame());
             _check.AddToClassList(Block + "__check");
             Add(_check);
             _words.AddToClassList(Block + "__words");

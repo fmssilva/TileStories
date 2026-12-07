@@ -646,6 +646,7 @@ TileStories/Assets/Framework/Services/Runtime/Ui/Components/Icons	the UI line ic
 TileStories/Assets/Framework/Services/Runtime/Ui/Components/Lists	the list row, the Tile and the Stamp, their family USS
 TileStories/Assets/Framework/Services/Runtime/Ui/Components/Messages	notices, toasts, badges, progress (dots, bar, segments, ring), their family USS
 TileStories/Assets/Framework/Services/Runtime/Ui/Components/Surfaces	the Panel, Sheet, Top bar, Dialog and RoughFrame, their family USS
+TileStories/Assets/Framework/Services/Runtime/Ui/Components/Nav	the Sub-row (SubRowView), its family USS
 TileStories/Assets/Framework/Services/Runtime/Ui/Components/Talk	the Choice and the Bubble, their family USS
 TileStories/Assets/Framework/Services/Runtime/Ui/Components/Type	the type roles and the tiles loader, their family USS
 TileStories/Assets/Framework/Services/Runtime/Ui/Frames	Playful's 34 hand-drawn 9-slice frames (the Lab's SVGs as PNG, 200 px per unit)

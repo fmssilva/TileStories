@@ -84,6 +84,8 @@
 .ts-buttons-soft .ts-btn--role-media > .ts-btn__words, .ts-buttons-bold .ts-btn--role-media > .ts-btn__words { color: var(--ts-role-media-ink); }
 .ts-buttons-soft .ts-btn--role-play > .ts-btn__words, .ts-buttons-bold .ts-btn--role-play > .ts-btn__words { color: var(--ts-role-play-ink); }
 
+.ts-btn--open > .ts-ring { display: flex; color: var(--ts-accent-ring); }
+
 /* Playful: every button and disc wears the hand generator (TsRoughFrame, the Lab's --hand contract); states are its lip, ring or face */
 .ts-style-balloons .ts-btn {
     border-color: var(--ts-clear);
@@ -125,7 +127,7 @@
 .ts-style-balloons.ts-buttons-soft .ts-btn--role-media > .ts-frame, .ts-style-balloons.ts-buttons-bold .ts-btn--role-media > .ts-frame { --hand-face: var(--ts-role-media); --hand-lip-col: var(--ts-role-media-lip); }
 .ts-style-balloons.ts-buttons-soft .ts-btn--role-play > .ts-frame, .ts-style-balloons.ts-buttons-bold .ts-btn--role-play > .ts-frame { --hand-face: var(--ts-role-play); --hand-lip-col: var(--ts-role-play-lip); }
 .ts-style-balloons .ts-btn:disabled > .ts-frame { --hand-lip: "0"; --hand-lip-x: "0"; }
-.ts-style-balloons .ts-btn:focus > .ts-frame, .ts-style-balloons .ts-btn.ts--focus > .ts-frame { --hand-ring: var(--ts-accent-ring); }
+.ts-style-balloons .ts-btn:focus > .ts-frame, .ts-style-balloons .ts-btn.ts--focus > .ts-frame, .ts-style-balloons .ts-btn--open > .ts-frame { --hand-ring: var(--ts-accent-ring); }
 .ts-style-balloons .ts-btn:active > .ts-frame, .ts-style-balloons .ts-btn.ts--pressed > .ts-frame { --hand-lip: "0"; --hand-lip-x: "0"; }
 .ts-style-balloons .ts-btn:active, .ts-style-balloons .ts-btn.ts--pressed {
     scale: 1 1;

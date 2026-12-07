@@ -56,20 +56,22 @@
 .ts-choice__opt--on { border-width: var(--ts-choice-border); border-color: var(--ts-accent); }
 .ts-choice__opt--on > .ts-choice__mark { visibility: visible; }
 
-.ts-style-balloons .ts-choice__opt {
-    border-width: var(--ts-outline-width);
-    border-bottom-width: var(--ts-lip-m);
-    border-color: var(--ts-outline);
-    border-bottom-color: var(--ts-shadow-hard);
-    border-top-left-radius: var(--ts-radius-l);
-    border-top-right-radius: var(--ts-radius-m);
-    border-bottom-right-radius: var(--ts-radius-l);
-    border-bottom-left-radius: var(--ts-radius-m);
-    background-color: var(--ts-surface);
+.ts-style-balloons .ts-choice__opt { border-color: var(--ts-clear); background-color: var(--ts-clear); }
+.ts-style-balloons .ts-choice__opt > .ts-ring { display: none; }
+.ts-style-balloons .ts-choice__opt > .ts-frame {
+    display: flex;
+    --hand: "box";
+    --hand-r: "--ts-radius-l";
+    --hand-face: var(--ts-tonal);
+    --hand-lip: "--ts-lip-m";
+    --hand-lip-col: var(--ts-shadow-hard);
 }
-.ts-style-balloons .ts-choice__opt--on { background-color: var(--ts-role-story); border-color: var(--ts-outline); }
+.ts-style-balloons .ts-choice__opt--on { border-color: var(--ts-clear); }
+.ts-style-balloons .ts-choice__opt--on > .ts-frame { --hand-face: var(--ts-role-story); --hand-lip: "--ts-lip-s"; --hand-lip-col: var(--ts-role-story-lip); }
 .ts-style-balloons .ts-choice__opt--on .ts-choice__words, .ts-style-balloons .ts-choice__opt--on .ts-choice__sub { color: var(--ts-role-story-ink); }
-.ts-style-balloons .ts-choice__opt:active { translate: 0 var(--ts-lip-m); border-bottom-width: var(--ts-outline-width); }
+.ts-style-balloons .ts-choice__opt:focus > .ts-frame, .ts-style-balloons .ts-choice__opt.ts--focus > .ts-frame { --hand-ring: var(--ts-accent-ring); }
+.ts-style-balloons .ts-choice__opt:active > .ts-frame { --hand-lip: "0"; }
+.ts-style-balloons .ts-choice__opt:active { translate: 0 var(--ts-lip-m); }
 
 /* ----- Bubble: solid on the card or glass over the camera, a tail on any side (one size), signed, its actions ----- */
 .ts-bubble {

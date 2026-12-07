@@ -17,8 +17,10 @@ namespace TileStories.Services
             AddToClassList(Block);
             var knob = new VisualElement { name = "knob", pickingMode = PickingMode.Ignore };
             knob.AddToClassList(Block + "__knob");
-            var track = this.Q(className: checkmarkUssClassName)?.parent;
-            (track ?? this).Add(knob);
+            var track = this.Q(className: checkmarkUssClassName)?.parent ?? this;
+            track.Insert(0, TsParts.Frame());
+            knob.Add(TsParts.Frame());
+            track.Add(knob);
             SetValueWithoutNotify(on);
         }
     }

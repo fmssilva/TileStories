@@ -101,5 +101,73 @@ namespace TileStories.Editor.Tests
             spec.Face = cream;
             Assert.AreEqual(navy, HandShapeRule.Ink(spec), "a line already readable on its face stays");
         }
+
+        private static bool InsideOrOn(Vector2 p, Vector2[] poly, float tolerance)
+        {
+            bool inside = false;
+            for (int i = 0, j = poly.Length - 1; i < poly.Length; j = i++)
+            {
+                Vector2 a = poly[i], b = poly[j];
+                if ((a.y > p.y) != (b.y > p.y) && p.x < (b.x - a.x) * (p.y - a.y) / (b.y - a.y) + a.x) inside = !inside;
+                Vector2 ab = b - a;
+                float t = Mathf.Clamp01(Vector2.Dot(p - a, ab) / Mathf.Max(ab.sqrMagnitude, 1e-6f));
+                if (Vector2.Distance(p, a + ab * t) <= tolerance) return true;
+            }
+            return inside;
+        }
+
+        [Test]
+        public void Volume_TheRaisedFace_KeepsTheTopAndLiftsOnlyTheFoot_InsideTheFace()
+        {
+            var face = new Color(0.98f, 0.95f, 0.88f);
+            var spec = new HandSpec { Shape = HandShapeKind.Box, W = 300, H = 160, R = 28, Seed = 3, Lw = 2, Amp = 2.5, Face = face, Ink = Color.black, LipCol = Color.black, Volume = true };
+            var geo = HandShapeRule.Build(spec);
+            Color mix = (Color32)Color.Lerp(face, Color.black, 0.16f);
+            mix.a = 1f;
+            var shade = geo.Polys.Single(p => p.Fill == mix).Points;
+            var raised = geo.Polys.Single(p => p.Fill == face).Points;
+            float up = Mathf.Max(2f, (float)spec.Lw * 1.3f);
+            Assert.AreEqual(shade.Min(v => v.y), raised.Min(v => v.y), 0.01f, "the raised face keeps the top edge");
+            Assert.AreEqual(shade.Max(v => v.y) - up, raised.Max(v => v.y), 0.6f, "the raised face lifts the foot by the volume step");
+            Assert.AreEqual(shade.Min(v => v.x), raised.Min(v => v.x), 0.6f, "the sides keep their reach: the shade shows only at the foot");
+            Assert.AreEqual(shade.Max(v => v.x), raised.Max(v => v.x), 0.6f, "the sides keep their reach: the shade shows only at the foot");
+            foreach (var v in raised) Assert.IsTrue(InsideOrOn(v, shade, 0.05f), $"every raised point lies on the face: {v}");
+        }
+
+        private static ThemeAsset BalloonTheme(string outline, string lo, string hi, string breaks, string volume)
+        {
+            var theme = ScriptableObject.CreateInstance<ThemeAsset>();
+            var balloon = new ThemeMaterial { key = "balloon" };
+            foreach (var (k, v) in new[] { ("outline", outline), ("lineLo", lo), ("lineHi", hi), ("lineBreaks", breaks), ("volume", volume) })
+                balloon.options.Add(new ThemeMaterialOption { key = k, value = v });
+            var lines = new List<ThemeHandLine> { new ThemeHandLine { key = "hand", lo = 0.62f, hi = 1.32f, breaks = 1f }, new ThemeHandLine { key = "gen", lo = 1f, hi = 1f, breaks = 0f } };
+            theme.ReplaceValues(null, null, null, null, null, null, new List<ThemeMaterial> { balloon }, lines);
+            return theme;
+        }
+
+        [Test]
+        public void TheLine_ReadsTheBalloonOptions_FromTheThemeAsset()
+        {
+            var shipped = HandLine.For(ThemeController.Load(ThemeController.DefaultThemeKey));
+            Assert.AreEqual(0.62f, shipped.lo, 1e-4f, "the shipped asset: Line thin 0.62");
+            Assert.AreEqual(1.32f, shipped.hi, 1e-4f, "the shipped asset: Line thick 1.32");
+            Assert.AreEqual(1f, shipped.breaks, 1e-4f, "the shipped asset: Line breaks 1");
+            Assert.IsTrue(shipped.volume, "the shipped asset: Volume On");
+            var theme = BalloonTheme("hand", "0.5", "1.6", "2", "off");
+            var genTheme = BalloonTheme("gen", "0.5", "1.6", "2", "on");
+            try
+            {
+                var line = HandLine.For(theme);
+                Assert.AreEqual(0.5f, line.lo, 1e-4f, "Line thin from the asset");
+                Assert.AreEqual(1.6f, line.hi, 1e-4f, "Line thick from the asset");
+                Assert.AreEqual(2f, line.breaks, 1e-4f, "Line breaks from the asset");
+                Assert.IsFalse(line.volume, "Volume Off from the asset");
+                var gen = HandLine.For(genTheme);
+                Assert.AreEqual(1f, gen.lo, 1e-4f, "another outline kind takes its own line, never the Hand-drawn rows");
+                Assert.AreEqual(0f, gen.breaks, 1e-4f, "Generated: no breaks");
+                Assert.IsTrue(gen.volume, "Volume On");
+            }
+            finally { Object.DestroyImmediate(theme); Object.DestroyImmediate(genTheme); }
+        }
     }
 }

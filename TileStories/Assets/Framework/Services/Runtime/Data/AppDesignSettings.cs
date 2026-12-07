@@ -12,7 +12,7 @@ namespace TileStories.Services
     //   - bright_light: Auto or Off, and the brightness it starts at;
     //   - motion_reduced: what Reduce Motion does to a transition, a 0.2 s fade or a cut;
     //   - cues: the six UI cues, the haptics and sound masters;
-    //   - components: the shared components' plain options (the app-state notices' look).
+    //   - components: the shared components' plain options (the app-state notices' look, the Sub-row's lines).
     // Services' record in TileStories.Data (Services/Runtime/Data); AppShell's AppDesignHost applies it to ThemeController and UiCueService.
     [Serializable]
     public class AppDesignSettings
@@ -32,6 +32,7 @@ namespace TileStories.Services
     {
         // App-state notices' look: "disc" Status disc | "edge" Edge strip | "tile" Icon tile (TsNotice.Looks)
         public string notice = "disc";
+        public string subRow = "both";
     }
 
     // The style each Theme wears, by the Theme's key (a style of the catalogue: "glass", "balloons"); "" = the theme asset's own map

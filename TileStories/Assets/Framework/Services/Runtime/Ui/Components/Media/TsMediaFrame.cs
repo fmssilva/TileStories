@@ -34,6 +34,7 @@ namespace TileStories.Services
             _picture.AddToClassList(Block + "__picture");
             _picture.RadiusToken = "--ts-radius-m";
             _frame.Add(_picture);
+            _frame.Add(TsParts.Frame());
             Add(_frame);
             _caption.AddToClassList(Block + "__caption");
             Add(_caption);

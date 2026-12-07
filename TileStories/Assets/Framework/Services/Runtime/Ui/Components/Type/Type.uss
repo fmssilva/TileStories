@@ -116,3 +116,8 @@
 }
 .ts-skeleton__line--short { width: 60%; margin-top: var(--ts-space-2); }
 .ts-skeleton--low .ts-skeleton__pic, .ts-skeleton--low .ts-skeleton__line { opacity: var(--ts-alpha-faint); }
+
+.ts-mark { align-self: flex-start; }
+.ts-style-balloons .ts-mark { padding: var(--ts-space-1) var(--ts-space-2); }
+.ts-style-balloons .ts-mark > .ts-frame { display: flex; --hand: "brush"; --hand-face: var(--ts-role-guide); --hand-lip: "0"; }
+.ts-style-balloons .ts-mark > .ts-mark__words { color: var(--ts-role-guide-ink); }

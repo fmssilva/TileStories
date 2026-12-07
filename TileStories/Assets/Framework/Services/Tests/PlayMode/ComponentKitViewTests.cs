@@ -51,7 +51,13 @@ namespace TileStories.Tests
             public TsChip Chrome;
             public TsText ContentTitle;
             public VisualElement Content;
-            public TsNotice System;
+            public TsNotice System, Toast;
+            public TsPanel Solid, Glass, Ink;
+            public TsTile Tile;
+            public TsSwitch SwitchOn, SwitchOff;
+            public TsChoice Choice;
+            public SubRowView SubRow;
+            public TsMark Mark;
             public override string ToString() => Style + " " + Mode;
         }
 
@@ -147,8 +153,28 @@ namespace TileStories.Tests
             l.Content.Add(plate);
             l.Content.Add(l.ContentTitle);
             l.System = new TsNotice("You are offline.", "system", "warn");
-            foreach (var e in new VisualElement[] { l.Seg, l.SegList, l.Slider, l.Bar, l.Ring, l.Segments, l.Over, l.Fits, l.BubbleDown, l.StampS, l.StampL, l.StampSlot,
-                         sheetBox, dialogBox, l.Compact, l.Correct, l.Media, l.MediaArch, l.LookMasked, l.Chrome, l.Content, l.System })
+            l.Toast = new TsNotice("Tap a tile to hear its story.", "toast");
+            l.Solid = new TsPanel("solid");
+            l.Solid.Add(new TsText("A solid panel", "heading"));
+            l.Glass = new TsPanel("glass");
+            l.Glass.Add(new TsText("Glass", "label"));
+            l.Ink = new TsPanel("ink");
+            l.Ink.Add(new TsText("Ink", "label"));
+            l.Tile = new TsTile("The twin-tower church", "2 min away", null);
+            l.SwitchOn = new TsSwitch(true);
+            l.SwitchOff = new TsSwitch(false);
+            l.Choice = new TsChoice("list");
+            l.Choice.AddOption("Expert", "Dates and sources", "expert");
+            l.Choice.AddOption("Fun", "Short stories", "people");
+            l.Choice.Select(0);
+            l.SubRow = new SubRowView();
+            l.SubRow.AddButton("Guide", "spark", "guide");
+            l.SubRow.AddButton("Media", "image", "media");
+            l.SubRow.AddSub("Gallery");
+            l.SubRow.Open = 1;
+            l.Mark = new TsMark("The marked line", "title");
+            foreach (var e in new VisualElement[] { l.SubRow, l.Seg, l.SegList, l.Slider, l.Bar, l.Ring, l.Segments, l.Over, l.Fits, l.BubbleDown, l.StampS, l.StampL, l.StampSlot,
+                         sheetBox, dialogBox, l.Compact, l.Correct, l.Media, l.MediaArch, l.LookMasked, l.Chrome, l.Content, l.System, l.Toast, l.Solid, l.Glass, l.Ink, l.Tile, l.SwitchOn, l.SwitchOff, l.Choice, l.Mark })
             {
                 // - the page is taller than the panel: nothing shrinks to fit it (a part's own height is what is measured)
                 e.style.flexShrink = 0f;
@@ -187,6 +213,107 @@ namespace TileStories.Tests
         private string _measured = "";
 
         private static HandSpec Hand(VisualElement part) => part.Children().OfType<TsRoughFrame>().FirstOrDefault()?.Spec;
+
+        private static VisualElement Part(VisualElement view, string cls) => view.Q(className: cls) ?? throw new AssertionException($"{view.name}: a {cls} part");
+
+        // Each App tab part, the shape the generator draws it in Playful and its face token ("" = a clear face: the line only)
+        private static IEnumerable<(string what, VisualElement owner, HandShapeKind shape, string face)> DrawnParts(Look l) => new[]
+        {
+            ("solid panel", (VisualElement)l.Solid, HandShapeKind.Box, "--ts-panel"),
+            ("glass panel", l.Glass, HandShapeKind.Box, "--ts-app-glass"),
+            ("Ink plate", l.Ink, HandShapeKind.Box, ""),
+            ("sheet", Part(l.Sheet, "ts-sheet"), HandShapeKind.Box, ""),
+            ("dialog", Part(l.Dialog, "ts-dialog"), HandShapeKind.Box, "--ts-panel"),
+            ("top bar glass band", l.Compact, HandShapeKind.Box, ""),
+            ("tile", l.Tile, HandShapeKind.Box, "--ts-surface"),
+            ("stamp", l.StampL, HandShapeKind.Box, ""),
+            ("stamp seal", Part(l.StampL, "ts-stamp__seal"), HandShapeKind.Circle, "--ts-accent"),
+            ("switch off", Part(l.SwitchOff, "unity-toggle__input"), HandShapeKind.Pill, "--ts-line"),
+            ("switch on", Part(l.SwitchOn, "unity-toggle__input"), HandShapeKind.Pill, "--ts-accent"),
+            ("switch knob", Part(l.SwitchOn, "ts-switch__knob"), HandShapeKind.Circle, "--ts-surface"),
+            ("slider track", Part(l.Slider, "unity-base-slider__tracker"), HandShapeKind.Pill, "--ts-surface-2"),
+            ("slider thumb", Part(l.Slider, "ts-slider__knob"), HandShapeKind.Circle, "--ts-surface"),
+            ("choice", l.Choice.Q(className: "ts-choice__opt"), HandShapeKind.Box, "--ts-role-story"),
+            ("choice not chosen", l.Choice.Query(className: "ts-choice__opt").AtIndex(1), HandShapeKind.Box, "--ts-tonal"),
+            ("media frame", Part(l.Media, "ts-media__frame"), HandShapeKind.Box, ""),
+            ("badge", l.Correct, HandShapeKind.Pill, "--ts-correct-fill"),
+            ("toast", l.Toast, HandShapeKind.Pill, "--ts-tonal"),
+            ("sub-row tab", l.SubRow.Tab, HandShapeKind.Pill, "--ts-accent"),
+            ("sub-row rule", l.SubRow.Rule, HandShapeKind.Pill, "--ts-ink"),
+            ("brush mark", l.Mark, HandShapeKind.Brush, "--ts-role-guide"),
+        };
+
+        [Test]
+        public void EveryAppTabPart_WearsTheGenerator_InPlayfulOnly()
+        {
+            foreach (var l in _looks)
+            {
+                foreach (var (what, owner, shape, face) in DrawnParts(l))
+                {
+                    var spec = Hand(owner);
+                    if (l.Style == "premium") { Assert.IsNull(spec, $"{l}: the {what} draws no hand frame in Premium"); continue; }
+                    Assert.IsNotNull(spec, $"{l}: the {what} wears the hand generator");
+                    Assert.AreEqual(shape, spec.Shape, $"{l}: the {what}'s shape");
+                    Assert.Greater(spec.W, 0d, $"{l}: the {what}'s frame has its part's width");
+                    AssertColour(face == "" ? new Color(0, 0, 0, 0) : Token(l, face), spec.Face, $"{l}: the {what}'s face ({(face == "" ? "clear" : face)})");
+                }
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator SubRow_ARealTap_OpensSwitchesAndClosesItsSecondRow_TheLinesFollowThePick()
+        {
+            foreach (var l in _looks)
+            {
+                foreach (var other in _looks) other.Root.style.display = other == l ? DisplayStyle.Flex : DisplayStyle.None;
+                yield return null;
+                var row = l.SubRow;
+                int told = -2;
+                row.OpenChanged += i => told = i;
+                Assert.AreEqual(1, row.Open, $"{l}: precondition: Media open");
+                Assert.AreEqual(DisplayStyle.Flex, row.SecondRow.resolvedStyle.display, $"{l}: precondition: its second row shows");
+                Assert.Less(row.Cells[1].worldBound.y, row.Cells[0].worldBound.y, $"{l}: the open button rides above the rest");
+                yield return CardTestInput.Tap(row.panel, row.Buttons[0].worldBound.center);
+                yield return null;
+                Assert.AreEqual(0, told, $"{l}: a tap on Guide while Media is open opens Guide (the others stay tappable)");
+                Assert.AreSame(row.Cells[0], row.Tab.parent, $"{l}: the short line moves under the open button");
+                Assert.IsTrue(row.Buttons[0].ClassListContains("ts-btn--open") && !row.Buttons[1].ClassListContains("ts-btn--open"), $"{l}: one open button");
+                Assert.AreEqual(Visibility.Visible, row.Tab.resolvedStyle.visibility, $"{l}: Lines Both: the short line shows");
+                Assert.Greater(row.Tab.layout.width, 0f, $"{l}: the short line spans its button");
+                Assert.Greater(row.Rule.layout.width, row.Tab.layout.width, $"{l}: the long line runs across the row, wider than the short one");
+                yield return CardTestInput.Tap(row.panel, row.Buttons[0].worldBound.center);
+                yield return null;
+                Assert.AreEqual(-1, told, $"{l}: a tap on the open button closes it");
+                Assert.AreEqual(DisplayStyle.None, row.SecondRow.resolvedStyle.display, $"{l}: closed: no second row");
+                Assert.IsNull(row.Tab.parent, $"{l}: closed: no short line");
+                try
+                {
+                    SubRowView.UseLines("long");
+                    row.Lines = "";
+                    row.Open = 1;
+                    yield return null;
+                    Assert.AreEqual(Visibility.Hidden, row.Tab.resolvedStyle.visibility, $"{l}: the app's pick Long only hides the short line");
+                    Assert.Greater(row.Rule.layout.width, 0f, $"{l}: Long only keeps the long line");
+                }
+                finally
+                {
+                    SubRowView.ResetStaticState();
+                    row.Lines = "";
+                }
+            }
+        }
+
+        [Test]
+        public void ThePanelSprites_AreRetired_FromTheKit()
+        {
+            foreach (var l in _looks.Where(x => x.Style == "playful"))
+            foreach (var owner in new VisualElement[] { l.Solid, Part(l.Sheet, "ts-sheet"), Part(l.Dialog, "ts-dialog"), l.Tile })
+            {
+                var frame = owner.Children().OfType<TsRoughFrame>().First();
+                Assert.IsNull(frame.resolvedStyle.backgroundImage.texture, $"{l}: {owner.name}'s frame paints no 9-slice picture");
+                Assert.IsNull(frame.resolvedStyle.backgroundImage.sprite, $"{l}: {owner.name}'s frame paints no 9-slice sprite");
+            }
+        }
 
         private static Color Ground(VisualElement part) => Hand(part)?.Face ?? part.resolvedStyle.backgroundColor;
 
@@ -315,8 +442,9 @@ namespace TileStories.Tests
                 Assert.AreEqual(l.StampL.layout.width, l.StampL.layout.height, LayoutTolerancePx, $"{l}: a stamp is square");
                 Assert.AreEqual(DisplayStyle.Flex, l.StampS.Q("seal").resolvedStyle.display, $"{l}: a collected stamp shows its seal");
                 Assert.AreEqual(DisplayStyle.None, l.StampSlot.Q("seal").resolvedStyle.display, $"{l}: a slot shows none");
-                AssertColour(Token(l, "--ts-accent"), new Color(l.StampS.resolvedStyle.borderTopColor.r, l.StampS.resolvedStyle.borderTopColor.g, l.StampS.resolvedStyle.borderTopColor.b, 1f),
-                    $"{l}: a collected stamp's frame is the accent");
+                var border = l.StampS.resolvedStyle.borderTopColor;
+                var frame = l.Style == "playful" ? Hand(l.StampS).Ink : new Color(border.r, border.g, border.b, 1f);
+                AssertColour(Token(l, "--ts-accent"), frame, $"{l}: a collected stamp's frame is the accent (Playful: its hand line)");
             }
         }
 

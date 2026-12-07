@@ -31,6 +31,7 @@ namespace TileStories.Services
         public TsTopBar(string title, string lead = "back", string trail = "close", bool compact = false, string surface = "fade")
         {
             AddToClassList(Block);
+            Add(TsParts.Frame());
             _fade.AddToClassList(Block + "__fade");
             _fade.AddManipulator(_painter);
             Add(_fade);
