@@ -23,12 +23,12 @@ const OUT = path.join(__dirname, '..', '..', 'design_review', 'wcl1'); fs.mkdirS
     const lk = st + '_' + md;
     await R(look(st, md) + 'if(ui.tap)tapClose(true);cwOff();ui.camZoom=1;ui.camX=0.5;ui.camY=0.5;camTurn(0,0,0);cwDemo();""'); await W(900);
     const cw = await J('(function(){var t=ph.querySelector(".cwall .wpanel"),a=ui.cw&&ui.cw.at,P0=ph.getBoundingClientRect(),r=t&&t.getBoundingClientRect(),A=a&&a.A;' +
-      'var over=!!(r&&A&&A.x>r.left-P0.left&&A.x<r.right-P0.left&&A.y>r.top-P0.top&&A.y<r.bottom-P0.top);return{tier:a&&a.tier,k:a&&+a.k.toFixed(2),w:r&&Math.round(r.width),over:over,line:!!ph.querySelector(\'.wp-lines[data-wl="cw"] svg.tcp-line\')}})()');
-    ok('cw ' + lk + ': placed by the fit ladder, never the blind fallback, clear of its marker, its line drawn', cw.tier && cw.tier !== 'none' && !cw.over && cw.line, cw);
+      'var over=!!(r&&A&&A.x>r.left-P0.left&&A.x<r.right-P0.left&&A.y>r.top-P0.top&&A.y<r.bottom-P0.top);var o=cwOutset(t),B=worldBand(),tt=t?phRect(t).t:0;return{tier:a&&a.tier,k:a&&+a.k.toFixed(2),w:r&&Math.round(r.width),skin:Math.round(tt-o-B.y0),over:over,line:!!ph.querySelector(\'.wp-lines[data-wl="cw"] svg.tcp-line\')}})()');
+    ok('cw ' + lk + ': placed by the fit ladder, never the blind fallback, clear of its marker, its line drawn, its skin (the Playful tape) inside the band', cw.tier && cw.tier !== 'none' && !cw.over && cw.line && cw.skin >= -1, cw);
     await shot('.ph', 'cw_' + lk + '.png');
     await R('cwOff();appTapDemo(0);ui.tap.enter=false;tapPaint();""'); await W(700);
-    const ln = await J('(function(){var l=ph.querySelector(\'.wp-lines[data-wl="tap"]\'),w=document.getElementById("world"),kids=[].slice.call(ph.children);return{layer:!!l,svg:!!(l&&l.querySelector("svg.tcp-line")),over:!!(l&&w&&kids.indexOf(l)===kids.indexOf(w)+1),holes:l?l.querySelectorAll("clipPath path").length:0,model:modelWallBoxes().length}})()');
-    ok('line ' + lk + ': On tap\'s line in its layer under the wall\'s canvas (behind the marker, the model and the float)', ln.layer && ln.svg && ln.over && ln.holes===1, ln);
+    const ln = await J('(function(){var l=ph.querySelector(\'.wp-lines[data-wl="tap"]\'),w=document.getElementById("world"),kids=[].slice.call(ph.children);return{layer:!!l,svg:!!(l&&l.querySelector("svg.tcp-line")),over:!!(l&&w&&kids.indexOf(l)===kids.indexOf(w)+1),holes:l?l.querySelectorAll("clipPath path").length:0,model:modelWallBoxes().length,share:(function(f){return f?Math.round(f.getBoundingClientRect().width/ph.getBoundingClientRect().width*100):0})(ph.querySelector(".tap-float"))}})()');
+    ok('line ' + lk + ': On tap\'s line in its layer under the wall\'s canvas (behind the marker, the model and the float)', ln.layer && ln.svg && ln.over && ln.holes===1 && ln.share<=61, ln);
     await shot('.ph', 'line_' + lk + '.png');
   }
   for (const st of ['premium', 'playful']) {

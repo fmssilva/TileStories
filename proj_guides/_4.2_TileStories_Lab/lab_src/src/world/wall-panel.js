@@ -24,6 +24,8 @@ function wpPanelPx(c){return worldSizePx(c||"cardwall",worldDistance(),ph.offset
 /* the one scale of a client's content (design px -> screen px); dh: the content's design height, the panel then never taller than the
    band (WP-63: a phone held sideways, a sheet open: the whole panel shrinks, one scale) */
 function wpScale(c,dh){var k=wpPanelPx(c)/WP_DESIGN_W;if(dh){var bd=worldBand();k=Math.min(k,(bd.y1-bd.y0)/dh)}return k}
+/* a client's most on the screen (px): its class's largest size (60 % of the width for a panel) */
+function wpMaxPx(c){return worldClamp(1e9,worldClassOf(c||"cardwall").size,ph.offsetWidth)}
 /* a client's floor on the screen (px): its class's least size (20 % of the width for a panel) */
 function wpFloorPx(c){var z=worldClassOf(c||"cardwall").size;return z.min==null||z.min===""?0:z.min_u==="%"?z.min/100*ph.offsetWidth:+z.min}
 /* the line's reach in the flat frame's px: a client's line, in cm on the real wall (the wall's scale: media/model.js modelWallCm); a client

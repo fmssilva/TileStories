@@ -209,9 +209,11 @@ function tapPaint(){var old=ph.querySelector(".tapc:not(.tapdet):not(.tapc--gone
   /* the composer's arc round the marker (flat frame's px): its box an obstacle of the solver */
   var Af={x:g.ox+p.pos.x/pl0.w*g.dw,y:g.oy+p.pos.y/pl0.h*g.dh},arc=plan.place==="arc"&&btns.length?tcpArc(p,plan,btns,Af,band,1,{x:0,y:0}):null;ui.tap.arc=arc?{box:arc.box,down:arc.down}:null;
   if(!fl){ui.tap.spot=null;if(arc){var ar=tcpArc(p,plan,btns,sw,band,1,{x:0,y:0});d.insertAdjacentHTML("beforeend",'<div class="tcp-arc">'+ar.html+'</div>');ui.tap.arc={box:ar.box,down:ar.down}}return}
-  /* the float measured at its tokens' size, then its spot: kept as the phone turns, slid into the screen when the pose pushes it out */
+  /* the float measured at its tokens' size, then its spot: kept as the phone turns, slid into the screen when the pose pushes it out.
+     Its size is the Wall panel class's (round WC-L2: a container client): its width the class's at this distance, the touch floor
+     (TAP_SCALE.fit, WP-42) only up to the class's most (60 % of the screen), never taller or wider than the band */
   var f=document.createElement("div");f.className="tap-float"+tcpClass(plan,ui.tap.media)+(plan.body==="bubble"&&plan.layers==="single"&&plan.picture!=="bleed"?" tap-float--drawn":"");
-  f.innerHTML=fl;d.appendChild(f);tcpFit(f,plan);var fw=f.offsetWidth,fh=f.offsetHeight,s=Math.max(TAP_SCALE.fit,Math.min(wpScale("ontap"),(band.x1-band.x0)/fw,(band.y1-band.y0)/fh)),
+  f.innerHTML=fl;d.appendChild(f);tcpFit(f,plan);var fw=f.offsetWidth,fh=f.offsetHeight,s=Math.min(wpMaxPx("ontap")/fw,Math.max(TAP_SCALE.fit,wpPanelPx("ontap")/fw),(band.x1-band.x0)/fw,(band.y1-band.y0)/fh),
     onWall=plan.facing!=="phone";
   /* where the body stands inside the float (a bunch's core): Media opening keeps it there (tapSpotKeep) */
   var cr0=f.querySelector(".tcp-bunch__core"),ca0=cr0&&tcpIn(f,cr0);ui.tap.anchor=ca0?{x:ca0.x*s,y:ca0.y*s}:{x:0,y:0};

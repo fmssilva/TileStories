@@ -24,8 +24,11 @@ function cwHtml(){return'<div class="cwall" role="region" aria-label="'+esc(L(D.
 function cwCardHtml(){CW_DRAWING=true;try{return cardScreen()}finally{CW_DRAWING=false}}
 /* its place: the wall panel's (size, spot, turn, the visitor's move), the card scaled into it (its content adapter: a UI document, WP-69),
    the line from its place's centre to its own; under an open control it hides */
-function cwPlace(el){if(!el||!ui.cw)return;var tab=el.querySelector(".wpanel"),card=el.querySelector(".cw-card"),k=wpScale("cardwall",CW_DESIGN_H),r=wpPlace(ui.cw,WP_DESIGN_W*k,CW_DESIGN_H*k,"cardwall");
-  if(!r){tab.classList.add("wp--under");wpLineClear("cw");return}ui.cw.at=r;var b=r.b,z=b.w/WP_DESIGN_W;
+/* the skin's reach past the panel's box (px): Playful's tape on the top-left corner (card-wall.css .cw-tab::before, about a space-5 up and
+   left); the solver and the band take the panel with it (round WC-L2: the tape never touches the search's row) */
+function cwOutset(tab){return tab&&tab.closest(".ts-touch-tape")?parseFloat(themeVar("--ts-space-5"))||24:0}
+function cwPlace(el){if(!el||!ui.cw)return;var tab=el.querySelector(".wpanel"),card=el.querySelector(".cw-card"),k=wpScale("cardwall",CW_DESIGN_H),o=cwOutset(tab),r=wpPlace(ui.cw,WP_DESIGN_W*k+o,CW_DESIGN_H*k+o,"cardwall");
+  if(!r){tab.classList.add("wp--under");wpLineClear("cw");return}ui.cw.at=r;var b={x:r.b.x+o,y:r.b.y+o,w:r.b.w-o,h:r.b.h-o},z=b.w/WP_DESIGN_W;
   tab.style.left=b.x.toFixed(1)+"px";tab.style.top=b.y.toFixed(1)+"px";tab.style.width=b.w.toFixed(1)+"px";tab.style.height=b.h.toFixed(1)+"px";
   /* the card fills the frame's inside exactly (the skin's edge round it): its 390 px scaled to the clip, its page as tall as the clip */
   var clip=el.querySelector(".cw-clip");z=(clip.offsetWidth||b.w)/WP_DESIGN_W;card.style.height=((clip.offsetHeight||b.h)/z).toFixed(1)+"px";card.style.transform="scale("+z.toFixed(4)+")";ui.cw.z=z;
