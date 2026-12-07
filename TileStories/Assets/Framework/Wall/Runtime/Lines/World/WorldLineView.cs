@@ -10,7 +10,7 @@ namespace TileStories.Wall
     public sealed class WorldLineView : MonoBehaviour
     {
         // The halo's extra width round the core (pt each side)
-        public const float HaloPt = 1.5f;
+        public const float HaloPt = (float)OnTapDecl.HaloPt;
 
         private LineRenderer _core;
         private LineRenderer _halo;

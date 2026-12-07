@@ -16,7 +16,8 @@ namespace TileStories.Wall
     //     at most the class's line (cm);
     //   - the spot: WorldSpotRule's free side in the flat frame, kept while it fits, inside the one band (WorldLayer), a touch target of
     //     its line kept in view when the place is off the screen;
-    //   - the size: the class's cm at the visitor's distance inside its screen limits (WorldSizeRule), one scale for the content;
+    //   - the size: the class's cm at the visitor's distance inside its screen limits (WorldSizeRule), never taller than the band, one
+    //     scale for the content;
     //   - the turn toward the camera, up to the class's cap (WallPanelTurnRule); LiftCm off the wall;
     //   - the visitor's pinch (size), two-finger drag (move) and double tap (back to its place); MovedChanged tells the Mini, which shows
     //     Back to its place while it is moved (Home);
@@ -36,6 +37,8 @@ namespace TileStories.Wall
         // World units per panel pixel of a World Space UIDocument at scale 1 (the world panel settings' Pixels Per Unit: 100)
         public const float UnitsPerPanelPx = 0.01f;
         public const string RootClass = "ts-wall-panel";
+        // A content's page inside its frame (WallPanel.uss: the card's open sheet behind its words)
+        public const string PageClass = "ts-wall-panel__page";
 
         private static readonly CustomStyleProperty<Color> LineTone = new("--ts-wall-panel-line");
         private static readonly CustomStyleProperty<Color> HaloTone = new("--ts-wall-panel-halo");
@@ -74,6 +77,8 @@ namespace TileStories.Wall
         public bool Placed { get; private set; }
         // The free side was found within the line's reach (false: anywhere, the place too far for its 60 cm)
         public bool InReach { get; private set; }
+        // Its size cut to the band's height this frame (a landscape phone: the band shorter than the panel)
+        public bool Capped { get; private set; }
 
         // Moved by the visitor (true) or back to its place (false): the Mini's Back to its place follows it
         public event Action<bool> MovedChanged;
@@ -245,12 +250,17 @@ namespace TileStories.Wall
             PanelPt = WorldSizeRule.Px(Class, fr.DistanceM, f.W);
             double s = WorldSizeRule.DesignScale(PanelPt), w = DesignSize.x * s, h = DesignSize.y * s;
             var band = _layer.Band(f);
+            // - never taller than the band (a landscape phone): the whole panel smaller, one scale (WP-63)
+            Capped = h > band.Height && band.Height > 1;
+            if (Capped) { s *= band.Height / h; w = DesignSize.x * s; h = band.Height; }
 
             // - the free side in the flat frame, kept while it fits (the line's reach, else anywhere)
             var A = fr.Flat(anchorW);
             var obstacles = new List<SpotBox> { Around(A) };
             foreach (var m in _session.SpawnedMarkers)
                 if (m != null && m != _anchor && m.gameObject.activeInHierarchy) obstacles.Add(Around(fr.Flat(m.transform.position)));
+            // - the screen's pieces at the side (the zoom buttons, the guide's button): seen on the screen, kept clear of in the flat frame
+            foreach (var r in _layer.Rows(WorldRow.Side)) obstacles.Add(FlatOf(fr, r, anchorW));
             Func<double, double, ScreenPoint> project = null;
             if (!fr.Square) project = (x, y) => fr.Seen(fr.WallOfFlat(new SpotPoint(x, y)));
             var look = new WorldSpotLook(SpotPlace.Auto, LookGapPt);
@@ -315,6 +325,18 @@ namespace TileStories.Wall
                 p < lo ? (lo - p) / (c - p) : p > hi ? (hi - p) / (c - p) : 0;
             double t = Math.Max(0, Math.Min(1, Math.Max(Enter(a.X, cx, b.X, b.X + b.W), Enter(a.Y, cy, b.Y, b.Y + b.H))));
             return new Vector2((float)(a.X + (cx - a.X) * t), (float)(a.Y + (cy - a.Y) * t));
+        }
+
+        // A screen rectangle's box in the flat frame (its corners through the wall's plane; the Lab's wpFlatOfRect)
+        private static SpotBox FlatOf(WallPanelFrame fr, ScreenRect r, Vector3 plane)
+        {
+            double x0 = double.MaxValue, y0 = double.MaxValue, x1 = double.MinValue, y1 = double.MinValue;
+            foreach (var (x, y) in new[] { (r.L, r.T), (r.Right, r.T), (r.L, r.Bottom), (r.Right, r.Bottom) })
+            {
+                var p = fr.Flat(fr.UnderScreen(new Vector2((float)x, (float)y), plane));
+                x0 = Math.Min(x0, p.X); y0 = Math.Min(y0, p.Y); x1 = Math.Max(x1, p.X); y1 = Math.Max(y1, p.Y);
+            }
+            return new SpotBox(x0, y0, x1 - x0, y1 - y0);
         }
 
         // A touch target's box round a flat-frame point

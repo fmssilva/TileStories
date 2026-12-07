@@ -12,6 +12,9 @@ namespace TileStories.Services
         public static readonly string[] Kinds = { "glass", "balloon", "solid-lip", "solid-lip-s", "frame" };
         public const string Prefix = "ts-mat-";
         private const string FrameName = "mat-frame";
+        // The frame's strip of tape on its corner (Balloon's fun touch: shown only under the theme's ts-touch-tape; the Lab's
+        // .ts-touch-tape .cw-tab::before). A content drawn into the frame after it calls BringToFront on it to keep it on top.
+        public const string TapeClass = "ts-mat-tape";
 
         public static string ClassOf(string kind) => Prefix + kind.Replace("-lip", "--lip");
 
@@ -28,6 +31,12 @@ namespace TileStories.Services
                 frame.name = FrameName;
                 el.Insert(0, frame);
                 TsParts.Volume(el);
+            }
+            if (kind == "frame" && el.Q(className: TapeClass) == null)
+            {
+                var tape = new VisualElement { pickingMode = PickingMode.Ignore };
+                tape.AddToClassList(TapeClass);
+                el.Add(tape);
             }
         }
 

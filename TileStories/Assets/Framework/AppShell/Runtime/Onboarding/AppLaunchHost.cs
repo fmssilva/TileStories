@@ -138,10 +138,13 @@ namespace TileStories.AppShell
         public static UnityEngine.UIElements.VisualElement MakeStart() => new StartView(Settings.start, Picture());
 
         // Start's picture: the wall's own (a path under its media folder), else the framework's stock tile picture
-        public static Texture2D Picture()
+        public static Texture2D Picture() => Picture(_wall, Settings);
+
+        // The picture a wall's screens settings name (the flat wall's photo too), else the stock one
+        public static Texture2D Picture(WallSession wall, AppScreensSettings settings)
         {
-            string path = Settings.start.picture ?? "";
-            string root = _wall != null && _wall.Config != null && _wall.Config.card_settings != null ? _wall.Config.card_settings.media_resources_path : "";
+            string path = settings?.start?.picture ?? "";
+            string root = wall != null && wall.Config != null && wall.Config.card_settings != null ? wall.Config.card_settings.media_resources_path : "";
             var picture = path != "" && !string.IsNullOrEmpty(root) ? new ResourcesMediaSource(root).Load<Texture2D>(path) : null;
             return picture != null ? picture : Resources.Load<Texture2D>(StockPicture);
         }

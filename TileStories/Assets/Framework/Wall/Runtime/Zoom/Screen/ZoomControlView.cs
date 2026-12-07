@@ -67,7 +67,16 @@ namespace TileStories.Wall
             ThemeController.Apply(document.rootVisualElement);
             document.rootVisualElement.Add(_root);
             BindButtons();
+            // - the strip stands at the side of the wall's world: the wall panels keep clear of it (WorldLayer, WP-64)
+            var session = _zoom.GetComponent<WallSession>() ?? FindFirstObjectByType<WallSession>();
+            var strip = _root.Q("zoom-button-strip");
+            _unrow?.Invoke();
+            _unrow = session != null ? WorldLayer.Of(session).Add(WorldRow.Side, () => ScreenFrame.RectOf(strip)) : null;
         }
+
+        private Action _unrow;
+
+        private void OnDestroy() => _unrow?.Invoke();
 
         // Show/hide the whole overlay without re-mounting (e.g. toggle off when no
         // wall supports zoom, or when fullscreen UI takes over).

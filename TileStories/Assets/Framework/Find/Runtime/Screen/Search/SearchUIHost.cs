@@ -41,6 +41,8 @@ namespace TileStories.Find
         public bool MinimapToggledOpen { get; private set; }
         public VoiceSearchController Voice { get; private set; }
         public VisualElement TopTrailing { get; private set; }
+        private VisualElement _row;
+        private System.Action _unrow;
 
         // The UI's root element (null before it is built), for tests and screenshots
         public VisualElement Root => _root;
@@ -69,6 +71,8 @@ namespace TileStories.Find
             // - the rows read each place's name in the visitor's language: a switch writes them again
             AppWords.Changed += OnWordsChanged;
             if (FindHost.Of(wallSession).SearchIndex != null) Rebuild();
+            // - the search row bounds the wall's world from above (the wall panels, the names keep under it)
+            _unrow = WorldLayer.Of(wallSession).Add(WorldRow.Top, () => ScreenFrame.RectOf(_row));
         }
 
         private void Unsubscribe()
@@ -76,6 +80,8 @@ namespace TileStories.Find
             if (!_subscribed) return;
             _subscribed = false;
             if (wallSession != null) FindHost.Of(wallSession).SearchDataChanged -= Rebuild;
+            _unrow?.Invoke();
+            _unrow = null;
             SelectionEventBus.OnMarkerSelected -= OnSelectionChanged;
             SelectionEventBus.OnSelectionCleared -= OnSelectionCleared;
             VisitorReset.Done -= OnNewVisitor;
@@ -86,6 +92,7 @@ namespace TileStories.Find
             _root?.RemoveFromHierarchy();
             _root = null;
             _top = null;
+            _row = null;
             TopTrailing = null;
             SearchBar = null;
         }
@@ -155,7 +162,7 @@ namespace TileStories.Find
             _root.Add(bottom);
             _root.Add(top);
 
-            var row = new VisualElement { name = "search-row", pickingMode = PickingMode.Ignore };
+            var row = _row = new VisualElement { name = "search-row", pickingMode = PickingMode.Ignore };
             row.AddToClassList("search-row");
             top.Add(row);
             SearchBar = new SearchOverlayView(row);

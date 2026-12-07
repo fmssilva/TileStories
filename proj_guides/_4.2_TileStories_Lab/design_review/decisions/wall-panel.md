@@ -70,6 +70,8 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] WP-60 · Casa dos dados do contentor (fixa WP-56): `world.json` do muro (WorldDocument, família «world»), um ficheiro por muro; sem ficheiro = os valores do código (WorldClasses); `WallConfigData.world_classes` não nasce · Main 07 dez (plano WC aprovado) · WC W4 · Wall/Runtime/Records/WorldRecords.cs
 - [ ] WP-61 · Azu com um painel aberto (responde a WP-C7): cede para a borda livre (lado oposto ao tablet, acima do Mini), nunca sobre o tablet nem a linha; estados com peças da tab App: a falar = onda da cápsula ao lado dele, a ouvir (Ask) = anel do acento a pulsar + micro, parado = nada; sem balão do Azu enquanto o tablet mostra o bloco contado · rec. · WP1 · world/guide-button.js azHomePlace
 - [ ] WP-62 · Ecrã → parede: o tablet nasce do botão tocado (Parede no cabeçalho, CA-01, ou «pôr na parede» no Mini, WP-29), voa a crescer até ao lugar e a linha desenha-se do marcador no fim; ⌄/Ecrã fazem o caminho inverso até ao botão (novo face a WP-30, que só cobre a entrada do Mini); Premium Rise, Playful Bounce from its anchor, Reduzir = fade · rec. · WP1 · world/card-wall.js cwShow/cwOff
+- [ ] WP-63 · O painel nunca fica mais alto que a faixa (telemóvel deitado, folhas abertas): o painel inteiro encolhe, uma só escala · Arq. 07 dez (rec.) · WC3 · Wall/Runtime/Panel/World/WallPanelView.cs Capped
+- [ ] WP-64 · Peças do ecrã ao lado (botões de zoom, botão do guia, dock) registam-se como obstáculos: o solver afasta-se delas, nunca as esconde (Lab wpObstacles) · Arq. 07 dez (rec.) · WC3 · Wall/Runtime/Panel/World/WorldLayer.cs
 
 ## Rejeitado / substituído
 ### Tablet (o cartão na parede)

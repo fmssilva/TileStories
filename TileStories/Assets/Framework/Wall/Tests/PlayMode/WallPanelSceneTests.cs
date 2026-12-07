@@ -39,8 +39,7 @@ namespace TileStories.Tests
         {
             foreach (var p in _panels) if (p != null) Object.Destroy(p.gameObject);
             _panels.Clear();
-            var layer = Session != null ? Session.GetComponent<WorldLayer>() : null;
-            if (layer != null) Object.Destroy(layer);
+            // - the world layer stays: the screen's owners registered their rows on it once
             if (Session != null) WallArSessionHost.Of(Session).ShowFlat(false);
             if (_screen != null && _screen.added) InputSystem.RemoveDevice(_screen);
             _input?.Dispose();
@@ -50,19 +49,24 @@ namespace TileStories.Tests
         // The flat wall and a panel beside the marker nearest the screen's middle
         private IEnumerator Panel(Vector2 design, string role = "card")
         {
-            WallArSessionHost.Of(Session).ShowFlat(true);
+            // - the flat wall as the app shows it: the wall's photo behind the markers (AppLaunchHost's, as a phone without AR)
+            TileStories.Data.AppScreensSettings screens = null;
+            var read = Session.Documents.Read(TileStories.AppShell.AppShellRegistrations.Screens, r => screens = r);
+            while (read.MoveNext()) yield return read.Current;
+            WallArSessionHost.Of(Session).ShowFlat(true, TileStories.AppShell.AppLaunchHost.Picture(Session, screens));
             yield return null;
             var cam = Camera.main;
             var mid = new Vector2(cam.pixelWidth / 2f, cam.pixelHeight / 2f);
             var anchor = Session.SpawnedMarkers.Where(m => m != null && m.gameObject.activeInHierarchy)
                 .OrderBy(m => Vector2.Distance(cam.WorldToScreenPoint(m.transform.position), mid)).First();
-            var view = WallPanelView.Make(Session, anchor.PoiId, WorldClasses.Of(WorldClasses.Panel), Stub(design, role), design);
+            var content = role == "card" ? WallPanelDemo.Card(Session, anchor.PoiId) : Stub(design, role);
+            var view = WallPanelView.Make(Session, anchor.PoiId, WorldClasses.Of(WorldClasses.Panel), content, design);
             Assert.IsNotNull(view, "the panel was made beside " + anchor.PoiId);
             _panels.Add(view);
             for (int i = 0; i < 4; i++) yield return null;
         }
 
-        // A content made of App tab elements: a glass panel with a title and words
+        // On tap's stand-in until On tap is the panel's content (W7): App tab elements, a glass panel with a title and words
         private static VisualElement Stub(Vector2 design, string role)
         {
             var p = new TsPanel("glass");
@@ -130,6 +134,7 @@ namespace TileStories.Tests
                 double want = System.Math.Max(0.2, System.Math.Min(0.6, WorldSizeRule.Frac(60, v.DistanceM)));
                 Assert.AreEqual(want, v.PanelPt / f.W, 0.005, "zoom " + zoom + " (" + v.DistanceM.ToString("F2") + " m)");
                 Assert.AreEqual(v.Box.W, DrawnWidthPt(v), 2.0, "drawn as wide as its box at zoom " + zoom);
+                ClearOfTheScreensRows(v, "zoom " + zoom);
                 // - the line at most the class's 60 cm when the place has room that near (far off, 60 cm is less than the look's gap)
                 double reach = ScreenScale.ReachPx(v.Class.LineCm, f.W / (ScreenFrameWidthM() * 100));
                 var e = WorldSpotRule.Near(v.Box, new SpotPoint(v.AnchorSeen.X, v.AnchorSeen.Y));
@@ -140,6 +145,15 @@ namespace TileStories.Tests
                 Debug.Log("[WallPanel] zoom " + zoom + ": " + v.DistanceM.ToString("F2") + " m -> " + (v.PanelPt / f.W * 100).ToString("F1") + " % of the width");
                 yield return Print("wc_size_" + Mathf.RoundToInt((float)(v.PanelPt / f.W * 100)) + "pct");
             }
+        }
+
+        // The panel's box clear of the search row, the bar and the zoom buttons (each as its owner registered it)
+        private void ClearOfTheScreensRows(WallPanelView v, string when)
+        {
+            var layer = WorldLayer.Of(Session);
+            foreach (var role in new[] { WorldRow.Top, WorldRow.Bar, WorldRow.Side })
+                foreach (var r in layer.Rows(role))
+                    Assert.IsFalse(WorldSpotRule.Hit(v.Box, new SpotBox(r.L, r.T, r.W, r.H), 0), when + ": clear of the " + role + " row " + r.L.ToString("F0") + "," + r.T.ToString("F0") + " box " + v.Box);
         }
 
         private float ScreenFrameWidthM()
@@ -175,16 +189,64 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
+        public IEnumerator TheTurn_SeenThroughAPhonesCamera_At0And45Degrees()
+        {
+            yield return Panel(WallPanelDemo.CardSize);
+            var v = View;
+            var cam = Camera.main;
+            var pivot = AnchorOf(v).transform.position;
+            var wall = Session.MarkerSpawnRoot;
+            var (pos, rot, ortho, fov) = (cam.transform.position, cam.transform.rotation, cam.orthographic, cam.fieldOfView);
+            // - a phone's camera (perspective) where the flat wall's stands, seeing the same wall: the turn reads as depth
+            float d = Mathf.Abs(Vector3.Dot(pivot - pos, wall.forward));
+            cam.fieldOfView = 2f * Mathf.Atan(cam.orthographicSize / Mathf.Max(0.05f, d)) * Mathf.Rad2Deg;
+            cam.orthographic = false;
+            var shots = new List<Texture2D>();
+            try
+            {
+                foreach (float yaw in new[] { 0f, 45f })
+                {
+                    cam.transform.SetPositionAndRotation(pos, rot);
+                    cam.transform.RotateAround(pivot, wall.up, yaw);
+                    yield return Frames(3);
+                    Assert.AreEqual(yaw, v.Yaw, 0.5, "the phone's turn read from the wall");
+                    Assert.AreEqual(System.Math.Min(30, yaw), v.Turn, 0.5, "turned up to the cap");
+                    yield return new WaitForEndOfFrame();
+                    shots.Add(ScreenCapture.CaptureScreenshotAsTexture());
+                }
+                // - side by side in one print: 0 deg | 45 deg
+                int w = shots[0].width, h = shots[0].height, gap = 8;
+                var both = new Texture2D(w * 2 + gap, h, TextureFormat.RGBA32, false);
+                var fill = new Color32[(w * 2 + gap) * h];
+                for (int i = 0; i < fill.Length; i++) fill[i] = new Color32(255, 255, 255, 255);
+                both.SetPixels32(fill);
+                both.SetPixels32(0, 0, w, h, shots[0].GetPixels32());
+                both.SetPixels32(w + gap, 0, w, h, shots[1].GetPixels32());
+                both.Apply();
+                File.WriteAllBytes(TestEvidence.PathFor("Wall", "WallPanel_wc_turn_0_45.png"), both.EncodeToPNG());
+                Object.Destroy(both);
+            }
+            finally
+            {
+                foreach (var t in shots) Object.Destroy(t);
+                cam.orthographic = ortho;
+                cam.fieldOfView = fov;
+                cam.transform.SetPositionAndRotation(pos, rot);
+            }
+        }
+
+        [UnityTest]
         public IEnumerator TheBand_HoldsThePanel_OnTheFreeSide_KeptWhileItFits()
         {
             yield return Panel(new Vector2(390, 560));
             var v = View;
             var layer = WorldLayer.Of(Session);
             var f = ScreenFrame.Of(Camera.main);
-            // - the rows as the screen lays them out now (a turned screen moves them)
-            layer.AddTopRow(() => { var g = ScreenFrame.Of(Camera.main); return new ScreenRect(16, 8, g.W - 32, 56); });
-            layer.SetBar(() => { var g = ScreenFrame.Of(Camera.main); return new ScreenRect(0, g.H - 72, g.W, 72); });
+            // - the screen's own rows, each registered by its owner (Find's search row, AppShell's bar, Wall's zoom buttons)
             yield return Frames(3);
+            Assert.AreEqual(1, layer.Rows(WorldRow.Top).Count, "the search row registered itself");
+            Assert.AreEqual(1, layer.Rows(WorldRow.Bar).Count, "the bar registered itself");
+            Assert.AreEqual(1, layer.Rows(WorldRow.Side).Count, "the zoom buttons registered themselves");
             var band = layer.Band(f);
             Assert.GreaterOrEqual(v.Box.Y, band.Y0 - 0.5, "under the top row");
             Assert.LessOrEqual(v.Box.Y + v.Box.H, band.Y1 + 0.5, "above the bar");
@@ -211,13 +273,15 @@ namespace TileStories.Tests
                 var fl = ScreenFrame.Of(Camera.main);
                 var bl = layer.Band(fl);
                 Assert.Greater(fl.W, fl.H, "precondition: landscape");
-                // - inside it, or centred on it when the panel is taller than the band (the Lab's wpFit)
-                if (v.Box.H <= bl.Y1 - bl.Y0)
-                {
-                    Assert.LessOrEqual(v.Box.Y + v.Box.H, bl.Y1 + 0.5, "inside the landscape band");
-                    Assert.GreaterOrEqual(v.Box.Y, bl.Y0 - 0.5);
-                }
-                else Assert.AreEqual((bl.Y0 + bl.Y1) / 2, v.Box.Y + v.Box.H / 2, 0.5, "taller than the band: centred on it");
+                // - never taller than the band: the whole panel smaller, one scale, inside it (WP-63); nearer (zoom 6) so it would not fit
+                ARZoomState.SetZoom(6f, 1f, 12f);
+                yield return Frames(4);
+                Assert.IsTrue(v.Capped, "precondition: the panel's own size is taller than the landscape band");
+                Assert.AreEqual(bl.Y1 - bl.Y0, v.Box.H, 0.5, "as tall as the band");
+                Assert.AreEqual(v.Box.H * WallPanelDemo.CardSize.x / WallPanelDemo.CardSize.y, v.Box.W, 0.5, "the same shape: one scale");
+                Assert.LessOrEqual(v.Box.Y + v.Box.H, bl.Y1 + 0.5, "inside the landscape band");
+                Assert.GreaterOrEqual(v.Box.Y, bl.Y0 - 0.5);
+                Assert.AreEqual(v.Box.W, DrawnWidthPt(v), 2.0, "drawn as its box");
                 Debug.Log("[WallPanel] landscape: box " + v.Box.H.ToString("F0") + " pt tall, band " + (bl.Y1 - bl.Y0).ToString("F0") + " pt");
                 yield return Print("wc_landscape");
             }
@@ -297,7 +361,7 @@ namespace TileStories.Tests
             var box = v.Box;
             // - a control high on the screen over the panel's middle (it does not bound the band: the panel stays and hides)
             var sheet = new ScreenRect(box.X + box.W / 2 - 60, box.Y + box.H / 2 - 40, 120, 80);
-            var remove = WorldLayer.Of(Session).AddControl(() => sheet);
+            var remove = WorldLayer.Of(Session).Add(WorldRow.Control, () => sheet);
             yield return Frames(2);
             Assert.IsTrue(v.Hidden, "hidden under the control");
             Assert.AreEqual(Visibility.Hidden, v.Document.rootVisualElement.resolvedStyle.visibility);
@@ -324,8 +388,13 @@ namespace TileStories.Tests
             Assert.AreEqual(v.PanelPt * 300 / 390, v.Box.W, 0.5, "the narrower float: proportionally smaller");
             Assert.AreEqual(v.PanelPt * 180 / 390, v.Box.H, 0.5);
             yield return Print("wc_line_ontap");
-            v.Hold(Stub(new Vector2(390, 560), "card"), new Vector2(390, 560));
-            yield return Frames(3);
+            v.Hold(WallPanelDemo.Card(Session, v.AnchorId), WallPanelDemo.CardSize);
+            // - about 40 % of the width with the wall's photo still sharp (it is 1280 px across the whole wall): zoom 4 (1.8 m) and the
+            //   panel's own size set to 90 cm, as its client's In the world may (the skin read at a size the visitor reads it)
+            v.Class = new WorldClassEntry(WorldClasses.Panel, "Wall panel", "test", WorldTurnMode.Cap, 30, 90,
+                new WorldLimit(20, WorldUnit.Percent), new WorldLimit(60, WorldUnit.Percent), WorldHide.Hide, 60);
+            ARZoomState.SetZoom(4f, 1f, 12f);
+            yield return Frames(4);
             Assert.AreEqual(v.PanelPt, v.Box.W, 0.5, "the card in the same container: the panel's width");
             foreach (var (style, mode) in new[] { ("premium", "light"), ("premium", "dark"), ("playful", "light"), ("playful", "dark") })
             {
@@ -333,6 +402,17 @@ namespace TileStories.Tests
                 ThemeController.SetMode(mode);
                 yield return Frames(3);
                 yield return Print("wc_look_" + style + "_" + mode);
+            }
+            // - the same looks on a landscape phone (the panel as tall as the band)
+            using (new CardTestInput.FixedGameViewSize(844, 390))
+            {
+                foreach (var (style, mode) in new[] { ("premium", "light"), ("premium", "dark"), ("playful", "light"), ("playful", "dark") })
+                {
+                    ThemeController.SetTheme(style);
+                    ThemeController.SetMode(mode);
+                    yield return Frames(6);
+                    yield return Print("wc_look_" + style + "_" + mode + "_landscape");
+                }
             }
         }
     }

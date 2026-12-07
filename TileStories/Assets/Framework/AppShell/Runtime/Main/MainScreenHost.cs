@@ -31,6 +31,8 @@ namespace TileStories.AppShell
         private GuideMiniFace _guideFace;
         private MiniDriver _wiredDriver;
         private TsSheet _stopSheet;
+        private WallSession _rowsWall;
+        private System.Action _unrows;
 
         public TsNavBar Bar { get; private set; }
         private ArPopHost _arPop;
@@ -55,6 +57,7 @@ namespace TileStories.AppShell
             var router = AppScreens.Router;
             if (screens == null || screens.Root == null || router == null) return;
             if (_layer == null || _layer.panel == null) Build(screens);
+            Register(AppLaunchHost.Wall);
             if ((_search == null || _search.TopTrailing == null) && Time.frameCount % FindEvery == 0) _search = FindFirstObjectByType<SearchUIHost>();
 
             var main = AppLaunchHost.Settings.main;
@@ -158,6 +161,22 @@ namespace TileStories.AppShell
             GuideTourHost.Of(AppLaunchHost.Wall)?.Runner?.Stop();
             SelectionEventBus.Clear();
         }
+
+        // The bar and the guide's panel bound the wall's world (WorldLayer: the wall panels and the names keep clear of them), once per wall
+        private void Register(WallSession wall)
+        {
+            if (wall == _rowsWall) return;
+            _unrows?.Invoke();
+            _unrows = null;
+            _rowsWall = wall;
+            if (wall == null) return;
+            var layer = WorldLayer.Of(wall);
+            var bar = layer.Add(WorldRow.Bar, () => ScreenFrame.RectOf(Bar));
+            var panel = layer.Add(WorldRow.Control, () => ScreenFrame.RectOf(_panel));
+            _unrows = () => { bar(); panel(); };
+        }
+
+        private void OnDestroy() => Register(null);
 
         private void Build(AppScreensHost screens)
         {

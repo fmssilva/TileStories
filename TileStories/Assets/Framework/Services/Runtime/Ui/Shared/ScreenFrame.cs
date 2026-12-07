@@ -28,6 +28,18 @@ namespace TileStories.Services
         // A point (origin top-left) in camera pixels (origin bottom-left)
         public Vector2 ToPx(Vector2 pt) => new((float)(pt.x / PtPerPx), (float)(PxH - pt.y / PtPerPx));
 
+        // A screen UI element's rectangle in the frame's points (its worldBound), or null while it is not on the screen: not in a panel,
+        // hidden (display none or visibility hidden on it or above it), or of no size. The screen's owners register their rows with it.
+        public static ScreenRect? RectOf(VisualElement el)
+        {
+            if (el == null || el.panel == null) return null;
+            for (var e = el; e != null; e = e.hierarchy.parent)
+                if (e.resolvedStyle.display == DisplayStyle.None || e.resolvedStyle.visibility == Visibility.Hidden) return null;
+            var b = el.worldBound;
+            if (float.IsNaN(b.width) || float.IsNaN(b.height) || b.width < 1f || b.height < 1f) return null;
+            return new ScreenRect(b.x, b.y, b.width, b.height);
+        }
+
         // The frame now: the camera's pixels and the first screen-space UI document's laid-out width
         public static ScreenFrame Of(Camera cam)
         {

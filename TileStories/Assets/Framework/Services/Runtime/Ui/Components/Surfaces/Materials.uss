@@ -63,3 +63,15 @@
 .ts-style-balloons .ts-mat-solid--lip > .ts-frame { --hand-r: "--ts-radius-l"; --hand-face: var(--ts-surface); }
 .ts-style-balloons .ts-mat-solid--lip-s > .ts-frame { --hand-r: "--ts-radius-m"; --hand-lip: "--ts-lip-s"; --hand-face: var(--ts-surface); }
 .ts-style-balloons .ts-mat-frame > .ts-frame { --hand-lip: "--ts-lip-l"; --hand-face: var(--ts-panel); --hand-volume: "on"; }
+/* the frame's tape on its corner: only where the theme turns Balloon's tape on (ts-touch-tape) */
+.ts-mat-tape {
+    display: none;
+    position: absolute;
+    left: -16px;
+    top: -8px;
+    width: 62px;
+    height: var(--ts-space-5);
+    rotate: -28deg;
+    background-color: var(--ts-mat-paper-tape);
+}
+.ts-touch-tape .ts-mat-frame > .ts-mat-tape { display: flex; }

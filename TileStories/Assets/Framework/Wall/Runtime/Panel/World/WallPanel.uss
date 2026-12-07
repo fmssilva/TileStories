@@ -3,3 +3,8 @@
     --ts-wall-panel-line: var(--ts-ontap-line);
     --ts-wall-panel-halo: var(--ts-ontap-halo);
 }
+/* A content's page inside its frame: the card's open sheet behind its words (the Lab's .cw-card) */
+.ts-wall-panel__page {
+    background-color: var(--ts-sheet-open);
+    color: var(--ts-ink);
+}

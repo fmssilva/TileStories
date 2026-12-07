@@ -110,7 +110,14 @@ namespace TileStories.Card
             CardHost.Of(wallSession).CardSettingsChanged += OnWallDataChanged;
             if (SelectionEventBus.CurrentPoiId != null) Show(SelectionEventBus.CurrentPoiId);
             ApplyDemo();
+            // - the sheet and the Mini are open controls over the wall's world (WorldLayer: the wall panels keep above or hide under them)
+            var layer = WorldLayer.Of(wallSession);
+            var sheet = layer.Add(WorldRow.Control, () => Sheet != null && Sheet.IsOpen ? ScreenFrame.RectOf(Sheet.Root) : null);
+            var mini = layer.Add(WorldRow.Control, () => Mini != null && Mini.Shown ? ScreenFrame.RectOf(Mini.Mini) : null);
+            _unrows = () => { sheet(); mini(); };
         }
+
+        private System.Action _unrows;
 
         private void Unsubscribe()
         {
@@ -126,6 +133,8 @@ namespace TileStories.Card
                 FindHost.Of(wallSession).SearchDataChanged -= OnWallDataChanged;
                 CardHost.Of(wallSession).CardSettingsChanged -= OnWallDataChanged;
             }
+            _unrows?.Invoke();
+            _unrows = null;
             _demo?.Forget();
             Close();
             _owners?.SwitchedOff();
