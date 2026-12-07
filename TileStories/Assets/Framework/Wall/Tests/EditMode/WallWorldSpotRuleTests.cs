@@ -198,5 +198,33 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(60, WorldSpotRule.Free(new SpotBox(100, 100, 20, 20), new ScreenBand(0, 0, 400, 400, 0, null), null), "capped at 60");
             Assert.AreEqual(new[] { "r", "l", "t", "b", "tr", "tl", "br", "bl" }, WorldSpotRule.Sides.Select(s => s.side));
         }
+
+        // The fit ladder (WP-68; the Lab's wpSpotFit): every obstacle; then the soft ones give way; then one scale in 4 % steps down to the
+        // floor, clear of the hard ones; else none (never over its own place)
+        [Test]
+        public void TheFitLadder_AllThenTheSoftGiveWayThenShrinkToTheFloor_ElseNone()
+        {
+            var anchor = new SpotPoint(195, 400);
+            var own = new List<SpotBox> { new SpotBox(173, 378, 44, 44) };
+            var look = new WorldSpotLook(SpotPlace.Auto, 32);
+            var open = new ScreenBand(0, 0, 390, 844, 0, null);
+            var all = WorldSpotRule.Fit(anchor, 200, 150, look, 8, 1e4, own, null, open, 0);
+            Assert.AreEqual((FitTier.All, 1.0), (all.Tier, all.K), "room: every obstacle kept, full size");
+
+            var everywhere = new List<SpotBox> { new SpotBox(0, 0, 390, 844) };
+            var hard = WorldSpotRule.Fit(anchor, 200, 150, look, 8, 1e4, own, everywhere, open, 0);
+            Assert.AreEqual((FitTier.Hard, 1.0), (hard.Tier, hard.K), "the other markers give way when nothing else fits");
+            Assert.IsFalse(WorldSpotRule.Hit(hard.Spot.Box, own[0], 8), "never over its own place");
+            Assert.IsNull(WorldSpotRule.Fit(anchor, 200, 150, look, 8, 1e4, everywhere, null, open, 0), "a hard obstacle everywhere: none");
+
+            // - a band 140 tall: 150 never fits; 200 x 0.8 = 160 beside the anchor (227 + 160 <= 390) is the first 4 % step that does
+            var low = new ScreenBand(0, 330, 390, 470, 0, null);
+            var shrunk = WorldSpotRule.Fit(anchor, 200, 150, look, 8, 1e4, own, null, low, 0);
+            Assert.AreEqual(FitTier.Shrink, shrunk.Tier);
+            Assert.AreEqual(0.8, shrunk.K, 1e-9, "one scale, 4 % steps");
+            Assert.AreEqual((160.0, 120.0), (shrunk.Spot.Box.W, shrunk.Spot.Box.H), "both sides by the one scale");
+            Assert.IsNull(WorldSpotRule.Fit(anchor, 200, 150, look, 8, 1e4, own, null, low, 170), "its floor (170 px) before the fit: none");
+            Assert.AreEqual(0.8, WorldSpotRule.Fit(anchor, 200, 150, look, 8, 1e4, own, null, low, 160).K, 1e-9, "exactly at its floor: taken");
+        }
     }
 }

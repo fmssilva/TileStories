@@ -1,40 +1,65 @@
-// A client's world class now: its cell > world.json > WorldClasses (pure)
+// A client's world class now: its cell > the wall's world.json > the App tab's app/world.json > WorldClasses (pure)
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using TileStories.Data;
 
 namespace TileStories.Wall
 {
-    // A client's class as it reads now: its cell over the wall's general rules over the framework's class (the Lab's world.js worldClassOf).
-    // Pure. Turn mode, size and line: the cell, else the class. Turn cap: the cell, else the wall's rule, else the class's (30). Hide: the cell,
-    // else the wall's rule, else the class's. A null cell or document = all empty.
+    // A client's class as it reads now (WP-67; the Lab's world.js worldClassOf, worldRule, worldGuide). Pure. Who wins: the client's cell >
+    // the wall's override (world.json, 2.5) > the App tab (app/world.json, 1.2.11) > the code (WorldClasses). Per field:
+    //   - turn mode, size, line: the first level's class row that sets it, else the class's;
+    //   - turn cap (capped classes only) and hide: the class rows, then the levels' general rule (wall, then app), then the class's;
+    //   - the band's margin and Guiding to the place: the wall's rule, else the app's, else the code's.
+    // A null cell or document = all empty.
     public static class WorldClassResolver
     {
-        public static WorldClassEntry Of(string cls, WorldCell cell = null, WorldDocument wall = null)
+        public static WorldClassEntry Of(string cls, WorldCell cell = null, WorldDocument wall = null, WorldDocument app = null)
         {
             var d = WorldClasses.Of(cls);
             if (d == null) return null;
-            cell ??= new WorldCell();
-            wall ??= new WorldDocument();
-            var mode = WorldCell.IsSet(cell.turn_mode) && TryMode(cell.turn_mode, out var m) ? m : d.TurnMode;
-            double? cap = mode == WorldTurnMode.Cap
-                ? WorldCell.IsSet(cell.turn_cap) ? cell.turn_cap : WorldCell.IsSet(wall.turn_cap) ? wall.turn_cap : d.TurnCap ?? DefaultCap
-                : (double?)null;
-            double? cm = WorldCell.IsSet(cell.size_cm) ? cell.size_cm : d.Cm;
-            var min = WorldCell.IsSet(cell.size_min) ? new WorldLimit(cell.size_min, d.Min?.Unit ?? WorldUnit.Px) : d.Min;
-            var max = WorldCell.IsSet(cell.size_max) ? new WorldLimit(cell.size_max, d.Max?.Unit ?? WorldUnit.Px) : d.Max;
-            var hide = WorldCell.IsSet(cell.hide) && TryHide(cell.hide, out var h) ? h
-                : WorldCell.IsSet(wall.hide) && TryHide(wall.hide, out var wh) ? wh : d.Hide;
-            double? line = d.LineCm.HasValue ? WorldCell.IsSet(cell.line_cm) ? cell.line_cm : d.LineCm : null;
+            var rows = new[] { cell, wall?.classes?.Of(cls), app?.classes?.Of(cls) };
+            float? Num(Func<WorldCell, float> f)
+            {
+                foreach (var r in rows) if (r != null && WorldCell.IsSet(f(r))) return f(r);
+                return null;
+            }
+            string Key(Func<WorldCell, string> f)
+            {
+                foreach (var r in rows) if (r != null && WorldCell.IsSet(f(r))) return f(r);
+                return null;
+            }
+            var mode = Key(r => r.turn_mode) is string mk && TryMode(mk, out var m) ? m : d.TurnMode;
+            double? cap = mode == WorldTurnMode.Cap ? (double?)Num(r => r.turn_cap) ?? Rule(wall, app, w => w.turn_cap) ?? d.TurnCap ?? DefaultCap : null;
+            double? cm = (double?)Num(r => r.size_cm) ?? d.Cm;
+            var min = Num(r => r.size_min) is float mn ? new WorldLimit(mn, d.Min?.Unit ?? WorldUnit.Px) : d.Min;
+            var max = Num(r => r.size_max) is float mx ? new WorldLimit(mx, d.Max?.Unit ?? WorldUnit.Px) : d.Max;
+            string hk = Key(r => r.hide) ?? (WorldCell.IsSet(wall?.hide) ? wall.hide : WorldCell.IsSet(app?.hide) ? app.hide : null);
+            var hide = hk != null && TryHide(hk, out var h) ? h : d.Hide;
+            double? line = d.LineCm.HasValue ? (double?)Num(r => r.line_cm) ?? d.LineCm : null;
             return new WorldClassEntry(d.Key, d.Name, d.Who, mode, cap, cm, min, max, hide, line);
         }
+
+        // A general rule: the wall's, else the app's (null: neither sets it)
+        private static double? Rule(WorldDocument wall, WorldDocument app, Func<WorldDocument, float> f) =>
+            wall != null && WorldCell.IsSet(f(wall)) ? f(wall) : app != null && WorldCell.IsSet(f(app)) ? f(app) : (double?)null;
 
         // The cap a capped class takes when nobody sets one (V9)
         public const double DefaultCap = 30;
 
-        // The band's margin (pt): the wall's rule, else the theme's --ts-space-4 (the Lab's worldBand)
+        // The band's margin (pt): the wall's rule, else the app's, else the theme's --ts-space-4 (the Lab's worldBand)
         public const double DefaultMargin = 16;
-        public static double MarginOf(WorldDocument wall) => wall != null && WorldCell.IsSet(wall.band_margin) ? wall.band_margin : DefaultMargin;
+        public static double MarginOf(WorldDocument wall, WorldDocument app = null) => Rule(wall, app, w => w.band_margin) ?? DefaultMargin;
+
+        // Guiding to the place (m on the wall from the anchor): squeezed against the edge from, bursts at; the wall's, else the app's, else
+        // 2 and 4; a burst not past its squeeze takes the code's pair (the Lab's worldGuide)
+        public const double DefaultSqueezeM = 2;
+        public const double DefaultBurstM = 4;
+        public static (double SqueezeM, double BurstM) GuideOf(WorldDocument wall, WorldDocument app = null)
+        {
+            double s = Rule(wall, app, w => w.guide_squeeze_m) ?? DefaultSqueezeM, b = Rule(wall, app, w => w.guide_burst_m) ?? DefaultBurstM;
+            return b > s && s > 0 ? (s, b) : (DefaultSqueezeM, DefaultBurstM);
+        }
 
         // What a client's cell changes, in words (2.5's read-only "who uses it"; the Lab's worldChanged): "turn: face", "turn up to 20°" (ASCII:
         // "deg"), "45 cm", "at least 10 %", "at most 300 px", "stays under controls", "line 40 cm"; empty = nothing of its own

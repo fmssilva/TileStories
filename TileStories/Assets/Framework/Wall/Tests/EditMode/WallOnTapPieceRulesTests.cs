@@ -11,7 +11,7 @@ namespace TileStories.Editor.Tests
     public class WallOnTapPieceRulesTests
     {
         [Test]
-        public void TheDepth_AsTheLab_FlatLiftedLayered_LoweredUntilItFits_NoLeanWhileLayeredOrHinged()
+        public void TheDepth_AsTheLab_FlatLiftedLayered_LoweredUntilItFits_NoLeanWhileLayeredOrTurned()
         {
             var scenes = LabComposeExpected.Depths();
             Assert.GreaterOrEqual(scenes.Count, 14);
@@ -24,10 +24,10 @@ namespace TileStories.Editor.Tests
                     double zr = System.Math.Round(z, 1), x = 50 - zr * s.G, y = 100 - zr * s.G, w = 280 + 2 * zr * s.G, h = 300 + 2 * zr * s.G;
                     return !(x < 8 - 1 || y < 60 - 1 || x + w > 382 + 1 || y + h > 780 + 1);
                 }
-                var facing = OnTapFacingRule.Of(s.Yaw, s.Facing, "card");
+                // - the scene's own turn (the Lab's hinge then; WallPanelTurnRule's now, OT-90): the depth given a turn is what is checked
+                var facing = new TapFacing(s.Hinge, s.Yaw > 0, System.Math.Abs(s.Yaw) - System.Math.Abs(s.Hinge), 0);
                 var d = OnTapDepthRule.Of(s.Lift, facing, s.Yaw, 0.5, 25, pxPerCm, Fits);
                 string what = s.Lift + " g" + s.G + " yaw " + s.Yaw + " " + s.Facing;
-                Assert.AreEqual(s.Hinge, facing.HingeDeg, 1e-9, what + ": the hinge");
                 Assert.AreEqual(s.Joint, d.JointZ, 1e-5, what + ": where the line meets it");
                 if (s.Want > 0)
                 {

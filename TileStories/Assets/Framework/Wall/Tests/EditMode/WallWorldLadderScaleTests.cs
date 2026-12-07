@@ -48,7 +48,7 @@ namespace TileStories.Editor.Tests
         public void TheLadder_PanelAzuMarkersLabels_LinesAndPatchesNeverMove_AMarkersStepIs2()
         {
             Assert.AreEqual(new[] { "panel", "azu", "marker", "label" }, PriorityLadder.Steps);
-            Assert.AreEqual(new[] { 0, 1, 2, 3, -1, -1 }, WorldClasses.All.Select(c => PriorityLadder.StepOf(c.Key)));
+            Assert.AreEqual(new[] { 0, 1, 2, 3, -1, -1, -1 }, WorldClasses.All.Select(c => PriorityLadder.StepOf(c.Key)));
             Assert.AreEqual("never moves", PriorityLadder.GivesWayTo(WorldClasses.Line));
             Assert.IsFalse(PriorityLadder.GivesWay(WorldClasses.Marker, WorldClasses.Line), "nobody gives way to a line");
             Assert.IsFalse(PriorityLadder.GivesWay(WorldClasses.Line, WorldClasses.Panel), "a line is off the ladder: it never gives way either");

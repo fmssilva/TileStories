@@ -119,11 +119,17 @@ namespace TileStories.Tests
             var endPt = f.ToPt(Camera.main.WorldToScreenPoint(v.Line.To));
             var a = new Vector2((float)v.AnchorSeen.X, (float)v.AnchorSeen.Y);
             var c = new Vector2((float)(v.Box.X + v.Box.W / 2), (float)(v.Box.Y + v.Box.H / 2));
-            Assert.Less(Vector2.Angle(c - a, endPt - a), 0.5f, "toward the panel's centre, as seen");
-            var edge = WallPanelView.Behind(new SpotPoint(v.AnchorSeen.X, v.AnchorSeen.Y), v.Box);
-            Assert.Less(Vector2.Distance(endPt, edge), 1f, "ending where it goes behind the panel's edge");
+            Assert.Less(Vector2.Angle(c - a, endPt - a), 0.5f, "toward the panel's centre, as seen (WP-59, a straight line)");
             bool onEdge = Mathf.Abs(endPt.x - (float)v.Box.X) < 1 || Mathf.Abs(endPt.x - (float)(v.Box.X + v.Box.W)) < 1 || Mathf.Abs(endPt.y - (float)v.Box.Y) < 1 || Mathf.Abs(endPt.y - (float)(v.Box.Y + v.Box.H)) < 1;
-            Assert.IsTrue(onEdge, "on the box's edge: " + endPt + " box " + v.Box);
+            bool within = endPt.x >= v.Box.X - 1 && endPt.x <= v.Box.X + v.Box.W + 1 && endPt.y >= v.Box.Y - 1 && endPt.y <= v.Box.Y + v.Box.H + 1;
+            Assert.IsTrue(onEdge && within, "seen only up to the panel's edge (the run behind it never shows through glass): " + endPt + " box " + v.Box);
+            // - behind the marker and the panel: its renderers sort under both (seen only between them)
+            var marker = anchor.GetComponentInChildren<Renderer>();
+            foreach (var lr in v.Line.GetComponentsInChildren<LineRenderer>())
+            {
+                Assert.Less(lr.sortingOrder, v.Document.sortingOrder, "under the panel");
+                if (marker != null) Assert.Less(lr.sortingOrder, marker.sortingOrder, "under the marker");
+            }
             var n = Session.MarkerSpawnRoot.forward;
             Assert.AreEqual(-WallPanelView.LiftCm / 100f, Vector3.Dot(v.transform.position - anchor.transform.position, n), 1e-3f, "the panel stands off the wall, nearer the camera");
             yield return Print("wc_line_card");
@@ -217,6 +223,21 @@ namespace TileStories.Tests
             var wide = layer.Band(f);
             Assert.AreEqual(24, wide.X0 - plain.X0, 0.5, "the band's margin from world.json (16 -> 40)");
             Assert.AreEqual(24, plain.X1 - wide.X1, 0.5);
+
+            // - the App tab's app/world.json (WP-67) under the wall's override: its margin when the wall sets none, its class row's size
+            var app = new AppWorldDocument { band_margin = 28 };
+            app.classes.panel.size_cm = 90;
+            layer.Use(new WorldDocument(), app);
+            Assert.AreEqual(12, layer.Band(f).X0 - plain.X0, 0.5, "the App tab's margin (16 -> 28)");
+            v.Cell = null;
+            yield return Frames(2);
+            Assert.AreEqual(90, v.Class.Cm, "the App tab's class row reaches the panel the next frame");
+            var wallOver = new WorldDocument { band_margin = 40 };
+            wallOver.classes.panel.size_cm = 70;
+            layer.Use(wallOver, app);
+            yield return Frames(2);
+            Assert.AreEqual((70.0, 24.0), (v.Class.Cm.Value, layer.Band(f).X0 - plain.X0), "the wall's override over the App tab's");
+            layer.Use(null, null);
         }
 
         [UnityTest]

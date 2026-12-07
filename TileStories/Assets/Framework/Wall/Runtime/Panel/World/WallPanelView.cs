@@ -13,11 +13,14 @@ namespace TileStories.Wall
     // The world container (plan WC "O contentor", WP-33..59; the Lab's wall-panel.js wpPlace / wpGestures / wpUnder; V9, V1f4): one
     // component for every panel on the wall (On tap's float, the card on the wall). The content keeps its own layout at its design size
     // (390 px wide: the phone card's) and is scaled as a whole; the panel owns, from its client's class (WorldClassEntry, resolved each
-    // frame by WorldClassResolver: the client's cell (Cell, LineCell: live Editor edits show at once) > world.json > WorldClasses):
-    //   - the anchor (the place's marker, which never hides) and one line to it (WorldLineView) toward the panel's centre, behind its edge,
-    //     at most the class's line (cm);
-    //   - the spot: WorldSpotRule's free side in the flat frame, kept while it fits, inside the one band (WorldLayer), a touch target of
-    //     its line kept in view when the place is off the screen;
+    // frame by WorldClassResolver: the client's cell (Cell, LineCell: live Editor edits show at once) > world.json > app/world.json >
+    // WorldClasses):
+    //   - the anchor (the place's marker, which never hides) and one line from its centre toward the panel's centre, seen only between them
+    //     (WorldLineView sorted under both; its shape WorldLineRule's: LineKind; cut at the panel's edge, so glass never shows it), the
+    //     panel at most the class's line (cm) from it;
+    //   - the spot: WorldSpotRule's fit ladder in the flat frame (every obstacle; the other markers giving way; shrunk down to the class's
+    //     floor), its side kept while it fits, inside the one band (WorldLayer), a touch target of its line kept in view when the place is
+    //     off the screen;
     //   - the size: the class's cm at the visitor's distance inside its screen limits (WorldSizeRule), never taller than the band, one
     //     scale for the content;
     //   - the turn toward the camera, up to the class's cap (WallPanelTurnRule); LiftCm off the wall;
@@ -65,6 +68,8 @@ namespace TileStories.Wall
         public WorldClassEntry Class { get; private set; }
         public WorldClassEntry LineClass { get; private set; }
         public WallPanelState State { get; } = new();
+        // The line's kind (WorldLineRule: straight, string, pencil, spring...; the card's straight, On tap's its plan's)
+        public string LineKind { get; set; } = "straight";
         public Vector2 DesignSize { get; private set; }
         public VisualElement Content { get; private set; }
         public UIDocument Document => _doc;
@@ -86,6 +91,9 @@ namespace TileStories.Wall
         public bool InReach { get; private set; }
         // Its size cut to the band's height this frame (a landscape phone: the band shorter than the panel)
         public bool Capped { get; private set; }
+        // The fit ladder's step and scale this frame (WP-68): every obstacle, the markers giving way, or shrunk by FitK
+        public FitTier Tier { get; private set; }
+        public double FitK { get; private set; } = 1;
 
         // Moved by the visitor (true) or back to its place (false): the Mini's Back to its place follows it
         public event Action<bool> MovedChanged;
@@ -217,8 +225,9 @@ namespace TileStories.Wall
         private void Resolve()
         {
             var world = _layer != null ? _layer.World : null;
-            Class = WorldClassResolver.Of(ClassKey, Cell?.Invoke(), world);
-            LineClass = WorldClassResolver.Of(WorldClasses.Line, LineCell?.Invoke(), world);
+            var app = _layer != null ? _layer.App : null;
+            Class = WorldClassResolver.Of(ClassKey, Cell?.Invoke(), world, app);
+            LineClass = WorldClassResolver.Of(WorldClasses.Line, LineCell?.Invoke(), world, app);
         }
 
         // The visitor's fingers on the box: two pinch and move it, a second tap inside the double tap's time sends it home
@@ -272,20 +281,26 @@ namespace TileStories.Wall
             Capped = h > band.Height && band.Height > 1;
             if (Capped) { s *= band.Height / h; w = DesignSize.x * s; h = band.Height; }
 
-            // - the free side in the flat frame, kept while it fits (the line's reach, else anywhere)
+            // - the free side in the flat frame by the fit ladder, kept while it fits (the line's reach, else anywhere): its own place and the
+            //   screen's pieces at the side (the zoom buttons, the guide's button: seen on the screen, kept clear of in the flat frame) are
+            //   hard; the other places' markers soft (the ladder hides them under the panel)
             var A = fr.Flat(anchorW);
-            var obstacles = new List<SpotBox> { Around(A) };
+            var hard = new List<SpotBox> { Around(A) };
+            foreach (var r in _layer.Rows(WorldRow.Side)) hard.Add(FlatOf(fr, r, anchorW));
+            var soft = new List<SpotBox>();
             foreach (var m in _session.SpawnedMarkers)
-                if (m != null && m != _anchor && m.gameObject.activeInHierarchy) obstacles.Add(Around(fr.Flat(m.transform.position)));
-            // - the screen's pieces at the side (the zoom buttons, the guide's button): seen on the screen, kept clear of in the flat frame
-            foreach (var r in _layer.Rows(WorldRow.Side)) obstacles.Add(FlatOf(fr, r, anchorW));
+                if (m != null && m != _anchor && m.gameObject.activeInHierarchy) soft.Add(Around(fr.Flat(m.transform.position)));
             Func<double, double, ScreenPoint> project = null;
             if (!fr.Square) project = (x, y) => fr.Seen(fr.WallOfFlat(new SpotPoint(x, y)));
             var look = new WorldSpotLook(SpotPlace.Auto, LookGapPt);
-            double reach = ScreenScale.ReachPx(Class.LineCm, fr.PtPerCm);
-            var spot = WorldSpotRule.Solve(A, w, h, look, SpaceGapPt, reach, obstacles, band, State.Side, project);
-            InReach = spot != null;
-            spot ??= WorldSpotRule.Solve(A, w, h, look, SpaceGapPt, 1e4, obstacles, band, State.Side, project);
+            double reach = ScreenScale.ReachPx(Class.LineCm, fr.PtPerCm), floorW = Class.Min?.Px(f.W) ?? 0;
+            var fit = WorldSpotRule.Fit(A, w, h, look, SpaceGapPt, reach, hard, soft, band, floorW, State.Side, project);
+            InReach = fit != null;
+            fit ??= WorldSpotRule.Fit(A, w, h, look, SpaceGapPt, 1e4, hard, soft, band, floorW, State.Side, project);
+            var spot = fit?.Spot;
+            FitK = fit?.K ?? 1;
+            Tier = fit?.Tier ?? FitTier.All;
+            if (FitK < 1) { s *= FitK; w = DesignSize.x * s; h = DesignSize.y * s; }
             var seenA = fr.Seen(anchorW);
             SpotBox b;
             if (spot != null)
@@ -329,21 +344,21 @@ namespace TileStories.Wall
             if (Hidden || overAnchor || Line == null) { Line?.Hide(); return; }
             float mPerPt = widthM / (float)Math.Max(1e-6, b.W);
             double lineCm = LineClass?.Cm ?? 0.4, lineMin = LineClass?.Min?.Px(f.W) ?? 1;
-            // - toward the panel's centre, ending where it goes behind the panel's edge (a World Space panel draws in its own queue: a
-            //   line drawn on into it would show over it)
-            var end = fr.UnderScreen(Behind(new SpotPoint(seenA.X, seenA.Y), b), lifted);
-            Line.Draw(anchorW, end, (float)ScreenScale.LineWidthPx(lineCm, lineMin, fr.PtPerCm) * mPerPt, mPerPt);
+            // - the marker's centre to the panel's centre as seen, each point on its plane between the wall and the panel's (the panel and
+            //   the marker draw over it: WorldLineView's sorting)
+            var pts = WorldLineRule.Seen(WorldLineRule.Points(new SpotPoint(seenA.X, seenA.Y), new SpotPoint(b.X + b.W / 2, b.Y + b.H / 2), LineKind, s), b);
+            _linePts.Clear();
+            double full = Math.Sqrt((b.X + b.W / 2 - seenA.X) * (b.X + b.W / 2 - seenA.X) + (b.Y + b.H / 2 - seenA.Y) * (b.Y + b.H / 2 - seenA.Y));
+            for (int i = 0; i < pts.Count; i++)
+            {
+                // - its plane by its share of the way to the centre
+                float t = full > 1e-6 ? (float)Math.Min(1, Math.Sqrt((pts[i].X - seenA.X) * (pts[i].X - seenA.X) + (pts[i].Y - seenA.Y) * (pts[i].Y - seenA.Y)) / full) : 0f;
+                _linePts.Add(i == 0 ? anchorW : fr.UnderScreen(new Vector2((float)pts[i].X, (float)pts[i].Y), Vector3.Lerp(anchorW, lifted, t)));
+            }
+            Line.Draw(_linePts, (float)ScreenScale.LineWidthPx(lineCm, lineMin, fr.PtPerCm) * mPerPt, mPerPt);
         }
 
-        // Where the segment from `a` to the box's middle meets the box's edge (`a` itself when inside)
-        public static Vector2 Behind(SpotPoint a, SpotBox b)
-        {
-            double cx = b.X + b.W / 2, cy = b.Y + b.H / 2;
-            double Enter(double p, double c, double lo, double hi) =>
-                p < lo ? (lo - p) / (c - p) : p > hi ? (hi - p) / (c - p) : 0;
-            double t = Math.Max(0, Math.Min(1, Math.Max(Enter(a.X, cx, b.X, b.X + b.W), Enter(a.Y, cy, b.Y, b.Y + b.H))));
-            return new Vector2((float)(a.X + (cx - a.X) * t), (float)(a.Y + (cy - a.Y) * t));
-        }
+        private readonly List<Vector3> _linePts = new();
 
         // A screen rectangle's box in the flat frame (its corners through the wall's plane; the Lab's wpFlatOfRect)
         private static SpotBox FlatOf(WallPanelFrame fr, ScreenRect r, Vector3 plane)

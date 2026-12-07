@@ -40,10 +40,15 @@ namespace TileStories.Wall
         public static readonly WallItemsFamily<ZoneData> Zones =
             new WallItemsFamily<ZoneData>("zone", "zones", 1, Owner, WallDocumentScope.Wall, zone => zone.id);
 
-        // The world container's general rules: Apps/<Wall>/Data/world.json (Marker Config > 2.5 In the world; WP-60). A missing file =
-        // every rule empty = the framework's (WorldClassResolver)
+        // The world container's override for this wall: Apps/<Wall>/Data/world.json (Marker Config > 2.5 In the world; WP-60, WP-67). A
+        // missing file = nothing changed: the App tab's (WorldClassResolver)
         public static readonly WallDocumentFamily<WorldDocument> World =
             new WallDocumentFamily<WorldDocument>("world", "world.json", 1, Owner, WallDocumentScope.Wall);
+
+        // The world container's definition for the app: Apps/<App>/Data/app/world.json (App > 1.2.11 In the world; WP-67). A missing
+        // file = every field empty = the framework's (WorldClasses)
+        public static readonly WallDocumentFamily<AppWorldDocument> AppWorld =
+            new WallDocumentFamily<AppWorldDocument>("app.world", "app/world.json", 1, Owner, WallDocumentScope.App);
 
         // On tap's app settings: Apps/<Wall>/Data/app/on-tap.json (OnTapSettings: its item lists, its In the world cell, the composer).
         // A missing file = the framework's defaults
@@ -57,6 +62,7 @@ namespace TileStories.Wall
             families.Add(Life);
             families.Add(Zones);
             families.Add(World);
+            families.Add(AppWorld);
             families.Add(OnTap);
         }
 

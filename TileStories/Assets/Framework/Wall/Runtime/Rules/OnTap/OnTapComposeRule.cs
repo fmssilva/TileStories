@@ -19,7 +19,7 @@ namespace TileStories.Wall
     //     recipe's (or the first that works), every move named.
     //   - PlanFor(settings, styleRecipe, style, mode, placeTapMarker, env, placeTap, levelTap): the cells read through ThemeCellRule; a place's recipe
     //     over its level's over the app's; a place's marker pick wins.
-    // The drawing is OnTapView's and OnTapLine's; the line's path is OnTapRouteRule's, the arc OnTapArcRule's, the hinge OnTapFacingRule's,
+    // The drawing is OnTapView's and OnTapLine's; the line's path is WorldLineRule's, the arc OnTapArcRule's, the turn WallPanelTurnRule's,
     // the idle OnTapIdleRule's, the bunch OnTapBunchRule's, the ramp OnTapScrimRule's, the depth OnTapDepthRule's.
     public static class OnTapComposeRule
     {

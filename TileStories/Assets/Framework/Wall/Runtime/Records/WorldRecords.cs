@@ -4,9 +4,9 @@ using System.Linq;
 
 namespace TileStories.Wall
 {
-    // The world container's records (the V9 study's tokens, the V1f4 mockup, plan WC_world_container_plano.md; the Lab's
-    // D.wall.world, src/world/world.js, and wall-panel.js). Unity: Wall/Runtime/Records/WorldRecords.cs. The wall's world.json (WorldDocument,
-    // W4) will hold the values; until then WorldClasses holds the defaults, which the document's missing file falls back to.
+    // The world container's records (the V9 study's tokens, the V1f4 mockup, plan domains/world-container/_world-container.md; the Lab's
+    // src/world/world.js and wall-panel.js). WorldClasses holds the framework's defaults; app/world.json (AppWorldDocument, 1.2.11) defines
+    // the container for the app, a wall's world.json (WorldDocument, 2.5) overrides it, each client's cell its own (WorldClassResolver).
 
     // How a class turns toward the camera as the phone goes round the wall (the Lab's turn.mode)
     //   Plane: lies on the wall (wall_fixed); Cap: follows the phone's yaw up to a cap in degrees (yaw_capped, the new mode);
@@ -35,7 +35,7 @@ namespace TileStories.Wall
         public double Px(double screenW) => Unit == WorldUnit.Percent ? Value / 100 * screenW : Value;
     }
 
-    // One row of the world's class table (Marker Config > 2.5 In the world): how a kind of piece put on the wall turns, how big it is, and
+    // One row of the world's class table (App > 1.2.11 In the world > Classes): how a kind of piece put on the wall turns, how big it is, and
     // what it does under a control. A piece declares its class in code and reads this row, never a field of its own
     //   Cm: its size on the real wall (null: the piece brings its own, a marker's level); Min / Max: the screen's limits (null: none);
     //   LineCm: the longest line to its anchor on the real wall (the panel's), null for the others
@@ -77,6 +77,7 @@ namespace TileStories.Wall
         public const string Label = "label";
         public const string Line = "line";
         public const string Patch = "patch";
+        public const string Object3D = "object3d";
 
         public static readonly IReadOnlyList<WorldClassEntry> All = new[]
         {
@@ -90,6 +91,9 @@ namespace TileStories.Wall
             new WorldClassEntry(Line, "Line", "routes, strings, leader lines", WorldTurnMode.Plane, null, 0.4,
                 new WorldLimit(1, WorldUnit.Px), null, WorldHide.Fade),
             new WorldClassEntry(Patch, "Patch", "Time's repaints, scenes", WorldTurnMode.Plane, null, null, null, null, WorldHide.Stay),
+            // - a model placed on the wall (WP-69, D2): its cm null = the model's own width; its content adapter comes with the 3D media (W10)
+            new WorldClassEntry(Object3D, "3D object", "a model placed on the wall (with the 3D media)", WorldTurnMode.Cap, 30, null,
+                new WorldLimit(20, WorldUnit.Percent), new WorldLimit(60, WorldUnit.Percent), WorldHide.Hide, 60),
         };
 
         public static WorldClassEntry Of(string key) => All.FirstOrDefault(c => c.Key == key);
@@ -229,6 +233,24 @@ namespace TileStories.Wall
             Length = length;
             Side = side;
             Score = score;
+        }
+    }
+
+    // Which step of the fit ladder found the spot (WP-68): every obstacle; the hard ones only (the soft ones give way); the panel shrunk
+    public enum FitTier { All, Hard, Shrink }
+
+    // The fit ladder's answer (WorldSpotRule.Fit): the solver's spot at the scale K (1 unless shrunk), and the step that found it
+    public sealed class WorldFit
+    {
+        public readonly WorldSpot Spot;
+        public readonly double K;
+        public readonly FitTier Tier;
+
+        public WorldFit(WorldSpot spot, double k, FitTier tier)
+        {
+            Spot = spot;
+            K = k;
+            Tier = tier;
         }
     }
 

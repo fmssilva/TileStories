@@ -1,16 +1,21 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace TileStories.Wall
 {
     // One line in the world: from an anchor on the wall to a piece standing off it, a core over a halo, drawn behind the piece.
-    // The world's one line (WP-45, WP-47, WP-59; the Lab's wall-panel.js wpLineSvg / wpLineWidth; plan WC: WorldLineView): straight from
-    // the anchor's centre toward the panel's centre, ending behind the panel's edge (no ring on the marker, no route round the model);
-    // its width is the Line class's (cm on the real wall, at least its min px, at most ScreenScale.LineMaxPx), its tones the style's
-    // (--ts-ontap-line over --ts-ontap-halo: one of the two always holds on the wall). Two LineRenderers facing the camera.
+    // The world's one line (WP-45, WP-47, WP-59; the Lab's wall-panel.js wpLineSvg / wpLineWidth; plan WC: WorldLineView): from the
+    // anchor's centre to the panel's centre along WorldLineRule's points (straight, a soft S, a coil), drawn behind the marker and the
+    // panel (sorting orders below theirs: it is seen only between them; no ring on the marker, no route round the model); its width is the
+    // Line class's (cm on the real wall, at least its min px, at most ScreenScale.LineMaxPx), its tones the style's (--ts-ontap-line over
+    // --ts-ontap-halo: one of the two always holds on the wall). Two LineRenderers facing the camera.
     public sealed class WorldLineView : MonoBehaviour
     {
         // The halo's extra width round the core (pt each side)
         public const float HaloPt = (float)OnTapDecl.HaloPt;
+        // Under everything else on the wall (the markers, the regions, a model and the panel draw at 0 and above)
+        public const int HaloOrder = -20;
+        public const int CoreOrder = -19;
 
         private LineRenderer _core;
         private LineRenderer _halo;
@@ -20,8 +25,10 @@ namespace TileStories.Wall
         public Color Core { get; set; } = new(0.1f, 0.09f, 0.08f, 1f);
         public Color Halo { get; set; } = new(0.97f, 0.96f, 0.94f, 1f);
         public bool Shown => _core != null && _core.enabled;
-        public Vector3 From => _core != null ? _core.GetPosition(0) : default;
-        public Vector3 To => _core != null ? _core.GetPosition(1) : default;
+        public Vector3 From => _core != null && _core.positionCount > 0 ? _core.GetPosition(0) : default;
+        public Vector3 To => _core != null && _core.positionCount > 0 ? _core.GetPosition(_core.positionCount - 1) : default;
+        public int Count => _core != null ? _core.positionCount : 0;
+        public Vector3 At(int i) => _core.GetPosition(i);
         // The core's width (m) as last drawn
         public float WidthM => _core != null ? _core.startWidth : 0f;
 
@@ -33,8 +40,8 @@ namespace TileStories.Wall
             var view = go.AddComponent<WorldLineView>();
             view._ownsMaterial = shared == null;
             view._material = shared != null ? shared : new Material(Shader.Find("Sprites/Default"));
-            view._halo = view.Renderer("Halo", layer, 0);
-            view._core = view.Renderer("Core", layer, 1);
+            view._halo = view.Renderer("Halo", layer, HaloOrder);
+            view._core = view.Renderer("Core", layer, CoreOrder);
             return view;
         }
 
@@ -56,13 +63,17 @@ namespace TileStories.Wall
         }
 
         // Draw from `a` to `b`, the core `widthM` wide and the halo HaloPt more each side (`mPerPt`: metres per point at the line)
-        public void Draw(Vector3 a, Vector3 b, float widthM, float mPerPt)
+        public void Draw(Vector3 a, Vector3 b, float widthM, float mPerPt) => Draw(new[] { a, b }, widthM, mPerPt);
+
+        // Draw along `points` (the anchor first, the body's centre last)
+        public void Draw(IReadOnlyList<Vector3> points, float widthM, float mPerPt)
         {
+            if (points == null || points.Count < 2) { Hide(); return; }
             foreach (var (lr, w, c) in new[] { (_halo, widthM + 2 * HaloPt * mPerPt, Halo), (_core, widthM, Core) })
             {
                 lr.enabled = true;
-                lr.SetPosition(0, a);
-                lr.SetPosition(1, b);
+                lr.positionCount = points.Count;
+                for (int i = 0; i < points.Count; i++) lr.SetPosition(i, points[i]);
                 lr.startWidth = lr.endWidth = w;
                 lr.startColor = lr.endColor = c;
             }

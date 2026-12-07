@@ -16,6 +16,9 @@ namespace TileStories.Wall
     //   - among the sides' first fits: the most free wall round it (capped at 60 px) less a quarter of the line, and +40 for the side
     //     shown before (sticky while it fits); the first side wins a tie;
     //   - no fit within reach: null (the panel docks or hides).
+    // Fit is the fit ladder over it (WP-68; the Lab's wpSpotFit): every obstacle; then the soft ones give way (the other places' markers
+    // and models, which the ladder hides under the panel); then the panel shrinks, one scale in 4 % steps, down to its floor, clear of the
+    // hard ones only (its own place, the screen's pieces, the band); else null: never a spot over its own place.
     // The band is the screen's one band (ScreenBandRule). With a projection (the phone not square to the wall) the box's four corners
     // must be in front and inside the band.
     public static class WorldSpotRule
@@ -25,6 +28,8 @@ namespace TileStories.Wall
         public const double FreeCap = 60;
         public const double LineWeight = 0.25;
         public const double StickyBonus = 40;
+        // The fit ladder's shrink step (the Lab's WP_FIT_STEP)
+        public const double FitStep = 0.04;
 
         // name, x, y of each side, in the solver's order (the Lab's WP_SIDES)
         public static readonly IReadOnlyList<(string side, int dx, int dy)> Sides = new[]
@@ -101,6 +106,27 @@ namespace TileStories.Wall
                 if (best == null || sc > best.Score) best = new WorldSpot(fit.Box, fit.End, anchor, fit.Length, k, sc);
             }
             return best;
+        }
+
+        // The panel's spot by the fit ladder, or null. hard: what it never covers (its own place first); soft: what gives way under it;
+        // floorW: the narrowest it may shrink to (px: its class's at least). The rest as Solve
+        public static WorldFit Fit(SpotPoint anchor, double w, double h, WorldSpotLook look, double gap, double maxPx, IReadOnlyList<SpotBox> hard,
+            IReadOnlyList<SpotBox> soft, ScreenBand band, double floorW, string prev = null, Func<double, double, ScreenPoint> project = null,
+            Func<SpotBox, string, IEnumerable<SpotBox>> own = null)
+        {
+            hard = hard ?? new SpotBox[0];
+            var all = soft == null || soft.Count == 0 ? hard : hard.Concat(soft).ToList();
+            var sp = Solve(anchor, w, h, look, gap, maxPx, all, band, prev, project, own);
+            if (sp != null) return new WorldFit(sp, 1, FitTier.All);
+            sp = Solve(anchor, w, h, look, gap, maxPx, hard, band, prev, project, own);
+            if (sp != null) return new WorldFit(sp, 1, FitTier.Hard);
+            for (int i = 1; w * (1 - i * FitStep) >= floorW - 0.5 && i * FitStep < 0.95; i++)
+            {
+                double k = 1 - i * FitStep;
+                sp = Solve(anchor, w * k, h * k, look, gap, maxPx, hard, band, prev, project, own);
+                if (sp != null) return new WorldFit(sp, k, FitTier.Shrink);
+            }
+            return null;
         }
 
         // The nearest point of a box to a point (the Lab's wpNear)

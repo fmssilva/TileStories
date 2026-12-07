@@ -262,8 +262,9 @@ namespace TileStories.Wall
         public bool Loops => PeriodS > 0;
     }
 
-    // The float facing the wall as the phone turns (the Lab's tapDepth): the hinge on its near edge past the hinge angle (degrees,
-    // signed as the yaw), which edge it turns on, the angle it is then seen at, and the lectern's lean toward the phone
+    // The float facing the wall as the phone turns (the Lab's tapDepth): its turn toward the camera (degrees, signed as the yaw: the Wall
+    // panel class's, WallPanelTurnRule; OT-90 replaced the old hinge past 30), which edge it turns on, the angle it is then seen at, and the
+    // lectern's lean toward the phone
     public readonly struct TapFacing
     {
         public readonly double HingeDeg;

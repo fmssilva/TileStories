@@ -96,6 +96,11 @@ namespace TileStories.Editor
                 else load.Documents.Read(family, tree.ToCompact());
             }
             if (load.Refused.Count > 0) return load;
+            if (WorldDocumentMove.Apply(load.Documents))
+            {
+                load.Migrated.Add(WallRegistrations.AppWorld.Path);
+                load.Notices.Add(WorldDocumentMove.Notice);
+            }
             load.Documents.FillMissing(families);
 
             try { load.Config = WallDataFiles.Assemble(files, developerSwitches); }

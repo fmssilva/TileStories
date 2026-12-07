@@ -7,9 +7,9 @@ using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
-    // The world container's data (WP-35, WP-39, WP-46, WP-60): a client's class = its cell > the wall's world.json > the framework's class,
-    // field by field (the Lab's world.js worldClassOf, worldChanged); empty = -1 or ""; the stored records read back the same and a
-    // missing file or field reads as empty
+    // The world container's data (WP-35, WP-39, WP-46, WP-60, WP-67): a client's class = its cell > the wall's world.json > the App tab's
+    // app/world.json > the framework's class, field by field (the Lab's world.js worldClassOf, worldRule, worldGuide, worldChanged); empty =
+    // -1 or ""; the stored records read back the same, a missing file or field reads as empty; a wall's old definition moves to the app
     [Category("Wall")]
     public class WallWorldClassResolverTests
     {
@@ -74,6 +74,65 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
+        public void FourLevels_TheClientOverTheWallOverTheAppOverTheCode_FieldByField()
+        {
+            var app = new AppWorldDocument { turn_cap = 12, hide = "fade", band_margin = 30, guide_squeeze_m = 1.5f, guide_burst_m = 3 };
+            app.classes.panel.size_cm = 80;
+            app.classes.panel.line_cm = 50;
+            app.classes.panel.turn_cap = 25;
+            var wall = new WorldDocument { band_margin = 20 };
+            wall.classes.panel.size_cm = 70;
+            var cell = new WorldCell { line_cm = 40 };
+            // - code: nothing set anywhere
+            var code = WorldClassResolver.Of(WorldClasses.Panel);
+            Assert.AreEqual((60.0, 60.0, 30.0, WorldHide.Hide), (code.Cm.Value, code.LineCm.Value, code.TurnCap.Value, code.Hide), "code");
+            // - app: its class row over its rules over the code
+            var a = WorldClassResolver.Of(WorldClasses.Panel, null, null, app);
+            Assert.AreEqual((80.0, 50.0, 25.0, WorldHide.Fade), (a.Cm.Value, a.LineCm.Value, a.TurnCap.Value, a.Hide), "the App tab's row, then its rules");
+            Assert.AreEqual(12, WorldClassResolver.Of(WorldClasses.Object3D, null, null, app).TurnCap, "a class with no row of its own: the app's rule");
+            // - wall: its row over the app's; what it leaves empty the app's
+            var w = WorldClassResolver.Of(WorldClasses.Panel, null, wall, app);
+            Assert.AreEqual((70.0, 50.0, 25.0), (w.Cm.Value, w.LineCm.Value, w.TurnCap.Value), "the wall's row over the App tab's");
+            // - client: its own over everything
+            var c = WorldClassResolver.Of(WorldClasses.Panel, cell, wall, app);
+            Assert.AreEqual((70.0, 40.0), (c.Cm.Value, c.LineCm.Value), "the client's own line over the App tab's");
+            // - a class row's cap beats a lower level's rule; the wall's rule beats the app's rule
+            var wallRule = new WorldDocument { turn_cap = 8 };
+            Assert.AreEqual(25, WorldClassResolver.Of(WorldClasses.Panel, null, wallRule, app).TurnCap, "the App tab's row over the wall's rule");
+            Assert.AreEqual(8, WorldClassResolver.Of(WorldClasses.Object3D, null, wallRule, app).TurnCap, "the wall's rule over the App tab's rule");
+            // - the rules: margin and guide, wall > app > code
+            Assert.AreEqual(20, WorldClassResolver.MarginOf(wall, app));
+            Assert.AreEqual(30, WorldClassResolver.MarginOf(new WorldDocument(), app));
+            Assert.AreEqual((1.5, 3.0), WorldClassResolver.GuideOf(null, app));
+            Assert.AreEqual((2.0, 4.0), WorldClassResolver.GuideOf(null, null), "the code's 2 m and 4 m");
+            Assert.AreEqual((2.0, 4.0), WorldClassResolver.GuideOf(new WorldDocument { guide_burst_m = 1 }, app), "a burst not past its squeeze: the code's pair");
+        }
+
+        [Test]
+        public void AWallsOldDefinition_MovesToTheApp_OnceAndOnlyWhenTheAppHasNone()
+        {
+            var old = new WorldDocument { turn_cap = 15, hide = "stay" };
+            old.classes.panel.size_cm = 45;
+            var docs = new WallDocumentSet();
+            docs.Records[WallRegistrations.World.Id] = old;
+            Assert.IsTrue(WorldDocumentMove.Apply(docs), "a wall that sets values and no app/world.json: moved");
+            var app = (AppWorldDocument)docs.Records[WallRegistrations.AppWorld.Id];
+            Assert.AreEqual((15f, "stay", 45f, "app.world"), (app.turn_cap, app.hide, app.classes.panel.size_cm, app.format), "the same values, the app's");
+            Assert.IsTrue(((WorldDocument)docs.Records[WallRegistrations.World.Id]).IsEmpty, "the wall's emptied: it only overrides now");
+            Assert.AreEqual(45, WorldClassResolver.Of(WorldClasses.Panel, null, (WorldDocument)docs.Records[WallRegistrations.World.Id], app).Cm, "what the visitor sees is unchanged");
+            Assert.IsFalse(WorldDocumentMove.Apply(docs), "once: the app has its file now");
+
+            var both = new WallDocumentSet();
+            both.Records[WallRegistrations.World.Id] = new WorldDocument { turn_cap = 5 };
+            both.Records[WallRegistrations.AppWorld.Id] = new AppWorldDocument { turn_cap = 20 };
+            Assert.IsFalse(WorldDocumentMove.Apply(both), "an app with its file is never touched");
+            Assert.AreEqual(5, ((WorldDocument)both.Records[WallRegistrations.World.Id]).turn_cap, "the wall's override stays");
+            var empty = new WallDocumentSet();
+            empty.Records[WallRegistrations.World.Id] = new WorldDocument();
+            Assert.IsFalse(WorldDocumentMove.Apply(empty), "an empty world.json: nothing to move (LivingRoom, Panorama today)");
+        }
+
+        [Test]
         public void TheStoredCells_ReadBackTheSame_AndAMissingFieldOrFileIsEmpty()
         {
             var doc = new WorldDocument { band_margin = 24, turn_cap = 15, hide = "fade" };
@@ -89,6 +148,14 @@ namespace TileStories.Editor.Tests
             var read = new WallDocuments("__NoSuchWall", new AuthoringWallDataSource()).Read(WallRegistrations.World, r => none = r);
             while (read.MoveNext()) { }
             Assert.AreEqual(JsonUtility.ToJson(new WorldDocument()), JsonUtility.ToJson(none), "no world.json: every rule empty = the framework's");
+            AppWorldDocument noApp = null;
+            read = new WallDocuments("__NoSuchWall", new AuthoringWallDataSource()).Read(WallRegistrations.AppWorld, r => noApp = r);
+            while (read.MoveNext()) { }
+            Assert.IsTrue(noApp != null && noApp.IsEmpty && noApp.format == "app.world", "no app/world.json: every field empty = the framework's");
+            var full = new AppWorldDocument { guide_squeeze_m = 2.5f };
+            full.classes.object3d.size_cm = 120;
+            var back = JsonUtility.FromJson<AppWorldDocument>(JsonUtility.ToJson(full));
+            Assert.AreEqual((2.5f, 120f, -1f), (back.guide_squeeze_m, back.classes.object3d.size_cm, back.classes.azu.size_cm), "the app's classes read back");
         }
     }
 }

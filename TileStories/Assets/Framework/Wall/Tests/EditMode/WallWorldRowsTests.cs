@@ -17,6 +17,7 @@ namespace TileStories.Editor.Tests
     {
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;
         private static readonly string[] Parts = { "g:world", "wc:ontap" };
+        private static readonly string[] Nodes = { "global.orientation-lod-zoom-displacement", "global.on-tap" };
         private PoiEditorWindowHost _window;
 
         private IEditorPartHost Host => (IEditorPartHost)typeof(POIEditorToolWindow).GetProperty("HostOfParts", Instance).GetValue(_window.Editor);
@@ -25,6 +26,7 @@ namespace TileStories.Editor.Tests
         public void SetUp()
         {
             foreach (var p in Parts) EditorPartContext.SetOpen(p, null, true);
+            Show("global.on-tap");  // the session's folds never decide what is drawn
         }
 
         [TearDown]
@@ -32,8 +34,15 @@ namespace TileStories.Editor.Tests
         {
             Inherit.PickForTest = null;
             foreach (var p in Parts) EditorPartContext.SetOpen(p, null, false);
+            foreach (var n in Nodes) OutlineFolds.ForgetNode(n);
             _window?.Close();
             _window = null;
+        }
+
+        // Only the node under test open: a label two nodes share (Size (cm) in 2.5's classes and in 2.7) is picked in one place
+        private static void Show(string node)
+        {
+            foreach (var n in Nodes) OutlineFolds.SetNodeOpen(n, n == node);
         }
 
         private void Pick(string label, string value)
@@ -63,6 +72,8 @@ namespace TileStories.Editor.Tests
             Pick("Size (cm)", "reset");
             Assert.IsFalse(WorldCell.IsSet(Host.Record(WallRegistrations.OnTap).world.size_cm), "Reset: empty, it inherits 60 again");
 
+            Show("global.orientation-lod-zoom-displacement");
+            yield return _window.WaitForRepaint();
             Pick("Screen band margin (px)", "24");
             Assert.AreEqual(24f, Host.Record(WallRegistrations.World).band_margin, "2.5: the wall's world.json rule");
             yield return _window.PressUndo();

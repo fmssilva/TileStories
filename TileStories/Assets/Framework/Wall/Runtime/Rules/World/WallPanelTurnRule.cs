@@ -8,6 +8,7 @@ namespace TileStories.Wall
     //   - Cap (yaw_capped): follows the yaw up to the cap, either way: the panel's 30 deg means 0, 20, 30, 30, -30 for 0, 20, 45, -60;
     //   - Face / Up: all the way (the yaw); Plane: none (lies on the wall); Inherit: no turn of its own (null: the marker's).
     // The view turns by Turn and the wall's seen angle is what is left (yaw - turn): the part of the angle the piece does not follow.
+    // On tap's float turns by the same rule (OT-90: its old hinge past 30 deg, OnTapFacingRule, is gone).
     public static class WallPanelTurnRule
     {
         public static double? Turn(double yaw, WorldTurnMode mode, double? cap)

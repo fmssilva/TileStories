@@ -13,7 +13,7 @@ namespace TileStories.Wall
         public const int MaxRefits = 4;
         public const double RefitK = 0.6;
 
-        // lift the plan's Lift; facing the hinge now (OnTapFacingRule.Of); leanK and leanMaxDeg the theme's lean; pxPerCm the flat frame's
+        // lift the plan's Lift; facing the turn now (its HingeDeg: WallPanelTurnRule.Turn for the Wall panel class, OT-90); leanK and leanMaxDeg the theme's lean; pxPerCm the flat frame's
         // px per real cm; fits(z): the float's seen box at z inside the band (the host measures)
         public static TapDepth Of(string lift, TapFacing facing, double yawDeg, double leanK, double leanMaxDeg, double pxPerCm, Func<double, bool> fits, TapLayerK layerK = null)
         {

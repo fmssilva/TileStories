@@ -18,11 +18,11 @@ namespace TileStories.Wall
     // wall-panel.js wpObstacles): each owner of a screen row registers its own rectangle once (Add, one call for every kind), in the screen
     // UI's points (ScreenFrame.RectOf(element): null while hidden), so the wall never reads their domains: Find its search row, AppShell
     // the bar and the guide's panel, Card the sheet and the Mini, Wall's zoom buttons. The band is ScreenBandRule's of those rectangles and
-    // the notch (Screen.safeArea). It holds the wall's general rules (world.json, WorldDocument: read once, a live push replaces it) every
-    // panel resolves its class over, and the world-space panel settings every WallPanelView shares (the screen UI's theme, World Space).
+    // the notch (Screen.safeArea). It holds the container's two levels every panel resolves its class over (the App tab's
+    // app/world.json and the wall's override world.json: read once, a live push replaces them), and the world-space panel settings every WallPanelView shares (the screen UI's theme, World Space).
     public sealed class WorldLayer : MonoBehaviour
     {
-        // The band's gap (pt: --ts-space-2, the Lab's worldBand); its margin is world.json's (WorldClassResolver.MarginOf)
+        // The band's gap (pt: --ts-space-2, the Lab's worldBand); its margin is the levels' (WorldClassResolver.MarginOf)
         public const double Gap = 8;
 
         private readonly List<(WorldRow role, Func<ScreenRect?> rect)> _rows = new();
@@ -31,8 +31,10 @@ namespace TileStories.Wall
 
         public WallSession Session { get; private set; }
         public IReadOnlyList<WallPanelView> Panels => _panels;
-        // The wall's general rules now (world.json; empty until read = the framework's)
+        // The wall's override now (world.json; empty until read = nothing changed)
         public WorldDocument World { get; private set; } = new();
+        // The App tab's definition now (app/world.json; empty until read = the framework's)
+        public AppWorldDocument App { get; private set; } = new();
 
         public static WorldLayer Of(WallSession session)
         {
@@ -48,17 +50,24 @@ namespace TileStories.Wall
         private System.Collections.IEnumerator Read()
         {
             WorldDocument record = null;
+            AppWorldDocument app = null;
             var read = Session.Documents.Read(WallRegistrations.World, r => record = r);
             while (read.MoveNext()) yield return read.Current;
-            if (!_held) Use(record);
+            read = Session.Documents.Read(WallRegistrations.AppWorld, r => app = r);
+            while (read.MoveNext()) yield return read.Current;
+            if (!_held) Use(record, app);
         }
 
-        // Use these general rules now (the read, a live push from the Editor, a test: a push before the read ends wins); null = the framework's
-        public void Use(WorldDocument world)
+        // Use these levels now (the read, a live push from the Editor, a test: a push before the read ends wins); null = empty
+        public void Use(WorldDocument world, AppWorldDocument app)
         {
             World = world ?? new WorldDocument();
+            App = app ?? new AppWorldDocument();
             _held = true;
         }
+
+        // Use this wall override now, the App tab's kept
+        public void Use(WorldDocument world) => Use(world, App);
 
         private bool _held;
 
@@ -93,7 +102,7 @@ namespace TileStories.Wall
                 ? new ScreenInsets(safe.xMin * f.PtPerPx, (Screen.height - safe.yMax) * f.PtPerPx, (Screen.width - safe.xMax) * f.PtPerPx, safe.yMin * f.PtPerPx)
                 : default;
             var bars = Rows(WorldRow.Bar);
-            return ScreenBandRule.Of(f.W, f.H, WorldClassResolver.MarginOf(World), Gap, Rows(WorldRow.Top), bars.Count > 0 ? bars[0] : (ScreenRect?)null, Rows(WorldRow.Control), insets);
+            return ScreenBandRule.Of(f.W, f.H, WorldClassResolver.MarginOf(World, App), Gap, Rows(WorldRow.Top), bars.Count > 0 ? bars[0] : (ScreenRect?)null, Rows(WorldRow.Control), insets);
         }
 
         internal void Join(WallPanelView panel)
