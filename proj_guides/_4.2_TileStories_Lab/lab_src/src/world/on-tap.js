@@ -38,9 +38,9 @@ var TAP_ROW_MAX=5;
 /* the app's On tap (Marker Config › 2.7 On tap): the row's buttons, the media its media slot offers, the search's summary card's row (each a list of
    {action, icon, word}: an action of the one registry, screen/router.js actionDef); where it stands, its size, turn and line: the wall panel's
    (world/wall-panel.js, the Wall panel class: Marker Config › 2.5 In the world) */
-D.app.onTap={buttons:[{action:"card",icon:"lines",word:"tap_story"},{action:"guide",icon:"spark",word:"tap_guide"},{action:"save",icon:"heart",word:"tap_save"},{action:"media",icon:"image",word:"tap_media"}],
+D.app.onTap={buttons:[{action:"guide",icon:"spark",word:"tap_guide"},{action:"card",icon:"info",word:"tap_about"},{action:"media",icon:"image",word:"tap_media"},{action:"save",icon:"heart",word:"tap_save"}],
   media:[{action:"then_now",icon:"compare",word:"tap_then_now"},{action:"gallery",icon:"gallery",word:"tap_gallery"},{action:"model_screen",icon:"model3d",word:"tap_3d"},{action:"pano",icon:"compass",word:"tap_360"}],
-  found:[{action:"card",icon:"lines",word:"tap_story"},{action:"save",icon:"heart",word:"tap_save"},{action:"take",icon:"route",word:"tap_take"}]};
+  found:[{action:"card",icon:"info",word:"tap_about"},{action:"save",icon:"heart",word:"tap_save"},{action:"take",icon:"route",word:"tap_take"}]};
 /* On tap's own values as a wall panel (round V9L2): Marker Config › 2.7 On tap › In the world; empty = the container's (world/world.js worldClassOf) */
 D.app.onTap.world=worldCell("panel");
 /* the float's Line, Picture, Button look and Facing are parts of the composer (world/on-tap-compose.js: a Recipe per Style, each part
@@ -146,35 +146,20 @@ function tapDockLift(dd){var c=dd.querySelector(".tap-docked");if(!c)return;var 
 /* the summary card docked: a place opened from the search while it is off the screen */
 function tapDocked(p){if(!ui.tap||!ui.tap.find||!p)return false;var s=worldToScreen(p.pos.x,p.pos.y);return!!(s.behind||s.x<0||s.x>ph.offsetWidth||s.y<0||s.y>ph.offsetHeight)}
 /* one round button of the row (its label under it); i: its place in the row (the entrance's stagger) */
-function tapBtn(p,b,lab,i,over){var sv=b.a==="save",on=sv&&favOn(p.id),w=on?"tap_saved":b.word,md=b.a==="media";
-  return compHtml("iconButton",{icon:b.icon,fill:on,kind:b.a==="card"?"main":"",over:!!over,role:b.a==="card"?"":actionRole(b.a),label:lab?TXT(w):"",aria:TXT(w),attrs:' data-tapact="'+b.a+'"'+(sv?' aria-pressed="'+on+'"':"")+(md?' aria-expanded="'+!!(ui.tap&&ui.tap.media)+'"':"")+(i!=null?' style="--i:'+i+'"':""),hook:"tap-b"+(on?" tap-b--on":"")})}
-/* the row: Story, Guide, Save and the media slot, never wrapping */
-function tapRowHtml(p,btns,lab,cls,over){return'<div class="tap-row'+(cls?" "+cls:"")+'">'+btns.map(function(b,i){return tapBtn(p,b,lab,i,over)}).join("")+'</div>'}
-/* Media's small chooser: the place's media, each its button (Then & now · Gallery · 3D · 360) */
-function tapMediaHtml(p,btns){var m=btns.filter(function(b){return b.a==="media"})[0];if(!m||!ui.tap||!ui.tap.media)return"";
-  return'<div class="tap-media" role="group" aria-label="'+esc(TXT("tap_media"))+'">'+compHtml("panel",{kind:"glass",bare:true,hook:"tap-mediap",html:m.media.map(function(x,i){return tapBtn(p,x,true,i)}).join("")})+'</div>'}
 /* the docked card: the place's picture, its symbol, name and distance, its summary (Expert: its condition after the category), its row
    and ✕. From the search (find): D.app.onTap.found (Story, ♥ and Take me there); a tap with no free spot on the wall: the On-tap row (and Media's chooser);
    a Coming soon place opens its Coming soon state and has no row */
 function tapDockHtml(p,T){var name=L(p.name),c=wallCat(p),far=wallFar(p.id),sum=p.soon?TXT("tap_soon_line"):L(p.summary),st=audienceNow()==="expert"&&p.status?conditionStep(p.status):null,
-    open=p.soon?"soon":p.card?"card":"",find=ui.tap&&ui.tap.find,btns=tapButtons(p),oa=open?' data-tapact="'+open+'"':"";
+    open=p.soon?"soon":p.card?"card":"",find=ui.tap&&ui.tap.find,btns=tapButtons(p),oa=open?' data-tapact="'+open+'"':"",dk=Object.assign({},ui.tap&&ui.tap.plan||{},{look:"roles",place:"inbody"});
   return'<div class="tap-docked" role="group" aria-label="'+esc(name)+'">'+compHtml("card",{layout:"summary",kind:"glass",hook:"tap-dockp",
     thumbHtml:'<span class="tap-pic" style="'+tapPicture(p)+'"'+oa+'></span>',
     wordsHtml:'<span class="tap-words"'+oa+'><b class="tap-name">'+uiIcon(c.symbol)+esc(name)+(far?'<small class="tap-far"> · '+esc(far)+'</small>':"")+'</b>'+(p.soon?'<span class="tap-soon">'+esc(TXT("tap_soon"))+'</span>':"")+
       '<span class="tap-sum">'+(st?'<b class="tap-cond">'+esc(L(st.row.name))+'</b> · ':"")+esc(sum)+'</span></span>',
     close:true,closeAttrs:' data-tapact="close" aria-label="'+esc(TXT("tap_close"))+'"',closeHook:"tap-dockx",
-    actions:p.soon||!p.card?"":find?tapRowHtml(p,tapItems(D.app.onTap.found,p),true,"tap-dockrow"):tapMediaHtml(p,btns)+tapRowHtml(p,btns,true,"tap-dockrow")})+'</div>'}
+    actions:p.soon||!p.card?"":tcpRow(p,dk,find?tapItems(D.app.onTap.found,p):btns,false,"tap-dockrow")})+'</div>'}
 
 /* round L3e: a band too short for the float's portrait form (a landscape phone): the float takes its landscape form (tcpClass tcp--land) */
 function tapLand(bd){bd=bd||worldBand();return bd.y1-bd.y0<TAP_DECL.land_pt}
-/* the line, as an SVG in its layer's px: a thin straight line, or a spring's coil (its turns along it) settling as it enters; its halo,
-   and its knot on the marker (the tour balloon's string, world/world-tour.css: one look for a line tied to a place) */
-function tapLineSvg(A,E,style){if(style==="none")return"";var dx=E.x-A.x,dy=E.y-A.y,len=Math.hypot(dx,dy);if(len<2)return"";var an=Math.atan2(dy,dx)*180/Math.PI,d;
-  if(style==="spring"){var amp=parseFloat(themeVar("--ts-space-1"))||4,n=Math.max(3,Math.round(len/14)),pts=[];for(var i=0;i<=n*8;i++){var t=i/(n*8),e=Math.min(1,Math.min(t,1-t)*8);pts.push((t*len).toFixed(1)+" "+(Math.sin(t*n*2*Math.PI)*amp*e).toFixed(1))}d="M"+pts.join(" L")}
-  else d="M0 0 L"+len.toFixed(1)+" 0";
-  /* not an icon (the tap line, a drawn coil driven by the points): drawn here, Unity Painter2D */
-  return'<svg class="tap-line tap-line--'+style+'" aria-hidden="true"><g transform="translate('+A.x.toFixed(1)+' '+A.y.toFixed(1)+') rotate('+an.toFixed(2)+')"><g class="tap-line__coil">'+
-    '<path class="tap-line__halo" d="'+d+'"/><path class="tap-line__ink" d="'+d+'" pathLength="1"/></g></g><circle class="tap-line__knot" cx="'+A.x.toFixed(1)+'" cy="'+A.y.toFixed(1)+'" r="3"/></svg>'}
 /* the bubble's tail (Playful): on the float's edge where the line meets it, pointing at the marker (its px inside the float, unscaled) */
 function tapTailHtml(b,E,s){var e=E.x<=b.x+0.5?"l":E.x>=b.x+b.w-0.5?"r":E.y<=b.y+0.5?"t":"b",x=(E.x-b.x)/s,y=(E.y-b.y)/s,m=parseFloat(themeVar("--ts-bubble-tail"))||12,W=b.w/s,H=b.h/s;
   x=Math.max(m*1.5,Math.min(W-m*1.5,x));y=Math.max(m*1.5,Math.min(H-m*1.5,y));
@@ -201,7 +186,7 @@ function tapPaint(){var old=ph.querySelector(".tapc:not(.tapdet):not(.tapc--gone
   var dock=function(){var dd=document.createElement("div");dd.className="tapc tapc--docked"+fxc;dd.dataset.tap=p.id;dd.innerHTML=tapDockHtml(p,T);ph.insertBefore(dd,w0?w0.nextSibling:null);tapDockLift(dd);ui.tap.docked=true;ui.tap.spot=null};
   var PL=tapPlanFor(p),plan=PL.plan;ui.tap.plan=plan;ui.tap.warns=PL.warns.slice();
   /* a balloon hangs on its string: it stands above its marker; round L3e: on a landscape band it stands beside it (its bunch shorter) */
-  ui.tap.land=tapLand();if(plan.body==="balloon"&&!ui.tap.land)o.place="above";
+  ui.tap.land=tapLand();if(plan.body==="balloon"&&!ui.tap.land&&!ui.tap.media)o.place="above";
   /* Card only: no float, the place's card opens (a place not ready: its Coming soon state) */
   if(plan.body==="cardonly"&&!ui.tap.find){var cid=p.card,pid=p.id;tapClose();if(p.soon)soonOpen(pid);else if(cid)doAction("card",cid,"tap",pid);return}
   if(tapDocked(p)||plan.body==="sheet"){dock();return}
@@ -241,20 +226,20 @@ function tapPaint(){var old=ph.querySelector(".tapc:not(.tapdet):not(.tapc--gone
     /* the Lift part: the float (or each piece) off the wall; a lifted line rises to it on the screen's layer (the camera's projection) */
     var zj=tapDepth(pl,f,sp,m,s,plan),rf=tapRefit(f,pl);if(rf){E2={x:E2.x+rf.x,y:E2.y+rf.y};sp.b={x:sp.b.x+rf.x,y:sp.b.y+rf.y,w:sp.b.w,h:sp.b.h};ui.tap.spot.x=sp.b.x;ui.tap.spot.y=sp.b.y;ui.tap.spot.tip=E2}
     var mbl=mb&&{x:mb.x+m.x,y:mb.y+m.y,w:mb.w,h:mb.h};
-    if(zj)d.insertAdjacentHTML("afterbegin",tcpLineSvg(sp.A,E2,plan,mb,s,function(q,t){return camProject(q.x,q.y,zj*t)}));else pl.insertAdjacentHTML("afterbegin",tcpLineSvg(sh(sp.A),sh(E2),plan,mbl,s));
+    if(zj)d.insertAdjacentHTML("afterbegin",wpLineSvg(sp.A,E2,plan,mb,s,function(q,t){return camProject(q.x,q.y,zj*t)}));else pl.insertAdjacentHTML("afterbegin",wpLineSvg(sh(sp.A),sh(E2),plan,mbl,s));
     if(plan.line!=="none")tcpTiesDraw(f,tcpLinePts(sh(sp.A),sh(E2),plan,mbl,s),{x:sp.b.x+m.x,y:sp.b.y+m.y},s,plan)}
   else{/* facing the phone (or the pose leaves no room on the wall's plane): its middle where the wall's spot is seen (kept inside the
        band), the line from the marker on the screen to its joint */
     var c=camProject(sp.b.x+sp.b.w/2,sp.b.y+sp.b.h/2,0),bd=worldBand(),bs={x:Math.max(bd.x0,Math.min(bd.x1-sp.b.w,c.x-sp.b.w/2)),y:Math.max(bd.y0,Math.min(bd.y1-sp.b.h,c.y-sp.b.h/2)),w:sp.b.w,h:sp.b.h},Es=tcpJoint(f,bs,sw,s);
     f.style.left=bs.x.toFixed(1)+"px";f.style.top=bs.y.toFixed(1)+"px";var tl=f.querySelector(".tap-tail");if(tl)tl.outerHTML=tapTailHtml(bs,Es,s);Es=tapDrawnTail(f,bs,Es,s);
-    var ms=mb&&tcpScreenBox(mb);d.insertAdjacentHTML("afterbegin",tcpLineSvg(sw,Es,plan,ms,s));if(plan.line!=="none")tcpTiesDraw(f,tcpLinePts(sw,Es,plan,ms,s),bs,s,plan);
+    var ms=mb&&wpSeenBox(mb,true);d.insertAdjacentHTML("afterbegin",wpLineSvg(sw,Es,plan,ms,s));if(plan.line!=="none")tcpTiesDraw(f,tcpLinePts(sw,Es,plan,ms,s),bs,s,plan);
     if(arc){var ar2=tcpArc(p,plan,btns,sw,band,1,{x:0,y:0});d.insertAdjacentHTML("beforeend",'<div class="tcp-arc">'+ar2.html+'</div>');ui.tap.arc={box:ar2.box,down:ar2.down}}
     ui.tap.spot.wall=false;ui.tap.spot.x=bs.x;ui.tap.spot.y=bs.y}
   tcpIdleApply(f,plan)}
 /* round L3b (the developer's review: turning the phone never changes the body): the float's spot, kept. It is solved on opening and when
    its size or the zoom changes; as the phone turns or pans it keeps its place beside the marker (the offset on the wall), and when the pose
    pushes it out of the screen's band it takes a free spot on its own side (the solver kept to that side), else slides back inside
-   (tapClampFlat), resting on the edge on its marker's side, the line pulled
+   (wpClampBand), resting on the edge on its marker's side, the line pulled
    after it. A new spot is eased there over the motion's slow duration (never a jump; Reduce Motion: at once); the line follows every
    frame. Returns {b (shown), target, A, side, len, wall, clamped}, or null when the float cannot fit the band at all.
    Unity: OnTapSpotRule (the kept offset, the clamp: Camera.WorldToScreenPoint and a plane raycast), the slide a UiMotion tween */
@@ -263,14 +248,14 @@ function tapSpotKeep(p,w,h,o,extra){var g=camGeom(),pl=D.wall.plane,A={x:g.ox+p.
   /* round L3c: Media opening or closing never moves the body when the float's new box is free where the body stands (on the wall, clear
      of what it keeps clear of; the band's clamp slides it the little it needs): no new spot is solved */
   var an=ui.tap.anchor||{x:0,y:0},md=!!ui.tap.media;
-  if(K&&K.key!==key&&K.md!==md&&K.an){var cb={x:A.x+K.dx+K.an.x-an.x,y:A.y+K.dy+K.an.y-an.y,w:w,h:h},cc=tapClampFlat(cb);
+  if(K&&K.key!==key&&K.md!==md&&K.an){var cb={x:A.x+K.dx+K.an.x-an.x,y:A.y+K.dy+K.an.y-an.y,w:w,h:h},cc=wpClampBand(cb);
     if(cc.wall&&!wpObstacles(p).concat(extra||[]).some(function(r){return lbHit(cc.b,r,0)})){K.dx=cb.x-A.x;K.dy=cb.y-A.y;K.key=key}}
   if(K){K.an=an;K.md=md}
   if(!K||K.key!==key){var sv=wpSpotSolve(p,w,h,Object.assign({},o,{inset:TAP_TURN_ROOM}),wpReachPx("ontap"),ui.tap.side,extra)||wpSpotSolve(p,w,h,o,wpReachPx("ontap"),ui.tap.side,extra),gap=parseFloat(themeVar("--ts-space-2"))||8,b0=sv?sv.b:o.place==="below"?{x:A.x-w/2,y:Math.max(A.y+gap*3,bd.y1-h)}:{x:A.x-w/2,y:Math.min(A.y-gap*3-h,bd.y0)};
     /* no free spot: as far above its marker as the screen lets it (below when the look asks), then slid into the screen: it covers as
        little of its place as it can */
     K=ui.tap.keep={key:key,dx:b0.x-A.x,dy:b0.y-A.y,side:sv?sv.side:o.place==="below"?"b":"t",an:an,md:md}}
-  var home={x:A.x+K.dx,y:A.y+K.dy,w:w,h:h},c=tapClampFlat(home);
+  var home={x:A.x+K.dx,y:A.y+K.dy,w:w,h:h},c=wpClampBand(home);
   if(c.moved){var sv2=wpSpotSolve(p,w,h,Object.assign({},o,{only:K.side,near:c.b}),wpReachPx("ontap"),K.side,extra);if(sv2&&Math.hypot(sv2.b.x-c.b.x,sv2.b.y-c.b.y)<TAP_NEAR_MAX)c={b:sv2.b,wall:true,moved:true}}
   var T=c.b,now=performance.now(),SL=ui.tap.slide,red=motionNow().reduce||!motionMs("slow");
   /* the shown box eases to the target, in its offset from the marker (a pan carries it with the wall at once; only the clamp's move is
@@ -287,16 +272,6 @@ var TAP_NEAR_MAX=8;
 var TAP_TURN_ROOM=12;
 /* one more paint next frame while the float slides */
 function tapSlideTick(){if(ui.tapSlideRaf)return;ui.tapSlideRaf=requestAnimationFrame(function(){ui.tapSlideRaf=0;if(ui.tap&&!ui.tap.docked)tapPaint()})}
-/* a flat-frame box kept inside the screen's band as the phone holds it: from the front the band itself; turned, its seen box (its corners
-   through the pose) is moved into the band and the move taken back onto the wall's plane, a few times (the seen size changes with the
-   place). wall false: the pose leaves no room on the wall's plane (a corner behind the phone), the float then faces the phone */
-function tapClampFlat(b){var bd=worldBand(),fit=function(sb){var dx=0,dy=0;if(sb.w>bd.x1-bd.x0)dx=(bd.x0+bd.x1)/2-(sb.x+sb.w/2);else if(sb.x<bd.x0)dx=bd.x0-sb.x;else if(sb.x+sb.w>bd.x1)dx=bd.x1-sb.x-sb.w;
-    if(sb.h>bd.y1-bd.y0)dy=(bd.y0+bd.y1)/2-(sb.y+sb.h/2);else if(sb.y<bd.y0)dy=bd.y0-sb.y;else if(sb.y+sb.h>bd.y1)dy=bd.y1-sb.y-sb.h;return{dx:dx,dy:dy}};
-  if(camFlat()){var c0=lbClamp(b,bd);return{b:{x:c0.x,y:c0.y,w:b.w,h:b.h},wall:true,moved:Math.abs(c0.x-b.x)+Math.abs(c0.y-b.y)>0.5}}
-  var cur={x:b.x,y:b.y,w:b.w,h:b.h},moved=false;
-  for(var it=0;it<6;it++){var sb=tapSeenBox(cur);if(!sb)return{b:cur,wall:false,moved:true};var mv=fit(sb);if(Math.abs(mv.dx)<0.5&&Math.abs(mv.dy)<0.5)return{b:cur,wall:true,moved:moved};
-    var c=camProject(cur.x+cur.w/2,cur.y+cur.h/2,0),u=camUnproject(c.x+mv.dx,c.y+mv.dy);moved=true;cur={x:u.x-cur.w/2,y:u.y-cur.h/2,w:cur.w,h:cur.h}}
-  var last=tapSeenBox(cur);return{b:cur,wall:!!last&&Math.abs(fit(last).dx)<2&&Math.abs(fit(last).dy)<2,moved:true}}
 /* the float as drawn (hinged, lifted, leaning) kept inside the band: its seen box's overflow moved back on the wall's plane, a few times;
    returns the move (flat px) or null */
 function tapRefit(f,pl){var bd=worldBand(),pr=ph.getBoundingClientRect(),q=pr.width/ph.offsetWidth,tot={x:0,y:0},any=false;
@@ -308,12 +283,6 @@ function tapRefit(f,pl){var bd=worldBand(),pr=ph.getBoundingClientRect(),q=pr.wi
     f.style.left=(parseFloat(f.style.left)+mx).toFixed(1)+"px";f.style.top=(parseFloat(f.style.top)+my).toFixed(1)+"px";
     var shd=pl.querySelector(".tap-shadow");if(shd){shd.style.left=(parseFloat(shd.style.left)+mx).toFixed(1)+"px";shd.style.top=(parseFloat(shd.style.top)+my).toFixed(1)+"px"}}
   return any?tot:null}
-/* a flat-frame box seen on the screen, null when a corner is behind the phone */
-function tapSeenBox(b){var c=[[b.x,b.y],[b.x+b.w,b.y],[b.x,b.y+b.h],[b.x+b.w,b.y+b.h]].map(function(v){return camProject(v[0],v[1],0)});if(c.some(function(v){return v.behind}))return null;
-  var xs=c.map(function(v){return v.x}),ys=c.map(function(v){return v.y});return{x:Math.min.apply(null,xs),y:Math.min.apply(null,ys),w:Math.max.apply(null,xs)-Math.min.apply(null,xs),h:Math.max.apply(null,ys)-Math.min.apply(null,ys)}}
-/* a flat-frame box seen on the screen (its corners through the pose) */
-function tcpScreenBox(b){var c=[[b.x,b.y],[b.x+b.w,b.y],[b.x,b.y+b.h],[b.x+b.w,b.y+b.h]].map(function(v){return camProject(v[0],v[1],0)}),xs=c.map(function(v){return v.x}),ys=c.map(function(v){return v.y});
-  return{x:Math.min.apply(null,xs),y:Math.min.apply(null,ys),w:Math.max.apply(null,xs)-Math.min.apply(null,xs),h:Math.max.apply(null,ys)-Math.min.apply(null,ys)}}
 /* the Lift part (round L3b; it took over the theme's one-token lift): flat, the float on the wall; lifted, the whole float TAP_DECL.lift_cm
    (capped) toward the phone, leaning --ts-lean of the way back toward it (never past --ts-lean-max) over its soft contact shadow; layered,
    each piece its own plane at its share of the lift (the picture behind, the words, the buttons in front: TAP_DECL.layer_k), so they part

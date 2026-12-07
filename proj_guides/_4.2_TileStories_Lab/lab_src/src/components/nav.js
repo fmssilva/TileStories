@@ -57,12 +57,25 @@ componentDef("pointer",{name:"Pointer",family:"nav",cls:"ts-pointer",home:{node:
       kitRow("The target, with its distance; how far to turn",'<div class="ts-kit__pic" style="background-image:url('+mediaSrc("media:paco_gallery_1")+')">'+P({target:true,far:L(KIT_NAV.far),side:"r",angle:0},L(KIT_NAV.target))+P({deg:"40°",side:"l"},L(KIT_NAV.turn))+'</div>')}});
 var KIT_SUB={guide:T("Guide","Guia"),about:T("About","Sobre"),media:T("Media","Média"),save:T("Save","Guardar"),then:T("Then & now","Antes e agora"),gallery:T("Gallery","Galeria"),m3d:T("3D","3D"),pano:T("360","360")};
 componentDef("subRow",{name:"Sub-row",family:"nav",cls:"ts-subrow",unity:"SubRowView (new): a row of buttons whose open one shows its second row under it, the short and long lines drawn by TsRoughFrame",
-  options:[{key:"lines",label:"Lines",values:["both","long"],labels:["Short + long","Long only"],def:"both",help:"How the open button joins its second row (V2b2 B): a short line under the open button and a long line across the row (the default), or the long line alone. The open button and its row are raised above the rest; the other buttons stay tappable."}],
-  props:[["items","the row's buttons: {label, icon, role}"],["open","the index of the open button"],["subs","the second row's buttons"]],
-  html:function(p){var o=p.open==null?-1:p.open;
-    return'<div class="'+compCls("subRow",[o>=0?"open":""],p)+'"'+(p.attrs||"")+'><div class="ts-subrow__main">'+(p.items||[]).map(function(it,i){
-        return'<span class="ts-subrow__cell'+(i===o?" ts-subrow__cell--open":"")+'">'+compHtml("button",{label:it.label,icon:it.icon,kind:"tonal",size:"s",hook:it.role?"ts-btn--role ts-btn--role-"+it.role:"",state:i===o?"open":""})+(i===o?'<i class="ts-subrow__tab"></i>':"")+'</span>'}).join("")+'</div>'+
-      (o>=0?'<div class="ts-subrow__row"><i class="ts-subrow__rule"></i><div class="ts-subrow__subs">'+(p.subs||[]).map(function(s){return compHtml("button",{label:s.label,icon:s.icon,kind:"tonal",size:"s"})}).join("")+'</div></div>':"")+'</div>'},
+  options:[{key:"layout",label:"Layout",values:["row","radial"],labels:["Row","Radial"],def:"row",help:"Where the second row stands: under the row on one line, scrolling sideways with a mist at its far edge when it does not fit (the default), or Radial: on an arc beside the open button (a bunch of round buttons)."},{key:"lines",label:"Lines",values:["both","long"],labels:["Short + long","Long only"],def:"both",help:"How the open button joins its second row (V2b2 B): a short line under the open button and a long line across the row (the default), or the long line alone. The open button and its row are raised above the rest; the other buttons stay tappable."}],
+  props:[["items","the row's buttons: {label, icon, role} or a host's own button {html}; none: the second row alone, under buttons that stand elsewhere (On tap's balloon bunch)"],["open","the index of the open button"],["subs","the second row's buttons: {label, icon, attrs} or {html}"]],
+  html:function(p){var o=p.open==null?-1:p.open,it=p.items||[],rad=p.layout==="radial",b=function(x,st){return x.html||compHtml("button",{label:x.label,icon:x.icon,kind:"tonal",size:"s",hook:x.role?"ts-btn--role ts-btn--role-"+x.role:"",state:st,attrs:x.attrs})};
+    return'<div class="'+compCls("subRow",[o>=0?"open":"",it.length?"":"alone"],p)+'"'+(p.attrs||"")+'>'+(it.length?'<div class="ts-subrow__main">'+it.map(function(x,i){
+        return'<span class="ts-subrow__cell'+(i===o?" ts-subrow__cell--open":"")+'">'+b(x,i===o?"open":"")+(i===o?COMPONENTS.subRow.tab()+(rad?COMPONENTS.subRow.fan((p.subs||[]).map(function(s){return{html:b(s,"")}})):""):"")+'</span>'}).join("")+'</div>':"")+
+      (o>=0&&!rad?'<div class="ts-subrow__row"><i class="ts-subrow__rule"></i><div class="ts-subrow__subs">'+(p.subs||[]).map(function(s){return b(s,"")}).join("")+'</div></div>':"")+'</div>'},
+  /* the short line under the open button (a host drawing its own buttons puts it in the open one's cell) */
+  tab:function(){return'<i class="ts-subrow__tab" aria-hidden="true"></i>'},
+  cell:function(h,fan){return'<span class="ts-subrow__cell ts-subrow__cell--open">'+h+COMPONENTS.subRow.tab()+(fan||"")+'</span>'},
+  /* Radial: the second row on an arc beside the open button (subs: {html}, each its place on the arc) */
+  fan:function(subs){return'<span class="ts-subrow__fan">'+subs.map(function(s,j){return'<span class="ts-subrow__ray" style="--i:'+j+';--n:'+subs.length+'">'+s.html+'</span>'}).join("")+'</span>'},
   kit:function(){var it=[{label:L(KIT_SUB.guide),icon:"spark",role:"guide"},{label:L(KIT_SUB.about),icon:"info",role:"story"},{label:L(KIT_SUB.media),icon:"image",role:"media"},{label:L(KIT_SUB.save),icon:"heart",role:"save"}],
       sb=[{label:L(KIT_SUB.then)},{label:L(KIT_SUB.gallery)},{label:L(KIT_SUB.m3d)},{label:L(KIT_SUB.pano)}];
-    return kitRow("Media open: its second row (V2b2 B)",compHtml("subRow",{items:it,open:2,subs:sb}),"col")+kitRow("Closed",compHtml("subRow",{items:it}),"col")}});
+    return kitRow("Media open: its second row (V2b2 B)",compHtml("subRow",{items:it,open:2,subs:sb}),"col")+kitRow("Radial: on an arc beside the open button",compHtml("subRow",{items:it,open:2,subs:sb,layout:"radial"}),"col")+kitRow("Closed",compHtml("subRow",{items:it}),"col")}});
+/* a second row that does not fit its line scrolls: ts-subrow--over (the mist at its far edge), ts-subrow--end at its end (the mist goes);
+   measured after each draw and on its own scroll (Unity: the ScrollView content width against its viewport, RectMask2D softness) */
+function subRowFit(r){var s=r&&r.querySelector(".ts-subrow__subs");if(!s)return;var over=s.scrollWidth>s.clientWidth+1;
+  r.classList.toggle("ts-subrow--over",over);r.classList.toggle("ts-subrow--end",over&&s.scrollLeft+s.clientWidth>=s.scrollWidth-1)}
+/* a Radial arc that would leave the phone opens to the other side (ts-subrow__fan--flip) */
+function subRowFanFit(f){f.classList.remove("ts-subrow__fan--flip");var P=ph.getBoundingClientRect();if([].some.call(f.children,function(r){return r.getBoundingClientRect().right>P.right}))f.classList.add("ts-subrow__fan--flip")}
+compFit(function(root){root.querySelectorAll(".ts-subrow").forEach(subRowFit);root.querySelectorAll(".ts-subrow__fan").forEach(subRowFanFit)});
+ph.addEventListener("scroll",function(e){var t=e.target;if(t&&t.classList&&t.classList.contains("ts-subrow__subs"))subRowFit(t.closest(".ts-subrow"))},true);

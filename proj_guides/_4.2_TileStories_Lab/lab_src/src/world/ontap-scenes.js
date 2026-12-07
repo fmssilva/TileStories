@@ -1,6 +1,6 @@
 /* Ask the guide's console scenes for the M2 review round (the developer's notes of 2026-12-01), each through the visitor's own taps,
    checking what the phone shows (tests/test15j presses the same):
-   - ot_row: On tap's one row, Story · Guide · Save · the media slot (Media with several, the medium's own button with one); Media's
+   - ot_row: On tap's one row, Guide · About · the media slot · Save (Media with several, the medium's own button with one); Media's
      chooser and a medium opened from it; Guide starts the place's tour;
    - ot_world: On tap in the world: the tag beside its place, on the wall, tied by its line to the marker, clear of its place's box, the
      other markers, its standing model, the search and the bar, the line within Line at most; turned 30 deg the same; no free spot near
@@ -37,21 +37,21 @@ function otsWorld(p){var f=ph.querySelector(".tapc .tap-float");if(!f)return{non
 function otsWorldBad(w,max){return w.none?"no float":w.own?"the float covers its own place":w.marks.length?"the float covers "+w.marks.join():w.models?"the float covers a standing model":!w.band?"the float leaves the band":
   w.knot==null||w.knot>3?"the line's knot is not on the marker ("+w.knot+" px)":!w.spot||w.spot.cm>max+0.5?"the line is longer than Line at most":""}
 
-AGSCENES.push({id:"ot_row",where:"wall",label:"On tap · one row: Story, Guide, Save, Media; Media opens its chooser; one medium shows its own button; Guide starts the tour",
+AGSCENES.push({id:"ot_row",where:"wall",label:"On tap · one row: Guide, About, Media, Save; Media opens its chooser; one medium shows its own button; Guide starts the tour",
   q:T("nothing: taps the Ribeira Palace, reads the row, taps Media then Gallery; taps the Twin-tower church; taps the palace again, then Guide","nada: toca no Paço da Ribeira, lê a fila, toca em Multimédia e em Galeria; toca na Igreja das duas torres; volta ao paço e toca em Guia"),
-  expect:T("One row, never wrapping: Story, Guide, Save, Media. Media opens its four kinds (Then & now, Gallery, 3D, 360) the way the recipe says (the Plaque: in place of the line and the row, with Back) and Gallery opens the pictures. The Twin-tower church, with only pictures, shows Gallery in the slot. Guide starts the palace's tour.","Uma fila, sem quebrar: História, Guia, Guardar, Multimédia. Multimédia abre uma pequena escolha (Antes e agora, Galeria, 3D, 360) e Galeria abre as imagens. A Igreja das duas torres, só com imagens, mostra Galeria. Guia começa a visita do paço."),
+  expect:T("One row, never wrapping: Guide, About, Media, Save. Media opens its four kinds (Then & now, Gallery, 3D, 360) the way the recipe says (the Plaque: in place of the line and the row, with Back) and Gallery opens the pictures. The Twin-tower church, with only pictures, shows Gallery in the slot. Guide starts the palace's tour.","Uma fila, sem quebrar: Guia, Sobre, Multimédia, Guardar. Multimédia abre uma pequena escolha (Antes e agora, Galeria, 3D, 360) e Galeria abre as imagens. A Igreja das duas torres, só com imagens, mostra Galeria. Guia começa a visita do paço."),
   setup:otsSetup,
   act:function(){var d={},bad=function(why){return otsEnd([false,why,d])};tapOpen("ribeira_palace");
     // the entrance played out (its buttons pop in one after another) before the row is measured
-    return gsWait(900).then(function(){d.row=otsRow();if(d.row.acts.join()!=="card,guide,save,media"||!d.row.one)return bad("the row is not Story, Guide, Save, Media in one line ("+JSON.stringify(d.row)+")");
+    return gsWait(900).then(function(){d.row=otsRow();if(d.row.acts.join()!=="guide,card,media,save"||!d.row.one)return bad("the row is not Guide, About, Media, Save in one line ("+JSON.stringify(d.row)+")");
       d.labels=[].map.call(ph.querySelectorAll(".tapc .tap-row .ts-ibtn__label"),function(x){return x.textContent}).join("|");
       gsTap('.tapc .tap-row [data-tapact="media"]');return gsWait(300)}).then(function(r){if(Array.isArray(r))return r;
-      d.chooser=[].map.call(ph.querySelectorAll(".tapc .tap-media [data-tapact],.tapc .tcp-inline .tcp-grid [data-tapact],.tapc .tcp-over [data-tapact],.tapc .tcp-arcb [data-tapact]"),function(b){return b.dataset.tapact}).filter(function(a){return a!=="media"});
+      d.chooser=[].map.call(ph.querySelectorAll(".tapc .tcp-sub [data-tapact],.tapc .tcp-arcb [data-tapact]"),function(b){return b.dataset.tapact}).filter(function(a){return a!=="media"});
       d.back=!!ph.querySelector('.tapc [data-tapact="media"][aria-expanded="true"]');
       if(d.chooser.join()!=="then_now,gallery,model_screen,pano"||!d.back)return bad("Media does not open the four media with its way back ("+JSON.stringify(d)+")");
-      gsTap('.tapc .tap-media [data-tapact="gallery"],.tapc .tcp-grid [data-tapact="gallery"],.tapc .tcp-over [data-tapact="gallery"],.tapc .tcp-arcb [data-tapact="gallery"]');return twUntil(function(){return ui.view==="viewer"},3000)}).then(function(r){if(Array.isArray(r))return r;d.viewer=r;if(!r)return bad("Gallery from the chooser did not open the pictures");
+      gsTap('.tapc .tcp-sub [data-tapact="gallery"],.tapc .tcp-arcb [data-tapact="gallery"]');return twUntil(function(){return ui.view==="viewer"},3000)}).then(function(r){if(Array.isArray(r))return r;d.viewer=r;if(!r)return bad("Gallery from the chooser did not open the pictures");
       goScreen("main",{stop:"closed"});renderPhone(false);tapOpen("twin_tower_church");return gsWait(900)}).then(function(r){if(Array.isArray(r))return r;d.twin=otsRow().acts.join();
-      if(d.twin!=="card,guide,save,gallery")return bad("one medium does not take the slot with its own button ("+d.twin+")");
+      if(d.twin!=="guide,card,gallery,save")return bad("one medium does not take the slot with its own button ("+d.twin+")");
       tapClose();tapOpen("ribeira_palace");return gsWait(300)}).then(function(r){if(Array.isArray(r))return r;gsTap('.tapc .tap-row [data-tapact="guide"]');return twUntil(function(){return G.on},4000)}).then(function(r){if(Array.isArray(r))return r;d.tour=r;
       if(!r)return bad("Guide did not start the place's tour");
       return otsEnd([true,"the row "+d.labels+" in one line; Media's kinds: "+d.chooser.join(", ")+"; Gallery opened the viewer; the Twin-tower church: "+d.twin+"; Guide started the tour",d])})}});
@@ -102,13 +102,13 @@ AGSCENES.push({id:"ptr_two",where:"wall",label:"Pointers · at most 2 anywhere a
 var OTS_TOUCH=44,OTS_WORDS_OVERLAP_PX2=1,OTS_CONTRAST=4.5;
 // A word's ground: the first box up its tree with an opaque ground, else a drawn body's declared one (--tcp-ground), else none
 function otsGroundOf(el){for(var e=el;e&&e!==ph&&!e.classList.contains("tapc");e=e.parentElement){var cs=getComputedStyle(e),bg=themeRgbaCss(cs.backgroundColor);if(bg[3]>=0.9)return bg;
-    if(e.matches(".tcp-body,.tcp-plate,.tcp-mini__word,.tcp-kind,.tcp-chip")){var g=cs.getPropertyValue("--tcp-ground").trim();if(g)return themeRgbaCss(g)}}return null}
+    if(e.matches(".tcp-body,.tcp-plate,.tcp-chip")){var g=cs.getPropertyValue("--tcp-ground").trim();if(g)return themeRgbaCss(g)}}return null}
 // Seen: shown, and no step-back (a dimmed body under Media's kinds) between it and the layer
 function otsSeen(el){if(!el.getClientRects().length)return false;for(var e=el,a=1;e&&e!==ph;e=e.parentElement){var cs=getComputedStyle(e);if(cs.visibility==="hidden"||cs.display==="none")return false;a*=parseFloat(cs.opacity);if(a<0.5)return false}return true}
 // The open layer's measures (the composed float, its arc, Media's kinds): {none, docked, band, small, overlap, low, plan, warns}
 function otsComposeMeasure(){var c=ph.querySelector(".tapc:not(.tapdet)");if(!c||!ui.tap)return{none:true};if(ui.tap.docked)return{docked:true,plan:ui.tap.plan,warns:(ui.tap.warns||[]).map(function(w){return w.text})};
   var bd=worldBand(),out={band:true,small:[],overlap:[],low:[],plan:ui.tap.plan,warns:(ui.tap.warns||[]).map(function(w){return w.text}),boxes:0};
-  [].forEach.call(c.querySelectorAll(".tap-float,.tcp-arcb,.tcp-over"),function(e){if(!otsSeen(e))return;var b=otsBox(e);out.boxes++;if(b.x<bd.x0-1||b.y<bd.y0-1||b.x+b.w>bd.x1+1||b.y+b.h>bd.y1+1){out.band=false;out.out=b}});
+  [].forEach.call(c.querySelectorAll(".tap-float,.tcp-arcb"),function(e){if(!otsSeen(e))return;var b=otsBox(e);out.boxes++;if(b.x<bd.x0-1||b.y<bd.y0-1||b.x+b.w>bd.x1+1||b.y+b.h>bd.y1+1){out.band=false;out.out=b}});
   [].forEach.call(c.querySelectorAll("[data-tapact]"),function(e){if(e.matches(".tcp-body,.tap-tag,.tap-pic,.tap-words")||!otsSeen(e))return;var b=otsBox(e);if(b.w<OTS_TOUCH-0.5||b.h<OTS_TOUCH-0.5)out.small.push(e.dataset.tapact+" "+Math.round(b.w)+"x"+Math.round(b.h))});
   /* each word's box in its own layout (inside the float: offsets from the float, so a turned plate, the sway or a tilted note is the
      words' own frame, not a wider screen box; the arc's words on the screen) */
@@ -132,7 +132,7 @@ function otsComposeOpen(media){if(!ui.tap||ui.tap.id!=="ribeira_palace"){appTapD
 function otsComposeSweep(list){var r={n:0,greyed:0,bad:[],docked:0,warns:{},opened:0},keep={},env=tapEnv(),rc=pv("D.app.onTap.recipe");TAP_PART_ORDER.forEach(function(k){keep[k]=JSON.stringify(D.app.onTap.compose[k])});
   try{list.forEach(function(cmb){var x=tapComposeResolve(rc,cmb,env);if(x.warns.length||Object.keys(cmb).some(function(k){return x.plan[k]!==cmb[k]&&x.unused.indexOf(k)<0})){r.greyed++;return}
       Object.keys(cmb).forEach(function(k){otsCell("D.app.onTap.compose."+k,cmb[k])});r.n++;
-      [false,true].forEach(function(md){var m=otsComposeOpen(md),w=otsComposeBad(m);if(m.docked)r.docked++;if(md&&ui.tap.media&&ph.querySelector(".tcp-inline,.tcp-over,.tcp-arcb--close"))r.opened++;
+      [false,true].forEach(function(md){var m=otsComposeOpen(md),w=otsComposeBad(m);if(m.docked)r.docked++;if(md&&ui.tap.media&&ph.querySelector(".tcp-sub,.tcp-arcb--close"))r.opened++;
         (m.warns||[]).forEach(function(t){r.warns[t]=(r.warns[t]||0)+1});if(w)r.bad.push(JSON.stringify(cmb)+(md?" open":"")+": "+w)})})}
   catch(e){r.bad.push("threw: "+e.message)}
   TAP_PART_ORDER.forEach(function(k){D.app.onTap.compose[k]=JSON.parse(keep[k])});return r}
@@ -248,7 +248,7 @@ function otsString(){var f=ph.querySelector(".tapc .tap-float"),core=ph.querySel
   var scr=function(path,l){var pt=path.getPointAtLength(l),m=path.getScreenCTM(),x=m.a*pt.x+m.c*pt.y+m.e,y=m.b*pt.x+m.d*pt.y+m.f;return{x:(x-pr.left)/q,y:(y-pr.top)/q}},L=core.getTotalLength(),main=[];for(var i=0;i<=200;i++)main.push(scr(core,L*i/200));
   var near=function(pt){return Math.min.apply(null,main.map(function(m){return Math.hypot(m.x-pt.x,m.y-pt.y)}))},tie=ph.querySelector(".tapc .tcp-balloon__tie"),tb=tie?otsBox(tie):null;
   return{end:main[200],start:main[0],tieBox:tb,knot:!!ph.querySelector(".tapc .tcp-knot"),items:ph.querySelectorAll(".tapc .tcp-bunch > .tcp-bunch__item").length,ties:ties.map(function(t){var e=scr(t,t.getTotalLength());return near(e)}),
-    balls:[].map.call(ph.querySelectorAll(".tapc .tcp-bunch .tcp-mini__ball"),function(b){return Math.round(b.offsetWidth*10)/10}),hits:[].map.call(ph.querySelectorAll(".tapc .tcp-bunch .tcp-mini"),function(b){var r=otsBox(b);return Math.min(r.w,r.h)})}}
+    balls:[].map.call(ph.querySelectorAll(".tapc .tcp-bunch .tcp-minib .ts-ibtn__disc"),function(b){return Math.round(b.offsetWidth*10)/10}),hits:[].map.call(ph.querySelectorAll(".tapc .tcp-bunch .tcp-minib"),function(b){var r=otsBox(b);return Math.min(r.w,r.h)})}}
 AGSCENES.push({id:"ontap_string",where:"wall",label:"On tap · the bunch: one main string from the marker straight to the balloon's tie, every small balloon tied onto it, no knot in the air; the small balloons of seeded sizes, 44 pt to tap",
   q:T("nothing: opens the palace with the Balloon bunch","nada: abre o paço com os Balões"),
   expect:T("The main string ends at the balloon's tie; each small balloon's string ends on the main string; nothing hangs loose; the small balloons differ a little in size and keep it.","A linha principal acaba no nó do balão; a linha de cada balão pequeno acaba na principal; nada fica solto; os balões pequenos diferem um pouco de tamanho e mantêm-no."),
@@ -299,7 +299,7 @@ AGSCENES.push({id:"ontap_selected",where:"wall",label:"On tap · selected states
     ["premium","playful"].forEach(function(st){P.profile.theme=st;emit("profileChanged","theme");otsReset();tapClose();worldFrame();var off=mpx();appTapDemo(0);otsPaint(false);WORLD.focusT0=-1e9;worldFrame();var on=mpx(),dl=Math.abs(on[0]-off[0])+Math.abs(on[1]-off[1])+Math.abs(on[2]-off[2]);d[st]={off:off,on:on,delta:dl};if(dl<40)bad.push(st+": the marker looks the same open ("+dl+")")});
     P.profile.theme="playful";emit("profileChanged","theme");otsReset();
     ["pill","roles","chips","minis"].forEach(function(lk){otsCell("D.app.onTap.compose.place",lk==="minis"?"strings":"inbody");otsCell("D.app.onTap.compose.look",lk);otsCell("D.app.onTap.compose.sub","floatup");tapClose();appTapDemo(0);otsPaint(true);
-      var m=ph.querySelector('.tapc [data-tapact="media"][aria-expanded="true"]'),lab=m&&(m.querySelector(".ts-ibtn__label,.tcp-mini__word")||m),open=m&&/(ts-ibtn--open|ts-chip--open|ts-btn--open|tcp-mini--open)/.test(m.className),fw=lab?+getComputedStyle(lab).fontWeight:0;
+      var m=ph.querySelector('.tapc [data-tapact="media"][aria-expanded="true"]'),lab=m&&(m.querySelector(".ts-ibtn__label")||m),open=m&&/(ts-ibtn--open|ts-chip--open|ts-btn--open|tcp-mini--open)/.test(m.className),fw=lab?+getComputedStyle(lab).fontWeight:0;
       d[lk]={open:open,weight:fw};if(!open||fw<700)bad.push(lk+": Media open shows no open state ("+JSON.stringify(d[lk])+")")});
     P.profile.theme=st0;emit("profileChanged","theme");otsReset();tapClose();return otsEnd([!bad.length,bad.length?bad.join(" | "):"the marker painted when open in both styles; Media open in the 4 Button looks",d])}});
 

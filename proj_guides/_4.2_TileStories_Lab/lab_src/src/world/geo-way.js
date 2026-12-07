@@ -69,7 +69,8 @@ on("wloc.marks",function(h){if(LAB.wall!=="lisbon")return h;var SP=geoSitePlace(
 /* ----- This way, and how far (M10): the badge of the place in focus ----- */
 /* (80 → 100 % · The map) the place in focus: a tapped one, else, while Today's city is on the wall, one held in view (the nearest the
    screen's middle, the camera at rest hold_s): the visitor looking at today's city needs no tap to see the way */
-function gwFocusId(){return ui.tap?ui.tap.id:ui.gw.held&&ui.gw.held.on?ui.gw.held.id:null}
+/* round V2c (the developer, V2): never On tap's place (its "2.8 km · Go see it" left On tap; the links live in the card's Visit block) */
+function gwFocusId(){return!ui.tap&&ui.gw.held&&ui.gw.held.on?ui.gw.held.id:null}
 function gwHeldNow(){if(LAB.wall!=="lisbon"||!worldOn()||ui.view!=="main"||ui.stop!=="closed"||ui.tap||G.on||!(typeof mlShown==="function"&&mlShown()))return null;var W=ph.offsetWidth,H=ph.offsetHeight,best=null;
   (D.wall.pois||[]).forEach(function(p){if(!placeTodaySpot(p))return;var s=worldToScreen(p.pos.x,p.pos.y),d=Math.hypot(s.x-W/2,s.y-H/2);if(d<=W*GEO_WAY_RULES.hold_frac&&(!best||d<best.d))best={id:p.id,d:d}});return best&&best.id}
 function gwHeldTrack(){var id=gwHeldNow(),H=ui.gw.held;if(!id){if(H){ui.gw.held=null;gwDirPaint()}return}if(H&&H.id===id)return;ui.gw.held={id:id,t0:performance.now(),on:false};clearTimeout(ui.gw.heldT);

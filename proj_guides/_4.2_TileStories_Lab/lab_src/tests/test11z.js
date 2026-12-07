@@ -90,8 +90,8 @@ const { chromium, labUrl } = require('./pw');
   const tapOn = async q => { await home(); await R(`var q=D.wall.pois.filter(function(x){return ${q}})[0];tapOpen(q.id);""`); await W(900); if (await R('!!ph.querySelector(".tapc [data-tapact=\\"media\\"]")')) { await click('.tapc [data-tapact="media"]'); await W(400) } };
   await tapOn('x.card==="painting"&&!x.soon');
   /* each button: its action, whether it is a round icon button, its row (the one row: the same parent for all) */
-  const acts = await J('[].map.call(ph.querySelectorAll(".tapc .tap-media [data-tapact]"),function(b){return[b.dataset.tapact,b.classList.contains("ts-ibtn")||!!b.querySelector(".ts-ibtn")||!!b.closest(".ts-ibtn")]})');
-  ok('[ontap] On tap on the Ribeira Palace\'s place: Media (a real click) opens its chooser, Then & now and Gallery round buttons in it', ['then_now', 'gallery'].every(k => acts.some(a => a[0] === k && a[1])), acts);
+  const acts = await J('[].map.call(ph.querySelectorAll(".tapc .tcp-sub .ts-subrow__subs [data-tapact]"),function(b){return[b.dataset.tapact,b.classList.contains("ts-btn")]})');
+  ok('[ontap] On tap on the Ribeira Palace\'s place: Media (a real click) opens its Sub-row (round V2c), Then & now and Gallery App tab buttons in its second row', ['then_now', 'gallery'].every(k => acts.some(a => a[0] === k && a[1])), acts);
   await click('.tapc [data-tapact="then_now"]'); await W(700);
   const t1 = await J('[ui.view,!!ph.querySelector(".ts-media-view [data-compare=\\"full\\"]"),ui.compare&&ui.compare.from,!ui.tap]');
   await click('[data-mvclose]'); await W(500); const t2 = await J('[ui.view,ui.stop]');

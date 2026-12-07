@@ -84,7 +84,7 @@ const { chromium, labUrl } = require('./pw');
   await R('tapClose();tapOpen("ribeira_palace");""'); await W(900);
   const e3 = await J('{n:D.app.onTap.buttons.length,row:[].map.call(ph.querySelectorAll(".tapc .tap-row [data-tapact]"),function(b){return b.dataset.tapact}),u:undoCan().undo}'); await R('tapClose();""');
   ok('[row] 1.3 › On tap › Buttons by real clicks: + Add a button, its Action Ask the guide (a real pick), the new button on the phone opens Ask; a 6th warns (the phone shows 5); Remove takes them off; one Undo step each',
-    e0.items.length === 4 && addOk && e1.n === k + 1 && e1.act === 'ask' && e1.row.join() === 'card,guide,save,media,ask' && e1.u === e0.u + 2 && played && add2 && e2.n === k + 2 && e2.warn && delOk && e3.n === k && e3.row.join() === 'card,guide,save,media' && e3.u === e0.u + 5,
+    e0.items.length === 4 && addOk && e1.n === k + 1 && e1.act === 'ask' && e1.row.join() === 'guide,card,media,save,ask' && e1.u === e0.u + 2 && played && add2 && e2.n === k + 2 && e2.warn && delOk && e3.n === k && e3.row.join() === 'guide,card,media,save' && e3.u === e0.u + 5,
     { e0, addOk, e1, played, add2, e2, delOk, e3 });
   tsec('row');
 

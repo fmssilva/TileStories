@@ -75,7 +75,7 @@ function wpPlace(st,w,h){var p=placeById(st.place);if(!p)return null;var gap=par
   else b={x:A.x<ph.offsetWidth/2?A.x+gap:A.x-gap-w,y:A.y-h/2,w:w,h:h};
   /* round V7h0: its place off the screen (the solver found no spot in reach): the panel keeps a touch target of its line in view on that side */
   var stub=parseFloat(themeVar("--ts-touch-target"))||44,x0=bd.x0+(A.x<bd.x0?stub:0),x1=bd.x1-(A.x>bd.x1?stub:0);
-  b.x=Math.max(x0,Math.min(x1-w,b.x));b.y=Math.max(bd.y0,Math.min(Math.max(bd.y0,bd.y1-h),b.y));
+  var mv=wpFit(b,{x0:x0,x1:x1,y0:bd.y0,y1:bd.y1});b.x+=mv.dx;b.y+=mv.dy;
   /* the visitor's own move and size (pinch about the box's middle) */
   var z=st.zoom||1;if(z!==1){var cx=b.x+w/2,cy=b.y+h/2;b={x:cx-w*z/2,y:cy-h*z/2,w:w*z,h:h*z}}b.x+=st.dx||0;b.y+=st.dy||0;
   var yaw=ui.camYaw||0,turn=worldTurn(yaw,"cardwall");
@@ -109,10 +109,58 @@ function wpGestures(el,st,repaint){var pts={},g0=null,lastTap=0,T=parseFloat(the
 /* hidden under an open control: a control over the panel's middle (a sheet, the guide's panel opening over it); an edge tucked under the
    Mini by the visitor's move does not hide it */
 function wpUnder(b){var cx=b.x+b.w/2,cy=b.y+b.h/2;return worldClassOf("cardwall").hide==="hide"&&worldControls().some(function(c){return cx>c.l&&cx<c.l+c.w&&cy>c.t&&cy<c.t+c.h})}
+/* ----- the one line (round V2c: On tap's and the tablet's, Unity WorldLineView): its path from the marker's ring to the joint, routed round the model (or straight through it, x-rayed) ----- */
+// Does the segment a-b cross the box (sampled)
+function tcpCrosses(a,b,m){for(var i=1;i<24;i++){var x=a.x+(b.x-a.x)*i/24,y=a.y+(b.y-a.y)*i/24;if(x>m.x&&x<m.x+m.w&&y>m.y&&y<m.y+m.h)return true}return false}
+// The base points from A (the marker) to E (the joint): around the model on the free side, or direct
+function tcpRoute(A,E,kind,route,m,s){var direct=route==="direct"||!m||!tcpCrosses(A,E,m);
+  if(direct){if(kind==="string"||kind==="pencil")return tcpBez([A,{x:A.x+(E.x-A.x)*.2+22*s,y:A.y+(E.y-A.y)*.35},{x:E.x-18*s,y:E.y+(A.y-E.y)*.3},E],18);return[A,E]}
+  var side=E.x>=m.x+m.w/2?1:-1,cx=side>0?m.x+m.w+20*s:m.x-20*s;
+  if(kind==="string"||kind==="pencil"||kind==="spring")return tcpBez([A,{x:cx+side*60*s,y:A.y+6*s},{x:cx+side*24*s,y:E.y+80*s},E],24);
+  var r=TAP_DECL.elbow_pt*s,dy=E.y<A.y?-1:1,out=[A,{x:cx-side*r,y:A.y}];for(var i=1;i<=4;i++){var t=i/4*Math.PI/2;out.push({x:cx-side*r*Math.cos(t),y:A.y+dy*r*Math.sin(t)})}
+  out.push({x:cx,y:E.y-dy*r});for(i=1;i<=4;i++){t=i/4*Math.PI/2;out.push({x:cx+(E.x-cx>=0?1:-1)*r*(1-Math.cos(t)),y:E.y-dy*r*(1-Math.sin(t))})}if(Math.abs(E.x-cx)>r+1)out.push(E);return out}
+function tcpBez(P,n){var o=[];for(var i=0;i<=n;i++){var t=i/n,u=1-t;o.push({x:u*u*u*P[0].x+3*u*u*t*P[1].x+3*u*t*t*P[2].x+t*t*t*P[3].x,y:u*u*u*P[0].y+3*u*u*t*P[1].y+3*u*t*t*P[2].y+t*t*t*P[3].y})}return o}
+// The spring's coil along the base points
+function tcpCoil(pts,s){var out=[],tot=0,L=[];for(var i=1;i<pts.length;i++){L.push(Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y));tot+=L[i-1]}
+  var per=11*s,amp=5*s,acc=0;for(i=0;i<pts.length-1;i++){var a=pts[i],b=pts[i+1],l=L[i]||0.001,n=Math.max(1,Math.round(l/(2*s))),tx=(b.x-a.x)/l,ty=(b.y-a.y)/l;
+    for(var k=0;k<n;k++){var f=k/n,ss=acc+l*f,ph=ss/per*2*Math.PI,env=Math.min(1,ss/(14*s),(tot-ss)/(14*s));out.push({x:a.x+(b.x-a.x)*f-ty*amp*Math.sin(ph)*env,y:a.y+(b.y-a.y)*f+tx*amp*Math.sin(ph)*env})}acc+=l}
+  out.push(pts[pts.length-1]);return out}
+function tcpPathD(pts){return"M"+pts.map(function(q){return q.x.toFixed(1)+" "+q.y.toFixed(1)}).join(" L")}
+// The line as an SVG in its layer's px: halo, core (drawn from the marker as it enters), the x-ray dashes where it passes behind the
+// model, the anchor ring (24 pt; 54 round a shown marker; a 6 pt dot inside when the marker is small or hidden) and the joint's dot
+// proj (the Lift part): each point and its share along the line (0 at the marker, 1 at the panel) to the screen: the line rises off the
+// wall to the lifted panel (camProject with its z), drawn on the screen's layer
+function wpLineSvg(A,E,plan,m,s,proj,lw){var kind=plan.line;if(kind==="none"||!E)return"";var R=(plan.marker==="show"?TAP_DECL.ring_show_pt:TAP_DECL.ring_pt)/2*s,dx=E.x-A.x,dy=E.y-A.y,len=Math.hypot(dx,dy)||1;
+  var A0={x:A.x+dx/len*R,y:A.y+dy/len*R},base=tcpRoute(A0,E,kind,plan.route,m,s),ptsF=kind==="spring"?tcpCoil(base,s):base,pts=proj?ptsF.map(function(q,i){return proj(q,i/Math.max(1,ptsF.length-1))}):ptsF,d=tcpPathD(pts),w=lw||(TAP_DECL.line_pt[kind]||3)*s,hw=w+2*TAP_DECL.halo_pt*s,xr="";
+  if(m&&plan.route==="direct"){var segs=[],cur=null;ptsF.forEach(function(q,i){var inn=q.x>m.x&&q.x<m.x+m.w&&q.y>m.y&&q.y<m.y+m.h,o=pts[i];if(inn){if(!cur){cur=[o];segs.push(cur)}else cur.push(o)}else cur=null});
+    segs.forEach(function(sg){if(sg.length>1)xr+='<path class="tcp-line__xray" d="'+tcpPathD(sg)+'" stroke-width="'+Math.max(1.5,w-0.5).toFixed(1)+'" stroke-dasharray="'+(TAP_DECL.xray_dash_pt*s).toFixed(1)+'"/>'})}
+  if(proj){A=proj(A,0);E=proj(E,1)}
+  /* not an icon: the line's own drawing (Unity: OnTapLine's LineRenderer, its three bands and the x-ray pass) */
+  return'<svg class="tap-line tcp-line tcp-line--'+kind+(m&&plan.route==="direct"?" tcp-line--xray":"")+'" aria-hidden="true">'+
+    '<path class="tap-line__halo tcp-line__halo" d="'+d+'" style="stroke-width:'+hw.toFixed(1)+'px"/><path class="tap-line__ink tcp-line__core" d="'+d+'" pathLength="1" style="stroke-width:'+w.toFixed(1)+'px"/>'+
+    (kind==="post"||kind==="rod"?'<path class="tcp-line__shine" d="'+d+'" stroke-width="'+(w*0.35).toFixed(1)+'"/>':"")+xr+
+    '<circle class="tcp-ring__halo" cx="'+A.x.toFixed(1)+'" cy="'+A.y.toFixed(1)+'" r="'+R.toFixed(1)+'" style="stroke-width:'+((2.5+2*TAP_DECL.halo_pt)*s).toFixed(1)+'px"/><circle class="tcp-ring" cx="'+A.x.toFixed(1)+'" cy="'+A.y.toFixed(1)+'" r="'+R.toFixed(1)+'" style="stroke-width:'+(2.5*s).toFixed(1)+'px"/>'+(plan.marker==="show"?"":'<circle class="tcp-ring__dot" cx="'+A.x.toFixed(1)+'" cy="'+A.y.toFixed(1)+'" r="'+(TAP_DECL.ring_dot_pt/2*s).toFixed(1)+'"/>')+
+    '<circle class="tcp-joint" cx="'+E.x.toFixed(1)+'" cy="'+E.y.toFixed(1)+'" r="'+(TAP_DECL.joint_pt/2*s).toFixed(1)+'"/></svg>'}
+// A box made of the line's points (the x-ray test, the route check of test15n)
+function tcpLinePts(A,E,plan,m,s){var R=(plan.marker==="show"?TAP_DECL.ring_show_pt:TAP_DECL.ring_pt)/2*s,dx=E.x-A.x,dy=E.y-A.y,len=Math.hypot(dx,dy)||1;return tcpRoute({x:A.x+dx/len*R,y:A.y+dy/len*R},E,plan.line,plan.route,m,s)}
+
+/* round V2c: the one band clamp (On tap and the tablet): wpFit, a box's move into a band (centred when bigger); */
+/* a flat-frame box kept inside the screen's band as the phone holds it: from the front the band itself; turned, its seen box (its corners
+   through the pose) is moved into the band and the move taken back onto the wall's plane, a few times (the seen size changes with the
+   place). wall false: the pose leaves no room on the wall's plane (a corner behind the phone), the float then faces the phone */
+function wpFit(sb,bd){var dx=0,dy=0;if(sb.w>bd.x1-bd.x0)dx=(bd.x0+bd.x1)/2-(sb.x+sb.w/2);else if(sb.x<bd.x0)dx=bd.x0-sb.x;else if(sb.x+sb.w>bd.x1)dx=bd.x1-sb.x-sb.w;
+    if(sb.h>bd.y1-bd.y0)dy=(bd.y0+bd.y1)/2-(sb.y+sb.h/2);else if(sb.y<bd.y0)dy=bd.y0-sb.y;else if(sb.y+sb.h>bd.y1)dy=bd.y1-sb.y-sb.h;return{dx:dx,dy:dy}}
+function wpClampBand(b){var bd=worldBand(),fit=function(sb){return wpFit(sb,bd)};
+  if(camFlat()){var c0=lbClamp(b,bd);return{b:{x:c0.x,y:c0.y,w:b.w,h:b.h},wall:true,moved:Math.abs(c0.x-b.x)+Math.abs(c0.y-b.y)>0.5}}
+  var cur={x:b.x,y:b.y,w:b.w,h:b.h},moved=false;
+  for(var it=0;it<6;it++){var sb=wpSeenBox(cur);if(!sb)return{b:cur,wall:false,moved:true};var mv=fit(sb);if(Math.abs(mv.dx)<0.5&&Math.abs(mv.dy)<0.5)return{b:cur,wall:true,moved:moved};
+    var c=camProject(cur.x+cur.w/2,cur.y+cur.h/2,0),u=camUnproject(c.x+mv.dx,c.y+mv.dy);moved=true;cur={x:u.x-cur.w/2,y:u.y-cur.h/2,w:cur.w,h:cur.h}}
+  var last=wpSeenBox(cur);return{b:cur,wall:!!last&&Math.abs(fit(last).dx)<2&&Math.abs(fit(last).dy)<2,moved:true}}
+/* a flat-frame box seen on the screen, null when a corner is behind the phone */
+function wpSeenBox(b,keep){var c=[[b.x,b.y],[b.x+b.w,b.y],[b.x,b.y+b.h],[b.x+b.w,b.y+b.h]].map(function(v){return camProject(v[0],v[1],0)});if(!keep&&c.some(function(v){return v.behind}))return null;
+  var xs=c.map(function(v){return v.x}),ys=c.map(function(v){return v.y});return{x:Math.min.apply(null,xs),y:Math.min.apply(null,ys),w:Math.max.apply(null,xs)-Math.min.apply(null,xs),h:Math.max.apply(null,ys)-Math.min.apply(null,ys)}}
 /* ----- the line to the anchor: the card on the wall's line (the Line class: cm on the real wall, at least its min px), the style's skin (world/wall-panel.css) ----- */
 function wpLineWidth(){var z=worldClassOf("cardline").size,g=camGeom(),px=(+z.cm||0)*modelWallCm()*g.dw/D.wall.plane.w;return Math.max(+z.min||1,Math.min(6,px))}
-/* the halo each side of the line's core (px) */
-var WP_HALO_PX=1.5;
 
 /* ----- the ladder: under the open panel the markers (its own anchor excepted) and the names give way ----- */
 /* the open panel's box (phone px): the card on the wall's frame, else On tap's float */

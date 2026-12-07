@@ -15,7 +15,7 @@
 //          CC BY-SA photos' records, each named), and with them taken out (a copy) it passes; the copies that prove a rule start from
 //          that clean copy, so each fails for its own reason only.
 // [still]  a moving record (the model) without a still fails the published build and shows on the Ready line.
-// [ontap]  On tap on the Ribeira Palace (round M2): one row of 4 (Story, Guide, Save, Media), never wrapping, every button inside the
+// [ontap]  On tap on the Ribeira Palace (round M2): one row of 4 (Guide, About, Media, Save; round V2c), never wrapping, every button inside the
 //          phone and 44 px or more, no sideways scroll; Media's chooser (its 4 media) the same.
 // [focus]  a real click on a picture on Places › 3.3.7 › the Gallery's foldout (its pictures, since P6.5) sets its focus point (the record's); One at a time crops the picture with
 //          that point in view (the portrait print in a landscape frame: the point's place in the frame measured).
@@ -157,14 +157,14 @@ const LAB = path.join(__dirname, '..');
 
   // ---------- [ontap] ----------
   await R('ui.tab="card";renderEditor();goScreen("main",{stop:"closed"});if(LAB.wall!=="lisbon")setWall("lisbon");sheetTo("closed");ui.camZoom=1;ui.camX=0.5;ui.camY=0.5;renderPhone(false);tapOpen("ribeira_palace");""'); await W(1200);
-  const tapRow = sel => J('(function(){var P=ph.getBoundingClientRect(),c=ph.querySelector("' + sel + '");if(!c)return null;return{sw:c.scrollWidth,cw:c.clientWidth,b:[].map.call(c.querySelectorAll("[data-tapact]"),function(b){var r=b.getBoundingClientRect();return[b.dataset.tapact,Math.round(r.top),Math.round(r.width),Math.round(r.height),r.left>=P.left&&r.right<=P.right&&r.top>=P.top&&r.bottom<=P.bottom]})}})()');
-  const whole = r => !!r && r.b.every(x => x[4] && x[2] >= 44 && x[3] >= 44 && x[1] === r.b[0][1]) && r.sw <= r.cw + 1;
+  const tapRow = sel => J('(function(){var P=ph.getBoundingClientRect(),c=ph.querySelector("' + sel + '");if(!c)return null;return{sw:c.scrollWidth,cw:c.clientWidth,b:[].map.call(c.querySelectorAll("[data-tapact]"),function(b){var r=b.getBoundingClientRect(),h=getComputedStyle(b,"::before");return[b.dataset.tapact,Math.round(r.top),Math.round(Math.max(r.width,parseFloat(h.width)||0)),Math.round(Math.max(r.height,parseFloat(h.height)||0)),r.left>=P.left&&r.right<=P.right&&r.top>=P.top&&r.bottom<=P.bottom]})}})()');
+  const whole = (r, wrap) => !!r && r.b.every(x => x[4] && x[2] >= 44 && x[3] >= 44 && (wrap || x[1] === r.b[0][1])) && r.sw <= r.cw + 1;
   // the settled layout: the entrance's animations run to their end first (a phone scrolled off the window may hold them at their start)
   await R('document.getAnimations().forEach(function(a){if(a.effect&&a.effect.getComputedTiming().endTime!==Infinity)a.finish()});""'); await W(100);
   const rows = await tapRow('.tapc .tap-row');
-  await R('tapAct("media");""'); await W(900); const ch = await tapRow('.tapc .tap-mediap'); await R('tapClose();""');
-  ok('[ontap] one row of 4 (Story, Guide, Save, Media), never wrapping, every button inside the phone and 44 px or more, no sideways scroll; Media\'s chooser (4 media) the same',
-    rows && rows.b.map(x => x[0]).join() === 'card,guide,save,media' && whole(rows) && ch && ch.b.length === 4 && whole(ch), { rows, ch });
+  await R('tapAct("media");""'); await W(900); const ch = await tapRow('.tapc .tcp-sub .ts-subrow__subs'); const over = await J('!!ph.querySelector(".tapc .tcp-sub.ts-subrow--over")'); await R('tapClose();""');
+  ok('[ontap] one row of 4 (Guide, About, Media, Save; round V2c), never wrapping, every button inside the phone and 44 px or more (its hit area), no sideways scroll; Media\'s Sub-row (4 media) on one line, 44 px or more, scrolling with its mist when it does not fit',
+    rows && rows.b.map(x => x[0]).join() === 'guide,card,media,save' && whole(rows) && ch && ch.b.length === 4 && ch.b.every(x => x[2] >= 44 && x[3] >= 44 && x[1] === ch.b[0][1]) && (ch.sw <= ch.cw + 1 || over), { rows, ch, over });
 
   // ---------- [focus] ----------
   await R('(D.blocks.styles.carousel||[]).forEach(function(s){if(s.o)s.o.layout="one"});D.poi.galleryImgs=["media:paco_gallery_3","media:paco_gallery_1"];ui.tab="places";ui.level=1;ui.m.poi="painting";ui.op={"n:3.3":true,"poi:painting":true,"n:3.3.7":true,"mcard":true,"cb:b_gal":true,"pl:gal":true};renderEditor();""'); await W(700);

@@ -406,3 +406,21 @@ Regras de leitura
 - Entrada até à RA só com peças da tab App: chip de língua = Segmented (era local), Saltar = botão Texto (era local), pontos = Progress dots (era local, agora com «1 de 3»), etiqueta da demo da câmara = material sólido; ficam figuras (Azu, azulejo, câmara, colinas) e o pedido do sistema (desenhado como o do telefone) — V7l
 - Botão Outline no Playful: a tab App pinta pelo papel quando o botão leva papel (Cores dos botões «Suave por papel»), por isso o «Não» do consentimento (papel História) sai azul; sem papel = face clara + linha. O «Não» do consentimento fica sem papel (Outline neutro ao lado do «Sim» verde) — Architect V7l (noite)
 - Progresso da entrada = o da tab App: o passo atual uma pílula da largura `--ts-space-5` na cor de destaque, os outros pontos, mais «1 de 3» (Contagem em palavras On); sem estado «feito» — V7l (confirmado no dono)
+
+## V2c (07 dez, Ecrã RA em pormenor: On tap + tablet + Mini no world container, só peças da tab App; rec. até ao OK; página `v2c_ecra_ra_pormenor.html`)
+- World container confirmado com um só caminho: uma linha `wpLineSvg` (On tap e tablet; eram 3 desenhos), um encaixe na faixa `wpClampBand`/`wpFit` (eram 2), uma caixa vista `wpSeenBox` (eram 2); o On tap encaixado usa os botões do compositor e a Sub-row (sai o 2.º desenho) — V2c
+- On tap: Guia · Sobre ⓘ · Média · Guardar; o 1.º botão é o Principal; palavra nova `tap_about` (sai «Story» do On tap) — Dev V2 (V2c)
+- Média abre a Sub-row da tab App (V2b2 B) nos dois estilos; no cacho a 2.ª linha fica por baixo; Sub-buttons open = Sub-row · Ring turn (só Arco); saem Inline swap, Arc fan e Float up (looks locais) — V2c (rec.)
+- Sub-row (1.2.4): aceita os botões do cliente e só a 2.ª linha («alone», com margem própria); linha longa na cor do realce — V2c (rec.)
+- Material por uso: um componente pode pedir um material que veste (On tap: Botão de ícone em Balão) — V2c (rec.)
+- «2.8 km · Go see it» nunca com o On tap aberto (os links vivem no bloco Visitar) — Dev V2 (V2c)
+- Linha do tablet = a linha única (anel no marcador, largura da classe Linha) — V2c (rec.)
+- Por decidir: coração guardado vermelho no Playful (papel Guardar da tab App) — V2c (pergunta)
+
+## Dev 07 dez (manhã, notas ao relatório da noite; palavras dele, resumidas)
+- **Barra de navegação:** «o estado inicial da barra tem de permitir um estado neutro sem nenhum botão selecionado (é o que acontece na barra principal)… podemos ter um estado "mais importante" de um botão (na barra principal o botão IA mais iluminado, com volume e mais acima)… fazer já merge de modo a termos apenas a barra de navegação única, com opção de "iluminar um botão mais importante"… não vamos obrigar a ter um botão selecionado: só quando o clicamos ou estamos na sua página.»
+- **V7l:** «vi os prints e parecem bem as opções recomendadas. É aplicar no Unity também.» (claro B, escuro A, «Não» neutro)
+- **World container:** confirmar que está bem feito no Lab, para todos os componentes do mundo o usarem no Lab e no Unity.
+- **Sub-row:** linha sob o botão selecionado (ex.: Média, pintado selecionado) + mais uma linha igual sobre a linha dos botões da sub-row = «tab selecionada» minimalista, Premium e Playful iguais. Playful com balões no On tap: experimentar a sub-row com botões radiais para o lado do «Média» (mais verticais). Botões da sub-row mais compactos, numa só linha; se não couberem, nevoeiro/transparência à direita como affordance de deslizar.
+- **Processo:** briefs Unity levam a página de decisão do Lab; sequenciar melhor, lançar só quando a base está decidida («bem feito à primeira»), menos tokens.
+- Sub-row (notas 07 dez): opção B exata, traço sob o botão escolhido = traço do topo da fila; tipos numa linha compacta, desliza com névoa à direita; Layout Radial testado no cacho Playful, recomendada a fila (o radial tapa Sobre e Guia) — V2c (rec.)

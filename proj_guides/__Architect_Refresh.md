@@ -139,13 +139,16 @@ Sequência:
 5. Depois: revisão dos docs (conciso, uma casa por regra), código sem comentários (`20` §3), e só então world container W1+, On tap, cartão, V7g, variantes.
 Regras novas de 06 dez: ordem de cada feature (tab App como está → override → propor elemento); verificar as condições do agente antes de lançar; 4 dimensões nas páginas; uma ideia uma vez; domínios com limites; palavras dele no DECISIONS no mesmo dia.
 
-### 10.1 A correr
-- Feito: APPU-1b+V9L2 9ee061e · APPU-1c db61a63 · V7i+APPU-3 8c2a5af. **V7i Playful aprovado (Dev 07 dez).** Topo do Editor: bom por agora, não prioritário.
-- Lab: **V7j** revisão do Premium claro/escuro (volume: sombra nas bordas + aro com brilho; contraste alvo ≥ 5, 7 onde for fácil) · `scratchpad/v7j_go.md`; auditoria + plano para mim primeiro.
-- Unity: **APPU-2a** pele Playful parte 1 (TsRoughFrame Painter2D a partir de theme.json › hand; botões, discos, chips, segmentado, escuro; Premium intocado) · `scratchpad/appu2a_go.md`; plano primeiro. Depois APPU-2b (painéis, folhas, campos, listas, barra, avisos, media, Sub-row, pincel).
-- Custo (Dev 07 dez): mínimo de tokens; pista parada fica parada; tokens por ronda em cada relatório.
-- Pontas: test11i vermelho já na HEAD · Sub-row traço longo quase reto · RA Playful escuro sem aviso noturno numa captura.
-- Páginas em pausa: A+B 2.ª `7fHzb7NnCXqneMrzU3or6h`; V7g `24GhPbq3q54KATBmV8Z9vb`; V2b2 `EQvYbRdE3SKWSd7MWXhAMX`.
+### 10.1 A correr (atualizado 08 dez manhã)
+- Feito (noite 07→08): Unity APPU-2d 96712ab · B1 entrada a93936a · B2 ecrã RA host 2b2207d · B3 botão RA 61f006d · B4 Mini 38c78f6 · 2e Premium final ff48f97 · 2f volume nas peças sobre a imagem 3074545. Lab V7k+V7l 0dab71b (página `4nFEgHC3qjXbCcoCcafFKA`; Dev: recomendadas ok, aplicar no Unity = feito).
+- Lab a correr: **V2c** On tap + cartão/tablet + Mini dentro do world container (`scratchpad/v2c_go.md`) + notas novas da Sub-row (linha sob o selecionado + linha sobre a fila; compacta numa linha com nevoeiro à direita; Playful balões: opção radial ao lado de Média). Depois: commit, publicar a página v2c.
+- A seguir, por ordem (só quando a base anterior estiver commitada):
+  1. Lab **V7m · barra de navegação única** (estado neutro sem selecionado; opção «destacar um botão» = ✦ na barra principal; o cartão e a barra principal usam o mesmo componente) — Dev 07 dez manhã.
+  2. Unity: barra neutra + destaque (TsNavBar) + Sub-row da V2c + On tap/tablet só depois do world container W1+ (Unity tem só o kit W0).
+  3. CORE Unity (8+ rondas desde 06 dez; ≥ 1,5 GB) e CORE Lab.
+  4. Densidade do vidro Premium escuro no Unity (sem desfoque deixa ver o fundo; opacidade = Lab 0,92) → decidir com prints.
+- Pontas: test15c/geo-way (V2c mexeu no gwFocusId); ponto «off» fraco no botão branco; painel RA corta em telemóvel deitado; «Use the wall photo» só na sessão (fatia prefs planeada); reencontrar a parede planeado; SystemNotice/Taxonomy antigos.
+- Processo (Dev 07 dez manhã): sequenciar, lançar só com base decidida; briefs Unity levam a página de decisão do Lab + prints; minimo de tokens.
 
 ### 10.2 Unity (fila)
 1. **DeviceBuild + sessão no tablet:** adiada (Dev 06 dez) para o fim da semana de 7-11 dez; a build no próprio dia, depois de um FULL (a chave colada uma vez no painel; `_6.15/T4_monday_checklist.md`).

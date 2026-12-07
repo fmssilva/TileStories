@@ -120,11 +120,11 @@ const { chromium, labUrl } = require('./pw');
   await R('closeOverlays();renderPhone(false);""');
 
   // ---------- [ontap] ----------
-  await R(base + 'window.__tapPt=D.words.tx.tap_story.pt;D.words.tx.tap_story.pt="";setProfile("lang","pt");ui.scopeEmptyOpen=true;ui.tab="card";renderAll(true);""'); await W(400);
-  const ti = await J('(ui.scopeEmptyRows||[]).findIndex(function(e){return/On tap/.test(e.name)&&/Story/.test(e.name)})');
+  await R(base + 'window.__tapPt=D.words.tx.tap_about.pt;D.words.tx.tap_about.pt="";setProfile("lang","pt");ui.scopeEmptyOpen=true;ui.tab="card";renderAll(true);""'); await W(400);
+  const ti = await J('(ui.scopeEmptyRows||[]).findIndex(function(e){return/On tap/.test(e.name)&&/About/.test(e.name)})');
   if (ti >= 0) await click('#pbar [data-pfgo="' + ti + '"]');
-  const ot = await J('(function(){var f=ed.querySelector(\'[data-fo="tap:looks"]\');return{tab:ui.tab,open:!!(f&&f.open),aa:f?(f.querySelector(\'[data-own="tx|tap:looks"]\')||{}).textContent||"":"",box:!!(f&&f.querySelector(\'[data-tx^="tap_story|"]\'))}})()');
-  await R('D.words.tx.tap_story.pt=window.__tapPt;D.words.tx.settings_privacy.pt="";ui.scopeEmptyOpen=true;ui.tab="card";renderAll(true);""'); await W(300);
+  const ot = await J('(function(){var f=ed.querySelector(\'[data-fo="tap:looks"]\');return{tab:ui.tab,open:!!(f&&f.open),aa:f?(f.querySelector(\'[data-own="tx|tap:looks"]\')||{}).textContent||"":"",box:!!(f&&f.querySelector(\'[data-tx^="tap_about|"]\'))}})()');
+  await R('D.words.tx.tap_about.pt=window.__tapPt;D.words.tx.settings_privacy.pt="";ui.scopeEmptyOpen=true;ui.tab="card";renderAll(true);""'); await W(300);
   const si = await J('(ui.scopeEmptyRows||[]).findIndex(function(e){return/Settings/.test(e.name)&&/Privacy/.test(e.name)})');
   if (si >= 0) await click('#pbar [data-pfgo="' + si + '"]');
   const st = await J('({tab:ui.tab,cur:[].map.call(ed.querySelectorAll(".cur"),function(x){return x.dataset.fo})})');

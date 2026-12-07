@@ -89,7 +89,6 @@
 .tapc .tcp--p-bleed .tcp-words{position:relative;margin-top:var(--ts-tap-picture)}
 .tapc .tcp--p-bleed .ts-card__actions{position:relative}
 /* Media's kinds inline on a bleed: each chip keeps its own ground and ink (the words around it are on the scrim) */
-.tapc .tcp--p-bleed .tcp-inline .tcp-chip{color:var(--ts-ontap-ink)}
 /* the one loud action on a picture: a white filled pill, the others glass discs on the picture (R1 §2.3) */
 .tapc .tcp--p-bleed .ts-btn--main.ts-btn--over-media{background:var(--ts-on-media-fill);color:var(--ts-on-media-fill-ink);box-shadow:none}
 .tapc .tcp--p-bleed .ts-ibtn--over-media .ts-ibtn__disc{background:var(--ts-glass-over)}
@@ -116,23 +115,11 @@
 .tapc .tcp-ties__halo,.tapc .tcp-ties__khalo{stroke:var(--ts-ontap-halo)}
 .tapc .tcp-ties__core,.tapc .tcp-ties__kcore{stroke:var(--ts-ontap-line)}
 /* round L3c: a small balloon's label sits on its foot (one piece with it); Media open: the rest of the bunch steps back a little */
-.tapc .tcp-bunch .tcp-mini__word{position:relative;margin-top:calc(-1 * var(--ts-space-2))}
 .tapc .tcp-bunch__dim{opacity:.5}
 /* ----- Button look: mini balloons, chips, the Premium discs' ink rim ----- */
-.tapc .tcp-mini{display:flex;flex-direction:column;align-items:center;gap:var(--ts-space-1);min-width:var(--ts-touch-target);padding:0;border:0;background:none;cursor:pointer}
-.tapc .tcp-mini__ball{display:flex;align-items:center;justify-content:center;width:calc(var(--ts-ontap-mini) * var(--k, 1));height:calc(var(--ts-ontap-mini) * var(--k, 1) * 1.12);border-radius:50% 50% 48% 48% / 46% 46% 54% 54%;background:var(--ts-role-story);color:var(--ts-role-story-ink);box-shadow:0 0 0 2.5px var(--ts-ontap-line)}
-.tapc .tcp-mini__ball .ts-icon{width:max(var(--ts-icon-size), calc(var(--ts-ontap-mini) * var(--k, 1) * 0.44));height:max(var(--ts-icon-size), calc(var(--ts-ontap-mini) * var(--k, 1) * 0.44))}
-.tapc .tcp-mini--s .tcp-mini__ball{width:var(--ts-touch-target);height:calc(var(--ts-touch-target) * 1.1)}
-.tapc .tcp-mini--guide .tcp-mini__ball{background:var(--ts-role-guide);color:var(--ts-role-guide-ink)}
-.tapc .tcp-mini--save .tcp-mini__ball{background:var(--ts-role-save);color:var(--ts-role-save-ink)}
-.tapc .tcp-mini--media .tcp-mini__ball{background:var(--ts-role-media);color:var(--ts-role-media-ink)}
-.tapc .tcp-mini--play .tcp-mini__ball{background:var(--ts-role-play);color:var(--ts-role-play-ink)}
-.tapc .tcp-mini--open .tcp-mini__ball{box-shadow:0 0 0 calc(var(--ts-chosen-border) + 2.5px) var(--ts-ontap-line)}
-.tapc .tcp-mini--open .tcp-mini__word,.tapc .tcp-kind--open{font-weight:800}
-.tapc .tcp-mini__word{font:700 var(--ts-size-eyebrow)/1 var(--ts-font-body);padding:var(--ts-space-1) var(--ts-space-2);border-radius:var(--ts-pill-radius);background:var(--tb-face);color:var(--tb-ink);box-shadow:0 0 0 2px var(--ts-ontap-line);white-space:nowrap}
 .tapc .tcp .tcp-chip,.tapc .tcp-arc .tcp-chip{min-height:var(--ts-touch-target);padding:0 var(--ts-space-3);border-radius:var(--ts-radius-m);background:var(--tb-face);color:var(--tb-ink);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-mat-brass-gold)}
 .tapc .tcp--lk-chips .tcp-row{flex-wrap:wrap}
-.tapc .tcp--lk-chips .tcp-row .tcp-hit,.tapc .tcp-grid .tcp-hit{flex:1 1 40%}
+.tapc .tcp--lk-chips .tcp-row .tcp-hit{flex:1 1 40%}
 .tapc .tcp-hit .tcp-chip{width:100%}
 .tapc .tcp .ts-ibtn__disc,.tapc .tcp-arc .ts-ibtn__disc{box-shadow:inset 0 0 0 1.5px var(--ts-ontap-disc-rim)}
 /* ----- Layers: Fan-out's three cards, Constellation's four plates ----- */
@@ -162,7 +149,6 @@
 .tapc .tcp--land.tcp--ly-fan.tcp--p-bleed .tcp-plate--words .tcp-words{margin-top:0;margin-left:calc(var(--ts-ontap-panel) * 0.7);padding-top:var(--ts-space-4)}
 .tapc .tcp--land.tcp--ly-fan.tcp--p-bleed .tcp-plate--on{left:calc(var(--ts-ontap-panel) * 0.7)}
 .tapc .tcp--land.tcp--ly-fan.tcp--p-bleed .tap-bleed__pic{right:30%}
-.tapc .tcp--land.tcp--ly-fan.tcp--p-bleed .tcp-inline{margin-left:calc(var(--ts-ontap-panel) * 0.7);padding-right:var(--ts-space-3)}
 /* Media open on a landscape band: the kinds take the summary's place (the name stays), so the piece keeps the band's height */
 .tapc .tcp--land.tcp--open .tcp-lede,.tapc .tcp--land.tcp--open .tap-sum,.tapc .tcp--land.tcp--ly-fan.tcp--open .tcp-eye{display:none}
 .tapc .tcp--land .tap-bleed::after{background:var(--tcp-ramp, linear-gradient(to right,var(--ts-clear) 20%,color-mix(in srgb,var(--ts-scrim-tint) calc(var(--ts-scrim-alpha) * 100%),transparent) 40%))   /* unity: ramp (TsMaskedImage's ramp texture, across) */}
@@ -179,34 +165,10 @@
 .tapc .tap-float.tcp--ly-constellation .tcp-plate--title,.tapc .tap-float.tcp--ly-constellation .tcp-plate--about{min-width:0}
 .tapc .tcp--ly-constellation .tcp-row{flex-direction:column;align-items:stretch}
 /* ----- Media's kinds: inline (Back and a 2 x 2 grid), arc fan (cards), float up (small balloons) over the body, the body's words stepping back ----- */
-.tapc .tcp-inline{display:flex;flex-direction:column;gap:var(--ts-space-2);width:100%}
-.tapc .tcp-back{display:inline-flex;align-items:center;gap:var(--ts-space-1);align-self:flex-start;min-height:var(--ts-touch-target);padding:0;border:0;background:none;font:700 var(--ts-size-eyebrow)/1 var(--ts-font-body);color:var(--tb-ink);cursor:pointer}
-.tapc .tcp-back .ts-icon{width:var(--ts-size-chip);height:var(--ts-size-chip)}
-.tapc .tcp-grid{display:flex;flex-wrap:wrap;gap:var(--ts-space-2)}
-.tapc .tcp-over{position:absolute;left:var(--ts-space-3);right:var(--ts-space-3);top:var(--ts-space-4);display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:var(--ts-space-1)}
-.tapc .tcp-over .tcp-hit{translate:0 var(--y, 0px)}
-.tapc .tcp-kind{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--ts-space-1);width:60px;min-height:84px;padding:var(--ts-space-2) var(--ts-space-1);border:0;border-radius:var(--ts-radius-m);
   background:var(--tb-face);color:var(--tb-ink);font:700 var(--ts-size-eyebrow)/1.1 var(--ts-font-body);text-align:center;rotate:var(--r, 0deg);cursor:pointer;box-shadow:inset 0 0 0 1.5px var(--ts-ontap-line),0 var(--ts-space-1) var(--ts-space-3) var(--ts-elevation-2)   /* unity: sprite */}
-.tapc .tcp-kind .ts-icon{width:26px;height:26px}
-.tapc .tcp-over--up{justify-content:center;gap:var(--ts-space-1)}
-.tapc .tcp-mini--s .tcp-mini__word{white-space:normal;max-width:calc(72px * var(--ts-text-step, 1));text-align:center;line-height:1.1}
-.tapc .tcp-dim .tcp-words,.tapc .tcp-dim .tcp-pic,.tapc .tcp-dim .tap-bleed,.tapc .tcp-dim.tcp-plate--pic{opacity:.15;pointer-events:none}
 /* ----- Arc round the marker ----- */
 .tapc .tcp-arc{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
 .tapc .tcp-arcb{pointer-events:auto}
-/* ----- the line (tcpLineSvg): halo, core, the object supports' shine, the x-ray, the ring and the joint ----- */
-.tapc svg.tcp-line path,.tapc svg.tcp-line circle{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.tapc svg.tcp-line .tcp-line__halo{stroke:var(--ts-ontap-halo);opacity:1}
-.tapc svg.tcp-line .tcp-line__core{stroke:var(--ts-ontap-line)}
-.tapc svg.tcp-line--rod .tcp-line__core{stroke:var(--ts-mat-brass-2)}
-.tapc svg.tcp-line--rod .tcp-line__shine{stroke:var(--ts-mat-brass)}
-.tapc svg.tcp-line--post .tcp-line__core{stroke:var(--ts-mat-wood-edge)}
-.tapc svg.tcp-line--post .tcp-line__shine{stroke:var(--ts-mat-wood-2)}
-.tapc svg.tcp-line--pencil .tcp-line__core{stroke-dasharray:7 5}
-.tapc svg.tcp-line .tcp-line__xray{stroke:var(--ts-ontap-line);opacity:.75}
-.tapc svg.tcp-line .tcp-ring__halo{stroke:var(--ts-ontap-halo)}
-.tapc svg.tcp-line .tcp-ring{stroke:var(--ts-ontap-line)}
-.tapc svg.tcp-line .tcp-ring__dot,.tapc svg.tcp-line .tcp-joint{fill:var(--ts-ontap-line);stroke:var(--ts-ontap-halo);stroke-width:1.5px}
 /* ----- the entrance (after the line draws; Reduce Motion: a fade) ----- */
 .tapc--enter:not(.fx-calm):not(.fx-reduced) svg.tcp-line:not(.tcp-line--spring):not(.tcp-line--pencil) .tap-line__ink{stroke-dasharray:1;animation:tapDraw var(--ts-duration-slow) var(--ts-ease) both}
 .tapc--enter .tcp--e-grow .tcp-in{animation:tsGrow var(--ts-duration-slow) var(--ts-ease-emphasis) both;animation-delay:var(--ts-duration-draw);transform-origin:var(--ox, 0) var(--oy, 100%)}

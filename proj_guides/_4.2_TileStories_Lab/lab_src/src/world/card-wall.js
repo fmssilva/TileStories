@@ -19,7 +19,7 @@ var CW_DESIGN_H=560;
 function cwShow(){var p=wtPlaceOfCard();if(!p)return false;ui.cw={place:p.id,point:ui.m&&ui.m.poi||"painting",side:null,dx:0,dy:0,zoom:1,scroll:0};sheetTo("closed");feedback("open");renderPhone(false);emit("cw.shown",p.id);return true}
 function cwOff(){if(!ui.cw)return;ui.cw=null;var o=ph.querySelector(".cwall");if(o)o.remove()}
 /* the panel: the line to its place, the frame (the skin) and the card at its design size */
-function cwHtml(){return'<div class="cwall" role="region" aria-label="'+esc(L(D.poi.hero.title))+'"><svg class="wp-line" aria-hidden="true"><line class="wp-line__halo"/><line class="wp-line__core"/></svg>'+
+function cwHtml(){return'<div class="cwall" role="region" aria-label="'+esc(L(D.poi.hero.title))+'"><span class="cw-line"></span>'+
   '<div class="wpanel cw-tab ts-mat-frame" data-wp="card"><div class="cw-clip ts-mat-frame__clip"><div class="cw-card" style="width:'+WP_DESIGN_W+'px;height:'+CW_DESIGN_H+'px">'+cwCardHtml()+'</div></div></div></div>'}
 function cwCardHtml(){CW_DRAWING=true;try{return cardScreen()}finally{CW_DRAWING=false}}
 /* its place: the wall panel's (size, spot, turn, the visitor's move), the card scaled into it, the line to the place; under an open control it hides */
@@ -31,7 +31,9 @@ function cwPlace(el){if(!el||!ui.cw)return;var tab=el.querySelector(".wpanel"),c
   /* the turn: the panel turns toward the phone up to its cap; the rest of the angle is seen (the Lab's stand-in: the browser's 3D) */
   tab.style.transform=Math.abs(r.seen)>0.2?"perspective("+camFocal().toFixed(0)+"px) rotateY("+(-r.seen).toFixed(2)+"deg)":"";
   tab.classList.toggle("wp--under",wpUnder(b));
-  var lw=wpLineWidth();[].forEach.call(el.querySelectorAll(".wp-line line"),function(ln,i){ln.setAttribute("x1",r.A.x.toFixed(1));ln.setAttribute("y1",r.A.y.toFixed(1));ln.setAttribute("x2",r.E.x.toFixed(1));ln.setAttribute("y2",r.E.y.toFixed(1));ln.style.strokeWidth=(i?lw:lw+2*WP_HALO_PX).toFixed(2)+"px"})}
+  var ln=el.querySelector(".cw-line");if(ln)ln.innerHTML=wpLineSvg(r.A,r.E,CW_LINE,null,1,null,wpLineWidth())}
+/* the tablet's line: straight from its marker's ring (the one line's plan) */
+var CW_LINE={line:"straight",route:"direct",marker:"show"};
 function cwPaint(){var o=ph.querySelector(".cwall");if(o)o.remove();if(!cwOn())return;var d=document.createElement("div");d.innerHTML=cwHtml();var el=d.firstChild,w=document.getElementById("world");
   ph.insertBefore(el,w?w.nextSibling:null);var card=el.querySelector(".cw-card");card.scrollTop=ui.cw.scroll||0;card.addEventListener("scroll",function(){if(ui.cw)ui.cw.scroll=card.scrollTop});
   wpGestures(el.querySelector(".wpanel"),ui.cw,function(){cwPlace(el);miniPaint()});cwPlace(el);cwTold()}

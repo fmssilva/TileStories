@@ -74,8 +74,8 @@ const { chromium, labUrl } = require('./pw');
   const c1 = await J('(function(){var f=ed.querySelector(\'[data-fo="tap:looks"]\');if(!ui.tap)appTapDemo(0);return{note:TAP_CASCADE_NOTE,shown:!!(f&&TAP_CASCADE_NOTE&&f.textContent.indexOf(TAP_CASCADE_NOTE)>=0),body:ui.tap.plan.body,picture:ui.tap.plan.picture,sub:ui.tap.plan.sub,warns:ui.tap.warns.length,u:undoCan().undo}})()');
   await p.keyboard.press('Control+z'); await W(400);
   const c2 = await J('{body:pv("D.app.onTap.compose.body"),picture:pv("D.app.onTap.compose.picture"),sub:pv("D.app.onTap.compose.sub")}');
-  ok('[cascade] a real pick of Body Balloon over Picture Arch: Picture became Picture piece, Sub-buttons Arc fan, both named in the note, the phone a Balloon with no warning; one Undo step puts all back',
-    c1.body === 'balloon' && c1.picture === 'piece' && c1.sub === 'arcfan' && c1.shown && /Picture became Picture piece/.test(c1.note || '') && /Sub-buttons open became Arc fan/.test(c1.note || '') && c1.warns === 0 && c1.u === c0 + 1 &&
+  ok('[cascade] a real pick of Body Balloon over Picture Arch: Picture became Picture piece, named in the note, Sub-buttons kept (the Sub-row works on a balloon: round V2c), the phone a Balloon with no warning; one Undo step puts all back',
+    c1.body === 'balloon' && c1.picture === 'piece' && c1.sub === 'subrow' && c1.shown && /Picture became Picture piece/.test(c1.note || '') && !/Sub-buttons open became/.test(c1.note || '') && c1.warns === 0 && c1.u === c0 + 1 &&
     c2.body === 'recipe' && c2.picture === 'arch' && c2.sub === 'recipe', { c0, c1, c2 });
   tsec('greyed');
 

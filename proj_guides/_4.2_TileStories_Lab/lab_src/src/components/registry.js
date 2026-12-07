@@ -91,7 +91,7 @@ function compOptChoices(id,op){var s=op.source||"",m=/^configured:(\w+)$/.exec(s
   if(m)return compConfigured(m[1]).filter(function(c){return!op.kinds||op.kinds.indexOf(c.kind)>=0}).map(function(c){return[c.key,c.name,""]});
   return(op.values||[]).map(function(v,i){return[v,(op.labels||[])[i]||v,""]})}
 // The Material option a component declares (V7b, the chain: the material it wears in the app chrome, from 1.2.10)
-function compMaterialOption(wears,def,help){return{key:"material",label:"Material",source:"materials",wears:wears,def:def,varies:"design",
+function compMaterialOption(wears,def,help){return{key:"material",label:"Material",source:"materials",wears:wears,def:def,varies:"design",pick:function(p,v){return p.material&&wears.indexOf(p.material)>=0?p.material:v},
   help:(help||"The material it wears in the app chrome (over the camera).")+" Balloon: the balloon's face, the line and the hard lip (V7d3). A dropdown of 1.2.10's materials; one it cannot wear yet is greyed with the reason. + New… opens Materials."}}
 
 /* ----- the fits: a component whose form depends on its measured size (a chip row that overflows, a segmented group whose words do not

@@ -108,11 +108,11 @@ const { chromium, labUrl } = require('./pw');
   // ---------- [ontap] the 3D and 360 buttons, in Media's chooser ----------
   const tapRib = async () => { await wall(); await R('tapOpen("ribeira_palace");""'); await W(900); await click('.tapc [data-tapact="media"]'); await W(500) };
   await tapRib();
-  const acts = await J('[].map.call(ph.querySelectorAll(".tapc .tap-media [data-tapact]"),function(b){return[b.dataset.tapact,b.classList.contains("ts-ibtn")]})');
-  ok('[ontap] On tap on the Ribeira Palace: Media (a real click) opens its chooser, 3D and 360 round buttons in it', ['model_screen', 'pano'].every(k => acts.some(a => a[0] === k && a[1])), acts);
-  await click('.tapc .tap-media [data-tapact="model_screen"]'); const o1 = await until('ui.view==="model"&&!!ph.querySelector(\'[data-m3d="full"].ts-model--ready\')', 15000); const o1b = await J('[ui.model&&ui.model.from,ui.model&&ui.model.key]');
+  const acts = await J('[].map.call(ph.querySelectorAll(".tapc .tcp-sub .ts-subrow__subs [data-tapact]"),function(b){return[b.dataset.tapact,b.classList.contains("ts-btn")]})');
+  ok('[ontap] On tap on the Ribeira Palace: Media (a real click) opens its Sub-row (round V2c), 3D and 360 App tab buttons in its second row', ['model_screen', 'pano'].every(k => acts.some(a => a[0] === k && a[1])), acts);
+  await click('.tapc .tcp-sub [data-tapact="model_screen"]'); const o1 = await until('ui.view==="model"&&!!ph.querySelector(\'[data-m3d="full"].ts-model--ready\')', 15000); const o1b = await J('[ui.model&&ui.model.from,ui.model&&ui.model.key]');
   await click('[data-mvclose]'); await W(400); const o2 = await J('[ui.view,ui.stop]');
-  await tapRib(); await click('.tapc .tap-media [data-tapact="pano"]'); const o3 = await until('ui.view==="pano"&&!!ph.querySelector(\'[data-pano="full"].ts-pano--ready\')', 15000);
+  await tapRib(); await click('.tapc .tcp-sub [data-tapact="pano"]'); const o3 = await until('ui.view==="pano"&&!!ph.querySelector(\'[data-pano="full"].ts-pano--ready\')', 15000);
   await click('[data-mvclose]'); await W(400); const o4 = await J('[ui.view,ui.stop]');
   await R('window._md=D.app.onTap.media.slice();D.app.onTap.media=D.app.onTap.media.filter(function(m){return m.action!=="model_screen"});""'); await tapRib(); const o5 = await J('[].map.call(ph.querySelectorAll(".tapc [data-tapact]"),function(b){return b.dataset.tapact})'); await R('D.app.onTap.media=_md;tapClose();""');
   ok('[ontap] a real click on 3D and on 360 in the chooser opens its full-screen host (the place\'s block by its key), the close goes back to the wall; Media without 3D leaves it out', o1 && o1b[0] === 'tap' && o1b[1] === 'b_3d' && o2[0] === 'main' && o2[1] === 'closed' && o3 && o4[0] === 'main' && o5.indexOf('model_screen') < 0 && o5.indexOf('pano') >= 0, { o1, o1b, o2, o3, o4, o5 });
