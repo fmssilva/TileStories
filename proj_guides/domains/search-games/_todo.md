@@ -1,0 +1,2 @@
+# Pesquisa e jogos (search-games) · pending
+- [ ] Guide to the marker, navigation study (AT-40, `design_review/decisions/app-tab.md`): page OT, section 5 «Apontar ao lado › Navegação de jogos e simuladores» (slug 5c11a017); prints here: `nav-pip-premium.jpg` (off-screen indicator + distance), `nav-ribbon-premium.jpg` (compass ribbon), `nav-arrow-playful.jpg` (3D waypoint arrow), `nav-trail-playful.jpg` (dot trail), `nav-glow-premium.jpg` (edge glow + indicator).

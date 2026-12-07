@@ -1,4 +1,5 @@
 # Tab App (estrutura, componentes, efeitos, modelos) (AT)
+Comentários lidos até 2026-12-07T15:36:04Z (página OT, slug 5c11a017).
 Limites: árvore 1.x, componentes, efeitos, modelos de página. Barra de navegação → navbar.md; Sub-row → ontap.md.
 Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n do DECISIONS.md em c6a687c. Divisão mecânica (DEC1): dono Lab por preencher (—) quando a ronda do domínio o confirmar.
 
@@ -33,6 +34,15 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] AT-29 · Opção: inclinar ao contrário, a base para o marcador (colisão) · Dev 07 dez (comentários OT2) · OT3 · world/balloon-leash.js
 - [ ] AT-30 · ~4 m: etiqueta perto do estilo CTA, luz dourada a piscar; experimentar seta 3D ao lado em vez do chevron · Dev 07 dez (comentários OT2) · OT3 · world/look-away.js
 - [ ] AT-31 · Guiar ao marcador: estudar a navegação de simuladores de voo / jogos 3D (indicadores fora do ecrã, setas de waypoint, fita de bússola, pips na borda); mostrar as boas para Premium e Playful e recomendar · Dev 07 dez (comentários OT2) · OT3 · world/pointing.js
+- [ ] AT-32 · Cores dos botões: acentos globais (azul/dourado) + matiz fixo opcional por botão (as cores de papel: Guia sol, Sobre céu, Média rosa, Guardar menta); ligado por omissão no Playful, oferecido mas desligado no Premium. Regra: Selecionado = o mesmo matiz do botão, mais forte/escuro (rosa claro → rosa fundo), para um grupo manter a família de cor; botão sem matiz → acento; o cliente pode mudar a cor base e a selecionada. Emenda o aspeto «Selecionado = face de acento» de AT-25 (a hierarquia fica) · Dev 07 dez (comentários OT3) · OT4 · components/buttons.css, tokens --ts-role-*
+- [ ] AT-33 · Balão completo aprovado (nó na linha, fita logo abaixo): este modelo exato em todas as instâncias, balão principal e balões de botão · Dev 07 dez (comentários OT3) · OT4 · components/frames.js handOutline
+- [ ] AT-34 · Apontar ao lado 2→4 m: a deformação interpola com a distância; aos 4 m «rebenta»: Premium explosão de luz + voo rápido em S até ao painel pequeno com a seta; Playful debaixo de água com o balão sempre rodado para a base ficar na linha, mesma interpolação, aos 4 m rebenta e o balão aterra no painel pequeno · Dev 07 dez (comentários OT3) · OT4 · world/look-away.js, world/balloon-leash.js, services/fx-library.js
+- [ ] AT-35 · Premium ~4 m: a etiqueta encosta à borda do ecrã; a seta sobrepõe-se mais ao cartão (menos espaço ao lado); nome + foto ficam; só mudam o lugar e a seta · Dev 07 dez (comentários OT3) · OT4 · world/pointing.js
+- [ ] AT-36 · Playful ~4 m: a seta sobrepõe-se mais em baixo, perto da face de baixo, a piscar suave (fade in/out) · Dev 07 dez (comentários OT3) · OT4 · world/pointing.js
+- [ ] AT-37 · Opção D (a base inclina para o marcador): combinar a rotação com a deformação · Dev 07 dez (comentários OT3) · OT4 · world/balloon-leash.js
+- [ ] AT-38 · Painel pequeno fora de direção recomendado: realce dourado à volta do cartão + brilho na borda do ecrã + seta em baixo à esquerda; comparar a seta anterior com a seta mais «cartoon» · Dev 07 dez (comentários OT3) · OT4 · world/pointing.js
+- [ ] AT-39 · Playful ~2 m: o brilho na borda do ecrã pisca junto com a seta a piscar; no Premium o brilho fica fixo · Dev 07 dez (comentários OT3) · OT4 · world/pointing.js
+- [ ] AT-40 · O estudo de navegação (setas de waypoint, indicadores na borda, bússola…) guarda-se para o domínio futuro «Pesquisa e jogos»: `proj_guides/domains/search-games/_todo.md` · Dev 07 dez (comentários OT3) · OT4 · —
 
 ## Rejeitado / substituído
 - [ ] AT-22 · Selecionado neutro (face tingida lisa, nunca acento) e CTA = acento aceso · ❌ substituído por AT-25 (Dev 07 dez: Selecionado é o pintado forte; CTA = brilho dourado) · OT2 · —
