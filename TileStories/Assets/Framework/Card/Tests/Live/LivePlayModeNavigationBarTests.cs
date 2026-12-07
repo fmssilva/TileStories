@@ -134,11 +134,11 @@ namespace TileStories.Editor.Tests
             yield return new ExitPlayMode();
         }
 
-        // Raised Depth and Icon Colour live (the P3c review b, second pass c): while Play Mode runs, a REAL drag of the Raised Depth slider
-        // in the real window down to its least turns the open card's bump into a cradle (the painted edge dips into the bar under the chosen
-        // group, the disc where it was); Icon Colour picked Neutral reaches the running bar; Ctrl+Z walks both back
+        // The App's Deformation and Icon Colour live: the open card's bar wears the App tab's Deformation (-1 by default, NB-19/20: a cradle
+        // under the chosen group, the disc riding out of it; the card has no depth of its own); Icon Colour picked Neutral in the real window
+        // reaches the running bar; Ctrl+Z walks it back
         [UnityTest]
-        public IEnumerator RaisedDepthAndIconColour_WhilePlayModeRuns_ReachTheOpenCard_AndCtrlZWalksThemBack()
+        public IEnumerator TheAppsDeformationAndIconColour_WhilePlayModeRuns_ReachTheOpenCard_AndCtrlZWalksItBack()
         {
             LogAssert.ignoreFailingMessages = true;
             Assert.IsFalse(EditorApplication.isPlaying, "precondition: Edit Mode");
@@ -165,38 +165,26 @@ namespace TileStories.Editor.Tests
                 Assert.IsTrue(sheet.IsOpen, "the Ribeira Palace's card is open");
                 var bar = sheet.Slots.Bar;
                 Assert.IsTrue(NavBarRule.Raised(bar.Settings), "precondition: the shipped wall's bar is Raised");
-                Assert.Greater(bar.Drawing.BumpHeight, 0f, "precondition: a bell");
-                var discBefore = bar.Drawing.Disc.layout;
+                if (bar.Drawing.ChosenIndex < 0)
+                {
+                    Assert.IsTrue(bar.Tap(0), "the bar opens neutral: a real tap on its first section chooses it");
+                    yield return PoiEditorWindowHost.UntilPlayShows(() => sheet.Slots.Bar.Drawing.ChosenIndex >= 0);
+                    yield return Frames(10);
+                }
+                // - the App's Deformation (TsNavBar.AppDepth), not a card setting: a cradle at its default
+                Assert.AreEqual(TileStories.Services.TsNavBar.DepthDefault, TileStories.Services.TsNavBar.AppDepth, "precondition: the App's default Deformation");
+                Assert.Less(bar.Drawing.BumpHeight, 0f, "the card's bar reads the App's Deformation: a cradle");
+                if (!bar.Drawing.Playful)
+                {
+                    float trough = bar.Drawing.PaintedPath.Where(c => c.Op == TileStories.Services.NavBarShapeRule.Op.Cubic).Select(c => c.P3.y)
+                        .Where(py => py < bar.Drawing.Room + bar.Drawing.BarHeight * 0.5f).Max();
+                    Assert.Greater(trough, bar.Drawing.Room + 1f, "...the painted edge dips into the bar");
+                }
 
                 var config = TestWall.Load();
                 _window = new PoiEditorWindowHost(config, "_showCardNavigation");
                 _window.SetWindowField("_selectedTab", "card");
                 yield return _window.WaitForRepaint();
-
-                // - a real drag along the slider's track, far to its left end, inside one editor tick
-                yield return _window.ScrollTo("Raised Depth");
-                Rect row = _window.RectOf("Raised Depth");
-                float y = row.center.y, startX = row.xMax - 70f;
-                _window.Send(new Event { type = EventType.MouseDown, button = 0, clickCount = 1, mousePosition = _window.Local(new Vector2(startX, y)) });
-                _window.PaintNow();
-                for (int i = 1; i <= 10; i++)
-                {
-                    _window.Send(new Event { type = EventType.MouseDrag, button = 0, mousePosition = _window.Local(new Vector2(startX - 60f * i, y)), delta = new Vector2(-60f, 0f) });
-                    _window.PaintNow();
-                }
-                _window.Send(new Event { type = EventType.MouseUp, button = 0, clickCount = 1, mousePosition = _window.Local(new Vector2(startX - 600f, y)) });
-                _window.PaintNow();
-                yield return _window.WaitForRepaint();
-                yield return PoiEditorWindowHost.UntilPlayShows(() => sheet.Slots.Bar.Drawing.BumpHeight < 0f);
-                Assert.AreEqual(NavBarRule.RaisedDepthMin, _window.Config.card_settings.navigation.bar.raised_depth, 1e-4f, "precondition: the drag reached the slider's least");
-                bar = sheet.Slots.Bar;
-                Assert.AreEqual(NavBarRule.RaisedDepthMin, NavBarRule.RaisedDepth(bar.Settings), 1e-4f, "the running bar reads the depth");
-                Assert.Less(bar.Drawing.BumpHeight, 0f, "...a cradle");
-                // - the bump's pieces end on the edge or at its extreme: the deepest of them above the bar's middle is the cradle's trough
-                float trough = bar.Drawing.PaintedPath.Where(c => c.Op == TileStories.Services.NavBarShapeRule.Op.Cubic).Select(c => c.P3.y)
-                    .Where(py => py < bar.Drawing.Room + bar.Drawing.BarHeight * 0.5f).Max();
-                Assert.Greater(trough, bar.Drawing.Room + 1f, "the painted edge dips into the bar");
-                Assert.AreEqual(discBefore.y, bar.Drawing.Disc.layout.y, 0.5f, "the disc never moves");
 
                 // - Icon Colour: Neutral, through the window's own edit path
                 typeof(POIEditorToolWindow).GetMethod("DrawConfigMutationScope", Instance).Invoke(_window.Editor,
@@ -208,10 +196,6 @@ namespace TileStories.Editor.Tests
                 yield return _window.PressUndo();
                 yield return PoiEditorWindowHost.UntilPlayShows(() => NavBarRule.IconColour(sheet.Slots.Bar.Settings) == CardOptions.NavBarIconGroup);
                 Assert.AreEqual(CardOptions.NavBarIconGroup, NavBarRule.IconColour(sheet.Slots.Bar.Settings), "Ctrl+Z: Group again");
-                yield return _window.PressUndo();
-                yield return PoiEditorWindowHost.UntilPlayShows(() => sheet.Slots.Bar.Drawing.BumpHeight > 0f);
-                Assert.AreEqual(1f, NavBarRule.RaisedDepth(sheet.Slots.Bar.Settings), 1e-4f, "Ctrl+Z: the full bell again");
-                Assert.Greater(sheet.Slots.Bar.Drawing.BumpHeight, 0f, "...a bell on the card");
             }
             finally
             {

@@ -185,10 +185,6 @@ namespace TileStories.Card
         public static string Fill(CardNavBarSettings bar) => Pick(bar?.fill, CardOptions.NavBarFills, CardOptions.NavBarSolid);
         public static string Indicator(CardNavBarSettings bar) => Pick(bar?.indicator, CardOptions.NavBarIndicators, CardOptions.NavBarIndicatorRaised);
         public static bool Raised(CardNavBarSettings bar) => Indicator(bar) == CardOptions.NavBarIndicatorRaised;
-        // Raised Depth, -1..+1 (NavBarShapeRule.EdgeRise): an unreadable one is the default, +1
-        public const float RaisedDepthMin = -1f, RaisedDepthMax = 1f, RaisedDepthDefault = 1f;
-        public static float RaisedDepth(CardNavBarSettings bar) =>
-            bar == null || float.IsNaN(bar.raised_depth) ? RaisedDepthDefault : Mathf.Clamp(bar.raised_depth, RaisedDepthMin, RaisedDepthMax);
         public static string ChosenIcon(CardNavBarSettings bar) => Pick(bar?.chosen_icon, CardOptions.NavBarChosenIcons, CardOptions.NavBarChosenIconFilled);
         public static string Labels(CardNavBarSettings bar) => Pick(bar?.labels, CardOptions.NavBarLabels, CardOptions.NavBarLabelsIconAndText);
         public static string SelectedColour(CardNavBarSettings bar) =>

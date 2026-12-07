@@ -58,6 +58,8 @@ namespace TileStories.AppShell
             BrightLightReader.Apply(design.bright_light);
             TsNotice.UseLook(design.components != null ? design.components.notice : null);
             SubRowView.UseLines(design.components != null ? design.components.subRow : null);
+            TsNavBar.UseHighlight(design.components != null ? design.components.navHighlight : null, design.components != null ? design.components.navHiLook : null);
+            TsNavBar.UseDepth(design.components != null ? design.components.navDepth : float.NaN);
         }
 
         // The knobs that hold cells, by knob; null when none does (every knob shows its style's own)

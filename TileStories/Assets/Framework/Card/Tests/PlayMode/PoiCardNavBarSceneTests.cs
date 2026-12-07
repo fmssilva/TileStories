@@ -40,6 +40,7 @@ namespace TileStories.Tests
         public IEnumerator BackToLight()
         {
             ThemeController.SetMode(CardOptions.ModeLight);
+            TsNavBar.UseDepth(float.NaN);
             yield return null;
         }
 
@@ -174,9 +175,15 @@ namespace TileStories.Tests
             // - Solid: the shadow, the opaque bar colour
             Assert.IsTrue(Bar.Drawing.PaintedShadow, "Solid + Floating: the shadow");
             AreSame(Theme(Bar.Root, "--ts-bar"), Bar.Drawing.PaintedFill, "the fill");
-            // - Raised + Filled: the bump under the chosen group and the disc riding up in it
+            // - Raised + Filled at the App's Deformation (-1, NB-19/20): the edge sinks into a cradle under the chosen group, the disc
+            //   riding up out of it
             Assert.GreaterOrEqual(Bar.Drawing.ChosenIndex, 0, "a group is chosen");
-            Assert.Less(Highest, Bar.Drawing.Room - 1f, "the edge bends up into a bump");
+            Assert.AreEqual(TsNavBar.DepthDefault, TsNavBar.AppDepth, "precondition: the App tab's default Deformation");
+            Assert.Less(Bar.Drawing.BumpHeight, 0f, "the card's bar reads the App's Deformation: a cradle");
+            Assert.AreEqual(Bar.Drawing.Room, Highest, 0.01f, "...no bell above the flat edge");
+            float trough = Bar.Drawing.PaintedPath.Where(c => c.Op == NavBarShapeRule.Op.Cubic).Select(c => c.P3.y)
+                .Where(py => py < Bar.Drawing.Room + Bar.Drawing.BarHeight * 0.5f).Max();
+            Assert.Greater(trough, Bar.Drawing.Room + 1f, "...the painted edge dips into the bar");
             Assert.AreEqual(DisplayStyle.Flex, Bar.Drawing.Disc.resolvedStyle.display, "the disc");
             Assert.Less(Bar.Drawing.Disc.worldBound.yMin, Band.yMin - 4f, "...rides up past the bar's edge");
             Assert.AreEqual(Bar.Drawing.Items[Bar.Drawing.ChosenIndex].Button.worldBound.center.x, Bar.Drawing.Disc.worldBound.center.x, 1f, "...over the chosen group");
@@ -193,6 +200,7 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator ARealTap_JumpsToTheGroup_TheBumpSlidesThereWithAnOvershoot_AndFollowsRealDrags()
         {
+            TsNavBar.UseDepth(1f); // the bell's shape (the App's Deformation at +1); TearDown puts the default back
             yield return Open();
             yield return PastTheHero();
             int from = Bar.Drawing.ChosenIndex, last = Bar.Drawing.Items.Count - 1;
@@ -296,6 +304,7 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator RealDragsToEachGroupInTurn_TheBumpAndTheDiscFollowTheChosenGroup()
         {
+            TsNavBar.UseDepth(1f); // the bell's shape (the App's Deformation at +1); TearDown puts the default back
             const string position = CardOptions.NavBarBottom;
             bool renders = TestEvidence.IsOn("NavBar", "RENDERS");
             yield return Open(b => b.position = position);
@@ -653,6 +662,7 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator RaisedAtTop_TheBumpHangsDown_TheDiscBelowTheBarsFoot()
         {
+            TsNavBar.UseDepth(1f); // the bell's shape (the App's Deformation at +1); TearDown puts the default back
             yield return Open(b => b.position = CardOptions.NavBarTop);
             yield return PastTheHero();
             Assert.AreEqual(Bar.Drawing.BarHeight + Bar.Drawing.BumpHeight, Lowest, 0.01f, "the path's lowest point is the bump, its height below the bar's foot");
@@ -729,21 +739,22 @@ namespace TileStories.Tests
             Assert.GreaterOrEqual(worst, Aaa, "every group's words keep 7:1 against what they are drawn over -- worst: " + worstWhat + "\n" + string.Join("\n", report));
         }
 
-        // Raised Depth on the render (the P3c review b) at -1 / 0 / +1, Bottom and Top: the disc stands where it stands at +1 whatever the
+        // Deformation (App tab 1.2.4, TsNavBar.AppDepth) on the card's render at -1 / 0 / +1, Bottom and Top: the disc stands where it stands at +1 whatever the
         // depth; over the disc's centre the painted edge is at the depth's extreme -- the bell's peak (+1), the flat edge (0), the cradle's
         // trough (-1: the gap under the disc) -- with the bar's fill 3 pt inside it and no bar 3 pt outside (the disc hidden in both renders,
         // so the bar's own shape is read). Renders in TestEvidence/Premium/P3c/depth/
-        [Ignore("redesign: Raised Depth's edge shapes on the render; the card onto the global tokens G1-G43, M2b")]
+        [Ignore("redesign: the Deformation's edge shapes on the render; the card onto the global tokens G1-G43, M2b")]
         [UnityTest]
-        public IEnumerator RaisedDepth_OnTheRender_ABellAFlatEdgeOrACradle_TheDiscNeverMoves([Values("bottom", "top")] string position)
+        public IEnumerator Deformation_OnTheCardsRender_ABellAFlatEdgeOrACradle_TheDiscNeverMoves([Values("bottom", "top")] string position)
         {
             Rect? discAtOne = null;
             foreach (float depth in new[] { 1f, 0f, -1f })
             {
-                yield return Open(b => { b.position = position; b.raised_depth = depth; });
+                TsNavBar.UseDepth(depth);
+                yield return Open(b => b.position = position);
                 yield return PastTheHero();
                 bool bottom = position == CardOptions.NavBarBottom;
-                Assert.AreEqual(depth, NavBarRule.RaisedDepth(Bar.Settings), 1e-4f, "precondition: the depth on the card");
+                Assert.AreEqual(depth, TsNavBar.AppDepth, 1e-4f, "precondition: the App tab's depth");
                 Assert.AreEqual(DisplayStyle.Flex, Bar.Drawing.Disc.resolvedStyle.display, "precondition: the raised disc");
                 var disc = Bar.Drawing.Disc.worldBound;
                 discAtOne ??= disc;

@@ -77,6 +77,21 @@
     border-radius: var(--ts-tab-underline);
 }
 
+.ts-navbar { --ts-navbar-hi-grow: 8; --ts-navbar-hi-gap: 2; --ts-navbar-hi-ring: 2; --ts-navbar-hi-glow: 14; }
+.ts-navbar__hi { position: absolute; display: none; }
+.ts-navbar__hi-face { align-items: center; justify-content: center; }
+.ts-navbar__hi-face > .ts-volume { display: none; }
+.ts-glass-vol .ts-navbar__hi-face > .ts-volume { display: flex; --vol: "solid"; }
+.ts-style-balloons .ts-navbar__hi-face > .ts-frame {
+    display: flex;
+    --hand: "circle";
+    --hand-face: var(--ts-accent);
+    --hand-lip: "--ts-outline-width";
+    --hand-lip-x: "--ts-outline-width";
+    --hand-lip-col: var(--ts-shadow-hard);
+    --hand-volume: "on";
+}
+
 .ts-style-balloons .ts-navbar__frame {
     display: flex;
     --hand: "box";

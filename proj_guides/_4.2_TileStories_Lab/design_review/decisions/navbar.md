@@ -17,9 +17,6 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] NB-12 · Dados: `D.app.components.navBar` (highlight, hiLook); `D.app.main.bar.highlight` por estilo e modo; visitante `ui.barChosen`, `ui.navChosen` vazios ao abrir; Unity NavBarView.Highlight · rec. · V7m · components/nav.js
 - [ ] NB-13 · Playful também deforma a barra (como o Premium), no escolhido e no botão CTA aceso, para se notar melhor · Dev 08 dez ✅ · comentário NB1 · components/nav.css
 - [ ] NB-14 · Experimentar a barra a levantar e a afundar (berço) em cada estilo; fica a opção mais wow por estilo (pode ser a mesma nos dois) · Dev 08 dez ✅ · comentário NB1 · NB2
-- [ ] NB-15 · Deformação da barra no escolhido e no CTA: Levantar | Afundar (berço), um valor por estilo (1.2.4 Barra de navegação › Deformação); rec. Levantar nos dois (o CTA fica mais alto; no Afundar o disco tapa o berço) · rec. NB2 · NB2 prints · components/nav.css
-- [ ] NB-16 · O CTA aceso deforma a barra em repouso; disco do CTA maior que o escolhido (+8, `--ts-navbar-hi-grow`), à mesma profundidade; escolhido noutro = duas deformações; CTA escolhido = uma + anel · Arq. 07 dez (nota NB2) · NB2 · components/nav.css
-- [ ] NB-17 · Por confirmar: «Raised Depth» do cartão passa a 0..1 (a direção é a Deformação); até lá um valor negativo afunda · rec. ronda futura do cartão · NB2 · —
 - [ ] NB-18 · Só o escolhido deforma a barra; o CTA aceso não deforma (fica maior, aceso, com volume) · Dev 08 dez ✅ · comentário NB2 · TsNavBar
 - [ ] NB-19 · Escolhido = afundar (berço) nos dois estilos · Dev 08 dez ✅ · comentário NB2 · TsNavBar
 - [ ] NB-20 · Deformação = um só deslizador −1..1 (−1 afunda, 0 não deforma, 1 eleva), no elemento da tab App; padrão −1; substitui a opção Levantar/Afundar e o NB-17 · Dev 08 dez ✅ · comentário NB2 · TsNavBar, 1.2.4
@@ -30,6 +27,9 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] NB-52 · Aspeto próprio do ✦ e brilho local da barra principal · ❌ substituído por NB-05 (`ts-hi`) · V7m · —
 - [ ] NB-53 · Destaque aceso à mesma altura (B) · ❌ opção não escolhida (perde a posição «mais acima») · V7m · —
 - [ ] NB-54 · 7.º lugar para o ✦ na barra do cartão · ❌ aperta 6 itens a 390 px · V7m · —
+- [ ] NB-15 · Deformação Levantar | Afundar, um valor por estilo · ❌ substituído por NB-19 + NB-20 · NB2 · —
+- [ ] NB-16 · O CTA aceso deforma a barra em repouso · ❌ substituído por NB-18 (o CTA não deforma; fica maior, aceso, com volume) · NB2 · —
+- [ ] NB-17 · «Raised Depth» do cartão passa a 0..1 · ❌ substituído por NB-20 (o cartão não tem profundidade própria; lê a Deformação da tab App) · NB2 · —
 
 ## Conflitos / por confirmar
 - [ ] NB-C1 · V7m à espera do OK dele (destaque A) · por confirmar · V7m · —

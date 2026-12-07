@@ -19,7 +19,7 @@ namespace TileStories.Editor.Tests
             var set = AppScreens.Build();
             CollectionAssert.IsEmpty(set.Problems());
             CollectionAssert.AreEqual(new[] { "start", "main", "explore", "you" }, set.Screens.All.Select(s => s.Key).ToList());
-            CollectionAssert.AreEqual(new[] { "settings" }, set.Overlays.All.Select(o => o.Key).ToList());
+            CollectionAssert.AreEqual(new[] { "settings", "menu" }, set.Overlays.All.Select(o => o.Key).ToList());
             Assert.IsTrue(set.Overlays.Find("settings").HidesChrome, "Settings covers the main screen's chrome");
         }
 

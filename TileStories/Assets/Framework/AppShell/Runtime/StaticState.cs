@@ -50,6 +50,7 @@ namespace TileStories.AppShell
             new Entry(typeof(BrightLightReader), BrightLightReader.ResetStaticState, "_settings"),
             new Entry(typeof(TsNotice), TsNotice.ResetStaticState, "AppLook", "AppLookChanged"),
             new Entry(typeof(SubRowView), SubRowView.ResetStaticState, "AppLines"),
+            new Entry(typeof(TsNavBar), TsNavBar.ResetStaticState, "AppHighlight", "AppHiLook", "AppDepth"),
             // - the screens' registries, the router and its port, the launch (its preset, its state, the screens' host)
             new Entry(typeof(AppScreens), AppScreens.ResetStaticState, "Current", "Router", "Views"),
             new Entry(typeof(ScreenRouter), ScreenRouter.ResetStaticState, "Current"),

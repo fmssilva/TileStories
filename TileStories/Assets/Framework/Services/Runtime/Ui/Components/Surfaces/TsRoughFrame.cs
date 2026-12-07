@@ -45,6 +45,10 @@ namespace TileStories.Services
         private string _tailSide = "bottom";
         private string _key;
         private HandGeometry _geo;
+        private double[] _edge;
+        private float _edgeStep = 2f;
+        private char _edgeSide = 't';
+        private string _edgeKey = "";
 
         public int BuildCount { get; private set; }
         public HandSpec Spec { get; private set; }
@@ -62,6 +66,18 @@ namespace TileStories.Services
         [UxmlAttribute] public float TailAt { get => _tailAt; set { _tailAt = value; Refresh(); } }
         [UxmlAttribute] public float Tail { get => _tail; set { _tail = Mathf.Max(0f, value); Refresh(); } }
         [UxmlAttribute] public string TailSide { get => _tailSide; set { _tailSide = Array.IndexOf(Sides, value) >= 0 ? value : "bottom"; Refresh(); } }
+
+        public void SetEdge(float[] offsets, float step, char side)
+        {
+            var key = new System.Text.StringBuilder();
+            bool any = false;
+            if (offsets != null) foreach (float o in offsets) { any |= Mathf.Abs(o) > 0.05f; key.Append(Mathf.RoundToInt(o * 4f)).Append(','); }
+            _edge = any ? System.Array.ConvertAll(offsets, o => (double)o) : null;
+            _edgeStep = step;
+            _edgeSide = side == 'b' ? 'b' : 't';
+            _edgeKey = any ? step + ":" + key : "";
+            Refresh();
+        }
 
         public Rect BodyRect()
         {
@@ -140,6 +156,7 @@ namespace TileStories.Services
                 Shine = !line.volume || Clean(_c.Shine) == "none" ? default : Colour(theme, "--ts-shine"),
                 Volume = line.volume && Clean(_c.Volume) == "on", Ring = _c.Ring, RingGap = Px(theme, "--ts-focus-gap") is var g && g > 0 ? g : 3,
                 OpenBottom = Clean(_c.Open) == "b", Stitch = Clean(_c.Stitch) == "on",
+                Edge = _edge, EdgeStep = _edgeStep, EdgeSide = _edgeSide, EdgeKey = _edgeKey,
             };
             if (_tailAt >= 0f)
             {

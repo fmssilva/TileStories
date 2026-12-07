@@ -9,7 +9,7 @@ namespace TileStories.Services
     //     smooth bell centred on the chosen group's disc. The bell's height comes from the disc (BellHeight: the disc's centre on the flat
     //     edge, a fish-eye bell); its crest IS the disc's top arc (its peak exactly at the disc's top, no band of bar above it), hugging the
     //     disc's outline to HugDegrees each side, then it lands on the edge in a wide soft shoulder. Every join is tangent-continuous (C1).
-    //     A bump of 0 is the flat edge, so one path draws every indicator; a negative one is a cradle (Raised Depth below 0: EdgeRise), the
+    //     A bump of 0 is the flat edge, so one path draws every indicator; a negative one is a cradle (Deformation below 0: EdgeRise), the
     //     bell mirrored about the flat edge. At Top the path is mirrored in its box (Mirror): the bell hangs down
     //   - Radius: a floating bar's corner (a stadium, or v5's smaller corner under Raised so the bell has a straight edge to rise from)
     //   - BumpX: the bell's centre = the disc's, only held so the disc stays inside the bar; near a side the shoulder narrows into the top corner
@@ -58,7 +58,7 @@ namespace TileStories.Services
         // disc drawn (never a fixed number that leaves the disc standing above a shallow bell)
         public static float BellHeight(float discRadius) => Mathf.Max(0f, discRadius);
 
-        // Raised Depth (the P3c review b), -1..+1: how far the edge rises at the disc -- above 0 a bell `depth` of the disc's radius high
+        // Deformation (TsNavBar.AppDepth, App tab 1.2.4), -1..+1: how far the edge rises at the disc -- above 0 a bell `depth` of the disc's radius high
         // (+1: its peak the disc's top), 0 the flat edge, below 0 a CRADLE dipping |depth| of (radius + gap) under the edge (-1: concentric
         // with the disc, `gap` round it). The disc never moves: its centre stays on the flat edge
         public static float EdgeRise(float depth, float discRadius, float gap)
@@ -84,16 +84,34 @@ namespace TileStories.Services
             return Mathf.Min(HugDegrees * Mathf.Deg2Rad, shallow);
         }
 
+        public readonly struct Bump
+        {
+            public readonly float X, Rise, Crest;
+
+            public Bump(float x, float rise, float crest)
+            {
+                X = x;
+                Rise = rise;
+                Crest = crest;
+            }
+        }
+
         // The outline of a bar `width` x `height` whose top edge sits `room` down its box, corners `radius`, a bell `bump` high and `bumpHalf`
         // half wide whose crest is an arc of `discRadius` centred at bumpX (CrestRadius); a NEGATIVE bump is a cradle -- the same bell mirrored
         // about the flat edge, dipping into the bar (its shoulders and every join as smooth as the bell's)
-        public static List<Command> Path(float width, float height, float room, float radius, float bump, float bumpHalf, float bumpX, float discRadius)
+        public static List<Command> Path(float width, float height, float room, float radius, float bump, float bumpHalf, float bumpX, float discRadius) =>
+            Path(width, height, room, radius, new[] { new Bump(bumpX, bump, discRadius) }, bumpHalf);
+
+        public static List<Command> Path(float width, float height, float room, float radius, IReadOnlyList<Bump> bumps, float bumpHalf)
         {
             float a = room, b = room + height, r = Mathf.Clamp(radius, 0f, height * 0.5f);
             var path = new List<Command>();
-            bool cradle = bump < 0f;
-            bump = Mathf.Abs(bump);
-            if (!(bump > 0f) || !(discRadius > 0f))
+            var shown = new List<Bump>();
+            if (bumps != null)
+                foreach (var one in bumps)
+                    if (Mathf.Abs(one.Rise) > 0f && one.Crest > 0f) shown.Add(one);
+            shown.Sort((x, y) => x.X.CompareTo(y.X));
+            if (shown.Count == 0)
             {
                 // - a flat edge: the rounded rectangle alone
                 path.Add(new Command(Op.Move, new Vector2(0f, a + r)));
@@ -104,43 +122,99 @@ namespace TileStories.Services
                 return path;
             }
 
-            float R = discRadius, bx = bumpX, top = a - bump, phi = LeaveAngle(bump, R);
-            float sin = Mathf.Sin(phi), cos = Mathf.Cos(phi);
-            // - the crest: the disc's arc from its top down to the leave angle, each side one cubic (handle 4/3 tan(phi / 4) R)
-            float k = 4f / 3f * Mathf.Tan(phi * 0.25f) * R;
-            var peak = new Vector2(bx, top);
-            float leaveY = top + R * (1f - cos);
-            var leaveL = new Vector2(bx - R * sin, leaveY);
-            var leaveR = new Vector2(bx + R * sin, leaveY);
-            // - the shoulder leaves along the arc's tangent; its handle reaches down to the edge's height, so it lands flat
-            float reach = sin > 0f ? (a - leaveY) / sin : 0f;
-            var left = Shoulder(leaveL.x, bumpHalf - R * sin, r, reach, cos);
-            var right = Shoulder(width - leaveR.x, bumpHalf - R * sin, r, reach, cos);
-
-            // - the left side's top end, its corner, the edge up to the left foot
-            path.Add(new Command(Op.Move, new Vector2(0f, a + left.Corner)));
-            path.Add(new Command(Op.Quad, new Vector2(0f, a), new Vector2(left.Corner, a)));
-            var footL = new Vector2(leaveL.x - left.Span, a);
-            if (footL.x - left.Corner > 1e-3f) path.Add(new Command(Op.Line, footL));
-            // - the left shoulder up to the disc, the crest over its top, the right shoulder down
-            int edgeFrom = path.Count;
-            path.Add(new Command(Op.Cubic, footL + new Vector2(left.Handle, 0f), leaveL + left.Reach * new Vector2(-cos, sin), leaveL));
-            path.Add(new Command(Op.Cubic, leaveL + k * new Vector2(cos, -sin), peak - new Vector2(k, 0f), peak));
-            path.Add(new Command(Op.Cubic, peak + new Vector2(k, 0f), leaveR - k * new Vector2(cos, sin), leaveR));
-            var footR = new Vector2(leaveR.x + right.Span, a);
-            path.Add(new Command(Op.Cubic, leaveR + right.Reach * new Vector2(cos, sin), footR - new Vector2(right.Handle, 0f), footR));
-            // - a cradle: those four pieces mirrored about the flat edge (y = a): the bell turned into a dip, its feet still on the edge
-            if (cradle)
+            int n = shown.Count;
+            var leaveL = new Vector2[n];
+            var leaveR = new Vector2[n];
+            var peak = new Vector2[n];
+            var sin = new float[n];
+            var cos = new float[n];
+            var k = new float[n];
+            var reach = new float[n];
+            for (int i = 0; i < n; i++)
             {
-                Vector2 Down(Vector2 p) => new(p.x, 2f * a - p.y);
-                for (int i = edgeFrom; i < path.Count; i++)
-                    path[i] = new Command(path[i].Op, Down(path[i].P1), Down(path[i].P2), Down(path[i].P3));
+                float bump = Mathf.Abs(shown[i].Rise), R = shown[i].Crest, bx = shown[i].X, top = a - bump, phi = LeaveAngle(bump, R);
+                sin[i] = Mathf.Sin(phi);
+                cos[i] = Mathf.Cos(phi);
+                // - the crest: the disc's arc from its top down to the leave angle, each side one cubic (handle 4/3 tan(phi / 4) R)
+                k[i] = 4f / 3f * Mathf.Tan(phi * 0.25f) * R;
+                peak[i] = new Vector2(bx, top);
+                float leaveY = top + R * (1f - cos[i]);
+                leaveL[i] = new Vector2(bx - R * sin[i], leaveY);
+                leaveR[i] = new Vector2(bx + R * sin[i], leaveY);
+                // - the shoulder leaves along the arc's tangent; its handle reaches down to the edge's height, so it lands flat
+                reach[i] = sin[i] > 0f ? (a - leaveY) / sin[i] : 0f;
+            }
+            var lefts = new Side[n];
+            var rights = new Side[n];
+            for (int i = 0; i < n; i++)
+            {
+                float wanted = bumpHalf - shown[i].Crest * sin[i];
+                float roomL = i == 0 ? leaveL[i].x : Mathf.Max(0f, (leaveL[i].x - leaveR[i - 1].x) * 0.5f);
+                float roomR = i == n - 1 ? width - leaveR[i].x : Mathf.Max(0f, (leaveL[i + 1].x - leaveR[i].x) * 0.5f);
+                lefts[i] = Shoulder(roomL, wanted, i == 0 ? r : 0f, reach[i], cos[i]);
+                rights[i] = Shoulder(roomR, wanted, i == n - 1 ? r : 0f, reach[i], cos[i]);
+            }
+
+            path.Add(new Command(Op.Move, new Vector2(0f, a + lefts[0].Corner)));
+            path.Add(new Command(Op.Quad, new Vector2(0f, a), new Vector2(lefts[0].Corner, a)));
+            float at = lefts[0].Corner;
+            for (int i = 0; i < n; i++)
+            {
+                var left = lefts[i];
+                var right = rights[i];
+                var footL = new Vector2(leaveL[i].x - left.Span, a);
+                if (footL.x - at > 1e-3f) path.Add(new Command(Op.Line, footL));
+                int edgeFrom = path.Count;
+                path.Add(new Command(Op.Cubic, footL + new Vector2(left.Handle, 0f), leaveL[i] + left.Reach * new Vector2(-cos[i], sin[i]), leaveL[i]));
+                path.Add(new Command(Op.Cubic, leaveL[i] + k[i] * new Vector2(cos[i], -sin[i]), peak[i] - new Vector2(k[i], 0f), peak[i]));
+                path.Add(new Command(Op.Cubic, peak[i] + new Vector2(k[i], 0f), leaveR[i] - k[i] * new Vector2(cos[i], sin[i]), leaveR[i]));
+                var footR = new Vector2(leaveR[i].x + right.Span, a);
+                path.Add(new Command(Op.Cubic, leaveR[i] + right.Reach * new Vector2(cos[i], sin[i]), footR - new Vector2(right.Handle, 0f), footR));
+                // - a cradle: those four pieces mirrored about the flat edge (y = a): the bell turned into a dip, its feet still on the edge
+                if (shown[i].Rise < 0f)
+                {
+                    Vector2 Down(Vector2 p) => new(p.x, 2f * a - p.y);
+                    for (int j = edgeFrom; j < path.Count; j++)
+                        path[j] = new Command(path[j].Op, Down(path[j].P1), Down(path[j].P2), Down(path[j].P3));
+                }
+                at = footR.x;
             }
             // - the edge on to the right corner, the corner, then the rest of the bar
-            if (width - right.Corner - footR.x > 1e-3f) path.Add(new Command(Op.Line, new Vector2(width - right.Corner, a)));
-            path.Add(new Command(Op.Quad, new Vector2(width, a), new Vector2(width, a + right.Corner)));
-            CloseBelow(path, width, a, b, r, left.Corner, right.Corner);
+            float rightCorner = rights[n - 1].Corner;
+            if (width - rightCorner - at > 1e-3f) path.Add(new Command(Op.Line, new Vector2(width - rightCorner, a)));
+            path.Add(new Command(Op.Quad, new Vector2(width, a), new Vector2(width, a + rightCorner)));
+            CloseBelow(path, width, a, b, r, lefts[0].Corner, rightCorner);
             return path;
+        }
+
+        public static float[] EdgeProfile(IReadOnlyList<Command> path, float room, float width, float step)
+        {
+            int count = step > 0f && width > 0f ? Mathf.CeilToInt(width / step) + 1 : 0;
+            var offsets = new float[count];
+            var points = new List<Vector2>();
+            var from = Vector2.zero;
+            foreach (var c in path)
+            {
+                if (c.Op == Op.Cubic)
+                    for (int s = 0; s <= 16; s++)
+                    {
+                        float t = s / 16f, u = 1f - t;
+                        points.Add(u * u * u * from + 3f * u * u * t * c.P1 + 3f * u * t * t * c.P2 + t * t * t * c.P3);
+                    }
+                if (c.Op != Op.Close) from = c.End;
+            }
+            for (int i = 0; i < count; i++)
+            {
+                float x = i * step;
+                for (int p = 1; p < points.Count; p++)
+                {
+                    Vector2 p0 = points[p - 1], p1 = points[p];
+                    if (p1.x <= p0.x || x < p0.x || x > p1.x) continue;
+                    offsets[i] = Mathf.Lerp(p0.y, p1.y, (x - p0.x) / (p1.x - p0.x)) - room;
+                    break;
+                }
+            }
+            return offsets;
         }
 
         // One side's shoulder: its span from the leave point to its foot, the foot's handle, the leave handle's length and that side's top corner

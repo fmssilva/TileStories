@@ -23,9 +23,21 @@ namespace TileStories.Services
         public Color[] InkAlt = Array.Empty<Color>();
         public bool Volume, OpenBottom, Stitch;
         public HandTail Tail;
+        public double[] Edge;
+        public double EdgeStep = 2;
+        public char EdgeSide = 't';
+        public string EdgeKey = "";
+
+        public double EdgeAt(double x)
+        {
+            if (Edge == null || Edge.Length == 0 || !(EdgeStep > 0)) return 0;
+            double at = Math.Max(0, Math.Min(Edge.Length - 1, x / EdgeStep));
+            int i = (int)Math.Floor(at), j = Math.Min(Edge.Length - 1, i + 1);
+            return Edge[i] + (Edge[j] - Edge[i]) * (at - i);
+        }
 
         public string Key() =>
-            $"{Shape}|{W:0.##}|{H:0.##}|{R:0.##}|{Seed}|{Lw:0.###}|{Lo}|{Hi}|{Breaks}|{Amp:0.##}|{Lip:0.##}|{LipDx:0.##}|{RingGap}|{Band}|{Face}|{Ink}|{LipCol}|{Ground}|{Shine}|{Ring}|{string.Join(",", InkAlt)}|{Volume}|{OpenBottom}|{Stitch}|{(Tail == null ? "" : $"{Tail.Side}{Tail.Pos:0.#}/{Tail.Depth}/{Tail.Inside}")}";
+            $"{Shape}|{W:0.##}|{H:0.##}|{R:0.##}|{Seed}|{Lw:0.###}|{Lo}|{Hi}|{Breaks}|{Amp:0.##}|{Lip:0.##}|{LipDx:0.##}|{RingGap}|{Band}|{Face}|{Ink}|{LipCol}|{Ground}|{Shine}|{Ring}|{string.Join(",", InkAlt)}|{Volume}|{OpenBottom}|{Stitch}|{(Tail == null ? "" : $"{Tail.Side}{Tail.Pos:0.#}/{Tail.Depth}/{Tail.Inside}")}|{EdgeSide}{EdgeKey}";
     }
 
     public struct HandPoly
@@ -98,7 +110,7 @@ namespace TileStories.Services
 
         private struct P { public double X, Y; public bool Tip, Open; public P(double x, double y) { X = x; Y = y; Tip = Open = false; } }
 
-        private static List<P> Ring(double x, double y, double w, double h, double r, double step, HandTail tail)
+        private static List<P> Ring(double x, double y, double w, double h, double r, double step, HandTail tail, HandSpec edge = null)
         {
             r = Math.Max(0, Math.Min(r, Math.Min(w / 2, h / 2)));
             var outp = new List<P>();
@@ -109,7 +121,12 @@ namespace TileStories.Services
                 var tl = tail != null && tail.Side == side && len > 4 * tail.Half ? tail : null;
                 double tp = 0, th = 0;
                 bool done = false;
-                P At(double t) => new P(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t);
+                P At(double t)
+                {
+                    var p = new P(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t);
+                    if (edge != null && side == edge.EdgeSide) p.Y += (side == 'b' ? -1 : 1) * edge.EdgeAt(p.X);
+                    return p;
+                }
                 if (tl != null)
                 {
                     bool across = side == 't' || side == 'b';
@@ -188,7 +205,7 @@ namespace TileStories.Services
                     r = Math.Min(r, Math.Min(ww / 2, hh / 2));
                 }
             }
-            var ring = Ring(x0, y0, ww, hh, r, step, tl);
+            var ring = Ring(x0, y0, ww, hh, r, step, tl, s.Edge != null && s.Edge.Length > 0 ? s : null);
             if (s.OpenBottom)
                 for (int i = 0; i < ring.Count; i++)
                 {

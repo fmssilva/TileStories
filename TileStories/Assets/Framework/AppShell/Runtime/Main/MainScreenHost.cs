@@ -60,7 +60,7 @@ namespace TileStories.AppShell
             var main = AppLaunchHost.Settings.main;
             var actions = AppActions.Current;
             var ctx = new ActionContext { Host = "main" };
-            string sig = string.Join(",", main.buttons.Select(b => b.action + b.on)) + "|" + string.Join(",", main.top.Select(b => b.action + b.on)) + "|" + main.guidePanel.h + "|" + _search?.TopTrailing?.GetHashCode() + "|" + Bar.Playful;
+            string sig = string.Join(",", main.buttons.Select(b => b.action + b.on)) + "|" + string.Join(",", main.top.Select(b => b.action + b.on)) + "|" + main.guidePanel.h + "|" + _search?.TopTrailing?.GetHashCode() + "|" + Bar.Playful + TsNavBar.AppHighlight + TsNavBar.AppHiLook + TsNavBar.AppDepth + main.barLit;
             if (sig != _drawn)
             {
                 _drawn = sig;
@@ -78,6 +78,8 @@ namespace TileStories.AppShell
             _layer.style.display = barShows ? DisplayStyle.Flex : DisplayStyle.None;
             Bar.style.display = ActionBarRule.Shows(_barItems.Count) && !mini ? DisplayStyle.Flex : DisplayStyle.None;
             _panel.style.display = barShows && router.IsOpen(AppShellActions.Menu) ? DisplayStyle.Flex : DisplayStyle.None;
+            int open = _barItems.FindIndex(it => it.Action == AppShellActions.Menu && _panel.style.display == DisplayStyle.Flex);
+            if (Bar.ChosenIndex != open) Bar.Choose(open);
             _search?.SetTopCoveredByCard(!ActionBarRule.TopShows(state, AppLaunchHost.WallHome, tourOn, false, AppScreens.Current.Overlays));
             ArPop.Sync(screens.Root, ActionBarRule.BarShows(state, true, tourOn, AppScreens.Current.Overlays) && AppLaunchHost.Host.EntryPage == null);
             UiEffects.Driver.Tick();
@@ -173,7 +175,6 @@ namespace TileStories.AppShell
             Bar = new TsNavBar { name = "main-bar" };
             Bar.AddToClassList(BarClass);
             Bar.Tapped += i => { if (i >= 0 && i < _barItems.Count) Run(_barItems[i].Action, "the action bar"); };
-            Bar.RegisterCallback<GeometryChangedEvent>(_ => ChooseGuide());
             _foot.Add(Bar);
             _drawn = "";
         }
@@ -189,13 +190,8 @@ namespace TileStories.AppShell
                 DiscInkToken = NavBarLookRule.InkOn(Accent),
             }).ToList());
             for (int i = 0; i < items.Count; i++) Bar.Items[i].Button.tooltip = AppWords.Get(items[i].Word);
-            ChooseGuide();
-        }
-
-        private void ChooseGuide()
-        {
-            int guide = _barItems.FindIndex(it => it.Action == ActionBarRule.GuideKey);
-            if (Bar.ChosenIndex != guide) Bar.Choose(guide);
+            string lit = AppLaunchHost.Settings.main.barLit;
+            Bar.Highlight(TsNavBar.AppHighlight != TsNavBar.HighlightOne ? -1 : lit == "first" ? 0 : lit == "last" ? items.Count - 1 : items.FindIndex(it => it.Action == ActionBarRule.GuideKey));
         }
 
         private void DrawTop(List<ShownItem> items)

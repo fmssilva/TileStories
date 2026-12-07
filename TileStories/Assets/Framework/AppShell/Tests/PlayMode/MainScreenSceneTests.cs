@@ -55,20 +55,29 @@ namespace TileStories.Tests
         private static string Word(string key) => AppActions.Current.Find(key).Word;
 
         [UnityTest]
-        public IEnumerator TheBar_ExploreStarYou_TheStarChosen_EachTapDoesItsAction()
+        public IEnumerator TheBar_ExploreStarYou_OpensNeutral_TheStarLit_ChosenOnlyWhileItsPanelIsOpen_EachTapDoesItsAction()
         {
             yield return Frames(6);
             Assert.IsNotNull(Main, "the boot added the chrome");
             Assert.IsTrue(Main.BarShown, "the wall's home shows the bar");
             Assert.AreEqual(3, Main.Bar.Items.Count, "Explore, the star, You");
-            Assert.AreEqual(1, Main.Bar.ChosenIndex, "the star is the raised middle");
+            Assert.AreEqual(-1, Main.Bar.ChosenIndex, "the bar opens neutral: nothing is chosen");
+            Assert.AreEqual(1, Main.Bar.HighlightIndex, "the star is the lit middle");
+            Assert.IsTrue(Main.Bar.HighlightShown, "the lit disc is drawn");
+            Assert.IsFalse(Main.Bar.HighlightChosen, "lit is not chosen");
             Assert.AreEqual("", Main.Bar.Items[1].Label.text, "the star has no words");
 
             yield return Tap(BarButton(AppShellActions.Menu));
             Assert.IsTrue(Router.IsOpen(AppShellActions.Menu) && Main.PanelShown, "the star opens the guide's panel");
+            yield return Frames(2);
+            Assert.AreEqual(1, Main.Bar.ChosenIndex, "its page is open: the star is chosen, a ring on its light");
+            Assert.IsTrue(Main.Bar.HighlightChosen);
             Assert.IsTrue(Main.BarShown, "the bar stays under the panel");
             yield return Tap(BarButton(AppShellActions.Menu));
             Assert.IsFalse(Router.IsOpen(AppShellActions.Menu) || Main.PanelShown, "a second tap closes it");
+            yield return Frames(2);
+            Assert.AreEqual(-1, Main.Bar.ChosenIndex, "closed: neutral again");
+            Assert.AreEqual(1, Main.Bar.HighlightIndex, "the star stays lit");
 
             yield return Tap(BarButton(AppShellActions.Explore));
             Assert.AreEqual(RouterRule.Explore, Router.View, "Explore opens");

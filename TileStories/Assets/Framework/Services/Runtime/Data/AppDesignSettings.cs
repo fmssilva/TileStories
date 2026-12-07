@@ -33,6 +33,10 @@ namespace TileStories.Services
         // App-state notices' look: "disc" Status disc | "edge" Edge strip | "tile" Icon tile (TsNotice.Looks)
         public string notice = "disc";
         public string subRow = "both";
+        // the Navigation bar's lit button: "one" | "none"; its look "raised" | "lit"
+        public string navHighlight = "one";
+        public string navHiLook = "raised";
+        public float navDepth = -1f;
     }
 
     // The style each Theme wears, by the Theme's key (a style of the catalogue: "glass", "balloons"); "" = the theme asset's own map

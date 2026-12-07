@@ -182,10 +182,9 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(CardOptions.NavBarIndicatorRaised, NavBarRule.Indicator(fresh));
             Assert.AreEqual(CardOptions.NavBarChosenIconFilled, NavBarRule.ChosenIcon(fresh));
             Assert.AreEqual(CardOptions.NavBarLabelsIconAndText, NavBarRule.Labels(fresh));
-            // - the P3c review, second pass c: the chosen disc in its group's colour, every icon in its group's tone; Raised's full bell
+            // - the P3c review, second pass c: the chosen disc in its group's colour, every icon in its group's tone
             Assert.AreEqual(CardOptions.NavBarColourGroup, NavBarRule.SelectedColour(fresh));
             Assert.AreEqual(CardOptions.NavBarIconGroup, NavBarRule.IconColour(fresh));
-            Assert.AreEqual(1f, NavBarRule.RaisedDepth(fresh));
             Assert.IsTrue(NavBarRule.BoldChosen(fresh));
             Assert.AreEqual(CardOptions.NavBarShowAlways, NavBarRule.Show(fresh));
             Assert.IsFalse(NavBarRule.HidesWhileScrolling(fresh));
@@ -196,7 +195,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(NavBarRule.ChosenIcon(fresh), fresh.chosen_icon);
             Assert.AreEqual(NavBarRule.SelectedColour(fresh), fresh.selected_color);
             Assert.AreEqual(NavBarRule.IconColour(fresh), fresh.icon_color);
-            Assert.AreEqual(NavBarRule.RaisedDepth(fresh), fresh.raised_depth);
             Assert.AreEqual(NavBarRule.Show(fresh), fresh.show);
 
             var unknown = new CardNavBarSettings
@@ -340,19 +338,6 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(NavBarLookRule.ShowsWords(CardOptions.NavBarLabelsIcon, true, true));
             Assert.IsTrue(NavBarLookRule.ShowsWords(CardOptions.NavBarLabelsSelectedOnly, true, true), "the chosen group's words");
             Assert.IsFalse(NavBarLookRule.ShowsWords(CardOptions.NavBarLabelsSelectedOnly, true, false), "...the others' not");
-        }
-
-        // Raised Depth (the P3c review b): +1 by default, an old config without it reads +1, a value outside -1..+1 is held at its end, an
-        // unreadable one is the default
-        [Test]
-        public void RaisedDepth_DefaultsToTheFullBell_AnOldConfigReadsIt_AndItIsHeldInsideMinusOneToOne()
-        {
-            Assert.AreEqual(1f, NavBarRule.RaisedDepth(null), "no bar: the default");
-            var old = JsonUtility.FromJson<CardNavBarSettings>("{\"enabled\": true, \"indicator\": \"raised\"}");
-            Assert.AreEqual(1f, NavBarRule.RaisedDepth(old), "a config written before Raised Depth: the full bell");
-            foreach (var (value, read) in new[] { (-1f, -1f), (-0.5f, -0.5f), (0f, 0f), (0.5f, 0.5f), (1f, 1f), (-3f, -1f), (2f, 1f) })
-                Assert.AreEqual(read, NavBarRule.RaisedDepth(new CardNavBarSettings { raised_depth = value }), "raised_depth " + value);
-            Assert.AreEqual(1f, NavBarRule.RaisedDepth(new CardNavBarSettings { raised_depth = float.NaN }), "unreadable: the default");
         }
 
         // Icon Colour (the P3c review, second pass c), on the theme's own values in both modes: Group -- every icon in its group's -text tone

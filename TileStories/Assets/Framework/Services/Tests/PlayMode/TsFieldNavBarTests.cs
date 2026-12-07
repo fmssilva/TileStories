@@ -197,9 +197,102 @@ namespace TileStories.Tests
                 {
                     Assert.Greater(bar.PaintedFill.a, 0f, $"{l}: Premium paints its surface");
                     Assert.AreEqual(DisplayStyle.None, bar.Frame.resolvedStyle.display, $"{l}: Premium shows no hand frame");
-                    Assert.Greater(bar.BumpHeight, 0f, $"{l}: Premium Raised: the edge rises into its bell");
+                    Assert.AreNotEqual(0f, bar.BumpHeight, $"{l}: Premium Raised: the edge deforms at the chosen disc");
                 }
             }
+        }
+
+        [UnityTest]
+        public IEnumerator NavBar_LitIsNotChosen_ARealTapOnTheLitDisc_TheRingShowsOnlyWhenItIsChosen()
+        {
+            foreach (var l in _looks)
+            {
+                yield return Only(l);
+                var bar = l.Bar;
+                bar.Highlight(-1);
+                bar.Choose(-1);
+                for (int f = 0; f < 3; f++) yield return null;
+                Assert.AreEqual(-1, bar.ChosenIndex, $"{l}: neutral: nothing is chosen");
+                Assert.AreEqual(DisplayStyle.None, bar.Hi.resolvedStyle.display, $"{l}: no lit button: no lit disc");
+                bar.Highlight(1);
+                for (int f = 0; f < 3; f++) yield return null;
+                Assert.AreEqual(-1, bar.ChosenIndex, $"{l}: lighting a button chooses nothing");
+                Assert.IsTrue(bar.HighlightShown && !bar.HighlightChosen, $"{l}: lit, not chosen");
+                Assert.AreEqual(DisplayStyle.None, bar.Disc.resolvedStyle.display, $"{l}: no chosen disc");
+                Assert.AreEqual(bar.Items[1].Button.worldBound.center.x, bar.Hi.worldBound.center.x, CentreTolerancePx, $"{l}: the lit disc sits over its button");
+                Assert.Less(bar.Hi.worldBound.center.y, bar.Items[1].Icon.worldBound.center.y, $"{l}: Lit and raised: the disc stands higher than the icon row");
+                if (l.Style == "playful") Assert.AreEqual(HandShapeKind.Circle, Hand(bar.HiFace)?.Shape, $"{l}: Playful: the lit disc is a hand-drawn circle");
+                else Assert.Greater(bar.HiFace.resolvedStyle.backgroundColor.a, 0f, $"{l}: Premium: the lit disc is filled");
+                _barTapped = -1;
+                yield return CardTestInput.Tap(l.Root.panel, bar.Hi.worldBound.center);
+                yield return null;
+                Assert.AreEqual(1, _barTapped, $"{l}: a tap on the lit disc is a tap on its button");
+                bar.Choose(1);
+                for (int f = 0; f < 3; f++) yield return null;
+                Assert.IsTrue(bar.HighlightChosen, $"{l}: chosen on the lit button: the ring over the light");
+                Assert.AreEqual(DisplayStyle.None, bar.Pill.resolvedStyle.display, $"{l}: no pill under the light");
+                bar.Choose(0);
+                for (int f = 0; f < 3; f++) yield return null;
+                Assert.IsFalse(bar.HighlightChosen, $"{l}: another button chosen: the light has no ring");
+                bar.Highlight(-1);
+                bar.Choose(-1);
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator NavBar_OnlyTheChosenDeforms_SinkOrRise_TheLitStaysBiggerAndFlat_LitChosenOneWithTheRing()
+        {
+            foreach (var l in _looks)
+            {
+                yield return Only(l);
+                var bar = l.Bar;
+                foreach (float depth in new[] { -1f, 1f })
+                {
+                    bar.Show(new TsNavBar.Look { Depth = depth }, Items(bar));
+                    bar.Highlight(1);
+                    for (int f = 0; f < 3; f++) yield return null;
+                    string at = $"{l} depth {depth}";
+                    bool sink = depth < 0f;
+                    Assert.AreEqual(sink, bar.Sinks, $"{at}: the bar takes the depth's direction");
+                    Assert.AreEqual(0, Deformations(bar), $"{at}: the lit button alone never deforms the bar");
+                    Assert.Greater(bar.HiSize, bar.DiscSize, $"{at}: the lit disc is bigger than a chosen one");
+                    Assert.AreEqual(bar.Items[1].Button.worldBound.center.x, bar.Hi.worldBound.center.x, CentreTolerancePx, $"{at}: the lit disc over its button");
+                    Assert.AreEqual(bar.Row.worldBound.yMin, bar.Hi.worldBound.center.y, CentreTolerancePx, $"{at}: the lit disc sits centred on the bar's edge");
+                    yield return CardTestInput.Tap(l.Root.panel, bar.Items[2].Button.worldBound.center);
+                    bar.Choose(2);
+                    for (int f = 0; f < 3; f++) yield return null;
+                    Assert.AreEqual(1, Deformations(bar), $"{at}: chosen elsewhere: one deformation, the chosen one");
+                    Assert.AreEqual(bar.Row.worldBound.yMin, bar.Disc.worldBound.center.y, CentreTolerancePx, $"{at}: the chosen disc sits centred on the edge");
+                    float x = bar.Disc.worldBound.center.x - bar.worldBound.xMin;
+                    float edge = EdgeY(bar, x);
+                    if (sink) Assert.Greater(edge, bar.Room + 1f, $"{at}: a cradle under the chosen disc");
+                    else Assert.Less(edge, bar.Room - 1f, $"{at}: a bell under the chosen disc");
+                    Assert.AreEqual(bar.Room, EdgeY(bar, bar.Hi.worldBound.center.x - bar.worldBound.xMin), 0.5f, $"{at}: the edge stays flat under the lit disc");
+                    if (l.Style == "playful")
+                    {
+                        var spec = bar.Frame.Spec;
+                        Assert.IsNotNull(spec?.Edge, $"{at}: Playful: the hand frame bends its edge");
+                        Assert.AreEqual(edge - bar.Room, (float)spec.EdgeAt(x), 1f, $"{at}: Playful: the hand frame follows the painted shape");
+                    }
+                    bar.Choose(1);
+                    for (int f = 0; f < 3; f++) yield return null;
+                    Assert.AreEqual(1, Deformations(bar), $"{at}: the lit one chosen: one deformation");
+                    Assert.IsTrue(bar.HighlightChosen && bar.HighlightShown, $"{at}: with the ring over the light");
+                    Assert.AreEqual(DisplayStyle.None, bar.Disc.resolvedStyle.display, $"{at}: no second disc");
+                }
+                bar.Show(new TsNavBar.Look(), Items(bar));
+            }
+        }
+
+        private static TsNavBar.ItemLook[] Items(TsNavBar bar) =>
+            bar.Items.Select(i => new TsNavBar.ItemLook { Words = i.Label.text, Icon = "info", SelectedIcon = "info", IconToken = "--ts-ink-2", ChosenToken = "--ts-accent", DiscInkToken = "--ts-on-accent" }).ToArray();
+
+        private static int Deformations(TsNavBar bar) => bar.PaintedPath.Count(c => c.Op == NavBarShapeRule.Op.Cubic) / 4;
+
+        private static float EdgeY(TsNavBar bar, float x)
+        {
+            var profile = NavBarShapeRule.EdgeProfile(bar.PaintedPath, bar.Room, bar.BarWidth, 1f);
+            return bar.Room + profile[Mathf.Clamp(Mathf.RoundToInt(x), 0, profile.Length - 1)];
         }
 
         private static Color Resolve(VisualElement under, string token) =>

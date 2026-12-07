@@ -242,8 +242,6 @@ namespace TileStories.Data
         // Indicator: "raised" (the default: the bar's edge bends into a bump under the chosen group, its icon riding up in an accent disc)
         // | "pill" | "underline" | "none"
         public string indicator = CardOptions.NavBarIndicatorRaised;
-        // Raised Depth (under Raised): -1..+1 -- +1 (the default) the bell hugging the disc, 0 a flat bar, below 0 a cradle dipping round it
-        public float raised_depth = 1f;
         // Chosen Icon: "filled" (the default: an accent disc behind the chosen icon at its own place, with any indicator) | "plain"
         public string chosen_icon = CardOptions.NavBarChosenIconFilled;
         // Labels: "icon_and_text" (the default) | "icon" | "text" | "selected_only" (every icon, and the chosen group's words)

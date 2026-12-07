@@ -6,6 +6,7 @@ using UnityEngine;
 namespace TileStories.Editor.Tests
 {
     // VolumeRule: the Lab's Premium shadow lists read into layers, and the bands each layer paints on a face (V7l).
+    [Category("Services")]
     public class VolumeRuleTests
     {
         private const string DarkSolid = "inset 0 1px 0 rgba(255,255,255,.5), inset 0 0 0 1px rgba(255,255,255,.13), inset 0 18px 20px -14px rgba(255,255,255,.08)";

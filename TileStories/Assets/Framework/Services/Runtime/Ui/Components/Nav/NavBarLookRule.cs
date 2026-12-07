@@ -27,7 +27,5 @@ namespace TileStories.Services
 
         public static string InkOn(string colourToken) =>
             string.IsNullOrEmpty(colourToken) || colourToken == "--ts-accent" ? "--ts-on-accent" : colourToken + "-ink";
-
-        public static float PlayfulLift(float depth, float discRadius) => discRadius * 0.5f * depth;
     }
 }

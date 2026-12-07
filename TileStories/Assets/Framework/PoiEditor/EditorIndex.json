@@ -2309,6 +2309,76 @@
          "default": "both"
         },
         {
+         "id": "app.design-system.ui-components.components-navigation-bar-deformation",
+         "name": "Navigation bar · Deformation",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:comp",
+         "block": "M2.0",
+         "mark": "new (round NB4)",
+         "data": "D.app.components.navBar.depth",
+         "field": "app.design:components.navDepth",
+         "cell": "none",
+         "help": "How the bar's edge bends under the chosen button, from -1 to 1. -1 (the default): it sinks into a cradle round the chosen button's disc. 0: the bar stays flat. 1: it rises into a bell round the disc. Only the chosen button bends the bar; the lit button never does (it is bigger and lit instead). Both bars wear it: the action bar and the card's bar of sections.",
+         "note": "Decided NB-18..20 (one signed slider, sink by default). Unity: TsNavBar.AppDepth, read by MainScreenHost and the card's NavBarView.",
+         "range": {
+          "min": -1,
+          "max": 1,
+          "step": 0.1
+         },
+         "default": -1
+        },
+        {
+         "id": "app.design-system.ui-components.components-navigation-bar-highlight",
+         "name": "Navigation bar › Highlight",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:comp",
+         "block": "M2.0",
+         "mark": "new (round APPU-2g)",
+         "data": "D.app.components.navBar.highlight",
+         "field": "app.design:components.navHighlight",
+         "cell": "none",
+         "help": "One button can be lit as the more important one: a disc with volume, a little higher than the row (the action bar lights the guide's star). It is a look, not a selection: no button is chosen until the visitor taps it or is on its page; a chosen button shows its ring on top of the light. None: every button is the same.",
+         "note": "Built in the Lab (V7m): components/nav.js navBar highlight. Unity: TsNavBar.Highlight.",
+         "options": [
+          {
+           "key": "one",
+           "name": "One button"
+          },
+          {
+           "key": "none",
+           "name": "None"
+          }
+         ],
+         "default": "one"
+        },
+        {
+         "id": "app.design-system.ui-components.components-navigation-bar-highlight-look",
+         "name": "Navigation bar › Highlight look",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:comp",
+         "block": "M2.0",
+         "mark": "new (round APPU-2g)",
+         "data": "D.app.components.navBar.hiLook",
+         "field": "app.design:components.navHiLook",
+         "cell": "none",
+         "help": "Lit and raised (recommended): the lit disc stands a little higher than the row. Lit only: the same disc at the row's height.",
+         "note": "Built in the Lab (V7m): components/nav.js navBar hiLook. Unity: TsNavBar.Look.HiLook.",
+         "options": [
+          {
+           "key": "raised",
+           "name": "Lit and raised"
+          },
+          {
+           "key": "lit",
+           "name": "Lit only"
+          }
+         ],
+         "default": "raised"
+        },
+        {
          "id": "app.design-system.the-card-only-parts",
          "name": "The card-only parts",
          "kind": "ref",
@@ -4213,7 +4283,7 @@
        "sub": "the wall in the camera: the composer (the Mini, the AI button, Azu, the guide panel), the action bar, pointers, the hint, the strip, the zoom",
        "help": "",
        "block": "M2",
-       "shown": "built (part)",
+       "shown": "built",
        "data": [
         "D.app.main",
         "D.app.pointing"
@@ -4473,6 +4543,35 @@
          "cell": "none",
          "default": null,
          "note": "Default items: explore, menu, you."
+        },
+        {
+         "id": "app.design-system.action-bar-lit-button",
+         "name": "Action bar › Lit button",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:bar",
+         "block": "M2",
+         "mark": "new (round APPU-2g)",
+         "data": "D.app.main.bar.highlight",
+         "field": "app.screens:main.barLit",
+         "cell": "none",
+         "help": "Which button the bar lights as the more important one: the guide's star (the default), the first or the last button. Its look is the Navigation bar's Highlight (1.2.4); it is lit, never chosen, until the visitor taps it.",
+         "note": "Built in the Lab (V7m): world/guide-button.js, components/nav.js. Unity: MainScreenHost.DrawBar.",
+         "options": [
+          {
+           "key": "menu",
+           "name": "The guide's star"
+          },
+          {
+           "key": "first",
+           "name": "The first button"
+          },
+          {
+           "key": "last",
+           "name": "The last button"
+          }
+         ],
+         "default": "menu"
         },
         {
          "id": "app.design-system.the-action-bar-s-look",
@@ -17268,15 +17367,15 @@
  "counts": {
   "tabs": 10,
   "nodes": 103,
-  "rows": 796,
+  "rows": 800,
   "rowsAddedFromLog": 96,
-  "decided": 692,
+  "decided": 696,
   "unityOnly": 38,
   "later": 66,
   "itemLists": 17,
   "shown": {
-   "built": 24,
-   "built (part)": 24,
+   "built": 25,
+   "built (part)": 23,
    "planned": 46,
    "later": 6,
    "LAB": 3

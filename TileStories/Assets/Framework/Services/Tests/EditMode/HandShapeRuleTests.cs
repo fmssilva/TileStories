@@ -10,6 +10,7 @@ using UnityEngine;
 namespace TileStories.Editor.Tests
 {
     // HandShapeRule against the Lab's own numbers (Data/hand_shape_lab.json; regenerate: node tools/hand_fixture.js <HEAD copy of lab_src/src> <that file>).
+    [Category("Services")]
     public class HandShapeRuleTests
     {
         private const string FixturePath = FrameworkPaths.ServicesRoot + "/Tests/EditMode/Data/hand_shape_lab.json";

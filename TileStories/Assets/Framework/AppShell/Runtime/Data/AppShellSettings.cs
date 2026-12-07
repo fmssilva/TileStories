@@ -110,6 +110,8 @@ namespace TileStories.Data
         };
         public List<ItemRef> top = new List<ItemRef> { new ItemRef("settings", "gear", "main_bar_settings"), new ItemRef("arstatus", "ar", "ar_btn") };
         public string miniPlayer = "bar";
+        // the action bar's lit button: "menu" (the guide's star) | "first" | "last"
+        public string barLit = "menu";
         public GuidePanelSettings guidePanel = new GuidePanelSettings();
         public ArPanelSettings arPanel = new ArPanelSettings();
         public string noAR = "flat";

@@ -75,7 +75,7 @@ namespace TileStories.Card
             Shape = NavBarRule.Shape(bar),
             Fill = NavBarRule.Fill(bar),
             Indicator = NavBarRule.Indicator(bar),
-            Depth = NavBarRule.RaisedDepth(bar),
+            Depth = TsNavBar.AppDepth,
             Labels = NavBarRule.Labels(bar),
             Bold = NavBarRule.BoldChosen(bar),
             ChosenFilled = NavBarRule.ChosenIcon(bar) == CardOptions.NavBarChosenIconFilled,

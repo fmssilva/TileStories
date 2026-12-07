@@ -42,12 +42,6 @@ namespace TileStories.Editor
             "What each group shows: Icon And Text (the default), the Icon alone, the Text alone, or every icon with the Text On The Chosen "
             + "group only. A group with no icon always shows its word; an icon alone is still named for a screen reader.";
 
-        private const string CardNavBarRaisedDepthHelp =
-            "Raised only. How far the bar's edge bends at the chosen group, from -1 to +1. +1 (the default): a bell rising round the disc, "
-            + "its top on the disc's top. Between 0 and 1: a lower bell, the disc standing above it. 0: a flat bar, the disc half above its "
-            + "edge. Below 0: a cradle -- the edge dips down round the disc, at -1 following the disc's shape with a small gap. The disc "
-            + "itself never moves.";
-
         private const string CardNavBarIconColourHelp =
             "The colour of the groups' icons on the bar. Group (the default): each icon in its group's own Colour (Bar Groups), in the "
             + "darker tone of that colour made for reading on the bar. Accent: every icon in the theme's accent. Neutral: every icon in the "

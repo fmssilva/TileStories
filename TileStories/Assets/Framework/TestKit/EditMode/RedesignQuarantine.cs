@@ -43,7 +43,7 @@ namespace TileStories.Editor.Tests
             "TileStories.Tests.PoiCardNavBarSceneTests.TheRaisedBump_IsOneBellWhosePeakIsTheDiscsTop_OnTheRender",
             "TileStories.Tests.PoiCardNavBarSceneTests.EveryOptionValue_ChangesWhatTheVisitorSees",
             "TileStories.Tests.PoiCardNavBarSceneTests.TheLabels_ReadAt7To1_OnTheRealRender_OnEveryFill_OverTheHeroAndAfterIt",
-            "TileStories.Tests.PoiCardNavBarSceneTests.RaisedDepth_OnTheRender_ABellAFlatEdgeOrACradle_TheDiscNeverMoves",
+            "TileStories.Tests.PoiCardNavBarSceneTests.Deformation_OnTheCardsRender_ABellAFlatEdgeOrACradle_TheDiscNeverMoves",
             "TileStories.Tests.PoiCardNavBarSceneTests.IconColour_EveryGroupsIconReadsOnEveryFill_AndEachChosenDiscWearsItsGroup_LightAndDark",
             "TileStories.Tests.PoiCardLocateFabSceneTests.EveryStyleAndColour_Renders_TheRim4Point5To1_TheLabel7To1_LightAndDark",
             "TileStories.Tests.PoiCardLocateFabSceneTests.OnEveryHeroPicture_ThePinsEdgeOrItsDisc_Reads3To1_TheHaloOffOnThePaper",

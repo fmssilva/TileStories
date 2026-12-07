@@ -12,7 +12,7 @@ namespace TileStories.Editor.Tests
     // anywhere), each side monotonic, wide soft shoulders, the first and last groups as smooth as a middle one, the flat edge without Raised,
     // the corners per shape, the mirror at Top (the bell hangs down) and the slide's overshoot. The numbers are the card's, read from
     // CardTokens.uss (never retyped), at the phone's frame: a floating bar 358 wide.
-    [Category("Card")]
+    [Category("Services")]
     public class NavBarShapeRuleTests
     {
         private const float W = 358f;
@@ -153,12 +153,12 @@ namespace TileStories.Editor.Tests
             }
         }
 
-        // Raised Depth (the P3c review b) at -1 / -0.5 / 0 / 0.5 / 1, on a middle group and the first: the edge's extreme over the disc's
+        // Deformation (TsNavBar.AppDepth) at -1 / -0.5 / 0 / 0.5 / 1, on a middle group and the first: the edge's extreme over the disc's
         // centre is the depth's rise (+: a bell depth x R above the edge; 0: the very flat path; -: a cradle depth x (R + gap) under it, inside
         // the bar); C1 at every join; each side monotonic (into the cradle as into the bell); at -1 the trough runs on a circle concentric with
         // the disc, the gap out from it, and never nearer
         [Test]
-        public void RaisedDepth_RisesABell_FlattensAtZero_AndBelowZeroDipsACradleConcentricWithTheDisc()
+        public void Deformation_RisesABell_FlattensAtZero_AndBelowZeroDipsACradleConcentricWithTheDisc()
         {
             float gap = Token("cradle-gap");
             Assert.Greater(gap, 0f, "precondition: the cradle's gap token");
@@ -328,6 +328,56 @@ namespace TileStories.Editor.Tests
             Assert.Less(peak, 1.25f, "...by a little");
             Assert.Less(peakT, 0.9f, "the overshoot comes before the end, then it settles back");
             Assert.Greater(NavBarShapeRule.Slide(0.25f), 0.5f, "a fast start");
+        }
+
+        [Test]
+        public void TwoDeformations_EachPeaksOnItsDisc_TheEdgeBetweenComesBackFlat_AndNoCornerAnywhere([Values(1f, -1f)] float sign)
+        {
+            float gap = Token("cradle-gap");
+            float hi = Disc + 4f;
+            float rise = sign > 0f ? Bump : -(Bump + gap), hiRise = sign > 0f ? hi : -(hi + gap);
+            float x1 = W * 0.5f, x2 = W - 60f;
+            var bumps = new[]
+            {
+                new NavBarShapeRule.Bump(x2, rise, NavBarShapeRule.CrestRadius(rise, Disc, gap)),
+                new NavBarShapeRule.Bump(x1, hiRise, NavBarShapeRule.CrestRadius(hiRise, hi, gap)),
+            };
+            var path = NavBarShapeRule.Path(W, H, Room, Corner, bumps, Half);
+            var edge = Samples(path).Where(p => p.y < Room + H * 0.5f && p.x > Corner && p.x < W - Corner).ToList();
+            foreach (var (x, depth) in new[] { (x1, hiRise), (x2, rise) })
+            {
+                var near = edge.Where(p => Mathf.Abs(p.x - x) < 0.5f).ToList();
+                Assert.IsNotEmpty(near, $"{sign}: the edge passes over {x}");
+                float y = sign > 0f ? near.Min(p => p.y) : near.Max(p => p.y);
+                Assert.AreEqual(Room - depth, y, HalfPixel, $"{sign}: the deformation at {x} is {depth} off the edge");
+            }
+            float between = (x1 + x2) * 0.5f;
+            var mid = edge.Where(p => Mathf.Abs(p.x - between) < 0.5f).ToList();
+            Assert.IsNotEmpty(mid, "the edge between the two");
+            Assert.AreEqual(Room, mid.Average(p => p.y), HalfPixel, "between the two the edge comes back flat");
+            var pieces = Pieces(path);
+            for (int i = 0; i < pieces.Count; i++)
+            {
+                float turn = Vector2.Angle(Arriving(pieces[i]), Leaving(pieces[(i + 1) % pieces.Count]));
+                Assert.Less(turn, SmoothDegrees, $"{sign}: a corner of {turn:0.00} deg at {pieces[i][pieces[i].Length - 1]}");
+            }
+            var single = NavBarShapeRule.Path(W, H, Room, Corner, new[] { bumps[1] }, Half);
+            var one = NavBarShapeRule.Path(W, H, Room, Corner, hiRise, Half, x1, NavBarShapeRule.CrestRadius(hiRise, hi, gap));
+            Assert.AreEqual(one.Count, single.Count, "the one-bump path is the list path with one");
+        }
+
+        [Test]
+        public void TheEdgeProfile_ReadsTheDeformationOffTheFlatEdge_ZeroElsewhere([Values(1f, -1f)] float sign)
+        {
+            float gap = Token("cradle-gap");
+            float rise = sign > 0f ? Bump : -(Bump + gap);
+            float x = W * 0.5f;
+            var path = NavBarShapeRule.Path(W, H, Room, Corner, rise, Half, x, NavBarShapeRule.CrestRadius(rise, Disc, gap));
+            var profile = NavBarShapeRule.EdgeProfile(path, Room, W, 2f);
+            Assert.AreEqual(Mathf.CeilToInt(W / 2f) + 1, profile.Length, "one offset every step across the bar");
+            Assert.AreEqual(-rise, profile[Mathf.RoundToInt(x / 2f)], 1f, "at the disc: the deformation's full height, up for a bell, down for a cradle");
+            Assert.AreEqual(0f, profile[2], 1e-3f, "near the corner: the flat edge");
+            Assert.AreEqual(0f, profile[profile.Length - 3], 1e-3f, "near the far corner: the flat edge");
         }
     }
 }
