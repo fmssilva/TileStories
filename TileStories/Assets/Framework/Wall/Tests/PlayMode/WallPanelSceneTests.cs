@@ -62,21 +62,21 @@ namespace TileStories.Tests
             var anchor = Session.SpawnedMarkers.Where(m => m != null && m.gameObject.activeInHierarchy)
                 .OrderBy(m => Vector2.Distance(cam.WorldToScreenPoint(m.transform.position), mid)).First();
             var content = role == "card" ? WallPanelDemo.Card(Session, anchor.PoiId) : Stub(design, role);
-            var view = WallPanelView.Make(Session, anchor.PoiId, WorldClasses.Panel, null, content, design);
+            var view = WallPanelView.Make(Session, anchor.PoiId, WorldClasses.Panel, null, content);
             Assert.IsNotNull(view, "the panel was made beside " + anchor.PoiId);
             _panels.Add(view);
             for (int i = 0; i < 4; i++) yield return null;
         }
 
         // On tap's stand-in until On tap is the panel's content (W7): App tab elements, a glass panel with a title and words
-        private static VisualElement Stub(Vector2 design, string role)
+        private static UiDocumentContent Stub(Vector2 design, string role)
         {
             var p = new TsPanel("glass");
             p.style.paddingLeft = p.style.paddingRight = p.style.paddingTop = p.style.paddingBottom = 24;
             p.Add(new TsText(role == "card" ? "The blue fountain" : "On tap", "title"));
             p.Add(new TsText(role == "card" ? "Tiles from 1755, rebuilt after the earthquake. The panel holds any content at 390 px and scales it as one."
                 : "A place's float", "body"));
-            return p;
+            return new UiDocumentContent(p, design);
         }
 
         private WallPanelView View => _panels[_panels.Count - 1];
@@ -441,7 +441,7 @@ namespace TileStories.Tests
             Assert.AreEqual(v.PanelPt * 300 / 390, v.Box.W, 0.5, "the narrower float: proportionally smaller");
             Assert.AreEqual(v.PanelPt * 180 / 390, v.Box.H, 0.5);
             yield return Print("wc_line_ontap");
-            v.Hold(WallPanelDemo.Card(Session, v.AnchorId), WallPanelDemo.CardSize);
+            v.Hold(WallPanelDemo.Card(Session, v.AnchorId));
             // - about 40 % of the width with the wall's photo still sharp (it is 1280 px across the whole wall): zoom 4 (1.8 m) and the
             //   panel's own size set to 90 cm, as its client's In the world may (the skin read at a size the visitor reads it)
             var big = new WorldCell { size_cm = 90 };
@@ -599,6 +599,37 @@ namespace TileStories.Tests
             }
         }
 
+        // The content adapter (WP-69): the line runs to the content's body (Playful's main balloon in a wider bunch), seen up to that
+        // body's edge; a content that grows (On tap Premium with Media open, D4) is rescaled on the same side, one scale
+        [UnityTest]
+        public IEnumerator TheContentAdapter_TheLineEndsOnItsBody_AGrowingContentKeepsItsSide()
+        {
+            yield return Panel(new Vector2(300, 180), "ontap");
+            var v = View;
+            var stub = (UiDocumentContent)v.Content;
+            // - the body: the content's left half (a main balloon beside its buttons)
+            stub.SetBody(new Rect(0, 0, 150, 180));
+            yield return Frames(3);
+            var f = ScreenFrame.Of(Camera.main);
+            var body = WallPanelView.BodySeen(v.Box, v.DesignSize, stub.Body);
+            Assert.IsTrue(v.Line.Shown, "the line shows");
+            var endPt = f.ToPt(Camera.main.WorldToScreenPoint(v.Line.To));
+            var a = new Vector2((float)v.AnchorSeen.X, (float)v.AnchorSeen.Y);
+            var c = new Vector2((float)(body.X + body.W / 2), (float)(body.Y + body.H / 2));
+            Assert.Less(Vector2.Angle(c - a, endPt - a), 0.5f, "toward the body's centre, not the box's");
+            bool within = endPt.x >= body.X - 1 && endPt.x <= body.X + body.W + 1 && endPt.y >= body.Y - 1 && endPt.y <= body.Y + body.H + 1;
+            Assert.IsTrue(within, "it ends on the body: " + endPt + " body " + body.X + "," + body.Y + " " + body.W + "x" + body.H);
+            // - grows: taller, the same width scale, the same side
+            var side = v.State.Side;
+            double w0 = v.Box.W;
+            stub.Resize(new Vector2(300, 260));
+            yield return Frames(3);
+            Assert.AreEqual(new Vector2(300, 260), v.Document.worldSpaceSize, "the document follows the content's size");
+            Assert.AreEqual(w0, v.Box.W, 0.5, "the same width: one scale");
+            Assert.AreEqual(v.Box.W * 260 / 300, v.Box.H, 0.5, "taller by the content's own growth");
+            Assert.AreEqual(side, v.State.Side, "on the same side (D4)");
+        }
+
         // One panel per place (D8): the place's open panel takes a new content in the same container; another place's closes it
         [UnityTest]
         public IEnumerator OnePanelPerPlace_TheSamePlaceSwapsItsContent_AnotherPlaceClosesIt()
@@ -606,12 +637,12 @@ namespace TileStories.Tests
             yield return Panel(WallPanelDemo.CardSize);
             var v = View;
             var stub = Stub(new Vector2(300, 180), "ontap");
-            var again = WallPanelView.Make(Session, v.AnchorId, WorldClasses.Panel, null, stub, new Vector2(300, 180));
+            var again = WallPanelView.Make(Session, v.AnchorId, WorldClasses.Panel, null, stub);
             Assert.AreSame(v, again, "the same container");
             Assert.AreSame(stub, v.Content, "the new content in it");
             Assert.AreEqual(1, WorldLayer.Of(Session).Panels.Count);
             var other = Session.SpawnedMarkers.First(m => m != null && m.gameObject.activeInHierarchy && m.PoiId != v.AnchorId);
-            var next = WallPanelView.Make(Session, other.PoiId, WorldClasses.Panel, null, Stub(new Vector2(300, 180), "card"), new Vector2(300, 180));
+            var next = WallPanelView.Make(Session, other.PoiId, WorldClasses.Panel, null, Stub(new Vector2(300, 180), "card"));
             _panels.Add(next);
             yield return Frames(2);
             Assert.IsTrue(v == null, "the first place's panel closed");

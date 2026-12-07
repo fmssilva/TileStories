@@ -11,12 +11,14 @@ namespace TileStories.Wall
 {
     // The wall panel: any content put on the wall beside a place, sized, turned and placed by the world container's rules each frame.
     // The world container (plan WC "O contentor", WP-33..59; the Lab's wall-panel.js wpPlace / wpGestures / wpUnder; V9, V1f4): one
-    // component for every panel on the wall (On tap's float, the card on the wall). The content keeps its own layout at its design size
-    // (390 px wide: the phone card's) and is scaled as a whole; the panel owns, from its client's class (WorldClassEntry, resolved each
+    // component for every panel on the wall (On tap's float, the card on the wall). The content comes through its adapter
+    // (IWallPanelContent, WP-69: UiDocumentContent for a UI element), keeps its own layout at its design size (390 px wide: the phone
+    // card's) and is scaled as a whole; the panel owns, from its client's class (WorldClassEntry, resolved each
     // frame by WorldClassResolver: the client's cell (Cell, LineCell: live Editor edits show at once) > world.json > app/world.json >
     // WorldClasses):
-    //   - the anchor (the place's marker, which never hides) and one line from its centre toward the panel's centre, seen only between them
-    //     (WorldLineView sorted under both; its shape WorldLineRule's: LineKind; cut at the panel's edge, so glass never shows it), the
+    //   - the anchor (the place's marker, which never hides) and one line from its centre toward the content's body's centre (the whole
+    //     panel, or Playful's main balloon), seen only between them
+    //     (WorldLineView sorted under both; its shape WorldLineRule's: LineKind; cut at the body's edge, so glass never shows it), the
     //     panel at most the class's line (cm) from it;
     //   - the spot: WorldSpotRule's fit ladder in the flat frame (every obstacle; the other markers giving way; shrunk down to the class's
     //     floor), its side kept while it fits, inside the one band (WorldLayer), a touch target of its line kept in view when the place is
@@ -70,8 +72,8 @@ namespace TileStories.Wall
         public WallPanelState State { get; } = new();
         // The line's kind (WorldLineRule: straight, string, pencil, spring...; the card's straight, On tap's its plan's)
         public string LineKind { get; set; } = "straight";
-        public Vector2 DesignSize { get; private set; }
-        public VisualElement Content { get; private set; }
+        public IWallPanelContent Content { get; private set; }
+        public Vector2 DesignSize => Content != null ? Content.DesignSize : Vector2.one;
         public UIDocument Document => _doc;
         public WorldLineView Line { get; private set; }
         public string AnchorId => _anchor != null ? _anchor.PoiId : null;
@@ -109,9 +111,9 @@ namespace TileStories.Wall
         // Moved by the visitor (true) or back to its place (false): the Mini's Back to its place follows it
         public event Action<bool> MovedChanged;
 
-        // A panel beside the place `poiId` holding `content` drawn at `designSize` (px), of class `cls` (a WorldClasses key) with its
+        // A panel beside the place `poiId` holding `content` (drawn at its design size), of class `cls` (a WorldClasses key) with its
         // client's cell; null without the place's marker, the world panel settings or a known class
-        public static WallPanelView Make(WallSession session, string poiId, string cls, Func<WorldCell> cell, VisualElement content, Vector2 designSize)
+        public static WallPanelView Make(WallSession session, string poiId, string cls, Func<WorldCell> cell, IWallPanelContent content)
         {
             if (session == null || content == null || WorldClasses.Of(cls) == null) return null;
             var layer = WorldLayer.Of(session);
@@ -131,7 +133,7 @@ namespace TileStories.Wall
                     other.ClassKey = cls;
                     other.Cell = cell;
                     other.Resolve();
-                    other.Hold(content, designSize);
+                    other.Hold(content);
                     return other;
                 }
                 layer.Leave(other);
@@ -155,7 +157,7 @@ namespace TileStories.Wall
             view._doc.pivot = Pivot.Center;
             go.SetActive(true);
             view.Line = WorldLineView.Make(session.MarkerSpawnRoot, go.layer, LineMaterial(session));
-            view.Hold(content, designSize);
+            view.Hold(content);
             layer.Join(view);
             return view;
         }
@@ -171,22 +173,19 @@ namespace TileStories.Wall
             return null;
         }
 
-        // Hold `content` at `designSize` (px): the content's own layout, scaled as a whole
-        public void Hold(VisualElement content, Vector2 designSize)
+        // Hold `content`: its own layout at its design size, scaled as a whole (the content before it leaves the panel)
+        public void Hold(IWallPanelContent content)
         {
+            if (content == null) return;
             var root = _doc.rootVisualElement;
-            if (Content != null) Content.RemoveFromHierarchy();
+            if (Content != null && Content != content) Content.Unmount();
             Content = content;
-            DesignSize = designSize;
-            _doc.worldSpaceSize = designSize;
             root.pickingMode = PickingMode.Ignore;
             root.AddToClassList(RootClass);
             ThemeController.Apply(root);
             root.UnregisterCallback<CustomStyleResolvedEvent>(Tones);
             root.RegisterCallback<CustomStyleResolvedEvent>(Tones);
-            content.style.width = designSize.x;
-            content.style.height = designSize.y;
-            root.Add(content);
+            content.Mount(this);
         }
 
         private void Tones(CustomStyleResolvedEvent e)
@@ -234,6 +233,7 @@ namespace TileStories.Wall
         private void OnDestroy()
         {
             if (_layer != null) _layer.Leave(this);
+            Content?.Unmount();
             if (Line != null) Destroy(Line.gameObject);
             Indicator?.RemoveFromHierarchy();
         }
@@ -410,7 +410,7 @@ namespace TileStories.Wall
             transform.SetPositionAndRotation(centre, _session.MarkerSpawnRoot.rotation * Quaternion.Euler(0f, (float)Turn, 0f));
             float parent = transform.parent != null ? Mathf.Max(1e-6f, transform.parent.lossyScale.x) : 1f;
             transform.localScale = new Vector3((float)SquashX, (float)SquashY, 1f) * (widthM / Mathf.Max(1f, DesignSize.x * UnitsPerPanelPx) / parent);
-            _doc.rootVisualElement.style.visibility = Hidden || Burst ? Visibility.Hidden : Visibility.Visible;
+            Content.Show(!(Hidden || Burst));
             // - the squeezed box as seen (about its middle): the line ends on it, a touch claims it
             if (SquashX < 1 || SquashY < 1)
             {
@@ -424,11 +424,13 @@ namespace TileStories.Wall
             if (Hidden || Burst || overAnchor || Line == null) { Line?.Hide(); return; }
             float mPerPt = widthM / (float)Math.Max(1e-6, b.W);
             double lineCm = LineClass?.Cm ?? 0.4, lineMin = LineClass?.Min?.Px(f.W) ?? 1;
-            // - the marker's centre to the panel's centre as seen, each point on its plane between the wall and the panel's (the panel and
-            //   the marker draw over it: WorldLineView's sorting)
-            var pts = WorldLineRule.Seen(WorldLineRule.Points(new SpotPoint(seenA.X, seenA.Y), new SpotPoint(b.X + b.W / 2, b.Y + b.H / 2), LineKind, s), b);
+            // - the marker's centre to the body's centre as seen (the whole panel, or the main balloon), each point on its plane between
+            //   the wall and the panel's (the panel and the marker draw over it: WorldLineView's sorting); seen up to the body's edge
+            var body = BodySeen(b, DesignSize, Content.Body);
+            double ex = body.X + body.W / 2, ey = body.Y + body.H / 2;
+            var pts = WorldLineRule.Seen(WorldLineRule.Points(new SpotPoint(seenA.X, seenA.Y), new SpotPoint(ex, ey), LineKind, s), body);
             _linePts.Clear();
-            double full = Math.Sqrt((b.X + b.W / 2 - seenA.X) * (b.X + b.W / 2 - seenA.X) + (b.Y + b.H / 2 - seenA.Y) * (b.Y + b.H / 2 - seenA.Y));
+            double full = Math.Sqrt((ex - seenA.X) * (ex - seenA.X) + (ey - seenA.Y) * (ey - seenA.Y));
             for (int i = 0; i < pts.Count; i++)
             {
                 // - its plane by its share of the way to the centre
@@ -439,6 +441,13 @@ namespace TileStories.Wall
         }
 
         private readonly List<Vector3> _linePts = new();
+
+        // A content's body `r` (design px of a content `ds` big) as seen inside its shown box `b`: scaled with the box (squeezed too)
+        public static SpotBox BodySeen(SpotBox b, Vector2 ds, Rect r)
+        {
+            double kx = b.W / Math.Max(1e-6, ds.x), ky = b.H / Math.Max(1e-6, ds.y);
+            return new SpotBox(b.X + r.x * kx, b.Y + r.y * ky, r.width * kx, r.height * ky);
+        }
 
         // The edge indicator on the screen's root: the chevron and the glow at the edge's point, the small panel at the burst
         private void ShowGuide()

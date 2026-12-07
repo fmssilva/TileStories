@@ -142,7 +142,7 @@ namespace TileStories.Services
                 h += b.borderTopWidth + b.borderBottomWidth;
             }
             if (!ThemeController.TryResolverFor(this, out var theme)) return null;
-            var kind = shape switch { "pill" => HandShapeKind.Pill, "circle" => HandShapeKind.Circle, "hill" => HandShapeKind.Hill, "brush" => HandShapeKind.Brush, _ => HandShapeKind.Box };
+            var kind = shape switch { "pill" => HandShapeKind.Pill, "circle" => HandShapeKind.Circle, "balloon" => HandShapeKind.Balloon, "hill" => HandShapeKind.Hill, "brush" => HandShapeKind.Brush, _ => HandShapeKind.Box };
             float radius = Px(theme, _c.Radius);
             if (kind == HandShapeKind.Pill && h > TallPill) { kind = HandShapeKind.Box; radius = Px(theme, "--ts-radius-xl"); }
             var line = HandLine.For(ThemeController.Load(ThemeController.DefaultThemeKey));

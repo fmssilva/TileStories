@@ -5,7 +5,7 @@ using UnityEngine;
 namespace TileStories.Services
 {
     // The Lab's hand generator (components/frames.js handShape + shapes.js shapeRing) as pure geometry: a spec in, filled polygons out.
-    public enum HandShapeKind { Box, Pill, Circle, Hill, Brush }
+    public enum HandShapeKind { Box, Pill, Circle, Hill, Brush, Balloon }
 
     public sealed class HandTail
     {
@@ -171,6 +171,7 @@ namespace TileStories.Services
         {
             double w = s.W, h = s.H, y0 = 0, hh = h, step = s.Step;
             if (s.Band > 0) { y0 = (h - s.Band) / 2; hh = s.Band; }
+            if (s.Shape == HandShapeKind.Balloon) return Balloon(w, h, step);
             if (s.Shape == HandShapeKind.Circle)
             {
                 double rx = w / 2, ry = h / 2;
@@ -215,6 +216,34 @@ namespace TileStories.Services
                     if (q.Y >= y0 + hh - 0.5 && q.X > x0 + r * 0.6 && q.X < x0 + ww - r * 0.6) { q.Open = true; ring[i] = q; }
                 }
             return ring;
+        }
+
+        // The balloon (AT-26/33, the OT3 board's handOutline "balloon"): a pear, wider at the top, its foot narrowing to a soft point, and
+        // under it the knot where its line ties: the neck closes in, then a small flared tie at the box's bottom centre (Knot)
+        public const double BalloonPear = 0.17;
+
+        public static double BalloonKnotH(double h) => Math.Max(6, Math.Min(16, h * 0.14));
+
+        private static List<P> Balloon(double w, double h, double step)
+        {
+            double kn = BalloonKnotH(h), bh = h - kn, cx = w / 2, rx = w / 2, ry = bh / 2.1, cy = ry, kw = Math.Max(2.6, w * 0.06);
+            int n = (int)Math.Max(40, Round(Math.PI * (rx + ry) / step));
+            var outp = new List<P>(n + 6);
+            for (int i = 0; i < n; i++)
+            {
+                double a = -Math.PI / 2 + 2 * Math.PI * i / n, sn = Math.Sin(a), dn = Math.Max(0, sn), wk = 1 - BalloonPear * dn * (0.55 + 0.45 * dn);
+                double x = cx + rx * Math.Cos(a) * wk, y = cy + ry * sn + (dn > 0 ? ry * 0.1 * Math.Pow(dn, 5) : 0);
+                if (sn > 0.9 && Math.Abs(x - cx) < kw) continue;
+                outp.Add(new P(x, y));
+            }
+            // - the knot: right to left along the bottom (the ring runs clockwise), between the last point right of the middle and the first left
+            int k = -1;
+            for (int j = 1; j < outp.Count && k < 0; j++) if (outp[j - 1].X > cx && outp[j].X < cx && outp[j].Y > cy) k = j;
+            if (k < 0) k = outp.Count / 2;
+            double yb = cy + ry * 1.1;
+            outp.InsertRange(k, new[] { new P(cx + kw, yb - 0.5), new P(cx + kw * 0.6, yb + kn * 0.35), new P(cx + kw * 1.8, h - 0.6),
+                new P(cx - kw * 1.8, h - 0.6), new P(cx - kw * 0.6, yb + kn * 0.35), new P(cx - kw, yb - 0.5) });
+            return outp;
         }
 
         public static HandCentreLine Centre(HandSpec s) => Centre(s, Rnd(s.Seed));
@@ -406,8 +435,10 @@ namespace TileStories.Services
             if (s.Shine.a <= 0 || Math.Min(w, hh) < 16) return;
             var pts = new List<double[]>();
             double wm = Math.Max(1.6, Math.Min(Math.Min(w, hh) * 0.1, 7));
-            if (s.Shape == HandShapeKind.Circle)
+            if (s.Shape == HandShapeKind.Circle || s.Shape == HandShapeKind.Balloon)
             {
+                // - the balloon's shine on its body (above the knot)
+                if (s.Shape == HandShapeKind.Balloon) h = (h - BalloonKnotH(h)) / 1.05;
                 double rx = w / 2 * 0.64, ry = h / 2 * 0.64, a0 = (198 + R() * 18) * Math.PI / 180, a1 = a0 + (48 + R() * 26) * Math.PI / 180;
                 for (int i = 0; i <= 12; i++) { double a = a0 + (a1 - a0) * i / 12; pts.Add(new[] { w / 2 + rx * Math.Cos(a), h / 2 + ry * Math.Sin(a) }); }
             }

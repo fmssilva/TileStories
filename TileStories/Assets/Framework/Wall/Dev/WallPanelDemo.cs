@@ -19,8 +19,11 @@ namespace TileStories.Wall
         private const float HeroHeight = 220;
         private const float Pad = 20;
 
-        // The card content of `poiId` (its header and first text block), else of the first place with a header; language `lang`
-        public static VisualElement Card(WallSession session, string poiId, string lang = "en")
+        // The card content of `poiId` (its header and first text block), else of the first place with a header; language `lang`; through
+        // the panel's content adapter (a UI document at CardSize)
+        public static UiDocumentContent Card(WallSession session, string poiId, string lang = "en") => new(CardElement(session, poiId, lang), CardSize);
+
+        private static VisualElement CardElement(WallSession session, string poiId, string lang)
         {
             var config = session != null ? session.Config : null;
             var pois = config != null ? config.pois : null;

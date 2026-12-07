@@ -1,0 +1,32 @@
+/* The Full balloon (FullBalloonView, App tab 1.2.4, AT-23/26/33): its line in the balloon's skin (OT-19/58: the balloon's face, a fine
+   edge in the outline ink; light a cream line edged navy, dark a blue line edged cream, as the OT5 prints), the pear on a button's
+   disc (an icon button in the balloon: 46 x 57, its icon 25) or round a body (the main balloon: the balloon material, volume), the tape's
+   words (11 px, bold). The pear is drawn by the hand generator in every look. */
+.ts-full-balloon {
+    --ts-full-balloon-line: var(--ts-mat-balloon);
+    --ts-full-balloon-halo: var(--ts-outline);
+}
+.ts-full-balloon__body > .ts-frame, .ts-full-balloon__balloon > .ts-ibtn__disc > .ts-frame {
+    display: flex;
+    --hand: "balloon";
+    --hand-lip: "--ts-outline-width";
+    --hand-lip-x: "--ts-outline-width";
+    --hand-lip-col: var(--ts-shadow-hard);
+}
+.ts-full-balloon__body > .ts-frame { --hand-face: var(--ts-mat-balloon); --hand-volume: "on"; }
+.ts-full-balloon__balloon > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-mat-balloon); }
+.ts-full-balloon__balloon > .ts-ibtn__disc {
+    width: 46px;
+    height: 57px;
+    border-width: 0;
+    background-color: var(--ts-clear);
+    padding-bottom: 8px;
+}
+.ts-full-balloon__balloon > .ts-ibtn__disc > .ts-icon { width: 25px; height: 25px; }
+.ts-full-balloon__balloon > .ts-ibtn__disc > .ts-ring { display: none; }
+.ts-full-balloon__words {
+    font-size: 11px;
+    -unity-font-style: bold;
+    padding: 0;
+    margin: 0;
+}
