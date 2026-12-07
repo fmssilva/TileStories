@@ -156,7 +156,8 @@
 /* round V7c: the Glass material's options, as root classes (core/theme.js themeGlassClasses; only a style that wears Glass): Volume (the rim,
    the inner shadow, the drop: 9-slice sprites in Unity), Cloud (a still noise of density between Lo and Hi over the lower one: UI Shader
    Graph, a spike), Cloud drift (slow, still under Reduce Motion). Every glass piece: the class and the pieces on --ts-glass-over above */
-.ts-glass-vol .ts-mat-glass.ts-mat-glass,.ts-glass-vol .ts-pointer,.ts-glass-vol .ts-ibtn--over-media .ts-ibtn__disc,.ts-glass-vol .ts-btn--over-media,.ts-glass-vol .ts-chip--over-media,.ts-glass-vol .cw-tog{box-shadow:var(--ts-glass-volume),var(--ts-glass-drop)}
+.ts-glass-vol .ts-mat-glass.ts-mat-glass,.ts-glass-vol .ts-pointer,.ts-glass-vol .ts-ibtn--over-media .ts-ibtn__disc,.ts-glass-vol .ts-btn--over-media,.ts-glass-vol .ts-chip--over-media,.ts-glass-vol .cw-tog,.ts-glass-vol .ts-panel--glass.ts-panel--glass,.ts-glass-vol .ts-message--toast.ts-message--toast{box-shadow:var(--ts-glass-volume),var(--ts-glass-drop)}
+.ts-glass-vol .ts-panel--solid.ts-panel--solid,.ts-glass-vol .ts-mat-solid--lip.ts-mat-solid--lip,.ts-glass-vol .ts-mat-solid--lip-s.ts-mat-solid--lip-s{box-shadow:var(--ts-solid-volume),var(--ts-solid-drop)}
 /* round V7h1: a glass button that opens a panel (the AR button, the gear) keeps its open ring over the volume (components/buttons.css's open state) */
 .ts-glass-vol .ts-ibtn--open.ts-ibtn--over-media .ts-ibtn__disc{box-shadow:0 0 0 var(--ts-focus-gap) var(--ts-dot-ring),0 0 0 calc(var(--ts-focus-gap) + var(--ts-chosen-border)) var(--ts-accent-ring),var(--ts-glass-volume),var(--ts-glass-drop)}
 .ts-glass-cloud .ts-mat-glass.ts-mat-glass,.ts-glass-cloud .ts-pointer,.ts-glass-cloud .ts-ibtn--over-media .ts-ibtn__disc,.ts-glass-cloud .ts-btn--over-media,.ts-glass-cloud .ts-chip--over-media,.ts-glass-cloud .cw-tog{

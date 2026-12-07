@@ -378,3 +378,14 @@ Regras de leitura
 - On tap sem looks locais: receita por estilo no registo do estilo (`onTap`, `themeOnTapOf`), desenho pelo gerador; ratchet do On tap a 0 — Architect V7i
 - Avisos de sistema passam a desenhados no Playful (linha na cor do tom) — V7i rec. (pergunta: contradiz L1b «nunca desenhados»)
 - Peças desenhadas pintam fora da caixa (lábio, anel, ondulação): vizinhos precisam de folga ≥ lábio + linha (kit Playful com mais folga sob cada estado); uma pílula com mais de 72 px de altura passa a caixa arredondada — V7i
+
+## V7j (07 dez, Tab App: Premium revisto, claro e escuro; rec. até ao OK; página `v7j_premium.html`)
+- Volume claro do Vidro: linha branca em cima (100 %, 1 px), brilho suave por baixo (90 %), sombra no pé (#14110D 20 %), fio escuro à volta (20 %), sombra de contacto + ambiente (18 % + 38 %) (substitui aro 70 % / anel 40 % / interior 10 % / projetada 22 % da V7c/V7d: o aro branco não se via no vidro claro) — V7j (rec. A)
+- Volume escuro do Vidro: linha com brilho 70 % (era 38 %), anel claro 16 %, brilho 16 %, pé 55 %, fio preto 50 % + contacto 40 % + ambiente 60 % — V7j (rec. A)
+- Peças sólidas do Premium sobre a imagem (painéis, folhas, diálogos, painel da câmara) com o mesmo volume (`--ts-solid-volume` + `--ts-solid-drop`), debaixo do único interruptor Volume (1.2.10); o Painel Vidro (1.2.7) e o toast passam a ter o volume (tinham só um anel) — V7j (rec.)
+- Premium escuro com profundidade: elevação 1-3 = preto 45/55/60 % só no estilo Glass (substitui «sombras do escuro a 0 %», call 24 G6; o Playful não muda) — V7j (rec.)
+- Camadas no Unity (≤ 4 por peça): linha e fio = cores do border (nativo); brilho + pé = um sprite em gradiente; contacto + ambiente = um sprite 9-slice desfocado — V7j
+- Tinta do vidro escuro #F6F1E8 → #FCFAF5 (`--ts-pal-glass-stone-25`): palavras e ícones no vidro escuro de 6,65 para 7,2:1 no pior píxel; densidades 82 %/92 % iguais — V7j (rec.)
+- Verde do «Sim» no Premium claro #2F7A4B → #1F6038 (5,2 → 7,5:1), ainda verde ao lado das cores de papel — V7j (rec. A; opção B = manter)
+- Contraste medido (foto, sol, sombra): corpo ≥ 6,3:1 em tudo; abaixo de 7 ficam o sobretítulo do arranque (6,6), o corpo do Painel Vidro escuro (6,3, tinta secundária) e o dourado do escuro (7,0); «Open the story» 2,6 = só a amostra Desativado — V7j
+- Para a ronda da entrada: faixa de ~15 px à direita (screen/start.css, st-drift) e fim duro da faixa acima do botão do pé (guidance/present.css) — V7j (fora de âmbito)

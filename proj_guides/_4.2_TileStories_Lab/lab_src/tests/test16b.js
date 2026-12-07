@@ -12,6 +12,14 @@
 //            style wears it; picked in Tokens › Glass › Glass material, the style wears it; Undo.
 // MUTATE=letter: the rule without its 3:1 floor -> [letter] red. MUTATE=floor: the warning ignores the floor -> [floor] red.
 //   MUTATE=density: the AR panel at an alpha of its own -> [onetoken] red.
+// [premvol]  round V7j (the developer: volume, an edge shadow and a line with shine): Premium light and dark, specimens e and b and the camera
+//            panel: every glass piece (the AR panel, the Panel kind Glass, the toast) wears --ts-glass-volume + --ts-glass-drop (light: the bright
+//            top line and the dark hairline round it; dark: the line with shine at 70 %), the solid panels --ts-solid-volume + --ts-solid-drop,
+//            Premium dark keeps its elevation (not clear) so a thumb and a sheet lift.
+// [premink]  Premium dark, specimen e on the photo, sunlit and shaded walls: every word and icon on the AR panel at 7:1 or more on its worst pixel.
+// [positive] Premium light: the Yes's fill at 7:1 or more under its words and still a green (hue 100-160, saturation 0.3+).
+//   MUTATE=premvol: the solid drop and the glass drop taken away -> [premvol] red. MUTATE=premink: the old dark ink #F6F1E8 -> [premink] red.
+//   MUTATE=positive: the old green #2F7A4B -> [positive] red.
 const { chromium, labUrl } = require('./pw');
 (async () => {
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined && !cond ? '  ' + JSON.stringify(info).slice(0, 2000) : '')); };
@@ -21,10 +29,54 @@ const { chromium, labUrl } = require('./pw');
   const errs = []; p.on('pageerror', e => errs.push(e.message));
   const T0 = Date.now();
   try {
+    const dsA = c => { const m = /rgba?\(([^)]+)\)/.exec(c || ''); if (!m) return 0; const v = m[1].split(',').map(Number); return v.length > 3 ? v[3] : 1 };
     const R = src => p.evaluate(s => LAB.run(s), src), W = ms => p.waitForTimeout(ms), J = src => R('Promise.resolve(' + src + ').then(function(v){return JSON.stringify(v===undefined?null:v)})').then(JSON.parse);
     await p.goto(labUrl('#probe', {})); await p.waitForFunction(() => window.LAB && window.LAB.run, null, { timeout: 90000 }); await W(1500);
     await R('if(G.gd){G.gd.manual=true;if(G.gd.cur)gdStop("t16b")}P.guide.mute=true;P.introSeen=true;P.profile.asked=true;D.guidance.on=false;D.app.welcome.on=false;D.card.hints.on=false;emit("profileChanged","t16b");""');
     if (MUT === 'letter') { await R('dsLetterPass=function(rs,need){var ok=rs.filter(function(r){return r>=need}).length;return ok/rs.length>=0.95};""'); console.log('MUTATION: letter') }
+    if (MUT === 'premvol') { await R('(function(){var st=document.createElement("style");st.textContent=".ts-app{--ts-glass-drop:0 0 0 0 transparent!important;--ts-solid-drop:0 0 0 0 transparent!important}";document.head.appendChild(st)})();""'); console.log('MUTATION: premvol') }
+    if (MUT === 'premink') { await R('(function(){var st=document.createElement("style");st.textContent=".ts-app.ts-app{--ts-glass-over-ink:#F6F1E8!important}";document.head.appendChild(st)})();""'); console.log('MUTATION: premink') }
+    if (MUT === 'positive') { await R('(function(){var st=document.createElement("style");st.textContent=".ts-app.ts-app{--ts-positive:#2F7A4B!important}";document.head.appendChild(st)})();""'); console.log('MUTATION: positive') }
+    const look = md => R('P.profile.theme="premium";P.profile.mode="' + md + '";LAB.camLight=null;camLightPaint();emit("profileChanged","t16b");renderAll(false);""');
+    const SH = 'function(q){var e=ph.querySelector(q);return e?getComputedStyle(e).boxShadow:null}';
+
+    // ---------- [premvol] ----------
+    for (const md of ['light', 'dark']) {
+      await look(md); await R('kitSpecOpen("e");""'); await W(900);
+      const ve = await J('(function(sh){var t=function(n){var i=document.createElement("i");i.style.boxShadow="var("+n+")";ph.appendChild(i);var v=getComputedStyle(i).boxShadow;i.remove();return v};return{vol:ph.classList.contains("ts-glass-vol"),ar:sh(".ar-panel"),gv:t("--ts-glass-volume"),gd:t("--ts-glass-drop"),sv:t("--ts-solid-volume"),sd:t("--ts-solid-drop"),e1:dsGlassColour("--ts-elevation-1")}})(' + SH + ')');
+      const top = md === 'light' ? 'rgb(255, 255, 255) 0px 1px 0px 0px inset' : 'rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset';
+      ok('[premvol] Premium ' + md + ', the AR panel: the volume and the edge shadow (' + (md === 'light' ? 'the bright top line, the dark hairline' : 'the line with shine') + ')',
+        ve.vol && ve.ar === ve.gv + ', ' + ve.gd && ve.gv.indexOf(top) >= 0 && (md === 'dark' || ve.gd.indexOf('rgba(20, 17, 13, 0.2) 0px 0px 0px 1px') >= 0) && !/transparent|rgba\(0, 0, 0, 0\) 0px 0px 0px 0px$/.test(ve.gd), ve);
+      ok('[premvol] Premium ' + md + ': the elevation keeps its depth (not clear)', dsA(ve.e1) > 0.1, ve.e1);
+      await R('kitSpecOpen("b");""'); await W(900);
+      const vb = await J('(function(sh){return{g:sh(".ts-panel--glass"),s:sh(".ts-panel--solid:not(.ts-panel--nested)")}})(' + SH + ')');
+      ok('[premvol] Premium ' + md + ', specimen b: the Panel kind Glass wears the glass volume, the solid panel the solid one', vb.g === ve.gv + ', ' + ve.gd && vb.s === ve.sv + ', ' + ve.sd && !/0px 0px 0px 0px$/.test(ve.sd), [vb, ve.sv, ve.sd]);
+    }
+    await R('window._t16bCam=G.gd.camPerm;LAB.noCamera=false;G.gd.camPerm="ask";gdPagesPreview("pg_camera");renderPhone(false);""'); await W(1300);
+    const cp = await J('(function(sh){var i=document.createElement("i");i.style.boxShadow="var(--ts-solid-volume), var(--ts-solid-drop)";ph.appendChild(i);var v=getComputedStyle(i).boxShadow;i.remove();return{p:sh(".gdpg-panel > .gdpg-body"),want:v}})(' + SH + ')');
+    ok('[premvol] Premium dark, the camera panel (a solid piece over the wall) wears the solid volume', cp.p === cp.want, cp);
+    await R('G.gd.camPerm=window._t16bCam;if(G.gd.pages)gdPagesEnd("t16b",false);closeOverlays();goScreen("main",{stop:"closed",reset:true});renderPhone(false);""'); await W(400);
+
+    // ---------- [premink] ----------
+    await look('dark'); const inkBad = [];
+    for (const [wl, cl] of [['photo', 'null'], ['sun', '1'], ['shade', '0.1']]) {
+      await R('kitSpecOpen("e",' + cl + ');""'); await W(900);
+      await R('window._pp=(function(){var r=ph.querySelector(".ar-panel").getBoundingClientRect(),pr=ph.getBoundingClientRect();return dsInkParts().filter(function(q){var cx=pr.left+q.box.x+q.box.w/2,cy=pr.top+q.box.y+q.box.h/2;return cx>r.left&&cx<r.right&&cy>r.top&&cy<r.bottom&&q.what.indexOf("icon in ts-ibtn")<0})})();dsInkHide(true);""'); await W(80);
+      const png = await p.locator('#ph').screenshot(); await R('dsInkHide(false);""');
+      await p.evaluate(x => { window.__shot = x }, png.toString('base64'));
+      const r = await J('(function(){var P=window._pp,ch=[];for(var i=0;i<P.length;i+=5)ch.push(P.slice(i,i+5));return Promise.all(ch.map(function(c){return dsInkMeasure(window.__shot,c)})).then(function(rs){return[].concat.apply([],rs.map(function(x){return x.worst}))})})()');
+      r.forEach(w => { if (w.ratio < 7) inkBad.push([wl, w.what, w.ratio]) });
+      if (!r.length) inkBad.push([wl, 'no parts measured']);
+    }
+    await R('LAB.camLight=null;camLightPaint();""');
+    ok('[premink] Premium dark, the AR panel on the photo, sunlit and shaded walls: every word and icon at 7:1 or more', inkBad.length === 0, inkBad);
+
+    // ---------- [positive] ----------
+    await look('light'); await R('P.fb.consent=null;fbConsentShow();renderPhone(false);""'); await W(900);
+    const pv = await J('(function(){var y=ph.querySelector(\'[data-fbconsent="yes"]\'),cs=y&&getComputedStyle(y),f=cs&&themeRgbaCss(cs.backgroundColor),k=cs&&themeRgbaCss(cs.color);if(!f)return null;var r=f[0]/255,g=f[1]/255,b=f[2]/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn,h=d===0?0:mx===g?60*((b-r)/d+2):mx===r?60*(((g-b)/d)%6):60*((r-g)/d+4),l=(mx+mn)/2,sat=d===0?0:d/(1-Math.abs(2*l-1));var la=themeLum(f),lb=themeLum(k);return{fill:cs.backgroundColor,ratio:Math.round((Math.max(la,lb)+0.05)/(Math.min(la,lb)+0.05)*100)/100,hue:Math.round(h),sat:Math.round(sat*100)/100}})()');
+    ok('[positive] Premium light, the consent\'s Yes: ' + (pv && pv.ratio) + ':1 under its words, still a green', pv && pv.ratio >= 7 && pv.hue >= 100 && pv.hue <= 160 && pv.sat >= 0.3, pv);
+    await R('ui.fbx.consent=false;fbConsentDraw();goScreen("main",{stop:"closed"});renderPhone(false);""');
+
     if (MUT === 'floor') { await R('var _gm=glassFloorMeasure;glassFloorMeasure=function(){return _gm().then(function(f){if(f)f.floor=0;return f})};""'); console.log('MUTATION: floor') }
 
     // ---------- [letter] ----------
