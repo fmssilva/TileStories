@@ -55,7 +55,8 @@ namespace TileStories.Tests
         {
             yield return Demo();
             yield return ApplySearch(s => s.enabled = false);
-            Assert.AreEqual(DisplayStyle.None, Host.Root.style.display.value, "no search UI");
+            Assert.AreEqual(DisplayStyle.None, Host.SearchBar.Root.style.display.value, "no search field (the top row keeps the app's buttons)");
+            Assert.IsFalse(Host.Tray.IsOpen || Host.Minimap.IsShown, "no tray, no map");
             Assert.IsNull(Session.SelectionHighlight, "no selection responders");
             SelectionEventBus.Select(SearchDemoLayout.AccentId);
             yield return null;
@@ -63,7 +64,7 @@ namespace TileStories.Tests
             SelectionEventBus.Clear();
             yield return Capture("Field_enabled_off");
             yield return ApplySearch(s => s.enabled = true);
-            Assert.AreEqual(DisplayStyle.Flex, Host.Root.style.display.value, "back on live");
+            Assert.AreEqual(DisplayStyle.Flex, Host.SearchBar.Root.style.display.value, "back on live");
         }
 
         // ---- Selection ----
@@ -441,10 +442,10 @@ namespace TileStories.Tests
         {
             yield return Demo();
             yield return ApplySearch(s => s.minimap.enabled = false);
-            Assert.IsFalse(Host.Minimap.IsShown || Host.SearchBar.MapButtonShown, "no map, no Map button");
+            Assert.IsFalse(Host.Minimap.IsShown || Host.Panels.MinimapButton, "no map, no map action");
             Assert.IsFalse(Host.ViewModes.MapOffered, "no Map view");
             yield return ApplySearch(s => s.minimap.enabled = true);
-            Assert.IsTrue(Host.SearchBar.MapButtonShown && Host.ViewModes.MapOffered);
+            Assert.IsTrue(Host.Panels.MinimapButton && Host.ViewModes.MapOffered);
         }
 
         [UnityTest, CoversField("minimap.visibility")]
@@ -453,11 +454,11 @@ namespace TileStories.Tests
             yield return Demo();
             yield return ApplySearch(s => s.minimap.visibility = "always");
             Assert.IsTrue(Host.Minimap.IsShown, "Always: on screen with no search");
-            Assert.IsFalse(Host.SearchBar.MapButtonShown);
+            Assert.IsFalse(Host.Panels.MinimapButton);
             yield return Capture("Field_minimap_always");
             yield return ApplySearch(s => s.minimap.visibility = "toggle");
             Assert.IsFalse(Host.Minimap.IsShown);
-            Assert.IsTrue(Host.SearchBar.MapButtonShown, "Button: a Map button");
+            Assert.IsTrue(Host.Panels.MinimapButton, "Button: the map action is offered");
         }
 
         [UnityTest, CoversField("minimap.icon_style")]

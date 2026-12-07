@@ -100,7 +100,8 @@
   "M4",
   "M5a",
   "M5a2",
-  "M13"
+  "M13",
+  "APPU-B2"
  ],
  "indexParts": [
   "ap:look",
@@ -126,7 +127,8 @@
   "ap:fxdef",
   "gt:voice",
   "gt:resume",
-  "wall:knowledge"
+  "wall:knowledge",
+  "ap:arcomp"
  ],
  "tabs": [
   {
@@ -4238,7 +4240,7 @@
          "lab": [
           "ap:arcomp"
          ],
-         "block": "M2"
+         "block": "APPU-B2"
         },
         {
          "id": "ap:bar",
@@ -4345,6 +4347,22 @@
          "to": "global.orientation-lod-zoom-displacement",
          "shows": "zoom_settings.show_ui_buttons",
          "note": "The Lab keeps it in D.app.main; Unity stores it per wall (zoom_settings.show_ui_buttons)."
+        },
+        {
+         "id": "app.screens.main-ar-screen.top-buttons",
+         "name": "Top buttons",
+         "kind": "itemList",
+         "status": "decided",
+         "data": "D.app.main.top.items",
+         "part": "ap:main",
+         "registry": "actions (ACTION registry)",
+         "scope": "app",
+         "max": 3,
+         "help": "The round buttons after the search field, left to right: each an action from the registry, its icon and words, On/Off. An action already on the action bar shows there only.",
+         "block": "M2",
+         "cell": "none",
+         "default": null,
+         "note": "Default items: settings, arstatus."
         },
         {
          "id": "app.screens.main-ar-screen.action-bar",
@@ -4502,7 +4520,7 @@
          "status": "decided",
          "part": "ap:arcomp",
          "help": "Where the Mini (the card minimised, or on the wall) stands: Replaces the bar (the default: the action bar and its AI button give it their place; the guide capsule sits in the Mini) · Above the bar (the bar stays; the capsule sits in the AI button, -10 s and the caption in the Mini). On the wall it always takes the bar's place; the top row stays in every state.",
-         "block": "M2",
+         "block": "APPU-B2",
          "data": "D.app.main.miniPlayer",
          "options": [
           {
@@ -4515,7 +4533,8 @@
           }
          ],
          "cell": "none",
-         "default": "bar"
+         "default": "bar",
+         "field": "app.screens:main.miniPlayer"
         },
         {
          "id": "app.screens.main-ar-screen.the-guide-capsule",
@@ -4599,7 +4618,7 @@
          "status": "decided",
          "part": "ap:arcomp",
          "help": "Where the guide panel opens, the same place whoever opens it (the AI button or Azu), growing out of the one tapped: Sheet above the bar (the default, full width) · Centred card. What stands under it hides.",
-         "block": "M2",
+         "block": "APPU-B2",
          "data": "D.app.main.guidePanel.place",
          "options": [
           {
@@ -4612,7 +4631,8 @@
           }
          ],
          "cell": "none",
-         "default": "sheet"
+         "default": "sheet",
+         "field": "app.screens:main.guidePanel.place"
         },
         {
          "id": "app.screens.main-ar-screen.guide-panel-height",
@@ -4621,7 +4641,7 @@
          "status": "decided",
          "part": "ap:arcomp",
          "help": "The panel's height as a share of the screen (46 % by default, the token --ts-guide-panel-h), never past the top row; its rows scroll inside it.",
-         "block": "M2",
+         "block": "APPU-B2",
          "data": "D.app.main.guidePanel.h",
          "range": {
           "min": 30,
@@ -4630,7 +4650,8 @@
           "unit": "%"
          },
          "cell": "none",
-         "default": 46
+         "default": 46,
+         "field": "app.screens:main.guidePanel.h"
         }
        ]
       },
@@ -17128,12 +17149,12 @@
  "counts": {
   "tabs": 10,
   "nodes": 103,
-  "rows": 790,
+  "rows": 791,
   "rowsAddedFromLog": 96,
-  "decided": 686,
+  "decided": 687,
   "unityOnly": 38,
   "later": 66,
-  "itemLists": 16,
+  "itemLists": 17,
   "shown": {
    "built": 24,
    "built (part)": 24,

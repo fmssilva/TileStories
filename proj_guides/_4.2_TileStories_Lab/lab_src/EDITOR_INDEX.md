@@ -107,7 +107,7 @@ No tag means every depth and every audience.
 
 ## 4 · The tree
 
-Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 103 nodes, 790 rows (686 decided, 38 Unity-only, 66 later; 16 item lists). Nodes shown: 24 built, 24 built (part), 46 planned, 6 later, 3 LAB.
+Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 103 nodes, 791 rows (687 decided, 38 Unity-only, 66 later; 17 item lists). Nodes shown: 24 built, 24 built (part), 46 planned, 6 later, 3 LAB.
 Status: **decided** = settled in the Lab (data shape, rows, flow, look, Unity path): build it as written; **Unity-only** = Unity holds it already or builds it its own way (no Lab design: drawn locked or absent in the Lab); **later** = Unity backlog: not designed in the Lab; its block says when. A row's **Part** is the id of the hand-written part that draws it (§5.8).
 Shown: **built** = every part is drawn in Unity (a drawer, or a live row of the index); built (part): some are; **planned** = decided, waits for its milestone; **later** = designed in the Lab round before its milestone; **LAB** = only the Lab draws it; **generated** = a node's and a tab's `shown` is written by render_index.py from the C# sources (the [EditorPart] and [EditorRow] ids, the rows with a `field`), never typed; --check fails on a stale value; EditorShownRule is its twin in C#. The Editor dims every part without a registered drawer and shows its milestone as a chip; EditorPartRegistry fails a part whose block is in BuiltBlocks without a drawer.
 Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2's step 0, the design system; M2a · M2b · M2c = M2's three rounds); LAB = never built; none = no Unity part. A node or tab over several milestones lists them ("M1 · M12"); its parts and rows carry their own.
@@ -597,7 +597,7 @@ Each material is defined once (its tokens per style and mode, its class); a styl
 
 Each screen's options sit inside the element they configure. On tap also defines its looks [D].
 
-- **Scope:** App · **Owner:** Screens and the phone · **Status:** decided · **Block:** M2.0 · **Shown:** built (part) 7 of 22
+- **Scope:** App · **Owner:** Screens and the phone · **Status:** decided · **Block:** M2.0 · **Shown:** built (part) 8 of 22
 - **Unity:** Runtime/UI/Screen (UI Toolkit screens)
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
 - **Never owns:** the first run's options (→ 1.1, 8.2, 8.1); the mascot's look and tips (→ 7.1, 7.4); tag looks (→ 2.3); the finding parts (→ 1.3.7); the Mini player itself (→ 4.1); the medals (→ 6.2); what an entry opens (→ Experiences, Places)
@@ -692,9 +692,9 @@ One registry: a domain registers its actions; every item list picks from it by s
 
 *the wall in the camera: the composer (the Mini, the AI button, Azu, the guide panel), the action bar, pointers, the hint, the strip, the zoom*
 
-- **Scope:** App · **Owner:** Screens and the phone · **Status:** decided · **Block:** M2 · **Shown:** built (part) 1 of 3
+- **Scope:** App · **Owner:** Screens and the phone · **Status:** decided · **Block:** M2 · **Shown:** built (part) 2 of 3
 - **Data:** `D.app.main`, `D.app.pointing`
-- **Parts, in order:** `ap:main` Main AR screen · `ap:arcomp` Composer (M2) · `ap:bar` The action bar
+- **Parts, in order:** `ap:main` Main AR screen · `ap:arcomp` Composer (APPU-B2) · `ap:bar` The action bar
 - **Unity:** Runtime/UI/Screen (UI Toolkit screens)
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
 
@@ -705,6 +705,7 @@ One registry: a domain registers its actions; every item list picks from it by s
 | A phone without AR | decided | `D.app.main.noAR` | `ap:main` | A phone that cannot run AR (or a visitor who prefers not to) opens on The flat wall (the wall's flat copy, moved by a finger, every marker, card, tour and story as offline; a small mark says so) or Explore (the list, as with no camera). *field app.screens:main.noAR; options The flat wall · Explore; default "flat".* |
 | Without the camera | decided | `D.app.main.noCam` | `ap:main` | The camera not on (Continue without camera on its panel, or the phone's request refused): The flat wall (the default: the wall's photo with every marker, card, tour and story, and a quiet mark Turn on the camera that opens the camera's panel again) or Explore (the list is home, its first row Turn on the camera). Round L3g. *field app.screens:main.noCam; options The flat wall · Explore; default "flat".* |
 | Zoom buttons → global.orientation-lod-zoom-displacement | decided |  | `ap:main` | Reference: whether the zoom buttons show is the wall's (2.5 › Zoom). *Note: The Lab keeps it in D.app.main; Unity stores it per wall (zoom_settings.show_ui_buttons).* |
+| Top buttons (item list) | decided | `D.app.main.top.items` | `ap:main` | The round buttons after the search field, left to right: each an action from the registry, its icon and words, On/Off. An action already on the action bar shows there only. *Item list: actions (ACTION registry), scope app, at most 3.* *default null.* *Note: Default items: settings, arstatus.* |
 | Action bar › Buttons (item list) | decided | `D.app.main.buttons.items` | `ap:main` | The bar's buttons, left to right: each an action from the registry, its icon and words, On/Off (it replaces the five Button n picks). *Item list: actions (ACTION registry), scope app, at most 5.* *default null.* *Note: Default items: explore, menu, you.* |
 | **Action bar › Fill · Labels · Shape** | decided |  | `ap:bar` | The bar's per-use props of the Navigation bar (1.2.4): fill, labels, shape. |
 | › Fill | decided | `D.app.main.bar.fill` | `ap:bar` | The bar's background: blurred glass or the panel's colour. *cell theme-mode; options Glass · Solid; default "glass".* |
@@ -714,13 +715,13 @@ One registry: a domain registers its actions; every item list picks from it by s
 | The finding parts → app.screens.find | decided |  | `ap:main` | One reference row: each finding part's switch, place and words are 1.3.7 Find's. |
 | Where am I · the wall strip | decided | `D.app.main` | `ap:main` | The mini-map and the route's wall strip are one element: folded to a bar, open on a tap. |
 | The wall's welcome → exp.routes | decided |  | `ap:main` | Reference: the wall's welcome (On · Off, the wake, Play, Watch the wall, its words) is the routes' (6.1); this screen only shows it. *Note: Lab: D.app.welcome, drawn in ap:main; its key moves with its block (M10, owner routes).* |
-| Mini position | decided | `D.app.main.miniPlayer` | `ap:arcomp` | Where the Mini (the card minimised, or on the wall) stands: Replaces the bar (the default: the action bar and its AI button give it their place; the guide capsule sits in the Mini) · Above the bar (the bar stays; the capsule sits in the AI button, -10 s and the caption in the Mini). On the wall it always takes the bar's place; the top row stays in every state. *options Replaces the bar · Above the bar; default "bar".* |
+| Mini position | decided | `D.app.main.miniPlayer` | `ap:arcomp` | Where the Mini (the card minimised, or on the wall) stands: Replaces the bar (the default: the action bar and its AI button give it their place; the guide capsule sits in the Mini) · Above the bar (the bar stays; the capsule sits in the AI button, -10 s and the caption in the Mini). On the wall it always takes the bar's place; the top row stays in every state. *field app.screens:main.miniPlayer; options Replaces the bar · Above the bar; default "bar".* |
 | The guide capsule (read only) | decided |  | `ap:arcomp` | Passive: one component (Azu's face, the tour's progress as a ring, the voice wave; a tap pauses or resumes, -10 s beside it), in the Mini or in the AI button as the Mini position says. Unity: GuideCapsuleView. |
 | Azu starts | decided | `D.app.main.azuStart` | `ap:arcomp` | Where Azu stands when a visitor first meets the wall: Floating, bottom left (the default) · In the AI button. The visitor's own place wins (a drag, Settings › The guide › Azu's place). *options Floating, bottom left · In the AI button; default "float".* |
 | The visitor may move Azu | decided | `D.guide.azuDrag` | `ap:arcomp` | On: a drag moves Azu to either edge and he stays there; carried over the AI button, a "drop here" halo rings it and let go there he jumps in. Off: he stays where the author put him. *options On · Off; default true.* |
 | AI button side | decided | `D.guide.gbSide` | `ap:arcomp` | Where the AI button stands when the bar does not hold it (on the card, during a tour at Compact): bottom left (the default) or bottom right; Azu beside it, on the inside. *options Left · Right; default "left".* |
-| Guide panel | decided | `D.app.main.guidePanel.place` | `ap:arcomp` | Where the guide panel opens, the same place whoever opens it (the AI button or Azu), growing out of the one tapped: Sheet above the bar (the default, full width) · Centred card. What stands under it hides. *options Sheet above the bar · Centred card; default "sheet".* |
-| Guide panel height | decided | `D.app.main.guidePanel.h` | `ap:arcomp` | The panel's height as a share of the screen (46 % by default, the token --ts-guide-panel-h), never past the top row; its rows scroll inside it. *range 30-60 %; default 46.* |
+| Guide panel | decided | `D.app.main.guidePanel.place` | `ap:arcomp` | Where the guide panel opens, the same place whoever opens it (the AI button or Azu), growing out of the one tapped: Sheet above the bar (the default, full width) · Centred card. What stands under it hides. *field app.screens:main.guidePanel.place; options Sheet above the bar · Centred card; default "sheet".* |
+| Guide panel height | decided | `D.app.main.guidePanel.h` | `ap:arcomp` | The panel's height as a share of the screen (46 % by default, the token --ts-guide-panel-h), never past the top row; its rows scroll inside it. *field app.screens:main.guidePanel.h; range 30-60 %; default 46.* |
 
 ##### 1.3.6 · Explore and Today's city [D]
 

@@ -70,6 +70,8 @@ namespace TileStories.AppShell
         // A first run (the pages follow Start)
         public static bool StartFirst => _state != null && _state.StartFirst;
 
+        public static bool WallHome => _state == null || _config == null || AppFlowRule.CameraOn(_state, _config);
+
         // Arm the launch for this run of the app and hook the scene's load (AppBoot, before the first scene)
         public static void Boot()
         {

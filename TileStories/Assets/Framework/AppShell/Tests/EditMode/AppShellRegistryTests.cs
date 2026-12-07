@@ -169,6 +169,30 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(ActionBarRule.GuideInBar(new[] { "menu" }, true), "the ✦ stands in a bar that shows");
         }
 
+        [Test]
+        public void ActionBar_OnTheWallsHomeOnly_TheTopHidesUnderATap_TheMiniTakesTheBarsPlace()
+        {
+            var overlays = new OverlayRegistry();
+            AppShellRegistrations.Register(overlays);
+            RouterState S(string view, string stop, params string[] open) => new RouterState { View = view, Stop = stop, Overlays = open.ToList() };
+            Assert.IsTrue(ActionBarRule.BarShows(S(RouterRule.Main, RouterRule.Closed), true, false, overlays), "the wall's home");
+            Assert.IsTrue(ActionBarRule.BarShows(S(RouterRule.Main, RouterRule.Peek), true, true, overlays), "a peek while the tour plays: the Mini's stop");
+            Assert.IsFalse(ActionBarRule.BarShows(S(RouterRule.Main, RouterRule.Closed), true, true, overlays), "the tour plays: no bar");
+            Assert.IsFalse(ActionBarRule.BarShows(S(RouterRule.Main, RouterRule.Closed), false, false, overlays), "the camera off: no bar");
+            Assert.IsFalse(ActionBarRule.BarShows(S(RouterRule.Explore, RouterRule.Closed), true, false, overlays), "another screen");
+            Assert.IsFalse(ActionBarRule.BarShows(S(RouterRule.Main, RouterRule.Half), true, false, overlays), "a card half open");
+            Assert.IsFalse(ActionBarRule.BarShows(S(RouterRule.Main, RouterRule.Closed, "settings"), true, false, overlays), "Settings covers the chrome");
+            Assert.IsTrue(ActionBarRule.BarShows(S(RouterRule.Main, RouterRule.Closed, AppShellActions.Menu), true, false, overlays), "the guide's panel keeps the bar");
+            Assert.IsTrue(ActionBarRule.TopShows(S(RouterRule.Main, RouterRule.Closed), true, false, false, overlays));
+            Assert.IsFalse(ActionBarRule.TopShows(S(RouterRule.Main, RouterRule.Closed), true, false, true, overlays), "a tap's panel covers the top line");
+            Assert.IsFalse(ActionBarRule.TopShows(S(RouterRule.Main, RouterRule.Closed, "settings"), true, false, false, overlays), "Settings covers the top line");
+            Assert.IsTrue(ActionBarRule.MiniReplacesBar(RouterRule.Peek, false, ActionBarRule.MiniInBar), "the Mini in the bar's place");
+            Assert.IsFalse(ActionBarRule.MiniReplacesBar(RouterRule.Peek, false, ActionBarRule.MiniAbove), "above the bar: the bar stays");
+            Assert.IsTrue(ActionBarRule.MiniReplacesBar(RouterRule.Closed, true, ActionBarRule.MiniAbove), "a card on the wall always takes the bar's place");
+            Assert.IsFalse(ActionBarRule.MiniReplacesBar(RouterRule.Closed, false, ActionBarRule.MiniInBar), "no Mini: the bar");
+            Assert.AreEqual(ActionBarRule.MiniInBar, new MainScreenSettings().miniPlayer, "the Lab's default: in the bar");
+        }
+
         private static ActionScope Scope(string s) => s == "place" ? ActionScope.Place : s == "guide" ? ActionScope.Guide : ActionScope.App;
 
         [Test]

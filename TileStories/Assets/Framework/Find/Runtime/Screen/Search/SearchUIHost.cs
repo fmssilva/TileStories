@@ -40,6 +40,7 @@ namespace TileStories.Find
         public SearchPanels Panels { get; private set; }
         public bool MinimapToggledOpen { get; private set; }
         public VoiceSearchController Voice { get; private set; }
+        public VisualElement TopTrailing { get; private set; }
 
         // The UI's root element (null before it is built), for tests and screenshots
         public VisualElement Root => _root;
@@ -85,6 +86,7 @@ namespace TileStories.Find
             _root?.RemoveFromHierarchy();
             _root = null;
             _top = null;
+            TopTrailing = null;
             SearchBar = null;
         }
 
@@ -101,8 +103,14 @@ namespace TileStories.Find
             if (wallSession == null) return;
             BuildOnce();
             var settings = wallSession.SelectFilterSearch ?? new SelectFilterSearchSettings();
-            _root.style.display = settings.enabled ? DisplayStyle.Flex : DisplayStyle.None;
-            if (!settings.enabled) return;
+            SearchBar.Root.style.display = settings.enabled ? DisplayStyle.Flex : DisplayStyle.None;
+            if (!settings.enabled)
+            {
+                Tray.SetOpen(false);
+                List.SetShown(false);
+                Minimap.SetShown(false);
+                return;
+            }
 
             var config = FindHost.Of(wallSession).SearchConfig;
             Tray.Rebuild(FilterTrayView.BuildOptions(config, settings.filter));
@@ -147,7 +155,13 @@ namespace TileStories.Find
             _root.Add(bottom);
             _root.Add(top);
 
-            SearchBar = new SearchOverlayView(top);
+            var row = new VisualElement { name = "search-row", pickingMode = PickingMode.Ignore };
+            row.AddToClassList("search-row");
+            top.Add(row);
+            SearchBar = new SearchOverlayView(row);
+            TopTrailing = new VisualElement { name = "search-trailing", pickingMode = PickingMode.Ignore };
+            TopTrailing.AddToClassList("search-trailing");
+            row.Add(TopTrailing);
             ViewModes = new ViewModeControl(top);
             Tray = new FilterTrayView(top);
             List = new ResultsListView(bottom);
@@ -155,7 +169,6 @@ namespace TileStories.Find
             SearchBar.QueryChanged += q => { Query = q; Refresh(); };
             SearchBar.Submitted += q => { _recent?.Add(q); LogTextSearch(q); };
             SearchBar.FiltersPressed += () => Tray.SetOpen(!Tray.IsOpen);
-            SearchBar.MapPressed += () => { MinimapToggledOpen = !MinimapToggledOpen; ApplyPanels(); };
             SearchBar.MicPressed += () => Voice?.StartVoiceSearch();
             Tray.Changed += () => { AppMetrics.Log("search", "use", "filter"); Refresh(); };
             ViewModes.Changed += _ => ApplyPanels();
@@ -168,6 +181,13 @@ namespace TileStories.Find
         private void OnWordsChanged()
         {
             if (wallSession != null && FindHost.Of(wallSession).SearchIndex != null) Refresh();
+        }
+
+
+        public void ToggleMinimap()
+        {
+            MinimapToggledOpen = !MinimapToggledOpen;
+            ApplyPanels();
         }
 
         // Recompute the one result set and push it to every surface
@@ -218,7 +238,6 @@ namespace TileStories.Find
             ViewModes.SetShown(Panels.ViewModes);
             List.SetShown(Panels.List);
             Minimap.SetShown(Panels.Minimap);
-            SearchBar.SetMapButton(Panels.MinimapButton, Panels.Minimap);
         }
 
         private void OnSelectionChanged(string poiId)

@@ -1,0 +1,130 @@
+// The main AR screen's chrome on the real LivingRoom scene, through real taps.
+using System.Collections;
+using System.Linq;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.TestTools;
+using UnityEngine.UIElements;
+using TileStories.AppShell;
+using TileStories.Data;
+using TileStories.DevTools;
+using TileStories.Guide;
+using TileStories.Services;
+using TileStories.Wall;
+
+namespace TileStories.Tests
+{
+    [Category("AppShell")]
+    public class MainScreenSceneTests : SearchSceneFixture
+    {
+        private static MainScreenHost Main => MainScreenHost.Current;
+        private static AppRouter Router => AppScreens.Router;
+
+        [UnityTearDown]
+        public IEnumerator BackOnTheWall()
+        {
+            GuideTourHost.Of(Session).Runner?.Stop();
+            EffectDirector.Of(Session).Use(new WallLifeDocument());
+            foreach (var o in Router.State.Overlays.ToList()) Router.Close(o);
+            if (Router.View != RouterRule.Main) Router.Go(RouterRule.Main, RouterRule.Closed, true);
+            yield return Frames();
+        }
+
+        private static IEnumerator Frames(int n = 3)
+        {
+            for (int i = 0; i < n; i++) yield return null;
+        }
+
+        private static IEnumerator Tap(VisualElement e)
+        {
+            Assert.IsNotNull(e);
+            Assert.Greater(e.worldBound.height, 0f, e.name + ": on the screen");
+            yield return CardTestInput.Tap(e.panel, e.worldBound.center);
+            yield return Frames();
+        }
+
+        private static Button BarButton(string key)
+        {
+            int i = Main.Bar.Items.ToList().FindIndex(it => it.Button.tooltip == AppWords.Get(Word(key)));
+            Assert.GreaterOrEqual(i, 0, key + " stands in the bar");
+            return Main.Bar.Items[i].Button;
+        }
+
+        private static string Word(string key) => AppActions.Current.Find(key).Word;
+
+        [UnityTest]
+        public IEnumerator TheBar_ExploreStarYou_TheStarChosen_EachTapDoesItsAction()
+        {
+            yield return Frames(6);
+            Assert.IsNotNull(Main, "the boot added the chrome");
+            Assert.IsTrue(Main.BarShown, "the wall's home shows the bar");
+            Assert.AreEqual(3, Main.Bar.Items.Count, "Explore, the star, You");
+            Assert.AreEqual(1, Main.Bar.ChosenIndex, "the star is the raised middle");
+            Assert.AreEqual("", Main.Bar.Items[1].Label.text, "the star has no words");
+
+            yield return Tap(BarButton(AppShellActions.Menu));
+            Assert.IsTrue(Router.IsOpen(AppShellActions.Menu) && Main.PanelShown, "the star opens the guide's panel");
+            Assert.IsTrue(Main.BarShown, "the bar stays under the panel");
+            yield return Tap(BarButton(AppShellActions.Menu));
+            Assert.IsFalse(Router.IsOpen(AppShellActions.Menu) || Main.PanelShown, "a second tap closes it");
+
+            yield return Tap(BarButton(AppShellActions.Explore));
+            Assert.AreEqual(RouterRule.Explore, Router.View, "Explore opens");
+            Assert.IsFalse(Main.BarShown, "no bar over Explore");
+            Router.Back();
+            yield return Frames();
+            Assert.AreEqual(RouterRule.Main, Router.View);
+            Assert.IsTrue(Main.BarShown, "Back: the bar again");
+
+            yield return Tap(BarButton(AppShellActions.You));
+            Assert.AreEqual(RouterRule.You, Router.View, "You opens");
+            Router.Back();
+            yield return Frames();
+            Assert.AreEqual(RouterRule.Main, Router.View);
+        }
+
+        [UnityTest]
+        public IEnumerator TheTopLine_TheGearOpensSettings_TheChromeAndTopHide_TheFieldsFiltersTool()
+        {
+            yield return Frames(6);
+            CollectionAssert.AreEqual(new[] { "main-top-settings" }, Main.TopButtons.Select(b => b.name), "the gear; the AR button waits for its action");
+            Assert.AreSame(Host.TopTrailing, Main.TopButtons[0].parent, "beside the search field");
+            Assert.IsTrue(Host.TopShown);
+
+            yield return Tap(Host.SearchBar.FiltersButton);
+            Assert.IsTrue(Host.Tray.IsOpen, "the filters tool opens the tray");
+            Host.Tray.SetOpen(false);
+            Host.SearchBar.SetFilterCount(2);
+            Assert.IsTrue(Host.SearchBar.FiltersOn, "the tool is on while a filter is");
+            Host.SearchBar.SetFilterCount(0);
+            Assert.IsFalse(Host.SearchBar.FiltersOn);
+            yield return Frames();
+
+            yield return Tap(Main.TopButtons[0]);
+            Assert.IsTrue(Router.IsOpen(AppShellActions.Settings), "the gear opens Settings");
+            Assert.IsFalse(Main.BarShown, "Settings covers the bar");
+            Assert.IsFalse(Host.TopShown, "and the top line");
+            Router.Close(AppShellActions.Settings);
+            yield return Frames();
+            Assert.IsTrue(Main.BarShown && Host.TopShown, "closed: both again");
+        }
+
+        [UnityTest]
+        public IEnumerator ThePanelsRow_StartsTheTour_ClosesThePanel_TheBarStepsAside()
+        {
+            for (int i = 0; i < 120 && Session.Config == null; i++) yield return null;
+            var tour = GuideTourHost.Of(Session);
+            tour.UseOutput(new ManualAudioOutput());
+            tour.Voice.Secrets = () => new MemorySecretStore();
+            yield return Frames(3);
+            Router.Open(AppShellActions.Menu);
+            yield return Frames();
+            var row = Main.Panel.Q<TsListRow>("main-panel-tour");
+            Assert.IsNotNull(row, "the panel lists the guide's actions");
+            yield return Tap(row);
+            Assert.IsFalse(Router.IsOpen(AppShellActions.Menu), "the row closes the panel");
+            Assert.IsTrue(tour.Runner?.Playing == true, "the tour plays");
+            Assert.IsFalse(Main.BarShown, "no bar while the tour plays");
+        }
+    }
+}

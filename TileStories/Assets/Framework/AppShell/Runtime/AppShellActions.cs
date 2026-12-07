@@ -4,13 +4,14 @@ using TileStories.Services;
 
 namespace TileStories.AppShell
 {
-    // The app's own actions: Light or dark, the language, the text size (Choose's quick icons; the action bar's later).
+    // The app's own actions: Light or dark, the language, the text size, Explore, You, Settings, the guide's panel.
     // The Lab's screen/choose.js actionDef("mode" | "language" | "text_size"): each one tap (the other mode, the next language, the next
     // text size), written as the visitor's pick (ProfileService.Set, the settings source: the effect shows at once); its words the state
     // now (Light or Dark, the language's code, the text size). The language is offered only with two or more languages.
     public static class AppShellActions
     {
         public const string Mode = "mode", Language = "language", TextSize = "text_size";
+        public const string Explore = "explore", You = "you", Settings = "settings", Menu = "menu";
         // The text sizes a tap steps through (the profile's text: the phone's own, then S to XL)
         public static readonly IReadOnlyList<string> Texts = new[] { VisitorProfile.Phone, "s", TextStepRule.Medium, "l", "xl" };
 
@@ -22,6 +23,26 @@ namespace TileStories.AppShell
                 offers: _ => Codes().Count > 1, label: _ => AppWords.Language.ToUpperInvariant(), scopes: new[] { ActionScope.App }));
             registry.Register(new ActionDef(TextSize, "The text size (one tap: the next)", "lines", "settings_text", _ => Run(ProfileService.Text, NextText()),
                 label: _ => AppWords.Get("text_" + TextLabel(TextNow())), scopes: new[] { ActionScope.App }));
+            registry.Register(new ActionDef(Explore, "Open Explore", "list", "explore_open", _ => Go(RouterRule.Explore), scopes: new[] { ActionScope.App }));
+            registry.Register(new ActionDef(You, "Open You", "user", "main_bar_you", _ => Go(RouterRule.You), scopes: new[] { ActionScope.App }));
+            registry.Register(new ActionDef(Settings, "Open Settings", "gear", "main_bar_settings", _ => Toggle(Settings), scopes: new[] { ActionScope.App }));
+            registry.Register(new ActionDef(Menu, "The guide's panel (open or close)", "sparkles", "main_bar_guide", _ => Toggle(Menu), scopes: new[] { ActionScope.App }));
+        }
+
+        private static bool Go(string screen)
+        {
+            if (AppScreens.Router == null) return false;
+            AppScreens.Router.Go(screen);
+            return true;
+        }
+
+        private static bool Toggle(string overlay)
+        {
+            var router = AppScreens.Router;
+            if (router == null) return false;
+            if (router.IsOpen(overlay)) router.Close(overlay);
+            else router.Open(overlay);
+            return true;
         }
 
         private static bool Run(string field, string value)

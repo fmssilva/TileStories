@@ -147,7 +147,7 @@ namespace TileStories.Tests
             yield return null;
             CollectionAssert.AreEquivalent(Military, Host.State.Ids, "a category chip alone");
             CollectionAssert.AreEquivalent(Military, MarkersAt(1f));
-            StringAssert.Contains("(1)", Host.Root.Q<Button>("search-filters").text, "the Filters button counts active filters");
+            Assert.IsTrue(Host.SearchBar.FiltersOn && Host.SearchBar.FilterCount == 1, "the Filters tool is on while a filter is");
 
             Press(Host.Tray.Root.Q<Toggle>("facet-Badge-intact"));        // military AND intact: none of them
             yield return null;
@@ -282,13 +282,13 @@ namespace TileStories.Tests
             Host.SetQuery("");
             yield return ApplySearch(s => s.minimap.visibility = "always");
             Assert.IsTrue(Host.Minimap.IsShown, "Visibility Always: the map shows with no search");
-            Assert.IsFalse(Host.SearchBar.MapButtonShown, "no Map button");
+            Assert.IsFalse(Host.Panels.MinimapButton, "the map action is not offered");
             yield return ApplySearch(s => s.minimap.visibility = "toggle");
             Assert.IsFalse(Host.Minimap.IsShown);
-            Press(Host.Root.Q<Button>("search-map"));
-            Assert.IsTrue(Host.Minimap.IsShown, "the Map button opens it");
+            Host.ToggleMinimap();
+            Assert.IsTrue(Host.Minimap.IsShown, "the map action opens it");
             yield return ApplySearch(s => s.minimap.enabled = false);
-            Assert.IsFalse(Host.Minimap.IsShown || Host.SearchBar.MapButtonShown, "Enable Minimap off");
+            Assert.IsFalse(Host.Minimap.IsShown || Host.Panels.MinimapButton, "Enable Minimap off");
             Assert.IsFalse(Host.ViewModes.MapOffered, "no Map view without a minimap");
 
             yield return ApplySearch(s => s.selection.highlight_enabled = false);
@@ -297,10 +297,10 @@ namespace TileStories.Tests
             SelectionEventBus.Clear();
 
             yield return ApplySearch(s => s.enabled = false);
-            Assert.IsFalse(Shown(Host.Root), "Enable Select & Search off: no search UI");
+            Assert.IsFalse(Shown(Host.SearchBar.Root), "Enable Select & Search off: no search field");
             Assert.IsNull(Session.SelectionHighlight, "and no selection responders");
             yield return ApplySearch(s => s.enabled = true);
-            Assert.IsTrue(Shown(Host.Root));
+            Assert.IsTrue(Shown(Host.SearchBar.Root));
             Assert.IsNotNull(Session.SelectionHighlight, "switched back on live");
         }
 
@@ -310,7 +310,7 @@ namespace TileStories.Tests
             var layout = MinimapLayout.Compute(Session.SpawnedMarkers.Select(m => m.UndisplacedWorldPosition).ToList(),
                 ConfigCopy().select_filter_search.minimap);
             Assert.IsTrue(layout.Floor, "Projection Auto: the wall's POIs spread over a room, so the floor plan");
-            Press(Host.Root.Q<Button>("search-map"));
+            Host.ToggleMinimap();
             yield return null;
             Host.Minimap.TapAt(Host.Minimap.Positions["camera"]);
             Assert.AreEqual("camera", SelectionEventBus.CurrentPoiId, "a dot tap selects its POI like a marker tap");
@@ -402,7 +402,7 @@ namespace TileStories.Tests
 
             var controls = new List<VisualElement>
             {
-                Host.Root.Q<Button>("search-filters"), Host.Root.Q<Button>("search-map"),
+                Host.Root.Q<Button>("search-filters"),
                 Host.ViewModes.Root.Q<Button>("view-mode-List"), Host.Tray.Root.Q<Toggle>("facet-Category-military"),
                 Host.Root.Q("result-row-" + Host.List.Rows[0].PoiId),
             };

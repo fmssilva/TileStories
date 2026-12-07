@@ -146,5 +146,19 @@ namespace TileStories.AppShell
 
         public static bool GuideInBar(IReadOnlyList<string> shownKeys, bool chromeShows) =>
             chromeShows && Shows(shownKeys?.Count ?? 0) && shownKeys.Contains(GuideKey);
+
+        public const string MiniInBar = "bar", MiniAbove = "above";
+
+        public static bool BarShows(RouterState s, bool cameraOn, bool tourOn, OverlayRegistry overlays) =>
+            s.View == RouterRule.Main && (s.Stop == RouterRule.Closed || s.Stop == RouterRule.Peek) && cameraOn && (!tourOn || s.Stop == RouterRule.Peek)
+            && !s.Overlays.Any(o => overlays?.Find(o)?.HidesChrome == true);
+
+        public static bool TopShows(RouterState s, bool cameraOn, bool tourOn, bool tapOpen, OverlayRegistry overlays) =>
+            BarShows(s, cameraOn, tourOn, overlays) && !tapOpen;
+
+        public static bool MiniShows(string stop, bool cardOnWall) => stop == RouterRule.Peek || cardOnWall;
+
+        public static bool MiniReplacesBar(string stop, bool cardOnWall, string miniPlace) =>
+            MiniShows(stop, cardOnWall) && (cardOnWall || miniPlace != MiniAbove);
     }
 }

@@ -36,6 +36,7 @@ namespace TileStories.AppShell
             study.AddComponent<AppNetworkHost>();
             study.AddComponent<AppDeviceHost>();
             study.AddComponent<AppNoticesHost>();
+            study.AddComponent<MainScreenHost>();
             AppDiagnosticsBoot.Start(AppMetrics.Session);
         }
     }

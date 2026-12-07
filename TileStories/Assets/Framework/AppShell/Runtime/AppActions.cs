@@ -1,4 +1,6 @@
 using TileStories.Card;
+using TileStories.Find;
+using TileStories.Guide;
 using TileStories.Services;
 
 namespace TileStories.AppShell
@@ -22,6 +24,8 @@ namespace TileStories.AppShell
             var registry = new ActionRegistry();
             CardActions.Register(registry);
             AppShellActions.Register(registry);
+            FindActions.Register(registry);
+            GuideActions.Register(registry);
             return registry;
         }
 

@@ -787,3 +787,4 @@ TileStories/Assets/Framework/Guide/Runtime/Rules	pure rules: Guide (Rules/<Featu
 TileStories/Assets/Framework/Services/Editor/Secrets	the Editor's local keys file reader (Play Mode only, never in a build)
 TileStories/Assets/Framework/Guide/Runtime/Tour	the tour: its runner and its host on the session, the caption in Screen/
 TileStories/Assets/Framework/Guide/Runtime/Voice	the guide's one voice: the service, its player, the live voice, the packs, the spoken lines
+TileStories/Assets/Framework/AppShell/Runtime/Main	the main AR screen chrome: top buttons, action bar, the Mini place, the guide panel

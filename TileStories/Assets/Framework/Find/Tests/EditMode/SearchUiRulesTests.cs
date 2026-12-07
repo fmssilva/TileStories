@@ -433,7 +433,7 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(bar.IsDelayed);
             Assert.IsTrue(bar.MicShown);
             bar.SetFilterCount(2);
-            Assert.AreEqual("Filters (2)", bar.FiltersText);
+            Assert.IsTrue(bar.FiltersOn && bar.FilterCount == 2, "the Filters tool is on while filters are");
 
             string query = null;
             bar.QueryChanged += q => query = q;

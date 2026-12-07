@@ -1,0 +1,25 @@
+/* The main AR screen's chrome: the guide's panel over the action bar. Tokens only. */
+.main-chrome {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+.main-chrome__panel {
+    align-self: center;
+    width: 94%;
+    max-width: var(--ts-fmt-bar-max);
+    margin-bottom: var(--ts-space-2);
+    padding: var(--ts-space-3);
+    overflow: hidden;
+}
+.main-chrome__foot {
+    align-self: center;
+    width: 100%;
+    max-width: var(--ts-fmt-bar-max);
+    flex-direction: column;
+    align-items: stretch;
+}
