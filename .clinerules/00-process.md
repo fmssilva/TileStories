@@ -48,7 +48,9 @@ Shared (both roles) unless tagged [A] / [W]. Role procedures: the packets. Rule 
 
 ## 6. Domain lifecycle (the one home)
 - **Steps:** Lab Stage 0 mockup (phone portrait) → the developer validates the decision page → Lab build to the fidelity table (Refresh §10.2) → Unity (every option, engine) → close-out.
-- **Every step:** base inventory (code, Editor rows, data, pages) → decision IDs ticked → duplicates → the four dimensions (design · Editor · code · data) → plan to the Architect → go.
+- **Priority:** quality first, then good order, then efficiency (few tokens). Times in plans are estimates, never targets: never cut quality to meet a time.
+- **Order:** the host before its content. A Unity block starts only if what it stands on already exists in Unity; if it doesn't, building that is the block (e.g. world container before On tap / tablet).
+- **Every step:** base inventory (code, Editor rows, data, pages) → decision IDs ticked (earlier decisions read, never re-presented) → duplicates → the four dimensions (design · Editor: what goes to the App tab vs the client rows · code · data) → plan to the Architect → go.
 - **Decision doc:** one per domain, the same file improved and republished each round; v1.
 - **His page comments:** the Architect reads them once per round (`read_all_comments` always asks him; workers never call it) and pastes the threads newer than the timestamp into the brief → each becomes an ID line in the decisions file and a decision at the top of its page section → write `Comentários lidos até <UTC>` at the top of the decisions file; the next round reads only newer threads (Claude cannot resolve threads he didn't send to it; never delete).
 - **During the domain:** working docs = `design_review/decisions/<domain>.md` (IDs + [ ]) + the decision page. Open items → Refresh §10 [A] / the domain's `_todo.md`.
