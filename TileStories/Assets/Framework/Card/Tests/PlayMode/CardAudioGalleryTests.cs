@@ -422,7 +422,7 @@ namespace TileStories.Tests
         {
             AudioGuideBlockView view = null;
             yield return Show("audio_guide_player_short", v => view = v);
-            var mini = _harness.AudioCoordinator.Mini;
+            var mini = MiniProbe.Of(_harness);
             Assert.IsFalse(mini.IsShown, "a card is open: it holds its own player");
             yield return Tap(view.PlayButton);
             _harness.AdvanceAudio(2f);
@@ -435,7 +435,7 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle(0.15f);
             Assert.AreEqual(CardGalleryDefinitions.AudioTitle, mini.Title.text);
             Assert.AreEqual("0:02 / 0:12", mini.TimeText.text);
-            Assert.AreEqual(CardIcons.Shape.Pause, mini.PlayGlyph.Kind);
+            Assert.AreEqual("pause", mini.PlayIcon);
             Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(mini.PlayButton.worldBound.width, mini.PlayButton.worldBound.height), "its button is finger-sized");
             Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(mini.OpenButton.worldBound.width, mini.OpenButton.worldBound.height), "so is its title");
             Assert.GreaterOrEqual(CardTestInput.Contrast(mini.Title.resolvedStyle.color, CardTestInput.EffectiveBackground(mini.Title)), UIAccessibility.MinRatioNormalText);
@@ -447,7 +447,7 @@ namespace TileStories.Tests
             yield return Tap(mini.PlayButton);
             Assert.AreEqual(CardAudioState.Paused, Audio.State, "its button pauses");
             Assert.IsTrue(mini.IsShown, "a paused audio is still the mini-player's");
-            Assert.AreEqual(CardIcons.Shape.Play, mini.PlayGlyph.Kind);
+            Assert.AreEqual("play", mini.PlayIcon);
             yield return Tap(mini.PlayButton);
             Assert.AreEqual(CardAudioState.Playing, Audio.State, "and resumes");
 
@@ -465,22 +465,18 @@ namespace TileStories.Tests
         {
             AudioGuideBlockView view = null;
             yield return Show("audio_guide_player_short", v => view = v);
-            var mini = _harness.AudioCoordinator.Mini;
+            var mini = MiniProbe.Of(_harness);
             yield return Tap(view.PlayButton);
             _harness.AdvanceAudio(2f);
             yield return Tap(_harness.Sheet.CloseButton);
             Assert.IsTrue(mini.IsShown, "precondition: the mini-player took over");
             Assert.AreEqual(CardAudioState.Playing, Audio.State);
-            Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(mini.StopButton.worldBound.width, mini.StopButton.worldBound.height), "the stop button is finger-sized");
+            Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(mini.StopButton.worldBound.width, mini.StopButton.worldBound.height), "the stop button is finger-sized: " + mini.StopButton.worldBound + " shell " + mini.Root.worldBound + " display " + mini.Root.resolvedStyle.display + " parent " + mini.Root.parent?.name);
             Assert.AreEqual("Stop", mini.StopButton.tooltip);
-            Assert.AreNotEqual(mini.PlayButton.resolvedStyle.backgroundColor, mini.StopButton.resolvedStyle.backgroundColor,
-                "the stop button never reads as the same accent-filled control as play/pause");
-            var stopGlyph = mini.StopButton.Q<CardIcons.VectorGlyph>();
-            Assert.AreEqual(CardIcons.Shape.Stop, stopGlyph.Kind);
-            Assert.IsTrue(stopGlyph.Filled, "a solid square, not an outline");
-            Assert.Greater(stopGlyph.worldBound.width, 4f, "the glyph is laid out");
-            Assert.GreaterOrEqual(CardTestInput.Contrast(stopGlyph.resolvedStyle.color, CardTestInput.EffectiveBackground(stopGlyph)),
-                UIAccessibility.MinRatioLargeTextOrUIComponent, "the stop square stands out from the bar it sits on");
+            Assert.AreNotEqual(mini.PlayIcon, "stop", "the play control never turns into the stop control");
+            Assert.AreNotSame(mini.PlayButton, mini.StopButton, "play/pause and stop are two controls");
+            Assert.AreEqual(0f, mini.StopButton.resolvedStyle.backgroundColor.a, 0.01f, "the X is the kit's plain icon button: never an accent-filled control");
+            Assert.Greater(mini.Root.CloseButton.worldBound.width, 4f, "the X is laid out");
             yield return CardGalleryChecks.Render("Card_audio_miniplayer_before_stop");
 
             yield return Tap(mini.StopButton);
@@ -503,7 +499,7 @@ namespace TileStories.Tests
             yield return Tap(_harness.Sheet.CloseButton);
             Assert.AreEqual(CardAudioState.Idle, Audio.State, "the card closed: its audio stopped with it");
             Assert.IsFalse(Output.IsPlaying);
-            Assert.IsFalse(_harness.AudioCoordinator.Mini.IsShown, "nothing left for a mini-player to show");
+            Assert.IsFalse(MiniProbe.Of(_harness).IsShown, "nothing left for a mini-player to show");
             Assert.AreEqual(0, _harness.Media.HeldCount, "and every clip and caption file was given back");
         }
 

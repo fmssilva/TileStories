@@ -23,3 +23,7 @@
     flex-direction: column;
     align-items: stretch;
 }
+
+/* "Stop the visit?": a small sheet over the Mini, as high as its two buttons */
+.main-chrome__stop .ts-sheet.ts-sheet--half { height: auto; left: var(--ts-space-4); right: var(--ts-space-4); max-width: var(--ts-fmt-bar-max); align-self: center; }
+.main-chrome__stop .ts-btn { margin-top: var(--ts-space-2); }

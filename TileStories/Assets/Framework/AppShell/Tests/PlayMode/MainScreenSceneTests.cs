@@ -131,7 +131,7 @@ namespace TileStories.Tests
         private static IEnumerator Folded()
         {
             for (int i = 0; i < 120 && Main.ArPop.Open; i++) yield return null;
-            Assert.IsFalse(Main.ArPop.Open, "the pop went back into the button");
+            Assert.IsFalse(Main.ArPop.Open, "the pop went back into the button (state " + Main.ArPop.StateId + ", asked " + Main.ArPop.Asked + ", bar " + Main.BarShown + ", mini " + (Object.FindFirstObjectByType<TileStories.Card.PoiCardHost>()?.Mini?.Shown) + ")");
         }
 
         private static VisualElement PanelRow(string key) => Main.ArPop.View.Panel?.Q<TsListRow>("ar-row-" + key);

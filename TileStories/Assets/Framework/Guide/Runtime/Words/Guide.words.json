@@ -1694,8 +1694,8 @@
       "key": "guide_stop_ask",
       "owner": "s7tour",
       "where": "With Stop = Ask first: the question before stopping.",
-      "cells": [{"key": "en", "value": "Stop the tour?"}, {"key": "pt", "value": "Parar a visita?"}],
-      "lab": [{"key": "en", "value": "Stop the tour?"}, {"key": "pt", "value": "Parar a visita?"}]
+      "cells": [{"key": "en", "value": "Stop the visit?"}, {"key": "pt", "value": "Parar a visita?"}],
+      "lab": [{"key": "en", "value": "Stop the visit?"}, {"key": "pt", "value": "Parar a visita?"}]
     },
     {
       "key": "guide_stop_yes",
@@ -1708,8 +1708,8 @@
       "key": "guide_stop_no",
       "owner": "s7tour",
       "where": "Its button that goes on.",
-      "cells": [{"key": "en", "value": "Keep listening"}, {"key": "pt", "value": "Continuar a ouvir"}],
-      "lab": [{"key": "en", "value": "Keep listening"}, {"key": "pt", "value": "Continuar a ouvir"}]
+      "cells": [{"key": "en", "value": "Continue the visit"}, {"key": "pt", "value": "Continuar a visita"}],
+      "lab": [{"key": "en", "value": "Continue the visit"}, {"key": "pt", "value": "Continuar a visita"}]
     },
     {
       "key": "gb_label",
@@ -3614,6 +3614,48 @@
       "where": "The camera refused: the way on, the wall's photo (or Explore, by App › 1.3.2 › Without the camera).",
       "cells": [{"key": "en", "value": "Continue with the photo"}, {"key": "pt", "value": "Continuar com a foto"}],
       "lab": [{"key": "en", "value": "Continue with the photo"}, {"key": "pt", "value": "Continuar com a foto"}]
+    },
+    {
+      "key": "gcap_pause",
+      "owner": "s7tour",
+      "where": "The guide capsule's tap while Azu speaks (round V7f1): it pauses him.",
+      "cells": [{"key": "en", "value": "Pause Azu"}, {"key": "pt", "value": "Pausar o Azu"}],
+      "lab": [{"key": "en", "value": "Pause Azu"}, {"key": "pt", "value": "Pausar o Azu"}]
+    },
+    {
+      "key": "gcap_resume",
+      "owner": "s7tour",
+      "where": "The guide capsule's tap while Azu is paused (round V7f1): he goes on.",
+      "cells": [{"key": "en", "value": "Resume Azu"}, {"key": "pt", "value": "Continuar o Azu"}],
+      "lab": [{"key": "en", "value": "Resume Azu"}, {"key": "pt", "value": "Continuar o Azu"}]
+    },
+    {
+      "key": "mpop_eyebrow",
+      "owner": "s1mini",
+      "where": "The picture box above the Mini (round V7f1): the line over the picture's name while Azu shows it.",
+      "cells": [{"key": "en", "value": "Azu is showing"}, {"key": "pt", "value": "O Azu está a mostrar"}],
+      "lab": [{"key": "en", "value": "Azu is showing"}, {"key": "pt", "value": "O Azu está a mostrar"}]
+    },
+    {
+      "key": "mpop_open",
+      "owner": "s1mini",
+      "where": "The picture box's button: the card opens at Half at that block.",
+      "cells": [{"key": "en", "value": "Open it in the card"}, {"key": "pt", "value": "Abrir no cartão"}],
+      "lab": [{"key": "en", "value": "Open it in the card"}, {"key": "pt", "value": "Abrir no cartão"}]
+    },
+    {
+      "key": "mini_step",
+      "owner": "s1mini",
+      "where": "The Mini's line while the guide plays (round V1b): the step.",
+      "cells": [{"key": "en", "value": "Step {0} of {1}"}, {"key": "pt", "value": "Passo {0} de {1}"}],
+      "lab": [{"key": "en", "value": "Step {0} of {1}"}, {"key": "pt", "value": "Passo {0} de {1}"}]
+    },
+    {
+      "key": "card_close",
+      "owner": "s5top",
+      "where": "The Mini's X (round V1b): it closes the card and stops the guide.",
+      "cells": [{"key": "en", "value": "Close (the guide stops)"}, {"key": "pt", "value": "Fechar (o guia para)"}],
+      "lab": [{"key": "en", "value": "Close (the guide stops)"}, {"key": "pt", "value": "Fechar (o guia para)"}]
     }
   ]
 }

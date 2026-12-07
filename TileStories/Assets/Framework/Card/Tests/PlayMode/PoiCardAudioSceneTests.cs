@@ -51,7 +51,16 @@ namespace TileStories.Tests
         private List<AudioGuideBlockView> Views => Sheet.Stack.BoundViews.Concat(Sheet.Stack.HeroActionViews).OfType<AudioGuideBlockView>().ToList();
         private AudioGuideBlockView Chip => Views.Single(v => v.Variant == BuiltInBlocks.AudioGuideHeroChip);
         private AudioGuideBlockView Player => Views.Single(v => v.Variant == BuiltInBlocks.AudioGuidePlayer);
-        private MiniPlayerView Mini => Card.AudioCoordinator.Mini;
+        private MiniProbe Mini => MiniProbe.Of(Card);
+
+        // These checks are about the audio reader of a card opened at its own stops; the app's Peek stop as the Mini has its own fixture
+        // (MiniSceneTests)
+        [UnitySetUp]
+        public IEnumerator TheCardHoldsItsOwnPeek()
+        {
+            for (int i = 0; i < 40; i++) yield return null;
+            Card.PeekIsTheMini = false;
+        }
 
         // Audio time passes in half-second frames (the device's clip, the fade's clock, the service's step)
         private void Advance(float seconds)
@@ -259,7 +268,8 @@ namespace TileStories.Tests
             yield return Tap(Sheet.CloseButton);
             Assert.IsTrue(Mini.IsShown, "precondition: the mini-player is on the wall");
             Assert.AreEqual(CardAudioState.Playing, _audio.State, "precondition: the narration plays on");
-            Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(Mini.StopButton.worldBound.width, Mini.StopButton.worldBound.height));
+            for (int i = 0; i < 90 && Mini.StopButton.worldBound.width <= 0f; i++) yield return null;
+            Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(Mini.StopButton.worldBound.width, Mini.StopButton.worldBound.height), "X is finger-sized: " + Mini.StopButton.worldBound + " in " + Mini.Root.parent?.name + " shell " + Mini.Root.worldBound);
             // - the bar is pinned above the zoom strip by its bottom offset, so it can only reach it by growing a second row
             float panelWidth = Mini.Root.panel.visualTree.worldBound.width;
             Assert.AreEqual(Mini.PlayButton.worldBound.center.y, Mini.StopButton.worldBound.center.y, 1f, "play and stop sit on one row at panel width " + panelWidth);

@@ -18,6 +18,7 @@
 @import url("/Assets/Framework/Services/Runtime/Ui/Components/Fields/Fields.uss");
 @import url("/Assets/Framework/Services/Runtime/Ui/Components/Nav/NavTokens.uss");
 @import url("/Assets/Framework/Services/Runtime/Ui/Components/Nav/Nav.uss");
+@import url("/Assets/Framework/Services/Runtime/Ui/Components/Mini/Mini.uss");
 @import url("/Assets/Framework/Services/Runtime/Ui/Packs/Packs.uss");
 @import url("/Assets/Framework/AppShell/Runtime/Router/AppScreens.uss");
 @import url("/Assets/Framework/AppShell/Runtime/Notices/Notices.uss");

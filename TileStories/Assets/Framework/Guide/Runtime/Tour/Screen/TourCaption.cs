@@ -24,6 +24,19 @@ namespace TileStories.Guide
         }
 
         // Show a line, every word not yet said
+        // The Mini holds the sentence being said (its caption row): the classic strip stays out of sight
+        private bool _suppressed;
+
+        public bool Suppressed
+        {
+            get => _suppressed;
+            set
+            {
+                _suppressed = value;
+                if (value) style.display = DisplayStyle.None;
+            }
+        }
+
         public void Show(IReadOnlyList<string> words)
         {
             Clear();
@@ -35,7 +48,7 @@ namespace TileStories.Guide
                 _words.Add(label);
                 Add(label);
             }
-            style.display = DisplayStyle.Flex;
+            style.display = _suppressed ? DisplayStyle.None : DisplayStyle.Flex;
         }
 
         // Light word k as said and make it the word being said

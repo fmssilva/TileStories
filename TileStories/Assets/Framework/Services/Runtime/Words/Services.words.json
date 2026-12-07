@@ -198,6 +198,27 @@
       "where": "The offer's Not now (Settings › Downloads still has it).",
       "cells": [{"key": "en", "value": "Not now"}, {"key": "pt", "value": "Agora não"}],
       "lab": [{"key": "en", "value": "Not now"}, {"key": "pt", "value": "Agora não"}]
+    },
+    {
+      "key": "mini_open_here",
+      "owner": "s1mini",
+      "where": "The Mini's photo and name, for a screen reader: a tap opens the card on the screen (round V7f1).",
+      "cells": [{"key": "en", "value": "Open the card here"}, {"key": "pt", "value": "Abrir o cartão aqui"}],
+      "lab": [{"key": "en", "value": "Open the card here"}, {"key": "pt", "value": "Abrir o cartão aqui"}]
+    },
+    {
+      "key": "mini_to_wall",
+      "owner": "s1mini",
+      "where": "The Mini's button that puts the card on the wall beside its place (round V7f1).",
+      "cells": [{"key": "en", "value": "Put it on the wall"}, {"key": "pt", "value": "Pôr na parede"}],
+      "lab": [{"key": "en", "value": "Put it on the wall"}, {"key": "pt", "value": "Pôr na parede"}]
+    },
+    {
+      "key": "mini_off_wall",
+      "owner": "s1mini",
+      "where": "The Mini's ⌄ while the card is on the wall: the card back to the Mini (round V7f1).",
+      "cells": [{"key": "en", "value": "Take it off the wall"}, {"key": "pt", "value": "Tirar da parede"}],
+      "lab": [{"key": "en", "value": "Take it off the wall"}, {"key": "pt", "value": "Tirar da parede"}]
     }
   ]
 }

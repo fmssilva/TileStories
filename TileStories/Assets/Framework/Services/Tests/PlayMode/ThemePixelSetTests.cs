@@ -373,7 +373,7 @@ namespace TileStories.Tests
             gallery.AdvanceAudio(2f);
             yield return CardTestInput.Tap(gallery.Sheet.CloseButton.panel, gallery.Sheet.CloseButton.worldBound.center);
             yield return CardTestInput.Settle();
-            Assert.IsTrue(gallery.AudioCoordinator.Mini.IsShown, "precondition: the mini-player took over");
+            Assert.IsTrue(MiniProbe.Of(gallery).IsShown, "precondition: the mini-player took over");
             yield return ThemePixelSet.Capture("mini_player");
         }
     }

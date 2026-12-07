@@ -1,0 +1,70 @@
+/* The Mini: the card's small sheet and the guide's controls (TsMini). Tokens only, so every look wears it.
+   The Mini (the Lab's mini-player.css): a glass panel at the foot in the action bar's place; row 1 X, photo and name, the face's controls;
+   row 2 the caption while the guide speaks; the picture box of the step above it. */
+
+.ts-mini {
+    align-self: stretch;
+    flex-direction: column;
+    margin-bottom: var(--ts-space-2);
+    padding: var(--ts-space-1) var(--ts-space-2);
+    border-top-left-radius: var(--ts-radius-l);
+    border-top-right-radius: var(--ts-radius-l);
+    border-bottom-left-radius: var(--ts-radius-l);
+    border-bottom-right-radius: var(--ts-radius-l);
+}
+.ts-mini__row { flex-direction: row; align-items: center; min-height: var(--ts-touch-target); }
+.ts-mini__close { flex-shrink: 0; margin: 0; }
+.ts-mini__open {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-direction: row;
+    align-items: center;
+    min-height: var(--ts-touch-target);
+    margin: 0;
+    padding: 0 var(--ts-space-2);
+    border-width: 0;
+    background-color: var(--ts-clear);
+}
+.ts-mini__pic {
+    flex-shrink: 0;
+    width: var(--ts-chrome-disc);
+    height: var(--ts-chrome-disc);
+    margin-right: var(--ts-space-2);
+    background-size: cover;
+    border-top-left-radius: var(--ts-radius-s);
+    border-top-right-radius: var(--ts-radius-s);
+    border-bottom-left-radius: var(--ts-radius-s);
+    border-bottom-right-radius: var(--ts-radius-s);
+}
+.ts-mini__words { flex-grow: 1; flex-shrink: 1; flex-direction: column; align-items: flex-start; }
+.ts-mini__title { font-size: var(--ts-size-chip); -unity-font-style: bold; color: var(--ts-ink); padding: 0; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ts-mini__sub { font-size: var(--ts-size-eyebrow); color: var(--ts-ink-2); padding: 0; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ts-mini__controls { flex-direction: row; flex-shrink: 0; align-items: center; }
+.ts-mini__end { flex-shrink: 0; margin: 0; }
+.ts-mini__caption {
+    font-size: var(--ts-size-caption);
+    color: var(--ts-ink);
+    white-space: normal;
+    padding: var(--ts-space-1) var(--ts-space-2) var(--ts-space-2) var(--ts-space-2);
+    margin: 0;
+}
+.ts-mini__pop {
+    position: absolute;
+    left: 0;
+    bottom: 100%;
+    margin: 0 0 var(--ts-space-2) 0;
+    flex-direction: row;
+    align-items: center;
+    padding: var(--ts-space-1);
+    border-width: var(--ts-line-width);
+    border-color: var(--ts-hair);
+    background-color: var(--ts-surface);
+    border-top-left-radius: var(--ts-radius-m);
+    border-top-right-radius: var(--ts-radius-m);
+    border-bottom-left-radius: var(--ts-radius-m);
+    border-bottom-right-radius: var(--ts-radius-m);
+}
+.ts-mini__pop-pic { width: var(--ts-touch-target); height: var(--ts-touch-target); margin-right: var(--ts-space-2); background-size: cover; border-top-left-radius: var(--ts-radius-s); border-top-right-radius: var(--ts-radius-s); border-bottom-left-radius: var(--ts-radius-s); border-bottom-right-radius: var(--ts-radius-s); }
+.ts-mini__pop-words { flex-direction: column; align-items: flex-start; margin-right: var(--ts-space-2); }
+.ts-mini__pop-eyebrow { font-size: var(--ts-size-eyebrow); color: var(--ts-ink-2); padding: 0; margin: 0; }
+.ts-mini__pop-title { font-size: var(--ts-size-chip); -unity-font-style: bold; color: var(--ts-ink); padding: 0; margin: 0; }

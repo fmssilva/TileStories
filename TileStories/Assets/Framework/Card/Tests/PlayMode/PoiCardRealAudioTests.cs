@@ -80,7 +80,7 @@ namespace TileStories.Tests
             yield return Tap(Sheet.CloseButton);
             yield return null;
             Assert.IsTrue(source.isPlaying, "the card closed: the sound goes on");
-            Assert.IsTrue(Card.AudioCoordinator.Mini.IsShown);
+            Assert.IsTrue(MiniProbe.Of(Card).IsShown);
 
             Card.Audio.Stop();
             yield return null;

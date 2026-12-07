@@ -8,7 +8,7 @@ namespace TileStories.Card
 {
     // The placed-model chip (_3.2 section 5.4, step 9; the two AR TODOs _3.1 left): while a model placed with place_in_ar stands in the room,
     // a small chip floats above the card (in its FloatingSlot) at EVERY stop -- the visitor knows the model is there even at peek, where the
-    // block's own "Placed by the wall" line is out of sight. It mirrors the audio mini-player (MiniPlayerView): it holds no placement state,
+    // block's own "Placed by the wall" line is out of sight. It mirrors the audio mini-player (the Mini's card face): it holds no placement state,
     // draws what the ONE AR placement owner (ICardArPlacement) says, redraws on its Changed, and its button asks the owner. What it says is
     // PlacedModelChipRule's:
     //   - on the card that placed the model: "Placed by the wall" and Remove (the owner takes the model away)

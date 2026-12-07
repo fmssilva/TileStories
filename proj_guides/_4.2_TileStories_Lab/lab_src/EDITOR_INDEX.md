@@ -107,7 +107,7 @@ No tag means every depth and every audience.
 
 ## 4 · The tree
 
-Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 103 nodes, 795 rows (691 decided, 38 Unity-only, 66 later; 17 item lists). Nodes shown: 24 built, 24 built (part), 46 planned, 6 later, 3 LAB.
+Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 103 nodes, 796 rows (692 decided, 38 Unity-only, 66 later; 17 item lists). Nodes shown: 24 built, 24 built (part), 46 planned, 6 later, 3 LAB.
 Status: **decided** = settled in the Lab (data shape, rows, flow, look, Unity path): build it as written; **Unity-only** = Unity holds it already or builds it its own way (no Lab design: drawn locked or absent in the Lab); **later** = Unity backlog: not designed in the Lab; its block says when. A row's **Part** is the id of the hand-written part that draws it (§5.8).
 Shown: **built** = every part is drawn in Unity (a drawer, or a live row of the index); built (part): some are; **planned** = decided, waits for its milestone; **later** = designed in the Lab round before its milestone; **LAB** = only the Lab draws it; **generated** = a node's and a tab's `shown` is written by render_index.py from the C# sources (the [EditorPart] and [EditorRow] ids, the rows with a `field`), never typed; --check fails on a stale value; EditorShownRule is its twin in C#. The Editor dims every part without a registered drawer and shows its milestone as a chip; EditorPartRegistry fails a part whose block is in BuiltBlocks without a drawer.
 Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2's step 0, the design system; M2a · M2b · M2c = M2's three rounds); LAB = never built; none = no Unity part. A node or tab over several milestones lists them ("M1 · M12"); its parts and rows carry their own.
@@ -1577,7 +1577,7 @@ The card's default-look picks (the sheet and top band) are design cells (Style �
 | Card layout | decided | `D.card.cardCfg` | `s1` | Scroll · Accordion, Open one at a time, top band, swipe strips. |
 | Next card peek | decided | `D.card.cardCfg` | `s1` | At Peek a chip names the next place in the wall's order; a tap opens its card at Half. |
 | Mini player → app.design-system.ui-components | decided |  | `s1` | Reference: the Mini player is one shared component (1.2.4 › Mini player): its look, resume and keeping the audio; its place on the main screen is 1.3.4's. |
-| Mini player › Controls while the guide talks | decided | `D.guide.miniCtl` | `s1` | Row 1 of the Mini while the guide talks, minimised or on the wall: the capsule and -10 s (the default) · the capsule, -10 s and Stop · Tap on the line (no buttons). Row 2 is the live caption. The guide panel's Mini in the card takes the same choice. *options The capsule and -10 s · The capsule, -10 s and Stop · Tap on the line; default "pause".* |
+| Mini player › Controls while the guide talks | decided | `D.guide.miniCtl` | `s1` | Row 1 of the Mini while the guide talks, minimised or on the wall: the capsule and -10 s (the default) · the capsule, -10 s and Stop · Tap on the line (no buttons). Row 2 is the live caption. The guide panel's Mini in the card takes the same choice. *field guide:tour.mini_ctl; options The capsule and -10 s · The capsule, -10 s and Stop · Tap on the line; default "pause".* |
 | Look | decided | `D.card.cardCfg` | `s1` | The sheet and top band picks. |
 | Mode a visitor starts on → app.design-system.looks | decided |  | `s1` | Reference: light or dark until the visitor picks is 1.2.1 Looks' (its one row). |
 | **Sound** | decided |  | `s1snd` | The cue each card event plays (one pick each from 1.4's cues, with its own Try). |
@@ -2218,7 +2218,7 @@ The mascot's character and liveliness vary by Audience (cells); its default look
 
 *the story told: from the card, focus, the panel, the ways in, in the world and its end*
 
-- **Scope:** App · **Owner:** The guide · **Status:** decided · **Block:** M5 · **Shown:** built (part) 1 of 10
+- **Scope:** App · **Owner:** The guide · **Status:** decided · **Block:** M5 · **Shown:** built (part) 2 of 10
 - **Data:** `D.guide`, `D.tour.tours`, `D.app.effectPolicy.tour`
 - **Parts, in order:** `gt1:rules` The tour's fixed rules (Lab: `gt1`) · `s7auto` Tour from the card · `s7more` Tell me more · `s7focus` Focus · `s7move` The tour's movement · `s7dock` Guide panel (Lab: `s7dock`, `s7tour`) · `gt:ways` Ways in (Lab: `gt:ways`, `s7gbtn`, `s7hero`) · `gt:resume` The saved place (Lab: `s7resume`; M5a2) · `gt:world` In the world · `s7end` The tour's end
 - **Unity:** GuideConfig, WorldTourController, TourStageResolver
@@ -2234,6 +2234,7 @@ The mascot's character and liveliness vary by Audience (cells); its default look
 | The tour's movement | decided | `D.guide` | `s7move` | How the guide moves between stops. *Note: Split in L5: one key per row (the Guide's 89 D.guide.* keys).* |
 | Guide panel | decided | `D.guide` | `s7dock` | Look, words, voice moving, speed button, starts at, controls at Mini, the talk button, sounds, suggested questions shown; Tour controls' words (Aa). *Note: Split in L5: one key per row (the Guide's 89 D.guide.* keys).* |
 | The Mini player → app.design-system.ui-components | decided |  | `s7dock` | Reference: the guide panel's Mini is the shared Mini player (1.2.4). |
+| Stop | decided | `D.guide.stopUndo` | `s7dock` | Ask first (the default): X on the Mini while the guide talks, or Stop, pauses the guide and a small sheet asks "Stop the visit?" (Continue the visit / Stop); the Mini stays until it is answered. With the guide silent X closes at once. Undo toast: Stop ends the tour at once, with no question. *field guide:tour.stop_undo; options Ask first · Undo toast; default "ask".* |
 | Ways in | decided | `D.guide` | `gt:ways` | The Guide button (icon, side, label folds), the ✦ menu and its entries (Things to try, How to use the card, What next?, Today's city), Start the guide glows; the ✦ menu at Half shows the card's own items only (a fixed rule). *until guide.the-tour.the-star-menu.* *Note: Split in L5: one key per row (the Guide's 89 D.guide.* keys).* |
 | Continue the tour | decided | `D.guide.svOn` | `gt:resume` | On: a tour left before its end (Stop, the card closed, another place, the app left) is offered on the next visit too, as "Continue the tour (step 5 of 13)" beside "Start again", the mascot saying "Where we were: ..." first; a tour changed since starts again and says so once. Off: only a Stop in this visit is offered, back to its sentence. *field guide:tour.resume; options On · Off; default true.* |
 | Forget after | decided | `D.guide.svForget` | `gt:resume` | How long a place kept from an earlier visit is offered; older, the tour starts from its start. *field guide:tour.forget; options 1 day · 7 days · 30 days · Never; default "7".* |

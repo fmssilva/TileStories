@@ -149,11 +149,32 @@ namespace TileStories.Card
             _tapOutside = new CardTapOutside(() => Clock(), () => wallSession != null ? CardHost.Of(wallSession).CardSettings : null,
                 () => wallSession != null ? wallSession.ZoomSettings : null, () => Sheet != null && Sheet.IsOpen, () => Sheet.TapOutside());
             _owners = CardOwners.ForWall(gameObject, wallSession, Sheet.Layer, () => Media, () => Clock(), () => Sheet != null && Sheet.IsOpen, OpenAudiosCard);
+            _owners.CloseRequested += SelectionEventBus.Clear;
+            WireMiniFace();
+        }
+
+        // The Mini's shell and driver (the app's main screen adds the guide's face and puts the shell in the action bar's place)
+        public MiniDriver Mini => _owners?.MiniDriver;
+
+        // The app's main screen sets it: the card's Peek stop is the Mini (the card's own peek strip is not drawn while the Mini shows it)
+        public bool PeekIsTheMini { get; set; }
+
+        private bool MiniHoldsPeek => PeekIsTheMini && Sheet != null && Sheet.Stop == SheetStopRule.Stop.Peek;
+
+        private void WireMiniFace()
+        {
+            var face = _owners.MiniFace;
+            if (face == null) return;
+            face.Minimised = () => MiniHoldsPeek;
         }
 
         // The owner swaps (the app's own are made in BuildOnce; a test hands one over a manual device: ManualAudioOutput,
         // ManualVideoOutput, ManualPreviewStage, ManualArWall): the old owner lets go first (CardOwners)
-        internal void UseAudioService(CardAudioService service) => _owners.UseAudio(service);
+        internal void UseAudioService(CardAudioService service)
+        {
+            _owners.UseAudio(service);
+            WireMiniFace();
+        }
         internal void UseVideoService(CardVideoService service) => _owners.UseVideo(service);
         internal void UsePreviewService(CardPreviewService service) => _owners.UsePreview(service);
         internal void UseArPlacementService(ArPlacementService service) => _owners.UseArPlacement(service);
@@ -161,11 +182,12 @@ namespace TileStories.Card
         // - the host going away: nothing it placed stays in the world, nothing listens to the tracker
         private void OnDestroy() => _owners?.Dispose();
 
-        // The mini-player's tap: show that point's card again through the bus, like a tap on its marker (never on the point already
+        // The Mini's tap: show that point's card again through the bus, like a tap on its marker (never on the point already
         // selected: selecting it again would clear it)
         private void OpenAudiosCard(string poiId)
         {
             if (SelectionEventBus.CurrentPoiId != poiId) SelectionEventBus.Select(poiId);
+            else if (Sheet != null && Sheet.Stop == SheetStopRule.Stop.Peek) Sheet.SetStop(SheetStopRule.Stop.Half);
         }
 
         // The camera's place in the wall's frame (where the POI positions live: the markers' spawn root), or null
@@ -233,6 +255,7 @@ namespace TileStories.Card
             }
             ShownPoiId = poiId;
             _owners.CardShown(poiId, context.Strings);
+            _owners.MiniFace?.Place(poiId, PlaceText.Name(poi), BlockMediaRule.PlacePhoto(poi), Media);
         }
 
         // The visitor picked a mode in the Aa settings: their profile keeps it for the whole app on this device, and the theme shows
@@ -274,6 +297,7 @@ namespace TileStories.Card
             Sheet?.Hide();
             LogClose();
             ShownPoiId = null;
+            _owners?.MiniFace?.Place("", "", "", null);
             _owners?.CardClosed();
         }
 
@@ -324,8 +348,11 @@ namespace TileStories.Card
         private void Update()
         {
             if (Sheet == null) return;
+            // - the Mini holds the Peek stop: the card's own strip stays out of sight until it rises (the sheet keeps its state)
+            Sheet.Root.style.display = MiniHoldsPeek && _owners?.MiniDriver?.Shown == true ? DisplayStyle.None : DisplayStyle.Flex;
             _tapOutside.Poll(Pointer.current);
             if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) Sheet.Back();
+            _owners?.MiniDriver?.Tick();
         }
 
         // A press at `down` released at `up` (screen pixels, times on the Clock): true when a tap on empty camera space closed the card NOW

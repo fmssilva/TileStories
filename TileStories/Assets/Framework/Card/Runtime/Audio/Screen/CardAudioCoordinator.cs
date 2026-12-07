@@ -5,19 +5,19 @@ using TileStories.Services;
 namespace TileStories.Card
 {
     // Joins the card's audio owner to the card's comings and goings (_3.1 step 9A), so PoiCardHost stays thin: it tells this a card was
-    // shown or closed, and this applies the wall's Keep Audio Playing (MiniPlayerRule.StopsWithCard) and keeps the mini-player drawn as
+    // shown or closed, and this applies the wall's Keep Audio Playing (MiniPlayerRule.StopsWithCard) and keeps the Mini's card face wanting the Mini as
     // MiniPlayerRule.IsVisible says. Plain C#; both hosts (the wall's PoiCardHost and the Phase A harness) build one, so the card behaves
     // the same in both.
     public sealed class CardAudioCoordinator
     {
         public ICardAudio Audio { get; }
-        public MiniPlayerView Mini { get; }
+        public CardMiniFace Mini { get; }
 
         private readonly Func<CardSettings> _settings;
         private readonly Func<bool> _cardOpen;
 
         // `settings`: the wall's card settings now (a live edit of Keep Audio Playing reaches the next close); `cardOpen`: whether a card is open
-        public CardAudioCoordinator(ICardAudio audio, MiniPlayerView mini, Func<CardSettings> settings, Func<bool> cardOpen)
+        public CardAudioCoordinator(ICardAudio audio, CardMiniFace mini, Func<CardSettings> settings, Func<bool> cardOpen)
         {
             Audio = audio;
             Mini = mini;
@@ -48,8 +48,8 @@ namespace TileStories.Card
             Refresh();
         }
 
-        // Redraw the mini-player for the audio and the card as they stand
-        public void Refresh() => Mini.Refresh(MiniPlayerRule.IsVisible(Audio.State != CardAudioState.Idle, KeepAudio(), _cardOpen()));
+        // Tell the Mini's card face whether the audio shows there, as the audio and the card stand
+        public void Refresh() => Mini.AudioVisible = MiniPlayerRule.IsVisible(Audio.State != CardAudioState.Idle, KeepAudio(), _cardOpen());
 
         private bool KeepAudio() => _settings()?.container.keep_audio_on_close ?? true;
     }

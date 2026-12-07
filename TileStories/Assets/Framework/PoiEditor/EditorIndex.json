@@ -10137,6 +10137,8 @@
        "part": "s1",
        "help": "Row 1 of the Mini while the guide talks, minimised or on the wall: the capsule and -10 s (the default) · the capsule, -10 s and Stop · Tap on the line (no buttons). Row 2 is the live caption. The guide panel's Mini in the card takes the same choice.",
        "data": "D.guide.miniCtl",
+       "block": "APPU-B4",
+       "field": "guide:tour.mini_ctl",
        "options": [
         {
          "key": "pause",
@@ -14183,6 +14185,29 @@
        "help": "Reference: the guide panel's Mini is the shared Mini player (1.2.4)."
       },
       {
+       "id": "guide.the-tour.stop",
+       "name": "Stop",
+       "kind": "row",
+       "status": "decided",
+       "part": "s7dock",
+       "block": "APPU-B4",
+       "help": "Ask first (the default): X on the Mini while the guide talks, or Stop, pauses the guide and a small sheet asks \"Stop the visit?\" (Continue the visit / Stop); the Mini stays until it is answered. With the guide silent X closes at once. Undo toast: Stop ends the tour at once, with no question.",
+       "data": "D.guide.stopUndo",
+       "field": "guide:tour.stop_undo",
+       "options": [
+        {
+         "key": "ask",
+         "name": "Ask first"
+        },
+        {
+         "key": "toast",
+         "name": "Undo toast"
+        }
+       ],
+       "cell": "none",
+       "default": "ask"
+      },
+      {
        "id": "guide.the-tour.ways-in",
        "name": "Ways in",
        "kind": "row",
@@ -17243,9 +17268,9 @@
  "counts": {
   "tabs": 10,
   "nodes": 103,
-  "rows": 795,
+  "rows": 796,
   "rowsAddedFromLog": 96,
-  "decided": 691,
+  "decided": 692,
   "unityOnly": 38,
   "later": 66,
   "itemLists": 17,

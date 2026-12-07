@@ -7,7 +7,7 @@ using TileStories.Wall;
 
 namespace TileStories.Card
 {
-    // The wall card's owners (_3.1 15.4.2), kept together so PoiCardHost only wires them: the ONE audio owner (with the mini-player that shows
+    // The wall card's owners (_3.1 15.4.2), kept together so PoiCardHost only wires them: the ONE audio owner (with the Mini's card face that shows
     // it after the card closes, CardAudioCoordinator), the ONE video owner, the coordinator that keeps the two from sounding at once
     // (CardSoundRule), the 3D/360 preview slots and the AR placement. Blocks reach them through BlockBindContext. Each Use* swaps one owner
     // (the host's own, or a test's over a manual device) and lets the old one go first.
@@ -21,8 +21,8 @@ namespace TileStories.Card
         private readonly Action<string> _openAudiosCard;
         private CardSoundCoordinator _sound;
 
-        // The players that tick the audio / video owners, the card layer the mini-player sits in, the wall's card settings and whether the card
-        // is open (Keep Audio Playing), and what a tap on the mini-player opens (that point's card)
+        // The players that tick the audio / video owners, the card layer the Mini sits in, the wall's card settings and whether the card
+        // is open (Keep Audio Playing), and what a tap on the Mini opens (that point's card)
         public CardOwners(CardAudioPlayer audioPlayer, CardVideoPlayer videoPlayer, VisualElement layer, Func<CardSettings> settings, Func<bool> cardOpen,
             Action<string> openAudiosCard)
         {
@@ -59,24 +59,44 @@ namespace TileStories.Card
         // The wall's own AR surface (ForWall), let go with the owners
         private WallArSurface _arWall;
 
+        // The Mini's shell and driver (the card's face is the audio coordinator's; the app's guide face joins the driver)
+        public MiniDriver MiniDriver { get; private set; }
+        public CardMiniFace MiniFace => AudioCoordinator?.Mini;
+
+        // Raised when X on the Mini closes the card
+        public event Action CloseRequested;
+
         public CardAudioCoordinator AudioCoordinator { get; private set; }
         public ICardAudio Audio => AudioCoordinator?.Audio;
         public CardVideoService Video { get; private set; }
         public CardPreviewService Preview { get; private set; }
         public ArPlacementService ArPlacement { get; private set; }
 
-        // Make `service` the audio owner: the old one stops and its mini-player goes, the player ticks the new one, a mini-player is drawn for it
+        // Make `service` the audio owner: the old one stops and its Mini face goes, the player ticks the new one, a face is made for it
         public void UseAudio(CardAudioService service)
         {
             if (AudioCoordinator != null)
             {
                 AudioCoordinator.Shutdown();
-                AudioCoordinator.Mini.Root.RemoveFromHierarchy();
+                MiniDriver.Remove(AudioCoordinator.Mini);
             }
             _audioPlayer.Service = service;
-            var mini = new MiniPlayerView(_layer, service);
-            mini.OpenRequested += _openAudiosCard;
-            AudioCoordinator = new CardAudioCoordinator(service, mini, _settings, _cardOpen);
+            if (MiniDriver == null)
+            {
+                var shell = new TsMini { name = "poi-card-mini" };
+                shell.AddToClassList("ts-card");
+                shell.AddToClassList("ts-theme-default");
+                shell.AddToClassList("poi-card-mini");
+                shell.style.display = UnityEngine.UIElements.DisplayStyle.None;
+                _layer.Add(shell);
+                MiniDriver = new MiniDriver(shell);
+            }
+            var face = new CardMiniFace(service);
+            face.OpenRequested += _openAudiosCard;
+            face.CloseRequested += () => CloseRequested?.Invoke();
+            MiniDriver.Add(face);
+            face.Changed += MiniDriver.Tick;
+            AudioCoordinator = new CardAudioCoordinator(service, face, _settings, _cardOpen);
             JoinTheTwoPlayers();
         }
 

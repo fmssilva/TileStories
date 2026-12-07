@@ -2,9 +2,11 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Card;
 using TileStories.Find;
 using TileStories.Guide;
 using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.AppShell
 {
@@ -15,7 +17,7 @@ namespace TileStories.AppShell
     public sealed class MainScreenHost : MonoBehaviour
     {
         public const string LayerClass = "main-chrome", BarClass = "main-chrome__bar", FootClass = "main-chrome__foot";
-        public const string PanelClass = "main-chrome__panel", TopButtonClass = "main-chrome__top-button";
+        public const string PanelClass = "main-chrome__panel", TopButtonClass = "main-chrome__top-button", StopClass = "main-chrome__stop";
         public static readonly ItemListSpec BarSpec = new ItemListSpec("Action bar > Buttons", ActionScope.App, ActionBarRule.Max, "button");
         public static readonly ItemListSpec TopSpec = new ItemListSpec("Top buttons", ActionScope.App, 3, "button");
         private const int FindEvery = 15;
@@ -25,6 +27,10 @@ namespace TileStories.AppShell
         private SearchUIHost _search;
         private List<ShownItem> _barItems = new List<ShownItem>();
         private string _drawn = "";
+        private PoiCardHost _card;
+        private GuideMiniFace _guideFace;
+        private MiniDriver _wiredDriver;
+        private TsSheet _stopSheet;
 
         public TsNavBar Bar { get; private set; }
         private ArPopHost _arPop;
@@ -67,13 +73,88 @@ namespace TileStories.AppShell
             bool tourOn = wall != null && GuideTourHost.Of(wall).Runner?.Playing == true;
             var state = router.State;
             bool barShows = ActionBarRule.BarShows(state, AppLaunchHost.WallHome, tourOn, AppScreens.Current.Overlays) && AppLaunchHost.Host.EntryPage == null;
-            bool mini = ActionBarRule.MiniReplacesBar(state.Stop, false, main.miniPlayer);
+            SyncMini(main.miniPlayer);
+            bool mini = _card?.Mini?.Shown == true && ActionBarRule.MiniReplacesBar(state.Stop, false, main.miniPlayer);
             _layer.style.display = barShows ? DisplayStyle.Flex : DisplayStyle.None;
             Bar.style.display = ActionBarRule.Shows(_barItems.Count) && !mini ? DisplayStyle.Flex : DisplayStyle.None;
             _panel.style.display = barShows && router.IsOpen(AppShellActions.Menu) ? DisplayStyle.Flex : DisplayStyle.None;
             _search?.SetTopCoveredByCard(!ActionBarRule.TopShows(state, AppLaunchHost.WallHome, tourOn, false, AppScreens.Current.Overlays));
             ArPop.Sync(screens.Root, ActionBarRule.BarShows(state, true, tourOn, AppScreens.Current.Overlays) && AppLaunchHost.Host.EntryPage == null);
             UiEffects.Driver.Tick();
+        }
+
+        // The Mini (Card's shell and driver, built with the card): the guide's face joins it, and it stands in the foot where the bar was
+        // (Replaces the bar: the bar hides while it shows) or above the bar
+        private void SyncMini(string place)
+        {
+            if (_card == null && Time.frameCount % FindEvery == 0) _card = FindFirstObjectByType<PoiCardHost>();
+            var driver = _card?.Mini;
+            if (driver == null || _foot == null) return;
+            if (_guideFace == null)
+            {
+                _guideFace = new GuideMiniFace(() => AppLaunchHost.Wall != null ? GuideTourHost.Of(AppLaunchHost.Wall) : null,
+                    () => AppLaunchHost.Wall?.Config?.guide?.tour)
+                {
+                    LoadImage = path => _card.Media?.Load<Texture2D>(path),
+                    ReleaseImage = path => _card.Media?.Release(path),
+                };
+                _guideFace.CloseTapped += OnMiniClose;
+                _guideFace.OpenRequested += _ => OpenCard();
+                _guideFace.PopRequested += (_, block) => { OpenCard(); _card.Sheet?.ScrollToBlock(block, null); };
+            }
+            // - a wall scene loaded again brings a new card and its own driver: the guide's face joins that one
+            if (_wiredDriver != driver)
+            {
+                _wiredDriver = driver;
+                _card.PeekIsTheMini = true;
+                driver.Add(_guideFace);
+            }
+            var shell = driver.Mini;
+            if (shell.parent != _foot) _foot.Insert(0, shell);
+            shell.Up = !ActionBarRule.MiniReplacesBar(RouterRule.Peek, false, place);
+            // - the card layer's own token classes would pin the Mini to the default look: the app's theme reaches it here
+            shell.RemoveFromClassList("poi-card-mini");
+            shell.RemoveFromClassList("ts-card");
+            shell.RemoveFromClassList("ts-theme-default");
+        }
+
+        private void OpenCard()
+        {
+            if (_card?.Sheet != null && _card.Sheet.Stop == SheetStopRule.Stop.Peek) _card.Sheet.SetStop(SheetStopRule.Stop.Half);
+        }
+
+        // X on the Mini while the guide speaks: ask "Stop the visit?" (the guide pauses, the Mini stays until answered) or stop at once
+        private void OnMiniClose(bool ask)
+        {
+            if (!ask) { StopTheVisit(); return; }
+            var runner = GuideTourHost.Of(AppLaunchHost.Wall)?.Runner;
+            if (_stopSheet != null || runner == null) return;
+            runner.Pause();
+            _stopSheet = new TsSheet(AppWords.Get("guide_stop_ask"), "", "half") { name = "main-stop-sheet", GrabberOff = true };
+            _stopSheet.AddToClassList(StopClass);
+            _stopSheet.Surface.style.bottom = _foot.resolvedStyle.height;
+            var keep = new TsButton(AppWords.Get("guide_stop_no"), "main", "m", () => EndAsk(false)) { name = "main-stop-continue", Full = true };
+            var stop = new TsButton(AppWords.Get("guide_stop_yes"), "outline", "m", () => EndAsk(true)) { name = "main-stop-stop", Full = true };
+            _stopSheet.Add(keep);
+            _stopSheet.Add(stop);
+            _stopSheet.StopChanged += s => { if (s == "peek") EndAsk(false); };
+            _layer.Add(_stopSheet);
+        }
+
+        public TsSheet StopSheet => _stopSheet;
+
+        private void EndAsk(bool stop)
+        {
+            _stopSheet?.RemoveFromHierarchy();
+            _stopSheet = null;
+            if (stop) StopTheVisit();
+            else GuideTourHost.Of(AppLaunchHost.Wall)?.Runner?.Resume();
+        }
+
+        private void StopTheVisit()
+        {
+            GuideTourHost.Of(AppLaunchHost.Wall)?.Runner?.Stop();
+            SelectionEventBus.Clear();
         }
 
         private void Build(AppScreensHost screens)

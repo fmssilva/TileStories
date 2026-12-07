@@ -72,6 +72,7 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator TheCardsRoots_DeclareOnlyTheirOwnTokens_AndPaintWithTheThemesByInheritance()
         {
+            Card.PeekIsTheMini = false;
             yield return Select("lamp");
             var sheet = Card.Sheet;
             Assert.IsTrue(sheet.Root.customStyle.TryGetValue(new CustomStyleProperty<float>("--ts-sheet-top-gap"), out float gap),
@@ -91,13 +92,13 @@ namespace TileStories.Tests
             AssertPaints(bar.Drawing.PaintedFill, "--ts-bar", "the Navigation Bar's fill");
             AssertPaints(bar.Drawing.PaintedLine, "--ts-hair", "the Navigation Bar's hairline");
             AssertPaints(sheet.Stack.Scroll.resolvedStyle.unityBackgroundImageTintColor, "--ts-glass-ground", "the glass between blocks");
-            AssertPaints(Card.AudioCoordinator.Mini.Root.resolvedStyle.backgroundColor, "--ts-surface", "the mini-player");
+            Assert.IsTrue(MiniProbe.Of(Card).Root.ClassListContains("ts-panel--glass"), "the Mini is the kit's glass panel (the kit's own paints are ComponentKitViewTests')");
             AssertPaints(sheet.Overlay.Scrim.resolvedStyle.backgroundColor, "--ts-scrim", "the menu layer's scrim");
             AssertPaints(sheet.Takeover.Root.resolvedStyle.backgroundColor, "--ts-bg", "the full view");
             // - the scales arrive the same way (a hidden root, like the floating slot here, has no layout to read: the shown sheet is measured)
             Assert.AreEqual(CardTestInput.TokenPx("--ts-line-width"), sheet.Root.resolvedStyle.borderTopWidth, 0.01f, "the sheet's top edge is the theme's --ts-line-width");
             Assert.AreEqual(CardTestInput.TokenPx("--ts-radius-l"), sheet.Root.resolvedStyle.borderTopLeftRadius, 0.01f, "its corners are the theme's --ts-radius-l");
-            foreach (var root in new[] { sheet.Root, Card.AudioCoordinator.Mini.Root, sheet.Overlay.Root, sheet.Floating.Root, sheet.Takeover.Root })
+            foreach (var root in new[] { sheet.Root, MiniProbe.Of(Card).Root, sheet.Overlay.Root, sheet.Floating.Root, sheet.Takeover.Root })
                 Assert.IsTrue(ThemeController.TryResolverFor(root, out _), root.name + ": sits under the marked root (C# finds its theme)");
         }
 

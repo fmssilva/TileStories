@@ -85,6 +85,12 @@ namespace TileStories.Data
         // the visit a Stop is always offered); Forget after (row forget-after): 1 | 7 | 30 days | never
         public bool resume = true;
         public string forget = "7";
+
+        // Stop (row stop): "ask" (X on the Mini or Stop pauses and asks "Stop the visit?") | "toast" (stops at once, an Undo toast)
+        public string stop_undo = "ask";
+
+        // The Mini's controls while the guide talks (Detail Card > Mini player): "pause" (capsule and -10 s) | "pausestop" (and Stop) | "line" (tap the line)
+        public string mini_ctl = "pause";
     }
 
     // 7.4 Azu's offers (guide.the-mascot-speaks-up.azu-s-offers) and the ambient offer's switch (6.0 Routes > The ambient offer)

@@ -48,12 +48,13 @@ namespace TileStories.Card
         // The languages the gallery wall offers (null = the gallery's own wall: English only, so no language chip). The chip's tests set two
         public System.Collections.Generic.IReadOnlyList<string> Languages { get; set; }
 
-        // The gallery card's audio (_3.1 step 9A): the SAME service, coordinator and mini-player as the wall's card, over a silent
+        // The gallery card's audio (_3.1 step 9A): the SAME service, coordinator and Mini as the wall's card, over a silent
         // ManualAudioOutput and a clock of its own. Audio time moves only through AdvanceAudio (a test) or, while AutoAdvanceAudio is on,
         // with real time (the developer looking at the gallery); every clip is a silent in-memory one (CardGalleryDefinitions.Clips)
         public ManualAudioOutput AudioOutput { get; } = new();
         public CardAudioService AudioService { get; private set; }
         public CardAudioCoordinator AudioCoordinator { get; private set; }
+        public MiniDriver Mini { get; private set; }
         // What starting an audio does while another plays (the wall's audio_when_another_starts)
         public string AudioMode { get; set; } = CardOptions.AudioSwitch;
         public bool AutoAdvanceAudio { get; set; } = true;
@@ -120,8 +121,18 @@ namespace TileStories.Card
             //   slow first frame); the motion itself is the real scene's to test (PoiCardSceneTests)
             Sheet.Root.style.transitionDuration = new StyleList<TimeValue>(new System.Collections.Generic.List<TimeValue> { new TimeValue(0f) });
             AudioService = new CardAudioService(AudioOutput, () => Media, () => _audioClock, () => AudioMode);
-            AudioCoordinator = new CardAudioCoordinator(AudioService, new MiniPlayerView(Sheet.Layer, AudioService), () => _shownSettings, () => Sheet.IsOpen);
-            // - the gallery has no wall to select a point on: the mini-player's tap shows the current entry again
+            var miniShell = new TsMini { name = "poi-card-mini" };
+            miniShell.AddToClassList("ts-card");
+            miniShell.AddToClassList("ts-theme-default");
+            miniShell.AddToClassList("poi-card-mini");
+            miniShell.style.display = UnityEngine.UIElements.DisplayStyle.None;
+            Sheet.Layer.Add(miniShell);
+            Mini = new MiniDriver(miniShell);
+            var miniFace = new CardMiniFace(AudioService);
+            Mini.Add(miniFace);
+            miniFace.Changed += Mini.Tick;
+            AudioCoordinator = new CardAudioCoordinator(AudioService, miniFace, () => _shownSettings, () => Sheet.IsOpen);
+            // - the gallery has no wall to select a point on: the Mini's tap shows the current entry again
             AudioCoordinator.Mini.OpenRequested += _ => Show(Index);
             // - the language chip: the gallery card is shown again in the language it names
             Sheet.LanguageRequested += code => { Language = code; Show(Index); };
@@ -193,6 +204,7 @@ namespace TileStories.Card
 
         private void Update()
         {
+            Mini?.Tick();
             if (AutoAdvanceAudio && AudioService != null) AdvanceAudio(Time.unscaledDeltaTime);
             if (AutoAdvanceVideo && VideoService != null) AdvanceVideo(Time.unscaledDeltaTime);
             var keyboard = Keyboard.current;
