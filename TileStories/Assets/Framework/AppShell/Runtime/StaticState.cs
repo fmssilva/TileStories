@@ -51,6 +51,8 @@ namespace TileStories.AppShell
             new Entry(typeof(TsNotice), TsNotice.ResetStaticState, "AppLook", "AppLookChanged"),
             new Entry(typeof(SubRowView), SubRowView.ResetStaticState, "AppLines"),
             new Entry(typeof(TsNavBar), TsNavBar.ResetStaticState, "AppHighlight", "AppHiLook", "AppDepth"),
+            // - the boxes the world's panels claim on the screen (their touches are theirs)
+            new Entry(typeof(ScreenUIHit), ScreenUIHit.ResetStaticState, "Claims"),
             // - the screens' registries, the router and its port, the launch (its preset, its state, the screens' host)
             new Entry(typeof(AppScreens), AppScreens.ResetStaticState, "Current", "Router", "Views"),
             new Entry(typeof(ScreenRouter), ScreenRouter.ResetStaticState, "Current"),

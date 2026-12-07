@@ -195,22 +195,6 @@ namespace TileStories.Wall
         }
     }
 
-    // A flat-frame box kept inside the screen's band (tapClampFlat): the box, whether it still lies on the wall's plane (false: a corner
-    // behind the phone, the float then faces the phone) and whether it moved
-    public readonly struct TapClamp
-    {
-        public readonly SpotBox Box;
-        public readonly bool Wall;
-        public readonly bool Moved;
-
-        public TapClamp(SpotBox box, bool wall, bool moved)
-        {
-            Box = box;
-            Wall = wall;
-            Moved = moved;
-        }
-    }
-
     // The piece's row on its edge (tcpFit): as it is, tight (the pill drops its icon), or wrapped (the pill on a line of its own over the discs)
     public enum TapRowFit
     {

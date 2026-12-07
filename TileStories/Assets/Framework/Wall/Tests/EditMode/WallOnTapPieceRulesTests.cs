@@ -69,14 +69,14 @@ namespace TileStories.Editor.Tests
         [Test]
         public void TheClamp_AsTheLab_FromTheFrontAndTurned_BehindThePhoneLeavesTheWall()
         {
-            var band = new SpotBand(8, 60, 382, 780);
+            var band = new TileStories.Services.ScreenBand(8, 60, 382, 780, 64, null);
             SpotBox? Seen(SpotBox b) => new SpotBox(1.1 * b.X + 5, 0.9 * b.Y - 3, 1.1 * b.W, 0.9 * b.H);
             SpotPoint Project(SpotPoint p) => new SpotPoint(1.1 * p.X + 5, 0.9 * p.Y - 3);
             SpotPoint Unproject(SpotPoint p) => new SpotPoint((p.X - 5) / 1.1, (p.Y + 3) / 0.9);
             foreach (var c in LabComposeExpected.Clamps)
             {
                 var b = new SpotBox(c[2], c[3], c[4], c[5]);
-                var r = c[1] == 1 ? OnTapSpotRule.Clamp(b, band, false, x => null, Project, Unproject) : OnTapSpotRule.Clamp(b, band, c[0] == 1, Seen, Project, Unproject);
+                var r = c[1] == 1 ? WallPanelKeepRule.Clamp(b, band, false, x => null, Project, Unproject) : WallPanelKeepRule.Clamp(b, band, c[0] == 1, Seen, Project, Unproject);
                 string what = string.Join(" ", c.Take(6));
                 Assert.AreEqual(c[6], r.Box.X, 1e-5, what);
                 Assert.AreEqual(c[7], r.Box.Y, 1e-5, what);
@@ -87,14 +87,14 @@ namespace TileStories.Editor.Tests
         [Test]
         public void TheKeptSpot_FollowsTheAnchor_TakesANearSolvedSpot_AndEasesOut()
         {
-            var o = OnTapSpotRule.KeptOffset(new SpotPoint(40, -120), new SpotPoint(0, 0), new SpotPoint(0, 60));
+            var o = WallPanelKeepRule.KeptOffset(new SpotPoint(40, -120), new SpotPoint(0, 0), new SpotPoint(0, 60));
             Assert.AreEqual((40.0, -180.0), (o.X, o.Y), "Media opened over the body: the float grew 60 at its top, the body stays");
-            Assert.IsTrue(OnTapSpotRule.TakeSolved(new SpotBox(100, 100, 50, 50), new SpotBox(105, 104, 50, 50)), "within 8 px: taken");
-            Assert.IsFalse(OnTapSpotRule.TakeSolved(new SpotBox(100, 100, 50, 50), new SpotBox(108, 100, 50, 50)), "8 px or more: the clamp holds");
-            var half = OnTapSpotRule.SlideAt(new SpotPoint(0, 0), new SpotPoint(100, 0), 150, 300);
+            Assert.IsTrue(WallPanelKeepRule.TakeSolved(new SpotBox(100, 100, 50, 50), new SpotBox(105, 104, 50, 50)), "within 8 px: taken");
+            Assert.IsFalse(WallPanelKeepRule.TakeSolved(new SpotBox(100, 100, 50, 50), new SpotBox(108, 100, 50, 50)), "8 px or more: the clamp holds");
+            var half = WallPanelKeepRule.SlideAt(new SpotPoint(0, 0), new SpotPoint(100, 0), 150, 300);
             Assert.AreEqual(87.5, half.X, 1e-9, "an ease-out cubic: 1 - (1 - 0.5)^3");
-            Assert.AreEqual(100, OnTapSpotRule.SlideAt(new SpotPoint(0, 0), new SpotPoint(100, 0), 10, 0).X, "Reduce Motion: at once");
-            Assert.AreEqual(100, OnTapSpotRule.SlideAt(new SpotPoint(0, 0), new SpotPoint(100, 0), 900, 300).X, "done");
+            Assert.AreEqual(100, WallPanelKeepRule.SlideAt(new SpotPoint(0, 0), new SpotPoint(100, 0), 10, 0).X, "Reduce Motion: at once");
+            Assert.AreEqual(100, WallPanelKeepRule.SlideAt(new SpotPoint(0, 0), new SpotPoint(100, 0), 900, 300).X, "done");
         }
 
         [Test]

@@ -19,7 +19,7 @@ namespace TileStories.Wall
     //     medium's own button, or Media with its chooser when it offers several (OnTapSettings.media); the search's summary card has
     //     its own list (found). A coming-soon place, or one with no card, offers none: its tag opens its card's Coming soon state;
     //   - in the world: the placement (the composer's Facing part: On the wall, Facing the phone; a lifted look always faces the phone)
-    //     and the line's entrance; the float's parts are OnTapComposeRule's plan (round L2b), where it stands OnTapSpotRule's.
+    //     and the line's entrance; the float's parts are OnTapComposeRule's plan (round L2b), where it stands WorldSpotRule's.
     // No action, medium or word is named here but the media slot's own key: each is the registry's.
     // Whether a press is a tap (a drag of the wall never taps a place) is one rule with the card's: README question 5.
     public static class OnTapRule

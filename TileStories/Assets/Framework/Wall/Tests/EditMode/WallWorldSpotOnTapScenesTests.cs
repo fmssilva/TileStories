@@ -1,25 +1,26 @@
-// Tests for OnTapSpotRule against the Lab's spot answers
+// Tests for WorldSpotRule against the Lab's On tap spot answers
 using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
+using TileStories.Services;
 using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
-    // Where the On-tap float stands (src/world/on-tap.js tapSpotSolve; test15j [world]'s kernels: beside its place, clear of its place,
+    // Where the On-tap float stands, through the one solver (WorldSpotRule; src/world/on-tap.js tapSpotSolve, now wall-panel.js wpSpotSolve; test15j [world]'s kernels: beside its place, clear of its place,
     // the markers, a model, the search and the bar, within Line at most; 20 cm: docked; MUTATE world "the solver blind to obstacles"):
     // the Lab's own answers on 18 scenes (LabSpotExpected, written by the Lab), then each rule alone
     [Category("Wall")]
-    public class WallOnTapSpotRuleTests
+    public class WallWorldSpotOnTapScenesTests
     {
-        private static readonly SpotBand Band = new SpotBand(LabSpotExpected.Band[0], LabSpotExpected.Band[1], LabSpotExpected.Band[2], LabSpotExpected.Band[3]);
+        private static readonly ScreenBand Band = new ScreenBand(LabSpotExpected.Band[0], LabSpotExpected.Band[1], LabSpotExpected.Band[2], LabSpotExpected.Band[3], 0, null);
 
         private static SpotBox Box(double[] b) => new SpotBox(b[0], b[1], b[2], b[3]);
 
-        private static TapTagPlace PlaceOf(string p) => p == "above" ? TapTagPlace.Above : p == "below" ? TapTagPlace.Below : TapTagPlace.Auto;
+        private static SpotPlace PlaceOf(string p) => p == "above" ? SpotPlace.Above : p == "below" ? SpotPlace.Below : SpotPlace.Auto;
 
-        private static TapSpot Solve(LabSpotExpected.Scene s) =>
-            OnTapSpotRule.Solve(new SpotPoint(s.Ax, s.Ay), s.W, s.H, PlaceOf(s.Place), s.Gap, 8, s.MaxPx,
+        private static WorldSpot Solve(LabSpotExpected.Scene s) =>
+            WorldSpotRule.Solve(new SpotPoint(s.Ax, s.Ay), s.W, s.H, new WorldSpotLook(PlaceOf(s.Place), s.Gap), 8, s.MaxPx,
                 new[] { Box(s.Own) }.Concat(s.Obstacles.Select(Box)).ToList(), Band, s.Prev);
 
         [Test]
@@ -51,10 +52,10 @@ namespace TileStories.Editor.Tests
             {
                 var r = Solve(s);
                 foreach (var o in new[] { s.Own }.Concat(s.Obstacles))
-                    Assert.IsFalse(OnTapSpotRule.Hit(r.Box, Box(o), 8), s.Name + ": clear of " + Box(o));
+                    Assert.IsFalse(WorldSpotRule.Hit(r.Box, Box(o), 8), s.Name + ": clear of " + Box(o));
                 Assert.IsTrue(r.Box.X >= Band.X0 && r.Box.X + r.Box.W <= Band.X1 && r.Box.Y >= Band.Y0 && r.Box.Y + r.Box.H <= Band.Y1, s.Name + ": in the band");
                 Assert.LessOrEqual(r.Length, s.MaxPx, s.Name);
-                var e = OnTapSpotRule.Near(r.Box, r.Anchor);
+                var e = WorldSpotRule.Near(r.Box, r.Anchor);
                 Assert.AreEqual((e.X, e.Y), (r.End.X, r.End.Y), "the line ends on the box's nearest point");
             }
         }
@@ -77,7 +78,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("r", Solve(Scene("small_float_sticky_right")).Side, "shown on the right before: kept");
             Assert.AreEqual("b", Solve(Scene("sticky_bottom_when_it_fits")).Side);
             Assert.AreEqual("t", Solve(Scene("sticky_side_no_longer_fits")).Side, "a marker now on the right: the side moves");
-            Assert.AreEqual(Solve(Scene("small_float_sticky_right")).Score, OnTapSpotRule.StickyBonus + 4, 1e-6);
+            Assert.AreEqual(Solve(Scene("small_float_sticky_right")).Score, WorldSpotRule.StickyBonus + 4, 1e-6);
         }
 
         [Test]
@@ -96,25 +97,22 @@ namespace TileStories.Editor.Tests
             var s = Scene("small_float");
             var flat = Solve(s);
             // the phone turned: everything above the marker is behind the camera
-            var turned = OnTapSpotRule.Solve(new SpotPoint(s.Ax, s.Ay), s.W, s.H, TapTagPlace.Auto, 0, 8, s.MaxPx,
+            var turned = WorldSpotRule.Solve(new SpotPoint(s.Ax, s.Ay), s.W, s.H, new WorldSpotLook(), 8, s.MaxPx,
                 new[] { Box(s.Own) }, Band, null, (x, y) => new ScreenPoint(x, y, y < s.Ay - 20));
             Assert.AreEqual("t", flat.Side);
             Assert.IsFalse(turned.Side.Contains("t"), "above is behind the camera: " + turned.Side);
         }
 
         [Test]
-        public void ReachScaleAndFacing()
+        public void ReachAndFacing()
         {
-            Assert.AreEqual(120, OnTapSpotRule.ReachPx(60, 2));
-            Assert.AreEqual(120, OnTapSpotRule.ReachPx(0, 2), "no Line at most: 60 cm");
+            Assert.AreEqual(120, ScreenScale.ReachPx(60, 2));
+            Assert.AreEqual(120, ScreenScale.ReachPx(0, 2), "no Line at most: 60 cm");
             var spot = Solve(Scene("small_float"));
-            Assert.AreEqual(13, OnTapSpotRule.LengthCm(spot, 2), 1e-9, "26 px at 2 px per cm");
-            Assert.AreEqual((1d, 1.1, 1.25), (OnTapSpotRule.Scale(0.5), OnTapSpotRule.Scale(1.1), OnTapSpotRule.Scale(3)));
-            var (box, end) = OnTapSpotRule.Facing(spot.Box, new ScreenPoint(380, 100), Band, new SpotPoint(195, 420));
+            Assert.AreEqual(13, ScreenScale.PxToCm(spot.Length, 2), 1e-9, "26 px at 2 px per cm");
+            var (box, end) = WallPanelKeepRule.Facing(spot.Box, new ScreenPoint(380, 100), Band, new SpotPoint(195, 420));
             Assert.AreEqual((Band.X1 - box.W, Band.Y0), (box.X, box.Y), "seen past the band's corner: kept inside it");
             Assert.AreEqual((box.X, box.Y + box.H), (end.X, end.Y), "the line to the box's nearest corner");
-            var band = SpotBand.Of(390, 844, 48, 16, 64);
-            Assert.AreEqual((16d, 112d, 374d, 764d), (band.X0, band.Y0, band.X1, band.Y1), "the Lab's tapBand");
         }
     }
 }

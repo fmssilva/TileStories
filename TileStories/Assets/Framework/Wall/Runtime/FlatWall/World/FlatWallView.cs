@@ -151,6 +151,8 @@ namespace TileStories.Wall
             var touches = EnhancedTouch.Touch.activeTouches;
             // - two fingers are the zoom's pinch (ARZoomGestureInput)
             if (touches.Count >= 2) { _dragging = false; return; }
+            // - a finger that started on a wall panel is the panel's (its content), never the pan
+            if (touches.Count == 1 && TileStories.Services.ScreenUIHit.IsClaimed(touches[0].startScreenPosition)) { _dragging = false; return; }
             if (touches.Count == 1) { Drag(touches[0].screenPosition, touches[0].phase == InputTouchPhase.Began); return; }
 #if UNITY_EDITOR
             var mouse = UnityEngine.InputSystem.Mouse.current;

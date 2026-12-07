@@ -7,7 +7,7 @@ namespace TileStories.Wall
     // The composed line's path from the marker's ring to the float's joint (the Lab's src/world/on-tap-compose.js tcpRoute, tcpBez,
     // tcpCoil, tcpCrosses, tcpLineSvg's points and x-ray, round L2b; Editor 1.3.5 Compose › Line, Line route; its passive rows: the line's
     // widths, the ring and the joint). Pure geometry in the layer's px (the flat frame on the wall, or the screen facing the phone); s the
-    // float's scale (OnTapSpotRule.Scale).
+    // float's scale (WorldSizeRule.DesignScale).
     //   - It leaves the ring (24 pt; 54 round a shown marker) toward the joint.
     //   - Direct, or no model, or a model the straight line misses: straight, or a soft S-curve for String and Pencil (18 segments).
     //   - Around a model it crosses: on the joint's side of the model box, 20 pt clear of it: String, Pencil and Spring an S-curve (24

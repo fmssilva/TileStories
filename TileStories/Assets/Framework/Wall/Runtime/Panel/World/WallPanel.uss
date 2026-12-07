@@ -1,0 +1,5 @@
+/* The wall panel's tones (WallPanelView): its line's core over its halo, the style's (one of the two always holds on the wall) */
+.ts-wall-panel {
+    --ts-wall-panel-line: var(--ts-ontap-line);
+    --ts-wall-panel-halo: var(--ts-ontap-halo);
+}

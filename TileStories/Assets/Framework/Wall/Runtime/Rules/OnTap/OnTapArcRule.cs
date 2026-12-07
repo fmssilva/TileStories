@@ -25,7 +25,7 @@ namespace TileStories.Wall
             return media != null ? media.Media : row.Take(OnTapRule.RowMax).ToList();
         }
 
-        // The arc for n discs round the marker a; bandY1 the screen band's foot (SpotBand.Y1); s the scale; null for none
+        // The arc for n discs round the marker a; bandY1 the screen band's foot (ScreenBand.Y1); s the scale; null for none
         public static TapArc Layout(SpotPoint a, int n, double bandY1, double s = 1, double radiusPt = RadiusPt)
         {
             if (n <= 0) return null;

@@ -100,17 +100,17 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(5, OnTapArcRule.Items(row, false).Count, "the row's cap");
             CollectionAssert.AreEqual(new[] { "then_now", "gallery" }, OnTapArcRule.Items(row, true).Select(b => b.Action), "Ring turn: Media's kinds take the slots");
 
-            var band = new SpotBand(16, 112, 374, 764);
+            var band = new TileStories.Services.ScreenBand(16, 112, 374, 764, 80, null);
             var anchor = new SpotPoint(195, 420);
             var arc = OnTapArcRule.Layout(anchor, 4, band.Y1);
             var model = new SpotBox(120, 300, 60, 100);
             var own = new SpotBox(175, 405, 40, 30);
             var obs = OnTapArcRule.Obstacles(new[] { own }, arc, model);
             Assert.AreEqual(3, obs.Count);
-            var spot = OnTapSpotRule.Solve(anchor, 160, 90, TapTagPlace.Auto, 0, 8, 200, obs, band);
+            var spot = WorldSpotRule.Solve(anchor, 160, 90, new WorldSpotLook(), 8, 200, obs, band);
             Assert.IsNotNull(spot);
-            Assert.IsFalse(OnTapSpotRule.Hit(spot.Box, arc.Box, 8), "clear of the arc's box");
-            Assert.IsFalse(OnTapSpotRule.Hit(spot.Box, model, 8), "clear of the model's box (decided)");
+            Assert.IsFalse(WorldSpotRule.Hit(spot.Box, arc.Box, 8), "clear of the arc's box");
+            Assert.IsFalse(WorldSpotRule.Hit(spot.Box, model, 8), "clear of the model's box (decided)");
             Assert.AreEqual(1, OnTapArcRule.Obstacles(null, null, model).Count);
         }
 
