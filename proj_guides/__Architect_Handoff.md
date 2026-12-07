@@ -445,7 +445,7 @@ Read this first in a new Architect chat, then `__AI_Architect.md`. It says where
   `voicerate/{self}` read view / write interact), `user` and `sample` (Ask Azu); then every guide's link is replaced.
 - **The spec is `_3.3_POI_Card_Styles.md`**: each part of the card and its Editor as the Lab shows it, with what Unity has today
   (Built / Partly / Not yet + the class). Section 17 lists the open items and the PROPOSED options.
-- **The Lab holds every good option of Unity's card** (the audit of 2026-11-01: `lab_src/AUDIT_DECISIONS.md`, `lab_src/audit/`).
+- **The Lab holds every good option of Unity's card** (the audit of 2026-11-01: `lab_src/AUDIT_decisions/_index.md`, `lab_src/audit/`).
   The self-test passes with no bad value.
 - **Next:** the developer improves the prototype step by step. First the PROPOSED options, one by one (keep or drop). Then the
   look and flow of each part. When a part is final, it becomes Worker blocks.

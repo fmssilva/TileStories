@@ -1,0 +1,107 @@
+# Cartão na parede + Mini + world container (WP)
+Limites: o tablet (o cartão do telemóvel como painel no mundo), o Mini (folha minimizada e faixa de controlos do tablet) e as regras do mundo que o tablet e o On tap usam (classes, tamanho, virar, faixa, escada, solver, linha única, esconder sob controlos). O conteúdo do On tap → `ontap.md`; Azu e voz → `guide-voice.md`; marcadores/etiquetas/LOD → `wall-markers.md`; cartão no ecrã → `card.md`; painel do guia, botão RA → `ar-screen.md`.
+Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n do DECISIONS.md em c6a687c.
+
+## Decisões
+### Tablet (o cartão na parede)
+- [ ] WP-01 · O tablet = o cartão do telemóvel inteiro (390 px de desenho) escalado como imagem, no contentor do mundo; texto M fixo; só a largura muda as linhas · ✅ V1f2/V1f3/V1f4 · DEC:159 · world/card-wall.js
+- [ ] WP-02 · Pele só do estilo: Premium borda fina de vidro denso; Playful moldura desenhada à mão (fita ligada por omissão, → ST); preso ao marcador por uma linha (→ WP-45) · ✅ V1f4 · V1f2; DEC:160 · world/card-wall.css
+- [ ] WP-03 · Aresta Premium: 1 px de vidro denso + aro + luz no topo + sombra (≤ 3 px visíveis, sem margem branca) · Dev V7f2 ✅ · V7d3; DEC:348 · world/card-wall.css
+- [ ] WP-04 · Sem cabeçalho, sem barra do cartão, sem botões, sem pega; imagem do herói até à borda (sem margem), nos dois estilos · Dev V1f3 ✅ V1f4 · DEC:161 · world/card-wall.js
+- [ ] WP-05 · Sem barra de secções na parede: o tablet rola pelos blocos; secções = tocar no lugar (Mini) → ecrã · ✅ V1f3 §1 D · DEC:163 · world/card-wall.js
+- [ ] WP-06 · Gestos: pinça = tamanho, arrastar (dois dedos/rato) = mover, um dedo rola, duplo toque repõe; depois de mexer só «Back to its place» no Mini (WP-28) · ✅ V1f3 §2 · V7f2; DEC:164 · world/wall-panel.js wpGestures
+- [ ] WP-07 · Andar pelo cartão como no telemóvel (scroll), sem tamanho de ecrã por bloco · Dev V1f3 ✅ · DEC:166 · world/card-wall.js
+- [ ] WP-08 · Página do tablet com 560 px de altura de desenho; o cartão rola dentro; esconde-se só quando um controlo lhe tapa o meio · rec. · V7f2; DEC:333 · world/card-wall.js
+- [ ] WP-09 · Com o guia: o tablet rola até ao bloco contado; frase acesa no bloco só quando o passo lê o texto do bloco (2 de 12); a legenda está sempre no Mini · ✅ V1f3 §4 · V1f4; DEC:165 · world/card-wall.js
+- [ ] WP-10 · Linha de história contada (r:) no tablet: palavras sob a abertura do bloco História, frase acesa (substituto do Lab); no Unity o toque abre a página da história · Dev V7f2 ✅ · V7f2, V7d3; DEC:334; DEC:349 · world/card-wall.js
+- [ ] WP-11 · Nó 4.9 «On the wall» antes do 4.8 Test: que blocos o tablet mostra (filtro `tags.imp` = Tells/Profundidade do visitante); dentro, «In the world» com «Its line» (→ WP-35) · rec. · V7f2, V1f4; DEC:335 · world/card-wall.js
+- [ ] WP-12 · Dados do 4.9: `D.card.onWall.world` no Lab (objeto que já existia); Unity `card.json › onTheWall.world` · rec. (pergunta) · V9L2; DEC:366 · world/card-wall.js
+- [ ] WP-13 · Linha do tablet: chips e nomes de modelos que ela cruza escondem-se; nomes da parede afastam-se dela (a escada) · rec. · V7d3; DEC:347 · world/card-wall.js
+- [ ] WP-14 · Onde abre uma história: Na parede (o Sobre/Story do On tap), nunca no toque do próprio marcador com a câmara desligada; Editor 7.2 › In the world · rec. · card-wall.js · world/card-wall.js
+- [ ] WP-15 · Tablet sem pausa, −10 s nem anterior/seguinte: ficam no Mini · ✅ V1f3/V1f4 · DEC:302 · —
+- [ ] WP-16 · Imagem do herói até à borda: construída na V7f2 · ✅ · DEC:298 · world/card-wall.js
+
+### Mini (folha minimizada; é também a faixa de controlos do tablet)
+- [ ] WP-17 · Mini fica NO LUGAR da barra principal por omissão; X fecha e a barra volta; «por cima da barra» = opção do Editor · Dev ✅ V1f2/V1f4 · DEC:129 · card/mini-player.js
+- [ ] WP-18 · Um só Mini com duas faces (cartão e guia); o dock deixa de ter Mini de parede; o mini leitor da L2c funde-se nele · Dev V1f ✅ · V1f2; DEC:130 · card/mini-player.js
+- [ ] WP-19 · Uma só folha de minimizar: a do cartão, com ou sem guia a falar; a legenda é a linha de baixo; sem «Azu is telling…» · Dev V1f ✅ · V1f2; DEC:238 · card/mini-player.js
+- [ ] WP-20 · Linha 1: X · foto+nome (toque = abre no ecrã) · cápsula + −10 s à direita do título, longe do X (só com o guia) · «pôr na parede» (minimizado) ou ⌄ (na parede) · Dev V1f2 ✅ V1f4 · DEC:131 · card/mini-player.js
+- [ ] WP-21 · Linha 2: legenda ao vivo (2 linhas, largura toda, margens pequenas) só quando o guia fala; sem legendas, a linha do lugar; ⌃ sai da cara do guia · Dev V1f2 ✅ · DEC:132 · card/mini-player.js
+- [ ] WP-22 · Cápsula do guia = um componente (cara do Azu, onda ao falar, anel = progresso da visita, toque = pausa/continuar, −10 s), no Mini ou no botão IA · rec. ✅ V1f4 · V1f2; DEC:133 · guide/ (capsule)
+- [ ] WP-23 · Opção «por cima da barra»: a cápsula vive no botão IA; −10 s e legenda ficam no Mini; o botão IA mantém o anel durante a visita · ✅ V1f4 · V1f2; DEC:134 · card/mini-player.js
+- [ ] WP-24 · X com o guia a falar → folha pequena «Stop the visit?» [Continue the visit] [Stop], sem bloquear o ecrã; guia calado → fecha logo; aviso de 5 s = opção; `D.guide.stopUndo` = «Ask first» · Dev V1f ✅ · V1f2/V1f4; DEC:135 · guide/controls.js miniStopAsk
+- [ ] WP-25 · Caixa da imagem: passo do guia num bloco com imagem/vídeo → caixa sobre o Mini até ao passo seguinte; toque abre o cartão a meio nesse bloco; automática, sem marca por bloco; o que fica por baixo esconde-se · Dev V1f ✅ · V1f2, V1f4 e; DEC:136 · card/mini-player.js (mpop)
+- [ ] WP-26 · Mini mostra pausa sempre que o guia fala (não só numa visita) · rec. · V1b E; DEC:141 · card/mini-player.js
+- [ ] WP-27 · Estado «na parede»: o Mini é a faixa de controlos do tablet: X · lugar (toque = ler no ecrã) · ⌄ tira da parede; nunca aparecem os dois · ✅ V1f3 §5, V1f4 · DEC:162 · card/mini-player.js
+- [ ] WP-28 · «Back to its place» antes do ⌄, só enquanto o tablet está mexido (o duplo toque faz o mesmo) · ✅ V1f3 §2, V1f4 g · V7f2 · card/mini-player.js
+- [ ] WP-29 · Um só botão para a parede: «pôr na parede» (minimizado) ↔ ⌄ (na parede); Ecrã = tocar no nome nos dois estados · ✅ V1f4 · DEC:321 · card/mini-player.js
+- [ ] WP-30 · Entra como painel (efeito do estilo, 1.2.9) só a 1.ª vez que aparece, nunca num redesenho · rec. · mini-player.js · card/mini-player.js
+- [ ] WP-31 · A casa do Azu fica acima do Mini e volta quando ele sai · rec. · V1d (código) · world/guide-button.js
+- [ ] WP-32 · Editor: conteúdo do Mini enquanto o guia fala no 4.1 (`D.guide.miniCtl`); lugar do Mini no compositor do ecrã RA (→ AR-20) · ✅ V1f4 · card/mini-player.js
+
+### World container (regras partilhadas pelo tablet e pelo On tap)
+- [ ] WP-33 · Um «Painel na parede» (world container) reutilizável, componente da tab App em contexto mundo: âncora + linha, regra de tamanho, virar para mim, pinça/arrastar, esconder sob controlos; serve On tap e tablet (outros depois); conteúdo desenhado à sua largura e escalado inteiro · Dev V1f2 + V9 ✅ · DEC:210 · world/wall-panel.js
+- [ ] WP-34 · O componente «Painel na parede» vive na tab App (contexto mundo) · Dev V1f2 ✅ · V9; DEC:88 · world/wall-panel.js
+- [ ] WP-35 · Classes do mundo (Painel, Azu+balão, Marcador, Etiqueta, Linha, Remendo) com Virar, Tamanho, Cede a, Esconde sob controlos; casa = a parede; 2.5 «In the world» (opção B); App só tem as omissões do código · Dev V9 ✅ · V9 §2; DEC:211 · world/world.js WORLD_DEF
+- [ ] WP-36 · Tabela `D.wall.world` em Marker Config › 2.5, cada classe uma linha recolhida; «Cede a» só leitura · rec. · V7f2; DEC:329 · editor/world-rows.js
+- [ ] WP-37 · Contentor = só regras gerais (margem da faixa, quem cede só leitura, teto de virar, sob um controlo aberto, «legível até ~1,1 m») + lista só leitura «quem usa e o que muda» com ›; linhas sem célula nomeadas com a sua casa (linha do On tap → 2.7, linhas guia → 2.5 Displacement, fio do balão → 7.2, rotas → 6.1) · Dev 06 dez ✅ · V9L2; DEC:363 · editor/world-rows.js
+- [ ] WP-38 · Cada cliente configura no SEU nó («In the world»): On tap 2.7 (`D.app.onTap.world`), cartão 4.9 (`D.card.onWall.world`), Azu 7.1 (`D.guide.azu.world`), marcadores 2.4, etiquetas 2.3, remendos 3.1.4; nunca ir a outra tab; vazio herda (cliente › contentor › código), a cinzento; valor posto com «Own · Reset» · Dev 06 dez ✅ · V9L2; DEC:227; DEC:364 · editor/world-rows.js wcPart
+- [ ] WP-39 · Um resolvedor `worldClassOf` (Lab) = `WorldClasses` + world.json + ficheiro do dono (Unity); omissões só no código (`WORLD_DEF`), nunca editadas · rec. · V9L2; DEC:365 · world/world.js worldClassOf
+- [ ] WP-40 · Tamanho do painel: 60 cm reais, entre 20 % e 60 % da largura do ecrã, conteúdo escalado; piso 20 % com pinça (a 20 % as letras são pequenas: aproxima-se ou pinça); linha passiva «legível até ~1,1 m» · Dev V1f2/V1f3 ✅ + V9 · DEC:213 · world/wall-panel.js wpPanelPx
+- [ ] WP-41 · O piso de 20 % substitui o limite 40 %/55 % · Dev V1f2 ✅ · DEC:167 · world/wall-panel.js
+- [ ] WP-42 · Escala única do painel (60 cm ↔ 390 px) com piso de toque de 44 pt para o On tap (no telemóvel fica sempre a 0,92) · rec. (pergunta) · V7f2; DEC:332 · world/wall-panel.js wpScale
+- [ ] WP-43 · Virar para mim: um slider 0-90° (0 = plano da parede, 90 = sempre para a câmara), omissão 30°, é um teto; só a classe «cap» o usa, vem do contentor; Azu, marcador, linha e remendo sem teto próprio · Dev V1f2 + V9 ✅ · V9L2; DEC:182 · world/world.js worldTurn
+- [ ] WP-44 · Teto de virar no kit: `WorldClasses` com `null` para as classes sem teto · rec. · V9L2; DEC:367 · world/world.js
+- [ ] WP-45 · Linhas (fio do cartão, On tap, linhas guia) = um componente de linha: pele no estilo, comprimento na classe; Lab `wpLineSvg` (anel no marcador 24/54 pt, ponto da junta, x-ray atrás do modelo, à volta do modelo no lado livre); Unity WorldLineView · ✅ V9 §4 · V9, V2c; DEC:216; DEC:417 · world/wall-panel.js wpLineSvg
+- [ ] WP-46 · «Line at most» do On tap passa a linha da classe Painel (sai do 2.7) · rec. · V9; DEC:183 · world/wall-panel.js wpReachPx
+- [ ] WP-47 · Um só caminho: uma linha `wpLineSvg` (eram 3), um encaixe na faixa `wpClampBand`/`wpFit` (eram 2), uma caixa vista `wpSeenBox` (eram 2) · rec. · V2c; DEC:411 · world/wall-panel.js
+- [ ] WP-48 · Escada de prioridade: Painel aberto › Azu › Marcadores › Etiquetas; Linhas e Remendos nunca se mexem; a ordem de quem cede é uma só, no contentor · Dev V9 ✅ · V9; DEC:212 · world/world.js
+- [ ] WP-49 · Uma faixa livre `worldBand` (substitui wallLabelBand, wallUnderSheet, tapBand, wtTopBand/wtFootBand) + controlos abertos `WORLD_CONTROLS` (Mini, folhas, painel do guia, pop-out, pergunta de parar, dock, palavras do guia) · rec. · V7f2; DEC:330 · world/world.js
+- [ ] WP-50 · Um solver `wpSpotSolve` para On tap, tablet e balão do Azu · rec. · V7f2; DEC:331 · world/wall-panel.js wpSpotSolve
+- [ ] WP-51 · O lugar do balão do Azu vem do `wpSpotSolve`, os pés do Azu como obstáculos por candidato (sai `wtHomeSolve`) · rec. · V7d3; DEC:346 · world/wall-panel.js
+- [ ] WP-52 · Solver: o lado com mais parede livre dentro do alcance da linha, longe da caixa do lugar (regiões, marcador, modelo de pé), dos outros marcadores e modelos, da faixa da pesquisa e da barra, do botão do guia e do dock; o lado mantém-se enquanto cabe · rec. · on-tap.js (M2), wall-panel.js · world/wall-panel.js wpObstacles
+- [ ] WP-53 · Sem lugar no alcance: o painel mantém à vista um alvo de toque da sua linha desse lado · rec. · V7h0 (código) · world/wall-panel.js wpPlace
+- [ ] WP-54 · O que fica por baixo de um controlo aberto esconde-se (nomes, marcadores, etiquetas, ponteiros); a âncora do tablet nunca se esconde · ✅ V1f4 · V1b H; DEC:137 · world/wall-panel.js wpUnder
+- [ ] WP-55 · Editor 2.5 «No mundo»: tabela de classes primeiro, depois LOD · Zoom · Deslocamento · rec. · V9; DEC:275 · editor/world-rows.js
+- [ ] WP-56 · Migração: `D.wall.world` (Lab), `WallConfigData.world_classes` (Unity); plano `WC_world_container_plano.md` (9 duplicações, W0-W10, 12 decisões) · Dev 06 dez ✅ (aprovado) · Refresh §10.2; DEC:217 · —
+- [ ] WP-57 · Confirmar que o world container está bem feito no Lab, para todos os componentes do mundo o usarem (Lab e Unity) · Dev 07 dez · DEC:423 · world/wall-panel.js
+- [ ] WP-58 · Ficam fora do contentor (não são painéis): etiquetas de factos do palco e balão preso do Azu; para a ronda do Azu · rec. · V2c §0 · world/world-stage.js, world/balloon-leash.js
+
+## Rejeitado / substituído
+### Tablet (o cartão na parede)
+- [ ] WP-80 · Painel vs Leque como escolha do Editor (V1b F), `D.guide.cwForm` · ❌ substituído por WP-02 (forma vem do estilo) · DEC:318 · —
+- [ ] WP-81 · Cabeçalho X · Ecrã‖Parede · ⌄ no tablet e barra do cartão (V1f2) · ❌ substituído por WP-04 + WP-27 · DEC:320 · —
+- [ ] WP-82 · Botões anterior/seguinte de bloco no tablet (Dev V1) · ❌ substituído por WP-15 · DEC:304 · —
+- [ ] WP-83 · Legenda dentro do tablet; opção «linha/palavras/ambas» · ❌ substituído por WP-09 (letras de 7 px a 45 %) · V1f3 §4 · —
+- [ ] WP-84 · Barra do cartão no pé do tablet (A), compacta (B) ou no ecrã (C) · ❌ substituído por WP-05 · V1f3 §1 · —
+- [ ] WP-85 · «Prender à parede» e «maior/menor» · ❌ a pinça e o contentor fazem-no · V1f3 §2 · —
+
+### Mini (folha minimizada; é também a faixa de controlos do tablet)
+- [ ] WP-86 · Mini «folha pequena acima da barra» (V1b) · ❌ substituído por WP-17 · DEC:316 · —
+- [ ] WP-87 · Cápsula à esquerda do título (V1f2) · ❌ substituído por WP-20 · DEC:317 · —
+- [ ] WP-88 · Dois botões Ecrã e Parede + cápsula (V1f3): o nome ficava «The…» · ❌ substituído por WP-29 · V1f4 · —
+- [ ] WP-89 · Mini leitor à parte (L2c §4) · ❌ substituído por WP-18 · DEC:325 · —
+- [ ] WP-90 · «X para e fecha» sem perguntar · ❌ substituído por WP-24 · V1f2 · —
+- [ ] WP-91 · Linha «Azu is telling…» · ❌ substituída pela legenda (WP-21) · V1f2 · —
+- [ ] WP-92 · 1.3.4 «Mini player's place» · ❌ substituído pelo compositor (AR-20) · V1f4 · —
+
+### World container (regras partilhadas pelo tablet e pelo On tap)
+- [ ] WP-93 · Limite de tamanho 40 %/55 % (V1f2) · ❌ substituído por WP-40 · DEC:319 · —
+- [ ] WP-94 · Nome sob painel aberto sobe com linha fina (V4 #3) · ❌ substituído por WP-54 · DEC:322 · —
+- [ ] WP-95 · «Wall settings» na tab App (Dev V1f3, estudo) · ❌ respondido B na V9: tabela na parede (WP-35) · DEC:218 · —
+- [ ] WP-96 · Clientes configurados no contentor (decisão 6 do WC, passo W4 original) · ❌ substituído por WP-38 · Dev 06 dez · —
+- [ ] WP-97 · Solvers próprios `tapSpotSolve` + `wtHomeSolve` + `cwPlace`; 3 conversões cm → px · ❌ substituído por WP-50/WP-40 · V9 · —
+
+## Conflitos / por confirmar
+### Tablet (o cartão na parede)
+- [ ] WP-C1 · «Reutilizar o Mini como base do tablet? símbolo de ecrã no tablet» (Dev V1f3) · rec. (V2c): o tablet é o cartão inteiro; o ecrã é o toque no lugar do Mini · DEC:300 · —
+- [ ] WP-C2 · Chave dos dados: `D.card.onWall.world` (Lab) vs `onTheWall.world` (Unity) · rec.: alinhar o Lab ao Unity na ronda de dados · V9L2 · —
+
+### Mini (folha minimizada; é também a faixa de controlos do tablet)
+- [ ] WP-C3 · Foto com a cápsula: V1f4 ✅ «X · foto e nome» em todos os estados vs build V7f2 «sem foto enquanto a cápsula ou Back to its place aparecem» (o nome lia «The…») · rec.: confirmar com ele; até lá o build (nome ganha espaço); a página V1f4 é que tem o ✅ · V1f4, mini-player.js · —
+- [ ] WP-C4 · Caixa da imagem diz «Azu is showing …» vs WP-19 «sem Azu is telling…» · rec.: a caixa mostra só o título do bloco (o Azu já se vê na cápsula) · V2c print c_mini_image · —
+- [ ] WP-C5 · Ícone «pôr na parede» e ícones Ecrã/Parede mais claros (Dev V1, V1f4) · por responder · V1, V1f4 (casa: card.md) · —
+
+### World container (regras partilhadas pelo tablet e pelo On tap)
+- [ ] WP-C6 · Escala única com piso 44 pt (WP-42) foi pergunta na V7f2 · por confirmar · V7f2 · —
+- [ ] WP-C7 · Escada «Painel aberto › Azu» (WP-48) vs prints V2c: o Azu flutuante fica por cima do tablet e do cartão acostado · rec.: o Azu cede (encosta à borda livre) enquanto um painel está aberto · V2c c_wall_*, t_docked · —

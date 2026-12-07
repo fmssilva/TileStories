@@ -1,0 +1,91 @@
+# On tap (OT) — o painel que abre ao tocar num lugar, a Sub-row de Média, a linha até ao marcador e o cacho de balões
+Limites: corpo, imagem, palavras, botões, Média e a sua Sub-row, cacho/Balão, entrada, cartão da pesquisa acostado; a linha até ao marcador desenha-se com o componente único do contentor (WP, secção World container). Lugar, tamanho, virar, faixa e solver → `wall-panel.md`. Aspeto dos componentes e estados → `app-tab.md`, `styles.md`. Marcadores e etiquetas → `wall-markers.md`.
+Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n do DECISIONS.md em c6a687c.
+
+## Decisões
+### Painel, botões e cacho
+- [ ] OT-01 · Premium abre no Leque (uma peça: imagem até à borda, palavras numa rampa do tom da imagem, fila na mesma superfície); Playful = Cacho de balões; Placa fica receita · Dev ✅ L3b (02 dez) · L3b §10, L3c, V2, V8 #11, V7d2; DEC:175 · world/on-tap-compose.js TAP_RECIPES
+- [ ] OT-02 · Receita por estilo = dado do estilo (`onTap`, `themeOnTapOf`); sai `TAP_STYLE_RECIPE`; desenho pelo gerador; ratchet do On tap a 0 · rec. · V2b2, V7i; DEC:379 · components/registry.js
+- [ ] OT-03 · Corpo = 1.ª linha de Compor, nunca muda sozinho; opção impossível a cinzento com a razão; só Corpo/Receita mudam outras partes, nomeadas, num Desfazer · Dev ✅ L3b · L3b §1; DEC:176 · on-tap-compose.js tapComposeResolve
+- [ ] OT-04 · Rodar o telemóvel nunca muda o corpo; o painel fica e desliza para dentro do ecrã; só Folha, cartão da pesquisa e painel sem lugar acostam · Dev ✅ L3b · L3b §2; DEC:177 · on-tap.js tapSpotKeep
+- [ ] OT-05 · Cacho: um só fio principal do marcador ao nó do balão principal (sem nó solto no ar) · Dev ✅ L3b · L3b §3; DEC:178 · wall-panel.js wpLineSvg
+- [ ] OT-06 · Cacho preso num ponto: o fio de cada balão pequeno junta-se ao fio principal na «mão» (`TAP_DECL.bunch.hand_pt` sob o nó); os pequenos em leque para cima a partir dela, debaixo do balão principal, fios curvos · Dev ✅ L3b/L3c + Dev V2 «linhas curvas naturais» · L3b §3, L3c (código), V2b · on-tap-compose.js TAP_DECL.bunch, tcpBunchFit
+- [ ] OT-07 · Pequenos mais pequenos, juntos, tamanhos ligeiramente diferentes e estáveis (`bunch.sizes`); toque ≥ 44 pt · Dev ✅ L3b · L3b §3 · on-tap-compose.js
+- [ ] OT-08 · Cacho assimétrico: Guia em baixo à esquerda; Sobre, Média, Guardar sobem pela direita até à foto; principal ~27 % da largura do balão, outros ~22 % · Dev V2 (04 dez) + V2b rec. · DEC:195 · on-tap-compose.js tcpBunchFit
+- [ ] OT-09 · Peça de imagem: no balão, mais um balão com a imagem atrás do ombro (`pic_at`); ao lado de um painel, placa flutuante · Dev ✅ L3b · L3b §5 · on-tap-compose.js tcpBunchItems
+- [ ] OT-10 · Imagem cobre sempre a moldura (centrada no lugar, nunca esticada) em todas as receitas · Dev ✅ L3b · L3b §5; DEC:180 · on-tap-compose.js tcpPicturesFit
+- [ ] OT-11 · Botões: no máx. 4-5, uma linha que nunca quebra (`TAP_ROW_MAX` 5; mais = aviso no Editor); ordem Guia · Sobre ⓘ · Média · Guardar; sai «Story»; palavra `tap_about` · Dev V2 ✅ · V2, V2b, V2c; DEC:190 · world/on-tap.js
+- [ ] OT-12 · Principal = o 1.º botão (Guia), uma ação principal por vista; Premium pílula de acento; Playful balão maior na cor de acento · Dev V2 (pergunta) → V2b/V2c rec. · DEC:412 · on-tap-compose.js tcpBtn
+- [ ] OT-13 · Principal sobre a câmara = acento nos dois modos (Botão e Botão de ícone); a tinta escura fica só para Selecionado · rec. · V2b2 §1 · components/ (tab App 1.2.4)
+- [ ] OT-14 · Toque na imagem ou no painel = Sobre (cartão a meio) · rec. · V2b dec. 4 · on-tap.js
+- [ ] OT-15 · Média abre a 2.ª linha no mesmo painel = Sub-row da tab App (→ OT-44); Média fica selecionado; os outros continuam ativos; nunca outra página · Dev V2 ✅ · V2, V2b2, V2c; DEC:191 · on-tap-compose.js tcpSub
+- [ ] OT-16 · «Sub-buttons open» = Sub-row (Fila · Radial) · Ring turn (só com Arco); saem Inline swap, Arc fan, Float up · rec. · V2c; DEC:413 · on-tap-compose.js TAP_PARTS.sub
+- [ ] OT-17 · Escolher um média abre-o; a imagem do painel NÃO muda (nada se toca dentro do painel) · Dev 06 dez ✅ · V2b2; DEC:204 · on-tap-compose.js
+- [ ] OT-18 · «2.8 km · Go see it» nunca com o On tap aberto (links no bloco Visitar do cartão) · Dev V2 ✅ · V2, V2c; DEC:192; DEC:416 · on-tap.js
+- [ ] OT-19 · Linha guia na cor da face do painel + aresta fina (contraste pela aresta) · Dev V2 ✅ · V2, V2b dec. 8; DEC:193 · world/wall-panel.css
+- [ ] OT-20 · Marcador com modelo/região visível por omissão e selecionado enquanto aberto (cor da categoria) — ver Conflito OT-C2 sobre o anel · Dev ✅ L3b · L3b §6 · on-tap-compose.js (marker), world/world.js drawWallPoint
+- [ ] OT-21 · Etiqueta clicável → On tap; toque no modelo 3D/região também abre; os três abrem o mesmo painel · Dev V2 ✅ · V2, V2b; DEC:194 · world/world.js
+- [ ] OT-22 · Pequenos = cores de papel da tab App (→ ST, V7d2: Guia sol, Sobre céu, Média rosa, Guardar menta); «Cor do corpo» no principal; palavras na tinta do papel ≥ 4,5:1 · Dev ✅ L3b §4 (cores atualizadas pela V7d2) · DEC:179 · on-tap-compose.js TAP_PARTS.tint
+- [ ] OT-23 · Ações do cartão no On tap mantêm as cores por papel · Dev ✅ L3b · DEC:168 · on-tap-compose.js
+- [ ] OT-24 · Só peças da tab App: Botão (Principal), Botão de ícone, Chip, Sub-row; balões Playful = Botão de ícone com material Balão (volume, brilho, lábio), nada mate nem desenhado pelo On tap · Dev 06 dez ✅ · V2b, V2b2, V2c; DEC:200 · on-tap-compose.js tcpBtn
+- [ ] OT-25 · Material por uso: o On tap pede Botão de ícone em Balão (o componente veste o material pedido) · rec. · V2c; DEC:415 · components/registry.js
+- [ ] OT-26 · Aberto/Selecionado = um só estado do componente da tab App (Vidro: disco cheio de tinta escura, ícone claro; Balões: carregado no lábio, tom fundo do papel, ícone branco); sai o ✓ · rec. · V2b2 §1 A, V7m · components/ (1.2.4)
+- [ ] OT-27 · Guardado = coração cheio + «Saved» (cor → Conflito OT-C1) · Dev V2 ✅ (cheio) · V2, V2c; DEC:418 · on-tap-compose.js tcpBtn
+- [ ] OT-28 · Sem Azu a espreitar; um só Azu (o flutuante) · Dev V2 ✅ · DEC:197 · world/guide-button.js
+- [ ] OT-29 · Realce atrás do nome = Destaque Pincel da tab App (pintado à mão), nunca peça do On tap · Dev 06 dez ✅ · V2, V2b2, V7i; DEC:205 · components/frames.js
+- [ ] OT-30 · Playful escuro «a computador» = causa no estilo global (→ ST, V7k) · Dev 06 dez · DEC:206 · components/frames.js
+- [ ] OT-31 · On tap = conteúdo do painel na parede (world container): lugar, tamanho, virar e linha são da classe Painel (→ WP-33) · rec. · V9, V7f2, V2c; DEC:184 · wall-panel.js
+- [ ] OT-32 · On tap sem lugar (vindo da pesquisa) usa os mesmos botões do compositor e a Sub-row (sai o 2.º desenho) · rec. · V2c · on-tap-compose.js
+- [ ] OT-33 · Deitado: Leque numa peça larga (imagem à esquerda das palavras); cacho ao lado do balão (`land_k`); Média aberto substitui a frase pelos tipos · rec. · L3e §6; DEC:181 · on-tap-compose.js
+- [ ] OT-34 · Texto L/XL ao alto: os tipos sobem e saem (`big_from/to`), longe do marcador; tomam o lugar dos outros pequenos · rec. · L3e (código) · on-tap-compose.js tcpBunchFit
+- [ ] OT-35 · Leque: véu mínimo para 4,5:1 nos píxeis reais (alvo 4,8); rampa no tom da própria imagem (claro: papel; escuro: fundo) · Dev ✅ L3b §10 · L3b, L3c · on-tap-compose.js tcpRampTone
+- [ ] OT-36 · Elevação: plano · elevado (10 cm, máx. 12) · em camadas (imagem, palavras, botões); Leque em camadas por omissão · Dev ✅ L3b §9 · on-tap-compose.js TAP_DECL.lift_cm
+- [ ] OT-37 · Todas as Linhas (Reta, Fio, Mola, Haste, Poste, Lápis) com todos os corpos; «À volta» a cinzento para haste e poste · Dev ✅ L3b §7 · on-tap-compose.js TAP_PARTS.line
+- [ ] OT-38 · Repouso: ≤ 4 pt e 3°, pausa ao tocar; tocar no centro acerta sempre · Dev ✅ L3b §13 · on-tap-compose.js idle
+- [ ] OT-39 · Entrada: a linha desenha-se do marcador, o painel chega pela Entrada da receita, botões um a um; Premium Rise from its anchor, Playful Bounce from its anchor; fechar volta ao marcador; Calm linha parada; Reduzir = fade · rec. · V2b «Movimento», on-tap.js · on-tap.js
+- [ ] OT-40 · Editor 2.7: etiqueta de cada botão no seu item; sub-botões de Média dentro do item Média; «Guardado» no Guardar; sem barra «Aa» · Dev ✅ L3b §11 · editor/ (2.7)
+- [ ] OT-41 · V2 rec.: leitor «Go see it» esconde-se com On tap aberto deitado; «No corpo» a cinzento em Balão; no Leque só Cartão se escolhe; a pílula vai ao 1.º botão; a imagem voa já dentro da peça; L/XL → etiquetas numa linha por baixo · rec. · V2; DEC:185 · on-tap-compose.js
+- [ ] OT-42 · Cartão da pesquisa acostado em baixo: foto, símbolo, nome, distância, resumo, Sobre · Guardar · Take me there, ✕; o ponteiro nomeia o lugar · rec. · P10.7c/d, on-tap.js · on-tap.js (D.app.onTap.found)
+- [ ] OT-43 · As páginas de outros domínios não mostram o On tap (domínio próprio, dentro do world container) · Dev 06 dez ✅ · DEC:198 · —
+
+### Sub-row (Linha que abre, componente da tab App 1.2.4, usado por Média)
+- [ ] OT-44 · Um botão de uma linha abre uma 2.ª linha por baixo; o botão fica Selecionado; os outros continuam ativos; nunca abre outra página; componente da tab App, nunca desenho de um domínio · Dev 06 dez ✅ · V2b, V2b2, V7i; DEC:378 · components/nav.js COMPONENTS.subRow
+- [ ] OT-45 · Opção B exata: traço curto sob o botão aberto + traço longo a toda a largura no topo da 2.ª linha, com a mesma espessura e cor (efeito «separador escolhido» mínimo); Premium e Playful iguais · Dev 06 + 07 dez ✅ · V2b2, V2c; DEC:203 · components/nav.css
+- [ ] OT-46 · Botão + traços levantados (z por cima de tudo); podem tapar os vizinhos; um vizinho visível continua tocável · Dev 06 dez ✅ · V2b2 · components/nav.css
+- [ ] OT-47 · 2.ª linha: botões compactos, uma só linha; se não cabem, desliza com névoa na margem direita (padrão da tab App, como a fila de chips); nunca duas linhas · Dev 07 dez ✅ · V2c; DEC:424 · components/nav.js (ts-subrow--over)
+- [ ] OT-48 · Layout: Fila (omissão) · Radial (arco ao lado do botão aberto; abre para o lado livre); Radial testado no cacho e não recomendado (tapa Sobre e Guia, compete com os balões) · Dev 07 dez pediu o teste → rec. Fila · V2c; DEC:426 · components/nav.js options.layout
+- [ ] OT-49 · Aceita os botões do cliente e só a 2.ª linha («alone», margem própria) para o cacho; linha longa na cor do realce · rec. · V2c; DEC:414 · components/nav.js
+- [ ] OT-50 · Opção «Lines»: Short + long (omissão) · Long only · rec. · nav.js · components/nav.js options.lines
+- [ ] OT-51 · Entra com «A panel enters» do estilo a partir do botão (Vidro Grow · Balões Bounce from its anchor) e volta a ele; Reduzir movimento = aparece já · rec. · V2b2 §2 · core/effects.js
+- [ ] OT-52 · Candidatos (sem mudar agora, cada um decide no seu domínio): chips de filtro do Explorar, secção Média do cartão, Definições › Tamanho do texto · rec. · V2b2 §2 · —
+- [ ] OT-53 · Nome no índice «Sub-row» (PT «Linha que abre»), não «Opening row» (confunde com o Open Row 4.6) · rec. · V2b2 §2 · EDITOR_INDEX.md 1.2.4
+- [ ] OT-54 · Unity: SubRowView (Painter2D, nativo) aceita filhos do cliente · rec. · V2c · —
+
+## Rejeitado / substituído
+### Painel, botões e cacho
+- [ ] OT-80 · Leque em arco dos tipos a partir do balão Média (Dev V2 «experimentar», V2b rec. 3) · ❌ substituído por OT-15/OT-44 (Dev 06 dez, V2b2) · V2b · —
+- [ ] OT-81 · Tipos de Média a florir à volta do balão Média (L3c) · ❌ substituído por OT-15 · L3c · —
+- [ ] OT-82 · Funil translúcido / envolvente para a 2.ª linha (V2b rec. 2, V2b2 A) · ❌ substituído por OT-45 (opção B) · V2b, V2b2 · —
+- [ ] OT-83 · Inline swap, Arc fan, Float up · ❌ looks locais, saem (V2c) · V2c · —
+- [ ] OT-84 · Cores de papel L3b (Guardar coral, Multimédia menta, Jogar uva) · ❌ substituídas pela V7d2 (OT-22) · L3b §4 · —
+- [ ] OT-85 · Botão «Story»/História no On tap · ❌ substituído por Sobre ⓘ (OT-11) · V2 · —
+- [ ] OT-86 · Tipo escolhido toca na imagem do painel, ⤢ ecrã inteiro (V2b rec. 7) · ❌ substituído por OT-17 · V2b, V2b2 · —
+- [ ] OT-87 · Botão aberto = letra mais grossa + anel (L3b §8) · ❌ substituído por OT-26 · L3b · —
+- [ ] OT-88 · Receita local `TAP_STYLE_RECIPE` + regras `ts-style-*`; balões mate sem material · ❌ substituído por OT-02/OT-24 · DEC:10 · —
+- [ ] OT-89 · Mancha de pincel atrás do nome como peça do On tap (V2b rec. 6) · ❌ substituído por OT-29 · V2b · —
+- [ ] OT-90 · Parte «Facing» (Wall · Phone) e `TAP_DECL.hinge_deg` · ❌ substituído por WP-43 · V9 · —
+
+### Sub-row (Linha que abre, componente da tab App 1.2.4, usado por Média)
+- [ ] OT-91 · Separador + envolvente à volta da 2.ª linha (V2b2 rec. A) · ❌ Dev escolheu B (06 dez) · V2b2 · —
+- [ ] OT-92 · Só sombra (V2b2 C); funil translúcido (V2b) · ❌ substituídos por OT-45 · V2b, V2b2 · —
+- [ ] OT-93 · Duas linhas de tipos quando não cabem · ❌ substituído por OT-47 · V2c · —
+
+## Conflitos / por confirmar
+### Painel, botões e cacho
+- [ ] OT-C1 · Coração guardado: vermelho (Dev V2 Playful; V2b rec. #D7263D nos dois) vs V2c «decidir no papel Guardar da tab App» (build: tinta do papel) · rec.: vermelho = papel «Saved» da tab App, nos dois estilos (pedido dele, um significado) · V2, V2b, V2c; DEC:196 · —
+- [ ] OT-C2 · Marcador aberto: Dev V2 «o contorno do marcador não se mexe» (V2b: «sem anéis por cima») vs L3b §6 «anel nos dois tons da linha» (build V2c: anel duplo) · rec.: Dev V2 ganha (mais recente): selecionado só pela cor, sem anel extra · V2, L3b · —
+- [ ] OT-C3 · Guia é Principal (acento, OT-12/13) e papel «Guia sol» (OT-22) · rec.: Principal ganha (acento); sol só quando não é o 1.º · V2b2, V7d2 · —
+- [ ] OT-C4 · V2c (On tap + tablet + Mini) à espera do OK dele; V2b substituída pela V2c · por confirmar · DEC:309 · —
+
+### Sub-row (Linha que abre, componente da tab App 1.2.4, usado por Média)
+- [ ] OT-C5 · Onde recolher (↑): V2b2 «no fim da 2.ª linha (Vidro) / no balão Média (Balões)» vs V2c sem ↑ (a fila desliza) · rec.: tocar de novo no botão aberto recolhe; «Less/Menos» só para o leitor de ecrã · V2b2, V2c · —

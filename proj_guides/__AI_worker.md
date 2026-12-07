@@ -25,7 +25,10 @@ Worker only. You build one round, as the Architect's subagent. The developer nev
 - **ctx.py runs** (fallback `10` §0).
 - (Lab) `python build.py`, checks at 0.
 - **No opening test run** unless the TEST PLAN asks (last commit = green baseline).
-- **Decisions first:** before planning, read your domain's section of `proj_guides/_4.2_TileStories_Lab/design_review/DECISIONS.md` (every decision taken, with its page and the developer's comments). Never re-decide or contradict a line there; a conflict → your report.
+- **Decisions first, ticked:** the brief names your domain files in `_4.2_TileStories_Lab/design_review/decisions/` (one small domain each; every decision one line with an ID and `[ ]`). Read them whole before planning, plus the neighbours' IDs they link.
+  - The plan returns the checklist: every ID of those files with `[x] applied` / `[x] kept as is` / `[x] N/A: why` / `[!] conflicts: why`. A missing ID = the plan goes back. The report repeats it with the print or test that shows each applied ID.
+  - Never re-decide, revive a «Rejeitado» line or contradict one; a better idea → an option on the page, next to the decided one.
+  - A decision you take or the developer gives → a new ID line in its domain file the same round (never only in code comments or a page).
 - **Tests = exactly the TEST PLAN.** Never widen on your own. **CORE and FULL are forbidden to workers** (a whole EditMode run, `run_tests --core`, a whole-tab Lab sweep beyond the named tabs all count); only the Architect orders them, by name in the brief. No extra suites. A reason to widen → write it in the report (the Architect decides). Each run in the report: tier, what, time.
 
 ## 3. STEP 1 · Plan (concise; goes in the report)
@@ -44,7 +47,7 @@ Worker only. You build one round, as the Architect's subagent. The developer nev
    - LOOK: prints + what good means;
    - TESTS: the layers needed (`40` §2); real fixtures, real input.
 4. **Decisions:** (a) taken (clear winner); (b) real trade-offs → take the recommendation, log the question (§5).
-5. **Plan gate** (every round but fix rounds): hand the plan back and wait for the Architect's go. With it, five answers: what existing model/rows/code does this replace or sit beside, and what happens to each (migrated | merged | deleted); what in the brief is ambiguous; what the developer sees first at the default, fresh state; which acceptance is not testable; what is missing. On the go: ACT.
+5. **Plan gate** (every round but fix rounds): the plan opens with the base it starts from (what exists: code, Editor rows, options, pages, with paths), then the decisions checklist, then the steps; hand it back and wait for the Architect's go. With it, five answers: what existing model/rows/code does this replace or sit beside, and what happens to each (migrated | merged | deleted); what in the brief is ambiguous; what the developer sees first at the default, fresh state; which acceptance is not testable; what is missing. On the go: ACT.
 
 ## 4. STEP 2 · Act
 - **Tracker:** plan → `__curr_plan_tracker.md` (replace the last); tick as you go.

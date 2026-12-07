@@ -226,4 +226,4 @@ A page plus its files, to the Lab's one artifact (the link above); the Architect
 ## A change
 
 Make it in the feature's own place (`PROTOTYPE_STRUCTURE.md`, "Where a change goes"), rebuild, look at a capture, then run the
-round's tier (above). The card's merged options came from the Unity audit: `AUDIT_DECISIONS.md` and `audit/`.
+round's tier (above). The card's merged options came from the Unity audit: `AUDIT_decisions/_index.md` and `audit/`.

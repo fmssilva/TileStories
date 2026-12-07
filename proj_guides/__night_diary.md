@@ -39,3 +39,6 @@ keeps this diary, so nothing is lost if the context is compacted. In the morning
 - APPU-2f ✅ 3074545 (volume Premium nas peças sobre a imagem; prints do painel RA, guia, Mini bons). Aberto: Premium escuro deixa ver o fundo (sem desfoque no Unity; opacidade 0,92 = Lab) → densidade a decidir na limpeza.
 - V2c voltou (~330k Opus): mundo partilhado num só caminho, On tap Guia·Sobre·Média·Guardar com a Sub-row, opções antigas retiradas, Mini e tablet impressos, página v2c + «As tuas notas» 23 ✅ / 7 ❌. Testes a correr em segundo plano. Visto por mim: falta o traço curto da Sub-row sob «Media» → pedido.
 - 08 dez manhã, Dev: barra de navegação neutra + destaque (V7m); V7l ok → Unity (feito); confirmar world container; Sub-row (linha sob o selecionado + sobre a fila, compacta com nevoeiro, Playful radial); sequenciar melhor. Palavras no DECISIONS. Notas da Sub-row enviadas à V2c.
+
+- 08 dez: V2c commit 9ed9c29, página Mzxwqc6YKbYMYDgAL5nCST publicada; V7m lançada (Sonnet, plano primeiro).
+- 08 dez: V7m commit e44d65d (página XbvP8JjfiqaJCNHYfCxVa6); CORE Unity EditMode 3311/13 vermelhos; APPU-2g lançada.

@@ -538,7 +538,7 @@ Each is a default for an Editor option, with a recommendation; the other options
     **Recommended: one field** that finds a place first (Unity's `POISearchIndex`) and hands any other question to Ask (B's
     `guide/ask.js`); Editor option "Search: places / places and questions" (default places and questions).
 11. **W's Experiences and Decisions tabs.** **Recommended:** the Experiences tables join App › Explore; the Decisions tab is dropped
-    (decisions live in the docs: this map, `AUDIT_DECISIONS.md`).
+    (decisions live in the docs: this map, `AUDIT_decisions/_index.md`).
 12. **The Choose page: one page or one question per page.** W asks look, who, time and interests on one page with a live example; B
     asks one calm question. **Recommended: one page** (W's, DESIGN_REVIEW S2), with "one question per page" kept as an Editor option.
 13. **The album.** W's sticker only ever showed from an Editor button. **Recommended:** a place counts as found when its card opens;
