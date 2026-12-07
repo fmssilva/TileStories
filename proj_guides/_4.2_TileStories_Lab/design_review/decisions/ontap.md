@@ -47,6 +47,9 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] OT-41 · V2 rec.: leitor «Go see it» esconde-se com On tap aberto deitado; «No corpo» a cinzento em Balão; no Leque só Cartão se escolhe; a pílula vai ao 1.º botão; a imagem voa já dentro da peça; L/XL → etiquetas numa linha por baixo · rec. · V2; DEC:185 · on-tap-compose.js
 - [ ] OT-42 · Cartão da pesquisa acostado em baixo: foto, símbolo, nome, distância, resumo, Sobre · Guardar · Take me there, ✕; o ponteiro nomeia o lugar · rec. · P10.7c/d, on-tap.js · on-tap.js (D.app.onTap.found)
 - [ ] OT-43 · As páginas de outros domínios não mostram o On tap (domínio próprio, dentro do world container) · Dev 06 dez ✅ · DEC:198 · —
+- [ ] OT-55 · Cacho: o último troço do fio principal (hand_pt) desce a direito do nó até à mão; a mão fica sempre sob o nó, seja qual for a rota da linha · rec. · OT1 (maqueta) · on-tap-compose.js tcpRoute/tcpBunchFit
+- [ ] OT-56 · Cacho: lugares por botão `TAP_DECL.bunch.slots` (x, y em partes da largura do balão a partir da mão; d = tamanho, k = semente); saem step_deg/spread_deg no retrato · rec. · OT1 (maqueta) · on-tap-compose.js tcpBunchFit
+- [ ] OT-58 · Os fios do cacho usam a pele da linha (face do painel + aresta fina), curvos da base de cada balão até à mão · rec. · OT1 (maqueta) · on-tap-compose.js tcpTiesDraw
 
 ### Sub-row (Linha que abre, componente da tab App 1.2.4, usado por Média)
 - [ ] OT-44 · Um botão de uma linha abre uma 2.ª linha por baixo; o botão fica Selecionado; os outros continuam ativos; nunca abre outra página; componente da tab App, nunca desenho de um domínio · Dev 06 dez ✅ · V2b, V2b2, V7i; DEC:378 · components/nav.js COMPONENTS.subRow
@@ -60,6 +63,7 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] OT-52 · Candidatos (sem mudar agora, cada um decide no seu domínio): chips de filtro do Explorar, secção Média do cartão, Definições › Tamanho do texto · rec. · V2b2 §2 · —
 - [ ] OT-53 · Nome no índice «Sub-row» (PT «Linha que abre»), não «Opening row» (confunde com o Open Row 4.6) · rec. · V2b2 §2 · EDITOR_INDEX.md 1.2.4
 - [ ] OT-54 · Unity: SubRowView (Painter2D, nativo) aceita filhos do cliente · rec. · V2c · —
+- [ ] OT-57 · Sub-row: novo tamanho «compacto» da tab App (32 pt à vista, 44 pt ao toque), omissão da 2.ª linha · rec. · OT1 (maqueta) · components/nav.css
 
 ## Rejeitado / substituído
 ### Painel, botões e cacho
