@@ -17,6 +17,9 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] NB-12 · Dados: `D.app.components.navBar` (highlight, hiLook); `D.app.main.bar.highlight` por estilo e modo; visitante `ui.barChosen`, `ui.navChosen` vazios ao abrir; Unity NavBarView.Highlight · rec. · V7m · components/nav.js
 - [ ] NB-13 · Playful também deforma a barra (como o Premium), no escolhido e no botão CTA aceso, para se notar melhor · Dev 08 dez ✅ · comentário NB1 · components/nav.css
 - [ ] NB-14 · Experimentar a barra a levantar e a afundar (berço) em cada estilo; fica a opção mais wow por estilo (pode ser a mesma nos dois) · Dev 08 dez ✅ · comentário NB1 · NB2
+- [ ] NB-15 · Deformação da barra no escolhido e no CTA: Levantar | Afundar (berço), um valor por estilo (1.2.4 Barra de navegação › Deformação); rec. Levantar nos dois (o CTA fica mais alto; no Afundar o disco tapa o berço) · rec. NB2 · NB2 prints · components/nav.css
+- [ ] NB-16 · O CTA aceso deforma a barra em repouso; disco do CTA maior que o escolhido (+8, `--ts-navbar-hi-grow`), à mesma profundidade; escolhido noutro = duas deformações; CTA escolhido = uma + anel · Arq. 07 dez (nota NB2) · NB2 · components/nav.css
+- [ ] NB-17 · Por confirmar: «Raised Depth» do cartão passa a 0..1 (a direção é a Deformação); até lá um valor negativo afunda · rec. ronda futura do cartão · NB2 · —
 
 ## Rejeitado / substituído
 - [ ] NB-50 · 1.º item do cartão escolhido por omissão; separador «Parede» sempre escolhido · ❌ substituído por NB-02 · V7m · —

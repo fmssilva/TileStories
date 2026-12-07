@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="pt-PT"><head><meta charset="utf-8"><title>NB2 · Barra de navegação: levantar ou afundar</title><style>body{font:16px/1.5 system-ui,Segoe UI,sans-serif;max-width:1240px;margin:0 auto;padding:24px;color:#1b1a18;background:#faf8f4}h1{font-size:28px;margin:0 0 4px}h2{margin-top:36px;border-top:1px solid #ddd6ca;padding-top:16px}h3{margin:20px 0 4px}figure{margin:0 0 14px}figure img{width:100%;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.12)}figcaption{font-size:13px;color:#555;margin-top:4px}.rec{background:#1F6038;color:#fff;font-size:11px;font-weight:700;padding:2px 6px;border-radius:6px}.tree{font:13px/1.45 Consolas,monospace;background:#fff;border:1px solid #ddd6ca;border-radius:8px;padding:10px 14px;white-space:pre;overflow:auto}.n{color:#1F6038;font-weight:700}.c{color:#b25d00;font-weight:700}.x{text-decoration:line-through;color:#888}.ok{color:#1F6038}.no{color:#a02020}li.q b{color:#1F6038}code{background:#eee8dc;padding:0 3px;border-radius:4px}</style></head><body>
+<h1>NB2 · Barra de navegação: levantar ou afundar, nos dois estilos (~5 min)</h1>
+<p>Prints reais do Unity (o elemento <code>TsNavBar</code> com o tema de cada estilo, telemóvel em pé, 390 px). Em cada print, da esquerda para a direita: Premium claro · Premium escuro · Playful claro · Playful escuro. A linha vertical fina à esquerda de cada barra vem da captura e não faz parte da barra.</p>
+
+<h2>Barra de navegação · Versão recomendada: «Levantar» nos dois estilos</h2><ul>
+<li><span class="rec">RECOMENDADO</span> Premium e Playful: a barra <b>levanta</b> à volta do disco (a saliência). É a mesma opção nos dois estilos.</li>
+<li>Porquê: o botão importante fica <b>mais alto</b>, como pediste para o CTA. A barra cresce até ao disco e lê-se como uma só peça com volume (wow). No «Afundar» o disco tapa quase todo o berço: lê-se como um corte na barra e o disco não sobe nada.</li>
+<li>Playful agora também deforma: a moldura à mão segue a mesma forma (gerada pelo gerador à mão, não pintada por cima).</li>
+<li>O CTA (✦) aceso deforma a barra mesmo em repouso. O disco é um pouco <b>maior</b> que o do escolhido (48 contra 40, um só token <code>--ts-navbar-hi-grow</code>) e tem luz à volta.</li>
+<li>Escolhido noutro botão: duas deformações, o ✦ aceso e o escolhido. O ✦ continua a ganhar, por ser maior e ter luz.</li>
+<li>✦ escolhido: uma só deformação; o ✦ ganha o anel.</li></ul>
+<figure><img src="nb2/rise_main_neutral_lit.jpg" loading="lazy" alt="Levantar: neutra + ✦ aceso"><figcaption>RECOMENDADO · Levantar · barra principal ao abrir: nada escolhido, ✦ aceso numa saliência</figcaption></figure>
+<figure><img src="nb2/rise_main_you_lit.jpg" loading="lazy" alt="Levantar: Tu escolhido + ✦ aceso"><figcaption>RECOMENDADO · Levantar · «Tu» escolhido: duas saliências; o ✦ maior e com luz continua a mandar</figcaption></figure>
+<figure><img src="nb2/rise_main_lit_chosen.jpg" loading="lazy" alt="Levantar: ✦ escolhido"><figcaption>RECOMENDADO · Levantar · ✦ escolhido (painel do guia aberto): uma saliência, o anel por cima da luz</figcaption></figure>
+<figure><img src="nb2/rise_card_chosen.jpg" loading="lazy" alt="Levantar: cartão Média escolhida"><figcaption>RECOMENDADO · Levantar · barra do cartão (o mesmo elemento, 6 secções) com «Média» escolhida. Os ícones Mapa e Partilhar aparecem.</figcaption></figure>
+
+<h2>Barra de navegação · Opção: «Afundar» (berço)</h2><ul>
+<li>A barra afunda num berço à volta do disco, com uma folga de 4 px. O disco fica à mesma altura: o centro em cima da borda.</li>
+<li>Porque não é a recomendada: o disco tapa cerca de 80 % do berço, por isso a forma quase não se vê, sobretudo no Premium e por baixo da luz do ✦. Não sobe o CTA. Mais fundo não dá, porque o disco tapava a palavra.</li>
+<li>Fica como opção do elemento (1.2.4), para uma app que queira uma barra mais baixa e discreta.</li></ul>
+<figure><img src="nb2/sink_main_neutral_lit.jpg" loading="lazy" alt="Afundar: neutra + ✦ aceso"><figcaption>Opção · Afundar · neutra + ✦ aceso</figcaption></figure>
+<figure><img src="nb2/sink_main_you_lit.jpg" loading="lazy" alt="Afundar: Tu escolhido"><figcaption>Opção · Afundar · «Tu» escolhido + ✦ aceso</figcaption></figure>
+<figure><img src="nb2/sink_main_lit_chosen.jpg" loading="lazy" alt="Afundar: ✦ escolhido"><figcaption>Opção · Afundar · ✦ escolhido</figcaption></figure>
+<figure><img src="nb2/sink_card_chosen.jpg" loading="lazy" alt="Afundar: cartão"><figcaption>Opção · Afundar · barra do cartão com «Média» escolhida</figcaption></figure>
+<p>Variante «CTA menos fundo que o escolhido»: não impressa, porque os prints não mostram competição (o ✦ maior e com luz já ganha ao escolhido).</p>
+
+<h2>Perguntas</h2><ul>
+<li class="q">«Levantar» nos dois estilos? <b>Recomendado: sim.</b> «Afundar» fica como opção.</li>
+<li class="q">O CTA ✦ maior que o escolhido (48 contra 40) e à mesma altura? <b>Recomendado: sim.</b> Lê-se mais importante sem duas alturas na barra.</li>
+<li class="q">A barra do cartão tem «Raised Depth» de −1 a +1, e o lado negativo já fazia berço. Agora a direção é a opção «Deformação», por isso o deslizador deveria passar a 0..1. <b>Recomendado: sim, numa ronda futura do cartão</b> (até lá, um valor negativo continua a afundar).</li></ul>
+
+<h2>Plano</h2><ul>
+<li><b>a)</b> Feito nesta ronda: a opção Levantar | Afundar no elemento (<code>TsNavBar</code>), as duas deformações (✦ e escolhido), o Playful com a moldura a seguir a forma, o ✦ maior.</li>
+<li><b>b)</b> Depois do teu OK: a linha do Editor 1.2.4 «Deformação» por estilo + o índice do Editor.</li>
+<li><b>c)</b> Ronda futura do cartão: o deslizador «Raised Depth» passa a 0..1.</li></ul>
+
+<h2>Decisões (NB, decisions/navbar.md)</h2><ul>
+<li class="ok">✅ NB-01 uma só barra: o mesmo <code>TsNavBar</code> nas duas</li>
+<li class="ok">✅ NB-02 escolhido e aceso independentes (nada escolhido ao abrir)</li>
+<li class="ok">✅ NB-03 aplicado: o disco aceso com luz e volume, agora maior e assente na sua deformação</li>
+<li class="ok">✅ NB-04 o ✦ na barra principal (Explorar · ✦ · Tu)</li>
+<li class="ok">✅ NB-05 principal neutra, ✦ aceso; um só dono do aceso</li>
+<li class="ok">✅ NB-06 aplicado: o escolhido deforma a barra nas duas barras</li>
+<li>— NB-07 N/A nesta ronda (o ✦ do cartão fica fora da barra)</li>
+<li class="ok">✅ NB-08 aplicado na página: nova linha 1.2.4 «Deformação»</li>
+<li class="ok">✅ NB-09 / NB-10 / NB-11 mantidos</li>
+<li class="ok">✅ NB-12 aplicado: + <code>navDeform</code>, <code>navDeformPlayful</code></li>
+<li class="ok">✅ NB-13 aplicado: o Playful deforma no escolhido e no CTA</li>
+<li class="ok">✅ NB-14 aplicado: as duas opções impressas; fica «Levantar» nos dois estilos</li>
+<li class="ok">✅ NB-C2 aplicado: ✦ escolhido = uma deformação + anel</li>
+<li class="ok">✅ NB-C3 aplicado: as duas barras deformam</li>
+<li>⏳ NB-C1 à espera do teu OK</li>
+<li class="no">❌ NB-50 · NB-51 · NB-52 · NB-53 · NB-54 continuam rejeitados</li></ul>
+
+<h2>Maqueta final integrada</h2>
+<p>As quatro linhas «RECOMENDADO» acima, juntas: o mesmo elemento com «Levantar» nos dois estilos, o ✦ maior e aceso, e a barra do cartão com a mesma forma.</p>
+
+<h1>No Editor</h1>
+<h2>O que muda e detalhes importantes</h2><ul>
+<li>Uma linha nova no elemento: 1.2.4 › Barra de navegação › <b>Deformação</b> (Levantar · Afundar), um valor por estilo. Editada no próprio elemento, sem botões por campo.</li>
+<li>O tamanho do ✦ é um token do tema (<code>--ts-navbar-hi-grow</code>), não uma linha.</li></ul>
+<h2>Estrutura recomendada da tab</h2>
+<div class="tree">App
+ ▸ 1.1 Profiles
+ ▾ 1.2 Styles
+    ▸ 1.2.1 Tokens   ▸ 1.2.3 Elements
+    ▾ 1.2.4 Components
+       ▾ Navigation bar
+          Indicator (raised disc · pill · underline)
+          <span class="n">Deformation (Rise · Sink)   per style; default Rise in both</span>
+          Highlight (None · One button)
+          Highlight look (Lit and raised · Lit only)
+    ▸ 1.2.5 Effects  ▸ 1.2.7 Panels  ▸ 1.2.8 Page templates  ▸ 1.2.9 Effect defaults  ▸ 1.2.10 Materials
+ ▸ 1.3 Screens  ▸ 1.4 Sound and haptics  ▸ 1.5 Policy  ▸ 1.6 On every wall  ▸ 1.7 Feedback  ▸ 1.8 Together  ▸ 1.9 After the visit</div>
+
+<h1>Na estrutura do código</h1>
+<h2>O que muda e detalhes importantes</h2><ul>
+<li><code>NavBarShapeRule</code> desenha várias deformações na mesma borda (o ✦ e o escolhido). Duas vizinhas repartem a borda entre elas; os cantos só nas pontas. <code>SignedDepth</code> dá a direção, <code>EdgeProfile</code> dá a borda à moldura à mão.</li>
+<li><code>TsNavBar</code>: <code>Look.Deform</code> (por omissão, a escolha da app para o estilo). O disco escolhido e o ✦ assentam com o centro na borda. Sai o <code>PlayfulLift</code>; o <code>--ts-navbar-hi-lift</code> passa a <code>--ts-navbar-hi-grow</code>.</li>
+<li>Playful: <code>TsRoughFrame.SetEdge</code> → <code>HandSpec.Edge</code>; o gerador à mão dobra a borda de cima.</li></ul>
+<h2>Estrutura de pastas</h2>
+<div class="tree">TileStories/Assets/Framework/
+ ▾ Services/Runtime/Ui/Components/
+    ▾ Nav/
+         <span class="c">NavBarShapeRule.cs</span>  (várias deformações, SignedDepth, EdgeProfile)
+         <span class="c">TsNavBar.cs</span>         (Look.Deform, ✦ deforma em repouso, moldura segue)
+         <span class="c">NavBarLookRule.cs</span>   (sai PlayfulLift)
+         <span class="c">Nav.uss</span>             (--ts-navbar-hi-grow)
+    ▾ Surfaces/
+         <span class="c">HandShapeRule.cs</span>    (HandSpec.Edge)
+         <span class="c">TsRoughFrame.cs</span>     (SetEdge)
+ ▾ Services/Runtime/Data/<span class="c">AppDesignSettings.cs</span>
+ ▾ AppShell/Runtime/ <span class="c">AppDesignHost.cs</span> · <span class="c">StaticState.cs</span> · Main/<span class="c">MainScreenHost.cs</span>
+ ▸ Card (NavBarView: sem mudança, herda a escolha da app)</div>
+
+<h1>Nos dados</h1>
+<h2>O que muda e detalhes importantes</h2><ul>
+<li>Framework (por omissão): <code>navDeform</code> = «rise», <code>navDeformPlayful</code> = «rise». App: os mesmos campos (herdam se vazios). Parede: nada. Visitante: nada.</li>
+<li>Cartão: <code>Raised Depth</code> dá o tamanho; um valor negativo antigo continua a afundar até à ronda do cartão.</li></ul>
+<h2>Estrutura dos dados</h2>
+<div class="tree">Framework/Services/Runtime/Data/<span class="c">AppDesignSettings.cs</span>   components: navHighlight, navHiLook, <span class="n">navDeform, navDeformPlayful</span>
+Apps/&lt;App&gt;/Data/app/design.json › components.navBar { highlight, hiLook, <span class="n">deform { premium, playful }</span> }   (app)
+Data/ (parede)                                                          nada
+Perfil do visitante                                                     nada</div>
+</body></html>
