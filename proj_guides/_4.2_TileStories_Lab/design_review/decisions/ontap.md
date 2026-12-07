@@ -1,4 +1,5 @@
 # On tap (OT) — o painel que abre ao tocar num lugar, a Sub-row de Média, a linha até ao marcador e o cacho de balões
+Comentários lidos até 2026-12-07T13:40:35Z (página OT, slug 5c11a017): a ronda seguinte lê só os fios mais novos.
 Limites: corpo, imagem, palavras, botões, Média e a sua Sub-row, cacho/Balão, entrada, cartão da pesquisa acostado; a linha até ao marcador desenha-se com o componente único do contentor (WP, secção World container). Lugar, tamanho, virar, faixa e solver → `wall-panel.md`. Aspeto dos componentes e estados → `app-tab.md`, `styles.md`. Marcadores e etiquetas → `wall-markers.md`.
 Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n do DECISIONS.md em c6a687c.
 
@@ -60,6 +61,9 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] OT-66 · Fechar a Sub-row: chevron (comparar na linha da Sub-row vs no botão Média; recomendação na página OT2) · Dev 07 dez (comentários OT1) · OT2 · components/nav.js
 - [ ] OT-67 · Sem variação acostada: o On tap abre sempre o painel predeterminado, por cima de tudo (modelos 3D incluídos) · Dev 07 dez (comentários OT1) · OT2 · on-tap.js
 - [ ] OT-68 · «Azu com um painel aberto» sai do On tap (não é do domínio) · Dev 07 dez (comentários OT1) · OT2 · —
+- [ ] OT-69 · Premium: o Guia é compacto como os outros (ícone em cima, palavra em baixo); a pílula larga com palavra só quando a fila cabe à largura toda (tablet) · Dev 07 dez (comentários OT2) · OT3 · on-tap-compose.js tcpBtn
+- [ ] OT-70 · Balão aberto: todos os balões de botão à DIREITA, quase uma coluna vertical radial ao lado do balão principal; o balão da imagem à esquerda, mais junto; as linhas passam por trás do principal com um S ligeiro; substitui a disposição de OT-08 · Dev 07 dez (comentários OT2) · OT3 · on-tap-compose.js TAP_DECL.bunch.slots
+- [ ] OT-73 · Correções da revisão OT2: a Sub-row do balão nunca tapa Sobre nem a fita de Média; o print espremido sem a costura da parede; a linha a puxar visível no estado espremido · Arq. 07 dez · OT3 · —
 
 ### Sub-row (Linha que abre, componente da tab App 1.2.4, usado por Média)
 - [ ] OT-44 · Um botão de uma linha abre uma 2.ª linha por baixo; o botão fica Selecionado; os outros continuam ativos; nunca abre outra página; componente da tab App, nunca desenho de um domínio · Dev 06 dez ✅ · V2b, V2b2, V7i; DEC:378 · components/nav.js COMPONENTS.subRow
@@ -74,6 +78,8 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] OT-53 · Nome no índice «Sub-row» (PT «Linha que abre»), não «Opening row» (confunde com o Open Row 4.6) · rec. · V2b2 §2 · EDITOR_INDEX.md 1.2.4
 - [ ] OT-54 · Unity: SubRowView (Painter2D, nativo) aceita filhos do cliente · rec. · V2c · —
 - [ ] OT-57 · Sub-row: novo tamanho «compacto» da tab App (32 pt à vista, 44 pt ao toque), omissão da 2.ª linha · rec. · OT1 (maqueta) · components/nav.css
+- [ ] OT-71 · Premium: a Sub-row é uma fila levantada com volume acima do painel (vidro um nível acima, como um separador); cantos mais redondos mesmo sob o traço grosso do topo; traços mais juntos; chevron suave, de pouco contraste · Dev 07 dez (comentários OT2) · OT3 · components/nav.css
+- [ ] OT-72 · Balão: a Sub-row de Média (hoje «muito mau / confuso») estudada em muitas variações (coluna pintada com contorno suave e o balão principal desvia-se; leque a cair de Média; rolo de pergaminho a descer de Média, z acima, botões no rolo, chevron suave no topo); recomendar a mais clara, sem confusão de botões; layout da Sub-row (OT-48), nunca look local · Dev 07 dez (comentários OT2) · OT3 · components/nav.js options.layout
 
 ## Rejeitado / substituído
 ### Painel, botões e cacho
