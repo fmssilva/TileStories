@@ -19,6 +19,8 @@ namespace TileStories.Editor.Tests
             public string[] OwnSides;
             public List<double[]> Obstacles = new List<double[]>();
         }
+        public sealed class FitScene { public string Name, Band, Tier, Side; public double Ax, Ay, W, H, MaxPx, Floor, K, X, Y, BoxW, BoxH; public double[] Own; public List<double[]> Hard = new List<double[]>(), Soft = new List<double[]>(); }
+        public sealed class LineScene { public string Kind; public double[] A, E, Pts; public double S; }
         public sealed class ScaleCase { public string Kind; public double UnitsPerCm, FrameW, PlaneW, LineCm, Min, PxPerCm, Reach, Distance, DistanceW, Width; }
 
         // The flat frame's projection the "projected" spots use: x * 0.9 + 20, y * 0.9 + 30, behind when y > 720
@@ -32,6 +34,7 @@ namespace TileStories.Editor.Tests
             new ClassRow { Key = "label", Turn = "inherit", Cap = null, Cm = null, Min = null, MinUnit = "px", Max = null, MaxUnit = "px", Hide = "hide", LineCm = null },
             new ClassRow { Key = "line", Turn = "plane", Cap = null, Cm = 0.4, Min = 1, MinUnit = "px", Max = null, MaxUnit = "px", Hide = "fade", LineCm = null },
             new ClassRow { Key = "patch", Turn = "plane", Cap = null, Cm = null, Min = null, MinUnit = "px", Max = null, MaxUnit = "px", Hide = "stay", LineCm = null },
+            new ClassRow { Key = "object3d", Turn = "cap", Cap = 30, Cm = null, Min = 20, MinUnit = "%", Max = 60, MaxUnit = "%", Hide = "hide", LineCm = 60 },
         };
 
         public static readonly string[][] ClassNames = new[]
@@ -42,6 +45,7 @@ namespace TileStories.Editor.Tests
             new[] { "label", "Label", "the places' names" },
             new[] { "line", "Line", "routes, strings, leader lines" },
             new[] { "patch", "Patch", "Time's repaints, scenes" },
+            new[] { "object3d", "3D object", "a model placed on the wall (with the 3D media)" },
         };
 
         public static List<SizeCase> Sizes() => new List<SizeCase>
@@ -476,6 +480,32 @@ namespace TileStories.Editor.Tests
                 Own = new double[] { 175, 405, 40, 30 }, Obstacles = {  },
                 OwnBox = null, OwnSides = null,
                 Side = "t", X = 115, Y = 304, Len = 26, Score = 44.5 },
+        };
+
+        public static List<FitScene> Fits() => new List<FitScene>
+        {
+            new FitScene { Name = "fit_room", Band = "phone_nav_bar", Ax = 195, Ay = 420, W = 234, H = 160, MaxPx = 120, Floor = 78, Own = new double[] { 175, 405, 40, 30 }, Hard = {  }, Soft = {  },
+                Tier = "all", K = 1, Side = "t", X = 78, Y = 228, BoxW = 234, BoxH = 160 },
+            new FitScene { Name = "fit_soft_give_way", Band = "phone_nav_bar", Ax = 195, Ay = 420, W = 160, H = 90, MaxPx = 120, Floor = 78, Own = new double[] { 175, 405, 40, 30 }, Hard = {  }, Soft = { new double[] { 171, 306, 48, 48 }, new double[] { 171, 486, 48, 48 }, new double[] { 56, 396, 48, 48 }, new double[] { 286, 396, 48, 48 }, new double[] { 86, 316, 48, 48 }, new double[] { 256, 316, 48, 48 }, new double[] { 86, 476, 48, 48 }, new double[] { 256, 476, 48, 48 } },
+                Tier = "hard", K = 1, Side = "t", X = 115, Y = 298, BoxW = 160, BoxH = 90 },
+            new FitScene { Name = "fit_hard_boxed_in", Band = "phone_nav_bar", Ax = 195, Ay = 420, W = 160, H = 90, MaxPx = 120, Floor = 78, Own = new double[] { 175, 405, 40, 30 }, Hard = { new double[] { 171, 306, 48, 48 }, new double[] { 171, 486, 48, 48 }, new double[] { 56, 396, 48, 48 }, new double[] { 286, 396, 48, 48 }, new double[] { 86, 316, 48, 48 }, new double[] { 256, 316, 48, 48 }, new double[] { 86, 476, 48, 48 }, new double[] { 256, 476, 48, 48 } }, Soft = {  },
+                Tier = null },
+            new FitScene { Name = "fit_shrink_tablet_place", Band = "phone_nav_bar", Ax = 195, Ay = 420, W = 234, H = 336, MaxPx = 200, Floor = 78, Own = new double[] { 45, 320, 300, 200 }, Hard = {  }, Soft = {  },
+                Tier = "shrink", K = 0.72, Side = "b", X = 110.76, Y = 530, BoxW = 168.48, BoxH = 241.92 },
+            new FitScene { Name = "fit_shrink_to_the_floor", Band = "phone_nav_bar", Ax = 195, Ay = 420, W = 234, H = 336, MaxPx = 200, Floor = 220, Own = new double[] { 45, 320, 300, 200 }, Hard = {  }, Soft = {  },
+                Tier = null },
+            new FitScene { Name = "fit_wide_panel_narrow_band", Band = "phone_half_sheet", Ax = 195, Ay = 300, W = 300, H = 200, MaxPx = 160, Floor = 78, Own = new double[] { 175, 285, 40, 30 }, Hard = {  }, Soft = {  },
+                Tier = "shrink", K = 0.76, Side = "t", X = 81, Y = 116, BoxW = 228, BoxH = 152 },
+        };
+
+        public static List<LineScene> Lines() => new List<LineScene>
+        {
+            new LineScene { Kind = "straight", A = new double[] { 100, 300 }, E = new double[] { 260, 180 }, S = 1, Pts = new double[] { 100, 300, 260, 180 } },
+            new LineScene { Kind = "string", A = new double[] { 100, 300 }, E = new double[] { 260, 180 }, S = 1, Pts = new double[] { 100, 300, 107.720833, 296.405556, 115.166667, 292.444444, 122.3625, 288.15, 129.333333, 283.555556, 136.104167, 278.694444, 142.7, 273.6, 149.145833, 268.305556, 155.466667, 262.844444, 161.6875, 257.25, 167.833333, 251.555556, 173.929167, 245.794444, 180, 240, 186.070833, 234.205556, 192.166667, 228.444444, 198.3125, 222.75, 204.533333, 217.155556, 210.854167, 211.694444, 217.3, 206.4, 223.895833, 201.305556, 230.666667, 196.444444, 237.6375, 191.85, 244.833333, 187.555556, 252.279167, 183.594444, 260, 180 } },
+            new LineScene { Kind = "pencil", A = new double[] { 0, 0 }, E = new double[] { 100, 0 }, S = 1, Pts = new double[] { 0, 0, 4.166667, 0.878472, 8.333333, 1.527778, 12.5, 1.96875, 16.666667, 2.222222, 20.833333, 2.309028, 25, 2.25, 29.166667, 2.065972, 33.333333, 1.777778, 37.5, 1.40625, 41.666667, 0.972222, 45.833333, 0.496528, 50, 0, 54.166667, -0.496528, 58.333333, -0.972222, 62.5, -1.40625, 66.666667, -1.777778, 70.833333, -2.065972, 75, -2.25, 79.166667, -2.309028, 83.333333, -2.222222, 87.5, -1.96875, 91.666667, -1.527778, 95.833333, -0.878472, 100, 0 } },
+            new LineScene { Kind = "string", A = new double[] { 50, 700 }, E = new double[] { 300, 120 }, S = 1.25, Pts = new double[] { 50, 700, 62.685573, 676.81131, 74.779257, 653.367496, 86.334861, 629.69175, 97.406192, 605.807267, 108.047059, 581.737238, 118.31127, 557.504858, 128.252632, 533.133318, 137.924954, 508.645813, 147.382044, 484.065536, 156.677709, 459.415679, 165.865759, 434.719436, 175, 410, 184.134241, 385.280564, 193.322291, 360.584321, 202.617956, 335.934464, 212.075046, 311.354187, 221.747368, 286.866682, 231.68873, 262.495142, 241.952941, 238.262762, 252.593808, 214.192733, 263.665139, 190.30825, 275.220743, 166.632504, 287.314427, 143.18869, 300, 120 } },
+            new LineScene { Kind = "spring", A = new double[] { 100, 300 }, E = new double[] { 260, 180 }, S = 1, Pts = new double[] { 100, 300, 101.989842, 299.31979, 103.847785, 298.463714, 104.437772, 295.91703, 104.703163, 292.937551, 106.841484, 292.455312, 110.990219, 294.653626, 114.169464, 295.559286, 113.645198, 291.52693, 112.132751, 286.177002, 113.271104, 284.361472, 117.6, 286.8, 121.928896, 289.238528, 123.067249, 287.422998, 121.554802, 282.07307, 121.030536, 278.040714, 123.978078, 278.637437, 128.821922, 281.762563, 131.769464, 282.359286, 131.245198, 278.32693, 129.732751, 272.977002, 130.871104, 271.161472, 135.2, 273.6, 139.528896, 276.038528, 140.667249, 274.222998, 139.154802, 268.87307, 138.630536, 264.840714, 141.578078, 265.437437, 146.421922, 268.562563, 149.369464, 269.159286, 148.845198, 265.12693, 147.332751, 259.777002, 148.471104, 257.961472, 152.8, 260.4, 157.128896, 262.838528, 158.267249, 261.022998, 156.754802, 255.67307, 156.230536, 251.640714, 159.178078, 252.237437, 164.021922, 255.362563, 166.969464, 255.959286, 166.445198, 251.92693, 164.932751, 246.577002, 166.071104, 244.761472, 170.4, 247.2, 174.728896, 249.638528, 175.867249, 247.822998, 174.354802, 242.47307, 173.830536, 238.440714, 176.778078, 239.037437, 181.621922, 242.162563, 184.569464, 242.759286, 184.045198, 238.72693, 182.532751, 233.377002, 183.671104, 231.561472, 188, 234, 192.328896, 236.438528, 193.467249, 234.622998, 191.954802, 229.27307, 191.430536, 225.240714, 194.378078, 225.837437, 199.221922, 228.962563, 202.169464, 229.559286, 201.645198, 225.52693, 200.132751, 220.177002, 201.271104, 218.361472, 205.6, 220.8, 209.928896, 223.238528, 211.067249, 221.422998, 209.554802, 216.07307, 209.030536, 212.040714, 211.978078, 212.637437, 216.821922, 215.762563, 219.769464, 216.359286, 219.245198, 212.32693, 217.732751, 206.977002, 218.871104, 205.161472, 223.2, 207.6, 227.528896, 210.038528, 228.667249, 208.222998, 227.154802, 202.87307, 226.630536, 198.840714, 229.578078, 199.437437, 234.421922, 202.562563, 237.369464, 203.159286, 236.845198, 199.12693, 235.332751, 193.777002, 236.471104, 191.961472, 240.8, 194.4, 245.128896, 196.838528, 246.267249, 195.022998, 244.754802, 189.67307, 244.230536, 185.640714, 247.178078, 186.237437, 251.790219, 189.053626, 254.121046, 188.828061, 254.08297, 185.44396, 254.228322, 182.304429, 256.020315, 181.360421, 258.4, 181.2, 260, 180 } },
+            new LineScene { Kind = "rod", A = new double[] { 10, 10 }, E = new double[] { 40, 400 }, S = 1, Pts = new double[] { 10, 10, 40, 400 } },
         };
 
         public static List<ScaleCase> Scales() => new List<ScaleCase>

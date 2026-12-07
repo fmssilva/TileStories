@@ -105,6 +105,19 @@ namespace TileStories.Wall
             return ScreenBandRule.Of(f.W, f.H, WorldClassResolver.MarginOf(World, App), Gap, Rows(WorldRow.Top), bars.Count > 0 ? bars[0] : (ScreenRect?)null, Rows(WorldRow.Control), insets);
         }
 
+        // The screen UI's root the guide draws on (the edge indicator): the top screen-space document's (its points are the frame's)
+        internal VisualElement ScreenRoot()
+        {
+            UIDocument top = null;
+            foreach (var doc in FindObjectsByType<UIDocument>(FindObjectsSortMode.None))
+            {
+                if (doc == null || doc.panelSettings == null || doc.panelSettings.renderMode != PanelRenderMode.ScreenSpaceOverlay) continue;
+                if (doc.rootVisualElement == null || doc.rootVisualElement.panel == null) continue;
+                if (top == null || doc.sortingOrder > top.sortingOrder) top = doc;
+            }
+            return top != null ? top.rootVisualElement : null;
+        }
+
         internal void Join(WallPanelView panel)
         {
             if (!_panels.Contains(panel)) _panels.Add(panel);

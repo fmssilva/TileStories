@@ -94,6 +94,17 @@ namespace TileStories.Wall
         // The fit ladder's step and scale this frame (WP-68): every obstacle, the markers giving way, or shrunk by FitK
         public FitTier Tier { get; private set; }
         public double FitK { get; private set; } = 1;
+        // Guiding to the place this frame (EdgeGuideRule, D3): the stage, the edge the line leaves by, the squeeze across that edge; the look's
+        // state when a look rule runs (the tour's LookAwayRule; null: none); the edge indicator on the screen (the chevron, the glow, the
+        // small panel at the burst)
+        public EdgeGuide Guide { get; private set; }
+        public LookState? Look { get; set; }
+        public double SquashX { get; private set; } = 1;
+        public double SquashY { get; private set; } = 1;
+        public bool Burst => Guide != null && Guide.Stage == EdgeStage.Burst;
+        public EdgeIndicatorView Indicator { get; private set; }
+        private Texture _guidePhoto;
+        private string _guideName;
 
         // Moved by the visitor (true) or back to its place (false): the Mini's Back to its place follows it
         public event Action<bool> MovedChanged;
@@ -109,6 +120,23 @@ namespace TileStories.Wall
             foreach (var m in session.SpawnedMarkers)
                 if (m != null && m.PoiId == poiId) { anchor = m; break; }
             if (settings == null || anchor == null) return null;
+
+            // - one panel per place (D8): the place's open panel takes the new content in the same container (its anchor, side and line);
+            //   another place's closes (the ladder holds one open panel, WP-48)
+            foreach (var other in new List<WallPanelView>(layer.Panels))
+            {
+                if (other == null) continue;
+                if (other._anchor == anchor)
+                {
+                    other.ClassKey = cls;
+                    other.Cell = cell;
+                    other.Resolve();
+                    other.Hold(content, designSize);
+                    return other;
+                }
+                layer.Leave(other);
+                Destroy(other.gameObject);
+            }
 
             var go = new GameObject("WallPanel " + poiId);
             go.SetActive(false);
@@ -168,6 +196,13 @@ namespace TileStories.Wall
             if (e.customStyle.TryGetValue(HaloTone, out var h)) Line.Halo = h;
         }
 
+        // The small panel's photo and name at the burst (the client's: the place's)
+        public void HoldGuide(Texture photo, string placeName)
+        {
+            (_guidePhoto, _guideName) = (photo, placeName);
+            Indicator?.Hold(photo, placeName);
+        }
+
         // Back to its place: the solver's spot and size again (the double tap; the Mini's Back to its place)
         public void Home()
         {
@@ -200,12 +235,13 @@ namespace TileStories.Wall
         {
             if (_layer != null) _layer.Leave(this);
             if (Line != null) Destroy(Line.gameObject);
+            Indicator?.RemoveFromHierarchy();
         }
 
         // A screen point (pixels, origin bottom-left) on the shown box
         private bool OwnsScreenPoint(Vector2 px)
         {
-            if (!Placed || Hidden) return false;
+            if (!Placed || Hidden || Burst) return false;
             var p = _frame.ToPt(px);
             return p.x >= Box.X && p.x <= Box.X + Box.W && p.y >= Box.Y && p.y <= Box.Y + Box.H;
         }
@@ -316,6 +352,43 @@ namespace TileStories.Wall
             var mv = WallPanelKeepRule.Fit(b, new ScreenBand(x0, band.Y0, x1, band.Y1, band.Foot, band.Controls));
             b = new SpotBox(b.X + mv.dx, b.Y + mv.dy, w, h);
 
+            // - guiding to the place (D3): off the screen the panel slides to the edge the line leaves by and is pressed against it, squeezed
+            //   across it from Squeezed from to Bursts at; past that the small panel at the edge takes its place
+            Guide = EdgeGuideRule.Of(seenA, f.W, f.H, fr.PtPerCm, WorldClassResolver.GuideOf(_layer != null ? _layer.World : null, _layer != null ? _layer.App : null), Look);
+            double k = EdgeGuideRule.Squash(Guide);
+            bool across = Guide.Side == EdgeSide.Left || Guide.Side == EdgeSide.Right;
+            (SquashX, SquashY) = (across ? k : 1, across ? 1 : k);
+            if (Guide.Stage == EdgeStage.Edge || Guide.Stage == EdgeStage.Squeeze)
+            {
+                double sw = w * SquashX, sh = h * SquashY, cx = b.X + w / 2, cy = b.Y + h / 2, room = EdgeIndicatorView.ChevronRoom;
+                double Along(double at, double lo, double hi) => hi < lo ? (lo + hi) / 2 : Math.Max(lo, Math.Min(hi, at));
+                switch (Guide.Side)
+                {
+                    case EdgeSide.Left: cx = Math.Max(band.X0, room) + sw / 2; cy = Along(Guide.Y, band.Y0 + sh / 2, band.Y1 - sh / 2); break;
+                    case EdgeSide.Right: cx = Math.Min(band.X1, f.W - room) - sw / 2; cy = Along(Guide.Y, band.Y0 + sh / 2, band.Y1 - sh / 2); break;
+                    case EdgeSide.Top: cy = Math.Max(band.Y0, room) + sh / 2; cx = Along(Guide.X, band.X0 + sw / 2, band.X1 - sw / 2); break;
+                    case EdgeSide.Bottom: cy = Math.Min(band.Y1, f.H - room) - sh / 2; cx = Along(Guide.X, band.X0 + sw / 2, band.X1 - sw / 2); break;
+                }
+                // - along the edge clear of the screen's pieces at the side (the zoom buttons, the guide's button: WP-64)
+                foreach (var r in _layer.Rows(WorldRow.Side))
+                {
+                    var sq = new SpotBox(cx - sw / 2, cy - sh / 2, sw, sh);
+                    if (!WorldSpotRule.Hit(sq, new SpotBox(r.L, r.T, r.W, r.H), 0)) continue;
+                    if (across) cy = cy < r.T + r.H / 2 ? Math.Max(band.Y0 + sh / 2, r.T - SpaceGapPt - sh / 2) : Math.Min(band.Y1 - sh / 2, r.Bottom + SpaceGapPt + sh / 2);
+                    else cx = cx < r.L + r.W / 2 ? Math.Max(band.X0 + sw / 2, r.L - SpaceGapPt - sw / 2) : Math.Min(band.X1 - sw / 2, r.Right + SpaceGapPt + sw / 2);
+                    // - too long to pass it along the edge: in from the edge, just past the piece
+                    if (!WorldSpotRule.Hit(new SpotBox(cx - sw / 2, cy - sh / 2, sw, sh), new SpotBox(r.L, r.T, r.W, r.H), 0)) continue;
+                    switch (Guide.Side)
+                    {
+                        case EdgeSide.Left: cx = Math.Max(cx, r.Right + SpaceGapPt + sw / 2); break;
+                        case EdgeSide.Right: cx = Math.Min(cx, r.L - SpaceGapPt - sw / 2); break;
+                        case EdgeSide.Top: cy = Math.Max(cy, r.Bottom + SpaceGapPt + sh / 2); break;
+                        case EdgeSide.Bottom: cy = Math.Min(cy, r.T - SpaceGapPt - sh / 2); break;
+                    }
+                }
+                b = new SpotBox(cx - w / 2, cy - h / 2, w, h);
+            }
+
             // - the visitor's own size (about the box's middle) and move
             double z = State.Zoom;
             if (Math.Abs(z - 1) > 1e-9) b = new SpotBox(b.X + w / 2 - w * z / 2, b.Y + h / 2 - h * z / 2, w * z, h * z);
@@ -336,12 +409,19 @@ namespace TileStories.Wall
             float widthM = Mathf.Abs(Vector3.Dot(right - left, fr.Cam.transform.right));
             transform.SetPositionAndRotation(centre, _session.MarkerSpawnRoot.rotation * Quaternion.Euler(0f, (float)Turn, 0f));
             float parent = transform.parent != null ? Mathf.Max(1e-6f, transform.parent.lossyScale.x) : 1f;
-            transform.localScale = Vector3.one * (widthM / Mathf.Max(1f, DesignSize.x * UnitsPerPanelPx) / parent);
-            _doc.rootVisualElement.style.visibility = Hidden ? Visibility.Hidden : Visibility.Visible;
+            transform.localScale = new Vector3((float)SquashX, (float)SquashY, 1f) * (widthM / Mathf.Max(1f, DesignSize.x * UnitsPerPanelPx) / parent);
+            _doc.rootVisualElement.style.visibility = Hidden || Burst ? Visibility.Hidden : Visibility.Visible;
+            // - the squeezed box as seen (about its middle): the line ends on it, a touch claims it
+            if (SquashX < 1 || SquashY < 1)
+            {
+                b = new SpotBox(b.X + b.W * (1 - SquashX) / 2, b.Y + b.H * (1 - SquashY) / 2, b.W * SquashX, b.H * SquashY);
+                Box = b;
+            }
+            ShowGuide();
 
             // - no line while the panel is hidden, or moved over its own anchor (the whole line would lie under it)
             bool overAnchor = seenA.X > b.X && seenA.X < b.X + b.W && seenA.Y > b.Y && seenA.Y < b.Y + b.H;
-            if (Hidden || overAnchor || Line == null) { Line?.Hide(); return; }
+            if (Hidden || Burst || overAnchor || Line == null) { Line?.Hide(); return; }
             float mPerPt = widthM / (float)Math.Max(1e-6, b.W);
             double lineCm = LineClass?.Cm ?? 0.4, lineMin = LineClass?.Min?.Px(f.W) ?? 1;
             // - the marker's centre to the panel's centre as seen, each point on its plane between the wall and the panel's (the panel and
@@ -359,6 +439,23 @@ namespace TileStories.Wall
         }
 
         private readonly List<Vector3> _linePts = new();
+
+        // The edge indicator on the screen's root: the chevron and the glow at the edge's point, the small panel at the burst
+        private void ShowGuide()
+        {
+            if (Indicator == null)
+            {
+                var root = _layer != null ? _layer.ScreenRoot() : null;
+                if (root == null) return;
+                Indicator = new EdgeIndicatorView();
+                Indicator.Hold(_guidePhoto, _guideName);
+                root.Add(Indicator);
+            }
+            double now = Time.unscaledTimeAsDouble;
+            bool glass = Indicator.Glass;
+            Indicator.Show(Hidden ? EdgeSide.None : Guide.Side, new Vector2((float)Guide.X, (float)Guide.Y), (float)EdgeGuideRule.ChevronAlpha(Guide.Stage, now),
+                (float)EdgeGuideRule.GlowAlpha(Guide.Stage, glass, now), Burst);
+        }
 
         // A screen rectangle's box in the flat frame (its corners through the wall's plane; the Lab's wpFlatOfRect)
         private static SpotBox FlatOf(WallPanelFrame fr, ScreenRect r, Vector3 plane)

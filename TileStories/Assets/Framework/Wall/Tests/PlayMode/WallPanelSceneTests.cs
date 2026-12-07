@@ -161,7 +161,8 @@ namespace TileStories.Tests
             var layer = WorldLayer.Of(Session);
             foreach (var role in new[] { WorldRow.Top, WorldRow.Bar, WorldRow.Side })
                 foreach (var r in layer.Rows(role))
-                    Assert.IsFalse(WorldSpotRule.Hit(v.Box, new SpotBox(r.L, r.T, r.W, r.H), 0), when + ": clear of the " + role + " row " + r.L.ToString("F0") + "," + r.T.ToString("F0") + " box " + v.Box);
+                    Assert.IsFalse(WorldSpotRule.Hit(v.Box, new SpotBox(r.L, r.T, r.W, r.H), 0), when + ": clear of the " + role + " row " + r.L.ToString("F0") + "," + r.T.ToString("F0") + " " + r.W.ToString("F0") + "x" + r.H.ToString("F0") + " box " + v.Box
+                        + " (" + v.Guide?.Stage + " " + v.Guide?.Side + ", " + v.Tier + " k " + v.FitK.ToString("F2") + ", anchor " + v.AnchorSeen.X.ToString("F0") + "," + v.AnchorSeen.Y.ToString("F0") + ")");
         }
 
         private float ScreenFrameWidthM()
@@ -466,6 +467,156 @@ namespace TileStories.Tests
                     yield return Print("wc_look_" + style + "_" + mode + "_landscape");
                 }
             }
+        }
+
+        // The camera moved on the wall along `dir` until the panel's place is `offM` metres off the screen (an orthographic flat camera: the
+        // screen's half width or height on the wall, then the distance), then a few frames
+        private IEnumerator Off(Vector3 home, Vector3 dir, float halfM, float offM)
+        {
+            Camera.main.transform.position = home + dir * (halfM + offM);
+            yield return Frames(3);
+        }
+
+        // Guiding to the place (D3, WC-U2): off the screen the panel slides to the edge its line leaves by, is pressed and squeezed there
+        // from 2 m, and at 4 m bursts into the small panel (photo and name, a gold ring) with the chevron; the edge glow from the squeeze.
+        // The four looks printed at the squeeze and the burst (phone portrait)
+        [UnityTest]
+        public IEnumerator OffTheScreen_ItSlidesToTheEdge_SqueezesFrom2m_BurstsAt4m_IntoTheSmallPanel()
+        {
+            yield return Panel(WallPanelDemo.CardSize);
+            var v = View;
+            var (photo, name) = WallPanelDemo.Guide(Session, v.AnchorId);
+            Assert.IsFalse(string.IsNullOrEmpty(name), "the demo place has a name");
+            Assert.IsNotNull(photo, "and a photo");
+            v.HoldGuide(photo, name);
+            var cam = Camera.main;
+            var home = cam.transform.position;
+            var layer = WorldLayer.Of(Session);
+            float halfW = ScreenFrameWidthM() / 2f, halfH = cam.orthographicSize;
+            // - the anchor's offset from the screen's middle on the wall (it is the marker nearest the middle, not on it)
+            var a = cam.WorldToViewportPoint(AnchorOf(v).transform.position);
+            float ax = (a.x - 0.5f) * 2f * halfW, ay = (a.y - 0.5f) * 2f * halfH;
+            var right = cam.transform.right;
+            var up = cam.transform.up;
+            try
+            {
+                Assert.AreEqual(EdgeStage.InView, v.Guide.Stage, "on the screen: in view");
+                Assert.IsNotNull(v.Indicator, "the edge indicator sits on the screen's root");
+
+                // - 1 m off the left: sliding, pressed against the band's left edge, a soft chevron, no glow
+                yield return Off(home + right * ax, right, halfW, 1f);
+                var f = ScreenFrame.Of(cam);
+                var band = layer.Band(f);
+                Assert.AreEqual(EdgeStage.Edge, v.Guide.Stage, "1 m off: " + v.Guide.OffM.ToString("F2") + " m");
+                Assert.AreEqual(1, v.Guide.OffM, 0.05, "the distance read on the wall");
+                Assert.AreEqual(EdgeSide.Left, v.Guide.Side);
+                double pressed = System.Math.Max(band.X0, EdgeIndicatorView.ChevronRoom);
+                Assert.AreEqual(pressed, v.Box.X, 1, "pressed against the edge the line leaves by, the chevron's room kept");
+                Assert.AreEqual(1, v.SquashX, 1e-9, "not squeezed yet");
+                Assert.Greater(v.Indicator.ChevronAlpha, 0f, "a soft chevron already (AT-27)");
+                Assert.AreEqual(0f, v.Indicator.GlowAlpha, "no glow before 2 m");
+                Assert.IsTrue(v.Line.Shown, "pulled by its line");
+
+                // - 3 m: squeezed halfway (85 % across the edge), the chevron and the glow at the edge's point, the line still on
+                yield return Off(home + right * ax, right, halfW, 3f);
+                Assert.AreEqual(EdgeStage.Squeeze, v.Guide.Stage, "3 m off");
+                Assert.AreEqual(0.85, v.SquashX, 0.02, "squeezed with the distance (AT-34)");
+                Assert.AreEqual(1, v.SquashY, 1e-9, "only across its edge");
+                Assert.AreEqual(pressed, v.Box.X, 1, "still pressed against it");
+                Assert.AreEqual(v.PanelPt * v.SquashX, v.Box.W, 1, "the box as squeezed");
+                Assert.Greater(v.Indicator.GlowAlpha, 0f, "the edge glow lit");
+                Assert.Less(v.Indicator.ChevronAt.x, EdgeIndicatorView.ChevronPt + 10, "the chevron at the left edge");
+                Assert.AreEqual((float)v.Guide.Y, v.Indicator.ChevronAt.y, 1f, "at the line's point, never the panel's middle (AT-42)");
+                Assert.IsFalse(v.Indicator.Small);
+                foreach (var (style, mode) in new[] { ("premium", "light"), ("premium", "dark"), ("playful", "light"), ("playful", "dark") })
+                {
+                    ThemeController.SetTheme(style);
+                    ThemeController.SetMode(mode);
+                    yield return Frames(3);
+                    yield return Print("wc_guide_squeeze_" + style + "_" + mode);
+                }
+
+                // - 5 m: burst: the panel and its line gone, the small panel at the left edge with the place's name, the glow fixed
+                yield return Off(home + right * ax, right, halfW, 5f);
+                Assert.AreEqual(EdgeStage.Burst, v.Guide.Stage, "5 m off");
+                Assert.AreEqual(Visibility.Hidden, v.Document.rootVisualElement.style.visibility.value, "the full panel gives way");
+                Assert.IsFalse(v.Line.Shown, "no line to the small panel");
+                Assert.IsTrue(v.Indicator.Small, "the small panel");
+                yield return Frames(2);
+                var small = v.Indicator.SmallPanel.worldBound;
+                Assert.AreEqual(EdgeIndicatorView.SmallGap, small.x, 1, "off the left edge by the chevron's room");
+                Assert.AreEqual(EdgeIndicatorView.SmallW, small.width, 1);
+                Assert.AreEqual(name, v.Indicator.SmallPanel.Q<TsText>("edge-name").Words, "the place's name");
+                Assert.AreSame(photo, v.Indicator.SmallPanel.Q<Image>("edge-photo").image, "its photo");
+                Assert.AreEqual(1f, v.Indicator.GlowAlpha, 1e-4f, "lit and fixed (AT-41)");
+                foreach (var (style, mode) in new[] { ("premium", "light"), ("premium", "dark"), ("playful", "light"), ("playful", "dark") })
+                {
+                    ThemeController.SetTheme(style);
+                    ThemeController.SetMode(mode);
+                    yield return Frames(3);
+                    // - the chevron reads on any wall: its gold on its plate at 3:1 or more in every look
+                    Assert.GreaterOrEqual(UIAccessibility.ContrastRatio(v.Indicator.ChevronGold, v.Indicator.Plate), EdgeIndicatorView.ContrastMin,
+                        style + " " + mode + ": the chevron's gold on its plate");
+                    yield return Print("wc_guide_burst_" + style + "_" + mode);
+                }
+                // - the photo clipped round; the longest demo name never clipped: the pill grows round it
+                var clip = v.Indicator.PhotoClip;
+                Assert.AreEqual(Overflow.Hidden, clip.style.overflow.value, "the photo's round clip");
+                Assert.AreEqual(EdgeIndicatorView.SmallPhoto / 2, clip.resolvedStyle.borderTopLeftRadius, 0.5f);
+                var longest = Session.Config.pois.Select(p => WallPanelDemo.Guide(Session, p.id).Name).Where(x => !string.IsNullOrEmpty(x)).OrderByDescending(x => x.Length).First();
+                v.HoldGuide(photo, longest);
+                yield return Frames(3);
+                var pill = v.Indicator.SmallPanel.worldBound;
+                var words = v.Indicator.SmallPanel.Q<TsText>("edge-name").worldBound;
+                Assert.LessOrEqual(words.yMax, pill.yMax + 0.5f, "\"" + longest + "\": inside the pill");
+                Assert.GreaterOrEqual(words.yMin, pill.yMin - 0.5f);
+                Assert.LessOrEqual(words.xMax, pill.xMax + 0.5f);
+                Assert.GreaterOrEqual(pill.height, EdgeIndicatorView.SmallH - 0.5f, "at least the pill's height");
+                yield return Print("wc_guide_burst_longest_name");
+                v.HoldGuide(photo, name);
+
+                // - the phone down: the place above the screen, the top edge, squeezed across it (four edges)
+                yield return Off(home + up * ay, -up, halfH, 3f);
+                Assert.AreEqual(EdgeSide.Top, v.Guide.Side, "the place above: the top edge");
+                Assert.AreEqual(EdgeStage.Squeeze, v.Guide.Stage);
+                Assert.AreEqual(1, v.SquashX, 1e-9);
+                Assert.Less(v.SquashY, 1, "squeezed against the top");
+                yield return Off(home + right * ax, -right, halfW, 3f);
+                Assert.AreEqual(EdgeSide.Right, v.Guide.Side, "the place to the right: the right edge");
+
+                // - back in view: no guide
+                cam.transform.position = home;
+                yield return Frames(3);
+                Assert.AreEqual(EdgeStage.InView, v.Guide.Stage);
+                Assert.AreEqual(EdgeSide.None, v.Indicator.Side, "nothing at the edges");
+                Assert.AreEqual(Visibility.Visible, v.Document.rootVisualElement.style.visibility.value, "the panel back");
+            }
+            finally
+            {
+                cam.transform.position = home;
+                ThemeController.SetTheme("premium");
+                ThemeController.SetMode("light");
+            }
+        }
+
+        // One panel per place (D8): the place's open panel takes a new content in the same container; another place's closes it
+        [UnityTest]
+        public IEnumerator OnePanelPerPlace_TheSamePlaceSwapsItsContent_AnotherPlaceClosesIt()
+        {
+            yield return Panel(WallPanelDemo.CardSize);
+            var v = View;
+            var stub = Stub(new Vector2(300, 180), "ontap");
+            var again = WallPanelView.Make(Session, v.AnchorId, WorldClasses.Panel, null, stub, new Vector2(300, 180));
+            Assert.AreSame(v, again, "the same container");
+            Assert.AreSame(stub, v.Content, "the new content in it");
+            Assert.AreEqual(1, WorldLayer.Of(Session).Panels.Count);
+            var other = Session.SpawnedMarkers.First(m => m != null && m.gameObject.activeInHierarchy && m.PoiId != v.AnchorId);
+            var next = WallPanelView.Make(Session, other.PoiId, WorldClasses.Panel, null, Stub(new Vector2(300, 180), "card"), new Vector2(300, 180));
+            _panels.Add(next);
+            yield return Frames(2);
+            Assert.IsTrue(v == null, "the first place's panel closed");
+            Assert.AreEqual(1, WorldLayer.Of(Session).Panels.Count, "one open panel (WP-48)");
+            Assert.AreEqual(other.PoiId, WorldLayer.Of(Session).Panels[0].AnchorId);
         }
     }
 }

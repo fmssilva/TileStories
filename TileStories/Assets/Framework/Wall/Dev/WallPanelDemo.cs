@@ -68,6 +68,20 @@ namespace TileStories.Wall
             return frame;
         }
 
+        // The place's photo and name for the guide's small panel at the burst (its header's picture and title; as Card, else the first
+        // place with a header)
+        public static (Texture2D Photo, string Name) Guide(WallSession session, string poiId, string lang = "en")
+        {
+            var config = session != null ? session.Config : null;
+            var pois = config?.pois;
+            var poi = pois?.FirstOrDefault(p => p.id == poiId && Header(p) != null) ?? pois?.FirstOrDefault(p => Header(p) != null);
+            if (poi == null) return (null, null);
+            var head = Header(poi);
+            var media = new ResourcesMediaSource(config.card_settings != null ? config.card_settings.media_resources_path : "");
+            var photo = Asset(head, "image") is string path && path != "" ? media.Load<Texture2D>(path) : null;
+            return (photo, Text(head, "title", lang));
+        }
+
         private static BlockInstanceData Header(POIData p) => p?.card?.blocks?.FirstOrDefault(b => b.kind == "header");
 
         private static void Line(VisualElement into, string words, string role, float gapAbove = 4)

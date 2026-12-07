@@ -41,6 +41,10 @@ const code = [
   pick(panel, /function wpSpotSolve\([\s\S]*?return best\?Object\.assign\(best,\{A:A\}\):null\}/, 'wpSpotSolve'),
   pick(panel, /function wpReachPx\(c\)\{[^\n]*/, 'wpReachPx'),
   pick(panel, /function wpLineWidth\(\)\{[^\n]*/, 'wpLineWidth'),
+  pick(panel, /var WP_FIT_STEP=[^\n]*/, 'WP_FIT_STEP'),
+  pick(panel, /function wpSpotFit\([\s\S]*?return null\}/, 'wpSpotFit'),
+  pick(panel, /function tcpPath\([\s\S]*?,24\)\}/, 'tcpPath'), pick(panel, /function tcpBez\([^\n]*/, 'tcpBez'),
+  pick(panel, /function tcpCoil\([\s\S]*?return out\}/, 'tcpCoil'),
 ].join('\n');
 
 // ----- the sandbox: the phone's size, a stub DOM of rectangles, a flat camera -----
@@ -64,12 +68,11 @@ const arr = r => 'new double[] { ' + r.join(', ') + ' }';
 const L = [];
 const out = (...a) => L.push(...a);
 
-// ----- 1 · the class table (WORLD_DEF under the container's empty layers: worldClassOf by class); the 3D object (WP-69) joins it with
-// WorldClasses in WC-U1 -----
-const rows = ['panel', 'azu', 'marker', 'label', 'line', 'patch'].map(k => {
+// ----- 1 · the class table (WORLD_DEF under the container's empty layers: worldClassOf by class), the 3D object's (WP-69) included -----
+const rows = ['panel', 'azu', 'marker', 'label', 'line', 'patch', 'object3d'].map(k => {
   const w = ctx.worldClassOf(k), z = w.size || {};
   return `            new ClassRow { Key = ${q(k)}, Turn = ${q(w.turn.mode)}, Cap = ${n(w.turn.mode === 'cap' ? w.turn.cap : null)}, Cm = ${n(z.cm)}, Min = ${n(z.min)}, MinUnit = ${q(z.min_u)}, ` +
-    `Max = ${n(z.max)}, MaxUnit = ${q(z.max_u)}, Hide = ${q(w.hide)}, LineCm = ${n(k === 'panel' ? w.line_cm : null)} },`;
+    `Max = ${n(z.max)}, MaxUnit = ${q(z.max_u)}, Hide = ${q(w.hide)}, LineCm = ${n(k === 'panel' || k === 'object3d' ? w.line_cm : null)} },`;
 });
 const names = ctx.WORLD_CLASSES.map(c => `            new[] { ${q(c.key)}, ${q(c.name)}, ${q(c.who)} },`);
 
@@ -204,6 +207,36 @@ keys.forEach(a => keys.forEach(b => ladder.push(`            new[] { ${q(a)}, ${
 const to = keys.slice(0, 6).map(k => `            new[] { ${q(k)}, ${q(ctx.worldGivesWayTo(k))} },`);
 
 // ----- the file -----
+// ----- 5b · the fit ladder (WP-68): every obstacle, the soft ones giving way, shrunk down to the floor -----
+const soft = (x, y) => Object.assign(mk(x, y), { soft: true });
+// name, band, anchor, own box, obstacles (soft marked), w, h, maxPx, floorW
+const FITS = [
+  ['fit_room', B, [195, 420], own(195, 420, 40, 30), [], 234, 160, 120, 78],
+  ['fit_soft_give_way', B, [195, 420], own(195, 420, 40, 30), [soft(195, 330), soft(195, 510), soft(80, 420), soft(310, 420), soft(110, 340), soft(280, 340), soft(110, 500), soft(280, 500)], 160, 90, 120, 78],
+  ['fit_hard_boxed_in', B, [195, 420], own(195, 420, 40, 30), [mk(195, 330), mk(195, 510), mk(80, 420), mk(310, 420), mk(110, 340), mk(280, 340), mk(110, 500), mk(280, 500)], 160, 90, 120, 78],
+  ['fit_shrink_tablet_place', B, [195, 420], own(195, 420, 300, 200), [], 234, 336, 200, 78],
+  ['fit_shrink_to_the_floor', B, [195, 420], own(195, 420, 300, 200), [], 234, 336, 200, 220],
+  ['fit_wide_panel_narrow_band', 'phone_half_sheet', [195, 300], own(195, 300, 40, 30), [], 300, 200, 160, 78],
+];
+const fits = FITS.map(([name, bn, a, o, obs, w, h, maxPx, floor]) => {
+  const b = bandOut[bn];
+  ctx.worldBand = () => b; ctx.wpObstacles = () => [o].concat(obs); ctx.camFlat = () => true;
+  const r = ctx.wpSpotFit({ pos: { x: a[0], y: a[1] } }, w, h, { place: 'auto', gap: 32, inset: 0 }, maxPx, null, null, floor);
+  console.log(name + ': ' + (r ? r.tier + ' k ' + n(r.k) + ' ' + r.side + ' ' + n(r.b.x) + ',' + n(r.b.y) : 'none'));
+  return `            new FitScene { Name = ${q(name)}, Band = ${q(bn)}, Ax = ${a[0]}, Ay = ${a[1]}, W = ${w}, H = ${h}, MaxPx = ${maxPx}, Floor = ${floor}, ` +
+    `Own = ${arr([o.x, o.y, o.w, o.h].map(n))}, Hard = { ${obs.filter(r => !r.soft).map(r => arr([r.x, r.y, r.w, r.h].map(n))).join(', ')} }, ` +
+    `Soft = { ${obs.filter(r => r.soft).map(r => arr([r.x, r.y, r.w, r.h].map(n))).join(', ')} },\n` +
+    `                Tier = ${r ? q(r.tier) + ', K = ' + n(r.k) + ', Side = ' + q(r.side) + ', X = ' + n(r.b.x) + ', Y = ' + n(r.b.y) + ', BoxW = ' + n(r.b.w) + ', BoxH = ' + n(r.b.h) : 'null'} },`;
+});
+
+// ----- 5c · the line's points (WP-59): tcpPath, tcpCoil from the anchor's centre to the body's -----
+const LINES = [['straight', [100, 300], [260, 180], 1], ['string', [100, 300], [260, 180], 1], ['pencil', [0, 0], [100, 0], 1], ['string', [50, 700], [300, 120], 1.25],
+  ['spring', [100, 300], [260, 180], 1], ['rod', [10, 10], [40, 400], 1]];
+const lines = LINES.map(([kind, a, e, s]) => {
+  const A = { x: a[0], y: a[1] }, E = { x: e[0], y: e[1] }, base = ctx.tcpPath(A, E, kind, s), pts = kind === 'spring' ? ctx.tcpCoil(base, s) : base;
+  return `            new LineScene { Kind = ${q(kind)}, A = ${arr(a)}, E = ${arr(e)}, S = ${s}, Pts = ${arr(pts.reduce((o, p) => o.concat([n(p.x), n(p.y)]), []))} },`;
+});
+
 const lit = o => o;
 out('using System.Collections.Generic;', '', 'namespace TileStories.Editor.Tests', '{',
   '    // GENERATED by _compile_check/export_lab_world.js: what the Lab\'s own world container functions answer (world.js, wall-panel.js,',
@@ -222,6 +255,8 @@ out('using System.Collections.Generic;', '', 'namespace TileStories.Editor.Tests
   '            public string[] OwnSides;',
   '            public List<double[]> Obstacles = new List<double[]>();',
   '        }',
+  '        public sealed class FitScene { public string Name, Band, Tier, Side; public double Ax, Ay, W, H, MaxPx, Floor, K, X, Y, BoxW, BoxH; public double[] Own; public List<double[]> Hard = new List<double[]>(), Soft = new List<double[]>(); }',
+  '        public sealed class LineScene { public string Kind; public double[] A, E, Pts; public double S; }',
   '        public sealed class ScaleCase { public string Kind; public double UnitsPerCm, FrameW, PlaneW, LineCm, Min, PxPerCm, Reach, Distance, DistanceW, Width; }', '',
   '        // The flat frame\'s projection the "projected" spots use: x * 0.9 + 20, y * 0.9 + 30, behind when y > 720',
   '        public const double ProjectScale = 0.9, ProjectX = 20, ProjectY = 30, BehindAboveY = 720;', '',
@@ -239,8 +274,10 @@ BANDS.forEach(([name, Wd, Hd, top, br, ctl]) => {
     `                X0 = ${n(b.x0)}, Y0 = ${n(b.y0)}, X1 = ${n(b.x1)}, Y1 = ${n(b.y1)}, Foot = ${n(b.foot)} },`);
 });
 out('        };', '', '        public static List<SpotScene> Spots() => new List<SpotScene>', '        {', ...spots, '        };', '',
+  '        public static List<FitScene> Fits() => new List<FitScene>', '        {', ...fits, '        };', '',
+  '        public static List<LineScene> Lines() => new List<LineScene>', '        {', ...lines, '        };', '',
   '        public static List<ScaleCase> Scales() => new List<ScaleCase>', '        {', ...scales, '        };', '',
   '        // a, b, whether a gives way to b ("yes" / "no")', '        public static readonly string[][] Ladder = new[]', '        {', ...ladder, '        };', '',
   '        public static readonly string[][] GivesWayTo = new[]', '        {', ...to, '        };', '    }', '}', '');
 fs.writeFileSync(path.join(KIT, 'Tests/EditMode/LabWorldExpected.cs'), L.join('\n'));
-console.log('sizes ' + sizes.length + ', turns ' + turns.length + ', bands ' + BANDS.length + ', spots ' + SPOTS.length + ', scales ' + scales.length);
+console.log('sizes ' + sizes.length + ', turns ' + turns.length + ', bands ' + BANDS.length + ', spots ' + SPOTS.length + ', fits ' + FITS.length + ', lines ' + LINES.length + ', scales ' + scales.length);

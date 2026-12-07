@@ -93,5 +93,22 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(3, WorldLineRule.WidthPt("unknown", 1), "a line not declared: 3 pt");
             Assert.AreEqual(7, WorldLineRule.HaloWidthPt("straight", 1), "3 pt + a 2 pt halo each side");
         }
+
+        // The Lab's tcpPath / tcpCoil on its line scenes (the exporter's 5c): every point
+        [Test]
+        public void EveryKind_TheLabsPoints()
+        {
+            Assert.GreaterOrEqual(LabWorldExpected.Lines().Count, 6);
+            foreach (var l in LabWorldExpected.Lines())
+            {
+                var pts = WorldLineRule.Points(new SpotPoint(l.A[0], l.A[1]), new SpotPoint(l.E[0], l.E[1]), l.Kind, l.S);
+                Assert.AreEqual(l.Pts.Length / 2, pts.Count, l.Kind + ": the points");
+                for (int i = 0; i < pts.Count; i++)
+                {
+                    Assert.AreEqual(l.Pts[2 * i], pts[i].X, 1e-5, l.Kind + " x " + i);
+                    Assert.AreEqual(l.Pts[2 * i + 1], pts[i].Y, 1e-5, l.Kind + " y " + i);
+                }
+            }
+        }
     }
 }

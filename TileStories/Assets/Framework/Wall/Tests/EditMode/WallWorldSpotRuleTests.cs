@@ -226,5 +226,45 @@ namespace TileStories.Editor.Tests
             Assert.IsNull(WorldSpotRule.Fit(anchor, 200, 150, look, 8, 1e4, own, null, low, 170), "its floor (170 px) before the fit: none");
             Assert.AreEqual(0.8, WorldSpotRule.Fit(anchor, 200, 150, look, 8, 1e4, own, null, low, 160).K, 1e-9, "exactly at its floor: taken");
         }
+
+        // The Lab's wpSpotFit on its fit scenes (the exporter's 5b): the tier, the scale, the side and the box
+        [Test]
+        public void TheFitLadder_TheLabsAnswers_OnItsScenes()
+        {
+            Assert.GreaterOrEqual(LabWorldExpected.Fits().Count, 6);
+            foreach (var s in LabWorldExpected.Fits())
+            {
+                var hard = new[] { Box(s.Own) }.Concat(s.Hard.Select(Box)).ToList();
+                var r = WorldSpotRule.Fit(new SpotPoint(s.Ax, s.Ay), s.W, s.H, new WorldSpotLook(SpotPlace.Auto, 32), 8, s.MaxPx, hard, s.Soft.Select(Box).ToList(),
+                    WallScreenBandRuleTests.BandNamed(s.Band), s.Floor);
+                if (s.Tier == null)
+                {
+                    Assert.IsNull(r, s.Name + ": nothing fits down to its floor");
+                    continue;
+                }
+                Assert.IsNotNull(r, s.Name);
+                Assert.AreEqual(s.Tier, r.Tier.ToString().ToLowerInvariant(), s.Name + " tier");
+                Assert.AreEqual(s.K, r.K, 1e-9, s.Name + " k");
+                Assert.AreEqual(s.Side, r.Spot.Side, s.Name + " side");
+                Assert.AreEqual(s.X, r.Spot.Box.X, 1e-6, s.Name + " x");
+                Assert.AreEqual(s.Y, r.Spot.Box.Y, 1e-6, s.Name + " y");
+                Assert.AreEqual(s.BoxW, r.Spot.Box.W, 1e-6, s.Name + " w");
+            }
+        }
+
+        // WP-68: the shrink never goes under the class's floor, whatever the floor (it stops there, then the edge guide takes over)
+        [Test]
+        public void TheFitLadder_NeverShrinksUnderItsFloor()
+        {
+            var anchor = new SpotPoint(195, 400);
+            var own = new List<SpotBox> { new SpotBox(173, 378, 44, 44) };
+            var look = new WorldSpotLook(SpotPlace.Auto, 32);
+            var low = new ScreenBand(10, 330, 380, 470, 0, null);
+            for (double floor = 0; floor <= 220; floor += 7)
+            {
+                var r = WorldSpotRule.Fit(anchor, 200, 150, look, 8, 1e4, own, null, low, floor);
+                if (r != null) Assert.GreaterOrEqual(200 * r.K, floor - 0.5, "floor " + floor + ": shrunk to " + 200 * r.K);
+            }
+        }
     }
 }
