@@ -1,17 +1,4 @@
-:root {
-  --ts-zoom-strip-bg: rgba(26, 26, 29, 0.85);
-  --ts-zoom-strip-radius: 14px;
-  --ts-zoom-strip-pad: 6px 10px;
-  --ts-zoom-btn-half-gap: 4px; /* margin each side of a button: 8 px between two */
-  --ts-zoom-btn-size: 48px;
-  --ts-zoom-btn-bg: rgba(255, 255, 255, 0.12);
-  --ts-zoom-btn-border-width: 1px;
-  --ts-zoom-btn-border-color: rgba(255, 255, 255, 0.45);
-  --ts-zoom-btn-label: #FFFFFF;
-  --ts-zoom-btn-radius: 999px;
-  --ts-zoom-btn-font: 16px;
-}
-
+/* The wall's zoom buttons: App tab icon buttons (glass over the wall) in a column at the trailing edge, as the Lab's .mn-zoom. Tokens only. */
 .ts-zoom-control {
   position: absolute;
   top: 44%;
@@ -24,33 +11,8 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background-color: var(--ts-zoom-strip-bg);
-  padding: var(--ts-zoom-strip-pad);
-  border-radius: var(--ts-zoom-strip-radius);
 }
 
 .ts-zoom-control__button {
-  min-width: 44px;
-  min-height: 44px;
-  width: var(--ts-zoom-btn-size);
-  height: var(--ts-zoom-btn-size);
-  border-radius: var(--ts-zoom-btn-radius);
-  color: var(--ts-zoom-btn-label);
-  background-color: var(--ts-zoom-btn-bg);
-  border-width: var(--ts-zoom-btn-border-width);
-  border-color: var(--ts-zoom-btn-border-color);
-  margin-top: var(--ts-zoom-btn-half-gap);
-  margin-bottom: var(--ts-zoom-btn-half-gap);
-  font-size: var(--ts-zoom-btn-font);
-  -unity-text-align: middle-center;
-  justify-content: center;
-  align-items: center;
-}
-
-.ts-zoom-control__button:hover {
-  background-color: rgba(255, 255, 255, 0.22);
-}
-
-.ts-zoom-control__button:active {
-  background-color: rgba(255, 255, 255, 0.35);
+  margin-bottom: var(--ts-space-2);
 }

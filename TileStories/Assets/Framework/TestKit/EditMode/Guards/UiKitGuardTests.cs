@@ -35,7 +35,6 @@ namespace TileStories.Editor.Tests
             // - the theme asset turns the Lab's css colour into a Color (ColourOf): data parsing, not a view
             ["Assets/Framework/Services/Runtime/Ui/Theme/ThemeAsset.cs"] = 1,
             ["Assets/Framework/Wall/Runtime/Zoom/Screen/ZoomControlView.cs"] = 1,
-            ["Assets/Framework/Wall/Runtime/Zoom/Screen/ZoomControlView.uss"] = 15,
             ["Assets/Framework/WallTime/Runtime/Control/Screen/TimeControl.uss"] = 21,
         };
 

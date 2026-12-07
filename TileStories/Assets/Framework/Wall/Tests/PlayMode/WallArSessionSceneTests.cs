@@ -110,43 +110,41 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator TheHint_DocksAfterTheFade_UnderTheOfflineNotice_NotWithTheRowOff_AndLeavesOnTheFind()
+        public IEnumerator TheHint_ComesOutOfTheArButtonAfterTheFade_NotWithTheRowOff_AndLeavesOnTheFind()
         {
-            var notices = AppNoticesHost.Current;
-            Assert.IsNotNull(notices, "precondition: the notices dock");
-            yield return Until(() => notices.Dock != null);
-            Assert.IsNull(notices.Dock.Of(MainHintView.Id), "precondition: tracking, no hint");
+            var pop = MainScreenHost.Current?.ArPop;
+            Assert.IsNotNull(pop, "precondition: the main screen's AR pop");
+            yield return Until(() => pop.Button != null && pop.Button.worldBound.height > 0f);
+            Assert.IsNull(pop.View.Notice, "precondition: tracking, no hint");
+            Assert.AreEqual("ok", pop.Button.Status, "tracking: the green dot");
             Mock.LockEveryS = 0f;
             Ar.DeviceStandIn = DeviceTracking.None;
             yield return Wait(0.5f);
-            Assert.IsNull(notices.Dock.Of(MainHintView.Id), "under the fade: no hint yet");
-            yield return Until(() => notices.Dock.Of(MainHintView.Id) != null);
-            var hint = notices.Dock.Of(MainHintView.Id) as TsNotice;
-            Assert.IsNotNull(hint, "lost: the hint docks");
+            Assert.IsNull(pop.View.Notice, "under the fade: no hint yet");
+            Assert.AreEqual("gone", pop.Button.Status, "lost: the dot says it at once");
+            yield return Until(() => pop.View.Notice != null && pop.Open && pop.View.Root.worldBound.width > 0f);
+            yield return Wait(1f);
+            var hint = pop.View.Notice;
+            Assert.IsNotNull(hint, "lost: the hint comes out of the AR button");
             Assert.AreEqual(AppWords.Get("main_hint"), hint.Words);
             Assert.AreEqual(AppWords.Get("main_hint_line"), hint.Sub);
-            Assert.Contains(MainHintView.Id, AppUnprompted.Host.State.Notices, "told to the slot as a system notice");
-
-            if (AppNetwork.Service != null)
-            {
-                AppNetwork.Service.StandIn = NetState.Offline;
-                yield return Until(() => notices.Dock.Of("net.notice") != null);
-                CollectionAssert.AreEqual(new[] { "net.notice", MainHintView.Id }, notices.Dock.Ids.Where(i => i == "net.notice" || i == MainHintView.Id).ToList(),
-                    "the hint docks under the offline notice");
-                AppNetwork.Service.StandIn = null;
-            }
+            Assert.IsTrue(pop.Button.Open, "the AR button shows open while its notice is out");
+            Assert.LessOrEqual(Mathf.Abs(pop.View.Root.worldBound.xMax - pop.Button.worldBound.xMax), 1f, "it hangs from the AR button's trailing edge");
+            Assert.GreaterOrEqual(pop.View.Root.worldBound.yMin, pop.Button.worldBound.yMax, "under the button");
+            Assert.Contains(ArPopHost.Id, AppUnprompted.Host.State.Notices, "told to the slot as a system notice");
 
             AppLaunchHost.Settings.main.hints.tracking = false;
-            yield return Until(() => notices.Dock.Of(MainHintView.Id) == null);
-            Assert.IsNull(notices.Dock.Of(MainHintView.Id), "the row off: no hint");
+            yield return Until(() => !pop.Open);
+            Assert.IsFalse(pop.Open, "the row off: no hint");
             AppLaunchHost.Settings.main.hints.tracking = true;
-            yield return Until(() => notices.Dock.Of(MainHintView.Id) != null);
-            Assert.IsNotNull(notices.Dock.Of(MainHintView.Id), "the row on again: the hint");
+            yield return Until(() => pop.View.Notice != null && pop.Open);
+            Assert.IsTrue(pop.Open, "the row on again: the hint");
 
             Ar.DeviceStandIn = null;
             Mock.Lock();
-            yield return Until(() => notices.Dock.Of(MainHintView.Id) == null);
-            Assert.IsNull(notices.Dock.Of(MainHintView.Id), "found: the hint leaves");
+            yield return Until(() => !pop.Open);
+            Assert.IsFalse(pop.Open, "found: the hint goes back into the button");
+            Assert.AreEqual("ok", pop.Button.Status);
         }
 
         [UnityTest]

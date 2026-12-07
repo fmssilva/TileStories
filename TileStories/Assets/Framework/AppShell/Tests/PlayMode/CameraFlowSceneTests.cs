@@ -6,6 +6,7 @@ using UnityEngine.UIElements;
 using TileStories.AppShell;
 using TileStories.Data;
 using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Tests
 {
@@ -236,26 +237,28 @@ namespace TileStories.Tests
             yield return Tap(((HelloView)Host.EntryPage).OwnButton);
             yield return Tap(((CameraPageView)Host.EntryPage).LaterButton);
             Assert.IsNull(Host.EntryPage, "precondition: the wall's photo");
-            var notices = AppNoticesHost.Current;
-            Assert.IsNotNull(notices, "precondition: the notices dock");
-            yield return Until(() => notices.Dock.Of(MainHintView.Id) != null);
-            var mark = notices.Dock.Of(MainHintView.Id) as TsNotice;
-            Assert.IsNotNull(mark, "Continue without camera: the quiet mark on the wall");
+            var pop = MainScreenHost.Current?.ArPop;
+            Assert.IsNotNull(pop, "precondition: the main screen's AR pop");
+            yield return Until(() => pop.View.Notice != null && pop.Open);
+            var mark = pop.View.Notice;
+            Assert.IsNotNull(mark, "Continue without camera: the quiet mark out of the AR button");
+            Assert.IsTrue(mark.Compact, "a mark: one line");
             Assert.AreEqual(AppWords.Get("ar_nocam"), mark.Words, "its words");
-            var turnOn = mark.Q<VisualElement>("turn-on");
+            Assert.AreEqual("off", pop.Button.Status, "the AR button's dot: off");
+            var turnOn = mark.Q<VisualElement>(ArStatusPanelView.ActName(ArStatusRule.ActCamera));
             Assert.IsNotNull(turnOn, "its Turn on the camera");
             yield return Tap(turnOn);
             var panel = Host.EntryPage as CameraPageView;
             Assert.IsNotNull(panel, "Turn on the camera: the camera's panel again, over the wall");
             Assert.AreEqual(RouterRule.Main, AppScreens.Router.View);
-            yield return Until(() => notices.Dock.Of(MainHintView.Id) == null);
-            Assert.IsNull(notices.Dock.Of(MainHintView.Id), "the mark leaves while the panel is up");
+            yield return Until(() => !pop.Open);
+            Assert.IsFalse(pop.Open, "the mark leaves while the panel is up");
             yield return Tap(panel.AllowButton);
             Assert.AreEqual(1, _cam.Asked, "Allow: the phone's request");
             Assert.IsNull(Host.EntryPage, "allowed: the wall");
             Assert.IsTrue(AppLaunchHost.ArRunning, "the AR session starts");
-            yield return Frames();
-            Assert.IsNull(notices.Dock.Of(MainHintView.Id), "the camera on: no mark");
+            yield return Until(() => pop.View.Notice == null || pop.View.Notice.Words != AppWords.Get("ar_nocam"));
+            Assert.IsTrue(pop.View.Notice == null || pop.View.Notice.Words != AppWords.Get("ar_nocam"), "the camera on: no mark");
         }
 
         [UnityTest]

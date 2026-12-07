@@ -425,6 +425,39 @@ namespace TileStories.Tests
             }
         }
 
+        [UnityTest]
+        public IEnumerator IconButtonStatus_TheDotShowsEachStateInItsColour_HalfAndMarkWhereDue_NoneWithoutAStatus()
+        {
+            var buttons = new List<(Look l, TsIconButton b)>();
+            foreach (var l in _looks)
+            {
+                var b = new TsIconButton("ar") { Status = "ok" };
+                l.Root.Add(b);
+                buttons.Add((l, b));
+            }
+            for (int f = 0; f < 6; f++) yield return null;
+            foreach (var (l, b) in buttons)
+            {
+                Assert.Greater(b.Dot.resolvedStyle.width, 0f, $"{l}: the dot shows");
+                Assert.IsTrue(b.Dot.Beating, $"{l}: ok beats");
+                var colours = new HashSet<(Color, Color)>();
+                foreach (string st in new[] { "ok", "look", "limited", "error", "off" })
+                {
+                    b.Status = st;
+                    yield return null;
+                    colours.Add((b.Dot.resolvedStyle.backgroundColor, b.Dot.resolvedStyle.borderTopColor));
+                    Assert.AreEqual(st == "look" || st == "limited", b.Dot.Q("half").resolvedStyle.display == DisplayStyle.Flex, $"{l} {st}: the half");
+                }
+                Assert.GreaterOrEqual(colours.Count, 4, $"{l}: ok, look, error and off differ in ground or ring");
+                b.Status = "error";
+                Assert.AreEqual("close", b.Dot.Q<TsIcon>("mark").Key, $"{l}: error marks a cross");
+                Assert.IsFalse(b.Dot.Beating, $"{l}: error holds still");
+                b.Status = "";
+                yield return null;
+                Assert.AreEqual(DisplayStyle.None, b.Dot.resolvedStyle.display, $"{l}: no status, no dot");
+            }
+        }
+
         [Test]
         public void ThePanelSprites_AreRetired_FromTheKit()
         {

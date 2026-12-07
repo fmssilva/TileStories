@@ -954,6 +954,265 @@
       "where": "The mark's button: the camera panel again.",
       "cells": [{"key": "en", "value": "Turn on the camera"}, {"key": "pt", "value": "Ligar a câmara"}],
       "lab": [{"key": "en", "value": "Turn on the camera"}, {"key": "pt", "value": "Ligar a câmara"}]
+    },
+    {
+      "key": "main_bar_wall",
+      "owner": "ap:main",
+      "where": "The action bar's first tab in its Tab bar form (round V1b): the wall, where the visitor is.",
+      "cells": [{"key": "en", "value": "Wall"}, {"key": "pt", "value": "Parede"}],
+      "lab": [{"key": "en", "value": "Wall"}, {"key": "pt", "value": "Parede"}]
+    },
+    {
+      "key": "ar_btn",
+      "owner": "ap:main",
+      "where": "The AR button at the wall's top (round V1b): its name, before its state.",
+      "cells": [{"key": "en", "value": "AR"}, {"key": "pt", "value": "RA"}],
+      "lab": [{"key": "en", "value": "AR"}, {"key": "pt", "value": "RA"}]
+    },
+    {
+      "key": "ar_st_ok",
+      "owner": "ap:main",
+      "where": "The AR button's state: the session follows the wall.",
+      "cells": [{"key": "en", "value": "the wall is found"}, {"key": "pt", "value": "a parede está encontrada"}],
+      "lab": [{"key": "en", "value": "the wall is found"}, {"key": "pt", "value": "a parede está encontrada"}]
+    },
+    {
+      "key": "ar_st_look",
+      "owner": "ap:main",
+      "where": "The AR button's state: the session looks for the wall.",
+      "cells": [{"key": "en", "value": "looking for the wall"}, {"key": "pt", "value": "à procura da parede"}],
+      "lab": [{"key": "en", "value": "looking for the wall"}, {"key": "pt", "value": "à procura da parede"}]
+    },
+    {
+      "key": "ar_st_limited",
+      "owner": "ap:main",
+      "where": "The AR button's state: the session works, limited (too dark, too fast, too far, too close).",
+      "cells": [{"key": "en", "value": "working, limited"}, {"key": "pt", "value": "a funcionar, limitada"}],
+      "lab": [{"key": "en", "value": "working, limited"}, {"key": "pt", "value": "a funcionar, limitada"}]
+    },
+    {
+      "key": "ar_st_gone",
+      "owner": "ap:main",
+      "where": "The AR button's state: the wall is lost.",
+      "cells": [{"key": "en", "value": "the wall is lost"}, {"key": "pt", "value": "a parede perdeu-se"}],
+      "lab": [{"key": "en", "value": "the wall is lost"}, {"key": "pt", "value": "a parede perdeu-se"}]
+    },
+    {
+      "key": "ar_st_off",
+      "owner": "ap:main",
+      "where": "The AR button's state: AR is off (the wall's photo).",
+      "cells": [{"key": "en", "value": "off: the wall's photo"}, {"key": "pt", "value": "desligada: a foto da parede"}],
+      "lab": [{"key": "en", "value": "off: the wall's photo"}, {"key": "pt", "value": "desligada: a foto da parede"}]
+    },
+    {
+      "key": "ar_ok",
+      "owner": "ap:main",
+      "where": "The AR panel opened by a tap on a good session.",
+      "cells": [{"key": "en", "value": "AR is on"}, {"key": "pt", "value": "A RA está ligada"}],
+      "lab": [{"key": "en", "value": "AR is on"}, {"key": "pt", "value": "A RA está ligada"}]
+    },
+    {
+      "key": "ar_ok_line",
+      "owner": "ap:main",
+      "where": "The line under AR is on.",
+      "cells": [{"key": "en", "value": "Tap a place to learn more about it"}, {"key": "pt", "value": "Toca num lugar para saberes mais sobre ele"}],
+      "lab": [{"key": "en", "value": "Tap a place to learn more about it"}, {"key": "pt", "value": "Toca num lugar para saberes mais sobre ele"}]
+    },
+    {
+      "key": "ar_use_photo",
+      "owner": "ap:main",
+      "where": "The visitor turns AR off and sees the wall's photo (the flat wall): the AR notices' grey choice (round V1e) and the AR status panel's row.",
+      "cells": [{"key": "en", "value": "Use the wall photo"}, {"key": "pt", "value": "Usar a foto da parede"}],
+      "lab": [{"key": "en", "value": "Use the wall photo"}, {"key": "pt", "value": "Usar a foto da parede"}]
+    },
+    {
+      "key": "ar_keep",
+      "owner": "ap:main",
+      "where": "The AR notices' primary choice (round V1e): AR stays on and the notice folds back into the AR button.",
+      "cells": [{"key": "en", "value": "Keep AR on"}, {"key": "pt", "value": "Manter a RA"}],
+      "lab": [{"key": "en", "value": "Keep AR on"}, {"key": "pt", "value": "Manter a RA"}]
+    },
+    {
+      "key": "ar_close",
+      "owner": "ap:main",
+      "where": "The × on an AR notice and on the AR status panel (round V1e): it closes it (screen readers).",
+      "cells": [{"key": "en", "value": "Close"}, {"key": "pt", "value": "Fechar"}],
+      "lab": [{"key": "en", "value": "Close"}, {"key": "pt", "value": "Fechar"}]
+    },
+    {
+      "key": "ar_back_on",
+      "owner": "ap:main",
+      "where": "The AR panel's button on the visitor's own flat wall: AR again.",
+      "cells": [{"key": "en", "value": "Back to AR"}, {"key": "pt", "value": "Voltar à RA"}],
+      "lab": [{"key": "en", "value": "Back to AR"}, {"key": "pt", "value": "Voltar à RA"}]
+    },
+    {
+      "key": "ar_st_error",
+      "owner": "ap:main",
+      "where": "The AR button's state (round V1c): the camera refused, or an error.",
+      "cells": [{"key": "en", "value": "the camera is refused or failed"}, {"key": "pt", "value": "a câmara está recusada ou falhou"}],
+      "lab": [{"key": "en", "value": "the camera is refused or failed"}, {"key": "pt", "value": "a câmara está recusada ou falhou"}]
+    },
+    {
+      "key": "ar_panel_title",
+      "owner": "ap:main",
+      "where": "The AR status panel's name (round V1c), opened by a tap on the AR button.",
+      "cells": [{"key": "en", "value": "AR status"}, {"key": "pt", "value": "Estado da RA"}],
+      "lab": [{"key": "en", "value": "AR status"}, {"key": "pt", "value": "Estado da RA"}]
+    },
+    {
+      "key": "ar_do_close",
+      "owner": "ap:main",
+      "where": "The AR status panel: what to do when the phone is too close to the wall.",
+      "cells": [{"key": "en", "value": "Take a step back from the wall"}, {"key": "pt", "value": "Dá um passo atrás"}],
+      "lab": [{"key": "en", "value": "Take a step back from the wall"}, {"key": "pt", "value": "Dá um passo atrás"}]
+    },
+    {
+      "key": "ar_do_flat",
+      "owner": "ap:main",
+      "where": "The AR status panel: what the visitor sees on the flat wall (no AR, the camera off).",
+      "cells": [{"key": "en", "value": "You're seeing the wall's photo"}, {"key": "pt", "value": "Estás a ver a foto da parede"}],
+      "lab": [{"key": "en", "value": "You're seeing the wall's photo"}, {"key": "pt", "value": "Estás a ver a foto da parede"}]
+    },
+    {
+      "key": "ar_row_cam",
+      "owner": "ap:main",
+      "where": "The AR status panel's row: the camera.",
+      "cells": [{"key": "en", "value": "Camera"}, {"key": "pt", "value": "Câmara"}],
+      "lab": [{"key": "en", "value": "Camera"}, {"key": "pt", "value": "Câmara"}]
+    },
+    {
+      "key": "ar_cam_on",
+      "owner": "ap:main",
+      "where": "The camera row's value: on.",
+      "cells": [{"key": "en", "value": "On"}, {"key": "pt", "value": "Ligada"}],
+      "lab": [{"key": "en", "value": "On"}, {"key": "pt", "value": "Ligada"}]
+    },
+    {
+      "key": "ar_cam_open",
+      "owner": "ap:main",
+      "where": "The camera row's button when the camera is refused: the phone's settings.",
+      "cells": [{"key": "en", "value": "Open settings"}, {"key": "pt", "value": "Abrir definições"}],
+      "lab": [{"key": "en", "value": "Open settings"}, {"key": "pt", "value": "Abrir definições"}]
+    },
+    {
+      "key": "ar_row_track",
+      "owner": "ap:main",
+      "where": "The AR status panel's row: the tracking's quality.",
+      "cells": [{"key": "en", "value": "Tracking"}, {"key": "pt", "value": "Seguimento"}],
+      "lab": [{"key": "en", "value": "Tracking"}, {"key": "pt", "value": "Seguimento"}]
+    },
+    {
+      "key": "ar_q_good",
+      "owner": "ap:main",
+      "where": "The tracking's quality: good.",
+      "cells": [{"key": "en", "value": "Good"}, {"key": "pt", "value": "Bom"}],
+      "lab": [{"key": "en", "value": "Good"}, {"key": "pt", "value": "Bom"}]
+    },
+    {
+      "key": "ar_q_look",
+      "owner": "ap:main",
+      "where": "The tracking's quality: looking for the wall.",
+      "cells": [{"key": "en", "value": "Looking"}, {"key": "pt", "value": "À procura"}],
+      "lab": [{"key": "en", "value": "Looking"}, {"key": "pt", "value": "À procura"}]
+    },
+    {
+      "key": "ar_q_limited",
+      "owner": "ap:main",
+      "where": "The tracking's quality: limited.",
+      "cells": [{"key": "en", "value": "Limited"}, {"key": "pt", "value": "Limitado"}],
+      "lab": [{"key": "en", "value": "Limited"}, {"key": "pt", "value": "Limitado"}]
+    },
+    {
+      "key": "ar_q_lost",
+      "owner": "ap:main",
+      "where": "The tracking's quality: lost.",
+      "cells": [{"key": "en", "value": "Lost"}, {"key": "pt", "value": "Perdido"}],
+      "lab": [{"key": "en", "value": "Lost"}, {"key": "pt", "value": "Perdido"}]
+    },
+    {
+      "key": "ar_q_off",
+      "owner": "ap:main",
+      "where": "The tracking's quality: off.",
+      "cells": [{"key": "en", "value": "Off"}, {"key": "pt", "value": "Desligado"}],
+      "lab": [{"key": "en", "value": "Off"}, {"key": "pt", "value": "Desligado"}]
+    },
+    {
+      "key": "ar_row_net",
+      "owner": "ap:main",
+      "where": "The AR status panel's row: the connection and the wall's packs.",
+      "cells": [{"key": "en", "value": "Connection"}, {"key": "pt", "value": "Ligação"}],
+      "lab": [{"key": "en", "value": "Connection"}, {"key": "pt", "value": "Ligação"}]
+    },
+    {
+      "key": "ar_net_on",
+      "owner": "ap:main",
+      "where": "The connection row: online.",
+      "cells": [{"key": "en", "value": "Online"}, {"key": "pt", "value": "Online"}],
+      "lab": [{"key": "en", "value": "Online"}, {"key": "pt", "value": "Online"}]
+    },
+    {
+      "key": "ar_net_slow",
+      "owner": "ap:main",
+      "where": "The connection row: a slow network.",
+      "cells": [{"key": "en", "value": "Slow"}, {"key": "pt", "value": "Lenta"}],
+      "lab": [{"key": "en", "value": "Slow"}, {"key": "pt", "value": "Lenta"}]
+    },
+    {
+      "key": "ar_net_off",
+      "owner": "ap:main",
+      "where": "The connection row: no network.",
+      "cells": [{"key": "en", "value": "Offline"}, {"key": "pt", "value": "Sem rede"}],
+      "lab": [{"key": "en", "value": "Offline"}, {"key": "pt", "value": "Sem rede"}]
+    },
+    {
+      "key": "ar_pack_full",
+      "owner": "ap:main",
+      "where": "The connection row: the visit pack is on the phone.",
+      "cells": [{"key": "en", "value": "visit on your phone"}, {"key": "pt", "value": "visita no telemóvel"}],
+      "lab": [{"key": "en", "value": "visit on your phone"}, {"key": "pt", "value": "visita no telemóvel"}]
+    },
+    {
+      "key": "ar_pack_basic",
+      "owner": "ap:main",
+      "where": "The connection row: only the essentials are on the phone.",
+      "cells": [{"key": "en", "value": "essentials only"}, {"key": "pt", "value": "só o essencial"}],
+      "lab": [{"key": "en", "value": "essentials only"}, {"key": "pt", "value": "só o essencial"}]
+    },
+    {
+      "key": "ar_find_again",
+      "owner": "ap:main",
+      "where": "The AR status panel's button: the session looks for the wall again.",
+      "cells": [{"key": "en", "value": "Find the wall again"}, {"key": "pt", "value": "Encontrar a parede outra vez"}],
+      "lab": [{"key": "en", "value": "Find the wall again"}, {"key": "pt", "value": "Encontrar a parede outra vez"}]
+    },
+    {
+      "key": "ar_settings_link",
+      "owner": "ap:main",
+      "where": "The AR status panel's link to Settings › On the wall › AR.",
+      "cells": [{"key": "en", "value": "Settings › AR"}, {"key": "pt", "value": "Definições › RA"}],
+      "lab": [{"key": "en", "value": "Settings › AR"}, {"key": "pt", "value": "Definições › RA"}]
+    },
+    {
+      "key": "settings_ar",
+      "owner": "ap:main",
+      "where": "Settings › On the wall: the visitor's AR (round V1c).",
+      "cells": [{"key": "en", "value": "AR"}, {"key": "pt", "value": "RA"}],
+      "lab": [{"key": "en", "value": "AR"}, {"key": "pt", "value": "RA"}]
+    },
+    {
+      "key": "settings_ar_live",
+      "owner": "ap:main",
+      "where": "Settings › On the wall › AR: the camera, live.",
+      "cells": [{"key": "en", "value": "Camera"}, {"key": "pt", "value": "Câmara"}],
+      "lab": [{"key": "en", "value": "Camera"}, {"key": "pt", "value": "Câmara"}]
+    },
+    {
+      "key": "settings_ar_photo",
+      "owner": "ap:main",
+      "where": "Settings › On the wall › AR: the wall's photo (AR off).",
+      "cells": [{"key": "en", "value": "Wall's photo"}, {"key": "pt", "value": "Foto da parede"}],
+      "lab": [{"key": "en", "value": "Wall's photo"}, {"key": "pt", "value": "Foto da parede"}]
     }
   ]
 }

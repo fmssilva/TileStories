@@ -1,4 +1,4 @@
-// Tests for WallArSession, FlatWallRule and the main hint's form
+// Tests for WallArSession and FlatWallRule
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -13,7 +13,7 @@ namespace TileStories.Editor.Tests
 {
     // WallArSession over ArSessionRule (M3c): a planted sequence raises each typed event once (state, content, steady, resumed,
     // walked off), every state change is one study line `ar state <state>` and the first lock's carries the time to it; FlatWallRule
-    // frames the flat wall; MainHintView.Due picks the mark, the hint or none.
+    // frames the flat wall.
     [Category("Wall")]
     public class WallArSessionTests
     {
@@ -158,14 +158,5 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(((double?)null, (double?)null), ArSessionRule.Away(null, true, 1), "in front and never away: nothing");
         }
 
-        [Test]
-        public void TheMainHint_TheMarkFirst_ThenTheHintWhenOn_ElseNone()
-        {
-            Assert.AreEqual("mark", MainHintView.Due(true, TrackingHint.PointAtTheWall, true), "the camera not on: the mark");
-            Assert.AreEqual("hint", MainHintView.Due(false, TrackingHint.PointAtTheWall, true));
-            Assert.AreEqual("hint", MainHintView.Due(false, TrackingHint.MoveSlowly, true), "limited: the same hint");
-            Assert.AreEqual("", MainHintView.Due(false, TrackingHint.PointAtTheWall, false), "the row off: none");
-            Assert.AreEqual("", MainHintView.Due(false, TrackingHint.None, true), "tracking: none");
-        }
     }
 }

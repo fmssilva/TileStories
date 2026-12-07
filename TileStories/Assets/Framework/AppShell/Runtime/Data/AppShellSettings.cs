@@ -111,11 +111,21 @@ namespace TileStories.Data
         public List<ItemRef> top = new List<ItemRef> { new ItemRef("settings", "gear", "main_bar_settings"), new ItemRef("arstatus", "ar", "ar_btn") };
         public string miniPlayer = "bar";
         public GuidePanelSettings guidePanel = new GuidePanelSettings();
+        public ArPanelSettings arPanel = new ArPanelSettings();
         public string noAR = "flat";
         // the camera not on (Continue without camera, or refused): "flat" (the wall's photo with a mark, the default) · "explore" (the list is home)
         public string noCam = "flat";
         // App › 1.3.4 › Hint when the wall is out of view (the Lab's D.app.main.hints)
         public MainHintSettings hints = new MainHintSettings();
+    }
+
+    [Serializable]
+    public class ArPanelSettings
+    {
+        public string form = "status";
+        public bool net = true;
+        public bool again = true;
+        public bool photo = true;
     }
 
     [Serializable]

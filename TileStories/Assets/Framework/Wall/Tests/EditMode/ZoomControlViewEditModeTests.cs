@@ -51,14 +51,21 @@ namespace TileStories.Tests
             Assert.IsNotNull(root.Q<Button>("zoom-reset-button"));
         }
 
-        // --- 1d WCAG 2.5.5 tap-target floor (>=44px) lives in USS, verified on the file ---
+        // --- 1d WCAG 2.5.5 tap-target floor: the kit's medium icon button (its token keeps it >= 44px), no literals here ---
         [Test]
-        public void ZoomControlView_uss_enforces_44px_tap_target_minimum()
+        public void ZoomControlView_buttons_are_the_kits_medium_icon_buttons_and_the_uss_has_no_size_literal()
         {
-            Assert.IsTrue(File.Exists(UssPath), "ZoomControlView.uss missing");
+            var root = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(UxmlPath).CloneTree();
+            foreach (var name in new[] { "zoom-in-button", "zoom-reset-button", "zoom-out-button" })
+            {
+                var b = root.Q<TsIconButton>(name);
+                Assert.IsNotNull(b, name + ": a kit icon button");
+                Assert.AreEqual("m", b.Size, name + ": the medium tap target");
+                Assert.IsTrue(b.OverMedia, name + ": over the wall");
+            }
             var uss = File.ReadAllText(UssPath);
-            StringAssert.Contains("min-width: 44px", uss);
-            StringAssert.Contains("min-height: 44px", uss);
+            StringAssert.DoesNotContain("min-width", uss);
+            StringAssert.DoesNotContain("px", uss);
         }
 
     }

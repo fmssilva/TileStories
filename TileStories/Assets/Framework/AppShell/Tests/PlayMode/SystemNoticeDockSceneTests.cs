@@ -151,8 +151,10 @@ namespace TileStories.Tests
                         var plate = Shown;
                         string at = style + " " + mode + " " + look;
                         Assert.IsTrue(plate.ClassListContains("ts-message--notice-" + look), at + ": the look's class (redrawn at once)");
-                        var bg = plate.resolvedStyle.backgroundColor;
-                        Assert.AreEqual(1f, bg.a, 0.01f, at + ": solid, never glass");
+                        var frame = plate.Q<TsRoughFrame>(className: TsParts.FrameClass);
+                        bool hand = frame != null && frame.resolvedStyle.display == DisplayStyle.Flex && frame.Spec.Shape != null;
+                        var bg = hand ? frame.Spec.Face : plate.resolvedStyle.backgroundColor;
+                        Assert.AreEqual(1f, bg.a, 0.01f, at + (hand ? ": the hand frame's face solid, never glass" : ": solid, never glass"));
                         float lum = 0.2126f * bg.linear.r + 0.7152f * bg.linear.g + 0.0722f * bg.linear.b;
                         Assert.IsTrue(mode == "light" ? lum < 0.2f : lum > 0.5f, at + ": the inverse plate (dark in light mode, light in dark mode): " + lum);
                         var icon = plate.Q<VisualElement>("icon");

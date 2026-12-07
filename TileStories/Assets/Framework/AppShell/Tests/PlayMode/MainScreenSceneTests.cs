@@ -24,6 +24,8 @@ namespace TileStories.Tests
         public IEnumerator BackOnTheWall()
         {
             GuideTourHost.Of(Session).Runner?.Stop();
+            AppLaunchHost.UseWallPhoto(false);
+            Main.ArPop.Fold();
             EffectDirector.Of(Session).Use(new WallLifeDocument());
             foreach (var o in Router.State.Overlays.ToList()) Router.Close(o);
             if (Router.View != RouterRule.Main) Router.Go(RouterRule.Main, RouterRule.Closed, true);
@@ -87,7 +89,7 @@ namespace TileStories.Tests
         public IEnumerator TheTopLine_TheGearOpensSettings_TheChromeAndTopHide_TheFieldsFiltersTool()
         {
             yield return Frames(6);
-            CollectionAssert.AreEqual(new[] { "main-top-settings" }, Main.TopButtons.Select(b => b.name), "the gear; the AR button waits for its action");
+            CollectionAssert.AreEqual(new[] { "main-top-settings", "main-top-arstatus" }, Main.TopButtons.Select(b => b.name), "the gear, then the AR button");
             Assert.AreSame(Host.TopTrailing, Main.TopButtons[0].parent, "beside the search field");
             Assert.IsTrue(Host.TopShown);
 
@@ -125,6 +127,58 @@ namespace TileStories.Tests
             Assert.IsFalse(Router.IsOpen(AppShellActions.Menu), "the row closes the panel");
             Assert.IsTrue(tour.Runner?.Playing == true, "the tour plays");
             Assert.IsFalse(Main.BarShown, "no bar while the tour plays");
+        }
+        private static IEnumerator Folded()
+        {
+            for (int i = 0; i < 120 && Main.ArPop.Open; i++) yield return null;
+            Assert.IsFalse(Main.ArPop.Open, "the pop went back into the button");
+        }
+
+        private static VisualElement PanelRow(string key) => Main.ArPop.View.Panel?.Q<TsListRow>("ar-row-" + key);
+
+        [UnityTest]
+        public IEnumerator TheArButton_OpensTheStatusPanel_CloseAndSecondTapFold_PhotoAndBack_SettingsRow()
+        {
+            yield return Frames(6);
+            var pop = Main.ArPop;
+            var ar = Main.TopButtons.First(b => b.name == "main-top-arstatus");
+            yield return Folded();
+
+            yield return Tap(ar);
+            Assert.IsTrue(pop.Open && pop.Asked, "a tap opens the pop");
+            Assert.IsNotNull(pop.View.Panel, "the AR status panel");
+            Assert.IsTrue(pop.Button.Open, "the button shows it is open");
+            Assert.IsNotNull(PanelRow("ar_row_cam"), "the camera row");
+            Assert.IsNotNull(PanelRow("ar_row_track"), "the tracking row");
+            yield return Frames(30);
+            yield return Tap(pop.View.Panel.Q<TsIconButton>("ar-close"));
+            yield return Folded();
+            Assert.IsFalse(pop.Button.Open, "closed: the button plain again");
+
+            yield return Tap(ar);
+            Assert.IsTrue(pop.Open);
+            yield return Frames(30);
+            yield return Tap(ar);
+            yield return Folded();
+
+            yield return Tap(ar);
+            yield return Frames(30);
+            yield return Tap(PanelRow(ArStatusRule.ActPhoto));
+            Assert.IsTrue(AppLaunchHost.OwnPhoto, "Use the wall photo: the flat wall");
+            yield return Folded();
+            yield return Tap(ar);
+            yield return Frames(30);
+            Assert.IsNull(PanelRow(ArStatusRule.ActPhoto), "no photo row on the photo");
+            yield return Tap(PanelRow(ArStatusRule.ActLive));
+            Assert.IsFalse(AppLaunchHost.OwnPhoto, "Back to AR");
+            yield return Folded();
+
+            yield return Tap(ar);
+            yield return Frames(30);
+            yield return Tap(PanelRow(ArStatusRule.ActSettings));
+            Assert.IsTrue(Router.IsOpen(AppShellActions.Settings), "the settings row opens Settings");
+            Router.Close(AppShellActions.Settings);
+            yield return Folded();
         }
     }
 }

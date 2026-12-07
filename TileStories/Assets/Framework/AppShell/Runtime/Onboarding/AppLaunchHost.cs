@@ -83,6 +83,7 @@ namespace TileStories.AppShell
             _wall = null;
             _hold = 0;
             _wasChild = false;
+            OwnPhoto = false;
             _privacy = null;
             _asking = false;
             _shown = "";
@@ -91,6 +92,14 @@ namespace TileStories.AppShell
             AppScreens.Views[RouterRule.Explore] = MakeExplore;
             SceneManager.sceneLoaded -= OnSceneLoaded;
             SceneManager.sceneLoaded += OnSceneLoaded;
+        }
+
+        public static bool OwnPhoto { get; private set; }
+
+        public static void UseWallPhoto(bool on)
+        {
+            OwnPhoto = on;
+            OnNoArChanged();
         }
 
         // Back to a fresh domain (StaticState.ResetAll)
@@ -233,7 +242,7 @@ namespace TileStories.AppShell
             if (ar == null) return;
             if (_config != null) _config.NoAr = ar.NoAr;
             var main = Settings.main ?? new MainScreenSettings();
-            bool flat = AppFlowRule.FlatWall(new AppFlowConfig { NoAr = ar.NoAr, Main = main });
+            bool flat = OwnPhoto || AppFlowRule.FlatWall(new AppFlowConfig { NoAr = ar.NoAr, Main = main });
             ar.ShowFlat(flat, flat ? Picture() : null);
             var router = AppScreens.Router;
             if (router == null) return;

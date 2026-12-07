@@ -1,0 +1,113 @@
+// What comes out of the AR button: the state's notice or mark, or the AR status panel.
+using System;
+using UnityEngine.UIElements;
+using TileStories.Services;
+
+namespace TileStories.Wall
+{
+    public sealed class ArStatusPanelView
+    {
+        public const string PopClass = "ar-pop", PanelClass = "ar-panel", HeadClass = "ar-panel__head", CloseKey = "x";
+
+        public VisualElement Root { get; } = new VisualElement { name = "ar-pop" };
+        public TsNotice Notice { get; private set; }
+        public TsPanel Panel { get; private set; }
+        public event Action<string> Acted;
+
+        public ArStatusPanelView()
+        {
+            Root.AddToClassList(PopClass);
+            Root.pickingMode = PickingMode.Ignore;
+        }
+
+        public void ShowNotice(ArNotice n, bool pick)
+        {
+            Clear();
+            Notice = new TsNotice(AppWords.Get(n.Title), "system", n.Warn ? "warn" : "info") { name = "ar-notice", Icon = n.Icon, Compact = n.Form == ArStatusRule.Mark };
+            if (n.Line != "") Notice.Sub = AppWords.Get(n.Line);
+            if (n.Action == ArStatusRule.ActCamera) Act(Notice.AddAction(AppWords.Get("ar_nocam_on"), null), ArStatusRule.ActCamera);
+            if (n.Action == ArStatusRule.ActLive) Act(Notice.AddAction(AppWords.Get("ar_back_on"), null), ArStatusRule.ActLive);
+            if (pick)
+            {
+                Act(Notice.AddAction(AppWords.Get("ar_use_photo"), null), ArStatusRule.ActPhoto);
+                Act(Notice.AddAction(AppWords.Get("ar_keep"), null, "main"), ArStatusRule.ActKeep);
+            }
+            if (n.Form == ArStatusRule.Notice) Notice.Add(Close());
+            Root.Add(Notice);
+        }
+
+        public void ShowPanel(ArStatusPanel p)
+        {
+            Clear();
+            Panel = new TsPanel("glass") { name = "ar-panel" };
+            Panel.AddToClassList(PanelClass);
+            Panel.AddToClassList("ts-mat-glass--read");
+            var head = new VisualElement { name = "ar-panel-head" };
+            head.AddToClassList(HeadClass);
+            var badge = new VisualElement { name = "ar-panel-badge", pickingMode = PickingMode.Ignore };
+            badge.AddToClassList(HeadClass + "-badge");
+            badge.Add(new TsIcon("ar"));
+            badge.Add(new TsStatusDot { Status = p.Dot });
+            head.Add(badge);
+            var words = new VisualElement { pickingMode = PickingMode.Ignore };
+            words.AddToClassList(HeadClass + "-words");
+            words.Add(new TsText(AppWords.Get("ar_panel_title"), "eyebrow") { name = "ar-panel-title", pickingMode = PickingMode.Ignore });
+            words.Add(new TsText(Capital(AppWords.Get(p.State)), "heading") { name = "ar-panel-state", pickingMode = PickingMode.Ignore });
+            words.Add(new TsText(AppWords.Get(p.Do), "caption") { name = "ar-panel-do", pickingMode = PickingMode.Ignore });
+            head.Add(words);
+            head.Add(Close());
+            Panel.Add(head);
+            foreach (var r in p.Rows) Panel.Add(Row(r, false));
+            foreach (var a in p.Actions) Panel.Add(Row(a, true));
+            Root.Add(Panel);
+        }
+
+        public void Clear()
+        {
+            Root.Clear();
+            Notice = null;
+            Panel = null;
+        }
+
+        private TsListRow Row(ArPanelRow r, bool action)
+        {
+            var row = new TsListRow(AppWords.Get(r.Title), "", r.Icon) { name = "ar-row-" + (r.Key != "" ? r.Key : r.Title) };
+            if (r.Value != "")
+            {
+                var value = new TsText(string.Join(" \u00b7 ", Array.ConvertAll(r.Value.Split('|'), AppWords.Get)), "caption") { pickingMode = PickingMode.Ignore };
+                value.AddToClassList(PanelClass + "__value");
+                row.Trailing = value;
+            }
+            if (r.Button != "")
+            {
+                var b = new TsButton(AppWords.Get(r.Button), "text", "s");
+                Act(b, r.Key);
+                row.Trailing = b;
+            }
+            if (action)
+            {
+                string key = r.Key;
+                row.Tapped += () => Acted?.Invoke(key);
+                if (key == ArStatusRule.ActSettings) row.Trailing = new TsIcon("chev");
+            }
+            return row;
+        }
+
+        private TsIconButton Close()
+        {
+            var x = new TsIconButton("close", "glass", "s", () => Acted?.Invoke(CloseKey)) { name = "ar-close", tooltip = AppWords.Get("ar_close") };
+            x.AddToClassList(PanelClass + "__x");
+            return x;
+        }
+
+        private void Act(Button b, string key)
+        {
+            b.name = ActName(key);
+            b.clicked += () => Acted?.Invoke(key);
+        }
+
+        public static string ActName(string key) => "ar-act-" + key;
+
+        private static string Capital(string s) => string.IsNullOrEmpty(s) ? "" : char.ToUpperInvariant(s[0]) + s.Substring(1);
+    }
+}

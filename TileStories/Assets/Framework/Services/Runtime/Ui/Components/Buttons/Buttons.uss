@@ -178,6 +178,38 @@
 .ts-ibtn--over-media > .ts-ibtn__disc > .ts-icon { color: var(--ts-on-scrim); }
 .ts-ibtn:active > .ts-ibtn__disc, .ts-ibtn.ts--pressed > .ts-ibtn__disc { scale: 0.94 0.94; }
 .ts-ibtn:disabled { opacity: var(--ts-alpha-faint); }
+/* the status dot (TsStatusDot) on the disc's top trailing corner, its ring the glass's colour; the open state: lifted, the accent's ring */
+.ts-ibtn__dot {
+    position: absolute;
+    top: 0;
+    right: 0;
+    translate: 30% -30%;
+    width: var(--ts-status-dot);
+    height: var(--ts-status-dot);
+    border-top-left-radius: var(--ts-radius-round);
+    border-top-right-radius: var(--ts-radius-round);
+    border-bottom-left-radius: var(--ts-radius-round);
+    border-bottom-right-radius: var(--ts-radius-round);
+    border-width: var(--ts-focus-width);
+    border-color: var(--ts-dot-ring);
+    overflow: hidden;
+    align-items: center;
+    justify-content: center;
+    transition-property: scale, rotate, opacity;
+    transition-duration: var(--ts-duration-pulse), var(--ts-duration-pulse), var(--ts-duration-fast);
+}
+.ts-ibtn__dot--ok { background-color: var(--ts-dot-ok); }
+.ts-ibtn__dot--gone { background-color: var(--ts-dot-lost); }
+.ts-ibtn__dot--error { background-color: var(--ts-dot-error); }
+.ts-ibtn__dot--look, .ts-ibtn__dot--limited { background-color: var(--ts-dot-ring); border-color: var(--ts-dot-look); }
+.ts-ibtn__dot--off { background-color: var(--ts-dot-ring); border-color: var(--ts-dot-off); }
+.ts-ibtn__dot-half { position: absolute; left: 0; top: 0; bottom: 0; width: 50%; background-color: var(--ts-dot-look); }
+.ts-ibtn__dot-mark { width: 100%; height: 100%; color: var(--ts-dot-ring); }
+.ts-ibtn__dot--ok.ts-ibtn__dot--beat { scale: 1.22 1.22; }
+.ts-ibtn__dot--look.ts-ibtn__dot--beat { rotate: 180deg; }
+.ts-ibtn__dot--gone.ts-ibtn__dot--beat { opacity: 0.15; }
+.ts-ibtn--open > .ts-ibtn__disc { translate: 0 -5%; }
+.ts-ibtn--open > .ts-ibtn__disc > .ts-ring { display: flex; color: var(--ts-accent-ring); }
 .ts-style-balloons .ts-ibtn__disc { border-color: var(--ts-clear); background-color: var(--ts-clear); }
 .ts-style-balloons .ts-ibtn__disc > .ts-frame {
     display: flex;
@@ -197,6 +229,7 @@
 .ts-style-balloons .ts-ibtn--main.ts-ibtn--over-media > .ts-ibtn__disc > .ts-icon { color: var(--ts-on-accent); }
 .ts-style-balloons .ts-ibtn:disabled > .ts-ibtn__disc > .ts-frame { --hand-lip: "0"; --hand-lip-x: "0"; }
 .ts-style-balloons .ts-ibtn:focus > .ts-ibtn__disc > .ts-frame, .ts-style-balloons .ts-ibtn.ts--focus > .ts-ibtn__disc > .ts-frame { --hand-ring: var(--ts-accent-ring); }
+.ts-style-balloons .ts-ibtn--open > .ts-ibtn__disc > .ts-frame { --hand-ring: var(--ts-accent-ring); }
 .ts-style-balloons .ts-ibtn:active > .ts-ibtn__disc > .ts-frame, .ts-style-balloons .ts-ibtn.ts--pressed > .ts-ibtn__disc > .ts-frame { --hand-lip: "0"; --hand-lip-x: "0"; }
 .ts-style-balloons .ts-ibtn:active > .ts-ibtn__disc, .ts-style-balloons .ts-ibtn.ts--pressed > .ts-ibtn__disc { scale: 1 1; translate: var(--ts-outline-width) var(--ts-outline-width); }
 .ts-motion-reduced .ts-ibtn:active > .ts-ibtn__disc, .ts-motion-reduced .ts-ibtn.ts--pressed > .ts-ibtn__disc { scale: 1 1; translate: 0 0; }

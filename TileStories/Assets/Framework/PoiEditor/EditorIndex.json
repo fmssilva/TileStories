@@ -4362,7 +4362,101 @@
          "block": "M2",
          "cell": "none",
          "default": null,
-         "note": "Default items: settings, arstatus."
+         "note": "Default items: settings, arstatus.",
+         "rows": [
+          {
+           "id": "app.screens.main-ar-screen.top-buttons.ar-button-panel-on-a-tap",
+           "name": "AR button › Panel on a tap",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:main",
+           "data": "D.app.main.arPanel.form",
+           "help": "What a tap on the AR button opens. AR status (the default): the state (its dot, one plain line) and what to do, the camera, the tracking, the connection with the wall's packs, Use the wall's photo or Back to AR, Find the wall again, Settings. The state's words only: the state's notice as it shows by itself. The notices that come out by themselves on a new state stay the state's words either way.",
+           "block": "APPU-B3",
+           "options": [
+            {
+             "key": "status",
+             "name": "AR status (every row)"
+            },
+            {
+             "key": "state",
+             "name": "The state's words only"
+            }
+           ],
+           "cell": "none",
+           "default": "status",
+           "field": "app.screens:main.arPanel.form"
+          },
+          {
+           "id": "app.screens.main-ar-screen.top-buttons.ar-button-connection-row",
+           "name": "AR button › Connection row",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:main",
+           "data": "D.app.main.arPanel.net",
+           "help": "The AR status panel's Connection: online, slow or offline, and whether the visit pack is on the phone (read from the network and the packs, never copied).",
+           "block": "APPU-B3",
+           "options": [
+            {
+             "key": true,
+             "name": "On"
+            },
+            {
+             "key": false,
+             "name": "Off"
+            }
+           ],
+           "cell": "none",
+           "default": true,
+           "field": "app.screens:main.arPanel.net"
+          },
+          {
+           "id": "app.screens.main-ar-screen.top-buttons.ar-button-find-the-wall-again",
+           "name": "AR button › Find the wall again",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:main",
+           "data": "D.app.main.arPanel.again",
+           "help": "The AR status panel's Find the wall again: the session looks for the wall again, then locks on it. Shown while the camera is on and the wall is live.",
+           "block": "APPU-B3",
+           "options": [
+            {
+             "key": true,
+             "name": "On"
+            },
+            {
+             "key": false,
+             "name": "Off"
+            }
+           ],
+           "cell": "none",
+           "default": true,
+           "field": "app.screens:main.arPanel.again"
+          },
+          {
+           "id": "app.screens.main-ar-screen.top-buttons.ar-button-offer-the-wall-s-photo",
+           "name": "AR button › Offer the wall's photo",
+           "kind": "row",
+           "status": "decided",
+           "part": "ap:main",
+           "data": "D.app.main.arPanel.photo",
+           "help": "The AR notices of a session in trouble (finding the wall, moving fast, lost, finding it again) offer a choice: Use the wall photo (grey, it turns AR off: the flat wall) or Keep AR on (it folds the notice). Off: only the notice's close button; the AR status panel keeps its own row.",
+           "block": "APPU-B3",
+           "options": [
+            {
+             "key": true,
+             "name": "On"
+            },
+            {
+             "key": false,
+             "name": "Off"
+            }
+           ],
+           "cell": "none",
+           "default": true,
+           "field": "app.screens:main.arPanel.photo"
+          }
+         ]
         },
         {
          "id": "app.screens.main-ar-screen.action-bar",
@@ -17149,9 +17243,9 @@
  "counts": {
   "tabs": 10,
   "nodes": 103,
-  "rows": 791,
+  "rows": 795,
   "rowsAddedFromLog": 96,
-  "decided": 687,
+  "decided": 691,
   "unityOnly": 38,
   "later": 66,
   "itemLists": 17,

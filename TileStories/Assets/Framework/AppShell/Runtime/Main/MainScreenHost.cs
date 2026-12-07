@@ -27,6 +27,8 @@ namespace TileStories.AppShell
         private string _drawn = "";
 
         public TsNavBar Bar { get; private set; }
+        private ArPopHost _arPop;
+        public ArPopHost ArPop => _arPop ??= new ArPopHost();
         public VisualElement Layer => _layer;
         public VisualElement Foot => _foot;
         public VisualElement Panel => _panel;
@@ -70,6 +72,8 @@ namespace TileStories.AppShell
             Bar.style.display = ActionBarRule.Shows(_barItems.Count) && !mini ? DisplayStyle.Flex : DisplayStyle.None;
             _panel.style.display = barShows && router.IsOpen(AppShellActions.Menu) ? DisplayStyle.Flex : DisplayStyle.None;
             _search?.SetTopCoveredByCard(!ActionBarRule.TopShows(state, AppLaunchHost.WallHome, tourOn, false, AppScreens.Current.Overlays));
+            ArPop.Sync(screens.Root, ActionBarRule.BarShows(state, true, tourOn, AppScreens.Current.Overlays) && AppLaunchHost.Host.EntryPage == null);
+            UiEffects.Driver.Tick();
         }
 
         private void Build(AppScreensHost screens)
@@ -116,6 +120,7 @@ namespace TileStories.AppShell
         private void DrawTop(List<ShownItem> items)
         {
             _trailing?.Clear();
+            ArPop.Button = null;
             _trailing = _search != null ? _search.TopTrailing : null;
             if (_trailing == null) return;
             _trailing.Clear();
@@ -125,6 +130,7 @@ namespace TileStories.AppShell
                 var button = new TsIconButton(it.Icon, "glass", "m", () => Run(key, "the top buttons")) { name = "main-top-" + key, tooltip = AppWords.Get(it.Word) };
                 button.AddToClassList(TopButtonClass);
                 _trailing.Add(button);
+                if (key == AppShellActions.ArStatus) ArPop.Button = button;
             }
         }
 

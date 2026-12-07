@@ -1,0 +1,207 @@
+// The AR button's pop: the state's notice or the AR status panel, out of the button.
+using UnityEngine;
+using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Services;
+using TileStories.Wall;
+
+namespace TileStories.AppShell
+{
+    public sealed class ArPopHost
+    {
+        public const string Id = WallRegistrations.MainHintId;
+
+        private readonly ArStatusPanelView _view = new ArStatusPanelView();
+        private VisualElement _root;
+        private bool _asked, _open, _leaving;
+        private string _id, _folded, _drawn = "";
+        private double _t0;
+
+        public TsIconButton Button { get; set; }
+        public ArStatusPanelView View => _view;
+        public bool Asked => _asked && _open;
+        public bool Open => _open;
+        public string Dot { get; private set; } = "";
+        public string StateId => _id;
+
+        public ArPopHost() => _view.Acted += OnActed;
+
+        public void Tap()
+        {
+            if (_open && !_leaving && (_asked || Settings.form == ArStatusRule.FormState)) { Fold(); return; }
+            _asked = true;
+            _folded = null;
+            _t0 = Now;
+            Show(true);
+        }
+
+        public void Fold()
+        {
+            if (!_open || _leaving) return;
+            _folded = _id;
+            _asked = false;
+            _leaving = true;
+            var pop = _view.Root;
+            UiEffects.Leave(pop, EffectRoles.EnterPanel, pivot: Pivot(), done: Gone);
+        }
+
+        public void Sync(VisualElement root, bool shows)
+        {
+            if (_root != root)
+            {
+                _root = root;
+                root.Add(_view.Root);
+                root.RegisterCallback<PointerDownEvent>(OnPointerDown, TrickleDown.TrickleDown);
+                _drawn = "";
+            }
+            var input = Input();
+            string id = ArStatusRule.Id(input);
+            Dot = ArStatusRule.Dot(input);
+            if (id != _id)
+            {
+                _id = id;
+                _t0 = Now;
+                if (!_asked) _folded = null;
+                if (!_asked && _open && !_leaving) Hide();
+            }
+            input.StateS = Mathf.Max((float)input.StateS, (float)(Now - _t0));
+            bool visible = shows && Button != null && Button.panel != null && Button.worldBound.height > 0f;
+            var notice = ArStatusRule.NoticeOf(input);
+            bool wantNotice = notice.Form != "" && _folded != _id;
+            bool wantPanel = _asked && Settings.form == ArStatusRule.FormStatus;
+            AppUnprompted.Host?.SystemNotice(Id, visible && wantNotice && notice.Form == ArStatusRule.Notice && !wantPanel, notice.Form == ArStatusRule.Mark);
+
+            if (!visible || (!wantPanel && !wantNotice && !_asked))
+            {
+                if (_open && !_leaving) Hide();
+                Paint();
+                return;
+            }
+            string sig = (wantPanel ? "panel" : "notice") + "|" + id + "|" + notice.Form + "|" + notice.Title + "|" + Dot + "|" + AppWords.Language + "|" + input.Offline + input.Slow + input.PackFull;
+            if (sig != _drawn && !_leaving)
+            {
+                _drawn = sig;
+                if (wantPanel) _view.ShowPanel(ArStatusRule.PanelOf(input, Settings));
+                else if (wantNotice) _view.ShowNotice(notice, notice.Pick && ArStatusRule.OffersPick(input, Settings));
+                else _view.Clear();
+            }
+            Place();
+            if (!_open && !_leaving && (_view.Notice != null || _view.Panel != null)) Show(false);
+            double fold = ArStatusRule.FoldAfterS(id, _asked);
+            if (_open && !_leaving && fold >= 0 && Now - _t0 >= fold && notice.Form != ArStatusRule.Mark) Fold();
+            Paint();
+        }
+
+        public void Reset()
+        {
+            _asked = _open = _leaving = false;
+            _id = _folded = null;
+            _drawn = "";
+            _view.Clear();
+        }
+
+        private static ArPanelSettings Settings => (AppLaunchHost.Settings.main?.arPanel) ?? new ArPanelSettings();
+
+        private static double Now => Time.realtimeSinceStartupAsDouble;
+
+        private void Show(bool fresh)
+        {
+            _open = true;
+            _leaving = false;
+            if (fresh) _drawn = "";
+            var pop = _view.Root;
+            pop.style.display = DisplayStyle.Flex;
+            pop.schedule.Execute(() => { if (_open && !_leaving) UiEffects.Enter(pop, EffectRoles.EnterPanel, pivot: Pivot()); });
+        }
+
+        private void Hide()
+        {
+            UiEffects.Driver.Forget(_view.Root);
+            _open = _leaving = false;
+            _view.Root.style.display = DisplayStyle.None;
+            _drawn = "";
+            _view.Clear();
+        }
+
+        private void Gone()
+        {
+            _open = _leaving = false;
+            UiEffects.Driver.Forget(_view.Root);
+            _view.Root.style.display = DisplayStyle.None;
+            _view.Root.style.opacity = StyleKeyword.Null;
+            _view.Root.style.scale = StyleKeyword.Null;
+            _drawn = "";
+            _view.Clear();
+        }
+
+        private void Paint()
+        {
+            if (Button == null) return;
+            Button.Status = Dot;
+            Button.Open = _open && !_leaving;
+            Button.tooltip = AppWords.Get("ar_btn") + " · " + AppWords.Get("ar_st_" + Dot);
+        }
+
+        private void Place()
+        {
+            if (_root == null || Button == null) return;
+            var b = Button.worldBound;
+            var r = _root.worldBound;
+            var pop = _view.Root;
+            pop.style.top = b.yMax - r.y + Gap;
+            pop.style.right = r.xMax - b.xMax;
+        }
+
+        private float Gap => ThemeController.TryResolverFor(_view.Root, out var t) && t.TryPixels("--ts-space-2", out float g) ? g : 8f;
+
+        private Vector2 Pivot()
+        {
+            var pop = _view.Root.worldBound;
+            if (Button == null || pop.width <= 0f || pop.height <= 0f) return new Vector2(1f, 0f);
+            var c = Button.worldBound.center;
+            return new Vector2((c.x - pop.x) / pop.width, (c.y - pop.y) / pop.height);
+        }
+
+        private ArStatusInput Input()
+        {
+            var wall = AppLaunchHost.Wall;
+            var ar = wall != null ? WallArSessionHost.Of(wall) : null;
+            var net = AppNetwork.Service != null ? AppNetwork.Service.State : NetState.Wifi;
+            return new ArStatusInput
+            {
+                State = ar != null ? ar.State : ArSessionState.Tracking,
+                StateS = ar?.Session.Status.StateS ?? 0,
+                NoAr = ar != null && ar.NoAr,
+                OwnPhoto = AppLaunchHost.OwnPhoto,
+                CameraOn = !AppLaunchHost.NoCamMarkDue,
+                CameraRefused = AppLaunchHost.NoCamMarkDue && CameraAccess.Port.State == CameraPermission.Denied,
+                HintsOn = AppLaunchHost.Settings.main?.hints == null || AppLaunchHost.Settings.main.hints.tracking,
+                Offline = net == NetState.Offline,
+                Slow = net == NetState.Slow,
+                PackFull = AppPacks.Service != null && AppPacks.Service.State == PackState.Done,
+                CanRelocalise = false,
+            };
+        }
+
+        private void OnActed(string key)
+        {
+            switch (key)
+            {
+                case ArStatusRule.ActPhoto: AppLaunchHost.UseWallPhoto(true); Fold(); break;
+                case ArStatusRule.ActLive: AppLaunchHost.UseWallPhoto(false); Fold(); break;
+                case ArStatusRule.ActCamera: Fold(); AppLaunchHost.TurnOnCamera(); break;
+                case ArStatusRule.ActSettings: Fold(); AppActions.Current.Run(AppShellActions.Settings, new ActionContext { Host = "main", From = "the AR status panel" }); break;
+                default: Fold(); break;
+            }
+        }
+
+        private void OnPointerDown(PointerDownEvent e)
+        {
+            if (!_asked || !_open || _leaving) return;
+            var t = e.target as VisualElement;
+            for (var v = t; v != null; v = v.parent)
+                if (v == _view.Root || v == Button) return;
+            Fold();
+        }
+    }
+}

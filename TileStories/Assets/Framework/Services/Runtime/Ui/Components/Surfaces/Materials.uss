@@ -10,6 +10,7 @@
     border-bottom-left-radius: var(--ts-radius-l);
     border-bottom-right-radius: var(--ts-radius-l);
 }
+.ts-style-glass .ts-mat-glass--read, .ts-style-glass .ts-panel--glass.ts-mat-glass--read { background-color: var(--ts-glass-read); }
 .ts-mat-balloon {
     background-color: var(--ts-mat-balloon);
     border-width: var(--ts-outline-width);

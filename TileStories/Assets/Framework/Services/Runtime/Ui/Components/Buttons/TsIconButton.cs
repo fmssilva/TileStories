@@ -16,6 +16,7 @@ namespace TileStories.Services
 
         private readonly VisualElement _disc = new() { name = "disc", pickingMode = PickingMode.Ignore };
         private readonly TsIcon _icon = new();
+        private readonly TsStatusDot _dot = new() { name = "dot" };
         private Label _label;
         private string _kind = "glass", _size = "m";
 
@@ -30,6 +31,7 @@ namespace TileStories.Services
             _disc.Add(TsParts.Frame());
             _disc.Add(new TsRing());
             _disc.Add(_icon);
+            _disc.Add(_dot);
             Add(_disc);
             Icon = icon;
             Kind = kind;
@@ -57,6 +59,10 @@ namespace TileStories.Services
             }
         }
 
+        public string Status { get => _dot.Status; set => _dot.Status = value; }
+        public TsStatusDot Dot => _dot;
+
+        public bool Open { get => ClassListContains(Block + "--open"); set => EnableInClassList(Block + "--open", value); }
         public bool Selected { get => ClassListContains(Block + "--selected"); set => EnableInClassList(Block + "--selected", value); }
         public bool ShowPressed { get => ClassListContains(TsParts.PressedClass); set => EnableInClassList(TsParts.PressedClass, value); }
         public bool ShowFocus { get => ClassListContains(TsParts.FocusClass); set => EnableInClassList(TsParts.FocusClass, value); }

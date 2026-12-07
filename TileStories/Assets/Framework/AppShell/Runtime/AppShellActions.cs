@@ -4,14 +4,14 @@ using TileStories.Services;
 
 namespace TileStories.AppShell
 {
-    // The app's own actions: Light or dark, the language, the text size, Explore, You, Settings, the guide's panel.
+    // The app's own actions: Light or dark, the language, the text size, Explore, You, Settings, the guide's panel, the AR status.
     // The Lab's screen/choose.js actionDef("mode" | "language" | "text_size"): each one tap (the other mode, the next language, the next
     // text size), written as the visitor's pick (ProfileService.Set, the settings source: the effect shows at once); its words the state
     // now (Light or Dark, the language's code, the text size). The language is offered only with two or more languages.
     public static class AppShellActions
     {
         public const string Mode = "mode", Language = "language", TextSize = "text_size";
-        public const string Explore = "explore", You = "you", Settings = "settings", Menu = "menu";
+        public const string Explore = "explore", You = "you", Settings = "settings", Menu = "menu", ArStatus = "arstatus";
         // The text sizes a tap steps through (the profile's text: the phone's own, then S to XL)
         public static readonly IReadOnlyList<string> Texts = new[] { VisitorProfile.Phone, "s", TextStepRule.Medium, "l", "xl" };
 
@@ -27,12 +27,21 @@ namespace TileStories.AppShell
             registry.Register(new ActionDef(You, "Open You", "user", "main_bar_you", _ => Go(RouterRule.You), scopes: new[] { ActionScope.App }));
             registry.Register(new ActionDef(Settings, "Open Settings", "gear", "main_bar_settings", _ => Toggle(Settings), scopes: new[] { ActionScope.App }));
             registry.Register(new ActionDef(Menu, "The guide's panel (open or close)", "sparkles", "main_bar_guide", _ => Toggle(Menu), scopes: new[] { ActionScope.App }));
+            registry.Register(new ActionDef(ArStatus, "The AR status (its panel)", "ar", "ar_btn", _ => TapAr(), scopes: new[] { ActionScope.App }));
         }
 
         private static bool Go(string screen)
         {
             if (AppScreens.Router == null) return false;
             AppScreens.Router.Go(screen);
+            return true;
+        }
+
+        private static bool TapAr()
+        {
+            var main = MainScreenHost.Current;
+            if (main == null) return false;
+            main.ArPop.Tap();
             return true;
         }
 

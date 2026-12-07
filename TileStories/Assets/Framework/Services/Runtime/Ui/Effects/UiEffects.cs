@@ -49,6 +49,24 @@ namespace TileStories.Services
             return Driver.Play(el, slot, duration, delay, pose, done: done, pivot: pivot ?? (preset.AtAnchor ? new Vector2(0.5f, 1f) : (Vector2?)null));
         }
 
+        public static EffectHandle Leave(VisualElement el, string role, string pick = null, Vector2? pivot = null, Action done = null)
+        {
+            if (el == null) throw new ArgumentNullException(nameof(el));
+            var preset = Resolve(el, role, pick).Motion;
+            if (preset.Keyframes.Count == 0)
+                throw new ArgumentException("effects: " + preset.Name + " is played by its own call (OpenFromOrigin, Turn, Parallax), not Leave");
+            var form = FormOf(el, preset);
+            var token = UiMotion.TokenReader(el);
+            double duration = DurationOf(preset.DurationToken, form, token);
+            string ease = EaseOf(preset.EaseToken, token);
+            double distance = preset.DistanceToken != "" ? ThemeTableRule.Leading(token(preset.DistanceToken)) : 0;
+            double tilt = preset.TiltToken != "" ? ThemeTableRule.Leading(token(preset.TiltToken)) : 1;
+            var size = el.layout;
+            float w = float.IsNaN(size.width) ? 0 : size.width, h = float.IsNaN(size.height) ? 0 : size.height;
+            return Driver.Play(el, SlotOf(preset.Family), duration, 0, t => EffectCurveRule.Sample(preset, form, 1 - t, ease, distance, w, h, tilt, 0),
+                done: done, pivot: pivot ?? (preset.AtAnchor ? new Vector2(0.5f, 1f) : (Vector2?)null));
+        }
+
         // An entrance (the content role unless one is named); pivot = its anchor for a preset that grows from it
         public static EffectHandle Enter(VisualElement el, string role = EffectRoles.EnterContent, string pick = null, int index = 0,
             Vector2? pivot = null, Action done = null) => Play(el, role, pick, index, pivot, done);
