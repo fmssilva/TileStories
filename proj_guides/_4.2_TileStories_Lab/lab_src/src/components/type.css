@@ -14,8 +14,8 @@
 .ts-type--chip{font:500 var(--ts-size-chip)/1.2 var(--ts-font-body)}
 .ts-type--caption{font:400 var(--ts-size-caption)/1.35 var(--ts-font-body);color:var(--ts-ink-2)}
 .ts-type--eyebrow{font:700 var(--ts-size-eyebrow)/1.2 var(--ts-font-body);color:var(--ts-ink-2)}
-/* V7d2: the Highlight Brush on the screen's one marked line (components/frames.js draws --k-brush from the Guide colour, per mode) */
-.ts-type--highlight-brush.ts-type--mark{display:inline-block;padding:var(--ts-space-1) var(--ts-space-2);margin-inline-start:calc(var(--ts-space-2) * -1);background:var(--k-brush) center / 100% 100% no-repeat;color:var(--ts-role-guide-ink);
+/* V7d2: the Highlight Brush on the screen's one marked line (components/frames.js paints it from the Guide colour, per mode) */
+.ts-type--highlight-brush.ts-type--mark{display:inline-block;width:fit-content;max-width:100%;padding:var(--ts-space-1) var(--ts-space-2);margin-inline-start:calc(var(--ts-space-2) * -1);border-image:var(--hand-up);--hand:brush;--hand-face:var(--ts-role-guide);--hand-lip:0;color:var(--ts-role-guide-ink);
   --ts-on-scrim:var(--ts-role-guide-ink);--ts-ink-2:var(--ts-role-guide-ink)}   /* a host colouring its label through these tokens (the hero over its picture) gets the brush's ink */
 .ts-type--eyebrow-caps.ts-type--eyebrow{letter-spacing:var(--ts-open-eyebrow-tracking);text-transform:uppercase}
 /* call 24 G3: the roles a block needs */
@@ -39,7 +39,7 @@
 .ts-state__tiles i{width:var(--ts-space-5);height:var(--ts-space-5);border-radius:var(--ts-radius-s);background:radial-gradient(circle at 0 0,var(--ts-accent) 0 26%,transparent 28%),radial-gradient(circle at 100% 100%,var(--ts-accent) 0 26%,transparent 28%),radial-gradient(circle,var(--ts-accent) 0 16%,transparent 19%),var(--ts-result-fill);box-shadow:inset 0 0 0 var(--ts-line-width) color-mix(in srgb,var(--ts-accent) calc(var(--ts-tint-ring) * 1%),transparent);animation:tsBreathe var(--ts-duration-slower) var(--ts-ease) infinite alternate}
 /* round L2f: Playful's tiles hop, outlined and a little tilted (Premium's breathe in, calm). tween: a staggered hop (translate + opacity) */
 /* (a rounded square, 28 % of its side: Playful's own radii would make the tile a disc and lose the azulejo's corners) */
-.ts-style-balloons .ts-state__tiles i{border-radius:var(--ts-radius-m);box-shadow:inset 0 0 0 var(--ts-outline-width) var(--ts-outline);animation-name:tsHop;animation-timing-function:var(--ts-ease-emphasis)}
+.ts-style-balloons .ts-state__tiles i{border-radius:var(--ts-radius-m);box-shadow:none;border-image:var(--hand-up);--hand:box;--hand-r:var(--ts-radius-s);--hand-face:var(--ts-clear);--hand-lip:0;--hand-lw:.7;animation-name:tsHop;animation-timing-function:var(--ts-ease-emphasis)}
 .ts-style-balloons .ts-state__tiles i:nth-child(odd){rotate:calc(-2.286deg * var(--ts-tilt))}
 .ts-style-balloons .ts-state__tiles i:nth-child(even){rotate:calc(2.286deg * var(--ts-tilt))}
 /* tween: a staggered hop */ @keyframes tsHop{from{translate:0 0;opacity:.7}to{translate:0 calc(-1 * var(--ts-space-2));opacity:1}}

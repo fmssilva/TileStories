@@ -25,5 +25,8 @@
 .ts-field--chrome.ts-mat-glass>.ts-icon,.ts-field--chrome.ts-mat-glass .ts-field__clear{color:var(--ts-glass-over-ink)}
 .ts-motion-reduced .ts-field{transition:none}
 /* Playful: the outline and its hard shadow */
-.ts-style-balloons .ts-field--form-outlined{box-shadow:inset 0 0 0 var(--ts-outline-width) var(--ts-outline),var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard)}
-.ts-style-balloons .ts-field--error{box-shadow:inset 0 0 0 var(--ts-outline-width) var(--ts-danger),var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard)}
+.ts-style-balloons .ts-field.ts-field{border:var(--ts-outline-width) solid var(--ts-clear);border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--hand-up);--hand:box;--hand-r:var(--ts-radius-l);--hand-face:var(--ts-surface-2);--hand-lip:var(--ts-outline-width);--hand-lip-x:var(--ts-outline-width);--hand-lip-col:var(--ts-shadow-hard);--hand-shine:none}
+.ts-style-balloons .ts-field.ts-field--search{--hand:pill}.ts-style-balloons .ts-field.ts-field--form-outlined{--hand-face:var(--ts-sheet-open)}.ts-style-balloons .ts-field.ts-field--chrome.ts-field--material-solid{--hand-face:var(--ts-action-button)}
+.ts-style-balloons .ts-field.ts-field--chrome.ts-mat-glass{--hand-face:var(--ts-glass-over);--hand-ink:var(--ts-glass-over-edge)}
+.ts-style-balloons .ts-field.ts-field:is(.ts-field--focus,:focus-within){--hand-ring:var(--ts-accent-ring)}
+.ts-style-balloons .ts-field.ts-field--error{--hand-ink:var(--ts-danger)}.ts-style-balloons .ts-field.ts-field--disabled{--hand-lip:0}

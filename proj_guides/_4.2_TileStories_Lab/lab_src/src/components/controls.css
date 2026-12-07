@@ -14,7 +14,7 @@
 /* the list of rows: one row a choice, the chosen one with its ✓ (Unity: the list component) */
 .ts-seg--list{flex-direction:column;gap:0;padding:0;border-radius:var(--ts-radius-m);background:var(--ts-clear)}
 /* Playful: a group drawn as a list of rows (G22) leaves the input frame for the list's own rows */
-.ts-style-balloons .ts-seg.ts-seg--list{border-image:none;border-width:0;box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-control-edge)}
+.ts-style-balloons .ts-seg.ts-seg--list{--hand:box;--hand-r:var(--ts-radius-m);--hand-face:var(--ts-clear);--hand-lip:0}
 .ts-seg--list .ts-seg__item{justify-content:flex-start;min-height:var(--ts-touch-target);padding:var(--ts-space-2) var(--ts-space-3);border-radius:0;text-align:left;color:var(--ts-ink)}
 .ts-seg--list .ts-seg__item+.ts-seg__item{box-shadow:0 calc(-1 * var(--ts-line-width)) 0 var(--ts-hair)}
 .ts-seg--list .ts-seg__item:not(.ts-seg__item--on)::before{content:"";flex:none;width:var(--ts-icon-size)}
@@ -25,7 +25,21 @@
 .ts-seg--selected-fill .ts-seg__item--on{background:var(--ts-accent);color:var(--ts-on-accent);box-shadow:none}
 .ts-motion-reduced .ts-seg__item{transition:background-color var(--ts-duration-fade) linear,color var(--ts-duration-fade) linear}
 /* Playful: the track on the input frame */
-.ts-style-balloons .ts-seg{border-style:solid;border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-input-up)}
+.ts-style-balloons .ts-seg{border-style:solid;border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--hand-up);--hand:box;--hand-r:var(--ts-radius-l);--hand-face:var(--ts-tonal);--hand-lip:var(--ts-lip-m);--hand-lip-col:var(--ts-shadow-hard);--hand-w:input}
+.ts-style-balloons .ts-seg .ts-seg__item--on{background:var(--ts-clear);box-shadow:none;border:var(--ts-outline-width) solid var(--ts-clear);border-image:var(--hand-up);--hand:pill;--hand-face:var(--ts-surface);--hand-lip:var(--ts-lip-s);--hand-lw:.8}
+.ts-style-balloons .ts-seg--selected-fill .ts-seg__item--on{--hand-face:var(--ts-accent)}
+.ts-style-balloons .ts-seg.ts-seg--list .ts-seg__item--on{border-image:none;--hand:none}
+.ts-style-balloons .ts-seg:is(.ts-seg--pressed,.ts-seg--focus) .ts-seg__item--on,.ts-style-balloons .ts-seg__item.ts-hand-focus{scale:1;box-shadow:none;--hand-ring:var(--ts-accent-ring)}
+.ts-style-balloons .ts-switch.ts-switch{border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--hand-up);--hand:pill;--hand-face:var(--ts-line);--hand-lip:var(--ts-outline-width);--hand-lip-x:var(--ts-outline-width);--hand-lip-col:var(--ts-shadow-hard);--hand-lw:.85}
+.ts-style-balloons .ts-switch.ts-switch--on{--hand-face:var(--ts-accent)}
+.ts-style-balloons .ts-switch.ts-switch:is(.ts-switch--focus,.ts-hand-focus){--hand-ring:var(--ts-accent-ring);box-shadow:none}
+.ts-style-balloons .ts-switch__knob{border:var(--ts-outline-width) solid var(--ts-clear);background:var(--ts-clear);border-image:var(--hand-up);--hand:circle;--hand-face:var(--ts-surface);--hand-lip:0;--hand-lw:.7}
+.ts-style-balloons .ts-slider__track::before{display:none}
+.ts-style-balloons .ts-slider__track{border-image:var(--hand-up);--hand:pill;--hand-band:calc(var(--ts-progress-height) + var(--ts-outline-width) * 2);--hand-face:var(--ts-surface-2);--hand-lip:0;--hand-lw:.7;--hand-shine:none}
+.ts-style-balloons .ts-slider__fill{border-radius:var(--ts-radius-s)}
+.ts-style-balloons .ts-slider__thumb.ts-slider__thumb{border-color:var(--ts-clear);background:var(--ts-clear);box-shadow:none;border-image:var(--hand-up);--hand:circle;--hand-face:var(--ts-surface);--hand-lip:var(--ts-outline-width);--hand-lip-x:var(--ts-outline-width);--hand-lip-col:var(--ts-shadow-hard)}
+.ts-style-balloons .ts-slider:is(.ts-slider--focus,.ts-slider--pressed) .ts-slider__thumb.ts-slider__thumb{scale:1;--hand-ring:var(--ts-accent-ring)}
+.ts-style-balloons .ts-slider__tick{border-radius:0;background:var(--ts-clear);border-image:var(--hand-up);--hand:pill;--hand-face:var(--ts-ink-2);--hand-ink:var(--ts-ink-2);--hand-lip:0;--hand-lw:.5;--hand-shine:none}
 
 /* ----- Switch ----- */
 .ts-switch{position:relative;box-sizing:border-box;flex:none;width:var(--ts-switch-width);height:var(--ts-switch-height);padding:0;border:var(--ts-outline-width) solid var(--ts-outline);
@@ -52,7 +66,7 @@
 .ts-seg--error{box-shadow:inset 0 0 0 var(--ts-chosen-border) var(--ts-danger)}
 .ts-slider--error .ts-slider__track::before{box-shadow:inset 0 0 0 var(--ts-chosen-border) var(--ts-danger)}
 .ts-slider--disabled{opacity:.45}.ts-slider--disabled .ts-slider__thumb{box-shadow:none}
-.ts-style-balloons .ts-seg--error{border-image:none;border-color:var(--ts-danger);border-radius:var(--ts-radius-l)}
+.ts-style-balloons .ts-seg--error{--hand-ink:var(--ts-danger)}
 .ts-motion-reduced .ts-switch,.ts-motion-reduced .ts-switch__knob{transition:background-color var(--ts-duration-fade) linear}
 
 /* ----- Slider ----- */

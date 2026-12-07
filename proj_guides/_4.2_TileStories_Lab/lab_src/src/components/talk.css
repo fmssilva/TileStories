@@ -36,12 +36,9 @@
 /* tween: the typing dots breathe (Unity: a C# tween of their opacity) */
 @keyframes tsTyping{from{opacity:.35}to{opacity:1}}
 .ts-motion-reduced .ts-bubble__dots i,.ts-motion-calm .ts-bubble__dots i{animation:none}
-.ts-style-balloons .ts-bubble--solid{border-style:solid;border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-panel-b-up)}
-/* Playful's tail: the frame's ink, so it reads against the paper ground */
-.ts-style-balloons .ts-bubble--solid.ts-bubble--tail-down::after{border-top-color:var(--ts-outline)}
-.ts-style-balloons .ts-bubble--solid.ts-bubble--tail-up::after{border-bottom-color:var(--ts-outline)}
-.ts-style-balloons .ts-bubble--solid.ts-bubble--tail-left::after{border-right-color:var(--ts-outline)}
-.ts-style-balloons .ts-bubble--solid.ts-bubble--tail-right::after{border-left-color:var(--ts-outline)}
+.ts-style-balloons .ts-bubble--solid{border-style:solid;border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--hand-up);--hand:box;--hand-r:var(--ts-radius-xl);--hand-face:var(--ts-tonal);--hand-lip:var(--ts-lip-m);--hand-lip-col:var(--ts-shadow-hard);--hand-w:panel-b}
+.ts-style-balloons .ts-bubble--solid::after{display:none}
+.ts-style-balloons .ts-bubble--solid.ts-bubble--tail-down{--hand-tail:b var(--ts-space-6)}.ts-style-balloons .ts-bubble--solid.ts-bubble--tail-up{--hand-tail:t var(--ts-space-6)}.ts-style-balloons .ts-bubble--solid.ts-bubble--tail-left{--hand-tail:l var(--ts-space-5)}.ts-style-balloons .ts-bubble--solid.ts-bubble--tail-right{--hand-tail:r var(--ts-space-5)}
 /* call 28 G31, Form Floating: a bubble on its own over the page (the beat card) has a floating card's room and depth: its parts a space-3
    apart inside a space-4, the overlay elevation (over Playful's frame too, after its rule). Unity: BubbleView's floating USS class, the
    card_shadow_3 sprite */
@@ -50,6 +47,8 @@
    accent outline in place of the frame and the shadow, signed "Psst…" in the accent; over Playful's frame too (after its rule). Unity:
    BubbleView's secret USS class */
 .ts-bubble.ts-bubble--secret{max-width:calc(var(--ts-bubble-max-width) * 0.7);padding:var(--ts-space-2) var(--ts-space-3);gap:0;border:var(--ts-line-width) solid var(--ts-accent);border-image:none;border-radius:var(--ts-radius-l);background:var(--ts-surface);box-shadow:none}
+.ts-style-balloons .ts-bubble.ts-bubble--form-floating{box-shadow:none;--hand-lip:var(--ts-lip-l)}
+.ts-style-balloons .ts-bubble.ts-bubble--secret{border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);border-image:var(--hand-up);--hand:box;--hand-r:var(--ts-radius-l);--hand-face:var(--ts-surface);--hand-ink:var(--ts-accent);--hand-lip:0;--hand-shine:none}
 .ts-bubble--secret .ts-bubble__text{font:italic 400 var(--ts-size-caption)/1.35 var(--ts-font-body);color:var(--ts-ink)}
 .ts-bubble--secret .ts-bubble__sign{font-style:italic;color:var(--ts-accent-text)}
 .ts-bubble.ts-bubble--secret.ts-bubble--tail-right::after{border-left-color:var(--ts-accent)}
@@ -95,15 +94,15 @@
 .ts-choice__pct{position:relative;font-weight:700}
 .ts-motion-reduced .ts-choice__opt{transition:none}
 /* a choice is a card, not a pill: the panel's frame (a pill sprite's round ends leave no side to stretch on a tall card) */
-.ts-style-balloons .ts-choice__opt{border-style:solid;border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-panel-b-up)}
-.ts-style-balloons .ts-choice__opt--on{border-image:var(--kb-chip-on-up);color:var(--ts-on-accent)}
-.ts-style-balloons .ts-choice__opt--poll.ts-choice__opt--on{border-image:var(--kb-btn2-up);color:var(--ts-ink)}
-.ts-style-balloons .ts-choice__opt--correct,.ts-style-balloons .ts-choice__opt--wrong{border-image:none;border-color:var(--ts-outline);border-radius:var(--ts-radius-m)}
-.ts-style-balloons .ts-choice__opt--correct{background:var(--ts-correct-fill);box-shadow:inset 0 0 0 var(--ts-choice-border) var(--ts-correct)}
-.ts-style-balloons .ts-choice__opt--wrong{background:var(--ts-wrong-fill);box-shadow:inset 0 0 0 var(--ts-choice-border) var(--ts-wrong)}
+.ts-style-balloons .ts-choice__opt.ts-choice__opt{border-style:solid;border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--hand-up);--hand:box;--hand-r:var(--ts-radius-l);--hand-face:var(--ts-tonal);--hand-lip:var(--ts-lip-m);--hand-lip-col:var(--ts-shadow-hard);--hand-w:panel-b}
+.ts-style-balloons .ts-choice__opt.ts-choice__opt--on{--hand-face:var(--ts-accent);color:var(--ts-on-accent)}
+.ts-style-balloons .ts-choice__opt.ts-choice__opt--poll.ts-choice__opt--on{--hand-face:var(--ts-tonal);--hand-ring:var(--ts-accent-ring);color:var(--ts-ink)}
+.ts-style-balloons .ts-choice__opt.ts-choice__opt--correct{--hand-face:var(--ts-correct-fill);--hand-ink:var(--ts-correct)}
+.ts-style-balloons .ts-choice__opt.ts-choice__opt--wrong{--hand-face:var(--ts-wrong-fill);--hand-ink:var(--ts-wrong)}
 /* round L1b: Role pastel (Playful's default): the story role's soft face, its lip and a ✓, the words ink, so the view keeps one saturated
    fill (its main button). Unity: ChoiceView's selected-pastel class on the --ts-role-story roles */
 .ts-choice--selected-pastel .ts-choice__opt--on,.ts-style-balloons .ts-choice--selected-pastel .ts-choice__opt--on{border-image:none;border:var(--ts-outline-width) solid var(--ts-outline);border-radius:var(--ts-radius-m);
   background:var(--ts-role-story);color:var(--ts-role-story-ink);box-shadow:0 var(--ts-lip-s) 0 0 var(--ts-role-story-lip),0 var(--ts-lip-s) 0 var(--ts-outline-width) var(--ts-outline)}
 .ts-style-balloons .ts-choice--selected-pastel .ts-choice__opt--on .ts-choice__sub{color:var(--ts-role-story-ink)}
 .ts-style-balloons .ts-choice--selected-pastel .ts-choice__opt--on .ts-choice__icon{color:var(--ts-role-story-ink);background:color-mix(in srgb,var(--ts-role-story-lip) calc(var(--ts-tint-ring) * 1%),transparent)}
+.ts-style-balloons .ts-choice--selected-pastel .ts-choice__opt.ts-choice__opt--on{border-color:var(--ts-clear);background:var(--ts-clear);box-shadow:none;border-image:var(--hand-up);--hand-face:var(--ts-role-story);--hand-lip:var(--ts-lip-s);--hand-lip-col:var(--ts-role-story-lip)}

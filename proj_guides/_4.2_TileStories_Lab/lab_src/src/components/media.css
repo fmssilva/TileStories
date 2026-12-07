@@ -27,4 +27,4 @@
 .ts-media__caption{margin-top:var(--ts-space-2);font:400 var(--ts-size-caption)/1.4 var(--ts-font-body);color:var(--ts-ink-2)}
 .ts-media__caption small{font-size:var(--ts-size-caption);color:var(--ts-ink-2)}
 /* Playful: the sticker outline over the picture and the hard shadow (its outline sprite in Unity); a fill keeps none */
-.ts-style-balloons .ts-media:not(.ts-media--fill){border:var(--ts-outline-width) solid var(--ts-outline);box-shadow:var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard)}
+.ts-style-balloons .ts-media:not(.ts-media--fill){overflow:visible;border:var(--ts-outline-width) solid var(--ts-clear);box-shadow:none;border-image:var(--hand-up);--hand:box;--hand-r:var(--ts-radius-m);--hand-face:var(--ts-clear);--hand-lip:var(--ts-outline-width);--hand-lip-x:var(--ts-outline-width);--hand-lip-col:var(--ts-shadow-hard);--hand-shine:none}

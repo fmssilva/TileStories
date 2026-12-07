@@ -153,7 +153,6 @@ var TAP_RECIPES=[
   {key:"sheet",name:"Sheet with tiles",focus:"ring",parts:{layers:"single",body:"sheet",picture:"strip",place:"inbody",look:"roles",line:"none",route:"direct",tint:"look",marker:"show",sub:"inline",lift:"flat",entrance:"pop",idle:"none"}},
   {key:"cardonly",name:"Card only",focus:"ring",parts:{layers:"single",body:"cardonly",picture:"none",place:"inbody",look:"pill",line:"none",route:"direct",tint:"look",marker:"show",sub:"inline",lift:"flat",entrance:"pop",idle:"none"}}];
 /* each Style's default recipe (R3 §0; round L3b: Premium opens Fan-out, Plaque stays a recipe) */
-var TAP_STYLE_RECIPE={glass:"fan",balloons:"balloon"};
 
 /* ----- the resolver (pure; Unity OnTapComposeRule) ----- */
 function tapRecipe(key){return TAP_RECIPES.filter(function(r){return r.key===key})[0]||null}
@@ -194,8 +193,8 @@ function tapCascade(recipe,over,env){var R=tapRecipe(recipe)||TAP_RECIPES[0],pla
   return{over:o2,changes:ch}}
 
 /* ----- the data: the recipe and each part's override, design cells per Style x Mode ----- */
-scopeDeclare("D.app.onTap.recipe","design",function(c){return TAP_STYLE_RECIPE[themeStyleOf(c.theme)]||"plaque"});
-D.app.onTap.recipe=scopeFull("D.app.onTap.recipe",function(c){return TAP_STYLE_RECIPE[themeStyleOf(c.theme)]||"plaque"});
+scopeDeclare("D.app.onTap.recipe","design",function(c){return themeOnTapOf(c.theme)});
+D.app.onTap.recipe=scopeFull("D.app.onTap.recipe",function(c){return themeOnTapOf(c.theme)});
 D.app.onTap.compose={};
 TAP_PART_ORDER.forEach(function(k){scopeDeclare("D.app.onTap.compose."+k,"design","recipe");D.app.onTap.compose[k]=scopeFull("D.app.onTap.compose."+k,"recipe")});
 // A place's model on the wall (flat px box) and its region, the two that make the Marker part apply
@@ -254,7 +253,7 @@ function tcpPieceHtml(p,plan){return'<span class="tcp-piece tcp-piece--'+(plan.b
 function tcpRow(p,plan,btns,over){return'<div class="tap-row tcp-row">'+btns.map(function(b,i){return tcpBtn(p,b,i,plan,{over:over})}).join("")+'</div>'}
 // The body: a Card of the kit (components/surfaces.js) with its picture, its words and, in the body, the row or Media's kinds inline
 function tcpBody(p,plan,btns,ent,cls,inner){var open=ui.tap&&ui.tap.media,inl=open&&plan.sub==="inline",bleed=plan.picture==="bleed",row=plan.place==="inbody"&&btns.length?tcpRow(p,plan,btns,bleed&&tcpRamp()==="deep"):"",
-    drawn=materialWornNow("balloon")&&(plan.body==="plaque"||plan.body==="bubble"||plan.body==="card")&&!bleed;
+    drawn=(plan.body==="plaque"||plan.body==="bubble"||plan.body==="card")&&!bleed;
   /* round L3c: a bleeding picture keeps its own rounded frame (the look's motif at its top cut the picture's own content) */
   return compHtml("card",{layout:"tag",kind:"solid",hook:"tcp-body tap-tagp"+(drawn?" ts-drawn":"")+(cls?" "+cls:""),attrs:' data-family="content" data-seed="1"'+(p.soon?' data-tapact="soon"':p.card?' data-tapact="card"':"")+' role="group" aria-label="'+esc(L(p.name))+'"',
     thumbHtml:inner?"":tcpPic(p,plan,ent),wordsHtml:inner||tcpWords(p,plan,ent,inl),actions:(inl?tcpSub(p,plan,btns):row)})}
@@ -303,7 +302,7 @@ function tcpFit(f,plan){
     /* taller than the room over the body: the float grows by the rest at its top, so the spot keeps the kinds on the screen too */
     var oi=tcpIn(f,ov);if(oi&&oi.y<0)f.style.paddingTop=(-oi.y).toFixed(0)+"px"}
   /* a drawn frame (Playful) takes its room after it is fitted: the bunch laid out again round the body's final box */
-  if(typeof shapesFit==="function"){shapesFit(f);if(f.querySelector(".tcp-bunch .ts-drawn"))tcpBunchFit(f,plan)}}
+  if(typeof shapesFit==="function"){shapesFit(f);handFit(f);if(f.querySelector(".tcp-bunch .ts-drawn--on"))tcpBunchFit(f,plan)}}
 // An element's layout box inside the float (offsets, untransformed: the float may be turned on the wall), in px of the float
 function tcpIn(f,el){var x=0,y=0,e=el;while(e&&e!==f){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}return e===f?{x:x,y:y,w:el.offsetWidth,h:el.offsetHeight}:null}
 // The bunch's layout (round L3c). A balloon: held like a bunch: the small balloons fan up from the one point where their strings meet the

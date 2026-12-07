@@ -258,7 +258,7 @@ namespace TileStories.Editor
         [SerializeField] private string _prefabPath = DefaultPrefabPath;
         [SerializeField] private Vector2 _scrollPos;
 
-        [SerializeField] private bool _showTopConfig = true;
+        internal const string NoWallLine = "No wall loaded: open DEV (above) and press Load & Populate Rig.";
 
         // Default collapsed: matches the Specific Marker tab's default-collapsed POI
         // sections, so a wall with many sections opens as a scannable list of closed
@@ -339,7 +339,7 @@ namespace TileStories.Editor
             SceneView.duringSceneGui -= HandleOrientationPreviewSceneGui;
         }
 
-        // The window: tab 0's chrome (the developer's scene configuration and rig, then Save / Undo / Redo), the scope bar, the
+        // The window: tab 0's top (the tools line, Edit as, the line of folds: Phone preview, Editor preferences, DEV), the
         // index's tab bar, then the selected tab's outline in its scroll view (Shell/POIEditorToolWindow.Outline.cs)
         private void OnGUI()
         {
@@ -347,18 +347,19 @@ namespace TileStories.Editor
             HandleUndoShortcuts();
 
             EditorAutomationChip.Draw();
-            DrawPart("tools:chrome");
             DrawPart("tools:editing");
 
             if (_config == null)
             {
-                EditorGUILayout.HelpBox("No config loaded. Click Load & Populate Rig.", MessageType.Info);
+                EditorTopLine.Draw(partId => DrawPart(partId));
+                EditorGUILayout.HelpBox(NoWallLine, MessageType.Info);
                 return;
             }
 
-            // The scope bar and the tab bar are a fixed header; the scroll wraps only the selected tab's outline (inside
+            // The top and the tab bar are a fixed header; the scroll wraps only the selected tab's outline (inside
             // DrawTabContentContainer's coloured border) so neither scrolls away. No spacer between them.
             DrawPart(ScopeBar.PartId);
+            EditorTopLine.Draw(partId => DrawPart(partId));
             DrawPart("tools:nav");
             _scrollPos = EditorGUILayout.BeginScrollView(_scrollPos);
             DrawSelectedTab();
@@ -502,30 +503,26 @@ namespace TileStories.Editor
             }
         }
 
-        // Tab 0 > 0.7 Unity's developer chrome: the scene configuration (the wall data folder, the marker prefab, the wall mesh) and
-        // Load & Populate Rig / Clear Rig
+        // Tab 0 > 0.7 Unity's developer chrome, the DEV fold of the top line: the scene configuration (the wall data folder, the marker
+        // prefab, the wall mesh) and Load & Populate Rig / Clear Rig
         [EditorPart("tools:chrome")]
         private void DrawDeveloperChromePart()
         {
-            _showTopConfig = EditorGUILayout.Foldout(_showTopConfig, "Scene Configuration", true, CreateFoldoutStyle(SceneConfigSectionColor));
-            if (_showTopConfig)
+            DrawTabContentContainer(() =>
             {
-                DrawTabContentContainer(() =>
-                {
-                    DrawPathRow("Wall data folder", ref _wallDataFolder, null, out _, out _, out _);
-                    DrawPathRow("Marker prefab", ref _prefabPath, "prefab", out _, out _, out _);
+                DrawPathRow("Wall data folder", ref _wallDataFolder, null, out _, out _, out _);
+                DrawPathRow("Marker prefab", ref _prefabPath, "prefab", out _, out _, out _);
 
-                    // Shared row: transparent indent spacer + width capped to
-                    // max(MinRowWidth, min(visible panel, MaxRowWidth)). Here the
-                    // stretchy element is the ObjectField; it takes the full rowWidth.
-                    DrawEditorRow(out float meshRowWidth, out _);
-                    _wallMesh = (GameObject)EditorGUILayout.ObjectField("Wall mesh (reference)", _wallMesh, typeof(GameObject), true,
-                        GUILayout.Width(meshRowWidth), GUILayout.ExpandWidth(false));
-                    EditorRowEnd();
-                }, SceneConfigSectionColor);
-            }
+                // Shared row: transparent indent spacer + width capped to
+                // max(MinRowWidth, min(visible panel, MaxRowWidth)). Here the
+                // stretchy element is the ObjectField; it takes the full rowWidth.
+                DrawEditorRow(out float meshRowWidth, out _);
+                _wallMesh = (GameObject)EditorGUILayout.ObjectField("Wall mesh (reference)", _wallMesh, typeof(GameObject), true,
+                    GUILayout.Width(meshRowWidth), GUILayout.ExpandWidth(false));
+                EditorRowEnd();
+            }, SceneConfigSectionColor, "Scene configuration");
 
-            EditorGUILayout.Space(6f);
+            EditorGUILayout.Space(4f);
 
             // Shared row: transparent indent spacer + width capped to
             // max(MinRowWidth, min(visible panel, MaxRowWidth)). Two buttons
@@ -535,6 +532,7 @@ namespace TileStories.Editor
                 float rigShare = Mathf.Max(0f, (rigRowWidth - 4f) / 2f);
                 if (GUILayout.Button("Load & Populate Rig", GUILayout.Height(26f), GUILayout.Width(rigShare), GUILayout.ExpandWidth(false)))
                     LoadAndPopulateRig();
+                ReportTool("load-rig");
 
                 bool hasRigChildren = GetRigChildCount() > 0;
                 var previousColor = GUI.color;
@@ -549,40 +547,45 @@ namespace TileStories.Editor
             EditorRowEnd();
         }
 
-        // Tab 0 > 0.1 Editing: Save All to JSON, Undo and Redo (the per-document history)
+        // Tab 0 > 0.1 Editing, the tools line: Undo, Redo, then Save All to JSON (the per-document history)
         [EditorPart("tools:editing")]
         private void DrawEditingPart()
         {
-            // Shared row: transparent indent spacer + width capped to
-            // max(MinRowWidth, min(visible panel, MaxRowWidth)). Undo/Redo
-            // keep their fixed 85px; Save takes the remaining width.
             DrawEditorRow(out float saveRowWidth, out _);
             {
-                float fixedButtons = 85f + 85f + 12f; // Undo + Redo + three ~4px gaps
-                float actionShare = Mathf.Max(0f, saveRowWidth - fixedButtons);
-                var previousColor = GUI.color;
-                if (_hasUnsavedChanges)
-                    GUI.color = new Color(0.96f, 0.78f, 0.25f);
-
-                if (GUILayout.Button("Save All to JSON", GUILayout.Height(26f), GUILayout.Width(actionShare), GUILayout.ExpandWidth(false)))
-                    SaveAllToJson();
-
-                GUI.color = previousColor;
+                float saveShare = Mathf.Max(0f, saveRowWidth - ToolButtonWidth * 2f - ToolGap * 4f);
 
                 using (new EditorGUI.DisabledScope(!CanUndoConfigChange()))
                 {
-                    if (GUILayout.Button("Undo", GUILayout.Height(26f), GUILayout.Width(85f)))
+                    if (GUILayout.Button("Undo", GUILayout.Height(ToolHeight), GUILayout.Width(ToolButtonWidth)))
                         UndoConfigChange();
                 }
+                ReportTool("undo");
 
                 using (new EditorGUI.DisabledScope(!CanRedoConfigChange()))
                 {
-                    if (GUILayout.Button("Redo", GUILayout.Height(26f), GUILayout.Width(85f)))
+                    if (GUILayout.Button("Redo", GUILayout.Height(ToolHeight), GUILayout.Width(ToolButtonWidth)))
                         RedoConfigChange();
                 }
+                ReportTool("redo");
+                GUILayout.Space(ToolGap * 2f);
+
+                var previousColor = GUI.color;
+                if (_hasUnsavedChanges)
+                    GUI.color = new Color(0.96f, 0.78f, 0.25f);
+                if (GUILayout.Button("Save All to JSON", GUILayout.Height(ToolHeight), GUILayout.Width(saveShare), GUILayout.ExpandWidth(false)))
+                    SaveAllToJson();
+                GUI.color = previousColor;
+                ReportTool("save");
             }
             EditorRowEnd();
+        }
 
+        private const float ToolButtonWidth = 85f, ToolGap = 4f, ToolHeight = 24f;
+
+        private static void ReportTool(string key)
+        {
+            if (Event.current.type == EventType.Repaint) TableCellRectProbe?.Invoke("tools:" + key, 0, GUILayoutUtility.GetLastRect());
         }
     }
 }

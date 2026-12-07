@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEditor;
 using UnityEngine;
 using TileStories.Services;
@@ -39,12 +40,17 @@ namespace TileStories.Editor
 
     // What a static part or row drawer draws with: `[EditorPart(id)] static void Draw(EditorPartContext ctx)` in <Domain>/Editor/.
     // The record by family, any family's document, the wall's languages and data folder, the window's scope, foldouts whose state
-    // is kept by part id in SessionState (it survives a compile; collapsed by default) and repaint. An edit made while drawing
+    // is kept by part id in SessionState (it survives a compile; collapsed unless Open to level opens it: OutlineFolds) and repaint.
+    // A part drawn as its node's own body (OutlineFolds' inline part) draws its framed foldout's content with no foldout. An edit made while drawing
     // needs no call: the window compares the wall's documents around the drawing. The kit's rows are the window's static rows
     // (POIEditorToolWindow.DrawToggleField...) and the family drawers (EditorRowDrawers), called as they are.
     public sealed class EditorPartContext
     {
-        private const string FoldoutKeyPrefix = "TileStories.EditorPart.";
+        private const string FoldoutKeyPrefix = "TileStories.EditorFold.";
+        private static readonly HashSet<string> Written = new HashSet<string>();
+
+        internal static int DrawDepth;
+        internal static string InlinePart;
 
         private readonly IEditorPartHost _host;
 
@@ -56,6 +62,8 @@ namespace TileStories.Editor
 
         // A test's probe: every foldout the context draws, by "<part id>/<key>" ("<part id>" for the framed one), with its title
         public static Action<string, string> FoldoutProbe;
+
+        public static Action<string> InlineProbe;
 
         public EditorPartContext(string partId, IEditorPartHost host, object item = null)
         {
@@ -86,6 +94,12 @@ namespace TileStories.Editor
         public void FramedFoldout(string title, Action content)
         {
             FoldoutProbe?.Invoke(PartId, title);
+            if (InlinePart == PartId)
+            {
+                InlineProbe?.Invoke(PartId);
+                content?.Invoke();
+                return;
+            }
             bool open = IsOpen(PartId, null);
             bool now = _host.FramedFoldout(open, title, content);
             if (now != open) SetOpen(PartId, null, now);
@@ -101,13 +115,30 @@ namespace TileStories.Editor
             return now;
         }
 
-        // A part's foldout state (key null: its framed foldout); collapsed until opened
-        public static bool IsOpen(string partId, string key) => SessionState.GetBool(StateKey(partId, key), false);
+        // A part's foldout state (key null: its framed foldout); collapsed until opened, or until Open to level reaches its depth
+        public static bool IsOpen(string partId, string key)
+        {
+            int state = SessionState.GetInt(StateKey(partId, key), -1);
+            if (state >= 0) return state == 1;
+            return DrawDepth > 0 && OutlineFolds.ByLevel(key == null ? DrawDepth : DrawDepth + 1);
+        }
 
         public static void SetOpen(string partId, string key, bool open)
         {
-            if (open) SessionState.SetBool(StateKey(partId, key), true);
-            else SessionState.EraseBool(StateKey(partId, key));
+            string stateKey = StateKey(partId, key);
+            SessionState.SetInt(stateKey, open ? 1 : 0);
+            Written.Add(stateKey);
+        }
+
+        public static void Forget(string partId)
+        {
+            string own = StateKey(partId, null);
+            SessionState.EraseInt(own);
+            foreach (string written in Written.Where(k => k == own || k.StartsWith(own + "/", StringComparison.Ordinal)).ToList())
+            {
+                SessionState.EraseInt(written);
+                Written.Remove(written);
+            }
         }
 
         private static string StateKey(string partId, string key) => FoldoutKeyPrefix + partId + (key == null ? "" : "/" + key);

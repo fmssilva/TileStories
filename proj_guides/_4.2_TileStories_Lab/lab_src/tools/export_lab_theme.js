@@ -66,6 +66,16 @@ vm.runInContext(read('components/surfaces.js'), ctx);
 theme.materials = ctx.MATERIALS.map(m => ({ key: m.key, name: m.name, cls: m.cls || '', glass: !!m.glass,
   options: (m.opts || []).map(o => ({ key: o.key, name: o.label, values: o.values || [], names: o.labels || [], slider: o.slider || null,
     def: o.def, when: o.when || null })) }));
+vm.runInContext(read('components/frames.js'), ctx);
+const handParts = [];
+fs.readdirSync(path.join(SRC, 'components')).filter(f => f.endsWith('.css')).sort().forEach(f => {
+  const css = read('components/' + f).replace(/\/\*[\s\S]*?\*\//g, ''), rx = /([^{}]+)\{([^}]*)\}/g; let r;
+  while ((r = rx.exec(css))) { const d = r[2].split(';').map(x => x.trim()).filter(x => /^--hand[\w-]*:/.test(x)); if (d.length) handParts.push({ file: f, selector: r[1].trim(), decls: d }); }
+});
+theme.hand = { generator: 'components/frames.js handShape(spec); Unity: TsRoughFrame (Painter2D)', kinds: ctx.HAND_KINDS,
+  hand: { lo: 0.62, hi: 1.32, breaks: 1, source: 'Materials > Balloon > lineLo / lineHi / lineBreaks' },
+  spec: ['shape', 'w', 'h', 'r', 'seed', 'lw', 'lo', 'hi', 'breaks', 'amp', 'lip', 'lipDx', 'face', 'ink', 'inkAlt', 'lipCol', 'shine', 'volume', 'ring', 'ringGap', 'tail', 'band', 'open', 'stitch'],
+  parts: handParts };
 const PANELS = ['panel', 'sheet', 'dialog'];
 theme.panels = PANELS.filter(id => ctx.COMPONENTS[id]).map(id => ({ key: id, name: ctx.COMPONENTS[id].name,
   picks: (ctx.COMPONENTS[id].options || []).map(o => ({ key: o.key, name: o.label, source: o.source || '', role: o.role || '',

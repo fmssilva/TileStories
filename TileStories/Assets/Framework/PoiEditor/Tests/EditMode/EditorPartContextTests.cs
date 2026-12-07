@@ -65,11 +65,7 @@ namespace TileStories.Editor.Tests
         {
             yield return OpenPlaces();
             Assert.AreEqual("The wall's time", _foldouts[Part], "the section's framed foldout, as before");
-            Assert.IsFalse(_foldouts.ContainsKey(Part + "/years"), "collapsed by default: no axis is drawn");
-
-            EditorPartContext.SetOpen(Part, null, true);
-            _foldouts.Clear();
-            yield return _window.WaitForRepaint();
+            Assert.IsTrue(_foldouts.ContainsKey(Part + "/years"), "3.1.4's one part draws inline: its axes show at once under the node");
             Assert.AreEqual("Through the years  (7 stops, home c. 1700  As painted)", _foldouts[Part + "/years"], "the Years axis's title, as before");
             Assert.AreEqual("The day  (4 stops, home Morning)", _foldouts[Part + "/day"], "the Day axis's title, as before");
             CollectionAssert.AreEquivalent(new[] { Part, Part + "/years", Part + "/day", Part + "/rules", Part + "/date-offers", Part + "/quick-acts" },

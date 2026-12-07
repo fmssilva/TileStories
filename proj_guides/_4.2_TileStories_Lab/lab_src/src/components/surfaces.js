@@ -155,6 +155,10 @@ var MATERIALS=[
        pieces (frames.css); the fun touches, each on its own element where it fits (the card's tape: card/chrome.css; the place's sign post:
        world/wall-labels.css), their colours Paper's and Wood's */
     opts:[{key:"outline",label:"Outline",values:["hand","brush","gen","w"],labels:["Hand-drawn","Brush","Generated","Hand-drawn W"],def:"hand",help:"The pieces' drawn frames, drawn from this style's tokens in both modes. Hand-drawn (the default): a wavy line, thin to thick, with a few short breaks. Brush: bigger thin-thick swings, no breaks (heavier on small buttons). Generated: an even line over the wobbling edge. Hand-drawn W: W's 17 pieces as they were. Unity: 9-slice sprites either way (Import)."},
+      {key:"lineLo",label:"Line thin",slider:[0.3,1,0.02],def:0.62,when:["outline","hand"],help:"Hand-drawn's thinnest point along the line, a share of the line's width (Brush and Generated keep their own). Unity: TsRoughFrame widthLo."},
+      {key:"lineHi",label:"Line thick",slider:[1,2,0.02],def:1.32,when:["outline","hand"],help:"Hand-drawn's thickest point along the line, a share of the line's width. Unity: TsRoughFrame widthHi."},
+      {key:"lineBreaks",label:"Line breaks",slider:[0,3,0.25],def:1,when:["outline","hand"],help:"How often the Hand-drawn line breaks: short gaps per 300 px of edge (0: never). Unity: TsRoughFrame breakRate."},
+      {key:"volume",label:"Volume",values:["on","off"],labels:["On","Off"],def:"on",help:"Every Balloon piece gets its volume: a painted shine (one per piece, its size and angle its own) and, on the Balloon material, a soft shade along its foot. Off: flat faces. Unity: TsRoughFrame shine + shade."},
       {key:"tape",label:"Tape on the card",values:["on","off"],labels:["On","Off"],def:"on",help:"A strip of paper tape holds the card's top corner, as on a scrapbook page (Paper's tape colour). Unity: a VectorImage, rotated (Import)."},
       {key:"catdot",label:"Category dot on names",values:["on","off"],labels:["On","Off"],def:"on",help:"The places' names on the wall and the pointers to places off the screen carry their category's colour dot, ringed in the tag's ink (a category, never a status). Unity: WallLabelView and PointerView's dot, a VectorImage (Native)."},
       {key:"post",label:"Sign post on a place",values:["selected","off"],labels:["The chosen place","Off"],def:"selected",help:"The chosen place's name on the wall hangs on a little wooden sign post (Wood's colours); the other names stay plain, so the wall is never crowded. Unity: a 9-slice board + a post VectorImage (Import)."}],unity:"a drawn 9-slice + a VectorImage shine + Painter2D strings"},
@@ -182,6 +186,7 @@ function materialGlassKeys(){return materialAll().filter(function(m){return m.gl
 function materialWornBy(key){var m=materialOf(key);return themeStyles().filter(function(s){return themeStyleMaterial(s.key)===key&&(!m||!m.glass||themeGlassOwn(s.key,"light")!=null)})}
 // Whether the style the phone shows wears a material (V7d3: a domain asks the material, never the style: the Balloon's drawn plates and strings)
 function materialWornNow(key){return themeStyleMaterial(profileNow().style)===key}
+function materialHandNow(){return materialWornNow("balloon")&&parseFloat(themeVar("--ts-wobble"))>0}
 // A material option's value for the style the phone shows ("" when that style wears another material): the fun touches and the outline read it
 function materialOptNow(key,opt){var o=materialWornNow(key)&&materialOpts(key);return o?o[opt]:""}
 // A copy of a material (+ New material): its options copied, its own key from its name

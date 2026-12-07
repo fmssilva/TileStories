@@ -438,7 +438,7 @@
      "sub": "the phone's simulated state, in groups: The phone, Time, Dev panel (Unity: its equivalents) and Lab only",
      "help": "One strip at the top of the Editor, folded by default (its state remembered): Also in Unity (each control names Unity's equivalent) and a Lab-only sub-fold.",
      "block": "M2",
-     "shown": "planned",
+     "shown": "built",
      "data": [
       "LAB.phone",
       "LAB"
@@ -1166,7 +1166,7 @@
        ]
       }
      ],
-     "shown": "planned"
+     "shown": "built"
     }
    ]
   },
@@ -2282,6 +2282,29 @@
          "data": "D.app.components.card"
         },
         {
+         "id": "app.design-system.ui-components.components-sub-row",
+         "name": "Sub-row",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:comp",
+         "block": "M2.1",
+         "mark": "new (round V7i)",
+         "data": "D.app.components.subRow",
+         "help": "A row of buttons whose open one shows its sub-buttons in a second row: a short line under the open button and a long line across the row, the open button raised above the rest; About stays selectable. Lines: Both (the default) · Long only.",
+         "note": "Built in the Lab (V7i): components/nav.js, nav.css. Unity: SubRowView.",
+         "options": [
+          {
+           "key": "both",
+           "name": "Both"
+          },
+          {
+           "key": "long",
+           "name": "Long only"
+          }
+         ],
+         "default": "both"
+        },
+        {
          "id": "app.design-system.the-card-only-parts",
          "name": "The card-only parts",
          "kind": "ref",
@@ -2757,8 +2780,8 @@
          "data": "D.app.materials.balloon.outline",
          "part": "ap:mat",
          "block": "M2.1",
-         "mark": "new (round V7d, rows V7d2)",
-         "help": "The Balloon pieces' drawn frames, from the style's tokens in both modes: Hand-drawn (a wavy thin-thick line with a few short breaks, the default), Brush (bigger swings, no breaks), Generated (an even line), Hand-drawn W (W's 34 pictures). Unity: 9-slice sprites (Import).",
+         "mark": "new (round V7d, rows V7d2; one generator V7i)",
+         "help": "The Balloon pieces' drawn line, one generator for every Playful part in both modes (the face follows the line, the lip, the shine): Hand-drawn (a wavy thin-thick line with a few short breaks, the default; its thin, thick and breaks below), Brush (bigger swings, no breaks), Generated (an even line), Hand-drawn W (W's 9-slice pictures, frozen: kept only as a fallback). Unity: Painter2D in TsRoughFrame, fed the generator's spec (theme.json › hand).",
          "cell": "none",
          "options": [
           {
@@ -2779,6 +2802,83 @@
           }
          ],
          "default": "hand"
+        },
+        {
+         "id": "app.design-system.materials.balloon-line-thin",
+         "name": "Balloon › Line thin",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.materials.balloon.lineLo",
+         "part": "ap:mat",
+         "block": "M2.1",
+         "mark": "new (round V7i)",
+         "help": "Hand-drawn: the line's thinnest point, a share of the style's line width (0.62 by default); greyed unless the outline is Hand-drawn.",
+         "cell": "none",
+         "range": {
+          "min": 0.3,
+          "max": 1,
+          "step": 0.02
+         },
+         "default": 0.62
+        },
+        {
+         "id": "app.design-system.materials.balloon-line-thick",
+         "name": "Balloon › Line thick",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.materials.balloon.lineHi",
+         "part": "ap:mat",
+         "block": "M2.1",
+         "mark": "new (round V7i)",
+         "help": "Hand-drawn: the line's thickest point, a share of the style's line width (1.32 by default); greyed unless the outline is Hand-drawn.",
+         "cell": "none",
+         "range": {
+          "min": 1,
+          "max": 2,
+          "step": 0.02
+         },
+         "default": 1.32
+        },
+        {
+         "id": "app.design-system.materials.balloon-line-breaks",
+         "name": "Balloon › Line breaks",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.materials.balloon.lineBreaks",
+         "part": "ap:mat",
+         "block": "M2.1",
+         "mark": "new (round V7i)",
+         "help": "Hand-drawn: short gaps in the line, per 300 px of edge (1 by default); greyed unless the outline is Hand-drawn.",
+         "cell": "none",
+         "range": {
+          "min": 0,
+          "max": 3,
+          "step": 0.25
+         },
+         "default": 1
+        },
+        {
+         "id": "app.design-system.materials.balloon-volume",
+         "name": "Balloon › Volume",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.materials.balloon.volume",
+         "part": "ap:mat",
+         "block": "M2.1",
+         "mark": "new (round V7i)",
+         "help": "On (the default) · Off: each Balloon face carries a soft shade along its lower edge and a painted shine stroke, so the pieces read as inflated. Unity: drawn by TsRoughFrame (Painter2D).",
+         "cell": "none",
+         "options": [
+          {
+           "key": "on",
+           "name": "On"
+          },
+          {
+           "key": "off",
+           "name": "Off"
+          }
+         ],
+         "default": "on"
         },
         {
          "id": "app.design-system.materials.balloon-tape",
@@ -17022,16 +17122,16 @@
  "counts": {
   "tabs": 10,
   "nodes": 103,
-  "rows": 785,
+  "rows": 790,
   "rowsAddedFromLog": 96,
-  "decided": 681,
+  "decided": 686,
   "unityOnly": 38,
   "later": 66,
   "itemLists": 16,
   "shown": {
-   "built": 22,
+   "built": 24,
    "built (part)": 24,
-   "planned": 48,
+   "planned": 46,
    "later": 6,
    "LAB": 3
   },

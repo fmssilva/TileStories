@@ -14,6 +14,8 @@ namespace TileStories.Editor.Tests
     // key events to it: controls are found through the window's rect probes (TableCellRectProbe for table
     // cells and "+ Add" buttons, FieldRowRectProbe for slider rows), clicks and keystrokes go through
     // EditorWindow.SendEvent exactly like a person's would. Shared by the taxonomy identity and undo tests.
+    // The window opens with the top in a known state (Edit as open, the top folds closed, One section open off) and its outline at
+    // Open to level 1 (every node open, every part closed: what the outline drew before nodes folded); Close restores the developer's.
     public sealed class PoiEditorWindowHost
     {
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;
@@ -52,8 +54,16 @@ namespace TileStories.Editor.Tests
         public bool Unsaved => (bool)typeof(POIEditorToolWindow).GetField("_hasUnsavedChanges", Instance).GetValue(Editor);
 
         // Opens the window on this config with one Global Scene section unfolded (e.g. "_showGlobalBadge")
+        private readonly (int Level, bool EditAs, bool OneOpen, bool[] Folds) _top;
+
         public PoiEditorWindowHost(WallConfigData config, string sectionFoldoutField)
         {
+            _top = (OutlineFolds.Level, ScopeBarPrefs.EditAsOpen, OutlineFolds.OneOpen,
+                System.Array.ConvertAll(EditorTopLine.Folds, f => EditorTopLine.IsOpen(f.Part)));
+            OutlineFolds.Level = OutlineFolds.NodeDepth;
+            ScopeBarPrefs.EditAsOpen = true;
+            OutlineFolds.OneOpen = false;
+            foreach (var fold in EditorTopLine.Folds) EditorTopLine.SetOpen(fold.Part, false);
             // - read by reflection (EditingText): a Unity version that renames it must fail here, by name, not as a bare
             //   NullReferenceException in the middle of a typing test
             Assert.IsNotNull(ActiveTextEditor, "UnityEditor.EditorGUI has no private static field 'activeEditor' in this Unity version: "
@@ -84,6 +94,10 @@ namespace TileStories.Editor.Tests
 
         public void Close()
         {
+            OutlineFolds.Level = _top.Level;
+            ScopeBarPrefs.EditAsOpen = _top.EditAs;
+            OutlineFolds.OneOpen = _top.OneOpen;
+            for (int i = 0; i < EditorTopLine.Folds.Length; i++) EditorTopLine.SetOpen(EditorTopLine.Folds[i].Part, _top.Folds[i]);
             POIEditorToolWindow.TableCellRectProbe = null;
             POIEditorToolWindow.FieldRowRectProbe = null;
             Host.Editor = null;

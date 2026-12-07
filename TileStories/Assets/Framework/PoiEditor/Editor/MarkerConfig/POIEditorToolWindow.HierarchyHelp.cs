@@ -23,7 +23,7 @@ namespace TileStories.Editor
 
         private static readonly string HierarchySceneTestGuide =
             "SETUP\n" +
-            "- Top bar 'Load & Populate Rig'. The rig refreshes on every change here, so the Scene view always shows the current look (static: nothing animates in Edit Mode).\n\n" +
+            "- DEV (the top line) > 'Load & Populate Rig'. The rig refreshes on every change here, so the Scene view always shows the current look (static: nothing animates in Edit Mode).\n\n" +
             "MARKER SIZE\n" +
             "- Change a level's Marker Size (cm): every POI at that level resizes at once. Compare your largest level against your smallest -- the difference should be obvious.\n\n" +
             "MARKER LABEL\n" +

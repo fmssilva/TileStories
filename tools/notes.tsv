@@ -434,7 +434,8 @@ TileStories/Assets/Framework/Services/Runtime/Rules/Saves	pure rules: the save s
 TileStories/Assets/Framework/Services/Runtime/Rules/Unprompted	pure rules: the one manager of everything unprompted (wired with its block)
 TileStories/Assets/Framework/Services/Editor/Study	the study's read-only Editor rows (App > 1.7, 1.3.3)
 TileStories/Assets/Framework/Services/Editor/Profile	App > 1.1 Profiles' own Editor rows: the intro, the audiences' and depths' lists, Tells
-TileStories/Assets/Framework/PoiEditor/Editor/Scope	the scope bar (Editor tools > 0.2): the window's one scope, its rule and its two preferences
+TileStories/Assets/Framework/PoiEditor/Editor/Scope	the scope bar (Editor tools > 0.2, Edit as): the window's one scope, its rule and its two preferences
+TileStories/Assets/Framework/PoiEditor/Editor/Top	the window's top line of folds: Phone preview (0.4), Editor preferences (0.10), DEV (0.7)
 TileStories/Assets/Framework/Services/Runtime/Secrets	the device's secret store
 TileStories/Assets/Framework/Services/Runtime/Speech	speech input seams: ITranscriber and the voice search state machine
 TileStories/Assets/Framework/Services/Runtime/Ui	assembly TileStories.Services.Ui (L2, namespace TileStories.Services): the UI shared by every domain, the theme and the panel kit

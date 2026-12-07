@@ -64,17 +64,5 @@
  },
  "services/fx-library.js": {
   "style_checks": 1
- },
- "world/on-tap-compose.css": {
-  "style_selectors": 2
- },
- "world/on-tap-compose.js": {
-  "style_checks": 2
- },
- "world/on-tap.css": {
-  "style_selectors": 8
- },
- "world/ontap-scenes.js": {
-  "style_checks": 1
  }
 }

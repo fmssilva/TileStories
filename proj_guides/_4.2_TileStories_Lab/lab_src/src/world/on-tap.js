@@ -184,7 +184,7 @@ function tapTailHtml(b,E,s){var e=E.x<=b.x+0.5?"l":E.x>=b.x+b.w-0.5?"r":E.y<=b.y
 /* round L1c (R2 check 6): a drawn bubble's tail is RoughFrame's (components/shapes.js data-tail): it grows the float by its length on the
    side facing the marker (the float moved so its body stays where it was solved), its tip where the line now ends; the entrance grows
    from the tip. b the solved box and E where the line met it (phone px), s the float's scale; returns the line's new end (else E) */
-function tapDrawnTail(f,b,E,s){var tg=f.querySelector(".tap-tagp.ts-drawn");if(!tg||!f.classList.contains("tap-float--drawn"))return E;
+function tapDrawnTail(f,b,E,s){var tg=f.querySelector(".tap-tagp.ts-drawn");if(!tg||!f.classList.contains("tap-float--drawn")||!tg.classList.contains("ts-drawn--on"))return E;
   var W=b.w/s,H=b.h/s,x=(E.x-b.x)/s,y=(E.y-b.y)/s,e=x<=0.5?"l":x>=W-0.5?"r":y<=0.5?"t":"b",tw=tg.offsetWidth,th=tg.offsetHeight;
   if(e==="b"&&Math.abs(th-H)>1||e==="r"&&Math.abs(tw-W)>1){delete tg.dataset.tail;return E}
   var T=parseFloat(themeVar("--ts-bubble-tail"))||12,m=(parseFloat(themeVar("--ts-radius-xl"))||30)+T,along=e==="t"||e==="b",
@@ -218,7 +218,7 @@ function tapPaint(){var old=ph.querySelector(".tapc:not(.tapdet):not(.tapc--gone
   var Af={x:g.ox+p.pos.x/pl0.w*g.dw,y:g.oy+p.pos.y/pl0.h*g.dh},arc=plan.place==="arc"&&btns.length?tcpArc(p,plan,btns,Af,band,1,{x:0,y:0}):null;ui.tap.arc=arc?{box:arc.box,down:arc.down}:null;
   if(!fl){ui.tap.spot=null;if(arc){var ar=tcpArc(p,plan,btns,sw,band,1,{x:0,y:0});d.insertAdjacentHTML("beforeend",'<div class="tcp-arc">'+ar.html+'</div>');ui.tap.arc={box:ar.box,down:ar.down}}return}
   /* the float measured at its tokens' size, then its spot: kept as the phone turns, slid into the screen when the pose pushes it out */
-  var f=document.createElement("div");f.className="tap-float"+tcpClass(plan,ui.tap.media)+(materialWornNow("balloon")&&parseFloat(themeVar("--ts-wobble"))>0&&plan.body==="bubble"&&plan.layers==="single"&&plan.picture!=="bleed"?" tap-float--drawn":"");
+  var f=document.createElement("div");f.className="tap-float"+tcpClass(plan,ui.tap.media)+(plan.body==="bubble"&&plan.layers==="single"&&plan.picture!=="bleed"?" tap-float--drawn":"");
   f.innerHTML=fl;d.appendChild(f);tcpFit(f,plan);var fw=f.offsetWidth,fh=f.offsetHeight,s=Math.max(TAP_SCALE.fit,Math.min(wpScale("ontap"),(band.x1-band.x0)/fw,(band.y1-band.y0)/fh)),
     onWall=plan.facing!=="phone";
   /* where the body stands inside the float (a bunch's core): Media opening keeps it there (tapSpotKeep) */

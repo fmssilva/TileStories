@@ -67,7 +67,7 @@ namespace TileStories.Editor
         // the Scene guide says so and only lists what can really be checked there.
         private static readonly string EffectsSceneTestGuide =
             "SETUP\n" +
-            "- Top bar 'Load & Populate Rig'. Scene view: RMB + mouse = look, RMB + WASD = fly, Alt + LMB = orbit.\n" +
+            "- DEV (the top line) > 'Load & Populate Rig'. Scene view: RMB + mouse = look, RMB + WASD = fly, Alt + LMB = orbit.\n" +
             "- Edit Mode does not run Update or coroutines: nothing animates in the Scene view.\n\n" +
             "MASTER SWITCH\n" +
             "- Not possible in Scene test: it only stops animation. Use Play Mode.\n\n" +

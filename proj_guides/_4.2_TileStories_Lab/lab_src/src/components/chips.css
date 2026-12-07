@@ -24,19 +24,18 @@
 .ts-chip--pressed{scale:.97;box-shadow:inset 0 0 0 var(--ts-touch-target) var(--ts-press-shade)}
 .ts-chip--disabled,.ts-chip:disabled{opacity:.45;cursor:default;box-shadow:none}
 .ts-chip--focus,.ts-chip:focus-visible{outline:none;box-shadow:0 0 0 var(--ts-focus-gap) var(--ts-sheet-open),0 0 0 calc(var(--ts-focus-gap) + var(--ts-focus-width)) var(--ts-accent-ring)}
-.ts-style-balloons .ts-chip.ts-chip--warning,.ts-style-balloons .ts-chip.ts-chip--destructive{border-image:none;border-color:var(--ts-outline);border-radius:var(--ts-chip-radius)}
-.ts-style-balloons .ts-chip.ts-chip--warning{background:var(--ts-warning);color:var(--ts-on-warning)}.ts-style-balloons .ts-chip.ts-chip--destructive{background:var(--ts-danger);color:var(--ts-on-danger)}
-.ts-style-balloons .ts-chip--pressed{scale:1;border-image:var(--kb-chip);translate:var(--kb-press)}
+.ts-style-balloons .ts-chip.ts-chip--warning{--hand-face:var(--ts-warning)}.ts-style-balloons .ts-chip.ts-chip--destructive{--hand-face:var(--ts-danger)}
+.ts-style-balloons .ts-chip.ts-chip--warning{color:var(--ts-on-warning)}.ts-style-balloons .ts-chip.ts-chip--destructive{color:var(--ts-on-danger)}
 .ts-chip--over-media{background:var(--ts-glass-over);color:var(--ts-glass-over-ink);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-glass-over-edge),0 var(--ts-space-1) var(--ts-space-3) var(--ts-glass-over-shadow)}
 .ts-motion-reduced .ts-chip{transition:background-color var(--ts-duration-fade) linear,color var(--ts-duration-fade) linear}
 .ts-motion-reduced .ts-chip--suggestion:active{scale:1}
 /* Playful: the chip frames; selected on the filled one, with the accent's own words */
-.ts-style-balloons .ts-chip{border-style:solid;border-width:var(--ts-outline-width);border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-chip-up)}
-.ts-style-balloons .ts-chip--on{border-image:var(--kb-chip-on-up);color:var(--ts-on-accent)}
+.ts-style-balloons .ts-chip.ts-chip{border-style:solid;border-width:var(--ts-outline-width);border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--hand-up);--hand:pill;--hand-face:var(--ts-tonal);--hand-lip:var(--ts-lip-s);--hand-lip-col:var(--ts-shadow-hard);--hand-lw:.85;--hand-w:chip}
+.ts-style-balloons .ts-chip.ts-chip--on{--hand-face:var(--ts-accent);--hand-w:chip-on;color:var(--ts-on-accent)}
 .ts-style-balloons .ts-chip--suggestion{color:var(--ts-accent-text)}
-.ts-style-balloons .ts-chip:active{scale:1;border-image:var(--kb-chip);translate:var(--kb-press)}
-.ts-style-balloons .ts-chip--on:active{border-image:var(--kb-chip-on)}
-.ts-style-balloons .ts-chip--over-media{border-image:none;border-width:0;border-radius:var(--ts-chip-radius);background:var(--ts-glass-over);color:var(--ts-glass-over-ink);box-shadow:inset 0 0 0 var(--ts-outline-width) var(--ts-glass-over-edge)}
+.ts-style-balloons .ts-chip.ts-chip:is(:active,.ts-chip--pressed){scale:1;border-image:var(--hand-down);translate:0 var(--hand-lip)}
+.ts-style-balloons .ts-chip.ts-chip:is(.ts-chip--focus,.ts-hand-focus){--hand-ring:var(--ts-accent-ring);box-shadow:none}.ts-style-balloons .ts-chip.ts-chip:is(.ts-chip--disabled,:disabled){--hand-lip:0}
+.ts-style-balloons .ts-chip.ts-chip--over-media{--hand-face:var(--ts-glass-over);--hand-ink:var(--ts-glass-over-edge);--hand-lip:0;color:var(--ts-glass-over-ink)}
 
 /* ----- Chip row ----- */
 .ts-chiprow{position:relative;min-width:0;max-width:100%}

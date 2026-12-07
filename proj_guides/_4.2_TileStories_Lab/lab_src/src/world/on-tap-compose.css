@@ -134,7 +134,7 @@
 .tapc .tcp--lk-chips .tcp-row{flex-wrap:wrap}
 .tapc .tcp--lk-chips .tcp-row .tcp-hit,.tapc .tcp-grid .tcp-hit{flex:1 1 40%}
 .tapc .tcp-hit .tcp-chip{width:100%}
-.ts-style-glass .tapc .tcp .ts-ibtn__disc,.ts-style-glass .tapc .tcp-arc .ts-ibtn__disc{box-shadow:inset 0 0 0 1.5px var(--ts-ontap-disc-rim)}
+.tapc .tcp .ts-ibtn__disc,.tapc .tcp-arc .ts-ibtn__disc{box-shadow:inset 0 0 0 1.5px var(--ts-ontap-disc-rim)}
 /* ----- Layers: Fan-out's three cards, Constellation's four plates ----- */
 .tapc .tcp-plate{flex:none}
 .tapc .tcp--ly-fan .tcp-idle{display:flex;flex-direction:column;align-items:flex-start}

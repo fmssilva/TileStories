@@ -52,7 +52,7 @@ namespace TileStories.Editor
 
         private static readonly string LabelsAndFontsSceneTestGuide =
             "SETUP\n" +
-            "- Top bar 'Load & Populate Rig'. The rig refreshes on every change here, so the Scene view always shows the current label look (static: nothing animates in Edit Mode).\n\n" +
+            "- DEV (the top line) > 'Load & Populate Rig'. The rig refreshes on every change here, so the Scene view always shows the current label look (static: nothing animates in Edit Mode).\n\n" +
             "GAP / FONT SIZE\n" +
             "- Change either slider and watch every marker's label move/resize in the Scene view together (proportional to each marker's own size -- a small marker's label should look correctly scaled, not identical in absolute size to a big marker's).\n\n" +
             "FONT\n" +

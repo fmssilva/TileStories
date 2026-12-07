@@ -55,16 +55,6 @@
 .ts-btn--over-media{background:var(--ts-glass-over);color:var(--ts-glass-over-ink);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-glass-over-edge),0 var(--ts-space-1) var(--ts-space-3) var(--ts-glass-over-shadow)}
 .ts-motion-reduced .ts-btn{transition:background-color var(--ts-duration-fade) linear,color var(--ts-duration-fade) linear}
 
-/* Playful: the button frames; main on the accent frame, the others on the paper one; a press sinks it into its shadow */
-.ts-style-balloons .ts-btn{border-style:solid;border-width:var(--ts-outline-width);border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-btn2-up);
-  color:var(--ts-ink);transition:translate var(--ts-duration-fast) var(--ts-ease-emphasis)}
-.ts-style-balloons .ts-btn--main{border-image:var(--kb-btn-up);color:var(--ts-on-accent)}
-.ts-style-balloons .ts-btn--text,.ts-style-balloons .ts-btn--soft{border-image:none;border-width:0}
-.ts-style-balloons .ts-btn--text{color:var(--ts-accent-text)}.ts-style-balloons .ts-btn--soft{color:var(--ts-ink-2)}
-.ts-style-balloons .ts-btn--over-media{border-image:none;border-width:0;border-radius:var(--ts-pill-radius);background:var(--ts-glass-over);color:var(--ts-glass-over-ink);box-shadow:inset 0 0 0 var(--ts-outline-width) var(--ts-glass-over-edge),var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-glass-over-shadow)}
-.ts-style-balloons .ts-btn:active,.ts-style-balloons .ts-btn--pressed{border-image:var(--kb-btn2)}
-.ts-style-balloons .ts-btn--main:active,.ts-style-balloons .ts-btn--main.ts-btn--pressed{border-image:var(--kb-btn)}
-.ts-style-balloons .ts-btn--focus{box-shadow:0 0 0 var(--ts-space-1) var(--ts-accent-ring)}
 
 /* ----- Icon button: a disc in a 48 pt target ----- */
 .ts-ibtn{box-sizing:border-box;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--ts-space-1);min-width:var(--ts-touch-target);
@@ -76,8 +66,6 @@
   transition:scale var(--ts-duration-fast) var(--ts-ease),background-color var(--ts-duration) var(--ts-ease)}
 .ts-ibtn__disc b{font:700 var(--ts-size-chip)/1 var(--ts-font-body)}
 .ts-ibtn--shape-rounded .ts-ibtn__disc{border-radius:var(--ts-radius-m)}
-/* V7d3: the Balloon material picked (its face, the style's line and its hard lip; Unity: a 9-slice balloon sprite) */
-.ts-ibtn--material-balloon.ts-ibtn--material-balloon .ts-ibtn__disc.ts-ibtn__disc{background:var(--ts-mat-balloon);border:var(--ts-outline-width) solid var(--ts-outline);box-shadow:0 var(--ts-lip-s) 0 0 var(--ts-shadow-hard);-webkit-backdrop-filter:none;backdrop-filter:none}
 .ts-ibtn--material-solid .ts-ibtn__disc{background:var(--ts-action-button);-webkit-backdrop-filter:none;backdrop-filter:none}
 .ts-ibtn--s .ts-ibtn__disc{width:var(--ts-chrome-disc);height:var(--ts-chrome-disc)}
 .ts-ibtn--l .ts-ibtn__disc{width:var(--ts-icon-button-l);height:var(--ts-icon-button-l)}
@@ -111,7 +99,6 @@
 /* selected on a filled kind keeps its kind's ink (the ✓ and the ring say it); Playful's selected glyph takes the ink */
 .ts-ibtn--main.ts-ibtn--selected .ts-ibtn__disc{color:var(--ts-on-accent)}.ts-ibtn--positive.ts-ibtn--selected .ts-ibtn__disc{color:var(--ts-on-positive)}
 .ts-ibtn--warning.ts-ibtn--selected .ts-ibtn__disc{color:var(--ts-on-warning)}.ts-ibtn--destructive.ts-ibtn--selected .ts-ibtn__disc{color:var(--ts-on-danger)}
-.ts-style-balloons .ts-ibtn--selected:not(.ts-ibtn--main):not(.ts-ibtn--positive):not(.ts-ibtn--warning):not(.ts-ibtn--destructive) .ts-ibtn__disc{color:var(--ts-ink)}
 .ts-ibtn--loading{cursor:progress}.ts-ibtn--loading:active .ts-ibtn__disc{scale:1}
 /* round V1e: the status dot (the AR button; components/buttons.js statusDotHtml): --ts-status-dot wide, out on the disc's top trailing corner
    (clear of the AR cube's corner brackets), a solid ring of the glass's colour keeps it off any picture (3:1 for each status colour on it).
@@ -137,20 +124,14 @@
 .ts-ibtn__label{font:600 var(--ts-size-eyebrow)/1.2 var(--ts-font-body);color:var(--ts-ink)}
 /* over a picture (round V1b): the light glass and its dark mark, in both modes; Playful its sticker (outline, hard shadow) */
 .ts-ibtn--over-media .ts-ibtn__disc{background:var(--ts-glass-over);color:var(--ts-glass-over-ink);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-glass-over-edge),0 var(--ts-space-1) var(--ts-space-3) var(--ts-glass-over-shadow)}
-.ts-style-balloons .ts-ibtn--over-media .ts-ibtn__disc{box-shadow:inset 0 0 0 var(--ts-outline-width) var(--ts-glass-over-edge),var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-glass-over-shadow)}
 .ts-motion-reduced .ts-ibtn__disc{transition:background-color var(--ts-duration-fade) linear}
 .ts-motion-reduced .ts-ibtn:active .ts-ibtn__disc{scale:1}
-/* Playful: the ink outline and the hard shadow come from the tokens (0 in Premium); a press sinks the disc */
-.ts-style-balloons .ts-ibtn:active .ts-ibtn__disc,.ts-style-balloons .ts-ibtn--pressed .ts-ibtn__disc{scale:1;translate:var(--ts-outline-width) var(--ts-outline-width);box-shadow:none}
 /* P3.4a2: plain, the glyph on its panel with no disc ground (a player's transport: the guide's dock); outline, a hairline ring and no ground;
    main over a picture, the light disc and the dark glyph (the media chrome's one Play) */
 .ts-ibtn--plain .ts-ibtn__disc,.ts-ibtn--outline .ts-ibtn__disc{background:var(--ts-clear);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 .ts-ibtn--outline .ts-ibtn__disc{box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-hair)}
 .ts-ibtn--plain.ts-ibtn--over-media .ts-ibtn__disc,.ts-ibtn--outline.ts-ibtn--over-media .ts-ibtn__disc{background:var(--ts-clear);color:var(--ts-on-scrim)}
 .ts-ibtn--main.ts-ibtn--over-media .ts-ibtn__disc{background:var(--ts-glass-over-ink);color:var(--ts-glass-over-on);box-shadow:0 var(--ts-space-1) var(--ts-space-3) var(--ts-glass-over-shadow)}
-.ts-style-balloons .ts-ibtn--plain .ts-ibtn__disc,.ts-style-balloons .ts-ibtn--outline .ts-ibtn__disc{border-color:var(--ts-clear)}
-/* round V9L2: a field's own tools (the search's mic and Filters) in Playful: the glyph on the field, no drawn ring, lip or ground of their own (the field is the piece) */
-.ts-style-balloons .ts-ibtn--in-field.ts-ibtn--in-field .ts-ibtn__disc{background:var(--ts-clear);border-color:var(--ts-clear);box-shadow:none}
 
 /* ----- round L1b: colour = role (App › 1.2.1 Button colours; R2 §2.1). An action's button takes its role's face, lip and ink (Soft by
    role, Bold by role); Accent leaves every action on the action ground, the main one the accent. Unity: ButtonView / IconButtonView's
@@ -162,64 +143,63 @@
 .ts-btn--role-play,.ts-ibtn--role-play{--role:var(--ts-role-play);--role-lip:var(--ts-role-play-lip);--role-ink:var(--ts-role-play-ink)}
 .ts-buttons-soft .ts-ibtn--role .ts-ibtn__disc,.ts-buttons-bold .ts-ibtn--role .ts-ibtn__disc{background:var(--role);color:var(--role-ink);-webkit-backdrop-filter:none;backdrop-filter:none}
 .ts-buttons-soft .ts-btn--role,.ts-buttons-bold .ts-btn--role{background:var(--role);color:var(--role-ink)}
-/* the lip (Lip: Under): the face over its lip, straight down; a press sinks it in --ts-duration-press, it comes back in --ts-duration-release */
-.ts-style-balloons .ts-ibtn--lip-under .ts-ibtn__disc{box-shadow:0 var(--ts-lip-m) 0 0 var(--role-lip, var(--ts-shadow-hard)),0 var(--ts-lip-m) 0 var(--ts-outline-width) var(--ts-outline);
-  transition:translate var(--ts-duration-release) var(--ts-ease-emphasis),box-shadow var(--ts-duration-release) var(--ts-ease-emphasis)}
-.ts-style-balloons .ts-ibtn--lip-under:active .ts-ibtn__disc,.ts-style-balloons .ts-ibtn--lip-under.ts-ibtn--pressed .ts-ibtn__disc{translate:0 var(--ts-lip-m);box-shadow:0 0 0 0 var(--role-lip, var(--ts-shadow-hard));transition-duration:var(--ts-duration-press)}
-.ts-style-balloons .ts-ibtn--lip-none .ts-ibtn__disc{box-shadow:none}
-.ts-style-balloons .ts-btn--lip-under{border-image:none;border:var(--ts-outline-width) solid var(--ts-outline);border-radius:var(--ts-radius-l) var(--ts-radius-m) var(--ts-radius-l) var(--ts-radius-m);
-  background:var(--role, var(--ts-tonal));color:var(--role-ink, var(--ts-ink));box-shadow:0 var(--ts-lip-m) 0 0 var(--role-lip, var(--ts-hair)),0 var(--ts-lip-m) 0 var(--ts-outline-width) var(--ts-outline);
-  margin-bottom:var(--ts-lip-m);transition:translate var(--ts-duration-release) var(--ts-ease-emphasis),box-shadow var(--ts-duration-release) var(--ts-ease-emphasis)}
-.ts-style-balloons .ts-btn--lip-under.ts-btn--main{background:var(--ts-accent);color:var(--ts-on-accent);box-shadow:0 var(--ts-lip-m) 0 0 var(--ts-shadow-hard),0 var(--ts-lip-m) 0 var(--ts-outline-width) var(--ts-outline)}
-.ts-style-balloons .ts-btn--lip-under.ts-btn--s{box-shadow:0 var(--ts-lip-s) 0 0 var(--role-lip, var(--ts-hair)),0 var(--ts-lip-s) 0 var(--ts-outline-width) var(--ts-outline);margin-bottom:var(--ts-lip-s)}
-.ts-style-balloons .ts-btn--lip-under.ts-btn--main.ts-btn--s{box-shadow:0 var(--ts-lip-s) 0 0 var(--ts-shadow-hard),0 var(--ts-lip-s) 0 var(--ts-outline-width) var(--ts-outline)}
-.ts-style-balloons .ts-btn--lip-under.ts-btn--l{box-shadow:0 var(--ts-lip-l) 0 0 var(--role-lip, var(--ts-hair)),0 var(--ts-lip-l) 0 var(--ts-outline-width) var(--ts-outline);margin-bottom:var(--ts-lip-l)}
-.ts-style-balloons .ts-btn--lip-under.ts-btn--main.ts-btn--l{box-shadow:0 var(--ts-lip-l) 0 0 var(--ts-shadow-hard),0 var(--ts-lip-l) 0 var(--ts-outline-width) var(--ts-outline)}
-.ts-style-balloons .ts-btn--lip-under.ts-btn--text,.ts-style-balloons .ts-btn--lip-under.ts-btn--soft,.ts-style-balloons .ts-btn--lip-under.ts-btn--over-media{border:0;background:var(--ts-clear);box-shadow:none;margin-bottom:0}
-.ts-style-balloons .ts-btn--lip-under.ts-btn--over-media{border-radius:var(--ts-pill-radius);background:var(--ts-glass-over);color:var(--ts-glass-over-ink);box-shadow:inset 0 0 0 var(--ts-outline-width) var(--ts-glass-over-edge),var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-glass-over-shadow)}
-.ts-style-balloons .ts-btn--lip-under:active,.ts-style-balloons .ts-btn--lip-under.ts-btn--pressed{translate:0 var(--ts-lip-m);box-shadow:0 0 0 0 var(--ts-outline);border-image:none;transition-duration:var(--ts-duration-press)}
-.ts-motion-reduced .ts-btn--lip-under,.ts-motion-reduced .ts-ibtn--lip-under .ts-ibtn__disc{transition:none}
-/* V7b: Lip None in Playful: the button flat on its outline (it drew as Down-right: no rule) */
-.ts-style-balloons .ts-btn--lip-none:not(.ts-btn--text):not(.ts-btn--soft):not(.ts-btn--over-media){border-image:none;border:var(--ts-outline-width) solid var(--ts-outline);border-radius:var(--ts-pill-radius);background:var(--ts-tonal);color:var(--ts-ink);box-shadow:none}
-.ts-style-balloons .ts-btn--lip-none.ts-btn--main{background:var(--ts-accent);color:var(--ts-on-accent)}
-/* V7b: Playful's lip keeps the focus ring and the selected ring beside it (the lip's shadow would hide them): the lip, then the ring */
-.ts-style-balloons .ts-btn--lip-under.ts-btn--focus{box-shadow:0 var(--ts-lip-m) 0 0 var(--role-lip, var(--ts-hair)),0 var(--ts-lip-m) 0 var(--ts-outline-width) var(--ts-outline),0 0 0 calc(var(--ts-focus-gap) + var(--ts-focus-width)) var(--ts-accent-ring)}
-.ts-style-balloons .ts-btn--lip-under.ts-btn--main.ts-btn--focus{box-shadow:0 var(--ts-lip-m) 0 0 var(--ts-shadow-hard),0 var(--ts-lip-m) 0 var(--ts-outline-width) var(--ts-outline),0 0 0 calc(var(--ts-focus-gap) + var(--ts-focus-width)) var(--ts-accent-ring)}
-.ts-style-balloons .ts-btn--lip-under.ts-btn--open{box-shadow:0 var(--ts-lip-m) 0 0 var(--role-lip, var(--ts-hair)),0 var(--ts-lip-m) 0 var(--ts-outline-width) var(--ts-outline),0 0 0 var(--ts-chosen-border) var(--ts-accent-ring)}
-.ts-style-balloons .ts-btn--lip-under.ts-btn--main.ts-btn--open{box-shadow:0 var(--ts-lip-m) 0 0 var(--ts-shadow-hard),0 var(--ts-lip-m) 0 var(--ts-outline-width) var(--ts-outline),inset 0 0 0 var(--ts-chosen-border) var(--ts-on-accent)}
-/* the one loud action on a picture (R1 §2.3): white filled (the accent fails on a photo's worst pixel); Playful keeps its main with its lip */
+/* the one loud action on a picture (R1 §2.3): white filled (the accent fails on a photo's worst pixel) */
 .ts-btn--main.ts-btn--over-media{background:var(--ts-on-media-fill);color:var(--ts-on-media-fill-ink);box-shadow:none}
-.ts-style-balloons .ts-btn--lip-under.ts-btn--main.ts-btn--over-media{border:var(--ts-outline-width) solid var(--ts-outline);border-radius:var(--ts-radius-l) var(--ts-radius-m) var(--ts-radius-l) var(--ts-radius-m);background:var(--ts-accent);color:var(--ts-on-accent);
-  box-shadow:0 var(--ts-lip-m) 0 0 var(--ts-shadow-hard),0 var(--ts-lip-m) 0 var(--ts-outline-width) var(--ts-outline);margin-bottom:var(--ts-lip-m)}
-.ts-style-balloons .ts-btn--lip-under.ts-btn--main.ts-btn--over-media.ts-btn--l{box-shadow:0 var(--ts-lip-l) 0 0 var(--ts-shadow-hard),0 var(--ts-lip-l) 0 var(--ts-outline-width) var(--ts-outline);margin-bottom:var(--ts-lip-l)}
-/* Playful positive: the positive fill on the outline, its hard lip under it (the lip-under form: no frame image of its own) */
-.ts-style-balloons :is(.ts-btn--positive,.ts-btn--warning,.ts-btn--destructive),.ts-style-balloons .ts-btn--lip-under:is(.ts-btn--positive,.ts-btn--warning,.ts-btn--destructive){border-image:none;border-color:var(--ts-outline);border-radius:var(--ts-radius-l) var(--ts-radius-m) var(--ts-radius-l) var(--ts-radius-m);background:var(--ts-positive);color:var(--ts-on-positive);box-shadow:0 var(--ts-lip-m) 0 0 var(--ts-shadow-hard)}
-.ts-style-balloons .ts-btn--warning,.ts-style-balloons .ts-btn--lip-under.ts-btn--warning{background:var(--ts-warning);color:var(--ts-on-warning)}
-/* V7d2: Destructive is the seventh role colour (red, white ink: --ts-role-destructive under Button colours Soft; else the danger fill) */
-.ts-style-balloons .ts-btn--destructive,.ts-style-balloons .ts-btn--lip-under.ts-btn--destructive{--role-lip:var(--ts-role-destructive-lip, var(--ts-shadow-hard));background:var(--ts-role-destructive, var(--ts-danger));color:var(--ts-role-destructive-ink, var(--ts-on-danger))}
-/* the chrome's Solid material over Playful's frames and its lip-under form (their own clear ground would leave the words on the camera) */
-.ts-style-balloons .ts-btn--chrome.ts-btn--material-solid:is(.ts-btn--tonal,.ts-btn--soft,.ts-btn--text,.ts-btn--outline){border-image:none;border:var(--ts-outline-width) solid var(--ts-outline);border-radius:var(--ts-pill-radius);background:var(--ts-action-button);color:var(--ts-ink)}
-.ts-style-balloons .ts-btn--disabled,.ts-style-balloons .ts-btn--lip-under.ts-btn--disabled{box-shadow:none;border-image:none;border-color:var(--ts-hair)}
-.ts-style-balloons .ts-btn--lip-under:is(.ts-btn--positive,.ts-btn--warning,.ts-btn--destructive):not(.ts-btn--disabled){box-shadow:0 var(--ts-lip-m) 0 0 var(--ts-shadow-hard),0 var(--ts-lip-m) 0 var(--ts-outline-width) var(--ts-outline)}
-.ts-style-balloons :is(.ts-btn--positive,.ts-btn--warning,.ts-btn--destructive):active,.ts-style-balloons :is(.ts-btn--positive,.ts-btn--warning,.ts-btn--destructive).ts-btn--pressed{box-shadow:none;translate:0 var(--ts-lip-m)}
 /* ----- round V1c: the one open / selected state of a button that opens a panel (the AR button, the gear, the guide's AI button): a lift and a
    halo outside a gap of glass (30 §3.4); Playful keeps its hard shadow under the lift. tween: IconButtonView :checked (translate) ----- */
 .ts-ibtn.ts-ibtn--open .ts-ibtn__disc,.gbtn.gbtn--open{translate:0 calc(var(--ts-space-1) * -0.5);box-shadow:0 0 0 var(--ts-focus-gap) var(--ts-dot-ring),0 0 0 calc(var(--ts-focus-gap) + var(--ts-chosen-border)) var(--ts-accent-ring),0 var(--ts-space-2) var(--ts-space-4) var(--ts-glass-over-shadow);transition:translate var(--ts-duration-fast) var(--ts-ease)}
-.ts-style-balloons .ts-ibtn.ts-ibtn--open .ts-ibtn__disc,.ts-style-balloons .gbtn.gbtn--open{box-shadow:0 0 0 var(--ts-focus-gap) var(--ts-dot-ring),0 0 0 calc(var(--ts-focus-gap) + var(--ts-chosen-border)) var(--ts-accent-ring),var(--ts-outline-width) calc(var(--ts-outline-width) * 2) 0 var(--ts-glass-over-shadow)}
+.ts-style-balloons .gbtn.gbtn--open{box-shadow:0 0 0 var(--ts-focus-gap) var(--ts-dot-ring),0 0 0 calc(var(--ts-focus-gap) + var(--ts-chosen-border)) var(--ts-accent-ring),var(--ts-outline-width) calc(var(--ts-outline-width) * 2) 0 var(--ts-glass-over-shadow)}
 .ts-motion-reduced .ts-ibtn.ts-ibtn--open .ts-ibtn__disc,.ts-motion-reduced .gbtn.gbtn--open{transition:none}
-/* ----- round V7d: Outline Generated (App › 1.2 Styles › Materials › Balloon; components/frames.js). A lip-under button's and a disc's face
-   keeps its colour (its kind, its role: Native background + radius) and its lip (the box-shadow: Unity the lip child); the generated line
-   sprite draws over them the wobbly line, the lip's line and the shine; a press swaps it for the flat one as the face sinks. unity: sprite ----- */
-.ts-frames-gen .ts-btn--lip-under:not(.ts-btn--text):not(.ts-btn--soft):not(.ts-btn--over-media){border-color:var(--ts-clear);border-radius:var(--ts-pill-radius);border-image:var(--kg-pill-up)}
-.ts-frames-gen .ts-btn--lip-under.ts-btn--s:not(.ts-btn--text):not(.ts-btn--soft):not(.ts-btn--over-media){border-image:var(--kg-pill-up-s)}
-.ts-frames-gen .ts-btn--lip-under.ts-btn--l:not(.ts-btn--text):not(.ts-btn--soft):not(.ts-btn--over-media){border-image:var(--kg-pill-up-l)}
-.ts-frames-gen .ts-btn--lip-under:not(.ts-btn--text):not(.ts-btn--soft):not(.ts-btn--over-media):is(:active,.ts-btn--pressed){border-image:var(--kg-pill)}
-/* the lip's own colour under the face (its line is the sprite's): the role's lip, else the hard shadow; S, M and L at their lips */
-.ts-frames-gen .ts-btn--lip-under:not(.ts-btn--text):not(.ts-btn--soft):not(.ts-btn--over-media):not(:active):not(.ts-btn--pressed):not(.ts-btn--disabled){box-shadow:0 var(--ts-lip-m) 0 0 var(--role-lip, var(--ts-shadow-hard))}
-.ts-frames-gen .ts-btn--lip-under.ts-btn--s:not(.ts-btn--text):not(.ts-btn--soft):not(.ts-btn--over-media):not(:active):not(.ts-btn--pressed):not(.ts-btn--disabled){box-shadow:0 var(--ts-lip-s) 0 0 var(--role-lip, var(--ts-shadow-hard))}
-.ts-frames-gen .ts-btn--lip-under.ts-btn--l:not(.ts-btn--text):not(.ts-btn--soft):not(.ts-btn--over-media):not(:active):not(.ts-btn--pressed):not(.ts-btn--disabled){box-shadow:0 var(--ts-lip-l) 0 0 var(--role-lip, var(--ts-shadow-hard))}
-.ts-frames-gen .ts-btn--lip-under.ts-btn--focus:not(.ts-btn--text):not(.ts-btn--soft):not(.ts-btn--over-media){box-shadow:0 var(--ts-lip-m) 0 0 var(--role-lip, var(--ts-shadow-hard)),0 0 0 calc(var(--ts-focus-gap) + var(--ts-focus-width)) var(--ts-accent-ring)}
-.ts-frames-gen .ts-btn--lip-under.ts-btn--open:not(.ts-btn--text):not(.ts-btn--soft):not(.ts-btn--over-media){box-shadow:0 var(--ts-lip-m) 0 0 var(--role-lip, var(--ts-shadow-hard)),0 0 0 var(--ts-chosen-border) var(--ts-accent-ring)}
-.ts-frames-gen .ts-ibtn--lip-under:not(.ts-ibtn--plain):not(.ts-ibtn--outline):not(.ts-ibtn--over-media):not(.ts-ibtn--in-field) .ts-ibtn__disc{border-color:var(--ts-clear);border-image:var(--kg-pill-up)}
-.ts-frames-gen .ts-ibtn--lip-under:not(.ts-ibtn--plain):not(.ts-ibtn--outline):not(.ts-ibtn--over-media):not(.ts-ibtn--in-field):not(.ts-ibtn--open):not(:active):not(.ts-ibtn--pressed) .ts-ibtn__disc{box-shadow:0 var(--ts-lip-m) 0 0 var(--role-lip, var(--ts-shadow-hard))}
-.ts-frames-gen .ts-ibtn--lip-under:not(.ts-ibtn--plain):not(.ts-ibtn--outline):not(.ts-ibtn--over-media):not(.ts-ibtn--in-field):is(:active,.ts-ibtn--pressed) .ts-ibtn__disc{border-image:var(--kg-pill)}
+
+/* ----- Playful: every button and disc wears the hand generator (components/frames.js); states are hand rings or faces. unity: TsRoughFrame ----- */
+.ts-style-balloons .ts-btn.ts-btn{border:var(--ts-outline-width) solid var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--hand-up);color:var(--ts-ink);
+  --hand:pill;--hand-face:var(--ts-tonal);--hand-lip:var(--ts-outline-width);--hand-lip-x:var(--ts-outline-width);--hand-lip-col:var(--ts-shadow-hard);--hand-w:btn2;
+  transition:translate var(--ts-duration-fast) var(--ts-ease-emphasis)}
+.ts-style-balloons .ts-btn.ts-btn--main{--hand-face:var(--ts-accent);--hand-w:btn;color:var(--ts-on-accent)}
+.ts-style-balloons:is(.ts-buttons-soft,.ts-buttons-bold) .ts-btn.ts-btn--role,.ts-style-balloons :is(.ts-buttons-soft,.ts-buttons-bold) .ts-btn.ts-btn--role{--hand-face:var(--role);--hand-lip-col:var(--role-lip);color:var(--role-ink)}
+.ts-style-balloons .ts-btn.ts-btn--outline{--hand-face:var(--ts-clear);--hand-lip:0}
+.ts-style-balloons .ts-btn.ts-btn--positive{--hand-face:var(--ts-positive);color:var(--ts-on-positive)}
+.ts-style-balloons .ts-btn.ts-btn--warning{--hand-face:var(--ts-warning);color:var(--ts-on-warning)}
+.ts-style-balloons .ts-btn.ts-btn--destructive{--hand-face:var(--ts-role-destructive, var(--ts-danger));--hand-lip-col:var(--ts-role-destructive-lip, var(--ts-shadow-hard));color:var(--ts-role-destructive-ink, var(--ts-on-danger))}
+.ts-style-balloons .ts-btn.ts-btn--chrome.ts-btn--material-solid:not(.ts-btn--main):not(.ts-btn--positive):not(.ts-btn--warning):not(.ts-btn--destructive):not(.ts-btn--role){--hand-face:var(--ts-action-button)}
+.ts-style-balloons .ts-btn.ts-btn--chrome.ts-mat-glass:not(.ts-btn--main):not(.ts-btn--positive):not(.ts-btn--warning):not(.ts-btn--destructive):not(.ts-btn--role){--hand-face:var(--ts-app-glass)}
+.ts-style-balloons .ts-btn.ts-btn--over-media{--hand-face:var(--ts-glass-over);--hand-ink:var(--ts-glass-over-edge);--hand-lip-col:var(--ts-glass-over-shadow);color:var(--ts-glass-over-ink)}
+.ts-style-balloons .ts-btn.ts-btn--main.ts-btn--over-media{--hand-face:var(--ts-accent);--hand-ink:var(--ts-outline);--hand-lip-col:var(--ts-shadow-hard);color:var(--ts-on-accent)}
+.ts-style-balloons .ts-btn.ts-btn--positive.ts-btn--over-media{--hand-face:var(--ts-positive);--hand-ink:var(--ts-outline);--hand-lip-col:var(--ts-shadow-hard);color:var(--ts-on-positive)}
+.ts-style-balloons .ts-btn.ts-btn--warning.ts-btn--over-media{--hand-face:var(--ts-warning);--hand-ink:var(--ts-outline);--hand-lip-col:var(--ts-shadow-hard);color:var(--ts-on-warning)}
+.ts-style-balloons .ts-btn.ts-btn--destructive.ts-btn--over-media{--hand-face:var(--ts-danger);--hand-ink:var(--ts-outline);--hand-lip-col:var(--ts-shadow-hard);color:var(--ts-on-danger)}
+.ts-style-balloons .ts-btn.ts-btn--text,.ts-style-balloons .ts-btn.ts-btn--soft{--hand:none;border-width:0;border-image:none}
+.ts-style-balloons .ts-btn.ts-btn--text{color:var(--ts-accent-text)}.ts-style-balloons .ts-btn.ts-btn--soft{color:var(--ts-ink-2)}
+.ts-style-balloons .ts-btn.ts-btn--lip-under{--hand-lip:var(--ts-lip-m);--hand-lip-x:0}
+.ts-style-balloons .ts-btn.ts-btn--lip-under.ts-btn--s{--hand-lip:var(--ts-lip-s)}.ts-style-balloons .ts-btn.ts-btn--lip-under.ts-btn--l{--hand-lip:var(--ts-lip-l)}
+.ts-style-balloons .ts-btn.ts-btn--lip-none,.ts-style-balloons .ts-btn.ts-btn--disabled,.ts-style-balloons .ts-btn.ts-btn:disabled{--hand-lip:0}
+.ts-style-balloons .ts-btn.ts-btn--s{--hand-lw:.8}.ts-style-balloons .ts-btn.ts-btn--l{--hand-lw:1.1}
+.ts-style-balloons .ts-btn.ts-btn:is(:active,.ts-btn--pressed):not(:disabled){border-image:var(--hand-down);translate:var(--hand-lip-x, 0) var(--hand-lip, 0)}
+.ts-style-balloons .ts-btn.ts-btn:is(.ts-btn--focus,.ts-hand-focus,.ts-btn--open){--hand-ring:var(--ts-accent-ring);box-shadow:none}
+.ts-motion-reduced.ts-style-balloons .ts-btn,.ts-motion-reduced .ts-style-balloons .ts-btn{transition:none}
+.ts-style-balloons .ts-ibtn .ts-ibtn__disc.ts-ibtn__disc{border:var(--ts-outline-width) solid var(--ts-clear);background:var(--ts-clear);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-image:var(--hand-up);
+  --hand:circle;--hand-face:var(--ts-app-glass);--hand-lip:var(--ts-outline-width);--hand-lip-x:var(--ts-outline-width);--hand-lip-col:var(--ts-shadow-hard);
+  transition:translate var(--ts-duration-release) var(--ts-ease-emphasis)}
+.ts-style-balloons .ts-ibtn--content .ts-ibtn__disc.ts-ibtn__disc{--hand-face:var(--ts-tonal)}
+.ts-style-balloons .ts-ibtn--material-solid .ts-ibtn__disc.ts-ibtn__disc{--hand-face:var(--ts-action-button)}
+.ts-style-balloons .ts-ibtn--main .ts-ibtn__disc.ts-ibtn__disc{--hand-face:var(--ts-accent)}
+.ts-style-balloons .ts-ibtn--positive .ts-ibtn__disc.ts-ibtn__disc{--hand-face:var(--ts-positive)}
+.ts-style-balloons .ts-ibtn--warning .ts-ibtn__disc.ts-ibtn__disc{--hand-face:var(--ts-warning)}
+.ts-style-balloons .ts-ibtn--destructive .ts-ibtn__disc.ts-ibtn__disc{--hand-face:var(--ts-danger)}
+.ts-style-balloons:is(.ts-buttons-soft,.ts-buttons-bold) .ts-ibtn--role .ts-ibtn__disc.ts-ibtn__disc,.ts-style-balloons :is(.ts-buttons-soft,.ts-buttons-bold) .ts-ibtn--role .ts-ibtn__disc.ts-ibtn__disc{--hand-face:var(--role);--hand-lip-col:var(--role-lip)}
+.ts-style-balloons .ts-ibtn--over-media .ts-ibtn__disc.ts-ibtn__disc{--hand-face:var(--ts-glass-over);--hand-ink:var(--ts-glass-over-edge);--hand-lip-col:var(--ts-glass-over-shadow)}
+.ts-style-balloons .ts-ibtn--main.ts-ibtn--over-media .ts-ibtn__disc.ts-ibtn__disc{--hand-face:var(--ts-accent);--hand-ink:var(--ts-outline);color:var(--ts-on-accent)}
+.ts-style-balloons .ts-ibtn--positive.ts-ibtn--over-media .ts-ibtn__disc.ts-ibtn__disc{--hand-face:var(--ts-positive);--hand-ink:var(--ts-outline);color:var(--ts-on-positive)}
+.ts-style-balloons .ts-ibtn--warning.ts-ibtn--over-media .ts-ibtn__disc.ts-ibtn__disc{--hand-face:var(--ts-warning);--hand-ink:var(--ts-outline);color:var(--ts-on-warning)}
+.ts-style-balloons .ts-ibtn--destructive.ts-ibtn--over-media .ts-ibtn__disc.ts-ibtn__disc{--hand-face:var(--ts-danger);--hand-ink:var(--ts-outline);color:var(--ts-on-danger)}
+.ts-style-balloons .ts-ibtn--outline .ts-ibtn__disc.ts-ibtn__disc{--hand-face:var(--ts-clear);--hand-lip:0}
+.ts-style-balloons :is(.ts-ibtn--plain,.ts-ibtn--in-field) .ts-ibtn__disc.ts-ibtn__disc{--hand:none;border-image:none;border-color:var(--ts-clear)}
+.ts-style-balloons .ts-ibtn--in-field:is(.ts-ibtn--pressed,.ts-ibtn--selected,.ts-ibtn--open,.ts-hand-focus) .ts-ibtn__disc.ts-ibtn__disc{--hand:circle;--hand-face:var(--ts-clear);--hand-lip:0;border-image:var(--hand-up)}
+.ts-style-balloons .ts-ibtn--lip-under .ts-ibtn__disc.ts-ibtn__disc{--hand-lip:var(--ts-lip-m);--hand-lip-x:0}
+.ts-style-balloons .ts-ibtn--lip-none .ts-ibtn__disc.ts-ibtn__disc,.ts-style-balloons .ts-ibtn:disabled .ts-ibtn__disc.ts-ibtn__disc{--hand-lip:0}
+.ts-style-balloons .ts-ibtn--s .ts-ibtn__disc.ts-ibtn__disc{--hand-lw:.85}
+.ts-style-balloons .ts-ibtn:is(:active,.ts-ibtn--pressed):not(.ts-ibtn--in-field) .ts-ibtn__disc.ts-ibtn__disc{scale:1;border-image:var(--hand-down);translate:var(--hand-lip-x, 0) var(--hand-lip, 0);transition-duration:var(--ts-duration-press)}
+.ts-style-balloons .ts-ibtn:is(.ts-ibtn--focus,.ts-hand-focus,.ts-ibtn--open) .ts-ibtn__disc.ts-ibtn__disc,.ts-style-balloons .ts-ibtn:is(.ts-ibtn--main,.ts-ibtn--positive,.ts-ibtn--warning,.ts-ibtn--destructive).ts-ibtn--selected .ts-ibtn__disc.ts-ibtn__disc{--hand-ring:var(--ts-accent-ring)}
+.ts-style-balloons .ts-ibtn--selected:not(.ts-ibtn--main):not(.ts-ibtn--positive):not(.ts-ibtn--warning):not(.ts-ibtn--destructive) .ts-ibtn__disc.ts-ibtn__disc{--hand-face:var(--ts-ink);color:var(--ts-sheet-open)}
+.ts-style-balloons .ts-ibtn.ts-ibtn--open .ts-ibtn__disc.ts-ibtn__disc{translate:0 calc(var(--ts-space-1) * -0.5)}
+.ts-motion-reduced.ts-style-balloons .ts-ibtn__disc,.ts-motion-reduced .ts-style-balloons .ts-ibtn__disc{transition:none}

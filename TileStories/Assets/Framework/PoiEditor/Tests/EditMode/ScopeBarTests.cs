@@ -22,7 +22,7 @@ namespace TileStories.Editor.Tests
     //   - "(!) n empty" opens the list; a line puts the bar on those options and opens the row.
     //   - While the app runs: a bar pick previews in it; an app pick moves the bar, or (Only previews) the bar holds, with Back to the bar.
     //   - Text size and Reduce motion only preview: no document changes.
-    //   - Groups wrap whole at 880 and 620 pt, and nothing leaves the window.
+    //   - Groups wrap whole at 880 and 620 pt, and nothing leaves the window. Its two preferences are clicked in 0.10's fold.
     [Category("PoiEditor")]
     public class ScopeBarTests
     {
@@ -93,6 +93,12 @@ namespace TileStories.Editor.Tests
             yield return Repaint();
         }
 
+        private IEnumerator OpenThePreferences()
+        {
+            EditorTopLine.SetOpen(EditorTopLine.PrefsPart, true);
+            yield return Repaint();
+        }
+
         private IEnumerator Repaint()
         {
             yield return _window.WaitForRepaint();
@@ -136,9 +142,10 @@ namespace TileStories.Editor.Tests
 
             var defaults = new[] { "style|premium", "mode|light", "language|" + WallLanguageRule.Codes(_window.Config.langs)[0], "audience|expert", "depth|normal" };
             CollectionAssert.AreEquivalent(defaults, _bar.Where(b => b.Value.On && !b.Key.StartsWith("text|") && !b.Key.StartsWith("motion|")
-                && !b.Key.StartsWith("settings|") && !b.Key.StartsWith("fill|")).Select(b => b.Key), "the bar opens on the visitor's defaults");
+                && !b.Key.StartsWith("settings|") && !b.Key.StartsWith("fill|") && b.Key != "edit-as" && !b.Key.StartsWith("level|")).Select(b => b.Key), "the bar opens on the visitor's defaults");
             CollectionAssert.AreEquivalent(defaults, _bar.Where(b => b.Value.IsDefault).Select(b => b.Key), "each default carries the dot");
             Assert.IsTrue(defaults.All(d => _bar[d].Tip == ScopeBar.DefaultTip), "and says so");
+            yield return OpenThePreferences();
             foreach (string row in new[] { "style", "mode", "language", "audience", "depth", "text-size", "reduce-motion", "a-pick-in-the-phone-s-settings", "filling-an-empty-field" })
             {
                 var index = ScopeBar.Row(row);
@@ -233,6 +240,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator FillingAnEmptyField_OnlyThisOptionLeavesTheOthersEmpty_AndTheCountRises_ForEveryoneFillsOnlyEmptyCells()
         {
             yield return Open(TestWall.Load());
+            yield return OpenThePreferences();
             var rows = Node("1.2.1").RowsOf("ap:look").Where(r => r.HasCell && DesignRows.KnobOf(r) != null).ToList();
             var (first, second) = (rows[0], rows[1]);
             var (knobA, knobB) = (DesignRows.KnobOf(first), DesignRows.KnobOf(second));
@@ -360,7 +368,7 @@ namespace TileStories.Editor.Tests
             ScopeBar.Previews = () => true;
             var service = AppProfileHost.Service;
             yield return Open(TestWall.Load());
-            yield return Repaint();
+            yield return OpenThePreferences();
             var start = PartHost.Scope;
 
             // - a bar pick previews in the app, as the bar's
@@ -443,8 +451,8 @@ namespace TileStories.Editor.Tests
             {
                 yield return _window.Resize(width);
                 yield return Repaint();
-                var groups = _bar.Keys.Where(k => k.Contains("|") && !k.StartsWith("label|")).GroupBy(k => k.Substring(0, k.IndexOf('|'))).ToList();
-                Assert.AreEqual(9, groups.Count, "the five dimensions, the two previews, the two preferences");
+                var groups = _bar.Keys.Where(k => k.Contains("|") && !k.StartsWith("label|") && !k.StartsWith("level|")).GroupBy(k => k.Substring(0, k.IndexOf('|'))).ToList();
+                Assert.AreEqual(7, groups.Count, "the five dimensions and the two previews (the two preferences are 0.10's)");
                 foreach (var group in groups)
                 {
                     var rects = group.Select(k => _window.RectOf(Key(k))).ToList();

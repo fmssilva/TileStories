@@ -65,6 +65,7 @@ namespace TileStories.Editor
         public sealed class Part
         {
             public string Id, Name, Status, Flag, Block;
+            public bool Inline;
         }
 
         // One option of a closed choice: its stored key and the name the author reads
@@ -193,7 +194,8 @@ namespace TileStories.Editor
                 }
             }
             foreach (var p in Items(o, "parts"))
-                node.Parts.Add(new Part { Id = Str(p, "id"), Name = Str(p, "name"), Status = Str(p, "status"), Flag = Str(p, "flag"), Block = Str(p, "block") });
+                node.Parts.Add(new Part { Id = Str(p, "id"), Name = Str(p, "name"), Status = Str(p, "status"), Flag = Str(p, "flag"), Block = Str(p, "block"),
+                    Inline = p.Get("inline") is JsonBool inline && inline.Value });
             node.Rows.AddRange(Items(o, "rows").Select(r => ReadRow(r, "")));
             node.Nodes.AddRange(Items(o, "nodes").Select(ReadNode));
             return node;

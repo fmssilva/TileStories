@@ -9,8 +9,9 @@ using TileStories.Wall;
 namespace TileStories.Editor
 {
     // The one renderer of the POI Editor's tabs (EDITOR_INDEX 5.8 "How Unity draws the index"; `_6.1_Editor_Index/README.md` step 4):
-    // the tab bar is the index's eight tabs (0 Editor tools is the chrome above it), and a tab is drawn as its outline -- its first line,
-    // then each node's number, name, scope chip (App, Wall or Editor), sub and count, then the node's parts in the index's order. A part with a drawer ([EditorPart(id)])
+    // the tab bar is the index's eight tabs (0 Editor tools is the chrome above it), and a tab is drawn as its outline -- Open to level, its first line,
+    // then each node as one fold line (number, name, count, scope chip, sub; closed by default: OutlineFolds), opening on its parts in the index's
+    // order. A node's lone part, an `inline` part or a part named as its node is the node's own body (no foldout repeating the title). A part with a drawer ([EditorPart(id)])
     // is drawn by it (a domain's static drawer through its EditorPartContext, a legacy window method directly), collapsed as it always
     // was; a LAB part is skipped; a part drawn inside another drawer says where; a part nobody
     // has built yet is one dimmed line with its status and block, and a node with nothing built is one dimmed line in all. A part with
@@ -53,7 +54,7 @@ namespace TileStories.Editor
         private ScopeOptions StartScope() => ScopeBarRule.Defaults(HostOfParts.Dimensions, Documents.Record(TileStories.AppShell.AppShellRegistrations.Design),
             Documents.Record(TileStories.AppShell.AppShellRegistrations.Profiles), AppProfile.Device?.Mode);
 
-        // Draw a part from its rows in the index, in its framed foldout
+        // Draw a part from its rows in the index, in its framed foldout (an inline part: its rows alone)
         private void DrawIndexPart(EditorIndex.Node node, EditorIndex.Part part)
         {
             if (!_indexContexts.TryGetValue(part.Id, out var context)) _indexContexts[part.Id] = context = new EditorPartContext(part.Id, HostOfParts);
@@ -85,18 +86,19 @@ namespace TileStories.Editor
 
         private const float ScopeChipGap = 6f;
 
-        // The node's scope as a chip right after the title line just drawn: App, Wall or Editor; its tooltip is the legend's sentence
-        private static void DrawScopeChip(EditorIndex.Node node, GUIStyle titleStyle, string title)
+        // The node's scope as a chip right after the title on `line` (the last rect, indented, when none): App, Wall or Editor; its
+        // tooltip is the legend's sentence. Returns where the chip ends
+        private static float DrawScopeChip(EditorIndex.Node node, GUIStyle titleStyle, string title, Rect? on = null)
         {
+            Rect line = on ?? EditorGUI.IndentedRect(GUILayoutUtility.GetLastRect());
+            float x = line.x + titleStyle.CalcSize(new GUIContent(title)).x + ScopeChipGap;
             string words = EditorIndex.ScopeName(node.Scope);
-            if (words == "") return;
+            if (words == "") return x;
             EditorIndex.Shared.ScopeHelp.TryGetValue(node.Scope, out string help);
             var content = new GUIContent(words, help ?? "");
-            // - the label draws at the indented rect: the chip starts where the title's text ends
-            Rect line = EditorGUI.IndentedRect(GUILayoutUtility.GetLastRect());
             Vector2 size = ScopeChipStyle.CalcSize(content);
-            float x = line.x + titleStyle.CalcSize(new GUIContent(title)).x + ScopeChipGap;
             GUI.Label(new Rect(x, line.y + (line.height - size.y) / 2f, size.x, size.y), content, ScopeChipStyle);
+            return x + size.x;
         }
 
         // A node nobody has built yet: one dimmed line, then its chip
@@ -245,14 +247,35 @@ namespace TileStories.Editor
             DrawConfigMutationScope(() => DrawTabContentContainer(() => DrawTabOutline(tab), TabColorOf(tab.Id)), refreshRigOnChange: movesMarkers);
         }
 
-        // A tab's outline: its first line, then its nodes
+        // A tab's outline: Open to level, its first line, then its nodes
         private void DrawTabOutline(EditorIndex.Tab tab)
         {
+            DrawOpenToLevel(tab);
             if (!string.IsNullOrEmpty(tab.Line)) EditorGUILayout.LabelField(tab.Line, OutlineLineStyle);
-            foreach (var node in tab.Nodes) DrawNodeOutline(node);
+            foreach (var node in tab.Nodes) DrawNodeOutline(node, tab.Nodes, true);
         }
 
-        private void DrawNodeOutline(EditorIndex.Node node)
+        private const string LevelRowId = "tools.editor-navigation.open-to-level-find.level";
+
+        private void DrawOpenToLevel(EditorIndex.Tab tab)
+        {
+            var row = EditorIndex.AllRows(EditorIndex.Shared.Find("tools.editor-navigation").Node?.Rows ?? new List<EditorIndex.Row>())
+                .FirstOrDefault(r => r.Id == LevelRowId);
+            if (row == null || row.Options.Count == 0) return;
+            string now = OutlineFolds.Level.ToString();
+            var flow = new ScopeBar.Flow();
+            flow.Begin();
+            string picked = flow.Group(row.Name, row.Help, row.Options.Select(o => new ScopeBar.Seg("level|" + o.Key, o.Name, o.Key == now, false)).ToList());
+            flow.End();
+            if (picked == null || !int.TryParse(picked.Substring(6), out int level)) return;
+            OutlineFolds.OpenToLevel(tab, level);
+            Repaint();
+        }
+
+        private static GUIStyle _nodeFoldStyle;
+        private static GUIStyle NodeFoldStyle => _nodeFoldStyle ??= new GUIStyle(EditorStyles.foldout) { fontStyle = FontStyle.Bold };
+
+        private void DrawNodeOutline(EditorIndex.Node node, IList<EditorIndex.Node> siblings, bool top)
         {
             // - a node nobody has built yet is one dimmed line: the outline stays short and the built parts stand out
             if (!IsBuilt(node))
@@ -267,16 +290,60 @@ namespace TileStories.Editor
             string title = node.Number + "  " + node.Name + (count.HasValue ? "  (" + count + " " + (count == 1 ? node.CountOne : node.CountMany) + ")" : "");
             EditorGUILayout.Space(OutlinePartGap);
             OutlineTitleProbe?.Invoke(title, EditorIndex.ScopeName(node.Scope));
-            EditorGUILayout.LabelField(title, OutlineNodeStyle);
-            DrawScopeChip(node, OutlineNodeStyle, title);
-            if (!string.IsNullOrEmpty(node.Sub)) EditorGUILayout.LabelField(node.Sub, OutlineSubStyle);
+            bool open = OutlineFolds.IsNodeOpen(node.Id);
+            bool now = DrawNodeFold(node, title, open);
+            if (now != open)
+            {
+                OutlineFolds.SetNodeOpen(node.Id, now);
+                if (now && top && OutlineFolds.OneOpen)
+                    foreach (var other in siblings)
+                        if (other != node) OutlineFolds.SetNodeOpen(other.Id, false);
+            }
+            if (!now) return;
+            DrawNodeBody(node);
+        }
 
+        private bool DrawNodeFold(EditorIndex.Node node, string title, bool open)
+        {
+            Rect line = EditorGUILayout.GetControlRect(false, EditorGUIUtility.singleLineHeight + 2f);
+            Rect indented = EditorGUI.IndentedRect(line);
+            float titleWidth = NodeFoldStyle.CalcSize(new GUIContent(title)).x;
+            Rect foldRect = new Rect(line.x, line.y, indented.x - line.x + titleWidth, line.height);
+            bool now = EditorGUI.Foldout(foldRect, open, title, true, NodeFoldStyle);
+            if (Event.current.type == EventType.Repaint) TableCellRectProbe?.Invoke(OutlineFolds.ProbePrefix + node.Number, 0, foldRect);
+            float x = DrawScopeChip(node, NodeFoldStyle, title, indented);
+            if (!string.IsNullOrEmpty(node.Sub) && x < line.xMax)
+                GUI.Label(new Rect(x + ScopeChipGap, line.y, line.xMax - x - ScopeChipGap, line.height), new GUIContent(node.Sub, node.Sub), NodeSubStyle);
+            return now;
+        }
+
+        private static GUIStyle _nodeSubStyle;
+        private static GUIStyle NodeSubStyle => _nodeSubStyle ??= new GUIStyle(EditorStyles.miniLabel) { clipping = TextClipping.Clip, alignment = TextAnchor.MiddleLeft };
+
+        private void DrawNodeBody(EditorIndex.Node node)
+        {
+            int depth = EditorPartContext.DrawDepth;
+            string inline = EditorPartContext.InlinePart;
+            EditorPartContext.DrawDepth = OutlineFolds.PartDepth;
+            try { DrawNodeParts(node); }
+            finally
+            {
+                EditorPartContext.DrawDepth = depth;
+                EditorPartContext.InlinePart = inline;
+            }
+            using (new EditorGUI.IndentLevelScope())
+                foreach (var sub in node.Nodes) DrawNodeOutline(sub, node.Nodes, false);
+        }
+
+        private void DrawNodeParts(EditorIndex.Node node)
+        {
             // - a list Unity draws today: its drawer draws every item with its sections (the sub-nodes)
             if (!string.IsNullOrEmpty(node.ListItems) && DrawPart(node.ListItems)) return;
 
-            foreach (var part in node.Parts)
+            var parts = node.Parts.Where(p => p.Flag != EditorIndex.FlagLab).ToList();
+            foreach (var part in parts)
             {
-                if (part.Flag == EditorIndex.FlagLab) continue;
+                EditorPartContext.InlinePart = part.Inline || parts.Count == 1 || part.Name == node.Name ? part.Id : null;
                 if (DrawPart(part.Id))
                 {
                     EditorGUILayout.Space(OutlinePartGap);
@@ -293,7 +360,6 @@ namespace TileStories.Editor
                     DrawPlannedLine(part.Name + "  --  " + (part.Status == EditorIndex.StatusUnityOnly ? "in Unity" : "planned")
                         + (string.IsNullOrEmpty(node.BlockOf(part)) ? "" : ", " + node.BlockOf(part)));
             }
-            foreach (var sub in node.Nodes) DrawNodeOutline(sub);
         }
 
         // Whether a node or one of its sub-nodes has something Unity draws (EditorShownRule: at least one unit drawn)

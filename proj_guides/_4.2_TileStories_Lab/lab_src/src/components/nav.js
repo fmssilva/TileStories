@@ -55,3 +55,14 @@ componentDef("pointer",{name:"Pointer",family:"nav",cls:"ts-pointer",home:{node:
   kit:function(){var P=function(p,n){return kitState(compHtml("pointer",Object.assign({colour:"var(--ts-family-stories)",name:L(KIT_NAV.place),angle:180},p)),n)};
     return kitRow("Chip, dot, arrow",'<div class="ts-kit__pic" style="background-image:url('+mediaSrc("media:paco_gallery_1")+')">'+P({},L(KIT_NAV.chip))+P({look:"dot"},L(KIT_NAV.dot))+P({look:"arrow"},L(KIT_NAV.arrow))+'</div>')+
       kitRow("The target, with its distance; how far to turn",'<div class="ts-kit__pic" style="background-image:url('+mediaSrc("media:paco_gallery_1")+')">'+P({target:true,far:L(KIT_NAV.far),side:"r",angle:0},L(KIT_NAV.target))+P({deg:"40°",side:"l"},L(KIT_NAV.turn))+'</div>')}});
+var KIT_SUB={guide:T("Guide","Guia"),about:T("About","Sobre"),media:T("Media","Média"),save:T("Save","Guardar"),then:T("Then & now","Antes e agora"),gallery:T("Gallery","Galeria"),m3d:T("3D","3D"),pano:T("360","360")};
+componentDef("subRow",{name:"Sub-row",family:"nav",cls:"ts-subrow",unity:"SubRowView (new): a row of buttons whose open one shows its second row under it, the short and long lines drawn by TsRoughFrame",
+  options:[{key:"lines",label:"Lines",values:["both","long"],labels:["Short + long","Long only"],def:"both",help:"How the open button joins its second row (V2b2 B): a short line under the open button and a long line across the row (the default), or the long line alone. The open button and its row are raised above the rest; the other buttons stay tappable."}],
+  props:[["items","the row's buttons: {label, icon, role}"],["open","the index of the open button"],["subs","the second row's buttons"]],
+  html:function(p){var o=p.open==null?-1:p.open;
+    return'<div class="'+compCls("subRow",[o>=0?"open":""],p)+'"'+(p.attrs||"")+'><div class="ts-subrow__main">'+(p.items||[]).map(function(it,i){
+        return'<span class="ts-subrow__cell'+(i===o?" ts-subrow__cell--open":"")+'">'+compHtml("button",{label:it.label,icon:it.icon,kind:"tonal",size:"s",hook:it.role?"ts-btn--role ts-btn--role-"+it.role:"",state:i===o?"open":""})+(i===o?'<i class="ts-subrow__tab"></i>':"")+'</span>'}).join("")+'</div>'+
+      (o>=0?'<div class="ts-subrow__row"><i class="ts-subrow__rule"></i><div class="ts-subrow__subs">'+(p.subs||[]).map(function(s){return compHtml("button",{label:s.label,icon:s.icon,kind:"tonal",size:"s"})}).join("")+'</div></div>':"")+'</div>'},
+  kit:function(){var it=[{label:L(KIT_SUB.guide),icon:"spark",role:"guide"},{label:L(KIT_SUB.about),icon:"info",role:"story"},{label:L(KIT_SUB.media),icon:"image",role:"media"},{label:L(KIT_SUB.save),icon:"heart",role:"save"}],
+      sb=[{label:L(KIT_SUB.then)},{label:L(KIT_SUB.gallery)},{label:L(KIT_SUB.m3d)},{label:L(KIT_SUB.pano)}];
+    return kitRow("Media open: its second row (V2b2 B)",compHtml("subRow",{items:it,open:2,subs:sb}),"col")+kitRow("Closed",compHtml("subRow",{items:it}),"col")}});

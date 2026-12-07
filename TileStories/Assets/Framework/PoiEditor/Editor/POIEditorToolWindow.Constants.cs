@@ -160,7 +160,7 @@ namespace TileStories.Editor
         // ASCII only (20-code-quality.md 2.1); a test asserts that and that every sub-section is covered.
         private static readonly string OrientationSceneTestGuide =
             "SETUP\n" +
-            "- Scene-Mode Preview ON (above), then top bar 'Load & Populate Rig'.\n" +
+            "- Scene-Mode Preview ON (above), then DEV (the top line) > 'Load & Populate Rig'.\n" +
             "- Scene view: RMB + mouse = look, RMB + WASD = fly, Alt + LMB = orbit.\n" +
             "- Changes show live. Nothing is saved until 'Save All to JSON'.\n\n" +
             "VERTICAL ALIGNMENT\n" +

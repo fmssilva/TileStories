@@ -8,14 +8,15 @@ using TileStories.Services;
 
 namespace TileStories.Editor
 {
-    // The scope bar (Editor tools > 0.2): the window's one scope, under Save / Undo / Redo and above the tabs.
+    // The scope bar (Editor tools > 0.2), "Edit as": the window's one scope, under the tools line and above the line of folds.
+    //   - A fold, open by default and remembered (ScopeBarPrefs.EditAsOpen); folded, its header names the picks and the empty count.
     //   - Five groups, fixed and in the cells' order: Style, Mode, Language, Audience, Depth. Each lists its owner's options (the
     //     theme's styles and modes, the wall's languages, the record's audiences and depths); a pick writes the window's scope
     //     (IEditorPartHost.Scope), which every cell row shows and edits. A dot marks the option a new visitor starts on.
     //   - "(!) n empty": every empty cell of the declared fields that are set (ProfileValues.EmptyAll over FieldSources); its list
     //     names each by its row and options, and a line puts the bar on those options and opens the row.
     //   - Preview only, set apart: Text size and Reduce motion. Never an edit target: no value is written per text size or motion.
-    //   - The Editor's two preferences (ScopeBarPrefs): A pick in the phone's Settings, Filling an empty field.
+    //   - The Editor's two preferences (ScopeBarPrefs) are drawn by 0.10 Editor preferences (EditorPreferencesPart).
     //   - While the app runs (Play Mode) a pick previews in it (the visitor's profile, source "bar"); a pick made in the app moves
     //     the bar, unless "Only previews": the bar then keeps its options and a line says so, with Back to the bar.
     // The bar is Editor state, never saved; it opens on the visitor's defaults (ScopeBarRule.Defaults). The groups' names and (i)
@@ -32,10 +33,12 @@ namespace TileStories.Editor
         public const string BackToTheBar = "Back to the bar";
         public const string EmptyListLine = "Empty cells: a design cell shows its style's own value. Open one to fill it, or leave it empty on purpose.";
         public const string MotionOn = "reduced";
+        public const string EditAs = "Edit as";
+        public const string EditAsOpenLine = "the options an edit lands in, and what the phone shows";
         // The probe key of a control's rect: "scope:<group>|<option>" (TableCellRectProbe, row 0)
         public const string ProbePrefix = "scope:";
 
-        private const float GroupGap = 10f, LabelGap = 3f, SegPad = 0f, RightMargin = 12f, DotSize = 3f;
+        private const float GroupGap = 10f, LabelGap = 3f, SegPad = 0f, RightMargin = 12f, DotSize = 3f, IndentStep = 15f;
 
         // One group: its index row, its dimension and the profile field a pick previews as
         private static readonly (string Row, ScopeDimension Dim, string Field)[] Dims =
@@ -66,11 +69,13 @@ namespace TileStories.Editor
         private static ProfileService _heard;
         private static string _appSeen;
         private static Dictionary<string, EditorIndex.Row> _rows;
-        private static GUIStyle _label, _apart, _line;
+        private static GUIStyle _label, _apart, _line, _editAs, _editAsSub;
 
         private static GUIStyle LabelStyle => _label ??= new GUIStyle(EditorStyles.miniLabel) { alignment = TextAnchor.MiddleLeft };
         private static GUIStyle ApartStyle => _apart ??= new GUIStyle(EditorStyles.miniLabel) { alignment = TextAnchor.MiddleLeft, fontStyle = FontStyle.Italic };
         private static GUIStyle LineStyle => _line ??= new GUIStyle(EditorStyles.miniLabel) { wordWrap = true };
+        private static GUIStyle EditAsStyle => _editAs ??= new GUIStyle(EditorStyles.foldout) { fontStyle = FontStyle.Bold };
+        private static GUIStyle EditAsSubStyle => _editAsSub ??= new GUIStyle(EditorStyles.miniLabel) { alignment = TextAnchor.MiddleLeft, clipping = TextClipping.Clip };
 
         // The bar's index row by its last id part ("style", "n-empty")
         public static EditorIndex.Row Row(string key)
@@ -119,6 +124,13 @@ namespace TileStories.Editor
             var defaults = DefaultsOf(ctx);
             var at = Valid(ctx.Scope, dimensions, defaults);
             if (at.ToString() != ctx.Scope.ToString()) ctx.Scope = at;
+            var empties = Empties(ctx);
+
+            if (!DrawEditAsHead(Summary(at, empties.Count)))
+            {
+                DrawHoldLine(ctx);
+                return;
+            }
 
             var flow = new Flow();
             flow.Begin();
@@ -129,7 +141,6 @@ namespace TileStories.Editor
                 string picked = flow.Group(row?.Name ?? d.Row, row?.Help ?? "", segs);
                 if (picked != null) Pick(ctx, d.Dim, picked.Substring(d.Row.Length + 1));
             }
-            var empties = Empties(ctx);
             if (empties.Count > 0)
             {
                 var emptyRow = Row("n-empty");
@@ -166,18 +177,49 @@ namespace TileStories.Editor
                 new Seg("motion|" + MotionOn, "On", motion == MotionOn, false),
             });
             if (pickedMotion != null) PickPreview(ctx, ProfileService.Motion, pickedMotion.Substring(7));
-
-            string pickedSettings = Preference(flow, "a-pick-in-the-phone-s-settings", "settings", ScopeBarPrefs.Settings);
-            if (pickedSettings != null)
-            {
-                ScopeBarPrefs.Settings = pickedSettings;
-                // - Moves the bar again: the one profile, on the bar's options
-                if (pickedSettings == ScopeBarPrefs.SettingsMove && Holding) BackToBar(ctx);
-            }
-            string pickedFill = Preference(flow, "filling-an-empty-field", "fill", ScopeBarPrefs.Fill);
-            if (pickedFill != null) ScopeBarPrefs.Fill = pickedFill;
             flow.End();
+            DrawHoldLine(ctx);
+        }
 
+        private static bool DrawEditAsHead(string summary)
+        {
+            bool open = ScopeBarPrefs.EditAsOpen;
+            var lead = new GUIContent(EditAs, EditorIndex.Shared.Find(NodeId).Node?.Sub ?? "");
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                GUILayout.Space(4f);
+                float width = EditAsStyle.CalcSize(lead).x + 2f;
+                Rect r = GUILayoutUtility.GetRect(lead, EditAsStyle, GUILayout.Width(width), GUILayout.ExpandWidth(false));
+                bool now = EditorGUI.Foldout(r, open, lead, true, EditAsStyle);
+                if (Event.current.type == EventType.Repaint)
+                {
+                    POIEditorToolWindow.TableCellRectProbe?.Invoke(ProbePrefix + "edit-as", 0, r);
+                    DrawnProbe?.Invoke("edit-as", open ? EditAsOpenLine : summary, open, false, lead.tooltip);
+                }
+                GUILayout.Label("\u00b7 " + (open ? EditAsOpenLine : summary), EditAsSubStyle, GUILayout.Height(EditorGUIUtility.singleLineHeight), GUILayout.MinWidth(0f));
+                if (now != open) ScopeBarPrefs.EditAsOpen = now;
+                return now;
+            }
+        }
+
+        internal static string Summary(ScopeOptions at, int empties)
+        {
+            var words = Dims.Select(d => OptionName(d.Dim, at.Get(d.Dim))).Where(w => w != "").ToList();
+            string text = ShownPick(ProfileService.Text, PreviewText), motion = ShownPick(ProfileService.Motion, PreviewMotion);
+            if (!string.IsNullOrEmpty(text) && text != VisitorProfile.Phone) words.Add("Text " + text.ToUpperInvariant());
+            if (motion == MotionOn) words.Add("Reduce motion");
+            if (empties > 0) words.Add("(!) " + empties + " empty");
+            return string.Join(" \u00b7 ", words);
+        }
+
+        internal static void SettingsPicked(EditorPartContext ctx, string value)
+        {
+            ScopeBarPrefs.Settings = value;
+            if (value == ScopeBarPrefs.SettingsMove && Holding) BackToBar(ctx);
+        }
+
+        private static void DrawHoldLine(EditorPartContext ctx)
+        {
             if (Holding)
             {
                 using (new EditorGUILayout.HorizontalScope(EditorStyles.helpBox))
@@ -188,15 +230,6 @@ namespace TileStories.Editor
                     if (back) BackToBar(ctx);
                 }
             }
-        }
-
-        // One of the Editor's two preferences as a group: its options and words from its index row
-        private static string Preference(Flow flow, string rowKey, string group, string current)
-        {
-            var row = Row(rowKey);
-            if (row == null) return null;
-            string picked = flow.Group(row.Name, row.Help, row.Options.Select(o => new Seg(group + "|" + o.Key, o.Name, o.Key == current, false)).ToList());
-            return picked?.Substring(group.Length + 1);
         }
 
         // The list of empty cells: each by its row's name and its options; a click puts the bar there and opens the row
@@ -360,7 +393,7 @@ namespace TileStories.Editor
             return at;
         }
 
-        private static void Report(string key, string name, bool on, bool isDefault, string tip)
+        internal static void Report(string key, string name, bool on, bool isDefault, string tip)
         {
             if (Event.current.type != EventType.Repaint) return;
             POIEditorToolWindow.TableCellRectProbe?.Invoke(ProbePrefix + key, 0, GUILayoutUtility.GetLastRect());
@@ -368,7 +401,7 @@ namespace TileStories.Editor
         }
 
         // One option of a group
-        private readonly struct Seg
+        internal readonly struct Seg
         {
             public readonly string Key, Name;
             public readonly bool On, IsDefault;
@@ -383,7 +416,7 @@ namespace TileStories.Editor
         }
 
         // Rows of whole groups: a group that does not fit the window's width starts the next row
-        private sealed class Flow
+        internal sealed class Flow
         {
             private readonly float _width = EditorGUIUtility.currentViewWidth - RightMargin;
             private float _used;
@@ -396,7 +429,8 @@ namespace TileStories.Editor
             public void Begin()
             {
                 EditorGUILayout.BeginHorizontal();
-                _used = 0f;
+                _used = EditorGUI.indentLevel * IndentStep;
+                if (_used > 0f) GUILayout.Space(_used);
             }
 
             public void End()
@@ -488,5 +522,17 @@ namespace TileStories.Editor
         }
 
         public static bool FillsEveryone => Fill == FillEveryone;
+
+        private const string EditAsKey = "TileStories.ScopeBar.EditAs";
+
+        public static bool EditAsOpen
+        {
+            get => EditorPrefs.GetBool(EditAsKey, true);
+            set
+            {
+                if (value) EditorPrefs.DeleteKey(EditAsKey);
+                else EditorPrefs.SetBool(EditAsKey, false);
+            }
+        }
     }
 }

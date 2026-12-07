@@ -16,6 +16,7 @@
 .ts-kit__row.col{flex-direction:column;align-items:stretch}
 .ts-kit__state{display:flex;flex-direction:column;align-items:center;gap:var(--ts-space-1)}
 .ts-kit__state small{font-size:var(--ts-size-eyebrow);color:var(--ts-ink-2)}
+.ts-style-balloons .ts-kit__state{gap:var(--ts-space-3)}
 /* a picture behind a part (over-media); the picture is content, its shade the hero's (a fixed rule) */
 .ts-kit__pic{position:relative;display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--ts-space-3);padding:var(--ts-space-4);border-radius:var(--ts-radius-l);background-size:cover;background-position:center;overflow:hidden}
 /* a frame for the parts that need a screen (the sheet, the dialog, a toast's place) */

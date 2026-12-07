@@ -54,10 +54,9 @@
 .ts-navbar__icon{position:relative}
 .ts-navbar__icon .ts-badge--dot{position:absolute;top:calc(var(--ts-space-1) * -1);right:calc(var(--ts-space-2) * -1)}
 /* Playful: the bar on the paper frame; the raised disc's ink outline */
-.ts-style-balloons .ts-navbar{border-style:solid;border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-panel-up)}
-.ts-style-balloons .ts-navbar--shape-full,.ts-style-balloons .ts-navbar--fill-clear{border-image:none;border-width:var(--ts-outline-width) 0 0;border-color:var(--ts-outline);background:var(--ts-bar)}
-.ts-style-balloons .ts-navbar--fill-glass{border-image:var(--kb-panel-up);background:var(--ts-clear)}
-.ts-style-balloons .ts-navbar--ind-raised .ts-navbar__item--on .ts-navbar__icon{border:var(--ts-outline-width) solid var(--ts-outline);box-shadow:var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard)}
+.ts-style-balloons .ts-navbar{border-style:solid;border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--hand-up);--hand:box;--hand-r:var(--ts-radius-xl);--hand-face:var(--ts-panel);--hand-lip:var(--ts-lip-l);--hand-lip-col:var(--ts-shadow-hard);--hand-volume:on;--hand-face:var(--ts-navbar-glass);--hand-lip:var(--ts-lip-m);--hand-w:panel}
+.ts-style-balloons .ts-navbar--shape-full,.ts-style-balloons .ts-navbar--fill-clear{--hand-open:b;--hand-r:var(--ts-radius-l);--hand-face:var(--ts-bar);--hand-lip:0}
+.ts-style-balloons .ts-navbar--ind-raised .ts-navbar__item--on .ts-navbar__icon{border:var(--ts-outline-width) solid var(--ts-clear);background:var(--ts-clear);box-shadow:none;border-image:var(--hand-up);--hand:circle;--hand-face:var(--ts-accent);--hand-lip:var(--ts-outline-width);--hand-lip-x:var(--ts-outline-width);--hand-lip-col:var(--ts-shadow-hard)}
 
 /* ----- Pointer: a chip with the place's category dot, its name, how far, and the arrow; a dot; an arrow ----- */
 .ts-pointer{display:flex;align-items:center;gap:var(--ts-space-1);min-height:var(--ts-touch-target);min-width:var(--ts-touch-target);box-sizing:border-box;padding:0 var(--ts-space-2);border:var(--ts-line-width) solid var(--ts-app-glass-edge);border-radius:var(--ts-pill-radius);
@@ -70,19 +69,29 @@
 /* the one target (the route's next, the place picked in the search): ringed in the accent */
 .ts-pointer--target{border-color:var(--ts-accent);box-shadow:0 0 0 var(--ts-line-width) var(--ts-accent-ring)}
 /* V7d2, Playful: a tag is tinted by its place's kind (one of five role tints, ts-pointer--kind-N; the tint says the kind, so no dot that
-   reads as a status), drawn with the hand line and its lip (.ts-frames-gen), resting tilted by --ts-tilt (a loose piece). Unity: PointerView
+   reads as a status), drawn with the hand line and its lip (handShape), resting tilted by --ts-tilt (a loose piece). Unity: PointerView
    with the kind's tint class, the line sprite (Import), style.rotate */
 .ts-style-balloons .ts-pointer--kind-0{--tag:var(--ts-role-story);--tag-lip:var(--ts-role-story-lip);--tag-ink:var(--ts-role-story-ink)}
 .ts-style-balloons .ts-pointer--kind-1{--tag:var(--ts-role-save);--tag-lip:var(--ts-role-save-lip);--tag-ink:var(--ts-role-save-ink)}
 .ts-style-balloons .ts-pointer--kind-2{--tag:var(--ts-role-guide);--tag-lip:var(--ts-role-guide-lip);--tag-ink:var(--ts-role-guide-ink)}
 .ts-style-balloons .ts-pointer--kind-3{--tag:var(--ts-role-media);--tag-lip:var(--ts-role-media-lip);--tag-ink:var(--ts-role-media-ink)}
 .ts-style-balloons .ts-pointer--kind-4{--tag:var(--ts-role-play);--tag-lip:var(--ts-role-play-lip);--tag-ink:var(--ts-role-play-ink)}
-.ts-style-balloons .ts-pointer.ts-pointer{background:var(--tag, var(--ts-app-glass));color:var(--tag-ink, var(--ts-ink))}
+.ts-style-balloons .ts-pointer.ts-pointer{color:var(--tag-ink, var(--ts-ink))}
 .ts-style-balloons .ts-pointer small{color:var(--tag-ink, var(--ts-ink-2))}
 .ts-style-balloons:not(.ts-touch-catdot) .ts-pointer__dot{display:none}
 /* round V7h1 (the developer, 06 Dec): Balloon's Category dot: the category's colour on the tint, ringed in the tag's ink (seen on any tint) */
 .ts-touch-catdot .ts-pointer__dot{box-shadow:0 0 0 var(--ts-outline-width) var(--tag-ink, var(--ts-ink))}
-.ts-frames-gen .ts-pointer:not(.ts-pointer--look-dot):not(.ts-pointer--look-arrow){border:var(--ts-outline-width) solid var(--ts-clear);border-image:var(--kg-pill-up-s);box-shadow:0 var(--ts-lip-s) 0 0 var(--tag-lip, var(--ts-shadow-hard))}
+.ts-style-balloons .ts-pointer:not(.ts-pointer--look-dot):not(.ts-pointer--look-arrow){border:var(--ts-outline-width) solid var(--ts-clear);background:var(--ts-clear);box-shadow:none;border-image:var(--hand-up);--hand:pill;--hand-face:var(--tag, var(--ts-app-glass));--hand-lip:var(--ts-lip-s);--hand-lip-col:var(--tag-lip, var(--ts-shadow-hard));--hand-lw:.8}
 .ts-style-balloons .ts-pointer:nth-of-type(odd){rotate:calc(-0.7deg * var(--ts-tilt))}
 .ts-style-balloons .ts-pointer:nth-of-type(even){rotate:calc(0.6deg * var(--ts-tilt))}
-
+.ts-subrow{display:flex;flex-direction:column;gap:var(--ts-space-1);width:100%}
+.ts-subrow__main{display:flex;flex-wrap:wrap;gap:var(--ts-space-2)}
+.ts-subrow__cell{position:relative;display:inline-flex;flex-direction:column;align-items:stretch}
+.ts-subrow__cell--open{translate:0 calc(var(--ts-space-1) * -1)}
+.ts-subrow__tab{display:block;height:var(--ts-chosen-border);margin:var(--ts-space-1) var(--ts-space-2) 0;border-radius:var(--ts-radius-s);background:var(--ts-accent-ring)}
+.ts-subrow__row{display:flex;flex-direction:column;gap:var(--ts-space-2);translate:0 calc(var(--ts-space-1) * -1)}
+.ts-subrow__rule{display:block;height:var(--ts-line-width);border-radius:var(--ts-radius-s);background:var(--ts-hair)}
+.ts-subrow__subs{display:flex;flex-wrap:wrap;gap:var(--ts-space-2)}
+.ts-subrow--lines-long .ts-subrow__tab{visibility:hidden}
+.ts-style-balloons .ts-subrow__tab{height:var(--ts-space-2);background:var(--ts-clear);border-image:var(--hand-up);--hand:pill;--hand-face:var(--ts-accent);--hand-lip:0;--hand-lw:.6;--hand-shine:none}
+.ts-style-balloons .ts-subrow__rule{height:var(--ts-space-2);background:var(--ts-clear);border-image:var(--hand-up);--hand:pill;--hand-face:var(--ts-ink);--hand-ink:var(--ts-ink);--hand-lip:0;--hand-lw:.5;--hand-shine:none;--hand-breaks:0}

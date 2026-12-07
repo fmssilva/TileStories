@@ -18,10 +18,11 @@
 /* the toast's place on its screen (F17), on its own layer */
 .ts-message__place{position:absolute;left:var(--ts-space-4);right:var(--ts-space-4);bottom:var(--ts-space-4);z-index:var(--ts-layer-toast);display:flex;justify-content:center}
 .ts-message__place--top{bottom:auto;top:var(--ts-space-4)}
-.ts-style-balloons .ts-message{border-style:solid;border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-panel-b-up)}
+.ts-style-balloons .ts-message{border-style:solid;border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--hand-up);--hand:box;--hand-r:var(--ts-radius-xl);--hand-face:var(--ts-tonal);--hand-lip:var(--ts-lip-m);--hand-lip-col:var(--ts-shadow-hard);--hand-w:panel-b}
+.ts-style-balloons .ts-message.ts-message--toast{--hand:pill}
 /* round V7h0: the drawn frame paints a band inside the box (its border-image width): a toast's words and buttons keep clear of it */
 .ts-style-balloons .ts-message--toast{padding-inline:var(--ts-space-5)}
-.ts-style-balloons .ts-message--cue-ink.ts-message--cue{border-image:none;border-color:var(--ts-outline);border-radius:var(--ts-pill-radius);background:var(--ts-ink);box-shadow:var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard)}
+.ts-style-balloons .ts-message--cue-ink.ts-message--cue{--hand:pill;--hand-face:var(--ts-ink);--hand-lip:var(--ts-outline-width);--hand-lip-x:var(--ts-outline-width)}
 
 /* ----- an app-state notice (form system, round M2): solid, never glass, small corners, its status colour on its edge (Edge strip) or
    its icon's tile (Icon tile); docked by sysNotice. Unity: the ToastView's system class (ts-message--system) ----- */
@@ -37,7 +38,7 @@
 .ts-message--tone-error.ts-message--system{border-left-color:var(--ts-danger)}
 .ts-message--tone-error.ts-message--system .ts-message__icon{color:var(--ts-danger)}
 .ts-message--notice-tile.ts-message--tone-error .ts-message__icon,.ts-message--notice-disc.ts-message--tone-error .ts-message__icon{background:var(--ts-danger);color:var(--ts-on-danger)}
-.ts-style-balloons .ts-message--tone-error.ts-message--system{border-left-color:var(--ts-danger)}
+.ts-style-balloons .ts-message--tone-error.ts-message--system{--hand-ink:var(--ts-danger)}
 .ts-message--tone-ok.ts-message--system .ts-message__icon{color:var(--ts-system-ok)}
 .ts-message--system.ts-message--compact{min-height:var(--ts-touch-target);padding-top:0;padding-bottom:0;font-size:var(--ts-size-caption);cursor:default;appearance:none}
 button.ts-message--system{cursor:pointer}
@@ -48,16 +49,15 @@ button.ts-message--system{cursor:pointer}
 .ts-message--notice-tile.ts-message--tone-ok .ts-message__icon{background:var(--ts-system-ok);color:var(--ts-system-bg)}
 /* round L1b (the three families): a system notice is the app speaking, never the story: the same solid inverse plate in every style
    (dark in light mode, light in dark mode), straight, sans, no outline or hard shadow, never drawn, never glass */
-.ts-style-balloons .ts-message--system{border-image:none;border-style:solid;border-width:0;border-left:var(--ts-system-edge) solid var(--ts-system-info);background:var(--ts-system-bg);
+.ts-style-balloons .ts-message.ts-message--system{border:var(--ts-outline-width) solid var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--hand-up);--hand:box;--hand-r:var(--ts-radius-m);--hand-face:var(--ts-system-bg);--hand-ink:var(--ts-system-info);--hand-lip:var(--ts-lip-s);--hand-lip-col:var(--ts-shadow-hard);--hand-shine:none;--hand-breaks:0}
   box-shadow:0 var(--ts-space-1) var(--ts-space-3) var(--ts-elevation-2)   /* unity: sprite (the drop shadow) */}
-.ts-style-balloons .ts-message--tone-warn.ts-message--system{border-left-color:var(--ts-system-warn)}
-.ts-style-balloons .ts-message--tone-ok.ts-message--system{border-left-color:var(--ts-system-ok)}
+.ts-style-balloons .ts-message--tone-warn.ts-message--system{--hand-ink:var(--ts-system-warn)}
+.ts-style-balloons .ts-message--tone-ok.ts-message--system{--hand-ink:var(--ts-system-ok)}
 /* Status disc (the default, round L1b): no edge; the status icon in a round disc of its tone, the plate's colour inside it */
 .ts-message--system.ts-message--notice-disc,.ts-style-balloons .ts-message--system.ts-message--notice-disc{border-left-width:0;border-radius:var(--ts-radius-m);padding-left:var(--ts-space-2)}
 .ts-message--notice-disc.ts-message--system .ts-message__icon{width:var(--ts-chrome-disc);height:var(--ts-chrome-disc);border-radius:var(--ts-radius-round);background:var(--ts-system-info);color:var(--ts-system-bg)}
 .ts-message--notice-disc.ts-message--tone-warn .ts-message__icon{background:var(--ts-system-warn)}
 .ts-message--notice-disc.ts-message--tone-ok .ts-message__icon{background:var(--ts-system-ok)}
-.ts-style-balloons .ts-message--notice-tile.ts-message--system{border-left-width:var(--ts-outline-width);border-left-color:var(--ts-outline)}
 /* the docks: under the search, over the bar; a notice keeps its own width, a banner the dock's */
 .ts-sysdock{position:absolute;left:var(--ts-space-4);right:var(--ts-space-4);z-index:var(--ts-layer-toast);display:flex;flex-direction:column;align-items:flex-start;gap:var(--ts-space-2);pointer-events:none}
 .ts-sysdock--top{top:calc(var(--ts-touch-target) * 2 + var(--ts-space-4))}
@@ -106,7 +106,7 @@ button.ts-message--system{cursor:pointer}
 .ts-badge--tag{border:0;border-radius:var(--ts-radius-s);font-weight:600;background:var(--ts-tag);color:var(--ts-ink)}
 .ts-badge--tag-glass.ts-badge--tag,.ts-badge--tag.ts-badge--glass{background:var(--ts-glass-over);color:var(--ts-glass-over-ink);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-glass-over-edge)}
 .ts-badge__pic{min-height:var(--ts-thumb-size);align-items:flex-start;justify-content:space-between}
-.ts-style-balloons .ts-badge--accent,.ts-style-balloons .ts-badge--soft,.ts-style-balloons .ts-badge--correct,.ts-style-balloons .ts-badge--warning,.ts-style-balloons .ts-badge--error{box-shadow:var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard)}
+.ts-style-balloons .ts-badge:not(.ts-badge--dot):not(.ts-badge--tag),.ts-style-balloons .ts-recon{border:var(--ts-outline-width) solid var(--ts-clear);background-clip:padding-box;box-shadow:none;border-image:var(--hand-up);--hand:pill;--hand-face:auto;--hand-lip:var(--ts-outline-width);--hand-lip-x:var(--ts-outline-width);--hand-lip-col:var(--ts-shadow-hard);--hand-lw:.75;--hand-shine:none}
 
 /* ----- Progress ----- */
 .ts-progress{display:flex;align-items:center;gap:var(--ts-space-3);width:100%;color:var(--ts-ink)}

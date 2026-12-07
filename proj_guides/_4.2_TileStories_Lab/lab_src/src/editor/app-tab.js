@@ -278,7 +278,7 @@ function appMatWarn(m,x,o){if(!m.glass||x.key!=="cloudLo"||o.cloud!=="on")return
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.app\\.theme\\.glassOpacity$|"));
 /* the Balloon material's options change the Balloons phone only (its frames' variables, its touches' classes): the self-test's phone is Premium,
    so they are classed behaviour (exact keys); test16d [touches] proves each one on the Playful phone by real clicks (Category dot: test16g [catdot]) */
-BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.app\\.materials\\.balloon\\.(outline|tape|catdot|post)$|"));
+BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.app\\.materials\\.balloon\\.(outline|tape|catdot|post|lineLo|lineHi|lineBreaks|volume)$|"));
 rowDemos(function(key){if(key==="D.app.materials.balloon.outline")return{wait:0,act:function(){kitSpecOpen("a")},ring:".ts-btn"};
   if(key==="D.app.materials.balloon.tape")return{wall:true,wait:0,act:function(){cwDemo()},ring:".cw-b--front"};
   if(key==="D.app.materials.balloon.post")return{wall:true,wait:0,act:function(){kitSpecOpen("e")},ring:"#world"};

@@ -179,7 +179,7 @@ AGSCENES.push({id:"ontap_turn",where:"wall",label:"On tap · the phone turned 0 
 /* ----- round L3b, the developer's review (tests/test15nb presses these) ----- */
 var OTS_STEP_PT=24,OTS_COVER=0.98,OTS_TIE_PT=1.5;
 // Every compose cell back to the recipe (the look's cell), the recipe the look's default or the one named
-function otsReset(rc){otsCell("D.app.onTap.recipe",rc||TAP_STYLE_RECIPE[themeStyleOf(P.profile.theme)]);TAP_PART_ORDER.forEach(function(k){otsCell("D.app.onTap.compose."+k,"recipe")})}
+function otsReset(rc){otsCell("D.app.onTap.recipe",rc||themeOnTapOf(P.profile.theme));TAP_PART_ORDER.forEach(function(k){otsCell("D.app.onTap.compose."+k,"recipe")})}
 // The palace's plan now and the env the Editor greys with
 function otsPlan(){var p=placeById("ribeira_palace");return tapPlanFor(p)}
 // Paint the palace now (its entrance done, the slide settled) and read the plan

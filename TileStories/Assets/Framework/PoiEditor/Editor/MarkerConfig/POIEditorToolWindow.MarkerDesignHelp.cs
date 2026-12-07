@@ -87,7 +87,7 @@ namespace TileStories.Editor
 
         private static readonly string MarkerSceneTestGuide =
             "SETUP\n" +
-            "- Top bar 'Load & Populate Rig'. Scene view: RMB + mouse = look, RMB + WASD = fly, Alt + LMB = orbit. Q/W/E/R are Unity's own tool hotkeys there.\n" +
+            "- DEV (the top line) > 'Load & Populate Rig'. Scene view: RMB + mouse = look, RMB + WASD = fly, Alt + LMB = orbit. Q/W/E/R are Unity's own tool hotkeys there.\n" +
             "- The rig refreshes on every change here, so the Scene view always shows the current marker look (static: nothing animates in Edit Mode).\n\n" +
             "BACKGROUND SHAPE, ICON COLOR, ICON SIZE\n" +
             "- Change the shape: every marker in the rig changes at once. None removes the coloured backdrop and keeps the icon.\n" +
@@ -136,7 +136,7 @@ namespace TileStories.Editor
 
         private static readonly string BadgeSceneTestGuide =
             "SETUP\n" +
-            "- Top bar 'Load & Populate Rig', then use a POI's crosshair (Specific Marker tab) to frame a POI that has a status and a badge category. The rig refreshes on every change (static view, nothing animates).\n\n" +
+            "- DEV (the top line) > 'Load & Populate Rig', then use a POI's crosshair (Specific Marker tab) to frame a POI that has a status and a badge category. The rig refreshes on every change (static view, nothing animates).\n\n" +
             "ENABLE BADGE\n" +
             "- Untick: every badge disappears (except the grey '?' of unknown-status POIs) and the Badge Style foldout of each POI hides. Tick again: they return (values are kept).\n\n" +
             "BADGE BACK SHAPE, CORNER, SIZE\n" +
@@ -179,7 +179,7 @@ namespace TileStories.Editor
 
         private static readonly string OutlineSceneTestGuide =
             "SETUP\n" +
-            "- Top bar 'Load & Populate Rig'. Frame two POIs at different status levels with their crosshairs (Specific Marker tab) and compare their ring dash patterns. Static view: the ring does not spin in Edit Mode.\n\n" +
+            "- DEV (the top line) > 'Load & Populate Rig'. Frame two POIs at different status levels with their crosshairs (Specific Marker tab) and compare their ring dash patterns. Static view: the ring does not spin in Edit Mode.\n\n" +
             "ENABLE OUTLINE\n" +
             "- Untick: every ring disappears. Tick again: they return with all types kept.\n\n" +
             "OUTLINE COLOR\n" +

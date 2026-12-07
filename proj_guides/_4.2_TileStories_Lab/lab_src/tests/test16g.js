@@ -8,7 +8,7 @@
 //               least, the seven distinct; a button of each role (the kit's buttons) paints its role colour.
 // [tilt]        Playful: the pointers, the Mini and a dialog's panel rest tilted (0.3-2 degrees), a dialog's buttons straight, the bar, the
 //               sheet and a row of buttons never; Premium: nothing tilts.
-// [shine]       Playful light and dark: the line sprite of the lip-under buttons and the panel's frame carry the shine (an oval of --ts-shine).
+// [shine]       Playful light and dark: the generator (components/frames.js handShape) paints the shine stroke on a lip-under button, a solid panel and a chip.
 // [catdot]      Playful (Balloon's Category dot, on by default; the developer, 06 Dec): every tag tinted by its kind (a role tint, not the
 //               glass) carries its category's colour dot, ringed in the tag's ink, and the wall's names make room for theirs; Off: none;
 //               Premium keeps the dot on its pointers.
@@ -31,7 +31,7 @@ const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? ['onedensity', 'b
   if (MUT.includes('balloonsdark')) await css('.ts-style-balloons.ts-mode-dark .ts-navbar{background:rgba(24,32,80,.66)!important;border-image:none!important}');
   if (MUT.includes('roles')) await R('themeOptions("buttons").filter(function(o){return o.option==="soft"})[0].modes[0].tokens.colours.forEach(function(t){if(t.name==="--ts-role-destructive-ink")t.value="#1B1446"});applyTokens();""');
   if (MUT.includes('tilt')) await css('.ts-style-balloons .ts-navbar{rotate:1deg!important}');
-  if (MUT.includes('shine')) await R('frameShine=function(){return""};applyTokens();""');
+  if (MUT.includes('shine')) await R('handShine=function(){return""};HAND_CACHE={};""');
   if (MUT.includes('catdot')) await css('.ts-touch-catdot .ts-pointer__dot{display:none!important}');
   if (MUT.includes('essentials')) await R('D.app.v7fake={outline:"hand"};var _e=appEssentials;appEssentials=function(){return _e().replace(/D\\.app\\.materials\\.balloon\\.outline/g,"D.app.v7fake.outline")};""');
   if (MUT.length) console.log('MUTATION: ' + MUT.join(', '));
@@ -74,7 +74,7 @@ const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? ['onedensity', 'b
     rl[m] = await J(`(function(){var T=themeResolve("${m}",Object.assign({},themePicks(),{style:"balloons",buttons:"soft"}));return ${ROLES}.map(function(r){var f=themeRgba(T[r[1]]||""),k=themeRgba(T[r[2]]||"");return{r:r[0],f:T[r[1]],c:f&&k?+themeContrast(k,f).toFixed(2):0}})})()`);
     rl[m + 'Btn'] = await J(`(function(){var o={},h=document.createElement("div");h.innerHTML=["story","save","media","play","guide"].map(function(k){return compHtml("button",{label:k,kind:"tonal",role:k})}).join("")+compHtml("button",{label:"x",kind:"destructive"});ph.appendChild(h);
       var n=function(v){var c=themeRgba(v)||themeRgbaCss(v);return c?c.slice(0,3).join(","):v};
-      [].forEach.call(h.children,function(e,i){var k=["story","save","media","play","guide","destructive"][i];o[k]=n(getComputedStyle(e).backgroundColor)===n(getComputedStyle(ph).getPropertyValue("--ts-role-"+k).trim())});h.remove();return o})()`);
+      var fc=function(e){var cs=getComputedStyle(e),h=cs.getPropertyValue("--hand").trim(),f=cs.getPropertyValue("--hand-face").trim();return h&&h!=="none"&&f&&f!=="auto"?f:cs.backgroundColor};[].forEach.call(h.children,function(e,i){var k=["story","save","media","play","guide","destructive"][i];o[k]=n(fc(e))===n(getComputedStyle(ph).getPropertyValue("--ts-role-"+k).trim())});h.remove();return o})()`);
   }
   const rolesOk = m => rl[m].length === 7 && rl[m].every(x => x.c >= 4.5) && new Set(rl[m].map(x => x.f)).size === 7;
   const btnOk = m => Object.keys(rl[m + 'Btn']).length === 6 && Object.values(rl[m + 'Btn']).every(Boolean);
@@ -107,12 +107,14 @@ const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? ['onedensity', 'b
   await bar(p, 'theme', 'playful');
   for (const m of ['light', 'dark']) {
     await bar(p, 'mode', m);
-    sh[m] = await J(`(function(){var cs=getComputedStyle(ph),dec=function(v){var i=v.indexOf("data:image/svg+xml,");if(i<0)return"";return decodeURIComponent(v.slice(i+19).replace(/".*$/,""))},
-      pill=dec(cs.getPropertyValue("--kg-pill-up")),panel=dec(cs.getPropertyValue("--k-panel-up")),chip=dec(cs.getPropertyValue("--k-chip-up")),op=function(s){var m=/<ellipse[^>]*fill-opacity="([\\d.]+)"/.exec(s);return m?+m[1]:0};
-      return{pill:op(pill),panel:op(panel),chip:op(chip)}})()`);
+    await R('kitSpecOpen("a");""'); await W(800);
+    sh[m] = await J(`(function(){var one=function(sel){var e=[].filter.call(ph.querySelectorAll(sel),function(x){return x.offsetWidth>20&&x.offsetHeight>20})[0];if(!e)return 0;var s=handSpec(e,getComputedStyle(e));if(!s||!s.shine)return 0;var g=handShape(s);return g.svg.indexOf(handPaint(s.shine))>=0?1:0};
+      return{pill:one(".ts-btn--lip-under.ts-btn--main"),chip:one(".ts-chip")}})()`);
+    await R('kitSpecOpen("b");""'); await W(800);
+    sh[m].panel = await R(`(function(){var e=[].filter.call(ph.querySelectorAll(".ts-panel--solid:not(.ts-panel--nested)"),function(x){return x.offsetWidth>20})[0];if(!e)return 0;var s=handSpec(e,getComputedStyle(e));return s&&s.shine&&handShape(s).svg.indexOf(handPaint(s.shine))>=0?1:0})()`);
   }
-  ok('[shine] Playful light and dark: the buttons\' line sprite, the chip and the panel frames carry the shine oval (--ts-shine, opacity 0.5 or more)',
-    ['light', 'dark'].every(m => sh[m].pill >= 0.5 && sh[m].panel >= 0.5 && sh[m].chip >= 0.5), sh);
+  ok('[shine] Playful light and dark: the generator paints the shine stroke (--ts-shine) on a lip-under button, a solid panel and a chip',
+    ['light', 'dark'].every(m => sh[m].pill && sh[m].panel && sh[m].chip), sh);
   tsec('shine');
 
   // ---------- [catdot] ----------
@@ -120,8 +122,8 @@ const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? ['onedensity', 'b
   for (const s of ['playful', 'premium', 'off']) {
     if (s === 'off') await R('D.app.materials.balloon.catdot="off";renderAll(false);""');
     await bar(p, 'theme', s === 'off' ? 'playful' : s); await bar(p, 'mode', 'light'); await arMini(); await W(400);
-    dots[s] = await J(`(function(){var o={dots:0,ringed:0,cat:0,ptr:0,tints:[],names:0,room:0};ph.querySelectorAll(".ts-pointer").forEach(function(e){if(!e.getClientRects().length)return;o.ptr++;
-      var d=e.querySelector(".ts-pointer__dot");if(d&&d.getClientRects().length&&getComputedStyle(d).display!=="none"&&d.offsetWidth>=8){o.dots++;if(/rgb/.test(getComputedStyle(d).boxShadow))o.ringed++;var p=placeById(e.dataset.mainptr),t=document.createElement("i");if(p){t.style.color=c32(wallCat(p).color,1);ph.appendChild(t);if(getComputedStyle(t).color===getComputedStyle(d).backgroundColor)o.cat++;t.remove()}}o.tints.push(getComputedStyle(e).backgroundColor)});
+    dots[s] = await J(`(function(){var fc=function(e){var cs=getComputedStyle(e),h=cs.getPropertyValue("--hand").trim(),f=cs.getPropertyValue("--hand-face").trim();return h&&h!=="none"&&f&&f!=="auto"?f:cs.backgroundColor};var o={dots:0,ringed:0,cat:0,ptr:0,tints:[],names:0,room:0};ph.querySelectorAll(".ts-pointer").forEach(function(e){if(!e.getClientRects().length)return;o.ptr++;
+      var d=e.querySelector(".ts-pointer__dot");if(d&&d.getClientRects().length&&getComputedStyle(d).display!=="none"&&d.offsetWidth>=8){o.dots++;if(/rgb/.test(getComputedStyle(d).boxShadow))o.ringed++;var p=placeById(e.dataset.mainptr),t=document.createElement("i");if(p){t.style.color=c32(wallCat(p).color,1);ph.appendChild(t);if(getComputedStyle(t).color===getComputedStyle(d).backgroundColor)o.cat++;t.remove()}}o.tints.push(fc(e))});
       /* the wall's names: a plate's words start past its dot (their lead over the padding), read from where they landed */
       (WORLD.placed||[]).forEach(function(q){if(q.hidden||q.off||!q.fam||!q.tb)return;o.names++;if((q.tb.x-q.x)/q.px>1.2)o.room++});
       var n=function(v){var c=themeRgba(v)||themeRgbaCss(v);return c?c.slice(0,3).join(","):v};o.tints=o.tints.map(n);o.roleTints=["story","save","guide","media","play"].map(function(k){return n(getComputedStyle(ph).getPropertyValue("--ts-role-"+k).trim())});return o})()`);
@@ -139,7 +141,7 @@ const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? ['onedensity', 'b
   const e0 = await J('{chip:(ed.querySelector("[data-seeing]")||{}).textContent||"",ess:!!ed.querySelector("[data-essentials=balloons]"),u:undoPast.length,v:D.app.materials.balloon.outline}');
   const brush = '#ed [data-essentials] [data-set="@D.app.materials.balloon.outline"][data-v="brush"]';
   if (await p.locator(brush).count()) { await p.locator(brush).first().scrollIntoViewIfNeeded(); await p.click(brush); await W(500) }
-  const e1 = await J('{v:D.app.materials.balloon.outline,u:undoPast.length,cls:/ts-frames-gen/.test(ph.className)}');
+  const e1 = await J('{v:D.app.materials.balloon.outline,u:undoPast.length,cls:handLine().lo===HAND_KINDS.brush.lo}');
   await R('ui.stylesPane="materials";ui.op=Object.assign(ui.op||{},{"ap:mat:balloon":true});renderAll(false);""'); await W(400);
   const e2 = await J('(function(){var b=ed.querySelector(\'[data-fo="ap:mat:balloon"] [data-set="@D.app.materials.balloon.outline"][data-v="brush"]\');return!!b&&(b.classList.contains("on")||b.getAttribute("aria-pressed")==="true"||b.getAttribute("aria-checked")==="true")})()');
   await R('undo();""'); await W(300); const e3 = await R('D.app.materials.balloon.outline');

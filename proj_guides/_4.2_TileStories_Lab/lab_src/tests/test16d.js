@@ -3,7 +3,7 @@
 // [nomix]   Playful light on specimens a, b and e (the kit's buttons and controls, its panels, the AR screen): every piece's ground is solid
 //           (alpha 1, or none where its frame carries the fill), nothing blurs behind it, the framed pieces wear the generated frames.
 // [touches] App › 1.2 Styles › Materials › Balloon by real clicks: Tape Off takes the tape off the card on the wall (its pin back), Sign
-//           post Off, Outline Hand-drawn W (W's pieces: no generated frame), each one Undo step; Undo puts each back.
+//           post Off, Outline Hand-drawn W (the frozen W 9-slice pieces in place of the generator, V7i), each one Undo step; Undo puts each back.
 // [greyed]  1.2.1 Tokens › Style essentials: the Balloons tab shows the style's drawn values (its 2.8 px line); the Glass tab offers no
 //           Balloon row (its essentials show its glass instead, V7d2); each Balloon option's row has its demo (the specimen that shows it).
 // MUTATE=1: a piece see-through, the tape option ignored, the Balloon rows drawn on the Glass tab -> [nomix], [touches], [greyed] red.
@@ -19,7 +19,7 @@ const { bar } = require('./bar');
   const tap = async sel => { await p.locator(sel).first().scrollIntoViewIfNeeded(); await p.click(sel); await W(350) };
   if (process.env.MUTATE) {
     await R('var st=document.createElement("style");st.textContent=".ts-style-balloons .ts-panel--solid{background:rgba(255,248,236,.7)!important;border-image:none!important}";document.head.appendChild(st);' +
-      'themeTouchClasses=function(){return" ts-frames-gen ts-touch-tape ts-touch-post"};var _ess=appEssentials;appEssentials=function(){return _ess()+rowRo("Drawn pieces","2.8px","")};""');
+      'themeTouchClasses=function(){return" ts-touch-tape ts-touch-post"};var _ess=appEssentials;appEssentials=function(){return _ess()+rowRo("Drawn pieces","2.8px","")};""');
     console.log('MUTATION: a solid panel see-through; the touches always on; the Glass tab\'s Balloon rows not greyed');
   }
   await R('ui.device="phone_p";DEVICES.phone_p.h=844;if(G.on)stopTour();closeOverlays();LAB.previewBar=false;P.profile.lang="en";P.guide.mute=true;P.introSeen=true;D.guidance.on=false;renderAll(false);""');
@@ -42,11 +42,11 @@ const { bar } = require('./bar');
   const t1 = await J('{cls:/ts-touch-tape/.test(ph.className),pin:(function(){var e=ph.querySelector(".cw-b--front");return e?getComputedStyle(e,"::before").borderTopLeftRadius:""})(),u:undoPast.length}');
   await tap('#ed [data-fo="ap:mat:balloon"] [data-set="@D.app.materials.balloon.post"][data-v="off"]'); const t2 = await J('{cls:/ts-touch-post/.test(ph.className),u:undoPast.length}');
   await tap('#ed [data-fo="ap:mat:balloon"] [data-set="@D.app.materials.balloon.outline"][data-v="w"]'); await R('kitSpecOpen("a");""'); await W(900);
-  const t3 = await J('{cls:/ts-frames-gen/.test(ph.className),bi:(function(){var e=ph.querySelector(".ts-btn--lip-under");return e?getComputedStyle(e).borderImageSource:"none"})(),u:undoPast.length}');
-  ok('[touches] Materials › Balloon by real clicks: Tape Off (the card on the wall\'s pin back), Sign post Off, Outline Hand-drawn W (no generated frame), one Undo step each',
-    !t1.cls && t1.pin !== '0px' && t1.u === u0 + 1 && !t2.cls && t2.u === u0 + 2 && !t3.cls && !/data:image\/svg/.test(t3.bi) && t3.u === u0 + 3, { t1, t2, t3, u0 });
-  await R('undo();undo();undo();renderAll(false);""'); await W(400); const back = await cls();
-  ok('[touches] ...Undo three times: the tape, the sign post and the generated frames back (the defaults)', /ts-touch-tape/.test(back) && /ts-touch-post/.test(back) && /ts-frames-gen/.test(back), back.split(' ').filter(c => /touch|frames/.test(c)));
+  const t3 = await J('{w:(function(){var e=ph.querySelector(".ts-btn--lip-under");return!!e&&/^var\\(--kb-/.test(e.style.getPropertyValue("--hand-up").trim())})(),u:undoPast.length}');
+  ok('[touches] Materials › Balloon by real clicks: Tape Off (the card on the wall\'s pin back), Sign post Off, Outline Hand-drawn W (the W pieces, not the generator), one Undo step each',
+    !t1.cls && t1.pin !== '0px' && t1.u === u0 + 1 && !t2.cls && t2.u === u0 + 2 && t3.w && t3.u === u0 + 3, { t1, t2, t3, u0 });
+  await R('undo();undo();undo();renderAll(false);""'); await W(400); const back = await cls() + ' outline-' + await R('D.app.materials.balloon.outline');
+  ok('[touches] ...Undo three times: the tape, the sign post and the generator back (the defaults)', /ts-touch-tape/.test(back) && /ts-touch-post/.test(back) && /outline-hand/.test(back), back.split(' ').filter(c => /touch|outline/.test(c)));
 
   // ---------- [greyed] ----------
   await R('ui.tab="app";ui.level=1;ui.stylesPane="style";ui.stylesTab="";ui.op=Object.assign(ui.op||{},{"n:1.2":true,"n:1.2.1":true,"ap:look":true});renderAll(false);""'); await W(400);

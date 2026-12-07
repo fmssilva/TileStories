@@ -21,8 +21,8 @@ componentDef("type",{name:"Type roles",family:"type",cls:"ts-type",unity:"LineEl
       help:"The one marked line of a screen (the card's eyebrow; a tag or a quote that asks for it) on a painted brush stroke in the Guide colour (Playful's own pick), or plain. One per screen, never on body text. Unity: the brush as a 9-slice sprite behind the label (Import)."}],
   props:[["role","display / title / heading / body / label / chip / caption / eyebrow / label caps / stat / ornament"],["words","its text"],["mark","the screen's one marked line: it takes the Highlight (ts-type--mark)"]],
   // p: {role, text, tag (the element: div by default; a group's label a small)}
-  html:function(p){var t=p.tag||"div";return'<'+t+' class="'+compCls("type",[p.role],p)+'">'+esc(p.text)+'</'+t+'>'},
-  kit:function(){return'<div class="ts-kit__group">'+TYPE_ROLES.map(function(r){return'<div class="ts-type__sample"><small>'+esc(r[1])+'</small>'+compHtml("type",{role:r[0],text:L(KIT_TYPE[r[0]])})+'</div>'}).join("")+'</div>'}});
+  html:function(p){var t=p.tag||"div";return'<'+t+' class="'+compCls("type",[p.role,p.mark?"mark":""],p)+'">'+esc(p.text)+'</'+t+'>'},
+  kit:function(){return'<div class="ts-kit__group">'+TYPE_ROLES.map(function(r){return'<div class="ts-type__sample"><small>'+esc(r[1])+'</small>'+compHtml("type",{role:r[0],text:L(KIT_TYPE[r[0]])})+'</div>'}).join("")+'</div>'+kitRow("Marked line (mark: the Highlight)",compHtml("type",{role:"eyebrow",text:L(KIT_TYPE.eyebrow),mark:true}),"col")}});
 
 /* ----- States: loading and empty ----- */
 componentDef("states",{name:"Loading and empty",family:"type",cls:"ts-state",unity:"StateView (new): card-preview__loading, card-image--unavailable, results-empty folded in; the tiles loader on LookKit's TileRow",

@@ -363,3 +363,16 @@ Regras de leitura
 - Dados no Lab: `D.card.onWall.world` (não `D.card.onTheWall`): o objeto do 4.9 já existia; no Unity a chave do ficheiro é `card.json › onTheWall.world` — V9L2 (rec.; pergunta)
 - Teto de virar: só a classe «cap» o usa; vem do contentor (30); Azu/marcador/linha/remendo deixam de ter teto próprio (kit: `WorldClasses` com `null`) — V9L2
 - Playful: as ferramentas do campo de pesquisa (micro, Filtros) sem anel, lábio nem fundo próprios (contexto `field` do Icon button); Premium mantém o disco — V7h1 rec. b (V9L2)
+
+## V7i (06 dez, Tab App: Playful desenhado à mão em todos os elementos, claro e escuro; rec. até ao OK)
+- Playful escuro: linha em creme (`--ts-outline` = stone-50), ≥ 3:1 em todas as faces; numa face clara o gerador troca para a tinta escura do estilo — Architect V7i (V7i)
+- Um só gerador `handShape` (components/frames.js) para todas as formas Playful: caixa, círculo, pílula, balão com cauda, anel, colina, faixa, pincel, lado aberto; linha de largura variável com quebras, face segue a linha, lábio, volume, brilho pintado com semente — Architect V7i
+- Spec do gerador = dados simples (JSON, sem DOM); exportado em theme.json › `hand` (partes, tipos de linha, campos); o Unity desenha com Painter2D em `TsRoughFrame` a partir dos mesmos campos — Architect V7i
+- Estados Playful (premido, foco, aberto, selecionado) = anéis ou faces do mesmo gerador, nunca anéis CSS; premido só desloca (sem refluxo); áreas de toque e layout iguais ao Premium — Architect V7i
+- Hand-drawn W congelado: o gerador é a omissão; W fica só como recurso 9-slice quando escolhido (pergunta na página: retirar) — Architect V7i
+- Material Balão: linhas «Line thin / thick / breaks» (Hand-drawn) e «Volume» (On por omissão) — Architect V7i
+- Destaque Pincel (Type › Highlight): traço pintado pelo gerador, ligado pelo `mark` do Type, na cor Guia — Architect V7i
+- Novo componente Sub-row (1.2.4, nav): traço curto sob o botão aberto + traço longo ao longo da fila, levantado; nos dois estilos — DECISIONS V2b2 opção B (V7i)
+- On tap sem looks locais: receita por estilo no registo do estilo (`onTap`, `themeOnTapOf`), desenho pelo gerador; ratchet do On tap a 0 — Architect V7i
+- Avisos de sistema passam a desenhados no Playful (linha na cor do tom) — V7i rec. (pergunta: contradiz L1b «nunca desenhados»)
+- Peças desenhadas pintam fora da caixa (lábio, anel, ondulação): vizinhos precisam de folga ≥ lábio + linha (kit Playful com mais folga sob cada estado); uma pílula com mais de 72 px de altura passa a caixa arredondada — V7i

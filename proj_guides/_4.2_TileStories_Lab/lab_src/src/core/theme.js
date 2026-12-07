@@ -482,7 +482,7 @@ D.theme={key:"default",defaultMode:"light",
    /* round V7c (the developer): the glass over the camera, one density per mode. Its tint and its opacity in linear light (Unity's alpha
       as is; the Lab's --ts-glass-over is derived from them, themeGlassAt); the opacity a design cell (D.app.theme.glassOpacity, 1.2.1 Tokens ›
       Glass), this its own value; its volume: a thin light rim on top, a soft inner shadow, a deeper drop (Unity: 9-slice sprites, Import) */
-   material:"glass",
+   material:"glass",onTap:"fan",
    modes:[{key:"light",tokens:{colours:[{name:"--ts-glass-tint",value:"#FBFAF7",proposed:"developer 2026-12-05 (V7c)",note:"the light glass's colour, opaque (its alpha: --ts-glass-opacity)",unity:"ThemeAsset colour role; the glass's background-color"},{name:"--ts-app-glass",value:"--ts-glass-over",proposed:"V7d2: one density",note:"every piece over the camera (the app glass, the chrome, the bar, the tags, the names on the wall) reads the style's one glass",unity:"ThemeAsset role -> the glass role"},{name:"--ts-chrome-glass",value:"--ts-glass-over",proposed:"V7d2: one density"},{name:"--ts-navbar-glass",value:"--ts-glass-over",proposed:"V7d2: one density"},{name:"--ts-tag",value:"--ts-glass-over",proposed:"V7d2: one density"},{name:"--ts-wall-label",value:"--ts-glass-over",proposed:"V7d2: one density"}],
        numbers:[{name:"--ts-glass-opacity",value:0.82,proposed:"developer 2026-12-05 (V7d2: 82 %, the measured per-letter floor 21 % on the shaded wall)",note:"linear light, Unity's alpha as is; the Lab's CSS alpha is derived (themeGlassCss)",unity:"ThemeAsset number; the glass's background alpha"}],
        shadows:[{name:"--ts-glass-volume",value:"inset 0 1.5px 0 rgba(255,255,255,.7), inset 0 0 0 1px rgba(255,255,255,.4), inset 0 -12px 16px -10px rgba(20,17,13,.10)",proposed:"V7c, values to judge",lab:true,note:"the light volume: a white rim on top, a faint inner shade at the foot",unity:"glass_volume_light (9-slice sprite over the ground)"},
@@ -493,7 +493,7 @@ D.theme={key:"default",defaultMode:"light",
          {name:"--ts-glass-drop",value:"0 10px 24px -6px rgba(0,0,0,.55), 0 2px 4px rgba(0,0,0,.35)",proposed:"developer 2026-12-05 (V7c: d2)",lab:true,note:"d2's deeper drop shadow",unity:"glass_drop_dark (a blurred 9-slice sprite)"}]}}]},
   {key:"balloons",name:"Balloons",
    /* round V7d: it wears the Balloon material (components/surfaces.js MATERIALS: its frames and its fun touches) */
-   material:"balloon",
+   material:"balloon",onTap:"balloon",
    palette:[
     {name:"--ts-pal-balloons-blue-700",value:"#263070"},
     {name:"--ts-pal-balloons-blue-750",value:"#1B2A6B"},
@@ -574,7 +574,7 @@ D.theme={key:"default",defaultMode:"light",
        {name:"--ts-sheet-open",value:"--ts-pal-balloons-blue-800-b",proposed:"developer 2026-11-17, call 10"},{name:"--ts-panel",value:"--ts-pal-balloons-blue-800-b",proposed:"developer 2026-11-17, call 10"},{name:"--ts-ink",value:"--ts-pal-balloons-stone-50-e"},{name:"--ts-ink-2",value:"--ts-pal-balloons-slate-100"},
        {name:"--ts-app-glass",value:"--ts-pal-balloons-blue-700-c",proposed:"V7d2: Balloons dark is opaque (deep balloons on navy, cream ink)"},{name:"--ts-chrome-glass",value:"--ts-pal-balloons-blue-700-c",proposed:"V7d2: opaque"},{name:"--ts-chrome-band",value:"--ts-pal-balloons-blue-700-c",proposed:"V7d2: opaque"},{name:"--ts-navbar-glass",value:"--ts-pal-balloons-blue-700-c",proposed:"V7d2: opaque"},{name:"--ts-glass-ground",value:"--ts-pal-balloons-blue-700-c",proposed:"V7d2: opaque"},{name:"--ts-shine",value:"#FFFFFF@0.55",proposed:"V7d2: the shine in dark too",note:"the inner highlight's colour on the deep faces",unity:"baked in the sprite"},{name:"--ts-app-glass-edge",value:"--ts-pal-balloons-slate-900",proposed:"developer 2026-11-17, call 10"},
        {name:"--ts-dot-ring",value:"--ts-pal-balloons-stone-50-e",proposed:true,awaiting:true,note:"round V1c: Playful's dot ring (its sticker's cream)"},{name:"--ts-glass-over",value:"--ts-pal-balloons-blue-700-c",proposed:"V7d2: opaque (the V1 D navy glass at 66 % read as Premium's glass)",note:"Playful's pieces over pictures and the camera in dark mode: a deep opaque balloon, cream ink, the drawn line"},{name:"--ts-glass-over-ink",value:"--ts-pal-balloons-stone-50-e",proposed:"developer 2026-12-04 (V1 D = A + B)"},{name:"--ts-glass-read",value:"--ts-pal-balloons-blue-700-c",proposed:"developer 2026-12-04 (V1 D = A + B)",note:"Unity (linear) 0.94"},{name:"--ts-glass-over-edge",value:"--ts-pal-balloons-slate-900",proposed:"developer 2026-12-04 (V1 D = A + B)"},{name:"--ts-glass-over-shadow",value:"--ts-pal-balloons-slate-900",proposed:"developer 2026-12-04 (V1 D = A + B)",note:"the hard shadow"},{name:"--ts-glass-over-on",value:"--ts-pal-balloons-blue-800",proposed:"developer 2026-12-04 (V1 D = A + B)",note:"round V1d: the words on a piece filled with --ts-glass-over-ink (the chosen Screen ‖ Wall, the main button over a picture)"},{name:"--ts-tonal",value:"--ts-pal-balloons-blue-700"},
-       {name:"--ts-outline",value:"--ts-pal-balloons-slate-900",proposed:"developer 2026-11-17, call 10"},{name:"--ts-shadow-hard",value:"--ts-pal-balloons-slate-900"},{name:"--ts-action-button",value:"--ts-pal-balloons-blue-700",proposed:"developer 2026-11-17, call 10"},
+       {name:"--ts-outline",value:"--ts-pal-balloons-stone-50-e",proposed:"V7i: the dark line in cream (#060A22 vanished on navy)"},{name:"--ts-shadow-hard",value:"--ts-pal-balloons-slate-900"},{name:"--ts-action-button",value:"--ts-pal-balloons-blue-700",proposed:"developer 2026-11-17, call 10"},
        {name:"--ts-tag",value:"--ts-pal-balloons-blue-700",proposed:"developer 2026-11-17, call 10"},{name:"--ts-wall-label",value:"--ts-pal-balloons-blue-700-c",proposed:"V7d2: opaque"},{name:"--ts-wall-string",value:"--ts-accent",proposed:"V7d3"},{name:"--ts-wall-route",value:"--ts-accent",proposed:"V7d3"},{name:"--ts-wall-route-ink",value:"--ts-on-accent",proposed:"V7d3"},{name:"--ts-wall-label-ink",value:"--ts-pal-balloons-grey-50"},
        {name:"--ts-ontap-face",value:"--ts-pal-balloons-blue-750-b",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
        {name:"--ts-ontap-ink",value:"#FFF4DC",proposed:"round L2b (R3 On tap, developer 2026-12-01: R3 defaults)"},
@@ -806,6 +806,7 @@ function themeStyles(){return D.theme.styles}
 function themeStyle(key){return D.theme.styles.filter(function(s){return s.key===key})[0]}
 // The style a Theme uses (App › 1.1 › Themes), "" when it names none
 function themeStyleOf(theme){return D.app.themes[theme]||""}
+function themeOnTapOf(theme){var s=themeStyle(themeStyleOf(theme)),n=0;while(s&&n++<8){if(s.onTap)return s.onTap;s=s.base&&themeStyle(s.base)}return"plaque"}
 /* a style copied by + New style (V7b) keeps its base, the style it was copied from: the phone carries the base's class too and the
    code that branches on a style reads the root, until V7d moves the style selectors into tokens (TODO V7d: retire base) */
 function themeStyleRoot(key){var s=themeStyle(key),n=0;while(s&&s.base&&n++<8)s=themeStyle(s.base);return s?s.key:key}
@@ -888,7 +889,7 @@ function themeClasses(){var r=profileNow();return "ts-app ts-theme-"+D.theme.key
 /* round V7d: the fun touches of the material the style wears (components/surfaces.js, Balloon's options): ts-touch-tape (the card's tape),
    ts-touch-post (the chosen place's sign post), ts-touch-catdot (round V7h1: the category dot on names and pointers); a style wearing
    another material has none */
-function themeTouchClasses(r){var o=typeof materialOpts==="function"&&materialOpts(themeStyleMaterial(r.style));if(!o)return"";return(o.outline&&o.outline!=="w"?" ts-frames-gen":"")   /* the drawn frames, both modes (V7d2) */+(o.tape==="on"?" ts-touch-tape":"")+(o.post==="selected"?" ts-touch-post":"")+(o.catdot==="on"?" ts-touch-catdot":"")}
+function themeTouchClasses(r){var o=typeof materialOpts==="function"&&materialOpts(themeStyleMaterial(r.style));if(!o)return"";return(o.tape==="on"?" ts-touch-tape":"")+(o.post==="selected"?" ts-touch-post":"")+(o.catdot==="on"?" ts-touch-catdot":"")}
 /* round V7c: the glass material's options on the app root (components/surfaces.js materialOpts): ts-glass-vol, ts-glass-cloud, ts-glass-drift */
 function themeGlassClasses(r){var s=themeStyle(r.style),m=s&&themeGlassOwn(r.style,r.mode)!=null&&typeof materialOpts==="function"?materialOpts(themeStyleMaterial(r.style)):null;if(!m)return"";
   return(m.volume==="on"?" ts-glass-vol":"")+(m.cloud==="on"?" ts-glass-cloud":"")+(m.cloud==="on"&&m.drift==="on"?" ts-glass-drift":"")}

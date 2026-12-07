@@ -109,7 +109,7 @@ namespace TileStories.Tests
             Rect end = default;
             EditorAutomationChip.DrawnProbe = r => drawn.Add(r);
             EditorAutomationChip.EndRectProbe = r => end = r;
-            _window = new PoiEditorWindowHost(new WallConfigData(), "_showTopConfig");
+            _window = new PoiEditorWindowHost(new WallConfigData(), "_showGlobalMarker");
 
             yield return _window.WaitForRepaint();
             Assert.IsEmpty(drawn, "a test run alone shows no chip");

@@ -1,95 +1,106 @@
-/* ----- the drawn Balloons frames (App › 1.2 Styles › Materials › Balloon › Outline; Hand-drawn W keeps W's 17 pieces,
-   components/frames.css). The same pieces and bundle names (--k-<piece>, --kb-<piece>: every component's rule unchanged), drawn here from
-   the style's own tokens per mode, so a token change redraws them. The line has three kinds (V7d2):
-   - Hand-drawn (the default): a wavy line, thin to thick along the edge, with a few short breaks, never on a corner's middle;
-   - Brush: the same wave with much bigger thin-thick swings, no breaks;
-   - Generated: V7d's even stroke over the wobbling edge.
-   Its width is --ts-outline-width (x0.8 on the S pieces, x1.1 on the L: a small piece keeps a light line); the wave --ts-wobble.
-   - the corners big and round (FRAME_GEN's r, sprite px: half of it on the screen); the fill: each piece's face token;
-   - a lip straight under (--ts-lip-m; panels --ts-lip-l): the face's darker shade, a panel's the hard shadow; a press sinks the face into it;
-   - the shine (the developer, 05 Dec: the glossy bubble that gives volume): a soft oval of --ts-shine inside the top-left corner, both modes.
-   Sprites at 2x (1 css px = 2 sprite px); the corners hold the wave, the breaks and the shine, the edges stretch. Line sprites (--kg-pill,
-   --kg-pill-up: the line, the lip's line and the shine, no fill) frame the lip-under buttons, the discs and the tags, whose faces are their
-   role's colour (components/buttons.css, .ts-frames-gen).
-   Unity: the same SVGs rasterised and imported as 9-slice sprites (Import; -unity-slice-* = the slices below), a set per mode and Accent;
-   the line sprites over a Native face (background-color + border-radius). No shader. ----- */
-var FRAME_GEN=[   /* piece, sprite w x h, corner radius r, face token, lip token (null: flat only), stitch, open at the foot (the sheet) */
-  {k:"btn",w:200,h:112,r:56,face:"--ts-accent",lip:"--ts-lip-m",accent:true},{k:"btn2",w:200,h:112,r:56,face:"--ts-tonal",lip:"--ts-lip-m"},
-  {k:"chip",w:136,h:72,r:36,face:"--ts-tonal",lip:"--ts-lip-m",lw:0.85},{k:"chip-on",w:136,h:72,r:36,face:"--ts-accent",lip:"--ts-lip-m",accent:true,lw:0.85},
-  {k:"panel",w:192,h:160,r:60,face:"--ts-panel",lip:"--ts-lip-l",hard:true},{k:"panel-b",w:192,h:160,r:60,face:"--ts-tonal",lip:"--ts-lip-l",hard:true},
-  {k:"stitch",w:192,h:160,r:60,face:"--ts-panel",lip:"--ts-lip-m",hard:true,stitch:true},{k:"input",w:192,h:96,r:32,face:"--ts-tonal",lip:"--ts-lip-m",hard:true},
-  {k:"sheet",w:240,h:136,r:68,face:null,lip:null,open:true}];
-// The line kinds (Materials › Balloon › Outline): their thin-thick range (x the line's width) and whether the line breaks
-var FRAME_KINDS={hand:{lo:0.62,hi:1.32,gaps:true},brush:{lo:0.42,hi:1.6,gaps:false}};
-// "#RRGGBB" mixed toward another by t (sRGB, a drawing's shade)
-function frameMix(a,b,t){var x=themeRgba(a)||[0,0,0,1],y=themeRgba(b)||[0,0,0,1];return"#"+[0,1,2].map(function(i){return("0"+Math.round(x[i]+(y[i]-x[i])*t).toString(16)).slice(-2)}).join("")}
-// A token's colour for an SVG attribute (its alpha apart)
-function frameCol(v){var c=themeRgba(v)||[0,0,0,1];return{c:"#"+[0,1,2].map(function(i){return("0"+c[i].toString(16)).slice(-2)}).join(""),a:c[3]}}
-// A seeded random: the same piece draws the same line every time
-function frameRnd(seed){var s=(seed+1)*9301+49297;return function(){s=(s*9301+49297)%233280;return s/233280}}
-function frameF(v){return v.toFixed(1)}
-// The drawn line round a rounded box (kind hand | brush): its wavy centre line as a closed path (the face) and the line as filled ribbons
-// of varying width, broken at a few short gaps (hand). Points every 2.5 sprite px with their outward normals (shapeRing, components/shapes.js)
-function frameHand(bx,by,bw,bh,r,seed,amp,lw,kind){var K=FRAME_KINDS[kind],R=frameRnd(seed),P=shapeRing(bx,by,bw,bh,r,2.5),N=P.length,
-    ph=[R()*6.28,R()*6.28,R()*6.28,R()*6.28],per=2*(bw+bh),k1=Math.max(2,Math.round(per/170)),k2=Math.max(3,Math.round(per/60)),k3=Math.max(2,Math.round(per/120));
+/* Hand-drawn pieces (App › 1.2 Styles › Materials › Balloon): one generator, handShape, for every Playful part; handFit paints each part. */
+var HAND_KINDS={brush:{lo:0.42,hi:1.6,breaks:0},gen:{lo:1,hi:1,breaks:0}};
+var HAND_PARTS=[".ts-btn",".ts-ibtn__disc",".ts-chip",".ts-seg",".ts-seg__item",".ts-switch",".ts-switch__knob",".ts-slider__track",".ts-slider__thumb",".ts-slider__tick",".ts-field",".ts-list",".ts-tile",".ts-stamp",
+  ".ts-panel",".ts-sheet",".ts-dialog",".ts-topbar",".ts-navbar",".ts-navbar__icon",".ts-message",".ts-badge",".ts-recon",".ts-bubble",".ts-choice__opt",".ts-media",".ts-pointer",".ts-hill",".ts-type--mark",
+  ".ts-frame",".ts-pagefoot__link",".ts-nextup",".ts-mat-glass",".ts-mat-balloon",".ts-mat-solid--lip",".ts-mat-solid--lip-s",".ts-mat-frame",".ts-state__tiles i",".ts-drawn",".ts-subrow__tab",".ts-subrow__rule",".tap-ball"].join(",");
+var HAND_CACHE={},HAND_N=0;
+function handRnd(seed){var s=((seed|0)+1)*9301+49297;return function(){s=(s*9301+49297)%233280;return s/233280}}
+function handF(v){return v.toFixed(1)}
+function handCol(c){var a=(typeof themeRgba==="function"&&themeRgba(c||""))||(typeof themeRgbaCss==="function"?themeRgbaCss(c||""):null);return a||[0,0,0,0]}
+function handHex(a){return"#"+[0,1,2].map(function(i){return("0"+Math.round(a[i]).toString(16)).slice(-2)}).join("")}
+function handPaint(c){var a=handCol(c);return'fill="'+handHex(a)+'"'+(a[3]<1?' fill-opacity="'+a[3].toFixed(3)+'"':"")}
+function handRatio(a,b){var x=handCol(a),y=handCol(b);return typeof themeContrast==="function"?themeContrast([x[0],x[1],x[2],1],[y[0],y[1],y[2],1]):21}
+function handInk(s){if(!s.face||handCol(s.face)[3]<0.5)return s.ink;var best=s.ink,r=handRatio(s.ink,s.face);
+  (s.inkAlt||[]).forEach(function(c){var q=handRatio(c,s.face);if(r<3&&q>r){best=c;r=q}});return best}
+function handOutline(s,step){var w=s.w,h=s.h,y0=0,hh=h;if(s.band){y0=(h-s.band)/2;hh=s.band}
+  if(s.shape==="circle"){var rx=w/2,ry=h/2,n=Math.max(28,Math.round(Math.PI*(rx+ry)/step)),out=[];for(var i=0;i<n;i++){var a=-Math.PI/2+2*Math.PI*i/n;out.push([rx+rx*Math.cos(a),ry+ry*Math.sin(a)])}return out}
+  if(s.shape==="hill"){var m=Math.max(24,Math.round(Math.PI*(w/2+h)/2/step)),p=[];for(var j=0;j<=m;j++){var b=Math.PI+Math.PI*j/m;var q=[w/2+w/2*Math.cos(b),h+h*Math.sin(b)];if(j===0||j===m)q.open=true;p.push(q)}
+    for(var k=1;k<8;k++){var z=[w-w*k/8,h];z.open=true;p.push(z)}return p}
+  var x0=0,ww=w,tl=null,r=s.shape==="pill"?Math.min(ww,hh)/2:Math.min(s.r||0,ww/2,hh/2);
+  if(s.tail){var T=s.tail,side=T.side;tl={side:side,depth:T.depth,half:T.half,pos:T.pos};
+    if(T.inside){if(side==="l"){x0+=T.depth;ww-=T.depth}if(side==="r")ww-=T.depth;if(side==="t"){y0+=T.depth;hh-=T.depth}if(side==="b")hh-=T.depth;r=Math.min(r,ww/2,hh/2)}}
+  var ring=shapeRing(x0,y0,ww,hh,r,step,tl);
+  if(s.open==="b")ring.forEach(function(q){if(q[1]>=y0+hh-0.5&&q[0]>x0+r*0.6&&q[0]<x0+ww-r*0.6)q.open=true});
+  return ring}
+function handCentre(s,P,R,amp){var N=P.length,ph=[R()*6.28,R()*6.28,R()*6.28,R()*6.28],per=0;
+  for(var i=0;i<N;i++){var a=P[i],b=P[(i+1)%N];per+=Math.hypot(b[0]-a[0],b[1]-a[1])}
+  var k1=Math.max(2,Math.round(per/170)),k2=Math.max(3,Math.round(per/60)),k3=Math.max(2,Math.round(per/120));
   var C=P.map(function(q,i){var a=P[(i+N-1)%N],b=P[(i+1)%N],dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||1,nx=dy/d,ny=-dx/d,u=i/N,
-    w=amp*(0.65*Math.sin(6.283*k1*u+ph[0])+0.35*Math.sin(6.283*k2*u+ph[1]));return[q[0]+nx*w,q[1]+ny*w,nx,ny,u]});
-  var W=C.map(function(c){var s=0.5+0.5*Math.sin(6.283*k3*c[4]+ph[2]),t=0.5+0.5*Math.sin(6.283*(k3*2+1)*c[4]+ph[3]);return lw*(K.lo+(K.hi-K.lo)*(0.7*s+0.3*t))});
-  /* the breaks: one to three short gaps (a sliver of line between two), each inside a corner's slice, a third of the way round its curve
-     (a 9-slice stretches the edges: a break there would stretch into a missing side) */
-  var gaps=[];if(K.gaps){var ng=per>500?3:per>220?2:1,zone=function(c){return(c[0]<bx+r*0.8||c[0]>bx+bw-r*0.8)&&(c[1]<by+r*0.8||c[1]>by+bh-r*0.8)},runs=[],cur=null;
-    C.forEach(function(c,i){if(zone(c)){if(!cur){cur=[i,i];runs.push(cur)}else cur[1]=i}else cur=null});
-    for(var g=0;g<ng&&runs.length;g++){var q=runs[Math.floor((g*runs.length)/ng+R()*0.5)%runs.length],gc=C[Math.round(q[0]+(q[1]-q[0])*(0.28+R()*0.1))][4],gl=Math.min(0.05,12/per+R()*4/per);gaps.push([gc-gl/2,gc-gl/6],[gc+gl/6,gc+gl/2])}}
-  var inGap=function(u){return gaps.some(function(q){return u>q[0]&&u<q[1]})},line="",run=[];
-  var flush=function(){if(run.length<2){run=[];return}var Lft=run.map(function(i){var c=C[i],h=W[i]/2;return[c[0]+c[2]*h,c[1]+c[3]*h]}),Rgt=run.map(function(i){var c=C[i],h=W[i]/2;return[c[0]-c[2]*h,c[1]-c[3]*h]}).reverse(),
-      e=W[run[run.length-1]]/2,s0=W[run[0]]/2,pt=function(p){return frameF(p[0])+","+frameF(p[1])};
-    line+="M"+Lft.map(pt).join("L")+"A"+frameF(e)+","+frameF(e)+" 0 0 1 "+pt(Rgt[0])+"L"+Rgt.map(pt).join("L")+"A"+frameF(s0)+","+frameF(s0)+" 0 0 1 "+pt(Lft[0])+"Z";run=[]};
-  for(var i=0;i<=N;i++){var j=i%N;if(i<N&&!inGap(C[j][4]))run.push(j);else{if(i===N&&!inGap(C[0][4]))run.push(0);flush()}}
-  return{face:"M"+C.map(function(c){return frameF(c[0])+","+frameF(c[1])}).join("L")+"Z",line:line}}
-// The shine: a soft oval inside the top-left corner (the glossy bubble of the developer's reference), its size the corner's
-function frameShine(cx,cy,r,col){var rx=Math.max(6,r*0.44),ry=Math.max(3,r*0.21),x=cx-r*0.3,y=cy-r*0.5,rot=' transform="rotate(-18 '+frameF(x)+" "+frameF(y)+')"';
-  return'<ellipse cx="'+frameF(x)+'" cy="'+frameF(y)+'" rx="'+frameF(rx)+'" ry="'+frameF(ry)+'"'+rot+' fill="'+col.c+'" fill-opacity="'+col.a+'"/>'}
-// One sprite as a data URI: T the resolved tokens, g the piece, up (with its lip), line (the line only: no fill), kind (hand | brush | gen),
-// k the line's width factor (a size's)
-function frameSprite(T,g,up,line,kind,k){var X2=2,lw=(parseFloat(T["--ts-outline-width"])||2)*X2*(k||1)*(g.lw||1),amp=+T["--ts-wobble"]||0,o=Math.ceil(amp+lw*0.8+1),
-    L=up&&g.lip?Math.round((parseFloat(T[g.lip])||4)*X2):0,W=g.w,H=g.h+L,ink=frameCol(T["--ts-outline"]),seed=g.k.length%3,
-    bx=o,by=o,bw=W-2*o,bh=g.h-2*o+(g.open?g.r:0),drawn=kind&&kind!=="gen",
-    shape=function(dy){if(drawn){var h=frameHand(bx,by+dy,bw,bh,g.r-o,seed+g.w,amp,lw,kind);return h}return{face:shapeRough(bx,by+dy,bw,bh,g.r-o,seed,amp),line:null}},
-    face=g.face&&!line?frameCol(T[g.face]):null,lipC=face?(g.hard?frameCol(T["--ts-shadow-hard"]):frameCol(frameMix(face.c,T["--ts-shadow-hard"],0.35))):null,
-    sh=frameCol(T["--ts-shine"]),rr=g.r-o-lw,
-    st='stroke="'+ink.c+'" stroke-width="'+frameF(lw)+'" stroke-linejoin="round"',svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">',
-    draw=function(sp,fill){return drawn?(fill?'<path d="'+sp.face+'" fill="'+fill.c+'"'+(fill.a<1?' fill-opacity="'+fill.a+'"':"")+'/>':"")+'<path d="'+sp.line+'" fill="'+ink.c+'"/>':
-      '<path d="'+sp.face+'" fill="'+(fill?fill.c:"none")+'" '+(fill&&fill.a<1?'fill-opacity="'+fill.a+'" ':"")+st+'/>'};
-  /* a line sprite has no face to hide the lip's top line: the lip's line is clipped outside the face's shape (only its foot and sides show) */
-  var top=shape(0);
-  if(L){if(face)svg+=draw(shape(L),lipC);else svg+='<clipPath id="f"><path clip-rule="evenodd" d="M0,0H'+W+'V'+H+'H0Z'+top.face+'"/></clipPath><g clip-path="url(#f)">'+draw(shape(L),null)+'</g>'}
-  svg+=draw(top,face);
-  if(g.stitch)svg+='<path d="'+shapeRough(bx+12,by+12,bw-24,bh-24,Math.max(0,g.r-o-12),seed+1,amp*0.6)+'" fill="none" stroke="'+ink.c+'" stroke-opacity=".22" stroke-width="2.2" stroke-dasharray="10 8"/>';
-  if(!g.open&&rr>6)svg+=frameShine(bx+g.r-o,by+g.r-o,rr,sh);
-  svg+='</svg>';
-  return{uri:'url("data:image/svg+xml,'+encodeURIComponent(svg)+'")',s:g.r+o,L:L,o:o}}   /* a corner slice holds the whole curve: its inset and its radius */
-// The brush highlight (Type › Highlight Brush, V7d2): a painterly stroke with rough top and foot edges in the Guide colour, a faint lighter
-// streak (the brush_shapes reference); stretched behind the label (Unity: a 9-slice sprite, Import)
-function frameBrush(T){var R=frameRnd(5),w=240,h=56,n=48,top=[],bot=[],col=frameCol(T["--ts-role-guide"]||T["--ts-accent"]),sh=frameCol(T["--ts-shine"]);
-  for(var i=0;i<=n;i++){var x=i*w/n;top.push(frameF(x)+","+frameF(4+R()*6));bot.unshift(frameF(x)+","+frameF(h-4-R()*6))}
-  var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none"><path d="M2,'+frameF(h*0.3)+'L'+top.join("L")+'L'+frameF(w-2)+','+frameF(h*0.62)+'L'+bot.join("L")+'Z" fill="'+col.c+'"/>'+
-    '<path d="M'+frameF(w*0.06)+','+frameF(h*0.42)+'L'+frameF(w*0.42)+','+frameF(h*0.36)+'" stroke="'+sh.c+'" stroke-opacity="'+(sh.a*0.4).toFixed(2)+'" stroke-width="4" stroke-linecap="round"/></svg>';
-  return'url("data:image/svg+xml,'+encodeURIComponent(svg)+'")'}
-// A piece's bundle: its source, the slices (sprite px), the widths (css px), the outset (the lip below; a line sprite's o all round)
-function frameBundle(v,f,line){var s=f.s,L=f.L,h=function(n){return(n/2)+"px"},oo=line?f.o:0;
-  return v+" "+s+" "+s+" "+(s+L)+" "+s+(line?"":" fill")+" / "+h(s)+" "+h(s)+" "+h(s+L)+" "+h(s)+" / "+h(oo)+" "+h(oo)+" "+h(oo+L)+" "+h(oo)+" stretch"}
-// The drawn frames' variables of one style in one mode (and one Accent option for the accent pieces), the line of kind
-function frameVars(T,which,kind){var out=[],line={k:"pill",w:200,h:112,r:56,lip:"--ts-lip-m"};
-  FRAME_GEN.filter(function(g){return which==="accent"?g.accent:!g.accent}).forEach(function(g){var f=frameSprite(T,g,false,false,kind),n="--k-"+g.k;out.push(n+":"+f.uri,"--kb-"+g.k+":"+frameBundle("var("+n+")",f));
-    if(g.lip){var u=frameSprite(T,g,true,false,kind);out.push(n+"-up:"+u.uri,"--kb-"+g.k+"-up:"+frameBundle("var("+n+"-up)",u))}});
-  if(which!=="accent"){var a=frameSprite(T,line,false,true,kind);out.push("--kg-pill:"+frameBundle(a.uri,a,true),"--kb-press:0 var(--ts-lip-m)");
-    /* the line sprite with its lip's line at each size's lip (S, M, L: --ts-lip-s / -m / -l), the line x0.8 on S, x1.1 on L */
-    ["s","m","l"].forEach(function(z){var b=frameSprite(T,Object.assign({},line,{lip:"--ts-lip-"+z}),true,true,kind,z==="s"?0.8:z==="l"?1.1:1);out.push("--kg-pill-up"+(z==="m"?"":"-"+z)+":"+frameBundle(b.uri,b,true))})}
-  return out.join(";")}
-/* written with the theme's rules for every style that wears Balloon with a drawn Outline (not Hand-drawn W), per mode and Accent option:
-   W's variables (frames.css) stay under them for Hand-drawn W */
-on("theme.rules",function(css,root){themeStyles().forEach(function(s){if(themeStyleMaterial(s.key)!=="balloon")return;var o=materialOpts("balloon");if(!o||o.outline==="w")return;
-    D.theme.modes.forEach(function(md){var sel=root+".ts-style-"+s.key+".ts-mode-"+md.key,T=themeResolve(md.key,{style:s.key});
-      css+=sel+"{"+frameVars(T,"",o.outline)+";--k-brush:"+frameBrush(T)+"}\n";
-      themeOptions("accent").forEach(function(a){css+=sel+".ts-accent-"+a.option+"{"+frameVars(themeResolve(md.key,{style:s.key,accent:a.option}),"accent",o.outline)+"}\n"})})});
-  return css});
+    w=q.tip?0:amp*(0.65*Math.sin(6.283*k1*u+ph[0])+0.35*Math.sin(6.283*k2*u+ph[1]));var c=[q[0]+nx*w,q[1]+ny*w,nx,ny,u];c.open=q.open;c.tip=q.tip;return c});
+  var W=C.map(function(c){var a=0.5+0.5*Math.sin(6.283*k3*c[4]+ph[2]),t=0.5+0.5*Math.sin(6.283*(k3*2+1)*c[4]+ph[3]);return s.lw*(s.lo+(s.hi-s.lo)*(0.7*a+0.3*t))});
+  return{C:C,W:W,per:per}}
+function handGaps(s,G,R){var gaps=[];if(!(s.breaks>0)||G.per<90)return gaps;var n=Math.max(1,Math.round(G.per/300*s.breaks));
+  for(var g=0;g<n;g++){var gc=(g+0.2+R()*0.6)/n,gl=Math.min(0.06,(5+R()*4)/G.per);if(G.C.some(function(c){return c.tip&&Math.abs(c[4]-gc)<gl*2}))continue;gaps.push([gc-gl/2,gc-gl/6],[gc+gl/6,gc+gl/2])}
+  return gaps}
+function handRibbon(C,W,gaps,dx,dy){var inGap=function(c){return c.open||gaps.some(function(q){return c[4]>q[0]&&c[4]<q[1]})},out="",run=[],N=C.length;
+  var flush=function(){if(run.length<2){run=[];return}var pt=function(p){return handF(p[0]+dx)+","+handF(p[1]+dy)},
+      Lf=run.map(function(i){var c=C[i],h=W[i]/2;return[c[0]+c[2]*h,c[1]+c[3]*h]}),Rt=run.map(function(i){var c=C[i],h=W[i]/2;return[c[0]-c[2]*h,c[1]-c[3]*h]}).reverse(),
+      e=W[run[run.length-1]]/2,s0=W[run[0]]/2;
+    out+="M"+Lf.map(pt).join("L")+"A"+handF(e)+","+handF(e)+" 0 0 1 "+pt(Rt[0])+"L"+Rt.map(pt).join("L")+"A"+handF(s0)+","+handF(s0)+" 0 0 1 "+pt(Lf[0])+"Z";run=[]};
+  var start=0;for(var k=0;k<N;k++)if(inGap(C[k])){start=k;break}
+  for(var i=0;i<=N;i++){var j=(start+i)%N;if(i<N&&!inGap(C[j]))run.push(j);else{if(i===N&&!inGap(C[j]))run.push(j);flush()}}
+  return out}
+function handFace(C,dx,dy){return"M"+C.map(function(c){return handF(c[0]+dx)+","+handF(c[1]+dy)}).join("L")+"Z"}
+function handTaper(pts,wmax){var n=pts.length;if(n<2)return"";var L=[],Rr=[];
+  pts.forEach(function(p,i){var a=pts[Math.max(0,i-1)],b=pts[Math.min(n-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||1,t=i/(n-1),w=wmax*Math.pow(Math.sin(Math.PI*t),0.7)/2;
+    L.push([p[0]+dy/d*w,p[1]-dx/d*w]);Rr.unshift([p[0]-dy/d*w,p[1]+dx/d*w])});
+  return"M"+L.concat(Rr).map(function(p){return handF(p[0])+","+handF(p[1])}).join("L")+"Z"}
+function handShine(s,R){var w=s.w,h=s.h,y0=s.band?(h-s.band)/2:0,hh=s.band||h;if(!s.shine||Math.min(w,hh)<16)return"";var pts=[],wm=Math.max(1.6,Math.min(Math.min(w,hh)*0.1,7));
+  if(s.shape==="circle"){var rx=w/2*0.64,ry=h/2*0.64,a0=(198+R()*18)*Math.PI/180,a1=a0+(48+R()*26)*Math.PI/180;for(var i=0;i<=12;i++){var a=a0+(a1-a0)*i/12;pts.push([w/2+rx*Math.cos(a),h/2+ry*Math.sin(a)])}}
+  else{var r=s.shape==="pill"?Math.min(w,hh)/2:Math.max(8,Math.min(s.r||8,w/2,hh/2)),ins=s.lw*1.4+r*0.34,cx=r,cy=y0+r,rr=Math.max(3,r-ins),a2=(186+R()*10)*Math.PI/180,a3=270*Math.PI/180,run=Math.min(w*0.22,60)*(0.5+0.5*R());
+    for(var j=0;j<=10;j++){var b=a2+(a3-a2)*j/10;pts.push([cx+rr*Math.cos(b),cy+rr*Math.sin(b)])}
+    for(var k=1;k<=6;k++)pts.push([cx+run*k/6,cy-rr+Math.sin(k/6*Math.PI)*R()*1.2])}
+  return'<path d="'+handTaper(pts,wm)+'" '+handPaint(s.shine)+'/>'}
+function handBrush(s,R){var w=s.w,h=s.h,n=Math.max(12,Math.round(w/6)),top=[],bot=[],mid=h*0.54,amp=h*0.06;
+  for(var i=0;i<=n;i++){var t=i/n,x=-h*0.15+(w+h*0.3)*t,thick=h*(0.36+0.1*Math.sin(t*Math.PI*1.7+R()*0.6))*(0.75+0.25*Math.sin(Math.PI*t)),yc=mid+amp*Math.sin(t*5.2+R()*0.4);
+    top.push([x,yc-thick*(0.92+R()*0.16)]);bot.unshift([x,yc+thick*(0.92+R()*0.16)])}
+  var d="M"+top.concat(bot).map(function(p){return handF(p[0])+","+handF(p[1])}).join("L")+"Z",hair="";
+  [[-1,0],[1,w]].forEach(function(e){for(var k=0;k<4;k++){var y=mid+(k-1.5)*h*0.17+R()*2,x0=e[1],len=h*(0.25+R()*0.35);
+    hair+='<path d="'+handTaper([[x0,y],[x0+e[0]*len*0.5,y+R()*2-1],[x0+e[0]*len,y+R()*3-1.5]],Math.max(1.2,h*0.06))+'" '+handPaint(s.face)+' opacity="'+(0.45+R()*0.35).toFixed(2)+'"/>'}});
+  var o=Math.ceil(h*0.45+2);return{svg:'<path d="'+d+'" '+handPaint(s.face)+'/>'+hair+'<path d="'+handTaper([[w*0.06,mid-h*0.12],[w*0.25,mid-h*0.16],[w*0.45,mid-h*0.13]],Math.max(1.5,h*0.07))+'" '+handPaint(s.shine||s.face)+' opacity=".45"/>',o:{t:2,r:o,b:2,l:o}}}
+function handShape(s){var R=handRnd(s.seed),body="",lip=s.lip||0,ldx=s.lipDx||0;
+  if(s.shape==="brush"){var B=handBrush(s,R);return{svg:B.svg,o:B.o}}
+  var P=handOutline(s,s.step||3),G=handCentre(s,P,R,s.amp||0),gaps=handGaps(s,G,R),ink=handInk(s),hi=s.lw*s.hi/2+(s.amp||0)+1.5,tail=s.tail&&!s.tail.inside?s.tail:null,
+    o={t:hi+(tail&&tail.side==="t"?tail.depth:0),r:hi+(tail&&tail.side==="r"?tail.depth:0)+Math.max(0,ldx),b:hi+lip+(tail&&tail.side==="b"?tail.depth:0),l:hi+(tail&&tail.side==="l"?tail.depth:0)};
+  if(s.ring){var g=(s.ringGap||3)+s.lw,RC=G.C.map(function(c){var q=[c[0]+c[2]*g,c[1]+c[3]*g,c[2],c[3],c[4]];return q}),RW=G.W.map(function(v){return v*1.15});
+    body+='<path d="'+handRibbon(RC,RW,handGaps(s,{C:RC,per:G.per},handRnd(s.seed+7)),0,lip*0.5)+'" '+handPaint(s.ring)+'/>';var e=g+s.lw;o.t+=e;o.r+=e;o.b+=e;o.l+=e}
+  if(lip){body+=(s.face&&handCol(s.face)[3]>0.5?'<path d="'+handFace(G.C,ldx,lip)+'" '+handPaint(s.lipCol||ink)+'/>':"")+'<path d="'+handRibbon(G.C,G.W,gaps,ldx,lip)+'" '+handPaint(ink)+'/>'}
+  if(s.face){var fc=handCol(s.face);if(fc[3]>0){var fd=handFace(G.C,0,0);
+    if(s.volume&&fc[3]>0.9){var sh=handCol(s.lipCol||ink),mix=[0,1,2].map(function(i){return Math.round(fc[i]+(sh[i]-fc[i])*0.16)}),up=Math.max(2,s.lw*1.3);
+      body+='<clipPath id="v"><path d="'+fd+'"/></clipPath><g clip-path="url(#v)"><path d="'+fd+'" fill="'+handHex(mix)+'"/><path d="'+handFace(G.C,0,-up)+'" '+handPaint(s.face)+'/></g>'}
+    else body+='<path d="'+fd+'" '+handPaint(s.face)+'/>'}}
+  if(s.stitch){var sg=s.lw+6,ic=handCol(ink);body+='<path d="M'+G.C.map(function(c){return handF(c[0]-c[2]*sg)+","+handF(c[1]-c[3]*sg)}).join("L")+'Z" fill="none" stroke="'+handHex(ic)+'" stroke-opacity=".25" stroke-width="'+handF(Math.max(1,s.lw*0.45))+'" stroke-dasharray="5 4"/>'}
+  body+='<path d="'+handRibbon(G.C,G.W,gaps,0,0)+'" '+handPaint(ink)+'/>';
+  if(s.face&&handCol(s.face)[3]>0.5)body+=handShine(s,R);
+  return{svg:body,o:o,ink:ink}}
+function handBorder(s){var g=handShape(s),o=g.o,W=s.w+o.l+o.r,H=s.h+o.t+o.b,
+    svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+handF(W)+'" height="'+handF(H)+'" viewBox="'+handF(-o.l)+" "+handF(-o.t)+" "+handF(W)+" "+handF(H)+'">'+g.svg+'</svg>';
+  return'url("data:image/svg+xml,'+encodeURIComponent(svg)+'") 0 fill / 0 / '+handF(o.t)+"px "+handF(o.r)+"px "+handF(o.b)+"px "+handF(o.l)+"px stretch"}
+function handVal(cs,n){return cs.getPropertyValue(n).trim()}
+function handLen(cs,n,el){var v=handVal(cs,n);if(!v)return 0;if(/%$/.test(v))return parseFloat(v)/100*(el?el.offsetWidth:0);return parseFloat(v)||0}
+function handLine(){var o=(typeof materialOpts==="function"&&materialOpts("balloon"))||{},k=o.outline==="w"||!o.outline?"hand":o.outline;
+  if(k==="hand")return{lo:o.lineLo==null?0.62:+o.lineLo,hi:o.lineHi==null?1.32:+o.lineHi,breaks:o.lineBreaks==null?1:+o.lineBreaks};return HAND_KINDS[k]}
+function handSpec(el,cs){var shape=handVal(cs,"--hand");if(!shape||shape==="none")return null;var w=el.offsetWidth,h=el.offsetHeight;if(!w||!h)return null;
+  var tall=shape==="pill"&&h>72;if(tall)shape="box";
+  var K=handLine(),o=(typeof materialOpts==="function"&&materialOpts("balloon"))||{},tl=el.dataset.tail||handVal(cs,"--hand-tail"),tail=null,depth=parseFloat(handVal(cs,"--ts-bubble-tail"))||12;
+  if(tl){var q=tl.split(/[:\s]+/),side=q[0],at=q[1]||"50%",len=side==="t"||side==="b"?w:h,pos=/%$/.test(at)?parseFloat(at)/100*len:parseFloat(at);tail={side:side,pos:pos,depth:depth,half:depth*0.8,inside:!!el.dataset.tail}}
+  var seed=el.dataset.seed!=null?+el.dataset.seed:(el.parentNode?Array.prototype.indexOf.call(el.parentNode.children,el):0)+String(el.className).length%7;
+  return{shape:shape,w:w,h:h,r:tall?parseFloat(handVal(cs,"--ts-radius-xl"))||28:handLen(cs,"--hand-r"),seed:seed,lw:(parseFloat(handVal(cs,"--ts-outline-width"))||2)*(parseFloat(handVal(cs,"--hand-lw"))||1),lo:K.lo,hi:K.hi,breaks:handVal(cs,"--hand-breaks")?+handVal(cs,"--hand-breaks"):K.breaks,
+    amp:Math.min(parseFloat(handVal(cs,"--ts-wobble"))||0,Math.min(w,h)*0.06),lip:handLen(cs,"--hand-lip"),lipDx:handLen(cs,"--hand-lip-x"),face:handVal(cs,"--hand-face")==="auto"?cs.backgroundColor:handVal(cs,"--hand-face"),ink:handVal(cs,"--hand-ink")||handVal(cs,"--ts-outline"),
+    inkAlt:[handVal(cs,"--ts-outline"),handVal(cs,"--ts-shadow-hard"),handVal(cs,"--ts-ink"),handVal(cs,"--ts-sheet-open")],lipCol:handVal(cs,"--hand-lip-col")||handVal(cs,"--ts-shadow-hard"),shine:o.volume==="off"||handVal(cs,"--hand-shine")==="none"?"":handVal(cs,"--ts-shine"),
+    volume:o.volume!=="off"&&handVal(cs,"--hand-volume")==="on",ring:handVal(cs,"--hand-ring"),ringGap:handLen(cs,"--ts-focus-gap")||3,tail:tail,band:handLen(cs,"--hand-band"),open:handVal(cs,"--hand-open"),stitch:handVal(cs,"--hand-stitch")==="on"||el.classList.contains("ts-drawn--stitch")}}
+function handFitOne(el){if(!el||!el.matches||!el.matches(HAND_PARTS))return;var cs=getComputedStyle(el),s=handSpec(el,cs);
+  if(!s){if(el.dataset.handk){delete el.dataset.handk;el.style.removeProperty("--hand-up");el.style.removeProperty("--hand-down");el.classList.remove("ts-drawn--on")}return}
+  var wp=handVal(cs,"--hand-w"),W=(materialOpts("balloon")||{}).outline==="w"&&wp,k=JSON.stringify(s)+(W?wp:"");if(el.dataset.handk===k)return;el.dataset.handk=k;
+  if(el.classList.contains("ts-drawn"))el.classList.add("ts-drawn--on");
+  if(s.tail&&s.tail.inside){var sd=s.tail.side,lw=s.lw/2;el.dataset.tailTip=sd==="t"?s.tail.pos+" "+lw:sd==="b"?s.tail.pos+" "+(s.h-lw):sd==="l"?lw+" "+s.tail.pos:(s.w-lw)+" "+s.tail.pos}
+  if(W){el.style.setProperty("--hand-up","var(--kb-"+wp+"-up)");el.style.setProperty("--hand-down","var(--kb-"+wp+")");return}
+  var up=HAND_CACHE[k];if(!up){if(++HAND_N>600){HAND_CACHE={};HAND_N=0}up=HAND_CACHE[k]=[handBorder(s),s.lip?handBorder(Object.assign({},s,{lip:0,lipDx:0})):null]}
+  el.style.setProperty("--hand-up",up[0]);el.style.setProperty("--hand-down",up[1]||up[0])}
+function handFit(root){if(!root||!root.querySelectorAll)return;if(root.matches&&root.matches(HAND_PARTS))handFitOne(root);root.querySelectorAll(HAND_PARTS).forEach(handFitOne)}
+function handSpecs(root){var out=[];(root||ph).querySelectorAll(HAND_PARTS).forEach(function(el){var s=handSpec(el,getComputedStyle(el));if(s)out.push({part:String(el.className).split(" ")[0],spec:s})});return out}
+compFit(handFit);
+new MutationObserver(function(ms){var seen=[];ms.forEach(function(m){var t=m.target;if(seen.indexOf(t)<0){seen.push(t);handFit(t)}})}).observe(ph,{attributes:true,attributeFilter:["class"],subtree:true});
+ph.addEventListener("focusin",function(e){var t=e.target;if(t&&t.matches&&t.matches(":focus-visible"))t.classList.add("ts-hand-focus")});
+ph.addEventListener("focusout",function(e){var t=e.target;if(t&&t.classList)t.classList.remove("ts-hand-focus")});
+on("configChanged",function(){requestAnimationFrame(function(){handFit(ph)})});

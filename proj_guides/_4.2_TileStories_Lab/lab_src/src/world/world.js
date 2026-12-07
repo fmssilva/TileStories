@@ -193,7 +193,7 @@ function drawWallFill(e,p,F,g,A,idle,t,I,per){var x=e.ctx,px=e.pl.pxcm,pl=e.pl,m
    (false: no condition ring, a place before the scene's year through time)} ----- */
 function worldColours(){var m=themeMode();return{mode:m,glass:themeVar("--ts-app-glass"),surface:themeVar("--ts-surface"),ink:themeVar("--ts-ink"),accent:themeVar("--ts-accent"),label:themeVar("--ts-glass-over"),labelInk:themeVar("--ts-glass-over-ink"),
   plate:themeVar("--ts-wall-label"),plateInk:themeVar("--ts-wall-label-ink"),outline:themeVar("--ts-outline"),shadow:themeVar("--ts-label-shadow"),wobble:parseFloat(themeVar("--ts-wobble"))||0,tab:parseFloat(themeVar("--ts-tab-rise"))||0,
-  drawn:materialWornNow("balloon"),kinds:["story","save","guide","media","play"].map(function(k){return[themeVar("--ts-role-"+k),themeVar("--ts-role-"+k+"-ink")]}),motif:(/(?:^|\s)ts-motif-(\w+)/.exec(ph.className)||[])[1]||"soft",lift:parseFloat(themeVar("--ts-depth-label"))||0}}
+  drawn:materialHandNow(),kinds:["story","save","guide","media","play"].map(function(k){return[themeVar("--ts-role-"+k),themeVar("--ts-role-"+k+"-ink")]}),motif:(/(?:^|\s)ts-motif-(\w+)/.exec(ph.className)||[])[1]||"soft",lift:parseFloat(themeVar("--ts-depth-label"))||0}}
 /* round L3b: the marker's selected state (its On tap open): painted (the disc in its category's colour, its symbol light), a ring in the
    line's ink over its halo round it (the same two tones the line ties to it), both styles, every recipe. Unity: MarkerView's selected
    state (its material's fill and ring, the line's tokens) */
