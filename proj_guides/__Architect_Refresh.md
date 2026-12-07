@@ -35,7 +35,7 @@ Ler depois de cada compactação e sempre que o developer pedir. Em caso de dúv
    - **Fase 2 · Variantes**, só depois da aprovação e só para layouts que mudam e superfícies novas em escuro; texto P/G, PT e Fun verificados automaticamente (cortes, contraste), sem prints para ele (o Unity percorre cada variante); página só com o que muda ou partiu. Commit.
 3. **Página de validação** (artifact, PT-PT, sequencial): os prints da fase, o que confirmar, onde abrir no Lab e as decisões com recomendação.
 4. **O developer valida** cada fase; o lote fica confirmado depois da Fase 2.
-5. **Kit** ao lado: as regras em C# fora do Unity, com testes e mutações.
+5. **Sem kits** (o developer, 07 dez): as regras puras vão direto para o Unity, em classes próprias com testes EditMode e mutação; nunca escrever duas vezes. Os kits existentes ficam só como referência.
 6. **Brief para o Unity** → builder Opus → volta visual → testes → commit por caminho → `update-ref`.
 7. **Sempre à frente do Unity: 2 motores prontos + 2 peles validadas por ele** (contados em separado). Se faltarem, aviso logo e digo o que tem de ir ver ao Lab.
 8. **Motor e pele.** Cada bloco Unity = motor (dados, regras do kit, serviços, linhas do Editor, testes) + pele (vistas). O motor arranca quando dados + linhas estão decididos (verificação técnica do Arquiteto); a pele espera a validação da Base por ele.

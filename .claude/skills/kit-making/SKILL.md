@@ -1,6 +1,6 @@
 ---
 name: kit-making
-description: Prepare a TileStories Unity block's kit (proj_guides/_6.x_<Block>_Kit/) before its builder starts - README, PORT_MAP, records and pure rules with NUnit tests green outside Unity. Architect, usually delegated; parallel to a Unity round.
+description: RETIRED 07 Dec (developer: always Unity direct, pure rules as Unity classes with EditMode tests). Formerly: prepare a TileStories Unity block's kit (proj_guides/_6.x_<Block>_Kit/) before its builder starts - README, PORT_MAP, records and pure rules with NUnit tests green outside Unity. Architect, usually delegated; parallel to a Unity round.
 ---
 
 # Kit making (Architect; a subagent may write it)
