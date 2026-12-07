@@ -29,7 +29,7 @@ description: TileStories rule-system review - keep the rules few, clear and v1 s
 - Invented work: extra security, data-protection, licence or review steps nobody asked for → delete (the real ones live in `.clinerules/50` and stay).
 - Stale facts (retired docs, done rounds, old values): fix or delete.
 - Structures vs the repo (folders, Editor tab tree, data layers): match them.
-- Working files: no shared tracker; each agent keeps its plan in its report and its own scratch; the Architect's board is Refresh §10.
+- Working files: no shared tracker, no diary; each agent keeps its plan in its report and its own scratch; the one tracking doc is Refresh §10; domain pending tasks in `domains/<domain>/_todo.md`.
 
 ## Output
 - Edit in place, v1. Report: files changed, one line each; real choices as questions with a recommendation. No audit files left behind.

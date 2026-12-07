@@ -31,7 +31,7 @@ Shared (both roles) unless tagged [A] / [W]. Role procedures: the packets. Rule 
 - **Paid calls** only when the brief names them.
 - **One heavy process** (test run, build, Lab walk), ≥ 1.5 GB **available** (Task Manager's Available = free + standby; 16 GB RAM + 15 GB page file, so less only slows, never crashes; the old freezes were two heavy runs at once). Unity: one driver (a subagent only while its caller waits); no worktree / second copy. While another lane holds the lock for a Unity run: no `refresh_unity`, no saves under `Assets/` (a recompile aborts the run). Check memory inside the run step, not before.
 - **Subagent report = input, not proof.** Skill `subagents`.
-- **After a compaction:** re-read the Refresh + your role (A: + `__Architect_Todo.md`; W: + your brief); rerun `ctx.py`.
+- **After a compaction:** re-read the Refresh + your role (W: + your brief); rerun `ctx.py`.
 
 ## 4. Evidence
 - Done/passing only with re-derived proof: asserts that ran, named tests, itemised observations of opened captures. Not: "no errors", "compiled", another agent's summary.
@@ -46,7 +46,10 @@ Shared (both roles) unless tagged [A] / [W]. Role procedures: the packets. Rule 
 - Lesson → a better rule, shortest form, where it's read at the moment it matters.
 - One home per rule; elsewhere point to it.
 
-## 6. Domain docs (lifecycle; the one home)
-- **Plan doc:** one concise file per domain = its v1 (features + design; Editor rows, data, code paths in short). The base for reading a domain with few tokens and for the thesis.
-- **During the domain:** working docs = `design_review/decisions/<domain>.md` (IDs + [ ]) + the domain decision page. The plan doc is not updated per round; open items → Refresh §10 [A] / `__mixed_TODOs.md`.
-- **Close-out,** only when the developer says the domain is done: merge the important decisions + learnings into the plan doc (v1, concise), then delete that domain's decisions file and working docs.
+## 6. Domain lifecycle (the one home)
+- **Steps:** Lab Stage 0 mockup (phone portrait) → the developer validates the decision page → Lab build to the fidelity table (Refresh §10.2) → Unity (every option, engine) → close-out.
+- **Every step:** base inventory (code, Editor rows, data, pages) → decision IDs ticked → duplicates → the four dimensions (design · Editor · code · data) → plan to the Architect → go.
+- **Decision doc:** one per domain, the same file improved and republished each round; v1.
+- **During the domain:** working docs = `design_review/decisions/<domain>.md` (IDs + [ ]) + the decision page. Open items → Refresh §10 [A] / the domain's `_todo.md`.
+- **Domain folder** `proj_guides/domains/<domain>/`: `_<domain>.md` = plan doc, v1 (features, design; Editor rows, data, code paths in short); `_todo.md` = pending tasks; the rest (decision files, pages, images) = archive for the thesis, names without `_`. `_` = the docs that matter.
+- **Close-out, only on the developer's order** ("vamos ao próximo"), never per round; recipe = skill `domain-review`: merge into `_<domain>.md`; move the decisions file + page + images into the folder as archive; write `_todo.md`; delete the domain's info from old sources (`_3.x` guides, `detail_card/`, `_6.15/plans`, `DOMAINS.md` Guide column → points to the plan doc). Until then decision files and pages stay where they are (Lab paths depend on them).

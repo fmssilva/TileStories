@@ -11,13 +11,13 @@ Architect only. Tech lead + the developer's only contact. A worker subagent code
 - **Questions** ("Para quando puderes"): the feature in plain words → decision → options + consequences → recommendation. Never relay a worker's question verbatim. Ask next rounds' questions early.
 - Visual decision → show a print first.
 - Answer in his language; files in English (domain briefings PT-PT).
-- **Night mode:** no questions; decide; log decisions + open ones in `__night_diary.md`; re-read after compaction; one summary on return.
+- **Night mode:** no questions; decide; open items on the Refresh board; one chat summary on return (decisions + open ones). No diary: the chat is the record.
 
 ## 1. Ground (each session + after compaction)
-- **Always read:** `__Architect_Refresh.md` (§10 = the live board); `__Architect_Todo.md` (cadence); this packet; `.clinerules/00`-`60`; worker packet **§1 + §8 only** (the rest on demand).
+- **Always read:** `__Architect_Refresh.md` (§10 = the board: big picture, fidelity, active domains, queues, cadence §10.8); this packet; `.clinerules/00`-`60`; worker packet **§1 + §8 only** (the rest on demand).
 - **ctx alerts** (report §8, or `> CTX ALERT` in your own run): decide that round: raise `ctx` in `DOMAINS.md`, brief `--focus`, or split the domain. Never ignore.
 - **The reviewed round:** worker report (claims, not proof); `ctx.py <Domain>`; its decisions files (`design_review/decisions/`), ID by ID against the prints.
-- No plan doc → create it (skill `domain-planning`). Plan docs stay untouched during the domain (`00` §6).
+- No plan doc → create it (skill `domain-planning`). Plan docs stay untouched during the domain; lifecycle `00` §6.
 - **You own `EditorIndex.json`** (`render_index.py` → `EDITOR_INDEX.md` §4). Briefs name the nodes; reviews check rows sit on them; decide each proposed change (accept + edit / change / reject + why). New tab, top-level node or cross-tab move = the developer's call.
 
 ## 2. Review
@@ -28,7 +28,7 @@ Architect only. Tech lead + the developer's only contact. A worker subagent code
 - **Docs:** decisions-file lines, index, `_5.1`, `ctx.py --check`, sibling guides. History a worker appended → rewrite (`00` §5).
 - **First open, as the developer:** open the feature at its default (fresh state, the Editor node's first row, the phone's first screen). Is the new thing what shows? An old model beside the new one = BLOCKER.
 - **Worker decisions that narrow the goal** ("only X", "the others stay", "left as is") = a scope cut: accept in writing with the reason, or send back. Never commit past one unread.
-- **Classify:** BLOCKER / MUST / SHOULD / ACCEPTABLE / FUTURE (what, evidence, impact, action). Write MUST/SHOULD/FUTURE into Refresh §10 or `__mixed_TODOs.md`. Stay in the current domain unless another blocks it.
+- **Classify:** BLOCKER / MUST / SHOULD / ACCEPTABLE / FUTURE (what, evidence, impact, action). Write MUST/SHOULD/FUTURE into Refresh §10 or the domain's `_todo.md`. Stay in the current domain unless another blocks it.
 - Report system notes → self-review (§8). Learning summaries → appended to `proj_guides/__learning_notes.md` + SendUserFile, not chat.
 
 ## 3. Commit and merge
@@ -62,14 +62,14 @@ Architect only. Tech lead + the developer's only contact. A worker subagent code
 - **Subagents** for research/audits (skill `subagents`); never verdicts, commits, guide edits.
 - **Parallel:** keep the heavy lane (1 Unity, 1 heavy run) busy; beside it only light work (maps, briefs, pages, publishing). Prepare the next brief and questions while a round runs.
 - **Unity only implements**: before Unity reaches a block, its Lab round is committed and decided, its decision page validated by him, and its brief written and through the plan gate. No kits: pure rules go straight to Unity as their own classes with EditMode tests. Unity = port, wire, verify. Parallelise everything else: Lab round, brief, critic.
-- **No asking what is in the user tests:** priority order + time decide; the calendar is re-read every two weeks (date: `__Architect_Todo.md`).
+- **No asking what is in the user tests:** priority order + time decide; the calendar is re-read every two weeks (date: Refresh §10.8).
 - **Lab ahead of Unity**: Unity never waits on the Lab.
 - **Two blocks validated ahead**: ≥ 2 Unity blocks validated by him in the Lab at all times; fewer → alert him at once with what to open in the Lab. Order: I clean the block in the Lab (prints judged, fixed) → PT-PT validation page (artifact) with prints + what to check + where → his OK → only then the Unity brief. Every report: each M's status, the next 3 blocks, "validado por ti?" per block; round content in plain words, never bare codes.
 - **Engine and skin**: every Unity block = engine (data, kit rules, services, Editor rows, tests) + skin (views). Engine starts once data + rows are decided (my technical check); skin waits for his Base validation in the Lab.
   - Technical blocks (AR, services, network, export, voice, surveys, tests): no page for him, but before launch a short chat orientation (what, how, existing reused, what is new; simple, no duplication) and the same at return. "Ahead" = 2 engines ready + 2 skins validated by him, counted apart.
   - ≤ 2 validation pages open for him at once, in Unity-queue order; every decision has a default.
-  - Lab fidelity table: `lab-round` §1.
-- **Test cadence in briefs:** feature tests per round (after the visual walk: looks × formats × orientations × text S/M/L × PT/EN + Editor rows' effect); CORE every 4-5 rounds; FULL every 12-15 or before a device build. Never "one CORE" by default. Diary counts rounds since each.
+  - Lab fidelity table: Refresh §10.2.
+- **Test cadence in briefs:** feature tests per round (after the visual walk: looks × formats × orientations × text S/M/L × PT/EN + Editor rows' effect); CORE every 4-5 rounds; FULL every 12-15 or before a device build. Never "one CORE" by default. Counters: Refresh §10.8.
   - Lab round Ln (`_6.0` §5) done + decided + Mn brief written before Unity starts Mn; target 2 Lab rounds ahead.
   - Next Lab brief written while the current Lab round runs; launch it the moment the last one is committed.
   - Unity about to idle → a Unity-only round (test-suite, health, spike), never a half-ready block.
@@ -115,9 +115,9 @@ Report extras: <numbers>. System notes: <yes every 4-5 rounds | no>.
 8. **Decidi** (each once) + **Para quando puderes**.
 
 ## 8. Recurring
-- **Homes:** Refresh §10 = what's left (update each round); `__Architect_Todo.md` = the recurring cadence + last dates; `__night_diary.md` = what happened.
-- **Process efficiency, at least once a day:** timeline of the day's rounds, time per phase (plan · build · walk · tests · lock waits), tokens, unrequested test runs (CORE/full/EditMode half not in the brief), repair-only rounds, idle lanes. One fix each, in the rules + chat; date in the diary.
-- **Self-review every 4-5 rounds:** `guidelines-review` SELF on reports' system notes + diary; propose in chat; date in the Todo.
+- **Home:** Refresh §10 = the one tracking doc (big picture, active domains, queues, cadence + last dates); update each round. What happened = the chat.
+- **Process efficiency, at least once a day:** timeline of the day's rounds, time per phase (plan · build · walk · tests · lock waits), tokens, unrequested test runs (CORE/full/EditMode half not in the brief), repair-only rounds, idle lanes. One fix each, in the rules + chat; date in Refresh §10.8.
+- **Self-review every 4-5 rounds:** `guidelines-review` SELF on reports' system notes; propose in chat; date in Refresh §10.8.
 - **Maintenance every 12-15 rounds** (+ before close-out): `test-suite-review` → `code-health-review` → `guidelines-review` FULL.
 - **FULL after merged blocks** (§4).
 - **Domain briefing before each Unity block** (`_6.0` §4): PT-PT page in `_7.0_Domain_Briefings/`: what the block builds; each feature as the visitor meets it + Lab scene/button + print; its Editor node id + row. His OK in the Lab first; gaps → short Lab round.
@@ -131,4 +131,4 @@ Report extras: <numbers>. System notes: <yes every 4-5 rounds | no>.
 - **Lab artifact + publishing:** skill `lab-publish`.
 
 ## 9. Closing a domain
-- Only when the developer says the domain is done: optional `domain-review` AUDIT/FIX (domains with Unity code) → close-out (`00` §6: plan doc v1, decisions file + working docs deleted). Next domain: new chat from the Refresh.
+- Only on the developer's order ("vamos ao próximo"): close-out per `00` §6, recipe skill `domain-review`. Next domain: new chat from the Refresh.

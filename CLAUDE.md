@@ -1,13 +1,13 @@
 # TileStories
 Unity 6.3 AR framework for stories on tile walls + its HTML Lab prototype.
 
-**Read first:** `proj_guides/__Architect_Refresh.md` (the way of working; §10 = the Architect's board), then your role:
+**Read first:** `proj_guides/__Architect_Refresh.md` (the way of working; §10 = the one tracking doc), then your role:
 - Architect: `proj_guides/__AI_Architect.md`.
 - Worker: `proj_guides/__AI_worker.md` + your brief.
 - Anyone else: answer the developer.
 
 **Never lose** (after a compaction too)
-1. After a compaction: re-read the Refresh + your role (Architect: + `__Architect_Todo.md`; worker: + your brief).
+1. After a compaction: re-read the Refresh + your role (worker: + your brief).
 2. Only the Architect talks to the developer. Worker: questions in its report, recommendation taken, keeps going.
 3. Done = re-derived proof; status words and test counts aren't proof.
 4. Unity: one owner, one job; no compile during a run. One heavy process at a time, ≥ 1.5 GB available.

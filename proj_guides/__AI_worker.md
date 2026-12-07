@@ -4,7 +4,7 @@ Worker only. You build one round, as the Architect's subagent. The developer nev
 ## 0. Start
 1. **Read in full:** the Refresh §1-§9 (`__Architect_Refresh.md`); this packet; `.clinerules/00`-`60`; your must-reads (§1).
 2. **Unity rounds:** run `python tools/ctx.py <Domain> [--focus <folder>]`; read all of it. **Lab rounds:** the Lab `README.md` + `PROTOTYPE_STRUCTURE.md` instead.
-3. **Domain material:** its decisions files (§2), its plan doc (`DOMAINS.md` row; lifecycle `00` §6) + what the round names.
+3. **Domain material:** its decisions files (§2), its plan doc (`proj_guides/domains/<domain>/_<domain>.md` or the `DOMAINS.md` row) + `_todo.md` + what the round names. Domain lifecycle: `00` §6.
 4. **After a compaction:** re-read the Refresh + this packet + the brief; rerun ctx.py. Your plan lives in your report draft + scratch (no shared tracker).
 5. **Order, every round (Lab and Unity):** base inventory (what exists, with paths) → decisions ticked by ID (§2) → existing behaviour + duplicates (§3.2) → plan gate (§3.5) → build only on the Architect's go (he gives it after the developer validated the page).
 
@@ -93,8 +93,8 @@ Worker only. You build one round, as the Architect's subagent. The developer nev
 
 ## 8. Rule map (one line per home)
 - `CLAUDE.md`: pointer to the Refresh + roles + never-lose lines [A edits].
-- `__Architect_Refresh.md` [A]: the top scheme (way of working, order, limits) + the live board §10.
-- `00`: roles, principles, working rules, evidence, guides v1 (no history), concise everywhere, domain docs lifecycle (§6).
+- `__Architect_Refresh.md` [A]: the way of working (§1-§9) + the one tracking doc §10 (big picture, fidelity table §10.2, active domains, queues, cadence).
+- `00`: roles, principles, working rules, evidence, guides v1 (no history), concise everywhere, domain lifecycle + folders (§6).
 - `10`: structure, ctx.py, levels.
 - `20`: code shape, names, headers, logs.
 - `30`: tokens, words, credits, design, accessibility.
