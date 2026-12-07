@@ -54,6 +54,7 @@ namespace TileStories.Services
                 foreach (var o in m.options) d.Options.Add(new MaterialOptionDef(o.key, o.name, o.values, o.value));
                 t.Materials.Add(d);
             }
+            t.HandLines.AddRange(asset.HandLines);
             return t;
         }
 

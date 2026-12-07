@@ -42,6 +42,9 @@ namespace TileStories.Services
         [Tooltip("The named surfaces (Glass, Solid, Ink, Balloon, Paper, Wood, Brass, Photo scrim) and their options' values")]
         [SerializeField] private List<ThemeMaterial> materials = new();
 
+        [Tooltip("The hand generator's line kinds (theme.json > hand): hand, brush, gen; each its thin and thick share of the line and its breaks")]
+        [SerializeField] private List<ThemeHandLine> handLines = new();
+
         [Tooltip("The two type roles (display, body): font keys of the font library and the selectors that speak in the display face")]
         [SerializeField] private ThemeType type = new();
 
@@ -63,6 +66,7 @@ namespace TileStories.Services
         public IReadOnlyList<ThemeStyle> Styles => styles;
         public IReadOnlyList<ThemeOfStyle> Themes => themes;
         public IReadOnlyList<ThemeMaterial> Materials => materials;
+        public IReadOnlyList<ThemeHandLine> HandLines => handLines;
         // The keys of the theme's modes, in the asset's order (what ProfileRule.Mode chooses among)
         public IReadOnlyList<string> ModeKeys => modes.ConvertAll(m => m.key);
 
@@ -113,7 +117,7 @@ namespace TileStories.Services
 #if UNITY_EDITOR
         // Replace every value at once (ThemeTableImport: the Lab's theme); the key, default mode and type stay
         public void ReplaceValues(ThemeTokenSet newShared, ThemeTokenSet newCard, List<ThemeMode> newModes, List<ThemeKnobOption> newKnobs,
-            List<ThemeStyle> newStyles, List<ThemeOfStyle> newThemes, List<ThemeMaterial> newMaterials)
+            List<ThemeStyle> newStyles, List<ThemeOfStyle> newThemes, List<ThemeMaterial> newMaterials, List<ThemeHandLine> newHandLines)
         {
             shared = newShared;
             card = newCard;
@@ -122,6 +126,7 @@ namespace TileStories.Services
             styles = newStyles;
             themes = newThemes;
             materials = newMaterials;
+            handLines = newHandLines;
             _resolvers = null;
         }
 #endif
@@ -311,5 +316,12 @@ namespace TileStories.Services
         public string name;
         public List<string> values = new();
         public string value = "";
+    }
+
+    [Serializable]
+    public sealed class ThemeHandLine
+    {
+        public string key;
+        public float lo = 1, hi = 1, breaks;
     }
 }

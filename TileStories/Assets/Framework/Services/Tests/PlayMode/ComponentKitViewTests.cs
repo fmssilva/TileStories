@@ -162,7 +162,8 @@ namespace TileStories.Tests
 
         private (string ground, string face, string shape) Signs(Look l, VisualElement part, VisualElement words, bool picture)
         {
-            var bg = part.resolvedStyle.backgroundColor;
+            var hand = Hand(part);
+            var bg = hand != null ? hand.Face : part.resolvedStyle.backgroundColor;
             string ground;
             if (picture) ground = "picture";
             else if (bg.a < GlassAlphaBelow) ground = "glass";
@@ -177,12 +178,17 @@ namespace TileStories.Tests
             var masked = part as TsMaskedImage ?? part.Q<TsMaskedImage>();
             float radius = part.resolvedStyle.borderTopLeftRadius, half = part.layout.height / 2f;
             string shape = masked != null && masked.MotifShown != "soft" ? masked.MotifShown
+                : hand != null ? (hand.Shape == HandShapeKind.Pill ? "pill" : "rect")
                 : radius >= half - LayoutTolerancePx ? "pill" : "rect";
             _measured += $" [{part.name}: radius {radius:0.#}, height {part.layout.height:0.#}, ground {bg}]";
             return (ground, face, shape);
         }
 
         private string _measured = "";
+
+        private static HandSpec Hand(VisualElement part) => part.Children().OfType<TsRoughFrame>().FirstOrDefault()?.Spec;
+
+        private static Color Ground(VisualElement part) => Hand(part)?.Face ?? part.resolvedStyle.backgroundColor;
 
         private static int Differ((string g, string f, string s) a, (string g, string f, string s) b) =>
             (a.g != b.g ? 1 : 0) + (a.f != b.f ? 1 : 0) + (a.s != b.s ? 1 : 0);
@@ -218,8 +224,8 @@ namespace TileStories.Tests
                 var on = l.Seg.Items[1];
                 Assert.IsTrue(on.ClassListContains("ts-seg__item--on"), $"{l}: the chosen segment is marked");
                 var expected = Token(l, l.Style == "playful" ? "--ts-accent" : "--ts-surface");
-                AssertColour(expected, on.resolvedStyle.backgroundColor, $"{l}: the chosen segment's ground ({(l.Style == "playful" ? "accent fill" : "raised thumb")})");
-                AssertColour(new Color(0, 0, 0, 0), l.Seg.Items[0].resolvedStyle.backgroundColor, $"{l}: an unchosen segment lays no ground");
+                AssertColour(expected, Ground(on), $"{l}: the chosen segment's ground ({(l.Style == "playful" ? "accent fill" : "raised thumb")})");
+                AssertColour(new Color(0, 0, 0, 0), Ground(l.Seg.Items[0]), $"{l}: an unchosen segment lays no ground");
                 Assert.IsFalse(l.Seg.IsList, $"{l}: short words stay segments");
                 Assert.IsTrue(l.SegList.IsList, $"{l}: a word wider than its segment turns the group into a list of rows");
             }

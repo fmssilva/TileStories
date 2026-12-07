@@ -48,24 +48,26 @@
 .ts-chip--over-media { background-color: var(--ts-chrome-glass-hero); border-color: var(--ts-chrome-line-hero); }
 .ts-chip--over-media > .ts-chip__words, .ts-chip--over-media > .ts-icon { color: var(--ts-on-scrim); }
 
-/* Playful: the frame carries the fill; the chip lays no ground and no border */
-.ts-style-balloons .ts-chip { border-width: 0; background-color: var(--ts-clear); border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
-.ts-style-balloons .ts-chip > .ts-frame { display: flex; }
-.ts-style-balloons.ts-mode-light .ts-chip > .ts-frame { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/chip-up.png#chip-up"); }
-.ts-style-balloons.ts-mode-dark .ts-chip > .ts-frame { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/chip-up-d.png#chip-up-d"); }
-.ts-style-balloons.ts-mode-light .ts-chip--on > .ts-frame { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/chip-on-up.png#chip-on-up"); }
-.ts-style-balloons.ts-mode-dark .ts-chip--on > .ts-frame { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/chip-on-up-d.png#chip-on-up-d"); }
-.ts-style-balloons.ts-mode-light .ts-chip:active > .ts-frame, .ts-style-balloons.ts-mode-light .ts-chip.ts--pressed > .ts-frame { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/chip.png#chip"); }
-.ts-style-balloons.ts-mode-dark .ts-chip:active > .ts-frame, .ts-style-balloons.ts-mode-dark .ts-chip.ts--pressed > .ts-frame { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/chip-d.png#chip-d"); }
-.ts-style-balloons .ts-chip:active, .ts-style-balloons .ts-chip.ts--pressed { translate: var(--ts-outline-width) var(--ts-outline-width); scale: 1 1; }
+/* Playful: the hand generator's pill carries the fill (TsRoughFrame); the chip's own ground and border clear, its box unchanged */
+.ts-style-balloons .ts-chip { border-color: var(--ts-clear); background-color: var(--ts-clear); }
+.ts-style-balloons .ts-chip > .ts-frame {
+    display: flex;
+    --hand: "pill";
+    --hand-face: var(--ts-tonal);
+    --hand-lip: "--ts-lip-s";
+    --hand-lip-col: var(--ts-shadow-hard);
+    --hand-lw: 0.85;
+}
+.ts-style-balloons .ts-chip > .ts-ring { display: none; }
+.ts-style-balloons .ts-chip--on > .ts-frame { --hand-face: var(--ts-accent); }
 .ts-style-balloons .ts-chip--on > .ts-chip__words, .ts-style-balloons .ts-chip--on > .ts-chip__check { color: var(--ts-on-accent); }
-/* W's light chip-on frame is a navy plate (its own fill): white words on it, until the Hand-drawn frames replace W's (APPU A3) */
-.ts-style-balloons.ts-mode-light .ts-chip--on > .ts-chip__words, .ts-style-balloons.ts-mode-light .ts-chip--on > .ts-chip__check { color: var(--ts-surface); }
-/* ...but pressed, the frame is the plain chip (W's chip / chip-d, the ground's own): the mode's ink words, both modes */
-.ts-style-balloons .ts-chip--on:active > .ts-chip__words, .ts-style-balloons .ts-chip--on:active > .ts-chip__check,
-.ts-style-balloons .ts-chip--on.ts--pressed > .ts-chip__words, .ts-style-balloons .ts-chip--on.ts--pressed > .ts-chip__check { color: var(--ts-ink); }
-.ts-style-balloons .ts-chip--over-media { border-width: var(--ts-line-width); background-color: var(--ts-chrome-glass-hero); border-top-left-radius: var(--ts-chip-radius); border-top-right-radius: var(--ts-chip-radius); border-bottom-left-radius: var(--ts-chip-radius); border-bottom-right-radius: var(--ts-chip-radius); }
-.ts-style-balloons .ts-chip--over-media > .ts-frame { display: none; }
+.ts-style-balloons .ts-chip:disabled > .ts-frame { --hand-lip: "0"; }
+.ts-style-balloons .ts-chip:focus > .ts-frame, .ts-style-balloons .ts-chip.ts--focus > .ts-frame { --hand-ring: var(--ts-accent-ring); }
+.ts-style-balloons .ts-chip:active > .ts-frame, .ts-style-balloons .ts-chip.ts--pressed > .ts-frame { --hand-lip: "0"; }
+.ts-style-balloons .ts-chip:active, .ts-style-balloons .ts-chip.ts--pressed { translate: 0 var(--ts-lip-s); scale: 1 1; }
+.ts-style-balloons .ts-chip--over-media > .ts-frame { --hand-face: var(--ts-glass-over); --hand-ink: var(--ts-glass-over-edge); --hand-lip: "0"; }
+.ts-style-balloons .ts-chip--over-media > .ts-chip__words, .ts-style-balloons .ts-chip--over-media > .ts-icon { color: var(--ts-glass-over-ink); }
+.ts-style-balloons .ts-chip--over-media:active, .ts-style-balloons .ts-chip--over-media.ts--pressed { translate: 0 0; }
 .ts-motion-reduced .ts-chip:active, .ts-motion-reduced .ts-chip.ts--pressed { scale: 1 1; translate: 0 0; }
 
 /* the row (TsChipRow): one scrolling line that fades at its far edge only while it overflows, room at its end; or wrapped */

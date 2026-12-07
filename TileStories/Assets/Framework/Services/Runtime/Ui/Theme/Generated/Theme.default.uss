@@ -1086,7 +1086,7 @@
     --ts-glass-over-shadow: var(--ts-pal-balloons-slate-900);
     --ts-glass-over-on: var(--ts-pal-balloons-blue-800);
     --ts-tonal: var(--ts-pal-balloons-blue-700);
-    --ts-outline: var(--ts-pal-balloons-slate-900);
+    --ts-outline: var(--ts-pal-balloons-stone-50-e);
     --ts-shadow-hard: var(--ts-pal-balloons-slate-900);
     --ts-action-button: var(--ts-pal-balloons-blue-700);
     --ts-tag: var(--ts-pal-balloons-blue-700);

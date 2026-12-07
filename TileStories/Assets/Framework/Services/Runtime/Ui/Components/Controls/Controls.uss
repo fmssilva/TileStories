@@ -83,12 +83,23 @@
 .ts-seg.ts-seg--list .ts-seg__item--on > .ts-seg__words { color: var(--ts-ink); }
 .ts-seg--list .ts-seg__words, .ts-seg--list .ts-seg__item--on > .ts-seg__words { color: var(--ts-ink); -unity-text-align: middle-left; }
 .ts-motion-reduced .ts-seg__item { transition-duration: var(--ts-duration-fade); transition-timing-function: linear; }
-/* Playful: the track on the input frame (input-up per mode) */
-.ts-style-balloons .ts-seg { border-width: 0; background-color: var(--ts-clear); border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
-.ts-style-balloons .ts-seg > .ts-frame { display: flex; }
-.ts-style-balloons.ts-mode-light .ts-seg > .ts-frame { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/input-up.png#input-up"); }
-.ts-style-balloons.ts-mode-dark .ts-seg > .ts-frame { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/input-up-d.png#input-up-d"); }
-.ts-style-balloons .ts-seg--list > .ts-frame { display: none; }
+/* Playful: the track a hand-drawn box, the chosen segment a hand-drawn pill on it (TsRoughFrame); the box unchanged */
+.ts-style-balloons .ts-seg { border-color: var(--ts-clear); background-color: var(--ts-clear); }
+.ts-style-balloons .ts-seg > .ts-frame {
+    display: flex;
+    --hand: "box";
+    --hand-r: "--ts-radius-l";
+    --hand-face: var(--ts-tonal);
+    --hand-lip: "--ts-lip-m";
+    --hand-lip-col: var(--ts-shadow-hard);
+}
+.ts-style-balloons .ts-seg > .ts-ring { display: none; }
+.ts-style-balloons .ts-seg__item--on, .ts-style-balloons .ts-seg--selected-fill .ts-seg__item--on { border-color: var(--ts-clear); background-color: var(--ts-clear); }
+.ts-style-balloons .ts-seg__item--on > .ts-frame { display: flex; --hand: "pill"; --hand-face: var(--ts-surface); --hand-lip: "--ts-lip-s"; --hand-lip-col: var(--ts-shadow-hard); --hand-lw: 0.8; }
+.ts-style-balloons .ts-seg--selected-fill .ts-seg__item--on > .ts-frame { --hand-face: var(--ts-accent); }
+.ts-style-balloons .ts-seg.ts--focus .ts-seg__item--on > .ts-frame, .ts-style-balloons .ts-seg__item:focus > .ts-frame { --hand-ring: var(--ts-accent-ring); }
+.ts-style-balloons .ts-seg.ts-seg--list > .ts-frame { --hand-r: "--ts-radius-m"; --hand-face: var(--ts-clear); --hand-lip: "0"; }
+.ts-style-balloons .ts-seg.ts-seg--list .ts-seg__item--on > .ts-frame { --hand: "none"; }
 
 /* ----- Slider: Unity's Slider as the track, its fill in the accent, a 28 pt knob in a 48 pt target; the head and the marks ----- */
 .ts-slider { width: 100%; }

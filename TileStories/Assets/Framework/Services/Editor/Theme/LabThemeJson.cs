@@ -85,6 +85,15 @@ namespace TileStories.Editor
                     d.Options.Add(new MaterialOptionDef(Str(o, "key"), Str(o, "name"), ((o.Get("values") as JsonArray)?.Items ?? new List<JsonNode>()).Select(Text), Text(o.Get("def"))));
                 t.Materials.Add(d);
             }
+            if (th.Get("hand") is JsonObject hand)
+            {
+                Line("hand", hand.Get("hand") as JsonObject);
+                if (hand.Get("kinds") is JsonObject kinds) foreach (var kv in kinds.Members) Line(kv.Key, kv.Value as JsonObject);
+                void Line(string key, JsonObject o)
+                {
+                    if (o != null) t.HandLines.Add(new ThemeHandLine { key = key, lo = (float)Num(o, "lo"), hi = (float)Num(o, "hi"), breaks = (float)Num(o, "breaks") });
+                }
+            }
             r.Table = t;
             r.GlassBright = Num(th, "glassBright");
             var ex = Obj(root.Get("expected"), "expected");

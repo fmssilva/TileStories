@@ -1,213 +1,238 @@
+using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // Playful's hand-drawn frame drawn in code along the whole edge (the RoughFrame spike, Wobble knob).
-    // Painter2D in generateVisualContent: the element's rounded box walked in short steps, each point pushed across the edge by a seeded
-    // noise of the wobble's amplitude, with an optional tail on any side in the same outline (its tip never wobbles, so the line meets
-    // there). Rebuilt on every resize (GeometryChangedEvent), so a long frame never stretches a 9-slice. Drawn as the Lab's .ts-drawn: a
-    // hard shadow in the same wobble (--ts-rough-shadow), the face (--ts-rough-face), the ink line (the element's text colour at its
-    // border width); with no face set only the line. --ts-rough-wobble, when set, is the amplitude (the look's --ts-wobble). Spike:
-    // LastBuildMs is the path's build time (the Editor's frame cost); the device check is antialiasing and frame time.
+    // Playful's hand-drawn part: HandShapeRule's drawing of the --hand* spec its USS sets (the Lab's frames.js contract), painted past its box.
     [UxmlElement]
     public partial class TsRoughFrame : VisualElement
     {
         public const string Block = "ts-rough-frame";
         public static readonly string[] Sides = { "bottom", "top", "left", "right" };
-        // One step along the edge (panel px) and the corner's steps
-        private const float StepPx = 6f;
-        private const int CornerSteps = 6;
-        // The tail's half width as a share of its depth (a speech bubble's)
+        private const float TallPill = 72f;
         private const float TailHalfShare = 0.8f;
-        // The hard shadow's offset in line widths, right and down (the Lab's 3 x 4 px at its 2 px line)
-        private const float ShadowRightLines = 1.5f, ShadowDownLines = 2f;
 
-        private static readonly CustomStyleProperty<Color> FaceProperty = new("--ts-rough-face");
-        private static readonly CustomStyleProperty<Color> ShadowProperty = new("--ts-rough-shadow");
-        private static readonly CustomStyleProperty<float> WobbleProperty = new("--ts-rough-wobble");
+        private static readonly CustomStyleProperty<string> ShapeProperty = new("--hand");
+        private static readonly CustomStyleProperty<Color> FaceProperty = new("--hand-face");
+        private static readonly CustomStyleProperty<Color> InkProperty = new("--hand-ink");
+        private static readonly CustomStyleProperty<Color> LipColProperty = new("--hand-lip-col");
+        private static readonly CustomStyleProperty<Color> RingProperty = new("--hand-ring");
+        private static readonly CustomStyleProperty<string> LipProperty = new("--hand-lip");
+        private static readonly CustomStyleProperty<string> LipXProperty = new("--hand-lip-x");
+        private static readonly CustomStyleProperty<string> RadiusProperty = new("--hand-r");
+        private static readonly CustomStyleProperty<float> LineProperty = new("--hand-lw");
+        private static readonly CustomStyleProperty<float> BreaksProperty = new("--hand-breaks");
+        private static readonly CustomStyleProperty<string> VolumeProperty = new("--hand-volume");
+        private static readonly CustomStyleProperty<string> ShineProperty = new("--hand-shine");
+        private static readonly CustomStyleProperty<string> OpenProperty = new("--hand-open");
+        private static readonly CustomStyleProperty<string> StitchProperty = new("--hand-stitch");
 
-        private int _seed = 1;
-        private float _wobble = 1.5f;
-        private float _tailAt = -1f;
-        private float _tail = 12f;
+        private struct Contract
+        {
+            public string Shape, Lip, LipX, Radius, Volume, Shine, Open, Stitch;
+            public Color Face, Ink, LipCol, Ring;
+            public bool HasInk, HasLipCol;
+            public float Line, Breaks;
+            public bool HasBreaks;
+        }
+
+        private Contract _c;
+        private int _seed = -1;
+        private float _tailAt = -1f, _tail = 12f;
         private string _tailSide = "bottom";
-        private Color _face, _shadow;
+        private string _key;
+        private HandGeometry _geo;
 
-        // The path's last build time in milliseconds (the spike's measure)
-        public float LastBuildMs { get; private set; }
-        // The points of the last outline (the spike's test reads its count)
-        public int LastPointCount { get; private set; }
-        // The tail's tip of the last outline, in the frame's own space (NaN when it has no tail)
-        public Vector2 LastTailTip { get; private set; } = new(float.NaN, float.NaN);
+        public int BuildCount { get; private set; }
+        public HandSpec Spec { get; private set; }
 
         public TsRoughFrame()
         {
             AddToClassList(Block);
             pickingMode = PickingMode.Ignore;
             generateVisualContent += Draw;
-            RegisterCallback<GeometryChangedEvent>(_ => MarkDirtyRepaint());
-            RegisterCallback<CustomStyleResolvedEvent>(e =>
-            {
-                _face = e.customStyle.TryGetValue(FaceProperty, out var face) ? face : default;
-                _shadow = e.customStyle.TryGetValue(ShadowProperty, out var shadow) ? shadow : default;
-                if (e.customStyle.TryGetValue(WobbleProperty, out float wobble)) _wobble = Mathf.Max(0f, wobble);
-                MarkDirtyRepaint();
-            });
+            RegisterCallback<GeometryChangedEvent>(_ => Refresh());
+            RegisterCallback<CustomStyleResolvedEvent>(e => { _c = Read(e.customStyle); Refresh(); });
         }
 
-        // The seed (Neat, Sketchy, Doodle are three seeds of one drawing)
-        [UxmlAttribute] public int Seed { get => _seed; set { _seed = value; MarkDirtyRepaint(); } }
-        // How far the line wanders across the edge (panel px; the --ts-wobble token's value); 0 = a clean line
-        [UxmlAttribute] public float Wobble { get => _wobble; set { _wobble = Mathf.Max(0f, value); MarkDirtyRepaint(); } }
-        // Where the tail sits along its side (0..1 of the side's length, from the left or the top); below 0 = no tail
-        [UxmlAttribute] public float TailAt { get => _tailAt; set { _tailAt = value; MarkDirtyRepaint(); } }
-        // The tail's depth out of the box (panel px; the --ts-bubble-tail token's value), kept inside the element
-        [UxmlAttribute] public float Tail { get => _tail; set { _tail = Mathf.Max(0f, value); MarkDirtyRepaint(); } }
-        // The side the tail points from: bottom, top, left or right
-        [UxmlAttribute] public string TailSide { get => _tailSide; set { _tailSide = System.Array.IndexOf(Sides, value) >= 0 ? value : "bottom"; MarkDirtyRepaint(); } }
+        [UxmlAttribute] public int Seed { get => _seed; set { _seed = value; Refresh(); } }
+        [UxmlAttribute] public float TailAt { get => _tailAt; set { _tailAt = value; Refresh(); } }
+        [UxmlAttribute] public float Tail { get => _tail; set { _tail = Mathf.Max(0f, value); Refresh(); } }
+        [UxmlAttribute] public string TailSide { get => _tailSide; set { _tailSide = Array.IndexOf(Sides, value) >= 0 ? value : "bottom"; Refresh(); } }
 
-        // The box the outline is drawn round inside the element: in by the line, the wobble, the tail on its side and the shadow
         public Rect BodyRect()
         {
             var r = contentRect;
-            float line = Mathf.Max(1f, resolvedStyle.borderTopWidth);
-            float inset = line * 0.5f + _wobble;
-            bool tail = _tailAt >= 0f;
-            float right = _shadow.a > 0f ? line * ShadowRightLines : 0f, down = _shadow.a > 0f ? line * ShadowDownLines : 0f;
-            float l = inset + (tail && _tailSide == "left" ? _tail : 0f), t = inset + (tail && _tailSide == "top" ? _tail : 0f);
-            float rr = inset + right + (tail && _tailSide == "right" ? _tail : 0f), b = inset + down + (tail && _tailSide == "bottom" ? _tail : 0f);
+            if (_tailAt < 0f) return r;
+            float l = _tailSide == "left" ? _tail : 0f, t = _tailSide == "top" ? _tail : 0f;
+            float rr = _tailSide == "right" ? _tail : 0f, b = _tailSide == "bottom" ? _tail : 0f;
             return new Rect(r.x + l, r.y + t, r.width - l - rr, r.height - t - b);
         }
 
-        private void Draw(MeshGenerationContext mgc)
+        private static Contract Read(ICustomStyle s)
         {
-            var r = contentRect;
-            if (r.width < 1f || r.height < 1f) return;
-            var watch = Stopwatch.StartNew();
-            float line = Mathf.Max(1f, resolvedStyle.borderTopWidth);
-            var box = BodyRect();
-            if (box.width < 1f || box.height < 1f) return;
-            float radius = Mathf.Min(resolvedStyle.borderTopLeftRadius, Mathf.Min(box.width, box.height) * 0.5f);
-            // - a tail needs a straight run under its base: a side shorter than the corners leave gets smaller corners
+            var c = new Contract();
+            s.TryGetValue(ShapeProperty, out c.Shape);
+            s.TryGetValue(FaceProperty, out c.Face);
+            c.HasInk = s.TryGetValue(InkProperty, out c.Ink);
+            c.HasLipCol = s.TryGetValue(LipColProperty, out c.LipCol);
+            s.TryGetValue(RingProperty, out c.Ring);
+            s.TryGetValue(LipProperty, out c.Lip);
+            s.TryGetValue(LipXProperty, out c.LipX);
+            s.TryGetValue(RadiusProperty, out c.Radius);
+            if (!s.TryGetValue(LineProperty, out c.Line)) c.Line = 1f;
+            c.HasBreaks = s.TryGetValue(BreaksProperty, out c.Breaks);
+            s.TryGetValue(VolumeProperty, out c.Volume);
+            s.TryGetValue(ShineProperty, out c.Shine);
+            s.TryGetValue(OpenProperty, out c.Open);
+            s.TryGetValue(StitchProperty, out c.Stitch);
+            return c;
+        }
+
+        private void Refresh()
+        {
+            var spec = BuildSpec(out var shift);
+            string key = spec == null ? null : spec.Key() + shift;
+            if (key == _key) return;
+            _key = key;
+            Spec = spec;
+            _geo = spec == null ? null : HandShapeRule.Build(spec);
+            if (_geo != null)
+            {
+                BuildCount++;
+                foreach (var poly in _geo.Polys) for (int i = 0; i < poly.Points.Length; i++) poly.Points[i] += shift;
+            }
+            MarkDirtyRepaint();
+        }
+
+        private HandSpec BuildSpec(out Vector2 shift)
+        {
+            shift = Vector2.zero;
+            string shape = Clean(_c.Shape);
+            float w = layout.width, h = layout.height;
+            if (shape == "" || shape == "none" || float.IsNaN(w) || w < 1f || h < 1f) return null;
+            if (parent != null)
+            {
+                var b = parent.resolvedStyle;
+                shift = new Vector2(-b.borderLeftWidth, -b.borderTopWidth);
+                w += b.borderLeftWidth + b.borderRightWidth;
+                h += b.borderTopWidth + b.borderBottomWidth;
+            }
+            if (!ThemeController.TryResolverFor(this, out var theme)) return null;
+            var kind = shape switch { "pill" => HandShapeKind.Pill, "circle" => HandShapeKind.Circle, "hill" => HandShapeKind.Hill, "brush" => HandShapeKind.Brush, _ => HandShapeKind.Box };
+            float radius = Px(theme, _c.Radius);
+            if (kind == HandShapeKind.Pill && h > TallPill) { kind = HandShapeKind.Box; radius = Px(theme, "--ts-radius-xl"); }
+            var line = HandLine.For(ThemeController.Load(ThemeController.DefaultThemeKey));
+            float wobble = Px(theme, "--ts-wobble");
+            var spec = new HandSpec
+            {
+                Shape = kind, W = w, H = h, R = radius, Seed = _seed >= 0 ? _seed : AutoSeed(),
+                Lw = Px(theme, "--ts-outline-width") * _c.Line, Lo = line.lo, Hi = line.hi, Breaks = _c.HasBreaks ? _c.Breaks : line.breaks,
+                Amp = Mathf.Min(wobble, Mathf.Min(w, h) * 0.06f), Lip = Px(theme, _c.Lip), LipDx = Px(theme, _c.LipX),
+                Face = _c.Face, Ink = _c.HasInk ? _c.Ink : Colour(theme, "--ts-outline"),
+                InkAlt = new[] { Colour(theme, "--ts-outline"), Colour(theme, "--ts-shadow-hard"), Colour(theme, "--ts-ink"), Colour(theme, "--ts-sheet-open") },
+                LipCol = _c.HasLipCol ? _c.LipCol : Colour(theme, "--ts-shadow-hard"),
+                Shine = !line.volume || Clean(_c.Shine) == "none" ? default : Colour(theme, "--ts-shine"),
+                Volume = line.volume && Clean(_c.Volume) == "on", Ring = _c.Ring, RingGap = Px(theme, "--ts-focus-gap") is var g && g > 0 ? g : 3,
+                OpenBottom = Clean(_c.Open) == "b", Stitch = Clean(_c.Stitch) == "on",
+            };
             if (_tailAt >= 0f)
             {
-                float side = _tailSide == "left" || _tailSide == "right" ? box.height : box.width;
-                radius = Mathf.Min(radius, Mathf.Max(0f, (side - 2f * _tail * TailHalfShare) * 0.5f));
+                char side = _tailSide[0];
+                float len = side == 't' || side == 'b' ? w : h;
+                spec.Tail = new HandTail { Side = side, Pos = _tailAt * len, Depth = _tail, Half = _tail * TailHalfShare, Inside = true };
+                spec.R = Mathf.Min((float)spec.R, Mathf.Max(0f, (len - 4.4f * _tail * TailHalfShare) / 2f));
             }
-            var points = new List<Vector2>();
-            int n = 0;
-            LastTailTip = new Vector2(float.NaN, float.NaN);
-            foreach (var pt in Outline(box, radius))
-            {
-                if (pt.normal == Vector2.zero) LastTailTip = pt.point;
-                points.Add(pt.point + pt.normal * (_wobble * Noise(_seed, n)));
-                n++;
-            }
+            return spec;
+        }
+
+        private int AutoSeed()
+        {
+            var part = parent;
+            if (part == null) return 0;
+            int at = part.parent?.IndexOf(part) ?? 0;
+            foreach (string c in part.GetClasses()) return Math.Max(0, at) + c.Length % 7;
+            return Math.Max(0, at);
+        }
+
+        private static string Clean(string v) => (v ?? "").Trim().Trim('"');
+
+        private static float Px(ThemeResolver theme, string v)
+        {
+            v = Clean(v);
+            if (v == "") return 0f;
+            if (v.StartsWith("--")) return theme.TryPixels(v, out float px) ? px : theme.TryNumber(v, out float n) ? n : 0f;
+            return float.TryParse(v.Replace("px", ""), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out float f) ? f : 0f;
+        }
+
+        private static Color Colour(ThemeResolver theme, string token) => theme.TryColour(token, out var c) ? c : default;
+
+        private void Draw(MeshGenerationContext mgc)
+        {
+            if (_geo == null) return;
             var p = mgc.painter2D;
-            p.lineJoin = LineJoin.Round;
-            p.lineCap = LineCap.Round;
-            if (_shadow.a > 0f)
+            foreach (var poly in _geo.Polys)
             {
-                var offset = new Vector2(line * ShadowRightLines, line * ShadowDownLines);
-                Path(p, points, offset);
-                p.fillColor = _shadow;
+                if (poly.Points.Length < 2) continue;
+                if (poly.Stroke > 0f) { Dashes(p, poly); continue; }
+                p.fillColor = poly.Fill;
+                p.BeginPath();
+                p.MoveTo(poly.Points[0]);
+                for (int i = 1; i < poly.Points.Length; i++) p.LineTo(poly.Points[i]);
+                p.ClosePath();
                 p.Fill();
             }
-            Path(p, points, Vector2.zero);
-            if (_face.a > 0f)
-            {
-                p.fillColor = _face;
-                p.Fill();
-            }
-            p.strokeColor = resolvedStyle.color;
-            p.lineWidth = line;
-            p.Stroke();
-            LastPointCount = n;
-            LastBuildMs = (float)watch.Elapsed.TotalMilliseconds;
         }
 
-        private static void Path(Painter2D p, List<Vector2> points, Vector2 offset)
+        private static void Dashes(Painter2D p, HandPoly poly)
         {
+            const float on = 5f, off = 4f;
+            p.strokeColor = poly.Fill;
+            p.lineWidth = poly.Stroke;
+            float walked = 0f;
+            var pts = poly.Points;
             p.BeginPath();
-            for (int i = 0; i < points.Count; i++)
-                if (i == 0) p.MoveTo(points[i] + offset); else p.LineTo(points[i] + offset);
-            p.ClosePath();
-        }
-
-        // The rounded box walked clockwise from the top-left corner's end, a point every StepPx with its outward normal; the tail on its
-        // side (its tip with a zero normal: never moved)
-        private IEnumerable<(Vector2 point, Vector2 normal)> Outline(Rect b, float radius)
-        {
-            Vector2 tl = new Vector2(b.xMin + radius, b.yMin + radius), tr = new Vector2(b.xMax - radius, b.yMin + radius);
-            Vector2 br = new Vector2(b.xMax - radius, b.yMax - radius), bl = new Vector2(b.xMin + radius, b.yMax - radius);
-            foreach (var e in Side("top", new Vector2(tl.x, b.yMin), new Vector2(tr.x, b.yMin), Vector2.down, b)) yield return e;
-            foreach (var c in Corner(tr, radius, -90f)) yield return c;
-            foreach (var e in Side("right", new Vector2(b.xMax, tr.y), new Vector2(b.xMax, br.y), Vector2.right, b)) yield return e;
-            foreach (var c in Corner(br, radius, 0f)) yield return c;
-            foreach (var e in Side("bottom", new Vector2(br.x, b.yMax), new Vector2(bl.x, b.yMax), Vector2.up, b)) yield return e;
-            foreach (var c in Corner(bl, radius, 90f)) yield return c;
-            foreach (var e in Side("left", new Vector2(b.xMin, bl.y), new Vector2(b.xMin, tl.y), Vector2.left, b)) yield return e;
-            foreach (var c in Corner(tl, radius, 180f)) yield return c;
-        }
-
-        // One straight side from `from` to `to`; with the tail on it: along to its base, out to its tip, back in, then on
-        private IEnumerable<(Vector2, Vector2)> Side(string side, Vector2 from, Vector2 to, Vector2 normal, Rect b)
-        {
-            if (_tailAt < 0f || _tailSide != side)
+            for (int i = 0; i < pts.Length; i++)
             {
-                foreach (var e in Edge(from, to, normal)) yield return e;
-                yield break;
+                Vector2 a = pts[i], b = pts[(i + 1) % pts.Length];
+                float len = Vector2.Distance(a, b);
+                for (float t = 0f; t < len;)
+                {
+                    float phase = walked % (on + off), step = Mathf.Min(len - t, phase < on ? on - phase : on + off - phase);
+                    if (phase < on) { p.MoveTo(Vector2.Lerp(a, b, t / len)); p.LineTo(Vector2.Lerp(a, b, (t + step) / len)); }
+                    t += step; walked += step;
+                }
             }
-            bool across = side == "top" || side == "bottom";
-            float half = _tail * TailHalfShare;
-            float lo = Mathf.Min(across ? from.x : from.y, across ? to.x : to.y) + half, hi = Mathf.Max(across ? from.x : from.y, across ? to.x : to.y) - half;
-            float at = Mathf.Clamp(across ? b.xMin + _tailAt * b.width : b.yMin + _tailAt * b.height, lo, Mathf.Max(lo, hi));
-            var dir = (to - from).normalized;
-            var mid = across ? new Vector2(at, from.y) : new Vector2(from.x, at);
-            var baseIn = mid - dir * half;
-            var baseOut = mid + dir * half;
-            foreach (var e in Edge(from, baseIn, normal)) yield return e;
-            yield return (baseIn, normal);
-            yield return (mid + normal * _tail, Vector2.zero);
-            foreach (var e in Edge(baseOut, to, normal)) yield return e;
+            p.Stroke();
         }
+    }
 
-        private static IEnumerable<(Vector2, Vector2)> Edge(Vector2 from, Vector2 to, Vector2 normal)
-        {
-            int steps = Mathf.Max(1, Mathf.CeilToInt(Vector2.Distance(from, to) / StepPx));
-            for (int i = 0; i < steps; i++) yield return (Vector2.Lerp(from, to, (float)i / steps), normal);
-        }
+    public readonly struct HandLine
+    {
+        public readonly float lo, hi, breaks;
+        public readonly bool volume;
 
-        // A quarter circle from `startDeg` (screen degrees, y down) clockwise
-        private static IEnumerable<(Vector2, Vector2)> Corner(Vector2 centre, float radius, float startDeg)
+        private HandLine(float lo, float hi, float breaks, bool volume) { this.lo = lo; this.hi = hi; this.breaks = breaks; this.volume = volume; }
+
+        public static HandLine For(ThemeAsset theme)
         {
-            for (int i = 0; i < CornerSteps; i++)
+            ThemeMaterial balloon = null;
+            if (theme != null) foreach (var m in theme.Materials) if (m.key == "balloon") balloon = m;
+            string Opt(string k) { if (balloon != null) foreach (var o in balloon.options) if (o.key == k) return o.value; return ""; }
+            string kind = Opt("outline");
+            if (kind == "" || kind == "w") kind = "hand";
+            float lo = 0.62f, hi = 1.32f, breaks = 1f;
+            if (theme != null) foreach (var l in theme.HandLines) if (l.key == kind) { lo = l.lo; hi = l.hi; breaks = l.breaks; }
+            if (kind == "hand")
             {
-                float a = (startDeg + 90f * i / CornerSteps) * Mathf.Deg2Rad;
-                var dir = new Vector2(Mathf.Cos(a), Mathf.Sin(a));
-                yield return (centre + dir * radius, dir);
+                lo = Num(Opt("lineLo"), lo); hi = Num(Opt("lineHi"), hi); breaks = Num(Opt("lineBreaks"), breaks);
             }
+            return new HandLine(lo, hi, breaks, Opt("volume") != "off");
         }
 
-        // A smooth seeded noise in -1..1 along the outline (two summed sines with seeded phases): the same seed draws the same line
-        public static float Noise(int seed, int i)
-        {
-            float a = Hash(seed) * 6.2831f, b = Hash(seed * 7 + 3) * 6.2831f;
-            return 0.6f * Mathf.Sin(i * 0.37f + a) + 0.4f * Mathf.Sin(i * 0.11f + b);
-        }
-
-        private static float Hash(int x)
-        {
-            unchecked
-            {
-                uint h = (uint)x * 2654435761u;
-                h ^= h >> 13;
-                h *= 1274126177u;
-                return (h & 0xFFFF) / 65535f;
-            }
-        }
+        private static float Num(string v, float fallback) =>
+            float.TryParse(v, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out float f) ? f : fallback;
     }
 }

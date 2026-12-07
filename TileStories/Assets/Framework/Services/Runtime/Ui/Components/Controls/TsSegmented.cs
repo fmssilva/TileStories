@@ -66,6 +66,7 @@ namespace TileStories.Services
             var item = new Button(() => { Choose(index); Picked?.Invoke(index); }) { name = "segment-" + index };
             item.RemoveFromClassList(Button.ussClassName);
             item.AddToClassList(Block + "__item");
+            item.Add(TsParts.Frame());
             item.Add(new TsIcon("check") { name = "check" });
             var label = new Label(words) { name = "words", pickingMode = PickingMode.Ignore };
             label.AddToClassList(Block + "__words");

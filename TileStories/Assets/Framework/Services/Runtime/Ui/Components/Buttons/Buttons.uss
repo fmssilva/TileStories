@@ -1,5 +1,5 @@
 /* Buttons (the Lab's components/buttons.css): TsButton and TsIconButton on the theme's tokens only. Premium: a pill on its fill, a press
-   scales it; Playful: the lip under the face (border-bottom in --ts-shadow-hard), a press sinks the face into it. Unity limits: no
+   scales it; Playful: the hand generator's pill and disc (TsRoughFrame), a press sinks the face into its lip. Unity limits: no
    box-shadow (an inset ring = a border; the lip's own outline under it is not drawn), no backdrop blur (glass = the dense tint). */
 
 .ts-btn {
@@ -84,40 +84,55 @@
 .ts-buttons-soft .ts-btn--role-media > .ts-btn__words, .ts-buttons-bold .ts-btn--role-media > .ts-btn__words { color: var(--ts-role-media-ink); }
 .ts-buttons-soft .ts-btn--role-play > .ts-btn__words, .ts-buttons-bold .ts-btn--role-play > .ts-btn__words { color: var(--ts-role-play-ink); }
 
-/* Playful: the ink outline, the asymmetric hand-cut corners and the lip under the face; a press sinks the face into the lip */
+/* Playful: every button and disc wears the hand generator (TsRoughFrame, the Lab's --hand contract); states are its lip, ring or face */
 .ts-style-balloons .ts-btn {
-    border-width: var(--ts-outline-width);
-    border-bottom-width: var(--ts-lip-m);
-    border-color: var(--ts-outline);
-    border-bottom-color: var(--ts-shadow-hard);
-    border-top-left-radius: var(--ts-radius-l);
-    border-top-right-radius: var(--ts-radius-m);
-    border-bottom-right-radius: var(--ts-radius-l);
-    border-bottom-left-radius: var(--ts-radius-m);
-    background-color: var(--ts-tonal);
+    border-color: var(--ts-clear);
+    background-color: var(--ts-clear);
     transition-duration: var(--ts-duration-release), var(--ts-duration-release), var(--ts-duration), var(--ts-duration);
     transition-timing-function: var(--ts-ease-emphasis), var(--ts-ease-emphasis), var(--ts-ease), var(--ts-ease);
 }
-.ts-style-balloons .ts-btn > .ts-btn__words { color: var(--ts-ink); }
-.ts-style-balloons .ts-btn--main { background-color: var(--ts-accent); }
+.ts-style-balloons .ts-btn > .ts-frame {
+    display: flex;
+    --hand: "pill";
+    --hand-face: var(--ts-tonal);
+    --hand-lip: "--ts-outline-width";
+    --hand-lip-x: "--ts-outline-width";
+    --hand-lip-col: var(--ts-shadow-hard);
+}
+.ts-style-balloons .ts-btn > .ts-ring, .ts-style-balloons .ts-ibtn__disc > .ts-ring { display: none; }
+.ts-style-balloons .ts-btn > .ts-btn__words, .ts-style-balloons .ts-btn > .ts-icon { color: var(--ts-ink); }
+.ts-style-balloons .ts-btn--main > .ts-frame { --hand-face: var(--ts-accent); }
 .ts-style-balloons .ts-btn--main > .ts-btn__words, .ts-style-balloons .ts-btn--main > .ts-icon { color: var(--ts-on-accent); }
-.ts-style-balloons .ts-btn--positive { background-color: var(--ts-positive); }
+.ts-style-balloons .ts-btn--glass > .ts-frame { --hand-face: var(--ts-app-glass); }
+.ts-style-balloons .ts-btn--outline > .ts-frame { --hand-face: var(--ts-clear); --hand-lip: "0"; --hand-lip-x: "0"; }
+.ts-style-balloons .ts-btn--positive > .ts-frame { --hand-face: var(--ts-positive); }
 .ts-style-balloons .ts-btn--positive > .ts-btn__words, .ts-style-balloons .ts-btn--positive > .ts-icon { color: var(--ts-on-positive); }
-.ts-style-balloons .ts-btn--s { border-bottom-width: var(--ts-lip-s); }
-.ts-style-balloons .ts-btn--l { border-bottom-width: var(--ts-lip-l); }
-.ts-style-balloons .ts-btn--text, .ts-style-balloons .ts-btn--soft { border-width: 0; background-color: var(--ts-clear); }
+.ts-style-balloons .ts-btn--text > .ts-frame, .ts-style-balloons .ts-btn--soft > .ts-frame { --hand: "none"; }
 .ts-style-balloons .ts-btn--text > .ts-btn__words { color: var(--ts-accent-text); }
 .ts-style-balloons .ts-btn--soft > .ts-btn__words { color: var(--ts-ink-2); }
-.ts-style-balloons .ts-btn--over-media { border-width: var(--ts-line-width); border-color: var(--ts-chrome-line-hero); background-color: var(--ts-chrome-glass-hero); }
-.ts-style-balloons .ts-btn--over-media > .ts-btn__words { color: var(--ts-on-scrim); }
-.ts-style-balloons .ts-btn--main.ts-btn--over-media { border-width: var(--ts-outline-width); border-bottom-width: var(--ts-lip-m); border-color: var(--ts-outline); border-bottom-color: var(--ts-shadow-hard); background-color: var(--ts-accent); }
-.ts-style-balloons .ts-btn--main.ts-btn--over-media > .ts-btn__words { color: var(--ts-on-accent); }
+.ts-style-balloons .ts-btn--s > .ts-frame { --hand-lw: 0.8; }
+.ts-style-balloons .ts-btn--l > .ts-frame { --hand-lw: 1.1; }
+.ts-style-balloons .ts-btn--over-media { border-color: var(--ts-clear); background-color: var(--ts-clear); }
+.ts-style-balloons .ts-btn--over-media > .ts-frame { --hand-face: var(--ts-glass-over); --hand-ink: var(--ts-glass-over-edge); --hand-lip-col: var(--ts-glass-over-shadow); }
+.ts-style-balloons .ts-btn--over-media > .ts-btn__words, .ts-style-balloons .ts-btn--over-media > .ts-icon { color: var(--ts-glass-over-ink); }
+.ts-style-balloons .ts-btn--main.ts-btn--over-media > .ts-frame { --hand-face: var(--ts-accent); --hand-ink: var(--ts-outline); --hand-lip-col: var(--ts-shadow-hard); }
+.ts-style-balloons .ts-btn--main.ts-btn--over-media > .ts-btn__words, .ts-style-balloons .ts-btn--main.ts-btn--over-media > .ts-icon { color: var(--ts-on-accent); }
+.ts-style-balloons .ts-btn--positive.ts-btn--over-media > .ts-frame { --hand-face: var(--ts-positive); --hand-ink: var(--ts-outline); --hand-lip-col: var(--ts-shadow-hard); }
+.ts-style-balloons .ts-btn--positive.ts-btn--over-media > .ts-btn__words { color: var(--ts-on-positive); }
+.ts-style-balloons.ts-buttons-soft .ts-btn--role-story > .ts-frame, .ts-style-balloons.ts-buttons-bold .ts-btn--role-story > .ts-frame { --hand-face: var(--ts-role-story); --hand-lip-col: var(--ts-role-story-lip); }
+.ts-style-balloons.ts-buttons-soft .ts-btn--role-guide > .ts-frame, .ts-style-balloons.ts-buttons-bold .ts-btn--role-guide > .ts-frame { --hand-face: var(--ts-role-guide); --hand-lip-col: var(--ts-role-guide-lip); }
+.ts-style-balloons.ts-buttons-soft .ts-btn--role-save > .ts-frame, .ts-style-balloons.ts-buttons-bold .ts-btn--role-save > .ts-frame { --hand-face: var(--ts-role-save); --hand-lip-col: var(--ts-role-save-lip); }
+.ts-style-balloons.ts-buttons-soft .ts-btn--role-media > .ts-frame, .ts-style-balloons.ts-buttons-bold .ts-btn--role-media > .ts-frame { --hand-face: var(--ts-role-media); --hand-lip-col: var(--ts-role-media-lip); }
+.ts-style-balloons.ts-buttons-soft .ts-btn--role-play > .ts-frame, .ts-style-balloons.ts-buttons-bold .ts-btn--role-play > .ts-frame { --hand-face: var(--ts-role-play); --hand-lip-col: var(--ts-role-play-lip); }
+.ts-style-balloons .ts-btn:disabled > .ts-frame { --hand-lip: "0"; --hand-lip-x: "0"; }
+.ts-style-balloons .ts-btn:focus > .ts-frame, .ts-style-balloons .ts-btn.ts--focus > .ts-frame { --hand-ring: var(--ts-accent-ring); }
+.ts-style-balloons .ts-btn:active > .ts-frame, .ts-style-balloons .ts-btn.ts--pressed > .ts-frame { --hand-lip: "0"; --hand-lip-x: "0"; }
 .ts-style-balloons .ts-btn:active, .ts-style-balloons .ts-btn.ts--pressed {
     scale: 1 1;
-    translate: 0 var(--ts-lip-m);
-    border-bottom-width: var(--ts-outline-width);
+    translate: var(--ts-outline-width) var(--ts-outline-width);
     transition-duration: var(--ts-duration-press), var(--ts-duration-press), var(--ts-duration), var(--ts-duration);
 }
+.ts-style-balloons .ts-btn--outline:active, .ts-style-balloons .ts-btn--outline.ts--pressed { translate: 0 0; }
 
 .ts-motion-reduced .ts-btn { transition-property: background-color, color; transition-duration: var(--ts-duration-fade), var(--ts-duration-fade); transition-timing-function: linear, linear; }
 .ts-motion-reduced .ts-btn:active, .ts-motion-reduced .ts-btn.ts--pressed { scale: 1 1; translate: 0 0; }
@@ -161,6 +176,25 @@
 .ts-ibtn--over-media > .ts-ibtn__disc > .ts-icon { color: var(--ts-on-scrim); }
 .ts-ibtn:active > .ts-ibtn__disc, .ts-ibtn.ts--pressed > .ts-ibtn__disc { scale: 0.94 0.94; }
 .ts-ibtn:disabled { opacity: var(--ts-alpha-faint); }
-.ts-style-balloons .ts-ibtn__disc { border-width: var(--ts-outline-width); border-bottom-width: var(--ts-lip-m); border-color: var(--ts-outline); border-bottom-color: var(--ts-shadow-hard); }
-.ts-style-balloons .ts-ibtn:active > .ts-ibtn__disc, .ts-style-balloons .ts-ibtn.ts--pressed > .ts-ibtn__disc { scale: 1 1; translate: 0 var(--ts-lip-m); border-bottom-width: var(--ts-outline-width); }
+.ts-style-balloons .ts-ibtn__disc { border-color: var(--ts-clear); background-color: var(--ts-clear); }
+.ts-style-balloons .ts-ibtn__disc > .ts-frame {
+    display: flex;
+    --hand: "circle";
+    --hand-face: var(--ts-app-glass);
+    --hand-lip: "--ts-outline-width";
+    --hand-lip-x: "--ts-outline-width";
+    --hand-lip-col: var(--ts-shadow-hard);
+}
+.ts-style-balloons .ts-ibtn--solid > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-action-button); }
+.ts-style-balloons .ts-ibtn--main > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-accent); }
+.ts-style-balloons .ts-ibtn--s > .ts-ibtn__disc > .ts-frame { --hand-lw: 0.85; }
+.ts-style-balloons .ts-ibtn--over-media > .ts-ibtn__disc { background-color: var(--ts-clear); border-color: var(--ts-clear); }
+.ts-style-balloons .ts-ibtn--over-media > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-glass-over); --hand-ink: var(--ts-glass-over-edge); --hand-lip-col: var(--ts-glass-over-shadow); }
+.ts-style-balloons .ts-ibtn--over-media > .ts-ibtn__disc > .ts-icon { color: var(--ts-glass-over-ink); }
+.ts-style-balloons .ts-ibtn--main.ts-ibtn--over-media > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-accent); --hand-ink: var(--ts-outline); }
+.ts-style-balloons .ts-ibtn--main.ts-ibtn--over-media > .ts-ibtn__disc > .ts-icon { color: var(--ts-on-accent); }
+.ts-style-balloons .ts-ibtn:disabled > .ts-ibtn__disc > .ts-frame { --hand-lip: "0"; --hand-lip-x: "0"; }
+.ts-style-balloons .ts-ibtn:focus > .ts-ibtn__disc > .ts-frame, .ts-style-balloons .ts-ibtn.ts--focus > .ts-ibtn__disc > .ts-frame { --hand-ring: var(--ts-accent-ring); }
+.ts-style-balloons .ts-ibtn:active > .ts-ibtn__disc > .ts-frame, .ts-style-balloons .ts-ibtn.ts--pressed > .ts-ibtn__disc > .ts-frame { --hand-lip: "0"; --hand-lip-x: "0"; }
+.ts-style-balloons .ts-ibtn:active > .ts-ibtn__disc, .ts-style-balloons .ts-ibtn.ts--pressed > .ts-ibtn__disc { scale: 1 1; translate: var(--ts-outline-width) var(--ts-outline-width); }
 .ts-motion-reduced .ts-ibtn:active > .ts-ibtn__disc, .ts-motion-reduced .ts-ibtn.ts--pressed > .ts-ibtn__disc { scale: 1 1; translate: 0 0; }

@@ -217,6 +217,7 @@ namespace TileStories.Services
         public readonly List<StyleDef> StyleDefs = new List<StyleDef>();
         public readonly List<KeyValuePair<string, string>> ThemeStyles = new List<KeyValuePair<string, string>>();
         public readonly List<MaterialDef> Materials = new List<MaterialDef>();
+        public readonly List<ThemeHandLine> HandLines = new List<ThemeHandLine>();
         public ThemeTypeDef Type = new ThemeTypeDef("");
         // The screen's formats and their rule (ScreenFormatRule); none on a table that is not a ThemeAsset's (the Lab's own)
         public readonly List<ScreenFormat> Formats = new List<ScreenFormat>();

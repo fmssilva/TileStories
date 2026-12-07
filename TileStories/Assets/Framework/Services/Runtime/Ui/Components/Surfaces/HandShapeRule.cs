@@ -1,0 +1,449 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace TileStories.Services
+{
+    // The Lab's hand generator (components/frames.js handShape + shapes.js shapeRing) as pure geometry: a spec in, filled polygons out.
+    public enum HandShapeKind { Box, Pill, Circle, Hill, Brush }
+
+    public sealed class HandTail
+    {
+        public char Side = 'b';
+        public double Pos, Depth, Half;
+        public bool Inside;
+    }
+
+    public sealed class HandSpec
+    {
+        public HandShapeKind Shape = HandShapeKind.Box;
+        public double W, H, R, Lw = 2, Lo = 0.62, Hi = 1.32, Breaks = 1, Amp, Lip, LipDx, RingGap = 3, Band, Step = 3;
+        public int Seed;
+        public Color Face, Ink, LipCol, Shine, Ring;
+        public Color[] InkAlt = Array.Empty<Color>();
+        public bool Volume, OpenBottom, Stitch;
+        public HandTail Tail;
+
+        public string Key() =>
+            $"{Shape}|{W:0.##}|{H:0.##}|{R:0.##}|{Seed}|{Lw:0.###}|{Lo}|{Hi}|{Breaks}|{Amp:0.##}|{Lip:0.##}|{LipDx:0.##}|{RingGap}|{Band}|{Face}|{Ink}|{LipCol}|{Shine}|{Ring}|{string.Join(",", InkAlt)}|{Volume}|{OpenBottom}|{Stitch}|{(Tail == null ? "" : $"{Tail.Side}{Tail.Pos:0.#}/{Tail.Depth}/{Tail.Inside}")}";
+    }
+
+    public struct HandPoly
+    {
+        public Vector2[] Points;
+        public Color Fill;
+        public float Stroke;
+    }
+
+    public sealed class HandGeometry
+    {
+        public readonly List<HandPoly> Polys = new();
+        public float Top, Right, Bottom, Left;
+        public Color Ink;
+    }
+
+    public sealed class HandCentreLine
+    {
+        public double[][] C;
+        public double[] W;
+        public bool[] Open, Tip;
+        public double Per;
+        public List<double[]> Gaps = new();
+    }
+
+    public static class HandShapeRule
+    {
+        private const double Tau = 6.283;
+
+        public static Func<double> Rnd(int seed)
+        {
+            long s = ((long)seed + 1) * 9301 + 49297;
+            return () => { s = (s * 9301 + 49297) % 233280; if (s < 0) s += 233280; return s / 233280.0; };
+        }
+
+        private static double Round(double v) => Math.Floor(v + 0.5);
+
+        public static Color Ink(HandSpec s)
+        {
+            if (s.Face.a < 0.5f) return s.Ink;
+            Color best = s.Ink;
+            double r = Ratio(s.Ink, s.Face);
+            foreach (var c in s.InkAlt)
+            {
+                double q = Ratio(c, s.Face);
+                if (r < 3 && q > r) { best = c; r = q; }
+            }
+            return best;
+        }
+
+        private static double Ratio(Color a, Color b) => UIAccessibility.ContrastRatio(a, b);
+
+        private struct P { public double X, Y; public bool Tip, Open; public P(double x, double y) { X = x; Y = y; Tip = Open = false; } }
+
+        private static List<P> Ring(double x, double y, double w, double h, double r, double step, HandTail tail)
+        {
+            r = Math.Max(0, Math.Min(r, Math.Min(w / 2, h / 2)));
+            var outp = new List<P>();
+            void Edge(double x0, double y0, double x1, double y1, char side)
+            {
+                double len = Math.Sqrt((x1 - x0) * (x1 - x0) + (y1 - y0) * (y1 - y0));
+                int n = (int)Math.Max(1, Round(len / step));
+                var tl = tail != null && tail.Side == side && len > 4 * tail.Half ? tail : null;
+                double tp = 0, th = 0;
+                bool done = false;
+                P At(double t) => new P(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t);
+                if (tl != null)
+                {
+                    bool across = side == 't' || side == 'b';
+                    double c0 = across ? x0 : y0, c1 = across ? x1 : y1;
+                    th = tl.Half / len;
+                    tp = Math.Max(th + 0.02, Math.Min(1 - th - 0.02, (tl.Pos - c0) / (c1 - c0)));
+                }
+                for (int i = 0; i < n; i++)
+                {
+                    double t = (double)i / n;
+                    if (tl != null && Math.Abs(t - tp) < th)
+                    {
+                        if (!done)
+                        {
+                            done = true;
+                            var m = At(tp);
+                            double d = tl.Depth;
+                            var tip = side == 't' ? new P(m.X, m.Y - d) : side == 'b' ? new P(m.X, m.Y + d) : side == 'l' ? new P(m.X - d, m.Y) : new P(m.X + d, m.Y);
+                            tip.Tip = true;
+                            outp.Add(At(tp - th)); outp.Add(tip); outp.Add(At(tp + th));
+                        }
+                        continue;
+                    }
+                    outp.Add(At(t));
+                }
+            }
+            void Arc(double cx, double cy, double a0)
+            {
+                int n = (int)Math.Max(2, Round(r * Math.PI / 2 / step));
+                for (int i = 0; i < n; i++) { double a = a0 + Math.PI / 2 * i / n; outp.Add(new P(cx + r * Math.Cos(a), cy + r * Math.Sin(a))); }
+            }
+            Edge(x + r, y, x + w - r, y, 't'); Arc(x + w - r, y + r, -Math.PI / 2);
+            Edge(x + w, y + r, x + w, y + h - r, 'r'); Arc(x + w - r, y + h - r, 0);
+            Edge(x + w - r, y + h, x + r, y + h, 'b'); Arc(x + r, y + h - r, Math.PI / 2);
+            Edge(x, y + h - r, x, y + r, 'l'); Arc(x + r, y + r, Math.PI);
+            return outp;
+        }
+
+        private static List<P> Outline(HandSpec s)
+        {
+            double w = s.W, h = s.H, y0 = 0, hh = h, step = s.Step;
+            if (s.Band > 0) { y0 = (h - s.Band) / 2; hh = s.Band; }
+            if (s.Shape == HandShapeKind.Circle)
+            {
+                double rx = w / 2, ry = h / 2;
+                int n = (int)Math.Max(28, Round(Math.PI * (rx + ry) / step));
+                var c = new List<P>(n);
+                for (int i = 0; i < n; i++) { double a = -Math.PI / 2 + 2 * Math.PI * i / n; c.Add(new P(rx + rx * Math.Cos(a), ry + ry * Math.Sin(a))); }
+                return c;
+            }
+            if (s.Shape == HandShapeKind.Hill)
+            {
+                int m = (int)Math.Max(24, Round(Math.PI * (w / 2 + h) / 2 / step));
+                var p = new List<P>();
+                for (int j = 0; j <= m; j++)
+                {
+                    double b = Math.PI + Math.PI * j / m;
+                    var q = new P(w / 2 + w / 2 * Math.Cos(b), h + h * Math.Sin(b)) { Open = j == 0 || j == m };
+                    p.Add(q);
+                }
+                for (int k = 1; k < 8; k++) p.Add(new P(w - w * k / 8, h) { Open = true });
+                return p;
+            }
+            double x0 = 0, ww = w, r = s.Shape == HandShapeKind.Pill ? Math.Min(ww, hh) / 2 : Math.Min(s.R, Math.Min(ww / 2, hh / 2));
+            HandTail tl = null;
+            if (s.Tail != null)
+            {
+                var T = s.Tail;
+                tl = new HandTail { Side = T.Side, Depth = T.Depth, Half = T.Half, Pos = T.Pos };
+                if (T.Inside)
+                {
+                    if (T.Side == 'l') { x0 += T.Depth; ww -= T.Depth; }
+                    if (T.Side == 'r') ww -= T.Depth;
+                    if (T.Side == 't') { y0 += T.Depth; hh -= T.Depth; }
+                    if (T.Side == 'b') hh -= T.Depth;
+                    r = Math.Min(r, Math.Min(ww / 2, hh / 2));
+                }
+            }
+            var ring = Ring(x0, y0, ww, hh, r, step, tl);
+            if (s.OpenBottom)
+                for (int i = 0; i < ring.Count; i++)
+                {
+                    var q = ring[i];
+                    if (q.Y >= y0 + hh - 0.5 && q.X > x0 + r * 0.6 && q.X < x0 + ww - r * 0.6) { q.Open = true; ring[i] = q; }
+                }
+            return ring;
+        }
+
+        public static HandCentreLine Centre(HandSpec s) => Centre(s, Rnd(s.Seed));
+
+        private static HandCentreLine Centre(HandSpec s, Func<double> R)
+        {
+            var P = Outline(s);
+            int N = P.Count;
+            double amp = s.Amp;
+            double[] ph = { R() * 6.28, R() * 6.28, R() * 6.28, R() * 6.28 };
+            double per = 0;
+            for (int i = 0; i < N; i++) { var a = P[i]; var b = P[(i + 1) % N]; per += Hyp(b.X - a.X, b.Y - a.Y); }
+            double k1 = Math.Max(2, Round(per / 170)), k2 = Math.Max(3, Round(per / 60)), k3 = Math.Max(2, Round(per / 120));
+            var g = new HandCentreLine { C = new double[N][], W = new double[N], Open = new bool[N], Tip = new bool[N], Per = per };
+            for (int i = 0; i < N; i++)
+            {
+                var q = P[i]; var a = P[(i + N - 1) % N]; var b = P[(i + 1) % N];
+                double dx = b.X - a.X, dy = b.Y - a.Y, d = Hyp(dx, dy); if (d == 0) d = 1;
+                double nx = dy / d, ny = -dx / d, u = (double)i / N;
+                double w = q.Tip ? 0 : amp * (0.65 * Math.Sin(Tau * k1 * u + ph[0]) + 0.35 * Math.Sin(Tau * k2 * u + ph[1]));
+                g.C[i] = new[] { q.X + nx * w, q.Y + ny * w, nx, ny, u };
+                g.Open[i] = q.Open; g.Tip[i] = q.Tip;
+            }
+            for (int i = 0; i < N; i++)
+            {
+                double u = g.C[i][4];
+                double a = 0.5 + 0.5 * Math.Sin(Tau * k3 * u + ph[2]), t = 0.5 + 0.5 * Math.Sin(Tau * (k3 * 2 + 1) * u + ph[3]);
+                g.W[i] = s.Lw * (s.Lo + (s.Hi - s.Lo) * (0.7 * a + 0.3 * t));
+            }
+            g.Gaps = Gaps(s, g.C, g.Tip, per, R);
+            return g;
+        }
+
+        private static List<double[]> Gaps(HandSpec s, double[][] C, bool[] tip, double per, Func<double> R)
+        {
+            var gaps = new List<double[]>();
+            if (!(s.Breaks > 0) || per < 90) return gaps;
+            int n = (int)Math.Max(1, Round(per / 300 * s.Breaks));
+            for (int g = 0; g < n; g++)
+            {
+                double gc = (g + 0.2 + R() * 0.6) / n, gl = Math.Min(0.06, (5 + R() * 4) / per);
+                bool nearTip = false;
+                for (int i = 0; i < C.Length; i++) if (tip[i] && Math.Abs(C[i][4] - gc) < gl * 2) { nearTip = true; break; }
+                if (nearTip) continue;
+                gaps.Add(new[] { gc - gl / 2, gc - gl / 6 });
+                gaps.Add(new[] { gc + gl / 6, gc + gl / 2 });
+            }
+            return gaps;
+        }
+
+        private static double Hyp(double x, double y) => Math.Sqrt(x * x + y * y);
+
+        public static HandGeometry Build(HandSpec s)
+        {
+            var R = Rnd(s.Seed);
+            var geo = new HandGeometry();
+            if (s.Shape == HandShapeKind.Brush) { Brush(s, R, geo); return geo; }
+            var G = Centre(s, R);
+            var gaps = G.Gaps;
+            var ink = Ink(s);
+            geo.Ink = ink;
+            double lip = s.Lip, ldx = s.LipDx, hi = s.Lw * s.Hi / 2 + s.Amp + 1.5;
+            var tail = s.Tail != null && !s.Tail.Inside ? s.Tail : null;
+            double Td(char side) => tail != null && tail.Side == side ? tail.Depth : 0;
+            double ot = hi + Td('t'), or = hi + Td('r') + Math.Max(0, ldx), ob = hi + lip + Td('b'), ol = hi + Td('l');
+            if (s.Ring.a > 0)
+            {
+                double gp = (s.RingGap > 0 ? s.RingGap : 3) + s.Lw;
+                var RC = new double[G.C.Length][];
+                var RW = new double[G.W.Length];
+                for (int i = 0; i < RC.Length; i++) { var c = G.C[i]; RC[i] = new[] { c[0] + c[2] * gp, c[1] + c[3] * gp, c[2], c[3], c[4] }; RW[i] = G.W[i] * 1.15; }
+                var none = new bool[RC.Length];
+                Ribbon(geo, RC, RW, none, Gaps(s, RC, none, G.Per, Rnd(s.Seed + 7)), 0, lip * 0.5, s.Ring);
+                double e = gp + s.Lw;
+                ot += e; or += e; ob += e; ol += e;
+            }
+            if (lip != 0)
+            {
+                if (s.Face.a > 0.5f) Add(geo, Face(G.C, ldx, lip), s.LipCol.a > 0 ? s.LipCol : ink);
+                Ribbon(geo, G.C, G.W, G.Open, gaps, ldx, lip, ink);
+            }
+            if (s.Face.a > 0)
+            {
+                var fd = Face(G.C, 0, 0);
+                if (s.Volume && s.Face.a > 0.9f)
+                {
+                    var sh = s.LipCol.a > 0 ? s.LipCol : ink;
+                    Color mix = (Color32)Color.Lerp(s.Face, sh, 0.16f);
+                    mix.a = 1f;
+                    Add(geo, fd, mix);
+                    double up = Math.Max(2, s.Lw * 1.3);
+                    var raised = Clip(Face(G.C, 0, -up), fd);
+                    if (raised.Length > 2) Add(geo, raised, s.Face);
+                }
+                else Add(geo, fd, s.Face);
+            }
+            if (s.Stitch)
+            {
+                double sg = s.Lw + 6;
+                var pts = new Vector2[G.C.Length];
+                for (int i = 0; i < pts.Length; i++) pts[i] = new Vector2((float)(G.C[i][0] - G.C[i][2] * sg), (float)(G.C[i][1] - G.C[i][3] * sg));
+                geo.Polys.Add(new HandPoly { Points = pts, Fill = Fade(ink, 0.25f), Stroke = (float)Math.Max(1, s.Lw * 0.45) });
+            }
+            Ribbon(geo, G.C, G.W, G.Open, gaps, 0, 0, ink);
+            if (s.Face.a > 0.5f) Shine(s, R, geo);
+            geo.Top = (float)ot; geo.Right = (float)or; geo.Bottom = (float)ob; geo.Left = (float)ol;
+            return geo;
+        }
+
+        private static Color Fade(Color c, float share)
+        {
+            c.a = Mathf.Clamp01(c.a * share);
+            return c;
+        }
+
+        private static void Add(HandGeometry g, Vector2[] pts, Color c) => g.Polys.Add(new HandPoly { Points = pts, Fill = c });
+
+        private static Vector2[] Face(double[][] C, double dx, double dy)
+        {
+            var o = new Vector2[C.Length];
+            for (int i = 0; i < C.Length; i++) o[i] = new Vector2((float)(C[i][0] + dx), (float)(C[i][1] + dy));
+            return o;
+        }
+
+        private static void Ribbon(HandGeometry geo, double[][] C, double[] W, bool[] open, List<double[]> gaps, double dx, double dy, Color col)
+        {
+            int N = C.Length;
+            bool InGap(int k)
+            {
+                if (open[k]) return true;
+                foreach (var q in gaps) if (C[k][4] > q[0] && C[k][4] < q[1]) return true;
+                return false;
+            }
+            var run = new List<int>();
+            void Flush()
+            {
+                if (run.Count < 2) { run.Clear(); return; }
+                var pts = new List<Vector2>();
+                foreach (int i in run) pts.Add(V(C[i][0] + C[i][2] * W[i] / 2 + dx, C[i][1] + C[i][3] * W[i] / 2 + dy));
+                int last = run[run.Count - 1], first = run[0];
+                Cap(pts, C[last], W[last] / 2, 1, dx, dy);
+                for (int k = run.Count - 1; k >= 0; k--) { int i = run[k]; pts.Add(V(C[i][0] - C[i][2] * W[i] / 2 + dx, C[i][1] - C[i][3] * W[i] / 2 + dy)); }
+                Cap(pts, C[first], W[first] / 2, -1, dx, dy);
+                Add(geo, pts.ToArray(), col);
+                run.Clear();
+            }
+            int start = 0;
+            for (int k = 0; k < N; k++) if (InGap(k)) { start = k; break; }
+            for (int i = 0; i <= N; i++)
+            {
+                int j = (start + i) % N;
+                if (i < N && !InGap(j)) run.Add(j);
+                else { if (i == N && !InGap(j)) run.Add(j); Flush(); }
+            }
+        }
+
+        private static void Cap(List<Vector2> pts, double[] c, double h, int from, double dx, double dy)
+        {
+            double a0 = Math.Atan2(c[3] * from, c[2] * from);
+            const int steps = 6;
+            for (int k = 1; k < steps; k++)
+            {
+                double a = a0 + Math.PI * k / steps;
+                pts.Add(V(c[0] + h * Math.Cos(a) + dx, c[1] + h * Math.Sin(a) + dy));
+            }
+        }
+
+        private static Vector2 V(double x, double y) => new((float)x, (float)y);
+
+        private static Vector2[] Taper(double[][] pts, double wmax)
+        {
+            int n = pts.Length;
+            var L = new List<Vector2>();
+            var Rr = new List<Vector2>();
+            for (int i = 0; i < n; i++)
+            {
+                var p = pts[i]; var a = pts[Math.Max(0, i - 1)]; var b = pts[Math.Min(n - 1, i + 1)];
+                double dx = b[0] - a[0], dy = b[1] - a[1], d = Hyp(dx, dy); if (d == 0) d = 1;
+                double t = (double)i / (n - 1), w = wmax * Math.Pow(Math.Sin(Math.PI * t), 0.7) / 2;
+                L.Add(V(p[0] + dy / d * w, p[1] - dx / d * w));
+                Rr.Insert(0, V(p[0] - dy / d * w, p[1] + dx / d * w));
+            }
+            L.AddRange(Rr);
+            return L.ToArray();
+        }
+
+        private static void Shine(HandSpec s, Func<double> R, HandGeometry geo)
+        {
+            double w = s.W, h = s.H, y0 = s.Band > 0 ? (h - s.Band) / 2 : 0, hh = s.Band > 0 ? s.Band : h;
+            if (s.Shine.a <= 0 || Math.Min(w, hh) < 16) return;
+            var pts = new List<double[]>();
+            double wm = Math.Max(1.6, Math.Min(Math.Min(w, hh) * 0.1, 7));
+            if (s.Shape == HandShapeKind.Circle)
+            {
+                double rx = w / 2 * 0.64, ry = h / 2 * 0.64, a0 = (198 + R() * 18) * Math.PI / 180, a1 = a0 + (48 + R() * 26) * Math.PI / 180;
+                for (int i = 0; i <= 12; i++) { double a = a0 + (a1 - a0) * i / 12; pts.Add(new[] { w / 2 + rx * Math.Cos(a), h / 2 + ry * Math.Sin(a) }); }
+            }
+            else
+            {
+                double r = s.Shape == HandShapeKind.Pill ? Math.Min(w, hh) / 2 : Math.Max(8, Math.Min(s.R > 0 ? s.R : 8, Math.Min(w / 2, hh / 2)));
+                double ins = s.Lw * 1.4 + r * 0.34, cx = r, cy = y0 + r, rr = Math.Max(3, r - ins), a2 = (186 + R() * 10) * Math.PI / 180, a3 = 270 * Math.PI / 180;
+                double run = Math.Min(w * 0.22, 60) * (0.5 + 0.5 * R());
+                for (int j = 0; j <= 10; j++) { double b = a2 + (a3 - a2) * j / 10; pts.Add(new[] { cx + rr * Math.Cos(b), cy + rr * Math.Sin(b) }); }
+                for (int k = 1; k <= 6; k++) pts.Add(new[] { cx + run * k / 6, cy - rr + Math.Sin(k / 6.0 * Math.PI) * R() * 1.2 });
+            }
+            Add(geo, Taper(pts.ToArray(), wm), s.Shine);
+        }
+
+        private static void Brush(HandSpec s, Func<double> R, HandGeometry geo)
+        {
+            double w = s.W, h = s.H, mid = h * 0.54, amp = h * 0.06;
+            int n = (int)Math.Max(12, Round(w / 6));
+            var top = new List<Vector2>();
+            var bot = new List<Vector2>();
+            for (int i = 0; i <= n; i++)
+            {
+                double t = (double)i / n, x = -h * 0.15 + (w + h * 0.3) * t;
+                double thick = h * (0.36 + 0.1 * Math.Sin(t * Math.PI * 1.7 + R() * 0.6)) * (0.75 + 0.25 * Math.Sin(Math.PI * t));
+                double yc = mid + amp * Math.Sin(t * 5.2 + R() * 0.4);
+                top.Add(V(x, yc - thick * (0.92 + R() * 0.16)));
+                bot.Insert(0, V(x, yc + thick * (0.92 + R() * 0.16)));
+            }
+            top.AddRange(bot);
+            Add(geo, top.ToArray(), s.Face);
+            foreach (var e in new[] { (-1.0, 0.0), (1.0, w) })
+                for (int k = 0; k < 4; k++)
+                {
+                    double y = mid + (k - 1.5) * h * 0.17 + R() * 2, x0 = e.Item2, len = h * (0.25 + R() * 0.35);
+                    var hair = new[] { new[] { x0, y }, new[] { x0 + e.Item1 * len * 0.5, y + R() * 2 - 1 }, new[] { x0 + e.Item1 * len, y + R() * 3 - 1.5 } };
+                    var poly = Taper(hair, Math.Max(1.2, h * 0.06));
+                    float op = (float)(0.45 + R() * 0.35);
+                    Add(geo, poly, Fade(s.Face, op));
+                }
+            var streak = s.Shine.a > 0 ? s.Shine : s.Face;
+            Add(geo, Taper(new[] { new[] { w * 0.06, mid - h * 0.12 }, new[] { w * 0.25, mid - h * 0.16 }, new[] { w * 0.45, mid - h * 0.13 } }, Math.Max(1.5, h * 0.07)),
+                Fade(streak, 0.45f));
+            float o = (float)Math.Ceiling(h * 0.45 + 2);
+            geo.Top = 2; geo.Right = o; geo.Bottom = 2; geo.Left = o;
+        }
+
+        private static Vector2[] Clip(Vector2[] subject, Vector2[] clip)
+        {
+            var output = new List<Vector2>(subject);
+            float area = 0;
+            for (int i = 0; i < clip.Length; i++) { var a = clip[i]; var b = clip[(i + 1) % clip.Length]; area += a.x * b.y - b.x * a.y; }
+            float sign = area >= 0 ? 1 : -1;
+            for (int i = 0; i < clip.Length && output.Count > 0; i++)
+            {
+                Vector2 a = clip[i], b = clip[(i + 1) % clip.Length];
+                bool Inside(Vector2 p) => sign * ((b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x)) >= 0;
+                var input = output;
+                output = new List<Vector2>();
+                for (int j = 0; j < input.Count; j++)
+                {
+                    Vector2 cur = input[j], prev = input[(j + input.Count - 1) % input.Count];
+                    bool ci = Inside(cur), pi = Inside(prev);
+                    if (ci != pi)
+                    {
+                        Vector2 d1 = cur - prev, d2 = b - a;
+                        float den = d1.x * d2.y - d1.y * d2.x;
+                        if (Mathf.Abs(den) > 1e-6f) { float t = ((a.x - prev.x) * d2.y - (a.y - prev.y) * d2.x) / den; output.Add(prev + d1 * t); }
+                    }
+                    if (ci) output.Add(cur);
+                }
+            }
+            return output.ToArray();
+        }
+    }
+}

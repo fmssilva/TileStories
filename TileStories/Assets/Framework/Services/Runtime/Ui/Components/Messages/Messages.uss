@@ -54,6 +54,21 @@
 .ts-message--system.ts-message--notice-disc > .ts-message__icon > .ts-icon, .ts-message--system.ts-message--notice-tile > .ts-message__icon > .ts-icon { color: var(--ts-system-bg); }
 .ts-message--warn.ts-message--notice-disc > .ts-message__icon, .ts-message--warn.ts-message--notice-tile > .ts-message__icon { background-color: var(--ts-system-warn); }
 .ts-message--ok.ts-message--notice-disc > .ts-message__icon, .ts-message--ok.ts-message--notice-tile > .ts-message__icon { background-color: var(--ts-system-ok); }
+/* Playful: the system notice drawn by the hand generator, its line in the tone's colour (TsRoughFrame); its box unchanged */
+.ts-style-balloons .ts-message--system { border-color: var(--ts-clear); background-color: var(--ts-clear); }
+.ts-style-balloons .ts-message--system > .ts-frame {
+    display: flex;
+    --hand: "box";
+    --hand-r: "--ts-radius-m";
+    --hand-face: var(--ts-system-bg);
+    --hand-ink: var(--ts-system-info);
+    --hand-lip: "--ts-lip-s";
+    --hand-lip-col: var(--ts-shadow-hard);
+    --hand-shine: "none";
+    --hand-breaks: 0;
+}
+.ts-style-balloons .ts-message--warn.ts-message--system > .ts-frame { --hand-ink: var(--ts-system-warn); }
+.ts-style-balloons .ts-message--ok.ts-message--system > .ts-frame { --hand-ink: var(--ts-system-ok); }
 /* the compact mark: one line, its touch target; the wide form: the dock's full width; stacked: the actions a full row under the words */
 .ts-message--compact { align-self: flex-start; padding-top: 0; padding-bottom: 0; padding-right: var(--ts-space-4); }
 .ts-message--compact > .ts-message__words, .ts-message--compact > .ts-message__text > .ts-message__words { font-size: var(--ts-size-caption); }

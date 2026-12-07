@@ -118,7 +118,8 @@ namespace TileStories.Editor
                 options = m.Options.Select(o => new ThemeMaterialOption { key = o.Key, name = o.Name, values = o.Values.ToList(), value = o.Value }).ToList(),
             }).ToList();
             Undo.RecordObject(asset, "Import the Lab's theme");
-            asset.ReplaceValues(shared, card, modes, knobs, styles, themes, materials);
+            asset.ReplaceValues(shared, card, modes, knobs, styles, themes, materials,
+                table.HandLines.Select(h => new ThemeHandLine { key = h.key, lo = h.lo, hi = h.hi, breaks = h.breaks }).ToList());
             EditorUtility.SetDirty(asset);
         }
 

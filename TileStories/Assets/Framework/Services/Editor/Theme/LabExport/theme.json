@@ -6111,7 +6111,7 @@
         },
         {
          "name": "--ts-outline",
-         "value": "--ts-pal-balloons-slate-900",
+         "value": "--ts-pal-balloons-stone-50-e",
          "state": "developer"
         },
         {
@@ -6732,6 +6732,69 @@
       "when": null
      },
      {
+      "key": "lineLo",
+      "name": "Line thin",
+      "values": [],
+      "names": [],
+      "slider": [
+       0.3,
+       1,
+       0.02
+      ],
+      "def": 0.62,
+      "when": [
+       "outline",
+       "hand"
+      ]
+     },
+     {
+      "key": "lineHi",
+      "name": "Line thick",
+      "values": [],
+      "names": [],
+      "slider": [
+       1,
+       2,
+       0.02
+      ],
+      "def": 1.32,
+      "when": [
+       "outline",
+       "hand"
+      ]
+     },
+     {
+      "key": "lineBreaks",
+      "name": "Line breaks",
+      "values": [],
+      "names": [],
+      "slider": [
+       0,
+       3,
+       0.25
+      ],
+      "def": 1,
+      "when": [
+       "outline",
+       "hand"
+      ]
+     },
+     {
+      "key": "volume",
+      "name": "Volume",
+      "values": [
+       "on",
+       "off"
+      ],
+      "names": [
+       "On",
+       "Off"
+      ],
+      "slider": null,
+      "def": "on",
+      "when": null
+     },
+     {
       "key": "tape",
       "name": "Tape on the card",
       "values": [
@@ -6807,6 +6870,1282 @@
     "options": []
    }
   ],
+  "hand": {
+   "generator": "components/frames.js handShape(spec); Unity: TsRoughFrame (Painter2D)",
+   "kinds": {
+    "brush": {
+     "lo": 0.42,
+     "hi": 1.6,
+     "breaks": 0
+    },
+    "gen": {
+     "lo": 1,
+     "hi": 1,
+     "breaks": 0
+    }
+   },
+   "hand": {
+    "lo": 0.62,
+    "hi": 1.32,
+    "breaks": 1,
+    "source": "Materials > Balloon > lineLo / lineHi / lineBreaks"
+   },
+   "spec": [
+    "shape",
+    "w",
+    "h",
+    "r",
+    "seed",
+    "lw",
+    "lo",
+    "hi",
+    "breaks",
+    "amp",
+    "lip",
+    "lipDx",
+    "face",
+    "ink",
+    "inkAlt",
+    "lipCol",
+    "shine",
+    "volume",
+    "ring",
+    "ringGap",
+    "tail",
+    "band",
+    "open",
+    "stitch"
+   ],
+   "parts": [
+    {
+     "file": "buttons.css",
+     "selector": ".ts-style-balloons .ts-btn.ts-btn",
+     "decls": [
+      "--hand:pill",
+      "--hand-face:var(--ts-tonal)",
+      "--hand-lip:var(--ts-outline-width)",
+      "--hand-lip-x:var(--ts-outline-width)",
+      "--hand-lip-col:var(--ts-shadow-hard)",
+      "--hand-w:btn2"
+     ]
+    },
+    {
+     "file": "buttons.css",
+     "selector": ".ts-style-balloons .ts-btn.ts-btn--main",
+     "decls": [
+      "--hand-face:var(--ts-accent)",
+      "--hand-w:btn"
+     ]
+    },
+    {
+     "file": "buttons.css",
+     "selector": ".ts-style-balloons:is(.ts-buttons-soft,.ts-buttons-bold) .ts-btn.ts-btn--role,.ts-style-balloons :is(.ts-buttons-soft,.ts-buttons-bold) .ts-btn.ts-btn--role",
+     "decls": [
+      "--hand-face:var(--role)",
+      "--hand-lip-col:var(--role-lip)"
+     ]
+    },
+    {
+     "file": "buttons.css",
+     "selector": ".ts-style-balloons .ts-btn.ts-btn--outline",
+     "decls": [
+      "--hand-face:var(--ts-clear)",
+      "--hand-lip:0"
+     ]
+    },
+    {
+     "file": "buttons.css",
+     "selector": ".ts-style-balloons .ts-btn.ts-btn--positive",
+     "decls": [
+      "--hand-face:var(--ts-positive)"
+     ]
+    },
+    {
+     "file": "buttons.css",
+     "selector": ".ts-style-balloons .ts-btn.ts-btn--warning",
+     "decls": [
+      "--hand-face:var(--ts-warning)"
+     ]
+    },
+    {
+     "file": "buttons.css",
+     "selector": ".ts-style-balloons .ts-btn.ts-btn--destructive",
+     "decls": [
+      "--hand-face:var(--ts-role-destructive, var(--ts-danger))",
+      "--hand-lip-col:var(--ts-role-destructive-lip, var(--ts-shadow-hard))"
+     ]
+    },
+    {
+     "file": "buttons.css",
+     "selector": ".ts-style-balloons .ts-btn.ts-btn--chrome.ts-btn--material-solid:not(.ts-btn--main):not(.ts-btn--positive):not(.ts-btn--warning):not(.ts-btn--destructive):not(.ts-btn--role)",
+     "decls": [
+      "--hand-face:var(--ts-action-button)"
+     ]
+    },
+    {
+     "file": "buttons.css",
+     "selector": ".ts-style-balloons .ts-btn.ts-btn--chrome.ts-mat-glass:not(.ts-btn--main):not(.ts-btn--positive):not(.ts-btn--warning):not(.ts-btn--destructive):not(.ts-btn--role)",
+     "decls": [
+      "--hand-face:var(--ts-app-glass)"
+     ]
+    },
+    {
+     "file": "buttons.css",
+     "selector": ".ts-style-balloons .ts-btn.ts-btn--over-media",
+     "decls": [
+      "--hand-face:var(--ts-glass-over)",
+      "--hand-ink:var(--ts-glass-over-edge)",
+      "--hand-lip-col:var(--ts-glass-over-shadow)"
+     ]
+    },
+    {
+     "file": "buttons.css",
+     "selector": ".ts-style-balloons .ts-btn.ts-btn--main.ts-btn--over-media",
+     "decls": [
+      "--hand-face:var(--ts-accent)",
+      "--hand-ink:var(--ts-outline)",
+      "--hand-lip-col:var(--ts-shadow-hard)"
+     ]
+    },
+    {
+     "file": "buttons.css",
+     "selector": ".ts-style-balloons .ts-btn.ts-btn--positive.ts-btn--over-media",
+     "decls": [
+      "--hand-face:var(--ts-positive)",
+      "--hand-ink:var(--ts-outline)",
+      "--hand-lip-col:var(--ts-shadow-hard)"
+     ]
+    },
+    {
+     "file": "buttons.css",
+     "selector": ".ts-style-balloons .ts-btn.ts-btn--warning.ts-btn--over-media",
+     "decls": [
+      "--hand-face:var(--ts-warning)",
+      "--hand-ink:var(--ts-outline)",
+      "--hand-lip-col:var(--ts-shadow-hard)"
+     ]
+    },
+    {
+     "file": "buttons.css",
+     "selector": ".ts-style-balloons .ts-btn.ts-btn--destructive.ts-btn--over-media",
+     "decls": [
+      "--hand-face:var(--ts-danger)",
+      "--hand-ink:var(--ts-outline)",
+      "--hand-lip-col:var(--ts-shadow-hard)"
+     ]
+    },
+    {
+     "file": "buttons.css",
+     "selector": ".ts-style-balloons .ts-btn.ts-btn--text,.ts-style-balloons .ts-btn.ts-btn--soft",
+     "decls": [
+      "--hand:none"
+     ]
+    },
+    {
+     "file": "buttons.css",
+     "selector": ".ts-style-balloons .ts-btn.ts-btn--lip-under",
+     "decls": [
+      "--hand-lip:var(--ts-lip-m)",
+      "--hand-lip-x:0"
+     ]
+    },
+    {
+     "file": "buttons.css",
+     "selector": ".ts-style-balloons .ts-btn.ts-btn--lip-under.ts-btn--s",
+     "decls": [
+      "--hand-lip:var(--ts-lip-s)"
+     ]
+    },
+    {
+     "file": "buttons.css",
+     "selector": ".ts-style-balloons .ts-btn.ts-btn--lip-under.ts-btn--l",
+     "decls": [
+      "--hand-lip:var(--ts-lip-l)"
+     ]
+    },
+    {
+     "file": "buttons.css",
+     "selector": ".ts-style-balloons .ts-btn.ts-btn--lip-none,.ts-style-balloons .ts-btn.ts-btn--disabled,.ts-style-balloons .ts-btn.ts-btn:disabled",
+     "decls": [
+      "--hand-lip:0"
+     ]
+    },
+    {
+     "file": "buttons.css",
+     "selector": ".ts-style-balloons .ts-btn.ts-btn--s",
+     "decls": [
+      "--hand-lw:.8"
+     ]
+    },
+    {
+     "file": "buttons.css",
+     "selector": ".ts-style-balloons .ts-btn.ts-btn--l",
+     "decls": [
+      "--hand-lw:1.1"
+     ]
+    },
+    {
+     "file": "buttons.css",
+     "selector": ".ts-style-balloons .ts-btn.ts-btn:is(.ts-btn--focus,.ts-hand-focus,.ts-btn--open)",
+     "decls": [
+      "--hand-ring:var(--ts-accent-ring)"
+     ]
+    },
+    {
+     "file": "buttons.css",
+     "selector": ".ts-style-balloons .ts-ibtn .ts-ibtn__disc.ts-ibtn__disc",
+     "decls": [
+      "--hand:circle",
+      "--hand-face:var(--ts-app-glass)",
+      "--hand-lip:var(--ts-outline-width)",
+      "--hand-lip-x:var(--ts-outline-width)",
+      "--hand-lip-col:var(--ts-shadow-hard)"
+     ]
+    },
+    {
+     "file": "buttons.css",
+     "selector": ".ts-style-balloons .ts-ibtn--content .ts-ibtn__disc.ts-ibtn__disc",
+     "decls": [
+      "--hand-face:var(--ts-tonal)"
+     ]
+    },
+    {
+     "file": "buttons.css",
+     "selector": ".ts-style-balloons .ts-ibtn--material-solid .ts-ibtn__disc.ts-ibtn__disc",
+     "decls": [
+      "--hand-face:var(--ts-action-button)"
+     ]
+    },
+    {
+     "file": "buttons.css",
+     "selector": ".ts-style-balloons .ts-ibtn--main .ts-ibtn__disc.ts-ibtn__disc",
+     "decls": [
+      "--hand-face:var(--ts-accent)"
+     ]
+    },
+    {
+     "file": "buttons.css",
+     "selector": ".ts-style-balloons .ts-ibtn--positive .ts-ibtn__disc.ts-ibtn__disc",
+     "decls": [
+      "--hand-face:var(--ts-positive)"
+     ]
+    },
+    {
+     "file": "buttons.css",
+     "selector": ".ts-style-balloons .ts-ibtn--warning .ts-ibtn__disc.ts-ibtn__disc",
+     "decls": [
+      "--hand-face:var(--ts-warning)"
+     ]
+    },
+    {
+     "file": "buttons.css",
+     "selector": ".ts-style-balloons .ts-ibtn--destructive .ts-ibtn__disc.ts-ibtn__disc",
+     "decls": [
+      "--hand-face:var(--ts-danger)"
+     ]
+    },
+    {
+     "file": "buttons.css",
+     "selector": ".ts-style-balloons:is(.ts-buttons-soft,.ts-buttons-bold) .ts-ibtn--role .ts-ibtn__disc.ts-ibtn__disc,.ts-style-balloons :is(.ts-buttons-soft,.ts-buttons-bold) .ts-ibtn--role .ts-ibtn__disc.ts-ibtn__disc",
+     "decls": [
+      "--hand-face:var(--role)",
+      "--hand-lip-col:var(--role-lip)"
+     ]
+    },
+    {
+     "file": "buttons.css",
+     "selector": ".ts-style-balloons .ts-ibtn--over-media .ts-ibtn__disc.ts-ibtn__disc",
+     "decls": [
+      "--hand-face:var(--ts-glass-over)",
+      "--hand-ink:var(--ts-glass-over-edge)",
+      "--hand-lip-col:var(--ts-glass-over-shadow)"
+     ]
+    },
+    {
+     "file": "buttons.css",
+     "selector": ".ts-style-balloons .ts-ibtn--main.ts-ibtn--over-media .ts-ibtn__disc.ts-ibtn__disc",
+     "decls": [
+      "--hand-face:var(--ts-accent)",
+      "--hand-ink:var(--ts-outline)"
+     ]
+    },
+    {
+     "file": "buttons.css",
+     "selector": ".ts-style-balloons .ts-ibtn--positive.ts-ibtn--over-media .ts-ibtn__disc.ts-ibtn__disc",
+     "decls": [
+      "--hand-face:var(--ts-positive)",
+      "--hand-ink:var(--ts-outline)"
+     ]
+    },
+    {
+     "file": "buttons.css",
+     "selector": ".ts-style-balloons .ts-ibtn--warning.ts-ibtn--over-media .ts-ibtn__disc.ts-ibtn__disc",
+     "decls": [
+      "--hand-face:var(--ts-warning)",
+      "--hand-ink:var(--ts-outline)"
+     ]
+    },
+    {
+     "file": "buttons.css",
+     "selector": ".ts-style-balloons .ts-ibtn--destructive.ts-ibtn--over-media .ts-ibtn__disc.ts-ibtn__disc",
+     "decls": [
+      "--hand-face:var(--ts-danger)",
+      "--hand-ink:var(--ts-outline)"
+     ]
+    },
+    {
+     "file": "buttons.css",
+     "selector": ".ts-style-balloons .ts-ibtn--outline .ts-ibtn__disc.ts-ibtn__disc",
+     "decls": [
+      "--hand-face:var(--ts-clear)",
+      "--hand-lip:0"
+     ]
+    },
+    {
+     "file": "buttons.css",
+     "selector": ".ts-style-balloons :is(.ts-ibtn--plain,.ts-ibtn--in-field) .ts-ibtn__disc.ts-ibtn__disc",
+     "decls": [
+      "--hand:none"
+     ]
+    },
+    {
+     "file": "buttons.css",
+     "selector": ".ts-style-balloons .ts-ibtn--in-field:is(.ts-ibtn--pressed,.ts-ibtn--selected,.ts-ibtn--open,.ts-hand-focus) .ts-ibtn__disc.ts-ibtn__disc",
+     "decls": [
+      "--hand:circle",
+      "--hand-face:var(--ts-clear)",
+      "--hand-lip:0"
+     ]
+    },
+    {
+     "file": "buttons.css",
+     "selector": ".ts-style-balloons .ts-ibtn--lip-under .ts-ibtn__disc.ts-ibtn__disc",
+     "decls": [
+      "--hand-lip:var(--ts-lip-m)",
+      "--hand-lip-x:0"
+     ]
+    },
+    {
+     "file": "buttons.css",
+     "selector": ".ts-style-balloons .ts-ibtn--lip-none .ts-ibtn__disc.ts-ibtn__disc,.ts-style-balloons .ts-ibtn:disabled .ts-ibtn__disc.ts-ibtn__disc",
+     "decls": [
+      "--hand-lip:0"
+     ]
+    },
+    {
+     "file": "buttons.css",
+     "selector": ".ts-style-balloons .ts-ibtn--s .ts-ibtn__disc.ts-ibtn__disc",
+     "decls": [
+      "--hand-lw:.85"
+     ]
+    },
+    {
+     "file": "buttons.css",
+     "selector": ".ts-style-balloons .ts-ibtn:is(.ts-ibtn--focus,.ts-hand-focus,.ts-ibtn--open) .ts-ibtn__disc.ts-ibtn__disc,.ts-style-balloons .ts-ibtn:is(.ts-ibtn--main,.ts-ibtn--positive,.ts-ibtn--warning,.ts-ibtn--destructive).ts-ibtn--selected .ts-ibtn__disc.ts-ibtn__disc",
+     "decls": [
+      "--hand-ring:var(--ts-accent-ring)"
+     ]
+    },
+    {
+     "file": "buttons.css",
+     "selector": ".ts-style-balloons .ts-ibtn--selected:not(.ts-ibtn--main):not(.ts-ibtn--positive):not(.ts-ibtn--warning):not(.ts-ibtn--destructive) .ts-ibtn__disc.ts-ibtn__disc",
+     "decls": [
+      "--hand-face:var(--ts-ink)"
+     ]
+    },
+    {
+     "file": "card.css",
+     "selector": ".ts-style-balloons .ts-frame--frame-featured,.ts-style-balloons .ts-frame--section",
+     "decls": [
+      "--hand:box",
+      "--hand-r:var(--ts-radius-xl)",
+      "--hand-face:var(--ts-panel)",
+      "--hand-lip:var(--ts-lip-l)",
+      "--hand-lip-col:var(--ts-shadow-hard)",
+      "--hand-volume:on",
+      "--hand-w:panel"
+     ]
+    },
+    {
+     "file": "card.css",
+     "selector": ".ts-style-balloons .ts-frame--frame-quiet",
+     "decls": [
+      "--hand:box",
+      "--hand-r:var(--ts-radius-xl)",
+      "--hand-face:var(--ts-clear)",
+      "--hand-lip:0",
+      "--hand-stitch:on",
+      "--hand-shine:none",
+      "--hand-w:stitch"
+     ]
+    },
+    {
+     "file": "card.css",
+     "selector": ".ts-style-balloons .ts-pagefoot__link",
+     "decls": [
+      "--hand:box",
+      "--hand-r:var(--ts-radius-l)",
+      "--hand-face:var(--ts-tonal)",
+      "--hand-lip:var(--ts-lip-m)",
+      "--hand-lip-col:var(--ts-shadow-hard)",
+      "--hand-w:btn2"
+     ]
+    },
+    {
+     "file": "card.css",
+     "selector": ".ts-style-balloons .ts-nextup",
+     "decls": [
+      "--hand:box",
+      "--hand-r:var(--ts-radius-l)",
+      "--hand-face:var(--ts-surface-2)",
+      "--hand-lip:0",
+      "--hand-w:panel"
+     ]
+    },
+    {
+     "file": "chips.css",
+     "selector": ".ts-style-balloons .ts-chip.ts-chip--warning",
+     "decls": [
+      "--hand-face:var(--ts-warning)"
+     ]
+    },
+    {
+     "file": "chips.css",
+     "selector": ".ts-style-balloons .ts-chip.ts-chip--destructive",
+     "decls": [
+      "--hand-face:var(--ts-danger)"
+     ]
+    },
+    {
+     "file": "chips.css",
+     "selector": ".ts-style-balloons .ts-chip.ts-chip",
+     "decls": [
+      "--hand:pill",
+      "--hand-face:var(--ts-tonal)",
+      "--hand-lip:var(--ts-lip-s)",
+      "--hand-lip-col:var(--ts-shadow-hard)",
+      "--hand-lw:.85",
+      "--hand-w:chip"
+     ]
+    },
+    {
+     "file": "chips.css",
+     "selector": ".ts-style-balloons .ts-chip.ts-chip--on",
+     "decls": [
+      "--hand-face:var(--ts-accent)",
+      "--hand-w:chip-on"
+     ]
+    },
+    {
+     "file": "chips.css",
+     "selector": ".ts-style-balloons .ts-chip.ts-chip:is(.ts-chip--focus,.ts-hand-focus)",
+     "decls": [
+      "--hand-ring:var(--ts-accent-ring)"
+     ]
+    },
+    {
+     "file": "chips.css",
+     "selector": ".ts-style-balloons .ts-chip.ts-chip:is(.ts-chip--disabled,:disabled)",
+     "decls": [
+      "--hand-lip:0"
+     ]
+    },
+    {
+     "file": "chips.css",
+     "selector": ".ts-style-balloons .ts-chip.ts-chip--over-media",
+     "decls": [
+      "--hand-face:var(--ts-glass-over)",
+      "--hand-ink:var(--ts-glass-over-edge)",
+      "--hand-lip:0"
+     ]
+    },
+    {
+     "file": "controls.css",
+     "selector": ".ts-style-balloons .ts-seg.ts-seg--list",
+     "decls": [
+      "--hand:box",
+      "--hand-r:var(--ts-radius-m)",
+      "--hand-face:var(--ts-clear)",
+      "--hand-lip:0"
+     ]
+    },
+    {
+     "file": "controls.css",
+     "selector": ".ts-style-balloons .ts-seg",
+     "decls": [
+      "--hand:box",
+      "--hand-r:var(--ts-radius-l)",
+      "--hand-face:var(--ts-tonal)",
+      "--hand-lip:var(--ts-lip-m)",
+      "--hand-lip-col:var(--ts-shadow-hard)",
+      "--hand-w:input"
+     ]
+    },
+    {
+     "file": "controls.css",
+     "selector": ".ts-style-balloons .ts-seg .ts-seg__item--on",
+     "decls": [
+      "--hand:pill",
+      "--hand-face:var(--ts-surface)",
+      "--hand-lip:var(--ts-lip-s)",
+      "--hand-lw:.8"
+     ]
+    },
+    {
+     "file": "controls.css",
+     "selector": ".ts-style-balloons .ts-seg--selected-fill .ts-seg__item--on",
+     "decls": [
+      "--hand-face:var(--ts-accent)"
+     ]
+    },
+    {
+     "file": "controls.css",
+     "selector": ".ts-style-balloons .ts-seg.ts-seg--list .ts-seg__item--on",
+     "decls": [
+      "--hand:none"
+     ]
+    },
+    {
+     "file": "controls.css",
+     "selector": ".ts-style-balloons .ts-seg:is(.ts-seg--pressed,.ts-seg--focus) .ts-seg__item--on,.ts-style-balloons .ts-seg__item.ts-hand-focus",
+     "decls": [
+      "--hand-ring:var(--ts-accent-ring)"
+     ]
+    },
+    {
+     "file": "controls.css",
+     "selector": ".ts-style-balloons .ts-switch.ts-switch",
+     "decls": [
+      "--hand:pill",
+      "--hand-face:var(--ts-line)",
+      "--hand-lip:var(--ts-outline-width)",
+      "--hand-lip-x:var(--ts-outline-width)",
+      "--hand-lip-col:var(--ts-shadow-hard)",
+      "--hand-lw:.85"
+     ]
+    },
+    {
+     "file": "controls.css",
+     "selector": ".ts-style-balloons .ts-switch.ts-switch--on",
+     "decls": [
+      "--hand-face:var(--ts-accent)"
+     ]
+    },
+    {
+     "file": "controls.css",
+     "selector": ".ts-style-balloons .ts-switch.ts-switch:is(.ts-switch--focus,.ts-hand-focus)",
+     "decls": [
+      "--hand-ring:var(--ts-accent-ring)"
+     ]
+    },
+    {
+     "file": "controls.css",
+     "selector": ".ts-style-balloons .ts-switch__knob",
+     "decls": [
+      "--hand:circle",
+      "--hand-face:var(--ts-surface)",
+      "--hand-lip:0",
+      "--hand-lw:.7"
+     ]
+    },
+    {
+     "file": "controls.css",
+     "selector": ".ts-style-balloons .ts-slider__track",
+     "decls": [
+      "--hand:pill",
+      "--hand-band:calc(var(--ts-progress-height) + var(--ts-outline-width) * 2)",
+      "--hand-face:var(--ts-surface-2)",
+      "--hand-lip:0",
+      "--hand-lw:.7",
+      "--hand-shine:none"
+     ]
+    },
+    {
+     "file": "controls.css",
+     "selector": ".ts-style-balloons .ts-slider__thumb.ts-slider__thumb",
+     "decls": [
+      "--hand:circle",
+      "--hand-face:var(--ts-surface)",
+      "--hand-lip:var(--ts-outline-width)",
+      "--hand-lip-x:var(--ts-outline-width)",
+      "--hand-lip-col:var(--ts-shadow-hard)"
+     ]
+    },
+    {
+     "file": "controls.css",
+     "selector": ".ts-style-balloons .ts-slider:is(.ts-slider--focus,.ts-slider--pressed) .ts-slider__thumb.ts-slider__thumb",
+     "decls": [
+      "--hand-ring:var(--ts-accent-ring)"
+     ]
+    },
+    {
+     "file": "controls.css",
+     "selector": ".ts-style-balloons .ts-slider__tick",
+     "decls": [
+      "--hand:pill",
+      "--hand-face:var(--ts-ink-2)",
+      "--hand-ink:var(--ts-ink-2)",
+      "--hand-lip:0",
+      "--hand-lw:.5",
+      "--hand-shine:none"
+     ]
+    },
+    {
+     "file": "controls.css",
+     "selector": ".ts-style-balloons .ts-seg--error",
+     "decls": [
+      "--hand-ink:var(--ts-danger)"
+     ]
+    },
+    {
+     "file": "fields.css",
+     "selector": ".ts-style-balloons .ts-field.ts-field",
+     "decls": [
+      "--hand:box",
+      "--hand-r:var(--ts-radius-l)",
+      "--hand-face:var(--ts-surface-2)",
+      "--hand-lip:var(--ts-outline-width)",
+      "--hand-lip-x:var(--ts-outline-width)",
+      "--hand-lip-col:var(--ts-shadow-hard)",
+      "--hand-shine:none"
+     ]
+    },
+    {
+     "file": "fields.css",
+     "selector": ".ts-style-balloons .ts-field.ts-field--search",
+     "decls": [
+      "--hand:pill"
+     ]
+    },
+    {
+     "file": "fields.css",
+     "selector": ".ts-style-balloons .ts-field.ts-field--form-outlined",
+     "decls": [
+      "--hand-face:var(--ts-sheet-open)"
+     ]
+    },
+    {
+     "file": "fields.css",
+     "selector": ".ts-style-balloons .ts-field.ts-field--chrome.ts-field--material-solid",
+     "decls": [
+      "--hand-face:var(--ts-action-button)"
+     ]
+    },
+    {
+     "file": "fields.css",
+     "selector": ".ts-style-balloons .ts-field.ts-field--chrome.ts-mat-glass",
+     "decls": [
+      "--hand-face:var(--ts-glass-over)",
+      "--hand-ink:var(--ts-glass-over-edge)"
+     ]
+    },
+    {
+     "file": "fields.css",
+     "selector": ".ts-style-balloons .ts-field.ts-field:is(.ts-field--focus,:focus-within)",
+     "decls": [
+      "--hand-ring:var(--ts-accent-ring)"
+     ]
+    },
+    {
+     "file": "fields.css",
+     "selector": ".ts-style-balloons .ts-field.ts-field--error",
+     "decls": [
+      "--hand-ink:var(--ts-danger)"
+     ]
+    },
+    {
+     "file": "fields.css",
+     "selector": ".ts-style-balloons .ts-field.ts-field--disabled",
+     "decls": [
+      "--hand-lip:0"
+     ]
+    },
+    {
+     "file": "lists.css",
+     "selector": ".ts-style-balloons .ts-list",
+     "decls": [
+      "--hand:box",
+      "--hand-r:var(--ts-radius-xl)",
+      "--hand-face:var(--ts-panel)",
+      "--hand-lip:var(--ts-lip-m)",
+      "--hand-lip-col:var(--ts-shadow-hard)",
+      "--hand-stitch:on",
+      "--hand-w:stitch"
+     ]
+    },
+    {
+     "file": "lists.css",
+     "selector": ".ts-style-balloons .ts-row:is(.ts-row--pressed,.ts-row--focus,.ts-row--chosen)",
+     "decls": [
+      "--hand:box",
+      "--hand-r:var(--ts-radius-m)",
+      "--hand-face:var(--ts-surface-2)",
+      "--hand-lip:0",
+      "--hand-shine:none"
+     ]
+    },
+    {
+     "file": "lists.css",
+     "selector": ".ts-style-balloons .ts-row:is(.ts-row--focus,.ts-hand-focus)",
+     "decls": [
+      "--hand-ring:var(--ts-accent-ring)"
+     ]
+    },
+    {
+     "file": "lists.css",
+     "selector": ".ts-style-balloons .ts-tile.ts-tile",
+     "decls": [
+      "--hand:box",
+      "--hand-r:var(--ts-radius-xl)",
+      "--hand-face:var(--ts-surface)",
+      "--hand-lip:var(--ts-lip-m)",
+      "--hand-lip-col:var(--ts-shadow-hard)",
+      "--hand-stitch:on",
+      "--hand-w:stitch"
+     ]
+    },
+    {
+     "file": "lists.css",
+     "selector": ".ts-style-balloons .ts-stamp.ts-stamp",
+     "decls": [
+      "--hand:box",
+      "--hand-r:var(--ts-radius-m)",
+      "--hand-face:var(--ts-clear)",
+      "--hand-ink:var(--ts-hair)",
+      "--hand-lip:0",
+      "--hand-breaks:2"
+     ]
+    },
+    {
+     "file": "lists.css",
+     "selector": ".ts-style-balloons .ts-stamp.ts-stamp--got",
+     "decls": [
+      "--hand-ink:var(--ts-accent)",
+      "--hand-lip:var(--ts-outline-width)",
+      "--hand-lip-x:var(--ts-outline-width)"
+     ]
+    },
+    {
+     "file": "lists.css",
+     "selector": ".ts-style-balloons .ts-stamp__seal",
+     "decls": [
+      "--hand:circle",
+      "--hand-face:var(--ts-accent)",
+      "--hand-lip:0",
+      "--hand-lw:.7"
+     ]
+    },
+    {
+     "file": "media.css",
+     "selector": ".ts-style-balloons .ts-media:not(.ts-media--fill)",
+     "decls": [
+      "--hand:box",
+      "--hand-r:var(--ts-radius-m)",
+      "--hand-face:var(--ts-clear)",
+      "--hand-lip:var(--ts-outline-width)",
+      "--hand-lip-x:var(--ts-outline-width)",
+      "--hand-lip-col:var(--ts-shadow-hard)",
+      "--hand-shine:none"
+     ]
+    },
+    {
+     "file": "messages.css",
+     "selector": ".ts-style-balloons .ts-message",
+     "decls": [
+      "--hand:box",
+      "--hand-r:var(--ts-radius-xl)",
+      "--hand-face:var(--ts-tonal)",
+      "--hand-lip:var(--ts-lip-m)",
+      "--hand-lip-col:var(--ts-shadow-hard)",
+      "--hand-w:panel-b"
+     ]
+    },
+    {
+     "file": "messages.css",
+     "selector": ".ts-style-balloons .ts-message.ts-message--toast",
+     "decls": [
+      "--hand:pill"
+     ]
+    },
+    {
+     "file": "messages.css",
+     "selector": ".ts-style-balloons .ts-message--cue-ink.ts-message--cue",
+     "decls": [
+      "--hand:pill",
+      "--hand-face:var(--ts-ink)",
+      "--hand-lip:var(--ts-outline-width)",
+      "--hand-lip-x:var(--ts-outline-width)"
+     ]
+    },
+    {
+     "file": "messages.css",
+     "selector": ".ts-style-balloons .ts-message--tone-error.ts-message--system",
+     "decls": [
+      "--hand-ink:var(--ts-danger)"
+     ]
+    },
+    {
+     "file": "messages.css",
+     "selector": ".ts-style-balloons .ts-message.ts-message--system",
+     "decls": [
+      "--hand:box",
+      "--hand-r:var(--ts-radius-m)",
+      "--hand-face:var(--ts-system-bg)",
+      "--hand-ink:var(--ts-system-info)",
+      "--hand-lip:var(--ts-lip-s)",
+      "--hand-lip-col:var(--ts-shadow-hard)",
+      "--hand-shine:none",
+      "--hand-breaks:0"
+     ]
+    },
+    {
+     "file": "messages.css",
+     "selector": ".ts-style-balloons .ts-message--tone-warn.ts-message--system",
+     "decls": [
+      "--hand-ink:var(--ts-system-warn)"
+     ]
+    },
+    {
+     "file": "messages.css",
+     "selector": ".ts-style-balloons .ts-message--tone-ok.ts-message--system",
+     "decls": [
+      "--hand-ink:var(--ts-system-ok)"
+     ]
+    },
+    {
+     "file": "messages.css",
+     "selector": ".ts-style-balloons .ts-badge:not(.ts-badge--dot):not(.ts-badge--tag),.ts-style-balloons .ts-recon",
+     "decls": [
+      "--hand:pill",
+      "--hand-face:auto",
+      "--hand-lip:var(--ts-outline-width)",
+      "--hand-lip-x:var(--ts-outline-width)",
+      "--hand-lip-col:var(--ts-shadow-hard)",
+      "--hand-lw:.75",
+      "--hand-shine:none"
+     ]
+    },
+    {
+     "file": "nav.css",
+     "selector": ".ts-style-balloons .ts-navbar",
+     "decls": [
+      "--hand:box",
+      "--hand-r:var(--ts-radius-xl)",
+      "--hand-face:var(--ts-panel)",
+      "--hand-lip:var(--ts-lip-l)",
+      "--hand-lip-col:var(--ts-shadow-hard)",
+      "--hand-volume:on",
+      "--hand-face:var(--ts-navbar-glass)",
+      "--hand-lip:var(--ts-lip-m)",
+      "--hand-w:panel"
+     ]
+    },
+    {
+     "file": "nav.css",
+     "selector": ".ts-style-balloons .ts-navbar--shape-full,.ts-style-balloons .ts-navbar--fill-clear",
+     "decls": [
+      "--hand-open:b",
+      "--hand-r:var(--ts-radius-l)",
+      "--hand-face:var(--ts-bar)",
+      "--hand-lip:0"
+     ]
+    },
+    {
+     "file": "nav.css",
+     "selector": ".ts-style-balloons .ts-navbar--ind-raised .ts-navbar__item--on .ts-navbar__icon",
+     "decls": [
+      "--hand:circle",
+      "--hand-face:var(--ts-accent)",
+      "--hand-lip:var(--ts-outline-width)",
+      "--hand-lip-x:var(--ts-outline-width)",
+      "--hand-lip-col:var(--ts-shadow-hard)"
+     ]
+    },
+    {
+     "file": "nav.css",
+     "selector": ".ts-style-balloons .ts-pointer:not(.ts-pointer--look-dot):not(.ts-pointer--look-arrow)",
+     "decls": [
+      "--hand:pill",
+      "--hand-face:var(--tag, var(--ts-app-glass))",
+      "--hand-lip:var(--ts-lip-s)",
+      "--hand-lip-col:var(--tag-lip, var(--ts-shadow-hard))",
+      "--hand-lw:.8"
+     ]
+    },
+    {
+     "file": "nav.css",
+     "selector": ".ts-style-balloons .ts-subrow__tab",
+     "decls": [
+      "--hand:pill",
+      "--hand-face:var(--ts-accent)",
+      "--hand-lip:0",
+      "--hand-lw:.6",
+      "--hand-shine:none"
+     ]
+    },
+    {
+     "file": "nav.css",
+     "selector": ".ts-style-balloons .ts-subrow__rule",
+     "decls": [
+      "--hand:pill",
+      "--hand-face:var(--ts-ink)",
+      "--hand-ink:var(--ts-ink)",
+      "--hand-lip:0",
+      "--hand-lw:.5",
+      "--hand-shine:none",
+      "--hand-breaks:0"
+     ]
+    },
+    {
+     "file": "shapes.css",
+     "selector": ".ts-style-balloons .ts-drawn",
+     "decls": [
+      "--hand:box",
+      "--hand-r:var(--ts-radius-xl)",
+      "--hand-face:var(--ts-drawn-face, var(--ts-app-glass))",
+      "--hand-lip:var(--ts-lip-m)",
+      "--hand-lip-x:var(--ts-outline-width)",
+      "--hand-lip-col:var(--ts-shadow-hard)"
+     ]
+    },
+    {
+     "file": "shapes.css",
+     "selector": ".ts-style-balloons .ts-hill",
+     "decls": [
+      "--hand:hill",
+      "--hand-lip:0",
+      "--hand-shine:none",
+      "--hand-face:var(--ts-sheet-open)"
+     ]
+    },
+    {
+     "file": "shapes.css",
+     "selector": ".ts-style-balloons .ts-hill--back",
+     "decls": [
+      "--hand-face:var(--ts-accent)"
+     ]
+    },
+    {
+     "file": "surfaces.css",
+     "selector": ".ts-style-balloons .ts-panel--nested.ts-panel--inCard-flat.ts-panel--solid",
+     "decls": [
+      "--hand:none"
+     ]
+    },
+    {
+     "file": "surfaces.css",
+     "selector": ".ts-style-balloons .ts-panel--solid,.ts-style-balloons .ts-panel--glass",
+     "decls": [
+      "--hand:box",
+      "--hand-r:var(--ts-radius-xl)",
+      "--hand-face:var(--ts-panel)",
+      "--hand-lip:var(--ts-lip-l)",
+      "--hand-lip-col:var(--ts-shadow-hard)",
+      "--hand-volume:on",
+      "--hand-w:panel"
+     ]
+    },
+    {
+     "file": "surfaces.css",
+     "selector": ".ts-style-balloons .ts-panel--glass",
+     "decls": [
+      "--hand-face:var(--ts-app-glass)"
+     ]
+    },
+    {
+     "file": "surfaces.css",
+     "selector": ".ts-style-balloons .ts-panel--anchor",
+     "decls": [
+      "--hand-tail:t var(--ts-space-6)"
+     ]
+    },
+    {
+     "file": "surfaces.css",
+     "selector": ".ts-style-balloons .ts-mat-glass.ts-mat-glass:not(.ts-pointer):not(.ts-btn):not(.ts-field):not(.ts-ibtn__disc)",
+     "decls": [
+      "--hand:box",
+      "--hand-r:var(--ts-radius-xl)",
+      "--hand-face:var(--ts-panel)",
+      "--hand-lip:var(--ts-lip-l)",
+      "--hand-lip-col:var(--ts-shadow-hard)",
+      "--hand-volume:on",
+      "--hand-face:var(--ts-app-glass)",
+      "--hand-lip:var(--ts-lip-m)",
+      "--hand-w:panel"
+     ]
+    },
+    {
+     "file": "surfaces.css",
+     "selector": ".ts-style-balloons .ts-panel--ink,.ts-style-balloons .ts-panel--scrim",
+     "decls": [
+      "--hand:box",
+      "--hand-r:var(--ts-radius-l)",
+      "--hand-face:var(--ts-clear)",
+      "--hand-lip:var(--ts-outline-width)",
+      "--hand-lip-x:var(--ts-outline-width)",
+      "--hand-lip-col:var(--ts-shadow-hard)",
+      "--hand-shine:none"
+     ]
+    },
+    {
+     "file": "surfaces.css",
+     "selector": ".ts-style-balloons .ts-sheet",
+     "decls": [
+      "--hand:box",
+      "--hand-r:var(--ts-radius-xl)",
+      "--hand-open:b",
+      "--hand-face:var(--ts-clear)",
+      "--hand-lip:0",
+      "--hand-shine:none",
+      "--hand-w:sheet"
+     ]
+    },
+    {
+     "file": "surfaces.css",
+     "selector": ".ts-style-balloons .ts-sheet--placed.ts-sheet--full",
+     "decls": [
+      "--hand:none"
+     ]
+    },
+    {
+     "file": "surfaces.css",
+     "selector": ".ts-style-balloons :is(.ts-topbar--surface-glass,.ts-topbar--band-glass)",
+     "decls": [
+      "--hand:box",
+      "--hand-r:var(--ts-radius-m)",
+      "--hand-open:t",
+      "--hand-face:var(--ts-clear)",
+      "--hand-lip:var(--ts-lip-s)",
+      "--hand-lip-col:var(--ts-shadow-hard)",
+      "--hand-shine:none"
+     ]
+    },
+    {
+     "file": "surfaces.css",
+     "selector": ".ts-style-balloons .ts-dialog",
+     "decls": [
+      "--hand:box",
+      "--hand-r:var(--ts-radius-xl)",
+      "--hand-face:var(--ts-panel)",
+      "--hand-lip:var(--ts-lip-l)",
+      "--hand-lip-col:var(--ts-shadow-hard)",
+      "--hand-volume:on",
+      "--hand-w:panel"
+     ]
+    },
+    {
+     "file": "surfaces.css",
+     "selector": ".ts-style-balloons .ts-mat-glass--outline.ts-mat-glass--outline",
+     "decls": [
+      "--hand:box",
+      "--hand-r:var(--ts-radius-l)",
+      "--hand-face:var(--ts-glass-over)",
+      "--hand-ink:var(--ts-glass-over-edge)",
+      "--hand-lip:var(--ts-outline-width)",
+      "--hand-lip-x:var(--ts-outline-width)",
+      "--hand-lip-col:var(--ts-glass-over-shadow)"
+     ]
+    },
+    {
+     "file": "surfaces.css",
+     "selector": ".ts-style-balloons .ts-mat-glass--straight.ts-mat-glass--straight.ts-mat-glass--straight",
+     "decls": [
+      "--hand:box",
+      "--hand-r:var(--ts-radius-l)",
+      "--hand-face:var(--ts-glass-over)",
+      "--hand-ink:var(--ts-glass-over-edge)",
+      "--hand-lip:var(--ts-outline-width)",
+      "--hand-lip-x:var(--ts-outline-width)",
+      "--hand-lip-col:var(--ts-glass-over-shadow)"
+     ]
+    },
+    {
+     "file": "surfaces.css",
+     "selector": ".ts-style-balloons :is(.ts-mat-balloon.ts-mat-balloon,.ts-ibtn--material-balloon .ts-ibtn__disc.ts-ibtn__disc,.ts-tile--material-balloon.ts-tile--material-balloon)",
+     "decls": [
+      "--hand-face:var(--ts-mat-balloon)",
+      "--hand-lip:var(--ts-lip-m)",
+      "--hand-lip-x:0",
+      "--hand-lip-col:var(--ts-shadow-hard)",
+      "--hand-volume:on"
+     ]
+    },
+    {
+     "file": "surfaces.css",
+     "selector": ".ts-style-balloons .ts-mat-balloon.ts-mat-balloon:not(.ts-btn):not(.ts-chip)",
+     "decls": [
+      "--hand:box",
+      "--hand-r:var(--ts-radius-xl)"
+     ]
+    },
+    {
+     "file": "surfaces.css",
+     "selector": ".ts-style-balloons .ts-mat-solid--lip.ts-mat-solid--lip",
+     "decls": [
+      "--hand:box",
+      "--hand-r:var(--ts-radius-l)",
+      "--hand-face:auto",
+      "--hand-lip:var(--ts-lip-m)",
+      "--hand-lip-col:var(--ts-shadow-hard)"
+     ]
+    },
+    {
+     "file": "surfaces.css",
+     "selector": ".ts-style-balloons .ts-mat-solid--lip-s.ts-mat-solid--lip-s",
+     "decls": [
+      "--hand:box",
+      "--hand-r:var(--ts-radius-m)",
+      "--hand-face:auto",
+      "--hand-lip:var(--ts-lip-s)",
+      "--hand-lip-col:var(--ts-shadow-hard)"
+     ]
+    },
+    {
+     "file": "surfaces.css",
+     "selector": ".ts-style-balloons .ts-mat-frame",
+     "decls": [
+      "--hand:box",
+      "--hand-r:var(--ts-radius-xl)",
+      "--hand-face:var(--ts-panel)",
+      "--hand-lip:var(--ts-lip-l)",
+      "--hand-lip-col:var(--ts-shadow-hard)",
+      "--hand-volume:on",
+      "--hand-w:panel"
+     ]
+    },
+    {
+     "file": "talk.css",
+     "selector": ".ts-style-balloons .ts-bubble--solid",
+     "decls": [
+      "--hand:box",
+      "--hand-r:var(--ts-radius-xl)",
+      "--hand-face:var(--ts-tonal)",
+      "--hand-lip:var(--ts-lip-m)",
+      "--hand-lip-col:var(--ts-shadow-hard)",
+      "--hand-w:panel-b"
+     ]
+    },
+    {
+     "file": "talk.css",
+     "selector": ".ts-style-balloons .ts-bubble--solid.ts-bubble--tail-down",
+     "decls": [
+      "--hand-tail:b var(--ts-space-6)"
+     ]
+    },
+    {
+     "file": "talk.css",
+     "selector": ".ts-style-balloons .ts-bubble--solid.ts-bubble--tail-up",
+     "decls": [
+      "--hand-tail:t var(--ts-space-6)"
+     ]
+    },
+    {
+     "file": "talk.css",
+     "selector": ".ts-style-balloons .ts-bubble--solid.ts-bubble--tail-left",
+     "decls": [
+      "--hand-tail:l var(--ts-space-5)"
+     ]
+    },
+    {
+     "file": "talk.css",
+     "selector": ".ts-style-balloons .ts-bubble--solid.ts-bubble--tail-right",
+     "decls": [
+      "--hand-tail:r var(--ts-space-5)"
+     ]
+    },
+    {
+     "file": "talk.css",
+     "selector": ".ts-style-balloons .ts-bubble.ts-bubble--form-floating",
+     "decls": [
+      "--hand-lip:var(--ts-lip-l)"
+     ]
+    },
+    {
+     "file": "talk.css",
+     "selector": ".ts-style-balloons .ts-bubble.ts-bubble--secret",
+     "decls": [
+      "--hand:box",
+      "--hand-r:var(--ts-radius-l)",
+      "--hand-face:var(--ts-surface)",
+      "--hand-ink:var(--ts-accent)",
+      "--hand-lip:0",
+      "--hand-shine:none"
+     ]
+    },
+    {
+     "file": "talk.css",
+     "selector": ".ts-style-balloons .ts-choice__opt.ts-choice__opt",
+     "decls": [
+      "--hand:box",
+      "--hand-r:var(--ts-radius-l)",
+      "--hand-face:var(--ts-tonal)",
+      "--hand-lip:var(--ts-lip-m)",
+      "--hand-lip-col:var(--ts-shadow-hard)",
+      "--hand-w:panel-b"
+     ]
+    },
+    {
+     "file": "talk.css",
+     "selector": ".ts-style-balloons .ts-choice__opt.ts-choice__opt--on",
+     "decls": [
+      "--hand-face:var(--ts-accent)"
+     ]
+    },
+    {
+     "file": "talk.css",
+     "selector": ".ts-style-balloons .ts-choice__opt.ts-choice__opt--poll.ts-choice__opt--on",
+     "decls": [
+      "--hand-face:var(--ts-tonal)",
+      "--hand-ring:var(--ts-accent-ring)"
+     ]
+    },
+    {
+     "file": "talk.css",
+     "selector": ".ts-style-balloons .ts-choice__opt.ts-choice__opt--correct",
+     "decls": [
+      "--hand-face:var(--ts-correct-fill)",
+      "--hand-ink:var(--ts-correct)"
+     ]
+    },
+    {
+     "file": "talk.css",
+     "selector": ".ts-style-balloons .ts-choice__opt.ts-choice__opt--wrong",
+     "decls": [
+      "--hand-face:var(--ts-wrong-fill)",
+      "--hand-ink:var(--ts-wrong)"
+     ]
+    },
+    {
+     "file": "talk.css",
+     "selector": ".ts-style-balloons .ts-choice--selected-pastel .ts-choice__opt.ts-choice__opt--on",
+     "decls": [
+      "--hand-face:var(--ts-role-story)",
+      "--hand-lip:var(--ts-lip-s)",
+      "--hand-lip-col:var(--ts-role-story-lip)"
+     ]
+    },
+    {
+     "file": "type.css",
+     "selector": ".ts-type--highlight-brush.ts-type--mark",
+     "decls": [
+      "--hand:brush",
+      "--hand-face:var(--ts-role-guide)",
+      "--hand-lip:0"
+     ]
+    },
+    {
+     "file": "type.css",
+     "selector": ".ts-style-balloons .ts-state__tiles i",
+     "decls": [
+      "--hand:box",
+      "--hand-r:var(--ts-radius-s)",
+      "--hand-face:var(--ts-clear)",
+      "--hand-lip:0",
+      "--hand-lw:.7"
+     ]
+    }
+   ]
+  },
   "panels": [
    {
     "key": "panel",
@@ -13999,7 +15338,7 @@
      ],
      [
       "--ts-outline",
-      "#060A22"
+      "#FFF8EC"
      ],
      [
       "--ts-shadow-hard",
@@ -15837,7 +17176,7 @@
      ],
      [
       "--ts-outline",
-      "#060A22"
+      "#FFF8EC"
      ],
      [
       "--ts-shadow-hard",
@@ -19071,7 +20410,7 @@
      "--ts-glass-over-shadow:var(--ts-pal-balloons-slate-900)",
      "--ts-glass-over-on:var(--ts-pal-balloons-blue-800)",
      "--ts-tonal:var(--ts-pal-balloons-blue-700)",
-     "--ts-outline:var(--ts-pal-balloons-slate-900)",
+     "--ts-outline:var(--ts-pal-balloons-stone-50-e)",
      "--ts-shadow-hard:var(--ts-pal-balloons-slate-900)",
      "--ts-action-button:var(--ts-pal-balloons-blue-700)",
      "--ts-tag:var(--ts-pal-balloons-blue-700)",

@@ -40,6 +40,7 @@ namespace TileStories.Services
         public TsNotice(string words, string kind = "system", string status = "info")
         {
             AddToClassList(Block);
+            Add(TsParts.Frame());
             _disc.AddToClassList(Block + "__status");
             Add(_disc);
             _iconBox.AddToClassList(Block + "__icon");

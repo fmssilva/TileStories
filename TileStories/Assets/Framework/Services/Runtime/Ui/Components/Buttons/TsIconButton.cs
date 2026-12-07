@@ -26,6 +26,7 @@ namespace TileStories.Services
             RemoveFromClassList(ussClassName);
             AddToClassList(Block);
             _disc.AddToClassList(Block + "__disc");
+            _disc.Add(TsParts.Frame());
             _disc.Add(new TsRing());
             _disc.Add(_icon);
             Add(_disc);

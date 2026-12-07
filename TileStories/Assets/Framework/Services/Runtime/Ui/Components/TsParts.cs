@@ -4,8 +4,8 @@ namespace TileStories.Services
 {
     // The kit's shared parts: modifier classes, Playful's frame child, the focus ring.
     // The kit's shared parts (Services/Runtime/Ui/Components): a modifier class swapped in place (one per option, the Lab's
-    // ts-<cls>--<value>), Playful's frame child (a 9-slice sprite the family USS picks per mode, laid past the part by its baked
-    // shadow) and the focus ring child (outside the part by --ts-focus-gap). Every value is a token in the family's USS.
+    // ts-<cls>--<value>), Playful's frame child (TsRoughFrame: the hand generator's drawing past the part, or a 9-slice sprite the
+    // family USS picks per mode) and the focus ring child (outside the part by --ts-focus-gap). Every value is a token in the family's USS.
     public static class TsParts
     {
         public const string FrameClass = "ts-frame";
@@ -34,12 +34,17 @@ namespace TileStories.Services
             return false;
         }
 
+        public static TsRoughFrame Frame()
+        {
+            var frame = new TsRoughFrame { name = "frame" };
+            frame.AddToClassList(FrameClass);
+            return frame;
+        }
+
         // Playful's frame and the focus ring: two non-picking children behind the part's content
         public static void AddFrameAndRing(VisualElement root)
         {
-            var frame = new VisualElement { name = "frame", pickingMode = PickingMode.Ignore };
-            frame.AddToClassList(FrameClass);
-            root.Insert(0, frame);
+            root.Insert(0, Frame());
             root.Insert(0, new TsRing { name = "ring" });
         }
     }

@@ -111,22 +111,20 @@
 .ts-bubble--secret > .ts-bubble__in { padding: var(--ts-space-2) var(--ts-space-3); }
 .ts-bubble--secret .ts-bubble__text { font-size: var(--ts-size-caption); -unity-font-style: italic; }
 .ts-bubble__rough { position: absolute; left: 0; top: 0; right: 0; bottom: 0; display: none; }
-/* Playful's solid bubble: the hand-drawn frame lays the ground, the shadow, the line and the tail (in the bubble's own room) */
+/* Playful's solid bubble: the hand generator lays the ground, the lip, the line and the tail (in the bubble's own room) */
 .ts-style-balloons .ts-bubble--solid { border-width: 0; background-color: var(--ts-clear); }
 .ts-style-balloons .ts-bubble--solid > .ts-bubble__tail { display: none; }
 .ts-style-balloons .ts-bubble--solid > .ts-bubble__rough {
     display: flex;
-    --ts-rough-face: var(--ts-surface);
-    --ts-rough-shadow: var(--ts-shadow-hard);
-    --ts-rough-wobble: var(--ts-wobble);
-    color: var(--ts-outline);
-    border-width: var(--ts-outline-width);
-    border-color: var(--ts-clear);
-    border-top-left-radius: var(--ts-radius-xl);
+    --hand: "box";
+    --hand-r: "--ts-radius-xl";
+    --hand-face: var(--ts-surface);
+    --hand-lip: "--ts-lip-m";
+    --hand-lip-col: var(--ts-shadow-hard);
 }
 .ts-style-balloons .ts-bubble--solid > .ts-bubble__in { padding: var(--ts-space-4) var(--ts-space-5); }
 .ts-style-balloons .ts-bubble--solid.ts-bubble--tail-down { margin-bottom: 0; padding-bottom: var(--ts-bubble-tail); }
 .ts-style-balloons .ts-bubble--solid.ts-bubble--tail-up { margin-top: 0; padding-top: var(--ts-bubble-tail); }
 .ts-style-balloons .ts-bubble--solid.ts-bubble--tail-left { margin-left: 0; padding-left: var(--ts-bubble-tail); }
 .ts-style-balloons .ts-bubble--solid.ts-bubble--tail-right { margin-right: 0; padding-right: var(--ts-bubble-tail); }
-.ts-style-balloons .ts-bubble--secret > .ts-bubble__rough { --ts-rough-face: var(--ts-surface); --ts-rough-shadow: var(--ts-clear); color: var(--ts-accent); border-width: var(--ts-line-width); }
+.ts-style-balloons .ts-bubble--secret > .ts-bubble__rough { --hand-r: "--ts-radius-l"; --hand-ink: var(--ts-accent); --hand-lip: "0"; --hand-shine: "none"; }

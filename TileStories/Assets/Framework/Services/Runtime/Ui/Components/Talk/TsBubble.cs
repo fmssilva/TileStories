@@ -9,7 +9,7 @@ namespace TileStories.Services
     // the card or glass over the camera, a tail down, up, left or right or none (one size, --ts-bubble-tail), signed with the guide's
     // spark and name (Signed: On), its words, an actions slot. Form: a speech bubble, or Floating (the beat card: more room); Secret: the
     // psst bubble (narrower, caption words, a thin accent outline). Premium: its own ground and a drawn triangle tail; Playful's solid
-    // bubble: TsRoughFrame (face, hard shadow, ink line, the tail in the same outline, the look's wobble).
+    // bubble: TsRoughFrame (the hand generator: face, lip, line and the tail in one outline).
     [UxmlElement]
     public partial class TsBubble : VisualElement
     {

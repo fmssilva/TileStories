@@ -7788,7 +7788,7 @@ MonoBehaviour:
           note: 
         - name: --ts-outline
           value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-pal-balloons-slate-900
+          role: --ts-pal-balloons-stone-50-e
           state: 3
           note: 
         - name: --ts-shadow-hard
@@ -8085,6 +8085,24 @@ MonoBehaviour:
       - gen
       - w
       value: hand
+    - key: lineLo
+      name: Line thin
+      values: []
+      value: 0.62
+    - key: lineHi
+      name: Line thick
+      values: []
+      value: 1.32
+    - key: lineBreaks
+      name: Line breaks
+      values: []
+      value: 1
+    - key: volume
+      name: Volume
+      values:
+      - on
+      - off
+      value: on
     - key: tape
       name: Tape on the card
       values:
@@ -8123,6 +8141,19 @@ MonoBehaviour:
     cls: ts-panel--scrim
     glass: 0
     options: []
+  handLines:
+  - key: hand
+    lo: 0.62
+    hi: 1.32
+    breaks: 1
+  - key: brush
+    lo: 0.42
+    hi: 1.6
+    breaks: 0
+  - key: gen
+    lo: 1
+    hi: 1
+    breaks: 0
   type:
     fontLibrary: {fileID: 11400000, guid: d9e4cf2e49910fc44b7a352fc834c9f4, type: 2}
     displayFont: fraunces_semibold
