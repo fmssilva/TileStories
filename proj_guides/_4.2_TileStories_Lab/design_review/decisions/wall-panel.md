@@ -74,6 +74,9 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] WP-64 · Peças do ecrã ao lado (botões de zoom, botão do guia, dock) registam-se como obstáculos: o solver afasta-se delas, nunca as esconde (Lab wpObstacles) · Arq. 07 dez (rec.) · WC3 · Wall/Runtime/Panel/World/WorldLayer.cs
 - [ ] WP-65 · Linhas «In the world» no Editor: um campo vazio mostra o valor herdado a cinzento com «inherits» (a dica diz de onde: 2.5 ou o framework); um valor próprio mostra «Own · Reset» (Reset esvazia); números em campo (snap ao passo), sem slider; cada linha do índice desenha só o seu campo (o «Under an open control» do On tap e da linha é a sua sub-linha) · Arq. 07 dez (go WC4) · WC4 · Wall/Editor/WorldRows.cs Inherit
 - [ ] WP-66 · O ▶ por elemento em 2.5 (abrir o painel demo em Play) passa para a W7 · Arq. 07 dez (go WC4) · W7 · —
+- [ ] WP-67 · O contentor define-se na tab App (nó novo 1.2.11 «In the world»: regras gerais, classes, guiar na borda; ficheiro `app/world.json`); o `world.json` do muro passa a só alteração (2.5, opcional; corrige WP-60); cada cliente muda o seu nó; quem ganha: cliente › parede › tab App › código · Dev 07 dez ✅ · plano `domains/world-container/_world-container.md` · Wall/Runtime/Rules/World/WorldClassResolver.cs
+- [ ] WP-68 · Sem espaço livre: (1) todos os obstáculos, (2) os moles cedem pela escada, (3) o painel encolhe em passos de 4 % até ao piso, (4) nunca sobre o próprio lugar → guiar na borda · Arq. 07 dez · WCL · world/wall-panel.js wpSpotFit
+- [ ] WP-69 · Adaptador de conteúdo: o contentor dá caixa, escala e virar; o cliente enche com um documento de UI ou um objeto 3D (classe «3D object», nó 5.2 › In the world) · rec. (plano D2) · plano WC · Wall/Runtime/Panel/World/IWallPanelContent.cs
 
 ## Rejeitado / substituído
 ### Tablet (o cartão na parede)

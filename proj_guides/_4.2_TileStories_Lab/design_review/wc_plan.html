@@ -1,0 +1,166 @@
+<!DOCTYPE html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contentor no mundo · plano completo</title><meta name="claude:search" content="Página de decisão de uma app de realidade aumentada: o plano completo do contentor que põe painéis, balões e objetos na parede ao lado de um lugar, com todos os clientes, as peças, a árvore do Editor, a árvore do código, as camadas de dados, a sequência e as decisões a confirmar, com diagramas e prints."><style>
+/* VOICE calm, technical decision sheet · IDEA a wall plan: pieces pinned to tiles · PICTURE the client × piece matrix · COLOUR ink on paper, one blue accent, green = recommended · TYPE system sans · LAYOUT one column, wide figures */
+:root{color-scheme:light dark;--bg:light-dark(#FAF8F4,#141318);--ink:light-dark(#1B1446,#F3EFE6);--sub:light-dark(#5A5470,#B8B2C4);--line:light-dark(#E4DED2,#2E2B36);--card:light-dark(#fff,#1E1C24);--acc:light-dark(#2f6fe4,#7aa5ff);--rec:light-dark(#1f8a4c,#4cc47f);--chg:light-dark(#c46a00,#ffb357);--del:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;overflow-x:clip}
+main{max-width:1180px;margin:0 auto;padding:24px 16px 64px}h1{font-size:30px;line-height:1.1;margin:0 0 6px;text-wrap:balance}
+h1.part{font-size:24px;margin:48px 0 6px;padding-top:20px;border-top:3px solid var(--ink)}h2{font-size:20px;margin:32px 0 6px;padding-top:16px;border-top:1px solid var(--line)}h3{font-size:16px;margin:16px 0 4px}
+.lead{color:var(--sub);margin:4px 0 12px}ul{padding-left:20px;margin:6px 0}li{margin:3px 0}
+.g{display:grid;grid-template-columns:repeat(var(--c,2),minmax(0,1fr));gap:12px;margin:10px 0}@media(max-width:700px){.g{grid-template-columns:1fr}}
+figure{position:relative;margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}figure img{width:100%;display:block;border-radius:6px}
+figcaption{font-size:13.5px;color:var(--sub);margin-top:6px}.tag{position:absolute;top:14px;left:14px;background:var(--rec);color:#fff;font:700 11px system-ui;padding:3px 7px;border-radius:5px}
+.dec{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--rec);border-radius:8px;padding:8px 12px;margin:8px 0}.dec b.r{color:var(--rec)}
+.done{color:var(--sub);font-size:14.5px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}th{background:light-dark(#F1EDE4,#26232D)}
+.fig svg{width:100%;height:auto;display:block}.fig{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin:10px 0}
+svg text{fill:var(--ink);font:13px ui-monospace,Menlo,Consolas,monospace}svg .s{fill:var(--sub)}svg .n{fill:var(--rec);font-weight:700}svg .c{fill:var(--chg);font-weight:700}svg .d{fill:var(--del);text-decoration:line-through}
+svg .h{font:700 13px system-ui}svg rect.b{fill:var(--card);stroke:var(--line)}svg line,svg path.k{stroke:var(--sub);fill:none}
+.nav{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin:10px 0 0}.nav a{color:var(--acc)}
+.key{font-size:13px;color:var(--sub)}.key b{font-weight:700}.key .n{color:var(--rec)}.key .c{color:var(--chg)}.key .d{color:var(--del)}
+</style></head><body><main>
+<h1>Contentor no mundo · plano completo</h1>
+<p class="lead">Um plano para todas as peças postas na parede: os clientes, as peças do contentor, o Editor, o código, os dados, a sequência. Nada se constrói antes do teu OK. ~12 min. Doc: <code>proj_guides/domains/world-container/_world-container.md</code>.</p>
+<div class="nav"><a href="#big">Big picture</a><a href="#clientes">Clientes</a><a href="#pecas">Peças</a><a href="#editor">Editor</a><a href="#codigo">Código</a><a href="#dados">Dados</a><a href="#seq">Sequência</a><a href="#decisoes">Decisões</a></div>
+
+<h1 class="part" id="big">Big picture</h1>
+<ul>
+<li><b>Um componente da tab App</b> põe qualquer peça no mundo ao lado de um lugar: âncora, linha, lugar, tamanho, virar, gestos, esconder e guiar quando o lugar sai do ecrã. O cliente só traz o conteúdo.</li>
+<li><b>Três camadas:</b> parede (marcadores, regiões, remendos, modelos) → linhas por baixo de tudo → painéis e balões. Quem está na parede cede pela escada.</li>
+<li><b>Uma faixa livre</b> (ecrã menos linha de cima, barra e controlos abertos) e as peças laterais (zoom, guia, dock) como obstáculos.</li>
+<li><b>Peças da tab App usadas:</b> Balão completo (balão + linha + fita), Indicador de borda (chevron + brilho), kit de efeitos, escala 60 cm ↔ 390 px.</li>
+<li><b>Quem ganha:</b> cliente › parede › tab App › código. A pele é do estilo; a pele nunca muda regras.</li>
+</ul>
+<div class="g" style="--c:4">
+<figure><span class="tag">HOJE · LAB</span><img src="ot5/open__premium.jpg" loading="lazy" alt=""><figcaption>On tap Premium no contentor (OT5)</figcaption></figure>
+<figure><img src="ot5/open__playful.jpg" loading="lazy" alt=""><figcaption>On tap Playful · Balão completo (OT5)</figcaption></figure>
+<figure><img src="wp1/tab__playful.jpg" loading="lazy" alt=""><figcaption>Cartão na parede · tablet (WP1)</figcaption></figure>
+<figure><img src="wp1/aztalk__premium.jpg" loading="lazy" alt=""><figcaption>Azu cede a um painel aberto (WP-61)</figcaption></figure>
+</div>
+
+<h1 class="part" id="clientes">Todos os clientes</h1>
+<p class="lead">Quem usa cada peça. ● usa · ○ recomendado/planeado · — não usa. Status: Lab / Unity.</p>
+<div class="fig scroll"><svg viewBox="0 0 1120 470" role="img" aria-label="Matriz clientes por peças do contentor" id="mx"></svg></div>
+<div class="scroll"><table>
+<tr><th>Cliente</th><th>Contém</th><th>Adaptador</th><th>Nó Editor</th><th>Dados</th><th>IDs</th><th>Em aberto</th></tr>
+<tr><td>On tap Premium</td><td>foto, palavras no fundo, fila, Sub-row</td><td>doc. UI 390 px</td><td>2.7 › In the world</td><td>app/on-tap.json › world</td><td>OT-31/75/80</td><td>crescer com Média (D4)</td></tr>
+<tr><td>On tap Playful</td><td>balão principal, balões de botão, fitas, rolo</td><td>doc. UI; o corpo declara centro e caixa</td><td>2.7</td><td>idem</td><td>OT-59/60/74/79, AT-23/33</td><td>caixa do cacho para o solver</td></tr>
+<tr><td>Cartão na parede</td><td>o cartão inteiro, rola</td><td>doc. UI 390 × 560</td><td>4.9 › In the world + Its line</td><td>card.json › on_the_wall.world</td><td>WP-01..16, 60-63</td><td>guiar na borda (D5)</td></tr>
+<tr><td>Azu + balão da visita</td><td>frase do passo; pés do Azu = obstáculo</td><td>doc. UI pequeno</td><td>7.1; fio 7.2</td><td>guide.json › azu.world</td><td>WP-50/51/61</td><td>trela = guiar (D3)</td></tr>
+<tr><td>Marcadores</td><td>ponto, selo, contorno</td><td>sprite (fica)</td><td>2.4</td><td>markers.json › world</td><td>WM-03/05/10</td><td>números da sessão (W5)</td></tr>
+<tr><td>Etiquetas</td><td>nomes, nomes de modelo</td><td>UI</td><td>2.3</td><td>markers.json › labels.world</td><td>WM-05/09/11</td><td>—</td></tr>
+<tr><td>Linhas</td><td>do painel, guia, fio, rotas</td><td>LineRenderer</td><td>cada dono</td><td>world.line do dono</td><td>WP-45/59</td><td>—</td></tr>
+<tr><td>Remendos / Vida</td><td>repintura nos azulejos</td><td>malha no plano</td><td>3.1.4</td><td>time.json › patches.world</td><td>WP-35, WM-02</td><td>—</td></tr>
+<tr><td>Objeto 3D</td><td>média 3D, modelo de pé</td><td><b>objeto 3D</b> (novo)</td><td>5.2 › In the world (novo)</td><td>media looks › world</td><td>WP-69, CA-10</td><td>D2</td></tr>
+<tr><td>Pesquisa / jogos</td><td>lugar encontrado, alvo</td><td>usa On tap + guiar</td><td>1.3.7 / 6.2</td><td>—</td><td>OT-67, AT-40</td><td>domínio futuro</td></tr>
+<tr><td colspan="7">Não são clientes (faixa ou obstáculo): Mini, folhas, painel do guia, pop-out, pergunta de parar, dock, inquéritos, controlo do tempo, Azu na sua casa. Fora (WP-58): factos do palco. Vídeo: dentro do cartão ou como objeto, sem cliente próprio.</td></tr>
+</table></div>
+
+<h1 class="part" id="pecas">As peças do contentor</h1>
+<div class="scroll"><table>
+<tr><th>Peça</th><th>Design</th><th>Editor</th><th>Lab</th><th>Unity</th></tr>
+<tr><td>Âncora</td><td>o marcador; nunca se esconde com o seu painel aberto</td><td>código</td><td>wpAnchorId</td><td>WallPanelView</td></tr>
+<tr><td>Linha</td><td>centro → centro, S suave, por trás de tudo; fios do cacho com a mesma regra</td><td>1.2.4 Balão completo › Linha; cliente: Line at most</td><td>wpLineSvg, wpLineLayer</td><td>WorldLineView + <b>WorldLineRule</b> (novo)</td></tr>
+<tr><td>Classes</td><td>Painel 60 cm 20-60 %; Azu 15 cm; Marcador ≥ 44 px; Linha 0,4 cm; Objeto 3D (novo)</td><td>1.2.11 tabela; 2.5; cliente</td><td>WORLD_DEF</td><td>WorldClasses, WorldSizeRule</td></tr>
+<tr><td>Escala</td><td>390 px, escala única, nunca mais alto que a faixa</td><td>—</td><td>wpScale</td><td>WorldSizeRule</td></tr>
+<tr><td>Virar</td><td>até 30° (0 chapado, 90 de frente)</td><td>1.2.11; cliente</td><td>worldTurn</td><td>WallPanelTurnRule</td></tr>
+<tr><td>Faixa · escada</td><td>uma faixa; painel › Azu › marcadores › etiquetas</td><td>margem; escada só leitura</td><td>worldBand, WORLD_LADDER</td><td>ScreenBandRule, PriorityLadder</td></tr>
+<tr><td>Solver + encaixe</td><td>lado mais livre no alcance; depois os moles cedem; depois encolhe 4 % até ao piso; nunca sobre o lugar</td><td>—</td><td>wpSpotSolve, wpSpotFit</td><td>WorldSpotRule (+ Fit a fazer)</td></tr>
+<tr><td>Gestos</td><td><b>pinça</b> tamanho (ler de longe) · <b>2 dedos</b> mover (destapar) · <b>1 dedo</b> rolar · <b>duplo toque</b> voltar · «Back to its place» no Mini</td><td>fixo</td><td>wpGestures</td><td>PinchRule, ScreenUIHit.Claim</td></tr>
+<tr><td>Esconder</td><td>controlo aberto sobre o centro esconde; a âncora fica</td><td>1.2.11; cliente</td><td>wpUnder</td><td>ScreenBandRule</td></tr>
+<tr><td>Guiar na borda</td><td>desliza → 2 m espremido com chevron + brilho na borda da linha → 4 m rebenta → painel pequeno dourado</td><td>1.2.11 (2 m, 4 m); brilhos 1.2.1; Indicador 1.2.4</td><td><b>só injeções OT5</b></td><td><b>EdgeGuideRule</b> + EdgeIndicatorView (novos)</td></tr>
+<tr><td>Adaptador</td><td>caixa + escala + virar; o cliente enche</td><td>—</td><td>cwPlace</td><td><b>IWallPanelContent</b>: UI, 3D</td></tr>
+<tr><td>Entrada / saída</td><td>nasce do botão e volta a ele; linha desenha-se no fim; Rise / Bounce; Reduzir = fade</td><td>1.2.9</td><td>cwShow/cwOff; <b>linha do On tap perdida</b></td><td>UiEffects (FX E5)</td></tr>
+<tr><td>Deitado · tablet · desempenho</td><td>mesmo cálculo; teto pela faixa; 1 passe por frame, ≤ 2 painéis</td><td>—</td><td>worldBand</td><td>WorldLayer; spike no tablet</td></tr>
+</table></div>
+<h2>Guiar na borda · o que já está decidido (OT5)</h2>
+<div class="g" style="--c:4">
+<figure><img src="ot5/def5__premium.jpg" loading="lazy" alt=""><figcaption>3 m · chevron onde a linha sai (AT-42)</figcaption></figure>
+<figure><img src="ot5/bu2__premium.jpg" loading="lazy" alt=""><figcaption>4 m · painel pequeno, chevron (AT-41)</figcaption></figure>
+<figure><img src="ot5/def5__playful_dark.jpg" loading="lazy" alt=""><figcaption>Playful escuro · espremido</figcaption></figure>
+<figure><img src="ot5/bu2__playful.jpg" loading="lazy" alt=""><figcaption>Playful · painel pequeno</figcaption></figure>
+</div>
+<h2>Unity hoje (WC3)</h2>
+<div class="g" style="--c:4">
+<figure><img src="u_ot1/wc_look_premium_light.png" loading="lazy" alt=""><figcaption>Painel Premium claro</figcaption></figure>
+<figure><img src="u_ot1/wc_look_playful_dark.png" loading="lazy" alt=""><figcaption>Painel Playful escuro</figcaption></figure>
+<figure><img src="u_ot1/wc_hidden_under_control.png" loading="lazy" alt=""><figcaption>Esconde sob controlo</figcaption></figure>
+<figure><img src="u_ot1/wc_line_card.png" loading="lazy" alt=""><figcaption>Linha: ainda reta e com aro (antes de WP-59)</figcaption></figure>
+</div>
+<h2>Prints que faltam</h2>
+<ul><li>On tap Premium a crescer com Média no Unity · cacho espelhado na borda direita em escuro · tablet com guiar · balão da visita no contentor · objeto 3D (tudo) · 1.2.11 no Lab e no Unity · linha centro → centro no Unity.</li></ul>
+
+<h1 class="part" id="editor">No Editor</h1>
+<ul>
+<li>A definição sobe para a tab App: <b>1.2.11 «In the world»</b> (regras, classes, guiar, quem usa). A 2.5 passa a «This wall changes».</li>
+<li>Herança igual em todo o lado: vazio = herdado a cinzento com «inherits»; posto = «Own · Reset»; números em campo.</li>
+<li>Cliques: tamanho do On tap = 2.7 › In the world › Size (3); para todas as paredes = 1.2.11 › Classes › Wall panel (3).</li>
+</ul>
+<p class="key"><b class="n">+ novo</b> · <b class="c">~ muda</b> · <b class="d">− sai</b> · ▸ fechado</p>
+<div class="fig scroll"><svg viewBox="0 0 1000 520" role="img" aria-label="Árvore do Editor" id="ed"></svg></div>
+
+<h1 class="part" id="codigo">Na estrutura do código</h1>
+<ul>
+<li>Uma casa por peça: regras puras em <code>Wall/Runtime/Rules/World/</code>, componentes visuais da tab App em <code>Services/Runtime/Ui/Components/</code>.</li>
+<li>Por frame: <code>WorldLayer</code> lê a faixa → cada <code>WallPanelView</code> resolve a classe → solver/encaixe → escala/virar → linha → guiar.</li>
+<li>Fusões: apontadores + chevron + Bead → Indicador de borda; trela + espremer → EdgeGuideRule; rota e dobra do On tap → regras do mundo; <code>wtHomeSolve</code> → só invólucro.</li>
+</ul>
+<div class="fig scroll"><svg viewBox="0 0 1100 600" role="img" aria-label="Árvore do código Unity e Lab" id="cd"></svg></div>
+
+<h1 class="part" id="dados">Nos dados</h1>
+<ul>
+<li>Novo: <code>Apps/&lt;App&gt;/Data/app/world.json</code> (definição da app). O <code>world.json</code> da parede passa a alteração; sem ficheiro = a app.</li>
+<li>Migração: copiar valores postos da parede para a app. Verificado: LivingRoom e Panorama não têm ficheiros → nada a mover hoje.</li>
+<li>O visitante não grava: o lado, o arrasto e a pinça vivem na sessão.</li>
+</ul>
+<div class="fig scroll"><svg viewBox="0 0 1000 330" role="img" aria-label="Camadas de dados" id="dt"></svg></div>
+
+<h1 class="part" id="seq">Sequência e lacunas</h1>
+<div class="scroll"><table>
+<tr><th>Passo</th><th>O quê</th><th>Provas</th></tr>
+<tr><td>WC-L1 · Lab base</td><td>manter o patch WCL; repor o desenho da linha; nó 1.2.11; 2.5 = alteração; números em campo; cena faixa 60 %; exportador</td><td>test10x, Node das regras; prints: tablet com lugar apertado, linha atrás do modelo, 1.2.11, 2.5</td></tr>
+<tr><td>WC-L2 · Lab guiar</td><td>edge-guide.js + Indicador de borda a partir das injeções OT5; apontadores e Bead usam-no</td><td>Node 2/4 m × 4 bordas; prints 2/3/4 m × 2 estilos × claro/escuro</td></tr>
+<tr><td>WC-U1 · Unity dados + regras</td><td>app/world.json, cadeia de 4 níveis, Editor 1.2.11 + 2.5, Fit, WorldLineRule; saem OnTapRouteRule e OnTapFacingRule</td><td>EditMode + quebras plantadas; WallPanelSceneTests; prints refeitos</td></tr>
+<tr><td>WC-U2 · Unity guiar</td><td>EdgeGuideRule, EdgeIndicatorView, FullBalloonView</td><td>EditMode; PlayMode lugar fora do ecrã; 4 looks</td></tr>
+<tr><td>W7 · conteúdos</td><td>On tap e cartão como conteúdo (com U-OT e T1-T6)</td><td>cenas reais com cliques</td></tr>
+<tr><td>W5/W6/W8/W9/W10</td><td>marcadores, linhas guia, pinça única, cm→m; Azu, remendos, 3D declaram a classe</td><td>plano WC</td></tr>
+</table></div>
+<p class="done">Lacunas tapadas por estes passos: WP-67/68/69 por escrever no ficheiro de decisões · 1.2.11 inexistente · guiar só nas injeções · linha do On tap perdida · Unity sem Fit, sem app/world.json, linha reta · conteúdos reais fora do painel · remendos sem classe · sliders no Lab.</p>
+
+<h1 class="part" id="decisoes">Decisões a confirmar</h1>
+<div class="dec"><b>D1 · Mudanças do Lab por gravar (ronda WCL parada):</b> manter como base. Fazem o que já foi decidido (WP-59/63/64/67/68) e corrigem as duas causas medidas: o tablet caía no lugar cego porque o próprio lugar só deixava 199/325 px, e a linha ficava por cima do modelo. Repor só o desenho da linha. <b class="r">Recomendado: manter.</b></div>
+<div class="dec"><b>D2 · Objeto 3D como cliente (WP-69):</b> nova classe «3D object» (cm do modelo, 20-60 %, teto 30°), nó 5.2 › In the world. <b class="r">Recomendado: sim; construído no Unity com a média 3D, sem maqueta Lab antes.</b></div>
+<div class="dec"><b>D3 · Um só «guiar na borda»:</b> a trela da visita, o espremer 2→4 m do On tap e os apontadores de lugares fora do ecrã são o mesmo mecanismo: uma regra e um Indicador de borda (1.2.4), com 2 m e 4 m na 1.2.11. <b class="r">Recomendado: fundir (AT-24 já pede «sem 2.º mecanismo»).</b></div>
+<div class="dec"><b>D4 · On tap Premium a crescer com Média (OT-75):</b> reescala no mesmo lado e mantém a linha; só muda de lado se deixar de caber. <b class="r">Recomendado: assim.</b></div>
+<div class="dec"><b>D5 · Guiar também no tablet:</b> o tablet usa a mesma peça (painel pequeno com foto e nome). <b class="r">Recomendado: sim.</b></div>
+<div class="dec"><b>D6 · Peles:</b> «Wall panel» na 1.2.7 Panels (só a pele); Balão completo na 1.2.4. <b class="r">Recomendado: assim.</b></div>
+<div class="dec"><b>D7 · Onde fica a definição:</b> nó novo 1.2.11 (WP-67) ou dentro da 1.2.4 Components (proposta da ronda WCL). <b class="r">Recomendado: 1.2.11</b>: são regras, classes e guiar, não um componente visual.</div>
+<div class="dec"><b>D8 · Um painel por lugar:</b> com o On tap aberto, pôr o cartão na parede troca o conteúdo no mesmo contentor (mesma âncora, lado e linha); nunca dois contentores no mesmo lugar; abrir noutro lugar fecha o anterior. <b class="r">Recomendado: assim.</b></div>
+<p class="done">Decidido, não se pergunta: tab App define, parede altera, cliente › parede › App › código (WP-67) · encolher até ao piso (WP-68) · 390 px, escala única, 30° (WP-40..44) · linha centro → centro por trás (WP-59, OT-59) · escada e faixa (WP-48/49) · gestos (WP-06/28) · esconder (WP-54) · peças laterais = obstáculos (WP-64) · teto pela faixa (WP-63) · chevron, brilhos, 2→4 m (AT-34..43) · células por cliente com Own · Reset (WP-38/65).</p>
+<p class="done"><b>Depois do OK, atualizar</b> EDITOR_INDEX.md + EditorIndex.json, PROTOTYPE_STRUCTURE.md, wall-panel.md (D1-D8) e o plano Unity em _6.15/plans.</p>
+</main>
+<script>{
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+/* client x piece matrix */
+const P=['Âncora','Linha','Tamanho','Virar','Solver','Escada','Gestos','Esconder','Guiar','Entrada','Lab','Unity'];
+const C=[['On tap Premium','●●●●●●●●○●','✔','regras'],['On tap Playful','●●●●●●●●○●','✔','regras'],['Cartão na parede','●●●●●●●●○●','✔','painel'],['Azu + balão','●●●●●●—●○●','✔','—'],['Marcadores','——●●—●—●——','✔','W5'],['Etiquetas','————●●—●——','✔','W5'],['Linhas','—●●●——————','✔','parcial'],['Remendos','——●●———●——','célula','—'],['Objeto 3D','○○○○○○○○○○','obstáculo','—'],['Pesquisa / jogos','○○○○○○○○○○','via On tap','—']];
+let s='',x0=200,cw=76,y0=50,rh=38;
+P.forEach((p,i)=>{s+=`<text class="h" x="${x0+i*cw+cw/2}" y="30" text-anchor="middle">${esc(p)}</text>`});
+C.forEach((c,j)=>{const y=y0+j*rh;s+=`<rect class="b" x="4" y="${y}" width="${x0+P.length*cw-8}" height="${rh-4}" rx="6"/><text x="14" y="${y+22}">${esc(c[0])}</text>`;
+ [...c[1]].forEach((m,i)=>{s+=`<text x="${x0+i*cw+cw/2}" y="${y+23}" text-anchor="middle" class="${m==='●'?'':m==='○'?'n':'s'}">${m}</text>`});
+ s+=`<text x="${x0+10*cw+cw/2}" y="${y+23}" text-anchor="middle" class="s">${esc(c[2])}</text><text x="${x0+11*cw+cw/2}" y="${y+23}" text-anchor="middle" class="s">${esc(c[3])}</text>`});
+s+=`<text class="s" x="14" y="${y0+C.length*rh+20}">● usa · ○ recomendado/planeado · — não usa · Guiar ○ = depende de D3/D5</text>`;
+document.getElementById('mx').innerHTML=s;
+/* tree drawer: [depth, text, mark] */
+const tree=(id,rows,x=16,lh=22,col2)=>{let o='';rows.forEach((r,i)=>{const [d,t,m]=r,y=22+i*lh;o+=`<text x="${x+d*22}" y="${y}" class="${m||''}">${esc(t)}</text>`});return o};
+const ED=[[0,'▸ 0 Editing'],[0,'▾ 1 App'],[1,'▸ 1.1 Profiles'],[1,'▾ 1.2 Styles'],[2,'~ 1.2.1 Tokens · Glow per look × mode (AT-43)','c'],[2,'▸ 1.2.3 Elements'],[2,'▾ 1.2.4 Components'],[3,'+ Full balloon · Balloon · Line · Tape (AT-23/33)','n'],[3,'~ Pointer → Edge indicator · chevron + glow (D3)','c'],[2,'~ 1.2.7 Panels · + Wall panel (só a pele, D6)','c'],[2,'▸ 1.2.9 Effect defaults · A panel enters (sem linha nova)'],[2,'▸ 1.2.10 Materials'],[2,'+ ▾ 1.2.11 In the world','n'],[3,'+ General rules · band margin · turn at most · under a control · who gives way (ro) · readable (ro)','n'],[3,'+ Classes · Wall panel · Azu + balloon · Marker · Label · Line · Patch · 3D object','n'],[3,'+ Guiding to the place · squeezed from 2 m · bursts at 4 m','n'],[3,'+ Who uses it and what it changes (ro, › a cada nó)','n'],[1,'~ 1.3 Screens · 1.3.4 Pointing desenha com o Edge indicator','c'],[0,'▾ 2 Marker Config'],[1,'▸ 2.3 Labels and tags › In the world'],[1,'▸ 2.4 Markers › In the world'],[1,'~ 2.5 In the world · «This wall changes» (os campos da 1.2.11, vazio = App) · LOD · Zoom · Displacement','c'],[1,'− 2.5 General rules (definição)','d'],[1,'▸ 2.7 On tap › In the world'],[0,'▸ 3 Places · 3.1.4 › In the world'],[0,'▸ 4 Detail Card · 4.9 › In the world · Its line'],[0,'~ 5 Library · + 5.2 Media looks › In the world (3D object)','c'],[0,'▸ 6 Experiences · 6.1 a linha da rota'],[0,'▸ 7 Guide · 7.1 › In the world · 7.2 o fio do balão'],[0,'▸ 8 Languages · 9 Publish']];
+document.getElementById('ed').setAttribute('viewBox',`0 0 1000 ${ED.length*22+20}`);document.getElementById('ed').innerHTML=tree('ed',ED);
+const U=[[0,'Framework/'],[1,'▸ AppShell · Card · Find · Guide (registam as suas linhas na faixa)'],[1,'▾ Services/Runtime/Ui/'],[2,'Shared/ ScreenBandRule · ScreenFrame · PinchRule'],[2,'▾ Components/'],[3,'+ Balloon/FullBalloonView.cs','n'],[3,'+ Edge/EdgeIndicatorView.cs','n'],[1,'▾ Wall/Runtime/'],[2,'~ Records/WorldRecords.cs · + 3D object','c'],[2,'~ Data/WorldData.cs · + AppWorldDocument','c'],[2,'~ WallData/WallRegistrations.cs · família app «world»','c'],[2,'▾ Rules/World/'],[3,'~ WorldClassResolver.cs · 4 níveis','c'],[3,'~ WorldSpotRule.cs · + Fit','c'],[3,'+ WorldLineRule.cs','n'],[3,'+ EdgeGuideRule.cs','n'],[3,'WorldSize · Turn · Keep · Ladder · ScreenScale'],[2,'− Rules/OnTap/OnTapFacingRule.cs · OnTapRouteRule.cs','d'],[2,'▾ Panel/World/'],[3,'~ WallPanelView.cs · conteúdo por adaptador','c'],[3,'+ IWallPanelContent · UiDocumentContent · Object3DContent','n'],[2,'~ Lines/World/WorldLineView.cs · forma S','c'],[2,'~ Editor/WorldRows.cs · 1.2.11 + 2.5 + clientes','c'],[1,'~ PoiEditor/EditorIndex.json · + 1.2.11, 5.2','c']];
+const L=[[0,'lab_src/src/'],[1,'~ components/ frames.js · nav.js','c'],[2,'+ Full balloon · Edge indicator','n'],[1,'▾ world/'],[2,'~ world.js · + object3d','c'],[2,'~ wall-panel.js · wpMount','c'],[2,'+ edge-guide.js','n'],[2,'− look-away.js · balloon-leash.js','d'],[2,'~ pointing.js','c'],[2,'~ on-tap.js · repor a linha','c'],[2,'card-wall.js'],[2,'~ world-tour.js · wtSpot','c'],[2,'markers.js · labels.js · time-*.js'],[1,'~ media/model.js · adaptador 3D','c'],[1,'~ editor/world-rows.js','c'],[1,'~ export_lab_world.js (regex)','c']];
+const cd=document.getElementById('cd'),h=Math.max(U.length,L.length)*22+40;cd.setAttribute('viewBox',`0 0 1100 ${h}`);
+cd.innerHTML=`<text class="h" x="16" y="16">Unity · TileStories/Assets/</text><text class="h" x="660" y="16">Lab</text><g transform="translate(0,14)">${tree('u',U)}</g><g transform="translate(644,14)">${tree('l',L)}</g>`;
+/* data layers */
+const D=[['visitante','sessão · WallPanelState {lado, arrasto, pinça}','gestos'],['cliente','on-tap.json › world · card.json › on_the_wall.world · guide.json › azu.world · markers.json · time.json · media looks','nó do cliente'],['parede','Data/world.json (alteração; sem ficheiro = app)','2.5'],['app  + novo','Data/app/world.json · regras · classes · guiar {2 m, 4 m}','1.2.11'],['framework','código WorldClasses (Lab WORLD_DEF)','ninguém']];
+let t='';D.forEach((d,i)=>{const y=10+i*62;t+=`<rect class="b" x="10" y="${y}" width="980" height="50" rx="8"/><text class="h" x="24" y="${y+30}">${esc(d[0])}</text><text x="170" y="${y+30}">${esc(d[1])}</text><text class="s" x="980" y="${y+30}" text-anchor="end">${esc(d[2])}</text>`});
+t+=`<text class="s" x="24" y="324">Quem ganha: de cima para baixo · campo vazio herda a camada de baixo</text>`;
+document.getElementById('dt').innerHTML=t;
+}</script></body></html>

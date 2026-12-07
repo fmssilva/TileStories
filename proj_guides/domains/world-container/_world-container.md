@@ -1,0 +1,214 @@
+# Contentor no mundo · plano completo (v1)
+Ler com `_estudos.md` (estudos e racional). Decisões: `design_review/decisions/wall-panel.md` (WP), `ontap.md` (OT), `app-tab.md` (AT). Plano Unity antigo: `_6.15/plans/WC_world_container_plano.md` (W0-W10; este doc substitui a sua secção «Editor e dados» e a ordem W4-W10). Nada se constrói antes do OK do developer a este doc.
+
+## 1. Big picture
+- **O que é:** um componente da tab App (WP-33/34/67) que põe qualquer peça no mundo ao lado de um lugar: âncora + linha + lugar + tamanho + virar + gestos + esconder + guiar quando o lugar sai do ecrã. O cliente só traz o conteúdo.
+- **Onde vive no ecrã:** entre a câmara (a parede) e as peças do ecrã RA. Lê uma só **faixa livre** (o ecrã menos margem, linha de cima, barra, controlos abertos em baixo) e trata as **peças laterais** (zoom, botão do guia, dock) como obstáculos (WP-49/64).
+- **Três camadas no mundo:** parede (marcadores, regiões, remendos, modelos de pé) → linhas (por baixo de tudo, WP-59) → painéis/balões. O que está na parede cede pela **escada** (painel aberto › Azu › marcadores › etiquetas; linhas e remendos nunca se mexem, WP-48).
+- **Peças da tab App que o contentor usa (nunca desenhos de domínio):**
+  - **Linha** = parte do **Balão completo** (AT-23/33): uma regra de linha (centro → centro, S suave, por trás), dois desenhos: a linha do contentor (marcador → corpo) e os fios dos balões de botão dentro do conteúdo (OT-60/74).
+  - **Balão completo** (Balão + Linha + Fita): corpo do On tap Playful; o contentor só vê «um corpo com centro».
+  - **Indicador de borda** (chevron + brilho, AT-41/42/43): a orientação quando o lugar sai do ecrã.
+  - **Kit de efeitos** (AT-06/07, FX): entrada/saída do painel (papel «A panel enters»), voo ecrã ↔ parede (WP-62), rebentar (AT-34), Reduzir movimento.
+  - **Escala** («ladder» de tamanho): 60 cm reais, 20-60 % do ecrã, conteúdo desenhado a 390 px, uma escala (WP-40/42/63).
+- **Tab App vs parede vs cliente (WP-67, decidido):** a tab App define (1.2.11 «In the world»: regras + classes + guiar); a parede só altera (2.5, opcional); cada cliente muda o seu nó. Quem ganha: **cliente › parede › tab App › código**. A pele é do estilo (Premium vidro denso, Playful papel/mão, AT-17); a pele nunca muda regras.
+
+## 2. Clientes
+Legenda das peças: Â âncora · L linha · T tamanho (classe) · V virar · S solver+escada de encaixe · E escada (rank) · G gestos · H esconder sob controlo · B guiar na borda · F entrada/saída.
+
+| # | Cliente | Contém | Peças | Adaptador | Nó Editor | Dados (cliente) | Lab | Unity | IDs | Em aberto |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | On tap Premium (painel pequeno → cresce com Média) | foto, palavras no fundo, fila de botões, Sub-row levantada | Â L T V S E(0) G H B F | documento UI (390 px) | 2.7 › In the world | `app/on-tap.json › world` | ✔ conteúdo; B só nas injeções OT5 | regras ✔; `OnTapView` não existe | OT-31/75/80, AT-41..43 | crescer com Média = o painel reescala sem saltar de lado (D4) |
+| 2 | On tap Playful (Balão completo + cacho) | balão principal + balões de botão + fitas + rolo de Média | Â L(→ centro do balão principal) T V S E(0) G H B F | documento UI; o corpo declara o seu centro e caixa | 2.7 › In the world | idem | ✔ cacho (OT-79), fios internos; B só OT5 | cacho só regras (`OnTapBunchRule`) | OT-59/60/74/79, AT-23/33/34/37/42 | caixa do cacho para o solver = balões + fitas (não só o principal) |
+| 3 | Cartão na parede (tablet) | o cartão do telemóvel inteiro, sem cabeçalho, rola | Â L T V S E(0) G H F (B rec.) | documento UI 390 × 560 | 4.9 › In the world + Its line | `card.json › card_settings.on_the_wall.world` (+ `.line`) | ✔ (`card-wall.js`) | painel ✔ com cartão de teste (WC3); `CardOnWallView` não existe | WP-01..16, 27-29, 60-63 | B no tablet (D5) |
+| 4 | Azu + balão da visita | balão com a frase do passo; pés do Azu como obstáculo | Â L(fio) T V(face) S E(1) H B (trela) | documento UI pequeno | 7.1 › In the world; fio 7.2 | `guide.json › azu.world` | ✔ via `wpSpotSolve` (`wtHomeSolve` = invólucro) | não existe | WP-50/51/61, GV-11, AT-24 | a trela da visita = o mesmo B (D3) |
+| 5 | Marcadores | ponto, selo, contorno de categoria | V(up) T(cm por nível, ≥ 44 px) E(2) H | sprite/uGUI (fica) | 2.4 › In the world | `markers.json › world` | ✔ lê classe | lê `MarkerOrientationResolver`; W5 | WM-03/05/10, WP-54 | números da sessão do tablet |
+| 6 | Etiquetas (nomes) + nomes de modelo / reconstrução | nome, bolinha de categoria (Playful) | V(do marcador) E(3) H | uGUI / UI | 2.3 › In the world | `markers.json › labels.world` (rec.) | ✔ (`labelsPlace`, `WORLD_UNDER`) | `MarkerOverlapResolver`; W5 | WM-05/09/11, WP-13 | — |
+| 7 | Linhas: do contentor, guia das etiquetas, fio do balão, rotas | traço + halo | L (classe Linha), H(fade), nunca cede | LineRenderer | linha do painel: no cliente; guia: 2.5 Deslocamento; fio: 7.2; rotas: 6.1 | `world.line` de cada dono | ✔ uma camada por cliente | `WorldLineView` ✔; `MarkerLeaderLine` à parte (W6) | WP-45/47/59, OT-59, AT-23 | — |
+| 8 | Remendos do tempo / Vida da parede | repintura nos azulejos | V(plano) H(stay), nunca cede | malha/textura no plano | 3.1.4 › In the world | `time.json › patches.world` | só a célula (nenhum desenho lê a classe) | não existe (M4) | WP-35, WM-02, TI-* | — |
+| 9 | Objeto 3D posto na parede (média 3D do cartão, modelo de pé) | modelo que gira só no eixo (CA-10) | Â L T V S E G H F | **objeto 3D** (novo adaptador) | 5.2 Media looks › In the world (novo) | `media looks › world` (rec.) | só obstáculo (`modelWallBoxes`) | `ArPlacementRule` à parte | WP-69 (rec.), CA-10 | D2 |
+| 10 | Vídeo / imagem a crescer na parede | média do bloco | via cartão (3) ou objeto (9) | documento UI ou textura | no bloco (4.3) | — | não | não | CA-09 | sem cliente próprio (rec.) |
+| 11 | Resultados da pesquisa / alvos de jogo (search-games) | lugar encontrado; alvo do jogo | On tap (1/2) + B + marcador | — | 1.3.7 Find / 6.2 | — | pesquisa abre o On tap (OT-67) | — | OT-67, AT-40 | domínio futuro usa o B |
+| — | **Não são clientes** (peças do ecrã, entram como faixa ou obstáculo) | Mini, folhas, painel do guia, pop-out de média, pergunta de parar, dock, inquéritos, controlo do tempo, Azu flutuante na sua casa, apontadores (via B) | faixa / obstáculo | — | 1.3.4 compositor | — | ✔ `WORLD_CONTROLS` | ✔ `WorldLayer.Add` | WP-49/58/61/64, AR-11 | — |
+| — | Fora do contentor (WP-58) | etiquetas de factos do palco, balão preso do Azu | — | — | — | — | `world-stage.js`, `balloon-leash.js` | — | WP-58 | o balão preso funde-se no B (D3) |
+
+## 3. Peças do contentor (design · Editor · código · dados)
+Editor: **A** = tab App 1.2.11 · **P** = parede 2.5 (só alteração) · **C** = nó do cliente. Dados: framework `WorldClasses` → app `app/world.json` → parede `world.json` → célula do cliente → visitante.
+
+| Peça | Design | Editor | Lab | Unity | Dados |
+|---|---|---|---|---|---|
+| Âncora | o marcador do lugar; nunca se esconde enquanto o seu painel está aberto (WP-54) | — (declarada no código) | `wpAnchorId`, `world.anchorOf` | `WallPanelView` | — |
+| Linha | centro do marcador → centro do corpo, S suave (onda 0,5-2 cm), por trás de marcador, região, modelo e painel; sem anel nem rota (WP-59, OT-59); pele do estilo + halo 2 pt; fios do cacho = mesma regra dentro do conteúdo (OT-60/74) | A: Balão completo › Linha (1.2.4: forma, onda); C: «Line, at most» (cm) | `wpLineSvg`, `tcpPath`, `wpLineLayer` (uma camada por cliente sob `#world`) | `WorldLineView` (2 LineRenderers, ordenado atrás); a forma S passa para `WorldLineRule` (novo, puro) | classe Linha (cm, mín. px); `line_cm` no cliente |
+| Classes de tamanho | Painel 60 cm, 20-60 % da largura; Azu 15 cm 64-96 px; Marcador cm do nível ≥ 44 px; Linha 0,4 cm ≥ 1 px; Objeto 3D (novo) cm do modelo, 20-60 % (rec.) | A: tabela de classes; P: mesma tabela vazia; C: cm · mín. · máx. | `WORLD_DEF`, `worldSizePx`, `worldClamp` | `WorldClasses`, `WorldSizeRule` | `classes.<cls>.size` |
+| Escala do conteúdo | desenho a 390 px, escala única; nunca mais alto que a faixa (WP-63); piso 44 pt para toques (WP-42) | — | `wpScale` | `WorldSizeRule.Scale`, `Capped` | — |
+| Virar | até 30° para a câmara (0 = chapado, 90 = de frente), teto só na classe Painel/Objeto (WP-43) | A: «Turn, at most»; C: modo + teto | `worldTurn` | `WallPanelTurnRule` (renomear `WorldTurnRule` no W5 com `MarkerOrientationResolver`) | `turn.cap`, `classes.<cls>.turn` |
+| Faixa | ecrã − margem − linha de cima − barra (ou coluna deitado) − controlos abertos abaixo de 60 % (WP-49) | A: margem; P: margem | `worldBand`, `WORLD_CONTROLS`, `WORLD_LOW_SHARE` | `ScreenBandRule` (+ `LowShare`), `WorldLayer.Add` | `band.margin` |
+| Escada (rank) | painel aberto › Azu › marcadores › etiquetas; entre marcadores o nível; empate: o de menor prioridade cede (WP-48, WM-03) | A: só leitura | `WORLD_LADDER`, `worldGivesWay` | `PriorityLadder` | código (nunca célula) |
+| Solver + escada de encaixe | lado com mais parede livre no alcance da linha, longe do lugar, marcadores, modelos, faixa e peças laterais; mantém o lado; sem espaço: (1) todos os obstáculos, (2) os moles cedem, (3) encolhe em passos de 4 % até ao piso, (4) nunca sobre o próprio lugar → B (WP-52/53/68) | — | `wpSpotSolve`, `wpSpotFit`, `wpObstacles` | `WorldSpotRule` (+ `Fit`, a fazer), `WallPanelKeepRule` | — |
+| Gestos | **pinça** = tamanho à volta do centro, 0,6-3× (ler mais de longe sem andar); **arrastar com 2 dedos/rato** = mover no plano da parede (destapar o que está atrás); **1 dedo** = rolar o conteúdo (como no telemóvel); **duplo toque** = volta ao lugar (desfazer rápido); mexido → «Back to its place» no Mini (WP-06/28); um toque que começa no painel é do painel (zoom da câmara e pan da parede largam-no) | — (comportamento fixo) | `wpGestures`, `wpMoved`, `wpHome` | `PinchRule`, `ScreenUIHit.Claim`, `WallPanelState` | visitante: `WallPanelState` (sessão, não gravado) |
+| Esconder | um controlo aberto sobre o centro esconde o painel; a âncora fica; borda metida sob o Mini não conta (WP-54) | A: «Under an open control» (omissão); C: idem | `wpUnder`, `worldHideUnder` | `ScreenBandRule.Under` | `hide` |
+| Guiar na borda (B) | à vista → desliza para a borda puxado pela linha → 2 m (na parede, desde a âncora) espremido contra a borda por onde a linha sai, chevron + brilho nessa borda → 4 m rebenta → painel pequeno com aro dourado, foto + nome, chevron 26 pt a piscar ~1,2 s; brilho fixo (Premium) / a piscar com a seta (Playful); 4 bordas; cacho espelha na borda direita (AT-24/27/34..43) | A: 1.2.11 › Guiding to the place (2 m, 4 m); brilhos = tokens `--ts-glow-*` 1.2.1 (AT-43); Indicador de borda 1.2.4 | **só nas injeções** `design_review/ot5/src/inject*.js`; estados em `look-away.js`, mola em `balloon-leash.js`, chips em `pointing.js` | `LookAwayRule` (estados) existe; resto não existe → `EdgeGuideRule` (novo, puro) + `EdgeIndicatorView` (Services.Ui) | `app/world.json › guide {squeeze_m, burst_m}` |
+| Adaptador de conteúdo | o contentor dá caixa, escala e virar; o cliente enche (WP-69) | — | `cwPlace`, On tap float (implícito) | `IWallPanelContent` (novo): `UiDocumentContent`, `Object3DContent` | — |
+| Entrada / saída | nasce do botão tocado e voa a crescer; a linha desenha-se do marcador no fim; sai pelo mesmo caminho; Premium Rise, Playful Bounce from its anchor (OT-39, WP-62) | A: 1.2.9 papéis (sem linha própria) | `cwShow/cwOff`; desenho da linha do On tap **perdido no WCL** | `UiEffects.OpenFromOrigin` (FX E5) | `effects.json` |
+| Reduzir movimento | fade; linha parada; sem rebentar (corte direto ao painel pequeno); sem onda | 1.5 (AT-21) | `effectResolve` | `MotionRule` | perfil |
+| Deitado / tablet | o mesmo cálculo: 60 cm reais; teto pela faixa (WP-63); deitado a barra é coluna à direita (AR-07); tablet: mais px por cm → painel maior até 60 % | — | `worldBand` (coluna) | `ScreenBandRule` | — |
+| Desempenho no tablet | 1 passe por frame (`WorldLayer`), solver só quando muda pose/tamanho (lado mantido), UIDocument world-space por painel aberto (≤ 2), linhas = 2 LineRenderers | — | — | `WorldLayer`; spike na sessão do tablet | — |
+
+## 4. Árvore do Editor (desde a raiz)
+```
+▸ 0 Editing …
+▾ 1 App
+  ▸ 1.1 Profiles
+  ▾ 1.2 Styles
+    ▸ 1.2.1 Tokens            ~ Glow per look × mode (--ts-glow-*, AT-43)
+    ▸ 1.2.3 Elements
+    ▾ 1.2.4 Components
+        + Full balloon (Balloon · Line · Tape; AT-23/33)
+        ~ Pointer → Edge indicator (chevron + glow; users: 1.3.4 Pointing, 1.2.11 Guiding)
+    ▸ 1.2.7 Panels            + Wall panel (skin only: Premium glass edge, Playful hand frame + tape)
+    ▸ 1.2.9 Effect defaults   (A panel enters / leaves: no new row)
+    ▸ 1.2.10 Materials
+    ▾ 1.2.11 In the world  [NOVO]
+        General rules: Screen band margin · Turn, at most (default) · Under an open control (default)
+                       Who gives way (ro) · Readable (ro)
+        Classes (table, a row each, collapsed): Wall panel · Azu + balloon · Marker · Label · Line · Patch · 3D object [novo]
+                       Turn (mode + cap) · Size (cm · at least · at most) · Under a control · Line, at most (panel, 3D)
+        Guiding to the place: Squeezed from (m) 2 · Bursts at (m) 4 · glow → 1.2.1 (ro)
+        Who uses it and what it changes (ro, › to each node)
+  ▸ 1.3 Screens               (1.3.4 Pointing ~ draws with the Edge indicator)
+  ▸ 1.4 … 1.9
+▾ 2 Marker Config
+  ▸ 2.3 Labels and tags › In the world
+  ▸ 2.4 Markers › In the world
+  ▾ 2.5 In the world      ~ «This wall changes» (the same fields as 1.2.11, empty = the App's) · Orientation · LOD · Zoom · Displacement
+  ▸ 2.7 On tap › In the world
+▸ 3 Places   (3.1.4 The wall's time › In the world)
+▸ 4 Detail Card (4.9 On the wall › In the world · Its line)
+▸ 5 Library  (5.2 Media looks › In the world [novo, 3D object])
+▸ 6 Experiences (6.1 Routes: the route's line)
+▾ 7 Guide    (7.1 The mascot › In the world · 7.2 The tour › the balloon's string)
+▸ 8, 9
+```
+- **Herança (WP-65):** campo vazio = valor herdado a cinzento + «inherits» (a dica diz de onde: parede, tab App ou framework); valor posto = «Own · Reset»; números em campo com passo, sem slider (o Lab ainda usa slider: alinhar).
+- **«Quem usa»:** a lista só leitura vive uma vez, na 1.2.11; a 2.5 mostra só o que esta parede muda.
+- **Cliques:** mudar o tamanho do On tap = 2.7 › In the world › Size (3 cliques); mudar para todas as paredes = 1.2.11 › Classes › Wall panel (3 cliques).
+
+## 5. Árvore do código
+### Unity (`TileStories/Assets/Framework/`)
+```
+AppShell/ Card/ Find/ Guide/ …        (registam as suas linhas na faixa; inalterados)
+Services/Runtime/Ui/
+  Shared/ScreenBandRule.cs  ScreenFrame.cs  PinchRule.cs        = (W8: ARZoomMath e ZoomPanRule juntam-se ao PinchRule)
+  Components/
+    Surfaces/TsRoughFrame.cs …                                 =
+    Balloon/FullBalloonView.cs                                  + (Balão + Linha + Fita; OnTap e Guia usam)
+    Edge/EdgeIndicatorView.cs                                   + (chevron + brilho; pointers e B)
+Wall/Runtime/
+  Records/WorldRecords.cs        ~ + Object3D na tabela; AppWorldDocument
+  Data/WorldData.cs              ~ + AppWorldDocument (app/world.json); WorldDocument passa a alteração
+  WallData/WallRegistrations.cs  ~ + família app «world» (WallDocumentScope.App)
+  Rules/World/
+    WorldClassResolver.cs        ~ cadeia célula › parede › app › código
+    WorldSpotRule.cs             ~ + Fit (escada de encaixe, WP-68)
+    WorldSizeRule.cs  WallPanelTurnRule.cs  WallPanelKeepRule.cs  PriorityLadder.cs  ScreenScale.cs  =
+    WorldLineRule.cs             + (S suave, onda; puro)
+    EdgeGuideRule.cs             + (2 m / 4 m, borda de saída, interpolação; usa LookAwayRule)
+  Rules/Session/LookAwayRule.cs  = (estados; o B lê-o)
+  Rules/OnTap/OnTapFacingRule.cs  OnTapRouteRule.cs   − (OT-90 / OT-94; funde-se em WallPanelTurnRule / WorldLineRule)
+  Panel/World/WallPanelView.cs   ~ conteúdo por IWallPanelContent; estado B
+  Panel/World/IWallPanelContent.cs  UiDocumentContent.cs  Object3DContent.cs   +
+  Panel/World/WorldLayer.cs  WallPanelFrame.cs   =
+  Lines/World/WorldLineView.cs   ~ forma do WorldLineRule (hoje reta)
+  Markers/ …MarkerLeaderLine     ~ W6: desenha com WorldLineView
+  Editor/WorldRows.cs            ~ partes: AppRules (1.2.11), WallOverride (2.5), Client (2.3/2.4/2.7/3.1.4/4.9/5.2/7.1)
+PoiEditor/EditorIndex.json       ~ + nó 1.2.11, parte 5.2, renomes
+```
+### Lab (`lab_src/src/`)
+```
+components/frames.js (handOutline balão) · nav.js       ~ + Full balloon, Edge indicator (componentes da tab App)
+world/
+  world.js          ~ WORLD_DEF + object3d; D.app.world/D.wall.world (WCL ✔); WORLD_LOW_SHARE como regra
+  wall-panel.js     ~ (WCL ✔) + wpMount(adaptador); estado B
+  edge-guide.js     + funde look-away.js + balloon-leash.js + OT5 inject*.js
+  look-away.js  balloon-leash.js   − (passam a funções do edge-guide.js; testes Node mantidos)
+  pointing.js       ~ desenha com o Edge indicator
+  on-tap.js  on-tap-compose.js    ~ só conteúdo; repor o desenho da linha (perdido no WCL)
+  card-wall.js      = (cliente)
+  world-tour.js     ~ wtHomeSolve → wtSpot (invólucro; sai o nome de solver)
+  markers.js  labels.js  time-*.js  =/~ (W5; remendos leem a classe)
+media/model.js      ~ + adaptador 3D (WP-69)
+editor/world-rows.js ~ ap:world (1.2.11), 2.5 = alteração, wc:object3d; números em campo
+_6.9_M3_Wall_Kit/_compile_check/export_lab_world.js ~ regex para D.app.world
+```
+### Duplicações e fusões
+| Duplicado | Fica | Sai |
+|---|---|---|
+| Apontadores na borda (`pointing.js` chips), chevron do B (OT5), Bead da visita (`look-away.js`) | **Indicador de borda** (1.2.4) com 3 utilizadores | os 3 desenhos |
+| Trela da visita (`balloon-leash.js`), deslizar/espremer 2→4 m (OT5), `WallPanelKeepRule` | `EdgeGuideRule` (estados + distância) sobre `WallPanelKeepRule` | a trela própria |
+| Rota da linha do On tap (`OnTapRouteRule`, 6 estilos) vs `WorldLineView` | `WorldLineRule` + `WorldLineView` | `OnTapRouteRule`, `LinePt` → classe |
+| Dobra do On tap (`OnTapFacingRule`, `HingeDeg`) | `WallPanelTurnRule` | `OnTapFacingRule` (OT-90) |
+| `wtHomeSolve` (nome de solver) | `wpSpotSolve` | o nome |
+| 2.5 a guardar regras (Lab e Unity) | 1.2.11 | regras na 2.5 (fica só a alteração) |
+| Marcadores: 2 union-find + contador (W5) | `ScreenNeighbours` | (plano WC) |
+
+## 6. Camadas de dados
+| Camada | Ficheiro | Chave | Escreve |
+|---|---|---|---|
+| framework | código `WorldClasses` (Lab `WORLD_DEF`, `WORLD_RULES_DEF`) | por classe: `turn{mode,cap}`, `size{cm,min,max}`, `hide`, `line_cm` | ninguém |
+| app | `Apps/<App>/Data/app/world.json` (**novo**, `AppWorldDocument`, família «world», âmbito App) | `band.margin`, `turn.cap`, `hide`, `guide{squeeze_m,burst_m}`, `classes.<cls>` | 1.2.11 |
+| parede | `Apps/<App>/Data/world.json` (existe, `WorldDocument`) | a mesma forma, só o que muda; sem ficheiro = app | 2.5 |
+| cliente | o ficheiro do dono | `app/on-tap.json › world` · `card.json › card_settings.on_the_wall.world/.line` · `guide.json › azu.world` · `markers.json › world`, `labels.world` · `time.json › patches.world` · media looks `› world` | o nó do cliente |
+| visitante | sessão (não gravado) | `WallPanelState{side,dx,dy,zoom}` | gestos |
+- **Esquema da célula:** `{turn:{mode:""|cap|face|up|plane, cap}, size:{cm,min,max}, hide:""|hide|fade|stay, line_cm}`; vazio = −1 / "" (JsonUtility).
+- **Migração:** o `world.json` da parede de hoje (definição) passa a alteração; um passo único copia os valores postos para `app/world.json` se a app não tiver ficheiro e esvazia a parede (verificado: LivingRoom e Panorama não têm `world.json` nem `app/on-tap.json` → nada a mover hoje; o passo fica para paredes futuras); `WorldRows` 2.5 → parte AppRules na 1.2.11; o push ao vivo relê o ficheiro da app; `LabWorldExpected` sem mudança de valores.
+
+## 7. Design por cliente (Premium/Playful × claro/escuro)
+| Cliente | Prints que existem | Faltam |
+|---|---|---|
+| On tap Premium | `ot5/open__premium*.jpg`, `st__premium*`, `def0/def5/def1__premium`, `bu0/bu1/bu2__premium*` | painel pequeno a crescer com Média dentro do contentor (Unity) |
+| On tap Playful | `ot5/open__playful*`, `def5__playful*`, `bu2__playful*`, `med__playful*` | cacho espelhado na borda direita (AT-42) em escuro |
+| Cartão na parede | `wp1/tab__playful*`, `sw0-2__*` (voo), `u_ot1/wc_look_*` (Unity, 4 looks + deitado) | tablet com B (se D5 sim); Premium escuro no Lab |
+| Azu + balão | `wp1/aztalk__*`, `azlisten__*`, `azidle__*` | balão da visita dentro do contentor (Unity) |
+| Marcadores / etiquetas sob painel | `u_ot1/wc_hidden_under_control.png`, `wc_band_free_side.png` | escada a esconder nomes sob painel no Unity (W5) |
+| Objeto 3D | — | tudo (D2: maqueta só se ele quiser antes do Unity) |
+| Linha | `u_ot1/wc_line_card.png`, `wc_line_ontap.png` (ainda com aro: antes do WP-59) | linha centro → centro no Unity |
+| Editor | `wp1/wc4_2_5_*.png`, `wc4_2_7_own.png`, `wc4_4_9_own.png` (Unity, antes de WP-67) | 1.2.11 no Lab e no Unity |
+
+## 8. Lacunas hoje
+| # | Lacuna | Onde | Correção | Dono |
+|---|---|---|---|---|
+| G1 | WP-67/68/69 no `wall-panel.md` | decisões | feito | Arquiteto |
+| G2 | Nó 1.2.11 não existe (índice, Lab, Unity) | Editor | entrada no `EditorIndex.json` + partes | ronda WC-L1 |
+| G3 | Guiar na borda só nas injeções OT5 | Lab | `edge-guide.js` + Indicador de borda | WC-L2 |
+| G4 | Desenho da linha do On tap perdido no WCL (OT-39) | Lab | repor a entrada na camada de linhas | WC-L1 |
+| G5 | Linha do Unity reta, com aro nos prints | Unity | `WorldLineRule` (S) + centro → centro | WC-U1 |
+| G6 | `WorldSpotRule` sem escada de encaixe | Unity | `Fit` como `wpSpotFit` | WC-U1 |
+| G7 | Sem `app/world.json`; parede é definição | Unity | `AppWorldDocument` + cadeia + migração | WC-U1 |
+| G8 | Conteúdos reais não estão no painel (`OnTapView`, `CardOnWallView`) | Unity | W7 com os blocos On tap / cartão | U-OT / T1-T6 |
+| G9 | Remendos não leem a classe | Lab | ler `worldClassOf("patches")` quando M4 desenhar | M4 |
+| G10 | Editor do Lab usa slider em vez de campo (WP-65) | Lab | `wcNum` → campo com passo | WC-L1 |
+| G11 | `WORLD_LOW_SHARE` 60 % literal (WP-49) | Lab | fica regra do código, nomeada (não célula) | WC-L1 |
+| G12 | Cena F6 (faixa a 60 %), regex do exportador, prints e testes do WCL | Lab | terminar no WC-L1 | WC-L1 |
+
+## 9. Sequência (bases primeiro; nada feito duas vezes)
+| Passo | O quê | Provas | O que muda no já feito |
+|---|---|---|---|
+| WC-L1 · Lab base | **manter** o patch WCL (F1-F5 + dados WP-67); repor o desenho da linha; nó 1.2.11 (`ap:world`) com regras + classes + «quem usa»; 2.5 = alteração; números em campo; F6; exportador | test10x (índice), testes Node das regras, prints: tablet que antes caía no recurso cego, linha atrás do modelo, 1.2.11 e 2.5 | `world-rows.js` 2.5 perde as regras |
+| WC-L2 · Lab guiar | `edge-guide.js` + Indicador de borda (1.2.4) a partir das injeções OT5; `pointing.js` e Bead desenham com ele; `look-away.js`/`balloon-leash.js` fundidos | testes Node dos estados 2/4 m, 4 bordas; prints 2 m / 3 m / 4 m / painel pequeno × 2 estilos × claro/escuro | sai o desenho próprio dos apontadores |
+| WC-L3 · Lab adaptador (se D2 = agora) | `wpMount` + adaptador 3D numa cena | 1 cena, prints | — |
+| WC-U1 · Unity dados + regras | `AppWorldDocument`, cadeia, migração, `WorldRows` → 1.2.11 + 2.5 alteração, `Fit`, `WorldLineRule`, linha centro → centro; sai `OnTapRouteRule`/`OnTapFacingRule` | EditMode (resolver 4 níveis, migração, fit, linha S), 1 quebra plantada por família, `WallPanelSceneTests`, prints `u_ot1` refeitos | Editor 2.5/2.7/4.9 do WC4 |
+| WC-U2 · Unity guiar | `EdgeGuideRule` + `EdgeIndicatorView` + `FullBalloonView` (Services.Ui) | EditMode distâncias/bordas; PlayMode painel fora do ecrã; prints 4 looks | — |
+| W7 · conteúdos | On tap e cartão como `UiDocumentContent` (com U-OT e T1-T6) | cenas reais com cliques | conteúdo de teste do WC3 sai |
+| W5/W6/W8/W9 | marcadores, linhas guia, pinça única, cm → m (plano WC, números da sessão) | como no plano WC | — |
+| W10 | Azu, remendos, objeto 3D declaram a classe quando forem construídos | — | — |
+
+## 10. Decisões a confirmar
+- **D1 · Patch WCL por commitar:** manter como base (implementa WP-59/63/64/67/68 já decididos; as causas medidas: o tablet caía no recurso cego porque o próprio lugar deixava 199/325 px; a linha estava acima do modelo). Repor só o desenho da linha perdido. **Recomendado: manter.**
+- **D2 · Objeto 3D como cliente (WP-69):** o contentor leva um objeto 3D com as mesmas regras; nova classe «3D object» (cm do modelo, 20-60 %, teto 30°), nó 5.2 › In the world. **Recomendado: sim; construir no Unity com o domínio da média 3D (W10), sem maqueta Lab antes.**
+- **D3 · Um só «Guiar na borda»:** a trela da visita (`balloon-leash`), o espremer 2→4 m do On tap e os apontadores de lugares fora do ecrã são o mesmo mecanismo; um `EdgeGuideRule` + um Indicador de borda (1.2.4), 2 m / 4 m na 1.2.11. **Recomendado: fundir (AT-24 já pede «sem 2.º mecanismo»).**
+- **D4 · On tap Premium a crescer com Média (OT-75):** o painel reescala no mesmo lado e mantém a âncora da linha; só muda de lado se deixar de caber. **Recomendado: assim.**
+- **D5 · Guiar na borda também no tablet:** o tablet usa o mesmo B (painel pequeno com foto + nome). **Recomendado: sim, mesma peça.**
+- **D6 · Pele do painel na 1.2.7 Panels › Wall panel** (só a pele) e Balão completo na 1.2.4. **Recomendado: assim.**
+- **D7 · Onde fica a definição:** nó novo 1.2.11 «In the world» (WP-67) vs proposta WCL de pôr na 1.2.4 Components. **Recomendado: 1.2.11** (é regra + classes + guiar, não um componente visual; a entrada no índice custa pouco).
+- **D8 · Um painel por lugar:** com o On tap aberto, «Parede» no cartão (WP-62) ou o Sobre a ir para a parede troca o conteúdo **no mesmo contentor** (mesma âncora, mesmo lado, mesma linha; o On tap sai, o cartão entra), nunca dois contentores no mesmo lugar; lugares diferentes: abrir um fecha o outro (a escada tem um só «painel aberto», WP-48). **Recomendado: assim.**
+- Decidido, não se pergunta: definido na tab App, parede só alteração, cliente › parede › App › código (WP-67) · encolher até ao piso (WP-68) · 390 px, escala única, teto 30° (WP-40..44) · linha centro → centro por trás (WP-59, OT-59) · escada e faixa (WP-48/49) · gestos (WP-06/28) · esconder (WP-54) · peças laterais como obstáculo (WP-64) · teto pela faixa (WP-63) · edge chevron, brilhos, 2→4 m (AT-34..43) · células por cliente com «Own · Reset» (WP-38/65).
