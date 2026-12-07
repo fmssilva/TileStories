@@ -641,12 +641,13 @@ TileStories/Assets/Framework/Services/Runtime/Ui/Theme/Rules	the theme table's p
 TileStories/Assets/Framework/Services/Runtime/Ui/Components	the component kit: one view per component, one USS per family, tokens only
 TileStories/Assets/Framework/Services/Runtime/Ui/Components/Buttons	Button and Icon button, their family USS
 TileStories/Assets/Framework/Services/Runtime/Ui/Components/Chips	Chip and the chip row, their family USS
+TileStories/Assets/Framework/Services/Runtime/Ui/Components/Fields	the Text field and search box (TsField) with in-field tools, their family USS
 TileStories/Assets/Framework/Services/Runtime/Ui/Components/Controls	the Switch, the Segmented control and the Slider, their family USS
 TileStories/Assets/Framework/Services/Runtime/Ui/Components/Icons	the UI line icons: their drawings, the path reader, the icon view
 TileStories/Assets/Framework/Services/Runtime/Ui/Components/Lists	the list row, the Tile and the Stamp, their family USS
 TileStories/Assets/Framework/Services/Runtime/Ui/Components/Messages	notices, toasts, badges, progress (dots, bar, segments, ring), their family USS
 TileStories/Assets/Framework/Services/Runtime/Ui/Components/Surfaces	the Panel, Sheet, Top bar, Dialog and RoughFrame, their family USS
-TileStories/Assets/Framework/Services/Runtime/Ui/Components/Nav	the Sub-row (SubRowView), its family USS
+TileStories/Assets/Framework/Services/Runtime/Ui/Components/Nav	the Sub-row and the Navigation bar (TsNavBar), its shape rules, its tokens and family USS
 TileStories/Assets/Framework/Services/Runtime/Ui/Components/Talk	the Choice and the Bubble, their family USS
 TileStories/Assets/Framework/Services/Runtime/Ui/Components/Type	the type roles and the tiles loader, their family USS
 TileStories/Assets/Framework/Services/Runtime/Ui/Frames	Playful's 34 hand-drawn 9-slice frames (the Lab's SVGs as PNG, 200 px per unit)

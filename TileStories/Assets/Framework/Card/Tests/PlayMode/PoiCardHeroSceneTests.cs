@@ -921,7 +921,7 @@ namespace TileStories.Tests
             Assert.LessOrEqual(words.yMax, sheet.yMax + OnePixel, "...and end inside it (at Half: not below the half sheet)");
             var bar = Sheet.Slots.Bar;
             Assert.AreEqual(NavBarView.ElementKey, Sheet.Slots.BottomKey, "precondition: the framework's bar floats at the bottom");
-            float barTop = Mathf.Min(bar.Row.worldBound.yMin, bar.Disc.resolvedStyle.display == DisplayStyle.Flex ? bar.Disc.worldBound.yMin : float.MaxValue);
+            float barTop = Mathf.Min(bar.Drawing.Row.worldBound.yMin, bar.Drawing.Disc.resolvedStyle.display == DisplayStyle.Flex ? bar.Drawing.Disc.worldBound.yMin : float.MaxValue);
             Assert.LessOrEqual(words.yMax, barTop + OnePixel, "the words end above the bar and its disc");
             // - at the foot of what shows: the bar's clearance under them, no more (the rule's place, from the hero's top = the sheet's top)
             float clearance = CardTestInput.TokenPx("--ts-navbar-clearance");

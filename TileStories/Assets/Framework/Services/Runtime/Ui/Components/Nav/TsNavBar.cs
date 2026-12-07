@@ -1,0 +1,482 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace TileStories.Services
+{
+    // The Navigation bar: one painted bar of items, the chosen one marked by a raised disc, a pill or an underline.
+    [UxmlElement]
+    public partial class TsNavBar : VisualElement
+    {
+        public const string Block = "ts-navbar";
+        public const string ItemClass = Block + "__item";
+        public const string ChosenClass = Block + "__item--chosen";
+        public const string OverHeroClass = Block + "--over-hero";
+        public const string BoldClass = Block + "--bold";
+
+        public const string Bottom = "bottom", Top = "top";
+        public const string Floating = "floating", FullWidth = "full_width";
+        public const string FillSolid = "solid", FillGlass = "glass", FillClear = "clear";
+        public const string IndicatorRaised = "raised", IndicatorPill = "pill", IndicatorUnderline = "underline", IndicatorNone = "none";
+        public static readonly string[] Shapes = { Floating, FullWidth };
+        public static readonly string[] Fills = { FillSolid, FillGlass, FillClear };
+        public static readonly string[] Indicators = { IndicatorRaised, IndicatorPill, IndicatorUnderline, IndicatorNone };
+
+        public sealed class Look
+        {
+            public string Position = Bottom;
+            public string Shape = Floating;
+            public string Fill = FillSolid;
+            public string Indicator = IndicatorRaised;
+            public float Depth = 1f;
+            public string Labels = NavBarLookRule.LabelsIconAndText;
+            public bool Bold = true;
+            public bool ChosenFilled = true;
+            public bool AtBottom => Position != Top;
+            public bool IsFloating => Shape == Floating;
+            public bool IsRaised => Indicator == IndicatorRaised;
+            public bool ChosenDisc => NavBarLookRule.ChosenDisc(IsRaised, ChosenFilled, Labels);
+        }
+
+        public struct ItemLook
+        {
+            public string Words;
+            public string Icon;
+            public string SelectedIcon;
+            public string IconToken;
+            public string ChosenToken;
+            public string ChosenWordsToken;
+            public string DiscInkToken;
+        }
+
+        public sealed class Item
+        {
+            public readonly int Index;
+            public readonly Button Button;
+            public readonly VisualElement Icon;
+            public readonly Label Label;
+
+            public Item(int index, Button button, VisualElement icon, Label label)
+            {
+                Index = index;
+                Button = button;
+                Icon = icon;
+                Label = label;
+            }
+        }
+
+        public interface IIcons
+        {
+            VisualElement Create();
+            void Set(VisualElement icon, string key);
+            void Tint(VisualElement icon, Color colour);
+        }
+
+        private sealed class KitIcons : IIcons
+        {
+            public VisualElement Create() => new TsIcon();
+            public void Set(VisualElement icon, string key) => ((TsIcon)icon).Key = key;
+            public void Tint(VisualElement icon, Color colour) => icon.style.color = colour;
+        }
+
+        private static readonly CustomStyleProperty<float> HeightToken = new("--ts-navbar-height");
+        private static readonly CustomStyleProperty<float> CompactHeightToken = new("--ts-navbar-height-compact");
+        private static readonly CustomStyleProperty<float> InsetToken = new("--ts-navbar-inset");
+        private static readonly CustomStyleProperty<float> GapToken = new("--ts-navbar-float-gap");
+        private static readonly CustomStyleProperty<float> RoomToken = new("--ts-navbar-room");
+        private static readonly CustomStyleProperty<float> BumpHalfToken = new("--ts-navbar-bump-half");
+        private static readonly CustomStyleProperty<float> RaisedRadiusToken = new("--ts-navbar-raised-radius");
+        private static readonly CustomStyleProperty<float> RaisedDiscToken = new("--ts-navbar-disc-raised");
+        private static readonly CustomStyleProperty<float> FilledDiscToken = new("--ts-navbar-disc-filled");
+        private static readonly CustomStyleProperty<float> CradleGapToken = new("--ts-navbar-cradle-gap");
+        private static readonly CustomStyleProperty<float> PillInsetToken = new("--ts-navbar-pill-inset");
+
+        private readonly List<Item> _items = new();
+        private readonly List<ItemLook> _looks = new();
+        private readonly IIcons _icons;
+        private IVisualElementScheduledItem _slide;
+        private bool _sliding;
+        private float _slideFrom, _slideStart;
+
+        public TsNavBar() : this(null) { }
+
+        public TsNavBar(IIcons icons)
+        {
+            _icons = icons ?? new KitIcons();
+            name = "nav-bar";
+            pickingMode = PickingMode.Ignore;
+            AddToClassList(Block);
+            Surface = Part("surface", PickingMode.Ignore);
+            Surface.generateVisualContent += PaintSurface;
+            Add(Surface);
+            Frame = TsParts.Frame();
+            Frame.AddToClassList(Block + "__frame");
+            Add(Frame);
+            Row = Part("row", PickingMode.Position);
+            Add(Row);
+            Pill = Part("pill", PickingMode.Ignore);
+            Row.Add(Pill);
+            Underline = Part("underline", PickingMode.Ignore);
+            Row.Add(Underline);
+            Disc = Part("disc", PickingMode.Position);
+            Disc.Add(TsParts.Frame());
+            Disc.AddManipulator(new Clickable(() => Tapped?.Invoke(ChosenIndex)));
+            DiscIcon = _icons.Create();
+            DiscIcon.AddToClassList(Block + "__disc-icon");
+            Disc.Add(DiscIcon);
+            Add(Disc);
+            RegisterCallback<AttachToPanelEvent>(_ => { ThemeController.ModeChanged -= Paint; ThemeController.ModeChanged += Paint; Refresh(); if (_sliding) RunSlide(); });
+            RegisterCallback<DetachFromPanelEvent>(_ => ThemeController.ModeChanged -= Paint);
+            RegisterCallback<CustomStyleResolvedEvent>(_ => Refresh());
+            Row.RegisterCallback<GeometryChangedEvent>(_ => Place(false));
+            RegisterCallback<GeometryChangedEvent>(_ => { if (BarHeight <= 0f) Refresh(); else Draw(); });
+        }
+
+        public event Action<int> Tapped;
+
+        public VisualElement Surface { get; }
+        public TsRoughFrame Frame { get; }
+        public VisualElement Row { get; }
+        public VisualElement Pill { get; }
+        public VisualElement Underline { get; }
+        public VisualElement Disc { get; }
+        public VisualElement DiscIcon { get; }
+        public IReadOnlyList<Item> Items => _items.Count == _looks.Count ? _items : _items.GetRange(0, _looks.Count);
+        public int ChosenIndex { get; private set; } = -1;
+        public Look Shown { get; private set; } = new Look();
+        public bool OverHero { get; private set; }
+        public bool OverImage => OverHero && Shown.Fill != FillSolid;
+        public bool Playful => ClosestStyle() == "balloons";
+
+        public IReadOnlyList<NavBarShapeRule.Command> PaintedPath { get; private set; } = new List<NavBarShapeRule.Command>();
+        public Color PaintedFill { get; private set; }
+        public Color PaintedLine { get; private set; }
+        public bool PaintedShadow { get; private set; }
+        public float Centre { get; private set; } = float.NaN;
+        public float CentreTarget { get; private set; } = float.NaN;
+        public bool Sliding => _slide != null && _sliding;
+        public bool ReduceMotion { get; set; }
+        public Func<float> Clock { get; set; } = () => Time.unscaledTime;
+
+        public float BarHeight { get; private set; }
+        public float Room { get; private set; }
+        public float BarWidth => layout.width;
+        public float DiscSize { get; private set; }
+        public float BumpHeight => NavBarShapeRule.EdgeRise(Shown.Depth, RaisedDiscRadius, Token(CradleGapToken));
+        public float BumpHalf => Token(BumpHalfToken);
+        public float RaisedDiscRadius => Token(RaisedDiscToken) * 0.5f;
+        public float CornerRadius => NavBarShapeRule.Radius(Shown.IsFloating, Shown.IsRaised, BarHeight, Token(RaisedRadiusToken));
+        public float FootClearance => Shown.AtBottom ? BarHeight + (Shown.IsFloating ? Token(GapToken) : 0f) : 0f;
+        public float HighestAboveFoot => FootClearance + (Shown.AtBottom && Shown.IsRaised ? RaisedDiscRadius : 0f);
+
+        public void Show(Look look, IReadOnlyList<ItemLook> items)
+        {
+            StopSlide();
+            Shown = look ?? new Look();
+            foreach (var item in _items) item.Button.RemoveFromHierarchy();
+            _looks.Clear();
+            if (items != null) _looks.AddRange(items);
+            for (int i = 0; i < _looks.Count; i++)
+            {
+                if (i == _items.Count) _items.Add(NewItem(i));
+                var item = _items[i];
+                item.Label.text = _looks[i].Words ?? "";
+                item.Button.tooltip = item.Label.text;
+                Row.Add(item.Button);
+            }
+            ChosenIndex = -1;
+            Centre = CentreTarget = float.NaN;
+            Disc.BringToFront();
+            Refresh();
+        }
+
+        public void Clear() => Show(Shown, null);
+
+        public int ItemCount => _looks.Count;
+
+        public void SetOverHero(bool overHero)
+        {
+            if (overHero == OverHero) return;
+            OverHero = overHero;
+            EnableInClassList(OverHeroClass, overHero);
+            Paint();
+        }
+
+        public void Choose(int index)
+        {
+            bool first = ChosenIndex < 0 || float.IsNaN(Centre);
+            ChosenIndex = index;
+            bool disc = Shown.ChosenDisc;
+            for (int i = 0; i < _looks.Count; i++)
+            {
+                var item = _items[i];
+                bool chosen = i == index;
+                item.Button.EnableInClassList(ChosenClass, chosen);
+                string key = chosen ? _looks[i].SelectedIcon : _looks[i].Icon;
+                bool hasIcon = !string.IsNullOrEmpty(key);
+                _icons.Set(item.Icon, key);
+                item.Icon.style.display = NavBarLookRule.ShowsIcon(Shown.Labels, hasIcon) ? DisplayStyle.Flex : DisplayStyle.None;
+                item.Icon.style.opacity = chosen && disc ? 0f : 1f;
+                item.Label.style.display = NavBarLookRule.ShowsWords(Shown.Labels, hasIcon, chosen) ? DisplayStyle.Flex : DisplayStyle.None;
+            }
+            if (index >= 0 && index < _looks.Count) _icons.Set(DiscIcon, _looks[index].SelectedIcon);
+            Paint();
+            Place(!first);
+        }
+
+        private Item NewItem(int index)
+        {
+            var button = new Button(() => Tapped?.Invoke(index)) { name = "nav-bar-item-" + index };
+            button.RemoveFromClassList(Button.ussClassName);
+            button.AddToClassList(ItemClass);
+            var icon = _icons.Create();
+            icon.AddToClassList(Block + "__icon");
+            button.Add(icon);
+            var label = new Label { pickingMode = PickingMode.Ignore };
+            label.AddToClassList(Block + "__label");
+            button.Add(label);
+            return new Item(index, button, icon, label);
+        }
+
+        private void Refresh()
+        {
+            var look = Shown;
+            BarHeight = Token(look.Labels == NavBarLookRule.LabelsIconAndText ? HeightToken : CompactHeightToken);
+            Room = Token(RoomToken);
+            foreach (string option in Shapes) EnableInClassList(Block + "--" + option, option == look.Shape);
+            foreach (string option in Fills) EnableInClassList(Block + "--fill-" + option, option == look.Fill);
+            foreach (string option in Indicators) EnableInClassList(Block + "--indicator-" + option, option == look.Indicator);
+            foreach (string option in NavBarLookRule.Labels) EnableInClassList(Block + "--labels-" + option, option == look.Labels);
+            EnableInClassList(Block + "--bottom", look.AtBottom);
+            EnableInClassList(Block + "--top", !look.AtBottom);
+            EnableInClassList(BoldClass, look.Bold);
+            EnableInClassList(Block + "--filled", look.ChosenFilled);
+            float inset = look.IsFloating ? Token(InsetToken) : 0f;
+            style.marginLeft = inset;
+            style.marginRight = inset;
+            style.marginBottom = look.IsFloating && look.AtBottom ? Token(GapToken) : 0f;
+            style.height = Room + BarHeight;
+            Row.style.top = look.AtBottom ? Room : 0f;
+            Row.style.height = BarHeight;
+            Frame.style.top = look.AtBottom ? Room : 0f;
+            Frame.style.height = BarHeight;
+            Frame.style.bottom = StyleKeyword.Auto;
+            DiscSize = look.IsRaised ? Token(RaisedDiscToken) : Token(FilledDiscToken);
+            Disc.style.width = Disc.style.height = DiscSize;
+            Disc.style.borderTopLeftRadius = Disc.style.borderTopRightRadius =
+                Disc.style.borderBottomLeftRadius = Disc.style.borderBottomRightRadius = DiscSize * 0.5f;
+            Paint();
+            Place(false);
+        }
+
+        private void Paint()
+        {
+            var look = Shown;
+            bool overImage = OverImage, playful = Playful;
+            string fillToken = look.Fill == FillSolid ? "--ts-bar"
+                : look.Fill == FillGlass ? (OverHero ? "--ts-chrome-glass-hero" : "--ts-navbar-glass")
+                : !OverHero ? "--ts-bar" : look.AtBottom ? null : "--ts-scrim-hero";
+            string lineToken = look.Fill == FillGlass && OverHero ? "--ts-chrome-line-hero" : look.Fill == FillClear && OverHero ? null : "--ts-hair";
+            PaintedFill = playful ? default : Colour(fillToken);
+            PaintedLine = playful ? default : Colour(lineToken);
+            PaintedShadow = !playful && look.IsFloating && look.Fill == FillSolid;
+
+            Color white = Colour("--ts-on-scrim");
+            string chosenToken = ChosenIndex >= 0 && ChosenIndex < _looks.Count ? _looks[ChosenIndex].ChosenToken : "--ts-accent";
+            Color chosenColour = overImage ? white : Colour(chosenToken ?? "--ts-accent");
+            Color idle = overImage ? white : Colour("--ts-ink-2");
+            for (int i = 0; i < _looks.Count; i++)
+            {
+                bool chosen = i == ChosenIndex;
+                Color icon = overImage ? white : Colour(_looks[i].IconToken ?? "--ts-ink-2");
+                _icons.Tint(_items[i].Icon, chosen ? chosenColour : icon);
+                string wordsToken = _looks[i].ChosenWordsToken;
+                _items[i].Label.style.color = chosen ? (overImage ? white : wordsToken != null ? Colour(wordsToken) : chosenColour) : idle;
+            }
+            string inkToken = ChosenIndex >= 0 && ChosenIndex < _looks.Count ? _looks[ChosenIndex].DiscInkToken : "--ts-on-accent";
+            Color discInk = overImage ? Opaque(Colour("--ts-scrim-hero")) : Colour(inkToken ?? "--ts-on-accent");
+            if (playful) discInk = Colour("--ts-on-accent");
+            Disc.style.backgroundColor = playful ? default : chosenColour;
+            _icons.Tint(DiscIcon, discInk);
+            var wash = chosenColour;
+            wash.a = overImage ? 0.2f : 0.12f;
+            Pill.style.backgroundColor = wash;
+            Underline.style.backgroundColor = chosenColour;
+            Surface.MarkDirtyRepaint();
+        }
+
+        private void Place(bool slide)
+        {
+            bool shown = ChosenIndex >= 0 && ChosenIndex < _looks.Count;
+            var box = shown ? _items[ChosenIndex].Button.layout : default;
+            if (!shown || float.IsNaN(box.width) || box.width <= 0f)
+            {
+                Draw();
+                return;
+            }
+            CentreTarget = Row.layout.x + box.center.x;
+            if (!slide || ReduceMotion || float.IsNaN(Centre))
+            {
+                StopSlide();
+                Centre = CentreTarget;
+            }
+            else if (!Mathf.Approximately(Centre, CentreTarget))
+            {
+                _slideFrom = Centre;
+                _slideStart = Clock();
+                _sliding = true;
+                RunSlide();
+            }
+            Draw();
+        }
+
+        private void SlideFrame()
+        {
+            if (!_sliding) return;
+            float t = (Clock() - _slideStart) / NavBarShapeRule.SlideSeconds;
+            Centre = Mathf.LerpUnclamped(_slideFrom, CentreTarget, NavBarShapeRule.Slide(t));
+            if (t >= 1f) StopSlide();
+            Draw();
+        }
+
+        private void RunSlide()
+        {
+            _slide?.Pause();
+            _slide = schedule.Execute(SlideFrame).Every(16);
+        }
+
+        private void StopSlide()
+        {
+            _sliding = false;
+            _slide?.Pause();
+            _slide = null;
+            if (!float.IsNaN(CentreTarget)) Centre = CentreTarget;
+        }
+
+        private void Draw()
+        {
+            var look = Shown;
+            bool chosen = ChosenIndex >= 0 && ChosenIndex < _looks.Count && !float.IsNaN(Centre);
+            bool raised = look.IsRaised, playful = Playful;
+            float width = BarWidth;
+            float bellX = float.IsNaN(width) ? Centre : NavBarShapeRule.BumpX(chosen ? Centre : width * 0.5f, width, RaisedDiscRadius);
+            if (!float.IsNaN(width) && width > 0f)
+            {
+                float rise = raised && chosen && !playful ? BumpHeight : 0f;
+                var path = NavBarShapeRule.Path(width, BarHeight, Room, CornerRadius, rise, BumpHalf,
+                    bellX, NavBarShapeRule.CrestRadius(rise, RaisedDiscRadius, Token(CradleGapToken)));
+                PaintedPath = look.AtBottom ? path : NavBarShapeRule.Mirror(path, Room + BarHeight);
+                Surface.MarkDirtyRepaint();
+            }
+
+            bool disc = chosen && look.ChosenDisc;
+            Disc.style.display = disc ? DisplayStyle.Flex : DisplayStyle.None;
+            if (disc)
+            {
+                Disc.style.left = (raised ? bellX : Centre) - DiscSize * 0.5f;
+                if (raised)
+                {
+                    float lift = playful ? NavBarLookRule.PlayfulLift(look.Depth, RaisedDiscRadius) : NavBarShapeRule.BellHeight(RaisedDiscRadius);
+                    float discTop = NavBarShapeRule.DiscTop(Room, lift);
+                    Disc.style.top = look.AtBottom ? discTop : Room + BarHeight - discTop - DiscSize;
+                }
+                else
+                {
+                    var icon = _items[ChosenIndex].Icon.layout;
+                    var button = _items[ChosenIndex].Button.layout;
+                    float iconCentre = Row.layout.y + button.y + icon.center.y;
+                    Disc.style.top = float.IsNaN(iconCentre) ? Row.layout.y : iconCentre - DiscSize * 0.5f;
+                }
+            }
+            bool pill = chosen && look.Indicator == IndicatorPill;
+            Pill.style.display = pill ? DisplayStyle.Flex : DisplayStyle.None;
+            bool underline = chosen && look.Indicator == IndicatorUnderline;
+            Underline.style.display = underline ? DisplayStyle.Flex : DisplayStyle.None;
+            if (chosen && (pill || underline))
+            {
+                float itemWidth = _items[ChosenIndex].Button.layout.width;
+                float local = Centre - Row.layout.x;
+                if (pill)
+                {
+                    float inset = Token(PillInsetToken);
+                    Pill.style.left = local - itemWidth * 0.5f + inset;
+                    Pill.style.width = Mathf.Max(0f, itemWidth - 2f * inset);
+                }
+                else Underline.style.left = local;
+            }
+        }
+
+        private void PaintSurface(MeshGenerationContext mgc)
+        {
+            if (PaintedPath.Count == 0) return;
+            var painter = mgc.painter2D;
+            if (PaintedShadow && PaintedFill.a > 0f)
+            {
+                var shade = Colour("--ts-elevation-1");
+                shade.a *= 0.3f;
+                for (int i = 1; i <= 3; i++) Trace(painter, PaintedPath, new Vector2(0f, i * 2f), shade, null);
+            }
+            Trace(painter, PaintedPath, Vector2.zero, PaintedFill.a > 0f ? PaintedFill : (Color?)null, PaintedLine.a > 0f ? PaintedLine : (Color?)null);
+        }
+
+        private static void Trace(Painter2D painter, IReadOnlyList<NavBarShapeRule.Command> path, Vector2 offset, Color? fill, Color? line)
+        {
+            if (fill == null && line == null) return;
+            painter.BeginPath();
+            foreach (var c in path)
+            {
+                switch (c.Op)
+                {
+                    case NavBarShapeRule.Op.Move: painter.MoveTo(c.P1 + offset); break;
+                    case NavBarShapeRule.Op.Line: painter.LineTo(c.P1 + offset); break;
+                    case NavBarShapeRule.Op.Quad: painter.QuadraticCurveTo(c.P1 + offset, c.P2 + offset); break;
+                    case NavBarShapeRule.Op.Cubic: painter.BezierCurveTo(c.P1 + offset, c.P2 + offset, c.P3 + offset); break;
+                    case NavBarShapeRule.Op.Close: painter.ClosePath(); break;
+                }
+            }
+            if (fill.HasValue)
+            {
+                painter.fillColor = fill.Value;
+                painter.Fill();
+            }
+            if (line.HasValue)
+            {
+                painter.strokeColor = line.Value;
+                painter.lineWidth = 1f;
+                painter.Stroke();
+            }
+        }
+
+        private string ClosestStyle()
+        {
+            for (var e = (VisualElement)this; e != null; e = e.parent)
+                foreach (string c in e.GetClasses())
+                    if (c.StartsWith("ts-style-")) return c.Substring("ts-style-".Length);
+            return "";
+        }
+
+        private Color Colour(string token) =>
+            token != null && ThemeController.TryResolverFor(this, out var theme) && theme.TryColour(token, out Color colour) ? colour : default;
+
+        private static Color Opaque(Color colour)
+        {
+            colour.a = 1f;
+            return colour;
+        }
+
+        private float Token(CustomStyleProperty<float> token)
+        {
+            for (var e = (VisualElement)this; e != null; e = e.parent)
+                if (e.customStyle.TryGetValue(token, out float value)) return value;
+            return 0f;
+        }
+
+        private VisualElement Part(string part, PickingMode picking)
+        {
+            var el = new VisualElement { name = "nav-bar-" + part, pickingMode = picking };
+            el.AddToClassList(Block + "__" + part);
+            return el;
+        }
+    }
+}

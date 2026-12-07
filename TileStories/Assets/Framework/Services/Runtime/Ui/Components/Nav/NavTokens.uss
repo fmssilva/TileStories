@@ -1,0 +1,21 @@
+/* The Navigation bar's sizes (TsNavBar, NavBarShapeRule): plain numbers the bar reads and its lengths; its height and raised disc are the theme's. */
+
+.ts-app {
+    --ts-navbar-height-compact: 52;
+    --ts-navbar-inset: 16;
+    --ts-navbar-float-gap: 20;
+    --ts-navbar-room: 26;
+    --ts-navbar-bump-half: 50;
+    --ts-navbar-raised-radius: 18;
+    --ts-navbar-cradle-gap: 4;
+    --ts-navbar-disc-filled: 32;
+    --ts-navbar-pill-inset: 3;
+    --ts-navbar-pad: 10px;
+    --ts-navbar-icon: 22px;
+    --ts-navbar-disc-icon-raised: 20px;
+    --ts-navbar-disc-icon-filled: 18px;
+    --ts-navbar-label-text: 14px;
+    --ts-navbar-stroke: 1.4px;
+    --ts-navbar-stroke-bold: 2.6px;
+    --ts-navbar-disc-stroke: 2px;
+}

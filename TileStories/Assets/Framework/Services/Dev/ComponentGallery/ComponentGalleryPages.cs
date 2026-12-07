@@ -32,7 +32,8 @@ namespace TileStories.DevTools
                 case ComponentGalleryHarness.Page.Downloads: return Downloads(backdrop);
                 case ComponentGalleryHarness.Page.Effects: return ComponentGalleryEffects.Build(backdrop);
                 case ComponentGalleryHarness.Page.EffectsDense: return ComponentGalleryEffects.BuildDense(backdrop);
-                case ComponentGalleryHarness.Page.Nav: return Nav();
+                case ComponentGalleryHarness.Page.Nav: return Nav(backdrop);
+                case ComponentGalleryHarness.Page.Fields: return Fields(backdrop);
                 default: return Kit();
             }
         }
@@ -356,15 +357,71 @@ namespace TileStories.DevTools
             return page;
         }
 
-        private static VisualElement Nav()
+        private static VisualElement Nav(Texture2D backdrop)
         {
             var page = Page();
+            var overPic = Picture(backdrop);
+            overPic.Add(NavBar(new TsNavBar.Look { Fill = TsNavBar.FillGlass, Indicator = TsNavBar.IndicatorPill }, 0, "--ts-accent"));
             page.Add(Section("Nav",
+                new TsText("Navigation bar", "title"),
+                new TsText("Raised, filled, the section's colour", "caption"), NavBar(new TsNavBar.Look(), 1, null),
+                new TsText("Pill, the accent, glass over the picture", "caption"), overPic,
+                new TsText("Underline, full width, words on the chosen, plain", "caption"),
+                NavBar(new TsNavBar.Look { Shape = TsNavBar.FullWidth, Indicator = TsNavBar.IndicatorUnderline, Labels = NavBarLookRule.LabelsSelectedOnly, ChosenFilled = false }, 2, null),
                 new TsText("Sub-row", "title"),
                 new TsText("Media open: its second row", "caption"), SubRow(2, ""),
                 new TsText("Closed", "caption"), SubRow(-1, ""),
                 new TsText("Lines: long only", "caption"), SubRow(2, "long")));
             return page;
+        }
+
+        private static readonly (string words, string icon, string family)[] NavItems =
+            { ("About", "info", "about"), ("Stories", "bookOpen", "stories"), ("Media", "camera", "media"), ("Listen", "music", "guides"), ("Play", "question", "play") };
+
+        private static VisualElement NavBar(TsNavBar.Look look, int chosen, string colour)
+        {
+            var bar = new TsNavBar();
+            var items = new List<TsNavBar.ItemLook>();
+            foreach (var (words, icon, family) in NavItems)
+            {
+                string token = colour ?? "--ts-family-" + family;
+                items.Add(new TsNavBar.ItemLook { Words = words, Icon = icon, SelectedIcon = icon, IconToken = NavBarLookRule.IconToken(NavBarLookRule.IconGroup, token),
+                    ChosenToken = token, ChosenWordsToken = colour == null ? "--ts-ink" : null, DiscInkToken = NavBarLookRule.InkOn(token) });
+            }
+            bar.Show(look, items);
+            bar.RegisterCallback<GeometryChangedEvent>(_ => { if (bar.ChosenIndex != chosen) bar.Choose(chosen); });
+            return El("cg-navbar", bar);
+        }
+
+        private static VisualElement Fields(Texture2D backdrop)
+        {
+            var page = Page();
+            var chrome = Picture(backdrop, "cg-shot cg-shot--top");
+            var search = Field("search", "Search or ask", "", "", "chrome");
+            search.AddTool("mic", "Speak");
+            search.AddTool("sliders", "Filters").Selected = true;
+            chrome.Add(search);
+            var content = Field("search", "Search the wall", "Paco", "", "content");
+            content.AddTool("sliders", "Filters");
+            page.Add(Section("Fields",
+                new TsText("Search box over the camera: the mic and Filters in the field (a filter on)", "caption"), chrome,
+                new TsText("Search box on a page, filled", "caption"), content,
+                new TsText("Text field: empty, focus, filled", "caption"),
+                Field("text", "Your name", "", "", "content", "Name on the postcard"),
+                Field("text", "Your name", "", "focus", "content", "Name on the postcard"),
+                Field("text", "Your name", "Ana", "", "content", "Name on the postcard"),
+                new TsText("Error, disabled, loading", "caption"),
+                Field("text", "Your name", "A", "error", "content", "Name on the postcard", "Write at least two letters"),
+                Field("text", "Your name", "", "disabled", "content", "Name on the postcard"),
+                Field("search", "Search the wall", "Paco", "loading", "content")));
+            return page;
+        }
+
+        private static TsField Field(string kind, string placeholder, string value, string state, string context, string label = "", string error = "")
+        {
+            var f = new TsField(kind, placeholder) { Value = value, State = state, Context = context, LabelWords = label, Error = error };
+            f.AddToClassList("cg-field");
+            return f;
         }
 
         private static SubRowView SubRow(int open, string lines)

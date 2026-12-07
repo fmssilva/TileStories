@@ -37,6 +37,19 @@ namespace TileStories.Editor.Tests
             entries.First(e => e.Instance.key == block).Definition.Family;
 
         [Test]
+        public void TheCardsBarOptions_AreTheKitBarsOwnValues()
+        {
+            CollectionAssert.AreEqual(TsNavBar.Shapes, CardOptions.NavBarShapes, "shapes");
+            CollectionAssert.AreEqual(TsNavBar.Fills, CardOptions.NavBarFills, "fills");
+            CollectionAssert.AreEqual(TsNavBar.Indicators, CardOptions.NavBarIndicators, "indicators");
+            CollectionAssert.AreEqual(NavBarLookRule.Labels, CardOptions.NavBarLabels, "labels");
+            Assert.AreEqual(TsNavBar.Bottom, CardOptions.NavBarBottom);
+            Assert.AreEqual(TsNavBar.Top, CardOptions.NavBarTop);
+            Assert.AreEqual(NavBarLookRule.IconGroup, CardOptions.NavBarIconGroup);
+            Assert.AreEqual(NavBarLookRule.IconAccent, CardOptions.NavBarIconAccent);
+        }
+
+        [Test]
         public void WithNoRows_TheBarHasTheSixGroups_InTheFamiliesOrder_ArInMedia_CommunityInPlay_WithTheFamilysIconAndColour()
         {
             var nav = new CardNavigationSettings();
@@ -320,13 +333,13 @@ namespace TileStories.Editor.Tests
         [Test]
         public void TheLabels_SayWhatEachGroupShows()
         {
-            Assert.IsTrue(NavBarRule.ShowsIcon(CardOptions.NavBarLabelsIconAndText, true));
-            Assert.IsFalse(NavBarRule.ShowsIcon(CardOptions.NavBarLabelsText, true));
-            Assert.IsFalse(NavBarRule.ShowsIcon(CardOptions.NavBarLabelsIcon, false), "no icon to show");
-            Assert.IsTrue(NavBarRule.ShowsWords(CardOptions.NavBarLabelsIcon, false, false), "a group with no icon always shows its words");
-            Assert.IsFalse(NavBarRule.ShowsWords(CardOptions.NavBarLabelsIcon, true, true));
-            Assert.IsTrue(NavBarRule.ShowsWords(CardOptions.NavBarLabelsSelectedOnly, true, true), "the chosen group's words");
-            Assert.IsFalse(NavBarRule.ShowsWords(CardOptions.NavBarLabelsSelectedOnly, true, false), "...the others' not");
+            Assert.IsTrue(NavBarLookRule.ShowsIcon(CardOptions.NavBarLabelsIconAndText, true));
+            Assert.IsFalse(NavBarLookRule.ShowsIcon(CardOptions.NavBarLabelsText, true));
+            Assert.IsFalse(NavBarLookRule.ShowsIcon(CardOptions.NavBarLabelsIcon, false), "no icon to show");
+            Assert.IsTrue(NavBarLookRule.ShowsWords(CardOptions.NavBarLabelsIcon, false, false), "a group with no icon always shows its words");
+            Assert.IsFalse(NavBarLookRule.ShowsWords(CardOptions.NavBarLabelsIcon, true, true));
+            Assert.IsTrue(NavBarLookRule.ShowsWords(CardOptions.NavBarLabelsSelectedOnly, true, true), "the chosen group's words");
+            Assert.IsFalse(NavBarLookRule.ShowsWords(CardOptions.NavBarLabelsSelectedOnly, true, false), "...the others' not");
         }
 
         // Raised Depth (the P3c review b): +1 by default, an old config without it reads +1, a value outside -1..+1 is held at its end, an
@@ -349,13 +362,13 @@ namespace TileStories.Editor.Tests
         [Test]
         public void IconColour_GroupIconsReadOnTheBar_AndTheChosenDiscsInkReadsOnItsColour_InBothModes()
         {
-            Assert.AreEqual("--ts-family-media-text", NavBarRule.IconToken(CardOptions.NavBarIconGroup, "--ts-family-media"));
-            Assert.AreEqual("--ts-accent-text", NavBarRule.IconToken(CardOptions.NavBarIconGroup, "--ts-accent"), "a group coloured by the accent");
-            Assert.AreEqual("--ts-ink-2", NavBarRule.IconToken(CardOptions.NavBarIconGroup, ""), "a group with no colour: the idle ink");
-            Assert.AreEqual("--ts-accent-text", NavBarRule.IconToken(CardOptions.NavBarIconAccent, "--ts-family-media"));
-            Assert.AreEqual("--ts-ink-2", NavBarRule.IconToken(CardOptions.NavBarIconNeutral, "--ts-family-media"));
-            Assert.AreEqual("--ts-family-media-ink", NavBarRule.InkOn("--ts-family-media"));
-            Assert.AreEqual("--ts-on-accent", NavBarRule.InkOn("--ts-accent"));
+            Assert.AreEqual("--ts-family-media-text", NavBarLookRule.IconToken(CardOptions.NavBarIconGroup, "--ts-family-media"));
+            Assert.AreEqual("--ts-accent-text", NavBarLookRule.IconToken(CardOptions.NavBarIconGroup, "--ts-accent"), "a group coloured by the accent");
+            Assert.AreEqual("--ts-ink-2", NavBarLookRule.IconToken(CardOptions.NavBarIconGroup, ""), "a group with no colour: the idle ink");
+            Assert.AreEqual("--ts-accent-text", NavBarLookRule.IconToken(CardOptions.NavBarIconAccent, "--ts-family-media"));
+            Assert.AreEqual("--ts-ink-2", NavBarLookRule.IconToken(CardOptions.NavBarIconNeutral, "--ts-family-media"));
+            Assert.AreEqual("--ts-family-media-ink", NavBarLookRule.InkOn("--ts-family-media"));
+            Assert.AreEqual("--ts-on-accent", NavBarLookRule.InkOn("--ts-accent"));
 
             var theme = UnityEditor.AssetDatabase.LoadAssetAtPath<ThemeAsset>(FrameworkPaths.ThemeDefaultAsset);
             Assert.IsNotNull(theme, "precondition: the framework theme");
@@ -376,14 +389,14 @@ namespace TileStories.Editor.Tests
                 foreach (string colour in colours)
                     foreach (string option in CardOptions.NavBarIconColours)
                     {
-                        string token = NavBarRule.IconToken(option, colour);
+                        string token = NavBarLookRule.IconToken(option, colour);
                         float icon = UIAccessibility.ContrastRatio(Of(token), bar);
                         if (icon < worstIcon) { worstIcon = icon; worstIconWhat = $"{mode} {option}: {token} on --ts-bar"; }
                     }
                 foreach (string colour in colours)
                 {
-                    float disc = UIAccessibility.ContrastRatio(Of(NavBarRule.InkOn(colour)), Of(colour));
-                    if (disc < worstDisc) { worstDisc = disc; worstDiscWhat = $"{mode}: {NavBarRule.InkOn(colour)} on {colour}"; }
+                    float disc = UIAccessibility.ContrastRatio(Of(NavBarLookRule.InkOn(colour)), Of(colour));
+                    if (disc < worstDisc) { worstDisc = disc; worstDiscWhat = $"{mode}: {NavBarLookRule.InkOn(colour)} on {colour}"; }
                 }
             }
             Assert.GreaterOrEqual(worstIcon, 4.5f, "every icon reads on the bar -- worst: " + worstIconWhat + " = " + worstIcon.ToString("0.00") + ":1");

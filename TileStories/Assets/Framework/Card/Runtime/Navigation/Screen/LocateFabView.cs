@@ -53,7 +53,7 @@ namespace TileStories.Card
         public float PinHeight { get; private set; }
         public float Touch { get; private set; } = LocateFabRule.MinTouch;
 
-        // Its numbers (CardTokens.uss, read on the card root): the gap above what lies under it, its inset from the side, the bar's chosen disc
+        // Its numbers (CardTokens.uss and Nav/NavTokens.uss, read on its nearest ancestor holding each): the gap above what lies under it, its inset from the side, the bar's chosen disc
         public float Gap => Token(GapToken);
         // The chip's own gap: from the pin, and the least room it keeps from any word
         public float ChipGap => Token(ChipGapToken);
@@ -282,7 +282,7 @@ namespace TileStories.Card
         private float Token(CustomStyleProperty<float> token)
         {
             for (var e = Root.parent; e != null; e = e.parent)
-                if (e.ClassListContains("ts-card")) return e.customStyle.TryGetValue(token, out float value) ? value : 0f;
+                if (e.customStyle.TryGetValue(token, out float value)) return value;
             return 0f;
         }
     }

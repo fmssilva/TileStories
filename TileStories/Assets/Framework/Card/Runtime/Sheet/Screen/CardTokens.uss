@@ -129,23 +129,9 @@
     --ts-open-divider-gap: 40px;
     --ts-open-ornament-tile: 22px;
     --ts-open-ornament-line: 72px;
-    /* The Navigation Bar (_3.3 S4 third round, v5's numbers): plain numbers (panel units) NavBarView reads on this card root for the ONE
-       path it paints (NavBarShapeRule) -- the bar's height with words and without, a floating bar's inset from the sides and its gap above
-       the screen's foot, the room above the edge the raised bump and its disc rise into, half the bump's foot, a floating raised bar's
-       corner (any other floating bar is a stadium), the raised disc, Filled's disc at the icon. The bump is ONE smooth fish-eye bell
-       whose height is the raised disc's radius (NavBarShapeRule.BellHeight: the disc's centre on the edge, so the room must exceed it):
-       its peak the disc's top, its crest hugging the disc's outline to 50 deg, its feet 50 from the disc's centre -- wide soft shoulders */
+    /* The Navigation bar on the card (v5): its height and raised disc over the theme's (the rest: Nav/NavTokens.uss) */
     --ts-navbar-height: 62;
-    --ts-navbar-height-compact: 52;
-    --ts-navbar-inset: 16;
-    --ts-navbar-float-gap: 20;
-    --ts-navbar-room: 26;
-    --ts-navbar-bump-half: 50;
-    --ts-navbar-raised-radius: 18;
     --ts-navbar-disc-raised: 40;
-    /* Raised Depth below 0: the cradle's gap round the disc (at -1 the dip is concentric with it, this far out) */
-    --ts-navbar-cradle-gap: 4;
-    --ts-navbar-disc-filled: 32;
     /* what a bar floating at the bottom takes off the stack's foot and the hero's words: its gap + height + room (20 + 62 + 26), so the
        last block and the words stay clear of it and of the raised disc; a plain number for the hero's words (PoiCardSheetView), a length
        for the stack's padding (PoiCard.uss) */
@@ -153,12 +139,6 @@
     --ts-navbar-clearance: 108px;
     /* how far the hero must reach past the bar for the bar to count as lying on the picture (v5's 24), a plain number */
     --ts-navbar-hero-margin: 24;
-    /* ...and its lengths: the items' side padding, an icon (and the raised disc's, Filled's), the words under an icon and words alone */
-    --ts-navbar-pad: 10px;
-    --ts-navbar-icon: 22px;
-    --ts-navbar-disc-icon-raised: 20px;
-    --ts-navbar-disc-icon-filled: 18px;
-    --ts-navbar-label-text: 14px;
     /* The Locate Button ("Show me where it is", _3.3 P3d review b, LocateFabView): its gap above what lies under it (the bar's highest
        point, a footer, the sheet's foot), the chip's gap from the pin and its height -- plain numbers LocateFabRule reads; its side inset is
        the bar's (--ts-navbar-inset), the pin's height the bar's chosen disc (--ts-navbar-disc-raised) times Size -- and the chip's words */

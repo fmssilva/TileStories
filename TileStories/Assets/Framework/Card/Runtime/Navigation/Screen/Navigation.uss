@@ -309,7 +309,20 @@
     flex-grow: 1;
     flex-basis: 0;
     flex-shrink: 1;
-    padding: var(--ts-space-1) var(--ts-space-1) var(--ts-space-2) var(--ts-space-1);
+    min-width: var(--ts-touch-target);
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    border-radius: 0;
+    background-color: var(--ts-clear);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.nav-bar__item:hover,
+.nav-bar__item:active {
+    background-color: var(--ts-clear);
 }
 
 /* the list of the sections More holds: one row per section, the icon beside its word, the whole row the tap target */
@@ -794,145 +807,7 @@
     margin-top: var(--ts-space-2);
 }
 
-/* ---- the Navigation Bar (NavBarView, _3.3 S4 third round, v5): ONE configurable bar of the card's groups ----
-   The bar itself is PAINTED (the surface: one path with its fill, hairline, shadow and the raised bump; NavBarShapeRule) and its colours
-   come from the theme in C#; its numbers are the card's --ts-navbar-* tokens. Here: the items' row, the words, the icons, the disc, the
-   pill and the underline. Its host is clear (PoiCard.uss .poi-card__nav-top--bar / .poi-card__nav-bottom--bar). */
-.nav-bar {
-    overflow: visible;
-}
-
-.nav-bar__surface {
-    position: absolute;
-    left: 0;
-    top: 0;
-    right: 0;
-    bottom: 0;
-}
-
-/* the bar's own band: placed and sized by NavBarView (under the room at the bottom, on top at Top) */
-.nav-bar__row {
-    position: absolute;
-    left: 0;
-    right: 0;
-    flex-direction: row;
-    align-items: stretch;
-    padding: 0 var(--ts-navbar-pad);
-}
-
-/* one group: its whole share of the bar is the tap target, never under the touch token */
-.nav-bar__item {
-    flex-grow: 1;
-    flex-basis: 0;
-    min-width: var(--ts-touch-target);
-    margin: 0;
-    padding: 0;
-    border-width: 0;
-    border-radius: 0;
-    background-color: var(--ts-clear);
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-}
-
-.nav-bar__item:hover,
-.nav-bar__item:active {
-    background-color: var(--ts-clear);
-}
-
-/* v5: a thin line icon, a heavier one on the chosen group under Bold Chosen Icon (v5's 1.6 / 2.2 SVG strokes, set apart enough that the
-   borders UI Toolkit snaps to whole pixels still differ: 1.4 / 2.6) */
-.nav-bar__icon {
-    width: var(--ts-navbar-icon);
-    height: var(--ts-navbar-icon);
-    --ts-icon-stroke: 1.4px;
-}
-
-.nav-bar--bold .nav-bar__item--chosen .nav-bar__icon {
-    --ts-icon-stroke: 2.6px;
-}
-
-/* Bold Chosen Icon wherever the chosen icon is drawn: in the disc too (Raised, Filled) */
-.nav-bar--bold .nav-bar__disc-icon {
-    --ts-icon-stroke: 2.6px;
-}
-
-.nav-bar__label {
-    font-size: var(--ts-navbar-label);
-    -unity-font-style: normal;
-    white-space: nowrap;
-    margin: var(--ts-space-1) 0 0 0;
-    padding: 0;
-}
-
-/* words alone: larger, no icon above them */
-.nav-bar--labels-text .nav-bar__label {
-    font-size: var(--ts-navbar-label-text);
-    margin: 0;
-}
-
-/* At Top the bar is the bottom bar mirrored: its bump hangs below it, so each group's icon sits at the bottom (the disc's side) and its
-   words above it -- the hanging disc never covers the chosen group's words */
-.nav-bar--top .nav-bar__item {
-    flex-direction: column-reverse;
-}
-
-.nav-bar--top .nav-bar__label {
-    margin: 0 0 var(--ts-space-1) 0;
-}
-
-/* Clear over the hero: no ground at all, so the white words carry the hero words' halo (Words On Picture: the soft glow and the close
-   shade) -- they read on any picture, measured on the render (PoiCardNavBarSceneTests) */
-.nav-bar--over-hero.nav-bar--fill-clear .nav-bar__label {
-    text-shadow: 0 1px var(--ts-text-halo-blur) var(--ts-text-halo);
-    -unity-text-outline-width: var(--ts-text-halo-close-width);
-    -unity-text-outline-color: var(--ts-text-halo);
-}
-
-/* the chosen group: its words bolder (with the indicator: never colour alone) */
-.nav-bar__item--chosen .nav-bar__label {
-    -unity-font-style: bold;
-}
-
-/* the disc carrying the chosen icon: Raised's (rising out of the bump) or Filled's (at the icon's place); colours inline */
-.nav-bar__disc {
-    position: absolute;
-    align-items: center;
-    justify-content: center;
-}
-
-.nav-bar__disc-icon {
-    width: var(--ts-navbar-disc-icon-filled);
-    height: var(--ts-navbar-disc-icon-filled);
-    --ts-icon-stroke: 2px;
-}
-
-.nav-bar--indicator-raised .nav-bar__disc-icon {
-    width: var(--ts-navbar-disc-icon-raised);
-    height: var(--ts-navbar-disc-icon-raised);
-}
-
-/* the pill behind the chosen group (a wash of its colour) and the underline under it */
-.nav-bar__pill {
-    position: absolute;
-    top: var(--ts-space-1);
-    bottom: var(--ts-space-1);
-    border-radius: var(--ts-radius-xl);
-}
-
-.nav-bar__underline {
-    position: absolute;
-    /* centred on its left edge (NavBarView sets left to the chosen group's centre) */
-    translate: -50% 0;
-    bottom: var(--ts-space-1);
-    width: var(--ts-navbar-icon);
-    height: var(--ts-tab-underline);
-    border-radius: var(--ts-tab-underline);
-}
-
-/* Playful (M2.0, the Lab's components/card.css and nav.css): Next up on the flat panel frame; the card's full-width bar under the
-   frame's ink line along its top */
+/* Playful (M2.0, the Lab's components/card.css and nav.css): Next up on the flat panel frame */
 .ts-style-balloons .nav-next-up { border-top-width: 0; background-color: var(--ts-clear); }
 .ts-style-balloons.ts-mode-light .nav-next-up { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/panel.png#panel"); }
 .ts-style-balloons.ts-mode-dark .nav-next-up { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/panel-d.png#panel-d"); }
-.ts-style-balloons .nav-bar__surface { border-top-width: var(--ts-outline-width); border-color: var(--ts-outline); }

@@ -32,3 +32,67 @@
 .ts-style-balloons .ts-subrow__tab > .ts-frame { display: flex; --hand: "pill"; --hand-face: var(--ts-accent); --hand-lip: "0"; --hand-lw: 0.6; --hand-shine: "none"; }
 .ts-style-balloons .ts-subrow__rule { height: var(--ts-space-2); background-color: var(--ts-clear); }
 .ts-style-balloons .ts-subrow__rule > .ts-frame { display: flex; --hand: "pill"; --hand-face: var(--ts-ink); --hand-ink: var(--ts-ink); --hand-lip: "0"; --hand-lw: 0.5; --hand-shine: "none"; --hand-breaks: 0; }
+
+/* Navigation bar (TsNavBar): the painted surface (Premium) or the hand frame (Playful), the items' row, the disc, the pill, the underline. */
+.ts-navbar { overflow: visible; }
+.ts-navbar__surface { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.ts-navbar__frame { right: 0; left: 0; }
+.ts-navbar__row { position: absolute; left: 0; right: 0; flex-direction: row; align-items: stretch; padding: 0 var(--ts-navbar-pad); }
+.ts-navbar__item {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-width: var(--ts-touch-target);
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    border-radius: 0;
+    background-color: var(--ts-clear);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.ts-navbar__item:hover, .ts-navbar__item:active { background-color: var(--ts-clear); }
+.ts-navbar__icon { width: var(--ts-navbar-icon); height: var(--ts-navbar-icon); --ts-icon-stroke: var(--ts-navbar-stroke); }
+.ts-navbar--bold .ts-navbar__item--chosen .ts-navbar__icon, .ts-navbar--bold .ts-navbar__disc-icon { --ts-icon-stroke: var(--ts-navbar-stroke-bold); }
+.ts-navbar__label { font-size: var(--ts-navbar-label); -unity-font-style: normal; white-space: nowrap; margin: var(--ts-space-1) 0 0 0; padding: 0; }
+.ts-navbar--labels-text .ts-navbar__label { font-size: var(--ts-navbar-label-text); margin: 0; }
+.ts-navbar--top .ts-navbar__item { flex-direction: column-reverse; }
+.ts-navbar--top .ts-navbar__label { margin: 0 0 var(--ts-space-1) 0; }
+.ts-navbar--over-hero.ts-navbar--fill-clear .ts-navbar__label {
+    text-shadow: 0 1px var(--ts-text-halo-blur) var(--ts-text-halo);
+    -unity-text-outline-width: var(--ts-text-halo-close-width);
+    -unity-text-outline-color: var(--ts-text-halo);
+}
+.ts-navbar__item--chosen .ts-navbar__label { -unity-font-style: bold; }
+.ts-navbar__disc { position: absolute; align-items: center; justify-content: center; }
+.ts-navbar__disc-icon { width: var(--ts-navbar-disc-icon-filled); height: var(--ts-navbar-disc-icon-filled); --ts-icon-stroke: var(--ts-navbar-disc-stroke); }
+.ts-navbar--indicator-raised .ts-navbar__disc-icon { width: var(--ts-navbar-disc-icon-raised); height: var(--ts-navbar-disc-icon-raised); }
+.ts-navbar__pill { position: absolute; top: var(--ts-space-1); bottom: var(--ts-space-1); border-radius: var(--ts-radius-xl); }
+.ts-navbar__underline {
+    position: absolute;
+    translate: -50% 0;
+    bottom: var(--ts-space-1);
+    width: var(--ts-navbar-icon);
+    height: var(--ts-tab-underline);
+    border-radius: var(--ts-tab-underline);
+}
+
+.ts-style-balloons .ts-navbar__frame {
+    display: flex;
+    --hand: "box";
+    --hand-r: "--ts-radius-xl";
+    --hand-face: var(--ts-navbar-glass);
+    --hand-lip: "--ts-lip-m";
+    --hand-lip-col: var(--ts-shadow-hard);
+    --hand-volume: "on";
+}
+.ts-style-balloons .ts-navbar--full_width > .ts-navbar__frame, .ts-style-balloons .ts-navbar--fill-clear > .ts-navbar__frame { --hand-open: "b"; --hand-r: "--ts-radius-l"; --hand-face: var(--ts-bar); --hand-lip: "0"; }
+.ts-style-balloons .ts-navbar--top.ts-navbar--full_width > .ts-navbar__frame, .ts-style-balloons .ts-navbar--top.ts-navbar--fill-clear > .ts-navbar__frame { --hand-open: "t"; }
+.ts-style-balloons .ts-navbar__disc > .ts-frame {
+    display: flex;
+    --hand: "circle";
+    --hand-face: var(--ts-accent);
+    --hand-lip: "--ts-outline-width";
+    --hand-lip-x: "--ts-outline-width";
+    --hand-lip-col: var(--ts-shadow-hard);
+}

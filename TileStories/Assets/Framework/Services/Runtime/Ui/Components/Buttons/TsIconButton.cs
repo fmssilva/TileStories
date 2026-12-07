@@ -12,6 +12,7 @@ namespace TileStories.Services
         public const string Block = "ts-ibtn";
         public static readonly string[] Kinds = { "glass", "solid", "main" };
         public static readonly string[] Sizes = { "s", "m", "l" };
+        public static readonly string[] Contexts = { "chrome", "field" };
 
         private readonly VisualElement _disc = new() { name = "disc", pickingMode = PickingMode.Ignore };
         private readonly TsIcon _icon = new();
@@ -40,6 +41,7 @@ namespace TileStories.Services
         [UxmlAttribute] public string Icon { get => _icon.Key; set { _icon.Key = value; _icon.Filled = _kind == "main" && value == "play"; } }
         [UxmlAttribute] public string Kind { get => _kind; set { _kind = Array.IndexOf(Kinds, value) >= 0 ? value : "glass"; TsParts.Modifier(this, Block, Kinds, _kind); } }
         [UxmlAttribute] public string Size { get => _size; set { _size = Array.IndexOf(Sizes, value) >= 0 ? value : "m"; TsParts.Modifier(this, Block, Sizes, _size); } }
+        [UxmlAttribute] public string Context { get => ClassListContains(Block + "--in-field") ? "field" : "chrome"; set => EnableInClassList(Block + "--in-field", value == "field"); }
         [UxmlAttribute] public bool OverMedia { get => ClassListContains(Block + "--over-media"); set => EnableInClassList(Block + "--over-media", value); }
 
         // The words under the disc ("" for none)
@@ -55,6 +57,7 @@ namespace TileStories.Services
             }
         }
 
+        public bool Selected { get => ClassListContains(Block + "--selected"); set => EnableInClassList(Block + "--selected", value); }
         public bool ShowPressed { get => ClassListContains(TsParts.PressedClass); set => EnableInClassList(TsParts.PressedClass, value); }
         public bool ShowFocus { get => ClassListContains(TsParts.FocusClass); set => EnableInClassList(TsParts.FocusClass, value); }
     }

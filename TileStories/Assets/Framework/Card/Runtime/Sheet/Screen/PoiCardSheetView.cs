@@ -187,7 +187,7 @@ namespace TileStories.Card
             Floating = new FloatingSlot(this);
             Slots = new NavSlots(Root, Stack.Scroll, BottomArea, navElements ?? NavElementRegistry.Shared);
             // - an open section's Start begins its Reveal once it clears a Navigation Bar floating at the stack's foot
-            Stack.FootInset = () => Slots.BottomKey == NavBarView.ElementKey ? Slots.Bar.FootClearance : 0f;
+            Stack.FootInset = () => Slots.BottomKey == NavBarView.ElementKey ? Slots.Bar.Drawing.FootClearance : 0f;
             Chrome = new CardChromeView(this);
             Pager = new CardPagerView(Root, Stack.Scroll, Layout, Nav);
 
@@ -326,7 +326,7 @@ namespace TileStories.Card
             if (Slots.TopKey != NavBarView.ElementKey && Slots.BottomKey != NavBarView.ElementKey) return;
             var header = Stack.HeaderView;
             float heroBottom = header != null && header.HasPicture && header.HeroPart.panel != null ? header.HeroPart.worldBound.yMax : float.NaN;
-            var band = bar.Row.worldBound;
+            var band = bar.Drawing.Row.worldBound;
             bar.SetOverHero(!float.IsNaN(band.yMin) && NavBarRule.OverHero(NavBarRule.AtBottom(bar.Settings), band.yMin, band.yMax, heroBottom, _barHeroMargin));
         }
 
@@ -340,7 +340,7 @@ namespace TileStories.Card
             bool areaIn = !BottomArea.ClassListContains(CardChromeView.BottomHiddenClass);
             float area = areaIn && !float.IsNaN(BottomArea.layout.height) ? BottomArea.layout.height : 0f;
             bool barBottom = Slots.BottomKey == NavBarView.ElementKey;
-            float bottom = LocateFabRule.Bottom(barBottom ? area + Slots.Bar.HighestAboveFoot : float.NaN, area, Locate.Gap);
+            float bottom = LocateFabRule.Bottom(barBottom ? area + Slots.Bar.Drawing.HighestAboveFoot : float.NaN, area, Locate.Gap);
             Locate.Apply(LocateFabRule.Shown(nav, Stop, false), LocateFabRule.Shown(nav, Stop, Chrome?.Scroll.BottomHidden ?? false), bottom);
             FollowTheHero();
         }

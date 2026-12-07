@@ -88,8 +88,8 @@ namespace TileStories.Tests
             // - the Navigation Bar is painted in C# (one path: fill and hairline), its colours read by name from the theme it sits under
             var bar = sheet.Slots.Bar;
             Assert.AreEqual(CardOptions.NavBarSolid, NavBarRule.Fill(bar.Settings), "precondition: the framework default bar is Solid");
-            AssertPaints(bar.PaintedFill, "--ts-bar", "the Navigation Bar's fill");
-            AssertPaints(bar.PaintedLine, "--ts-hair", "the Navigation Bar's hairline");
+            AssertPaints(bar.Drawing.PaintedFill, "--ts-bar", "the Navigation Bar's fill");
+            AssertPaints(bar.Drawing.PaintedLine, "--ts-hair", "the Navigation Bar's hairline");
             AssertPaints(sheet.Stack.Scroll.resolvedStyle.unityBackgroundImageTintColor, "--ts-glass-ground", "the glass between blocks");
             AssertPaints(Card.AudioCoordinator.Mini.Root.resolvedStyle.backgroundColor, "--ts-surface", "the mini-player");
             AssertPaints(sheet.Overlay.Scrim.resolvedStyle.backgroundColor, "--ts-scrim", "the menu layer's scrim");

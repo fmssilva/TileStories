@@ -195,16 +195,6 @@ namespace TileStories.Card
             Pick(bar?.selected_color, CardOptions.NavBarSelectedColours, CardOptions.NavBarColourGroup);
         public static string IconColour(CardNavBarSettings bar) => Pick(bar?.icon_color, CardOptions.NavBarIconColours, CardOptions.NavBarIconGroup);
 
-        // The token an idle group's icon is drawn in on the bar (Icon Colour): its group's -text tone (the colour's readable tone: a family's
-        // -text, the accent's --ts-accent-text; a group with no colour the idle ink), the accent's text tone, or the idle ink
-        public static string IconToken(string iconColour, string groupColourToken) =>
-            iconColour == CardOptions.NavBarIconAccent ? "--ts-accent-text"
-            : iconColour == CardOptions.NavBarIconGroup && !string.IsNullOrEmpty(groupColourToken) ? groupColourToken + "-text"
-            : "--ts-ink-2";
-
-        // The token of the ink drawn ON a colour (the chosen disc's icon): the accent's --ts-on-accent, a family colour's own -ink
-        public static string InkOn(string colourToken) =>
-            string.IsNullOrEmpty(colourToken) || colourToken == "--ts-accent" ? "--ts-on-accent" : colourToken + "-ink";
         public static bool BoldChosen(CardNavBarSettings bar) => bar?.bold_selected ?? true;
         public static string Show(CardNavBarSettings bar) => Pick(bar?.show, CardOptions.NavBarShows, CardOptions.NavBarShowAlways);
         public static string HideOnScroll(CardNavBarSettings bar) => Pick(bar?.hide_on_scroll, CardOptions.NavBarHides, CardOptions.NavBarHideNever);
@@ -234,13 +224,7 @@ namespace TileStories.Card
 
         // The chosen group wears a disc: the raised bump's, or Filled's at the icon's own place -- never on a bar of words alone (v5)
         public static bool ChosenDisc(CardNavBarSettings bar) =>
-            Raised(bar) || ChosenIcon(bar) == CardOptions.NavBarChosenIconFilled && Labels(bar) != CardOptions.NavBarLabelsText;
-
-        // Whether an item shows its icon / its words (a group with no icon always shows its words)
-        public static bool ShowsIcon(string labels, bool hasIcon) => hasIcon && labels != CardOptions.NavBarLabelsText;
-        public static bool ShowsWords(string labels, bool hasIcon, bool chosen) =>
-            !hasIcon || labels == CardOptions.NavBarLabelsIconAndText || labels == CardOptions.NavBarLabelsText
-            || labels == CardOptions.NavBarLabelsSelectedOnly && chosen;
+            NavBarLookRule.ChosenDisc(Raised(bar), ChosenIcon(bar) == CardOptions.NavBarChosenIconFilled, Labels(bar));
 
         private static string Pick(string value, string[] options, string fallback)
         {

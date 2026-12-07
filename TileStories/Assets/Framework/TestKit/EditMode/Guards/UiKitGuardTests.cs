@@ -17,16 +17,17 @@ namespace TileStories.Editor.Tests
         {
             ["Assets/Framework/Card/Runtime/Navigation/Screen/CardPagerView.cs"] = 1,
             ["Assets/Framework/Card/Runtime/Navigation/Screen/LocateFabView.cs"] = 3,
-            ["Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss"] = 4,
             ["Assets/Framework/Card/Runtime/Navigation/Screen/NavStrip.cs"] = 1,
             ["Assets/Framework/Card/Runtime/Sheet/Screen/BlockFullView.cs"] = 1,
             // - the card's own token sheet: its px are token definitions (the M2 card restyle moves them to the theme)
-            ["Assets/Framework/Card/Runtime/Sheet/Screen/CardTokens.uss"] = 103,
+            ["Assets/Framework/Card/Runtime/Sheet/Screen/CardTokens.uss"] = 98,
             ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss"] = 8,
             ["Assets/Framework/Card/Runtime/Sheet/Screen/Light/RimLightView.cs"] = 3,
             ["Assets/Framework/Find/Runtime/Screen/Minimap/MinimapView.cs"] = 2,
             ["Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss"] = 74,
             ["Assets/Framework/Guide/Runtime/Tour/Screen/TourCaption.uss"] = 5,
+            // - the Navigation bar's own token sheet (.clinerules/30 S1: a component's sizes in its *Tokens.uss): its px are token definitions
+            ["Assets/Framework/Services/Runtime/Ui/Components/Nav/NavTokens.uss"] = 8,
             ["Assets/Framework/Services/Runtime/Ui/Shared/SafeAreaHelper.cs"] = 4,
             // - computed poses, no literal: the effect's frame (translate, scale, rotate) and the parallax offset
             ["Assets/Framework/Services/Runtime/Ui/Effects/UiEffectDriver.cs"] = 3,

@@ -165,6 +165,7 @@ namespace TileStories.Tests
         // asset; ThemeUssStaleTests holds it equal to the asset). One place each, never both (ThemeTokenGuardTests)
         public static string TokenFiles() =>
             System.IO.File.ReadAllText(FrameworkPaths.CardTokensUss) + "\n" +
+            System.IO.File.ReadAllText(FrameworkPaths.NavTokensUss) + "\n" +
             System.IO.File.ReadAllText(FrameworkPaths.ThemeDefaultUss);
 
         // A --ts-* size token as its one source defines it (the card's tokens or the theme): "24px", or a plain number the C#
@@ -512,7 +513,7 @@ namespace TileStories.Tests
             Box(sheet.BottomArea);
             text.Append(sheet.ChromeBand.resolvedStyle.opacity.ToString("F2")).Append('|');
             text.Append(sheet.Locate.IsShown).Append('|');
-            if (sheet.Slots.Bar != null && sheet.Slots.Bar.Sliding) text.Append("bar sliding|");
+            if (sheet.Slots.Bar != null && sheet.Slots.Bar.Drawing.Sliding) text.Append("bar sliding|");
             int running = RunningTransitions(sheet.Layer.panel);
             if (running > 0) text.Append(running).Append(" transitions|");
             return text.ToString();

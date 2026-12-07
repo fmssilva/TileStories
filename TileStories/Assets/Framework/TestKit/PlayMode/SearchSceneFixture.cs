@@ -273,7 +273,7 @@ namespace TileStories.Tests
                 Roots = new HashSet<GameObject>(SceneManager.GetSceneByPath(ScenePath).GetRootGameObjects()),
                 Objects = SceneLeakGuard.ObjectCount(),
                 Events = Card.Events, Services = Card.Services, HostClock = Card.Clock,
-                DragClock = sheet.Drag.Clock, NavClock = sheet.Nav.Clock, LightClock = sheet.Stack.Light.Clock, BarClock = sheet.Slots.Bar.Clock,
+                DragClock = sheet.Drag.Clock, NavClock = sheet.Nav.Clock, LightClock = sheet.Stack.Light.Clock, BarClock = sheet.Slots.Bar.Drawing.Clock,
                 ChromeClock = sheet.Chrome.Clock, LocateClock = sheet.Locate.Clock, UrlOpener = sheet.UrlOpener,
                 Audio = Card.Audio, Video = Card.VideoService, Preview = Card.PreviewService, ArPlacement = Card.ArPlacementService,
             };
@@ -312,7 +312,7 @@ namespace TileStories.Tests
             sheet.Drag.Clock = at.DragClock;
             sheet.Nav.Clock = at.NavClock;
             sheet.Stack.Light.Clock = at.LightClock;
-            sheet.Slots.Bar.Clock = at.BarClock;
+            sheet.Slots.Bar.Drawing.Clock = at.BarClock;
             sheet.Chrome.Clock = at.ChromeClock;
             sheet.Locate.Clock = at.LocateClock;
             sheet.UrlOpener = at.UrlOpener;

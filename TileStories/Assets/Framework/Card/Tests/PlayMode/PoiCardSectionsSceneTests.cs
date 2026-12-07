@@ -170,7 +170,7 @@ namespace TileStories.Tests
                 Assert.AreEqual(3f, o.Rule.layout.height, 0.5f);
                 AreSame(Theme(o.Edge, SectionStyleRule.TextOf(sections[i].Group.ColorToken)), o.Name.resolvedStyle.color, what + ": the name in the colour's words");
                 int barIndex = bar.Entries.ToList().FindIndex(e => e.Item.Key == sections[i].Group.Key);
-                Assert.AreEqual(bar.Items[barIndex].Label.text.ToUpperInvariant(), o.Name.text, what + ": the group's name, the bar's own words in capitals");
+                Assert.AreEqual(bar.Drawing.Items[barIndex].Label.text.ToUpperInvariant(), o.Name.text, what + ": the group's name, the bar's own words in capitals");
                 TintedAt(sections[i], 0.12f, what + ": the fade at Intensity 0.12 where it begins");
                 Assert.AreEqual(CardSectionSettings.TintDepthDefault, o.GroundOptions.Stops.Last().Offset - o.GroundOptions.Stops.First().Offset, 0.5f,
                     what + ": over Tint Depth's 120");
@@ -398,7 +398,7 @@ namespace TileStories.Tests
         private float MeasuredProgress(SectionSheets.Sheet section)
         {
             float rowBottom = section.Open.Edge.worldBound.yMax;
-            float barTop = Sheet.Slots.Bar.Row.worldBound.yMin;
+            float barTop = Sheet.Slots.Bar.Drawing.Row.worldBound.yMin;
             var view = Scroll.contentViewport.worldBound;
             float third = view.yMax - view.height / 3f;
             return Mathf.Clamp01((barTop - rowBottom) / (barTop - third));
@@ -424,11 +424,11 @@ namespace TileStories.Tests
             var section = Sections[1];
             // - the golden card's About is long: the row brought to the bar's top edge first (under it, no tile turned), the strokes then
             //   carry it up its whole travel
-            Scroll.scrollOffset += new Vector2(0f, section.Open.StartTilesRow.worldBound.yMin - (bar.Row.worldBound.yMin + 4f));
+            Scroll.scrollOffset += new Vector2(0f, section.Open.StartTilesRow.worldBound.yMin - (bar.Drawing.Row.worldBound.yMin + 4f));
             yield return CardTestInput.UntilStill(Sheet);
             int count = LookKit.TileRule.CountFor(section.Open.StartTilesRow.contentRect.width, section.Open.StartTileOptions.Size, section.Open.StartTileOptions.Joint);
             Assert.AreEqual(16, count, "precondition: 16 tiles across the phone's 390");
-            Assert.Greater(section.Open.Edge.worldBound.yMax, bar.Row.worldBound.yMin, "precondition: the row is under the bar's top");
+            Assert.Greater(section.Open.Edge.worldBound.yMax, bar.Drawing.Row.worldBound.yMin, "precondition: the row is under the bar's top");
             Assert.AreEqual(reduce ? count : 0, TurnedTiles(section, count), reduce ? "Reduce Motion: whole before it moved" : "under the bar: no tile turned");
 
             // - small real strokes up the card (each moves the stack ~1.7x the finger: about a fifth of the row's travel), the reading taken
@@ -721,7 +721,7 @@ namespace TileStories.Tests
             int landed = 0;
             for (int i = 1; i < bar.Entries.Count; i++)
             {
-                var button = bar.Items[i].Button;
+                var button = bar.Drawing.Items[i].Button;
                 yield return CardTestInput.TouchDrag(Sheet.Root.panel, button.worldBound.center, Vector2.zero, frames: 1);
                 yield return CardTestInput.Settle(0.8f);
                 yield return CardTestInput.UntilStill(Sheet);
@@ -733,7 +733,7 @@ namespace TileStories.Tests
                     "precondition: past the hero, the Top Band is drawn");
                 var start = section.Open.Edge.worldBound;
                 float bandFoot = Sheet.ChromeBand.worldBound.yMax;
-                string what = $"{band} group {i} '{bar.Items[i].Label.text}'";
+                string what = $"{band} group {i} '{bar.Drawing.Items[i].Label.text}'";
                 Assert.GreaterOrEqual(start.yMin, bandFoot - onePixel, what + ": the Start's top below the Top Band's foot (" + start.yMin + " vs " + bandFoot + ")");
                 float range = Scroll.contentContainer.layout.height - Scroll.contentViewport.layout.height;
                 if (Scroll.scrollOffset.y < range - 1f)

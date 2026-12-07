@@ -90,20 +90,20 @@ namespace TileStories.Tests
         private IEnumerator UntilSettled()
         {
             yield return CardTestInput.UntilSettled(Sheet, 2f);
-            Assert.IsFalse(Bar.Sliding, "precondition: the indicator came to rest");
+            Assert.IsFalse(Bar.Drawing.Sliding, "precondition: the indicator came to rest");
         }
 
         private bool BottomShown => !Sheet.BottomArea.ClassListContains(CardChromeView.BottomHiddenClass);
-        private Rect Band => Bar.Row.worldBound;
-        private float Highest => Bar.PaintedPath.SelectMany(PointsOf).Min(p => p.y);
-        private float Lowest => Bar.PaintedPath.SelectMany(PointsOf).Max(p => p.y);
+        private Rect Band => Bar.Drawing.Row.worldBound;
+        private float Highest => Bar.Drawing.PaintedPath.SelectMany(PointsOf).Min(p => p.y);
+        private float Lowest => Bar.Drawing.PaintedPath.SelectMany(PointsOf).Max(p => p.y);
 
         // The painted outline as points along its curves (a cubic's control points can lie off the curve: sample it)
         private List<Vector2> Outline()
         {
             var points = new List<Vector2>();
-            var at = Bar.PaintedPath[0].P1;
-            foreach (var c in Bar.PaintedPath.Skip(1))
+            var at = Bar.Drawing.PaintedPath[0].P1;
+            foreach (var c in Bar.Drawing.PaintedPath.Skip(1))
             {
                 if (c.Op == NavBarShapeRule.Op.Close) continue;
                 for (int i = 1; i <= 60; i++)
@@ -125,7 +125,7 @@ namespace TileStories.Tests
         // that side that bracket x (a long flat line is sampled sparsely)
         private float EdgeAt(float x, bool bottom)
         {
-            var side = Outline().Where(p => bottom ? p.y <= Bar.Room + 0.01f : p.y >= Bar.BarHeight - 0.01f)
+            var side = Outline().Where(p => bottom ? p.y <= Bar.Drawing.Room + 0.01f : p.y >= Bar.Drawing.BarHeight - 0.01f)
                 .GroupBy(p => Mathf.Round(p.x * 100f)).Select(g => bottom ? g.OrderBy(p => p.y).First() : g.OrderByDescending(p => p.y).First())
                 .OrderBy(p => p.x).ToList();
             int i = side.FindIndex(p => p.x >= x);
@@ -161,10 +161,10 @@ namespace TileStories.Tests
             Assert.AreEqual(NavBarView.ElementKey, Sheet.Slots.BottomKey, "the default bar is the bottom slot's element");
             Assert.IsNull(Sheet.Slots.TopKey, "...no top element (the old Top Bar defaults to none)");
             Assert.IsNull(Sheet.Slots.MenuKey);
-            Assert.GreaterOrEqual(Bar.Items.Count, NavBarRule.MinEntries, "the card's groups");
+            Assert.GreaterOrEqual(Bar.Drawing.Items.Count, NavBarRule.MinEntries, "the card's groups");
             Assert.IsTrue(BottomShown, "Show Always: there at rest");
-            Assert.IsTrue(Bar.OverHero, "at rest it lies on the hero's picture");
-            Assert.IsFalse(Bar.OverImage, "Solid stays solid over the hero");
+            Assert.IsTrue(Bar.Drawing.OverHero, "at rest it lies on the hero's picture");
+            Assert.IsFalse(Bar.Drawing.OverImage, "Solid stays solid over the hero");
             // - it floats: inset by its side gap, over the stack's foot (the stack runs under it)
             var sheet = Sheet.Root.worldBound;
             Assert.Greater(Band.xMin, sheet.xMin + 4f, "floating: inset from the side");
@@ -172,20 +172,20 @@ namespace TileStories.Tests
             Assert.Less(Band.yMax, sheet.yMax - 4f, "...a gap above the screen's foot");
             Assert.Greater(Scroll.worldBound.yMax, Band.yMin, "the stack runs under the bar (it floats, out of the flow)");
             // - Solid: the shadow, the opaque bar colour
-            Assert.IsTrue(Bar.PaintedShadow, "Solid + Floating: the shadow");
-            AreSame(Theme(Bar.Root, "--ts-bar"), Bar.PaintedFill, "the fill");
+            Assert.IsTrue(Bar.Drawing.PaintedShadow, "Solid + Floating: the shadow");
+            AreSame(Theme(Bar.Root, "--ts-bar"), Bar.Drawing.PaintedFill, "the fill");
             // - Raised + Filled: the bump under the chosen group and the disc riding up in it
-            Assert.GreaterOrEqual(Bar.ChosenIndex, 0, "a group is chosen");
-            Assert.Less(Highest, Bar.Room - 1f, "the edge bends up into a bump");
-            Assert.AreEqual(DisplayStyle.Flex, Bar.Disc.resolvedStyle.display, "the disc");
-            Assert.Less(Bar.Disc.worldBound.yMin, Band.yMin - 4f, "...rides up past the bar's edge");
-            Assert.AreEqual(Bar.Items[Bar.ChosenIndex].Button.worldBound.center.x, Bar.Disc.worldBound.center.x, 1f, "...over the chosen group");
+            Assert.GreaterOrEqual(Bar.Drawing.ChosenIndex, 0, "a group is chosen");
+            Assert.Less(Highest, Bar.Drawing.Room - 1f, "the edge bends up into a bump");
+            Assert.AreEqual(DisplayStyle.Flex, Bar.Drawing.Disc.resolvedStyle.display, "the disc");
+            Assert.Less(Bar.Drawing.Disc.worldBound.yMin, Band.yMin - 4f, "...rides up past the bar's edge");
+            Assert.AreEqual(Bar.Drawing.Items[Bar.Drawing.ChosenIndex].Button.worldBound.center.x, Bar.Drawing.Disc.worldBound.center.x, 1f, "...over the chosen group");
             // - the P3c review, second pass c: Chosen Colour's default is Group -- the disc in the chosen group's own colour
-            AreSame(Theme(Bar.Root, Bar.Entries[Bar.ChosenIndex].Item.ColorToken), Bar.Disc.resolvedStyle.backgroundColor, "the disc in its group's colour");
-            Assert.AreEqual(0f, Bar.Items[Bar.ChosenIndex].Icon.resolvedStyle.opacity, 0.01f, "the chosen icon rides in the disc, not twice");
+            AreSame(Theme(Bar.Root, Bar.Entries[Bar.Drawing.ChosenIndex].Item.ColorToken), Bar.Drawing.Disc.resolvedStyle.backgroundColor, "the disc in its group's colour");
+            Assert.AreEqual(0f, Bar.Drawing.Items[Bar.Drawing.ChosenIndex].Icon.resolvedStyle.opacity, 0.01f, "the chosen icon rides in the disc, not twice");
             // - the hero's words (and its actions) finish above the bar and its disc
             var header = Stack.HeaderView;
-            Assert.LessOrEqual(header.Foot.worldBound.yMax, Bar.Disc.worldBound.yMin + OnePixel, "the hero's words rise clear of the bar (v5)");
+            Assert.LessOrEqual(header.Foot.worldBound.yMax, Bar.Drawing.Disc.worldBound.yMin + OnePixel, "the hero's words rise clear of the bar (v5)");
             yield return Save("default_bottom_light_OverTheHero");
         }
 
@@ -195,34 +195,34 @@ namespace TileStories.Tests
         {
             yield return Open();
             yield return PastTheHero();
-            int from = Bar.ChosenIndex, last = Bar.Items.Count - 1;
+            int from = Bar.Drawing.ChosenIndex, last = Bar.Drawing.Items.Count - 1;
             Assert.Less(from, last, "precondition: the last group is not the chosen one");
-            float target = Bar.Items[last].Button.worldBound.center.x - Bar.Root.worldBound.xMin;
-            var button = Bar.Items[last].Button;
+            float target = Bar.Drawing.Items[last].Button.worldBound.center.x - Bar.Root.worldBound.xMin;
+            var button = Bar.Drawing.Items[last].Button;
             // - a real tap on the last group's button, then every frame of the slide sampled
             float furthest = float.MinValue;
             yield return CardTestInput.Tap(button.panel, button.worldBound.center);
-            for (int i = 0; i < 90 && (Bar.Sliding || i < 2); i++)
+            for (int i = 0; i < 90 && (Bar.Drawing.Sliding || i < 2); i++)
             {
-                furthest = Mathf.Max(furthest, Bar.Centre);
+                furthest = Mathf.Max(furthest, Bar.Drawing.Centre);
                 yield return null;
             }
             yield return CardTestInput.UntilSettled(Sheet, 1f);
             yield return UntilSettled();
-            Assert.AreEqual(last, Bar.ChosenIndex, "the tapped group is the chosen one");
+            Assert.AreEqual(last, Bar.Drawing.ChosenIndex, "the tapped group is the chosen one");
             Assert.Greater(furthest, target + 1f, "the bump passed its target on the way (v5's overshoot)");
-            Assert.AreEqual(target, Bar.Centre, 0.5f, "...and settled on it");
+            Assert.AreEqual(target, Bar.Drawing.Centre, 0.5f, "...and settled on it");
             string first = Bar.Entries[last].FirstTarget;
             Assert.AreEqual(Stack.LandingTop(Stack.SlotOfBlock(first)), Scroll.scrollOffset.y, 2f, "the jump rests on the group's first block");
-            Assert.AreEqual(button.worldBound.center.x, Bar.Disc.worldBound.center.x, 1f, "the disc over the tapped group");
+            Assert.AreEqual(button.worldBound.center.x, Bar.Drawing.Disc.worldBound.center.x, 1f, "the disc over the tapped group");
             var peak = Peak(true);
-            Assert.AreEqual(NavBarShapeRule.DiscTop(Bar.Room, Bar.BumpHeight), peak.y, 0.5f, "the bell's peak is the disc's top");
-            Assert.AreEqual(Bar.Disc.worldBound.center.x - Bar.Root.worldBound.xMin, peak.x, 0.5f, "...over the disc, on the tapped group");
-            Assert.AreEqual(FontStyle.Bold, Bar.Items[last].Label.resolvedStyle.unityFontStyleAndWeight, "the chosen words bolder (never colour alone)");
+            Assert.AreEqual(NavBarShapeRule.DiscTop(Bar.Drawing.Room, Bar.Drawing.BumpHeight), peak.y, 0.5f, "the bell's peak is the disc's top");
+            Assert.AreEqual(Bar.Drawing.Disc.worldBound.center.x - Bar.Root.worldBound.xMin, peak.x, 0.5f, "...over the disc, on the tapped group");
+            Assert.AreEqual(FontStyle.Bold, Bar.Drawing.Items[last].Label.resolvedStyle.unityFontStyleAndWeight, "the chosen words bolder (never colour alone)");
             yield return Save("tapped_last_light");
 
             // - real drags back up the card: the chosen group follows the scroll, and the disc follows the chosen group
-            for (int i = 0; i < 8 && Bar.ChosenIndex == last; i++)
+            for (int i = 0; i < 8 && Bar.Drawing.ChosenIndex == last; i++)
             {
                 var reach = CardTestInput.ReachableStack(Sheet);
                 yield return CardTestInput.TouchDrag(Scroll.panel, new Vector2(reach.center.x, reach.yMin + 40f), new Vector2(0f, reach.height * 0.6f));
@@ -230,8 +230,8 @@ namespace TileStories.Tests
             }
             yield return CardTestInput.UntilSettled(Sheet, 1f);
             yield return UntilSettled();
-            Assert.Less(Bar.ChosenIndex, last, "after real drags up the card, an earlier group is the one being read");
-            Assert.AreEqual(Bar.Items[Bar.ChosenIndex].Button.worldBound.center.x, Bar.Disc.worldBound.center.x, 1f, "the disc followed it");
+            Assert.Less(Bar.Drawing.ChosenIndex, last, "after real drags up the card, an earlier group is the one being read");
+            Assert.AreEqual(Bar.Drawing.Items[Bar.Drawing.ChosenIndex].Button.worldBound.center.x, Bar.Drawing.Disc.worldBound.center.x, 1f, "the disc followed it");
         }
 
         // The bar's clear room is the card's: its host is full width and the bar draws its own margins, so the gutters beside the bar, the gap
@@ -245,15 +245,15 @@ namespace TileStories.Tests
             Assert.IsTrue(BottomShown, "precondition: the bar shows");
             var panel = Sheet.Layer.panel;
             var band = Band;
-            int chosen = Bar.ChosenIndex;
+            int chosen = Bar.Drawing.ChosenIndex;
             Assert.GreaterOrEqual(chosen, 0, "precondition: a group is chosen");
             // - above the group furthest from the chosen one: no bump rises there
-            int far = chosen < Bar.Items.Count / 2 ? Bar.Items.Count - 1 : 0;
+            int far = chosen < Bar.Drawing.Items.Count / 2 ? Bar.Drawing.Items.Count - 1 : 0;
             var spots = new (string name, Vector2 at)[]
             {
                 ("the gutter left of the bar", new Vector2(band.xMin - 8f, band.center.y)),
                 ("the gutter right of the bar", new Vector2(band.xMax + 8f, band.center.y)),
-                ("the room above the bar's edge", new Vector2(Bar.Items[far].Button.worldBound.center.x, band.yMin - 12f)),
+                ("the room above the bar's edge", new Vector2(Bar.Drawing.Items[far].Button.worldBound.center.x, band.yMin - 12f)),
                 ("the gap under the bar", new Vector2(band.center.x, band.yMax + 8f)),
             };
             foreach (var (name, at) in spots)
@@ -271,15 +271,15 @@ namespace TileStories.Tests
             }
 
             // - the band: a group's button under the finger
-            var button = Bar.Items[far].Button;
+            var button = Bar.Drawing.Items[far].Button;
             var onBand = panel.Pick(button.worldBound.center);
             Assert.IsTrue(onBand == button || button.Contains(onBand), "the band: the group's own button takes the finger, not " + onBand?.name);
             // - the disc where it rises past the band's edge: a real tap there is a tap on the chosen group
-            chosen = Bar.ChosenIndex;
-            var discTop = new Vector2(Bar.Disc.worldBound.center.x, (Bar.Disc.worldBound.yMin + band.yMin) * 0.5f);
-            Assert.Less(Bar.Disc.worldBound.yMin, band.yMin - 4f, "precondition: the disc rises past the band's edge");
+            chosen = Bar.Drawing.ChosenIndex;
+            var discTop = new Vector2(Bar.Drawing.Disc.worldBound.center.x, (Bar.Drawing.Disc.worldBound.yMin + band.yMin) * 0.5f);
+            Assert.Less(Bar.Drawing.Disc.worldBound.yMin, band.yMin - 4f, "precondition: the disc rises past the band's edge");
             var onDisc = panel.Pick(discTop);
-            Assert.IsTrue(onDisc == Bar.Disc || Bar.Disc.Contains(onDisc), "the disc above the band takes the finger, not " + onDisc?.name);
+            Assert.IsTrue(onDisc == Bar.Drawing.Disc || Bar.Drawing.Disc.Contains(onDisc), "the disc above the band takes the finger, not " + onDisc?.name);
             string first = Bar.Entries[chosen].FirstTarget;
             yield return CardTestInput.Tap(panel, discTop);
             yield return CardTestInput.UntilSettled(Sheet, 1f);
@@ -300,10 +300,10 @@ namespace TileStories.Tests
             bool renders = TestEvidence.IsOn("NavBar", "RENDERS");
             yield return Open(b => b.position = position);
             yield return Push(b => b.position = position);
-            Assert.AreEqual(0, Bar.ChosenIndex, "precondition: at the top of the card the first group is chosen (" + position + ")");
+            Assert.AreEqual(0, Bar.Drawing.ChosenIndex, "precondition: at the top of the card the first group is chosen (" + position + ")");
             var visited = new List<int> { 0 };
             var checkedAtRest = new HashSet<int>();
-            for (int stroke = 0; stroke < 100 && Bar.ChosenIndex < Bar.Items.Count - 1; stroke++)
+            for (int stroke = 0; stroke < 100 && Bar.Drawing.ChosenIndex < Bar.Drawing.Items.Count - 1; stroke++)
             {
                 // - short strokes, and the chosen group read on every frame of the stroke and of its fling: a short section (one
                 //   block) passed within a stroke was chosen on the way -- a reading only at rest missed it
@@ -311,33 +311,33 @@ namespace TileStories.Tests
                 var drag = CardTestInput.TouchDrag(Scroll.panel, new Vector2(reach.center.x, reach.yMax - 40f), new Vector2(0f, -reach.height * 0.15f));
                 while (drag.MoveNext())
                 {
-                    if (!visited.Contains(Bar.ChosenIndex)) visited.Add(Bar.ChosenIndex);
+                    if (!visited.Contains(Bar.Drawing.ChosenIndex)) visited.Add(Bar.Drawing.ChosenIndex);
                     yield return drag.Current;
                 }
                 var rest = CardTestInput.UntilStill(Sheet);
                 while (rest.MoveNext())
                 {
-                    if (!visited.Contains(Bar.ChosenIndex)) visited.Add(Bar.ChosenIndex);
+                    if (!visited.Contains(Bar.Drawing.ChosenIndex)) visited.Add(Bar.Drawing.ChosenIndex);
                     yield return rest.Current;
                 }
-                if (!visited.Contains(Bar.ChosenIndex)) visited.Add(Bar.ChosenIndex);
+                if (!visited.Contains(Bar.Drawing.ChosenIndex)) visited.Add(Bar.Drawing.ChosenIndex);
                 // - the indicators judged on each group the strokes come to REST on (once each)
-                if (!checkedAtRest.Add(Bar.ChosenIndex)) continue;
+                if (!checkedAtRest.Add(Bar.Drawing.ChosenIndex)) continue;
                 yield return UntilSettled();
-                var button = Bar.Items[Bar.ChosenIndex].Button;
+                var button = Bar.Drawing.Items[Bar.Drawing.ChosenIndex].Button;
                 float centre = button.worldBound.center.x - Bar.Root.worldBound.xMin;
-                string what = $"{position} '{Bar.Items[Bar.ChosenIndex].Label.text}'";
-                Assert.AreEqual(centre, Bar.Centre, 0.5f, what + ": the indicators' centre came to the chosen group");
-                Assert.AreEqual(button.worldBound.center.x, Bar.Disc.worldBound.center.x, 1f, what + ": the disc sits on the chosen group");
+                string what = $"{position} '{Bar.Drawing.Items[Bar.Drawing.ChosenIndex].Label.text}'";
+                Assert.AreEqual(centre, Bar.Drawing.Centre, 0.5f, what + ": the indicators' centre came to the chosen group");
+                Assert.AreEqual(button.worldBound.center.x, Bar.Drawing.Disc.worldBound.center.x, 1f, what + ": the disc sits on the chosen group");
                 var peak = Peak(position == CardOptions.NavBarBottom);
-                float expected = NavBarShapeRule.BumpX(centre, Bar.Root.layout.width, Bar.RaisedDiscRadius);
+                float expected = NavBarShapeRule.BumpX(centre, Bar.Root.layout.width, Bar.Drawing.RaisedDiscRadius);
                 Assert.AreEqual(expected, peak.x, 0.5f, what + ": the bell's peak is drawn under the chosen group, over its disc");
-                if (renders) yield return Save($"follows_{position}_{Bar.ChosenIndex}", "NavBar");
+                if (renders) yield return Save($"follows_{position}_{Bar.Drawing.ChosenIndex}", "NavBar");
             }
             visited.Sort();
-            CollectionAssert.AreEqual(Enumerable.Range(0, Bar.Items.Count).ToList(), visited,
+            CollectionAssert.AreEqual(Enumerable.Range(0, Bar.Drawing.Items.Count).ToList(), visited,
                 $"{position}: real strokes down the card chose every group in turn");
-            Assert.GreaterOrEqual(checkedAtRest.Count, Bar.Items.Count - 1, $"{position}: the indicators judged at rest on almost every group (" + checkedAtRest.Count + ")");
+            Assert.GreaterOrEqual(checkedAtRest.Count, Bar.Drawing.Items.Count - 1, $"{position}: the indicators judged at rest on almost every group (" + checkedAtRest.Count + ")");
         }
 
         // _3.3 P3a / P3b reviews: Raised is ONE fluid fish-eye bell on the render, Bottom and Top, light and dark -- the disc's top IS the
@@ -355,25 +355,25 @@ namespace TileStories.Tests
             ThemeController.SetMode(mode);
             yield return CardTestInput.UntilSettled(Sheet, 0.2f);
             Assert.AreEqual(mode, ThemeController.CurrentMode, "precondition: the card shows " + mode);
-            Assert.IsTrue(Bar.OverHero, "precondition: the bar lies on the hero's picture");
-            Assert.AreEqual(DisplayStyle.Flex, Bar.Disc.resolvedStyle.display, "precondition: the raised disc");
+            Assert.IsTrue(Bar.Drawing.OverHero, "precondition: the bar lies on the hero's picture");
+            Assert.AreEqual(DisplayStyle.Flex, Bar.Drawing.Disc.resolvedStyle.display, "precondition: the raised disc");
             bool bottom = position == CardOptions.NavBarBottom;
-            var box = Bar.Surface.worldBound;
+            var box = Bar.Drawing.Surface.worldBound;
             float rise = bottom ? -1f : 1f;
             var peak = Peak(bottom);
-            var disc = Bar.Disc.worldBound;
+            var disc = Bar.Drawing.Disc.worldBound;
             float cx = box.xMin + peak.x, peakY = box.yMin + peak.y;
             Assert.AreEqual(cx, disc.center.x, 1f, "the bell is centred on the disc");
             Assert.AreEqual(peakY, bottom ? disc.yMin : disc.yMax, 0.5f, "the bell's peak is the disc's " + (bottom ? "top" : "foot") + ": no band of bar beyond it");
             Texture2D shot = null, bare = null;
             yield return ThemePixelSet.GrabStill($"raised_bell_{position}_{mode}", null, r => shot = r);
             // - the same frame without the bar's painted surface and its disc: a pixel neither changed is the hero's, whatever its colour
-            Bar.Surface.style.visibility = Visibility.Hidden;
-            Bar.Disc.style.visibility = Visibility.Hidden;
+            Bar.Drawing.Surface.style.visibility = Visibility.Hidden;
+            Bar.Drawing.Disc.style.visibility = Visibility.Hidden;
             yield return null;
             yield return ThemePixelSet.GrabStill($"raised_bell_bare_{position}_{mode}", null, r => bare = r);
-            Bar.Surface.style.visibility = StyleKeyword.Null;
-            Bar.Disc.style.visibility = StyleKeyword.Null;
+            Bar.Drawing.Surface.style.visibility = StyleKeyword.Null;
+            Bar.Drawing.Disc.style.visibility = StyleKeyword.Null;
             try
             {
                 var origin = RuntimePanelUtils.ScreenToPanel(Bar.Root.panel, Vector2.zero);
@@ -381,7 +381,7 @@ namespace TileStories.Tests
                 Vector2Int Px(float x, float y) => new(Mathf.RoundToInt((x - origin.x) / unit), shot.height - 1 - Mathf.RoundToInt((y - origin.y) / unit));
                 Color At(Texture2D t, float x, float y) { var p = Px(x, y); return t.GetPixel(p.x, p.y); }
                 float Off(Color a, Color b) => ((Vector4)a - (Vector4)b).magnitude;
-                var fill = Bar.PaintedFill;
+                var fill = Bar.Drawing.PaintedFill;
                 // - the bar's fill: the solid default fill, exactly; no bar: the bare frame's pixel, unchanged (the shadow under the foot at Top
                 //   is the bar's too, so "not the fill" also reads as no bar there)
                 void IsBar(float x, float y, string what) =>
@@ -393,7 +393,7 @@ namespace TileStories.Tests
                 NoBar(cx, peakY + rise * 3f, "3 pt beyond the disc's top");
                 // - walking in from 8 pt beyond the disc, the first pixel that is not the hero's: the disc's own outline, no band of bar first
                 //   (one pixel at the centre: the antialiased edge; three at 0.6 R, the brief's)
-                float discR = Bar.RaisedDiscRadius;
+                float discR = Bar.Drawing.RaisedDiscRadius;
                 float FirstDrawn(float x, float expected)
                 {
                     for (float y = expected + rise * 8f, steps = 0; steps < 16f / unit; steps++, y -= rise * unit)
@@ -411,23 +411,23 @@ namespace TileStories.Tests
                 // - down the shoulder on the open side (past the disc: 26 and 38 pt from its centre), the bar's edge where the bell was painted:
                 //   3 pt inside it the fill, 3 pt outside the hero (clear of the hairline's antialiasing); at the disc's side (one radius out) it
                 //   stands a quarter of the disc's radius off the flat edge at least: a shoulder the eye sees, not one hidden under the disc
-                float side = Bar.Centre > box.width * 0.5f ? -1f : 1f;
-                Assert.Greater(Mathf.Abs(EdgeAt(peak.x + side * discR, bottom) - (bottom ? Bar.Room : Bar.BarHeight)), 0.25f * discR, "the shoulder rises visibly beside the disc");
+                float side = Bar.Drawing.Centre > box.width * 0.5f ? -1f : 1f;
+                Assert.Greater(Mathf.Abs(EdgeAt(peak.x + side * discR, bottom) - (bottom ? Bar.Drawing.Room : Bar.Drawing.BarHeight)), 0.25f * discR, "the shoulder rises visibly beside the disc");
                 foreach (float along in new[] { 26f, 38f })
                 {
                     float x = peak.x + side * along, edge = box.yMin + EdgeAt(x, bottom);
-                    Assert.AreNotEqual(bottom ? Bar.Room : Bar.BarHeight, EdgeAt(x, bottom), "precondition: " + along + " pt out the shoulder still rises");
+                    Assert.AreNotEqual(bottom ? Bar.Drawing.Room : Bar.Drawing.BarHeight, EdgeAt(x, bottom), "precondition: " + along + " pt out the shoulder still rises");
                     IsBar(box.xMin + x, edge - rise * 3f, "inside the shoulder at " + along + " pt");
                     NoBar(box.xMin + x, edge + rise * 3f, "outside the shoulder at " + along + " pt");
                 }
                 // - well beside the bell (its foot plus 20): the edge is flat, 3 pt beyond it the hero
-                float flatX = peak.x + side * (Bar.BumpHalf + 20f);
-                Assert.AreEqual(bottom ? Bar.Room : Bar.BarHeight, EdgeAt(flatX, bottom), 0.01f, "precondition: the edge is flat beside the bell");
-                NoBar(box.xMin + flatX, box.yMin + (bottom ? Bar.Room : Bar.BarHeight) + rise * 3f, "beside the bell, over the flat edge");
+                float flatX = peak.x + side * (Bar.Drawing.BumpHalf + 20f);
+                Assert.AreEqual(bottom ? Bar.Drawing.Room : Bar.Drawing.BarHeight, EdgeAt(flatX, bottom), 0.01f, "precondition: the edge is flat beside the bell");
+                NoBar(box.xMin + flatX, box.yMin + (bottom ? Bar.Drawing.Room : Bar.Drawing.BarHeight) + rise * 3f, "beside the bell, over the flat edge");
                 System.IO.File.WriteAllBytes(TestEvidence.PathFor("Premium/P3c", $"raised_bell_{position}_{mode}.png"), shot.EncodeToPNG());
                 // - the bell zoomed x4 for the eye (the developer's sketch is compared on it)
                 int px = Mathf.RoundToInt((cx - origin.x) / unit), py = shot.height - 1 - Mathf.RoundToInt((peakY - origin.y) / unit);
-                int w = Mathf.RoundToInt((Bar.BumpHalf * 2f + 40f) / unit), h = Mathf.RoundToInt(70f / unit);
+                int w = Mathf.RoundToInt((Bar.Drawing.BumpHalf * 2f + 40f) / unit), h = Mathf.RoundToInt(70f / unit);
                 int x0 = Mathf.Clamp(px - w / 2, 0, shot.width - w), y0 = Mathf.Clamp(bottom ? py - h + Mathf.RoundToInt(16f / unit) : py - Mathf.RoundToInt(16f / unit), 0, shot.height - h);
                 var zoom = new Texture2D(w * 4, h * 4, TextureFormat.RGBA32, false);
                 for (int y = 0; y < h * 4; y++)
@@ -482,7 +482,7 @@ namespace TileStories.Tests
                 }
             });
             var sheet = Sheet.Root.worldBound;
-            var chosen = Bar.Items[Bar.ChosenIndex];
+            var chosen = Bar.Drawing.Items[Bar.Drawing.ChosenIndex];
             switch (option)
             {
                 case "position=bottom":
@@ -502,91 +502,91 @@ namespace TileStories.Tests
                     break;
                 case "shape=full_width":
                     Assert.AreEqual(sheet.width, Band.width, OnePixel, "edge to edge");
-                    Assert.IsTrue(Bar.PaintedPath.Any(c => c.Op == NavBarShapeRule.Op.Move && Mathf.Abs(c.P1.x) < 0.01f), "square corners: the path starts at x 0");
-                    Assert.IsFalse(Bar.PaintedShadow, "full width: no shadow");
+                    Assert.IsTrue(Bar.Drawing.PaintedPath.Any(c => c.Op == NavBarShapeRule.Op.Move && Mathf.Abs(c.P1.x) < 0.01f), "square corners: the path starts at x 0");
+                    Assert.IsFalse(Bar.Drawing.PaintedShadow, "full width: no shadow");
                     break;
                 case "fill=solid":
-                    Assert.IsTrue(Bar.PaintedShadow, "the shadow only under Solid");
-                    Assert.AreEqual(1f, Bar.PaintedFill.a, 0.01f, "opaque");
+                    Assert.IsTrue(Bar.Drawing.PaintedShadow, "the shadow only under Solid");
+                    Assert.AreEqual(1f, Bar.Drawing.PaintedFill.a, 0.01f, "opaque");
                     break;
                 case "fill=glass":
-                    Assert.IsFalse(Bar.PaintedShadow, "no shadow under glass (it shows through as a grey haze)");
-                    Assert.Less(Bar.PaintedFill.a, 1f, "see-through");
-                    Assert.IsTrue(Bar.OverImage, "over the hero: white on dark glass");
-                    AreSame(Theme(Bar.Root, "--ts-chrome-glass-hero"), Bar.PaintedFill, "the dark glass over the hero");
+                    Assert.IsFalse(Bar.Drawing.PaintedShadow, "no shadow under glass (it shows through as a grey haze)");
+                    Assert.Less(Bar.Drawing.PaintedFill.a, 1f, "see-through");
+                    Assert.IsTrue(Bar.Drawing.OverImage, "over the hero: white on dark glass");
+                    AreSame(Theme(Bar.Root, "--ts-chrome-glass-hero"), Bar.Drawing.PaintedFill, "the dark glass over the hero");
                     yield return PastTheHero();
-                    AreSame(Theme(Bar.Root, "--ts-navbar-glass"), Bar.PaintedFill, "the bar's glass after it");
+                    AreSame(Theme(Bar.Root, "--ts-navbar-glass"), Bar.Drawing.PaintedFill, "the bar's glass after it");
                     break;
                 case "fill=clear":
-                    Assert.IsFalse(Bar.PaintedShadow);
-                    Assert.AreEqual(0f, Bar.PaintedFill.a, 0.001f, "transparent over the hero");
+                    Assert.IsFalse(Bar.Drawing.PaintedShadow);
+                    Assert.AreEqual(0f, Bar.Drawing.PaintedFill.a, 0.001f, "transparent over the hero");
                     AreSame(Theme(Bar.Root, "--ts-on-scrim"), chosen.Label.resolvedStyle.color, "...its words white on the picture");
                     yield return PastTheHero();
-                    AreSame(Theme(Bar.Root, "--ts-bar"), Bar.PaintedFill, "solid after the hero");
+                    AreSame(Theme(Bar.Root, "--ts-bar"), Bar.Drawing.PaintedFill, "solid after the hero");
                     break;
                 case "indicator=raised":
-                    Assert.Less(Highest, Bar.Room - 1f, "the bump");
-                    Assert.Less(Bar.Disc.worldBound.yMin, Band.yMin, "the disc rides up past the edge");
+                    Assert.Less(Highest, Bar.Drawing.Room - 1f, "the bump");
+                    Assert.Less(Bar.Drawing.Disc.worldBound.yMin, Band.yMin, "the disc rides up past the edge");
                     break;
                 case "indicator=pill":
-                    Assert.AreEqual(Bar.Room, Highest, 0.01f, "a flat edge");
-                    Assert.AreEqual(DisplayStyle.Flex, Bar.Pill.resolvedStyle.display, "the pill");
-                    Assert.AreEqual(chosen.Button.worldBound.center.x, Bar.Pill.worldBound.center.x, 1f, "...behind the chosen group");
-                    Assert.AreEqual(DisplayStyle.None, Bar.Underline.resolvedStyle.display);
+                    Assert.AreEqual(Bar.Drawing.Room, Highest, 0.01f, "a flat edge");
+                    Assert.AreEqual(DisplayStyle.Flex, Bar.Drawing.Pill.resolvedStyle.display, "the pill");
+                    Assert.AreEqual(chosen.Button.worldBound.center.x, Bar.Drawing.Pill.worldBound.center.x, 1f, "...behind the chosen group");
+                    Assert.AreEqual(DisplayStyle.None, Bar.Drawing.Underline.resolvedStyle.display);
                     break;
                 case "indicator=underline":
-                    Assert.AreEqual(Bar.Room, Highest, 0.01f, "a flat edge");
-                    Assert.AreEqual(DisplayStyle.Flex, Bar.Underline.resolvedStyle.display, "the underline");
-                    Assert.AreEqual(chosen.Button.worldBound.center.x, Bar.Underline.worldBound.center.x, 1f, "...under the chosen group");
-                    Assert.Greater(Bar.Underline.worldBound.center.y, chosen.Label.worldBound.yMax - OnePixel, "...below its words");
+                    Assert.AreEqual(Bar.Drawing.Room, Highest, 0.01f, "a flat edge");
+                    Assert.AreEqual(DisplayStyle.Flex, Bar.Drawing.Underline.resolvedStyle.display, "the underline");
+                    Assert.AreEqual(chosen.Button.worldBound.center.x, Bar.Drawing.Underline.worldBound.center.x, 1f, "...under the chosen group");
+                    Assert.Greater(Bar.Drawing.Underline.worldBound.center.y, chosen.Label.worldBound.yMax - OnePixel, "...below its words");
                     break;
                 case "indicator=none":
-                    Assert.AreEqual(Bar.Room, Highest, 0.01f, "a flat edge");
-                    Assert.AreEqual(DisplayStyle.None, Bar.Pill.resolvedStyle.display);
-                    Assert.AreEqual(DisplayStyle.None, Bar.Underline.resolvedStyle.display);
+                    Assert.AreEqual(Bar.Drawing.Room, Highest, 0.01f, "a flat edge");
+                    Assert.AreEqual(DisplayStyle.None, Bar.Drawing.Pill.resolvedStyle.display);
+                    Assert.AreEqual(DisplayStyle.None, Bar.Drawing.Underline.resolvedStyle.display);
                     Assert.AreEqual(FontStyle.Bold, chosen.Label.resolvedStyle.unityFontStyleAndWeight, "still marked by its bolder words");
                     break;
                 case "chosen_icon=plain":
-                    Assert.AreEqual(DisplayStyle.None, Bar.Disc.resolvedStyle.display, "no disc");
+                    Assert.AreEqual(DisplayStyle.None, Bar.Drawing.Disc.resolvedStyle.display, "no disc");
                     Assert.AreEqual(1f, chosen.Icon.resolvedStyle.opacity, 0.01f, "the chosen icon in its place");
                     break;
                 case "chosen_icon=filled":
-                    Assert.AreEqual(DisplayStyle.Flex, Bar.Disc.resolvedStyle.display, "a filled disc");
-                    Assert.AreEqual(chosen.Icon.worldBound.center.y, Bar.Disc.worldBound.center.y, 1f, "...at the icon's own place");
-                    Assert.AreEqual(chosen.Icon.worldBound.center.x, Bar.Disc.worldBound.center.x, 1f);
-                    Assert.Less(Bar.Disc.worldBound.width, Bar.BarHeight, "Filled's smaller disc, inside the bar");
+                    Assert.AreEqual(DisplayStyle.Flex, Bar.Drawing.Disc.resolvedStyle.display, "a filled disc");
+                    Assert.AreEqual(chosen.Icon.worldBound.center.y, Bar.Drawing.Disc.worldBound.center.y, 1f, "...at the icon's own place");
+                    Assert.AreEqual(chosen.Icon.worldBound.center.x, Bar.Drawing.Disc.worldBound.center.x, 1f);
+                    Assert.Less(Bar.Drawing.Disc.worldBound.width, Bar.Drawing.BarHeight, "Filled's smaller disc, inside the bar");
                     break;
                 case "labels=icon_and_text":
-                    Assert.IsTrue(Bar.Items.All(i => i.Label.resolvedStyle.display == DisplayStyle.Flex), "every word");
-                    Assert.IsTrue(Bar.Items.Where(i => i != chosen).All(i => i.Icon.resolvedStyle.display == DisplayStyle.Flex), "every icon");
+                    Assert.IsTrue(Bar.Drawing.Items.All(i => i.Label.resolvedStyle.display == DisplayStyle.Flex), "every word");
+                    Assert.IsTrue(Bar.Drawing.Items.Where(i => i != chosen).All(i => i.Icon.resolvedStyle.display == DisplayStyle.Flex), "every icon");
                     break;
                 case "labels=icon":
-                    Assert.IsTrue(Bar.Items.All(i => i.Label.resolvedStyle.display == DisplayStyle.None), "no words");
-                    Assert.AreEqual(Bar.BarHeight, Band.height, OnePixel, "the shorter bar (no row of words)");
+                    Assert.IsTrue(Bar.Drawing.Items.All(i => i.Label.resolvedStyle.display == DisplayStyle.None), "no words");
+                    Assert.AreEqual(Bar.Drawing.BarHeight, Band.height, OnePixel, "the shorter bar (no row of words)");
                     break;
                 case "labels=text":
-                    Assert.IsTrue(Bar.Items.All(i => i.Icon.resolvedStyle.display == DisplayStyle.None), "no icons");
-                    Assert.IsTrue(Bar.Items.All(i => i.Label.resolvedStyle.display == DisplayStyle.Flex), "every word");
-                    Assert.AreEqual(DisplayStyle.Flex, Bar.Disc.resolvedStyle.display, "Raised still rides its disc");
+                    Assert.IsTrue(Bar.Drawing.Items.All(i => i.Icon.resolvedStyle.display == DisplayStyle.None), "no icons");
+                    Assert.IsTrue(Bar.Drawing.Items.All(i => i.Label.resolvedStyle.display == DisplayStyle.Flex), "every word");
+                    Assert.AreEqual(DisplayStyle.Flex, Bar.Drawing.Disc.resolvedStyle.display, "Raised still rides its disc");
                     break;
                 case "labels=selected_only":
                     Assert.AreEqual(DisplayStyle.Flex, chosen.Label.resolvedStyle.display, "the chosen group's words");
-                    Assert.IsTrue(Bar.Items.Where(i => i != chosen).All(i => i.Label.resolvedStyle.display == DisplayStyle.None), "...only");
+                    Assert.IsTrue(Bar.Drawing.Items.Where(i => i != chosen).All(i => i.Label.resolvedStyle.display == DisplayStyle.None), "...only");
                     break;
                 case "selected_color=accent":
                     AreSame(Theme(Bar.Root, "--ts-accent"), chosen.Label.resolvedStyle.color, "the chosen words in the accent");
                     break;
                 case "selected_color=ink":
                     AreSame(Theme(Bar.Root, "--ts-ink"), chosen.Label.resolvedStyle.color, "the chosen words in the ink");
-                    AreSame(Theme(Bar.Root, "--ts-ink"), Bar.Disc.resolvedStyle.backgroundColor, "...and the disc");
+                    AreSame(Theme(Bar.Root, "--ts-ink"), Bar.Drawing.Disc.resolvedStyle.backgroundColor, "...and the disc");
                     break;
                 case "selected_color=group":
-                    AreSame(Theme(Bar.Root, Bar.Entries[Bar.ChosenIndex].Item.ColorToken), Bar.Disc.resolvedStyle.backgroundColor, "the disc in the group's colour");
+                    AreSame(Theme(Bar.Root, Bar.Entries[Bar.Drawing.ChosenIndex].Item.ColorToken), Bar.Drawing.Disc.resolvedStyle.backgroundColor, "the disc in the group's colour");
                     AreSame(Theme(Bar.Root, "--ts-ink"), chosen.Label.resolvedStyle.color, "...its words stay text colour");
                     break;
                 case "bold=on":
                 case "bold=off":
-                    Assert.AreEqual(value == "on", Bar.Root.ClassListContains("nav-bar--bold"));
+                    Assert.AreEqual(value == "on", Bar.Root.ClassListContains(TsNavBar.BoldClass));
                     // - the heavier stroke is pixels: the chosen icon's ink on the render, bold against plain
                     yield return CompareIconInk(value == "on");
                     break;
@@ -627,11 +627,11 @@ namespace TileStories.Tests
                 return count;
             }
             Texture2D a = null, b = null;
-            var icon = Bar.Items[Bar.ChosenIndex].Icon;
+            var icon = Bar.Drawing.Items[Bar.Drawing.ChosenIndex].Icon;
             try
             {
                 yield return ThemePixelSet.GrabStill("bold_" + boldNow, Sheet.Root, r => a = r);
-                Bar.Root.EnableInClassList("nav-bar--bold", !boldNow);
+                Bar.Root.EnableInClassList(TsNavBar.BoldClass, !boldNow);
                 yield return null;
                 yield return null;
                 yield return ThemePixelSet.GrabStill("bold_" + !boldNow, Sheet.Root, r => b = r);
@@ -644,7 +644,7 @@ namespace TileStories.Tests
             }
             finally
             {
-                Bar.Root.EnableInClassList("nav-bar--bold", boldNow);
+                Bar.Root.EnableInClassList(TsNavBar.BoldClass, boldNow);
                 if (a != null) Object.Destroy(a);
                 if (b != null) Object.Destroy(b);
             }
@@ -655,11 +655,11 @@ namespace TileStories.Tests
         {
             yield return Open(b => b.position = CardOptions.NavBarTop);
             yield return PastTheHero();
-            Assert.AreEqual(Bar.BarHeight + Bar.BumpHeight, Lowest, 0.01f, "the path's lowest point is the bump, its height below the bar's foot");
+            Assert.AreEqual(Bar.Drawing.BarHeight + Bar.Drawing.BumpHeight, Lowest, 0.01f, "the path's lowest point is the bump, its height below the bar's foot");
             Assert.AreEqual(0f, Highest, 0.01f, "...its top edge straight");
-            Assert.AreEqual(Band.yMax + Bar.BumpHeight, Bar.Disc.worldBound.yMax, 1f, "the disc hangs in the bell, its foot the bell's lowest point");
-            Assert.Greater(Bar.Disc.worldBound.yMax, Band.yMax + 4f, "...below the bar's foot");
-            Assert.AreEqual(Bar.Items[Bar.ChosenIndex].Button.worldBound.center.x, Bar.Disc.worldBound.center.x, 1f, "...under the chosen group");
+            Assert.AreEqual(Band.yMax + Bar.Drawing.BumpHeight, Bar.Drawing.Disc.worldBound.yMax, 1f, "the disc hangs in the bell, its foot the bell's lowest point");
+            Assert.Greater(Bar.Drawing.Disc.worldBound.yMax, Band.yMax + 4f, "...below the bar's foot");
+            Assert.AreEqual(Bar.Drawing.Items[Bar.Drawing.ChosenIndex].Button.worldBound.center.x, Bar.Drawing.Disc.worldBound.center.x, 1f, "...under the chosen group");
             yield return Save("raised_top_light_AfterTheHero");
         }
 
@@ -690,14 +690,14 @@ namespace TileStories.Tests
                 {
                     if (!overHero) yield return PastTheHero();
                     else yield return ScrollTo(0f);
-                    if (overHero && !Bar.OverHero)
+                    if (overHero && !Bar.Drawing.OverHero)
                     {
                         // - the Top bar lies on the hero only while the picture reaches past its foot: at the top of the card it does
                         Assert.Fail("precondition: at the top of the card the " + position + " bar lies on the hero (" + fill + ")");
                     }
-                    Assert.AreEqual(overHero, Bar.OverHero, "precondition: the bar is " + (overHero ? "" : "not ") + "over the hero");
+                    Assert.AreEqual(overHero, Bar.Drawing.OverHero, "precondition: the bar is " + (overHero ? "" : "not ") + "over the hero");
                     string place = overHero ? "OverTheHero" : "AfterTheHero";
-                    var labels = Bar.Items.Select(i => i.Label).Where(l => l.resolvedStyle.display == DisplayStyle.Flex).ToList();
+                    var labels = Bar.Drawing.Items.Select(i => i.Label).Where(l => l.resolvedStyle.display == DisplayStyle.Flex).ToList();
                     var colours = labels.ToDictionary(l => l, l => l.resolvedStyle.color);
                     Texture2D drawn = null, under = null;
                     try
@@ -710,7 +710,7 @@ namespace TileStories.Tests
                         {
                             var (ratio, worstPixel, inked) = ThemePixelSet.RingContrast(drawn, under, ThemePixelSet.ScreenRectOf(l, drawn), colours[l]);
                             Assert.Greater(inked, 0, "precondition: the words '" + l.text + "' draw pixels");
-                            string role = l.parent.ClassListContains(NavBarView.ChosenClass) ? "chosen" : "unchosen";
+                            string role = l.parent.ClassListContains(TsNavBar.ChosenClass) ? "chosen" : "unchosen";
                             report.Add($"{position} {fill} {mode} {place} {role} '{l.text}': {ratio:0.00}:1 (worst {(Color32)worstPixel}, words {(Color32)colours[l]})");
                             if (ratio < worst) { worst = ratio; worstWhat = $"'{l.text}' {position} {fill} {mode} {place}"; }
                         }
@@ -744,32 +744,32 @@ namespace TileStories.Tests
                 yield return PastTheHero();
                 bool bottom = position == CardOptions.NavBarBottom;
                 Assert.AreEqual(depth, NavBarRule.RaisedDepth(Bar.Settings), 1e-4f, "precondition: the depth on the card");
-                Assert.AreEqual(DisplayStyle.Flex, Bar.Disc.resolvedStyle.display, "precondition: the raised disc");
-                var disc = Bar.Disc.worldBound;
+                Assert.AreEqual(DisplayStyle.Flex, Bar.Drawing.Disc.resolvedStyle.display, "precondition: the raised disc");
+                var disc = Bar.Drawing.Disc.worldBound;
                 discAtOne ??= disc;
                 Assert.AreEqual(discAtOne.Value.y, disc.y, OnePixel, $"depth {depth}: the disc never moves");
                 Assert.AreEqual(discAtOne.Value.center.x, disc.center.x, OnePixel);
 
-                var box = Bar.Surface.worldBound;
-                float rise = Bar.BumpHeight;
-                Assert.AreEqual(NavBarShapeRule.EdgeRise(depth, Bar.RaisedDiscRadius, CardTestInput.TokenPx("--ts-navbar-cradle-gap")), rise, 1e-3f, "the rule's rise");
+                var box = Bar.Drawing.Surface.worldBound;
+                float rise = Bar.Drawing.BumpHeight;
+                Assert.AreEqual(NavBarShapeRule.EdgeRise(depth, Bar.Drawing.RaisedDiscRadius, CardTestInput.TokenPx("--ts-navbar-cradle-gap")), rise, 1e-3f, "the rule's rise");
                 // - the edge over the disc's centre, in the bar's box (bottom: y down from the room; Top: mirrored), and which way is "out"
-                float edge = bottom ? box.yMin + Bar.Room - rise : box.yMin + Bar.BarHeight + rise;
+                float edge = bottom ? box.yMin + Bar.Drawing.Room - rise : box.yMin + Bar.Drawing.BarHeight + rise;
                 float outward = bottom ? -1f : 1f;
                 Texture2D shot = null, bare = null;
-                Bar.Disc.style.visibility = Visibility.Hidden;
+                Bar.Drawing.Disc.style.visibility = Visibility.Hidden;
                 try
                 {
                     yield return null;
                     yield return ThemePixelSet.GrabStill($"depth_{position}_{depth}", null, r => shot = r);
-                    Bar.Surface.style.visibility = Visibility.Hidden;
+                    Bar.Drawing.Surface.style.visibility = Visibility.Hidden;
                     yield return null;
                     yield return ThemePixelSet.GrabStill($"depth_bare_{position}_{depth}", null, r => bare = r);
                     var origin = RuntimePanelUtils.ScreenToPanel(Bar.Root.panel, Vector2.zero);
                     float unit = ThemePixelSet.PanelUnitsPerPixel(Bar.Root);
                     Color At(Texture2D t, float x, float y) => t.GetPixel(Mathf.RoundToInt((x - origin.x) / unit), shot.height - 1 - Mathf.RoundToInt((y - origin.y) / unit));
                     float Off(Color a, Color b) => ((Vector4)a - (Vector4)b).magnitude;
-                    var fill = Bar.PaintedFill;
+                    var fill = Bar.Drawing.PaintedFill;
                     float cx = disc.center.x;
                     Assert.Less(Off(At(shot, cx, edge - outward * 3f), fill), 0.04f, $"{position} depth {depth}: 3 pt inside the edge, the bar's fill");
                     var outside = At(shot, cx, edge + outward * 3f);
@@ -779,8 +779,8 @@ namespace TileStories.Tests
                 }
                 finally
                 {
-                    Bar.Disc.style.visibility = StyleKeyword.Null;
-                    Bar.Surface.style.visibility = StyleKeyword.Null;
+                    Bar.Drawing.Disc.style.visibility = StyleKeyword.Null;
+                    Bar.Drawing.Surface.style.visibility = StyleKeyword.Null;
                     if (shot != null) Object.Destroy(shot);
                     if (bare != null) Object.Destroy(bare);
                 }
@@ -817,8 +817,8 @@ namespace TileStories.Tests
                 yield return CardTestInput.UntilSettled(Sheet, 0.2f);
                 Assert.AreEqual(mode, ThemeController.CurrentMode, "precondition: the card shows " + mode);
                 if (!overHero) yield return PastTheHero();
-                Assert.AreEqual(overHero, Bar.OverHero, "precondition: the bar is " + (overHero ? "" : "not ") + "over the hero");
-                var idle = Bar.Items.Where(i => i.Index != Bar.ChosenIndex && i.Icon.resolvedStyle.display == DisplayStyle.Flex).ToList();
+                Assert.AreEqual(overHero, Bar.Drawing.OverHero, "precondition: the bar is " + (overHero ? "" : "not ") + "over the hero");
+                var idle = Bar.Drawing.Items.Where(i => i.Index != Bar.Drawing.ChosenIndex && i.Icon.resolvedStyle.display == DisplayStyle.Flex).ToList();
                 Assert.GreaterOrEqual(idle.Count, 3, "precondition: idle icons to read");
                 Texture2D drawn = null, under = null;
                 try
@@ -829,7 +829,7 @@ namespace TileStories.Tests
                     yield return ThemePixelSet.GrabStill($"icons_under_{fill}_{icons}_{mode}_{overHero}", null, r => under = r);
                     foreach (var i in idle)
                     {
-                        string token = NavBarRule.IconToken(icons, Bar.Entries[i.Index].Item.ColorToken);
+                        string token = NavBarLookRule.IconToken(icons, Bar.Entries[i.Index].Item.ColorToken);
                         Color ink = Theme(Bar.Root, token);
                         var (ratio, _, inked) = ThemePixelSet.RingContrast(drawn, under, ThemePixelSet.ScreenRectOf(i.Icon, drawn), ink);
                         Assert.Greater(inked, 0, $"precondition: '{i.Label.text}''s icon draws in {token} ({fill}, {icons}, {mode})");
@@ -855,25 +855,25 @@ namespace TileStories.Tests
                 Assert.IsTrue(Bar.Tap(g), "precondition: group " + g + " takes a tap");
                 yield return CardTestInput.UntilSettled(Sheet, 0.6f);
                 yield return UntilSettled();
-                if (Bar.ChosenIndex != g) continue; // - a short last group whose landing marks the one before: read the groups it marks
+                if (Bar.Drawing.ChosenIndex != g) continue; // - a short last group whose landing marks the one before: read the groups it marks
                 string colour = Bar.Entries[g].Item.ColorToken;
-                AreSame(Theme(Bar.Root, colour), Bar.Disc.resolvedStyle.backgroundColor, $"{mode}: group {g}'s disc in its colour");
-                Color ink = Theme(Bar.Root, NavBarRule.InkOn(colour));
+                AreSame(Theme(Bar.Root, colour), Bar.Drawing.Disc.resolvedStyle.backgroundColor, $"{mode}: group {g}'s disc in its colour");
+                Color ink = Theme(Bar.Root, NavBarLookRule.InkOn(colour));
                 Texture2D drawn = null, under = null;
                 try
                 {
                     yield return ThemePixelSet.GrabStill($"disc_{g}_{mode}", null, r => drawn = r);
-                    Bar.DiscIcon.style.visibility = Visibility.Hidden;
+                    Bar.Drawing.DiscIcon.style.visibility = Visibility.Hidden;
                     yield return null;
                     yield return ThemePixelSet.GrabStill($"disc_under_{g}_{mode}", null, r => under = r);
-                    var (ratio, _, inked) = ThemePixelSet.RingContrast(drawn, under, ThemePixelSet.ScreenRectOf(Bar.DiscIcon, drawn), ink);
+                    var (ratio, _, inked) = ThemePixelSet.RingContrast(drawn, under, ThemePixelSet.ScreenRectOf(Bar.Drawing.DiscIcon, drawn), ink);
                     Assert.Greater(inked, 0, "precondition: group " + g + "'s disc icon draws");
-                    Note($"{mode} group {g} '{Bar.Items[g].Label.text}' disc icon ({NavBarRule.InkOn(colour)} on {colour})", ratio);
+                    Note($"{mode} group {g} '{Bar.Drawing.Items[g].Label.text}' disc icon ({NavBarLookRule.InkOn(colour)} on {colour})", ratio);
                     System.IO.File.WriteAllBytes(TestEvidence.PathFor("Premium/P3c/icons", $"disc_{g}_{mode}.png"), drawn.EncodeToPNG());
                 }
                 finally
                 {
-                    Bar.DiscIcon.style.visibility = StyleKeyword.Null;
+                    Bar.Drawing.DiscIcon.style.visibility = StyleKeyword.Null;
                     if (drawn != null) Object.Destroy(drawn);
                     if (under != null) Object.Destroy(under);
                 }
@@ -895,8 +895,8 @@ namespace TileStories.Tests
                     new() { key = BuiltInFamilies.About, families = new List<string> { BuiltInFamilies.About } },
                 };
             });
-            Assert.AreEqual(2, Bar.Items.Count, "the two groups the wall made");
-            Assert.That(Bar.Items[0].Label.text, Is.EqualTo("Watch").Or.EqualTo("Ver"), "the group's own words");
+            Assert.AreEqual(2, Bar.Drawing.Items.Count, "the two groups the wall made");
+            Assert.That(Bar.Drawing.Items[0].Label.text, Is.EqualTo("Watch").Or.EqualTo("Ver"), "the group's own words");
             string first = Sheet.Nav.Model.Targets.First(t =>
             {
                 Sheet.Nav.TryGetEntry(t, out var e);

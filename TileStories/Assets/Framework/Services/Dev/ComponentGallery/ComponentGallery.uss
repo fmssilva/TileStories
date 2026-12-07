@@ -68,3 +68,5 @@
 .cg-fx-slide { position: absolute; left: 10%; top: 10%; right: 10%; bottom: 10%; background-color: var(--ts-accent); border-top-left-radius: var(--ts-radius-m); border-top-right-radius: var(--ts-radius-m); border-bottom-left-radius: var(--ts-radius-m); border-bottom-right-radius: var(--ts-radius-m); }
 .cg-fx-slide--next { background-color: var(--ts-ink-3); }
 .cg-fx-picture { position: absolute; left: 0; right: 0; top: -50%; bottom: -50%; -unity-background-scale-mode: scale-and-crop; background-color: var(--ts-ink-3); }
+.cg-navbar { margin-bottom: var(--ts-space-4); }
+.cg-field { margin-bottom: var(--ts-space-3); }

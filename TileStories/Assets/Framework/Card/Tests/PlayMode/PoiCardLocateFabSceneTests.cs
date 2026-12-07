@@ -78,7 +78,7 @@ namespace TileStories.Tests
         private static bool Meets(Rect a, Rect b) => a.xMin < b.xMax && b.xMin < a.xMax && a.yMin < b.yMax && b.yMin < a.yMax;
 
         // The bar's highest point as drawn: its band, or the chosen disc's top when that rises past the band
-        private float BarTop => Bar.Disc.resolvedStyle.display == DisplayStyle.Flex ? Mathf.Min(Bar.Row.worldBound.yMin, Bar.Disc.worldBound.yMin) : Bar.Row.worldBound.yMin;
+        private float BarTop => Bar.Drawing.Disc.resolvedStyle.display == DisplayStyle.Flex ? Mathf.Min(Bar.Drawing.Row.worldBound.yMin, Bar.Drawing.Disc.worldBound.yMin) : Bar.Drawing.Row.worldBound.yMin;
 
         // What the visitor sees of the button: its touch target and, while shown, its chip
         private List<Rect> FabRects()
@@ -117,7 +117,7 @@ namespace TileStories.Tests
             Assert.AreEqual(1f, CardLocateSettings.SizeDefault, "precondition: Size's default is the chosen disc itself");
             float icon = CardTestInput.TokenPx("--ts-navbar-disc-raised") * CardLocateSettings.SizeDefault;
             Assert.AreEqual(icon, Fab.Pin.worldBound.height, 0.5f, "the pin: as big as the chosen group's disc (" + icon + ")");
-            Assert.AreEqual(Bar.Disc.worldBound.height, Fab.Pin.worldBound.height, 0.5f, "...the disc as drawn");
+            Assert.AreEqual(Bar.Drawing.Disc.worldBound.height, Fab.Pin.worldBound.height, 0.5f, "...the disc as drawn");
             Assert.AreEqual(icon * LocateFabRule.PinAspect, Fab.Pin.worldBound.width, 0.5f, "...in the study's proportion");
             var fab = Fab.Root.worldBound;
             float touch = LocateFabRule.Touch(icon, false);
@@ -131,19 +131,19 @@ namespace TileStories.Tests
             Assert.Less(Fab.Chip.worldBound.xMax, Fab.Pin.worldBound.xMin, "the chip at the pin's left");
             Assert.AreEqual(Fab.Pin.worldBound.yMin + Fab.Pin.worldBound.height * 23f / 64f, Fab.Chip.worldBound.center.y, 1f, "...level with the pin's disc");
             // - whichever group is chosen: a real tap on each, the disc slid there, never under the button or its chip
-            for (int i = 0; i < Bar.Items.Count; i++)
+            for (int i = 0; i < Bar.Drawing.Items.Count; i++)
             {
-                if (i != Bar.ChosenIndex)
+                if (i != Bar.Drawing.ChosenIndex)
                 {
-                    yield return CardTestInput.TouchDrag(Sheet.Root.panel, Bar.Items[i].Button.worldBound.center, Vector2.zero, frames: 1);
+                    yield return CardTestInput.TouchDrag(Sheet.Root.panel, Bar.Drawing.Items[i].Button.worldBound.center, Vector2.zero, frames: 1);
                     yield return CardTestInput.Settle(0.8f);
-                    for (int f = 0; f < 120 && Bar.Sliding; f++) yield return null;
+                    for (int f = 0; f < 120 && Bar.Drawing.Sliding; f++) yield return null;
                 }
                 foreach (var r in FabRects())
                 {
-                    foreach (var item in Bar.Items)
+                    foreach (var item in Bar.Drawing.Items)
                         Assert.IsFalse(Meets(r, item.Button.worldBound), "group " + i + " chosen: the button meets '" + item.Label.text + "' " + item.Button.worldBound + " / " + r);
-                    Assert.IsFalse(Meets(r, Bar.Disc.worldBound), "group " + i + " chosen: ...or the disc " + Bar.Disc.worldBound);
+                    Assert.IsFalse(Meets(r, Bar.Drawing.Disc.worldBound), "group " + i + " chosen: ...or the disc " + Bar.Drawing.Disc.worldBound);
                 }
             }
             // - the hero's words at rest at this stop (a jump above moved the card and folded the chip: the card opened again fresh), on both
@@ -613,7 +613,7 @@ namespace TileStories.Tests
             Assert.IsTrue(Fab.IsShown, "shown");
             Assert.AreEqual(Sheet.Root.worldBound.yMax - 12f, Fab.Root.worldBound.yMax, OnePixel, "12 over the sheet's foot");
             foreach (var r in FabRects())
-                foreach (var item in Bar.Items) Assert.IsFalse(Meets(r, item.Button.worldBound), "never on the bar's items");
+                foreach (var item in Bar.Drawing.Items) Assert.IsFalse(Meets(r, item.Button.worldBound), "never on the bar's items");
             foreach (var row in new[] { Stack.HeaderView.Text, Stack.HeaderView.Actions })
                 Assert.AreEqual(StyleKeyword.Null, row.style.paddingRight.keyword, row.name + ": no inline room taken from the words for the button");
             if (Fab.LabelShown)
