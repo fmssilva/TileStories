@@ -6,6 +6,9 @@
 /* the words page keeps its top strip here (the pages' dots) */
 .chs.entry-page--words .entry-page__top { display: flex; }
 .chs.entry-page--words .entry-page__body { padding-top: var(--ts-space-3); }
+/* the questions' viewport ends just above the foot (Playful's text-size row was cut off by the usual gap) */
+.chs.entry-page--words .entry-page__foot { margin-top: var(--ts-space-2); }
+.ts-fmt-land .chs.entry-page--words .entry-page__foot { margin-top: 0; }
 .chs .entry-page__mid .unity-scroll-view__content-container { justify-content: flex-start; }
 .entry-page__chs { flex-direction: column; min-width: 0; padding-bottom: var(--ts-space-3); }
 .entry-page__chs-head { flex-direction: column; margin-bottom: var(--ts-space-2); }

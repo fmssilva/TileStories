@@ -143,6 +143,8 @@
 .entry-page__lang .ts-seg__words { color: var(--ts-ink); }
 .entry-page__lang .ts-seg__item--on { background-color: var(--ts-ink); border-width: 0; }
 .entry-page__lang .ts-seg__item--on > .ts-seg__words { color: var(--ts-sheet-open); }
+/* Playful draws the chosen segment as a hand-drawn pill: its face the ink too (cream on cream was unreadable) */
+.ts-style-balloons .entry-page__lang .ts-seg__item--on > .ts-frame { --hand-face: var(--ts-ink); }
 
 .entry-page__body {
     flex-grow: 1; flex-shrink: 1; min-height: 0; flex-direction: column;

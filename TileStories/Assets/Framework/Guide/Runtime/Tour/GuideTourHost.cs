@@ -175,6 +175,16 @@ namespace TileStories.Guide
             return TourPlanRule.Told(place.tour.steps, r => BlockTags(place, r), options);
         }
 
+        // The minutes of the wall's first tour for this visitor (its told lines' seconds, the Lab's tourMinutes); 0 when no place has a tour
+        public int TourMinutes()
+        {
+            var place = TourPlanRule.FirstToured(Config?.pois);
+            if (place == null) return 0;
+            string lang = Lang(), audience = Audience(), name = MascotName(lang, audience);
+            var texts = Told(place).Select(s => TourPlanRule.Says(s, lang, audience, name, BlockWords(place, s)));
+            return TourPlanRule.Minutes(VoiceLineKey.LinesSecs(texts, 1, null));
+        }
+
         // A place's steps at rest (none tagged Never)
         private static List<GuideStep> AtRest(POIData place) =>
             TourPlaceRule.AtRest(place?.tour?.steps, t => t == null || t.len != ShownRule.Never);

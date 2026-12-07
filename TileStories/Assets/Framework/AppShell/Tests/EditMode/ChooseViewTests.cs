@@ -233,6 +233,26 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("go", said, "Guide me, then On my own");
         }
 
+        [Test]
+        public void TheWelcome_GuideMeShowsTheTourMinutes_WhenKnown_AndNoLineWhenNot()
+        {
+            var timed = new HelloView(null, null, null, 6);
+            Fill(timed);
+            StringAssert.Contains("6", timed.GuidedButton.Q<Label>(className: "ts-choice__sub").text, "Guide me's line: the minutes");
+            var untimed = new HelloView(null, null, null);
+            Fill(untimed);
+            Assert.AreEqual("", untimed.GuidedButton.Q<Label>(className: "ts-choice__sub")?.text ?? "", "no tour, no line");
+        }
+
+        [Test]
+        public void TheChooseSegments_TakeTheLooksOwnPick_AndTheLanguageChipIsOnTheirPage()
+        {
+            ToChoose(new AppScreensSettings());
+            var v = AppLaunchHost.MakeChoose("@look");
+            Assert.AreEqual("auto", v.Segmented(OnboardingQuestions.Mode).Selected, "a thumb under Premium, the accent fill under Playful");
+            Assert.IsNotNull(v.Lang, "the language chip on the look page, as on every page");
+        }
+
         [Test, Category("Core")]
         public void TheCameraPaths_AllowedRefusedSettingsOffGo_SkipLandsOnAzusWelcome_AndAnAllowedCameraHasNoPage()
         {

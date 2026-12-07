@@ -166,7 +166,7 @@ namespace TileStories.AppShell
         {
             var words = new List<string>();
             for (int i = 0; i < count; i++) words.Add("");
-            var seg = new TsSegmented(words, 0);
+            var seg = new TsSegmented(words, 0, "auto");
             seg.AddToClassList(Block + "__seg");
             seg.Picked += i =>
             {

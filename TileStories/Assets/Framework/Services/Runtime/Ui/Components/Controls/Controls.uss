@@ -88,9 +88,10 @@
 .ts-seg__item > .ts-icon { display: none; width: var(--ts-icon-size); height: var(--ts-icon-size); margin-right: var(--ts-space-1); }
 .ts-seg__item--on { background-color: var(--ts-surface); border-width: var(--ts-line-width); border-color: var(--ts-control-edge); }
 .ts-seg__item--on > .ts-seg__words { color: var(--ts-ink); }
-.ts-seg--selected-fill .ts-seg__item--on { background-color: var(--ts-accent); border-width: 0; }
-.ts-seg--selected-fill .ts-seg__item--on > .ts-seg__words, .ts-seg--selected-fill .ts-seg__item--on > .ts-icon { color: var(--ts-on-accent); }
-.ts-seg--selected-fill .ts-seg__item--on > .ts-icon { display: flex; }
+.ts-seg--selected-fill .ts-seg__item--on, .ts-style-balloons .ts-seg--selected-auto .ts-seg__item--on { background-color: var(--ts-accent); border-width: 0; }
+.ts-seg--selected-fill .ts-seg__item--on > .ts-seg__words, .ts-seg--selected-fill .ts-seg__item--on > .ts-icon,
+.ts-style-balloons .ts-seg--selected-auto .ts-seg__item--on > .ts-seg__words, .ts-style-balloons .ts-seg--selected-auto .ts-seg__item--on > .ts-icon { color: var(--ts-on-accent); }
+.ts-seg--selected-fill .ts-seg__item--on > .ts-icon, .ts-style-balloons .ts-seg--selected-auto .ts-seg__item--on > .ts-icon { display: flex; }
 /* the list of rows (G22): one row a choice, the chosen one with its check */
 .ts-seg--list { flex-direction: column; padding: 0; background-color: var(--ts-clear); border-width: 0; }
 .ts-seg--list .ts-seg__item { justify-content: flex-start; min-height: var(--ts-touch-target); padding: var(--ts-space-2) var(--ts-space-3); border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; border-bottom-width: var(--ts-line-width); border-color: var(--ts-hair); background-color: var(--ts-clear); }
@@ -112,9 +113,9 @@
     --hand-lip-col: var(--ts-shadow-hard);
 }
 .ts-style-balloons .ts-seg > .ts-ring { display: none; }
-.ts-style-balloons .ts-seg__item--on, .ts-style-balloons .ts-seg--selected-fill .ts-seg__item--on { border-color: var(--ts-clear); background-color: var(--ts-clear); }
+.ts-style-balloons .ts-seg__item--on, .ts-style-balloons .ts-seg--selected-fill .ts-seg__item--on, .ts-style-balloons .ts-seg--selected-auto .ts-seg__item--on { border-color: var(--ts-clear); background-color: var(--ts-clear); }
 .ts-style-balloons .ts-seg__item--on > .ts-frame { display: flex; --hand: "pill"; --hand-face: var(--ts-surface); --hand-lip: "--ts-lip-s"; --hand-lip-col: var(--ts-shadow-hard); --hand-lw: 0.8; }
-.ts-style-balloons .ts-seg--selected-fill .ts-seg__item--on > .ts-frame { --hand-face: var(--ts-accent); }
+.ts-style-balloons .ts-seg--selected-fill .ts-seg__item--on > .ts-frame, .ts-style-balloons .ts-seg--selected-auto .ts-seg__item--on > .ts-frame { --hand-face: var(--ts-accent); }
 .ts-style-balloons .ts-seg.ts--focus .ts-seg__item--on > .ts-frame, .ts-style-balloons .ts-seg__item:focus > .ts-frame { --hand-ring: var(--ts-accent-ring); }
 .ts-style-balloons .ts-seg.ts-seg--list > .ts-frame { --hand-r: "--ts-radius-m"; --hand-face: var(--ts-clear); --hand-lip: "0"; }
 .ts-style-balloons .ts-seg.ts-seg--list .ts-seg__item--on > .ts-frame { --hand: "none"; }

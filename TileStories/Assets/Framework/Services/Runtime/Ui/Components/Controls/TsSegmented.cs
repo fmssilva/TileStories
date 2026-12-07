@@ -6,14 +6,14 @@ namespace TileStories.Services
 {
     // The Segmented control: two to five exclusive segments, the chosen one marked.
     // The Segmented control (the Lab's components/controls.js "segmented"): 2-5 segments in a 40 pt track, the chosen one bold on a
-    // raised thumb (Selected: Raised thumb, Premium's) or on the accent with a check (Accent fill, Playful's own); a group whose words do
+    // raised thumb (Selected: Raised thumb, Premium's), on the accent with a check (Accent fill, Playful's own), or the look's own pick (auto: the thumb, the fill under Playful); a group whose words do
     // not fit is drawn as a list of rows with the check (ts-seg--list, call 25 G22). Plain Buttons, not Unity's ToggleButtonGroup: its
     // own segment borders would outrank the kit's one-class rules. Controls.uss draws it; Playful's track is the input frame.
     [UxmlElement]
     public partial class TsSegmented : VisualElement
     {
         public const string Block = "ts-seg";
-        public static readonly string[] Selections = { "thumb", "fill" };
+        public static readonly string[] Selections = { "thumb", "fill", "auto" };
 
         private readonly List<Button> _items = new();
         private int _chosen;

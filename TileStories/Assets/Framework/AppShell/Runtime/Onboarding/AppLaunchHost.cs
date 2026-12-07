@@ -431,6 +431,7 @@ namespace TileStories.AppShell
                 onPage ? question.Substring(1) : "");
             var r = _state != null ? _state.Pages : null;
             if (r != null) view.SetProgress(r.I, r.Run.Count);
+            SetLanguages(view);
             return view;
         }
 
@@ -597,11 +598,11 @@ namespace TileStories.AppShell
             return view;
         }
 
-        // Azu's welcome as the run shows it now: the pages' dots, the wall's languages, the two ways in (the tour's minutes wait for
-        // Routes, M10: its line is left out), his voice (the wall's guide voice set)
+        // Azu's welcome as the run shows it now: the pages' dots, the wall's languages, the two ways in (Guide me's line the minutes of
+        // the wall's first tour, left out when none), his voice (the wall's guide voice set)
         public static HelloView MakeHello()
         {
-            var view = new HelloView(Picture(), () => PagesEntry(EntryGuided), () => PagesEntry(EntryOwn));
+            var view = new HelloView(Picture(), () => PagesEntry(EntryGuided), () => PagesEntry(EntryOwn), _wall != null ? GuideTourHost.Of(_wall).TourMinutes() : 0);
             var r = _state != null ? _state.Pages : null;
             if (r != null) view.SetProgress(r.I, r.Run.Count);
             SetLanguages(view);
