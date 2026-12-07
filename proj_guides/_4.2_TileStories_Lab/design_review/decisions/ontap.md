@@ -50,6 +50,16 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] OT-55 · Cacho: o último troço do fio principal (hand_pt) desce a direito do nó até à mão; a mão fica sempre sob o nó, seja qual for a rota da linha · rec. · OT1 (maqueta) · on-tap-compose.js tcpRoute/tcpBunchFit
 - [ ] OT-56 · Cacho: lugares por botão `TAP_DECL.bunch.slots` (x, y em partes da largura do balão a partir da mão; d = tamanho, k = semente); saem step_deg/spread_deg no retrato · rec. · OT1 (maqueta) · on-tap-compose.js tcpBunchFit
 - [ ] OT-58 · Os fios do cacho usam a pele da linha (face do painel + aresta fina), curvos da base de cada balão até à mão · rec. · OT1 (maqueta) · on-tap-compose.js tcpTiesDraw
+- [ ] OT-59 · Linha do marcador ao CENTRO do painel/balão, passa atrás dele (toca a margem num ponto sempre bom) e sai do centro do marcador, atrás dele; S suave ao vento, onda 0,5-2 cm; passa atrás do modelo 3D/região; instância do «Balão completo» (AT-23); substitui OT-05 e OT-55 · Dev 07 dez (comentários OT1) · OT2 · world/wall-panel.js wpLineSvg
+- [ ] OT-60 · Fios dos pequenos atam à linha principal ~2 cm abaixo da base do balão principal; cada pequeno roda para a sua linha (mesmo componente); substitui a «mão» de OT-06/OT-58 · Dev 07 dez (comentários OT1) · OT2 · on-tap-compose.js tcpBunchFit
+- [ ] OT-61 · Balão principal = balão normal do mesmo componente (volume + brilho), sem fita · Dev 07 dez (comentários OT1) · OT2 · components/frames.js
+- [ ] OT-62 · Pequenos levam a fita com o nome do botão atada à linha junto à base · Dev 07 dez (comentários OT1) · OT2 · AT-23
+- [ ] OT-63 · Premium: o Guia leva o seu ícone · Dev 07 dez (comentários OT1) · OT2 · on-tap-compose.js tcpBtn
+- [ ] OT-64 · Sub-row: botões compactos com ícone em cima e palavra em baixo, numa só linha (corrige OT-47/OT-57) · Dev 07 dez (comentários OT1) · OT2 · components/nav.css
+- [ ] OT-65 · Balão: Sub-row em arco radial a sair do balão Média (Média à direita), z acima dos outros balões (layout Radial da Sub-row, OT-48, nunca look local) · Dev 07 dez (comentários OT1) · OT2 · components/nav.js options.layout
+- [ ] OT-66 · Fechar a Sub-row: chevron (comparar na linha da Sub-row vs no botão Média; recomendação na página OT2) · Dev 07 dez (comentários OT1) · OT2 · components/nav.js
+- [ ] OT-67 · Sem variação acostada: o On tap abre sempre o painel predeterminado, por cima de tudo (modelos 3D incluídos) · Dev 07 dez (comentários OT1) · OT2 · on-tap.js
+- [ ] OT-68 · «Azu com um painel aberto» sai do On tap (não é do domínio) · Dev 07 dez (comentários OT1) · OT2 · —
 
 ### Sub-row (Linha que abre, componente da tab App 1.2.4, usado por Média)
 - [ ] OT-44 · Um botão de uma linha abre uma 2.ª linha por baixo; o botão fica Selecionado; os outros continuam ativos; nunca abre outra página; componente da tab App, nunca desenho de um domínio · Dev 06 dez ✅ · V2b, V2b2, V7i; DEC:378 · components/nav.js COMPONENTS.subRow
@@ -78,6 +88,9 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] OT-88 · Receita local `TAP_STYLE_RECIPE` + regras `ts-style-*`; balões mate sem material · ❌ substituído por OT-02/OT-24 · DEC:10 · —
 - [ ] OT-89 · Mancha de pincel atrás do nome como peça do On tap (V2b rec. 6) · ❌ substituído por OT-29 · V2b · —
 - [ ] OT-90 · Parte «Facing» (Wall · Phone) e `TAP_DECL.hinge_deg` · ❌ substituído por WP-43 · V9 · —
+- [ ] OT-94 · Rota «À volta do modelo» (OT-37 «À volta», parte de WP-45) · ❌ substituída por OT-59 (passa atrás) · Dev 07 dez · —
+- [ ] OT-95 · Cartão da pesquisa acostado / On tap sem lugar acostado (OT-42, parte de OT-04/OT-32) · ❌ substituído por OT-67 · Dev 07 dez · —
+- [ ] OT-96 · Cacho preso numa mão (OT-06, OT-55, OT-58) · ❌ substituído por OT-60 · Dev 07 dez · —
 
 ### Sub-row (Linha que abre, componente da tab App 1.2.4, usado por Média)
 - [ ] OT-91 · Separador + envolvente à volta da 2.ª linha (V2b2 rec. A) · ❌ Dev escolheu B (06 dez) · V2b2 · —
@@ -87,9 +100,9 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 ## Conflitos / por confirmar
 ### Painel, botões e cacho
 - [ ] OT-C1 · Coração guardado: vermelho (Dev V2 Playful; V2b rec. #D7263D nos dois) vs V2c «decidir no papel Guardar da tab App» (build: tinta do papel) · rec.: vermelho = papel «Saved» da tab App, nos dois estilos (pedido dele, um significado) · V2, V2b, V2c; DEC:196 · —
-- [ ] OT-C2 · Marcador aberto: Dev V2 «o contorno do marcador não se mexe» (V2b: «sem anéis por cima») vs L3b §6 «anel nos dois tons da linha» (build V2c: anel duplo) · rec.: Dev V2 ganha (mais recente): selecionado só pela cor, sem anel extra · V2, L3b · —
-- [ ] OT-C3 · Guia é Principal (acento, OT-12/13) e papel «Guia sol» (OT-22) · rec.: Principal ganha (acento); sol só quando não é o 1.º · V2b2, V7d2 · —
+- [ ] OT-C2 · Marcador aberto: Dev V2 «o contorno do marcador não se mexe» (V2b: «sem anéis por cima») vs L3b §6 «anel nos dois tons da linha» (build V2c: anel duplo) · Dev 07 dez ✅: sem anel/contorno do On tap (o marcador tem o seu contorno de categoria/dano) · V2, L3b · —
+- [ ] OT-C3 · Guia é Principal (acento, OT-12/13) e papel «Guia sol» (OT-22) · Dev 07 dez ✅: o Guia usa o estilo CTA da tab App (AT-22) · V2b2, V7d2 · —
 - [ ] OT-C4 · V2c (On tap + tablet + Mini) à espera do OK dele; V2b substituída pela V2c · por confirmar · DEC:309 · —
 
 ### Sub-row (Linha que abre, componente da tab App 1.2.4, usado por Média)
-- [ ] OT-C5 · Onde recolher (↑): V2b2 «no fim da 2.ª linha (Vidro) / no balão Média (Balões)» vs V2c sem ↑ (a fila desliza) · rec.: tocar de novo no botão aberto recolhe; «Less/Menos» só para o leitor de ecrã · V2b2, V2c · —
+- [ ] OT-C5 · Onde recolher (↑): V2b2 «no fim da 2.ª linha (Vidro) / no balão Média (Balões)» vs V2c sem ↑ (a fila desliza) · Dev 07 dez: chevron, comparar dois lugares → OT-66 · V2b2, V2c · —

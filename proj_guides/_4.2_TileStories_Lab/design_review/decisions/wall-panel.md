@@ -66,6 +66,7 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] WP-56 · Migração: `D.wall.world` (Lab), `WallConfigData.world_classes` (Unity); plano `WC_world_container_plano.md` (9 duplicações, W0-W10, 12 decisões) · Dev 06 dez ✅ (aprovado) · Refresh §10.2; DEC:217 · —
 - [ ] WP-57 · Confirmar que o world container está bem feito no Lab, para todos os componentes do mundo o usarem (Lab e Unity) · Dev 07 dez · DEC:423 · world/wall-panel.js
 - [ ] WP-58 · Ficam fora do contentor (não são painéis): etiquetas de factos do palco e balão preso do Azu; para a ronda do Azu · rec. · V2c §0 · world/world-stage.js, world/balloon-leash.js
+- [ ] WP-59 · Linha: sem anel no marcador e sem rota à volta do modelo; vai ao centro e passa atrás (→ OT-59, AT-23) · Dev 07 dez · world/wall-panel.js wpLineSvg
 
 ## Rejeitado / substituído
 ### Tablet (o cartão na parede)
