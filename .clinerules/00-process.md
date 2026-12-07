@@ -49,6 +49,7 @@ Shared (both roles) unless tagged [A] / [W]. Role procedures: the packets. Rule 
 ## 6. Domain lifecycle (the one home)
 - **Steps:** Lab Stage 0 mockup (phone portrait) → the developer validates the decision page → Lab build to the fidelity table (Refresh §10.2) → Unity (every option, engine) → close-out.
 - **Priority:** quality first, then good order, then efficiency (few tokens). Times in plans are estimates, never targets: never cut quality to meet a time.
+- **Shared component = whole plan first:** before building any shared piece (container, line, balloon, edge guidance…), one plan doc lists every client (existing, planned, plausible) and, for each piece, design · Editor (App tab / wall / client) · code (Lab + Unity) · data; the developer confirms it; only then build. "Is it all planned?" is answered by pointing to that doc, never by "yes".
 - **Order:** the host before its content. A Unity block starts only if what it stands on already exists in Unity; if it doesn't, building that is the block (e.g. world container before On tap / tablet).
 - **Every step:** base inventory (code, Editor rows, data, pages) → decision IDs ticked (earlier decisions read, never re-presented) → duplicates → the four dimensions (design · Editor: what goes to the App tab vs the client rows · code · data) → plan to the Architect → go.
 - **Decision doc:** one per domain, the same file improved and republished each round; v1.

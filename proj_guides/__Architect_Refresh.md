@@ -7,6 +7,7 @@ Ler depois de cada compactação e sempre que o developer pedir. §0-§8 = a man
 3. **Unity:** motor + todas as boas opções no Editor.
 4. **Limpar o domínio, só quando ele diz** («vamos ao próximo»; skill `domain-review`): plano final `domains/<d>/_<d>.md`, `_todo.md`, arquivo; apagar a info dos docs e pastas antigas.
 - **Prioridade:** fazer bem → boa ordem → eficiência (poucos tokens). As horas são estimativas, nunca metas.
+- **Componente partilhado = plano inteiro primeiro:** um doc com todos os clientes e, por peça, design · Editor (tab App / parede / cliente) · código (Lab + Unity) · dados; ele confirma; só depois construir. "Está tudo planeado?" responde-se com esse doc, nunca com "sim".
 - **Ordem:** a base antes do conteúdo; no Unity, um bloco só arranca se aquilo em que assenta já existir lá (ex.: contentor no mundo antes do On tap e do tablet).
 - **Em cada passo:** o que já existe (código, linhas do Editor, dados, páginas) → IDs de decisão marcados (decisões anteriores lidas, nunca reapresentadas) → duplicações → quatro dimensões (design · Editor: o que vai para a tab App e o que fica no cliente · código · dados) → plano para mim → go.
 - **Um doc de decisão por domínio:** o mesmo ficheiro e a mesma página, melhorados e republicados em cada ronda.
