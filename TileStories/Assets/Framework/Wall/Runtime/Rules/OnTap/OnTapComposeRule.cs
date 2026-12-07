@@ -1,4 +1,4 @@
-// On tap's composer: 14 parts, recipes, needs, the plan and its warnings
+// On tap's composer: 12 parts, recipes, needs, the plan and its warnings
 using System.Collections.Generic;
 using System.Linq;
 using TileStories.Data;
@@ -8,7 +8,7 @@ namespace TileStories.Wall
 {
     // On tap's composer (the Lab's src/world/on-tap-compose.js, rounds L2b, L3b-L3e; R3 On tap §0, §6; the developer, 2026-12-01: "the R3
     // defaults, every good option composable", 2026-12-02: "the body never yields"; Editor node 2.7 global.on-tap, its Recipe row and
-    // Compose foldout; Places › a place › its marker look). The float a tap opens is built from 14 independent parts, each picked from its
+    // Compose foldout; Places › a place › its marker look). The float a tap opens is built from 12 independent parts, each picked from its
     // own registry; a Recipe sets every part in one pick; each part may be overridden as a design cell of its own ("recipe" = the recipe's).
     //   - Resolve(recipe, over, env): the parts in Order, Body first, each the override, else the recipe's (an unknown key: named, the
     //     recipe's taken). A part the body does not draw keeps the recipe's and is unused; a part none of whose options works is unused. A
@@ -25,12 +25,15 @@ namespace TileStories.Wall
     {
         // The part keys, in the order they resolve (TAP_PART_ORDER)
         public const string Body = "body", Layers = "layers", Tint = "tint", Picture = "picture", Place = "place", Look = "look", Line = "line",
-            Route = "route", Marker = "marker", Sub = "sub", Lift = "lift", Facing = "facing", Entrance = "entrance", Idle = "idle";
+            Marker = "marker", Sub = "sub", Lift = "lift", Entrance = "entrance", Idle = "idle";
+        // The plan's facing (no part, round V7f2): the Wall panel class's turn decides (Resolve): "phone" when it always faces the phone
+        // (Face, or a cap of 90 deg or more), else "wall" (it lies on the wall and turns up to its cap: WallPanelTurnRule)
+        public const string Facing = "facing";
 
         // A compose cell's value for "the recipe's" (an empty or unknown cell shows it too)
         public const string FromRecipe = "recipe";
 
-        public static readonly IReadOnlyList<string> Order = new[] { Body, Layers, Tint, Picture, Place, Look, Line, Route, Marker, Sub, Lift, Facing, Entrance, Idle };
+        public static readonly IReadOnlyList<string> Order = new[] { Body, Layers, Tint, Picture, Place, Look, Line, Marker, Sub, Lift, Entrance, Idle };
 
         // What a panel body draws: every part but itself (TAP_ALL_USES)
         public static readonly IReadOnlyList<string> AllUses = Order.Where(k => k != Body).ToArray();
@@ -49,7 +52,7 @@ namespace TileStories.Wall
                     TapNeed.PartIn(Body, "only a Balloon, Bubble or Card takes a colour", "balloon", "bubble", "card"),
                     TapNeed.EnvEq("roles", true, "the look draws every role alike (Button colours: Accent)")))).ToArray();
 
-        // The 14 registries (TAP_PARTS): 63 options
+        // The 12 registries (TAP_PARTS)
         public static readonly IReadOnlyList<TapPart> Parts = new[]
         {
             new TapPart(Body, "Body", "What holds the words and the buttons. The first row: every other part follows it, never the other way round.",
@@ -99,31 +102,21 @@ namespace TileStories.Wall
                 new TapPartDef("post", "Post (wood)", "LineRenderer 11 pt wide, the wood ramp", "light"),
                 new TapPartDef("pencil", "Pencil", "LineRenderer with a tiled dash texture", "light"),
                 new TapPartDef("none", "None", "no line", "none", TapNeed.PartNot(Place, "the buttons on strings tie onto the line", "strings"))),
-            new TapPart(Route, "Line route", "How the line passes a model standing on the place.",
-                new TapPartDef("around", "Around the model", "OnTapRouteRule: an elbow (16 pt) or an S-curve on the free side", "light",
-                    TapNeed.PartNot(Line, "no line to route", "none"), TapNeed.PartNot(Line, "a rod or a post runs straight", "rod", "post")),
-                new TapPartDef("direct", "Direct (x-ray)", "the line's ZTest LEqual pass hidden by the model, a ZTest Greater pass of dashes", "light",
-                    TapNeed.PartNot(Line, "no line to route", "none"))),
             new TapPart(Marker, "Marker with a model or region", "The place's marker while On tap is open, when the place has a model or a region (the model or region itself is then the tap target). Shown, it takes its selected state.",
                 new TapPartDef("show", "Show", "the marker in its selected state", "light"),
                 new TapPartDef("dot", "Small dot", "a 14 pt dot inside the line's 24 pt ring", "none"),
                 new TapPartDef("hide", "Hide", "only the line's ring while On tap is open", "none", TapNeed.PartNot(Place, "the arc stands round the marker", "arc"))),
-            new TapPart(Sub, "Sub-buttons open", "How Media opens its kinds (Then & now, Gallery, 3D, 360).",
-                new TapPartDef("inline", "Inline swap", "the body's line and row become a 2 x 2 grid and Back, in place", "light",
-                    HasBody, TapNeed.PartNot(Body, "a balloon holds only its words (no grid in it)", "balloon")),
-                new TapPartDef("arcfan", "Arc fan", "four small cards fanned out of Media", "light", HasBody),
+            new TapPart(Sub, "Sub-buttons open", "How Media opens its kinds (Then & now, Gallery, 3D, 360): the App tab's Sub-row (V2b2 B), or round the marker with the Arc.",
+                new TapPartDef("radial", "Radial (App tab Sub-row)", "SubRowView, layout Radial: the open button's kinds on an arc beside it", "light"),
+                new TapPartDef("subrow", "Sub-row (App tab)", "SubRowView (App › 1.2.4): the row's open button raised with its short line, the second row under the row on its long line", "light"),
                 new TapPartDef("ringturn", "Ring turn", "the kinds take the arc's slots, the close on the marker", "light",
-                    TapNeed.PartIn(Place, "needs the buttons round the marker (Arc)", "arc")),
-                new TapPartDef("floatup", "Float up", "four small balloons rise over the body; with the buttons on strings they bloom round the Media balloon on an arc over free wall (OnTapBunchRule)", "light", HasBody)),
+                    TapNeed.PartIn(Place, "needs the buttons round the marker (Arc)", "arc"))),
             new TapPart(Lift, "Lift", "How far the panel stands off the wall: flat on it; lifted in front (TAP_DECL.lift_cm, capped); or layered, each piece its own plane at its own depth (the picture behind, the words, the buttons in front), so they part as the phone moves (real parallax: the camera's own projection).",
                 new TapPartDef("flat", "Flat on the wall", "the panel's plane at z 0", "none"),
                 new TapPartDef("lifted", "Lifted in front", "the panel's World Space UIDocument at z = TAP_DECL.lift_cm (capped), a ContactShadow quad at z 0, the line's end at the panel's z", "light"),
                 new TapPartDef("layered", "Layered pieces", "each piece its own World Space UIDocument at its depth (TAP_DECL.layer_k of the lift), the AR camera's parallax; the line a world-space LineRenderer to the piece it meets", "medium",
                     TapNeed.AnyOf("needs pieces apart: Fan-out or Constellation, buttons beside or on strings, or a picture piece",
                         TapNeed.PartNot(Layers, null, "single"), TapNeed.PartIn(Place, null, "beside", "strings"), TapNeed.PartIn(Picture, null, "piece")))),
-            new TapPart(Facing, "Facing", "Wall: the panel lies on the wall beside the place and stays there as the phone moves; past 30 deg it hinges on its near edge toward the phone. Phone: it always faces the screen.",
-                new TapPartDef("wall", "Wall (sticky, hinge past 30 deg)", "OnTapFacingRule: on the wall's plane; past the hinge angle it turns on its near edge", "light"),
-                new TapPartDef("phone", "Phone", "the panel's transform turned to the camera", "light")),
             new TapPart(Entrance, "Entrance", "How the panel arrives, after the line draws (Reduce Motion: a fade).",
                 new TapPartDef("grow", "Grow from the line's end", "UiMotion Grow at the joint's pivot", "light"),
                 new TapPartDef("inflate", "Inflate", "scale 0.08 to 1 with an overshoot, from its knot", "light"),
@@ -138,28 +131,28 @@ namespace TileStories.Wall
         };
 
         private static TapRecipe R(string key, string name, string focus, string layers, string body, string picture, string place, string look, string line,
-            string route, string tint, string marker, string sub, string lift, string facing, string entrance, string idle) =>
+            string tint, string marker, string sub, string lift, string entrance, string idle) =>
             new TapRecipe(key, name, new Dictionary<string, string>
             {
-                [Body] = body, [Layers] = layers, [Tint] = tint, [Picture] = picture, [Place] = place, [Look] = look, [Line] = line, [Route] = route,
-                [Marker] = marker, [Sub] = sub, [Lift] = lift, [Facing] = facing, [Entrance] = entrance, [Idle] = idle,
+                [Body] = body, [Layers] = layers, [Tint] = tint, [Picture] = picture, [Place] = place, [Look] = look, [Line] = line,
+                [Marker] = marker, [Sub] = sub, [Lift] = lift, [Entrance] = entrance, [Idle] = idle,
             }, focus);
 
         // The 12 recipes (TAP_RECIPES), each a full set of parts and its focus; the first is the recipe an unknown key takes
         public static readonly IReadOnlyList<TapRecipe> Recipes = new[]
         {
-            R("plaque", "Plaque", "spotlight", "single", "plaque", "arch", "inbody", "pill", "straight", "around", "look", "show", "inline", "flat", "wall", "grow", "none"),
-            R("balloon", "Balloon bunch", "none", "single", "balloon", "piece", "strings", "minis", "string", "around", "look", "show", "floatup", "flat", "wall", "inflate", "bob"),
-            R("bubble", "Bubble", "ring", "single", "bubble", "none", "inbody", "roles", "string", "around", "look", "show", "inline", "flat", "wall", "pop", "none"),
-            R("fan", "Fan-out (Floating panels)", "pulse", "fan", "card", "bleed", "inbody", "pill", "string", "around", "look", "show", "inline", "layered", "wall", "fly", "none"),
-            R("ring", "Panel + ring (Radial)", "ring", "single", "card", "round", "arc", "roles", "straight", "around", "look", "show", "ringturn", "flat", "wall", "pop", "none"),
-            R("constellation", "Constellation", "pulse", "constellation", "card", "strip", "inbody", "chips", "straight", "around", "look", "show", "inline", "flat", "wall", "fly", "none"),
-            R("signpost", "Signpost", "none", "single", "signpost", "none", "inbody", "roles", "post", "direct", "look", "show", "inline", "flat", "wall", "swing", "sway"),
-            R("note", "Pinned note", "none", "single", "note", "none", "inbody", "roles", "pencil", "around", "look", "show", "inline", "flat", "wall", "slap", "none"),
-            R("lectern", "Lectern", "none", "single", "lectern", "strip", "inbody", "pill", "rod", "direct", "look", "show", "inline", "flat", "wall", "grow", "none"),
-            R("minimal", "Minimal", "ring", "single", "card", "none", "inbody", "chips", "straight", "around", "look", "show", "inline", "flat", "wall", "pop", "none"),
-            R("sheet", "Sheet with tiles", "ring", "single", "sheet", "strip", "inbody", "roles", "none", "direct", "look", "show", "inline", "flat", "phone", "pop", "none"),
-            R("cardonly", "Card only", "ring", "single", "cardonly", "none", "inbody", "pill", "none", "direct", "look", "show", "inline", "flat", "phone", "pop", "none"),
+            R("plaque", "Plaque", "spotlight", "single", "plaque", "arch", "inbody", "pill", "straight", "look", "show", "subrow", "flat", "grow", "none"),
+            R("balloon", "Balloon bunch", "none", "single", "balloon", "piece", "strings", "minis", "string", "look", "show", "subrow", "flat", "inflate", "bob"),
+            R("bubble", "Bubble", "ring", "single", "bubble", "none", "inbody", "roles", "string", "look", "show", "subrow", "flat", "pop", "none"),
+            R("fan", "Fan-out (Floating panels)", "pulse", "fan", "card", "bleed", "inbody", "pill", "string", "look", "show", "subrow", "layered", "fly", "none"),
+            R("ring", "Panel + ring (Radial)", "ring", "single", "card", "round", "arc", "roles", "straight", "look", "show", "ringturn", "flat", "pop", "none"),
+            R("constellation", "Constellation", "pulse", "constellation", "card", "strip", "inbody", "chips", "straight", "look", "show", "subrow", "flat", "fly", "none"),
+            R("signpost", "Signpost", "none", "single", "signpost", "none", "inbody", "roles", "post", "look", "show", "subrow", "flat", "swing", "sway"),
+            R("note", "Pinned note", "none", "single", "note", "none", "inbody", "roles", "pencil", "look", "show", "subrow", "flat", "slap", "none"),
+            R("lectern", "Lectern", "none", "single", "lectern", "strip", "inbody", "pill", "rod", "look", "show", "subrow", "flat", "grow", "none"),
+            R("minimal", "Minimal", "ring", "single", "card", "none", "inbody", "chips", "straight", "look", "show", "subrow", "flat", "pop", "none"),
+            R("sheet", "Sheet with tiles", "ring", "single", "sheet", "strip", "inbody", "roles", "none", "look", "show", "subrow", "flat", "pop", "none"),
+            R("cardonly", "Card only", "ring", "single", "cardonly", "none", "inbody", "pill", "none", "look", "show", "subrow", "flat", "pop", "none"),
         };
 
         // The app's registries
@@ -243,7 +236,8 @@ namespace TileStories.Wall
 
         // The plan (tapComposeResolve): recipe a key (unknown: the registry's first, as the Lab; the Editor names an unknown cell through
         // ThemeCellRule.Problems), over {part: key} (absent or "recipe" = the recipe's), env the phone now
-        public static TapPlan Resolve(string recipe, IReadOnlyDictionary<string, string> over, TapEnv env, TapComposeRegistry registry = null)
+        public static TapPlan Resolve(string recipe, IReadOnlyDictionary<string, string> over, TapEnv env, TapComposeRegistry registry = null,
+            WorldClassEntry turnClass = null)
         {
             registry = registry ?? Registry;
             var r = registry.Recipe(recipe) ?? registry.Recipes[0];
@@ -283,8 +277,14 @@ namespace TileStories.Wall
                 plan[part.Key] = got;
                 warns.Add(new TapComposeWarning(part.Key, want, got, part.Def(want).Name + " (" + f.Why + "): using " + part.Def(got).Name));
             }
+            plan[Facing] = FacingOf(turnClass ?? WorldClasses.Of(WorldClasses.Panel));
             return new TapPlan(r.Key, plan, warns, unused);
         }
+
+        // The panel's facing from its class's turn (the Lab's tapComposeResolve, round V7f2): it faces the phone when it always does
+        // (Face) or its cap is 90 deg or more; else it lies on the wall and turns up to its cap
+        public static string FacingOf(WorldClassEntry cls) =>
+            cls != null && (cls.TurnMode == WorldTurnMode.Face || (cls.TurnCap ?? 0) >= 90) ? "phone" : "wall";
 
         // Why an option cannot be picked on a plan (tapOptionWhy): its first failed need's words, the needs that yield ignored; "" when it can
         public static string OptionWhy(string part, string key, IReadOnlyDictionary<string, string> plan, TapEnv env, TapComposeRegistry registry = null) =>
@@ -378,18 +378,14 @@ namespace TileStories.Wall
     // The code declarations the Editor shows as passive rows on 2.7 (TAP_DECL, R3 §2-§3, rounds L3b-L3e): pt on the phone at the default zoom
     public static class OnTapDecl
     {
-        public const double HingeDeg = 30;
         public const double HaloPt = 2;
         public const double RingPt = 24;
-        public const double RingShowPt = 54;
-        public const double RingDotPt = 6;
-        public const double JointPt = 9;
-        public const double XrayDashPt = 5;
-        public const double XrayAlpha = 0.75;
-        public const double ElbowPt = 16;
         public const double IdleMaxPt = 4;
         public const double IdleMaxDeg = 3;
         public const double IdleHoldS = 1;
+
+        // A balloon's words end above this share of its height (its foot narrows), round V2
+        public const double BalloonBand = 0.79;
 
         // The Lift part: lifted this far (cm on the real wall), capped
         public const double LiftCm = 10;

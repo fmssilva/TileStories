@@ -67,24 +67,6 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void TheClamp_AsTheLab_FromTheFrontAndTurned_BehindThePhoneLeavesTheWall()
-        {
-            var band = new TileStories.Services.ScreenBand(8, 60, 382, 780, 64, null);
-            SpotBox? Seen(SpotBox b) => new SpotBox(1.1 * b.X + 5, 0.9 * b.Y - 3, 1.1 * b.W, 0.9 * b.H);
-            SpotPoint Project(SpotPoint p) => new SpotPoint(1.1 * p.X + 5, 0.9 * p.Y - 3);
-            SpotPoint Unproject(SpotPoint p) => new SpotPoint((p.X - 5) / 1.1, (p.Y + 3) / 0.9);
-            foreach (var c in LabComposeExpected.Clamps)
-            {
-                var b = new SpotBox(c[2], c[3], c[4], c[5]);
-                var r = c[1] == 1 ? WallPanelKeepRule.Clamp(b, band, false, x => null, Project, Unproject) : WallPanelKeepRule.Clamp(b, band, c[0] == 1, Seen, Project, Unproject);
-                string what = string.Join(" ", c.Take(6));
-                Assert.AreEqual(c[6], r.Box.X, 1e-5, what);
-                Assert.AreEqual(c[7], r.Box.Y, 1e-5, what);
-                Assert.AreEqual((c[10] == 1, c[11] == 1), (r.Wall, r.Moved), what + ": on the wall, moved");
-            }
-        }
-
-        [Test]
         public void TheKeptSpot_FollowsTheAnchor_TakesANearSolvedSpot_AndEasesOut()
         {
             var o = WallPanelKeepRule.KeptOffset(new SpotPoint(40, -120), new SpotPoint(0, 0), new SpotPoint(0, 60));

@@ -253,20 +253,4 @@ namespace TileStories.Wall
             Tier = tier;
         }
     }
-
-    // A flat-frame box kept inside the screen's band (tapClampFlat): the box, whether it still lies on the wall's plane (false: a corner
-    // behind the phone, the panel then faces the phone) and whether it moved
-    public readonly struct PanelClamp
-    {
-        public readonly SpotBox Box;
-        public readonly bool Wall;
-        public readonly bool Moved;
-
-        public PanelClamp(SpotBox box, bool wall, bool moved)
-        {
-            Box = box;
-            Wall = wall;
-            Moved = moved;
-        }
-    }
 }

@@ -4,9 +4,9 @@ using TileStories.Services;
 namespace TileStories.Wall
 {
     // The wall panel's kept spot: solved once, then held as an offset from its anchor and slid back into the band as the phone moves.
-    // The wall panel's kept spot (the Lab's on-tap.js tapSpotKeep, tapClampFlat, wall-panel.js wpFit / wpClampBand, round L3b; WP-47 one
+    // The wall panel's kept spot (the Lab's on-tap.js tapSpotKeep, wall-panel.js wpFit / wpClampBand, round L3b; WP-47 one
     // fit to the band): solved once per size and zoom (WorldSpotRule), then kept as an offset from the anchor as the phone turns or pans;
-    // the pose pushing it out of the band slides it back in (Clamp), and a free spot on its own side within KeepNearPx of the clamped one
+    // the pose pushing it out of the band slides it back in (Fit), and a free spot on its own side within KeepNearPx of the clamped one
     // is taken instead (no jump); the move eases over the motion's slow duration. Every wall panel (On tap, the card on the wall) keeps
     // its spot this way.
     public static class WallPanelKeepRule
@@ -28,41 +28,6 @@ namespace TileStories.Wall
             else if (sb.Y < band.Y0) dy = band.Y0 - sb.Y;
             else if (sb.Y + sb.H > band.Y1) dy = band.Y1 - sb.Y - sb.H;
             return (dx, dy);
-        }
-
-        // A flat-frame box kept inside the band as the phone holds it (tapClampFlat). From the front (flat) the band itself; turned, its
-        // seen box (seen: its corners through the pose; null when a corner is behind the phone) is moved into the band and the move taken
-        // back onto the wall's plane (project / unproject the flat frame's point), up to 6 times. Wall false: the pose leaves no room on the
-        // wall's plane, the panel then faces the phone
-        public static PanelClamp Clamp(SpotBox b, ScreenBand band, bool flat, Func<SpotBox, SpotBox?> seen = null, Func<SpotPoint, SpotPoint> project = null,
-            Func<SpotPoint, SpotPoint> unproject = null)
-        {
-            if (flat || seen == null || project == null || unproject == null)
-            {
-                double x = Math.Max(band.X0, Math.Min(band.X1 - b.W, b.X)), y = Math.Max(band.Y0, Math.Min(band.Y1 - b.H, b.Y));
-                return new PanelClamp(new SpotBox(x, y, b.W, b.H), true, Math.Abs(x - b.X) + Math.Abs(y - b.Y) > 0.5);
-            }
-            var cur = b;
-            bool moved = false;
-            for (int it = 0; it < 6; it++)
-            {
-                var sb = seen(cur);
-                if (sb == null) return new PanelClamp(cur, false, true);
-                var mv = Fit(sb.Value, band);
-                if (Math.Abs(mv.dx) < 0.5 && Math.Abs(mv.dy) < 0.5) return new PanelClamp(cur, true, moved);
-                var c = project(new SpotPoint(cur.X + cur.W / 2, cur.Y + cur.H / 2));
-                var u = unproject(new SpotPoint(c.X + mv.dx, c.Y + mv.dy));
-                moved = true;
-                cur = new SpotBox(u.X - cur.W / 2, u.Y - cur.H / 2, cur.W, cur.H);
-            }
-            var last = seen(cur);
-            bool wall = false;
-            if (last != null)
-            {
-                var f = Fit(last.Value, band);
-                wall = Math.Abs(f.dx) < 2 && Math.Abs(f.dy) < 2;
-            }
-            return new PanelClamp(cur, wall, true);
         }
 
         // Facing the phone: the panel's middle where the wall's spot is seen, kept inside the band; its line from the anchor on the screen

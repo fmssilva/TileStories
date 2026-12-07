@@ -24,13 +24,13 @@ namespace TileStories.Editor.Tests
         private static string PlanStr(TapPlan p) => string.Join(",", OnTapComposeRule.Order.Select(k => p[k]));
 
         [Test]
-        public void TheRegistriesAndRecipes_AreTheLabs_14Parts63Options12Recipes()
+        public void TheRegistriesAndRecipes_AreTheLabs_12Parts58Options12Recipes()
         {
             CollectionAssert.AreEqual(LabComposeExpected.Order, OnTapComposeRule.Order);
             Assert.AreEqual(OnTapComposeRule.Body, OnTapComposeRule.Order[0], "Body resolves first: nothing before it can move it");
             CollectionAssert.AreEqual(OnTapComposeRule.Order, OnTapComposeRule.Parts.Select(p => p.Key), "the registries in the order they resolve");
-            Assert.AreEqual(14, OnTapComposeRule.Parts.Count);
-            Assert.AreEqual(63, OnTapComposeRule.Parts.Sum(p => p.Options.Count));
+            Assert.AreEqual(12, OnTapComposeRule.Parts.Count);
+            Assert.AreEqual(58, OnTapComposeRule.Parts.Sum(p => p.Options.Count));
             var order = OnTapComposeRule.Order.ToList();
             foreach (var lp in LabComposeExpected.Parts())
             {
@@ -57,9 +57,8 @@ namespace TileStories.Editor.Tests
 
             var num = new Dictionary<string, double>
             {
-                ["hinge_deg"] = OnTapDecl.HingeDeg, ["halo_pt"] = OnTapDecl.HaloPt, ["ring_pt"] = OnTapDecl.RingPt, ["ring_show_pt"] = OnTapDecl.RingShowPt,
-                ["ring_dot_pt"] = OnTapDecl.RingDotPt, ["joint_pt"] = OnTapDecl.JointPt, ["xray_dash_pt"] = OnTapDecl.XrayDashPt, ["xray_alpha"] = OnTapDecl.XrayAlpha,
-                ["elbow_pt"] = OnTapDecl.ElbowPt, ["idle_max_pt"] = OnTapDecl.IdleMaxPt, ["idle_max_deg"] = OnTapDecl.IdleMaxDeg, ["idle_hold_s"] = OnTapDecl.IdleHoldS,
+                ["halo_pt"] = OnTapDecl.HaloPt, ["ring_pt"] = OnTapDecl.RingPt, ["balloon_band"] = OnTapDecl.BalloonBand,
+                ["idle_max_pt"] = OnTapDecl.IdleMaxPt, ["idle_max_deg"] = OnTapDecl.IdleMaxDeg, ["idle_hold_s"] = OnTapDecl.IdleHoldS,
                 ["lift_cm"] = OnTapDecl.LiftCm, ["lift_max_cm"] = OnTapDecl.LiftMaxCm, ["land_pt"] = OnTapDecl.LandPt,
                 ["layer_k.pic"] = OnTapDecl.LayerK.Pic, ["layer_k.words"] = OnTapDecl.LayerK.Words, ["layer_k.btns"] = OnTapDecl.LayerK.Btns,
                 ["scrim.min"] = OnTapDecl.Scrim.Min, ["scrim.max"] = OnTapDecl.Scrim.Max, ["scrim.step"] = OnTapDecl.Scrim.Step, ["scrim.target"] = OnTapDecl.Scrim.Target,
@@ -154,7 +153,7 @@ namespace TileStories.Editor.Tests
                 }
             }
             Assert.IsEmpty(bad, "every plan keeps its body, meets every declared need of a used part and names every change");
-            Assert.AreEqual(12 * 2 * 2 * 10 * 3 * 6 * 4 * 7 * 4 * 3, count);
+            Assert.AreEqual(12 * 2 * 2 * 10 * 3 * 6 * 4 * 7 * 3 * 3, count);
             Assert.AreEqual(LabComposeExpected.ComboCount, count);
             CollectionAssert.AreEquivalent(LabComposeExpected.ComboUnused, unusedCount, "the parts left unused");
             CollectionAssert.AreEquivalent(LabComposeExpected.ComboWarnings, warnCount, "test15n's COMPOSE line: the warnings hit");
@@ -185,7 +184,7 @@ namespace TileStories.Editor.Tests
                 Assert.IsFalse(p.Warnings.Any(w => w.Part == OnTapComposeRule.Body), "the body is never named as changed");
                 n++;
             }
-            Assert.AreEqual(12 * 10 * 53 * 2, n);
+            Assert.AreEqual(12 * 10 * 48 * 2, n);
         }
 
         [Test]
@@ -198,7 +197,7 @@ namespace TileStories.Editor.Tests
                 Assert.AreEqual(r.Key, tablet.Recipe);
                 CollectionAssert.AreEqual(OnTapComposeRule.Order.Select(k => r.Parts[k]), OnTapComposeRule.Order.Select(k => tablet[k]), r.Key);
                 Assert.IsEmpty(tablet.Warnings, r.Key);
-                Assert.AreEqual(r.Key == "sheet" || r.Key == "cardonly" ? 13 : 0, tablet.Unused.Count, r.Key + ": Sheet and Card only draw no part of the float");
+                Assert.AreEqual(r.Key == "sheet" || r.Key == "cardonly" ? 11 : 0, tablet.Unused.Count, r.Key + ": Sheet and Card only draw no part of the float");
                 var phone = OnTapComposeRule.Resolve(r.Key, new Dictionary<string, string>(), new TapEnv(390, roles));
                 Assert.AreEqual(r.Key == "constellation" ? 1 : 0, phone.Warnings.Count, r.Key);
             }
@@ -247,7 +246,7 @@ namespace TileStories.Editor.Tests
                 var p = OnTapComposeRule.Resolve(s[0], Over(s[1]), env);
                 var got = string.Join(";", OnTapComposeRule.Parts.SelectMany(part => part.Options.Select(o => part.Key + "." + o.Key + "=" + OnTapComposeRule.OptionWhy(part.Key, o.Key, p.Parts, env))));
                 Assert.AreEqual(s[4], got, s[0] + " " + s[1] + " " + s[2] + " " + s[3]);
-                n += 63;
+                n += 58;
             }
             Assert.GreaterOrEqual(n, 12 * 30, "every option on seven plans");
             var phone = OnTapComposeRule.Resolve("plaque", null, new TapEnv(390, true));
@@ -274,7 +273,7 @@ namespace TileStories.Editor.Tests
             }
             Assert.GreaterOrEqual(LabComposeExpected.Cascades.Length, 12 * 2 * 10 + 12);
             var b = OnTapComposeRule.Cascade("plaque", new Dictionary<string, string> { ["body"] = "balloon", ["picture"] = "arch" }, new TapEnv(390, true));
-            Assert.AreEqual("picture:arch>piece,sub:inline>arcfan", string.Join(",", b.Changes.Select(x => x.ToString())),
+            Assert.AreEqual("picture:arch>piece", string.Join(",", b.Changes.Select(x => x.ToString())),
                 "a Body pick moves the cells that no longer work and names each (Picture piece: the first that works, the recipe's arch fails)");
             Assert.AreEqual("piece", b.Over["picture"], "the recipe's fails, so the move is kept as an override");
             Assert.IsFalse(OnTapComposeRule.Cascade("plaque", new Dictionary<string, string> { ["picture"] = "nosuch" }, new TapEnv(390, true)).Over.ContainsKey("picture"),

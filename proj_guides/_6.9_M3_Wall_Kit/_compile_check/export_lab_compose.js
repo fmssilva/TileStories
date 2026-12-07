@@ -1,12 +1,13 @@
 // Throwaway: runs the Lab's own On-tap composer (src/world/on-tap-compose.js, whole, in a Node sandbox with stubs for the page; read only),
-// the pieces of src/world/on-tap.js the kit ports (tapPictureCrop, tapClampFlat, tapDepth, tapExit), the theme's colour maths and the frame
-// guard (src/core/effects.js), and writes what they answer as Tests/EditMode/LabComposeExpected.cs, so OnTapComposeRule, OnTapRouteRule,
-// OnTapArcRule, OnTapBunchRule, OnTapScrimRule, OnTapDepthRule, OnTapPictureRule, OnTapSpotRule.Clamp, OnTapRowRule, OnTapExitRule and
+// the pieces of src/world/on-tap.js the kit ports (tapPictureCrop, tapDepth, tapExit), the theme's colour maths and the frame
+// guard (src/core/effects.js), and writes what they answer as Tests/EditMode/LabComposeExpected.cs, so OnTapComposeRule,
+// OnTapArcRule, OnTapBunchRule, OnTapScrimRule, OnTapDepthRule, OnTapPictureRule, OnTapRowRule, OnTapExitRule and
 // EffectGuardRule are checked against the Lab itself: the registries and recipes as data, a digest of every Body x Layers x Picture x
 // Buttons place x Line x Sub-buttons x Lift on the 12 recipes at 390 and 844 pt with the roles told apart or not, the named warnings, the
 // greyed options (tapOptionWhy), the cascades (tapCascade), the bunch on a fake page (tcpBunchFit), the ramp on planted pixels
-// (tcpScrimFit), the depth (tapDepth), the crop, the clamp, the row's fit (tcpFit), the exit, the line's points, the arc's discs, the
-// guard's steps. Take the COMMITTED Lab (git archive HEAD), never a working tree.
+// (tcpScrimFit), the depth (tapDepth), the crop, the row's fit (tcpFit), the exit, the arc's discs, the
+// guard's steps; each style's recipe (theme.js onTap). The line's points and the clamp are the world container's (export_lab_world.js).
+// Take the COMMITTED Lab (git archive HEAD), never a working tree.
 // Usage: node export_lab_compose.js <lab src folder> <kit folder> <lab commit>. Never copied into Unity.
 const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto');
 const SRC = process.argv[2], KIT = process.argv[3], COMMIT = process.argv[4] || '?';
@@ -49,20 +50,25 @@ function matchSel(e, sel, root) {
 
 const nop = () => {};
 const ctx = { Math, JSON, Object, Array, String, Number, isNaN, parseFloat, D: { app: { onTap: {} }, wall: { plane: { w: 1000, h: 600 } } }, ui: { tap: null }, TAP_ROW_MAX: 5,
-  scopeDeclare: nop, scopeFull: () => [], on: nop, ph: { addEventListener: nop, offsetWidth: 390, classList: { contains: () => false }, getBoundingClientRect: () => ({ left: 0, top: 0, width: 390 }) },
+  scopeDeclare: nop, scopeFull: () => [], on: nop, ph: { addEventListener: nop, offsetWidth: 390, classList: { contains: () => false, remove: nop, add: nop }, getBoundingClientRect: () => ({ left: 0, top: 0, width: 390 }) },
   document: { addEventListener: nop, createElement: () => new El() }, performance: { now: () => 0 }, themeVar: () => '', favOn: () => false, actionRole: () => '',
   compHtml: () => '', uiIcon: () => '', esc: x => x, TXT: x => x, themeMode: () => 'light', profileNow: () => ({ text: 'm' }), P: { profile: { style: 'premium' } },
   placeById: () => ({ id: 'p' }), placeBox: () => ({ x0: 400, y0: 200, x1: 460, y1: 280 }), themeCss: x => x, getComputedStyle: e => ({ color: e.o.color, marginTop: e.o.mt }),
+  // the On tap's class as the code defines it (world.js WORLD_DEF.panel under WORLD_RULES_DEF: turn cap 30, 60 cm, 20-60 %)
+  wpLineClear: nop, worldClassOf: () => ({ turn: { mode: 'cap', cap: 30 }, size: { cm: 60, min: 20, min_u: '%', max: 60, max_u: '%' }, hide: 'hide', line_cm: 60 }),
   camGeom: () => ({ dw: 390 }), modelWallCm: () => 8, camFlat: () => true, camFocal: () => 800, setTimeout: nop, motionNow: () => ({ reduce: false }), motionMs: () => 170 };
 vm.createContext(ctx);
 vm.runInContext(compSrc, ctx);
-vm.runInContext([line(rd('core/profile.js'), /var TEXT_STEPS=[^\n]*/, 'TEXT_STEPS'), line(rd('components/ds-scenes.js'), /function themeRgbaCss\([^\n]*/, 'themeRgbaCss'),
+vm.runInContext([line(rd('core/profile.js'), /var TEXT_STEPS=[^\n]*/, 'TEXT_STEPS'), fn(rd('world/world.js'), 'worldTurn'), line(rd('components/ds-scenes.js'), /function themeRgbaCss\([^\n]*/, 'themeRgbaCss'),
   line(rd('world/labels.js'), /function lbClamp\([^\n]*/, 'lbClamp'), ...['themeLin', 'themeGamma', 'themeLum', 'themeOver', 'themeContrast'].map(k => fn(theme, k)),
   line(tapSrc, /var TAP_SCALE=[^\n]*/, 'TAP_SCALE'), line(tapSrc, /var TAP_PIC_UNITS_PX=[^\n]*/, 'TAP_PIC_UNITS_PX'),
-  ...['tapPictureCrop', 'tapClampFlat', 'tapDepth', 'tapExit', 'tapGone'].map(k => fn(tapSrc, k)),
+  ...['tapPictureCrop', 'tapDepth', 'tapExit', 'tapGone'].map(k => fn(tapSrc, k)),
   pick(fx, /var EFFECT_GUARD_ORDER=[^\n]*/, 'EFFECT_GUARD_ORDER'), pick(fx, /function frameGuardStep\([\s\S]*?return o\}/, 'frameGuardStep'),
   pick(fx, /function effectGuardForm\([^\n]*/, 'effectGuardForm')].join('\n'), ctx);
 const R = s => vm.runInContext(s, ctx);
+// each style's On tap recipe is the style's data now (OT-02: theme.js styles' onTap, themeOnTapOf): Premium = Glass, Playful = Balloons
+const styleOnTap = k => { const i = theme.indexOf('{key:"' + k + '"'), m = i < 0 ? null : /onTap:"(\w+)"/.exec(theme.slice(i)); if (!m) throw new Error('no onTap for style ' + k); return m[1]; };
+const STYLE_RECIPE = { premium: styleOnTap('glass'), playful: styleOnTap('balloons') };
 const PARTS = R('TAP_PARTS'), ORDER = R('TAP_PART_ORDER'), RECIPES = R('TAP_RECIPES'), DECL = R('TAP_DECL');
 const resolve = (r, o, w, roles) => R('tapComposeResolve')(r, o, { width: w, roles });
 const q = s => s == null ? 'null' : '"' + String(s).replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"';
@@ -167,7 +173,7 @@ for (const [pk, mode, land] of [['dark', 'light', false], ['dark', 'dark', false
 ctx.tcpRampTone = rampTone; ctx.themeMode = () => 'light'; ctx.ui.tap = null; ctx.D.wall.plane = { w: 1000, h: 600 };
 
 // ----- the depth (tapDepth): a float of 280 x 300 at (50, 100) whose seen box grows by g px a px of z; band 8..382 x 60..780 -----
-ctx.tapBand = () => ({ x0: 8, y0: 60, x1: 382, y1: 780 });
+ctx.worldBand = ctx.tapBand = () => ({ x0: 8, y0: 60, x1: 382, y1: 780 });
 const depthOut = [];
 for (const [lift, g, yaw, facing] of [['flat', 0.5, 20, 'wall'], ['lifted', 0.5, 20, 'wall'], ['lifted', 2, 20, 'wall'], ['lifted', 4, 20, 'wall'], ['lifted', 100, 20, 'wall'],
   ['layered', 0.5, 20, 'wall'], ['layered', 2, 20, 'wall'], ['layered', 4, 20, 'wall'], ['layered', 100, 20, 'wall'], ['lifted', 0.5, 45, 'wall'], ['layered', 0.5, -45, 'wall'],
@@ -188,15 +194,6 @@ const cropOut = [[[400, 200, 460, 280], 300, 380, 1000, 600], [[400, 200, 460, 2
   .map(([b, w, hh, pw, ph]) => { ctx.placeBox = () => ({ x0: b[0], y0: b[1], x1: b[2], y1: b[3] }); ctx.D.wall.plane = { w: pw, h: ph }; return { b, w, h: hh, pw, ph, c: R('tapPictureCrop')({}, w, hh) }; });
 ctx.D.wall.plane = { w: 1000, h: 600 };
 
-// ----- the clamp (tapClampFlat): from the front (lbClamp), and turned through a planted pose (seen = 1.1 x + 5, 0.9 y - 3) -----
-const seen = b => ({ x: 1.1 * b.x + 5, y: 0.9 * b.y - 3, w: 1.1 * b.w, h: 0.9 * b.h });
-const clampOut = [];
-for (const flat of [true, false]) for (const b of [[100, 200, 200, 150], [-30, 200, 200, 150], [300, 700, 200, 150], [100, 20, 200, 150], [0, 0, 500, 900], [350, 760, 100, 100]]) {
-  ctx.camFlat = () => flat; ctx.tapSeenBox = seen; ctx.camProject = (x, y) => ({ x: 1.1 * x + 5, y: 0.9 * y - 3 }); ctx.camUnproject = (x, y) => ({ x: (x - 5) / 1.1, y: (y + 3) / 0.9 });
-  const r = R('tapClampFlat')({ x: b[0], y: b[1], w: b[2], h: b[3] }); clampOut.push({ flat, b, r: [r.b.x, r.b.y, r.b.w, r.b.h], wall: r.wall, moved: r.moved });
-}
-ctx.camFlat = () => true; ctx.tapSeenBox = () => null; clampOut.push((() => { ctx.camFlat = () => false; const r = R('tapClampFlat')({ x: 100, y: 200, w: 200, h: 150 }); ctx.camFlat = () => true;
-  return { flat: false, b: [100, 200, 200, 150], r: [r.b.x, r.b.y, r.b.w, r.b.h], wall: r.wall, moved: r.moved, behind: true }; })());
 
 // ----- the row's fit and the clear picture (tcpFit, the balloon, the bunch, the pictures and the ramp left out) -----
 const tcpFitLab = R('tcpFit'); ctx.tcpBunchFit = nop; ctx.tcpPicturesFit = nop; ctx.tcpScrimFit = nop;
@@ -218,28 +215,6 @@ const exitOut = [[false, false, true], [true, false, true], [false, true, true],
   ctx.ph.querySelectorAll = () => []; R('tapExit')(l, now); return [now, reduce, float, removed]; });
 ctx.motionNow = () => ({ reduce: false });
 
-// ----- the line's points, the arc, the guard (unchanged since L2b) -----
-const S = [
-  ['straight_around_right_up', [100, 300], [260, 180], 'straight', 'around', [150, 200, 60, 120], 1, 12],
-  ['string_around_right_up', [100, 300], [260, 180], 'string', 'around', [150, 200, 60, 120], 1, 12],
-  ['spring_around_right_up', [100, 300], [260, 180], 'spring', 'around', [150, 200, 60, 120], 1, 12],
-  ['pencil_direct_through', [100, 300], [260, 180], 'pencil', 'direct', [150, 200, 60, 120], 1, 12],
-  ['rod_direct_through', [100, 300], [260, 180], 'rod', 'direct', [150, 200, 60, 120], 1, 12],
-  ['straight_around_left_up', [300, 300], [120, 150], 'straight', 'around', [200, 180, 60, 150], 1, 27],
-  ['straight_no_model', [100, 300], [260, 180], 'straight', 'around', null, 1, 12],
-  ['spring_direct_no_model_scaled', [100, 300], [260, 180], 'spring', 'direct', null, 1.25, 15],
-  ['straight_around_down', [100, 150], [260, 330], 'straight', 'around', [150, 160, 60, 150], 1, 12],
-  ['straight_around_joint_at_the_clearance', [100, 300], [230, 150], 'straight', 'around', [150, 160, 60, 150], 1, 12],
-  ['string_around_model_missed', [100, 300], [260, 180], 'string', 'around', [20, 20, 30, 30], 1, 12],
-  ['straight_around_scaled', [100, 300], [260, 180], 'straight', 'around', [150, 200, 60, 120], 1.25, 15],
-];
-const route = R('tcpRoute'), coil = R('tcpCoil');
-const routeOut = S.map(([name, a, e, kind, rt, m, s, ring]) => {
-  const A = { x: a[0], y: a[1] }, E = { x: e[0], y: e[1] }, M = m && { x: m[0], y: m[1], w: m[2], h: m[3] };
-  const dx = E.x - A.x, dy = E.y - A.y, len = Math.hypot(dx, dy) || 1, A0 = { x: A.x + dx / len * ring, y: A.y + dy / len * ring };
-  const base = route(A0, E, kind, rt, M, s), pts = kind === 'spring' ? coil(base, s) : base;
-  return { name, a, e, kind, rt, m, s, ring, pts };
-});
 const arc = R('tcpArc');
 const A_ = [['five_under', 195, 400, 5], ['four_under', 195, 400, 4], ['one_under', 195, 400, 1], ['two_under', 120, 300, 2], ['five_over', 195, 700, 5], ['three_over', 195, 620, 3], ['six_ring_turn', 195, 400, 6]];
 const arcOut = A_.map(([name, x, y, cnt]) => {
@@ -278,7 +253,7 @@ ORDER.forEach(k => { const P = PARTS[k];
   L.push('            } },'); });
 L.push('        };', '', '        // key, name, focus, the parts in Order', '        public static readonly string[][] Recipes =', '        {');
 RECIPES.forEach(r => L.push('            new[] { ' + q(r.key) + ', ' + q(r.name) + ', ' + q(r.focus) + ', ' + q(ORDER.map(k => r.parts[k]).join(',')) + ' },'));
-L.push('        };', '', '        public static readonly Dictionary<string, string> StyleRecipe = new Dictionary<string, string> { ' + Object.entries(R('TAP_STYLE_RECIPE')).map(([a, b]) => '[' + q(a) + '] = ' + q(b)).join(', ') + ' };');
+L.push('        };', '', '        public static readonly Dictionary<string, string> StyleRecipe = new Dictionary<string, string> { ' + Object.entries(STYLE_RECIPE).map(([a, b]) => '[' + q(a) + '] = ' + q(b)).join(', ') + ' };');
 L.push('        // TAP_DECL flattened ("bunch.kinds.r_pt", "bunch.sizes[0]")');
 L.push('        public static readonly Dictionary<string, double> DeclNum = new Dictionary<string, double>', '        {');
 Object.entries(declNum).forEach(([a, b]) => L.push('            [' + q(a) + '] = ' + n(b) + ','));
@@ -321,20 +296,12 @@ depthOut.forEach(d => L.push('            new DepthScene { Lift = ' + q(d.lift) 
   ', Want = ' + n(d.want) + ', Lean = ' + n(d.lean) + ', Hinge = ' + n(d.hinge) + ', Pieces = ' + nums(d.pieces) + ' },'));
 L.push('        };', '', '        // place box x0 y0 x1 y1, frame w h, plane w h -> crop x0 y0 cw ch sc', '        public static readonly double[][] Crops =', '        {');
 cropOut.forEach(c => L.push('            new double[] { ' + c.b.concat([c.w, c.h, c.pw, c.ph, c.c.x0, c.c.y0, c.c.cw, c.c.ch, c.c.sc]).map(n).join(', ') + ' },'));
-L.push('        };', '', '        // flat (1) or turned (0, seen = 1.1 x + 5, 0.9 y - 3; behind: no seen box), box x y w h -> box x y w h, wall, moved; band 8 60 382 780',
-  '        public static readonly double[][] Clamps =', '        {');
-clampOut.forEach(c => L.push('            new double[] { ' + [c.flat ? 1 : 0, c.behind ? 1 : 0].concat(c.b, c.r, [c.wall ? 1 : 0, c.moved ? 1 : 0]).map(n).join(', ') + ' },'));
 L.push('        };', '', '        // row width, tight row width, the body\'s width, the float\'s height, the words\' margin, bleed, landscape -> fit, the words\' bottom pad, the clear picture (band 720 pt, the row plate 64)',
   '        public static readonly string[][] Rows =', '        {');
 rowOut.forEach(r => L.push('            new[] { ' + [r.rowW, r.tightW, r.bodyW, r.floatH, r.margin, r.bleed, r.land, r.fit, r.pad, r.clear].map(v => q(String(v))).join(', ') + ' },'));
 L.push('        };', '', '        // the exit: on-tap-compose.css tcpOut\'s share of the way back and its scale; tapExit: now, reduce, a float -> gone at once',
   '        public const double ExitShare = ' + exitShare + ', ExitScale = ' + exitScale + ';', '        public static readonly bool[][] Exits =', '        {');
 exitOut.forEach(e => L.push('            new[] { ' + e.join(', ') + ' },'));
-L.push('        };', '', '        public sealed class RouteScene { public string Name, Kind, Route; public double[] A, E, Model, Pts; public double S, Ring; }', '',
-  '        public static List<RouteScene> Routes() => new List<RouteScene>', '        {');
-routeOut.forEach(r => L.push('            new RouteScene { Name = ' + q(r.name) + ', A = new double[] { ' + r.a.join(', ') + ' }, E = new double[] { ' + r.e.join(', ') + ' }, Kind = ' + q(r.kind) + ', Route = ' + q(r.rt) +
-  ', Model = ' + (r.m ? 'new double[] { ' + r.m.join(', ') + ' }' : 'null') + ', S = ' + n(r.s) + ', Ring = ' + n(r.ring) + ',',
-  '                Pts = new double[] { ' + r.pts.map(p => n(p.x) + ', ' + n(p.y)).join(', ') + ' } },'));
 L.push('        };', '', '        public sealed class ArcScene { public string Name; public double X, Y, BoxX, BoxY, BoxW, BoxH; public int N; public bool Down; public double[] Centres; }', '',
   '        // band foot 764, s 1; the centres as the Lab writes them (0.1 px)', '        public static List<ArcScene> Arcs() => new List<ArcScene>', '        {');
 arcOut.forEach(a => L.push('            new ArcScene { Name = ' + q(a.name) + ', X = ' + a.x + ', Y = ' + a.y + ', N = ' + a.cnt + ', Down = ' + a.down + ', BoxX = ' + n(a.box.x) + ', BoxY = ' + n(a.box.y) +
@@ -348,5 +315,5 @@ const out = L.join('\n');
 fs.writeFileSync(path.join(KIT, 'Tests/EditMode/LabComposeExpected.cs'), out);
 console.log('wrote LabComposeExpected.cs (sha1 ' + crypto.createHash('sha1').update(out).digest('hex').slice(0, 12) + '): ' + count + ' combinations, digest ' + h + ', ' +
   Object.keys(warnCount).length + ' warning texts, ' + named.length + ' named, ' + whyOut.length + ' x 63 option whys, ' + cascOut.length + ' cascades, ' + bunchOut.length + ' bunches, ' +
-  scrimOut.length + ' ramps, ' + depthOut.length + ' depths, ' + cropOut.length + ' crops, ' + clampOut.length + ' clamps, ' + rowOut.length + ' rows, ' + exitOut.length + ' exits, ' +
-  routeOut.length + ' routes, ' + arcOut.length + ' arcs');
+  scrimOut.length + ' ramps, ' + depthOut.length + ' depths, ' + cropOut.length + ' crops, ' + rowOut.length + ' rows, ' + exitOut.length + ' exits, ' +
+  arcOut.length + ' arcs');
