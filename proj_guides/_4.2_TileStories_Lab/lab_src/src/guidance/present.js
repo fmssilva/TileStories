@@ -461,7 +461,7 @@ function gdCamDemoHtml(){var d=gdCamDemoPick();if(!d)return'<div class="gdpg-cam
   var o=d.ms.slice().sort(function(a,b){return a.y-b.y})[0];
   return'<div class="gdpg-view" aria-hidden="true"><span class="gdpg-view__pic" style="background-image:url('+startPicUrl()+');background-size:'+d.size+';background-position:'+d.pos+'"></span>'+
     d.ms.map(function(x,i){return'<span class="gdpg-view__mk'+(x===o?" gdpg-view__mk--open":"")+'" data-cdmk="'+esc(x.m.id)+'" style="left:'+x.x.toFixed(1)+'%;top:'+x.y.toFixed(1)+'%;--i:'+i+'"><canvas></canvas></span>'}).join("")+
-    '<span class="gdpg-view__tag'+(o.x<34?" at-l":o.x>66?" at-r":"")+'" style="--x:'+o.x.toFixed(1)+'%;top:'+o.y.toFixed(1)+'%"><b>'+esc(L(o.m.name))+'</b></span>'+
+    '<span class="gdpg-view__tag ts-mat-solid--lip-s'+(o.x<34?" at-l":o.x>66?" at-r":"")+'" style="--x:'+o.x.toFixed(1)+'%;top:'+o.y.toFixed(1)+'%"><b>'+esc(L(o.m.name))+'</b></span>'+
     '<i class="gdpg-view__c gdpg-view__c--a"></i><i class="gdpg-view__c gdpg-view__c--b"></i><i class="gdpg-view__c gdpg-view__c--c"></i><i class="gdpg-view__c gdpg-view__c--d"></i></div>'}
 function gdCamDemoPaint(Lr){Lr.querySelectorAll("[data-cdmk]").forEach(function(b){var id=b.dataset.cdmk,pl=D.wall.pois.filter(function(x){return(x.point||x.id)===id})[0];if(pl)markerPaint(b,{id:id},pl)})}
 /* the pages' entrances (round L3d): the container is there, its parts follow in reading order, each family on its own axis (the figure
@@ -498,7 +498,7 @@ function gdPagePaint(anim){var Pl=G.gd.pages,n=gdPageNow();if(!Pl||!n||noDraw)re
   Lr.dataset.page=kind;Lr.dataset.cam=Pl.cam||"";Lr.classList.toggle("gd-still",motionOf("transition")!=="play");Lr.setAttribute("aria-label",it.label);
   /* round L3g: the dots count the pages (the camera is a panel on the wall, not a page); the language chip on every page (screen/start.js) */
   var pgs=Pl.run.filter(function(x){return!/^pg_camera/.test(x)}),pi=pgs.indexOf(Pl.run[Pl.i]),panel=kind==="camera";
-  var dots='<div class="gdpg-dots" role="img" aria-label="'+esc(fmt(TXT("gd_pg_dots"),pi+1,pgs.length))+'">'+(pgs.length>1&&!panel?pgs.map(function(x,i){return'<i'+(i===pi?' class="on"':i<pi?' class="done"':"")+'></i>'}).join(""):"")+'</div>';
+  var dots='<div class="gdpg-dots" role="img" aria-label="'+esc(fmt(TXT("gd_pg_dots"),pi+1,pgs.length))+'">'+(pgs.length>1&&!panel?compHtml("progress",{form:"dots",n:pi+1,m:pgs.length,label:""}):"")+'</div>';
   /* a page whose Language chip row is Hidden (Azu's welcome: its langChip) draws none (round L3h: the row had stopped reaching the phone) */
   var lang=panel||((kind==="hello"||kind==="custom")&&it.langChip===false)?"":entryLangHtml();
 /* round L2f: every first page stands on the entry's backdrop (screen/start.js entryBgHtml): Hello and the camera's page with a clear band, Choose with the picture faint */
@@ -508,7 +508,7 @@ function gdPagePaint(anim){var Pl=G.gd.pages,n=gdPageNow();if(!Pl||!n||noDraw)re
   /* Choose (screen/choose.js): its questions, Let's go and Skip; Who's exploring alone is the audiences' own screen, in the layer */
   if(kind==="choose"){var pgk=n.q&&n.q.charAt(0)==="@"?n.q.slice(1):"",qs=pgk?chsOnPage(Pl.chs,pgk):n.q?[n.q]:Pl.chs;Lr.dataset.q=qs.join(",");Lr.dataset.chpage=pgk;
     if(qs.length===1&&qs[0]==="aud"){var ha=top+"|aud|"+langNow().lang+"|"+P.profile.audience;if(!anim&&Lr._html===ha&&Lr.querySelector(".onb"))return;Lr._html=ha;Lr.innerHTML=top+'<div class="gdpg-stage"></div>';onbShow(Lr.querySelector(".gdpg-stage"));return}
-    var hc=top+'<div class="gdpg-body gdpg-chs">'+chooseHtml(qs,pgk)+'<div class="gdpg-foot">'+compHtml("button",{label:TXT("gd_pg_go"),kind:"main",width:"full",attrs:' data-gdpg="next"'})+'<button type="button" class="gdpg-skip" data-gdpg="skip">'+TXH("gd_pg_skip")+'</button></div></div>';
+    var hc=top+'<div class="gdpg-body gdpg-chs">'+chooseHtml(qs,pgk)+'<div class="gdpg-foot">'+compHtml("button",{label:TXT("gd_pg_go"),kind:"main",width:"full",attrs:' data-gdpg="next"'})+compHtml("button",{label:TXT("gd_pg_skip"),kind:"text",attrs:' data-gdpg="skip"',hook:"gdpg-skip"})+'</div></div>';
     if(!anim&&Lr._html===hc)return;var sc=Lr.querySelector(".chs"),y=sc?sc.scrollTop:0;Lr._html=hc;Lr.innerHTML=hc;gdCamDemoPaint(Lr);var b2=Lr.querySelector(".gdpg-body");if(!anim){Lr.querySelector(".chs").scrollTop=y;return}
     gdPgEnter(Lr);Lr.setAttribute("tabindex","-1");Lr.focus({preventScroll:true});return}
   var off=kind==="camera"&&(Pl.cam==="refused"||Pl.cam==="settings"),t=off?it.offTitle:n.direct?"":it.title,s=off?it.offSays:n.direct?"":it.says;
@@ -516,7 +516,7 @@ function gdPagePaint(anim){var Pl=G.gd.pages,n=gdPageNow();if(!Pl||!n||noDraw)re
   var bs=off?[{word:it.offGo||"gd_pg_off_go",act:"offgo"},{word:it.offSettings,act:"settings"}]:n.direct?[]:(it.buttons||[]).filter(function(b){return b&&b.word&&gdHasWords(b.word)}).slice(0,2);
   /* round L3g: Azu's welcome ends on his question and its two ways in (choice cards); the camera's panel has no Skip (both its buttons go on) */
   var foot=kind==="hello"&&!n.direct?gdPgWays(it,bs):'<div class="gdpg-foot">'+bs.map(function(b,i){/* round L1c: the kit's button (its lip in Playful), the first the main, the second outlined */return compHtml("button",{label:TXT(b.word),kind:i?"outline":"main",width:"full",attrs:' data-gdpg="'+b.act+'"',hook:"gdpg-b "+(i?"gdpg-sec":"gdpg-pri")})}).join("")+
-    (panel||n.direct?"":'<button type="button" class="gdpg-skip" data-gdpg="skip">'+TXH("gd_pg_skip")+'</button>')+'</div>';
+    (panel||n.direct?"":compHtml("button",{label:TXT("gd_pg_skip"),kind:"text",attrs:' data-gdpg="skip"',hook:"gdpg-skip"}))+'</div>';
   var mid='<div class="gdpg-mid'+(kind==="camera"&&!off?" gdpg-mid--demo":"")+'">'+art+'<div class="gdpg-words">'+(t&&gdHasWords(t)?'<h2 class="gdpg-t">'+TXH(t)+'</h2>':"")+(s&&gdHasWords(s)?'<p class="gdpg-l">'+TXH(s)+'</p>':"")+'</div></div>';
   var sys=kind==="camera"&&Pl.cam==="prompt"?gdPgSys(it):kind==="camera"&&Pl.cam==="settings"?gdPgSet():"";
   /* a redraw that changes nothing keeps the page as it is (an entrance or Azu's forming goes on) */

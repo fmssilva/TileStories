@@ -390,3 +390,19 @@ Regras de leitura
 - Verde do «Sim» no Premium claro #2F7A4B → #1F6038 (5,2 → 7,5:1), ainda verde ao lado das cores de papel — V7j (rec. A; opção B = manter)
 - Contraste medido (foto, sol, sombra): corpo ≥ 6,3:1 em tudo; abaixo de 7 ficam o sobretítulo do arranque (6,6), o corpo do Painel Vidro escuro (6,3, tinta secundária) e o dourado do escuro (7,0); «Open the story» 2,6 = só a amostra Desativado — V7j
 - Para a ronda da entrada: faixa de ~15 px à direita (screen/start.css, st-drift) e fim duro da faixa acima do botão do pé (guidance/present.css) — V7j (fora de âmbito)
+
+## V7k (07 dez, Tab App: Playful escuro com a linha sempre visível + 3 pontas da entrada; página `v7k_linha_escuro.html`)
+- Playful escuro: a linha de fora mede-se contra o FUNDO (`--ts-bg`, campo `ground` da spec), fica creme em todas as faces; o lábio sob uma face clara = tom mais fundo dessa face (`handDeep`: a mesma cor, luz a metade), nunca o azul-noite; o claro não muda (a linha continua medida contra a face) — Architect V7k (dev 07 dez «confirma se a linha está visível»)
+- Interruptor «off» do Playful claro: a linha escura fica (`--hand-ink-swap: off` no trilho), em vez de trocar para creme e sumir no fundo creme — V7k (rec.)
+- Fundo da entrada (Início, consentimento, estilo, visita, boas-vindas, câmara) = a foto única da parede (`WALLS.lisbon.tileImg`); a parede longa repete a foto e mostrava a costura (~15 px à direita) — V7k
+- Rampa acima do pé das páginas «O teu estilo» / «A tua visita»: a toda a largura e até ao fundo do ecrã, sem caixa de pontas duras — V7k
+- Unity: HandShapeRule ganha o campo `ground` + `handDeep`; `export_lab_theme.js` exporta `ground` (reexportar o theme.json no port) — V7k
+
+## V7l (07 dez, Tab App: Premium com volume no claro, escolhido e painéis no escuro, entrada só com peças da tab App; página `v7l_premium_volume.html`)
+- Premium claro = opção B (mais forte): linha branca 2 px em cima + aro branco 1,5 px por dentro do fio escuro 30 % (a «linha com brilho»), brilho forte sob o topo, corpo a escurecer para o pé (30 % vidro, 14 % sólido); fio dos sólidos 26 %, sombra mais funda — Architect V7l (noite; dev «muito liso»: A quase igual à V7j no telefone)
+- Premium escuro, segmento escolhido = cinza aceso #48484E (`--ts-chosen-face`) com linha com brilho 50 %, aro 20 % e elevação (`--ts-chosen-volume`); palavras 8,7:1 — V7l (rec. A; B = invertido creme; C = anel dourado)
+- Premium escuro, painéis: sólidos com linha com brilho 50 % + aro claro 13 % + brilho 8 %; vidro com linha 85 % e aro 24 % (era 70 % / 16 %) — V7l (rec. A; B = face mais clara #34312C)
+- Camadas Unity (≤ 4): fio = border; linha + aro = border de um filho; brilho + sombra do pé = um sprite em gradiente; contacto + ambiente = um sprite 9-slice — V7l
+- Entrada até à RA só com peças da tab App: chip de língua = Segmented (era local), Saltar = botão Texto (era local), pontos = Progress dots (era local, agora com «1 de 3»), etiqueta da demo da câmara = material sólido; ficam figuras (Azu, azulejo, câmara, colinas) e o pedido do sistema (desenhado como o do telefone) — V7l
+- Botão Outline no Playful: a tab App pinta pelo papel quando o botão leva papel (Cores dos botões «Suave por papel»), por isso o «Não» do consentimento (papel História) sai azul; sem papel = face clara + linha. O «Não» do consentimento fica sem papel (Outline neutro ao lado do «Sim» verde) — Architect V7l (noite)
+- Progresso da entrada = o da tab App: o passo atual uma pílula da largura `--ts-space-5` na cor de destaque, os outros pontos, mais «1 de 3» (Contagem em palavras On); sem estado «feito» — V7l (confirmado no dono)

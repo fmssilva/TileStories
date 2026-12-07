@@ -1,6 +1,7 @@
 // test16k (Playwright + the installed Edge, about 1 min): node tests/test16k.js -> PASS/FAIL per check. Round V7i, Playful hand-drawn everywhere (components/frames.js handShape / handFit).
 // [hand] Playful light and dark, specimens a, b, c and the AR screen: every App tab part of the list wears the generator (a data: SVG border-image, no CSS box-shadow outline, no visible CSS border); discs are circles.
-// [dark] Playful dark: the line drawn on each opaque face is 3:1 or more against it (the ink the generator picked).
+// [dark] Playful dark (V7k): the outer line on each opaque face is 3:1 or more against the background (cream on every face); a light face's (3:1 or more
+//        lighter than the background) lip is a deeper tone of that face, never the navy shadow.
 // [states] pressed swaps to the lip-less image; focus and open draw a hand ring; a selected plain disc fills with the ink; an in-field tool pressed draws its ring.
 // [mark] the Type role's mark reaches its class and the Highlight brush paints it (a brush spec, a data: SVG).
 // MUTATE=1 (or a list: hand, dark, states, mark): one break per family turns its check red.
@@ -18,7 +19,7 @@ const MUST = ['.ts-btn:not(.ts-btn--text):not(.ts-btn--soft)', '.ts-ibtn:not(.ts
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info).slice(0, 1200) : '')); };
   const css = t => R('var st=document.createElement("style");st.textContent=' + JSON.stringify(t) + ';document.head.appendChild(st);""');
   if (MUT.includes('hand')) await css('.ts-style-balloons .ts-chip.ts-chip{--hand:none!important;border-image:none!important;box-shadow:0 0 0 2px var(--ts-outline)!important}');
-  if (MUT.includes('dark')) await R('handInk=function(s){return s.ink};HAND_CACHE={};""');
+  if (MUT.includes('dark')) await R('handInk=function(s){var b=s.ink,r=handRatio(s.ink,s.face);(s.inkAlt||[]).forEach(function(c){var q=handRatio(c,s.face);if(r<3&&q>r){b=c;r=q}});return b};handLip=function(s){return s.lipCol};HAND_CACHE={};""');
   if (MUT.includes('states')) await css('.ts-style-balloons .ts-btn.ts-btn--pressed{border-image:var(--hand-up)!important}');
   if (MUT.includes('mark')) await R('var _th=COMPONENTS.type.html;COMPONENTS.type.html=function(p){return _th(Object.assign({},p,{mark:false}))};""');
   if (MUT.length) console.log('MUTATION: ' + MUT.join(', '));
@@ -42,10 +43,11 @@ const MUST = ['.ts-btn:not(.ts-btn--text):not(.ts-btn--soft)', '.ts-ibtn:not(.ts
   for (const k of ['a', 'b', 'ar']) {
     await open(k);
     (await J(`(function(){var out=[];ph.querySelectorAll(HAND_PARTS).forEach(function(e){if(!e.getClientRects().length)return;var s=handSpec(e,getComputedStyle(e));if(!s||!s.face||handCol(s.face)[3]<0.9||s.shape==="brush")return;
-      var g=handShape(s);out.push({k:String(e.className).split(" ")[0],r:+handRatio(g.ink,s.face).toFixed(2)})});return out})()`)).forEach(x => dk.push(x));
+      var g=handShape(s),fl=handCol(s.face),gl=handCol(s.ground),light=themeLum(fl)>themeLum(gl)&&handRatio(s.face,s.ground)>=3,lc=handCol(handLip(s)),fc=handCol(s.face);out.push({k:String(e.className).split(" ")[0],r:+handRatio(g.ink,s.ground).toFixed(2),light:light,
+        deep:!light||!s.lip||(handLip(s)!==s.lipCol&&themeLum(lc)<themeLum(fc)*0.5)})});return out})()`)).forEach(x => dk.push(x));
   }
-  const low = dk.filter(x => x.r < 3);
-  ok('[dark] Playful dark: the drawn line is 3:1 or more on every opaque face (' + dk.length + ' faces)', dk.length >= 60 && !low.length, { low: low.slice(0, 8), min: Math.min.apply(null, dk.map(x => x.r)) });
+  const low = dk.filter(x => x.r < 3), flat = dk.filter(x => !x.deep), lights = dk.filter(x => x.light).length;
+  ok('[dark] Playful dark: the outer line is 3:1 or more against the background on every opaque face (' + dk.length + ' faces, ' + lights + ' light); a light face\'s lip is a deeper tone of it', dk.length >= 60 && lights >= 5 && !low.length && !flat.length, { low: low.slice(0, 8), flat: flat.slice(0, 8), min: Math.min.apply(null, dk.map(x => x.r)) });
 
   await look('playful', 'light'); await open('a');
   const st = await J(`(function(){var q=function(s){return ph.querySelector(s)},v=function(e,n){return e?getComputedStyle(e).getPropertyValue(n).trim():""};

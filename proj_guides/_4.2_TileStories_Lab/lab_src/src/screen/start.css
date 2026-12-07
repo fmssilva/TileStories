@@ -70,8 +70,8 @@
 .chs-note,.chs-foot{color:var(--ts-ink-2)}
 .chs-foot{text-align:center}
 /* round L3d: the questions scroll under the foot and fade into the page's ground just above it (never a hard cut over a card) */
-.gdpg-chs > .gdpg-foot{position:relative}
-.ph:not(.ts-fmt-land) .gdpg-chs > .gdpg-foot::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:var(--ts-space-5);pointer-events:none;background:linear-gradient(to top,var(--ts-sheet-open),transparent)   /* unity: sprite (a ramp tinted with the ground) */}
+.gdpg-chs > .gdpg-foot{position:relative;isolation:isolate}
+.ph:not(.ts-fmt-land) .gdpg-chs > .gdpg-foot::before{content:"";position:absolute;z-index:-1;left:-50%;right:-50%;top:calc(-1 * var(--ts-space-5));bottom:-50%;pointer-events:none;background:linear-gradient(to bottom,transparent,var(--ts-sheet-open) var(--ts-space-5))   /* unity: sprite (a ramp tinted with the ground) */}
 
 /* round L1b (R1 §2.8, R2 §2.7): the poster line in the look's Type voice (Editorial: Display XL, left-aligned, tight; Quiet: the hero size,
    centred) and, on the picture, the one loud action white (Premium) or the main with its lip (Playful). Choose's cards rest tilted in

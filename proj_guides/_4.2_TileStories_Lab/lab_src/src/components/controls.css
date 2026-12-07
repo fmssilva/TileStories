@@ -21,7 +21,7 @@
 .ts-seg.ts-seg--list .ts-seg__item--on{background:var(--ts-clear);color:var(--ts-ink);box-shadow:none}
 /* the chosen one: a raised thumb (W) or the accent with a ✓ (sel-fill); bold either way */
 /* call 25 G24: the raised thumb takes the control edge (Clear: 3:1 or more on its track; it follows the Control edges option) */
-.ts-seg__item--on{font-weight:700;color:var(--ts-ink);background:var(--ts-surface);box-shadow:0 var(--ts-line-width) 0 var(--ts-elevation-1),0 0 0 var(--ts-line-width) var(--ts-control-edge)}
+.ts-seg__item--on{font-weight:700;color:var(--ts-ink);background:var(--ts-chosen-face);box-shadow:var(--ts-chosen-volume),0 var(--ts-line-width) 0 var(--ts-elevation-1),0 0 0 var(--ts-line-width) var(--ts-control-edge)}
 .ts-seg--selected-fill .ts-seg__item--on{background:var(--ts-accent);color:var(--ts-on-accent);box-shadow:none}
 .ts-motion-reduced .ts-seg__item{transition:background-color var(--ts-duration-fade) linear,color var(--ts-duration-fade) linear}
 /* Playful: the track on the input frame */
@@ -30,7 +30,7 @@
 .ts-style-balloons .ts-seg--selected-fill .ts-seg__item--on{--hand-face:var(--ts-accent)}
 .ts-style-balloons .ts-seg.ts-seg--list .ts-seg__item--on{border-image:none;--hand:none}
 .ts-style-balloons .ts-seg:is(.ts-seg--pressed,.ts-seg--focus) .ts-seg__item--on,.ts-style-balloons .ts-seg__item.ts-hand-focus{scale:1;box-shadow:none;--hand-ring:var(--ts-accent-ring)}
-.ts-style-balloons .ts-switch.ts-switch{border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--hand-up);--hand:pill;--hand-face:var(--ts-line);--hand-lip:var(--ts-outline-width);--hand-lip-x:var(--ts-outline-width);--hand-lip-col:var(--ts-shadow-hard);--hand-lw:.85}
+.ts-style-balloons .ts-switch.ts-switch{border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--hand-up);--hand:pill;--hand-face:var(--ts-line);--hand-ink-swap:off;--hand-lip:var(--ts-outline-width);--hand-lip-x:var(--ts-outline-width);--hand-lip-col:var(--ts-shadow-hard);--hand-lw:.85}
 .ts-style-balloons .ts-switch.ts-switch--on{--hand-face:var(--ts-accent)}
 .ts-style-balloons .ts-switch.ts-switch:is(.ts-switch--focus,.ts-hand-focus){--hand-ring:var(--ts-accent-ring);box-shadow:none}
 .ts-style-balloons .ts-switch__knob{border:var(--ts-outline-width) solid var(--ts-clear);background:var(--ts-clear);border-image:var(--hand-up);--hand:circle;--hand-face:var(--ts-surface);--hand-lip:0;--hand-lw:.7}

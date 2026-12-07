@@ -25,10 +25,10 @@ function startGo(){clearTimeout(startTimer);var n=ui.startNext;ui.startNext=null
   if(typeof gdLog==="function"&&ui.startT&&ui.startT.ms!=null)gdLog("event","Start handed over after "+ui.startT.ms+" ms (ready at "+ui.startT.ready+" ms, its hold "+D.app.start.hold+" s)");
   goScreen(cameraOn()?"main":"explore",{stop:"closed",reset:true});renderPhone(false);emit("start.done");if(n)n()}
 /* the wall's picture Start and the first pages stand on (one picture across the entry) */
-function startPicUrl(){return WALLS.lisbon.img()}
+function startPicUrl(){var w=WALLS.lisbon;return(w.tileImg||w.img).call(w)}
 /* round L3g: the language chip at the top of every entry page (the consent, the look, the visit, Azu's welcome): one tap, the app's
    language at once (the visitor's Settings › Language). Unity: EntryPageView's top strip, a two-button group */
-function entryLangHtml(){var ls=langCodes();if(ls.length<2)return"";return'<div class="gdpg-lang ent-lang" role="group" aria-label="'+TXH("gd_pg_lang")+'">'+ls.map(function(l){return'<button type="button" data-entlang="'+l+'" aria-pressed="'+(langNow().lang===l)+'">'+l.toUpperCase()+'</button>'}).join("")+'</div>'}
+function entryLangHtml(){var ls=langCodes();if(ls.length<2)return"";return'<div class="gdpg-lang ent-lang">'+compHtml("segmented",{items:ls.map(function(l){return l.toUpperCase()}),cur:ls.indexOf(langNow().lang),label:TXT("gd_pg_lang"),attrs:ls.map(function(l){return' data-entlang="'+l+'"'})})+'</div>'}
 ph.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-entlang]");if(!b)return;e.stopPropagation();var l=b.dataset.entlang;if(langNow().lang===l)return;feedback("tap");setProfile("lang",l,"settings");
   if(typeof gdLog==="function")gdLog("event","the language: "+l.toUpperCase()+" (the entry's chip)");renderAll(true);emit("entry.lang",l)},true);
 /* one journey (round L3g): the screen that leaves stays a moment over the next and fades (its picture is the next one's: only its words

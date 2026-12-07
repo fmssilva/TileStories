@@ -10,8 +10,13 @@ function handCol(c){var a=(typeof themeRgba==="function"&&themeRgba(c||""))||(ty
 function handHex(a){return"#"+[0,1,2].map(function(i){return("0"+Math.round(a[i]).toString(16)).slice(-2)}).join("")}
 function handPaint(c){var a=handCol(c);return'fill="'+handHex(a)+'"'+(a[3]<1?' fill-opacity="'+a[3].toFixed(3)+'"':"")}
 function handRatio(a,b){var x=handCol(a),y=handCol(b);return typeof themeContrast==="function"?themeContrast([x[0],x[1],x[2],1],[y[0],y[1],y[2],1]):21}
-function handInk(s){if(!s.face||handCol(s.face)[3]<0.5)return s.ink;var best=s.ink,r=handRatio(s.ink,s.face);
-  (s.inkAlt||[]).forEach(function(c){var q=handRatio(c,s.face);if(r<3&&q>r){best=c;r=q}});return best}
+function handDark(s){if(!s.ground)return false;var g=handCol(s.ground),k=handCol(s.ink);return g[3]>0.5&&themeLum(g)<themeLum(k)}
+function handInk(s){if(!s.face||handCol(s.face)[3]<0.5)return s.ink;var on=handDark(s)?s.ground:s.face,best=s.ink,r=handRatio(s.ink,on);
+  (s.inkAlt||[]).forEach(function(c){var q=handRatio(c,on);if(r<3&&q>r){best=c;r=q}});return best}
+function handDeep(c){var a=handCol(c),r=a[0]/255,g=a[1]/255,b=a[2]/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn,h=0;
+  if(d)h=mx===r?((g-b)/d+6)%6:mx===g?(b-r)/d+2:(r-g)/d+4;l*=0.5;var C=Math.min(d,1-Math.abs(2*l-1)),X=C*(1-Math.abs(h%2-1)),m=l-C/2,
+  q=h<1?[C,X,0]:h<2?[X,C,0]:h<3?[0,C,X]:h<4?[0,X,C]:h<5?[X,0,C]:[C,0,X];return handHex(q.map(function(v){return(v+m)*255}))}
+function handLip(s){return handDark(s)&&s.face&&handCol(s.face)[3]>0.5&&handRatio(s.face,s.ground)>=3?handDeep(s.face):s.lipCol||handInk(s)}
 function handOutline(s,step){var w=s.w,h=s.h,y0=0,hh=h;if(s.band){y0=(h-s.band)/2;hh=s.band}
   if(s.shape==="circle"){var rx=w/2,ry=h/2,n=Math.max(28,Math.round(Math.PI*(rx+ry)/step)),out=[];for(var i=0;i<n;i++){var a=-Math.PI/2+2*Math.PI*i/n;out.push([rx+rx*Math.cos(a),ry+ry*Math.sin(a)])}return out}
   if(s.shape==="hill"){var m=Math.max(24,Math.round(Math.PI*(w/2+h)/2/step)),p=[];for(var j=0;j<=m;j++){var b=Math.PI+Math.PI*j/m;var q=[w/2+w/2*Math.cos(b),h+h*Math.sin(b)];if(j===0||j===m)q.open=true;p.push(q)}
@@ -64,9 +69,9 @@ function handShape(s){var R=handRnd(s.seed),body="",lip=s.lip||0,ldx=s.lipDx||0;
     o={t:hi+(tail&&tail.side==="t"?tail.depth:0),r:hi+(tail&&tail.side==="r"?tail.depth:0)+Math.max(0,ldx),b:hi+lip+(tail&&tail.side==="b"?tail.depth:0),l:hi+(tail&&tail.side==="l"?tail.depth:0)};
   if(s.ring){var g=(s.ringGap||3)+s.lw,RC=G.C.map(function(c){var q=[c[0]+c[2]*g,c[1]+c[3]*g,c[2],c[3],c[4]];return q}),RW=G.W.map(function(v){return v*1.15});
     body+='<path d="'+handRibbon(RC,RW,handGaps(s,{C:RC,per:G.per},handRnd(s.seed+7)),0,lip*0.5)+'" '+handPaint(s.ring)+'/>';var e=g+s.lw;o.t+=e;o.r+=e;o.b+=e;o.l+=e}
-  if(lip){body+=(s.face&&handCol(s.face)[3]>0.5?'<path d="'+handFace(G.C,ldx,lip)+'" '+handPaint(s.lipCol||ink)+'/>':"")+'<path d="'+handRibbon(G.C,G.W,gaps,ldx,lip)+'" '+handPaint(ink)+'/>'}
+  if(lip){body+=(s.face&&handCol(s.face)[3]>0.5?'<path d="'+handFace(G.C,ldx,lip)+'" '+handPaint(handLip(s))+'/>':"")+'<path d="'+handRibbon(G.C,G.W,gaps,ldx,lip)+'" '+handPaint(ink)+'/>'}
   if(s.face){var fc=handCol(s.face);if(fc[3]>0){var fd=handFace(G.C,0,0);
-    if(s.volume&&fc[3]>0.9){var sh=handCol(s.lipCol||ink),mix=[0,1,2].map(function(i){return Math.round(fc[i]+(sh[i]-fc[i])*0.16)}),up=Math.max(2,s.lw*1.3);
+    if(s.volume&&fc[3]>0.9){var sh=handCol(handLip(s)),mix=[0,1,2].map(function(i){return Math.round(fc[i]+(sh[i]-fc[i])*0.16)}),up=Math.max(2,s.lw*1.3);
       body+='<clipPath id="v"><path d="'+fd+'"/></clipPath><g clip-path="url(#v)"><path d="'+fd+'" fill="'+handHex(mix)+'"/><path d="'+handFace(G.C,0,-up)+'" '+handPaint(s.face)+'/></g>'}
     else body+='<path d="'+fd+'" '+handPaint(s.face)+'/>'}}
   if(s.stitch){var sg=s.lw+6,ic=handCol(ink);body+='<path d="M'+G.C.map(function(c){return handF(c[0]-c[2]*sg)+","+handF(c[1]-c[3]*sg)}).join("L")+'Z" fill="none" stroke="'+handHex(ic)+'" stroke-opacity=".25" stroke-width="'+handF(Math.max(1,s.lw*0.45))+'" stroke-dasharray="5 4"/>'}
@@ -86,8 +91,8 @@ function handSpec(el,cs){var shape=handVal(cs,"--hand");if(!shape||shape==="none
   if(tl){var q=tl.split(/[:\s]+/),side=q[0],at=q[1]||"50%",len=side==="t"||side==="b"?w:h,pos=/%$/.test(at)?parseFloat(at)/100*len:parseFloat(at);tail={side:side,pos:pos,depth:depth,half:depth*0.8,inside:!!el.dataset.tail}}
   var seed=el.dataset.seed!=null?+el.dataset.seed:(el.parentNode?Array.prototype.indexOf.call(el.parentNode.children,el):0)+String(el.className).length%7;
   return{shape:shape,w:w,h:h,r:tall?parseFloat(handVal(cs,"--ts-radius-xl"))||28:handLen(cs,"--hand-r"),seed:seed,lw:(parseFloat(handVal(cs,"--ts-outline-width"))||2)*(parseFloat(handVal(cs,"--hand-lw"))||1),lo:K.lo,hi:K.hi,breaks:handVal(cs,"--hand-breaks")?+handVal(cs,"--hand-breaks"):K.breaks,
-    amp:Math.min(parseFloat(handVal(cs,"--ts-wobble"))||0,Math.min(w,h)*0.06),lip:handLen(cs,"--hand-lip"),lipDx:handLen(cs,"--hand-lip-x"),face:handVal(cs,"--hand-face")==="auto"?cs.backgroundColor:handVal(cs,"--hand-face"),ink:handVal(cs,"--hand-ink")||handVal(cs,"--ts-outline"),
-    inkAlt:[handVal(cs,"--ts-outline"),handVal(cs,"--ts-shadow-hard"),handVal(cs,"--ts-ink"),handVal(cs,"--ts-sheet-open")],lipCol:handVal(cs,"--hand-lip-col")||handVal(cs,"--ts-shadow-hard"),shine:o.volume==="off"||handVal(cs,"--hand-shine")==="none"?"":handVal(cs,"--ts-shine"),
+    amp:Math.min(parseFloat(handVal(cs,"--ts-wobble"))||0,Math.min(w,h)*0.06),lip:handLen(cs,"--hand-lip"),lipDx:handLen(cs,"--hand-lip-x"),face:handVal(cs,"--hand-face")==="auto"?cs.backgroundColor:handVal(cs,"--hand-face"),ink:handVal(cs,"--hand-ink")||handVal(cs,"--ts-outline"),ground:handVal(cs,"--ts-bg"),
+    inkAlt:handVal(cs,"--hand-ink-swap")==="off"?[]:[handVal(cs,"--ts-outline"),handVal(cs,"--ts-shadow-hard"),handVal(cs,"--ts-ink"),handVal(cs,"--ts-sheet-open")],lipCol:handVal(cs,"--hand-lip-col")||handVal(cs,"--ts-shadow-hard"),shine:o.volume==="off"||handVal(cs,"--hand-shine")==="none"?"":handVal(cs,"--ts-shine"),
     volume:o.volume!=="off"&&handVal(cs,"--hand-volume")==="on",ring:handVal(cs,"--hand-ring"),ringGap:handLen(cs,"--ts-focus-gap")||3,tail:tail,band:handLen(cs,"--hand-band"),open:handVal(cs,"--hand-open"),stitch:handVal(cs,"--hand-stitch")==="on"||el.classList.contains("ts-drawn--stitch")}}
 function handFitOne(el){if(!el||!el.matches||!el.matches(HAND_PARTS))return;var cs=getComputedStyle(el),s=handSpec(el,cs);
   if(!s){if(el.dataset.handk){delete el.dataset.handk;el.style.removeProperty("--hand-up");el.style.removeProperty("--hand-down");el.classList.remove("ts-drawn--on")}return}

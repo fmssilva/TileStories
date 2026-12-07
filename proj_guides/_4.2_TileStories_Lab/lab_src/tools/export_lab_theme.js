@@ -74,7 +74,7 @@ fs.readdirSync(path.join(SRC, 'components')).filter(f => f.endsWith('.css')).sor
 });
 theme.hand = { generator: 'components/frames.js handShape(spec); Unity: TsRoughFrame (Painter2D)', kinds: ctx.HAND_KINDS,
   hand: { lo: 0.62, hi: 1.32, breaks: 1, source: 'Materials > Balloon > lineLo / lineHi / lineBreaks' },
-  spec: ['shape', 'w', 'h', 'r', 'seed', 'lw', 'lo', 'hi', 'breaks', 'amp', 'lip', 'lipDx', 'face', 'ink', 'inkAlt', 'lipCol', 'shine', 'volume', 'ring', 'ringGap', 'tail', 'band', 'open', 'stitch'],
+  spec: ['shape', 'w', 'h', 'r', 'seed', 'lw', 'lo', 'hi', 'breaks', 'amp', 'lip', 'lipDx', 'face', 'ink', 'ground', 'inkAlt', 'lipCol', 'shine', 'volume', 'ring', 'ringGap', 'tail', 'band', 'open', 'stitch'],
   parts: handParts };
 const PANELS = ['panel', 'sheet', 'dialog'];
 theme.panels = PANELS.filter(id => ctx.COMPONENTS[id]).map(id => ({ key: id, name: ctx.COMPONENTS[id].name,
