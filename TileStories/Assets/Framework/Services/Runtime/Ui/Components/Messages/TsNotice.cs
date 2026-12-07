@@ -41,6 +41,7 @@ namespace TileStories.Services
         {
             AddToClassList(Block);
             Add(TsParts.Frame());
+            TsParts.Volume(this);
             _disc.AddToClassList(Block + "__status");
             Add(_disc);
             _iconBox.AddToClassList(Block + "__icon");

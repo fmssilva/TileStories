@@ -27,6 +27,7 @@ namespace TileStories.Services
             RemoveFromClassList(ussClassName);
             AddToClassList(Block);
             TsParts.AddFrameAndRing(this);
+            TsParts.Volume(this);
             _words.AddToClassList(Block + "__words");
             Add(_words);
             Words = words;

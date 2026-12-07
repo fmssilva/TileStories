@@ -32,6 +32,7 @@ namespace TileStories.Services
             _disc.Add(new TsRing());
             _disc.Add(_icon);
             _disc.Add(_dot);
+            TsParts.Volume(_disc);
             Add(_disc);
             Icon = icon;
             Kind = kind;

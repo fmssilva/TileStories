@@ -32,6 +32,7 @@ namespace TileStories.Services
             RemoveFromClassList(ussClassName);
             AddToClassList(Block);
             TsParts.AddFrameAndRing(this);
+            TsParts.Volume(this);
             _dot.AddToClassList(Block + "__dot");
             _arrow.AddToClassList(Block + "__arrow");
             _name.AddToClassList(Block + "__name");

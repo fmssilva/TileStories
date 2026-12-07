@@ -40,6 +40,8 @@
 .ts-glass-vol .ts-panel--glass > .ts-volume, .ts-glass-vol .ts-mat-glass > .ts-volume { display: flex; --vol: "glass"; }
 .ts-glass-vol .ts-panel--solid > .ts-volume, .ts-glass-vol .ts-sheet > .ts-volume, .ts-glass-vol .ts-dialog > .ts-volume,
 .ts-glass-vol .ts-mat-solid--lip > .ts-volume, .ts-glass-vol .ts-mat-solid--lip-s > .ts-volume { display: flex; --vol: "solid"; }
+.ts-glass-vol .ts-ibtn--over-media > .ts-ibtn__disc > .ts-volume, .ts-glass-vol .ts-btn--over-media > .ts-volume, .ts-glass-vol .ts-chip--over-media > .ts-volume,
+.ts-glass-vol .ts-pointer > .ts-volume, .ts-glass-vol .ts-message--toast > .ts-volume { display: flex; --vol: "glass"; }
 .ts-style-balloons .ts-volume, .ts-glass-vol .ts-panel--nested > .ts-volume { display: none; }
 
 /* ----- Sheet and grabber: the card's ground with the top corners at its host's foot; Peek, Half, Full (the scrim behind) ----- */
