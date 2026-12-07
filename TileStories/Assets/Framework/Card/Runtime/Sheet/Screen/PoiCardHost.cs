@@ -342,10 +342,13 @@ namespace TileStories.Card
             var scroll = Sheet.Stack.Scroll;
             var offset = scroll.scrollOffset;
             Show(ShownPoiId);
-            // - a new stack starts at the top and has a new height: ask for the old offset now (clamped to what fits), and once more after the
-            //   layout pass that measures the new content
+            // - a new stack starts at the top and has a new height: ask for the old offset now (clamped to what fits), and on the next two
+            //   ticks, after the layout pass that measures the new content. Two, not one: a ScrollTo still in flight (Unity re-applies it
+            //   every tick while anything on the panel animates, up to 60 ticks) aims at a pooled slot that may hold another block now; it
+            //   moves the stack once, the next tick puts the place back, and Unity, seeing the offset changed under it, gives up
             scroll.scrollOffset = offset;
-            scroll.schedule.Execute(() => scroll.scrollOffset = offset);
+            int ticks = 0;
+            scroll.schedule.Execute(() => scroll.scrollOffset = offset).Every(0).Until(() => ticks++ >= 2);
         }
 
         // The developer-only demo card gets its turn (the dev hook: off by default, never in a release build)
