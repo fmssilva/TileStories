@@ -121,7 +121,12 @@ namespace TileStories.AppShell
             bool shown = count > 1;
             Dots.Set(shown ? count : 0, at);
             DotsPill.EnableInClassList(Block + "__dots--off", !shown);
-            if (shown) UIAccessibility.SetRoleAndLabel(DotsPill, "img", string.Format(CultureInfo.InvariantCulture, AppWords.Get("gd_pg_dots"), at + 1, count));
+            if (shown)
+            {
+                string said = string.Format(CultureInfo.InvariantCulture, AppWords.Get("gd_pg_dots"), at + 1, count);
+                UIAccessibility.SetRoleAndLabel(DotsPill, "img", said);
+                Dots.CountText = string.Format(CultureInfo.InvariantCulture, AppWords.Get("viewer_position"), at + 1, count);
+            }
         }
 
         // The language chip: the wall's languages (shown with two or more), the visitor's marked; pick: a segment tapped

@@ -33,7 +33,7 @@ namespace TileStories.Editor.Tests
             {
                 foreach (var d in from.All)
                 {
-                    if (d.LabOnly) continue;
+                    if (d.LabOnly && d.Kind != TokenKind.Shadows) continue;
                     var keep = ThemeTableImport.UnityKeeps.FirstOrDefault(k => unityNamed && k.token == d.Name && mode != null && k.mode == mode);
                     to.Add(keep.token != null ? new TokenDef(d.Name, d.Kind, keep.value, d.State) : d);
                 }

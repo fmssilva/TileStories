@@ -40,7 +40,8 @@ namespace TileStories.Editor.Tests
                 W = Num(s, "w"), H = Num(s, "h"), R = Num(s, "r"), Seed = (int)Num(s, "seed"), Lw = Num(s, "lw"), Lo = Num(s, "lo"), Hi = Num(s, "hi"),
                 Breaks = Num(s, "breaks"), Amp = Num(s, "amp"), Lip = Num(s, "lip"), LipDx = Num(s, "lipDx"), RingGap = Num(s, "ringGap"),
                 Face = Col(Str(s, "face")), Ink = Col(Str(s, "ink")), LipCol = Col(Str(s, "lipCol")), Shine = Col(Str(s, "shine")), Ring = Col(Str(s, "ring")),
-                Volume = s.Get("volume") is JsonBool b && b.Value,
+                Volume = s.Get("volume") is JsonBool b && b.Value, Ground = Col(Str(s, "ground")),
+                InkAlt = s.Get("inkAlt") is JsonArray alt ? alt.Items.Cast<JsonString>().Select(a => Col(a.Value)).ToArray() : new Color[0],
             };
             if (s.Get("tail") is JsonObject t)
                 spec.Tail = new HandTail { Side = Str(t, "side")[0], Pos = Num(t, "pos"), Depth = Num(t, "depth"), Half = Num(t, "half"), Inside = t.Get("inside") is JsonBool i && i.Value };
@@ -100,6 +101,37 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(cream, HandShapeRule.Ink(spec), "a navy line on a navy face turns cream");
             spec.Face = cream;
             Assert.AreEqual(navy, HandShapeRule.Ink(spec), "a line already readable on its face stays");
+        }
+
+        private static void SameColour(Color want, Color got, string what) =>
+            Assert.That(new[] { got.r - want.r, got.g - want.g, got.b - want.b }, Has.All.InRange(-0.006f, 0.006f), what + ": " + want + " vs " + got);
+
+        [Test]
+        public void TheInkAndTheLip_AreTheLabs_OnALightFaceAndWhereTheGroundIsDark()
+        {
+            foreach (var sample in Samples())
+            {
+                var spec = Spec((JsonObject)sample.Get("spec"));
+                SameColour(Col(Str(sample, "ink")), HandShapeRule.Ink(spec), spec.Shape + " ink");
+                SameColour(Col(Str(sample, "lip")), HandShapeRule.Lip(spec), spec.Shape + " lip");
+            }
+        }
+
+        [Test]
+        public void OnADarkGround_TheLineIsMeasuredAgainstTheGround_AndTheLipIsTheFacesDeeperTone()
+        {
+            var cream = new Color(0.96f, 0.94f, 0.88f);
+            var navy = new Color(0.1f, 0.12f, 0.23f);
+            var ground = new Color(0.06f, 0.06f, 0.05f);
+            var spec = new HandSpec { Face = cream, Ink = cream, InkAlt = new[] { navy }, Ground = ground, LipCol = Color.black };
+            Assert.AreEqual(cream, HandShapeRule.Ink(spec), "a cream line stays on a cream face over a dark ground: it reads against the ground");
+            SameColour(HandShapeRule.Deep(cream), HandShapeRule.Lip(spec), "a light face's lip is its deeper tone");
+            Assert.Less(HandShapeRule.Deep(cream).grayscale, cream.grayscale * 0.7f, "deeper means darker");
+            spec.Ground = Color.clear;
+            Assert.AreEqual(navy, HandShapeRule.Ink(spec), "without a ground the light rule holds: against the face");
+            spec.Ground = ground;
+            spec.InkAlt = new Color[0];
+            Assert.AreEqual(cream, HandShapeRule.Ink(spec), "a switch (no alternative) keeps its line");
         }
 
         private static bool InsideOrOn(Vector2 p, Vector2[] poly, float tolerance)

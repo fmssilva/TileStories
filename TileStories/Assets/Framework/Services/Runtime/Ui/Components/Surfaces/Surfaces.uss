@@ -35,6 +35,13 @@
 .ts-style-balloons .ts-panel--nested > .ts-frame { display: none; }
 .ts-style-balloons .ts-panel--nested { background-color: var(--ts-surface-2); }
 
+/* Premium's volume (TsVolume): the glass or solid shadows of the Glass style's Volume option, where the Lab wears them */
+.ts-volume { position: absolute; left: 0; top: 0; right: 0; bottom: 0; display: none; }
+.ts-glass-vol .ts-panel--glass > .ts-volume, .ts-glass-vol .ts-mat-glass > .ts-volume { display: flex; --vol: "glass"; }
+.ts-glass-vol .ts-panel--solid > .ts-volume, .ts-glass-vol .ts-sheet > .ts-volume, .ts-glass-vol .ts-dialog > .ts-volume,
+.ts-glass-vol .ts-mat-solid--lip > .ts-volume, .ts-glass-vol .ts-mat-solid--lip-s > .ts-volume { display: flex; --vol: "solid"; }
+.ts-style-balloons .ts-volume, .ts-glass-vol .ts-panel--nested > .ts-volume { display: none; }
+
 /* ----- Sheet and grabber: the card's ground with the top corners at its host's foot; Peek, Half, Full (the scrim behind) ----- */
 .ts-sheet__layer { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 .ts-sheet__dim { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: var(--ts-scrim); display: none; }

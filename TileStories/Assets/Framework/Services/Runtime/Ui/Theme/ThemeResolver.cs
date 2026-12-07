@@ -15,6 +15,7 @@ namespace TileStories.Services
         private readonly Dictionary<string, float> _pixels = new();
         private readonly Dictionary<string, string> _roles = new();
         private readonly Dictionary<string, string> _easings = new();
+        private readonly Dictionary<string, string> _shadows = new();
 
         public ThemeResolver(params ThemeTokenSet[] sets)
         {
@@ -25,6 +26,7 @@ namespace TileStories.Services
         {
             if (set == null) return;
             foreach (var token in set.colours) Lay(token, _colours, token.value);
+            foreach (var token in set.shadows) Lay(token, _shadows, token.value);
             foreach (var token in set.numbers) Lay(token, _numbers, token.value);
             foreach (var token in set.tints) Lay(token, _numbers, token.value);
             // - a duration reads as its seconds (a view's own tween: the tiles loader's beat)
@@ -80,6 +82,13 @@ namespace TileStories.Services
         {
             easing = "";
             return !string.IsNullOrEmpty(token) && _easings.TryGetValue(Target(token), out easing);
+        }
+
+        // The shadow list `token` ("--ts-glass-volume") has in this look, as the Lab writes it; false when the theme holds none
+        public bool TryText(string token, out string text)
+        {
+            text = "";
+            return !string.IsNullOrEmpty(token) && _shadows.TryGetValue(Target(token), out text);
         }
 
         // The colour `token` ("--ts-accent") has in this look; false when the theme holds no such colour

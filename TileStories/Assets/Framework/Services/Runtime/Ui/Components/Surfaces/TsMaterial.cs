@@ -27,6 +27,7 @@ namespace TileStories.Services
                 var frame = TsParts.Frame();
                 frame.name = FrameName;
                 el.Insert(0, frame);
+                TsParts.Volume(el);
             }
         }
 

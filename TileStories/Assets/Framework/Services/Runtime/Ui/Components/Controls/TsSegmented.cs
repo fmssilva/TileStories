@@ -67,6 +67,7 @@ namespace TileStories.Services
             item.RemoveFromClassList(Button.ussClassName);
             item.AddToClassList(Block + "__item");
             item.Add(TsParts.Frame());
+            item.Add(new TsVolume { name = "volume" });
             item.Add(new TsIcon("check") { name = "check" });
             var label = new Label(words) { name = "words", pickingMode = PickingMode.Ignore };
             label.AddToClassList(Block + "__words");

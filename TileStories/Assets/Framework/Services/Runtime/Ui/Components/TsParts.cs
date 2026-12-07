@@ -41,6 +41,13 @@ namespace TileStories.Services
             return frame;
         }
 
+        public static TsVolume Volume(VisualElement root)
+        {
+            var volume = new TsVolume { name = "volume" };
+            root.Insert(0, volume);
+            return volume;
+        }
+
         // Playful's frame and the focus ring: two non-picking children behind the part's content
         public static void AddFrameAndRing(VisualElement root)
         {

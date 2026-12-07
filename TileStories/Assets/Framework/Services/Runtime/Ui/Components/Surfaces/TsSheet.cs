@@ -35,6 +35,7 @@ namespace TileStories.Services
             hierarchy.Add(_dim);
             _surface.AddToClassList(Block);
             TsParts.AddFrameAndRing(_surface);
+            TsParts.Volume(_surface);
             _grab = new Button(Next) { name = "grabber" };
             _grab.RemoveFromClassList(Button.ussClassName);
             _grab.AddToClassList(Block + "__grab");

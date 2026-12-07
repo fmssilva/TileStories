@@ -29,6 +29,8 @@ namespace TileStories.Editor.Tests
             // - the Navigation bar's own token sheet (.clinerules/30 S1: a component's sizes in its *Tokens.uss): its px are token definitions
             ["Assets/Framework/Services/Runtime/Ui/Components/Nav/NavTokens.uss"] = 8,
             ["Assets/Framework/Services/Runtime/Ui/Shared/SafeAreaHelper.cs"] = 4,
+            ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/HandShapeRule.cs"] = 1,
+            ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/VolumeRule.cs"] = 6,
             // - computed poses, no literal: the effect's frame (translate, scale, rotate) and the parallax offset
             ["Assets/Framework/Services/Runtime/Ui/Effects/UiEffectDriver.cs"] = 3,
             ["Assets/Framework/Services/Runtime/Ui/Effects/UiEffects.cs"] = 1,

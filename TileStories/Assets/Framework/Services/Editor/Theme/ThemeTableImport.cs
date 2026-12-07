@@ -172,7 +172,7 @@ namespace TileStories.Editor
             var s = new ThemeTokenSet();
             foreach (var t in from.InOrder())
             {
-                if (t.LabOnly) continue;
+                if (t.LabOnly && t.Kind != TokenKind.Shadows) continue;
                 string role = ThemeTableRule.RefOf(t.Value) ?? "";
                 string note = notes.TryGetValue(t.Name, out var n) ? n : "";
                 bool r = role != "";

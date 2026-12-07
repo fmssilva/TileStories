@@ -21,6 +21,7 @@ namespace TileStories.Services
         {
             AddToClassList(Block);
             TsParts.AddFrameAndRing(this);
+            TsParts.Volume(this);
             Kind = kind;
         }
 

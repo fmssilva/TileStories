@@ -505,7 +505,7 @@ namespace TileStories.Tests
             {
                 var on = l.Seg.Items[1];
                 Assert.IsTrue(on.ClassListContains("ts-seg__item--on"), $"{l}: the chosen segment is marked");
-                var expected = Token(l, l.Style == "playful" ? "--ts-accent" : "--ts-surface");
+                var expected = Token(l, l.Style == "playful" ? "--ts-accent" : "--ts-chosen-face");
                 AssertColour(expected, Ground(on), $"{l}: the chosen segment's ground ({(l.Style == "playful" ? "accent fill" : "raised thumb")})");
                 AssertColour(new Color(0, 0, 0, 0), Ground(l.Seg.Items[0]), $"{l}: an unchosen segment lays no ground");
                 Assert.IsFalse(l.Seg.IsList, $"{l}: short words stay segments");

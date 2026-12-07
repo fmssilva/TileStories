@@ -46,6 +46,7 @@
     --hand-lip-x: "--ts-outline-width";
     --hand-lip-col: var(--ts-shadow-hard);
     --hand-lw: 0.85;
+    --hand-ink-swap: "off";
 }
 .ts-style-balloons .ts-switch:checked > .unity-toggle__input { background-color: var(--ts-clear); }
 .ts-style-balloons .ts-switch:checked > .unity-toggle__input > .ts-frame { --hand-face: var(--ts-accent); }
@@ -88,6 +89,9 @@
 .ts-seg__item > .ts-icon { display: none; width: var(--ts-icon-size); height: var(--ts-icon-size); margin-right: var(--ts-space-1); }
 .ts-seg__item--on { background-color: var(--ts-surface); border-width: var(--ts-line-width); border-color: var(--ts-control-edge); }
 .ts-seg__item--on > .ts-seg__words { color: var(--ts-ink); }
+.ts-seg__item--on { background-color: var(--ts-chosen-face); }
+.ts-style-glass .ts-seg__item--on > .ts-volume { display: flex; --vol: "chosen"; }
+.ts-style-glass .ts-seg--list .ts-seg__item--on > .ts-volume, .ts-style-glass .ts-seg--selected-fill .ts-seg__item--on > .ts-volume { display: none; }
 .ts-seg--selected-fill .ts-seg__item--on, .ts-style-balloons .ts-seg--selected-auto .ts-seg__item--on { background-color: var(--ts-accent); border-width: 0; }
 .ts-seg--selected-fill .ts-seg__item--on > .ts-seg__words, .ts-seg--selected-fill .ts-seg__item--on > .ts-icon,
 .ts-style-balloons .ts-seg--selected-auto .ts-seg__item--on > .ts-seg__words, .ts-style-balloons .ts-seg--selected-auto .ts-seg__item--on > .ts-icon { color: var(--ts-on-accent); }

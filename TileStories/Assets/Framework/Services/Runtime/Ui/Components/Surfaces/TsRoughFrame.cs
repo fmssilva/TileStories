@@ -28,10 +28,11 @@ namespace TileStories.Services
         private static readonly CustomStyleProperty<string> ShineProperty = new("--hand-shine");
         private static readonly CustomStyleProperty<string> OpenProperty = new("--hand-open");
         private static readonly CustomStyleProperty<string> StitchProperty = new("--hand-stitch");
+        private static readonly CustomStyleProperty<string> InkSwapProperty = new("--hand-ink-swap");
 
         private struct Contract
         {
-            public string Shape, Lip, LipX, Radius, Volume, Shine, Open, Stitch;
+            public string Shape, Lip, LipX, Radius, Volume, Shine, Open, Stitch, InkSwap;
             public Color Face, Ink, LipCol, Ring;
             public bool HasInk, HasLipCol;
             public float Line, Breaks;
@@ -88,6 +89,7 @@ namespace TileStories.Services
             s.TryGetValue(ShineProperty, out c.Shine);
             s.TryGetValue(OpenProperty, out c.Open);
             s.TryGetValue(StitchProperty, out c.Stitch);
+            s.TryGetValue(InkSwapProperty, out c.InkSwap);
             return c;
         }
 
@@ -132,7 +134,8 @@ namespace TileStories.Services
                 Lw = Px(theme, "--ts-outline-width") * _c.Line, Lo = line.lo, Hi = line.hi, Breaks = _c.HasBreaks ? _c.Breaks : line.breaks,
                 Amp = Mathf.Min(wobble, Mathf.Min(w, h) * 0.06f), Lip = Px(theme, _c.Lip), LipDx = Px(theme, _c.LipX),
                 Face = _c.Face, Ink = _c.HasInk ? _c.Ink : Colour(theme, "--ts-outline"),
-                InkAlt = new[] { Colour(theme, "--ts-outline"), Colour(theme, "--ts-shadow-hard"), Colour(theme, "--ts-ink"), Colour(theme, "--ts-sheet-open") },
+                InkAlt = Clean(_c.InkSwap) == "off" ? System.Array.Empty<Color>() : new[] { Colour(theme, "--ts-outline"), Colour(theme, "--ts-shadow-hard"), Colour(theme, "--ts-ink"), Colour(theme, "--ts-sheet-open") },
+                Ground = Colour(theme, "--ts-bg"),
                 LipCol = _c.HasLipCol ? _c.LipCol : Colour(theme, "--ts-shadow-hard"),
                 Shine = !line.volume || Clean(_c.Shine) == "none" ? default : Colour(theme, "--ts-shine"),
                 Volume = line.volume && Clean(_c.Volume) == "on", Ring = _c.Ring, RingGap = Px(theme, "--ts-focus-gap") is var g && g > 0 ? g : 3,

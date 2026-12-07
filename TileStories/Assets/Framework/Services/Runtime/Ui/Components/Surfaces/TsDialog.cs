@@ -24,6 +24,7 @@ namespace TileStories.Services
             AddToClassList(Block + "__scrim");
             _panel.AddToClassList(Block);
             TsParts.AddFrameAndRing(_panel);
+            TsParts.Volume(_panel);
             _title.AddToClassList(Block + "__title");
             _body.AddToClassList(Block + "__body");
             _actions.AddToClassList(Block + "__actions");

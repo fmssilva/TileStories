@@ -19,13 +19,13 @@ namespace TileStories.Services
         public HandShapeKind Shape = HandShapeKind.Box;
         public double W, H, R, Lw = 2, Lo = 0.62, Hi = 1.32, Breaks = 1, Amp, Lip, LipDx, RingGap = 3, Band, Step = 3;
         public int Seed;
-        public Color Face, Ink, LipCol, Shine, Ring;
+        public Color Face, Ink, LipCol, Shine, Ring, Ground;
         public Color[] InkAlt = Array.Empty<Color>();
         public bool Volume, OpenBottom, Stitch;
         public HandTail Tail;
 
         public string Key() =>
-            $"{Shape}|{W:0.##}|{H:0.##}|{R:0.##}|{Seed}|{Lw:0.###}|{Lo}|{Hi}|{Breaks}|{Amp:0.##}|{Lip:0.##}|{LipDx:0.##}|{RingGap}|{Band}|{Face}|{Ink}|{LipCol}|{Shine}|{Ring}|{string.Join(",", InkAlt)}|{Volume}|{OpenBottom}|{Stitch}|{(Tail == null ? "" : $"{Tail.Side}{Tail.Pos:0.#}/{Tail.Depth}/{Tail.Inside}")}";
+            $"{Shape}|{W:0.##}|{H:0.##}|{R:0.##}|{Seed}|{Lw:0.###}|{Lo}|{Hi}|{Breaks}|{Amp:0.##}|{Lip:0.##}|{LipDx:0.##}|{RingGap}|{Band}|{Face}|{Ink}|{LipCol}|{Ground}|{Shine}|{Ring}|{string.Join(",", InkAlt)}|{Volume}|{OpenBottom}|{Stitch}|{(Tail == null ? "" : $"{Tail.Side}{Tail.Pos:0.#}/{Tail.Depth}/{Tail.Inside}")}";
     }
 
     public struct HandPoly
@@ -63,14 +63,32 @@ namespace TileStories.Services
 
         private static double Round(double v) => Math.Floor(v + 0.5);
 
+        public static bool Dark(HandSpec s) => s.Ground.a > 0.5f && Lum(s.Ground) < Lum(s.Ink);
+
+        private static double Lum(Color c) => 0.2126 * c.linear.r + 0.7152 * c.linear.g + 0.0722 * c.linear.b;
+
+        public static Color Deep(Color c)
+        {
+            double r = c.r, g = c.g, b = c.b, mx = Math.Max(r, Math.Max(g, b)), mn = Math.Min(r, Math.Min(g, b)), l = (mx + mn) / 2, d = mx - mn, h = 0;
+            if (d > 0) h = mx == r ? ((g - b) / d + 6) % 6 : mx == g ? (b - r) / d + 2 : (r - g) / d + 4;
+            l *= 0.5;
+            double ch = Math.Min(d, 1 - Math.Abs(2 * l - 1)), x = ch * (1 - Math.Abs(h % 2 - 1)), m = l - ch / 2;
+            double[] q = h < 1 ? new[] { ch, x, 0 } : h < 2 ? new[] { x, ch, 0 } : h < 3 ? new[] { 0, ch, x } : h < 4 ? new[] { 0, x, ch } : h < 5 ? new[] { x, 0, ch } : new[] { ch, 0, x };
+            return new Color((float)(q[0] + m), (float)(q[1] + m), (float)(q[2] + m), 1f);
+        }
+
+        public static Color Lip(HandSpec s) =>
+            Dark(s) && s.Face.a > 0.5f && Ratio(s.Face, s.Ground) >= 3 ? Deep(s.Face) : s.LipCol.a > 0 ? s.LipCol : Ink(s);
+
         public static Color Ink(HandSpec s)
         {
             if (s.Face.a < 0.5f) return s.Ink;
             Color best = s.Ink;
-            double r = Ratio(s.Ink, s.Face);
+            var on = Dark(s) ? s.Ground : s.Face;
+            double r = Ratio(s.Ink, on);
             foreach (var c in s.InkAlt)
             {
-                double q = Ratio(c, s.Face);
+                double q = Ratio(c, on);
                 if (r < 3 && q > r) { best = c; r = q; }
             }
             return best;
@@ -256,7 +274,7 @@ namespace TileStories.Services
             }
             if (lip != 0)
             {
-                if (s.Face.a > 0.5f) Add(geo, Face(G.C, ldx, lip), s.LipCol.a > 0 ? s.LipCol : ink);
+                if (s.Face.a > 0.5f) Add(geo, Face(G.C, ldx, lip), Lip(s));
                 Ribbon(geo, G.C, G.W, G.Open, gaps, ldx, lip, ink);
             }
             if (s.Face.a > 0)
@@ -264,7 +282,7 @@ namespace TileStories.Services
                 var fd = Face(G.C, 0, 0);
                 if (s.Volume && s.Face.a > 0.9f)
                 {
-                    var sh = s.LipCol.a > 0 ? s.LipCol : ink;
+                    var sh = Lip(s);
                     Color mix = (Color32)Color.Lerp(s.Face, sh, 0.16f);
                     mix.a = 1f;
                     Add(geo, fd, mix);

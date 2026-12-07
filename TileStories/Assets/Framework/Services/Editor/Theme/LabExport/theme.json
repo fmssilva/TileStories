@@ -645,6 +645,12 @@
    ],
    "shadows": [
     {
+     "name": "--ts-chosen-volume",
+     "value": "0 0 0 0 transparent",
+     "state": "developer",
+     "lab": true
+    },
+    {
      "name": "--ts-shadow-floating",
      "value": "0 2px 8px var(--ts-elevation-1)",
      "state": "approved",
@@ -884,6 +890,11 @@
        "name": "--ts-surface",
        "value": "--ts-pal-glass-grey-50",
        "state": "unity"
+      },
+      {
+       "name": "--ts-chosen-face",
+       "value": "--ts-surface",
+       "state": "developer"
       },
       {
        "name": "--ts-surface-2",
@@ -2049,6 +2060,11 @@
       {
        "name": "--ts-surface",
        "value": "#26231F",
+       "state": "developer"
+      },
+      {
+       "name": "--ts-chosen-face",
+       "value": "--ts-surface",
        "state": "developer"
       },
       {
@@ -5129,6 +5145,11 @@
       "state": "unity"
      },
      {
+      "name": "--ts-pal-glass-stone-25",
+      "value": "#FCFAF5",
+      "state": "unity"
+     },
+     {
       "name": "--ts-pal-glass-stone-50-c",
       "value": "#F4F0E8",
       "state": "unity"
@@ -5251,6 +5272,11 @@
          "name": "--ts-wall-label",
          "value": "--ts-glass-over",
          "state": "developer"
+        },
+        {
+         "name": "--ts-positive",
+         "value": "#1F6038",
+         "state": "developer"
         }
        ],
        "numbers": [
@@ -5263,13 +5289,25 @@
        "shadows": [
         {
          "name": "--ts-glass-volume",
-         "value": "inset 0 1.5px 0 rgba(255,255,255,.7), inset 0 0 0 1px rgba(255,255,255,.4), inset 0 -12px 16px -10px rgba(20,17,13,.10)",
+         "value": "inset 0 2px 0 #FFFFFF, inset 0 0 0 1.5px #FFFFFF, inset 0 34px 26px -18px #FFFFFF, inset 0 -24px 26px -14px rgba(20,17,13,.30), inset 0 -1px 0 rgba(20,17,13,.16)",
          "state": "developer",
          "lab": true
         },
         {
          "name": "--ts-glass-drop",
-         "value": "0 8px 20px -6px rgba(20,17,13,.22), 0 1px 3px rgba(20,17,13,.14)",
+         "value": "0 0 0 1px rgba(20,17,13,.30), 0 3px 6px rgba(20,17,13,.20), 0 22px 40px -12px rgba(20,17,13,.44)",
+         "state": "developer",
+         "lab": true
+        },
+        {
+         "name": "--ts-solid-volume",
+         "value": "inset 0 2px 0 #FFFFFF, inset 0 0 0 1.5px #FFFFFF, inset 0 -26px 28px -16px rgba(20,17,13,.14), inset 0 -1px 0 rgba(20,17,13,.14)",
+         "state": "developer",
+         "lab": true
+        },
+        {
+         "name": "--ts-solid-drop",
+         "value": "0 0 0 1px rgba(20,17,13,.26), 0 3px 6px rgba(20,17,13,.18), 0 22px 40px -12px rgba(20,17,13,.40)",
          "state": "developer",
          "lab": true
         }
@@ -5283,6 +5321,11 @@
         {
          "name": "--ts-glass-tint",
          "value": "#1A1B1E",
+         "state": "developer"
+        },
+        {
+         "name": "--ts-chosen-face",
+         "value": "#48484E",
          "state": "developer"
         },
         {
@@ -5309,6 +5352,26 @@
          "name": "--ts-wall-label",
          "value": "--ts-glass-over",
          "state": "developer"
+        },
+        {
+         "name": "--ts-glass-over-ink",
+         "value": "--ts-pal-glass-stone-25",
+         "state": "developer"
+        },
+        {
+         "name": "--ts-elevation-1",
+         "value": "#000000@0.45",
+         "state": "developer"
+        },
+        {
+         "name": "--ts-elevation-2",
+         "value": "#000000@0.55",
+         "state": "developer"
+        },
+        {
+         "name": "--ts-elevation-3",
+         "value": "#000000@0.6",
+         "state": "developer"
         }
        ],
        "numbers": [
@@ -5321,13 +5384,31 @@
        "shadows": [
         {
          "name": "--ts-glass-volume",
-         "value": "inset 0 1.5px 0 rgba(255,255,255,.38), inset 0 0 0 1px rgba(255,255,255,.10), inset 0 16px 18px -14px rgba(255,255,255,.14), inset 0 -14px 18px -10px rgba(0,0,0,.55)",
+         "value": "inset 0 1px 0 rgba(255,255,255,.85), inset 0 0 0 1px rgba(255,255,255,.24), inset 0 18px 20px -14px rgba(255,255,255,.18), inset 0 -16px 20px -10px rgba(0,0,0,.55)",
          "state": "developer",
          "lab": true
         },
         {
          "name": "--ts-glass-drop",
-         "value": "0 10px 24px -6px rgba(0,0,0,.55), 0 2px 4px rgba(0,0,0,.35)",
+         "value": "0 0 0 1px rgba(0,0,0,.5), 0 2px 4px rgba(0,0,0,.4), 0 14px 30px -8px rgba(0,0,0,.6)",
+         "state": "developer",
+         "lab": true
+        },
+        {
+         "name": "--ts-solid-volume",
+         "value": "inset 0 1px 0 rgba(255,255,255,.5), inset 0 0 0 1px rgba(255,255,255,.13), inset 0 18px 20px -14px rgba(255,255,255,.08)",
+         "state": "developer",
+         "lab": true
+        },
+        {
+         "name": "--ts-chosen-volume",
+         "value": "inset 0 1px 0 rgba(255,255,255,.5), inset 0 0 0 1px rgba(255,255,255,.2), 0 2px 6px rgba(0,0,0,.5)",
+         "state": "developer",
+         "lab": true
+        },
+        {
+         "name": "--ts-solid-drop",
+         "value": "0 0 0 1px rgba(0,0,0,.45), 0 2px 4px rgba(0,0,0,.40), 0 14px 30px -10px rgba(0,0,0,.60)",
          "state": "developer",
          "lab": true
         }
@@ -6905,6 +6986,7 @@
     "lipDx",
     "face",
     "ink",
+    "ground",
     "inkAlt",
     "lipCol",
     "shine",
@@ -7418,6 +7500,7 @@
      "decls": [
       "--hand:pill",
       "--hand-face:var(--ts-line)",
+      "--hand-ink-swap:off",
       "--hand-lip:var(--ts-outline-width)",
       "--hand-lip-x:var(--ts-outline-width)",
       "--hand-lip-col:var(--ts-shadow-hard)",
@@ -8359,6 +8442,10 @@
       "#F6F1E8"
      ],
      [
+      "--ts-pal-glass-stone-25",
+      "#FCFAF5"
+     ],
+     [
       "--ts-pal-glass-stone-50-c",
       "#F4F0E8"
      ],
@@ -9007,6 +9094,10 @@
       "0"
      ],
      [
+      "--ts-chosen-volume",
+      "0 0 0 0 transparent"
+     ],
+     [
       "--ts-shadow-floating",
       "0 2px 8px var(--ts-elevation-1)"
      ],
@@ -9180,6 +9271,10 @@
      ],
      [
       "--ts-surface",
+      "#FFFFFF"
+     ],
+     [
+      "--ts-chosen-face",
       "#FFFFFF"
      ],
      [
@@ -9964,7 +10059,7 @@
      ],
      [
       "--ts-positive",
-      "#2F7A4B"
+      "#1F6038"
      ],
      [
       "--ts-on-positive",
@@ -10116,11 +10211,19 @@
      ],
      [
       "--ts-glass-volume",
-      "inset 0 1.5px 0 rgba(255,255,255,.7), inset 0 0 0 1px rgba(255,255,255,.4), inset 0 -12px 16px -10px rgba(20,17,13,.10)"
+      "inset 0 2px 0 #FFFFFF, inset 0 0 0 1.5px #FFFFFF, inset 0 34px 26px -18px #FFFFFF, inset 0 -24px 26px -14px rgba(20,17,13,.30), inset 0 -1px 0 rgba(20,17,13,.16)"
      ],
      [
       "--ts-glass-drop",
-      "0 8px 20px -6px rgba(20,17,13,.22), 0 1px 3px rgba(20,17,13,.14)"
+      "0 0 0 1px rgba(20,17,13,.30), 0 3px 6px rgba(20,17,13,.20), 0 22px 40px -12px rgba(20,17,13,.44)"
+     ],
+     [
+      "--ts-solid-volume",
+      "inset 0 2px 0 #FFFFFF, inset 0 0 0 1.5px #FFFFFF, inset 0 -26px 28px -16px rgba(20,17,13,.14), inset 0 -1px 0 rgba(20,17,13,.14)"
+     ],
+     [
+      "--ts-solid-drop",
+      "0 0 0 1px rgba(20,17,13,.26), 0 3px 6px rgba(20,17,13,.18), 0 22px 40px -12px rgba(20,17,13,.40)"
      ]
     ]
    },
@@ -10203,6 +10306,10 @@
      [
       "--ts-pal-glass-stone-50-b",
       "#F6F1E8"
+     ],
+     [
+      "--ts-pal-glass-stone-25",
+      "#FCFAF5"
      ],
      [
       "--ts-pal-glass-stone-50-c",
@@ -10853,6 +10960,10 @@
       "0"
      ],
      [
+      "--ts-chosen-volume",
+      "inset 0 1px 0 rgba(255,255,255,.5), inset 0 0 0 1px rgba(255,255,255,.2), 0 2px 6px rgba(0,0,0,.5)"
+     ],
+     [
       "--ts-shadow-floating",
       "0 2px 8px var(--ts-elevation-1)"
      ],
@@ -11029,6 +11140,10 @@
       "#26231F"
      ],
      [
+      "--ts-chosen-face",
+      "#48484E"
+     ],
+     [
       "--ts-surface-2",
       "#26231F"
      ],
@@ -11146,11 +11261,11 @@
      ],
      [
       "--ts-elevation-1",
-      "#000000@0"
+      "#000000@0.45"
      ],
      [
       "--ts-elevation-2",
-      "#000000@0"
+      "#000000@0.55"
      ],
      [
       "--ts-status-0",
@@ -11598,7 +11713,7 @@
      ],
      [
       "--ts-glass-over-ink",
-      "#F6F1E8"
+      "#FCFAF5"
      ],
      [
       "--ts-glass-over-edge",
@@ -11650,7 +11765,7 @@
      ],
      [
       "--ts-elevation-3",
-      "#000000@0"
+      "#000000@0.6"
      ],
      [
       "--ts-outline",
@@ -11962,11 +12077,19 @@
      ],
      [
       "--ts-glass-volume",
-      "inset 0 1.5px 0 rgba(255,255,255,.38), inset 0 0 0 1px rgba(255,255,255,.10), inset 0 16px 18px -14px rgba(255,255,255,.14), inset 0 -14px 18px -10px rgba(0,0,0,.55)"
+      "inset 0 1px 0 rgba(255,255,255,.85), inset 0 0 0 1px rgba(255,255,255,.24), inset 0 18px 20px -14px rgba(255,255,255,.18), inset 0 -16px 20px -10px rgba(0,0,0,.55)"
      ],
      [
       "--ts-glass-drop",
-      "0 10px 24px -6px rgba(0,0,0,.55), 0 2px 4px rgba(0,0,0,.35)"
+      "0 0 0 1px rgba(0,0,0,.5), 0 2px 4px rgba(0,0,0,.4), 0 14px 30px -8px rgba(0,0,0,.6)"
+     ],
+     [
+      "--ts-solid-volume",
+      "inset 0 1px 0 rgba(255,255,255,.5), inset 0 0 0 1px rgba(255,255,255,.13), inset 0 18px 20px -14px rgba(255,255,255,.08)"
+     ],
+     [
+      "--ts-solid-drop",
+      "0 0 0 1px rgba(0,0,0,.45), 0 2px 4px rgba(0,0,0,.40), 0 14px 30px -10px rgba(0,0,0,.60)"
      ]
     ]
    },
@@ -12049,6 +12172,10 @@
      [
       "--ts-pal-glass-stone-50-b",
       "#F6F1E8"
+     ],
+     [
+      "--ts-pal-glass-stone-25",
+      "#FCFAF5"
      ],
      [
       "--ts-pal-glass-stone-50-c",
@@ -12699,6 +12826,10 @@
       "0"
      ],
      [
+      "--ts-chosen-volume",
+      "0 0 0 0 transparent"
+     ],
+     [
       "--ts-shadow-floating",
       "0 2px 8px var(--ts-elevation-1)"
      ],
@@ -12872,6 +13003,10 @@
      ],
      [
       "--ts-surface",
+      "#FFFFFF"
+     ],
+     [
+      "--ts-chosen-face",
       "#FFFFFF"
      ],
      [
@@ -13889,6 +14024,10 @@
       "#F6F1E8"
      ],
      [
+      "--ts-pal-glass-stone-25",
+      "#FCFAF5"
+     ],
+     [
       "--ts-pal-glass-stone-50-c",
       "#F4F0E8"
      ],
@@ -14537,6 +14676,10 @@
       "0"
      ],
      [
+      "--ts-chosen-volume",
+      "0 0 0 0 transparent"
+     ],
+     [
       "--ts-shadow-floating",
       "0 2px 8px var(--ts-elevation-1)"
      ],
@@ -14710,6 +14853,10 @@
      ],
      [
       "--ts-surface",
+      "#263070"
+     ],
+     [
+      "--ts-chosen-face",
       "#263070"
      ],
      [
@@ -15727,6 +15874,10 @@
       "#F6F1E8"
      ],
      [
+      "--ts-pal-glass-stone-25",
+      "#FCFAF5"
+     ],
+     [
       "--ts-pal-glass-stone-50-c",
       "#F4F0E8"
      ],
@@ -16375,6 +16526,10 @@
       "60"
      ],
      [
+      "--ts-chosen-volume",
+      "0 0 0 0 transparent"
+     ],
+     [
       "--ts-shadow-floating",
       "0 3px 12px var(--ts-elevation-1)"
      ],
@@ -16548,6 +16703,10 @@
      ],
      [
       "--ts-surface",
+      "#263070"
+     ],
+     [
+      "--ts-chosen-face",
       "#263070"
      ],
      [
@@ -17565,6 +17724,10 @@
       "#F6F1E8"
      ],
      [
+      "--ts-pal-glass-stone-25",
+      "#FCFAF5"
+     ],
+     [
       "--ts-pal-glass-stone-50-c",
       "#F4F0E8"
      ],
@@ -18213,6 +18376,10 @@
       "0"
      ],
      [
+      "--ts-chosen-volume",
+      "0 0 0 0 transparent"
+     ],
+     [
       "--ts-shadow-floating",
       "none"
      ],
@@ -18386,6 +18553,10 @@
      ],
      [
       "--ts-surface",
+      "#FFFFFF"
+     ],
+     [
+      "--ts-chosen-face",
       "#FFFFFF"
      ],
      [
@@ -19170,7 +19341,7 @@
      ],
      [
       "--ts-positive",
-      "#2F7A4B"
+      "#1F6038"
      ],
      [
       "--ts-on-positive",
@@ -19322,11 +19493,19 @@
      ],
      [
       "--ts-glass-volume",
-      "inset 0 1.5px 0 rgba(255,255,255,.7), inset 0 0 0 1px rgba(255,255,255,.4), inset 0 -12px 16px -10px rgba(20,17,13,.10)"
+      "inset 0 2px 0 #FFFFFF, inset 0 0 0 1.5px #FFFFFF, inset 0 34px 26px -18px #FFFFFF, inset 0 -24px 26px -14px rgba(20,17,13,.30), inset 0 -1px 0 rgba(20,17,13,.16)"
      ],
      [
       "--ts-glass-drop",
-      "0 8px 20px -6px rgba(20,17,13,.22), 0 1px 3px rgba(20,17,13,.14)"
+      "0 0 0 1px rgba(20,17,13,.30), 0 3px 6px rgba(20,17,13,.20), 0 22px 40px -12px rgba(20,17,13,.44)"
+     ],
+     [
+      "--ts-solid-volume",
+      "inset 0 2px 0 #FFFFFF, inset 0 0 0 1.5px #FFFFFF, inset 0 -26px 28px -16px rgba(20,17,13,.14), inset 0 -1px 0 rgba(20,17,13,.14)"
+     ],
+     [
+      "--ts-solid-drop",
+      "0 0 0 1px rgba(20,17,13,.26), 0 3px 6px rgba(20,17,13,.18), 0 22px 40px -12px rgba(20,17,13,.40)"
      ]
     ]
    }
@@ -19350,6 +19529,7 @@
      "--ts-pal-glass-orange-700:rgb(163, 84, 0)",
      "--ts-pal-glass-stone-800:rgb(61, 54, 45)",
      "--ts-pal-glass-stone-50-b:rgb(246, 241, 232)",
+     "--ts-pal-glass-stone-25:rgb(252, 250, 245)",
      "--ts-pal-glass-stone-50-c:rgb(244, 240, 232)",
      "--ts-pal-glass-stone-300:rgb(189, 182, 170)",
      "--ts-pal-glass-grey-50-b:rgb(248, 246, 242)",
@@ -19517,6 +19697,7 @@
      "--ts-tint-cue:60",
      "--ts-tint-focus:100",
      "--ts-tint-focus-halo:0",
+     "--ts-chosen-volume:0 0 0 0 transparent",
      "--ts-shadow-floating:0 2px 8px var(--ts-elevation-1)",
      "--ts-shadow-raised:0 4px 16px var(--ts-elevation-2)",
      "--ts-shadow-overlay:0 8px 32px var(--ts-elevation-3)",
@@ -19531,6 +19712,7 @@
     "decls": [
      "--ts-bg:var(--ts-pal-glass-stone-50-c)",
      "--ts-surface:var(--ts-pal-glass-grey-50)",
+     "--ts-chosen-face:var(--ts-surface)",
      "--ts-surface-2:var(--ts-pal-glass-stone-50-c)",
      "--ts-scrim:rgba(0, 0, 0, 0.7)",
      "--ts-scrim-hero:rgba(10, 8, 6, 0.94)",
@@ -19888,6 +20070,7 @@
      "--ts-tint-cue:60",
      "--ts-tint-focus:100",
      "--ts-tint-focus-halo:0",
+     "--ts-chosen-volume:0 0 0 0 transparent",
      "--ts-shadow-floating:0 2px 8px var(--ts-elevation-1)",
      "--ts-shadow-raised:0 4px 16px var(--ts-elevation-2)",
      "--ts-shadow-overlay:0 8px 32px var(--ts-elevation-3)",
@@ -19902,6 +20085,7 @@
     "decls": [
      "--ts-bg:rgb(16, 15, 13)",
      "--ts-surface:rgb(38, 35, 31)",
+     "--ts-chosen-face:var(--ts-surface)",
      "--ts-surface-2:rgb(38, 35, 31)",
      "--ts-scrim:rgba(0, 0, 0, 0.7)",
      "--ts-scrim-hero:rgba(10, 8, 6, 0.94)",
@@ -20261,23 +20445,34 @@
      "--ts-navbar-glass:var(--ts-glass-over)",
      "--ts-tag:var(--ts-glass-over)",
      "--ts-wall-label:var(--ts-glass-over)",
+     "--ts-positive:rgb(31, 96, 56)",
      "--ts-glass-opacity:0.82",
-     "--ts-glass-volume:inset 0 1.5px 0 rgba(255,255,255,.7), inset 0 0 0 1px rgba(255,255,255,.4), inset 0 -12px 16px -10px rgba(20,17,13,.10)",
-     "--ts-glass-drop:0 8px 20px -6px rgba(20,17,13,.22), 0 1px 3px rgba(20,17,13,.14)"
+     "--ts-glass-volume:inset 0 2px 0 #FFFFFF, inset 0 0 0 1.5px #FFFFFF, inset 0 34px 26px -18px #FFFFFF, inset 0 -24px 26px -14px rgba(20,17,13,.30), inset 0 -1px 0 rgba(20,17,13,.16)",
+     "--ts-glass-drop:0 0 0 1px rgba(20,17,13,.30), 0 3px 6px rgba(20,17,13,.20), 0 22px 40px -12px rgba(20,17,13,.44)",
+     "--ts-solid-volume:inset 0 2px 0 #FFFFFF, inset 0 0 0 1.5px #FFFFFF, inset 0 -26px 28px -16px rgba(20,17,13,.14), inset 0 -1px 0 rgba(20,17,13,.14)",
+     "--ts-solid-drop:0 0 0 1px rgba(20,17,13,.26), 0 3px 6px rgba(20,17,13,.18), 0 22px 40px -12px rgba(20,17,13,.40)"
     ]
    },
    {
     "selector": ".ts-app.ts-theme-default.ts-style-glass.ts-mode-dark",
     "decls": [
      "--ts-glass-tint:rgb(26, 27, 30)",
+     "--ts-chosen-face:rgb(72, 72, 78)",
      "--ts-app-glass:var(--ts-glass-over)",
      "--ts-chrome-glass:var(--ts-glass-over)",
      "--ts-navbar-glass:var(--ts-glass-over)",
      "--ts-tag:var(--ts-glass-over)",
      "--ts-wall-label:var(--ts-glass-over)",
+     "--ts-glass-over-ink:var(--ts-pal-glass-stone-25)",
+     "--ts-elevation-1:rgba(0, 0, 0, 0.45)",
+     "--ts-elevation-2:rgba(0, 0, 0, 0.55)",
+     "--ts-elevation-3:rgba(0, 0, 0, 0.6)",
      "--ts-glass-opacity:0.92",
-     "--ts-glass-volume:inset 0 1.5px 0 rgba(255,255,255,.38), inset 0 0 0 1px rgba(255,255,255,.10), inset 0 16px 18px -14px rgba(255,255,255,.14), inset 0 -14px 18px -10px rgba(0,0,0,.55)",
-     "--ts-glass-drop:0 10px 24px -6px rgba(0,0,0,.55), 0 2px 4px rgba(0,0,0,.35)"
+     "--ts-glass-volume:inset 0 1px 0 rgba(255,255,255,.85), inset 0 0 0 1px rgba(255,255,255,.24), inset 0 18px 20px -14px rgba(255,255,255,.18), inset 0 -16px 20px -10px rgba(0,0,0,.55)",
+     "--ts-glass-drop:0 0 0 1px rgba(0,0,0,.5), 0 2px 4px rgba(0,0,0,.4), 0 14px 30px -8px rgba(0,0,0,.6)",
+     "--ts-solid-volume:inset 0 1px 0 rgba(255,255,255,.5), inset 0 0 0 1px rgba(255,255,255,.13), inset 0 18px 20px -14px rgba(255,255,255,.08)",
+     "--ts-chosen-volume:inset 0 1px 0 rgba(255,255,255,.5), inset 0 0 0 1px rgba(255,255,255,.2), 0 2px 6px rgba(0,0,0,.5)",
+     "--ts-solid-drop:0 0 0 1px rgba(0,0,0,.45), 0 2px 4px rgba(0,0,0,.40), 0 14px 30px -10px rgba(0,0,0,.60)"
     ]
    },
    {

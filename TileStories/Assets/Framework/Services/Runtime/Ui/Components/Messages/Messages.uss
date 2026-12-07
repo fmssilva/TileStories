@@ -107,8 +107,8 @@
     border-bottom-right-radius: var(--ts-radius-s);
     background-color: var(--ts-hair);
 }
-.ts-dots__dot--done { background-color: var(--ts-accent); }
-.ts-dots__dot--now { width: var(--ts-space-4); background-color: var(--ts-accent); }
+.ts-dots__dot--now { width: var(--ts-space-5); background-color: var(--ts-accent); }
+.ts-dots__count { margin-left: var(--ts-space-2); font-size: var(--ts-size-caption); color: var(--ts-ink-2); }
 
 /* ----- Badge and tag: accent, soft, correct (answers only, its check), a count dot, a tag on a picture ----- */
 .ts-badge {

@@ -747,7 +747,43 @@ MonoBehaviour:
       role: 
       state: 1
       note: 
-    shadows: []
+    shadows:
+    - name: --ts-chosen-volume
+      value: 0 0 0 0 transparent
+      role: 
+      state: 3
+      note: 
+    - name: --ts-shadow-floating
+      value: 0 2px 8px var(--ts-elevation-1)
+      role: 
+      state: 1
+      note: 
+    - name: --ts-shadow-raised
+      value: 0 4px 16px var(--ts-elevation-2)
+      role: 
+      state: 1
+      note: 
+    - name: --ts-shadow-overlay
+      value: 0 8px 32px var(--ts-elevation-3)
+      role: 
+      state: 1
+      note: 
+    - name: --ts-shadow-ring
+      value: 0 0 0 var(--ts-chosen-border) color-mix(in srgb,var(--ts-accent) calc(var(--ts-tint-ring)
+        * 1%),transparent)
+      role: 
+      state: 1
+      note: 
+    - name: --ts-shadow-ring-on-scrim
+      value: 0 0 0 var(--ts-chosen-border) var(--ts-on-scrim)
+      role: 
+      state: 1
+      note: 
+    - name: --ts-shadow-text
+      value: 0 1px 6px var(--ts-text-halo)
+      role: 
+      state: 1
+      note: 
     gradients:
     - name: --ts-fade-card
       value: var(--ts-clear), var(--ts-sheet-open)
@@ -1019,6 +1055,11 @@ MonoBehaviour:
         role: --ts-pal-glass-grey-50
         state: 0
         note: 'A block: the opaque surface inside its rim (R12.5)'
+      - name: --ts-chosen-face
+        value: {r: 0, g: 0, b: 0, a: 0}
+        role: --ts-surface
+        state: 3
+        note: 
       - name: --ts-surface-2
         value: {r: 0, g: 0, b: 0, a: 0}
         role: --ts-pal-glass-stone-50-c
@@ -2309,6 +2350,11 @@ MonoBehaviour:
         role: 
         state: 3
         note: 'A block: the opaque surface inside its rim (R12.5)'
+      - name: --ts-chosen-face
+        value: {r: 0, g: 0, b: 0, a: 0}
+        role: --ts-surface
+        state: 3
+        note: 
       - name: --ts-surface-2
         value: {r: 0.14901961, g: 0.13725491, b: 0.12156863, a: 1}
         role: 
@@ -6702,6 +6748,11 @@ MonoBehaviour:
         role: 
         state: 0
         note: 
+      - name: --ts-pal-glass-stone-25
+        value: {r: 0.9882353, g: 0.98039216, b: 0.9607843, a: 1}
+        role: 
+        state: 0
+        note: 
       - name: --ts-pal-glass-stone-50-c
         value: {r: 0.95686275, g: 0.9411765, b: 0.9098039, a: 1}
         role: 
@@ -6842,6 +6893,11 @@ MonoBehaviour:
           role: --ts-glass-over
           state: 3
           note: 
+        - name: --ts-positive
+          value: {r: 0.12156863, g: 0.3764706, b: 0.21960784, a: 1}
+          role: 
+          state: 3
+          note: 
         lengths: []
         numbers:
         - name: --ts-glass-opacity
@@ -6853,13 +6909,43 @@ MonoBehaviour:
         easings: []
         fontStyles: []
         tints: []
-        shadows: []
+        shadows:
+        - name: --ts-glass-volume
+          value: inset 0 2px 0 #FFFFFF, inset 0 0 0 1.5px #FFFFFF, inset 0 34px 26px
+            -18px #FFFFFF, inset 0 -24px 26px -14px rgba(20,17,13,.30), inset 0 -1px
+            0 rgba(20,17,13,.16)
+          role: 
+          state: 3
+          note: 
+        - name: --ts-glass-drop
+          value: 0 0 0 1px rgba(20,17,13,.30), 0 3px 6px rgba(20,17,13,.20), 0 22px
+            40px -12px rgba(20,17,13,.44)
+          role: 
+          state: 3
+          note: 
+        - name: --ts-solid-volume
+          value: inset 0 2px 0 #FFFFFF, inset 0 0 0 1.5px #FFFFFF, inset 0 -26px
+            28px -16px rgba(20,17,13,.14), inset 0 -1px 0 rgba(20,17,13,.14)
+          role: 
+          state: 3
+          note: 
+        - name: --ts-solid-drop
+          value: 0 0 0 1px rgba(20,17,13,.26), 0 3px 6px rgba(20,17,13,.18), 0 22px
+            40px -12px rgba(20,17,13,.40)
+          role: 
+          state: 3
+          note: 
         gradients: []
     - key: dark
       tokens:
         colours:
         - name: --ts-glass-tint
           value: {r: 0.101960786, g: 0.105882354, b: 0.11764706, a: 1}
+          role: 
+          state: 3
+          note: 
+        - name: --ts-chosen-face
+          value: {r: 0.28235295, g: 0.28235295, b: 0.30588236, a: 1}
           role: 
           state: 3
           note: 
@@ -6894,6 +6980,28 @@ MonoBehaviour:
           role: --ts-glass-over
           state: 3
           note: 
+        - name: --ts-glass-over-ink
+          value: {r: 0, g: 0, b: 0, a: 0}
+          role: --ts-pal-glass-stone-25
+          state: 3
+          note: 
+        - name: --ts-elevation-1
+          value: {r: 0, g: 0, b: 0, a: 0.45}
+          role: 
+          state: 3
+          note: 'A block''s shadow (tints card_block_shadow.png). Light only: a shadow
+            is invisible on a dark ground (R8 S7), dark gets its depth from the surface
+            tone'
+        - name: --ts-elevation-2
+          value: {r: 0, g: 0, b: 0, a: 0.55}
+          role: 
+          state: 3
+          note: A featured block's shadow
+        - name: --ts-elevation-3
+          value: {r: 0, g: 0, b: 0, a: 0.6}
+          role: 
+          state: 3
+          note: 
         lengths: []
         numbers:
         - name: --ts-glass-opacity
@@ -6905,7 +7013,38 @@ MonoBehaviour:
         easings: []
         fontStyles: []
         tints: []
-        shadows: []
+        shadows:
+        - name: --ts-glass-volume
+          value: inset 0 1px 0 rgba(255,255,255,.85), inset 0 0 0 1px rgba(255,255,255,.24),
+            inset 0 18px 20px -14px rgba(255,255,255,.18), inset 0 -16px 20px -10px
+            rgba(0,0,0,.55)
+          role: 
+          state: 3
+          note: 
+        - name: --ts-glass-drop
+          value: 0 0 0 1px rgba(0,0,0,.5), 0 2px 4px rgba(0,0,0,.4), 0 14px 30px
+            -8px rgba(0,0,0,.6)
+          role: 
+          state: 3
+          note: 
+        - name: --ts-solid-volume
+          value: inset 0 1px 0 rgba(255,255,255,.5), inset 0 0 0 1px rgba(255,255,255,.13),
+            inset 0 18px 20px -14px rgba(255,255,255,.08)
+          role: 
+          state: 3
+          note: 
+        - name: --ts-chosen-volume
+          value: inset 0 1px 0 rgba(255,255,255,.5), inset 0 0 0 1px rgba(255,255,255,.2),
+            0 2px 6px rgba(0,0,0,.5)
+          role: 
+          state: 3
+          note: 
+        - name: --ts-solid-drop
+          value: 0 0 0 1px rgba(0,0,0,.45), 0 2px 4px rgba(0,0,0,.40), 0 14px 30px
+            -10px rgba(0,0,0,.60)
+          role: 
+          state: 3
+          note: 
         gradients: []
   - key: balloons
     name: Balloons

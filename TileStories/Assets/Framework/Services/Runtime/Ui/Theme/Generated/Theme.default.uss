@@ -18,6 +18,7 @@
     --ts-pal-glass-orange-700: rgb(163, 84, 0);
     --ts-pal-glass-stone-800: rgb(61, 54, 45);
     --ts-pal-glass-stone-50-b: rgb(246, 241, 232);
+    --ts-pal-glass-stone-25: rgb(252, 250, 245);
     --ts-pal-glass-stone-50-c: rgb(244, 240, 232);
     --ts-pal-glass-stone-300: rgb(189, 182, 170);
     --ts-pal-glass-grey-50-b: rgb(248, 246, 242);
@@ -186,6 +187,7 @@
     --ts-bg: var(--ts-pal-glass-stone-50-c);
     /* A block: the opaque surface inside its rim (R12.5) */
     --ts-surface: var(--ts-pal-glass-grey-50);
+    --ts-chosen-face: var(--ts-surface);
     /* Buttons, chips and wells on a block */
     --ts-surface-2: var(--ts-pal-glass-stone-50-c);
     /* The scrim under a menu over the card (_3.2 step 8). The project renders in LINEAR colour, so an alpha blends in linear
@@ -648,6 +650,7 @@
     --ts-tint-focus-halo: 0;
     --ts-bg: rgb(16, 15, 13);
     --ts-surface: rgb(38, 35, 31);
+    --ts-chosen-face: var(--ts-surface);
     --ts-surface-2: rgb(38, 35, 31);
     --ts-scrim: rgba(0, 0, 0, 0.7);
     --ts-scrim-hero: rgba(10, 8, 6, 0.94);
@@ -949,16 +952,22 @@
     --ts-navbar-glass: var(--ts-glass-over);
     --ts-tag: var(--ts-glass-over);
     --ts-wall-label: var(--ts-glass-over);
+    --ts-positive: rgb(31, 96, 56);
     --ts-glass-opacity: 0.82;
 }
 
 .ts-app.ts-theme-default.ts-style-glass.ts-mode-dark {
     --ts-glass-tint: rgb(26, 27, 30);
+    --ts-chosen-face: rgb(72, 72, 78);
     --ts-app-glass: var(--ts-glass-over);
     --ts-chrome-glass: var(--ts-glass-over);
     --ts-navbar-glass: var(--ts-glass-over);
     --ts-tag: var(--ts-glass-over);
     --ts-wall-label: var(--ts-glass-over);
+    --ts-glass-over-ink: var(--ts-pal-glass-stone-25);
+    --ts-elevation-1: rgba(0, 0, 0, 0.45);
+    --ts-elevation-2: rgba(0, 0, 0, 0.55);
+    --ts-elevation-3: rgba(0, 0, 0, 0.6);
     --ts-glass-opacity: 0.92;
 }
 
