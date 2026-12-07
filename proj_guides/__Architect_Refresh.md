@@ -8,7 +8,7 @@ Ler depois de cada compactação e sempre que o developer pedir. §0-§8 = a man
 4. **Limpar o domínio, só quando ele diz** («vamos ao próximo»; skill `domain-review`): plano final `domains/<d>/_<d>.md`, `_todo.md`, arquivo; apagar a info dos docs e pastas antigas.
 - **Em cada passo:** o que já existe (código, linhas do Editor, dados, páginas) → IDs de decisão marcados → duplicações → quatro dimensões (design · Editor · código · dados) → plano para mim → go.
 - **Um doc de decisão por domínio:** o mesmo ficheiro e a mesma página, melhorados e republicados em cada ronda.
-- **Comentários dele:** o agente lê os não resolvidos → cada um vira linha de ID no ficheiro de decisões e entra na página (decisões no topo da secção) → escreve «Comentários lidos até <hora UTC>» no topo do ficheiro de decisões; a ronda seguinte só lê os mais recentes (o Claude não consegue resolver comentários que ele não lhe enviou; nunca apagar).
+- **Comentários dele:** o Arquiteto lê-os uma vez por ronda (`read_all_comments` pede sempre autorização; os agentes nunca o chamam) e cola no brief os mais recentes que a hora → cada um vira linha de ID no ficheiro de decisões e entra na página (decisões no topo da secção) → escreve «Comentários lidos até <hora UTC>» no topo do ficheiro de decisões; a ronda seguinte só lê os mais recentes (o Claude não consegue resolver comentários que ele não lhe enviou; nunca apagar).
 
 ## 1. Falar com o developer
 - **Chat: explicar uma vez, só com a resposta final recomendada.** Nada de opções ou estudos a meio; sem repetir texto; nomes claros dos docs (o domínio em palavras, não só o código).
