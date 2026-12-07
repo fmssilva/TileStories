@@ -24,13 +24,13 @@ description: Plan a new TileStories domain or prototype - explore, prototype eac
 - **Merge, never either/or:** audit every Unity row and phone element vs the Lab: same / add / merge / drop (+ reason). Propose global-style improvements; never change an approved value silently.
 - **Feed back the same round:** each answer → a rule in the part's spec section; the spec also says what code has today (Built / Partly / Not yet + class).
 - **Consolidate** (all groups done): one data shape; data folders; code layout (App/Framework, Runtime/Editor, rules/views/owners); shared vs isolated mechanisms (one serving many wins); refactors first (no shims); block order. Groups waiting on another domain → TODOs.
-- **One-page decision sheet** (`_4.12`) per domain, signed off: data, Editor, flow, look, Unity path, open questions.
+- **Decisions file** `_4.2_TileStories_Lab/design_review/decisions/<domain>.md` (one line per decision, ID + [ ], `_index.md` rules), signed off on the decision page: data, Editor, flow, look, Unity path, open questions.
 
 ## 4. Guide and hand-over
 - Guide `_x.y_<Domain>.md`: TODOs; status table of round-sized steps (WHAT/HOW/WHERE/WHY); data ontology (field, label, default, (i)); Phase A/B order, tier + pass criterion per step; code only where it removes risk; references. Link specs/Labs, never copy.
 - Patch `_0_work_plan.md`, `_6.0`, `EditorIndex.json`, other guides; say what changed. Add the `DOMAINS.md` row.
 - **Verify twice, fix in file:** (1) vs the discussion: every feature = a field or a named step, nothing vague; (2) vs itself: refs resolve, each behaviour has a mechanism traced through one example. Re-read after fixes.
-- Then `kit-making` + the domain briefing (Architect §8).
+- Then the domain briefing (Architect §8). No kit: pure rules go to Unity with EditMode tests.
 
 ## Options (3 WHERE × 3 HOW)
 - For a new owner/service/pattern the brief, kit or an existing domain hasn't decided (else state the pattern).
@@ -38,4 +38,4 @@ description: Plan a new TileStories domain or prototype - explore, prototype eac
 2. **How:** 3 implementation choices (event vs call, data vs code, registry vs host); simplest robust one.
 3. Both in the plan; no clear winner → also a question (recommendation taken).
 
-**Result:** guide, Lab links, decision sheet, patched files, citations, questions + recommendations, first brief. Never hand over a guide that failed a pass.
+**Result:** guide, Lab links, decisions file, patched files, citations, questions + recommendations, first brief. Never hand over a guide that failed a pass.

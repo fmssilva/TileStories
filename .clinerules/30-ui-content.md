@@ -1,5 +1,5 @@
 # 30 · UI, design, content
-Shared. Invariants of every screen. Concrete rules: POI Editor → `_5.1` §0 (skill `editor-rows`); visitor UI → its guide + decision sheet.
+Shared. Invariants of every screen. Concrete rules: POI Editor → `_5.1` §0 (skill `editor-rows`); visitor UI → its guide + decisions file (`design_review/decisions/`).
 
 ## 1. Tokens
 - **No literal colour, size, spacing, radius, font, duration** in C#, UXML, USS. Use `--ts-*` (ctx.py prints role lines).
@@ -62,7 +62,7 @@ Design and decision mockups: skill `design-study` (recommended whole first, labe
 - A container needs its own 3:1 edge only when its shape is the only cue (an input field, a toggle's state); a labelled button does not.
 - Measure on the worst pixels behind (sunlit white tile under light text, dark blue under dark text), not the average.
 - The rule per letter (2026-12-04, WCAG F83 "behind each letter"): in each letter ≥ 95 % of its stroke pixels at the threshold, none under 3:1; the worst-pixel check is the quick first pass (passes = done).
-- Over the camera or a photo, one glass per mode: light mode **light glass + dark ink**; dark mode **dark glass + light ink**. The density is the style's opacity token per mode (Glass: light 88 %, maybe ~82 % pending V7d2; dark 92 % linear; 1.2 Styles › Glass › Tokens, with the measured per-letter floor as a warning). One density: every piece on it (bar, top buttons, labels, chips, Mini) reads the same token.
+- Over the camera or a photo, one glass per mode: light mode **light glass + dark ink**; dark mode **dark glass + light ink**. The density is the style's opacity token per mode (Glass: light 82 %, dark 92 % linear; 1.2 Styles › Glass › Tokens, with the measured per-letter floor as a warning). One density: every piece on it (bar, top buttons, labels, chips, Mini) reads the same token.
 - The lightest tint that keeps it; blur and soft text shadow help but are not counted; Bright light may raise the tint.
 - Unity path: tint + rim + shadow native; backdrop blur = a downsampled camera texture (Build, mobile cost).
 

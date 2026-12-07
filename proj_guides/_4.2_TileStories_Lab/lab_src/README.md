@@ -93,7 +93,7 @@ still runs, without the 3D mascot or photos, and the Editor says so on one line.
 
 ## Levels: what a round runs
 
-The rule's home is `../../skills/Feature_Prototyping.md` step 3, items 5-6. A round is one change the developer can look at (a feature, a
+The rule's home is skill `lab-round` §3 (`.claude/skills/lab-round/SKILL.md`). A round is one change the developer can look at (a feature, a
 fix, a family of rows), counted by rounds, never by date; a prototype's tests never cost more than building it.
 - **While building, look first:** after each change only `python build.py` (every check at 0), then capture the phone at 390 px, light
   and dark, and the Editor tab, and fix until the app and the Editor look right. No test file runs in this loop.

@@ -20,7 +20,7 @@ Shared (both roles) unless tagged [A] / [W]. Role procedures: the packets. Rule 
 6. **Unity's own way.** Authoring with Unity's tools (Scene view, Prefab Mode, Splines, Timeline, ProBuilder…), content as plain assets. Never a private copy of a Unity tool.
 7. **Style = design, Audience = content.** Style (Premium · Playful), Mode, text size → looks. Audience (Expert · Fun), Depth (Quick · Normal · Deep) → words, amount, features. A visual difference is a Style option.
 8. **Reference quality, no shims.** Wrong code → refactor in place (unbriefed → proposed in the report), never patched around; no adapters or compatibility layers.
-9. **The Lab decided; Unity builds.** Approved Lab print + decision sheet (`_4.12`) = the spec. Nothing explored, no new looks. Undecided value → judged in the real scene / on the device.
+9. **The Lab decided; Unity builds.** Approved Lab page + the domain's decisions file (`_4.2_TileStories_Lab/design_review/decisions/<domain>.md`) = the spec. Nothing explored, no new looks. Undecided value → judged in the real scene / on the device.
 10. **No duplication.** Before any new file, class, function, doc: `ctx.py --find` (2 wordings) + grep; extend. Mechanisms never twice; look-alike code may repeat.
 
 ## 3. Working rules

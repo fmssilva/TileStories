@@ -15,6 +15,8 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] NB-10 · Etiquetas nunca se tocam: `--ts-navbar-gap`; abaixo dele letra 13 pt e lados `--ts-space-1` (PT L nos dois estilos, PT M no Playful); Unity mede como o Lab · rec. · call 91 a, nav.js · components/nav.js
 - [ ] NB-11 · Em XL a coluna da barra mostra só ícones · rec. · V4 #10; DEC:223 · components/nav.css
 - [ ] NB-12 · Dados: `D.app.components.navBar` (highlight, hiLook); `D.app.main.bar.highlight` por estilo e modo; visitante `ui.barChosen`, `ui.navChosen` vazios ao abrir; Unity NavBarView.Highlight · rec. · V7m · components/nav.js
+- [ ] NB-13 · Playful também deforma a barra (como o Premium), no escolhido e no botão CTA aceso, para se notar melhor · Dev 08 dez ✅ · comentário NB1 · components/nav.css
+- [ ] NB-14 · Experimentar a barra a levantar e a afundar (berço) em cada estilo; fica a opção mais wow por estilo (pode ser a mesma nos dois) · Dev 08 dez ✅ · comentário NB1 · NB2
 
 ## Rejeitado / substituído
 - [ ] NB-50 · 1.º item do cartão escolhido por omissão; separador «Parede» sempre escolhido · ❌ substituído por NB-02 · V7m · —

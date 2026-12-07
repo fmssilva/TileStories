@@ -63,14 +63,17 @@ Shared. Where things live. The map is generated (§0), never hand-written.
 - L3 `Data` → Services.
 - L4 `Wall` → Data, Services, Services.Ui (+ Input System, Immersal, TMP).
 - L5 `WallTime` → Wall, Data, Services, Services.Ui.
+- L6 `Geo` → WallTime, Wall, Data, Services.
 - L7 `Find` → Wall, Data, Services, Services.Ui.
 - L8 `Card` → Find, WallTime, Wall, Data, Services, Services.Ui, LookKit (+ Input System).
+- L9 `Guide` → WallTime, Wall, Data, Services, Services.Ui (+ Addressables).
+- L14 `Feedback` → Wall, Data, Services.
 - L15 `AppShell` → every runtime assembly.
-- Planned: Geo 6 (M9), Stories 10 (M6), Routes 11 (M10), Games 12 (M7), Album 13 (M11), Feedback 14 (M13), SharedPlay 14 (M8). Milestones: `DOMAINS.md`.
+- Planned: Stories 10 (M6), Routes 11 (M10), Games 12 (M7), Album 13 (M11), SharedPlay 14 (M8). Milestones: `DOMAINS.md`.
 - Above runtime: `DevTools` (every `Dev/`), `Editor` (every `Editor/`), `Editor.Tests` (`Tests/EditMode`), `Tests.Runtime` (`Tests/PlayMode`), `Editor.Tests.Live` (`Card/Tests/Live`).
 - `TileStories.LivingRoom` → Card, Data, Services; Framework never references it.
 
 ## 3. Standing facts
-- LivingRoom = the only real wall (dev + test). `Chafariz/`, `Mural/`, `Panorama/`, `TestWall/` = kept scaffolds.
+- LivingRoom = the only real wall (dev + test). `Panorama/` = kept scaffold (the printed wall's app, `_6.0` §9).
 - Wall data: `Apps/<Wall>/Data/`, one JSON per document (`_6.3_M1_Data_Kit`); builds bake `StreamingAssets/<Wall>/index.json` (git-ignored).
 - `Dev/` folders are intentional infrastructure, not garbage; never in the build list.

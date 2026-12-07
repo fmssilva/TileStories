@@ -1,18 +1,18 @@
 ---
 name: device-session
-description: TileStories device work - build the .apk only the evening before a Thursday session, DeviceBuild, size and time report, adb install and logcat, the human-in-the-loop protocol. Must-read for rounds with a device build or session.
+description: TileStories device work - build the .apk only the evening before a device session, DeviceBuild, size and time report, adb install and logcat, the human-in-the-loop protocol. Must-read for rounds with a device build or session.
 ---
 
 # Device session (worker builds; Architect schedules)
 
 ## 1. When
-- **Build only the evening before a Thursday session** (`_6.7`). No extra rebuilds, no notes that go stale. Invest in what lasts: build script, size fixes, checklist template.
+- **Build only the evening before a device session** (`_6.7`; the Architect names the day). No extra rebuilds, no notes that go stale. Invest in what lasts: build script, size fixes, checklist template.
 - Cheapest tier that answers:
   - Editor + mock tracker (most work);
   - XR Simulation: AR session plumbing only, never localisation;
   - device build: density, permissions, audio, storage, performance (mock tracker on if the wall isn't the question);
   - real wall + Immersal: localisation, tracking stability; developer present.
-- Thursdays: grouped, short; build + checklist ready the day before.
+- Sessions: grouped, short; build + checklist ready the day before.
 
 ## 2. Build
 - Heavy run: never during tests; ≥ 1.5 GB available.

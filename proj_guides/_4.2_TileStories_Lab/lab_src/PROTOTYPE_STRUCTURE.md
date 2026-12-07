@@ -1,7 +1,7 @@
 # TileStories Lab: the prototype's code
 
 This is the code of this prototype, not the Unity project (that is `.clinerules/10-structure.md`). It says where each feature
-lives, so a change goes to one place. Update it in the same round as every change (`skills/Feature_Prototyping.md` step 5).
+lives, so a change goes to one place. Update it in the same round as every change (skill `lab-round` §2).
 
 ## Rules
 

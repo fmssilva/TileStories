@@ -17,5 +17,6 @@ Unity 6.3 AR framework for stories on tile walls + its HTML Lab prototype.
 8. Unity open: never checkout/switch branches; `git update-ref refs/heads/master HEAD`. → `__AI_Architect.md` §3
 9. Never print, paste, log or commit a key. → `00` §3
 10. Never switch off a tool's safety check. → `50` §1
+11. Round start: base inventory → decisions ticked by ID (`design_review/decisions/`) → duplicates → plan gate → the developer validates the page → build. → `__AI_worker.md` §0.5
 
 Lab rounds: the Lab's `README.md` sets paths, tokens, tests.

@@ -1,11 +1,12 @@
 # Worker packet
-Worker only. You build one round, as the Architect's subagent. The developer never sees your chat. Standing part = above `## And now`; the Architect edits only the round section.
+Worker only. You build one round, as the Architect's subagent. The developer never sees your chat. This packet = the standing rules; the round's brief = the file the launch prompt names.
 
 ## 0. Start
 1. **Read in full:** this packet; `.clinerules/00`-`60`; your must-reads (§1).
 2. **Unity rounds:** run `python tools/ctx.py <Domain> [--focus <folder>]`; read all of it. **Lab rounds:** the Lab `README.md` + `PROTOTYPE_STRUCTURE.md` instead.
-3. **Domain material:** its `DOMAINS.md` row (decision sheet `_4.12`, kit, guide) + what the round names.
-4. **After a compaction:** re-read the round section + `__curr_plan_tracker.md`; rerun ctx.py.
+3. **Domain material:** its decisions files (§2), its `DOMAINS.md` row (guide) + what the round names.
+4. **After a compaction:** re-read the brief + `__curr_plan_tracker.md`; rerun ctx.py.
+5. **Order, every round (Lab and Unity):** base inventory (what exists, with paths) → decisions ticked by ID (§2) → existing behaviour + duplicates (§3.2) → plan gate (§3.5) → build only on the Architect's go (he gives it after the developer validated the page).
 
 ## 1. Must-read per round kind (at STEP 1, in full)
 | Round | Skills (`.claude/skills/<name>/SKILL.md`) |
@@ -47,7 +48,7 @@ Worker only. You build one round, as the Architect's subagent. The developer nev
    - LOOK: prints + what good means;
    - TESTS: the layers needed (`40` §2); real fixtures, real input.
 4. **Decisions:** (a) taken (clear winner); (b) real trade-offs → take the recommendation, log the question (§5).
-5. **Plan gate** (every round but fix rounds): the plan opens with the base it starts from (what exists: code, Editor rows, options, pages, with paths), then the decisions checklist, then the steps; hand it back and wait for the Architect's go. With it, five answers: what existing model/rows/code does this replace or sit beside, and what happens to each (migrated | merged | deleted); what in the brief is ambiguous; what the developer sees first at the default, fresh state; which acceptance is not testable; what is missing. On the go: ACT.
+5. **Plan gate** (every round but fix rounds): the plan opens with the base it starts from (what exists: code, Editor rows, options, pages, with paths), then the decisions checklist, then the duplication audit ('one home confirmed' / merge steps), then the steps; hand it back and wait for the Architect's go. With it, five answers: what existing model/rows/code does this replace or sit beside, and what happens to each (migrated | merged | deleted); what in the brief is ambiguous; what the developer sees first at the default, fresh state; which acceptance is not testable; what is missing. On the go: ACT.
 
 ## 4. STEP 2 · Act
 - **Tracker:** plan → `__curr_plan_tracker.md` (replace the last); tick as you go.
@@ -92,7 +93,7 @@ Worker only. You build one round, as the Architect's subagent. The developer nev
 - Collected in the report's "Learning summaries": his only view of them.
 
 ## 8. Rule map (one line per home)
-- `CLAUDE.md`: routing + 10 never-lose lines [A edits].
+- `CLAUDE.md`: routing + 11 never-lose lines [A edits].
 - `00`: roles, principles, working rules, evidence, guides v1 (no history), concise everywhere.
 - `10`: structure, ctx.py, levels.
 - `20`: code shape, names, headers, logs.
@@ -103,37 +104,11 @@ Worker only. You build one round, as the Architect's subagent. The developer nev
 - `__AI_Architect.md` [A]: review, commit, brief template, recurring.
 - Skills (`.claude/skills/`):
   - worker: `round-close`, `unity-test-run`, `unity-playmode-fixture`, `visual-check`, `editor-rows`, `device-session`, `lab-round`, `code-health-review`, `test-suite-review`, `domain-review` (A triggers);
-  - [A]: `domain-planning` (+ "Options", also W), `kit-making`, `guidelines-review`, `lab-publish`;
+  - [A]: `domain-planning` (+ "Options", also W), `guidelines-review`, `lab-publish`;
   - both: `subagents`.
 - Scripts: `tools/ctx.py` (map, `--find`, `--check`, `--tree`, `--budget`; spec `tools/ctx_spec.md`).
 - Hooks: none.
-- Data: `DOMAINS.md`, `EditorIndex.json` [A owns], `_4.12`, `_6.0`, kits `_6.x`, `_5.1` (on demand).
+- Decisions: `_4.2_TileStories_Lab/design_review/decisions/<domain>.md` (IDs + [ ]; `_index.md`); `_4.12` = older sheets (source only).
+- Data: `DOMAINS.md`, `EditorIndex.json` [A owns], `_6.0`, `_5.1` (on demand). Kits `_6.x`: reference only (no new kits; pure rules go to Unity with EditMode tests).
 - Memory: Architect notes; worker lessons live in the rules above.
 
----
-
-## `And now: Lab round L3h -- A entrada repensada (fecho) · prints por abrir, páginas da criança, test9l`
-GATE: Lab. `python build.py` at 0. Heavy lock `%TEMP%/ts_heavy.lock` (packet §4 rule; a Unity builder shares it: take it per batch, release between batches, 10 s after releasing; wait with one `run_in_background` job). Commit nothing. Design before tests (skill `visual-check` §1). No new features.
-Goal: L3g's new entry (committed baa97f6; its report facts below) is fully seen and its tests are green, so Unity can build it next.
-L3g in one line: Start (no button, holds ≥ 1.2 s) → consent as two lists (Yes green on the right, same size as No) → O teu estilo (look + live preview) → A tua visita (audience, language) → Azu's welcome (Guia-me / Por minha conta) → the wall's photo with the camera panel (Ligar a câmara / Continuar sem câmara; refused → Continuar com a foto / Abrir Definições; no-camera mark reopens it) → Allow → finding → found → tour or look line. Prints `_4.2_TileStories_Lab/design_review/l3g/`, OK page `design_review/l3g_ok.html`, scratch tools `C:/Users/franc/AppData/Local/Temp/claude/40339de5183b80ad/2bab6f8c-33fb-4cd2-9e78-7d5d95377279/scratchpad/l3g/` (lock runner, print states, OK page generator: reuse).
-Build (in order; each: print → open → judge → fix → reprint):
-1. **Reprint and open** every L3g sheet fixed but not reprinted: `start`, `consent` (Playful Yes green), `look` (phone-landscape preview overflow, tablet-landscape preview height), `visit`, `hello`, `panel` (tablet-landscape padding). Open the never-opened ones: `picks`, `panel_ask`, `refused`, `flow_y`, `flow_l`. 4 looks × 4 formats; good = nothing cut, foot buttons on screen, one focal point, words ≥ 4.5:1 on real pixels.
-2. **Batch C (never printed):** the guardian's consent, the child's assent, More (privacy), consent in study mode, in the new two-list form; 4 looks × 4 formats. Text size on tablet portrait: the consent's lists read small: apply the format's type factor if under the phone's apparent size.
-3. **test9l** pins the old flow (Hello first, Show me how, Skip-all, Try again, Explore): rewrite it on the new order (the `gd8_*` scenes are already updated); each changed check seen red once on a planted break.
-4. **test10x** (Editor tree / index parity) with the three new 1.3.2 rows and 1.3.4 "Without the camera"; `render_index.py --check` 0. The hand-edited `counts.rows` / `counts.decided` in `EditorIndex.json`: regenerate them the normal way (never by hand) and confirm the same numbers. Do NOT stage or edit `proj_guides/_6.1_Editor_Index/render_index.py` beyond what the render needs (a Unity lane added `M3a`…`M3k` to `STRICT_BLOCKS`: keep it).
-5. **Reds L3g left unexplained:** test11y [labels] "offOv", test11z [ontap] Media chooser, test11z [onb] rerun: new from L3g or older (compare with `git stash`-free means: run on a HEAD~1 copy under `%TEMP%`)? Fix if L3g's.
-Then tests: `test15q`, `test9l`, `test10x`, `test11y`, `test11z`, `test13r`; first runs over 20 min accepted (name the times).
-Stop when: 1-4 done; budget stop order 5 → 4 → 3 (never 1-2). Budget ~250 k.
-Out: Unity files (except `EditorIndex.json` counts of step 4), paid media, new features.
-Report: round-close + the walk table; the OK page updated (batch C added) in visitor order; exact paths; commit message.
-
-## `And now: Unity block T3 -- Limpeza dos testes 3 · sobras do T2 + a biblioteca de símbolos órfã`
-Skills `unity-test-run`, `unity-playmode-fixture`, `test-suite-review` (§ cheapest proof); `_Test_Suite_4.md` (T2, ad65ceb) lists the leftovers. Test files and test helpers, plus one asset delete. Heavy lock: packet §4 rule (a Lab round shares it; never start a run below 1.5 GB available). Commit nothing.
-**Why now:** the night FULL (52f649b) took EditMode 13.9 min against T2's ~7 min, likely contention with the Lab lane, unproven. T2 left three slow spots.
-1. **Measure EditMode alone first:** full EditMode with the lock held and no other heavy process (check `tasklist` for node/chrome test runners); name the time. If > 8 min, rank the top 10 fixtures from that XML before step 2.
-2. **T2 leftovers:** Live Card and Story Editor fixed-frame waits (~10 s) → `PoiEditorWindowHost.UntilPlayShows(condition, cap)`; `LiveSyncFieldMatrixTests` loads the wall once per fixture, not per case (~4 s a case). Each change names the guarantee kept.
-3. **Orphan delete:** `Apps/LivingRoom/Content/Symbols/Wall_IconLibrary.asset` (+ .meta) — unused since M3b part 3 (symbols load by Addressables address via `WallSymbolLibraries`). Prove no reference first: grep its GUID across `Assets/` and `ProjectSettings/`, and the Addressables groups. Any hit → stop and report, don't delete.
-4. **`ScopeBarTests.WhileTheAppRuns…`:** green in the night full run (1 of 2); step 1's run is the 2nd proof. Red → find the leak (order dependence).
-- Gates: Feature per change; full EditMode once after step 2 (time named) + PlayMode `Core` once. No FULL.
-- Budget ~150 k. Stop order: 1 → 3 → 2 → 4. Report: round-close + times before/after.
-- Report paths list: `C:/Users/franc/AppData/Local/Temp/claude/40339de5183b80ad/2bab6f8c-33fb-4cd2-9e78-7d5d95377279/scratchpad/t3/paths.txt`.

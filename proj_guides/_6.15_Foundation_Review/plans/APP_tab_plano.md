@@ -1,5 +1,5 @@
 # Plano Unity · APPU · Tab App e elementos globais → entrada até ao ecrã RA → topo do Editor
-Estado: **para confirmares** (pedido de 06 dez). Nada de código antes do teu OK. Tudo no Unity só depois da sessão de segunda (7 dez); o passo A0 é fora do Unity e pode ir já.
+Estado: **aceite pelo developer a 06 dez** (com as recomendações).
 
 ## Em resumo
 - O Unity tem o tema da M2.0 (anterior à V7a): sem catálogo de estilos, sem paletas, sem materiais, sem papéis de efeito por estilo. O Lab avançou 8 rondas (V7a → V7h1).
