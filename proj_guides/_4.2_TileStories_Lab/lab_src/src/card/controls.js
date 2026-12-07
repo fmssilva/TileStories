@@ -152,7 +152,7 @@ ph.addEventListener("click",function(e){var t=e.target;
   if(t.closest("[data-navmore]")){e.stopPropagation();setOverlay("contents",true);renderPhone(true);return}
   if(t.closest("[data-csheet-close]")){e.stopPropagation();setOverlay("contents",false);renderPhone(true);return}
   var cr=t.closest(".card-contents [data-csec]");if(cr){e.stopPropagation();setOverlay("contents",false);renderPhone(true);return}
-  var nx=t.closest('[data-act^="nextsec:"]');if(nx){e.stopPropagation();var nid=nx.dataset.act.slice(8),el=scr.querySelector('[data-ref="sec:'+nid+'"]');ui.activeSec=nid;if(el)scr.scrollTo({top:el.offsetTop-60,behavior:scrollBehavior()});feedback("jump");return}
+  var nx=t.closest('[data-act^="nextsec:"]');if(nx){e.stopPropagation();var nid=nx.dataset.act.slice(8),el=scr.querySelector('[data-ref="sec:'+nid+'"]');ui.activeSec=ui.navChosen=nid;if(el)scr.scrollTo({top:el.offsetTop-60,behavior:scrollBehavior()});feedback("jump");return}
   var acc=t.closest('.card-acc[data-one="1"]');if(acc){var id=acc.dataset.accsec;Object.keys(ui.openSecs).forEach(function(k){if(k!==id)ui.openSecs[k]=false})}},true);
 /* the glossary: the first time only, and under the paragraph */
 on("gloss.html",function(h){if(D.card.ctl.term.underline!=="first")return h;ui._gseen=ui._gseen||{};

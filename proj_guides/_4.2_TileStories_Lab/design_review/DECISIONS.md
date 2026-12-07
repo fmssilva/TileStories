@@ -424,3 +424,10 @@ Regras de leitura
 - **Sub-row:** linha sob o botão selecionado (ex.: Média, pintado selecionado) + mais uma linha igual sobre a linha dos botões da sub-row = «tab selecionada» minimalista, Premium e Playful iguais. Playful com balões no On tap: experimentar a sub-row com botões radiais para o lado do «Média» (mais verticais). Botões da sub-row mais compactos, numa só linha; se não couberem, nevoeiro/transparência à direita como affordance de deslizar.
 - **Processo:** briefs Unity levam a página de decisão do Lab; sequenciar melhor, lançar só quando a base está decidida («bem feito à primeira»), menos tokens.
 - Sub-row (notas 07 dez): opção B exata, traço sob o botão escolhido = traço do topo da fila; tipos numa linha compacta, desliza com névoa à direita; Layout Radial testado no cacho Playful, recomendada a fila (o radial tapa Sobre e Guia) — V2c (rec.)
+
+## V7m (07 dez, Barra de navegação única: estado neutro + botão destacado; rec. até ao OK; página `v7m_barra_navegacao.html`)
+- Uma só barra, dois estados independentes: escolhido (a página aberta ou o toque; por defeito nenhum, nunca o 1.º nem o do meio) e destacado (a opção «iluminar um botão mais importante») — Dev 07 dez (V7m)
+- Destaque = disco aceso com volume, um pouco acima da fila (A, rec.); B = aceso à mesma altura; o escolhido ganha por cima (anel); Premium com volume da tab App, Playful com moldura à mão e balão — V7m (rec. A)
+- A barra principal destaca o ✦ (Explorar · ✦ · Tu, neutra ao abrir); a barra do cartão abre sem secção escolhida; um dono do aspeto (`ts-hi`), o ✦ flutuante só o veste — V7m (rec.)
+- Editor: 1.2.4 Barra de navegação › Destaque (Nenhum / Um botão) + Aspeto do destaque; 1.3.4 Barra de ação › Botão aceso (✦ / primeiro / último) — V7m
+- Escolhido = estado selecionado da tab App (pílula, disco cheio, palavra mantida), plano; levantado + brilho só do destacado; cartão: ✦ acima da barra no lado livre (rec.; alternativa: 7.º lugar na barra) — V7m (rec.)

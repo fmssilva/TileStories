@@ -5,7 +5,7 @@ document.addEventListener("click",function(e){var t=e.target;if(!ph.contains(t)|
   if(t.closest("#navbar [data-navmore]")){e.stopPropagation();setOverlay("contents",true);renderPhone(true);return}
   var it=t.closest("#navbar [data-navsec]");if(!it)return;e.stopPropagation();cardJumpTo(it.dataset.navsec)},true);
 /* a jump to a section (the bar's item, a Contents block's row): the merged jump rule, Card Controls › Jumps (its motion, the stop it opens to) */
-function cardJumpTo(id){feedback("jump");ui.activeSec=id;ui.openSecs[id]=true;
+function cardJumpTo(id){feedback("jump");ui.activeSec=ui.navChosen=id;ui.openSecs[id]=true;
   if(D.card.ctl.jump.opens==="full")sheetTo("full");renderPhone(true);
   var el=scr.querySelector('[data-ref="sec:'+id+'"]');if(el)scr.scrollTo({top:el.offsetTop-60,behavior:D.card.ctl.jump.motion==="smooth"?scrollBehavior():"auto"})}
 /* the Contents sheet: the sheet component at Full (its head with a close button), the filter chips' row, the list of sections and blocks

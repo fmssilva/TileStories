@@ -40,11 +40,9 @@
 .ts-navbar--ind-raised.ts-navbar--depth-lift .ts-navbar__item--on .ts-navbar__icon{margin-top:calc(-1 * var(--ts-space-2))}
 .ts-navbar--ind-raised.ts-navbar--depth-bell .ts-navbar__item--on .ts-navbar__icon{margin-top:calc(-1 * var(--ts-space-5))}
 .ts-navbar--ind-raised.ts-navbar--depth-cradle .ts-navbar__item--on .ts-navbar__icon{margin-top:var(--ts-space-1)}
-.ts-navbar--ind-raised.ts-navbar--chosen-filled .ts-navbar__item--on .ts-navbar__label{display:none}
-.ts-navbar--ind-pill .ts-navbar__item--on{padding:0 var(--ts-space-2);border-radius:var(--ts-pill-radius);background:var(--ts-result-fill)}
+.ts-navbar--ind-pill .ts-navbar__item--on{padding:var(--ts-space-1) var(--ts-space-2);border-radius:var(--ts-pill-radius);background:var(--ts-result-fill)}
 .ts-navbar--ind-pill.ts-navbar--chosen-filled .ts-navbar__item--on .ts-navbar__icon,.ts-navbar--ind-underline.ts-navbar--chosen-filled .ts-navbar__item--on .ts-navbar__icon{width:var(--ts-chrome-disc);height:var(--ts-chrome-disc);
   border-radius:var(--ts-radius-round);background:var(--navbar-on);color:var(--ts-on-accent)}
-.ts-navbar--ind-pill .ts-navbar__item--on .ts-navbar__label,.ts-navbar--ind-underline .ts-navbar__item--on .ts-navbar__label{display:none}
 .ts-navbar--ind-underline .ts-navbar__item--on::after{content:"";position:absolute;left:var(--ts-space-2);right:var(--ts-space-2);bottom:0;height:var(--ts-tab-underline);border-radius:var(--ts-radius-s);background:var(--navbar-on)}
 .ts-navbar__item:focus-visible{box-shadow:0 0 0 var(--ts-focus-width) var(--ts-accent-ring);border-radius:var(--ts-radius-m);outline:none}
 .ts-motion-reduced .ts-navbar__icon{transition:none}
@@ -53,6 +51,18 @@
 .ts-navbar__item--disabled{opacity:.45;pointer-events:none}
 .ts-navbar__icon{position:relative}
 .ts-navbar__icon .ts-badge--dot{position:absolute;top:calc(var(--ts-space-1) * -1);right:calc(var(--ts-space-2) * -1)}
+.ts-hi{--hi-lift:0px;background:var(--ts-accent);color:var(--ts-on-accent);border-color:var(--ts-clear);translate:0 calc(var(--hi-lift) * -1);
+  box-shadow:var(--ts-solid-volume),var(--ts-solid-drop),0 0 var(--ts-space-4) var(--ts-space-1) var(--ts-accent-ring)   /* unity: sprite (glow) + NavBarView volume layers */}
+.ts-hi--raised{--hi-lift:var(--ts-space-2)}
+.ts-navbar__icon.ts-hi{width:calc(var(--ts-navbar-disc-raised) * 1px);height:calc(var(--ts-navbar-disc-raised) * 1px);border-radius:var(--ts-radius-round)}
+.ts-navbar__item--hi .ts-navbar__label{font-weight:700}
+.ts-navbar__item--on .ts-navbar__icon.ts-hi,.gbtn.gbtn--open.ts-hi{box-shadow:0 0 0 var(--ts-focus-gap) var(--ts-dot-ring),0 0 0 calc(var(--ts-focus-gap) + var(--ts-chosen-border)) var(--ts-accent-ring),var(--ts-solid-volume),var(--ts-solid-drop)}
+.gbtn.gbtn--open.ts-hi{translate:0 calc(var(--hi-lift) * -1 - var(--ts-space-1) * 0.5)}
+.gbtn.ts-hi .gb-ic svg{fill:var(--ts-on-accent)}
+.ts-navplain{border:var(--ts-line-width) solid var(--ts-line);background:var(--ts-action-button);color:var(--ts-ink);box-shadow:var(--ts-shadow-raised)}
+.ts-style-balloons .ts-hi{border:var(--ts-outline-width) solid var(--ts-clear);background:var(--ts-clear);box-shadow:none;border-image:var(--hand-up);--hand:circle;--hand-face:var(--ts-accent);--hand-lip:var(--ts-outline-width);--hand-lip-x:var(--ts-outline-width);--hand-lip-col:var(--ts-shadow-hard);--hand-volume:on}
+.ts-style-balloons .gbtn.ts-hi{--hand:pill}
+.ts-style-balloons .ts-navbar__item--on .ts-navbar__icon.ts-hi,.ts-style-balloons .gbtn.gbtn--open.ts-hi{box-shadow:0 0 0 var(--ts-focus-gap) var(--ts-dot-ring),0 0 0 calc(var(--ts-focus-gap) + var(--ts-chosen-border)) var(--ts-accent-ring)}
 /* Playful: the bar on the paper frame; the raised disc's ink outline */
 .ts-style-balloons .ts-navbar{border-style:solid;border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--hand-up);--hand:box;--hand-r:var(--ts-radius-xl);--hand-face:var(--ts-panel);--hand-lip:var(--ts-lip-l);--hand-lip-col:var(--ts-shadow-hard);--hand-volume:on;--hand-face:var(--ts-navbar-glass);--hand-lip:var(--ts-lip-m);--hand-w:panel}
 .ts-style-balloons .ts-navbar--shape-full,.ts-style-balloons .ts-navbar--fill-clear{--hand-open:b;--hand-r:var(--ts-radius-l);--hand-face:var(--ts-bar);--hand-lip:0}

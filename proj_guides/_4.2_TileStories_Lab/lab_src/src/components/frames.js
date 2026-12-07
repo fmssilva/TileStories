@@ -1,7 +1,7 @@
 /* Hand-drawn pieces (App › 1.2 Styles › Materials › Balloon): one generator, handShape, for every Playful part; handFit paints each part. */
 var HAND_KINDS={brush:{lo:0.42,hi:1.6,breaks:0},gen:{lo:1,hi:1,breaks:0}};
 var HAND_PARTS=[".ts-btn",".ts-ibtn__disc",".ts-chip",".ts-seg",".ts-seg__item",".ts-switch",".ts-switch__knob",".ts-slider__track",".ts-slider__thumb",".ts-slider__tick",".ts-field",".ts-list",".ts-tile",".ts-stamp",
-  ".ts-panel",".ts-sheet",".ts-dialog",".ts-topbar",".ts-navbar",".ts-navbar__icon",".ts-message",".ts-badge",".ts-recon",".ts-bubble",".ts-choice__opt",".ts-media",".ts-pointer",".ts-hill",".ts-type--mark",
+  ".ts-panel",".ts-sheet",".ts-dialog",".ts-topbar",".ts-navbar",".ts-navbar__icon",".ts-hi",".ts-message",".ts-badge",".ts-recon",".ts-bubble",".ts-choice__opt",".ts-media",".ts-pointer",".ts-hill",".ts-type--mark",
   ".ts-frame",".ts-pagefoot__link",".ts-nextup",".ts-mat-glass",".ts-mat-balloon",".ts-mat-solid--lip",".ts-mat-solid--lip-s",".ts-mat-frame",".ts-state__tiles i",".ts-drawn",".ts-subrow__tab",".ts-subrow__rule",".tap-ball"].join(",");
 var HAND_CACHE={},HAND_N=0;
 function handRnd(seed){var s=((seed|0)+1)*9301+49297;return function(){s=(s*9301+49297)%233280;return s/233280}}

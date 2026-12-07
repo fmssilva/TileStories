@@ -22,7 +22,7 @@ scr.addEventListener("scroll",grabOver,{passive:true});
 ph.addEventListener("click",function(e){var t=e.target;
   var mk=t.closest("[data-marker]");if(mk){doAction("card",mk.dataset.marker,"marker");return}
   if(ui.view==="main"&&t===ph.querySelector("#camera")||t.closest("#wall")&&!t.closest(".mk")){if(D.card.cardCfg.tapOutside&&ui.stop!=="closed"&&ui.stop!=="peek"){sheetTo("closed");renderPhone(false)}return}
-  var lt=t.closest("[data-tabsec],[data-pagesec]");if(lt){ui.activeSec=lt.dataset.tabsec||lt.dataset.pagesec;feedback("jump");renderPhone(true);return}
+  var lt=t.closest("[data-tabsec],[data-pagesec]");if(lt){ui.activeSec=ui.navChosen=lt.dataset.tabsec||lt.dataset.pagesec;feedback("jump");renderPhone(true);return}
   var ac=t.closest("[data-accsec]");if(ac){var id=ac.dataset.accsec;ui.openSecs[id]=!ui.openSecs[id];feedback("tap");renderPhone(true);return}
   /* a tap on the bar: card/contents.js (the jump rule and More) */
   if(t.closest("[data-locate]")||t.closest('[data-act="locate"]')){feedback("locate");sheetTo("peek");renderPhone(false);var m=ph.querySelector('[data-marker="painting"]');if(m)markerFound(m);return}

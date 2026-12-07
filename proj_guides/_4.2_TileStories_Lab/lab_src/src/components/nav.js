@@ -11,8 +11,9 @@ var KIT_NAV={place:T("The Ribeira Palace","O Paço da Ribeira"),chip:T("Chip","E
    (App › 1.3.4, D.app.main.bar's cells), so App › 1.2.4 lists both as reference rows ----- */
 componentDef("navBar",{name:"Navigation bar",family:"nav",cls:"ts-navbar",home:[{node:"4.6",fo:"s5bar",label:"The card's bar of sections"},{node:"1.3.4",fo:"ap:bar",label:"The action bar"}],
   unity:"NavBarView (Services/Runtime/Ui/Components/Navigation/: one Painter2D path; the card's bar and the action bar set its properties)",
-  options:[],
-  props:[["items","its sections: name, icon, family colour, the chosen one"],["indicator","raised / pill / underline / none"],["chosenIcon","filled (in a disc) / plain"],["chosenColour","section / accent / ink"],
+  options:[{key:"highlight",label:"Highlight",values:["none","one"],labels:["None","One button"],def:"one",help:"One button can be lit as the more important one: a disc with volume, a little higher than the row (the main bar lights the guide's ✦). It is a look, not a selection: no button is chosen until the visitor taps it or is on its page; a chosen button shows its ring on top of the light. None: every button is the same."},
+    {key:"hiLook",label:"Highlight look",values:["raised","lit"],labels:["Lit and raised","Lit only"],def:"raised",help:"Lit and raised (recommended): the lit disc stands a little higher than the row. Lit only: the same disc at the row's height."}],
+  props:[["items","its sections: name, icon, family colour, the chosen one (none until one is opened or tapped)"],["highlight","the one button lit as the more important (an item id), or none; chosen shows on top of it"],["indicator","raised / pill / underline / none"],["chosenIcon","filled (in a disc) / plain"],["chosenColour","section / accent / ink"],
     ["iconColour","section / accent / neutral"],["labels","icon and text / icon / text / text on the chosen"],["shape","floating / full width"],["fill","solid / glass / clear"],["position","bottom / top"],["depth","the raised disc's lift: -1 a cradle, 0 flat, +1 a bell"],["more","the last item opens Contents"]],
   // the bar's classes for one use (the host's element keeps its id); p: {indicator, chosenIcon, chosenColour, iconColour, labels, shape, fill, position, depth, hook (the host's classes: the main bar's material)}
   barCls:function(p){var d=+p.depth||0;return compCls("navBar",["ind-"+(p.indicator||"raised"),"chosen-"+(p.chosenIcon||"filled"),"cc-"+(p.chosenColour||"section"),"ic-"+(p.iconColour||"section"),
@@ -25,9 +26,11 @@ componentDef("navBar",{name:"Navigation bar",family:"nav",cls:"ts-navbar",home:[
     for(var i=1;i<L.length;i++)m=Math.min(m,L[i].getBoundingClientRect().left-L[i-1].getBoundingClientRect().right);return m},
   fit:function(nb){if(!nb||!nb.getClientRects().length)return;nb.classList.remove("ts-navbar--tight");
     if(this.gapOf(nb)<(parseFloat(getComputedStyle(nb).columnGap)||0)-0.5)nb.classList.add("ts-navbar--tight")},
-  // p: {part:"items", items:[{id, label, icon (svg html), colour, on}], more:{label, icon}} | the whole bar: {...barCls props, items, more}
-  html:function(p){var items=(p.items||[]).map(function(it){return'<span class="ts-navbar__item ts-navbar__item--c-'+cardFam(it.colour)+(it.on?" ts-navbar__item--on":"")+(it.state?" ts-navbar__item--"+it.state:"")+'" data-navsec="'+esc(it.id)+'" role="button" tabindex="0" aria-label="'+esc(it.label)+'"'+(it.on?' aria-current="true"':"")+(it.state==="disabled"?' aria-disabled="true"':"")+'>'+
-      '<em class="ts-navbar__icon">'+it.icon+(it.count?compHtml("badge",{text:String(it.count),dot:true}):"")+'</em><b class="ts-navbar__label">'+esc(it.label)+'</b></span>'}).join("")+
+  hiOn:function(){return compOpt("navBar","highlight")==="one"},
+  hiCls:function(want){return want&&COMPONENTS.navBar.hiOn()?"ts-hi ts-hi--"+compOpt("navBar","hiLook"):"ts-navplain"},
+  // p: {part:"items", items:[{id, label, icon (svg html), colour, on}], highlight: an item id, more:{label, icon}} | the whole bar: {...barCls props, items, more}
+  html:function(p){var items=(p.items||[]).map(function(it){var hi=p.highlight&&it.id===p.highlight&&COMPONENTS.navBar.hiOn();return'<span class="ts-navbar__item ts-navbar__item--c-'+cardFam(it.colour)+(it.on?" ts-navbar__item--on":"")+(hi?" ts-navbar__item--hi":"")+(it.state?" ts-navbar__item--"+it.state:"")+'" data-navsec="'+esc(it.id)+'" role="button" tabindex="0" aria-label="'+esc(it.label)+'"'+(it.on?' aria-current="true"':"")+(it.state==="disabled"?' aria-disabled="true"':"")+'>'+
+      '<em class="ts-navbar__icon'+(hi?" "+COMPONENTS.navBar.hiCls(true):"")+'">'+it.icon+(it.count?compHtml("badge",{text:String(it.count),dot:true}):"")+'</em><b class="ts-navbar__label">'+esc(it.label)+'</b></span>'}).join("")+
       (p.more?'<span class="ts-navbar__item ts-navbar__item--more" data-navmore="1" role="button" tabindex="0" aria-label="'+esc(p.more.label)+'"><em class="ts-navbar__icon">'+p.more.icon+'</em><b class="ts-navbar__label">'+esc(p.more.label)+'</b></span>':"");
     return p.part==="items"?items:'<nav class="'+COMPONENTS.navBar.barCls(p)+'">'+items+'</nav>'},
   /* V7b: an item's states (pressed sinks, a count on its icon, disabled lower ink): the second item takes the state */
@@ -36,7 +39,8 @@ componentDef("navBar",{name:"Navigation bar",family:"nav",cls:"ts-navbar",home:[
   sample:function(v){return{items:[["about","info","about"],["stories","bookOpen","stories"],["media","camera","media"]].map(function(x,i){return{id:x[0],label:L(KIT_CARD[x[0]]),icon:sicon(x[1],18),colour:x[2],on:i===0,
     state:i===1&&v.state!=="normal"&&v.state!=="badge"?v.state:"",count:i===1&&v.state==="badge"?3:0}}),shape:"full"}},
   kit:function(){var it=function(on){return[["about","info","about"],["stories","bookOpen","stories"],["media","camera","media"],["listen","music","listen"],["play","question","play"]].map(function(x,i){return{id:x[0],label:L(KIT_CARD[x[0]]),icon:sicon(x[1],18),colour:x[2],on:i===on}})};
-    return kitRow("Raised, filled, the section's colour",'<div class="ts-kit__bar">'+compHtml("navBar",{items:it(1),more:{label:L(KIT_CARD.more),icon:DOTS}})+'</div>',"col")+
+    return kitRow("Neutral: none chosen, one lit as the more important",'<div class="ts-kit__bar">'+compHtml("navBar",{items:it(-1),highlight:"stories",indicator:"pill",chosenIcon:"plain",chosenColour:"ink",iconColour:"neutral"})+'</div>',"col")+
+      kitRow("Raised, filled, the section's colour",'<div class="ts-kit__bar">'+compHtml("navBar",{items:it(1),more:{label:L(KIT_CARD.more),icon:DOTS}})+'</div>',"col")+
       kitRow("Pill, the accent, glass",'<div class="ts-kit__bar ts-kit__pic" style="background-image:url('+mediaSrc("media:paco_gallery_2")+')">'+compHtml("navBar",{items:it(0),indicator:"pill",chosenColour:"accent",fill:"glass"})+'</div>',"col")+
       kitRow("Underline, full width, labels on the chosen",'<div class="ts-kit__bar">'+compHtml("navBar",{items:it(2),indicator:"underline",shape:"full",labels:"chosen",chosenIcon:"plain"})+'</div>',"col")}});
 

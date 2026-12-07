@@ -20,7 +20,8 @@ function heroStartSeen(){var g=scr.querySelector(".hero .gstart");if(!g||ui.stop
 function gbProgress(){var n=D.tour.guideSteps.length||1,w=(G.words||[]).length,k=G.hl&&G.hl.k>=0?G.hl.k+1:0;return Math.min(1,(G.i+(w?Math.min(1,k/w):0))/n)}
 var GBC=2*Math.PI*22.5;
 function gbHtml(tour){var c=D.guide,ic=c.gbIcon,word=ic==="word",p=tour?gbProgress():0,fold=!word&&(tour||c.gbFold&&G.gb.folded),rest=!tour&&azIn();
-  return'<button type="button" class="gbtn ic-'+ic+(tour?" tour":"")+(rest?" gb-rest":"")+(!tour&&overlayOn("menu")?" gbtn--open":"")+'" data-gbtn="1" aria-label="'+TXH(tour?"gb_toggle":"gb_name")+'"'+(tour?' aria-pressed="'+(ui.dockH!=="compact")+'"':' aria-haspopup="menu" aria-expanded="'+!!overlayOn("menu")+'"')+'>'+
+  var hiOwn=!tour&&!word&&!rest&&mainHiKey()==="menu";
+  return'<button type="button" class="gbtn '+COMPONENTS.navBar.hiCls(hiOwn)+' ic-'+ic+(tour?" tour":"")+(rest?" gb-rest":"")+(!tour&&overlayOn("menu")?" gbtn--open":"")+'" data-gbtn="1" aria-label="'+TXH(tour?"gb_toggle":"gb_name")+'"'+(tour?' aria-pressed="'+(ui.dockH!=="compact")+'"':' aria-haspopup="menu" aria-expanded="'+!!overlayOn("menu")+'"')+'>'+
     /* not an icon (a progress ring): drawn here, Unity Painter2D */
     (tour&&!word?'<svg class="gb-ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="22.5" class="tr"/><circle cx="26" cy="26" r="22.5" class="pg" style="stroke-dasharray:'+(GBC*p).toFixed(1)+' '+GBC.toFixed(1)+'"/></svg>':"")+
     (word?"":'<span class="gb-ic">'+(rest?mascotStill():ic==="face"?GBFACE:uiIcon("sparkles","fill"))+'</span>')+'<span class="gb-lab'+(fold?" fold":"")+'">'+TXH("gb_label")+'</span>'+(tour&&word?'<i class="gb-bar" style="width:'+(p*100).toFixed(1)+'%"></i>':"")+'</button>'}
@@ -47,7 +48,10 @@ function fabLayer(){emitLatestFirst("fabLayer.before");ph.querySelectorAll(".gbt
   gbClear();gbFootAlign();gbAvoid();gbBand();emit("fabLayer.after")}
 /* on a sheet the ✦ stands in the card's own bar when that bar is the sheet's foot (Half: Close · ✦ … Contents), right after Close, on the
    bar's line; with the bar up at the head (Full) it keeps the foot's leading corner (the style sheet's place) */
-function gbFootAlign(){var w=ph.querySelector(".gbtn-wrap.gb-infoot"),bar=ph.querySelector(".ts-topbar__bar");if(!w||!bar||!bar.getClientRects().length)return;
+function gbFootAlign(){var w=ph.querySelector(".gbtn-wrap.gb-infoot"),bar=ph.querySelector(".ts-topbar__bar"),nb=document.getElementById("navbar");
+  if(w&&nb&&nb.style.display!=="none"&&nb.getClientRects().length){var P=ph.getBoundingClientRect(),k=P.height/ph.offsetHeight||1,side=D.guide.gbSide==="right"?"right":"left";
+    w.style.left=w.style.right="auto";w.style[side]=themeVar("--ts-space-3");w.style.bottom=Math.round((P.bottom-nb.getBoundingClientRect().top)/k+(parseFloat(themeVar("--ts-space-2"))||8))+"px";return}
+  if(!w||!bar||!bar.getClientRects().length)return;
   var pr=ph.getBoundingClientRect(),q=pr.height/ph.offsetHeight||1,b=bar.getBoundingClientRect(),top=(b.top-pr.top)/q,h=b.height/q;if(top<ph.offsetHeight/2)return;
   var first=bar.querySelector(".ts-ibtn"),fr=first?first.getBoundingClientRect():b,gap=parseFloat(themeVar("--ts-space-1"))||4;
   w.style.left=Math.round((fr.right-pr.left)/q+gap)+"px";w.style.right="auto";w.style.bottom=Math.max(parseFloat(themeVar("--ts-safe-bottom"))||0,Math.round(ph.offsetHeight-top-h+(h-w.offsetHeight)/2))+"px"}

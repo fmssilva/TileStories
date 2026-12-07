@@ -13,7 +13,7 @@
 .gbtn-wrap.gb-inhead{position:static;flex:none;margin-left:auto}
 .gbtn-wrap.intour{z-index:15;align-items:center}
 /* the ✦: the dock's dark, a light rim (it stands out on a dark card or a busy wall), the ✦ in the dock's gold */
-.gbtn{position:relative;appearance:none;display:flex;align-items:center;height:48px;min-width:48px;padding:0 var(--ts-space-3);border-radius:var(--ts-pill-radius);border:var(--ts-line-width) solid var(--ts-line);background:var(--ts-action-button);color:var(--ts-ink);font:700 var(--ts-size-chip)/1 var(--ts-font-body);cursor:pointer;box-shadow:var(--ts-shadow-raised);box-sizing:border-box;
+.gbtn{position:relative;appearance:none;display:flex;align-items:center;height:48px;min-width:48px;padding:0 var(--ts-space-3);border-radius:var(--ts-pill-radius);font:700 var(--ts-size-chip)/1 var(--ts-font-body);cursor:pointer;box-sizing:border-box;
   /* W's action button (its ground, the ink, the accent's mark), with Unity's meaningful border (--ts-line, 4.5:1): it sits on the card's paper as well as on the camera; unity: sprite (its soft shadow) */}
 .gb-ic{display:grid;place-items:center;width:20px;height:20px;flex:none}.gb-ic svg{width:22px;height:22px;fill:var(--ts-accent)}
 .gbtn.ic-face .gb-ic svg{width:24px;height:24px}

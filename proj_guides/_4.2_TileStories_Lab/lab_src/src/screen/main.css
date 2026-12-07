@@ -28,7 +28,7 @@
 /* the forms (MAIN_BAR_LOOK.form). Split dock: a narrower pill, the AI button raised over its middle in a glow that breathes (stopped by a
    touch, Reduce Motion, Calm) and its press answered (scale and the haptic tick, phone/feedback.js) */
 .ph:not(.ts-fmt-phone-l) .mn-bar--dock .ts-navbar:not(.ts-navbar--shape-full),.ph.ts-fmt-phone-l.ts-landbar-foot .mn-bar--dock .ts-navbar:not(.ts-navbar--shape-full){left:50%;right:auto;width:min(calc(100% - var(--ts-space-3) * 2),calc(var(--ts-touch-target) * 6.5));translate:-50% 0}
-.ph.mainbar.bar-dock .gbtn-wrap.onwall .gbtn.gbtn:not(.gbtn--open){box-shadow:0 0 0 calc(var(--ts-line-width) * 3) var(--ts-glass-over),0 0 var(--ts-space-4) var(--ts-space-1) var(--ts-accent);animation:barOrb var(--ts-duration-pulse) ease-in-out infinite}
+.ph.mainbar.bar-dock .gbtn-wrap.onwall .gbtn.ts-hi:not(.gbtn--open){animation:barOrb var(--ts-duration-pulse) ease-in-out infinite}
 @keyframes barOrb{0%,100%{scale:1}50%{scale:1.06}}   /* tween: NavBarView AI orb breath (scale; the glow sprite's alpha) */
 /* round V7h1: Azu carried over the bar's AI button: the drop halo (world/guide-button.css .gb-drop) replaces the orb's glow and breath */
 .ph.mainbar.bar-dock .gbtn-wrap.onwall .gbtn.gbtn.gb-drop{scale:1.08;box-shadow:0 0 0 var(--ts-space-1) var(--ts-surface),0 0 0 calc(var(--ts-space-1) + var(--ts-line-width) * 4) var(--ts-accent);animation:none}
@@ -36,10 +36,8 @@
 .mn-bar .ts-navbar__item:active .ts-navbar__icon{scale:.92;transition:scale var(--ts-duration-fast) var(--ts-ease)}
 /* Tab bar: the chosen tab's highlight (the indicator pill) slides in; the wall is its first tab */
 .mn-bar--tabs .ts-navbar__item--on{animation:tsPop var(--ts-duration) var(--ts-ease) both}
-/* round V1d: every tab its word, the chosen Wall too (the pill indicator hides it: components/nav.css; unless the bar shows icons only) */
-.mn-bar--tabs .ts-navbar:not(.ts-navbar--labels-icon) .ts-navbar__item--on .ts-navbar__label{display:block}
 .ph.ts-motion-reduced .mn-bar--tabs .ts-navbar__item--on{animation:none}
-.ph.mainbar .gbtn-wrap.onwall{left:50%;right:auto;bottom:calc(var(--ts-space-3) + (var(--ts-navbar-height) * 1px - var(--ts-touch-target)) / 2 + var(--ts-space-2));translate:-50% 0;flex-direction:column-reverse;align-items:center}
+.ph.mainbar .gbtn-wrap.onwall{left:50%;right:auto;bottom:calc(var(--ts-space-3) + (var(--ts-navbar-height) * 1px - var(--ts-touch-target)) / 2);translate:-50% 0;flex-direction:column-reverse;align-items:center}
 .ph.mainbar .gbtn-wrap.onwall .gb-lab{display:none}
 /* Pointing: where a pointer stands (the Pointer component's look is components/nav.css): its middle on its point until placed */
 .mn-ptr{position:absolute;translate:-50% -50%}

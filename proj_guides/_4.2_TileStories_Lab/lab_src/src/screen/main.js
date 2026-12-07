@@ -34,7 +34,7 @@ var MAIN_TOP_MAX=3;
    raised in its middle, breathing Azu's glow; its ring the guide's status); pill, the glass pill alone; tabs, a tab bar (the wall a tab,
    the chosen one's highlight sliding): it reverses M2's "not a tab bar". Unity: NavBarView's form class; the glow a 9-slice sprite
    (Import), the breath a scheduled scale and opacity, the slide a translate transition (Native) */
-var MAIN_BAR_LOOK={fill:{glass:"glass",balloons:"solid"},labels:{glass:"both",balloons:"both"},shape:{glass:"floating",balloons:"floating"},form:{glass:"dock",balloons:"dock"}};
+var MAIN_BAR_LOOK={fill:{glass:"glass",balloons:"solid"},labels:{glass:"both",balloons:"both"},shape:{glass:"floating",balloons:"floating"},form:{glass:"dock",balloons:"dock"},highlight:{glass:"menu",balloons:"menu"}};
 D.app.main.bar={};Object.keys(MAIN_BAR_LOOK).forEach(function(k){var p="D.app.main.bar."+k;scopeDeclare(p,"design",MAIN_BAR_LOOK[k]);D.app.main.bar[k]=scopeFullOwn(p)});
 /* the action bar's buttons (round L2c): ItemRefs {action, icon, word, on} over the one action registry (scope app); the default bar is W's
    Explore · ✦ · You (call 55 a): Settings lives inside You. At most MAIN_BAR_MAX show (declared here: more on is an Editor warning, never a
@@ -82,9 +82,11 @@ function mainHintHtml(){if(!mainOn())return["",""];return arHintHtml()}
 function mainHint(){return sysNotice("main.hint","top","","")}
 function mainZoom(){if(!D.app.main.zoom.buttons)return"";return'<div class="mn-zoom">'+compHtml("iconButton",{icon:"add",aria:TXT("main_zoom_in"),attrs:' data-main="zin"'})+compHtml("iconButton",{icon:"minus",aria:TXT("main_zoom_out"),attrs:' data-main="zout"'})+'</div>'}
 /* the bar in its form: tabs adds the wall as the first tab, chosen (the visitor is on it) */
-function mainBar(){var its=mainBarItems();if(its.length<2)return"";var form=pv("D.app.main.bar.form")||"dock",tabs=form==="tabs",items=its.map(function(it){var a=ACTION[it.action];return{id:it.action,label:TXT(it.word||a.word),icon:it.action==="menu"?"":uiIcon(it.icon||a.icon),colour:"ink"}});
-  if(tabs)items.unshift({id:"wall",label:TXT("main_bar_wall"),icon:uiIcon("onWall"),colour:"ink",on:true});
-  return'<div class="mn-bar mn-bar--'+form+'">'+compHtml("navBar",{hook:(pv("D.app.main.bar.fill")==="glass"?"ts-mat-glass ts-mat-glass--raised ts-mat-glass--lift-m ":"")+"ts-mat-glass--straight",fill:pv("D.app.main.bar.fill"),indicator:tabs?"pill":"none",chosenIcon:"plain",chosenColour:"ink",iconColour:"neutral",labels:pv("D.app.main.bar.labels"),shape:pv("D.app.main.bar.shape"),items:items})+'</div>'}
+function mainHiKey(){var ks=mainBarKeys(),h=pv("D.app.main.bar.highlight");return!ks.length||!COMPONENTS.navBar.hiOn()?"":h==="first"?ks[0]:h==="last"?ks[ks.length-1]:ks.indexOf(h)>=0?h:""}
+function mainChosenKey(){return ui.barChosen||(overlayOn("menu")?"menu":"")}
+function mainBar(){var its=mainBarItems();if(its.length<2)return"";var form=pv("D.app.main.bar.form")||"dock",tabs=form==="tabs",items=its.map(function(it){var a=ACTION[it.action];return{id:it.action,label:TXT(it.word||a.word),icon:it.action==="menu"?"":uiIcon(it.icon||a.icon),colour:"ink",on:it.action===mainChosenKey()}});
+  if(tabs)items.unshift({id:"wall",label:TXT("main_bar_wall"),icon:uiIcon("onWall"),colour:"ink"});
+  return'<div class="mn-bar mn-bar--'+form+'">'+compHtml("navBar",{hook:(pv("D.app.main.bar.fill")==="glass"?"ts-mat-glass ts-mat-glass--raised ts-mat-glass--lift-m ":"")+"ts-mat-glass--straight",fill:pv("D.app.main.bar.fill"),indicator:"pill",chosenIcon:"plain",chosenColour:"ink",iconColour:"neutral",highlight:mainHiKey(),labels:pv("D.app.main.bar.labels"),shape:pv("D.app.main.bar.shape"),items:items})+'</div>'}
 /* the top buttons shown (round V1b): on, registered, the first MAIN_TOP_MAX; an action on the bar too shows once, on the bar */
 function mainTopItems(){var bar=mainBarKeys();return(pv("D.app.main.top.items")||[]).filter(function(it){return it&&it.on!==false&&ACTION[it.action]&&bar.indexOf(it.action)<0}).slice(0,MAIN_TOP_MAX)}
 /* each a glass disc over the camera; the AR button is its owner's (world/ar-states.js arBtnHtml: its status dot) */
@@ -120,7 +122,7 @@ function mainGoPlace(id){findReset();var p=D.wall.pois.filter(function(x){return
 /* a question the places do not answer goes to Ask about the view, as typed */
 function mainAsk(q){findReset();renderPhone(false);camAsk(q)}
 ph.addEventListener("click",function(e){var t=e.target;if(!t.closest||!t.closest(".mainc"))return;
-  var it=t.closest("[data-navsec]");if(it&&ACTION[it.dataset.navsec]){e.stopPropagation();feedback("tap");doAction(it.dataset.navsec,null,"the action bar");return}
+  var it=t.closest("[data-navsec]");if(it&&ACTION[it.dataset.navsec]){e.stopPropagation();feedback("tap");ui.barChosen=it.dataset.navsec==="menu"?"":it.dataset.navsec;doAction(it.dataset.navsec,null,"the action bar");if(ui.view!=="main")ui.barChosen="";return}
   var tb=t.closest("[data-maintop]");if(tb&&ACTION[tb.dataset.maintop]){e.stopPropagation();feedback("tap");doAction(tb.dataset.maintop,null,"the top buttons");return}
   var b=t.closest("[data-main]");if(!b)return;e.stopPropagation();var k=b.dataset.main;
   if(k==="voice"){findReset();openOverlay("ask");renderPhone(true);emit("view.opened","the search's voice")}

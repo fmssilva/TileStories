@@ -12,7 +12,7 @@ D.card.sections=[
  {id:"listen",name:T("Listen","Ouvir"),icon:"headphones",colour:"listen",onBar:true,start:"inherit",kinds:["audio_guide"]},
  {id:"play",name:T("Play","Jogar"),icon:"playRound",colour:"play",onBar:true,start:"inherit",kinds:["knowledge_check","poll","collect","feedback","place_in_ar"]},
  {id:"visit",name:T("Visit","Visitar"),icon:"pin",colour:"visit",onBar:true,start:"inherit",kinds:["wall_locator","today_map","related","practical_info","learn_more","sources","nav_contents"]}];
-D.card.ctl={bar:{on:true,pos:"bottom",indicator:"raised",depth:1,iconColour:"section",labels:"both",hide:false},jump:{motion:"smooth",opens:"full"},
+D.card.ctl={bar:{on:true,pos:"bottom",indicator:"pill",depth:1,iconColour:"section",labels:"both",hide:false},jump:{motion:"smooth",opens:"full"},
  top:{title:true,where:true},crumb:"pages",prevnext:true,openrow:"nudge",locate:{on:true,style:"pin_label",colour:"teal",size:1,float:true},sticky:"auto"};
 D.poi.poiSec={};D.words.texts=[["Open the story","Read the story","Ler a história"],["Close","Close","Fechar"],["Show on the wall","Find it on the wall","Encontre na parede"],["Minutes","min","min"]];
 D.words.glossary=[[T("Torreão","Torreão"),T("The corner tower added to the river front in the 1580s.","A torre de canto acrescentada à frente ribeirinha na década de 1580.")],[T("Pombaline","Pombalino"),T("The rebuilding of Lisbon after 1755, under the Marquis of Pombal.","A reconstrução de Lisboa depois de 1755, com o Marquês de Pombal.")]];
@@ -53,7 +53,7 @@ function cardScreen(){emitLatestFirst("cardScreen.before");var t=testTileShown()
   return pipe("cardScreen.html",h+'<div style="height:60px"></div>');}
 /* the Navigation Bar's items: the nav bar component (components/card.js), one per section shown on the bar, the chosen one the active
    section; with more sections than Items before More, the last is More (it opens Contents). Its look: the bar's classes, navBarDraw */
-function navbar(){var c=D.card.ctl.bar,vis=D.card.sections.filter(shownOnBar),n=+c.more,act=vis.some(function(s){return s.id===ui.activeSec})?ui.activeSec:vis[0]&&vis[0].id,items=vis,more=false;
+function navbar(){var c=D.card.ctl.bar,vis=D.card.sections.filter(shownOnBar),n=+c.more,act=vis.some(function(s){return s.id===ui.navChosen})?ui.navChosen:"",items=vis,more=false;
   if(vis.length>n){items=vis.slice(0,n-1);more=true}
   return compHtml("navBar",{part:"items",items:items.map(function(s){return{id:s.id,label:L(s.name),icon:sicon(s.icon),colour:s.colour,on:s.id===act}}),more:more?{label:TXT("nav_more"),icon:DOTS}:null})}
 /* the bar's classes from the card's settings (Detail Card › 4.6 › Navigation Bar: D.card.ctl.bar); the host's own marks (a cue's ring) stay */
