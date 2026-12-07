@@ -140,10 +140,12 @@ Sequência:
 Regras novas de 06 dez: ordem de cada feature (tab App como está → override → propor elemento); verificar as condições do agente antes de lançar; 4 dimensões nas páginas; uma ideia uma vez; domínios com limites; palavras dele no DECISIONS no mesmo dia.
 
 ### 10.1 A correr
-- Feito 06-07 dez: APPU-1b + V9L2 9ee061e · CORE Unity + APPU-1c db61a63 · V7i (Playful à mão, um gerador) + APPU-3 (topo do Editor) 8c2a5af.
-- **À espera do OK dele: página V7i `AixcV1Z5XkKFNbeYa8eUg2`** (4 perguntas: retirar W · avisos de sistema desenhados · balão do On tap no gerador na ronda do On tap · ✦ e placas com o domínio). Depois: APPU-2 (pele Unity: TsRoughFrame Painter2D a partir de theme.json › hand; reexportar LabExport/theme.json; passo 0 TheThreeLabelFamilies) e Lab: entrada→RA com a tab App final.
-- Pontas: test11i vermelho já na HEAD (resumo do Glass em 1.2.10 Materials invisível) · "Open to level" cortado à esquerda (Unity) · Sub-row traço longo quase reto · RA Playful escuro sem aviso noturno numa captura.
-- Páginas em pausa: confirmação A+B 2.ª `7fHzb7NnCXqneMrzU3or6h`; V7g `24GhPbq3q54KATBmV8Z9vb`; V2b2 `EQvYbRdE3SKWSd7MWXhAMX`.
+- Feito: APPU-1b+V9L2 9ee061e · APPU-1c db61a63 · V7i+APPU-3 8c2a5af. **V7i Playful aprovado (Dev 07 dez).** Topo do Editor: bom por agora, não prioritário.
+- Lab: **V7j** revisão do Premium claro/escuro (volume: sombra nas bordas + aro com brilho; contraste alvo ≥ 5, 7 onde for fácil) · `scratchpad/v7j_go.md`; auditoria + plano para mim primeiro.
+- Unity: **APPU-2a** pele Playful parte 1 (TsRoughFrame Painter2D a partir de theme.json › hand; botões, discos, chips, segmentado, escuro; Premium intocado) · `scratchpad/appu2a_go.md`; plano primeiro. Depois APPU-2b (painéis, folhas, campos, listas, barra, avisos, media, Sub-row, pincel).
+- Custo (Dev 07 dez): mínimo de tokens; pista parada fica parada; tokens por ronda em cada relatório.
+- Pontas: test11i vermelho já na HEAD · Sub-row traço longo quase reto · RA Playful escuro sem aviso noturno numa captura.
+- Páginas em pausa: A+B 2.ª `7fHzb7NnCXqneMrzU3or6h`; V7g `24GhPbq3q54KATBmV8Z9vb`; V2b2 `EQvYbRdE3SKWSd7MWXhAMX`.
 
 ### 10.2 Unity (fila)
 1. **DeviceBuild + sessão no tablet:** adiada (Dev 06 dez) para o fim da semana de 7-11 dez; a build no próprio dia, depois de um FULL (a chave colada uma vez no painel; `_6.15/T4_monday_checklist.md`).

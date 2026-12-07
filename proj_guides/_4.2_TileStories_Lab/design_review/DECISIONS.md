@@ -43,6 +43,8 @@ Regras de leitura
 - Valores globais aprovados: P3.3b (12), P3.4 (12), P3.4b (12), P3.4b2/b3 (7, G38 anel segue a forma, G39 sombra sobre média no escuro); P3.2 registo de componentes «as built» — global_styles 1-4, p32_approvals (18-19 nov)
 
 ## Estilos (Premium/Vidro, Playful/Balões)
+- **Dev 07 dez (V7i):** «V7i parece bem no playfull light e dark» → Playful à mão aprovado; avança no Unity (APPU-2). As 4 perguntas da página ficam com a recomendação (W congelado até ele dizer retirar).
+- **Dev 07 dez (Premium):** «revisão completa do premium em light e dark… no V1 ou V6… d2 já tínhamos decidido coisas um pouco melhores… um pouco de volume nos painéis (sombra nas bordas + linha com brilho talvez às vezes) + bom contraste… 4.5:1 é o mínimo bom mas se possível 5 ou 6 ou até 7:1 se for fácil mantendo bom design premium» → ronda V7j no Lab.
 - Premium = Vidro; Playful = Balões (um só conjunto Playful em todo o lado; Papel e Madeira ficam como materiais só do On tap; «Sólido» é material, não estilo) — V6 §3, V8 (04 dez)
 - Vidro: uma só densidade em tudo o que está sobre a câmara (barra, botões, nomes, etiquetas, Mini, painéis do guia); sem desfoque por trás (Unity não o faz) — V6 §1-2, V7d2 (04-05 dez)
 - Vidro claro 82 % (substitui 88 % de V7c/V7d); vidro escuro d2 = 92 % + volume; luz forte = estado automático, vidro 96 % — V7d2 (05 dez)
