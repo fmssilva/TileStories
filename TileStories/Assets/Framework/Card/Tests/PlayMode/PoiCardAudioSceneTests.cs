@@ -22,6 +22,10 @@ namespace TileStories.Tests
     [Category("Card")]
     public class PoiCardAudioSceneTests : SearchSceneFixture
     {
+        // These checks are about the audio reader of a card at its own stops (the app's Peek as the Mini: MiniSceneTests): the card's own
+        // Peek stop, the app's bar aside (SearchSceneFixture.TheCardsOwnPeek)
+        protected override bool TheCardsOwnPeek => true;
+
         // A fresh wall before every test: every test hands the card its own manual devices (audio, video, preview or AR output), which no reset gives back
         protected override string ReloadsEachTest => "every test hands the card its own manual devices (audio, video, preview or AR output), which no reset gives back";
 
@@ -52,15 +56,6 @@ namespace TileStories.Tests
         private AudioGuideBlockView Chip => Views.Single(v => v.Variant == BuiltInBlocks.AudioGuideHeroChip);
         private AudioGuideBlockView Player => Views.Single(v => v.Variant == BuiltInBlocks.AudioGuidePlayer);
         private MiniProbe Mini => MiniProbe.Of(Card);
-
-        // These checks are about the audio reader of a card opened at its own stops; the app's Peek stop as the Mini has its own fixture
-        // (MiniSceneTests)
-        [UnitySetUp]
-        public IEnumerator TheCardHoldsItsOwnPeek()
-        {
-            for (int i = 0; i < 40; i++) yield return null;
-            Card.PeekIsTheMini = false;
-        }
 
         // Audio time passes in half-second frames (the device's clip, the fade's clock, the service's step)
         private void Advance(float seconds)

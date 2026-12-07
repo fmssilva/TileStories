@@ -18,6 +18,9 @@ namespace TileStories.Tests
     // and the X closing it (a drag below peek: PoiCardSheetDragSceneTests; a tap on empty camera space: PoiCardTapZoomTests).
     public partial class PoiCardSceneTests : SearchSceneFixture
     {
+        // The card's own Peek stop, the app's bar aside (SearchSceneFixture.TheCardsOwnPeek)
+        protected override bool TheCardsOwnPeek => true;
+
         private PoiCardSheetView Sheet => Card.Sheet;
         private HeaderBlockView Header => (HeaderBlockView)Sheet.Stack.BoundViews[0];
 

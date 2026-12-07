@@ -21,6 +21,9 @@ namespace TileStories.Tests
     [Category("Card")]
     public class PoiCardLiveUpdateTests : SearchSceneFixture
     {
+        // The card's own Peek stop, the app's bar aside (SearchSceneFixture.TheCardsOwnPeek)
+        protected override bool TheCardsOwnPeek => true;
+
         private PoiCardSheetView Sheet => Card.Sheet;
 
         private IEnumerator OpenFull(string poiId)

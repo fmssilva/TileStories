@@ -11,6 +11,9 @@ namespace TileStories.Tests
     // PoiCardSheetDragSceneTests's shared ground: its set-up and helpers, so its own tests and its old-navigation ones stand on one fixture
     public abstract class PoiCardSheetDragSceneFixture : SearchSceneFixture
     {
+        // The card's own Peek stop, the app's bar aside (SearchSceneFixture.TheCardsOwnPeek)
+        protected override bool TheCardsOwnPeek => true;
+
         protected const string Lamp = "lamp";
 
         protected const string DraggingClass = "poi-card--dragging";

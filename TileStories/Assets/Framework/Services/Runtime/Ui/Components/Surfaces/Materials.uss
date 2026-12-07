@@ -63,14 +63,17 @@
 .ts-style-balloons .ts-mat-solid--lip > .ts-frame { --hand-r: "--ts-radius-l"; --hand-face: var(--ts-surface); }
 .ts-style-balloons .ts-mat-solid--lip-s > .ts-frame { --hand-r: "--ts-radius-m"; --hand-lip: "--ts-lip-s"; --hand-face: var(--ts-surface); }
 .ts-style-balloons .ts-mat-frame > .ts-frame { --hand-lip: "--ts-lip-l"; --hand-face: var(--ts-panel); --hand-volume: "on"; }
-/* the frame's tape on its corner: only where the theme turns Balloon's tape on (ts-touch-tape) */
+/* the frame's tape on its corner: only where the theme turns Balloon's tape on (ts-touch-tape). The Lab's box on tokens (USS has no
+   calc): touch target x 1.4 wide (scale about its centre), its corner at -space-4, -space-2 (translate: -13.3 % and -33.3 % of 48 x 24) */
 .ts-mat-tape {
     display: none;
     position: absolute;
-    left: -16px;
-    top: -8px;
-    width: 62px;
+    left: 0;
+    top: 0;
+    width: var(--ts-touch-target);
     height: var(--ts-space-5);
+    translate: -13.3% -33.3%;
+    scale: 1.4 1;
     rotate: -28deg;
     background-color: var(--ts-mat-paper-tape);
 }

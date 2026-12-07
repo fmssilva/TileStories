@@ -9,6 +9,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
+using TileStories.AppShell;
 using TileStories.Card;
 using TileStories.Data;
 using TileStories.Find;
@@ -38,6 +39,12 @@ namespace TileStories.Tests
 
         // Why this fixture loads a fresh wall before every test; null = its tests share one wall scene, reset between them
         protected virtual string ReloadsEachTest => null;
+
+        // In the app the card's Peek stop is the Mini (MainScreenHost takes it a few frames after the wall loads, APPU-B4) and the action
+        // bar stands at the foot. A fixture about the card's own stops (its peek strip, its drag from Peek) says so: each test gets the
+        // card's own Peek and the bar steps aside (no buttons), given back in TearDown; every other fixture sees the app as it ships
+        protected virtual bool TheCardsOwnPeek => false;
+        private List<ItemRef> _barButtons;
 
         protected WallSession Session;
         protected SearchUIHost Host;
@@ -137,6 +144,13 @@ namespace TileStories.Tests
             }
             // - the card's own state follows this test's store on its first use (PoiCardHost builds it from DeviceStateStore.Current)
             Card.State = null;
+            if (TheCardsOwnPeek)
+            {
+                Card.PeekIsTheMini = false;
+                _barButtons = AppLaunchHost.Settings.main.buttons;
+                AppLaunchHost.Settings.main.buttons = new List<ItemRef>();
+                yield return null;
+            }
             _layoutGuard.Phase("the test");
         }
 
@@ -145,6 +159,8 @@ namespace TileStories.Tests
         {
             LogAssert.ignoreFailingMessages = true;
             Application.logMessageReceived -= CollectUnexpectedErrors;
+            if (_barButtons != null) AppLaunchHost.Settings.main.buttons = _barButtons;
+            _barButtons = null;
             List<string> leaks = null;
             if (SharesTheWall && _loaded)
             {
@@ -224,6 +240,9 @@ namespace TileStories.Tests
             config.card_settings.container = new CardContainerSettings();
             CardHost.Of(Session).ApplyCardSettings(config);
             yield return UntilTheWallIsReady();
+            // - the main screen takes the card's Peek once per card, finding it within a few frames: wait for it, so a test's own Peek
+            //   (SetUp) is never taken back mid-test
+            for (int frame = 0; frame < 60 && TheCardsOwnPeek && !Card.PeekIsTheMini; frame++) yield return null;
             _loaded = true;
             _dirty = false;
             if (SharesTheWall) TakeTheLoadedWall();

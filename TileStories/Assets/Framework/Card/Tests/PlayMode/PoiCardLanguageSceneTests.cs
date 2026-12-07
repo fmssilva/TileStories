@@ -21,6 +21,9 @@ namespace TileStories.Tests
     [Category("Card")]
     public class PoiCardLanguageSceneTests : SearchSceneFixture
     {
+        // The card's own Peek stop, the app's bar aside (SearchSceneFixture.TheCardsOwnPeek)
+        protected override bool TheCardsOwnPeek => true;
+
         private PoiCardSheetView Sheet => Card.Sheet;
 
         private void UseMemoryState() => Card.State = new CardLocalState(new MemoryCardStateStore(), FindHost.Of(Session).SearchConfig.wall_id);

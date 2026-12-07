@@ -24,6 +24,9 @@ namespace TileStories.Tests
     [Category("Card")]
     public class PoiCardHeroSceneTests : SearchSceneFixture
     {
+        // The card's own Peek stop, the app's bar aside (SearchSceneFixture.TheCardsOwnPeek)
+        protected override bool TheCardsOwnPeek => true;
+
         // A fresh wall before every test: every test hands the card its own manual devices (audio, video, preview or AR output), which no reset gives back
         protected override string ReloadsEachTest => "every test hands the card its own manual devices (audio, video, preview or AR output), which no reset gives back";
 
