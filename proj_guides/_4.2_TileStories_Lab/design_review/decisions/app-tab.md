@@ -1,5 +1,5 @@
 # Tab App (estrutura, componentes, efeitos, modelos) (AT)
-Comentários lidos até 2026-12-07T15:36:04Z (página OT, slug 5c11a017).
+Comentários lidos até 2026-12-07T16:29:23Z (página OT, slug 5c11a017).
 Limites: árvore 1.x, componentes, efeitos, modelos de página. Barra de navegação → navbar.md; Sub-row → ontap.md.
 Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n do DECISIONS.md em c6a687c. Divisão mecânica (DEC1): dono Lab por preencher (—) quando a ronda do domínio o confirmar.
 
@@ -43,9 +43,13 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] AT-38 · Painel pequeno fora de direção recomendado: realce dourado à volta do cartão + brilho na borda do ecrã + seta em baixo à esquerda; comparar a seta anterior com a seta mais «cartoon» · Dev 07 dez (comentários OT3) · OT4 · world/pointing.js
 - [ ] AT-39 · Playful ~2 m: o brilho na borda do ecrã pisca junto com a seta a piscar; no Premium o brilho fica fixo · Dev 07 dez (comentários OT3) · OT4 · world/pointing.js
 - [ ] AT-40 · O estudo de navegação (setas de waypoint, indicadores na borda, bússola…) guarda-se para o domínio futuro «Pesquisa e jogos»: `proj_guides/domains/search-games/_todo.md` · Dev 07 dez (comentários OT3) · OT4 · —
+- [ ] AT-41 · Painel pequeno aos 4 m: a seta cartoon sai; fica o pequeno chevron dourado (contorno escuro, 26 pt) no espaço entre a borda do ecrã e a foto, a piscar suave (fade ~1,2 s) nos dois estilos; o brilho da borda do ecrã fica aceso, fixo, desde o voo e depois do rebentar. Substitui a seta de AT-35/36/38 (lugar e realce ficam) · Decidido (Dev 07 dez, comentários OT4) · OT5 · world/pointing.js
+- [ ] AT-42 · 2→4 m: o chevron de borda e o brilho ficam onde a linha sai do ecrã (à altura do lugar, na linha), nunca ao centro do painel; o painel encosta e espreme-se contra essa mesma borda; vale para as 4 bordas (telemóvel para baixo → chevron na borda de cima a apontar para cima, aperto contra o topo); Playful na borda direita o cacho espelha (balões de botão à esquerda do principal) para nunca sair do ecrã. Borda = primeiro cruzamento da linha com o retângulo do ecrã. Um só elemento «chevron de borda» aos 2–4 m e aos 4 m · Decidido (Dev 07 dez, comentários OT4) · OT5 · world/pointing.js, world/look-away.js
+- [ ] AT-43 · Brilhos por estilo × modo (tokens lidos por halo CTA, ✦ da barra, brilho da borda, aro do painel pequeno, rebentar). Aro largura·alfa / halo alfa·desfoque·espalhar / borda pico·meio / rebentar: Premium claro 2px·100% / 42%·12·2 / 72%·24% / 100%; Premium escuro 1,5px·78% / 22%·10·0 / 40%·12% / 55%; Playful claro 2px·100% / 40%·11·1 / 66%·22% / 100%, contorno branco + sombras 5px 70%·11px 38%; Playful escuro 1,5px·75% / 20%·9·0 / 38%·10% / 65%, contorno creme 45% + sombras 4px 46%·9px 20%. Cor = dourado da parede · Decidido (Dev 07 dez, comentários OT4; valores Arq.) · OT5 · styles tokens --ts-glow-*
 
 ## Rejeitado / substituído
 - [ ] AT-22 · Selecionado neutro (face tingida lisa, nunca acento) e CTA = acento aceso · ❌ substituído por AT-25 (Dev 07 dez: Selecionado é o pintado forte; CTA = brilho dourado) · OT2 · —
 
 ## Conflitos / por confirmar
 - [ ] AT-C1 · Abrir página 0,5 s vs ~0,3 s; premir no Vidro quase invisível; LitMotion reavaliar depois de segunda; cubic-bezier duplicado · por confirmar · Refresh §10.2 4b / V7e; DEC:305 · —
+- [ ] AT-C2 · [!] Motor de efeitos: AT-15 diz DOTween para vários passos; o go U-OT1 (07 dez) escolheu o motor próprio (UiEffects, kit de efeitos), não DOTween · por confirmar com o Dev; rec.: motor próprio, AT-15 atualizado · U-OT1 go 07 dez · Services/Runtime/Ui

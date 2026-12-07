@@ -1,5 +1,5 @@
 # On tap (OT) — o painel que abre ao tocar num lugar, a Sub-row de Média, a linha até ao marcador e o cacho de balões
-Comentários lidos até 2026-12-07T15:36:04Z (página OT, slug 5c11a017): a ronda seguinte lê só os fios mais novos.
+Comentários lidos até 2026-12-07T16:29:23Z (página OT, slug 5c11a017): a ronda seguinte lê só os fios mais novos.
 Limites: corpo, imagem, palavras, botões, Média e a sua Sub-row, cacho/Balão, entrada, cartão da pesquisa acostado; a linha até ao marcador desenha-se com o componente único do contentor (WP, secção World container). Lugar, tamanho, virar, faixa e solver → `wall-panel.md`. Aspeto dos componentes e estados → `app-tab.md`, `styles.md`. Marcadores e etiquetas → `wall-markers.md`.
 Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n do DECISIONS.md em c6a687c.
 
@@ -67,6 +67,8 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] OT-74 · Balão: o nó onde as linhas se separam fica ~2 cm abaixo do nó do balão principal, para as linhas até aos balões de botão se verem naturalmente (corrige a subida por trás de OT-70) · Dev 07 dez (comentários OT3) · OT4 · on-tap-compose.js tcpBunchFit
 - [ ] OT-75 · Premium (escuro e claro): o painel abre pequeno e normal; só cresce quando Média abre a Sub-row · Dev 07 dez (comentários OT3) · OT4 · on-tap-compose.js
 - [ ] OT-78 · Correções da revisão OT3: no quadro de estados Playful as palavras sob os botões CTA acesos nunca desbotadas; a ✦ da barra nos prints do On tap mostra o CTA de AT-25 (face normal acesa a dourado) · Arq. 07 dez · OT4 · —
+- [ ] OT-79 · Balão aberto: os balões de botão ~40 pt mais perto do balão principal (lugares {134,-112} {150,-40} {150,34} {136,106} pt a partir do centro do principal); as fitas podem tocá-lo; as linhas, a partir do nó de OT-74, passam um pouco por trás dele; a interpolação 2→4 m parte destes lugares · Decidido (Dev 07 dez, comentários OT4) · OT5 · on-tap-compose.js TAP_DECL.bunch.slots
+- [ ] OT-80 · Premium (claro e escuro), painel pequeno: as palavras assentam no fundo, logo acima da fila de botões (sem folga: coluna, palavras no fim); a foto ocupa o espaço de cima · Decidido (Dev 07 dez, comentários OT4) · OT5 · on-tap-compose.js
 
 ### Sub-row (Linha que abre, componente da tab App 1.2.4, usado por Média)
 - [ ] OT-44 · Um botão de uma linha abre uma 2.ª linha por baixo; o botão fica Selecionado; os outros continuam ativos; nunca abre outra página; componente da tab App, nunca desenho de um domínio · Dev 06 dez ✅ · V2b, V2b2, V7i; DEC:378 · components/nav.js COMPONENTS.subRow
