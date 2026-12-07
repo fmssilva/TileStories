@@ -55,6 +55,10 @@ function swatchRow(key,opts,cur){return segOf(opts.map(function(o){return{attrs:
 // pct (V7d): the number field reads as a percentage (0.88 shows 88 %; data-scale 100, the value written divided back)
 function slider(key,min,max,step,val,adv,pct){var k=pct?100:1,r=function(x){return Math.round(x*k*1000)/1000};
   return '<div class="sl2"><input type="range" data-num="'+key+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'" aria-label="'+key+'"><input class="u" type="number" data-num="'+key+'"'+(pct?' data-scale="100"':"")+' min="'+r(min)+'" max="'+r(max)+'" step="'+r(step)+'" value="'+r(val)+'" aria-label="'+key+'">'+(pct?'<span class="sub">%</span>':"")+'</div>'+(adv?note(adv,"warn"):"")}
+// A typed number with its step, no slider (WP-65): what is typed snaps to the step inside min..max (editor/card-tab.js); empty, it
+// shows ph (an inherited value) greyed
+function numBox(key,min,max,step,val,ph){var e=val==null||val==="";
+  return '<div class="sl2 sl2--num"><input class="u" type="number" data-num="'+key+'" data-snap="1" min="'+min+'" max="'+max+'" step="'+step+'" value="'+(e?"":val)+'"'+(ph!=null&&ph!==""?' placeholder="'+esc(String(ph))+'"':"")+' aria-label="'+key+'"></div>'}
 // A field: type (text, number, date, file) and the module's attributes (its data-*, value, placeholder...)
 function kInput(type,attrs){return '<input class="u" type="'+type+'" '+attrs+'>'}
 // A field, a text area's or a select's opening tag with the module's own attributes (its data-*, value, placeholder, type; the options

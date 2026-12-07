@@ -37,7 +37,7 @@ var TAP_TAGS={tag_comp_1:{name:"Label",kind:"label"},tag_comp_2:{name:"Chip",kin
 var TAP_ROW_MAX=5;
 /* the app's On tap (Marker Config › 2.7 On tap): the row's buttons, the media its media slot offers, the search's summary card's row (each a list of
    {action, icon, word}: an action of the one registry, screen/router.js actionDef); where it stands, its size, turn and line: the wall panel's
-   (world/wall-panel.js, the Wall panel class: Marker Config › 2.5 In the world) */
+   (world/wall-panel.js, the Wall panel class: App › 1.2.11 In the world) */
 D.app.onTap={buttons:[{action:"guide",icon:"spark",word:"tap_guide"},{action:"card",icon:"info",word:"tap_about"},{action:"media",icon:"image",word:"tap_media"},{action:"save",icon:"heart",word:"tap_save"}],
   media:[{action:"then_now",icon:"compare",word:"tap_then_now"},{action:"gallery",icon:"gallery",word:"tap_gallery"},{action:"model_screen",icon:"model3d",word:"tap_3d"},{action:"pano",icon:"compass",word:"tap_360"}],
   found:[{action:"card",icon:"info",word:"tap_about"},{action:"save",icon:"heart",word:"tap_save"},{action:"take",icon:"route",word:"tap_take"}]};
@@ -87,8 +87,15 @@ function tapOpen(id,o){var p=D.wall.pois.filter(function(x){return x.id===id})[0
   if(ui.tap){ui.tap.enter=true;tapPaint()}return true}
 /* round L3c, the exit: a float closed by the visitor (a tap on the wall) leaves the way it came, back toward its marker, in the exit
    duration (ease-in, no stagger); now: at once (a button's action, whose own motion follows; Reduce Motion; a docked card) */
-function tapClose(now){var was=ui.tap;ui.tap=null;WORLD.focus=null;var l=ph.querySelector(".tapc:not(.tapdet):not(.tapc--gone)");if(l)tapExit(l,now);worldKick();if(was)emit("tap.closed",was.id)}
-function tapExit(l,now){var ms=now||motionNow().reduce?0:motionMs("exit");tapGone();if(!ms||!l.querySelector(".tap-float")){l.remove();return}
+/* On tap's line layer with the float's motion classes (OT-39): entering, the line draws from its marker (Calm: still; Reduce Motion: a
+   fade); a repaint while it draws carries on where it was (the draw's time so far as a negative delay), never restarting it */
+var TAP_LINE_DRAW_MS=1200;
+function tapLineLayer(fxc){var el=ui.tap&&ui.tap.lineAt!=null?performance.now()-ui.tap.lineAt:1e9,on=el<TAP_LINE_DRAW_MS,
+    l=wpLineLayer("tap",fxc.replace(" tapc--enter","")+(on?" wp-lines--enter":""));l.style.setProperty("--wl-el",(on?Math.round(el):0)+"ms");return l}
+/* the body's centre (the bunch's core, else the body, else the float) on a box b at scale s: where the line ends (OT-59) */
+function tapBodyCentre(f,b,s){var e=f.querySelector(".tcp-bunch__core")||f.querySelector(".tcp-body"),c=e&&tcpIn(f,e);return c?{x:b.x+(c.x+c.w/2)*s,y:b.y+(c.y+c.h/2)*s}:{x:b.x+b.w/2,y:b.y+b.h/2}}
+function tapClose(now){var was=ui.tap;ui.tap=null;WORLD.focus=null;var l=ph.querySelector(".tapc:not(.tapdet):not(.tapc--gone)");if(l)tapExit(l,now);else wpLineClear("tap");worldKick();if(was)emit("tap.closed",was.id)}
+function tapExit(l,now){var ms=now||motionNow().reduce?0:motionMs("exit");tapGone();if(!ms||!l.querySelector(".tap-float")){l.remove();wpLineClear("tap");return}wpLineClear("tap",ms);
   l.classList.remove("tapc--enter");l.classList.add("tapc--gone");ph.classList.add("tap-leaving");setTimeout(function(){l.remove();if(!ph.querySelector(".tapc--gone"))ph.classList.remove("tap-leaving")},ms+30)}
 /* round V2: while a float recedes the phone carries tap-leaving: the off-screen pointers wait for it, then fade in (Unity: PointerView
    fades in on OnTapHost's exit end) */
@@ -180,8 +187,8 @@ function tapDrawnTail(f,b,E,s){var tg=f.querySelector(".tap-tagp.ts-drawn");if(!
 /* the layer: drawn for the open place at its place on the phone, the float from the composer's plan for every recipe
    (world/on-tap-compose.js: ui.tap.plan, its warnings ui.tap.warns): Sheet the docked card with its tiles, Card only the card itself.
    The body is never swapped by the pose: only Sheet, the search's summary card and a float with no room at all dock (round L3b) */
-function tapPaint(){var old=ph.querySelector(".tapc:not(.tapdet):not(.tapc--gone)");if(old)old.remove();if(!ui.tap||!worldOn()||ui.stop!=="closed")return;
-  var p=D.wall.pois.filter(function(x){return x.id===ui.tap.id})[0];if(!p)return;var T=tapLookOf(p),o=T.o,form=T.form,enter=ui.tap.enter;ui.tap.enter=false;
+function tapPaint(){var old=ph.querySelector(".tapc:not(.tapdet):not(.tapc--gone)");if(old)old.remove();wpLineClear("tap");if(!ui.tap||!worldOn()||ui.stop!=="closed")return;
+  var p=D.wall.pois.filter(function(x){return x.id===ui.tap.id})[0];if(!p)return;var T=tapLookOf(p),o=T.o,form=T.form,enter=ui.tap.enter;ui.tap.enter=false;if(enter)ui.tap.lineAt=performance.now();
   var fxc=(form==="still"?" fx-still":form==="reduced"?" fx-reduced":form==="calm"?" fx-calm":"")+(enter?" tapc--enter":""),w0=document.getElementById("wall");
   var dock=function(){var dd=document.createElement("div");dd.className="tapc tapc--docked"+fxc;dd.dataset.tap=p.id;dd.innerHTML=tapDockHtml(p,T);ph.insertBefore(dd,w0?w0.nextSibling:null);tapDockLift(dd);ui.tap.docked=true;ui.tap.spot=null};
   var PL=tapPlanFor(p),plan=PL.plan;ui.tap.plan=plan;ui.tap.warns=PL.warns.slice();
@@ -218,21 +225,23 @@ function tapPaint(){var old=ph.querySelector(".tapc:not(.tapdet):not(.tapc--gone
   /* the entrance's pivot: where the line meets the float (it grows from its marker's side); Fly: from the marker */
   f.style.setProperty("--ox",((E.x-sp.b.x)/s).toFixed(1)+"px");f.style.setProperty("--oy",((E.y-sp.b.y)/s).toFixed(1)+"px");
   f.style.setProperty("--fx",((sp.A.x-sp.b.x-sp.b.w/2)/s).toFixed(1)+"px");f.style.setProperty("--fy",((sp.A.y-sp.b.y-sp.b.h/2)/s).toFixed(1)+"px");
-  var mb=tapModelBox(p);
   if(onWall){/* on the wall: the float, its line and the arc in a layer laid on the wall's plane (the camera's own transform) */
     var pl=document.createElement("div");pl.className="tap-plane";d.appendChild(pl);var m=camPlace(pl),sh=function(q){return{x:q.x+m.x,y:q.y+m.y}};
     pl.appendChild(f);f.style.left=(sp.b.x+m.x).toFixed(1)+"px";f.style.top=(sp.b.y+m.y).toFixed(1)+"px";var E2=tapDrawnTail(f,sp.b,E,s);ui.tap.spot.tip=E2;
     if(arc)pl.insertAdjacentHTML("beforeend",'<div class="tcp-arc">'+tcpArc(p,plan,btns,Af,band,1,m).html+'</div>');
     /* the Lift part: the float (or each piece) off the wall; a lifted line rises to it on the screen's layer (the camera's projection) */
     var zj=tapDepth(pl,f,sp,m,s,plan),rf=tapRefit(f,pl);if(rf){E2={x:E2.x+rf.x,y:E2.y+rf.y};sp.b={x:sp.b.x+rf.x,y:sp.b.y+rf.y,w:sp.b.w,h:sp.b.h};ui.tap.spot.x=sp.b.x;ui.tap.spot.y=sp.b.y;ui.tap.spot.tip=E2}
-    var mbl=mb&&{x:mb.x+m.x,y:mb.y+m.y,w:mb.w,h:mb.h};
-    if(zj)d.insertAdjacentHTML("afterbegin",wpLineSvg(sp.A,E2,plan,mb,s,function(q,t){return camProject(q.x,q.y,zj*t)}));else pl.insertAdjacentHTML("afterbegin",wpLineSvg(sh(sp.A),sh(E2),plan,mbl,s));
-    if(plan.line!=="none")tcpTiesDraw(f,tcpLinePts(sh(sp.A),sh(E2),plan,mbl,s),{x:sp.b.x+m.x,y:sp.b.y+m.y},s,plan)}
+    /* round WCL (OT-59): the line from the marker's centre to the body's, in the one line layer (behind its marker and regions, a model
+       and the float) */
+    var C2=tapBodyCentre(f,sp.b,s),lt=tapLineLayer(fxc);
+    if(zj)lt.innerHTML=wpLineSvg(sp.A,C2,plan,s,function(q,t){return camProject(q.x,q.y,zj*t)},null,wpLineHoles(p));else{lt.innerHTML='<div class="tap-plane"></div>';var lp=lt.firstChild;camPlace(lp);
+      lp.innerHTML=wpLineSvg(sh(sp.A),sh(C2),plan,s,null,null,wpLineHoles(p,function(x,y){return sh({x:g.ox+x/pl0.w*g.dw,y:g.oy+y/pl0.h*g.dh})}))}
+    if(plan.line!=="none")tcpTiesDraw(f,tcpLinePts(sh(sp.A),sh(C2),plan,s),{x:sp.b.x+m.x,y:sp.b.y+m.y},s,plan)}
   else{/* facing the phone (or the pose leaves no room on the wall's plane): its middle where the wall's spot is seen (kept inside the
        band), the line from the marker on the screen to its joint */
     var c=camProject(sp.b.x+sp.b.w/2,sp.b.y+sp.b.h/2,0),bd=worldBand(),bs={x:Math.max(bd.x0,Math.min(bd.x1-sp.b.w,c.x-sp.b.w/2)),y:Math.max(bd.y0,Math.min(bd.y1-sp.b.h,c.y-sp.b.h/2)),w:sp.b.w,h:sp.b.h},Es=tcpJoint(f,bs,sw,s);
     f.style.left=bs.x.toFixed(1)+"px";f.style.top=bs.y.toFixed(1)+"px";var tl=f.querySelector(".tap-tail");if(tl)tl.outerHTML=tapTailHtml(bs,Es,s);Es=tapDrawnTail(f,bs,Es,s);
-    var ms=mb&&wpSeenBox(mb,true);d.insertAdjacentHTML("afterbegin",wpLineSvg(sw,Es,plan,ms,s));if(plan.line!=="none")tcpTiesDraw(f,tcpLinePts(sw,Es,plan,ms,s),bs,s,plan);
+    var Cs=tapBodyCentre(f,bs,s);tapLineLayer(fxc).innerHTML=wpLineSvg(sw,Cs,plan,s,null,null,wpLineHoles(p));if(plan.line!=="none")tcpTiesDraw(f,tcpLinePts(sw,Cs,plan,s),bs,s,plan);
     if(arc){var ar2=tcpArc(p,plan,btns,sw,band,1,{x:0,y:0});d.insertAdjacentHTML("beforeend",'<div class="tcp-arc">'+ar2.html+'</div>');ui.tap.arc={box:ar2.box,down:ar2.down}}
     ui.tap.spot.wall=false;ui.tap.spot.x=bs.x;ui.tap.spot.y=bs.y}
   tcpIdleApply(f,plan)}

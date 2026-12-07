@@ -17,24 +17,25 @@ function cwCan(){return ui.view==="main"&&LAB.wall==="lisbon"&&!!wtPlaceOfCard()
 /* the tablet's page height in the card's design px (390 wide: the V1f4 mockup's page); the card scrolls inside it */
 var CW_DESIGN_H=560;
 function cwShow(){var p=wtPlaceOfCard();if(!p)return false;ui.cw={place:p.id,point:ui.m&&ui.m.poi||"painting",side:null,dx:0,dy:0,zoom:1,scroll:0};sheetTo("closed");feedback("open");renderPhone(false);emit("cw.shown",p.id);return true}
-function cwOff(){if(!ui.cw)return;ui.cw=null;var o=ph.querySelector(".cwall");if(o)o.remove()}
+function cwOff(){if(!ui.cw)return;ui.cw=null;var o=ph.querySelector(".cwall");if(o)o.remove();wpLineClear("cw")}
 /* the panel: the line to its place, the frame (the skin) and the card at its design size */
-function cwHtml(){return'<div class="cwall" role="region" aria-label="'+esc(L(D.poi.hero.title))+'"><span class="cw-line"></span>'+
+function cwHtml(){return'<div class="cwall" role="region" aria-label="'+esc(L(D.poi.hero.title))+'">'+
   '<div class="wpanel cw-tab ts-mat-frame" data-wp="card"><div class="cw-clip ts-mat-frame__clip"><div class="cw-card" style="width:'+WP_DESIGN_W+'px;height:'+CW_DESIGN_H+'px">'+cwCardHtml()+'</div></div></div></div>'}
 function cwCardHtml(){CW_DRAWING=true;try{return cardScreen()}finally{CW_DRAWING=false}}
-/* its place: the wall panel's (size, spot, turn, the visitor's move), the card scaled into it, the line to the place; under an open control it hides */
-function cwPlace(el){if(!el||!ui.cw)return;var tab=el.querySelector(".wpanel"),card=el.querySelector(".cw-card"),k=wpScale("cardwall"),r=wpPlace(ui.cw,WP_DESIGN_W*k,CW_DESIGN_H*k);
-  if(!r){tab.classList.add("wp--under");return}ui.cw.at=r;var b=r.b,z=b.w/WP_DESIGN_W;
+/* its place: the wall panel's (size, spot, turn, the visitor's move), the card scaled into it (its content adapter: a UI document, WP-69),
+   the line from its place's centre to its own; under an open control it hides */
+function cwPlace(el){if(!el||!ui.cw)return;var tab=el.querySelector(".wpanel"),card=el.querySelector(".cw-card"),k=wpScale("cardwall",CW_DESIGN_H),r=wpPlace(ui.cw,WP_DESIGN_W*k,CW_DESIGN_H*k,"cardwall");
+  if(!r){tab.classList.add("wp--under");wpLineClear("cw");return}ui.cw.at=r;var b=r.b,z=b.w/WP_DESIGN_W;
   tab.style.left=b.x.toFixed(1)+"px";tab.style.top=b.y.toFixed(1)+"px";tab.style.width=b.w.toFixed(1)+"px";tab.style.height=b.h.toFixed(1)+"px";
   /* the card fills the frame's inside exactly (the skin's edge round it): its 390 px scaled to the clip, its page as tall as the clip */
   var clip=el.querySelector(".cw-clip");z=(clip.offsetWidth||b.w)/WP_DESIGN_W;card.style.height=((clip.offsetHeight||b.h)/z).toFixed(1)+"px";card.style.transform="scale("+z.toFixed(4)+")";ui.cw.z=z;
   /* the turn: the panel turns toward the phone up to its cap; the rest of the angle is seen (the Lab's stand-in: the browser's 3D) */
   tab.style.transform=Math.abs(r.seen)>0.2?"perspective("+camFocal().toFixed(0)+"px) rotateY("+(-r.seen).toFixed(2)+"deg)":"";
-  tab.classList.toggle("wp--under",wpUnder(b));
-  var ln=el.querySelector(".cw-line");if(ln)ln.innerHTML=wpLineSvg(r.A,r.E,CW_LINE,null,1,null,wpLineWidth())}
-/* the tablet's line: straight from its marker's ring (the one line's plan) */
-var CW_LINE={line:"straight",route:"direct",marker:"show"};
-function cwPaint(){var o=ph.querySelector(".cwall");if(o)o.remove();if(!cwOn())return;var d=document.createElement("div");d.innerHTML=cwHtml();var el=d.firstChild,w=document.getElementById("world");
+  var under=wpUnder(b,"cardwall");tab.classList.toggle("wp--under",under);
+  wpLineLayer("cw").innerHTML=under?"":wpLineSvg(r.A,{x:b.x+b.w/2,y:b.y+b.h/2},CW_LINE,1,null,wpLineWidth(),wpLineHoles(placeById(ui.cw.place)))}
+/* the tablet's line: straight, its place's centre to its own (the one line's plan) */
+var CW_LINE={line:"straight"};
+function cwPaint(){var o=ph.querySelector(".cwall");if(o)o.remove();if(!cwOn()){wpLineClear("cw");return}var d=document.createElement("div");d.innerHTML=cwHtml();var el=d.firstChild,w=document.getElementById("world");
   ph.insertBefore(el,w?w.nextSibling:null);var card=el.querySelector(".cw-card");card.scrollTop=ui.cw.scroll||0;card.addEventListener("scroll",function(){if(ui.cw)ui.cw.scroll=card.scrollTop});
   wpGestures(el.querySelector(".wpanel"),ui.cw,function(){cwPlace(el);miniPaint()});cwPlace(el);cwTold()}
 on("renderPhone.after",cwPaint);
@@ -101,3 +102,13 @@ AGSCENES.push({id:"v1b_cardwall",where:"wall",label:"V7f2 · the card on the wal
   expect:T("The tablet takes "+Math.round(Math.max(20,Math.min(60,worldSizeFrac(60,m)*100)))+" % of the screen's width.","O tablet ocupa "+Math.round(Math.max(20,Math.min(60,worldSizeFrac(60,m)*100)))+" % da largura do ecrã."),
   setup:function(){LAB.wpDist=m;cwDemo()},act:function(){return gsWait(400).then(function(){var s=ph.querySelector(".cwall .wpanel"),w=s?s.offsetWidth/ph.offsetWidth:0;return[Math.abs(w*100-Math.max(20,Math.min(60,worldSizeFrac(60,m)*100)))<1.5,"the tablet "+Math.round(w*100)+" % of the width",{w:w}]})},end:function(){LAB.wpDist=null}})});
 on("cw.shown",function(){setTimeout(worldHideUnder,0)});
+/* round WC-L1 (WP-49, plan G12 F6): the band's low share (WORLD_LOW_SHARE, Unity ScreenBandRule.LowShare) on a real screen: the Mini at the
+   foot reaches below 60 % of the screen, so it bounds the band from below and the tablet stands above it; the search's row bounds it from
+   above (a row, not a control) */
+AGSCENES.push({id:"wcl_band60",where:"wall",label:"WC-L1 · the band at 60 %: the Mini at the foot bounds the free band from below; the card on the wall stands inside it",
+  q:T("nothing: puts the card on the wall, the Mini at the foot","nada: põe o cartão na parede, o Mini em baixo"),
+  expect:T("The tablet stands between the search and the Mini, never under the Mini.","O tablet fica entre a pesquisa e o Mini, nunca por baixo do Mini."),
+  setup:function(){cwDemo()},
+  act:function(){return gsWait(500).then(function(){var m=ph.querySelector(".cmini"),t=ph.querySelector(".cwall .wpanel"),H=ph.offsetHeight,d={};if(!m||!t)return[false,"no Mini or no tablet",d];
+    var mr=phRect(m),tr=phRect(t),B=worldBand(),gap=parseFloat(themeVar("--ts-space-2"))||8;d.miniEnd=Math.round(mr.t+mr.h);d.share=WORLD_LOW_SHARE;d.foot=Math.round(B.y1);d.miniTop=Math.round(mr.t);d.tabEnd=Math.round(tr.t+tr.h);
+    return[mr.t+mr.h>H*WORLD_LOW_SHARE&&Math.abs(B.y1-(mr.t-gap))<1&&tr.t+tr.h<=mr.t+0.5,"the Mini ends below "+Math.round(WORLD_LOW_SHARE*100)+" %: the band's foot "+d.foot+" px, 8 px over the Mini; the tablet ends at "+d.tabEnd,d]})}});

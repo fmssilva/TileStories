@@ -169,8 +169,7 @@
 /* ----- Arc round the marker ----- */
 .tapc .tcp-arc{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
 .tapc .tcp-arcb{pointer-events:auto}
-/* ----- the entrance (after the line draws; Reduce Motion: a fade) ----- */
-.tapc--enter:not(.fx-calm):not(.fx-reduced) svg.tcp-line:not(.tcp-line--spring):not(.tcp-line--pencil) .tap-line__ink{stroke-dasharray:1;animation:tapDraw var(--ts-duration-slow) var(--ts-ease) both}
+/* ----- the entrance (after the line draws: world/wall-panel.css .wp-lines--enter; Reduce Motion: a fade) ----- */
 .tapc--enter .tcp--e-grow .tcp-in{animation:tsGrow var(--ts-duration-slow) var(--ts-ease-emphasis) both;animation-delay:var(--ts-duration-draw);transform-origin:var(--ox, 0) var(--oy, 100%)}
 .tapc--enter .tcp--e-inflate .tcp-in{animation:tcpInflate var(--ts-duration-slower) var(--ts-ease-land) both;animation-delay:var(--ts-duration-draw);transform-origin:var(--ox, 50%) var(--oy, 100%)}
 .tapc--enter .tcp--e-pop .tcp-in{animation:tsPop var(--ts-duration-pop) var(--ts-ease-emphasis) both;animation-delay:var(--ts-duration-draw)}

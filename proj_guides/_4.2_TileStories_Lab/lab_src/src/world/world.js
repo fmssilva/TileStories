@@ -286,10 +286,13 @@ function wallPostDraw(c,b,q,C){var k=q.k,r=Math.min(b.h/2,5*k),W={wood:themeVar(
    - WORLD_DEF: the framework's defaults per class, in code (Unity WorldClasses), never edited by the Editor. A class: turn {mode, cap
      (deg)}; size {cm on the real wall, min and max on the screen, each in its unit: px or % of the screen's width, null = none}; hide
      (under an open control the piece hides, fades or stays); the panel's line (cm, how far from its place it may stand).
-   - D.wall.world: the container's general rules this wall changes (Unity world.json, family "world"): the screen band's margin, the
-     default turn cap, what a piece does under an open control; null = the code's. Who gives way is the one ladder (WORLD_LADDER), never a cell.
+   - D.app.world (WP-67: the container is defined on the App tab, App › 1.2.11 In the world; Unity app/world.json): its general rules
+     (the screen band's margin, the default turn cap, what a piece does under an open control), a cell per class and Guiding to the place
+     (guide: squeezed against the edge from squeeze_m, bursts into the small panel at burst_m, metres on the wall from its anchor).
+   - D.wall.world: the same shape, this wall's optional override (Marker Config › 2.5; Unity the wall's world.json): only what differs.
+     Who gives way is the one ladder (WORLD_LADDER), never a cell.
    - WORLD_CLIENTS: each client's cell in its own domain's data (the node that edits it: its "In the world" part, editor/world-rows.js
-     wcPart); an empty field (null or "") inherits: client cell › container › code default.
+     wcPart); an empty field (null or "") inherits: client › wall › App tab › code (worldClassOf, worldRule).
    Unity: WorldClassEntry, WorldSizeRule, WorldTurnRule, PriorityLadder (Wall/Runtime/Rules/World) ----- */
 var WORLD_DEF={
   panel:{turn:{mode:"cap"},size:{cm:60,min:20,min_u:"%",max:60,max_u:"%"},hide:"hide",line_cm:60},
@@ -297,16 +300,21 @@ var WORLD_DEF={
   marker:{turn:{mode:"up"},size:{cm:null,min:44,min_u:"px",max:null,max_u:"px"},hide:"hide"},
   label:{turn:{mode:"inherit"},size:{cm:null,min:null,min_u:"px",max:null,max_u:"px"},hide:"hide"},
   line:{turn:{mode:"plane"},size:{cm:0.4,min:1,min_u:"px",max:null,max_u:"px"},hide:"fade"},
-  patch:{turn:{mode:"plane"},size:{cm:null,min:null,min_u:"px",max:null,max_u:"px"},hide:"stay"}};
+  patch:{turn:{mode:"plane"},size:{cm:null,min:null,min_u:"px",max:null,max_u:"px"},hide:"stay"},
+  /* round WC-L1 (WP-69, plan D2): a model placed on the wall; data and its row only, its content adapter comes with the 3D media (Unity W10);
+     cm null = the model's own width */
+  object3d:{turn:{mode:"cap"},size:{cm:null,min:20,min_u:"%",max:60,max_u:"%"},hide:"hide",line_cm:60}};
 /* the container's own code defaults: the band's margin (null: the theme's space-4), the turn cap every capped class takes */
-var WORLD_RULES_DEF={band:{margin:null},turn:{cap:30},hide:null};
-D.wall.world={band:{margin:null},turn:{cap:null},hide:null};
-/* a client's empty cell (its domain's data holds it: D.<owner>.world = worldCell(class)); the panel's has its line too */
-function worldCell(cls){var c={turn:{mode:null,cap:null},size:{cm:null,min:null,max:null},hide:null};if(cls==="panel")c.line_cm=null;return c}
+var WORLD_RULES_DEF={band:{margin:null},turn:{cap:30},hide:null,guide:{squeeze_m:2,burst_m:4}};
+/* a class's empty cell (a client's: D.<owner>.world = worldCell(class); the App tab's and a wall's per class); the panel's has its line too */
+function worldCell(cls){var c={turn:{mode:null,cap:null},size:{cm:null,min:null,max:null},hide:null};if(cls==="panel"||cls==="object3d")c.line_cm=null;return c}
+/* an empty container layer (the App tab's D.app.world, a wall's D.wall.world): the rules and a cell per class */
+function worldLayer(){var cl={};Object.keys(WORLD_DEF).forEach(function(k){cl[k]=worldCell(k)});return{band:{margin:null},turn:{cap:null},hide:null,guide:{squeeze_m:null,burst_m:null},classes:cl}}
+D.app.world=worldLayer();D.wall.world=worldLayer();
 /* the classes in the table's order: their names and who declares them (passive, the code's) */
 var WORLD_CLASSES=[{key:"panel",name:"Wall panel",who:"On tap, the card on the wall"},{key:"azu",name:"Azu + balloon",who:"the tour on the wall"},
   {key:"marker",name:"Marker",who:"the places' points"},{key:"label",name:"Label",who:"the places' names"},{key:"line",name:"Line",who:"routes, strings, leader lines"},
-  {key:"patch",name:"Patch",who:"Time's repaints, scenes"}];
+  {key:"patch",name:"Patch",who:"Time's repaints, scenes"},{key:"object3d",name:"3D object",who:"a model placed on the wall (with the 3D media)"}];
 /* the clients: key, class, name, their cell's path (in the owner's data), the node and part that edit it, what it is */
 var WORLD_CLIENTS=[
   {key:"ontap",cls:"panel",name:"On tap",path:"D.app.onTap.world",node:"2.7",what:"the float beside a tapped place"},
@@ -320,17 +328,30 @@ var WORLD_CLIENTS=[
 var WORLD_LINES=[{name:"On tap's line",node:"2.7",at:"its look: Compose › Line; its widths: Line widths"},{name:"The labels' leader lines",node:"2.5",at:"Displacement (Unity's)"},
   {name:"The balloon's string",node:"7.2",at:"In the world"},{name:"Routes on the wall",node:"6.1",at:"each route's line"}];
 function worldClient(key){for(var i=0;i<WORLD_CLIENTS.length;i++)if(WORLD_CLIENTS[i].key===key)return WORLD_CLIENTS[i];return null}
-/* the one resolver: a client's class as it reads now (key: a client's key; a class's key = the container over the code, no client).
-   bare: without the client's own cell (what an empty field inherits, the Editor's greyed value) */
-function worldClassOf(key,bare){var c=worldClient(key),cls=c?c.cls:key,d=WORLD_DEF[cls],own=c&&!bare?getPath(c.path)||{}:{},ot=own.turn||{},oz=own.size||{},
-    W=D.wall.world||WORLD_RULES_DEF,v=function(a,b){return a!=null&&a!==""?a:b};
-  return{cls:cls,client:c?c.key:null,turn:{mode:v(ot.mode,d.turn.mode),cap:+v(ot.cap,v(W.turn&&W.turn.cap,WORLD_RULES_DEF.turn.cap))},
-    size:{cm:v(oz.cm,d.size.cm),min:v(oz.min,d.size.min),min_u:d.size.min_u,max:v(oz.max,d.size.max),max_u:d.size.max_u},
-    hide:v(own.hide,v(W.hide,d.hide)),line_cm:+v(own.line_cm,d.line_cm!=null?d.line_cm:WORLD_DEF.panel.line_cm)||WORLD_DEF.panel.line_cm}}
+/* the levels an empty field falls through, highest first (WP-67) */
+var WORLD_LEVELS=["client","wall","app","code"];
+/* a general rule (path in the rules: "band.margin", "turn.cap", "hide", "guide.squeeze_m", "guide.burst_m") as it reads from a level
+   down: the wall's, the App tab's, the code's */
+function worldRule(path,from){var i=WORLD_LEVELS.indexOf(from||"wall"),v=function(x){return x!=null&&x!==""},g=function(o){return path.split(".").reduce(function(a,k){return a==null?a:a[k]},o)},
+    a=i<=1?g(D.wall.world):null,b=i<=2?g(D.app.world):null;return v(a)?a:v(b)?b:g(WORLD_RULES_DEF)}
+/* Guiding to the place (AT-34..43): squeezed against the screen's edge from squeeze_m, burst into the small panel at burst_m (metres on
+   the wall from the anchor; burst always past squeeze, else the code's pair) */
+function worldGuide(){var s=+worldRule("guide.squeeze_m"),b=+worldRule("guide.burst_m");return b>s&&s>0?{squeeze_m:s,burst_m:b}:{squeeze_m:WORLD_RULES_DEF.guide.squeeze_m,burst_m:WORLD_RULES_DEF.guide.burst_m}}
+/* the one resolver: a client's class as it reads now (key: a client's key; a class's key = the layers over the code, no client).
+   from: the level it reads from (the Editor's greyed value): true or "wall" = without the client's own cell, "app" = without the wall's
+   override too, "code" = the code alone */
+function worldClassOf(key,from){var c=worldClient(key),cls=c?c.cls:key,d=WORLD_DEF[cls],lv=WORLD_LEVELS.indexOf(from===true?"wall":from||"client"),
+    own=c&&lv<=0?getPath(c.path)||{}:{},Wl=lv<=1&&D.wall.world||{},Ap=lv<=2&&D.app.world||{},wc=(Wl.classes||{})[cls]||{},ac=(Ap.classes||{})[cls]||{},
+    v=function(a,b){return a!=null&&a!==""?a:b},f=function(g){return v(g(own),v(g(wc),g(ac)))},T=function(x){return x.turn||{}},Z=function(x){return x.size||{}},rf=WORLD_LEVELS[Math.max(1,lv)];
+  return{cls:cls,client:c?c.key:null,turn:{mode:v(f(function(x){return T(x).mode}),d.turn.mode),cap:+v(f(function(x){return T(x).cap}),worldRule("turn.cap",rf))},
+    size:{cm:v(f(function(x){return Z(x).cm}),d.size.cm),min:v(f(function(x){return Z(x).min}),d.size.min),min_u:d.size.min_u,max:v(f(function(x){return Z(x).max}),d.size.max),max_u:d.size.max_u},
+    hide:v(f(function(x){return x.hide}),v(worldRule("hide",rf),d.hide)),line_cm:+v(f(function(x){return x.line_cm}),d.line_cm!=null?d.line_cm:WORLD_DEF.panel.line_cm)||WORLD_DEF.panel.line_cm}}
 /* the fields a client changed (its cell's set values, by name), for 2.5's read-only list */
-function worldChanged(key){var c=worldClient(key),own=c&&getPath(c.path)||{},out=[],set=function(x){return x!=null&&x!==""};
+function worldChanged(key){var c=worldClient(key);return worldCellChanged(c&&getPath(c.path)||{},c.cls)}
+/* a cell's set values, by name (a client's, or a class's on the App tab or a wall) */
+function worldCellChanged(own,cls){var out=[],set=function(x){return x!=null&&x!==""};own=own||{};
   if(own.turn&&set(own.turn.mode))out.push("turn: "+own.turn.mode);if(own.turn&&set(own.turn.cap))out.push("turn up to "+own.turn.cap+"°");
-  var z=own.size||{},u=WORLD_DEF[c.cls].size;if(set(z.cm))out.push(z.cm+" cm");if(set(z.min))out.push("at least "+z.min+(u.min_u==="%"?" %":" px"));if(set(z.max))out.push("at most "+z.max+(u.max_u==="%"?" %":" px"));
+  var z=own.size||{},u=WORLD_DEF[cls].size;if(set(z.cm))out.push(z.cm+" cm");if(set(z.min))out.push("at least "+z.min+(u.min_u==="%"?" %":" px"));if(set(z.max))out.push("at most "+z.max+(u.max_u==="%"?" %":" px"));
   if(set(own.hide))out.push(own.hide+" under controls");if(set(own.line_cm))out.push("line "+own.line_cm+" cm");return out}
 /* the one ladder: an open panel › Azu › the markers › the labels; lines and patches never move. Among markers their level decides
    (places.js levelRank); a tie: the lower priority gives way (Unity's default lower_priority_only, V9 §5) */
@@ -367,13 +388,15 @@ var WORLD_CONTROLS=".cmini,.tc--menu,.mpop,.ph.stop-asking .gstopask,.gbmenu.gb-
 var WC_CACHE={t:-1,rects:[]};
 /* the open controls' rects (phone px), read once a frame */
 function worldControls(){var t=performance.now();if(t-WC_CACHE.t>12){WC_CACHE.t=t;WC_CACHE.rects=[].filter.call(ph.querySelectorAll(WORLD_CONTROLS),function(el){return el.getClientRects().length}).map(phRect)}return WC_CACHE.rects}
-function worldBand(o){o=o||{};var W=ph.offsetWidth,H=ph.offsetHeight,wm=D.wall.world.band.margin,m=o.m!=null?o.m:wm!=null&&wm!==""?+wm:(parseFloat(themeVar("--ts-space-4"))||16),gap=parseFloat(themeVar("--ts-space-2"))||8,
+/* an open control ending below this share of the screen's height stands low: it bounds the band from below (Unity ScreenBandRule.LowShare) */
+var WORLD_LOW_SHARE=0.6;
+function worldBand(o){o=o||{};var W=ph.offsetWidth,H=ph.offsetHeight,wm=worldRule("band.margin"),m=o.m!=null?o.m:wm!=null&&wm!==""?+wm:(parseFloat(themeVar("--ts-space-4"))||16),gap=parseFloat(themeVar("--ts-space-2"))||8,
     top=m,bot=H-m,right=W-m,C=worldControls();
   [".mainc .mn-top",".wstrip",".ts-sysdock--top"].forEach(function(s){var el=ph.querySelector(s);if(!el||!el.getClientRects().length)return;var b=phRect(el);if(b.h)top=Math.max(top,b.t+b.h+gap)});
   /* round V4: a bar that stands as a rail (a landscape phone: taller than wide) bounds the band at its side, else from below */
   var br=ph.querySelector(".mainc .mn-bar");if(br&&br.getClientRects().length){var bb=phRect(br);if(bb.h>bb.w)right=Math.min(right,bb.l-gap);else if(bb.h)bot=Math.min(bot,bb.t-gap)}
   /* an open control standing on the foot (the Mini, a sheet, the guide's panel, the pop-out over the Mini) bounds it from below */
-  C.forEach(function(b){if(b.t+b.h>H*0.6)bot=Math.min(bot,b.t-gap)});bot=Math.max(top,bot);
+  C.forEach(function(b){if(b.t+b.h>H*WORLD_LOW_SHARE)bot=Math.min(bot,b.t-gap)});bot=Math.max(top,bot);
   var r={x0:m,y0:top,x1:right,y1:bot,foot:H-bot,controls:C},e=o.units;
   return e?{x0:(r.x0-e.g.ox)/e.sc,x1:(r.x1-e.g.ox)/e.sc,y0:(r.y0-e.g.oy)/e.sc,y1:(r.y1-e.g.oy)/e.sc}:r}
 /* a point (phone px) under an open control, its touch target round it (a marker's box) */

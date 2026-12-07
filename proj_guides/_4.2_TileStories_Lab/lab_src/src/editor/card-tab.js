@@ -86,7 +86,10 @@ on("setOpt.answer",function(key,v){if(key[0]==="@"){var path=key.slice(1);scopeS
 ed.addEventListener("change",function(e){var t=e.target,k=t.dataset.sel;if(!k)return;
   if(k[0]==="@"){e.stopImmediatePropagation();setOpt(k,t.value);return}},true);
 ed.addEventListener("input",function(e){var t=e.target;if(t.dataset.path){e.stopImmediatePropagation();scopeSet(t.dataset.path,t.value,{at:scopeBarAt(),fill:false});renderPhone(true);refreshJsonV4();return}
-  if(t.dataset.num&&t.dataset.num[0]==="@"){e.stopImmediatePropagation();var v=parseFloat(t.value)/(+t.dataset.scale||1);if(isNaN(v))return;scopeSet(t.dataset.num.slice(1),v,{at:scopeBarAt(),fill:false});ed.querySelectorAll('[data-num="'+t.dataset.num+'"]').forEach(function(o){if(o!==t)o.value=Math.round(v*(+o.dataset.scale||1)*1000)/1000});renderPhone(true);refreshJsonV4()}},true);
+  if(t.dataset.num&&t.dataset.num[0]==="@"){e.stopImmediatePropagation();var v=parseFloat(t.value)/(+t.dataset.scale||1);if(isNaN(v))return;if(t.dataset.snap)v=numSnap(t,v);scopeSet(t.dataset.num.slice(1),v,{at:scopeBarAt(),fill:false});ed.querySelectorAll('[data-num="'+t.dataset.num+'"]').forEach(function(o){if(o!==t)o.value=Math.round(v*(+o.dataset.scale||1)*1000)/1000});renderPhone(true);refreshJsonV4()}},true);
+/* a typed number with its step (kit.js numBox): the value snaps to the step inside min..max; once typed, the field shows it */
+function numSnap(t,v){var st=+t.step||0,lo=t.min===""?NaN:+t.min,hi=t.max===""?NaN:+t.max,o=isNaN(lo)?0:lo;if(st)v=Math.round((v-o)/st)*st+o;if(!isNaN(lo))v=Math.max(lo,v);if(!isNaN(hi))v=Math.min(hi,v);return Math.round(v*1000)/1000}
+ed.addEventListener("change",function(e){var t=e.target;if(t.dataset&&t.dataset.snap&&t.value!==""){var v=numSnap(t,parseFloat(t.value));if(!isNaN(v))t.value=v}},true);
 ed.addEventListener("change",function(e){var t=e.target;if(t.dataset.path&&scopeDims(t.dataset.path)){scopeSet(t.dataset.path,t.value,{at:scopeBarAt()});renderEditor();return}
   if(t.dataset.num&&t.dataset.num[0]==="@"){e.stopImmediatePropagation();var v=parseFloat(t.value)/(+t.dataset.scale||1);if(!isNaN(v))scopeSet(t.dataset.num.slice(1),v,{at:scopeBarAt()});renderEditor();show("main")}},true);
 /* ----- Detail Card tab: blocks as accordions, feedback, dividers pool, Card Controls ----- */

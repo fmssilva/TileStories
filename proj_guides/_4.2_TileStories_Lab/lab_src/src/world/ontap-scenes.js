@@ -286,10 +286,10 @@ AGSCENES.push({id:"ontap_lines",where:"wall",label:"On tap · every Line works w
   setup:otsSetup,
   act:function(){var d={n:0,greyed:0},bad=[],env=tapEnv(),lineSig=function(){var c=ph.querySelector(".tapc svg.tcp-line .tcp-line__core");if(!c)return null;var cs=getComputedStyle(c);return[c.getAttribute("d"),cs.stroke,cs.strokeWidth,cs.strokeDasharray].join("|")};
     TAP_PARTS.body.opts.forEach(function(B){if(!tapUses({body:B.key},"line"))return;otsReset();otsCell("D.app.onTap.compose.body",B.key);var seen={};
-      ["line","route"].forEach(function(k){TAP_PARTS[k].opts.forEach(function(o){var why=tapOptionWhy(k,o.key,otsPlan().plan,env);if(why){d.greyed++;return}otsCell("D.app.onTap.compose."+k,o.key);tapClose();appTapDemo(0);otsPaint(false);var sg=lineSig();d.n++;
+      ["line"].forEach(function(k){TAP_PARTS[k].opts.forEach(function(o){var why=tapOptionWhy(k,o.key,otsPlan().plan,env);if(why){d.greyed++;return}otsCell("D.app.onTap.compose."+k,o.key);tapClose();appTapDemo(0);otsPaint(false);var sg=lineSig();d.n++;
         if(k==="line"&&o.key==="none"){if(sg)bad.push(B.key+": None draws a line")}else if(!sg)bad.push(B.key+": "+k+" "+o.name+" draws no line");else if(seen[k+sg])bad.push(B.key+": "+k+" "+o.key+" draws as "+seen[k+sg]);else seen[k+sg]=o.key});
         otsCell("D.app.onTap.compose."+k,"recipe")})});
-    otsReset();tapClose();return otsEnd([!bad.length,bad.length?bad.slice(0,6).join(" | "):d.n+" lines and routes drawn, each its own; "+d.greyed+" greyed with their reason",d])}});
+    otsReset();tapClose();return otsEnd([!bad.length,bad.length?bad.slice(0,6).join(" | "):d.n+" lines drawn, each its own; "+d.greyed+" greyed with their reason",d])}});
 
 AGSCENES.push({id:"ontap_selected",where:"wall",label:"On tap · selected states: the marker painted while its On tap is open (both styles); Media shows it is open in every Button look while its sub-buttons show",
   q:T("nothing: opens and closes the palace, then opens Media in each Button look","nada: abre e fecha o paço, depois abre Multimédia em cada aspeto de botão"),

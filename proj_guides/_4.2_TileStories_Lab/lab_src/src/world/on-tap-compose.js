@@ -1,6 +1,6 @@
 /* On tap's composer (round L2b; R3 On tap §0, §6; the developer, 2026-12-01: "the R3 defaults, every good option composable"): the float a
    tap opens is built from independent parts, each picked from its own registry, and a Recipe sets every part in one tap.
-   - TAP_PARTS: one registry per part (Body, Layers, Body colour, Picture, Buttons place, Button look, Line, Line route, Marker with a
+   - TAP_PARTS: one registry per part (Body, Layers, Body colour, Picture, Buttons place, Button look, Line, Marker with a
      model or region, Sub-buttons open, Lift, Facing, Entrance, Idle motion); each option a Def {key, name, unity (its Unity path), cost
      (EFFECT_COSTS), needs, uses (a body: the parts it draws)}. needs are data on the dependent option: {part, in | not} on a part resolved
      before it, {any: [needs]}, {env, min} (the phone's width: it yields) or {env, eq} (the look: it greys); Body is first and has none.
@@ -18,14 +18,14 @@
      option: an overridden part); a level's and a place's own recipe (Marker Config › 2.2 › a level's On tap, Places › the place: l.tap,
      p.world.tap, "" = the app's), the place's over its level's over the app's; a place's Marker with a model (p.world.tapMarker).
    - TAP_DECL: the code declarations the Editor shows as passive rows (the line's widths, the ring and the joint, the idle's caps).
-   The drawing (tcp*: the bodies, pictures, buttons, layers, sub-buttons, the line and its route, the arc) is world/on-tap.js tapPaint's,
+   The drawing (tcp*: the bodies, pictures, buttons, layers, sub-buttons, the line, the arc) is world/on-tap.js tapPaint's,
    for every recipe: Sheet draws the docked card with the buttons as tiles, Card only opens the card at Half (no float).
    Unity (M3, _6.9): OnTapComposeRule + the registries (plain C#, EditMode-tested exhaustively), OnTapView (World Space UI Toolkit),
    OnTapLine (LineRenderer: halo, core, the x-ray pass), OnTapArcRule, the idle through EffectDirector. */
 
 /* ----- the code declarations (R3 §2-§3; passive rows on 2.7): pt on the phone at the default zoom ----- */
-var TAP_DECL={line_pt:{straight:3,string:3,spring:2.5,rod:4,post:11,pencil:3},halo_pt:2,ring_pt:24,ring_show_pt:54,ring_dot_pt:6,joint_pt:9,
-  xray_dash_pt:5,xray_alpha:0.75,elbow_pt:16,idle_max_pt:4,idle_max_deg:3,idle_hold_s:1,
+var TAP_DECL={line_pt:{straight:3,string:3,spring:2.5,rod:4,post:11,pencil:3},halo_pt:2,ring_pt:24,
+  idle_max_pt:4,idle_max_deg:3,idle_hold_s:1,
   /* the bunch (round L3b): a small balloon's gap to the body, its seeded sizes (a share of --ts-ontap-mini, one per slot, stable), where
      each tie meets the main string (pt from the body's tie), the free arcs either side of a balloon's main string (deg, 0 = right, 90 = down), the picture balloon's angle (a panel's hang in a row under it) */
   /* the Lift part: lifted this far (cm on the real wall, capped), a layered piece at its share of it (the picture, the words, the buttons) */
@@ -57,7 +57,7 @@ function tcpBunchK(){return ui.tap&&ui.tap.land?TAP_DECL.bunch.land_k:1}
 /* ----- the registries: one per part, in the order they resolve (a part's needs read only the parts before it). Body is first and has
    no needs: a dependent option that cannot work with the parts before it is greyed with its reason (the Editor) and never picked; the
    body never yields (round L3b, the developer's review 2026-12-02). A body names the parts it draws (uses); the others are not used ----- */
-var TAP_PART_ORDER=["body","layers","tint","picture","place","look","line","route","marker","sub","lift","entrance","idle"];
+var TAP_PART_ORDER=["body","layers","tint","picture","place","look","line","marker","sub","lift","entrance","idle"];
 var TAP_FLOATS=["plaque","bubble","card","lectern","balloon","signpost","note"];
 var TAP_PLATES={part:"body",in:["plaque","bubble","card"],why:"needs a Plaque, Bubble or Card body (flat plates)"};
 var TAP_NOT_BALLOON={part:"body",not:["balloon"],why:"a balloon holds only its words"};
@@ -108,9 +108,6 @@ var TAP_PARTS={
     {key:"post",name:"Post (wood)",unity:"LineRenderer 11 pt wide, the wood ramp",cost:"light"},
     {key:"pencil",name:"Pencil",unity:"LineRenderer with a tiled dash texture",cost:"light"},
     {key:"none",name:"None",unity:"no line",cost:"none",needs:[{part:"place",not:["strings"],why:"the buttons on strings tie onto the line"}]}]},
-  route:{name:"Line route",help:"How the line passes a model standing on the place.",opts:[
-    {key:"around",name:"Around the model",unity:"OnTapRouteRule: an elbow (16 pt) or an S-curve on the free side",cost:"light",needs:[{part:"line",not:["none"],why:"no line to route"},{part:"line",not:["rod","post"],why:"a rod or a post runs straight"}]},
-    {key:"direct",name:"Direct (x-ray)",unity:"the line's ZTest LEqual pass hidden by the model, a ZTest Greater pass of dashes",cost:"light",needs:[{part:"line",not:["none"],why:"no line to route"}]}]},
   marker:{name:"Marker with a model or region",help:"The place's marker while On tap is open, when the place has a model or a region (the model or region itself is then the tap target). Shown, it takes its selected state.",opts:[
     {key:"show",name:"Show",unity:"the marker in its selected state",cost:"light"},
     {key:"dot",name:"Small dot",unity:"a 14 pt dot inside the line's 24 pt ring",cost:"none"},
@@ -138,19 +135,19 @@ var TAP_PARTS={
 
 /* ----- the recipes: one pick sets every part (data: a new recipe is one record) ----- */
 var TAP_RECIPES=[
-  {key:"plaque",name:"Plaque",focus:"spotlight",parts:{layers:"single",body:"plaque",picture:"arch",place:"inbody",look:"pill",line:"straight",route:"around",tint:"look",marker:"show",sub:"subrow",lift:"flat",entrance:"grow",idle:"none"}},
-  {key:"balloon",name:"Balloon bunch",focus:"none",parts:{layers:"single",body:"balloon",picture:"piece",place:"strings",look:"minis",line:"string",route:"around",tint:"look",marker:"show",sub:"subrow",lift:"flat",entrance:"inflate",idle:"bob"}},
-  {key:"bubble",name:"Bubble",focus:"ring",parts:{layers:"single",body:"bubble",picture:"none",place:"inbody",look:"roles",line:"string",route:"around",tint:"look",marker:"show",sub:"subrow",lift:"flat",entrance:"pop",idle:"none"}},
-  {key:"fan",name:"Fan-out (Floating panels)",focus:"pulse",parts:{layers:"fan",body:"card",picture:"bleed",place:"inbody",look:"pill",line:"string",route:"around",tint:"look",marker:"show",sub:"subrow",lift:"layered",entrance:"fly",idle:"none"}},
-  {key:"ring",name:"Panel + ring (Radial)",focus:"ring",parts:{layers:"single",body:"card",picture:"round",place:"arc",look:"roles",line:"straight",route:"around",tint:"look",marker:"show",sub:"ringturn",lift:"flat",entrance:"pop",idle:"none"}},
-  {key:"constellation",name:"Constellation",focus:"pulse",parts:{layers:"constellation",body:"card",picture:"strip",place:"inbody",look:"chips",line:"straight",route:"around",tint:"look",marker:"show",sub:"subrow",lift:"flat",entrance:"fly",idle:"none"}},
-  {key:"signpost",name:"Signpost",focus:"none",parts:{layers:"single",body:"signpost",picture:"none",place:"inbody",look:"roles",line:"post",route:"direct",tint:"look",marker:"show",sub:"subrow",lift:"flat",entrance:"swing",idle:"sway"}},
-  {key:"note",name:"Pinned note",focus:"none",parts:{layers:"single",body:"note",picture:"none",place:"inbody",look:"roles",line:"pencil",route:"around",tint:"look",marker:"show",sub:"subrow",lift:"flat",entrance:"slap",idle:"none"}},
-  {key:"lectern",name:"Lectern",focus:"none",parts:{layers:"single",body:"lectern",picture:"strip",place:"inbody",look:"pill",line:"rod",route:"direct",tint:"look",marker:"show",sub:"subrow",lift:"flat",entrance:"grow",idle:"none"}},
+  {key:"plaque",name:"Plaque",focus:"spotlight",parts:{layers:"single",body:"plaque",picture:"arch",place:"inbody",look:"pill",line:"straight",tint:"look",marker:"show",sub:"subrow",lift:"flat",entrance:"grow",idle:"none"}},
+  {key:"balloon",name:"Balloon bunch",focus:"none",parts:{layers:"single",body:"balloon",picture:"piece",place:"strings",look:"minis",line:"string",tint:"look",marker:"show",sub:"subrow",lift:"flat",entrance:"inflate",idle:"bob"}},
+  {key:"bubble",name:"Bubble",focus:"ring",parts:{layers:"single",body:"bubble",picture:"none",place:"inbody",look:"roles",line:"string",tint:"look",marker:"show",sub:"subrow",lift:"flat",entrance:"pop",idle:"none"}},
+  {key:"fan",name:"Fan-out (Floating panels)",focus:"pulse",parts:{layers:"fan",body:"card",picture:"bleed",place:"inbody",look:"pill",line:"string",tint:"look",marker:"show",sub:"subrow",lift:"layered",entrance:"fly",idle:"none"}},
+  {key:"ring",name:"Panel + ring (Radial)",focus:"ring",parts:{layers:"single",body:"card",picture:"round",place:"arc",look:"roles",line:"straight",tint:"look",marker:"show",sub:"ringturn",lift:"flat",entrance:"pop",idle:"none"}},
+  {key:"constellation",name:"Constellation",focus:"pulse",parts:{layers:"constellation",body:"card",picture:"strip",place:"inbody",look:"chips",line:"straight",tint:"look",marker:"show",sub:"subrow",lift:"flat",entrance:"fly",idle:"none"}},
+  {key:"signpost",name:"Signpost",focus:"none",parts:{layers:"single",body:"signpost",picture:"none",place:"inbody",look:"roles",line:"post",tint:"look",marker:"show",sub:"subrow",lift:"flat",entrance:"swing",idle:"sway"}},
+  {key:"note",name:"Pinned note",focus:"none",parts:{layers:"single",body:"note",picture:"none",place:"inbody",look:"roles",line:"pencil",tint:"look",marker:"show",sub:"subrow",lift:"flat",entrance:"slap",idle:"none"}},
+  {key:"lectern",name:"Lectern",focus:"none",parts:{layers:"single",body:"lectern",picture:"strip",place:"inbody",look:"pill",line:"rod",tint:"look",marker:"show",sub:"subrow",lift:"flat",entrance:"grow",idle:"none"}},
   /* W's looks, merged (round L2c): Minimal (a small card, chips), Sheet with tiles, Card only */
-  {key:"minimal",name:"Minimal",focus:"ring",parts:{layers:"single",body:"card",picture:"none",place:"inbody",look:"chips",line:"straight",route:"around",tint:"look",marker:"show",sub:"subrow",lift:"flat",entrance:"pop",idle:"none"}},
-  {key:"sheet",name:"Sheet with tiles",focus:"ring",parts:{layers:"single",body:"sheet",picture:"strip",place:"inbody",look:"roles",line:"none",route:"direct",tint:"look",marker:"show",sub:"subrow",lift:"flat",entrance:"pop",idle:"none"}},
-  {key:"cardonly",name:"Card only",focus:"ring",parts:{layers:"single",body:"cardonly",picture:"none",place:"inbody",look:"pill",line:"none",route:"direct",tint:"look",marker:"show",sub:"subrow",lift:"flat",entrance:"pop",idle:"none"}}];
+  {key:"minimal",name:"Minimal",focus:"ring",parts:{layers:"single",body:"card",picture:"none",place:"inbody",look:"chips",line:"straight",tint:"look",marker:"show",sub:"subrow",lift:"flat",entrance:"pop",idle:"none"}},
+  {key:"sheet",name:"Sheet with tiles",focus:"ring",parts:{layers:"single",body:"sheet",picture:"strip",place:"inbody",look:"roles",line:"none",tint:"look",marker:"show",sub:"subrow",lift:"flat",entrance:"pop",idle:"none"}},
+  {key:"cardonly",name:"Card only",focus:"ring",parts:{layers:"single",body:"cardonly",picture:"none",place:"inbody",look:"pill",line:"none",tint:"look",marker:"show",sub:"subrow",lift:"flat",entrance:"pop",idle:"none"}}];
 /* each Style's default recipe (R3 §0; round L3b: Premium opens Fan-out, Plaque stays a recipe) */
 
 /* ----- the resolver (pure; Unity OnTapComposeRule) ----- */
@@ -175,7 +172,7 @@ function tapComposeResolve(recipe,over,env){var R=tapRecipe(recipe)||TAP_RECIPES
     var ok=P.opts.filter(function(o){return!tapNeedFail(o,plan,env)});if(!ok.length){plan[part]=want;unused.push(part);return}
     var got=!tapNeedFail(tapDef(part,R.parts[part]),plan,env)?R.parts[part]:ok[0].key;plan[part]=got;
     warns.push({part:part,want:want,got:got,text:tapDef(part,want).name+" ("+f.why+"): using "+tapDef(part,got).name})});
-  /* round V7f2: the panel's facing is no part: the Wall panel class's turn (Marker Config › 2.5 In the world) decides; 90 deg = it always
+  /* round V7f2: the panel's facing is no part: the Wall panel class's turn (App › 1.2.11 In the world) decides; 90 deg = it always
      faces the phone, less = it lies on the wall and turns toward the phone up to its cap (world/world.js worldTurn) */
   var wt=worldClassOf("ontap").turn;plan.facing=(+wt.cap||0)>=90||wt.mode==="face"?"phone":"wall";
   return{recipe:R.key,plan:plan,warns:warns,unused:unused}}

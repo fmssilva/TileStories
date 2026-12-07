@@ -107,7 +107,7 @@ No tag means every depth and every audience.
 
 ## 4 · The tree
 
-Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 103 nodes, 800 rows (696 decided, 38 Unity-only, 66 later; 17 item lists). Nodes shown: 25 built, 23 built (part), 46 planned, 6 later, 3 LAB.
+Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 104 nodes, 822 rows (718 decided, 38 Unity-only, 66 later; 17 item lists). Nodes shown: 25 built, 23 built (part), 47 planned, 6 later, 3 LAB.
 Status: **decided** = settled in the Lab (data shape, rows, flow, look, Unity path): build it as written; **Unity-only** = Unity holds it already or builds it its own way (no Lab design: drawn locked or absent in the Lab); **later** = Unity backlog: not designed in the Lab; its block says when. A row's **Part** is the id of the hand-written part that draws it (§5.8).
 Shown: **built** = every part is drawn in Unity (a drawer, or a live row of the index); built (part): some are; **planned** = decided, waits for its milestone; **later** = designed in the Lab round before its milestone; **LAB** = only the Lab draws it; **generated** = a node's and a tab's `shown` is written by render_index.py from the C# sources (the [EditorPart] and [EditorRow] ids, the rows with a `field`), never typed; --check fails on a stale value; EditorShownRule is its twin in C#. The Editor dims every part without a registered drawer and shows its milestone as a chip; EditorPartRegistry fails a part whose block is in BuiltBlocks without a drawer.
 Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2's step 0, the design system; M2a · M2b · M2c = M2's three rounds); LAB = never built; none = no Unity part. A node or tab over several milestones lists them ("M1 · M12"); its parts and rows carry their own.
@@ -115,7 +115,7 @@ Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2
 ### 4.0 · The tree at a glance
 
 - **0 · Editor tools**: 0.1 Editing (M1, built) · 0.2 The scope bar (M2a2, built) · 0.4 Phone preview (M2, built) · 0.6 Editor navigation (M1, built) · 0.3 Profile differences (M14, later) · 0.5 The Scene view (M1, built) · 0.7 Unity's developer chrome (M1, built) · 0.8 The assistant's panel (M14, later) · 0.10 Editor preferences (M1 · M2a2, built)
-- **1 · App**: 1.1 Profiles (M2a2, built) · 1.2 Styles (M2.0, built (part)) [1.2.1 Tokens (M2.0, built) · 1.2.3 Elements (M2.0, built) · 1.2.4 Components (M2.0, built) · 1.2.7 Panels (M2.1, planned) · 1.2.9 Effect defaults (M2.1, planned) · 1.2.8 Page templates (M2.1, planned) · 1.2.10 Materials (M2.1, built) · 1.2.5 Effects (M2.0, built) · 1.2.6 Lab tools (none, LAB)] · 1.3 Screens (M2.0, built (part)) [1.3.1 Actions (M2.0, built) · 1.3.2 Start and first run (M2a, built (part)) · 1.3.3 Settings and You (M2.0 · M2, built (part)) · 1.3.4 Main AR screen (M2, built) · 1.3.6 Explore and Today's city (M2 · M9, planned) · 1.3.7 Find (M10, built (part))] · 1.4 Sound and haptics (M2, built (part)) · 1.5 Policy (M2, built (part)) · 1.6 On every wall (M14, later) · 1.7 Feedback (M2 · M13, built) · 1.8 Together (M8, planned) · 1.9 After the visit (M11, planned) [1.9.1 What next? (M11, planned) · 1.9.2 Capture and share (M11, planned) · 1.9.3 Album (M11, planned)]
+- **1 · App**: 1.1 Profiles (M2a2, built) · 1.2 Styles (M2.0, built (part)) [1.2.1 Tokens (M2.0, built) · 1.2.3 Elements (M2.0, built) · 1.2.4 Components (M2.0, built) · 1.2.7 Panels (M2.1, planned) · 1.2.9 Effect defaults (M2.1, planned) · 1.2.8 Page templates (M2.1, planned) · 1.2.10 Materials (M2.1, built) · 1.2.5 Effects (M2.0, built) · 1.2.11 In the world (M3, planned) · 1.2.6 Lab tools (none, LAB)] · 1.3 Screens (M2.0, built (part)) [1.3.1 Actions (M2.0, built) · 1.3.2 Start and first run (M2a, built (part)) · 1.3.3 Settings and You (M2.0 · M2, built (part)) · 1.3.4 Main AR screen (M2, built) · 1.3.6 Explore and Today's city (M2 · M9, planned) · 1.3.7 Find (M10, built (part))] · 1.4 Sound and haptics (M2, built (part)) · 1.5 Policy (M2, built (part)) · 1.6 On every wall (M14, later) · 1.7 Feedback (M2 · M13, built) · 1.8 Together (M8, planned) · 1.9 After the visit (M11, planned) [1.9.1 What next? (M11, planned) · 1.9.2 Capture and share (M11, planned) · 1.9.3 Album (M11, planned)]
 - **2 · Marker Config**: 2.1 Categories (M3, built) · 2.2 Hierarchy Levels (M3, built (part)) · 2.3 Labels and tags (M3, built (part)) · 2.4 Markers (M3, built (part)) · 2.5 In the world (M3, built (part)) · 2.7 On tap (M3, planned)
 - **3 · Places**: 3.1 The wall (M3, built (part)) [3.1.1 Identity and theme (M3, planned) · 3.1.2 Tracking (M3, built) · 3.1.3 Standing (M3, planned) · 3.1.4 The wall's time (M4, built (part)) · 3.1.5 On the wall (M3, planned) · 3.1.6 Questions (M7, built (part)) · 3.1.7 Georeference (M9, planned)] · 3.2 A zone (M3, built (part)) · 3.3 A POI (M3, built (part)) [3.3.1 Identity (M3, built (part)) · 3.3.2 Position and shape (M3, planned) · 3.3.3 Marker look (M3, planned) · 3.3.4 Media (M3, planned) · 3.3.5 On the wall (M3, planned) · 3.3.6 Card (M3 · M6 · M12, planned) · 3.3.7 Guide script (M5, planned)]
 - **4 · Detail Card**: 4.1 Card (M1 · M12, built (part)) · 4.2 Sections (M1 · M12, built) · 4.3 Blocks (M1 · M12, built (part)) · 4.4 Motion and card effects (M12, planned) · 4.5 Templates (M1 · M12, built (part)) · 4.6 Card Controls (M1 · M2.0 · M12, built) · 4.7 See it as (M12, planned) · 4.9 On the wall (M2, planned) · 4.8 Test (none, LAB)
@@ -395,7 +395,7 @@ Definition rows, never scoped by the bar ("Defines every audience"). What an aud
 
 A style is a whole look; each Theme (1.1) picks one. Its rows are design cells (Theme · Mode): an empty cell shows the style's own value; the scope bar's Theme and Mode decide the cell edited (a style's tab moves the bar to the Theme using it). A wall's own pick is 3.1.1 › Theme. The chain: tokens, elements, components, panels, page templates; materials and effects shared.
 
-- **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** M2.0 · **Shown:** built (part) 9 of 12
+- **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** M2.0 · **Shown:** built (part) 9 of 13
 - **Data:** `D.theme`, `D.app.theme`, `D.app.motion`
 - **Unity:** ThemeAsset, Theme.default.uss, CardTokens.uss, Runtime/UI/Components, FontKeyLibrary
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
@@ -579,6 +579,37 @@ Each material is defined once (its tokens per style and mode, its class); a styl
 | Haptic (list) | decided | `D.app.effects.haptic` | `ap:motion` | The named haptic patterns in ms; ▸; + New haptic. |
 | Under Reduce Motion | decided | `D.app.motion.reduced` | `ap:motion` | What still moves when the visitor asks for less motion: a fade, or nothing. *field app.design:motion_reduced; options Fades · Cuts; default "fade".* |
 | Sound and haptics → app.sound-and-haptics | decided |  | `ap:motion` | Reference: every cue (its sound, its haptic) and their channels are 1.4 Sound and haptics'. |
+
+##### 1.2.11 · In the world [R]
+
+*every piece placed on the wall: the general rules, the classes, guiding to its place; who uses it*
+
+The world container, defined once for the app (WP-67): the general rules (the screen band, the default turn cap, under an open control; who gives way and how far it reads, read only), the classes table (a row each), Guiding to the place (2 m / 4 m) and a read-only list of who uses it. A wall only changes it (Marker Config › 2.5); each piece changes its own cell in its own node. Who wins: the piece › the wall › the App tab › the code.
+
+- **Scope:** App · **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** planned
+- **Data:** `app/world.json (band, turn cap, under controls, classes, guide)`
+- **Parts, in order:** `ap:world` In the world (M3)
+- **Unity:** AppWorldDocument (app/world.json, family world, App scope) + WorldClasses + WorldClassResolver (Wall/Runtime/Rules/World); EdgeGuideRule (WC-U2)
+- **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
+
+| Row | Status | Data | Part | What it is |
+|---|---|---|---|---|
+| Screen band margin | decided | `D.app.world.band.margin` | `ap:world` | The free band every piece keeps inside: the screen less this margin, the top row, the bar and every open control reaching below 60 % of the screen's height (that share a rule in code, ScreenBandRule.LowShare). Empty: the theme's space-4 (16 px). A typed field with its step. Unity: ScreenBandRule. *range 0-40 px.* |
+| Turn, at most (default) | decided | `D.app.world.turn.cap` | `ap:world` | The cap every capped piece takes unless its class or its own In the world sets one. Empty: 30 (WorldClasses). *range 0-90 deg.* |
+| Under an open control (default) | decided | `D.app.world.hide` | `ap:world` | What a piece does under an open control unless its class or its own In the world says. Empty: each class's default (panels, Azu, markers, names hide; lines fade; patches stay). *options Hides · Fades · Stays.* |
+| Who gives way (read only) (read only) | decided |  | `ap:world` | The one ladder, in code: an open panel › Azu › the markers › the labels; lines, patches and a 3D object never move; among markers the level, a tie the lower priority. *source PriorityLadder.* |
+| Readable (read only) (read only) | decided |  | `ap:world` | Text M on a 60 cm panel at 20 % of the screen reads down to ~11 px at about 1.1 m; farther, the visitor walks closer or pinches. *source WorldSizeRule.* |
+| Classes › Wall panel | decided | `D.app.world.classes.panel` | `ap:world` | A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the framework's (WorldClasses). Framework: On tap, the card on the wall: turns toward the camera up to 30°, 60 cm, 20-60 % of the screen, hides, line 60 cm. |
+| Classes › Azu + balloon | decided | `D.app.world.classes.azu` | `ap:world` | A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the framework's (WorldClasses). Framework: faces the camera, 15 cm, 64-96 px, hides. |
+| Classes › Marker | decided | `D.app.world.classes.marker` | `ap:world` | A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the framework's (WorldClasses). Framework: up = the world's, the level's cm, at least 44 px, hides. |
+| Classes › Label | decided | `D.app.world.classes.label` | `ap:world` | A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the framework's (WorldClasses). Framework: as its marker, the marker's ratio, hides. |
+| Classes › Line | decided | `D.app.world.classes.line` | `ap:world` | A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the framework's (WorldClasses). Framework: on the wall, 0.4 cm, at least 1 px, fades. |
+| Classes › Patch | decided | `D.app.world.classes.patch` | `ap:world` | A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the framework's (WorldClasses). Framework: on the wall, exact cm on the tiles, stays. |
+| Classes › 3D object | decided | `D.app.world.classes.object3d` | `ap:world` | A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the framework's (WorldClasses). Framework: a model placed on the wall (planned, with the 3D media): turns up to 30°, the model's cm, 20-60 % of the screen, hides, line 60 cm. |
+| Guiding to the place › Squeezed from | decided | `D.app.world.guide.squeeze_m` | `ap:world` | Its place off the screen this far on the wall from its anchor: the panel slides to the edge the line leaves by and is squeezed against it, the chevron and the glow lit there (AT-42). Empty: the framework's (2 m). Unity: EdgeGuideRule (WC-U2). *range 1-6 m.* |
+| Guiding to the place › Bursts at | decided | `D.app.world.guide.burst_m` | `ap:world` | This far it bursts into the small panel at that edge: photo and name, a gold rim, the chevron blinking (AT-34/41). Always past Squeezed from, else a warning and the framework's pair. Empty: the framework's (4 m). *range 2-10 m.* |
+| Guiding to the place › The edge's glow → app.design-system.looks | decided |  |  | Reference: the glow of the edge, the small panel's rim and the burst are each style's glow tokens (--ts-glow-*, AT-43), 1.2.1 Tokens. |
+| Who uses it and what it changes [V] | decided |  | `ap:world` | Read only: each client (On tap, the card on the wall and its line, Azu, the markers, the labels, Time's patches; the 3D object planned) with what its own cell changes, a › to its node; the other lines named with their homes. *source WorldClasses.* |
 
 ##### 1.2.6 · Lab tools [D] LAB
 
@@ -1105,24 +1136,30 @@ The wall's default picks are design cells (Style · Mode).
 
 #### 2.5 · In the world [D]
 
-*the general rules of every piece on the wall (band, ladder, defaults) and who uses them; how markers face, thin out, zoom and make room*
+*what this wall changes of the App tab's In the world (1.2.11): the same fields, empty = the App's; how markers face, thin out, zoom and make room*
 
-Only the world container's general rules (the screen band, who gives way, the default turn cap, under an open control, how far it reads) and a read-only list of who uses it, each a link to its own In the world; then Unity's existing sections, kept as they are (the Lab draws them locked).
+Only this wall's changes to the world container (the App tab's 1.2.11 In the world: the screen band, the default turn cap, under an open control, the classes, guiding to the place), each field empty = the App's; then Unity's existing sections, kept as they are (the Lab draws them locked).
 
 - **Scope:** Wall · **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** built (part) 4 of 5
-- **Data:** `world.json (band, turn cap, under controls)`, `orientation_settings`, `lod_settings`, `zoom_settings`, `displacement_settings`
-- **Parts, in order:** `g:world` General rules (M3) · `g:2` Orientation (Unity-only) · `g:7` LOD (Unity-only) · `g:8` Zoom (Unity-only) · `g:9` Displacement (Unity-only)
-- **Unity:** WorldDocument + WorldClasses (Wall/Runtime/Rules/World); Orientation.cs, LodZoom.cs, Displacement.cs
+- **Data:** `world.json (this wall's changes: the same fields as app/world.json; no file = the App's)`, `orientation_settings`, `lod_settings`, `zoom_settings`, `displacement_settings`
+- **Parts, in order:** `g:world` This wall changes (M3) · `g:2` Orientation (Unity-only) · `g:7` LOD (Unity-only) · `g:8` Zoom (Unity-only) · `g:9` Displacement (Unity-only)
+- **Unity:** WorldDocument (the wall's override) + WorldClassResolver (Wall/Runtime/Rules/World); Orientation.cs, LodZoom.cs, Displacement.cs
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
 
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
-| Screen band margin | decided | `D.wall.world.band.margin` | `g:world` | The free band every piece keeps inside: the screen less this margin, the top row, the bar and every open control low on the screen. Empty: the theme's space-4 (16 px). Unity: ScreenBandRule. *range 0-40 px.* |
-| Who gives way (read only) (read only) | decided |  | `g:world` | The one ladder, in code: an open panel › Azu › the markers › the labels; lines and patches never move; among markers the level, a tie the lower priority. *source PriorityLadder.* |
-| Turn, at most (default) | decided | `D.wall.world.turn.cap` | `g:world` | The cap every capped piece takes unless its own In the world sets one. Empty: 30 (WorldClasses). *range 0-90 deg.* |
-| Under an open control (default) | decided | `D.wall.world.hide` | `g:world` | What a piece does under an open control unless its own In the world says. Empty: each class's default (panels, Azu, markers, names hide; lines fade; patches stay). *options Hides · Fades · Stays.* |
-| Readable (read only) (read only) | decided |  | `g:world` | Text M on a 60 cm panel at 20 % of the screen reads down to ~11 px at about 1.1 m; farther, the visitor walks closer or pinches. *source WallPanelSizeRule.* |
-| Who uses it and what it changes [V] | decided |  | `g:world` | Read only: each client (On tap, the card on the wall and its line, Azu, the markers, the labels, Time's patches) with what its own cell changes, a › to its node; the other lines named with their homes. *source WorldClasses.* |
+| Screen band margin | decided | `D.wall.world.band.margin` | `g:world` | The free band every piece keeps inside: the screen less this margin, the top row, the bar and every open control reaching below 60 % of the screen's height (that share a rule in code, ScreenBandRule.LowShare). Empty: the App tab's (1.2.11). A typed field with its step. Unity: ScreenBandRule. *range 0-40 px.* |
+| Turn, at most (default) | decided | `D.wall.world.turn.cap` | `g:world` | The cap every capped piece takes unless its class or its own In the world sets one. Empty: the App tab's (1.2.11). *range 0-90 deg.* |
+| Under an open control (default) | decided | `D.wall.world.hide` | `g:world` | What a piece does under an open control unless its class or its own In the world says. Empty: each class's default (panels, Azu, markers, names hide; lines fade; patches stay). *options Hides · Fades · Stays.* |
+| Classes › Wall panel | decided | `D.wall.world.classes.panel` | `g:world` | A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.11). Framework: On tap, the card on the wall: turns toward the camera up to 30°, 60 cm, 20-60 % of the screen, hides, line 60 cm. |
+| Classes › Azu + balloon | decided | `D.wall.world.classes.azu` | `g:world` | A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.11). Framework: faces the camera, 15 cm, 64-96 px, hides. |
+| Classes › Marker | decided | `D.wall.world.classes.marker` | `g:world` | A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.11). Framework: up = the world's, the level's cm, at least 44 px, hides. |
+| Classes › Label | decided | `D.wall.world.classes.label` | `g:world` | A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.11). Framework: as its marker, the marker's ratio, hides. |
+| Classes › Line | decided | `D.wall.world.classes.line` | `g:world` | A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.11). Framework: on the wall, 0.4 cm, at least 1 px, fades. |
+| Classes › Patch | decided | `D.wall.world.classes.patch` | `g:world` | A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.11). Framework: on the wall, exact cm on the tiles, stays. |
+| Classes › 3D object | decided | `D.wall.world.classes.object3d` | `g:world` | A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.11). Framework: a model placed on the wall (planned, with the 3D media): turns up to 30°, the model's cm, 20-60 % of the screen, hides, line 60 cm. |
+| Guiding to the place › Squeezed from | decided | `D.wall.world.guide.squeeze_m` | `g:world` | Its place off the screen this far on the wall from its anchor: the panel slides to the edge the line leaves by and is squeezed against it, the chevron and the glow lit there (AT-42). Empty: the App tab's (1.2.11) (2 m). Unity: EdgeGuideRule (WC-U2). *range 1-6 m.* |
+| Guiding to the place › Bursts at | decided | `D.wall.world.guide.burst_m` | `g:world` | This far it bursts into the small panel at that edge: photo and name, a gold rim, the chevron blinking (AT-34/41). Always past Squeezed from, else a warning and the framework's pair. Empty: the App tab's (1.2.11) (4 m). *range 2-10 m.* |
 | Orientation | Unity-only · M3 | `orientation_settings` | `g:2` | How markers, labels and badges face the camera. |
 | LOD | Unity-only · M3 | `lod_settings` | `g:7` | How much detail shows with the distance. |
 | Zoom | Unity-only · M3 | `zoom_settings` | `g:8` | Range and gestures; the markers follow the zoom. |
@@ -2701,6 +2738,9 @@ What the clean-ups retired, renamed and moved: version 0 from the Lab's tree and
 | In the world (label) | 2.5 | 2.3 | V9L2 |
 | In the world › Its line (line) | 2.5 | 4.9 | V9L2 |
 | In the world (patch) | 2.5 | 3.1.4 | V9L2 |
+| Who gives way (read only) | 2.5 | 1.2.11 | WC-L1 |
+| Readable (read only) | 2.5 | 1.2.11 | WC-L1 |
+| Who uses it and what it changes | 2.5 | 1.2.11 | WC-L1 |
 
 ### 4.9.1 · Lab keys with no row yet
 

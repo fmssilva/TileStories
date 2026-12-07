@@ -1,4 +1,5 @@
-// Throwaway: runs the Lab's own world container functions (src/world/world.js: WORLD_DEF, D.wall.world, worldClassOf, worldSizePx, worldTurn, worldGivesWay,
+// Throwaway: runs the Lab's own world container functions (src/world/world.js: WORLD_DEF, the layers D.app.world / D.wall.world (all
+// empty: the code's values), worldRule, worldClassOf, worldSizePx, worldTurn, worldGivesWay,
 // worldGivesWayTo, worldBand, worldDistance; src/world/wall-panel.js: wpSpotSolve, wpNear, wpReachPx, wpLineWidth; src/world/labels.js:
 // lbHit; read only) in a Node sandbox on fixed scenes, and writes what they answer as Tests/EditMode/LabWorldExpected.cs, so the kit's
 // World rules are checked against the Lab itself (WC-W0). The DOM, the camera and the obstacles are the scene's (stubs: a flat frame of
@@ -10,13 +11,16 @@ const world = rd('world/world.js'), panel = rd('world/wall-panel.js'), labels = 
 const pick = (src, re, what) => { const m = re.exec(src); if (!m) throw new Error('not found: ' + what); return m[0]; };
 const code = [
   pick(labels, /function lbHit\(a,b,g\)\{[^\n]*\}/, 'lbHit'),
-  pick(world, /var WORLD_DEF=\{[\s\S]*?patch:\{[^\n]*\}\};/, 'WORLD_DEF'),
+  pick(world, /var WORLD_DEF=\{[\s\S]*?object3d:\{[^\n]*\}\};/, 'WORLD_DEF'),
   pick(world, /var WORLD_RULES_DEF=[^\n]*/, 'WORLD_RULES_DEF'),
-  pick(world, /D\.wall\.world=\{[^\n]*/, 'D.wall.world'),
   pick(world, /function worldCell\([^\n]*/, 'worldCell'),
+  pick(world, /function worldLayer\([^\n]*/, 'worldLayer'),
+  pick(world, /D\.app\.world=worldLayer\(\);[^\n]*/, 'D.app.world, D.wall.world'),
   pick(world, /var WORLD_CLIENTS=\[[\s\S]*?\}\];/, 'WORLD_CLIENTS'),
   pick(world, /function worldClient\([^\n]*/, 'worldClient'),
-  pick(world, /function worldClassOf\(key,bare\)\{[\s\S]*?line_cm\}\}/, 'worldClassOf'),
+  pick(world, /var WORLD_LEVELS=[^\n]*/, 'WORLD_LEVELS'),
+  pick(world, /function worldRule\([\s\S]*?g\(WORLD_RULES_DEF\)\}/, 'worldRule'),
+  pick(world, /function worldClassOf\(key,from\)\{[\s\S]*?line_cm\}\}/, 'worldClassOf'),
   pick(world, /function worldClamp\([\s\S]*?return px\}/, 'worldClamp'),
   pick(world, /var WORLD_CLASSES=\[[\s\S]*?\}\];/, 'WORLD_CLASSES'),
   pick(world, /var WORLD_LADDER=[^\n]*/, 'WORLD_LADDER'),
@@ -30,6 +34,7 @@ const code = [
   pick(world, /var WORLD_CONTROLS=[^\n]*/, 'WORLD_CONTROLS'),
   pick(world, /var WC_CACHE=[^\n]*/, 'WC_CACHE'),
   pick(world, /function worldControls\(\)\{[^\n]*/, 'worldControls'),
+  pick(world, /var WORLD_LOW_SHARE=[^\n]*/, 'WORLD_LOW_SHARE'),
   pick(world, /function worldBand\(o\)\{[\s\S]*?:r\}/, 'worldBand'),
   pick(panel, /var WP_SIDES=[^\n]*/, 'WP_SIDES'),
   pick(panel, /function wpNear\([^\n]*/, 'wpNear'),
@@ -42,7 +47,7 @@ const code = [
 const W = 390, H = 844;
 let clock = 0;
 const el = r => ({ r, getClientRects: () => (r ? [1] : []) });
-const ctx = { Math, Object, Array, performance: { now: () => (clock += 100) }, LAB: {}, D: { wall: { plane: { w: W, h: H, pxcm: 1 } } },
+const ctx = { Math, Object, Array, performance: { now: () => (clock += 100) }, LAB: {}, D: { app: {}, wall: { plane: { w: W, h: H, pxcm: 1 } } },
   ph: { offsetWidth: W, offsetHeight: H, rows: {}, bar: null, ctrl: [],
     querySelector(sel) { const r = sel === '.mainc .mn-bar' ? this.bar : this.rows[sel]; return r ? el(r) : null; },
     querySelectorAll() { return this.ctrl.map(el); } },
@@ -59,7 +64,8 @@ const arr = r => 'new double[] { ' + r.join(', ') + ' }';
 const L = [];
 const out = (...a) => L.push(...a);
 
-// ----- 1 · the class table (WORLD_DEF under the container's empty rules: worldClassOf by class) -----
+// ----- 1 · the class table (WORLD_DEF under the container's empty layers: worldClassOf by class); the 3D object (WP-69) joins it with
+// WorldClasses in WC-U1 -----
 const rows = ['panel', 'azu', 'marker', 'label', 'line', 'patch'].map(k => {
   const w = ctx.worldClassOf(k), z = w.size || {};
   return `            new ClassRow { Key = ${q(k)}, Turn = ${q(w.turn.mode)}, Cap = ${n(w.turn.mode === 'cap' ? w.turn.cap : null)}, Cm = ${n(z.cm)}, Min = ${n(z.min)}, MinUnit = ${q(z.min_u)}, ` +

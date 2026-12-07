@@ -77,6 +77,7 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] WP-67 · O contentor define-se na tab App (nó novo 1.2.11 «In the world»: regras gerais, classes, guiar na borda; ficheiro `app/world.json`); o `world.json` do muro passa a só alteração (2.5, opcional; corrige WP-60); cada cliente muda o seu nó; quem ganha: cliente › parede › tab App › código · Dev 07 dez ✅ · plano `domains/world-container/_world-container.md` · Wall/Runtime/Rules/World/WorldClassResolver.cs
 - [ ] WP-68 · Sem espaço livre: (1) todos os obstáculos, (2) os moles cedem pela escada, (3) o painel encolhe em passos de 4 % até ao piso, (4) nunca sobre o próprio lugar → guiar na borda · Arq. 07 dez · WCL · world/wall-panel.js wpSpotFit
 - [ ] WP-69 · Adaptador de conteúdo: o contentor dá caixa, escala e virar; o cliente enche com um documento de UI ou um objeto 3D (classe «3D object», nó 5.2 › In the world) · rec. (plano D2) · plano WC · Wall/Runtime/Panel/World/IWallPanelContent.cs
+- [ ] WP-70 · Classe «3D object» fora da escada (como linhas e remendos: nunca cede) até o domínio da média 3D decidir; «Bursts at» tem de ser maior que «Squeezed from», senão aviso na linha e valem os 2 m / 4 m do código · rec. (WC-L1) · world/world.js worldGuide, WORLD_LADDER
 
 ## Rejeitado / substituído
 ### Tablet (o cartão na parede)

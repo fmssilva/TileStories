@@ -44,7 +44,9 @@ var ED_NODES=[
   {id:"1.2",tab:"app",tabs:"app:styles"},
   {id:"1.2.1",tab:"app",parent:"1.2",pane:"style",fo:"ap:look"},{id:"1.2.3",tab:"app",parent:"1.2",pane:"style"},{id:"1.2.4",tab:"app",parent:"1.2",pane:"style",fo:"ap:comp"},
   {id:"1.2.7",tab:"app",parent:"1.2",pane:"style",fo:"ap:panels"},{id:"1.2.9",tab:"app",parent:"1.2",pane:"style",fo:"ap:fxdef"},{id:"1.2.8",tab:"app",parent:"1.2",pane:"templates",fo:"ap:tpl"},
-  {id:"1.2.10",tab:"app",parent:"1.2",pane:"materials",fo:"ap:mat"},{id:"1.2.5",tab:"app",parent:"1.2",pane:"effects",fo:"ap:motion"},{id:"1.2.6",tab:"app",parent:"1.2",fo:"ap:free"},
+  {id:"1.2.10",tab:"app",parent:"1.2",pane:"materials",fo:"ap:mat"},{id:"1.2.5",tab:"app",parent:"1.2",pane:"effects",fo:"ap:motion"},
+  /* round WC-L1 (WP-67): the world container, defined on the App tab (a wall only changes it in 2.5) */
+  {id:"1.2.11",tab:"app",parent:"1.2",fo:"ap:world"},{id:"1.2.6",tab:"app",parent:"1.2",fo:"ap:free"},
   {id:"1.3",tab:"app"},
   {id:"1.3.1",tab:"app",parent:"1.3",fo:"ap:acts"},{id:"1.3.2",tab:"app",parent:"1.3"},{id:"1.3.3",tab:"app",parent:"1.3",fo:"n:setyou"},
   {id:"1.3.4",tab:"app",parent:"1.3",fo:"ap:main"},{id:"1.3.6",tab:"app",parent:"1.3"},{id:"1.3.7",tab:"app",parent:"1.3",fo:"g:10"},
@@ -97,6 +99,7 @@ var ED_PLAN={
   "1.2.8":[{all:"ap:tpl"}],
   "1.2.10":[{all:"ap:mat"}],
   "1.2.5":[{all:"ap:motion"},{ref:"D.app.cues.haptics",to:"1.4",label:"The cues: every one, its sound, its haptic and their channels",at:"ap:uicues"}],
+  "1.2.11":[{inline:"ap:world"}],
   "1.2.6":[{all:"ap:free"}],
   "1.3.1":[{inline:"ap:acts"}],
   "1.3.2":[{part:"gd:launch"},{part:"ap:start"},{fo:"n:onb",t:"Onboarding",s:"Choose, Who's exploring, the first pages",parts:[{part:"ap:onb"},{part:"s8onb"},{part:"gd:g:pages"}]}],

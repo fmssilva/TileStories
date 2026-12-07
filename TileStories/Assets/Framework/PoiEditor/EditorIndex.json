@@ -3131,6 +3131,254 @@
        ]
       },
       {
+       "id": "app.design-system.in-the-world",
+       "number": "1.2.11",
+       "name": "In the world",
+       "scope": "app",
+       "role": "[R]",
+       "owner": "wall",
+       "status": "decided",
+       "sub": "every piece placed on the wall: the general rules, the classes, guiding to its place; who uses it",
+       "help": "The world container, defined once for the app (WP-67): the general rules (the screen band, the default turn cap, under an open control; who gives way and how far it reads, read only), the classes table (a row each), Guiding to the place (2 m / 4 m) and a read-only list of who uses it. A wall only changes it (Marker Config › 2.5); each piece changes its own cell in its own node. Who wins: the piece › the wall › the App tab › the code.",
+       "block": "M3",
+       "shown": "planned",
+       "data": [
+        "app/world.json (band, turn cap, under controls, classes, guide)"
+       ],
+       "unity": "AppWorldDocument (app/world.json, family world, App scope) + WorldClasses + WorldClassResolver (Wall/Runtime/Rules/World); EdgeGuideRule (WC-U2)",
+       "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
+       "lab": {
+        "node": "1.2.11"
+       },
+       "parts": [
+        {
+         "id": "ap:world",
+         "name": "In the world",
+         "status": "decided",
+         "block": "M3",
+         "lab": [
+          "ap:world"
+         ],
+         "inline": true
+        }
+       ],
+       "rows": [
+        {
+         "id": "app.design-system.in-the-world.screen-band",
+         "name": "Screen band margin",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.world.band.margin",
+         "part": "ap:world",
+         "range": {
+          "min": 0,
+          "max": 40,
+          "step": 2,
+          "unit": "px"
+         },
+         "help": "The free band every piece keeps inside: the screen less this margin, the top row, the bar and every open control reaching below 60 % of the screen's height (that share a rule in code, ScreenBandRule.LowShare). Empty: the theme's space-4 (16 px). A typed field with its step. Unity: ScreenBandRule.",
+         "block": "M3",
+         "mark": "new (round WC-L1)"
+        },
+        {
+         "id": "app.design-system.in-the-world.turn-cap",
+         "name": "Turn, at most (default)",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.world.turn.cap",
+         "part": "ap:world",
+         "range": {
+          "min": 0,
+          "max": 90,
+          "step": 5,
+          "unit": "deg"
+         },
+         "help": "The cap every capped piece takes unless its class or its own In the world sets one. Empty: 30 (WorldClasses).",
+         "block": "M3",
+         "mark": "new (round WC-L1)"
+        },
+        {
+         "id": "app.design-system.in-the-world.under-controls",
+         "name": "Under an open control (default)",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.world.hide",
+         "part": "ap:world",
+         "options": [
+          {
+           "key": "hide",
+           "name": "Hides"
+          },
+          {
+           "key": "fade",
+           "name": "Fades"
+          },
+          {
+           "key": "stay",
+           "name": "Stays"
+          }
+         ],
+         "help": "What a piece does under an open control unless its class or its own In the world says. Empty: each class's default (panels, Azu, markers, names hide; lines fade; patches stay).",
+         "block": "M3",
+         "mark": "new (round WC-L1)"
+        },
+        {
+         "id": "app.design-system.in-the-world.who-gives-way",
+         "name": "Who gives way (read only)",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:world",
+         "source": "PriorityLadder",
+         "help": "The one ladder, in code: an open panel › Azu › the markers › the labels; lines, patches and a 3D object never move; among markers the level, a tie the lower priority.",
+         "block": "M3",
+         "mark": "moved (round WC-L1)"
+        },
+        {
+         "id": "app.design-system.in-the-world.readable",
+         "name": "Readable (read only)",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:world",
+         "source": "WorldSizeRule",
+         "help": "Text M on a 60 cm panel at 20 % of the screen reads down to ~11 px at about 1.1 m; farther, the visitor walks closer or pinches.",
+         "block": "M3",
+         "mark": "moved (round WC-L1)"
+        },
+        {
+         "id": "app.design-system.in-the-world.class-panel",
+         "name": "Classes › Wall panel",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.world.classes.panel",
+         "part": "ap:world",
+         "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the framework's (WorldClasses). Framework: On tap, the card on the wall: turns toward the camera up to 30°, 60 cm, 20-60 % of the screen, hides, line 60 cm.",
+         "block": "M3",
+         "mark": "new (round WC-L1)"
+        },
+        {
+         "id": "app.design-system.in-the-world.class-azu",
+         "name": "Classes › Azu + balloon",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.world.classes.azu",
+         "part": "ap:world",
+         "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the framework's (WorldClasses). Framework: faces the camera, 15 cm, 64-96 px, hides.",
+         "block": "M3",
+         "mark": "new (round WC-L1)"
+        },
+        {
+         "id": "app.design-system.in-the-world.class-marker",
+         "name": "Classes › Marker",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.world.classes.marker",
+         "part": "ap:world",
+         "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the framework's (WorldClasses). Framework: up = the world's, the level's cm, at least 44 px, hides.",
+         "block": "M3",
+         "mark": "new (round WC-L1)"
+        },
+        {
+         "id": "app.design-system.in-the-world.class-label",
+         "name": "Classes › Label",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.world.classes.label",
+         "part": "ap:world",
+         "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the framework's (WorldClasses). Framework: as its marker, the marker's ratio, hides.",
+         "block": "M3",
+         "mark": "new (round WC-L1)"
+        },
+        {
+         "id": "app.design-system.in-the-world.class-line",
+         "name": "Classes › Line",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.world.classes.line",
+         "part": "ap:world",
+         "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the framework's (WorldClasses). Framework: on the wall, 0.4 cm, at least 1 px, fades.",
+         "block": "M3",
+         "mark": "new (round WC-L1)"
+        },
+        {
+         "id": "app.design-system.in-the-world.class-patch",
+         "name": "Classes › Patch",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.world.classes.patch",
+         "part": "ap:world",
+         "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the framework's (WorldClasses). Framework: on the wall, exact cm on the tiles, stays.",
+         "block": "M3",
+         "mark": "new (round WC-L1)"
+        },
+        {
+         "id": "app.design-system.in-the-world.class-object3d",
+         "name": "Classes › 3D object",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.world.classes.object3d",
+         "part": "ap:world",
+         "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the framework's (WorldClasses). Framework: a model placed on the wall (planned, with the 3D media): turns up to 30°, the model's cm, 20-60 % of the screen, hides, line 60 cm.",
+         "block": "M3",
+         "mark": "new (round WC-L1)"
+        },
+        {
+         "id": "app.design-system.in-the-world.guide-squeeze",
+         "name": "Guiding to the place › Squeezed from",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.world.guide.squeeze_m",
+         "part": "ap:world",
+         "range": {
+          "min": 1,
+          "max": 6,
+          "step": 0.5,
+          "unit": "m"
+         },
+         "help": "Its place off the screen this far on the wall from its anchor: the panel slides to the edge the line leaves by and is squeezed against it, the chevron and the glow lit there (AT-42). Empty: the framework's (2 m). Unity: EdgeGuideRule (WC-U2).",
+         "block": "M3",
+         "mark": "new (round WC-L1)"
+        },
+        {
+         "id": "app.design-system.in-the-world.guide-burst",
+         "name": "Guiding to the place › Bursts at",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.world.guide.burst_m",
+         "part": "ap:world",
+         "range": {
+          "min": 2,
+          "max": 10,
+          "step": 0.5,
+          "unit": "m"
+         },
+         "help": "This far it bursts into the small panel at that edge: photo and name, a gold rim, the chevron blinking (AT-34/41). Always past Squeezed from, else a warning and the framework's pair. Empty: the framework's (4 m).",
+         "block": "M3",
+         "mark": "new (round WC-L1)"
+        },
+        {
+         "id": "app.design-system.in-the-world.glow",
+         "name": "Guiding to the place › The edge's glow",
+         "kind": "ref",
+         "to": "app.design-system.looks",
+         "status": "decided",
+         "help": "Reference: the glow of the edge, the small panel's rim and the burst are each style's glow tokens (--ts-glow-*, AT-43), 1.2.1 Tokens.",
+         "block": "M3",
+         "mark": "new (round WC-L1)"
+        },
+        {
+         "id": "app.design-system.in-the-world.who-uses-it",
+         "name": "Who uses it and what it changes",
+         "kind": "view",
+         "status": "decided",
+         "part": "ap:world",
+         "source": "WorldClasses",
+         "help": "Read only: each client (On tap, the card on the wall and its line, Azu, the markers, the labels, Time's patches; the 3D object planned) with what its own cell changes, a › to its node; the other lines named with their homes.",
+         "block": "M3",
+         "mark": "moved (round WC-L1)"
+        }
+       ]
+      },
+      {
        "id": "app.design-system.lab-tools",
        "number": "1.2.6",
        "name": "Lab tools",
@@ -7590,18 +7838,18 @@
      "role": "[D]",
      "owner": "wall",
      "status": "decided",
-     "sub": "the general rules of every piece on the wall (band, ladder, defaults) and who uses them; how markers face, thin out, zoom and make room",
-     "help": "Only the world container's general rules (the screen band, who gives way, the default turn cap, under an open control, how far it reads) and a read-only list of who uses it, each a link to its own In the world; then Unity's existing sections, kept as they are (the Lab draws them locked).",
+     "sub": "what this wall changes of the App tab's In the world (1.2.11): the same fields, empty = the App's; how markers face, thin out, zoom and make room",
+     "help": "Only this wall's changes to the world container (the App tab's 1.2.11 In the world: the screen band, the default turn cap, under an open control, the classes, guiding to the place), each field empty = the App's; then Unity's existing sections, kept as they are (the Lab draws them locked).",
      "block": "M3",
      "shown": "built (part)",
      "data": [
-      "world.json (band, turn cap, under controls)",
+      "world.json (this wall's changes: the same fields as app/world.json; no file = the App's)",
       "orientation_settings",
       "lod_settings",
       "zoom_settings",
       "displacement_settings"
      ],
-     "unity": "WorldDocument + WorldClasses (Wall/Runtime/Rules/World); Orientation.cs, LodZoom.cs, Displacement.cs",
+     "unity": "WorldDocument (the wall's override) + WorldClassResolver (Wall/Runtime/Rules/World); Orientation.cs, LodZoom.cs, Displacement.cs",
      "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
      "lab": {
       "node": "2.5"
@@ -7609,7 +7857,7 @@
      "parts": [
       {
        "id": "g:world",
-       "name": "General rules",
+       "name": "This wall changes",
        "status": "decided",
        "lab": [
         "g:world"
@@ -7663,20 +7911,9 @@
         "step": 2,
         "unit": "px"
        },
-       "help": "The free band every piece keeps inside: the screen less this margin, the top row, the bar and every open control low on the screen. Empty: the theme's space-4 (16 px). Unity: ScreenBandRule.",
+       "help": "The free band every piece keeps inside: the screen less this margin, the top row, the bar and every open control reaching below 60 % of the screen's height (that share a rule in code, ScreenBandRule.LowShare). Empty: the App tab's (1.2.11). A typed field with its step. Unity: ScreenBandRule.",
        "block": "M3",
-       "mark": "new (round V9L2)"
-      },
-      {
-       "id": "global.orientation-lod-zoom-displacement.world.who-gives-way",
-       "name": "Who gives way (read only)",
-       "kind": "passive",
-       "status": "decided",
-       "part": "g:world",
-       "source": "PriorityLadder",
-       "help": "The one ladder, in code: an open panel › Azu › the markers › the labels; lines and patches never move; among markers the level, a tie the lower priority.",
-       "block": "M3",
-       "mark": "new (round V9L2)"
+       "mark": "changed (round WC-L1: this wall's change)"
       },
       {
        "id": "global.orientation-lod-zoom-displacement.world.turn-cap",
@@ -7691,9 +7928,9 @@
         "step": 5,
         "unit": "deg"
        },
-       "help": "The cap every capped piece takes unless its own In the world sets one. Empty: 30 (WorldClasses).",
+       "help": "The cap every capped piece takes unless its class or its own In the world sets one. Empty: the App tab's (1.2.11).",
        "block": "M3",
-       "mark": "new (round V9L2)"
+       "mark": "changed (round WC-L1: this wall's change)"
       },
       {
        "id": "global.orientation-lod-zoom-displacement.world.under-controls",
@@ -7716,31 +7953,120 @@
          "name": "Stays"
         }
        ],
-       "help": "What a piece does under an open control unless its own In the world says. Empty: each class's default (panels, Azu, markers, names hide; lines fade; patches stay).",
+       "help": "What a piece does under an open control unless its class or its own In the world says. Empty: each class's default (panels, Azu, markers, names hide; lines fade; patches stay).",
        "block": "M3",
-       "mark": "new (round V9L2)"
+       "mark": "changed (round WC-L1: this wall's change)"
       },
       {
-       "id": "global.orientation-lod-zoom-displacement.world.readable",
-       "name": "Readable (read only)",
-       "kind": "passive",
+       "id": "global.orientation-lod-zoom-displacement.world.class-panel",
+       "name": "Classes › Wall panel",
+       "kind": "row",
        "status": "decided",
+       "data": "D.wall.world.classes.panel",
        "part": "g:world",
-       "source": "WorldSizeRule",
-       "help": "Text M on a 60 cm panel at 20 % of the screen reads down to ~11 px at about 1.1 m; farther, the visitor walks closer or pinches.",
+       "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.11). Framework: On tap, the card on the wall: turns toward the camera up to 30°, 60 cm, 20-60 % of the screen, hides, line 60 cm.",
        "block": "M3",
-       "mark": "new (round V9L2)"
+       "mark": "new (round WC-L1)"
       },
       {
-       "id": "global.orientation-lod-zoom-displacement.world.who-uses-it",
-       "name": "Who uses it and what it changes",
-       "kind": "view",
+       "id": "global.orientation-lod-zoom-displacement.world.class-azu",
+       "name": "Classes › Azu + balloon",
+       "kind": "row",
        "status": "decided",
+       "data": "D.wall.world.classes.azu",
        "part": "g:world",
-       "source": "WorldClasses",
-       "help": "Read only: each client (On tap, the card on the wall and its line, Azu, the markers, the labels, Time's patches) with what its own cell changes, a › to its node; the other lines named with their homes.",
+       "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.11). Framework: faces the camera, 15 cm, 64-96 px, hides.",
        "block": "M3",
-       "mark": "new (round V9L2)"
+       "mark": "new (round WC-L1)"
+      },
+      {
+       "id": "global.orientation-lod-zoom-displacement.world.class-marker",
+       "name": "Classes › Marker",
+       "kind": "row",
+       "status": "decided",
+       "data": "D.wall.world.classes.marker",
+       "part": "g:world",
+       "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.11). Framework: up = the world's, the level's cm, at least 44 px, hides.",
+       "block": "M3",
+       "mark": "new (round WC-L1)"
+      },
+      {
+       "id": "global.orientation-lod-zoom-displacement.world.class-label",
+       "name": "Classes › Label",
+       "kind": "row",
+       "status": "decided",
+       "data": "D.wall.world.classes.label",
+       "part": "g:world",
+       "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.11). Framework: as its marker, the marker's ratio, hides.",
+       "block": "M3",
+       "mark": "new (round WC-L1)"
+      },
+      {
+       "id": "global.orientation-lod-zoom-displacement.world.class-line",
+       "name": "Classes › Line",
+       "kind": "row",
+       "status": "decided",
+       "data": "D.wall.world.classes.line",
+       "part": "g:world",
+       "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.11). Framework: on the wall, 0.4 cm, at least 1 px, fades.",
+       "block": "M3",
+       "mark": "new (round WC-L1)"
+      },
+      {
+       "id": "global.orientation-lod-zoom-displacement.world.class-patch",
+       "name": "Classes › Patch",
+       "kind": "row",
+       "status": "decided",
+       "data": "D.wall.world.classes.patch",
+       "part": "g:world",
+       "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.11). Framework: on the wall, exact cm on the tiles, stays.",
+       "block": "M3",
+       "mark": "new (round WC-L1)"
+      },
+      {
+       "id": "global.orientation-lod-zoom-displacement.world.class-object3d",
+       "name": "Classes › 3D object",
+       "kind": "row",
+       "status": "decided",
+       "data": "D.wall.world.classes.object3d",
+       "part": "g:world",
+       "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.11). Framework: a model placed on the wall (planned, with the 3D media): turns up to 30°, the model's cm, 20-60 % of the screen, hides, line 60 cm.",
+       "block": "M3",
+       "mark": "new (round WC-L1)"
+      },
+      {
+       "id": "global.orientation-lod-zoom-displacement.world.guide-squeeze",
+       "name": "Guiding to the place › Squeezed from",
+       "kind": "row",
+       "status": "decided",
+       "data": "D.wall.world.guide.squeeze_m",
+       "part": "g:world",
+       "range": {
+        "min": 1,
+        "max": 6,
+        "step": 0.5,
+        "unit": "m"
+       },
+       "help": "Its place off the screen this far on the wall from its anchor: the panel slides to the edge the line leaves by and is squeezed against it, the chevron and the glow lit there (AT-42). Empty: the App tab's (1.2.11) (2 m). Unity: EdgeGuideRule (WC-U2).",
+       "block": "M3",
+       "mark": "new (round WC-L1)"
+      },
+      {
+       "id": "global.orientation-lod-zoom-displacement.world.guide-burst",
+       "name": "Guiding to the place › Bursts at",
+       "kind": "row",
+       "status": "decided",
+       "data": "D.wall.world.guide.burst_m",
+       "part": "g:world",
+       "range": {
+        "min": 2,
+        "max": 10,
+        "step": 0.5,
+        "unit": "m"
+       },
+       "help": "This far it bursts into the small panel at that edge: photo and name, a gold rim, the chevron blinking (AT-34/41). Always past Squeezed from, else a warning and the framework's pair. Empty: the App tab's (1.2.11) (4 m).",
+       "block": "M3",
+       "mark": "new (round WC-L1)"
       },
       {
        "id": "global.orientation-lod-zoom-displacement.orientation",
@@ -16760,6 +17086,30 @@
    "fromId": "global.orientation-lod-zoom-displacement.world.patch",
    "id": "global.orientation-lod-zoom-displacement.world.patch",
    "proposal": "V9L2"
+  },
+  {
+   "what": "Who gives way (read only)",
+   "from": "2.5",
+   "to": "1.2.11",
+   "fromId": "global.orientation-lod-zoom-displacement.world.who-gives-way",
+   "id": "app.design-system.in-the-world.who-gives-way",
+   "proposal": "WC-L1"
+  },
+  {
+   "what": "Readable (read only)",
+   "from": "2.5",
+   "to": "1.2.11",
+   "fromId": "global.orientation-lod-zoom-displacement.world.readable",
+   "id": "app.design-system.in-the-world.readable",
+   "proposal": "WC-L1"
+  },
+  {
+   "what": "Who uses it and what it changes",
+   "from": "2.5",
+   "to": "1.2.11",
+   "fromId": "global.orientation-lod-zoom-displacement.world.who-uses-it",
+   "id": "app.design-system.in-the-world.who-uses-it",
+   "proposal": "WC-L1"
   }
  ],
  "labTodos": [
@@ -17366,17 +17716,17 @@
  ],
  "counts": {
   "tabs": 10,
-  "nodes": 103,
-  "rows": 800,
+  "nodes": 104,
+  "rows": 822,
   "rowsAddedFromLog": 96,
-  "decided": 696,
+  "decided": 718,
   "unityOnly": 38,
   "later": 66,
   "itemLists": 17,
   "shown": {
    "built": 25,
    "built (part)": 23,
-   "planned": 46,
+   "planned": 47,
    "later": 6,
    "LAB": 3
   },

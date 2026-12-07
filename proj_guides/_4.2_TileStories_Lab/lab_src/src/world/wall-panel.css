@@ -5,8 +5,17 @@
 .wpanel{position:absolute;box-sizing:border-box;transform-origin:50% 50%}
 .wpanel.wp--under{visibility:hidden}
 svg.tcp-line{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-/* ----- the line (wpLineSvg): halo, core, the object supports' shine, the x-ray, the ring and the joint ----- */
-svg.tcp-line path,svg.tcp-line circle{fill:none;stroke-linecap:round;stroke-linejoin:round}
+/* the one line layer (wpLineLayer): over the wall's canvas, under a model's canvas and the panel; its own place cut out (a clip path) */
+.wp-lines{position:absolute;inset:0;z-index:1;pointer-events:none}
+.wp-lines .tap-plane{position:absolute;pointer-events:none}
+.ph.ar-nowall .wp-lines{opacity:0}
+/* OT-39: entering, the line draws from its marker (a LineRenderer's points revealed); Calm and still: drawn at once; Reduce Motion: a fade;
+   leaving, it fades with its panel */
+.wp-lines--enter:not(.fx-calm):not(.fx-reduced):not(.fx-still) svg.tcp-line:not(.tcp-line--spring):not(.tcp-line--pencil) .tcp-line__core{stroke-dasharray:1;animation:tapDraw var(--ts-duration-slow) var(--ts-ease) both;animation-delay:calc(var(--wl-el, 0ms) * -1)}
+.wp-lines--enter.fx-reduced svg.tcp-line{animation:tapFade var(--ts-duration-fade) linear both}
+.wp-lines--gone{animation:tsOut var(--ts-duration-exit) linear both}
+/* ----- the line (wpLineSvg): halo, core, the object supports' shine ----- */
+svg.tcp-line path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 svg.tcp-line .tcp-line__halo{stroke:var(--ts-ontap-halo);opacity:1}
 svg.tcp-line .tcp-line__core{stroke:var(--ts-ontap-line)}
 svg.tcp-line--rod .tcp-line__core{stroke:var(--ts-mat-brass-2)}
@@ -14,7 +23,3 @@ svg.tcp-line--rod .tcp-line__shine{stroke:var(--ts-mat-brass)}
 svg.tcp-line--post .tcp-line__core{stroke:var(--ts-mat-wood-edge)}
 svg.tcp-line--post .tcp-line__shine{stroke:var(--ts-mat-wood-2)}
 svg.tcp-line--pencil .tcp-line__core{stroke-dasharray:7 5}
-svg.tcp-line .tcp-line__xray{stroke:var(--ts-ontap-line);opacity:.75}
-svg.tcp-line .tcp-ring__halo{stroke:var(--ts-ontap-halo)}
-svg.tcp-line .tcp-ring{stroke:var(--ts-ontap-line)}
-svg.tcp-line .tcp-ring__dot,svg.tcp-line .tcp-joint{fill:var(--ts-ontap-line);stroke:var(--ts-ontap-halo);stroke-width:1.5px}
