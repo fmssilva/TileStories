@@ -7,7 +7,7 @@ namespace TileStories.Wall
     // A UI Toolkit element as a wall panel's content (WP-69): laid out at its design size in the panel's World Space document.
     // The element keeps its own layout at the design size (px) and is scaled as a whole by the panel; Resize changes that size (the
     // document follows at once, the panel keeps its side, D4); Body (design px) is where the panel's line ends, the whole element when
-    // unset. Show hides the document's root (the anchor and the screen's guide stay the panel's).
+    // unset; MinScale its touch floor (On tap's). Its own line tones reach the panel when its element declares them. Show hides the document's root (the anchor and the screen's guide stay the panel's).
     public sealed class UiDocumentContent : IWallPanelContent
     {
         private WallPanelView _panel;
@@ -22,6 +22,7 @@ namespace TileStories.Wall
         public VisualElement Element { get; }
         public Vector2 DesignSize { get; private set; }
         public Rect Body => _body ?? new Rect(Vector2.zero, DesignSize);
+        public float MinScale { get; set; }
 
         // A new design size (px), and the body inside it (null: the whole element)
         public void Resize(Vector2 designSize, Rect? body = null)
@@ -39,11 +40,14 @@ namespace TileStories.Wall
             _panel = panel;
             var root = panel.Document.rootVisualElement;
             if (Element.parent != root) root.Add(Element);
+            Element.UnregisterCallback<CustomStyleResolvedEvent>(Tones);
+            Element.RegisterCallback<CustomStyleResolvedEvent>(Tones);
             Fit();
         }
 
         public void Unmount()
         {
+            Element.UnregisterCallback<CustomStyleResolvedEvent>(Tones);
             Element.RemoveFromHierarchy();
             _panel = null;
         }
@@ -53,6 +57,9 @@ namespace TileStories.Wall
             if (_panel == null) return;
             _panel.Document.rootVisualElement.style.visibility = shown ? Visibility.Visible : Visibility.Hidden;
         }
+
+        // The line's tones the element declares (none: the panel's own)
+        private void Tones(CustomStyleResolvedEvent e) => _panel?.ContentTones(e.customStyle);
 
         private void Fit()
         {

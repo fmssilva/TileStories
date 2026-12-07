@@ -33,6 +33,43 @@
 .ts-style-balloons .ts-subrow__rule { height: var(--ts-space-2); background-color: var(--ts-clear); }
 .ts-style-balloons .ts-subrow__rule > .ts-frame { display: flex; --hand: "pill"; --hand-face: var(--ts-ink); --hand-ink: var(--ts-ink); --hand-lip: "0"; --hand-lw: 0.5; --hand-shine: "none"; --hand-breaks: 0; }
 
+/* Alone: only the second row (the client's own buttons open it, OT-49). Kinds: the compact size, icon over word, one line (OT-57/64).
+   Row: the raised level, one step above its panel, rounded at every corner, its long line on top (OT-71/77); the chevron soft, top
+   right (OT-66). Scroll: the parchment roll (ScrollPaper), the kinds down it, the chevron on the top roller's right end (OT-76). */
+.ts-subrow--alone > .ts-subrow__main { display: none; }
+.ts-subrow__paper { display: none; position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.ts-subrow__close { position: absolute; right: var(--ts-space-1); top: var(--ts-space-1); opacity: 0.6; }
+.ts-subrow__close > .ts-ibtn__disc { width: 28px; height: 28px; background-color: var(--ts-clear); border-width: 0; }
+.ts-subrow__close > .ts-ibtn__disc > .ts-icon { width: 16px; height: 16px; color: var(--ts-ink-2); }
+.ts-subrow__subs { flex-wrap: nowrap; flex-shrink: 0; }
+.ts-subrow__slide { flex-shrink: 1; }
+.ts-subrow--layout-scroll .ts-subrow__slide { overflow: visible; }
+.ts-subrow__kind { flex-shrink: 0; min-width: 44px; margin: 0 var(--ts-space-1) 0 0; padding: 5px 8px 4px 8px; border-top-left-radius: 16px; border-top-right-radius: 16px; border-bottom-left-radius: 16px; border-bottom-right-radius: 16px; background-color: var(--ts-tonal); }
+.ts-subrow__kind > .ts-ibtn__disc { width: 24px; height: 22px; background-color: var(--ts-clear); border-width: 0; }
+.ts-subrow__kind > .ts-ibtn__disc > .ts-icon { width: 20px; height: 20px; }
+.ts-subrow__kind > .ts-ibtn__label { margin-top: 1px; font-size: 12px; }
+.ts-subrow--alone.ts-subrow--layout-row > .ts-subrow__row {
+    padding: 0 var(--ts-space-5) var(--ts-space-2) var(--ts-space-2);
+    border-top-left-radius: 18px; border-top-right-radius: 18px; border-bottom-left-radius: 18px; border-bottom-right-radius: 18px;
+    background-color: var(--ts-glass-read);
+    border-top-width: 3px; border-top-color: var(--ts-accent);
+}
+.ts-subrow--alone.ts-subrow--layout-row > .ts-subrow__row > .ts-subrow__rule { display: none; }
+.ts-subrow--alone.ts-subrow--layout-row .ts-subrow__subs { padding-top: var(--ts-space-2); }
+.ts-subrow--layout-scroll { width: 120px; }
+.ts-subrow--layout-scroll > .ts-subrow__row { width: 120px; padding: 21px 12px 25px 12px; align-items: center; }
+.ts-subrow--layout-scroll > .ts-subrow__row > .ts-subrow__paper { display: flex; }
+.ts-subrow--layout-scroll > .ts-subrow__row > .ts-subrow__rule { display: none; }
+.ts-subrow--layout-scroll .ts-subrow__subs { flex-direction: column; align-items: center; }
+.ts-subrow--layout-scroll .ts-subrow__kind { margin: 0; padding: 2px 0 6px 0; min-height: 54px; background-color: var(--ts-clear); }
+.ts-subrow--layout-scroll .ts-subrow__kind > .ts-ibtn__disc { width: 34px; height: 28px; border-top-left-radius: 11px; border-top-right-radius: 11px; border-bottom-left-radius: 11px; border-bottom-right-radius: 11px; border-width: 1.5px; border-color: rgba(62, 37, 12, 0.55); background-color: var(--ts-role-media); }
+.ts-subrow--layout-scroll .ts-subrow__kind > .ts-ibtn__disc > .ts-frame { display: none; }
+.ts-subrow--layout-scroll .ts-subrow__kind > .ts-ibtn__disc > .ts-icon { color: rgb(62, 37, 12); }
+.ts-subrow--layout-scroll .ts-subrow__kind > .ts-ibtn__label { color: rgb(62, 37, 12); font-size: 11.5px; }
+.ts-subrow--layout-scroll .ts-subrow__close { right: 12px; top: -2px; opacity: 1; }
+.ts-subrow--layout-scroll .ts-subrow__close > .ts-ibtn__disc > .ts-frame { display: none; }
+.ts-subrow--layout-scroll .ts-subrow__close > .ts-ibtn__disc > .ts-icon { color: rgba(255, 236, 200, 0.9); }
+
 /* Navigation bar (TsNavBar): the painted surface (Premium) or the hand frame (Playful), the items' row, the disc, the pill, the underline. */
 .ts-navbar { overflow: visible; }
 .ts-navbar__surface { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }

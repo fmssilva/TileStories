@@ -64,16 +64,16 @@ namespace TileStories.Editor.Tests
         private static string Keys(OnTapRow row) => string.Join(",", row.Buttons.Select(b => b.Action));
 
         [Test]
-        public void TheRow_StoryGuideSaveMedia_FromTheOneRegistry_WhatThePlaceOffers()
+        public void TheRow_GuideAboutMediaSave_FromTheOneRegistry_WhatThePlaceOffers()
         {
             var s = new OnTapSettings();
             var reg = Registry(s);
             var palace = OnTapRule.Buttons(Palace(), s, reg);
-            Assert.AreEqual("card,guide,save,media", Keys(palace), "test15j [row]: Story · Guide · Save · Media in one line");
-            Assert.AreEqual(("lines", "tap_story"), (palace.Buttons[0].Icon, palace.Buttons[0].Word));
-            Assert.IsTrue(palace.Buttons[2].Stays, "Save keeps On tap open");
+            Assert.AreEqual("guide,card,media,save", Keys(palace), "OT-11: Guide · About · Media · Save in one line");
+            Assert.AreEqual(("info", "tap_about"), (palace.Buttons[1].Icon, palace.Buttons[1].Word), "About (OT-11: Story is out)");
+            Assert.IsTrue(palace.Buttons[3].Stays, "Save keeps On tap open");
             Assert.IsEmpty(palace.Problems);
-            Assert.AreEqual("card,guide,save", Keys(OnTapRule.Buttons(Arch(), s, reg)), "no medium: no media slot");
+            Assert.AreEqual("guide,card,save", Keys(OnTapRule.Buttons(Arch(), s, reg)), "no medium: no media slot");
         }
 
         [Test]
@@ -81,14 +81,14 @@ namespace TileStories.Editor.Tests
         {
             var s = new OnTapSettings();
             var reg = Registry(s);
-            var media = OnTapRule.Buttons(Palace(), s, reg).Buttons[3];
+            var media = OnTapRule.Buttons(Palace(), s, reg).Buttons[2];
             Assert.AreEqual(("media", true, true), (media.Action, media.Slot, media.Stays));
             Assert.AreEqual("then_now,gallery,model_screen,pano", string.Join(",", media.Media.Select(m => m.Action)), "the chooser: Then & now · Gallery · 3D · 360");
-            var one = OnTapRule.Buttons(OneMedium(), s, reg).Buttons[3];
+            var one = OnTapRule.Buttons(OneMedium(), s, reg).Buttons[2];
             Assert.AreEqual(("gallery", "gallery", "tap_gallery", true, false), (one.Action, one.Icon, one.Word, one.Slot, one.Stays), "one medium's own button");
             Assert.IsNull(one.Media);
             s.media.RemoveAt(1);
-            Assert.AreEqual("card,guide,save", Keys(OnTapRule.Buttons(OneMedium(), s, reg)), "the author took Gallery off the Media list: no slot");
+            Assert.AreEqual("guide,card,save", Keys(OnTapRule.Buttons(OneMedium(), s, reg)), "the author took Gallery off the Media list: no slot");
             s.media.Insert(0, new ItemRef("media"));
             Assert.AreEqual(3, OnTapRule.Media(Palace(), s, reg).Count, "the slot is never one of its own media");
         }
@@ -101,7 +101,7 @@ namespace TileStories.Editor.Tests
             s.buttons.Add(new ItemRef("take", "route", "tap_take"));
             var reg = Registry(s);
             var row = OnTapRule.Buttons(OneMedium(), s, reg);
-            Assert.AreEqual("card,guide,save,gallery,ask", Keys(row), "test15j [row]: a 6th button warns, the phone shows 5");
+            Assert.AreEqual("guide,card,gallery,save,ask", Keys(row), "test15j [row]: a 6th button warns, the phone shows 5");
             Assert.AreEqual("take", string.Join(",", row.Hidden.Select(b => b.Action)));
             Assert.AreEqual(ItemProblemKind.OverCap, row.Problems.Single().Kind);
             var editor = OnTapRule.Problems(s, reg);
@@ -114,7 +114,7 @@ namespace TileStories.Editor.Tests
             var s = new OnTapSettings();
             var reg = Registry(s);
             s.buttons.Insert(2, new ItemRef("ask", "chat", "tap_guide"));
-            Assert.AreEqual("card,guide,ask,save,media", Keys(OnTapRule.Buttons(Palace(), s, reg)), "test15j [row]: + Add, its Action Ask the guide");
+            Assert.AreEqual("guide,card,ask,media,save", Keys(OnTapRule.Buttons(Palace(), s, reg)), "test15j [row]: + Add, its Action Ask the guide");
             s.buttons.Add(new ItemRef("selfie"));
             var row = OnTapRule.Buttons(Palace(), s, reg);
             Assert.AreEqual(5, row.Buttons.Count);
@@ -122,7 +122,7 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void FromTheSearch_StorySaveTakeMeThere_WhatThePlaceOffers()
+        public void FromTheSearch_AboutSaveTakeMeThere_WhatThePlaceOffers()
         {
             var s = new OnTapSettings();
             var reg = Registry(s);

@@ -5,12 +5,20 @@ using UnityEngine.UIElements;
 namespace TileStories.Services
 {
     // The Sub-row: a row of buttons whose open one shows its second row under it.
+    // The App tab's Sub-row (1.2.4; OT-44..51, OT-57, OT-64, OT-66, OT-71, OT-76, OT-77): its own row of pills, or Alone (OT-49): only the
+    // second row, for a client that draws its own buttons (On tap) and puts Tab under its open one. Kinds (AddKind) are the compact size:
+    // icon over word, one line (OT-57/64). Layout: Row (the raised glass level, rounded corners, its long line on top; OT-71/77) or
+    // Scroll (OT-76: a vertical parchment roll between two wooden rollers, the kinds down it). A soft chevron closes it (OT-66: the row's
+    // top right; the scroll's top roller's right end).
     [UxmlElement]
     public partial class SubRowView : VisualElement
     {
         public const string Block = "ts-subrow";
         public const string LinesOption = "lines";
         public static readonly string[] LinesValues = { "both", "long" };
+
+        public const string LayoutOption = "layout";
+        public static readonly string[] LayoutValues = { "row", "scroll" };
 
         public static string AppLines { get; private set; } = "both";
 
@@ -19,10 +27,14 @@ namespace TileStories.Services
         private readonly VisualElement _subs = Part("subs");
         private readonly List<VisualElement> _cells = new();
         private readonly List<TsButton> _buttons = new();
+        private readonly List<TsIconButton> _kinds = new();
         private int _open = -1;
-        private string _lines = "";
+        private string _lines = "", _layout = "row";
+        private bool _alone, _shown;
 
         public event Action<int> OpenChanged;
+        // The chevron pressed (Alone: the client closes its open button)
+        public event Action Closed;
 
         public SubRowView()
         {
@@ -32,17 +44,33 @@ namespace TileStories.Services
             Rule = Part("rule");
             Rule.Add(TsParts.Frame());
             Add(_main);
+            Paper = new ScrollPaper();
+            _row.Add(Paper);
             _row.Add(Rule);
-            _row.Add(_subs);
+            // - one line that never wraps: past the row's width it slides (OT-47)
+            Slide = new ScrollView(ScrollViewMode.Horizontal) { name = "subrow-slide" };
+            Slide.AddToClassList(Block + "__slide");
+            Slide.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
+            Slide.verticalScrollerVisibility = ScrollerVisibility.Hidden;
+            Slide.Add(_subs);
+            _row.Add(Slide);
+            Chevron = new TsIconButton("up", "glass", "s", Close) { name = "subrow-close" };
+            Chevron.AddToClassList(Block + "__close");
+            _row.Add(Chevron);
             Add(_row);
             RegisterCallback<AttachToPanelEvent>(_ => ShowLines());
             ShowLines();
+            Layout = "row";
             Show();
         }
 
         public VisualElement Tab { get; }
         public VisualElement Rule { get; }
         public VisualElement SecondRow => _row;
+        public ScrollPaper Paper { get; }
+        public ScrollView Slide { get; }
+        public TsIconButton Chevron { get; }
+        public IReadOnlyList<TsIconButton> Kinds => _kinds;
         public IReadOnlyList<TsButton> Buttons => _buttons;
         public IReadOnlyList<VisualElement> Cells => _cells;
 
@@ -51,6 +79,12 @@ namespace TileStories.Services
             get => _open;
             set { _open = value >= 0 && value < _buttons.Count ? value : -1; Show(); }
         }
+
+        [UxmlAttribute] public string Layout { get => _layout; set { _layout = Array.IndexOf(LayoutValues, value) >= 0 ? value : "row"; TsParts.Option(this, Block, LayoutOption, LayoutValues, _layout); } }
+
+        // Only the second row: the client's own buttons open it (Shown)
+        [UxmlAttribute] public bool Alone { get => _alone; set { _alone = value; Show(); } }
+        public bool Shown { get => _alone ? _shown : _open >= 0; set { _shown = value; Show(); } }
 
         [UxmlAttribute] public string Lines { get => _lines; set { _lines = Array.IndexOf(LinesValues, value) >= 0 ? value : ""; ShowLines(); } }
 
@@ -77,6 +111,24 @@ namespace TileStories.Services
             return button;
         }
 
+        // A kind in the second row, the compact size: its icon over its word (one line; 32 pt seen, 44 pt to the touch)
+        public TsIconButton AddKind(string words, string icon, Action clicked = null)
+        {
+            var kind = new TsIconButton(icon, "glass", "s", clicked) { Label = words };
+            kind.AddToClassList(Block + "__kind");
+            _subs.Add(kind);
+            _kinds.Add(kind);
+            return kind;
+        }
+
+        private void Close()
+        {
+            if (_alone) { Shown = false; Closed?.Invoke(); return; }
+            Open = -1;
+            OpenChanged?.Invoke(_open);
+            Closed?.Invoke();
+        }
+
         public static void UseLines(string lines) => AppLines = Array.IndexOf(LinesValues, lines) >= 0 ? lines : LinesValues[0];
 
         public static void ResetStaticState() => AppLines = LinesValues[0];
@@ -96,9 +148,13 @@ namespace TileStories.Services
                 _cells[i].EnableInClassList(Block + "__cell--open", i == _open);
                 _buttons[i].Selected = i == _open;
             }
-            Tab.RemoveFromHierarchy();
-            if (_open >= 0) _cells[_open].Add(Tab);
-            EnableInClassList(Block + "--open", _open >= 0);
+            if (!_alone)
+            {
+                Tab.RemoveFromHierarchy();
+                if (_open >= 0) _cells[_open].Add(Tab);
+            }
+            EnableInClassList(Block + "--alone", _alone);
+            EnableInClassList(Block + "--open", _alone ? _shown : _open >= 0);
         }
 
         private static VisualElement Part(string name)

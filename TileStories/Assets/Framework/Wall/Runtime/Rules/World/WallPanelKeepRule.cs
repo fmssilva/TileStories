@@ -30,16 +30,6 @@ namespace TileStories.Wall
             return (dx, dy);
         }
 
-        // Facing the phone: the panel's middle where the wall's spot is seen, kept inside the band; its line from the anchor on the screen
-        // to the box's nearest point
-        public static (SpotBox box, SpotPoint end) Facing(SpotBox spot, ScreenPoint seenMiddle, ScreenBand band, SpotPoint anchorOnScreen)
-        {
-            double x = Math.Max(band.X0, Math.Min(band.X1 - spot.W, seenMiddle.X - spot.W / 2));
-            double y = Math.Max(band.Y0, Math.Min(band.Y1 - spot.H, seenMiddle.Y - spot.H / 2));
-            var b = new SpotBox(x, y, spot.W, spot.H);
-            return (b, WorldSpotRule.Near(b, anchorOnScreen));
-        }
-
         // The content growing or shrinking never moves its body: the kept offset follows the panel's anchor (the body's corner inside it)
         public static SpotPoint KeptOffset(SpotPoint offset, SpotPoint oldAnchor, SpotPoint newAnchor) =>
             new SpotPoint(offset.X + oldAnchor.X - newAnchor.X, offset.Y + oldAnchor.Y - newAnchor.Y);

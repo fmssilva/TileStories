@@ -434,12 +434,12 @@ namespace TileStories.Tests
             ScreenFrame.Of(Camera.main).ToPx(new Vector2((float)(v.Box.X + v.Box.W / 2), (float)(v.Box.Y + v.Box.H / 2)));
 
         [UnityTest]
-        public IEnumerator AnyContent_TheSameContainer_ScaledByItsOwnWidth_InEveryLook()
+        public IEnumerator AnyContent_TheSameContainer_ItsBodyAtTheClassSize_InEveryLook()
         {
             yield return Panel(new Vector2(300, 180), "ontap");
             var v = View;
-            Assert.AreEqual(v.PanelPt * 300 / 390, v.Box.W, 0.5, "the narrower float: proportionally smaller");
-            Assert.AreEqual(v.PanelPt * 180 / 390, v.Box.H, 0.5);
+            Assert.AreEqual(v.PanelPt, v.Box.W, 0.5, "the class's size is the content's body (the whole stub): the panel's width");
+            Assert.AreEqual(v.PanelPt * 180 / 300, v.Box.H, 0.5, "one scale: its own proportions");
             yield return Print("wc_line_ontap");
             v.Hold(WallPanelDemo.Card(Session, v.AnchorId));
             // - about 40 % of the width with the wall's photo still sharp (it is 1280 px across the whole wall): zoom 4 (1.8 m) and the
@@ -622,7 +622,7 @@ namespace TileStories.Tests
             // - grows: taller, the same width scale, the same side
             var side = v.State.Side;
             double w0 = v.Box.W;
-            stub.Resize(new Vector2(300, 260));
+            stub.Resize(new Vector2(300, 260), stub.Body);
             yield return Frames(3);
             Assert.AreEqual(new Vector2(300, 260), v.Document.worldSpaceSize, "the document follows the content's size");
             Assert.AreEqual(w0, v.Box.W, 0.5, "the same width: one scale");

@@ -88,6 +88,8 @@ namespace TileStories.Services
         public float LineWidth { get => _lineWidth; set { _lineWidth = Mathf.Max(0.5f, value); _line.MarkDirtyRepaint(); } }
         private float _lineWidth = 3.6f;
         public float CapDeg { get; set; } = FullBalloonRule.CapDeg;
+        // The point its foot turns toward (null: the line's tied end); a curved line's last stretch (the bunch's ties arrive from below)
+        public Vector2? TurnToward { get; set; }
         // The tape's words ("" for no tape) and the role whose ink they take (an icon button's own role by default)
         public string Tape { get => _words.text; set { _words.text = value ?? ""; Lay(); } }
         public string TapeRole { get; set; }
@@ -135,7 +137,7 @@ namespace TileStories.Services
             Balloon.style.top = _centre.y - fc.y;
             Balloon.style.transformOrigin = new TransformOrigin(fc.x, fc.y);
             bool line = _lineOn && _from.HasValue;
-            TurnDeg = line ? FullBalloonRule.Turn(_centre, _from.Value, CapDeg) : 0f;
+            TurnDeg = line ? FullBalloonRule.Turn(_centre, TurnToward ?? _from.Value, CapDeg) : 0f;
             Balloon.style.rotate = new Rotate(TurnDeg);
             Knot = FullBalloonRule.Knot(_centre, fl.height, TurnDeg);
             _pts.Clear();

@@ -104,15 +104,12 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void ReachAndFacing()
+        public void Reach()
         {
             Assert.AreEqual(120, ScreenScale.ReachPx(60, 2));
             Assert.AreEqual(120, ScreenScale.ReachPx(0, 2), "no Line at most: 60 cm");
             var spot = Solve(Scene("small_float"));
             Assert.AreEqual(13, ScreenScale.PxToCm(spot.Length, 2), 1e-9, "26 px at 2 px per cm");
-            var (box, end) = WallPanelKeepRule.Facing(spot.Box, new ScreenPoint(380, 100), Band, new SpotPoint(195, 420));
-            Assert.AreEqual((Band.X1 - box.W, Band.Y0), (box.X, box.Y), "seen past the band's corner: kept inside it");
-            Assert.AreEqual((box.X, box.Y + box.H), (end.X, end.Y), "the line to the box's nearest corner");
         }
     }
 }

@@ -83,6 +83,8 @@ namespace TileStories.Wall
         public SpotBox Box { get; private set; }
         public ScreenPoint AnchorSeen { get; private set; }
         public double PanelPt { get; private set; }
+        // This frame's content scale (design px to pt), before the visitor's pinch and the squeeze
+        public double Scale { get; private set; } = 1;
         public double DistanceM { get; private set; }
         public double Yaw { get; private set; }
         public double Turn { get; private set; }
@@ -110,6 +112,10 @@ namespace TileStories.Wall
 
         // Moved by the visitor (true) or back to its place (false): the Mini's Back to its place follows it
         public event Action<bool> MovedChanged;
+        // Placed this frame (its box, scale and line known): a content that ties onto the line reads LineSeen (Playful's split knot)
+        public event Action<WallPanelView> Laid;
+        // The line as seen this frame (screen pt, the marker to the body's edge; null: no line)
+        public IReadOnlyList<SpotPoint> LineSeen { get; private set; }
 
         // A panel beside the place `poiId` holding `content` (drawn at its design size), of class `cls` (a WorldClasses key) with its
         // client's cell; null without the place's marker, the world panel settings or a known class
@@ -180,6 +186,7 @@ namespace TileStories.Wall
             var root = _doc.rootVisualElement;
             if (Content != null && Content != content) Content.Unmount();
             Content = content;
+            _contentTones = false;
             root.pickingMode = PickingMode.Ignore;
             root.AddToClassList(RootClass);
             ThemeController.Apply(root);
@@ -190,9 +197,21 @@ namespace TileStories.Wall
 
         private void Tones(CustomStyleResolvedEvent e)
         {
-            if (Line == null) return;
+            if (Line == null || _contentTones) return;
             if (e.customStyle.TryGetValue(LineTone, out var c)) Line.Core = c;
             if (e.customStyle.TryGetValue(HaloTone, out var h)) Line.Halo = h;
+        }
+
+        // The content's own line tones (Playful's balloon skin, OT-19/58): once it declares them they win over the panel's
+        private bool _contentTones;
+        public void ContentTones(ICustomStyle style)
+        {
+            if (Line == null) return;
+            bool c = style.TryGetValue(LineTone, out var core), h = style.TryGetValue(HaloTone, out var halo);
+            if (!c && !h) return;
+            _contentTones = true;
+            if (c) Line.Core = core;
+            if (h) Line.Halo = halo;
         }
 
         // The small panel's photo and name at the burst (the client's: the place's)
@@ -255,6 +274,7 @@ namespace TileStories.Wall
             var fr = new WallPanelFrame(cam, _session.MarkerSpawnRoot, _anchor.transform.position, _frame);
             if (Placed) Gestures();
             Place(fr);
+            Laid?.Invoke(this);
         }
 
         // This frame's classes over the client's cells and the wall's general rules
@@ -311,7 +331,14 @@ namespace TileStories.Wall
             var anchorW = _anchor.transform.position;
             DistanceM = fr.DistanceM;
             PanelPt = WorldSizeRule.Px(Class, fr.DistanceM, f.W);
-            double s = WorldSizeRule.DesignScale(PanelPt), w = DesignSize.x * s, h = DesignSize.y * s;
+            // - the class's size and most are the content's BODY (the main balloon, the panel: plan client 2); the whole box (satellites,
+            //   tapes, scroll) is only what the fit places and keeps clear. The content's touch floor over that scale (WP-42), the class's
+            //   most still capping the body (WP-C6)
+            double bodyW = Math.Max(1, Content.Body.width);
+            double s = Math.Max(PanelPt / bodyW, Content.MinScale);
+            double maxPt = Class.Max?.Px(f.W) ?? double.MaxValue;
+            if (bodyW * s > maxPt) s = maxPt / bodyW;
+            double w = DesignSize.x * s, h = DesignSize.y * s;
             var band = _layer.Band(f);
             // - never taller than the band (a landscape phone): the whole panel smaller, one scale (WP-63)
             Capped = h > band.Height && band.Height > 1;
@@ -329,7 +356,7 @@ namespace TileStories.Wall
             Func<double, double, ScreenPoint> project = null;
             if (!fr.Square) project = (x, y) => fr.Seen(fr.WallOfFlat(new SpotPoint(x, y)));
             var look = new WorldSpotLook(SpotPlace.Auto, LookGapPt);
-            double reach = ScreenScale.ReachPx(Class.LineCm, fr.PtPerCm), floorW = Class.Min?.Px(f.W) ?? 0;
+            double reach = ScreenScale.ReachPx(Class.LineCm, fr.PtPerCm), floorW = (Class.Min?.Px(f.W) ?? 0) * DesignSize.x / bodyW;
             var fit = WorldSpotRule.Fit(A, w, h, look, SpaceGapPt, reach, hard, soft, band, floorW, State.Side, project);
             InReach = fit != null;
             fit ??= WorldSpotRule.Fit(A, w, h, look, SpaceGapPt, 1e4, hard, soft, band, floorW, State.Side, project);
@@ -337,6 +364,7 @@ namespace TileStories.Wall
             FitK = fit?.K ?? 1;
             Tier = fit?.Tier ?? FitTier.All;
             if (FitK < 1) { s *= FitK; w = DesignSize.x * s; h = DesignSize.y * s; }
+            Scale = s;
             var seenA = fr.Seen(anchorW);
             SpotBox b;
             if (spot != null)
@@ -421,7 +449,7 @@ namespace TileStories.Wall
 
             // - no line while the panel is hidden, or moved over its own anchor (the whole line would lie under it)
             bool overAnchor = seenA.X > b.X && seenA.X < b.X + b.W && seenA.Y > b.Y && seenA.Y < b.Y + b.H;
-            if (Hidden || Burst || overAnchor || Line == null) { Line?.Hide(); return; }
+            if (Hidden || Burst || overAnchor || Line == null) { Line?.Hide(); LineSeen = null; return; }
             float mPerPt = widthM / (float)Math.Max(1e-6, b.W);
             double lineCm = LineClass?.Cm ?? 0.4, lineMin = LineClass?.Min?.Px(f.W) ?? 1;
             // - the marker's centre to the body's centre as seen (the whole panel, or the main balloon), each point on its plane between
@@ -429,6 +457,7 @@ namespace TileStories.Wall
             var body = BodySeen(b, DesignSize, Content.Body);
             double ex = body.X + body.W / 2, ey = body.Y + body.H / 2;
             var pts = WorldLineRule.Seen(WorldLineRule.Points(new SpotPoint(seenA.X, seenA.Y), new SpotPoint(ex, ey), LineKind, s), body);
+            LineSeen = pts;
             _linePts.Clear();
             double full = Math.Sqrt((ex - seenA.X) * (ex - seenA.X) + (ey - seenA.Y) * (ey - seenA.Y));
             for (int i = 0; i < pts.Count; i++)

@@ -109,6 +109,13 @@
       "lab": [{"key": "en", "value": "Close"}, {"key": "pt", "value": "Fechar"}]
     },
     {
+      "key": "tap_about",
+      "owner": "tap:looks",
+      "where": "On tap's About button (ⓘ, a tap on a place on the wall; V2 glossary: replaces Story): it opens the place's card.",
+      "cells": [{"key": "en", "value": "About"}, {"key": "pt", "value": "Sobre"}],
+      "lab": [{"key": "en", "value": "About"}, {"key": "pt", "value": "Sobre"}]
+    },
+    {
       "key": "tap_save",
       "owner": "tap:looks",
       "where": "On tap's ♥ button: the place goes to My list (You › My list).",

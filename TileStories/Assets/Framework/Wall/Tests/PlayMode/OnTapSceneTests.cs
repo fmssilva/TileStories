@@ -1,0 +1,109 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.TestTools;
+using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Services;
+using TileStories.Wall;
+
+namespace TileStories.Tests
+{
+    // On tap on the REAL LivingRoom scene, on the flat wall (the no-AR stage): its view (OnTapView) as the wall panel's content, Premium's
+    // small panel and Playful's balloon bunch, closed and with Media open, in the four looks (phone portrait).
+    // Prints: TestEvidence/Wall/OnTap_<state>_<style>_<mode>.png (the design review copies them next to ot5/).
+    [Category("Wall")]
+    public class OnTapSceneTests : SearchSceneFixture
+    {
+        private WallPanelView _panel;
+
+        [UnityTearDown]
+        public IEnumerator Leave()
+        {
+            if (_panel != null) Object.Destroy(_panel.gameObject);
+            if (Session != null) WallArSessionHost.Of(Session).ShowFlat(false);
+            ThemeController.SetTheme("premium");
+            ThemeController.SetMode("light");
+            yield return null;
+        }
+
+        private static IEnumerator Frames(int n = 3)
+        {
+            for (int i = 0; i < n; i++) yield return null;
+        }
+
+        private static IEnumerator Print(string name)
+        {
+            yield return new WaitForEndOfFrame();
+            var tex = ScreenCapture.CaptureScreenshotAsTexture();
+            try { File.WriteAllBytes(TestEvidence.PathFor("Wall", "OnTap_" + name + ".png"), tex.EncodeToPNG()); }
+            finally { Object.Destroy(tex); }
+        }
+
+        private IEnumerator FlatWall()
+        {
+            AppScreensSettings screens = null;
+            var read = Session.Documents.Read(TileStories.AppShell.AppShellRegistrations.Screens, r => screens = r);
+            while (read.MoveNext()) yield return read.Current;
+            WallArSessionHost.Of(Session).ShowFlat(true, TileStories.AppShell.AppLaunchHost.Picture(Session, screens));
+            yield return null;
+        }
+
+        // The Ribeira Palace (the OT5 boards' place: every header word and a picture), else St George's Castle, brought to the screen's
+        // lower middle (the float opens above it, as the boards)
+        private MarkerView Anchor()
+        {
+            var cam = Camera.main;
+            var m = Session.SpawnedMarkers.FirstOrDefault(x => x != null && x.PoiId == "painting") ?? Session.SpawnedMarkers.First(x => x != null && x.PoiId == "lamp");
+            var at = m.transform.position;
+            float depth = Vector3.Dot(at - cam.transform.position, cam.transform.forward);
+            cam.transform.position += at - cam.ViewportToWorldPoint(new Vector3(0.5f, 0.3f, depth));
+            return m;
+        }
+
+        // On tap for `poiId` in the look now: the app's default row (OT-11) and Media's kinds (the host resolves them over the actions, 4b)
+        private OnTapView Open(string poiId)
+        {
+            var s = new OnTapSettings();
+            var kinds = s.media.Select(m => new TapButton(m.action, m.icon, m.word, true)).ToList();
+            var row = s.buttons.Select(b => new TapButton(b.action, b.icon, b.word, b.action != "card", b.action == OnTapRule.MediaSlotKey,
+                b.action == OnTapRule.MediaSlotKey ? kinds : null)).ToList();
+            var view = new OnTapView(OnTapPlaceWords.Of(Session, poiId), row, kinds, ThemeController.Theme == "playful");
+            _panel = WallPanelView.Make(Session, poiId, WorldClasses.Panel, null, view.Content);
+            Assert.IsNotNull(_panel, "the panel was made beside " + poiId);
+            view.Attach(_panel);
+            return view;
+        }
+
+        [UnityTest]
+        public IEnumerator TheView_PremiumPanelAndPlayfulBunch_ClosedAndMediaOpen_InTheFourLooks()
+        {
+            yield return FlatWall();
+            ARZoomState.SetZoom(2f, 1f, 12f);
+            yield return Frames(4);
+            var anchor = Anchor();
+            yield return Frames(3);
+            foreach (var (style, mode) in new[] { ("premium", "light"), ("premium", "dark"), ("playful", "light"), ("playful", "dark") })
+            {
+                ThemeController.SetTheme(style);
+                ThemeController.SetMode(mode);
+                yield return Frames(2);
+                var view = Open(anchor.PoiId);
+                yield return Frames(6);
+                Debug.Log("[OnTap] " + anchor.PoiId + " " + style + " " + mode + ": " + _panel.Guide?.Stage + " box " + _panel.Box + " panelPt " + _panel.PanelPt.ToString("F0") + " scale " + _panel.Scale.ToString("F2") + " fitK " + _panel.FitK.ToString("F2") + " buttons " + view.Buttons.Count + " | view " + view.layout + " root " + _panel.Document.rootVisualElement.layout + " ws " + _panel.Document.worldSpaceSize
+                    + " main " + (view.Main != null ? view.Main.Balloon.layout + " in " + view.Main.layout : "-") + " ramp " + view.RampAlpha.ToString("F2") + " met " + view.RampMet);
+                yield return Print("open_" + style + "_" + mode);
+                view.OpenMedia(true);
+                yield return Frames(6);
+                Debug.Log("[OnTap] media " + style + " " + mode + ": box " + _panel.Box + " panelPt " + _panel.PanelPt.ToString("F0") + " scale " + _panel.Scale.ToString("F2") + " fitK " + _panel.FitK.ToString("F2") + " tier " + _panel.Tier + " ws " + _panel.Document.worldSpaceSize);
+                yield return Print("media_" + style + "_" + mode);
+                Object.Destroy(_panel.gameObject);
+                _panel = null;
+                yield return Frames(2);
+            }
+        }
+    }
+}

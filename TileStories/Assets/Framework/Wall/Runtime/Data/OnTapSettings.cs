@@ -8,7 +8,7 @@ namespace TileStories.Data
     // App > Screens > On tap (Editor node 1.3 app.screens.on-tap; the Lab's D.app.onTap, rounds M2 and L2b): three item lists over the
     // app's one action registry (Services' ItemRef: an action, its icon and words over the action's own, On/Off), its float as a wall
     // panel (world: Marker Config > 2.7 On tap > In the world), and the composer's cells (1.3.5: OnTapComposeRule): the Recipe and each part's override.
-    //   - buttons: the row a tap shows, left to right (at most OnTapRule.RowMax shown, more a warning); "media" is the media slot;
+    //   - buttons: the row a tap shows, left to right (OT-11: Guide · About · Media · Save) (at most OnTapRule.RowMax shown, more a warning); "media" is the media slot;
     //   - media: what the media slot offers (one medium: its own button; several: Media and its chooser);
     //   - found: the summary card's row when a place picked in the search is off the screen.
     [Serializable]
@@ -16,8 +16,8 @@ namespace TileStories.Data
     {
         public List<ItemRef> buttons = new()
         {
-            new ItemRef("card", "lines", "tap_story"), new ItemRef("guide", "spark", "tap_guide"),
-            new ItemRef("save", "heart", "tap_save"), new ItemRef("media", "image", "tap_media"),
+            new ItemRef("guide", "spark", "tap_guide"), new ItemRef("card", "info", "tap_about"),
+            new ItemRef("media", "image", "tap_media"), new ItemRef("save", "heart", "tap_save"),
         };
         public List<ItemRef> media = new()
         {
@@ -26,7 +26,7 @@ namespace TileStories.Data
         };
         public List<ItemRef> found = new()
         {
-            new ItemRef("card", "lines", "tap_story"), new ItemRef("save", "heart", "tap_save"), new ItemRef("take", "route", "tap_take"),
+            new ItemRef("card", "info", "tap_about"), new ItemRef("save", "heart", "tap_save"), new ItemRef("take", "route", "tap_take"),
         };
         // The float as a wall panel (class "panel"): turn, size, under a control, line at most; empty fields inherit (WorldClassResolver)
         public WorldCell world = new();
