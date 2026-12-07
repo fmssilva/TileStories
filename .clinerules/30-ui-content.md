@@ -18,7 +18,7 @@ Shared. Invariants of every screen. Concrete rules: POI Editor → `_5.1` §0 (s
 ## 3. Design quality (the bar every print is judged against)
 **First principle: design serves use.** Wow never costs readability, ease or speed; the use itself must feel satisfying and interesting. An effect that hides text, slows a task or confuses → redesign it.
 
-**Fundamental rule: build only from the App tab's styles and elements** (tokens, elements, components, panels, materials, effects). A domain never draws its own button, balloon, tab, selected state or look; it picks a component/material/kind and the style decides. Order for every feature (developer, 06 Dec): 1) use the App tab's elements as they are; 2) if better, override one of that element's configs; 3) if needed, propose a new element/skeleton for the App tab (for this feature and future ones). The developer decides 2 and 3. Check: no `ts-style-*` selector or style switch in the domain (ratchet `tools/theme_ratchet.py`).
+**Fundamental rule: build only from the App tab's styles and elements** (tokens, elements, components, panels, materials, effects). A domain never draws its own button, balloon, tab, selected state or look; it picks a component/material/kind and the style decides. Order for every feature: 1) use the App tab's elements as they are; 2) if better, override one of that element's configs; 3) if needed, propose a new element/skeleton for the App tab (for this feature and future ones). The developer decides 2 and 3. Check: no `ts-style-*` selector or style switch in the domain (ratchet `tools/theme_ratchet.py`).
 
 Design and decision mockups: skill `design-study` (recommended whole first, labelled options, "Recomendado").
 
@@ -30,7 +30,7 @@ Design and decision mockups: skill `design-study` (recommended whole first, labe
   - `AR_world_cards_floating_various_components_1`: pieces floating in the world off a card;
   - `premium_light_dark_text_on_paper_map_card`: Premium text on paper and map, light + dark.
 - `design_examples/kids_styles/` (`animals_jungle`, `duolingo_colors_textures`, `playfull_1`): Playful = bold flat shapes, rounded, layered, strong colour, textures.
-- `design_examples/playful_balloons/` (the developer, 2026-12-05; README): the Balloons direction: a colour per button kind, hand-drawn wobbly panels, brush-stroke shapes.
+- `design_examples/playful_balloons/` (README): the Balloons direction: a colour per button kind, hand-drawn wobbly panels, brush-stroke shapes.
 - `design_examples/motion/MOTION_PATTERNS.md` (16 patterns + rules; numbers are estimates) + `frames/` (parallax, filmstrip, bento, depth).
 
 ### 3.2 Look: modern, immersive, minimal, depth
@@ -61,7 +61,7 @@ Design and decision mockups: skill `design-study` (recommended whole first, labe
 - Text ≥ 4.5:1, aim 5:1 over the camera/walls; large text (≥ 24 px, or 18.7 px bold) and meaningful icons ≥ 3:1.
 - A container needs its own 3:1 edge only when its shape is the only cue (an input field, a toggle's state); a labelled button does not.
 - Measure on the worst pixels behind (sunlit white tile under light text, dark blue under dark text), not the average.
-- The rule per letter (2026-12-04, WCAG F83 "behind each letter"): in each letter ≥ 95 % of its stroke pixels at the threshold, none under 3:1; the worst-pixel check is the quick first pass (passes = done).
+- The rule per letter (WCAG F83 "behind each letter"): in each letter ≥ 95 % of its stroke pixels at the threshold, none under 3:1; the worst-pixel check is the quick first pass (passes = done).
 - Over the camera or a photo, one glass per mode: light mode **light glass + dark ink**; dark mode **dark glass + light ink**. The density is the style's opacity token per mode (Glass: light 82 %, dark 92 % linear; 1.2 Styles › Glass › Tokens, with the measured per-letter floor as a warning). One density: every piece on it (bar, top buttons, labels, chips, Mini) reads the same token.
 - The lightest tint that keeps it; blur and soft text shadow help but are not counted; Bright light may raise the tint.
 - Unity path: tint + rim + shadow native; backdrop blur = a downsampled camera texture (Build, mobile cost).
@@ -69,4 +69,4 @@ Design and decision mockups: skill `design-study` (recommended whole first, labe
 ### 3.6 Accessibility and formats
 - Text ≥ 4.5:1 (§3.5), light + dark, outdoors; taps ≥ 44 px; never colour alone (the glyph changes too); screen readers tested for real; text size + Reduce Motion honoured.
 - Every core feature works without the camera.
-- **User tests = the developer's Android tablet:** every screen is designed in four formats (phone + tablet × portrait + landscape), from one layout rule set on tokens (format classes on the root, breakpoints + safe areas as data; no per-screen hacks). Designed in the Lab first (L2e on), then Unity.
+- **User tests = the developer's Android tablet:** every screen is designed in four formats (phone + tablet × portrait + landscape), from one layout rule set on tokens (format classes on the root, breakpoints + safe areas as data; no per-screen hacks). Designed in the Lab first, then Unity.

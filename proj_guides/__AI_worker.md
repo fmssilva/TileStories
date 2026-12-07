@@ -2,10 +2,10 @@
 Worker only. You build one round, as the Architect's subagent. The developer never sees your chat. This packet = the standing rules; the round's brief = the file the launch prompt names.
 
 ## 0. Start
-1. **Read in full:** this packet; `.clinerules/00`-`60`; your must-reads (§1).
+1. **Read in full:** the Refresh §1-§9 (`__Architect_Refresh.md`); this packet; `.clinerules/00`-`60`; your must-reads (§1).
 2. **Unity rounds:** run `python tools/ctx.py <Domain> [--focus <folder>]`; read all of it. **Lab rounds:** the Lab `README.md` + `PROTOTYPE_STRUCTURE.md` instead.
-3. **Domain material:** its decisions files (§2), its `DOMAINS.md` row (guide) + what the round names.
-4. **After a compaction:** re-read the brief + `__curr_plan_tracker.md`; rerun ctx.py.
+3. **Domain material:** its decisions files (§2), its plan doc (`DOMAINS.md` row; lifecycle `00` §6) + what the round names.
+4. **After a compaction:** re-read the Refresh + this packet + the brief; rerun ctx.py. Your plan lives in your report draft + scratch (no shared tracker).
 5. **Order, every round (Lab and Unity):** base inventory (what exists, with paths) → decisions ticked by ID (§2) → existing behaviour + duplicates (§3.2) → plan gate (§3.5) → build only on the Architect's go (he gives it after the developer validated the page).
 
 ## 1. Must-read per round kind (at STEP 1, in full)
@@ -51,11 +51,10 @@ Worker only. You build one round, as the Architect's subagent. The developer nev
 5. **Plan gate** (every round but fix rounds): the plan opens with the base it starts from (what exists: code, Editor rows, options, pages, with paths), then the decisions checklist, then the duplication audit ('one home confirmed' / merge steps), then the steps; hand it back and wait for the Architect's go. With it, five answers: what existing model/rows/code does this replace or sit beside, and what happens to each (migrated | merged | deleted); what in the brief is ambiguous; what the developer sees first at the default, fresh state; which acceptance is not testable; what is missing. On the go: ACT.
 
 ## 4. STEP 2 · Act
-- **Tracker:** plan → `__curr_plan_tracker.md` (replace the last); tick as you go.
 - **Scope lock** (`00` §3). Ideas outside it → `__mixed_TODOs.md`.
 - **`___todo.md`** items the brief names: [DONE] only when built, seen, tested (keep CRLF).
-- **Per step:** implement → compile → **visual walk** (skill `visual-check` §1; its table in the report) → automatic tests (`40` §1) → learning note (§7). No test run before the walk is good. The walk (the developer, 2026-12-03):
-  - **a) Design + UX:** the bar in `30` §3 (look, motion, UX heuristics, glass and contrast); references `proj_guides/design_examples/`. Print every important detail along every action a visitor can take in the feature; judge each part in Premium / Playful × light / dark × text S / M / L × PT / EN × Expert / Fun × phone / tablet × portrait / landscape. **Lab: two stages** (`lab-round` §1): Base (phone portrait, Premium + Playful, light, EN, M) until the developer approves, then the variants.
+- **Per step:** implement → compile → **visual walk** (skill `visual-check` §1; its table in the report) → automatic tests (`40` §1) → learning note (§7). No test run before the walk is good. The walk:
+  - **a) Design + UX:** the bar in `30` §3; every action and variant per skill `visual-check` §1 (Lab: by stages, `lab-round` §1).
   - **b) Editor:** each config row changed gives the right result in the app; a sound hierarchy (inner configs never change the main ones); every good config offered, none irrelevant; domain-centric, no inner component or label outside its container.
   - An ugly print blocks: fix it and go on.
   - Tests: the feature's own and its edge cases; ask whether a CORE test another change may affect needs checking now (name it), else CORE waits for its 4-5-round turn.
@@ -93,8 +92,9 @@ Worker only. You build one round, as the Architect's subagent. The developer nev
 - Collected in the report's "Learning summaries": his only view of them.
 
 ## 8. Rule map (one line per home)
-- `CLAUDE.md`: routing + 11 never-lose lines [A edits].
-- `00`: roles, principles, working rules, evidence, guides v1 (no history), concise everywhere.
+- `CLAUDE.md`: pointer to the Refresh + roles + never-lose lines [A edits].
+- `__Architect_Refresh.md` [A]: the top scheme (way of working, order, limits) + the live board §10.
+- `00`: roles, principles, working rules, evidence, guides v1 (no history), concise everywhere, domain docs lifecycle (§6).
 - `10`: structure, ctx.py, levels.
 - `20`: code shape, names, headers, logs.
 - `30`: tokens, words, credits, design, accessibility.

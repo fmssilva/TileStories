@@ -5,7 +5,7 @@ description: TileStories Stage 0 design study - a quick mockup page for deciding
 
 # Design study (Stage 0 · mockup first)
 
-The developer set this flow on 2026-12-05. It comes before every Lab build of a new feature or redesign. Small fixes skip it.
+It comes before every Lab build of a new feature or redesign. Small fixes skip it.
 
 ## 1. Order
 1. **Existing first.** For each part, name the owner file + function, or write "none found" + the searches. List the duplications (the same rule or look in two places).

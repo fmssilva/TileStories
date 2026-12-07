@@ -1,14 +1,14 @@
 ---
 name: domain-review
-description: TileStories domain close-out audit when its status table is done (or a health check) - AUDIT report (coverage matrix, missing features, ontology, Editor, tests, docs), FIX rounds, CLOSE pass, archive, hand-off. Architect triggers; worker (Opus) runs.
+description: TileStories domain audit before its close-out (after the developer says the domain is done) or as a health check - AUDIT report (coverage matrix, missing features, ontology, Editor, tests, docs), FIX rounds, CLOSE pass. Architect triggers; worker (Opus) runs.
 ---
 
 # Domain review (worker runs; Architect triggers)
-- Input: domain guide (+ test files), FOCUS/SKIP, FIX chunk. Guide missing → report.
+- Input: plan doc + decisions file (+ test files), FOCUS/SKIP, FIX chunk. Plan doc missing → report.
 
 ```markdown
 ## `And now: Domain Review -- <DOMAIN>, mode <AUDIT | FIX | CLOSE>`
-Run skill domain-review. DOMAIN GUIDE: <path>. FOCUS/SKIP: <...>. FIX LIST: <chunk>.
+Run skill domain-review. PLAN DOC: <path>. FOCUS/SKIP: <...>. FIX LIST: <chunk>.
 ```
 
 - Must-reads per round kind + `editor-rows` + the guide in full. Docs = claims.
@@ -30,6 +30,5 @@ Run skill domain-review. DOMAIN GUIDE: <path>. FOCUS/SKIP: <...>. FIX LIST: <chu
 
 ## Close
 1. CLOSE pass (Sonnet): fix list closed, TODOs triaged.
-2. Archive large narrative: `_2.2_Marker_Design.md` → `_2.2.1_Marker_Design_Archive.md`; links use live names.
-3. Architect: `__Architect_Handoff.md` (done, moved where, risks, rounds since CORE/FULL).
+2. Architect: close-out (`00` §6): plan doc v1 (decisions + learnings + risks), then the decisions file, the AUDIT report and other working docs deleted.
 - **Result:** AUDIT report (headline: matrix gaps, top 5, missing-feature calls; plain summary: what the domain does, how to test each option). FIX: chunk built, tested, captured, docs updated.

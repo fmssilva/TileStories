@@ -22,12 +22,12 @@ description: Plan a new TileStories domain or prototype - explore, prototype eac
 - Unmeasurable in the Lab (real-wall tracking, phone performance, tile contrast, sensors, asset size) → a Unity spike.
 - Prints for every visual decision; questions feature-first + recommendation.
 - **Merge, never either/or:** audit every Unity row and phone element vs the Lab: same / add / merge / drop (+ reason). Propose global-style improvements; never change an approved value silently.
-- **Feed back the same round:** each answer → a rule in the part's spec section; the spec also says what code has today (Built / Partly / Not yet + class).
+- **Feed back the same round:** each answer → a new ID line in the domain's decisions file.
 - **Consolidate** (all groups done): one data shape; data folders; code layout (App/Framework, Runtime/Editor, rules/views/owners); shared vs isolated mechanisms (one serving many wins); refactors first (no shims); block order. Groups waiting on another domain → TODOs.
 - **Decisions file** `_4.2_TileStories_Lab/design_review/decisions/<domain>.md` (one line per decision, ID + [ ], `_index.md` rules), signed off on the decision page: data, Editor, flow, look, Unity path, open questions.
 
-## 4. Guide and hand-over
-- Guide `_x.y_<Domain>.md`: TODOs; status table of round-sized steps (WHAT/HOW/WHERE/WHY); data ontology (field, label, default, (i)); Phase A/B order, tier + pass criterion per step; code only where it removes risk; references. Link specs/Labs, never copy.
+## 4. Plan doc and hand-over
+- Plan doc (lifecycle `00` §6): the v1 of features + design; Editor rows (node ids); data ontology (field, label, default, (i)); code paths; Phase A/B order; references. Link specs/Labs, never copy. Round-sized Unity steps → the block plan (`_6.15_Foundation_Review/plans/`).
 - Patch `_0_work_plan.md`, `_6.0`, `EditorIndex.json`, other guides; say what changed. Add the `DOMAINS.md` row.
 - **Verify twice, fix in file:** (1) vs the discussion: every feature = a field or a named step, nothing vague; (2) vs itself: refs resolve, each behaviour has a mechanism traced through one example. Re-read after fixes.
 - Then the domain briefing (Architect §8). No kit: pure rules go to Unity with EditMode tests.

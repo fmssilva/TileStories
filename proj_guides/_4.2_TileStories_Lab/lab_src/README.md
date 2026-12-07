@@ -3,8 +3,7 @@
 The one prototype of the TileStories app: one HTML page, built from the modules in `src/`, that shows the app as a visitor meets
 it (the wall and the AR view, the App screens, On tap, the Detail Card and its blocks, the AI guide Azu over everything) next to
 the POI Editor that configures it. It specifies the Unity app: its tokens, folders and data use Unity's names, and every value in it
-is an experiment until it is judged in the real scene. The plan it follows: `../../_4.2_Lab_Merge_Plan.md`; a new chat starts from
-`../../_4.2.1_Handoff.md`.
+is an experiment until it is judged in the real scene. The plan it follows: `../../_4.2_Lab_Merge_Plan.md`; agents start from `CLAUDE.md`.
 
 - **The link:** https://claude.ai/artifact/7JRP5QuZwQNg3592A59ATc (the page plus its files; private to the developer; published from a
   clean copy of HEAD, skill `lab-publish`).

@@ -11,7 +11,7 @@ Shared (worker tests; Architect sets tiers + reviews selections). Procedures = s
 ## 2. What and how
 - **Every option tested; each check in one owning layer:** contracts/guards · pure rules · seams without a scene · Phase A galleries (own every look) · scene flows (Phase B, one per Lab console scene) · one walk over all Editor rows · evidence/device outside timed runs. Duplicate check → leaves the costlier layer.
 - **Real code, real input, no mocks.** Only timing + target point are the test's.
-- **Real fixtures, one home** (named by the domain guide):
+- **Real fixtures, one home** (named by the plan doc):
   - card: one reference card via `ReferenceCard` (`Golden`, `BlockOf(kind[, look])`, `SecondCard`, `Edge.*`), never a hard-coded key; look × content matrices only in the gallery;
   - markers/world: LivingRoom sets (Lamp 12+ POIs, Painting, Camera);
   - content found by role; never change a POI's identity fields.

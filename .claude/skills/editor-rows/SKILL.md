@@ -13,7 +13,7 @@ description: Adding or changing a TileStories POI Editor row, table, popup, noti
 - On its `EditorIndex.json` node, at the lowest owner; elsewhere a reference row ("Edit in … ›"), never a copy.
 - No fitting node / wrong owner → proposed index change + why (plan + report). Tabs, top-level nodes, cross-tab moves = the developer's.
 - **One foldout per phone UI element,** named as people say it (Back button, Locate Button). Its options + its own words (one field per language) + demo. Words never in broad sections, shared lists, or an "Aa N words" bar on a parent: each button and sub-button holds its label in its own item, beside its action and icon. Inventory elements → attach words → audit word → key → element.
-- **Locality (the developer, 2026-12-02):** what is inner sits inside its parent, collapsible (a Media button's sub-buttons inside the Media item), never as a sibling list after it.
+- **Locality:** what is inner sits inside its parent, collapsible (a Media button's sub-buttons inside the Media item), never as a sibling list after it.
 - **A pick never changes another row by a side effect.** An option that cannot work with the current parent choice is greyed with its reason; only changing the parent (body, recipe) may change its dependents, and it names them.
 - Unity: a row on an index part needs `field` + `cell` + `options` | `range` | `source` in the index and no drawer code; `EditorRowBindingTests` stays green. Hand code only as `[EditorRow(id)]`.
 
@@ -21,7 +21,7 @@ description: Adding or changing a TileStories POI Editor row, table, popup, noti
 - **Edit in place:** a list is its accordion (collapsed row = table line). No summary table above. Cross-cutting views read-only, linking back.
 - **Modes, no per-field clicks:** the scope bar decides where edits land; variation declared in code. No "Override"/"Vary by" buttons. Robustness = visibility (tint, marks, counts) + Undo. Count clicks.
 - **Every row:** (i), default, one Undo step, save, live sync, Test guide.
-- **Show it, per element (Unity; the developer 2026-12-01):** one ▶ on the element's foldout header (an On-tap recipe, a panel, a sheet), never one per row. It opens that element on the Game view in the state its rows need; live sync then shows every row's change at once.
+- **Show it, per element (Unity):** one ▶ on the element's foldout header (an On-tap recipe, a panel, a sheet), never one per row. It opens that element on the Game view in the state its rows need; live sync then shows every row's change at once.
   - A row gets its own ▶ only when its effect needs a trigger to be seen: a sound or haptic (Try it), an entrance or exit (Replay), a timed or first-run moment.
   - The Lab keeps its per-row demos (no rework); Unity ports the per-element ▶ instead.
 - Destructive actions: red delete beside edit/move + confirmation before removing a POI.

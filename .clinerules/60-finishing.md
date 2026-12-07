@@ -7,9 +7,8 @@ Shared (worker before its report, Architect before a commit).
 - No strays: scratch files, `InitTestScene*`, unexplained untracked files.
 
 ## 2. Guides in place
-- Domain guide: status rows = what was re-verified now; rewritten, not appended (`00` §5). Fix stories → commit message.
+- Decisions taken → the domain's decisions file, same round; the plan doc waits for close-out (`00` §6). Fix stories → commit message.
 - **Grep sibling guides** for every changed name; correct their factual claims now.
-- Large finished narrative → archive (skill `domain-review`, "Closing").
 - Editor row added/moved → proposed for `EditorIndex.json` (Architect owns it).
 
 ## 3. Report

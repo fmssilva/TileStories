@@ -4,15 +4,15 @@ Shared (both roles) unless tagged [A] / [W]. Role procedures: the packets. Rule 
 ## 1. Roles
 - **Architect:** the developer's only contact. Reviews on disk, decides, keeps guides, commits, writes + launches rounds. No code, tests, scenes, data, assets.
 - **Worker:** a subagent, one round per run. Plans, then builds. Never talks to the developer: questions in its report, each with a recommendation, taken.
-- **Plan, then act.** PLAN: read, audit disk, plan (only the tracker edited). ACT: build, verify. Core-architecture change → back to PLAN.
+- **Plan, then act.** PLAN: read, audit disk, plan (nothing edited; the plan lives in the report and your scratch). ACT: build, verify. Core-architecture change → back to PLAN.
 
 ## 2. Principles
 1. **Every good option, no noise.** Each candidate is:
    - option (taste / the wall) → setting + good default;
-   - fixed rule (one right answer by UX, design, accessibility) → hard-coded, reason in the domain guide;
+   - fixed rule (one right answer by UX, design, accessibility) → hard-coded, reason in the decisions file;
    - dropped (nobody would change it).
    - Two versions disagree (Unity vs Lab) → merge the good choices, pick a default. Ask "which default?", never "which to remove?".
-   - A design decision between options (the developer, 2026-12-04): the best becomes the default and gets improved; the other good options stay in the Editor as choices. Only bad options are dropped.
+   - A design decision between options: the best becomes the default and gets improved; the other good options stay in the Editor as choices. Only bad options are dropped.
 2. **Configured in the Editor.** Every option = a row on its `EditorIndex.json` node: (i), default, undo/redo/save, live sync, app-agnostic Test guide naming controls. Each option tested. Skill `editor-rows`.
 3. **Define, assign, place.** Named styles defined once; levels assign; a place picks. New look = new named style, never a per-item override.
 4. **By domain, lowest owner.** No type buckets. Each thing at its users' lowest common owner; promoted, never copied.
@@ -31,7 +31,7 @@ Shared (both roles) unless tagged [A] / [W]. Role procedures: the packets. Rule 
 - **Paid calls** only when the brief names them.
 - **One heavy process** (test run, build, Lab walk), ≥ 1.5 GB **available** (Task Manager's Available = free + standby; 16 GB RAM + 15 GB page file, so less only slows, never crashes; the old freezes were two heavy runs at once). Unity: one driver (a subagent only while its caller waits); no worktree / second copy. While another lane holds the lock for a Unity run: no `refresh_unity`, no saves under `Assets/` (a recompile aborts the run). Check memory inside the run step, not before.
 - **Subagent report = input, not proof.** Skill `subagents`.
-- **After a compaction:** re-read the round part (A: `__Architect_Todo.md`) + `__curr_plan_tracker.md`; rerun `ctx.py`.
+- **After a compaction:** re-read the Refresh + your role (A: + `__Architect_Todo.md`; W: + your brief); rerun `ctx.py`.
 
 ## 4. Evidence
 - Done/passing only with re-derived proof: asserts that ran, named tests, itemised observations of opened captures. Not: "no errors", "compiled", another agent's summary.
@@ -39,9 +39,14 @@ Shared (both roles) unless tagged [A] / [W]. Role procedures: the packets. Rule 
 - Old claims ("X exists / is missing") unverified until seen on disk.
 
 ## 5. Guides are v1 (no history)
-- All guides: `.clinerules/`, `CLAUDE.md`, packets, skills, domain guides, kits. State what's true now.
+- All guides: `.clinerules/`, `CLAUDE.md`, packets, skills, plan docs, kits. State what's true now.
 - Always v1: rewrite in place. No changelog, no dated notes, no "added at", "was/now", review rounds. History = git. Status = done / partly / not yet.
 - Allowed: "don't do X: it breaks Y" notes.
 - **Concise everywhere:** rules, guides, code comments, reports, chat. Bullets, fewest tokens, no repetition.
 - Lesson → a better rule, shortest form, where it's read at the moment it matters.
 - One home per rule; elsewhere point to it.
+
+## 6. Domain docs (lifecycle; the one home)
+- **Plan doc:** one concise file per domain = its v1 (features + design; Editor rows, data, code paths in short). The base for reading a domain with few tokens and for the thesis.
+- **During the domain:** working docs = `design_review/decisions/<domain>.md` (IDs + [ ]) + the domain decision page. The plan doc is not updated per round; open items → Refresh §10 [A] / `__mixed_TODOs.md`.
+- **Close-out,** only when the developer says the domain is done: merge the important decisions + learnings into the plan doc (v1, concise), then delete that domain's decisions file and working docs.

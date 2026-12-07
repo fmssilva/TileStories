@@ -11,7 +11,7 @@ description: TileStories rule-system review - keep the rules few, clear and v1 s
 2. Roles: `__AI_Architect.md` (orchestrate, brief, check, talk to the developer) · `__AI_worker.md` (plan, build, prove).
 3. Guidelines: `.clinerules/` (process, structure, code, UI, Unity, safety): the "how", one topic per file.
 4. Skills: `.claude/skills/`: one recipe per kind of round.
-5. Domain docs: `design_review/decisions/<domain>.md` (decision IDs + [ ]) and the domain's decision page; the structures: Lab `PROTOTYPE_STRUCTURE.md` + `EDITOR_INDEX.md`, Unity `_6.0_Unity_Implementation_Plan.md` + `EditorIndex.json`.
+5. Domain docs (lifecycle `00` §6): the plan doc (one per domain, v1); during the domain `design_review/decisions/<domain>.md` (decision IDs + [ ]) and the domain's decision page; the structures: Lab `PROTOTYPE_STRUCTURE.md` + `EDITOR_INDEX.md`, Unity `_6.0_Unity_Implementation_Plan.md` + `EditorIndex.json`.
 - `CLAUDE.md` = only the pointer to 1-2 (auto-loaded by every agent); no rules of its own.
 
 ## What every rule set must force
@@ -23,7 +23,7 @@ description: TileStories rule-system review - keep the rules few, clear and v1 s
 - Fewest tokens and calls; reports short.
 
 ## Checks (each finding → fix in place)
-- Too long or vague: cut to bullets; one idea per line; no prose, no examples unless one prevents a known error.
+- Too long or vague: cut to bullets; one idea per line; no prose, no examples unless one prevents a known error; **use minimal tokens to say what an agent must do**.
 - History anywhere (dates of who said what, "changed from", "was"): delete. Keep only "don't do X: it caused Y" where needed.
 - One rule in two homes or contradicting: keep the lowest right home, point the other to it.
 - Invented work: extra security, data-protection, licence or review steps nobody asked for → delete (the real ones live in `.clinerules/50` and stay).

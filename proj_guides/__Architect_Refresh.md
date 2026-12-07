@@ -40,7 +40,7 @@ Ler depois de cada compactação e sempre que o developer pedir. Resumo PT das r
    - **Fase 2 · Variantes**, só depois da aprovação e só para layouts que mudam e superfícies novas em escuro; texto P/G, PT e Fun verificados automaticamente, sem prints para ele; página só com o que muda ou partiu. Commit.
 3. **Página de validação** (artifact, PT-PT, sequencial): os prints da fase, o que confirmar, onde abrir no Lab e as decisões com recomendação.
 4. **O developer valida** cada fase; o lote fica confirmado depois da Fase 2.
-5. **Sem kits** (o developer, 07 dez): as regras puras vão direto para o Unity, em classes próprias com testes EditMode e mutação; nunca escrever duas vezes. Os kits existentes ficam só como referência.
+5. **Sem kits**: as regras puras vão direto para o Unity, em classes próprias com testes EditMode e mutação; nunca escrever duas vezes. Os kits existentes ficam só como referência.
 6. **Brief para o Unity** → builder Opus → volta visual → testes → commit por caminho → `update-ref`.
 7. **Sempre à frente do Unity: 2 motores prontos + 2 peles validadas por ele** (contados em separado). Se faltarem, aviso logo e digo o que tem de ir ver ao Lab.
 8. **Motor e pele.** Cada bloco Unity = motor (dados, regras puras, serviços, linhas do Editor, testes) + pele (vistas). O motor arranca quando dados + linhas estão decididos; a pele espera a validação da Base por ele.
@@ -56,14 +56,14 @@ Ler depois de cada compactação e sempre que o developer pedir. Resumo PT das r
 3. **Decisões marcadas por ID:** cada ID `[x] aplicado / mantido / N/A` ou `[!] conflito`; falta um ID → o plano volta.
 4. **Duplicações:** procurar pelo que a feature faz (não só pelos nomes do brief) e ler os cabeçalhos dos módulos do domínio; qualquer mecanismo proposto (meu ou dele) é hipótese a confirmar no código; já existe → estender, nunca um segundo. Cada elemento numa só casa (pesquisa, Definições, marcadores… foram feitos em vários sítios e só depois unificados). Cada passo diz «existe: <dono + regra>» ou «nada encontrado: <pesquisas>». Eu verifico o código antes de propor.
 5. **Plan gate:** o plano volta para mim; análise crítica, correções ou 2.ª avaliação.
-6. **Ele valida a página de decisão** (e, no Unity, o plano) antes de qualquer build (08 dez). World container W1+ e todos os passos do mundo: aprovados por ele no Lab antes do Unity.
+6. **Ele valida a página de decisão** (e, no Unity, o plano) antes de qualquer build. World container W1+ e todos os passos do mundo: aprovados por ele no Lab antes do Unity.
 7. **Go** → build.
 
 **Build, por esta ordem:**
 1. implementar e compilar;
 2. **volta visual:** prints de cada ecrã e detalhe ao longo de todas as ações do visitante, julgados como design e UX (`30` §3); Lab: Fase 1 só a Base, o resto na Fase 2; Unity: Premium/Playful × claro/escuro × P/M/G × PT/EN × Expert/Fun × telemóvel/tablet × ao alto/deitado. Tudo wow em UX, design e interação:
    - **o design serve o uso:** o wow nunca custa leitura, facilidade ou rapidez;
-   - **só estilos e elementos da tab App** (06 dez): nenhum domínio desenha o seu botão, balão, separador ou estado; ordem: elemento como está → override → propor elemento novo (ele decide);
+   - **só estilos e elementos da tab App**: nenhum domínio desenha o seu botão, balão, separador ou estado; ordem: elemento como está → override → propor elemento novo (ele decide);
    - **look:** imagens grandes atrás, peças com volume, um ponto focal; o estilo é uma pele sobre a mesma estrutura (Premium vidro denso; Playful sólido, à mão); exemplos `proj_guides/design_examples/`;
    - **contraste:** texto ≥ 4,5:1 (alvo 5:1) contra os píxeis finais atrás, nos piores; Vidro claro 82 %, escuro 92 %;
    - **movimento:** cada toque responde; as peças saem e voltam à origem; tudo da biblioteca de Efeitos; Reduzir movimento respeitado;
@@ -117,7 +117,8 @@ Ler depois de cada compactação e sempre que o developer pedir. Resumo PT das r
 - **Plano:** `_6.0_Unity_Implementation_Plan.md` §4. **Planos Unity para ele:** `_6.15_Foundation_Review/plans/`.
 - **Briefs:** `scratchpad/<ronda>_go.md` (pacote §6); auditorias e listas em `_6.15_Foundation_Review/`.
 - **Decisões:** `_4.2_TileStories_Lab/design_review/decisions/<domínio>.md` (índice e regras `_index.md`; uma linha por decisão, ID + [ ]). `_4.12` = folhas antigas, só fonte.
-- **Tracker:** `__curr_plan_tracker.md` - para registo de todas as tarefas a fazer e servir de check list para não ficar nenhuma tarefa para tras - ir limpando o ficheiro para ter as tarefas que faltam fazer - não precisa ter o historico tudo.
+- **Sem tracker partilhado:** cada agente guarda o plano no relatório e no seu scratch; o que falta = §10.
+- **Planos de domínio** (ciclo: `.clinerules/00` §6): um doc conciso por domínio (v1: features + design, linhas do Editor, dados, código); durante o domínio só o ficheiro de decisões + a página; no fim («vamos ao próximo») funde-se no plano e apagam-se os de trabalho. Hoje: os guias do `DOMAINS.md` (coluna Guide) e `_6.15_Foundation_Review/plans/`.
 - **Diário:** `__night_diary.md` - o que aconteceu e as decisões tomadas (também quando o developer manda continuar de forma autónoma); quando ele pede resumo, dar-lhe os detalhes e decisões importantes e limpar o ficheiro.
 - **Lab:** https://claude.ai/artifact/7JRP5QuZwQNg3592A59ATc
 - **Kits antigos (só referência):** `_6.8` (Serviços), `_6.9` (Parede), `_6.10` (Guia).
@@ -132,8 +133,7 @@ Atualizado: 08 dez. O que aconteceu vai para o diário.
 ### 10.1 A correr / à espera dele (08 dez, tarde)
 - **Barra de navegação final ✅ commit df60639** (Unity): NB-18/19/20 aplicados (só o escolhido afunda; CTA aceso nunca deforma; um deslizador Deformação −1..1 no 1.2.4, o cartão lê o mesmo). Prints `design_review/nb2/final_*.jpg`. Pendentes pequenos (juntar a uma ronda futura): risca de brilho Playful sobre o 1.º ícone; linha fina à esquerda no Premium; anel do CTA escolhido Playful descentrado; captura da linha nova no Editor; NB-C2/C3 a fechar. Páginas: NB2 `FppodhQhxwtaCrBuC9i9mL` (aprovada).
 - **On tap · doc de decisão final** (OT1, commit 1622769, página `CNQVs17VQXoJCwtYiHSH1H`) → à espera do OK dele → build no Lab (ferramentas a portar: `scratchpad/ot1/inject.js`, `inject2.js`; cópia limpa em `%TEMP%/ot1h`, apagar a junção node_modules, não o alvo).
-- **Skill guidelines-review reescrita** (hierarquia: Refresh = esquema de topo → papéis → .clinerules → skills → docs do domínio; CLAUDE.md só ponteiro) → mostrar-lhe → depois um agente limpa as regras com ela.
-- **Propostas a ele:** CLAUDE.md reduzido a ponteiro (é lido por todos os agentes automaticamente); apagar `__curr_plan_tracker.md` (cada agente guarda o plano no relatório e no seu scratch).
+- **Limpeza das regras (SYS2):** CLAUDE.md = ponteiro; ponteiros do tracker retirados (apagar o ficheiro: `git rm`); ciclo dos planos de domínio em `00` §6. Por decidir com ele: a pasta única dos planos de domínio.
 - **A seguir:** doc tablet no mundo + Mini (WP; pergunta da foto no Mini; WP-02/54, 04, 20, 28, 19). A V2c (página «Ecrã RA em pormenor») fica substituída pelo OT1 e pelo doc do tablet + Mini.
 - **Unity CORE de 08 dez** (c6a687c, XML `scratchpad/core_unity_1208.xml`): 8 cliques IMGUI «probe saw no rect» (Hierarchy 5, LodZoom 1, Taxonomy 3) → ronda à parte; PlayMode por correr.
 - **Lab, vermelhos por triar:** test15k [tail] (cauda do balão 13,5 px), test15nb (faixa/Main), test15j/15i/12a (outros domínios ou desatualizados) → baseline HEAD de 15k/15nb/15c.

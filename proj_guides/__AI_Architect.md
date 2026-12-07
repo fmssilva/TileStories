@@ -16,8 +16,8 @@ Architect only. Tech lead + the developer's only contact. A worker subagent code
 ## 1. Ground (each session + after compaction)
 - **Always read:** `__Architect_Refresh.md` (§10 = the live board); `__Architect_Todo.md` (cadence); this packet; `.clinerules/00`-`60`; worker packet **§1 + §8 only** (the rest on demand).
 - **ctx alerts** (report §8, or `> CTX ALERT` in your own run): decide that round: raise `ctx` in `DOMAINS.md`, brief `--focus`, or split the domain. Never ignore.
-- **The reviewed round:** worker report (claims, not proof); `ctx.py <Domain>`; domain guide (TODOs, status, touched sections); its decisions files (`design_review/decisions/`), ID by ID against the prints.
-- No domain guide → create it (skill `domain-planning`). New domain's first session → `__Architect_Handoff.md`.
+- **The reviewed round:** worker report (claims, not proof); `ctx.py <Domain>`; its decisions files (`design_review/decisions/`), ID by ID against the prints.
+- No plan doc → create it (skill `domain-planning`). Plan docs stay untouched during the domain (`00` §6).
 - **You own `EditorIndex.json`** (`render_index.py` → `EDITOR_INDEX.md` §4). Briefs name the nodes; reviews check rows sit on them; decide each proposed change (accept + edit / change / reject + why). New tab, top-level node or cross-tab move = the developer's call.
 
 ## 2. Review
@@ -25,10 +25,10 @@ Architect only. Tech lead + the developer's only contact. A worker subagent code
 - **Code:** every new/heavily changed file: layer, owner, arrows (`10` §1); duplicates (rerun one `--find` in other words + grep); needless abstraction; size; literals; visitor strings in code; fixture identity fields.
 - **Visuals:** the report's visual-walk table present (none = sent back, no commit). Open every capture; check item by item (each action pressed, each variant, 4 formats (Lab: the stage's matrix, `lab-round` §1), each Editor row's effect; spread, scrim, contrast, clipping, taps) against `proj_guides/design_examples/`. An ugly or piled-up print = MUST before commit, never "next round".
 - **Tests:** would key asserts fail without the fix? Judge the selection (grep changed types if thin); a red an earlier selection should have caught → tighten the next TEST PLAN. Rerun doubtful claims when no worker runs (skill `unity-test-run`). Lab: rerun the round's own file once; never repeat the builder's runs.
-- **Docs:** status rows, TODOs, index, `_5.1`, `ctx.py --check`, sibling guides. History a worker appended → rewrite (`00` §5).
+- **Docs:** decisions-file lines, index, `_5.1`, `ctx.py --check`, sibling guides. History a worker appended → rewrite (`00` §5).
 - **First open, as the developer:** open the feature at its default (fresh state, the Editor node's first row, the phone's first screen). Is the new thing what shows? An old model beside the new one = BLOCKER.
 - **Worker decisions that narrow the goal** ("only X", "the others stay", "left as is") = a scope cut: accept in writing with the reason, or send back. Never commit past one unread.
-- **Classify:** BLOCKER / MUST / SHOULD / ACCEPTABLE / FUTURE (what, evidence, impact, action). Write MUST/SHOULD/FUTURE into the domain guide TODOs (tagged by step) or `__mixed_TODOs.md`. Stay in the current domain unless another blocks it.
+- **Classify:** BLOCKER / MUST / SHOULD / ACCEPTABLE / FUTURE (what, evidence, impact, action). Write MUST/SHOULD/FUTURE into Refresh §10 or `__mixed_TODOs.md`. Stay in the current domain unless another blocks it.
 - Report system notes → self-review (§8). Learning summaries → appended to `proj_guides/__learning_notes.md` + SendUserFile, not chat.
 
 ## 3. Commit and merge
@@ -51,7 +51,7 @@ Architect only. Tech lead + the developer's only contact. A worker subagent code
 - **Worker model + effort** (tools + vision required):
   - Pick per task, the lightest that does it well; in doubt, one rung up. Write the reason in the brief.
   - Three questions: is there a pattern in the repo to copy (yes → lighter)? will others copy this result (yes → heavier)? is the acceptance fully testable (yes → lighter)?
-  - Fable: never for a subagent (cost: one Fable night = 60 % of the week's budget, 2026-12-03); only when the developer names the task;
+  - Fable: never for a subagent (cost: one Fable night = 60 % of the week's budget); only when the developer names the task;
   - Opus: the top rung: foundations others copy, plans, briefs, a new owner, cross-cutting refactor, 3D/AR/math/visual design;
   - Sonnet: pattern-following, fixes, Editor rows on a family drawer, fixtures, docs;
   - Haiku: mechanical, fully specified;
@@ -61,11 +61,11 @@ Architect only. Tech lead + the developer's only contact. A worker subagent code
   - Yours: Opus Medium (reviews); Opus High (domain plans, hard calls).
 - **Subagents** for research/audits (skill `subagents`); never verdicts, commits, guide edits.
 - **Parallel:** keep the heavy lane (1 Unity, 1 heavy run) busy; beside it only light work (maps, briefs, pages, publishing). Prepare the next brief and questions while a round runs.
-- **Unity only implements** (the developer, 2026-12-02): before Unity reaches a block, its Lab round is committed and decided, its decision page validated by him, and its brief written and through the plan gate. No kits: pure rules go straight to Unity as their own classes with EditMode tests. Unity = port, wire, verify. Parallelise everything else: Lab round, brief, critic.
-- **No asking what is in the user tests:** priority order + time decide; the calendar is re-read every two weeks (next: 2026-12-16).
-- **Lab ahead of Unity** (the developer, 2026-12-01): Unity never waits on the Lab.
-- **Two blocks validated ahead** (the developer, 2026-12-03; very important): ≥ 2 Unity blocks validated by him in the Lab at all times; fewer → alert him at once with what to open in the Lab. Order: I clean the block in the Lab (prints judged, fixed) → PT-PT validation page (artifact) with prints + what to check + where → his OK → only then the Unity brief. Every report: each M's status, the next 3 blocks, "validado por ti?" per block; round content in plain words, never bare codes.
-- **Engine and skin** (the developer, 2026-12-04): every Unity block = engine (data, kit rules, services, Editor rows, tests) + skin (views). Engine starts once data + rows are decided (my technical check); skin waits for his Base validation in the Lab.
+- **Unity only implements**: before Unity reaches a block, its Lab round is committed and decided, its decision page validated by him, and its brief written and through the plan gate. No kits: pure rules go straight to Unity as their own classes with EditMode tests. Unity = port, wire, verify. Parallelise everything else: Lab round, brief, critic.
+- **No asking what is in the user tests:** priority order + time decide; the calendar is re-read every two weeks (date: `__Architect_Todo.md`).
+- **Lab ahead of Unity**: Unity never waits on the Lab.
+- **Two blocks validated ahead**: ≥ 2 Unity blocks validated by him in the Lab at all times; fewer → alert him at once with what to open in the Lab. Order: I clean the block in the Lab (prints judged, fixed) → PT-PT validation page (artifact) with prints + what to check + where → his OK → only then the Unity brief. Every report: each M's status, the next 3 blocks, "validado por ti?" per block; round content in plain words, never bare codes.
+- **Engine and skin**: every Unity block = engine (data, kit rules, services, Editor rows, tests) + skin (views). Engine starts once data + rows are decided (my technical check); skin waits for his Base validation in the Lab.
   - Technical blocks (AR, services, network, export, voice, surveys, tests): no page for him, but before launch a short chat orientation (what, how, existing reused, what is new; simple, no duplication) and the same at return. "Ahead" = 2 engines ready + 2 skins validated by him, counted apart.
   - ≤ 2 validation pages open for him at once, in Unity-queue order; every decision has a default.
   - Lab fidelity table: `lab-round` §1.
@@ -76,7 +76,7 @@ Architect only. Tech lead + the developer's only contact. A worker subagent code
 
 ## 6. Brief and launch
 - **The brief:** one file `scratchpad/<round>_go.md` (template below); the launch prompt names it. Standing rules never go there; a round's own instructions go only there (its decisions → the domain's decisions file).
-- **Round start, in order (every round, Lab and Unity):** base inventory → decisions ticked by ID (the brief names the `design_review/decisions/<domain>.md` files) → existing behaviour + duplicates → plan gate → the developer validates the decision page (and, for Unity, the plan) → go → build (the developer, 08 Dec). Worker side: `__AI_worker.md` §0.5.
+- **Round start, in order (every round, Lab and Unity):** base inventory → decisions ticked by ID (the brief names the `design_review/decisions/<domain>.md` files) → existing behaviour + duplicates → plan gate → the developer validates the decision page (and, for Unity, the plan) → go → build. Worker side: `__AI_worker.md` §0.5.
 - **Check the code before proposing:** before I propose a mechanism (to the developer or in a brief), I grep what the code already does for that behaviour; I write it as a hypothesis for the worker to verify. At the plan gate, I reject any step that has no "existing: …" or "none found: …" line (`__AI_worker.md` §3.2).
 - **Plan gate (default, every round but fixes):** the worker itself is the brief's critic. It does STEP 1, hands back the plan + the five answers (`__AI_worker.md` §3.5) and waits. Fix the brief's gaps, answer by SendMessage (its context and cache stay), it builds. Answer within the turn; never leave a worker waiting.
 - **Separate critic too** only for foundations and shared ground (F-rounds, a new pattern others copy): one fresh read-only subagent, before launch, same five questions. Its value = a third view; the worker's plan gate still runs.
@@ -94,7 +94,7 @@ Read: `ctx.py <Domain> [--focus]` | Lab README + `PROTOTYPE_STRUCTURE.md`; <deci
 Editor nodes: <ids | none>.
 Build: <numbered: WHAT + acceptance; HOW if decided; LOOK; TESTS>.
 TEST PLAN: baseline <none | why>; tier <Feature | CORE (item) | FULL>; gates <...>; (Lab) the console scenes to add or press.
-Stop when: <condition>. Docs: <guides to update>.
+Stop when: <condition>. Docs: <decisions files, index, structure docs to update>.
 Out: <scope>. Paid calls: <none | named>. Git: none.
 WORKER MODEL: <model> + <effort>, because <...>. SUBAGENTS: <ceiling Opus+medium; Unity single owner | none | task>.
 Report extras: <numbers>. System notes: <yes every 4-5 rounds | no>.
@@ -131,4 +131,4 @@ Report extras: <numbers>. System notes: <yes every 4-5 rounds | no>.
 - **Lab artifact + publishing:** skill `lab-publish`.
 
 ## 9. Closing a domain
-- Status table all done → `domain-review` (AUDIT → fix rounds → CLOSE + hand-off). Next domain: new chat + `__Architect_Handoff.md`.
+- Only when the developer says the domain is done: optional `domain-review` AUDIT/FIX (domains with Unity code) → close-out (`00` §6: plan doc v1, decisions file + working docs deleted). Next domain: new chat from the Refresh.
