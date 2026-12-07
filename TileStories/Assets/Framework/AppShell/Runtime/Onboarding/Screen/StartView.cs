@@ -38,8 +38,7 @@ namespace TileStories.AppShell
             Add(Backdrop = new EntryBackdrop(EntryBackdrop.Start, picture));
 
             var band = _band = El(this, "__in");
-            band.Add(new EntryHill("back"));
-            band.Add(new EntryHill("front"));
+            band.Add(new TsHills());
             var ramp = El(band, "__ramp");
             for (int i = 0; i < RampUnits; i++) El(ramp, "__unit").AddToClassList(Block + "__unit--" + i);
             El(ramp, "__half");

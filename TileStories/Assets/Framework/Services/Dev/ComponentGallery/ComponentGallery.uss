@@ -70,3 +70,7 @@
 .cg-fx-picture { position: absolute; left: 0; right: 0; top: -50%; bottom: -50%; -unity-background-scale-mode: scale-and-crop; background-color: var(--ts-ink-3); }
 .cg-navbar { margin-bottom: var(--ts-space-4); }
 .cg-field { margin-bottom: var(--ts-space-3); }
+.cg-col-gap { align-items: flex-start; }
+.cg-col-gap > * { margin-bottom: var(--ts-space-2); }
+.cg-material { padding: var(--ts-space-2) var(--ts-space-4); }
+.cg-col-gap > .cg-shot { align-self: stretch; }

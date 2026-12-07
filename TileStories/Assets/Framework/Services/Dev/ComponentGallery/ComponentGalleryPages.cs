@@ -139,6 +139,18 @@ namespace TileStories.DevTools
                 new TsListRow("Sound", "", "sound") { Trailing = on },
                 new TsListRow("Language", "English", "chat") { Trailing = new TsIcon("chev") }));
 
+            scroll.Add(Section("List states",
+                new TsList { DividerStyle = "full", name = "cg-list" },
+                new TsList { DividerStyle = "none" }));
+            var states = scroll.Q("cg-list");
+            states.Add(new TsListRow("Rest", "Plain", "chat") { Trailing = new TsIcon("chev") });
+            states.Add(new TsListRow("Pressed", "The shade", "chat") { ShowPressed = true });
+            states.Add(new TsListRow("Focus", "The ring", "chat") { ShowFocus = true });
+            states.Add(new TsListRow("Chosen", "The visitor's pick", "chat") { Chosen = true });
+            var bare = scroll.Query<TsList>().Last();
+            bare.Add(new TsListRow("No dividers", "", "sound") { Trailing = new TsSwitch(true) });
+            bare.Add(new TsListRow("Between rows", "", "sound") { Trailing = new TsSwitch(false) });
+
             var solid = new TsPanel("solid");
             solid.Add(new TsText("Before you start", "eyebrow"));
             solid.Add(new TsText("A solid panel", "heading"));
@@ -352,6 +364,8 @@ namespace TileStories.DevTools
                 new TsText("On a medium: its tag and its one control", "caption"),
                 new TsMediaFrame(backdrop) { Tag = "Video \u00b7 0:55", Control = "play" },
                 new TsMediaFrame(backdrop) { Tag = "360\u00b0", Control = "expand" },
+                new TsText("Reconstruction label: full, with the AI mark, icon, compact; the kind label and an inert one", "caption"), Reconstructions(backdrop),
+                new TsText("Materials worn: glass, balloon, solid lip, solid lip small, frame", "caption"), Materials(backdrop),
                 new TsText("Content motifs (TsMaskedImage): soft, arch, scallop, cartouche", "caption"), motifs,
                 new TsText("The look's own motif, with the hero scrim", "caption"), look));
             return page;
@@ -368,11 +382,55 @@ namespace TileStories.DevTools
                 new TsText("Pill, the accent, glass over the picture", "caption"), overPic,
                 new TsText("Underline, full width, words on the chosen, plain", "caption"),
                 NavBar(new TsNavBar.Look { Shape = TsNavBar.FullWidth, Indicator = TsNavBar.IndicatorUnderline, Labels = NavBarLookRule.LabelsSelectedOnly, ChosenFilled = false }, 2, null),
+                new TsText("Pointer", "title"),
+                new TsText("Chip by kind (Playful tints it), the target, pressed", "caption"), Pointers(backdrop),
                 new TsText("Sub-row", "title"),
                 new TsText("Media open: its second row", "caption"), SubRow(2, ""),
                 new TsText("Closed", "caption"), SubRow(-1, ""),
                 new TsText("Lines: long only", "caption"), SubRow(2, "long")));
             return page;
+        }
+
+        private static VisualElement Pointers(Texture2D backdrop)
+        {
+            var shot = Picture(backdrop);
+            shot.style.height = StyleKeyword.Auto;
+            var col = El("cg-col-gap");
+            string[] names = { "Praça do Comércio", "Saved: Alfama", "Azu's tour", "A photo", "Quiz" };
+            for (int k = 0; k < names.Length; k++) col.Add(Row(new TsPointer(names[k], k + "00 m") { Kind = k, Angle = 40 * k }));
+            col.Add(Row(new TsPointer("Next stop", "40 m") { Kind = 0, Target = true }, new TsPointer("Pressed", "") { Kind = 2, ShowPressed = true }));
+            col.Add(Row(new TsPointer("To the right", "2 min") { Kind = 1, Right = true }, new TsPointer { Look = "dot", Kind = 3 }, new TsPointer { Look = "arrow", Kind = 4, Angle = 90 }));
+            shot.Add(col);
+            return shot;
+        }
+
+        private static VisualElement Reconstructions(Texture2D backdrop)
+        {
+            var col = El("cg-col-gap");
+            foreach (var (words, ai, form) in new[] { ("Reconstruction", "", "full"), ("Reconstruction", "AI", "full"), ("Reconstruction", "", "icon"), ("Reconstruction", "", "compact") })
+            {
+                var shot = Picture(backdrop);
+                shot.Add(new TsRecon(words, ai) { Form = form });
+                col.Add(shot);
+            }
+            col.Add(Row(new TsRecon("Imagined") { Imagined = true }, new TsRecon("Reconstruction") { Inert = true, style = { position = Position.Relative, left = StyleKeyword.Auto, bottom = StyleKeyword.Auto } }));
+            return col;
+        }
+
+        private static VisualElement Materials(Texture2D backdrop)
+        {
+            var shot = Picture(backdrop);
+            shot.style.height = StyleKeyword.Auto;
+            var col = El("cg-col-gap");
+            foreach (string kind in TsMaterial.Kinds)
+            {
+                var piece = El("cg-material");
+                TsMaterial.Wear(piece, kind);
+                piece.Add(new TsText(kind, "label"));
+                col.Add(piece);
+            }
+            shot.Add(col);
+            return shot;
         }
 
         private static readonly (string words, string icon, string family)[] NavItems =

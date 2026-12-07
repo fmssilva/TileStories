@@ -36,7 +36,7 @@ namespace TileStories.Editor.Tests
         {
             var spec = new HandSpec
             {
-                Shape = Str(s, "shape") switch { "pill" => HandShapeKind.Pill, "circle" => HandShapeKind.Circle, _ => HandShapeKind.Box },
+                Shape = Str(s, "shape") switch { "pill" => HandShapeKind.Pill, "circle" => HandShapeKind.Circle, "hill" => HandShapeKind.Hill, _ => HandShapeKind.Box },
                 W = Num(s, "w"), H = Num(s, "h"), R = Num(s, "r"), Seed = (int)Num(s, "seed"), Lw = Num(s, "lw"), Lo = Num(s, "lo"), Hi = Num(s, "hi"),
                 Breaks = Num(s, "breaks"), Amp = Num(s, "amp"), Lip = Num(s, "lip"), LipDx = Num(s, "lipDx"), RingGap = Num(s, "ringGap"),
                 Face = Col(Str(s, "face")), Ink = Col(Str(s, "ink")), LipCol = Col(Str(s, "lipCol")), Shine = Col(Str(s, "shine")), Ring = Col(Str(s, "ring")),
@@ -48,7 +48,7 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void TheLine_IsTheLabs_PointForPoint_ForAPillABoxWithATailAndARingedCircle()
+        public void TheLine_IsTheLabs_PointForPoint_ForAPillABoxWithATailARingedCircleAndAHill()
         {
             foreach (var sample in Samples())
             {

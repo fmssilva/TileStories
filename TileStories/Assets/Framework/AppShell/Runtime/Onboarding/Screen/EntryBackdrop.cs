@@ -30,8 +30,7 @@ namespace TileStories.AppShell
             pickingMode = PickingMode.Ignore;
             _pic = Part("__pic");
             if (picture != null) _pic.style.backgroundImage = picture;
-            Add(new EntryHill("back"));
-            Add(new EntryHill("front"));
+            if (kind == Figure) Add(new TsHills());
             Part("__veil");
             _pic.RegisterCallback<TransitionEndEvent>(_ => Flip());
             // - the first leg starts once the picture is laid out with its own style: a class set before its first style pass is

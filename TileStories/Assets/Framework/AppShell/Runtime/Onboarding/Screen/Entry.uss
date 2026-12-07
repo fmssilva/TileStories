@@ -1,5 +1,5 @@
 /* The entry's pages: the backdrop, Playful's hills and Start.
-   EntryBackdrop, EntryHill and StartView's sheet (AppShell/Runtime/Onboarding/Screen), as the Lab's screen/start.css. Keyed on the root's classes (ts-style-*, ts-voice-*, ts-fmt-*). Tokens only: a
+   EntryBackdrop, TsHills (Services) and StartView's sheet (AppShell/Runtime/Onboarding/Screen), as the Lab's screen/start.css. Keyed on the root's classes (ts-style-*, ts-voice-*, ts-fmt-*). Tokens only: a
    multiple of a token is built from token-sized parts (USS has no calc()); the entry's type sizes are the generated sheet's
    --ts-entry-* (per format and text step). */
 
@@ -12,17 +12,6 @@
 }
 .entry-bg__pic--far { scale: 1.08 1.08; }
 .entry-bg__veil { position: absolute; left: 0; top: 0; right: 0; bottom: 0; display: none; }
-.entry-bg .entry-hill { display: none; }
-
-/* ----- a hill: an ellipse's top (EntryHill draws it from these) ----- */
-.entry-hill {
-    position: absolute; display: none;
-    --entry-hill-line: var(--ts-outline);
-    --entry-hill-rise-units: 2;
-}
-.entry-hill--back { --entry-hill-fill: var(--ts-accent); }
-.entry-hill--front { --entry-hill-fill: var(--ts-sheet-open); }
-.ts-fmt-land .entry-hill { --entry-hill-rise-units: 1.4; }
 
 /* ----- Start ----- */
 .st { position: absolute; left: 0; top: 0; right: 0; bottom: 0; overflow: hidden; background-color: var(--ts-bg); }
@@ -85,10 +74,10 @@
 .ts-style-balloons .st__unit--1, .ts-style-balloons .st__unit--2, .ts-style-balloons .st__half { display: none; }
 .ts-style-balloons .st__more { display: flex; height: var(--ts-space-6); margin-bottom: var(--ts-space-3); }
 .ts-style-balloons.ts-fmt-land .st__more { height: var(--ts-space-5); margin-bottom: 0; }
-.ts-style-balloons .st__in > .entry-hill { display: flex; left: -18%; right: -18%; }
-.ts-style-balloons .st__in > .entry-hill--back { top: 0; bottom: 0; rotate: -3deg; translate: -4% 0; }
-.ts-style-balloons .st__in > .entry-hill--front { top: var(--ts-space-5); bottom: 0; }
-.ts-style-balloons.ts-fmt-land .st__in > .entry-hill { left: -8%; right: -8%; }
+.ts-style-balloons .st__in > .ts-hills > .ts-hill { left: -18%; right: -18%; }
+.ts-style-balloons .st__in > .ts-hills > .ts-hill--back { top: 0; bottom: 0; rotate: -3deg; translate: -4% 0; }
+.ts-style-balloons .st__in > .ts-hills > .ts-hill--front { top: var(--ts-space-5); bottom: 0; }
+.ts-style-balloons.ts-fmt-land .st__in > .ts-hills > .ts-hill { left: -8%; right: -8%; }
 .ts-style-balloons .st .st__title { rotate: -1.2deg; }
 
 /* ----- the first pages' backdrop: a figure page keeps a clear band (44 %, 30 % on a landscape phone), a words page the picture faint
@@ -113,14 +102,14 @@
 .ts-style-balloons.ts-fmt-phone-l .entry-bg--figure > .entry-bg__pic { height: 42%; }
 /* a landscape tablet: the band high (the Lab's hello.jpg), so Azu's question and ways sit on the ground beside him, clear of it */
 .ts-style-balloons.ts-fmt-tablet-l .entry-bg--figure > .entry-bg__pic { height: 44%; }
-.ts-style-balloons .entry-bg--figure > .entry-hill { display: flex; left: -18%; right: -18%; top: 38%; bottom: 0; }
-.ts-style-balloons .entry-bg--figure > .entry-hill--back { top: 36%; rotate: -3deg; translate: -3% 0; }
-.ts-style-balloons.ts-fmt-tablet-p .entry-bg--figure > .entry-hill { top: 40%; }
-.ts-style-balloons.ts-fmt-tablet-p .entry-bg--figure > .entry-hill--back { top: 38.5%; }
-.ts-style-balloons.ts-fmt-phone-l .entry-bg--figure > .entry-hill { top: 18%; left: -8%; right: -8%; }
-.ts-style-balloons.ts-fmt-tablet-l .entry-bg--figure > .entry-hill { top: 27%; left: -8%; right: -8%; }
-.ts-style-balloons.ts-fmt-tablet-l .entry-bg--figure > .entry-hill--back { top: 24%; }
-.ts-style-balloons.ts-fmt-phone-l .entry-bg--figure > .entry-hill--back { top: 14%; }
+.ts-style-balloons .entry-bg--figure > .ts-hills > .ts-hill { left: -18%; right: -18%; top: 38%; bottom: 0; }
+.ts-style-balloons .entry-bg--figure > .ts-hills > .ts-hill--back { top: 36%; rotate: -3deg; translate: -3% 0; }
+.ts-style-balloons.ts-fmt-tablet-p .entry-bg--figure > .ts-hills > .ts-hill { top: 40%; }
+.ts-style-balloons.ts-fmt-tablet-p .entry-bg--figure > .ts-hills > .ts-hill--back { top: 38.5%; }
+.ts-style-balloons.ts-fmt-phone-l .entry-bg--figure > .ts-hills > .ts-hill { top: 18%; left: -8%; right: -8%; }
+.ts-style-balloons.ts-fmt-tablet-l .entry-bg--figure > .ts-hills > .ts-hill { top: 27%; left: -8%; right: -8%; }
+.ts-style-balloons.ts-fmt-tablet-l .entry-bg--figure > .ts-hills > .ts-hill--back { top: 24%; }
+.ts-style-balloons.ts-fmt-phone-l .entry-bg--figure > .ts-hills > .ts-hill--back { top: 14%; }
 
 /* ----- the first pages' frame (EntryPageView): the top strip, the middle, the foot; the page's ground takes every tap ----- */
 .entry-page { position: absolute; left: 0; top: 0; right: 0; bottom: 0; overflow: hidden; background-color: var(--ts-sheet-open); }

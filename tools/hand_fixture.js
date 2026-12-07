@@ -13,6 +13,7 @@ const specs = [
   Object.assign({}, base, { shape: 'pill', w: 120, h: 44, r: 0, seed: 3, amp: 1.5, lip: 2, lipDx: 2, face: '#f5b82e', lipCol: '#5a3d00', shine: 'rgba(255,255,255,0.6)', volume: true }),
   Object.assign({}, base, { shape: 'circle', w: 44, h: 44, r: 0, seed: 1, amp: 1.2, face: '#fff8e7', ring: '#ff8800' }),
   Object.assign({}, base, { shape: 'box', w: 240, h: 90, r: 18, seed: 5, amp: 1.5, face: '#1a1f3a', ink: '#1a1f3a', inkAlt: ['#f5efe0'], tail: { side: 'b', pos: 60, depth: 12, half: 9.6, inside: false } }),
+  Object.assign({}, base, { shape: 'hill', w: 360, h: 280, r: 0, seed: 4, amp: 1.5, face: '#fdf6e8', lw: 2.4 }),
 ];
 const r3 = v => Math.round(v * 1000) / 1000;
 const out = specs.map(s => {

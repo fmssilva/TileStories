@@ -58,6 +58,14 @@ namespace TileStories.Tests
             public TsChoice Choice;
             public SubRowView SubRow;
             public TsMark Mark;
+            public TsPointer Pointer;
+            public TsRecon Recon;
+            public TsListRow Row;
+            public TsList List;
+            public TsHills Hills;
+            public VisualElement HillBox;
+            public readonly Dictionary<string, VisualElement> Mats = new();
+            public int Taps;
             public override string ToString() => Style + " " + Mode;
         }
 
@@ -173,7 +181,33 @@ namespace TileStories.Tests
             l.SubRow.AddSub("Gallery");
             l.SubRow.Open = 1;
             l.Mark = new TsMark("The marked line", "title");
-            foreach (var e in new VisualElement[] { l.SubRow, l.Seg, l.SegList, l.Slider, l.Bar, l.Ring, l.Segments, l.Over, l.Fits, l.BubbleDown, l.StampS, l.StampL, l.StampSlot,
+            l.Pointer = new TsPointer("Pra\u00e7a", "120 m", () => l.Taps++) { Kind = 0 };
+            l.Recon = new TsRecon("Reconstruction", "AI", () => l.Taps++);
+            l.Recon.style.position = Position.Relative;
+            l.List = new TsList();
+            l.Row = new TsListRow("Language", "English", "chat");
+            l.Row.Tapped += () => l.Taps++;
+            l.List.Add(l.Row);
+            l.HillBox = new VisualElement();
+            l.HillBox.style.height = 200;
+            l.Hills = new TsHills();
+            foreach (var hill in new[] { l.Hills.Back, l.Hills.Front })
+            {
+                hill.style.left = 0f;
+                hill.style.right = 0f;
+                hill.style.bottom = 0f;
+            }
+            l.Hills.Back.style.top = 20f;
+            l.Hills.Front.style.top = 60f;
+            l.HillBox.Add(l.Hills);
+            foreach (string kind in TsMaterial.Kinds)
+            {
+                var piece = new VisualElement { name = "mat-" + kind };
+                piece.style.height = 60f;
+                TsMaterial.Wear(piece, kind);
+                l.Mats[kind] = piece;
+            }
+            foreach (var e in new VisualElement[] { l.Pointer, l.Recon, l.List, l.HillBox, l.Mats["glass"], l.Mats["balloon"], l.Mats["solid-lip"], l.Mats["solid-lip-s"], l.Mats["frame"], l.SubRow, l.Seg, l.SegList, l.Slider, l.Bar, l.Ring, l.Segments, l.Over, l.Fits, l.BubbleDown, l.StampS, l.StampL, l.StampSlot,
                          sheetBox, dialogBox, l.Compact, l.Correct, l.Media, l.MediaArch, l.LookMasked, l.Chrome, l.Content, l.System, l.Toast, l.Solid, l.Glass, l.Ink, l.Tile, l.SwitchOn, l.SwitchOff, l.Choice, l.Mark })
             {
                 // - the page is taller than the panel: nothing shrinks to fit it (a part's own height is what is measured)
@@ -212,6 +246,12 @@ namespace TileStories.Tests
 
         private string _measured = "";
 
+        private static string Frame(VisualElement part)
+        {
+            var f = part.Children().OfType<TsRoughFrame>().FirstOrDefault();
+            return f == null ? " (no frame child)" : $" (frame {f.layout.width:0}x{f.layout.height:0}, {f.resolvedStyle.display}, part {part.layout.width:0}x{part.layout.height:0})";
+        }
+
         private static HandSpec Hand(VisualElement part) => part.Children().OfType<TsRoughFrame>().FirstOrDefault()?.Spec;
 
         private static VisualElement Part(VisualElement view, string cls) => view.Q(className: cls) ?? throw new AssertionException($"{view.name}: a {cls} part");
@@ -241,6 +281,16 @@ namespace TileStories.Tests
             ("sub-row tab", l.SubRow.Tab, HandShapeKind.Pill, "--ts-accent"),
             ("sub-row rule", l.SubRow.Rule, HandShapeKind.Pill, "--ts-ink"),
             ("brush mark", l.Mark, HandShapeKind.Brush, "--ts-role-guide"),
+            ("pointer", l.Pointer, HandShapeKind.Pill, "--ts-role-story"),
+            ("reconstruction label", l.Recon, HandShapeKind.Pill, "--ts-glass-over"),
+            ("list", l.List, HandShapeKind.Box, "--ts-panel"),
+            ("hill behind", l.Hills.Back, HandShapeKind.Hill, "--ts-accent"),
+            ("hill in front", l.Hills.Front, HandShapeKind.Hill, "--ts-sheet-open"),
+            ("glass material", l.Mats["glass"], HandShapeKind.Box, "--ts-app-glass"),
+            ("balloon material", l.Mats["balloon"], HandShapeKind.Box, "--ts-mat-balloon"),
+            ("solid lip material", l.Mats["solid-lip"], HandShapeKind.Box, "--ts-surface"),
+            ("solid lip small material", l.Mats["solid-lip-s"], HandShapeKind.Box, "--ts-surface"),
+            ("frame material", l.Mats["frame"], HandShapeKind.Box, "--ts-panel"),
         };
 
         [Test]
@@ -252,7 +302,7 @@ namespace TileStories.Tests
                 {
                     var spec = Hand(owner);
                     if (l.Style == "premium") { Assert.IsNull(spec, $"{l}: the {what} draws no hand frame in Premium"); continue; }
-                    Assert.IsNotNull(spec, $"{l}: the {what} wears the hand generator");
+                    Assert.IsNotNull(spec, $"{l}: the {what} wears the hand generator" + Frame(owner));
                     Assert.AreEqual(shape, spec.Shape, $"{l}: the {what}'s shape");
                     Assert.Greater(spec.W, 0d, $"{l}: the {what}'s frame has its part's width");
                     AssertColour(face == "" ? new Color(0, 0, 0, 0) : Token(l, face), spec.Face, $"{l}: the {what}'s face ({(face == "" ? "clear" : face)})");
@@ -300,6 +350,78 @@ namespace TileStories.Tests
                     SubRowView.ResetStaticState();
                     row.Lines = "";
                 }
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator PointerReconAndListRow_ARealTapEach_Fires_AndTheInertLabelDoesNot()
+        {
+            foreach (var l in _looks)
+            {
+                foreach (var other in _looks) other.Root.style.display = other == l ? DisplayStyle.Flex : DisplayStyle.None;
+                yield return null;
+                yield return null;
+                foreach (var (what, part) in new (string, VisualElement)[] { ("pointer", l.Pointer), ("reconstruction label", l.Recon), ("list row", l.Row) })
+                {
+                    int before = l.Taps;
+                    yield return CardTestInput.Tap(part.panel, part.worldBound.center);
+                    yield return null;
+                    Assert.AreEqual(before + 1, l.Taps, $"{l}: a tap on the {what} fires it once");
+                }
+                l.Recon.Inert = true;
+                int was = l.Taps;
+                yield return CardTestInput.Tap(l.Recon.panel, l.Recon.worldBound.center);
+                yield return null;
+                Assert.AreEqual(was, l.Taps, $"{l}: an inert label takes no tap");
+                l.Recon.Inert = false;
+            }
+        }
+
+        [Test]
+        public void TheSwitchKnob_SitsAtTheEnds_OffAtTheStartOnAtTheEnd_InBothStyles()
+        {
+            foreach (var l in _looks)
+            {
+                var off = Part(l.SwitchOff, "unity-toggle__input"); var offKnob = Part(l.SwitchOff, "ts-switch__knob");
+                var on = Part(l.SwitchOn, "unity-toggle__input"); var onKnob = Part(l.SwitchOn, "ts-switch__knob");
+                Assert.Less(offKnob.worldBound.center.x, off.worldBound.center.x, $"{l}: the knob of an off switch is in its start half");
+                Assert.Greater(onKnob.worldBound.center.x, on.worldBound.center.x, $"{l}: the knob of an on switch is in its end half");
+                Assert.AreEqual(off.worldBound.center.y, offKnob.worldBound.center.y, LayoutTolerancePx, $"{l}: the knob is centred across the track");
+            }
+        }
+
+        [Test]
+        public void Pointer_RestsTiltedInPlayfulOnly_AndTheHillsShowInPlayfulOnly()
+        {
+            foreach (var l in _looks)
+            {
+                float tilt = l.Pointer.style.rotate.value.angle.value;
+                Assert.IsTrue(ThemeController.TryResolverFor(l.Pointer, out var theme), $"{l}: a resolver");
+                theme.TryNumber(TsPointer.TiltToken, out float token);
+                Assert.AreEqual(token * -0.7f, tilt, 0.001f, $"{l}: the first pointer rests at the look's tilt, the odd way");
+                if (l.Style == "premium") Assert.AreEqual(0f, tilt, $"{l}: Premium keeps it straight");
+                Assert.AreEqual(l.Style == "playful" ? DisplayStyle.Flex : DisplayStyle.None, l.Hills.resolvedStyle.display, $"{l}: --ts-hills shows the hills in Playful only");
+            }
+        }
+
+        [Test]
+        public void ListRowStates_ChosenAndPressedMarkTheRow_AndAMaterialIsWornAndTakenOff()
+        {
+            foreach (var l in _looks)
+            {
+                l.Row.Chosen = true;
+                l.Row.ShowPressed = true;
+                Assert.IsTrue(l.Row.ClassListContains("ts-row--chosen") && l.Row.ClassListContains(TsParts.PressedClass), $"{l}: the row carries its states");
+                l.Row.Chosen = false;
+                l.Row.ShowPressed = false;
+                var piece = l.Mats["glass"];
+                Assert.AreEqual("glass", TsMaterial.Worn(piece), $"{l}: the piece wears glass");
+                TsMaterial.Wear(piece, "balloon");
+                Assert.AreEqual("balloon", TsMaterial.Worn(piece), $"{l}: one material at a time");
+                Assert.AreEqual(1, piece.Query<TsRoughFrame>().ToList().Count, $"{l}: one frame child however often it changes");
+                TsMaterial.Wear(piece, null);
+                Assert.AreEqual("", TsMaterial.Worn(piece), $"{l}: null takes it off");
+                TsMaterial.Wear(piece, "glass");
             }
         }
 

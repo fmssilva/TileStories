@@ -210,3 +210,54 @@
 .ts-progress__count { flex-shrink: 0; margin-left: var(--ts-space-3); font-size: var(--ts-size-caption); -unity-font-style: bold; color: var(--ts-ink-2); padding: 0; }
 .ts-progress__count--none { display: none; }
 .ts-motion-reduced .ts-progress__fill { transition-duration: 0s; }
+
+/* ----- Reconstruction label: the dark glass tag on a picture, full, icon alone or compact; Playful its hand pill ----- */
+.ts-recon {
+    position: absolute;
+    left: var(--ts-space-2);
+    bottom: var(--ts-space-2);
+    flex-direction: row;
+    align-items: center;
+    margin: 0;
+    padding: var(--ts-space-1) var(--ts-space-2);
+    border-width: var(--ts-line-width);
+    border-color: var(--ts-glass-over-edge);
+    border-top-left-radius: var(--ts-radius-s);
+    border-top-right-radius: var(--ts-radius-s);
+    border-bottom-left-radius: var(--ts-radius-s);
+    border-bottom-right-radius: var(--ts-radius-s);
+    background-color: var(--ts-glass-over);
+}
+.ts-recon > .ts-icon { width: var(--ts-space-3); height: var(--ts-space-3); color: var(--ts-glass-over-ink); }
+.ts-recon__w { font-size: var(--ts-size-eyebrow); -unity-font-style: bold; color: var(--ts-glass-over-ink); padding: 0; margin: 0 0 0 var(--ts-space-1); white-space: nowrap; }
+.ts-recon__ai {
+    font-size: var(--ts-size-eyebrow);
+    -unity-font-style: bold;
+    color: var(--ts-scrim);
+    padding: 0 var(--ts-space-1);
+    margin: 0 0 0 var(--ts-space-1);
+    border-top-left-radius: var(--ts-radius-s);
+    border-top-right-radius: var(--ts-radius-s);
+    border-bottom-left-radius: var(--ts-radius-s);
+    border-bottom-right-radius: var(--ts-radius-s);
+    background-color: var(--ts-on-scrim);
+}
+.ts-recon__ai--none { display: none; }
+.ts-recon--icon > .ts-recon__w, .ts-recon--compact > .ts-recon__w, .ts-recon--icon > .ts-recon__ai, .ts-recon--compact > .ts-recon__ai { display: none; }
+.ts-recon--compact { left: var(--ts-space-1); bottom: var(--ts-space-1); padding: var(--ts-space-1); }
+.ts-recon--kind-imagined { position: relative; left: auto; bottom: auto; background-color: var(--ts-accent); }
+.ts-recon--kind-imagined > .ts-recon__w, .ts-recon--kind-imagined > .ts-icon { color: var(--ts-on-accent); }
+.ts-recon:active, .ts-recon.ts--pressed { scale: 0.97 0.97; }
+.ts-recon--inert:active { scale: 1 1; }
+.ts-style-balloons .ts-recon { border-color: var(--ts-clear); background-color: var(--ts-clear); }
+.ts-style-balloons .ts-recon > .ts-frame {
+    display: flex;
+    --hand: "pill";
+    --hand-face: var(--ts-glass-over);
+    --hand-lip: "--ts-outline-width";
+    --hand-lip-x: "--ts-outline-width";
+    --hand-lip-col: var(--ts-shadow-hard);
+    --hand-lw: 0.75;
+    --hand-shine: "none";
+}
+.ts-style-balloons .ts-recon--kind-imagined > .ts-frame { --hand-face: var(--ts-accent); }

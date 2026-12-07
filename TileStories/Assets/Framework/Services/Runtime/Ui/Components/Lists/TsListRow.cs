@@ -1,3 +1,4 @@
+using System;
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
@@ -5,6 +6,7 @@ namespace TileStories.Services
     // A list row: a leading icon, words, a line and a trailing part.
     // A list row (the Lab's components/lists.js "row"): a leading icon, its words and a line under them, and a trailing part the host
     // gives (a switch, a value, a chevron); 56 pt (72 with a line), a divider under it. Settings and You are lists of these.
+    // States: pressed (a press, or ShowPressed), focus, chosen (the visitor's pick: the family's wash and its edge); Playful wears them as a hand box.
     [UxmlElement]
     public partial class TsListRow : VisualElement
     {
@@ -21,6 +23,9 @@ namespace TileStories.Services
         public TsListRow(string words, string line = "", string icon = "")
         {
             AddToClassList(Block);
+            focusable = true;
+            TsParts.AddFrameAndRing(this);
+            this.AddManipulator(new Clickable(() => Tapped?.Invoke()));
             _text.AddToClassList(Block + "__text");
             _words.AddToClassList(Block + "__words");
             _text.Add(_words);
@@ -29,6 +34,12 @@ namespace TileStories.Services
             Line = line;
             Icon = icon;
         }
+
+        public event Action Tapped;
+
+        [UxmlAttribute] public bool Chosen { get => ClassListContains(Block + "--chosen"); set => EnableInClassList(Block + "--chosen", value); }
+        [UxmlAttribute] public bool ShowPressed { get => ClassListContains(TsParts.PressedClass); set => EnableInClassList(TsParts.PressedClass, value); }
+        [UxmlAttribute] public bool ShowFocus { get => ClassListContains(TsParts.FocusClass); set => EnableInClassList(TsParts.FocusClass, value); }
 
         [UxmlAttribute] public string Words { get => _words.text; set => _words.text = value ?? ""; }
 

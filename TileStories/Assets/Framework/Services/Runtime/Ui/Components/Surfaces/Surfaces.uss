@@ -134,3 +134,15 @@
     --hand-lip-col: var(--ts-shadow-hard);
     --hand-volume: "on";
 }
+
+/* ----- Hills: two hand "hill" frames, the accent behind and the ground in front (TsHills; --ts-hills shows them: Playful only) ----- */
+.ts-hills { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.ts-hill { position: absolute; }
+.ts-hill > .ts-frame {
+    display: flex;
+    --hand: "hill";
+    --hand-face: var(--ts-sheet-open);
+    --hand-lip: "0";
+    --hand-shine: "none";
+}
+.ts-hill--back > .ts-frame { --hand-face: var(--ts-accent); }

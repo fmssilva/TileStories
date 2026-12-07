@@ -122,3 +122,33 @@
 .ts-style-balloons .ts-stamp__seal > .ts-frame { display: flex; --hand: "circle"; --hand-face: var(--ts-accent); --hand-lip: "0"; --hand-lw: 0.7; }
 .ts-style-balloons .ts-stamp--got { --ts-stamp-tilt: var(--ts-tilt-badge); border-top-left-radius: var(--ts-radius-s); border-top-right-radius: var(--ts-radius-s); border-bottom-left-radius: var(--ts-radius-s); border-bottom-right-radius: var(--ts-radius-s); }
 .ts-style-glass .ts-stamp--got { border-width: var(--ts-chosen-border); }
+
+/* ----- List states: pressed (the shade), focus (the ring), chosen (the family's wash and its edge); the list's dividers; Playful a hand box ----- */
+.ts-row:active, .ts-row.ts--pressed { background-color: var(--ts-press-shade); }
+.ts-row--chosen { background-color: var(--ts-surface-2); border-left-width: var(--ts-chosen-border); border-left-color: var(--ts-accent); }
+.ts-list { flex-direction: column; }
+.ts-list > .ts-row--last { border-bottom-width: 0; }
+.ts-list--dividers-none > .ts-row { border-bottom-width: 0; }
+.ts-style-balloons .ts-list { border-width: var(--ts-outline-width); border-color: var(--ts-clear); padding: 0 var(--ts-space-3); }
+.ts-style-balloons .ts-list > .ts-frame {
+    display: flex;
+    --hand: "box";
+    --hand-r: "--ts-radius-xl";
+    --hand-face: var(--ts-panel);
+    --hand-lip: "--ts-lip-m";
+    --hand-lip-col: var(--ts-shadow-hard);
+    --hand-stitch: "on";
+}
+.ts-style-balloons .ts-row > .ts-ring { display: none; }
+.ts-style-balloons .ts-row:active, .ts-style-balloons .ts-row.ts--pressed, .ts-style-balloons .ts-row--chosen { background-color: var(--ts-clear); border-left-width: 0; }
+.ts-style-balloons .ts-row:focus, .ts-style-balloons .ts-row.ts--focus { background-color: var(--ts-clear); }
+.ts-style-balloons .ts-row:active > .ts-frame, .ts-style-balloons .ts-row.ts--pressed > .ts-frame,
+.ts-style-balloons .ts-row:focus > .ts-frame, .ts-style-balloons .ts-row.ts--focus > .ts-frame, .ts-style-balloons .ts-row--chosen > .ts-frame {
+    display: flex;
+    --hand: "box";
+    --hand-r: "--ts-radius-m";
+    --hand-face: var(--ts-surface-2);
+    --hand-lip: "0";
+    --hand-shine: "none";
+}
+.ts-style-balloons .ts-row:focus > .ts-frame, .ts-style-balloons .ts-row.ts--focus > .ts-frame { --hand-ring: var(--ts-accent-ring); }

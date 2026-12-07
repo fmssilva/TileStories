@@ -96,3 +96,72 @@
     --hand-lip-x: "--ts-outline-width";
     --hand-lip-col: var(--ts-shadow-hard);
 }
+
+/* ----- Pointer: a place's tag at the edge (chip, dot or arrow); Playful a hand pill on the kind's role tint, resting tilted ----- */
+.ts-pointer {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+    min-height: var(--ts-touch-target);
+    min-width: var(--ts-touch-target);
+    margin: 0;
+    padding: 0 var(--ts-space-2);
+    border-width: var(--ts-line-width);
+    border-color: var(--ts-app-glass-edge);
+    border-top-left-radius: var(--ts-pill-radius);
+    border-top-right-radius: var(--ts-pill-radius);
+    border-bottom-left-radius: var(--ts-pill-radius);
+    border-bottom-right-radius: var(--ts-pill-radius);
+    background-color: var(--ts-app-glass);
+    transition-property: scale, translate;
+    transition-duration: var(--ts-duration-fast);
+}
+.ts-pointer__name { font-size: var(--ts-size-chip); -unity-font-style: bold; color: var(--ts-ink); padding: 0; margin: 0 0 0 var(--ts-space-1); white-space: nowrap; }
+.ts-pointer__far { font-size: var(--ts-size-caption); -unity-font-style: bold; color: var(--ts-ink-2); padding: 0; margin: 0 0 0 var(--ts-space-2); white-space: nowrap; }
+.ts-pointer__far--none { display: none; }
+.ts-pointer__dot {
+    width: var(--ts-space-3);
+    height: var(--ts-space-3);
+    flex-shrink: 0;
+    border-top-left-radius: var(--ts-radius-round);
+    border-top-right-radius: var(--ts-radius-round);
+    border-bottom-left-radius: var(--ts-radius-round);
+    border-bottom-right-radius: var(--ts-radius-round);
+    background-color: var(--ts-accent);
+}
+.ts-pointer__arrow { width: var(--ts-icon-size); height: var(--ts-icon-size); color: var(--ts-ink); }
+.ts-pointer--look-dot, .ts-pointer--look-arrow { justify-content: center; padding: 0; }
+.ts-pointer--look-chip > .ts-pointer__dot { margin-left: var(--ts-space-1); }
+.ts-pointer--target { border-width: var(--ts-chosen-border); border-color: var(--ts-accent); }
+.ts-pointer:active, .ts-pointer.ts--pressed { scale: 0.97 0.97; }
+.ts-motion-reduced .ts-pointer:active, .ts-motion-reduced .ts-pointer.ts--pressed { scale: 1 1; }
+
+.ts-style-balloons .ts-pointer { border-color: var(--ts-clear); background-color: var(--ts-clear); }
+.ts-style-balloons .ts-pointer > .ts-ring { display: none; }
+.ts-style-balloons .ts-pointer > .ts-frame {
+    display: flex;
+    --hand: "pill";
+    --hand-face: var(--ts-app-glass);
+    --hand-lip: "--ts-lip-s";
+    --hand-lip-col: var(--ts-shadow-hard);
+    --hand-lw: 0.8;
+}
+.ts-style-balloons .ts-pointer--look-dot > .ts-frame, .ts-style-balloons .ts-pointer--look-arrow > .ts-frame { display: none; }
+.ts-style-balloons .ts-pointer--look-dot, .ts-style-balloons .ts-pointer--look-arrow { background-color: var(--ts-app-glass); border-color: var(--ts-app-glass-edge); }
+.ts-style-balloons .ts-pointer--target > .ts-frame { --hand-ring: var(--ts-accent-ring); }
+.ts-style-balloons .ts-pointer--target { border-width: var(--ts-line-width); }
+.ts-style-balloons .ts-pointer:focus > .ts-frame, .ts-style-balloons .ts-pointer.ts--focus > .ts-frame { --hand-ring: var(--ts-accent-ring); }
+.ts-style-balloons .ts-pointer:active > .ts-frame, .ts-style-balloons .ts-pointer.ts--pressed > .ts-frame { --hand-lip: "0"; }
+.ts-style-balloons .ts-pointer:active, .ts-style-balloons .ts-pointer.ts--pressed { translate: 0 var(--ts-lip-s); scale: 1 1; }
+.ts-style-balloons .ts-pointer__dot { display: none; }
+.ts-touch-catdot.ts-style-balloons .ts-pointer__dot { display: flex; }
+.ts-style-balloons .ts-pointer--kind-0 > .ts-frame { --hand-face: var(--ts-role-story); --hand-lip-col: var(--ts-role-story-lip); }
+.ts-style-balloons .ts-pointer--kind-1 > .ts-frame { --hand-face: var(--ts-role-save); --hand-lip-col: var(--ts-role-save-lip); }
+.ts-style-balloons .ts-pointer--kind-2 > .ts-frame { --hand-face: var(--ts-role-guide); --hand-lip-col: var(--ts-role-guide-lip); }
+.ts-style-balloons .ts-pointer--kind-3 > .ts-frame { --hand-face: var(--ts-role-media); --hand-lip-col: var(--ts-role-media-lip); }
+.ts-style-balloons .ts-pointer--kind-4 > .ts-frame { --hand-face: var(--ts-role-play); --hand-lip-col: var(--ts-role-play-lip); }
+.ts-style-balloons .ts-pointer--kind-0 > .ts-pointer__name, .ts-style-balloons .ts-pointer--kind-0 > .ts-pointer__far, .ts-style-balloons .ts-pointer--kind-0 > .ts-pointer__arrow { color: var(--ts-role-story-ink); }
+.ts-style-balloons .ts-pointer--kind-1 > .ts-pointer__name, .ts-style-balloons .ts-pointer--kind-1 > .ts-pointer__far, .ts-style-balloons .ts-pointer--kind-1 > .ts-pointer__arrow { color: var(--ts-role-save-ink); }
+.ts-style-balloons .ts-pointer--kind-2 > .ts-pointer__name, .ts-style-balloons .ts-pointer--kind-2 > .ts-pointer__far, .ts-style-balloons .ts-pointer--kind-2 > .ts-pointer__arrow { color: var(--ts-role-guide-ink); }
+.ts-style-balloons .ts-pointer--kind-3 > .ts-pointer__name, .ts-style-balloons .ts-pointer--kind-3 > .ts-pointer__far, .ts-style-balloons .ts-pointer--kind-3 > .ts-pointer__arrow { color: var(--ts-role-media-ink); }
+.ts-style-balloons .ts-pointer--kind-4 > .ts-pointer__name, .ts-style-balloons .ts-pointer--kind-4 > .ts-pointer__far, .ts-style-balloons .ts-pointer--kind-4 > .ts-pointer__arrow { color: var(--ts-role-play-ink); }
