@@ -140,7 +140,7 @@ Atualizado: 08 dez.
 ### 10.4 Páginas de decisão (máximo 2 abertas para ele)
 | Página | Estado |
 |---|---|
-| On tap OT5 · `CNQVs17VQXoJCwtYiHSH1H` | 👀 aberta (decisões finais) |
+| On tap OT6 · `51f4XTEhj5xNAZy1JM7bea` | 👀 aberta (prints Lab + Unity; 🔔 A/B/C) — substitui a OT5 |
 | Cartão no mundo WP1 · `9TRXHQxMCE95R8UyXSFMz4` | 👀 aberta |
 | Confirmação A+B · 2.ª passagem · `7fHzb7NnCXqneMrzU3or6h` | 👀 aberta (sem On tap nem pesquisa aberta) |
 | V7g Explorar, Procurar, Tu, Definições (maqueta) · `24GhPbq3q54KATBmV8Z9vb` | 👀 aberta (4 perguntas: porta no Explorar = componente da 6.1; esconder engrenagem e RA ao procurar; o mapa como linha da folha; nós 6.5 e 1.10 movidos) |
