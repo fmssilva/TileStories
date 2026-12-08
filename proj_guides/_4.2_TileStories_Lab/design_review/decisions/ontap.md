@@ -125,3 +125,12 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 
 ### Sub-row (Linha que abre, componente da tab App 1.2.4, usado por Média)
 - [ ] OT-C5 · Onde recolher (↑): V2b2 «no fim da 2.ª linha (Vidro) / no balão Média (Balões)» vs V2c sem ↑ (a fila desliza) · Dev 07 dez: chevron, comparar dois lugares → OT-66 · V2b2, V2c · —
+
+### OT7 (08 dez, comentários na OT6; «as opções parecem bem»)
+- [ ] OT-103 · Playful + Média: o pergaminho normal da Sub-row ao lado da coluna de botões (Guia → Guardar), palavras 13 pt; o cacho desliza ~50 pt para a esquerda, a linha segue e a ponta do marcador fica; a escolha A/B/C cai (sem coluna de zoom, WP-101) · Dev 08 dez · OT7 rec_med__playful* · components/nav.js
+- [ ] OT-104 · Chevron de fechar a Sub-row na própria linha da Sub-row, canto superior direito: Playful na ponta direita do rolo de cima; Premium no fim da linha (a linha para antes); fecha OT-66 e OT-C5; falta hoje no Unity · Dev 08 dez · OT7 sub_* · components/nav.js, SubRowView
+- [ ] OT-105 · Premium Média: o 4.º botão (360°) meio cortado na borda com névoa curta (indica arrastar); a névoa sólida antiga escondia-o no escuro · Dev 08 dez · OT7 rec_med__premium* · components/nav.js
+- [ ] OT-106 · Playful escuro, Sub-row: ícones brancos em disco rosa mais escuro · Dev 08 dez · OT7 sub_playful_dark · Balloon/Sub-row tokens
+- [ ] OT-107 · Balão principal: só a linha principal (marcador → centro) lhe chega; sai o troço reto nó → balão do Unity · Dev 08 dez · OT7 str_unity · FullBalloonView
+- [ ] OT-108 · Balão principal opção A: volume (gradiente quente, brilho em cima à esquerda, sombra na orla) + lábio dourado por baixo como os botões-balão; um valor no material Balloon da tab App (B e C ficam como opções) · Dev 08 dez · OT7 bala__* · Balloon.uss, theme
+- [ ] OT-109 · Fios do cacho em S natural por trás do balão principal, sem o contornar à força; os fios atuais do Lab são a referência para o Unity · Dev 08 dez («estas estão bem, fazer assim no Unity») · OT7 str_lab · FullBalloonRule

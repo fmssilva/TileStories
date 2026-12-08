@@ -54,6 +54,25 @@ Editor: **A** = tab App 1.2.11 · **P** = parede 2.5 (só alteração) · **C** 
 | Deitado / tablet | o mesmo cálculo: 60 cm reais; teto pela faixa (WP-63); deitado a barra é coluna à direita (AR-07); tablet: mais px por cm → painel maior até 60 % | — | `worldBand` (coluna) | `ScreenBandRule` | — |
 | Desempenho no tablet | 1 passe por frame (`WorldLayer`), solver só quando muda pose/tamanho (lado mantido), UIDocument world-space por painel aberto (≤ 2), linhas = 2 LineRenderers | — | — | `WorldLayer`; spike na sessão do tablet | — |
 
+### Gestos: quem fica com o toque (WP-99..102)
+- O contentor é a caixa de UM componente (On tap, tablet, depois objeto 3D), nunca a parede inteira (WP-98).
+- Regra: decide onde começa o 1.º dedo (ScreenUIHit.Claim). No painel = painel; fora = câmara (RA) ou parede plana.
+
+| Gesto | Começa no painel | Começa fora do painel |
+|---|---|---|
+| 1 toque | botão / conteúdo do painel | marcador abre o On tap; vazio fecha-o (OT-98) |
+| 1 dedo a arrastar | rola o conteúdo | parede plana: pan; RA: nada |
+| Pinça (2 dedos) | tamanho do painel 0,6-3× | zoom da câmara |
+| 2 dedos a arrastar | move o painel no plano da parede | parede plana: pan; RA: nada |
+| Duplo toque | painel volta ao lugar e tamanho | zoom da câmara um passo (o 3.º volta a 1×) |
+| Pinça com um dedo dentro e outro fora | é do painel se o 1.º dedo começou nele | é da câmara se o 1.º dedo começou fora |
+| ⤢ no canto do painel (só depois de mexer) | repõe o painel | — |
+| Pílula «⤢ 2×» (só com zoom) | — | câmara volta a 1× |
+
+- Feedback: enquanto agarrado, o painel acende o aro; os dois ⤢ ficam em sítios diferentes (canto do painel vs. em baixo à direita).
+- Painel no máximo (60 % da largura): sobram ≥ 40 % de parede para o zoom da câmara.
+- Hoje: Unity tem tudo no WallPanelView (On tap incluído); Lab só no tablet (G13).
+
 ## 4. Árvore do Editor (desde a raiz)
 ```
 ▸ 0 Editing …
@@ -189,6 +208,7 @@ _6.9_M3_Wall_Kit/_compile_check/export_lab_world.js ~ regex para D.app.world
 | G10 | Editor do Lab usa slider em vez de campo (WP-65) | Lab | `wcNum` → campo com passo | WC-L1 |
 | G11 | `WORLD_LOW_SHARE` 60 % literal (WP-49) | Lab | fica regra do código, nomeada (não célula) | WC-L1 |
 | G12 | Cena F6 (faixa a 60 %), regex do exportador, prints e testes do WCL | Lab | terminar no WC-L1 | WC-L1 |
+| G13 | On tap do Lab sem gestos do contentor; zoom com coluna de botões | Lab + Unity | on-tap.js usa wpGestures; ⤢ depois de mexer; Z1 no ZoomControlView (WP-99..101) | ronda OT-L2 / U-OT8 |
 
 ## 9. Sequência (bases primeiro; nada feito duas vezes)
 | Passo | O quê | Provas | O que muda no já feito |

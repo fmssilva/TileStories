@@ -120,3 +120,10 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 ### World container (regras partilhadas pelo tablet e pelo On tap)
 - [ ] WP-C6 · Escala única com piso 44 pt (WP-42) foi pergunta na V7f2 · por confirmar · V7f2 · —
 - [ ] WP-C7 · Escada «Painel aberto › Azu» (WP-48) vs prints V2c: o Azu flutuante fica por cima do tablet e do cartão acostado · rec.: o Azu cede (encosta à borda livre) enquanto um painel está aberto · V2c c_wall_*, t_docked · — · WP1 → WP-61
+
+### OT7 (08 dez)
+- [ ] WP-98 · O world container é a caixa reutilizável que põe UM componente no mundo ao lado do seu lugar (On tap, tablet; objeto 3D depois): âncora, linha, tamanho, virar, gestos, esconder, guiar na borda; NÃO contém a parede · Dev 08 dez (confirmação) · plano WC §1 · WallPanelView
+- [ ] WP-99 · Os gestos do contentor (WP-06) valem para todos os clientes, On tap incluído; Unity já os tem no WallPanelView; Lab: on-tap.js passa a usar wpGestures · Dev 08 dez · OT7 · world/on-tap.js
+- [ ] WP-100 · Depois de mexer (mover/pinça), aparece um ⤢ suave no canto superior direito do painel: toque = volta ao lugar e ao tamanho; igual em todos os clientes (o tablet mantém também «Back to its place» no Mini, WP-28); sem botões maior/menor (WP-85) · Dev 08 dez («as opções parecem bem») · OT7 zd__* · WallPanelView
+- [ ] WP-101 · Zoom da câmara Z1: sem botões no ecrã; pinça + duplo toque; pílula leve «⤢ 2×» só enquanto há zoom (toque = 1×), em baixo à direita acima da barra; Editor «Zoom controls: None + pill (omissão) · One corner button · Column» substitui «Show UI Buttons»; a coluna só é obstáculo (WP-64) quando escolhida · Dev 08 dez · OT7 rec_zoom__* · Wall/Runtime/Zoom/Screen/ZoomControlView
+- [ ] WP-102 · Gestos sem confusão: o toque é de quem está debaixo do 1.º dedo (ScreenUIHit.Claim); no painel = painel, fora = câmara/parede; tabela de cenários no plano WC §3 «Gestos: quem fica com o toque»; enquanto agarrado o painel acende o aro (o visitante vê que mexe o painel) · Arq. 08 dez (rec.) · plano WC · WallPanelView, ARZoomGestureInput
