@@ -28,6 +28,8 @@
 .ts-ontap--bunch .ts-ontap__words { padding: 8px 30px 34px 30px; align-items: center; }
 .ts-ontap--bunch .ts-ontap__title { -unity-text-align: middle-center; font-size: var(--ts-size-panel-title); }
 .ts-ontap--bunch .ts-ontap__subtitle { -unity-text-align: middle-center; font-size: var(--ts-size-body); }
+/* OT-130: the name on its Highlight (TsMark), centred in the balloon */
+.ts-ontap--bunch .ts-ontap__mark { align-self: center; }
 /* the balloon's eyebrow centred in its narrow top, two lines at most, clear of the rim and the shine (the Lab: tcp--b-balloon .tcp-eye) */
 .ts-ontap--bunch .ts-ontap__eyebrow { justify-content: center; align-self: center; max-width: 72%; margin-top: var(--ts-space-2); }
 .ts-ontap--bunch .ts-ontap__eyebrow > .ts-type { font-size: var(--ts-size-eyebrow); white-space: normal; -unity-text-align: middle-center; flex-shrink: 1; }

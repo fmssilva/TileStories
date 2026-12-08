@@ -1,4 +1,4 @@
-// On tap's arc: where the buttons of a ring layout stand
+// On tap's arc: where the buttons of a ring layout stand. Unused in the pilot (OT-126: out of its Editor), kept for later
 using System;
 using System.Collections.Generic;
 using System.Linq;

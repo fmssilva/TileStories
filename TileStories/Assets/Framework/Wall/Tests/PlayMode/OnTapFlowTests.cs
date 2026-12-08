@@ -130,6 +130,8 @@ namespace TileStories.Tests
             Assert.IsNull(SelectionEventBus.CurrentPoiId, "the card stays closed (About opens it)");
             Assert.AreEqual("guide,card,media,save", string.Join(",", Host.Row.Buttons.Select(b => b.Action)), "the row OT-11 over the app's registry");
             Assert.AreEqual(4, Host.View.Kinds.Kinds.Count, "Media's four kinds (the place's card holds each block)");
+            // - OT-128: its marker in sight, Selected while open
+            Assert.IsTrue(Marker().Selected && Host.Marker == Marker(), "the tapped place's marker Selected");
             yield return new WaitForSecondsRealtime(0.8f);
             Assert.AreEqual(1f, Host.View.resolvedStyle.opacity, 0.01f, "entered: fully seen");
             var drawn = Host.Panel.GetComponentsInChildren<Renderer>();
@@ -137,6 +139,7 @@ namespace TileStories.Tests
             yield return Print("open_" + style);
             yield return TapMarker();
             Assert.IsNull(Host.OpenPoiId, "a second tap on the marker closes it");
+            Assert.IsFalse(Marker().Selected, "OT-128: closed, its marker back to its own look");
             yield return new WaitForSecondsRealtime(1.2f);
             bool Left() => !Object.FindObjectsByType<WallPanelView>(FindObjectsSortMode.None).Any(p => p.AnchorId == Place);
             Assert.IsTrue(Left(), "its panel gone");

@@ -279,7 +279,7 @@ namespace TileStories.Tests
             ("badge", l.Correct, HandShapeKind.Pill, "--ts-correct-fill"),
             ("toast", l.Toast, HandShapeKind.Pill, "--ts-tonal"),
             ("sub-row tab", l.SubRow.Tab, HandShapeKind.Pill, "--ts-accent"),
-            ("sub-row rule", l.SubRow.Rule, HandShapeKind.Pill, "--ts-ink"),
+            ("sub-row rule", l.SubRow.Rule, HandShapeKind.Pill, "--ts-accent"),
             ("brush mark", l.Mark, HandShapeKind.Brush, "--ts-role-guide"),
             ("pointer", l.Pointer, HandShapeKind.Pill, "--ts-role-story"),
             ("reconstruction label", l.Recon, HandShapeKind.Pill, "--ts-glass-bar"),
@@ -331,6 +331,14 @@ namespace TileStories.Tests
                 Assert.AreEqual(Visibility.Visible, row.Tab.resolvedStyle.visibility, $"{l}: Lines Both: the short line shows");
                 Assert.Greater(row.Tab.layout.width, 0f, $"{l}: the short line spans its button");
                 Assert.Greater(row.Rule.layout.width, row.Tab.layout.width, $"{l}: the long line runs across the row, wider than the short one");
+                // - OT-45/127: the two lines one colour and one thickness (the Lab's nav.css; Playful: the same hand stroke)
+                Assert.AreEqual(row.Tab.layout.height, row.Rule.layout.height, 0.01f, $"{l}: the short and the long line one thickness");
+                if (Hand(row.Rule) is { } rs && Hand(row.Tab) is { } ts)
+                {
+                    AssertColour(ts.Face, rs.Face, $"{l}: the short and the long line one colour");
+                    Assert.AreEqual(ts.Lw, rs.Lw, 1e-6, $"{l}: one stroke width");
+                }
+                else AssertColour(row.Tab.resolvedStyle.backgroundColor, row.Rule.resolvedStyle.backgroundColor, $"{l}: the short and the long line one colour");
                 yield return CardTestInput.Tap(row.panel, row.Buttons[0].worldBound.center);
                 yield return null;
                 Assert.AreEqual(-1, told, $"{l}: a tap on the open button closes it");

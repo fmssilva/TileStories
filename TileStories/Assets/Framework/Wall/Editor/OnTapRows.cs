@@ -35,6 +35,13 @@ namespace TileStories.Editor
         // The phone the Editor greys picks for (needs that yield at run time are ignored: OptionWhy)
         private static readonly TapEnv EditorEnv = new TapEnv(390, true);
 
+        // OT-126: the pilot's Editor offers neither the Arc round the marker nor its Ring turn (nor the Panel + ring recipe they make);
+        // the rule keeps them (OnTapArcRule, the Lab's parity) for later
+        internal static readonly HashSet<string> PilotLater = new() { OnTapComposeRule.Place + ".arc", OnTapComposeRule.Sub + ".ringturn" };
+        internal const string LaterRecipe = "ring";
+        internal static IReadOnlyList<TapPartDef> Offered(TapPart part) => part.Options.Where(o => !PilotLater.Contains(part.Key + "." + o.Key)).ToList();
+        internal static IReadOnlyList<TapRecipe> OfferedRecipes => OnTapComposeRule.Recipes.Where(r => r.Key != LaterRecipe).ToList();
+
         // A test's pick for a word row, by its label (null: none)
         internal static Func<string, string> WordPickForTest;
         // What the last Recipe or Body pick moved (null: nothing)
@@ -67,9 +74,9 @@ namespace TileStories.Editor
             string own = field.Own(at);
             string cell = ProfileValues.Cell(s.recipe, field, at);
             string shown = OnTapComposeRule.Recipe(cell) != null ? cell : "";
-            var keys = new[] { "" }.Concat(OnTapComposeRule.Recipes.Select(r => r.Key)).ToArray();
-            var labels = new[] { (OnTapComposeRule.Recipe(own)?.Name ?? own) + EditorRowDrawers.StyleOwnMark }.Concat(OnTapComposeRule.Recipes.Select(r => r.Name)).ToArray();
-            var options = OnTapComposeRule.Recipes.Select(r => new EditorIndex.Option(r.Key, r.Name)).ToList();
+            var keys = new[] { "" }.Concat(OfferedRecipes.Select(r => r.Key)).ToArray();
+            var labels = new[] { (OnTapComposeRule.Recipe(own)?.Name ?? own) + EditorRowDrawers.StyleOwnMark }.Concat(OfferedRecipes.Select(r => r.Name)).ToArray();
+            var options = OfferedRecipes.Select(r => new EditorIndex.Option(r.Key, r.Name)).ToList();
             string varies = EditorRowDrawers.VariesLine(s.recipe, field, ctx.Dimensions, options);
             string picked = POIEditorToolWindow.DrawPopupField(row.Name + (varies != null ? EditorRowDrawers.VariesMark : ""), shown, keys, labels, row.Help, helpTitle: row.Name);
             if (picked != shown)
@@ -175,7 +182,8 @@ namespace TileStories.Editor
             var cells = s.compose?.FirstOrDefault(c => c != null && c.part == part)?.cells;
             string cell = ProfileValues.Cell(cells, PartField(part), at);
             bool own = cell != "" && cell != OnTapComposeRule.FromRecipe;
-            string help = p.Help + " Each option's Unity path: " + string.Join("; ", p.Options.Select(o => o.Name + ": " + o.UnityPath)) + ".";
+            var offered = Offered(p);
+            string help = p.Help + " Each option's Unity path: " + string.Join("; ", offered.Select(o => o.Name + ": " + o.UnityPath)) + ".";
             using (new EditorGUI.IndentLevelScope())
             {
                 bool isBody = part == OnTapComposeRule.Body;
@@ -186,7 +194,7 @@ namespace TileStories.Editor
                     return;
                 }
                 string Why(string key) => isBody ? "" : OnTapComposeRule.OptionWhy(part, key, plan.Parts, EditorEnv);
-                var live = p.Options.Where(o => Why(o.Key) == "").ToList();
+                var live = offered.Where(o => Why(o.Key) == "").ToList();
                 if (!isBody && live.Count == 1 && !own)
                 {
                     POIEditorToolWindow.DrawReadOnlyField(p.Name, live[0].Name + " (the only one here)", help);
@@ -195,9 +203,9 @@ namespace TileStories.Editor
                 string rk = null;
                 if (recipe != null) recipe.Parts.TryGetValue(part, out rk);
                 string rWhy = rk != null ? Why(rk) : "";
-                var keys = new[] { OnTapComposeRule.FromRecipe }.Concat(p.Options.Select(o => o.Key)).ToArray();
+                var keys = new[] { OnTapComposeRule.FromRecipe }.Concat(offered.Select(o => o.Key)).ToArray();
                 var labels = new[] { "From the recipe: " + (OnTapComposeRule.Def(part, rk)?.Name ?? "-") + (rWhy != "" ? "  ·  " + rWhy : "") }
-                    .Concat(p.Options.Select(o => o.Name + (Why(o.Key) != "" ? "  ·  " + Why(o.Key) : ""))).ToArray();
+                    .Concat(offered.Select(o => o.Name + (Why(o.Key) != "" ? "  ·  " + Why(o.Key) : ""))).ToArray();
                 string shown = own && p.Def(cell) != null ? cell : OnTapComposeRule.FromRecipe;
                 string picked = POIEditorToolWindow.DrawPopupField(p.Name + (own ? "  ●" : ""), shown, keys, labels, help, helpTitle: p.Name);
                 if (picked != shown && (picked == OnTapComposeRule.FromRecipe || Why(picked) == ""))

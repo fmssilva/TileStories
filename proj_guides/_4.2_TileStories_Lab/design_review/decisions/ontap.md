@@ -100,13 +100,15 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [x] OT-124 · Fechar o On tap = a entrada do painel do estilo tocada ao contrário, de volta à âncora (papel enter_panel, UiEffects.Leave; sem segundos locais); a Sub-row do Premium entra pelo mesmo papel · worker U-OT12 08 dez · OnTapHost.Close, OnTapView.OpenMedia
 - [x] OT-125 · Toque ≥ 44 pt em todos os botões do On tap (linha, tipos, chevron) sem mudar o desenho: faixa de toque transparente + ContainsPoint (TsIconButton.HitFloor = 44 pt / escala do painel), como o TsChip · worker U-OT12 08 dez · TsIconButton, OnTapView.OnLaid
 
-- [ ] OT-126 · Arco à volta do marcador + «Ring turn» (Média troca os botões do anel): fora do Editor do piloto; OnTapArcRule fica para depois · Dev 08 dez («tudo recomendado», 🔔 U-OT12) · —
-- [ ] OT-127 · Sub-row: os 2 traços (curto sob o botão aberto + longo em cima) com a mesma cor e espessura, como no Lab (fecha o desvio de OT-45 no Unity) · Dev 08 dez («tudo recomendado», 🔔 U-OT12) · Nav.uss
-- [ ] OT-128 · Marcador com On tap aberto fica visível e Selecionado, na cor da categoria (fecha OT-20) · Dev 08 dez («tudo recomendado», 🔔 U-OT12) · MarkerView / OnTapHost
-- [ ] OT-129 · Abrir o On tap a partir de um modelo 3D ou de uma região: passa para o domínio dos Modelos (OT-21 sai do On tap) · Dev 08 dez («tudo recomendado», 🔔 U-OT12) · —
-- [ ] OT-130 · Realce de pincel atrás do nome do lugar: construir com o elemento Pincel da tab App (fecha OT-29) · Dev 08 dez («tudo recomendado», 🔔 U-OT12) · OnTapView
-- [ ] OT-131 · Coração de guardado: vermelho do papel «Saved» da tab App, nos 2 estilos (fecha OT-C1; papel novo na tab App se faltar) · Dev 08 dez («tudo recomendado», 🔔 U-OT12) · OnTapView, tema
-- [ ] OT-132 · Disposição deitada (OT-33), textos L/XL (OT-34) e Guia largo no tablet (OT-69): depois da sessão no tablet · Dev 08 dez («tudo recomendado», 🔔 U-OT12) · —
+- [x] OT-126 · Arco à volta do marcador + «Ring turn» (Média troca os botões do anel): fora do Editor do piloto; OnTapArcRule fica para depois · Dev 08 dez («tudo recomendado», 🔔 U-OT12) · — · U-OT13
+- [x] OT-127 · Sub-row: os 2 traços (curto sob o botão aberto + longo em cima) com a mesma cor e espessura, como no Lab (fecha o desvio de OT-45 no Unity) · Dev 08 dez («tudo recomendado», 🔔 U-OT12) · Nav.uss · U-OT13
+- [x] OT-128 · Marcador com On tap aberto fica visível e Selecionado, na cor da categoria (fecha OT-20) · Dev 08 dez («tudo recomendado», 🔔 U-OT12) · MarkerView / OnTapHost · U-OT13
+- [x] OT-129 · Abrir o On tap a partir de um modelo 3D ou de uma região: passa para o domínio dos Modelos (OT-21 sai do On tap) · Dev 08 dez («tudo recomendado», 🔔 U-OT12) · — · U-OT13
+- [x] OT-130 · Realce de pincel atrás do nome do lugar: construir com o elemento Pincel da tab App (fecha OT-29) · Dev 08 dez («tudo recomendado», 🔔 U-OT12) · OnTapView · U-OT13
+- [x] OT-131 · Coração de guardado: vermelho do papel «Saved» da tab App, nos 2 estilos (fecha OT-C1; papel novo na tab App se faltar) · Dev 08 dez («tudo recomendado», 🔔 U-OT12) · OnTapView, tema · U-OT13
+- [x] OT-132 · Disposição deitada (OT-33), textos L/XL (OT-34) e Guia largo no tablet (OT-69): depois da sessão no tablet · Dev 08 dez («tudo recomendado», 🔔 U-OT12) · — · U-OT13
+- [x] OT-133 · Guardado = papel «saved» completo (face/lip/ink): Premium mantém o vidro e o coração vermelho; Playful passa o papel a vermelho com tinta creme (coração vermelho no verde do Save escuro não chega a 4.5:1) · worker U-OT13 08 dez · Buttons.uss, tema
+- [x] OT-134 · Painel movido: o ⤢ do Playful sai para a borda de cima do balão, fora do texto; Premium mantém o canto · worker U-OT13 08 dez · WallPanelView.ShowChrome
 
 ## Rejeitado / substituído
 ### Painel, botões e cacho

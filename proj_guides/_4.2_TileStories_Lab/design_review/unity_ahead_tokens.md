@@ -11,6 +11,9 @@ Tokens a Unity round decided before the Lab. Source: `ThemeParityTests.UnityAhea
 | `--ts-role-guide-lip` | UAR1 #10b | base clear; Soft light `rgb(255,200,61)`, dark `rgb(122,86,0)`; Bold `rgb(214,154,0)` |
 | `--ts-role-guide-ink` | UAR1 #10b | base light `var(--ts-pal-glass-stone-950)`, dark `var(--ts-pal-glass-stone-50-b)`; Soft/Bold `rgb(27,20,70)` |
 | `--ts-mat-balloon-lip` | OT-110 Balloon material's lip | light and dark `var(--ts-wall-mark)` |
+| `--ts-role-saved` | OT-131 Saved role (a saved place's Save button; TsButton.Roles) | base = the glass face (light `rgba(255,255,255,.94)`, dark `rgba(28,26,23,.94)`); Soft light `rgb(200,16,46)`, dark `rgb(179,32,47)`; Bold `rgb(200,16,46)` |
+| `--ts-role-saved-lip` | OT-131 | base clear; Soft light `rgb(138,10,31)`, dark `rgb(107,15,26)`; Bold `rgb(138,10,31)` |
+| `--ts-role-saved-ink` | OT-131: the heart (Premium red on the glass; Playful cream on the red) | base light `rgb(200,16,46)`, dark `rgb(255,107,122)`; Soft/Bold `rgb(255,248,236)` |
 | `--ts-glass-bar` | ST-84 glass role: bars, Mini, Sub-row, discs | base `var(--ts-app-glass)` (Premium: `--ts-glass-over`) |
 | `--ts-glass-panel` | ST-84/ST-82 glass role: panels over the camera | base `var(--ts-app-glass)`; Premium light `rgba(251,250,247,.72)`, dark `rgba(26,27,30,.78)`; Bright light `var(--ts-app-glass)` |
 | `--ts-glass-sheet` | ST-84/ST-86 glass role: sheets (card Half/Full, search) | base `var(--ts-sheet-open)`; Premium light `rgba(251,250,247,.84)`, dark `rgba(26,27,30,.90)`; Bright light `var(--ts-app-glass)` |

@@ -243,6 +243,8 @@ namespace TileStories.Wall
             MarkerVisualState state = MarkerVisualResolver.Resolve(poi, _settings);
             Style.Categories.TryResolveConfigured(poi.category, out var categoryColor, out _);
             _resolvedCategoryColor = categoryColor;
+            if (Selected) state = MarkerVisualResolver.Selected(state, categoryColor);
+            var shape = Selected ? MarkerVisualResolver.SelectedShape(_settings.Shape) : _settings.Shape;
             var activeIconLibrary = _settings.WallIconLibrary != null ? _settings.WallIconLibrary : iconLibrary;
             Sprite iconSprite = ResolveIconWithFallback(activeIconLibrary, state.IconKey);
 
@@ -252,7 +254,7 @@ namespace TileStories.Wall
             else if (state.Background == SymbolBackgroundState.Visible)
             {
                 symbol?.SetBackgroundVisible(true);
-                Sprite shapeSprite = shapeLibrary?.Get(ShapeKey(_settings.Shape));
+                Sprite shapeSprite = shapeLibrary?.Get(ShapeKey(shape));
                 if (state.DrawShapeFill && shapeSprite != null)
                     symbol?.SetBackground(shapeSprite, state.SymbolFill);
             }
@@ -621,6 +623,10 @@ namespace TileStories.Wall
         // color that the Symbol uses for its background fill. Exposed so
         // MarkerLeaderLine can pick up the correct tint without re-resolving.
         internal Color LeaderLineColor => _resolvedCategoryColor;
+        // The symbol's silhouette as drawn (shown, colour) and the marker's alpha now: what the Selected look shows (OT-128)
+        internal bool SymbolFillShown => symbol != null && symbol.BackgroundShown;
+        internal Color SymbolFill => symbol != null ? symbol.BackgroundColour : default;
+        internal float AlphaNow => _canvasGroup != null ? _canvasGroup.alpha : 1f;
 
         // Hand the latest displacement cycle's camera + settings to this marker's leader line (null hides
         // it). The line itself re-reads TryGetLeaderLineEnds every frame.
@@ -796,6 +802,18 @@ namespace TileStories.Wall
         public static float ComposeAlpha(bool visible, float selectionAlpha, float densityFactor, bool contentShown) =>
             contentShown ? ComposeAlpha(visible, selectionAlpha, densityFactor) : 0f;
 
+        // OT-128: Selected while its place's On tap is open (OnTapHost): the Selected look (MarkerVisualResolver.Selected: its category's
+        // colour) at full strength and full size, whatever LOD, the selection dim or the crowding say; back to its own look when it ends
+        public bool Selected { get; private set; }
+
+        public void SetSelected(bool selected)
+        {
+            if (Selected == selected) return;
+            Selected = selected;
+            ApplyVisuals();
+            MoveToLook(0f);
+        }
+
         // Show/hide instantly (LOD / cluster membership channel)
         public void SetVisible(bool visible) => SetVisible(visible, 0f);
 
@@ -842,8 +860,8 @@ namespace TileStories.Wall
             if (_canvasGroup == null)
                 _canvasGroup = GetComponent<CanvasGroup>();
 
-            float targetAlpha = _givenWay ? 0f : ComposeAlpha(_visible, _selectionAlpha, _densityFactor, _contentShown);
-            float targetScale = _densityFactor;
+            float targetAlpha = _givenWay ? 0f : Selected ? ComposeAlpha(true, 1f, 1f, _contentShown) : ComposeAlpha(_visible, _selectionAlpha, _densityFactor, _contentShown);
+            float targetScale = Selected ? 1f : _densityFactor;
             bool interactive = targetAlpha > DIM_THRESHOLD;
 
             var reveal = GetComponent<MarkerRevealEffect>();

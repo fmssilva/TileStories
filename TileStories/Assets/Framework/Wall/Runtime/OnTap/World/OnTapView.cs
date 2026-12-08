@@ -27,6 +27,8 @@ namespace TileStories.Wall
         public const string Block = "ts-ontap";
         // The card's action: About (OT-14: the panel's own tap)
         public const string AboutKey = "card";
+        // OT-131: a saved place's Save button wears the App tab's Saved role
+        public const string SavedRole = "saved";
         // WP-42: On tap is never drawn under 0.92 of its design size (its buttons stay 44 pt)
         public const float MinScale = 0.92f;
         // OT-118: the bunch's floor is the Lab's body scale (~0.78), so Media's scroll fits beside it and the bunch only slides, never shrinks
@@ -212,6 +214,8 @@ namespace TileStories.Wall
             if (b == null) return;
             var icon = b.Q<TsIcon>();
             if (icon != null) icon.Filled = saved;
+            // - OT-131: the App tab's Saved role, red in both styles (Premium the heart on the glass; Playful the paper and its tape)
+            b.Role = saved ? SavedRole : RoleOf("save");
             string word = AppWords.Get(saved ? "tap_saved" : "tap_save");
             int i = _buttons.IndexOf(b);
             if (!Balloon) b.Label = word;
@@ -291,9 +295,12 @@ namespace TileStories.Wall
                 eb.Add(new TsText(_words.Eyebrow.ToUpperInvariant(), "eyebrow"));
                 into.Add(eb);
             }
-            var title = new TsText(_words.Title ?? "", "display") { name = "ontap-title" };
-            title.AddToClassList(Block + "__title");
-            into.Add(title);
+            // - OT-130: the name over the App tab's Highlight (TsMark: Playful's brush stroke; a style whose Highlight is off draws none)
+            var mark = new TsMark(_words.Title ?? "", "display") { name = "ontap-mark", pickingMode = PickingMode.Ignore };
+            mark.AddToClassList(Block + "__mark");
+            mark.Text.name = "ontap-title";
+            mark.Text.AddToClassList(Block + "__title");
+            into.Add(mark);
             if (!string.IsNullOrEmpty(_words.Subtitle))
             {
                 var sub = new TsText(_words.Subtitle, "body") { name = "ontap-subtitle" };
@@ -446,7 +453,7 @@ namespace TileStories.Wall
                 var rt = RenderTexture.GetTemporary(W, H, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
                 var prev = RenderTexture.active;
                 float pa = (float)pic.width / Mathf.Max(1, pic.height), fa = _width / h;
-                var scale = pa > fa ? new Vector2(fa / pa, 1f) : new Vector2(1f, pa / fa);
+                var scale = CoverScale(pa, fa);
                 Graphics.Blit(pic, rt, scale, (Vector2.one - scale) / 2f);
                 RenderTexture.active = rt;
                 var read = new Texture2D(W, H, TextureFormat.RGBA32, false);
@@ -508,6 +515,11 @@ namespace TileStories.Wall
             _face.MarkDirtyRepaint();
         }
 
+        // OT-10: the share of a picture (aspect `picAspect`) a frame (aspect `frameAspect`) shows so the picture covers it, centred, never
+        // stretched: one side whole, the other cut evenly (the blit's scale; its offset is (1 - scale) / 2)
+        internal static Vector2 CoverScale(float picAspect, float frameAspect) =>
+            picAspect > frameAspect ? new Vector2(frameAspect / picAspect, 1f) : new Vector2(1f, picAspect / frameAspect);
+
         private static double[] Rgba(Color c) => new double[] { Mathf.RoundToInt(c.r * 255), Mathf.RoundToInt(c.g * 255), Mathf.RoundToInt(c.b * 255), c.a };
 
         // The picture's middle square cut round (a world-space document clips no rounded corners): a small copy, clear outside the circle
@@ -517,7 +529,7 @@ namespace TileStories.Wall
             var rt = RenderTexture.GetTemporary(S, S, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
             var prev = RenderTexture.active;
             float a = (float)pic.width / Mathf.Max(1, pic.height);
-            var scale = a > 1 ? new Vector2(1f / a, 1f) : new Vector2(1f, a);
+            var scale = CoverScale(a, 1f);
             Graphics.Blit(pic, rt, scale, (Vector2.one - scale) / 2f);
             RenderTexture.active = rt;
             var o = new Texture2D(S, S, TextureFormat.RGBA32, false) { name = "OnTap portrait", wrapMode = TextureWrapMode.Clamp };

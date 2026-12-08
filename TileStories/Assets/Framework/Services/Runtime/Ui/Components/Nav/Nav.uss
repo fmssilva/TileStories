@@ -16,14 +16,15 @@
 .ts-subrow--lines-long .ts-subrow__tab { visibility: hidden; }
 .ts-subrow__row { display: none; flex-direction: column; }
 .ts-subrow--open > .ts-subrow__row { display: flex; }
+/* OT-45/127: the long line = the short one, the same colour and thickness (the Lab's nav.css: both --ts-chosen-border, --ts-accent-ring) */
 .ts-subrow__rule {
-    height: var(--ts-line-width);
+    height: var(--ts-chosen-border);
     margin-bottom: var(--ts-space-2);
     border-top-left-radius: var(--ts-radius-s);
     border-top-right-radius: var(--ts-radius-s);
     border-bottom-left-radius: var(--ts-radius-s);
     border-bottom-right-radius: var(--ts-radius-s);
-    background-color: var(--ts-hair);
+    background-color: var(--ts-accent-ring);
 }
 .ts-subrow__subs { flex-direction: row; flex-wrap: wrap; }
 .ts-subrow__subs > .ts-btn { margin: 0 var(--ts-space-2) var(--ts-space-2) 0; }
@@ -31,7 +32,7 @@
 .ts-style-balloons .ts-subrow__tab { height: var(--ts-space-2); background-color: var(--ts-clear); }
 .ts-style-balloons .ts-subrow__tab > .ts-frame { display: flex; --hand: "pill"; --hand-face: var(--ts-accent); --hand-lip: "0"; --hand-lw: 0.6; --hand-shine: "none"; }
 .ts-style-balloons .ts-subrow__rule { height: var(--ts-space-2); background-color: var(--ts-clear); }
-.ts-style-balloons .ts-subrow__rule > .ts-frame { display: flex; --hand: "pill"; --hand-face: var(--ts-ink); --hand-ink: var(--ts-ink); --hand-lip: "0"; --hand-lw: 0.5; --hand-shine: "none"; --hand-breaks: 0; }
+.ts-style-balloons .ts-subrow__rule > .ts-frame { display: flex; --hand: "pill"; --hand-face: var(--ts-accent); --hand-lip: "0"; --hand-lw: 0.6; --hand-shine: "none"; --hand-breaks: 0; }
 
 /* Alone: only the second row (the client's own buttons open it, OT-49). Kinds: the compact size, icon over word, one line (OT-57/64).
    Row: the raised level, one step above its panel, rounded at every corner, its long line on top (OT-71/77); the chevron soft, top

@@ -226,6 +226,9 @@ namespace TileStories.Wall
         // Held by the visitor's two fingers now (pinching or moving it)
         public bool Held { get; private set; }
         public TsIconButton ResetButton => _reset;
+        // A balloon body's reset: its centre this share of the body's width right of the middle, this share of its own height over the
+        // body's top (on the rim, outside it)
+        public const float ResetOnRimX = 0.21f, ResetOverRim = 0.2f;
         public TsHalo HeldGlow => _glow;
         private TsIconButton _reset;
         private VisualElement _glowHost;
@@ -250,7 +253,8 @@ namespace TileStories.Wall
             ShowChrome();
         }
 
-        // - the reset only while moved, on the body's top right (a panel's corner; a balloon's top rim, right of its middle: the OT7 zd prints); the glow only while held
+        // - the reset only while moved, on the body's top right (a panel's corner; a balloon: sitting on its top rim right of its middle,
+        //   outside it, so it never covers the words under the rim: U-OT13, the eyebrow it hid in Playful); the glow only while held
         private void ShowChrome()
         {
             if (_reset == null || Content == null) return;
@@ -259,11 +263,11 @@ namespace TileStories.Wall
             _reset.style.display = moved ? DisplayStyle.Flex : DisplayStyle.None;
             if (moved)
             {
-                var at = HeldShape != TsHalo.Box
-                    ? new Vector2(body.center.x + body.width * 0.33f, body.yMin + body.height * 0.13f)
-                    : new Vector2(body.xMax, body.yMin);
                 float rw = _reset.layout.width, rh = _reset.layout.height;
                 if (float.IsNaN(rw) || rw < 1f) rw = rh = (float)TouchTargetPt;
+                var at = HeldShape != TsHalo.Box
+                    ? new Vector2(body.center.x + body.width * ResetOnRimX, body.yMin - rh * ResetOverRim)
+                    : new Vector2(body.xMax, body.yMin);
                 _reset.style.left = at.x - rw / 2f;
                 _reset.style.top = at.y - rh / 2f;
             }

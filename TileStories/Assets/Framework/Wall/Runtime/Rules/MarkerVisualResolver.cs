@@ -111,6 +111,23 @@ namespace TileStories.Wall
             return state;
         }
 
+        // OT-128, the Selected state (the Lab's markerSelectedLook: while its On tap is open): at least a filled shape in the category's own
+        // colour (never the status shade) under its icon at full strength; the ring and the badge stay as they are
+        // (a marker with no configured category has no colour to show: unchanged)
+        public static MarkerVisualState Selected(MarkerVisualState state, Color categoryColour)
+        {
+            if (!state.HasConfiguredCategory) return state;
+            state.Background = SymbolBackgroundState.Visible;
+            state.DrawShapeFill = true;
+            state.SymbolFill = new Color(categoryColour.r, categoryColour.g, categoryColour.b, 1f);
+            state.ShowIcon = true;
+            state.IconOpacity = 1f;
+            return state;
+        }
+
+        // The shape a Selected marker fills: its own, or a circle when the wall draws none (the Lab: shape "none" -> "dot")
+        public static MarkerShape SelectedShape(MarkerShape shape) => shape == MarkerShape.None ? MarkerShape.Circle : shape;
+
         // A known status is the Outline Types row the developer picked (status_level_key): two rows
         // can share a percentage (e.g. a "destroyed" and an "unknown" row both at 100), so snapping the
         // percentage alone drew the wrong row. Only a POI with no (or a stale) key falls back to the

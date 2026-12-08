@@ -22,7 +22,7 @@ namespace TileStories.Services
         // The App tab's role hues (degrees) for a look whose role tokens carry none: Guide sun, About sky, Media pink, Save mint, Play grape
         public static readonly IReadOnlyDictionary<string, float> RoleHue = new Dictionary<string, float>
         {
-            { "guide", 43f }, { "story", 206f }, { "media", 338f }, { "save", 142f }, { "play", 270f },
+            { "guide", 43f }, { "story", 206f }, { "media", 338f }, { "save", 142f }, { "play", 270f }, { "saved", 352f },
         };
 
         public enum State { Normal = 0, Cta = 1, Selected = 2, CtaSelected = 3 }

@@ -17,6 +17,7 @@ namespace TileStories.Wall
     //     one after another; the style's motion form: Reduce = a fade, still = at once, UiEffects);
     //   - a press runs its action through the registry with the place's context; an action that does not stay (About, a medium) closes
     //     On tap; Media opens its kinds in place (the view), Save toggles Saved (its words from the action's label);
+    //   - while open its marker shows Selected (OT-128: MarkerView.SetSelected, its category's colour), back to its own look on close;
     //   - close: the same marker tapped again, another place tapped (it takes the panel, D8), the card opened (the selection), Close():
     //     it leaves the way it came, back to its anchor (the style's panel entrance played backward, UiEffects.Leave: its role's duration
     //     and curve); a button's own action, Reduce: at once;
@@ -45,6 +46,8 @@ namespace TileStories.Wall
         public string OpenPoiId { get; private set; }
         public OnTapSettings Settings => _settings ?? new OnTapSettings();
         public OnTapRow Row { get; private set; }
+        // The open place's marker, Selected while open (OT-128)
+        public MarkerView Marker { get; private set; }
         // The open float's idle loop and depth (the plan's Idle and Lift parts)
         public TapIdle Idle { get; private set; }
         public TapDepth Depth { get; private set; }
@@ -194,6 +197,10 @@ namespace TileStories.Wall
             panel.LineKind = plan[OnTapComposeRule.Line] is string line && line != "" ? line : panel.LineKind;
             view.Attach(panel);
             (View, Panel, OpenPoiId, Row) = (view, panel, poiId, row);
+            // - OT-128: its marker stays in sight in the Selected state (its category's colour) while the float is open (the plan's Marker
+            //   part: "show" for a place without a model or region; those open from the Models domain, OT-129)
+            Marker = _session.SpawnedMarkers.FirstOrDefault(m => m != null && m.PoiId == poiId);
+            if (Marker != null && OnTapComposeRule.MarkerOf(plan, true, false, false) == "show") Marker.SetSelected(true);
             // - OT-36 the Lift (cm: px per cm 1, no refit); layered: the panel at the words' plane
             Depth = OnTapDepthRule.Of(plan[OnTapComposeRule.Lift], new TapFacing(0, false, 0, 0), 0, 0, 0, 1, null);
             panel.Lift = (float)(Depth.Layered ? Depth.WordsZ : Depth.Z);
@@ -304,6 +311,8 @@ namespace TileStories.Wall
             var panel = Panel;
             (View, Panel, OpenPoiId, Row) = (null, null, null, null);
             (Idle, Depth) = (default, default);
+            if (Marker != null) Marker.SetSelected(false);
+            Marker = null;
             TakeLoop(false);
             if (panel == null) return;
             if (OnTapExitRule.AtOnce(!seen, ThemeController.Motion == MotionLevel.Reduced, view != null) || !isActiveAndEnabled)

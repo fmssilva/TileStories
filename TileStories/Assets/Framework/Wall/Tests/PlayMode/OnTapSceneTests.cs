@@ -105,11 +105,14 @@ namespace TileStories.Tests
                 ThemeController.SetTheme(style);
                 ThemeController.SetMode(mode);
                 yield return Frames(2);
+                // - OT-128: the host shows the open place's marker Selected (OnTapFlowTests proves the host does it); here for the prints
+                anchor.SetSelected(true);
                 var view = Open(anchor.PoiId);
                 yield return Frames(6);
                 Debug.Log("[OnTap] " + anchor.PoiId + " " + style + " " + mode + ": " + _panel.Guide?.Stage + " box " + _panel.Box + " panelPt " + _panel.PanelPt.ToString("F0") + " scale " + _panel.Scale.ToString("F2") + " fitK " + _panel.FitK.ToString("F2") + " buttons " + view.Buttons.Count + " | view " + view.layout + " root " + _panel.Document.rootVisualElement.layout + " ws " + _panel.Document.worldSpaceSize
                     + " main " + (view.Main != null ? view.Main.Balloon.layout + " in " + view.Main.layout : "-") + " ramp " + view.RampAlpha.ToString("F2") + " met " + view.RampMet);
                 yield return Print("open_" + style + "_" + mode);
+                CloseCheckClosed(view, anchor, style, mode);
                 // - U-OT12 close check, the closed float: Premium (OT-63/69) the Guide wears its icon, compact (icon over word); (OT-80) the
                 //   words sit at the foot right over the row, the picture fills the top. Playful (OT-09) the picture balloon; (OT-79) each
                 //   button balloon on its slot from the main balloon's centre; (OT-74) the split knot under the main balloon
@@ -137,12 +140,16 @@ namespace TileStories.Tests
                 }
                 // - OT-27: Saved = the heart filled and the word Saved; again = Save
                 view.SetSaved(true);
+                yield return Frames(3);
+                yield return Print("saved_" + style + "_" + mode);
+                CloseCheckSaved(view, style, mode);
                 var heart = view.Button("save").Q<TsIcon>();
                 string savedWord = style == "premium" ? view.Button("save").Label : view.Ties[view.Buttons.ToList().IndexOf(view.Button("save"))].Tape;
                 Assert.IsTrue(heart.Filled, "OT-27: the heart filled");
                 Assert.AreEqual(AppWords.Get("tap_saved"), savedWord, "OT-27: the word Saved");
                 view.SetSaved(false);
                 Assert.IsFalse(heart.Filled, "OT-27: unsaved again");
+                Assert.AreEqual("save", view.Button("save").Role, "OT-131: unsaved, the Save role again");
                 // - the zoom at 2x on the wall's default Zoom controls (None + pill): the pill alone, no column (WP-101)
                 var zoomView = Object.FindFirstObjectByType<ZoomControlView>();
                 var pillAt = ScreenFrame.RectOf(zoomView.Pill);
@@ -170,6 +177,11 @@ namespace TileStories.Tests
                 if (style == "playful") Assert.IsNull(view.Main.Face.Q<TsHalo>(OnTapView.HeldGlowName), "the balloons' glow gone once let go");
                 Assert.AreEqual(DisplayStyle.Flex, _panel.ResetButton.resolvedStyle.display, "the reset while moved");
                 yield return Print("moved_" + style + "_" + mode);
+                // - U-OT13: the reset never covers the words (Playful: on the balloon's top rim, outside it)
+                var docRoot = _panel.Document.rootVisualElement;
+                Rect reset = In(_panel.ResetButton.Q(className: TsIconButton.Block + "__disc"), docRoot);
+                foreach (var part in new[] { view.Q(className: OnTapView.Block + "__eyebrow"), view.Q("ontap-title"), view.Q("ontap-subtitle") })
+                    if (part != null) Assert.IsFalse(reset.Overlaps(In(part, docRoot)), style + " " + mode + ": the reset " + reset + " clear of " + part.name + " " + In(part, docRoot));
                 yield return FingerOn(_panel.Document, _panel.ResetButton);
                 yield return Frames(3);
                 Assert.IsFalse(_panel.State.Moved, "the reset sends it home");
@@ -183,6 +195,7 @@ namespace TileStories.Tests
                 yield return Frames(28);
                 Debug.Log("[OnTap] media " + style + " " + mode + ": box " + _panel.Box + " panelPt " + _panel.PanelPt.ToString("F0") + " scale " + _panel.Scale.ToString("F2") + " fitK " + _panel.FitK.ToString("F2") + " tier " + _panel.Tier + " ws " + _panel.Document.worldSpaceSize + " line " + _panel.LineKind + " seen " + (_panel.LineSeen?.Count ?? 0));
                 yield return Print("media_" + style + "_" + mode);
+                CloseCheckMedia(view, style, mode);
                 // - OT-64: the kinds compact, icon over word; OT-75: Premium grows only with Media open; OT-121: Playful's main balloon turns
                 //   onto the line, its foot toward the split knot
                 var k0 = view.Kinds.Kinds[0];
@@ -217,7 +230,128 @@ namespace TileStories.Tests
                 }
                 Object.Destroy(_panel.gameObject);
                 _panel = null;
+                anchor.SetSelected(false);
                 yield return Frames(2);
+                Assert.IsFalse(anchor.Selected, "OT-128: back to its own look once closed");
+            }
+        }
+
+        // ----- U-OT13 close check: the decided looks, read as resolved (tokens, faces, geometry) in the look now -----
+
+        private static Color Tok(VisualElement under, string token)
+        {
+            Color c = default;
+            Assert.IsTrue(ThemeController.TryResolverFor(under, out var theme) && theme.TryColour(token, out c), "precondition: " + token + " resolves");
+            return c;
+        }
+
+        private static void Near(Color expected, Color seen, string what) =>
+            Assert.Less(Mathf.Abs(expected.r - seen.r) + Mathf.Abs(expected.g - seen.g) + Mathf.Abs(expected.b - seen.b), 0.03f, what + ": expected " + expected + ", seen " + seen);
+
+        private static HandSpec Hand(VisualElement e) => e?.Children().OfType<TsRoughFrame>().FirstOrDefault()?.Spec;
+        private static VisualElement Disc(VisualElement b) => b.Q(className: TsIconButton.Block + "__disc");
+        private static Color Opaque(Color c) => new(c.r, c.g, c.b, 1f);
+        private static bool Red(Color c)
+        {
+            Color.RGBToHSV(c, out float h, out float sat, out _);
+            return (h < 15f / 360f || h > 335f / 360f) && sat > 0.5f;
+        }
+
+        // Closed: OT-128 the marker Selected; OT-130 the name on its Highlight; OT-22/23 each button its role (Playful: its role's paper,
+        // its tape's ink 4.5:1); OT-19/58 the line's tones; OT-108 the main balloon's volume and gold lip
+        private void CloseCheckClosed(OnTapView view, MarkerView anchor, string style, string mode)
+        {
+            string l = style + " " + mode + ": ";
+            Assert.IsTrue(anchor.Selected && anchor.SymbolFillShown, l + "OT-128: the marker Selected, its shape filled");
+            Near(anchor.LeaderLineColor, anchor.SymbolFill, l + "OT-128: in its category's colour");
+            Assert.AreEqual(1f, anchor.AlphaNow, 0.01f, l + "OT-128: at full strength");
+            var mark = view.Q<TsMark>("ontap-mark");
+            Assert.IsNotNull(mark, l + "OT-130: the name on the App tab's Highlight");
+            Assert.AreEqual(OnTapPlaceWords.Of(Session, anchor.PoiId).Title, mark.Text.text, l + "OT-130: the place's name");
+            var brush = Hand(mark);
+            if (style == "premium") Assert.IsTrue(brush == null || mark.Q<TsRoughFrame>().resolvedStyle.display == DisplayStyle.None, l + "OT-130: Premium's Highlight draws no brush");
+            else
+            {
+                Assert.AreEqual(HandShapeKind.Brush, brush?.Shape, l + "OT-130: Playful's brush stroke behind the name");
+                Assert.GreaterOrEqual(UIAccessibility.ContrastRatio(mark.Text.resolvedStyle.color, Opaque(brush.Face)), 4.5f, l + "OT-130: the name reads on its brush");
+            }
+            var roles = new Dictionary<string, string> { ["guide"] = "guide", [OnTapView.AboutKey] = "story", [OnTapRule.MediaSlotKey] = "media", ["save"] = "save" };
+            foreach (var kv in roles)
+            {
+                var b = view.Button(kv.Key);
+                Assert.AreEqual(kv.Value, b.Role, l + "OT-22/23: " + b.name + "'s role");
+                if (style != "playful") continue;
+                var face = Hand(Disc(b))?.Face ?? default;
+                // - the Guide is the CTA (OT-C3): its face is the role's, lit gold round it
+                Near(Tok(view, "--ts-role-" + kv.Value), face, l + "OT-22: " + b.name + "'s paper");
+                var tie = view.Ties[view.Buttons.ToList().IndexOf(b)];
+                Assert.GreaterOrEqual(UIAccessibility.ContrastRatio(tie.TapeInk, Opaque(tie.TapeFace)), 4.5f, l + "OT-22: " + b.name + "'s tape words 4.5:1");
+            }
+            // - OT-19 (Premium: the panel's ink line, a fine pale edge) / OT-58 (Playful: the balloon skin)
+            Assert.IsNotNull(_panel.Line, l + "precondition: the line");
+            Near(Tok(view, style == "premium" ? "--ts-ontap-line" : "--ts-mat-balloon"), _panel.Line.Core, l + "OT-19/58: the line's core");
+            Near(Tok(view, style == "premium" ? "--ts-ontap-halo" : "--ts-outline"), _panel.Line.Halo, l + "OT-19/58: the line's edge");
+            Assert.LessOrEqual(WorldLineView.HaloPt, 2f, l + "OT-19: a fine edge");
+            if (style == "playful")
+            {
+                var main = Hand(view.Main.Face);
+                Assert.IsNotNull(main, l + "precondition: the main balloon's frame");
+                Assert.IsTrue(main.Volume, l + "OT-108: the main balloon's volume");
+                Assert.Greater(main.Lip, 0d, l + "OT-108: its lip");
+                Near(Tok(view, "--ts-mat-balloon-lip"), main.LipCol, l + "OT-108/110: the lip in --ts-mat-balloon-lip (the wall's gold)");
+                Near(Tok(view, "--ts-wall-mark"), main.LipCol, l + "OT-110: the wall's gold");
+            }
+        }
+
+        // Saved (OT-131): the App tab's Saved role, red in both styles, its heart 4.5:1 on its face
+        private static void CloseCheckSaved(OnTapView view, string style, string mode)
+        {
+            string l = style + " " + mode + ": ";
+            var save = view.Button("save");
+            Assert.AreEqual(OnTapView.SavedRole, save.Role, l + "OT-131: the Saved role");
+            var heart = save.Q<TsIcon>();
+            Color ink = heart.resolvedStyle.color;
+            Near(Tok(view, "--ts-role-saved-ink"), ink, l + "OT-131: the heart in the Saved ink");
+            Color face = style == "premium" ? Disc(save).resolvedStyle.backgroundColor : Hand(Disc(save))?.Face ?? default;
+            float ratio = UIAccessibility.ContrastRatio(ink, Opaque(face));
+            Debug.Log("[OnTap] saved " + l + "heart " + ink + " on " + face + " = " + ratio.ToString("F2") + ":1");
+            Assert.GreaterOrEqual(ratio, 4.5f, l + "OT-131: the heart 4.5:1 on its face");
+            Assert.IsTrue(Red(style == "premium" ? ink : face), l + "OT-131: red (" + (style == "premium" ? "the heart" : "the paper") + ")");
+            if (style == "playful")
+            {
+                var tie = view.Ties[view.Buttons.ToList().IndexOf(save)];
+                Assert.IsTrue(Red(tie.TapeFace), l + "OT-131: the Saved tape red too");
+                Assert.GreaterOrEqual(UIAccessibility.ContrastRatio(tie.TapeInk, Opaque(tie.TapeFace)), 4.5f, l + "OT-131: Saved on the tape 4.5:1");
+            }
+        }
+
+        // Media open: OT-57 the kinds compact, each a 44 pt target; OT-71/77 Premium's raised row rounded at every corner on the bar glass;
+        // OT-106 Playful's kinds: the icon in the media ink on the media disc, 4.5:1 (dark: white on the darker pink)
+        private void CloseCheckMedia(OnTapView view, string style, string mode)
+        {
+            string l = style + " " + mode + ": ";
+            float k = (float)(_panel.Box.W / _panel.DesignSize.x);
+            foreach (var kind in view.Kinds.Kinds.Append(view.Kinds.Chevron))
+                Assert.GreaterOrEqual(Mathf.Min(kind.layout.width + 2 * kind.Slop.x, kind.layout.height + 2 * kind.Slop.y) * k, 43.9f, l + "OT-57: " + kind.name + "'s 44 pt target");
+            var disc = Disc(view.Kinds.Kinds[0]);
+            if (style == "premium")
+            {
+                float dh = 0f;
+                Assert.IsTrue(ThemeController.TryResolverFor(view, out var theme) && theme.TryPixels("--ts-subrow-kind-disc-h", out dh), "precondition: the compact disc's token");
+                Assert.AreEqual(dh, disc.layout.height, 0.5f, l + "OT-57: the compact kind's disc");
+                var row = view.Kinds.SecondRow.resolvedStyle;
+                theme.TryPixels("--ts-subrow-row-radius", out float r);
+                foreach (var corner in new[] { row.borderTopLeftRadius, row.borderTopRightRadius, row.borderBottomLeftRadius, row.borderBottomRightRadius })
+                    Assert.AreEqual(r, corner, 0.5f, l + "OT-71/77: the raised row round at every corner, the top right too");
+                Near(Tok(view, "--ts-glass-bar"), row.backgroundColor, l + "OT-71: the raised row on the bar's glass (one level up)");
+            }
+            else
+            {
+                Color ground = disc.resolvedStyle.backgroundColor, ink = disc.Q<TsIcon>().resolvedStyle.color;
+                Near(Tok(view, "--ts-role-media"), ground, l + "OT-106: the media disc");
+                Near(Tok(view, "--ts-role-media-ink"), ink, l + "OT-106: the icon in the media ink");
+                Assert.GreaterOrEqual(UIAccessibility.ContrastRatio(ink, Opaque(ground)), 4.5f, l + "OT-106: 4.5:1");
+                if (mode == "dark") Assert.Greater(ButtonStateRule.Luminance(ink), ButtonStateRule.Luminance(ground), l + "OT-106: light icons on the darker pink");
             }
         }
 

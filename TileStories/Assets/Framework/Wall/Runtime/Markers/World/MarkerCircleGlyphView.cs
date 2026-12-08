@@ -38,6 +38,10 @@ namespace TileStories.Wall
                 background.enabled = visible;
         }
 
+        // The silhouette as drawn: shown, and its colour
+        public bool BackgroundShown => background != null && background.enabled;
+        public Color BackgroundColour => background != null ? background.color : default;
+
         // The icon it shows (null: none)
         public Sprite IconSprite => icon != null && icon.enabled ? icon.sprite : null;
 
