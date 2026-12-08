@@ -132,12 +132,15 @@ namespace TileStories.Editor.Tests
 
         // The generated rules: the asset's sheet is the Lab's (its rules, order and USS values), Lab-only tokens aside -- what
         // GeneratedSheetSpecTests proves of the Lab's own table against the sheet the Lab writes
+        // Tokens a round decided in Unity ahead of the Lab (NB-58: Premium light's darker CTA gold); delete each once the Lab writes it
+        private static readonly HashSet<string> UnityAhead = new() { "--ts-navbar-cta-ink" };
+
         [Test]
         public void TheSheet_TheAssetWritesTheLabsRules()
         {
             // - the formats' rules are Unity's precomputed calc() (GeneratedSheetSpec.FormatRules): the Lab's sheet has none
             List<(string sel, List<string> decls)> Uss(ThemeTable t) => GeneratedSheetSpec.Rules(t).Where(r => !r.Selector.Contains(GeneratedSheetSpec.FormatClassPrefix))
-                .Select(r => (r.Selector, r.Declarations.Where(d => d.InUss).Select(d => d.Name + ":" + d.Uss.ToLowerInvariant()).ToList()))
+                .Select(r => (r.Selector, r.Declarations.Where(d => d.InUss && !UnityAhead.Contains(d.Name)).Select(d => d.Name + ":" + d.Uss.ToLowerInvariant()).ToList()))
                 .Where(r => r.Item2.Count > 0).ToList();
             var want = Uss(LabWithoutLabOnly(unityNamed: true));
             var got = Uss(Theme().ToTable());

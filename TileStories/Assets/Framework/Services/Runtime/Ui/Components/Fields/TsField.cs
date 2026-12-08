@@ -33,6 +33,7 @@ namespace TileStories.Services
             _label.AddToClassList(Block + "__label");
             _box.AddToClassList(Block);
             _box.Add(TsParts.Frame());
+            TsParts.Volume(_box);
             _glass.AddToClassList(Block + "__glass");
             _input.AddToClassList(Block + "__input");
             _input.textEdition.placeholder = placeholder;

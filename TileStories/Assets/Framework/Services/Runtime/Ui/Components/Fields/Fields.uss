@@ -49,6 +49,9 @@
 .ts-field__msg > Label { font-size: var(--ts-size-caption); -unity-font-style: bold; color: var(--ts-ink); margin: 0; padding: 0; white-space: normal; flex-shrink: 1; }
 .ts-field--chrome { background-color: var(--ts-glass-over); border-color: var(--ts-glass-over-edge); border-width: var(--ts-line-width); }
 .ts-field--chrome.ts-field--material-solid { background-color: var(--ts-action-button); }
+/* NB-57: the glass search row wears Premium glass's volume (the Lab's .ts-glass-vol .ts-field--chrome.ts-mat-glass) */
+.ts-glass-vol .ts-field--chrome > .ts-volume { display: flex; --vol: "glass"; }
+.ts-glass-vol .ts-field--chrome.ts-field--material-solid > .ts-volume { display: none; }
 .ts-field--chrome > .ts-field__glass, .ts-field--chrome .ts-icon { color: var(--ts-glass-over-ink); }
 .ts-field--chrome .unity-base-text-field__input { color: var(--ts-glass-over-ink); }
 .ts-motion-reduced .ts-field { transition-duration: 0s; }

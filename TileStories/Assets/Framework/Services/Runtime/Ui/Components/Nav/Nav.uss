@@ -88,6 +88,11 @@
 .ts-navbar { overflow: visible; }
 .ts-navbar__surface { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 .ts-navbar__frame { right: 0; left: 0; }
+/* NB-57: Premium glass's volume on the bar's body (the Lab's .ts-glass-vol .ts-mat-glass: --ts-glass-volume, --ts-glass-drop) */
+.ts-navbar__body { position: absolute; left: 0; right: 0; }
+.ts-navbar__body > .ts-volume { display: none; }
+.ts-glass-vol .ts-navbar--fill-glass > .ts-navbar__body > .ts-volume { display: flex; --vol: "glass"; }
+.ts-navbar--over-hero > .ts-navbar__body, .ts-navbar__body--off { display: none; }
 .ts-navbar__row { position: absolute; left: 0; right: 0; flex-direction: row; align-items: stretch; padding: 0 var(--ts-navbar-pad); }
 .ts-navbar__item {
     flex-grow: 1;

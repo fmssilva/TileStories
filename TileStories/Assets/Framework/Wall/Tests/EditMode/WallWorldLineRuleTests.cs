@@ -7,7 +7,7 @@ using TileStories.Wall;
 namespace TileStories.Editor.Tests
 {
     // The line's points (WorldLineRule; the Lab's wall-panel.js tcpPath, tcpBez, tcpCoil; WP-59, OT-59): from the anchor's centre to the
-    // body's centre, no ring; String and Pencil a soft S whose wave is 18 pt, at most 8 % of the length; the rest straight; a Spring coils
+    // body's centre, no ring; String and Pencil a soft S whose wave is OnTapDecl's (OT-115: 24 pt, at most 11 % of the length); the rest straight; a Spring coils
     [Category("Wall")]
     public class WallWorldLineRuleTests
     {
@@ -49,10 +49,10 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void StringAndPencil_ASoftS_ItsWave18Pt_AtMost8PercentOfTheLength()
+        public void StringAndPencil_ASoftS_ItsWave24Pt_AtMost11PercentOfTheLength()
         {
             var a = new SpotPoint(0, 0);
-            foreach (var (e, s, wave) in new[] { (new SpotPoint(400, 0), 1.0, 18.0), (new SpotPoint(100, 0), 1.0, 8.0), (new SpotPoint(0, 600), 2.0, 36.0) })
+            foreach (var (e, s, wave) in new[] { (new SpotPoint(400, 0), 1.0, 24.0), (new SpotPoint(100, 0), 1.0, 11.0), (new SpotPoint(0, 600), 2.0, 48.0) })
                 foreach (var kind in new[] { "string", "pencil" })
                 {
                     var pts = WorldLineRule.Points(a, e, kind, s);
@@ -116,7 +116,8 @@ namespace TileStories.Editor.Tests
         public void EveryKind_TheLabsPoints()
         {
             Assert.GreaterOrEqual(LabWorldExpected.Lines().Count, 6);
-            foreach (var l in LabWorldExpected.Lines())
+            // - OT-115: String and Pencil wave more than the Lab's 18 pt / 8 % (OnTapDecl); their S is pinned by the test above
+            foreach (var l in LabWorldExpected.Lines().Where(l => l.Kind != "string" && l.Kind != "pencil"))
             {
                 var pts = WorldLineRule.Points(new SpotPoint(l.A[0], l.A[1]), new SpotPoint(l.E[0], l.E[1]), l.Kind, l.S);
                 Assert.AreEqual(l.Pts.Length / 2, pts.Count, l.Kind + ": the points");

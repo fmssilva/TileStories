@@ -235,6 +235,7 @@ namespace TileStories.Wall
         private void BuildPanel(IReadOnlyList<TapButton> row)
         {
             _face.AddToClassList(Block + "__picture");
+            _face.Add(new TsVolume { name = "volume" });
             Add(_face);
             _stack.AddToClassList(Block + "__stack");
             var room = new VisualElement { pickingMode = PickingMode.Ignore };

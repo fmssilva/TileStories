@@ -138,6 +138,10 @@ namespace TileStories.Services
             Surface = Part("surface", PickingMode.Ignore);
             Surface.generateVisualContent += PaintSurface;
             Add(Surface);
+            // NB-57: Premium glass's volume (the line with shine, the foot shade, the edge shadow) on the bar's straight body
+            Body = Part("body", PickingMode.Ignore);
+            Body.Add(new TsVolume { name = "volume" });
+            Add(Body);
             Frame = TsParts.Frame();
             Frame.AddToClassList(Block + "__frame");
             Add(Frame);
@@ -174,6 +178,7 @@ namespace TileStories.Services
         public event Action<int> Tapped;
 
         public VisualElement Surface { get; }
+        public VisualElement Body { get; }
         public TsRoughFrame Frame { get; }
         public VisualElement Row { get; }
         public VisualElement Pill { get; }
@@ -440,6 +445,7 @@ namespace TileStories.Services
                 var path = NavBarShapeRule.Path(width, BarHeight, Room, CornerRadius, bumps, BumpHalf);
                 PaintedPath = look.AtBottom ? path : NavBarShapeRule.Mirror(path, Room + BarHeight);
                 Frame.SetEdge(NavBarShapeRule.EdgeProfile(path, Room, width, EdgeStep), EdgeStep, look.AtBottom ? 't' : 'b');
+                PlaceBody(bumps.Count == 0);
                 Surface.MarkDirtyRepaint();
             }
 
@@ -505,6 +511,19 @@ namespace TileStories.Services
                 Hi.style.top = float.IsNaN(iconCentre) ? Row.layout.y : iconCentre - HiSize * 0.5f;
             }
             Hi.MarkDirtyRepaint();
+        }
+
+        // The volume's box: the bar's body (its bell, when one rises, has no rounded-rect volume: the box hides then)
+        private void PlaceBody(bool shown)
+        {
+            Body.EnableInClassList(Block + "__body--off", !shown);
+            Body.style.top = Shown.AtBottom ? Room : 0f;
+            Body.style.height = BarHeight;
+            float r = CornerRadius;
+            Body.style.borderTopLeftRadius = r;
+            Body.style.borderTopRightRadius = r;
+            Body.style.borderBottomLeftRadius = r;
+            Body.style.borderBottomRightRadius = r;
         }
 
         private float Rise(float discRadius) =>
