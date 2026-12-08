@@ -14,7 +14,7 @@ namespace TileStories.Tests
     //   - Blocks/ and Elements/ never name a sheet / host type, the screen PanelSettings or Screen.width / height
     //   - no UnityEngine.UI / TMPro in a UI Toolkit folder (Screen/, Blocks/, Elements/)
     //   - no UnityEngine.UIElements in World/
-    // The views that break the rule TODAY are listed in ONE allow-list below, a reason per line: S2 removes them, and an entry the scan
+    // The views that break the rule TODAY are listed in ONE allow-list below, a reason per line (S2 removes the sheet ones; the world panels' UI Toolkit is decided, UP-10), and an entry the scan
     // no longer needs fails the test, so the list can only shrink. Comments and string literals are not code and are not scanned.
     [Category("TestKit")]
     public class RenderTargetGuardTests
@@ -40,6 +40,12 @@ namespace TileStories.Tests
         {
             ["Card/Runtime/Blocks/Navigation/NavContentsBlockView.cs | " + SheetType] =
                 "holds the sheet's NavController (_nav) for the model and the jump: S2 reads both through BlockBindContext",
+            // The world container's panels are UI Toolkit documents in World Space by decision (UP-10, WP-69): these stay, not S2's
+            ["Wall/Runtime/Panel/World/WallPanelView.cs | " + UitkInWorld] = "owns the panel's World Space UIDocument (UP-10)",
+            ["Wall/Runtime/Panel/World/UiDocumentContent.cs | " + UitkInWorld] = "a UI Toolkit element as a panel's content (WP-69)",
+            ["Wall/Runtime/Panel/World/WorldLayer.cs | " + UitkInWorld] = "reads the screen rows' UI Toolkit bounds to bound the world's band",
+            ["Wall/Runtime/OnTap/World/OnTapView.cs | " + UitkInWorld] = "On tap fills its panel's UI document (OT-31, WP-69)",
+            ["Wall/Runtime/OnTap/World/OnTapHost.cs | " + UitkInWorld] = "holds On tap's element hidden until its entrance (style.opacity; OT-31, WP-69)",
         };
 
         // The folders of each render target under a root; a violation is reported as "path relative to the root | rule"

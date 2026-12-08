@@ -26,7 +26,6 @@ namespace TileStories.Editor.Tests
         public void SetUp()
         {
             foreach (var p in Parts) EditorPartContext.SetOpen(p, null, true);
-            Show("global.on-tap");  // the session's folds never decide what is drawn
         }
 
         [TearDown]
@@ -56,6 +55,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator AFieldTyped_IsItsOwn_OneUndoStep_AndResetInheritsAgain()
         {
             _window = new PoiEditorWindowHost(TestWall.Load(), "_showGlobalMarker");
+            Show("global.on-tap");  // after the host: it opens on the level, the folds set here are this test's
             _window.SetWindowField("_selectedTab", "global");
             yield return _window.WaitForRepaint();
             var tap = Host.Record(WallRegistrations.OnTap).world;

@@ -41,6 +41,7 @@ namespace TileStories.Editor.Tests
         }
 
         private Host _host;
+        private OutlineFoldsPinned _folds;
         private POIEditorToolWindow _editor;
         private readonly Dictionary<string, Rect> _cells = new();
 
@@ -54,6 +55,7 @@ namespace TileStories.Editor.Tests
             POIEditorToolWindow.LodBandCellRectProbe = (column, row, rect) => _cells[column + "#" + row] = GUIUtility.GUIToScreenRect(rect);
             Host.Editor = _editor;
             Host.Repaints = 0;
+            _folds = new OutlineFoldsPinned();  // the session's outline folds never decide what is drawn
             _host = ScriptableObject.CreateInstance<Host>();
             _host.ShowUtility();
             _host.position = new Rect(40f, 40f, 900f, 1400f);
@@ -63,6 +65,7 @@ namespace TileStories.Editor.Tests
         [TearDown]
         public void TearDown()
         {
+            _folds?.Dispose();
             POIEditorToolWindow.LodBandCellRectProbe = null;
             Host.Editor = null;
             if (_host != null) _host.Close();

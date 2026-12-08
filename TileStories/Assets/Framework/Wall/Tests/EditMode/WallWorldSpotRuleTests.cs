@@ -10,6 +10,7 @@ namespace TileStories.Editor.Tests
     // scenes whose bands are the 18 screens of WallScreenBandRuleTests (so the band and the solver are proved together), then each rule alone.
     // The Lab's On tap spot scenes run on the same solver in WallWorldSpotOnTapScenesTests; the kept spot (Clamp, KeptOffset, SlideAt)
     // is WallPanelKeepRule's (WallOnTapPieceRulesTests)
+    [Category("Wall")]
     public class WallWorldSpotRuleTests
     {
         private static SpotBox Box(double[] b) => new SpotBox(b[0], b[1], b[2], b[3]);

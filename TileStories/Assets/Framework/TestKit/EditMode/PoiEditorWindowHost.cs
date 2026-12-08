@@ -54,13 +54,14 @@ namespace TileStories.Editor.Tests
         public bool Unsaved => (bool)typeof(POIEditorToolWindow).GetField("_hasUnsavedChanges", Instance).GetValue(Editor);
 
         // Opens the window on this config with one Global Scene section unfolded (e.g. "_showGlobalBadge")
-        private readonly (int Level, bool EditAs, bool OneOpen, bool[] Folds) _top;
+        private readonly (bool EditAs, bool OneOpen, bool[] Folds) _top;
+        private readonly OutlineFoldsPinned _folds;
 
         public PoiEditorWindowHost(WallConfigData config, string sectionFoldoutField)
         {
-            _top = (OutlineFolds.Level, ScopeBarPrefs.EditAsOpen, OutlineFolds.OneOpen,
+            _top = (ScopeBarPrefs.EditAsOpen, OutlineFolds.OneOpen,
                 System.Array.ConvertAll(EditorTopLine.Folds, f => EditorTopLine.IsOpen(f.Part)));
-            OutlineFolds.Level = OutlineFolds.NodeDepth;
+            _folds = new OutlineFoldsPinned();
             ScopeBarPrefs.EditAsOpen = true;
             OutlineFolds.OneOpen = false;
             foreach (var fold in EditorTopLine.Folds) EditorTopLine.SetOpen(fold.Part, false);
@@ -94,10 +95,10 @@ namespace TileStories.Editor.Tests
 
         public void Close()
         {
-            OutlineFolds.Level = _top.Level;
             ScopeBarPrefs.EditAsOpen = _top.EditAs;
             OutlineFolds.OneOpen = _top.OneOpen;
             for (int i = 0; i < EditorTopLine.Folds.Length; i++) EditorTopLine.SetOpen(EditorTopLine.Folds[i].Part, _top.Folds[i]);
+            _folds.Dispose();
             POIEditorToolWindow.TableCellRectProbe = null;
             POIEditorToolWindow.FieldRowRectProbe = null;
             Host.Editor = null;

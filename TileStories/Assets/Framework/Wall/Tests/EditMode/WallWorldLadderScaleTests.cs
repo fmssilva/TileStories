@@ -6,6 +6,7 @@ namespace TileStories.Editor.Tests
 {
     // The world's class table, ladder, scale and panel state (src/world/world.js D.wall.world, WORLD_LADDER, wall-panel.js wpReachPx,
     // wpLineWidth, wpMoved, wpHome; WC-W0): the Lab's own table and answers, then each rule alone
+    [Category("Wall")]
     public class WallWorldLadderScaleTests
     {
         [Test]

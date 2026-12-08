@@ -43,6 +43,13 @@ namespace TileStories.Editor
 
         public static void ForgetNode(string nodeId) => SessionState.EraseInt(NodePrefix + nodeId);
 
+        // A node's kept fold: true open, false closed, null none kept (it follows the level)
+        public static bool? KeptFold(string nodeId)
+        {
+            int state = SessionState.GetInt(NodePrefix + nodeId, -1);
+            return state < 0 ? null : state == 1;
+        }
+
         public static void OpenToLevel(EditorIndex.Tab tab, int level)
         {
             Level = level;

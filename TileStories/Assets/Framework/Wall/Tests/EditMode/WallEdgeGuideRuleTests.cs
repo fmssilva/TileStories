@@ -9,6 +9,7 @@ namespace TileStories.Editor.Tests
     // EdgeGuideRule (D3, AT-24/27/34..43; plan WC: WC-U2) on a phone's screen (390 x 844 pt), 1 pt per cm on the wall unless said: the
     // place's distance off the screen in metres, the stage between Squeezed from and Bursts at (the levels' pair), the look rule's
     // states over it, the first crossing with the screen's rectangle on the four edges, the squeeze and the blink
+    [Category("Wall")]
     public class WallEdgeGuideRuleTests
     {
         private const double W = 390, H = 844;

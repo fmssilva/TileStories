@@ -38,6 +38,7 @@ namespace TileStories.Editor.Tests
         }
 
         private Host _host;
+        private OutlineFoldsPinned _folds;
         private POIEditorToolWindow _editor;
         private WallConfigData _config;
         private readonly Dictionary<string, Rect> _screenRects = new();
@@ -71,6 +72,7 @@ namespace TileStories.Editor.Tests
 
             Host.Editor = _editor;
             Host.Repaints = 0;
+            _folds = new OutlineFoldsPinned();  // the session's outline folds never decide what is drawn
             _host = ScriptableObject.CreateInstance<Host>();
             _host.ShowUtility();
             _host.position = new Rect(40f, 40f, 1800f, 900f);
@@ -79,6 +81,7 @@ namespace TileStories.Editor.Tests
         [TearDown]
         public void TearDown()
         {
+            _folds?.Dispose();
             POIEditorToolWindow.TableCellRectProbe = null;
             Host.Editor = null;
             GUIUtility.keyboardControl = 0;

@@ -358,6 +358,9 @@ namespace TileStories.Editor.Tests
             // Block templates are Editor presets the card never reads; a block made from one is a pois[].card edit, live like any
             // (LivePlayModeStoryEditorTests.FromATemplate_...)
             { "card_settings.block_templates", "Editor-only presets: no runtime reader (LivePlayModeStoryEditorTests)" },
+            // The card on the wall's two world cells (4.9 rows, WorldRows): no running reader until the card joins the world container as
+            // a panel's content (plan WC W7); then the world applier's live push joins this matrix
+            { "card_settings.on_the_wall", "the card on the wall's world cells: no running reader until WC W7 (WallWorldClassResolverTests)" },
             // The guide: read when a tour step plays (GuideTourHost), never pushed into a running scene until the guide's block
             // builds its Editor rows (GuideTourSceneTests, VoicePackImporterTests)
             { "pois[].tour", "the guide script: read when the step plays (GuideTourSceneTests)" },

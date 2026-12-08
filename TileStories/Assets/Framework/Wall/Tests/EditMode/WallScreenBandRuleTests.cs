@@ -6,6 +6,7 @@ namespace TileStories.Editor.Tests
 {
     // The one free band (src/world/world.js worldBand; V9; WC-W0): the Lab's own answers on 18 screens (LabWorldExpected.Bands: a phone's
     // notch, search, bar, route strip, half sheet, Mini, the landscape rail, a tablet's), then each rule alone
+    [Category("Wall")]
     public class WallScreenBandRuleTests
     {
         public const double Margin = 16, Gap = 8;

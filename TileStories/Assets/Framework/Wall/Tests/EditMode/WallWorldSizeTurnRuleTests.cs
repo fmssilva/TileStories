@@ -6,6 +6,7 @@ namespace TileStories.Editor.Tests
 {
     // The world's size and turn (src/world/world.js worldSizePx, worldTurn; V9 section 2; WC-W0): the Lab's own answers for every class
     // at ten distances and two screens, and for the turn at eleven angles; then the V9 table, the 44 px minimum and the caps by hand
+    [Category("Wall")]
     public class WallWorldSizeTurnRuleTests
     {
         private static WorldTurnMode ModeOf(string m) =>
