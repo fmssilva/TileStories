@@ -88,6 +88,11 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] WP-115 · A barra de cima fica visível enquanto o guia fala · Dev 08 dez · WP5 K6 · MainScreenHost
 - [ ] WP-116 · Guia no meio ecrã e no ecrã inteiro: o painel do guia que já existia no cartão (↺ 10 s · botão do guia com o tempo à roda · voz a mexer · pausa · chevron para as opções do guia) + painel suave com uma linha pequena de legenda; confirmar o que o Unity tem e organizar numa maquete · Dev 08 dez (comentários WP5) · maquete WP6 · GuideMiniFace / cartão · WP6 rec.: painel no pé do cartão com a legenda (1 linha) dentro; ↺ 10 s · Azu+anel · onda · ⏸ · ↑ (48 pt, ordem do Mini); sai o ⌄ «esconder» do dock; ↑ abre o painel do guia do Lab sem «Aa» e ⇕; Azu do herói/flutuante escondem-se; prints wp6/
 - [ ] WP-117 · Tamanho dos painéis no mundo (On tap, tablet): estudar tamanho inicial físico no ecrã (ex. ~6 cm), depois a escala segue a distância entre ~20 % e 60 % do ecrã, mais zoom do próprio painel; telemóvel vs tablet · Dev 08 dez · estudo WC-S1 · WorldSpotRule / WorldClassResolver
+- [ ] WP-118 · Tamanho no mundo (modelo C): abre com 6 cm físicos no ecrã (cm pelo dpi), limitado a 20-60 % do lado curto e à faixa (WP-63); On tap e tablet, cada cliente pode mudar · Dev 08 dez (WC-S1, tudo recomendado) · WorldSizeRule / WorldClasses
+- [ ] WP-119 · Segue a distância a 50 %: tamanho = abertura × (S0/S)^0,5; zona morta ±10 %, suavizar ~0,3 s; Reduzir movimento só muda quando o visitante para · Dev 08 dez (WC-S1) · WorldSizeRule
+- [ ] WP-120 · Pinça do painel 0,6-3× por cima do tamanho automático, até 90 % do lado curto; os 60 % (≥ 40 % de parede para o zoom da câmara) valem só para o tamanho automático · Dev 08 dez (WC-S1) · WallPanelState
+- [ ] WP-121 · Limites contam pelo lado curto (rodar não muda nada); ⤢ = abrir de novo (6 cm à distância atual) · Dev 08 dez (WC-S1) · WorldSizeRule / WallPanelView
+- [ ] WP-122 · Sessão no tablet: registar o modelo e medir com régua uma barra de 6 cm no painel Dev (prova o Screen.dpi); WP-C6 (escala única + piso 44 pt) fechado, igual neste modelo · Dev 08 dez (WC-S1) · Dev panel
 
 ## Rejeitado / substituído
 ### Tablet (o cartão na parede)
