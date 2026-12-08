@@ -107,13 +107,13 @@ const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? FAM : process.env
   // ---------- [moved] ----------
   await toWall(); const c0 = await J('(function(){var t=ph.querySelector(".cwall .wpanel"),b=t.getBoundingClientRect();for(var i=1;i<10;i++)for(var j=1;j<10;j++){var x=b.left+b.width*i/10,y=b.top+b.height*j/10,h=document.elementFromPoint(x,y);if(h&&t.contains(h))return{x:x,y:y}}return{x:b.left+b.width/2,y:b.top+b.height/2,none:true}})()');
   await p.mouse.move(c0.x, c0.y); await p.mouse.down(); await p.mouse.move(c0.x + 20, c0.y - 30, { steps: 5 }); await p.mouse.move(c0.x + 40, c0.y - 80, { steps: 6 }); await p.mouse.up(); await W(300);
-  const m1 = await J('{moved:wpMoved(ui.cw),dy:ui.cw.dy,home:!!ph.querySelector(\'.cmini [data-cmini="home"]\')}');
-  await tap('.cmini [data-cmini="home"]'); await W(300); const m2 = await J('{moved:wpMoved(ui.cw),home:!!ph.querySelector(\'.cmini [data-cmini="home"]\')}');
+  const m1 = await J('{moved:wpMoved(ui.cw),dy:ui.cw.dy,home:!!ph.querySelector(\'.cmini [data-cmini="home"]\')}');   // WP-107: the Mini has no Back to its place
+  await R('wpHome(ui.cw);""'); await W(300); const m2 = await J('{moved:wpMoved(ui.cw),home:!!ph.querySelector(\'.cmini [data-cmini="home"]\')}');
   await p.mouse.move(c0.x, c0.y); await p.mouse.down(); await p.mouse.move(c0.x - 40, c0.y - 60, { steps: 6 }); await p.mouse.up(); await W(200);
   const c1 = await J('(function(){var t=ph.querySelector(".cwall .wpanel"),b=t.getBoundingClientRect();for(var i=1;i<10;i++)for(var j=1;j<10;j++){var x=b.left+b.width*i/10,y=b.top+b.height*j/10,h=document.elementFromPoint(x,y);if(h&&t.contains(h))return{x:x,y:y}}return{x:b.left+b.width/2,y:b.top+b.height/2,none:true}})()');
   await p.mouse.click(c1.x, c1.y); await W(80); await p.mouse.click(c1.x, c1.y); await W(300); const m3 = await J('{moved:wpMoved(ui.cw),home:!!ph.querySelector(\'.cmini [data-cmini="home"]\')}');
-  ok('[moved] a real drag moves the tablet and Back to its place shows in the Mini; its tap puts it back (the button goes); a double tap does too',
-    m1.moved && m1.dy < -40 && m1.home && !m2.moved && !m2.home && !m3.moved && !m3.home, { m1, m2, m3 });
+  ok('[moved] a real drag moves the tablet and the Mini shows no Back to its place (WP-107); putting it back clears the move; a real double tap does too',
+    m1.moved && m1.dy < -40 && !m1.home && !m2.moved && !m2.home && !m3.moved && !m3.home, { m1, m2, m3 });
   tsec('moved');
 
   await R(base);
