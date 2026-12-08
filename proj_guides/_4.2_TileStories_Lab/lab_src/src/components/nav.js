@@ -91,7 +91,9 @@ componentDef("subRow",{name:"Sub-row",family:"nav",cls:"ts-subrow",unity:"SubRow
   html:function(p){var o=p.open==null?-1:p.open,it=p.items||[],rad=p.layout==="radial",b=function(x,st){return x.html||compHtml("button",{label:x.label,icon:x.icon,kind:"tonal",size:"s",hook:x.role?"ts-btn--role ts-btn--role-"+x.role:"",state:st,attrs:x.attrs})};
     return'<div class="'+compCls("subRow",[o>=0?"open":"",it.length?"":"alone"],p)+'"'+(p.attrs||"")+'>'+(it.length?'<div class="ts-subrow__main">'+it.map(function(x,i){
         return'<span class="ts-subrow__cell'+(i===o?" ts-subrow__cell--open":"")+'">'+b(x,i===o?"open":"")+(i===o?COMPONENTS.subRow.tab()+(rad?COMPONENTS.subRow.fan((p.subs||[]).map(function(s){return{html:b(s,"")}})):""):"")+'</span>'}).join("")+'</div>':"")+
-      (o>=0&&!rad?'<div class="ts-subrow__row"><i class="ts-subrow__rule"></i><div class="ts-subrow__subs">'+(p.subs||[]).map(function(s){return b(s,"")}).join("")+'</div></div>':"")+'</div>'},
+      (o>=0&&!rad?'<div class="ts-subrow__row"><i class="ts-subrow__rule"></i><div class="ts-subrow__subs">'+(p.subs||[]).map(function(s){return s.html||COMPONENTS.subRow.compact(s)}).join("")+'</div></div>':"")+'</div>'},
+  /* OT-57/64 (round OT-L): the second row's buttons are compact: the icon over its word on one line (32 pt seen, 44 pt to the touch) */
+  compact:function(s){return compHtml("iconButton",{icon:s.icon,label:s.label,size:"s",context:"content",attrs:s.attrs,hook:"ts-subrow__sub"})},
   /* the short line under the open button (a host drawing its own buttons puts it in the open one's cell) */
   tab:function(){return'<i class="ts-subrow__tab" aria-hidden="true"></i>'},
   cell:function(h,fan){return'<span class="ts-subrow__cell ts-subrow__cell--open">'+h+COMPONENTS.subRow.tab()+(fan||"")+'</span>'},

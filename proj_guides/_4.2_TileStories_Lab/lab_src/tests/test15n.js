@@ -32,7 +32,7 @@ const { chromium, labUrl } = require('./pw');
   await p.goto(labUrl('#probe', {})); await p.waitForFunction(() => window.LAB && window.LAB.run, null, { timeout: 90000 }); await W(1500);
   const base = 'if(G.gd){G.gd.manual=true;if(G.gd.cur)gdStop("t15n")}P.guide.mute=true;P.introSeen=true;P.profile.asked=true;var ob=ph.querySelector(".onb");if(ob)ob.remove();ui.fbx.consent=false;fbConsentDraw();D.app.welcome.on=false;D.wall.routeRules.ambient.on=false;setWall("lisbon");setProfile("lang","en");P.profile.audience="expert";P.profile.motion="phone";P.profile.text="m";twMotion("");emit("profileChanged","audience");closeOverlays();tapClose();ui.camZoom=1;camTurn(0,0,0);';
   const look = (st, md) => `P.profile.theme="${st}";P.profile.mode="${md}";emit("profileChanged","theme");`;
-  const reset = 'otsCell("D.app.onTap.recipe",TAP_STYLE_RECIPE[P.profile.theme]);TAP_PART_ORDER.forEach(function(k){otsCell("D.app.onTap.compose."+k,"recipe")});';
+  const reset = 'otsCell("D.app.onTap.recipe",themeOnTapOf(P.profile.theme));TAP_PART_ORDER.forEach(function(k){otsCell("D.app.onTap.compose."+k,"recipe")});';
   const scene = id => J(`Promise.resolve((function(){var s=AGSCENES.filter(function(x){return x.id==="${id}"})[0];s.setup();return s.act()})()).then(function(r){return[r[0],r[1],r[2]]})`);
   const click = async sel => { const l = p.locator(sel).first(); if (!(await l.count())) return false; await l.scrollIntoViewIfNeeded(); await l.click(); await W(350); return true };
   const undoN = () => J('undoCan().undo');

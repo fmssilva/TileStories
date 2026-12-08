@@ -158,3 +158,9 @@
 /* the pointers' and the tour Bead's arrow: the chevron alone (the Edge indicator's) */
 .ts-pointer__arrow .ts-edge__chev,.wt-arrow .ts-edge__chev{width:var(--ts-icon-size);height:var(--ts-icon-size)}
 .wtour .wt-arrow .ts-edge__chev{transform:rotate(var(--wta,0deg))}
+/* OT-71/77 (round OT-L): Premium's second row is a raised row with volume above its panel, one glass level up like a tab: its corners
+   round (all four, under the thick top line too), the lines closer together. Playful's is drawn by the hand generator (its own rule) */
+.ts-subrow:not(.ts-subrow--alone) .ts-subrow__row{background:var(--ts-sheet-open);border-radius:var(--ts-radius-l);overflow:hidden;padding:0 var(--ts-space-1);box-shadow:var(--ts-shadow-raised)}
+.ts-subrow:not(.ts-subrow--alone) .ts-subrow__rule{margin:0 calc(-1 * var(--ts-space-1))}
+.ts-style-balloons .ts-subrow:not(.ts-subrow--alone) .ts-subrow__row{background:none;box-shadow:none;overflow:visible;padding:0}
+.ts-subrow__subs .ts-subrow__sub{flex:none}

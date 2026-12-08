@@ -192,3 +192,13 @@
 .tapc .tcp--held .tcp-idle{animation-play-state:paused}
 @keyframes tcpBob{from{translate:0 0}to{translate:0 calc(-1 * var(--tcp-amp))}}   /* tween: EffectDirector idle_bob (a translate, at most 4 pt) */
 @keyframes tcpSway{from{rotate:calc(-1 * var(--tcp-tilt))}to{rotate:var(--tcp-tilt)}}   /* tween: EffectDirector idle_sway (a turn about its centre) */
+/* round OT-L, the open bunch on a portrait band (OT-62, AT-23/26/33): every button balloon is the «Balão completo»: the pear with its knot
+   (handOutline balloon), turned to its line (tcpTiesDraw); its word on a ribbon knotted round its line (tcpRibbon), so the label under
+   the disc only names it for the screen reader. The split knot where the small lines leave the main one (OT-74) */
+.tapc .tcp--b-balloon:not(.tcp--land) .tcp-bunch__item:not(.tcp-bunch__item--pic) .ts-ibtn__disc.ts-ibtn__disc{--hand:balloon;height:auto;aspect-ratio:44 / 54}
+.tapc .tcp--b-balloon:not(.tcp--land) .tcp-bunch__item:not(.tcp-bunch__item--pic) .ts-ibtn__label{position:absolute;opacity:0;pointer-events:none}
+.tapc .tcp-ribs{z-index:1}
+.tapc .tcp-ties__knot{fill:var(--ts-ontap-line);stroke:var(--ts-ontap-halo);stroke-width:1.4px}
+.tapc .tcp-rib__band,.tapc .tcp-rib__tail{stroke:var(--ts-ontap-halo);stroke-width:1.4px;stroke-linejoin:round}
+.tapc .tcp-rib__tail{fill:color-mix(in srgb,var(--rib) 72%,var(--ts-ontap-halo)) /* unity: FullBalloonView tape (9-slice sprite + Label) */}
+.tapc .tcp-rib__word{font-weight:700;font-size:var(--ts-size-caption);font-family:var(--ts-font-body);text-anchor:middle}

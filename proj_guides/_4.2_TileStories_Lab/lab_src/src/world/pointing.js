@@ -66,7 +66,10 @@ function pointersFit(root){var ps=[].slice.call(root.querySelectorAll(".mn-ptr")
       .concat([].map.call(ph.querySelectorAll(".gbtn-wrap,.rt-offer,.ts-sysdock > *"),rb)).concat(ptrAzuBox(root,bar,rb,band))
       /* round P10.4 (the P10.3 review: in the wake shot the palace's pointer lay over the Arched gate's name): during a tour on the wall the
          told place's name on the wall (WORLD.placed, the phone's px) and its marker are obstacles too */
-      .concat(tour?ptrToldBoxes():[]).filter(function(r){return r.r>r.l}),placed=[];
+      .concat(tour?ptrToldBoxes():[])
+      /* round OT-L (WC-L2 review, cw_2m prints): an open On tap panel (or its small panel at the edge) is an obstacle: a pointer to another
+         place goes over or under it, never across it. Unity: the open WallPanelView registers its rect in KeepOutRegistry */
+      .concat([].map.call(ph.querySelectorAll(".tapc:not(.tapdet):not(.tapc--gone) .tap-float,.ts-edge__small"),rb)).filter(function(r){return r.r>r.l}),placed=[];
   ps.sort(function(a,b){return parseFloat(a.style.top)-parseFloat(b.style.top)}).forEach(function(el){var h=el.offsetHeight,w=el.offsetWidth,x=parseFloat(el.style.left),y=parseFloat(el.style.top),
       W=ph.offsetWidth,m=gap,left=el.classList.contains("at-l")?x:el.classList.contains("at-r")?x-w:x-w/2;
     left=Math.max(m+sideL,Math.min(W-m-sideR-w,left));y=Math.max(t0+h/2,Math.min(b0-h/2,y));

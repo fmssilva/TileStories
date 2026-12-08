@@ -18,6 +18,7 @@ function handDeep(c){var a=handCol(c),r=a[0]/255,g=a[1]/255,b=a[2]/255,mx=Math.m
   q=h<1?[C,X,0]:h<2?[X,C,0]:h<3?[0,C,X]:h<4?[0,X,C]:h<5?[X,0,C]:[C,0,X];return handHex(q.map(function(v){return(v+m)*255}))}
 function handLip(s){return handDark(s)&&s.face&&handCol(s.face)[3]>0.5&&handRatio(s.face,s.ground)>=3?handDeep(s.face):s.lipCol||handInk(s)}
 function handOutline(s,step){var w=s.w,h=s.h,y0=0,hh=h;if(s.band){y0=(h-s.band)/2;hh=s.band}
+  if(s.shape==="balloon")return handPear(w,h,step);
   if(s.shape==="circle"){var rx=w/2,ry=h/2,n=Math.max(28,Math.round(Math.PI*(rx+ry)/step)),out=[];for(var i=0;i<n;i++){var a=-Math.PI/2+2*Math.PI*i/n;out.push([rx+rx*Math.cos(a),ry+ry*Math.sin(a)])}return out}
   if(s.shape==="hill"){var m=Math.max(24,Math.round(Math.PI*(w/2+h)/2/step)),p=[];for(var j=0;j<=m;j++){var b=Math.PI+Math.PI*j/m;var q=[w/2+w/2*Math.cos(b),h+h*Math.sin(b)];if(j===0||j===m)q.open=true;p.push(q)}
     for(var k=1;k<8;k++){var z=[w-w*k/8,h];z.open=true;p.push(z)}return p}
@@ -27,6 +28,15 @@ function handOutline(s,step){var w=s.w,h=s.h,y0=0,hh=h;if(s.band){y0=(h-s.band)/
   var ring=shapeRing(x0,y0,ww,hh,r,step,tl);
   if(s.open==="b")ring.forEach(function(q){if(q[1]>=y0+hh-0.5&&q[0]>x0+r*0.6&&q[0]<x0+ww-r*0.6)q.open=true});
   return ring}
+// AT-26/33: the balloon shape, a hand-drawn pear (wider at the top, narrowing HAND_PEAR to a soft point) with its knot under it, where the
+// line ties (the «Balão completo», every balloon of the On tap; Unity: TsRoughFrame shape Balloon)
+var HAND_PEAR=0.17;
+function handPear(w,h,step){var kn=Math.max(6,Math.min(16,h*0.14)),cx=w/2,rx=w/2,ry=(h-kn)/2.1,cy=ry,n=Math.max(40,Math.round(Math.PI*(rx+ry)/step)),out=[],kw=Math.max(2.6,w*0.06);
+  for(var i=0;i<n;i++){var a=-Math.PI/2+2*Math.PI*i/n,c=Math.cos(a),sn=Math.sin(a),dn=Math.max(0,sn),wk=1-HAND_PEAR*dn*(0.55+0.45*dn),x=cx+rx*c*wk,y=cy+ry*sn+(dn>0?ry*0.1*Math.pow(dn,5):0);
+    if(sn>0.9&&Math.abs(x-cx)<kw)continue;out.push([x,y])}
+  /* the knot: the neck closes in, then a small flared tie under it (clockwise: right to left along the bottom) */
+  var k=out.findIndex(function(p,j){return j>0&&out[j-1][0]>cx&&p[0]<cx&&p[1]>cy}),yb=cy+ry*1.1;if(k<0)k=Math.round(out.length/2);
+  out.splice(k,0,[cx+kw,yb-0.5],[cx+kw*0.6,yb+kn*0.35],[cx+kw*1.8,h-0.6],[cx-kw*1.8,h-0.6],[cx-kw*0.6,yb+kn*0.35],[cx-kw,yb-0.5]);return out}
 function handCentre(s,P,R,amp){var N=P.length,ph=[R()*6.28,R()*6.28,R()*6.28,R()*6.28],per=0;
   for(var i=0;i<N;i++){var a=P[i],b=P[(i+1)%N];per+=Math.hypot(b[0]-a[0],b[1]-a[1])}
   var k1=Math.max(2,Math.round(per/170)),k2=Math.max(3,Math.round(per/60)),k3=Math.max(2,Math.round(per/120));

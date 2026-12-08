@@ -203,3 +203,10 @@
 .ts-style-balloons .ts-ibtn--selected:not(.ts-ibtn--main):not(.ts-ibtn--positive):not(.ts-ibtn--warning):not(.ts-ibtn--destructive) .ts-ibtn__disc.ts-ibtn__disc{--hand-face:var(--ts-ink);color:var(--ts-sheet-open)}
 .ts-style-balloons .ts-ibtn.ts-ibtn--open .ts-ibtn__disc.ts-ibtn__disc{translate:0 calc(var(--ts-space-1) * -0.5)}
 .ts-motion-reduced.ts-style-balloons .ts-ibtn__disc,.ts-motion-reduced .ts-style-balloons .ts-ibtn__disc{transition:none}
+/* AT-25 (round OT-L): CTA = the button's normal face lit by the wall's gold (--ts-wall-mark, one gold in both looks; ring and halo from the
+   AT-43 glow tokens per look x mode), a touch raised; Selected stays the face painted strong; CTA + Selected = both. Playful's frame is
+   drawn (no box-shadow): the same light as drop-shadows. Unity: TsHalo sprite behind the disc (ring + halo) */
+.ts-ibtn--cta .ts-ibtn__disc{translate:0 calc(var(--ts-space-1) * -0.5);box-shadow:0 0 0 var(--ts-glow-ring-w,2px) color-mix(in srgb,var(--ts-wall-mark) calc(var(--ts-glow-ring-a,1) * 100%),transparent),
+  0 0 calc(var(--ts-glow-halo-blur,12) * 1px) calc(var(--ts-glow-halo-spread,2) * 1px) color-mix(in srgb,var(--ts-wall-mark) calc(var(--ts-glow-halo-a,.4) * 100%),transparent) /* unity: sprite */}
+.ts-style-balloons .ts-ibtn--cta .ts-ibtn__disc.ts-ibtn__disc{box-shadow:none;filter:drop-shadow(0 0 calc(var(--ts-glow-ring-w,2px) * 1.5) color-mix(in srgb,var(--ts-wall-mark) calc(var(--ts-glow-ring-a,1) * 100%),transparent))
+  drop-shadow(0 0 calc(var(--ts-glow-halo-blur,11) * 1px) color-mix(in srgb,var(--ts-wall-mark) calc(var(--ts-glow-halo-a,.4) * 100%),transparent)) /* unity: sprite */}
