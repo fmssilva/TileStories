@@ -162,9 +162,9 @@ Atualizado: 08 dez.
 1. **Cartão: fluxo + guia no cartão** (WP7 `FBvirzL9gJL1NWT4f7mjA9`, WP-110..134): U-DC3 Unity 100 % + L-DC3 Lab ~50 % — agora.
 2. **Tab App: valores globais em todo o lado** (U-GL1 vidro por papel ✓ 4e4018a; a seguir: linhas «Panel glass»/«Sheet glass» no Editor, varrer literais que restam, Lab apanha os tokens Unity-ahead; ThemeParity.UnityAhead vazio).
 3. **Efeitos e animações** (E3-E9, `plans/FX_kit_efeitos_plano.md`; papéis na tab App, abrir da origem, parallax): antes de fechar On tap e cartão, porque os tocam.
-4. **Fechar world container** (marcadores por cima do painel com pinça, «Through time» vs Guia no tablet deitado, OT-118 na parede real, etiqueta espelhada → wall-markers).
+4. **Fechar world container** (marcadores por cima do painel com pinça, «Through time» vs Guia no tablet deitado, OT-118 na parede real, etiqueta espelhada → wall-markers, On tap a 6× por baixo do símbolo de um vizinho (teste OnTapGuide_OpensTheTablet… vermelho desde U-WC3), pílula «⤢ 2×» fantasma por trás do cartão inteiro).
 5. **Fechar On tap** (OT-123 Guia CTA, botões 41 pt, arco/radial OT-16, camadas reais).
-6. **Detail card** (conteúdo do cartão: faixa «Listen», fundo Playful, blocos) — fecha a utilização base.
+6. **Detail card** (conteúdo do cartão: faixa «Listen», fundo Playful, blocos, «Start the guide» no herói WP-134, perguntas sugeridas por lugar WP-135) — fecha a utilização base.
 7. **Revisão entrada → On tap → cartão** (prints 4 estilos) + **docs finais por domínio** (resumo + prints + 4 dimensões) → fechar com `domain-review` à ordem dele. Lab ~50 % em tudo isto → avisá-lo para escolher o domínio seguinte.
 8. **Depois (rec., a confirmar com ele):** Pesquisa (`domains/search-games/`, base de percursos e jogos) → Marcadores/LOD + animações da parede (Vida da parede) → Percursos e jogos → Guia IA (com o sistema consolidado) → Tempo → Avisos RA (AR-C1/C2) → Inquéritos.
 - **Antes da sessão no tablet:** FULL + DeviceBuild na véspera (régua 6 cm, toque real, gestos).
