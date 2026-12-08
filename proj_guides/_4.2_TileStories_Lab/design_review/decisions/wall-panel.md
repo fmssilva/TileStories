@@ -129,3 +129,10 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] WP-102 · Gestos sem confusão: o toque é de quem está debaixo do 1.º dedo (ScreenUIHit.Claim); no painel = painel, fora = câmara/parede; tabela de cenários no plano WC §3 «Gestos: quem fica com o toque»; enquanto agarrado (mover/pinça) o painel ganha a luz dourada suave dos CTA por trás, o mesmo efeito de «selecionado» da tab App (GlowRule/TsHalo), nunca um efeito novo · Dev 08 dez · plano WC · WallPanelView, ARZoomGestureInput
 - [ ] WP-103 · «One corner button» (WP-101): um ⤢ pequeno de vidro no mesmo canto da pílula; toque = volta a 1× com zoom, senão um passo de zoom; pílula = chip «suggestion» da tab App (⤢ + «2×», 88 %) · worker U-OT8 08 dez · ZoomControlView
 - [ ] WP-104 · O ⤢ de repor (WP-100) e a luz de agarrado (WP-102) seguem o corpo do conteúdo: painel = canto superior direito, meio fora, luz em caixa de cantos 16; balão = rebordo de cima, à direita do meio, luz em elipse; TsHalo ganha a forma «box» (cantos) · worker U-OT8 08 dez · WallPanelView, TsHalo
+
+### WP2 comentários (08 dez)
+- [ ] WP-105 · Guiar na borda (2 m / 4 m, deslizar, espremer, painel pequeno) é do world container para todos os clientes; configurável na App e na parede, e cada cliente pode alterar (célula por cliente, «Own · Reset») · Dev 08 dez · plano WC · EdgeGuideRule, WorldClassResolver.GuideOf
+- [ ] WP-106 · A linha do tablet é a do contentor: a mesma ondulada do On tap (estilo da linha por tema; Premium branca a estudar) · Dev 08 dez · WP2 tab__playful · WorldLineRule
+- [ ] WP-107 · Mini: sai «Back to its place» (o ⤢ do painel faz isso, WP-100) · Dev 08 dez («talvez»; rec. sim) · WP2 tabmoved · Mini
+- [ ] WP-108 · Guia no Mini: botão «recuar 10 s» à esquerda do botão do guia · Dev 08 dez · WP2 aztalk · Mini
+- [ ] WP-109 · Fluxos do cartão (About vs Guia; a meio, ecrã inteiro, tablet + Mini; chevron ↑/↓; ecrã ↔ parede; Média sobre o tablet) estudados numa maquete de percursos no domínio do cartão, com todas as variantes juntas · Dev 08 dez · WP3 (a fazer) · —

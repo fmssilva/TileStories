@@ -135,3 +135,13 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] OT-108 · Balão principal opção A: volume (gradiente quente, brilho em cima à esquerda, sombra na orla) + lábio dourado por baixo como os botões-balão; um valor no material Balloon da tab App (B e C ficam como opções) · Dev 08 dez · OT7 bala__* · Balloon.uss, theme
 - [ ] OT-109 · Fios do cacho em S natural por trás do balão principal, sem o contornar à força; os fios atuais do Lab são a referência para o Unity · Dev 08 dez («estas estão bem, fazer assim no Unity») · OT7 str_lab · FullBalloonRule
 - [ ] OT-110 · Lábio dourado do balão principal (OT-108): token --ts-full-balloon-main-lip = --ts-accent no Balloon.uss (grossura --ts-space-1); passar para o tema/material Balão da tab App quando o exportador de tema for portado · worker U-OT8 08 dez · Balloon.uss
+
+### U-OT8 comentários (08 dez)
+- [ ] OT-111 · Todas as linhas do cacho com a mesma espessura (a do balão principal estava mais fina) · Dev 08 dez · u_ot8 open_playful_light · OnTapView, FullBalloonRule
+- [ ] OT-112 · A luz de agarrado segue a forma real dos balões (por trás de cada balão), nunca um círculo · Dev 08 dez · u_ot8 held_playful · TsHalo, WallPanelView
+- [ ] OT-113 · Premium Sub-row: chevron mais acima, mesmo na linha; a linha vai até à ponta da Sub-row; o botão que passa o limite desvanece (fade sobre o botão) · Dev 08 dez · u_ot8 media_premium · SubRowView, Nav.uss
+- [ ] OT-114 · Playful: o topo do pergaminho junto ao botão Média; desenrola de Média para baixo · Dev 08 dez · u_ot8 media_playful · OnTapView
+- [ ] OT-115 · Linha principal um pouco mais ondulada · Dev 08 dez · OT7 rec_open__playful · WorldLineRule (onda)
+- [ ] OT-116 · Balões secundários: balão normal de 2 camadas, sem o «botão» por baixo · Dev 08 dez · OT7 rec_open__playful · FullBalloonView
+- [ ] OT-117 · Sub-row: botões mais juntos; o efeito «continua» só na borda do contentor quando não há espaço · Dev 08 dez · OT7 rec_med__premium · SubRowView
+- [ ] OT-118 · Playful + Média: o cacho só desliza, não encolhe (escala do corpo Playful perto da do Lab, ~0,78) · Arq. 08 dez (rec., sem objeção) · u_ot8 · WorldClassResolver / OnTapView

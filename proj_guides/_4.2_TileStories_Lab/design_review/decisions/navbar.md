@@ -35,3 +35,8 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] NB-C1 · V7m à espera do OK dele (destaque A) · por confirmar · V7m · —
 - [ ] NB-C2 · NB-06 (barra sobe no escolhido) e o destaque A (disco aceso acima da fila) no mesmo botão (✦ escolhido): qual sobe? · rec.: um só levantamento; o escolhido deforma a barra, o destaque mantém só a luz e o volume · Dev 08 dez, V7m · —
 - [ ] NB-C3 · Build V7m (e44d65d) tirou o «disco levantado como escolhido» do cartão; NB-06 repõe-no nas duas barras · rec.: próxima ronda da barra · e44d65d · components/nav.css
+
+### UAR1 comentários (08 dez)
+- [ ] NB-55 · CTA ✦ menos subido: o centro a ~1/3 acima do topo da barra (não a meio do limite) · Dev 08 dez · uar1 rest/states · TsNavBar, Nav.uss
+- [ ] NB-56 · Ícone do ✦ dourado dentro do botão (cor no ícone) · Dev 08 dez · uar1 rest · TsNavBar
+- [ ] NB-57 · Unity: um pouco mais de volume e luz/brilho nos contornos dos componentes (como o Lab) · Dev 08 dez · uar1 rest · theme (Surface/Glass)
