@@ -3141,7 +3141,7 @@
        "sub": "every piece placed on the wall: the general rules, the classes, guiding to its place; who uses it",
        "help": "The world container, defined once for the app (WP-67): the general rules (the screen band, the default turn cap, under an open control; who gives way and how far it reads, read only), the classes table (a row each), Guiding to the place (2 m / 4 m) and a read-only list of who uses it. A wall only changes it (Marker Config › 2.5); each piece changes its own cell in its own node. Who wins: the piece › the wall › the App tab › the code.",
        "block": "M3",
-       "shown": "planned",
+       "shown": "built",
        "data": [
         "app/world.json (band, turn cap, under controls, classes, guide)"
        ],
@@ -7841,7 +7841,7 @@
      "sub": "what this wall changes of the App tab's In the world (1.2.11): the same fields, empty = the App's; how markers face, thin out, zoom and make room",
      "help": "Only this wall's changes to the world container (the App tab's 1.2.11 In the world: the screen band, the default turn cap, under an open control, the classes, guiding to the place), each field empty = the App's; then Unity's existing sections, kept as they are (the Lab draws them locked).",
      "block": "M3",
-     "shown": "built (part)",
+     "shown": "built",
      "data": [
       "world.json (this wall's changes: the same fields as app/world.json; no file = the App's)",
       "orientation_settings",
@@ -8121,7 +8121,7 @@
      "sub": "what a tap on a place shows: its looks, its buttons, where it stands",
      "help": "What a tap on a place shows: its looks [D], the app's default, and the Immersive card's float composed from parts (a Recipe per Style, each part overridable).",
      "block": "M3",
-     "shown": "planned",
+     "shown": "built",
      "data": [
       "D.app.onTap",
       "D.app.onTap.compose",
@@ -8804,7 +8804,7 @@
        "help": "One clock per wall, written only through one setter; every surface reads it. The time control offers the stops.",
        "note": "Time is one of the domains, and a findable node (P4; editor.md §8 #2).",
        "block": "M4",
-       "shown": "built (part)",
+       "shown": "built",
        "data": [
         "D.wall.time",
         "D.wall.dateSounds",
@@ -11314,7 +11314,7 @@
      "sub": "the card as the tablet beside its place: what it shows",
      "help": "Presentation only: the card on the wall is the phone's card itself, drawn at 390 px and scaled; which blocks it shows. Its place, size and turn are the Wall panel's (2.5).",
      "block": "M2",
-     "shown": "planned",
+     "shown": "built (part)",
      "data": [
       "D.card.onWall"
      ],
@@ -17724,9 +17724,9 @@
   "later": 66,
   "itemLists": 17,
   "shown": {
-   "built": 25,
-   "built (part)": 23,
-   "planned": 47,
+   "built": 29,
+   "built (part)": 22,
+   "planned": 44,
    "later": 6,
    "LAB": 3
   },

@@ -21,10 +21,18 @@ namespace TileStories.Tests
     {
         private const string Place = "painting";
         private readonly System.Collections.Generic.List<GameObject> _hidden = new();
+        // The settings a test handed On tap live, put back after it (the session outlives the test)
+        private TileStories.Data.OnTapSettings _settingsBefore;
 
         [UnityTearDown]
         public IEnumerator Leave()
         {
+            if (Session != null && _settingsBefore != null)
+            {
+                OnTapHost.Of(Session).Close(false);
+                OnTapHost.Of(Session).Use(_settingsBefore);
+            }
+            _settingsBefore = null;
             if (Session != null)
             {
                 GuideTourHost.Of(Session)?.Runner?.Stop();
@@ -253,6 +261,34 @@ namespace TileStories.Tests
             Assert.AreNotEqual(EdgeStage.InView, Host.Panel.Guide.Stage, "off the screen: the edge guide's stage");
             Assert.AreEqual(Place, Host.OpenPoiId, "On tap stays open, guided to its place");
             yield return Print("edge_premium");
+        }
+
+        // Marker Config > 2.7 live (the POI Editor's push: LivePlayModeOnTapApplier > OnTapHost.Use): a row edited while On tap is open opens it
+        // again on the same place with the edit: a Body cell of Balloon turns Premium's panel into the bunch, a button taken out of the row
+        // leaves it; with an entrance after the line (Grow) the float stays hidden until its line has drawn in, then enters (U-OT6 Q3: no frame of the panel before its entrance)
+        [UnityTest]
+        public IEnumerator ARowEdit_ReachesTheOpenOnTap_AndTheFloatWaitsForItsLine()
+        {
+            yield return Open("premium");
+            Assert.IsFalse(Host.View.Balloon, "precondition: Premium's panel (Fan-out's Card body)");
+            _settingsBefore = JsonUtility.FromJson<TileStories.Data.OnTapSettings>(JsonUtility.ToJson(Host.Settings));
+            var edit = JsonUtility.FromJson<TileStories.Data.OnTapSettings>(JsonUtility.ToJson(Host.Settings));
+            edit.compose.Add(new TileStories.Data.TapComposeCells { part = OnTapComposeRule.Body, cells = { new ScopeCell("theme:premium|mode:light", "balloon") } });
+            // - an entrance after the line (Fan-out's own, Fly from the marker, leaves with the line: OnTapComposeRule.EntranceAfterLine)
+            edit.compose.Add(new TileStories.Data.TapComposeCells { part = OnTapComposeRule.Entrance, cells = { new ScopeCell("theme:premium|mode:light", "grow") } });
+            edit.buttons.RemoveAll(b => b.action == "save");
+            Host.Use(edit);
+            yield return null;
+            yield return null;
+            Assert.AreEqual(Place, Host.OpenPoiId, "open again on the same place (the next frame)");
+            Assert.IsTrue(Host.View.Balloon, "Compose > Body Balloon: the bunch");
+            Assert.IsNull(Host.View.Button("save"), "Save taken out of Buttons: gone from the row");
+            Assert.AreEqual(0f, Host.View.style.opacity.value, 0.001f, "hidden while its line draws in");
+            yield return null;
+            Assert.AreEqual(0f, Host.View.resolvedStyle.opacity, 0.01f, "still hidden the next frame (no flash)");
+            yield return new WaitForSecondsRealtime(1f);
+            Assert.AreEqual(1f, Host.View.resolvedStyle.opacity, 0.01f, "entered once the line reached it");
+            yield return Print("live_body_balloon");
         }
     }
 }

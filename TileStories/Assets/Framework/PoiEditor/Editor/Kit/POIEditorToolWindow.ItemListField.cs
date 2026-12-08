@@ -18,8 +18,9 @@ namespace TileStories.Editor
         private const float ItemListMoveWidth = 22f;
         private const float ItemListTextWidth = 90f;
 
-        // Draw one item list in place (the list is edited directly)
-        internal static void DrawItemListField(List<ItemRef> items, ItemListSpec spec, ActionRegistry registry)
+        // Draw one item list in place (the list is edited directly). inner: what an item holds, drawn under its line, indented (its
+        // words, a sub-list: locality, a Media item's sub-buttons inside it)
+        internal static void DrawItemListField(List<ItemRef> items, ItemListSpec spec, ActionRegistry registry, System.Action<ItemRef> inner = null)
         {
             if (items == null || spec == null || registry == null) return;
             var choices = registry.Choices(spec.Scope);
@@ -32,7 +33,8 @@ namespace TileStories.Editor
                 int picked = EditorGUILayout.Popup(options.SelectedIndex, options.Labels);
                 if (picked != options.SelectedIndex) ItemListEdits.Pick(item, registry.Find(options.KeyAt(picked)));
                 item.icon = EditorGUILayout.TextField(item.icon, GUILayout.Width(ItemListTextWidth));
-                item.word = EditorGUILayout.TextField(item.word, GUILayout.Width(ItemListTextWidth));
+                // - a host that draws the item's words under it (inner) shows them by name, never their key
+                if (inner == null) item.word = EditorGUILayout.TextField(item.word, GUILayout.Width(ItemListTextWidth));
                 using (new EditorGUI.DisabledScope(i == 0))
                     if (GUILayout.Button(new GUIContent("^", "Move earlier"), GUILayout.Width(ItemListMoveWidth))) ItemListEdits.Move(items, i, -1);
                 using (new EditorGUI.DisabledScope(i == items.Count - 1))
@@ -44,6 +46,9 @@ namespace TileStories.Editor
                     ItemListEdits.Remove(items, i);
                     GUIUtility.ExitGUI();
                 }
+                if (inner != null)
+                    using (new EditorGUI.IndentLevelScope())
+                        inner(item);
             }
             DrawAddButtonRow("+ Add " + spec.ItemWord, () => ItemListEdits.Add(items, registry, spec), out _, out _);
             foreach (var problem in ItemListRule.Problems(items, registry, spec))

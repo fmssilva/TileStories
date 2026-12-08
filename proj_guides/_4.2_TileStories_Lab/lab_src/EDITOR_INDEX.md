@@ -107,7 +107,7 @@ No tag means every depth and every audience.
 
 ## 4 · The tree
 
-Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 104 nodes, 822 rows (718 decided, 38 Unity-only, 66 later; 17 item lists). Nodes shown: 25 built, 23 built (part), 47 planned, 6 later, 3 LAB.
+Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 104 nodes, 822 rows (718 decided, 38 Unity-only, 66 later; 17 item lists). Nodes shown: 29 built, 22 built (part), 44 planned, 6 later, 3 LAB.
 Status: **decided** = settled in the Lab (data shape, rows, flow, look, Unity path): build it as written; **Unity-only** = Unity holds it already or builds it its own way (no Lab design: drawn locked or absent in the Lab); **later** = Unity backlog: not designed in the Lab; its block says when. A row's **Part** is the id of the hand-written part that draws it (§5.8).
 Shown: **built** = every part is drawn in Unity (a drawer, or a live row of the index); built (part): some are; **planned** = decided, waits for its milestone; **later** = designed in the Lab round before its milestone; **LAB** = only the Lab draws it; **generated** = a node's and a tab's `shown` is written by render_index.py from the C# sources (the [EditorPart] and [EditorRow] ids, the rows with a `field`), never typed; --check fails on a stale value; EditorShownRule is its twin in C#. The Editor dims every part without a registered drawer and shows its milestone as a chip; EditorPartRegistry fails a part whose block is in BuiltBlocks without a drawer.
 Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2's step 0, the design system; M2a · M2b · M2c = M2's three rounds); LAB = never built; none = no Unity part. A node or tab over several milestones lists them ("M1 · M12"); its parts and rows carry their own.
@@ -115,10 +115,10 @@ Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2
 ### 4.0 · The tree at a glance
 
 - **0 · Editor tools**: 0.1 Editing (M1, built) · 0.2 The scope bar (M2a2, built) · 0.4 Phone preview (M2, built) · 0.6 Editor navigation (M1, built) · 0.3 Profile differences (M14, later) · 0.5 The Scene view (M1, built) · 0.7 Unity's developer chrome (M1, built) · 0.8 The assistant's panel (M14, later) · 0.10 Editor preferences (M1 · M2a2, built)
-- **1 · App**: 1.1 Profiles (M2a2, built) · 1.2 Styles (M2.0, built (part)) [1.2.1 Tokens (M2.0, built) · 1.2.3 Elements (M2.0, built) · 1.2.4 Components (M2.0, built) · 1.2.7 Panels (M2.1, planned) · 1.2.9 Effect defaults (M2.1, planned) · 1.2.8 Page templates (M2.1, planned) · 1.2.10 Materials (M2.1, built) · 1.2.5 Effects (M2.0, built) · 1.2.11 In the world (M3, planned) · 1.2.6 Lab tools (none, LAB)] · 1.3 Screens (M2.0, built (part)) [1.3.1 Actions (M2.0, built) · 1.3.2 Start and first run (M2a, built (part)) · 1.3.3 Settings and You (M2.0 · M2, built (part)) · 1.3.4 Main AR screen (M2, built) · 1.3.6 Explore and Today's city (M2 · M9, planned) · 1.3.7 Find (M10, built (part))] · 1.4 Sound and haptics (M2, built (part)) · 1.5 Policy (M2, built (part)) · 1.6 On every wall (M14, later) · 1.7 Feedback (M2 · M13, built) · 1.8 Together (M8, planned) · 1.9 After the visit (M11, planned) [1.9.1 What next? (M11, planned) · 1.9.2 Capture and share (M11, planned) · 1.9.3 Album (M11, planned)]
-- **2 · Marker Config**: 2.1 Categories (M3, built) · 2.2 Hierarchy Levels (M3, built (part)) · 2.3 Labels and tags (M3, built (part)) · 2.4 Markers (M3, built (part)) · 2.5 In the world (M3, built (part)) · 2.7 On tap (M3, planned)
-- **3 · Places**: 3.1 The wall (M3, built (part)) [3.1.1 Identity and theme (M3, planned) · 3.1.2 Tracking (M3, built) · 3.1.3 Standing (M3, planned) · 3.1.4 The wall's time (M4, built (part)) · 3.1.5 On the wall (M3, planned) · 3.1.6 Questions (M7, built (part)) · 3.1.7 Georeference (M9, planned)] · 3.2 A zone (M3, built (part)) · 3.3 A POI (M3, built (part)) [3.3.1 Identity (M3, built (part)) · 3.3.2 Position and shape (M3, planned) · 3.3.3 Marker look (M3, planned) · 3.3.4 Media (M3, planned) · 3.3.5 On the wall (M3, planned) · 3.3.6 Card (M3 · M6 · M12, planned) · 3.3.7 Guide script (M5, planned)]
-- **4 · Detail Card**: 4.1 Card (M1 · M12, built (part)) · 4.2 Sections (M1 · M12, built) · 4.3 Blocks (M1 · M12, built (part)) · 4.4 Motion and card effects (M12, planned) · 4.5 Templates (M1 · M12, built (part)) · 4.6 Card Controls (M1 · M2.0 · M12, built) · 4.7 See it as (M12, planned) · 4.9 On the wall (M2, planned) · 4.8 Test (none, LAB)
+- **1 · App**: 1.1 Profiles (M2a2, built) · 1.2 Styles (M2.0, built (part)) [1.2.1 Tokens (M2.0, built) · 1.2.3 Elements (M2.0, built) · 1.2.4 Components (M2.0, built) · 1.2.7 Panels (M2.1, planned) · 1.2.9 Effect defaults (M2.1, planned) · 1.2.8 Page templates (M2.1, planned) · 1.2.10 Materials (M2.1, built) · 1.2.5 Effects (M2.0, built) · 1.2.11 In the world (M3, built) · 1.2.6 Lab tools (none, LAB)] · 1.3 Screens (M2.0, built (part)) [1.3.1 Actions (M2.0, built) · 1.3.2 Start and first run (M2a, built (part)) · 1.3.3 Settings and You (M2.0 · M2, built (part)) · 1.3.4 Main AR screen (M2, built) · 1.3.6 Explore and Today's city (M2 · M9, planned) · 1.3.7 Find (M10, built (part))] · 1.4 Sound and haptics (M2, built (part)) · 1.5 Policy (M2, built (part)) · 1.6 On every wall (M14, later) · 1.7 Feedback (M2 · M13, built) · 1.8 Together (M8, planned) · 1.9 After the visit (M11, planned) [1.9.1 What next? (M11, planned) · 1.9.2 Capture and share (M11, planned) · 1.9.3 Album (M11, planned)]
+- **2 · Marker Config**: 2.1 Categories (M3, built) · 2.2 Hierarchy Levels (M3, built (part)) · 2.3 Labels and tags (M3, built (part)) · 2.4 Markers (M3, built (part)) · 2.5 In the world (M3, built) · 2.7 On tap (M3, built)
+- **3 · Places**: 3.1 The wall (M3, built (part)) [3.1.1 Identity and theme (M3, planned) · 3.1.2 Tracking (M3, built) · 3.1.3 Standing (M3, planned) · 3.1.4 The wall's time (M4, built) · 3.1.5 On the wall (M3, planned) · 3.1.6 Questions (M7, built (part)) · 3.1.7 Georeference (M9, planned)] · 3.2 A zone (M3, built (part)) · 3.3 A POI (M3, built (part)) [3.3.1 Identity (M3, built (part)) · 3.3.2 Position and shape (M3, planned) · 3.3.3 Marker look (M3, planned) · 3.3.4 Media (M3, planned) · 3.3.5 On the wall (M3, planned) · 3.3.6 Card (M3 · M6 · M12, planned) · 3.3.7 Guide script (M5, planned)]
+- **4 · Detail Card**: 4.1 Card (M1 · M12, built (part)) · 4.2 Sections (M1 · M12, built) · 4.3 Blocks (M1 · M12, built (part)) · 4.4 Motion and card effects (M12, planned) · 4.5 Templates (M1 · M12, built (part)) · 4.6 Card Controls (M1 · M2.0 · M12, built) · 4.7 See it as (M12, planned) · 4.9 On the wall (M2, built (part)) · 4.8 Test (none, LAB)
 - **5 · Library**: 5.1 All media (M2, planned) · 5.2 Media looks (M2, planned) · 5.3 Framework stock (M2, built) · 5.4 Wall Kits (M14, later) · 5.5 Packs (M2, built (part)) · 5.6 Labels, credits and partners (M14, later) · 5.7 Authoring (M14, planned)
 - **6 · Experiences**: 6.0 Shared rules (M6 · M7 · M10, planned) · 6.1 Routes (M10, planned) · 6.2 Games (M7, planned) · 6.3 Moments (M6, planned) · 6.4 Stories (M6, planned)
 - **7 · Guide**: 7.0 Media (M14, later) · 7.1 The mascot (M5, built (part)) [7.1.1 Who and look (M5, planned) · 7.1.2 Voice and guide (M5, built) · 7.1.3 Speech on screen and captions (M5, planned) · 7.1.4 Manner and moments (M5, planned) · 7.1.5 Gestures (M5, planned) · 7.1.6 Asking the visitor (M5, planned)] · 7.2 The tour (M5, built (part)) · 7.3 Games on the tour (M7, planned) · 7.4 The mascot speaks up (M5, planned) · 7.5 Ask the mascot (M5 · M15, planned) · 7.6 Test (none, LAB)
@@ -395,7 +395,7 @@ Definition rows, never scoped by the bar ("Defines every audience"). What an aud
 
 A style is a whole look; each Theme (1.1) picks one. Its rows are design cells (Theme · Mode): an empty cell shows the style's own value; the scope bar's Theme and Mode decide the cell edited (a style's tab moves the bar to the Theme using it). A wall's own pick is 3.1.1 › Theme. The chain: tokens, elements, components, panels, page templates; materials and effects shared.
 
-- **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** M2.0 · **Shown:** built (part) 9 of 13
+- **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** M2.0 · **Shown:** built (part) 10 of 13
 - **Data:** `D.theme`, `D.app.theme`, `D.app.motion`
 - **Unity:** ThemeAsset, Theme.default.uss, CardTokens.uss, Runtime/UI/Components, FontKeyLibrary
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
@@ -586,7 +586,7 @@ Each material is defined once (its tokens per style and mode, its class); a styl
 
 The world container, defined once for the app (WP-67): the general rules (the screen band, the default turn cap, under an open control; who gives way and how far it reads, read only), the classes table (a row each), Guiding to the place (2 m / 4 m) and a read-only list of who uses it. A wall only changes it (Marker Config › 2.5); each piece changes its own cell in its own node. Who wins: the piece › the wall › the App tab › the code.
 
-- **Scope:** App · **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** planned
+- **Scope:** App · **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** built
 - **Data:** `app/world.json (band, turn cap, under controls, classes, guide)`
 - **Parts, in order:** `ap:world` In the world (M3)
 - **Unity:** AppWorldDocument (app/world.json, family world, App scope) + WorldClasses + WorldClassResolver (Wall/Runtime/Rules/World); EdgeGuideRule (WC-U2)
@@ -1094,7 +1094,7 @@ Each level's picks override the wall's defaults (2.4); a POI's override the leve
 
 Who picks a label look: a point look names one, a level's Label style overrides it, a POI's pick overrides the level's.
 
-- **Scope:** Wall · **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** built (part) 1 of 4
+- **Scope:** Wall · **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** built (part) 2 of 4
 - **Data:** `label_*`, `D.wall.labelNumbers`
 - **Parts, in order:** `g:0` Labels, Text & Fonts (Unity-only) · `tag:playing` Playing · `lb:numbers` Numbers on the places · `wc:labels` In the world (M3)
 - **Unity:** LabelsAndFonts.cs; tag looks new
@@ -1113,7 +1113,7 @@ Who picks a label look: a point look names one, a level's Label style overrides 
 
 The wall's default picks are design cells (Style · Mode).
 
-- **Scope:** Wall · **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** built (part) 3 of 5
+- **Scope:** Wall · **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** built (part) 4 of 5
 - **Data:** `D.effects.looks`, `D.effects.picks`, `D.wall.conditions`, `effect_defaults`, `badge_categories`, `outline_levels`
 - **Parts, in order:** `mk:looks` Marker looks (Lab: `mk:looks`, `g:5`) · `cond:table` Condition (Lab: `cond:table`, `g:3`, `g:4`) · `mk:time` Through time (Time) · `mk:rank` Markers by the visit's interest · `wc:markers` In the world (M3)
 - **Unity:** MarkerDesign.cs, Effects.cs; SpriteKeyLibrary (IconLibrary.asset); MarkerSymbolTexturePostprocessor.cs
@@ -1140,7 +1140,7 @@ The wall's default picks are design cells (Style · Mode).
 
 Only this wall's changes to the world container (the App tab's 1.2.11 In the world: the screen band, the default turn cap, under an open control, the classes, guiding to the place), each field empty = the App's; then Unity's existing sections, kept as they are (the Lab draws them locked).
 
-- **Scope:** Wall · **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** built (part) 4 of 5
+- **Scope:** Wall · **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** built
 - **Data:** `world.json (this wall's changes: the same fields as app/world.json; no file = the App's)`, `orientation_settings`, `lod_settings`, `zoom_settings`, `displacement_settings`
 - **Parts, in order:** `g:world` This wall changes (M3) · `g:2` Orientation (Unity-only) · `g:7` LOD (Unity-only) · `g:8` Zoom (Unity-only) · `g:9` Displacement (Unity-only)
 - **Unity:** WorldDocument (the wall's override) + WorldClassResolver (Wall/Runtime/Rules/World); Orientation.cs, LodZoom.cs, Displacement.cs
@@ -1171,7 +1171,7 @@ Only this wall's changes to the world container (the App tab's 1.2.11 In the wor
 
 What a tap on a place shows: its looks [D], the app's default, and the Immersive card's float composed from parts (a Recipe per Style, each part overridable).
 
-- **Scope:** App · **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** planned
+- **Scope:** App · **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** built
 - **Data:** `D.app.onTap`, `D.app.onTap.compose`, `D.app.onTap.recipe`
 - **Parts, in order:** `tap:looks` On tap · `wc:ontap` In the world (M3)
 - **Unity:** Runtime/UI/Screen (UI Toolkit screens)
@@ -1219,7 +1219,7 @@ Open a POI to edit it: it becomes the POI the phone shows. Move earlier / Move l
 
 The wall's item opens on its sections 3.1.1-3.1.6, collapsed.
 
-- **Scope:** Wall · **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** built (part) 3 of 15 · **A list:** The wall (wall, walls)
+- **Scope:** Wall · **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** built (part) 4 of 15 · **A list:** The wall (wall, walls)
 - **Data:** `D.wall`
 - **Unity:** WallConfigData, ImmersalWallTracker
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
@@ -1300,7 +1300,7 @@ The safe standing spots are defined here; a section (3.2) and a show (6.3) refer
 
 One clock per wall, written only through one setter; every surface reads it. The time control offers the stops.
 
-- **Scope:** Wall · **Owner:** Time · **Status:** decided · **Block:** M4 · **Shown:** built (part) 1 of 2
+- **Scope:** Wall · **Owner:** Time · **Status:** decided · **Block:** M4 · **Shown:** built
 - **Data:** `D.wall.time`, `D.wall.dateSounds`, `D.wall.daySounds`
 - **Parts, in order:** `wall:time` The wall's time · `wc:patches` In the world (M3)
 - **Unity:** WallTimeDefinition, TimeAxisDefinition, TimeStop, TimeState, DayAxis, DayLook, TimeLoupe, SectionAudio
@@ -1760,7 +1760,7 @@ The lens settings; the list is 8.2's kind Interest; the chips offer only the int
 
 Presentation only: the card on the wall is the phone's card itself, drawn at 390 px and scaled; which blocks it shows. Its place, size and turn are the Wall panel's (2.5).
 
-- **Scope:** App · **Owner:** The card · **Status:** decided · **Block:** M2 · **Shown:** planned
+- **Scope:** App · **Owner:** The card · **Status:** decided · **Block:** M2 · **Shown:** built (part) 2 of 3
 - **Data:** `D.card.onWall`
 - **Parts, in order:** `cw:onwall` On the wall (M2) · `wc:cardwall` In the world (M3) · `wc:cardline` Its line (M3)
 - **Unity:** CardOnWallView (inside WallPanelView)
@@ -2127,7 +2127,7 @@ Their records are Library › 5.1's today.
 
 The mascot's character and liveliness vary by Audience (cells); its default look pick by Style.
 
-- **Scope:** App · **Owner:** The guide · **Status:** decided · **Block:** M5 · **Shown:** built (part) 1 of 11
+- **Scope:** App · **Owner:** The guide · **Status:** decided · **Block:** M5 · **Shown:** built (part) 2 of 11
 - **Data:** `D.guide`
 - **Parts, in order:** `wc:azu` In the world (M3)
 - **Unity:** GuideConfig, GuideVoiceSettings

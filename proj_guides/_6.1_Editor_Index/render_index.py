@@ -717,7 +717,44 @@ def scan_sources():
                 drawers.add(m.group(1))
                 covered.update(re.findall(r'"([^"]+)"', m.group(2)))
             rows.update(m.group(1) for m in EDITOR_ROW.finditer(text))
+            rows.update(const_rows(text))
     return drawers, covered, rows, files
+
+
+CONST_DECL = re.compile(r'const\s+string\s+([^;]+);')
+EDITOR_ROW_EXPR = re.compile(r'\[EditorRow\(\s*([^)"]*?[A-Za-z_][^)]*?)\s*\)\]')
+
+
+def const_rows(text):
+    """[EditorRow(Name)] / [EditorRow(Name + ".x")] over the file's own `const string` declarations (WorldRows' row ids): each resolved
+    by joining its literals and constants; an expression it cannot resolve (a method call) is left out, as before"""
+    consts = {}
+    for m in CONST_DECL.finditer(text):
+        for part in re.split(r',(?=\s*\w+\s*=)', m.group(1)):
+            if "=" in part:
+                name, expr = part.split("=", 1)
+                consts[name.strip()] = expr.strip()
+
+    def value(expr, depth=0):
+        out = ""
+        for tok in (t.strip() for t in expr.split("+")):
+            if len(tok) >= 2 and tok[0] == tok[-1] == '"':
+                out += tok[1:-1]
+            elif tok in consts and depth < 8:
+                v = value(consts[tok], depth + 1)
+                if v is None:
+                    return None
+                out += v
+            else:
+                return None
+        return out
+
+    found = set()
+    for m in EDITOR_ROW_EXPR.finditer(text):
+        v = value(m.group(1))
+        if v:
+            found.add(v)
+    return found
 
 
 def row_live(built, n, r, part_id, row_drawers):
@@ -726,7 +763,7 @@ def row_live(built, n, r, part_id, row_drawers):
         return False
     part_id = r.get("part") or part_id
     if r["kind"] == "group":
-        return any(row_live(built, n, x, part_id, row_drawers) for x in r.get("rows", []))
+        return r["id"] in row_drawers or any(row_live(built, n, x, part_id, row_drawers) for x in r.get("rows", []))
     if r.get("field") or r["id"] in row_drawers:
         return True
     return (r["kind"] in ("ref", "passive") and r["status"] in ("decided", "Unity-only")

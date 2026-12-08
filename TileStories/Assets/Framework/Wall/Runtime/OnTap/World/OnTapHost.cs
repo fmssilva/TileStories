@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.UIElements;
 using TileStories.Data;
 using TileStories.Services;
 
@@ -145,7 +146,8 @@ namespace TileStories.Wall
             // - the card closes first (a place tapped while its card is open): one look open at a time
             if (SelectionEventBus.CurrentPoiId != null) SelectionEventBus.Clear();
             Close(false);
-            var view = new OnTapView(OnTapPlaceWords.Of(_session, poiId, AppWords.Language), row.Buttons, kinds, ThemeController.Theme == "playful");
+            var plan = Plan();
+            var view = new OnTapView(OnTapPlaceWords.Of(_session, poiId, AppWords.Language), row.Buttons, kinds, plan[OnTapComposeRule.Body] == "balloon");
             var panel = WallPanelView.Make(_session, poiId, WorldClasses.Panel, () => Settings.world, view.Content);
             if (panel == null) return false;
             view.Attach(panel);
@@ -153,12 +155,56 @@ namespace TileStories.Wall
             view.Pressed += a => Press(place, a);
             var save = registry.Find("save");
             if (save != null && view.Button("save") != null) view.SetSaved(ActionRegistry.LabelNow(save, place.Context()) != "");
-            // - OT-39: the line draws from the marker (--ts-duration-draw; Reduce: at once, the panel fades in)
+            // - OT-39: the line draws from the marker (--ts-duration-draw; Reduce: at once, the panel fades in); the float enters once the
+            //   line has reached it (the Lab's entrance after the draw), hidden until then so it never shows a frame before its entrance
+            float draw = 0f;
             if (panel.Line != null)
-                panel.Line.DrawIn(ThemeController.Motion != MotionLevel.Reduced && ThemeController.TryResolverFor(view, out var theme)
-                    && theme.TryNumber("--ts-duration-draw", out float draw) ? draw : 0f);
-            Enter(view);
+            {
+                draw = ThemeController.Motion != MotionLevel.Reduced && ThemeController.TryResolverFor(view, out var theme)
+                    && theme.TryNumber("--ts-duration-draw", out float d) ? d : 0f;
+                panel.Line.DrawIn(draw);
+            }
+            if (draw > 0f && OnTapComposeRule.EntranceAfterLine(plan[OnTapComposeRule.Entrance]) && isActiveAndEnabled)
+            {
+                view.style.opacity = 0f;
+                StartCoroutine(EnterAfter(view, draw));
+            }
+            else Enter(view);
             return true;
+        }
+
+        // The plan on this phone now (the app's Recipe and Compose cells on the style and mode it wears): its body picks the view
+        // (Balloon: the bunch; any other: the panel); the parts the view does not draw yet are carried by the plan alone
+        public TapPlan Plan() =>
+            OnTapComposeRule.PlanFor(Settings, StyleRecipe, ThemeController.Theme, ThemeController.CurrentMode, "", new TapEnv(Screen.width > 0 ? Screen.width : 390, true));
+
+        // - read at each open (the theme's tables are cached by ThemeController): no static state of its own
+        private static IReadOnlyDictionary<string, string> StyleRecipe =>
+            OnTapComposeRule.StyleRecipeOf(ThemeController.TableOf(ThemeController.Load(ThemeController.DefaultThemeKey)));
+
+        // The settings changed (the Editor's live push): the open On tap opens again on the same place with them, the next frame (its
+        // panel is destroyed at the end of this one)
+        public void Use(OnTapSettings settings)
+        {
+            _settings = settings ?? new OnTapSettings();
+            string open = OpenPoiId;
+            if (open == null) return;
+            Close(false);
+            if (isActiveAndEnabled) StartCoroutine(Reopen(open));
+        }
+
+        private IEnumerator Reopen(string poiId)
+        {
+            yield return null;
+            if (OpenPoiId == null) Open(poiId);
+        }
+
+        private IEnumerator EnterAfter(OnTapView view, float wait)
+        {
+            yield return new WaitForSecondsRealtime(wait);
+            if (view == null || View != view) yield break;
+            view.style.opacity = StyleKeyword.Null;
+            Enter(view);
         }
 
         // OT-39: the float arrives by its look's entrance from its anchor (the panel's foot, where its line comes in), its buttons pop in one
@@ -199,7 +245,7 @@ namespace TileStories.Wall
                 Destroy(panel.gameObject);
                 return;
             }
-            view.pickingMode = UnityEngine.UIElements.PickingMode.Ignore;
+            view.pickingMode = PickingMode.Ignore;
             view.SetEnabled(false);
             UiEffects.Leave(view, EffectRoles.EnterPanel, view.Balloon ? "bounce_anchor" : "rise", new Vector2(0.5f, 1f));
             StartCoroutine(Gone(panel));

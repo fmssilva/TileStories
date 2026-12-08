@@ -29,7 +29,7 @@ namespace TileStories.Editor
         public static bool IsLive(EditorIndex index, EditorIndex.Node node, EditorIndex.Row row, Func<string, bool> hasRowDrawer)
         {
             if (row.Flag == EditorIndex.FlagLab) return false;
-            if (row.Kind == EditorIndex.KindGroup) return row.Rows.Any(r => IsLive(index, node, r, hasRowDrawer));
+            if (row.Kind == EditorIndex.KindGroup) return hasRowDrawer(row.Id) || row.Rows.Any(r => IsLive(index, node, r, hasRowDrawer));
             if (IsBound(row, hasRowDrawer)) return true;
             return (row.Kind == EditorIndex.KindRef || row.Kind == EditorIndex.KindPassive)
                 && (row.Status == EditorIndex.StatusDecided || row.Status == EditorIndex.StatusUnityOnly)
@@ -106,7 +106,8 @@ namespace TileStories.Editor
                 DrawList(ctx, pass, ListOf(row), null);
                 return;
             }
-            if (row.Kind == EditorIndex.KindGroup)
+            // - a group with its own drawer draws itself (a foldout whose rows the index lists after it: On tap's Compose)
+            if (row.Kind == EditorIndex.KindGroup && !EditorRowRegistry.Drawers.ContainsKey(row.Id))
             {
                 if (row.Name == part.Name)
                 {
