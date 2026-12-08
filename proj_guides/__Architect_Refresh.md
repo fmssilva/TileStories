@@ -164,9 +164,9 @@ Atualizado: 08 dez.
 3. **Efeitos e animações** (E3-E9, `plans/FX_kit_efeitos_plano.md`; papéis na tab App, abrir da origem, parallax): antes de fechar On tap e cartão, porque os tocam.
 4. **Fechar world container** (marcadores por cima do painel com pinça, «Through time» vs Guia no tablet deitado, OT-118 na parede real, etiqueta espelhada → wall-markers).
 5. **Fechar On tap** (OT-123 Guia CTA, botões 41 pt, arco/radial OT-16, camadas reais).
-6. **Revisão entrada → On tap** (ST1 de novo, prints 4 estilos) = confirmação final.
-7. **Docs finais por domínio** (resumo + prints + 4 dimensões) → fechar com `domain-review`, só à ordem dele.
-8. **Depois:** Detail card (conteúdo do cartão), pesquisa, marcadores/LOD, tempo, avisos RA (AR-C1/C2).
+6. **Detail card** (conteúdo do cartão: faixa «Listen», fundo Playful, blocos) — fecha a utilização base.
+7. **Revisão entrada → On tap → cartão** (prints 4 estilos) + **docs finais por domínio** (resumo + prints + 4 dimensões) → fechar com `domain-review` à ordem dele. Lab ~50 % em tudo isto → avisá-lo para escolher o domínio seguinte.
+8. **Depois (rec., a confirmar com ele):** Pesquisa (`domains/search-games/`, base de percursos e jogos) → Marcadores/LOD + animações da parede (Vida da parede) → Percursos e jogos → Guia IA (com o sistema consolidado) → Tempo → Avisos RA (AR-C1/C2) → Inquéritos.
 - **Antes da sessão no tablet:** FULL + DeviceBuild na véspera (régua 6 cm, toque real, gestos).
 
 ### 10.6 Lab: só o necessário
