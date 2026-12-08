@@ -96,6 +96,7 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] OT-120 · Linhas principais em Playful e Premium = S suave, também nos troços retos · Dev 08 dez (comentário ST1) · WorldLineRule
 - [ ] OT-121 · Playful com Média: o balão roda para a base assentar sobre a linha (como OT-60) · Dev 08 dez (comentário ST1, «não está a rodar») · OnTapView / OnTapComposeRule
 - [x] OT-122 · Para o S de OT-120 se ver num troço reto: onda 36 pt / até 15 % do comprimento (era 24 / 11 %, OT-115), desenhada só no troço visto (marcador → borda do corpo); o balão principal do Playful roda até 30° (como os pequenos) só com Média aberta · rec. (U-DC2) · OnTapDecl.WavePt, WorldLineRule.SeenPoints, OnTapView
+- [ ] OT-123 · On tap: o botão Guia é CTA e sem o espaço extra antes do botão seguinte (OT-105) · Dev 08 dez (comentário WP7 On tap Premium escuro) · OnTapView / SubRowView
 
 ## Rejeitado / substituído
 ### Painel, botões e cacho

@@ -100,6 +100,11 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] WP-127 · Painel que abre pelo ecrã: o teto automático (60 % do lado curto) também limita a caixa inteira (cacho Playful com satélites), nunca abaixo do piso de toque; no telemóvel o cacho fica à escala 0,78 como antes e não encolhe ao abrir Média (OT-118) · Worker U-WC3 (rec.) · WallPanelView.Place
 - [ ] WP-128 · Pinça para maior: a caixa fica dentro da faixa (cresce pelo meio, nunca sai pela borda do ecrã) · Worker U-WC3 (print do tablet a cortar) · WallPanelView.Place
 - [ ] WP-129 · «Opens at» = 0 no Editor: o painel guarda os seus cm na parede (modelo antigo, objeto real); régua de 6 cm (WP-122) como secção do painel Dev (Device), sem interruptor de dados: o DevTools não existe numa build de release · Worker U-WC3 · WorldClassResolver / DevSettingsPanel
+- [ ] WP-130 · WP7 = doc final do fluxo do cartão + guia no cartão (base para construir): Lab ~50 % só o necessário, Unity 100 % · Dev 08 dez («parece bem no geral») · WP7 · —
+- [ ] WP-131 · Painel do guia no cartão (meio e inteiro) tem sempre o ↑ que abre as opções do guia (faltava no print 11 da WP7; WP-123) · Dev 08 dez (comentário WP7) · GuideCardStrip
+- [ ] WP-132 · Ecrã inteiro: a barra de secções só aparece com scroll, como o Unity já faz · Dev 08 dez (comentário WP7) · PoiCardSheetView
+- [ ] WP-133 · Ao escrever (perguntar ao Azu) com o teclado do telemóvel aberto, o painel do guia sobe para se ver o que se escreve · Dev 08 dez (comentário WP7) · GuideOptionsSheet / teclado
+- [ ] WP-134 · Botão «Start the guide» no cartão também no Playful · Dev 08 dez (comentário WP7 meio Playful claro) · cartão
 
 ## Rejeitado / substituído
 ### Tablet (o cartão na parede)
