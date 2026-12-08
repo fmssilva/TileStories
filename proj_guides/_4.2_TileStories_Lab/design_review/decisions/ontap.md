@@ -93,6 +93,8 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] OT-72 · Balão: a Sub-row de Média (hoje «muito mau / confuso») estudada em muitas variações (coluna pintada com contorno suave e o balão principal desvia-se; leque a cair de Média; rolo de pergaminho a descer de Média, z acima, botões no rolo, chevron suave no topo); recomendar a mais clara, sem confusão de botões; layout da Sub-row (OT-48), nunca look local · Dev 07 dez (comentários OT2) · OT3 · components/nav.js options.layout
 - [ ] OT-76 · Balão: a Sub-row de Média é um rolo de pergaminho a sério, VERTICAL (rolos de madeira com pegas em cima e em baixo, bordas de pergaminho rasgadas), desenhado em SVG (rec.; PNG leve fica opção); sempre dentro do ecrã, nunca tapa Guardar nem a sua fita; chevron mais à direita (ponta direita do rolo de cima) · Dev 07 dez (comentários OT3) · OT4 · components/nav.js options.layout
 - [ ] OT-77 · Premium: a Sub-row levantada também arredonda o canto superior direito (claro e escuro) · Dev 07 dez (comentários OT3) · OT4 · components/nav.css
+- [ ] OT-120 · Linhas principais em Playful e Premium = S suave, também nos troços retos · Dev 08 dez (comentário ST1) · WorldLineRule
+- [ ] OT-121 · Playful com Média: o balão roda para a base assentar sobre a linha (como OT-60) · Dev 08 dez (comentário ST1, «não está a rodar») · OnTapView / OnTapComposeRule
 
 ## Rejeitado / substituído
 ### Painel, botões e cacho

@@ -60,6 +60,8 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] ST-55 · Premium escuro, painéis: sólidos com linha com brilho 50 % + aro claro 13 % + brilho 8 %; vidro com linha 85 % e aro 24 % (era 70 % / 16 %) · rec. · V7l (rec. A; B = face mais clara #34312C); DEC:404 · —
 - [ ] ST-56 · Camadas Unity (≤ 4): fio = border; linha + aro = border de um filho; brilho + sombra do pé = um sprite em gradiente; contacto + ambiente = um sprite 9-slice · decidido (página) · V7l; DEC:405 · —
 - [ ] ST-57 · V7l: «vi os prints e parecem bem as opções recomendadas. É aplicar no Unity também.» (claro B, escuro A, «Não» neutro) · decidido (página) · DEC:422 · —
+- [ ] ST-82 · Premium claro: painéis (painel do guia, folhas) um pouco transparentes, como o escuro, só um pouco · Dev 08 dez (comentários ST1 guidepanel, D1) · Theme.default.asset glass tokens
+- [ ] ST-83 · Estilos: Premium + Playful em claro e escuro chegam; Aurora, W à mão e avisos Playful à mão não avançam; o que der menos trabalho (não remover código que funciona) · Dev 08 dez (ST1 D20) · —
 
 ## Rejeitado / substituído
 - [ ] ST-80 · Vidro claro 88 % (V1b, V7c, V7d) vs 82 % (V7d2); Balões escuro vidro navy 66 % (call 10) vs opaco (V7d2); contorno Gerado (V7d) vs Traço à mão (V7d2); principal Cobalto vs Marigold (V7d/V8) · ❌ perdeu; ganha V7d2 · Contradições entre páginas; DEC:323 · —

@@ -81,6 +81,13 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] WP-71 · Painel pequeno (rebentar, ≥ 4 m): um toque abre o cartão do sítio a meio (Half); o painel aberto fecha (nunca voo da câmara de volta nem desligar o guiar) · rec. (WC-L2) · world/edge-guide.js edgeOpenCard
 - [ ] WP-72 · Guiar na borda: o painel (On tap e tablet, D5) desliza para a borda por onde a linha sai e encosta-se a ela, a 38 pt do ecrã (a sala do chevron), nos primeiros 0,5 m fora do ecrã; depois espreme-se (AT-34) · rec. (WC-L2b) · world/edge-guide.js edgePress
 - [ ] WP-73 · Um painel por lugar (D8): quando o On tap e o tablet trocam de conteúdo no mesmo lugar, o contentor mantém o lado com força (o solver só o larga se já não couber) · rec. (WC-L2b) · world/wall-panel.js wpSpotSolve (o.hold), cwShow/tapOpen
+- [ ] WP-111 · Ecrã inteiro: ↓ vai para o meio ecrã (como o Unity) · Dev 08 dez · WP5 K1 · CardFlowRule
+- [ ] WP-112 · Cartão: sai a pega de arrastar; o cabeçalho é só ✕ · Ecrã|Wall · chevron, subido para mais perto do topo · Dev 08 dez (comentário WP5) · PoiCardSheetView
+- [ ] WP-113 · Cabeçalho do cartão sem botão de definições (já há a roda dentada junto à pesquisa) · Dev 08 dez · WP5 K2, ST1 D3 · PoiCardSheetView.SettingsButton
+- [ ] WP-114 · Barra de secções só no ecrã inteiro, não no meio ecrã (como o Lab) · Dev 08 dez · WP5 K3 · PoiCardSheetView
+- [ ] WP-115 · A barra de cima fica visível enquanto o guia fala · Dev 08 dez · WP5 K6 · MainScreenHost
+- [ ] WP-116 · Guia no meio ecrã e no ecrã inteiro: o painel do guia que já existia no cartão (↺ 10 s · botão do guia com o tempo à roda · voz a mexer · pausa · chevron para as opções do guia) + painel suave com uma linha pequena de legenda; confirmar o que o Unity tem e organizar numa maquete · Dev 08 dez (comentários WP5) · maquete WP6 · GuideMiniFace / cartão
+- [ ] WP-117 · Tamanho dos painéis no mundo (On tap, tablet): estudar tamanho inicial físico no ecrã (ex. ~6 cm), depois a escala segue a distância entre ~20 % e 60 % do ecrã, mais zoom do próprio painel; telemóvel vs tablet · Dev 08 dez · estudo WC-S1 · WorldSpotRule / WorldClassResolver
 
 ## Rejeitado / substituído
 ### Tablet (o cartão na parede)
