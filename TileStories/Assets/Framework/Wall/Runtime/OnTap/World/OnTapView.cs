@@ -153,7 +153,7 @@ namespace TileStories.Wall
             panel.ContentLineWidth = Balloon ? LinePx : null;
             panel.HeldChanged += LightHeld;
             var cam = Camera.main;
-            double maxPt = panel.Class?.Max != null && cam != null ? panel.Class.Max.Value.Px(ScreenFrame.Of(cam).W) : double.MaxValue;
+            double maxPt = panel.Class?.Max != null && cam != null ? panel.Class.Max.Value.Px(Math.Min(ScreenFrame.Of(cam).W, ScreenFrame.Of(cam).H)) : double.MaxValue;
             _width = Balloon ? _width : (float)Math.Min(PanelW, Math.Floor(maxPt / MinScale));
             Lay();
         }

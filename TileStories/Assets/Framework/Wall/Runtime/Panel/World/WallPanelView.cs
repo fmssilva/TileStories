@@ -23,8 +23,9 @@ namespace TileStories.Wall
     //   - the spot: WorldSpotRule's fit ladder in the flat frame (every obstacle; the other markers giving way; shrunk down to the class's
     //     floor), its side kept while it fits, inside the one band (WorldLayer), a touch target of its line kept in view when the place is
     //     off the screen;
-    //   - the size: the class's cm at the visitor's distance inside its screen limits (WorldSizeRule), never taller than the band, one
-    //     scale for the content;
+    //   - the size: a panel opens at its cm on the screen (6 cm, WP-118) and follows walking at half (WP-119: S0, the wall's width seen
+    //     when it opened, in State; calm by SizeCalm), else the class's cm at the visitor's distance; inside its limits (% of the short
+    //     side: turning keeps the cm, WP-121), never taller than the band, one scale for the content; the pinch on top up to PinchMax;
     //   - the turn toward the camera, up to the class's cap (WallPanelTurnRule); Lift off the wall (LiftCm, or the client's: On tap's depth);
     //   - the client's idle loop (IdlePt, IdleDeg: On tap's OnTapIdleRule) moves the body only, its box and touch stay at rest;
     //   - the visitor's pinch (size), two-finger drag (move) and double tap (back to its place); MovedChanged tells the Mini, which shows
@@ -63,6 +64,9 @@ namespace TileStories.Wall
         private double _lastTap = -1;
         private bool _wasMoved, _twoFingers;
         private ScreenFrame _frame;
+        private readonly SizeCalm _calm = new();
+        private bool _portrait;
+        private double _lastS;
 
         // The client's class key (a panel's: "panel") and its cells, asked each frame (null = all empty: the wall's rules, then the code's)
         public string ClassKey { get; private set; }
@@ -88,6 +92,8 @@ namespace TileStories.Wall
         // This frame's content scale (design px to pt), before the visitor's pinch and the squeeze
         public double Scale { get; private set; } = 1;
         public double DistanceM { get; private set; }
+        // The wall's width seen the size reads this frame (m, after the calm; a panel opening by the screen)
+        public double SeenS { get; private set; }
         public double Yaw { get; private set; }
         public double Turn { get; private set; }
         public double Seen => Yaw - Turn;
@@ -373,6 +379,20 @@ namespace TileStories.Wall
             LineClass = WorldClassResolver.Of(WorldClasses.Line, LineCell?.Invoke(), world, app);
         }
 
+        // A panel opening by the screen: its width now (dp) from its opening at S0 and the wall seen now; S0 taken on the first frame and
+        // after the reset; turning the phone rescales S0 so the cm stay (the seen width changes with the screen's shape, not the walk)
+        private double Opened(WallPanelFrame fr, double shortSide)
+        {
+            double s = fr.SeenWidthM;
+            bool portrait = fr.Frame.H >= fr.Frame.W;
+            if (State.S0 <= 0) { State.S0 = s; _calm.Reset(s); }
+            else if (portrait != _portrait && _lastS > 0) { State.S0 *= s / _lastS; _calm.Reset(s); }
+            (_portrait, _lastS) = (portrait, s);
+            double shown = _calm.Step(s, Time.unscaledDeltaTime, ThemeController.Motion == MotionLevel.Reduced);
+            SeenS = shown;
+            return WorldSizeRule.AutoPt(Class, shortSide, State.S0, shown);
+        }
+
         // The visitor's fingers on the box: two pinch and move it, a second tap inside the double tap's time sends it home
         private void Gestures()
         {
@@ -420,14 +440,18 @@ namespace TileStories.Wall
             var f = fr.Frame;
             var anchorW = _anchor.transform.position;
             DistanceM = fr.DistanceM;
-            PanelPt = WorldSizeRule.Px(Class, fr.DistanceM, f.W);
+            double shortSide = Math.Min(f.W, f.H);
+            PanelPt = Class.OpenCm.HasValue ? Opened(fr, shortSide) : WorldSizeRule.Px(Class, fr.DistanceM, f.W, WorldSizeRule.FovDeg, shortSide);
             // - the class's size and most are the content's BODY (the main balloon, the panel: plan client 2); the whole box (satellites,
             //   tapes, scroll) is only what the fit places and keeps clear. The content's touch floor over that scale (WP-42), the class's
             //   most still capping the body (WP-C6)
             double bodyW = Math.Max(1, Content.Body.width);
             double s = Math.Max(PanelPt / bodyW, Content.MinScale);
-            double maxPt = Class.Max?.Px(f.W) ?? double.MaxValue;
+            double maxPt = Class.Max?.Px(shortSide) ?? double.MaxValue;
             if (bodyW * s > maxPt) s = maxPt / bodyW;
+            // - a panel opening by the screen: the automatic most also caps the whole box (a bunch's satellites too: the wall left for the
+            //   camera's zoom, WP-120), never under the touch floor
+            if (Class.OpenCm.HasValue && DesignSize.x * s > maxPt) s = Math.Max(maxPt / DesignSize.x, Math.Min(s, Content.MinScale));
             double w = DesignSize.x * s, h = DesignSize.y * s;
             var band = _layer.Band(f);
             // - never taller than the band (a landscape phone): the whole panel smaller, one scale (WP-63)
@@ -446,7 +470,7 @@ namespace TileStories.Wall
             Func<double, double, ScreenPoint> project = null;
             if (!fr.Square) project = (x, y) => fr.Seen(fr.WallOfFlat(new SpotPoint(x, y)));
             var look = new WorldSpotLook(SpotPlace.Auto, LookGapPt);
-            double reach = ScreenScale.ReachPx(Class.LineCm, fr.PtPerCm), floorW = (Class.Min?.Px(f.W) ?? 0) * DesignSize.x / bodyW;
+            double reach = ScreenScale.ReachPx(Class.LineCm, fr.PtPerCm), floorW = (Class.Min?.Px(shortSide) ?? 0) * DesignSize.x / bodyW;
             var fit = WorldSpotRule.Fit(A, w, h, look, SpaceGapPt, reach, hard, soft, band, floorW, State.Side, project);
             InReach = fit != null;
             fit ??= WorldSpotRule.Fit(A, w, h, look, SpaceGapPt, 1e4, hard, soft, band, floorW, State.Side, project);
@@ -507,9 +531,21 @@ namespace TileStories.Wall
                 b = new SpotBox(cx - w / 2, cy - h / 2, w, h);
             }
 
-            // - the visitor's own size (about the box's middle) and move
-            double z = State.Zoom;
-            if (Math.Abs(z - 1) > 1e-9) b = new SpotBox(b.X + w / 2 - w * z / 2, b.Y + h / 2 - h * z / 2, w * z, h * z);
+            // - the visitor's own size (about the box's middle) and move: the body between its touch floor and the pinch's most (% of the
+            //   short side, WP-120), the whole never taller than the band
+            double most = Math.Min((Class.PinchMax ?? Class.Max)?.Px(shortSide) ?? double.MaxValue, band.Height > 1 ? band.Height * bodyW / DesignSize.y : double.MaxValue);
+            double z = WorldSizeRule.PinchZoom(State.Zoom, bodyW * s, bodyW * Content.MinScale, most);
+            State.Zoom = z;
+            if (Math.Abs(z - 1) > 1e-9)
+            {
+                b = new SpotBox(b.X + w / 2 - w * z / 2, b.Y + h / 2 - h * z / 2, w * z, h * z);
+                // - pinched bigger: kept inside the band (it grows about its middle, never off the screen's edge)
+                if (z > 1)
+                {
+                    var keep = WallPanelKeepRule.Fit(b, band);
+                    b = new SpotBox(b.X + keep.dx, b.Y + keep.dy, b.W, b.H);
+                }
+            }
             b = new SpotBox(b.X + State.Dx, b.Y + State.Dy, b.W, b.H);
             Box = b;
             AnchorSeen = seenA;

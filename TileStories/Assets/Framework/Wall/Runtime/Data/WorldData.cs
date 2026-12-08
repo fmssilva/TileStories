@@ -15,10 +15,15 @@ namespace TileStories.Data
         // Turn: "" (inherits) · cap · face · up · plane
         public string turn_mode = "";
         public float turn_cap = Empty;
-        // Size: cm on the real wall, at least and at most on the screen (in the class's own units: px or % of the width)
+        // Size: cm on the real wall, at least and at most on the screen (in the class's own units: px or % of the screen's short side)
         public float size_cm = Empty;
         public float size_min = Empty;
         public float size_max = Empty;
+        // A panel's size by the screen (WP-118..120): opens at (cm on the screen; 0 = keeps its cm on the wall), follows walking (0-1 of the
+        // wall's change; 0 = fixed on the screen, 1 = a real object), the visitor's pinch at most (% of the short side)
+        public float size_open_cm = Empty;
+        public float follow = Empty;
+        public float pinch_max = Empty;
         // Under an open control: "" (inherits) · hide · fade · stay
         public string hide = "";
         // A panel's line at most, cm on the real wall (panels and 3D objects only)
@@ -30,7 +35,7 @@ namespace TileStories.Data
         public static bool IsSet(float v) => v >= 0f;
         public static bool IsSet(string v) => !string.IsNullOrEmpty(v);
 
-        public bool IsEmpty => !IsSet(turn_mode) && !IsSet(turn_cap) && !IsSet(size_cm) && !IsSet(size_min) && !IsSet(size_max) && !IsSet(hide) && !IsSet(line_cm)
+        public bool IsEmpty => !IsSet(turn_mode) && !IsSet(turn_cap) && !IsSet(size_cm) && !IsSet(size_min) && !IsSet(size_max) && !IsSet(size_open_cm) && !IsSet(follow) && !IsSet(pinch_max) && !IsSet(hide) && !IsSet(line_cm)
             && !IsSet(guide_squeeze_m) && !IsSet(guide_burst_m);
     }
 

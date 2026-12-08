@@ -97,6 +97,10 @@ namespace TileStories.DevTools
         public Button SpacePhoneButton { get; }
         public Button SpaceShortButton { get; }
         public Label TierLine { get; }
+        // The 6 cm ruler (WP-122) and its line (the dpi read)
+        public const int RulerCm = 6;
+        public VisualElement Ruler { get; }
+        public Label RulerLine { get; }
 
         // The free-space stand-in: short of room for a stand-in pack (20 MB free)
         public const long ShortSpaceBytes = 20L * 1024 * 1024;
@@ -262,6 +266,19 @@ namespace TileStories.DevTools
             Add(TierLine);
             Add(Text("Measured from the frames' work in the first seconds; too few frames (the Editor), the phone's memory decides.", 12,
                 FontStyle.Normal, Dim));
+            // - the 6 cm ruler (WP-122): a bar 6 cm wide in dp (1 dp = 1/160 inch, AppFormatHost); measured with a real ruler on the tablet it
+            //   proves Screen.dpi, which every size in cm on the screen reads (a wall panel opens at 6 cm)
+            Ruler = new VisualElement { name = "device-ruler" };
+            Ruler.style.width = (float)(RulerCm * AppFormatHost.DpPerInch / 2.54);
+            Ruler.style.height = RulerCm * 2;
+            Ruler.style.marginTop = RulerCm;
+            Ruler.style.backgroundColor = Color.white;
+            Add(Ruler);
+            RulerLine = Text("", 12, FontStyle.Normal, Dim);
+            RulerLine.name = "device-ruler-line";
+            RulerLine.text = "This bar is " + RulerCm + " cm wide (Screen.dpi " + Screen.dpi.ToString("0", CultureInfo.InvariantCulture)
+                + ", the app reads " + AppFormatHost.DpiNow.ToString("0", CultureInfo.InvariantCulture) + "): measure it with a real ruler.";
+            Add(RulerLine);
 
             // ---- the wall's AR session (M3c): lose / find, a phone without AR ----
             Add(Section("Wall session"));

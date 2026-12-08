@@ -333,13 +333,25 @@ namespace TileStories.Editor
             else POIEditorToolWindow.DrawReadOnlyField("Turn", d.TurnMode == WorldTurnMode.Inherit ? "As its marker (declared)" : "Lies on the wall (declared)");
             if (d.Cm.HasValue || cls == WorldClasses.Object3D)
                 cell.size_cm = Inherit.Number("Size (cm)", cell.size_cm, at.Cm ?? 0, from(c => WorldCell.IsSet(c.size_cm)), cmMin, cmMax, cmStep,
-                    cls == WorldClasses.Object3D && !at.Cm.HasValue ? "Its width on the real wall; empty: the model's own." : "Its width on the real wall at the visitor's distance.");
+                    cls == WorldClasses.Object3D && !at.Cm.HasValue ? "Its width on the real wall; empty: the model's own." : d.OpenCm.HasValue ? "Its width on the real wall, used only when Opens at is 0." : "Its width on the real wall at the visitor's distance.");
             if (d.Min.HasValue)
                 cell.size_min = Inherit.Number("At least (" + UnitName(d.Min.Value.Unit) + ")", cell.size_min, at.Min?.Value ?? 0, from(c => WorldCell.IsSet(c.size_min)),
                     0, d.Min.Value.Unit == WorldUnit.Percent ? 100 : 400, d.Min.Value.Unit == WorldUnit.Percent ? 5 : 1, "Never smaller on the screen.");
             if (d.Max.HasValue)
                 cell.size_max = Inherit.Number("At most (" + UnitName(d.Max.Value.Unit) + ")", cell.size_max, at.Max?.Value ?? 0, from(c => WorldCell.IsSet(c.size_max)),
                     0, d.Max.Value.Unit == WorldUnit.Percent ? 100 : 400, d.Max.Value.Unit == WorldUnit.Percent ? 5 : 1, "Never bigger on the screen.");
+            if (d.OpenCm.HasValue)
+            {
+                // - a panel's size by the screen (WP-118..120): opens at, follows walking (stored 0-1, shown in %), pinch at most
+                cell.size_open_cm = Inherit.Number("Opens at (cm on the screen)", cell.size_open_cm, (float)(at.OpenCm ?? 0), from(c => WorldCell.IsSet(c.size_open_cm)),
+                    0, 15, 0.5f, "How wide it opens on the screen, the same cm on every phone and tablet (then inside At least / At most). 0: it keeps its Size (cm) on the wall instead.");
+                float followPct = WorldCell.IsSet(cell.follow) ? cell.follow * 100 : WorldCell.Empty;
+                followPct = Inherit.Number("Follows walking (%)", followPct, (float)(at.Follow * 100), from(c => WorldCell.IsSet(c.follow)), 0, 100, 10,
+                    "How much it grows or shrinks as the visitor walks after it opened: 0 stays the same on the screen, 100 behaves like a real object on the wall.");
+                cell.follow = WorldCell.IsSet(followPct) ? followPct / 100 : WorldCell.Empty;
+                cell.pinch_max = Inherit.Number("Pinch, at most (% of the short side)", cell.pinch_max, (float)(at.PinchMax?.Value ?? 0), from(c => WorldCell.IsSet(c.pinch_max)),
+                    20, 100, 5, "How big the visitor's pinch can make it. At most above applies to its own size only, so the camera's zoom keeps some wall.");
+            }
             if (withHide)
             {
                 string hideFrom = from(c => WorldCell.IsSet(c.hide));
@@ -357,7 +369,7 @@ namespace TileStories.Editor
         private static (float Min, float Max, float Step) CmRange(string cls) =>
             cls == WorldClasses.Line ? (0.1f, 2f, 0.1f) : cls == WorldClasses.Azu ? (5f, 60f, 1f) : cls == WorldClasses.Object3D ? (10f, 300f, 5f) : (20f, 150f, 5f);
 
-        private static string UnitName(WorldUnit u) => u == WorldUnit.Percent ? "% of the screen" : "px";
+        private static string UnitName(WorldUnit u) => u == WorldUnit.Percent ? "% of the short side" : "px";
 
         // The rows the index nests under a row (a row draws only its own field; its inner rows draw theirs)
         private static void DrawInner(EditorPartContext ctx, EditorIndex.Row row)

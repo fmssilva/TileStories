@@ -220,5 +220,70 @@ namespace TileStories.Tests
                     yield return Frames(2);
                 }
         }
+        // The panel's size by the screen (WP-118..121, WC-S1 model C), Premium light on the flat wall: it opens at 6 cm on the screen (dp),
+        // within 20-60 % of the short side; walking (the zoom: x2 = half the distance) it follows at half; the pinch reaches 90 % of the
+        // short side; the reset opens it again at 6 cm where the visitor stands; turning the tablet keeps the cm. Formats in dp: the phone
+        // 390 x 844, the tablet 1008 x 1443 (16.0 x 22.9 cm, the study's 11"). On tap's touch floor (0.92 of its 280 px body, WP-42) stays.
+        // Prints: OnTap_size_<format>_<at>.png
+        [UnityTest]
+        public IEnumerator TheSize_OpensAtSixCm_FollowsWalkingAtHalf_PinchAndReset_InThreeFormats()
+        {
+            ThemeController.SetTheme("premium");
+            ThemeController.SetMode("light");
+            yield return FlatWall();
+            foreach (var (format, w, h) in new[] { ("phone", 390, 844), ("tablet_portrait", 1008, 1443), ("tablet_landscape", 1443, 1008) })
+                using (new CardTestInput.FixedGameViewSize(w, h))
+                {
+                    ARZoomState.SetZoom(2f, 1f, 12f);
+                    yield return Frames(6);
+                    var anchor = Anchor();
+                    yield return Frames(3);
+                    Open(anchor.PoiId);
+                    yield return Frames(8);
+                    double shortPt = System.Math.Min(ScreenFrame.Of(Camera.main).W, ScreenFrame.Of(Camera.main).H);
+                    double floorPt = OnTapView.PanelW * OnTapView.MinScale;
+                    double Expect(double k) => System.Math.Min(0.6 * shortPt, System.Math.Max(floorPt, System.Math.Max(0.2 * shortPt,
+                        System.Math.Min(0.6 * shortPt, WorldSizeRule.OpenPt(6)) * k)));
+                    foreach (var (at, zoom, k) in new[] { ("2m_open", 2f, 1.0), ("1m", 4f, System.Math.Sqrt(2)), ("4m", 1f, System.Math.Sqrt(0.5)) })
+                    {
+                        ARZoomState.SetZoom(zoom, 1f, 12f);
+                        yield return new WaitForSecondsRealtime(1.5f);
+                        double body = BodyPt();
+                        Debug.Log("[OnTap] size " + format + " " + at + ": body " + body.ToString("F0") + " dp = " + (body / WorldSizeRule.DpPerCm).ToString("F2")
+                            + " cm = " + (100 * body / shortPt).ToString("F0") + " % of the short side; expected " + (Expect(k) / WorldSizeRule.DpPerCm).ToString("F2") + " cm; S0 "
+                            + _panel.State.S0.ToString("F3") + " S " + _panel.SeenS.ToString("F3"));
+                        Assert.AreEqual(Expect(k) / WorldSizeRule.DpPerCm, body / WorldSizeRule.DpPerCm, 0.2, format + " at " + at + ": the body's cm");
+                        yield return Print("size_" + format + "_" + at);
+                    }
+                    // - the pinch past 60 % (the visitor's), at most 90 % of the short side; then the reset: 6 cm again at 4 m
+                    _panel.State.Zoom = 3;
+                    yield return Frames(4);
+                    double pinched = BodyPt() * _panel.State.Zoom;
+                    Assert.LessOrEqual(pinched, 0.9 * shortPt + 1, format + ": the pinch stops at 90 % of the short side");
+                    Assert.Greater(pinched, 0.6 * shortPt, format + ": the pinch goes past the automatic 60 %");
+                    yield return Print("size_" + format + "_pinched");
+                    _panel.Home();
+                    yield return Frames(6);
+                    Assert.AreEqual(Expect(1) / WorldSizeRule.DpPerCm, BodyPt() / WorldSizeRule.DpPerCm, 0.2, format + ": the reset opens it again at 6 cm where it stands");
+                    Assert.AreEqual(1, _panel.State.Zoom, 1e-9);
+                    yield return Print("size_" + format + "_reset");
+                    if (format == "tablet_portrait")
+                    {
+                        // - turning the tablet keeps the cm
+                        double before = BodyPt();
+                        using (new CardTestInput.FixedGameViewSize(h, w))
+                        {
+                            yield return Frames(10);
+                            Assert.AreEqual(before / WorldSizeRule.DpPerCm, BodyPt() / WorldSizeRule.DpPerCm, 0.2, "turned to landscape: the same cm");
+                        }
+                    }
+                    Object.Destroy(_panel.gameObject);
+                    _panel = null;
+                    yield return Frames(2);
+                }
+        }
+
+        // The body's width on the screen now (dp), before the visitor's pinch
+        private double BodyPt() => _panel.Content.Body.width * _panel.Scale;
     }
 }

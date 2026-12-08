@@ -3251,7 +3251,7 @@
          "status": "decided",
          "data": "D.app.world.classes.panel",
          "part": "ap:world",
-         "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the framework's (WorldClasses). Framework: On tap, the card on the wall: turns toward the camera up to 30°, 60 cm, 20-60 % of the screen, hides, line 60 cm.",
+         "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Opens at (cm on the screen) · Follows walking (%) · Pinch, at most (% of the short side) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the framework's (WorldClasses). Framework: On tap, the card on the wall: turns toward the camera up to 30°, opens at 6 cm on the screen, follows walking 50 %, 20-60 % of the short side, pinch up to 90 %, hides, line 60 cm.",
          "block": "M3",
          "mark": "new (round WC-L1)"
         },
@@ -3262,7 +3262,7 @@
          "status": "decided",
          "data": "D.app.world.classes.azu",
          "part": "ap:world",
-         "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the framework's (WorldClasses). Framework: faces the camera, 15 cm, 64-96 px, hides.",
+         "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the framework's (WorldClasses). Framework: faces the camera, 15 cm, 64-96 px, hides.",
          "block": "M3",
          "mark": "new (round WC-L1)"
         },
@@ -3273,7 +3273,7 @@
          "status": "decided",
          "data": "D.app.world.classes.marker",
          "part": "ap:world",
-         "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the framework's (WorldClasses). Framework: up = the world's, the level's cm, at least 44 px, hides.",
+         "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the framework's (WorldClasses). Framework: up = the world's, the level's cm, at least 44 px, hides.",
          "block": "M3",
          "mark": "new (round WC-L1)"
         },
@@ -3284,7 +3284,7 @@
          "status": "decided",
          "data": "D.app.world.classes.label",
          "part": "ap:world",
-         "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the framework's (WorldClasses). Framework: as its marker, the marker's ratio, hides.",
+         "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the framework's (WorldClasses). Framework: as its marker, the marker's ratio, hides.",
          "block": "M3",
          "mark": "new (round WC-L1)"
         },
@@ -3295,7 +3295,7 @@
          "status": "decided",
          "data": "D.app.world.classes.line",
          "part": "ap:world",
-         "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the framework's (WorldClasses). Framework: on the wall, 0.4 cm, at least 1 px, fades.",
+         "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the framework's (WorldClasses). Framework: on the wall, 0.4 cm, at least 1 px, fades.",
          "block": "M3",
          "mark": "new (round WC-L1)"
         },
@@ -3306,7 +3306,7 @@
          "status": "decided",
          "data": "D.app.world.classes.patch",
          "part": "ap:world",
-         "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the framework's (WorldClasses). Framework: on the wall, exact cm on the tiles, stays.",
+         "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the framework's (WorldClasses). Framework: on the wall, exact cm on the tiles, stays.",
          "block": "M3",
          "mark": "new (round WC-L1)"
         },
@@ -3317,7 +3317,7 @@
          "status": "decided",
          "data": "D.app.world.classes.object3d",
          "part": "ap:world",
-         "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the framework's (WorldClasses). Framework: a model placed on the wall (planned, with the 3D media): turns up to 30°, the model's cm, 20-60 % of the screen, hides, line 60 cm.",
+         "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the framework's (WorldClasses). Framework: a model placed on the wall (planned, with the 3D media): turns up to 30°, the model's cm, 20-60 % of the short side, hides, line 60 cm.",
          "block": "M3",
          "mark": "new (round WC-L1)"
         },
@@ -7810,7 +7810,7 @@
        "status": "decided",
        "data": "D.wall.markers.world",
        "part": "wc:markers",
-       "help": "The places' markers: Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control (size: cm per level, 2.2; at least 44 px); an empty field inherits the general rules (2.5 In the world), else the framework's default (WorldClasses), shown greyed; a set value carries Own · Reset. Defaults: face the camera, up = the world's, hide.",
+       "help": "The places' markers: Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Under an open control (size: cm per level, 2.2; at least 44 px); an empty field inherits the general rules (2.5 In the world), else the framework's default (WorldClasses), shown greyed; a set value carries Own · Reset. Defaults: face the camera, up = the world's, hide.",
        "block": "M3",
        "mark": "moved (round V9L2)",
        "rows": [
@@ -7964,7 +7964,7 @@
        "status": "decided",
        "data": "D.wall.world.classes.panel",
        "part": "g:world",
-       "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.11). Framework: On tap, the card on the wall: turns toward the camera up to 30°, 60 cm, 20-60 % of the screen, hides, line 60 cm.",
+       "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Opens at (cm on the screen) · Follows walking (%) · Pinch, at most (% of the short side) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.11). Framework: On tap, the card on the wall: turns toward the camera up to 30°, opens at 6 cm on the screen, follows walking 50 %, 20-60 % of the short side, pinch up to 90 %, hides, line 60 cm.",
        "block": "M3",
        "mark": "new (round WC-L1)"
       },
@@ -7975,7 +7975,7 @@
        "status": "decided",
        "data": "D.wall.world.classes.azu",
        "part": "g:world",
-       "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.11). Framework: faces the camera, 15 cm, 64-96 px, hides.",
+       "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.11). Framework: faces the camera, 15 cm, 64-96 px, hides.",
        "block": "M3",
        "mark": "new (round WC-L1)"
       },
@@ -7986,7 +7986,7 @@
        "status": "decided",
        "data": "D.wall.world.classes.marker",
        "part": "g:world",
-       "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.11). Framework: up = the world's, the level's cm, at least 44 px, hides.",
+       "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.11). Framework: up = the world's, the level's cm, at least 44 px, hides.",
        "block": "M3",
        "mark": "new (round WC-L1)"
       },
@@ -7997,7 +7997,7 @@
        "status": "decided",
        "data": "D.wall.world.classes.label",
        "part": "g:world",
-       "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.11). Framework: as its marker, the marker's ratio, hides.",
+       "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.11). Framework: as its marker, the marker's ratio, hides.",
        "block": "M3",
        "mark": "new (round WC-L1)"
       },
@@ -8008,7 +8008,7 @@
        "status": "decided",
        "data": "D.wall.world.classes.line",
        "part": "g:world",
-       "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.11). Framework: on the wall, 0.4 cm, at least 1 px, fades.",
+       "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.11). Framework: on the wall, 0.4 cm, at least 1 px, fades.",
        "block": "M3",
        "mark": "new (round WC-L1)"
       },
@@ -8019,7 +8019,7 @@
        "status": "decided",
        "data": "D.wall.world.classes.patch",
        "part": "g:world",
-       "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.11). Framework: on the wall, exact cm on the tiles, stays.",
+       "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.11). Framework: on the wall, exact cm on the tiles, stays.",
        "block": "M3",
        "mark": "new (round WC-L1)"
       },
@@ -8030,7 +8030,7 @@
        "status": "decided",
        "data": "D.wall.world.classes.object3d",
        "part": "g:world",
-       "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.11). Framework: a model placed on the wall (planned, with the 3D media): turns up to 30°, the model's cm, 20-60 % of the screen, hides, line 60 cm.",
+       "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.11). Framework: a model placed on the wall (planned, with the 3D media): turns up to 30°, the model's cm, 20-60 % of the short side, hides, line 60 cm.",
        "block": "M3",
        "mark": "new (round WC-L1)"
       },
@@ -8422,7 +8422,7 @@
        "status": "decided",
        "data": "D.app.onTap.world",
        "part": "wc:ontap",
-       "help": "On tap's float as a wall panel: Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (cm) · Guiding › Squeezed from · Bursts at (m, WP-105); an empty field inherits the general rules (2.5 In the world), else the framework's default (WorldClasses), shown greyed; a set value carries Own · Reset. Defaults: turns toward the camera up to 30°, 60 cm, 20-60 % of the screen, hides, line 60 cm.",
+       "help": "On tap's float as a wall panel: Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Opens at (cm on the screen) · Follows walking (%) · Pinch, at most (% of the short side) · Under an open control · Line, at most (cm) · Guiding › Squeezed from · Bursts at (m, WP-105); an empty field inherits the general rules (2.5 In the world), else the framework's default (WorldClasses), shown greyed; a set value carries Own · Reset. Defaults: turns toward the camera up to 30°, opens at 6 cm on the screen, follows walking 50 %, 20-60 % of the short side, pinch up to 90 %, hides, line 60 cm.",
        "block": "M3",
        "mark": "moved (round V9L2)",
        "rows": [
@@ -11412,7 +11412,7 @@
        "status": "decided",
        "data": "D.card.onWall.world",
        "part": "wc:cardwall",
-       "help": "The card on the wall (the tablet) as a wall panel: Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (cm) · Guiding › Squeezed from · Bursts at (m, WP-105); an empty field inherits the general rules (2.5 In the world), else the framework's default (WorldClasses), shown greyed; a set value carries Own · Reset. Defaults: turns toward the camera up to 30°, 60 cm, 20-60 % of the screen, hides, line 60 cm.",
+       "help": "The card on the wall (the tablet) as a wall panel: Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Opens at (cm on the screen) · Follows walking (%) · Pinch, at most (% of the short side) · Under an open control · Line, at most (cm) · Guiding › Squeezed from · Bursts at (m, WP-105); an empty field inherits the general rules (2.5 In the world), else the framework's default (WorldClasses), shown greyed; a set value carries Own · Reset. Defaults: turns toward the camera up to 30°, opens at 6 cm on the screen, follows walking 50 %, 20-60 % of the short side, pinch up to 90 %, hides, line 60 cm.",
        "block": "M3",
        "mark": "new (round V9L2)"
       },
@@ -13754,7 +13754,7 @@
        "status": "decided",
        "data": "D.guide.azu.world",
        "part": "wc:azu",
-       "help": "Azu and his balloon on the wall: Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control; an empty field inherits the general rules (2.5 In the world), else the framework's default (WorldClasses), shown greyed; a set value carries Own · Reset. Defaults: faces the camera, 15 cm, 64-96 px, hides. Size: wtAzuSize.",
+       "help": "Azu and his balloon on the wall: Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Under an open control; an empty field inherits the general rules (2.5 In the world), else the framework's default (WorldClasses), shown greyed; a set value carries Own · Reset. Defaults: faces the camera, 15 cm, 64-96 px, hides. Size: wtAzuSize.",
        "block": "M3",
        "mark": "moved (round V9L2)",
        "rows": [

@@ -73,6 +73,14 @@ namespace TileStories.Tests
             for (int i = 0; i < 4; i++) yield return null;
         }
 
+        // Opens at 0 (WP-118's Editor option): the panel keeps its 60 cm on the real wall, the model these geometry checks were set on (the
+        // size by the screen: OnTapSceneTests.TheSize_OpensAtSixCm_FollowsWalkingAtHalf_PinchAndReset_InThreeFormats)
+        private void KeepsItsCmOnTheWall()
+        {
+            var cell = new WorldCell { size_open_cm = 0 };
+            View.Cell = () => cell;
+        }
+
         // On tap's stand-in until On tap is the panel's content (W7): App tab elements, a glass panel with a title and words
         private static UiDocumentContent Stub(Vector2 design, string role)
         {
@@ -115,6 +123,7 @@ namespace TileStories.Tests
         public IEnumerator TheLine_RunsFromTheMarkersCentreToThePanelsCentre_Behind_AndTheSizeFollowsTheDistance()
         {
             yield return Panel(new Vector2(390, 560));
+            KeepsItsCmOnTheWall();
             var v = View;
             var anchor = AnchorOf(v);
             var f = ScreenFrame.Of(Camera.main);
@@ -297,6 +306,7 @@ namespace TileStories.Tests
         public IEnumerator TheBand_HoldsThePanel_OnTheFreeSide_KeptWhileItFits()
         {
             yield return Panel(new Vector2(390, 560));
+            KeepsItsCmOnTheWall();
             var v = View;
             var layer = WorldLayer.Of(Session);
             var f = ScreenFrame.Of(Camera.main);
@@ -387,7 +397,10 @@ namespace TileStories.Tests
             yield return null;
             Queue(2, TouchPhase.Ended, b + new Vector2(30, 0) * k + shift, 0.21);
             yield return Frames(2);
-            Assert.AreEqual(2, v.State.Zoom, 0.05, "the fingers twice as far apart: twice its size");
+            // - twice the span: twice its size, up to the pinch's most (90 % of the short side, WP-120) and the band
+            double body = v.Content.Body.width * v.Scale, most = 0.9 * System.Math.Min(f.W, f.H);
+            Assert.AreEqual(System.Math.Min(2, most / body), v.State.Zoom, 0.05, "the fingers twice as far apart: twice its size, at most 90 % of the short side");
+            Assert.Greater(v.State.Zoom, 1.2, "it grew");
             Assert.AreEqual(40, v.State.Dx, 1.5, "moved with the fingers' middle (pt)");
             Assert.AreEqual(20, v.State.Dy, 1.5);
             Assert.IsTrue(v.State.Moved);
@@ -615,6 +628,7 @@ namespace TileStories.Tests
         public IEnumerator TheContentAdapter_TheLineEndsOnItsBody_AGrowingContentKeepsItsSide()
         {
             yield return Panel(new Vector2(300, 180), "ontap");
+            KeepsItsCmOnTheWall();
             var v = View;
             var stub = (UiDocumentContent)v.Content;
             // - the body: the content's left half (a main balloon beside its buttons)

@@ -17,7 +17,7 @@ namespace TileStories.Wall
     // What a class does under an open control: hides, fades or stays (the Lab's hide)
     public enum WorldHide { Hide, Fade, Stay }
 
-    // A size limit's unit: screen px, or percent of the screen's width
+    // A size limit's unit: screen px, or percent of the screen's short side (turning the phone changes nothing, WP-121)
     public enum WorldUnit { Px, Percent }
 
     public readonly struct WorldLimit
@@ -31,14 +31,16 @@ namespace TileStories.Wall
             Unit = unit;
         }
 
-        // The limit in px on a screen this wide
-        public double Px(double screenW) => Unit == WorldUnit.Percent ? Value / 100 * screenW : Value;
+        // The limit in px on a screen whose short side is this long
+        public double Px(double shortSide) => Unit == WorldUnit.Percent ? Value / 100 * shortSide : Value;
     }
 
     // One row of the world's class table (App > 1.2.11 In the world > Classes): how a kind of piece put on the wall turns, how big it is, and
     // what it does under a control. A piece declares its class in code and reads this row, never a field of its own
     //   Cm: its size on the real wall (null: the piece brings its own, a marker's level); Min / Max: the screen's limits (null: none);
-    //   LineCm: the longest line to its anchor on the real wall (the panel's), null for the others
+    //   LineCm: the longest line to its anchor on the real wall (the panel's), null for the others;
+    //   OpenCm: a panel opens this wide on the screen (cm, WP-118; null: its Cm on the wall), Follow how much it follows walking after
+    //   (0-1, WP-119), PinchMax the visitor's pinch at most (WP-120; null: the class's Max)
     public sealed class WorldClassEntry
     {
         public readonly string Key;
@@ -51,10 +53,16 @@ namespace TileStories.Wall
         public readonly WorldLimit? Max;
         public readonly WorldHide Hide;
         public readonly double? LineCm;
+        public readonly double? OpenCm;
+        public readonly double Follow;
+        public readonly WorldLimit? PinchMax;
 
         public WorldClassEntry(string key, string name, string who, WorldTurnMode turnMode, double? turnCap, double? cm, WorldLimit? min,
-            WorldLimit? max, WorldHide hide, double? lineCm = null)
+            WorldLimit? max, WorldHide hide, double? lineCm = null, double? openCm = null, double follow = 1, WorldLimit? pinchMax = null)
         {
+            OpenCm = openCm;
+            Follow = follow;
+            PinchMax = pinchMax;
             Key = key;
             Name = name;
             Who = who;
@@ -82,7 +90,8 @@ namespace TileStories.Wall
         public static readonly IReadOnlyList<WorldClassEntry> All = new[]
         {
             new WorldClassEntry(Panel, "Wall panel", "On tap, the card on the wall", WorldTurnMode.Cap, 30, 60,
-                new WorldLimit(20, WorldUnit.Percent), new WorldLimit(60, WorldUnit.Percent), WorldHide.Hide, 60),
+                new WorldLimit(20, WorldUnit.Percent), new WorldLimit(60, WorldUnit.Percent), WorldHide.Hide, 60,
+                openCm: 6, follow: 0.5, pinchMax: new WorldLimit(90, WorldUnit.Percent)),
             new WorldClassEntry(Azu, "Azu + balloon", "the tour on the wall", WorldTurnMode.Face, null, 15,
                 new WorldLimit(64, WorldUnit.Px), new WorldLimit(96, WorldUnit.Px), WorldHide.Hide),
             new WorldClassEntry(Marker, "Marker", "the places' points", WorldTurnMode.Up, null, null,
@@ -100,7 +109,8 @@ namespace TileStories.Wall
     }
 
     // The visitor's own mark on a panel (the Lab's ui.cw / wpMoved, wpHome): the side the solver gave it last (kept while it fits), the
-    // visitor's drag (px, the phone's frame) and pinch (a factor on the panel's own size). Moved shows "Back to its place" (in the Mini)
+    // visitor's drag (px, the phone's frame) and pinch (a factor on the panel's own size); S0 the wall's width seen when it opened (m;
+    // 0 = not yet: the next frame takes it). Moved shows "Back to its place" (in the Mini)
     public sealed class WallPanelState
     {
         // The visitor's pinch: at most this much smaller or bigger than the panel's own size (the Lab's WP_ZOOM)
@@ -112,18 +122,20 @@ namespace TileStories.Wall
         public double Dx;
         public double Dy;
         public double Zoom = 1;
+        public double S0;
 
         public bool Moved => Math.Abs(Dx) > 0.5 || Math.Abs(Dy) > 0.5 || Math.Abs(Zoom - 1) > 0.005;
 
         // The pinch's factor kept inside its limits
         public static double ClampZoom(double z) => Math.Max(ZoomMin, Math.Min(ZoomMax, z));
 
-        // Back to its place: the solver's spot and size again (a double tap)
+        // Back to its place: the solver's spot, and opened again at the distance now (a double tap, the reset, WP-121)
         public void Home()
         {
             Dx = 0;
             Dy = 0;
             Zoom = 1;
+            S0 = 0;
         }
     }
 

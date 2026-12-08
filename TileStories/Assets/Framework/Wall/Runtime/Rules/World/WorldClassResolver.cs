@@ -37,7 +37,17 @@ namespace TileStories.Wall
             string hk = Key(r => r.hide) ?? (WorldCell.IsSet(wall?.hide) ? wall.hide : WorldCell.IsSet(app?.hide) ? app.hide : null);
             var hide = hk != null && TryHide(hk, out var h) ? h : d.Hide;
             double? line = d.LineCm.HasValue ? (double?)Num(r => r.line_cm) ?? d.LineCm : null;
-            return new WorldClassEntry(d.Key, d.Name, d.Who, mode, cap, cm, min, max, hide, line);
+            // - a panel's size by the screen (WP-118..120): only for a class that opens by the screen; opens at 0 = keeps its cm on the wall
+            double? open = null, follow = null;
+            WorldLimit? pinch = d.PinchMax;
+            if (d.OpenCm.HasValue)
+            {
+                open = (double?)Num(r => r.size_open_cm) ?? d.OpenCm;
+                if (open <= 0) open = null;
+                follow = Math.Max(0, Math.Min(1, (double?)Num(r => r.follow) ?? d.Follow));
+                if (Num(r => r.pinch_max) is float pm) pinch = new WorldLimit(pm, WorldUnit.Percent);
+            }
+            return new WorldClassEntry(d.Key, d.Name, d.Who, mode, cap, cm, min, max, hide, line, open, follow ?? d.Follow, pinch);
         }
 
         // A general rule: the wall's, else the app's (null: neither sets it)
@@ -77,6 +87,9 @@ namespace TileStories.Wall
             if (WorldCell.IsSet(cell.size_cm)) o.Add(N(cell.size_cm) + " cm");
             if (WorldCell.IsSet(cell.size_min)) o.Add("at least " + N(cell.size_min) + Unit(d.Min));
             if (WorldCell.IsSet(cell.size_max)) o.Add("at most " + N(cell.size_max) + Unit(d.Max));
+            if (d.OpenCm.HasValue && WorldCell.IsSet(cell.size_open_cm)) o.Add(cell.size_open_cm > 0 ? "opens at " + N(cell.size_open_cm) + " cm" : "keeps its cm on the wall");
+            if (d.OpenCm.HasValue && WorldCell.IsSet(cell.follow)) o.Add("follows walking " + N(cell.follow * 100) + " %");
+            if (d.OpenCm.HasValue && WorldCell.IsSet(cell.pinch_max)) o.Add("pinch at most " + N(cell.pinch_max) + " %");
             if (WorldCell.IsSet(cell.hide)) o.Add(cell.hide + "s under controls");
             if (d.LineCm.HasValue && WorldCell.IsSet(cell.line_cm)) o.Add("line " + N(cell.line_cm) + " cm");
             if (WorldCell.IsSet(cell.guide_squeeze_m)) o.Add("squeezed from " + N(cell.guide_squeeze_m) + " m");

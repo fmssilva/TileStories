@@ -69,7 +69,7 @@
 .ts-mini__pop-eyebrow { font-size: var(--ts-size-eyebrow); color: var(--ts-ink-2); padding: 0; margin: 0; }
 .ts-mini__pop-title { font-size: var(--ts-size-chip); -unity-font-style: bold; color: var(--ts-ink); padding: 0; margin: 0; }
 
-/* Mini only (the camera clear, WP-110): the guide's media as a small panel above the Mini at the right (about 56 % of its width, 10 px
+/* Mini only (the camera clear, WP-110): the guide's media as a small panel above the Mini at the right (about 56 % of its width, --ts-space-2
    above), the picture first and its title under it; the Azu stays clear at the left. The card's flow sets the class (MainScreenHost) */
 .ts-mini--pop-media .ts-mini__pop {
     left: auto;
@@ -77,12 +77,12 @@
     width: 56%;
     flex-direction: column;
     align-items: stretch;
-    margin-bottom: 10px;
+    margin-bottom: var(--ts-space-2);
 }
 
 .ts-mini--pop-media .ts-mini__pop-pic {
     width: auto;
-    height: 116px;
+    height: var(--ts-tap-picture);
     margin-right: 0;
     margin-bottom: var(--ts-space-1);
 }
