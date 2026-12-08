@@ -83,6 +83,9 @@ BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("D\\.guide\\.(","D\\.guide\\.(bubb
 /* the phone's signature (the self-test): the strip as the visitor sees it, for the tour's first line, or none */
 on("modelSig.sig",function(h){if(!sigWant(/D\.guide\.(tourWords|teleH)|D\.app\.components\.panel\.light/))return h;var t=TXT("tour_promise");return h+"#tele:"+D.guide.tourWords+"|"+(D.guide.tourWords==="tele"||D.guide.tourWords==="balloon"?'<div class="'+teleCls()+'" style="--tlh:'+Math.round(+D.guide.teleH||184)+'px">'+teleHtml(t)+'</div>':"")});
 /* each row's demo: the tour at Mini, a step whose words the mascot says while it moves; the tip on the wall */
-rowDemos({"D.guide.tourWords":{tour:"g2",dock:"mini",ring:function(){return D.guide.tourWords==="tele"||D.guide.tourWords==="balloon"?".gtele":D.guide.tourWords==="bubble"?".gbubble|.mascot":".gdock"}},
-  "D.guide.teleH":{tour:"g2",dock:"mini",ring:".gtele|.gdock"},
+/* round L-DC4: the card open, its guide strip carries the words (WP-123, gsOn: no teleprompter); these demos close the card so the dock's
+   own words show over the wall */
+function teleDemoWall(){sheetTo("closed");renderPhone(false);renderGuide()}
+rowDemos({"D.guide.tourWords":{tour:"g2",dock:"mini",act:teleDemoWall,ring:function(){return D.guide.tourWords==="tele"||D.guide.tourWords==="balloon"?".gtele":D.guide.tourWords==="bubble"?".gbubble|.mascot":".gdock"}},
+  "D.guide.teleH":{tour:"g2",dock:"mini",act:teleDemoWall,ring:".gtele|.gdock"},
   "D.guide.bubbleOut":{wall:true,wait:300,act:function(){gdDemoItem("tapmarker")},ringAfter:900,ring:".gdbub"}});

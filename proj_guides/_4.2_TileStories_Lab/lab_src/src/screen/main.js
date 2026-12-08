@@ -85,7 +85,7 @@ function mainZoom(){if(!D.app.main.zoom.buttons)return"";return'<div class="mn-z
 function mainHiKey(){var ks=mainBarKeys(),h=pv("D.app.main.bar.highlight");return!ks.length||!COMPONENTS.navBar.hiOn()?"":h==="first"?ks[0]:h==="last"?ks[ks.length-1]:ks.indexOf(h)>=0?h:""}
 function mainChosenKey(){return ui.barChosen||(overlayOn("menu")?"menu":"")}
 function mainBar(){var its=mainBarItems();if(its.length<2)return"";var form=pv("D.app.main.bar.form")||"dock",tabs=form==="tabs",items=its.map(function(it){var a=ACTION[it.action];return{id:it.action,label:TXT(it.word||a.word),icon:it.action==="menu"?"":uiIcon(it.icon||a.icon),colour:"ink",on:it.action===mainChosenKey()}});
-  if(tabs)items.unshift({id:"wall",label:TXT("main_bar_wall"),icon:uiIcon("onWall"),colour:"ink"});
+  if(tabs)items.unshift({id:"wall",label:TXT("main_bar_wall"),icon:uiIcon("onWall"),colour:"ink",on:!mainChosenKey()});
   return'<div class="mn-bar mn-bar--'+form+'">'+compHtml("navBar",{hook:(pv("D.app.main.bar.fill")==="glass"?"ts-mat-glass ts-mat-glass--raised ts-mat-glass--lift-m ":"")+"ts-mat-glass--straight",fill:pv("D.app.main.bar.fill"),indicator:"pill",chosenIcon:"plain",chosenColour:"ink",iconColour:"neutral",highlight:mainHiKey(),labels:pv("D.app.main.bar.labels"),shape:pv("D.app.main.bar.shape"),items:items})+'</div>'}
 /* the top buttons shown (round V1b): on, registered, the first MAIN_TOP_MAX; an action on the bar too shows once, on the bar */
 function mainTopItems(){var bar=mainBarKeys();return(pv("D.app.main.top.items")||[]).filter(function(it){return it&&it.on!==false&&ACTION[it.action]&&bar.indexOf(it.action)<0}).slice(0,MAIN_TOP_MAX)}

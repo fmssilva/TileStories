@@ -2,7 +2,7 @@
    of the wall panel (world/wall-panel.js) beside its place. It is the phone's card itself, drawn at its 390 px (card/sections.js
    cardScreen) and scaled as a whole: no header, no nav bar, no grab handle, no margin, no buttons (its frame's rules, world/card-wall.css),
    the hero's picture to the frame's edge; it scrolls as the card does. Its controls live on the screen, in the Mini's on-the-wall state
-   (card/mini-player.js: X · the place (a tap reads it on the screen) · ⌄; Back to its place while the visitor moved or sized it).
+   (card/mini-player.js: X · the place · ↑); moved or sized, the panel's own ⤢ puts it back (world/wall-panel.js wpResetSync, WP-100).
    The skin is the style's: Premium a thin dense-glass edge with volume, a fitted shadow and light on its top edge; Playful the hand-drawn
    Balloon frame, tape and a -2 deg tilt. With the guide: it scrolls to the block the step tells; the sentence said is lit there only when
    the step reads the block's own words (tour.js stepText: no text of its own); the caption stays in the Mini's row 2.
@@ -46,7 +46,7 @@ function cwPaint(){var o=ph.querySelector(".cwall");if(o)o.remove();if(!cwOn()){
 on("renderPhone.after",cwPaint);
 on("camPaint.after",function(){if(cwOn())cwPlace(ph.querySelector(".cwall"))});
 on("miniPaint.after",function(){if(cwOn())cwPlace(ph.querySelector(".cwall"))});
-/* put back at its place (a double tap): the panel's own spot and size again (WP-107: the Mini has no Back to its place) */
+/* put back at its place (the ⤢ or a double tap): the panel's own spot and size again (WP-107: the Mini has no Back to its place) */
 on("wp.moved",function(st,moved){if(st===ui.cw&&!moved)cwPlace(ph.querySelector(".cwall"))});
 /* another screen, a marker's card, a tour: the panel goes */
 on("screenChanged",function(d){if(ui.cw&&(ui.view!=="main"||ui.stop!=="closed"))cwOff()});

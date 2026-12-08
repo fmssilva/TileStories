@@ -148,7 +148,8 @@ const MUT = !!process.env.MUTATE && process.env.MUTATE !== 'v1e' && process.env.
   await R(base('phone_p') + 'pointOpen("painting");goScreen("main",{stop:"half"});renderPhone(false);""'); await W(500);
   const order = await J('(function(){var q=function(s){var e=ph.querySelector(".scr > .ts-topbar--over-media "+s)||ph.querySelector(".ts-topbar--over-media "+s);return e?Math.round(e.getBoundingClientRect().left):null};return{x:q(\'[data-act="cardclose"]\'),t:q(".cw-tog"),m:q(\'[data-act="cardmin"]\'),gear:!!ph.querySelector(\'[data-act="cardsettings"]\')}})()');
   await R('startTour();""'); await W(900);
-  await tap('#ph [data-act="cardmin"]'); await W(300);
+  await tap('#ph [data-act="cardmin"]'); await W(300);   // round L-DC4: a tour opens at Full; ⌄ there goes to Half (WP-111), ⌄ again to the Mini (WP-110)
+  if (!(await J('!!ph.querySelector(".cmini")'))) { await tap('#ph [data-act="cardmin"]'); await W(300) }
   await R('D.app.main.miniPlayer="above";miniPaint();""'); await W(300);   // round V7d3: the Mini's place Above the bar (the default replaces it: test16i)
   const mini = await J('({stop:ui.stop,on:G.on,mini:!!ph.querySelector(".cmini"),top:!!ph.querySelector(".mainc .mn-search"),bar:!!ph.querySelector(".mainc .mn-bar"),dock:(function(){var d=ph.querySelector(".gdock");return!d||getComputedStyle(d).display==="none"})(),' +
     'above:(function(){var m=ph.querySelector(".cmini"),n=ph.querySelector(".mn-bar .ts-navbar");return!!m&&!!n&&m.getBoundingClientRect().bottom<=n.getBoundingClientRect().top+1})()})');

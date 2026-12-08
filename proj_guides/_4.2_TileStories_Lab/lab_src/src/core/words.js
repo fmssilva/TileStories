@@ -60,6 +60,7 @@ var LABSTR=[["tour_promise", "gd:i:quizpromise", "The quiz promise, after the in
  ["cw_screen", "s5top", "The toggle's Screen: the card on the phone's screen.", "Screen", "Ecrã", "", "Screen ‖ Wall · Screen"],
  ["cw_wall", "s5top", "The toggle's Wall: the card on the wall beside its place (a tour moves there at its step).", "Wall", "Parede", "", "Screen ‖ Wall · Wall"],
  ["mini_wall_line", "s1mini", "The Mini's line while the card is on the wall (round V7f1): a tap on the name reads it on the screen.", "On the wall · tap to read it here", "Na parede · toca para ler aqui", "", "Mini · on the wall"],
+ ["wp_reset", "s1mini", "The wall panel's ⤢ once the visitor moved or sized it (WP-100): a tap puts it back at its place and size.", "Back to its place", "De volta ao seu lugar", "", "Wall panel · ⤢"],
  ["mini_to_wall", "s1mini", "The Mini's button that puts the card on the wall beside its place (round V7f1).", "Put it on the wall", "Pôr na parede", "", "Mini · put on the wall"],
  ["mini_off_wall", "s1mini", "The Mini's ⌄ while the card is on the wall: the card back to the Mini (round V7f1).", "Take it off the wall", "Tirar da parede", "", "Mini · off the wall"],
  ["mini_open_here", "s1mini", "The Mini's photo and name, for a screen reader: a tap opens the card on the screen (round V7f1).", "Open the card here", "Abrir o cartão aqui", "", "Mini · open here"],

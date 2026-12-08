@@ -46,7 +46,8 @@ const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? FAM : process.env
     if (r.own) await p.mouse.click(r.x, r.y); else await R(`ph.querySelector(${JSON.stringify(sel)}).click();""`); await W(250); return true };
   const minimise = () => tap('.ts-topbar [data-act="cardmin"]');
   const state = () => J('{mini:ph.querySelectorAll(".cmini").length,wall:!!ph.querySelector(".cmini--wall"),x:!!ph.querySelector(\'.cmini [data-cmini="close"]\'),name:!!ph.querySelector(\'.cmini [data-cmini="open"]\'),toWall:!!ph.querySelector(\'.cmini [data-cmini="wall"]\'),down:!!ph.querySelector(\'.cmini [data-cmini="down"]\'),bar:!!ph.querySelector(".mainc .mn-bar"),top:!!ph.querySelector(".mainc .mn-search"),dock:!!ph.querySelector(".gdock"),cap:!!ph.querySelector(".cmini .gcapsule"),b10:!!ph.querySelector(\'.cmini [data-g="back10"]\'),caption:!!ph.querySelector(".cmini__cap"),panel:!!ph.querySelector(".cwall"),stop:ui.stop}');
-  const tour = async () => { await open(); await R('startTour();""'); await until('G.on', 3000); await W(300); await minimise(); await W(300) };
+  // round L-DC4: a tour opens the card at Full; ⌄ there goes to Half (WP-111), ⌄ at Half to the Mini (WP-110): two steps down
+  const tour = async () => { await open(); await R('startTour();""'); await until('G.on', 3000); await W(300); for (let i = 0; i < 2 && !(await R('!!ph.querySelector(".cmini")')); i++) { await minimise(); await W(300) } };
 
   // ---------- [mini] ----------
   await open(); await minimise(); const m1 = await state();

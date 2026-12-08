@@ -7,8 +7,8 @@
    - the spot: one solver (wpSpotSolve: the side with the most free wall, kept while it fits) inside the one band (world/world.js worldBand);
    - its size: 60 cm on the real wall, between 20 and 60 % of the screen's width (worldSizePx), one scale for its content (wpScale);
    - its turn toward the camera: up to the class's cap (worldTurn, 30 deg by default; 0 lies on the wall, 90 always faces the phone);
-   - the visitor's pinch (size), two-finger or mouse drag (move), double tap (back to its place); "wp.moved" tells the Mini, which shows
-     Back to its place while it is moved;
+   - the visitor's pinch (size), two-finger or mouse drag (move), double tap (back to its place); "wp.moved" tells its clients;
+   - WP-100 / WP-104 (round L-DC4): once moved or sized, a soft ⤢ on its top-right corner (half outside): a tap puts it back (wpResetSync);
    - hiding under an open control (the class's hide), and the ladder: markers and names under it give way (WORLD_LADDER).
    Round WCL (WP-57): the fit ladder (wpSpotFit, WP-68: others give way, then the panel shrinks to its floor, never over its own place),
    the band's height cap (wpScale, WP-63), the one line layer over the wall's canvas (wpLineLayer: the line behind its marker, its regions, a
@@ -100,18 +100,25 @@ function wpPlace(st,w,h,c){c=c||"cardwall";var p=placeById(st.place);if(!p)retur
   var z=st.zoom||1;if(z!==1){var cx=b.x+w/2,cy=b.y+h/2;b={x:cx-w*z/2,y:cy-h*z/2,w:w*z,h:h*z}}b.x+=st.dx||0;b.y+=st.dy||0;
   var yaw=ui.camYaw||0,turn=worldTurn(yaw,c);
   return{b:b,A:A,E:wpNear(b,A.x,A.y),side:st.side,turn:turn,seen:yaw-turn,k:k,tier:sp?sp.tier:"none"}}
-/* moved by the visitor (a drag or a pinch): only then does Back to its place show (in the Mini) */
+/* moved by the visitor (a drag or a pinch): only then does the panel's ⤢ show (WP-100) */
 function wpMoved(st){return!!st&&(Math.abs(st.dx||0)>0.5||Math.abs(st.dy||0)>0.5||Math.abs((st.zoom||1)-1)>0.005)}
 /* back to its place: the solver's spot and size again */
 function wpHome(st){if(!st)return;st.dx=0;st.dy=0;st.zoom=1;emit("wp.moved",st,false)}
+/* WP-100 / WP-104 (round L-DC4): the panel's ⤢, one for every client: a soft glass icon button on its top-right corner, half outside, shown
+   only while the visitor has moved or sized it; a tap = back to its place and size (wpHome, as the double tap). Unity: WallPanelView's reset
+   IconButtonView (Native) */
+function wpResetSync(el,st){if(!el)return;var b=el.querySelector(":scope > .wp-reset");
+  if(!b){var d=document.createElement("div");d.innerHTML=compHtml("iconButton",{icon:"expand",size:"s",aria:TXT("wp_reset"),attrs:' data-wpreset="1"'});b=d.firstChild;b.classList.add("wp-reset");el.appendChild(b)}
+  b.hidden=!wpMoved(st)}
 /* the visitor's zoom, at most this much bigger or smaller than the panel's own size */
 var WP_ZOOM={min:0.6,max:3};
 /* the gestures on a panel's element (el): pinch = size, a two-finger or mouse drag = move, one finger scrolls its content (as the card on
    the phone), a double tap = back to its place; repaint after each change. A touch that starts on the panel is the panel's (Unity: the
    camera's pinch leaves it alone) */
-function wpGestures(el,st,repaint){var pts={},g0=null,lastTap=0,T=parseFloat(themeVar("--ts-touch-target"))||44;
+function wpGestures(el,st,repaint){var pts={},g0=null,lastTap=0,T=parseFloat(themeVar("--ts-touch-target"))||44,rp=repaint;repaint=function(){rp();wpResetSync(el,st)};wpResetSync(el,st);
+  el.addEventListener("click",function(e){if(!e.target.closest(".wp-reset"))return;e.stopPropagation();wpHome(st);feedback("tap");repaint()},true);
   var two=function(){var k=Object.keys(pts);return k.length>=2?[pts[k[0]],pts[k[1]]]:null};
-  el.addEventListener("pointerdown",function(e){if(e.pointerType==="mouse"&&e.button!==0)return;e.stopPropagation();pts[e.pointerId]={x:e.clientX,y:e.clientY};
+  el.addEventListener("pointerdown",function(e){if(e.pointerType==="mouse"&&e.button!==0)return;e.stopPropagation();if(e.target.closest(".wp-reset"))return;pts[e.pointerId]={x:e.clientX,y:e.clientY};
     var now=performance.now();if(now-lastTap<320&&Object.keys(pts).length===1){lastTap=0;wpHome(st);feedback("tap");repaint();return}lastTap=now;
     var t=two();if(t)g0={d:Math.hypot(t[0].x-t[1].x,t[0].y-t[1].y),x:(t[0].x+t[1].x)/2,y:(t[0].y+t[1].y)/2,z:st.zoom||1,dx:st.dx||0,dy:st.dy||0};
     else if(e.pointerType==="mouse")g0={d:0,x:e.clientX,y:e.clientY,z:st.zoom||1,dx:st.dx||0,dy:st.dy||0,mouse:true};

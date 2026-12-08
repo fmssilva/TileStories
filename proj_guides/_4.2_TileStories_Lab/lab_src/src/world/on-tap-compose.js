@@ -288,7 +288,7 @@ function tcpFit(f,plan){
     var w=b.offsetWidth,h=b.offsetHeight,old=b.querySelector(".tcp-balloon");if(old)old.remove();
     /* not an icon: the balloon's outline round its words (Unity: the balloon sprite, 9-sliced across its middle) */
     var d="M"+w/2+",0 C"+w*.8+",0 "+w+","+h*.2+" "+w+","+h*.46+" C"+w+","+h*.74+" "+w*.7+","+h*.94+" "+w*.54+","+h*.985+" L"+w/2+","+h+" L"+w*.46+","+h*.985+" C"+w*.3+","+h*.94+" 0,"+h*.74+" 0,"+h*.46+" C0,"+h*.2+" "+w*.2+",0 "+w/2+",0Z";
-    b.insertAdjacentHTML("afterbegin",'<svg class="tcp-balloon" aria-hidden="true" width="'+w+'" height="'+(h+10)+'" viewBox="0 0 '+w+" "+(h+10)+'"><path class="tcp-balloon__shade" d="'+d+'"/><path class="tcp-balloon__face" d="'+d+'"/><path class="tcp-balloon__tie" d="M'+(w/2-5)+","+h+" L"+(w/2+5)+","+h+" L"+(w/2+3)+","+(h+9)+" L"+(w/2-3)+","+(h+9)+'Z"/></svg>')}}
+    b.insertAdjacentHTML("afterbegin",'<svg class="tcp-balloon" aria-hidden="true" width="'+w+'" height="'+(h+10)+'" viewBox="0 0 '+w+" "+(h+10)+'"><path class="tcp-balloon__shade" d="'+d+'"/><path class="tcp-balloon__lip" d="'+d+'"/><path class="tcp-balloon__face" d="'+d+'"/><path class="tcp-balloon__tie" d="M'+(w/2-5)+","+h+" L"+(w/2+5)+","+h+" L"+(w/2+3)+","+(h+9)+" L"+(w/2-3)+","+(h+9)+'Z"/></svg>')}}
   /* round L3c, the piece's row never passes its edge: too wide (a long word, a larger text), the pill drops its icon; still too wide, the
      pill takes a line of its own over the discs (Unity: OnTapRowRule, the same two steps) */
   var rw=f.querySelector(".tcp-plate--on .tcp-row");if(rw){rw.classList.remove("tcp-row--tight","tcp-row--wrap");if(rw.scrollWidth>rw.clientWidth+1){rw.classList.add("tcp-row--tight");if(rw.scrollWidth>rw.clientWidth+1)rw.classList.add("tcp-row--wrap")}}

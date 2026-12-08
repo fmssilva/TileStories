@@ -67,6 +67,8 @@
 .tapc .tcp--b-balloon .tcp-words,.tapc .tcp--b-balloon .tcp-pic{position:relative}
 .tapc .tcp-balloon{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
 .tapc .tcp-balloon__shade{fill:var(--ts-mat-balloon-2);translate:4px 5px}
+/* OT-108 / OT-110 (round L-DC4): the main balloon's gold lip under it, as the balloon buttons' (Unity Balloon.uss: --hand-lip --ts-space-1, --hand-lip-col) */
+.tapc .tcp-balloon__lip{fill:var(--ts-mat-balloon-lip);translate:0 var(--ts-space-1)}
 .tapc .tcp-balloon__face{fill:var(--ts-mat-balloon);stroke:var(--ts-ontap-line);stroke-width:2.5px}
 .tapc .tcp-balloon__tie{fill:var(--ts-mat-balloon-2);stroke:var(--ts-ontap-line);stroke-width:2px}
 /* ----- the picture ----- */

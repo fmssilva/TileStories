@@ -117,7 +117,8 @@ const url = labUrl('#probe');
   ok('[seek] forward 10 s (a real tap) lands 10 s on along the tour\'s timeline, in the next step, the time shown there; back 10 s lands back in the step before',
     s1.to && Math.abs(s1.to.t - (s0.el + 10)) < 0.8 && s1.i === s0.i + 1 && Math.abs(s1.el - s1.to.t) < 1.5 && Math.abs(mm(s1.shown) - s1.to.t) <= 1.5 &&
     s2.to && Math.abs(s2.to.t - (s1.el - 10)) < 0.8 && s2.i === s0.i && Math.abs(s2.el - s2.to.t) < 1.5, { prep, s0, s1, s2 });
-  await R('ui.dockH="mini";renderGuide();""'); await W(600); const m0 = await R('dkElapsed(dkTimes())');
+  // round L-DC4: the dock's own Mini over the wall (the card closed); with the card open the Mini is the card's strip (WP-123, test17a)
+  await R('ui.stop="closed";renderPhone(false);ui.dockH="mini";renderGuide();""'); await W(600); const m0 = await R('dkElapsed(dkTimes())');
   const mb = await tap('.gdock .gd-mini [data-g="back10"]'); await W(250); const m1 = JSON.parse(await R('JSON.stringify({to:G.seekedTo,el:dkElapsed(dkTimes()),h:ui.dockH,line:ph.querySelectorAll(".gdock.h-mini .gd-mrow").length})'));
   ok('[seek] the Mini\'s back 10 s (a real tap): 10 s back on the timeline, the Mini still one row', mb && m1.to && Math.abs(m1.to.t - Math.max(0, m0 - 10)) < 0.8 && Math.abs(m1.el - m1.to.t) < 1.2 && m1.h === 'mini' && m1.line === 1, { m0, m1 });
   tsec('seek');

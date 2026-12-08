@@ -1,7 +1,7 @@
 // test16a (Node, no browser, 1 s): node tests/test16a.js -> PASS/FAIL per check. Round V7c, the Glass style (core/theme.js, components/surfaces.css).
 // [linalpha] the glass's opacity is linear (Unity's alpha as is); the Lab's CSS alpha gives the same pixel over the ink's worst ground
 //            (themeGlassCss): V1d's pair (linear 0.86 -> 0.646) again, d2 (0.92) and the dense light glass (0.88), always rising.
-// [glass]    Glass draws its glass from its tint and its opacity per mode (0.82 light since V7d2, 0.92 dark: the developer's decisions); the resolved
+// [glass]    Glass draws its glass from its tint and its opacity per mode (0.5 light since L-AT1 / ST-85, was 0.82 at V7d2; 0.92 dark: the decisions); the resolved
 //            --ts-glass-over and --ts-glass-read are the one derived colour; Balloons draws none (its sticker); Bright light a floor, never lower.
 // [cell]     the opacity is a design cell per Theme and Mode (D.app.theme.glassOpacity): a written cell drives its style's glass in that mode
 //            only; an empty cell shows the style's own.
@@ -27,7 +27,7 @@ ok('[linalpha] the light glass over black: linear 0.88 -> about 0.943, 0.30 -> a
 
 // ---------- [glass] ----------
 const gl = cx.themeGlassAt('glass', 'light'), gd = cx.themeGlassAt('glass', 'dark'), gb = cx.themeGlassAt('balloons', 'dark');
-ok('[glass] Glass: light 0.82 on #FBFAF7 (V7d2), dark 0.92 on #1A1B1E (V7c); Balloons draws no glass (its sticker)', gl && gl.op === 0.82 && gl.tint === '#FBFAF7' && gd && gd.op === 0.92 && gd.tint === '#1A1B1E' && gb === null, { gl, gd, gb });
+ok('[glass] Glass: light 0.5 on #FBFAF7 (ST-85, L-AT1), dark 0.92 on #1A1B1E (V7c); Balloons draws no glass (its sticker)', gl && gl.op === 0.5 && gl.tint === '#FBFAF7' && gd && gd.op === 0.92 && gd.tint === '#1A1B1E' && gb === null, { gl, gd, gb });
 const rs = cx.themeResolve('dark', Object.assign({}, cx.themePicks ? {} : {}, { style: 'glass' }));
 ok('[glass] the resolved --ts-glass-over and --ts-glass-read in Glass dark are the one derived colour', rs['--ts-glass-over'] === gd.css && rs['--ts-glass-read'] === gd.css, [rs['--ts-glass-over'], rs['--ts-glass-read'], gd.css]);
 ok('[glass] Bright light: a floor (0.96), never lower than the glass', cx.themeRgba(gd.bright)[3] >= cx.themeRgba(gd.css)[3] && gd.bright === cx.themeGlassCss('#1A1B1E', Math.max(0.92, cx.THEME_GLASS_BRIGHT)), [gd.css, gd.bright]);
@@ -38,7 +38,7 @@ cx.D.app.theme.glassOpacity[key] = 0.7;
 const c1 = cx.themeGlassAt('glass', 'dark').op, c2 = cx.themeGlassAt('glass', 'light').op;
 cx.D.app.theme.glassOpacity[key] = '';
 const c3 = cx.themeGlassAt('glass', 'dark').op;
-ok('[cell] Premium · Dark written 0.70: Glass dark draws 0.70, Glass light keeps 0.82; emptied: the style\'s own 0.92', c1 === 0.7 && c2 === 0.82 && c3 === 0.92, { c1, c2, c3, key });
+ok('[cell] Premium · Dark written 0.70: Glass dark draws 0.70, Glass light keeps 0.5 (ST-85); emptied: the style\'s own 0.92', c1 === 0.7 && c2 === 0.5 && c3 === 0.92, { c1, c2, c3, key });
 
 // ---------- the CSS (components, screens, world, card, guide) ----------
 const css = []; (function walk(d) { fs.readdirSync(d).forEach(f => { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) walk(p); else if (/\.css$/.test(f)) css.push([path.relative(SRC, p).replace(/\\/g, '/'), fs.readFileSync(p, 'utf8')]) }) })(SRC);

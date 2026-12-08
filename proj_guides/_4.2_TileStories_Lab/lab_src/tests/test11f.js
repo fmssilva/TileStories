@@ -39,7 +39,8 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
     'pointOpen("painting");ui.device="phone_p";DEVICES.phone_p.h=844;goScreen("main",{stop:"full",reset:true});renderAll(false);""';
   // a style or a mode to edit in: the Editor edits only on the visitor's defaults (P3.5b2a: off them it is view only), so the pick is
   // made the default first (App › 1.1 › The visitor's defaults), then the scope bar's real click; text and motion are the bar's alone
-  const pf = async (k, v) => { if (k === 'style' || k === 'mode') await R(`D.app.theme.${k}="${v}";P.profile=profileDefaults();P.profile.asked=true;P.profile.lang="en";emit("profileChanged","test");renderAll(true);""`); await bar(p, k, v) };
+  const pf = async (k, v) => { if (k === 'style') k = 'theme';   /* round L-DC4: V7a renamed the bar's Style dimension Theme (P.profile.theme, D.app.theme.theme) */
+    if (k === 'theme' || k === 'mode') await R(`D.app.theme.${k}="${v}";P.profile=profileDefaults();P.profile.asked=true;P.profile.lang="en";emit("profileChanged","test");renderAll(true);""`); await bar(p, k, v) };
   await R(reset); await pf('style', 'premium'); await pf('mode', 'light'); await pf('text', 'm');
   if (M) {
     await R('gbMenuHtml=function(){return\'<div class="gbmenu" role="menu">\'+gbItems().map(function(k){return\'<button type="button" role="menuitem" data-gbgo="\'+k+\'">\'+uiIcon(GBICO[k])+\'<span>\'+TXH("gb_"+k)+\'</span></button>\'}).join("")+\'</div>\'};' +
@@ -49,8 +50,9 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   }
   // the scenes: each part opened by the app's own functions (the ✦ menu by real taps)
   const SC = {
-    dockOpen: l => `D.guide.look="${l}";startTour({id:"g2"});ui.dockH="peek";renderGuide();stopSpeech();""`,
-    dockMini: l => `D.guide.look="${l}";startTour({id:"g2"});ui.dockH="mini";renderGuide();stopSpeech();""`,
+    // round L-DC4: the dock's own parts are read over the wall (the card closed); with the card open it is the card's strip (WP-123, test17a)
+    dockOpen: l => `D.guide.look="${l}";startTour({id:"g2"});ui.stop="closed";renderPhone(false);ui.dockH="peek";renderGuide();stopSpeech();""`,
+    dockMini: l => `D.guide.look="${l}";startTour({id:"g2"});ui.stop="closed";renderPhone(false);ui.dockH="mini";renderGuide();stopSpeech();""`,
     beat: `D.guide.look="ink";startTour({id:"g3"});ui.dockH="mini";renderGuide();stopSpeech();gdBeatDraw({label:"Q",said:"Before we go on, a quick question!"});gdBeatBody('<div class="bt-chips">'+gdBeatChip("goon","Go on","pri",8)+gdBeatChip("qfirst","A question first","",0)+'</div>',"");""`,
     stop: 'D.guide.look="ink";startTour({id:"g3"});ui.dockH="mini";renderGuide();stopSpeech();stopTour();stopUi("stop");""',
     ask: 'D.guide.look="ink";startTour({id:"g3"});ui.dockH="mini";renderGuide();stopSpeech();stopUi("ask");""',

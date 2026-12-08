@@ -2,7 +2,7 @@
 // (core/theme.js's Glass and Balloons, components/frames.js, components/nav.css, components/surfaces.css, editor/app-tab.js's essentials).
 // [onedensity]  Premium light and dark on the AR screen with the Mini: every glass piece over the camera (the pointers, the bar, the search,
 //               the Mini, the translucent discs on the camera; a filled disc is Solid) paints the one --ts-glass-over; --ts-app-glass, --ts-chrome-glass, --ts-navbar-glass, --ts-tag
-//               and --ts-wall-label resolve to it; nothing blurs behind; the light glass is 82 %.
+//               and --ts-wall-label resolve to it; nothing blurs behind; the light glass is 50 % (ST-85, L-AT1; was 82 %).
 // [balloonsdark] Playful dark, the same screen: every piece over the camera opaque (alpha 1, or its drawn frame's fill), --ts-glass-over opaque.
 // [roles]       Playful light and dark: the seven role colours (Main, Story, Save, Media, Play, Guide, Destructive) each with its ink at 4.5:1 at
 //               least, the seven distinct; a button of each role (the kit's buttons) paints its role colour.
@@ -54,8 +54,8 @@ const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? ['onedensity', 'b
     od[m] = { g, n: pc.length, off: pc.filter(x => (x.k !== 'ts-ibtn__disc' || x.a < 0.999) && !same(x.bg)).map(x => x.k + ' ' + x.bg), blur: pc.filter(x => /blur\((?!0px)/.test(x.bf)).map(x => x.k), toks: toks.filter(t => !same(t[1] || 'rgba(0,0,0,0)')).map(t => t.join('=')) };
   }
   const opL = await J('themeGlassAt("glass","light").own');
-  ok('[onedensity] Premium light and dark: every glass piece over the camera paints --ts-glass-over, the five glass tokens resolve to it, nothing blurs behind; light glass 82 %',
-    ['light', 'dark'].every(m => od[m].n >= 4 && !od[m].off.length && !od[m].blur.length && !od[m].toks.length) && Math.abs(opL - 0.82) < 1e-9, { od, opL });
+  ok('[onedensity] Premium light and dark: every glass piece over the camera paints --ts-glass-over, the five glass tokens resolve to it, nothing blurs behind; light glass 50 % (ST-85)',
+    ['light', 'dark'].every(m => od[m].n >= 4 && !od[m].off.length && !od[m].blur.length && !od[m].toks.length) && Math.abs(opL - 0.5) < 1e-9, { od, opL });
   tsec('onedensity');
 
   // ---------- [balloonsdark] ----------

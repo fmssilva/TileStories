@@ -70,8 +70,9 @@ const url = labUrl('#probe');
   await tap('.gd-ctl [data-g="play"]'); await W(200);
   ok('Pause / Play: the large button pauses (it becomes Play) and plays again', pz[0] && pz[1] && await R('!G.paused'), pz);
   await until('G.hl&&G.hl.k>=4', 6000); const at = await R('[G.i,D.tour.guideSteps[G.i].id]');
+  await R('D.guide.stopUndo="toast";""');   // round L-DC4: the default asks first (Stop the visit?: test16h); this check is the Undo toast's option
   await tap('.gd-ctl [data-g="stop"]'); await W(250); const st = await R('[G.on,!!ph.querySelector(".gtoast")]');
-  await tap('[data-gstop="resume"]'); await W(500);
+  await tap('[data-gstop="resume"]'); await W(500); await R('D.guide.stopUndo="ask";""');
   ok('Stop ends the tour with today\'s Undo toast; its Resume goes back to the same stop', !st[0] && st[1] && await R(`G.on&&D.tour.guideSteps[G.i].id===${JSON.stringify(at[1])}`), [st, at, await R('D.tour.guideSteps[G.i].id')]);
 
   // ---------- 4. a real drag on the progress bar: to a stop and a sentence ----------
@@ -133,7 +134,8 @@ const url = labUrl('#probe');
   await W(400); const g2 = await R('var d=ph.querySelector(".gdock").getBoundingClientRect();[!!ph.querySelector(".gd-morph"),!!ph.querySelector(".gbtn-wrap"),Math.round(d.width),ph.querySelector(".gdock").classList.contains("gd-in")]');
   ok('A tour started from the ✦: its circle widens from where the ✦ was into the panel (320 ms), the ✦ gone', g0[0] && Math.abs(g0[1] - star[0]) < 4 && Math.abs(g0[2] - star[2]) < 6 && !g0[3] && g1[0] && g1[1] > g0[2] && !g2[0] && !g2[3], [star, g0, g1, g2]);
   ok('...and the ✦ stays hidden while the panel shows (Mini, Peek, Full)', !g2[1] && await R('ui.dockH="peek";renderGuide();var a=!ph.querySelector(".gbtn-wrap");ui.dockH="full";renderGuide();var c=!ph.querySelector(".gbtn-wrap");ui.dockH="mini";renderGuide();a&&c&&!ph.querySelector(".gbtn-wrap")'));
-  await W(400); await tap('.gd-hide');
+  // round L-DC4: the card open, the tour's panel is the card's guide strip (WP-123, no hide chevron): the hide is the dock's over the wall
+  await R('ui.stop="closed";renderPhone(false);renderGuide();""'); await W(400); await tap('.gd-hide');
   const sh = await R('[ui.dockH,!!ph.querySelector(".gd-morph.shrink"),!ph.querySelector(".gdock")]'); await W(450);
   const sh2 = await R('var w=ph.querySelector(".gbtn-wrap.intour");[!!w,w&&w.classList.contains("gd-arriving"),!!ph.querySelector(".gd-morph")]');
   ok('Closing (the hide chevron, a real tap) shrinks the panel back into the ✦, which then shows with its ring and pause', sh[0] === 'compact' && sh[1] && sh[2] && sh2[0] && !sh2[1] && !sh2[2] && await R('!!ph.querySelector(".gbtn.tour .gb-ring")&&!!ph.querySelector(".gb-pause")'), [sh, sh2]);
