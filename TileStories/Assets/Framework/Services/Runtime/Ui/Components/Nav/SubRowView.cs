@@ -12,7 +12,8 @@ namespace TileStories.Services
     // icon over word, one line (OT-57/64). Layout: Row (the raised glass level, rounded corners, its long line on top; OT-71/77) or
     // Scroll (OT-76: a vertical parchment roll between two wooden rollers, the kinds down it). A soft chevron closes it on the Sub-row's own line (OT-104:
     // Row: the end of its long line, which stops short of it; Scroll: the top roller's right end). A row too long for its line slides; a mist at its far edge says more kinds wait
-    // there (OT-47, OT-105: kinds left-aligned at the normal gap, a soft mist; --over, gone at the end: --end; the Lab's nav.js).
+    // there (OT-47, OT-105: kinds left-aligned at the normal gap, a soft mist; --over, gone at the end: --end; the Lab's nav.js), only at the
+    // container's edge when there is no room (OT-117), the kind it cuts fading itself (OT-113); the kinds close together (OT-117).
     [UxmlElement]
     public partial class SubRowView : VisualElement
     {
@@ -38,7 +39,9 @@ namespace TileStories.Services
         // The mist's width (pt: --ts-space-6, the Lab's)
         public const float MistW = 32f;
         // The mist's most opaque, at the row's very edge (OT-105: soft, never a solid band)
-        public const float MistPeak = 0.8f;
+        public const float MistPeak = 0.5f;
+        // A cut kind's opacity as its last sliver leaves (OT-113)
+        public const float CutFloor = 0.15f;
 
         // The mist at the row's far edge while kinds wait past it (OT-47)
         public VisualElement Mist { get; }
@@ -167,6 +170,14 @@ namespace TileStories.Services
             bool end = over && Slide.scrollOffset.x + view >= all - 1f;
             EnableInClassList(Block + "--over", over);
             EnableInClassList(Block + "--end", end);
+            // - OT-113: the kind the container's edge cuts fades by how much of it is cut (the fade on the button itself); the rest whole
+            float edge = Slide.scrollOffset.x + view;
+            foreach (var k in _kinds)
+            {
+                var r = k.layout;
+                float seen = over && !end && r.width > 0 ? Mathf.Clamp01((edge - r.x) / r.width) : 1f;
+                k.style.opacity = seen >= 1f ? 1f : Mathf.Lerp(CutFloor, 1f, seen * seen);
+            }
             if (!over) return;
             // - its colour the ground it stands on (the first opaque background up from the row)
             Color ground = default;

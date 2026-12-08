@@ -379,6 +379,10 @@ namespace TileStories.Wall
     public static class OnTapDecl
     {
         public const double HaloPt = 2;
+        // The world line's soft S (WorldLineRule, String and Pencil): each handle pushed this far across, at most this share of its length
+        // (OT-115: a touch wavier than the Lab's 18 pt / 8 %)
+        public const double WavePt = 24;
+        public const double WaveShare = 0.11;
         public const double RingPt = 24;
         public const double IdleMaxPt = 4;
         public const double IdleMaxDeg = 3;

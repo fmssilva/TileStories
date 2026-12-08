@@ -49,22 +49,23 @@
 .ts-subrow--over > .ts-subrow__row > .ts-subrow__mist { display: flex; }
 .ts-subrow--over.ts-subrow--end > .ts-subrow__row > .ts-subrow__mist { opacity: 0; }
 .ts-subrow--over .ts-subrow__subs { padding-right: var(--ts-space-6); }
-.ts-subrow__kind { flex-shrink: 0; min-width: var(--ts-icon-button-m); margin: 0 var(--ts-space-1) 0 0; padding: var(--ts-subrow-kind-pad-top) var(--ts-space-2) var(--ts-space-1) var(--ts-space-2); border-top-left-radius: var(--ts-subrow-kind-radius); border-top-right-radius: var(--ts-subrow-kind-radius); border-bottom-left-radius: var(--ts-subrow-kind-radius); border-bottom-right-radius: var(--ts-subrow-kind-radius); background-color: var(--ts-tonal); }
+.ts-subrow__kind { flex-shrink: 0; min-width: var(--ts-icon-button-m); margin: 0 var(--ts-subrow-kind-gap) 0 0; padding: var(--ts-subrow-kind-pad-top) var(--ts-subrow-kind-side) var(--ts-space-1) var(--ts-subrow-kind-side); border-top-left-radius: var(--ts-subrow-kind-radius); border-top-right-radius: var(--ts-subrow-kind-radius); border-bottom-left-radius: var(--ts-subrow-kind-radius); border-bottom-right-radius: var(--ts-subrow-kind-radius); background-color: var(--ts-tonal); }
 .ts-subrow__kind > .ts-ibtn__disc { width: var(--ts-subrow-kind-disc-w); height: var(--ts-subrow-kind-disc-h); background-color: var(--ts-clear); border-width: 0; }
 .ts-subrow__kind > .ts-ibtn__disc > .ts-icon { width: var(--ts-subrow-kind-icon); height: var(--ts-subrow-kind-icon); }
 .ts-subrow__kind > .ts-ibtn__label { margin-top: 1px; font-size: var(--ts-subrow-kind-label); }
 .ts-subrow--alone.ts-subrow--layout-row > .ts-subrow__row {
-    padding: 0 var(--ts-space-5) var(--ts-space-2) var(--ts-space-2);
+    padding: 0 0 var(--ts-space-2) var(--ts-space-2);
     border-top-left-radius: var(--ts-subrow-row-radius); border-top-right-radius: var(--ts-subrow-row-radius); border-bottom-left-radius: var(--ts-subrow-row-radius); border-bottom-right-radius: var(--ts-subrow-row-radius);
     background-color: var(--ts-glass-read);
     padding-top: var(--ts-subrow-row-edge);
 }
-/* its long line on top stops short of the chevron, which closes it on the line's own end (OT-104) */
+/* its long line on top runs to the row's end; the chevron sits on it there, closing it (OT-104, OT-113); the kinds run to the row's edge (OT-117) */
 .ts-subrow--alone.ts-subrow--layout-row > .ts-subrow__row > .ts-subrow__rule {
-    position: absolute; left: var(--ts-subrow-row-radius); right: var(--ts-subrow-line-stop); top: 0; height: var(--ts-subrow-row-edge);
+    position: absolute; left: var(--ts-subrow-row-radius); right: var(--ts-subrow-row-radius); top: 0; height: var(--ts-subrow-row-edge);
     background-color: var(--ts-accent);
 }
-.ts-subrow--alone.ts-subrow--layout-row > .ts-subrow__row > .ts-subrow__close { top: var(--ts-subrow-close-lift); right: var(--ts-space-1); opacity: 0.8; }
+.ts-subrow--alone.ts-subrow--layout-row > .ts-subrow__row > .ts-subrow__close { top: var(--ts-subrow-close-lift); right: var(--ts-space-1); opacity: 1; }
+.ts-subrow--alone.ts-subrow--layout-row > .ts-subrow__row > .ts-subrow__close > .ts-ibtn__disc { background-color: var(--ts-glass-read); }
 .ts-subrow--alone.ts-subrow--layout-row .ts-subrow__subs { padding-top: var(--ts-space-2); }
 .ts-subrow--layout-scroll { width: var(--ts-scroll-width); }
 .ts-subrow--layout-scroll > .ts-subrow__row { width: var(--ts-scroll-width); padding: var(--ts-scroll-pad-top) var(--ts-space-3) var(--ts-scroll-pad-bottom) var(--ts-space-3); align-items: center; }
@@ -78,7 +79,7 @@
 .ts-subrow--layout-scroll .ts-subrow__kind > .ts-ibtn__disc > .ts-icon { color: var(--ts-role-media-ink); }
 .ts-subrow--layout-scroll .ts-subrow__kind > .ts-ibtn__label { color: var(--ts-scroll-ink); font-size: var(--ts-scroll-kind-label); }
 /* on the top roller's right end, a dark disc under a cream chevron (OT-104, the OT7 sub_playful prints) */
-.ts-subrow--layout-scroll .ts-subrow__close { right: var(--ts-space-1); top: var(--ts-subrow-close-lift); opacity: 1; }
+.ts-subrow--layout-scroll .ts-subrow__close { right: var(--ts-space-1); top: var(--ts-scroll-close-lift); opacity: 1; }
 .ts-subrow--layout-scroll .ts-subrow__close > .ts-ibtn__disc { background-color: var(--ts-scroll-ink-edge); }
 .ts-subrow--layout-scroll .ts-subrow__close > .ts-ibtn__disc > .ts-frame { display: none; }
 .ts-subrow--layout-scroll .ts-subrow__close > .ts-ibtn__disc > .ts-icon { color: var(--ts-scroll-close-ink); }

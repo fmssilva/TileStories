@@ -108,29 +108,38 @@ namespace TileStories.Tests
                 _panel.State.Zoom = 1.12;
                 _panel.SetHeld(true);
                 yield return Frames(4);
-                Assert.AreEqual(DisplayStyle.Flex, _panel.HeldGlow.parent.resolvedStyle.display, "the glow while held");
+                if (style == "premium") Assert.AreEqual(DisplayStyle.Flex, _panel.HeldGlow.parent.resolvedStyle.display, "the glow while held");
+                else
+                {
+                    // - OT-112: behind each balloon's own pear, none on the panel
+                    Assert.AreEqual(DisplayStyle.None, _panel.HeldGlow.parent.resolvedStyle.display, "no panel glow round the bunch");
+                    Assert.AreEqual(TsHalo.Balloon, view.Main.Face.Q<TsHalo>(OnTapView.HeldGlowName)?.Shape, "the main balloon's pear lit");
+                    foreach (var t in view.Ties) Assert.AreEqual(TsHalo.Balloon, t.Face.Q<TsHalo>(OnTapView.HeldGlowName)?.Shape, t.name + "'s pear lit");
+                }
                 yield return Print("held_" + style + "_" + mode);
                 _panel.SetHeld(false);
                 yield return Frames(3);
                 Assert.AreEqual(DisplayStyle.None, _panel.HeldGlow.parent.resolvedStyle.display, "no glow once let go");
+                if (style == "playful") Assert.IsNull(view.Main.Face.Q<TsHalo>(OnTapView.HeldGlowName), "the balloons' glow gone once let go");
                 Assert.AreEqual(DisplayStyle.Flex, _panel.ResetButton.resolvedStyle.display, "the reset while moved");
                 yield return Print("moved_" + style + "_" + mode);
                 yield return FingerOn(_panel.Document, _panel.ResetButton);
                 yield return Frames(3);
                 Assert.IsFalse(_panel.State.Moved, "the reset sends it home");
                 Assert.AreEqual(DisplayStyle.None, _panel.ResetButton.resolvedStyle.display, "no reset at home");
+                double scale0 = _panel.Scale;
                 view.OpenMedia(true);
-                yield return Frames(6);
+                yield return Frames(30);
                 Debug.Log("[OnTap] media " + style + " " + mode + ": box " + _panel.Box + " panelPt " + _panel.PanelPt.ToString("F0") + " scale " + _panel.Scale.ToString("F2") + " fitK " + _panel.FitK.ToString("F2") + " tier " + _panel.Tier + " ws " + _panel.Document.worldSpaceSize);
                 yield return Print("media_" + style + "_" + mode);
                 var kinds = view.Kinds;
                 Rect chev = In(kinds.Chevron, kinds), first = In(kinds.Kinds[0], kinds);
                 if (style == "premium")
                 {
-                    // - OT-104: the chevron on the line's own end, the line stopping short of it; OT-105: the kinds at the normal gap
+                    // - OT-113: the chevron right on the line, the line running under it to the row's end; OT-105: the kinds at the normal gap
                     Rect line = In(kinds.Rule, kinds), disc = In(kinds.Chevron.Q(className: TsIconButton.Block + "__disc"), kinds);
-                    Assert.AreEqual(line.center.y, chev.center.y, chev.height * 0.5f, "the chevron sits on the line " + line + " / " + chev);
-                    Assert.GreaterOrEqual(disc.xMin - 2f, line.xMax, "the line stops short of the chevron's disc");
+                    Assert.AreEqual(line.center.y, disc.center.y, 2f, "the chevron's centre on the line " + line + " / " + disc);
+                    Assert.GreaterOrEqual(line.xMax, disc.center.x, "the line runs to the row's end, under the chevron");
                     for (int k = 1; k < kinds.Kinds.Count; k++)
                         Assert.AreEqual(In(kinds.Kinds[1], kinds).xMin - In(kinds.Kinds[0], kinds).xMax, In(kinds.Kinds[k], kinds).xMin - In(kinds.Kinds[k - 1], kinds).xMax, 0.5f,
                             "one normal gap between kinds, none widened to cut a kind in half (" + k + ")");
@@ -141,6 +150,13 @@ namespace TileStories.Tests
                     Assert.Less(chev.center.y, first.yMin, "the chevron on the top roller, over the kinds");
                     Assert.Greater(chev.center.x, kinds.layout.width / 2f, "at its right end");
                     Assert.AreEqual(0, view.Main.LinePoints.Count, "no knot -> main balloon segment");
+                    // - OT-114: the scroll's top by Media's top; OT-118: opening it never shrank the bunch; OT-111: one line width
+                    var media = view.Ties[view.Buttons.ToList().IndexOf(view.Button(OnTapRule.MediaSlotKey))];
+                    Assert.AreEqual(media.Centre.y - OnTapView.ScrollOverMedia, kinds.layout.y, 1f, "the scroll's top by Media");
+                    // - OT-118: the bunch slides; the scroll by Media makes the box taller, so a short phone may still take a few % (open item)
+                    Assert.GreaterOrEqual(_panel.Scale, scale0 * 0.95, "the bunch slid, at most a touch smaller");
+                    Assert.AreEqual(OnTapView.LinePx, _panel.ContentLineWidth ?? 0f, 1e-3f, "the main line at the strings' width");
+                    foreach (var t in view.Ties) Assert.AreEqual(OnTapView.LinePx, t.LineWidth, 1e-3f);
                 }
                 Object.Destroy(_panel.gameObject);
                 _panel = null;

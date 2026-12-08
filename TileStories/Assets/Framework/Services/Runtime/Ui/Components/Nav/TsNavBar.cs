@@ -23,6 +23,8 @@ namespace TileStories.Services
         public static readonly string[] Fills = { FillSolid, FillGlass, FillClear };
         public static readonly string[] Indicators = { IndicatorRaised, IndicatorPill, IndicatorUnderline, IndicatorNone };
         public const string HiRaised = "raised", HiLit = "lit";
+        // NB-55: the share of the lit disc over the bar's top at rest
+        public const float HiOver = 1f / 3f;
         public const string HighlightOne = "one", HighlightNone = "none";
         public static readonly string[] HiLooks = { HiRaised, HiLit };
         public static readonly string[] HighlightValues = { HighlightOne, HighlightNone };
@@ -360,7 +362,8 @@ namespace TileStories.Services
             _icons.Tint(DiscIcon, discInk);
             // - the lit item wears the App tab's states (AT-25, OT-78): CTA = its normal face lit gold; chosen too = CTA + Selected, the strong face
             ButtonStates.Show(Hi, Block + "__hi", HiFace, ButtonStateRule.Of(HighlightIndex >= 0, HighlightChosen), "", TsHalo.Disc);
-            _icons.Tint(HiIcon, Colour(HighlightChosen ? "--ts-on-accent" : "--ts-ink"));
+            // - NB-56: its icon in the wall's gold at rest (the strong face's ink once chosen)
+            _icons.Tint(HiIcon, Colour(HighlightChosen ? "--ts-on-accent" : "--ts-wall-mark"));
             var wash = chosenColour;
             wash.a = overImage ? 0.2f : 0.12f;
             Pill.style.backgroundColor = wash;
@@ -489,7 +492,9 @@ namespace TileStories.Services
             Hi.style.display = shown ? DisplayStyle.Flex : DisplayStyle.None;
             if (!shown) return;
             Hi.style.left = centre - HiSize * 0.5f;
-            if (Shown.HiLook == HiRaised) Hi.style.top = Shown.AtBottom ? Room - HiSize * 0.5f : BarHeight - HiSize * 0.5f;
+            // - NB-55: at rest a third of it over the bar's top (its centre a sixth below the edge); chosen too, centred on the edge (its bell)
+            float over = HighlightChosen ? 0.5f : HiOver;
+            if (Shown.HiLook == HiRaised) Hi.style.top = Shown.AtBottom ? Room - HiSize * over : BarHeight - HiSize * (1f - over);
             else
             {
                 var button = _items[HighlightIndex].Button.layout;

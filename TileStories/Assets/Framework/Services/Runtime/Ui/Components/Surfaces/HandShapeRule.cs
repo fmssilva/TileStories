@@ -224,6 +224,14 @@ namespace TileStories.Services
 
         public static double BalloonKnotH(double h) => Math.Max(6, Math.Min(16, h * 0.14));
 
+        // The balloon's pear in a w x h box (its knot included), as the frame draws it: a halo lights round it (TsHalo's balloon)
+        public static List<Vector2> BalloonOutline(double w, double h)
+        {
+            var o = new List<Vector2>();
+            foreach (var q in Balloon(w, h, 3)) o.Add(new Vector2((float)q.X, (float)q.Y));
+            return o;
+        }
+
         private static List<P> Balloon(double w, double h, double step)
         {
             double kn = BalloonKnotH(h), bh = h - kn, cx = w / 2, rx = w / 2, ry = bh / 2.1, cy = ry, kw = Math.Max(2.6, w * 0.06);

@@ -8,14 +8,14 @@ namespace TileStories.Wall
     // the panel's (or the body's) centre, drawn behind both, so it is seen only between them. No ring on the marker, no route round a model
     // (OT-94: it passes behind). Pure geometry in the layer's px; s the content's scale (WorldSizeRule.DesignScale).
     //   - String and Pencil: a soft S (a cubic Bezier in 24 segments, its two handles a third and two thirds along, pushed a each way
-    //     across: a = 18 pt, at most 8 % of the length); the rest straight;
+    //     across: a = OnTapDecl.WavePt, at most WaveShare of the length); the rest straight;
     //   - Spring: coiled along it (a turn every 11 pt, 5 pt each way, easing in and out over 14 pt); None: no points.
     // Seen: what shows of it, up to the body's edge (the run behind a glass panel never shows through it).
     // Unity: WorldLineView's two LineRenderers take these points; the On tap balloons' strings use the same rule inside the content.
     public static class WorldLineRule
     {
-        public const double WavePt = 18;
-        public const double WaveShare = 0.08;
+        public const double WavePt = OnTapDecl.WavePt;
+        public const double WaveShare = OnTapDecl.WaveShare;
         public const int CurveSegments = 24;
         public const double CoilPerPt = 11;
         public const double CoilAmpPt = 5;

@@ -12,7 +12,7 @@ namespace TileStories.Services
     public partial class TsHalo : VisualElement
     {
         public const string Block = "ts-halo";
-        public const string Disc = "disc", Pill = "pill", Box = "box";
+        public const string Disc = "disc", Pill = "pill", Box = "box", Balloon = "balloon";
         // The bands a soft glow is drawn in (a smooth fall-off at a few fills)
         private const int Bands = 7;
         // Playful's rim: a drop-shadow of 1.5 px blur round the part (the board's drop-shadow(0 0 1.5px rim))
@@ -31,8 +31,9 @@ namespace TileStories.Services
             RegisterCallback<GeometryChangedEvent>(_ => MarkDirtyRepaint());
         }
 
-        // The shape it lights: a disc (an ellipse in its box), a pill, or a box with Radius corners (a wall panel held, WP-102)
-        [UxmlAttribute] public string Shape { get => _shape; set { _shape = value == Pill || value == Box ? value : Disc; MarkDirtyRepaint(); } }
+        // The shape it lights: a disc (an ellipse in its box), a pill, a box with Radius corners (a wall panel held, WP-102), or the balloon's
+        // pear (HandShapeRule's, grown along its normals: a Full balloon lit or held, OT-112/116)
+        [UxmlAttribute] public string Shape { get => _shape; set { _shape = value == Pill || value == Box || value == Balloon ? value : Disc; MarkDirtyRepaint(); } }
         [UxmlAttribute] public float Radius { get => _radius; set { _radius = Mathf.Max(0f, value); MarkDirtyRepaint(); } }
         private float _radius = 16f;
 
@@ -130,6 +131,20 @@ namespace TileStories.Services
                 p.Arc(new Vector2(g.xMax - rad, g.center.y), rad, -90f, 90f);
                 p.LineTo(new Vector2(g.xMin + rad, g.yMax));
                 p.Arc(new Vector2(g.xMin + rad, g.center.y), rad, 90f, 270f);
+                p.ClosePath();
+                return;
+            }
+            if (_shape == Balloon)
+            {
+                var pear = HandShapeRule.BalloonOutline(r.width, r.height);
+                int m = pear.Count;
+                for (int i = 0; i < m; i++)
+                {
+                    // - each point pushed out along its corner's normal (the ring runs clockwise on the screen: the outward normal is (dy, -dx))
+                    Vector2 a = pear[(i + m - 1) % m], b = pear[(i + 1) % m], d = (b - a).normalized;
+                    var pt = new Vector2(r.x, r.y) + pear[i] + new Vector2(d.y, -d.x) * grow;
+                    if (i == 0) p.MoveTo(pt); else p.LineTo(pt);
+                }
                 p.ClosePath();
                 return;
             }

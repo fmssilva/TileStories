@@ -197,8 +197,15 @@ namespace TileStories.Wall
             Chrome(root);
         }
 
-        // The body's shape for the held glow and the reset's spot: "box" (a panel, HeldRadius corners) or "disc" (a balloon)
+        // The body's shape for the held glow and the reset's spot: "box" (a panel, HeldRadius corners), "disc", or "balloon" (a balloon
+        // bunch: the content lights each balloon's own pear on HeldChanged, OT-112; the panel draws no glow of its own)
         public string HeldShape { get; set; } = TsHalo.Box;
+        public event Action<bool> HeldChanged;
+        // The line's core width in the content's design px (null: the line class's cm): a content whose own lines join it (the bunch's
+        // strings, OT-111) gives it theirs, so every line of it reads the same thickness
+        public float? ContentLineWidth { get; set; }
+        // The line's core width as drawn this frame (layer pt)
+        public double LineWidthSeen { get; private set; }
         public float HeldRadius { get; set; } = 16f;
         // Held by the visitor's two fingers now (pinching or moving it)
         public bool Held { get; private set; }
@@ -236,7 +243,7 @@ namespace TileStories.Wall
             _reset.style.display = moved ? DisplayStyle.Flex : DisplayStyle.None;
             if (moved)
             {
-                var at = HeldShape == TsHalo.Disc
+                var at = HeldShape != TsHalo.Box
                     ? new Vector2(body.center.x + body.width * 0.33f, body.yMin + body.height * 0.13f)
                     : new Vector2(body.xMax, body.yMin);
                 float rw = _reset.layout.width, rh = _reset.layout.height;
@@ -244,8 +251,9 @@ namespace TileStories.Wall
                 _reset.style.left = at.x - rw / 2f;
                 _reset.style.top = at.y - rh / 2f;
             }
-            _glowHost.style.display = Held ? DisplayStyle.Flex : DisplayStyle.None;
-            if (Held)
+            bool own = Held && HeldShape != TsHalo.Balloon;
+            _glowHost.style.display = own ? DisplayStyle.Flex : DisplayStyle.None;
+            if (own)
             {
                 _glowHost.style.left = body.x;
                 _glowHost.style.top = body.y;
@@ -262,6 +270,7 @@ namespace TileStories.Wall
             if (Held == held) return;
             Held = held;
             ShowChrome();
+            HeldChanged?.Invoke(held);
         }
 
         private void Tones(CustomStyleResolvedEvent e)
@@ -539,7 +548,8 @@ namespace TileStories.Wall
                 float t = full > 1e-6 ? (float)Math.Min(1, Math.Sqrt((pts[i].X - seenA.X) * (pts[i].X - seenA.X) + (pts[i].Y - seenA.Y) * (pts[i].Y - seenA.Y)) / full) : 0f;
                 _linePts.Add(i == 0 ? anchorW : fr.UnderScreen(new Vector2((float)pts[i].X, (float)pts[i].Y), Vector3.Lerp(anchorW, lifted, t)));
             }
-            Line.Draw(_linePts, (float)ScreenScale.LineWidthPx(lineCm, lineMin, fr.PtPerCm) * mPerPt, mPerPt);
+            LineWidthSeen = ContentLineWidth.HasValue ? ContentLineWidth.Value * b.W / Math.Max(1e-6, DesignSize.x) : ScreenScale.LineWidthPx(lineCm, lineMin, fr.PtPerCm);
+            Line.Draw(_linePts, (float)LineWidthSeen * mPerPt, mPerPt);
         }
 
         private readonly List<Vector3> _linePts = new();

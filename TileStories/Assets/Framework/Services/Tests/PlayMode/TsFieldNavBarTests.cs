@@ -257,7 +257,7 @@ namespace TileStories.Tests
                     Assert.AreEqual(0, Deformations(bar), $"{at}: the lit button alone never deforms the bar");
                     Assert.Greater(bar.HiSize, bar.DiscSize, $"{at}: the lit disc is bigger than a chosen one");
                     Assert.AreEqual(bar.Items[1].Button.worldBound.center.x, bar.Hi.worldBound.center.x, CentreTolerancePx, $"{at}: the lit disc over its button");
-                    Assert.AreEqual(bar.Row.worldBound.yMin, bar.Hi.worldBound.center.y, CentreTolerancePx, $"{at}: the lit disc sits centred on the bar's edge");
+                    Assert.AreEqual(bar.Row.worldBound.yMin + bar.Hi.worldBound.height * (0.5f - TsNavBar.HiOver), bar.Hi.worldBound.center.y, CentreTolerancePx, $"{at}: a third of the lit disc over the bar's edge (NB-55)");
                     yield return CardTestInput.Tap(l.Root.panel, bar.Items[2].Button.worldBound.center);
                     bar.Choose(2);
                     for (int f = 0; f < 3; f++) yield return null;

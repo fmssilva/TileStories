@@ -18,7 +18,11 @@
     --ts-navbar-stroke: 1.4px;
     --ts-navbar-stroke-bold: 2.6px;
     --ts-navbar-disc-stroke: 2px;
-    /* the Sub-row's row (OT-104): where its long line stops (the chevron disc, 28 in its 44 touch box, + a 6 gap) and the chevron's lift onto the line */
-    --ts-subrow-line-stop: 46px;
-    --ts-subrow-close-lift: -12px;
+    /* the Sub-row's row (OT-104, OT-113): the chevron's lift, its centre on the long line (its 44 touch box: half up, less the line's half) */
+    --ts-subrow-close-lift: -21px;
+    /* the scroll's chevron on its top roller's right end (OT-104) */
+    --ts-scroll-close-lift: -12px;
+    /* the kinds close together (OT-117): the gap between them and their side padding */
+    --ts-subrow-kind-gap: 2px;
+    --ts-subrow-kind-side: 6px;
 }

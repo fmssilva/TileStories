@@ -91,7 +91,10 @@ namespace TileStories.Services
 
         // A field's tool that is on (the search box's Filters): the field's own look (Fields.uss), not the App tab's Selected
         public bool Selected { get => ClassListContains(Block + "--selected"); set => EnableInClassList(Block + "--selected", value); }
-        private void ShowState() => ButtonStates.Show(this, Block, _disc, State, _role, TsHalo.Disc, _icon);
+        // The lit gold's shape round the face: a disc, or the balloon's pear when the face wears it (a Full balloon, OT-112/116)
+        public string HaloShape { get => _haloShape; set { _haloShape = value; ShowState(); } }
+        private string _haloShape = TsHalo.Disc;
+        private void ShowState() => ButtonStates.Show(this, Block, _disc, State, _role, _haloShape, _icon);
 
         public bool ShowPressed { get => ClassListContains(TsParts.PressedClass); set => EnableInClassList(TsParts.PressedClass, value); }
         public bool ShowFocus { get => ClassListContains(TsParts.FocusClass); set => EnableInClassList(TsParts.FocusClass, value); }
