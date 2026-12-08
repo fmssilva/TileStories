@@ -1,0 +1,40 @@
+/* The card's guide strip (GuideCardStrip, WP-123) and the guide's options (GuideOptionsSheet, WP-125). App tab tokens only: the strip is
+   a TsPanel glass (--ts-glass-panel), the options a TsSheet (--ts-glass-sheet); the controls are TsIconButton, TsChip, TsProgress, TsField. */
+.guide-strip {
+    padding: var(--ts-space-2) var(--ts-space-3) var(--ts-space-2) var(--ts-space-3);
+    border-top-left-radius: var(--ts-radius-xl);
+    border-top-right-radius: var(--ts-radius-xl);
+    border-bottom-left-radius: var(--ts-radius-xl);
+    border-bottom-right-radius: var(--ts-radius-xl);
+}
+.guide-strip__caption {
+    font-size: var(--ts-size-caption);
+    color: var(--ts-ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0 var(--ts-space-2) var(--ts-space-1) var(--ts-space-2);
+    margin: 0;
+}
+.guide-strip__row { flex-direction: row; align-items: center; }
+.guide-strip__row > .guide-capsule { margin: 0 var(--ts-space-2) 0 var(--ts-space-2); }
+.guide-strip__wave { flex-grow: 1; height: var(--ts-icon-button-m); margin: 0 var(--ts-space-3) 0 var(--ts-space-3); }
+.guide-strip__pause { margin-right: var(--ts-space-2); }
+.guide-strip__up { margin-left: var(--ts-space-1); }
+
+/* The voice wave (GuideVoiceWave): painted in the accent */
+.guide-wave { color: var(--ts-accent); }
+
+/* The guide's options: low, as tall as its rows; the chevron in the top-right corner, the words from the top */
+.guide-options .ts-sheet.ts-sheet--half { height: auto; padding-top: var(--ts-space-3); }
+.guide-options__down { position: absolute; top: var(--ts-space-1); right: var(--ts-space-1); }
+.guide-options__words { margin: var(--ts-space-5) 0 var(--ts-space-2) 0; white-space: normal; }
+.guide-options__time { flex-direction: row; align-items: center; margin-bottom: var(--ts-space-2); }
+.guide-options__clock { font-size: var(--ts-size-caption); color: var(--ts-ink-2); padding: 0; margin: 0; }
+.guide-options__bar { flex-grow: 1; width: auto; margin: 0 var(--ts-space-2) 0 var(--ts-space-2); }
+.guide-options__controls { flex-direction: row; align-items: center; justify-content: space-between; margin-bottom: var(--ts-space-2); }
+.guide-options__questions { flex-shrink: 0; margin-bottom: var(--ts-space-1); }
+.guide-options__questions .unity-scroll-view__content-container { flex-direction: row; padding: var(--ts-space-2) 0 var(--ts-space-2) 0; }
+.guide-options__questions .ts-chip { margin-right: var(--ts-space-2); }
+.guide-options__ask { flex-direction: row; align-items: center; }
+.guide-options__field { flex-grow: 1; margin-right: var(--ts-space-2); }

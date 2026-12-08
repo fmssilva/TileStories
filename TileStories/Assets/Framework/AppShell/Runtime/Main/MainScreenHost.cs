@@ -13,7 +13,8 @@ namespace TileStories.AppShell
     // The main AR screen's chrome: top buttons, action bar, the Mini's place, the guide's panel.
     // On the boot's app object (as AppNoticesHost). The bar, the foot slot and the panel stand on a chrome layer of the screens' document
     // (over the wall, under the screens); the top buttons go into the search's top row (SearchUIHost.TopTrailing). Each list is an item
-    // list over the action registry; what shows is ActionBarRule's.
+    // list over the action registry; what shows is ActionBarRule's. While the guide speaks over the card at Half or Full, the guide's strip
+    // stands at the card's foot (GuideCardStrip, WP-123) and its Up opens the guide's options over the card (GuideOptionsSheet, WP-125).
     public sealed class MainScreenHost : MonoBehaviour
     {
         public const string LayerClass = "main-chrome", BarClass = "main-chrome__bar", FootClass = "main-chrome__foot";
@@ -29,6 +30,8 @@ namespace TileStories.AppShell
         private string _drawn = "";
         private PoiCardHost _card;
         private GuideMiniFace _guideFace;
+        private GuideCardStrip _strip;
+        private GuideOptionsSheet _options;
         private MiniDriver _wiredDriver;
         private TsSheet _stopSheet;
         private WallSession _rowsWall;
@@ -77,6 +80,7 @@ namespace TileStories.AppShell
             var state = router.State;
             bool barShows = ActionBarRule.BarShows(state, AppLaunchHost.WallHome, tourOn, AppScreens.Current.Overlays) && AppLaunchHost.Host.EntryPage == null;
             SyncMini(main.miniPlayer);
+            SyncGuideStrip(tourOn);
             bool mini = _card?.Mini?.Shown == true && ActionBarRule.MiniReplacesBar(state.Stop, false, main.miniPlayer);
             _layer.style.display = barShows ? DisplayStyle.Flex : DisplayStyle.None;
             Bar.style.display = ActionBarRule.Shows(_barItems.Count) && !mini ? DisplayStyle.Flex : DisplayStyle.None;
@@ -125,27 +129,90 @@ namespace TileStories.AppShell
             shell.RemoveFromClassList("ts-theme-default");
         }
 
+        public GuideCardStrip GuideStrip => _strip;
+        public GuideOptionsSheet GuideOptions => _options;
+
+        // The guide's strip at the card's foot while the guide speaks and the card is at Half or Full (the flow's screen states); the
+        // options over the card follow it out
+        private void SyncGuideStrip(bool tourOn)
+        {
+            var sheet = _card?.Sheet;
+            if (sheet == null) return;
+            if (_strip == null)
+            {
+                _strip = new GuideCardStrip(TourHost, () => AppLaunchHost.Wall?.Config?.guide?.tour);
+                _strip.UpTapped += OpenOptions;
+                _strip.StopTapped += OnStripStop;
+            }
+            var place = _card.FlowPlace;
+            bool shows = _card.FlowOn && GuideMiniRule.StripShows(tourOn, place == CardFlowRule.Place.Half || place == CardFlowRule.Place.Full);
+            sheet.SetFootPiece(shows ? _strip : null);
+            // - the options and "Stop the visit?" are see-through glass (the App tab's sheet role): the strip steps out from under them,
+            //   keeping its place at the foot (one guide control in view at a time)
+            _strip.style.visibility = _options != null || _stopSheet != null ? Visibility.Hidden : Visibility.Visible;
+            if (shows)
+            {
+                _strip.Tick();
+                sheet.PlaceFootPiece();
+            }
+            if (_options == null) return;
+            if (!shows) CloseOptions();
+            else _options.Tick();
+        }
+
+        private static GuideTourHost TourHost() => AppLaunchHost.Wall != null ? GuideTourHost.Of(AppLaunchHost.Wall) : null;
+
+        // The strip's Up: the guide's options over the card (one at a time)
+        public void OpenOptions()
+        {
+            var layer = _card?.Sheet?.Layer;
+            if (_options != null || layer == null) return;
+            _options = new GuideOptionsSheet(TourHost, () => AppLaunchHost.Wall?.Config?.guide?.tour);
+            _options.Minimised += CloseOptions;
+            _options.StopTapped += OnStripStop;
+            // - AR-12: until the guide's Ask lands, a question opens the guide's panel (the Lab's Ask until Ask lands)
+            _options.Asked += _ => { CloseOptions(); Run(GuideActions.Panel, "the guide's options"); };
+            layer.Add(_options);
+            _options.Tick();
+        }
+
+        public void CloseOptions()
+        {
+            _options?.RemoveFromHierarchy();
+            _options = null;
+        }
+
+        // Stop on the strip or in the options: "Stop the visit?" over the card (the chrome's layer is hidden while the card is up)
+        private void OnStripStop(bool ask)
+        {
+            // - one sheet at a time: the options give way to the question (Continue goes back to the strip)
+            CloseOptions();
+            AskStop(ask, _card?.Sheet?.Layer, 0f);
+        }
+
         private void OpenCard()
         {
             if (_card?.Sheet != null && _card.Sheet.Stop == SheetStopRule.Stop.Peek) _card.Sheet.SetStop(SheetStopRule.Stop.Half);
         }
 
         // X on the Mini while the guide speaks: ask "Stop the visit?" (the guide pauses, the Mini stays until answered) or stop at once
-        private void OnMiniClose(bool ask)
+        private void OnMiniClose(bool ask) => AskStop(ask, _layer, _foot.resolvedStyle.height);
+
+        private void AskStop(bool ask, VisualElement parent, float bottom)
         {
             if (!ask) { StopTheVisit(); return; }
             var runner = GuideTourHost.Of(AppLaunchHost.Wall)?.Runner;
-            if (_stopSheet != null || runner == null) return;
+            if (_stopSheet != null || runner == null || parent == null) return;
             runner.Pause();
             _stopSheet = new TsSheet(AppWords.Get("guide_stop_ask"), "", "half") { name = "main-stop-sheet", GrabberOff = true };
             _stopSheet.AddToClassList(StopClass);
-            _stopSheet.Surface.style.bottom = _foot.resolvedStyle.height;
+            _stopSheet.Surface.style.bottom = bottom;
             var keep = new TsButton(AppWords.Get("guide_stop_no"), "main", "m", () => EndAsk(false)) { name = "main-stop-continue", Full = true };
             var stop = new TsButton(AppWords.Get("guide_stop_yes"), "outline", "m", () => EndAsk(true)) { name = "main-stop-stop", Full = true };
             _stopSheet.Add(keep);
             _stopSheet.Add(stop);
             _stopSheet.StopChanged += s => { if (s == "peek") EndAsk(false); };
-            _layer.Add(_stopSheet);
+            parent.Add(_stopSheet);
         }
 
         public TsSheet StopSheet => _stopSheet;
@@ -160,6 +227,7 @@ namespace TileStories.AppShell
 
         private void StopTheVisit()
         {
+            CloseOptions();
             GuideTourHost.Of(AppLaunchHost.Wall)?.Runner?.Stop();
             SelectionEventBus.Clear();
         }

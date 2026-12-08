@@ -33,3 +33,4 @@
 @import url("/Assets/Framework/AppShell/Runtime/Onboarding/Screen/Camera.uss");
 @import url("/Assets/Framework/AppShell/Runtime/Explore/Screen/Explore.uss");
 @import url("/Assets/Framework/Guide/Runtime/Mascot/Screen/Mascot.uss");
+@import url("/Assets/Framework/Guide/Runtime/Tour/Screen/GuideStrip.uss");

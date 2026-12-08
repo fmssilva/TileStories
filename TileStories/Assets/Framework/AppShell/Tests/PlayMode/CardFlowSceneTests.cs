@@ -123,6 +123,7 @@ namespace TileStories.Tests
                 yield return Frames(2);
                 string look = "_" + style + "_" + mode;
                 yield return Reframe(anchor.PoiId);
+                if (style == "premium" && mode == "light") yield return Print("u_dc3_01_ar" + look);
                 Assert.IsTrue(OnTapHost.Tap(Session, anchor.PoiId), "On tap opened");
                 yield return new WaitForSecondsRealtime(0.8f);
                 yield return Print("ontap" + look);
@@ -143,6 +144,17 @@ namespace TileStories.Tests
                 AssertAt(CardFlowRule.Place.Full, "Screen -> Full");
                 if (Card.Sheet.Slots.Bar?.Drawing != null) Assert.AreEqual(DisplayStyle.Flex, Card.Sheet.Slots.Bar.Root.resolvedStyle.display, "WP-114: the section bar at Full");
                 yield return Print("full" + look);
+                if (style == "premium" && mode == "light")
+                {
+                    // - WP-126: scrolled, the card stays over the search bar (no search under its header)
+                    Card.Sheet.Stack.Scroll.scrollOffset = new Vector2(0f, 700f);
+                    yield return Frames(10);
+                    var search = Object.FindFirstObjectByType<TileStories.Find.SearchUIHost>();
+                    Assert.IsFalse(search != null && search.TopShown, "WP-126: no search bar at Full, scrolled");
+                    yield return Print("u_dc3_05_fullscroll" + look);
+                    Card.Sheet.Stack.Scroll.scrollOffset = Vector2.zero;
+                    yield return Frames(6);
+                }
                 yield return Tap(Header.Down);
                 AssertAt(CardFlowRule.Place.Half, "Full: Down -> Half");
                 Debug.Log("[CardFlow] zoom before Wall " + ARZoomState.ZoomFactor);
@@ -194,7 +206,8 @@ namespace TileStories.Tests
             _tour.Voice.Secrets = () => new MemorySecretStore();
             ARZoomState.SetZoom(2f, 1f, 12f);
             yield return Frames(30);
-            yield return Reframe(place.id, TabletZoom);
+            // - On tap read at 2x: at 6x its 6 cm panel sits under a neighbour's symbol (U-WC3)
+            yield return Reframe(place.id);
             Assert.IsTrue(OnTapHost.Tap(Session, place.id), "On tap opened");
             yield return new WaitForSecondsRealtime(0.8f);
             var guide = OnTap.View.Button(GuideActions.Here);
@@ -216,5 +229,212 @@ namespace TileStories.Tests
             yield return Tap(Mini.EndButton);
             Assert.AreEqual(CardFlowRule.Place.Half, Card.FlowPlace, "the guide's Mini Up -> Half");
         }
-    }
+    
+        private static MainScreenHost Main => MainScreenHost.Current;
+
+        private IEnumerator Until(System.Func<bool> ok, float seconds = 5f)
+        {
+            float until = Time.realtimeSinceStartup + seconds;
+            while (!ok() && Time.realtimeSinceStartup < until) yield return null;
+        }
+
+        // The guide on the card (WP-123..125, WP-131..133, U-DC3): On tap > Guide -> Tablet + Mini; Up -> Half with the guide's strip (one
+        // caption line over -10 s · capsule · wave · pause · Up); each strip button tapped for real; Screen -> Full, the strip above the
+        // section bar, also scrolled; Up -> the guide's options, each of its buttons tapped for real, the keyboard lifting the sheet; Stop ->
+        // "Stop the visit?" -> Continue; the chevron minimises; Down, Down -> Mini only. Prints in the four looks: TestEvidence/Card/CardFlow_u_dc3_*.
+        [UnityTest]
+        public IEnumerator TheGuideOnTheCard_StripAndOptions_ByRealTaps_InTheFourLooks()
+        {
+            yield return FlatWall();
+            for (int i = 0; i < 120 && Session.Config == null; i++) yield return null;
+            var place = TourPlanRule.FirstToured(Session.Config.pois);
+            Assert.IsNotNull(place, "a toured place on the wall");
+            _tour = GuideTourHost.Of(Session);
+            _tour.UseOutput(new ManualAudioOutput());
+            _tour.Voice.Secrets = () => new MemorySecretStore();
+            ARZoomState.SetZoom(2f, 1f, 12f);
+            yield return Frames(30);
+            yield return Reframe(place.id);
+            Assert.IsTrue(OnTapHost.Tap(Session, place.id), "On tap opened");
+            yield return new WaitForSecondsRealtime(0.8f);
+            var guide = OnTap.View.Button(GuideActions.Here);
+            Assume.That(guide, Is.Not.Null, "On tap offers the guide here");
+            Assert.IsTrue(guide.Cta, "OT-123: On tap's Guide is the CTA");
+            // - the On tap's own Guide tap is OnTapGuide_...'s (a neighbour's symbol stands over it at this framing since U-WC3): here the
+            //   same action starts the guide, and every control of the card's guide is tapped for real
+            Assert.IsTrue(AppActions.Current.Run(GuideActions.Here, new ActionContext { Host = "ontap", Place = place.id }), "the guide here");
+            yield return Until(() => Card.FlowPlace == CardFlowRule.Place.Tablet, 10f);
+            Assert.AreEqual(CardFlowRule.Place.Tablet, Card.FlowPlace, "On tap > Guide -> Tablet + Mini");
+            Assert.IsTrue(_tour.Runner.Playing, "the guide speaks");
+            var keyboard = GuideOptionsSheet.KeyboardHeight;
+            try
+            {
+                foreach (var (style, mode) in new[] { ("premium", "light"), ("premium", "dark"), ("playful", "light"), ("playful", "dark") })
+                {
+                    ThemeController.SetTheme(style);
+                    ThemeController.SetMode(mode);
+                    string look = "_" + style + "_" + mode;
+                    bool pl = style == "premium" && mode == "light";
+                    yield return Reframe(place.id, TabletZoom);
+                    yield return Frames(10);
+                    yield return Print("u_dc3_08_gwall" + look);
+                    if (pl)
+                    {
+                        yield return Tap(Mini.Controls.Q(GuideMiniFace.CapsuleName));
+                        Assert.AreEqual(TourPhase.Paused, _tour.Runner.Phase, "the Mini's capsule pauses");
+                        yield return Print("u_dc3_10_gpaused" + look);
+                        yield return Tap(Mini.Controls.Q(GuideMiniFace.CapsuleName));
+                        Assert.AreNotEqual(TourPhase.Paused, _tour.Runner.Phase, "and resumes");
+                    }
+
+                    // - Half with the strip
+                    yield return Tap(Mini.EndButton);
+                    yield return Frames(6);
+                    Assert.AreEqual(CardFlowRule.Place.Half, Card.FlowPlace, "the guide's Mini Up -> Half");
+                    var strip = Main.GuideStrip;
+                    Assert.IsNotNull(strip, "the guide's strip");
+                    Assert.AreSame(strip, Card.Sheet.FootPiece, "WP-123: the strip at the card's foot at Half");
+                    Assert.IsTrue(Card.Sheet.FootPieceShown, "shown");
+                    var row = strip.Row;
+                    Assert.Less(row.IndexOf(strip.Back), row.IndexOf(strip.Capsule), "-10 s left of the capsule");
+                    Assert.Less(row.IndexOf(strip.Capsule), row.IndexOf(strip.Wave), "the wave after the capsule");
+                    Assert.Less(row.IndexOf(strip.Wave), row.IndexOf(strip.Pause), "pause after the wave");
+                    Assert.AreEqual(row.childCount - 1, row.IndexOf(strip.Up), "WP-131: Up last, always there");
+                    Assert.Less(strip.worldBound.yMax, Card.Sheet.Root.worldBound.yMax + 0.5f, "inside the card");
+                    Assert.Greater(strip.worldBound.yMax, Card.Sheet.Root.worldBound.yMax - 40f, "at its foot");
+                    Assert.IsFalse(Card.Sheet.Locate.Root.resolvedStyle.display == DisplayStyle.Flex && Card.Sheet.Locate.Root.worldBound.Overlaps(strip.worldBound), "the Locate Button gives the strip the foot");
+                    if (strip.Caption.resolvedStyle.display == DisplayStyle.Flex) Assert.Less(strip.Caption.layout.height, 30f, "one caption line");
+                    yield return Print("u_dc3_11_ghalf" + look);
+                    if (pl)
+                    {
+                        Assert.AreEqual(_tour.Runner.Word >= 0, strip.Caption.text.Contains("<u>"), "the word being said underlined (when a word is being said): " + _tour.Runner.Word + " " + strip.Caption.text);
+                        yield return Tap(strip.Back);
+                        Assert.IsTrue(_tour.Runner.Playing, "-10 s keeps the guide on");
+                        yield return Tap(strip.Capsule);
+                        Assert.AreEqual(TourPhase.Paused, _tour.Runner.Phase, "WP-124: a tap on Azu pauses");
+                        Assert.AreEqual("play", strip.Pause.Icon, "the pause shows play while paused");
+                        yield return Tap(strip.Pause);
+                        Assert.AreNotEqual(TourPhase.Paused, _tour.Runner.Phase, "WP-124: the pause resumes (the same control)");
+                        yield return Tap(strip.Pause);
+                        Assert.AreEqual(TourPhase.Paused, _tour.Runner.Phase, "the pause pauses");
+                        yield return Tap(strip.Capsule);
+                        Assert.AreNotEqual(TourPhase.Paused, _tour.Runner.Phase, "Azu resumes");
+                    }
+
+                    // - Full: the strip above the section bar while it shows
+                    yield return Tap(Header.Toggle.Items[CardFlowRule.ScreenSegment]);
+                    yield return Frames(12);
+                    Assert.AreEqual(CardFlowRule.Place.Full, Card.FlowPlace, "Screen -> Full");
+                    Assert.IsTrue(Card.Sheet.FootPieceShown, "WP-123: the strip at Full");
+                    var bar = Card.Sheet.Slots.Bar;
+                    bool barShown = bar?.Drawing != null && bar.Root.resolvedStyle.display == DisplayStyle.Flex;
+                    if (barShown) Assert.LessOrEqual(strip.worldBound.yMax, bar.Drawing.Row.worldBound.yMin + 1f, "above the section bar");
+                    yield return Print("u_dc3_12_gfull" + look);
+                    if (pl)
+                    {
+                        float before = strip.worldBound.yMax;
+                        Card.Sheet.Stack.Scroll.scrollOffset = new Vector2(0f, 700f);
+                        yield return Frames(12);
+                        barShown = bar?.Drawing != null && bar.Root.resolvedStyle.display == DisplayStyle.Flex;
+                        if (barShown) Assert.LessOrEqual(strip.worldBound.yMax, bar.Drawing.Row.worldBound.yMin + 1f, "scrolled: above the section bar");
+                        Assert.Greater(Card.Sheet.Stack.Scroll.contentContainer.resolvedStyle.paddingBottom, strip.layout.height, "the stack keeps room under its last block");
+                        Debug.Log("[U-DC3] strip foot " + before + " -> " + strip.worldBound.yMax + " bar " + barShown);
+                        yield return Print("u_dc3_13_gfullscroll" + look);
+                        Card.Sheet.Stack.Scroll.scrollOffset = Vector2.zero;
+                        yield return Frames(6);
+                    }
+
+                    // - the guide's options
+                    yield return Tap(strip.Up);
+                    var options = Main.GuideOptions;
+                    Assert.IsNotNull(options, "WP-131: Up opens the guide's options");
+                    yield return Frames(6);
+                    Assert.AreEqual(DisplayStyle.None, options.Surface.Q("head").resolvedStyle.display, "WP-125: no head");
+                    Assert.AreEqual(DisplayStyle.None, options.Surface.Q("grabber").resolvedStyle.display, "WP-125: no drag bar");
+                    Rect sheet = options.Surface.worldBound, down = options.Down.worldBound;
+                    Assert.Less(sheet.xMax - down.xMax, 12f, "the chevron in the top-right corner");
+                    Assert.Less(down.yMin - sheet.yMin, 12f, "at its top");
+                    Assert.Greater(sheet.yMin, options.panel.visualTree.worldBound.height * 0.3f, "WP-125: low, the wall above it");
+                    Assert.GreaterOrEqual(options.Speed.worldBound.height + 2f * options.Speed.Slop, TsChip.TouchFloor - 0.5f, "the speed chip's finger target >= 44 pt");
+                    yield return Print("u_dc3_14_gopen" + look);
+                    if (pl)
+                    {
+                        float speed = _tour.Voice.Player.Speed;
+                        yield return Tap(options.Speed);
+                        Assert.AreNotEqual(speed, _tour.Voice.Player.Speed, "GV-04: the speed chip moves the speed");
+                        yield return Tap(options.Speed);
+                        // - the chip's strip: a finger just under the 32 pt pill still counts
+                        var sb = options.Speed.worldBound;
+                        yield return CardTestInput.Tap(options.Speed.panel, new Vector2(sb.center.x, sb.yMax + options.Speed.Slop - 1f));
+                        yield return Frames(3);
+                        foreach (var b in new[] { options.PrevButton, options.BackButton, options.FwdButton })
+                        {
+                            yield return Tap(b);
+                            Assert.IsTrue(_tour.Runner.Playing, b.name + ": the guide goes on");
+                        }
+                        // - Next: the next step (on the tour's last step it ends the tour, which would end this walk: that case is the runner's)
+                        int at = _tour.Runner.Index;
+                        if (at < _tour.Runner.Steps.Count - 1)
+                        {
+                            yield return Tap(options.NextButton);
+                            Assert.AreEqual(at + 1, _tour.Runner.Index, "Next: the next step");
+                            yield return Tap(options.PrevButton);
+                        }
+                        else Debug.Log("[U-DC3] Next not tapped: the tour's last step (" + (at + 1) + " of " + _tour.Runner.Steps.Count + ")");
+                        yield return Tap(options.PauseButton);
+                        Assert.AreEqual(TourPhase.Paused, _tour.Runner.Phase, "the options' pause pauses");
+                        yield return Tap(options.PauseButton);
+                        Assert.AreNotEqual(TourPhase.Paused, _tour.Runner.Phase, "and resumes");
+                        // - WP-133: typing with the phone's keyboard open lifts the sheet over it
+                        GuideOptionsSheet.KeyboardHeight = _ => 300f;
+                        options.Ask.Input.Focus();
+                        yield return Frames(6);
+                        Assert.AreEqual(300f, options.Lift, 0.5f, "the keyboard's height lifts the sheet");
+                        Assert.LessOrEqual(options.Ask.worldBound.yMax, options.panel.visualTree.worldBound.yMax - 300f + 0.5f, "the field above the keyboard");
+                        yield return Print("u_dc3_14b_gkeyboard" + look);
+                        options.Ask.Input.Blur();
+                        GuideOptionsSheet.KeyboardHeight = keyboard;
+                        yield return Frames(4);
+                        Assert.AreEqual(0f, options.Lift, 0.5f, "down again when the field lets go");
+                        // - Down minimises; Up again; Stop asks
+                        yield return Tap(options.Down);
+                        Assert.IsNull(Main.GuideOptions, "the chevron minimises");
+                        yield return Tap(strip.Up);
+                        options = Main.GuideOptions;
+                        yield return Tap(options.StopButton);
+                        Assert.IsNotNull(Main.StopSheet, "WP-24: Stop -> Stop the visit?");
+                        Assert.IsNull(Main.GuideOptions, "the options give way to the question");
+                        Assert.AreEqual(TourPhase.Paused, _tour.Runner.Phase, "the guide waits for the answer");
+                        yield return Print("u_dc3_15_gstop" + look);
+                        yield return Tap(Main.StopSheet.Q<TsButton>("main-stop-continue"));
+                        Assert.IsNull(Main.StopSheet, "Continue the visit");
+                        Assert.AreNotEqual(TourPhase.Paused, _tour.Runner.Phase, "the guide goes on");
+                        Assert.IsNull(Main.GuideOptions, "one sheet at a time: back to the strip");
+                        Assert.AreEqual(Visibility.Visible, strip.resolvedStyle.visibility, "the strip back in view");
+                        yield return Tap(strip.Up);
+                    }
+                    Assert.AreEqual(Visibility.Hidden, strip.resolvedStyle.visibility, "the strip out from under the options' glass");
+                    yield return Tap(Main.GuideOptions.Down);
+                    Assert.IsNull(Main.GuideOptions, "minimised");
+
+                    // - Down -> Half, Down -> Mini only (the guide's media over it), then back to the tablet for the next look
+                    yield return Tap(Header.Down);
+                    yield return Frames(6);
+                    Assert.AreEqual(CardFlowRule.Place.Half, Card.FlowPlace, "Full: Down -> Half");
+                    yield return Tap(Header.Down);
+                    yield return Frames(10);
+                    Assert.AreEqual(CardFlowRule.Place.Mini, Card.FlowPlace, "Half: Down -> Mini only, the guide on");
+                    Assert.IsFalse(Card.Sheet.FootPieceShown, "no strip with the Mini");
+                    yield return Print("u_dc3_09_gmini_media" + look);
+                    yield return Tap(Mini.EndButton);
+                    yield return Frames(6);
+                    yield return Reframe(place.id, TabletZoom);
+                    yield return Tap(Header.Toggle.Items[CardFlowRule.WallSegment]);
+                    yield return Frames(10);
+                    Assert.AreEqual(CardFlowRule.Place.Tablet, Card.FlowPlace, "Wall -> Tablet + Mini");
+                }
+            }
+            finally { GuideOptionsSheet.KeyboardHeight = keyboard; }
+        }
+}
 }

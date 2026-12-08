@@ -1,4 +1,5 @@
 using System;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
@@ -6,6 +7,8 @@ namespace TileStories.Services
     // The Chip: a filter or a suggestion, with an icon, dot or value.
     // The Chip (the Lab's components/chips.js "chip"): a filter (on or off, a check when on) or a suggestion, with an icon or a dot, a
     // value after its words, over a picture. Premium: a tinted pill; Playful: its hand-drawn frame (chip-up / chip-on-up, Chips.uss).
+    // Its finger target is at least TouchFloor high (_30 accessibility, WP7 check 10): a clear hit strip above and below a shorter pill,
+    // the drawing unchanged (a parent that clips its children clips the strip: give the row the room).
     [UxmlElement]
     public partial class TsChip : Button
     {
@@ -18,6 +21,11 @@ namespace TileStories.Services
         private VisualElement _dot;
         private Label _value;
         private string _kind = "filter";
+        private readonly VisualElement _hit = new() { name = "hit" };
+        private float _slop;
+
+        // The least finger target, in points (_30: 44 pt)
+        public const float TouchFloor = 44f;
 
         public TsChip() : this("") { }
 
@@ -35,7 +43,24 @@ namespace TileStories.Services
             Words = words;
             Kind = kind;
             On = on;
+            _hit.AddToClassList(Block + "__hit");
+            hierarchy.Add(_hit);
+            RegisterCallback<GeometryChangedEvent>(_ => FitHit());
         }
+
+        // The extra reach above and below the pill (0 when the pill is already TouchFloor high)
+        public float Slop => _slop;
+
+        private void FitHit()
+        {
+            float h = layout.height;
+            _slop = float.IsNaN(h) ? 0f : Mathf.Max(0f, (TouchFloor - h) / 2f);
+            _hit.style.top = -_slop;
+            _hit.style.bottom = -_slop;
+        }
+
+        public override bool ContainsPoint(Vector2 localPoint) =>
+            localPoint.x >= 0f && localPoint.x <= layout.width && localPoint.y >= -_slop && localPoint.y <= layout.height + _slop;
 
         [UxmlAttribute] public string Words { get => _words.text; set => _words.text = value ?? ""; }
         [UxmlAttribute] public string Kind { get => _kind; set { _kind = Array.IndexOf(Kinds, value) >= 0 ? value : "filter"; TsParts.Modifier(this, Block, Kinds, _kind); } }

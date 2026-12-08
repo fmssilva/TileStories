@@ -76,6 +76,13 @@ namespace TileStories.Card
         // What opens in the full view (a block among its siblings, a lightbox) and what reopens over a same-point rebind
         public CardFullViewOpener FullViewOpener { get; }
 
+        // The foot piece (WP-123): one element a client lays over the card's foot -- the guide's strip while the guide speaks -- above the
+        // section bar while it shows; the stack scrolls under it and keeps room to reach its end; the Locate Button gives it the foot
+        public VisualElement FootPiece { get; private set; }
+        public const string FootPieceClass = "poi-card__foot-piece";
+        public bool FootPieceShown => FootPiece != null && FootPiece.parent == Root && FootPiece.resolvedStyle.display != DisplayStyle.None && IsOpen;
+        private float FootPieceRoom => FootPieceShown && !float.IsNaN(FootPiece.layout.height) ? FootPiece.layout.height + FootPiece.resolvedStyle.marginBottom : 0f;
+
         // Raised when the visitor closes the card (the X, or a drag / swipe below peek)
         public event Action CloseRequested;
 
@@ -171,7 +178,7 @@ namespace TileStories.Card
             Floating = new FloatingSlot(this);
             Slots = new NavSlots(Root, Stack.Scroll, BottomArea, navElements ?? NavElementRegistry.Shared);
             // - an open section's Start begins its Reveal once it clears a Navigation Bar floating at the stack's foot
-            Stack.FootInset = () => Slots.BottomKey == NavBarView.ElementKey ? Slots.Bar.Drawing.FootClearance : 0f;
+            Stack.FootInset = () => (Slots.BottomKey == NavBarView.ElementKey ? Slots.Bar.Drawing.FootClearance : 0f) + FootPieceRoom;
             Chrome = new CardChromeView(this);
             Pager = new CardPagerView(Root, Stack.Scroll, Layout, Nav);
 
@@ -306,6 +313,46 @@ namespace TileStories.Card
             bar.SetOverHero(!float.IsNaN(band.yMin) && NavBarRule.OverHero(NavBarRule.AtBottom(bar.Settings), band.yMin, band.yMax, heroBottom, _barHeroMargin));
         }
 
+        // Lay `piece` over the card's foot (null takes it away)
+        public void SetFootPiece(VisualElement piece)
+        {
+            if (FootPiece == piece) return;
+            FootPiece?.RemoveFromClassList(FootPieceClass);
+            FootPiece?.RemoveFromHierarchy();
+            FootPiece = piece;
+            if (piece != null)
+            {
+                piece.AddToClassList(FootPieceClass);
+                Root.Add(piece);
+                piece.BringToFront();
+            }
+            PlaceFootPiece();
+        }
+
+        // The foot piece above the section bar while the bar is on the screen (at the sheet's foot otherwise), and the stack's room under
+        // its last block; called by the client each frame it shows (the bar comes and goes with the scroll at Full, WP-132)
+        public void PlaceFootPiece()
+        {
+            var room = Stack.Scroll.contentContainer;
+            float height = Root.layout.height;
+            if (!FootPieceShown || float.IsNaN(height) || height <= 0f)
+            {
+                room.style.paddingBottom = StyleKeyword.Null;
+                PlaceLocate();
+                return;
+            }
+            float barTop = height;
+            var bar = Slots.Bar;
+            if (bar?.Drawing != null && bar.Root.panel != null && bar.Root.resolvedStyle.display != DisplayStyle.None && !BottomArea.ClassListContains(CardChromeView.BottomHiddenClass))
+            {
+                float y = bar.Drawing.Row.worldBound.yMin - Root.worldBound.yMin;
+                if (!float.IsNaN(y) && y > 0f && y < height) barTop = y;
+            }
+            FootPiece.style.bottom = height - barTop;
+            room.style.paddingBottom = FootPieceRoom + (height - barTop);
+            PlaceLocate();
+        }
+
         // Place the Locate Button as LocateFabRule says, over what lies under it now -- a bar floating at the bottom (over the bottom area: its
         // highest point, the raised disc's top), a sticky footer shown there. It floats in its own layer: the hero's words and the blocks
         // never move for it, only its chip gives way to the words (FitLocateLabel). CardChromeView calls it with every decision of the
@@ -317,7 +364,8 @@ namespace TileStories.Card
             float area = areaIn && !float.IsNaN(BottomArea.layout.height) ? BottomArea.layout.height : 0f;
             bool barBottom = Slots.BottomKey == NavBarView.ElementKey;
             float bottom = LocateFabRule.Bottom(barBottom ? area + Slots.Bar.Drawing.HighestAboveFoot : float.NaN, area, Locate.Gap);
-            Locate.Apply(LocateFabRule.Shown(nav, Stop, false), LocateFabRule.Shown(nav, Stop, Chrome?.Scroll.BottomHidden ?? false), bottom);
+            bool foot = FootPieceShown;
+            Locate.Apply(!foot && LocateFabRule.Shown(nav, Stop, false), !foot && LocateFabRule.Shown(nav, Stop, Chrome?.Scroll.BottomHidden ?? false), bottom);
             FollowTheHero();
         }
 

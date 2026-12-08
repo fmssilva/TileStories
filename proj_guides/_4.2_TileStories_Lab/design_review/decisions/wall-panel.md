@@ -105,6 +105,8 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] WP-132 · Ecrã inteiro: a barra de secções só aparece com scroll, como o Unity já faz · Dev 08 dez (comentário WP7) · PoiCardSheetView
 - [ ] WP-133 · Ao escrever (perguntar ao Azu) com o teclado do telemóvel aberto, o painel do guia sobe para se ver o que se escreve · Dev 08 dez (comentário WP7) · GuideOptionsSheet / teclado
 - [ ] WP-134 · Botão «Start the guide» no cartão também no Playful · Dev 08 dez (comentário WP7 meio Playful claro) · cartão
+- [ ] WP-135 · Opções do guia no Unity: as perguntas (chips) só aparecem quando o sítio as oferece; o Unity ainda não tem dados de perguntas sugeridas (o Lab: D.tour.guideAsks) nem o Ask: perguntar (chip, Enter, micro) abre o painel do guia até o Ask chegar (AR-12) · Worker U-DC3 (rec.) · GuideOptionsSheet.Questions / MainScreenHost
+- [ ] WP-136 · A tira do guia no Unity esconde o botão «Find it on the wall» (o pé é da tira); a velocidade do chip vale para a sessão (o perfil do visitante guarda-a quando a página Definições > O guia existir) · Worker U-DC3 (rec.) · PoiCardSheetView.PlaceLocate / GuideOptionsSheet
 
 ## Rejeitado / substituído
 ### Tablet (o cartão na parede)

@@ -153,9 +153,11 @@ namespace TileStories.AppShell
             s.View == RouterRule.Main && (s.Stop == RouterRule.Closed || s.Stop == RouterRule.Peek) && cameraOn && (!tourOn || s.Stop == RouterRule.Peek)
             && !s.Overlays.Any(o => overlays?.Find(o)?.HidesChrome == true);
 
-        // The top line (search, gear, AR) stays while the guide talks (WP-115): only the bar gives way to the tour
+        // The top line (search, gear, AR) stays while the guide talks (WP-115): only the bar gives way to the tour; the card at Half leaves
+        // it in view, the card at Full covers it (WP-126)
         public static bool TopShows(RouterState s, bool cameraOn, bool tapOpen, OverlayRegistry overlays) =>
-            BarShows(s, cameraOn, false, overlays) && !tapOpen;
+            s.View == RouterRule.Main && (s.Stop == RouterRule.Closed || s.Stop == RouterRule.Peek || s.Stop == RouterRule.Half) && cameraOn && !tapOpen
+            && !s.Overlays.Any(o => overlays?.Find(o)?.HidesChrome == true);
 
         public static bool MiniShows(string stop, bool cardOnWall) => stop == RouterRule.Peek || cardOnWall;
 

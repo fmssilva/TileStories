@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using NUnit.Framework;
 using TileStories.Guide;
 
@@ -44,5 +45,44 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(1f, GuideMiniRule.Progress(3, 4), 0.0001f);
             Assert.AreEqual(1f, GuideMiniRule.Progress(9, 4), 0.0001f);
         }
-    }
+    
+        // The card's guide strip (WP-123): the same sentence, the word being said underlined, a word's own '<' never opening a tag
+        [Test]
+        public void TheStripLine_IsTheSentence_WithTheWordBeingSaidUnderlined()
+        {
+            var w = new List<string> { "One.", "The", "royal", "palace.", "Next" };
+            Assert.AreEqual("The <u>royal</u> palace.", GuideMiniRule.Marked(w, 2));
+            Assert.AreEqual("<u>One.</u>", GuideMiniRule.Marked(w, 0));
+            Assert.AreEqual("", GuideMiniRule.Marked(new List<string>(), 0));
+            StringAssert.DoesNotContain("<b>", GuideMiniRule.Marked(new List<string> { "a<b>c" }, 0).Replace("<noparse><</noparse>", ""));
+        }
+
+        [Test]
+        public void TheStrip_ShowsOnlyWhileTheGuideSpeaks_OverTheCardOnTheScreen()
+        {
+            Assert.IsTrue(GuideMiniRule.StripShows(true, true));
+            Assert.IsFalse(GuideMiniRule.StripShows(false, true));
+            Assert.IsFalse(GuideMiniRule.StripShows(true, false));
+        }
+
+        // The voice wave: low and still while paused, a fixed pattern under Reduce motion, moving while it speaks
+        [Test]
+        public void TheWave_StillWhilePaused_MovesWhileSpeaking()
+        {
+            Assert.AreEqual(GuideVoiceWave.Share(0, false, false, 0f), GuideVoiceWave.Share(4, false, false, 3f));
+            Assert.AreEqual(GuideVoiceWave.Share(4, true, true, 0f), GuideVoiceWave.Share(4, true, true, 5f), "Reduce motion: still");
+            Assert.AreNotEqual(GuideVoiceWave.Share(4, true, false, 0f), GuideVoiceWave.Share(4, true, false, 0.3f), "speaking: it moves");
+            for (int i = 0; i < GuideVoiceWave.Bars; i++) Assert.That(GuideVoiceWave.Share(i, true, false, i * 0.7f), Is.InRange(0f, 1f));
+        }
+
+        [Test]
+        public void TheOptions_ClockAndSpeedWords()
+        {
+            Assert.AreEqual("0:02", GuideOptionsSheet.Clock(2.2));
+            Assert.AreEqual("1:22", GuideOptionsSheet.Clock(82));
+            Assert.AreEqual("1x", GuideOptionsSheet.SpeedWords(1f));
+            Assert.AreEqual("1.5x", GuideOptionsSheet.SpeedWords(1.5f));
+            Assert.AreEqual("0.75x", GuideOptionsSheet.SpeedWords(0.75f));
+        }
+}
 }

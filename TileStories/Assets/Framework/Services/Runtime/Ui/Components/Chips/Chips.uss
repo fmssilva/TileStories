@@ -82,3 +82,6 @@
 .ts-chiprow--over > .ts-chiprow__fade { display: flex; }
 .ts-chiprow--end > .ts-chiprow__fade { opacity: 0; }
 .ts-chiprow--fade-off > .ts-chiprow__fade { display: none; }
+
+/* The finger target's strip (TsChip.FitHit sets its reach): clear, over the pill's own box, taller when the pill is short */
+.ts-chip__hit { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: var(--ts-clear); }

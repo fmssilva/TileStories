@@ -10560,7 +10560,7 @@
        "kind": "row",
        "status": "decided",
        "part": "s1",
-       "help": "Row 1 of the Mini while the guide talks, minimised or on the wall: the capsule and -10 s (the default) · the capsule, -10 s and Stop · Tap on the line (no buttons). Row 2 is the live caption. The guide panel's Mini in the card takes the same choice.",
+       "help": "Row 1 of the Mini while the guide talks, minimised or on the wall: the capsule and -10 s (the default) · the capsule, -10 s and Stop · Tap on the line (no buttons). Row 2 is the live caption. The guide strip at the foot of the card (half and full screen) takes the same choice; its Up to the guide options is always there.",
        "data": "D.guide.miniCtl",
        "block": "APPU-B4",
        "field": "guide:tour.mini_ctl",

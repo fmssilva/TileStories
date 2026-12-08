@@ -187,6 +187,8 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(ActionBarRule.BarShows(S(RouterRule.Main, RouterRule.Closed), true, true, overlays) == ActionBarRule.TopShows(S(RouterRule.Main, RouterRule.Closed), true, false, overlays),
                 "WP-115: the tour hides the bar, the top line stays while the guide talks");
             Assert.IsFalse(ActionBarRule.TopShows(S(RouterRule.Main, RouterRule.Closed), true, true, overlays), "a tap's panel covers the top line");
+            Assert.IsTrue(ActionBarRule.TopShows(S(RouterRule.Main, RouterRule.Half), true, false, overlays), "WP-115: the card at Half leaves the top line");
+            Assert.IsFalse(ActionBarRule.TopShows(S(RouterRule.Main, RouterRule.Full), true, false, overlays), "WP-126: the card at Full covers it");
             Assert.IsFalse(ActionBarRule.TopShows(S(RouterRule.Main, RouterRule.Closed, "settings"), true, false, overlays), "Settings covers the top line");
             Assert.IsTrue(ActionBarRule.MiniReplacesBar(RouterRule.Peek, false, ActionBarRule.MiniInBar), "the Mini in the bar's place");
             Assert.IsFalse(ActionBarRule.MiniReplacesBar(RouterRule.Peek, false, ActionBarRule.MiniAbove), "above the bar: the bar stays");

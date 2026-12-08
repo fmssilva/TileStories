@@ -953,3 +953,12 @@
     position: absolute;
     right: 0;
 }
+
+/* The foot piece (WP-123: the guide's strip): over the card's foot, above the section bar while it shows (PlaceFootPiece sets bottom) */
+.poi-card__foot-piece {
+    position: absolute;
+    left: var(--ts-space-3);
+    right: var(--ts-space-3);
+    bottom: 0;
+    margin-bottom: var(--ts-space-3);
+}
