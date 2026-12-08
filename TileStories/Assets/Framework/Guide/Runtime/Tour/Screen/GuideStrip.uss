@@ -22,8 +22,8 @@
 .guide-strip__pause { margin-right: var(--ts-space-2); }
 .guide-strip__up { margin-left: var(--ts-space-1); }
 
-/* The voice wave (GuideVoiceWave): painted in the accent */
-.guide-wave { color: var(--ts-accent); }
+/* The voice wave (GuideVoiceWave): the accent ink (Balloons never paint with the raw accent) */
+.guide-wave { color: var(--ts-accent-text); }
 
 /* The guide's options: low, as tall as its rows; the chevron in the top-right corner, the words from the top */
 .guide-options .ts-sheet.ts-sheet--half { height: auto; padding-top: var(--ts-space-3); }
