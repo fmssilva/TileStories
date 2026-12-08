@@ -69,9 +69,9 @@ Editor: **A** = tab App 1.2.11 · **P** = parede 2.5 (só alteração) · **C** 
 | ⤢ no canto do painel (só depois de mexer) | repõe o painel | — |
 | Pílula «⤢ 2×» (só com zoom) | — | câmara volta a 1× |
 
-- Feedback: enquanto agarrado, o painel acende o aro; os dois ⤢ ficam em sítios diferentes (canto do painel vs. em baixo à direita).
+- Feedback: enquanto agarrado, o painel ganha a luz dourada suave dos CTA por trás (efeito «selecionado» da tab App); os dois ⤢ ficam em sítios diferentes (canto do painel vs. em baixo à direita).
 - Painel no máximo (60 % da largura): sobram ≥ 40 % de parede para o zoom da câmara.
-- Hoje: Unity tem tudo no WallPanelView (On tap incluído); Lab só no tablet (G13).
+- Hoje: Unity tem tudo no WallPanelView (On tap incluído); o Lab não precisa (Dev 08 dez).
 
 ## 4. Árvore do Editor (desde a raiz)
 ```
@@ -208,7 +208,7 @@ _6.9_M3_Wall_Kit/_compile_check/export_lab_world.js ~ regex para D.app.world
 | G10 | Editor do Lab usa slider em vez de campo (WP-65) | Lab | `wcNum` → campo com passo | WC-L1 |
 | G11 | `WORLD_LOW_SHARE` 60 % literal (WP-49) | Lab | fica regra do código, nomeada (não célula) | WC-L1 |
 | G12 | Cena F6 (faixa a 60 %), regex do exportador, prints e testes do WCL | Lab | terminar no WC-L1 | WC-L1 |
-| G13 | On tap do Lab sem gestos do contentor; zoom com coluna de botões | Lab + Unity | on-tap.js usa wpGestures; ⤢ depois de mexer; Z1 no ZoomControlView (WP-99..101) | ronda OT-L2 / U-OT8 |
+| G13 | Zoom com coluna de botões; ⤢ depois de mexer e luz de agarrado em falta | Unity | Z1 no ZoomControlView; ⤢ + luz no WallPanelView (WP-100..102) | U-OT8 |
 
 ## 9. Sequência (bases primeiro; nada feito duas vezes)
 | Passo | O quê | Provas | O que muda no já feito |
