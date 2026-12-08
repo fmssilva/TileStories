@@ -59,6 +59,7 @@ namespace TileStories.AppShell
             new Entry(typeof(AppLaunch), AppLaunch.ResetStaticState, "Preset"),
             // - the guide's voice: its notices' one listener (AppUnprompted)
             new Entry(typeof(TileStories.Guide.GuideVoiceService), TileStories.Guide.GuideVoiceService.ResetStaticState, "Notice"),
+            new Entry(typeof(TileStories.Guide.GuideOptionsSheet), TileStories.Guide.GuideOptionsSheet.ResetStaticState, "KeyboardHeight"),
             new Entry(typeof(AppConsent), AppConsent.ResetStaticState, "MetricsOn", "StudyOn", "StudyAge", "MetricsAge", "AdaptationAuto"),
             new Entry(typeof(AppLaunchHost), AppLaunchHost.ResetStaticState, "_state", "_config", "_host", "_launched", "_settings", "_wall", "_hold", "_wasChild", "_privacy", "_asking", "_shown", "Finding", "OwnPhoto"),
             new Entry(typeof(CameraAccess), CameraAccess.ResetStaticState, "_port"),

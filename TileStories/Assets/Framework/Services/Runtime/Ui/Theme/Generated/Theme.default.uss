@@ -1078,7 +1078,7 @@
     --ts-glow-edge-peak: 0.72;
     --ts-glow-edge-mid: 0.24;
     --ts-glow-burst: 1;
-    --ts-glass-opacity: 0.62;
+    --ts-glass-opacity: 0.5;
 }
 
 .ts-app.ts-theme-default.ts-style-glass.ts-mode-dark {
@@ -1601,8 +1601,8 @@
 }
 
 .ts-app.ts-theme-default.ts-style-glass.ts-mode-light {
-    --ts-glass-over: rgba(251, 250, 247, 0.808);
-    --ts-glass-read: rgba(251, 250, 247, 0.808);
+    --ts-glass-over: rgba(251, 250, 247, 0.736);
+    --ts-glass-read: rgba(251, 250, 247, 0.736);
 }
 
 .ts-app.ts-theme-default.ts-style-glass.ts-mode-light.ts-sun-bright {

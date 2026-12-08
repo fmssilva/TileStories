@@ -189,7 +189,8 @@ namespace TileStories.Editor.Tests
             Assert.AreNotSame(config, a.LastCopy);
             Assert.AreNotSame(config.effect_defaults, a.LastCopy.effect_defaults,
                 "The running wall must never share objects with the window's config.");
-            Assert.AreEqual(JsonUtility.ToJson(config), JsonUtility.ToJson(a.LastCopy), "The copy must be faithful.");
+            // - faithful to the running wall's places: the dev test places leave the copy unless "Show dev test places" is on (WallDataFiles.DropDevFixtures)
+            Assert.AreEqual(JsonUtility.ToJson(WallDataFiles.DropDevFixtures(Copy(config))), JsonUtility.ToJson(a.LastCopy), "The copy must be faithful.");
         }
 
         [Test]

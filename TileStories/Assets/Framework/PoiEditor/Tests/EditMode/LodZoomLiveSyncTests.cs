@@ -121,7 +121,8 @@ namespace TileStories.Editor.Tests
             var wallPose = new Pose(new Vector3(-1.2f, 0.3f, 0.4f), Quaternion.Euler(10f, 283f, 0f));
             cam.transform.SetPositionAndRotation(wallPose.position, wallPose.rotation);
             var authoring = LoadShippedConfig();
-            var session = NewSessionOn(Copy(authoring));
+            // - the running wall holds no dev test places (the dispatcher drops them from its private copy: U-DC2)
+            var session = NewSessionOn(WallDataFiles.DropDevFixtures(Copy(authoring)));
             var wallIds = session.SpawnedMarkers.Select(m => m.PoiId).ToList();
             var dispatcher = LivePlayModeConfigPush.CreateDispatcher();
             dispatcher.Push(session, authoring);

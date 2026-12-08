@@ -95,6 +95,9 @@ namespace TileStories.Guide
         // The phone's keyboard height in the panel's points while it is open (0: closed); a test sets its own
         public static Func<VisualElement, float> KeyboardHeight { get; set; } = DeviceKeyboardHeight;
 
+        // Back to the device's own keyboard reading (StaticState.ResetAll)
+        public static void ResetStaticState() => KeyboardHeight = DeviceKeyboardHeight;
+
         // The questions this place offers to ask (none: the row hides)
         public Func<IReadOnlyList<string>> Questions { get; set; } = () => Array.Empty<string>();
 
