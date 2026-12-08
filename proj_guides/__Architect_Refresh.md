@@ -172,6 +172,7 @@ Atualizado: 08 dez.
 ### 10.6 Lab: só o necessário
 - Manter o Lab bom para testar em telemóvel ao alto: cada domínio fechado no Unity → o Lab só leva os estados/tokens precisos para os domínios seguintes.
 - Vermelhos antigos e reconfirmações de docs antigos: só quando um domínio os tocar.
+- **L-DC4 (a seguir, Opus, sem Unity a correr):** testes do cartão vermelhos desde L-DC3/L-AT1 (test16h, 15x, 11f, 8o, 9o, 9da, 16i [tablet], 9z [seek]/[editor]; começar por ui.stop="closed") + ⤢ WP-100 no painel do Lab + leitor de --ts-mat-balloon-lip + test16a/b/g (linhas de vidro).
 
 ### 10.7 Conteúdo que ele decide
 - **Inquéritos** (SUS-PT, UEQ-S PT, saída, contexto, conhecimento): na semana antes dos testes. O motor está pronto.
