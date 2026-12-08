@@ -62,6 +62,7 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] ST-57 · V7l: «vi os prints e parecem bem as opções recomendadas. É aplicar no Unity também.» (claro B, escuro A, «Não» neutro) · decidido (página) · DEC:422 · —
 - [ ] ST-82 · Premium claro: painéis (painel do guia, folhas) um pouco transparentes, como o escuro, só um pouco · Dev 08 dez (comentários ST1 guidepanel, D1) · Theme.default.asset glass tokens
 - [ ] ST-83 · Estilos: Premium + Playful em claro e escuro chegam; Aurora, W à mão e avisos Playful à mão não avançam; o que der menos trabalho (não remover código que funciona) · Dev 08 dez (ST1 D20) · —
+- [ ] ST-84 · Um vidro por papel (tab App): barra (barras, Mini, Sub-row, discos), painel (painel do guia, RA, diálogos, avisos, painéis do mundo), folha (cartão Half/Full, pesquisa), leitura; Premium claro painel 82 % / folha 86 %, escuro 78 % / 84 % (claro um pouco menos transparente); Playful opaco; nenhum componente com alfa próprio (teste guarda); `--ts-sheet-open` volta a papel sólido · Architect (U-GL1, 08 dez) · Theme.default.asset glass roles, GlassRoleGuardTests
 
 ## Rejeitado / substituído
 - [ ] ST-80 · Vidro claro 88 % (V1b, V7c, V7d) vs 82 % (V7d2); Balões escuro vidro navy 66 % (call 10) vs opaco (V7d2); contorno Gerado (V7d) vs Traço à mão (V7d2); principal Cobalto vs Marigold (V7d/V8) · ❌ perdeu; ganha V7d2 · Contradições entre páginas; DEC:323 · —

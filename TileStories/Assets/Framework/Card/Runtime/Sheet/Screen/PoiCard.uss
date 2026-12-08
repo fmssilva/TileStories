@@ -771,7 +771,7 @@
    Off an open sheet the open parts never draw */
 .poi-card__stack--open {
     background-image: none;
-    background-color: var(--ts-sheet-open);
+    background-color: var(--ts-glass-sheet);
 }
 
 .card-open-section__ground,

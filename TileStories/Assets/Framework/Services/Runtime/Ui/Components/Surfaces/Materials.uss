@@ -1,7 +1,7 @@
 /* Materials: the theme's surfaces worn by any element (TsMaterial.Wear). Premium on the tokens; Playful the hand frame child. */
 
 .ts-mat-glass {
-    background-color: var(--ts-glass-over);
+    background-color: var(--ts-glass-bar);
     color: var(--ts-glass-over-ink);
     border-width: var(--ts-line-width);
     border-color: var(--ts-glass-over-edge);
@@ -10,7 +10,6 @@
     border-bottom-left-radius: var(--ts-radius-l);
     border-bottom-right-radius: var(--ts-radius-l);
 }
-.ts-style-glass .ts-mat-glass--read, .ts-style-glass .ts-panel--glass.ts-mat-glass--read { background-color: var(--ts-glass-read); }
 .ts-mat-balloon {
     background-color: var(--ts-mat-balloon);
     border-width: var(--ts-outline-width);
@@ -58,7 +57,7 @@
     --hand-lip: "--ts-lip-m";
     --hand-lip-col: var(--ts-shadow-hard);
 }
-.ts-style-balloons .ts-mat-glass > .ts-frame { --hand-face: var(--ts-app-glass); --hand-volume: "on"; }
+.ts-style-balloons .ts-mat-glass > .ts-frame { --hand-face: var(--ts-glass-bar); --hand-volume: "on"; }
 .ts-style-balloons .ts-mat-balloon > .ts-frame { --hand-face: var(--ts-mat-balloon); --hand-volume: "on"; }
 .ts-style-balloons .ts-mat-solid--lip > .ts-frame { --hand-r: "--ts-radius-l"; --hand-face: var(--ts-surface); }
 .ts-style-balloons .ts-mat-solid--lip-s > .ts-frame { --hand-r: "--ts-radius-m"; --hand-lip: "--ts-lip-s"; --hand-face: var(--ts-surface); }

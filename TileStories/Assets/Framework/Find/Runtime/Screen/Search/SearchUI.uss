@@ -4,7 +4,7 @@
 
 .search-ui {
     /* the App tab's tokens per look: the sheets' surface, its inks and line */
-    --surface: var(--ts-sheet-open);
+    --surface: var(--ts-glass-sheet);
     --surface-raised: var(--ts-surface-2);
     --text-primary: var(--ts-ink);
     --text-secondary: var(--ts-ink-2);

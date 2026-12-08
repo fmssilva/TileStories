@@ -463,6 +463,12 @@
     --ts-glass-over-ink: var(--ts-pal-glass-stone-950);
     --ts-glass-over-edge: rgba(255, 255, 255, 0.6);
     --ts-glass-read: rgba(251, 250, 247, 0.88);
+    /* U-GL1 role: bars over the camera (top/search bar, nav bar, Mini, Sub-row, chrome discs, tags) */
+    --ts-glass-bar: var(--ts-app-glass);
+    /* U-GL1 role: panels over the camera (guide panel, AR status, dialogs, notices, world panels) */
+    --ts-glass-panel: var(--ts-app-glass);
+    /* U-GL1 role: sheets (card Half/Full, search results, settings and menus) */
+    --ts-glass-sheet: var(--ts-sheet-open);
     --ts-glass-over-shadow: rgba(20, 17, 13, 0.22);
     --ts-glass-over-on: var(--ts-pal-glass-grey-50);
     --ts-panel: var(--ts-pal-glass-grey-50-b);
@@ -896,6 +902,9 @@
     --ts-glass-over-ink: var(--ts-pal-glass-stone-50-b);
     --ts-glass-over-edge: rgba(255, 255, 255, 0.16);
     --ts-glass-read: rgba(26, 27, 30, 0.79);
+    --ts-glass-bar: var(--ts-app-glass);
+    --ts-glass-panel: var(--ts-app-glass);
+    --ts-glass-sheet: var(--ts-sheet-open);
     --ts-glass-over-shadow: rgba(0, 0, 0, 0.45);
     --ts-glass-over-on: var(--ts-pal-glass-stone-950);
     --ts-panel: var(--ts-pal-glass-grey-900);
@@ -1048,7 +1057,8 @@
 
 .ts-app.ts-theme-default.ts-style-glass.ts-mode-light {
     --ts-glass-tint: rgb(251, 250, 247);
-    --ts-sheet-open: rgba(248, 246, 242, 0.88);
+    --ts-glass-panel: rgba(251, 250, 247, 0.72);
+    --ts-glass-sheet: rgba(251, 250, 247, 0.78);
     --ts-app-glass: var(--ts-glass-over);
     --ts-chrome-glass: var(--ts-glass-over);
     --ts-navbar-glass: var(--ts-glass-over);
@@ -1070,6 +1080,8 @@
 .ts-app.ts-theme-default.ts-style-glass.ts-mode-dark {
     --ts-navbar-cta-ink: var(--ts-wall-mark);
     --ts-glass-tint: rgb(26, 27, 30);
+    --ts-glass-panel: rgba(26, 27, 30, 0.78);
+    --ts-glass-sheet: rgba(26, 27, 30, 0.84);
     --ts-chosen-face: rgb(72, 72, 78);
     --ts-app-glass: var(--ts-glass-over);
     --ts-chrome-glass: var(--ts-glass-over);
@@ -1548,6 +1560,8 @@
 .ts-app.ts-theme-default.ts-sun-bright.ts-mode-light {
     --ts-glass-over: rgba(251, 250, 247, 0.8);
     --ts-app-glass: rgba(251, 250, 247, 0.96);
+    --ts-glass-panel: var(--ts-app-glass);
+    --ts-glass-sheet: var(--ts-app-glass);
     --ts-chrome-glass: rgba(250, 248, 244, 0.95);
     --ts-glass-ground: rgba(244, 240, 232, 0.95);
     --ts-label-shadow: rgba(20, 17, 13, 0.5);
@@ -1556,6 +1570,8 @@
 .ts-app.ts-theme-default.ts-sun-bright.ts-mode-dark {
     --ts-glass-over: rgba(26, 27, 30, 0.87);
     --ts-app-glass: rgba(26, 27, 30, 0.97);
+    --ts-glass-panel: var(--ts-app-glass);
+    --ts-glass-sheet: var(--ts-app-glass);
     --ts-chrome-glass: rgba(26, 27, 30, 0.95);
     --ts-glass-ground: rgba(16, 15, 13, 0.95);
     --ts-label-shadow: rgba(20, 17, 13, 0.5);

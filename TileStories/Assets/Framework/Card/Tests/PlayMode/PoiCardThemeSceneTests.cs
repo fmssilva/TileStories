@@ -50,7 +50,7 @@ namespace TileStories.Tests
                     Assert.AreEqual(m == mode, root.ClassListContains(ThemeController.ModeClassPrefix + m), "a screen's root in " + mode + ": " + root.name);
         }
 
-        private const string OpenGround = "--ts-sheet-open";
+        private const string OpenGround = "--ts-glass-sheet";
 
         [Category("Core")]
         [UnityTest]

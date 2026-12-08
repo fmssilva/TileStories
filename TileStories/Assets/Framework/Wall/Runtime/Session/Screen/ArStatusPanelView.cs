@@ -41,7 +41,6 @@ namespace TileStories.Wall
             Clear();
             Panel = new TsPanel("glass") { name = "ar-panel" };
             Panel.AddToClassList(PanelClass);
-            Panel.AddToClassList("ts-mat-glass--read");
             var head = new VisualElement { name = "ar-panel-head" };
             head.AddToClassList(HeadClass);
             var badge = new VisualElement { name = "ar-panel-badge", pickingMode = PickingMode.Ignore };

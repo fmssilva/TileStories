@@ -36,7 +36,7 @@
     border-radius: var(--ts-radius-l);
     border-width: var(--ts-line-width);
     border-color: var(--ts-glass-edge);
-    background-color: var(--ts-sheet-open);
+    background-color: var(--ts-glass-panel);
 }
 
 .ts-time__value {

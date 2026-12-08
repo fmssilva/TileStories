@@ -16,8 +16,6 @@
     padding: var(--ts-space-3);
     overflow: hidden;
 }
-/* Premium: the panel on the sheets' own surface (the card's sheet), never the thin glass the camera shows through */
-.ts-style-glass .main-chrome__panel.ts-panel--glass { background-color: var(--ts-sheet-open); }
 .main-chrome__foot {
     align-self: center;
     width: 100%;

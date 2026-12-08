@@ -65,7 +65,7 @@
 .ts-style-balloons .ts-chip:focus > .ts-frame, .ts-style-balloons .ts-chip.ts--focus > .ts-frame { --hand-ring: var(--ts-accent-ring); }
 .ts-style-balloons .ts-chip:active > .ts-frame, .ts-style-balloons .ts-chip.ts--pressed > .ts-frame { --hand-lip: "0"; }
 .ts-style-balloons .ts-chip:active, .ts-style-balloons .ts-chip.ts--pressed { translate: 0 var(--ts-lip-s); scale: 1 1; }
-.ts-style-balloons .ts-chip--over-media > .ts-frame { --hand-face: var(--ts-glass-over); --hand-ink: var(--ts-glass-over-edge); --hand-lip: "0"; }
+.ts-style-balloons .ts-chip--over-media > .ts-frame { --hand-face: var(--ts-glass-bar); --hand-ink: var(--ts-glass-over-edge); --hand-lip: "0"; }
 .ts-style-balloons .ts-chip--over-media > .ts-chip__words, .ts-style-balloons .ts-chip--over-media > .ts-icon { color: var(--ts-glass-over-ink); }
 .ts-style-balloons .ts-chip--over-media:active, .ts-style-balloons .ts-chip--over-media.ts--pressed { translate: 0 0; }
 .ts-motion-reduced .ts-chip:active, .ts-motion-reduced .ts-chip.ts--pressed { scale: 1 1; translate: 0 0; }

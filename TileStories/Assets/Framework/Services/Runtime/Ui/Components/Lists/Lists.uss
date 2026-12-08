@@ -33,7 +33,7 @@
     transition-property: scale, translate;
     transition-duration: var(--ts-duration-fast);
 }
-.ts-tile--glass { background-color: var(--ts-app-glass); border-color: var(--ts-app-glass-edge); }
+.ts-tile--glass { background-color: var(--ts-glass-bar); border-color: var(--ts-app-glass-edge); }
 .ts-tile__pic {
     width: var(--ts-thumb-size);
     height: var(--ts-thumb-size);
@@ -62,7 +62,7 @@
     --hand-lip-col: var(--ts-shadow-hard);
     --hand-stitch: "on";
 }
-.ts-style-balloons .ts-tile--glass > .ts-frame { --hand-face: var(--ts-app-glass); }
+.ts-style-balloons .ts-tile--glass > .ts-frame { --hand-face: var(--ts-glass-bar); }
 .ts-style-balloons .ts-tile:active > .ts-frame, .ts-style-balloons .ts-tile.ts--pressed > .ts-frame { --hand-lip: "0"; }
 .ts-style-balloons .ts-tile:active, .ts-style-balloons .ts-tile.ts--pressed { scale: 1 1; translate: 0 var(--ts-lip-m); }
 .ts-style-balloons .ts-tile__pic { margin: var(--ts-space-2) var(--ts-space-3) var(--ts-space-2) var(--ts-space-2); }

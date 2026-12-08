@@ -13,7 +13,7 @@
     background-color: var(--ts-panel);
     color: var(--ts-ink);
 }
-.ts-panel--glass { background-color: var(--ts-app-glass); border-color: var(--ts-app-glass-edge); }
+.ts-panel--glass { background-color: var(--ts-glass-panel); border-color: var(--ts-app-glass-edge); }
 .ts-panel--ink { background-color: var(--ts-chrome-glass-hero); border-color: var(--ts-chrome-line-hero); color: var(--ts-on-scrim); }
 .ts-panel--ink .ts-type { color: var(--ts-on-scrim); }
 .ts-panel--ink .ts-type--caption, .ts-panel--ink .ts-type--eyebrow { color: var(--ts-on-scrim-2); }
@@ -29,7 +29,7 @@
     --hand-lip-col: var(--ts-shadow-hard);
     --hand-volume: "on";
 }
-.ts-style-balloons .ts-panel--glass > .ts-frame { --hand-face: var(--ts-app-glass); }
+.ts-style-balloons .ts-panel--glass > .ts-frame { --hand-face: var(--ts-glass-panel); }
 .ts-style-balloons .ts-panel--ink { border-width: 0; background-color: var(--ts-chrome-glass-hero); }
 .ts-style-balloons .ts-panel--ink > .ts-frame { --hand-r: "--ts-radius-l"; --hand-face: var(--ts-clear); --hand-lip: "--ts-outline-width"; --hand-lip-x: "--ts-outline-width"; --hand-shine: "none"; --hand-volume: "off"; }
 .ts-style-balloons .ts-panel--nested > .ts-frame { display: none; }
@@ -58,7 +58,7 @@
     border-color: var(--ts-hair);
     border-top-left-radius: var(--ts-radius-xl);
     border-top-right-radius: var(--ts-radius-xl);
-    background-color: var(--ts-sheet-open);
+    background-color: var(--ts-glass-sheet);
     overflow: hidden;
     transition-property: height, top;
     transition-duration: var(--ts-duration-slow);
@@ -124,7 +124,7 @@
     border-top-right-radius: var(--ts-radius-xl);
     border-bottom-left-radius: var(--ts-radius-xl);
     border-bottom-right-radius: var(--ts-radius-xl);
-    background-color: var(--ts-panel);
+    background-color: var(--ts-glass-panel);
 }
 .ts-dialog > * { margin-bottom: var(--ts-space-3); }
 .ts-dialog__title { font-size: var(--ts-size-heading); -unity-font-style: bold; color: var(--ts-ink); padding: 0; white-space: normal; }

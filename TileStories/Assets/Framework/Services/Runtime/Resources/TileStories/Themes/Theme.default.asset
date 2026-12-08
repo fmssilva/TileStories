@@ -2144,6 +2144,21 @@ MonoBehaviour:
         role: 
         state: 2
         note: 
+      - name: --ts-glass-bar
+        value: {r: 0, g: 0, b: 0, a: 0}
+        role: --ts-app-glass
+        state: 2
+        note: 'U-GL1 role: bars over the camera (top/search bar, nav bar, Mini, Sub-row, chrome discs, tags)'
+      - name: --ts-glass-panel
+        value: {r: 0, g: 0, b: 0, a: 0}
+        role: --ts-app-glass
+        state: 2
+        note: 'U-GL1 role: panels over the camera (guide panel, AR status, dialogs, notices, world panels)'
+      - name: --ts-glass-sheet
+        value: {r: 0, g: 0, b: 0, a: 0}
+        role: --ts-sheet-open
+        state: 2
+        note: 'U-GL1 role: sheets (card Half/Full, search results, settings and menus)'
       - name: --ts-glass-over-shadow
         value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.22}
         role: 
@@ -3444,6 +3459,21 @@ MonoBehaviour:
         role: 
         state: 3
         note: 
+      - name: --ts-glass-bar
+        value: {r: 0, g: 0, b: 0, a: 0}
+        role: --ts-app-glass
+        state: 2
+        note: 'U-GL1 role: bars over the camera (top/search bar, nav bar, Mini, Sub-row, chrome discs, tags)'
+      - name: --ts-glass-panel
+        value: {r: 0, g: 0, b: 0, a: 0}
+        role: --ts-app-glass
+        state: 2
+        note: 'U-GL1 role: panels over the camera (guide panel, AR status, dialogs, notices, world panels)'
+      - name: --ts-glass-sheet
+        value: {r: 0, g: 0, b: 0, a: 0}
+        role: --ts-sheet-open
+        state: 2
+        note: 'U-GL1 role: sheets (card Half/Full, search results, settings and menus)'
       - name: --ts-glass-over-shadow
         value: {r: 0, g: 0, b: 0, a: 0.45}
         role: 
@@ -6789,6 +6819,16 @@ MonoBehaviour:
           role: 
           state: 0
           note: 
+        - name: --ts-glass-panel
+          value: {r: 0, g: 0, b: 0, a: 0}
+          role: --ts-app-glass
+          state: 0
+          note: 
+        - name: --ts-glass-sheet
+          value: {r: 0, g: 0, b: 0, a: 0}
+          role: --ts-app-glass
+          state: 0
+          note: 
         - name: --ts-chrome-glass
           value: {r: 0.98039216, g: 0.972549, b: 0.95686275, a: 0.95}
           role: 
@@ -6827,6 +6867,16 @@ MonoBehaviour:
         - name: --ts-app-glass
           value: {r: 0.101960786, g: 0.105882354, b: 0.11764706, a: 0.97}
           role: 
+          state: 0
+          note: 
+        - name: --ts-glass-panel
+          value: {r: 0, g: 0, b: 0, a: 0}
+          role: --ts-app-glass
+          state: 0
+          note: 
+        - name: --ts-glass-sheet
+          value: {r: 0, g: 0, b: 0, a: 0}
+          role: --ts-app-glass
           state: 0
           note: 
         - name: --ts-chrome-glass
@@ -7181,11 +7231,16 @@ MonoBehaviour:
           role: 
           state: 3
           note: 
-        - name: --ts-sheet-open
-          value: {r: 0.972549, g: 0.9647059, b: 0.9490196, a: 0.88}
+        - name: --ts-glass-panel
+          value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.72}
           role: 
           state: 3
-          note: ST-82 Premium light sheets a touch see-through
+          note: ST-82 Premium light panels a touch see-through, shows a little less than dark (light glass hides more per alpha)
+        - name: --ts-glass-sheet
+          value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.78}
+          role: 
+          state: 3
+          note: ST-82 Premium light sheets a touch see-through, shows a little less than dark
         - name: --ts-app-glass
           value: {r: 0, g: 0, b: 0, a: 0}
           role: --ts-glass-over
@@ -7322,6 +7377,16 @@ MonoBehaviour:
           role: 
           state: 3
           note: 
+        - name: --ts-glass-panel
+          value: {r: 0.101960786, g: 0.105882354, b: 0.11764706, a: 0.78}
+          role: 
+          state: 3
+          note: U-GL1 Premium dark panels on the same logic as light
+        - name: --ts-glass-sheet
+          value: {r: 0.101960786, g: 0.105882354, b: 0.11764706, a: 0.84}
+          role: 
+          state: 3
+          note: U-GL1 Premium dark sheets on the same logic as light
         - name: --ts-chosen-face
           value: {r: 0.28235295, g: 0.28235295, b: 0.30588236, a: 1}
           role: 

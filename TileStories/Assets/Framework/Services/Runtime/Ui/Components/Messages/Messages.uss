@@ -89,7 +89,7 @@
 .ts-message--stack > .ts-message__acts { margin-left: 0; margin-top: var(--ts-space-2); }
 .ts-message--stack > .ts-message__acts > .ts-message__act { flex-grow: 1; flex-basis: 0; }
 /* the toast on the app glass with its rim (the Lab's --ts-app-glass: light in light mode, dark in dark mode), the ink's words */
-.ts-message--toast { border-left-width: 0; border-width: var(--ts-line-width); border-color: var(--ts-app-glass-edge); background-color: var(--ts-app-glass); border-top-left-radius: var(--ts-pill-radius); border-top-right-radius: var(--ts-pill-radius); border-bottom-left-radius: var(--ts-pill-radius); border-bottom-right-radius: var(--ts-pill-radius); }
+.ts-message--toast { border-left-width: 0; border-width: var(--ts-line-width); border-color: var(--ts-app-glass-edge); background-color: var(--ts-glass-panel); border-top-left-radius: var(--ts-pill-radius); border-top-right-radius: var(--ts-pill-radius); border-bottom-left-radius: var(--ts-pill-radius); border-bottom-right-radius: var(--ts-pill-radius); }
 .ts-message--toast > .ts-message__text > .ts-message__words { color: var(--ts-ink); }
 .ts-message--toast > .ts-message__text > .ts-message__sub { color: var(--ts-ink-2); }
 .ts-message--toast > .ts-message__status { display: none; }
@@ -226,7 +226,7 @@
     border-top-right-radius: var(--ts-radius-s);
     border-bottom-left-radius: var(--ts-radius-s);
     border-bottom-right-radius: var(--ts-radius-s);
-    background-color: var(--ts-glass-over);
+    background-color: var(--ts-glass-bar);
 }
 .ts-recon > .ts-icon { width: var(--ts-space-3); height: var(--ts-space-3); color: var(--ts-glass-over-ink); }
 .ts-recon__w { font-size: var(--ts-size-eyebrow); -unity-font-style: bold; color: var(--ts-glass-over-ink); padding: 0; margin: 0 0 0 var(--ts-space-1); white-space: nowrap; }
@@ -253,7 +253,7 @@
 .ts-style-balloons .ts-recon > .ts-frame {
     display: flex;
     --hand: "pill";
-    --hand-face: var(--ts-glass-over);
+    --hand-face: var(--ts-glass-bar);
     --hand-lip: "--ts-outline-width";
     --hand-lip-x: "--ts-outline-width";
     --hand-lip-col: var(--ts-shadow-hard);

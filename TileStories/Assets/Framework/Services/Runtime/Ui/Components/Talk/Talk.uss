@@ -85,7 +85,7 @@
     border-bottom-right-radius: var(--ts-radius-l);
     background-color: var(--ts-surface);
 }
-.ts-bubble--glass { background-color: var(--ts-app-glass); border-color: var(--ts-app-glass-edge); }
+.ts-bubble--glass { background-color: var(--ts-glass-panel); border-color: var(--ts-app-glass-edge); }
 .ts-bubble__in { padding: var(--ts-space-3) var(--ts-space-4); }
 .ts-bubble__sign { flex-direction: row; align-items: center; margin-bottom: var(--ts-space-1); }
 .ts-bubble__sign > .ts-icon { width: var(--ts-space-4); height: var(--ts-space-4); margin-right: var(--ts-space-1); color: var(--ts-accent-text); }

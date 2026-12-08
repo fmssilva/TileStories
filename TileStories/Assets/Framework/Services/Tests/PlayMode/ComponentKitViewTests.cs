@@ -260,7 +260,7 @@ namespace TileStories.Tests
         private static IEnumerable<(string what, VisualElement owner, HandShapeKind shape, string face)> DrawnParts(Look l) => new[]
         {
             ("solid panel", (VisualElement)l.Solid, HandShapeKind.Box, "--ts-panel"),
-            ("glass panel", l.Glass, HandShapeKind.Box, "--ts-app-glass"),
+            ("glass panel", l.Glass, HandShapeKind.Box, "--ts-glass-panel"),
             ("Ink plate", l.Ink, HandShapeKind.Box, ""),
             ("sheet", Part(l.Sheet, "ts-sheet"), HandShapeKind.Box, ""),
             ("dialog", Part(l.Dialog, "ts-dialog"), HandShapeKind.Box, "--ts-panel"),
@@ -282,11 +282,11 @@ namespace TileStories.Tests
             ("sub-row rule", l.SubRow.Rule, HandShapeKind.Pill, "--ts-ink"),
             ("brush mark", l.Mark, HandShapeKind.Brush, "--ts-role-guide"),
             ("pointer", l.Pointer, HandShapeKind.Pill, "--ts-role-story"),
-            ("reconstruction label", l.Recon, HandShapeKind.Pill, "--ts-glass-over"),
+            ("reconstruction label", l.Recon, HandShapeKind.Pill, "--ts-glass-bar"),
             ("list", l.List, HandShapeKind.Box, "--ts-panel"),
             ("hill behind", l.Hills.Back, HandShapeKind.Hill, "--ts-accent"),
             ("hill in front", l.Hills.Front, HandShapeKind.Hill, "--ts-sheet-open"),
-            ("glass material", l.Mats["glass"], HandShapeKind.Box, "--ts-app-glass"),
+            ("glass material", l.Mats["glass"], HandShapeKind.Box, "--ts-glass-bar"),
             ("balloon material", l.Mats["balloon"], HandShapeKind.Box, "--ts-mat-balloon"),
             ("solid lip material", l.Mats["solid-lip"], HandShapeKind.Box, "--ts-surface"),
             ("solid lip small material", l.Mats["solid-lip-s"], HandShapeKind.Box, "--ts-surface"),
