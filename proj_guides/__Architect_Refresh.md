@@ -158,25 +158,20 @@ Atualizado: 08 dez.
 | V1f `Dnod…`, V1f3 `VXKe…`, V7d2 construída `QQw9…`, A+B `Lpgg…`, V2b `XGmJ…`, V2b2 `EQvY…` | substituídas |
 | V3 `EE18nfKnLXVXTH3pRfzKuR`, V4 `7qqd6djnZATBhRkSg4Hp2b` | absorvidas pela V7f/V7g e V9 (não pedir à parte) |
 
-### 10.5 Unity: fila e sequência
-1. **DeviceBuild + sessão no tablet:** fim da semana de 7-11 dez, depois de um FULL (a chave colada uma vez no painel; `_6.15/T4_monday_checklist.md`).
-2. **CORE + EditMode completo verdes** (be6c568: EditMode 3386/0, PlayMode Core 94/94; fixtures de janela fixam as dobras do outline).
-3. **Tab App** (`plans/APP_tab_plano.md`): B5 + C1-C4; página de estado `763CC1zXytJc8HJT1Kowec`; listas `V7a_unity_followup.md` e V7b.
-4. **Barra neutra + destaque** (APPU-2g) → Sub-row; On tap/tablet só depois do world container W1+.
-5. **World container W1-W10** (`plans/WC_world_container_plano.md`; W0 = kit 823545f): cada passo aprovado por ele no Lab; reexportar `export_lab_world.js` depois da V9L2.
-6. **Kit de efeitos E3-E9** (`plans/FX_kit_efeitos_plano.md`). Perguntas abertas: abrir página 0,42 s vs ~0,3 s; premir no Vidro quase invisível; LitMotion; cubic-bezier duplicado (Services pode usar LookKit?).
-7. **Peles à espera da validação dele:** avisos da RA (M3c), Vida da parede (M3h), On tap (V2b), tempo (M4), tour + voz (M5a), inquéritos (M13).
-8. **Motores novos:** parados até a tab App ficar validada.
+### 10.5 Sequência de domínios (Dev 08 dez; Unity 100 %, Lab ~50 % só o necessário)
+1. **Cartão: fluxo + guia no cartão** (WP7 `FBvirzL9gJL1NWT4f7mjA9`, WP-110..134): U-DC3 Unity 100 % + L-DC3 Lab ~50 % — agora.
+2. **Tab App: valores globais em todo o lado** (U-GL1 vidro por papel ✓ 4e4018a; a seguir: linhas «Panel glass»/«Sheet glass» no Editor, varrer literais que restam, Lab apanha os tokens Unity-ahead; ThemeParity.UnityAhead vazio).
+3. **Efeitos e animações** (E3-E9, `plans/FX_kit_efeitos_plano.md`; papéis na tab App, abrir da origem, parallax): antes de fechar On tap e cartão, porque os tocam.
+4. **Fechar world container** (marcadores por cima do painel com pinça, «Through time» vs Guia no tablet deitado, OT-118 na parede real, etiqueta espelhada → wall-markers).
+5. **Fechar On tap** (OT-123 Guia CTA, botões 41 pt, arco/radial OT-16, camadas reais).
+6. **Revisão entrada → On tap** (ST1 de novo, prints 4 estilos) = confirmação final.
+7. **Docs finais por domínio** (resumo + prints + 4 dimensões) → fechar com `domain-review`, só à ordem dele.
+8. **Depois:** Detail card (conteúdo do cartão), pesquisa, marcadores/LOD, tempo, avisos RA (AR-C1/C2).
+- **Antes da sessão no tablet:** FULL + DeviceBuild na véspera (régua 6 cm, toque real, gestos).
 
-### 10.6 Lab: fila e sequência
-1. **On tap OT1** → build depois do OK dele (§10.3); depois o doc tablet no mundo + Mini.
-2. **Vermelhos por triar:** test15k [tail] (cauda do balão 13,5 px), test15nb (faixa/Main), test15j/15i/12a (outros domínios ou desatualizados) → baseline HEAD de 15k/15nb/15c.
-3. **V7g · Explorar, Procurar, Tu, Definições:** maqueta `24GhPbq3q54KATBmV8Z9vb` → OK dele → build. Notas: Playful, folha da pesquisa creme; espaço entre a porta e «Places». Passo 0: duração dos tours = um número de uma fonte (`guide/autotour.js`; 6 vs 3 min); test11i [darkpanels]; test9z [bubble] 165 px; vermelhos do CORE de 05 dez (`scratchpad/core_1205.md`); pesquisa Playful com teclado (painel sobrepõe, 2 linhas de foco; `find.css`/`find.js`); A3 Playful pouco espaço entre «Let's go» e o tamanho do texto.
-4. **Confirmação da tab App com o V1 e o V2** (telemóvel ao alto × Premium/Playful × claro/escuro): (a) entrada → ecrã RA; (b) ecrã RA em pormenor (On tap, tablet no mundo, guia IA).
-5. **V2b · On tap final** (dentro do world container); **Palavras**; **Histórias, secções do cartão e Explorar**.
-6. **V3 e V4** pelo processo normal (maqueta → OK → Lab → variantes).
-7. **Variantes** (Fase 2) só onde o layout muda; a confirmação final de todas as combinações é no Unity.
-8. **Reconfirmar docs antigos** com os estilos finais (`design_review/`, só o que mudou): C cartão e blocos (blocks_1…7, media_1-2, library_1, depois da V7f); D Definições, Ajuda, Explorar, Tu (v3); E marcadores e portas (v4 + v9, dentro do world container).
+### 10.6 Lab: só o necessário
+- Manter o Lab bom para testar em telemóvel ao alto: cada domínio fechado no Unity → o Lab só leva os estados/tokens precisos para os domínios seguintes.
+- Vermelhos antigos e reconfirmações de docs antigos: só quando um domínio os tocar.
 
 ### 10.7 Conteúdo que ele decide
 - **Inquéritos** (SUS-PT, UEQ-S PT, saída, contexto, conhecimento): na semana antes dos testes. O motor está pronto.
