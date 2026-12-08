@@ -1058,7 +1058,7 @@
 .ts-app.ts-theme-default.ts-style-glass.ts-mode-light {
     --ts-glass-tint: rgb(251, 250, 247);
     --ts-glass-panel: rgba(251, 250, 247, 0.72);
-    --ts-glass-sheet: rgba(251, 250, 247, 0.78);
+    --ts-glass-sheet: rgba(251, 250, 247, 0.84);
     --ts-app-glass: var(--ts-glass-over);
     --ts-chrome-glass: var(--ts-glass-over);
     --ts-navbar-glass: var(--ts-glass-over);
@@ -1074,14 +1074,14 @@
     --ts-glow-edge-peak: 0.72;
     --ts-glow-edge-mid: 0.24;
     --ts-glow-burst: 1;
-    --ts-glass-opacity: 0.82;
+    --ts-glass-opacity: 0.62;
 }
 
 .ts-app.ts-theme-default.ts-style-glass.ts-mode-dark {
     --ts-navbar-cta-ink: var(--ts-wall-mark);
     --ts-glass-tint: rgb(26, 27, 30);
     --ts-glass-panel: rgba(26, 27, 30, 0.78);
-    --ts-glass-sheet: rgba(26, 27, 30, 0.84);
+    --ts-glass-sheet: rgba(26, 27, 30, 0.9);
     --ts-chosen-face: rgb(72, 72, 78);
     --ts-app-glass: var(--ts-glass-over);
     --ts-chrome-glass: var(--ts-glass-over);
@@ -1594,8 +1594,8 @@
 }
 
 .ts-app.ts-theme-default.ts-style-glass.ts-mode-light {
-    --ts-glass-over: rgba(251, 250, 247, 0.916);
-    --ts-glass-read: rgba(251, 250, 247, 0.916);
+    --ts-glass-over: rgba(251, 250, 247, 0.808);
+    --ts-glass-read: rgba(251, 250, 247, 0.808);
 }
 
 .ts-app.ts-theme-default.ts-style-glass.ts-mode-light.ts-sun-bright {
