@@ -93,6 +93,10 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] WP-120 · Pinça do painel 0,6-3× por cima do tamanho automático, até 90 % do lado curto; os 60 % (≥ 40 % de parede para o zoom da câmara) valem só para o tamanho automático · Dev 08 dez (WC-S1) · WallPanelState
 - [ ] WP-121 · Limites contam pelo lado curto (rodar não muda nada); ⤢ = abrir de novo (6 cm à distância atual) · Dev 08 dez (WC-S1) · WorldSizeRule / WallPanelView
 - [ ] WP-122 · Sessão no tablet: registar o modelo e medir com régua uma barra de 6 cm no painel Dev (prova o Screen.dpi); WP-C6 (escala única + piso 44 pt) fechado, igual neste modelo · Dev 08 dez (WC-S1) · Dev panel
+- [ ] WP-123 · Guia no cartão (WP6 opção A): painel suave fixo no fundo do cartão; 1 linha de legenda (palavra dita sublinhada) por cima de ↺ 10 s · Azu + anel · voz · ⏸ · ↑ (ordem e sítio do Mini); por cima da barra de secções no ecrã inteiro; o título sobe, nada tapado · Dev 08 dez («no geral parece bem») · WP6 · cartão / GuideCapsule
+- [ ] WP-124 · ⏸ no cartão e tocar no Azu fazem o mesmo; anel = progresso da visita (WP-22), tempo do passo na barra de tempo das opções; com o painel no ecrã escondem-se o Azu do herói e o Azu flutuante · Dev 08 dez (WP6 rec.) · WP6
+- [ ] WP-125 · Opções do guia (o ↑ abre): sem a barra de arrastar no topo, sem «Azu · stop 1 of 10», sem «Aa», sem ⇕, sem o desenho do Azu; o painel fica mais baixo, o chevron para minimizar no canto superior direito (mais no canto) e o texto começa junto ao topo do painel; ficam velocidade, «Stop the visit?», perguntar ao Azu, palavras do passo, barra de tempo, ⏮ ⏭ ↻ 10 s · Dev 08 dez (comentário WP6) · WP6 06_open · guide dock / opções
+- [ ] WP-126 · Cartão ecrã inteiro fica acima da barra de pesquisa (z); ao rolar, o cartão passa por cima dela; WP-115 vale onde o cartão não a cobre (meio ecrã, Mini, tablet) · Dev 08 dez (comentário WP6 03_fullscroll) · PoiCardSheetView / MainScreenHost
 
 ## Rejeitado / substituído
 ### Tablet (o cartão na parede)
