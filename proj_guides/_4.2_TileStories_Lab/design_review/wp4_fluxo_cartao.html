@@ -1,0 +1,119 @@
+<!DOCTYPE html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WP4 · Fluxo do cartão</title><style>:root{--bg:#FAF8F4;--ink:#1B1446;--sub:#5A5470;--line:#E4DED2;--card:#fff;--acc:#2f6fe4;--rec:#1f8a4c;--size:#1f8a4c;--where:#d9822b;--in:#2f6fe4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141318;--ink:#F3EFE6;--sub:#B8B2C4;--line:#2E2B36;--card:#1E1C24;--acc:#7aa5ff;--rec:#4cc47f;--size:#4cc47f;--in:#7aa5ff}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:1180px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:28px;margin:0 0 4px}h1.part{font-size:24px;margin:48px 0 6px;padding-top:20px;border-top:3px solid var(--ink)}
+h2{font-size:21px;margin:36px 0 6px;padding-top:18px;border-top:1px solid var(--line)}h3{font-size:15.5px;margin:16px 0 4px}
+.lead{color:var(--sub);margin:4px 0 12px}.g{display:grid;grid-template-columns:repeat(var(--c),1fr);gap:12px;margin:8px 0}
+figure{position:relative;margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}figure img{width:100%;height:auto;display:block;border-radius:6px}
+figcaption{font-size:13px;color:var(--sub);margin-top:6px}.rec{position:absolute;top:14px;left:14px;z-index:2;background:var(--rec);color:#fff;font:700 11px/1 system-ui;padding:5px 8px;border-radius:9px;letter-spacing:.04em}
+ul{margin:4px 0;padding-left:20px}li{margin:3px 0}.d li{list-style:"→ "}.why{color:var(--sub);font-size:14px;margin:2px 0 10px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}td,th{border-top:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{color:var(--sub);font-weight:600}
+code{font-size:13px;background:rgba(127,127,127,.12);padding:0 4px;border-radius:4px}.toc a{color:var(--acc);margin-right:14px}
+.st{display:grid;grid-template-columns:2fr 3fr;gap:16px;align-items:start}.st .g{margin:0}
+.inv{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px}.inv>b{display:block;margin-bottom:2px}.st .g[style*="--c:1"]{max-width:280px}
+.k{display:inline-block;padding:0 6px;border-radius:6px;font-weight:700;font-size:13px;color:#fff}.k.s{background:var(--size)}.k.w{background:var(--where)}.k.i{background:var(--in)}
+svg{width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+svg text{font-family:system-ui,sans-serif;fill:var(--ink)}svg .bx{fill:var(--bg);stroke:var(--ink);stroke-width:2}svg .hub{stroke-width:4}
+svg .a{fill:none;stroke-width:2.5}svg .as{stroke:var(--size)}svg .aw{stroke:var(--where)}svg .ai{stroke:var(--in)}svg .lb{font-size:16px;font-weight:700}svg .nt{font-size:12.5px;fill:var(--sub)}
+@media (max-width:760px){.g{grid-template-columns:1fr 1fr!important}.st{grid-template-columns:1fr}table{font-size:12.5px}h1{font-size:23px}}
+</style></head><body><main>
+<h1>WP4 · Fluxo do cartão · confirmar</h1>
+<p class="lead">Confirma os 5 estados do cartão e como se passa de um para o outro: simples, sempre igual, sem adivinhar. Telemóvel ao alto, EN, M, Premium | Playful claro (o escuro não muda nada no fluxo; ver WP3). Maqueta por injeção na cópia limpa de HEAD. ~5 min.</p>
+<p class="toc"><a href="#map">1 Mapa</a><a href="#s">2 Estados</a><a href="#opt">3 Opções</a><a href="#ans">4 Respostas</a><a href="#dec">5 A confirmar</a><a href="#edc">Editor · código · dados</a></p>
+
+<h2 id="map">1 · Mapa de estados · Versão recomendada · RECOMENDADO</h2>
+<ul>
+<li><b>Dois sentidos, nunca misturados:</b> <span class="k s">chevrons = tamanho</span> M ↑ H ↑ F · F ↓ H ↓ M; <span class="k w">toggle = onde</span> Screen = H/F, Wall = T.</li>
+<li><b>H é o centro:</b> chega-se a tudo a partir dele, num toque.</li>
+<li><b>O Mini só tem ↑</b> (+ ✕; com o guia ↺ 10 s e play/pausa). <b>✕ fecha tudo</b>, em qualquer estado.</li>
+<li><span class="k i">entrada</span> On tap › About → H · On tap › Guide → T (o guia explica o tablet).</li>
+<li>Cliques: ler no ecrã inteiro = 2 (About, ↑) · do guia para ler no ecrã = 1 (↑ no Mini).</li>
+</ul>
+<svg viewBox="0 0 1000 540" role="img" aria-label="Mapa de estados do cartão">
+<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="context-stroke"/></marker></defs>
+<rect class="bx" x="30" y="215" width="150" height="70" rx="14"/><text x="105" y="246" text-anchor="middle" font-weight="700" font-size="17">On tap</text><text x="105" y="268" text-anchor="middle" class="nt">painel no mundo</text>
+<rect class="bx hub" x="410" y="210" width="180" height="80" rx="16"/><text x="500" y="243" text-anchor="middle" font-weight="800" font-size="19">H · a meio</text><text x="500" y="266" text-anchor="middle" class="nt">✕ · Screen|Wall · ↓ ↑</text>
+<rect class="bx" x="410" y="30" width="180" height="70" rx="14"/><text x="500" y="60" text-anchor="middle" font-weight="700" font-size="17">F · ecrã inteiro</text><text x="500" y="82" text-anchor="middle" class="nt">✕ · Screen|Wall · ↓</text>
+<rect class="bx" x="410" y="400" width="180" height="70" rx="14"/><text x="500" y="430" text-anchor="middle" font-weight="700" font-size="17">M · só o Mini</text><text x="500" y="452" text-anchor="middle" class="nt">câmara livre · ✕ · ↑</text>
+<rect class="bx" x="790" y="210" width="180" height="80" rx="14"/><text x="880" y="243" text-anchor="middle" font-weight="700" font-size="17">T · tablet + Mini</text><text x="880" y="266" text-anchor="middle" class="nt">✕ · ↑</text>
+<path class="a ai" d="M180,250H405" marker-end="url(#m)"/><text x="292" y="240" text-anchor="middle" class="lb" style="fill:var(--in)">About</text>
+<path class="a ai" d="M105,285V510H950V295" marker-end="url(#m)"/><text x="490" y="530" text-anchor="middle" class="lb" style="fill:var(--in)">Guide (o guia começa no tablet)</text>
+<path class="a as" d="M480,210V105" marker-end="url(#m)"/><text x="470" y="160" text-anchor="end" class="lb" style="fill:var(--size)">↑</text>
+<path class="a as" d="M520,105V205" marker-end="url(#m)"/><text x="530" y="160" class="lb" style="fill:var(--size)">↓</text>
+<path class="a as" d="M480,290V395" marker-end="url(#m)"/><text x="470" y="348" text-anchor="end" class="lb" style="fill:var(--size)">↓</text>
+<path class="a as" d="M520,400V295" marker-end="url(#m)"/><text x="530" y="348" class="lb" style="fill:var(--size)">↑</text>
+<path class="a aw" d="M590,235H785" marker-end="url(#m)"/><text x="688" y="226" text-anchor="middle" class="lb" style="fill:var(--where)">Wall</text>
+<path class="a as" d="M790,268H595" marker-end="url(#m)"/><text x="692" y="288" text-anchor="middle" class="lb" style="fill:var(--size)">↑ no Mini</text>
+<path class="a aw" d="M590,65C760,65,880,110,880,205" marker-end="url(#m)"/><text x="760" y="88" class="lb" style="fill:var(--where)">Wall</text>
+<text x="935" y="318" text-anchor="end" class="nt">afastar-se: o tablet vai para</text><text x="935" y="334" text-anchor="end" class="nt">guiar na borda (2 m / 4 m);</text><text x="935" y="350" text-anchor="end" class="nt">o Mini fica</text>
+<text x="610" y="430" class="nt">o guia continua a falar;</text><text x="610" y="446" class="nt">Média → painel pequeno</text><text x="610" y="462" class="nt">por cima do Mini</text>
+<text x="30" y="40" class="nt">✕ em qualquer estado = fecha tudo (e para o guia)</text>
+<text x="30" y="58" class="nt" style="fill:var(--size)">verde = tamanho</text><text x="150" y="58" class="nt" style="fill:var(--where)">laranja = onde</text><text x="260" y="58" class="nt" style="fill:var(--in)">azul = entrada</text>
+</svg>
+
+<h1 class="part" id="s">2 · Cada estado · print + componentes em jogo</h1>
+
+<h2>On tap · o painel do lugar no mundo</h2>
+<div class="st"><div class="g" style="--c:1"><figure><a href="wp3/ontap__premium.jpg"><img src="wp3/ontap__premium.jpg" alt=""></a><figcaption>Premium · On tap</figcaption></figure></div>
+<div><ul><li>Sai por: <span class="k i">About</span> → H · <span class="k i">Guide</span> → T · toque fora → fecha (OT-98).</li></ul>
+<div class="inv"><b>Componentes em jogo</b><ul><li>World container · cliente On tap (painel + linha ondulada)</li><li>Botões redondos do On tap (Guide · About · Media · Save)</li><li>Azu (botão do guia, à esquerda)</li><li>Barra de navegação: <b>visível</b></li><li>Guiar na borda: sim (é do contentor, WP-105)</li></ul></div></div></div>
+
+<h2>H · cartão a meio · o centro</h2>
+<div class="st"><div class="g" style="--c:2"><figure><span class="rec">RECOMENDADO</span><a href="wp4/half2__premium.jpg"><img src="wp4/half2__premium.jpg" alt=""></a><figcaption>Premium · ✕ · toggle · ↓ ↑</figcaption></figure><figure><span class="rec">RECOMENDADO</span><a href="wp4/half2__playful.jpg"><img src="wp4/half2__playful.jpg" alt=""></a><figcaption>Playful</figcaption></figure></div>
+<div><ul><li>Sai por: <span class="k s">↑</span> → F · <span class="k s">↓</span> → M · <span class="k w">Wall</span> → T · ✕ → fecha.</li><li>↓ ↑ juntos à direita = um par de tamanho; o toggle no meio = onde.</li><li>Deslizar a pega para baixo = ↓ (vai a M), para cima = ↑.</li><li>A ver: o toggle fica um pouco à esquerda do centro (a coluna da direita é mais larga) → na construção, centrar no ecrã.</li></ul>
+<div class="inv"><b>Componentes em jogo</b><ul><li>Folha do cartão (a meio) + pega</li><li>Cabeçalho: ✕ · toggle Screen | Wall (80 %, suave) · chevrons ↓ ↑ (iconButton «down»/«up»)</li><li>Herói com título; CTA «Start the guide» + cápsula do Azu</li><li>Barra de navegação: <b>escondida</b> · Mini: não · tablet: não</li></ul></div></div></div>
+
+<h2>F · cartão em ecrã inteiro</h2>
+<div class="st"><div class="g" style="--c:1"><figure><span class="rec">RECOMENDADO</span><a href="wp3/full__premium.jpg"><img src="wp3/full__premium.jpg" alt=""></a><figcaption>Premium · ✕ · toggle · ↓</figcaption></figure></div>
+<div><ul><li>Sai por: <span class="k s">↓</span> → H · <span class="k w">Wall</span> → T · ✕ → fecha.</li><li>Sem ↑ (já é o maior): o canto direito fica só com ↓.</li><li>Playful: o mesmo cabeçalho que H sem ↑ (o print Playful do Lab sai tapado pelo aviso «Where to stand»).</li></ul>
+<div class="inv"><b>Componentes em jogo</b><ul><li>Folha do cartão inteira + pega</li><li>Cabeçalho: ✕ · toggle · chevron ↓</li><li>Título passa ao cabeçalho só depois de o herói sair ao rolar (WP3)</li><li>Barra de navegação: <b>escondida</b> · Mini: não · tablet: não</li></ul></div></div></div>
+
+<h2>T · tablet na parede + Mini</h2>
+<div class="st"><div class="g" style="--c:3"><figure><span class="rec">RECOMENDADO</span><a href="wp3/wall__premium.jpg"><img src="wp3/wall__premium.jpg" alt=""></a><figcaption>Premium · sem guia</figcaption></figure><figure><span class="rec">RECOMENDADO</span><a href="wp3/gwall__playful.jpg"><img src="wp3/gwall__playful.jpg" alt=""></a><figcaption>Playful · com o guia</figcaption></figure><figure><span class="rec">RECOMENDADO</span><a href="wp3/gmedia__premium.jpg"><img src="wp3/gmedia__premium.jpg" alt=""></a><figcaption>Com o guia · Média sai do tablet</figcaption></figure></div>
+<div><ul><li>Sai por: <span class="k s">↑ no Mini</span> → H · ✕ → fecha · afastar-se → o tablet guia na borda (2 m / 4 m), o Mini fica.</li><li>Média do guia: sai do tablet e cresce por cima (WP3).</li></ul>
+<div class="inv"><b>Componentes em jogo</b><ul><li>World container · cliente tablet (painel + linha ondulada, ⤢ repor depois de mexer, WP-100)</li><li>Mini: ✕ · nome · ↑ (com o guia: ↺ 10 s · cápsula do Azu com play/pausa · legenda)</li><li>Média do guia: cresce a partir do tablet</li><li>Barra de topo: visível sem guia; escondida com o guia (Lab hoje) · Barra de navegação: <b>escondida</b></li><li>Guiar na borda: <b>sim</b> (o tablet)</li></ul></div></div></div>
+
+<h2>M · só o Mini · câmara livre</h2>
+<div class="st"><div class="g" style="--c:3"><figure><span class="rec">RECOMENDADO</span><a href="wp3/mini__premium.jpg"><img src="wp3/mini__premium.jpg" alt=""></a><figcaption>Premium · sem guia</figcaption></figure><figure><span class="rec">RECOMENDADO</span><a href="wp4/mmedia__premium.jpg"><img src="wp4/mmedia__premium.jpg" alt=""></a><figcaption>Premium · guia mostra Média: painel pequeno por cima do Mini</figcaption></figure><figure><span class="rec">RECOMENDADO</span><a href="wp4/mmedia__playful.jpg"><img src="wp4/mmedia__playful.jpg" alt=""></a><figcaption>Playful · o mesmo</figcaption></figure></div>
+<div><ul><li>Sai por: <span class="k s">↑</span> → H · ✕ → fecha.</li><li>O guia continua a falar (só ouvir). Bloco com Média → painel pequeno (≈ 56 % da largura) <b>por cima do Mini, à direita</b>, 10 px acima; sai quando o bloco acaba (Premium Rise, Playful Pop).</li><li>O painel fica à direita para não tapar o Azu (à esquerda); no Premium tapa um pouco a etiqueta do lugar, aceitável por uns segundos.</li></ul>
+<div class="inv"><b>Componentes em jogo</b><ul><li>Mini (o mesmo do T): ✕ · nome · ↑; com o guia ↺ 10 s · cápsula · legenda</li><li>Painel pequeno de Média (vidro do cartão; Playful com rebordo e rodado)</li><li>Azu à esquerda · barra de topo visível</li><li>Barra de navegação: <b>escondida</b> (o Mini ocupa o lugar) · tablet: <b>não</b> · guiar na borda: não (nada no mundo)</li></ul></div></div></div>
+
+<h1 class="part" id="opt">3 · Opções também analisadas</h1>
+<h3>Opção 1 · On tap › Guide começa em…</h3>
+<div class="g" style="--c:4"><figure><span class="rec">RECOMENDADO</span><a href="wp3/gwall__playful.jpg"><img src="wp3/gwall__playful.jpg" alt=""></a><figcaption>Opção 1A (recomendada) · T: tablet + Mini</figcaption></figure><figure><a href="wp3/minig__premium.jpg"><img src="wp3/minig__premium.jpg" alt=""></a><figcaption>Opção 1B · M: só o Mini</figcaption></figure></div>
+<ul><li>1A: o Azu fala do lugar e o tablet mostra o que ele conta; o «uau» do AR à primeira.</li><li>1B · porquê não: a parede fica vazia enquanto o guia aponta para ela. Quem só quer ouvir esconde o tablet (gesto do contentor) → M (ver 5).</li></ul>
+<h3>Opção 2 · Média do guia em M</h3>
+<div class="g" style="--c:4"><figure><span class="rec">RECOMENDADO</span><a href="wp4/mmedia__premium.jpg"><img src="wp4/mmedia__premium.jpg" alt=""></a><figcaption>Opção 2A (recomendada) · painel pequeno solto, por cima do Mini</figcaption></figure><figure><a href="wp4/mmediab__premium.jpg"><img src="wp4/mmediab__premium.jpg" alt=""></a><figcaption>Opção 2B · cresce do rebordo de cima do Mini</figcaption></figure></div>
+<ul><li>2A: pequeno, a câmara continua quase livre; lê-se como «o guia mostra», não como um ecrã novo.</li><li>2B · porquê não: herda a largura do Mini → tapa metade da parede (contra «câmara livre» de M).</li></ul>
+<h3>Opção 3 · ↑ no Mini (em T) vai para…</h3>
+<ul><li>3A (recomendada) · H: o mesmo ↑ = um passo, igual em M e T; de H ainda se vai a F num toque.</li><li>3B · F · porquê não: salta um tamanho, o ↑ passa a querer dizer coisas diferentes em M e T.</li></ul>
+
+<h2 id="ans">4 · Respostas</h2>
+<table><tr><th>Pergunta</th><th>Resposta</th><th>Porquê</th></tr>
+<tr><td>Em M e T, ↑ é a única forma de mudar?</td><td><b>Sim, + ✕</b> (e tocar no Mini = ↑)</td><td>um botão, um sentido; o Mini fica pequeno</td></tr>
+<tr><td>H tem tudo (toggle + ↑ + ↓)?</td><td><b>Sim, + ✕</b></td><td>é o centro: F, M e T a um toque</td></tr>
+<tr><td>F tem toggle + ↓?</td><td><b>Sim, + ✕</b></td><td>sem ↑ (já é o maior)</td></tr>
+<tr><td>O toggle aparece em T ou M?</td><td><b>Não</b></td><td>«onde» só no cabeçalho do cartão; T → ecrã = ↑</td></tr>
+</table>
+
+<h2 id="dec">5 · Decisões a confirmar</h2>
+<ul class="d">
+<li>Os 5 estados e as setas do mapa → <b>Recomendado: como no mapa</b> (dois sentidos separados, H no centro)</li>
+<li>On tap › Guide → <b>Recomendado: T</b> (o guia explica o tablet)</li>
+<li>Média em M → <b>Recomendado: painel pequeno solto por cima do Mini, à direita</b> (câmara livre)</li>
+<li>↑ no Mini em T → <b>Recomendado: H</b> (um passo, igual a M)</li>
+<li>Deslizar a pega em H para baixo → <b>Recomendado: = ↓ → M</b> (muda o WP3, onde ia para o tablet; o gesto segue o chevron)</li>
+<li>Esconder o tablet (gesto do contentor, WP-98) → <b>Recomendado: passa a M</b> (o Mini fica; o mesmo que «sem tablet»)</li>
+<li>Afastar-se de T → <b>Recomendado: fica T</b>, o tablet vai para guiar na borda (nunca passa sozinho a M)</li>
+<li>✕ em H e F → <b>Recomendado: fica</b> (✕ = fecha tudo, em todos os estados)</li>
+<li>De M para T → <b>Recomendado: ↑ e Wall (2 toques)</b> (o Mini mantém um só botão)</li>
+</ul>
+
+<h1 class="part" id="edc">Editor · código · dados</h1>
+<ul>
+<li><b>Editor:</b> nenhuma linha nova; os chevrons, o toggle e o painel de Média são peças da tab App (iconButton, segmento, cartão de Média). «Média do guia em M» = comportamento do Mini, sem opção.</li>
+<li><b>Código (Lab):</b> <code>src/card/chrome.js</code> (CARD_TOP_ACT: H = ✕ · toggle · ↓ ↑, F = ✕ · toggle · ↓), <code>src/card/mini-player.js</code> (só ↑; painel de Média em M), <code>src/world/card-wall.js</code> (T; esconder → M). Unity: CardTopBar, Mini, WallPanelView.</li>
+<li><b>Dados:</b> sem ficheiros novos; o estado do cartão é do visitante em sessão (não guardado).</li>
+<li><b>Depois de aprovado, atualizar</b> EDITOR_INDEX.md + EditorIndex.json (se mudar alguma linha), PROTOTYPE_STRUCTURE.md, e o plano Unity; nova linha WP-110 com o mapa.</li>
+</ul>
+</main></body></html>
