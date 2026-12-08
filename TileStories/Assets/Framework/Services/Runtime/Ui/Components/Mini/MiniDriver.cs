@@ -44,11 +44,14 @@ namespace TileStories.Services
 
         private void Switch(IMiniFace to)
         {
+            bool appears = Current == null && to != null;
             Current?.Release(Mini);
             Mini.Clear();
             Current = to;
             Mini.style.display = to != null ? UnityEngine.UIElements.DisplayStyle.Flex : UnityEngine.UIElements.DisplayStyle.None;
             to?.Bind(Mini);
+            // - E5: the Mini grows out of the screen's foot where the card went down (the style's panel-enter role; Reduce Motion: a fade)
+            if (appears && Mini.panel != null) UiEffects.Enter(Mini, EffectRoles.EnterPanel, pivot: new UnityEngine.Vector2(0.5f, 1f));
             Changed?.Invoke();
         }
     }

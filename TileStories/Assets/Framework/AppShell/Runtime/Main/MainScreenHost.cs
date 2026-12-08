@@ -174,12 +174,27 @@ namespace TileStories.AppShell
             _options.Asked += _ => { CloseOptions(); Run(GuideActions.Panel, "the guide's options"); };
             layer.Add(_options);
             _options.Tick();
+            // - E5: the options' sheet grows out of the strip at the screen's foot (the style's panel-enter role from its bottom edge:
+            //   Glass grows, Balloons bounces; Reduce Motion: a fade or a cut). A sheet is moved in place, never re-parented (its
+            //   buttons keep their taps)
+            UiEffects.Enter(_options.Surface, EffectRoles.EnterPanel, pivot: FootPivot);
         }
 
+        // The options shrink back into the strip at the foot, then leave
+        private static readonly Vector2 FootPivot = new Vector2(0.5f, 1f);
         public void CloseOptions()
         {
-            _options?.RemoveFromHierarchy();
+            var options = _options;
             _options = null;
+            if (options == null) return;
+            // - a leaving sheet takes no more taps (the strip under it gets them)
+            options.Query<VisualElement>().ForEach(e => e.pickingMode = PickingMode.Ignore);
+            if (options.panel == null) return;
+            UiEffects.Leave(options.Surface, EffectRoles.EnterPanel, pivot: FootPivot, done: () =>
+            {
+                UiEffects.Driver.Forget(options.Surface);
+                options.RemoveFromHierarchy();
+            });
         }
 
         // Stop on the strip or in the options: "Stop the visit?" over the card (the chrome's layer is hidden while the card is up)

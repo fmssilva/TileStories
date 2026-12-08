@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -8,24 +10,36 @@ namespace TileStories.Services
     // The role resolves to a preset (EffectRoleRule: the part's own pick, else the style the element sits under), MotionRule decides its
     // form (Reduce Motion, Calm, Cuts: ThemeController's), the theme the element sits under gives its tokens (UiMotion.TokenReader), and
     // the Driver plays it. A play that interrupts another in the Motion slot starts from where that one stood (no jump), and only the
-    // newer one's done fires. Feedback hands a UI cue to UiCueService (sound + haptic). Nothing calls it yet but the ComponentGallery
-    // (screens move onto it later); UiMotion stays the screens' player until then.
+    // newer one's done fires. The style's picks are the theme's (ThemeStyle.effects, App > 1.2.9) over the Framework's defaults. Press
+    // = the press role's motion + the tap cue through the style's sound and haptic roles (Feedback); UiMotion and every screen play
+    // through here.
     public static class UiEffects
     {
         // The player (tests inject one on their own clock) and the library (the Framework's until a wall's lands)
         public static UiEffectDriver Driver { get; set; } = new UiEffectDriver();
-        public static EffectLibrary Library { get; set; } = EffectLibraryDefaults.Shared;
+        // The library with the theme's per-style picks, built on first use; null = rebuild from the theme (after an App tab edit)
+        public static EffectLibrary Library { get => _library ??= FromTheme(ThemeController.Load(ThemeController.DefaultThemeKey)); set => _library = value; }
+        private static EffectLibrary _library;
+
+        // The Framework's library with `theme`'s per-style effect picks over its defaults
+        public static EffectLibrary FromTheme(ThemeAsset theme) => theme == null
+            ? EffectLibraryDefaults.Shared
+            : EffectLibraryDefaults.WithStyles(EffectLibraryDefaults.Shared,
+                theme.Styles.SelectMany(st => (st.effects ?? new List<ThemeEffectRole>()).Select(e => (st.key, e.role, e.preset))));
 
         private const string StyleClassPrefix = "ts-style-";
+        // How many frames a page just shown may take to get its rectangle before it simply shows
+        private const int LayoutTries = 10;
 
         // Play motion `role` on `el` (pick = the part's own preset; index = its place in a row; pivot = where it scales and turns)
-        public static EffectHandle Play(VisualElement el, string role, string pick = null, int index = 0, Vector2? pivot = null, Action done = null)
+        public static EffectHandle Play(VisualElement el, string role, string pick = null, int index = 0, Vector2? pivot = null, Action done = null,
+            EffectForm? floor = null)
         {
             if (el == null) throw new ArgumentNullException(nameof(el));
             var preset = Resolve(el, role, pick).Motion;
             if (preset.Keyframes.Count == 0)
                 throw new ArgumentException("effects: " + preset.Name + " is played by its own call (OpenFromOrigin, Turn, Parallax), not Play");
-            var form = FormOf(el, preset);
+            var form = Floor(FormOf(el, preset), floor);
             var token = UiMotion.TokenReader(el);
             double duration = DurationOf(preset.DurationToken, form, token);
             double delay = form == MotionForm.Play && preset.StaggerToken != ""
@@ -72,8 +86,17 @@ namespace TileStories.Services
             Vector2? pivot = null, Action done = null) => Play(el, role, pick, index, pivot, done);
 
         // An exit, then the element leaves its parent (done replaces the removal)
-        public static EffectHandle Exit(VisualElement el, string pick = null, Action done = null) =>
-            Play(el, EffectRoles.Exit, pick, done: done ?? (() => { Driver.Forget(el); el.RemoveFromHierarchy(); }));
+        public static EffectHandle Exit(VisualElement el, string pick = null, Action done = null, EffectForm? floor = null, Vector2? pivot = null) =>
+            Play(el, EffectRoles.Exit, pick, pivot: pivot, done: done ?? (() => { Driver.Forget(el); el.RemoveFromHierarchy(); }), floor: floor);
+
+        // A press on `el` (a button, its disc): the style's press motion, then the tap cue through its sound and haptic roles
+        // (sound = false: the motion only, when the owner plays its own cue)
+        public static EffectHandle Press(VisualElement el, bool sound = true)
+        {
+            var h = Play(el, EffectRoles.Press);
+            if (sound) Feedback(el, UiCueRule.Tap);
+            return h;
+        }
 
         // An attention cue on `el` (Shine, Wiggle); Reduce Motion holds it still
         public static EffectHandle Attention(VisualElement el, string pick = null, Action done = null) => Play(el, EffectRoles.Attention, pick, done: done);
@@ -81,6 +104,42 @@ namespace TileStories.Services
         // Open `page` out of `origin` (both laid out; page = the full screen it ends on), clipped by one absolute clip box
         public static EffectHandle OpenFromOrigin(VisualElement page, VisualElement origin, string pick = null, Action done = null) =>
             Zoom(page, origin, true, true, pick, done);
+
+        // Open `page` out of `origin` once the page is laid out (a page just shown or added: its rectangle is known after its first
+        // layout); hidden until then. No origin on a panel: the panel-enter role instead
+        public static void OpenFromOriginWhenLaidOut(VisualElement page, VisualElement origin, string pick = null, Action done = null)
+        {
+            if (page == null) throw new ArgumentNullException(nameof(page));
+            if (origin == null || origin.panel == null)
+            {
+                Play(page, EffectRoles.EnterPanel, done: done);
+                return;
+            }
+            page.visible = false;
+            bool started = false;
+            EventCallback<GeometryChangedEvent> laid = null;
+            bool LaidOut() => page.panel != null && page.worldBound.width > 0 && !float.IsNaN(page.worldBound.width);
+            void Start(bool open)
+            {
+                if (started) return;
+                started = true;
+                page.UnregisterCallback(laid);
+                page.visible = true;
+                if (open && origin.panel != null) OpenFromOrigin(page, origin, pick, done);
+                else done?.Invoke();
+            }
+            // - a page whose rectangle did not change (shown again in place) sends no geometry event: each next frame checks, a few times
+            void Check(int tries)
+            {
+                if (started) return;
+                if (LaidOut()) Start(true);
+                else if (tries < LayoutTries) page.schedule.Execute(() => Check(tries + 1)).ExecuteLater(1);
+                else Start(false);
+            }
+            laid = _ => { if (LaidOut()) Start(true); };
+            page.RegisterCallback(laid);
+            page.schedule.Execute(() => Check(0)).ExecuteLater(1);
+        }
 
         // Close `page` back into `target` (seen = it is on the screen; else the page shrinks a little and fades)
         public static EffectHandle CloseToOrigin(VisualElement page, VisualElement target, bool seen = true, string pick = null, Action done = null) =>
@@ -119,7 +178,19 @@ namespace TileStories.Services
         }
 
         // A UI cue's sound and haptic now (UiCueRule's ids: tap, open, found, collect, wrong, page)
-        public static UiCuePlay Feedback(string cue) => UiCueService.Play(cue);
+        public static UiCuePlay Feedback(string cue) => Feedback(null, cue);
+
+        // The same through the style `el` sits under: tap, open and found play its sound and haptic roles (EffectRoles.CueRoles); the
+        // domain cues (collect, wrong, page) their own
+        public static UiCuePlay Feedback(VisualElement el, string cue)
+        {
+            var (soundRole, hapticRole) = EffectRoles.CueRoles(cue);
+            if (soundRole == null) return UiCueService.Play(cue);
+            string style = el != null ? StyleOf(el) : (ThemeController.StyleShown != "" ? ThemeController.StyleShown : EffectLibraryDefaults.Glass);
+            var sound = EffectRoleRule.Resolve(Library, style, soundRole).Sound;
+            var haptic = EffectRoleRule.Resolve(Library, style, hapticRole).Haptic;
+            return UiCueService.Play(cue, sound.Clip, haptic.Kind);
+        }
 
         // The role's preset for the style `el` sits under
         public static EffectPick Resolve(VisualElement el, string role, string pick = null) =>
@@ -138,11 +209,19 @@ namespace TileStories.Services
         public static MotionForm FormOf(VisualElement el, MotionPreset preset) =>
             EffectRoleRule.FormOf(preset, UiMotion.MotionNow(), ThemeController.ReduceCut ? ReducedTransition.Cut : ReducedTransition.Fade);
 
+        // A look's floor (its gate's form) may only quieten a form: Still holds it, Reduced turns a play into the reduced transition
+        public static MotionForm Floor(MotionForm form, EffectForm? floor)
+        {
+            if (floor == EffectForm.Still) return MotionForm.Still;
+            if (floor == EffectForm.Reduced && form == MotionForm.Play) return ThemeController.ReduceCut ? MotionForm.Cut : MotionForm.Fade;
+            return form;
+        }
+
         // Back to a fresh domain (StaticState.ResetAll)
         public static void ResetStaticState()
         {
             Driver = new UiEffectDriver();
-            Library = EffectLibraryDefaults.Shared;
+            _library = null;
         }
 
         private static EffectHandle Zoom(VisualElement page, VisualElement anchor, bool opening, bool seen, string pick, Action done)
@@ -235,8 +314,9 @@ namespace TileStories.Services
                 b.Root.style.overflow = Overflow.Hidden;
                 if (b._parent != null)
                 {
-                    b._index = b._parent.IndexOf(page);
-                    b._parent.Insert(b._index, b.Root);
+                    // - the hierarchy's own index (a parent with a content container, a sheet's surface, holds the page outside it)
+                    b._index = b._parent.hierarchy.IndexOf(page);
+                    b._parent.hierarchy.Insert(b._index, b.Root);
                 }
                 b._width = page.style.width;
                 b._height = page.style.height;
@@ -262,7 +342,7 @@ namespace TileStories.Services
             {
                 _page.style.width = _width;
                 _page.style.height = _height;
-                if (_parent != null) _parent.Insert(Math.Min(_index, _parent.childCount), _page);
+                if (_parent != null) _parent.hierarchy.Insert(Math.Min(_index, _parent.hierarchy.childCount), _page);
                 Root.RemoveFromHierarchy();
                 _driver.Forget(Root);
             }

@@ -567,6 +567,17 @@ namespace TileStories.Tests
         {
             float end = Time.realtimeSinceStartup + seconds;
             while (Time.realtimeSinceStartup < end) yield return null;
+            yield return EffectsDone();
+        }
+
+        // Until the effects kit plays nothing (a page zooming out of its preview, a sheet back into its strip), at most `cap` s more
+        public static IEnumerator EffectsDone(float cap = 1f)
+        {
+            // - a page shown this frame starts its open once it is laid out (UiEffects.OpenFromOriginWhenLaidOut)
+            yield return null;
+            yield return null;
+            float end = Time.realtimeSinceStartup + cap;
+            while (UiEffects.Driver.Playing > 0 && Time.realtimeSinceStartup < end) yield return null;
         }
 
         // WCAG contrast of a text colour (alpha blended over its background) against that background

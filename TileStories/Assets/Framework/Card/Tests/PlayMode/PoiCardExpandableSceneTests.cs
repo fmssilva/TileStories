@@ -147,6 +147,8 @@ namespace TileStories.Tests
             var row = Stack.CompactRowOf(key);
             Assert.IsTrue(row.IsExpanded, "precondition: " + key + "'s row is open (its button shows only then)");
             yield return TapInStack(row.FullView);
+            // - the page zooms out of the row (U-FX3): taps wait for its end
+            yield return CardTestInput.EffectsDone();
             Assert.IsTrue(Sheet.FullView.IsOpen, "a real tap on the button opened the full view");
             Assert.AreEqual(key, Sheet.FullView.BlockKey);
         }
@@ -157,7 +159,7 @@ namespace TileStories.Tests
         {
             Assert.AreEqual(DisplayStyle.None, Stack.CompactRowOf(key).FullView.resolvedStyle.display, "precondition: the row offers no button of its own");
             Sheet.OpenFullView(key);
-            yield return null;
+            yield return CardTestInput.EffectsDone();
             Assert.IsTrue(Sheet.FullView.IsOpen, "the host opened the full view");
             Assert.AreEqual(key, Sheet.FullView.BlockKey);
         }

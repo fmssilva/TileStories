@@ -31,6 +31,29 @@ namespace TileStories.Services
             TapSound, OpenSound, SuccessSound, PressHaptic, SuccessHaptic,
         };
 
+        // Each role as people say it (App > 1.2.9's lines)
+        public static string NameOf(string role)
+        {
+            switch (role)
+            {
+                case EnterContent: return "Content enters";
+                case EnterPanel: return "A panel enters";
+                case EnterList: return "A list enters";
+                case Exit: return "Something leaves";
+                case Press: return "A press";
+                case Attention: return "Attention";
+                case Page: return "A page opens";
+                case CarouselTurn: return "A carousel turns";
+                case Parallax: return "Parallax";
+                case TapSound: return "Tap sound";
+                case OpenSound: return "Open sound";
+                case SuccessSound: return "Success sound";
+                case PressHaptic: return "Press haptic";
+                case SuccessHaptic: return "Success haptic";
+                default: Check(role); return role;
+            }
+        }
+
         // The motion roles, in order (the gallery's rows)
         public static readonly IReadOnlyList<string> Motion = new[] { EnterContent, EnterPanel, EnterList, Exit, Press, Attention, Page, CarouselTurn, Parallax };
 
@@ -63,6 +86,19 @@ namespace TileStories.Services
                 case CarouselTurn: return MotionFamily.Carousel;
                 case Parallax: return MotionFamily.Parallax;
                 default: throw new ArgumentException("effects: \"" + role + "\" is no motion role (EffectRoles.Motion)");
+            }
+        }
+
+        // The sound and haptic roles a UI cue plays through (null: the cue's own, App > 1.5): a tap is the press's; an open plays the
+        // open sound with the press's haptic; a find is a success
+        public static (string Sound, string Haptic) CueRoles(string cue)
+        {
+            switch (cue)
+            {
+                case UiCueRule.Tap: return (TapSound, PressHaptic);
+                case UiCueRule.Open: return (OpenSound, PressHaptic);
+                case UiCueRule.Found: return (SuccessSound, SuccessHaptic);
+                default: return (null, null);
             }
         }
 

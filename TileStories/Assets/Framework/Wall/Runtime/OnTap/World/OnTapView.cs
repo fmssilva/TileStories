@@ -43,8 +43,8 @@ namespace TileStories.Wall
         public const float BodyW = 224f, BodyH = 212f;
         public static readonly Vector2 Centre = new(145f, 168f);
         public const float PictureD = 82f, BodyCapDeg = 8f, ScrollLeft = 190f, ScrollOverMedia = 36f, ScrollW = 120f;
-        // OT-114: the scroll unrolls down from Media (its height from a sliver to whole, about its top)
-        public const float UnrollS = 0.28f;
+        // OT-114: the scroll unrolls down from Media (its height from a sliver to whole, about its top), on the theme's pop duration
+        public const string UnrollDuration = "--ts-duration-pop";
         private static TapBunchDecl B => OnTapDecl.Bunch;
         private static float TieGap => (float)B.KnotPt;
         private static float TieCapDeg => (float)B.TurnDeg;
@@ -188,7 +188,7 @@ namespace TileStories.Wall
                 Kinds.schedule.Execute(() =>
                 {
                     Kinds.style.transitionProperty = new List<StylePropertyName> { new("scale") };
-                    Kinds.style.transitionDuration = new List<TimeValue> { new(UnrollS) };
+                    Kinds.style.transitionDuration = new List<TimeValue> { new((float)EnterExitPresetRule.Seconds(UiMotion.TokenReader(Kinds)(UnrollDuration))) };
                     Kinds.style.scale = new Scale(Vector3.one);
                 }).ExecuteLater(16);
             }

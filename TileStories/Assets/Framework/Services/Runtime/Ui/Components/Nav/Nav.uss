@@ -45,7 +45,7 @@
 .ts-subrow__slide { flex-shrink: 1; }
 .ts-subrow--layout-scroll .ts-subrow__slide { overflow: visible; }
 /* OT-47: a row longer than its line slides; the mist at its far edge until the last kind shows (SubRowView.Measure) */
-.ts-subrow__mist { display: none; position: absolute; top: 0; right: 0; bottom: 0; width: var(--ts-space-6); opacity: 1; transition-property: opacity; transition-duration: 0.2s; }
+.ts-subrow__mist { display: none; position: absolute; top: 0; right: 0; bottom: 0; width: var(--ts-space-6); opacity: 1; transition-property: opacity; transition-duration: var(--ts-duration-fade); }
 .ts-subrow--over > .ts-subrow__row > .ts-subrow__mist { display: flex; }
 .ts-subrow--over.ts-subrow--end > .ts-subrow__row > .ts-subrow__mist { opacity: 0; }
 .ts-subrow--over .ts-subrow__subs { padding-right: var(--ts-space-6); }

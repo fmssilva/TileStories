@@ -48,6 +48,8 @@ namespace TileStories.Tests
             Assert.Greater(e.worldBound.height, 0f, e.name + ": on the screen");
             yield return CardTestInput.Tap(e.panel, e.worldBound.center);
             yield return Frames(4);
+            // - a sheet opening out of its button (U-FX3) plays to its end before the next tap
+            yield return CardTestInput.EffectsDone();
         }
 
         private static IEnumerator Print(string name)

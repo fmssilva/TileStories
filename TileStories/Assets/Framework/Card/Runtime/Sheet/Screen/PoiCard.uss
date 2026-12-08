@@ -152,8 +152,8 @@
     background-color: var(--ts-locate-chip);
     border-width: 2px;
     transition-property: opacity, translate;
-    transition-duration: 0.3s;
-    transition-timing-function: ease-out;
+    transition-duration: var(--ts-duration-page-close);
+    transition-timing-function: var(--ts-ease);
 }
 
 .poi-card__fab-chip--folded {
@@ -397,7 +397,7 @@
 .card-pager--settling .card-pager__peek {
     transition-property: translate, left;
     transition-duration: var(--ts-duration);
-    transition-timing-function: ease-in-out;
+    transition-timing-function: var(--ts-ease-in-out);
 }
 
 .poi-card__stack {
@@ -579,7 +579,7 @@
     background-color: var(--ts-surface);
     transition-property: opacity;
     transition-duration: var(--ts-duration);
-    transition-timing-function: ease-in-out;
+    transition-timing-function: var(--ts-ease-in-out);
 }
 
 /* laid over the sheet before it: it starts above that sheet's foot, and its shadow falls up over it */

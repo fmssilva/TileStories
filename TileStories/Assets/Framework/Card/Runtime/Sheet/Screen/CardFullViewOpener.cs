@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using TileStories.Services;
 
 namespace TileStories.Card
 {
@@ -99,6 +100,8 @@ namespace TileStories.Card
             OpenPages(page => CompactRowRule.Of(pages[page], _registry, at, words).Words, pages.Count, start,
                 _sheet.FullView.PagesFor(pages, context), page => pages[page].Definition?.IconKey);
             ShowCrumbSection(FullViewSiblingRule.SectionOf(_sheet.Nav.Model, blockKey));
+            // - E5: the page zooms out of the block's preview on the card (the style's page role; Reduce Motion: a fade or a cut)
+            if (_sheet.Takeover.IsOpen) UiEffects.OpenFromOriginWhenLaidOut(_sheet.Takeover.Root, stack.SlotOfBlock(blockKey));
         }
 
         // The breadcrumb's middle segment: section `index` of the card's map, in the card's words, with its family icon

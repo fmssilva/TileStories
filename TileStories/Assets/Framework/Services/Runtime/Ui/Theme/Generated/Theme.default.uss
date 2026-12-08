@@ -201,7 +201,7 @@
     --ts-duration: 0.22s;
     --ts-duration-fast: 0.12s;
     --ts-duration-slow: 0.36s;
-    --ts-duration-page-open: 0.42s;
+    --ts-duration-page-open: 0.3s;
     --ts-duration-page-close: 0.3s;
     --ts-duration-slower: 0.5s;
     --ts-duration-fade: 0.2s;
@@ -725,7 +725,7 @@
     --ts-duration: 0.22s;
     --ts-duration-fast: 0.12s;
     --ts-duration-slow: 0.36s;
-    --ts-duration-page-open: 0.42s;
+    --ts-duration-page-open: 0.3s;
     --ts-duration-page-close: 0.3s;
     --ts-duration-slower: 0.5s;
     --ts-duration-fade: 0.2s;

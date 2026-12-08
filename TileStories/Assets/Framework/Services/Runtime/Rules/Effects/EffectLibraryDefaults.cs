@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 
 namespace TileStories.Services
 {
@@ -19,6 +20,23 @@ namespace TileStories.Services
 
         // A fresh copy of the Framework's library
         public static EffectLibrary Build() => new EffectLibrary(Motion(), Sound(), Haptic(), Defaults());
+
+        // `library` with each style's own picks laid over its defaults (the theme's App > 1.2.9 cells: style, role, preset); an empty
+        // pick keeps the default, a new style starts from Glass's
+        public static EffectLibrary WithStyles(EffectLibrary library, IEnumerable<(string Style, string Role, string Preset)> picks)
+        {
+            var styles = new Dictionary<string, Dictionary<string, string>>();
+            foreach (var kv in library.Defaults) styles[kv.Key] = new Dictionary<string, string>(kv.Value.ToDictionary(r => r.Key, r => r.Value));
+            foreach (var (style, role, preset) in picks ?? Enumerable.Empty<(string, string, string)>())
+            {
+                if (string.IsNullOrEmpty(style) || string.IsNullOrEmpty(role) || string.IsNullOrEmpty(preset)) continue;
+                if (!styles.TryGetValue(style, out var roles))
+                    styles[style] = roles = new Dictionary<string, string>(styles.TryGetValue(Glass, out var g) ? g : new Dictionary<string, string>());
+                roles[role] = preset;
+            }
+            var defaults = styles.ToDictionary(kv => kv.Key, kv => (IReadOnlyDictionary<string, string>)kv.Value);
+            return new EffectLibrary(library.Motion, library.Sound, library.Haptic, defaults);
+        }
 
         // The provisional presets' curves (EffectCurveRule): Material 3's standard and emphasized pair, Balloons' gentle spring
         private const string Standard = "standard";
@@ -66,8 +84,8 @@ namespace TileStories.Services
                     Ks(K(0, 0, scaleX: 0.6), K(0.25, 1, scaleX: 0.7), K(1)), "--ts-duration-reveal", Springy, atAnchor: true, provisional: true),
                 new MotionPreset("shrink_away", "Shrink away", MotionFamily.Exit, entrance, Ks(K(0), K(1, 0, scaleX: 0.9)), "--ts-duration-exit",
                     LeavingEase, provisional: true),
-                // the press's shade (Dim) and the lip's border stay the button's USS: the driver moves only
-                new MotionPreset("dim_shrink", "Dim and shrink", MotionFamily.Press, "feedback", Ks(K(0), K(0.3, scaleX: 0.97), K(1)),
+                // Dim and shrink (AT-C1): 0.95 and 8 % dimmer at the press's deepest; the lip's border stays the button's USS
+                new MotionPreset("dim_shrink", "Dim and shrink", MotionFamily.Press, "feedback", Ks(K(0), K(0.3, 0.92, scaleX: 0.95), K(1)),
                     "--ts-duration-release", EnteringEase, provisional: true),
                 new MotionPreset("lip_down", "Lip down", MotionFamily.Press, "feedback", Ks(K(0), K(0.3, y: 1), K(1)), "--ts-duration-release",
                     Standard, distanceToken: "--ts-lip-m", provisional: true),
@@ -79,9 +97,9 @@ namespace TileStories.Services
                 new MotionPreset("wiggle", "Wiggle", MotionFamily.Attention, "cue",
                     Ks(K(0), K(0.2, rotateDeg: 3), K(0.4, rotateDeg: -3), K(0.6, rotateDeg: 3), K(0.8, rotateDeg: -3), K(1)), "--ts-duration-slower",
                     "--ts-ease-in-out", provisional: true),
-                // Page: OriginZoomRule plays them (open on the slower duration, close on the slow one); Factor = the overshoot
-                new MotionPreset("zoom_preview", "Zoom from its preview", MotionFamily.Page, "transition", null, "--ts-duration-slower", "--ts-ease"),
-                new MotionPreset("pop_page", "Pop page", MotionFamily.Page, "transition", null, "--ts-duration-slower", "--ts-ease", factor: 0.03,
+                // Page: OriginZoomRule plays them (open on the page-open duration, close on the page-close one); Factor = the overshoot
+                new MotionPreset("zoom_preview", "Zoom from its preview", MotionFamily.Page, "transition", null, "--ts-duration-page-open", "--ts-ease"),
+                new MotionPreset("pop_page", "Pop page", MotionFamily.Page, "transition", null, "--ts-duration-page-open", "--ts-ease", factor: 0.03,
                     provisional: true),
                 // Carousel: CarouselTurnRule plays them
                 // a turn moves one slide out and one in at once: Material's standard curve, not the entering one

@@ -63,7 +63,8 @@
 .ts-btn--full.ts-btn--s { min-height: var(--ts-button-height-s); }
 .ts-btn--full.ts-btn--l { min-height: var(--ts-button-height-l); }
 
-.ts-btn:active, .ts-btn.ts--pressed { scale: 0.97 0.97; }
+/* the press itself is the style's press role (UiEffects.Press: Glass dim and shrink, Balloons lip down); .ts--pressed = its held pose, for the kit's state rows */
+.ts-btn.ts--pressed { scale: 0.95 0.95; opacity: 0.92; }
 .ts-btn:disabled { opacity: var(--ts-alpha-faint); scale: 1 1; }
 
 /* over a picture: the hero's dark glass and light words; the one loud action white-filled (the accent fails on a photo's worst pixel) */
@@ -138,15 +139,11 @@
 /* CTA + Selected (UAR1 #10a, like the Lab): the thick ink ring around the drawn frame, on top of the gold light */
 .ts-style-balloons .ts-btn--cta.ts-btn--strong > .ts-frame { --hand-ring: var(--ts-outline); }
 .ts-style-balloons .ts-btn:active > .ts-frame, .ts-style-balloons .ts-btn.ts--pressed > .ts-frame { --hand-lip: "0"; --hand-lip-x: "0"; }
-.ts-style-balloons .ts-btn:active, .ts-style-balloons .ts-btn.ts--pressed {
-    scale: 1 1;
-    translate: var(--ts-outline-width) var(--ts-outline-width);
-    transition-duration: var(--ts-duration-press), var(--ts-duration-press), var(--ts-duration), var(--ts-duration);
-}
-.ts-style-balloons .ts-btn--outline:active, .ts-style-balloons .ts-btn--outline.ts--pressed { translate: 0 0; }
+.ts-style-balloons .ts-btn.ts--pressed { scale: 1 1; opacity: 1; translate: var(--ts-outline-width) var(--ts-outline-width); }
+.ts-style-balloons .ts-btn--outline.ts--pressed { translate: 0 0; }
 
 .ts-motion-reduced .ts-btn { transition-property: background-color, color; transition-duration: var(--ts-duration-fade), var(--ts-duration-fade); transition-timing-function: linear, linear; }
-.ts-motion-reduced .ts-btn:active, .ts-motion-reduced .ts-btn.ts--pressed { scale: 1 1; translate: 0 0; }
+.ts-motion-reduced .ts-btn.ts--pressed { scale: 1 1; translate: 0 0; }
 
 /* ----- Icon button: a disc in a 48 pt target ----- */
 .ts-ibtn {
@@ -185,7 +182,7 @@
 .ts-ibtn--main > .ts-ibtn__disc > .ts-icon { color: var(--ts-on-accent); }
 .ts-ibtn--over-media > .ts-ibtn__disc { background-color: var(--ts-chrome-glass-hero); border-color: var(--ts-chrome-line-hero); }
 .ts-ibtn--over-media > .ts-ibtn__disc > .ts-icon { color: var(--ts-on-scrim); }
-.ts-ibtn:active > .ts-ibtn__disc, .ts-ibtn.ts--pressed > .ts-ibtn__disc { scale: 0.94 0.94; }
+.ts-ibtn.ts--pressed > .ts-ibtn__disc { scale: 0.95 0.95; opacity: 0.92; }
 .ts-ibtn:disabled { opacity: var(--ts-alpha-faint); }
 /* the status dot (TsStatusDot) on the disc's top trailing corner, its ring the glass's colour; the open state: lifted, the accent's ring */
 .ts-ibtn__dot {
@@ -250,5 +247,5 @@
 .ts-style-balloons.ts-buttons-soft .ts-ibtn--role-media > .ts-ibtn__disc > .ts-frame, .ts-style-balloons.ts-buttons-bold .ts-ibtn--role-media > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-role-media); --hand-lip-col: var(--ts-role-media-lip); }
 .ts-style-balloons.ts-buttons-soft .ts-ibtn--role-play > .ts-ibtn__disc > .ts-frame, .ts-style-balloons.ts-buttons-bold .ts-ibtn--role-play > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-role-play); --hand-lip-col: var(--ts-role-play-lip); }
 .ts-style-balloons .ts-ibtn:active > .ts-ibtn__disc > .ts-frame, .ts-style-balloons .ts-ibtn.ts--pressed > .ts-ibtn__disc > .ts-frame { --hand-lip: "0"; --hand-lip-x: "0"; }
-.ts-style-balloons .ts-ibtn:active > .ts-ibtn__disc, .ts-style-balloons .ts-ibtn.ts--pressed > .ts-ibtn__disc { scale: 1 1; translate: var(--ts-outline-width) var(--ts-outline-width); }
-.ts-motion-reduced .ts-ibtn:active > .ts-ibtn__disc, .ts-motion-reduced .ts-ibtn.ts--pressed > .ts-ibtn__disc { scale: 1 1; translate: 0 0; }
+.ts-style-balloons .ts-ibtn.ts--pressed > .ts-ibtn__disc { scale: 1 1; opacity: 1; translate: var(--ts-outline-width) var(--ts-outline-width); }
+.ts-motion-reduced .ts-ibtn.ts--pressed > .ts-ibtn__disc { scale: 1 1; translate: 0 0; }

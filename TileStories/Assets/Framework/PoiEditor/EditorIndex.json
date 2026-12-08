@@ -2638,8 +2638,8 @@
        "sub": "the style's default per role from the library: 9 motions, 3 sounds, 2 haptics",
        "help": "What every component, panel and template of the style plays unless it names its own effect (V7e).",
        "block": "M2.1",
-       "shown": "planned",
-       "unity": "ThemeAsset.styles and ThemeAsset.surfaces (PROPOSED, V7 block 13)",
+       "shown": "built",
+       "unity": "ThemeAsset.styles[i].effects (EffectRoleRows); played by UiEffects",
        "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
        "lab": {
         "node": "1.2.9"
@@ -2665,11 +2665,10 @@
          "data": "D.theme.styles[].effects",
          "part": "ap:fxdef",
          "block": "M2.1",
-         "mark": "new (round V7e)",
+         "mark": "live (round U-FX3)",
          "registry": "1.2.5 Effects (the role's channel and family)",
-         "default": "Glass: rise, grow, rise, exit_fade, dim_shrink, shine, zoom_preview, swipe, parallax, tick, open, found, selection, success; Balloons: bounce_in, bounce_anchor, side, shrink_away, lip_down, wiggle, pop_page, card_deck, parallax_soft, pop, boop, reward, light, reward",
-         "help": "One line per role (Content enters, A panel enters, A list enters, Something leaves, A press, Attention, A page opens, A carousel turns, Parallax, Tap sound, Open sound, Success sound, Press haptic, Success haptic): the style's preset from the library.",
-         "unity": "ThemeAsset.styles[i].effects (EffectRoleRule)"
+         "help": "One line per role (Content enters, A panel enters, A list enters, Something leaves, A press, Attention, A page opens, A carousel turns, Parallax, Tap sound, Open sound, Success sound, Press haptic, Success haptic): the style's preset from the library, one cell per style (the scope bar's Theme picks the style it wears). Each line offers only its own shelf (an entrance the entrances, a sound the sounds); a dot marks a pick of the style's own. Every button, panel, page and screen plays its role, so one pick restyles them all at once. Defaults: Glass calm (Rise, Dim and shrink, Tick), Balloons bouncy (Bounce in, Lip down, Pop).",
+         "unity": "ThemeAsset.styles[i].effects (EffectRoleRows, EffectRoleRule)"
         }
        ]
       },

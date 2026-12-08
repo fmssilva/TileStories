@@ -33,8 +33,10 @@ namespace TileStories.Services
             Words = words;
             Kind = kind;
             Size = size;
-            // - the kit's press: every button answers with the Tap cue (seen, heard, felt)
-            clicked += () => UiCueService.Play(UiCueRule.Tap);
+            // - the kit's press: the style's press role on the finger's touch (seen), the Tap cue through its sound and haptic roles on
+            //   the click (heard, felt)
+            RegisterCallback<PointerDownEvent>(_ => { if (enabledInHierarchy) UiEffects.Play(this, EffectRoles.Press); }, TrickleDown.TrickleDown);
+            clicked += () => UiEffects.Feedback(this, UiCueRule.Tap);
             // - a role's strong face is computed from the look it sits under
             ButtonStates.Hook(this, ShowState);
         }

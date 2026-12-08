@@ -85,5 +85,5 @@
 .ts-style-balloons .ts-ibtn--in-field:focus > .ts-ibtn__disc > .ts-frame, .ts-style-balloons .ts-ibtn--in-field.ts--focus > .ts-ibtn__disc > .ts-frame { --hand-ring: var(--ts-accent-ring); }
 .ts-ibtn--in-field.ts-ibtn--selected > .ts-ibtn__disc { border-color: var(--ts-accent-ring); }
 .ts-style-balloons .ts-ibtn--in-field.ts-ibtn--selected > .ts-ibtn__disc { border-color: var(--ts-clear); }
-.ts-style-balloons .ts-ibtn--in-field:active > .ts-ibtn__disc, .ts-style-balloons .ts-ibtn--in-field.ts--pressed > .ts-ibtn__disc { translate: 0 0; }
+.ts-style-balloons .ts-ibtn--in-field.ts--pressed > .ts-ibtn__disc { translate: 0 0; }
 .ts-style-balloons .ts-ibtn--in-field > .ts-ibtn__disc > .ts-icon { color: var(--ts-ink); }

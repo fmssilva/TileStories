@@ -4,9 +4,9 @@ namespace TileStories.Services
 {
     // Open from its origin, close back into it: the page's pose over time.
     // Open: the page zooms out of the origin's rectangle to the whole screen -- its top left on the origin's, one scale from the
-    // origin's width to the screen's, clipped to the origin's height and corners, fading in over its first quarter -- on the slower
-    // duration and out-cubic; an origin narrower than MinOriginPx opens by a fade. Close: the page shrinks into the target rectangle,
-    // fading out over its last 40 %, on the slow duration and in-out-cubic; a target off the screen (or too narrow): the page shrinks a
+    // origin's width to the screen's, clipped to the origin's height and corners, fading in over its first quarter -- on the page-open
+    // duration (AT-C1: ~0.3 s) and out-cubic; an origin narrower than MinOriginPx opens by a fade. Close: the page shrinks into the target rectangle,
+    // fading out over its last 40 %, on the page-close duration and in-out-cubic; a target off the screen (or too narrow): the page shrinks a
     // little about (50 %, 40 %) and fades. Reduce Motion (MotionRule's "transition"): Fade = a crossfade on the fade duration
     // (out-cubic); Cut = at once. Pop page's overshoot swells past the screen at 70 % and settles. The pose is in the page's own space:
     // a translate from its full place, a scale about its top left, the clip box's bottom inset and corner radius (local px), opacity.
@@ -14,8 +14,8 @@ namespace TileStories.Services
     {
         // An origin or target narrower than this opens or closes by the fallback (the Lab's 40 px)
         public const double MinOriginPx = 40;
-        public const string OpenDuration = "--ts-duration-slower";
-        public const string CloseDuration = "--ts-duration-slow";
+        public const string OpenDuration = "--ts-duration-page-open";
+        public const string CloseDuration = "--ts-duration-page-close";
         public const string FadeDuration = "--ts-duration-fade";
         public const string OpenEase = "out-cubic";
         public const string CloseEase = "in-out-cubic";

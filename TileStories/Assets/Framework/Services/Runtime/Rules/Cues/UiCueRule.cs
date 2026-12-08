@@ -97,6 +97,17 @@ namespace TileStories.Services
                 kind == HapticKind.None ? 0f : LevelOf(settings.haptics_strength));
         }
 
+        // The same, the sound and haptic from the style's effect roles (UiEffects.Feedback): roleSound = the role's clip ("" or null:
+        // the cue's own), roleHaptic = the role's kind (null: the cue's own); the cue's switches, volume and strength still decide
+        public static UiCuePlay Decide(UiCueSettings settings, string id, bool visitorSounds, bool visitorVibration, string roleSound,
+            HapticKind? roleHaptic)
+        {
+            var play = Decide(settings, id, visitorSounds, visitorVibration);
+            string sound = play.Sound != "" && !string.IsNullOrEmpty(roleSound) ? roleSound : play.Sound;
+            var haptic = play.Haptic != HapticKind.None && roleHaptic.HasValue ? roleHaptic.Value : play.Haptic;
+            return new UiCuePlay(play.Cue, sound, play.Volume, haptic, haptic == HapticKind.None ? 0f : play.Level);
+        }
+
         private static float Clamp01(float v) => v < 0f ? 0f : v > 1f ? 1f : v;
     }
 

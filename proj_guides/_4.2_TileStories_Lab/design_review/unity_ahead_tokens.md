@@ -18,6 +18,7 @@ Tokens a Unity round decided before the Lab. Source: `ThemeParityTests.UnityAhea
 | `--ts-glass-opacity` | ST-85 Premium light bars 62 % (linear) | Premium light `0.62` (Lab `0.82`), dark `0.92` |
 | `--ts-glass-over` | derived from `--ts-glass-opacity` (GlassRule.Css) | Premium light `rgba(251,250,247,.808)` (Lab `.916`); sun-bright `.984` |
 | `--ts-glass-read` | same derivation as `--ts-glass-over` | Premium light `rgba(251,250,247,.808)` (Lab `.916`) |
+| `--ts-duration-page-open` | AT-C1 page opens in ~0.3 s (U-FX3) | base `0.3s` (Lab `0.42s`); Reduced/Calm overlays unchanged |
 
 - Lab readers to add with the tokens: `.ts-sheet--stacked { background: var(--ts-glass-stack) }` on the guide options sheet and the stop sheet; the bars, panels and sheets read `--ts-glass-bar/-panel/-sheet` instead of the raw glass.
 - App tab rows (Unity, 1.2.1 Tokens): Glass opacity, Panel glass, Sheet glass, Stacked sheet glass; one design cell per Theme x Mode. The Lab's Editor index gets the same three new rows.

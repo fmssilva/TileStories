@@ -50,12 +50,15 @@ namespace TileStories.Services
         }
 
         // Play one cue now (UiCueRule's ids: tap, open, found, collect, wrong, page); returns what played
-        public static UiCuePlay Play(string id)
+        public static UiCuePlay Play(string id) => Play(id, null, null);
+
+        // Play one cue now through the style's roles (UiEffects.Feedback): the role's clip and haptic kind in place of the cue's own
+        public static UiCuePlay Play(string id, string roleSound, HapticKind? roleHaptic)
         {
             float now = Time.realtimeSinceStartup;
             if (Last.Cue == id && now - _lastAt < SameMomentS) return default;
             _lastAt = now;
-            var play = UiCueRule.Decide(Settings, id, SoundsOn, VibrationOn);
+            var play = UiCueRule.Decide(Settings, id, SoundsOn, VibrationOn, roleSound, roleHaptic);
             Last = play;
             if (play.Sound != "" && Application.isPlaying)
             {
