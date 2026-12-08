@@ -133,7 +133,7 @@ Atualizado: 08 dez.
 ### 10.3 Domínios ativos (o developer, 08 dez: um domínio de cada vez, bem feito uma vez)
 - **Barra de navegação** ✅ no Unity (commit df60639; NB-18/19/20; prints `design_review/nb2/final_*.jpg`; página NB2 `FppodhQhxwtaCrBuC9i9mL` aprovada). Pendentes: `domains/navbar/_todo.md`. Fecho quando ele disser.
 - **Contentor no mundo:** ✅ Lab + Unity (plano `domains/world-container/_world-container.md`, D1-D8 confirmadas 07 dez; Lab ed215b6, 0e248e0, 3b34d9b; Unity 8127c43, d22c89c, 2cc4bec). Abertos: TsSpinner roda escondido; 2 escritores da barra de pesquisa → OK dele; consts do EdgeIndicatorView ainda não leem os tokens `--ts-edge-*`; foto da parede 1280 px suave.
-- **On tap:** Unity ~90 % telemóvel vertical (c02cc89..263373f, tokens 8a0a80a; vista, fluxos, toque real, linhas 2.7); Lab ~50 % (b6799de). 🔔 Playful + Média: rolo ao lado não cabe com a coluna de zoom → A/B/C (rec. A: o rolo toma o lugar dos botões). Abertos: ícone da categoria pouco visível no Playful escuro (ícones monocromáticos); Lab OT-61 balão principal, OT-75 Premium cresce, OT-76 rolo (depois da A/B/C); partes do Compose guardadas mas não desenhadas no Unity; linha «Line route» a retirar do índice; toque real no tablet na sessão do dispositivo; carry-overs `scratchpad/uot_next.md`.
+- **On tap:** Unity telemóvel vertical feito até U-OT10b (7d8f9f6: OT7 + comentários; zoom pílula, ⤢ repor, luz de agarrado, Sub-row, balão A, fitas S, cacho não encolhe, guiar por cliente, volume Premium, ✦ mais baixo e dourado); CORE verde. Lab ~50 % (o Lab não precisa dos gestos). Páginas: OT7, U-OT9 `RAUUR6sc1eYQkghSkT4Fzy`, U-OT10 `WQfLLgz7vQk3kusExfx8GA`, guiar na borda `5VxqFQrZ5A4zDzbipn36aG`. 🔔 sombra do pé da pesquisa (Premium claro). Abertos: toque real no tablet; campos de guiar no Editor não vistos.
 - **Cartão no mundo (tablet + Mini + guia, ecrã ↔ parede):** WP1 (690b610, página `9TRXHQxMCE95R8UyXSFMz4`, plano Unity T1-T6) → OK dele.
 - **Densidade do vidro Premium escuro no Unity** (sem desfoque deixa ver o fundo; opacidade = Lab 0,92) → decidir com prints.
 
@@ -143,6 +143,7 @@ Atualizado: 08 dez.
 | On tap OT7 · `MdCNDG4xjr55UJyG7AL5SM` | 👀 aberta (maquete dos comentários OT6: zoom Z1, rolo ao lado, chevron, balão A) — substitui OT5/OT6 |
 | Cartão no mundo WP2 · `4SQbiNUcA2TqwsEkUG1J17` | 👀 aberta (Lab atual; substitui WP1) |
 | Ecrã RA no Unity UAR1 · `VBvUpzYLnvY4nNTVveHxPF` | 👀 aberta (4 estilos, 11 diferenças) |
+| Fluxos do cartão WP3 · `9vP3dKecb9e22gHhAn5k8H` | 👀 aberta (variantes + percursos; depois Unity T1-T6) |
 | Confirmação A+B · 2.ª passagem · `7fHzb7NnCXqneMrzU3or6h` | 👀 aberta (sem On tap nem pesquisa aberta) |
 | V7g Explorar, Procurar, Tu, Definições (maqueta) · `24GhPbq3q54KATBmV8Z9vb` | 👀 aberta (4 perguntas: porta no Explorar = componente da 6.1; esconder engrenagem e RA ao procurar; o mapa como linha da folha; nós 6.5 e 1.10 movidos) |
 | Tab App · estado · `763CC1zXytJc8HJT1Kowec` | informativa |
