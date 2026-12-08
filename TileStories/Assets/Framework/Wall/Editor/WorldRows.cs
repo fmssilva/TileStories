@@ -15,8 +15,8 @@ namespace TileStories.Editor
     //     Guiding to the place (2 m / 4 m); read only: who gives way (the ladder), readable, who uses it (each client, what its own cell
     //     changes, a link to its node; the unbuilt ones planned).
     //   - WallOverride, Marker Config > 2.5 (world.json, WorldDocument): the same fields, empty = the App tab's; only what this wall changes.
-    //   - Client: each client's cell in its own node (2.7 On tap, 4.9 the card on the wall and its line); the clients not built in Unity
-    //     yet (2.3 labels, 2.4 markers, 3.1.4 Time's patches, 7.1 Azu) show what they inherit, read only, until their block gives them a cell.
+    //   - Client: each client's cell in its own node (2.7 On tap, 4.9 the card on the wall and its line; a panel's Guiding too, WP-105);
+    //     the clients not built in Unity yet (2.3 labels, 2.4 markers, 3.1.4 Time's patches, 7.1 Azu) show what they inherit, read only, until their block gives them a cell.
     // Every field goes through ONE inherit helper (Inherit): an empty field shows the value it inherits, greyed, with "inherits" naming
     // where it comes from (this wall, the App tab, the framework); a set field shows its own value with "Own · Reset". Who wins: the
     // client > the wall > the App tab > the code, as WorldClassResolver reads it at run time. Every edit is made on the record while
@@ -285,6 +285,18 @@ namespace TileStories.Editor
             var wall = Wall(ctx);
             var app = App(ctx);
             Cell(cls, cell, wall, app, f => f(wall.classes.Of(cls)) ? ThisWall : f(app.classes.Of(cls)) ? AppTab : Code, withHide);
+            if (cls == WorldClasses.Panel) ClientGuide(cell, wall, app);
+        }
+
+        // A panel client's Guiding to the place (WP-105): its own squeeze and burst over the wall's (2.5), the App tab's (1.2.11), the code's
+        private static void ClientGuide(WorldCell cell, WorldDocument wall, WorldDocument app)
+        {
+            var (s, b) = WorldClassResolver.GuideOf(wall, app);
+            string From(Func<WorldDocument, float> f) => WorldCell.IsSet(f(wall)) ? ThisWall : WorldCell.IsSet(f(app)) ? AppTab : Code;
+            cell.guide_squeeze_m = Inherit.Number("Guiding › Squeezed from (m)", cell.guide_squeeze_m, s, From(w => w.guide_squeeze_m), 1, 6, 0.5f,
+                "Its place off the screen this far on the wall from its anchor: it slides to the edge and is squeezed against it.");
+            cell.guide_burst_m = Inherit.Number("Guiding › Bursts at (m)", cell.guide_burst_m, b, From(w => w.guide_burst_m), 2, 10, 0.5f,
+                "This far it bursts into the small panel at that edge. Always past Squeezed from, else the framework's pair.");
         }
 
         private static void ClientHide(EditorPartContext ctx, EditorIndex.Row row, string cls, WorldCell cell)

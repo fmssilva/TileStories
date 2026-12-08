@@ -362,8 +362,11 @@ namespace TileStories.Services
             _icons.Tint(DiscIcon, discInk);
             // - the lit item wears the App tab's states (AT-25, OT-78): CTA = its normal face lit gold; chosen too = CTA + Selected, the strong face
             ButtonStates.Show(Hi, Block + "__hi", HiFace, ButtonStateRule.Of(HighlightIndex >= 0, HighlightChosen), "", TsHalo.Disc);
-            // - NB-56: its icon in the wall's gold at rest (the strong face's ink once chosen)
-            _icons.Tint(HiIcon, Colour(HighlightChosen ? "--ts-on-accent" : "--ts-wall-mark"));
+            // - NB-56: its icon in the wall's gold at rest (the strong face's ink once chosen); a look whose face is too light for that gold
+            //   darkens it in --ts-navbar-cta-ink (Premium light: 3:1 on the cream face)
+            Color gold = Colour("--ts-navbar-cta-ink");
+            if (gold.a <= 0f) gold = Colour("--ts-wall-mark");
+            _icons.Tint(HiIcon, HighlightChosen ? Colour("--ts-on-accent") : gold);
             var wash = chosenColour;
             wash.a = overImage ? 0.2f : 0.12f;
             Pill.style.backgroundColor = wash;

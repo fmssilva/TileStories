@@ -40,3 +40,4 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] NB-55 · CTA ✦ menos subido: o centro a ~1/3 acima do topo da barra (não a meio do limite) · Dev 08 dez · uar1 rest/states · TsNavBar, Nav.uss
 - [ ] NB-56 · Ícone do ✦ dourado dentro do botão (cor no ícone) · Dev 08 dez · uar1 rest · TsNavBar
 - [ ] NB-57 · Unity: um pouco mais de volume e luz/brilho nos contornos dos componentes (como o Lab) · Dev 08 dez · uar1 rest · theme (Surface/Glass)
+- [ ] NB-58 · Premium claro: o ✦ dourado do CTA num ouro mais escuro (rgb 178,124,22; 3,1:1 no disco creme medido no print; era ~1,6:1); só esse visual, token --ts-navbar-cta-ink · worker U-OT10 08 dez · u_ot10 cta_premium_light · Theme.default.asset, TsNavBar

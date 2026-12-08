@@ -10,7 +10,7 @@ namespace TileStories.Wall
     // the wall's override (world.json, 2.5) > the App tab (app/world.json, 1.2.11) > the code (WorldClasses). Per field:
     //   - turn mode, size, line: the first level's class row that sets it, else the class's;
     //   - turn cap (capped classes only) and hide: the class rows, then the levels' general rule (wall, then app), then the class's;
-    //   - the band's margin and Guiding to the place: the wall's rule, else the app's, else the code's.
+    //   - the band's margin: the wall's rule, else the app's, else the code's; Guiding to the place: the client's cell first (WP-105).
     // A null cell or document = all empty.
     public static class WorldClassResolver
     {
@@ -44,6 +44,8 @@ namespace TileStories.Wall
         private static double? Rule(WorldDocument wall, WorldDocument app, Func<WorldDocument, float> f) =>
             wall != null && WorldCell.IsSet(f(wall)) ? f(wall) : app != null && WorldCell.IsSet(f(app)) ? f(app) : (double?)null;
 
+        private static double? Own(float? v) => v.HasValue && WorldCell.IsSet(v.Value) ? v.Value : (double?)null;
+
         // The cap a capped class takes when nobody sets one (V9)
         public const double DefaultCap = 30;
 
@@ -51,13 +53,14 @@ namespace TileStories.Wall
         public const double DefaultMargin = 16;
         public static double MarginOf(WorldDocument wall, WorldDocument app = null) => Rule(wall, app, w => w.band_margin) ?? DefaultMargin;
 
-        // Guiding to the place (m on the wall from the anchor): squeezed against the edge from, bursts at; the wall's, else the app's, else
-        // 2 and 4; a burst not past its squeeze takes the code's pair (the Lab's worldGuide)
+        // Guiding to the place (m on the wall from the anchor): squeezed against the edge from, bursts at; per field the client's cell (WP-105),
+        // else the wall's, else the app's, else 2 and 4; a burst not past its squeeze takes the code's pair (the Lab's worldGuide)
         public const double DefaultSqueezeM = 2;
         public const double DefaultBurstM = 4;
-        public static (double SqueezeM, double BurstM) GuideOf(WorldDocument wall, WorldDocument app = null)
+        public static (double SqueezeM, double BurstM) GuideOf(WorldDocument wall, WorldDocument app = null, WorldCell cell = null)
         {
-            double s = Rule(wall, app, w => w.guide_squeeze_m) ?? DefaultSqueezeM, b = Rule(wall, app, w => w.guide_burst_m) ?? DefaultBurstM;
+            double s = Own(cell?.guide_squeeze_m) ?? Rule(wall, app, w => w.guide_squeeze_m) ?? DefaultSqueezeM;
+            double b = Own(cell?.guide_burst_m) ?? Rule(wall, app, w => w.guide_burst_m) ?? DefaultBurstM;
             return b > s && s > 0 ? (s, b) : (DefaultSqueezeM, DefaultBurstM);
         }
 
@@ -76,6 +79,8 @@ namespace TileStories.Wall
             if (WorldCell.IsSet(cell.size_max)) o.Add("at most " + N(cell.size_max) + Unit(d.Max));
             if (WorldCell.IsSet(cell.hide)) o.Add(cell.hide + "s under controls");
             if (d.LineCm.HasValue && WorldCell.IsSet(cell.line_cm)) o.Add("line " + N(cell.line_cm) + " cm");
+            if (WorldCell.IsSet(cell.guide_squeeze_m)) o.Add("squeezed from " + N(cell.guide_squeeze_m) + " m");
+            if (WorldCell.IsSet(cell.guide_burst_m)) o.Add("bursts at " + N(cell.guide_burst_m) + " m");
             return o;
         }
 

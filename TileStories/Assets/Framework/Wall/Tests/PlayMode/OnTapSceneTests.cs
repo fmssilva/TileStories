@@ -153,8 +153,8 @@ namespace TileStories.Tests
                     // - OT-114: the scroll's top by Media's top; OT-118: opening it never shrank the bunch; OT-111: one line width
                     var media = view.Ties[view.Buttons.ToList().IndexOf(view.Button(OnTapRule.MediaSlotKey))];
                     Assert.AreEqual(media.Centre.y - OnTapView.ScrollOverMedia, kinds.layout.y, 1f, "the scroll's top by Media");
-                    // - OT-118: the bunch slides; the scroll by Media makes the box taller, so a short phone may still take a few % (open item)
-                    Assert.GreaterOrEqual(_panel.Scale, scale0 * 0.95, "the bunch slid, at most a touch smaller");
+                    // - OT-118: the bunch slides (flush to the band before any shrink) and keeps its closed scale
+                    Assert.GreaterOrEqual(_panel.Scale, scale0 * 0.99, "the bunch slid, kept its closed scale (" + _panel.Tier + ")");
                     Assert.AreEqual(OnTapView.LinePx, _panel.ContentLineWidth ?? 0f, 1e-3f, "the main line at the strings' width");
                     foreach (var t in view.Ties) Assert.AreEqual(OnTapView.LinePx, t.LineWidth, 1e-3f);
                 }

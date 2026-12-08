@@ -7207,6 +7207,11 @@ MonoBehaviour:
           role: 
           state: 3
           note: 
+        - name: --ts-navbar-cta-ink
+          value: {r: 0.69803923, g: 0.4862745, b: 0.08627451, a: 1}
+          role: 
+          state: 3
+          note: 'NB-56: the nav CTA icon''s gold on its cream face, darkened to keep 3:1'
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -7290,6 +7295,11 @@ MonoBehaviour:
     - key: dark
       tokens:
         colours:
+        - name: --ts-navbar-cta-ink
+          value: {r: 0, g: 0, b: 0, a: 0}
+          role: --ts-wall-mark
+          state: 3
+          note: 
         - name: --ts-glass-tint
           value: {r: 0.101960786, g: 0.105882354, b: 0.11764706, a: 1}
           role: 

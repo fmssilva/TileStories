@@ -8422,7 +8422,7 @@
        "status": "decided",
        "data": "D.app.onTap.world",
        "part": "wc:ontap",
-       "help": "On tap's float as a wall panel: Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (cm); an empty field inherits the general rules (2.5 In the world), else the framework's default (WorldClasses), shown greyed; a set value carries Own · Reset. Defaults: turns toward the camera up to 30°, 60 cm, 20-60 % of the screen, hides, line 60 cm.",
+       "help": "On tap's float as a wall panel: Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (cm) · Guiding › Squeezed from · Bursts at (m, WP-105); an empty field inherits the general rules (2.5 In the world), else the framework's default (WorldClasses), shown greyed; a set value carries Own · Reset. Defaults: turns toward the camera up to 30°, 60 cm, 20-60 % of the screen, hides, line 60 cm.",
        "block": "M3",
        "mark": "moved (round V9L2)",
        "rows": [
@@ -11412,7 +11412,7 @@
        "status": "decided",
        "data": "D.card.onWall.world",
        "part": "wc:cardwall",
-       "help": "The card on the wall (the tablet) as a wall panel: Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (cm); an empty field inherits the general rules (2.5 In the world), else the framework's default (WorldClasses), shown greyed; a set value carries Own · Reset. Defaults: turns toward the camera up to 30°, 60 cm, 20-60 % of the screen, hides, line 60 cm.",
+       "help": "The card on the wall (the tablet) as a wall panel: Turn (mode + cap) · Size (cm · at least · at most, the class's units) · Under an open control · Line, at most (cm) · Guiding › Squeezed from · Bursts at (m, WP-105); an empty field inherits the general rules (2.5 In the world), else the framework's default (WorldClasses), shown greyed; a set value carries Own · Reset. Defaults: turns toward the camera up to 30°, 60 cm, 20-60 % of the screen, hides, line 60 cm.",
        "block": "M3",
        "mark": "new (round V9L2)"
       },

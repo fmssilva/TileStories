@@ -464,7 +464,7 @@ namespace TileStories.Wall
 
             // - guiding to the place (D3): off the screen the panel slides to the edge the line leaves by and is pressed against it, squeezed
             //   across it from Squeezed from to Bursts at; past that the small panel at the edge takes its place
-            Guide = EdgeGuideRule.Of(seenA, f.W, f.H, fr.PtPerCm, WorldClassResolver.GuideOf(_layer != null ? _layer.World : null, _layer != null ? _layer.App : null), Look);
+            Guide = EdgeGuideRule.Of(seenA, f.W, f.H, fr.PtPerCm, WorldClassResolver.GuideOf(_layer != null ? _layer.World : null, _layer != null ? _layer.App : null, Cell?.Invoke()), Look);
             double k = EdgeGuideRule.Squash(Guide);
             bool across = Guide.Side == EdgeSide.Left || Guide.Side == EdgeSide.Right;
             (SquashX, SquashY) = (across ? k : 1, across ? 1 : k);

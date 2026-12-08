@@ -17,7 +17,8 @@ namespace TileStories.Wall
     //     shown before (sticky while it fits); the first side wins a tie;
     //   - no fit within reach: null (the panel docks or hides).
     // Fit is the fit ladder over it (WP-68; the Lab's wpSpotFit): every obstacle; then the soft ones give way (the other places' markers
-    // and models, which the ladder hides under the panel); then the panel shrinks, one scale in 4 % steps, down to its floor, clear of the
+    // and models, which the ladder hides under the panel); then it slides further, flush to the band's edges, a half px of slack (OT-118:
+    // a box as wide as the band keeps its scale); then the panel shrinks (still flush), one scale in 4 % steps, down to its floor, clear of the
     // hard ones only (its own place, the screen's pieces, the band); else null: never a spot over its own place.
     // The band is the screen's one band (ScreenBandRule). With a projection (the phone not square to the wall) the box's four corners
     // must be in front and inside the band.
@@ -30,6 +31,8 @@ namespace TileStories.Wall
         public const double StickyBonus = 40;
         // The fit ladder's shrink step (the Lab's WP_FIT_STEP)
         public const double FitStep = 0.04;
+        // The flush slides' slack (px): a box that overruns the band by under half a pixel still fits (OT-118)
+        public const double FlushSlack = 0.5;
 
         // name, x, y of each side, in the solver's order (the Lab's WP_SIDES)
         public static readonly IReadOnlyList<(string side, int dx, int dy)> Sides = new[]
@@ -39,10 +42,11 @@ namespace TileStories.Wall
 
         // The panel's spot, or null. anchor: the marker in the flat frame; w, h: the panel's size (px, scaled); gap: --ts-space-2; maxPx:
         // the line's reach (ScreenScale.ReachPx); prev: the side shown before; project: null in the flat frame, else a point of the frame
-        // on the screen; own: one candidate's own obstacles (its box, its side), e.g. Azu's feet for the tour balloon
+        // on the screen; own: one candidate's own obstacles (its box, its side), e.g. Azu's feet for the tour balloon; flush: also the
+        // slides that put the box against the band's edges (past the side's span), with FlushSlack (the fit ladder's slide step)
         public static WorldSpot Solve(SpotPoint anchor, double w, double h, WorldSpotLook look, double gap, double maxPx,
             IReadOnlyList<SpotBox> obstacles, ScreenBand band, string prev = null, Func<double, double, ScreenPoint> project = null,
-            Func<SpotBox, string, IEnumerable<SpotBox>> own = null)
+            Func<SpotBox, string, IEnumerable<SpotBox>> own = null, bool flush = false)
         {
             obstacles = obstacles ?? new SpotBox[0];
             var bd = look.Inset != 0 ? new ScreenBand(band.X0 + look.Inset, band.Y0 + look.Inset, band.X1 - look.Inset, band.Y1 - look.Inset, band.Foot, band.Controls) : band;
@@ -59,6 +63,11 @@ namespace TileStories.Wall
                     slides.Add(-z);
                     slides.Add(z);
                 }
+                // - flush: the box against the band's near and far edge along the side (top/bottom for r and l, left/right for t and b)
+                if (flush && (dx == 0 || dy == 0))
+                    foreach (var at in dy == 0 ? new[] { bd.Y0, bd.Y1 - h } : new[] { bd.X0, bd.X1 - w })
+                        slides.Add(dy == 0 ? at - (anchor.Y - h / 2) : at - (anchor.X - w / 2));
+                double slack = flush ? FlushSlack : 0;
                 WorldSpot fit = null;
                 double nearest = 1e9;
                 for (double d = d0; d <= maxPx + DistanceStep && (fit == null || look.Near.HasValue); d += DistanceStep)
@@ -88,7 +97,7 @@ namespace TileStories.Wall
                         if (len > maxPx) continue;
                         if (obstacles.Any(r => Hit(b, r, gap))) continue;
                         if (own != null && own(b, k).Any(r => Hit(b, r, gap))) continue;
-                        if (!InBand(b, bd, project)) continue;
+                        if (!InBand(b, bd, project, slack)) continue;
                         if (look.Near.HasValue)
                         {
                             var n = look.Near.Value;
@@ -120,10 +129,12 @@ namespace TileStories.Wall
             if (sp != null) return new WorldFit(sp, 1, FitTier.All);
             sp = Solve(anchor, w, h, look, gap, maxPx, hard, band, prev, project, own);
             if (sp != null) return new WorldFit(sp, 1, FitTier.Hard);
+            sp = Solve(anchor, w, h, look, gap, maxPx, hard, band, prev, project, own, flush: true);
+            if (sp != null) return new WorldFit(sp, 1, FitTier.Hard);
             for (int i = 1; w * (1 - i * FitStep) >= floorW - 0.5 && i * FitStep < 0.95; i++)
             {
                 double k = 1 - i * FitStep;
-                sp = Solve(anchor, w * k, h * k, look, gap, maxPx, hard, band, prev, project, own);
+                sp = Solve(anchor, w * k, h * k, look, gap, maxPx, hard, band, prev, project, own, flush: true);
                 if (sp != null) return new WorldFit(sp, k, FitTier.Shrink);
             }
             return null;
@@ -150,13 +161,13 @@ namespace TileStories.Wall
             return f;
         }
 
-        private static bool InBand(SpotBox b, ScreenBand band, Func<double, double, ScreenPoint> project)
+        private static bool InBand(SpotBox b, ScreenBand band, Func<double, double, ScreenPoint> project, double slack = 0)
         {
-            if (project == null) return b.X >= band.X0 && b.X + b.W <= band.X1 && b.Y >= band.Y0 && b.Y + b.H <= band.Y1;
+            if (project == null) return b.X >= band.X0 - slack && b.X + b.W <= band.X1 + slack && b.Y >= band.Y0 - slack && b.Y + b.H <= band.Y1 + slack;
             foreach (var (cx, cy) in new[] { (b.X, b.Y), (b.X + b.W, b.Y), (b.X, b.Y + b.H), (b.X + b.W, b.Y + b.H) })
             {
                 var s = project(cx, cy);
-                if (s.Behind || s.X < band.X0 || s.X > band.X1 || s.Y < band.Y0 || s.Y > band.Y1) return false;
+                if (s.Behind || s.X < band.X0 - slack || s.X > band.X1 + slack || s.Y < band.Y0 - slack || s.Y > band.Y1 + slack) return false;
             }
             return true;
         }

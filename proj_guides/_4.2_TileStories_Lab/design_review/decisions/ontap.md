@@ -145,3 +145,4 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] OT-116 · Balões secundários: balão normal de 2 camadas, sem o «botão» por baixo · Dev 08 dez · OT7 rec_open__playful · FullBalloonView
 - [ ] OT-117 · Sub-row: botões mais juntos; o efeito «continua» só na borda do contentor quando não há espaço · Dev 08 dez · OT7 rec_med__premium · SubRowView
 - [ ] OT-118 · Playful + Média: o cacho só desliza, não encolhe (escala do corpo Playful perto da do Lab, ~0,78) · Arq. 08 dez (rec., sem objeção) · u_ot8 · WorldClassResolver / OnTapView
+- [ ] OT-119 · O ajuste do painel desliza até encostar à faixa do ecrã (meio px de folga) antes de encolher; o cacho Playful com Média fica a 0,78 · worker U-OT10 08 dez · u_ot10 media_playful · WorldSpotRule.Fit (flush)

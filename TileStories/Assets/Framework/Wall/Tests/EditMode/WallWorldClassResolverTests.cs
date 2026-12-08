@@ -108,6 +108,22 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual((2.0, 4.0), WorldClassResolver.GuideOf(new WorldDocument { guide_burst_m = 1 }, app), "a burst not past its squeeze: the code's pair");
         }
 
+        // WP-105: a client's own Guiding cell, per field, over the wall's, the App tab's and the code's; what it changes in words
+        [Test]
+        public void GuideOf_TheClientsCell_WinsPerField_OverWallAppAndCode()
+        {
+            var app = new AppWorldDocument { guide_squeeze_m = 1.5f, guide_burst_m = 3 };
+            var wall = new WorldDocument { guide_burst_m = 5 };
+            Assert.AreEqual((1.5, 5.0), WorldClassResolver.GuideOf(wall, app, new WorldCell()), "an empty cell: the wall's burst, the App tab's squeeze");
+            Assert.AreEqual((2.5, 5.0), WorldClassResolver.GuideOf(wall, app, new WorldCell { guide_squeeze_m = 2.5f }), "its own squeeze, the wall's burst");
+            Assert.AreEqual((2.5, 8.0), WorldClassResolver.GuideOf(wall, app, new WorldCell { guide_squeeze_m = 2.5f, guide_burst_m = 8 }), "both its own");
+            Assert.AreEqual((3.0, 6.0), WorldClassResolver.GuideOf(null, null, new WorldCell { guide_squeeze_m = 3, guide_burst_m = 6 }), "its own over the code's");
+            Assert.AreEqual((2.0, 4.0), WorldClassResolver.GuideOf(wall, app, new WorldCell { guide_squeeze_m = 6 }), "a squeeze past the burst: the code's pair");
+            var cell = new WorldCell { guide_burst_m = 7 };
+            Assert.IsFalse(cell.IsEmpty, "a Guiding value counts as the cell's own");
+            CollectionAssert.Contains(WorldClassResolver.Changed(WorldClasses.Panel, cell), "bursts at 7 m");
+        }
+
         [Test]
         public void AWallsOldDefinition_MovesToTheApp_OnceAndOnlyWhenTheAppHasNone()
         {
