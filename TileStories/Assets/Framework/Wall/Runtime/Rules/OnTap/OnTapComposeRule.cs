@@ -380,9 +380,9 @@ namespace TileStories.Wall
     {
         public const double HaloPt = 2;
         // The world line's soft S (WorldLineRule, String and Pencil): each handle pushed this far across, at most this share of its length
-        // (OT-115: a touch wavier than the Lab's 18 pt / 8 %)
-        public const double WavePt = 24;
-        public const double WaveShare = 0.11;
+        // (OT-115: wavier than the Lab's 18 pt / 8 %; OT-120: a soft S that reads on a straight run too, the main lines of both styles)
+        public const double WavePt = 36;
+        public const double WaveShare = 0.15;
         public const double RingPt = 24;
         public const double IdleMaxPt = 4;
         public const double IdleMaxDeg = 3;

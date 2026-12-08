@@ -45,6 +45,7 @@ namespace TileStories.Tests
             ["Wall/Runtime/Panel/World/UiDocumentContent.cs | " + UitkInWorld] = "a UI Toolkit element as a panel's content (WP-69)",
             ["Wall/Runtime/Panel/World/WorldLayer.cs | " + UitkInWorld] = "reads the screen rows' UI Toolkit bounds to bound the world's band",
             ["Wall/Runtime/OnTap/World/OnTapView.cs | " + UitkInWorld] = "On tap fills its panel's UI document (OT-31, WP-69)",
+            ["Card/Runtime/OnWall/World/CardOnWallView.cs | " + UitkInWorld] = "the card on the wall fills its panel's UI document (WP-110, WP-106)",
             ["Wall/Runtime/OnTap/World/OnTapHost.cs | " + UitkInWorld] = "holds On tap's element hidden until its entrance (style.opacity; OT-31, WP-69)",
         };
 

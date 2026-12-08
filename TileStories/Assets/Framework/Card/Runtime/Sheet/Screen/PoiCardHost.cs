@@ -149,8 +149,6 @@ namespace TileStories.Card
             Sheet = new PoiCardSheetView(root, BlockRegistry.Shared, CardStyleSheets.InOrder(tokens, cardStyle, blockStyles));
             Sheet.CloseRequested += SelectionEventBus.Clear;
             Sheet.Nav.TargetViewed += block => _blocksSeen.Add(block);
-            Sheet.LanguageRequested += SwitchLanguage;
-            Sheet.ModeRequested += SwitchMode;
             Sheet.Viewer = ViewerOnTheWall;
             // - the full card would cover the search bar half-way (neither readable nor tappable): the bar steps aside
             Sheet.StopChanged += stop => { if (searchUI != null) searchUI.SetTopCoveredByCard(SheetStopRule.CoversScreenTop(stop)); };
@@ -210,6 +208,8 @@ namespace TileStories.Card
             if (Sheet == null) return;
             if (OnWall != null && OnWall.Shown && (!Sheet.IsOpen || Sheet.Stop != SheetStopRule.Stop.Peek)) OnWall.Close();
             Sheet.Flow.Show(FlowOn, FlowPlace);
+            // - WP-114: the section bar only at Full while the flow runs
+            Sheet.Slots.Bar.Root.style.display = FlowOn && !CardFlowRule.SectionBarShown(FlowPlace) ? DisplayStyle.None : StyleKeyword.Null;
             // - NB-02: at Half no section is chosen (the bar's first item is never a default pick); the visitor's tap or scroll chooses
             if (FlowOn && FlowPlace == CardFlowRule.Place.Half)
             {
@@ -342,13 +342,6 @@ namespace TileStories.Card
             _owners.CardShown(poiId, context.Strings);
             _owners.MiniFace?.Place(poiId, PlaceText.Name(poi), BlockMediaRule.PlacePhoto(poi), Media);
         }
-
-        // The visitor picked a mode in the Aa settings: their profile keeps it for the whole app on this device, and the theme shows
-        // every screen in it (AppProfileHost) -- a class swapped on the marked roots, so the open card keeps its views, its stop and its scroll
-        private void SwitchMode(string mode) => AppProfile.Service?.Set(ProfileService.Mode, mode, ProfileService.SettingsSource);
-
-        // The visitor picked a language in the Aa settings: their profile keeps it, and the open card shows again in it (OnProfileChanged)
-        private void SwitchLanguage(string code) => AppProfile.Service?.Set(ProfileService.Lang, code, ProfileService.SettingsSource);
 
         // The language, the audience, the Depth and the Reduce motion the open card was bound with
         private string _shownLanguage = "", _shownAudience = "", _shownLength = "";

@@ -8,9 +8,11 @@ namespace TileStories.Wall
     // the panel's (or the body's) centre, drawn behind both, so it is seen only between them. No ring on the marker, no route round a model
     // (OT-94: it passes behind). Pure geometry in the layer's px; s the content's scale (WorldSizeRule.DesignScale).
     //   - String and Pencil: a soft S (a cubic Bezier in 24 segments, its two handles a third and two thirds along, pushed a each way
-    //     across: a = OnTapDecl.WavePt, at most WaveShare of the length); the rest straight;
+    //     across: a = OnTapDecl.WavePt -- never less on a small panel (OT-120: the S reads at every size) --, at most WaveShare of the
+    //     length); the rest straight;
     //   - Spring: coiled along it (a turn every 11 pt, 5 pt each way, easing in and out over 14 pt); None: no points.
-    // Seen: what shows of it, up to the body's edge (the run behind a glass panel never shows through it).
+    // Seen: what shows of it, up to the body's edge (the run behind a glass panel never shows through it); SeenPoints lays the shape over
+    // that seen run (OT-120: the whole S on every run).
     // Unity: WorldLineView's two LineRenderers take these points; the On tap balloons' strings use the same rule inside the content.
     public static class WorldLineRule
     {
@@ -35,8 +37,17 @@ namespace TileStories.Wall
             if (kind != "string" && kind != "pencil") return new List<SpotPoint> { a, e };
             double dx = e.X - a.X, dy = e.Y - a.Y, l = Math.Sqrt(dx * dx + dy * dy);
             if (l == 0) l = 1;
-            double nx = -dy / l, ny = dx / l, w = Math.Min(WavePt * s, l * WaveShare);
+            double nx = -dy / l, ny = dx / l, w = Math.Min(WavePt * Math.Max(1, s), l * WaveShare);
             return Bezier(a, new SpotPoint(a.X + dx / 3 + nx * w, a.Y + dy / 3 + ny * w), new SpotPoint(a.X + dx * 2 / 3 - nx * w, a.Y + dy * 2 / 3 - ny * w), e, CurveSegments);
+        }
+
+        // What is drawn (OT-120): the shape laid over the SEEN run only -- the anchor to where the straight line meets the body's edge --
+        // so the whole soft S shows on every run, short or long, never half an S cut off under the panel
+        public static List<SpotPoint> SeenPoints(SpotPoint a, SpotPoint e, string kind, double s, SpotBox body)
+        {
+            if (kind == "none") return new List<SpotPoint>();
+            var run = Seen(new[] { a, e }, body);
+            return run.Count < 2 ? run : Seen(Points(a, run[run.Count - 1], kind, s), body);
         }
 
         // The part seen: the points up to where the line goes under the body's box (the crossing on its edge), so a glass panel never shows

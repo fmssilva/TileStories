@@ -1048,6 +1048,7 @@
 
 .ts-app.ts-theme-default.ts-style-glass.ts-mode-light {
     --ts-glass-tint: rgb(251, 250, 247);
+    --ts-sheet-open: rgba(248, 246, 242, 0.88);
     --ts-app-glass: var(--ts-glass-over);
     --ts-chrome-glass: var(--ts-glass-over);
     --ts-navbar-glass: var(--ts-glass-over);

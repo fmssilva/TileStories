@@ -7181,6 +7181,11 @@ MonoBehaviour:
           role: 
           state: 3
           note: 
+        - name: --ts-sheet-open
+          value: {r: 0.972549, g: 0.9647059, b: 0.9490196, a: 0.88}
+          role: 
+          state: 3
+          note: ST-82 Premium light sheets a touch see-through
         - name: --ts-app-glass
           value: {r: 0, g: 0, b: 0, a: 0}
           role: --ts-glass-over

@@ -259,7 +259,7 @@ namespace TileStories.Tests
                 Sheet.SetStop(stop);
                 yield return CardTestInput.Settle();
                 Assert.IsTrue(Sheet.Floating.Chip.IsShown, "precondition: the placed-model chip shows at " + stop);
-                foreach (var mark in new VisualElement[] { Sheet.CloseButton, Sheet.SettingsButton })
+                foreach (var mark in new VisualElement[] { Sheet.CloseButton })
                 {
                     var picked = mark.panel.Pick(mark.worldBound.center);
                     string chain = "";
@@ -268,7 +268,7 @@ namespace TileStories.Tests
                         stop + ": a finger on " + mark.name + "'s centre lands on it, not on " + chain + " (chip " + Sheet.Floating.Chip.Root.worldBound + ")");
                 }
                 var chip = Sheet.Floating.Chip.Root.worldBound;
-                Assert.IsFalse(chip.Overlaps(Sheet.CloseButton.worldBound) || chip.Overlaps(Sheet.SettingsButton.worldBound),
+                Assert.IsFalse(chip.Overlaps(Sheet.CloseButton.worldBound),
                     stop + ": the chip " + chip + " clear of the chrome row's buttons");
             }
             yield return Capture("PlaceInAr_Lamp_ChipAtFull");

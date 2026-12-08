@@ -361,6 +361,26 @@
       "pt": "Abrir o cartão"
     },
     {
+      "key": "card_where_screen",
+      "en": "Screen",
+      "pt": "Ecrã"
+    },
+    {
+      "key": "card_where_wall",
+      "en": "Wall",
+      "pt": "Parede"
+    },
+    {
+      "key": "card_flow_down",
+      "en": "Smaller",
+      "pt": "Mais pequeno"
+    },
+    {
+      "key": "card_flow_up",
+      "en": "Open on the screen",
+      "pt": "Abrir no ecrã"
+    },
+    {
       "key": "mini_player_stop",
       "en": "Stop",
       "pt": "Parar"

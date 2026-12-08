@@ -67,7 +67,7 @@ namespace TileStories.Wall
         // The developer switches: Editor state (EDITOR_INDEX 5.8), never in a wall's data or a build
         public static readonly IReadOnlyList<string> DeveloperSwitchPaths = new[]
         {
-            "outline_preview", "demo_field", "displacement_demo", "search_demo", "effect_defaults.preview",
+            "outline_preview", "dev_places_enabled", "demo_field", "displacement_demo", "search_demo", "effect_defaults.preview",
             "orientation_settings.edit_mode_preview_enabled", "card_settings.demo_card",
         };
 

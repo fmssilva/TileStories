@@ -149,6 +149,8 @@ namespace TileStories.Tests
             yield return Frames(6);
             string look = Look(style, mode);
             yield return Frames(3);
+            yield return Folded();
+            yield return Print("main", look);
             Host.SetQuery("pal");
             yield return Frames(10);
             yield return Print("search", look);

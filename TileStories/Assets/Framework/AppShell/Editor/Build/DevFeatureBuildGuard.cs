@@ -56,6 +56,13 @@ namespace TileStories.Editor
             },
             new DevSwitch
             {
+                Name = "Show dev test places",
+                HowToDisable = "POI Editor > Detail Card > Card Container > Test > untick 'Show dev test places', then Save All to JSON",
+                ActiveInReleaseBuild = false,
+                IsOn = c => c.dev_places_enabled,
+            },
+            new DevSwitch
+            {
                 Name = "Show demo card",
                 HowToDisable = "POI Editor > Detail Card > Card Container > Test > untick 'Show demo card', then Save All to JSON",
                 ActiveInReleaseBuild = false,

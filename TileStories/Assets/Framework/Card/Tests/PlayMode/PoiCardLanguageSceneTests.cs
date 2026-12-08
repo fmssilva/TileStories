@@ -46,7 +46,7 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle(0.3f);
         }
 
-        private IEnumerator TapTheChip() => CardTestInput.TapNextLanguage(Sheet);
+        private IEnumerator TapTheChip() => CardTestInput.SwitchToNextLanguage(Sheet);
 
         private IEnumerator ScrollToSources()
         {
@@ -164,23 +164,6 @@ namespace TileStories.Tests
             yield return TapTheChip();
             Assert.AreEqual("Close", Sheet.CloseButton.tooltip, "the visitor's tap: English");
             Assert.AreEqual("en", AppProfile.Service.Profile.lang);
-        }
-
-        [UnityTest]
-        public IEnumerator AWallWithOneLanguage_KeepsAa_ItsSettingsDropTheLanguageGroup_Live()
-        {
-            UseMemoryState();
-            yield return OpenFull("lamp");
-            yield return Push(c => c.langs = WallLanguageRule.Of("en"));
-            Assert.AreEqual(DisplayStyle.Flex, Sheet.SettingsButton.resolvedStyle.display, "one language: the mode is still a choice, Aa stays");
-            yield return CardTestInput.Tap(Sheet.SettingsButton.panel, Sheet.SettingsButton.worldBound.center);
-            yield return null;
-            Assert.AreEqual(DisplayStyle.None, Sheet.Settings.Choice("en").parent.parent.resolvedStyle.display, "no Language group to choose in");
-            Sheet.Overlay.Close();
-
-            yield return Push(c => c.langs = WallLanguageRule.Of("en", "pt"));
-            yield return CardTestInput.TapNextLanguage(Sheet);
-            Assert.AreEqual("Fechar", Sheet.CloseButton.tooltip, "two again: the language is a choice again, live");
         }
 
         [UnityTest]

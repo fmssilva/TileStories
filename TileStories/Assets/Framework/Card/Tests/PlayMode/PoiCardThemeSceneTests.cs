@@ -72,12 +72,8 @@ namespace TileStories.Tests
             Assert.Greater(scrolled, 100f, "precondition: the stack really scrolls");
             var viewsBefore = Sheet.Stack.BoundViews.ToList();
 
-            var aa = Sheet.SettingsButton;
-            yield return CardTestInput.Tap(aa.panel, aa.worldBound.center);
-            yield return null;
-            Assert.AreEqual(PoiCardSheetView.SettingsKey, Sheet.Overlay.OpenKey, "a real tap on Aa opened the settings");
-            var dark = Sheet.Settings.Choice(CardOptions.ModeDark);
-            yield return CardTestInput.Tap(dark.panel, dark.worldBound.center);
+            // - the visitor's Settings page picks Dark (WP-113: the card has no settings of its own)
+            AppProfile.Service.Set(ProfileService.Mode, CardOptions.ModeDark, ProfileService.SettingsSource);
             yield return CardTestInput.Settle();
 
             AssertEveryScreenIn(CardOptions.ModeDark);
@@ -87,14 +83,11 @@ namespace TileStories.Tests
             CollectionAssert.AreEqual(viewsBefore, Sheet.Stack.BoundViews.ToList(), "nothing was rebuilt: the very same views");
             Assert.AreEqual(scrolled, Sheet.Stack.Scroll.scrollOffset.y, 0.5f, "the scroll stayed where the reader was");
             Assert.AreEqual(SheetStopRule.Stop.Full, Sheet.Stop, "and the stop");
-            Assert.AreEqual(PoiCardSheetView.SettingsKey, Sheet.Overlay.OpenKey, "the settings stay open to show the change");
-            Assert.IsTrue(dark.ClassListContains(CardVisitorSettingsView.ChosenClass), "Dark is marked now");
             Assert.AreEqual(CardOptions.ModeDark, AppProfile.Service.Profile.mode, "the pick is the visitor's profile's mode");
             Assert.AreEqual(CardOptions.ModeDark, DeviceStateStore.Current.TryGet(ProfileService.Key(ProfileService.Mode), out string kept) ? kept : "",
                 "kept in the profile slice of the visitor's store");
 
             // - a new card keeps the visitor's mode, and the pick wins over the wall's Default Mode
-            Sheet.Overlay.Close();
             SelectionEventBus.Clear();
             yield return CardTestInput.Settle();
             StartOn(AppThemePicks.ModeLight);

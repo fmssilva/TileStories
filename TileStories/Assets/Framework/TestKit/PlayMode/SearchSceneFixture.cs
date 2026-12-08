@@ -203,6 +203,7 @@ namespace TileStories.Tests
         // The one load: the scene, its stand-ins dropped, the pins set, then wait until the wall is ready
         private IEnumerator LoadTheWall()
         {
+            if (ShowsDevTestPlaces) ShowDevTestPlaces();
             SelectionEventBus.ResetState();
 #if UNITY_EDITOR
             yield return EditorSceneManager.LoadSceneAsyncInPlayMode(ScenePath, new LoadSceneParameters(LoadSceneMode.Single));
@@ -396,9 +397,39 @@ namespace TileStories.Tests
         // The leak guard's lines now, without the reset (the guard's own planted test reads it mid-test)
         protected List<string> LeakLinesNow() => SharesTheWall && _atLoad != null ? SceneLeakGuard.Diff(_atLoad.Guard, ReadTheWall()) : new List<string>();
 
+        // A fixture that checks the wall's dev test places (dev_fixture) turns this on: they join the scene's wall only while it runs (the
+        // Editor hook hands the wall the developer's own switches plus "Show dev test places" on, and the unload gives the hook back);
+        // every other fixture sees the visitor's wall, without them
+        protected virtual bool ShowsDevTestPlaces => false;
+        private static System.Func<string, JsonObject> _devSwitchesBefore;
+        private static bool _devPlacesShown;
+
+        private static void ShowDevTestPlaces()
+        {
+            if (_devPlacesShown) return;
+            _devPlacesShown = true;
+            _devSwitchesBefore = AuthoringWallDataSource.DeveloperSwitchesOf;
+            var before = _devSwitchesBefore;
+            AuthoringWallDataSource.DeveloperSwitchesOf = wall =>
+            {
+                var own = before?.Invoke(wall) ?? new JsonObject();
+                own.Set("dev_places_enabled", new JsonBool(true));
+                return own;
+            };
+        }
+
+        private static void RestoreDevSwitches()
+        {
+            if (!_devPlacesShown) return;
+            AuthoringWallDataSource.DeveloperSwitchesOf = _devSwitchesBefore;
+            _devSwitchesBefore = null;
+            _devPlacesShown = false;
+        }
+
         // The wall's own unload: the per-test path's TearDown and the fixture's end
         private IEnumerator UnloadTheWall()
         {
+            RestoreDevSwitches();
             SelectionEventBus.ResetState();
             ARZoomState.SetZoom(1f, 1f, 4f);
             var wallScene = SceneManager.GetSceneByPath(ScenePath);

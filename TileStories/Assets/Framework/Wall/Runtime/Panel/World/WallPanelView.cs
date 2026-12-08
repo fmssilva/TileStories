@@ -550,7 +550,7 @@ namespace TileStories.Wall
             //   the wall and the panel's (the panel and the marker draw over it: WorldLineView's sorting); seen up to the body's edge
             var body = BodySeen(b, DesignSize, Content.Body);
             double ex = body.X + body.W / 2, ey = body.Y + body.H / 2;
-            var pts = WorldLineRule.Seen(WorldLineRule.Points(new SpotPoint(seenA.X, seenA.Y), new SpotPoint(ex, ey), LineKind, s), body);
+            var pts = WorldLineRule.SeenPoints(new SpotPoint(seenA.X, seenA.Y), new SpotPoint(ex, ey), LineKind, s, body);
             LineSeen = pts;
             _linePts.Clear();
             double full = Math.Sqrt((ex - seenA.X) * (ex - seenA.X) + (ey - seenA.Y) * (ey - seenA.Y));

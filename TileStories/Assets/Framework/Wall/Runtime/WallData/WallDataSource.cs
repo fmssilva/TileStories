@@ -40,7 +40,7 @@ namespace TileStories.Wall
             WallConfigData config = null;
             string folder = DataFolderOf(wall);
             if (!Directory.Exists(folder)) Debug.LogError("[WallData] no data folder at " + folder);
-            else config = LoadFolder(folder, DeveloperSwitchesOf?.Invoke(wall));
+            else config = WallDataFiles.DropDevFixtures(LoadFolder(folder, DeveloperSwitchesOf?.Invoke(wall)));
             onLoaded?.Invoke(config);
             yield break;
         }

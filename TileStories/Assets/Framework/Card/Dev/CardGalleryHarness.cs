@@ -135,7 +135,6 @@ namespace TileStories.Card
             // - the gallery has no wall to select a point on: the Mini's tap shows the current entry again
             AudioCoordinator.Mini.OpenRequested += _ => Show(Index);
             // - the language chip: the gallery card is shown again in the language it names
-            Sheet.LanguageRequested += code => { Language = code; Show(Index); };
             VideoService = new CardVideoService(VideoOutput, () => Media);
             _sound = new CardSoundCoordinator(AudioService, VideoService);
             PreviewStage = GetComponent<CardPreviewStage>() != null ? GetComponent<CardPreviewStage>() : gameObject.AddComponent<CardPreviewStage>();

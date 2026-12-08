@@ -75,20 +75,13 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle(0.3f);
         }
 
+        // The mode switched as the visitor's Settings page does (WP-113: the card has no settings of its own)
         private IEnumerator TapMode(string mode)
         {
-            var gear = Sheet.SettingsButton;
-            yield return CardTestInput.Tap(gear.panel, gear.worldBound.center);
-            yield return null;
-            Assert.AreEqual(PoiCardSheetView.SettingsKey, Sheet.Overlay.OpenKey, "a real tap on the gear opened the card's settings");
-            var choice = Sheet.Settings.Choice(mode);
-            yield return CardTestInput.Tap(choice.panel, choice.worldBound.center);
+            AppProfile.Service?.Set(ProfileService.Mode, mode, ProfileService.SettingsSource);
             yield return CardTestInput.Settle();
             var app = Stack.Scroll.panel.visualTree.Q(className: ThemeController.AppClass);
-            Assert.IsTrue(app != null && app.ClassListContains(ThemeController.ModeClassPrefix + mode), "the tap on " + mode + " switched the card");
-            // - the settings panel stays open after a pick: put it away, the renders are of the card
-            Sheet.Overlay.Close();
-            yield return CardTestInput.Settle(0.3f);
+            Assert.IsTrue(app != null && app.ClassListContains(ThemeController.ModeClassPrefix + mode), "the profile's " + mode + " switched the card");
         }
 
         private static Vector4 Linear(VisualElement under, string token)

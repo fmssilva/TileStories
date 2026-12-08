@@ -16,7 +16,7 @@ namespace TileStories.Editor.Tests
         public const string ReasonPrefix = "redesign: ";
 
         // The quarantined test methods (a whole class counts each of its tests)
-        public const int Count = 53;
+        public const int Count = 52;
 
         // What carries the attribute: a whole fixture by its class, or one test by Class.Method
         public static readonly IReadOnlyList<string> Entries = new[]
@@ -47,7 +47,6 @@ namespace TileStories.Editor.Tests
             "TileStories.Tests.PoiCardNavBarSceneTests.IconColour_EveryGroupsIconReadsOnEveryFill_AndEachChosenDiscWearsItsGroup_LightAndDark",
             "TileStories.Tests.PoiCardLocateFabSceneTests.EveryStyleAndColour_Renders_TheRim4Point5To1_TheLabel7To1_LightAndDark",
             "TileStories.Tests.PoiCardLocateFabSceneTests.OnEveryHeroPicture_ThePinsEdgeOrItsDisc_Reads3To1_TheHaloOffOnThePaper",
-            "TileStories.Tests.CardSettingsGalleryTests.TheSettingsButton_IsASlidersMarkInAGlassDisc_FingerSized_ReadsAt7To1_LevelWithTheX_AtTheRight",
             "TileStories.Tests.CardStoryGalleryTests.EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes",
             "TileStories.Tests.CardStoryGalleryTests.TheOpenRow_PlainNudgeShine_AsFrameSequences_TheBrightestFrameAtSevenToOne",
             "TileStories.Tests.CardStoryMediaGalleryTests.EveryMediaSheet_OnItsPage_EveryWidthAndFrame_FitsAndItsWordsReadSevenToOne_InBothModes",

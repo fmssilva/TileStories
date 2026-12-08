@@ -36,10 +36,10 @@
     transition-duration: 0s;
 }
 
-/* The grab zone at the top: a full-width, finger-sized drag target with a small bar in its middle */
+/* The grab zone at the top: a full-width, clear drag target (no grabber bar, WP-112) */
 .poi-card__handle {
     /* FLOATING over the stack since _3.3 S4a's review (PoiCardSheetView brings the chrome to the front): the grab row is a strip at the
-       sheet's top (clear over the hero's picture, like the bar), the grabber hanging in it; the bar overlaps it */
+       sheet's top (clear over the hero's picture, like the bar); the bar overlaps it */
     position: absolute;
     left: 0;
     right: 0;
@@ -47,16 +47,6 @@
     height: var(--ts-handle-height);
     /* clear: the chrome band under it carries the ground (after the hero), the picture shows through it over the hero */
     background-color: var(--ts-clear);
-    align-items: center;
-    justify-content: flex-start;
-    padding-top: var(--ts-space-1);
-}
-
-.poi-card__grabber {
-    width: var(--ts-grabber-width);
-    height: var(--ts-grabber-height);
-    border-radius: var(--ts-grabber-height);
-    background-color: var(--ts-ink-3);
 }
 
 /* The chrome (_3.3 S4 third round, the premium target v5): the X at the bar's LEFT, settings at its right, the title centred between
@@ -77,9 +67,7 @@
 }
 
 .poi-card__close:hover,
-.poi-card__close:active,
-.poi-card__settings:hover,
-.poi-card__settings:active {
+.poi-card__close:active {
     background-color: var(--ts-clear);
 }
 
@@ -271,27 +259,7 @@
     background-color: var(--ts-on-scrim);
 }
 
-.poi-card--bars-on-hero .poi-card__grabber {
-    background-color: var(--ts-on-scrim);
-}
-
-/* The card's settings (P4.4b; the premium target's "sliders" mark): the same disc as the X, at the bar's right */
-.poi-card__settings {
-    position: absolute;
-    top: var(--ts-bar-top);
-    right: var(--ts-chrome-inset);
-    width: var(--ts-bar-height);
-    height: var(--ts-bar-height);
-    margin: 0;
-    padding: 0;
-    align-items: center;
-    justify-content: center;
-    background-color: var(--ts-clear);
-    border-width: 0;
-    border-radius: var(--ts-touch-target);
-}
-
-/* The menu button (_3.2 step 8): a round button with three bars, left of the settings disc; it is there only while the card has a Menu */
+/* The menu button (_3.2 step 8): a round button with three bars, left of the header's right end; it is there only while the card has a Menu */
 .poi-card__menu-button {
     position: absolute;
     top: var(--ts-bar-top);
@@ -314,67 +282,9 @@
     padding-right: var(--ts-header-end-with-menu);
 }
 
-/* ---- the visitor's settings (_3.3 P4.4b, CardVisitorSettingsView): a small panel hanging from the Aa button, in the overlay layer ---- */
-
 /* a popover's scrim catches the tap beside it but stays clear: the card behind shows what a pick changes */
 .card-menu--popover > .card-menu__scrim {
     background-color: var(--ts-clear);
-}
-
-.card-settings {
-    position: absolute;
-    width: var(--ts-settings-width);
-    padding: var(--ts-space-4);
-    background-color: var(--ts-surface);
-    border-width: var(--ts-line-width);
-    border-color: var(--ts-line);
-    border-radius: var(--ts-radius-l);
-}
-
-.card-settings__title {
-    font-size: var(--ts-size-caption);
-    -unity-font-style: bold;
-    color: var(--ts-ink-2);
-}
-
-.card-settings__group {
-    margin-top: var(--ts-space-3);
-}
-
-.card-settings__group-title {
-    font-size: var(--ts-size-caption);
-    color: var(--ts-ink-2);
-    margin-bottom: var(--ts-space-1);
-}
-
-/* a choice grows from its own words (a language's own name can be long: "Português (Portugal)"); too long for one row, the
-   choices wrap, each still a full pill */
-.card-settings__row {
-    flex-direction: row;
-    flex-wrap: wrap;
-}
-
-.card-settings__choice {
-    flex-grow: 1;
-    flex-basis: auto;
-    height: var(--ts-touch-target);
-    padding: 0 var(--ts-space-3);
-    margin: 0 var(--ts-space-1) var(--ts-space-1) 0;
-    font-size: var(--ts-size-body);
-    color: var(--ts-ink);
-    background-color: var(--ts-surface-2);
-    border-width: var(--ts-line-width);
-    border-color: var(--ts-line);
-    border-radius: var(--ts-touch-target);
-}
-
-/* the current choice: an outline in the accent, never a fill (one accent fill per screen, D5) */
-.card-settings__choice--chosen {
-    -unity-font-style: bold;
-    color: var(--ts-accent-text);
-    background-color: var(--ts-surface);
-    border-color: var(--ts-accent);
-    border-width: var(--ts-chosen-border);
 }
 
 /* The X: two bars crossed at the button's centre (no text glyph, so no visitor string) */
@@ -1035,7 +945,8 @@
 .poi-card-flow__where {
     flex-grow: 0;
     flex-shrink: 1;
-    width: 176px;
+    /* ~176 pt on a phone: a share of the header row (the X's inset at both ends), no literal px */
+    width: 49%;
 }
 
 .poi-card-flow__down {

@@ -450,22 +450,15 @@ namespace TileStories.Tests
             return choices[(choices.IndexOf(sheet.Context.Language) + 1) % choices.Count];
         }
 
-        // Switch the card to its next language with REAL taps (_3.3 P4.4b): the Aa button -- checked to be what a finger at its centre
-        // touches -- then that language in the visitor's settings
-        public static IEnumerator TapNextLanguage(PoiCardSheetView sheet)
+        // Switch the card to its next language as the visitor's Settings page does (WP-113: the card has no settings of its own): the
+        // profile keeps it and the open card shows again in it
+        public static IEnumerator SwitchToNextLanguage(PoiCardSheetView sheet)
         {
             string next = NextLanguage(sheet);
-            var aa = sheet.SettingsButton;
-            var touched = aa.panel.Pick(aa.worldBound.center);
-            Assert.IsTrue(touched == aa || aa.Contains(touched), "precondition: a tap at Aa's centre lands on it, not on '" + touched?.name + "'");
-            yield return Tap(aa.panel, aa.worldBound.center);
-            yield return null;
-            Assert.AreEqual(PoiCardSheetView.SettingsKey, sheet.Overlay.OpenKey, "the tap on Aa opened the visitor's settings");
-            var choice = sheet.Settings.Choice(next);
-            Assert.IsNotNull(choice, "the settings list " + next);
-            yield return Tap(choice.panel, choice.worldBound.center);
+            Assert.IsNotNull(AppProfile.Service, "precondition: the app's profile service");
+            AppProfile.Service.Set(ProfileService.Lang, next, ProfileService.SettingsSource);
             yield return Settle();
-            Assert.AreEqual(next, sheet.Context?.Language, "the tap on " + next + " switched the card");
+            Assert.AreEqual(next, sheet.Context?.Language, "the profile's " + next + " switched the card");
         }
 
         // Wait until the card holds still, never longer than `cap` seconds (the fixed Settle time it replaced: never slower). Still = for four

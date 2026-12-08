@@ -341,6 +341,8 @@ namespace TileStories.Editor.Tests
             { "pois[].summary", "content card text, not the marker" },
             { "pois[].search_keyword_fields", "search index: Select, Filter & Search (SearchFilterEditorTabTests fingerprints)" },
             // window-managed paths and dev-only grids
+            { "dev_places_enabled", "dev switch read at the wall's load (WallDataFiles.DropDevFixtures): the dev test places join or leave on the next Play" },
+            { "pois[].dev_fixture", "a data mark read at the wall's load and the bake, never edited live" },
             { "outline_preview", "dev-only demo grid: its live rebuild needs Destroy, proven in PlayMode (OutlinePreviewRenderTests)" },
             { "effect_defaults.preview", "dev-only demo grid: live rebuild proven in PlayMode (EffectsPreviewSpawnerTests)" },
             { "orientation_settings.edit_mode_preview_enabled", "Scene view only: no runtime code reads it" },

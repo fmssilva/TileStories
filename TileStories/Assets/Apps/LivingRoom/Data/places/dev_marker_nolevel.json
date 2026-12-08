@@ -3,6 +3,7 @@
   "version": 3,
   "id": "dev_marker_nolevel",
   "category": "economic",
+  "dev_fixture": true,
   "name": [
     {
       "key": "en",

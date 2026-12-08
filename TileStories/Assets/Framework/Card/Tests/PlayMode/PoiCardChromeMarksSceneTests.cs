@@ -81,7 +81,7 @@ namespace TileStories.Tests
                 // - the place is what it says: the marks over the picture at Half and Full at the top, off it at Peek and past the hero
                 Assert.AreEqual(place == Place.Half || place == Place.Full, onHero, "precondition: at " + place + " the marks are " + (onHero ? "" : "not ") + "over the hero");
 
-                var marks = new[] { ("X", Sheet.CloseGlyph), ("settings", Sheet.SettingsGlyph) };
+                var marks = new[] { ("X", Sheet.CloseGlyph) };
                 var colours = marks.ToDictionary(m => m.Item2, m => m.Item2.resolvedStyle.color);
                 Texture2D drawn = null, under = null;
                 try

@@ -22,6 +22,8 @@ namespace TileStories.Tests
     public class SearchSceneTests : SearchSceneFixture
     {
         // A fresh wall before every test: the search UI keeps its field, filters, results and highlight between tests, no reset seam (red on a shared wall)
+        // the search's military set holds two dev test places
+        protected override bool ShowsDevTestPlaces => true;
         protected override string ReloadsEachTest => "the search UI keeps its field, filters, results and highlight between tests, no reset seam (red on a shared wall)";
 
         private static bool Shown(VisualElement e) => e.style.display != DisplayStyle.None;

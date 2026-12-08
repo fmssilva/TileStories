@@ -18,6 +18,8 @@ namespace TileStories.Tests
     [Category("Wall")]
     public class OnTapSceneTests : SearchSceneFixture
     {
+        // calibrated on the wall with its dev test places (without them the painting takes a larger class: OT-118 shrinks the bunch, open)
+        protected override bool ShowsDevTestPlaces => true;
         private WallPanelView _panel;
 
         [UnityTearDown]
@@ -74,6 +76,10 @@ namespace TileStories.Tests
             var view = new OnTapView(OnTapPlaceWords.Of(Session, poiId), row, kinds, ThemeController.Theme == "playful");
             _panel = WallPanelView.Make(Session, poiId, WorldClasses.Panel, null, view.Content);
             Assert.IsNotNull(_panel, "the panel was made beside " + poiId);
+            // - the line's shape from the style's plan, as OnTapHost sets it (OT-120: a soft S in both styles)
+            var styleRecipe = OnTapComposeRule.StyleRecipeOf(ThemeController.TableOf(ThemeController.Load(ThemeController.DefaultThemeKey)));
+            _panel.LineKind = OnTapComposeRule.PlanFor(s, styleRecipe, ThemeController.Theme, ThemeController.CurrentMode, "", new TapEnv(390, true))[OnTapComposeRule.Line];
+            Assert.AreEqual("string", _panel.LineKind, "OT-120: the main line a soft S in " + ThemeController.Theme);
             view.Attach(_panel);
             return view;
         }
@@ -130,7 +136,7 @@ namespace TileStories.Tests
                 double scale0 = _panel.Scale;
                 view.OpenMedia(true);
                 yield return Frames(30);
-                Debug.Log("[OnTap] media " + style + " " + mode + ": box " + _panel.Box + " panelPt " + _panel.PanelPt.ToString("F0") + " scale " + _panel.Scale.ToString("F2") + " fitK " + _panel.FitK.ToString("F2") + " tier " + _panel.Tier + " ws " + _panel.Document.worldSpaceSize);
+                Debug.Log("[OnTap] media " + style + " " + mode + ": box " + _panel.Box + " panelPt " + _panel.PanelPt.ToString("F0") + " scale " + _panel.Scale.ToString("F2") + " fitK " + _panel.FitK.ToString("F2") + " tier " + _panel.Tier + " ws " + _panel.Document.worldSpaceSize + " line " + _panel.LineKind + " seen " + (_panel.LineSeen?.Count ?? 0));
                 yield return Print("media_" + style + "_" + mode);
                 var kinds = view.Kinds;
                 Rect chev = In(kinds.Chevron, kinds), first = In(kinds.Kinds[0], kinds);

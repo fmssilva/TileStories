@@ -43,7 +43,7 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(result.Refused, string.Join(" | ", result.Findings));
             var baked = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(result.IndexPath));
 
-            var expected = TestWall.LoadWithoutSwitches();
+            var expected = WallDataFiles.DropDevFixtures(TestWall.LoadWithoutSwitches()); // the dev test places never ship
             foreach (var row in expected.category_styles) row.details = null;
             foreach (var row in expected.badge_categories) row.details = null;
             foreach (var row in expected.outline_levels) row.details = null;
@@ -54,7 +54,7 @@ namespace TileStories.Editor.Tests
             foreach (var poi in expected.pois) poi.card.last_block_number = 0;
             expected.card_settings.block_templates = new CardSettings().block_templates;
             Assert.AreEqual(JsonUtility.ToJson(expected), JsonUtility.ToJson(baked), "the device reads the authored wall");
-            Assert.AreEqual(TestWall.Load().pois.Count, baked.pois.Count);
+            Assert.AreEqual(TestWall.Load().pois.Count(p => !p.dev_fixture), baked.pois.Count, "every place but the dev test places");
             Assert.Less(result.IndexBytes, 1_000_000, "one index file is enough for the LivingRoom (Q7's budget: 1 MB)");
             Assert.IsFalse(baked.pois.SelectMany(p => p.card.blocks).SelectMany(b => b.fields).SelectMany(f => f.text).Any(t => t.value == null),
                 "no text entry reads back null on a device (the Q5 finding: the full text ships)");

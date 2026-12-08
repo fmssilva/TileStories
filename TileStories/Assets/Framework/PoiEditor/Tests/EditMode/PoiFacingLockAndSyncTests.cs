@@ -346,7 +346,9 @@ namespace TileStories.Tests
         public void LivingRoomConfig_StreamingAssetsCopyCarriesSameFacingAnglesAsAuthoringConfig()
         {
             // - the baked copy is what a device reads (the old StreamingAssets config.json is gone)
+            // - the dev test places never ship (WallDataBaker.IndexText drops them)
             var authoring = TestWall.Load();
+            authoring.pois.RemoveAll(p => p.dev_fixture);
             var streaming = BakedWall.Load();
             Assert.AreEqual(authoring.pois.Count, streaming.pois.Count);
             for (int i = 0; i < authoring.pois.Count; i++)

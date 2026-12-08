@@ -6,6 +6,7 @@ using M = TileStories.Card.CardFlowRule.Move;
 namespace TileStories.Editor.Tests
 {
     // The card's five states (WP-110): every move from every state, the header and the Mini per state, the entries.
+    [Category("Card")]
     public class CardFlowRuleTests
     {
         [TestCase(P.Half, M.Screen, P.Full)]
@@ -35,6 +36,13 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(CardFlowRule.ScreenSegment, CardFlowRule.ToggleChosen(P.Full));
             foreach (var p in new[] { P.Half, P.Full }) Assert.IsTrue(CardFlowRule.ToggleShown(p) && CardFlowRule.DownShown(p) && !CardFlowRule.UpShown(p), p.ToString());
             foreach (var p in new[] { P.Tablet, P.Mini }) Assert.IsTrue(!CardFlowRule.ToggleShown(p) && !CardFlowRule.DownShown(p) && CardFlowRule.UpShown(p), p.ToString());
+        }
+
+        [Test]
+        public void TheSectionBar_OnlyAtFull()
+        {
+            Assert.IsTrue(CardFlowRule.SectionBarShown(P.Full), "WP-114: at Full");
+            foreach (var p in new[] { P.Half, P.Tablet, P.Mini, P.Closed }) Assert.IsFalse(CardFlowRule.SectionBarShown(p), p.ToString());
         }
 
         [Test]

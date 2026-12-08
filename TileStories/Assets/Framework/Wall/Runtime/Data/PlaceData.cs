@@ -13,6 +13,8 @@ namespace TileStories.Data
         // The place's name: one cell per wall language (key "<lang>"), read through PlaceText (the visitor's language; the Editor's "en")
         [VisitorText, Scoped(ScopeKind.Ui)] public List<ScopeCell> name = new();
         public string category;
+        // A developer test place: left out of the running wall unless the dev switch "Show dev test places" is on
+        public bool dev_fixture;
 
         // Edit-scene yaw (degrees) around the marker's up/Y axis, authored via the Scene
         // view Rotate tool or the Specific Marker Facing Options slider. Which facing_mode

@@ -4,6 +4,7 @@
   "id": "dev_disp_eq_mil",
   "badge_category": "partial_damage",
   "category": "military",
+  "dev_fixture": true,
   "has_status": true,
   "hierarchy_level_key": "level_3",
   "name": [

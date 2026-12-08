@@ -14,6 +14,7 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] WM-09 · Dev 06 dez: no Playful as etiquetas da parede levam a bolinha de cor da categoria do lugar (é categoria, não estado; os pontos de estado continuam proibidos) · Dev ✅ · confirmação A+B; DEC:225 · —
 - [ ] WM-10 · Tamanho do marcador: só dados (min 44 px na classe; cm por nível em 2.2), sem desenho novo antes da sessão de tablet · decidido (página) · V7f2; DEC:336 · —
 - [ ] WM-11 · Playful: nomes da parede e setas levam a bolinha da cor da categoria, com aro na tinta da etiqueta; opção do material Balão «Category dot on names» (On por omissão); Premium sem mudança (as setas já a tinham) · Dev ✅ · Dev 06 dez (V7h1); DEC:357 · —
+- [x] WM-12 · Lugares de teste do dev (`dev_fixture: true` em places/dev_disp_*, dev_marker_*) fora da parede do visitante; só com o interruptor dev «Show dev test places» (Detail Card › Card Container › Test, estado do Editor, nunca no build) · brief U-DC2 08 dez · WallDataFiles.DropDevFixtures
 
 ## Rejeitado / substituído
 - [ ] WM-80 · V7d2 «etiquetas sem pontos» vs Dev 06 dez «bolinha da categoria no Playful» · ❌ perdeu; ganha o Dev 06 dez (a cor da categoria é um ponto; estado nunca). · Contradições entre páginas; DEC:315 · —

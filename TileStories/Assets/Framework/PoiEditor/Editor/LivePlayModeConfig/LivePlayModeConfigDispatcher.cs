@@ -46,7 +46,8 @@ namespace TileStories.Editor
                     continue;
 
                 // one private copy per push, made only when something actually changed
-                copy ??= JsonUtility.FromJson<WallConfigData>(JsonUtility.ToJson(authoringConfig));
+                // (without the dev test places unless "Show dev test places" is on, as the wall loaded them)
+                copy ??= WallDataFiles.DropDevFixtures(JsonUtility.FromJson<WallConfigData>(JsonUtility.ToJson(authoringConfig)));
                 applier.Apply(session, copy);
                 _lastFingerprints[applier.Name] = fingerprint;
                 applied.Add(applier.Name);

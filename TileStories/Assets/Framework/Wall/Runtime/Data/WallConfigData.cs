@@ -78,6 +78,9 @@ namespace TileStories.Data
         // generated markers on an empty stage, each beside a faded copy at its true place, so every
         // Displacement setting can be seen working. See DisplacementDemoSpawner. Never saved into pois.
         public DisplacementDemoSettings displacement_demo = new();
+        // Dev-only "Show dev test places" (Editor state, never baked): on = the places marked dev_fixture join the running wall.
+        // Off by default; a device's baked copy never holds them (WallDataFiles.DropDevFixtures).
+        public bool dev_places_enabled = false;
 
         // Ring spin speed in degrees per second for hierarchy levels with rotate_contour on.
         public float contour_spin_deg_per_s = 60f;

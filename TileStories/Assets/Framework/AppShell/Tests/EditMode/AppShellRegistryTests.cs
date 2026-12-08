@@ -183,9 +183,11 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(ActionBarRule.BarShows(S(RouterRule.Main, RouterRule.Half), true, false, overlays), "a card half open");
             Assert.IsFalse(ActionBarRule.BarShows(S(RouterRule.Main, RouterRule.Closed, "settings"), true, false, overlays), "Settings covers the chrome");
             Assert.IsTrue(ActionBarRule.BarShows(S(RouterRule.Main, RouterRule.Closed, AppShellActions.Menu), true, false, overlays), "the guide's panel keeps the bar");
-            Assert.IsTrue(ActionBarRule.TopShows(S(RouterRule.Main, RouterRule.Closed), true, false, false, overlays));
-            Assert.IsFalse(ActionBarRule.TopShows(S(RouterRule.Main, RouterRule.Closed), true, false, true, overlays), "a tap's panel covers the top line");
-            Assert.IsFalse(ActionBarRule.TopShows(S(RouterRule.Main, RouterRule.Closed, "settings"), true, false, false, overlays), "Settings covers the top line");
+            Assert.IsTrue(ActionBarRule.TopShows(S(RouterRule.Main, RouterRule.Closed), true, false, overlays));
+            Assert.IsFalse(ActionBarRule.BarShows(S(RouterRule.Main, RouterRule.Closed), true, true, overlays) == ActionBarRule.TopShows(S(RouterRule.Main, RouterRule.Closed), true, false, overlays),
+                "WP-115: the tour hides the bar, the top line stays while the guide talks");
+            Assert.IsFalse(ActionBarRule.TopShows(S(RouterRule.Main, RouterRule.Closed), true, true, overlays), "a tap's panel covers the top line");
+            Assert.IsFalse(ActionBarRule.TopShows(S(RouterRule.Main, RouterRule.Closed, "settings"), true, false, overlays), "Settings covers the top line");
             Assert.IsTrue(ActionBarRule.MiniReplacesBar(RouterRule.Peek, false, ActionBarRule.MiniInBar), "the Mini in the bar's place");
             Assert.IsFalse(ActionBarRule.MiniReplacesBar(RouterRule.Peek, false, ActionBarRule.MiniAbove), "above the bar: the bar stays");
             Assert.IsTrue(ActionBarRule.MiniReplacesBar(RouterRule.Closed, true, ActionBarRule.MiniAbove), "a card on the wall always takes the bar's place");

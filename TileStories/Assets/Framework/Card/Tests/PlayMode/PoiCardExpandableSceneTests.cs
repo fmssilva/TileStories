@@ -417,10 +417,8 @@ namespace TileStories.Tests
             Assert.AreEqual(CardVideoState.Playing, _video.State, "precondition: playing in the full view");
             StringAssert.EndsWith("> On film", Sheet.Takeover.CrumbText);
 
-            // - the language chip (covered by the full view for a finger: pressed through the panel, the submit path a tap ends in)
-            Press(Sheet.SettingsButton);
-            Press(Sheet.Settings.Choice(CardTestInput.NextLanguage(Sheet)));
-            yield return CardTestInput.Settle(0.3f);
+            // - the language switched from the visitor's Settings (WP-113: none on the card) while the full view is open
+            yield return CardTestInput.SwitchToNextLanguage(Sheet);
             Assert.IsTrue(Sheet.FullView.IsOpen, "the language switch kept the full view");
             Assert.AreEqual("block_56", Sheet.FullView.BlockKey);
             StringAssert.EndsWith("> Em vídeo", Sheet.Takeover.CrumbText, "redrawn in Portuguese");
@@ -457,9 +455,7 @@ namespace TileStories.Tests
             {
                 if (language == "pt")
                 {
-                    Press(Sheet.SettingsButton);
-            Press(Sheet.Settings.Choice(CardTestInput.NextLanguage(Sheet)));
-                    yield return CardTestInput.Settle(0.3f);
+                    yield return CardTestInput.SwitchToNextLanguage(Sheet);
                 }
                 yield return OpenFull(Lamp);
                 Stack.Scroll.scrollOffset = Vector2.zero;

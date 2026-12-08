@@ -70,7 +70,9 @@ namespace TileStories.Editor
         // The device copy of a config: compact, every developer switch and author-only field at its default
         public static string IndexText(WallConfigData config)
         {
-            var tree = (JsonObject)JsonTree.Parse(JsonUtility.ToJson(config));
+            var shipped = JsonUtility.FromJson<WallConfigData>(JsonUtility.ToJson(config));
+            shipped.dev_places_enabled = false;
+            var tree = (JsonObject)JsonTree.Parse(JsonUtility.ToJson(WallDataFiles.DropDevFixtures(shipped)));
             var fresh = WallDataFiles.DefaultTree(typeof(WallConfigData));
             foreach (string path in WallDataFileMap.DeveloperSwitchPaths) ResetPath(tree, fresh, path);
             ResetAuthorOnly(tree, typeof(WallConfigData));

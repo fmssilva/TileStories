@@ -6,8 +6,8 @@ using TileStories.Services;
 namespace TileStories.Card
 {
     // The card's flow controls in its header (WP-110; the Lab's card/chrome.js topBar: lead close, mid the Screen | Wall toggle, trail down):
-    // between the sheet's X (left) and its settings (right), the App tab's Segmented "Screen | Wall" (none chosen at Half, NB-02; Screen at
-    // Full) centred on the screen, and the chevron Down (an App tab icon button) at the right. Shown only while the host runs the card's flow
+    // on the sheet's X row (WP-112: only X · Screen | Wall · chevron), the App tab's Segmented "Screen | Wall" (none chosen at Half, NB-02;
+    // Screen at Full) centred on the screen, and the chevron Down (an App tab icon button) at the right, the X's inset from the edge. Shown only while the host runs the card's flow
     // (the app's main screen); it raises the visitor's moves and holds no state (CardFlowRule decides).
     public sealed class CardFlowHeader
     {
@@ -20,12 +20,12 @@ namespace TileStories.Card
 
         public event Action<CardFlowRule.Move> Moved;
 
-        private readonly VisualElement _close, _settings;
+        private readonly VisualElement _close, _sheet;
 
-        public CardFlowHeader(VisualElement sheet, VisualElement close, VisualElement settings)
+        public CardFlowHeader(VisualElement sheet, VisualElement close)
         {
             _close = close;
-            _settings = settings;
+            _sheet = sheet;
             Root = new VisualElement { name = Block, pickingMode = PickingMode.Ignore };
             Root.AddToClassList(Block);
             Toggle = new TsSegmented(new[] { "Screen", "Wall" }, CardFlowRule.NoSegment, "thumb") { name = ToggleName };
@@ -37,7 +37,6 @@ namespace TileStories.Card
             Root.Add(Down);
             sheet.Add(Root);
             close.RegisterCallback<GeometryChangedEvent>(_ => Lay());
-            settings.RegisterCallback<GeometryChangedEvent>(_ => Lay());
             sheet.RegisterCallback<GeometryChangedEvent>(_ => Lay());
             Show(false, CardFlowRule.Place.Closed);
         }
@@ -72,19 +71,16 @@ namespace TileStories.Card
             Toggle.Items[i].tooltip = words;
         }
 
-        // The row on the X's line, from the X's right to the settings' left; the toggle centred on the screen, Down at the row's right
+        // The row on the X's line, symmetric on the sheet (the X's inset at both ends): the toggle centred on the screen, Down at its right end
         private void Lay()
         {
             var c = _close.layout;
-            var s = _settings.layout;
-            if (float.IsNaN(c.width) || float.IsNaN(s.width) || c.width <= 0f) return;
-            float gap = 8f;
-            bool settings = _settings.resolvedStyle.display != DisplayStyle.None && s.width > 0f;
-            float right = settings ? s.xMin - gap : s.xMax;
+            float width = _sheet.layout.width;
+            if (float.IsNaN(c.width) || float.IsNaN(width) || c.width <= 0f) return;
             Root.style.top = c.yMin;
             Root.style.height = c.height;
-            Root.style.left = c.xMax + gap;
-            Root.style.width = Mathf.Max(0f, right - (c.xMax + gap));
+            Root.style.left = c.xMin;
+            Root.style.width = Mathf.Max(0f, width - 2f * c.xMin);
         }
     }
 }

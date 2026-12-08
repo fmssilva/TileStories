@@ -3,6 +3,7 @@
   "version": 3,
   "id": "dev_marker_nobadge",
   "category": "residential",
+  "dev_fixture": true,
   "has_status": true,
   "hierarchy_level_key": "level_3",
   "name": [

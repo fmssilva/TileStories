@@ -83,7 +83,7 @@ namespace TileStories.AppShell
             _panel.style.display = barShows && router.IsOpen(AppShellActions.Menu) ? DisplayStyle.Flex : DisplayStyle.None;
             int open = _barItems.FindIndex(it => it.Action == AppShellActions.Menu && _panel.style.display == DisplayStyle.Flex);
             if (Bar.ChosenIndex != open) Bar.Choose(open);
-            _search?.SetTopCoveredByCard(!ActionBarRule.TopShows(state, AppLaunchHost.WallHome, tourOn, false, AppScreens.Current.Overlays));
+            _search?.SetTopCoveredByCard(!ActionBarRule.TopShows(state, AppLaunchHost.WallHome, false, AppScreens.Current.Overlays));
             ArPop.Sync(screens.Root, ActionBarRule.BarShows(state, true, tourOn, AppScreens.Current.Overlays) && AppLaunchHost.Host.EntryPage == null);
             UiEffects.Driver.Tick();
         }

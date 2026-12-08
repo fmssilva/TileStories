@@ -36,8 +36,6 @@
     --ts-chip-words-max: 220px;
     /* What a part not reached yet fades to (the progress map's pieces ahead of the one being read) */
     --ts-ahead-opacity: 0.35;
-    /* The settings panel's width and the outline of its current choice (_3.3 P4.4b) */
-    --ts-settings-width: 240px;
     /* The chrome (_3.3 S4 third round, v5): each touch target's inset from the sheet's side, so its disc sits v5's 16 pt in; the disc
        (and its radius, half of it) and the thin mark inside it */
     --ts-chrome-inset: 12px;
@@ -102,7 +100,7 @@
     --ts-hero-words-inset: 4px;
     /* the floating chrome (S4a review): the grab row, the slim bar's top and height, the strip's top (the bar's foot + a gap), the fade
        behind the bars over the hero's picture */
-    --ts-bar-top: 6px;
+    --ts-bar-top: 2px;
     --ts-nav-float-top: 54px;
     --ts-top-shade-height: 150px;
     /* the chrome band after the hero (PoiCard.uss): the grab row and the bar row (--ts-bar-top + --ts-bar-height) and a little under them,

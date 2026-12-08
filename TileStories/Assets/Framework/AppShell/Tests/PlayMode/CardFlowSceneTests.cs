@@ -132,11 +132,16 @@ namespace TileStories.Tests
                 AssertAt(CardFlowRule.Place.Half, "On tap > About -> Half");
                 yield return Frames(6);
                 if (Card.Sheet.Slots.Bar?.Drawing != null) Assert.AreEqual(-1, Card.Sheet.Slots.Bar.Drawing.ChosenIndex, "NB-02: no section chosen at Half");
+                Assert.AreEqual(DisplayStyle.None, Card.Sheet.Slots.Bar.Root.resolvedStyle.display, "WP-114: no section bar at Half");
+                Assert.IsNull(Card.Sheet.Root.Q("poi-card-grabber"), "WP-112: no drag handle bar");
+                Assert.IsNull(Card.Sheet.Root.Q("poi-card-settings"), "WP-113: no settings button on the card");
+                Assert.Less(Header.Root.worldBound.yMin - Card.Sheet.Root.worldBound.yMin, 8f, "WP-112: the header row close to the sheet's top");
                 Debug.Log("[CardFlow] zoom at Half " + ARZoomState.ZoomFactor + " cam " + Cam.transform.position + " marker px " + Cam.WorldToScreenPoint(anchor.transform.position));
                 yield return Print("half" + look);
                 yield return Tap(Header.Toggle.Items[CardFlowRule.ScreenSegment]);
                 yield return Frames(10);
                 AssertAt(CardFlowRule.Place.Full, "Screen -> Full");
+                if (Card.Sheet.Slots.Bar?.Drawing != null) Assert.AreEqual(DisplayStyle.Flex, Card.Sheet.Slots.Bar.Root.resolvedStyle.display, "WP-114: the section bar at Full");
                 yield return Print("full" + look);
                 yield return Tap(Header.Down);
                 AssertAt(CardFlowRule.Place.Half, "Full: Down -> Half");

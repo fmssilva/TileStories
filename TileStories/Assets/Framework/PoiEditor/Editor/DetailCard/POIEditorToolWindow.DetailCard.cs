@@ -145,6 +145,7 @@ namespace TileStories.Editor
         private void DrawCardTestRows()
         {
             DrawCardStateResetRow();
+            _config.dev_places_enabled = DrawToggleField("Show dev test places", _config.dev_places_enabled, DevPlacesHelp, IndentLevel1);
             DrawCardDemoRows();
         }
 

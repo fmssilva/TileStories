@@ -132,8 +132,8 @@ namespace TileStories.Editor.Tests
 
         // The generated rules: the asset's sheet is the Lab's (its rules, order and USS values), Lab-only tokens aside -- what
         // GeneratedSheetSpecTests proves of the Lab's own table against the sheet the Lab writes
-        // Tokens a round decided in Unity ahead of the Lab (NB-58: Premium light's darker CTA gold; NB-57: Premium glass volume + drop raised to read on the AR screen; UAR1 #10b: Playful dark Guide Normal a mid amber + dark ink; OT-110: the Balloon material's main lip); delete each once the Lab writes it
-        private static readonly HashSet<string> UnityAhead = new() { "--ts-navbar-cta-ink", "--ts-glass-volume", "--ts-glass-drop", "--ts-role-guide", "--ts-role-guide-lip", "--ts-role-guide-ink", "--ts-mat-balloon-lip" };
+        // Tokens a round decided in Unity ahead of the Lab (NB-58: Premium light's darker CTA gold; NB-57: Premium glass volume + drop raised to read on the AR screen; UAR1 #10b: Playful dark Guide Normal a mid amber + dark ink; OT-110: the Balloon material's main lip; ST-82: Premium light sheets a touch see-through); delete each once the Lab writes it
+        private static readonly HashSet<string> UnityAhead = new() { "--ts-navbar-cta-ink", "--ts-glass-volume", "--ts-glass-drop", "--ts-role-guide", "--ts-role-guide-lip", "--ts-role-guide-ink", "--ts-mat-balloon-lip", "--ts-sheet-open" };
 
         [Test]
         public void TheSheet_TheAssetWritesTheLabsRules()

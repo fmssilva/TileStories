@@ -128,6 +128,13 @@ namespace TileStories.Wall
             return JsonUtility.FromJson<WallConfigData>(c.ToCompact());
         }
 
+        // The running wall's places: the dev_fixture ones leave unless "Show dev test places" is on. The Editor's own load keeps them all.
+        public static WallConfigData DropDevFixtures(WallConfigData config)
+        {
+            if (config?.pois != null && !config.dev_places_enabled) config.pois.RemoveAll(p => p != null && p.dev_fixture);
+            return config;
+        }
+
         // Every field a file dropped, put back from its type's initializer at any depth (livingroom_split.py's fill). JsonUtility does
         // not do it for a field with no initializer: a dropped string reads back null and a dropped list null, where the whole config
         // held "" and [] (found by M1 part 2: a text entry's value came back null). Filled first, the wall reads exactly as before.

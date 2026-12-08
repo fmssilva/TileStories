@@ -28,8 +28,8 @@
 .ts-ontap--bunch .ts-ontap__words { padding: 8px 30px 34px 30px; align-items: center; }
 .ts-ontap--bunch .ts-ontap__title { -unity-text-align: middle-center; font-size: var(--ts-size-panel-title); }
 .ts-ontap--bunch .ts-ontap__subtitle { -unity-text-align: middle-center; font-size: var(--ts-size-body); }
-/* the balloon's eyebrow centred in its narrow top, wrapping there (the Lab: tcp--b-balloon .tcp-eye) */
-.ts-ontap--bunch .ts-ontap__eyebrow { justify-content: center; align-self: center; max-width: 68%; margin-top: var(--ts-space-2); }
+/* the balloon's eyebrow centred in its narrow top, two lines at most, clear of the rim and the shine (the Lab: tcp--b-balloon .tcp-eye) */
+.ts-ontap--bunch .ts-ontap__eyebrow { justify-content: center; align-self: center; max-width: 72%; margin-top: var(--ts-space-2); }
 .ts-ontap--bunch .ts-ontap__eyebrow > .ts-type { font-size: var(--ts-size-eyebrow); white-space: normal; -unity-text-align: middle-center; flex-shrink: 1; }
 .ts-ontap__portrait { width: 82px; height: 82px; }
 .ts-ontap__portrait > Image { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }

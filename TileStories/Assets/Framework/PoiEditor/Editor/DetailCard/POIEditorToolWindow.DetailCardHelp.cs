@@ -142,6 +142,10 @@ namespace TileStories.Editor
             "Not possible in Scene test: the card is screen-space UI Toolkit, so it draws only in Play Mode (or in Unity's UI Builder for " +
             "the bare layout); the Scene view has no preview of it to keep in sync. Use How to Playmode Test.";
 
+        private const string DevPlacesHelp =
+            "Developer-only. The wall's test places (marked as developer fixtures) stay out of the running wall, its search and its cards " +
+            "unless this is ticked. Off by default and Editor state: it is never saved into the wall's data or a build, so a device never shows them.";
+
         private const string CardDemoShowHelp =
             "Developer-only. Opens one point's card by itself in Play Mode, at the stop you pick, so a card can be checked without tapping a " +
             "marker: it opens when Play starts, and again whenever you change Demo Point or Demo Stop while Play runs. Off by default. It works " +

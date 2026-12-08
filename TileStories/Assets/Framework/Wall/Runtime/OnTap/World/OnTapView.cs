@@ -547,8 +547,10 @@ namespace TileStories.Wall
                 _picBalloon.TurnToward = TieS(_split, at, Foot(_picBalloon)).Last();
                 _picBalloon.Tie(at, _split);
             }
-            // - the main balloon: only the main line (marker -> its centre, the panel's, behind it) reaches it; no line of its own (OT-107)
-            _main.TurnToward = null;
+            // - the main balloon: only the main line (marker -> its centre, the panel's, behind it) reaches it; no line of its own (OT-107).
+            //   With Media open its foot turns onto that line, the split knot under it (OT-121, as the small ones: OT-60)
+            _main.CapDeg = open ? TieCapDeg : BodyCapDeg;
+            _main.TurnToward = open ? _split : (Vector2?)null;
             _main.LineOn = false;
             _main.Tie(C, null);
             _knot.style.left = _split.x - 4;

@@ -4,6 +4,7 @@
   "id": "dev_disp_singleton",
   "badge_category": "intact",
   "category": "infrastructure",
+  "dev_fixture": true,
   "has_status": true,
   "hierarchy_level_key": "level_1",
   "name": [

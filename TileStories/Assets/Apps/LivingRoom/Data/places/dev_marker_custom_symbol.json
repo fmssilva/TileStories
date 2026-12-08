@@ -4,6 +4,7 @@
   "id": "dev_marker_custom_symbol",
   "category": "military",
   "custom_symbol_key": "IconInfrastructures",
+  "dev_fixture": true,
   "has_custom_symbol": true,
   "hierarchy_level_key": "level_3",
   "name": [

@@ -10,9 +10,9 @@ using TileStories.Wall;
 
 namespace TileStories.Card
 {
-    // The card's bottom sheet (_3.1 section 4): a grabber, the close X, the pinned header and the scrolling
-    // block stack. It rests at a stop (peek / half / full, SheetStopRule), follows a vertical drag on the
-    // grabber or the header, and on release snaps -- or asks to close (CloseRequested) when pulled away. The X
+    // The card's bottom sheet (_3.1 section 4): a clear grab strip at its top (no grabber bar, WP-112), the close X, the pinned header and
+    // the scrolling block stack. It rests at a stop (peek / half / full, SheetStopRule), follows a vertical drag on the
+    // grab strip or the header, and on release snaps -- or asks to close (CloseRequested) when pulled away. The X
     // asks the same. The sheet's HEIGHT is its state (the ScrollView's viewport is exactly what is visible),
     // animated by a USS transition. Plain C#: built into the parent it is handed; PoiCard.uss styles it.
     public sealed class PoiCardSheetView : IBlockHost
@@ -36,18 +36,11 @@ namespace TileStories.Card
         public Button CloseButton { get; }
         // The X drawn on it (CardIcons.Shape.Close, in its glass disc, coloured by USS)
         public CardIcons.VectorGlyph CloseGlyph { get; }
-        // The settings button at the bar's right (_3.3 P4.4b; the premium target's "sliders" mark): opens the visitor's settings --
-        // language, light / dark
-        public Button SettingsButton { get; }
-        // The sliders drawn on it (CardIcons.Shape.Sliders, in its glass disc, coloured by USS)
-        public CardIcons.VectorGlyph SettingsGlyph { get; }
         // The card's flow controls in the header (WP-110): the Screen | Wall toggle and the chevron Down (the host shows them)
         public CardFlowHeader Flow { get; }
         // The chrome marks' classes (PoiCard.uss): the 36 pt glass disc and the thin mark in it
         public const string MarkDiscClass = "poi-card__mark-disc";
         public const string MarkClass = "poi-card__mark";
-        // The visitor's settings panel the settings button opens over the card (in the overlay layer)
-        public CardVisitorSettingsView Settings { get; }
         public BlockStackView Stack { get; }
         // Moving inside the card (_3.2 step 3): jumps and the scroll-spy over the card's navigation model, rebuilt on every Show and reveal
         public NavController Nav { get; }
@@ -76,7 +69,7 @@ namespace TileStories.Card
         // The row just above the sheet's top-right edge at every stop (_3.2 step 9): the placed-model chip and the Floating Button element;
         // a layer between the sheet and the menu layer
         public FloatingSlot Floating { get; }
-        // The vertical drag on the grabber, the header and the top strip: the height follows the finger, the release snaps or closes
+        // The vertical drag on the grab strip, the header and the top strip: the height follows the finger, the release snaps or closes
         public SheetDrag Drag { get; }
         // The "Show me where it is" button at the sheet's bottom right (_3.3 P3d, LocateFabRule): placed with the chrome (PlaceLocate)
         public LocateFabView Locate { get; }
@@ -85,15 +78,6 @@ namespace TileStories.Card
 
         // Raised when the visitor closes the card (the X, or a drag / swipe below peek)
         public event Action CloseRequested;
-
-        // Raised when the visitor picks a language in the Aa settings: the language code to switch to
-        public event Action<string> LanguageRequested;
-
-        // Raised when the visitor picks a mode in the Aa settings: the mode to show (CardOptions.Modes)
-        public event Action<string> ModeRequested;
-
-        // The overlay key the Aa settings open under
-        public const string SettingsKey = "visitor-settings";
 
         // Raised when the sheet comes to rest at another stop (Dismissed when it closes)
         public event Action<SheetStopRule.Stop> StopChanged;
@@ -146,11 +130,9 @@ namespace TileStories.Card
             Root.AddToClassList("ts-theme-default");
             Root.AddToClassList("poi-card");
 
+            // - WP-112: no grabber bar; the strip stays a clear finger-sized drag target at the top
             Handle = new VisualElement { name = "poi-card-handle" };
             Handle.AddToClassList("poi-card__handle");
-            var grabber = new VisualElement { name = "poi-card-grabber", pickingMode = PickingMode.Ignore };
-            grabber.AddToClassList("poi-card__grabber");
-            Handle.Add(grabber);
             Root.Add(Handle);
             // - a soft dark fade at the top while the bars float over the hero's picture, so their white marks read on any picture (no
             //   finger: the stack under it still scrolls)
@@ -193,24 +175,15 @@ namespace TileStories.Card
             Chrome = new CardChromeView(this);
             Pager = new CardPagerView(Root, Stack.Scroll, Layout, Nav);
 
-            // - the premium target's chrome (_3.3 S4 third round, v5): the X at the left, settings at the right, each a small glass DISC with a
-            //   thin mark inside a whole touch target (the button); no words on either: the name (tooltip) comes from CardStrings
+            // - the premium target's chrome (_3.3 S4 third round, v5): the X at the left, a small glass DISC with a thin mark inside a whole
+            //   touch target (the button); no words: the name (tooltip) comes from CardStrings. No settings here (WP-113: the gear by the search)
             CloseButton = new Button(RequestClose) { name = "poi-card-close" };
             CloseButton.AddToClassList("poi-card__close");
             CloseGlyph = AddMark(CloseButton, CardIcons.Shape.Close);
             Root.Add(CloseButton);
 
-            // - "sliders", not a gear (v5: the sign of things to adjust -- language, light / dark); a second tap while its settings are open
-            //   closes them
-            SettingsButton = new Button(ToggleSettings) { name = "poi-card-settings" };
-            SettingsButton.AddToClassList("poi-card__settings");
-            SettingsGlyph = AddMark(SettingsButton, CardIcons.Shape.Sliders);
-            Root.Add(SettingsButton);
-            // - the card's flow controls between them (WP-110): shown only while the host runs the flow (ShowFlow)
-            Flow = new CardFlowHeader(Root, CloseButton, SettingsButton);
-            Settings = new CardVisitorSettingsView();
-            Settings.LanguagePicked += code => LanguageRequested?.Invoke(code);
-            Settings.ModePicked += mode => ModeRequested?.Invoke(mode);
+            // - the card's flow controls on the X's row (WP-110, WP-112): shown only while the host runs the flow
+            Flow = new CardFlowHeader(Root, CloseButton);
 
             // - no glyph text: three bars drawn by the icon set; its name (tooltip) comes from CardStrings
             MenuButton = new Button(() => Overlay.OpenMenu()) { name = "poi-card-menu-button" };
@@ -225,7 +198,7 @@ namespace TileStories.Card
             // - the chrome FLOATS over the stack (_3.3 S4a review): the shade, the grab row, the bar and the top strip are out of the flow
             //   (PoiCard.uss) and drawn over the scroll, the round buttons over them -- so the stack starts at the sheet's top, the hero's
             //   picture runs up behind the bars and nothing jumps when the strip comes
-            foreach (var floating in new[] { TopShade, ChromeBand, Handle, Stack.HeaderSlot, Slots.Top, CloseButton, SettingsButton, MenuButton, Flow.Root })
+            foreach (var floating in new[] { TopShade, ChromeBand, Handle, Stack.HeaderSlot, Slots.Top, CloseButton, MenuButton, Flow.Root })
                 floating.BringToFront();
 
             Layer.Add(Root);
@@ -268,7 +241,6 @@ namespace TileStories.Card
             ChromeBand.EnableInClassList(ChromeBandGlassClass, _topBandGlass);
             PaintTopFade();
             CloseButton.tooltip = context.Strings?.Get(CardStrings.Keys.Close) ?? "";
-            ShowSettingsButton(context);
             context.Host ??= this;
             // - before the old card's full view closes: what of it stays over a rebind of the same point
             FullViewOpener.KeepAcrossRebind(context);
@@ -402,38 +374,6 @@ namespace TileStories.Card
             MenuButton.style.display = shown ? DisplayStyle.Flex : DisplayStyle.None;
             MenuButton.tooltip = _context?.Strings?.Get(CardStrings.Keys.NavMenu) ?? "";
             Root.EnableInClassList("poi-card--has-menu", shown);
-        }
-
-        // The settings button is on every card: even with one language there is the mode to choose. No words on it: the mark says it,
-        // its name ("Card settings") is for a screen reader and a long press
-        private void ShowSettingsButton(BlockBindContext context)
-        {
-            SettingsButton.tooltip = context.Strings?.Get(CardStrings.Keys.VisitorSettings) ?? "";
-            Root.AddToClassList("poi-card--has-settings");
-        }
-
-        // The settings button: open the visitor's settings over the card, or close them when they are open
-        private void ToggleSettings()
-        {
-            if (_context == null) return;
-            if (Overlay.OpenKey == SettingsKey) { Overlay.Close(); return; }
-            var strings = _context.Strings;
-            Settings.Bind(_context.Languages, _context.Language, ThemeController.CurrentMode, key => strings?.Get(key) ?? key);
-            Overlay.OpenPopover(SettingsKey, Settings.Root);
-            PlaceSettings();
-        }
-
-        // The panel hangs from the Aa button's right edge: under it while the bar is in the upper half of the screen, above it when the
-        // sheet is low (at Peek the bar sits near the screen's foot) -- kept the button's own inset from the edges (its top)
-        private void PlaceSettings()
-        {
-            var button = Layer.WorldToLocal(SettingsButton.worldBound);
-            float gap = CloseButton.resolvedStyle.top, height = Layer.layout.height;
-            var style = Settings.Root.style;
-            style.right = Layer.layout.width - button.xMax;
-            bool below = button.center.y < height / 2f;
-            style.top = below ? button.yMax + gap : StyleKeyword.Auto;
-            style.bottom = below ? StyleKeyword.Auto : height - button.yMin + gap;
         }
 
         // Close: unbind every block (views go back to their pool) and collapse

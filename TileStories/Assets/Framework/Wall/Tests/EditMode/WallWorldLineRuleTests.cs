@@ -49,10 +49,10 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void StringAndPencil_ASoftS_ItsWave24Pt_AtMost11PercentOfTheLength()
+        public void StringAndPencil_ASoftS_ItsWave36Pt_AtMost15PercentOfTheLength()
         {
             var a = new SpotPoint(0, 0);
-            foreach (var (e, s, wave) in new[] { (new SpotPoint(400, 0), 1.0, 24.0), (new SpotPoint(100, 0), 1.0, 11.0), (new SpotPoint(0, 600), 2.0, 48.0) })
+            foreach (var (e, s, wave) in new[] { (new SpotPoint(400, 0), 1.0, 36.0), (new SpotPoint(100, 0), 1.0, 15.0), (new SpotPoint(0, 600), 2.0, 72.0), (new SpotPoint(400, 0), 0.35, 36.0) })
                 foreach (var kind in new[] { "string", "pencil" })
                 {
                     var pts = WorldLineRule.Points(a, e, kind, s);
@@ -99,6 +99,21 @@ namespace TileStories.Editor.Tests
             var side = WorldLineRule.Seen(WorldLineRule.Points(new SpotPoint(500, 120), new SpotPoint(250, 150), "straight", 1), body);
             Assert.AreEqual(300, side[1].X, 1e-9, "on the right edge");
             Assert.AreEqual(144, side[1].Y, 1e-9);
+        }
+
+        [Test]
+        public void OT120_TheWholeSoftS_OnTheSeenRun_BothWaysAcross_EndingOnTheBodysEdge()
+        {
+            var body = new SpotBox(200, 100, 100, 100);
+            var pts = WorldLineRule.SeenPoints(new SpotPoint(0, 150), new SpotPoint(250, 150), "string", 1, body);
+            Assert.AreEqual(WorldLineRule.CurveSegments + 1, pts.Count, "the whole curve, nothing cut");
+            Assert.AreEqual((0.0, 150.0), (pts[0].X, pts[0].Y), "from the anchor");
+            Assert.AreEqual((200.0, 150.0), (pts.Last().X, pts.Last().Y), "to the edge the straight run meets");
+            double up = pts.Min(q => q.Y - 150), down = pts.Max(q => q.Y - 150);
+            Assert.Less(up, -3, "one way across");
+            Assert.Greater(down, 3, "and the other: an S, not an arc");
+            Assert.AreEqual(2, WorldLineRule.SeenPoints(new SpotPoint(0, 150), new SpotPoint(250, 150), "straight", 1, body).Count, "Straight stays two points");
+            Assert.IsEmpty(WorldLineRule.SeenPoints(new SpotPoint(250, 150), new SpotPoint(260, 160), "string", 1, body), "from inside: none");
         }
 
         [Test]

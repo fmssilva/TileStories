@@ -52,6 +52,8 @@ namespace TileStories.Card
         public static bool ToggleShown(Place place) => place == Place.Half || place == Place.Full;
         public static bool DownShown(Place place) => place == Place.Half || place == Place.Full;
         public static bool UpShown(Place place) => place == Place.Tablet || place == Place.Mini;
+        // The section bar on the sheet: at Full only, never at Half (WP-114, as the Lab)
+        public static bool SectionBarShown(Place place) => place == Place.Full;
 
         // The toggle's chosen segment: 0 Screen at Full, none (-1) at Half (NB-02: never a default pick)
         public const int ScreenSegment = 0, WallSegment = 1, NoSegment = -1;
