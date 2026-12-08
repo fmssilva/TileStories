@@ -130,6 +130,16 @@ namespace TileStories.Wall
 
         public TsIconButton Button(string action) { int i = _actions.IndexOf(action); return i >= 0 ? _buttons[i] : null; }
 
+        // Layered (OT-36): the picture behind and the buttons in front of the words' plane part by the camera's parallax (design px across;
+        // OnTapHost from OnTapDepthRule); 0 = together
+        public void Part(float pictureDx, float buttonsDx)
+        {
+            var pic = Balloon ? (VisualElement)_picBalloon : _face;
+            if (pic != null) pic.style.translate = new Translate(pictureDx, 0);
+            if (Balloon) foreach (var t in _ties) t.style.translate = new Translate(buttonsDx, 0);
+            else if (this.Q("ontap-row") is { } row) row.style.translate = new Translate(buttonsDx, 0);
+        }
+
         // Put into `panel` (made with Content): its width from the class's most (WP-C6) and its split knot on the panel's line each frame
         public void Attach(WallPanelView panel)
         {

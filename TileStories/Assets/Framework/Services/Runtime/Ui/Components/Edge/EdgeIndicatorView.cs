@@ -13,7 +13,8 @@ namespace TileStories.Services
     // burst the small panel at that edge (photo and name on glass, a gold ring: TsHalo's pill; the photo clipped round, the name on as many
     // lines as it needs, the pill growing), the chevron in the space between the screen's edge and the photo. The chevron stands on a plate
     // of the look's darkest ink token, rimmed in its lightest: gold on it reads at 3:1 or more whatever the wall behind (ContrastMin). Its owner sets the point, the side and the lights each frame (EdgeGuideRule); never takes a tap but the
-    // small panel's. Fills the screen's root.
+    // small panel's (SmallTapped: WP-71, its client opens the place's card at Half). Its sizes are the look's --ts-edge-* tokens (the
+    // consts below = the framework's defaults, used until a theme resolves). Fills the screen's root.
     [UxmlElement]
     public partial class EdgeIndicatorView : VisualElement
     {
@@ -25,6 +26,8 @@ namespace TileStories.Services
         public const float GlowAlong = 180f, GlowDepth = 26f, MidDepth = 8f;
         // The small panel: its height, photo and width (pt), its gap from the screen's edge (the chevron's room)
         public const float SmallH = 64f, SmallPhoto = 52f, SmallW = 210f, SmallGap = ChevronPt + 14f;
+        // The chevron's inset from its edge (pt): SmallGap = inset + chevron + the token gap between the chevron and the photo
+        private const float ChevronInset = 6f;
         private const int Bands = 7;
         // The chevron's plate (pt radius) and its rim; the contrast its gold keeps on the plate (WCAG non-text 3:1)
         public const float PlateR = ChevronPt * 0.7f, PlateRim = 1.5f;
@@ -38,6 +41,16 @@ namespace TileStories.Services
         private readonly Image _photo = new() { name = "edge-photo", pickingMode = PickingMode.Ignore, scaleMode = ScaleMode.ScaleAndCrop };
         private readonly TsText _name = new("", "heading") { name = "edge-name", pickingMode = PickingMode.Ignore };
         private readonly TsHalo _ring = new() { Shape = TsHalo.Pill };
+
+        // The sizes the look resolves (--ts-edge-chevron, -small-w, -small-h, -small-photo, -small-gap); the consts until then
+        public float ChevronSize { get; private set; } = ChevronPt;
+        public float SmallWidth { get; private set; } = SmallW;
+        public float SmallHeight { get; private set; } = SmallH;
+        public float SmallPhotoSize { get; private set; } = SmallPhoto;
+        public float SmallOff { get; private set; } = SmallGap;
+
+        // The small panel tapped (WP-71): its owner opens the place's card at Half
+        public event System.Action SmallTapped;
 
         public EdgeIndicatorView()
         {
@@ -70,7 +83,36 @@ namespace TileStories.Services
             _name.style.whiteSpace = WhiteSpace.Normal;
             _small.Add(_name);
             _small.style.display = DisplayStyle.None;
+            _small.RegisterCallback<ClickEvent>(_ => TapSmall());
             Add(_small);
+            RegisterCallback<CustomStyleResolvedEvent>(_ => ReadSizes());
+        }
+
+        // A tap on the shown small panel (the click's path; the tests call it)
+        public void TapSmall()
+        {
+            if (Small) SmallTapped?.Invoke();
+        }
+
+        // The look's --ts-edge-* sizes onto the small panel (each kept at its const when the theme has none)
+        private bool _sized;
+        private void ReadSizes()
+        {
+            if (!ThemeController.TryResolverFor(this, out var theme)) return;
+            _sized = true;
+            float Px(string token, float fallback) => theme.TryPixels(token, out float v) && v > 0f ? v : fallback;
+            ChevronSize = Px("--ts-edge-chevron", ChevronPt);
+            SmallWidth = Px("--ts-edge-small-w", SmallW);
+            SmallHeight = Px("--ts-edge-small-h", SmallH);
+            SmallPhotoSize = Px("--ts-edge-small-photo", SmallPhoto);
+            float pad = Px("--ts-edge-small-pad", (SmallHeight - SmallPhotoSize) / 2f);
+            SmallOff = ChevronInset + ChevronSize + Px("--ts-edge-small-gap", SmallGap - ChevronInset - ChevronPt);
+            _small.style.width = SmallWidth;
+            _small.style.minHeight = SmallHeight;
+            _small.style.paddingLeft = _small.style.paddingRight = pad;
+            _small.style.borderTopLeftRadius = _small.style.borderTopRightRadius = _small.style.borderBottomLeftRadius = _small.style.borderBottomRightRadius = SmallHeight / 2;
+            _photoClip.style.width = _photoClip.style.height = SmallPhotoSize;
+            _photoClip.style.borderTopLeftRadius = _photoClip.style.borderTopRightRadius = _photoClip.style.borderBottomLeftRadius = _photoClip.style.borderBottomRightRadius = SmallPhotoSize / 2;
         }
 
         // This frame: the edge and its point (the screen UI's points), the chevron's and the glow's light (0..1), the small panel shown
@@ -101,6 +143,7 @@ namespace TileStories.Services
         // Show this frame's guide; side None hides it all
         public void Show(EdgeSide side, Vector2 point, float chevronAlpha, float glowAlpha, bool small)
         {
+            if (!_sized) ReadSizes();
             Side = side;
             Point = point;
             ChevronAlpha = side == EdgeSide.None ? 0f : Mathf.Clamp01(chevronAlpha);
@@ -108,11 +151,11 @@ namespace TileStories.Services
             bool showSmall = small && side != EdgeSide.None;
             _small.style.display = showSmall ? DisplayStyle.Flex : DisplayStyle.None;
             var area = parent != null ? parent.layout : layout;
-            ChevronAt = ChevronCentre(side, point, area.width, area.height);
+            ChevronAt = ChevronCentre(side, point, area.width, area.height, ChevronSize);
             if (showSmall)
             {
                 float sh = _small.layout.height;
-                var r = SmallRect(side, point, area.width, area.height, float.IsNaN(sh) || sh < SmallH ? SmallH : sh);
+                var r = SmallRect(side, point, area.width, area.height, float.IsNaN(sh) || sh < SmallHeight ? SmallHeight : sh, SmallWidth, SmallOff);
                 _small.style.left = r.x;
                 _small.style.top = r.y;
             }
@@ -120,9 +163,9 @@ namespace TileStories.Services
         }
 
         // The chevron's centre: inset from the edge by half its size and a margin, at the point along the edge
-        public static Vector2 ChevronCentre(EdgeSide side, Vector2 p, float w, float h)
+        public static Vector2 ChevronCentre(EdgeSide side, Vector2 p, float w, float h, float chevron = ChevronPt)
         {
-            float inset = ChevronPt / 2f + 6f, half = ChevronPt / 2f;
+            float inset = chevron / 2f + ChevronInset, half = chevron / 2f;
             switch (side)
             {
                 case EdgeSide.Left: return new Vector2(inset, Mathf.Clamp(p.y, half, h - half));
@@ -134,17 +177,17 @@ namespace TileStories.Services
         }
 
         // The small panel's box: SmallGap off its edge (the chevron between), centred on the point along the edge, on the screen
-        public static Rect SmallRect(EdgeSide side, Vector2 p, float w, float h, float smallH = SmallH)
+        public static Rect SmallRect(EdgeSide side, Vector2 p, float w, float h, float smallH = SmallH, float smallW = SmallW, float gap = SmallGap)
         {
             float x, y;
             switch (side)
             {
-                case EdgeSide.Left: x = SmallGap; y = p.y - smallH / 2; break;
-                case EdgeSide.Right: x = w - SmallGap - SmallW; y = p.y - smallH / 2; break;
-                case EdgeSide.Top: x = p.x - SmallW / 2; y = SmallGap; break;
-                default: x = p.x - SmallW / 2; y = h - SmallGap - smallH; break;
+                case EdgeSide.Left: x = gap; y = p.y - smallH / 2; break;
+                case EdgeSide.Right: x = w - gap - smallW; y = p.y - smallH / 2; break;
+                case EdgeSide.Top: x = p.x - smallW / 2; y = gap; break;
+                default: x = p.x - smallW / 2; y = h - gap - smallH; break;
             }
-            return new Rect(Mathf.Clamp(x, 0, Mathf.Max(0, w - SmallW)), Mathf.Clamp(y, 0, Mathf.Max(0, h - smallH)), SmallW, smallH);
+            return new Rect(Mathf.Clamp(x, 0, Mathf.Max(0, w - smallW)), Mathf.Clamp(y, 0, Mathf.Max(0, h - smallH)), smallW, smallH);
         }
 
         private void Paint(MeshGenerationContext mgc)
@@ -221,15 +264,16 @@ namespace TileStories.Services
         private void Chevron(Painter2D p, Vector2 c, Color gold, Color plate, Color rim)
         {
             p.BeginPath();
-            p.Arc(c, PlateR + PlateRim, 0f, 360f);
+            float plateR = ChevronSize * 0.7f;
+            p.Arc(c, plateR + PlateRim, 0f, 360f);
             p.fillColor = WithAlpha(rim, ChevronAlpha);
             p.Fill();
             p.BeginPath();
-            p.Arc(c, PlateR, 0f, 360f);
+            p.Arc(c, plateR, 0f, 360f);
             p.fillColor = WithAlpha(plate, ChevronAlpha);
             p.Fill();
             var outline = WithAlpha(plate, ChevronAlpha);
-            float h = ChevronPt * 0.5f, d = ChevronPt * 0.28f;
+            float h = ChevronSize * 0.5f, d = ChevronSize * 0.28f;
             Vector2 dir = Side switch { EdgeSide.Left => Vector2.left, EdgeSide.Right => Vector2.right, EdgeSide.Top => Vector2.down, _ => Vector2.up };
             var across = new Vector2(-dir.y, dir.x);
             Vector2 tip = c + dir * d, a = c - dir * d + across * h * 0.8f, b = c - dir * d - across * h * 0.8f;

@@ -17,13 +17,18 @@ namespace TileStories.Wall
     //     one after another; the style's motion form: Reduce = a fade, still = at once, UiEffects);
     //   - a press runs its action through the registry with the place's context; an action that does not stay (About, a medium) closes
     //     On tap; Media opens its kinds in place (the view), Save toggles Saved (its words from the action's label);
-    //   - close: the same marker tapped again, another place tapped (it takes the panel, D8), the card opened (the selection), Close().
+    //   - close: the same marker tapped again, another place tapped (it takes the panel, D8), the card opened (the selection), Close():
+    //     it recedes toward its marker (OnTapExitRule: a share of the way, scaled, faded, ExitS); a button's own action, Reduce: at once;
+    //   - while open (motion at 60 %): the plan's Idle loop (OnTapIdleRule: <= 4 pt / 3 deg, paused under a finger and 1 s after; the body
+    //     only, its touch at rest) and its Lift (OnTapDepthRule: flat, lifted, or layered: the panel at the words' plane, the picture
+    //     behind and the buttons in front parting by the camera's parallax).
     // No composition (Actions null: the POI Editor rig, the galleries, EditMode) = a marker tap selects as before.
     public sealed class OnTapHost : MonoBehaviour
     {
         public const string HostName = "on tap";
-        // The leave's length before the panel goes (s; the exit plays inside it)
-        public const float LeaveS = 0.3f;
+        // The exit's length (s; OnTapExitRule's motion "exit", 170 ms ease-in) and the layered pieces' parallax cap (design px)
+        public const float ExitS = 0.17f;
+        public const float PartMaxPx = 12f;
         // Its document's place among the wall's world-space drawings (the markers' canvases: 0): above them all (OT-67)
         public const int SortingOrder = 50;
 
@@ -40,6 +45,11 @@ namespace TileStories.Wall
         public string OpenPoiId { get; private set; }
         public OnTapSettings Settings => _settings ?? new OnTapSettings();
         public OnTapRow Row { get; private set; }
+        // The open float's idle loop and depth (the plan's Idle and Lift parts)
+        public TapIdle Idle { get; private set; }
+        public TapDepth Depth { get; private set; }
+        private double _idleT, _upAt = -1e9;
+        private bool _down;
 
         // An action a press ran (its key, whether it ran): the tests' and the study's view of the flow
         public event Action<string, bool> Ran;
@@ -118,6 +128,33 @@ namespace TileStories.Wall
             if (Panel == null) return;
             foreach (var r in Panel.GetComponentsInChildren<Renderer>())
                 if (r.sortingOrder != SortingOrder) r.sortingOrder = SortingOrder;
+            Animate();
+        }
+
+        // OT-38 the idle loop (its phase stops while held) and OT-36 the layered parallax, this frame
+        private void Animate()
+        {
+            if (View == null) return;
+            var idle = Idle;
+            if (idle.Loops && !OnTapIdleRule.Held(_down, Time.unscaledTimeAsDouble - _upAt)) _idleT += Time.unscaledDeltaTime;
+            double wave = idle.Loops ? Math.Sin(2 * Math.PI * _idleT / idle.PeriodS) : 0;
+            Panel.IdlePt = new Vector2(0f, (float)(idle.AmpPt * wave));
+            Panel.IdleDeg = (float)(idle.TiltDeg * wave);
+            if (!Depth.Layered) return;
+            double k = Panel.DesignPxPerCm * Math.Tan(Panel.Seen * Math.PI / 180);
+            float Dx(double z) => Mathf.Clamp((float)(-(z - Depth.WordsZ) * k), -PartMaxPx, PartMaxPx);
+            View.Part(Dx(Depth.PicZ), Dx(Depth.BtnsZ));
+        }
+
+        // The motion form the float plays in (the visitor's motion: Calm halves the idle, Reduce keeps it still)
+        private static EffectForm FormNow() =>
+            ThemeController.Motion == MotionLevel.Reduced ? EffectForm.Reduced : ThemeController.Motion == MotionLevel.Calm ? EffectForm.Calm : EffectForm.Full;
+
+        // Its loop counts among Wall Life's loops in view while it plays
+        private void TakeLoop(bool on)
+        {
+            var director = _session != null ? _session.GetComponent<EffectDirector>() : null;
+            if (director != null) director.LoopsTaken = on ? 1 : 0;
         }
 
         // - the card opened (About, a medium, a result row): On tap gives way to it
@@ -147,14 +184,29 @@ namespace TileStories.Wall
             if (SelectionEventBus.CurrentPoiId != null) SelectionEventBus.Clear();
             Close(false);
             var plan = Plan();
-            var view = new OnTapView(OnTapPlaceWords.Of(_session, poiId, AppWords.Language), row.Buttons, kinds, plan[OnTapComposeRule.Body] == "balloon");
+            var words = OnTapPlaceWords.Of(_session, poiId, AppWords.Language);
+            var view = new OnTapView(words, row.Buttons, kinds, plan[OnTapComposeRule.Body] == "balloon");
             var panel = WallPanelView.Make(_session, poiId, WorldClasses.Panel, () => Settings.world, view.Content);
             if (panel == null) return false;
+            // - the edge's small panel (the place far off the screen) shows its photo and name
+            panel.HoldGuide(words.Picture, words.Title);
             // - its line's shape from the plan (the recipe's Line: a soft S "string" by default), the same as the card on the wall (WP-106)
             panel.LineKind = plan[OnTapComposeRule.Line] is string line && line != "" ? line : panel.LineKind;
             view.Attach(panel);
             (View, Panel, OpenPoiId, Row) = (view, panel, poiId, row);
+            // - OT-36 the Lift (cm: px per cm 1, no refit); layered: the panel at the words' plane
+            Depth = OnTapDepthRule.Of(plan[OnTapComposeRule.Lift], new TapFacing(0, false, 0, 0), 0, 0, 0, 1, null);
+            panel.Lift = (float)(Depth.Layered ? Depth.WordsZ : Depth.Z);
+            // - OT-38 the idle loop, paused while a finger is down on the float and IdleHoldS after
+            var size = view.Content.DesignSize;
+            Idle = OnTapIdleRule.Of(OnTapIdleRule.LookOf(plan[OnTapComposeRule.Idle]), FormNow(), size.magnitude / 2);
+            (_idleT, _upAt, _down) = (0, -1e9, false);
+            view.RegisterCallback<PointerDownEvent>(_ => _down = true, TrickleDown.TrickleDown);
+            view.RegisterCallback<PointerUpEvent>(_ => { _down = false; _upAt = Time.unscaledTimeAsDouble; }, TrickleDown.TrickleDown);
+            TakeLoop(Idle.Loops);
             view.Pressed += a => Press(place, a);
+            // - WP-71: the edge's small panel (the place far off the screen) tapped opens its card at Half (the card's action), On tap closes
+            panel.SmallTapped += () => { if (OpenPoiId == poiId) OpenCardFromEdge(place); };
             var save = registry.Find("save");
             if (save != null && view.Button("save") != null) view.SetSaved(ActionRegistry.LabelNow(save, place.Context()) != "");
             // - OT-39: the line draws from the marker (--ts-duration-draw; Reduce: at once, the panel fades in); the float enters once the
@@ -232,31 +284,57 @@ namespace TileStories.Wall
             Ran?.Invoke(action, ran);
             var def = registry?.Find(action);
             if (action == "save" && def != null && View != null) View.SetSaved(ActionRegistry.LabelNow(def, place.Context()) != "");
-            if (def != null && !def.Stays) Close();
+            // - a button's own action: at once, its own motion follows (OnTapExitRule)
+            if (def != null && !def.Stays) Close(false);
         }
 
-        // Close On tap: its exit back toward the marker, then the panel goes (seen = false: at once)
+        private void OpenCardFromEdge(OnTapPlace place)
+        {
+            string action = OnTapRule.TagAction(place);
+            bool ran = action != "" && Actions?.Invoke() is { } registry && registry.Run(action, place.Context());
+            Ran?.Invoke(action, ran);
+            Close(false);
+        }
+
+        // Close On tap: it recedes toward its marker (OT-39, OnTapExitRule), then the panel goes (seen = false: at once)
         public void Close(bool seen = true)
         {
             var view = View;
             var panel = Panel;
             (View, Panel, OpenPoiId, Row) = (null, null, null, null);
+            (Idle, Depth) = (default, default);
+            TakeLoop(false);
             if (panel == null) return;
-            if (!seen || view == null || !isActiveAndEnabled)
+            if (OnTapExitRule.AtOnce(!seen, ThemeController.Motion == MotionLevel.Reduced, view != null, ExitS * 1000) || !isActiveAndEnabled)
             {
                 Destroy(panel.gameObject);
                 return;
             }
             view.pickingMode = PickingMode.Ignore;
             view.SetEnabled(false);
-            UiEffects.Leave(view, EffectRoles.EnterPanel, view.Balloon ? "bounce_anchor" : "rise", new Vector2(0.5f, 1f));
-            StartCoroutine(Gone(panel, view.Content));
+            panel.IdlePt = Vector2.zero;
+            panel.IdleDeg = 0f;
+            // - the marker's offset from the box's middle (screen pt), in the body's design px
+            var b = panel.Box;
+            double k = panel.DesignSize.x / Math.Max(1e-6, b.W);
+            var to = OnTapExitRule.Toward(new SpotPoint((panel.AnchorSeen.X - (b.X + b.W / 2)) * k, (panel.AnchorSeen.Y - (b.Y + b.H / 2)) * k));
+            StartCoroutine(Recede(panel, view, to));
         }
 
-        // - one panel per place (D8): a client that took the panel during the leave (the card on the wall, On tap > Guide) keeps it
-        private static IEnumerator Gone(WallPanelView panel, IWallPanelContent content)
+        // - ease-in toward the marker, scaled and faded; one panel per place (D8): a client that took the panel meanwhile (the card on the
+        //   wall, On tap > Guide) keeps it
+        private static IEnumerator Recede(WallPanelView panel, OnTapView view, SpotPoint to)
         {
-            yield return new WaitForSecondsRealtime(LeaveS);
+            var content = view.Content;
+            for (float t = 0f; t < ExitS && view != null; t += Time.unscaledDeltaTime)
+            {
+                float e = t / ExitS;
+                e *= e;
+                view.style.translate = new Translate((float)to.X * e, (float)to.Y * e);
+                view.style.scale = new Scale(Vector2.one * Mathf.Lerp(1f, (float)OnTapExitRule.Scale, e));
+                view.style.opacity = 1f - e;
+                yield return null;
+            }
             if (panel != null && panel.Content == content) Destroy(panel.gameObject);
         }
     }

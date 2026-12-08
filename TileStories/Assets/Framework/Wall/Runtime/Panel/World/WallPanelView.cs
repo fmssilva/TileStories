@@ -25,7 +25,8 @@ namespace TileStories.Wall
     //     off the screen;
     //   - the size: the class's cm at the visitor's distance inside its screen limits (WorldSizeRule), never taller than the band, one
     //     scale for the content;
-    //   - the turn toward the camera, up to the class's cap (WallPanelTurnRule); LiftCm off the wall;
+    //   - the turn toward the camera, up to the class's cap (WallPanelTurnRule); Lift off the wall (LiftCm, or the client's: On tap's depth);
+    //   - the client's idle loop (IdlePt, IdleDeg: On tap's OnTapIdleRule) moves the body only, its box and touch stay at rest;
     //   - the visitor's pinch (size), two-finger drag (move) and double tap (back to its place); MovedChanged tells the Mini, which shows
     //     Back to its place while it is moved (Home); while moved, a soft expand button on the body's top right sends it home (WP-100,
     //     every client); while held (two fingers on it) the App tab's CTA gold glow lights the body from behind (WP-102, TsHalo);
@@ -108,6 +109,13 @@ namespace TileStories.Wall
         public double SquashY { get; private set; } = 1;
         public bool Burst => Guide != null && Guide.Stage == EdgeStage.Burst;
         public EdgeIndicatorView Indicator { get; private set; }
+        // The edge's small panel tapped (WP-71): the client opens the place's card at Half
+        public event Action SmallTapped;
+        // The client's lift off the wall (cm), its idle loop this frame (pt right/up, degrees) and the body's design px per real cm
+        public float Lift { get; set; } = LiftCm;
+        public Vector2 IdlePt { get; set; }
+        public float IdleDeg { get; set; }
+        public float DesignPxPerCm { get; private set; }
         private Texture _guidePhoto;
         private string _guideName;
 
@@ -510,14 +518,18 @@ namespace TileStories.Wall
             Hidden = Class.Hide == WorldHide.Hide && ScreenBandRule.MiddleUnder(band, new ScreenRect(b.X, b.Y, b.W, b.H));
             Placed = true;
 
-            // - in the world: the box's middle on the plane LiftCm off the wall, its width there, the turn round the wall's up
-            var lifted = anchorW - fr.Normal * (LiftCm / 100f);
+            // - in the world: the box's middle on the plane Lift off the wall, its width there, the turn round the wall's up
+            var lifted = anchorW - fr.Normal * (Lift / 100f);
             var centre = fr.UnderScreen(new Vector2((float)(b.X + b.W / 2), (float)(b.Y + b.H / 2)), lifted);
             var left = fr.UnderScreen(new Vector2((float)b.X, (float)(b.Y + b.H / 2)), lifted);
             var right = fr.UnderScreen(new Vector2((float)(b.X + b.W), (float)(b.Y + b.H / 2)), lifted);
             // - its width across the view (an oblique camera sees the plane stretched: the panel is as wide as its box, then turns)
             float widthM = Mathf.Abs(Vector3.Dot(right - left, fr.Cam.transform.right));
-            transform.SetPositionAndRotation(centre, _session.MarkerSpawnRoot.rotation * Quaternion.Euler(0f, (float)Turn, 0f));
+            DesignPxPerCm = DesignSize.x / Mathf.Max(1e-4f, widthM * 100f);
+            // - the idle loop: the body only (the box, the line's end and the touch stay at rest)
+            float idleM = widthM / (float)Math.Max(1e-6, b.W);
+            var idle = fr.Cam.transform.right * (IdlePt.x * idleM) + fr.Cam.transform.up * (IdlePt.y * idleM);
+            transform.SetPositionAndRotation(centre + idle, _session.MarkerSpawnRoot.rotation * Quaternion.Euler(0f, (float)Turn, IdleDeg));
             float parent = transform.parent != null ? Mathf.Max(1e-6f, transform.parent.lossyScale.x) : 1f;
             transform.localScale = new Vector3((float)SquashX, (float)SquashY, 1f) * (widthM / Mathf.Max(1f, DesignSize.x * UnitsPerPanelPx) / parent);
             Content.Show(!(Hidden || Burst));
@@ -570,6 +582,7 @@ namespace TileStories.Wall
                 if (root == null) return;
                 Indicator = new EdgeIndicatorView();
                 Indicator.Hold(_guidePhoto, _guideName);
+                Indicator.SmallTapped += () => SmallTapped?.Invoke();
                 root.Add(Indicator);
             }
             double now = Time.unscaledTimeAsDouble;

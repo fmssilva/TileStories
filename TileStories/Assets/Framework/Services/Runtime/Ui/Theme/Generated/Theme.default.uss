@@ -529,6 +529,8 @@
     --ts-ontap-halo: var(--ts-pal-glass-grey-50);
     --ts-mat-balloon: var(--ts-pal-glass-grey-50);
     --ts-mat-balloon-2: rgb(237, 228, 211);
+    /* OT-110 the main balloon lip (Unity ahead) */
+    --ts-mat-balloon-lip: var(--ts-wall-mark);
     --ts-mat-wood: rgb(238, 211, 166);
     --ts-mat-wood-2: rgb(221, 182, 128);
     --ts-mat-wood-edge: rgb(90, 53, 25);
@@ -960,6 +962,7 @@
     --ts-ontap-halo: rgba(20, 17, 13, 0.8);
     --ts-mat-balloon: rgb(46, 42, 36);
     --ts-mat-balloon-2: rgb(21, 19, 15);
+    --ts-mat-balloon-lip: var(--ts-wall-mark);
     --ts-mat-wood: rgb(106, 63, 31);
     --ts-mat-wood-2: rgb(83, 48, 26);
     --ts-mat-wood-edge: rgb(42, 23, 10);
@@ -1466,9 +1469,9 @@
     --ts-role-story: rgb(44, 92, 156);
     --ts-role-story-lip: rgb(23, 55, 102);
     --ts-role-story-ink: rgb(255, 248, 236);
-    --ts-role-guide: rgb(138, 95, 0);
-    --ts-role-guide-lip: rgb(79, 54, 0);
-    --ts-role-guide-ink: rgb(255, 248, 236);
+    --ts-role-guide: rgb(192, 138, 18);
+    --ts-role-guide-lip: rgb(122, 86, 0);
+    --ts-role-guide-ink: rgb(27, 20, 70);
     --ts-role-save: rgb(31, 117, 80);
     --ts-role-save-lip: rgb(15, 63, 43);
     --ts-role-save-ink: rgb(255, 248, 236);

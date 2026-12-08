@@ -151,6 +151,7 @@
     --hand-volume: "on";
 }
 .ts-style-balloons .ts-navbar__hi--strong > .ts-navbar__hi-face > .ts-frame { --hand-face: var(--ts-accent); }
+.ts-style-balloons .ts-navbar__hi--cta.ts-navbar__hi--strong > .ts-navbar__hi-face > .ts-frame { --hand-ring: var(--ts-outline); }
 
 .ts-style-balloons .ts-navbar__frame {
     display: flex;

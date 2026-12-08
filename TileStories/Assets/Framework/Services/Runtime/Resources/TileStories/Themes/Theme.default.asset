@@ -2474,6 +2474,11 @@ MonoBehaviour:
         role: 
         state: 3
         note: 
+      - name: --ts-mat-balloon-lip
+        value: {r: 0, g: 0, b: 0, a: 0}
+        role: --ts-wall-mark
+        state: 3
+        note: OT-110 the main balloon lip (Unity ahead)
       - name: --ts-mat-wood
         value: {r: 0.93333334, g: 0.827451, b: 0.6509804, a: 1}
         role: 
@@ -3769,6 +3774,11 @@ MonoBehaviour:
         role: 
         state: 3
         note: 
+      - name: --ts-mat-balloon-lip
+        value: {r: 0, g: 0, b: 0, a: 0}
+        role: --ts-wall-mark
+        state: 3
+        note: OT-110 the main balloon lip (Unity ahead)
       - name: --ts-mat-wood
         value: {r: 0.41568628, g: 0.24705882, b: 0.12156863, a: 1}
         role: 
@@ -6212,17 +6222,17 @@ MonoBehaviour:
           state: 0
           note: 
         - name: --ts-role-guide
-          value: {r: 0.5411765, g: 0.37254903, b: 0, a: 1}
+          value: {r: 0.7529412, g: 0.5411765, b: 0.07058824, a: 1}
           role: 
           state: 0
-          note: 
+          note: UAR1 10b (Unity ahead) - Guide Normal a mid amber with dark ink, clearly lighter than the old brown
         - name: --ts-role-guide-lip
-          value: {r: 0.30980393, g: 0.21176471, b: 0, a: 1}
+          value: {r: 0.4784314, g: 0.3372549, b: 0, a: 1}
           role: 
           state: 0
           note: 
         - name: --ts-role-guide-ink
-          value: {r: 1, g: 0.972549, b: 0.9254902, a: 1}
+          value: {r: 0.105882354, g: 0.078431375, b: 0.27450982, a: 1}
           role: 
           state: 0
           note: 

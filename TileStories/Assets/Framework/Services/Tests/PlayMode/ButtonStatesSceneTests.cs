@@ -225,6 +225,45 @@ namespace TileStories.Tests
             }
         }
 
+        // UAR1 #10a (the Lab's OT5 board): Playful's CTA + Selected wears the thick ink ring round its drawn frame (the icon button, the
+        // bar's chosen ✦); CTA alone and Selected alone none; Premium draws no frame
+        [Test]
+        public void PlayfulCtaSelected_TheThickInkRing()
+        {
+            foreach (var l in _looks.Where(x => x.Playful))
+            {
+                var outline = Token(l.Root, "--ts-outline");
+                for (int k = 0; k < 4; k++)
+                {
+                    var ring = Disc(l.Media[k]).Q<TsRoughFrame>("frame").Spec.Ring;
+                    if (k == 3) Near(outline, ring, $"{l}: CTA + Selected: the ink ring");
+                    else Assert.Less(ring.a, 0.01f, $"{l}: {ComponentStateName(k)}: no ring");
+                }
+                Near(outline, l.BarChosen.HiFace.Q<TsRoughFrame>("frame").Spec.Ring, $"{l}: the bar's chosen ✦: the ink ring");
+                Assert.Less(l.Bar.HiFace.Q<TsRoughFrame>("frame").Spec.Ring.a, 0.01f, $"{l}: the bar's lit ✦ alone: no ring");
+            }
+        }
+
+        // The States page of each look, whole (its 390 x 900 panel), for the design review: TestEvidence/ArScreen/states_<style>_<mode>.png
+        [UnityTest]
+        public IEnumerator Prints_TheStatesPage_InTheFourLooks()
+        {
+            foreach (var l in _looks)
+            {
+                foreach (var o in _looks) o.Root.style.display = o == l ? DisplayStyle.Flex : DisplayStyle.None;
+                for (int f = 0; f < 6; f++) yield return null;
+                var prev = RenderTexture.active;
+                RenderTexture.active = _texture;
+                var tex = new Texture2D(_texture.width, _texture.height, TextureFormat.RGBA32, false);
+                tex.ReadPixels(new Rect(0, 0, _texture.width, _texture.height), 0, 0);
+                tex.Apply();
+                RenderTexture.active = prev;
+                try { System.IO.File.WriteAllBytes(TestEvidence.PathFor("ArScreen", "states_" + l.Style + "_" + l.Mode + ".png"), tex.EncodeToPNG()); }
+                finally { Object.DestroyImmediate(tex); }
+            }
+            Assert.Pass("printed");
+        }
+
         private static string ComponentStateName(int k) => new[] { "Normal", "CTA", "Selected", "CTA + Selected" }[k];
     }
 }

@@ -137,7 +137,7 @@ namespace TileStories.Tests
             yield return Print("open_" + style);
             yield return TapMarker();
             Assert.IsNull(Host.OpenPoiId, "a second tap on the marker closes it");
-            yield return new WaitForSecondsRealtime(OnTapHost.LeaveS + 0.2f);
+            yield return new WaitForSecondsRealtime(OnTapHost.ExitS + 0.2f);
             Assert.IsFalse(Object.FindObjectsByType<WallPanelView>(FindObjectsSortMode.None).Any(p => p.AnchorId == Place), "its panel gone");
             Assert.IsNull(SelectionEventBus.CurrentPoiId, "and nothing selected");
         }
