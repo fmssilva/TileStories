@@ -39,41 +39,41 @@
 .ts-subrow--alone > .ts-subrow__main { display: none; }
 .ts-subrow__paper { display: none; position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 .ts-subrow__close { position: absolute; right: var(--ts-space-1); top: var(--ts-space-1); opacity: 0.6; }
-.ts-subrow__close > .ts-ibtn__disc { width: 28px; height: 28px; background-color: var(--ts-clear); border-width: 0; }
-.ts-subrow__close > .ts-ibtn__disc > .ts-icon { width: 16px; height: 16px; color: var(--ts-ink-2); }
+.ts-subrow__close > .ts-ibtn__disc { width: var(--ts-subrow-close); height: var(--ts-subrow-close); background-color: var(--ts-clear); border-width: 0; }
+.ts-subrow__close > .ts-ibtn__disc > .ts-icon { width: var(--ts-subrow-close-icon); height: var(--ts-subrow-close-icon); color: var(--ts-ink-2); }
 .ts-subrow__subs { flex-wrap: nowrap; flex-shrink: 0; }
 .ts-subrow__slide { flex-shrink: 1; }
 .ts-subrow--layout-scroll .ts-subrow__slide { overflow: visible; }
 /* OT-47: a row longer than its line slides; the mist at its far edge until the last kind shows (SubRowView.Measure) */
-.ts-subrow__mist { display: none; position: absolute; top: 0; right: 0; bottom: 0; width: 32px; opacity: 1; transition-property: opacity; transition-duration: 0.2s; }
+.ts-subrow__mist { display: none; position: absolute; top: 0; right: 0; bottom: 0; width: var(--ts-space-6); opacity: 1; transition-property: opacity; transition-duration: 0.2s; }
 .ts-subrow--over > .ts-subrow__row > .ts-subrow__mist { display: flex; }
 .ts-subrow--over.ts-subrow--end > .ts-subrow__row > .ts-subrow__mist { opacity: 0; }
-.ts-subrow--over .ts-subrow__subs { padding-right: 32px; }
-.ts-subrow__kind { flex-shrink: 0; min-width: 44px; margin: 0 var(--ts-space-1) 0 0; padding: 5px 8px 4px 8px; border-top-left-radius: 16px; border-top-right-radius: 16px; border-bottom-left-radius: 16px; border-bottom-right-radius: 16px; background-color: var(--ts-tonal); }
-.ts-subrow__kind > .ts-ibtn__disc { width: 24px; height: 22px; background-color: var(--ts-clear); border-width: 0; }
-.ts-subrow__kind > .ts-ibtn__disc > .ts-icon { width: 20px; height: 20px; }
-.ts-subrow__kind > .ts-ibtn__label { margin-top: 1px; font-size: 12px; }
+.ts-subrow--over .ts-subrow__subs { padding-right: var(--ts-space-6); }
+.ts-subrow__kind { flex-shrink: 0; min-width: var(--ts-icon-button-m); margin: 0 var(--ts-space-1) 0 0; padding: var(--ts-subrow-kind-pad-top) var(--ts-space-2) var(--ts-space-1) var(--ts-space-2); border-top-left-radius: var(--ts-subrow-kind-radius); border-top-right-radius: var(--ts-subrow-kind-radius); border-bottom-left-radius: var(--ts-subrow-kind-radius); border-bottom-right-radius: var(--ts-subrow-kind-radius); background-color: var(--ts-tonal); }
+.ts-subrow__kind > .ts-ibtn__disc { width: var(--ts-subrow-kind-disc-w); height: var(--ts-subrow-kind-disc-h); background-color: var(--ts-clear); border-width: 0; }
+.ts-subrow__kind > .ts-ibtn__disc > .ts-icon { width: var(--ts-subrow-kind-icon); height: var(--ts-subrow-kind-icon); }
+.ts-subrow__kind > .ts-ibtn__label { margin-top: 1px; font-size: var(--ts-subrow-kind-label); }
 .ts-subrow--alone.ts-subrow--layout-row > .ts-subrow__row {
     padding: 0 var(--ts-space-5) var(--ts-space-2) var(--ts-space-2);
-    border-top-left-radius: 18px; border-top-right-radius: 18px; border-bottom-left-radius: 18px; border-bottom-right-radius: 18px;
+    border-top-left-radius: var(--ts-subrow-row-radius); border-top-right-radius: var(--ts-subrow-row-radius); border-bottom-left-radius: var(--ts-subrow-row-radius); border-bottom-right-radius: var(--ts-subrow-row-radius);
     background-color: var(--ts-glass-read);
-    border-top-width: 3px; border-top-color: var(--ts-accent);
+    border-top-width: var(--ts-subrow-row-edge); border-top-color: var(--ts-accent);
 }
 .ts-subrow--alone.ts-subrow--layout-row > .ts-subrow__row > .ts-subrow__rule { display: none; }
 .ts-subrow--alone.ts-subrow--layout-row .ts-subrow__subs { padding-top: var(--ts-space-2); }
-.ts-subrow--layout-scroll { width: 120px; }
-.ts-subrow--layout-scroll > .ts-subrow__row { width: 120px; padding: 21px 12px 25px 12px; align-items: center; }
+.ts-subrow--layout-scroll { width: var(--ts-scroll-width); }
+.ts-subrow--layout-scroll > .ts-subrow__row { width: var(--ts-scroll-width); padding: var(--ts-scroll-pad-top) var(--ts-space-3) var(--ts-scroll-pad-bottom) var(--ts-space-3); align-items: center; }
 .ts-subrow--layout-scroll > .ts-subrow__row > .ts-subrow__paper { display: flex; }
 .ts-subrow--layout-scroll > .ts-subrow__row > .ts-subrow__rule { display: none; }
 .ts-subrow--layout-scroll .ts-subrow__subs { flex-direction: column; align-items: center; }
-.ts-subrow--layout-scroll .ts-subrow__kind { margin: 0; padding: 2px 0 6px 0; min-height: 54px; background-color: var(--ts-clear); }
-.ts-subrow--layout-scroll .ts-subrow__kind > .ts-ibtn__disc { width: 34px; height: 28px; border-top-left-radius: 11px; border-top-right-radius: 11px; border-bottom-left-radius: 11px; border-bottom-right-radius: 11px; border-width: 1.5px; border-color: rgba(62, 37, 12, 0.55); background-color: var(--ts-role-media); }
+.ts-subrow--layout-scroll .ts-subrow__kind { margin: 0; padding: var(--ts-scroll-kind-pad-top) 0 var(--ts-scroll-kind-pad-bottom) 0; min-height: var(--ts-scroll-kind-height); background-color: var(--ts-clear); }
+.ts-subrow--layout-scroll .ts-subrow__kind > .ts-ibtn__disc { width: var(--ts-scroll-kind-disc-w); height: var(--ts-scroll-kind-disc-h); border-top-left-radius: var(--ts-scroll-kind-disc-radius); border-top-right-radius: var(--ts-scroll-kind-disc-radius); border-bottom-left-radius: var(--ts-scroll-kind-disc-radius); border-bottom-right-radius: var(--ts-scroll-kind-disc-radius); border-width: var(--ts-scroll-kind-disc-edge); border-color: var(--ts-scroll-ink-edge); background-color: var(--ts-role-media); }
 .ts-subrow--layout-scroll .ts-subrow__kind > .ts-ibtn__disc > .ts-frame { display: none; }
-.ts-subrow--layout-scroll .ts-subrow__kind > .ts-ibtn__disc > .ts-icon { color: rgb(62, 37, 12); }
-.ts-subrow--layout-scroll .ts-subrow__kind > .ts-ibtn__label { color: rgb(62, 37, 12); font-size: 11.5px; }
-.ts-subrow--layout-scroll .ts-subrow__close { right: 12px; top: -2px; opacity: 1; }
+.ts-subrow--layout-scroll .ts-subrow__kind > .ts-ibtn__disc > .ts-icon { color: var(--ts-scroll-ink); }
+.ts-subrow--layout-scroll .ts-subrow__kind > .ts-ibtn__label { color: var(--ts-scroll-ink); font-size: var(--ts-scroll-kind-label); }
+.ts-subrow--layout-scroll .ts-subrow__close { right: var(--ts-space-3); top: var(--ts-scroll-close-top); opacity: 1; }
 .ts-subrow--layout-scroll .ts-subrow__close > .ts-ibtn__disc > .ts-frame { display: none; }
-.ts-subrow--layout-scroll .ts-subrow__close > .ts-ibtn__disc > .ts-icon { color: rgba(255, 236, 200, 0.9); }
+.ts-subrow--layout-scroll .ts-subrow__close > .ts-ibtn__disc > .ts-icon { color: var(--ts-scroll-close-ink); }
 
 /* Navigation bar (TsNavBar): the painted surface (Premium) or the hand frame (Playful), the items' row, the disc, the pill, the underline. */
 .ts-navbar { overflow: visible; }

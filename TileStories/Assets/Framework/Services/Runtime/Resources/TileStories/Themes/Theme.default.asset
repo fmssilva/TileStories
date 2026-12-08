@@ -26,6 +26,86 @@ MonoBehaviour:
       role: --ts-line
       state: 1
       note: 
+    - name: --ts-scroll-wood-light
+      value: {r: 0.8509804, g: 0.65882355, b: 0.40784314, a: 1}
+      role: 
+      state: 1
+      note: 
+    - name: --ts-scroll-wood-mid
+      value: {r: 0.6901961, g: 0.47843137, b: 0.23529412, a: 1}
+      role: 
+      state: 1
+      note: 
+    - name: --ts-scroll-wood-deep
+      value: {r: 0.47843137, g: 0.2901961, b: 0.11764706, a: 1}
+      role: 
+      state: 1
+      note: 
+    - name: --ts-scroll-wood-edge
+      value: {r: 0.2901961, g: 0.16862746, b: 0.0627451, a: 1}
+      role: 
+      state: 1
+      note: 
+    - name: --ts-scroll-wood-knob
+      value: {r: 0.5411765, g: 0.34509805, b: 0.15686275, a: 1}
+      role: 
+      state: 1
+      note: 
+    - name: --ts-scroll-wood-handle
+      value: {r: 0.3529412, g: 0.20392157, b: 0.078431375, a: 1}
+      role: 
+      state: 1
+      note: 
+    - name: --ts-scroll-paper-rim
+      value: {r: 0.7882353, g: 0.6039216, b: 0.36078432, a: 1}
+      role: 
+      state: 1
+      note: 
+    - name: --ts-scroll-paper-mid
+      value: {r: 0.9372549, g: 0.84705883, b: 0.65882355, a: 1}
+      role: 
+      state: 1
+      note: 
+    - name: --ts-scroll-paper-side
+      value: {r: 0.8901961, g: 0.76862746, b: 0.56078434, a: 1}
+      role: 
+      state: 1
+      note: 
+    - name: --ts-scroll-paper-edge
+      value: {r: 0.6039216, g: 0.41568628, b: 0.18039216, a: 1}
+      role: 
+      state: 1
+      note: 
+    - name: --ts-scroll-shadow-top
+      value: {r: 0.3529412, g: 0.20392157, b: 0.078431375, a: 0.22}
+      role: 
+      state: 1
+      note: 
+    - name: --ts-scroll-shadow-bottom
+      value: {r: 0.3529412, g: 0.20392157, b: 0.078431375, a: 0.18}
+      role: 
+      state: 1
+      note: 
+    - name: --ts-scroll-sheen
+      value: {r: 1, g: 0.9254902, b: 0.78431374, a: 0.55}
+      role: 
+      state: 1
+      note: 
+    - name: --ts-scroll-ink
+      value: {r: 0.24313726, g: 0.14509805, b: 0.047058824, a: 1}
+      role: 
+      state: 1
+      note: 
+    - name: --ts-scroll-ink-edge
+      value: {r: 0.24313726, g: 0.14509805, b: 0.047058824, a: 0.55}
+      role: 
+      state: 1
+      note: 
+    - name: --ts-scroll-close-ink
+      value: {r: 1, g: 0.9254902, b: 0.78431374, a: 0.9}
+      role: 
+      state: 1
+      note: 
     lengths:
     - name: --ts-line-width
       value:
@@ -497,6 +577,230 @@ MonoBehaviour:
       role: --ts-radius-m
       state: 1
       note: 
+    - name: --ts-fullballoon-w
+      value:
+        value: 44
+        unit: 0
+      role: 
+      state: 1
+      note: 
+    - name: --ts-fullballoon-h
+      value:
+        value: 54
+        unit: 0
+      role: 
+      state: 1
+      note: 
+    - name: --ts-fullballoon-foot
+      value:
+        value: 8
+        unit: 0
+      role: 
+      state: 1
+      note: 
+    - name: --ts-fullballoon-icon
+      value:
+        value: 24
+        unit: 0
+      role: 
+      state: 1
+      note: 
+    - name: --ts-subrow-close
+      value:
+        value: 28
+        unit: 0
+      role: 
+      state: 1
+      note: 
+    - name: --ts-subrow-close-icon
+      value:
+        value: 16
+        unit: 0
+      role: 
+      state: 1
+      note: 
+    - name: --ts-subrow-kind-pad-top
+      value:
+        value: 5
+        unit: 0
+      role: 
+      state: 1
+      note: 
+    - name: --ts-subrow-kind-radius
+      value:
+        value: 16
+        unit: 0
+      role: 
+      state: 1
+      note: 
+    - name: --ts-subrow-kind-disc-w
+      value:
+        value: 24
+        unit: 0
+      role: 
+      state: 1
+      note: 
+    - name: --ts-subrow-kind-disc-h
+      value:
+        value: 22
+        unit: 0
+      role: 
+      state: 1
+      note: 
+    - name: --ts-subrow-kind-icon
+      value:
+        value: 20
+        unit: 0
+      role: 
+      state: 1
+      note: 
+    - name: --ts-subrow-kind-label
+      value:
+        value: 13
+        unit: 0
+      role: 
+      state: 1
+      note: 
+    - name: --ts-subrow-row-radius
+      value:
+        value: 18
+        unit: 0
+      role: 
+      state: 1
+      note: 
+    - name: --ts-subrow-row-edge
+      value:
+        value: 3
+        unit: 0
+      role: 
+      state: 1
+      note: 
+    - name: --ts-scroll-width
+      value:
+        value: 120
+        unit: 0
+      role: 
+      state: 1
+      note: 
+    - name: --ts-scroll-pad-top
+      value:
+        value: 21
+        unit: 0
+      role: 
+      state: 1
+      note: 
+    - name: --ts-scroll-pad-bottom
+      value:
+        value: 25
+        unit: 0
+      role: 
+      state: 1
+      note: 
+    - name: --ts-scroll-kind-pad-top
+      value:
+        value: 2
+        unit: 0
+      role: 
+      state: 1
+      note: 
+    - name: --ts-scroll-kind-pad-bottom
+      value:
+        value: 6
+        unit: 0
+      role: 
+      state: 1
+      note: 
+    - name: --ts-scroll-kind-height
+      value:
+        value: 54
+        unit: 0
+      role: 
+      state: 1
+      note: 
+    - name: --ts-scroll-kind-disc-w
+      value:
+        value: 34
+        unit: 0
+      role: 
+      state: 1
+      note: 
+    - name: --ts-scroll-kind-disc-h
+      value:
+        value: 28
+        unit: 0
+      role: 
+      state: 1
+      note: 
+    - name: --ts-scroll-kind-disc-radius
+      value:
+        value: 11
+        unit: 0
+      role: 
+      state: 1
+      note: 
+    - name: --ts-scroll-kind-disc-edge
+      value:
+        value: 1.5
+        unit: 0
+      role: 
+      state: 1
+      note: 
+    - name: --ts-scroll-kind-label
+      value:
+        value: 13
+        unit: 0
+      role: 
+      state: 1
+      note: 
+    - name: --ts-scroll-close-top
+      value:
+        value: -2
+        unit: 0
+      role: 
+      state: 1
+      note: 
+    - name: --ts-edge-chevron
+      value:
+        value: 26
+        unit: 0
+      role: 
+      state: 1
+      note: 
+    - name: --ts-edge-small-w
+      value:
+        value: 210
+        unit: 0
+      role: 
+      state: 1
+      note: 
+    - name: --ts-edge-small-h
+      value:
+        value: 64
+        unit: 0
+      role: 
+      state: 1
+      note: 
+    - name: --ts-edge-small-photo
+      value:
+        value: 52
+        unit: 0
+      role: 
+      state: 1
+      note: 
+    - name: --ts-edge-small-pad
+      value:
+        value: 6
+        unit: 0
+      role: 
+      state: 1
+      note: 
+    - name: --ts-edge-small-gap
+      value:
+        value: 8
+        unit: 0
+      role: 
+      state: 1
+      note: 
     numbers:
     - name: --ts-arch-rise
       value: 0.32
@@ -671,6 +975,11 @@ MonoBehaviour:
       note: 
     - name: --ts-stagger
       value: 0.04
+      role: 
+      state: 3
+      note: 
+    - name: --ts-duration-blink
+      value: 1.2
       role: 
       state: 3
       note: 
@@ -6898,8 +7207,50 @@ MonoBehaviour:
           role: 
           state: 3
           note: 
-        lengths: []
+        lengths:
+        - name: --ts-glow-ring-w
+          value:
+            value: 2
+            unit: 0
+          role: 
+          state: 3
+          note: 
         numbers:
+        - name: --ts-glow-ring-a
+          value: 1
+          role: 
+          state: 3
+          note: 
+        - name: --ts-glow-halo-a
+          value: 0.42
+          role: 
+          state: 3
+          note: 
+        - name: --ts-glow-halo-blur
+          value: 12
+          role: 
+          state: 3
+          note: 
+        - name: --ts-glow-halo-spread
+          value: 2
+          role: 
+          state: 3
+          note: 
+        - name: --ts-glow-edge-peak
+          value: 0.72
+          role: 
+          state: 3
+          note: 
+        - name: --ts-glow-edge-mid
+          value: 0.24
+          role: 
+          state: 3
+          note: 
+        - name: --ts-glow-burst
+          value: 1
+          role: 
+          state: 3
+          note: 
         - name: --ts-glass-opacity
           value: 0.82
           role: 
@@ -7002,8 +7353,50 @@ MonoBehaviour:
           role: 
           state: 3
           note: 
-        lengths: []
+        lengths:
+        - name: --ts-glow-ring-w
+          value:
+            value: 1.5
+            unit: 0
+          role: 
+          state: 3
+          note: 
         numbers:
+        - name: --ts-glow-ring-a
+          value: 0.78
+          role: 
+          state: 3
+          note: 
+        - name: --ts-glow-halo-a
+          value: 0.22
+          role: 
+          state: 3
+          note: 
+        - name: --ts-glow-halo-blur
+          value: 10
+          role: 
+          state: 3
+          note: 
+        - name: --ts-glow-halo-spread
+          value: 0
+          role: 
+          state: 3
+          note: 
+        - name: --ts-glow-edge-peak
+          value: 0.4
+          role: 
+          state: 3
+          note: 
+        - name: --ts-glow-edge-mid
+          value: 0.12
+          role: 
+          state: 3
+          note: 
+        - name: --ts-glow-burst
+          value: 0.55
+          role: 
+          state: 3
+          note: 
         - name: --ts-glass-opacity
           value: 0.92
           role: 
@@ -7784,8 +8177,50 @@ MonoBehaviour:
           role: 
           state: 3
           note: 
-        lengths: []
-        numbers: []
+        lengths:
+        - name: --ts-glow-ring-w
+          value:
+            value: 2
+            unit: 0
+          role: 
+          state: 3
+          note: 
+        numbers:
+        - name: --ts-glow-ring-a
+          value: 1
+          role: 
+          state: 3
+          note: 
+        - name: --ts-glow-halo-a
+          value: 0.4
+          role: 
+          state: 3
+          note: 
+        - name: --ts-glow-halo-blur
+          value: 11
+          role: 
+          state: 3
+          note: 
+        - name: --ts-glow-halo-spread
+          value: 1
+          role: 
+          state: 3
+          note: 
+        - name: --ts-glow-edge-peak
+          value: 0.66
+          role: 
+          state: 3
+          note: 
+        - name: --ts-glow-edge-mid
+          value: 0.22
+          role: 
+          state: 3
+          note: 
+        - name: --ts-glow-burst
+          value: 1
+          role: 
+          state: 3
+          note: 
         durations: []
         easings: []
         fontStyles: []
@@ -8150,8 +8585,50 @@ MonoBehaviour:
           role: 
           state: 3
           note: 
-        lengths: []
-        numbers: []
+        lengths:
+        - name: --ts-glow-ring-w
+          value:
+            value: 1.5
+            unit: 0
+          role: 
+          state: 3
+          note: 
+        numbers:
+        - name: --ts-glow-ring-a
+          value: 0.75
+          role: 
+          state: 3
+          note: 
+        - name: --ts-glow-halo-a
+          value: 0.2
+          role: 
+          state: 3
+          note: 
+        - name: --ts-glow-halo-blur
+          value: 9
+          role: 
+          state: 3
+          note: 
+        - name: --ts-glow-halo-spread
+          value: 0
+          role: 
+          state: 3
+          note: 
+        - name: --ts-glow-edge-peak
+          value: 0.38
+          role: 
+          state: 3
+          note: 
+        - name: --ts-glow-edge-mid
+          value: 0.1
+          role: 
+          state: 3
+          note: 
+        - name: --ts-glow-burst
+          value: 0.65
+          role: 
+          state: 3
+          note: 
         durations: []
         easings: []
         fontStyles: []

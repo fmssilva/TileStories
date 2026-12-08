@@ -21,6 +21,86 @@
      "name": "--ts-control-edge",
      "value": "--ts-line",
      "state": "approved"
+    },
+    {
+     "name": "--ts-scroll-wood-light",
+     "value": "#D9A868",
+     "state": "approved"
+    },
+    {
+     "name": "--ts-scroll-wood-mid",
+     "value": "#B07A3C",
+     "state": "approved"
+    },
+    {
+     "name": "--ts-scroll-wood-deep",
+     "value": "#7A4A1E",
+     "state": "approved"
+    },
+    {
+     "name": "--ts-scroll-wood-edge",
+     "value": "#4A2B10",
+     "state": "approved"
+    },
+    {
+     "name": "--ts-scroll-wood-knob",
+     "value": "#8A5828",
+     "state": "approved"
+    },
+    {
+     "name": "--ts-scroll-wood-handle",
+     "value": "#5A3414",
+     "state": "approved"
+    },
+    {
+     "name": "--ts-scroll-paper-rim",
+     "value": "#C99A5C",
+     "state": "approved"
+    },
+    {
+     "name": "--ts-scroll-paper-mid",
+     "value": "#EFD8A8",
+     "state": "approved"
+    },
+    {
+     "name": "--ts-scroll-paper-side",
+     "value": "#E3C48F",
+     "state": "approved"
+    },
+    {
+     "name": "--ts-scroll-paper-edge",
+     "value": "#9A6A2E",
+     "state": "approved"
+    },
+    {
+     "name": "--ts-scroll-shadow-top",
+     "value": "#5A3414@0.22",
+     "state": "approved"
+    },
+    {
+     "name": "--ts-scroll-shadow-bottom",
+     "value": "#5A3414@0.18",
+     "state": "approved"
+    },
+    {
+     "name": "--ts-scroll-sheen",
+     "value": "#FFECC8@0.55",
+     "state": "approved"
+    },
+    {
+     "name": "--ts-scroll-ink",
+     "value": "#3E250C",
+     "state": "approved"
+    },
+    {
+     "name": "--ts-scroll-ink-edge",
+     "value": "#3E250C@0.55",
+     "state": "approved"
+    },
+    {
+     "name": "--ts-scroll-close-ink",
+     "value": "#FFECC8@0.9",
+     "state": "approved"
     }
    ],
    "lengths": [
@@ -358,6 +438,166 @@
      "name": "--ts-radius-card",
      "value": "--ts-radius-m",
      "state": "approved"
+    },
+    {
+     "name": "--ts-fullballoon-w",
+     "value": "44px",
+     "state": "approved"
+    },
+    {
+     "name": "--ts-fullballoon-h",
+     "value": "54px",
+     "state": "approved"
+    },
+    {
+     "name": "--ts-fullballoon-foot",
+     "value": "8px",
+     "state": "approved"
+    },
+    {
+     "name": "--ts-fullballoon-icon",
+     "value": "24px",
+     "state": "approved"
+    },
+    {
+     "name": "--ts-subrow-close",
+     "value": "28px",
+     "state": "approved"
+    },
+    {
+     "name": "--ts-subrow-close-icon",
+     "value": "16px",
+     "state": "approved"
+    },
+    {
+     "name": "--ts-subrow-kind-pad-top",
+     "value": "5px",
+     "state": "approved"
+    },
+    {
+     "name": "--ts-subrow-kind-radius",
+     "value": "16px",
+     "state": "approved"
+    },
+    {
+     "name": "--ts-subrow-kind-disc-w",
+     "value": "24px",
+     "state": "approved"
+    },
+    {
+     "name": "--ts-subrow-kind-disc-h",
+     "value": "22px",
+     "state": "approved"
+    },
+    {
+     "name": "--ts-subrow-kind-icon",
+     "value": "20px",
+     "state": "approved"
+    },
+    {
+     "name": "--ts-subrow-kind-label",
+     "value": "13px",
+     "state": "approved"
+    },
+    {
+     "name": "--ts-subrow-row-radius",
+     "value": "18px",
+     "state": "approved"
+    },
+    {
+     "name": "--ts-subrow-row-edge",
+     "value": "3px",
+     "state": "approved"
+    },
+    {
+     "name": "--ts-scroll-width",
+     "value": "120px",
+     "state": "approved"
+    },
+    {
+     "name": "--ts-scroll-pad-top",
+     "value": "21px",
+     "state": "approved"
+    },
+    {
+     "name": "--ts-scroll-pad-bottom",
+     "value": "25px",
+     "state": "approved"
+    },
+    {
+     "name": "--ts-scroll-kind-pad-top",
+     "value": "2px",
+     "state": "approved"
+    },
+    {
+     "name": "--ts-scroll-kind-pad-bottom",
+     "value": "6px",
+     "state": "approved"
+    },
+    {
+     "name": "--ts-scroll-kind-height",
+     "value": "54px",
+     "state": "approved"
+    },
+    {
+     "name": "--ts-scroll-kind-disc-w",
+     "value": "34px",
+     "state": "approved"
+    },
+    {
+     "name": "--ts-scroll-kind-disc-h",
+     "value": "28px",
+     "state": "approved"
+    },
+    {
+     "name": "--ts-scroll-kind-disc-radius",
+     "value": "11px",
+     "state": "approved"
+    },
+    {
+     "name": "--ts-scroll-kind-disc-edge",
+     "value": "1.5px",
+     "state": "approved"
+    },
+    {
+     "name": "--ts-scroll-kind-label",
+     "value": "13px",
+     "state": "approved"
+    },
+    {
+     "name": "--ts-scroll-close-top",
+     "value": "-2px",
+     "state": "approved"
+    },
+    {
+     "name": "--ts-edge-chevron",
+     "value": "26px",
+     "state": "approved"
+    },
+    {
+     "name": "--ts-edge-small-w",
+     "value": "210px",
+     "state": "approved"
+    },
+    {
+     "name": "--ts-edge-small-h",
+     "value": "64px",
+     "state": "approved"
+    },
+    {
+     "name": "--ts-edge-small-photo",
+     "value": "52px",
+     "state": "approved"
+    },
+    {
+     "name": "--ts-edge-small-pad",
+     "value": "6px",
+     "state": "approved"
+    },
+    {
+     "name": "--ts-edge-small-gap",
+     "value": "8px",
+     "state": "approved"
     }
    ],
    "numbers": [
@@ -566,6 +806,11 @@
     {
      "name": "--ts-stagger",
      "value": "0.04s",
+     "state": "developer"
+    },
+    {
+     "name": "--ts-duration-blink",
+     "value": "1.2s",
      "state": "developer"
     },
     {
@@ -5279,7 +5524,49 @@
          "state": "developer"
         }
        ],
+       "lengths": [
+        {
+         "name": "--ts-glow-ring-w",
+         "value": "2px",
+         "state": "developer"
+        }
+       ],
        "numbers": [
+        {
+         "name": "--ts-glow-ring-a",
+         "value": "1",
+         "state": "developer"
+        },
+        {
+         "name": "--ts-glow-halo-a",
+         "value": "0.42",
+         "state": "developer"
+        },
+        {
+         "name": "--ts-glow-halo-blur",
+         "value": "12",
+         "state": "developer"
+        },
+        {
+         "name": "--ts-glow-halo-spread",
+         "value": "2",
+         "state": "developer"
+        },
+        {
+         "name": "--ts-glow-edge-peak",
+         "value": "0.72",
+         "state": "developer"
+        },
+        {
+         "name": "--ts-glow-edge-mid",
+         "value": "0.24",
+         "state": "developer"
+        },
+        {
+         "name": "--ts-glow-burst",
+         "value": "1",
+         "state": "developer"
+        },
         {
          "name": "--ts-glass-opacity",
          "value": "0.82",
@@ -5374,7 +5661,49 @@
          "state": "developer"
         }
        ],
+       "lengths": [
+        {
+         "name": "--ts-glow-ring-w",
+         "value": "1.5px",
+         "state": "developer"
+        }
+       ],
        "numbers": [
+        {
+         "name": "--ts-glow-ring-a",
+         "value": "0.78",
+         "state": "developer"
+        },
+        {
+         "name": "--ts-glow-halo-a",
+         "value": "0.22",
+         "state": "developer"
+        },
+        {
+         "name": "--ts-glow-halo-blur",
+         "value": "10",
+         "state": "developer"
+        },
+        {
+         "name": "--ts-glow-halo-spread",
+         "value": "0",
+         "state": "developer"
+        },
+        {
+         "name": "--ts-glow-edge-peak",
+         "value": "0.4",
+         "state": "developer"
+        },
+        {
+         "name": "--ts-glow-edge-mid",
+         "value": "0.12",
+         "state": "developer"
+        },
+        {
+         "name": "--ts-glow-burst",
+         "value": "0.55",
+         "state": "developer"
+        },
         {
          "name": "--ts-glass-opacity",
          "value": "0.92",
@@ -6068,6 +6397,50 @@
          "value": "#FFFFFF",
          "state": "developer"
         }
+       ],
+       "lengths": [
+        {
+         "name": "--ts-glow-ring-w",
+         "value": "2px",
+         "state": "developer"
+        }
+       ],
+       "numbers": [
+        {
+         "name": "--ts-glow-ring-a",
+         "value": "1",
+         "state": "developer"
+        },
+        {
+         "name": "--ts-glow-halo-a",
+         "value": "0.4",
+         "state": "developer"
+        },
+        {
+         "name": "--ts-glow-halo-blur",
+         "value": "11",
+         "state": "developer"
+        },
+        {
+         "name": "--ts-glow-halo-spread",
+         "value": "1",
+         "state": "developer"
+        },
+        {
+         "name": "--ts-glow-edge-peak",
+         "value": "0.66",
+         "state": "developer"
+        },
+        {
+         "name": "--ts-glow-edge-mid",
+         "value": "0.22",
+         "state": "developer"
+        },
+        {
+         "name": "--ts-glow-burst",
+         "value": "1",
+         "state": "developer"
+        }
        ]
       }
      },
@@ -6413,6 +6786,50 @@
         {
          "name": "--ts-on-danger",
          "value": "#2B0A07",
+         "state": "developer"
+        }
+       ],
+       "lengths": [
+        {
+         "name": "--ts-glow-ring-w",
+         "value": "1.5px",
+         "state": "developer"
+        }
+       ],
+       "numbers": [
+        {
+         "name": "--ts-glow-ring-a",
+         "value": "0.75",
+         "state": "developer"
+        },
+        {
+         "name": "--ts-glow-halo-a",
+         "value": "0.2",
+         "state": "developer"
+        },
+        {
+         "name": "--ts-glow-halo-blur",
+         "value": "9",
+         "state": "developer"
+        },
+        {
+         "name": "--ts-glow-halo-spread",
+         "value": "0",
+         "state": "developer"
+        },
+        {
+         "name": "--ts-glow-edge-peak",
+         "value": "0.38",
+         "state": "developer"
+        },
+        {
+         "name": "--ts-glow-edge-mid",
+         "value": "0.1",
+         "state": "developer"
+        },
+        {
+         "name": "--ts-glow-burst",
+         "value": "0.65",
          "state": "developer"
         }
        ]
@@ -7810,6 +8227,25 @@
     },
     {
      "file": "nav.css",
+     "selector": ".ts-style-balloons .ts-hi",
+     "decls": [
+      "--hand:circle",
+      "--hand-face:var(--ts-accent)",
+      "--hand-lip:var(--ts-outline-width)",
+      "--hand-lip-x:var(--ts-outline-width)",
+      "--hand-lip-col:var(--ts-shadow-hard)",
+      "--hand-volume:on"
+     ]
+    },
+    {
+     "file": "nav.css",
+     "selector": ".ts-style-balloons .gbtn.ts-hi",
+     "decls": [
+      "--hand:pill"
+     ]
+    },
+    {
+     "file": "nav.css",
      "selector": ".ts-style-balloons .ts-navbar",
      "decls": [
       "--hand:box",
@@ -7871,10 +8307,9 @@
      "selector": ".ts-style-balloons .ts-subrow__rule",
      "decls": [
       "--hand:pill",
-      "--hand-face:var(--ts-ink)",
-      "--hand-ink:var(--ts-ink)",
+      "--hand-face:var(--ts-accent)",
       "--hand-lip:0",
-      "--hand-lw:.5",
+      "--hand-lw:.6",
       "--hand-shine:none",
       "--hand-breaks:0"
      ]
@@ -8610,6 +9045,70 @@
       "#6F665A"
      ],
      [
+      "--ts-scroll-wood-light",
+      "#D9A868"
+     ],
+     [
+      "--ts-scroll-wood-mid",
+      "#B07A3C"
+     ],
+     [
+      "--ts-scroll-wood-deep",
+      "#7A4A1E"
+     ],
+     [
+      "--ts-scroll-wood-edge",
+      "#4A2B10"
+     ],
+     [
+      "--ts-scroll-wood-knob",
+      "#8A5828"
+     ],
+     [
+      "--ts-scroll-wood-handle",
+      "#5A3414"
+     ],
+     [
+      "--ts-scroll-paper-rim",
+      "#C99A5C"
+     ],
+     [
+      "--ts-scroll-paper-mid",
+      "#EFD8A8"
+     ],
+     [
+      "--ts-scroll-paper-side",
+      "#E3C48F"
+     ],
+     [
+      "--ts-scroll-paper-edge",
+      "#9A6A2E"
+     ],
+     [
+      "--ts-scroll-shadow-top",
+      "#5A3414@0.22"
+     ],
+     [
+      "--ts-scroll-shadow-bottom",
+      "#5A3414@0.18"
+     ],
+     [
+      "--ts-scroll-sheen",
+      "#FFECC8@0.55"
+     ],
+     [
+      "--ts-scroll-ink",
+      "#3E250C"
+     ],
+     [
+      "--ts-scroll-ink-edge",
+      "#3E250C@0.55"
+     ],
+     [
+      "--ts-scroll-close-ink",
+      "#FFECC8@0.9"
+     ],
+     [
       "--ts-line-width",
       "1px"
      ],
@@ -8878,6 +9377,134 @@
       "12px"
      ],
      [
+      "--ts-fullballoon-w",
+      "44px"
+     ],
+     [
+      "--ts-fullballoon-h",
+      "54px"
+     ],
+     [
+      "--ts-fullballoon-foot",
+      "8px"
+     ],
+     [
+      "--ts-fullballoon-icon",
+      "24px"
+     ],
+     [
+      "--ts-subrow-close",
+      "28px"
+     ],
+     [
+      "--ts-subrow-close-icon",
+      "16px"
+     ],
+     [
+      "--ts-subrow-kind-pad-top",
+      "5px"
+     ],
+     [
+      "--ts-subrow-kind-radius",
+      "16px"
+     ],
+     [
+      "--ts-subrow-kind-disc-w",
+      "24px"
+     ],
+     [
+      "--ts-subrow-kind-disc-h",
+      "22px"
+     ],
+     [
+      "--ts-subrow-kind-icon",
+      "20px"
+     ],
+     [
+      "--ts-subrow-kind-label",
+      "13px"
+     ],
+     [
+      "--ts-subrow-row-radius",
+      "18px"
+     ],
+     [
+      "--ts-subrow-row-edge",
+      "3px"
+     ],
+     [
+      "--ts-scroll-width",
+      "120px"
+     ],
+     [
+      "--ts-scroll-pad-top",
+      "21px"
+     ],
+     [
+      "--ts-scroll-pad-bottom",
+      "25px"
+     ],
+     [
+      "--ts-scroll-kind-pad-top",
+      "2px"
+     ],
+     [
+      "--ts-scroll-kind-pad-bottom",
+      "6px"
+     ],
+     [
+      "--ts-scroll-kind-height",
+      "54px"
+     ],
+     [
+      "--ts-scroll-kind-disc-w",
+      "34px"
+     ],
+     [
+      "--ts-scroll-kind-disc-h",
+      "28px"
+     ],
+     [
+      "--ts-scroll-kind-disc-radius",
+      "11px"
+     ],
+     [
+      "--ts-scroll-kind-disc-edge",
+      "1.5px"
+     ],
+     [
+      "--ts-scroll-kind-label",
+      "13px"
+     ],
+     [
+      "--ts-scroll-close-top",
+      "-2px"
+     ],
+     [
+      "--ts-edge-chevron",
+      "26px"
+     ],
+     [
+      "--ts-edge-small-w",
+      "210px"
+     ],
+     [
+      "--ts-edge-small-h",
+      "64px"
+     ],
+     [
+      "--ts-edge-small-photo",
+      "52px"
+     ],
+     [
+      "--ts-edge-small-pad",
+      "6px"
+     ],
+     [
+      "--ts-edge-small-gap",
+      "8px"
+     ],
+     [
       "--ts-layer-sheet",
       "10"
      ],
@@ -9036,6 +9663,10 @@
      [
       "--ts-stagger",
       "0.04s"
+     ],
+     [
+      "--ts-duration-blink",
+      "1.2s"
      ],
      [
       "--ts-duration-spring",
@@ -10206,6 +10837,38 @@
       "#FBFAF7"
      ],
      [
+      "--ts-glow-ring-w",
+      "2px"
+     ],
+     [
+      "--ts-glow-ring-a",
+      "1"
+     ],
+     [
+      "--ts-glow-halo-a",
+      "0.42"
+     ],
+     [
+      "--ts-glow-halo-blur",
+      "12"
+     ],
+     [
+      "--ts-glow-halo-spread",
+      "2"
+     ],
+     [
+      "--ts-glow-edge-peak",
+      "0.72"
+     ],
+     [
+      "--ts-glow-edge-mid",
+      "0.24"
+     ],
+     [
+      "--ts-glow-burst",
+      "1"
+     ],
+     [
       "--ts-glass-opacity",
       "0.82"
      ],
@@ -10476,6 +11139,70 @@
       "#9A9181"
      ],
      [
+      "--ts-scroll-wood-light",
+      "#D9A868"
+     ],
+     [
+      "--ts-scroll-wood-mid",
+      "#B07A3C"
+     ],
+     [
+      "--ts-scroll-wood-deep",
+      "#7A4A1E"
+     ],
+     [
+      "--ts-scroll-wood-edge",
+      "#4A2B10"
+     ],
+     [
+      "--ts-scroll-wood-knob",
+      "#8A5828"
+     ],
+     [
+      "--ts-scroll-wood-handle",
+      "#5A3414"
+     ],
+     [
+      "--ts-scroll-paper-rim",
+      "#C99A5C"
+     ],
+     [
+      "--ts-scroll-paper-mid",
+      "#EFD8A8"
+     ],
+     [
+      "--ts-scroll-paper-side",
+      "#E3C48F"
+     ],
+     [
+      "--ts-scroll-paper-edge",
+      "#9A6A2E"
+     ],
+     [
+      "--ts-scroll-shadow-top",
+      "#5A3414@0.22"
+     ],
+     [
+      "--ts-scroll-shadow-bottom",
+      "#5A3414@0.18"
+     ],
+     [
+      "--ts-scroll-sheen",
+      "#FFECC8@0.55"
+     ],
+     [
+      "--ts-scroll-ink",
+      "#3E250C"
+     ],
+     [
+      "--ts-scroll-ink-edge",
+      "#3E250C@0.55"
+     ],
+     [
+      "--ts-scroll-close-ink",
+      "#FFECC8@0.9"
+     ],
+     [
       "--ts-line-width",
       "1px"
      ],
@@ -10744,6 +11471,134 @@
       "12px"
      ],
      [
+      "--ts-fullballoon-w",
+      "44px"
+     ],
+     [
+      "--ts-fullballoon-h",
+      "54px"
+     ],
+     [
+      "--ts-fullballoon-foot",
+      "8px"
+     ],
+     [
+      "--ts-fullballoon-icon",
+      "24px"
+     ],
+     [
+      "--ts-subrow-close",
+      "28px"
+     ],
+     [
+      "--ts-subrow-close-icon",
+      "16px"
+     ],
+     [
+      "--ts-subrow-kind-pad-top",
+      "5px"
+     ],
+     [
+      "--ts-subrow-kind-radius",
+      "16px"
+     ],
+     [
+      "--ts-subrow-kind-disc-w",
+      "24px"
+     ],
+     [
+      "--ts-subrow-kind-disc-h",
+      "22px"
+     ],
+     [
+      "--ts-subrow-kind-icon",
+      "20px"
+     ],
+     [
+      "--ts-subrow-kind-label",
+      "13px"
+     ],
+     [
+      "--ts-subrow-row-radius",
+      "18px"
+     ],
+     [
+      "--ts-subrow-row-edge",
+      "3px"
+     ],
+     [
+      "--ts-scroll-width",
+      "120px"
+     ],
+     [
+      "--ts-scroll-pad-top",
+      "21px"
+     ],
+     [
+      "--ts-scroll-pad-bottom",
+      "25px"
+     ],
+     [
+      "--ts-scroll-kind-pad-top",
+      "2px"
+     ],
+     [
+      "--ts-scroll-kind-pad-bottom",
+      "6px"
+     ],
+     [
+      "--ts-scroll-kind-height",
+      "54px"
+     ],
+     [
+      "--ts-scroll-kind-disc-w",
+      "34px"
+     ],
+     [
+      "--ts-scroll-kind-disc-h",
+      "28px"
+     ],
+     [
+      "--ts-scroll-kind-disc-radius",
+      "11px"
+     ],
+     [
+      "--ts-scroll-kind-disc-edge",
+      "1.5px"
+     ],
+     [
+      "--ts-scroll-kind-label",
+      "13px"
+     ],
+     [
+      "--ts-scroll-close-top",
+      "-2px"
+     ],
+     [
+      "--ts-edge-chevron",
+      "26px"
+     ],
+     [
+      "--ts-edge-small-w",
+      "210px"
+     ],
+     [
+      "--ts-edge-small-h",
+      "64px"
+     ],
+     [
+      "--ts-edge-small-photo",
+      "52px"
+     ],
+     [
+      "--ts-edge-small-pad",
+      "6px"
+     ],
+     [
+      "--ts-edge-small-gap",
+      "8px"
+     ],
+     [
       "--ts-layer-sheet",
       "10"
      ],
@@ -10902,6 +11757,10 @@
      [
       "--ts-stagger",
       "0.04s"
+     ],
+     [
+      "--ts-duration-blink",
+      "1.2s"
      ],
      [
       "--ts-duration-spring",
@@ -12072,6 +12931,38 @@
       "#1A1B1E"
      ],
      [
+      "--ts-glow-ring-w",
+      "1.5px"
+     ],
+     [
+      "--ts-glow-ring-a",
+      "0.78"
+     ],
+     [
+      "--ts-glow-halo-a",
+      "0.22"
+     ],
+     [
+      "--ts-glow-halo-blur",
+      "10"
+     ],
+     [
+      "--ts-glow-halo-spread",
+      "0"
+     ],
+     [
+      "--ts-glow-edge-peak",
+      "0.4"
+     ],
+     [
+      "--ts-glow-edge-mid",
+      "0.12"
+     ],
+     [
+      "--ts-glow-burst",
+      "0.55"
+     ],
+     [
       "--ts-glass-opacity",
       "0.92"
      ],
@@ -12342,6 +13233,70 @@
       "#6F665A"
      ],
      [
+      "--ts-scroll-wood-light",
+      "#D9A868"
+     ],
+     [
+      "--ts-scroll-wood-mid",
+      "#B07A3C"
+     ],
+     [
+      "--ts-scroll-wood-deep",
+      "#7A4A1E"
+     ],
+     [
+      "--ts-scroll-wood-edge",
+      "#4A2B10"
+     ],
+     [
+      "--ts-scroll-wood-knob",
+      "#8A5828"
+     ],
+     [
+      "--ts-scroll-wood-handle",
+      "#5A3414"
+     ],
+     [
+      "--ts-scroll-paper-rim",
+      "#C99A5C"
+     ],
+     [
+      "--ts-scroll-paper-mid",
+      "#EFD8A8"
+     ],
+     [
+      "--ts-scroll-paper-side",
+      "#E3C48F"
+     ],
+     [
+      "--ts-scroll-paper-edge",
+      "#9A6A2E"
+     ],
+     [
+      "--ts-scroll-shadow-top",
+      "#5A3414@0.22"
+     ],
+     [
+      "--ts-scroll-shadow-bottom",
+      "#5A3414@0.18"
+     ],
+     [
+      "--ts-scroll-sheen",
+      "#FFECC8@0.55"
+     ],
+     [
+      "--ts-scroll-ink",
+      "#3E250C"
+     ],
+     [
+      "--ts-scroll-ink-edge",
+      "#3E250C@0.55"
+     ],
+     [
+      "--ts-scroll-close-ink",
+      "#FFECC8@0.9"
+     ],
+     [
       "--ts-line-width",
       "1px"
      ],
@@ -12610,6 +13565,134 @@
       "16px"
      ],
      [
+      "--ts-fullballoon-w",
+      "44px"
+     ],
+     [
+      "--ts-fullballoon-h",
+      "54px"
+     ],
+     [
+      "--ts-fullballoon-foot",
+      "8px"
+     ],
+     [
+      "--ts-fullballoon-icon",
+      "24px"
+     ],
+     [
+      "--ts-subrow-close",
+      "28px"
+     ],
+     [
+      "--ts-subrow-close-icon",
+      "16px"
+     ],
+     [
+      "--ts-subrow-kind-pad-top",
+      "5px"
+     ],
+     [
+      "--ts-subrow-kind-radius",
+      "16px"
+     ],
+     [
+      "--ts-subrow-kind-disc-w",
+      "24px"
+     ],
+     [
+      "--ts-subrow-kind-disc-h",
+      "22px"
+     ],
+     [
+      "--ts-subrow-kind-icon",
+      "20px"
+     ],
+     [
+      "--ts-subrow-kind-label",
+      "13px"
+     ],
+     [
+      "--ts-subrow-row-radius",
+      "18px"
+     ],
+     [
+      "--ts-subrow-row-edge",
+      "3px"
+     ],
+     [
+      "--ts-scroll-width",
+      "120px"
+     ],
+     [
+      "--ts-scroll-pad-top",
+      "21px"
+     ],
+     [
+      "--ts-scroll-pad-bottom",
+      "25px"
+     ],
+     [
+      "--ts-scroll-kind-pad-top",
+      "2px"
+     ],
+     [
+      "--ts-scroll-kind-pad-bottom",
+      "6px"
+     ],
+     [
+      "--ts-scroll-kind-height",
+      "54px"
+     ],
+     [
+      "--ts-scroll-kind-disc-w",
+      "34px"
+     ],
+     [
+      "--ts-scroll-kind-disc-h",
+      "28px"
+     ],
+     [
+      "--ts-scroll-kind-disc-radius",
+      "11px"
+     ],
+     [
+      "--ts-scroll-kind-disc-edge",
+      "1.5px"
+     ],
+     [
+      "--ts-scroll-kind-label",
+      "13px"
+     ],
+     [
+      "--ts-scroll-close-top",
+      "-2px"
+     ],
+     [
+      "--ts-edge-chevron",
+      "26px"
+     ],
+     [
+      "--ts-edge-small-w",
+      "210px"
+     ],
+     [
+      "--ts-edge-small-h",
+      "64px"
+     ],
+     [
+      "--ts-edge-small-photo",
+      "52px"
+     ],
+     [
+      "--ts-edge-small-pad",
+      "6px"
+     ],
+     [
+      "--ts-edge-small-gap",
+      "8px"
+     ],
+     [
       "--ts-layer-sheet",
       "10"
      ],
@@ -12768,6 +13851,10 @@
      [
       "--ts-stagger",
       "0.04s"
+     ],
+     [
+      "--ts-duration-blink",
+      "1.2s"
      ],
      [
       "--ts-duration-spring",
@@ -13930,6 +15017,38 @@
       "#FFFFFF@0.95"
      ],
      [
+      "--ts-glow-ring-w",
+      "2px"
+     ],
+     [
+      "--ts-glow-ring-a",
+      "1"
+     ],
+     [
+      "--ts-glow-halo-a",
+      "0.4"
+     ],
+     [
+      "--ts-glow-halo-blur",
+      "11"
+     ],
+     [
+      "--ts-glow-halo-spread",
+      "1"
+     ],
+     [
+      "--ts-glow-edge-peak",
+      "0.66"
+     ],
+     [
+      "--ts-glow-edge-mid",
+      "0.22"
+     ],
+     [
+      "--ts-glow-burst",
+      "1"
+     ],
+     [
       "--ts-role-destructive",
       "#C8321F"
      ],
@@ -14190,6 +15309,70 @@
      [
       "--ts-control-edge",
       "#9A9181"
+     ],
+     [
+      "--ts-scroll-wood-light",
+      "#D9A868"
+     ],
+     [
+      "--ts-scroll-wood-mid",
+      "#B07A3C"
+     ],
+     [
+      "--ts-scroll-wood-deep",
+      "#7A4A1E"
+     ],
+     [
+      "--ts-scroll-wood-edge",
+      "#4A2B10"
+     ],
+     [
+      "--ts-scroll-wood-knob",
+      "#8A5828"
+     ],
+     [
+      "--ts-scroll-wood-handle",
+      "#5A3414"
+     ],
+     [
+      "--ts-scroll-paper-rim",
+      "#C99A5C"
+     ],
+     [
+      "--ts-scroll-paper-mid",
+      "#EFD8A8"
+     ],
+     [
+      "--ts-scroll-paper-side",
+      "#E3C48F"
+     ],
+     [
+      "--ts-scroll-paper-edge",
+      "#9A6A2E"
+     ],
+     [
+      "--ts-scroll-shadow-top",
+      "#5A3414@0.22"
+     ],
+     [
+      "--ts-scroll-shadow-bottom",
+      "#5A3414@0.18"
+     ],
+     [
+      "--ts-scroll-sheen",
+      "#FFECC8@0.55"
+     ],
+     [
+      "--ts-scroll-ink",
+      "#3E250C"
+     ],
+     [
+      "--ts-scroll-ink-edge",
+      "#3E250C@0.55"
+     ],
+     [
+      "--ts-scroll-close-ink",
+      "#FFECC8@0.9"
      ],
      [
       "--ts-line-width",
@@ -14460,6 +15643,134 @@
       "16px"
      ],
      [
+      "--ts-fullballoon-w",
+      "44px"
+     ],
+     [
+      "--ts-fullballoon-h",
+      "54px"
+     ],
+     [
+      "--ts-fullballoon-foot",
+      "8px"
+     ],
+     [
+      "--ts-fullballoon-icon",
+      "24px"
+     ],
+     [
+      "--ts-subrow-close",
+      "28px"
+     ],
+     [
+      "--ts-subrow-close-icon",
+      "16px"
+     ],
+     [
+      "--ts-subrow-kind-pad-top",
+      "5px"
+     ],
+     [
+      "--ts-subrow-kind-radius",
+      "16px"
+     ],
+     [
+      "--ts-subrow-kind-disc-w",
+      "24px"
+     ],
+     [
+      "--ts-subrow-kind-disc-h",
+      "22px"
+     ],
+     [
+      "--ts-subrow-kind-icon",
+      "20px"
+     ],
+     [
+      "--ts-subrow-kind-label",
+      "13px"
+     ],
+     [
+      "--ts-subrow-row-radius",
+      "18px"
+     ],
+     [
+      "--ts-subrow-row-edge",
+      "3px"
+     ],
+     [
+      "--ts-scroll-width",
+      "120px"
+     ],
+     [
+      "--ts-scroll-pad-top",
+      "21px"
+     ],
+     [
+      "--ts-scroll-pad-bottom",
+      "25px"
+     ],
+     [
+      "--ts-scroll-kind-pad-top",
+      "2px"
+     ],
+     [
+      "--ts-scroll-kind-pad-bottom",
+      "6px"
+     ],
+     [
+      "--ts-scroll-kind-height",
+      "54px"
+     ],
+     [
+      "--ts-scroll-kind-disc-w",
+      "34px"
+     ],
+     [
+      "--ts-scroll-kind-disc-h",
+      "28px"
+     ],
+     [
+      "--ts-scroll-kind-disc-radius",
+      "11px"
+     ],
+     [
+      "--ts-scroll-kind-disc-edge",
+      "1.5px"
+     ],
+     [
+      "--ts-scroll-kind-label",
+      "13px"
+     ],
+     [
+      "--ts-scroll-close-top",
+      "-2px"
+     ],
+     [
+      "--ts-edge-chevron",
+      "26px"
+     ],
+     [
+      "--ts-edge-small-w",
+      "210px"
+     ],
+     [
+      "--ts-edge-small-h",
+      "64px"
+     ],
+     [
+      "--ts-edge-small-photo",
+      "52px"
+     ],
+     [
+      "--ts-edge-small-pad",
+      "6px"
+     ],
+     [
+      "--ts-edge-small-gap",
+      "8px"
+     ],
+     [
       "--ts-layer-sheet",
       "10"
      ],
@@ -14618,6 +15929,10 @@
      [
       "--ts-stagger",
       "0.04s"
+     ],
+     [
+      "--ts-duration-blink",
+      "1.2s"
      ],
      [
       "--ts-duration-spring",
@@ -15780,6 +17095,38 @@
       "#FFFFFF@0.55"
      ],
      [
+      "--ts-glow-ring-w",
+      "1.5px"
+     ],
+     [
+      "--ts-glow-ring-a",
+      "0.75"
+     ],
+     [
+      "--ts-glow-halo-a",
+      "0.2"
+     ],
+     [
+      "--ts-glow-halo-blur",
+      "9"
+     ],
+     [
+      "--ts-glow-halo-spread",
+      "0"
+     ],
+     [
+      "--ts-glow-edge-peak",
+      "0.38"
+     ],
+     [
+      "--ts-glow-edge-mid",
+      "0.1"
+     ],
+     [
+      "--ts-glow-burst",
+      "0.65"
+     ],
+     [
       "--ts-role-destructive",
       "#C8321F"
      ],
@@ -16040,6 +17387,70 @@
      [
       "--ts-control-edge",
       "#9A9181"
+     ],
+     [
+      "--ts-scroll-wood-light",
+      "#D9A868"
+     ],
+     [
+      "--ts-scroll-wood-mid",
+      "#B07A3C"
+     ],
+     [
+      "--ts-scroll-wood-deep",
+      "#7A4A1E"
+     ],
+     [
+      "--ts-scroll-wood-edge",
+      "#4A2B10"
+     ],
+     [
+      "--ts-scroll-wood-knob",
+      "#8A5828"
+     ],
+     [
+      "--ts-scroll-wood-handle",
+      "#5A3414"
+     ],
+     [
+      "--ts-scroll-paper-rim",
+      "#C99A5C"
+     ],
+     [
+      "--ts-scroll-paper-mid",
+      "#EFD8A8"
+     ],
+     [
+      "--ts-scroll-paper-side",
+      "#E3C48F"
+     ],
+     [
+      "--ts-scroll-paper-edge",
+      "#9A6A2E"
+     ],
+     [
+      "--ts-scroll-shadow-top",
+      "#5A3414@0.22"
+     ],
+     [
+      "--ts-scroll-shadow-bottom",
+      "#5A3414@0.18"
+     ],
+     [
+      "--ts-scroll-sheen",
+      "#FFECC8@0.55"
+     ],
+     [
+      "--ts-scroll-ink",
+      "#3E250C"
+     ],
+     [
+      "--ts-scroll-ink-edge",
+      "#3E250C@0.55"
+     ],
+     [
+      "--ts-scroll-close-ink",
+      "#FFECC8@0.9"
      ],
      [
       "--ts-line-width",
@@ -16310,6 +17721,134 @@
       "8px"
      ],
      [
+      "--ts-fullballoon-w",
+      "44px"
+     ],
+     [
+      "--ts-fullballoon-h",
+      "54px"
+     ],
+     [
+      "--ts-fullballoon-foot",
+      "8px"
+     ],
+     [
+      "--ts-fullballoon-icon",
+      "24px"
+     ],
+     [
+      "--ts-subrow-close",
+      "28px"
+     ],
+     [
+      "--ts-subrow-close-icon",
+      "16px"
+     ],
+     [
+      "--ts-subrow-kind-pad-top",
+      "5px"
+     ],
+     [
+      "--ts-subrow-kind-radius",
+      "16px"
+     ],
+     [
+      "--ts-subrow-kind-disc-w",
+      "24px"
+     ],
+     [
+      "--ts-subrow-kind-disc-h",
+      "22px"
+     ],
+     [
+      "--ts-subrow-kind-icon",
+      "20px"
+     ],
+     [
+      "--ts-subrow-kind-label",
+      "13px"
+     ],
+     [
+      "--ts-subrow-row-radius",
+      "18px"
+     ],
+     [
+      "--ts-subrow-row-edge",
+      "3px"
+     ],
+     [
+      "--ts-scroll-width",
+      "120px"
+     ],
+     [
+      "--ts-scroll-pad-top",
+      "21px"
+     ],
+     [
+      "--ts-scroll-pad-bottom",
+      "25px"
+     ],
+     [
+      "--ts-scroll-kind-pad-top",
+      "2px"
+     ],
+     [
+      "--ts-scroll-kind-pad-bottom",
+      "6px"
+     ],
+     [
+      "--ts-scroll-kind-height",
+      "54px"
+     ],
+     [
+      "--ts-scroll-kind-disc-w",
+      "34px"
+     ],
+     [
+      "--ts-scroll-kind-disc-h",
+      "28px"
+     ],
+     [
+      "--ts-scroll-kind-disc-radius",
+      "11px"
+     ],
+     [
+      "--ts-scroll-kind-disc-edge",
+      "1.5px"
+     ],
+     [
+      "--ts-scroll-kind-label",
+      "13px"
+     ],
+     [
+      "--ts-scroll-close-top",
+      "-2px"
+     ],
+     [
+      "--ts-edge-chevron",
+      "26px"
+     ],
+     [
+      "--ts-edge-small-w",
+      "210px"
+     ],
+     [
+      "--ts-edge-small-h",
+      "64px"
+     ],
+     [
+      "--ts-edge-small-photo",
+      "52px"
+     ],
+     [
+      "--ts-edge-small-pad",
+      "6px"
+     ],
+     [
+      "--ts-edge-small-gap",
+      "8px"
+     ],
+     [
       "--ts-layer-sheet",
       "10"
      ],
@@ -16468,6 +18007,10 @@
      [
       "--ts-stagger",
       "0s"
+     ],
+     [
+      "--ts-duration-blink",
+      "1.2s"
      ],
      [
       "--ts-duration-spring",
@@ -17630,6 +19173,38 @@
       "#FFFFFF@0.55"
      ],
      [
+      "--ts-glow-ring-w",
+      "1.5px"
+     ],
+     [
+      "--ts-glow-ring-a",
+      "0.75"
+     ],
+     [
+      "--ts-glow-halo-a",
+      "0.2"
+     ],
+     [
+      "--ts-glow-halo-blur",
+      "9"
+     ],
+     [
+      "--ts-glow-halo-spread",
+      "0"
+     ],
+     [
+      "--ts-glow-edge-peak",
+      "0.38"
+     ],
+     [
+      "--ts-glow-edge-mid",
+      "0.1"
+     ],
+     [
+      "--ts-glow-burst",
+      "0.65"
+     ],
+     [
       "--ts-role-destructive",
       "#C8321F"
      ],
@@ -17890,6 +19465,70 @@
      [
       "--ts-control-edge",
       "#D9D2C6"
+     ],
+     [
+      "--ts-scroll-wood-light",
+      "#D9A868"
+     ],
+     [
+      "--ts-scroll-wood-mid",
+      "#B07A3C"
+     ],
+     [
+      "--ts-scroll-wood-deep",
+      "#7A4A1E"
+     ],
+     [
+      "--ts-scroll-wood-edge",
+      "#4A2B10"
+     ],
+     [
+      "--ts-scroll-wood-knob",
+      "#8A5828"
+     ],
+     [
+      "--ts-scroll-wood-handle",
+      "#5A3414"
+     ],
+     [
+      "--ts-scroll-paper-rim",
+      "#C99A5C"
+     ],
+     [
+      "--ts-scroll-paper-mid",
+      "#EFD8A8"
+     ],
+     [
+      "--ts-scroll-paper-side",
+      "#E3C48F"
+     ],
+     [
+      "--ts-scroll-paper-edge",
+      "#9A6A2E"
+     ],
+     [
+      "--ts-scroll-shadow-top",
+      "#5A3414@0.22"
+     ],
+     [
+      "--ts-scroll-shadow-bottom",
+      "#5A3414@0.18"
+     ],
+     [
+      "--ts-scroll-sheen",
+      "#FFECC8@0.55"
+     ],
+     [
+      "--ts-scroll-ink",
+      "#3E250C"
+     ],
+     [
+      "--ts-scroll-ink-edge",
+      "#3E250C@0.55"
+     ],
+     [
+      "--ts-scroll-close-ink",
+      "#FFECC8@0.9"
      ],
      [
       "--ts-line-width",
@@ -18160,6 +19799,134 @@
       "12px"
      ],
      [
+      "--ts-fullballoon-w",
+      "44px"
+     ],
+     [
+      "--ts-fullballoon-h",
+      "54px"
+     ],
+     [
+      "--ts-fullballoon-foot",
+      "8px"
+     ],
+     [
+      "--ts-fullballoon-icon",
+      "24px"
+     ],
+     [
+      "--ts-subrow-close",
+      "28px"
+     ],
+     [
+      "--ts-subrow-close-icon",
+      "16px"
+     ],
+     [
+      "--ts-subrow-kind-pad-top",
+      "5px"
+     ],
+     [
+      "--ts-subrow-kind-radius",
+      "16px"
+     ],
+     [
+      "--ts-subrow-kind-disc-w",
+      "24px"
+     ],
+     [
+      "--ts-subrow-kind-disc-h",
+      "22px"
+     ],
+     [
+      "--ts-subrow-kind-icon",
+      "20px"
+     ],
+     [
+      "--ts-subrow-kind-label",
+      "13px"
+     ],
+     [
+      "--ts-subrow-row-radius",
+      "18px"
+     ],
+     [
+      "--ts-subrow-row-edge",
+      "3px"
+     ],
+     [
+      "--ts-scroll-width",
+      "120px"
+     ],
+     [
+      "--ts-scroll-pad-top",
+      "21px"
+     ],
+     [
+      "--ts-scroll-pad-bottom",
+      "25px"
+     ],
+     [
+      "--ts-scroll-kind-pad-top",
+      "2px"
+     ],
+     [
+      "--ts-scroll-kind-pad-bottom",
+      "6px"
+     ],
+     [
+      "--ts-scroll-kind-height",
+      "54px"
+     ],
+     [
+      "--ts-scroll-kind-disc-w",
+      "34px"
+     ],
+     [
+      "--ts-scroll-kind-disc-h",
+      "28px"
+     ],
+     [
+      "--ts-scroll-kind-disc-radius",
+      "11px"
+     ],
+     [
+      "--ts-scroll-kind-disc-edge",
+      "1.5px"
+     ],
+     [
+      "--ts-scroll-kind-label",
+      "13px"
+     ],
+     [
+      "--ts-scroll-close-top",
+      "-2px"
+     ],
+     [
+      "--ts-edge-chevron",
+      "26px"
+     ],
+     [
+      "--ts-edge-small-w",
+      "210px"
+     ],
+     [
+      "--ts-edge-small-h",
+      "64px"
+     ],
+     [
+      "--ts-edge-small-photo",
+      "52px"
+     ],
+     [
+      "--ts-edge-small-pad",
+      "6px"
+     ],
+     [
+      "--ts-edge-small-gap",
+      "8px"
+     ],
+     [
       "--ts-layer-sheet",
       "10"
      ],
@@ -18318,6 +20085,10 @@
      [
       "--ts-stagger",
       "0.04s"
+     ],
+     [
+      "--ts-duration-blink",
+      "1.2s"
      ],
      [
       "--ts-duration-spring",
@@ -19488,6 +21259,38 @@
       "#FBFAF7"
      ],
      [
+      "--ts-glow-ring-w",
+      "2px"
+     ],
+     [
+      "--ts-glow-ring-a",
+      "1"
+     ],
+     [
+      "--ts-glow-halo-a",
+      "0.42"
+     ],
+     [
+      "--ts-glow-halo-blur",
+      "12"
+     ],
+     [
+      "--ts-glow-halo-spread",
+      "2"
+     ],
+     [
+      "--ts-glow-edge-peak",
+      "0.72"
+     ],
+     [
+      "--ts-glow-edge-mid",
+      "0.24"
+     ],
+     [
+      "--ts-glow-burst",
+      "1"
+     ],
+     [
       "--ts-glass-opacity",
       "0.82"
      ],
@@ -19576,6 +21379,22 @@
     "decls": [
      "--ts-progress-track:var(--ts-hair)",
      "--ts-control-edge:var(--ts-line)",
+     "--ts-scroll-wood-light:rgb(217, 168, 104)",
+     "--ts-scroll-wood-mid:rgb(176, 122, 60)",
+     "--ts-scroll-wood-deep:rgb(122, 74, 30)",
+     "--ts-scroll-wood-edge:rgb(74, 43, 16)",
+     "--ts-scroll-wood-knob:rgb(138, 88, 40)",
+     "--ts-scroll-wood-handle:rgb(90, 52, 20)",
+     "--ts-scroll-paper-rim:rgb(201, 154, 92)",
+     "--ts-scroll-paper-mid:rgb(239, 216, 168)",
+     "--ts-scroll-paper-side:rgb(227, 196, 143)",
+     "--ts-scroll-paper-edge:rgb(154, 106, 46)",
+     "--ts-scroll-shadow-top:rgba(90, 52, 20, 0.22)",
+     "--ts-scroll-shadow-bottom:rgba(90, 52, 20, 0.18)",
+     "--ts-scroll-sheen:rgba(255, 236, 200, 0.55)",
+     "--ts-scroll-ink:rgb(62, 37, 12)",
+     "--ts-scroll-ink-edge:rgba(62, 37, 12, 0.55)",
+     "--ts-scroll-close-ink:rgba(255, 236, 200, 0.9)",
      "--ts-line-width:1px",
      "--ts-size-body:16px",
      "--ts-size-body-open:17px",
@@ -19643,6 +21462,38 @@
      "--ts-size-stat:34px",
      "--ts-size-ornament:64px",
      "--ts-radius-card:var(--ts-radius-m)",
+     "--ts-fullballoon-w:44px",
+     "--ts-fullballoon-h:54px",
+     "--ts-fullballoon-foot:8px",
+     "--ts-fullballoon-icon:24px",
+     "--ts-subrow-close:28px",
+     "--ts-subrow-close-icon:16px",
+     "--ts-subrow-kind-pad-top:5px",
+     "--ts-subrow-kind-radius:16px",
+     "--ts-subrow-kind-disc-w:24px",
+     "--ts-subrow-kind-disc-h:22px",
+     "--ts-subrow-kind-icon:20px",
+     "--ts-subrow-kind-label:13px",
+     "--ts-subrow-row-radius:18px",
+     "--ts-subrow-row-edge:3px",
+     "--ts-scroll-width:120px",
+     "--ts-scroll-pad-top:21px",
+     "--ts-scroll-pad-bottom:25px",
+     "--ts-scroll-kind-pad-top:2px",
+     "--ts-scroll-kind-pad-bottom:6px",
+     "--ts-scroll-kind-height:54px",
+     "--ts-scroll-kind-disc-w:34px",
+     "--ts-scroll-kind-disc-h:28px",
+     "--ts-scroll-kind-disc-radius:11px",
+     "--ts-scroll-kind-disc-edge:1.5px",
+     "--ts-scroll-kind-label:13px",
+     "--ts-scroll-close-top:-2px",
+     "--ts-edge-chevron:26px",
+     "--ts-edge-small-w:210px",
+     "--ts-edge-small-h:64px",
+     "--ts-edge-small-photo:52px",
+     "--ts-edge-small-pad:6px",
+     "--ts-edge-small-gap:8px",
      "--ts-layer-sheet:10",
      "--ts-layer-guide:14",
      "--ts-layer-cue:16",
@@ -19683,6 +21534,7 @@
      "--ts-duration-exit:0.17s",
      "--ts-duration-celebrate:1.2s",
      "--ts-stagger:0.04s",
+     "--ts-duration-blink:1.2s",
      "--ts-duration-spring:0.35s",
      "--ts-ease:cubic-bezier(.33,1,.68,1)",
      "--ts-ease-emphasis:cubic-bezier(.34,1.56,.64,1)",
@@ -19949,6 +21801,22 @@
     "decls": [
      "--ts-progress-track:var(--ts-hair)",
      "--ts-control-edge:var(--ts-line)",
+     "--ts-scroll-wood-light:rgb(217, 168, 104)",
+     "--ts-scroll-wood-mid:rgb(176, 122, 60)",
+     "--ts-scroll-wood-deep:rgb(122, 74, 30)",
+     "--ts-scroll-wood-edge:rgb(74, 43, 16)",
+     "--ts-scroll-wood-knob:rgb(138, 88, 40)",
+     "--ts-scroll-wood-handle:rgb(90, 52, 20)",
+     "--ts-scroll-paper-rim:rgb(201, 154, 92)",
+     "--ts-scroll-paper-mid:rgb(239, 216, 168)",
+     "--ts-scroll-paper-side:rgb(227, 196, 143)",
+     "--ts-scroll-paper-edge:rgb(154, 106, 46)",
+     "--ts-scroll-shadow-top:rgba(90, 52, 20, 0.22)",
+     "--ts-scroll-shadow-bottom:rgba(90, 52, 20, 0.18)",
+     "--ts-scroll-sheen:rgba(255, 236, 200, 0.55)",
+     "--ts-scroll-ink:rgb(62, 37, 12)",
+     "--ts-scroll-ink-edge:rgba(62, 37, 12, 0.55)",
+     "--ts-scroll-close-ink:rgba(255, 236, 200, 0.9)",
      "--ts-line-width:1px",
      "--ts-size-body:16px",
      "--ts-size-body-open:17px",
@@ -20016,6 +21884,38 @@
      "--ts-size-stat:34px",
      "--ts-size-ornament:64px",
      "--ts-radius-card:var(--ts-radius-m)",
+     "--ts-fullballoon-w:44px",
+     "--ts-fullballoon-h:54px",
+     "--ts-fullballoon-foot:8px",
+     "--ts-fullballoon-icon:24px",
+     "--ts-subrow-close:28px",
+     "--ts-subrow-close-icon:16px",
+     "--ts-subrow-kind-pad-top:5px",
+     "--ts-subrow-kind-radius:16px",
+     "--ts-subrow-kind-disc-w:24px",
+     "--ts-subrow-kind-disc-h:22px",
+     "--ts-subrow-kind-icon:20px",
+     "--ts-subrow-kind-label:13px",
+     "--ts-subrow-row-radius:18px",
+     "--ts-subrow-row-edge:3px",
+     "--ts-scroll-width:120px",
+     "--ts-scroll-pad-top:21px",
+     "--ts-scroll-pad-bottom:25px",
+     "--ts-scroll-kind-pad-top:2px",
+     "--ts-scroll-kind-pad-bottom:6px",
+     "--ts-scroll-kind-height:54px",
+     "--ts-scroll-kind-disc-w:34px",
+     "--ts-scroll-kind-disc-h:28px",
+     "--ts-scroll-kind-disc-radius:11px",
+     "--ts-scroll-kind-disc-edge:1.5px",
+     "--ts-scroll-kind-label:13px",
+     "--ts-scroll-close-top:-2px",
+     "--ts-edge-chevron:26px",
+     "--ts-edge-small-w:210px",
+     "--ts-edge-small-h:64px",
+     "--ts-edge-small-photo:52px",
+     "--ts-edge-small-pad:6px",
+     "--ts-edge-small-gap:8px",
      "--ts-layer-sheet:10",
      "--ts-layer-guide:14",
      "--ts-layer-cue:16",
@@ -20056,6 +21956,7 @@
      "--ts-duration-exit:0.17s",
      "--ts-duration-celebrate:1.2s",
      "--ts-stagger:0.04s",
+     "--ts-duration-blink:1.2s",
      "--ts-duration-spring:0.35s",
      "--ts-ease:cubic-bezier(.33,1,.68,1)",
      "--ts-ease-emphasis:cubic-bezier(.34,1.56,.64,1)",
@@ -20446,6 +22347,14 @@
      "--ts-tag:var(--ts-glass-over)",
      "--ts-wall-label:var(--ts-glass-over)",
      "--ts-positive:rgb(31, 96, 56)",
+     "--ts-glow-ring-w:2px",
+     "--ts-glow-ring-a:1",
+     "--ts-glow-halo-a:0.42",
+     "--ts-glow-halo-blur:12",
+     "--ts-glow-halo-spread:2",
+     "--ts-glow-edge-peak:0.72",
+     "--ts-glow-edge-mid:0.24",
+     "--ts-glow-burst:1",
      "--ts-glass-opacity:0.82",
      "--ts-glass-volume:inset 0 2px 0 #FFFFFF, inset 0 0 0 1.5px #FFFFFF, inset 0 34px 26px -18px #FFFFFF, inset 0 -24px 26px -14px rgba(20,17,13,.30), inset 0 -1px 0 rgba(20,17,13,.16)",
      "--ts-glass-drop:0 0 0 1px rgba(20,17,13,.30), 0 3px 6px rgba(20,17,13,.20), 0 22px 40px -12px rgba(20,17,13,.44)",
@@ -20467,6 +22376,14 @@
      "--ts-elevation-1:rgba(0, 0, 0, 0.45)",
      "--ts-elevation-2:rgba(0, 0, 0, 0.55)",
      "--ts-elevation-3:rgba(0, 0, 0, 0.6)",
+     "--ts-glow-ring-w:1.5px",
+     "--ts-glow-ring-a:0.78",
+     "--ts-glow-halo-a:0.22",
+     "--ts-glow-halo-blur:10",
+     "--ts-glow-halo-spread:0",
+     "--ts-glow-edge-peak:0.4",
+     "--ts-glow-edge-mid:0.12",
+     "--ts-glow-burst:0.55",
      "--ts-glass-opacity:0.92",
      "--ts-glass-volume:inset 0 1px 0 rgba(255,255,255,.85), inset 0 0 0 1px rgba(255,255,255,.24), inset 0 18px 20px -14px rgba(255,255,255,.18), inset 0 -16px 20px -10px rgba(0,0,0,.55)",
      "--ts-glass-drop:0 0 0 1px rgba(0,0,0,.5), 0 2px 4px rgba(0,0,0,.4), 0 14px 30px -8px rgba(0,0,0,.6)",
@@ -20576,7 +22493,15 @@
      "--ts-warning:rgb(168, 79, 0)",
      "--ts-on-warning:rgb(255, 255, 255)",
      "--ts-danger:rgb(179, 38, 30)",
-     "--ts-on-danger:rgb(255, 255, 255)"
+     "--ts-on-danger:rgb(255, 255, 255)",
+     "--ts-glow-ring-w:2px",
+     "--ts-glow-ring-a:1",
+     "--ts-glow-halo-a:0.4",
+     "--ts-glow-halo-blur:11",
+     "--ts-glow-halo-spread:1",
+     "--ts-glow-edge-peak:0.66",
+     "--ts-glow-edge-mid:0.22",
+     "--ts-glow-burst:1"
     ]
    },
    {
@@ -20649,7 +22574,15 @@
      "--ts-warning:rgb(245, 180, 81)",
      "--ts-on-warning:rgb(42, 24, 0)",
      "--ts-danger:rgb(242, 134, 126)",
-     "--ts-on-danger:rgb(43, 10, 7)"
+     "--ts-on-danger:rgb(43, 10, 7)",
+     "--ts-glow-ring-w:1.5px",
+     "--ts-glow-ring-a:0.75",
+     "--ts-glow-halo-a:0.2",
+     "--ts-glow-halo-blur:9",
+     "--ts-glow-halo-spread:0",
+     "--ts-glow-edge-peak:0.38",
+     "--ts-glow-edge-mid:0.1",
+     "--ts-glow-burst:0.65"
     ]
    },
    {

@@ -1,0 +1,6 @@
+/* Edge indicator (EdgeIndicatorView): its layout, no design value; the small panel's padding and photo-to-name gap are the --ts-edge-small-* tokens. */
+.ts-edge-indicator, .ts-edge-indicator__paint, .ts-edge-indicator__ring { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.ts-edge-indicator__small { padding-top: var(--ts-edge-small-pad); padding-bottom: var(--ts-edge-small-pad); }
+.ts-edge-indicator__photo { flex-grow: 1; }
+.ts-edge-indicator__photo-clip { flex-shrink: 0; }
+.ts-edge-indicator__name { flex-shrink: 1; margin-left: var(--ts-edge-small-gap); }

@@ -12,10 +12,30 @@ namespace TileStories.Services
         public const string Block = "ts-subrow__paper";
         public const float RollerH = 17f, KnobRoom = 12f;
 
-        private static readonly Color WoodLight = new Color32(0xd9, 0xa8, 0x68, 0xff), WoodMid = new Color32(0xb0, 0x7a, 0x3c, 0xff),
-            WoodDeep = new Color32(0x7a, 0x4a, 0x1e, 0xff), WoodEdge = new Color32(0x4a, 0x2b, 0x10, 0xff), Knob = new Color32(0x8a, 0x58, 0x28, 0xff),
-            Handle = new Color32(0x5a, 0x34, 0x14, 0xff), PaperRim = new Color32(0xc9, 0x9a, 0x5c, 0xff), PaperMid = new Color32(0xef, 0xd8, 0xa8, 0xff),
-            PaperSide = new Color32(0xe3, 0xc4, 0x8f, 0xff), PaperEdge = new Color32(0x9a, 0x6a, 0x2e, 0xff);
+        // The drawn object's colours: the --ts-scroll-* tokens (the same in every look and mode), read at each paint
+        private readonly struct Inks
+        {
+            public readonly Color WoodLight, WoodMid, WoodDeep, WoodEdge, Knob, Handle, PaperRim, PaperMid, PaperSide, PaperEdge, ShadowTop, ShadowBottom, Sheen, Clear;
+
+            public Inks(ThemeResolver theme)
+            {
+                Color Of(string token) => theme.TryColour(token, out var c) ? c : default;
+                WoodLight = Of("--ts-scroll-wood-light");
+                WoodMid = Of("--ts-scroll-wood-mid");
+                WoodDeep = Of("--ts-scroll-wood-deep");
+                WoodEdge = Of("--ts-scroll-wood-edge");
+                Knob = Of("--ts-scroll-wood-knob");
+                Handle = Of("--ts-scroll-wood-handle");
+                PaperRim = Of("--ts-scroll-paper-rim");
+                PaperMid = Of("--ts-scroll-paper-mid");
+                PaperSide = Of("--ts-scroll-paper-side");
+                PaperEdge = Of("--ts-scroll-paper-edge");
+                ShadowTop = Of("--ts-scroll-shadow-top");
+                ShadowBottom = Of("--ts-scroll-shadow-bottom");
+                Sheen = Of("--ts-scroll-sheen");
+                Clear = Of("--ts-clear");
+            }
+        }
 
         public ScrollPaper()
         {
@@ -35,6 +55,8 @@ namespace TileStories.Services
         {
             float W = contentRect.width, h = contentRect.height, kx = KnobRoom, w = W - 2 * kx, rh = RollerH;
             if (w < 8 || h < 2 * rh + 4) return;
+            if (!ThemeController.TryResolverFor(this, out var theme)) return;
+            var ink = new Inks(theme);
             var p = mgc.painter2D;
             p.lineJoin = LineJoin.Round;
 
@@ -58,43 +80,43 @@ namespace TileStories.Services
                 p.fillColor = fill;
                 p.Fill();
                 if (!edge) return;
-                p.strokeColor = PaperEdge;
+                p.strokeColor = ink.PaperEdge;
                 p.lineWidth = 1f;
                 p.Stroke();
             }
-            Sheet(0, PaperRim, true);
-            Sheet(w * 0.06f, PaperSide, false);
-            Sheet(w * 0.18f, PaperMid, false);
+            Sheet(0, ink.PaperRim, true);
+            Sheet(w * 0.06f, ink.PaperSide, false);
+            Sheet(w * 0.18f, ink.PaperMid, false);
             // - the rollers' shadows on the sheet
-            Rect(p, kx + 4, rh - 3, w - 8, 7, new Color(90 / 255f, 52 / 255f, 20 / 255f, 0.22f));
-            Rect(p, kx + 4, h - rh - 4, w - 8, 7, new Color(90 / 255f, 52 / 255f, 20 / 255f, 0.18f));
-            Roller(p, 0, kx, w, rh);
-            Roller(p, h - rh, kx, w, rh);
+            Rect(p, kx + 4, rh - 3, w - 8, 7, ink.ShadowTop);
+            Rect(p, kx + 4, h - rh - 4, w - 8, 7, ink.ShadowBottom);
+            Roller(p, ink, 0, kx, w, rh);
+            Roller(p, ink, h - rh, kx, w, rh);
         }
 
         // A wooden roller at y0: the turned rod (light top, deep foot), its shine, the handles and knobs at both ends
-        private static void Roller(Painter2D p, float y0, float kx, float w, float rh)
+        private static void Roller(Painter2D p, in Inks ink, float y0, float kx, float w, float rh)
         {
             foreach (var (x, s) in new[] { (kx - 5f, -1f), (kx + w + 5f, 1f) })
             {
-                Round(p, x - (s < 0 ? 4 : 0), y0 - 2, 4, rh + 4, 1.6f, Handle, WoodEdge, 0.8f);
+                Round(p, x - (s < 0 ? 4 : 0), y0 - 2, 4, rh + 4, 1.6f, ink.Handle, ink.WoodEdge, 0.8f);
                 p.BeginPath();
                 p.Arc(new Vector2(x + s * 10, y0 + rh / 2), 5.2f, 0, 360);
-                p.fillColor = Knob;
+                p.fillColor = ink.Knob;
                 p.Fill();
-                p.strokeColor = WoodEdge;
+                p.strokeColor = ink.WoodEdge;
                 p.lineWidth = 0.8f;
                 p.Stroke();
                 p.BeginPath();
                 p.Arc(new Vector2(x + s * 10 - 1.4f, y0 + rh / 2 - 1.8f), 1.8f, 0, 360);
-                p.fillColor = WoodLight;
+                p.fillColor = ink.WoodLight;
                 p.Fill();
             }
             float rx = kx - 5, rw = w + 10, r = (rh - 2) / 2;
-            Round(p, rx, y0 + 1, rw, rh - 2, r, WoodDeep, WoodEdge, 1.1f);
-            Round(p, rx + 1, y0 + 1.6f, rw - 2, (rh - 2) * 0.62f, r * 0.8f, WoodMid, Color.clear, 0);
-            Round(p, rx + 2, y0 + 2.2f, rw - 4, (rh - 2) * 0.3f, r * 0.5f, WoodLight, Color.clear, 0);
-            Rect(p, kx - 1, y0 + 3.2f, w + 2, 2.2f, new Color(1f, 236 / 255f, 200 / 255f, 0.55f));
+            Round(p, rx, y0 + 1, rw, rh - 2, r, ink.WoodDeep, ink.WoodEdge, 1.1f);
+            Round(p, rx + 1, y0 + 1.6f, rw - 2, (rh - 2) * 0.62f, r * 0.8f, ink.WoodMid, ink.Clear, 0);
+            Round(p, rx + 2, y0 + 2.2f, rw - 4, (rh - 2) * 0.3f, r * 0.5f, ink.WoodLight, ink.Clear, 0);
+            Rect(p, kx - 1, y0 + 3.2f, w + 2, 2.2f, ink.Sheen);
         }
 
         private static void Rect(Painter2D p, float x, float y, float w, float h, Color c)

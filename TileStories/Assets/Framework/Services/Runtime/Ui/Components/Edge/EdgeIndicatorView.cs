@@ -44,34 +44,29 @@ namespace TileStories.Services
             name = "edge-indicator";
             AddToClassList(Block);
             pickingMode = PickingMode.Ignore;
-            style.position = Position.Absolute;
-            style.left = style.top = style.right = style.bottom = 0;
-            _paint.style.position = Position.Absolute;
-            _paint.style.left = _paint.style.top = _paint.style.right = _paint.style.bottom = 0;
+            _paint.AddToClassList(Block + "__paint");
             _paint.generateVisualContent += Paint;
             Add(_paint);
 
             _small.style.position = Position.Absolute;
+            _small.AddToClassList(Block + "__small");
             _small.style.width = SmallW;
             _small.style.minHeight = SmallH;
-            _small.style.paddingTop = _small.style.paddingBottom = 6;
             _small.style.flexDirection = FlexDirection.Row;
             _small.style.alignItems = Align.Center;
             _small.style.paddingLeft = _small.style.paddingRight = (SmallH - SmallPhoto) / 2;
             _small.style.borderTopLeftRadius = _small.style.borderTopRightRadius = _small.style.borderBottomLeftRadius = _small.style.borderBottomRightRadius = SmallH / 2;
-            _ring.style.position = Position.Absolute;
-            _ring.style.left = _ring.style.top = _ring.style.right = _ring.style.bottom = 0;
+            _ring.AddToClassList(Block + "__ring");
             _small.Add(_ring);
             // - the photo clipped to the pill's round end (an Image draws past its own radius: a round clip holds it)
             _photoClip.style.width = _photoClip.style.height = SmallPhoto;
             _photoClip.style.borderTopLeftRadius = _photoClip.style.borderTopRightRadius = _photoClip.style.borderBottomLeftRadius = _photoClip.style.borderBottomRightRadius = SmallPhoto / 2;
             _photoClip.style.overflow = Overflow.Hidden;
-            _photoClip.style.flexShrink = 0;
-            _photo.style.flexGrow = 1;
+            _photoClip.AddToClassList(Block + "__photo-clip");
+            _photo.AddToClassList(Block + "__photo");
             _photoClip.Add(_photo);
             _small.Add(_photoClip);
-            _name.style.marginLeft = 10;
-            _name.style.flexShrink = 1;
+            _name.AddToClassList(Block + "__name");
             _name.style.whiteSpace = WhiteSpace.Normal;
             _small.Add(_name);
             _small.style.display = DisplayStyle.None;
@@ -167,10 +162,10 @@ namespace TileStories.Services
             Paints++;
         }
 
-        // The look's darkest and lightest ink tokens (opaque): the chevron's plate and its rim
+        // The look's darkest and lightest ink tokens (opaque): the chevron's plate and its rim; none without a theme (nothing is drawn)
         private (Color dark, Color light) Inked()
         {
-            Color dark = new(0.08f, 0.07f, 0.06f, 1f), light = Color.white;
+            Color dark = default, light = default;
             if (!ThemeController.TryResolverFor(this, out var theme)) return (dark, light);
             float lo = float.MaxValue, hi = float.MinValue;
             foreach (var token in Inks)
