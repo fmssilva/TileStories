@@ -97,6 +97,9 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] WP-124 · ⏸ no cartão e tocar no Azu fazem o mesmo; anel = progresso da visita (WP-22), tempo do passo na barra de tempo das opções; com o painel no ecrã escondem-se o Azu do herói e o Azu flutuante · Dev 08 dez (WP6 rec.) · WP6
 - [ ] WP-125 · Opções do guia (o ↑ abre): sem a barra de arrastar no topo, sem «Azu · stop 1 of 10», sem «Aa», sem ⇕, sem o desenho do Azu; o painel fica mais baixo, o chevron para minimizar no canto superior direito (mais no canto) e o texto começa junto ao topo do painel; ficam velocidade, «Stop the visit?», perguntar ao Azu, palavras do passo, barra de tempo, ⏮ ⏭ ↻ 10 s · Dev 08 dez (comentário WP6) · WP6 06_open · guide dock / opções
 - [ ] WP-126 · Cartão ecrã inteiro fica acima da barra de pesquisa (z); ao rolar, o cartão passa por cima dela; WP-115 vale onde o cartão não a cobre (meio ecrã, Mini, tablet) · Dev 08 dez (comentário WP6 03_fullscroll) · PoiCardSheetView / MainScreenHost
+- [ ] WP-127 · Painel que abre pelo ecrã: o teto automático (60 % do lado curto) também limita a caixa inteira (cacho Playful com satélites), nunca abaixo do piso de toque; no telemóvel o cacho fica à escala 0,78 como antes e não encolhe ao abrir Média (OT-118) · Worker U-WC3 (rec.) · WallPanelView.Place
+- [ ] WP-128 · Pinça para maior: a caixa fica dentro da faixa (cresce pelo meio, nunca sai pela borda do ecrã) · Worker U-WC3 (print do tablet a cortar) · WallPanelView.Place
+- [ ] WP-129 · «Opens at» = 0 no Editor: o painel guarda os seus cm na parede (modelo antigo, objeto real); régua de 6 cm (WP-122) como secção do painel Dev (Device), sem interruptor de dados: o DevTools não existe numa build de release · Worker U-WC3 · WorldClassResolver / DevSettingsPanel
 
 ## Rejeitado / substituído
 ### Tablet (o cartão na parede)
