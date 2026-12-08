@@ -47,7 +47,7 @@ namespace TileStories.Editor.Tests
     //   - C# views: no `new Color(...)` / `Color32`, no `Color.white`-style constant, no ColorUtility parse, no `.style.x = <literal>`
     //     (a number, a string, a new Color or Length); a style set from a token or a computed value passes (UiMotion's stagger).
     //   - Comments never count; a C# string counts only through the rules above.
-    // A ratchet allowlist holds today's legacy (16 literal colours: SearchUI 9, ZoomControl 6, TourCaption 1; about 166 px lines in 8
+    // A ratchet allowlist holds today's legacy (197 hits at U-AT1: 1 USS colour, SearchUI's minimap dot edge; px lines in 8
     // view USS; about 148 Color(...) calls): a file may only go down. Plain C# (Regex): EditMode, no scene.
     public static class LiteralGuardSpec
     {

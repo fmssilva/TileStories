@@ -62,7 +62,7 @@
     left: 0;
     right: 0;
     top: 14px;
-    height: 4px;
+    height: var(--ts-segment-height);
     border-radius: var(--ts-radius-round);
     background-color: var(--ts-line);
 }
@@ -79,8 +79,8 @@
 .ts-time__tick {
     position: absolute;
     top: 12px;
-    width: 8px;
-    height: 8px;
+    width: var(--ts-dot-size);
+    height: var(--ts-dot-size);
     margin-left: -4px;
     border-radius: var(--ts-radius-round);
     background-color: var(--ts-ink-3);

@@ -24,20 +24,21 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss"] = 8,
             ["Assets/Framework/Card/Runtime/Sheet/Screen/Light/RimLightView.cs"] = 3,
             ["Assets/Framework/Find/Runtime/Screen/Minimap/MinimapView.cs"] = 2,
-            ["Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss"] = 37,
-            ["Assets/Framework/Guide/Runtime/Tour/Screen/TourCaption.uss"] = 5,
+            ["Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss"] = 31,
+            ["Assets/Framework/Guide/Runtime/Tour/Screen/TourCaption.uss"] = 3,
             // - the Navigation bar's own token sheet (.clinerules/30 S1: a component's sizes in its *Tokens.uss): its px are token definitions
             ["Assets/Framework/Services/Runtime/Ui/Components/Nav/NavTokens.uss"] = 12,
             ["Assets/Framework/Services/Runtime/Ui/Shared/SafeAreaHelper.cs"] = 4,
             ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/HandShapeRule.cs"] = 1,
             ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/VolumeRule.cs"] = 6,
-            // - computed poses, no literal: the effect's frame (translate, scale, rotate) and the parallax offset
+            // - computed poses, no literal: the effect's frame (translate, scale, rotate) and the parallax offset (U-AT1: the rest are
+            //   layout geometry -- positions, a control's own sizes -- or colours computed from tokens: VolumeRule, HandShapeRule)
             ["Assets/Framework/Services/Runtime/Ui/Effects/UiEffectDriver.cs"] = 3,
             ["Assets/Framework/Services/Runtime/Ui/Effects/UiEffects.cs"] = 1,
             // - the theme asset turns the Lab's css colour into a Color (ColourOf): data parsing, not a view
             ["Assets/Framework/Services/Runtime/Ui/Theme/ThemeAsset.cs"] = 1,
             ["Assets/Framework/Wall/Runtime/Zoom/Screen/ZoomControlView.cs"] = 1,
-            ["Assets/Framework/WallTime/Runtime/Control/Screen/TimeControl.uss"] = 21,
+            ["Assets/Framework/WallTime/Runtime/Control/Screen/TimeControl.uss"] = 18,
         };
 
         // Every UI file LiteralGuardSpec reads, with its kind

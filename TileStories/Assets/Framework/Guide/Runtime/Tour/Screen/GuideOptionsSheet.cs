@@ -9,7 +9,7 @@ using TileStories.Services;
 namespace TileStories.Guide
 {
     // The guide's options: the sheet the card's guide strip's Up opens (WP-125, WP7 screen 14).
-    // On TsSheet (the App tab's --ts-glass-sheet), low, no grabber, no head: the minimise chevron tucked in its top-right corner, the step's
+    // On TsSheet, stacked over the card (the App tab's --ts-glass-stack, ST-88), low, no grabber, no head: the minimise chevron tucked in its top-right corner, the step's
     // words from its top (the sentence being said), the time bar of the line (TsProgress), the controls -- speed (TsChip, 0.5x-2x: GV-04),
     // previous, -10 s, pause (the same as the capsule), +10 s, next, Stop ("Stop the visit?") -- the questions to ask (TsChip suggestions,
     // when the place offers any) and the Ask field with its mic (AR-12: until the Ask lands, asking opens the guide's panel). No "Azu ·
@@ -37,6 +37,7 @@ namespace TileStories.Guide
             name = Block;
             AddToClassList(Block);
             GrabberOff = true;
+            Stacked = true;
             Surface.AddToClassList(Block + "__surface");
             // - WP-125: no head (title, line, its close): the chevron in the corner minimises
             var head = Surface.Q("head");

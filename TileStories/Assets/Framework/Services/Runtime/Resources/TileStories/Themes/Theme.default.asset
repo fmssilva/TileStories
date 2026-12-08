@@ -2148,17 +2148,25 @@ MonoBehaviour:
         value: {r: 0, g: 0, b: 0, a: 0}
         role: --ts-app-glass
         state: 2
-        note: 'U-GL1 role: bars over the camera (top/search bar, nav bar, Mini, Sub-row, chrome discs, tags)'
+        note: 'U-GL1 role: bars over the camera (top/search bar, nav bar, Mini, Sub-row,
+          chrome discs, tags)'
       - name: --ts-glass-panel
         value: {r: 0, g: 0, b: 0, a: 0}
         role: --ts-app-glass
         state: 2
-        note: 'U-GL1 role: panels over the camera (guide panel, AR status, dialogs, notices, world panels)'
+        note: 'U-GL1 role: panels over the camera (guide panel, AR status, dialogs,
+          notices, world panels)'
       - name: --ts-glass-sheet
         value: {r: 0, g: 0, b: 0, a: 0}
         role: --ts-sheet-open
         state: 2
         note: 'U-GL1 role: sheets (card Half/Full, search results, settings and menus)'
+      - name: --ts-glass-stack
+        value: {r: 0, g: 0, b: 0, a: 0}
+        role: --ts-sheet-open
+        state: 2
+        note: 'ST-88 role: a sheet or panel over another (options over the card,
+          the stop sheet): near solid so nothing ghosts through'
       - name: --ts-glass-over-shadow
         value: {r: 0.078431375, g: 0.06666667, b: 0.050980393, a: 0.22}
         role: 
@@ -3463,17 +3471,25 @@ MonoBehaviour:
         value: {r: 0, g: 0, b: 0, a: 0}
         role: --ts-app-glass
         state: 2
-        note: 'U-GL1 role: bars over the camera (top/search bar, nav bar, Mini, Sub-row, chrome discs, tags)'
+        note: 'U-GL1 role: bars over the camera (top/search bar, nav bar, Mini, Sub-row,
+          chrome discs, tags)'
       - name: --ts-glass-panel
         value: {r: 0, g: 0, b: 0, a: 0}
         role: --ts-app-glass
         state: 2
-        note: 'U-GL1 role: panels over the camera (guide panel, AR status, dialogs, notices, world panels)'
+        note: 'U-GL1 role: panels over the camera (guide panel, AR status, dialogs,
+          notices, world panels)'
       - name: --ts-glass-sheet
         value: {r: 0, g: 0, b: 0, a: 0}
         role: --ts-sheet-open
         state: 2
         note: 'U-GL1 role: sheets (card Half/Full, search results, settings and menus)'
+      - name: --ts-glass-stack
+        value: {r: 0, g: 0, b: 0, a: 0}
+        role: --ts-sheet-open
+        state: 2
+        note: 'ST-88 role: a sheet or panel over another (options over the card,
+          the stop sheet): near solid so nothing ghosts through'
       - name: --ts-glass-over-shadow
         value: {r: 0, g: 0, b: 0, a: 0.45}
         role: 
@@ -6255,7 +6271,8 @@ MonoBehaviour:
           value: {r: 0.7529412, g: 0.5411765, b: 0.07058824, a: 1}
           role: 
           state: 0
-          note: UAR1 10b (Unity ahead) - Guide Normal a mid amber with dark ink, clearly lighter than the old brown
+          note: UAR1 10b (Unity ahead) - Guide Normal a mid amber with dark ink,
+            clearly lighter than the old brown
         - name: --ts-role-guide-lip
           value: {r: 0.4784314, g: 0.3372549, b: 0, a: 1}
           role: 
@@ -6829,6 +6846,11 @@ MonoBehaviour:
           role: --ts-app-glass
           state: 0
           note: 
+        - name: --ts-glass-stack
+          value: {r: 0, g: 0, b: 0, a: 0}
+          role: --ts-app-glass
+          state: 0
+          note: 
         - name: --ts-chrome-glass
           value: {r: 0.98039216, g: 0.972549, b: 0.95686275, a: 0.95}
           role: 
@@ -6875,6 +6897,11 @@ MonoBehaviour:
           state: 0
           note: 
         - name: --ts-glass-sheet
+          value: {r: 0, g: 0, b: 0, a: 0}
+          role: --ts-app-glass
+          state: 0
+          note: 
+        - name: --ts-glass-stack
           value: {r: 0, g: 0, b: 0, a: 0}
           role: --ts-app-glass
           state: 0
@@ -7235,12 +7262,19 @@ MonoBehaviour:
           value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.72}
           role: 
           state: 3
-          note: ST-82 Premium light panels a touch see-through, shows a little less than dark (light glass hides more per alpha)
+          note: ST-82 Premium light panels a touch see-through, shows a little less
+            than dark (light glass hides more per alpha)
         - name: --ts-glass-sheet
           value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.84}
           role: 
           state: 3
-          note: ST-82 Premium light sheets a touch see-through, shows a little less than dark
+          note: ST-82 Premium light sheets a touch see-through, shows a little less
+            than dark
+        - name: --ts-glass-stack
+          value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 0.96}
+          role: 
+          state: 3
+          note: 
         - name: --ts-app-glass
           value: {r: 0, g: 0, b: 0, a: 0}
           role: --ts-glass-over
@@ -7281,7 +7315,8 @@ MonoBehaviour:
           value: {r: 0.69803923, g: 0.4862745, b: 0.08627451, a: 1}
           role: 
           state: 3
-          note: 'NB-56: the nav CTA icon''s gold on its cream face, darkened to keep 3:1'
+          note: 'NB-56: the nav CTA icon''s gold on its cream face, darkened to keep
+            3:1'
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -7337,20 +7372,25 @@ MonoBehaviour:
         tints: []
         shadows:
         - name: --ts-glass-volume
-          value: inset 0 2px 0 #FFFFFF, inset 0 0 0 1.5px #FFFFFF, inset 0 34px 26px -18px #FFFFFF, inset 0 -24px 26px -14px rgba(20,17,13,.38), inset 0 -1px 0 rgba(20,17,13,.24)
+          value: inset 0 1px 0 rgba(255,255,255,.9), inset 0 0 0 1px rgba(255,255,255,.45),
+            inset 0 18px 20px -14px rgba(255,255,255,.26), inset 0 -16px 20px -10px
+            rgba(20,17,13,.2)
           role: 
           state: 3
           note: 
         - name: --ts-glass-drop
-          value: 0 0 0 1px rgba(20,17,13,.36), 0 3px 6px rgba(20,17,13,.22), 0 22px 40px -12px rgba(20,17,13,.52)
+          value: 0 0 0 1px rgba(20,17,13,.36), 0 3px 6px rgba(20,17,13,.22), 0 22px
+            40px -12px rgba(20,17,13,.52)
           role: 
           state: 3
           note: 
         - name: --ts-picture-volume
-          value: inset 0 2px 0 rgba(255,255,255,.95), inset 0 0 0 1px rgba(20,17,13,.38), inset 0 0 0 2.5px rgba(255,255,255,.6), inset 0 -2px 0 rgba(20,17,13,.30)
+          value: inset 0 2px 0 rgba(255,255,255,.95), inset 0 0 0 1px rgba(20,17,13,.38),
+            inset 0 0 0 2.5px rgba(255,255,255,.6), inset 0 -2px 0 rgba(20,17,13,.30)
           role: 
           state: 3
-          note: NB-57 (Unity) the line with shine and the rim on a picture piece (the On tap panel), inset only, no gloss over the picture
+          note: NB-57 (Unity) the line with shine and the rim on a picture piece
+            (the On tap panel), inset only, no gloss over the picture
         - name: --ts-solid-volume
           value: inset 0 2px 0 #FFFFFF, inset 0 0 0 1.5px #FFFFFF, inset 0 -26px
             28px -16px rgba(20,17,13,.14), inset 0 -1px 0 rgba(20,17,13,.14)
@@ -7387,6 +7427,12 @@ MonoBehaviour:
           role: 
           state: 3
           note: U-GL1 Premium dark sheets on the same logic as light
+        - name: --ts-glass-stack
+          value: {r: 0.101960786, g: 0.105882354, b: 0.11764706, a: 1}
+          role: 
+          state: 3
+          note: 'ST-88 Premium dark stacked sheet opaque: Unity blends in linear
+            light, so a white title still ghosts through dark glass at 0.96'
         - name: --ts-chosen-face
           value: {r: 0.28235295, g: 0.28235295, b: 0.30588236, a: 1}
           role: 
@@ -7500,7 +7546,9 @@ MonoBehaviour:
         tints: []
         shadows:
         - name: --ts-glass-volume
-          value: inset 0 1px 0 rgba(255,255,255,1), inset 0 0 0 1px rgba(255,255,255,.34), inset 0 18px 20px -14px rgba(255,255,255,.26), inset 0 -16px 20px -10px rgba(0,0,0,.62)
+          value: inset 0 1px 0 rgba(255,255,255,1), inset 0 0 0 1px rgba(255,255,255,.34),
+            inset 0 18px 20px -14px rgba(255,255,255,.26), inset 0 -16px 20px -10px
+            rgba(0,0,0,.62)
           role: 
           state: 3
           note: 
@@ -7511,10 +7559,12 @@ MonoBehaviour:
           state: 3
           note: 
         - name: --ts-picture-volume
-          value: inset 0 1.5px 0 rgba(255,255,255,.8), inset 0 0 0 1px rgba(0,0,0,.55), inset 0 0 0 2px rgba(255,255,255,.3), inset 0 -2px 0 rgba(0,0,0,.5)
+          value: inset 0 1.5px 0 rgba(255,255,255,.8), inset 0 0 0 1px rgba(0,0,0,.55),
+            inset 0 0 0 2px rgba(255,255,255,.3), inset 0 -2px 0 rgba(0,0,0,.5)
           role: 
           state: 3
-          note: NB-57 (Unity) the line with shine and the rim on a picture piece (the On tap panel), inset only, no gloss over the picture
+          note: NB-57 (Unity) the line with shine and the rim on a picture piece
+            (the On tap panel), inset only, no gloss over the picture
         - name: --ts-solid-volume
           value: inset 0 1px 0 rgba(255,255,255,.5), inset 0 0 0 1px rgba(255,255,255,.13),
             inset 0 18px 20px -14px rgba(255,255,255,.08)

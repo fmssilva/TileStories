@@ -1872,9 +1872,60 @@
          "status": "decided",
          "data": "D.app.theme.glassOpacity",
          "part": "ap:look",
-         "help": "How much of the camera the glass hides, in linear light (Unity's alpha as is): one density for every glass piece; a design cell per Theme and Mode (Light ‖ Dark picks the cell; the other mode shown beside it). Defaults: light 88 %, dark 92 % (d2). Under the readability floor measured on the sunlit and shaded walls (each letter: 95 % of its strokes at 4.5:1, none under 3:1) the row warns; never a block.",
+         "help": "How much of the camera the bars' glass hides (the bars, the top buttons, the labels, the chips, the Mini), in linear light: one design cell per Theme and Mode, the style's own value in the theme (the scope bar picks the cell; the other mode shown beside it). A style that draws a solid ground shows it greyed. One edit restyles every screen at once. Under the readability floor measured on the sunlit and shaded walls (each letter: 95 % of its strokes at 4.5:1, none under 3:1) the row warns; never a block.",
          "block": "M2.1",
-         "mark": "new (round V7c)",
+         "mark": "live (round U-AT1)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 0.5,
+          "max": 1,
+          "step": 0.01
+         }
+        },
+        {
+         "id": "app.design-system.looks.panel-glass",
+         "name": "Panel glass",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.theme.glassPanel",
+         "part": "ap:look",
+         "help": "How solid the panels over the camera are (the guide's panel, the AR status, dialogs, notices, the panels in the world): the panel glass's alpha, one design cell per Theme and Mode, the style's own value in the theme (the scope bar picks the cell; the other mode shown beside it). A style that draws a solid ground shows it greyed. One edit restyles every panel at once; text on it keeps 4.5:1.",
+         "block": "M2.1",
+         "mark": "new (round U-AT1)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 0.5,
+          "max": 1,
+          "step": 0.01
+         }
+        },
+        {
+         "id": "app.design-system.looks.sheet-glass",
+         "name": "Sheet glass",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.theme.glassSheet",
+         "part": "ap:look",
+         "help": "How solid the sheets over the camera are (the card at Half and Full, the search sheet): the sheet glass's alpha, one design cell per Theme and Mode, the style's own value in the theme (the scope bar picks the cell; the other mode shown beside it). A style that draws a solid ground shows it greyed. One edit restyles every sheet at once; text on it keeps 4.5:1.",
+         "block": "M2.1",
+         "mark": "new (round U-AT1)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 0.5,
+          "max": 1,
+          "step": 0.01
+         }
+        },
+        {
+         "id": "app.design-system.looks.stacked-sheet-glass",
+         "name": "Stacked sheet glass",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.theme.glassStack",
+         "part": "ap:look",
+         "help": "How solid a sheet or panel is when it opens over another one (options over the card, a stop sheet over the guide): the stacked glass's alpha, one design cell per Theme and Mode, the style's own value in the theme. Near solid by default, so what lies under it (a title, a picture) never ghosts through its words. A style that draws a solid ground shows it greyed.",
+         "block": "M2.1",
+         "mark": "new (round U-AT1)",
          "cell": "theme-mode",
          "range": {
           "min": 0.5,

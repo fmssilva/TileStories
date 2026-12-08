@@ -1,0 +1,23 @@
+# Unity-ahead tokens (U-AT1, 2026-12-08)
+Tokens a Unity round decided before the Lab. Source: `ThemeParityTests.UnityAhead` (TileStories/Assets/Framework/Services/Tests/EditMode/ThemeParityTests.cs); values from `Theme.default.asset` / the generated `Theme.default.uss`. The Lab catches up by writing each into `lab_src/src/core/theme.js`; then delete it from `UnityAhead`.
+- Selectors are under `.ts-app.ts-theme-default`; "base" = the mode set every style starts from; Premium = `ts-style-glass`, Playful = `ts-style-balloons`.
+
+| token | why (decision) | Unity value |
+|---|---|---|
+| `--ts-navbar-cta-ink` | NB-58 Premium light darker CTA gold | Premium light `rgb(178,124,22)`; Premium dark `var(--ts-wall-mark)` |
+| `--ts-glass-volume` | NB-57 volume to read on the AR screen; ST-87 Premium light softer (U-AT1) | Premium light `inset 0 1px 0 rgba(255,255,255,.9), inset 0 0 0 1px rgba(255,255,255,.45), inset 0 18px 20px -14px rgba(255,255,255,.26), inset 0 -16px 20px -10px rgba(20,17,13,.2)`; Premium dark `inset 0 1px 0 rgba(255,255,255,1), inset 0 0 0 1px rgba(255,255,255,.34), inset 0 18px 20px -14px rgba(255,255,255,.26), inset 0 -16px 20px -10px rgba(0,0,0,.62)` |
+| `--ts-glass-drop` | NB-57 | Premium light `0 0 0 1px rgba(20,17,13,.36), 0 3px 6px rgba(20,17,13,.22), 0 22px 40px -12px rgba(20,17,13,.52)`; Premium dark `0 0 0 1px rgba(0,0,0,.5), 0 2px 4px rgba(0,0,0,.4), 0 14px 30px -8px rgba(0,0,0,.6)` |
+| `--ts-role-guide` | UAR1 #10b Guide role | base light `rgba(255,255,255,.94)`, dark `rgba(28,26,23,.94)`; buttons Soft light `rgb(255,231,163)`, dark `rgb(192,138,18)`; Bold `rgb(255,200,61)` |
+| `--ts-role-guide-lip` | UAR1 #10b | base clear; Soft light `rgb(255,200,61)`, dark `rgb(122,86,0)`; Bold `rgb(214,154,0)` |
+| `--ts-role-guide-ink` | UAR1 #10b | base light `var(--ts-pal-glass-stone-950)`, dark `var(--ts-pal-glass-stone-50-b)`; Soft/Bold `rgb(27,20,70)` |
+| `--ts-mat-balloon-lip` | OT-110 Balloon material's lip | light and dark `var(--ts-wall-mark)` |
+| `--ts-glass-bar` | ST-84 glass role: bars, Mini, Sub-row, discs | base `var(--ts-app-glass)` (Premium: `--ts-glass-over`) |
+| `--ts-glass-panel` | ST-84/ST-82 glass role: panels over the camera | base `var(--ts-app-glass)`; Premium light `rgba(251,250,247,.72)`, dark `rgba(26,27,30,.78)`; Bright light `var(--ts-app-glass)` |
+| `--ts-glass-sheet` | ST-84/ST-86 glass role: sheets (card Half/Full, search) | base `var(--ts-sheet-open)`; Premium light `rgba(251,250,247,.84)`, dark `rgba(26,27,30,.90)`; Bright light `var(--ts-app-glass)` |
+| `--ts-glass-stack` | ST-88 glass role: a sheet over another (guide options over the card, stop sheet) | base `var(--ts-sheet-open)`; Premium light `rgba(251,250,247,.96)`, dark `rgba(26,27,30,.96)`; Bright light `var(--ts-app-glass)` |
+| `--ts-glass-opacity` | ST-85 Premium light bars 62 % (linear) | Premium light `0.62` (Lab `0.82`), dark `0.92` |
+| `--ts-glass-over` | derived from `--ts-glass-opacity` (GlassRule.Css) | Premium light `rgba(251,250,247,.808)` (Lab `.916`); sun-bright `.984` |
+| `--ts-glass-read` | same derivation as `--ts-glass-over` | Premium light `rgba(251,250,247,.808)` (Lab `.916`) |
+
+- Lab readers to add with the tokens: `.ts-sheet--stacked { background: var(--ts-glass-stack) }` on the guide options sheet and the stop sheet; the bars, panels and sheets read `--ts-glass-bar/-panel/-sheet` instead of the raw glass.
+- App tab rows (Unity, 1.2.1 Tokens): Glass opacity, Panel glass, Sheet glass, Stacked sheet glass; one design cell per Theme x Mode. The Lab's Editor index gets the same three new rows.

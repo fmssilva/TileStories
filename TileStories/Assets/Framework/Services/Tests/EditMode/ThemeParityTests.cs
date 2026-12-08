@@ -84,7 +84,7 @@ namespace TileStories.Editor.Tests
                     // - a value only a Lab-only token gives (a shadow's geometry, a layer) is not the asset's to hold
                     if (!string.Equals(held[name], want, System.StringComparison.OrdinalIgnoreCase)) { labOnly++; continue; }
                     string got = mine[name];
-                    if (Named(name, look.Mode, got) || UnityAhead.Contains(name)) { kept++; continue; }
+                    if (Named(name, look.Mode, got) || UnityAhead.Contains(name) || FollowsUnityAhead(look.Values, mine, want, got)) { kept++; continue; }
                     if (got != null && string.Equals(got, want, System.StringComparison.OrdinalIgnoreCase)) matched++;
                     else differ.Add(look.Name + " " + name + ": Lab " + want + ", Unity " + (got ?? "(missing)"));
                 }
@@ -94,6 +94,12 @@ namespace TileStories.Editor.Tests
             TestContext.WriteLine("[Parity] " + matched + " values match, " + differ.Count + " differ, " + kept + " Unity keeps, " + labOnly + " Lab-only (6 looks)");
             Assert.IsEmpty(differ, differ.Count + " differ (" + matched + " match):\n" + string.Join("\n", differ.Take(40)));
         }
+
+        // A token that reads a Unity-ahead token in this look (the bars' glass is --ts-glass-over): the Lab's value is the Lab's of that
+        // token and Unity's is Unity's
+        private static bool FollowsUnityAhead(List<KeyValuePair<string, string>> lab, ResolvedTheme mine, string want, string got) =>
+            got != null && lab.Any(kv => UnityAhead.Contains(kv.Key) && mine[kv.Key] != null
+                && string.Equals(kv.Value, want, System.StringComparison.OrdinalIgnoreCase) && string.Equals(mine[kv.Key], got, System.StringComparison.OrdinalIgnoreCase));
 
         // The asset holds the Lab's catalogue, Themes and materials as the Lab does
         [Test]
@@ -132,8 +138,8 @@ namespace TileStories.Editor.Tests
 
         // The generated rules: the asset's sheet is the Lab's (its rules, order and USS values), Lab-only tokens aside -- what
         // GeneratedSheetSpecTests proves of the Lab's own table against the sheet the Lab writes
-        // Tokens a round decided in Unity ahead of the Lab (NB-58: Premium light's darker CTA gold; NB-57: Premium glass volume + drop raised to read on the AR screen; UAR1 #10b: Playful dark Guide Normal a mid amber + dark ink; OT-110: the Balloon material's main lip; U-GL1/ST-82: the glass roles bar, panel and sheet, Premium light and dark panels and sheets a touch see-through); delete each once the Lab writes it
-        private static readonly HashSet<string> UnityAhead = new() { "--ts-navbar-cta-ink", "--ts-glass-volume", "--ts-glass-drop", "--ts-role-guide", "--ts-role-guide-lip", "--ts-role-guide-ink", "--ts-mat-balloon-lip", "--ts-glass-bar", "--ts-glass-panel", "--ts-glass-sheet" };
+        // Tokens a round decided in Unity ahead of the Lab (NB-58: Premium light's darker CTA gold; NB-57: Premium glass volume + drop raised to read on the AR screen; UAR1 #10b: Playful dark Guide Normal a mid amber + dark ink; OT-110: the Balloon material's main lip; U-GL1/ST-82: the glass roles bar, panel and sheet, Premium light and dark panels and sheets a touch see-through; ST-85: Premium light bars' glass 62 %, so the glass it derives; ST-88: the stacked sheet's glass); delete each once the Lab writes it (list: design_review/unity_ahead_tokens.md)
+        private static readonly HashSet<string> UnityAhead = new() { "--ts-navbar-cta-ink", "--ts-glass-volume", "--ts-glass-drop", "--ts-role-guide", "--ts-role-guide-lip", "--ts-role-guide-ink", "--ts-mat-balloon-lip", "--ts-glass-bar", "--ts-glass-panel", "--ts-glass-sheet", "--ts-glass-opacity", "--ts-glass-over", "--ts-glass-read", "--ts-glass-stack" };
 
         [Test]
         public void TheSheet_TheAssetWritesTheLabsRules()

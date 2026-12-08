@@ -109,7 +109,8 @@ namespace TileStories.Editor.Tests
             var node = Node("1.2.1");
             var rows = node.RowsOf("ap:look").ToList();
             var live = rows.Skip(1).Where(r => EditorRowDispatch.IsLive(Index, node, r)).ToList();
-            var choices = live.Take(live.Count - 1).ToList();
+            // - the glass rows (U-AT1) are sliders on the theme asset, not knob choices
+            var choices = live.Take(live.Count - 1).Where(r => !GlassRows.TokenOf.ContainsKey(r.Id)).ToList();
             Assert.AreEqual(("app.design-system.looks.styles", "app.design-system.looks.formats-the-tablet-layout"), (rows[0].Id, live.Last().Id),
                 "precondition: Styles first, Formats the last built row");
             Assert.AreEqual(choices.Count - 1, choices.Count(r => DesignRows.KnobOf(r) != null), "precondition: the other built, bound rows are Bright light and the knobs");
@@ -129,7 +130,8 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(("passive", live.Last().Name, DesignRows.FormatsLine(Table)), (formats.Family, formats.Label, formats.Value),
                 "the Formats line is read only: the theme's four formats, each with its column and type factor");
             StringAssert.Contains("Tablet, portrait (column 640px, type 1.4)", formats.Value);
-            Assert.IsFalse(drawn.Any(d => d.Family == "number"), "1.2.1 draws no slider");
+            CollectionAssert.AreEquivalent(GlassRows.TokenOf.Keys, drawn.Where(d => d.Family == "number").Select(d => d.Id),
+                "1.2.1's only sliders are the glass rows");
 
             var perf = _drawn.Where(d => Node("1.5").RowsOf("pol:perf").SelectMany(g => g.Rows).Any(r => r.Id == d.Id)).ToList();
             CollectionAssert.AreEqual(new[] { "Frame budget (ms)", "Over the budget for (s)", "Back after (s)", "Bright light from" },
@@ -147,7 +149,7 @@ namespace TileStories.Editor.Tests
             var dims = FillEveryKnob();
             // - every built, bound cell row of 1.2.1 and 1.2.9: each a knob
             var knobRows = new[] { (Node("1.2.1"), "ap:look"), (Node("1.2.9"), "ap:fxdef") }
-                .SelectMany(p => p.Item1.RowsOf(p.Item2).Where(r => r.HasCell && EditorRowDispatch.IsLive(Index, p.Item1, r))).ToList();
+                .SelectMany(p => p.Item1.RowsOf(p.Item2).Where(r => r.HasCell && EditorRowDispatch.IsLive(Index, p.Item1, r) && !GlassRows.TokenOf.ContainsKey(r.Id))).ToList();
             Assert.AreEqual(ThemeCellRule.KnobsOf(Table).Count(k => knobRows.Any(r => DesignRows.KnobOf(r)?.Key == k.Key)), knobRows.Count,
                 "precondition: the built, bound cell rows are the knob rows, one each");
             Assert.Greater(knobRows.Count, 0, "precondition: the index has knob rows");
@@ -227,7 +229,7 @@ namespace TileStories.Editor.Tests
                 int undo = _window.UndoStepsLeft;
                 Pick(edit.Row, edit.Pick);
                 Assert.AreEqual(edit.Expected, edit.Read(Design), edit.Row + " writes its field");
-                Assert.AreEqual(undo + 1, _window.UndoStepsLeft, "one Undo step");
+                Assert.AreEqual(undo + 1, _window.UndoStepsLeft, edit.Row + ": one Undo step");
                 Assert.IsTrue(_window.Unsaved);
                 yield return _window.PressUndo();
                 Assert.AreEqual(before, DesignText(), "Undo restores the design's text");

@@ -70,6 +70,8 @@ namespace TileStories.Services
         [UxmlAttribute] public string Line { get => _line.text; set => _line.text = value ?? ""; }
 
         // The grabber on its top (Grabber: On) or none (the sheet moves by its own controls)
+        // ST-88: opens over another sheet or the card: the App tab's stacked glass (--ts-glass-stack), near solid
+        [UxmlAttribute] public bool Stacked { get => _surface.ClassListContains(Block + "--stacked"); set => _surface.EnableInClassList(Block + "--stacked", value); }
         [UxmlAttribute] public bool GrabberOff { get => _surface.ClassListContains(Block + "--grabber-off"); set => _surface.EnableInClassList(Block + "--grabber-off", value); }
 
         // Move to `stop` (peek, half, full)

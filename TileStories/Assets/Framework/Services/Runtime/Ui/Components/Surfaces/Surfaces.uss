@@ -64,6 +64,8 @@
     transition-duration: var(--ts-duration-slow);
     transition-timing-function: var(--ts-ease);
 }
+/* ST-88: a sheet over another sheet or the card wears the stacked glass (near solid: nothing under it ghosts through) */
+.ts-sheet--stacked { background-color: var(--ts-glass-stack); }
 .ts-sheet--half { height: 50%; }
 .ts-sheet--full { top: var(--ts-touch-target); }
 .ts-sheet--peek > .ts-sheet__body { display: none; }

@@ -204,7 +204,7 @@ namespace TileStories.AppShell
             var runner = GuideTourHost.Of(AppLaunchHost.Wall)?.Runner;
             if (_stopSheet != null || runner == null || parent == null) return;
             runner.Pause();
-            _stopSheet = new TsSheet(AppWords.Get("guide_stop_ask"), "", "half") { name = "main-stop-sheet", GrabberOff = true };
+            _stopSheet = new TsSheet(AppWords.Get("guide_stop_ask"), "", "half") { name = "main-stop-sheet", GrabberOff = true, Stacked = true };
             _stopSheet.AddToClassList(StopClass);
             _stopSheet.Surface.style.bottom = bottom;
             var keep = new TsButton(AppWords.Get("guide_stop_no"), "main", "m", () => EndAsk(false)) { name = "main-stop-continue", Full = true };

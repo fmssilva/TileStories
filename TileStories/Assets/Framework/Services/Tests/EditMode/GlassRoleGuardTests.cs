@@ -13,7 +13,7 @@ namespace TileStories.Tests
     [Category("Services")]
     public class GlassRoleGuardTests
     {
-        public static readonly string[] Roles = { "--ts-glass-bar", "--ts-glass-panel", "--ts-glass-sheet", "--ts-glass-read" };
+        public static readonly string[] Roles = { "--ts-glass-bar", "--ts-glass-panel", "--ts-glass-sheet", "--ts-glass-stack", "--ts-glass-read" };
         private static readonly string[] RawGlass = { "--ts-app-glass", "--ts-glass-over" };
 
         private static readonly Regex Comment = new(@"/\*.*?\*/", RegexOptions.Singleline);

@@ -69,8 +69,8 @@
 }
 
 .suggestion {
-    min-height: 48px;
-    height: 48px;
+    min-height: var(--ts-touch-target);
+    height: var(--ts-touch-target);
     margin: 2px 0;
     -unity-text-align: middle-left;
     font-size: 15px;
@@ -109,7 +109,7 @@
     font-size: 13px;
     -unity-font-style: bold;
     color: var(--text-secondary);
-    margin-bottom: 4px;
+    margin-bottom: var(--ts-space-1);
 }
 
 .facet-chips {
@@ -120,7 +120,7 @@
 
 .facet-chip {
     flex-shrink: 0;
-    min-height: 48px;
+    min-height: var(--ts-touch-target);
     margin: 0 6px 6px 0;
     padding: 0 10px;
     border-radius: 22px;
@@ -238,8 +238,8 @@
 }
 
 .listen-bar {
-    height: 4px;
-    margin-top: 4px;
+    height: var(--ts-segment-height);
+    margin-top: var(--ts-space-1);
     border-radius: 2px;
     background-color: var(--accent);
 }

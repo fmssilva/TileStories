@@ -23,10 +23,10 @@
 }
 
 .ts-guide-cap__word {
-    margin: 0 4px 0 0;
+    margin: 0 var(--ts-space-1) 0 0;
     padding: 0 0 2px 0;
     border-bottom-width: 2px;
-    border-color: rgba(0, 0, 0, 0);
+    border-color: var(--ts-clear);
     font-size: var(--ts-size-caption);
     color: var(--ts-on-scrim-2);
 }
