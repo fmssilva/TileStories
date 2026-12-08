@@ -125,7 +125,7 @@
 .eg-layer{position:absolute;inset:0;z-index:7;pointer-events:none}
 .eg-gone{visibility:hidden}
 .ts-edge{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.ts-edge__chev{display:block;width:26px;height:26px}.ts-edge__chev svg{display:block;width:100%;height:100%;overflow:visible}
+.ts-edge__chev{display:block;width:var(--ts-edge-chevron);height:var(--ts-edge-chevron)}.ts-edge__chev svg{display:block;width:100%;height:100%;overflow:visible}
 .ts-edge__plate{fill:var(--ts-text-halo);stroke:var(--ts-on-scrim);stroke-width:1.2;stroke-opacity:.55}.ts-edge__plate--2{stroke:none}   /* the halo twice: near opaque, the gold 3:1+ even on a white wall (Unity: the look's darkest ink, opaque) */
 .ts-edge__out path{fill:none;stroke:var(--ts-text-halo);stroke-width:5.4;stroke-linecap:round;stroke-linejoin:round}
 .ts-edge__in path{fill:none;stroke:var(--ts-wall-mark);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
@@ -140,7 +140,7 @@
 .ts-edge__glow--b{bottom:0;background:radial-gradient(ellipse at 50% 100%,color-mix(in srgb,var(--ts-wall-mark) var(--eg-pk),transparent) 0%,color-mix(in srgb,var(--ts-wall-mark) var(--eg-md),transparent) 45%,transparent 72%)   /* unity: ramp (EdgeIndicatorView paints 7 bands) */}
 /* Playful: the glow blinks with the chevron while squeezed (AT-39); Premium's stays fixed; at the burst fixed in both (AT-41) */
 .ts-style-balloons .ts-edge.stage-squeeze .ts-edge__glow{animation:tsBlink var(--ts-duration-blink) ease-in-out infinite}
-.ts-edge__small{position:absolute;pointer-events:auto;display:flex;align-items:center;gap:var(--ts-space-2);width:210px;min-height:64px;box-sizing:border-box;padding:6px var(--ts-space-3) 6px 6px;
+.ts-edge__small{position:absolute;pointer-events:auto;display:flex;align-items:center;gap:var(--ts-space-2);width:var(--ts-edge-small-w);min-height:var(--ts-edge-small-h);box-sizing:border-box;padding:var(--ts-edge-small-pad) var(--ts-space-3) var(--ts-edge-small-pad) var(--ts-edge-small-pad);
   border:var(--ts-line-width) solid var(--ts-app-glass-edge);border-radius:var(--ts-pill-radius);background:var(--ts-app-glass);color:var(--ts-glass-over-ink,var(--ts-ink));font:inherit;text-align:left;cursor:pointer;   /* unity: inherits */ /* unity: sprite (TsHalo: the ring and its halo) */
  
   animation:tsFade var(--ts-duration-slow) ease-out both}
@@ -150,8 +150,8 @@
   box-shadow:0 0 calc(var(--ts-glow-halo-blur,12) * 1px) calc(var(--ts-glow-halo-spread,2) * 1px) color-mix(in srgb,var(--ts-wall-mark) calc(var(--ts-glow-halo-a,.4) * 100%),transparent) /* unity: sprite (TsHalo: the ring and its halo) */}
 .ts-style-balloons .ts-edge__small::after{inset:calc(-1 * var(--ts-glow-ring-w,2px) - var(--ts-space-1))}
 .ts-edge__small--l,.ts-edge__small--r{translate:0 -50%}.ts-edge__small--t{translate:-50% 0}.ts-edge__small--b{translate:-50% -100%}
-.ts-edge__small--r{flex-direction:row-reverse;text-align:right;padding:6px 6px 6px var(--ts-space-3)}
-.ts-edge__photo{flex:none;width:52px;height:52px;border-radius:50%;background-color:var(--ts-panel);background-repeat:no-repeat}
+.ts-edge__small--r{flex-direction:row-reverse;text-align:right;padding:var(--ts-edge-small-pad) var(--ts-edge-small-pad) var(--ts-edge-small-pad) var(--ts-space-3)}
+.ts-edge__photo{flex:none;width:var(--ts-edge-small-photo);height:var(--ts-edge-small-photo);border-radius:50%;background-color:var(--ts-panel);background-repeat:no-repeat}
 .ts-edge__name{font-size:var(--ts-size-body,15px);line-height:1.25;font-weight:700;overflow-wrap:anywhere}
 .ts-motion-reduced .ts-edge__at,.ts-motion-reduced .ts-edge__chev,.ts-motion-reduced .ts-edge__glow{animation:none}.ts-motion-reduced .ts-edge__small{animation-duration:var(--ts-duration-fade)}
 .ts-edge-kit{position:relative;height:180px;overflow:hidden}
