@@ -1,0 +1,151 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><title>WP6 · Guia dentro do cartão — maquete</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{font:15px/1.45 system-ui,Segoe UI,sans-serif;margin:0;background:#f4f1ea;color:#1d1a15}
+main{max-width:1180px;margin:0 auto;padding:24px}
+h1{font-size:26px;margin:0 0 4px}h2{margin:36px 0 10px;border-bottom:2px solid #d9cfbd;padding-bottom:4px}h3{margin:0 0 8px}
+.lead{color:#5a5246}
+.scr{display:flex;gap:22px;align-items:flex-start;background:#fff;border-radius:14px;padding:14px;margin:14px 0;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.pics{display:flex;gap:14px;flex-wrap:wrap}.pics img{width:240px;border-radius:12px;display:block;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+figure{margin:0}figcaption{font-size:12.5px;color:#5a5246;margin-top:6px;max-width:240px}
+.rec{background:#1f6f43;color:#fff;font-size:11px;padding:2px 6px;border-radius:6px}
+.ex{background:#7a6a4f;color:#fff;font-size:11px;padding:2px 6px;border-radius:6px}
+.tbd{background:#b5651d;color:#fff;font-size:11px;padding:2px 6px;border-radius:6px}
+ul{margin:0;padding-left:18px}li{margin:3px 0}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:13.5px}td,th{border:1px solid #e3dccd;padding:6px 8px;vertical-align:top;text-align:left}
+td.bad{color:#9b2c1a}td.ok{color:#1f6f43}
+.tree{font:12.5px/1.5 Consolas,monospace;background:#fff;border-radius:10px;padding:10px 14px;white-space:pre}
+.new{color:#1f6f43;font-weight:600}.chg{color:#b5651d;font-weight:600}.del{color:#9b2c1a;text-decoration:line-through}
+.box{background:#fff;border-radius:14px;padding:12px 16px;margin:10px 0}
+</style></head><body><main>
+<h1>WP6 · Guia dentro do cartão — maquete</h1>
+<p class="lead">WP-116: com o guia a falar no meio ecrã e no ecrã inteiro, o painel do guia que o cartão já tinha + uma linha de legenda. Telemóvel ao alto · Premium claro · EN · M · peças reais do Lab (injetadas numa cópia limpa). ~5 min.</p>
+
+<h2>1 · O que já existe</h2>
+<table>
+<tr><th>Peça</th><th>Lab (painel do guia no cartão, <code>guide/dock.js</code>)</th><th>Unity (Mini: <code>GuideMiniFace</code>, <code>GuideCapsule</code>, <code>Mini.uss</code>; cartão: <code>PoiCardSheetView</code>)</th></tr>
+<tr><td>↺ 10 s</td><td class="ok">sim (48 pt, vidro)</td><td class="ok">sim, só no Mini (WP-108)</td></tr>
+<tr><td>Azu com anel à volta</td><td class="ok">sim (anel = passo da visita)</td><td class="ok">sim, só no Mini (<code>GuideCapsule</code>, anel = passos; toque = pausa)</td></tr>
+<tr><td>Onda da voz a mexer</td><td class="ok">sim (7 barras com o nível da voz)</td><td class="bad">falta (o Lab tem-na na cápsula; o Unity não)</td></tr>
+<tr><td>Botão pausa</td><td class="ok">sim (botão principal, cheio)</td><td class="bad">falta botão próprio: a pausa é o toque na cara do Azu</td></tr>
+<tr><td>Chevron ↑ (abrir opções do guia)</td><td class="ok">sim → abre o painel do guia (print 06)</td><td class="bad">falta: o ↑ do Mini abre o cartão a meio, não opções</td></tr>
+<tr><td>Painel de opções do guia</td><td class="ok">sim (palavras, tempo, 1×, ⏮ ↺ ⏸ ↻ ⏭ ■, perguntas, Ask)</td><td class="bad">falta</td></tr>
+<tr><td>Legenda</td><td class="chg">bloco «AZU · Full script ›» de 2 linhas, tapa o título (wp5/09_ghalf)</td><td class="ok">sim, só no Mini (linha 2, <code>GuideMiniRule.Sentence</code>)</td></tr>
+<tr><td>Guia no cartão (meio / inteiro)</td><td class="ok">sim (o dock no pé do cartão)</td><td class="bad">falta: o cartão não mostra nada do guia</td></tr>
+<tr><td>⌄ «esconder o guia» no dock</td><td class="chg">sim: repete o ⌄ do cabeçalho → sai</td><td>—</td></tr>
+<tr><td>Barra de cima (WP-115)</td><td class="bad">some com o cartão aberto</td><td class="ok">fica (prints st1)</td></tr>
+<tr><td>Barra de secções no inteiro (WP-114)</td><td class="chg">escondida enquanto o guia fala</td><td class="chg">no meio e no inteiro (K3)</td></tr>
+</table>
+
+<h2>2 · Meio ecrã e ecrã inteiro com o guia · Versão recomendada</h2>
+<div class="scr"><div class="pics">
+<figure><img src="wp6/01_half.jpg" alt="Meio ecrã com o guia"><figcaption><b class="rec">RECOMENDADO</b> Meio ecrã: painel do guia no pé do cartão</figcaption></figure>
+<figure><img src="wp6/02_full.jpg" alt="Ecrã inteiro com o guia"><figcaption><b class="rec">RECOMENDADO</b> Ecrã inteiro: painel sobre a barra de secções</figcaption></figure>
+<figure><img src="wp6/03_fullscroll.jpg" alt="Ecrã inteiro rolado"><figcaption><b class="rec">RECOMENDADO</b> Ecrã inteiro rolado: o painel fica no mesmo sítio</figcaption></figure>
+</div><div>
+<ul>
+<li>Um só painel suave no pé do cartão: linha de legenda em cima + controlos em baixo.</li>
+<li>Controlos: ↺ 10 s · Azu com anel · onda · ⏸ · ↑. Todos com 48 pt (o ⏸ 52, botão principal), como a cápsula do Mini.</li>
+<li>Mesma ordem que o Mini: ↺ à esquerda do Azu, ↑ na borda direita.</li>
+<li>Legenda: 1 linha, 13 px, palavra dita sublinhada; acaba em «…».</li>
+<li>Cabeçalho WP-112: ✕ · Ecrã|Wall · ⌄, sem pega e sem definições; barra de cima visível (WP-115); barra de secções só no inteiro (WP-114).</li>
+<li>Sai o ⌄ «esconder o guia» do dock: o ⌄ do cabeçalho já faz isso (vai para o Mini e o guia continua, CA-01).</li>
+<li>O título sobe acima do painel: nada fica tapado.</li>
+</ul>
+<p><img src="wp6/07_zoom_controls.jpg" alt="Zoom dos controlos" style="width:390px;border-radius:10px"><br><small>Zoom: os controlos do painel.</small></p>
+</div></div>
+
+<h3>Verificação de design</h3>
+<table><tr><th>#</th><th>Verificação</th><th>Medido</th></tr>
+<tr><td>1</td><td>Alvos ≥ 44 pt</td><td class="ok">↺ 48 · Azu 48 · ⏸ 52 · ↑ 48; cabeçalho ✕/⌄ 48, Ecrã|Wall 48 de altura; barra de cima 48; secções 48</td></tr>
+<tr><td>2</td><td>Contraste ≥ 4,5:1</td><td class="ok">legenda (tinta sobre o painel) 17,4:1; ⏸ branco sobre azul 10,4:1; ícones na tinta do painel ≈ 17:1</td></tr>
+<tr><td>3</td><td>Palavras ≥ 12 px</td><td class="ok">legenda 13 px</td></tr>
+<tr><td>4</td><td>Posição igual ao Mini</td><td class="ok">↑ a x 318–366 (borda direita); ↺ logo à esquerda do Azu</td></tr>
+<tr><td>5</td><td>Nada tapado</td><td class="bad">2 defeitos só da maqueta: o Azu flutuante fica no canto da barra de cima (no build esconde-se: a cara dele já está no painel); no inteiro rolado o cabeçalho compacto do cartão fica por baixo da barra de cima (no build o cartão começa sob a barra)</td></tr>
+</table>
+
+<h2>2 · Opções também analisadas</h2>
+<div class="scr"><div class="pics">
+<figure><img src="wp6/01_half.jpg" alt="A"><figcaption><b class="rec">RECOMENDADO</b> Opção A · Painel no pé, legenda dentro do painel</figcaption></figure>
+<figure><img src="wp6/04_opt_hero.jpg" alt="B"><figcaption>Opção B · Painel no herói (a meio da imagem)</figcaption></figure>
+<figure><img src="wp6/05_opt_sep.jpg" alt="C"><figcaption>Opção C · Legenda numa tira à parte, por cima do painel</figcaption></figure>
+</div><div><ul>
+<li><b>A</b> · no pé: ao alcance do polegar, mesmo sítio no meio, no inteiro e no Mini; o título fica livre.</li>
+<li><b>B</b> · porquê não: tapa a imagem e o título; ao rolar no inteiro sai do ecrã ou salta.</li>
+<li><b>C</b> · porquê não: duas peças em vez de uma; a tira flutua sobre a imagem (contraste depende da foto).</li>
+</ul></div></div>
+
+<h2>3 · O que abre o chevron ↑ («opções do guia»)</h2>
+<div class="scr"><div class="pics"><figure><img src="wp6/06_open.jpg" alt="Painel do guia aberto (Lab de hoje)"><figcaption><b class="ex">JÁ EXISTE NO LAB</b> Painel do guia aberto (como está hoje)</figcaption></figure></div><div>
+<p><b>Já decidido</b> (ficheiros de decisões):</p>
+<ul>
+<li>Velocidade 0,5×–2× (GV-04, rec.) → chip «1×».</li>
+<li>Parar a visita com pergunta «Stop the visit?» (WP-24) → ■.</li>
+<li>Perguntar ao Azu (AR-12: Perguntar / Pergunta sobre a vista) → perguntas sugeridas + «Ask Azu anything» + micro.</li>
+<li>Definições do guia na roda dentada (AR-06) → não entram aqui (já há a roda junto à pesquisa).</li>
+</ul>
+<p><b>Mínimo recomendado</b> <b class="tbd">A DECIDIR</b> (já no Lab, sem ID):</p>
+<ul>
+<li>Fica: as palavras do passo (ler tudo) · barra do tempo · ⏮ ⏭ passo anterior/seguinte · ↻ 10 s.</li>
+<li>Sai: «Aa» (tamanho do texto já está nas definições) e ⇕ (a altura muda pelo ↑/⌄).</li>
+<li>⌄ no topo fecha o painel e volta ao painel pequeno.</li>
+</ul></div></div>
+
+<h2>Maqueta final integrada</h2>
+<div class="box"><ul>
+<li>= Opção A nos três prints acima (meio · inteiro · inteiro rolado) + o painel aberto do Lab sem «Aa» e ⇕.</li>
+<li>Movimento: o painel sobe do pé (preset «Rise»); a onda segue a voz; Reduzir movimento = onda parada.</li>
+</ul></div>
+
+<h2>No Editor</h2>
+<div class="box"><ul>
+<li>Sem linhas novas: o painel segue a linha que já existe 4.1 › Mini player › «Controls while the guide talks» (<code>D.guide.miniCtl</code> / <code>guide.json › tour.mini_ctl</code>, WP-32).</li>
+<li>A legenda segue «Captions» do visitante (Definições › O guia).</li>
+</ul></div>
+<div class="tree">Detail Card
+ ▸ 1 … 3
+ ▾ 4 …
+    ▾ 4.1 Card
+       ▾ Mini player
+          · Controls while the guide talks: capsule + −10 s · + Stop · Tap on the line   (o índice já diz: «the guide panel's Mini in the card takes the same choice»)
+ ▸ 5 …</div>
+
+<h2>Na estrutura do código</h2>
+<div class="box"><ul>
+<li>Lab: <code>guide/dock.js</code> (painel no pé, legenda de 1 linha, sai <code>gd-hide</code>, ordem ↺ · Azu · onda · ⏸ · ↑); <code>guide/capsule.js</code> (Azu + anel + onda).</li>
+<li>Unity: uma faixa do guia reutilizada no cartão = os mesmos controlos do <code>GuideMiniFace</code> (↺ <code>TsIconButton</code>, <code>GuideCapsule</code>) + onda + ⏸ + ↑; a legenda vem de <code>GuideMiniRule.Sentence</code>.</li>
+</ul></div>
+<div class="tree">TileStories/Assets/Framework/
+ ▸ Card/ · Services/ · Wall/ · …
+ ▾ Guide/Runtime/
+    ▾ Mascot/Screen/
+       GuideCapsule.cs            <span class="chg">+ onda da voz</span>
+    ▾ Tour/Screen/
+       GuideMiniFace.cs           <span class="chg">controlos partilhados com o cartão</span>
+       <span class="new">GuideCardStrip.cs</span>          <span class="new">o painel do guia no cartão (meio/inteiro)</span>
+       <span class="new">GuideOptionsSheet.cs</span>       <span class="new">o que o ↑ abre</span>
+ ▾ Card/Runtime/Sheet/Screen/
+    PoiCardSheetView.cs           <span class="chg">reserva o pé para a faixa enquanto o guia fala</span>
+lab_src/src/guide/ dock.js <span class="chg">·</span> capsule.js <span class="chg">·</span> dock.css <span class="chg"></span></div>
+
+<h2>Nos dados</h2>
+<div class="box"><ul>
+<li>Nada novo: <code>guide.json › tour.mini_ctl</code> (app) e a legenda do visitante (perfil). A velocidade já é <code>guide.json › voice.speed/speeds</code> + perfil.</li>
+</ul></div>
+
+<h2>O que construir (Lab) · Caminho Unity</h2>
+<div class="box"><ul>
+<li>Lab: dock no cartão = Opção A; mostrar a barra de cima e a barra de secções no inteiro enquanto o guia fala; esconder o Azu flutuante e o Azu do herói com o painel à vista.</li>
+<li>Unity: <code>GuideCapsule</code> com onda; faixa no cartão; folha de opções; <code>PoiCardSheetView</code> com pé reservado.</li>
+<li>Depois da aprovação: atualizar <code>EDITOR_INDEX.md</code> + <code>EditorIndex.json</code>, <code>PROTOTYPE_STRUCTURE.md</code> e o plano Unity.</li>
+</ul></div>
+
+<h2>🔔 Perguntas</h2>
+<div class="box"><ul>
+<li><b>Onde fica o painel do guia no cartão?</b> → <b>Recomendado: A · no pé, com a legenda dentro</b> (polegar, mesmo sítio que o Mini, nada tapado).</li>
+<li><b>Pausa: botão ⏸ próprio e também toque no Azu?</b> O Mini pausa tocando no Azu (WP-22); aqui pediste um ⏸. → <b>Recomendado: ⏸ próprio no cartão; o toque no Azu faz o mesmo</b> (a mesma peça em todo o lado).</li>
+<li><b>O anel à volta do Azu mostra o quê?</b> → <b>Recomendado: o progresso da visita (passos), como já decidido em WP-22</b>; o tempo do passo fica na barra do painel aberto.</li>
+<li><b>Opções do guia (↑):</b> → <b>Recomendado: o painel do Lab sem «Aa» e ⇕</b>: palavras, tempo, 1×, ⏮ ↺ ⏸ ↻ ⏭ ■, perguntas + Ask.</li>
+<li><b>Azu do herói e Azu flutuante enquanto o painel está à vista?</b> → <b>Recomendado: escondem-se</b> (a cara dele já está no painel; um só Azu no ecrã).</li>
+</ul></div>
+</main></body></html>

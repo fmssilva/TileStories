@@ -86,7 +86,7 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] WP-113 · Cabeçalho do cartão sem botão de definições (já há a roda dentada junto à pesquisa) · Dev 08 dez · WP5 K2, ST1 D3 · PoiCardSheetView.SettingsButton
 - [ ] WP-114 · Barra de secções só no ecrã inteiro, não no meio ecrã (como o Lab) · Dev 08 dez · WP5 K3 · PoiCardSheetView
 - [ ] WP-115 · A barra de cima fica visível enquanto o guia fala · Dev 08 dez · WP5 K6 · MainScreenHost
-- [ ] WP-116 · Guia no meio ecrã e no ecrã inteiro: o painel do guia que já existia no cartão (↺ 10 s · botão do guia com o tempo à roda · voz a mexer · pausa · chevron para as opções do guia) + painel suave com uma linha pequena de legenda; confirmar o que o Unity tem e organizar numa maquete · Dev 08 dez (comentários WP5) · maquete WP6 · GuideMiniFace / cartão
+- [ ] WP-116 · Guia no meio ecrã e no ecrã inteiro: o painel do guia que já existia no cartão (↺ 10 s · botão do guia com o tempo à roda · voz a mexer · pausa · chevron para as opções do guia) + painel suave com uma linha pequena de legenda; confirmar o que o Unity tem e organizar numa maquete · Dev 08 dez (comentários WP5) · maquete WP6 · GuideMiniFace / cartão · WP6 rec.: painel no pé do cartão com a legenda (1 linha) dentro; ↺ 10 s · Azu+anel · onda · ⏸ · ↑ (48 pt, ordem do Mini); sai o ⌄ «esconder» do dock; ↑ abre o painel do guia do Lab sem «Aa» e ⇕; Azu do herói/flutuante escondem-se; prints wp6/
 - [ ] WP-117 · Tamanho dos painéis no mundo (On tap, tablet): estudar tamanho inicial físico no ecrã (ex. ~6 cm), depois a escala segue a distância entre ~20 % e 60 % do ecrã, mais zoom do próprio painel; telemóvel vs tablet · Dev 08 dez · estudo WC-S1 · WorldSpotRule / WorldClassResolver
 
 ## Rejeitado / substituído
