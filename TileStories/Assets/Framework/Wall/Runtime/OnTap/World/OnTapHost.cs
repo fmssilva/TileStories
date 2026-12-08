@@ -150,6 +150,8 @@ namespace TileStories.Wall
             var view = new OnTapView(OnTapPlaceWords.Of(_session, poiId, AppWords.Language), row.Buttons, kinds, plan[OnTapComposeRule.Body] == "balloon");
             var panel = WallPanelView.Make(_session, poiId, WorldClasses.Panel, () => Settings.world, view.Content);
             if (panel == null) return false;
+            // - its line's shape from the plan (the recipe's Line: a soft S "string" by default), the same as the card on the wall (WP-106)
+            panel.LineKind = plan[OnTapComposeRule.Line] is string line && line != "" ? line : panel.LineKind;
             view.Attach(panel);
             (View, Panel, OpenPoiId, Row) = (view, panel, poiId, row);
             view.Pressed += a => Press(place, a);
@@ -248,13 +250,14 @@ namespace TileStories.Wall
             view.pickingMode = PickingMode.Ignore;
             view.SetEnabled(false);
             UiEffects.Leave(view, EffectRoles.EnterPanel, view.Balloon ? "bounce_anchor" : "rise", new Vector2(0.5f, 1f));
-            StartCoroutine(Gone(panel));
+            StartCoroutine(Gone(panel, view.Content));
         }
 
-        private static IEnumerator Gone(WallPanelView panel)
+        // - one panel per place (D8): a client that took the panel during the leave (the card on the wall, On tap > Guide) keeps it
+        private static IEnumerator Gone(WallPanelView panel, IWallPanelContent content)
         {
             yield return new WaitForSecondsRealtime(LeaveS);
-            if (panel != null) Destroy(panel.gameObject);
+            if (panel != null && panel.Content == content) Destroy(panel.gameObject);
         }
     }
 }

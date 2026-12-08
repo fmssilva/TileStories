@@ -12,6 +12,8 @@ namespace TileStories.Guide
         public const string Tour = "tour", Here = "guide";
         // The guide's panel's action (the app's: the ✦ menu), the place with no tour's answer
         public const string Panel = "menu";
+        // The card's action that puts a place's card on the wall (Card registers it: CardActions.OnTheWall)
+        public const string CardOnTheWall = "card_wall";
 
         public static void Register(ActionRegistry registry)
         {
@@ -28,6 +30,8 @@ namespace TileStories.Guide
             if (host != null && place?.tour?.steps != null && place.tour.steps.Count > 0)
             {
                 host.Continue(place);
+                // - WP-110: the guide starts with the card on the wall (Tablet + Mini: the guide explains the tablet)
+                registry.Run(CardOnTheWall, c);
                 return true;
             }
             return registry.Run(Panel, c);

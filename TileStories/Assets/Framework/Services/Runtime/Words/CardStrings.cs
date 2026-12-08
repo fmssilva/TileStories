@@ -126,6 +126,8 @@ namespace TileStories.Services
             public const string AudioQueued = "audio_queued";
             public const string AudioUnavailable = "audio_unavailable";
             public const string MiniPlayerOpen = "mini_player_open";
+            // the card's flow (WP-110): the header's Screen | Wall toggle and chevron Down, the Mini's chevron Up
+            public const string WhereScreen = "card_where_screen", WhereWall = "card_where_wall", FlowDown = "card_flow_down", FlowUp = "card_flow_up";
             // the mini-player's stop / dismiss button: ends the audio and sends the bar away
             public const string MiniPlayerStop = "mini_player_stop";
             // video (step 9B): the full-screen button (and the teaser's words), the state of a clip that cannot be loaded, the name of the
@@ -293,7 +295,7 @@ namespace TileStories.Services
                 FeedbackThumbsQuestion, FeedbackStarsQuestion, FeedbackThumbUp, FeedbackThumbDown, FeedbackStar, FeedbackThanks,
                 PollYourChoice, PollThanks, PollPercent, CollectHeading, CollectAdd, CollectCollected, CollectProgress,
                 DialogueContinue, DialogueAgain, DialogueYou, ShowOnWallButton, ShowOnWallNearby, LocateLabel, OpenBlockButton,
-                AudioPlay, AudioPause, AudioSpeed, AudioCaptions, AudioSeek, AudioQueued, AudioUnavailable, MiniPlayerOpen,
+                AudioPlay, AudioPause, AudioSpeed, AudioCaptions, AudioSeek, AudioQueued, AudioUnavailable, MiniPlayerOpen, WhereScreen, WhereWall, FlowDown, FlowUp,
                 MiniPlayerStop, VideoFullScreen, VideoUnavailable, VideoChapters, Model3DHint, Model3DLoading,
                 Panorama360DragHint, Panorama360GyroHint, Panorama360Loading, PlaceInArButton, PlaceInArRemove, PlaceInArPlaced, PlaceInArNotLocalised,
                 LanguageSwitch, VisitorSettings, SettingsAppearance, ModeLight, ModeDark, HeroListen, FactsCategory,

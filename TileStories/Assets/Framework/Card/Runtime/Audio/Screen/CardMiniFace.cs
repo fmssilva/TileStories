@@ -108,6 +108,8 @@ namespace TileStories.Card
             _play.tooltip = _strings?.Get(playing ? CardStrings.Keys.AudioPause : CardStrings.Keys.AudioPlay) ?? "";
             mini.OpenButton.tooltip = _strings?.Get(CardStrings.Keys.MiniPlayerOpen) ?? "";
             mini.CloseButton.tooltip = _strings?.Get(CardStrings.Keys.MiniPlayerStop) ?? "";
+            // - the card's flow (WP-110): Up while the card stands minimised (Tablet + Mini, Mini only) -> back at Half, as a tap on the name
+            mini.End(placed ? "up" : null, _strings?.Get(CardStrings.Keys.FlowUp) ?? "", placed ? OnOpen : null);
         }
 
         private void OnPlay()
@@ -115,6 +117,7 @@ namespace TileStories.Card
             if (_audio.Current != null) _audio.Toggle(_audio.Current);
         }
 
+        // The name or Up: the card on the screen again (the minimised card's own at Half, else the audio's card)
         private void OnOpen()
         {
             string id = IsMinimised ? PlaceId : _audio.Current?.PoiId;

@@ -101,6 +101,8 @@ namespace TileStories.Guide
             }
             mini.OpenButton.tooltip = AppWords.Get(controls == MiniRule.ControlsLine ? (paused ? "gcap_resume" : "gcap_pause") : "mini_open_here");
             mini.CloseButton.tooltip = AppWords.Get("card_close");
+            // - the card's flow (WP-110): Up on the Mini -> the card at Half (the Name tap's way, OpenRequested)
+            mini.End("up", AppWords.Get("mini_open_here"), () => OpenRequested?.Invoke(_host()?.Place?.id));
             DrawPop(mini, host, runner);
         }
 
@@ -119,12 +121,13 @@ namespace TileStories.Guide
             _capsule = null;
             _back = _stop = null;
             if (controls == MiniRule.ControlsLine) return;
-            _capsule = new GuideCapsule { name = CapsuleName };
-            _capsule.clicked += TogglePause;
-            mini.Controls.Add(_capsule);
+            // - WP-108: back 10 s at the left of the guide's capsule
             _back = new TsIconButton("back10", "glass", "s", () => _host()?.Runner?.SeekBy(-TourRunner.SeekS)) { name = BackName };
             _back.tooltip = AppWords.Get("dock_back10");
             mini.Controls.Add(_back);
+            _capsule = new GuideCapsule { name = CapsuleName };
+            _capsule.clicked += TogglePause;
+            mini.Controls.Add(_capsule);
             if (MiniRule.StopButtonShown(controls, true))
             {
                 _stop = new TsIconButton("stop", "glass", "s", () => CloseTapped?.Invoke(MiniRule.CloseAsks(true, _settings()?.stop_undo))) { name = StopName };

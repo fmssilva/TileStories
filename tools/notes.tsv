@@ -792,3 +792,5 @@ TileStories/Assets/Framework/Services/Editor/Secrets	the Editor's local keys fil
 TileStories/Assets/Framework/Guide/Runtime/Tour	the tour: its runner and its host on the session, the caption in Screen/
 TileStories/Assets/Framework/Guide/Runtime/Voice	the guide's one voice: the service, its player, the live voice, the packs, the spoken lines
 TileStories/Assets/Framework/AppShell/Runtime/Main	the main AR screen chrome: top buttons, action bar, the Mini place, the guide panel
+TileStories/Assets/Framework/Card/Runtime/OnWall	the card on the wall (WP-110 Tablet + Mini): World/ holds CardOnWallView, a client of the world container
+TileStories/Assets/Framework/Card/Runtime/OnWall/World	the card on the wall's world-space views

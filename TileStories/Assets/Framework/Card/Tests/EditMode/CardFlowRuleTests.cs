@@ -1,0 +1,58 @@
+using NUnit.Framework;
+using TileStories.Card;
+using P = TileStories.Card.CardFlowRule.Place;
+using M = TileStories.Card.CardFlowRule.Move;
+
+namespace TileStories.Editor.Tests
+{
+    // The card's five states (WP-110): every move from every state, the header and the Mini per state, the entries.
+    public class CardFlowRuleTests
+    {
+        [TestCase(P.Half, M.Screen, P.Full)]
+        [TestCase(P.Half, M.Wall, P.Tablet)]
+        [TestCase(P.Half, M.Down, P.Mini)]
+        [TestCase(P.Half, M.Up, P.Half)]
+        [TestCase(P.Full, M.Down, P.Half)]
+        [TestCase(P.Full, M.Wall, P.Tablet)]
+        [TestCase(P.Full, M.Screen, P.Full)]
+        [TestCase(P.Full, M.Up, P.Full)]
+        [TestCase(P.Tablet, M.Up, P.Half)]
+        [TestCase(P.Tablet, M.Down, P.Tablet)]
+        [TestCase(P.Tablet, M.Screen, P.Tablet)]
+        [TestCase(P.Mini, M.Up, P.Half)]
+        [TestCase(P.Mini, M.Wall, P.Mini)]
+        [TestCase(P.Half, M.Close, P.Closed)]
+        [TestCase(P.Full, M.Close, P.Closed)]
+        [TestCase(P.Tablet, M.Close, P.Closed)]
+        [TestCase(P.Mini, M.Close, P.Closed)]
+        [TestCase(P.Closed, M.Up, P.Closed)]
+        public void Next_GoesWhereTheMapSays(P now, M move, P next) => Assert.AreEqual(next, CardFlowRule.Next(now, move));
+
+        [Test]
+        public void TheHeader_ToggleNoneAtHalf_ScreenAtFull_DownOnBoth_UpOnlyOnTheMini()
+        {
+            Assert.AreEqual(CardFlowRule.NoSegment, CardFlowRule.ToggleChosen(P.Half), "NB-02: none chosen at Half");
+            Assert.AreEqual(CardFlowRule.ScreenSegment, CardFlowRule.ToggleChosen(P.Full));
+            foreach (var p in new[] { P.Half, P.Full }) Assert.IsTrue(CardFlowRule.ToggleShown(p) && CardFlowRule.DownShown(p) && !CardFlowRule.UpShown(p), p.ToString());
+            foreach (var p in new[] { P.Tablet, P.Mini }) Assert.IsTrue(!CardFlowRule.ToggleShown(p) && !CardFlowRule.DownShown(p) && CardFlowRule.UpShown(p), p.ToString());
+        }
+
+        [Test]
+        public void TheStateOfTheSheet_PeekIsTheMini_WithOrWithoutTheWall()
+        {
+            Assert.AreEqual(P.Tablet, CardFlowRule.Of(SheetStopRule.Stop.Peek, true));
+            Assert.AreEqual(P.Mini, CardFlowRule.Of(SheetStopRule.Stop.Peek, false));
+            Assert.AreEqual(P.Half, CardFlowRule.Of(SheetStopRule.Stop.Half, false));
+            Assert.AreEqual(P.Closed, CardFlowRule.Of(SheetStopRule.Stop.Dismissed, true));
+            foreach (var p in new[] { P.Half, P.Full, P.Tablet, P.Mini })
+                Assert.AreEqual(p, CardFlowRule.Of(CardFlowRule.StopOf(p), CardFlowRule.OnWall(p)), "round trip " + p);
+        }
+
+        [Test]
+        public void Entries_AboutAtHalf_GuideOnTheWall()
+        {
+            Assert.AreEqual(P.Half, CardFlowRule.Entry(CardFlowRule.EntryAbout));
+            Assert.AreEqual(P.Tablet, CardFlowRule.Entry(CardFlowRule.EntryGuide));
+        }
+    }
+}

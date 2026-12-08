@@ -14,6 +14,8 @@ namespace TileStories.Card
     public static class CardActions
     {
         public const string Card = "card";
+        // The card on the wall (WP-110 Tablet + Mini): the guide on a place opens it there (GuideActions runs it by this key)
+        public const string OnTheWall = "card_wall";
         public const string ThenNow = "then_now", Gallery = "gallery", Model = "model_screen", Pano = "pano";
 
         // Each medium: its key, Editor name, icon, words, the context fact a host may give, the block kind it opens
@@ -29,6 +31,7 @@ namespace TileStories.Card
         public static void Register(ActionRegistry registry)
         {
             registry.Register(new ActionDef(Card, "Open the card", "lines", "tap_story", OpenCard));
+            registry.Register(new ActionDef(OnTheWall, "Open the card on the wall", "tablet", "card_where_wall", c => PutOnTheWall(c.Place)));
             foreach (var m in Media)
             {
                 var (kind, fact) = (m.Kind, m.Fact);
@@ -41,7 +44,19 @@ namespace TileStories.Card
         private static bool OpenCard(ActionContext ctx)
         {
             if (string.IsNullOrEmpty(ctx.Place)) return false;
-            SelectionEventBus.Select(ctx.Place);
+            // - the card's flow (the app's main screen) opens it at Half (WP-110); elsewhere at the wall's Opens at
+            var host = Host();
+            if (host != null && host.FlowOn) host.ShowAtHalf(ctx.Place);
+            else SelectionEventBus.Select(ctx.Place);
+            return true;
+        }
+
+        // The card of `place` on the wall beside it, the Mini at the foot
+        private static bool PutOnTheWall(string place)
+        {
+            var host = Host();
+            if (host == null || string.IsNullOrEmpty(place)) return false;
+            host.ShowOnTheWall(place);
             return true;
         }
 

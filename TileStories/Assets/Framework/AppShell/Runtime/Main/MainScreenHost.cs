@@ -117,6 +117,8 @@ namespace TileStories.AppShell
             var shell = driver.Mini;
             if (shell.parent != _foot) _foot.Insert(0, shell);
             shell.Up = !ActionBarRule.MiniReplacesBar(RouterRule.Peek, false, place);
+            // - Mini only (WP-110): the guide's media as a small panel above the Mini at the right; with the tablet it stays the chip
+            shell.PopAsMedia = _card.FlowPlace == CardFlowRule.Place.Mini;
             // - the card layer's own token classes would pin the Mini to the default look: the app's theme reaches it here
             shell.RemoveFromClassList("poi-card-mini");
             shell.RemoveFromClassList("ts-card");

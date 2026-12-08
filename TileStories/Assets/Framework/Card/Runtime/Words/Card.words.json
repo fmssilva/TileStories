@@ -690,6 +690,34 @@
       "lab": [{"key": "en", "value": "Audio unavailable"}, {"key": "pt", "value": "Áudio indisponível"}]
     },
     {
+      "key": "card_where_screen",
+      "owner": "s1mini",
+      "where": "The card header's Screen | Wall toggle (WP-110): the card read on the phone's screen.",
+      "cells": [{"key": "en", "value": "Screen"}, {"key": "pt", "value": "Ecrã"}],
+      "lab": []
+    },
+    {
+      "key": "card_where_wall",
+      "owner": "s1mini",
+      "where": "The card header's Screen | Wall toggle (WP-110): the card put on the wall beside its place, the Mini at the foot.",
+      "cells": [{"key": "en", "value": "Wall"}, {"key": "pt", "value": "Parede"}],
+      "lab": []
+    },
+    {
+      "key": "card_flow_down",
+      "owner": "s1mini",
+      "where": "The card header's chevron Down (WP-110): the card one size smaller (Full to Half, Half to the Mini); its tooltip and accessible name.",
+      "cells": [{"key": "en", "value": "Smaller"}, {"key": "pt", "value": "Mais pequeno"}],
+      "lab": []
+    },
+    {
+      "key": "card_flow_up",
+      "owner": "s1mini",
+      "where": "The Mini's chevron Up (WP-110): the card back on the screen at Half; its tooltip and accessible name.",
+      "cells": [{"key": "en", "value": "Open on the screen"}, {"key": "pt", "value": "Abrir no ecrã"}],
+      "lab": []
+    },
+    {
       "key": "mini_player_open",
       "owner": "s1mini",
       "where": "The name of the small player's title on the wall: a tap shows the card of the audio again.",

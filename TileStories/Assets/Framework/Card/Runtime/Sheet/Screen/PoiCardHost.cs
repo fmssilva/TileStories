@@ -161,7 +161,71 @@ namespace TileStories.Card
             _owners = CardOwners.ForWall(gameObject, wallSession, Sheet.Layer, () => Media, () => Clock(), () => Sheet != null && Sheet.IsOpen, OpenAudiosCard);
             _owners.CloseRequested += SelectionEventBus.Clear;
             WireMiniFace();
+            // - the card's flow (WP-110): the header's toggle and Down move it; the wall's panel lives only while the Mini holds the Peek stop
+            OnWall = new CardOnWallView(Sheet);
+            Sheet.Flow.Moved += Go;
+            Sheet.StopChanged += _ => FlowChanged();
         }
+
+        // The card on the wall (WP-110 Tablet + Mini): the card's blocks in a wall panel beside its place
+        public CardOnWallView OnWall { get; private set; }
+
+        // The card's flow runs where the Mini holds the Peek stop (the app's main screen): the header's Screen | Wall and Down, the Mini's Up
+        public bool FlowOn => PeekIsTheMini;
+
+        // The card's state now (CardFlowRule): closed, Half, Full, Tablet + Mini or Mini only
+        public CardFlowRule.Place FlowPlace => Sheet == null || !Sheet.IsOpen ? CardFlowRule.Place.Closed : CardFlowRule.Of(Sheet.Stop, OnWall?.Shown == true);
+
+        // The visitor's move (the header's toggle and Down, the Mini's Up; X closes as before): CardFlowRule says where the card goes
+        public void Go(CardFlowRule.Move move) => GoTo(CardFlowRule.Next(FlowPlace, move));
+
+        // Put the open card in `place` (Closed closes it; Tablet puts it on the wall beside its place, the Mini at the foot)
+        public void GoTo(CardFlowRule.Place place)
+        {
+            if (Sheet == null || ShownPoiId == null) return;
+            if (place == CardFlowRule.Place.Closed) { SelectionEventBus.Clear(); return; }
+            bool wall = CardFlowRule.OnWall(place) && (OnWall.Shown || OnWall.Open(wallSession, ShownPoiId, _shownEntries, _shownContext, _shownSettings));
+            if (!wall) OnWall.Close();
+            Sheet.SetStop(CardFlowRule.StopOf(wall || place != CardFlowRule.Place.Tablet ? place : CardFlowRule.Place.Mini));
+            FlowChanged();
+        }
+
+        // Open `poiId`'s card at Half (On tap > About, WP-110: the common point), selected as a marker tap is
+        public void ShowAtHalf(string poiId)
+        {
+            if (SelectionEventBus.CurrentPoiId != poiId) SelectionEventBus.Select(poiId);
+            if (Sheet != null && Sheet.IsOpen && ShownPoiId == poiId) GoTo(CardFlowRule.Place.Half);
+        }
+
+        // Open `poiId`'s card on the wall (On tap > Guide, WP-110): selected as a marker tap is, then Tablet + Mini
+        public void ShowOnTheWall(string poiId)
+        {
+            if (SelectionEventBus.CurrentPoiId != poiId) SelectionEventBus.Select(poiId);
+            if (Sheet != null && Sheet.IsOpen && ShownPoiId == poiId) GoTo(CardFlowRule.Place.Tablet);
+        }
+
+        // The header and the wall follow the state: the panel only while the Mini holds the Peek stop; the toggle and Down at Half and Full
+        private void FlowChanged()
+        {
+            if (Sheet == null) return;
+            if (OnWall != null && OnWall.Shown && (!Sheet.IsOpen || Sheet.Stop != SheetStopRule.Stop.Peek)) OnWall.Close();
+            Sheet.Flow.Show(FlowOn, FlowPlace);
+            // - NB-02: at Half no section is chosen (the bar's first item is never a default pick); the visitor's tap or scroll chooses
+            if (FlowOn && FlowPlace == CardFlowRule.Place.Half)
+            {
+                ChooseNoSection();
+                Sheet.Root.schedule.Execute(ChooseNoSection).ExecuteLater(60);
+            }
+        }
+
+        private void ChooseNoSection()
+        {
+            if (Sheet?.Slots?.Bar?.Drawing != null && FlowPlace == CardFlowRule.Place.Half) Sheet.Slots.Bar.Drawing.Choose(-1);
+        }
+
+        private System.Collections.Generic.IReadOnlyList<BlockStackBuilder.Entry> _shownEntries;
+        private BlockBindContext _shownContext;
+        private CardSettings _shownSettings;
 
         // A tap on empty space: the open card closes (its own close), else the open On tap
         private void CloseTheOpenLook()
@@ -258,7 +322,11 @@ namespace TileStories.Card
             // - still pictures: the wall's switch, or the visitor's Reduce motion (their pick, else the phone's)
             _shownReduce = ProfileReduce;
             context.ReduceMotion |= _shownReduce;
+            (_shownEntries, _shownContext, _shownSettings) = (stack.Entries, context, settings);
             Sheet.Show(stack.Entries, context, SheetStopRule.OpenStop(settings.container.open_stop), settings.container.half_max_ratio);
+            Sheet.Flow.Words(context.Strings?.Get(CardStrings.Keys.WhereScreen) ?? "", context.Strings?.Get(CardStrings.Keys.WhereWall) ?? "", context.Strings?.Get(CardStrings.Keys.FlowDown) ?? "");
+            if (OnWall != null && OnWall.Shown && OnWall.PoiId == poiId) OnWall.Open(wallSession, poiId, stack.Entries, context, settings);
+            FlowChanged();
             // - the wall's time under the hero: the chip shows while the wall is away from its home year
             var time = WallTimeHost.Of(wallSession);
             if (time != null && time.IsReady) (_timeChip ??= new CardTimeChip()).Bind(Sheet.Stack, time.State, context.Strings);
@@ -312,6 +380,7 @@ namespace TileStories.Card
         {
             _tapOutside?.Cancel();
             Sheet?.Hide();
+            OnWall?.Close();
             LogClose();
             ShownPoiId = null;
             _owners?.MiniFace?.Place("", "", "", null);
@@ -373,6 +442,7 @@ namespace TileStories.Card
             _tapOutside.Poll(Pointer.current);
             if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) Sheet.Back();
             _owners?.MiniDriver?.Tick();
+            OnWall?.KeepOnTop();
         }
 
         // A press at `down` released at `up` (screen pixels, times on the Clock): true when a tap on empty camera space closed the card NOW

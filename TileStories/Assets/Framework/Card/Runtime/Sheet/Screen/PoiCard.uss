@@ -1022,3 +1022,23 @@
 .ts-style-balloons .card-block-slot--framed > .card-block-frame__rim,
 .ts-style-balloons .card-block-slot--framed > .card-block-frame__groove,
 .ts-style-balloons .card-block-slot--framed > .card-block-frame__shadow { display: none; }
+
+/* The card's flow controls (WP-110, CardFlowHeader): on the X's line between the X and the settings; the Screen | Wall toggle centred on
+   the screen, the chevron Down at the row's right. Placed by C# (the X's and the settings' boxes) */
+.poi-card-flow {
+    position: absolute;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+.poi-card-flow__where {
+    flex-grow: 0;
+    flex-shrink: 1;
+    width: 176px;
+}
+
+.poi-card-flow__down {
+    position: absolute;
+    right: 0;
+}

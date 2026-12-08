@@ -41,6 +41,8 @@ namespace TileStories.Card
         public Button SettingsButton { get; }
         // The sliders drawn on it (CardIcons.Shape.Sliders, in its glass disc, coloured by USS)
         public CardIcons.VectorGlyph SettingsGlyph { get; }
+        // The card's flow controls in the header (WP-110): the Screen | Wall toggle and the chevron Down (the host shows them)
+        public CardFlowHeader Flow { get; }
         // The chrome marks' classes (PoiCard.uss): the 36 pt glass disc and the thin mark in it
         public const string MarkDiscClass = "poi-card__mark-disc";
         public const string MarkClass = "poi-card__mark";
@@ -204,6 +206,8 @@ namespace TileStories.Card
             SettingsButton.AddToClassList("poi-card__settings");
             SettingsGlyph = AddMark(SettingsButton, CardIcons.Shape.Sliders);
             Root.Add(SettingsButton);
+            // - the card's flow controls between them (WP-110): shown only while the host runs the flow (ShowFlow)
+            Flow = new CardFlowHeader(Root, CloseButton, SettingsButton);
             Settings = new CardVisitorSettingsView();
             Settings.LanguagePicked += code => LanguageRequested?.Invoke(code);
             Settings.ModePicked += mode => ModeRequested?.Invoke(mode);
@@ -221,7 +225,7 @@ namespace TileStories.Card
             // - the chrome FLOATS over the stack (_3.3 S4a review): the shade, the grab row, the bar and the top strip are out of the flow
             //   (PoiCard.uss) and drawn over the scroll, the round buttons over them -- so the stack starts at the sheet's top, the hero's
             //   picture runs up behind the bars and nothing jumps when the strip comes
-            foreach (var floating in new[] { TopShade, ChromeBand, Handle, Stack.HeaderSlot, Slots.Top, CloseButton, SettingsButton, MenuButton })
+            foreach (var floating in new[] { TopShade, ChromeBand, Handle, Stack.HeaderSlot, Slots.Top, CloseButton, SettingsButton, MenuButton, Flow.Root })
                 floating.BringToFront();
 
             Layer.Add(Root);

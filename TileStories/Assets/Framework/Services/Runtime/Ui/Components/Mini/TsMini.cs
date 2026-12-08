@@ -86,6 +86,8 @@ namespace TileStories.Services
         public bool PopShown => _pop.style.display == DisplayStyle.Flex;
         public bool CaptionShown => _caption.style.display == DisplayStyle.Flex;
         public bool Up { get => ClassListContains(Block + "--above"); set => EnableInClassList(Block + "--above", value); }
+        // The picture box as the guide's small media panel above the Mini at the right (Mini only, the camera clear: WP-110), else the chip
+        public bool PopAsMedia { get => ClassListContains(Block + "--pop-media"); set => EnableInClassList(Block + "--pop-media", value); }
 
         // Row 1's name and its quiet line under it ("" none); the photo (null: none)
         public void Name(string title, string sub, Texture2D photo)

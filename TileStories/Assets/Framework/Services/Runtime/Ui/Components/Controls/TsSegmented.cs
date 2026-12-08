@@ -52,11 +52,11 @@ namespace TileStories.Services
         // Whether the group is drawn as a list of rows (a word did not fit its segment)
         public bool IsList => ClassListContains(Block + "--list");
 
-        // Mark segment `index` chosen (no event: the host's own set)
+        // Mark segment `index` chosen (no event: the host's own set); a negative index = none chosen (NB-02: a neutral toggle)
         public void Choose(int index)
         {
             if (_items.Count == 0) return;
-            _chosen = Math.Max(0, Math.Min(_items.Count - 1, index));
+            _chosen = index < 0 ? -1 : Math.Min(_items.Count - 1, index);
             for (int i = 0; i < _items.Count; i++) _items[i].EnableInClassList(Block + "__item--on", i == _chosen);
         }
 
