@@ -38,9 +38,11 @@ namespace TileStories.Wall
         public double MinClearPt = 40;
     }
 
-    // The balloon bunch (TAP_DECL.bunch, rounds L3b, L3c, L3e): a small balloon's gap, its seeded sizes, each panel tie's point on the main
-    // string, the tie's height, the hand (where every string meets the main string, under the tie), the fan's step and spread, the inner and
-    // outer string lengths, the picture balloon's spot (shares of the core), Media's kinds blooming on an arc (r, from, to; 0 = outward,
+    // The balloon bunch (TAP_DECL.bunch, rounds L3b, L3c, L3e, OT-L): a small balloon's gap, its seeded sizes, each panel tie's point on the
+    // main string, the tie's height, the hand (where every string meets the main string, under the tie), the held bunch's picture spot (shares
+    // of the core); the open bunch's slots (OT-79: each button balloon's centre from the main balloon's centre, pt on a SlotRefPt-wide main
+    // balloon, scaled with it; Guide on top) and the picture balloon's (PicSlot), the small lines' knot along the main line (OT-74), the
+    // ribbon's knot under a balloon, a balloon's most turn to its line; Media's kinds blooming on an arc (r, from, to; 0 = outward,
     // 90 = down), and the landscape band's and the large text's own (L3e)
     public sealed class TapBunchDecl
     {
@@ -49,10 +51,13 @@ namespace TileStories.Wall
         public double[] TiePt = { 16, 26, 34, 22, 30 };
         public double TieH = 9;
         public double HandPt = 98;
-        public double StepDeg = 40;
-        public double SpreadDeg = 60;
-        public double[] LenPt = { 78, 96 };
         public double[] PicAt = { 0.93, 0.04 };
+        public double SlotRefPt = 232;
+        public double[][] Slots = { new double[] { 134, -112 }, new double[] { 150, -40 }, new double[] { 150, 34 }, new double[] { 136, 106 }, new double[] { 112, 172 } };
+        public double[] PicSlot = { -100, -112 };
+        public double KnotPt = 44;
+        public double RibPt = 13;
+        public double TurnDeg = 30;
         public double KindsRPt = 104;
         public double KindsFromDeg = -45;
         public double KindsToDeg = 76;
@@ -62,6 +67,14 @@ namespace TileStories.Wall
         public double LandToDeg = 10;
         public double BigFromDeg = -105;
         public double BigToDeg = 15;
+    }
+
+    // A row's room (TAP_DECL.row, OT-69): a compact button (icon over word), the Main's wide pill, the panel's side padding (pt)
+    public sealed class TapRowDecl
+    {
+        public double CompactPt = 72;
+        public double PillPt = 150;
+        public double PadPt = 24;
     }
 
     // One item of the bunch as the view measured it (px of the float): its box and its ball inside it (the mini balloon, the picture

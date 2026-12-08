@@ -7,9 +7,9 @@ namespace TileStories.Wall
 {
     // The balloon bunch (the Lab's on-tap-compose.js tcpBunchFit, tcpTiesDraw, tcpTieAt, rounds L3b, L3c, L3e; Compose › Buttons place On
     // strings, Picture piece, Sub-buttons Float up; TAP_DECL.bunch). Px of the float, y down; angles in degrees, 0 = right, 90 = down.
-    //   - A balloon body: the bunch is held like a bunch: every small balloon's string meets the main string at the hand (HandPt under the
-    //     balloon's tie, TieH under the core); they fan up from it StepDeg apart (never wider than SpreadDeg either side), the inner ones
-    //     LenPt[0] from it and the outer LenPt[1]; the picture balloon behind its shoulder (PicAt of the core).
+    //   - A balloon body (OT-79): each small balloon at its slot from the main balloon's centre (half its width, 0.48 of its height), the
+    //     slots in pt on a SlotRefPt-wide balloon, scaled with it: a near-vertical arc at its right, Guide on top; the picture balloon at
+    //     PicSlot (upper left).
     //   - A landscape band (L3e): held beside the balloon, a staggered pair of columns from its shoulder down (every other one 2.3 radii
     //     out), the picture balloon at the other shoulder; the hand LandK nearer.
     //   - A panel: its small balloons in a row hanging under it, every other one a gap lower; the picture balloon over its top corner.
@@ -29,8 +29,8 @@ namespace TileStories.Wall
             buttons = buttons ?? new TapBunchItem[0];
             kinds = kinds ?? new TapBunchItem[0];
             int n = buttons.Count;
-            double gap = B.GapPt, tx = coreW / 2, ty = coreH + B.TieH;
-            double step = n > 1 ? Math.Min(B.StepDeg, 2 * B.SpreadDeg / (n - 1)) : 0;
+            double gap = B.GapPt;
+            double su = coreW / B.SlotRefPt, cx = coreW / 2, cy = coreH * 0.48;
             bool held = balloon && land;
             double y0c = coreH * 0.08, hMax = Math.Max(0, n > 0 ? buttons.Max(b => b.H) : 0);
             double stc = n > 1 ? Math.Max((coreH + B.TieH - y0c) / (n - 1) * 0.7, hMax * 0.62) : 0;
@@ -39,7 +39,6 @@ namespace TileStories.Wall
             for (int i = 0; i < n; i++)
             {
                 var e = buttons[i];
-                double u = n > 1 ? (i - (n - 1) / 2.0) / ((n - 1) / 2.0) : 0;
                 if (held)
                 {
                     double rb = Math.Max(e.BallW, e.BallH) / 2;
@@ -47,8 +46,8 @@ namespace TileStories.Wall
                 }
                 else if (balloon)
                 {
-                    double th = (i - (n - 1) / 2.0) * step * Rad, bk = land ? B.LandK : 1, len = (B.LenPt[0] + (B.LenPt[1] - B.LenPt[0]) * Math.Abs(u)) * bk;
-                    cen.Add(new SpotPoint(tx + len * Math.Sin(th), ty + B.HandPt * bk - len * Math.Cos(th)));
+                    var sl = B.Slots[i % B.Slots.Length];
+                    cen.Add(new SpotPoint(cx + sl[0] * su, cy + sl[1] * su));
                 }
                 else
                 {
@@ -60,7 +59,7 @@ namespace TileStories.Wall
             if (picture != null)
             {
                 cen.Add(held ? new SpotPoint(coreW * (1 - B.PicAt[0]), coreH * B.PicAt[1])
-                    : balloon ? new SpotPoint(coreW * B.PicAt[0], coreH * B.PicAt[1])
+                    : balloon ? new SpotPoint(cx + B.PicSlot[0] * su, cy + B.PicSlot[1] * su)
                     : new SpotPoint(coreW - picture.BallW / 2, -picture.BallH / 2 + gap));
                 items.Add(picture);
             }
@@ -72,8 +71,8 @@ namespace TileStories.Wall
                 for (int i = 0; i < n; i++)
                     if (buttons[i].Media) { hub = i; break; }
                 if (hub < 0) hub = cen.Count - 1;
-                var h = hub >= 0 ? cen[hub] : new SpotPoint(tx, ty);
-                double side = h.X >= tx ? 1 : -1, kr = B.KindsRPt * (land ? B.LandRK : 1);
+                var h = hub >= 0 ? cen[hub] : new SpotPoint(cx, cy);
+                double side = h.X >= cx ? 1 : -1, kr = B.KindsRPt * (land ? B.LandRK : 1);
                 double k0 = land ? B.LandFromDeg : bigText ? B.BigFromDeg : B.KindsFromDeg, k1 = land ? B.LandToDeg : bigText ? B.BigToDeg : B.KindsToDeg;
                 var spots = new List<int>();
                 if (bigText && !land && balloon)

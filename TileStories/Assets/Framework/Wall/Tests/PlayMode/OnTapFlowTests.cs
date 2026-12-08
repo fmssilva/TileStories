@@ -134,6 +134,39 @@ namespace TileStories.Tests
             Assert.IsNull(SelectionEventBus.CurrentPoiId, "and nothing selected");
         }
 
+        // OT-39: the line draws in from the marker as On tap opens; OT-14: a finger on the panel's words (not a button) is About; the eyebrow
+        // carries the place's category icon (its marker's)
+        [UnityTest]
+        public IEnumerator TheLineDrawsIn_TheEyebrowShowsTheCategory_ATapOnThePanel_IsAbout([Values("premium", "playful")] string style)
+        {
+            yield return Stage(style);
+            // - the marker's click without the finger's pauses: the line read at the open itself (a frame may outlast the draw)
+            TapScreen(Camera.main.WorldToScreenPoint(Marker().transform.position));
+            Assert.AreEqual(Place, Host.OpenPoiId, "precondition: open");
+            Assert.AreEqual(0f, Host.Panel.Line.Drawn, "the line starts at the marker, nothing drawn yet");
+            yield return new WaitForSecondsRealtime(0.8f);
+            Assert.AreEqual(1f, Host.Panel.Line.Drawn, "then whole");
+            var icon = Host.View.Q("ontap-category");
+            Assert.IsNotNull(icon, "the eyebrow's category icon");
+            Assert.AreEqual(Marker().CategoryIcon, icon.resolvedStyle.backgroundImage.sprite, "its marker's own icon");
+            yield return FingerOn(Host.Panel.Document, Host.View.Q("ontap-title"));
+            yield return Frames(6);
+            Assert.AreEqual(Place, Card.ShownPoiId, "the panel's tap opened the card (About)");
+            Assert.IsNull(Host.OpenPoiId, "On tap gave way to it");
+        }
+
+        // A tap on empty space closes On tap (the card's one tap-outside path; nothing selected)
+        [UnityTest]
+        public IEnumerator ATapOnEmptySpace_ClosesOnTap()
+        {
+            yield return Open("premium");
+            var empty = EmptyScreenPoint(Camera.main.WorldToScreenPoint(Marker().transform.position), 120f);
+            yield return Finger(empty);
+            yield return new WaitForSecondsRealtime(0.5f);
+            Assert.IsNull(Host.OpenPoiId, "the empty tap closed it");
+            Assert.IsNull(SelectionEventBus.CurrentPoiId, "and opened nothing");
+        }
+
         [UnityTest]
         public IEnumerator About_OpensTheCard_AndOnTapGivesWay()
         {

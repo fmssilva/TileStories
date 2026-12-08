@@ -6,6 +6,8 @@
     --ts-full-balloon-line: var(--ts-mat-balloon);
     --ts-full-balloon-halo: var(--ts-outline);
 }
+/* the view and its line cover the box they are put in (the balloon placed inside by its centre) */
+.ts-full-balloon, .ts-full-balloon__line { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 .ts-full-balloon__body > .ts-frame, .ts-full-balloon__balloon > .ts-ibtn__disc > .ts-frame {
     display: flex;
     --hand: "balloon";

@@ -25,17 +25,24 @@ namespace TileStories.Wall
     public sealed class OnTapView : VisualElement
     {
         public const string Block = "ts-ontap";
+        // The card's action: About (OT-14: the panel's own tap)
+        public const string AboutKey = "card";
         // WP-42: On tap is never drawn under 0.92 of its design size (its buttons stay 44 pt)
         public const float MinScale = 0.92f;
         // Premium: the natural width, the picture strip over the words (OT-75), the gap the words keep over the row
         public const float PanelW = 280f, PictureTop = 118f;
-        // Playful: the main balloon's centre in the bunch, its body, the split knot down the line (OT-74: ~2 cm), the slots (OT-79,
-        // from the main balloon's centre), Save's step aside while the scroll is out, the picture balloon's spot and size
-        public const float TieGap = 44f, BodyW = 224f, BodyH = 212f;
+        // Playful: the main balloon's centre in the bunch, its body; the split knot down the line (OT-74), the slots (OT-79, from the main
+        // balloon's centre), the picture balloon's spot and a balloon's most turn are TAP_DECL.bunch's (OnTapDecl.Bunch); Save's step aside
+        // while the scroll is out, the picture balloon's size
+        public const float BodyW = 224f, BodyH = 212f;
         public static readonly Vector2 Centre = new(145f, 168f);
-        public static readonly Vector2[] Slots = { new(134, -112), new(150, -40), new(150, 34), new(136, 106) };
-        public static readonly Vector2 SaveAside = new(104, 92), PictureAt = new(-100, -112);
-        public const float PictureD = 82f, TieCapDeg = 30f, BodyCapDeg = 8f, ScrollLeft = 121f, ScrollGap = 26f;
+        public static readonly Vector2 SaveAside = new(104, 92);
+        public const float PictureD = 82f, BodyCapDeg = 8f, ScrollLeft = 121f, ScrollGap = 26f;
+        private static TapBunchDecl B => OnTapDecl.Bunch;
+        private static float TieGap => (float)B.KnotPt;
+        private static float TieCapDeg => (float)B.TurnDeg;
+        private static Vector2 Slot(int i) => new((float)B.Slots[i % B.Slots.Length][0], (float)B.Slots[i % B.Slots.Length][1]);
+        private static Vector2 PictureAt => new((float)B.PicSlot[0], (float)B.PicSlot[1]);
 
         private readonly OnTapPlaceWords _words;
         private readonly List<TsIconButton> _buttons = new();
@@ -73,11 +80,27 @@ namespace TileStories.Wall
             }
             else
             {
-                _face = new Image { name = "ontap-face", scaleMode = ScaleMode.StretchToFill, pickingMode = PickingMode.Ignore };
+                // - the face takes a finger (OT-14: the panel's tap is About); the words and the ramp lie over it
+                _face = new Image { name = "ontap-face", scaleMode = ScaleMode.StretchToFill, pickingMode = PickingMode.Position };
                 _stack = new VisualElement { name = "ontap-stack", pickingMode = PickingMode.Ignore };
                 BuildPanel(row);
             }
             ButtonStates.Hook(this, () => { _rampAt = -1; schedule.Execute(Lay); });
+            RegisterCallback<ClickEvent>(OnBodyClick);
+        }
+
+        // OT-14: a tap on the picture or the panel (Premium: anywhere on it; Playful: the main balloon or the picture balloon), never on a
+        // button or Media's kinds, is About (the card opens)
+        private void OnBodyClick(ClickEvent e)
+        {
+            if (!_actions.Contains(AboutKey)) return;
+            bool body = !Balloon;
+            for (var x = e.target as VisualElement; x != null && x != this; x = x.parent)
+            {
+                if (x is TsIconButton || x == Kinds) return;
+                if (x == _main || x == _picBalloon) body = true;
+            }
+            if (body && e.target != this) Pressed?.Invoke(AboutKey);
         }
 
         public bool Balloon { get; }
@@ -194,7 +217,14 @@ namespace TileStories.Wall
             {
                 var eb = new VisualElement { pickingMode = PickingMode.Ignore };
                 eb.AddToClassList(Block + "__eyebrow");
-                if (!string.IsNullOrEmpty(_words.EyebrowIcon)) eb.Add(new TsIcon(_words.EyebrowIcon));
+                // - its category's icon, the marker's own (the Lab's tcpWords: the category's symbol)
+                if (_words.EyebrowIcon != null)
+                {
+                    var icon = new VisualElement { name = "ontap-category", pickingMode = PickingMode.Ignore };
+                    icon.AddToClassList(Block + "__category");
+                    icon.style.backgroundImage = new StyleBackground(_words.EyebrowIcon);
+                    eb.Add(icon);
+                }
                 eb.Add(new TsText(_words.Eyebrow.ToUpperInvariant(), "eyebrow"));
                 into.Add(eb);
             }
@@ -418,7 +448,7 @@ namespace TileStories.Wall
             var C = Centre;
             for (int i = 0; i < _ties.Count; i++)
             {
-                var slot = i < Slots.Length ? Slots[i] : Slots[Slots.Length - 1] + new Vector2(0, 74 * (i - Slots.Length + 1));
+                var slot = Slot(i);
                 if (open && _actions[i] == "save") slot = SaveAside;
                 var at = C + slot;
                 var fb = _ties[i];
@@ -439,7 +469,7 @@ namespace TileStories.Wall
             _knot.MarkDirtyRepaint();
             // - the scroll beside the bunch, hanging from Media's height, clear of Save and its tape
             int mi = _actions.IndexOf(OnTapRule.MediaSlotKey);
-            float my = C.y + (mi >= 0 && mi < Slots.Length ? Slots[mi].y : 34) + 28f + ScrollGap;
+            float my = C.y + (mi >= 0 ? Slot(mi).y : 34) + 28f + ScrollGap;
             // - shown only while open: a world-space document is centred on everything it draws, an idle scroll beside it would shift it
             Kinds.style.display = open ? DisplayStyle.Flex : DisplayStyle.None;
             Kinds.style.left = C.x + ScrollLeft;
@@ -470,11 +500,12 @@ namespace TileStories.Wall
         }
     }
 
-    // A place's words and picture as On tap shows them (its card's header: eyebrow, title, subtitle, picture; the eyebrow's icon)
+    // A place's words and picture as On tap shows them (its card's header: eyebrow, title, subtitle, picture; the eyebrow's icon: its
+    // category's, as its marker shows it)
     public sealed class OnTapPlaceWords
     {
         public string Eyebrow = "";
-        public string EyebrowIcon = "";
+        public Sprite EyebrowIcon;
         public string Title = "";
         public string Subtitle = "";
         public Texture2D Picture;
@@ -486,6 +517,9 @@ namespace TileStories.Wall
             var poi = config?.pois?.FirstOrDefault(p => p.id == poiId);
             var head = poi?.card?.blocks?.FirstOrDefault(b => b.kind == "header");
             var o = new OnTapPlaceWords();
+            if (session != null)
+                foreach (var m in session.SpawnedMarkers)
+                    if (m != null && m.PoiId == poiId) { o.EyebrowIcon = m.CategoryIcon; break; }
             if (head == null) return o;
             string Text(string key)
             {

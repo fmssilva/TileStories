@@ -69,7 +69,10 @@ namespace TileStories.Editor.Tests
             var B = OnTapDecl.Bunch;
             void Arr(string k, double[] a) { for (int i = 0; i < a.Length; i++) num[k + "[" + i + "]"] = a[i]; }
             num["bunch.gap_pt"] = B.GapPt; Arr("bunch.sizes", B.Sizes); Arr("bunch.tie_pt", B.TiePt); num["bunch.tie_h"] = B.TieH; num["bunch.hand_pt"] = B.HandPt;
-            num["bunch.step_deg"] = B.StepDeg; num["bunch.spread_deg"] = B.SpreadDeg; Arr("bunch.len_pt", B.LenPt); Arr("bunch.pic_at", B.PicAt);
+            Arr("bunch.pic_at", B.PicAt); num["bunch.slot_ref_pt"] = B.SlotRefPt;
+            for (int i = 0; i < B.Slots.Length; i++) { num["bunch.slots[" + i + "].x"] = B.Slots[i][0]; num["bunch.slots[" + i + "].y"] = B.Slots[i][1]; }
+            num["bunch.pic_slot.x"] = B.PicSlot[0]; num["bunch.pic_slot.y"] = B.PicSlot[1]; num["bunch.knot_pt"] = B.KnotPt; num["bunch.rib_pt"] = B.RibPt; num["bunch.turn_deg"] = B.TurnDeg;
+            num["row.compact_pt"] = OnTapDecl.Row.CompactPt; num["row.pill_pt"] = OnTapDecl.Row.PillPt; num["row.pad_pt"] = OnTapDecl.Row.PadPt;
             num["bunch.kinds.r_pt"] = B.KindsRPt; num["bunch.kinds.from_deg"] = B.KindsFromDeg; num["bunch.kinds.to_deg"] = B.KindsToDeg;
             num["bunch.land_k"] = B.LandK; num["bunch.land_r_k"] = B.LandRK; num["bunch.land_from_deg"] = B.LandFromDeg; num["bunch.land_to_deg"] = B.LandToDeg;
             num["bunch.big_from_deg"] = B.BigFromDeg; num["bunch.big_to_deg"] = B.BigToDeg;

@@ -17,6 +17,23 @@ namespace TileStories.Editor.Tests
             return ((q.X - a.X) * -dy + (q.Y - a.Y) * dx) / l;
         }
 
+        // OT-39: the line drawn in from the marker shows the first share of its length, its last point cut on the way
+        [Test]
+        public void DrawnIn_TheFirstShareOfTheLength_FromTheAnchor_ItsLastPointCut()
+        {
+            var pts = new[] { new UnityEngine.Vector3(0, 0, 0), new UnityEngine.Vector3(1, 0, 0), new UnityEngine.Vector3(1, 3, 0) };
+            var part = new System.Collections.Generic.List<UnityEngine.Vector3>();
+            WorldLineView.Part(pts, 0f, part);
+            Assert.AreEqual(2, part.Count, "nothing drawn: the anchor, twice");
+            Assert.AreEqual(UnityEngine.Vector3.zero, part[1]);
+            WorldLineView.Part(pts, 0.5f, part);
+            Assert.AreEqual(3, part.Count, "half of 4: the first stretch and one of the second");
+            Assert.AreEqual(1f, part[2].x, 1e-5);
+            Assert.AreEqual(1f, part[2].y, 1e-5);
+            WorldLineView.Part(pts, 1f, part);
+            Assert.AreEqual(pts[2], part[part.Count - 1], "whole: it reaches the body");
+        }
+
         [Test]
         public void CentreToCentre_StraightKinds_TwoPoints_NoRing()
         {

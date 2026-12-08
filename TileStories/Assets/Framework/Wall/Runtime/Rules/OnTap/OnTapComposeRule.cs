@@ -404,6 +404,7 @@ namespace TileStories.Wall
         public static readonly TapScrimDecl Scrim = new TapScrimDecl();
         public static readonly TapRampDecl Ramp = new TapRampDecl();
         public static readonly TapBunchDecl Bunch = new TapBunchDecl();
+        public static readonly TapRowDecl Row = new TapRowDecl();
 
         // A band of this height (pt) is landscape (ui.tap.land)
         public static bool Landscape(double bandHeightPt) => bandHeightPt < LandPt;

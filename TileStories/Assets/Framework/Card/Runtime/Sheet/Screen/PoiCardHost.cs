@@ -155,11 +155,19 @@ namespace TileStories.Card
             // - the full card would cover the search bar half-way (neither readable nor tappable): the bar steps aside
             Sheet.StopChanged += stop => { if (searchUI != null) searchUI.SetTopCoveredByCard(SheetStopRule.CoversScreenTop(stop)); };
             Sheet.Layer.RegisterCallback<GeometryChangedEvent>(_ => SafeAreaHelper.ApplyAsOffsets(Sheet.Layer));
+            // - one tap-outside path for the open look (one at a time): the card, else the place's On tap (OT-14: a tap on empty space closes it)
             _tapOutside = new CardTapOutside(() => Clock(), () => wallSession != null ? CardHost.Of(wallSession).CardSettings : null,
-                () => wallSession != null ? wallSession.ZoomSettings : null, () => Sheet != null && Sheet.IsOpen, () => Sheet.TapOutside());
+                () => wallSession != null ? wallSession.ZoomSettings : null, () => (Sheet != null && Sheet.IsOpen) || OnTapHost.Current != null, CloseTheOpenLook);
             _owners = CardOwners.ForWall(gameObject, wallSession, Sheet.Layer, () => Media, () => Clock(), () => Sheet != null && Sheet.IsOpen, OpenAudiosCard);
             _owners.CloseRequested += SelectionEventBus.Clear;
             WireMiniFace();
+        }
+
+        // A tap on empty space: the open card closes (its own close), else the open On tap
+        private void CloseTheOpenLook()
+        {
+            if (Sheet != null && Sheet.IsOpen) Sheet.TapOutside();
+            else OnTapHost.Current?.Close();
         }
 
         // The Mini's shell and driver (the app's main screen adds the guide's face and puts the shell in the action bar's place)

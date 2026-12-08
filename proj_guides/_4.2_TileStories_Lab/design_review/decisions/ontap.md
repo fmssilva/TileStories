@@ -19,6 +19,8 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] OT-12 · Principal = o 1.º botão (Guia), uma ação principal por vista; Premium pílula de acento; Playful balão maior na cor de acento · Dev V2 (pergunta) → V2b/V2c rec. · DEC:412 · on-tap-compose.js tcpBtn
 - [ ] OT-13 · Principal sobre a câmara = acento nos dois modos (Botão e Botão de ícone); a tinta escura fica só para Selecionado · rec. · V2b2 §1 · components/ (tab App 1.2.4)
 - [ ] OT-14 · Toque na imagem ou no painel = Sobre (cartão a meio) · rec. · V2b dec. 4 · on-tap.js
+- [ ] OT-97 · Ícone do sobretítulo = o ícone da categoria tal como o marcador o mostra (Playful: sobretítulo centrado e a quebrar no topo estreito do balão) · rec. U-OT6 · on-tap-compose.js tcpWords · Unity OnTapPlaceWords
+- [ ] OT-98 · Toque em espaço vazio fecha o On tap pelo mesmo caminho «tocar fora» do cartão (um só olhar aberto; segue «Tap outside closes» do cartão) · rec. U-OT6 · — · Unity PoiCardHost
 - [ ] OT-15 · Média abre a 2.ª linha no mesmo painel = Sub-row da tab App (→ OT-44); Média fica selecionado; os outros continuam ativos; nunca outra página · Dev V2 ✅ · V2, V2b2, V2c; DEC:191 · on-tap-compose.js tcpSub
 - [ ] OT-16 · «Sub-buttons open» = Sub-row (Fila · Radial) · Ring turn (só com Arco); saem Inline swap, Arc fan, Float up · rec. · V2c; DEC:413 · on-tap-compose.js TAP_PARTS.sub
 - [ ] OT-17 · Escolher um média abre-o; a imagem do painel NÃO muda (nada se toca dentro do painel) · Dev 06 dez ✅ · V2b2; DEC:204 · on-tap-compose.js
@@ -44,6 +46,7 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] OT-37 · Todas as Linhas (Reta, Fio, Mola, Haste, Poste, Lápis) com todos os corpos; «À volta» a cinzento para haste e poste · Dev ✅ L3b §7 · on-tap-compose.js TAP_PARTS.line
 - [ ] OT-38 · Repouso: ≤ 4 pt e 3°, pausa ao tocar; tocar no centro acerta sempre · Dev ✅ L3b §13 · on-tap-compose.js idle
 - [ ] OT-39 · Entrada: a linha desenha-se do marcador, o painel chega pela Entrada da receita, botões um a um; Premium Rise from its anchor, Playful Bounce from its anchor; fechar volta ao marcador; Calm linha parada; Reduzir = fade · rec. · V2b «Movimento», on-tap.js · on-tap.js
+- [ ] OT-99 · A linha desenha-se do marcador em --ts-duration-draw; Reduzir = inteira de uma vez · rec. U-OT6 · on-tap.js · Unity WorldLineView.DrawIn
 - [ ] OT-40 · Editor 2.7: etiqueta de cada botão no seu item; sub-botões de Média dentro do item Média; «Guardado» no Guardar; sem barra «Aa» · Dev ✅ L3b §11 · editor/ (2.7)
 - [ ] OT-41 · V2 rec.: leitor «Go see it» esconde-se com On tap aberto deitado; «No corpo» a cinzento em Balão; no Leque só Cartão se escolhe; a pílula vai ao 1.º botão; a imagem voa já dentro da peça; L/XL → etiquetas numa linha por baixo · rec. · V2; DEC:185 · on-tap-compose.js
 - [ ] OT-42 · Cartão da pesquisa acostado em baixo: foto, símbolo, nome, distância, resumo, Sobre · Guardar · Take me there, ✕; o ponteiro nomeia o lugar · rec. · P10.7c/d, on-tap.js · on-tap.js (D.app.onTap.found)

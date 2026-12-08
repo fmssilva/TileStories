@@ -232,9 +232,9 @@ const blocks = [[50, 41], [16, 198], [16, 4], [50, 45], [50, 40], [50, 400], [34
 let st = { steps: 0, over: 0, under: 0 }; const guardOut = blocks.map(([ms, ticks]) => { for (let t = 0; t < ticks; t++) st = step(st, ms, 0.05, cfg); return [ms, ticks, st.steps, st.over, st.under]; });
 const floors = R('EFFECT_GUARD_ORDER').map(k => [k, [0, 1, 2, 3, 4, 5, 6, 7].map(s => form(k, s))]);
 
-// ----- TAP_DECL flattened: "bunch.kinds.r_pt", "bunch.sizes[0]" -----
+// ----- TAP_DECL flattened: "bunch.kinds.r_pt", "bunch.sizes[0]", "bunch.slots[0].x" -----
 const declNum = {}, declStr = {};
-(function flat(o, p) { for (const [k, v] of Object.entries(o)) { const key = p + k; if (Array.isArray(v)) v.forEach((x, i) => declNum[key + '[' + i + ']'] = x);
+(function flat(o, p) { for (const [k, v] of Object.entries(o)) { const key = p + k; if (Array.isArray(v)) v.forEach((x, i) => typeof x === 'object' ? flat(x, key + '[' + i + '].') : declNum[key + '[' + i + ']'] = x);
   else if (typeof v === 'object') flat(v, key + '.'); else if (typeof v === 'number') declNum[key] = v; else declStr[key] = String(v); } })(DECL, '');
 
 const L = ['using System.Collections.Generic;', '', 'namespace TileStories.Editor.Tests', '{',

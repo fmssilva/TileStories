@@ -38,6 +38,9 @@ namespace TileStories.Wall
                 background.enabled = visible;
         }
 
+        // The icon it shows (null: none)
+        public Sprite IconSprite => icon != null && icon.enabled ? icon.sprite : null;
+
         public void SetIcon(Sprite iconSprite, Color tint, float opacity = 1f)
         {
             EnsureIconReference();

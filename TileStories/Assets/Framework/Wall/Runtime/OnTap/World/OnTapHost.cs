@@ -153,6 +153,10 @@ namespace TileStories.Wall
             view.Pressed += a => Press(place, a);
             var save = registry.Find("save");
             if (save != null && view.Button("save") != null) view.SetSaved(ActionRegistry.LabelNow(save, place.Context()) != "");
+            // - OT-39: the line draws from the marker (--ts-duration-draw; Reduce: at once, the panel fades in)
+            if (panel.Line != null)
+                panel.Line.DrawIn(ThemeController.Motion != MotionLevel.Reduced && ThemeController.TryResolverFor(view, out var theme)
+                    && theme.TryNumber("--ts-duration-draw", out float draw) ? draw : 0f);
             Enter(view);
             return true;
         }

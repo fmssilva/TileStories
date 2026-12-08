@@ -33,7 +33,8 @@ namespace TileStories.Services
         private Vector2 _centre;
         private Vector2? _from;
         private bool _tied;
-        private Color _core = Color.white, _halo = Color.black;
+        // the line's tones until its look resolves them (LineCore / LineHalo): none drawn
+        private Color _core, _halo;
 
         public FullBalloonView() : this(null) { }
 
@@ -42,10 +43,7 @@ namespace TileStories.Services
         {
             AddToClassList(Block);
             pickingMode = PickingMode.Ignore;
-            style.position = Position.Absolute;
-            style.left = style.top = style.right = style.bottom = 0;
-            _line.style.position = Position.Absolute;
-            _line.style.left = _line.style.top = _line.style.right = _line.style.bottom = 0;
+            _line.AddToClassList(Block + "__line");
             _line.generateVisualContent += PaintLine;
             Add(_line);
             Balloon = balloon ?? Body();
@@ -138,7 +136,8 @@ namespace TileStories.Services
             Balloon.style.transformOrigin = new TransformOrigin(fc.x, fc.y);
             bool line = _lineOn && _from.HasValue;
             TurnDeg = line ? FullBalloonRule.Turn(_centre, TurnToward ?? _from.Value, CapDeg) : 0f;
-            Balloon.style.rotate = new Rotate(TurnDeg);
+            var turn = new Rotate(TurnDeg);
+            Balloon.style.rotate = turn;
             Knot = FullBalloonRule.Knot(_centre, fl.height, TurnDeg);
             _pts.Clear();
             if (line)
@@ -161,7 +160,8 @@ namespace TileStories.Services
             _tape.style.left = TapeAt.x - TapeWidth / 2f;
             _tape.style.top = TapeAt.y - FullBalloonRule.TapeH / 2f;
             _tape.style.transformOrigin = new TransformOrigin(TapeWidth / 2f, FullBalloonRule.TapeH / 2f);
-            _tape.style.rotate = new Rotate(TapeTilt);
+            var tilt = new Rotate(TapeTilt);
+            _tape.style.rotate = tilt;
             if (!float.IsNaN(wl.width))
             {
                 _words.style.left = (TapeWidth - wl.width) / 2f;
@@ -177,9 +177,9 @@ namespace TileStories.Services
             ThemeController.TryResolverFor(this, out var theme);
             var spec = Face.Q<TsRoughFrame>("frame")?.Spec;
             Color face = spec != null && spec.Face.a > 0.05f ? spec.Face : default;
-            if (face.a <= 0.05f && theme != null && !theme.TryColour("--ts-mat-balloon", out face)) face = Color.white;
+            if (face.a <= 0.05f && theme != null) theme.TryColour("--ts-mat-balloon", out face);
             string role = TapeRole ?? (Balloon as TsIconButton)?.Role ?? "";
-            Color ink = Color.black;
+            Color ink = _halo;
             if (theme != null && !(role != "" && theme.TryColour("--ts-role-" + role + "-ink", out ink))) theme.TryColour("--ts-ink", out ink);
             face.a = 1f;
             TapeEdge = theme != null && theme.TryColour("--ts-outline", out var edge) ? edge : _halo;

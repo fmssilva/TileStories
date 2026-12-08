@@ -167,9 +167,10 @@ namespace TileStories.Services
             EnableInClassList(Block + "--end", end);
             if (!over) return;
             // - its colour the ground it stands on (the first opaque background up from the row)
-            var ground = Color.clear;
+            Color ground = default;
             for (var e = (VisualElement)_row; e != null && ground.a < 0.5f; e = e.parent) ground = e.resolvedStyle.backgroundColor;
-            if (ground.a < 0.5f) ground = Color.white;
+            // - none found: the look's surface
+            if (ground.a < 0.5f && ThemeController.TryResolverFor(this, out var theme)) theme.TryColour("--ts-surface", out ground);
             var clear = ground;
             clear.a = 0f;
             _mistFade.Options = new FadeOptions(new List<FadeStop> { new(0f, clear), new(MistW * 0.85f, ground), new(MistW, ground) }, true);

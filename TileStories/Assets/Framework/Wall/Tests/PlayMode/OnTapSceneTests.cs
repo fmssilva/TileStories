@@ -105,5 +105,49 @@ namespace TileStories.Tests
                 yield return Frames(2);
             }
         }
+
+        // A button's size on the screen (px): its box's corners in the document's own space through its transform
+        private Vector2 SeenSize(VisualElement el)
+        {
+            var t = _panel.Document.transform;
+            var r = el.worldBound;
+            Vector2 a = Camera.main.WorldToScreenPoint(t.TransformPoint(new Vector3(r.xMin, r.yMin, 0f)));
+            Vector2 b = Camera.main.WorldToScreenPoint(t.TransformPoint(new Vector3(r.xMax, r.yMax, 0f)));
+            return new Vector2(Mathf.Abs(b.x - a.x), Mathf.Abs(b.y - a.y));
+        }
+
+        // Near the wall (the zoom far in, as a visitor a step from the tiles): the panel stays on the screen and readable, its buttons
+        // keep their 44 pt finger size, in both looks. Prints: OnTap_near_<zoom>_<style>.png
+        [UnityTest]
+        public IEnumerator NearTheWall_ThePanelStaysOnTheScreen_ItsButtonsKeepAFingersSize()
+        {
+            yield return FlatWall();
+            foreach (float zoom in new[] { 4f, 8f })
+                foreach (var style in new[] { "premium", "playful" })
+                {
+                    ARZoomState.SetZoom(zoom, 1f, 12f);
+                    ThemeController.SetTheme(style);
+                    ThemeController.SetMode("light");
+                    yield return Frames(4);
+                    var anchor = Anchor();
+                    yield return Frames(3);
+                    var view = Open(anchor.PoiId);
+                    yield return Frames(8);
+                    var b = _panel.Box;
+                    Debug.Log("[OnTap] near " + zoom + " " + style + ": box " + b + " scale " + _panel.Scale.ToString("F2") + " fitK " + _panel.FitK.ToString("F2") + " stage " + _panel.Guide?.Stage);
+                    Assert.IsTrue(b.X >= -1 && b.Y >= -1 && b.X + b.W <= ScreenFrame.Of(Camera.main).W + 1 && b.Y + b.H <= ScreenFrame.Of(Camera.main).H + 1,
+                        "near (zoom " + zoom + ", " + style + "): the panel on the screen: " + b);
+                    float pxPerPt = (float)(Screen.width / ScreenFrame.Of(Camera.main).W);
+                    foreach (var btn in view.Buttons)
+                    {
+                        var seen = SeenSize(btn) / pxPerPt;
+                        Assert.GreaterOrEqual(Mathf.Min(seen.x, seen.y), 43.5f, "near (zoom " + zoom + ", " + style + "): " + btn.name + " a finger's size: " + seen);
+                    }
+                    yield return Print("near_" + zoom + "_" + style);
+                    Object.Destroy(_panel.gameObject);
+                    _panel = null;
+                    yield return Frames(2);
+                }
+        }
     }
 }

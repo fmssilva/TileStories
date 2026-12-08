@@ -11,8 +11,8 @@
 .ts-ontap__stack { position: absolute; left: 0; top: 0; right: 0; }
 .ts-ontap--panel .ts-ontap__words { padding: 0 15px 2px 15px; }
 .ts-ontap__eyebrow { flex-direction: row; align-items: center; }
-.ts-ontap__eyebrow > .ts-icon { width: 13px; height: 13px; margin-right: 4px; color: var(--ts-ink-2); }
 .ts-ontap__eyebrow > .ts-type { letter-spacing: 1px; }
+.ts-ontap__category { width: var(--ts-size-eyebrow); height: var(--ts-size-eyebrow); margin-right: var(--ts-space-1); -unity-background-image-tint-color: var(--ts-ink-2); flex-shrink: 0; }
 .ts-ontap__title { white-space: normal; margin-top: 1px; }
 .ts-ontap__subtitle { white-space: normal; margin-top: 2px; color: var(--ts-ink-2); }
 .ts-ontap__row { flex-direction: row; justify-content: space-around; align-items: flex-start; padding: 8px 4px 10px 4px; }
@@ -24,9 +24,11 @@
 }
 .ts-ontap__body { width: 224px; height: 212px; justify-content: center; align-items: center; }
 .ts-ontap--bunch .ts-ontap__words { padding: 8px 30px 34px 30px; align-items: center; }
-.ts-ontap--bunch .ts-ontap__title { -unity-text-align: middle-center; font-size: 26px; }
-.ts-ontap--bunch .ts-ontap__subtitle { -unity-text-align: middle-center; font-size: 14px; }
-.ts-ontap--bunch .ts-ontap__eyebrow > .ts-type { font-size: 11px; }
+.ts-ontap--bunch .ts-ontap__title { -unity-text-align: middle-center; font-size: var(--ts-size-panel-title); }
+.ts-ontap--bunch .ts-ontap__subtitle { -unity-text-align: middle-center; font-size: var(--ts-size-body); }
+/* the balloon's eyebrow centred in its narrow top, wrapping there (the Lab: tcp--b-balloon .tcp-eye) */
+.ts-ontap--bunch .ts-ontap__eyebrow { justify-content: center; align-self: center; max-width: 76%; }
+.ts-ontap--bunch .ts-ontap__eyebrow > .ts-type { font-size: var(--ts-size-eyebrow); white-space: normal; -unity-text-align: middle-center; flex-shrink: 1; }
 .ts-ontap__portrait { width: 82px; height: 82px; }
 .ts-ontap__portrait > Image { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 /* its ring: drawn over the round picture */

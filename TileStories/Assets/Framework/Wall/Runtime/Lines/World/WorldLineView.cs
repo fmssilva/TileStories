@@ -32,6 +32,48 @@ namespace TileStories.Wall
         // The core's width (m) as last drawn
         public float WidthM => _core != null ? _core.startWidth : 0f;
 
+        // OT-39: the share of the line drawn from its anchor (the marker); DrawIn grows it from 0 to 1, Draw shows only that share
+        public float Drawn { get; private set; } = 1f;
+        private float _drawFrom = -1f, _drawS;
+        private readonly List<Vector3> _part = new();
+
+        // Draw the line in from its anchor over `seconds` (0 or less: whole at once)
+        public void DrawIn(float seconds)
+        {
+            _drawS = seconds;
+            _drawFrom = seconds > 0f ? Time.unscaledTime : -1f;
+            Drawn = seconds > 0f ? 0f : 1f;
+        }
+
+        private void Update()
+        {
+            if (_drawFrom < 0f) return;
+            Drawn = Mathf.Clamp01((Time.unscaledTime - _drawFrom) / _drawS);
+            if (Drawn >= 1f) _drawFrom = -1f;
+        }
+
+        // The first `share` of `points` along its length (the anchor first) into `into`: whole points, then the cut one
+        public static void Part(IReadOnlyList<Vector3> points, float share, List<Vector3> into)
+        {
+            into.Clear();
+            if (points == null || points.Count == 0) return;
+            float total = 0f;
+            for (int i = 1; i < points.Count; i++) total += Vector3.Distance(points[i - 1], points[i]);
+            float left = Mathf.Clamp01(share) * total;
+            into.Add(points[0]);
+            for (int i = 1; i < points.Count; i++)
+            {
+                float l = Vector3.Distance(points[i - 1], points[i]);
+                if (l >= left)
+                {
+                    into.Add(Vector3.Lerp(points[i - 1], points[i], l > 0f ? left / l : 1f));
+                    return;
+                }
+                left -= l;
+                into.Add(points[i]);
+            }
+        }
+
         public static WorldLineView Make(Transform parent, int layer, Material shared)
         {
             var go = new GameObject("WorldLine");
@@ -69,6 +111,11 @@ namespace TileStories.Wall
         public void Draw(IReadOnlyList<Vector3> points, float widthM, float mPerPt)
         {
             if (points == null || points.Count < 2) { Hide(); return; }
+            if (Drawn < 1f)
+            {
+                Part(points, Drawn, _part);
+                points = _part;
+            }
             foreach (var (lr, w, c) in new[] { (_halo, widthM + 2 * HaloPt * mPerPt, Halo), (_core, widthM, Core) })
             {
                 lr.enabled = true;

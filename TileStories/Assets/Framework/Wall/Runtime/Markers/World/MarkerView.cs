@@ -123,6 +123,9 @@ namespace TileStories.Wall
         // Expose the POI id for deterministic sorting in overlap resolution
         public string PoiId { get; private set; }
 
+        // The place's category icon as its symbol shows it (null: none)
+        public Sprite CategoryIcon => symbol != null ? symbol.IconSprite : null;
+
         // Expose the hierarchy level key for priority-based LOD count cap sorting.
         // Same source as the _hierarchyStyle resolution in ApplyVisuals.
         public string HierarchyLevelKey => _anchor?.Data?.hierarchy_level_key ?? string.Empty;
