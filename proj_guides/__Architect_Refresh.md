@@ -141,7 +141,8 @@ Atualizado: 08 dez.
 | Página | Estado |
 |---|---|
 | On tap OT7 · `MdCNDG4xjr55UJyG7AL5SM` | 👀 aberta (maquete dos comentários OT6: zoom Z1, rolo ao lado, chevron, balão A) — substitui OT5/OT6 |
-| Cartão no mundo WP1 · `9TRXHQxMCE95R8UyXSFMz4` | 👀 aberta |
+| Cartão no mundo WP2 · `4SQbiNUcA2TqwsEkUG1J17` | 👀 aberta (Lab atual; substitui WP1) |
+| Ecrã RA no Unity UAR1 · `VBvUpzYLnvY4nNTVveHxPF` | 👀 aberta (4 estilos, 11 diferenças) |
 | Confirmação A+B · 2.ª passagem · `7fHzb7NnCXqneMrzU3or6h` | 👀 aberta (sem On tap nem pesquisa aberta) |
 | V7g Explorar, Procurar, Tu, Definições (maqueta) · `24GhPbq3q54KATBmV8Z9vb` | 👀 aberta (4 perguntas: porta no Explorar = componente da 6.1; esconder engrenagem e RA ao procurar; o mapa como linha da folha; nós 6.5 e 1.10 movidos) |
 | Tab App · estado · `763CC1zXytJc8HJT1Kowec` | informativa |
