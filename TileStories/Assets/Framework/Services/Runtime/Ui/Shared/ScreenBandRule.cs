@@ -109,8 +109,12 @@ namespace TileStories.Services
         }
 
         // A box meeting an open control (the Lab's worldBoxUnder)
-        public static bool BoxUnder(ScreenBand band, ScreenRect box) =>
-            band.Controls.Any(c => box.L < c.Right && box.Right > c.L && box.T < c.Bottom && box.Bottom > c.T);
+        public static bool BoxUnder(ScreenBand band, ScreenRect box) => Covered(box, band.Controls);
+
+        // A screen chip meeting any of `over` (open controls, a shown wall panel's box): a chip under them hides, never a ghost through
+        // them (the time chip, the zoom pill)
+        public static bool Covered(ScreenRect box, IEnumerable<ScreenRect> over) =>
+            over != null && over.Any(c => box.L < c.Right && box.Right > c.L && box.T < c.Bottom && box.Bottom > c.T);
 
         // A control over the panel's middle (the Lab's wpUnder): an edge tucked under the Mini by the visitor's move does not hide it
         public static bool MiddleUnder(ScreenBand band, ScreenRect box)

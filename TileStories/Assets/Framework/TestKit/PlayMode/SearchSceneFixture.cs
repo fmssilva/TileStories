@@ -554,8 +554,16 @@ namespace TileStories.Tests
             var reached = hits.Count > 0 ? hits[0].element : null;
             var under = reached;
             while (under != null && under != el) under = under.parent;
-            Assert.AreEqual(el, under, "a finger at " + px + " reaches " + el.name + " (it reached " + (reached?.name ?? (hits.Count > 0 ? hits[0].gameObject.name : "nothing")) + ")");
+            Assert.AreEqual(el, under, "a finger at " + px + " reaches " + el.name + " (it reached " + (reached?.name ?? (hits.Count > 0 ? HitPath(hits[0].gameObject) : "nothing")) + ")");
             yield return Finger(px);
+        }
+
+        // A hit object's name with its parents' (a marker's Symbol names its place's marker)
+        private static string HitPath(GameObject go)
+        {
+            var path = go.name;
+            for (var t = go.transform.parent; t != null && path.Length < 120; t = t.parent) path = t.name + "/" + path;
+            return path;
         }
 
         // The wall's On tap (OT-21: a tap on a place's marker opens it; About opens the card)

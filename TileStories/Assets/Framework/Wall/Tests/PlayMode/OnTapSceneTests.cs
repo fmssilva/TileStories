@@ -18,7 +18,7 @@ namespace TileStories.Tests
     [Category("Wall")]
     public class OnTapSceneTests : SearchSceneFixture
     {
-        // calibrated on the wall with its dev test places (without them the painting takes a larger class: OT-118 shrinks the bunch, open)
+        // calibrated on the wall with its dev test places (the visitor's wall, without them: OnTapVisitorWallSceneTests, OT-118)
         protected override bool ShowsDevTestPlaces => true;
         private WallPanelView _panel;
 
@@ -45,12 +45,14 @@ namespace TileStories.Tests
             finally { Object.Destroy(tex); }
         }
 
-        private IEnumerator FlatWall()
+        private IEnumerator FlatWall() => FlatWallOf(Session);
+
+        internal static IEnumerator FlatWallOf(WallSession session)
         {
             AppScreensSettings screens = null;
-            var read = Session.Documents.Read(TileStories.AppShell.AppShellRegistrations.Screens, r => screens = r);
+            var read = session.Documents.Read(TileStories.AppShell.AppShellRegistrations.Screens, r => screens = r);
             while (read.MoveNext()) yield return read.Current;
-            WallArSessionHost.Of(Session).ShowFlat(true, TileStories.AppShell.AppLaunchHost.Picture(Session, screens));
+            WallArSessionHost.Of(session).ShowFlat(true, TileStories.AppShell.AppLaunchHost.Picture(session, screens));
             yield return null;
         }
 
@@ -69,18 +71,24 @@ namespace TileStories.Tests
         // On tap for `poiId` in the look now: the app's default row (OT-11) and Media's kinds (the host resolves them over the actions, 4b)
         private OnTapView Open(string poiId)
         {
+            var view = OpenOn(Session, poiId, out _panel);
+            return view;
+        }
+
+        internal static OnTapView OpenOn(WallSession session, string poiId, out WallPanelView panel)
+        {
             var s = new OnTapSettings();
             var kinds = s.media.Select(m => new TapButton(m.action, m.icon, m.word, true)).ToList();
             var row = s.buttons.Select(b => new TapButton(b.action, b.icon, b.word, b.action != "card", b.action == OnTapRule.MediaSlotKey,
                 b.action == OnTapRule.MediaSlotKey ? kinds : null)).ToList();
-            var view = new OnTapView(OnTapPlaceWords.Of(Session, poiId), row, kinds, ThemeController.Theme == "playful");
-            _panel = WallPanelView.Make(Session, poiId, WorldClasses.Panel, null, view.Content);
-            Assert.IsNotNull(_panel, "the panel was made beside " + poiId);
+            var view = new OnTapView(OnTapPlaceWords.Of(session, poiId), row, kinds, ThemeController.Theme == "playful");
+            panel = WallPanelView.Make(session, poiId, WorldClasses.Panel, null, view.Content);
+            Assert.IsNotNull(panel, "the panel was made beside " + poiId);
             // - the line's shape from the style's plan, as OnTapHost sets it (OT-120: a soft S in both styles)
             var styleRecipe = OnTapComposeRule.StyleRecipeOf(ThemeController.TableOf(ThemeController.Load(ThemeController.DefaultThemeKey)));
-            _panel.LineKind = OnTapComposeRule.PlanFor(s, styleRecipe, ThemeController.Theme, ThemeController.CurrentMode, "", new TapEnv(390, true))[OnTapComposeRule.Line];
-            Assert.AreEqual("string", _panel.LineKind, "OT-120: the main line a soft S in " + ThemeController.Theme);
-            view.Attach(_panel);
+            panel.LineKind = OnTapComposeRule.PlanFor(s, styleRecipe, ThemeController.Theme, ThemeController.CurrentMode, "", new TapEnv(390, true))[OnTapComposeRule.Line];
+            Assert.AreEqual("string", panel.LineKind, "OT-120: the main line a soft S in " + ThemeController.Theme);
+            view.Attach(panel);
             return view;
         }
 
@@ -238,7 +246,7 @@ namespace TileStories.Tests
                     yield return Frames(6);
                     var anchor = Anchor();
                     yield return Frames(3);
-                    Open(anchor.PoiId);
+                    var view = Open(anchor.PoiId);
                     yield return Frames(8);
                     double shortPt = System.Math.Min(ScreenFrame.Of(Camera.main).W, ScreenFrame.Of(Camera.main).H);
                     double floorPt = OnTapView.PanelW * OnTapView.MinScale;
@@ -261,6 +269,8 @@ namespace TileStories.Tests
                     double pinched = BodyPt() * _panel.State.Zoom;
                     Assert.LessOrEqual(pinched, 0.9 * shortPt + 1, format + ": the pinch stops at 90 % of the short side");
                     Assert.Greater(pinched, 0.6 * shortPt, format + ": the pinch goes past the automatic 60 %");
+                    yield return new WaitForSecondsRealtime(0.3f);
+                    yield return UnderThePinchedPanel(view, anchor, format);
                     yield return Print("size_" + format + "_pinched");
                     _panel.Home();
                     yield return Frames(6);
@@ -283,7 +293,102 @@ namespace TileStories.Tests
                 }
         }
 
+        // The pinched panel over the wall (U-WC4): the other places' markers under it give way (hidden, no taps: WP-48), a finger on each
+        // of its buttons reaches the button, the time chip hides under it; no marker's words seen from behind
+        private IEnumerator UnderThePinchedPanel(OnTapView view, MarkerView anchor, string format)
+        {
+            var cam = Camera.main;
+            var f = ScreenFrame.Of(cam);
+            int under = 0;
+            foreach (var m in Session.SpawnedMarkers)
+            {
+                if (m == null || m == anchor || !m.gameObject.activeInHierarchy) continue;
+                var px = cam.WorldToScreenPoint(m.transform.position);
+                var pt = f.ToPt(px);
+                bool meets = WallPanelView.GivesWayTo(_panel.Box, new ScreenPoint(pt.x, pt.y), WallPanelView.TouchRadiusPt(m, cam, f));
+                Assert.AreEqual(meets, m.GivenWay, format + ": " + m.PoiId + " gives way only under the panel's box");
+                if (meets) { under++; Assert.IsFalse(m.GetComponent<CanvasGroup>().blocksRaycasts, format + ": " + m.PoiId + " under the panel takes no tap"); }
+                foreach (var t in m.GetComponentsInChildren<RectTransform>())
+                    if (Vector3.Dot(t.forward, cam.transform.forward) < 0f || t.lossyScale.x < 0f)
+                        Debug.Log("[OnTap] seen from behind " + format + ": " + m.PoiId + " / " + t.name + " fwd " + t.forward + " scale " + t.lossyScale);
+            }
+            Debug.Log("[OnTap] pinched " + format + ": " + under + " markers gave way under " + _panel.Box);
+            foreach (var btn in view.Buttons)
+            {
+                var px = ScreenOf(_panel.Document, btn);
+                if (px.x < 0 || px.y < 0 || px.x > Screen.width || px.y > Screen.height) continue;
+                var hits = new List<UnityEngine.EventSystems.RaycastResult>();
+                var es = UnityEngine.EventSystems.EventSystem.current;
+                es.RaycastAll(new UnityEngine.EventSystems.PointerEventData(es) { position = px }, hits);
+                Assert.Greater(hits.Count, 0, format + ": something under " + btn.name);
+                Assert.IsNull(hits[0].gameObject != null ? hits[0].gameObject.GetComponentInParent<MarkerView>() : null, format + ": a finger on " + btn.name + " reaches no marker");
+            }
+            foreach (var doc in Object.FindObjectsByType<UIDocument>(FindObjectsSortMode.None))
+            {
+                var chip = doc.rootVisualElement?.Q("ts-time-entry");
+                if (chip == null || chip.resolvedStyle.display == DisplayStyle.None) continue;
+                var b = chip.worldBound;
+                bool meets = ScreenBandRule.Covered(new ScreenRect(b.x, b.y, b.width, b.height), new[] { new ScreenRect(_panel.Box.X, _panel.Box.Y, _panel.Box.W, _panel.Box.H) });
+                if (meets) Assert.IsNull(ScreenFrame.RectOf(chip), format + ": the time chip hides under the pinched panel " + b);
+                Debug.Log("[OnTap] time chip " + format + ": " + b + " under the panel " + meets);
+            }
+            yield return null;
+        }
+
         // The body's width on the screen now (dp), before the visitor's pinch
         private double BodyPt() => _panel.Content.Body.width * _panel.Scale;
+    }
+
+    // On tap on the visitor's wall (no dev test places: the painting's place as the visitor sees it), Playful light, phone portrait:
+    // opening Media the bunch only slides and keeps its closed scale, never under the Lab's body scale (OT-118, WP-127).
+    // Prints: TestEvidence/Wall/OnTap_visitor_<state>_playful_light.png
+    [Category("Wall")]
+    public class OnTapVisitorWallSceneTests : SearchSceneFixture
+    {
+        private WallPanelView _panel;
+
+        [UnityTearDown]
+        public IEnumerator Leave()
+        {
+            if (_panel != null) Object.Destroy(_panel.gameObject);
+            if (Session != null) WallArSessionHost.Of(Session).ShowFlat(false);
+            ThemeController.SetTheme("premium");
+            ThemeController.SetMode("light");
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator PlayfulMedia_OnTheVisitorsWall_TheBunchOnlySlides_KeepsItsScale()
+        {
+            ThemeController.SetTheme("playful");
+            ThemeController.SetMode("light");
+            yield return OnTapSceneTests.FlatWallOf(Session);
+            ARZoomState.SetZoom(2f, 1f, 12f);
+            for (int i = 0; i < 4; i++) yield return null;
+            var cam = Camera.main;
+            var m = Session.SpawnedMarkers.FirstOrDefault(x => x != null && x.PoiId == "painting") ?? Session.SpawnedMarkers.First(x => x != null);
+            float depth = Vector3.Dot(m.transform.position - cam.transform.position, cam.transform.forward);
+            cam.transform.position += m.transform.position - cam.ViewportToWorldPoint(new Vector3(0.5f, 0.3f, depth));
+            for (int i = 0; i < 3; i++) yield return null;
+            var view = OnTapSceneTests.OpenOn(Session, m.PoiId, out _panel);
+            for (int i = 0; i < 8; i++) yield return null;
+            double scale0 = _panel.Scale;
+            Debug.Log("[OnTap] visitor " + m.PoiId + " closed: box " + _panel.Box + " panelPt " + _panel.PanelPt.ToString("F0") + " scale " + scale0.ToString("F2") + " fitK " + _panel.FitK.ToString("F2") + " tier " + _panel.Tier + " ws " + _panel.Document.worldSpaceSize + " class open " + _panel.Class.OpenCm + " min " + _panel.Class.Min?.Px(390) + " max " + _panel.Class.Max?.Px(390) + " dist " + _panel.DistanceM.ToString("F2"));
+            yield return Print("visitor_open_playful_light");
+            view.OpenMedia(true);
+            for (int i = 0; i < 30; i++) yield return null;
+            Debug.Log("[OnTap] visitor " + m.PoiId + " media: box " + _panel.Box + " panelPt " + _panel.PanelPt.ToString("F0") + " scale " + _panel.Scale.ToString("F2") + " fitK " + _panel.FitK.ToString("F2") + " tier " + _panel.Tier + " ws " + _panel.Document.worldSpaceSize);
+            yield return Print("visitor_media_playful_light");
+            Assert.GreaterOrEqual(_panel.Scale, scale0 * 0.99, "OT-118: the bunch slid, kept its closed scale (" + _panel.Tier + ", fitK " + _panel.FitK.ToString("F2") + ")");
+            Assert.GreaterOrEqual(_panel.Scale, OnTapView.BunchMinScale - 0.01, "OT-118: never under the Lab's body scale");
+        }
+
+        private static IEnumerator Print(string name)
+        {
+            yield return new WaitForEndOfFrame();
+            var tex = ScreenCapture.CaptureScreenshotAsTexture(2);
+            try { File.WriteAllBytes(TestEvidence.PathFor("Wall", "OnTap_" + name + ".png"), tex.EncodeToPNG()); }
+            finally { Object.Destroy(tex); }
+        }
     }
 }

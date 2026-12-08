@@ -756,7 +756,7 @@ namespace TileStories.Wall
         // Alpha at/below which a marker is treated as hidden (raycasts off).
         private const float DIM_THRESHOLD = 0.001f;
 
-        // Four INDEPENDENT channels, multiplied into the one CanvasGroup alpha (ComposeAlpha):
+        // Four INDEPENDENT channels, multiplied into the one CanvasGroup alpha (ComposeAlpha), and the give-way channel over them:
         // - visible: LOD / cluster membership (LODController). Hiding never touches the others,
         //   so a marker hidden by LOD comes back at exactly its selection/density look.
         // - selection: the highlight / filter-mismatch dim (SelectionHighlightController,
@@ -768,6 +768,8 @@ namespace TileStories.Wall
         private float _selectionAlpha = ALPHA_FULL;
         private float _densityFactor = 1f;
         private bool _contentShown = true;
+        // - and the world container's: under the open wall panel's box this marker gives way (WP-48, the ladder; the Lab's world.placeMarker)
+        private bool _givenWay;
         // Where the running fade heads (MoveToLook keeps a fade already heading there)
         private float _fadeTargetAlpha, _fadeTargetScale;
         private float _fadeEndsAt;
@@ -777,6 +779,7 @@ namespace TileStories.Wall
         public float SelectionAlpha => _selectionAlpha;
         public float DensityFactor => _densityFactor;
         public bool ContentShown => _contentShown;
+        public bool GivenWay => _givenWay;
 
         // Read-only access to this marker's hierarchy reveal duration, so
         // SelectionHighlightController can time its highlight fade to the same
@@ -818,6 +821,14 @@ namespace TileStories.Wall
             MoveToLook(fadeDuration, true);
         }
 
+        // Give-way channel (the open wall panel's: WallPanelView): hidden and untappable under its box, independent of the other four
+        public void SetGivenWay(bool given, float fadeDuration)
+        {
+            if (_givenWay == given) return;
+            _givenWay = given;
+            MoveToLook(fadeDuration);
+        }
+
         // Crowding channel (Shrink & Fade): one factor drives both size and opacity, 1 = untouched
         public void SetDensityFactor(float factor, float fadeDuration)
         {
@@ -831,7 +842,7 @@ namespace TileStories.Wall
             if (_canvasGroup == null)
                 _canvasGroup = GetComponent<CanvasGroup>();
 
-            float targetAlpha = ComposeAlpha(_visible, _selectionAlpha, _densityFactor, _contentShown);
+            float targetAlpha = _givenWay ? 0f : ComposeAlpha(_visible, _selectionAlpha, _densityFactor, _contentShown);
             float targetScale = _densityFactor;
             bool interactive = targetAlpha > DIM_THRESHOLD;
 

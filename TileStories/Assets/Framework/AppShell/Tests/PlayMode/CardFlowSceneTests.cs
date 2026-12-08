@@ -144,6 +144,11 @@ namespace TileStories.Tests
                 yield return Tap(Header.Toggle.Items[CardFlowRule.ScreenSegment]);
                 yield return Frames(10);
                 AssertAt(CardFlowRule.Place.Full, "Screen -> Full");
+                // - no ghost zoom pill through the Full card (U-WC4): the pill hides under it (shown only while zoomed)
+                var zoomView = Object.FindFirstObjectByType<ZoomControlView>();
+                Debug.Log("[CardFlow] full: zoom " + ARZoomState.ZoomFactor + " pill " + zoomView?.Pill?.resolvedStyle.display + " " + zoomView?.Pill?.resolvedStyle.visibility);
+                if (zoomView != null && zoomView.Pill.resolvedStyle.display == DisplayStyle.Flex)
+                    Assert.IsNull(ScreenFrame.RectOf(zoomView.Pill), "no zoom pill through the Full card");
                 if (Card.Sheet.Slots.Bar?.Drawing != null) Assert.AreEqual(DisplayStyle.Flex, Card.Sheet.Slots.Bar.Root.resolvedStyle.display, "WP-114: the section bar at Full");
                 yield return Print("full" + look);
                 if (style == "premium" && mode == "light")
@@ -208,8 +213,8 @@ namespace TileStories.Tests
             _tour.Voice.Secrets = () => new MemorySecretStore();
             ARZoomState.SetZoom(2f, 1f, 12f);
             yield return Frames(30);
-            // - On tap read at 2x: at 6x its 6 cm panel sits under a neighbour's symbol (U-WC3)
-            yield return Reframe(place.id);
+            // - On tap read at the tablet's 6x: the neighbours' symbols under its panel give way, the real finger reaches Guide (U-WC4)
+            yield return Reframe(place.id, TabletZoom);
             Assert.IsTrue(OnTapHost.Tap(Session, place.id), "On tap opened");
             yield return new WaitForSecondsRealtime(0.8f);
             var guide = OnTap.View.Button(GuideActions.Here);

@@ -31,7 +31,7 @@ namespace TileStories.Wall
     //   - the visitor's pinch (size), two-finger drag (move) and double tap (back to its place); MovedChanged tells the Mini, which shows
     //     Back to its place while it is moved (Home); while moved, a soft expand button on the body's top right sends it home (WP-100,
     //     every client); while held (two fingers on it) the App tab's CTA gold glow lights the body from behind (WP-102, TsHalo);
-    //   - hiding under an open control over its middle (the class's Hide).
+    //   - hiding under an open control over its middle (the class's Hide); the other places' markers under its shown box give way (GiveWay).
     // Unity: a UIDocument in World Space (Fixed size = the design size, pivot centre) on the markers' layer; a touch that starts on its box
     // is its own (ScreenUIHit.Claim): the camera's pinch and the flat wall's pan leave it alone. Its only button: the reset while moved.
     [DefaultExecutionOrder(200)]
@@ -98,6 +98,8 @@ namespace TileStories.Wall
         public double Turn { get; private set; }
         public double Seen => Yaw - Turn;
         public bool Hidden { get; private set; }
+        // Shown on the wall this frame (placed, not hidden under a control nor burst into the edge's small panel)
+        public bool Shown => Placed && !Hidden && !Burst && isActiveAndEnabled;
         public bool Placed { get; private set; }
         // The free side was found within the line's reach (false: anywhere, the place too far for its 60 cm)
         public bool InReach { get; private set; }
@@ -338,6 +340,7 @@ namespace TileStories.Wall
         private void OnDisable()
         {
             ScreenUIHit.Unclaim(_claim);
+            GiveBack();
             EnhancedTouch.EnhancedTouchSupport.Disable();
         }
 
@@ -576,6 +579,7 @@ namespace TileStories.Wall
                 Box = b;
             }
             ShowGuide();
+            GiveWay(fr, !(Hidden || Burst));
 
             // - no line while the panel is hidden, or moved over its own anchor (the whole line would lie under it)
             bool overAnchor = seenA.X > b.X && seenA.X < b.X + b.W && seenA.Y > b.Y && seenA.Y < b.Y + b.H;
@@ -601,6 +605,44 @@ namespace TileStories.Wall
         }
 
         private readonly List<Vector3> _linePts = new();
+
+        // The other places' markers under the shown box give way (WP-48, the ladder: an open panel > the markers; the Lab's
+        // world.placeMarker): a marker whose touch target (its symbol as seen, at least 44 pt: zoomed in, a symbol grows past it) meets
+        // the box hides and takes no tap, so nothing draws over the panel and a finger on its button never lands on a neighbour's symbol
+        // (the pinch up to 90 %, On tap at 6x); its anchor never hides (WP-54)
+        public const float GiveWayFadeS = 0.12f;
+        private readonly HashSet<MarkerView> _givenWay = new();
+
+        private void GiveWay(WallPanelFrame fr, bool shown)
+        {
+            foreach (var m in _session.SpawnedMarkers)
+            {
+                if (m == null || m == _anchor) continue;
+                bool under = shown && GivesWayTo(Box, fr.Seen(m.transform.position), TouchRadiusPt(m, fr.Cam, fr.Frame));
+                if (under) _givenWay.Add(m);
+                else if (!_givenWay.Remove(m)) continue;
+                m.SetGivenWay(under, GiveWayFadeS);
+            }
+        }
+
+        // Whether a marker seen at `p` (pt) with a touch radius `r` (pt) gives way to a panel's box `b`: its touch target meets the box
+        public static bool GivesWayTo(SpotBox b, ScreenPoint p, double r) => WorldSpotRule.Hit(b, new SpotBox(p.X - r, p.Y - r, 2 * r, 2 * r), 0);
+
+        // A marker's touch radius as seen now (pt): its drawn radius (symbol, ring, badge, effects) on the screen, at least half the touch target
+        public static double TouchRadiusPt(MarkerView m, Camera cam, ScreenFrame f)
+        {
+            var c = m.transform.position;
+            float rw = m.GetVisualRadiusWorld() * Mathf.Abs(m.transform.lossyScale.x);
+            Vector2 a = f.ToPt(cam.WorldToScreenPoint(c)), e = f.ToPt(cam.WorldToScreenPoint(c + cam.transform.right * rw));
+            return Math.Max(TouchTargetPt / 2, Vector2.Distance(a, e));
+        }
+
+        private void GiveBack()
+        {
+            foreach (var m in _givenWay)
+                if (m != null) m.SetGivenWay(false, GiveWayFadeS);
+            _givenWay.Clear();
+        }
 
         // A content's body `r` (design px of a content `ds` big) as seen inside its shown box `b`: scaled with the box (squeezed too)
         public static SpotBox BodySeen(SpotBox b, Vector2 ds, Rect r)

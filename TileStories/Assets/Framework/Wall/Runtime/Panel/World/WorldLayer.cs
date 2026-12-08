@@ -93,6 +93,15 @@ namespace TileStories.Wall
             return o;
         }
 
+        // What a screen chip hides under now (ScreenBandRule.Covered): the open controls and every shown wall panel's box (the frame's points)
+        public List<ScreenRect> Covers()
+        {
+            var o = Rows(WorldRow.Control);
+            foreach (var p in _panels)
+                if (p != null && p.Shown) o.Add(new ScreenRect(p.Box.X, p.Box.Y, p.Box.W, p.Box.H));
+            return o;
+        }
+
         // The one band now, in the frame's points
         public ScreenBand Band(ScreenFrame f)
         {

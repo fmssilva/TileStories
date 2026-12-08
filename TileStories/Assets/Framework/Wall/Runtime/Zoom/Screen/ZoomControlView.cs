@@ -13,7 +13,7 @@ namespace TileStories.Wall
     // Every frame it shows the wall's choice (ZoomControls, pure): None (the default) = nothing at 1x, a translucent "2x" pill while
     // zoomed (tap = 1x); Corner = one small expand button (tap = 1x when zoomed, else one step in); Column = the + / fit / - column,
     // the only one the wall panels keep clear of (WP-64). Pinch and double tap stay in every mode (ARZoomGestureInput). Pill and corner
-    // sit bottom-right, just above the bar's row (WorldLayer). Visual constants live in ZoomControlView.uss.
+    // sit bottom-right, just above the bar's row (WorldLayer), hidden under an open control. Visual constants live in ZoomControlView.uss.
     [DisallowMultipleComponent]
     public sealed class ZoomControlView : MonoBehaviour
     {
@@ -51,6 +51,20 @@ namespace TileStories.Wall
             Show(_pill, pill);
             if (pill) _pill.Words = ZoomControls.PillWords(zoom);
             DockAboveTheBar();
+            HideUnder();
+        }
+
+        // - under an open control (the card at Half or Full, the guide's panel, the Mini) the pieces hide: never a ghost pill through it
+        private void HideUnder()
+        {
+            var controls = _layer != null ? _layer.Rows(WorldRow.Control) : null;
+            foreach (var e in new VisualElement[] { _strip, _pill, _corner })
+            {
+                if (e == null) continue;
+                var b = e.worldBound;
+                bool under = controls != null && !float.IsNaN(b.width) && b.width >= 1f && ScreenBandRule.Covered(new ScreenRect(b.x, b.y, b.width, b.height), controls);
+                e.style.visibility = under ? Visibility.Hidden : StyleKeyword.Null;
+            }
         }
 
         private static void Show(VisualElement e, bool shown)

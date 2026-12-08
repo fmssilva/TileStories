@@ -107,6 +107,8 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] WP-134 · Botão «Start the guide» no cartão também no Playful · Dev 08 dez (comentário WP7 meio Playful claro) · cartão
 - [ ] WP-135 · Opções do guia no Unity: as perguntas (chips) só aparecem quando o sítio as oferece; o Unity ainda não tem dados de perguntas sugeridas (o Lab: D.tour.guideAsks) nem o Ask: perguntar (chip, Enter, micro) abre o painel do guia até o Ask chegar (AR-12) · Worker U-DC3 (rec.) · GuideOptionsSheet.Questions / MainScreenHost
 - [ ] WP-136 · A tira do guia no Unity esconde o botão «Find it on the wall» (o pé é da tira); a velocidade do chip vale para a sessão (o perfil do visitante guarda-a quando a página Definições > O guia existir) · Worker U-DC3 (rec.) · PoiCardSheetView.PlaceLocate / GuideOptionsSheet
+- [ ] WP-137 · Os marcadores de outros lugares cujo alvo de toque (o símbolo como se vê, ≥ 44 pt) toca a caixa do painel aberto cedem: escondem-se e não recebem toques (escada WP-48, como o Lab world.placeMarker); a âncora nunca (WP-54) · Worker U-WC4 · WallPanelView.GiveWay / MarkerView.SetGivenWay
+- [ ] WP-138 · Peças do ecrã por cima do mundo escondem-se debaixo de um controlo aberto (cartão a meio/inteiro, Mini, painel do guia): pílula/canto/coluna do zoom; o chip «Through time» também debaixo de um painel no mundo mostrado · Worker U-WC4 · ScreenBandRule.Covered / ZoomControlView / TimeControlView
 
 ## Rejeitado / substituído
 ### Tablet (o cartão na parede)
