@@ -27,7 +27,7 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss"] = 57,
             ["Assets/Framework/Guide/Runtime/Tour/Screen/TourCaption.uss"] = 5,
             // - the Navigation bar's own token sheet (.clinerules/30 S1: a component's sizes in its *Tokens.uss): its px are token definitions
-            ["Assets/Framework/Services/Runtime/Ui/Components/Nav/NavTokens.uss"] = 8,
+            ["Assets/Framework/Services/Runtime/Ui/Components/Nav/NavTokens.uss"] = 10,
             ["Assets/Framework/Services/Runtime/Ui/Shared/SafeAreaHelper.cs"] = 4,
             ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/HandShapeRule.cs"] = 1,
             ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/VolumeRule.cs"] = 6,

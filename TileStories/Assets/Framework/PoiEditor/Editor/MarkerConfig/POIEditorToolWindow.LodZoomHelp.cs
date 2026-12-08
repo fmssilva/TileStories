@@ -170,7 +170,7 @@ namespace TileStories.Editor
             "Seconds a double-tap or button zoom takes to animate. A pinch follows the fingers directly and never animates.";
 
         private static readonly string ZoomControlsHelp =
-            "What the screen shows for zoom; pinch and double tap work in every choice. None + pill (default): nothing at 1x, a small " +
+            "Zoom Controls: what the screen shows for zoom; pinch and double tap work in every choice. None + pill (default): nothing at 1x, a small " +
             "\"2x\" pill at the bottom right while zoomed (tap = back to 1x). One corner button: one small button there (tap = back " +
             "to 1x, or one step in). Column: zoom in, back to 1x and zoom out buttons at the side; panels on the wall keep clear of " +
             "it. Hidden while Enable Zoom is off.";

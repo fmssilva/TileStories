@@ -61,6 +61,7 @@ namespace TileStories.Editor.Tests
             { "density_response_mode", "select_hide" },
             { "cluster_icon_mode", "count_only" },
             { "cluster_band_source", "farthest_member" },
+            { "controls", "column" },
         };
 
         public static IEnumerable<TestCaseData> AllRows()
