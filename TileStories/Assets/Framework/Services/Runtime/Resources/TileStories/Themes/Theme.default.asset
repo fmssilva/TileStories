@@ -7267,20 +7267,17 @@ MonoBehaviour:
         tints: []
         shadows:
         - name: --ts-glass-volume
-          value: inset 0 2px 0 #FFFFFF, inset 0 0 0 1.5px #FFFFFF, inset 0 34px 26px
-            -18px #FFFFFF, inset 0 -24px 26px -14px rgba(20,17,13,.30), inset 0 -1px
-            0 rgba(20,17,13,.16)
+          value: inset 0 2px 0 #FFFFFF, inset 0 0 0 1.5px #FFFFFF, inset 0 34px 26px -18px #FFFFFF, inset 0 -24px 26px -14px rgba(20,17,13,.38), inset 0 -1px 0 rgba(20,17,13,.24)
           role: 
           state: 3
           note: 
         - name: --ts-glass-drop
-          value: 0 0 0 1px rgba(20,17,13,.30), 0 3px 6px rgba(20,17,13,.20), 0 22px
-            40px -12px rgba(20,17,13,.44)
+          value: 0 0 0 1px rgba(20,17,13,.36), 0 3px 6px rgba(20,17,13,.22), 0 22px 40px -12px rgba(20,17,13,.52)
           role: 
           state: 3
           note: 
         - name: --ts-picture-volume
-          value: inset 0 1.5px 0 rgba(255,255,255,.85), inset 0 0 0 1px rgba(255,255,255,.4), inset 0 -1px 0 rgba(20,17,13,.22)
+          value: inset 0 2px 0 rgba(255,255,255,.95), inset 0 0 0 1px rgba(20,17,13,.38), inset 0 0 0 2.5px rgba(255,255,255,.6), inset 0 -2px 0 rgba(20,17,13,.30)
           role: 
           state: 3
           note: NB-57 (Unity) the line with shine and the rim on a picture piece (the On tap panel), inset only, no gloss over the picture
@@ -7423,9 +7420,7 @@ MonoBehaviour:
         tints: []
         shadows:
         - name: --ts-glass-volume
-          value: inset 0 1px 0 rgba(255,255,255,.85), inset 0 0 0 1px rgba(255,255,255,.24),
-            inset 0 18px 20px -14px rgba(255,255,255,.18), inset 0 -16px 20px -10px
-            rgba(0,0,0,.55)
+          value: inset 0 1px 0 rgba(255,255,255,1), inset 0 0 0 1px rgba(255,255,255,.34), inset 0 18px 20px -14px rgba(255,255,255,.26), inset 0 -16px 20px -10px rgba(0,0,0,.62)
           role: 
           state: 3
           note: 
@@ -7436,7 +7431,7 @@ MonoBehaviour:
           state: 3
           note: 
         - name: --ts-picture-volume
-          value: inset 0 1px 0 rgba(255,255,255,.6), inset 0 0 0 1px rgba(255,255,255,.18), inset 0 -1px 0 rgba(0,0,0,.4)
+          value: inset 0 1.5px 0 rgba(255,255,255,.8), inset 0 0 0 1px rgba(0,0,0,.55), inset 0 0 0 2px rgba(255,255,255,.3), inset 0 -2px 0 rgba(0,0,0,.5)
           role: 
           state: 3
           note: NB-57 (Unity) the line with shine and the rim on a picture piece (the On tap panel), inset only, no gloss over the picture
