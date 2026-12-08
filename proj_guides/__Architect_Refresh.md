@@ -132,8 +132,8 @@ Atualizado: 08 dez.
 
 ### 10.3 Domínios ativos (o developer, 08 dez: um domínio de cada vez, bem feito uma vez)
 - **Barra de navegação** ✅ no Unity (commit df60639; NB-18/19/20; prints `design_review/nb2/final_*.jpg`; página NB2 `FppodhQhxwtaCrBuC9i9mL` aprovada). Pendentes: `domains/navbar/_todo.md`. Fecho quando ele disser.
-- **Contentor no mundo:** estudos e racional → `domains/world-container/_estudos.md` (ler primeiro). WCL no Lab a correr (WP-57 confirmação, WP-67 = definido na tab App 1.2.11, parede só override, cliente › parede › App › código; WP-68 encolher; WP-69 modelo 3D) → depois o Unity copia (lista (a)-(g) no relatório WCL). Unity: W1+W2+WC3+WC4 feitos (7601ea3, 6456643, 666acfa, 1063bcb): regras, painel, linha, gestos, aspeto, registo das linhas do ecrã, dados (world.json, app/on-tap.json, card on_the_wall), Editor 2.5/2.7/4.9. CORE verde (21d23c5: PlayMode 94/94, EditMode 128/128). Abertos: TsSpinner roda escondido (bateria; ronda APPU pequena); 2 escritores da barra de pesquisa (cartão vs ecrã principal) → OK dele; W7 = conteúdos (On tap, cartão), scroll de 1 dedo, botão Voltar no Mini, fusão OnTapFacingRule com a reexportação do On tap; foto da parede 1280 px suave.
-- **On tap + componentes da tab App:** OT5 final (8a2fb16, página `CNQVs17VQXoJCwtYiHSH1H`) → OK dele → Unity dentro do contentor (rascunhos ButtonStateRule/TsHalo em `scratchpad/uot1/`).
+- **Contentor no mundo:** ✅ Lab + Unity (plano `domains/world-container/_world-container.md`, D1-D8 confirmadas 07 dez; Lab ed215b6, 0e248e0, 3b34d9b; Unity 8127c43, d22c89c, 2cc4bec). Abertos: TsSpinner roda escondido; 2 escritores da barra de pesquisa → OK dele; consts do EdgeIndicatorView ainda não leem os tokens `--ts-edge-*`; foto da parede 1280 px suave.
+- **On tap:** Unity ~90 % telemóvel vertical (c02cc89..263373f, tokens 8a0a80a; vista, fluxos, toque real, linhas 2.7); Lab ~50 % (b6799de). 🔔 Playful + Média: rolo ao lado não cabe com a coluna de zoom → A/B/C (rec. A: o rolo toma o lugar dos botões). Abertos: ícone da categoria pouco visível no Playful escuro (ícones monocromáticos); Lab OT-61 balão principal, OT-75 Premium cresce, OT-76 rolo (depois da A/B/C); partes do Compose guardadas mas não desenhadas no Unity; linha «Line route» a retirar do índice; toque real no tablet na sessão do dispositivo; carry-overs `scratchpad/uot_next.md`.
 - **Cartão no mundo (tablet + Mini + guia, ecrã ↔ parede):** WP1 (690b610, página `9TRXHQxMCE95R8UyXSFMz4`, plano Unity T1-T6) → OK dele.
 - **Densidade do vidro Premium escuro no Unity** (sem desfoque deixa ver o fundo; opacidade = Lab 0,92) → decidir com prints.
 
@@ -155,7 +155,7 @@ Atualizado: 08 dez.
 
 ### 10.5 Unity: fila e sequência
 1. **DeviceBuild + sessão no tablet:** fim da semana de 7-11 dez, depois de um FULL (a chave colada uma vez no painel; `_6.15/T4_monday_checklist.md`).
-2. **Unity CORE de 08 dez** (c6a687c, XML `scratchpad/core_unity_1208.xml`): 8 cliques IMGUI «probe saw no rect» (Hierarchy 5, LodZoom 1, Taxonomy 3) → ronda à parte; PlayMode por correr.
+2. **CORE + EditMode completo verdes** (be6c568: EditMode 3386/0, PlayMode Core 94/94; fixtures de janela fixam as dobras do outline).
 3. **Tab App** (`plans/APP_tab_plano.md`): B5 + C1-C4; página de estado `763CC1zXytJc8HJT1Kowec`; listas `V7a_unity_followup.md` e V7b.
 4. **Barra neutra + destaque** (APPU-2g) → Sub-row; On tap/tablet só depois do world container W1+.
 5. **World container W1-W10** (`plans/WC_world_container_plano.md`; W0 = kit 823545f): cada passo aprovado por ele no Lab; reexportar `export_lab_world.js` depois da V9L2.
