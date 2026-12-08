@@ -6,18 +6,14 @@ using TileStories.Services;
 
 namespace TileStories.Wall
 {
-    // Screen-space zoom affordance for ARZoomController.
+    // Screen-space zoom controls for ARZoomController (WP-101: Zoom controls = None + pill | One corner button | Column).
     //
-    // Thin MonoBehaviour: it owns no zoom math of its own. It clones the shared
-    // UXML template into a UIDocument, applies safe-area padding, and routes the
-    // +/-/fit button clicks to the already-built ARZoomController entry points
-    // (ZoomIn / ZoomOut / ResetToBase, spec section 9).
-    //
-    // Mounts itself into its UIDocument on Start and, every frame, shows the overlay only while
-    // the wall's zoom is enabled AND Show UI Buttons is on (ShouldShowButtons), so a live Play
-    // Mode edit of either switch takes effect at once. All visual constants (colors,
-    // radii, button size, the 44px WCAG floor) live in ZoomControlView.uss, never in
-    // code or UXML (30-ui-content rule 2).
+    // Thin MonoBehaviour: it owns no zoom math of its own. It clones the shared UXML template into a UIDocument, applies safe-area
+    // padding, and routes clicks to the ARZoomController entry points (ZoomIn / ZoomOut / ResetToBase, spec section 9).
+    // Every frame it shows the wall's choice (ZoomControls, pure): None (the default) = nothing at 1x, a translucent "2x" pill while
+    // zoomed (tap = 1x); Corner = one small expand button (tap = 1x when zoomed, else one step in); Column = the + / fit / - column,
+    // the only one the wall panels keep clear of (WP-64). Pinch and double tap stay in every mode (ARZoomGestureInput). Pill and corner
+    // sit bottom-right, just above the bar's row (WorldLayer). Visual constants live in ZoomControlView.uss.
     [DisallowMultipleComponent]
     public sealed class ZoomControlView : MonoBehaviour
     {
@@ -38,12 +34,48 @@ namespace TileStories.Wall
                 Mount(_document);
         }
 
-        // Follow the wall's zoom switches every frame (cheap: two bool reads)
+        // Follow the wall's choice and the zoom every frame (cheap: a few reads)
         private void Update()
         {
             if (_root != null && _zoom != null)
-                SetButtonsVisible(ShouldShowButtons(_zoom.Settings));
+                Refresh(_zoom.Settings, ARZoomState.ZoomFactor);
         }
+
+        // Show the pieces the choice and the zoom ask for now (tests call it with a chosen zoom)
+        internal void Refresh(ZoomSettings settings, float zoom)
+        {
+            if (_root == null) return;
+            Show(_strip, ZoomControls.ShowsColumn(settings));
+            Show(_corner, ZoomControls.ShowsCorner(settings));
+            bool pill = ZoomControls.ShowsPill(settings, zoom);
+            Show(_pill, pill);
+            if (pill) _pill.Words = ZoomControls.PillWords(zoom);
+            DockAboveTheBar();
+        }
+
+        private static void Show(VisualElement e, bool shown)
+        {
+            if (e != null) e.style.display = shown ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
+        // - the dock's foot: just above the bar's row (a gap of the band's), where the thumb rests and away from the On tap
+        private void DockAboveTheBar()
+        {
+            if (_dock == null || _layer == null || _root.panel == null) return;
+            var bars = _layer.Rows(WorldRow.Bar);
+            if (bars.Count == 0) { _dock.style.bottom = StyleKeyword.Null; return; }
+            float h = _root.panel.visualTree.layout.height;
+            if (float.IsNaN(h) || h <= 0f) return;
+            _dock.style.bottom = Mathf.Max(0f, h - (float)bars[0].T + (float)WorldLayer.Gap * 2f);
+        }
+
+        private VisualElement _strip;
+        private VisualElement _dock;
+        private TsChip _pill;
+        private Button _corner;
+        private WorldLayer _layer;
+        public TsChip Pill => _pill;
+        public Button CornerButton => _corner;
 
         private VisualElement _root;
         public VisualElement Root => _root;
@@ -69,23 +101,23 @@ namespace TileStories.Wall
             BindButtons();
             // - the strip stands at the side of the wall's world: the wall panels keep clear of it (WorldLayer, WP-64)
             var session = _zoom.GetComponent<WallSession>() ?? FindFirstObjectByType<WallSession>();
-            var strip = _root.Q("zoom-button-strip");
+            _strip = _root.Q("zoom-button-strip");
+            _dock = _root.Q("zoom-dock");
+            _pill = _root.Q<TsChip>("zoom-pill");
+            _corner = _root.Q<Button>("zoom-corner-button");
+            var strip = _strip;
             _unrow?.Invoke();
-            _unrow = session != null ? WorldLayer.Of(session).Add(WorldRow.Side, () => ScreenFrame.RectOf(strip)) : null;
+            _layer = session != null ? WorldLayer.Of(session) : null;
+            // - only the column is an obstacle: hidden (display none) it has no rectangle
+            _unrow = _layer != null ? _layer.Add(WorldRow.Side, () => ScreenFrame.RectOf(strip)) : null;
+            Refresh(_zoom.Settings, ARZoomState.ZoomFactor);
         }
 
         private Action _unrow;
 
         private void OnDestroy() => _unrow?.Invoke();
 
-        // Show/hide the whole overlay without re-mounting (e.g. toggle off when no
-        // wall supports zoom, or when fullscreen UI takes over).
-        public void SetButtonsVisible(bool visible)
-        {
-            if (_root != null) _root.visible = visible;
-        }
-
-        // Wire the three buttons named in ZoomControlView.uxml to the controller.
+        // Wire the buttons named in ZoomControlView.uxml to the controller.
         private void BindButtons()
         {
             if (_root == null) return;
@@ -95,15 +127,19 @@ namespace TileStories.Wall
             if (zoomOut != null) zoomOut.clicked += ZoomOutClicked;
             if (zoomReset != null) zoomReset.clicked += ZoomResetClicked;
             if (zoomIn != null) zoomIn.clicked += ZoomInClicked;
+            if (_pill != null) _pill.clicked += ZoomResetClicked;
+            if (_corner != null) _corner.clicked += CornerClicked;
         }
 
         // Route clicks to the static ARZoomController entry points (spec section 9).
         private void ZoomInClicked() => _zoom.ZoomIn();
         private void ZoomOutClicked() => _zoom.ZoomOut();
         private void ZoomResetClicked() => _zoom.ResetToBase();
-
-        // The visibility rule, pure: buttons only while zoom itself is enabled and wanted on screen
-        public static bool ShouldShowButtons(ZoomSettings settings) =>
-            settings != null && settings.enabled && settings.show_ui_buttons;
+        // - the corner button: back to 1x when zoomed, else one step in
+        private void CornerClicked()
+        {
+            if (ZoomControls.IsZoomed(_zoom.Settings, ARZoomState.ZoomFactor)) _zoom.ResetToBase();
+            else _zoom.ZoomIn();
+        }
     }
 }

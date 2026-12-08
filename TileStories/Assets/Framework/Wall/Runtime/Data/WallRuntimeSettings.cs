@@ -180,6 +180,35 @@ namespace TileStories.Data
         public float fov_culling_margin_deg = 10f;
     }
 
+    // The wall's on-screen zoom controls (WP-101): the three choices, their Editor words, and which piece shows when (pure)
+    public static class ZoomControls
+    {
+        public const string None = "none";
+        public const string Corner = "corner";
+        public const string Column = "column";
+        public static readonly string[] Options = { None, Corner, Column };
+        public static readonly string[] Labels = { "None + pill", "One corner button", "Column" };
+
+        // The choice, an unknown or empty value read as the default
+        public static string Of(ZoomSettings s) => s != null && Array.IndexOf(Options, s.controls) >= 0 ? s.controls : None;
+
+        // Zoomed past its resting 1x (the pill's cue and the corner button's tap)
+        public static bool IsZoomed(ZoomSettings s, float zoom) => s != null && zoom > s.min_factor + 0.01f;
+
+        public static bool ShowsColumn(ZoomSettings s) => s != null && s.enabled && Of(s) == Column;
+        public static bool ShowsCorner(ZoomSettings s) => s != null && s.enabled && Of(s) == Corner;
+        // - the pill only while zoomed: at 1x the screen holds only the wall and its pieces
+        public static bool ShowsPill(ZoomSettings s, float zoom) => s != null && s.enabled && Of(s) == None && IsZoomed(s, zoom);
+
+        // The pill's words: the zoom to one decimal, no trailing ".0" ("2x", "1.5x"; the times sign)
+        public static string PillWords(float zoom)
+        {
+            float r = Mathf.Round(zoom * 10f) / 10f;
+            return (Mathf.Approximately(r, Mathf.Round(r)) ? Mathf.Round(r).ToString("0", System.Globalization.CultureInfo.InvariantCulture)
+                : r.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)) + "×";
+        }
+    }
+
     // AR camera zoom (spec _2.4 section 3.9): its own block, separate from LOD. LOD only READS the
     // resulting zoom factor (effective distance = real distance / zoom).
     [Serializable]
@@ -191,7 +220,9 @@ namespace TileStories.Data
         public float tap_step = 1.5f;            // zoom multiplier per double-tap step
         public int tap_levels = 2;               // steps before the next double-tap returns to 1x
         public float transition_duration_s = 0.25f; // animation length of double-tap and button zoom changes
-        public bool show_ui_buttons = true;      // on-screen zoom in / out / reset buttons
+        // the on-screen zoom controls (WP-101, ZoomControls): "none" = gestures only + a small "2x" pill while zoomed (tap = 1x);
+        // "corner" = one small expand button in the corner; "column" = the + / fit / - column (an obstacle for the wall panels, WP-64)
+        public string controls = ZoomControls.None;
 
         // Double-tap gesture tunables (read by ARZoomGestureInput): seconds between the two taps, and
         // how far the second tap may land from the first and still count as a double-tap.

@@ -76,6 +76,8 @@ namespace TileStories.Services
         }
 
         public VisualElement Balloon { get; }
+        // The tape (laid out in this view's parent's px): a client may lift it into a sibling layer over other balloons (the Lab's ribbons)
+        public VisualElement TapePart => _tape;
         // The pear itself: the icon button's disc, else the body
         public VisualElement Face => Balloon.Q(className: TsIconButton.Block + "__disc") ?? Balloon;
         // The line's shape from its tied end to the knot (the client's: the world's soft S); null = straight

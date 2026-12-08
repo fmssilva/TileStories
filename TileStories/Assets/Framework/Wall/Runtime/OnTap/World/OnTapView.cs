@@ -31,13 +31,14 @@ namespace TileStories.Wall
         public const float MinScale = 0.92f;
         // Premium: the natural width, the picture strip over the words (OT-75), the gap the words keep over the row
         public const float PanelW = 280f, PictureTop = 118f;
+        // Premium: the face's round corners (baked into its texture)
+        public const float FaceRadius = 16f;
         // Playful: the main balloon's centre in the bunch, its body; the split knot down the line (OT-74), the slots (OT-79, from the main
-        // balloon's centre), the picture balloon's spot and a balloon's most turn are TAP_DECL.bunch's (OnTapDecl.Bunch); Save's step aside
-        // while the scroll is out, the picture balloon's size
+        // balloon's centre), the picture balloon's spot and a balloon's most turn are TAP_DECL.bunch's (OnTapDecl.Bunch); the picture
+        // balloon's size; Media's scroll beside the button column (OT-103): its left from the centre, its top over Guide's centre
         public const float BodyW = 224f, BodyH = 212f;
         public static readonly Vector2 Centre = new(145f, 168f);
-        public static readonly Vector2 SaveAside = new(104, 92);
-        public const float PictureD = 82f, BodyCapDeg = 8f, ScrollLeft = 121f, ScrollGap = 26f;
+        public const float PictureD = 82f, BodyCapDeg = 8f, ScrollLeft = 190f, ScrollOverGuide = 44f, ScrollW = 120f;
         private static TapBunchDecl B => OnTapDecl.Bunch;
         private static float TieGap => (float)B.KnotPt;
         private static float TieCapDeg => (float)B.TurnDeg;
@@ -130,6 +131,9 @@ namespace TileStories.Wall
             _panel = panel;
             if (panel == null) return;
             panel.Laid += OnLaid;
+            // - the held glow and the reset follow the body: the main balloon's pear, else the panel's rounded box (the face's corners)
+            panel.HeldShape = Balloon ? TsHalo.Disc : TsHalo.Box;
+            panel.HeldRadius = FaceRadius;
             var cam = Camera.main;
             double maxPt = panel.Class?.Max != null && cam != null ? panel.Class.Max.Value.Px(ScreenFrame.Of(cam).W) : double.MaxValue;
             _width = Balloon ? _width : (float)Math.Min(PanelW, Math.Floor(maxPt / MinScale));
@@ -247,7 +251,7 @@ namespace TileStories.Wall
             {
                 var btn = MakeButton(b, "m");
                 var fb = new FullBalloonView(btn) { Tape = AppWords.Get(b.Word), CapDeg = TieCapDeg, LineWidth = 2.9f, name = "ontap-tie-" + b.Action };
-                fb.Path = (from, knot) => Curve(from, knot);
+                fb.Path = (from, knot) => TieS(from, fb.Centre, Foot(fb));
                 _ties.Add(fb);
                 Add(fb);
                 n++;
@@ -261,7 +265,8 @@ namespace TileStories.Wall
                 ring.AddToClassList(Block + "__ring");
                 frame.Add(ring);
                 _picBalloon = new FullBalloonView(frame) { CapDeg = TieCapDeg, LineWidth = 2.9f, name = "ontap-picture-balloon" };
-                _picBalloon.Path = (from, knot) => Curve(from, knot);
+                var pic = _picBalloon;
+                _picBalloon.Path = (from, knot) => TieS(from, pic.Centre, Foot(pic));
                 Add(_picBalloon);
             }
             var body = FullBalloonView.Body();
@@ -274,6 +279,11 @@ namespace TileStories.Wall
             _main = new FullBalloonView(body) { CapDeg = BodyCapDeg, LineWidth = 3.9f, name = "ontap-main" };
             Add(_main);
             Add(_knot);
+            // - the ties' tapes over every balloon, the main one too (their lines stay behind it; the Lab's ribbons layer)
+            var tapes = new VisualElement { name = "ontap-tapes", pickingMode = PickingMode.Ignore };
+            tapes.AddToClassList(FullBalloonView.Block);
+            foreach (var t in _ties) tapes.Add(t.TapePart);
+            Add(tapes);
             Kinds.AddToClassList(Block + "__scroll");
             Kinds.style.position = Position.Absolute;
             Add(Kinds);
@@ -281,18 +291,37 @@ namespace TileStories.Wall
             Lay();
         }
 
-        // A small line from the split knot up to its balloon (the boards' O.cubic): out toward it, then rising from under it
-        private static IReadOnlyList<Vector2> Curve(Vector2 t, Vector2 k)
+        // OT-109, the Lab's tie (on-tap-compose.js tcpTieS, the developer's «fazer assim no Unity»): a small balloon's line from the split
+        // knot k toward its centre c, a natural S: it leaves the knot rising, a little toward the balloon, and swings into it from below;
+        // its end passes behind the balloon, so it is cut where it reaches the balloon's foot (`foot` px from the centre)
+        internal static List<Vector2> TieS(Vector2 k, Vector2 c, float foot)
         {
-            float rise = Mathf.Max(30f, (t.y - k.y) * 0.55f);
-            Vector2 p1 = new(t.x + (k.x - t.x) * 0.55f, t.y - 8f), p2 = new(k.x, k.y + rise);
-            var pts = new List<Vector2>(25);
-            for (int i = 0; i <= 24; i++)
+            float up = k.y - c.y;
+            Vector2 p1 = new(k.x + (c.x - k.x) * 0.12f, k.y - Mathf.Max(40f, up * 0.55f)), p2 = new(c.x - (c.x - k.x) * 0.38f, c.y + Mathf.Max(34f, up * 0.5f));
+            var pts = new List<Vector2>(41);
+            Vector2 prev = k;
+            for (int i = 0; i <= 40; i++)
             {
-                float u = i / 24f, v = 1 - u;
-                pts.Add(v * v * v * t + 3 * v * v * u * p1 + 3 * v * u * u * p2 + u * u * u * k);
+                float u = i / 40f, v = 1 - u;
+                var q = v * v * v * k + 3 * v * v * u * p1 + 3 * v * u * u * p2 + u * u * u * c;
+                if (i > 0 && Vector2.Distance(q, c) <= foot)
+                {
+                    // - the crossing of the foot's circle, between the last point outside and this one
+                    float a = Vector2.Distance(prev, c) - foot, b = foot - Vector2.Distance(q, c);
+                    pts.Add(Vector2.Lerp(prev, q, a / Mathf.Max(1e-4f, a + b)));
+                    return pts;
+                }
+                pts.Add(q);
+                prev = q;
             }
             return pts;
+        }
+
+        // A balloon's foot: half its pear's height (the icon button's balloon, 54 pt, until laid out)
+        private static float Foot(FullBalloonView fb)
+        {
+            float h = fb.Face.layout.height;
+            return float.IsNaN(h) || h < 1f ? 27f : h / 2f;
         }
 
         // The panel placed this frame: the split knot on its line, TieGap down from the main balloon's knot (the line in bunch px)
@@ -340,7 +369,7 @@ namespace TileStories.Wall
             theme.TryColour("--ts-ink-2", out var ink2);
             theme.TryColour("--ts-glass-read", out var ground);
             bool dark = ButtonStateRule.Luminance(ink) > 0.5f;
-            const float K = 2.5f, R = 16f;
+            const float K = 2.5f, R = FaceRadius;
             int W = Mathf.Max(8, Mathf.RoundToInt(_width * K)), H = Mathf.Max(8, Mathf.RoundToInt(h * K));
             Color32[] px;
             var pic = _words.Picture;
@@ -448,35 +477,34 @@ namespace TileStories.Wall
             var C = Centre;
             for (int i = 0; i < _ties.Count; i++)
             {
-                var slot = Slot(i);
-                if (open && _actions[i] == "save") slot = SaveAside;
-                var at = C + slot;
+                var at = C + Slot(i);
                 var fb = _ties[i];
-                // - its foot turns toward where its line comes from: under it, a little toward the knot (the curve's last stretch)
-                fb.TurnToward = at + new Vector2((_split.x - at.x) * 0.25f, 90f);
+                // - its foot turns toward where its line arrives (the S's end at the foot, as the Lab)
+                fb.TurnToward = TieS(_split, at, Foot(fb)).Last();
                 fb.Tie(at, _split);
             }
             if (_picBalloon != null)
             {
                 var at = C + PictureAt;
-                _picBalloon.TurnToward = at + new Vector2((_split.x - at.x) * 0.25f, 90f);
+                _picBalloon.TurnToward = TieS(_split, at, Foot(_picBalloon)).Last();
                 _picBalloon.Tie(at, _split);
             }
+            // - the main balloon: only the main line (marker -> its centre, the panel's, behind it) reaches it; no line of its own (OT-107)
             _main.TurnToward = null;
-            _main.Tie(C, _split);
+            _main.LineOn = false;
+            _main.Tie(C, null);
             _knot.style.left = _split.x - 4;
             _knot.style.top = _split.y - 4;
             _knot.MarkDirtyRepaint();
-            // - the scroll beside the bunch, hanging from Media's height, clear of Save and its tape
-            int mi = _actions.IndexOf(OnTapRule.MediaSlotKey);
-            float my = C.y + (mi >= 0 ? Slot(mi).y : 34) + 28f + ScrollGap;
+            // - the scroll beside the button column, from over Guide down past Save (OT-103: nothing moves aside, the words keep 13 pt)
+            float my = C.y + Slot(0).y - ScrollOverGuide;
             // - shown only while open: a world-space document is centred on everything it draws, an idle scroll beside it would shift it
             Kinds.style.display = open ? DisplayStyle.Flex : DisplayStyle.None;
             Kinds.style.left = C.x + ScrollLeft;
             Kinds.style.top = my;
             float scrollH = open ? Kinds.layout.height : 0;
             if (float.IsNaN(scrollH)) scrollH = 0;
-            float w = open ? C.x + ScrollLeft + 122f : C.x + 185f;
+            float w = open ? C.x + ScrollLeft + ScrollW + 4f : C.x + 185f;
             float hh = Mathf.Max(C.y + 160f, open ? my + scrollH + 4f : 0);
             var body = new Rect(C.x - BodyW / 2, C.y - BodyH / 2, BodyW, BodyH);
             Content.Resize(new Vector2(w, hh), body);

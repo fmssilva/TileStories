@@ -35,11 +35,16 @@ namespace TileStories.Tests
             _screen = BackgroundSafeInput.AddEnabled<Touchscreen>();
         }
 
+        private ZoomSettings _zoomBefore;
+
         [UnityTearDown]
         public IEnumerator Leave()
         {
             foreach (var p in _panels) if (p != null) Object.Destroy(p.gameObject);
             _panels.Clear();
+            // - the wall's zoom settings back (the session outlives the test)
+            if (_zoomBefore != null && Session != null) Session.ApplyZoomSettings(_zoomBefore);
+            _zoomBefore = null;
             // - the world layer stays: the screen's owners registered their rows on it once
             if (Session != null) WallArSessionHost.Of(Session).ShowFlat(false);
             if (Session != null) WorldLayer.Of(Session).Use(null);
@@ -299,7 +304,12 @@ namespace TileStories.Tests
             yield return Frames(3);
             Assert.AreEqual(1, layer.Rows(WorldRow.Top).Count, "the search row registered itself");
             Assert.AreEqual(1, layer.Rows(WorldRow.Bar).Count, "the bar registered itself");
-            Assert.AreEqual(1, layer.Rows(WorldRow.Side).Count, "the zoom buttons registered themselves");
+            // - the zoom column is an obstacle only when the wall picks it (WP-101): none under the default None + pill, one under Column
+            Assert.AreEqual(0, layer.Rows(WorldRow.Side).Count, "no zoom column under None + pill");
+            _zoomBefore = Session.ZoomSettings;
+            Session.ApplyZoomSettings(new ZoomSettings { enabled = true, controls = ZoomControls.Column });
+            yield return Frames(3);
+            Assert.AreEqual(1, layer.Rows(WorldRow.Side).Count, "the zoom column registered itself");
             var band = layer.Band(f);
             Assert.GreaterOrEqual(v.Box.Y, band.Y0 - 0.5, "under the top row");
             Assert.LessOrEqual(v.Box.Y + v.Box.H, band.Y1 + 0.5, "above the bar");

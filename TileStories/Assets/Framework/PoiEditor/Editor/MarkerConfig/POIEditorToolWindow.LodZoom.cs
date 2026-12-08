@@ -379,7 +379,7 @@ namespace TileStories.Editor
                     zoom.transition_duration_s = DrawSliderField("Transition (s)", zoom.transition_duration_s, 0f, 2f, ZoomTransitionHelp, IndentLevel1);
                     zoom.double_tap_window_s = DrawSliderField("Double-Tap Window (s)", zoom.double_tap_window_s, 0.1f, 1f, ZoomDoubleTapWindowHelp, IndentLevel1);
                     zoom.double_tap_move_tolerance_px = DrawSliderField("Tap Tolerance (px)", zoom.double_tap_move_tolerance_px, 5f, 200f, ZoomDoubleTapMoveToleranceHelp, IndentLevel1);
-                    zoom.show_ui_buttons = DrawToggleField("Show On-Screen Buttons", zoom.show_ui_buttons, ZoomUiButtonsHelp, IndentLevel1);
+                    zoom.controls = DrawPopupField("Zoom Controls", ZoomControls.Of(zoom), ZoomControls.Options, ZoomControls.Labels, ZoomControlsHelp, IndentLevel1);
                 }
             }
 

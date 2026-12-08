@@ -7,6 +7,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using TileStories.Data;
 using TileStories.Wall;
+using TileStories.Services;
 
 #if UNITY_EDITOR
 using UnityEditor.SceneManagement;
@@ -308,7 +309,7 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator ZoomButtons_InTheRealWallScene_AreSmallRoundButtons_DockedBottomRight_AndFollowShowOnScreenButtons()
+        public IEnumerator ZoomButtons_InTheRealWallScene_AreSmallRoundButtons_DockedBottomRight_AndFollowZoomControls()
         {
             LogAssert.ignoreFailingMessages = true;
             yield return null; // one layout pass after Start mounted the view
@@ -316,6 +317,11 @@ namespace TileStories.Tests
             var view = Object.FindFirstObjectByType<ZoomControlView>();
             Assert.IsNotNull(view, "the wall scene carries the zoom buttons");
             Assert.IsNotNull(view.Root, "they mounted into their UI document");
+            // - the column is the wall's Column choice (the default is None + pill, WP-101)
+            var zoomBefore = _session.ZoomSettings;
+            _session.ApplyZoomSettings(new ZoomSettings { enabled = true, controls = ZoomControls.Column });
+            yield return null;
+            yield return null;
             var strip = UnityEngine.UIElements.UQueryExtensions.Q(view.Root, "zoom-control-root");
             var panel = view.Root.panel.visualTree.layout;
 
@@ -331,14 +337,17 @@ namespace TileStories.Tests
             Assert.Greater(r.center.x, panel.width * 0.5f, "docked on the right");
             Assert.Greater(r.center.y, panel.height * 0.5f, "docked at the bottom");
 
-            // Show On-Screen Buttons off, live: the strip hides; back on: it shows
-            var zoom = _session.ZoomSettings;
-            _session.ApplyZoomSettings(new ZoomSettings { enabled = zoom.enabled, show_ui_buttons = false });
+            // Zoom Controls None + pill, live: the column hides (and stops being an obstacle); at 1x no pill either; Column again: it shows
+            _session.ApplyZoomSettings(new ZoomSettings { enabled = true, controls = ZoomControls.None });
             yield return null;
-            Assert.IsFalse(view.Root.visible, "hidden while Show On-Screen Buttons is off");
-            _session.ApplyZoomSettings(new ZoomSettings { enabled = true, show_ui_buttons = true });
             yield return null;
-            Assert.IsTrue(view.Root.visible);
+            Assert.IsNull(ScreenFrame.RectOf(strip), "the column hides under None + pill");
+            Assert.IsNull(ScreenFrame.RectOf(view.Pill), "and no pill at 1x");
+            _session.ApplyZoomSettings(new ZoomSettings { enabled = true, controls = ZoomControls.Column });
+            yield return null;
+            yield return null;
+            Assert.IsNotNull(ScreenFrame.RectOf(strip));
+            _session.ApplyZoomSettings(zoomBefore);
         }
 
         [UnityTest]

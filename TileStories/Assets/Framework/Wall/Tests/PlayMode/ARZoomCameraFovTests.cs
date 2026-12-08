@@ -39,7 +39,7 @@ namespace TileStories.Tests
                     tap_step = 1.5f,
                     tap_levels = 2,
                     transition_duration_s = transition,
-                    show_ui_buttons = true
+                    controls = ZoomControls.Column
                 }
             };
         }

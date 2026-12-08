@@ -27,10 +27,11 @@ namespace TileStories.Wall
     //     scale for the content;
     //   - the turn toward the camera, up to the class's cap (WallPanelTurnRule); LiftCm off the wall;
     //   - the visitor's pinch (size), two-finger drag (move) and double tap (back to its place); MovedChanged tells the Mini, which shows
-    //     Back to its place while it is moved (Home);
+    //     Back to its place while it is moved (Home); while moved, a soft expand button on the body's top right sends it home (WP-100,
+    //     every client); while held (two fingers on it) the App tab's CTA gold glow lights the body from behind (WP-102, TsHalo);
     //   - hiding under an open control over its middle (the class's Hide).
     // Unity: a UIDocument in World Space (Fixed size = the design size, pivot centre) on the markers' layer; a touch that starts on its box
-    // is its own (ScreenUIHit.Claim): the camera's pinch and the flat wall's pan leave it alone. No buttons on the panel.
+    // is its own (ScreenUIHit.Claim): the camera's pinch and the flat wall's pan leave it alone. Its only button: the reset while moved.
     [DefaultExecutionOrder(200)]
     public sealed class WallPanelView : MonoBehaviour
     {
@@ -59,7 +60,7 @@ namespace TileStories.Wall
         private bool _pinching;
         private double _span0, _mx0, _my0, _z0, _dx0, _dy0;
         private double _lastTap = -1;
-        private bool _wasMoved;
+        private bool _wasMoved, _twoFingers;
         private ScreenFrame _frame;
 
         // The client's class key (a panel's: "panel") and its cells, asked each frame (null = all empty: the wall's rules, then the code's)
@@ -193,6 +194,74 @@ namespace TileStories.Wall
             root.UnregisterCallback<CustomStyleResolvedEvent>(Tones);
             root.RegisterCallback<CustomStyleResolvedEvent>(Tones);
             content.Mount(this);
+            Chrome(root);
+        }
+
+        // The body's shape for the held glow and the reset's spot: "box" (a panel, HeldRadius corners) or "disc" (a balloon)
+        public string HeldShape { get; set; } = TsHalo.Box;
+        public float HeldRadius { get; set; } = 16f;
+        // Held by the visitor's two fingers now (pinching or moving it)
+        public bool Held { get; private set; }
+        public TsIconButton ResetButton => _reset;
+        public TsHalo HeldGlow => _glow;
+        private TsIconButton _reset;
+        private VisualElement _glowHost;
+        private TsHalo _glow;
+
+        // The panel's own pieces over any content: the glow behind it, the reset over it (WP-100, WP-102)
+        private void Chrome(VisualElement root)
+        {
+            if (_reset == null)
+            {
+                _glowHost = new VisualElement { name = "wall-panel-held", pickingMode = PickingMode.Ignore };
+                _glowHost.AddToClassList(RootClass + "__held");
+                _glowHost.style.position = Position.Absolute;
+                _glow = new TsHalo();
+                _glowHost.Add(_glow);
+                _reset = new TsIconButton("expand", "glass", "s", Home) { name = "wall-panel-reset", tooltip = "Back to its place" };
+                _reset.AddToClassList(RootClass + "__reset");
+                _reset.style.position = Position.Absolute;
+            }
+            root.Insert(0, _glowHost);
+            root.Add(_reset);
+            ShowChrome();
+        }
+
+        // - the reset only while moved, on the body's top right (a panel's corner; a balloon's top rim, right of its middle: the OT7 zd prints); the glow only while held
+        private void ShowChrome()
+        {
+            if (_reset == null || Content == null) return;
+            var body = Content.Body;
+            bool moved = State.Moved;
+            _reset.style.display = moved ? DisplayStyle.Flex : DisplayStyle.None;
+            if (moved)
+            {
+                var at = HeldShape == TsHalo.Disc
+                    ? new Vector2(body.center.x + body.width * 0.33f, body.yMin + body.height * 0.13f)
+                    : new Vector2(body.xMax, body.yMin);
+                float rw = _reset.layout.width, rh = _reset.layout.height;
+                if (float.IsNaN(rw) || rw < 1f) rw = rh = (float)TouchTargetPt;
+                _reset.style.left = at.x - rw / 2f;
+                _reset.style.top = at.y - rh / 2f;
+            }
+            _glowHost.style.display = Held ? DisplayStyle.Flex : DisplayStyle.None;
+            if (Held)
+            {
+                _glowHost.style.left = body.x;
+                _glowHost.style.top = body.y;
+                _glowHost.style.width = body.width;
+                _glowHost.style.height = body.height;
+                _glow.Shape = HeldShape;
+                _glow.Radius = HeldRadius;
+            }
+        }
+
+        // Held now (the gesture's; tests and an Editor demo set it to see the glow)
+        public void SetHeld(bool held)
+        {
+            if (Held == held) return;
+            Held = held;
+            ShowChrome();
         }
 
         private void Tones(CustomStyleResolvedEvent e)
@@ -274,6 +343,7 @@ namespace TileStories.Wall
             var fr = new WallPanelFrame(cam, _session.MarkerSpawnRoot, _anchor.transform.position, _frame);
             if (Placed) Gestures();
             Place(fr);
+            ShowChrome();
             Laid?.Invoke(this);
         }
 
@@ -309,7 +379,10 @@ namespace TileStories.Wall
                 if (t.phase == InputTouchPhase.Ended || t.phase == InputTouchPhase.Canceled) { _fingers.Remove(id); _pinching = false; }
                 else _fingers[id] = at;
             }
-            if (_fingers.Count < 2) return;
+            // - two fingers on it: held (told once per change, so a demo's SetHeld stays until the fingers change)
+            bool two = _fingers.Count >= 2;
+            if (two != _twoFingers) { _twoFingers = two; SetHeld(two); }
+            if (!two) return;
             Vector2 a = default, b = default;
             int n = 0;
             foreach (var p in _fingers.Values) { if (n == 0) a = p; else if (n == 1) b = p; n++; }

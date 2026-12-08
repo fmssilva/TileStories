@@ -12,7 +12,7 @@ namespace TileStories.Services
     public partial class TsHalo : VisualElement
     {
         public const string Block = "ts-halo";
-        public const string Disc = "disc", Pill = "pill";
+        public const string Disc = "disc", Pill = "pill", Box = "box";
         // The bands a soft glow is drawn in (a smooth fall-off at a few fills)
         private const int Bands = 7;
         // Playful's rim: a drop-shadow of 1.5 px blur round the part (the board's drop-shadow(0 0 1.5px rim))
@@ -31,8 +31,10 @@ namespace TileStories.Services
             RegisterCallback<GeometryChangedEvent>(_ => MarkDirtyRepaint());
         }
 
-        // The shape it lights: a disc (an ellipse in its box) or a pill
-        [UxmlAttribute] public string Shape { get => _shape; set { _shape = value == Pill ? Pill : Disc; MarkDirtyRepaint(); } }
+        // The shape it lights: a disc (an ellipse in its box), a pill, or a box with Radius corners (a wall panel held, WP-102)
+        [UxmlAttribute] public string Shape { get => _shape; set { _shape = value == Pill || value == Box ? value : Disc; MarkDirtyRepaint(); } }
+        [UxmlAttribute] public float Radius { get => _radius; set { _radius = Mathf.Max(0f, value); MarkDirtyRepaint(); } }
+        private float _radius = 16f;
 
         // What the last paint used (read by the tests): the gold, the look's glows, whether it drew sparks
         public Color Gold { get; private set; }
@@ -104,6 +106,22 @@ namespace TileStories.Services
         private void Outline(Painter2D p, Rect r, float grow)
         {
             var g = new Rect(r.x - grow, r.y - grow, r.width + 2 * grow, r.height + 2 * grow);
+            if (_shape == Box)
+            {
+                // - the corners grow with the shape (a band of even width round the box)
+                float rad = Mathf.Min(_radius + grow, Mathf.Min(g.width, g.height) * 0.5f);
+                p.MoveTo(new Vector2(g.xMin + rad, g.yMin));
+                p.LineTo(new Vector2(g.xMax - rad, g.yMin));
+                p.Arc(new Vector2(g.xMax - rad, g.yMin + rad), rad, -90f, 0f);
+                p.LineTo(new Vector2(g.xMax, g.yMax - rad));
+                p.Arc(new Vector2(g.xMax - rad, g.yMax - rad), rad, 0f, 90f);
+                p.LineTo(new Vector2(g.xMin + rad, g.yMax));
+                p.Arc(new Vector2(g.xMin + rad, g.yMax - rad), rad, 90f, 180f);
+                p.LineTo(new Vector2(g.xMin, g.yMin + rad));
+                p.Arc(new Vector2(g.xMin + rad, g.yMin + rad), rad, 180f, 270f);
+                p.ClosePath();
+                return;
+            }
             if (_shape == Pill)
             {
                 float rad = Mathf.Min(g.width, g.height) * 0.5f;

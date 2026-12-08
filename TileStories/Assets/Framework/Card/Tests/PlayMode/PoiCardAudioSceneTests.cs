@@ -228,11 +228,16 @@ namespace TileStories.Tests
             Advance(2f);
             Assert.AreEqual("0:10 / 2:44", Mini.TimeText.text, "it follows the clip");
             Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(Mini.OpenButton.worldBound.width, Mini.OpenButton.worldBound.height));
-            // - the AR zoom buttons keep the bottom-right corner: the mini-player must not cover them
+            // - the AR zoom buttons keep the bottom-right corner: the mini-player must not cover them (the wall's Column choice, WP-101)
+            var zoomBefore = Session.ZoomSettings;
+            Session.ApplyZoomSettings(new ZoomSettings { enabled = true, controls = ZoomControls.Column });
+            yield return null;
+            yield return null;
             var zoomRoot = Object.FindFirstObjectByType<ZoomControlView>().Root.Q("zoom-control-root");
             Assert.IsNotNull(zoomRoot, "precondition: the wall has its zoom buttons");
             Assert.IsTrue(zoomRoot.worldBound.width > 0f && zoomRoot.worldBound.height > 0f, "precondition: they are laid out");
             Assert.IsFalse(Mini.Root.worldBound.Overlaps(zoomRoot.worldBound), "the mini-player " + Mini.Root.worldBound + " never covers the zoom buttons " + zoomRoot.worldBound);
+            Session.ApplyZoomSettings(zoomBefore);
             yield return Capture("Lamp_Audio_MiniPlayer");
 
             yield return Tap(Mini.PlayButton);
@@ -270,8 +275,13 @@ namespace TileStories.Tests
             Assert.AreEqual(Mini.PlayButton.worldBound.center.y, Mini.StopButton.worldBound.center.y, 1f, "play and stop sit on one row at panel width " + panelWidth);
             Assert.AreEqual(Mini.PlayButton.worldBound.center.y, Mini.OpenButton.worldBound.center.y, 1f, "the title too: nothing wraps at panel width " + panelWidth);
             Assert.Greater(Mini.OpenButton.worldBound.width, Mini.StopButton.worldBound.width, "the title keeps more room than a button");
+            var zoomBefore = Session.ZoomSettings;
+            Session.ApplyZoomSettings(new ZoomSettings { enabled = true, controls = ZoomControls.Column });
+            yield return null;
+            yield return null;
             var zoomRoot = Object.FindFirstObjectByType<ZoomControlView>().Root.Q("zoom-control-root");
             Assert.IsFalse(Mini.Root.worldBound.Overlaps(zoomRoot.worldBound), "the mini-player (with its stop button) never covers the zoom buttons");
+            Session.ApplyZoomSettings(zoomBefore);
             var searchBar = Object.FindFirstObjectByType<SearchUIHost>().SearchBar.Root;
             Assert.IsTrue(searchBar.worldBound.width > 0f && searchBar.worldBound.height > 0f, "precondition: the search bar is laid out");
             Assert.IsFalse(Mini.Root.worldBound.Overlaps(searchBar.worldBound), "the mini-player " + Mini.Root.worldBound + " never covers the search bar " + searchBar.worldBound);

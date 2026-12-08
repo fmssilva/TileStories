@@ -4661,10 +4661,10 @@
          "kind": "ref",
          "status": "decided",
          "part": "ap:main",
-         "help": "Reference: whether the zoom buttons show is the wall's (2.5 › Zoom).",
+         "help": "Reference: the zoom controls on screen are the wall's (2.5 › Zoom › Zoom Controls: None + pill, One corner button, Column).",
          "to": "global.orientation-lod-zoom-displacement",
-         "shows": "zoom_settings.show_ui_buttons",
-         "note": "The Lab keeps it in D.app.main; Unity stores it per wall (zoom_settings.show_ui_buttons)."
+         "shows": "zoom_settings.controls",
+         "note": "The Lab keeps it in D.app.main; Unity stores it per wall (zoom_settings.controls, WP-101)."
         },
         {
          "id": "app.screens.main-ar-screen.top-buttons",

@@ -39,7 +39,7 @@ namespace TileStories.Tests
                 max_factor = 4f,
                 tap_step = 1.5f,
                 tap_levels = 2,
-                show_ui_buttons = true,
+                controls = ZoomControls.Column,
                 transition_duration_s = 0.1f
             };
             SetField(ws, "_config", cfg);        // ws.ZoomSettings now reads our settings

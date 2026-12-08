@@ -5,6 +5,8 @@
 .ts-full-balloon {
     --ts-full-balloon-line: var(--ts-mat-balloon);
     --ts-full-balloon-halo: var(--ts-outline);
+    /* the Balloon material's main-balloon lip (OT-108 option A): the wall's gold (the CTA light's) under the body, as the button balloons' lips */
+    --ts-full-balloon-main-lip: var(--ts-wall-mark);
 }
 /* the view and its line cover the box they are put in (the balloon placed inside by its centre) */
 .ts-full-balloon, .ts-full-balloon__line { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
@@ -15,7 +17,8 @@
     --hand-lip-x: "--ts-outline-width";
     --hand-lip-col: var(--ts-shadow-hard);
 }
-.ts-full-balloon__body > .ts-frame { --hand-face: var(--ts-mat-balloon); --hand-volume: "on"; }
+/* the main balloon (OT-108 A): volume (warm gradient, shine top left, rim shade) and a gold lip under it */
+.ts-full-balloon__body > .ts-frame { --hand-face: var(--ts-mat-balloon); --hand-volume: "on"; --hand-lip: "--ts-space-1"; --hand-lip-col: var(--ts-full-balloon-main-lip); }
 .ts-full-balloon__balloon > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-mat-balloon); }
 .ts-full-balloon__balloon > .ts-ibtn__disc {
     width: var(--ts-fullballoon-w);

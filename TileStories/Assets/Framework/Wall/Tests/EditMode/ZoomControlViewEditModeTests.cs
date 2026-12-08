@@ -27,15 +27,38 @@ namespace TileStories.Tests
         private const string UxmlPath = FrameworkPaths.ZoomControlUxml;
         private const string UssPath = FrameworkPaths.ZoomControlUss;
 
-        // --- 1d gating (pure) ---
+        // --- WP-101 the choice decides the pieces (pure) ---
         [Test]
-        public void ShouldShowButtons_gates_on_zoom_show_ui_buttons()
+        public void ZoomControls_None_shows_only_the_pill_and_only_while_zoomed()
         {
-            Assert.IsFalse(ZoomControlView.ShouldShowButtons(null));
-            Assert.IsFalse(ZoomControlView.ShouldShowButtons(new ZoomSettings { show_ui_buttons = false }));
-            Assert.IsTrue(ZoomControlView.ShouldShowButtons(new ZoomSettings { show_ui_buttons = true }));
-            Assert.IsFalse(ZoomControlView.ShouldShowButtons(new ZoomSettings { enabled = false, show_ui_buttons = true }),
-                "no zoom buttons while Enable Zoom is off");
+            var none = new ZoomSettings();
+            Assert.AreEqual(ZoomControls.None, none.controls, "the framework default is None + pill");
+            Assert.IsFalse(ZoomControls.ShowsPill(none, 1f), "nothing at 1x");
+            Assert.IsTrue(ZoomControls.ShowsPill(none, 2f), "the pill while zoomed");
+            Assert.IsFalse(ZoomControls.ShowsColumn(none) || ZoomControls.ShowsCorner(none), "no buttons under None");
+            Assert.IsFalse(ZoomControls.ShowsPill(new ZoomSettings { enabled = false }, 2f), "nothing while Enable Zoom is off");
+            Assert.IsFalse(ZoomControls.ShowsPill(null, 2f));
+            Assert.AreEqual(ZoomControls.None, ZoomControls.Of(new ZoomSettings { controls = "bogus" }), "an unknown value reads as the default");
+        }
+
+        [Test]
+        public void ZoomControls_Corner_and_Column_show_their_piece_and_never_the_pill()
+        {
+            var corner = new ZoomSettings { controls = ZoomControls.Corner };
+            Assert.IsTrue(ZoomControls.ShowsCorner(corner));
+            Assert.IsFalse(ZoomControls.ShowsColumn(corner) || ZoomControls.ShowsPill(corner, 2f));
+            var column = new ZoomSettings { controls = ZoomControls.Column };
+            Assert.IsTrue(ZoomControls.ShowsColumn(column));
+            Assert.IsFalse(ZoomControls.ShowsCorner(column) || ZoomControls.ShowsPill(column, 2f));
+            Assert.IsFalse(ZoomControls.ShowsColumn(new ZoomSettings { enabled = false, controls = ZoomControls.Column }), "Enable Zoom off hides it");
+        }
+
+        [Test]
+        public void ZoomControls_PillWords_read_the_zoom_to_one_decimal()
+        {
+            Assert.AreEqual("2×", ZoomControls.PillWords(2f));
+            Assert.AreEqual("1.5×", ZoomControls.PillWords(1.5f));
+            Assert.AreEqual("2.3×", ZoomControls.PillWords(2.26f));
         }
 
         // --- 1d UXML declares the three buttons by the exact names BindButtons queries ---
@@ -49,6 +72,8 @@ namespace TileStories.Tests
             Assert.IsNotNull(root.Q<Button>("zoom-in-button"));
             Assert.IsNotNull(root.Q<Button>("zoom-out-button"));
             Assert.IsNotNull(root.Q<Button>("zoom-reset-button"));
+            Assert.IsNotNull(root.Q<TsChip>("zoom-pill"), "the None choice's pill: an App tab chip");
+            Assert.IsNotNull(root.Q<TsIconButton>("zoom-corner-button"), "the One corner button choice's button");
         }
 
         // --- 1d WCAG 2.5.5 tap-target floor: the kit's medium icon button (its token keeps it >= 44px), no literals here ---

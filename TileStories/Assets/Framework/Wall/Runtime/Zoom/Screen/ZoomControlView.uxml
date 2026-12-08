@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <UXML xmlns:ui="UnityEngine.UIElements" xmlns:ts="TileStories.Services">
+  <ui:Style src="ZoomControlView.uss" />
   <ui:VisualElement name="zoom-control-root" class="ts-zoom-control">
-    <ui:Style src="ZoomControlView.uss" />
     <ui:VisualElement name="zoom-button-strip" class="ts-zoom-control__strip">
       <ts:TsIconButton name="zoom-in-button" icon="add" kind="glass" over-media="true" class="ts-zoom-control__button" tooltip="Zoom in" />
       <ts:TsIconButton name="zoom-reset-button" icon="expand" kind="glass" over-media="true" class="ts-zoom-control__button" tooltip="Fit to 1x" />
       <ts:TsIconButton name="zoom-out-button" icon="minus" kind="glass" over-media="true" class="ts-zoom-control__button" tooltip="Zoom out" />
     </ui:VisualElement>
+  </ui:VisualElement>
+  <ui:VisualElement name="zoom-dock" class="ts-zoom-control__dock" picking-mode="Ignore">
+    <ts:TsChip name="zoom-pill" kind="suggestion" over-media="true" icon="expand" words="2x" class="ts-zoom-control__pill" tooltip="Back to 1x" />
+    <ts:TsIconButton name="zoom-corner-button" icon="expand" kind="glass" over-media="true" class="ts-zoom-control__corner" tooltip="Zoom" />
   </ui:VisualElement>
 </UXML>

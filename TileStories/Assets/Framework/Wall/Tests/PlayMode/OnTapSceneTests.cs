@@ -38,7 +38,7 @@ namespace TileStories.Tests
         private static IEnumerator Print(string name)
         {
             yield return new WaitForEndOfFrame();
-            var tex = ScreenCapture.CaptureScreenshotAsTexture();
+            var tex = ScreenCapture.CaptureScreenshotAsTexture(2);
             try { File.WriteAllBytes(TestEvidence.PathFor("Wall", "OnTap_" + name + ".png"), tex.EncodeToPNG()); }
             finally { Object.Destroy(tex); }
         }
@@ -96,14 +96,63 @@ namespace TileStories.Tests
                 Debug.Log("[OnTap] " + anchor.PoiId + " " + style + " " + mode + ": " + _panel.Guide?.Stage + " box " + _panel.Box + " panelPt " + _panel.PanelPt.ToString("F0") + " scale " + _panel.Scale.ToString("F2") + " fitK " + _panel.FitK.ToString("F2") + " buttons " + view.Buttons.Count + " | view " + view.layout + " root " + _panel.Document.rootVisualElement.layout + " ws " + _panel.Document.worldSpaceSize
                     + " main " + (view.Main != null ? view.Main.Balloon.layout + " in " + view.Main.layout : "-") + " ramp " + view.RampAlpha.ToString("F2") + " met " + view.RampMet);
                 yield return Print("open_" + style + "_" + mode);
+                // - the zoom at 2x on the wall's default Zoom controls (None + pill): the pill alone, no column (WP-101)
+                var zoomView = Object.FindFirstObjectByType<ZoomControlView>();
+                var pillAt = ScreenFrame.RectOf(zoomView.Pill);
+                var panelBox = zoomView.Root.panel.visualTree.layout;
+                Assert.IsNotNull(pillAt, "the 2x pill shows while zoomed");
+                Assert.IsTrue(panelBox.Contains(zoomView.Pill.worldBound.center) && zoomView.Pill.worldBound.center.x > panelBox.width / 2 && zoomView.Pill.worldBound.center.y > panelBox.height / 2,
+                    "on the screen, bottom right: " + zoomView.Pill.worldBound);
+                Assert.IsNull(ScreenFrame.RectOf(zoomView.Root.Q("zoom-button-strip")), "no column under None + pill");
+                // - held (two fingers, WP-102): the CTA gold glow behind the body; moved: the reset on its top right (WP-100); home: both gone
+                _panel.State.Zoom = 1.12;
+                _panel.SetHeld(true);
+                yield return Frames(4);
+                Assert.AreEqual(DisplayStyle.Flex, _panel.HeldGlow.parent.resolvedStyle.display, "the glow while held");
+                yield return Print("held_" + style + "_" + mode);
+                _panel.SetHeld(false);
+                yield return Frames(3);
+                Assert.AreEqual(DisplayStyle.None, _panel.HeldGlow.parent.resolvedStyle.display, "no glow once let go");
+                Assert.AreEqual(DisplayStyle.Flex, _panel.ResetButton.resolvedStyle.display, "the reset while moved");
+                yield return Print("moved_" + style + "_" + mode);
+                yield return FingerOn(_panel.Document, _panel.ResetButton);
+                yield return Frames(3);
+                Assert.IsFalse(_panel.State.Moved, "the reset sends it home");
+                Assert.AreEqual(DisplayStyle.None, _panel.ResetButton.resolvedStyle.display, "no reset at home");
                 view.OpenMedia(true);
                 yield return Frames(6);
                 Debug.Log("[OnTap] media " + style + " " + mode + ": box " + _panel.Box + " panelPt " + _panel.PanelPt.ToString("F0") + " scale " + _panel.Scale.ToString("F2") + " fitK " + _panel.FitK.ToString("F2") + " tier " + _panel.Tier + " ws " + _panel.Document.worldSpaceSize);
                 yield return Print("media_" + style + "_" + mode);
+                var kinds = view.Kinds;
+                Rect chev = In(kinds.Chevron, kinds), first = In(kinds.Kinds[0], kinds);
+                if (style == "premium")
+                {
+                    // - OT-104: the chevron on the line's own end, the line stopping short of it; OT-105: the kinds at the normal gap
+                    Rect line = In(kinds.Rule, kinds), disc = In(kinds.Chevron.Q(className: TsIconButton.Block + "__disc"), kinds);
+                    Assert.AreEqual(line.center.y, chev.center.y, chev.height * 0.5f, "the chevron sits on the line " + line + " / " + chev);
+                    Assert.GreaterOrEqual(disc.xMin - 2f, line.xMax, "the line stops short of the chevron's disc");
+                    for (int k = 1; k < kinds.Kinds.Count; k++)
+                        Assert.AreEqual(In(kinds.Kinds[1], kinds).xMin - In(kinds.Kinds[0], kinds).xMax, In(kinds.Kinds[k], kinds).xMin - In(kinds.Kinds[k - 1], kinds).xMax, 0.5f,
+                            "one normal gap between kinds, none widened to cut a kind in half (" + k + ")");
+                }
+                else
+                {
+                    // - OT-104: on the top roller's right end, over the kinds; OT-107: no line of the main balloon's own (only the main line)
+                    Assert.Less(chev.center.y, first.yMin, "the chevron on the top roller, over the kinds");
+                    Assert.Greater(chev.center.x, kinds.layout.width / 2f, "at its right end");
+                    Assert.AreEqual(0, view.Main.LinePoints.Count, "no knot -> main balloon segment");
+                }
                 Object.Destroy(_panel.gameObject);
                 _panel = null;
                 yield return Frames(2);
             }
+        }
+
+        // An element's box in another's own space (design px; a world-space document's worldBound is in its world units)
+        private static Rect In(VisualElement e, VisualElement root)
+        {
+            Vector2 a = e.ChangeCoordinatesTo(root, Vector2.zero), b = e.ChangeCoordinatesTo(root, e.layout.size);
+            return Rect.MinMaxRect(Mathf.Min(a.x, b.x), Mathf.Min(a.y, b.y), Mathf.Max(a.x, b.x), Mathf.Max(a.y, b.y));
         }
 
         // A button's size on the screen (px): its box's corners in the document's own space through its transform

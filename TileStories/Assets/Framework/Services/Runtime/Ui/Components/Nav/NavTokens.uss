@@ -18,4 +18,7 @@
     --ts-navbar-stroke: 1.4px;
     --ts-navbar-stroke-bold: 2.6px;
     --ts-navbar-disc-stroke: 2px;
+    /* the Sub-row's row (OT-104): where its long line stops (the chevron disc, 28 in its 44 touch box, + a 6 gap) and the chevron's lift onto the line */
+    --ts-subrow-line-stop: 46px;
+    --ts-subrow-close-lift: -12px;
 }

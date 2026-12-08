@@ -10,9 +10,9 @@ namespace TileStories.Services
     // The App tab's Sub-row (1.2.4; OT-44..51, OT-57, OT-64, OT-66, OT-71, OT-76, OT-77): its own row of pills, or Alone (OT-49): only the
     // second row, for a client that draws its own buttons (On tap) and puts Tab under its open one. Kinds (AddKind) are the compact size:
     // icon over word, one line (OT-57/64). Layout: Row (the raised glass level, rounded corners, its long line on top; OT-71/77) or
-    // Scroll (OT-76: a vertical parchment roll between two wooden rollers, the kinds down it). A soft chevron closes it (OT-66: the row's
-    // top right; the scroll's top roller's right end). A row too long for its line slides; a mist at its far edge says more kinds wait
-// there (OT-47: --over, gone at the end: --end; the Lab's nav.js).
+    // Scroll (OT-76: a vertical parchment roll between two wooden rollers, the kinds down it). A soft chevron closes it on the Sub-row's own line (OT-104:
+    // Row: the end of its long line, which stops short of it; Scroll: the top roller's right end). A row too long for its line slides; a mist at its far edge says more kinds wait
+    // there (OT-47, OT-105: kinds left-aligned at the normal gap, a soft mist; --over, gone at the end: --end; the Lab's nav.js).
     [UxmlElement]
     public partial class SubRowView : VisualElement
     {
@@ -37,6 +37,8 @@ namespace TileStories.Services
         private readonly FadePainter _mistFade = new(new FadeOptions(new List<FadeStop>(), true));
         // The mist's width (pt: --ts-space-6, the Lab's)
         public const float MistW = 32f;
+        // The mist's most opaque, at the row's very edge (OT-105: soft, never a solid band)
+        public const float MistPeak = 0.8f;
 
         // The mist at the row's far edge while kinds wait past it (OT-47)
         public VisualElement Mist { get; }
@@ -173,7 +175,10 @@ namespace TileStories.Services
             if (ground.a < 0.5f && ThemeController.TryResolverFor(this, out var theme)) theme.TryColour("--ts-surface", out ground);
             var clear = ground;
             clear.a = 0f;
-            _mistFade.Options = new FadeOptions(new List<FadeStop> { new(0f, clear), new(MistW * 0.85f, ground), new(MistW, ground) }, true);
+            // - a soft mist (OT-105): it never turns solid, so the kind leaving under it still shows, in the dark too
+            var soft = ground;
+            soft.a = Mathf.Min(ground.a, MistPeak);
+            _mistFade.Options = new FadeOptions(new List<FadeStop> { new(0f, clear), new(MistW, soft) }, true);
         }
 
         private void ShowLines() => TsParts.Option(this, Block, LinesOption, LinesValues, ShownLines);
