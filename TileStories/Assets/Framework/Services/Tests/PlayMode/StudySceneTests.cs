@@ -166,12 +166,13 @@ namespace TileStories.Tests
             Study.Answer(true);
             string id = Study.SessionId;
 
-            // - a real tap on a marker in the middle of the screen: the place is tapped, its card opens
-            var target = Session.SpawnedMarkers.Where(m => m != null && m.IsVisible).Select(m => (m, p: ScreenPointOf(m)))
+            // - a real tap on a marker in the middle of the screen: the place is tapped (its On tap opens), About opens its card
+            var target = Session.SpawnedMarkers.Where(m => m != null && m.IsVisible && HasCard(m)).Select(m => (m, p: ScreenPointOf(m)))
                 .FirstOrDefault(x => x.p.HasValue && x.p.Value.y > Screen.height * 0.3f && x.p.Value.y < Screen.height * 0.7f);
-            Assert.IsNotNull(target.m, "precondition: a marker is on screen");
+            Assert.IsNotNull(target.m, "precondition: a place with a card is on screen");
             string place = target.m.PoiId;
             TapScreen(target.p.Value);
+            yield return AboutThroughOnTap(target.m);
             for (int i = 0; i < 120 && Card.ShownPoiId != place; i++) yield return null;
             Assert.AreEqual(place, Card.ShownPoiId, "the card of the tapped place opened");
             yield return Wait(0.2f);

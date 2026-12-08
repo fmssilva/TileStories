@@ -511,12 +511,14 @@ namespace TileStories.Tests
         [Category("CardSmoke")]
         [Category("Core")]
         [UnityTest]
+        // - the real way in (OT-21): the marker's tap opens its On tap, a finger on About opens the card
         public IEnumerator ARealMarkerTap_OpensTheCard_ForThatPoi()
         {
-            var target = Session.SpawnedMarkers.Where(m => m != null && m.IsVisible).Select(m => (m, p: ScreenPointOf(m)))
+            var target = Session.SpawnedMarkers.Where(m => m != null && m.IsVisible && HasCard(m)).Select(m => (m, p: ScreenPointOf(m)))
                 .FirstOrDefault(x => x.p.HasValue && x.p.Value.y > Screen.height * 0.4f && x.p.Value.y < Screen.height * 0.72f);
-            Assert.IsNotNull(target.m, "precondition: a marker on screen");
+            Assert.IsNotNull(target.m, "precondition: a place with a card on screen");
             TapScreen(target.p.Value);
+            yield return AboutThroughOnTap(target.m);
             yield return CardTestInput.UntilSettled(Sheet);
             Assert.IsTrue(Sheet.IsOpen);
             Assert.AreEqual(target.m.PoiId, Card.ShownPoiId);

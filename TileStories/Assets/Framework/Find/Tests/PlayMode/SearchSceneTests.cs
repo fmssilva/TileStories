@@ -195,18 +195,21 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator ARealMarkerTap_Selects_DimsTheOthers_OpensTheCard_AndASecondTapClears()
         {
-            var target = Session.SpawnedMarkers.Where(m => m != null && m.IsVisible)
+            var target = Session.SpawnedMarkers.Where(m => m != null && m.IsVisible && HasCard(m))
                 .Select(m => (m, p: ScreenPointOf(m)))
                 .FirstOrDefault(x => x.p.HasValue && x.p.Value.y < Screen.height * 0.72f && x.p.Value.y > Screen.height * 0.4f);
-            Assert.IsNotNull(target.m, "precondition: a marker is on screen, clear of the search bar and of where the card opens");
+            Assert.IsNotNull(target.m, "precondition: a place with a card is on screen, clear of the search bar and of where the card opens");
 
+            // - the marker's tap opens its On tap (OT-21), About selects the place
             var hit = TapScreen(target.p.Value);
             // - what the tap reached, said in the failure message (this test once failed twice, then never again)
             string reached = $"aimed at '{target.m.PoiId}', hit '{(hit != null ? hit.transform.parent.name + "/" + hit.name : "nothing")}', " +
-                $"selected right after the tap: '{SelectionEventBus.CurrentPoiId}'";
-            yield return Wait(0.6f);
+                $"On tap open on: '{OnTap.OpenPoiId}'";
             Assert.IsNotNull(hit, "the tap hit something");
-            Assert.IsNotNull(SelectionEventBus.CurrentPoiId, "the tap selected a POI -- " + reached);
+            Assert.AreEqual(target.m.PoiId, OnTap.OpenPoiId, "the tap opened the place's On tap -- " + reached);
+            yield return AboutThroughOnTap(target.m);
+            yield return Wait(0.6f);
+            Assert.IsNotNull(SelectionEventBus.CurrentPoiId, "About selected the place");
             string selected = SelectionEventBus.CurrentPoiId;
             Assert.AreEqual(1f, Marker(selected).SelectionAlpha, 1e-3, "the selected marker stays full");
             Assert.AreEqual(Session.SpawnedMarkers.Count - 1, MarkersAt(0.3f).Count, "Highlight Selection: every other marker at Dim Others To");
@@ -214,9 +217,11 @@ namespace TileStories.Tests
             Assert.AreEqual(selected, Card.ShownPoiId, "for the tapped marker's POI");
             yield return Capture("Selected_Card");
 
+            // - its marker tapped again: the card gives way to its On tap (one look open at a time)
             TapScreen(ScreenPointOf(Marker(selected)).Value);
             yield return Wait(0.6f);
             Assert.IsNull(SelectionEventBus.CurrentPoiId, "tapping it again clears the selection");
+            Assert.AreEqual(selected, OnTap.OpenPoiId, "and opens its On tap");
             Assert.AreEqual(Session.SpawnedMarkers.Count, MarkersAt(1f).Count, "every marker back to full");
             Assert.IsFalse(Card.Sheet.IsOpen, "the card closes");
         }

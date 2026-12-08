@@ -3,19 +3,16 @@ using System.IO;
 using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
 using TileStories.Guide;
 using TileStories.Services;
 using TileStories.Wall;
-using TouchPhase = UnityEngine.InputSystem.TouchPhase;
 
 namespace TileStories.Tests
 {
-    // On tap's flows on the REAL LivingRoom scene (flat wall, phone portrait): the marker by a real finger (the Input System's touchscreen,
-    // the marker's uGUI click), the panel's buttons by a tap its own panel dispatches where the screen's ray reaches it (PanelTap): the
+    // On tap's flows on the REAL LivingRoom scene (flat wall, phone portrait): the marker and the panel's buttons by a real finger (the Input
+    // System's touchscreen through the EventSystem: the marker's uGUI click, the world-space document's raycaster for the buttons): the
     // marker opens On tap (not the card) and closes it again; About opens the card; Guide starts the place's tour; Media opens its kinds
     // in place, the chevron closes them, a kind opens the card at its block; Save saves and unsaves, On tap open; off the screen the edge
     // guide takes the panel. Prints: TestEvidence/Wall/OnTapFlow_<step>_<style>.png.
@@ -23,33 +20,19 @@ namespace TileStories.Tests
     public class OnTapFlowTests : SearchSceneFixture
     {
         private const string Place = "painting";
-        private Touchscreen _screen;
-        private BackgroundSafeInput _input;
-        private int _touch = 1;
         private readonly System.Collections.Generic.List<GameObject> _hidden = new();
-
-        [SetUp]
-        public void AddFinger()
-        {
-            _input = new BackgroundSafeInput();
-            _screen = BackgroundSafeInput.AddEnabled<Touchscreen>();
-        }
 
         [UnityTearDown]
         public IEnumerator Leave()
         {
             if (Session != null)
             {
-                var host = Session.GetComponent<OnTapHost>();
-                if (host != null) host.Close(false);
                 GuideTourHost.Of(Session)?.Runner?.Stop();
                 WallArSessionHost.Of(Session).ShowFlat(false);
             }
             SelectionEventBus.Clear();
             foreach (var g in _hidden) if (g != null) g.SetActive(true);
             _hidden.Clear();
-            if (_screen != null && _screen.added) InputSystem.RemoveDevice(_screen);
-            _input?.Dispose();
             ThemeController.SetTheme("premium");
             ThemeController.SetMode("light");
             yield return null;
@@ -102,59 +85,18 @@ namespace TileStories.Tests
         private MarkerView Marker() => Session.SpawnedMarkers.First(m => m != null && m.PoiId == Place);
         private OnTapHost Host => OnTapHost.Of(Session);
 
-        // A real finger: down and up at `px` (screen pixels, origin bottom left); then a pause past the double-tap window
-        private IEnumerator Touch(Vector2 px)
-        {
-            int id = _touch++;
-            InputSystem.QueueStateEvent(_screen, new TouchState { touchId = id, phase = TouchPhase.Began, position = px, pressure = 1f });
-            yield return Frames(2);
-            InputSystem.QueueStateEvent(_screen, new TouchState { touchId = id, phase = TouchPhase.Ended, position = px, pressure = 1f });
-            yield return Frames(3);
-            yield return new WaitForSecondsRealtime(0.45f);
-        }
-
         private IEnumerator TapMarker()
         {
             Vector2 px = Camera.main.WorldToScreenPoint(Marker().transform.position);
-            yield return Touch(px);
+            yield return Finger(px);
             yield return Frames(6);
-        }
-
-        // Where `el` of the open panel is on the screen (pixels, origin bottom left): its place in the document's root, across the box its
-        // renderer draws (the panel faces the camera, turned at most a few degrees)
-        private Vector2 ScreenOf(VisualElement el)
-        {
-            var rb = Host.Panel.Document.rootVisualElement.worldBound;
-            var c = el.worldBound.center;
-            var b = Host.Panel.GetComponentInChildren<Renderer>().bounds;
-            var cam = Camera.main;
-            Vector2 lo = cam.WorldToScreenPoint(b.min), hi = cam.WorldToScreenPoint(b.max);
-            float fx = (c.x - rb.xMin) / rb.width, fy = (c.y - rb.yMin) / rb.height;
-            return new Vector2(Mathf.Lerp(Mathf.Min(lo.x, hi.x), Mathf.Max(lo.x, hi.x), fx), Mathf.Lerp(Mathf.Max(lo.y, hi.y), Mathf.Min(lo.y, hi.y), fy));
         }
 
         private IEnumerator Press(string action)
         {
             var b = Host.View.Button(action);
             Assert.IsNotNull(b, "the row holds " + action);
-            yield return PanelTap(b);
-        }
-
-        // A press on a button of the open panel: the panel picks it at its own place (nothing covers it), then it is submitted (its click,
-        // as a finger's would end). A finger on the screen reaches the world-space panel's raycast (OnTapHost.Reach) but its click does not
-        // arrive in the Editor (neither IMGUI nor Input System pointer events): the open device-input item of the U-OT5 report
-        private IEnumerator PanelTap(VisualElement el)
-        {
-            Assert.IsNotNull(el?.panel, "a live element of the panel");
-            var picked = el.panel.Pick(el.worldBound.center);
-            while (picked != null && picked != el) picked = picked.parent;
-            Assert.AreEqual(el, picked, "the panel picks " + el.name + " (nothing over it)");
-            using (var e = NavigationSubmitEvent.GetPooled())
-            {
-                e.target = el;
-                el.SendEvent(e);
-            }
-            yield return Frames(4);
+            yield return FingerOn(Host.Panel.Document, b);
         }
 
         private IEnumerator Open(string style)
@@ -166,7 +108,7 @@ namespace TileStories.Tests
             // - the presses' precondition: the row's buttons on the screen, clear of its edges
             foreach (var b in Host.View.Buttons)
             {
-                var px = ScreenOf(b);
+                var px = ScreenOf(Host.Panel.Document, b);
                 Assert.IsTrue(px.x > 10 && px.x < Screen.width - 10 && px.y > 10 && px.y < Screen.height - 10, "precondition: " + b.name + " on the screen at " + px);
             }
         }
@@ -235,14 +177,14 @@ namespace TileStories.Tests
                 Assert.AreEqual(1f, k.Mist.resolvedStyle.opacity, 0.01f);
             }
             yield return Print("media_" + style);
-            yield return PanelTap(Host.View.Kinds.Chevron);
+            yield return FingerOn(Host.Panel.Document, Host.View.Kinds.Chevron);
             Assert.IsFalse(Host.View.MediaOpen, "the chevron closed them (OT-66)");
             Assert.IsFalse(Host.View.Button("media").Open);
             yield return Press("media");
             yield return Frames(6);
             var gallery = Host.View.Kinds.Kinds.FirstOrDefault(k => k.name.Contains("gallery") || k.Label == AppWords.Get("tap_gallery"));
             Assert.IsNotNull(gallery, "the Gallery kind");
-            yield return PanelTap(gallery);
+            yield return FingerOn(Host.Panel.Document, gallery);
             yield return Frames(10);
             Assert.AreEqual(Place, Card.ShownPoiId, "Gallery opened the place's card (at its gallery block)");
             Assert.IsNull(Host.OpenPoiId, "On tap closed for it");

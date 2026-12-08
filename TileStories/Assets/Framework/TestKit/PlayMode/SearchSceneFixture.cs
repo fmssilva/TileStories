@@ -6,6 +6,8 @@ using NUnit.Framework;
 using NUnit.Framework.Interfaces;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
@@ -159,6 +161,7 @@ namespace TileStories.Tests
         {
             LogAssert.ignoreFailingMessages = true;
             Application.logMessageReceived -= CollectUnexpectedErrors;
+            RemoveTheFinger();
             if (_barButtons != null) AppLaunchHost.Settings.main.buttons = _barButtons;
             _barButtons = null;
             List<string> leaks = null;
@@ -308,7 +311,9 @@ namespace TileStories.Tests
             var sheet = Card.Sheet;
             // - the open card's header runs on its own clock again (its view is pooled: reachable only while bound)
             if (sheet.Stack.HeaderView != null) sheet.Stack.HeaderView.Clock = () => Time.unscaledTime;
-            // - the selection through the bus: the card closes as a visitor's close would
+            // - On tap closed; the selection through the bus: the card closes as a visitor's close would
+            var onTap = Session.GetComponent<OnTapHost>();
+            if (onTap != null) onTap.Close(false);
             SelectionEventBus.Clear();
             // - the visitor's search: no query, no filter (either keeps a result set on the markers)
             Host.SetQuery("");
@@ -468,6 +473,74 @@ namespace TileStories.Tests
             data.pointerPress = hits[0].gameObject;
             ExecuteEvents.ExecuteHierarchy(hits[0].gameObject, data, ExecuteEvents.pointerClickHandler);
             return hits[0].gameObject;
+        }
+
+        // A real finger: the Input System's touchscreen (background-safe), added on first use and removed by the reset
+        private BackgroundSafeInput _fingerInput;
+        private Touchscreen _finger;
+        private int _touchId = 1;
+
+        // A real touch down and up at `px` (screen pixels, origin bottom left), through the EventSystem's input module as a finger's;
+        // then a pause past the double-tap window
+        protected IEnumerator Finger(Vector2 px)
+        {
+            if (_finger == null || !_finger.added)
+            {
+                _fingerInput ??= new BackgroundSafeInput();
+                _finger = BackgroundSafeInput.AddEnabled<Touchscreen>();
+            }
+            int id = _touchId++;
+            InputSystem.QueueStateEvent(_finger, new TouchState { touchId = id, phase = UnityEngine.InputSystem.TouchPhase.Began, position = px, pressure = 1f });
+            for (int i = 0; i < 2; i++) yield return null;
+            InputSystem.QueueStateEvent(_finger, new TouchState { touchId = id, phase = UnityEngine.InputSystem.TouchPhase.Ended, position = px, pressure = 1f });
+            for (int i = 0; i < 3; i++) yield return null;
+            yield return new WaitForSecondsRealtime(0.45f);
+        }
+
+        private void RemoveTheFinger()
+        {
+            if (_finger != null && _finger.added) InputSystem.RemoveDevice(_finger);
+            _finger = null;
+            _fingerInput?.Dispose();
+            _fingerInput = null;
+        }
+
+        // Where a finger presses `el` of a world-space document: its centre in the document's own space (a world-space panel's
+        // coordinates are the document's local ones, centred on its pivot) through the document's transform to the screen
+        protected Vector2 ScreenOf(UIDocument doc, VisualElement el)
+        {
+            var c = el.worldBound.center;
+            return Cam.WorldToScreenPoint(doc.transform.TransformPoint(new Vector3(c.x, c.y, 0f)));
+        }
+
+        // A finger on `el` of the world-space document `doc`, checked first: the EventSystem reaches `el` there (nothing covers it)
+        protected IEnumerator FingerOn(UIDocument doc, VisualElement el)
+        {
+            Assert.IsNotNull(el?.panel, "a live element of the panel");
+            var px = ScreenOf(doc, el);
+            var hits = new List<RaycastResult>();
+            EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current) { position = px }, hits);
+            var reached = hits.Count > 0 ? hits[0].element : null;
+            var under = reached;
+            while (under != null && under != el) under = under.parent;
+            Assert.AreEqual(el, under, "a finger at " + px + " reaches " + el.name + " (it reached " + (reached?.name ?? (hits.Count > 0 ? hits[0].gameObject.name : "nothing")) + ")");
+            yield return Finger(px);
+        }
+
+        // The wall's On tap (OT-21: a tap on a place's marker opens it; About opens the card)
+        protected OnTapHost OnTap => OnTapHost.Of(Session);
+
+        // Whether the place of `m` has a card (On tap then offers About)
+        protected bool HasCard(MarkerView m) =>
+            Session.Config.pois.Any(p => p != null && p.id == m.PoiId && p.card?.blocks != null && p.card.blocks.Count > 0);
+
+        // The real way to a place's card: its marker tapped opens On tap; a finger on About opens the card
+        protected IEnumerator AboutThroughOnTap(MarkerView m)
+        {
+            Assert.AreEqual(m.PoiId, OnTap.OpenPoiId, "the marker's tap opened its On tap (OT-21)");
+            // - its entrance played (OT-39)
+            yield return new WaitForSecondsRealtime(0.8f);
+            yield return FingerOn(OnTap.Panel.Document, OnTap.View.Button(CardActions.Card));
         }
 
         // The screen point of a marker's symbol, or null when it is off screen or behind the camera

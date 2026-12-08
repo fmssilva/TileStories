@@ -149,24 +149,12 @@ namespace TileStories.Wall
             var panel = WallPanelView.Make(_session, poiId, WorldClasses.Panel, () => Settings.world, view.Content);
             if (panel == null) return false;
             view.Attach(panel);
-            Reach(Camera.main);
             (View, Panel, OpenPoiId, Row) = (view, panel, poiId, row);
             view.Pressed += a => Press(place, a);
             var save = registry.Find("save");
             if (save != null && view.Button("save") != null) view.SetSaved(ActionRegistry.LabelNow(save, place.Context()) != "");
             Enter(view);
             return true;
-        }
-
-        // A world-space document takes touches through the EventSystem only with a WorldDocumentRaycaster on the camera that sees it:
-        // On tap's buttons are the first pressable things on a wall panel (the markers stay uGUI's, under the panel's buttons only)
-        private static void Reach(Camera cam)
-        {
-            if (cam == null) return;
-            var ray = cam.GetComponent<UnityEngine.UIElements.WorldDocumentRaycaster>();
-            if (ray == null) ray = cam.gameObject.AddComponent<UnityEngine.UIElements.WorldDocumentRaycaster>();
-            // - its camera named: left empty it casts from none (no event camera: every touch misses the panel)
-            if (ray.camera != cam) ray.camera = cam;
         }
 
         // OT-39: the float arrives by its look's entrance from its anchor (the panel's foot, where its line comes in), its buttons pop in one

@@ -162,17 +162,17 @@ namespace TileStories.Tests
             Assert.IsFalse(Ar.WallSteady, "never steady: nothing stands in the room");
             yield return Wait(0.5f);
 
-            // - the markers drawn now are on the screen, and a real tap on one selects its place (one turned to the view: the dev room's
+            // - the markers drawn now are on the screen, and a real tap on one opens its On tap (one turned to the view: the dev room's
             //   markers face its walls, a real wall's all face the visitor)
             var onScreen = Session.SpawnedMarkers.Where(m => m != null && AlphaOf(m) > 0.5f && ScreenPointOf(m) != null).ToList();
             Assert.Greater(onScreen.Count, 0, "markers on the flat wall's screen");
-            var target = onScreen.FirstOrDefault(m => Vector3.Dot(m.transform.forward, cam.transform.forward) > 0.9f);
-            Assert.IsNotNull(target, "a marker facing the flat view");
+            var target = onScreen.FirstOrDefault(m => HasCard(m) && Vector3.Dot(m.transform.forward, cam.transform.forward) > 0.9f);
+            Assert.IsNotNull(target, "a place with a card facing the flat view");
             SelectionEventBus.Clear();
             var hit = TapScreen(ScreenPointOf(target).Value);
             Assert.IsNotNull(hit, "the tap lands on a marker");
             yield return null;
-            Assert.IsNotNull(SelectionEventBus.CurrentPoiId, "a tap on the flat wall selects a place");
+            Assert.AreEqual(target.PoiId, OnTap.OpenPoiId, "a tap on the flat wall opens the place's On tap (OT-21)");
 
             // - the app's zoom (pinch, double tap, the buttons: ARZoomState) zooms the flat wall; a pan stays on the wall
             float fit = flat.Size;
