@@ -16,7 +16,12 @@ namespace TileStories.AppShell
         public static ActionRegistry Current { get; private set; } = Build();
 
         // Build the registry afresh at boot
-        public static void Boot() => Current = Build();
+        public static void Boot()
+        {
+            Current = Build();
+            // - On tap runs its buttons through this registry (a marker tap opens it from now on)
+            TileStories.Wall.OnTapHost.Actions = () => Current;
+        }
 
         // Every domain's actions, in the registry's order (the Editor's dropdown)
         public static ActionRegistry Build()
@@ -26,6 +31,7 @@ namespace TileStories.AppShell
             AppShellActions.Register(registry);
             FindActions.Register(registry);
             GuideActions.Register(registry);
+            TileStories.Wall.OnTapHost.Register(registry);
             return registry;
         }
 

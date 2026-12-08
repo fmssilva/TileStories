@@ -18,6 +18,7 @@ namespace TileStories.AppShell
             CardRegistrations.Register(slices);
             FindRegistrations.Register(slices);
             GuideRegistrations.Register(slices);
+            AppShellRegistrations.Register(slices);
             return slices;
         }
 

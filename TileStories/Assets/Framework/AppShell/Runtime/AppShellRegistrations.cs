@@ -43,6 +43,11 @@ namespace TileStories.AppShell
             families.Add(Policy);
         }
 
+        // My list's slice (On tap's Save, AppShellActions.Save): v1's "routes" slice exactly as the frozen table names it (owner Routes,
+        // M10), declared here until Routes' runtime lands and registers it itself
+        public static void Register(SaveSliceRegistry slices) =>
+            slices.Register(SaveSlices.V1.First(s => s.Id == "routes"));
+
         // You without a network: My list, the album, Settings work the same (App > 1.5 > Without a network)
         public static void Register(OfflineFormRegistry forms) =>
             forms.Define(new OfflineForm("you", "My list, the album, Settings", Owner, new[] { "you", "album", "settings" }));

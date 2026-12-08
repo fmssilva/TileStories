@@ -44,6 +44,11 @@
 .ts-subrow__subs { flex-wrap: nowrap; flex-shrink: 0; }
 .ts-subrow__slide { flex-shrink: 1; }
 .ts-subrow--layout-scroll .ts-subrow__slide { overflow: visible; }
+/* OT-47: a row longer than its line slides; the mist at its far edge until the last kind shows (SubRowView.Measure) */
+.ts-subrow__mist { display: none; position: absolute; top: 0; right: 0; bottom: 0; width: 32px; opacity: 1; transition-property: opacity; transition-duration: 0.2s; }
+.ts-subrow--over > .ts-subrow__row > .ts-subrow__mist { display: flex; }
+.ts-subrow--over.ts-subrow--end > .ts-subrow__row > .ts-subrow__mist { opacity: 0; }
+.ts-subrow--over .ts-subrow__subs { padding-right: 32px; }
 .ts-subrow__kind { flex-shrink: 0; min-width: 44px; margin: 0 var(--ts-space-1) 0 0; padding: 5px 8px 4px 8px; border-top-left-radius: 16px; border-top-right-radius: 16px; border-bottom-left-radius: 16px; border-bottom-right-radius: 16px; background-color: var(--ts-tonal); }
 .ts-subrow__kind > .ts-ibtn__disc { width: 24px; height: 22px; background-color: var(--ts-clear); border-width: 0; }
 .ts-subrow__kind > .ts-ibtn__disc > .ts-icon { width: 20px; height: 20px; }

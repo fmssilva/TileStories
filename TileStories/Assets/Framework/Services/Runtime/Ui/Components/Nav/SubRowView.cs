@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.LookKit;
 
 namespace TileStories.Services
 {
@@ -9,7 +11,8 @@ namespace TileStories.Services
     // second row, for a client that draws its own buttons (On tap) and puts Tab under its open one. Kinds (AddKind) are the compact size:
     // icon over word, one line (OT-57/64). Layout: Row (the raised glass level, rounded corners, its long line on top; OT-71/77) or
     // Scroll (OT-76: a vertical parchment roll between two wooden rollers, the kinds down it). A soft chevron closes it (OT-66: the row's
-    // top right; the scroll's top roller's right end).
+    // top right; the scroll's top roller's right end). A row too long for its line slides; a mist at its far edge says more kinds wait
+// there (OT-47: --over, gone at the end: --end; the Lab's nav.js).
     [UxmlElement]
     public partial class SubRowView : VisualElement
     {
@@ -31,6 +34,14 @@ namespace TileStories.Services
         private int _open = -1;
         private string _lines = "", _layout = "row";
         private bool _alone, _shown;
+        private readonly FadePainter _mistFade = new(new FadeOptions(new List<FadeStop>(), true));
+        // The mist's width (pt: --ts-space-6, the Lab's)
+        public const float MistW = 32f;
+
+        // The mist at the row's far edge while kinds wait past it (OT-47)
+        public VisualElement Mist { get; }
+        public bool Over => ClassListContains(Block + "--over");
+        public bool AtEnd => ClassListContains(Block + "--end");
 
         public event Action<int> OpenChanged;
         // The chevron pressed (Alone: the client closes its open button)
@@ -54,6 +65,12 @@ namespace TileStories.Services
             Slide.verticalScrollerVisibility = ScrollerVisibility.Hidden;
             Slide.Add(_subs);
             _row.Add(Slide);
+            Mist = Part("mist");
+            Mist.AddManipulator(_mistFade);
+            _row.Add(Mist);
+            Slide.RegisterCallback<GeometryChangedEvent>(_ => Measure());
+            _subs.RegisterCallback<GeometryChangedEvent>(_ => Measure());
+            Slide.horizontalScroller.valueChanged += _ => Measure();
             Chevron = new TsIconButton("up", "glass", "s", Close) { name = "subrow-close" };
             Chevron.AddToClassList(Block + "__close");
             _row.Add(Chevron);
@@ -137,6 +154,25 @@ namespace TileStories.Services
         {
             Open = _open == index ? -1 : index;
             OpenChanged?.Invoke(_open);
+        }
+
+        // Over: the kinds pass the slide's width (the mist shows, the row keeps room past the last); End: scrolled to the last (it goes)
+        private void Measure()
+        {
+            float view = Slide.contentViewport.layout.width, all = _subs.layout.width;
+            if (float.IsNaN(view) || float.IsNaN(all)) return;
+            bool over = _layout == "row" && all > view + 0.5f;
+            bool end = over && Slide.scrollOffset.x + view >= all - 1f;
+            EnableInClassList(Block + "--over", over);
+            EnableInClassList(Block + "--end", end);
+            if (!over) return;
+            // - its colour the ground it stands on (the first opaque background up from the row)
+            var ground = Color.clear;
+            for (var e = (VisualElement)_row; e != null && ground.a < 0.5f; e = e.parent) ground = e.resolvedStyle.backgroundColor;
+            if (ground.a < 0.5f) ground = Color.white;
+            var clear = ground;
+            clear.a = 0f;
+            _mistFade.Options = new FadeOptions(new List<FadeStop> { new(0f, clear), new(MistW * 0.85f, ground), new(MistW, ground) }, true);
         }
 
         private void ShowLines() => TsParts.Option(this, Block, LinesOption, LinesValues, ShownLines);

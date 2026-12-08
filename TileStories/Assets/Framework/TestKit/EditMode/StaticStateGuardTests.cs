@@ -26,6 +26,7 @@ namespace TileStories.Editor.Tests
             ["DeviceSecrets.LocalFile"] = "the Editor's hook: set once at load by LocalSecretsFile (TileStories.Editor: Play Mode outside test runs only); a reset would drop the live voice's key from Play Mode",
             ["AuthoringWallDataSource.DeveloperSwitchesOf"] = "the Editor's dev hook: set once at load by DevSwitchStore (Editor state, the same for every wall); a reset would drop the developer switches from Play Mode",
             ["WallDataFiles.DefaultTrees"] = "a cache of each data record's fresh JsonUtility tree by type (its initializers): the same for every wall",
+            ["OnTapHost.Actions"] = "On tap's composition hook: set once at boot by AppActions.Boot (the app's one registry), as PoiCardHost.DemoFactory",
             ["PoiCardHost.DemoFactory"] = "the card's dev hook: set once at load by TileStories.DevTools (DevHooks), as WallSession.DemoStagesFactory",
             ["DeviceStateStore._current"] = "the visitor-state seam: each test assembly's SetUpFixture (IsolatedVisitorState) owns it for the run; a reset would point the run at the app's files",
             ["DeviceStateStore._app"] = "the app's store, composed at boot and at the Editor's load (AppSaveSlices.ComposeStore); a reset would leave the app with none",

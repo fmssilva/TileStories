@@ -371,6 +371,18 @@ namespace TileStories.Card
         // (CardTapOutside). The input poll calls it; so can a test, with real positions and times.
         public bool HandleScreenTap(Vector2 down, Vector2 up, float downTime, float upTime) => _tapOutside.HandleScreenTap(down, up, downTime, upTime);
 
+        // The place `id` on this wall (null when unknown): the card's actions ask it what its card offers
+        public POIData Place(string id) => FindPoi(id);
+
+        // Open the card of `poiId` at its block `blockKey` (On tap's media kinds, OT-17): selected through the bus as a marker tap is,
+        // then the card's own jump to the block once the sheet has laid it out
+        public void ShowAt(string poiId, string blockKey)
+        {
+            if (SelectionEventBus.CurrentPoiId != poiId) SelectionEventBus.Select(poiId);
+            if (Sheet == null || !Sheet.IsOpen || string.IsNullOrEmpty(blockKey)) return;
+            Sheet.Root.schedule.Execute(() => Sheet.ScrollToBlock(blockKey, "")).ExecuteLater(120);
+        }
+
         private POIData FindPoi(string id)
         {
             var pois = FindHost.Of(wallSession).SearchPois;
