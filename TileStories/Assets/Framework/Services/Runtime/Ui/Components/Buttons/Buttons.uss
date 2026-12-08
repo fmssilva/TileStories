@@ -146,6 +146,7 @@
 .ts-motion-reduced .ts-btn.ts--pressed { scale: 1 1; translate: 0 0; }
 
 /* ----- Icon button: a disc in a 48 pt target ----- */
+.ts-ibtn__hit { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: var(--ts-clear); }
 .ts-ibtn {
     flex-direction: column;
     align-items: center;

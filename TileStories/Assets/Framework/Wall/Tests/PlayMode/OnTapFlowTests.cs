@@ -137,8 +137,20 @@ namespace TileStories.Tests
             yield return Print("open_" + style);
             yield return TapMarker();
             Assert.IsNull(Host.OpenPoiId, "a second tap on the marker closes it");
-            yield return new WaitForSecondsRealtime(OnTapHost.ExitS + 0.2f);
-            Assert.IsFalse(Object.FindObjectsByType<WallPanelView>(FindObjectsSortMode.None).Any(p => p.AnchorId == Place), "its panel gone");
+            yield return new WaitForSecondsRealtime(1.2f);
+            bool Left() => !Object.FindObjectsByType<WallPanelView>(FindObjectsSortMode.None).Any(p => p.AnchorId == Place);
+            Assert.IsTrue(Left(), "its panel gone");
+            // - U-OT12: it leaves by the style's panel entrance played backward (its role's duration, never a local one): seen leaving,
+            //   then gone (closed here straight after the tap's open, the finger's own waits would hide the leave)
+            yield return TapMarker();
+            yield return new WaitForSecondsRealtime(0.8f);
+            Host.Close();
+            float t0 = Time.realtimeSinceStartup;
+            while (!Left() && Time.realtimeSinceStartup - t0 < 2f) yield return null;
+            float leftS = Time.realtimeSinceStartup - t0;
+            Debug.Log("[OnTap] " + style + " left in " + leftS.ToString("F2") + " s");
+            Assert.IsTrue(Left(), "its panel gone after its leave");
+            Assert.Greater(leftS, 0.05f, "seen leaving (the role played), not gone at once");
             Assert.IsNull(SelectionEventBus.CurrentPoiId, "and nothing selected");
         }
 

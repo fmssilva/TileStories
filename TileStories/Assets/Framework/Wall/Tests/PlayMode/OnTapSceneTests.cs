@@ -110,6 +110,39 @@ namespace TileStories.Tests
                 Debug.Log("[OnTap] " + anchor.PoiId + " " + style + " " + mode + ": " + _panel.Guide?.Stage + " box " + _panel.Box + " panelPt " + _panel.PanelPt.ToString("F0") + " scale " + _panel.Scale.ToString("F2") + " fitK " + _panel.FitK.ToString("F2") + " buttons " + view.Buttons.Count + " | view " + view.layout + " root " + _panel.Document.rootVisualElement.layout + " ws " + _panel.Document.worldSpaceSize
                     + " main " + (view.Main != null ? view.Main.Balloon.layout + " in " + view.Main.layout : "-") + " ramp " + view.RampAlpha.ToString("F2") + " met " + view.RampMet);
                 yield return Print("open_" + style + "_" + mode);
+                // - U-OT12 close check, the closed float: Premium (OT-63/69) the Guide wears its icon, compact (icon over word); (OT-80) the
+                //   words sit at the foot right over the row, the picture fills the top. Playful (OT-09) the picture balloon; (OT-79) each
+                //   button balloon on its slot from the main balloon's centre; (OT-74) the split knot under the main balloon
+                float closedH = view.Content.DesignSize.y;
+                if (style == "premium")
+                {
+                    var g = view.Button("guide");
+                    Assert.IsFalse(string.IsNullOrEmpty(g.Icon), "OT-63: the Guide's icon");
+                    Rect gDisc = In(g.Q(className: TsIconButton.Block + "__disc"), view), gWord = In(g.Q(className: TsIconButton.Block + "__label"), view);
+                    Assert.LessOrEqual(gDisc.yMax, gWord.yMin + 1f, "OT-69: the Guide compact, its icon over its word");
+                    Rect words = In(view.Q("ontap-words"), view), row = In(view.Q("ontap-row"), view);
+                    Assert.AreEqual(row.yMin, words.yMax, 4f, "OT-80: the words right over the row");
+                    Assert.GreaterOrEqual(words.yMin, OnTapView.PictureTop - 1f, "OT-80: the picture's room on top");
+                }
+                else
+                {
+                    Assert.IsNotNull(view.Q("ontap-picture-balloon"), "OT-09: the picture balloon");
+                    for (int i = 0; i < view.Ties.Count; i++)
+                    {
+                        var slot = OnTapDecl.Bunch.Slots[i];
+                        Assert.AreEqual(OnTapView.Centre.x + (float)slot[0], view.Ties[i].Centre.x, 1f, "OT-79: " + view.Ties[i].name + " on its slot (x)");
+                        Assert.AreEqual(OnTapView.Centre.y + (float)slot[1], view.Ties[i].Centre.y, 1f, "OT-79: " + view.Ties[i].name + " on its slot (y)");
+                    }
+                    Assert.Greater(view.Split.y, OnTapView.Centre.y + OnTapView.BodyH / 2f, "OT-74: the split knot under the main balloon");
+                }
+                // - OT-27: Saved = the heart filled and the word Saved; again = Save
+                view.SetSaved(true);
+                var heart = view.Button("save").Q<TsIcon>();
+                string savedWord = style == "premium" ? view.Button("save").Label : view.Ties[view.Buttons.ToList().IndexOf(view.Button("save"))].Tape;
+                Assert.IsTrue(heart.Filled, "OT-27: the heart filled");
+                Assert.AreEqual(AppWords.Get("tap_saved"), savedWord, "OT-27: the word Saved");
+                view.SetSaved(false);
+                Assert.IsFalse(heart.Filled, "OT-27: unsaved again");
                 // - the zoom at 2x on the wall's default Zoom controls (None + pill): the pill alone, no column (WP-101)
                 var zoomView = Object.FindFirstObjectByType<ZoomControlView>();
                 var pillAt = ScreenFrame.RectOf(zoomView.Pill);
@@ -143,9 +176,19 @@ namespace TileStories.Tests
                 Assert.AreEqual(DisplayStyle.None, _panel.ResetButton.resolvedStyle.display, "no reset at home");
                 double scale0 = _panel.Scale;
                 view.OpenMedia(true);
-                yield return Frames(30);
+                yield return Frames(2);
+                // - OT-51 (Premium) / OT-114 (Playful): the kinds arrive by the style's entrance, not at once
+                var ks = view.Kinds.resolvedStyle;
+                Assert.IsTrue(ks.scale.value.x < 0.999f || ks.scale.value.y < 0.999f || ks.opacity < 0.999f, style + " " + mode + ": the kinds enter (scale " + ks.scale.value + ", opacity " + ks.opacity + ")");
+                yield return Frames(28);
                 Debug.Log("[OnTap] media " + style + " " + mode + ": box " + _panel.Box + " panelPt " + _panel.PanelPt.ToString("F0") + " scale " + _panel.Scale.ToString("F2") + " fitK " + _panel.FitK.ToString("F2") + " tier " + _panel.Tier + " ws " + _panel.Document.worldSpaceSize + " line " + _panel.LineKind + " seen " + (_panel.LineSeen?.Count ?? 0));
                 yield return Print("media_" + style + "_" + mode);
+                // - OT-64: the kinds compact, icon over word; OT-75: Premium grows only with Media open; OT-121: Playful's main balloon turns
+                //   onto the line, its foot toward the split knot
+                var k0 = view.Kinds.Kinds[0];
+                Assert.LessOrEqual(In(k0.Q<TsIcon>(), view).center.y, In(k0.Q(className: TsIconButton.Block + "__label"), view).yMin, "OT-64: " + k0.name + "'s icon over its word");
+                if (style == "premium") Assert.Greater(view.Content.DesignSize.y, closedH + 20f, "OT-75: the panel grew with Media open");
+                else Assert.AreEqual(view.Split, view.Main.TurnToward ?? Vector2.zero, "OT-121: the main balloon's foot toward the split knot");
                 var kinds = view.Kinds;
                 Rect chev = In(kinds.Chevron, kinds), first = In(kinds.Kinds[0], kinds);
                 if (style == "premium")
@@ -333,6 +376,65 @@ namespace TileStories.Tests
                 Debug.Log("[OnTap] time chip " + format + ": " + b + " under the panel " + meets);
             }
             yield return null;
+        }
+
+        // U-OT12 (OT-07, WP-42/68): every On tap button takes a finger 44 pt wide and tall in the four looks, the drawing unchanged
+        // (WP7: 41 x 54 pt Premium, 35 x 43 pt Playful at the floor; here pinched in to it): a real finger 21.5 pt right of its centre, then 21.5 pt
+        // under it, reaches the button and runs its action; its hit strip is clear
+        [UnityTest]
+        public IEnumerator EveryButton_TakesAFingerAt44Pt_TheDrawingUnchanged_InTheFourLooks()
+        {
+            yield return FlatWall();
+            ARZoomState.SetZoom(2f, 1f, 12f);
+            yield return Frames(4);
+            var anchor = Anchor();
+            yield return Frames(3);
+            float pxPerPt = (float)(Screen.width / ScreenFrame.Of(Camera.main).W);
+            foreach (var (style, mode) in new[] { ("premium", "light"), ("premium", "dark"), ("playful", "light"), ("playful", "dark") })
+            {
+                ThemeController.SetTheme(style);
+                ThemeController.SetMode(mode);
+                yield return Frames(2);
+                var view = Open(anchor.PoiId);
+                string pressed = null;
+                view.Pressed += a => pressed ??= a;
+                // - pinched in to the least: the float at its touch floor (WP-42: 0.92 of its design; the bunch's 0.78), drawn under 44 pt
+                _panel.State.Zoom = WallPanelState.ZoomMin;
+                yield return Frames(8);
+                foreach (var btn in view.Buttons.ToList())
+                {
+                    var seen = SeenSize(btn) / pxPerPt;
+                    var hit = btn.Q("hit");
+                    Assert.IsNotNull(hit, btn.name + ": its hit strip");
+                    Assert.AreEqual(0f, hit.resolvedStyle.backgroundColor.a, 1e-3f, btn.name + ": the strip is clear (the drawing unchanged)");
+                    foreach (var off in new[] { new Vector2(21.5f, 0f), new Vector2(0f, -21.5f) })
+                    {
+                        var px = ScreenOf(_panel.Document, btn) + off * pxPerPt;
+                        var hits = new List<UnityEngine.EventSystems.RaycastResult>();
+                        var es = UnityEngine.EventSystems.EventSystem.current;
+                        es.RaycastAll(new UnityEngine.EventSystems.PointerEventData(es) { position = px }, hits);
+                        var reached = hits.Count > 0 ? hits[0].element : null;
+                        var under = reached;
+                        while (under != null && under != btn) under = under.parent;
+                        Debug.Log("[OnTap] touch " + style + " " + mode + " " + btn.name + " drawn " + seen.x.ToString("F1") + " x " + seen.y.ToString("F1") + " pt, slop "
+                            + btn.Slop + " px, finger " + off + " pt reached " + (reached?.name ?? "nothing"));
+                        Assert.AreEqual(btn, under, style + " " + mode + ": a finger " + off + " pt from " + btn.name + "'s centre reaches it (drawn " + seen + " pt; reached " + (reached?.name ?? "nothing") + ")");
+                        pressed = null;
+                        yield return Finger(px);
+                        yield return Frames(3);
+                        Assert.AreEqual(btn.name.Substring("ontap-".Length), pressed, style + " " + mode + ": the finger " + off + " pt off " + btn.name + " ran its action");
+                        if (view.MediaOpen) { view.OpenMedia(false); yield return Frames(6); }
+                    }
+                }
+                // - the target (its box + the strip) at least 44 pt each way at the floor (pt per design px from the panel's box)
+                float k = (float)(_panel.Box.W / _panel.DesignSize.x);
+                Debug.Log("[OnTap] touch " + style + " " + mode + ": floor scale " + k.ToString("F3") + " pt/px (pinch " + _panel.State.Zoom.ToString("F2") + ")");
+                foreach (var btn in view.Buttons)
+                    Assert.GreaterOrEqual(Mathf.Min(btn.layout.width + 2 * btn.Slop.x, btn.layout.height + 2 * btn.Slop.y) * k, 43.9f, style + " " + mode + ": " + btn.name + "'s target");
+                Object.Destroy(_panel.gameObject);
+                _panel = null;
+                yield return Frames(2);
+            }
         }
 
         // The body's width on the screen now (dp), before the visitor's pinch

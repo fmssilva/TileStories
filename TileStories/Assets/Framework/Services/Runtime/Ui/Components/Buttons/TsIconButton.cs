@@ -1,4 +1,5 @@
 using System;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
@@ -43,7 +44,32 @@ namespace TileStories.Services
             clicked += () => UiEffects.Feedback(this, UiCueRule.Tap);
             // - a role's strong face is computed from the look it sits under
             ButtonStates.Hook(this, ShowState);
+            _hit.AddToClassList(Block + "__hit");
+            hierarchy.Add(_hit);
+            RegisterCallback<GeometryChangedEvent>(_ => FitHit());
         }
+
+        // The least finger target in this element's own px (0 = its layout): a client drawn smaller than it is laid out (a world-space
+        // float scaled under 1, On tap) asks for 44 pt / its scale; a clear hit strip round the drawing, unchanged (as TsChip's; a parent
+        // that clips its children clips the strip)
+        public float HitFloor { get => _hitFloor; set { _hitFloor = Mathf.Max(0f, value); FitHit(); } }
+        public Vector2 Slop => _slop;
+        private readonly VisualElement _hit = new() { name = "hit" };
+        private float _hitFloor;
+        private Vector2 _slop;
+
+        private void FitHit()
+        {
+            float w = layout.width, h = layout.height;
+            _slop = float.IsNaN(w) || float.IsNaN(h) ? Vector2.zero : new Vector2(Mathf.Max(0f, (_hitFloor - w) / 2f), Mathf.Max(0f, (_hitFloor - h) / 2f));
+            _hit.style.left = -_slop.x;
+            _hit.style.right = -_slop.x;
+            _hit.style.top = -_slop.y;
+            _hit.style.bottom = -_slop.y;
+        }
+
+        public override bool ContainsPoint(Vector2 localPoint) =>
+            localPoint.x >= -_slop.x && localPoint.x <= layout.width + _slop.x && localPoint.y >= -_slop.y && localPoint.y <= layout.height + _slop.y;
 
         [UxmlAttribute] public string Icon { get => _icon.Key; set { _icon.Key = value; _icon.Filled = _kind == "main" && value == "play"; } }
         [UxmlAttribute] public string Kind { get => _kind; set { _kind = Array.IndexOf(Kinds, value) >= 0 ? value : "glass"; TsParts.Modifier(this, Block, Kinds, _kind); } }

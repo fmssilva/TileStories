@@ -198,6 +198,9 @@ namespace TileStories.Wall
             {
                 Kinds.Tab.RemoveFromHierarchy();
                 if (open && m != null) m.Add(Kinds.Tab);
+                // - OT-51: Premium's raised row enters by the style's panel entrance from its top, under Media (the role's duration;
+                //   Reduce: the role's fade)
+                if (open && !was) UiEffects.Enter(Kinds, EffectRoles.EnterPanel, pivot: new Vector2(0.5f, 0f));
             }
             Lay();
         }
@@ -385,6 +388,13 @@ namespace TileStories.Wall
         // The panel placed this frame: the split knot on its line, TieGap down from the main balloon's knot (the line in bunch px)
         private void OnLaid(WallPanelView p)
         {
+            // - every button keeps a 44 pt finger target however small the float is drawn (WP-42/68, OT-07): its hit strip, the drawing unchanged
+            if (p.DesignSize.x > 0 && p.Box.W > 0)
+            {
+                float floor = (float)(TsChip.TouchFloor * p.DesignSize.x / p.Box.W);
+                foreach (var b in _buttons) if (Math.Abs(b.HitFloor - floor) > 0.25f) b.HitFloor = floor;
+                foreach (var k in Kinds.Kinds.Append(Kinds.Chevron)) if (k != null && Math.Abs(k.HitFloor - floor) > 0.25f) k.HitFloor = floor;
+            }
             if (!Balloon || _main == null) return;
             var at = Centre + new Vector2(0, BodyH / 2 + TieGap);
             var seen = p.LineSeen;

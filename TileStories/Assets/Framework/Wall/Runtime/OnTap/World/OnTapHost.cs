@@ -18,7 +18,8 @@ namespace TileStories.Wall
     //   - a press runs its action through the registry with the place's context; an action that does not stay (About, a medium) closes
     //     On tap; Media opens its kinds in place (the view), Save toggles Saved (its words from the action's label);
     //   - close: the same marker tapped again, another place tapped (it takes the panel, D8), the card opened (the selection), Close():
-    //     it recedes toward its marker (OnTapExitRule: a share of the way, scaled, faded, ExitS); a button's own action, Reduce: at once;
+    //     it leaves the way it came, back to its anchor (the style's panel entrance played backward, UiEffects.Leave: its role's duration
+    //     and curve); a button's own action, Reduce: at once;
     //   - while open (motion at 60 %): the plan's Idle loop (OnTapIdleRule: <= 4 pt / 3 deg, paused under a finger and 1 s after; the body
     //     only, its touch at rest) and its Lift (OnTapDepthRule: flat, lifted, or layered: the panel at the words' plane, the picture
     //     behind and the buttons in front parting by the camera's parallax).
@@ -26,8 +27,7 @@ namespace TileStories.Wall
     public sealed class OnTapHost : MonoBehaviour
     {
         public const string HostName = "on tap";
-        // The exit's length (s; OnTapExitRule's motion "exit", 170 ms ease-in) and the layered pieces' parallax cap (design px)
-        public const float ExitS = 0.17f;
+        // The layered pieces' parallax cap (design px)
         public const float PartMaxPx = 12f;
         // Its document's place among the wall's world-space drawings (the markers' canvases: 0): above them all (OT-67)
         public const int SortingOrder = 50;
@@ -265,10 +265,11 @@ namespace TileStories.Wall
         // after another; the style's motion form decides (UiEffects: Reduce = a fade, still = at once)
         private static void Enter(OnTapView view)
         {
-            string pick = view.Balloon ? "bounce_anchor" : "rise";
-            UiEffects.Enter(view, EffectRoles.EnterPanel, pick, pivot: new Vector2(0.5f, 1f));
+            UiEffects.Enter(view, EffectRoles.EnterPanel, EnterPick(view), pivot: new Vector2(0.5f, 1f));
             for (int i = 0; i < view.Buttons.Count; i++) UiEffects.Enter(view.Buttons[i], EffectRoles.EnterList, view.Balloon ? "bounce_in" : "rise", i + 1);
         }
+
+        private static string EnterPick(OnTapView view) => view.Balloon ? "bounce_anchor" : "rise";
 
         private void Press(OnTapPlace place, string action)
         {
@@ -296,7 +297,7 @@ namespace TileStories.Wall
             Close(false);
         }
 
-        // Close On tap: it recedes toward its marker (OT-39, OnTapExitRule), then the panel goes (seen = false: at once)
+        // Close On tap: it leaves back to its marker (OT-39), then the panel goes (seen = false, a button's own action, Reduce: at once)
         public void Close(bool seen = true)
         {
             var view = View;
@@ -305,7 +306,7 @@ namespace TileStories.Wall
             (Idle, Depth) = (default, default);
             TakeLoop(false);
             if (panel == null) return;
-            if (OnTapExitRule.AtOnce(!seen, ThemeController.Motion == MotionLevel.Reduced, view != null, ExitS * 1000) || !isActiveAndEnabled)
+            if (OnTapExitRule.AtOnce(!seen, ThemeController.Motion == MotionLevel.Reduced, view != null) || !isActiveAndEnabled)
             {
                 Destroy(panel.gameObject);
                 return;
@@ -314,28 +315,10 @@ namespace TileStories.Wall
             view.SetEnabled(false);
             panel.IdlePt = Vector2.zero;
             panel.IdleDeg = 0f;
-            // - the marker's offset from the box's middle (screen pt), in the body's design px
-            var b = panel.Box;
-            double k = panel.DesignSize.x / Math.Max(1e-6, b.W);
-            var to = OnTapExitRule.Toward(new SpotPoint((panel.AnchorSeen.X - (b.X + b.W / 2)) * k, (panel.AnchorSeen.Y - (b.Y + b.H / 2)) * k));
-            StartCoroutine(Recede(panel, view, to));
-        }
-
-        // - ease-in toward the marker, scaled and faded; one panel per place (D8): a client that took the panel meanwhile (the card on the
-        //   wall, On tap > Guide) keeps it
-        private static IEnumerator Recede(WallPanelView panel, OnTapView view, SpotPoint to)
-        {
+            // - OT-39 (U-FX3): back to its marker by the entrance's own role played backward (Premium: shrinks to its anchor; Playful: the
+            //   bounce reversed); one panel per place (D8): a client that took the panel meanwhile (the card on the wall, Guide) keeps it
             var content = view.Content;
-            for (float t = 0f; t < ExitS && view != null; t += Time.unscaledDeltaTime)
-            {
-                float e = t / ExitS;
-                e *= e;
-                view.style.translate = new Translate((float)to.X * e, (float)to.Y * e);
-                view.style.scale = new Scale(Vector2.one * Mathf.Lerp(1f, (float)OnTapExitRule.Scale, e));
-                view.style.opacity = 1f - e;
-                yield return null;
-            }
-            if (panel != null && panel.Content == content) Destroy(panel.gameObject);
+            UiEffects.Leave(view, EffectRoles.EnterPanel, EnterPick(view), new Vector2(0.5f, 1f), () => { if (panel != null && panel.Content == content) Destroy(panel.gameObject); });
         }
     }
 }

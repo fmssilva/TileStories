@@ -97,6 +97,8 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [ ] OT-121 · Playful com Média: o balão roda para a base assentar sobre a linha (como OT-60) · Dev 08 dez (comentário ST1, «não está a rodar») · OnTapView / OnTapComposeRule
 - [x] OT-122 · Para o S de OT-120 se ver num troço reto: onda 36 pt / até 15 % do comprimento (era 24 / 11 %, OT-115), desenhada só no troço visto (marcador → borda do corpo); o balão principal do Playful roda até 30° (como os pequenos) só com Média aberta · rec. (U-DC2) · OnTapDecl.WavePt, WorldLineRule.SeenPoints, OnTapView
 - [ ] OT-123 · On tap: o botão Guia é CTA e sem o espaço extra antes do botão seguinte (OT-105) · Dev 08 dez (comentário WP7 On tap Premium escuro) · OnTapView / SubRowView
+- [x] OT-124 · Fechar o On tap = a entrada do painel do estilo tocada ao contrário, de volta à âncora (papel enter_panel, UiEffects.Leave; sem segundos locais); a Sub-row do Premium entra pelo mesmo papel · worker U-OT12 08 dez · OnTapHost.Close, OnTapView.OpenMedia
+- [x] OT-125 · Toque ≥ 44 pt em todos os botões do On tap (linha, tipos, chevron) sem mudar o desenho: faixa de toque transparente + ContainsPoint (TsIconButton.HitFloor = 44 pt / escala do painel), como o TsChip · worker U-OT12 08 dez · TsIconButton, OnTapView.OnLaid
 
 ## Rejeitado / substituído
 ### Painel, botões e cacho
