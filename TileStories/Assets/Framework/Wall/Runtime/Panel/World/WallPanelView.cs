@@ -588,7 +588,7 @@ namespace TileStories.Wall
             double now = Time.unscaledTimeAsDouble;
             bool glass = Indicator.Glass;
             Indicator.Show(Hidden ? EdgeSide.None : Guide.Side, new Vector2((float)Guide.X, (float)Guide.Y), (float)EdgeGuideRule.ChevronAlpha(Guide.Stage, now),
-                (float)EdgeGuideRule.GlowAlpha(Guide.Stage, glass, now), Burst);
+                (float)EdgeGuideRule.GlowAlpha(Guide.Stage, glass, now), Burst, (float)EdgeGuideRule.PlateAlpha(Guide.Stage));
         }
 
         // A screen rectangle's box in the flat frame (its corners through the wall's plane; the Lab's wpFlatOfRect)

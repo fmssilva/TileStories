@@ -102,8 +102,8 @@
 .ts-style-balloons.ts-fmt-phone-l .entry-bg--figure > .entry-bg__pic { height: 42%; }
 /* a landscape tablet: the band high (the Lab's hello.jpg), so Azu's question and ways sit on the ground beside him, clear of it */
 .ts-style-balloons.ts-fmt-tablet-l .entry-bg--figure > .entry-bg__pic { height: 44%; }
-.ts-style-balloons .entry-bg--figure > .ts-hills > .ts-hill { left: -18%; right: -18%; top: 38%; bottom: 0; }
-.ts-style-balloons .entry-bg--figure > .ts-hills > .ts-hill--back { top: 36%; rotate: -3deg; translate: -3% 0; }
+.ts-style-balloons .entry-bg--figure > .ts-hills > .ts-hill { left: -18%; right: -18%; top: 40%; bottom: 0; }
+.ts-style-balloons .entry-bg--figure > .ts-hills > .ts-hill--back { top: 38%; rotate: -3deg; translate: -3% 0; }
 .ts-style-balloons.ts-fmt-tablet-p .entry-bg--figure > .ts-hills > .ts-hill { top: 40%; }
 .ts-style-balloons.ts-fmt-tablet-p .entry-bg--figure > .ts-hills > .ts-hill--back { top: 38.5%; }
 .ts-style-balloons.ts-fmt-phone-l .entry-bg--figure > .ts-hills > .ts-hill { top: 18%; left: -8%; right: -8%; }

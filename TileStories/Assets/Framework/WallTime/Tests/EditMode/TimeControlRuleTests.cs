@@ -1,6 +1,7 @@
 using System.Linq;
 using NUnit.Framework;
 using TileStories.Data;
+using TileStories.Services;
 using TileStories.WallTime;
 
 namespace TileStories.Editor.Tests
@@ -44,6 +45,17 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("Hoje", TimeControlRule.ValueWord(rule, today, "pt", "fun"), "Fun with no words of its own: the name in its cell");
             Assert.AreEqual("1755 · ", TimeControlRule.ValueWord(rule, quake, "fr", "expert"), "a language the wall lacks shows nothing: no fallback across languages");
             Assert.AreEqual("", TimeControlRule.TickWord(rule, null, "en", "expert"));
+        }
+
+        [Test]
+        public void TheChip_HidesOnlyUnderAControlThatOverlapsIt()
+        {
+            var chip = new ScreenRect(12, 680, 130, 36);
+            Assert.IsTrue(TimeControlRule.Covered(chip, new[] { new ScreenRect(12, 340, 366, 380) }), "the guide's panel over it");
+            Assert.IsFalse(TimeControlRule.Covered(chip, new[] { new ScreenRect(0, 770, 390, 74) }), "the Mini under it: shown");
+            Assert.IsFalse(TimeControlRule.Covered(chip, new[] { new ScreenRect(150, 600, 200, 200) }), "a control beside it: shown");
+            Assert.IsFalse(TimeControlRule.Covered(chip, new ScreenRect[0]), "no control: shown");
+            Assert.IsFalse(TimeControlRule.Covered(chip, null));
         }
 
         [Test]

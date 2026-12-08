@@ -9,7 +9,7 @@ namespace TileStories.Find
     // The result view switch (spec _2.6 section 10): List | Map | Highlight. "Map" is offered only while
     // the minimap is enabled. The starting view is the wall's default_result_view, or -- when
     // remember_last_view is on -- the view this device chose last time (the device's store, DeviceStateStore: PlayerPrefs in the app).
-    // Plain C#: built into the parent the search UI hands it; styled by SearchUI.uss.
+    // Plain C#: built into the parent the search UI hands it; the App tab's Segmented control (TsSegmented), placed by SearchUI.uss.
     public sealed class ViewModeControl
     {
         public const string LastViewPrefsKey = "TileStories.last_result_view";
@@ -20,18 +20,23 @@ namespace TileStories.Find
         // Raised after the visitor chose another view
         public event Action<ViewMode> Changed;
 
-        private readonly Button _list;
+        private static readonly ViewMode[] Order = { ViewMode.List, ViewMode.Minimap, ViewMode.CameraHighlight };
+        private readonly TsSegmented _segments;
         private readonly Button _map;
-        private readonly Button _highlight;
         private ResultsSettings _results;
 
         public ViewModeControl(VisualElement parent)
         {
-            Root = new VisualElement { name = "view-modes" };
+            Root = _segments = new TsSegmented(new[] { "List", "Map", "Highlight" }, 0, "auto") { name = "view-modes" };
             Root.AddToClassList("view-modes");
-            _list = AddSegment("List", ViewMode.List);
-            _map = AddSegment("Map", ViewMode.Minimap);
-            _highlight = AddSegment("Highlight", ViewMode.CameraHighlight);
+            for (int i = 0; i < Order.Length; i++)
+            {
+                var item = _segments.Items[i];
+                item.name = "view-mode-" + Order[i];
+                item.tooltip = _segments.Items[i].Q<Label>().text + " view";
+            }
+            _map = _segments.Items[1];
+            _segments.Picked += i => Choose(Order[i]);
             parent.Add(Root);
         }
 
@@ -66,19 +71,6 @@ namespace TileStories.Find
             Changed?.Invoke(mode);
         }
 
-        private Button AddSegment(string label, ViewMode mode)
-        {
-            var b = new Button(() => Choose(mode)) { name = "view-mode-" + mode, text = label, tooltip = label + " view" };
-            b.AddToClassList("view-mode");
-            Root.Add(b);
-            return b;
-        }
-
-        private void RefreshSegments()
-        {
-            _list.EnableInClassList("view-mode--on", Mode == ViewMode.List);
-            _map.EnableInClassList("view-mode--on", Mode == ViewMode.Minimap);
-            _highlight.EnableInClassList("view-mode--on", Mode == ViewMode.CameraHighlight);
-        }
+        private void RefreshSegments() => _segments.Choose(System.Array.IndexOf(Order, Mode));
     }
 }

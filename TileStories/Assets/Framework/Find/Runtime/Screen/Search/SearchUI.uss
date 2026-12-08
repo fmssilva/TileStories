@@ -3,13 +3,14 @@
    UI Toolkit USS only: no web-CSS gap / cursor / calc (UI Toolkit drops them with a warning). */
 
 .search-ui {
-    --surface: rgba(10, 12, 16, 0.88);
-    --surface-raised: rgba(40, 44, 52, 0.95);
-    --text-primary: rgb(255, 255, 255);
-    --text-secondary: rgb(200, 200, 200);
-    --accent: rgb(64, 132, 214);
-    --accent-soft: rgba(64, 132, 214, 0.45);
-    --outline: rgba(255, 255, 255, 0.25);
+    /* the App tab's tokens per look: the sheets' surface, its inks and line */
+    --surface: var(--ts-sheet-open);
+    --surface-raised: var(--ts-surface-2);
+    --text-primary: var(--ts-ink);
+    --text-secondary: var(--ts-ink-2);
+    --accent: var(--ts-accent);
+    --accent-soft: var(--ts-surface-2);
+    --outline: var(--ts-line);
 
     position: absolute;
     left: 0;
@@ -53,9 +54,12 @@
 }
 
 .search-panel {
-    margin-top: 6px;
-    padding: 10px;
-    border-radius: 12px;
+    margin-top: var(--ts-space-2);
+    padding: var(--ts-space-2);
+    border-top-left-radius: var(--ts-radius-l);
+    border-top-right-radius: var(--ts-radius-l);
+    border-bottom-left-radius: var(--ts-radius-l);
+    border-bottom-right-radius: var(--ts-radius-l);
     background-color: var(--surface);
     color: var(--text-primary);
 }
@@ -76,30 +80,14 @@
     border-radius: 8px;
 }
 
+/* the view switch: the App tab's Segmented control (TsSegmented, Controls.uss) on the sheets' surface */
 .view-modes {
-    flex-direction: row;
-    margin-top: 6px;
-    padding: 3px;
-    border-radius: 10px;
+    margin-top: var(--ts-space-2);
     background-color: var(--surface);
 }
 
-.view-mode {
-    flex-grow: 1;
-    min-height: 48px;
-    height: 48px;
-    margin: 0 2px;
-    font-size: 14px;
-    -unity-font-style: bold;
-    color: var(--text-secondary);
-    background-color: rgba(0, 0, 0, 0);
-    border-width: 0;
-    border-radius: 8px;
-}
-
-.view-mode--on {
-    color: var(--text-primary);
-    background-color: var(--accent);
+.view-modes > .ts-seg__item {
+    min-height: var(--ts-touch-target);
 }
 
 /* the tray scrolls instead of squeezing its groups: UI Toolkit shrinks flex children by default,
@@ -187,7 +175,7 @@
 
 /* ---- bottom: results list, detail card ---- */
 
-/* bottom: above the on-screen zoom buttons (ZoomControlView), never over them */
+/* bottom: above the on-screen zoom buttons (ZoomControlView), never over them (the results list moved to the top column) */
 .search-bottom {
     position: absolute;
     left: 12px;
@@ -199,8 +187,8 @@
 
 .results-panel {
     height: 260px;
-    max-height: 100%;
-    padding: 4px;
+    flex-shrink: 1;
+    padding: var(--ts-space-1);
 }
 
 .results-list {

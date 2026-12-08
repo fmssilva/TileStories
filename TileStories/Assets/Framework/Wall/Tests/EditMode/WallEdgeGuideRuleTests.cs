@@ -105,5 +105,16 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual((180.0, 0.0, 270.0, 90.0), (EdgeGuideRule.ChevronDeg(EdgeSide.Left), EdgeGuideRule.ChevronDeg(EdgeSide.Right),
                 EdgeGuideRule.ChevronDeg(EdgeSide.Top), EdgeGuideRule.ChevronDeg(EdgeSide.Bottom)), "pointing out of its edge");
         }
+
+        [Test]
+        public void ThePlate_StaysSteadyAtTheBlinksTop_OnlyTheGoldBlinks()
+        {
+            Assert.AreEqual(0, EdgeGuideRule.PlateAlpha(EdgeStage.InView));
+            Assert.AreEqual(0, EdgeGuideRule.PlateAlpha(EdgeStage.Rest));
+            Assert.AreEqual(EdgeGuideRule.EdgeChevron, EdgeGuideRule.PlateAlpha(EdgeStage.Edge), 1e-9, "the soft chevron's plate at the edge");
+            Assert.AreEqual(1, EdgeGuideRule.PlateAlpha(EdgeStage.Squeeze), "never a faded grey disc while the gold blinks low");
+            Assert.AreEqual(1, EdgeGuideRule.PlateAlpha(EdgeStage.Burst));
+            Assert.Greater(EdgeGuideRule.PlateAlpha(EdgeStage.Burst), EdgeGuideRule.ChevronAlpha(EdgeStage.Burst, 0.6), "at the blink's low the plate stays");
+        }
     }
 }

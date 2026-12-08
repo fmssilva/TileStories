@@ -102,7 +102,18 @@ namespace TileStories.WallTime
             document.rootVisualElement.Add(_root);
             ThemeController.Apply(document.rootVisualElement);
             _state.Changed += OnTimeChanged;
+            // - the chip hides under a screen control (the guide's panel, a sheet): never a ghost pill through it
+            _root.schedule.Execute(HideWhenCovered).Every(100);
             Draw();
+        }
+
+        private void HideWhenCovered()
+        {
+            if (wallSession == null || _entry == null) return;
+            var b = _entry.worldBound;
+            bool covered = !float.IsNaN(b.width) && b.width >= 1f
+                && TimeControlRule.Covered(new ScreenRect(b.x, b.y, b.width, b.height), WorldLayer.Of(wallSession).Rows(WorldRow.Control));
+            _root.style.visibility = covered ? Visibility.Hidden : Visibility.Visible;
         }
 
         // Open the control from its chip

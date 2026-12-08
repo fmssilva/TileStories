@@ -119,6 +119,8 @@ namespace TileStories.Services
         public EdgeSide Side { get; private set; }
         public Vector2 Point { get; private set; }
         public float ChevronAlpha { get; private set; }
+        // The chevron's plate, rim and outline light (steady while the gold blinks)
+        public float PlateAlpha { get; private set; }
         public float GlowAlpha { get; private set; }
         public bool Small => _small.resolvedStyle.display != DisplayStyle.None && _small.style.display != DisplayStyle.None;
         public VisualElement SmallPanel => _small;
@@ -140,13 +142,15 @@ namespace TileStories.Services
             _name.Words = placeName ?? "";
         }
 
-        // Show this frame's guide; side None hides it all
-        public void Show(EdgeSide side, Vector2 point, float chevronAlpha, float glowAlpha, bool small)
+        // Show this frame's guide; side None hides it all. plateAlpha: the plate's steady light (the gold alone blinks: a faded plate
+        // read as a disabled grey disc); below 0 = the chevron's
+        public void Show(EdgeSide side, Vector2 point, float chevronAlpha, float glowAlpha, bool small, float plateAlpha = -1f)
         {
             if (!_sized) ReadSizes();
             Side = side;
             Point = point;
             ChevronAlpha = side == EdgeSide.None ? 0f : Mathf.Clamp01(chevronAlpha);
+            PlateAlpha = side == EdgeSide.None ? 0f : plateAlpha < 0f ? ChevronAlpha : Mathf.Clamp01(plateAlpha);
             GlowAlpha = side == EdgeSide.None ? 0f : Mathf.Clamp01(glowAlpha);
             bool showSmall = small && side != EdgeSide.None;
             _small.style.display = showSmall ? DisplayStyle.Flex : DisplayStyle.None;
@@ -266,13 +270,13 @@ namespace TileStories.Services
             p.BeginPath();
             float plateR = ChevronSize * 0.7f;
             p.Arc(c, plateR + PlateRim, 0f, 360f);
-            p.fillColor = WithAlpha(rim, ChevronAlpha);
+            p.fillColor = WithAlpha(rim, PlateAlpha);
             p.Fill();
             p.BeginPath();
             p.Arc(c, plateR, 0f, 360f);
-            p.fillColor = WithAlpha(plate, ChevronAlpha);
+            p.fillColor = WithAlpha(plate, PlateAlpha);
             p.Fill();
-            var outline = WithAlpha(plate, ChevronAlpha);
+            var outline = WithAlpha(plate, PlateAlpha);
             float h = ChevronSize * 0.5f, d = ChevronSize * 0.28f;
             Vector2 dir = Side switch { EdgeSide.Left => Vector2.left, EdgeSide.Right => Vector2.right, EdgeSide.Top => Vector2.down, _ => Vector2.up };
             var across = new Vector2(-dir.y, dir.x);

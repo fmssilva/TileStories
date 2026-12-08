@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using TileStories.Data;
+using TileStories.Services;
 
 namespace TileStories.WallTime
 {
@@ -46,6 +47,10 @@ namespace TileStories.WallTime
             var date = rule.Date(stop.date);
             return date.HasValue && date.Value.Now ? TimeWords.Name(stop.name, language, audience) : stop.date;
         }
+
+        // Whether a screen control (a sheet, the guide's panel, the Mini: WorldLayer's Control rows) lies over the chip: it hides then
+        public static bool Covered(ScreenRect chip, IEnumerable<ScreenRect> controls) =>
+            controls != null && controls.Any(c => c.L < chip.L + chip.W && chip.L < c.L + c.W && c.T < chip.T + chip.H && chip.T < c.T + c.H);
 
         // The value line: "1755 . The earthquake" (the name alone for today)
         public static string ValueWord(TimeRule rule, TimeStop stop, string language, string audience)

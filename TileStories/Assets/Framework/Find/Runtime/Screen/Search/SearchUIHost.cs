@@ -171,7 +171,8 @@ namespace TileStories.Find
             row.Add(TopTrailing);
             ViewModes = new ViewModeControl(top);
             Tray = new FilterTrayView(top);
-            List = new ResultsListView(bottom);
+            // - the results under the field and its view switch, in the top column (drawn over the wall and the bar's pills)
+            List = new ResultsListView(top);
 
             SearchBar.QueryChanged += q => { Query = q; Refresh(); };
             SearchBar.Submitted += q => { _recent?.Add(q); LogTextSearch(q); };

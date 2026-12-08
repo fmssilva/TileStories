@@ -99,6 +99,10 @@ namespace TileStories.Wall
         public static double ChevronAlpha(EdgeStage stage, double timeS) =>
             stage == EdgeStage.Edge ? EdgeChevron * Blink(timeS) : stage == EdgeStage.Squeeze || stage == EdgeStage.Burst ? Blink(timeS) : 0;
 
+        // The chevron plate's steady light (the blink's top: only the gold blinks over it)
+        public static double PlateAlpha(EdgeStage stage) =>
+            stage == EdgeStage.Edge ? EdgeChevron : stage == EdgeStage.Squeeze || stage == EdgeStage.Burst ? 1 : 0;
+
         // The edge glow's light (a share of the look's EdgePeak/EdgeMid, GlowRule): from the squeeze, fixed on glass, blinking with the
         // chevron without; at the burst fixed in both
         public static double GlowAlpha(EdgeStage stage, bool glass, double timeS) =>
