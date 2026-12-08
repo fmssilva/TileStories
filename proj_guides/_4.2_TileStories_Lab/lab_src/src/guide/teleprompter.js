@@ -22,7 +22,7 @@
    the teleprompter */
 D.guide.tourWords="balloon";D.guide.teleH=184;D.guide.bubbleOut="beside";
 /* the strip is wanted now: a tour at Mini or Compact, its words on (Aa), no Ask, no game's card; the Looks with a Mini line keep theirs */
-function teleWant(){var tw=D.guide.tourWords;if(!G.on||!dockOn()||!(tw==="tele"||tw==="balloon"&&!wtWordsInBalloon())||!guideSetting("captions")||G.askOpen||G.typing||G.tpText==null||!String(G.tpText).trim())return false;
+function teleWant(){var tw=D.guide.tourWords;if(!G.on||gsOn()||!dockOn()||!(tw==="tele"||tw==="balloon"&&!wtWordsInBalloon())||!guideSetting("captions")||G.askOpen||G.typing||G.tpText==null||!String(G.tpText).trim())return false;
   var h=ui.dockH;if(h!=="mini"&&h!=="compact")return false;if(h==="mini"&&(dkLook()==="paper"||dkLook()==="prompter")&&dkWordsOn())return false;
   return!ph.querySelector(".gdbeat:not(.bt-away)")}
 /* the line said now (its index), from the reading head when this text is being said */

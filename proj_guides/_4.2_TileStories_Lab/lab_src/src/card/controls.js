@@ -6,7 +6,7 @@ Object.assign(D.card.cardCfg,{fullHeight:"top",backBtn:"step",strips:"edge",open
 D.app.audio={overlap:"fade",earbuds:"pause",lockScreen:"pause"};
 if(D.card.cardCfg.topBand==="clear")D.card.cardCfg.topBand="fade";
 Object.assign(D.card.secCfg,{glass:true,rim:true,motion:"reveal",divSec:"none",nextUp:true});
-Object.assign(D.card.ctl.bar,{shape:"floating",fill:"solid",chosenIcon:"filled",chosenColour:"section",minBlocks:8,showAt:"both",showFrom:"hero",more:6});
+Object.assign(D.card.ctl.bar,{shape:"floating",fill:"solid",chosenIcon:"filled",chosenColour:"section",minBlocks:8,showAt:"full",showFrom:"hero",more:6});
 Object.assign(D.card.ctl,{stickySlide:true,contents:{on:true,rows:"sections",ticks:true,chips:true},term:{opens:"popup",underline:"first"},pageChips:true,pageChipDot:"hide",viewer:{counter:"chips"},player:{captions:true}});
 var SLIDERS=uiIcon("sliders",null,17);
 var DOTS=uiIcon("more","fill",18);
@@ -59,7 +59,7 @@ on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
     row("Chosen colour",pseg("D.card.ctl.bar.chosenColour",["section","accent","ink"],["Section colour","Accent","Ink"]),"The colour of the chosen item's disc, pill or underline."),"Hide while scrolling");
   setRow(d,"s5bar","Labels",row("Labels",pseg("D.card.ctl.bar.labels",["both","icon","text","chosen"],["Icon and text","Icon","Text","Text on the chosen"]),"An icon alone is still named for screen readers."));
   addRows(d,"s5bar",row("Shown from",pslider("D.card.ctl.bar.minBlocks",2,30,1),"A card with fewer blocks shows no bar and simply scrolls (Tabs and Pages too). The bar also needs two sections.")+
-    row("Shown at",pseg("D.card.ctl.bar.showAt",["both","full"],["Half and Full","Full only"]),"Full only keeps Half's room for the content; with Position = Top.")+
+    row("Shown at",pseg("D.card.ctl.bar.showAt",["both","full"],["Half and Full","Full only"]),"Full only (the default, WP-114) keeps Half's room for the content.")+
     row("Shown from the start",pseg("D.card.ctl.bar.showFrom",["always","hero"],["Always","After the hero"]),"After the hero: the bar comes once the hero's picture scrolls away.")+
     row("Items before More",pseg("D.card.ctl.bar.more",["4","5","6"],["4","5","6"]),"With more sections, the last item is More; it opens the Contents sheet."),"Hide while scrolling");
   setRow(d,"s5bar","After a tap, the card is at",row("After a tap, the card is at",pseg("D.card.ctl.jump.opens",["full","stay"],["Full","Where it is"]),"The bar never shows at Peek, so a tap either raises the card to Full or leaves it where it is."));
@@ -142,11 +142,11 @@ on("renderPhone.before",function(keep){ph.classList.toggle("strips-whole",D.card
 });
 on("renderPhone.after",function(keep){var inCard=ui.view==="main",nb=document.getElementById("navbar"),c=D.card.ctl.bar;
   if(nb&&inCard){nb.innerHTML=navbar();var vis=D.card.sections.filter(shownOnBar);
-    if(ui.stop==="peek"||D.poi.card.length<c.minBlocks||vis.length<2||(c.showAt==="full"&&c.pos==="top"&&ui.stop!=="full")||(c.showFrom==="hero"&&scr.scrollTop<200))nb.style.display="none";
+    if(ui.stop==="peek"||D.poi.card.length<c.minBlocks||vis.length<2||(c.showAt==="full"&&ui.stop!=="full")||(c.showFrom==="hero"&&scr.scrollTop<200))nb.style.display="none";
     nb.className=navBarCls()+(nb.classList.contains("hintring")?" hintring":"");COMPONENTS.navBar.fit(nb)}
   [".card-contents",".ts-sheet__head--peek"].forEach(function(k){var o=ph.querySelector(k);if(o)o.remove()});
   if(inCard&&overlayOn("contents")&&D.card.ctl.contents.on){ph.insertAdjacentHTML("beforeend",contentsSheet())}});
-scr.addEventListener("scroll",function(){if(ui.view!=="main")return;var nb=document.getElementById("navbar"),c=D.card.ctl.bar;if(nb&&c.on&&c.showFrom==="hero"&&ui.stop!=="peek"&&ui.stop!=="closed"){var was=nb.style.display;nb.style.display=scr.scrollTop<200?"none":"";if(was&&!nb.style.display)COMPONENTS.navBar.fit(nb)}
+scr.addEventListener("scroll",function(){if(ui.view!=="main")return;var nb=document.getElementById("navbar"),c=D.card.ctl.bar;if(nb&&c.on&&c.showFrom==="hero"&&ui.stop!=="peek"&&ui.stop!=="closed"){var was=nb.style.display;nb.style.display=scr.scrollTop<200||c.showAt==="full"&&ui.stop!=="full"?"none":"";if(was&&!nb.style.display)COMPONENTS.navBar.fit(nb)}
   var st=ph.querySelector(".card-sticky");if(st&&D.card.ctl.stickySlide){var y=scr.scrollTop,dir=y>(ui._lastY||0);st.classList.toggle("away",dir&&y>40&&y<scr.scrollHeight-scr.clientHeight-20);ui._lastY=y}},{passive:true});
 ph.addEventListener("click",function(e){var t=e.target;
   if(t.closest("[data-navmore]")){e.stopPropagation();setOverlay("contents",true);renderPhone(true);return}

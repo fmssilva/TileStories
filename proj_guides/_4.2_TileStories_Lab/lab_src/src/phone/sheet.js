@@ -11,6 +11,7 @@ on("renderPhone.after",function(keep){var inWall=ui.view==="main";
   scr.style.overflowY=inWall&&ui.stop==="peek"?"hidden":"auto";
   var gb=document.getElementById("grab");if(!gb){gb=document.createElement("div");gb.id="grab";gb.innerHTML=compHtml("sheet",{part:"grab"});ph.appendChild(gb);initGrab(gb)}
   gb.style.display=inWall&&ui.stop!=="closed"&&ui.stop!=="peek"&&!devLand()&&compOpt("sheet","grabber")==="on"?"":"none";gb.style.top=top+"px";grabOver();
+  ph.classList.toggle("no-grab",compOpt("sheet","grabber")!=="on");
   var nb=document.getElementById("navbar");if(inWall&&(ui.stop==="closed"||ui.stop==="peek"))nb.style.display="none";
   var lp=ph.querySelector(".ts-locate");if(lp&&inWall&&(ui.stop==="closed"||ui.stop==="peek"))lp.remove();
   topBand();stickyAction()});

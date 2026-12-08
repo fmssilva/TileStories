@@ -28,7 +28,7 @@ const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? FAM : process.env
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info).slice(0, 1200) : '')); };
   const tsec = n => console.log('TIME ' + n + ' ' + Math.round((Date.now() - T0) / 1000) + ' s');
   const until = async (cond, ms) => { const t = Date.now(); while (Date.now() - t < (ms || 3000)) { if (await R('!!(' + cond + ')')) return true; await W(60) } return false };
-  if (MUT.includes('mini')) await R('var _mh=miniHtml;miniHtml=function(){return _mh().replace(/data-cmini="wall"/,"data-cmini=\\"x\\"")};""');
+  if (MUT.includes('mini')) await R('var _mh=miniHtml;miniHtml=function(){return _mh().replace(/data-cmini="open"/g,"data-cmini=\\"x\\"")};""');
   if (MUT.includes('capsule')) await R('gcapPaused=function(){return false};""');
   if (MUT.includes('stop')) await R('D.guide.stopUndo="toast";""');
   if (MUT.includes('popout')) await R('stepMediaOf=function(){return null};""');
@@ -50,13 +50,13 @@ const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? FAM : process.env
 
   // ---------- [mini] ----------
   await open(); await minimise(); const m1 = await state();
-  await tap('.cmini [data-cmini="wall"]'); await W(300); const m2 = await state();
-  await tap('.cmini [data-cmini="down"]'); await W(300); const m3 = await state();
+  await tap('.cmini [data-cmini="open"]'); await tap('.scr .ts-topbar [data-cw="wall"]'); await W(400); const m2 = await state();   // round L-DC3: the card header's Wall toggle puts it on the wall (the Mini has X, name, up only)
+  await tap('.cmini [data-cmini="open"]'); await W(300); const m3 = await state();
   await R(base); await tour(); const m4 = await state();
   await tap('.cmini [data-cmini="open"]'); await W(300); const m5 = await J('ui.stop');
-  ok('[mini] one Mini, two states: minimised (X, name, Put it on the wall, in the bar\'s place, the top row, no dock), on the wall (⌄, the panel, the top row), ⌄ back; the guide adds the capsule, -10 s and the caption; the name opens Half',
-    m1.mini === 1 && !m1.wall && m1.x && m1.name && m1.toWall && !m1.bar && m1.top && !m1.dock && m2.mini === 1 && m2.wall && m2.down && !m2.toWall && m2.panel && m2.top && !m2.bar &&
-    m3.mini === 1 && !m3.wall && m3.stop === 'peek' && !m3.panel && m4.cap && m4.b10 && m4.caption && !m4.dock && m5 === 'half', { m1, m2, m3, m4, m5 });
+  ok('[mini] one Mini, two states: minimised (X, name, up, in the bar\'s place, the top row, no dock), on the wall by the card header\'s Wall (⌄, the panel, the top row), ⌄ back; the guide adds the capsule, -10 s and the caption; the name opens Half',
+    m1.mini === 1 && !m1.wall && m1.x && m1.name && !m1.toWall && !m1.bar && m1.top && !m1.dock && m2.mini === 1 && m2.wall && !m2.down && !m2.toWall && m2.panel && m2.top && !m2.bar &&
+    m3.mini === 0 && !m3.wall && m3.stop === 'half' && !m3.panel && m4.cap && m4.b10 && m4.caption && !m4.dock && m5 === 'half', { m1, m2, m3, m4, m5 });
   tsec('mini');
 
   // ---------- [capsule] ----------

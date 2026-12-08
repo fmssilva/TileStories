@@ -8,6 +8,7 @@ const url = labUrl('#probe');
   const errs = []; p.on('pageerror', e => errs.push(e.message));
   await p.goto(url); await p.waitForFunction(() => window.LAB, null, { timeout: 20000 }); await p.evaluate(() => window.LAB.run('setWall("ribeira");""')); await p.waitForTimeout(400);
   const R = src => p.evaluate(s => LAB.run(s), src);
+  await R('D.app.components.sheet.grabber="on";renderPhone(false);""');   // round L-DC3: the grabber is Off by default (WP-112); this test is of its gestures
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
   const open = async (stop, y) => { await R(`ui.view="main";ui.stop="${stop}";setOverlay("settings",false);renderAll(false)`); await p.waitForTimeout(700); if (y) { await R(`scr.scrollTop=${y}`); await p.waitForTimeout(300); } };
   const stop = () => R('ui.stop'), view = () => R('ui.view');

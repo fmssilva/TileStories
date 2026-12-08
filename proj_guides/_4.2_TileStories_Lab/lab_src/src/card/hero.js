@@ -13,7 +13,7 @@ function heroLineHtml(){var own=D.poi.hero.line;if(own)return esc(L(own));var p=
   return'<span class="hero__cat" data-cat="'+esc(c.key)+'">'+uiIcon(c.symbol)+'</span><span class="hero__catw">'+esc(L(c.name))+(cs?" · "+esc(L(cs.row.name)):"")+'</span>'}
 function heroH(){var H=devH();if(devLand())return 300;return Math.max(220,H-stopTop(ui.stop==="peek"||ui.stop==="closed"?"half":ui.stop))}
 function barAfterHero(){var nb=document.getElementById("navbar"),c=D.card.ctl.bar;if(!nb||ui.view!=="main"||!c.on||c.showFrom!=="hero"||ui.stop==="peek"||ui.stop==="closed")return;
-  var hero=scr.querySelector(".hero"),past=hero?scr.scrollTop>hero.offsetHeight-140:true;if(!past)nb.style.display="none";else if(D.poi.card.length>=c.minBlocks&&D.card.sections.filter(shownOnBar).length>=2&&nb.style.display){nb.style.display="";COMPONENTS.navBar.fit(nb)}}
+  var hero=scr.querySelector(".hero"),past=hero?scr.scrollTop>hero.offsetHeight-140:true;if(!past||c.showAt==="full"&&ui.stop!=="full")nb.style.display="none";else if(D.poi.card.length>=c.minBlocks&&D.card.sections.filter(shownOnBar).length>=2&&nb.style.display){nb.style.display="";COMPONENTS.navBar.fit(nb)}}
 on("renderPhone.after",function(keep){fitHero();heroPaint();barAfterHero();heroDepth()});
 /* ----- guidance round 16b: a point's own picture, a crop of the wall painting around that point (the developer: the Torreão, the Terreiro
    do Paço and the Tagus showed the Ribeira's hero). D.poi.hero.crop = {wall, at (the wall's point), h (the crop's height, a fraction of the

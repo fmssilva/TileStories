@@ -152,7 +152,7 @@ const MUT = !!process.env.MUTATE && process.env.MUTATE !== 'v1e' && process.env.
   await R('D.app.main.miniPlayer="above";miniPaint();""'); await W(300);   // round V7d3: the Mini's place Above the bar (the default replaces it: test16i)
   const mini = await J('({stop:ui.stop,on:G.on,mini:!!ph.querySelector(".cmini"),top:!!ph.querySelector(".mainc .mn-search"),bar:!!ph.querySelector(".mainc .mn-bar"),dock:(function(){var d=ph.querySelector(".gdock");return!d||getComputedStyle(d).display==="none"})(),' +
     'above:(function(){var m=ph.querySelector(".cmini"),n=ph.querySelector(".mn-bar .ts-navbar");return!!m&&!!n&&m.getBoundingClientRect().bottom<=n.getBoundingClientRect().top+1})()})');
-  await tap('#ph .cmini [data-cmini="wall"]'); await W(600);
+  await tap('#ph .cmini [data-cmini="open"]'); await tap('#ph .scr .ts-topbar [data-cw="wall"]'); await W(600);   // round L-DC3: the card header's Wall (the Mini has X, name, up)
   const toWall = await J('({wt:!!ui.wt&&ui.wt.where,stop:ui.stop,on:G.on})');
   await R('if(ui.wt)wtToCard();""'); await W(500);
   const backCard = await J('({stop:ui.stop,where:ui.wt&&ui.wt.where})');

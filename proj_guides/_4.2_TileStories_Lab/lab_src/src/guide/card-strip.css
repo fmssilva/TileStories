@@ -1,0 +1,15 @@
+/* The guide's panel in the card (guide/card-strip.js; WP-123..125): the soft panel at the card's foot, full width, the line said now over its
+   row; the options trimmed (no handle, no head: the chevron stands in the corner). While it shows, one Azu: the hero's, the floating one and
+   the ✦ hide. Tokens only (the dock's panel glass --ts-panel). */
+.gdock.lk-ink.h-mini.gd-strip{left:var(--ts-space-3);right:var(--ts-space-3);bottom:var(--ts-space-3);transform:none;width:auto;height:auto;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;
+  padding:var(--ts-space-1) var(--ts-space-2);border-radius:var(--ts-radius-xl)}
+.gd-strip .gs-cap{overflow:hidden;padding:var(--ts-space-2) var(--ts-space-3) 0;min-width:0}
+.gd-strip .gs-cap .gd-tp.tp-mini .tw.on{background:none;box-shadow:inset 0 calc(var(--ts-line-width) * -2) 0 var(--ts-accent);border-radius:0;padding:0;margin:0}
+.gd-strip .gs-row{gap:var(--ts-space-1);justify-content:space-between}
+.gd-strip .gs-row .gd-ring{cursor:pointer}
+.gd-strip .gs-row .gd-line.gs-wave{flex:1 1 auto;justify-content:center}
+.gd-strip .gs-row .gd-bars{height:var(--ts-space-6)}
+#ph.gs-on .hsazu,#ph.gs-on .azfab,#ph.gs-on .mascot,#ph.gs-on .gbtn-wrap,#ph.gs-on .gd-hide{visibility:hidden!important}
+/* the options, trimmed: the text starts at the panel's top, the chevron in the corner */
+.gdock.gd-trim:not(.h-mini){padding-top:var(--ts-space-4)}
+.gdock.gd-trim .gd-small{position:absolute!important;top:var(--ts-space-1);right:var(--ts-space-1);z-index:1}

@@ -7,7 +7,7 @@
    card on the wall: world/card-wall.js; a tour to the wall: world/world-tour.js wtFromCard). Settings left the card: the wall's gear and You */
 var CARD_TOP_ACT={lead:"cardclose",trail:"cardmin"};
 function cardTopAria(){return{lead:TXT("card_close"),trail:TXT("card_min")}}
-function cardPinnedPair(){return compHtml("topBar",{lead:"close",trail:"down",surface:"over-media",act:CARD_TOP_ACT,aria:cardTopAria(),mid:cardWhereHtml("screen",false)})}
+function cardPinnedPair(){return compHtml("topBar",{lead:"close",trail:"down",surface:"over-media",act:CARD_TOP_ACT,aria:cardTopAria(),mid:cardWhereHtml(ui.stop==="full"?"screen":"",false)})}
 /* the Screen ‖ Wall toggle (one control, both ways: the card's header, the Mini, the card on the wall): where the card shows now pressed; shown
    when the card's place is on the wall (Detail Card › 4.6 › Top Bar › Screen and wall toggle). icons: the Mini's, icons only. Unity: a
    SegmentedView of two IconButtonViews on the light glass. Round V1e: its icons onScreen ‖ onWall, each read alone (the Mini shows one) */

@@ -62,7 +62,7 @@ componentDef("card",{name:"Card",family:"surfaces",cls:"ts-card",home:{node:"2.7
 /* ----- Sheet and grabber ----- */
 var SHEET_STOPS=["peek","half","full"];
 componentDef("sheet",{name:"Sheet and grabber",family:"surfaces",cls:"ts-sheet",unity:"SheetView (host-free, in Components/; PoiCardSheetView uses it); SheetStopRule's stops",
-  options:[fxPickOption("enter","enter_panel","Entrance"),{key:"grabber",label:"Grabber",values:["on","off"],labels:["On","Off"],def:"on",help:"The handle on the sheet's top (36 x 5 pt in a 48 pt target, call 15 E4); a tap moves it one stop. Off: the sheet moves by its own controls."},
+  options:[fxPickOption("enter","enter_panel","Entrance"),{key:"grabber",label:"Grabber",values:["on","off"],labels:["On","Off"],def:"off",help:"The handle on the sheet's top (36 x 5 pt in a 48 pt target, call 15 E4); a tap moves it one stop. Off (the default, WP-112): the sheet moves by its own controls and the card's header rises into the handle's strip."},
     {key:"opensAt",label:"Opens at",values:["peek","half","full"],labels:["Peek","Half","Full"],def:"half",help:"The stop a sheet opens at: Peek (its title row), Half, Full (the scrim behind it)."},
     compMaterialOption(["solid","glass","balloon"],"solid","What a sheet wears: Solid, the card's ground (the default), or Glass.")],
   /* V7b: its states: its rows, loading (the skeleton), empty, error (Try again); drawn in a small screen each */

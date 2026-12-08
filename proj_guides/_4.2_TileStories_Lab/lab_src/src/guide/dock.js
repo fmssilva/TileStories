@@ -145,7 +145,7 @@ function dockOpen(L,h,ts){var n=D.tour.guideSteps.length,st=D.tour.guideSteps[G.
      the words full width at 18 px, the controls in one row */
   return dkHandle(h)+'<div class="gd-head">'+dkAv()+dkEye(lab,false)+'<span class="gd-sp"></span>'+dkAa()+dkAll(h,"all")+dkSmall()+'</div>'+'<div class="gd-wrow">'+dkWords(h,"ink")+'</div>'+
     '<div class="gd-where gd-hrow">'+dkTimeHtml("el")+dkSeek("dots")+dkTimeHtml("tot")+'</div>'+dkCtl()+dkChips(false)+'<div class="gd-askrow">'+dkForm()+dkTalk(ts)+'</div>'+dkHint(ts)}
-function dockHtml(h){var L=dkLook(),ts=talkState();return h==="mini"?dockMini(L):dockOpen(L,h,ts)}
+function dockHtml(h){var L=dkLook(),ts=talkState();return h==="mini"?(gsOn()?gsHtml():dockMini(L)):dockOpen(L,h,ts)}
 /* ----- the progress, the time and the ring follow the voice (4 times a second); a drag on the bar holds them (guide/controls.js) ----- */
 function dkTick(){var d=ph.querySelector(".gdock");if(!d||!G.on)return;var T=dkTimes(),el=dkElapsed(T),sh=dkShare(),f=T.tot?el/T.tot:0;
   if(!G.seekDrag){var sk=d.querySelector(".gd-seek");if(sk){sk.querySelectorAll("[data-gseg]").forEach(function(s){var j=+s.dataset.gseg;s.className=j<G.i?"done":j===G.i?"now":"";var b=s.firstChild;if(b)b.style.width=(j<G.i?100:j===G.i?sh*100:0).toFixed(1)+"%"});
@@ -171,7 +171,7 @@ on("renderGuide.after",function(text){var old=ph.querySelector(".gdock"),oldR=ol
   var cap=ph.querySelector(".gcap"),bar=ph.querySelector(".gbar"),ask=ph.querySelector(".gask");if(bar)bar.remove();if(ask)ask.remove();
   var st=D.tour.guideSteps[G.i],t=text!=null?text:stepText(st),own=cap&&!blockWords(t);G.tpText=t;if(G.askOpen&&ui.dockH!=="full")ui.dockH="full";if(ui.dockH!=="peek")G.typing=false;
   /* round V7f1: the card minimised or on the wall is the one Mini (card/mini-player.js: the capsule, -10 s, the caption): no dock, no bubble */
-  var ts=talkState(),compact=ui.dockH==="compact",minied=typeof miniOn==="function"&&miniOn(),L=dkLook(),line=L==="paper"||L==="prompter",d=null;
+  var ts=talkState(),compact=ui.dockH==="compact",minied=typeof miniOn==="function"&&miniOn(),L=gsOn()&&ui.dockH==="mini"?"ink":dkLook(),line=L==="paper"||L==="prompter",d=null;
   if(!compact&&!minied){d=document.createElement("div");d.className="gdock h-"+ui.dockH+" lk-"+L+pipe("dock.cls","");d.dataset.h=ui.dockH;d.dataset.look=L;d.setAttribute("role","region");d.setAttribute("aria-label",TXT("dock_label"));d.innerHTML=dockHtml(ui.dockH);ph.appendChild(d)}
   /* the words: Azu's own in its bubble (Compact; Mini of a Look with no line), else in the panel; a block's words are lit in the block */
   /* round 21: at Mini and Compact a tour's words go where Speech on screen › Words during a tour says (guide/teleprompter.js):

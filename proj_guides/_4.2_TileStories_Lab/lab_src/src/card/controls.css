@@ -29,5 +29,6 @@
 .ts-topbar--over-media .ts-topbar__mid{display:flex;justify-content:center}
 /* the card's header over the hero sits a step under the sheet's grabber (the toggle in the middle met its line) */
 .scr > .ts-topbar--over-media .ts-topbar__bar{translate:0 var(--ts-handle-height)}
+.no-grab .scr > .ts-topbar--over-media .ts-topbar__bar{translate:none}
 .ts-topbar--over-media .ts-topbar__bar,.ts-topbar--over-media .ts-topbar__mid{pointer-events:none}
 .ts-topbar--over-media .ts-topbar__bar > .ts-ibtn,.ts-topbar--over-media .cw-tog{pointer-events:auto}

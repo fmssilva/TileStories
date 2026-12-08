@@ -31,7 +31,8 @@ function miniHtml(){var h=D.poi.hero,pic=mediaSrc(h.pic||"media:paco_hero"),talk
   var ctl=talk?(miniCapsuleHere()?gcapHtml({b10:true,hook:"cmini__gcap"}):G.on?dkSkip("back10","cmini__b10"):"")+(D.guide.miniCtl==="pausestop"&&G.on?dkStopB("cmini__stop"):""):"";
   /* round V7f2: the card on the wall moved or sized by the visitor: Back to its place, before ⌄ (only while it is moved) */
   var home=miniWall()&&wpMoved(ui.cw)?compHtml("chip",{label:TXT("cw_home"),attrs:' data-cmini="home"'}):"";
-  var end=miniWall()?home+compHtml("iconButton",{icon:"down",size:"s",aria:TXT("mini_off_wall"),attrs:' data-cmini="down"'}):typeof cwCan==="function"&&cwCan()&&D.card.ctl.top.where?compHtml("iconButton",{icon:"toWall",size:"s",aria:TXT("mini_to_wall"),attrs:' data-cmini="wall"'}):"";
+  /* round L-DC3 (WP-110): X, name, up: the one way back to the card on the screen, with or without the tablet (WP-107's Back to its place stays until it is decided) */
+  var end=home+compHtml("iconButton",{icon:"up",size:"s",aria:TXT("mini_open_here"),attrs:' data-cmini="open"'});
   return'<div class="gd-mrow gd-main">'+compHtml("iconButton",{icon:"close",size:"s",aria:TXT("card_close"),attrs:' data-cmini="close"'})+
     '<span class="gd-line cmini__line" data-cmini="'+(line?"pp":"open")+'" role="button" tabindex="0" aria-label="'+esc(L(h.title))+" · "+TXH(line?(G.paused?"gcap_resume":"gcap_pause"):"mini_open_here")+'">'+
       /* round V7f2: no photo while the capsule or Back to its place shows, so the name keeps its room (it read "The…") */
@@ -59,10 +60,8 @@ on("runStep.before",function(){if(miniOn())setTimeout(miniPaint,0)});
 /* a tap: close (asks first while the guide speaks: guide/controls.js miniStopAsk); open (the card at Half, on the screen); the wall and back */
 ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-cmini]");if(!t||!miniOn())return;e.stopPropagation();var k=t.dataset.cmini;
   if(k==="close"){if(miniTalks()&&firstAnswer("miniClose.answer")===true)return;if(miniWall())cwOff();mpopHide();cardCloseStop();return}
-  if(k==="pp"){if(G.paused)resumeTour();else{G.explicitPause=true;pauseTour();G.explicitPause=false}miniPaint();return}
-  if(k==="wall"){feedback("tap");cwShow();return}
-  if(k==="down"){feedback("tap");cwOff();sheetTo("peek");renderPhone(false);return}
   if(k==="home"){feedback("tap");wpHome(ui.cw);miniPaint();return}
+  if(k==="pp"){if(G.paused)resumeTour();else{G.explicitPause=true;pauseTour();G.explicitPause=false}miniPaint();return}
   feedback("open");if(miniWall()){cardWhere("screen");return}sheetTo("half");renderPhone(false)},true);
 
 /* ----- the media pop-out (round V7f1): a step whose block has a picture or a video shows it above the Mini until the next step; a tap
