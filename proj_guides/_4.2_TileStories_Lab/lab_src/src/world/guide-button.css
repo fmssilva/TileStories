@@ -73,7 +73,7 @@
 .azfab.az-snap{transition:left var(--ts-duration-slow) var(--ts-ease-emphasis),top var(--ts-duration-slow) var(--ts-ease)}
 .ph.ts-motion-reduced .azfab.az-snap{transition:none}
 /* round V7f1: the guide panel's one place (gbPanelPlace): a sheet above the bar, full width, --ts-guide-panel-h high; or a centred card */
-.gbmenu.gb-sheet{min-width:0;height:var(--ts-guide-panel-h);max-height:var(--ts-guide-panel-h);box-sizing:border-box;border-radius:var(--ts-radius-xl)}
+.gbmenu.gb-sheet{background:var(--ts-glass-panel);min-width:0;height:var(--ts-guide-panel-h);max-height:var(--ts-guide-panel-h);box-sizing:border-box;border-radius:var(--ts-radius-xl)}
 /* the "drop here" halo while Azu is carried over the AI button: a gap, then an accent ring (Unity: a ring element round the button, Native) */
 .gbtn.gb-drop{scale:1.08;box-shadow:0 0 0 var(--ts-space-1) var(--ts-surface),0 0 0 calc(var(--ts-space-1) + var(--ts-line-width) * 4) var(--ts-accent)}
 /* the capsule in the AI button's slot (Mini position Above the bar) */

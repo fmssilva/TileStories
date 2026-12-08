@@ -9,7 +9,7 @@
 .ts-panel__body{margin:0;font:400 var(--ts-size-body)/1.5 var(--ts-font-body);color:var(--ts-ink-2)}
 .ts-panel__lead{display:grid;place-items:center;color:var(--ts-accent-text)}
 .ts-panel__btns{display:flex;flex-wrap:wrap;gap:var(--ts-space-3);margin-top:var(--ts-space-2)}
-.ts-panel--glass{background:var(--ts-app-glass);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-app-glass-edge);
+.ts-panel--glass{background:var(--ts-glass-panel);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-app-glass-edge);
   -webkit-backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px));backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px))   /* unity: camera-glass */}
 .ts-panel--solid{background:var(--ts-panel);box-shadow:0 0 0 var(--ts-line-width) var(--ts-hair),0 var(--ts-space-1) var(--ts-space-4) var(--ts-elevation-2)   /* unity: sprite (card_block_shadow, tinted --ts-elevation-2) */}
 /* inside a card (call 24 G10): Flat, the default, is the second surface with no rim and no shadow; Raised keeps the solid panel's own */
@@ -42,6 +42,9 @@
 .ts-sheet{position:absolute;left:0;right:0;bottom:0;box-sizing:border-box;border-radius:var(--ts-radius-xl) var(--ts-radius-xl) 0 0;background:var(--ts-sheet-open);color:var(--ts-ink);
   box-shadow:0 0 0 var(--ts-line-width) var(--ts-hair),0 calc(-1 * var(--ts-space-1)) var(--ts-space-5) var(--ts-elevation-2)   /* unity: sprite (tinted --ts-elevation-2) */}
 /* sized by its own stops (a panel's sheet, the kit) */
+/* round L-AT1 (ST-84/88): the sheets wear the glass roles: the card Half/Full and the settings sheet the sheet glass, a sheet over another the stack glass */
+.ts-sheet.ts-sheet--placed,.ts-sheet.ts-sheet--sized,.scr.ts-sheet--placed,.ts-sheet__head--peek,.ts-sheet__foot{background:var(--ts-glass-sheet)}
+.ts-sheet--stacked.ts-sheet--stacked,.gbmenu.gb-sheet.ts-sheet--stacked,.ph.stop-asking .gstopask.ts-message--toast{background:var(--ts-glass-stack)}
 .ts-sheet--sized{z-index:var(--ts-layer-sheet);display:flex;flex-direction:column;gap:var(--ts-space-2);padding:0 var(--ts-space-4) var(--ts-space-4);overflow:hidden;
   transition:height var(--ts-duration-slow) var(--ts-ease)}
 .ts-sheet--sized.ts-sheet--peek{height:calc(var(--ts-handle-height) + var(--ts-row-height-2))}

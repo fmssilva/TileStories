@@ -46,8 +46,8 @@ function cwPaint(){var o=ph.querySelector(".cwall");if(o)o.remove();if(!cwOn()){
 on("renderPhone.after",cwPaint);
 on("camPaint.after",function(){if(cwOn())cwPlace(ph.querySelector(".cwall"))});
 on("miniPaint.after",function(){if(cwOn())cwPlace(ph.querySelector(".cwall"))});
-/* moved or sized by the visitor: the Mini's Back to its place shows (and goes when it is back) */
-on("wp.moved",function(st,moved){if(st===ui.cw&&!!ph.querySelector('.cmini [data-cmini="home"]')!==wpMoved(st))miniPaint();if(st===ui.cw&&!moved)cwPlace(ph.querySelector(".cwall"))});
+/* put back at its place (a double tap): the panel's own spot and size again (WP-107: the Mini has no Back to its place) */
+on("wp.moved",function(st,moved){if(st===ui.cw&&!moved)cwPlace(ph.querySelector(".cwall"))});
 /* another screen, a marker's card, a tour: the panel goes */
 on("screenChanged",function(d){if(ui.cw&&(ui.view!=="main"||ui.stop!=="closed"))cwOff()});
 on("tap.opened",cwOff);

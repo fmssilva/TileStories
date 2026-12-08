@@ -96,7 +96,7 @@ function placeNear(d){var w=ph.querySelector(".gbtn-wrap");if(!w)return;var pr=p
 function gbPanelPlace(d){if(!d)return;var gp=D.app.main.guidePanel,H=ph.offsetHeight,m=parseFloat(themeVar("--ts-space-3"))||12,g=parseFloat(themeVar("--ts-space-2"))||8,
     bar=ph.querySelector(".mn-bar .ts-navbar")||ph.querySelector(".cmini"),bb=bar&&bar.getClientRects().length?phRect(bar):null,foot=bb&&bb.w>bb.h?bb.t-g:H-m,top=parseFloat(themeVar("--ts-touch-target"))*2||88,
     h=Math.round(Math.min(foot-top,H*Math.max(20,Math.min(80,+gp.h||46))/100));
-  ph.style.setProperty("--ts-guide-panel-h",h+"px");d.classList.add("gb-sheet");d.classList.toggle("gb-sheet--card",gp.place==="card");
+  ph.style.setProperty("--ts-guide-panel-h",h+"px");d.classList.add("gb-sheet");d.classList.toggle("ts-sheet--stacked",ui.stop==="half"||ui.stop==="full");d.classList.toggle("gb-sheet--card",gp.place==="card");
   d.style.left=d.style.right=m+"px";d.style.width="auto";d.style.maxWidth="none";d.style.overflowY="auto";
   if(gp.place==="card"){d.style.bottom="auto";d.style.top=Math.round(top+(foot-top-h)/2)+"px";return}d.style.top="auto";d.style.bottom=Math.round(H-foot)+"px"}
 /* ----- the ✦'s menu: Start (or Resume) the tour, Ask by typing or talking, Ask about the view (on the wall), How does this work? (Guide ›

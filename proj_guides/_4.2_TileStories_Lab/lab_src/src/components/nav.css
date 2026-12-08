@@ -128,6 +128,7 @@
 .ts-edge__chev{display:block;width:var(--ts-edge-chevron);height:var(--ts-edge-chevron)}.ts-edge__chev svg{display:block;width:100%;height:100%;overflow:visible}
 .ts-edge__plate{fill:var(--ts-text-halo);stroke:var(--ts-on-scrim);stroke-width:1.2;stroke-opacity:.55}.ts-edge__plate--2{stroke:none}   /* the halo twice: near opaque, the gold 3:1+ even on a white wall (Unity: the look's darkest ink, opaque) */
 .ts-edge__out path{fill:none;stroke:var(--ts-text-halo);stroke-width:5.4;stroke-linecap:round;stroke-linejoin:round}
+.ts-navbar .ts-ibtn--cta{color:var(--ts-navbar-cta-ink)}  /* NB-58: the CTA glyph in its own ink (Premium light a darker gold) */
 .ts-edge__in path{fill:none;stroke:var(--ts-wall-mark);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .ts-edge__at{position:absolute;translate:-50% -50%;z-index:2;animation:tsBlink var(--ts-duration-blink) ease-in-out infinite}
 .ts-edge.stage-edge .ts-edge__at{opacity:.5}

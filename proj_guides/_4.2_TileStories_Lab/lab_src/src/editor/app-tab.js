@@ -242,13 +242,18 @@ rowDemos(function(key){var m=/^D\.app\.themes\.(\w+)$/.exec(key);if(m)return{sto
 function appGlassPct(v){return Math.round(+v*100)+" %"}
 function appGlassRows(){var st=appStyleShown(),s=themeStyle(st),mode=profileDims(scopeBarProfile()).mode,other=mode==="dark"?"light":"dark",g=themeGlassAt(st,mode),i=themeStyles().indexOf(s);
   if(!g)return rowRo("Glass material","none: its own ground","Greyed: "+(s?s.name:st)+" draws its own ground over the camera (its sticker), not a glass material; a style that wears Glass offers it.")+
-    rowRo("Glass opacity","not offered","Greyed: no glass in "+(s?s.name:st)+" (its sticker's density is its own token).");
+    rowRo("Glass opacity","not offered","Greyed: no glass in "+(s?s.name:st)+" (its sticker's density is its own token).")+
+    APP_GLASS_ROLES.map(function(r){return rowRo(r[1],"not offered","Greyed: no glass in "+(s?s.name:st)+" (its sticker is opaque).")}).join("");
   var go=themeGlassAt(st,other),fl=(ui.glassFloor||{})[st+"|"+mode],low=fl&&g.op<fl.floor-1e-9;
   return row("Glass material",psel("D.theme.styles."+i+".material",materialGlassKeys().map(function(k){return[k,materialOf(k).name]})),"The material its glass pieces wear over the camera (the bar, the top buttons, the labels, the chips, the Mini, the panels): Glass or a copy of it (1.2 Styles › Materials). Its volume, cloud and drift are the material's.")+
     row("Glass opacity · "+(mode==="dark"?"Dark":"Light"),pslider("D.app.theme.glassOpacity",0.5,1,0.01,true)+' <span class="sub" data-glass-other="'+other+'">'+(other==="dark"?"Dark":"Light")+": "+appGlassPct(go.op)+'</span>',
       "How much of the camera the glass hides, in linear light (Unity's alpha as is): one density for every glass piece. Light ‖ Dark above picks the mode it edits; "+appGlassPct(g.own)+" is the style's own. "+
       (fl?"Readability floor: "+appGlassPct(fl.floor)+", measured on the "+fl.wall+" wall (each letter: 95 % of its strokes at 4.5:1, none under 3:1).":"Its readability floor is measured when its ▸ opens the AR screen."))+
-    (low?note('<span data-glass-warn="'+mode+'">Under the readability floor: on the '+esc(fl.wall)+" wall the words on the glass need "+appGlassPct(fl.floor)+" at least. A warning: the value is kept.</span>","warn"):"")}
+    (low?note('<span data-glass-warn="'+mode+'">Under the readability floor: on the '+esc(fl.wall)+" wall the words on the glass need "+appGlassPct(fl.floor)+" at least. A warning: the value is kept.</span>","warn"):"")+
+    APP_GLASS_ROLES.map(function(r){var key="D.app.theme.glass"+r[0],go2=themeGlassRoleAt(st,other,r[0]);
+      return row(r[1]+" · "+(mode==="dark"?"Dark":"Light"),pslider(key,0.5,1,0.01,true)+' <span class="sub">'+(other==="dark"?"Dark":"Light")+": "+appGlassPct(go2)+"</span>",r[2]+" Light ‖ Dark above picks the mode it edits; "+appGlassPct(themeGlassRoleOwn(st,mode,r[0]))+" is the style's own. One cell per Theme and Mode: editing it redraws every screen. Bright light turns it near solid.")}).join("")}
+// round L-AT1 (ST-84/88/89): the glass roles beside Glass opacity: [key, row, what it covers]
+var APP_GLASS_ROLES=[["Panel","Panel glass","The glass of the panels over the camera: the guide panel, the AR panel, dialogs, notices, the wall's panels."],["Sheet","Sheet glass","The glass of the sheets: the card at Half and Full, search, settings."],["Stack","Stacked sheet glass","The glass of a sheet over another sheet or panel (the guide options over the card, the stop sheet): near solid, so what lies behind never shows through its words."]];
 /* + New material (V7c): a copy of a glass material, its options yours; read only until a style wears it (Tokens › Glass › Glass material) */
 function appNewMatOpen(){ui.nm={name:"",from:"glass",err:""};
   kPopup({id:"newmat",title:"A new material",message:"A copy of the material you pick; no part wears it until a style picks it in Tokens › Glass.",fields:appNewMatFields,
@@ -275,7 +280,7 @@ function appMatWarn(m,x,o){if(!m.glass||x.key!=="cloudLo"||o.cloud!=="on")return
   return fl&&Math.min(+o.cloudLo,+o.cloudHi)<fl-1e-9?note('<span data-cloud-warn="1">The cloud\'s thinnest density is under the readability floor ('+appGlassPct(fl)+"). A warning: the value is kept.</span>","warn"):""}
 /* the glass's opacity changes a colour token only (--ts-glass-over): the self-test's phone signature reads no computed colour, so it is classed
    behaviour for the self-test (exact key); test16b [floor] and [onetoken] prove its effect on the phone */
-BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.app\\.theme\\.glassOpacity$|"));
+BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.app\\.theme\\.glass(Opacity|Panel|Sheet|Stack)$|"));
 /* the Balloon material's options change the Balloons phone only (its frames' variables, its touches' classes): the self-test's phone is Premium,
    so they are classed behaviour (exact keys); test16d [touches] proves each one on the Playful phone by real clicks (Category dot: test16g [catdot]) */
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.app\\.materials\\.balloon\\.(outline|tape|catdot|post|lineLo|lineHi|lineBreaks|volume)$|"));
@@ -283,7 +288,7 @@ rowDemos(function(key){if(key==="D.app.materials.balloon.outline")return{wait:0,
   if(key==="D.app.materials.balloon.tape")return{wall:true,wait:0,act:function(){cwDemo()},ring:".cw-b--front"};
   if(key==="D.app.materials.balloon.post")return{wall:true,wait:0,act:function(){kitSpecOpen("e")},ring:"#world"};
   if(key==="D.app.materials.balloon.catdot")return{wall:true,wait:0,act:function(){goScreen("main",{stop:"closed"});renderPhone(false)},ring:".mn-ptr|#world"}});
-rowDemos(function(key){if(key==="D.app.theme.glassOpacity"||/^D\.theme\.styles\.\d+\.material$/.test(key)||/^D\.app\.materials\./.test(key))return{wall:true,wait:0,act:function(){kitSpecOpen("e")},ring:".ar-panel|.cmini"}});
+rowDemos(function(key){if(/^D\.app\.theme\.glass(Opacity|Panel|Sheet|Stack)$/.test(key)||/^D\.theme\.styles\.\d+\.material$/.test(key)||/^D\.app\.materials\./.test(key))return{wall:true,wait:0,act:function(){kitSpecOpen("e")},ring:".ar-panel|.cmini"}});
 /* ----- round V7d: 1.2.1 Tokens › Balloon: the style's drawn pieces, its own values in the bar's mode (the line, the wobble, the lips, the
    hard shadow, the shine, the big corners: core/theme.js, Balloons) and the material's options (Materials › Balloon). A style that wears
    no Balloon (Glass) shows the rows greyed with the reason (the V7c pattern, mirrored) ----- */
