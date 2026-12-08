@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UAR1 · Ecrã RA no Unity hoje</title>
+<style>
+  body{font-family:system-ui,Segoe UI,sans-serif;margin:0;background:#f4f2ee;color:#1d1d22;line-height:1.45}
+  main{max-width:1120px;margin:0 auto;padding:24px 18px 60px}
+  h1{font-size:26px;margin:0 0 4px} h2{font-size:20px;margin:34px 0 8px;border-top:1px solid #d6d2ca;padding-top:18px}
+  .sub{color:#555;margin:0 0 14px}
+  ul{margin:6px 0 12px;padding-left:20px} li{margin:3px 0}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+  .tabs button{border:1px solid #bbb;background:#fff;border-radius:18px;padding:6px 14px;font-size:14px;cursor:pointer}
+  .tabs button.on{background:#1d2a6b;color:#fff;border-color:#1d2a6b}
+  figure{margin:8px 0 0} figure img{width:100%;max-width:1056px;display:block;border-radius:8px}
+  figcaption{font-size:13px;color:#555;margin-top:4px}
+  table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
+  th,td{border:1px solid #ddd;padding:7px 9px;text-align:left;vertical-align:top} th{background:#ece9e2}
+  .who{font-weight:600;white-space:nowrap}
+</style>
+</head>
+<body>
+<main>
+<h1>UAR1 · O ecrã RA básico no Unity hoje</h1>
+<p class="sub">Confirmar os 4 aspetos: Premium claro · Premium escuro · Playful claro · Playful escuro. Telemóvel ao alto, 390 de largura, 2x. Unity à esquerda, Lab à direita. Cerca de 5 min.</p>
+<div class="tabs" id="tabs"></div>
+
+<h2>1 · Ecrã RA em repouso</h2>
+<ul>
+  <li>Linha de cima: pesquisa com filtros, roda dentada, botão RA. Marcadores sobre a foto da parede. Barra Explorar · ✦ · Tu com o ✦ aceso (CTA).</li>
+  <li>A ver: a barra lê-se bem nos 4? o ✦ aceso nota-se no escuro?</li>
+</ul>
+<figure><img data-k="rest" alt="Ecrã RA em repouso, Unity e Lab"><figcaption>Unity: foto da parede plana (sem RA), zoom 1,4. Lab: parede curta.</figcaption></figure>
+
+<h2>2 · Barra de navegação · estados</h2>
+<ul>
+  <li>De cima para baixo: nenhum aceso · ✦ aceso (CTA) · um escolhido (Unity: barra do cartão com «About» escolhido, que afunda; Lab: «You» escolhido).</li>
+  <li>O ✦ escolhido (CTA + Selecionado) aparece no ponto 3, na última linha da galeria.</li>
+</ul>
+<figure><img data-k="nav" alt="Estados da barra, Unity e Lab"><figcaption>O Unity segue NB-18/19/20 (só o escolhido afunda; o CTA fica maior, aceso, sem deformar a barra).</figcaption></figure>
+
+<h2>3 · Botões: Normal · CTA · Selecionado · CTA + Selecionado, e o brilho CTA</h2>
+<ul>
+  <li>Botão de ícone (Media, Guia), botão Guia, a fila do On tap, a barra com Explorar escolhido e o ✦ aceso e depois escolhido.</li>
+  <li>A ver: o brilho dourado vê-se nos 4 aspetos? o Selecionado lê-se no escuro?</li>
+</ul>
+<figure><img data-k="states" alt="Estados dos botões, Unity e Lab"><figcaption>Unity: página States da galeria de componentes. Lab: quadro OT5 (st__).</figcaption></figure>
+
+<h2>4 · Cartão a meio sobre o ecrã RA</h2>
+<figure><img data-k="half" alt="Cartão a meio, Unity e Lab"><figcaption>Unity: St George's Castle. Lab: The Ribeira Palace.</figcaption></figure>
+
+<h2>5 · On tap aberto (como está hoje)</h2>
+<figure><img data-k="ontap" alt="On tap aberto, Unity e Lab"><figcaption>Unity 1x (prints OnTapSceneTests de hoje, 01:51). Lab: otl/open_*.</figcaption></figure>
+
+<h2>Diferenças Unity · Lab (e o que recomendo)</h2>
+<table>
+<tr><th>#</th><th>Diferença</th><th>Recomendado</th></tr>
+<tr><td>1</td><td><span class="who">Unity difere:</span> o Azu não aparece no ecrã RA em repouso. O Lab mostra-o a flutuar em baixo à esquerda (AR-09). No Unity só existe a cápsula do guia durante o tour.</td><td>Fazer o Azu flutuante no bloco M5 (guia), na casa decidida em AR-09.</td></tr>
+<tr><td>2</td><td><span class="who">Unity difere:</span> os marcadores ficam pequenos e sem etiqueta com nome. O Lab mostra pílulas com nome (The Domed church, Castle Hill).</td><td>Ver no domínio Marcadores/parede (nível LOD das etiquetas). Não mexer nesta ronda.</td></tr>
+<tr><td>3</td><td><span class="who">Unity difere:</span> o campo de pesquisa não tem microfone. O Lab tem micro + filtros.</td><td>Juntar o micro como ferramenta do campo (AR-02/AR-04).</td></tr>
+<tr><td>4</td><td><span class="who">Unity difere:</span> há botões de zoom (+ · ⤢ · −) à direita e a pílula «Through time» em baixo à esquerda. O Lab em repouso não tem zoom e mostra a etiqueta «Reconstruction».</td><td>Confirmar: os botões de zoom ficam ligados por omissão no Unity? Rec.: deixá-los desligados por omissão, como no Lab (D.app.main.zoom.buttons).</td></tr>
+<tr><td>5</td><td><span class="who">Unity difere:</span> o ícone do botão RA é só o cubo. O Lab desenha o cubo dentro dos 4 cantos da câmara (AR-13).</td><td>Trocar o ícone no Unity (AR-13).</td></tr>
+<tr><td>6</td><td><span class="who">Lab difere:</span> no Premium claro o ✦ aceso do Lab é um disco azul-marinho e o escolhido é uma pílula cinzenta («You»). O Unity segue AT-25 + NB-18/19 (face normal com brilho dourado; o escolhido afunda).</td><td>O Unity é a referência. O Lab (components/nav.css) acompanha quando a barra voltar a ser mexida.</td></tr>
+<tr><td>7</td><td><span class="who">Unity difere:</span> o cartão abre a meio com «About» escolhido na barra do cartão. NB-02 diz que abre sem secção escolhida. O Lab a meio nem mostra a barra (mostra Ecrã | Parede).</td><td>Pôr no Unity: abrir sem secção escolhida (NB-02). A barra a meio fica para o domínio Cartão.</td></tr>
+<tr><td>8</td><td><span class="who">Unity difere:</span> o cabeçalho do cartão a meio repete o título (barra de cima + título grande) no Premium escuro e nos dois Playful. No Premium claro não repete. No Playful escuro, a linha «Lisbon · 11th century…» fica por baixo do título do cabeçalho e lê-se meio cortada.</td><td>Esconder o título do cabeçalho enquanto o título grande se vê, nos 4 aspetos. Corrigir a sobreposição no Playful escuro.</td></tr>
+<tr><td>9</td><td><span class="who">A verificar:</span> no Unity, com a foto da parede plana (sem RA), abrir um cartão deixa o fundo cinzento por cima do cartão: a foto desaparece. Visto no rig de prints; pode ser um bug real do modo sem RA.</td><td>Confirmar no tablet. Se acontecer lá, corrigir no domínio Contentor no mundo / sessão RA.</td></tr>
+<tr><td>10</td><td><span class="who">Unity difere (pouco):</span> no Playful, CTA + Selecionado não tem o aro escuro grosso do Lab. Só o brilho e os raios marcam o CTA. No Playful escuro o Guia Normal fica castanho-escuro e quase igual ao CTA.</td><td>Aceitável. Rec.: aro de CTA+Sel. como no Lab, e Guia Normal mais claro no Playful escuro.</td></tr>
+<tr><td>11</td><td><span class="who">Unity difere:</span> o Premium escuro mostra o Selecionado a dourado, tal como o Lab (o acento no escuro é o dourado). CTA e Selecionado ficam ambos dourados.</td><td>Manter (igual ao Lab). Confirmar que te serve.</td></tr>
+</table>
+
+<h2>Por fazer nesta página</h2>
+<ul>
+  <li>O ✦ escolhido na barra real do ecrã (toque no ✦ com o painel do guia aberto) não foi captado: houve ordem de velocidade. O mesmo estado aparece na galeria (ponto 3, última linha).</li>
+  <li>O estado «premido» (pressed) é movimento (AT-09) e não aparece num print parado.</li>
+  <li>O On tap no Unity está a 1x (prints de hoje). Os restantes estão a 2x.</li>
+</ul>
+</main>
+<script>
+  const looks=[['premium_light','Premium claro'],['premium_dark','Premium escuro'],['playful_light','Playful claro'],['playful_dark','Playful escuro']];
+  const tabs=document.getElementById('tabs');
+  function show(lk){document.querySelectorAll('img[data-k]').forEach(i=>i.src='uar1/'+i.dataset.k+'_'+lk+'.jpg');
+    tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.lk===lk));}
+  looks.forEach(([k,n])=>{const b=document.createElement('button');b.textContent=n;b.dataset.lk=k;b.onclick=()=>show(k);tabs.appendChild(b);});
+  show('premium_light');
+</script>
+</body>
+</html>
