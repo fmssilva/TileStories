@@ -75,13 +75,16 @@ namespace TileStories.Card
             _photoPath = photoPath ?? "";
         }
 
+        // Its look is CardParts.uss (it keeps its size in the Mini's row)
+        public const string GuideButtonClass = "poi-card-mini__guide";
+
         public void Bind(TsMini mini)
         {
             _mini = mini;
             _play = new TsIconButton("play", "glass", "s", OnPlay) { name = AudioButtonName };
             mini.Controls.Add(_play);
             _guide = new TsAvatarButton(AvatarBadgeRule.S, OnGuide) { name = GuideButtonName, State = AvatarState.Cta };
-            _guide.style.flexShrink = 0f;
+            _guide.AddToClassList(GuideButtonClass);
             _guide.tooltip = AppWords.Get("main_bar_guide");
             PoiCardHost.DressGuideFace?.Invoke(_guide.Face);
             mini.Controls.Add(_guide);

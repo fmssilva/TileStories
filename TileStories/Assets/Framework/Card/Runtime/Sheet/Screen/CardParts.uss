@@ -871,3 +871,6 @@
 .card-full-view__block {
     flex-grow: 1;
 }
+
+/* The Guide button in the audio Mini keeps its size in the Mini's row */
+.poi-card-mini__guide { flex-shrink: 0; }
