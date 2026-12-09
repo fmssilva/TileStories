@@ -30,6 +30,19 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. Página: `design_r
 - [ ] DC-22 · Ao longo da leitura o CTA do guia é oferecido de forma simples, clara e wow · Dev 09 dez (comentários DC1) · card, guide
 - [ ] DC-23 · Confirmar no Unity a barra de navegação a deformar conforme a tab App · Dev 09 dez (comentários DC1) · NB (Unity)
 
+- [ ] DC-24 · Média = opção A «Mosaico + tipos»: Galeria (fotos, vídeos, áudios num mosaico 1 grande + pequenas, «+N», «See all N»; filtros All · Photos · Videos · Audio só com ≥ 2 tipos) → Antes e agora → 3D → 360; ordem por omissão, o autor muda · rec. · DC2-M · media/gallery.js, GalleryBlockView
+- [ ] DC-25 · Sub-row da Média: Média escolhida e subida (NB-06) salta para a secção e sobe por trás da barra a Sub-row compacta (1.2.4) com os tipos presentes (Gallery · Then & now · 3D · 360°, como no On tap); tocar salta e marca; a marca segue o bloco à vista; fecha com ⌄ (OT-104), ao sair da secção ou noutro separador; Reduzir movimento sem animação · rec. · DC2-M · card/controls.js, SubRowView
+- [ ] DC-26 · Tab App 1.2.4 Sub-row: opção «Direction: Down · Up» (Up: linha do lado da barra, placa entra por trás) · rec. · DC2-M · components/nav.js, SubRowView
+- [ ] DC-27 · Com a Sub-row aberta o pino Locate sai do canto e volta ao fechar · rec. · DC2-M · card/locate.js
+- [ ] DC-28 · Um só visualizador de média em ecrã inteiro (imagem · vídeo · áudio), desliza para a seguinte, faixa de miniaturas com etiquetas; vídeo com legendas, pausa, tempo, som; 4.6 «Picture viewer» + «Video player» → «Media viewer» · rec. · DC2-M · media/gallery.js, MediaViewer
+- [ ] DC-29 · Áudio na Galeria como linha larga (capa, «Audio · 3:11 · 3 chapters», ▶); o ▶ toca no cartão e o Mini segura-o; a linha abre o visualizador com capítulos em lista; o bloco Audio Guide passa a registo de áudio com capítulos · rec. · DC2-M · card/blocks.js
+- [ ] DC-30 · 3D com a média dentro: pontos numerados (imagem + tipo, 44 pt) nas partes do modelo; tocar voa a câmara e abre painel pequeno; «Tour the model · N stops» percorre-os com o Azu a dizer a legenda (ideia Prezi); 4.3 › 3D Model ganha «Media inside» e «Tour»; Unity: spike de UI projetada · rec. · DC2-M · media/model-points.js
+- [ ] DC-31 · Barra do cartão: «Play» → «Games» (ícone estrela, jogos); Listen sai de 4.2 · rec. · DC2-M · card/sections.js
+- [ ] DC-32 · Lugar pobre: Sub-row só com ≥ 2 tipos; só fotos = mosaico sem filtros; uma foto = a do herói, sem secção Média (DC-13) · rec. · DC2-M
+- [ ] DC-33 · Fora por omissão: B um bloco por tipo (cartão longo), C «história em média» (fica opção da Galeria «Open as: Viewer · Story»), D tudo dentro do 3D (só lugares com modelo) · rec. · DC2-M
+- [ ] DC-34 · Dados: registos `Data/media/<home>.json` (kind picture|video|audio, file, caption, credit, length, chapters[], part) + lista ordenada `places/<id>.json › media[]`; 3D `points[] {part|at, media}`; Audio Guide e vídeo da história migram para registos · rec. · DC2-M
+- [ ] DC-35 · Arquiteto (prints DC2-M): na Sub-row as palavras «Gallery» e «Then & now» tocam-se → espaço mínimo entre palavras; a palavra «Guide» do botão aceso corta-se no fundo da barra; o bloco 360 aparece vazio (cinzento) na maqueta → corrigir na maqueta integrada · Arq. 09 dez · DC2
+
 ## Rejeitado / substituído
 
 ## Conflitos / por confirmar
