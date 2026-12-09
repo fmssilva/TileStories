@@ -94,7 +94,7 @@ Atualizado: 09 dez, tarde.
 ### 10.3 Tarefas (por ordem)
 | Tarefa | Planeamento | Lab | Unity | Próximo passo | Espera por |
 |---|---|---|---|---|---|
-| **Visitar um lugar** (cartão + Guia no lugar, DC) | doc final DC3 comentado (DC-96..100) → **DC3b a correr**: comentários, 3 estilos, plano Unity | o atual (L-DC3/4/5); ~50 % depois do OK | nada ainda | DC3b → publicar → OK dele → plano U-DC enviado → Unity | OK dele no DC3; DC-74 e DC-88 (entre domínios) |
+| **Visitar um lugar** (cartão + Guia no lugar, DC) | doc final DC3 com 4 estilos + plano U-DC4..11 (f6eef62; `plans/U-DC_visitar_um_lugar_plano.md`) 👀 publicado; 🔔 DC-96/99/100 + DC-101..104 + 20 «rec.» antigas | o atual (L-DC3/4/5); ~50 % depois do OK | nada ainda | OK dele → plano enviado → U-DC4 (OK DC-74) → … → U-DC10; U-DC11 com o WC | OK dele no DC3; DC-74 e DC-88 (entre domínios) |
 | **Média** (MD, domínio próprio) | doc vivo MD2: ronda 2 comentada (MD-57..70) → **MD6 a correr** (modelo comum, vídeo/áudio, «Lay it on the wall», Animações); MD4 parada | — | — | MD6 → republicar MD2 → comentários → consolidar → juntar MD4 → doc final | comentários dele |
 | **Formatos** (LY) | LY1 `K8nqKBfA2jk5x75rQn4WKq` aberta (LY-01..19) | — | — | doc final dos formatos | OK dele na LY1 |
 | **Tab App · valores globais** (AT/GL) | ✅ `APP_tab_plano.md` | ✅ L-AT1 | U-GL1-3 ✓ | linhas «Panel glass»/«Sheet glass» no Editor; varrer literais; entram as peças do DC3 (Botão avatar, Voice recorder, «Gold ink», ícone send) | doc final DC3 |
@@ -109,7 +109,7 @@ Atualizado: 09 dez, tarde.
 ### 10.4 Páginas abertas para ele
 | Página | Estado |
 |---|---|
-| Visitar um lugar DC3 · `7361oVCyjzEMDHnJ2SRe6S` | comentada → DC3b a correr (republica no mesmo link) |
+| Visitar um lugar DC3 · `7361oVCyjzEMDHnJ2SRe6S` | 👀 DC3b publicada (4 estilos + plano Unity) |
 | Média MD2 · `EmJJuzn2gSN3kbEmpxLf6c` | ronda 2 comentada → MD6 a correr (republica no mesmo link) |
 | Formatos LY1 · `K8nqKBfA2jk5x75rQn4WKq` | 👀 por validar |
 | Média MD4 · `D4wUHXUtEz5unSL1LmuADB` | ⏸ não ler; junta-se à MD2 consolidada |
