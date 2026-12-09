@@ -1,0 +1,254 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><title>DC2-M · Visitar um lugar: a Média — maquetas</title>
+<meta name="claude:search" content="Página de decisão em português com maquetas de telemóvel da secção Média do cartão de um lugar numa app de histórias sobre azulejos: galeria em mosaico com fotos, vídeos e áudios, sub-barra de tipos por cima da barra de navegação, modelo 3D com a média lá dentro, leitores em ecrã inteiro e opções alternativas.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{font:15px/1.45 system-ui,Segoe UI,sans-serif;margin:0;background:#f4f1ea;color:#1d1a15}
+main{max-width:1180px;margin:0 auto;padding:24px}
+h1{font-size:26px;margin:0 0 4px}h2{margin:36px 0 10px;border-bottom:2px solid #d9cfbd;padding-bottom:4px}h3{margin:14px 0 8px}
+.lead{color:#5a5246}
+.scr{display:flex;gap:22px;align-items:flex-start;background:#fff;border-radius:14px;padding:14px;margin:14px 0;box-shadow:0 2px 8px rgba(0,0,0,.06);flex-wrap:wrap}
+.pics{display:flex;gap:14px;flex-wrap:wrap}.pics img{width:210px;border-radius:12px;display:block;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.strip{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}.strip img{width:190px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.inset img{width:420px}
+figure{margin:0}figcaption{font-size:12.5px;color:#5a5246;margin-top:6px;max-width:210px}
+.rec{background:#1f6f43;color:#fff;font-size:11px;padding:2px 6px;border-radius:6px}
+.newel{background:#b5651d;color:#fff;font-size:11px;padding:2px 6px;border-radius:6px}
+.bad{color:#9b2c1a}.ok{color:#1f6f43}
+ul{margin:0;padding-left:18px}li{margin:3px 0}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:13.5px}td,th{border:1px solid #e3dccd;padding:6px 8px;vertical-align:top;text-align:left}
+.tree{font:12.5px/1.5 Consolas,monospace;background:#fff;border-radius:10px;padding:10px 14px;white-space:pre;overflow-x:auto}
+.new{color:#1f6f43;font-weight:600}.chg{color:#b5651d;font-weight:600}.del{color:#9b2c1a;text-decoration:line-through}
+.dec{background:#fff;border-left:4px solid #1f6f43;border-radius:8px;padding:10px 14px;margin:10px 0}
+</style></head><body><main>
+<h1>DC2-M · Visitar um lugar: a Média — maquetas</h1>
+<p class="lead">Como a Média de um lugar se organiza (fotos, vídeos, áudios, antes e agora, 3D, 360), como se entra pela barra do cartão e como se vê em ecrã inteiro. Telemóvel ao alto · Premium claro · EN · M · Paço da Ribeira (lugar rico) + um lugar só com fotos · peças reais da tab App injetadas numa cópia limpa (nada gravado no src). O botão Guia da barra é da página DC2-G (aqui no estado recomendado). ~8 min.</p>
+
+<div class="dec"><b>Decisões desta página (todas com recomendação):</b>
+<ul>
+<li>Organização da Média → <b>Recomendado: A · Mosaico + tipos</b> (Galeria com fotos, vídeos e áudios → Antes e agora → 3D → 360)</li>
+<li>Entrada → <b>Recomendado: Sub-row compacta a subir por trás da barra</b>, com os mesmos tipos do On tap</li>
+<li>Vídeo e áudio → <b>Recomendado: um só visualizador</b> em ecrã inteiro (vídeo com legendas; áudio com capítulos em lista)</li>
+<li>3D → <b>Recomendado: a média dentro do modelo</b> (pontos numerados + «Tour the model», à Prezi)</li>
+<li>Lugar pobre → <b>Recomendado: Sub-row só com ≥ 2 tipos</b></li>
+</ul></div>
+
+<h2>0 · O que já existe · o que as boas apps fazem</h2>
+<table>
+<tr><th>Peça</th><th>Lab (<code>lab_src/src/</code>)</th><th>Unity (<code>Framework/</code>)</th></tr>
+<tr><td>Blocos de Média</td><td class="ok">antes/depois, galeria (faixa), 3D, 360 em blocos separados (<code>card/blocks.js</code> KPREV, <code>media/gallery.js</code>)</td><td class="ok"><code>Card/Runtime/Blocks/Media/</code>: Gallery, BeforeAfter, ModelTurntable, Panorama, Video</td></tr>
+<tr><td>Vídeo</td><td class="chg">bloco Video existe mas não está no cartão; o vídeo do Paço só na página da história</td><td><code>VideoBlockView</code> + <code>VideoPanel</code></td></tr>
+<tr><td>Áudio</td><td class="chg">secção Ouvir de 1.º nível (Audio Guide) — sai (DC-15)</td><td><code>Blocks/Guides/AudioGuideBlockView</code></td></tr>
+<tr><td>Visualizador</td><td class="ok">só imagens (<code>media/gallery.js</code> viewerScreen)</td><td><code>Card/Runtime/Elements/PictureViewer</code></td></tr>
+<tr><td>Sub-row</td><td class="ok">componente 1.2.4, só para baixo (On tap: Then &amp; now · Gallery · 3D · 360°)</td><td><code>Services/Runtime/Ui/Components/Nav/SubRowView</code></td></tr>
+</table>
+<p><b>Duplicações:</b> dois leitores de áudio (bloco Audio Guide e Mini) e dois «tocar vídeo» (bloco Video e página da história) → um visualizador só.</p>
+<h3>Padrões de outras apps (o que serve aqui)</h3>
+<ul>
+<li><b>Airbnb · fotos do anúncio</b>: mosaico (1 grande + pequenas) e «ver todas» → a Galeria em mosaico.</li>
+<li><b>Smartify / apps de museu</b>: áudio do objeto com ▶ logo no cartão → a peça de áudio toca sem sair da leitura.</li>
+<li><b>Podcasts (Apple, Spotify)</b>: capítulos em lista com tempo → capítulos do áudio em lista (DC-15).</li>
+<li><b>Sketchfab / Matterport</b>: pontos numerados dentro do modelo ou 360 → a média dentro do 3D.</li>
+<li><b>Prezi / Google Earth Voyager</b>: a câmara voa de ponto em ponto numa ordem → «Tour the model».</li>
+<li><b>Google Arts &amp; Culture · Stories / Instagram Stories</b>: ecrã inteiro, toca para avançar, barra em segmentos → opção C.</li>
+<li><b>Street View «viajar no tempo» / Historypin</b>: o mesmo ponto em datas diferentes, a foto pousada onde foi tirada → Antes e agora na parede; cada média sabe a sua parte do lugar.</li>
+<li><b>Apple Fotos</b>: filtros por tipo (Fotos · Vídeos) por cima da grelha → os filtros da Galeria.</li>
+</ul>
+
+<h2>1 · A Média · Versão recomendada</h2>
+<div class="scr"><div class="pics">
+<figure><img src="dc2_media/01_open.jpg" alt=""><figcaption><b class="rec">RECOMENDADO</b> Opção A · Média aberta: Galeria em mosaico, Sub-row por cima da barra</figcaption></figure>
+<figure><img src="dc2_media/02_then.jpg" alt=""><figcaption>Toca «Then &amp; now»: salta e fica marcado</figcaption></figure>
+<figure><img src="dc2_media/03_3d.jpg" alt=""><figcaption>3D: a média dentro do modelo</figcaption></figure>
+<figure><img src="dc2_media/04_pin.jpg" alt=""><figcaption>Toca o ponto 2: a câmara voa, o vídeo num painel pequeno</figcaption></figure>
+</div><div><ul>
+<li>Ordem: Galeria → Antes e agora → 3D → 360 (o mais comum primeiro; o autor pode mudar).</li>
+<li>Galeria = toda a média solta do lugar: fotos, vídeos (etiqueta «Video · 0:55» + ▶) e áudios (linha larga: capa, tempo, capítulos, ▶).</li>
+<li>Mosaico: 1 grande + pequenas, «+3» na última, «See all 9»; filtros All · Photos · Videos · Audio só com ≥ 2 tipos.</li>
+<li>3D: pontos numerados com a imagem e o tipo; «Tour the model · 4 stops» percorre-os por ordem com o Azu a dizer cada legenda.</li>
+<li>Parede: cada média pode dizer a sua parte do lugar; no visualizador «Find it on the wall» acende essa parte; Antes e agora abre na parede (como hoje).</li>
+</ul></div></div>
+<div class="scr"><div class="pics">
+<figure><img src="dc2_media/05_audio_filter.jpg" alt=""><figcaption>Filtro «Audio»: só os áudios, ▶ toca aqui</figcaption></figure>
+<figure><img src="dc2_media/06_video.jpg" alt=""><figcaption>Vídeo em ecrã inteiro: legendas, barra, faixa de miniaturas</figcaption></figure>
+<figure><img src="dc2_media/07_audio.jpg" alt=""><figcaption>Áudio em ecrã inteiro: leitor + capítulos em lista</figcaption></figure>
+</div><div><ul>
+<li>Um só visualizador para imagens, vídeos e áudios; desliza para a média seguinte; a faixa de baixo mostra onde se está (vídeo «0:55», áudio ♪).</li>
+<li>Vídeo: legendas ligadas por omissão, pausa, tempo, som; ▶ no mosaico abre já a tocar.</li>
+<li>Áudio: ▶ no mosaico toca sem sair do cartão (o Mini segura-o ao ler); tocar na linha abre o leitor com os capítulos em lista (DC-15).</li>
+</ul></div></div>
+<h3>Opções também analisadas</h3>
+<div class="scr"><div class="pics">
+<figure><img src="dc2_media/01_open.jpg" alt=""><figcaption><b class="rec">RECOMENDADO</b> Opção A · Mosaico + tipos</figcaption></figure>
+<figure><img src="dc2_media/o_b_blocks.jpg" alt=""><figcaption>Opção B · um bloco por tipo (Fotos, Vídeos, Áudio, …)</figcaption></figure>
+<figure><img src="dc2_media/o_c_block.jpg" alt=""><figcaption>Opção C · «História em média»: um bloco que abre…</figcaption></figure>
+<figure><img src="dc2_media/o_c_story.jpg" alt=""><figcaption>… em ecrã inteiro, toca para avançar</figcaption></figure>
+<figure><img src="dc2_media/o_d_stage.jpg" alt=""><figcaption>Opção D · tudo dentro do 3D (Prezi puro)</figcaption></figure>
+</div><div><ul>
+<li><b>A</b> · tudo à vista em pouco espaço; cada tipo com o seu jeito (mosaico, deslizar, rodar); serve qualquer lugar.</li>
+<li><b>B</b> · porquê não: 6 tipos = 6 blocos, cartão muito mais longo; a Sub-row passa a 6 botões e corta-se à esquerda e à direita.</li>
+<li><b>C</b> · porquê não: bonito para ver sem mexer, mas esconde o que há (só se vê um de cada vez) e repete o tour do guia. Fica opção da Galeria («Open as: Viewer · Story»), não por omissão.</li>
+<li><b>D</b> · porquê não: só serve lugares com modelo 3D; o que não tem lugar no modelo (áudios, documentos) fica sem casa; entrar exige rodar e procurar. Fica a ideia dentro de A (o 3D com pontos).</li>
+</ul></div></div>
+<div class="dec">Organização → <b>Recomendado: A · Mosaico + tipos</b>, com a média dentro do 3D (pontos + tour) e um só visualizador.</div>
+
+<h2>2 · A barra e a Sub-row da Média · Versão recomendada</h2>
+<div class="scr"><div class="pics">
+<figure><img src="dc2_media/08_closed.jpg" alt=""><figcaption>Fechada (✓ chevron): fica só a barra, Média escolhida</figcaption></figure>
+<figure><img src="dc2_media/01_open.jpg" alt=""><figcaption><b class="rec">RECOMENDADO</b> Aberta: tipos da Média, «Gallery» marcado</figcaption></figure>
+<figure class="inset"><img src="dc2_media/i_sub.jpg" alt=""><figcaption style="max-width:420px">Zoom · Sub-row a sair de trás da Média escolhida e subida; ⌄ no fim da linha (OT-104)</figcaption></figure>
+</div></div>
+<div class="strip">
+<figure><img src="dc2_media/m_rise0.jpg" alt=""><figcaption>Movimento 1 · toca Média: a barra sobe no botão</figcaption></figure>
+<figure><img src="dc2_media/m_rise1.jpg" alt=""><figcaption>2 · a Sub-row sai de trás da barra</figcaption></figure>
+<figure><img src="dc2_media/01_open.jpg" alt=""><figcaption>3 · no sítio (efeito «subir», ~220 ms; Reduzir movimento = aparece)</figcaption></figure>
+</div>
+<ul>
+<li>Barra: Guide · About · Stories · Media · Games · Visit (DC-16); «Play» passa a «Games» (ícone estrela); sai Ouvir.</li>
+<li>Tocar Média: salta para a secção, a barra sobe nesse botão (NB-06) e a Sub-row compacta sobe por trás dela (ícone sobre palavra, como no On tap).</li>
+<li>Os botões são os tipos presentes no lugar, os mesmos do On tap: Gallery · Then &amp; now · 3D · 360° (um só conjunto nas duas entradas).</li>
+<li>Tocar um tipo salta para ele e marca-o; ao rolar, a marca segue o bloco à vista.</li>
+<li>Fecha com ⌄ no fim da linha, ao sair da secção Média, ou ao tocar outra secção; reabre ao tocar Média outra vez.</li>
+<li>Enquanto a Sub-row está aberta, o pino «Find it on the wall» sai do canto (sem duas coisas no mesmo sítio).</li>
+<li>Toque: cada tipo 44 pt de alvo (botão compacto 48 × 56); som «tocar» e vibração leve do tema.</li>
+</ul>
+<h3>Opções também analisadas</h3>
+<ul>
+<li><b>Sub-row por baixo da barra / dentro do cartão</b> (chips no topo da secção) · porquê não: longe do polegar e rola com o conteúdo; o developer pediu para cima.</li>
+<li><b>Radial à volta do botão Média</b> (opção da Sub-row) · porquê não: tapa o conteúdo e o botão Guia ao lado.</li>
+<li><b>Seis tipos (Photos · Videos · Audio · …)</b> · porquê não: não cabe (ver Opção B); a Galeria filtra por dentro.</li>
+</ul>
+<div class="dec">Entrada → <b>Recomendado: Sub-row compacta para cima, por trás da Média subida</b>; novo valor da Sub-row na tab App: Direção «Para cima».</div>
+
+<h2>3 · Lugar pobre · Versão recomendada</h2>
+<div class="scr"><div class="pics">
+<figure><img src="dc2_media/09_poor.jpg" alt=""><figcaption><b class="rec">RECOMENDADO</b> Só fotos: Média sem Sub-row</figcaption></figure>
+<figure><img src="dc1/11_poor_half.jpg" alt=""><figcaption>1 foto: é a do herói, sem secção Média (DC1)</figcaption></figure>
+</div><div><ul>
+<li>Sub-row só com ≥ 2 tipos de Média; com um só tipo, Média na barra só salta.</li>
+<li>Só fotos: o mosaico sem filtros, «See all 3».</li>
+<li>1 foto: vai para o herói; sem secção Média (DC-13).</li>
+</ul></div></div>
+<div class="dec">Lugar pobre → <b>Recomendado: esconder a Sub-row com menos de 2 tipos</b>; nada vazio.</div>
+
+<h1 style="margin-top:40px">Maqueta final integrada</h1>
+<div class="strip">
+<img src="dc2_media/08_closed.jpg" alt=""><img src="dc2_media/01_open.jpg" alt=""><img src="dc2_media/05_audio_filter.jpg" alt=""><img src="dc2_media/02_then.jpg" alt=""><img src="dc2_media/03_3d.jpg" alt=""><img src="dc2_media/04_pin.jpg" alt=""><img src="dc2_media/06_video.jpg" alt=""><img src="dc2_media/07_audio.jpg" alt="">
+</div>
+<ul style="margin-top:8px">
+<li>Efeitos: Sub-row «subir» (entrada) e «descer» (saída, volta para trás da barra); tipos e mosaico com «premir»; visualizador abre com «crescer a partir da peça» e fecha de volta a ela; voo da câmara no 3D com «suave»; tudo parado com Reduzir movimento.</li>
+<li>Defeitos de outros domínios vistos (não corrigidos aqui): o nome de um marcador da parede atravessa a folha no lugar pobre (DC-C1).</li>
+</ul>
+
+<h1>No Editor</h1>
+<h2>O que muda e detalhes importantes</h2>
+<ul>
+<li>Sem tab nova. A média do lugar vive em 3.3.4 Media (a lista: foto, vídeo, áudio), a ordem da lista = a ordem do mosaico.</li>
+<li>Novo em 4.3: Gallery › Look «Mosaic» (novo por omissão) e «Kind filters» (Auto · Off); 3D Model › «Media inside» (pontos: parte + média) e «Tour» (On · Off).</li>
+<li>Novo em 4.6: «Media Sub-row» (Shown with 2+ kinds · Off); Picture viewer + Video player = «Media viewer» (imagens, vídeos, áudios).</li>
+<li>Muda em 4.2: sai a secção Listen; Play passa a Games. Novo em 1.2.4 Sub-row: Direction (Down · Up).</li>
+<li>Fluxo de um ponto no 3D: 3.3.6 › 3D Model (1 clique) › Media inside › + Point (1) › escolher a parte e a média (2) = 4 cliques.</li>
+</ul>
+<h2>Estrutura recomendada da tab</h2>
+<div class="tree">▸ 0 Editor tools
+▾ 1 App
+  ▾ 1.2 Styles
+    ▾ 1.2.4 Components
+        Sub-row › <span class="new">Direction                       Down · Up</span>
+  ▸ 1.1 · 1.3 … 1.9
+▸ 2 Marker Config
+▾ 3 Places
+  ▾ 3.3 A POI
+    ▸ 3.3.1 … 3.3.3
+    ▾ 3.3.4 Media                       <span class="chg">a lista da média do lugar: foto · vídeo · áudio (+ capítulos) · parte do lugar</span>
+    ▸ 3.3.5 · 3.3.6 · 3.3.7
+▾ 4 Detail Card
+  ▸ 4.1 Card
+  ▾ 4.2 Sections
+      Each section (list)               <span class="del">Listen</span> · <span class="chg">Play → Games (star)</span>
+  ▾ 4.3 Blocks
+    ▾ Each block kind
+        Gallery › Look                  <span class="chg">por omissão Mosaic</span>
+        <span class="new">Gallery › Kind filters          Auto (2+ kinds) · Off</span>
+        <span class="new">Gallery › Open as               Viewer · Story</span>
+        <span class="new">3D Model › Media inside         points (part, media)</span>
+        <span class="new">3D Model › Tour                 On · Off</span>
+        Audio Guide                     <span class="chg">deixa de ser bloco do cartão: é um áudio da Galeria</span>
+  ▸ 4.4 · 4.5
+  ▾ 4.6 Card Controls
+      <span class="new">Media Sub-row                     Shown with 2+ kinds · Off</span>
+      Picture viewer · Video player     <span class="chg">→ Media viewer (imagens, vídeos, áudios)</span>
+  ▸ 4.7 … 4.9
+▸ 5 Library   ▸ 6 Experiences   ▸ 7 Guide   ▸ 8 Languages &amp; Terms   ▸ 9 Publish
+2 Marker Config › 2.7 On tap: os tipos da Média = os mesmos da Sub-row do cartão (um só conjunto)</div>
+
+<h1>Na estrutura do código</h1>
+<h2>O que muda e detalhes importantes</h2>
+<ul>
+<li>Uma lista de média por lugar (tipo, ficheiro, legenda, parte); a Galeria, o 3D e o visualizador leem-na.</li>
+<li>Toque em Média na barra → <code>NavController</code> salta + abre a Sub-row (<code>SubRowView</code> em «Up») por trás de <code>NavBarView</code>; rolar atualiza o tipo marcado (evento de secção/bloco à vista, já existe para a barra).</li>
+<li>Visualizador: <code>PictureViewer</code> passa a <code>MediaViewer</code> (vídeo por <code>CardVideoService</code>, áudio por <code>CardAudioService</code>); o Mini continua o áudio.</li>
+<li>3D: os pontos são posições no modelo projetadas no ecrã a cada frame (UI por cima, não no mundo); o tour anima a câmara do turntable.</li>
+</ul>
+<h2>Estrutura de pastas</h2>
+<div class="tree">TileStories/Assets/Framework/
+▸ Album · AppShell · DevTools · Feedback · Find · Games · Geo · Guide · PoiEditor · Routes · SharedPlay · Stories · TestKit · Wall · WallTime
+▾ Card/Runtime/
+  ▾ Blocks/
+    ▾ Media/
+        GalleryBlockView.cs            <span class="chg">mosaico, fotos + vídeos + áudios, filtros</span>
+        ModelTurntableBlockView.cs     <span class="chg">pontos de média + tour</span>
+        <span class="new">ModelPointsRule.cs             pontos → ecrã; ordem do tour</span>
+        Media.uss                      <span class="chg">mosaico, pontos</span>
+    ▾ Guides/
+        AudioGuideBlockView.cs         <span class="chg">o leitor fica; o bloco sai do cartão</span>
+  ▾ Elements/
+      PictureViewer.cs               <span class="chg">→ MediaViewer.cs (imagem · vídeo · áudio)</span>
+  ▾ Navigation/
+      BuiltInFamilies.cs             <span class="chg">sem Listen; Play → Games</span>
+    ▾ Screen/
+        NavBarView.cs · NavController.cs   <span class="chg">Média abre a Sub-row</span>
+        <span class="new">MediaSubRowSlot.cs             a Sub-row por cima da barra, o tipo à vista</span>
+▾ Services/Runtime/Ui/Components/Nav/
+    SubRowView.cs · Nav.uss          <span class="chg">direção Up (linha do lado da barra, por trás dela)</span>
+
+lab_src/src/
+▾ components/  nav.js <span class="chg">(subRow direction up)</span>
+▾ card/        sections.js <span class="chg">(Listen fora, Games)</span> · controls.js <span class="chg">(Sub-row da Média sobre a barra, Locate sai)</span> · blocks.js <span class="chg">(audio_guide fora do cartão)</span>
+▾ media/       gallery.js <span class="chg">(mosaico, tipos, visualizador com vídeo e áudio)</span> · <span class="new">model-points.js</span></div>
+
+<h1>Nos dados</h1>
+<h2>O que muda e detalhes importantes</h2>
+<ul>
+<li>Framework: Gallery look <code>mosaic</code>, filtros <code>auto</code>, Sub-row <code>min_kinds = 2</code>, tour <code>on</code>; famílias sem <code>listen</code>, <code>play</code> com nome Games.</li>
+<li>App: <code>card.json › navigation.sections</code> (a ordem e nomes da barra) e <code>card.json › media.subrow</code> (só se mudar o framework).</li>
+<li>Parede: cada lugar lista a sua média por id em <code>places/&lt;id&gt;.json › media[]</code>; o 3D guarda <code>points[] { part | at, media }</code>; o registo de cada ficheiro em <code>Data/media/&lt;home&gt;.json</code> (tipo, legenda, crédito, duração, capítulos, parte) e o ficheiro em <code>Content/Media/&lt;home&gt;/</code>.</li>
+<li>Migração: o bloco Audio Guide de cada lugar passa a um registo de áudio com capítulos; o vídeo da história passa a registo de vídeo (a história referencia o id).</li>
+<li>Visitante: nada novo (o progresso do áudio já é do Mini).</li>
+</ul>
+<h2>Estrutura dos dados</h2>
+<div class="tree">Assets/
+▾ Framework/Card/Runtime/…              CardOptions: gallery.look <span class="chg">mosaic</span> · gallery.filters <span class="new">auto</span> · nav.media_subrow.min_kinds <span class="new">2</span> · model_3d.tour <span class="new">on</span>
+▾ Apps/LivingRoom/
+  ▾ Data/
+      card.json                          navigation.sections <span class="chg">(sem listen; play = Games)</span>
+    ▾ places/
+        painting.json                    <span class="new">media[] ["paco_gallery_1", "paco_square_video", "paco_audio", …]</span> · card.blocks[model_3d].<span class="new">points[] { part, media }</span>
+    ▾ <span class="new">media/</span>
+        <span class="new">painting.json                    { id, kind: picture|video|audio, file, caption, credit, length, chapters[], part }</span>
+  ▾ Content/Media/<span class="new">painting/</span>         os ficheiros</div>
+
+<h1>O que construir (Lab) · Caminho Unity</h1>
+<ul>
+<li>Lab: Galeria em mosaico com tipos e filtros; visualizador com vídeo e áudio (capítulos em lista); Sub-row «Up» sobre a barra do cartão + Locate a sair; pontos e tour no 3D; Listen fora, Games; Sub-row escondida com &lt; 2 tipos.</li>
+<li>Unity: <code>MediaViewer</code>, <code>GalleryBlockView</code> mosaico, <code>MediaSubRowSlot</code> + <code>SubRowView</code> Up, <code>ModelPointsRule</code>, famílias, dados <code>Data/media/</code>.</li>
+<li>Depois da aprovação: atualizar <code>EDITOR_INDEX.md</code> + <code>EditorIndex.json</code>, <code>PROTOTYPE_STRUCTURE.md</code> e o plano Unity.</li>
+</ul>
+
+<h2>Verificação de design (Premium claro)</h2>
+<table><tr><th>#</th><th>Verificação</th><th>Medido</th></tr>
+<tr><td>1</td><td>Alvos ≥ 44 pt</td><td class="ok">tipos da Sub-row 48 × 56 (Then &amp; now 71 × 56) · pontos do 3D 44 × 44 · ▶ do áudio e do vídeo como os do Lab</td></tr>
+<tr><td>2</td><td>Nada tapado</td><td class="ok">Sub-row e pino Locate nunca juntos; o disco da Média subida não tapa nenhuma palavra da Sub-row (as palavras acabam acima do disco)</td></tr>
+<tr><td>3</td><td>Só peças da tab App</td><td class="ok">navBar, subRow, iconButton, media (etiqueta + ▶), badge, chip filtro, chipRow, openRow, progress (barra, segmentos), list · <b class="newel">NOVO</b> Sub-row › Direction Up; o ponto do 3D = o «pin» do Hotspot Image com a imagem dentro</td></tr>
+<tr><td>4</td><td>Contraste</td><td class="ok">palavras do mosaico e da Sub-row na folha / no vidro da barra como o resto do cartão (DC1: o mais baixo 5,2:1); legendas do vídeo em placa escura 0,62</td></tr>
+</table>
+</main></body></html>
