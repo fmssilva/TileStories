@@ -143,6 +143,9 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. Página: `design_r
 - [x] DC-135 · `TsBubble` ganha `Mine`, `Note` e `Picture` na tab App · aplicado U-DC9
 - [x] DC-136 · O Guia a flutuar sai de cena enquanto o Mini do guia está à vista · aplicado U-DC9
 - [x] DC-137 · Um «mostrar» rola como um salto de leitura (sobe a Full quando a barra o pede); em Half no telemóvel o Mini tapava o ponto · aplicado U-DC9
+- [ ] DC-145 · Painéis do Guia IA vivos (chat, painel CTA, Mini, oferta): fundo com movimento/morfismo, brilho do contorno a rodar, fluido e «agente de verdade» (ref. Gemini, Stitch); efeitos wow mas baratos no telemóvel · pedido dele · 09 dez · estudo DC4
+- [ ] DC-146 · O véu do «Listening» com vida, nunca uma página opaca preta · pedido dele · 09 dez · DC4
+- [ ] DC-147 · Mostrar: o Azu pode ir lá e apontar/esticar o braço? Estudar as melhores formas de mostrar bloco, texto, parte de imagem, sem ruído nem tapar; rever o que a visita guiada já faz · pedido dele · 09 dez · DC4
 
 ## Conflitos / por confirmar
 - [ ] DC-118 · 🔔 Ecrã inteiro com secção escolhida: o Unity mostra dois discos levantados lado a lado (Guia + secção); o Lab (b01) marca a secção com um disco dentro da barra · rec.: com o item Guia na barra, o disco dentro da barra · U-DC7
