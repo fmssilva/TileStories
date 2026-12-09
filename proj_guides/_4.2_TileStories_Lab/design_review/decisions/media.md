@@ -23,3 +23,7 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`.
 - [ ] MD-17 · Dados novos: registo `spot`, `transcript`; `model_3d.rooms[]`, `phases[]`; `panorama_360.room`, `north`, `links[]` · rec.
 - [ ] MD-18 · Código: casa própria `Framework/Media/Runtime/` (MediaViewer, Timeline, Rooms, Area); blocos ficam em Card, registos em Services, regras do tempo em WallTime · por confirmar (limpeza entre domínios)
 - [ ] MD-19 · Lugar pobre: sem Timeline com < 3 datados; sem Rooms sem divisões; sem See the area sem georreferência · rec.
+- [ ] MD-20 · Placas por trás das palavras = Panel glass 82 % (Premium claro); o Media glass fica 40 % · rec. · MD2 (MD-04 ajustado)
+- [ ] MD-21 · Timeline: só a faixa na linha do agora abre a sua média; as outras são uma linha «ano · nome · N», para a parede se ver entre elas · rec. · MD2
+- [ ] MD-22 · Palcos sobre a câmara (3D, janela 360, zona, áudio, Lay it on the wall) sem Media glass; o vidro é dos visualizadores (foto, vídeo, antes e agora) e da Timeline · rec. · MD2
+- [ ] MD-23 · O vídeo que fica pequeno flutua à direita por baixo da pesquisa (pausa, progresso, ✕), nunca sobre a barra · rec. · MD2
