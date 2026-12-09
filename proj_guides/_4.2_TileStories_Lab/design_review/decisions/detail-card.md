@@ -1,5 +1,5 @@
 # Cartão de detalhe — o conteúdo do cartão (DC)
-Comentários lidos até 2026-12-09T10:00:48Z (DC1 PKSfXwtCE5Snz3Y1Ppqgiz; DC2 BqKkzHZhJdzX746DvSdADD).
+Comentários lidos até 2026-12-09T11:17:57Z (DC1 PKSfXwtCE5Snz3Y1Ppqgiz; DC2 BqKkzHZhJdzX746DvSdADD; DC2-R Sge1rbJQTUqt6S1FLdVCv8).
 Limites: o corpo do cartão: herói (imagem, título, parallax e esvair), blocos (texto, média, factos, tempo, «Listen», perguntas sugeridas, ligações), ordem, rolagem, fundo por estilo, estados vazios. Fora: o fluxo do cartão (estados, cabeçalho, barra de secções, Mini, tablet → wall-panel.md WP-110..136), o guia no cartão (GuideCardStrip → WP-116/123..125), a pesquisa. Cartão no ecrã e glossário → card.md.
 Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. Página: `design_review/dc1_detail_card.html` (prints `dc1/`).
 
@@ -80,7 +80,15 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. Página: `design_r
 - [ ] DC-71 · Barra de navegação › Realce = CTA AT-25 (face normal + luz dourada) em toda a app; Lab `nav.css .ts-hi` hoje pintado com o acento (Unity `ts-navbar__hi-face`: ver o halo) · rec. · DC2-R
 - [ ] DC-72 · Assinatura do balão de oferta em tinta com ✦ dourada; botão de texto ganha tipo CTA com a mesma luz · rec. · DC2-R
 - [ ] DC-73 · `MascotProfile` = o leitor único no Unity (id, nome, imagem, modelo; por público; o visitante pode mudar); o `url()` sai de `Mascot.uss`; teste guarda; Lab nome via `mascotName()` · rec. · DC2-R
-- [ ] DC-74 · Estrutura: `ActionDef.Opens` (chave do painel); `OverlayDef` + apresentação por formato + estado CTA; o painel do guia e a ação `"menu"` passam do AppShell para `GuideRegistrations`; item fixo no `CardNavModel` (Guia na barra) · por confirmar (limpeza entre domínios) · DC2-R
+- [x] DC-74 · (Dev 09 dez ✅ mover painel do guia + ação para o Guia) Estrutura: `ActionDef.Opens` (chave do painel); `OverlayDef` + apresentação por formato + estado CTA; o painel do guia e a ação `"menu"` passam do AppShell para `GuideRegistrations`; item fixo no `CardNavModel` (Guia na barra) · por confirmar (limpeza entre domínios) · DC2-R
+- [ ] DC-75 · Botão avatar: o brilho CTA dourado fica também quando Selecionado e a falar · Dev 09 dez · comentário DC2-R · tab App
+- [ ] DC-76 · Selo do Botão avatar = o que o toque faz (▶ começar/retomar, ❚❚ pausar); a voz vê-se no aro/cara a mexer com o nível da voz, não no selo · rec. (Dev 09 dez pergunta «qual a melhor forma») · DC2-R · tab App
+- [ ] DC-77 · Sem cartão «o que está a dizer»: depois de uma pergunta a conversa fica no chat (painel do guia) por omissão; se o guia quer mostrar um bloco ou foto, passa sozinho ao Mini do guia e navega no cartão (visita improvisada); colapsar o chat = Mini, abrir = volta ao chat · Dev 09 dez (proposta, a maquetar) · DC2-R · guide
+- [ ] DC-78 · Micro: sem painel «Listening»; o micro cresce e pulsa, o painel do guia escurece com um véu «a ouvir» + tempo; (a) tocar = gravação com linha ▶ ouvir · forma de onda · tempo e linha 🗑 · ❚❚/retomar · enviar; (b) premir e segurar = grava, largar envia, arrastar para o lado cancela, para cima tranca (→ a); pesquisar os melhores (WhatsApp, Telegram, ChatGPT voz) · Dev 09 dez · DC2-R · guide, tab App
+- [ ] DC-79 · Meio ecrã: tira por completo a barra opaca do cartão; só o Botão Guia CTA a flutuar em baixo à esquerda · Dev 09 dez · DC2-R · card
+- [ ] DC-80 · Sai o pino GPS verde do cartão: com o cartão a meio, o marcador do lugar escolhido fica sempre num «world container» implícito; com câmara à vista avalia-se o marcador; fora do ecrã = brilho na borda + seta a piscar na direção (AT-24), sempre, não só quando o On tap ou o tablet rebentam · Dev 09 dez · DC2-R · world container (confirmar o que existe)
+- [ ] DC-81 · Barra de perguntar com várias linhas: Enter = nova linha, enviar só no ↑ (a app escolhe a tecla: multilinha + tecla «return»; Unity TextField multiline) · rec. (Dev 09 dez pergunta) · DC2-R · tab App
+- [ ] DC-82 · A Sub-row do print r11 passa a ser o desenho por omissão da Sub-row na tab App; o ⌄ mais pequeno, suave e meio transparente, pousado sobre a linha azul sem a cortar · Dev 09 dez · DC2-R · tab App, navbar
 
 ## Conflitos / por confirmar
 - [ ] DC-C3 · A faixa do pé do cartão sobe até ao pino Locate e deixa ~80 px vazios por cima da barra (I6 / WP) · rec.: pino ao lado da barra ou faixa só atrás da barra · DC2
