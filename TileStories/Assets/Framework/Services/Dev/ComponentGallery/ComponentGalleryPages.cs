@@ -35,6 +35,7 @@ namespace TileStories.DevTools
                 case ComponentGalleryHarness.Page.Nav: return Nav(backdrop);
                 case ComponentGalleryHarness.Page.Fields: return Fields(backdrop);
                 case ComponentGalleryHarness.Page.States: return States(backdrop);
+                case ComponentGalleryHarness.Page.Avatar: return Avatar(backdrop);
                 default: return Kit();
             }
         }
@@ -425,6 +426,55 @@ namespace TileStories.DevTools
                 new TsText("In place: On tap's row (Guide lit, Media open)", "caption"), onTap,
                 new TsText("Bar: Explore chosen, the ✦ lit", "caption"), MainBar(0, 1),
                 new TsText("Bar: the ✦ chosen (lit and strong)", "caption"), MainBar(1, 1)));
+            return page;
+        }
+
+        // ----- Avatar: the guide's one button (DC-57, DC-64, DC-83), the lit panel and its top row (DC-55, DC-69), the CTA Button kind
+        // (DC-72), the send plane (DC-93) and the bar's lit item (DC-71) -----
+        private static TsAvatarButton Avatar(string size, AvatarState state, bool selected = false, float progress = 0.4f, float level = 0f)
+        {
+            var b = new TsAvatarButton(size) { State = state, Selected = selected, Progress = progress, Level = level };
+            TileStories.Guide.MascotProfile.Dress(b.Face);
+            return b;
+        }
+
+        private static VisualElement Avatar(Texture2D backdrop)
+        {
+            var page = Page();
+            var states = Row(
+                Labeled("CTA", Avatar("m", AvatarState.Cta)),
+                Labeled("Talking", Avatar("m", AvatarState.Talk, level: 1f)),
+                Labeled("Paused", Avatar("m", AvatarState.Pause)),
+                Labeled("Listening", Avatar("m", AvatarState.Listen)),
+                Labeled("Thinking", Avatar("m", AvatarState.Think)),
+                Labeled("Selected", Avatar("m", AvatarState.Talk, true)));
+            var sizes = Row(Labeled("S 44", Avatar("s", AvatarState.Cta)), Labeled("M 52", Avatar("m", AvatarState.Cta)), Labeled("L 64", Avatar("l", AvatarState.Cta)));
+            var head = new TsPanel("glass") { Cta = true };
+            head.TopRow.Add(Avatar("s", AvatarState.Talk));
+            head.TopRow.Add(new TsIconButton("close", "glass"));
+            head.Add(new TsText("The twin-tower church", "heading"));
+            head.Add(new TsText("Two minutes of story, then a question.", "body"));
+            var normal = new TsPanel("glass");
+            normal.TopRow.Add(new TsIconButton("back", "glass"));
+            normal.TopRow.Add(new TsIconButton("close", "glass"));
+            normal.Add(new TsText("A normal panel", "heading"));
+            var panels = Picture(backdrop);
+            panels.style.height = StyleKeyword.Auto;
+            panels.Add(El("cg-col-gap", head, normal));
+            var floating = Picture(backdrop);
+            floating.Add(El("cg-over", Avatar("m", AvatarState.Cta)));
+            var places = Row(Labeled("Panel head L", Avatar("l", AvatarState.Talk, level: 0.5f)), Labeled("Card bar M", Avatar("m", AvatarState.Cta)),
+                Labeled("Mini S", Avatar("s", AvatarState.Talk, level: 0.5f)));
+            var send = Row(Labeled("Send", new TsIconButton("send", "main")), Labeled("Icon", El("cg-icons", new TsIcon("send"))),
+                Labeled("Button CTA", new TsButton("Ask the guide", "cta", "s") { Icon = "sparkles" }), Labeled("Tonal", new TsButton("Later", "tonal", "s")));
+            page.Add(Section("Avatar button",
+                new TsText("States (M): the badge is what a tap does; the gold light always", "caption"), states,
+                new TsText("Sizes", "caption"), sizes,
+                new TsText("Places: the panel head (L), the card bar (M), the Mini (S)", "caption"), places,
+                new TsText("Floating at half screen (M)", "caption"), floating,
+                new TsText("Panel: CTA (the guide's, the button in its top row) and Normal: the top row inset", "caption"), panels,
+                new TsText("Send plane and the CTA Button", "caption"), send,
+                new TsText("Bar: the lit item wears the CTA light", "caption"), MainBar(0, 1)));
             return page;
         }
 

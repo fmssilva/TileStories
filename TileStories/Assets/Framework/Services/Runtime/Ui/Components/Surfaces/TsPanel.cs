@@ -3,10 +3,12 @@ using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // The Panel: a glass, solid or ink surface holding a block of content.
+    // The Panel: a glass, solid or ink surface holding a block of content; lit (CTA) and with a top row of buttons.
     // The Panel (the Lab's components/surfaces.js "panel"): a surface that holds a block of content -- glass (the dense tint: no blur in
     // UI Toolkit), solid or ink (the inverse plate) -- nested flat or raised. Premium: rounded on its radius; Playful: its hand-drawn
-    // frame (panel-up, Surfaces.uss). Content goes into the panel itself.
+    // frame (panel-up, Surfaces.uss). Content goes into the panel itself. The App tab's states (DC-55): CTA = lit by the gold light
+    // round its box (TsHalo, the owner declares it: OverlayDef.Cta). Its top row (DC-56, DC-69): 48 pt targets at 0 from the top and
+    // --ts-space-2 from the sides, the same in every panel; the content starts under it.
     [UxmlElement]
     public partial class TsPanel : VisualElement
     {
@@ -29,5 +31,50 @@ namespace TileStories.Services
 
         // A panel inside another: flat (no shadow, no frame of its own)
         [UxmlAttribute] public bool Nested { get => ClassListContains(Block + "--nested"); set => EnableInClassList(Block + "--nested", value); }
+
+        // Lit: the CTA gold light round the panel's box (its own corners)
+        [UxmlAttribute]
+        public bool Cta
+        {
+            get => _halo != null;
+            set
+            {
+                EnableInClassList(Block + "--cta", value);
+                if (value && _halo == null)
+                {
+                    Insert(0, _halo = new TsHalo { Shape = TsHalo.Box });
+                    RegisterCallback<GeometryChangedEvent>(FitHalo);
+                }
+                if (!value && _halo != null)
+                {
+                    UnregisterCallback<GeometryChangedEvent>(FitHalo);
+                    _halo.RemoveFromHierarchy();
+                    _halo = null;
+                }
+            }
+        }
+        private TsHalo _halo;
+        public TsHalo Halo => _halo;
+
+        // The row of buttons at the panel's top (made on first use): its children are 48 pt targets, the first at the left, the last at the right
+        public VisualElement TopRow
+        {
+            get
+            {
+                if (_topRow != null) return _topRow;
+                _topRow = new VisualElement { name = "top-row" };
+                _topRow.AddToClassList(Block + "__top-row");
+                Add(_topRow);
+                AddToClassList(Block + "--top-row");
+                return _topRow;
+            }
+        }
+        private VisualElement _topRow;
+        public bool HasTopRow => _topRow != null;
+
+        private void FitHalo(GeometryChangedEvent e)
+        {
+            if (_halo != null) _halo.Radius = resolvedStyle.borderTopLeftRadius;
+        }
     }
 }

@@ -37,6 +37,10 @@ namespace TileStories.Services
         [UxmlAttribute] public float Radius { get => _radius; set { _radius = Mathf.Max(0f, value); MarkDirtyRepaint(); } }
         private float _radius = 16f;
 
+        // Playful's three gold ticks off the corner; a part that is a face of its own (the avatar button) draws its rim without them
+        [UxmlAttribute] public bool Sparks { get => _sparks; set { _sparks = value; MarkDirtyRepaint(); } }
+        private bool _sparks = true;
+
         // What the last paint used (read by the tests): the gold, the look's glows, whether it drew sparks
         public Color Gold { get; private set; }
         public GlowRule.GlowLook Look { get; private set; }
@@ -71,7 +75,7 @@ namespace TileStories.Services
                 Glow(p, r, 0f, g.Drop2 * 2f, g.Drop2A);
                 Glow(p, r, 0f, g.Drop1 * 2f, g.Drop1A);
                 Band(p, r, 0f, RimPx, WithAlpha(_rim, g.RimA));
-                Sparks(p, r);
+                if (_sparks) DrawSparks(p, r);
             }
             else
             {
@@ -159,7 +163,7 @@ namespace TileStories.Services
         }
 
         // Three short gold ticks off the top trailing corner with a thin ink edge (the board's .ot3-sp: 3 x 9, 9 x 3, 3 x 7 px)
-        private void Sparks(Painter2D p, Rect r)
+        private void DrawSparks(Painter2D p, Rect r)
         {
             var o = new Vector2(r.xMax - r.width * 0.06f, r.yMin - r.height * 0.06f);
             float k = Mathf.Clamp(r.width / 46f, 0.6f, 1.4f);

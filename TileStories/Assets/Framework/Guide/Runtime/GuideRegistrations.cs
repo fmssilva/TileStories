@@ -6,7 +6,7 @@ using TileStories.Services;
 namespace TileStories.Guide
 {
     // Guide's registrations: the guide save slice (each place's saved tour place), the guidance slice (the visits and the first
-    // pages' memory), the voice's notices, the tour's and the voice's events, the lines the guide says (the voice packs).
+    // pages' memory), the voice's notices, the tour's and the voice's events, the lines the guide says (the voice packs), the guide's panel.
     // AppSaveSlices.Build calls Register. The launch (AppShell) reads and writes the guidance keys through DeviceStateStore.Current,
     // the tour's host the guide keys; New visitor clears both slices, so the next launch is a first run again.
     public static class GuideRegistrations
@@ -33,6 +33,11 @@ namespace TileStories.Guide
             slices.Register(new SaveSliceDecl("guide", Owner, new[] { GuidePrefix }, block: "M5a"));
             slices.Register(new SaveSliceDecl("guidance", Owner, new[] { Prefix }, block: "M2b1", parts: new[] { "tips" }));
         }
+
+        // The guide's panel (DC-74): floating from the button that opens it on every format, lit (the App tab's Panel CTA, DC-41/55);
+        // it leaves the main screen's chrome (the bar stays under it)
+        public static void Register(OverlayRegistry overlays) =>
+            overlays.Register(new OverlayDef(GuideActions.Panel, "The guide's panel", false, Owner, OverlayPresentation.Floating, cta: true));
 
         // The voice's system notices (the Lab's unpromptedDef voice.none, voice.failed): the words alone for 1.5 s, the live voice failing
         public static void Register(UnpromptedRegistry things)

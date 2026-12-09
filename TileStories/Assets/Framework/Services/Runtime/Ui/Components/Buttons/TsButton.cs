@@ -3,7 +3,7 @@ using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // The Button: main, tonal, glass, outline, text, soft or positive, three sizes.
+    // The Button: main, tonal, glass, outline, text, soft, positive or CTA, three sizes.
     // The Button (the Lab's components/buttons.js "button"): main, tonal, glass, outline, text, soft or positive (a yes that agrees: the consent's Yes); S 40 / M 48 / L 56; full width;
     // over a picture; an action's role colour (story, guide, save, media, play; saved: a saved place's red, OT-131). Premium draws a pill on its tokens; Playful the lip
     // under the face (Buttons.uss, its press sinking into the lip in --ts-duration-press). Its words never cut: a full-width one wraps.
@@ -11,7 +11,7 @@ namespace TileStories.Services
     public partial class TsButton : Button
     {
         public const string Block = "ts-btn";
-        public static readonly string[] Kinds = { "main", "tonal", "glass", "outline", "text", "soft", "positive" };
+        public static readonly string[] Kinds = { "main", "tonal", "glass", "outline", "text", "soft", "positive", "cta" };
         public static readonly string[] Sizes = { "s", "m", "l" };
         public static readonly string[] Roles = { "story", "guide", "save", "media", "play", "saved" };
 
@@ -42,7 +42,7 @@ namespace TileStories.Services
         }
 
         [UxmlAttribute] public string Words { get => _words.text; set => _words.text = value ?? ""; }
-        [UxmlAttribute] public string Kind { get => _kind; set { _kind = Pick(Kinds, value, "main"); TsParts.Modifier(this, Block, Kinds, _kind); } }
+        [UxmlAttribute] public string Kind { get => _kind; set { _kind = Pick(Kinds, value, "main"); TsParts.Modifier(this, Block, Kinds, _kind); ShowState(); } }
         [UxmlAttribute] public string Size { get => _size; set { _size = Pick(Sizes, value, "m"); TsParts.Modifier(this, Block, Sizes, _size); } }
 
         // The action's role colour (the theme's --ts-role-<role>), "" for none
@@ -60,10 +60,10 @@ namespace TileStories.Services
             }
         }
 
-        // The App tab's states (AT-25): CTA = lit gold, a touch bigger; Selected = painted strong (its role's tone, else the accent)
+        // The App tab's states (AT-25): CTA = lit gold, a touch bigger (the CTA kind is always lit, DC-72); Selected = painted strong
         public bool Cta { get => _cta; set { _cta = value; ShowState(); } }
         public bool Selected { get => _selected; set { _selected = value; ShowState(); } }
-        public ButtonStateRule.State State => ButtonStateRule.Of(_cta, _selected);
+        public ButtonStateRule.State State => ButtonStateRule.Of(_cta || _kind == "cta", _selected);
         private bool _cta, _selected;
 
         // The icon before the words (a UiIcons key), "" for none

@@ -274,7 +274,7 @@ namespace TileStories.Guide
         private static string Audience() => AppProfile.Service?.Resolved.Options.Audience ?? "";
 
         private string MascotName(string lang, string audience) =>
-            Config != null ? AppWords.Table.WithWall(Config.card_settings.strings).Get(CardStrings.Keys.MascotCalled, lang, audience) : "";
+            Config != null ? MascotProfile.Name(AppWords.Table.WithWall(Config.card_settings.strings), lang, audience) : "";
 
         // A block's tags ("b:<key>"; none for the hero, a story row before Stories)
         private static ShownTags BlockTags(POIData place, string @ref) => Block(place, @ref)?.tags;

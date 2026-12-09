@@ -54,6 +54,14 @@ namespace TileStories.Guide
             return Mathf.Lerp(StillShare, 1f, 0.5f + 0.5f * Mathf.Sin(time * Pace[i] + i)) * Rest[i] + (1f - Rest[i]) * StillShare;
         }
 
+        // The voice's level now (0..1) on the same pattern: the bars' mean height over their rest, for the Avatar button's ring and face
+        public static float Level(float time)
+        {
+            float sum = 0f;
+            for (int i = 0; i < Bars; i++) sum += Share(i, true, false, time);
+            return Mathf.Clamp01((sum / Bars - StillShare) / (1f - StillShare) * 2f);
+        }
+
         private void Draw(MeshGenerationContext mgc)
         {
             var r = contentRect;

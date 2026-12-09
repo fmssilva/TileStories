@@ -166,10 +166,10 @@ namespace TileStories.Tests
             yield return Tap(pop.View.Panel.Q<TsIconButton>("ar-close"));
             yield return Folded();
 
-            Router.Open(AppShellActions.Menu);
+            Router.Open(GuideActions.Panel);
             yield return Frames(20);
             yield return Print("guidepanel", look);
-            Router.Close(AppShellActions.Menu);
+            Router.Close(GuideActions.Panel);
             yield return Frames(6);
 
             Router.Open(AppShellActions.Settings);

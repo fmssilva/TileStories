@@ -7349,6 +7349,11 @@ MonoBehaviour:
     - key: light
       tokens:
         colours:
+        - name: --ts-gold-ink
+          value: {r: 0.61960784, g: 0.46666667, b: 0.18431373, a: 1}
+          role: 
+          state: 3
+          note: 'DC-95/101: the wall''s gold 62 % + the ink, for thin marks on a light panel (3:1)'
         - name: --ts-glass-tint
           value: {r: 0.9843137, g: 0.98039216, b: 0.96862745, a: 1}
           role: 
@@ -7503,6 +7508,11 @@ MonoBehaviour:
     - key: dark
       tokens:
         colours:
+        - name: --ts-gold-ink
+          value: {r: 0, g: 0, b: 0, a: 0}
+          role: --ts-wall-mark
+          state: 3
+          note: 
         - name: --ts-navbar-cta-ink
           value: {r: 0, g: 0, b: 0, a: 0}
           role: --ts-wall-mark
@@ -8090,6 +8100,11 @@ MonoBehaviour:
     - key: light
       tokens:
         colours:
+        - name: --ts-gold-ink
+          value: {r: 0.62745098, g: 0.47058824, b: 0.27058824, a: 1}
+          role: 
+          state: 3
+          note: 'DC-95/101: the wall''s gold 62 % + the ink, for thin marks on a light panel (3:1)'
         - name: --ts-shine
           value: {r: 1, g: 1, b: 1, a: 0.95}
           role: 
@@ -8500,6 +8515,11 @@ MonoBehaviour:
     - key: dark
       tokens:
         colours:
+        - name: --ts-gold-ink
+          value: {r: 0, g: 0, b: 0, a: 0}
+          role: --ts-wall-mark
+          state: 3
+          note: 
         - name: --ts-bg
           value: {r: 0.0627451, g: 0.09019608, b: 0.22745098, a: 1}
           role: 

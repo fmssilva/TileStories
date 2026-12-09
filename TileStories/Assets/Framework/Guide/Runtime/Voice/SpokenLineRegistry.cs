@@ -36,7 +36,7 @@ namespace TileStories.Guide
         public string Say(string key, string lang, string audience = "") =>
             (Words?.Get(key, lang, audience) ?? "").Replace(TourPlanRule.NameSlot, MascotName(lang, audience)).Trim();
 
-        public string MascotName(string lang, string audience = "") => Words?.Get(CardStrings.Keys.MascotCalled, lang, audience) ?? "";
+        public string MascotName(string lang, string audience = "") => MascotProfile.Name(Words, lang, audience);
     }
 
     // Every line the guide can say, registered by the domain that says it.

@@ -81,8 +81,9 @@ namespace TileStories.Services
                     case IconOp.Kind.Close: p.ClosePath(); break;
                 }
             }
-            if (_filled) p.Fill();
-            p.Stroke();
+            bool solid = UiIcons.IsSolid(_key);
+            if (_filled || solid) p.Fill();
+            if (!solid) p.Stroke();
         }
     }
 }

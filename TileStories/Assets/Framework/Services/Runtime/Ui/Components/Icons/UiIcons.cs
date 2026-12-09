@@ -1,7 +1,7 @@
 // The UI icons' drawings, generated from the Lab's UI_ICONS.
 // The UI icons' drawings, GENERATED from the Lab's components/registry.js UI_ICONS (re-export when the Lab's set moves).
 // Each key's SVG elements on the 24-unit grid, stroked at --ts-icon-stroke by TsIcon through IconPathRule. The Lab's one dash
-// pattern (stroke-dasharray) draws solid here.
+// pattern (stroke-dasharray) draws solid here. Send is Unity's ahead of the Lab (DC-93: the paper plane, filled).
 using System.Collections.Generic;
 
 namespace TileStories.Services
@@ -44,7 +44,7 @@ namespace TileStories.Services
             ["next"] = "<path d=\"M18 5v14M5 5l9 7-9 7z\"/>",
             ["mute"] = "<path d=\"M4 9h4l5-4v14l-5-4H4zM17 9l4 6M21 9l-4 6\"/>",
             ["keyboard"] = "<rect x=\"3\" y=\"6\" width=\"18\" height=\"12\" rx=\"2.5\"/><path d=\"M7 10h.01M10 10h.01M13 10h.01M16 10h.01M7 14h10\"/>",
-            ["send"] = "<path d=\"M5 12h14M13 6l6 6-6 6\"/>",
+            ["send"] = "<path d=\"M2.6 10.6 20.3 3.4c.8-.3 1.6.5 1.3 1.3l-7.2 17.7c-.4.9-1.6.8-1.9-.1l-2-6.6 5.6-6.9-6.9 5.6-6.6-2c-.9-.3-1-1.5-.1-1.9Z\"/>",
             ["all"] = "<path d=\"M7 10l5-5 5 5M7 14l5 5 5-5\"/>",
             ["lines"] = "<path d=\"M4 7h16M4 12h16M4 17h10\"/>",
             ["wave"] = "<path d=\"M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4\"/>",
@@ -102,6 +102,12 @@ namespace TileStories.Services
             ["chatOff"] = "<path d=\"M4 5h16v10H9l-5 4z\"/><path d=\"M5 3.5L19 18.5\"/>",
             ["navArrow"] = "<path d=\"M12 3l6.5 15.5L12 15l-6.5 3.5z\"/>",
         };
+
+        // The drawings filled, never stroked: Send, the paper plane (DC-93: one icon for everything sent to the guide or the search; ahead
+        // of the Lab's set, keep it when re-exporting)
+        private static readonly HashSet<string> Solid = new HashSet<string> { "send" };
+
+        public static bool IsSolid(string key) => key != null && Solid.Contains(key);
 
         // The drawing of `key`, or "" when the set has none
         public static string Of(string key) => key != null && All.TryGetValue(key, out var v) ? v : "";

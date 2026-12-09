@@ -4,6 +4,7 @@ using System.Linq;
 using NUnit.Framework;
 using TileStories.AppShell;
 using TileStories.Data;
+using TileStories.Guide;
 using TileStories.Services;
 
 namespace TileStories.Editor.Tests
@@ -174,6 +175,7 @@ namespace TileStories.Editor.Tests
         {
             var overlays = new OverlayRegistry();
             AppShellRegistrations.Register(overlays);
+            GuideRegistrations.Register(overlays);
             RouterState S(string view, string stop, params string[] open) => new RouterState { View = view, Stop = stop, Overlays = open.ToList() };
             Assert.IsTrue(ActionBarRule.BarShows(S(RouterRule.Main, RouterRule.Closed), true, false, overlays), "the wall's home");
             Assert.IsTrue(ActionBarRule.BarShows(S(RouterRule.Main, RouterRule.Peek), true, true, overlays), "a peek while the tour plays: the Mini's stop");
@@ -182,7 +184,7 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(ActionBarRule.BarShows(S(RouterRule.Explore, RouterRule.Closed), true, false, overlays), "another screen");
             Assert.IsFalse(ActionBarRule.BarShows(S(RouterRule.Main, RouterRule.Half), true, false, overlays), "a card half open");
             Assert.IsFalse(ActionBarRule.BarShows(S(RouterRule.Main, RouterRule.Closed, "settings"), true, false, overlays), "Settings covers the chrome");
-            Assert.IsTrue(ActionBarRule.BarShows(S(RouterRule.Main, RouterRule.Closed, AppShellActions.Menu), true, false, overlays), "the guide's panel keeps the bar");
+            Assert.IsTrue(ActionBarRule.BarShows(S(RouterRule.Main, RouterRule.Closed, GuideActions.Panel), true, false, overlays), "the guide's panel keeps the bar");
             Assert.IsTrue(ActionBarRule.TopShows(S(RouterRule.Main, RouterRule.Closed), true, false, overlays));
             Assert.IsFalse(ActionBarRule.BarShows(S(RouterRule.Main, RouterRule.Closed), true, true, overlays) == ActionBarRule.TopShows(S(RouterRule.Main, RouterRule.Closed), true, false, overlays),
                 "WP-115: the tour hides the bar, the top line stays while the guide talks");

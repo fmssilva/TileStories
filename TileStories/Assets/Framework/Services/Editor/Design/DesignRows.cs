@@ -8,7 +8,7 @@ using TileStories.Services;
 
 namespace TileStories.Editor
 {
-    // The design system's own Editor rows and lists (App > 1.2.1, 1.2.3, 1.2.4, 1.2.5).
+    // The design system's own Editor rows and lists (App > 1.2.1, 1.2.3, 1.2.4, 1.2.5, 1.2.7).
     // The parts ap:look, ap:motion, ap:type, ap:frames, ap:fonts, ap:icons and ap:comp are drawn from the index; these are
     // the rows whose storage is no plain field (a knob's cells, keyed by knob in app/design.json's theme.knobs), the read-only views
     // (the styles, the presets, the kit's component families) and the passive lines' values, plus the lists the theme owns (its
@@ -158,6 +158,24 @@ namespace TileStories.Editor
             }, ThemeCellRule.Field(knob), EditorRowDrawers.OptionsOf(ctx, row));
         }
 
+        [EditorRow("app.design-system.looks.gold-ink")]
+        private static void DrawGoldInk(EditorPartContext ctx, EditorIndex.Row row) =>
+            EditorRowDrawers.Passive(row, TokenPerLookLine(ThemeController.Load(ThemeController.DefaultThemeKey), GoldInk));
+
+        public const string GoldInk = "--ts-gold-ink";
+
+        // "Glass Light #9E772F . Glass Dark #D8B26A . ...": a colour token's value in each style x mode
+        public static string TokenPerLookLine(ThemeAsset theme, string token)
+        {
+            if (theme == null) return "";
+            var cells = new List<string>();
+            foreach (var style in theme.Styles)
+                foreach (string mode in theme.ModeKeys)
+                    if (theme.ResolverFor(mode, new[] { "style-" + style.key }) is ThemeResolver r && r.TryColour(token, out var c))
+                        cells.Add(Name(style.key) + " " + Name(mode) + " #" + UnityEngine.ColorUtility.ToHtmlStringRGB(c));
+            return string.Join(" . ", cells);
+        }
+
         // ---- 1.2.3 Primitives ----
 
         [EditorRow("app.design-system.fonts")]
@@ -232,6 +250,37 @@ namespace TileStories.Editor
             ("Choice", string.Join(" . ", TsChoice.Layouts.Select(Name))),
             ("Also", "Switch . List row . Text . Tiles loader . Dots . Icon: each in the component gallery in the four looks"),
         };
+
+        [EditorRow("app.design-system.ui-components.avatar-button")]
+        private static void DrawAvatarButton(EditorPartContext ctx, EditorIndex.Row row) => EditorRowDrawers.Passive(row, AvatarLine());
+
+        // "S 44 . M 52 . L 64 pt (target >= 44); states CTA . Talk ...; ring 3-6 pt, face up to 6 % with the voice"
+        public static string AvatarLine() =>
+            string.Join(" . ", AvatarBadgeRule.Sizes.Select(s => s.ToUpperInvariant() + " " + AvatarBadgeRule.Px(s)))
+            + " pt (target >= " + AvatarBadgeRule.TargetFloor + "); states "
+            + string.Join(" . ", System.Enum.GetNames(typeof(AvatarState))) + " + Selected; ring "
+            + AvatarBadgeRule.RingWidth(0f) + "-" + AvatarBadgeRule.RingWidth(1f) + " pt, face up to "
+            + UnityEngine.Mathf.RoundToInt(AvatarBadgeRule.FaceVoice * 100f) + " % with the voice";
+
+        // ---- 1.2.7 Panels ----
+
+        [EditorRow("app.design-system.panels.cta")]
+        private static void DrawPanelStates(EditorPartContext ctx, EditorIndex.Row row) =>
+            EditorRowDrawers.Passive(row, "Normal . CTA (the gold light; owners: " + string.Join(", ", CtaOverlays()) + ")");
+
+        // The overlays whose owner declares the CTA light, by name
+        public static List<string> CtaOverlays() => AppScreens.Build().Overlays.All.Where(o => o.Cta).Select(o => o.Name).ToList();
+
+        [EditorRow("app.design-system.panels.top-row-inset")]
+        private static void DrawTopRowInset(EditorPartContext ctx, EditorIndex.Row row) => EditorRowDrawers.Passive(row, TopRowLine());
+
+        public static string TopRowLine()
+        {
+            var theme = ThemeController.Load(ThemeController.DefaultThemeKey);
+            var r = theme?.ResolverFor(theme.ModeKeys.FirstOrDefault());
+            string Px(string token) => r != null && r.TryPixels(token, out float v) ? v + " pt" : token;
+            return "Targets " + Px("--ts-touch-target") + " from the top, " + Px("--ts-space-2") + " from the sides";
+        }
 
         // The list: the kit's family lines, then its own nested rows (each live once bound, else dimmed); under its part's own title
         // they stand directly, else inside its foldout

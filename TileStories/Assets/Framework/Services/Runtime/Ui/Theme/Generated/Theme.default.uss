@@ -1067,6 +1067,7 @@
 }
 
 .ts-app.ts-theme-default.ts-style-glass.ts-mode-light {
+    --ts-gold-ink: rgb(158, 119, 47);
     --ts-glass-tint: rgb(251, 250, 247);
     --ts-glass-panel: rgba(251, 250, 247, 0.72);
     --ts-glass-sheet: rgba(251, 250, 247, 0.84);
@@ -1090,6 +1091,7 @@
 }
 
 .ts-app.ts-theme-default.ts-style-glass.ts-mode-dark {
+    --ts-gold-ink: var(--ts-wall-mark);
     --ts-navbar-cta-ink: var(--ts-wall-mark);
     --ts-glass-tint: rgb(26, 27, 30);
     --ts-glass-panel: rgba(26, 27, 30, 0.78);
@@ -1146,6 +1148,7 @@
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-mode-light {
+    --ts-gold-ink: rgb(160, 120, 69);
     --ts-shine: rgba(255, 255, 255, 0.95);
     --ts-action-button: var(--ts-pal-balloons-stone-50-e);
     --ts-chrome-glass: var(--ts-pal-balloons-stone-50-e);
@@ -1225,6 +1228,7 @@
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-mode-dark {
+    --ts-gold-ink: var(--ts-wall-mark);
     --ts-bg: rgb(16, 23, 58);
     --ts-surface: var(--ts-pal-balloons-blue-700);
     --ts-surface-2: var(--ts-pal-balloons-blue-700);

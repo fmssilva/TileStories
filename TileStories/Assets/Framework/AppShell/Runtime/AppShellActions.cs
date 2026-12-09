@@ -4,7 +4,7 @@ using TileStories.Services;
 
 namespace TileStories.AppShell
 {
-    // The app's own actions: Light or dark, the language, the text size, Explore, You, Settings, the guide's panel, the AR status, Save to My list.
+    // The app's own actions: Light or dark, the language, the text size, Explore, You, Settings, the AR status, Save to My list.
     // The Lab's screen/choose.js actionDef("mode" | "language" | "text_size"): each one tap (the other mode, the next language, the next
     // text size), written as the visitor's pick (ProfileService.Set, the settings source: the effect shows at once); its words the state
     // now (Light or Dark, the language's code, the text size). The language is offered only with two or more languages.
@@ -14,7 +14,7 @@ namespace TileStories.AppShell
         // Save to My list (On tap's ♥, the Lab's you.js favToggle): the visitor's saved places under the Lab's key, in Routes' slice (v1
         // "routes", M10; AppShellRegistrations declares it until Routes' runtime lands and takes this action and its key)
         public const string Save = "save", MyListKey = "P.favourites";
-        public const string Explore = "explore", You = "you", Settings = "settings", Menu = "menu", ArStatus = "arstatus";
+        public const string Explore = "explore", You = "you", Settings = "settings", ArStatus = "arstatus";
         // The text sizes a tap steps through (the profile's text: the phone's own, then S to XL)
         public static readonly IReadOnlyList<string> Texts = new[] { VisitorProfile.Phone, "s", TextStepRule.Medium, "l", "xl" };
 
@@ -28,8 +28,7 @@ namespace TileStories.AppShell
                 label: _ => AppWords.Get("text_" + TextLabel(TextNow())), scopes: new[] { ActionScope.App }));
             registry.Register(new ActionDef(Explore, "Open Explore", "list", "explore_open", _ => Go(RouterRule.Explore), scopes: new[] { ActionScope.App }));
             registry.Register(new ActionDef(You, "Open You", "user", "main_bar_you", _ => Go(RouterRule.You), scopes: new[] { ActionScope.App }));
-            registry.Register(new ActionDef(Settings, "Open Settings", "gear", "main_bar_settings", _ => Toggle(Settings), scopes: new[] { ActionScope.App }));
-            registry.Register(new ActionDef(Menu, "The guide's panel (open or close)", "sparkles", "main_bar_guide", _ => Toggle(Menu), scopes: new[] { ActionScope.App }));
+            registry.Register(new ActionDef(Settings, "Open Settings", "gear", "main_bar_settings", _ => Toggle(Settings), scopes: new[] { ActionScope.App }, opens: Settings));
             registry.Register(new ActionDef(Save, "Save to My list", "heart", "tap_save", c => ToggleSaved(c.Place),
                 label: c => IsSaved(c.Place) ? AppWords.Get("tap_saved") : "", stays: true, scopes: new[] { ActionScope.Place }));
             registry.Register(new ActionDef(ArStatus, "The AR status (its panel)", "ar", "ar_btn", _ => TapAr(), scopes: new[] { ActionScope.App }));

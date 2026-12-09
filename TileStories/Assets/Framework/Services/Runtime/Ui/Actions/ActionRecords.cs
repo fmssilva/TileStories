@@ -77,6 +77,7 @@ namespace TileStories.Services
     //   - Pin: First puts it at the head of its list whenever it is offered;
     //   - Stays: running it keeps its host open (On tap's Save and Media);
     //   - Role: its button colour family; one it does not declare is its key's in ActionRoles (the Lab's actionRole);
+    //   - Opens: the overlay it opens (an OverlayRegistry key, the Editor's 1.3.1 Opens; "" = none): a button keeps only the action's key;
     //   - Run(ctx): what it does (the domain's own code; false = it could not).
     // A domain's Host registers its actions at boot (ActionRegistry.Register); a list's host never names a key.
     public sealed class ActionDef
@@ -92,11 +93,13 @@ namespace TileStories.Services
         public readonly bool Stays;
         public readonly Func<ActionContext, bool> Run;
         public readonly ActionRole Role;
+        public readonly string Opens;
 
         public ActionDef(string key, string name, string icon, string word, Func<ActionContext, bool> run = null,
             Func<ActionContext, bool> offers = null, Func<ActionContext, string> label = null, ActionPin pin = ActionPin.None,
-            bool stays = false, IReadOnlyList<ActionScope> scopes = null, ActionRole? role = null)
+            bool stays = false, IReadOnlyList<ActionScope> scopes = null, ActionRole? role = null, string opens = "")
         {
+            Opens = opens ?? "";
             Key = key ?? "";
             Name = name ?? "";
             Icon = icon ?? "";

@@ -1,0 +1,78 @@
+// The mascot's one reader: who it is for each audience, its name, its face picture and its 3D model.
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine.UIElements;
+using TileStories.Services;
+
+namespace TileStories.Guide
+{
+    // One mascot of the framework's stock (the Lab's mascot/models.js AZ3D_MODELS): its id, its name in the Editor, the USS class that
+    // draws its face picture (Mascots.uss) and its 3D model's file
+    public sealed class Mascot
+    {
+        public readonly string Id;
+        public readonly string EditorName;
+        public readonly string FaceClass;
+        public readonly string Model;
+
+        public Mascot(string id, string editorName, string model)
+        {
+            Id = id;
+            EditorName = editorName;
+            FaceClass = MascotProfile.FacePrefix + id;
+            Model = model;
+        }
+    }
+
+    // DC-62, DC-73: every button, face, figure and balloon reads the mascot here, never a picture of its own, so changing the mascot
+    // changes it everywhere. The mascot for an audience: the visitor's own pick when the wall lets visitors change it and the pick is in
+    // the stock, else the audience's (7.1.1 Who and look > Character; until that row lands every audience meets the stock's first).
+    // Its visitor name is the word mascot_called (one per language and audience). Its face is a class: Dress puts it on an element.
+    public static class MascotProfile
+    {
+        public const string FacePrefix = "ts-mascot--";
+        public const string FaceBlock = "ts-mascot";
+        // The visitor's own pick, in the guide save slice (GuideRegistrations.GuidePrefix)
+        public const string VisitorPickKey = GuideRegistrations.GuidePrefix + "mascot";
+
+        public static readonly IReadOnlyList<Mascot> Stock = new[]
+        {
+            new Mascot("explorer", "The explorer", "explorer.glb"),
+        };
+
+        public static Mascot Default => Stock[0];
+
+        public static Mascot Find(string id) => Stock.FirstOrDefault(m => m.Id == id);
+
+        // The mascot an audience meets: the visitor's pick (when visitors may change it and it is in the stock), else the audience's own
+        public static Mascot For(string audience, string visitorPick = "", bool visitorMayChange = true) => Pick(Stock, visitorPick, visitorMayChange);
+
+        // From a stock (its first = the audience's until 7.1.1): the visitor's pick when allowed and in it, else the first
+        public static Mascot Pick(IReadOnlyList<Mascot> stock, string visitorPick, bool visitorMayChange)
+        {
+            var own = visitorMayChange ? stock.FirstOrDefault(m => m.Id == visitorPick) : null;
+            return own ?? stock[0];
+        }
+
+        // The mascot on this phone now: the visitor's options and their pick (before the app composed its store: none)
+        public static Mascot Current
+        {
+            get
+            {
+                string pick = DeviceStateStore.App != null && DeviceStateStore.Current.TryGet(VisitorPickKey, out var v) ? v : "";
+                return For(AppProfile.Service?.Resolved.Options.Audience ?? "", pick);
+            }
+        }
+
+        // Its visitor name in a language and an audience (the words table the caller holds: the wall's over the app's)
+        public static string Name(WordTable words, string lang, string audience = "") => words?.Get(CardStrings.Keys.MascotCalled, lang, audience) ?? "";
+
+        // Draw a mascot's face on an element: its face class on, every other mascot's off
+        public static void Dress(VisualElement face, Mascot mascot = null)
+        {
+            mascot ??= Current;
+            face.AddToClassList(FaceBlock);
+            foreach (var m in Stock) face.EnableInClassList(m.FaceClass, m == mascot);
+        }
+    }
+}

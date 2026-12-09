@@ -1970,6 +1970,16 @@
          "cell": "theme-mode"
         },
         {
+         "id": "app.design-system.looks.gold-ink",
+         "name": "Gold ink",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:look",
+         "mark": "new (round U-DC5)",
+         "help": "Read only: the gold for thin marks on a light panel (a voice wave, a recording dot's ring), mixed with ink so it reads on beige. Light looks wear it; dark looks keep the pure gold. The CTA light itself is always the pure gold.",
+         "unity": "--ts-gold-ink in the ThemeAsset's tokens (Unity ahead of the Lab)"
+        },
+        {
          "id": "app.design-system.looks.roundness",
          "name": "Roundness",
          "kind": "row",
@@ -2415,7 +2425,7 @@
          "data": "D.app.components.navBar.hiLook",
          "field": "app.design:components.navHiLook",
          "cell": "none",
-         "help": "Lit and raised (recommended): the lit disc stands a little higher than the row. Lit only: the same disc at the row's height.",
+         "help": "Lit and raised (recommended): the lit disc stands a little higher than the row. Lit only: the same disc at the row's height. Either way the lit item wears the CTA light (the gold glow), never the Selected accent alone.",
          "note": "Built in the Lab (V7m): components/nav.js navBar hiLook. Unity: TsNavBar.Look.HiLook.",
          "options": [
           {
@@ -2428,6 +2438,16 @@
           }
          ],
          "default": "raised"
+        },
+        {
+         "id": "app.design-system.ui-components.avatar-button",
+         "name": "Avatar button",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:comp",
+         "mark": "new (round U-DC5)",
+         "help": "Read only: the guide's one button everywhere (the guide panel's head, the bar, floating at half screen, the Mini): the chosen mascot's face, a ring with the tour's time and a badge with what a tap does (play, pause, stop). Sizes S, M, L; states CTA, Talking, Paused, Listening, Thinking, plus Selected (the accent behind the face). The gold CTA light stays in every state; the voice moves the ring's width and the face's scale; under Reduce motion it stays still.",
+         "unity": "TsAvatarButton + AvatarBadgeRule (Services/Ui/Components/Buttons); the guide's GuideCapsule is one"
         },
         {
          "id": "app.design-system.the-card-only-parts",
@@ -2624,6 +2644,26 @@
          "addInPlace": "+ New… makes a named copy of the one picked and opens it in 1.2.4",
          "cell": "theme-mode",
          "help": "The chain: a panel picks configured components and a material. Dialog: Main button (Primary), Other button (Text), Material (Solid); a Warning or Destructive dialog draws its main button in its own kind. Toast and banner: Action button (Text). Sheet: Material (Solid). Panel: Popup material (Solid; the anchored panel, a term's definition)."
+        },
+        {
+         "id": "app.design-system.panels.cta",
+         "name": "Panel · States",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:panels",
+         "mark": "new (round U-DC5)",
+         "help": "Read only: Normal or CTA. A panel that invites (the guide's panel) wears the gold CTA light around its edge; its owner declares it with the panel, never a per-screen switch.",
+         "unity": "TsPanel.Cta (a TsHalo box fitted to the panel's corners); OverlayDef.Cta"
+        },
+        {
+         "id": "app.design-system.panels.top-row-inset",
+         "name": "Panel · Top row inset",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:panels",
+         "mark": "new (round U-DC5)",
+         "help": "Read only: a panel's top row of buttons, the same on every panel: touch targets from the very top edge and a small step from the sides, so round buttons sit evenly in the corners; the Mini stays centred.",
+         "unity": "TsPanel.TopRow (ts-panel__top-row: --ts-touch-target high, --ts-space-2 from the sides)"
         }
        ]
       },
@@ -17767,16 +17807,16 @@
  "counts": {
   "tabs": 10,
   "nodes": 104,
-  "rows": 822,
+  "rows": 829,
   "rowsAddedFromLog": 96,
-  "decided": 718,
+  "decided": 725,
   "unityOnly": 38,
   "later": 66,
   "itemLists": 17,
   "shown": {
-   "built": 29,
+   "built": 30,
    "built (part)": 22,
-   "planned": 44,
+   "planned": 43,
    "later": 6,
    "LAB": 3
   },

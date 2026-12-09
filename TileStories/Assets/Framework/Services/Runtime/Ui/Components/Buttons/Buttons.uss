@@ -53,6 +53,9 @@
 .ts-btn--tonal > .ts-icon, .ts-btn--glass > .ts-icon, .ts-btn--outline > .ts-icon { color: var(--ts-ink); }
 .ts-btn--text > .ts-btn__words, .ts-btn--text > .ts-icon { color: var(--ts-accent-text); }
 .ts-btn--soft > .ts-btn__words, .ts-btn--soft > .ts-icon { color: var(--ts-ink-2); }
+/* CTA (DC-72): the tonal face, always lit by the gold light (TsButton's State) */
+.ts-btn--cta { background-color: var(--ts-tonal); }
+.ts-btn--cta > .ts-btn__words, .ts-btn--cta > .ts-icon { color: var(--ts-ink); }
 
 .ts-btn--s { height: var(--ts-button-height-s); padding: 0 var(--ts-space-4); }
 .ts-btn--s > .ts-btn__words { font-size: var(--ts-size-caption); }
@@ -259,3 +262,52 @@
 .ts-style-balloons .ts-ibtn:active > .ts-ibtn__disc > .ts-frame, .ts-style-balloons .ts-ibtn.ts--pressed > .ts-ibtn__disc > .ts-frame { --hand-lip: "0"; --hand-lip-x: "0"; }
 .ts-style-balloons .ts-ibtn.ts--pressed > .ts-ibtn__disc { scale: 1 1; opacity: 1; translate: var(--ts-outline-width) var(--ts-outline-width); }
 .ts-motion-reduced .ts-ibtn.ts--pressed > .ts-ibtn__disc { scale: 1 1; translate: 0 0; }
+
+/* The Avatar button (TsAvatarButton; App tab 1.2.4, DC-64/83): its size, ring and badge offsets are TsAvatarButton's (AvatarBadgeRule);
+   here its faces on the tokens. The disc: the tonal face (Selected: the accent behind the guide); the face picture is MascotProfile's
+   class, cropped to the head and shoulders; the badge: the CTA gold (listening: the accent) with a panel rim. */
+.ts-avbtn {
+    position: relative;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    background-color: var(--ts-clear);
+    overflow: visible;
+}
+.ts-avbtn__ring { position: absolute; }
+.ts-avbtn__disc {
+    position: absolute; left: 0; top: 0; right: 0; bottom: 0;
+    overflow: hidden;
+    border-top-left-radius: 50%;
+    border-top-right-radius: 50%;
+    border-bottom-left-radius: 50%;
+    border-bottom-right-radius: 50%;
+    background-color: var(--ts-tonal);
+    transition-property: scale;
+    transition-duration: var(--ts-duration-fast);
+}
+.ts-avbtn--selected > .ts-avbtn__disc { background-color: var(--ts-accent); }
+.ts-avbtn__face {
+    position: absolute; left: 0; top: 7%; width: 100%; height: 132%;
+    background-size: cover;
+    background-position-x: center;
+    background-position-y: top;
+    transform-origin: 50% 30%;
+}
+.ts-avbtn__badge {
+    position: absolute;
+    align-items: center;
+    justify-content: center;
+    border-top-left-radius: 50%;
+    border-top-right-radius: 50%;
+    border-bottom-left-radius: 50%;
+    border-bottom-right-radius: 50%;
+    border-width: var(--ts-focus-gap);
+    border-color: var(--ts-panel);
+    background-color: var(--ts-wall-mark);
+}
+.ts-avbtn__icon { width: 58%; height: 58%; color: var(--ts-pal-glass-stone-950); }
+.ts-avbtn--accent-badge > .ts-avbtn__badge { background-color: var(--ts-accent); }
+.ts-avbtn--accent-badge > .ts-avbtn__badge > .ts-avbtn__icon { color: var(--ts-on-accent); }
+.ts-avbtn.ts--pressed > .ts-avbtn__disc, .ts-avbtn:active > .ts-avbtn__disc { scale: 0.96 0.96; }

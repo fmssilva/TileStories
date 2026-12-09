@@ -5,12 +5,14 @@ using TileStories.Wall;
 
 namespace TileStories.Guide
 {
-    // The guide's actions in the app's action registry: Start the tour (scope Guide); the guide on this place (On tap's Guide, the Lab's
-    // actionDef("guide"): its tour, continued where it stopped; a place with no tour: the guide's panel, the Lab's Ask until Ask lands).
+    // The guide's actions in the app's action registry: Start the tour, the guide on this place, the guide's panel.
+    // Start the tour (scope Guide); the guide on this place (On tap's Guide, the Lab's actionDef("guide"): its tour, continued where it
+    // stopped; a place with no tour: the guide's panel, the Lab's Ask until Ask lands); the guide's panel (the bar's ✦: opens or closes
+    // the Guide's overlay through the router port, DC-74).
     public static class GuideActions
     {
         public const string Tour = "tour", Here = "guide";
-        // The guide's panel's action (the app's: the ✦ menu), the place with no tour's answer
+        // The guide's panel: its action and its overlay (GuideRegistrations), the place with no tour's answer
         public const string Panel = "menu";
         // The card's action that puts a place's card on the wall (Card registers it: CardActions.OnTheWall)
         public const string CardOnTheWall = "card_wall";
@@ -20,6 +22,17 @@ namespace TileStories.Guide
             registry.Register(new ActionDef(Tour, "Start the tour", "play", "guide_start", _ => StartTour(), scopes: new[] { ActionScope.Guide }));
             registry.Register(new ActionDef(Here, "The guide on this place (its tour, else the guide's panel)", "spark", "tap_guide",
                 c => GuideHere(c, registry), scopes: new[] { ActionScope.Place }));
+            registry.Register(new ActionDef(Panel, "The guide's panel (open or close)", "sparkles", "main_bar_guide", _ => TogglePanel(),
+                scopes: new[] { ActionScope.App }, opens: Panel));
+        }
+
+        private static bool TogglePanel()
+        {
+            var router = ScreenRouter.Current;
+            if (router == null) return false;
+            if (router.IsOpen(Panel)) router.Close(Panel);
+            else router.Open(Panel);
+            return true;
         }
 
         private static bool GuideHere(ActionContext c, ActionRegistry registry)

@@ -1,0 +1,3 @@
+/* The mascots' face pictures (MascotProfile's stock, DC-62/73): the one place a mascot's picture is named. MascotProfile.Dress puts
+   ts-mascot--<id> on a face; the face's own sheet sizes and places the picture. */
+.ts-mascot--explorer { background-image: url("/Assets/Framework/Guide/Runtime/Mascot/Screen/MascotStill.png"); }

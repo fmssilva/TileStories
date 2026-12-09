@@ -84,8 +84,8 @@ namespace TileStories.AppShell
             bool mini = _card?.Mini?.Shown == true && ActionBarRule.MiniReplacesBar(state.Stop, false, main.miniPlayer);
             _layer.style.display = barShows ? DisplayStyle.Flex : DisplayStyle.None;
             Bar.style.display = ActionBarRule.Shows(_barItems.Count) && !mini ? DisplayStyle.Flex : DisplayStyle.None;
-            _panel.style.display = barShows && router.IsOpen(AppShellActions.Menu) ? DisplayStyle.Flex : DisplayStyle.None;
-            int open = _barItems.FindIndex(it => it.Action == AppShellActions.Menu && _panel.style.display == DisplayStyle.Flex);
+            _panel.style.display = barShows && router.IsOpen(GuideActions.Panel) ? DisplayStyle.Flex : DisplayStyle.None;
+            int open = _barItems.FindIndex(it => it.Action == GuideActions.Panel && _panel.style.display == DisplayStyle.Flex);
             if (Bar.ChosenIndex != open) Bar.Choose(open);
             _search?.SetTopCoveredByCard(!ActionBarRule.TopShows(state, AppLaunchHost.WallHome, false, AppScreens.Current.Overlays));
             ArPop.Sync(screens.Root, ActionBarRule.BarShows(state, true, tourOn, AppScreens.Current.Overlays) && AppLaunchHost.Host.EntryPage == null);
@@ -323,7 +323,7 @@ namespace TileStories.AppShell
             {
                 string key = def.Key;
                 var row = new TsListRow(AppWords.Get(def.Word), "", def.Icon) { name = "main-panel-" + key };
-                row.Tapped += () => { AppScreens.Router?.Close(AppShellActions.Menu); Run(key, "the guide's panel"); };
+                row.Tapped += () => { AppScreens.Router?.Close(GuideActions.Panel); Run(key, "the guide's panel"); };
                 _panelRows.Add(row);
             }
         }

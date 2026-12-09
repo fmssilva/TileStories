@@ -7,7 +7,7 @@ using TileStories.Services;
 namespace TileStories.Editor.Tests
 {
     // The one action registry (screen/router.js actionDef / doAction; _6.0 §1 guard ActionRegistryTests: every action registered with
-    // an icon and its words): register, find, resolve an unknown key with its reason, offers, label, run, the Editor's choices
+    // an icon and its words): register, find, resolve an unknown key with its reason, offers, label, run, the Editor's choices, the panel an action opens
     [Category("Services")]
     public class ActionRegistryTests
     {
@@ -106,6 +106,16 @@ namespace TileStories.Editor.Tests
             CollectionAssert.AreEqual(new[] { "card", "tour", "guide", "ask", "save", "selfie" }, r.Choices(ActionScope.Keepsake).Select(a => a.Key));
             Assert.IsFalse(r.Find("selfie").Fits(ActionScope.Place));
             Assert.IsTrue(r.Find("card").Fits(ActionScope.Guide), "no scopes: every list");
+        }
+
+        [Test]
+        public void Opens_TheOverlayItsFeatureDeclares_NoneByDefault()
+        {
+            var r = LabActionsFixture.Registry();
+            r.Register(new ActionDef("panel", "The guide's panel", "sparkles", "main_bar_guide", c => true, opens: "menu"));
+            Assert.AreEqual("menu", r.Find("panel").Opens, "the button keeps the action; the action names the panel");
+            Assert.AreEqual("", r.Find("card").Opens, "an action that opens no panel");
+            Assert.AreEqual("", new ActionDef("x", "X", "x", "x", c => true, opens: null).Opens, "null reads as none");
         }
     }
 }

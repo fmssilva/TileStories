@@ -67,14 +67,14 @@ namespace TileStories.Tests
             Assert.IsFalse(Main.Bar.HighlightChosen, "lit is not chosen");
             Assert.AreEqual("", Main.Bar.Items[1].Label.text, "the star has no words");
 
-            yield return Tap(BarButton(AppShellActions.Menu));
-            Assert.IsTrue(Router.IsOpen(AppShellActions.Menu) && Main.PanelShown, "the star opens the guide's panel");
+            yield return Tap(BarButton(GuideActions.Panel));
+            Assert.IsTrue(Router.IsOpen(GuideActions.Panel) && Main.PanelShown, "the star opens the guide's panel");
             yield return Frames(2);
             Assert.AreEqual(1, Main.Bar.ChosenIndex, "its page is open: the star is chosen, a ring on its light");
             Assert.IsTrue(Main.Bar.HighlightChosen);
             Assert.IsTrue(Main.BarShown, "the bar stays under the panel");
-            yield return Tap(BarButton(AppShellActions.Menu));
-            Assert.IsFalse(Router.IsOpen(AppShellActions.Menu) || Main.PanelShown, "a second tap closes it");
+            yield return Tap(BarButton(GuideActions.Panel));
+            Assert.IsFalse(Router.IsOpen(GuideActions.Panel) || Main.PanelShown, "a second tap closes it");
             yield return Frames(2);
             Assert.AreEqual(-1, Main.Bar.ChosenIndex, "closed: neutral again");
             Assert.AreEqual(1, Main.Bar.HighlightIndex, "the star stays lit");
@@ -128,12 +128,12 @@ namespace TileStories.Tests
             tour.UseOutput(new ManualAudioOutput());
             tour.Voice.Secrets = () => new MemorySecretStore();
             yield return Frames(3);
-            Router.Open(AppShellActions.Menu);
+            Router.Open(GuideActions.Panel);
             yield return Frames();
             var row = Main.Panel.Q<TsListRow>("main-panel-tour");
             Assert.IsNotNull(row, "the panel lists the guide's actions");
             yield return Tap(row);
-            Assert.IsFalse(Router.IsOpen(AppShellActions.Menu), "the row closes the panel");
+            Assert.IsFalse(Router.IsOpen(GuideActions.Panel), "the row closes the panel");
             Assert.IsTrue(tour.Runner?.Playing == true, "the tour plays");
             Assert.IsFalse(Main.BarShown, "no bar while the tour plays");
         }

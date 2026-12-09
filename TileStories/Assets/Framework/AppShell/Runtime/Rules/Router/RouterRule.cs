@@ -140,7 +140,7 @@ namespace TileStories.AppShell
     public static class ActionBarRule
     {
         public const int Max = 5, Least = 2;
-        public const string GuideKey = "menu";
+        public const string GuideKey = TileStories.Guide.GuideActions.Panel;
 
         public static bool Shows(int shownCount) => shownCount >= Least;
 

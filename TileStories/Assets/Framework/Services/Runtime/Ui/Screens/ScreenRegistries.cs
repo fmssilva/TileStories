@@ -23,22 +23,43 @@ namespace TileStories.Services
         }
     }
 
+    // How an overlay stands on the screen: floating (grows from the button that opened it), a sheet from the foot, or a whole page
+    public enum OverlayPresentation
+    {
+        Floating,
+        Sheet,
+        Page,
+    }
+
     // One overlay (the Lab's overlayDef): its key, its Editor name, whether it covers the main screen's chrome while open (the Lab's
-    // mainOn: Ask, Settings and Contents do; the ✦ menu, Things to try, How we know and Credits leave it) and its owner
+    // mainOn: Ask, Settings and Contents do; the ✦ menu, Things to try, How we know and Credits leave it), its owner, how it stands per
+    // screen format (Presentation: one for every format, a format of ScreenFormats in ByFormat taking its own) and whether its owner
+    // declares it lit (Cta: the App tab's Panel CTA state, DC-55)
     public sealed class OverlayDef
     {
         public readonly string Key;
         public readonly string Name;
         public readonly bool HidesChrome;
         public readonly string Owner;
+        public readonly OverlayPresentation Presents;
+        public readonly IReadOnlyDictionary<string, OverlayPresentation> ByFormat;
+        public readonly bool Cta;
 
-        public OverlayDef(string key, string name, bool hidesChrome = false, string owner = "")
+        public OverlayDef(string key, string name, bool hidesChrome = false, string owner = "", OverlayPresentation presents = OverlayPresentation.Sheet,
+            IReadOnlyDictionary<string, OverlayPresentation> byFormat = null, bool cta = false)
         {
             Key = key ?? "";
             Name = name ?? "";
             HidesChrome = hidesChrome;
             Owner = owner ?? "";
+            Presents = presents;
+            ByFormat = byFormat ?? new Dictionary<string, OverlayPresentation>();
+            Cta = cta;
         }
+
+        // How it stands on a format (a ScreenFormats key): the format's own, else the one for every format
+        public OverlayPresentation Presentation(string format) =>
+            format != null && ByFormat.TryGetValue(format, out var p) ? p : Presents;
     }
 
     // A registry of keyed things (the one registry idiom, _6.0 §2: built at boot by AppShell from each domain's Registrations, reset by

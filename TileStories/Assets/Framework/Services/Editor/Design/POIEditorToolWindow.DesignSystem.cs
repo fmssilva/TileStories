@@ -9,7 +9,7 @@ using TileStories.Services;
 
 namespace TileStories.Editor
 {
-    // The design system's hand parts: 1.2.2 Tokens, 1.3.1 Actions and 1.4 cues.
+    // The design system's hand parts: 1.2.2 Tokens, 1.3.1 Actions (with the panel each opens) and 1.4 cues.
     // App > 1.2.2 Tokens, 1.3.1 Actions and 1.4 Sound and haptics' cues (EditorIndex parts ap:tok, ap:acts, ap:uicues): the Services
     // domain's hand drawers, views over their owners. 1.2.1, 1.2.3, 1.2.4 and 1.2.5 are drawn from the index's rows (DesignRows holds
     // their own rows). Editable rows write the wall's app/design.json (its record, AppShellRegistrations.Design) inside the window's
@@ -158,12 +158,17 @@ namespace TileStories.Editor
         private void DrawActionsPart() => _showActions = DrawFramedFoldout(ref _showActions, () =>
         {
             var registry = AppActions.Build();
-            EditorGUILayout.LabelField("Every action the app's lists can offer, registered by its feature at start. Read only: a list picks from them.",
-                EditorStyles.wordWrappedMiniLabel);
+            var overlays = AppScreens.Build().Overlays;
+            EditorGUILayout.LabelField("Every action the app's lists can offer, registered by its feature at start. Read only: a list picks from them; "
+                + "a button keeps only its action, and the action opens the panel its feature declares.", EditorStyles.wordWrappedMiniLabel);
             foreach (var a in registry.All)
                 EditorGUILayout.LabelField(a.Name, "icon " + a.Icon + " . fits " + (a.Scopes.Count == 0 ? "every list" : string.Join(", ", a.Scopes))
-                    + (a.Role != ActionRole.None ? " . " + a.Role : "") + " . used in: no list yet", EditorStyles.wordWrappedMiniLabel);
+                    + (a.Role != ActionRole.None ? " . " + a.Role : "") + (a.Opens != "" ? " . opens " + OpensName(overlays, a.Opens) : "")
+                    + " . used in: no list yet", EditorStyles.wordWrappedMiniLabel);
             foreach (string problem in registry.Problems()) EditorGUILayout.HelpBox(problem, MessageType.Warning);
         }, "Actions", FoldoutDefaultColor);
+
+        // The panel an action opens, by its name ("x (missing)" when no feature registers it)
+        internal static string OpensName(OverlayRegistry overlays, string key) => overlays.Find(key)?.Name ?? key + " (missing)";
     }
 }

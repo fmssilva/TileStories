@@ -18,6 +18,13 @@
 .ts-panel--ink .ts-type { color: var(--ts-on-scrim); }
 .ts-panel--ink .ts-type--caption, .ts-panel--ink .ts-type--eyebrow { color: var(--ts-on-scrim-2); }
 .ts-panel--nested { background-color: var(--ts-surface-2); border-width: 0; }
+/* the panel's top row (DC-56, DC-69): 48 pt targets at 0 from the top and --ts-space-2 from the sides, in every panel; the content under it */
+.ts-panel--top-row { padding-top: var(--ts-touch-target); }
+.ts-panel__top-row {
+    position: absolute; top: 0; left: var(--ts-space-2); right: var(--ts-space-2);
+    height: var(--ts-touch-target);
+    flex-direction: row; align-items: center; justify-content: space-between;
+}
 
 .ts-style-balloons .ts-panel { border-width: 0; background-color: var(--ts-clear); }
 .ts-style-balloons .ts-panel > .ts-frame {

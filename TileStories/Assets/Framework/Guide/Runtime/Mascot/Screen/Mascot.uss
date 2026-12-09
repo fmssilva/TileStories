@@ -1,30 +1,7 @@
 /* The guide's figure on a page (MascotFigureView): its still picture kept whole inside the box the page gives it (the Lab's
-   present.css .gdpg-azu img: 95 % of the box, contained). */
+   present.css .gdpg-azu img: 95 % of the box, contained); the picture is MascotProfile's (Mascots.uss). */
 .mascot-figure { flex-shrink: 0; align-items: center; justify-content: center; }
 .mascot-figure__still {
     position: absolute; left: 2.5%; top: 2.5%; right: 2.5%; bottom: 2.5%;
-    background-image: url("/Assets/Framework/Guide/Runtime/Mascot/Screen/MascotStill.png");
     background-size: contain; background-repeat: no-repeat; background-position: center;
 }
-
-/* The guide capsule (GuideCapsule): the face in the tour's progress ring, a play glyph over it while paused. */
-.guide-capsule {
-    position: relative;
-    flex-shrink: 0;
-    width: var(--ts-touch-target);
-    height: var(--ts-touch-target);
-    margin: 0;
-    padding: 0;
-    border-width: 0;
-    background-color: var(--ts-clear);
-    align-items: center;
-    justify-content: center;
-}
-.guide-capsule__face {
-    position: absolute; left: 14%; top: 14%; right: 14%; bottom: 14%;
-    background-image: url("/Assets/Framework/Guide/Runtime/Mascot/Screen/MascotStill.png");
-    background-size: contain; background-repeat: no-repeat; background-position: center;
-}
-.guide-capsule__ring { position: absolute; left: 0; top: 0; right: 0; bottom: 0; color: var(--ts-accent); }
-.guide-capsule__paused { position: absolute; color: var(--ts-ink); }
-.guide-capsule--paused > .guide-capsule__face { opacity: 0.35; }

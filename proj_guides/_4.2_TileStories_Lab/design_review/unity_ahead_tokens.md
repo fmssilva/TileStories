@@ -25,3 +25,4 @@ Tokens a Unity round decided before the Lab. Source: `ThemeParityTests.UnityAhea
 
 - Lab readers to add with the tokens: `.ts-sheet--stacked { background: var(--ts-glass-stack) }` on the guide options sheet and the stop sheet; the bars, panels and sheets read `--ts-glass-bar/-panel/-sheet` instead of the raw glass.
 - App tab rows (Unity, 1.2.1 Tokens): Glass opacity, Panel glass, Sheet glass, Stacked sheet glass; one design cell per Theme x Mode. The Lab's Editor index gets the same three new rows.
+| `--ts-gold-ink` | DC-95/101 Gold ink: thin gold marks on a light panel (the recorder's wave, the record dot's ring) | Premium light `rgb(158,119,47)`; Playful light `rgb(160,120,69)` (the wall's gold 62 % + the ink); both dark `var(--ts-wall-mark)` |
