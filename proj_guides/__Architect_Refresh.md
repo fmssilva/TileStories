@@ -82,6 +82,7 @@ Ler depois de cada compactação e sempre que o developer pedir. §0-§8 = a man
 - Rondas até ~350 mil tokens; parar um worker a ~450 mil.
 - **Unity aberto há mais de 12 h** → reiniciar antes de uma ronda ou de testes pesados (pacote §6).
 - **Uma coisa pesada de cada vez:** o lock `ts_heavy.lock`, ≥ 1,5 GB livres. Nunca dois testes pesados ao mesmo tempo.
+- **FULL do Unity só com as lanes de capturas do Lab paradas** (09 dez: a DC1 esperou ~2 h pelo lock); maquetas e FULL em turnos, não em paralelo.
 
 ## 5. Git e segurança
 - `git add` e `git commit -m "…" -- <caminhos>`, nunca `add -A`; nunca push; com o Unity aberto, nunca mudar de branch: `git update-ref refs/heads/master HEAD`, nunca `git push .`.
@@ -184,7 +185,7 @@ Atualizado: 08 dez.
 ### 10.8 Cadência recorrente (com a última vez)
 - **CORE** a cada 4-5 rondas (Unity ≤ 15 min; um EditMode inteiro conta como CORE; Lab ficheiro a ficheiro, lock por ficheiro). **FULL** a cada 12-15 rondas, depois de blocos fundidos (à noite ou com ele fora) e na véspera de uma build para o tablet (≤ 60 min, partes de ≤ 15 min, lock por parte). Um bloco que passe um teto corrige-o no mesmo bloco.
   - **Unity:** último CORE 08 dez em c6a687c (EditMode 3311, 13 vermelhos → 4 na APPU-2g + 8 IMGUI; PlayMode por correr). Último FULL 09 dez, noite (EditMode 3455/0; PlayMode 1325, 15 vermelhos reais + 6 flakes de toque → U-RED ✓ 93b8d2e (1 bug real: fechar o On tap tirava o tablet ao Guia; 13 testes velhos); Card 1 passa os 15 min → partir em dois).
-  - **Lab:** último CORE 05 dez, noite (cópia da 7fecfa2): 22 verdes, 17 vermelhos → passo 0 da V7g; desde então ~8 rondas → CORE devido. FULL do Lab por marcar.
+  - **Lab:** último CORE 09 dez, noite (c1e7a55): 41 ficheiros, 29 verdes (9da e 10g só flake/cópia), 12 vermelhos de testes velhos, entregues ao domínio que os tocar: Detail card 10b, 10e · guia 8o, 9dd, 10n (voz) · tab App/tema 10h, 10r, 10u, 10v, 10w, 11c, 11l. FULL do Lab por marcar.
 - **Eficiência do processo**, pelo menos 1× por dia (`__AI_Architect.md` §8): tempo por fase, tokens, testes não pedidos, rondas só de reparação, pistas paradas; uma correção por problema, nas regras e no chat. Última: 06 dez.
 - **Auto-revisão do sistema** a cada 4-5 rondas (`guidelines-review` SELF). Última: 01 dez.
 - **Manutenção** a cada 12-15 rondas e antes de um fecho: `test-suite-review` → `code-health-review` → `guidelines-review` FULL. Último guidelines FULL: 08 dez (SYS2; SYS3 em 07 dez).
