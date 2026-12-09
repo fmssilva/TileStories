@@ -89,6 +89,14 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. Página: `design_r
 - [ ] DC-80 · Sai o pino GPS verde do cartão: com o cartão a meio, o marcador do lugar escolhido fica sempre num «world container» implícito; com câmara à vista avalia-se o marcador; fora do ecrã = brilho na borda + seta a piscar na direção (AT-24), sempre, não só quando o On tap ou o tablet rebentam · Dev 09 dez · DC2-R · world container (confirmar o que existe)
 - [ ] DC-81 · Barra de perguntar com várias linhas: Enter = nova linha, enviar só no ↑ (a app escolhe a tecla: multilinha + tecla «return»; Unity TextField multiline) · rec. (Dev 09 dez pergunta) · DC2-R · tab App
 - [ ] DC-82 · A Sub-row do print r11 passa a ser o desenho por omissão da Sub-row na tab App; o ⌄ mais pequeno, suave e meio transparente, pousado sobre a linha azul sem a cortar · Dev 09 dez · DC2-R · tab App, navbar
+- [ ] DC-83 · Botão avatar: luz CTA em todos os estados; selo = o que o toque faz (▶ / ❚❚ / ■); a voz na largura do aro + escala da cara (3→6 pt, ≤ 6 %); Reduzir movimento parado · rec. · DC2-S
+- [ ] DC-84 · Micro: modo tocar (véu + ● tempo/onda + 🗑 · ❚❚/● · ↑) e modo segurar (largar envia, ‹ cancela, ⌃ tranca no modo tocar); elemento novo da tab App «Voice recorder»; vermelho de gravação `#c22f35` · rec. · DC2-S
+- [ ] DC-85 · Uma ação «mostrar» colapsa o painel no Mini do guia; o cartão rola até ao bloco e realça o ponto; ⌃ reabre o chat; as linhas «Showed you…» ficam no chat; o Mini fica depois de ele calar · rec. · DC2-S
+- [ ] DC-86 · Ferramentas do agente = ações do registo; novas `show_block` / `show_media` (Card); `GuideShowRule` + `GuideThread` (Guide) · rec. · DC2-S
+- [ ] DC-87 · «Ecrã» para guiar = a zona da câmara por cima do cartão; marcador escondido pelo cartão a meio conta como fora (seta para baixo) · rec. · DC2-S
+- [ ] DC-88 · Sai o pino Locate; o lugar escolhido a meio ecrã é cliente implícito do world container (`EdgeGuideRule`); dono = world container · por confirmar (entre domínios) · DC2-S
+- [ ] DC-89 · ⌄ da Sub-row 26 pt, 45 % transparente, centrado na linha do rebordo; por omissão na tab App · rec. · DC2-S
+- [ ] DC-90 · Barra de perguntar 1 a 3 linhas, Enter = nova linha, só ↑ envia (Lab textarea + `enterkeyhint`; Unity TextField multiline + TouchScreenKeyboard multiline) · rec. · DC2-S
 
 ## Conflitos / por confirmar
 - [ ] DC-C3 · A faixa do pé do cartão sobe até ao pino Locate e deixa ~80 px vazios por cima da barra (I6 / WP) · rec.: pino ao lado da barra ou faixa só atrás da barra · DC2
