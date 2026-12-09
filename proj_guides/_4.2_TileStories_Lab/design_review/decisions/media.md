@@ -1,5 +1,5 @@
 # Média de um lugar (MD)
-Comentários lidos até 2026-12-09T12:18:46Z (DC2 BqKkzHZhJdzX746DvSdADD; MD2 EmJJuzn2gSN3kbEmpxLf6c).
+Comentários lidos até 2026-12-09T14:11:32Z (DC2 BqKkzHZhJdzX746DvSdADD; MD2 EmJJuzn2gSN3kbEmpxLf6c).
 Limites: vistas da Média (mosaico, Timeline), visualizadores por tipo, 3D/Rooms/360, zona (mapa na parede), vidro da Média. Fora: barra do cartão e Sub-row (navbar, DC), relógio da parede (time.md). Estudo: `proj_guides/domains/media/_media.md`.
 Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`.
 
@@ -60,4 +60,18 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`.
 - [ ] MD-54 · «Lay it on the wall» = 3 passos (guiar → alvo → pousado); contrato `{content, anchor, size_cm, snap_tolerance, controls}`; casa na tab App 1.2.11, ao lado do world container · rec. · MD5
 - [ ] MD-55 · Efeito = um tipo de média (parte, clip/shader/anim, estilos, versão calma); toca sempre no mundo; três portas (Galeria, ✦ na parede, Versões do 3D); Reduzir movimento = versão calma · rec. · MD5
 - [ ] MD-56 · 3D `parts[] {nodes, color, text, opens}` e `versions[] {kind, ref}` substituem `rooms[]` e Through time; o 360 de uma divisão passa a ponto ou parte · rec. · MD5
+- [ ] MD-57 · Pontos da barra de períodos com os 4 estados da tab App (normal · Selecionado · CTA · CTA + Selecionado); o período da parede = CTA · pedido dele · MD2 r2
+- [ ] MD-58 · Cabeça das páginas de média: ✕ sempre à esquerda, ⌄/‹ à direita; «ver na parede» = um só botão em todo o lado, CTA dourado mas não azul cheio (não parecer Selecionado), só ícone sem palavra · pedido dele · MD2 r2
+- [ ] MD-59 · Botão Guia nas páginas de média = o Botão avatar CTA da tab App (DC-57/64); a flutuar = só o botão, sem a palavra «Guide»; o painel de descrição deixa-lhe espaço · pedido dele · MD2 r2
+- [ ] MD-60 · Visualizador como um bom programa de imagens: arrastar passa, pinça faz zoom, duplo toque · pedido dele · MD2 r2
+- [ ] MD-61 · Duas camadas sincronizadas: média em baixo, painel de descrição por cima; painel recolhido deixa um ⌃ na base; expandir a média recolhe o painel; estudar boas práticas (1 vs 2 toques) · para TODAS as páginas de média · pedido dele · MD2 r2
+- [ ] MD-62 · Componente [média + comandos]: os comandos sempre logo abaixo da média, colados (miniaturas, tempo/play, Slide‖Fade, Parts/Versions, «Turn with the phone» do 360, expandir ⤢), um só componente em todos os tipos · pedido dele · MD2 r2
+- [ ] MD-63 · Vídeo tipo YouTube: progresso na borda de baixo do vídeo com capítulos marcados, tempos por baixo; linha de comandos: velocidade à esquerda · −10 s ❚❚ +10 s ao centro · legendas/⚙ e ⤢ à direita; imagens também com ⤢ · pedido dele · MD2 r2
+- [ ] MD-64 · Áudio = exatamente o vídeo; só muda a imagem: o autor escolhe imagem, carrossel ou efeito simples «a tocar» · pedido dele · MD2 r2
+- [ ] MD-65 · Faixa de miniaturas: as pontas desvanecem quando há mais para os lados · pedido dele · MD2 r2
+- [ ] MD-66 · Ecrã inteiro (⤢) e «na parede»: os comandos aparecem 1-3 s, desvanecem e fica um ⌃ para os reabrir · pedido dele · MD2 r2
+- [ ] MD-67 · «Lay it on the wall» = estudo fundo, talvez a página mais rica da app: fluxos de entrada; diferença entre o «ver na parede» da cabeça (cartão no tablet no mundo) e o dos comandos (portal temporário); botão opcional por média, escolhido pelo autor; recebe o componente [média + comandos] e talvez o painel como folha a flutuar ancorada no mundo (como o On tap no marcador); transparência; ideia «compor/partilhar reel» (stickers, desenho, texto, foto da pessoa num poster) com o domínio Partilha à parte; a página nunca é item de barra, é onde se «publica» cada média ou jogo · pedido dele · MD2 r2
+- [ ] MD-68 · Animações = página própria com a estrutura comum ([média + comandos] + painel); várias portas: (a) sozinha na parede, com botão no painel RA principal ou no Explorar (com percursos, jogos, histórias); (b) no On tap de cada POI; (c) no cartão / Sub-row; (d) botão «Animate» numa média ou jogo que as tenha; (e) página com todas as animações do POI (com ou sem média dona); (f) ⤢ e «lay it on the wall» como as outras; (g) filtros pela base: parede, imagens, 3D · estudo fundo + onde ficam código, Editor e dados (POI como região com animações; animação de imagem, vídeo, 3D) · pedido dele · MD2 r2
+- [ ] MD-69 · «Versions» do 3D funde-se com Animações? (versões, simulações, através do tempo, estilos = modelos/animações sobre o modelo, a mesma página); verificar o encaixe modelo → animação → lay it on the wall · pergunta dele, estudar · MD2 r2
+- [ ] MD-70 · MD4 só se junta depois de a MD2 estar consolidada; não a ler ainda · Dev 09 dez · chat
 - [ ] MD-C1 · Nos prints MD5 o Botão Guia ainda é o ✦ azul antigo; deve ser o Botão avatar com luz CTA dourada (DC-57/61/83) · corrigir na próxima volta · MD5
