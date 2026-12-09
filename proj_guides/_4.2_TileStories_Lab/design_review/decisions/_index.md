@@ -22,6 +22,7 @@ Resto (divisão mecânica do DECISIONS.md; dono Lab por preencher na ronda de ca
 - `app-tab.md` · AT · tab App (estrutura, componentes, efeitos, modelos)
 - `entry.md` · EN · entrada e onboarding
 - `card.md` · CA · cartão no ecrã + glossário
+- `detail-card.md` · DC · o conteúdo do cartão: herói, blocos, ordem, «Listen», perguntas sugeridas, fundo, estados vazios (DC1)
 - `wall-markers.md` · WM · marcadores, etiquetas, LOD, vida da parede
 - `time.md` · TI · tempo
 - `guide-voice.md` · GV · guia e voz

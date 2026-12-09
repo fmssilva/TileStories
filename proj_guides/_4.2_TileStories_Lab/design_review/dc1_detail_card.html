@@ -1,0 +1,257 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><title>DC1 · Cartão de detalhe: o conteúdo — maquetas</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{font:15px/1.45 system-ui,Segoe UI,sans-serif;margin:0;background:#f4f1ea;color:#1d1a15}
+main{max-width:1180px;margin:0 auto;padding:24px}
+h1{font-size:26px;margin:0 0 4px}h2{margin:36px 0 10px;border-bottom:2px solid #d9cfbd;padding-bottom:4px}h3{margin:14px 0 8px}
+.lead{color:#5a5246}
+.scr{display:flex;gap:22px;align-items:flex-start;background:#fff;border-radius:14px;padding:14px;margin:14px 0;box-shadow:0 2px 8px rgba(0,0,0,.06);flex-wrap:wrap}
+.pics{display:flex;gap:14px;flex-wrap:wrap}.pics img{width:210px;border-radius:12px;display:block;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.strip{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}.strip img{width:190px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+figure{margin:0}figcaption{font-size:12.5px;color:#5a5246;margin-top:6px;max-width:210px}
+.rec{background:#1f6f43;color:#fff;font-size:11px;padding:2px 6px;border-radius:6px}
+.ex{background:#7a6a4f;color:#fff;font-size:11px;padding:2px 6px;border-radius:6px}
+.bad{color:#9b2c1a}.ok{color:#1f6f43}
+ul{margin:0;padding-left:18px}li{margin:3px 0}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:13.5px}td,th{border:1px solid #e3dccd;padding:6px 8px;vertical-align:top;text-align:left}
+.tree{font:12.5px/1.5 Consolas,monospace;background:#fff;border-radius:10px;padding:10px 14px;white-space:pre;overflow-x:auto}
+.new{color:#1f6f43;font-weight:600}.chg{color:#b5651d;font-weight:600}.del{color:#9b2c1a;text-decoration:line-through}
+.box{background:#fff;border-radius:14px;padding:12px 16px;margin:10px 0}
+.dec{background:#fff;border-left:4px solid #1f6f43;border-radius:8px;padding:10px 14px;margin:10px 0}
+</style></head><body><main>
+<h1>DC1 · Cartão de detalhe: o conteúdo — maquetas</h1>
+<p class="lead">O corpo do cartão: herói, blocos, ordem, «Listen», perguntas ao Azu, fundo, lugar pobre. O fluxo (estados, cabeçalho, barra de secções) e o guia no cartão já estão decididos (WP7) e não entram aqui. Telemóvel ao alto · Premium claro · EN · M · peças reais do Lab injetadas numa cópia limpa (nada gravado no src). ~8 min.</p>
+
+<div class="dec"><b>Decisões desta página (todas com recomendação):</b>
+<ul>
+<li>Herói: uma só ação, «Start the guide», nos dois estilos; sem «Listen» no herói → <b>Recomendado: A</b></li>
+<li>Ordem: por família, Sobre → Histórias → Média → Ouvir → Jogar → Visitar → <b>Recomendado: A</b></li>
+<li>«Listen»: o bloco na secção Ouvir, capítulos em chips → <b>Recomendado: A</b></li>
+<li>Perguntas ao Azu: faixa no fim de Sobre, até 3 → <b>Recomendado: A</b></li>
+<li>Fundo: papel «Sheet glass» (Premium) e papel sólido (Playful) da tab App → <b>Recomendado</b></li>
+<li>Lugar pobre: herói + Sobre + histórias + pé, sem barra de secções → <b>Recomendado</b></li>
+</ul></div>
+
+<h2>0 · O que já existe</h2>
+<table>
+<tr><th>Peça</th><th>Lab (<code>lab_src/src/card/</code>)</th><th>Unity (<code>Framework/Card/Runtime/</code>)</th></tr>
+<tr><td>Herói</td><td class="ok">imagem enche a paragem; título, linha; «Start the guide» + Azu (<code>hero.js</code>, <code>guide/hero-start.js</code>)</td><td class="bad">a meio ecrã a imagem não se vê (cinzento); sem «Start the guide»; pílula 🎧 3:11 com faixa escura vazia (<code>HeaderBlockView</code>, <code>HeroActionsRule</code>)</td></tr>
+<tr><td>«Listen»</td><td class="ok">bloco Audio Guide na secção Listen; a pílula do herói já saiu (<code>blocks.js</code>)</td><td class="bad">Audio Guide › Hero Chip no herói (<code>Guides.uss .card-audio--hero_chip</code>)</td></tr>
+<tr><td>Ordem</td><td class="chg">«See it as» → «Stories here» → bloco Guia → Sobre → … (a prateleira de histórias antes de Sobre)</td><td><code>card.json › navigation.block_order</code> = <code>by_family</code> (LivingRoom); framework <code>end_families_last</code> (<code>BlockStackBuilder</code>)</td></tr>
+<tr><td>«Up next»</td><td class="chg">no fim de cada secção (5 vezes num cartão)</td><td>—</td></tr>
+<tr><td>Perguntas sugeridas</td><td class="chg">só no painel do guia (<code>D.tour.guideAsks</code>, iguais em todo o lado)</td><td class="bad">não há dados nem vista (WP-135)</td></tr>
+<tr><td>Fundo</td><td class="ok">folha Premium claro 84 %; Playful papel sólido</td><td class="bad"><code>.poi-card__stack</code> = <code>card_glass.png</code> × <code>--ts-glass-ground</code> (claro 0,62): Playful cinzento a meio</td></tr>
+<tr><td>Estados vazios</td><td class="chg">a barra de secções mostra as 6 secções num lugar com 1 bloco</td><td class="chg">só o título de bloco escondido (<code>card-block-heading--empty</code>)</td></tr>
+</table>
+<div class="pics" style="margin-top:12px">
+<figure><img src="dc1/t_lab_top.jpg" alt=""><figcaption>Lab hoje · logo a seguir ao herói: «Stories here» e o bloco Guia antes de Sobre</figcaption></figure>
+<figure><img src="dc1/t_lab_upnext.jpg" alt=""><figcaption>Lab hoje · «Up next» no fim de cada secção</figcaption></figure>
+<figure><img src="dc1/t_unity_half_pl.jpg" alt=""><figcaption>Unity hoje · meio ecrã: imagem cinzenta, 🎧 3:11 e faixa vazia</figcaption></figure>
+<figure><img src="dc1/t_unity_half_yl.jpg" alt=""><figcaption>Unity hoje · Playful a meio: fundo cinzento</figcaption></figure>
+</div>
+
+<h2>1 · Herói · Versão recomendada</h2>
+<div class="scr"><div class="pics">
+<figure><img src="dc1/01_half.jpg" alt=""><figcaption><b class="rec">RECOMENDADO</b> Meio ecrã</figcaption></figure>
+<figure><img src="dc1/02_full.jpg" alt=""><figcaption><b class="rec">RECOMENDADO</b> Ecrã inteiro</figcaption></figure>
+</div><div><ul>
+<li>A imagem enche o que se vê, nos dois tamanhos.</li>
+<li>Ao pé: sobretítulo · título · linha da categoria · «Start the guide · 3 min» com o Azu (WP-134, também Playful).</li>
+<li>Uma só ação: nada de «Listen» aqui (o áudio está no seu bloco).</li>
+<li>Ao rolar: imagem em parallax, palavras sobem e esvaem (papel Parallax; parado com Reduzir movimento).</li>
+</ul></div></div>
+<h3>Opções também analisadas</h3>
+<div class="scr"><div class="pics">
+<figure><img src="dc1/01_half.jpg" alt=""><figcaption><b class="rec">RECOMENDADO</b> Opção A · uma ação: «Start the guide»</figcaption></figure>
+<figure><img src="dc1/o_listen_hero.jpg" alt=""><figcaption>Opção B · «Start the guide» + pílula «Listen»</figcaption></figure>
+</div><div><ul>
+<li><b>B</b> · porquê não: dois focos no herói; «Start the guide» parte-se em 3 linhas; o «Listen» repete o bloco Ouvir (duas maneiras); é o que deixa a faixa escura no Unity.</li>
+</ul></div></div>
+<div class="dec">Herói → <b>Recomendado: A · uma ação</b> (um ponto focal; o guia é a ação principal do lugar).</div>
+
+<h2>2 · Ordem e rolagem · Versão recomendada</h2>
+<div class="strip">
+<figure><img src="dc1/03_about.jpg" alt=""><figcaption><b class="rec">RECOMENDADO</b> Sobre: factos + linha de vida + «Did you know?»</figcaption></figure>
+<figure><img src="dc1/04_ask.jpg" alt=""><figcaption>Fim de Sobre: «Ask Azu» → Histórias</figcaption></figure>
+<figure><img src="dc1/05_shelf.jpg" alt=""><figcaption>Histórias: a história + «Stories here»</figcaption></figure>
+<figure><img src="dc1/06_media.jpg" alt=""><figcaption>Média: antes/depois, galeria, 3D, 360</figcaption></figure>
+<figure><img src="dc1/08_listen.jpg" alt=""><figcaption>Ouvir → Jogar</figcaption></figure>
+<figure><img src="dc1/10_end.jpg" alt=""><figcaption>Visitar + «Learn more» = o fim</figcaption></figure>
+</div>
+<ul style="margin-top:8px">
+<li>Por família: Sobre → Histórias → Média → Ouvir → Jogar → Visitar; o herói sempre primeiro; «See it as» logo a seguir (filtra tudo).</li>
+<li>«Stories here» entra em Histórias, depois do bloco História.</li>
+<li>Sem «Up next» entre secções e sem o bloco Guia (o herói já tem o guia): menos repetição, cartão ~690 pt mais curto.</li>
+<li>Cada bloco: sobretítulo do tipo + conteúdo; prévia até meio ecrã; faixas só na horizontal; o bloco inteiro abre a sua página.</li>
+<li>Tempo: a linha de vida nos Factos (built · lost · today, cada ponto leva a parede a esse ano).</li>
+<li>Fim: «Learn more» + «Suggest a correction» · «Add something» (sai o «You have reached the end»).</li>
+</ul>
+<h3>Opções também analisadas</h3>
+<div class="scr"><div class="pics">
+<figure><img src="dc1/03_about.jpg" alt=""><figcaption><b class="rec">RECOMENDADO</b> Opção A · por família (Sobre primeiro)</figcaption></figure>
+<figure><img src="dc1/o_order_story.jpg" alt=""><figcaption>Opção B · História primeiro</figcaption></figure>
+<figure><img src="dc1/o_order_media.jpg" alt=""><figcaption>Opção C · Média primeiro</figcaption></figure>
+</div><div><ul>
+<li><b>A</b> · o essencial primeiro (o que é, quando, curiosidade), igual em todos os lugares; a barra de secções segue a mesma ordem.</li>
+<li><b>B</b> · porquê não: a história é longa; quem só quer saber o que é tem de passar por ela. Fica como opção por cartão (ordem do autor).</li>
+<li><b>C</b> · porquê não: logo a seguir à imagem do herói vem outra imagem (dois focos iguais).</li>
+</ul></div></div>
+<div class="dec">Ordem → <b>Recomendado: A · por família</b>; framework por omissão <code>by_family</code>; «Up next» desligado (fica opção em 4.2).</div>
+
+<h2>3 · «Listen» · Versão recomendada</h2>
+<div class="scr"><div class="pics">
+<figure><img src="dc1/08_listen.jpg" alt=""><figcaption><b class="rec">RECOMENDADO</b> Opção A · bloco na secção Ouvir, capítulos em chips</figcaption></figure>
+<figure><img src="dc1/o_listen_rows.jpg" alt=""><figcaption>Opção C · capítulos em lista (hoje)</figcaption></figure>
+<figure><img src="dc1/o_listen_hero.jpg" alt=""><figcaption>Opção B · pílula no herói (ver 1)</figcaption></figure>
+</div><div><ul>
+<li>Leitor curto: capa com ▶, título, tempo, 1×; os capítulos numa faixa de chips (opção que o bloco já tem).</li>
+<li><b>C</b> · porquê não: a lista de capítulos alonga o bloco (~170 pt) para uma coisa secundária.</li>
+<li><b>B</b> · porquê não: ver secção 1.</li>
+</ul></div></div>
+<div class="dec">«Listen» → <b>Recomendado: A</b> (Chapters = Chips por omissão; o Unity tira o Hero Chip).</div>
+
+<h2>4 · Perguntas sugeridas · Versão recomendada</h2>
+<div class="scr"><div class="pics">
+<figure><img src="dc1/04_ask.jpg" alt=""><figcaption><b class="rec">RECOMENDADO</b> Opção A · fim de Sobre, até 3 chips</figcaption></figure>
+<figure><img src="dc1/o_ask_end.jpg" alt=""><figcaption>Opção B · no fim do cartão</figcaption></figure>
+<figure><img src="dc1/o_ask_none.jpg" alt=""><figcaption>Opção C · só no painel do guia</figcaption></figure>
+</div><div><ul>
+<li>Faixa «Ask Azu»: o Azu + até 3 perguntas do lugar (as de 3.3.7) em chips; rola para o lado.</li>
+<li>Tocar numa pergunta abre o painel do guia com ela (WP-135; até o Ask chegar, AR-12).</li>
+<li>Lugar sem perguntas = sem faixa.</li>
+<li><b>B</b> · porquê não: no fim quase ninguém chega; a curiosidade nasce depois de ler o «Sobre».</li>
+<li><b>C</b> · porquê não: quem não abriu o guia nunca vê que pode perguntar.</li>
+</ul></div></div>
+<div class="dec">Perguntas → <b>Recomendado: A · fim de Sobre, 3</b> (linhas «Suggested questions on the card» e «How many» em 4.3).</div>
+
+<h2>5 · Fundo por estilo</h2>
+<div class="scr"><div class="pics">
+<figure><img src="dc1/03_about.jpg" alt=""><figcaption><b class="rec">RECOMENDADO</b> Premium claro: papel «Sheet glass» (a parede vê-se pouco)</figcaption></figure>
+<figure><img src="dc1/t_unity_half_yl.jpg" alt=""><figcaption>Unity hoje · Playful: cinzento</figcaption></figure>
+</div><div><ul>
+<li>O cartão lê o papel da tab App: Premium = «Sheet glass» (ST-84/ST-86); Playful = papel sólido opaco.</li>
+<li>Nenhum componente com alfa próprio: no Unity o <code>.poi-card__stack</code> deixa <code>card_glass.png</code> + <code>--ts-glass-ground</code>.</li>
+<li>Contraste medido: ver «Verificação de design» no fim (o mais baixo 5,2:1).</li>
+</ul></div></div>
+<div class="dec">Fundo → <b>Recomendado: os papéis da tab App</b> (sem cor nova; acaba o cinzento do Playful).</div>
+
+<h2>6 · Lugar pobre (só texto + 1 foto) · Versão recomendada</h2>
+<div class="scr"><div class="pics">
+<figure><img src="dc1/11_poor_half.jpg" alt=""><figcaption><b class="rec">RECOMENDADO</b> Meio ecrã</figcaption></figure>
+<figure><img src="dc1/12_poor_full.jpg" alt=""><figcaption>Ecrã inteiro</figcaption></figure>
+<figure><img src="dc1/13_poor_scroll.jpg" alt=""><figcaption>Rolado: Sobre + histórias + pé</figcaption></figure>
+</div><div><ul>
+<li>O mesmo herói com «Start the guide»: um lugar pobre continua bonito.</li>
+<li>Secções sem blocos não aparecem; sem barra de secções (menos de 2 secções com conteúdo ou menos de <code>min_blocks</code>).</li>
+<li>Sem perguntas do lugar → sem faixa «Ask Azu».</li>
+<li>As histórias que passam pelo lugar dão-lhe conteúdo: a prateleira fica como secção Histórias.</li>
+</ul></div></div>
+<div class="dec">Estados vazios → <b>Recomendado: esconder o que está vazio</b> (secções, barra, faixa); nada de «sem conteúdo».</div>
+
+<h1 style="margin-top:40px">Maqueta final integrada</h1>
+<div class="strip">
+<img src="dc1/01_half.jpg" alt=""><img src="dc1/02_full.jpg" alt=""><img src="dc1/03_about.jpg" alt=""><img src="dc1/04_ask.jpg" alt=""><img src="dc1/05_shelf.jpg" alt=""><img src="dc1/06_media.jpg" alt=""><img src="dc1/07_media2.jpg" alt=""><img src="dc1/08_listen.jpg" alt=""><img src="dc1/09_play.jpg" alt=""><img src="dc1/10_end.jpg" alt="">
+</div>
+<ul style="margin-top:8px"><li>Movimento: herói em parallax (papel Parallax), blocos entram com o papel «entrar» do estilo, chips com «premir»; tudo parado com Reduzir movimento.</li>
+<li>Defeitos de outros domínios vistos (não corrigidos aqui): os marcadores da parede veem-se através da folha (world container); no Playful a face à mão de alguns botões tapa as palavras (estilos).</li></ul>
+<p><img src="dc1/t_playful_face.jpg" alt="" style="width:300px;border-radius:10px"><br><small>Lab Playful hoje: «Suggest a correction» tapado pela face à mão (DC-C2).</small></p>
+
+<h1>No Editor</h1>
+<h2>O que muda e detalhes importantes</h2>
+<ul>
+<li>Sem tab nova: tudo cabe nos nós que existem (4.2, 4.3, 3.3.7).</li>
+<li>Novo em 4.3 › The guide on a card: «Suggested questions on the card» (Shown · Hidden) e «How many» (1-3).</li>
+<li>Muda: 4.2 › Next Up passa a Off por omissão; 4.3 › Audio Guide › Chapters passa a Chips; 4.2 › Block order por omissão = By family.</li>
+<li>Sai: 4.3 › Header › «Listen button» (já fora no Lab; sai do Unity).</li>
+<li>As perguntas de cada lugar: 3.3.7 › «Jokes · remarks · Suggested questions» (já existe). Fluxo: 1 clique abre o lugar, 1 o Guide script, escrever.</li>
+</ul>
+<h2>Estrutura recomendada da tab</h2>
+<div class="tree">▸ 0 Editor tools   ▸ 1 App   ▸ 2 Marker Config
+▾ 3 Places
+  ▾ 3.3 A POI
+    ▸ 3.3.1 … 3.3.6 Card
+    ▾ 3.3.7 Guide script
+        Jokes · remarks · Suggested questions   <span class="chg">(as perguntas do lugar; lidas pela faixa do cartão)</span>
+▾ 4 Detail Card
+  ▸ 4.1 Card
+  ▾ 4.2 Sections
+      All sections › Block order             <span class="chg">por omissão By family</span>
+      Next Up                                <span class="chg">por omissão Off</span>
+  ▾ 4.3 Blocks
+    ▾ Each block kind
+        Header › Listen button               <span class="del">Shown · Hidden</span>
+        Audio Guide › Chapters               <span class="chg">por omissão Chips</span>
+    ▾ The guide on a card
+        Start the guide (Header) · Guide block   <span class="chg">o bloco Guia só sem «Start the guide» no herói</span>
+        <span class="new">Suggested questions on the card     Shown · Hidden</span>
+        <span class="new">How many                            1 · 2 · 3 (3)</span>
+  ▸ 4.4 … 4.9
+▸ 5 Library   ▸ 6 Experiences   ▸ 7 Guide   ▸ 8 Languages &amp; Terms   ▸ 9 Publish
+1 App › 1.2.1 Tokens: «Sheet glass» (ST-89, já planeada) = o fundo do cartão</div>
+
+<h1>Na estrutura do código</h1>
+<h2>O que muda e detalhes importantes</h2>
+<ul>
+<li>Unity: o herói perde o Hero Chip; a meio ecrã a imagem enche a altura do meio (<code>HeroRule</code>); «Start the guide» no herói (<code>HeroActionsRule</code>, um só botão).</li>
+<li>Unity: <code>.poi-card__stack</code> lê o papel folha do tema; sai <code>card_glass.png</code>.</li>
+<li>Nova vista: a faixa «Ask Azu» (chips do tema) entre os blocos de Sobre; o toque publica «perguntar» que o guia já ouve (abre o painel do guia).</li>
+<li><code>BlockStackBuilder</code>: secção vazia não desenha abridor; barra só com ≥ 2 secções.</li>
+</ul>
+<h2>Estrutura de pastas</h2>
+<div class="tree">TileStories/Assets/Framework/
+▸ Album · AppShell · DevTools · Feedback · Find · Games · Geo · PoiEditor · Routes · Services · SharedPlay · Stories · TestKit · Wall · WallTime
+▾ Card/Runtime/
+  ▾ Blocks/
+      BlockStackBuilder.cs                <span class="chg">secções vazias fora; by_family por omissão</span>
+    ▾ About/
+        HeaderBlockView.cs                <span class="chg">sem Hero Chip; «Start the guide»</span>
+    ▾ Guides/
+        AudioGuideBlockView.cs            <span class="chg">capítulos em chips</span>
+        Guides.uss                        <span class="del">.card-audio--hero_chip</span>
+        <span class="new">AskGuideStripView.cs              a faixa «Ask Azu»</span>
+  ▾ Rules/Sheet/
+      HeroRule.cs · HeroActionsRule.cs    <span class="chg">imagem enche o meio; uma ação</span>
+  ▾ Sheet/Screen/
+      PoiCard.uss                         <span class="chg">.poi-card__stack lê o papel folha</span>
+      <span class="del">card_glass.png</span>
+▾ Guide/Runtime/Tour/                     <span class="chg">ouve «perguntar» vindo do cartão (WP-135)</span>
+
+lab_src/src/
+▾ card/   blocks.js <span class="chg">(chapters chips)</span> · sections.js <span class="chg">(secção vazia, barra)</span> · controls.js <span class="chg">(nextUp off)</span> · hero.js
+▾ guide/  <span class="new">ask-strip.js · ask-strip.css</span> · tour.js <span class="chg">(bloco Guia)</span> · dock.js
+▾ world/  story-shelf (a prateleira) <span class="chg">→ dentro de Histórias</span></div>
+
+<h1>Nos dados</h1>
+<h2>O que muda e detalhes importantes</h2>
+<ul>
+<li>Framework: <code>block_order</code> por omissão <code>by_family</code>; Next Up off; Audio Guide chapters chips; perguntas no cartão Shown, 3.</li>
+<li>Parede: as perguntas de cada lugar em <code>places/&lt;id&gt;.json › tour.asks[]</code> (células língua|público), ao lado de <code>tour.steps</code>; vazio = sem faixa.</li>
+<li>O Editor escreve só células da app ou da parede; vazio herda a camada de baixo.</li>
+<li>Visitante: nada novo.</li>
+</ul>
+<h2>Estrutura dos dados</h2>
+<div class="tree">Assets/
+▾ Framework/Card/Runtime/…              CardOptions: block_order <span class="chg">by_family</span> · next_up <span class="chg">off</span> · audio_guide.chapters <span class="chg">chips</span>
+▾ Framework/Guide/Runtime/…             <span class="new">card_asks.shown = true · card_asks.count = 3</span>
+▾ Apps/LivingRoom/Data/
+    card.json                           navigation.block_order (by_family, já)
+  ▾ places/
+      painting.json                     <span class="new">tour.asks[] { text: { "en|expert": … } }</span>
+▸ Content/Media/                        (nada)</div>
+
+<h1>O que construir (Lab) · Caminho Unity</h1>
+<ul>
+<li>Lab (~50 %, só o necessário): ordem por família com a prateleira em Histórias; Next Up off; bloco Guia só sem «Start the guide»; chapters chips; faixa «Ask Azu» (lida de 3.3.7); secções vazias e barra escondidas.</li>
+<li>Unity (100 %): herói (imagem a meio, «Start the guide», sem Hero Chip); fundo pelo papel folha; <code>AskGuideStripView</code> + <code>tour.asks</code>; capítulos em chips; secções vazias; linhas do Editor acima.</li>
+<li>Depois da aprovação: atualizar <code>EDITOR_INDEX.md</code> + <code>EditorIndex.json</code>, <code>PROTOTYPE_STRUCTURE.md</code> e o plano Unity.</li>
+</ul>
+
+<h2 id="contrast-table">Verificação de design (Premium claro)</h2>
+<table><tr><th>#</th><th>Verificação</th><th>Medido</th></tr>
+<tr><td>1</td><td>Contraste ≥ 4,5:1 (folha 84 % sobre o pior píxel da parede = preto / sobre branco)</td><td class="ok">sobretítulo da secção 8,2 / 12,0 · rótulo do tipo de bloco 5,2 / 7,6 (o mais baixo; ≥ 4,5, abaixo do alvo 5,0 só sobre preto puro) · valores dos factos 12,4 / 18,2 · texto 7,9 / 11,5 · ligações 6,9 / 10,0 · chips «Ask Azu» 10,4 (face própria)</td></tr>
+<tr><td>2</td><td>Alvos ≥ 44 pt</td><td class="ok">chips das perguntas e dos capítulos: alvo de toque 44 (faixa do componente Chip, face mais baixa) · ▶ do leitor e «Start the guide» como no Lab hoje</td></tr>
+<tr><td>3</td><td>Nada tapado</td><td class="bad">2 defeitos de outros domínios (não desta maqueta): marcador da parede visto através da folha (DC-C1); «Find it on the wall» por cima do canto direito do conteúdo ao rolar (controlos do cartão, WP7)</td></tr>
+<tr><td>4</td><td>Cartão mais curto</td><td class="ok">6272 → 5581 pt no Paço da Ribeira (sem 5 «Up next» e sem o bloco Guia)</td></tr>
+<tr><td>5</td><td>Só peças da tab App</td><td class="ok">chips (Chip · suggestion), Chip row, List, Open Row, Opener, eyebrow; nenhum elemento novo (a faixa «Ask Azu» = Chip row + a cara do Azu)</td></tr>
+</table>
+</main></body></html>
