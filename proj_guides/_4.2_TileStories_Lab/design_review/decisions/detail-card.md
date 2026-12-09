@@ -133,6 +133,16 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. Página: `design_r
 - [ ] DC-125 · Com o painel do guia a seguir, o herói tem a altura do Half (não o ecrã inteiro), para a cabeça espreitar como no r01/i01; painel sobe 96 px sobre o pé do herói · rec. · aplicado U-DC8
 - [ ] DC-126 · Opção `half_button` «header» (botão Guia no cabeçalho) fica fora: sem ID que a peça · rec.
 - [ ] DC-127 · Lugar pobre (sem visita): a cabeça diz «Tap and I'll show you …» sem visita para mostrar; hoje o toque põe no campo · rec.: frase própria até haver visita feita do cartão · U-DC9
+- [x] DC-128 · Lugar pobre: «Ask me about {place}» / «Pergunta-me sobre {place}» · aplicado U-DC9
+- [x] DC-129 · `ActionContext.Args` = mapa de texto (os argumentos das futuras ferramentas do agente) · aplicado U-DC9
+- [x] DC-130 · O anel do «mostrar» é sempre dourado CTA, assente no lugar do bloco, sobre qualquer imagem · aplicado U-DC9
+- [x] DC-131 · A luz sai com ⌃, com o «mostrar» seguinte ou ao fechar o cartão · aplicado U-DC9
+- [x] DC-132 · A conversa mostra as últimas 6 linhas e guarda até 40 (por lugar, na sessão) · aplicado U-DC9
+- [x] DC-133 · O `PopRequested` do Mini (navegação do visitante) fica à parte do `show_block` · aplicado U-DC9
+- [x] DC-134 · Parte do Editor `gt:panel` no 7.1 · aplicado U-DC9
+- [x] DC-135 · `TsBubble` ganha `Mine`, `Note` e `Picture` na tab App · aplicado U-DC9
+- [x] DC-136 · O Guia a flutuar sai de cena enquanto o Mini do guia está à vista · aplicado U-DC9
+- [x] DC-137 · Um «mostrar» rola como um salto de leitura (sobe a Full quando a barra o pede); em Half no telemóvel o Mini tapava o ponto · aplicado U-DC9
 
 ## Conflitos / por confirmar
 - [ ] DC-118 · 🔔 Ecrã inteiro com secção escolhida: o Unity mostra dois discos levantados lado a lado (Guia + secção); o Lab (b01) marca a secção com um disco dentro da barra · rec.: com o item Guia na barra, o disco dentro da barra · U-DC7
