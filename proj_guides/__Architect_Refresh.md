@@ -148,7 +148,7 @@ Atualizado: 08 dez.
 | Visitar um lugar DC2 · `BqKkzHZhJdzX746DvSdADD` | 👀 aberta (cartão + Média + Guia, DC-15..53; 2 🔔) — substitui a DC1 |
 | Detail card DC1 · `PKSfXwtCE5Snz3Y1Ppqgiz` | comentada → DC2 |
 | Guia no lugar DC2-R · `Sge1rbJQTUqt6S1FLdVCv8` | 👀 aberta (Botão avatar, uma barra, margens, CTA dourado, botão → ação → painel; DC-64..74) — substitui a parte Guia da DC2 |
-| Média MD2 | a correr (16 maquetas; estudo MD1 9d1e50e, MD-01..19) |
+| Média MD2 · `EmJJuzn2gSN3kbEmpxLf6c` | 👀 aberta (16 maquetas sobre a câmara 07d57e7; estudo MD1 9d1e50e; MD-01..23) |
 | On tap OT7 · `MdCNDG4xjr55UJyG7AL5SM` | 👀 aberta (maquete dos comentários OT6: zoom Z1, rolo ao lado, chevron, balão A) — substitui OT5/OT6 |
 | Cartão no mundo WP2 · `4SQbiNUcA2TqwsEkUG1J17` | 👀 aberta (Lab atual; substitui WP1) |
 | Ecrã RA no Unity UAR1 · `VBvUpzYLnvY4nNTVveHxPF` | 👀 aberta (4 estilos, 11 diferenças) |
