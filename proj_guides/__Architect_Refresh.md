@@ -95,7 +95,7 @@ Atualizado: 09 dez, tarde.
 | Tarefa | Planeamento | Lab | Unity | Próximo passo | Espera por |
 |---|---|---|---|---|---|
 | **Visitar um lugar** (cartão + Guia no lugar, DC) | doc final DC3 com 4 estilos + plano U-DC4..11 (f6eef62; `plans/U-DC_visitar_um_lugar_plano.md`) 👀 publicado; 🔔 DC-96/99/100 + DC-101..104 + 20 «rec.» antigas | o atual (L-DC3/4/5); ~50 % depois do OK | U-DC4+5 ✓ 84c3db6 (EditMode 47/47, PlayMode 15/15) · U-DC6 ✓ 0ff9015 · U-DC7 ✓ 1c8e73b (secções, item Guia, Guia a flutuar, faixa; Card EditMode 822/825, PlayMode verificado por mim) · U-DC8 ✓ e0dc148 · U-DC9 ✓ 89854f1 (o guia mostra: anel, Mini «Showing you», conversa) · 🔔 DC-118 · **U-DC10 a seguir** | U-DC10; U-DC11 com o WC; U-DC11 com o WC; Lab ~50 % depois | — (DC3 aprovado, DC-105) |
-| **Média** (MD, domínio próprio) | doc vivo MD2: ronda 3 MD6 publicada (98e5505; MD-71..81 rec.: página comum aos 7 tipos, vídeo/áudio, dois botões de parede, Animações como tipo de média, Versions → Animações, pilha); MD4 parada | — | — | comentários à ronda 3 → consolidar → juntar MD4 → doc final | comentários dele |
+| **Média** (MD, domínio próprio) | doc vivo MD2: ronda 4 MD7 publicada (8e8b622; MD-82..94 dele à R3·1-3; MD-95..106 rec.: ‹ em todas, linha comum com On the wall CTA, gestos, painel = blocos About, áudio 4 níveis, períodos pontos+intervalos, Lay it on the wall Visita/Jogo); R3·4-5 atualizadas, por ver; MD4 parada | — | — | comentários à ronda 4 + R3·4-5 → consolidar → juntar MD4 → doc final; docs do WC recebem MD-87 | comentários dele |
 | **Formatos** (LY) | LY1 `K8nqKBfA2jk5x75rQn4WKq` aberta (LY-01..19) | — | — | doc final dos formatos | OK dele na LY1 |
 | **Tab App · valores globais** (AT/GL) | ✅ `APP_tab_plano.md` | ✅ L-AT1 | U-GL1-3 ✓ | linhas «Panel glass»/«Sheet glass» no Editor; varrer literais; entram as peças do DC3 (Botão avatar, Voice recorder, «Gold ink», ícone send) | doc final DC3 |
 | **Efeitos** (FX) | ✅ `FX_kit_efeitos_plano.md` | — | E1-E5 ✓ (U-FX3) | E6 parallax do cartão · E7 modelos de página · E8 etiquetas da parede · E9 | — |
@@ -110,7 +110,7 @@ Atualizado: 09 dez, tarde.
 | Página | Estado |
 |---|---|
 | Visitar um lugar DC3 · `7361oVCyjzEMDHnJ2SRe6S` | ✅ aprovada 09 dez (DC-105) → Unity |
-| Média MD2 · `EmJJuzn2gSN3kbEmpxLf6c` | 👀 ronda 3 (MD6) publicada |
+| Média MD2 · `EmJJuzn2gSN3kbEmpxLf6c` | 👀 ronda 4 (MD7) publicada + R3·4-5 por ver |
 | Formatos LY1 · `K8nqKBfA2jk5x75rQn4WKq` | 👀 por validar |
 | Média MD4 · `D4wUHXUtEz5unSL1LmuADB` | ⏸ não ler; junta-se à MD2 consolidada |
 - **Antigas ainda 👀, por arrumar** (§10.9): OT7 `MdCNDG4xjr55UJyG7AL5SM`, WP2 `4SQbiNUcA2TqwsEkUG1J17`, WP3 `9vP3dKecb9e22gHhAn5k8H`, UAR1 `VBvUpzYLnvY4nNTVveHxPF`, A+B 2.ª `7fHzb7NnCXqneMrzU3or6h`, V7g `24GhPbq3q54KATBmV8Z9vb`. Informativa: tab App `763CC1zXytJc8HJT1Kowec`.

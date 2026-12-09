@@ -98,4 +98,16 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`.
 - [ ] MD-92 · Imagem do áudio: A/B/C são níveis no Editor (nada = efeito «a tocar» por omissão; imagem; carrossel; até vídeo); assim a página de áudio também serve para pôr narração ou música sobre um vídeo sem som · pedido dele · MD2 r3
 - [ ] MD-93 · Períodos: com um intervalo escolhido, «All» continua lá a cinzento (um toque volta a All); o intervalo escolhido acende-se na própria linha do tempo; ponto vs intervalo (ou os dois; um intervalo curto ≈ um ponto, ex. o dia do terramoto); um ponto pode abrir uma barra interior; rever as opções já testadas no domínio Tempo · pedido dele · MD2 r3
 - [ ] MD-94 · Botão «Animações» também na cabeça da galeria? · pergunta dele · MD2 r3
+- [ ] MD-95 · Todas as páginas de média são internas: ✕ à esquerda, ‹ à direita; ícone da parede na face normal; ⌄ só no cartão · rec. · MD7
+- [ ] MD-96 · Chevron S (36) do painel no canto de cima à direita; pega ao centro; título com a largura toda · rec. · MD7
+- [ ] MD-97 · Barra do vídeo = um segmento por capítulo (3 px de folga, o atual mais alto), nomes por baixo · rec. · MD7
+- [ ] MD-98 · Comandos em duas linhas: a do tipo em cima; a comum em baixo (info à esquerda; Animate · Compose · On the wall (CTA) · Full à direita, com palavras); o que falta esconde-se (sem cinzento, sem ⋯) · rec. · MD7
+- [ ] MD-99 · Animações sem botão na cabeça da galeria: tipo «Animations» nos filtros + chip na Sub-row · rec. · MD7
+- [ ] MD-100 · Gestos como no Fotos: com zoom, 1 ou 2 dedos movem; na borda resiste e depois passa à seguinte; uma tabela para todos os tipos; lista «Gestures» na tab App só de leitura, gerada do `GestureMap` · rec. · MD7
+- [ ] MD-101 · Painel de descrição = blocos do cartão ordenados pelo autor (Lede · Texto · Pontos · Citação · Experimenta · Lugares · Crédito); ligação a página já aberta volta a ela; ligação a lugar fecha a pilha; migalha com no máximo 4 níveis · rec. · MD7
+- [ ] MD-102 · Imagem do áudio = Efeito (por omissão) · Imagem · Carrossel · Vídeo sem som; substitui o Automático do MD-74 · rec. · MD7
+- [ ] MD-103 · Períodos = pontos (paragens) + intervalos (eras); com escolha, All fica a cinzento normal; o intervalo acende-se na linha; um ponto com destaque abre a barra interior (régua de zoom do Tempo) · rec. · MD7
+- [ ] MD-104 · Lay it on the wall: registo Off · Visita · Jogo; Visita encaixa ao primeiro canto; Jogo = média fixa ao centro, pistas borda → inclinar → moldura, «Show me», encaixe a 10 cm / 2°; as ajudas vivem no world container (1.2.11 › Snap aids, `SnapAidRule`, substitui `LayOnWallFitRule`) · rec. · MD7
+- [ ] MD-105 · Composição: Média → (Animações) → Lay it on the wall → world container; Animate toca sobre a média pousada; Compose sem peça pousada abre o Lay it on the wall em Visita; um botão nunca aparece na própria página · rec. · MD7
+- [ ] MD-106 · Os docs do world container recebem a lista MD-87 da página na ronda WC · rec. · MD7
 - [x] MD-C1 · (corrigido no MD6) Nos prints MD5 o Botão Guia ainda é o ✦ azul antigo; deve ser o Botão avatar com luz CTA dourada (DC-57/61/83) · corrigir na próxima volta · MD5
