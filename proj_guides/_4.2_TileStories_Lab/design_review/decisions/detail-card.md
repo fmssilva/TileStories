@@ -1,5 +1,5 @@
 # Cartão de detalhe — o conteúdo do cartão (DC)
-Comentários lidos até 2026-12-09T12:57:49Z (DC1 PKSfXwtCE5Snz3Y1Ppqgiz; DC2 BqKkzHZhJdzX746DvSdADD; DC2-R Sge1rbJQTUqt6S1FLdVCv8; DC2-S Cj8oa4TmUoUZnn7Pfbmp8E).
+Comentários lidos até 2026-12-09T15:04:26Z (DC1 PKSfXwtCE5Snz3Y1Ppqgiz; DC2 BqKkzHZhJdzX746DvSdADD; DC2-R Sge1rbJQTUqt6S1FLdVCv8; DC2-S Cj8oa4TmUoUZnn7Pfbmp8E; DC3 7361oVCyjzEMDHnJ2SRe6S).
 Limites: o corpo do cartão: herói (imagem, título, parallax e esvair), blocos (texto, média, factos, tempo, «Listen», perguntas sugeridas, ligações), ordem, rolagem, fundo por estilo, estados vazios. Fora: o fluxo do cartão (estados, cabeçalho, barra de secções, Mini, tablet → wall-panel.md WP-110..136), o guia no cartão (GuideCardStrip → WP-116/123..125), a pesquisa. Cartão no ecrã e glossário → card.md.
 Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. Página: `design_review/dc1_detail_card.html` (prints `dc1/`).
 
@@ -98,10 +98,15 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. Página: `design_r
 - [x] DC-89 · ⌄ da Sub-row 26 pt, 45 % transparente, centrado na linha do rebordo; por omissão na tab App · rec. · DC2-S
 - [x] DC-90 · Barra de perguntar 1 a 3 linhas, Enter = nova linha, só ↑ envia (Lab textarea + `enterkeyhint`; Unity TextField multiline + TouchScreenKeyboard multiline) · rec. · DC2-S
 - [x] DC-91 · DC2-S aprovada no todo («parece tudo bem»), DC-75..90 incluídos · aprovado 2026-12-09 · DC2-S
-- [ ] DC-92 · Gravador de voz sem vermelhos: gravar = dourado CTA (ponto, onda, ❚❚, micro a pulsar; tempo em tinta); vermelho só no lixo e em «Let go to cancel» · pedido dele, rec. dourado · DC2-S
-- [ ] DC-93 · Ícone «Enviar» global = avião de papel (tipo Telegram), um só ícone na tab App (Icons) para tudo o que se envia ao agente ou à pesquisa: barra de perguntar, gravador, pesquisa · pedido dele · DC2-S
+- [x] DC-92 · Gravador de voz sem vermelhos: gravar = dourado CTA (ponto, onda, ❚❚, micro a pulsar; tempo em tinta); vermelho só no lixo e em «Let go to cancel» · pedido dele, rec. dourado · DC2-S
+- [x] DC-93 · Ícone «Enviar» global = avião de papel (tipo Telegram), um só ícone na tab App (Icons) para tudo o que se envia ao agente ou à pesquisa: barra de perguntar, gravador, pesquisa · pedido dele · DC2-S
 - [x] DC-94 · Sub-row da DC2-S (r11) aprovada como está; guardar o print `dc2s_guia/` p/ atualizar a Sub-row da tab App; o ⌄ passa para a direita, no canto de cima da linha, com a mesma suavidade e transparência (substitui o «centrado» do DC-89) · aprovado · DC2-S
 - [ ] DC-95 · Token da tab App «Gold ink» (dourado 62 % + tinta) para marcas finas sobre painel claro (onda, aro do ponto de gravação); o brilho CTA fica dourado puro · rec. · DC3
+- [ ] DC-96 · Linha de cima do cartão (✕ · ecrã|parede · ⌄): faixa de proteção do topo do painel até logo à base dos botões, sem margem extra; de ~50 % opaca em cima a 0 % em baixo; o agente afina para a mais leve e minimalista (a do r02 está de mais: topo todo opaco e desce muito abaixo dos botões) · pedido dele · DC3
+- [x] DC-97 · Barra de navegação: o agente não a refaz; a do Lab (já formatada) é melhor do que a maqueta e é a referência · pedido dele · DC3
+- [x] DC-98 · Neste domínio não se trabalha Média, Jogos nem Visitar/«Learn more»: só os botões na barra; o resto revê-se nos domínios próprios · pedido dele · DC3
+- [ ] DC-99 · Gravador sobre o véu escuro «Listening»: as placas claras ganham vidro, volume e brilho (Panel glass + luz, não branco chapado) · pedido dele · DC3
+- [ ] DC-100 · Barra de perguntar no painel do guia: fundo branco ou quase, para se destacar do bege do painel, com volume e brilho (ou ar de cavado); o agente escolhe a melhor · pedido dele · DC3
 
 ## Conflitos / por confirmar
 - [ ] DC-C3 · A faixa do pé do cartão sobe até ao pino Locate e deixa ~80 px vazios por cima da barra (I6 / WP) · rec.: pino ao lado da barra ou faixa só atrás da barra · DC2
