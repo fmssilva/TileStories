@@ -94,7 +94,7 @@ Atualizado: 09 dez, tarde.
 ### 10.3 Tarefas (por ordem)
 | Tarefa | Planeamento | Lab | Unity | Próximo passo | Espera por |
 |---|---|---|---|---|---|
-| **Visitar um lugar** (cartão + Guia no lugar, DC) | doc final DC3 com 4 estilos + plano U-DC4..11 (f6eef62; `plans/U-DC_visitar_um_lugar_plano.md`) 👀 publicado; 🔔 DC-96/99/100 + DC-101..104 + 20 «rec.» antigas | o atual (L-DC3/4/5); ~50 % depois do OK | nada ainda | OK dele → plano enviado → U-DC4 (OK DC-74) → … → U-DC10; U-DC11 com o WC | OK dele no DC3; DC-74 e DC-88 (entre domínios) |
+| **Visitar um lugar** (cartão + Guia no lugar, DC) | doc final DC3 com 4 estilos + plano U-DC4..11 (f6eef62; `plans/U-DC_visitar_um_lugar_plano.md`) 👀 publicado; 🔔 DC-96/99/100 + DC-101..104 + 20 «rec.» antigas | o atual (L-DC3/4/5); ~50 % depois do OK | **U-DC4+5 a correr** (painel do guia → Guia; MascotProfile, TsAvatarButton, Panel CTA, realce CTA, send = avião, Gold ink) | U-DC6 → U-DC10; U-DC11 com o WC; Lab ~50 % depois | — (DC3 aprovado, DC-105) |
 | **Média** (MD, domínio próprio) | doc vivo MD2: ronda 3 MD6 publicada (98e5505; MD-71..81 rec.: página comum aos 7 tipos, vídeo/áudio, dois botões de parede, Animações como tipo de média, Versions → Animações, pilha); MD4 parada | — | — | comentários à ronda 3 → consolidar → juntar MD4 → doc final | comentários dele |
 | **Formatos** (LY) | LY1 `K8nqKBfA2jk5x75rQn4WKq` aberta (LY-01..19) | — | — | doc final dos formatos | OK dele na LY1 |
 | **Tab App · valores globais** (AT/GL) | ✅ `APP_tab_plano.md` | ✅ L-AT1 | U-GL1-3 ✓ | linhas «Panel glass»/«Sheet glass» no Editor; varrer literais; entram as peças do DC3 (Botão avatar, Voice recorder, «Gold ink», ícone send) | doc final DC3 |
@@ -109,7 +109,7 @@ Atualizado: 09 dez, tarde.
 ### 10.4 Páginas abertas para ele
 | Página | Estado |
 |---|---|
-| Visitar um lugar DC3 · `7361oVCyjzEMDHnJ2SRe6S` | 👀 DC3b publicada (4 estilos + plano Unity) |
+| Visitar um lugar DC3 · `7361oVCyjzEMDHnJ2SRe6S` | ✅ aprovada 09 dez (DC-105) → Unity |
 | Média MD2 · `EmJJuzn2gSN3kbEmpxLf6c` | 👀 ronda 3 (MD6) publicada |
 | Formatos LY1 · `K8nqKBfA2jk5x75rQn4WKq` | 👀 por validar |
 | Média MD4 · `D4wUHXUtEz5unSL1LmuADB` | ⏸ não ler; junta-se à MD2 consolidada |
