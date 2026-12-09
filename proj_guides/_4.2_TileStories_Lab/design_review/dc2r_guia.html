@@ -1,0 +1,221 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><title>DC2-R · Guia no lugar, revisão</title>
+<meta name="claude:search" content="Página de decisão em português: revisão do Guia IA dentro do cartão de um lugar numa app de histórias sobre azulejos, depois dos comentários do developer à página DC2. Um só Botão Guia IA (a mascote escolhida com selo e aro de progresso) em todos os sítios e estados, uma só barra de pesquisa com micro, margem da linha de botões de cima dos painéis, linha da Sub-row como rebordo, CTA sempre dourado, inventário das imagens fixas da mascote no Lab e no Unity, e a estrutura botão, ação e painel nas quatro dimensões.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{font:15px/1.45 system-ui,Segoe UI,sans-serif;margin:0;background:#f4f1ea;color:#1d1a15}
+main{max-width:1180px;margin:0 auto;padding:24px}
+h1{font-size:26px;margin:0 0 4px}h2{margin:36px 0 10px;border-bottom:2px solid #d9cfbd;padding-bottom:4px}h3{margin:16px 0 8px}
+.lead{color:#5a5246}
+.scr{display:flex;gap:22px;align-items:flex-start;background:#fff;border-radius:14px;padding:14px;margin:14px 0;box-shadow:0 2px 8px rgba(0,0,0,.06);flex-wrap:wrap}
+.pics{display:flex;gap:14px;flex-wrap:wrap}.pics img{width:210px;border-radius:12px;display:block;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.pics img.wide{width:440px}
+.walk{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.walk img{width:100%;border-radius:10px;display:block;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+figure{margin:0}figcaption{font-size:12.5px;color:#5a5246;margin-top:6px;max-width:220px}.wide+figcaption{max-width:440px}
+.rec{background:#1f6f43;color:#fff;font-size:11px;padding:2px 6px;border-radius:6px}
+.newel{background:#b5651d;color:#fff;font-size:11px;padding:2px 6px;border-radius:6px}
+ul{margin:0;padding-left:18px}li{margin:3px 0}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:13.5px}td,th{border:1px solid #e3dccd;padding:6px 8px;vertical-align:top;text-align:left}
+.tree{font:12.5px/1.5 Consolas,monospace;background:#fff;border-radius:10px;padding:10px 14px;white-space:pre;overflow-x:auto}
+.new{color:#1f6f43;font-weight:600}.chg{color:#b5651d;font-weight:600}.del{color:#9b2c1a;text-decoration:line-through}
+.dec{background:#fff;border-left:4px solid #1f6f43;border-radius:8px;padding:10px 14px;margin:10px 0}
+.bell{background:#fff7e0;border-left:4px solid #d99a00;border-radius:8px;padding:10px 14px;margin:10px 0}
+code{font-size:12.5px}
+</style></head><body><main>
+<h1>DC2-R · Guia no lugar, revisão</h1>
+<p class="lead">Os teus comentários à DC2 (DC-54..62) aplicados à maqueta. Telemóvel ao alto · Premium claro · EN · M · Paço da Ribeira · peças reais da tab App injetadas numa cópia limpa do Lab (nada gravado no src). A Média fica como está (vai para o domínio próprio, DC-63). ~8 min.</p>
+
+<h2>O que muda</h2>
+<div class="dec"><ul>
+<li><b>Um só Botão Guia IA</b> (DC-57): elemento novo da tab App <span class="newel">NOVO</span> «Avatar button» = a mascote escolhida + selo + aro. O mesmo na cabeça do painel, na barra, a flutuar no meio ecrã e no Mini; só o tamanho muda. O painel perde o Play à parte. → <b>Recomendado: sim</b></li>
+<li><b>Uma só barra</b> (DC-58): a barra de pesquisa da tab App, «…or ask me anything and we'll chat» lá dentro, o micro dentro dela. → <b>Recomendado: sim</b></li>
+<li><b>Margem da linha de cima</b> (DC-56): a do ecrã inteiro em todos os painéis = caixas de toque encostadas em cima, <code>--ts-space-2</code> (8) dos lados → disco a 6 pt do topo e 14 pt do lado. → <b>Recomendado: token novo «Panel › Top row inset»</b></li>
+<li><b>Sub-row</b> (DC-60): a linha passa a ser o rebordo de cima da placa. → <b>Recomendado: sim</b></li>
+<li><b>CTA dourado</b> (DC-61): três azuis saíram (disco aceso da barra, ▶ do painel flutuante, assinatura da oferta). → <b>Recomendado: o Destaque da barra passa a ser o CTA da AT-25 em toda a app</b></li>
+<li><b>Mascote nunca fixa</b> (DC-62): o Lab já lê só a escolhida; o Unity tem a imagem fixa em 2 sítios. → <b>Recomendado: um leitor único, <code>MascotProfile</code></b></li>
+<li><b>Botão → ação → painel</b>: o registo de ações já existe; faltam 4 peças pequenas (secção no fim).</li>
+</ul></div>
+
+<h2>1 · Botão Guia IA · versão recomendada</h2>
+<div class="scr"><div class="pics">
+<figure><img src="dc2r_guia/r12_board_av.jpg" alt=""><figcaption>1 · Estados × sítios: um só componente <span class="rec">RECOMENDADO</span></figcaption></figure>
+<figure><img src="dc2r_guia/r02_panel.jpg" alt=""><figcaption>2 · Painel do cartão: a cabeça é o botão (L 64, CTA ▶) + a linha; a barra com o mesmo botão (M 52)</figcaption></figure>
+<figure><img src="dc2r_guia/r06_tour.jpg" alt=""><figcaption>3 · A falar: selo de ondas, o aro = tempo do tour; o mesmo na barra</figcaption></figure>
+<figure><img src="dc2r_guia/r05_listen.jpg" alt=""><figcaption>4 · A ouvir: selo do micro, dois anéis suaves; a barra de pesquisa acesa</figcaption></figure>
+<figure><img src="dc2r_guia/r04_think.jpg" alt=""><figcaption>5 · A pensar: selo ⋯, arco curto a rodar (Reduzir movimento: parado)</figcaption></figure>
+<figure><img src="dc2r_guia/r07_halffab.jpg" alt=""><figcaption>6 · Meio ecrã, cabeça fora de vista: o botão M a flutuar em baixo à esquerda (espelho do pino)</figcaption></figure>
+<figure><img src="dc2r_guia/r09_mini.jpg" alt=""><figcaption>7 · Mini sem visita: o botão S no lugar da cápsula</figcaption></figure>
+</div><ul style="flex:1;min-width:280px">
+<li>Partes: cara da mascote escolhida (lida, nunca fixa) · aro (tempo do tour) · selo em baixo à direita (ação ou estado).</li>
+<li>Estados: <b>sem visita</b> = CTA dourado, selo ▶ · <b>a falar</b> = ondas · <b>pausa</b> = ❚❚, cara mais apagada · <b>a ouvir</b> = micro · <b>a pensar</b> = ⋯.</li>
+<li><b>Selecionado</b> (o painel aberto a partir dele) = a face pintada forte (o acento atrás da mascote, AT-25); CTA + Selecionado = as duas coisas (prints 8 e 10).</li>
+<li>Tamanhos: L 64 na cabeça do painel do cartão · M 52 na barra, a flutuar e na cabeça do painel flutuante · S 44 no Mini. Alvo sempre ≥ 44.</li>
+<li>Toque: na cabeça do painel <b>faz</b> (começa · pausa · retoma); fora do painel, sem visita <b>abre o painel</b> a crescer dele (DC-43/44/45); com visita a correr <b>pausa/retoma</b> (como a cápsula de hoje).</li>
+<li>Movimento: aro contínuo; ondas do selo pelo nível da voz; toque = pressão + som + vibração do botão; o painel nasce do botão e volta a ele.</li>
+<li>Contraste medido nos píxeis: selo ▶ no dourado 9,3 · «Guide» 18,0 · linha da cabeça 17,0 · «3 min · Azu» 11,5.</li>
+</ul></div>
+<h3>Opções também analisadas</h3>
+<ul>
+<li><b>A (recomendada) · Botão avatar na tab App</b>, a cápsula de hoje (<code>guide/capsule.js</code>, Unity <code>GuideCapsule</code>) promovida a elemento geral; a cápsula passa a ser um uso dele.</li>
+<li>B · Cara + Play ao lado (DC2) — duas maneiras de começar; é o que pediste para tirar.</li>
+<li>C · ✦ na barra e cara só no painel — dois desenhos para a mesma coisa; o visitante não liga o ✦ à mascote.</li>
+</ul>
+<h3>Decisões a confirmar</h3>
+<ul>
+<li>Selo da pausa → <b>Recomendado: ❚❚ (estado)</b>, como pediste; o ▶ fica só para «começar», assim nunca há dois ▶ com sentidos diferentes.</li>
+<li>Toque fora do painel sem visita → <b>Recomendado: abre o painel</b> (DC-43 mantém-se); começar é sempre na cabeça, com a linha a dizer o que acontece.</li>
+<li>O botão ✦ da barra do ecrã RA (fora deste domínio) → <b>Recomendado: o mesmo Botão avatar</b>, feito no domínio da barra principal.</li>
+</ul>
+
+<h2>2 · Uma só barra de pesquisa · versão recomendada</h2>
+<div class="scr"><div class="pics">
+<figure><img src="dc2r_guia/r02_panel.jpg" alt=""><figcaption>2 · No painel do cartão <span class="rec">RECOMENDADO</span></figcaption></figure>
+<figure><img src="dc2r_guia/r03_float.jpg" alt=""><figcaption>8 · No painel flutuante (Guide na barra = CTA + Selecionado)</figcaption></figure>
+</div><ul style="flex:1;min-width:280px">
+<li>A caixa de pesquisa da tab App (Text field and search box, tipo search, contexto conteúdo): lupa, «…or ask me anything and we'll chat», micro dentro.</li>
+<li>A escrever: ↑ enviar no lugar do micro. A ouvir: aro de acento, «Listening…», «Tap the mic again to stop» (print 4).</li>
+<li>Sai a linha «…or ask me anything» solta e o micro grande à parte.</li>
+<li>A frase cabe inteira a texto M (medido: 237 de 252 px); contraste 11,3.</li>
+</ul></div>
+<ul><li>Opção B · campo + micro grande (DC2) — duas peças para uma coisa; rejeitada por ti.</li>
+<li>Texto por omissão → <b>Recomendado: palavra do painel do guia</b> (<code>ask_bar_ph</code>, EN + PT), editável onde está.</li></ul>
+
+<h2>3 · Margem da linha de cima (DC-56)</h2>
+<div class="scr"><div class="pics">
+<figure><img class="wide" src="dc2r_guia/r14_inset.jpg" alt=""><figcaption>9 · A mesma margem nos quatro painéis (linhas vermelhas: 6 pt do topo, 14 pt do lado) <span class="rec">RECOMENDADO</span></figcaption></figure>
+<figure><img src="dc2r_guia/r01_half.jpg" alt=""><figcaption>10 · Meio ecrã: ✕ e ⌄ já não ficam cortados pela borda</figcaption></figure>
+</div><ul style="flex:1;min-width:260px">
+<li>Medido no print 3 da DC2 (ecrã inteiro): caixas de 48 a 0 do topo e a 8 dos lados → discos de 36 a <b>6 pt</b> do topo e <b>14 pt</b> do lado.</li>
+<li>Antes: meio ecrã com os discos 2 pt <i>acima</i> da borda; flutuante a 30 / 18 pt.</li>
+<li>Token: <code>--ts-panel-toprow-inset: 0 var(--ts-space-2)</code> na tab App (1.2.7 Panels › Panel › Top row inset), lido por todos os painéis.</li>
+<li>Mini: uma só linha, fica centrada na vertical; dos lados já está a 8.</li>
+</ul></div>
+
+<h2>4 · Sub-row: a linha é o rebordo (DC-60)</h2>
+<div class="scr"><div class="pics">
+<figure><img src="dc2r_guia/r11_media.jpg" alt=""><figcaption>11 · A linha de acento no topo da placa; a placa sobe 16 pt para não tocar no botão Guia <span class="rec">RECOMENDADO</span></figcaption></figure>
+</div><ul style="flex:1;min-width:260px">
+<li>A linha da Sub-row fica em cima (a DC2 tinha-a passado para baixo, junto à barra) e é o rebordo da placa.</li>
+<li>⌄ no fim da linha, como no On tap (OT-104/113).</li>
+<li>A Média está como na DC2 (domínio próprio a seguir).</li>
+<li>Visto e não corrigido (outro domínio): a faixa do pé do cartão ainda desenha uma linha clara a toda a largura por cima da placa (DC-C3).</li>
+</ul></div>
+
+<h2>5 · CTA sempre dourado (DC-61)</h2>
+<div class="scr"><div class="pics">
+<figure><img src="dc2r_guia/r13_board_cta.jpg" alt=""><figcaption>12 · Normal · CTA · Selecionado · CTA + Selecionado nas peças do guia <span class="rec">RECOMENDADO</span></figcaption></figure>
+<figure><img src="dc2r_guia/r08_offer.jpg" alt=""><figcaption>13 · Oferta leve: sai do botão Guia; assinatura a tinta com ✦ dourado</figcaption></figure>
+<figure><img src="dc2r_guia/r10_mini_open.jpg" alt=""><figcaption>14 · Painel por cima do Mini: a mesma cabeça; o botão do Mini = CTA + Selecionado</figcaption></figure>
+</div><ul style="flex:1;min-width:260px">
+<li>Revistos todos os prints do guia. Azuis em CTA que saíram: o disco aceso do Guide na barra (era o Destaque da barra pintado a acento), o ▶ da linha «Or let me show you…» do flutuante (a linha saiu: o botão da cabeça é a entrada), a assinatura «✦ Azu» da oferta.</li>
+<li>Ficam azuis só coisas que não são CTA: Selecionado, perguntas sugeridas (chips), a mensagem do visitante, o aro de progresso.</li>
+<li>Item da barra: Selecionado = o escolhido (deformação da barra); no quadro aparece só a palavra na cor dele.</li>
+<li>Botão de texto não tem hoje kind CTA na tab App → <b>Recomendado: a mesma luz dourada</b> (quadro, linha «Botão»).</li>
+</ul></div>
+
+<h2>6 · Mascote nunca fixa (DC-62) · inventário</h2>
+<table>
+<tr><th>Onde</th><th>Hoje</th><th>Deve ler</th></tr>
+<tr><td>Lab · <code>mascot/models.js</code> <code>mascotStill()</code> (l.33)</td><td>✓ já lê <code>D.guide.azuModel</code> (Guia › 7.1.1 › Character, por público) → a miniatura do modelo</td><td>é o leitor único do Lab</td></tr>
+<tr><td>Lab · <code>mascotStill()</code> em 19 ficheiros: <code>guide/capsule.js</code>, <code>dock.js</code>, <code>tour.js</code>, <code>tour-end.js</code>, <code>hero-start.js</code>, <code>card/states.js</code>, <code>world/guide-button.js</code>, <code>geo-way.js</code>, <code>time-control.js</code>, <code>time-panel.js</code>, <code>world-tour.js</code>, <code>story-show.js</code>, <code>route-mine.js</code>, <code>find.js</code>, <code>screen/you.js</code>, <code>mascot/peek.js</code>, <code>walk.js</code>, <code>azu3d.js</code>, <code>guidance/present.js</code>; <code>screen/capture.js</code> (l.119) lê o modelo direto</td><td>✓ nenhum caminho fixo de imagem (procurado: <code>assets/mascot</code>, <code>url(…mascot|azu)</code>, <code>thumbs/</code>)</td><td>—</td></tr>
+<tr><td>Lab · nome «Azu» escrito à mão em ~34 frases JS (ex.: «Azu, your guide», «✦ Azu» da bolha)</td><td>✗ fixo (não é imagem, mas muda com a mascote)</td><td><code>mascotName()</code> (<code>guide/mascot-profile.js</code> l.8) / a palavra <code>mascot_called</code></td></tr>
+<tr><td>Unity · <code>Guide/Runtime/Mascot/Screen/Mascot.uss</code> l.6 <code>.mascot-figure__still</code> e l.25 <code>.guide-capsule__face</code></td><td>✗ <code>url(".../MascotStill.png")</code> fixo</td><td><code>MascotProfile.Still</code>, posto em código (<code>style.backgroundImage</code>)</td></tr>
+<tr><td>Unity · quem desenha essas classes: <code>MascotFigureView</code> (onboarding <code>HelloView</code>), <code>GuideCapsule</code> (<code>GuideMiniFace</code>, <code>GuideCardStrip</code>)</td><td>herdam o fixo do USS</td><td>idem</td></tr>
+<tr><td>Unity · escolha da mascote</td><td>✗ não existe (<code>GuideDocument</code> sem modelo; nenhum <code>MascotProfile</code>)</td><td>novo</td></tr>
+<tr><td>Unity · nome «Azu» em código: <code>TsBubble</code> (<code>who = "Azu"</code>), <code>WorldRecords</code>/<code>WorldRows</code> («Azu + balloon»), 3 nomes de linhas de voz</td><td>✗ fixo (os 3 de voz são nomes no Editor)</td><td><code>MascotProfile.Name</code> / <code>AppWords "mascot_called"</code> (já usado em <code>HelloView</code>, <code>GuideOptionsSheet</code>)</td></tr>
+</table>
+<div class="dec"><b>Proposta · um leitor único</b> → <b>Recomendado</b>
+<ul>
+<li>Unity: <code>Guide/Runtime/Mascot/MascotProfile.cs</code> <span class="newel">NOVO</span> (o que o Lab já descreve em <code>mascot-profile.js</code>): <code>Id</code>, <code>Name</code> (palavra <code>mascot_called</code>), <code>Still</code> (Texture2D da miniatura do modelo), <code>Model</code>; resolvido uma vez por público (célula 7.1.1 › Character) e por visitante quando ele muda.</li>
+<li>Todos leem dele: <code>TsAvatarButton</code> (o novo botão), <code>MascotFigureView</code>, <code>TsBubble</code> (assinatura); sai o <code>url()</code> do <code>Mascot.uss</code>; <code>MascotStill.png</code> fica só como imagem por omissão do framework.</li>
+<li>Guarda: um teste EditMode que falha se um USS ou C# fora de <code>MascotProfile</code> nomear uma imagem da mascote.</li>
+<li>Lab: nada a mudar nas imagens; o nome passa a <code>mascotName()</code> quando o domínio Guia for construído.</li>
+</ul></div>
+
+<h2>7 · Estrutura · botão → ação → painel</h2>
+<div class="dec"><ul>
+<li><b>Tab App = os aspetos.</b> Botão: Normal · CTA · Selecionado (AT-25) · Botão avatar <span class="newel">NOVO</span> · Painel: flutuante / folha / página + estado CTA <span class="newel">NOVO</span> (DC-55).</li>
+<li><b>Framework = o registo único de ações</b> (já existe): um botão guarda só uma chave de ação; a ação abre o painel que o domínio declara.</li>
+<li><b>O domínio</b> (Guia IA) declara o conteúdo do painel e a apresentação por formato.</li>
+</ul></div>
+<table>
+<tr><th>Peça</th><th>Já existe (nomes reais)</th><th>Falta</th></tr>
+<tr><td>Registo de ações</td><td>Unity <code>Services/Runtime/Ui/Actions/ActionRegistry.cs</code> + <code>ActionRecords.cs</code> (<code>ActionDef</code>: Key, Name, Icon, Word, Scopes, Offers, Label, Pin, Stays, Role, Run). Lab <code>screen/router.js</code> <code>actionDef</code> / <code>doAction</code>.</td><td>—</td></tr>
+<tr><td>Ações do guia</td><td><code>Guide/Runtime/Tour/GuideActions.cs</code>: <code>"tour"</code> (começar), <code>"guide"</code> (o guia neste lugar: tour, senão o painel). <code>AppShellActions</code>: <code>"menu"</code> = «The guide's panel (open or close)». Lab: <code>card</code>, <code>tour</code>, <code>guide</code>, <code>ask</code>.</td><td>a ação do painel (<code>"menu"</code>) é registada pela AppShell, não pelo Guia → <b>mudar o dono para <code>GuideRegistrations</code></b></td></tr>
+<tr><td>O painel</td><td><code>Services/Runtime/Ui/Screens/ScreenRegistries.cs</code> <code>OverlayRegistry</code> / <code>OverlayDef</code> (Key, Name, HidesChrome, Owner); <code>"menu"</code> registado em <code>AppShellRegistrations</code>. Lab <code>overlayDef("menu")</code>, <code>overlayDef("ask")</code>.</td><td><code>OverlayDef</code> sem <b>apresentação por formato</b> (flutuante · folha · página, das decisões LY) nem <b>estado CTA</b> → 2 campos novos, declarados pelo domínio</td></tr>
+<tr><td>Ação → painel</td><td><code>ActionDef.Run</code> abre o painel em código</td><td><code>ActionDef.Opens</code> (chave do painel, opcional) → o Editor (1.3.1) mostra «abre: The guide's panel»; o botão continua só com a chave</td></tr>
+<tr><td>Botão Guia na barra do cartão</td><td><code>Card/Runtime/Navigation/CardNavModel.cs</code>: só secções (famílias de blocos)</td><td>um <b>item de ação</b> fixo à cabeça da barra (chave <code>"menu"</code>), desenhado com o Botão avatar</td></tr>
+<tr><td>Aspetos</td><td><code>TsHalo</code> (luz CTA, AT-43) · <code>TsPanel</code> · <code>TsField</code> · <code>TsNavBar</code> (Highlight; face <code>ts-navbar__hi-face</code> = sheet-open) · <code>GuideCapsule</code>. Lab: <code>iconButton</code> kind <code>cta</code>, state <code>selected</code>; <code>navBar</code> <code>.ts-hi</code> pintado a acento.</td><td><code>TsAvatarButton</code> (da <code>GuideCapsule</code>) · <code>TsPanel</code> estado CTA (+ <code>TsHalo</code>) · kind CTA no <code>button</code> · Lab <code>.ts-hi</code> → luz dourada</td></tr>
+</table>
+<h3>No Editor</h3>
+<div class="tree">▸ 0 Editor tools ▸ 2 Marker Config ▸ 3 Places ▸ 5 Library ▸ 6 Experiences ▸ 8 Languages &amp; Terms ▸ 9 Publish
+▾ 1 App
+  ▾ 1.2 Styles
+    ▾ 1.2.4 Components
+      <span class="new">Avatar button</span>            sizes S 44 · M 52 · L 64; states CTA · talking · paused · listening · thinking (+ Selected); badge glyphs; ring
+      <span class="chg">Button › Kinds</span>          + CTA (the gold light, as Icon button)
+      <span class="chg">Navigation bar › Highlight look</span>  the lit item = CTA (gold light), never the accent face
+      Text field and search box   (the guide's bar uses it as is)
+    ▾ 1.2.7 Panels
+      <span class="chg">Panel</span>                   <span class="new">+ State «CTA (lit)»</span> (DC-55) · <span class="new">+ Top row inset</span> 0 / --ts-space-2
+  ▾ 1.3 Screens › 1.3.1 Actions   <span class="chg">+ column «Opens»</span> (read only)
+▾ 4 Detail Card
+  ▾ 4.6 Card Controls › The Guide button   <span class="chg">an action item (the guide's panel), drawn as the Avatar button</span>
+▾ 7 Guide
+  ▾ 7.1 The mascot › 7.1.1 Who and look › Character   <span class="chg">the one mascot every avatar, figure and bubble reads</span>
+  ▾ 7.5 Ask the mascot   <span class="new">The ask bar's words</span> (ask_bar_ph, EN · PT)
+  ▾ 7.2 The tour   <span class="del">The panel's Play button</span></div>
+<ul><li>Onde vive cada linha: o aspeto na tab App; o que o guia diz e mostra no Guia; as perguntas de cada lugar no lugar (3.3.6/3.3.7, como na DC2).</li>
+<li>Fluxo do developer: mudar a mascote = 7.1.1 › Character, 1 clique → muda em todos os botões, caras e bolhas.</li></ul>
+<h3>No código</h3>
+<div class="tree">TileStories/Assets/Framework/
+▸ Album · AppShell · Card · DevTools · Feedback · Find · Games · Geo · PoiEditor · Routes · SharedPlay · Stories · TestKit · Wall · WallTime
+▾ Services/Runtime/Ui/
+  ▾ Actions/ActionRecords.cs        <span class="chg">ActionDef.Opens</span>
+  ▾ Screens/ScreenRegistries.cs     <span class="chg">OverlayDef: Presentations (per format) · Cta</span>
+  ▾ Components/
+    <span class="new">Buttons/TsAvatarButton.cs</span>       face (MascotProfile.Still) · ring (Painter2D) · badge · sizes · states
+    Surfaces/TsPanel.cs · TsHalo.cs  <span class="chg">state CTA</span> · <span class="chg">top row inset</span>
+    Nav/TsNavBar.cs · Nav.uss        <span class="chg">hi = CTA light</span>; Sub-row Up: <span class="chg">line = top rim</span>
+▾ Guide/Runtime/
+  ▾ Mascot/
+    <span class="new">MascotProfile.cs</span>                the one reader (id, name, still, model)
+    Screen/GuideCapsule.cs          <span class="chg">→ a use of TsAvatarButton</span>
+    Screen/Mascot.uss               <span class="del">url(MascotStill.png)</span>
+  GuideRegistrations.cs             <span class="chg">+ the guide's panel overlay and its action (from AppShell)</span>
+▾ AppShell/Runtime/AppShellActions.cs · AppShellRegistrations.cs   <span class="del">"menu"</span> (moved to Guide)
+▾ Card/Runtime/Navigation/CardNavModel.cs   <span class="chg">+ pinned action item</span>
+lab_src/src/
+▾ components/ <span class="new">avatar (in buttons.js)</span> · nav.css (<span class="chg">.ts-hi gold</span>, Sub-row line on top) · surfaces.js (<span class="chg">Panel CTA, top row inset</span>)
+▾ guide/ capsule.js (<span class="chg">→ the Avatar button</span>) · dock.js (<span class="chg">one search bar</span>) · place-panel.js (<span class="chg">head = avatar</span>)
+▾ screen/router.js   <span class="chg">actionDef opens · overlayDef presentation</span></div>
+<h3>Nos dados</h3>
+<ul>
+<li><b>Framework</b>: Botão avatar (tamanhos, selos), Panel › Top row inset, luz CTA (AT-43) nos tokens da tab App; <code>MascotStill.png</code> = mascote por omissão; palavra <code>ask_bar_ph</code> em <code>Guide.words.json</code>.</li>
+<li><b>App</b>: só overrides dos tokens da tab App; a mascote da app em <code>Data/guide.json › mascot.model</code> <span class="newel">NOVO</span> (por público; hoje o <code>GuideDocument</code> não tem ficheiro: só os defaults).</li>
+<li><b>Parede / lugar</b>: nada novo (as perguntas continuam em <code>places/&lt;id&gt;.json › card.blocks[i].asks[]</code> e <code>tour.asks[]</code>).</li>
+<li><b>Visitante</b>: a mascote que ele escolhe (7.1.1 «Visitor may change it») na fatia do perfil <code>guide.mascot</code>.</li>
+<li>Botões guardam só chaves de ação; o Editor escreve a célula da app, nunca o default do framework.</li>
+</ul>
+
+<h2>Maqueta final integrada · a visita com o guia</h2>
+<div class="walk">
+<figure><img src="dc2r_guia/r01_half.jpg" alt=""><figcaption>Meio ecrã</figcaption></figure>
+<figure><img src="dc2r_guia/r02_panel.jpg" alt=""><figcaption>Painel do cartão</figcaption></figure>
+<figure><img src="dc2r_guia/r05_listen.jpg" alt=""><figcaption>A ouvir</figcaption></figure>
+<figure><img src="dc2r_guia/r06_tour.jpg" alt=""><figcaption>Visita a correr</figcaption></figure>
+<figure><img src="dc2r_guia/r07_halffab.jpg" alt=""><figcaption>Botão a flutuar</figcaption></figure>
+<figure><img src="dc2r_guia/r11_media.jpg" alt=""><figcaption>Média + Sub-row</figcaption></figure>
+<figure><img src="dc2r_guia/r03_float.jpg" alt=""><figcaption>Painel flutuante</figcaption></figure>
+<figure><img src="dc2r_guia/r04_think.jpg" alt=""><figcaption>A pensar</figcaption></figure>
+<figure><img src="dc2r_guia/r08_offer.jpg" alt=""><figcaption>Oferta leve</figcaption></figure>
+<figure><img src="dc2r_guia/r09_mini.jpg" alt=""><figcaption>Mini</figcaption></figure>
+<figure><img src="dc2r_guia/r10_mini_open.jpg" alt=""><figcaption>Painel sobre o Mini</figcaption></figure>
+</div>
+
+<h2>O que construir (Lab) · Caminho Unity</h2>
+<ul>
+<li>Lab: Botão avatar em <code>components/</code> (a cápsula passa a usá-lo); cabeça do painel e flutuante com ele; uma só barra no <code>dock.js</code>; <code>.ts-hi</code> dourado; Panel CTA + Top row inset; Sub-row com a linha em cima.</li>
+<li>Unity: <code>MascotProfile</code> + guarda; <code>TsAvatarButton</code> (de <code>GuideCapsule</code>); <code>TsPanel</code> CTA; <code>ActionDef.Opens</code>, <code>OverlayDef</code> por formato, painel do guia com dono Guia; item de ação na barra do cartão.</li>
+<li>Depois da aprovação: <code>EDITOR_INDEX.md</code> + <code>EditorIndex.json</code>, <code>PROTOTYPE_STRUCTURE.md</code>, plano Unity.</li>
+</ul>
+</main></body></html>
