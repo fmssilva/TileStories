@@ -130,6 +130,9 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. Página: `design_r
 - [ ] DC-122 · 3 testes da etiqueta do Locate ficam ignorados (Locate desligado por omissão); saem com o Locate no U-DC11 · rec.
 - [ ] DC-123 · Teste de janela real da linha «Bar Actions» no U-DC8 · rec.
 - [ ] DC-124 · `CardGalleryTests` muito lentos (~27 min) → próxima revisão de testes · rec.
+- [ ] DC-125 · Com o painel do guia a seguir, o herói tem a altura do Half (não o ecrã inteiro), para a cabeça espreitar como no r01/i01; painel sobe 96 px sobre o pé do herói · rec. · aplicado U-DC8
+- [ ] DC-126 · Opção `half_button` «header» (botão Guia no cabeçalho) fica fora: sem ID que a peça · rec.
+- [ ] DC-127 · Lugar pobre (sem visita): a cabeça diz «Tap and I'll show you …» sem visita para mostrar; hoje o toque põe no campo · rec.: frase própria até haver visita feita do cartão · U-DC9
 
 ## Conflitos / por confirmar
 - [ ] DC-118 · 🔔 Ecrã inteiro com secção escolhida: o Unity mostra dois discos levantados lado a lado (Guia + secção); o Lab (b01) marca a secção com um disco dentro da barra · rec.: com o item Guia na barra, o disco dentro da barra · U-DC7
