@@ -54,3 +54,9 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`.
 - [ ] MD-48 · 3D «Partes» flexíveis (torres, entrada, claustro, telhado; numa praça = edifícios), nunca «quartos» fixos: sobreposição/filtro dentro da página do 3D que pinta cada parte de uma cor; tocar = descrição; uma parte pode abrir como modelo próprio · Dev 09 dez · MD2 (muda MD-12)
 - [ ] MD-49 · 3D: simulações e versões (três vidas, construção, terramoto, afastar para o contexto, estilos divertidos, jogo) = sobreposição/botão dentro da página do 3D, não página própria; estudo fundo · Dev 09 dez · MD2 (muda MD-13)
 - [ ] MD-50 · Uma página viva por domínio: editar a página MD2 no sítio, sem perder as imagens atuais, juntando estudos e opções novas; MD4 junta-se depois da revisão dele · Dev 09 dez
+- [ ] MD-51 · Cabeça da galeria = A, palavra «Grid»: tipos e ordem no botão de filtros; tocar um período filtra a galeria e move o relógio da parede; dourado = período da parede, azul = o escolhido · rec. · MD5
+- [ ] MD-52 · Controlos próprios de cada tipo numa placa entre a moldura e o painel; faixa de miniaturas por baixo da moldura e por cima no zoom · rec. · MD5
+- [ ] MD-53 · «in time» → os períodos da galeria; «Where it was» → recuar no 3D / pino na zona · rec. · MD5
+- [ ] MD-54 · «Lay it on the wall» = 3 passos (guiar → alvo → pousado); contrato `{content, anchor, size_cm, snap_tolerance, controls}`; casa na tab App 1.2.11, ao lado do world container · rec. · MD5
+- [ ] MD-55 · Efeito = um tipo de média (parte, clip/shader/anim, estilos, versão calma); toca sempre no mundo; três portas (Galeria, ✦ na parede, Versões do 3D); Reduzir movimento = versão calma · rec. · MD5
+- [ ] MD-56 · 3D `parts[] {nodes, color, text, opens}` e `versions[] {kind, ref}` substituem `rooms[]` e Through time; o 360 de uma divisão passa a ponto ou parte · rec. · MD5
