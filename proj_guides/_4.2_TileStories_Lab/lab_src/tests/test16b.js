@@ -47,9 +47,11 @@ const { chromium, labUrl } = require('./pw');
     for (const md of ['light', 'dark']) {
       await look(md); await R('kitSpecOpen("e");""'); await W(900);
       const ve = await J('(function(sh){var t=function(n){var i=document.createElement("i");i.style.boxShadow="var("+n+")";ph.appendChild(i);var v=getComputedStyle(i).boxShadow;i.remove();return v};return{vol:ph.classList.contains("ts-glass-vol"),ar:sh(".ar-panel"),gv:t("--ts-glass-volume"),gd:t("--ts-glass-drop"),sv:t("--ts-solid-volume"),sd:t("--ts-solid-drop"),e1:dsGlassColour("--ts-elevation-1")}})(' + SH + ')');
-      const top = md === 'light' ? 'rgb(255, 255, 255) 0px 2px 0px 0px inset' : 'rgba(255, 255, 255, 0.85) 0px 1px 0px 0px inset';
-      ok('[premvol] Premium ' + md + ', the AR panel: the volume and the edge shadow (' + (md === 'light' ? 'the bright top line, the dark hairline' : 'the line with shine') + ')',
-        ve.vol && ve.ar === ve.gv + ', ' + ve.gd && ve.gv.indexOf(top) >= 0 && (md === 'dark' || (ve.gd.indexOf('rgba(20, 17, 13, 0.3) 0px 0px 0px 1px') >= 0 && ve.gv.indexOf('rgb(255, 255, 255) 0px 0px 0px 1.5px inset') >= 0)) && !/transparent|rgba\(0, 0, 0, 0\) 0px 0px 0px 0px$/.test(ve.gd), ve);
+      /* round L-DC5: written against the Premium volume tokens as decided (styles.md ST-87: light = rim 45 %, gloss 26 %, foot shade 20 %; ST-85/ST-88 the
+         glass density; V7l the top line): the bright top line (1 px; light 90 %, dark 100 %), the rim, the dark hairline of the edge shadow */
+      const top = md === 'light' ? 'rgba(255, 255, 255, 0.9) 0px 1px 0px 0px inset' : 'rgb(255, 255, 255) 0px 1px 0px 0px inset';
+      ok('[premvol] Premium ' + md + ', the AR panel (ST-87): the volume and the edge shadow (' + (md === 'light' ? 'the bright top line, the 45 % rim, the dark hairline' : 'the line with shine') + ')',
+        ve.vol && ve.ar === ve.gv + ', ' + ve.gd && ve.gv.indexOf(top) >= 0 && (md === 'dark' || (ve.gd.indexOf('rgba(20, 17, 13, 0.36) 0px 0px 0px 1px') >= 0 && ve.gv.indexOf('rgba(255, 255, 255, 0.45) 0px 0px 0px 1px inset') >= 0 && ve.gv.indexOf('rgba(255, 255, 255, 0.26) 0px 18px 20px -14px inset') >= 0 && ve.gv.indexOf('rgba(20, 17, 13, 0.2) 0px -16px 20px -10px inset') >= 0)) && !/transparent|rgba\(0, 0, 0, 0\) 0px 0px 0px 0px$/.test(ve.gd), ve);
       ok('[premvol] Premium ' + md + ': the elevation keeps its depth (not clear)', dsA(ve.e1) > 0.1, ve.e1);
       await R('kitSpecOpen("b");""'); await W(900);
       const vb = await J('(function(sh){return{g:sh(".ts-panel--glass"),s:sh(".ts-panel--solid:not(.ts-panel--nested)")}})(' + SH + ')');

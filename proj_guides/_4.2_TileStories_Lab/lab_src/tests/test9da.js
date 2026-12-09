@@ -205,7 +205,10 @@ const MP3 = fs.readFileSync(path.join(OUT, fs.readdirSync(OUT).filter(f => f.end
   const pokeN = async n => { for (let i = 0; i < n; i++) { await tap('.azfab'); await W(650); } };
   // (guidance round 3: the hint is Guide › Guidance › The wall › The ✦: its bubble, once a visit in the visitor's memory; it waits for Azu's own joke)
   const hintN = 'gdVisitOf(P.gdVisitor,"gbhint").shown';
-  await onWall(); await R('gdStop("t");' + opened + 'D.guidance.items.gbhint.on=true;G.pokes=0'); await pokeN(4); await until(hintN + '===1', 8000); await W(300);
+  /* round L-DC5: with the phone still and the pokes coming, A joke (3rd poke) or the remark of the point in the middle shows first: a tip, so it starts the pace (a tip at most
+     every 50 s) and the hint after the 4th poke waits for it by the decided rule; this section is about the hint, so the joke and the in-view remarks are off here
+     (their own scenes: guide-scenes, gd3_pokes) and back on after */
+  await onWall(); await R('gdStop("t");' + opened + 'D.guidance.items.gbhint.on=true;D.guidance.items.joke.on=false;window._ivOn=gdGroupById("inview").on;gdGroupById("inview").on=false;G.pokes=0'); await pokeN(4); await until(hintN + '===1', 8000); await W(300);
   const h1 = await R('[(ph.querySelector(".gdbub:not(.gd-out) button[data-gdbub]")||{}).textContent==="Need anything? Tap ✦.",ph.querySelector(".azfab").classList.contains("point-gb"),' + hintN + '===1]');
   await pokeN(4); await W(1300);
   ok('The hint: after a few pokes Azu points at the ✦ and says it; not again in the visit', h1.every(Boolean) && await R(hintN + '===1'), h1);
@@ -213,7 +216,7 @@ const MP3 = fs.readFileSync(path.join(OUT, fs.readdirSync(OUT).filter(f => f.end
   ok('...under Reduce Motion: the words only, nothing moves (no arm)', await R(hintN + '===1&&!!ph.querySelector(".gdbub")&&!ph.querySelector(".azfab.point-gb")&&!G.pointTo'));
   await onWall(); await R('gdStop("t");' + opened + 'G.pokes=0;D.guide.life="calm"'); await pokeN(4); await W(1300);
   ok('...Calm: never by itself', await R(hintN + '===0'));
-  await R('D.guide.life="lively";gdStop("t");gdVM("gbhint").shown=1');
+  await R('D.guide.life="lively";D.guidance.items.joke.on=true;gdGroupById("inview").on=window._ivOn;gdStop("t");gdVM("gbhint").shown=1');
 
   tsec('Azu\'s tap and the hint');
   // ---------- the label folds after 4 s of being seen (the Locate Button's rule and code) ----------
@@ -228,4 +231,5 @@ const MP3 = fs.readFileSync(path.join(OUT, fs.readdirSync(OUT).filter(f => f.end
   ok('no page errors', errs.length === 0, errs.slice(0, 3));
   console.log(fails ? `${fails} FAILED` : 'ALL PASS');
   await b.close();
+  process.exit(fails ? 1 : 0);   // round L-DC5: a failed check is a non-zero exit
 })();

@@ -85,12 +85,14 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   ok(`[guide-parts] each part of WHAT 2 is a registry part: its root and its controls carry the component's class (${PARTS.length} parts, ${PARTS.reduce((s, x) => s + x[2].length, 0)} selectors)`, partMiss.length === 0, partMiss);
 
   // one option of each part's component, by a real click on its Editor row, changes it on the phone
-  const opt = async (id, key, v) => { await R(`ui.tab="app";ui.level=1;ui.op={"ap:comp":true,"ap:c:${id}":true};renderEditor();""`); await W(250); await tap(`#ed [data-set="@D.app.components.${id}.${key}"][data-v="${v}"]`); };
+  /* round L-DC5: an id "materials.<key>" is a material's option (1.2.10 Materials: the dark panels' light is Glass's Aurora row, V7d3, ST-30), else a component's (1.2) */
+  const opt = async (id, key, v) => { const mat = id.indexOf('materials.') === 0, own = mat ? id : 'components.' + id;
+    await R(`ui.tab="app";ui.level=1;ui.stylesPane="${mat ? 'materials' : 'style'}";ui.stylesTab="";ui.op=${mat ? `{"n:1.2":true,"ap:mat":true,"ap:mat:${id.slice(10)}":true}` : `{"ap:comp":true,"ap:c:${id}":true}`};renderEditor();""`); await W(250); await tap(`#ed [data-set="@D.app.${own}.${key}"][data-v="${v}"]`); };
   const OPTS = [
     ['dock: the icon button\'s Shape', 'iconButton', 'shape', 'circle', 'rounded', async () => { await R(reset); await R(SC.dockOpen('ink')); await W(500) }, 'var e=ph.querySelector(".gdock .gd-play .ts-ibtn__disc");e?getComputedStyle(e).borderTopLeftRadius:"missing"'],
     ['beat card: the bubble\'s Signed', 'bubble', 'signed', 'on', 'off', () => show('beat'), 'ph.querySelector(".gdbeat .ts-bubble__sign")?"signed":"unsigned"'],
     ['Stop toast: the message\'s Place', 'message', 'place', 'bottom', 'top', () => show('stop'), 'var t=ph.querySelector(".gtoast");t?(t.getBoundingClientRect().top-ph.getBoundingClientRect().top<ph.getBoundingClientRect().height/2?"top":"bottom"):"missing"'],
-    ['the guide\'s panel: the panel\'s Dark panels\' light (dark mode; call 28 G36: the guide\'s panels take it, the tour end stays None)', 'panel', 'light', 'aurora', 'none', async () => { await R('D.app.theme.mode="dark";P.profile.mode="dark";emit("profileChanged","mode");""'); await show('dockOpen') }, 'var e=ph.querySelector(".gdock");e?(e.className.match(/sk-\\w+/)||["none"])[0]:"missing"'],
+    ['the guide\'s panel: Materials › Glass › Aurora (dark mode; V7d3, call 28 G36: the guide\'s panels take it, the tour end stays None)', 'materials.glass', 'aurora', 'on', 'off', async () => { await R('D.app.theme.mode="dark";P.profile.mode="dark";emit("profileChanged","mode");""'); await show('dockOpen') }, 'var e=ph.querySelector(".gdock");e?(e.className.match(/sk-\\w+/)||["none"])[0]:"missing"'],
     ['game row: the button\'s Shape', 'button', 'shape', 'pill', 'rounded', () => show('game'), 'var e=ph.querySelector(".ga-row .ga-btn");e?getComputedStyle(e).borderTopLeftRadius:"missing"'],
     ['✦ menu: the list\'s Dividers', 'list', 'dividers', 'inset', 'none', menu, 'var e=ph.querySelectorAll(".gbmenu .ts-row")[1],m=e&&e.querySelector(".ts-row__main");m?getComputedStyle(m).borderTopWidth:"missing"'],
     ['Ask about the view: the chip row\'s Edge fade', 'chipRow', 'edge', 'fade', 'none', () => show('view'), 'var e=ph.querySelector(".ca-chips");e?getComputedStyle(e,"::after").content:"none"']
@@ -106,9 +108,10 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   ok('[guide-parts] ...one option of each part\'s component, set by a real click on its Editor row (App › 1.2), changes it on the phone (and its default puts it back)', optBad.length === 0, { optBad, optSeen });
 
   // ---------- [reach-guide]: each part reads its tokens in the four looks ----------
+  /* round L-DC5: in Playful a main disc is hand-drawn (V7i: the face is --hand-face, the disc's own background stays clear), so its accent is read in Premium only, as the other main buttons below ({ playful: null }) */
   const RG = [
-    ['Dock Open / Full: header pills, controls, Play, seek, chips, ask field, send, chat messages', 'dock', [['.gdock .gd-play .ts-ibtn__disc', 'background-color', '--ts-accent'], ['.gdock .gd-play .ts-ibtn__disc', 'width', '--ts-icon-button-l'], ['.gdock .gd-chips .ts-chip', 'font-size', '--ts-size-chip'], ['.gdock .gd-pn .ts-ibtn__disc', 'width', '--ts-icon-button-m']]],
-    ['Dock Mini (each panel style; Ink: fixed dark)', 'mini', [['.gdock .gd-mprog .ts-progress__fill', 'background-color', '--ts-accent'], ['.gdock .gd-mpp .ts-ibtn__disc', 'background-color', '--ts-accent']]],
+    ['Dock Open / Full: header pills, controls, Play, seek, chips, ask field, send, chat messages', 'dock', [['.gdock .gd-play .ts-ibtn__disc', 'background-color', '--ts-accent', { playful: null }], ['.gdock .gd-play .ts-ibtn__disc', 'width', '--ts-icon-button-l'], ['.gdock .gd-chips .ts-chip', 'font-size', '--ts-size-chip'], ['.gdock .gd-pn .ts-ibtn__disc', 'width', '--ts-icon-button-m']]],
+    ['Dock Mini (each panel style; Ink: fixed dark)', 'mini', [['.gdock .gd-mprog .ts-progress__fill', 'background-color', '--ts-accent'], ['.gdock .gd-mpp .ts-ibtn__disc', 'background-color', '--ts-accent', { playful: null }]]],
     ['Beat card (chips, choices, slider, verdict, score), its strip', 'beat', [['.gdbeat .bt-chip.ts-btn--main', 'background-color', '--ts-accent', { playful: null }], ['.gdbeat .ts-bubble__sign', 'font-size', '--ts-size-eyebrow'], ['.gdbeat .bt-chip.ts-btn--main', 'height', '--ts-touch-target']]],
     ['Stop banner and question, tips toast', 'stop', [['.gtoast .ts-message__text', 'font-size', '--ts-size-chip', { playful: null }], ['.gtoast .gtcont', 'background-color', '--ts-accent', { playful: null }], ['.gtoast .gtcont', 'height', '--ts-button-height-s']]],
     ['Tour end: panel, pill, invitation, star, tick, questions, nearby tiles, actions', 'end', [['.tepanel', 'background-color', '--ts-panel', { playful: null }], ['.tepanel .te-q', 'font-size', '--ts-size-chip'], ['.tepanel .te-q', 'height', '--ts-chip-height']]],
@@ -189,7 +192,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
     return JSON.stringify({n:it.length,bad:bad,keys:keys.length,known:known,same:drawn.every(Boolean),set:SECTION_ICONS.length,inUi:SECTION_ICONS.filter(function(k){return!UI_ICONS[k]})})})()`);
   await R('ui.tab="card";ui.op={};renderEditor();""');
   const picker = await R('var s=D.card.sections[0];ui.sel=ui.sel||{};JSON.stringify(SECTION_ICONS.length)');
-  ok('[sicon] card/sections.js holds no glyph set (no SICON, no inline svg / path / circle); every section icon on the card is a uiIcon() icon from UI_ICONS (the nav bar\'s, and sicon() is uiIcon())', !own && si.n >= 4 && si.bad === 0 && si.known === si.keys && si.same && si.inUi.length === 0 && si.set === 31, { own, si, picker });
+  ok('[sicon] card/sections.js holds no glyph set (no SICON, no inline svg / path / circle); every section icon on the card is a uiIcon() icon from UI_ICONS (the nav bar\'s, and sicon() is uiIcon())', !own && si.n >= 4 && si.bad === 0 && si.known === si.keys && si.same && si.inUi.length === 0 && si.set >= 31 && String(si.set) === picker, { own, si, picker });   // round L-DC5: the set grew to 32 icons; the picker offers the whole set, whatever its size
 
   ok('no page error', errs.length === 0, errs.slice(0, 3));
   console.log('TIME ' + Math.round((Date.now() - T0) / 1000) + ' s');
