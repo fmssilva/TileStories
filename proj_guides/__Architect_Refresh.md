@@ -143,6 +143,7 @@ Atualizado: 08 dez.
 ### 10.4 Páginas de decisão (máximo 2 abertas para ele)
 | Página | Estado |
 |---|---|
+| Formatos LY1 · `K8nqKBfA2jk5x75rQn4WKq` | 👀 aberta (LY-01..15 rec.; ficheiros por commitar: o commit do worker foi recusado pelo classificador → ele decide) |
 | Detail card DC1 · `PKSfXwtCE5Snz3Y1Ppqgiz` | 👀 aberta (maquetas Premium claro; DC-01..14 rec.) |
 | On tap OT7 · `MdCNDG4xjr55UJyG7AL5SM` | 👀 aberta (maquete dos comentários OT6: zoom Z1, rolo ao lado, chevron, balão A) — substitui OT5/OT6 |
 | Cartão no mundo WP2 · `4SQbiNUcA2TqwsEkUG1J17` | 👀 aberta (Lab atual; substitui WP1) |
@@ -166,7 +167,7 @@ Atualizado: 08 dez.
 4. **Fechar world container** (marcadores por cima do painel com pinça, «Through time» vs Guia no tablet deitado, OT-118 na parede real, etiqueta espelhada → wall-markers, On tap a 6× por baixo do símbolo de um vizinho (teste OnTapGuide_OpensTheTablet… vermelho desde U-WC3), pílula «⤢ 2×» fantasma por trás do cartão inteiro).
 5. **Fechar On tap** — decisões OT-126..132 (Dev 08 dez, «tudo recomendado») → U-OT13 ✓ 7edcb63 (lista 94 ✅ / 0 ❌ / 42 N/A): marcador Selecionado, pincel no nome, coração «Saved», traços da Sub-row iguais, arco fora do piloto, 12 testes em falta, ⤢ sobre o sobrolho.
 6. **Detail card** (conteúdo do cartão: faixa «Listen», fundo Playful, blocos, «Start the guide» no herói WP-134, perguntas sugeridas por lugar WP-135) — fecha a utilização base. DC1 maquetas Premium claro ✓ 342d32d, página `PKSfXwtCE5Snz3Y1Ppqgiz` → OK dele → doc final → Lab ~50 % → Unity 100 %.
-6b. **Formatos: tablet ao alto/deitado + telemóvel deitado** (Dev 08 dez, antes do 7): estudo Fase 0 LY1 (a correr), Premium claro, entrada → On tap → cartão, só os layouts que mudam; prepara a sessão no tablet; Unity só depois da sessão.
+6b. **Formatos: tablet ao alto/deitado + telemóvel deitado** (Dev 08 dez, antes do 7): estudo Fase 0 LY1 ✓ (página aberta), Premium claro, entrada → On tap → cartão, só os layouts que mudam; prepara a sessão no tablet; Unity só depois da sessão.
 7. **Revisão entrada → On tap → cartão** (prints 4 estilos) + **docs finais por domínio** (resumo + prints + 4 dimensões) → fechar com `domain-review` à ordem dele. Lab ~50 % em tudo isto → avisá-lo para escolher o domínio seguinte.
 8. **Depois (rec., a confirmar com ele):** Pesquisa (`domains/search-games/`, base de percursos e jogos) → Marcadores/LOD + animações da parede (Vida da parede) → Percursos e jogos → Guia IA (com o sistema consolidado) → Tempo → Avisos RA (AR-C1/C2) → Inquéritos.
 - **Antes da sessão no tablet:** FULL + DeviceBuild na véspera (régua 6 cm, toque real, gestos).
