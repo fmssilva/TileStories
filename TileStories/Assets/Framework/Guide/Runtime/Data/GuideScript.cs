@@ -18,6 +18,18 @@ namespace TileStories.Data
         // The tour's end's own questions (3.3.7 > The tour's end's own questions): each answer is a study event (tour answer); their
         // view is the tour end's skin
         public List<TourQuestion> questions = new List<TourQuestion>();
+
+        // The place's suggested questions (3.3.7; DC-47): the guide's panel offers them after the block's and its section's
+        public List<GuideAsk> asks = new List<GuideAsk>();
+    }
+
+    // One suggested question the guide's panel offers (DC-46, DC-47): its words (Language x Audience cells). A block's own
+    // (places/<id>.json card.blocks[i].asks), a place's (tour.asks) or the app's generic ones (guide.json ask.generic_asks)
+    [Serializable]
+    public class GuideAsk
+    {
+        [Scoped(ScopeKind.Words)]
+        public List<ScopeCell> text = new List<ScopeCell>();
     }
 
     // One question at the tour's end: its id, its words and its options

@@ -26,6 +26,9 @@
        grid: the prototype's ~14), and the opener's full-width line */
     --ts-section-overlap: -16px;
     --ts-section-line: 2px;
+    /* The piece after the hero (the guide's panel, DC-40): how far it rises over the hero picture's foot, and the hero's words' room for it */
+    --ts-hero-piece-over: -96px;
+    --ts-hero-piece-room: 96px;
 
     /* Sheet layout: the smallest tap target (WCAG 2.5.5 asks 44), the grabber bar, and the camera strip the full stop
        leaves above the sheet when the wall's Full Height is Leave A Camera Strip (To The Top leaves none, SheetStopRule.FullTopGap).

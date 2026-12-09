@@ -24,11 +24,15 @@ namespace TileStories.Editor
         {
             if (items == null || spec == null || registry == null) return;
             var choices = registry.Choices(spec.Scope);
+            int removeAt = -1;
             for (int i = 0; i < items.Count; i++)
             {
                 var item = items[i] ?? (items[i] = new ItemRef());
-                EditorGUILayout.BeginHorizontal();
+                // - the section's indent paid once by the row (DrawEditorRow): a control drawn at an indent level slid its hit box off
+                //   its glyph, so a real click on the On box missed it (DC-123)
+                DrawEditorRow(out _, out _);
                 item.on = EditorGUILayout.Toggle(item.on, GUILayout.Width(ItemListOnWidth));
+                ReportTableCellRect(spec.Name + " on", i);
                 var options = ReferencePopupOptions.Build(choices.Select(c => c.Key).ToList(), choices.Select(c => c.Name).ToList(), item.action, false);
                 int picked = EditorGUILayout.Popup(options.SelectedIndex, options.Labels);
                 if (picked != options.SelectedIndex) ItemListEdits.Pick(item, registry.Find(options.KeyAt(picked)));
@@ -39,18 +43,19 @@ namespace TileStories.Editor
                     if (GUILayout.Button(new GUIContent("^", "Move earlier"), GUILayout.Width(ItemListMoveWidth))) ItemListEdits.Move(items, i, -1);
                 using (new EditorGUI.DisabledScope(i == items.Count - 1))
                     if (GUILayout.Button(new GUIContent("v", "Move later"), GUILayout.Width(ItemListMoveWidth))) ItemListEdits.Move(items, i, 1);
-                bool remove = DeleteButton.DrawLayout("Remove this " + spec.ItemWord);
-                EditorGUILayout.EndHorizontal();
-                if (remove)
-                {
-                    ItemListEdits.Remove(items, i);
-                    GUIUtility.ExitGUI();
-                }
+                ReportTableCellRect(spec.Name + " later", i);
+                if (DeleteButton.DrawLayout("Remove this " + spec.ItemWord)) removeAt = i;
+                ReportTableCellRect(spec.Name + " remove", i);
+                EditorRowEnd();
                 if (inner != null)
                     using (new EditorGUI.IndentLevelScope())
                         inner(item);
             }
-            DrawAddButtonRow("+ Add " + spec.ItemWord, () => ItemListEdits.Add(items, registry, spec), out _, out _);
+            // - after the list is drawn, inside the window's edit (an ExitGUI here left the remove out of the undo history: DC-123)
+            if (removeAt >= 0) ItemListEdits.Remove(items, removeAt);
+            DrawAddButtonRow("+ Add " + spec.ItemWord, () => ItemListEdits.Add(items, registry, spec), out _, out var addRect);
+            // - a test's real click: "<list name> on|later|remove#<item>", "<list name> add#0" (TableCellRectProbe)
+            ReportTableCellRect(spec.Name + " add", 0, addRect);
             foreach (var problem in ItemListRule.Problems(items, registry, spec))
                 EditorGUILayout.HelpBox(problem.Line, MessageType.Warning);
         }

@@ -13,7 +13,8 @@ using TileStories.Wall;
 namespace TileStories.Tests
 {
     // The Guide in the card (U-DC7; DC-97, DC-20, DC-44, DC-79) on the REAL scene with real taps:
-    //   - Half: no bar, no Locate pin; the Avatar button M floats at the sheet's bottom left; a tap runs the Guide action ("menu") for the place
+    //   - Half: no bar, no Locate pin; once the guide's panel's head is out of view (U-DC8, DC-44), the Avatar button M floats at the sheet's
+    //     bottom left; a tap runs the Guide action ("menu") for the place
     //   - Full: the bar's first item is the Guide, drawn with the Avatar S inside the lit item; a tap on it runs "menu"; no floating button,
     //     no Locate pin; the section items follow it
     // The app's action registry is the test's spy (PoiCardHost.Actions), so a tap is counted, never a real guide panel.
@@ -69,6 +70,14 @@ namespace TileStories.Tests
         {
             yield return Open(SheetStopRule.Stop.Half);
             var guide = Sheet.Guide;
+            // - DC-44 (U-DC8): while the guide's panel after the hero shows its head, no floating Guide; scrolled past it, the Guide floats
+            if (Sheet.HeroPiece != null)
+            {
+                Assert.IsTrue(Sheet.HeroPieceHeadInView, "precondition: the guide's panel's head peeks at Half");
+                Assert.IsFalse(guide.IsShown, "no floating Guide while the panel's head shows");
+                Sheet.Stack.Scroll.scrollOffset = new Vector2(0f, Sheet.HeroPiece.layout.yMax + 200f);
+                for (int i = 0; i < 6; i++) yield return null;
+            }
             Assert.IsFalse(Sheet.Locate.IsShown, "no Locate pin (DC-79)");
             Assert.IsTrue(Bar == null || Bar.Root.resolvedStyle.display == DisplayStyle.None || Bar.Root.worldBound.height <= 0f
                 || !Sheet.Root.worldBound.Overlaps(Bar.Root.worldBound), "no bar at Half");
@@ -103,6 +112,13 @@ namespace TileStories.Tests
             Assert.IsFalse(Sheet.Locate.IsShown, "no Locate pin (DC-79)");
             yield return CardGalleryChecks.Render("Card_udc7_full_bar_guide");
 
+            // - DC-43 (U-DC8): with the guide's panel in view the item only focuses its field (GuidePanelPlacesTests); out of view it runs
+            if (Sheet.HeroPiece != null)
+            {
+                Sheet.Stack.Scroll.scrollOffset = new Vector2(0f, Sheet.HeroPiece.layout.yMax + 200f);
+                for (int i = 0; i < 6; i++) yield return null;
+                Assert.IsFalse(Sheet.HeroPieceHeadInView, "precondition: the panel scrolled away");
+            }
             yield return Tap(Bar.Drawing.Items[0].Button);
             Assert.AreEqual(1, _runs.Count, "a real tap on the Guide item ran the Guide action");
             Assert.AreEqual(Painting, _runs[0].Place);

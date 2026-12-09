@@ -80,6 +80,28 @@
         "variant": "image_parallax"
       },
       {
+        "asks": [
+          {
+            "text": [
+              {
+                "key": "en|expert",
+                "value": "When was the palace built?"
+              },
+              {
+                "key": "en|fun",
+                "value": "When was the palace built?"
+              },
+              {
+                "key": "pt|expert",
+                "value": "Quando foi construído o palácio?"
+              },
+              {
+                "key": "pt|fun",
+                "value": "Quando foi construído o palácio?"
+              }
+            ]
+          }
+        ],
         "fields": [
           {
             "key": "show_category",
@@ -3339,6 +3361,48 @@
         "variant": "rings"
       },
       {
+        "asks": [
+          {
+            "text": [
+              {
+                "key": "en|expert",
+                "value": "Who painted this view?"
+              },
+              {
+                "key": "en|fun",
+                "value": "Who painted this view?"
+              },
+              {
+                "key": "pt|expert",
+                "value": "Quem pintou esta vista?"
+              },
+              {
+                "key": "pt|fun",
+                "value": "Quem pintou esta vista?"
+              }
+            ]
+          },
+          {
+            "text": [
+              {
+                "key": "en|expert",
+                "value": "What is the tower on the left?"
+              },
+              {
+                "key": "en|fun",
+                "value": "What is the tower on the left?"
+              },
+              {
+                "key": "pt|expert",
+                "value": "Que torre é aquela à esquerda?"
+              },
+              {
+                "key": "pt|fun",
+                "value": "Que torre é aquela à esquerda?"
+              }
+            ]
+          }
+        ],
         "fields": [
           {
             "key": "heading",
@@ -5892,6 +5956,68 @@
     }
   ],
   "tour": {
+    "asks": [
+      {
+        "text": [
+          {
+            "key": "en|expert",
+            "value": "What happened in 1755?"
+          },
+          {
+            "key": "en|fun",
+            "value": "What happened in 1755?"
+          },
+          {
+            "key": "pt|expert",
+            "value": "O que aconteceu em 1755?"
+          },
+          {
+            "key": "pt|fun",
+            "value": "O que aconteceu em 1755?"
+          }
+        ]
+      },
+      {
+        "text": [
+          {
+            "key": "en|expert",
+            "value": "Who lived here?"
+          },
+          {
+            "key": "en|fun",
+            "value": "Who lived here?"
+          },
+          {
+            "key": "pt|expert",
+            "value": "Quem viveu aqui?"
+          },
+          {
+            "key": "pt|fun",
+            "value": "Quem viveu aqui?"
+          }
+        ]
+      },
+      {
+        "text": [
+          {
+            "key": "en|expert",
+            "value": "What was inside?"
+          },
+          {
+            "key": "en|fun",
+            "value": "What was inside?"
+          },
+          {
+            "key": "pt|expert",
+            "value": "O que havia lá dentro?"
+          },
+          {
+            "key": "pt|fun",
+            "value": "O que havia lá dentro?"
+          }
+        ]
+      }
+    ],
     "source": "written",
     "steps": [
       {

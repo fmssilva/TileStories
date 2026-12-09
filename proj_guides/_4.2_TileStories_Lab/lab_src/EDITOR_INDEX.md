@@ -107,7 +107,7 @@ No tag means every depth and every audience.
 
 ## 4 · The tree
 
-Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 104 nodes, 831 rows (727 decided, 38 Unity-only, 66 later; 17 item lists). Nodes shown: 31 built, 22 built (part), 42 planned, 6 later, 3 LAB.
+Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 104 nodes, 839 rows (735 decided, 38 Unity-only, 66 later; 18 item lists). Nodes shown: 32 built, 22 built (part), 41 planned, 6 later, 3 LAB.
 Status: **decided** = settled in the Lab (data shape, rows, flow, look, Unity path): build it as written; **Unity-only** = Unity holds it already or builds it its own way (no Lab design: drawn locked or absent in the Lab); **later** = Unity backlog: not designed in the Lab; its block says when. A row's **Part** is the id of the hand-written part that draws it (§5.8).
 Shown: **built** = every part is drawn in Unity (a drawer, or a live row of the index); built (part): some are; **planned** = decided, waits for its milestone; **later** = designed in the Lab round before its milestone; **LAB** = only the Lab draws it; **generated** = a node's and a tab's `shown` is written by render_index.py from the C# sources (the [EditorPart] and [EditorRow] ids, the rows with a `field`), never typed; --check fails on a stale value; EditorShownRule is its twin in C#. The Editor dims every part without a registered drawer and shows its milestone as a chip; EditorPartRegistry fails a part whose block is in BuiltBlocks without a drawer.
 Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2's step 0, the design system; M2a · M2b · M2c = M2's three rounds); LAB = never built; none = no Unity part. A node or tab over several milestones lists them ("M1 · M12"); its parts and rows carry their own.
@@ -118,10 +118,10 @@ Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2
 - **1 · App**: 1.1 Profiles (M2a2, built) · 1.2 Styles (M2.0, built (part)) [1.2.1 Tokens (M2.0, built) · 1.2.3 Elements (M2.0, built) · 1.2.4 Components (M2.0, built) · 1.2.7 Panels (M2.1, built) · 1.2.9 Effect defaults (M2.1, built) · 1.2.8 Page templates (M2.1, planned) · 1.2.10 Materials (M2.1, built) · 1.2.5 Effects (M2.0, built) · 1.2.11 In the world (M3, built) · 1.2.6 Lab tools (none, LAB)] · 1.3 Screens (M2.0, built (part)) [1.3.1 Actions (M2.0, built) · 1.3.2 Start and first run (M2a, built (part)) · 1.3.3 Settings and You (M2.0 · M2, built (part)) · 1.3.4 Main AR screen (M2, built) · 1.3.6 Explore and Today's city (M2 · M9, planned) · 1.3.7 Find (M10, built (part))] · 1.4 Sound and haptics (M2, built (part)) · 1.5 Policy (M2, built (part)) · 1.6 On every wall (M14, later) · 1.7 Feedback (M2 · M13, built) · 1.8 Together (M8, planned) · 1.9 After the visit (M11, planned) [1.9.1 What next? (M11, planned) · 1.9.2 Capture and share (M11, planned) · 1.9.3 Album (M11, planned)]
 - **2 · Marker Config**: 2.1 Categories (M3, built) · 2.2 Hierarchy Levels (M3, built (part)) · 2.3 Labels and tags (M3, built (part)) · 2.4 Markers (M3, built (part)) · 2.5 In the world (M3, built) · 2.7 On tap (M3, built)
 - **3 · Places**: 3.1 The wall (M3, built (part)) [3.1.1 Identity and theme (M3, planned) · 3.1.2 Tracking (M3, built) · 3.1.3 Standing (M3, planned) · 3.1.4 The wall's time (M4, built) · 3.1.5 On the wall (M3, planned) · 3.1.6 Questions (M7, built (part)) · 3.1.7 Georeference (M9, planned)] · 3.2 A zone (M3, built (part)) · 3.3 A POI (M3, built (part)) [3.3.1 Identity (M3, built (part)) · 3.3.2 Position and shape (M3, planned) · 3.3.3 Marker look (M3, planned) · 3.3.4 Media (M3, planned) · 3.3.5 On the wall (M3, planned) · 3.3.6 Card (M3 · M6 · M12, planned) · 3.3.7 Guide script (M5, planned)]
-- **4 · Detail Card**: 4.1 Card (M1 · M12, built (part)) · 4.2 Sections (M1 · M12, built) · 4.3 Blocks (M1 · M12, built (part)) · 4.4 Motion and card effects (M12, planned) · 4.5 Templates (M1 · M12, built (part)) · 4.6 Card Controls (M1 · M2.0 · M12, built) · 4.7 See it as (M12, planned) · 4.9 On the wall (M2, built (part)) · 4.8 Test (none, LAB)
+- **4 · Detail Card**: 4.1 Card (M1 · M12, built (part)) · 4.2 Sections (M1 · M12, built) · 4.3 Blocks (M1 · M12, built) · 4.4 Motion and card effects (M12, planned) · 4.5 Templates (M1 · M12, built (part)) · 4.6 Card Controls (M1 · M2.0 · M12, built) · 4.7 See it as (M12, planned) · 4.9 On the wall (M2, built (part)) · 4.8 Test (none, LAB)
 - **5 · Library**: 5.1 All media (M2, planned) · 5.2 Media looks (M2, planned) · 5.3 Framework stock (M2, built) · 5.4 Wall Kits (M14, later) · 5.5 Packs (M2, built (part)) · 5.6 Labels, credits and partners (M14, later) · 5.7 Authoring (M14, planned)
 - **6 · Experiences**: 6.0 Shared rules (M6 · M7 · M10, planned) · 6.1 Routes (M10, planned) · 6.2 Games (M7, planned) · 6.3 Moments (M6, planned) · 6.4 Stories (M6, planned)
-- **7 · Guide**: 7.0 Media (M14, later) · 7.1 The mascot (M5, built (part)) [7.1.1 Who and look (M5, planned) · 7.1.2 Voice and guide (M5, built) · 7.1.3 Speech on screen and captions (M5, planned) · 7.1.4 Manner and moments (M5, planned) · 7.1.5 Gestures (M5, planned) · 7.1.6 Asking the visitor (M5, planned)] · 7.2 The tour (M5, built (part)) · 7.3 Games on the tour (M7, planned) · 7.4 The mascot speaks up (M5, planned) · 7.5 Ask the mascot (M5 · M15, planned) · 7.6 Test (none, LAB)
+- **7 · Guide**: 7.0 Media (M14, later) · 7.1 The mascot (M5, built (part)) [7.1.1 Who and look (M5, planned) · 7.1.2 Voice and guide (M5, built) · 7.1.3 Speech on screen and captions (M5, planned) · 7.1.4 Manner and moments (M5, planned) · 7.1.5 Gestures (M5, planned) · 7.1.6 Asking the visitor (M5, planned)] · 7.2 The tour (M5, built (part)) · 7.3 Games on the tour (M7, planned) · 7.4 The mascot speaks up (M5, planned) · 7.5 Ask the mascot (M5 · M15, built (part)) · 7.6 Test (none, LAB)
 - **8 · Languages & Terms**: 8.1 Languages (M2a3, planned) · 8.2 Terms (M2, built) · 8.3 Texts check (M2, built)
 - **9 · Publish**: 9.1 Setup (M2c, planned) · 9.2 Content (M3, built) · 9.3 Words (M2c, planned) · 9.4 Media and rights (M2 · M14, planned) · 9.5 Size and budget (M2 · M3, planned) · 9.6 Data checks (M2c, planned) · 9.7 Before a build (M2c, planned)
 
@@ -1628,6 +1628,7 @@ The card's default-look picks (the sheet and top band) are design cells (Style �
 | Next card peek | decided | `D.card.cardCfg` | `s1` | At Peek a chip names the next place in the wall's order; a tap opens its card at Half. |
 | Mini player → app.design-system.ui-components | decided |  | `s1` | Reference: the Mini player is one shared component (1.2.4 › Mini player): its look, resume and keeping the audio; its place on the main screen is 1.3.4's. |
 | Mini player › Controls while the guide talks | decided | `D.guide.miniCtl` | `s1` | Row 1 of the Mini while the guide talks, minimised or on the wall: the capsule and -10 s (the default) · the capsule, -10 s and Stop · Tap on the line (no buttons). Row 2 is the live caption. The guide strip at the foot of the card (half and full screen) takes the same choice; its Up to the guide options is always there. *field guide:tour.mini_ctl; options The capsule and -10 s · The capsule, -10 s and Stop · Tap on the line; default "pause".* |
+| Mini player › The guide's button with no tour | decided | `D.guide.ask.mini_cta` | `s1` | While the card stands minimised (the Mini only, or the tablet and the Mini) and no tour plays: the guide's lit Avatar button in the Mini (the default), its tap opening the guide's panel over the Mini with the place's questions; Hidden leaves the Mini to the place. While the guide talks its capsule stands there instead. *field guide:ask.mini_cta; options The lit button · Hidden; default true.* |
 | Look | decided | `D.card.cardCfg` | `s1` | The sheet and top band picks. |
 | Mode a visitor starts on → app.design-system.looks | decided |  | `s1` | Reference: light or dark until the visitor picks is 1.2.1 Looks' (its one row). |
 | **Sound** | decided |  | `s1snd` | The cue each card event plays (one pick each from 1.4's cues, with its own Try). |
@@ -1660,7 +1661,7 @@ The card's default-look picks (the sheet and top band) are design cells (Style �
 
 A kind's option may be a design cell (Style · Mode) or a content cell (Audience: Knowledge Check's Try again for Fun).
 
-- **Scope:** App · **Owner:** The card · **Status:** decided · **Block:** M1 · M12 · **Shown:** built (part) 1 of 2
+- **Scope:** App · **Owner:** The card · **Status:** decided · **Block:** M1 · M12 · **Shown:** built
 - **Data:** `D.card.blockDefs`, `D.blocks.styles`, `D.blocks.patterns`, `kinds`, `field_defaults`
 - **Parts, in order:** `s3` Blocks (M1) · `n:guideon` The guide on a card (Lab: `s7hero`, `s7block`; M5; The guide)
 - **Unity:** Block Library (DetailCard.cs); BlockKindDefinition
@@ -1678,7 +1679,11 @@ A kind's option may be a design cell (Style · Mode) or a content cell (Audience
 | Related › Points from | decided | `D.card.blockDefs` | `s3` | Linked (the place's Linked places) · Nearest. |
 | Learn more | decided | `D.card.blockDefs` | `s3` | The kind `learn_more` (family Visit): Look (Rows · Chips) and its Label; it reads the place's Learn more; a card holding it keeps its foot's links out. |
 | Was this useful? | decided | `D.card.blockDefs` | `s3` | The kind `feedback`: thumbs or stars under a block. *Note: Renamed from "Feedback" (P7); the key is unchanged.* |
-| The guide on a card | decided | `D.guide.heroButton` | `n:guideon` | The Header's Start the guide and the Guide block. |
+| **The guide on a card** | decided |  | `n:guideon` | The guide's panel on a place's card, right after the hero: its head (the guide's button, Tap and I'll show you the place, the visit's minutes) starts the visit; the questions and the ask field below it. It replaces the hero's Start the guide and the Guide block. |
+| › The guide's panel | decided | `D.guide.ask.card_panel` | `n:guideon` | Where the panel stands on the card: Over the hero's foot (the default: its head rises over the picture's foot and shows at half screen) · After the hero · Hidden (the floating Guide button and the bar's Guide item still open it). *field guide:ask.card_panel; options Over the hero's foot · After the hero · Hidden; default "over_hero".* |
+| › Its look | decided | `D.guide.ask.look` | `n:guideon` | Lit (the default: the App tab's Panel in its CTA state, the gold light round it) · Ink (the dark ink panel, no light). It is the panel's look in every place: on the card, floating, over the Mini. *field guide:ask.look; options Lit · Ink; default "lit".* |
+| › Questions shown | decided | `D.guide.ask.questions_shown` | `n:guideon` | How many suggested questions the panel shows (0-3, 3 by default): the block in view's own first, then its section's, the place's, the generic ones last; a place with none of its own still gets the two generic ones. *field guide:ask.questions_shown; range 0-3; default 3.* |
+| › Or ask field | decided | `D.guide.ask.field` | `n:guideon` | Shown (the default): the ask bar under the questions, its words and its mic (tap or hold to speak); Hidden: the questions alone. *field guide:ask.field; options Shown · Hidden; default true.* |
 | Place in AR's default distance and height | later · M12 |  | `s3` | A model's real size is its component's; a showing's scale its Media here. *Note: Designed in L12.* |
 
 #### 4.4 · Motion and card effects [D]
@@ -1735,6 +1740,8 @@ Each card-only part as one foldout: options, declared properties, Aa, demo.
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
 | Navigation bar · Section pager · Open Row · Expand Row | decided | `D.card.ctl` | `s5` | Expand Row shows 4.1's Open one at a time. The bar's look is the Navigation bar component's (1.2.4); the pager and the rows stay here. |
+| Navigation bar · Bar Actions (item list) | decided | `D.card.ctl` | `s5` | The bar's items before its groups: an item list of the app's actions (the Guide by default, drawn as its avatar). Navigation Bar > Bar Actions. *Item list: ?, scope ?.* |
+| The Guide button on a Half card | decided | `D.guide.ask.half_button` | `s5` | Floating (the default): the guide's Avatar button at the card's bottom left at half screen (and at full screen on a card with no bar), shown once the head of the card's guide panel is out of view; a tap opens the guide's panel growing from it, the card staying where it was. Hidden: no floating button. *field guide:ask.half_button; options Floating · Hidden; default "floating".* |
 | Back · Breadcrumb · Top bar · Page chrome | decided | `D.card.ctl` | `s5` | Page chrome's Section dot; Hide on page chips by default. *until card.card-controls.top-bar-buttons.* |
 | Locate button · the foot's action | decided | `D.card.ctl` | `s5` | Locate's Style is a closed option. *until card.card-controls.sticky-action.* |
 | Glossary popup · Term page · Contents sheet | decided | `D.card.ctl` | `s5` | Their words and look (a term's content is 8.2's). |
@@ -2350,7 +2357,7 @@ How often the mascot speaks unprompted: Talkativeness and Azu's offers sit toget
 
 For the pilot, Ask runs with real AI on the developer's own device: the key is pasted once in a development-build-only field and kept in the device's secure storage; never in the build or in git.
 
-- **Scope:** App · **Owner:** The guide · **Status:** decided · **Block:** M5 · M15 · **Shown:** planned
+- **Scope:** App · **Owner:** The guide · **Status:** decided · **Block:** M5 · M15 · **Shown:** built (part) 1 of 4
 - **Data:** `D.agent`
 - **Parts, in order:** `s7ask` What the visitor sees (Lab: `gt3`, `s7ask`) · `s7cam` Ask about the view · `gt:know` Knowledge · `s7agent` The engine (DEV)
 - **Unity:** GuideConfig (Ask); Runtime/AI (Ask, agent tools)
@@ -2361,6 +2368,7 @@ For the pilot, Ask runs with real AI on the developer's own device: the key is p
 | What the visitor sees | decided | `D.agent` | `s7ask` | Answers from, link cards, the trace under each answer, the answers' voice; the panel's and the answers' words (Aa). |
 | Ask about the view | decided | `D.wall.camCfg` | `s7cam` | Shows What's in view's state (Edit › to 7.4); the Make me a route chip. *Note: Split in L5: one key per row.* |
 | Knowledge | decided | `D.agent` | `gt:know` | App context, What is sent, Photo of the view, What it reads, General knowledge. |
+| Knowledge › App context | decided | `D.agent.ctx` | `gt:know` | On (the default): each question carries where the visitor is in the app, nothing of it kept: the screen, the card's stop, the place, the section and the block in view (its kind and heading), the picture looked at, the tour and its step, the audience, the lens and the language. The guide's panel shows the same as its first line (You're reading About · Quick facts) and picks its suggested questions from it. *field guide:ask.context; options On · Off; default true.* |
 | Its tools | decided | `D.agent` | `gt:know` | Targets and Actions in the app: list_add (Add to my list), set_time (Auto: moves the wall's time), show_today (Auto: draws a place's spot today and says how far). |
 | The engine **DEV** | decided | `D.agent` | `s7agent` | Guide mode, the model, its limits (longest answer, cost, model steps, timeout, questions a session), inputs (text and voice). |
 | Services and keys · the test console **LAB** | decided | `LAB` | `s7agent` | This computer's keys (paste, test) and the scenes by hand. |

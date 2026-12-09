@@ -55,6 +55,8 @@ namespace TileStories.Editor
         {
             CardSettingsForDrawing();
             _showCardContainer = DrawFramedFoldout(ref _showCardContainer, DrawCardContainerSection, "Card Container", CardContainerSectionColor);
+            // - the Mini player's rows bound in the index (the guide's: its controls while it talks, its button with no tour; DC-45)
+            _showCardMini = DrawFramedFoldout(ref _showCardMini, () => DrawBoundRows("s1"), "Mini Player", CardContainerSectionColor);
         }
 
         // 4.2 Sections
@@ -80,6 +82,8 @@ namespace TileStories.Editor
             CardSettingsForDrawing();
             _showCardNavigation = DrawFramedFoldout(ref _showCardNavigation, DrawCardNavigationSection, "Navigation", CardNavigationSectionColor);
             _showCardLocate = DrawFramedFoldout(ref _showCardLocate, DrawCardLocateSection, "Locate Button", CardLocateSectionColor);
+            // - the floating Guide button (DC-44, DC-50): its rows bound in the index
+            _showCardGuideButton = DrawFramedFoldout(ref _showCardGuideButton, () => DrawBoundRows("s5"), "The Guide Button", CardNavigationSectionColor);
             _showCardComponents = DrawFramedFoldout(ref _showCardComponents, DrawCardComponentsSection, "Card Components", CardComponentsSectionColor);
         }
 
@@ -105,6 +109,15 @@ namespace TileStories.Editor
         {
             CardSettingsForDrawing();
             _showCardTexts = DrawFramedFoldout(ref _showCardTexts, DrawCardTextsSection, "Texts check", CardTextsSectionColor);
+        }
+
+        // A hand-drawn part's rows that the index binds by `field` (EditorRowDispatch draws each: its control, (i), Undo, save)
+        private void DrawBoundRows(string partId)
+        {
+            var index = EditorIndex.Shared;
+            foreach (var node in index.AllNodes())
+                foreach (var row in EditorIndex.AllRows(node.RowsOf(partId)))
+                    if (!string.IsNullOrEmpty(row.Field)) EditorRowDispatch.DrawOne(new EditorPartContext(partId, HostOfParts), index, node, row);
         }
 
         // card_settings: whether the card opens, where, how it closes, which languages and where its media lives

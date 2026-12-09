@@ -75,6 +75,8 @@ namespace TileStories.Card
         public LocateFabView Locate { get; }
         // The floating Guide button at the sheet's bottom left where the card shows no bar (DC-44, CardFlowRule.GuideFloats)
         public CardGuideButton Guide { get; }
+        // The host's say whether the floating Guide may show at all (4.6 > The Guide button on a Half card: Floating | Hidden; DC-50)
+        public Func<bool> GuideButtonOn { get; set; }
         // What opens in the full view (a block among its siblings, a lightbox) and what reopens over a same-point rebind
         public CardFullViewOpener FullViewOpener { get; }
 
@@ -240,6 +242,9 @@ namespace TileStories.Card
             // - the pin's halo and its chip's room follow the hero under them: a scroll, the content, the sheet or the button laid out again
             //   (a hero still settling at the last chrome decision would leave either judged on where it was)
             Stack.Scroll.verticalScroller.valueChanged += _ => FollowTheHero();
+            // - the floating Guide comes when the head of the card's guide panel leaves the view (DC-44): asked again on every scroll
+            Stack.Scroll.verticalScroller.valueChanged += _ => PlaceLocate();
+            Slots.Bar.Intercept = key => key == CardNavBarSettings.GuideAction && FocusHeroPiece();
             Stack.Scroll.contentContainer.RegisterCallback<GeometryChangedEvent>(_ => FollowTheHero());
             Locate.Root.RegisterCallback<GeometryChangedEvent>(_ => FollowTheHero());
             Root.RegisterCallback<GeometryChangedEvent>(_ => FollowTheHero());
@@ -323,6 +328,60 @@ namespace TileStories.Card
             bar.SetOverHero(!float.IsNaN(band.yMin) && NavBarRule.OverHero(NavBarRule.AtBottom(bar.Settings), band.yMin, band.yMax, heroBottom, _barHeroMargin));
         }
 
+        // The piece right after the hero (the guide's panel on the card, DC-19, DC-40): given by the client (the app's main screen), so the
+        // card never names the guide. `head` is the part whose being in view keeps the floating Guide away (DC-44); `focus` is what the
+        // bar's Guide item does while the head is in view (DC-43); over the hero's foot, the piece rises over the picture's foot and the
+        // hero's words make that room (PoiCard.uss .poi-card--piece-over-hero)
+        public VisualElement HeroPiece { get; private set; }
+        public const string HeroPieceClass = "poi-card__hero-piece", PieceOverHeroClass = "poi-card--piece-over-hero";
+        private VisualElement _heroPieceHead;
+        private Func<bool> _heroPieceFocus;
+
+        public void SetHeroPiece(VisualElement piece, VisualElement head = null, Func<bool> focus = null, bool overHeroFoot = false)
+        {
+            _heroPieceHead = head ?? piece;
+            _heroPieceFocus = focus;
+            Root.EnableInClassList(PieceOverHeroClass, piece != null && overHeroFoot);
+            if (HeroPiece != piece)
+            {
+                bool had = HeroPiece != null;
+                HeroPiece?.RemoveFromClassList(HeroPieceClass);
+                HeroPiece?.RemoveFromHierarchy();
+                HeroPiece = piece;
+                piece?.AddToClassList(HeroPieceClass);
+                // - a piece after the hero makes the hero what Half shows (HeroRule.Height), none gives it Full back
+                if (had != (piece != null)) RecomputeStops();
+            }
+            PlaceHeroPiece();
+            PlaceLocate();
+        }
+
+        // Keep the piece right after the hero (a time chip or a rebind inserts in front of it); the client calls it each frame it shows
+        public void PlaceHeroPiece()
+        {
+            if (HeroPiece == null) return;
+            var content = Stack.Scroll.contentContainer;
+            var header = Stack.HeaderView;
+            int at = header != null && header.HasHero && header.HeroPart.parent == content ? content.IndexOf(header.HeroPart) + 1 : 0;
+            if (HeroPiece.parent != content || content.IndexOf(HeroPiece) != at) content.Insert(Mathf.Min(at, content.childCount - (HeroPiece.parent == content ? 1 : 0)), HeroPiece);
+        }
+
+        // Whether the piece's head is in the stack's view now (wholly hidden behind the top bars or below the sheet's foot = out)
+        public bool HeroPieceHeadInView
+        {
+            get
+            {
+                if (HeroPiece == null || _heroPieceHead == null || !IsOpen || HeroPiece.panel == null || HeroPiece.resolvedStyle.display == DisplayStyle.None) return false;
+                Rect head = _heroPieceHead.worldBound, view = Stack.Scroll.contentViewport.worldBound;
+                if (float.IsNaN(head.height) || head.height <= 0f) return false;
+                float top = Flow.Shown && !float.IsNaN(Flow.Root.worldBound.yMax) ? Mathf.Max(view.yMin, Flow.Root.worldBound.yMax) : view.yMin;
+                return head.center.y > top && head.center.y < Mathf.Min(view.yMax, Root.worldBound.yMax);
+            }
+        }
+
+        // DC-43: the bar's Guide item with the piece's head in view focuses it (false: the item runs its action)
+        public bool FocusHeroPiece() => HeroPieceHeadInView && _heroPieceFocus != null && _heroPieceFocus();
+
         // Lay `piece` over the card's foot (null takes it away)
         public void SetFootPiece(VisualElement piece)
         {
@@ -379,7 +438,7 @@ namespace TileStories.Card
             FollowTheHero();
             // - the floating Guide button: in the card's flow, where no bar stands (Half; Full on a card with no bar)
             bool barShown = Slots.BottomKey == NavBarView.ElementKey || Slots.TopKey == NavBarView.ElementKey;
-            Guide.Apply(!foot && Flow.Shown && CardFlowRule.GuideFloats(Stop, barShown), area);
+            Guide.Apply(!foot && Flow.Shown && (GuideButtonOn?.Invoke() ?? true) && CardFlowRule.GuideFloats(Stop, barShown, HeroPieceHeadInView), area);
         }
 
         // The Locate Button over the hero as it stands now: its halo on the picture, its chip only clear of the words' ink
@@ -586,9 +645,10 @@ namespace TileStories.Card
             float landing = Slots.TopView != null && !float.IsNaN(Slots.Top.layout.yMax) ? Slots.Top.layout.yMax - stackTop : peek;
             if (!float.IsNaN(ChromeBand.layout.yMax)) landing = Mathf.Max(landing, ChromeBand.layout.yMax - stackTop);
             Stack.SetInsets(peek, landing);
-            float hero = HeroRule.Height(Stops, _heroMin);
+            float hero = HeroRule.Height(Stops, _heroMin, HeroPiece != null);
             // - the words at the foot of what the visitor SEES at this stop (v6), above a Navigation Bar floating at the bottom from the start
-            float barClear = NavBarRule.ClearsHeroFoot(_context?.Settings?.navigation) ? _barClear : 0f;
+            //   (a piece after the hero stands at its foot instead: it clears nothing more, its own room is --ts-hero-piece-room)
+            float barClear = HeroPiece == null && NavBarRule.ClearsHeroFoot(_context?.Settings?.navigation) ? _barClear : 0f;
             Stack.HeaderView?.SetHeroLayout(hero, HeroRule.WordsBottom(hero, HeroRule.VisibleAt(Stops, Stop), barClear), Stack.TopInset);
             if (IsOpen && !Drag.IsDragging) ApplyHeight(Stops.HeightOf(Stop));
             // - the chrome's room is the stop's height: new stops can give it room, or take it

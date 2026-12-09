@@ -37,6 +37,11 @@ namespace TileStories.Card
         public static float Height(SheetStopRule.Stops stops, float minHeight) =>
             Mathf.Max(Mathf.Max(0f, minHeight), float.IsNaN(stops.Full) ? 0f : stops.Full);
 
+        // ... with a piece right after the hero (the guide's panel, DC-19, DC-40; dc3 i01 / r01 / r02): the hero is what Half shows, so the
+        // piece's head peeks at Half's foot and follows the hero's words at Full, never under `minHeight`
+        public static float Height(SheetStopRule.Stops stops, float minHeight, bool pieceAfter) =>
+            !pieceAfter ? Height(stops, minHeight) : Mathf.Max(Mathf.Max(0f, minHeight), float.IsNaN(stops.Half) ? 0f : stops.Half);
+
         // Where the hero's words and actions end, from the hero's top: at its foot (Media.uss's --ts-hero-words-inset is the gap under them)
         public static float WordsBottom(float heroHeight) => Mathf.Max(0f, float.IsNaN(heroHeight) ? 0f : heroHeight);
 

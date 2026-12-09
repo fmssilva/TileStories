@@ -599,19 +599,25 @@ namespace TileStories.DevTools
             return bar;
         }
 
-        // The guide's lit panel over the picture: its head, two suggested questions, the ask bar; the recorder over it when given
+        // The guide's real panel (GuidePanelView, U-DC8) over the picture: its head, the context line, two suggested questions, the ask bar
+        // with the given words; a posed recorder over it when given
         public static VisualElement GuidePanel(Texture2D backdrop, TsField bar, TsVoiceRecorder recorder = null, string width = "")
         {
             var shot = Picture(backdrop, width == "narrow" ? "cg-shot cg-shot--rec cg-shot--rec-auto" : "cg-shot cg-shot--rec");
-            var panel = new TsPanel("solid") { Cta = true, name = "guide-panel" };
+            var panel = new TileStories.Guide.GuidePanelView(TileStories.Guide.GuidePanelPlace.Card);
             panel.AddToClassList("cg-rec-panel");
-            panel.Add(Row(Avatar("m", AvatarState.Cta), new TsText("Tap and I'll show you the Ribeira Palace", "heading")));
-            panel.Add(new TsText("You're reading", "eyebrow"));
-            panel.Add(new TsText("About \u00b7 Quick facts", "caption"));
-            var chips = Row(new TsChip("What happened in 1755?", "suggestion"), new TsChip("Who lived here?", "suggestion"));
-            panel.Add(chips);
-            panel.Add(bar);
-            if (recorder != null) panel.hierarchy.Add(recorder);
+            panel.Show(new TileStories.Guide.GuidePanelState
+            {
+                PlaceName = "the Ribeira Palace", Minutes = 3,
+                Context = new TileStories.Guide.AskContext { Screen = TileStories.Guide.AskContextRule.ScreenCard, SectionName = "About", BlockTitle = "Quick facts" },
+                Asks = new System.Collections.Generic.List<string> { "What happened in 1755?", "Who lived here?" },
+            });
+            panel.AskBar.Value = bar?.Value ?? "";
+            if (recorder != null)
+            {
+                panel.Recorder.style.display = DisplayStyle.None;
+                panel.hierarchy.Add(recorder);
+            }
             shot.Add(width == "narrow" ? El("cg-line cg-line--fill cg-rec-half", panel, El("")) : panel);
             return shot;
         }

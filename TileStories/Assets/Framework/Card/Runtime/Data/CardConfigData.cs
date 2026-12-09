@@ -420,6 +420,8 @@ namespace TileStories.Data
         public List<BlockFieldValue> fields = new();
         // Who sees it (ShownRule: importance against the visitor's Depth, the audiences, Never); fresh = everyone, never written
         public ShownTags tags = new();
+        // Questions about it (3.3.6; DC-47): the guide's panel offers them first while this block is in view
+        public List<GuideAsk> asks = new();
     }
 
     // One field value of a block. Only the member matching the field's BlockFieldType is read.

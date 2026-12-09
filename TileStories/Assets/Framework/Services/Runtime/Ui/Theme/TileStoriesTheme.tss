@@ -35,3 +35,4 @@
 @import url("/Assets/Framework/Guide/Runtime/Mascot/Screen/Mascot.uss");
 @import url("/Assets/Framework/Guide/Runtime/Mascot/Screen/Mascots.uss");
 @import url("/Assets/Framework/Guide/Runtime/Tour/Screen/GuideStrip.uss");
+@import url("/Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss");

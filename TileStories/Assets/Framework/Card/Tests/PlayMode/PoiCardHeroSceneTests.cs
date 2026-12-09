@@ -164,9 +164,12 @@ namespace TileStories.Tests
             Header.Animate();
             Rect view = Scroll.contentViewport.worldBound, hero = Header.HeroPart.worldBound;
             Assert.IsTrue(Header.HasPicture, "precondition: " + poi + "'s header is a picture look");
-            Assert.AreEqual(HeroRule.Height(Sheet.Stops, CardTestInput.TokenPx("--ts-hero-min-height")), hero.height, OnePixel,
+            bool piece = Sheet.HeroPiece != null;
+            Assert.AreEqual(HeroRule.Height(Sheet.Stops, CardTestInput.TokenPx("--ts-hero-min-height"), piece), hero.height, OnePixel,
                 "the hero's height is the rule's");
-            Assert.AreEqual(Sheet.Stops.Full, hero.height, OnePixel, "...the whole sheet at Full");
+            // - with the guide's panel after it (U-DC8, DC-19), the hero is what Half shows; else the whole sheet at Full
+            Assert.AreEqual(piece ? Mathf.Max(Sheet.Stops.Half, CardTestInput.TokenPx("--ts-hero-min-height")) : Sheet.Stops.Full, hero.height, OnePixel,
+                piece ? "...what Half shows, the guide's panel after it" : "...the whole sheet at Full");
             Assert.AreEqual(Sheet.Root.worldBound.yMin, hero.yMin, OnePixel, "its top at the sheet's top: the bars float over its picture");
             Assert.AreEqual(view.yMin, hero.yMin, OnePixel, "...and the view starts there too");
             Assert.LessOrEqual(Header.Foot.worldBound.yMax, view.yMax + OnePixel, "its words and actions end inside the view: " + Header.Foot.worldBound + " in " + view);

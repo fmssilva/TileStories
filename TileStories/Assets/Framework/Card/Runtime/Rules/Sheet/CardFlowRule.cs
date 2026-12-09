@@ -55,9 +55,10 @@ namespace TileStories.Card
         // The section bar on the sheet: at Full only, never at Half (WP-114, as the Lab)
         public static bool SectionBarShown(Place place) => place == Place.Full;
 
-        // The floating Guide button (DC-44, DC-13): at Half always, at Full only where the card shows no bar -- the bar's Guide item is it there
-        public static bool GuideFloats(SheetStopRule.Stop stop, bool barShown) =>
-            stop == SheetStopRule.Stop.Half || stop == SheetStopRule.Stop.Full && !barShown;
+        // The floating Guide button (DC-44, DC-13): at Half, and at Full only where the card shows no bar (the bar's Guide item is it
+        // there) -- and only while the head of the card's guide panel is out of view (the head is the guide then)
+        public static bool GuideFloats(SheetStopRule.Stop stop, bool barShown, bool panelHeadInView = false) =>
+            !panelHeadInView && (stop == SheetStopRule.Stop.Half || stop == SheetStopRule.Stop.Full && !barShown);
 
         // The toggle's chosen segment: 0 Screen at Full, none (-1) at Half (NB-02: never a default pick)
         public const int ScreenSegment = 0, WallSegment = 1, NoSegment = -1;

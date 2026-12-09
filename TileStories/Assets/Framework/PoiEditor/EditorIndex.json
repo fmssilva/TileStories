@@ -10692,6 +10692,30 @@
        "default": "pause"
       },
       {
+       "id": "card.card.mini-player.the-guides-button-with-no-tour",
+       "name": "Mini player › The guide's button with no tour",
+       "kind": "row",
+       "status": "decided",
+       "part": "s1",
+       "help": "While the card stands minimised (the Mini only, or the tablet and the Mini) and no tour plays: the guide's lit Avatar button in the Mini (the default), its tap opening the guide's panel over the Mini with the place's questions; Hidden leaves the Mini to the place. While the guide talks its capsule stands there instead.",
+       "data": "D.guide.ask.mini_cta",
+       "block": "M5",
+       "mark": "new (round U-DC8)",
+       "field": "guide:ask.mini_cta",
+       "options": [
+        {
+         "key": true,
+         "name": "The lit button"
+        },
+        {
+         "key": false,
+         "name": "Hidden"
+        }
+       ],
+       "cell": "none",
+       "default": true
+      },
+      {
        "id": "card.card.look",
        "name": "Look",
        "kind": "row",
@@ -10886,7 +10910,7 @@
      "sub": "the element looks, the block layouts, each block kind and the guide's entries on a card",
      "help": "A kind's option may be a design cell (Style · Mode) or a content cell (Audience: Knowledge Check's Try again for Fun).",
      "block": "M1 · M12",
-     "shown": "built (part)",
+     "shown": "built",
      "data": [
       "D.card.blockDefs",
       "D.blocks.styles",
@@ -11028,13 +11052,110 @@
       {
        "id": "card.blocks.the-guide-on-a-card",
        "name": "The guide on a card",
-       "kind": "row",
+       "kind": "group",
        "status": "decided",
        "owner": "guide",
-       "data": "D.guide.heroButton",
        "part": "n:guideon",
-       "help": "The Header's Start the guide and the Guide block.",
-       "block": "M5"
+       "help": "The guide's panel on a place's card, right after the hero: its head (the guide's button, Tap and I'll show you the place, the visit's minutes) starts the visit; the questions and the ask field below it. It replaces the hero's Start the guide and the Guide block.",
+       "block": "M5",
+       "mark": "new (round U-DC8)",
+       "rows": [
+        {
+         "id": "card.blocks.the-guide-on-a-card.the-guides-panel",
+         "name": "The guide's panel",
+         "kind": "row",
+         "status": "decided",
+         "part": "n:guideon",
+         "help": "Where the panel stands on the card: Over the hero's foot (the default: its head rises over the picture's foot and shows at half screen) · After the hero · Hidden (the floating Guide button and the bar's Guide item still open it).",
+         "data": "D.guide.ask.card_panel",
+         "block": "M5",
+         "mark": "new (round U-DC8)",
+         "field": "guide:ask.card_panel",
+         "options": [
+          {
+           "key": "over_hero",
+           "name": "Over the hero's foot"
+          },
+          {
+           "key": "after_hero",
+           "name": "After the hero"
+          },
+          {
+           "key": "hidden",
+           "name": "Hidden"
+          }
+         ],
+         "cell": "none",
+         "default": "over_hero"
+        },
+        {
+         "id": "card.blocks.the-guide-on-a-card.its-look",
+         "name": "Its look",
+         "kind": "row",
+         "status": "decided",
+         "part": "n:guideon",
+         "help": "Lit (the default: the App tab's Panel in its CTA state, the gold light round it) · Ink (the dark ink panel, no light). It is the panel's look in every place: on the card, floating, over the Mini.",
+         "data": "D.guide.ask.look",
+         "block": "M5",
+         "mark": "new (round U-DC8)",
+         "field": "guide:ask.look",
+         "options": [
+          {
+           "key": "lit",
+           "name": "Lit"
+          },
+          {
+           "key": "ink",
+           "name": "Ink"
+          }
+         ],
+         "cell": "none",
+         "default": "lit"
+        },
+        {
+         "id": "card.blocks.the-guide-on-a-card.questions-shown",
+         "name": "Questions shown",
+         "kind": "row",
+         "status": "decided",
+         "part": "n:guideon",
+         "help": "How many suggested questions the panel shows (0-3, 3 by default): the block in view's own first, then its section's, the place's, the generic ones last; a place with none of its own still gets the two generic ones.",
+         "data": "D.guide.ask.questions_shown",
+         "block": "M5",
+         "mark": "new (round U-DC8)",
+         "field": "guide:ask.questions_shown",
+         "range": {
+          "min": 0,
+          "max": 3,
+          "step": 1
+         },
+         "cell": "none",
+         "default": 3
+        },
+        {
+         "id": "card.blocks.the-guide-on-a-card.or-ask-field",
+         "name": "Or ask field",
+         "kind": "row",
+         "status": "decided",
+         "part": "n:guideon",
+         "help": "Shown (the default): the ask bar under the questions, its words and its mic (tap or hold to speak); Hidden: the questions alone.",
+         "data": "D.guide.ask.field",
+         "block": "M5",
+         "mark": "new (round U-DC8)",
+         "field": "guide:ask.field",
+         "options": [
+          {
+           "key": true,
+           "name": "Shown"
+          },
+          {
+           "key": false,
+           "name": "Hidden"
+          }
+         ],
+         "cell": "none",
+         "default": true
+        }
+       ]
       },
       {
        "id": "card.blocks.place-in-ar-s-default-distance-and-height",
@@ -11257,12 +11378,37 @@
       {
        "id": "card.card-controls.navigation-bar-actions",
        "name": "Navigation bar · Bar Actions",
-       "kind": "row",
+       "kind": "itemList",
        "status": "decided",
        "data": "D.card.ctl",
        "part": "s5",
        "help": "The bar's items before its groups: an item list of the app's actions (the Guide by default, drawn as its avatar). Navigation Bar > Bar Actions.",
-       "block": "M2"
+       "block": "M2",
+       "cell": "none"
+      },
+      {
+       "id": "card.card-controls.the-guide-button-on-a-half-card",
+       "name": "The Guide button on a Half card",
+       "kind": "row",
+       "status": "decided",
+       "part": "s5",
+       "help": "Floating (the default): the guide's Avatar button at the card's bottom left at half screen (and at full screen on a card with no bar), shown once the head of the card's guide panel is out of view; a tap opens the guide's panel growing from it, the card staying where it was. Hidden: no floating button.",
+       "data": "D.guide.ask.half_button",
+       "block": "M5",
+       "mark": "new (round U-DC8)",
+       "field": "guide:ask.half_button",
+       "options": [
+        {
+         "key": "floating",
+         "name": "Floating"
+        },
+        {
+         "key": "hidden",
+         "name": "Hidden"
+        }
+       ],
+       "cell": "none",
+       "default": "floating"
       },
       {
        "id": "card.card-controls.back-breadcrumb-top-bar-page-chrome",
@@ -15144,7 +15290,7 @@
      "sub": "the visitor's questions: what the visitor sees, what the mascot reads, the engine",
      "help": "For the pilot, Ask runs with real AI on the developer's own device: the key is pasted once in a development-build-only field and kept in the device's secure storage; never in the build or in git.",
      "block": "M5 · M15",
-     "shown": "planned",
+     "shown": "built (part)",
      "data": [
       "D.agent"
      ],
@@ -15220,6 +15366,30 @@
        "part": "gt:know",
        "help": "App context, What is sent, Photo of the view, What it reads, General knowledge.",
        "block": "M5"
+      },
+      {
+       "id": "guide.ask-the-mascot.knowledge-app-context",
+       "name": "Knowledge › App context",
+       "kind": "row",
+       "status": "decided",
+       "part": "gt:know",
+       "help": "On (the default): each question carries where the visitor is in the app, nothing of it kept: the screen, the card's stop, the place, the section and the block in view (its kind and heading), the picture looked at, the tour and its step, the audience, the lens and the language. The guide's panel shows the same as its first line (You're reading About · Quick facts) and picks its suggested questions from it.",
+       "data": "D.agent.ctx",
+       "block": "M5",
+       "mark": "new (round U-DC8)",
+       "field": "guide:ask.context",
+       "options": [
+        {
+         "key": true,
+         "name": "On"
+        },
+        {
+         "key": false,
+         "name": "Off"
+        }
+       ],
+       "cell": "none",
+       "default": true
       },
       {
        "id": "guide.ask-the-mascot.its-tools",
@@ -17837,16 +18007,16 @@
  "counts": {
   "tabs": 10,
   "nodes": 104,
-  "rows": 831,
+  "rows": 839,
   "rowsAddedFromLog": 96,
-  "decided": 727,
+  "decided": 735,
   "unityOnly": 38,
   "later": 66,
-  "itemLists": 17,
+  "itemLists": 18,
   "shown": {
-   "built": 31,
+   "built": 32,
    "built (part)": 22,
-   "planned": 42,
+   "planned": 41,
    "later": 6,
    "LAB": 3
   },

@@ -1,0 +1,313 @@
+// The guide's panel in its three places (U-DC8) on the real LivingRoom scene, through real taps: after the card's hero, floating from the
+// button over the card, over the Mini. The prints test is the round's visual walk (TestEvidence/Guide/udc8_<what>_<format>_<look>.png).
+using System.Collections;
+using System.IO;
+using System.Linq;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.TestTools;
+using UnityEngine.UIElements;
+using TileStories.AppShell;
+using TileStories.Card;
+using TileStories.Data;
+using TileStories.DevTools;
+using TileStories.Guide;
+using TileStories.Services;
+using TileStories.Wall;
+
+namespace TileStories.Tests
+{
+    // - on the card (DC-19, DC-40, DC-44): the panel right after the hero, its head (Avatar L + "Tap and I'll show you <place>" + minutes),
+    //   the place's questions; no floating Guide while that head shows; scrolled past it, the Guide floats
+    // - floating (DC-20, DC-43): the floating Guide or the bar's Guide item open the panel over the card's foot, the card staying put; the
+    //   bar's item with the card's panel in view only puts the visitor in the field
+    // - over the Mini (DC-20, DC-45): with no tour the Mini shows the Avatar button; a tap opens the panel over the Mini for its place
+    [Category("AppShell")]
+    public class GuidePanelPlacesTests : SearchSceneFixture
+    {
+        private const string Painting = "painting", Poor = "lamp_military";
+        private static MainScreenHost Main => MainScreenHost.Current;
+        private static AppRouter Router => AppScreens.Router;
+        private GuidePanelHost Panels => Main.GuidePanels;
+        private PoiCardSheetView Sheet => Card.Sheet;
+        private GuideTourHost _tour;
+
+        [UnityTearDown]
+        public IEnumerator BackOnTheWall()
+        {
+            _tour?.Runner?.Stop();
+            if (Session?.Config?.guide != null) Session.Config.guide.ask = new AskSettings();
+            if (Router != null)
+            {
+                foreach (var o in Router.State.Overlays.ToList()) Router.Close(o);
+                if (Router.View != RouterRule.Main) Router.Go(RouterRule.Main, RouterRule.Closed, true);
+            }
+            SelectionEventBus.Clear();
+            Look("premium", "light");
+            yield return Frames(3);
+            yield return CardTestInput.EffectsDone();
+        }
+
+        private static IEnumerator Frames(int n = 3)
+        {
+            for (int i = 0; i < n; i++) yield return null;
+        }
+
+        private static IEnumerator Tap(VisualElement e)
+        {
+            Assert.IsNotNull(e, "a live element");
+            Assert.Greater(e.worldBound.height, 0f, e.name + ": on the screen");
+            yield return CardTestInput.Tap(e.panel, e.worldBound.center);
+            yield return Frames();
+        }
+
+        private IEnumerator Open(string place, SheetStopRule.Stop stop)
+        {
+            for (int i = 0; i < 120 && Session.Config == null; i++) yield return null;
+            _tour = GuideTourHost.Of(Session);
+            _tour.UseOutput(new ManualAudioOutput());
+            _tour.Voice.Secrets = () => new MemorySecretStore();
+            if (!Sheet.IsOpen || Card.ShownPoiId != place) SelectionEventBus.Select(place);
+            yield return CardTestInput.UntilSettled(Sheet);
+            Sheet.SetStop(stop);
+            yield return CardTestInput.UntilSettled(Sheet, 0.6f);
+            yield return CardTestInput.UntilStill(Sheet);
+            yield return CardTestInput.EffectsDone();
+            yield return Frames(4);
+            Assert.IsTrue(Sheet.IsOpen && Sheet.Stop == stop && Card.ShownPoiId == place, "precondition: " + place + "'s card at " + stop);
+        }
+
+        private IEnumerator ScrollPastThePanel()
+        {
+            Sheet.Stack.Scroll.scrollOffset = new Vector2(0f, Panels.OnCard.worldBound.yMax - Sheet.Stack.Scroll.contentViewport.worldBound.yMin + 400f);
+            yield return Frames(6);
+        }
+
+        private static bool Focused(TsField field)
+        {
+            var f = field.panel?.focusController?.focusedElement as VisualElement;
+            return f != null && (f == field.Input || field.Input.Contains(f) || field.Contains(f));
+        }
+
+        [UnityTest]
+        public IEnumerator OnTheCard_ThePanelFollowsTheHero_NoFloatingGuideWhileItsHeadShows_ScrolledPastTheGuideFloats()
+        {
+            yield return Open(Painting, SheetStopRule.Stop.Half);
+            var panel = Panels.OnCard;
+            Assert.AreSame(panel, Sheet.HeroPiece, "the card's hero piece is the guide's panel");
+            var content = Sheet.Stack.Scroll.contentContainer;
+            Assert.AreEqual(content.IndexOf(Sheet.Stack.HeaderView.HeroPart) + 1, content.IndexOf(panel), "right after the hero");
+            Assert.IsTrue(Sheet.Root.ClassListContains(PoiCardSheetView.PieceOverHeroClass), "over the hero's foot by default");
+            Assert.Less(panel.worldBound.yMin, Sheet.Stack.HeaderView.HeroPart.worldBound.yMax, "it rises over the hero's foot");
+            Assert.AreEqual(AvatarBadgeRule.L, panel.Avatar.Size, "the Avatar L in its head");
+            StringAssert.Contains(PlaceText.Name(Session.Config.pois.First(p => p.id == Painting)), panel.Line.text, "the head names the place");
+            Assert.IsNull(panel.Close, "no Down on the card");
+            Assert.That(panel.AskChips.Count, Is.InRange(1, 3), "the place's questions");
+            Assert.AreEqual(DisplayStyle.Flex, panel.AskBar.resolvedStyle.display, "the ask field");
+            Assert.IsTrue(Sheet.HeroPieceHeadInView, "its head in view: head " + panel.Head.worldBound + ", view " + Sheet.Stack.Scroll.contentViewport.worldBound
+                + ", hero " + Sheet.Stack.HeaderView.HeroPart.worldBound + ", sheet " + Sheet.Root.worldBound);
+            Assert.IsFalse(Sheet.Guide.IsShown, "DC-44: no floating Guide while the panel's head shows");
+
+            yield return ScrollPastThePanel();
+            Assert.IsFalse(Sheet.HeroPieceHeadInView, "scrolled past the head");
+            Assert.IsTrue(Sheet.Guide.IsShown, "the Guide floats once the head has gone");
+
+            Session.Config.guide.ask.card_panel = AskOptions.Hidden;
+            yield return Frames(3);
+            Assert.IsNull(Sheet.HeroPiece, "4.3 The guide's panel: Hidden takes it away");
+            Assert.IsFalse(Sheet.Root.ClassListContains(PoiCardSheetView.PieceOverHeroClass));
+        }
+
+        [UnityTest]
+        public IEnumerator Floating_TheFloatingGuideOpensThePanelOverTheCard_TheCardStaysPut_DownClosesIt()
+        {
+            yield return Open(Painting, SheetStopRule.Stop.Half);
+            yield return ScrollPastThePanel();
+            Assert.IsTrue(Sheet.Guide.IsShown, "precondition: the floating Guide");
+            var stop = Sheet.Stop;
+            var offset = Sheet.Stack.Scroll.scrollOffset;
+            var sheetTop = Sheet.Root.worldBound.yMin;
+
+            yield return Tap(Sheet.Guide.Button);
+            yield return Frames(6);
+            Assert.IsTrue(Router.IsOpen(GuideActions.Panel), "a tap opened the guide's panel");
+            var floating = Panels.Floating;
+            Assert.IsNotNull(floating, "it floats over the card");
+            Assert.AreSame(Sheet.Layer, floating.parent, "in the card's layer");
+            Assert.AreEqual(stop, Sheet.Stop, "the card stays at its stop");
+            Assert.AreEqual(offset.y, Sheet.Stack.Scroll.scrollOffset.y, 1f, "...and where it was read");
+            Assert.AreEqual(sheetTop, Sheet.Root.worldBound.yMin, 1f);
+            Assert.IsFalse(Main.PanelShown, "the main chrome's panel stays away while the card is up");
+            yield return CardTestInput.EffectsDone();
+            var screen = Sheet.Layer.panel.visualTree.worldBound;
+            Assert.LessOrEqual(floating.worldBound.yMax, screen.yMax + 0.5f, "wholly on the screen");
+            Assert.Greater(floating.worldBound.center.y, screen.height * 0.5f, "low, over the card's foot");
+            Assert.IsNotNull(floating.Close, "Down in its head");
+
+            yield return Tap(floating.Close);
+            yield return CardTestInput.EffectsDone();
+            Assert.IsFalse(Router.IsOpen(GuideActions.Panel), "Down closes it");
+            Assert.IsNull(Panels.Floating);
+        }
+
+        [UnityTest]
+        public IEnumerator AtFull_TheBarsGuideItem_FocusesTheFieldWhileThePanelShows_ElseOpensItFloating()
+        {
+            yield return Open(Painting, SheetStopRule.Stop.Full);
+            var bar = Sheet.Slots.Bar;
+            Assert.IsNotNull(bar, "precondition: the bar at Full");
+            Assert.AreEqual(CardNavBarSettings.GuideAction, bar.Actions[0].Action, "precondition: the bar's Guide item");
+            Sheet.Stack.Scroll.scrollOffset = Vector2.zero;
+            yield return Frames(4);
+            Assert.IsTrue(Sheet.HeroPieceHeadInView, "precondition: the card's panel in view");
+
+            yield return Tap(bar.Drawing.Items[0].Button);
+            Assert.IsTrue(Focused(Panels.OnCard.AskBar), "DC-43: the item only puts the visitor in the field");
+            Assert.IsFalse(Router.IsOpen(GuideActions.Panel), "no second panel");
+
+            yield return ScrollPastThePanel();
+            yield return Tap(bar.Drawing.Items[0].Button);
+            yield return Frames(6);
+            Assert.IsTrue(Router.IsOpen(GuideActions.Panel), "out of view: the item opens the panel");
+            Assert.IsNotNull(Panels.Floating, "floating over the card");
+            Assert.AreEqual(SheetStopRule.Stop.Full, Sheet.Stop, "the card stays at Full");
+        }
+
+        [UnityTest]
+        public IEnumerator TheMini_NoTour_ShowsTheAvatarButton_ATapOpensThePanelOverTheMini()
+        {
+            yield return Open(Painting, SheetStopRule.Stop.Half);
+            Sheet.SetStop(SheetStopRule.Stop.Peek);
+            yield return Frames(5);
+            yield return CardTestInput.EffectsDone();
+            Assert.IsTrue(Card.PeekIsTheMini && Card.Mini.Shown, "precondition: the Mini");
+            var guide = Card.Mini.Mini.Q<TsAvatarButton>(CardMiniFace.GuideButtonName);
+            Assert.IsNotNull(guide, "the Mini's Guide");
+            Assert.AreEqual(DisplayStyle.Flex, guide.resolvedStyle.display, "DC-20: shown with no tour");
+            Assert.AreEqual(AvatarState.Cta, guide.State, "the call to action");
+            Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(guide.worldBound.width, guide.worldBound.height), "finger-sized: " + guide.worldBound);
+
+            yield return Tap(guide);
+            yield return Frames(6);
+            Assert.IsTrue(Router.IsOpen(GuideActions.Panel), "a tap opens the guide's panel");
+            Assert.IsTrue(Main.PanelShown, "over the Mini: the main chrome's panel");
+            Assert.IsNull(Panels.Floating, "not the card's floating one");
+            Assert.AreEqual(GuidePanelPlace.Mini, Main.Panel.Place);
+            StringAssert.Contains(PlaceText.Name(Session.Config.pois.First(p => p.id == Painting)), Main.Panel.Line.text, "for the Mini's place");
+            Assert.LessOrEqual(Main.Panel.worldBound.yMax, Card.Mini.Mini.worldBound.yMin + 1f, "above the Mini");
+
+            Session.Config.guide.ask.mini_cta = false;
+            Router.Close(GuideActions.Panel);
+            yield return Frames(4);
+            Assert.AreEqual(DisplayStyle.None, guide.resolvedStyle.display, "1.x The guide's button with no tour: Hidden");
+        }
+
+        // ---- the visual walk (prints only; behaviour is the tests above) ----
+
+        private static string Look(string style, string mode)
+        {
+            var service = AppProfileHost.Service;
+            if (service != null)
+            {
+                service.Set(ProfileService.Theme, style, ProfileService.SettingsSource);
+                service.Set(ProfileService.Mode, mode, ProfileService.SettingsSource);
+            }
+            ThemeController.SetTheme(style);
+            ThemeController.SetMode(mode);
+            return style + "_" + mode;
+        }
+
+        private static IEnumerator Print(string name)
+        {
+            yield return new WaitForSecondsRealtime(0.4f);
+            yield return new WaitForEndOfFrame();
+            var tex = ScreenCapture.CaptureScreenshotAsTexture();
+            try { File.WriteAllBytes(TestEvidence.PathFor("Guide", "udc8_" + name + ".png"), tex.EncodeToPNG()); }
+            finally { Object.Destroy(tex); }
+        }
+
+        private IEnumerator Close()
+        {
+            foreach (var o in Router.State.Overlays.ToList()) Router.Close(o);
+            yield return CardTestInput.EffectsDone();
+            yield return Frames(3);
+        }
+
+        [UnityTest]
+        public IEnumerator Prints_ThreePlaces_APoorPlace_PhoneAndTablet(
+            [Values("premium", "playful")] string style, [Values("light", "dark")] string mode)
+        {
+            string look = Look(style, mode);
+            foreach (var f in new (int w, int h, string name)[] { (390, 844, "phone"), (820, 1180, "tablet") })
+            {
+                using (new CardTestInput.FixedGameViewSize(f.w, f.h))
+                {
+                    yield return Frames(4);
+                    string tag = "_" + f.name + "_" + look;
+                    yield return Open(Painting, SheetStopRule.Stop.Half);
+                    Sheet.Stack.Scroll.scrollOffset = Vector2.zero;
+                    yield return Frames(4);
+                    yield return Print("card_half" + tag);
+
+                    yield return ScrollPastThePanel();
+                    yield return Print("card_scrolled" + tag);
+                    yield return Tap(Sheet.Guide.Button);
+                    yield return CardTestInput.EffectsDone();
+                    yield return Print("floating" + tag);
+                    yield return Close();
+
+                    Sheet.SetStop(SheetStopRule.Stop.Peek);
+                    yield return Frames(5);
+                    var guide = Card.Mini.Mini.Q<TsAvatarButton>(CardMiniFace.GuideButtonName);
+                    yield return Print("mini" + tag);
+                    if (guide != null && guide.worldBound.height > 0f)
+                    {
+                        yield return Tap(guide);
+                        yield return CardTestInput.EffectsDone();
+                        yield return Print("mini_open" + tag);
+                        yield return Close();
+                    }
+
+                    yield return Open(Poor, SheetStopRule.Stop.Half);
+                    Sheet.Stack.Scroll.scrollOffset = Vector2.zero;
+                    yield return Frames(4);
+                    yield return Print("poor_half" + tag);
+                    SelectionEventBus.Clear();
+                    yield return Frames(4);
+                }
+            }
+        }
+
+        // The options and the tour, phone, Premium light: after the hero, ink, no field, a tour running
+        [UnityTest]
+        public IEnumerator Prints_TheOptions_AndATourRunning()
+        {
+            Look("premium", "light");
+            yield return Open(Painting, SheetStopRule.Stop.Half);
+            var ask = Session.Config.guide.ask;
+            ask.card_panel = AskOptions.AfterHero;
+            yield return Frames(4);
+            yield return Print("opt_after_hero");
+            ask.card_panel = AskOptions.OverHero;
+            ask.look = AskOptions.Ink;
+            ask.field = false;
+            yield return Frames(4);
+            yield return Print("opt_ink_nofield");
+            ask.look = AskOptions.Lit;
+            ask.field = true;
+            ask.questions_shown = 1;
+            yield return Frames(4);
+            yield return Print("opt_one_question");
+            ask.questions_shown = 3;
+
+            _tour.StartTour(Session.Config.pois.First(p => p.id == Painting));
+            yield return Frames(10);
+            yield return Print("tour_card");
+            Sheet.SetStop(SheetStopRule.Stop.Peek);
+            yield return Frames(6);
+            Router.Open(GuideActions.Panel);
+            yield return CardTestInput.EffectsDone();
+            yield return Print("tour_mini_open");
+        }
+    }
+}

@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using TileStories.Services;
+using TileStories.Data;
 
 namespace TileStories.Card
 {
@@ -10,11 +11,12 @@ namespace TileStories.Card
     // after it closed (MiniPlayerRule). It draws what the audio owner and the host say, and holds no audio state.
     public sealed class CardMiniFace : IMiniFace
     {
-        public const string AudioButtonName = "mini-audio-play";
+        public const string AudioButtonName = "mini-audio-play", GuideButtonName = "mini-guide";
 
         private readonly ICardAudio _audio;
         private TsMini _mini;
         private TsIconButton _play;
+        private TsAvatarButton _guide;
         private CardStrings _strings;
         private IMediaSource _media;
         private string _photoPath = "";
@@ -43,6 +45,10 @@ namespace TileStories.Card
 
         // Set by the host: the card stands minimised (null: it never does here)
         public Func<bool> Minimised { get; set; }
+
+        // Set by the host: the guide's lit Avatar button stands in the minimised card's Mini while no tour plays (DC-45; 4.1 Mini player >
+        // The guide's button with no tour). Its tap runs the card's Guide action (the guide's panel over the Mini); null: never
+        public Func<bool> GuideButtonOn { get; set; }
 
         public string PlaceId { get; private set; } = "";
         public string PlaceName { get; private set; } = "";
@@ -74,6 +80,11 @@ namespace TileStories.Card
             _mini = mini;
             _play = new TsIconButton("play", "glass", "s", OnPlay) { name = AudioButtonName };
             mini.Controls.Add(_play);
+            _guide = new TsAvatarButton(AvatarBadgeRule.S, OnGuide) { name = GuideButtonName, State = AvatarState.Cta };
+            _guide.style.flexShrink = 0f;
+            _guide.tooltip = AppWords.Get("main_bar_guide");
+            PoiCardHost.DressGuideFace?.Invoke(_guide.Face);
+            mini.Controls.Add(_guide);
             mini.OpenTapped += OnOpen;
             mini.CloseTapped += OnClose;
             if (_photo == null && _photoPath != "") _photo = _media?.Load<Texture2D>(_photoPath);
@@ -85,6 +96,8 @@ namespace TileStories.Card
             mini.CloseTapped -= OnClose;
             _play?.RemoveFromHierarchy();
             _play = null;
+            _guide?.RemoveFromHierarchy();
+            _guide = null;
             DropPhoto();
             _mini = null;
         }
@@ -105,12 +118,18 @@ namespace TileStories.Card
             mini.Name(placed ? PlaceName : current?.Title ?? "", sub, placed ? _photo : null);
             _play.style.display = active ? UnityEngine.UIElements.DisplayStyle.Flex : UnityEngine.UIElements.DisplayStyle.None;
             _play.Icon = playing ? "pause" : "play";
+            _guide.style.display = placed && GuideButtonOn != null && GuideButtonOn() ? UnityEngine.UIElements.DisplayStyle.Flex : UnityEngine.UIElements.DisplayStyle.None;
             _play.tooltip = _strings?.Get(playing ? CardStrings.Keys.AudioPause : CardStrings.Keys.AudioPlay) ?? "";
             mini.OpenButton.tooltip = _strings?.Get(CardStrings.Keys.MiniPlayerOpen) ?? "";
             mini.CloseButton.tooltip = _strings?.Get(CardStrings.Keys.MiniPlayerStop) ?? "";
             // - the card's flow (WP-110): Up while the card stands minimised (Tablet + Mini, Mini only) -> back at Half, as a tap on the name
             mini.End(placed ? "up" : null, _strings?.Get(CardStrings.Keys.FlowUp) ?? "", placed ? OnOpen : null);
         }
+
+        // The guide's button: the guide's panel over the Mini (the card's Guide action, as the bar's item and the floating button run it)
+        private void OnGuide() => PoiCardHost.RunAction(CardNavBarSettings.GuideAction, PlaceId, "the Mini's Guide button");
+
+        public TsAvatarButton GuideButton => _guide;
 
         private void OnPlay()
         {

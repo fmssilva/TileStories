@@ -3670,6 +3670,55 @@
       "where": "The ask bar's short words, shown when the long ones do not fit (DC-104).",
       "cells": [{"key": "en", "value": "Ask me anything"}, {"key": "pt", "value": "Pergunta-me o que quiseres"}],
       "lab": []
+    },
+    {
+      "key": "ask_cta_line",
+      "owner": "n:guideon",
+      "where": "The guide panel's head line: a tap and the guide shows the place ({place}) (DC-40, DC-67).",
+      "cells": [{"key": "en", "value": "Tap and I'll show you {place}"}, {"key": "pt", "value": "Toca e eu mostro-te {place}"}],
+      "lab": []
+    },
+    {
+      "key": "ask_head_min",
+      "owner": "n:guideon",
+      "where": "The guide panel's head: the visit's minutes before the guide's name (DC-40, DC-49).",
+      "cells": [{"key": "en", "value": "{0} min"}, {"key": "pt", "value": "{0} min"}],
+      "lab": []
+    },
+    {
+      "key": "ask_try",
+      "owner": "n:guideon",
+      "where": "The guide panel's eyebrow over the suggested questions (DC-41).",
+      "cells": [{"key": "en", "value": "Try asking"}, {"key": "pt", "value": "Experimenta perguntar"}],
+      "lab": []
+    },
+    {
+      "key": "ask_ctx_read",
+      "owner": "s7ask",
+      "where": "The guide panel's first body line while a text block is in view (DC-46, DC-67).",
+      "cells": [{"key": "en", "value": "You're reading"}, {"key": "pt", "value": "Estás a ler"}],
+      "lab": []
+    },
+    {
+      "key": "ask_ctx_look",
+      "owner": "s7ask",
+      "where": "The guide panel's first body line while a picture or the media is in view (DC-46, DC-67).",
+      "cells": [{"key": "en", "value": "You're looking at"}, {"key": "pt", "value": "Estás a ver"}],
+      "lab": []
+    },
+    {
+      "key": "ask_generic_1",
+      "owner": "s7ask",
+      "where": "A generic suggested question every place may offer last (DC-46, DC-49); the app's own list replaces both.",
+      "cells": [{"key": "en", "value": "What makes this place so special?"}, {"key": "pt", "value": "O que torna este lugar tão especial?"}],
+      "lab": []
+    },
+    {
+      "key": "ask_generic_2",
+      "owner": "s7ask",
+      "where": "The second generic suggested question (DC-46, DC-49).",
+      "cells": [{"key": "en", "value": "What would I have seen here back then?"}, {"key": "pt", "value": "O que é que eu veria aqui nessa época?"}],
+      "lab": []
     }
   ]
 }

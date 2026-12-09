@@ -44,6 +44,10 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(200f, HeroRule.Height(new SheetStopRule.Stops(57f, 150f, 200f), 200f), 0.001f, "a tiny screen: never under the minimum");
             Assert.AreEqual(200f, HeroRule.Height(new SheetStopRule.Stops(57f, float.NaN, float.NaN), 200f), 0.001f, "not measured yet: the minimum");
             Assert.AreEqual(0f, HeroRule.Height(new SheetStopRule.Stops(0f, 0f, 0f), -5f), 0.001f, "nothing negative");
+            Assert.AreEqual(844f, HeroRule.Height(top, 200f, false), 0.001f, "no piece after it: the whole sheet");
+            Assert.AreEqual(337.6f, HeroRule.Height(top, 200f, true), 0.001f, "the guide's panel after it (DC-19): what Half shows, its head peeking");
+            Assert.AreEqual(400f, HeroRule.Height(top, 400f, true), 0.001f, "...never under the minimum");
+            Assert.AreEqual(200f, HeroRule.Height(new SheetStopRule.Stops(57f, float.NaN, float.NaN), 200f, true), 0.001f, "not measured: the minimum");
 
             Assert.AreEqual(337.6f - 57f, HeroRule.HalfView(top), 0.001f, "Half's view under the bar");
             Assert.AreEqual(844f, HeroRule.WordsBottom(844f), 0.001f, "the words end at the hero's foot");

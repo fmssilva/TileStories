@@ -90,7 +90,12 @@ namespace TileStories.Card
 
         // Run action item `index` (an index of Actions) for the card's place
         public bool TapAction(int index) =>
-            index >= 0 && index < _actions.Count && PoiCardHost.RunAction(_actions[index].Action, _place, "the card's bar");
+            index >= 0 && index < _actions.Count && (Intercept?.Invoke(_actions[index].Action) == true
+                || PoiCardHost.RunAction(_actions[index].Action, _place, "the card's bar"));
+
+        // The sheet's say before an action item runs: true = handled there (DC-43: the Guide with the card's guide panel in view only
+        // focuses its field)
+        public System.Func<string, bool> Intercept { get; set; }
 
         // A tap on the drawing's item `index`: the action items first, then the groups
         private void OnTapped(int index)

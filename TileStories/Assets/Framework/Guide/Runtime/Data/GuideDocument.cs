@@ -133,6 +133,31 @@ namespace TileStories.Data
 
         // Each tool's policy ({key: tool name, value: auto | suggest | confirm | off}); a tool with no cell takes its default
         public List<ScopeCell> policies = new List<ScopeCell>();
+
+        // The generic questions every place may offer last (DC-46, DC-47); empty = the framework's two (words ask_generic_1, ask_generic_2)
+        public List<GuideAsk> generic_asks = new List<GuideAsk>();
+
+        // The guide on a card (4.3 > The guide on a card; DC-40, DC-50): its panel over the hero's foot | after the hero | hidden, lit
+        // (the App tab's Panel CTA) or ink, how many questions it shows (0-3) and whether it offers the ask field with its mic
+        public string card_panel = AskOptions.OverHero;
+        public string look = AskOptions.Lit;
+        public int questions_shown = 3;
+        public bool field = true;
+
+        // The Guide button on a Half card (4.6; DC-44, DC-50): floating at the sheet's bottom left | hidden
+        public string half_button = AskOptions.Floating;
+
+        // Mini player > The guide's button with no tour (4.1; DC-45, DC-50): the lit Avatar button in the Mini while no tour plays
+        public bool mini_cta = true;
+    }
+
+    // The guide on a card's options (AskSettings)
+    public static class AskOptions
+    {
+        public const string OverHero = "over_hero", AfterHero = "after_hero", Hidden = "hidden";
+        public const string Lit = "lit", Ink = "ink";
+        public const string Floating = "floating";
+        public const int MostQuestions = 3;
     }
 
     // 7.3 Asking during a game (guide.games-on-the-tour.asking-during-a-game). Lab D.guide.ga* (src/guide/game-ask.js)

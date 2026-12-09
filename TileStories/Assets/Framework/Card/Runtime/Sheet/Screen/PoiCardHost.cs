@@ -157,6 +157,7 @@ namespace TileStories.Card
             Sheet.CloseRequested += SelectionEventBus.Clear;
             Sheet.Nav.TargetViewed += block => _blocksSeen.Add(block);
             Sheet.Viewer = ViewerOnTheWall;
+            Sheet.GuideButtonOn = () => (wallSession?.Config?.guide?.ask?.half_button ?? AskOptions.Floating) != AskOptions.Hidden;
             // - the full card would cover the search bar half-way (neither readable nor tappable): the bar steps aside
             Sheet.StopChanged += stop => { if (searchUI != null) searchUI.SetTopCoveredByCard(SheetStopRule.CoversScreenTop(stop)); };
             Sheet.Layer.RegisterCallback<GeometryChangedEvent>(_ => SafeAreaHelper.ApplyAsOffsets(Sheet.Layer));
@@ -254,6 +255,7 @@ namespace TileStories.Card
             var face = _owners.MiniFace;
             if (face == null) return;
             face.Minimised = () => MiniHoldsPeek;
+            face.GuideButtonOn = () => wallSession?.Config?.guide?.ask?.mini_cta ?? true;
         }
 
         // The owner swaps (the app's own are made in BuildOnce; a test hands one over a manual device: ManualAudioOutput,
@@ -448,6 +450,32 @@ namespace TileStories.Card
         // A press at `down` released at `up` (screen pixels, times on the Clock): true when a tap on empty camera space closed the card NOW
         // (CardTapOutside). The input poll calls it; so can a test, with real positions and times.
         public bool HandleScreenTap(Vector2 down, Vector2 up, float downTime, float upTime) => _tapOutside.HandleScreenTap(down, up, downTime, upTime);
+
+        // What the visitor has in view on the open card (the guide's panel reads it, DC-21, DC-46): the section the bar marks, its blocks, the
+        // block at the reading line with its kind and heading. Empty with the card closed or the hero alone in view
+        public readonly struct InView
+        {
+            public readonly string Section, SectionName, Block, BlockKind, BlockTitle;
+            public readonly IReadOnlyList<string> SectionBlocks;
+            public InView(string section, string sectionName, IReadOnlyList<string> sectionBlocks, string block, string blockKind, string blockTitle)
+            {
+                Section = section ?? ""; SectionName = sectionName ?? ""; SectionBlocks = sectionBlocks ?? System.Array.Empty<string>();
+                Block = block ?? ""; BlockKind = blockKind ?? ""; BlockTitle = blockTitle ?? "";
+            }
+        }
+
+        public InView WhatIsInView()
+        {
+            if (Sheet == null || !Sheet.IsOpen || ShownPoiId == null) return new InView(null, null, null, null, null, null);
+            var section = Sheet.Nav.CurrentSection;
+            string block = Sheet.Nav.CurrentBlock ?? "";
+            string kind = "";
+            if (block != "" && _shownEntries != null)
+                foreach (var e in _shownEntries)
+                    if (e.Instance != null && e.Instance.key == block) { kind = e.Instance.kind ?? ""; break; }
+            return new InView(section?.Key, section != null ? _shownContext?.Strings?.Get(section.LabelKey) : "", section?.Targets, block, kind,
+                block != "" ? Sheet.Stack.HeadingOfBlock(block) : "");
+        }
 
         // The place `id` on this wall (null when unknown): the card's actions ask it what its card offers
         public POIData Place(string id) => FindPoi(id);

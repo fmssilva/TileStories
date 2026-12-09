@@ -121,7 +121,8 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator ThePanelsRow_StartsTheTour_ClosesThePanel_TheBarStepsAside()
+        // U-DC8 (Q1): the panel's old "Start the tour" row is its head now (GuidePanelView: Avatar + "Tap and I'll show you ...")
+        public IEnumerator ThePanelsHead_StartsTheTour_ClosesThePanel_TheBarStepsAside()
         {
             for (int i = 0; i < 120 && Session.Config == null; i++) yield return null;
             var tour = GuideTourHost.Of(Session);
@@ -130,10 +131,9 @@ namespace TileStories.Tests
             yield return Frames(3);
             Router.Open(GuideActions.Panel);
             yield return Frames();
-            var row = Main.Panel.Q<TsListRow>("main-panel-tour");
-            Assert.IsNotNull(row, "the panel lists the guide's actions");
-            yield return Tap(row);
-            Assert.IsFalse(Router.IsOpen(GuideActions.Panel), "the row closes the panel");
+            Assert.IsNull(Main.Panel.Q<TsListRow>("guide-panel-row-" + GuideActions.Tour), "no tour row: the head starts it");
+            yield return Tap(Main.Panel.Avatar);
+            Assert.IsFalse(Router.IsOpen(GuideActions.Panel), "the head closes the panel");
             Assert.IsTrue(tour.Runner?.Playing == true, "the tour plays");
             Assert.IsFalse(Main.BarShown, "no bar while the tour plays");
         }

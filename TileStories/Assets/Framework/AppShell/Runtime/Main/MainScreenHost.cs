@@ -24,7 +24,9 @@ namespace TileStories.AppShell
         private const int FindEvery = 15;
         private const string Accent = "--ts-accent";
 
-        private VisualElement _layer, _foot, _panel, _panelRows, _trailing;
+        private VisualElement _layer, _foot, _trailing;
+        private GuidePanelView _panel;
+        private GuidePanelHost _guidePanels;
         private SearchUIHost _search;
         private List<ShownItem> _barItems = new List<ShownItem>();
         private string _drawn = "";
@@ -42,7 +44,9 @@ namespace TileStories.AppShell
         public ArPopHost ArPop => _arPop ??= new ArPopHost();
         public VisualElement Layer => _layer;
         public VisualElement Foot => _foot;
-        public VisualElement Panel => _panel;
+        public GuidePanelView Panel => _panel;
+        // The guide's panel in its three places: the card's, the floating one, this one over the Mini or the bar (U-DC8)
+        public GuidePanelHost GuidePanels => _guidePanels;
         public IReadOnlyList<TsIconButton> TopButtons => _trailing != null ? _trailing.Query<TsIconButton>(className: TopButtonClass).ToList() : new List<TsIconButton>();
         public bool BarShown => _foot != null && Bar.parent == _foot && _layer.resolvedStyle.display == DisplayStyle.Flex && Bar.style.display == DisplayStyle.Flex;
         public bool PanelShown => _panel != null && _panel.style.display == DisplayStyle.Flex;
@@ -72,7 +76,7 @@ namespace TileStories.AppShell
                 _drawn = sig;
                 DrawBar(ItemListRule.Resolve(main.buttons, actions, BarSpec, ctx).Shown);
                 DrawTop(ItemListRule.Resolve(main.top, actions, TopSpec, ctx).Shown);
-                DrawPanel(actions, ctx);
+                DrawPanel();
             }
 
             var wall = AppLaunchHost.Wall;
@@ -85,6 +89,10 @@ namespace TileStories.AppShell
             _layer.style.display = barShows ? DisplayStyle.Flex : DisplayStyle.None;
             Bar.style.display = ActionBarRule.Shows(_barItems.Count) && !mini ? DisplayStyle.Flex : DisplayStyle.None;
             _panel.style.display = barShows && router.IsOpen(GuideActions.Panel) ? DisplayStyle.Flex : DisplayStyle.None;
+            // - over the card at Half or Full the panel floats over the card (GuidePanelHost); the main one is the one off the card
+            bool panelOpen = router.IsOpen(GuideActions.Panel);
+            if (_guidePanels.CardUp) _panel.style.display = DisplayStyle.None;
+            _guidePanels.Tick(panelOpen, PanelShown);
             int open = _barItems.FindIndex(it => it.Action == GuideActions.Panel && _panel.style.display == DisplayStyle.Flex);
             if (Bar.ChosenIndex != open) Bar.Choose(open);
             _search?.SetTopCoveredByCard(!ActionBarRule.TopShows(state, AppLaunchHost.WallHome, false, AppScreens.Current.Overlays));
@@ -268,11 +276,12 @@ namespace TileStories.AppShell
             _layer = new VisualElement { name = "main-chrome", pickingMode = PickingMode.Ignore };
             _layer.AddToClassList(LayerClass);
             screens.Root.Insert(Mathf.Min(1, screens.Root.childCount), _layer);
-            _panel = new TsPanel("glass") { name = "main-guide-panel" };
+            // - the guide's panel off the card: over the Mini, or over the bar (DC-45); its rows were the Guide scope's actions, Start the
+            //   tour the only one, now the panel's head (U-DC8)
+            _panel = new GuidePanelView(GuidePanelPlace.Mini) { name = "main-guide-panel" };
             _panel.AddToClassList(PanelClass);
-            _panelRows = new VisualElement { name = "main-guide-panel-rows" };
-            _panel.Add(_panelRows);
             _layer.Add(_panel);
+            _guidePanels = new GuidePanelHost(_panel, () => _card, () => AppActions.Current);
             _foot = new VisualElement { name = "main-foot", pickingMode = PickingMode.Ignore };
             _foot.AddToClassList(FootClass);
             _layer.Add(_foot);
@@ -315,18 +324,8 @@ namespace TileStories.AppShell
             }
         }
 
-        private void DrawPanel(ActionRegistry actions, ActionContext ctx)
-        {
-            _panelRows.Clear();
-            _panel.style.height = Length.Percent(AppLaunchHost.Settings.main.guidePanel.h);
-            foreach (var def in actions.All.Where(d => d.Scopes.Contains(ActionScope.Guide) && actions.Offered(d.Key, ctx)))
-            {
-                string key = def.Key;
-                var row = new TsListRow(AppWords.Get(def.Word), "", def.Icon) { name = "main-panel-" + key };
-                row.Tapped += () => { AppScreens.Router?.Close(GuideActions.Panel); Run(key, "the guide's panel"); };
-                _panelRows.Add(row);
-            }
-        }
+        // The main panel's height cap (App > 1.3.4 > the guide's panel: its share of the screen); it is as tall as its content under it
+        private void DrawPanel() => _panel.style.maxHeight = Length.Percent(AppLaunchHost.Settings.main.guidePanel.h);
 
         private static void Run(string key, string from) => AppActions.Current.Run(key, new ActionContext { Host = "main", From = from });
     }

@@ -270,5 +270,49 @@ namespace TileStories.Editor.Tests
             yield return _window.PressUndo();
             Assert.AreEqual(defaults.Count, Nav.bar.items.Count, "Ctrl+Z gives the group back");
         }
+
+        // DC-123: Bar Actions on the real window -- under the bar's rows, above Bar Groups; the Guide ("menu") its one item, on; a real click
+        // turns it off, a real "+ Add action" adds the next action that fits, a real trash removes it; each one undo step
+        [UnityTest]
+        public IEnumerator BarActions_TheGuideIsItsItem_RealClicksTurnOffAddAndRemove_EachOneUndoStep()
+        {
+            OpenNavigation();
+            yield return Draw();
+            string list = CardNavModel.ActionSpec.Name;
+            CollectionAssert.Contains(RowTitles, POIEditorToolWindow.NavigationBarActionsTitle, "the Bar Actions row");
+            Assert.Less(Row("Sticky Action"), Row(POIEditorToolWindow.NavigationBarActionsTitle), "after the bar's own rows");
+            Assert.Less(Row(POIEditorToolWindow.NavigationBarActionsTitle), _groups.First(g => g.Title == POIEditorToolWindow.NavigationBarGroupsTitle).Rect.y,
+                "before Bar Groups");
+            Assert.AreEqual(1, Nav.bar.actions.Count, "one item by default");
+            Assert.AreEqual(CardNavBarSettings.GuideAction, Nav.bar.actions[0].action, "the Guide's panel");
+            Assert.IsTrue(Nav.bar.actions[0].on);
+            Assert.IsFalse(_window.Unsaved, "drawing writes nothing");
+
+            int steps = _window.UndoStepsLeft;
+            yield return _window.ScrollTo(list + " on#0");
+            _window.Click(list + " on#0");
+            yield return Draw();
+            Assert.IsFalse(Nav.bar.actions[0].on, "a real click turns the Guide item off (" + _window.RectOf(list + " on#0") + " local " + _window.Local(_window.RectOf(list + " on#0").center) + ", steps " + steps + " -> " + _window.UndoStepsLeft + ")");
+            Assert.AreEqual(steps + 1, _window.UndoStepsLeft, "one undo step");
+            yield return _window.PressUndo();
+            Assert.IsTrue(Nav.bar.actions[0].on, "Ctrl+Z turns it on again");
+
+            yield return Draw();
+            steps = _window.UndoStepsLeft;
+            yield return _window.ScrollTo(list + " add#0");
+            _window.Click(list + " add#0");
+            yield return Draw();
+            Assert.AreEqual(2, Nav.bar.actions.Count, "+ Add action adds one");
+            Assert.AreNotEqual(CardNavBarSettings.GuideAction, Nav.bar.actions[1].action, "the next action that fits, not the Guide again");
+            Assert.AreEqual(steps + 1, _window.UndoStepsLeft, "one undo step");
+
+            yield return _window.ScrollTo(list + " remove#1");
+            _window.Click(list + " remove#1");
+            yield return Draw();
+            Assert.AreEqual(1, Nav.bar.actions.Count, "a real click on the trash removes it");
+            Assert.AreEqual(CardNavBarSettings.GuideAction, Nav.bar.actions[0].action, "the Guide stays");
+            yield return _window.PressUndo();
+            Assert.AreEqual(2, Nav.bar.actions.Count, "Ctrl+Z gives it back");
+        }
     }
 }

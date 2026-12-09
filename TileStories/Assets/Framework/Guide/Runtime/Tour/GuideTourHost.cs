@@ -176,10 +176,12 @@ namespace TileStories.Guide
         }
 
         // The minutes of the wall's first tour for this visitor (its told lines' seconds, the Lab's tourMinutes); 0 when no place has a tour
-        public int TourMinutes()
+        public int TourMinutes() => TourMinutes(TourPlanRule.FirstToured(Config?.pois));
+
+        // The minutes of `place`'s tour for this visitor; 0 when it has no written tour (the guide's panel then tells no minutes)
+        public int TourMinutes(POIData place)
         {
-            var place = TourPlanRule.FirstToured(Config?.pois);
-            if (place == null) return 0;
+            if (place?.tour?.steps == null || place.tour.steps.Count == 0) return 0;
             string lang = Lang(), audience = Audience(), name = MascotName(lang, audience);
             var texts = Told(place).Select(s => TourPlanRule.Says(s, lang, audience, name, BlockWords(place, s)));
             return TourPlanRule.Minutes(VoiceLineKey.LinesSecs(texts, 1, null));
