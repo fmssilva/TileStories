@@ -13,7 +13,11 @@ Ler depois de cada compactação e sempre que o developer pedir. §0-§8 = a man
 - **Componente partilhado = plano inteiro primeiro:** um doc com todos os clientes e, por peça, design · Editor (tab App / parede / cliente) · código (Lab + Unity) · dados; ele confirma; só depois construir. "Está tudo planeado?" responde-se com esse doc, nunca com "sim".
 - **Ordem:** a base antes do conteúdo; no Unity, um bloco só arranca se aquilo em que assenta já existir lá (ex.: contentor no mundo antes do On tap e do tablet).
 - **Em cada passo:** o que já existe (código, linhas do Editor, dados, páginas) → IDs de decisão marcados (decisões anteriores lidas, nunca reapresentadas) → duplicações → quatro dimensões (design · Editor: o que vai para a tab App e o que fica no cliente · código · dados) → plano para mim → go.
-- **Um doc de decisão por domínio:** o mesmo ficheiro e a mesma página, melhorados e republicados em cada ronda.
+- **Um doc vivo por domínio (Dev 09 dez):** uma só página por domínio, editada e republicada no mesmo link a cada ronda; nunca uma página nova por ronda.
+  - Os prints antigos ficam sempre (explicam decisões parciais); os novos entram com nomes novos.
+  - Marcas: 🟩 contorno verde = decide agora · ⬛ cinzento escuro + «Visto» = decidido · ⬛ cinzento escuro + «Substituído por …» = vencido, mas fica.
+  - Página irmã (ex.: MD4) só se junta depois de a principal estar consolidada.
+  - No fim, um agente faz o doc final do domínio a partir desta página + `decisions/<d>.md`, com as imagens finais; ele valida-o antes dos agentes construírem.
 - **Comentários dele:** o Arquiteto lê-os uma vez por ronda (`read_all_comments` pede sempre autorização; os agentes nunca o chamam) e cola no brief os mais recentes que a hora → cada um vira linha de ID no ficheiro de decisões e entra na página (decisões no topo da secção) → escreve «Comentários lidos até <hora UTC>» no topo do ficheiro de decisões; a ronda seguinte só lê os mais recentes (o Claude não consegue resolver comentários que ele não lhe enviou; nunca apagar).
 
 ## 1. Falar com o developer
@@ -113,7 +117,7 @@ Ler depois de cada compactação e sempre que o developer pedir. §0-§8 = a man
 - **Páginas de validação:** `_4.2_TileStories_Lab/design_review/`, publicadas como artifact. Sequenciais: por cada conjunto de prints, o que estamos a ver → prints → pormenores a analisar → decisões desse conjunto (formato em `lab-round` §2). Concisas: bullets simples.
 
 ## 10. Quadro (só o que falta; atualizado a cada ronda)
-Atualizado: 08 dez.
+Atualizado: 09 dez.
 
 ### 10.1 Big picture até à entrega da tese (março 2027)
 - **Calendário** (`_6.0` §1; reler de 2 em 2 semanas): lista de conteúdo congelada 18 dez · guião do tour 5 jan · mascote 6 jan · conteúdo pronto 8 jan · vozes 8-10 jan · instrumentos provados até 15 jan · ética aprovada antes de 25 jan · semana de prontidão 18-22 jan · **testes 25-31 jan** (tablet dele, parede impressa) · fevereiro: M2c, Chafariz, PUB · **março 2027: entrega da tese**.
@@ -145,12 +149,12 @@ Atualizado: 08 dez.
 | Página | Estado |
 |---|---|
 | Formatos LY1 · `K8nqKBfA2jk5x75rQn4WKq` | 👀 aberta (LY-01..15 rec.; ficheiros por commitar: o commit do worker foi recusado pelo classificador → ele decide) |
-| Visitar um lugar DC2 · `BqKkzHZhJdzX746DvSdADD` | 👀 aberta (cartão + Média + Guia, DC-15..53; 2 🔔) — substitui a DC1 |
+| Visitar um lugar DC2 · `BqKkzHZhJdzX746DvSdADD` | ✅ comentada → DC2-R/DC2-S; Média → MD2 — substitui a DC1 |
 | Detail card DC1 · `PKSfXwtCE5Snz3Y1Ppqgiz` | comentada → DC2 |
-| Guia no lugar DC2-S · `Cj8oa4TmUoUZnn7Pfbmp8E` | 👀 aberta (micro tocar/segurar, conversa → Mini, meio ecrã sem barra, Sub-row padrão, Enter, marcador sempre guiado; DC-83..90) |
+| Guia no lugar DC2-S · `Cj8oa4TmUoUZnn7Pfbmp8E` | ✅ aprovada 09 dez (DC-91..94: gravador dourado, avião de papel global, ⌄ da Sub-row à direita) → doc final «Visitar um lugar» |
 | Guia no lugar DC2-R · `Sge1rbJQTUqt6S1FLdVCv8` | ✅ comentada → DC2-S; era: aberta (Botão avatar, uma barra, margens, CTA dourado, botão → ação → painel; DC-64..74) — substitui a parte Guia da DC2 |
-| Média MD4 kit · `D4wUHXUtEz5unSL1LmuADB` | 👀 aberta (matriz anfitriões × sujeitos, 1.2.12 Media kit; MD3 2f8b61c; MD-26..39) |
-| Média MD2 · `EmJJuzn2gSN3kbEmpxLf6c` | 👀 aberta (16 maquetas sobre a câmara 07d57e7; estudo MD1 9d1e50e; MD-01..23) |
+| Média MD4 kit · `D4wUHXUtEz5unSL1LmuADB` | ⏸ não lida por ele; junta-se à MD2 atualizada depois de a MD2 estar consolidada (MD-26..39) |
+| Média MD2 · `EmJJuzn2gSN3kbEmpxLf6c` | 👀 aberta = o doc vivo da Média (ronda 1 + ronda 2 MD5 no topo; MD-01..56); ronda seguinte |
 | On tap OT7 · `MdCNDG4xjr55UJyG7AL5SM` | 👀 aberta (maquete dos comentários OT6: zoom Z1, rolo ao lado, chevron, balão A) — substitui OT5/OT6 |
 | Cartão no mundo WP2 · `4SQbiNUcA2TqwsEkUG1J17` | 👀 aberta (Lab atual; substitui WP1) |
 | Ecrã RA no Unity UAR1 · `VBvUpzYLnvY4nNTVveHxPF` | 👀 aberta (4 estilos, 11 diferenças) |
@@ -172,7 +176,7 @@ Atualizado: 08 dez.
 3. **Efeitos e animações** (E3-E9, `plans/FX_kit_efeitos_plano.md`; papéis na tab App, abrir da origem, parallax): antes de fechar On tap e cartão, porque os tocam.
 4. **Fechar world container** (marcadores por cima do painel com pinça, «Through time» vs Guia no tablet deitado, OT-118 na parede real, etiqueta espelhada → wall-markers, On tap a 6× por baixo do símbolo de um vizinho (teste OnTapGuide_OpensTheTablet… vermelho desde U-WC3), pílula «⤢ 2×» fantasma por trás do cartão inteiro).
 5. **Fechar On tap** — decisões OT-126..132 (Dev 08 dez, «tudo recomendado») → U-OT13 ✓ 7edcb63 (lista 94 ✅ / 0 ❌ / 42 N/A): marcador Selecionado, pincel no nome, coração «Saved», traços da Sub-row iguais, arco fora do piloto, 12 testes em falta, ⤢ sobre o sobrolho.
-6. **Visitar um lugar = Detail card + Média + Guia IA no lugar** (Dev 09 dez, comentários DC1 → DC-15..23: Listen sai, áudio e vídeo na Média, Games separador, Sub-row de Média sobre a barra, painel CTA do guia depois do herói, botão Guia na barra/meio ecrã/Mini, painel flutuante com contexto). DC2-M + DC2-G → página única DC2 `BqKkzHZhJdzX746DvSdADD` (👀 ele). Antes: conteúdo do cartão: faixa «Listen», fundo Playful, blocos, «Start the guide» no herói WP-134, perguntas sugeridas por lugar WP-135) — fecha a utilização base. DC1 maquetas Premium claro ✓ 342d32d, página `PKSfXwtCE5Snz3Y1Ppqgiz` → OK dele → doc final → Lab ~50 % → Unity 100 %.
+6. **Visitar um lugar = Detail card + Média + Guia IA no lugar** (Dev 09 dez, comentários DC1 → DC-15..23: Listen sai, áudio e vídeo na Média, Games separador, Sub-row de Média sobre a barra, painel CTA do guia depois do herói, botão Guia na barra/meio ecrã/Mini, painel flutuante com contexto). DC2-M + DC2-G → página única DC2 `BqKkzHZhJdzX746DvSdADD` (👀 ele). Antes: conteúdo do cartão: faixa «Listen», fundo Playful, blocos, «Start the guide» no herói WP-134, perguntas sugeridas por lugar WP-135) — fecha a utilização base. DC1 maquetas Premium claro ✓ 342d32d, página `PKSfXwtCE5Snz3Y1Ppqgiz` → DC2 → DC2-R → DC2-S ✅ (09 dez). **Agora: doc final «Visitar um lugar» (cartão + Guia no lugar; Média fora) → OK dele → plano Unity enviado → Unity 100 %.** Média = domínio próprio (MD2 doc vivo), ronda seguinte.
 6b. **Formatos: tablet ao alto/deitado + telemóvel deitado** (Dev 08 dez, antes do 7): estudo Fase 0 LY1 ✓ (página aberta), Premium claro, entrada → On tap → cartão, só os layouts que mudam; LY-16..19 ✓ df13873. Formatos = pontos de quebra gerais telemóvel/tablet (Dev 09 dez: nada depende da sessão no tablet dele) → entram no doc final dos formatos e no Unity sem esperar.
 7. **Revisão entrada → On tap → cartão** (prints 4 estilos) + **docs finais por domínio** (resumo + prints + 4 dimensões) → fechar com `domain-review` à ordem dele. Lab ~50 % em tudo isto → avisá-lo para escolher o domínio seguinte.
 8. **Depois (rec., a confirmar com ele):** Pesquisa (`domains/search-games/`, base de percursos e jogos) → Marcadores/LOD + animações da parede (Vida da parede) → Percursos e jogos → Guia IA (com o sistema consolidado) → Tempo → Avisos RA (AR-C1/C2) → Inquéritos.

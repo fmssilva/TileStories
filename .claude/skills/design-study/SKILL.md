@@ -16,6 +16,7 @@ It comes before every Lab build of a new feature or redesign. Small fixes skip i
 4. **End with the final integrated mockup** (all recommendations together), plus the Lab build list and the Unity path per piece.
 
 ## 2. The page (PT-PT, `design_review/<round>_<name>.html`), exactly this shape
+- **One living page per domain:** if the domain has a page, edit that file (new round = new section on top, new prints new names; old prints stay). Marks: green outline = decide now · dark-grey outline + «Visto» = decided · dark-grey + «Substituído por …» = overridden, kept.
 ```
 # <Título do estudo>   (one line: what is decided, ~N min to read)
 ## <Ecrã ou feature X> · Versão recomendada
