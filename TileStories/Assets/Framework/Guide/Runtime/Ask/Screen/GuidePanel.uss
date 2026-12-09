@@ -30,3 +30,11 @@
 
 /* Floating (from the button that opened it): low over the screen's foot, the card or the wall still in view above */
 .guide-panel--floating { position: absolute; left: var(--ts-space-2); right: var(--ts-space-2); }
+
+/* The conversation (GuideThread, DC-85): its bubbles at the panel's gap, the visitor's at the right */
+.guide-panel__thread { margin-bottom: var(--ts-space-2); }
+.guide-panel__bubble { margin-bottom: var(--ts-space-2); }
+.guide-panel__showing { margin: 0 0 var(--ts-space-1) 0; padding: 0; }
+
+/* Folded into the guide's Mini while it shows (DC-85; dc3 s07): the head alone */
+.guide-panel--collapsed > .guide-panel__head { margin-bottom: 0; }

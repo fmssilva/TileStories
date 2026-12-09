@@ -202,6 +202,40 @@ namespace TileStories.Tests
             Assert.AreEqual(DisplayStyle.None, guide.resolvedStyle.display, "1.x The guide's button with no tour: Hidden");
         }
 
+        // - DC-104: the ask bar's line never cut: where the long one does not fit its words' own box, the short one, in every place
+        // - DC-127: a place with no visit to show invites a question instead of "Tap and I'll show you ..."
+        [UnityTest]
+        public IEnumerator TheAskLine_ShortWhereTheLongDoesNotFit_APoorPlaceInvitesAQuestion([Values("premium", "playful")] string style)
+        {
+            Look(style, "light");
+            yield return Open(Painting, SheetStopRule.Stop.Half);
+            Router.Open(GuideActions.Panel);
+            yield return CardTestInput.EffectsDone();
+            yield return Frames(4);
+            Assert.IsNotNull(Panels.Floating, "precondition: the panel floating over the card");
+            foreach (var panel in new[] { Panels.OnCard, Panels.Floating })
+            {
+                var input = panel.AskBar.Input;
+                var text = input.Q<TextElement>();
+                float room = text.contentRect.width;
+                float full = text.MeasureTextSize(AppWords.Get("ask_bar_ph"), 0f, VisualElement.MeasureMode.Undefined, 0f, VisualElement.MeasureMode.Undefined).x;
+                float shown = text.MeasureTextSize(input.textEdition.placeholder, 0f, VisualElement.MeasureMode.Undefined, 0f, VisualElement.MeasureMode.Undefined).x;
+                Assert.Greater(room, 0f, "precondition: the field is laid out");
+                Assert.AreEqual(full > room ? AppWords.Get("ask_bar_ph_short") : AppWords.Get("ask_bar_ph"), input.textEdition.placeholder,
+                    panel.Place + ": the long line " + full + " px in the words' own " + room + " px");
+                Assert.LessOrEqual(shown, room + 0.5f, panel.Place + ": the line shown is never cut");
+            }
+            yield return Close();
+
+            yield return Open(Poor, SheetStopRule.Stop.Half);
+            string name = PlaceText.Name(Session.Config.pois.First(p => p.id == Poor));
+            StringAssert.Contains(AppWords.Get("ask_cta_line_poor").Replace("{place}", name), Panels.OnCard.Line.text, "DC-127: a poor place invites a question");
+            StringAssert.DoesNotContain(AppWords.Get("ask_cta_line").Replace("{place}", name), Panels.OnCard.Line.text, "no 'show you' with nothing to show");
+            yield return Open(Painting, SheetStopRule.Stop.Half);
+            string painting = PlaceText.Name(Session.Config.pois.First(p => p.id == Painting));
+            StringAssert.Contains(AppWords.Get("ask_cta_line").Replace("{place}", painting), Panels.OnCard.Line.text, "a toured place keeps its line");
+        }
+
         // ---- the visual walk (prints only; behaviour is the tests above) ----
 
         private static string Look(string style, string mode)

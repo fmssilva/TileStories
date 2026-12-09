@@ -60,6 +60,10 @@ namespace TileStories.Services
         public string From = "";
         public string Host = "";
         public IReadOnlyCollection<string> Facts = Array.Empty<string>();
+        // The action's arguments by name (a show's block, point and words; the guide's agent tools hand theirs here, M15)
+        public IReadOnlyDictionary<string, string> Args = new Dictionary<string, string>();
+
+        public string Arg(string name) => name != null && Args != null && Args.TryGetValue(name, out var v) ? v ?? "" : "";
 
         public bool Has(string fact)
         {

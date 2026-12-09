@@ -128,7 +128,8 @@
   "gt:voice",
   "gt:resume",
   "wall:knowledge",
-  "ap:arcomp"
+  "ap:arcomp",
+  "gt:panel"
  ],
  "tabs": [
   {
@@ -14010,6 +14011,14 @@
         "wc:azu"
        ],
        "block": "M3"
+      },
+      {
+       "id": "gt:panel",
+       "name": "The guide's panel",
+       "status": "decided",
+       "lab": [],
+       "block": "M5a",
+       "inline": true
       }
      ],
      "rows": [
@@ -14037,6 +14046,30 @@
          "mark": "new (round V9L2)"
         }
        ]
+      },
+      {
+       "id": "guide.the-mascot.the-guides-panel-show-while-talking",
+       "name": "The guide's panel › Show while talking",
+       "kind": "row",
+       "status": "decided",
+       "part": "gt:panel",
+       "help": "When the guide shows a block or a picture of the card while it talks: Mini (the default) folds its panel into the guide's Mini at the card's foot, so the card shows the block lit, and Up there opens the conversation again; Stay leaves the panel open over the card. The end of its words never reopens the panel.",
+       "data": "D.guide.ask.show_while_talking",
+       "block": "M5a",
+       "mark": "new (round U-DC9)",
+       "field": "guide:ask.show_while_talking",
+       "options": [
+        {
+         "key": "mini",
+         "name": "Mini"
+        },
+        {
+         "key": "stay",
+         "name": "Stay"
+        }
+       ],
+       "cell": "none",
+       "default": "mini"
       }
      ],
      "nodes": [
@@ -18007,9 +18040,9 @@
  "counts": {
   "tabs": 10,
   "nodes": 104,
-  "rows": 839,
+  "rows": 840,
   "rowsAddedFromLog": 96,
-  "decided": 735,
+  "decided": 736,
   "unityOnly": 38,
   "later": 66,
   "itemLists": 18,

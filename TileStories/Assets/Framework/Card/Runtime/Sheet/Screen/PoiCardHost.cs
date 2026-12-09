@@ -385,6 +385,7 @@ namespace TileStories.Card
             OnWall?.Close();
             LogClose();
             ShownPoiId = null;
+            ShowMark.Clear();
             _owners?.MiniFace?.Place("", "", "", null);
             _owners?.CardClosed();
         }
@@ -487,6 +488,66 @@ namespace TileStories.Card
             if (SelectionEventBus.CurrentPoiId != poiId) SelectionEventBus.Select(poiId);
             if (Sheet == null || !Sheet.IsOpen || string.IsNullOrEmpty(blockKey)) return;
             Sheet.Root.schedule.Execute(() => Sheet.ScrollToBlock(blockKey, "")).ExecuteLater(120);
+        }
+
+        // What the card showed for the guide (DC-85): the place, the block, its heading, the picture lit (null: none), the words the
+        // show came with (the guide's, never read by the card)
+        public readonly struct ShowFact
+        {
+            public readonly string Place, Block, Heading, Says;
+            public readonly Texture2D Picture;
+            public ShowFact(string place, string block, string heading, Texture2D picture, string says)
+            {
+                Place = place;
+                Block = block;
+                Heading = heading;
+                Picture = picture;
+                Says = says ?? "";
+            }
+        }
+
+        // A block shown for the guide (CardShowActions): its root listens (the card never names the guide)
+        public event System.Action<ShowFact> Showed;
+        public CardShowMark ShowMark { get; } = new CardShowMark();
+        private Coroutine _showing;
+
+        // Show `blockKey` of `poiId` for the guide (CardShowActions, DC-85): the card at Half if it is not up (Full stays), scrolled to the
+        // block as a reading jump (raised to Full when the nav raises), the block lit (CardShowMark: the ring on `point` of its picture `item`, else the CTA light round it); false when the
+        // place has no such block
+        public bool ShowBlock(string poiId, string blockKey, int item, Vector2? point, string says = "")
+        {
+            var poi = FindPoi(poiId);
+            if (poi?.card?.blocks == null || poi.card.blocks.All(b => b == null || b.key != blockKey)) return false;
+            bool up = Sheet != null && Sheet.IsOpen && ShownPoiId == poiId
+                && (FlowPlace == CardFlowRule.Place.Half || FlowPlace == CardFlowRule.Place.Full || !FlowOn);
+            if (!up)
+            {
+                if (FlowOn) ShowAtHalf(poiId);
+                else if (SelectionEventBus.CurrentPoiId != poiId) SelectionEventBus.Select(poiId);
+            }
+            if (_showing != null) StopCoroutine(_showing);
+            _showing = StartCoroutine(ShowWhenLaidOut(poiId, blockKey, item, point, says));
+            return true;
+        }
+
+        private System.Collections.IEnumerator ShowWhenLaidOut(string poiId, string blockKey, int item, Vector2? point, string says)
+        {
+            ShowMark.Clear();
+            for (int i = 0; i < 180; i++)
+            {
+                if (ShownPoiId != poiId) yield break;
+                if (Sheet != null && Sheet.IsOpen && FlowPlace != CardFlowRule.Place.Mini && Sheet.Stack.LaidOut && Sheet.Stack.SlotOfBlock(blockKey) != null) break;
+                if (i == 1 && FlowOn && Sheet != null && Sheet.IsOpen && ShownPoiId == poiId && FlowPlace == CardFlowRule.Place.Mini) GoTo(CardFlowRule.Place.Half);
+                yield return null;
+            }
+            _showing = null;
+            var slot = Sheet?.Stack.SlotOfBlock(blockKey);
+            if (slot == null) yield break;
+            Sheet.ScrollToBlock(blockKey, "");
+            ShowMark.Light(slot, item, point);
+            var pictures = slot.Query(className: "card-image__picture").ToList();
+            var picture = pictures.Count > 0 ? pictures[Mathf.Clamp(item, 0, pictures.Count - 1)].resolvedStyle.backgroundImage.texture : null;
+            Showed?.Invoke(new ShowFact(poiId, blockKey, Sheet.Stack.HeadingOfBlock(blockKey), picture, says));
         }
 
         private POIData FindPoi(string id)

@@ -316,7 +316,11 @@ namespace TileStories.DevTools
                 new TsText("The psst bubble beside a normal one", "caption"),
                 new TsBubble("The palace stood here for 250 years.", "right"),
                 new TsBubble("The king kept his own key to the library.", "right", "solid", "Psst...") { Secret = true },
-                new TsText("Floating, on its own over the page", "caption"), floating));
+                new TsText("Floating, on its own over the page", "caption"), floating,
+                new TsText("A conversation: the visitor's words (Mine), the guide's, a note with its picture", "caption"),
+                new TsBubble("What is the tower on the left?", "none") { Mine = true, Unsigned = true },
+                new TsBubble("That is the King's Tower, built around 1580.", "none"),
+                new TsBubble("Showed you: the gallery", "none") { Note = true, Unsigned = true, Picture = backdrop }));
             return page;
         }
 

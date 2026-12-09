@@ -18,6 +18,9 @@ namespace TileStories.AppShell
     //     (the floating Guide, the bar's Guide item) over the card's foot, the card staying where it was (DC-20, DC-43, DC-44);
     //   - over the Mini (or the main bar): the main chrome's panel, the same overlay off the card (DC-45).
     // Each frame the host reads the tour, the card's view and guide.json's Ask settings into one GuidePanelState per panel.
+    // The guide shows (U-DC9; DC-77, DC-85): the card's show actions (CardShowActions) tell PoiCardHost.Showed; here the line joins the
+    // place's conversation (GuideThread), the guide says the show's words, and GuideShowRule folds the panel into the guide's Mini (the
+    // floating panel, its head alone) or leaves it; Up on the Mini opens the conversation again.
     public sealed class GuidePanelHost
     {
         private static readonly Vector2 ButtonPivot = new Vector2(0.12f, 1f);
@@ -26,6 +29,9 @@ namespace TileStories.AppShell
         private readonly System.Func<ActionRegistry> _actions;
         private GuidePanelView _floating;
         private (string Place, string Lang, string Audience, int Minutes) _minutes;
+        private PoiCardHost _wiredCard;
+        private bool _mini;
+        private string _saying = "";
 
         public GuidePanelHost(GuidePanelView main, System.Func<PoiCardHost> card, System.Func<ActionRegistry> actions)
         {
@@ -41,6 +47,8 @@ namespace TileStories.AppShell
         public GuidePanelView Main { get; }
         public GuidePanelView OnCard { get; }
         public GuidePanelView Floating => _floating;
+        // Folded into the guide's Mini while it shows (GuideShowRule)
+        public bool ShowsMini => _mini;
 
         private static WallSession Wall => AppLaunchHost.Wall;
         private static AskSettings Ask => Wall?.Config?.guide?.ask ?? new AskSettings();
@@ -60,6 +68,9 @@ namespace TileStories.AppShell
         public void Tick(bool panelOpen, bool mainShown)
         {
             var card = _card();
+            Wire(card);
+            // - GuideShowRule: the card leaving Half and Full, or the panel opened again, ends the Mini
+            if (_mini && (!CardUp || panelOpen)) _mini = false;
             var sheet = card?.Sheet;
             if (sheet != null)
             {
@@ -68,7 +79,8 @@ namespace TileStories.AppShell
                 sheet.SetHeroPiece(on ? OnCard : null, OnCard.Head, OnCard.FocusAsk, where == AskOptions.OverHero);
                 if (on) OnCard.Show(StateFor(card.ShownPoiId, true));
             }
-            SyncFloating(panelOpen && CardUp, sheet);
+            SyncFloating((panelOpen || _mini) && CardUp, sheet);
+            if (sheet != null) sheet.GuideHeld = _mini && CardUp;
             if (mainShown) Main.Show(StateFor(card != null && card.ShownPoiId != null ? card.ShownPoiId : null, false));
         }
 
@@ -100,22 +112,78 @@ namespace TileStories.AppShell
             float foot = sheet.BottomArea.resolvedStyle.display != DisplayStyle.None && !float.IsNaN(sheet.BottomArea.worldBound.yMin) && sheet.BottomArea.worldBound.height > 0f
                 ? Mathf.Max(0f, sheet.Layer.worldBound.yMax - sheet.BottomArea.worldBound.yMin) : 0f;
             _floating.style.bottom = foot;
-            _floating.Show(StateFor(_card().ShownPoiId, true));
+            var state = StateFor(_card().ShownPoiId, true);
+            if (_mini)
+            {
+                var player = Tour?.Voice?.Player;
+                if (player != null && player.Speaking) _saying = GuideMiniRule.Marked(player.Words, player.Head);
+                state.Collapsed = true;
+                state.Saying = _saying;
+                state.Avatar = player != null && player.Speaking ? player.Paused ? AvatarState.Pause : AvatarState.Talk : AvatarState.Cta;
+            }
+            _floating.Show(state);
+        }
+
+        // The card's show actions: once per card (a wall loaded again brings a new one)
+        private void Wire(PoiCardHost card)
+        {
+            if (card == _wiredCard) return;
+            if (_wiredCard != null) _wiredCard.Showed -= OnShowed;
+            _wiredCard = card;
+            if (card != null) card.Showed += OnShowed;
+        }
+
+        // A block shown for the guide: its line in the place's conversation, the show's words said, the panel folded (or left: Stay)
+        private void OnShowed(PoiCardHost.ShowFact fact)
+        {
+            var tour = Tour;
+            if (tour == null) return;
+            var thread = tour.Threads.For(fact.Place);
+            thread.Showed(fact.Heading != "" ? fact.Heading : PlaceText.Name(Place(fact.Place)), fact.Picture);
+            if (fact.Says != "")
+            {
+                thread.Said(fact.Says);
+                _saying = fact.Says;
+                tour.Voice?.Say(fact.Says, AppWords.Language, SpeechKind.Answer);
+            }
+            var router = AppScreens.Router;
+            bool open = router != null && router.IsOpen(GuideActions.Panel) && CardUp;
+            var now = open ? GuideShowRule.Shows.Panel : _mini ? GuideShowRule.Shows.Mini : GuideShowRule.Shows.Closed;
+            if (GuideShowRule.Next(now, GuideShowRule.Moment.Show, Ask.show_while_talking) != GuideShowRule.Shows.Mini) return;
+            _mini = true;
+            if (open) router.Close(GuideActions.Panel);
+        }
+
+        // Up on the guide's Mini: the conversation again, the light on the block put out
+        private void OnUp()
+        {
+            _mini = false;
+            _card()?.ShowMark.Clear();
+            AppScreens.Router?.Open(GuideActions.Panel);
         }
 
         private void Wire(GuidePanelView view)
         {
             view.HeadTapped += () => OnHead(view);
+            view.UpTapped += OnUp;
             view.Closed += () => AppScreens.Router?.Close(GuideActions.Panel);
             view.RowTapped += key => _actions()?.Run(key, new ActionContext { Host = "main", From = "the guide's panel" });
-            // - the Ask (M15) takes the question; until then the field only empties (Q4: no stand-in answer, no study event)
-            view.Asked += _ => { };
+            // - the Ask (M15) answers; until then the question joins the place's conversation (Q4: no stand-in answer, no study event)
+            view.Asked += words => Tour?.Threads.For(Place(_card()?.ShownPoiId)?.id ?? "").Asked(words);
         }
 
         // The head: pause or resume the visit it is telling, else start this place's visit (the guide on this place: its tour, on the
         // wall), else the wall's first; a place with no tour of its own puts the visitor in the ask field
         private void OnHead(GuidePanelView view)
         {
+            // - the guide's Mini while it says a show's words: the head pauses or resumes them
+            var player = Tour?.Voice?.Player;
+            if (_mini && player != null && player.Speaking && (Tour.Runner == null || !Tour.Runner.Playing))
+            {
+                if (player.Paused) player.Resume();
+                else player.Pause();
+                return;
+            }
             var runner = Tour?.Runner;
             if (runner != null && runner.Playing)
             {
@@ -172,9 +240,13 @@ namespace TileStories.AppShell
             context = AskContextRule.Of(context);
             var asks = SuggestedAsksRule.For(context, place, ask.generic_asks,
                 new[] { AppWords.Get(SuggestedAsksRule.GenericKey1), AppWords.Get(SuggestedAsksRule.GenericKey2) }, ask.questions_shown);
+            var thread = tour?.Threads.For(place?.id ?? "");
             return new GuidePanelState
             {
                 PlaceName = context.PlaceName,
+                Toured = place == null || Toured(place),
+                Thread = thread?.Lines ?? new List<GuideThread.Line>(),
+                ThreadVersion = thread?.Version ?? 0,
                 Minutes = Minutes(place, lang, audience),
                 Context = context,
                 Asks = asks.Select(a => a.Words).ToList(),

@@ -25,6 +25,14 @@ namespace TileStories.Guide
         public bool Field = true;
         // Other guide actions the panel offers as rows (the registry's Guide scope, Start the tour aside: the head is it)
         public List<(string Key, string Words, string Icon)> Rows = new List<(string, string, string)>();
+        // The place has a visit to show (DC-127: else the head invites a question)
+        public bool Toured = true;
+        // The conversation on the place (GuideThread; its version redraws it)
+        public IReadOnlyList<GuideThread.Line> Thread = new List<GuideThread.Line>();
+        public int ThreadVersion;
+        // Folded into the guide's Mini while it shows (GuideShowRule): the head alone, "Showing you", the sentence said, Up
+        public bool Collapsed;
+        public string Saying = "";
     }
 
     // The guide's panel (DC-19, DC-41, DC-67; the dc3 prints r02, r03, r10): one head everywhere -- the guide's Avatar button (L on the card,
@@ -32,10 +40,17 @@ namespace TileStories.Guide
     // <name>, your guide"; floating and over the Mini a Down in the top row's inset closes it. The body: the context line first ("You're
     // reading About · Quick facts", DC-46/67), "Try asking" with up to three questions as chips (a tap puts the question in the field), the
     // guide's other action rows, then the ask bar (the App tab's field raised, 1-3 lines, mic <-> Send, the Voice recorder over the panel).
+    // The conversation (GuideThread) is the body's lines before the questions, in TsBubble: the visitor's (Mine), the guide's, what it
+    // showed (Note, its picture). Folded (the guide's Mini while it shows, DC-85): the head alone, "Showing you" over the sentence said, Up
+    // to come back to the conversation.
     // Passive: the host calls Show with the state each frame; nothing is rebuilt while it stays the same.
     public sealed class GuidePanelView : TsPanel
     {
         public new const string Block = "guide-panel";
+        public const string ThreadName = "guide-panel-thread", ShowingName = "guide-panel-showing", UpName = "guide-panel-up";
+        public const string CollapsedClass = Block + "--collapsed";
+        // The conversation's last lines drawn in the panel
+        public const int ThreadShown = 6;
         public const string AvatarName = "guide-panel-avatar", LineName = "guide-panel-line", SubName = "guide-panel-sub", CloseName = "guide-panel-close";
         public const string ContextName = "guide-panel-context", TryName = "guide-panel-try", ChipsName = "guide-panel-chips", AskName = "guide-panel-ask";
 
@@ -46,6 +61,8 @@ namespace TileStories.Guide
         private readonly TsText _try = new("", "eyebrow") { name = TryName };
         private readonly VisualElement _chips = new() { name = ChipsName };
         private readonly VisualElement _rows = new() { name = "guide-panel-rows" };
+        private readonly VisualElement _thread = new() { name = ThreadName };
+        private readonly TsText _showing = new("", "eyebrow") { name = ShowingName };
         private string _drawn = "";
 
         public GuidePanelView(GuidePanelPlace place) : base("solid")
@@ -62,6 +79,8 @@ namespace TileStories.Guide
             Head.Add(Avatar);
             var words = new VisualElement();
             words.AddToClassList(Block + "__head-words");
+            _showing.AddToClassList(Block + "__showing");
+            words.Add(_showing);
             _line.AddToClassList(Block + "__line");
             _line.AddManipulator(new Clickable(() => HeadTapped?.Invoke()));
             _sub.AddToClassList(Block + "__sub");
@@ -75,6 +94,10 @@ namespace TileStories.Guide
                 Close = new TsIconButton("down", "glass", "s", () => Closed?.Invoke()) { name = CloseName, tooltip = AppWords.Get("dock_small") };
                 Close.AddToClassList(Block + "__close");
                 Head.Add(Close);
+                // - DC-85: folded into the guide's Mini, Up opens the conversation again
+                Up = new TsIconButton("up", "glass", "s", () => UpTapped?.Invoke()) { name = UpName, tooltip = AppWords.Get("ask_back_to_chat") };
+                Up.AddToClassList(Block + "__close");
+                Head.Add(Up);
             }
 
             _context.AddToClassList(Block + "__context");
@@ -83,6 +106,8 @@ namespace TileStories.Guide
             _context.Add(_contextEyebrow);
             _context.Add(_contextWords);
             Add(_context);
+            _thread.AddToClassList(Block + "__thread");
+            Add(_thread);
             _try.AddToClassList(Block + "__eyebrow");
             Add(_try);
             _chips.AddToClassList(Block + "__chips");
@@ -111,6 +136,10 @@ namespace TileStories.Guide
         public Label Line => _line;
         public Label Sub => _sub;
         public TsIconButton Close { get; }
+        public TsIconButton Up { get; }
+        public VisualElement Thread => _thread;
+        public Label Showing => _showing;
+        public bool Collapsed => ClassListContains(CollapsedClass);
         public VisualElement Context => _context;
         public Label ContextEyebrow => _contextEyebrow;
         public Label ContextWords => _contextWords;
@@ -131,6 +160,8 @@ namespace TileStories.Guide
         public event Action VoiceSent;
         // A row tapped: its action key
         public event Action<string> RowTapped;
+        // Up on the folded panel (the guide's Mini): the conversation again
+        public event Action UpTapped;
 
         // DC-43: the bar's Guide item with this panel in view puts the visitor in the field
         public bool FocusAsk()
@@ -148,12 +179,27 @@ namespace TileStories.Guide
             Avatar.tooltip = AppWords.Get(AvatarBadgeRule.Word(s.Avatar));
             var line = AskContextRule.Line(s.Context);
             string sig = string.Join("|", s.PlaceName, s.Minutes, s.Lit, s.Field, line.EyebrowKey, line.Words, string.Join("^", s.Asks ?? new List<string>()),
-                string.Join("^", (s.Rows ?? new List<(string, string, string)>()).Select(r => r.Key + r.Words)), AppWords.Get("ask_cta_line"));
+                string.Join("^", (s.Rows ?? new List<(string, string, string)>()).Select(r => r.Key + r.Words)), AppWords.Get("ask_cta_line"),
+                s.Toured, s.ThreadVersion, s.Collapsed, s.Saying);
             if (sig == _drawn) return;
             _drawn = sig;
             Kind = s.Lit ? "solid" : "ink";
             Cta = s.Lit;
-            _line.Words = "<u>" + AppWords.Get("ask_cta_line").Replace("{place}", s.PlaceName ?? "") + "</u>";
+            EnableInClassList(CollapsedClass, s.Collapsed);
+            if (Close != null) Show(Close, !s.Collapsed);
+            if (Up != null) Show(Up, s.Collapsed);
+            _showing.Words = AppWords.Get("ask_showing");
+            Show(_showing, s.Collapsed);
+            Show(_sub, !s.Collapsed);
+            // - DC-127: a place with no visit to show invites a question
+            string head = AppWords.Get(s.Toured ? "ask_cta_line" : "ask_cta_line_poor").Replace("{place}", s.PlaceName ?? "");
+            _line.Words = s.Collapsed ? s.Saying ?? "" : "<u>" + head + "</u>";
+            DrawThread(s.Thread);
+            if (s.Collapsed)
+            {
+                foreach (var e in new[] { _context, _thread, _try, _chips, _rows, (VisualElement)AskBar }) Show(e, false);
+                return;
+            }
             string guide = AppWords.Get("fab_label").Replace("{name}", AppWords.Get(CardStrings.Keys.MascotCalled));
             _sub.Words = s.Minutes > 0 ? AppWords.Get("ask_head_min").Replace("{0}", s.Minutes.ToString()) + " · " + guide : guide;
             _contextEyebrow.Words = line.EyebrowKey != "" ? AppWords.Get(line.EyebrowKey) : "";
@@ -182,6 +228,22 @@ namespace TileStories.Guide
             }
             Show(_rows, _rows.childCount > 0);
             Show(AskBar, s.Field);
+        }
+
+        // The conversation's last lines: the visitor's words (Mine), the guide's, what it showed (Note, with its picture)
+        private void DrawThread(IReadOnlyList<GuideThread.Line> lines)
+        {
+            _thread.Clear();
+            lines ??= new List<GuideThread.Line>();
+            foreach (var l in lines.Skip(Math.Max(0, lines.Count - ThreadShown)))
+            {
+                var bubble = l.Kind == GuideThread.Kind.Showed
+                    ? new TsBubble(AppWords.Get("ask_showed").Replace("{what}", l.Words), "none") { Note = true, Unsigned = true, Picture = l.Picture }
+                    : new TsBubble(l.Words, "none", "solid", AppWords.Get(CardStrings.Keys.MascotCalled)) { Mine = l.Kind == GuideThread.Kind.Visitor, Unsigned = l.Kind == GuideThread.Kind.Visitor };
+                bubble.AddToClassList(Block + "__bubble");
+                _thread.Add(bubble);
+            }
+            Show(_thread, _thread.childCount > 0);
         }
 
         // A suggested question: into the ask field, the visitor there to send or change it

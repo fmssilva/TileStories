@@ -193,7 +193,9 @@ namespace TileStories.Services
             var text = _input.Q<TextElement>();
             var box = _input.Q(className: TextField.inputUssClassName);
             if (_input.panel == null || text == null || box == null) { _input.textEdition.placeholder = _placeholder; return; }
-            float room = box.contentRect.width;
+            // - DC-104: the room is the words' own box (the input less the text's padding, border and margin), never the input's
+            var t = text.resolvedStyle;
+            float room = box.contentRect.width - (t.paddingLeft + t.paddingRight + t.borderLeftWidth + t.borderRightWidth + t.marginLeft + t.marginRight);
             float full = text.MeasureTextSize(_placeholder, 0f, MeasureMode.Undefined, 0f, MeasureMode.Undefined).x;
             _input.textEdition.placeholder = FieldLinesRule.UseShort(full, room, _placeholderShort != "") ? _placeholderShort : _placeholder;
             if (_lines == FieldLinesRule.One || float.IsNaN(room) || room <= 0f) { LinesShown = FieldLinesRule.One; return; }

@@ -107,7 +107,7 @@ No tag means every depth and every audience.
 
 ## 4 · The tree
 
-Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 104 nodes, 839 rows (735 decided, 38 Unity-only, 66 later; 18 item lists). Nodes shown: 32 built, 22 built (part), 41 planned, 6 later, 3 LAB.
+Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 104 nodes, 840 rows (736 decided, 38 Unity-only, 66 later; 18 item lists). Nodes shown: 32 built, 22 built (part), 41 planned, 6 later, 3 LAB.
 Status: **decided** = settled in the Lab (data shape, rows, flow, look, Unity path): build it as written; **Unity-only** = Unity holds it already or builds it its own way (no Lab design: drawn locked or absent in the Lab); **later** = Unity backlog: not designed in the Lab; its block says when. A row's **Part** is the id of the hand-written part that draws it (§5.8).
 Shown: **built** = every part is drawn in Unity (a drawer, or a live row of the index); built (part): some are; **planned** = decided, waits for its milestone; **later** = designed in the Lab round before its milestone; **LAB** = only the Lab draws it; **generated** = a node's and a tab's `shown` is written by render_index.py from the C# sources (the [EditorPart] and [EditorRow] ids, the rows with a `field`), never typed; --check fails on a stale value; EditorShownRule is its twin in C#. The Editor dims every part without a registered drawer and shows its milestone as a chip; EditorPartRegistry fails a part whose block is in BuiltBlocks without a drawer.
 Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2's step 0, the design system; M2a · M2b · M2c = M2's three rounds); LAB = never built; none = no Unity part. A node or tab over several milestones lists them ("M1 · M12"); its parts and rows carry their own.
@@ -2143,9 +2143,9 @@ Their records are Library › 5.1's today.
 
 The mascot's character and liveliness vary by Audience (cells); its default look pick by Style.
 
-- **Scope:** App · **Owner:** The guide · **Status:** decided · **Block:** M5 · **Shown:** built (part) 2 of 11
+- **Scope:** App · **Owner:** The guide · **Status:** decided · **Block:** M5 · **Shown:** built (part) 3 of 12
 - **Data:** `D.guide`
-- **Parts, in order:** `wc:azu` In the world (M3)
+- **Parts, in order:** `wc:azu` In the world (M3) · `gt:panel` The guide's panel (new; M5a)
 - **Unity:** GuideConfig, GuideVoiceSettings
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
 - **Note (for the developer):** Split into numbered sections (P19).
@@ -2154,6 +2154,7 @@ The mascot's character and liveliness vary by Audience (cells); its default look
 |---|---|---|---|---|
 | In the world | decided | `D.guide.azu.world` | `wc:azu` | Azu and his balloon on the wall: Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Under an open control; an empty field inherits the general rules (2.5 In the world), else the framework's default (WorldClasses), shown greyed; a set value carries Own · Reset. Defaults: faces the camera, 15 cm, 64-96 px, hides. Size: wtAzuSize. |
 | › In the world › Turn · Under an open control | decided | `D.guide.azu.world.turn.mode, D.guide.azu.world.turn.cap, D.guide.azu.world.hide` | `wc:azu` | The Lab's Azu is a figure that always faces the phone and never hides under a control: W10 (Azu declares his class) builds it. *effect: unproven in the Lab.* |
+| The guide's panel › Show while talking | decided | `D.guide.ask.show_while_talking` | `gt:panel` | When the guide shows a block or a picture of the card while it talks: Mini (the default) folds its panel into the guide's Mini at the card's foot, so the card shows the block lit, and Up there opens the conversation again; Stay leaves the panel open over the card. The end of its words never reopens the panel. *field guide:ask.show_while_talking; options Mini · Stay; default "mini".* |
 
 ##### 7.1.1 · Who and look [D]
 

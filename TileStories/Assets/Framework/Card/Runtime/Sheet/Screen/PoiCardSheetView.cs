@@ -77,6 +77,9 @@ namespace TileStories.Card
         public CardGuideButton Guide { get; }
         // The host's say whether the floating Guide may show at all (4.6 > The Guide button on a Half card: Floating | Hidden; DC-50)
         public Func<bool> GuideButtonOn { get; set; }
+        // The guide's own control stands at the card's foot (the guide's Mini while it shows, DC-85): the floating Guide steps aside
+        public bool GuideHeld { get => _guideHeld; set { if (_guideHeld == value) return; _guideHeld = value; PlaceLocate(); } }
+        private bool _guideHeld;
         // What opens in the full view (a block among its siblings, a lightbox) and what reopens over a same-point rebind
         public CardFullViewOpener FullViewOpener { get; }
 
@@ -438,7 +441,7 @@ namespace TileStories.Card
             FollowTheHero();
             // - the floating Guide button: in the card's flow, where no bar stands (Half; Full on a card with no bar)
             bool barShown = Slots.BottomKey == NavBarView.ElementKey || Slots.TopKey == NavBarView.ElementKey;
-            Guide.Apply(!foot && Flow.Shown && (GuideButtonOn?.Invoke() ?? true) && CardFlowRule.GuideFloats(Stop, barShown, HeroPieceHeadInView), area);
+            Guide.Apply(!foot && !_guideHeld && Flow.Shown && (GuideButtonOn?.Invoke() ?? true) && CardFlowRule.GuideFloats(Stop, barShown, HeroPieceHeadInView), area);
         }
 
         // The Locate Button over the hero as it stands now: its halo on the picture, its chip only clear of the words' ink

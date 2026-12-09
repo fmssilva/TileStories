@@ -3679,6 +3679,34 @@
       "lab": []
     },
     {
+      "key": "ask_cta_line_poor",
+      "owner": "n:guideon",
+      "where": "The guide panel's head line on a place with no visit to show: an invitation to ask about it ({place}) (DC-127).",
+      "cells": [{"key": "en", "value": "Ask me about {place}"}, {"key": "pt", "value": "Pergunta-me sobre {place}"}],
+      "lab": []
+    },
+    {
+      "key": "ask_showing",
+      "owner": "n:guideon",
+      "where": "The guide's Mini while it shows a block of the card: the eyebrow over the sentence being said (DC-85).",
+      "cells": [{"key": "en", "value": "Showing you"}, {"key": "pt", "value": "A mostrar-te"}],
+      "lab": []
+    },
+    {
+      "key": "ask_showed",
+      "owner": "n:guideon",
+      "where": "A line of the conversation in the guide's panel: what the guide showed on the card ({what}) (DC-85).",
+      "cells": [{"key": "en", "value": "Showed you: {what}"}, {"key": "pt", "value": "Mostrei-te: {what}"}],
+      "lab": []
+    },
+    {
+      "key": "ask_back_to_chat",
+      "owner": "n:guideon",
+      "where": "The guide's Mini while it shows: the Up that opens the conversation again (DC-85).",
+      "cells": [{"key": "en", "value": "Back to our chat"}, {"key": "pt", "value": "Voltar à conversa"}],
+      "lab": []
+    },
+    {
       "key": "ask_head_min",
       "owner": "n:guideon",
       "where": "The guide panel's head: the visit's minutes before the guide's name (DC-40, DC-49).",

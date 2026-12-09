@@ -1,4 +1,4 @@
-// The tour's host on a wall: runner, voice, caption, saved place, told place, events.
+// The tour's host on a wall: runner, voice, caption, saved place, told place, events, conversations.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,7 +10,7 @@ using TileStories.Wall;
 
 namespace TileStories.Guide
 {
-    // The tour's host on a wall: runner, voice, caption, saved place, told place, events.
+    // The tour's host on a wall: runner, voice, caption, saved place, told place, events, conversations.
     // The tour's host on a wall: one per WallSession, on the session's object (GuideTourHost.Of(session); LivingRoomScene holds it
     // with its caption's document, its look and the voice's AudioSource). Thin: the rules decide, the runner plays, it wires them.
     //   - A tour of a place: its steps for this visitor (TourPlanRule.Told over the profile's Depth and Audience, a block's tags), each
@@ -63,6 +63,8 @@ namespace TileStories.Guide
 
         // The guide's voice and the tour's runner (null until the first tour or UseOutput)
         public GuideVoiceService Voice { get; private set; }
+        // The conversation on each place, this visit only (GuideThread, DC-85)
+        public GuideThreads Threads { get; } = new GuideThreads();
         public TourRunner Runner { get; private set; }
 
         // The place toured now (null before the first tour) and the line being said ("" before)

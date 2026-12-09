@@ -971,3 +971,6 @@
 .poi-card__hero-piece { margin-left: var(--ts-space-2); margin-right: var(--ts-space-2); margin-bottom: var(--ts-space-4); flex-shrink: 0; }
 .poi-card--piece-over-hero .poi-card__hero-piece { margin-top: var(--ts-hero-piece-over); }
 .poi-card--piece-over-hero .card-hero__foot { padding-bottom: var(--ts-hero-piece-room); }
+
+/* The light on a block the guide shows (CardShowMark, DC-85): the spotlight ring in the CTA gold, its halo the App tab's light */
+.card-show__ring { border-color: var(--ts-wall-mark); }

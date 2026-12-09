@@ -9,7 +9,9 @@ namespace TileStories.Services
     // the card or glass over the camera, a tail down, up, left or right or none (one size, --ts-bubble-tail), signed with the guide's
     // spark and name (Signed: On), its words, an actions slot. Form: a speech bubble, or Floating (the beat card: more room); Secret: the
     // psst bubble (narrower, caption words, a thin accent outline). Premium: its own ground and a drawn triangle tail; Playful's solid
-    // bubble: TsRoughFrame (the hand generator: face, lip, line and the tail in one outline).
+    // bubble: TsRoughFrame (the hand generator: face, lip, line and the tail in one outline). In a conversation (the guide's panel, DC-85):
+    // Mine is the visitor's own words (at the right, the accent ground, unsigned); Note is a small line between them (centred, the
+    // field's raised ground, caption words, an optional picture at its start: "Showed you: ...").
     [UxmlElement]
     public partial class TsBubble : VisualElement
     {
@@ -24,6 +26,7 @@ namespace TileStories.Services
         private readonly Label _who = new() { name = "who", pickingMode = PickingMode.Ignore };
         private readonly Label _words = new() { name = "words", pickingMode = PickingMode.Ignore };
         private readonly VisualElement _actions = new() { name = "actions" };
+        private readonly VisualElement _picture = new() { name = "picture", pickingMode = PickingMode.Ignore };
         private string _tailSide = "none", _surface = "solid";
 
         public TsBubble() : this("") { }
@@ -41,11 +44,14 @@ namespace TileStories.Services
             _sign.Add(new TsIcon("spark"));
             _who.AddToClassList(Block + "__who");
             _sign.Add(_who);
+            _picture.AddToClassList(Block + "__picture");
+            _picture.style.display = DisplayStyle.None;
             _in.Add(_sign);
             _words.AddToClassList(Block + "__text");
             _in.Add(_words);
             _actions.AddToClassList(Block + "__acts");
             _in.Add(_actions);
+            hierarchy.Add(_picture);
             hierarchy.Add(_in);
             Words = words;
             Who = who;
@@ -64,6 +70,24 @@ namespace TileStories.Services
 
         // The guide's spark and name at its start (Signed: On)
         [UxmlAttribute] public bool Unsigned { get => ClassListContains(Block + "--unsigned"); set => EnableInClassList(Block + "--unsigned", value); }
+        // The visitor's own words in a conversation
+        [UxmlAttribute] public bool Mine { get => ClassListContains(Block + "--mine"); set => EnableInClassList(Block + "--mine", value); }
+        // A small line between the words of a conversation
+        [UxmlAttribute] public bool Note { get => ClassListContains(Block + "--note"); set => EnableInClassList(Block + "--note", value); }
+
+        // A small picture at the bubble's start (null: none)
+        public Texture2D Picture
+        {
+            get => _pictureTexture;
+            set
+            {
+                _pictureTexture = value;
+                _picture.style.backgroundImage = value != null ? new StyleBackground(value) : new StyleBackground(StyleKeyword.None);
+                _picture.style.display = value != null ? DisplayStyle.Flex : DisplayStyle.None;
+            }
+        }
+        private Texture2D _pictureTexture;
+
         // Floating on its own over the page (the beat card): more room between its parts
         [UxmlAttribute] public bool Floating { get => ClassListContains(Block + "--form-floating"); set => EnableInClassList(Block + "--form-floating", value); }
         // The Secret line's psst bubble

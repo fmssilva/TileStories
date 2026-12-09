@@ -109,8 +109,8 @@ namespace TileStories.Editor.Tests
             var node = Node("1.2.1");
             var rows = node.RowsOf("ap:look").ToList();
             var live = rows.Skip(1).Where(r => EditorRowDispatch.IsLive(Index, node, r)).ToList();
-            // - the glass rows (U-AT1) are sliders on the theme asset, not knob choices
-            var choices = live.Take(live.Count - 1).Where(r => !GlassRows.TokenOf.ContainsKey(r.Id)).ToList();
+            // - the glass rows (U-AT1) are sliders on the theme asset, not knob choices; a read-only line (Gold ink, U-DC5) is no choice
+            var choices = live.Take(live.Count - 1).Where(r => !GlassRows.TokenOf.ContainsKey(r.Id) && r.Kind != EditorIndex.KindPassive).ToList();
             Assert.AreEqual(("app.design-system.looks.styles", "app.design-system.looks.formats-the-tablet-layout"), (rows[0].Id, live.Last().Id),
                 "precondition: Styles first, Formats the last built row");
             Assert.AreEqual(choices.Count - 1, choices.Count(r => DesignRows.KnobOf(r) != null), "precondition: the other built, bound rows are Bright light and the knobs");
@@ -130,6 +130,8 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(("passive", live.Last().Name, DesignRows.FormatsLine(Table)), (formats.Family, formats.Label, formats.Value),
                 "the Formats line is read only: the theme's four formats, each with its column and type factor");
             StringAssert.Contains("Tablet, portrait (column 640px, type 1.4)", formats.Value);
+            var gold = drawn.Single(x => x.Id == "app.design-system.looks.gold-ink");
+            Assert.AreEqual(("passive", "Gold ink"), (gold.Family, gold.Label), "Gold ink is a read-only line: the theme's --ts-gold-ink per look");
             CollectionAssert.AreEquivalent(GlassRows.TokenOf.Keys, drawn.Where(d => d.Family == "number").Select(d => d.Id),
                 "1.2.1's only sliders are the glass rows");
 

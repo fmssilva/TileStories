@@ -149,6 +149,9 @@ namespace TileStories.Data
 
         // Mini player > The guide's button with no tour (4.1; DC-45, DC-50): the lit Avatar button in the Mini while no tour plays
         public bool mini_cta = true;
+
+        // 7.1 The guide's panel > Show while talking (DC-85): a show folds the panel into the guide's Mini | the panel stays open
+        public string show_while_talking = AskOptions.ShowMini;
     }
 
     // The guide on a card's options (AskSettings)
@@ -157,6 +160,7 @@ namespace TileStories.Data
         public const string OverHero = "over_hero", AfterHero = "after_hero", Hidden = "hidden";
         public const string Lit = "lit", Ink = "ink";
         public const string Floating = "floating";
+        public const string ShowMini = "mini", ShowStay = "stay";
         public const int MostQuestions = 3;
     }
 

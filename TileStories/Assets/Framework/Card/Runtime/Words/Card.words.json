@@ -11,6 +11,20 @@
       "lab": []
     },
     {
+      "key": "show_block",
+      "owner": "",
+      "where": "The card's action the guide runs to show one of its blocks (the Editor's action list).",
+      "cells": [{"key": "en", "value": "Show a block"}, {"key": "pt", "value": "Mostrar um bloco"}],
+      "lab": []
+    },
+    {
+      "key": "show_media",
+      "owner": "",
+      "where": "The card's action the guide runs to show one of its pictures (the Editor's action list).",
+      "cells": [{"key": "en", "value": "Show a picture"}, {"key": "pt", "value": "Mostrar uma imagem"}],
+      "lab": []
+    },
+    {
       "key": "settings_appearance",
       "owner": "",
       "where": "The title of the group in the card's Aa settings that switches the app between its light and dark colours.",
