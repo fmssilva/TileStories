@@ -112,6 +112,12 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. Página: `design_r
 - [x] DC-103 · Ecrã inteiro: a linha de cima fica por baixo da zona segura, com a margem de todos os painéis (DC-56) · rec. · DC3b
 - [x] DC-104 · Quando a frase da barra não cabe (Playful), mostrar a curta «Ask me anything», nunca cortada a meio · rec. · DC3b
 - [x] DC-105 · Doc final DC3 aprovado («podes avançar com a implementação», Dev 09 dez): todas as recomendações do doc, DC-96..104, as 20 «rec.» antigas e as limpezas entre domínios DC-74/DC-88 → plano `U-DC_visitar_um_lugar_plano.md` U-DC4..11 · aprovado · chat
+- [x] DC-106 · «Gold ink»: Premium claro rgb(158,119,47), Playful claro rgb(160,120,69); escuros = `--ts-wall-mark` · aplicado U-DC5 84c3db6
+- [x] DC-107 · A imagem da mascote só numa classe do catálogo USS (`Mascots.uss`, `.ts-mascot--<id>`) posta pelo `MascotProfile.Dress`; o guarda só aceita esses dois ficheiros · aplicado U-DC5
+- [ ] DC-108 · Nível da voz por agora = envelope de padrão (`GuideVoiceWave.Level`); depois o RMS do clip a tocar no `GuideCapsule` (o `TsAvatarButton.Level` já recebe 0..1) · rec. · U-DC5
+- [x] DC-109 · Overlays: Sheet por omissão; Settings = Page; painel do guia = Floating e aceso (Cta) · aplicado U-DC4
+- [x] DC-110 · Até à linha 7.1.1 Character, todos os públicos veem a 1.ª mascote do catálogo (sem campo novo: o guide.schema não aceita extras) · aplicado U-DC5
+- [x] DC-111 · `TsHalo.Sparks`: uma peça que é uma cara (o Botão avatar) desliga os traços dourados da Playful · aplicado U-DC5
 
 ## Conflitos / por confirmar
 - [ ] DC-C3 · A faixa do pé do cartão sobe até ao pino Locate e deixa ~80 px vazios por cima da barra (I6 / WP) · rec.: pino ao lado da barra ou faixa só atrás da barra · DC2
