@@ -1,0 +1,162 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><title>DC2-S · Guia no lugar, ronda 3</title>
+<meta name="claude:search" content="Página de decisão em português, ronda 3 do Guia IA no cartão de um lugar (app de histórias sobre azulejos): botão avatar com luz CTA sempre e selo do que o toque faz, micro de voz (tocar ou premir e segurar) com estudo de apps de mensagens, conversa no painel que se recolhe no Mini do guia quando ele mostra um bloco, meio ecrã sem barra opaca, Sub-row com ⌄ pequeno na linha, barra de várias linhas, marcador sempre guiado pelo contentor do mundo em vez do pino verde.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{font:15px/1.45 system-ui,Segoe UI,sans-serif;margin:0;background:#f4f1ea;color:#1d1a15}
+main{max-width:1180px;margin:0 auto;padding:24px}
+h1{font-size:26px;margin:0 0 4px}h2{margin:36px 0 10px;border-bottom:2px solid #d9cfbd;padding-bottom:4px}h3{margin:16px 0 8px}
+.lead{color:#5a5246}
+.scr{display:flex;gap:22px;align-items:flex-start;background:#fff;border-radius:14px;padding:14px;margin:14px 0;box-shadow:0 2px 8px rgba(0,0,0,.06);flex-wrap:wrap}
+.pics{display:flex;gap:14px;flex-wrap:wrap}.pics img{width:210px;border-radius:12px;display:block;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+figure{margin:0}figcaption{font-size:12.5px;color:#5a5246;margin-top:6px;max-width:220px}
+.rec{background:#1f6f43;color:#fff;font-size:11px;padding:2px 6px;border-radius:6px}
+.newel{background:#b5651d;color:#fff;font-size:11px;padding:2px 6px;border-radius:6px}
+ul{margin:0;padding-left:18px}li{margin:3px 0}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:13.5px}td,th{border:1px solid #e3dccd;padding:6px 8px;vertical-align:top;text-align:left}
+.tree{font:12.5px/1.5 Consolas,monospace;background:#fff;border-radius:10px;padding:10px 14px;white-space:pre;overflow-x:auto}
+.new{color:#1f6f43;font-weight:600}.chg{color:#b5651d;font-weight:600}.del{color:#9b2c1a;text-decoration:line-through}
+.dec{background:#fff;border-left:4px solid #1f6f43;border-radius:8px;padding:10px 14px;margin:10px 0}
+code{font-size:12.5px}
+</style></head><body><main>
+<h1>DC2-S · Guia no lugar, ronda 3</h1>
+<p class="lead">Os teus comentários à DC2-R (DC-75..82) na maqueta. Telemóvel ao alto · Premium claro · EN · M · Paço da Ribeira · peças da tab App injetadas numa cópia limpa do Lab (nada gravado no src). ~8 min.</p>
+
+<h2>O que muda</h2>
+<div class="dec"><ul>
+<li><b>Botão Guia IA</b> (DC-75/76): a luz CTA dourada fica sempre, também Selecionado e a falar. O selo diz o que o toque faz: ▶ começa/retoma · ❚❚ pausa · ■ para. A voz vê-se no aro e na cara. → <b>Recomendado: sim</b></li>
+<li><b>Micro</b> (DC-78): o painel escurece com o guia a ouvir e «Listening…». Há duas maneiras: <b>tocar</b> (grava · ❚❚ · 🗑 · ↑) ou <b>premir e segurar</b> (largar envia, arrastar ‹ cancela, arrastar ⌃ tranca). → <b>Recomendado: as duas</b>, como no WhatsApp e no Telegram</li>
+<li><b>Conversa</b> (DC-77): a conversa fica no painel. Quando o guia mostra um bloco, o painel recolhe-se sozinho no <b>Mini do guia</b> e o cartão vai até lá, com o bloco aceso. ⌃ volta à conversa. → <b>Recomendado: sim</b>, com as ações <code>show_block</code> e <code>show_media</code> no registo</li>
+<li><b>Meio ecrã</b> (DC-79): sai a barra opaca do pé; fica só o botão Guia a flutuar em baixo à esquerda. → <b>Recomendado: sim</b></li>
+<li><b>Sub-row</b> (DC-82): o desenho r11 passa a ser o padrão da tab App. O ⌄ fica pequeno (26), meio transparente, sentado no meio da linha. → <b>Recomendado: sim</b></li>
+<li><b>Enter</b> (DC-81): a barra cresce até 3 linhas. Enter faz linha nova e ↑ envia. → <b>Recomendado: sim</b></li>
+<li><b>Marcador sempre guiado</b> (DC-80): sai o pino verde do cartão. Com o cartão a meio ecrã, o lugar escolhido fica num contentor do mundo implícito: à vista = marcador Selecionado; fora do ecrã = brilho na borda + seta, sempre. → <b>Recomendado: dono = domínio contentor do mundo</b></li>
+</ul></div>
+
+<h2>1 · Botão Guia IA · ronda 3</h2>
+<div class="scr"><div class="pics">
+<figure><img src="dc2s_guia/s01_board_av.jpg" alt=""><figcaption>1 · Estados × sítios, com a voz em baixo <span class="rec">RECOMENDADO</span></figcaption></figure>
+<figure><img src="dc2s_guia/s07_show1.jpg" alt=""><figcaption>2 · A falar e Selecionado: a luz CTA fica; selo ❚❚</figcaption></figure>
+</div><ul style="flex:1;min-width:280px">
+<li><b>Luz CTA sempre</b> (DC-75): o anel dourado (AT-43) em todos os estados. Selecionado continua a pintar a cara de acento por baixo da luz.</li>
+<li><b>Selo = o que o toque faz</b> (DC-76): sem visita ▶ começa · a falar ❚❚ pausa · em pausa ▶ retoma · a ouvir ■ para de ouvir · a pensar ■ para.</li>
+<li><b>A voz</b>: o aro de progresso engrossa de 3 até 6 pt com o nível da voz e a cara cresce até 6 %. Com Reduzir movimento fica parado.</li>
+<li>Saem os selos de estado (ondas, micro, ⋯): o estado já se vê no aro (progresso, arco a rodar, dois anéis a ouvir).</li>
+<li>Unity: <code>TsAvatarButton</code> lê o nível da voz (RMS do <code>AudioSource</code> do guia, ~20 por segundo) para <code>--lv</code> (largura do aro e escala da cara).</li>
+</ul></div>
+
+<h2>2 · Micro (DC-78)</h2>
+<h3>Estudo rápido · as 3 melhores ideias</h3>
+<ul>
+<li><b>1 · Premir e segurar, arrastar para cancelar, arrastar para cima para trancar.</b> É o padrão do WhatsApp desde 2017, também no Telegram. <a href="https://www.macrumors.com/2017/11/28/whatsapp-locked-audio-recording-update/">MacRumors</a> · <a href="https://www.trustedreviews.com/news/whatsapp-make-voice-messaging-much-easier-heres-3335369">Trusted Reviews</a></li>
+<li><b>2 · Trancado = pausa, retoma e ouvir antes de enviar</b> (▶ · forma de onda · 🗑 · enviar). WhatsApp 2022; Telegram 2024 (⏸ pausa, tocar no micro retoma). <a href="https://about.fb.com/news/2022-03/new-voice-message-features-on-whatsapp/">Meta</a> · <a href="https://thenextweb.com/news/how-to-preview-whatsapp-voice-messages">The Next Web</a> · <a href="https://techcrunch.com/2024/01/23/telegram-is-rolling-out-view-once-voice-and-video-messages/">TechCrunch</a></li>
+<li><b>3 · Cortar o guia a meio da frase e um orbe que reage à voz.</b> No ChatGPT voz e no Gemini Live falas por cima e ele para; o orbe mexe com a voz. Aqui o orbe é o Botão Guia (aro e cara), e tocar nele enquanto fala para-o. <a href="https://techcrunch.com/2024/08/13/gemini-live-first-look-better-than-talking-to-siri-but-worse-than-id-like">TechCrunch · Gemini Live</a> · <a href="https://techcrunch.com/2026/07/08/openai-releases-new-voice-models-for-more-natural-live-conversations/">TechCrunch · OpenAI voz</a> · <a href="https://www.tomsguide.com/ai/google-gemini/google-gemini-live-vs-chatgpt-4o-voice-which-ai-assistant-could-win">Tom's Guide</a></li>
+</ul>
+<div class="scr"><div class="pics">
+<figure><img src="dc2s_guia/s02_mic_rec.jpg" alt=""><figcaption>3 · Tocar: grava; véu «Listening…»; ● tempo + onda; ❚❚ grande a pulsar, 🗑, ↑ <span class="rec">RECOMENDADO</span></figcaption></figure>
+<figure><img src="dc2s_guia/s03_mic_paused.jpg" alt=""><figcaption>4 · Em pausa: ▶ ouvir · onda · tempo; 🗑 · ● continuar · ↑</figcaption></figure>
+<figure><img src="dc2s_guia/s04_mic_hold.jpg" alt=""><figcaption>5 · Premir e segurar: micro grande sob o dedo, «‹ Slide to cancel», cadeado por cima</figcaption></figure>
+<figure><img src="dc2s_guia/s05_board_mic.jpg" alt=""><figcaption>6 · Os estados todos</figcaption></figure>
+</div><ul style="flex:1;min-width:260px">
+<li><b>Véu</b>: o painel escurece (tinta 94 %, sem desfoque, porque o Unity não tem) e mostra o guia a ouvir (L) + «Listening…». O tempo fica na linha de gravação, uma só vez. A conversa fica por baixo, à espera.</li>
+<li><b>Tocar no micro</b> → grava. Linha 1: ● tempo + onda. Linha 2: 🗑 · ❚❚ (grande, a pulsar) · ↑ enviar.</li>
+<li><b>❚❚</b> → pausa. Linha 1: ▶ ouvir · onda (a parte ouvida a cheio) · tempo. Linha 2: 🗑 · ● continuar · ↑.</li>
+<li><b>Premir e segurar</b> → grava enquanto seguras; largar envia; arrastar ‹ até ao lixo cancela; arrastar ⌃ até ao cadeado tranca (passa a «Tocar»).</li>
+<li><b>Enviar</b> → a voz vira texto na conversa como mensagem do visitante (com ▶ para a ouvir) e o guia responde.</li>
+<li>Vermelho da gravação: <code>#c22f35</code>, 5,2:1 no painel e 5,6:1 com o branco por cima (o vermelho comum, <code>#e5484d</code>, dava só 3,6).</li>
+<li>Tab App: <span class="newel">NOVO</span> elemento «Voice recorder» (1.2.4 Components), com os estados do quadro 6; som e vibração no início, no cancelar e no enviar.</li>
+</ul></div>
+
+<h2>3 · Conversa que mostra (DC-77)</h2>
+<div class="scr"><div class="pics">
+<figure><img src="dc2s_guia/s06_chat.jpg" alt=""><figcaption>7 · A resposta fica no painel; chips «Yes, show me»</figcaption></figure>
+<figure><img src="dc2s_guia/s07_show1.jpg" alt=""><figcaption>8 · O guia mostra: o painel recolhe-se no Mini do guia, o cartão vai à foto, a foto e a torre acesas <span class="rec">RECOMENDADO</span></figcaption></figure>
+<figure><img src="dc2s_guia/s08_show2.jpg" alt=""><figcaption>9 · Segundo bloco: «Then &amp; now», o Mini segue com a frase</figcaption></figure>
+<figure><img src="dc2s_guia/s09_chat_back.jpg" alt=""><figcaption>10 · ⌃ no Mini: a conversa volta, com «Showed you…» onde ele mostrou</figcaption></figure>
+</div><ul style="flex:1;min-width:260px">
+<li>A conversa vive no painel. Recolher = Mini do guia (botão a falar + a frase dita + ⌃). Abrir = a conversa, no sítio onde ficou.</li>
+<li>Quando o guia quer mostrar, o painel recolhe-se sozinho, o cartão desliza até ao bloco, e o bloco e o ponto acendem com o Destaque (<code>--ts-highlight</code>, o mesmo de <code>guide/highlight.js</code>).</li>
+<li>No fim da fala o Mini fica (a última frase + ⌃). Não volta sozinho ao painel, para o visitante ficar a ver.</li>
+<li>Na conversa fica uma linha «Showed you: …» com a miniatura; tocar nela volta a mostrar.</li>
+</ul></div>
+<h3>O que falta ao agente</h3>
+<table>
+<tr><th>Peça</th><th>Hoje</th><th>Falta</th></tr>
+<tr><td>Ferramentas do agente</td><td>Lab <code>agent/tools.js</code> (AGTOOLS): <code>search_library</code>, <code>find</code>, <code>show_links</code>, <code>highlight_points</code>, <code>open_feature</code>, <code>navigate_to</code>, <code>list_add</code>, <code>start_tour</code>, <code>set_time</code>, <code>show_today</code>, <code>show_how</code>. Separadas do registo de ações</td><td>Cada ferramenta passa a chamar uma ação do registo (Lab <code>actionDef</code>, Unity <code>ActionRegistry</code>/<code>ActionDef</code>). O agente só pode fazer o que um botão pode fazer</td></tr>
+<tr><td>Mostrar dentro do cartão</td><td>não existe (<code>navigate_to</code> leva a outro lugar)</td><td><span class="newel">NOVO</span> <code>show_block</code> (bloco, ponto opcional) e <code>show_media</code> (média, momento ou ponto), registadas pelo Cartão; correm sobre o cartão aberto</td></tr>
+<tr><td>Painel → Mini</td><td>o Mini do cartão existe (<code>GuideCapsule</code>, Lab <code>guide/capsule.js</code>)</td><td>uma regra do Guia: uma ação <code>show_*</code> do agente recolhe o painel no Mini do guia e o fim da fala deixa-o lá</td></tr>
+<tr><td>Conversa que dura</td><td>Lab: o fio vive no painel e perde-se ao fechar; Unity: sem agente</td><td>o fio guardado por lugar na sessão (visitante · guia · «Showed you»), lido pelo painel e pelo Mini</td></tr>
+<tr><td>Unity</td><td>sem agente; <code>GuideActions</code> «tour», «guide»; <code>AppShellActions</code> «menu»</td><td>o agente entra no plano do Guia IA; as ações <code>show_*</code> e a regra servem já ao tour (o tour também mostra blocos)</td></tr>
+</table>
+
+<h2>4 · Meio ecrã sem barra (DC-79) e Sub-row (DC-82)</h2>
+<div class="scr"><div class="pics">
+<figure><img src="dc2s_guia/s10_half.jpg" alt=""><figcaption>11 · Meio ecrã: sem o pé opaco, sem o pino; só o botão Guia a flutuar <span class="rec">RECOMENDADO</span></figcaption></figure>
+<figure><img src="dc2s_guia/s11_sub.jpg" alt=""><figcaption>12 · Sub-row r11 + ⌄ 26 pt meio transparente no meio da linha <span class="rec">RECOMENDADO</span></figcaption></figure>
+</div><ul style="flex:1;min-width:260px">
+<li>Meio ecrã: o pé do cartão (<code>.ts-sheet__foot</code>, 89 pt opacos) sai quando não há barra; o conteúdo corre até ao fundo por baixo do botão.</li>
+<li>Sub-row: a linha de acento é o rebordo de cima da placa (DC-60). O ⌄ fica no meio dela, por cima do espaço entre itens, nunca em cima de um item. Disco a 45 % do painel, aro fino a 45 % → a linha vê-se através dele e não fica cortada.</li>
+<li>Tab App: <span class="chg">MUDA</span> 1.2.4 Sub-row: este é o padrão (opção «Close: on the rim, middle»).</li>
+</ul></div>
+
+<h2>5 · Enter na barra (DC-81)</h2>
+<div class="scr"><div class="pics">
+<figure><img src="dc2s_guia/s12_multi.jpg" alt=""><figcaption>13 · Duas linhas escritas, teclado com Enter = linha nova, ↑ envia <span class="rec">RECOMENDADO</span></figcaption></figure>
+</div><ul style="flex:1;min-width:260px">
+<li>A barra cresce de 1 até 3 linhas e depois passa a deslizar por dentro. O micro passa a ↑ assim que há texto.</li>
+<li><b>Lab</b>: <code>&lt;textarea rows="1" enterkeyhint="enter"&gt;</code>, com a altura a seguir o <code>scrollHeight</code> até 3 linhas. Enter não envia (sem <code>keydown</code> a enviar); só o ↑ envia. Num teclado físico, Ctrl/⌘+Enter envia.</li>
+<li><b>Unity</b>: <code>TextField</code> com <code>multiline = true</code> e altura até 3 linhas (o <code>TsField</code> ganha o modo). <code>TouchScreenKeyboard.Open(text, TouchScreenKeyboardType.Default, multiline: true)</code>: no Android e no iOS o Enter faz linha nova; o envio é só o ↑ (<code>TsIconButton</code> «send»).</li>
+<li>Tab App: <span class="chg">MUDA</span> Text field: opção «Lines: 1 / up to 3».</li>
+</ul></div>
+
+<h2>6 · Marcador sempre guiado (DC-80)</h2>
+<div class="scr"><div class="pics">
+<figure><img src="dc2s_guia/s13_mk_in.jpg" alt=""><figcaption>14 · Meio ecrã, o lugar à vista: o marcador dele no mundo, sem pino no cartão <span class="rec">RECOMENDADO</span></figcaption></figure>
+<figure><img src="dc2s_guia/s14_mk_off.jpg" alt=""><figcaption>15 · O lugar fora do ecrã: brilho na borda + seta do lado dele, sempre</figcaption></figure>
+</div><ul style="flex:1;min-width:260px">
+<li>Hoje há duas maneiras de encontrar o lugar: o pino verde do cartão («Show me where it is», um toque) e o guia de borda do mundo (só para o painel aberto e o balão do tour). Fica uma só, sempre ligada.</li>
+<li>Com o cartão a meio ecrã e a câmara à vista, o lugar escolhido entra num <b>contentor do mundo implícito</b> (sem painel). À vista: o marcador desenha o estado Selecionado (já existe: <code>world.js drawWallPoint</code>). Fora do ecrã: as fases de sempre (Edge · Squeeze · Burst) com o brilho e a seta (AT-41/42).</li>
+<li>«Ecrã» = a parte da câmara que se vê <b>acima do cartão</b>. Um marcador escondido por baixo do meio ecrã conta como fora, e a seta aponta para baixo (é o caso do print 11: o Paço fica por trás do cartão).</li>
+<li>Ecrã inteiro e Mini: a câmara não está à vista, nada guia.</li>
+</ul></div>
+<h3>O que existe</h3>
+<table>
+<tr><th>Peça</th><th>Lab</th><th>Unity</th></tr>
+<tr><td>Guia de borda (Em vista · Edge · Squeeze 2 m · Burst 4 m · Rest)</td><td><code>world/edge-guide.js</code>; componente «Edge indicator» em <code>components/nav.js</code> (1.2.11 Guiding to the place)</td><td><code>Wall/Runtime/Rules/World/EdgeGuideRule.cs</code> + <code>Services/Runtime/Ui/Components/Edge/EdgeIndicatorView.cs</code>; um só cliente: <code>WallPanelView</code> (o painel aberto)</td></tr>
+<tr><td>Plano</td><td colspan="2"><code>proj_guides/domains/world-container/_world-container.md</code>: seta + brilho AT-41/42/43, lista de clientes, WC-L2 / WC-U2. AT-24 = estados gerais «apontar para o lado / guiar ao marcador»</td></tr>
+<tr><td>Pino do cartão</td><td><code>card/locate.js</code>, <code>components/card.js</code> locatePin; Editor 4.6 «Locate button»</td><td><code>Card/Runtime/Navigation/Screen/LocatePin.cs</code>, <code>LocateFabView.cs</code>, <code>Card/Runtime/Rules/Navigation/LocateFabRule.cs</code>, <code>CardConfigData</code> (Locate), <code>NavBarRule.LocateButton</code>, <code>POIEditorToolWindow.CardLocate.cs</code> + os testes</td></tr>
+</table>
+<div class="dec"><b>Proposta · dono = domínio contentor do mundo</b> → <b>Recomendado</b>
+<ul>
+<li><span class="new">NOVO</span> cliente do guia de borda: «o lugar escolhido, cartão a meio ecrã». Entra na lista de clientes do plano WC, ao lado do painel aberto e do balão do tour.</li>
+<li><span class="new">NOVO</span> Unity: um contentor implícito (sem painel) que dá a <code>EdgeGuideRule.Of</code> o ponto do lugar e mostra o <code>EdgeIndicatorView</code>. A regra fica igual; muda só quem a chama.</li>
+<li><span class="chg">MUDA</span> Cartão: diz ao mundo «escolhido = este lugar, cartão a meio ecrã / não».</li>
+<li><span class="del">SAI</span> Pino do cartão: <code>LocatePin</code>, <code>LocateFabView</code>, <code>LocateFabRule</code> (+ testes), a parte Locate de <code>CardConfigData</code>/<code>NavBarRule</code>, as linhas 4.6 «Locate button» e o separador <code>CardLocate</code> do Editor; Lab <code>card/locate.js</code> + locatePin.</li>
+<li>Limpeza entre domínios (Cartão + Contentor do mundo) → precisa do teu OK antes de ir para o Unity.</li>
+</ul></div>
+
+<p class="lead">Contraste medido nos píxeis: tempo vermelho 5,2 · «Listening…» 16,4 · «Slide to cancel» 11,5 · frase do Mini 17,0 · «SHOWING YOU» 11,5 · «Showed you…» 9,9 · texto de 3 linhas 16,7 · ⌄ da Sub-row 12,1.</p>
+<p class="lead">Print 15: a parede ampliada só para pôr o Paço fora do ecrã na maqueta (na câmara real basta virar o telemóvel).</p>
+
+<h2>Quatro dimensões · só onde muda</h2>
+<table>
+<tr><th>Dimensão</th><th>Muda</th></tr>
+<tr><td>Desenho (tab App)</td><td><span class="chg">MUDA</span> Botão avatar (luz CTA sempre, selo = toque, voz no aro e na cara) · <span class="newel">NOVO</span> Voice recorder · <span class="chg">MUDA</span> Sub-row (⌄ na linha) · <span class="chg">MUDA</span> Text field (até 3 linhas) · <span class="del">SAI</span> Locate pin</td></tr>
+<tr><td>Editor</td><td>7.1 Guia › Painel: «Show while talking: Mini» (por omissão ligado) · 1.3.1 Ações: <code>show_block</code>, <code>show_media</code> · 1.2.11: novo cliente «chosen place at Half» · <span class="del">SAI</span> 4.6 Locate button</td></tr>
+<tr><td>Código</td><td>
+<div class="tree">Framework/
+  Services/Runtime/Ui/Components/
+    <span class="chg">TsAvatarButton</span>       luz CTA sempre, --lv
+    <span class="new">TsVoiceRecorder</span>      tocar / segurar / pausa
+    <span class="chg">TsField</span>              multiline até 3
+  Card/Runtime/Actions/
+    <span class="new">CardShowActions</span>      show_block, show_media
+  Card/Runtime/Navigation/Screen/
+    <span class="del">LocatePin, LocateFabView</span>
+  Guide/Runtime/Agent/
+    <span class="new">GuideShowRule</span>        painel → Mini enquanto mostra
+    <span class="new">GuideThread</span>          a conversa por lugar
+  Wall/Runtime/World/
+    <span class="new">ChosenPlaceGuide</span>     contentor implícito → EdgeGuideRule</div></td></tr>
+<tr><td>Dados</td><td>Framework: as duas ações. App: «Show while talking». Visitante: o fio da conversa por lugar (sessão). Sai a configuração Locate do cartão.</td></tr>
+</table>
+</main></body></html>
