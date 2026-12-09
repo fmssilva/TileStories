@@ -4,20 +4,20 @@ Limites: o corpo do cartão: herói (imagem, título, parallax e esvair), blocos
 Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. Página: `design_review/dc1_detail_card.html` (prints `dc1/`).
 
 ## Decisões
-- [ ] DC-01 · Herói: a imagem enche o que o cartão mostra (meio ecrã = a altura do meio; ecrã inteiro = o ecrã todo); ao pé: sobretítulo · título · linha da categoria · uma só ação focal «Start the guide · N min» com o Azu, igual no Premium e no Playful (WP-134) · rec. · DC1 · card/hero.js, guide/hero-start.js
+- [x] DC-01 · Herói: a imagem enche o que o cartão mostra (meio ecrã = a altura do meio; ecrã inteiro = o ecrã todo); ao pé: sobretítulo · título · linha da categoria · uma só ação focal «Start the guide · N min» com o Azu, igual no Premium e no Playful (WP-134) · rec. · DC1 · card/hero.js, guide/hero-start.js
 - [ ] DC-02 · Sem pílula «Listen» no herói: o áudio toca no bloco Audio Guide (secção Ouvir); o Unity tira o aspeto Audio Guide › Hero Chip e a palavra `hero_listen` (o Lab já a tirou; `_3.3` §8.3 D5); acaba a faixa escura vazia por baixo do «Listen» no meio ecrã · rec. · DC1 · card/blocks.js (KOPT.header sem listen)
-- [ ] DC-03 · Herói ao rolar: a imagem em parallax (0,45), as palavras sobem mais depressa e esvaem nos primeiros 60 % (Scroll depth = Words lift away, papel Parallax da tab App; parado com Reduzir movimento); com uma folha empilhada por cima o título não aparece (ST-86, ST-88) · rec. (mantido) · DC1 · card/hero.js heroDepth
+- [x] DC-03 · Herói ao rolar: a imagem em parallax (0,45), as palavras sobem mais depressa e esvaem nos primeiros 60 % (Scroll depth = Words lift away, papel Parallax da tab App; parado com Reduzir movimento); com uma folha empilhada por cima o título não aparece (ST-86, ST-88) · rec. (mantido) · DC1 · card/hero.js heroDepth
 - [ ] DC-04 · Ordem dos blocos: por família — Sobre → Histórias → Média → Ouvir → Jogar → Visitar; o Cabeçalho sempre primeiro; «See it as» logo a seguir ao herói (filtra o cartão todo); framework por omissão `block_order` = `by_family` (hoje `end_families_last`) · rec. · DC1 · card/sections.js
-- [ ] DC-05 · «Stories here» (as histórias que passam pelo lugar) entra na secção Histórias, depois do bloco História; sem bloco História, a prateleira é a secção Histórias, a seguir a Sobre · rec. · DC1 · story shelf (6.4)
-- [ ] DC-06 · «Up next» no fim de cada secção desligado por omissão (4.2 › Next Up = Off): a barra de secções e a rolagem já levam à seguinte (uma só maneira); a linha fica como opção · rec. · DC1 · D.card.secCfg.nextUp
+- [x] DC-05 · «Stories here» (as histórias que passam pelo lugar) entra na secção Histórias, depois do bloco História; sem bloco História, a prateleira é a secção Histórias, a seguir a Sobre · rec. · DC1 · story shelf (6.4)
+- [x] DC-06 · «Up next» no fim de cada secção desligado por omissão (4.2 › Next Up = Off): a barra de secções e a rolagem já levam à seguinte (uma só maneira); a linha fica como opção · rec. · DC1 · D.card.secCfg.nextUp
 - [ ] DC-07 · O bloco Guia («Meet … with the guide») não entra num cartão cujo herói já tem «Start the guide» (uma só entrada para o guia; 4.3 › The guide on a card) · rec. · DC1 · D.guide.block
 - [ ] DC-08 · «Listen» = o bloco Audio Guide na secção Ouvir: leitor curto (capa com ▶, título, tempo, 1×) e capítulos em chips numa faixa horizontal (Chapters = Chips por omissão; List rows fica opção) · rec. · DC1 · D.card.blockDefs.audio_guide.o.chapters
 - [ ] DC-09 · Perguntas sugeridas: faixa «Ask Azu» no fim da secção Sobre, até 3 chips do lugar (3.3.7 › Suggested questions) numa faixa horizontal com o Azu à esquerda; tocar abre o painel do guia com a pergunta (WP-135, AR-12); lugar sem perguntas = sem faixa; linhas novas em 4.3 › The guide on a card: «Suggested questions on the card» (Shown · Hidden) e «How many» (1-3, 3) · rec. · DC1 · novo (guide/ + card/)
-- [ ] DC-10 · Fundo por estilo: o cartão aberto usa o papel «Sheet glass» da tab App (Premium; valores ST-84/ST-86) e no Playful o papel sólido opaco; no Unity o `.poi-card__stack` deixa `card_glass.png` + `--ts-glass-ground` (claro 0,62) e lê o papel folha → acaba o cinzento do Playful a meio · rec. · DC1 · Unity PoiCard.uss
-- [ ] DC-11 · Blocos: cada bloco = sobretítulo do tipo (CA-08) + conteúdo; pré-visualização até metade da altura do ecrã inteiro; faixas só na horizontal (nada rola na vertical dentro do cartão); o bloco inteiro abre a sua página (`_3.3` §8.4) · rec. (mantido) · DC1 · card/blocks.js
-- [ ] DC-12 · Tempo no cartão: a linha de vida dentro dos Factos (built · lost · today; cada ponto leva a parede a esse ano); o bloco Linha do tempo só quando o lugar o tem · rec. (mantido) · DC1 · quick_facts.o.life
-- [ ] DC-13 · Estados vazios: secção sem blocos não aparece; a barra de secções só com ≥ 2 secções com conteúdo e ≥ `min_blocks`; lugar pobre (texto + 1 foto) = herói + Sobre + prateleira de histórias (se houver) + pé, sem barra · rec. · DC1 · card/sections.js barAfterHero
-- [ ] DC-14 · Fim do cartão = o pé «Learn more» (ligações do lugar, 3.3.6 › Learn more) + «Suggest a correction» · «Add something»; sai o «You have reached the end» (vinha do Next Up) · rec. · DC1 · feedback foot
+- [x] DC-10 · Fundo por estilo: o cartão aberto usa o papel «Sheet glass» da tab App (Premium; valores ST-84/ST-86) e no Playful o papel sólido opaco; no Unity o `.poi-card__stack` deixa `card_glass.png` + `--ts-glass-ground` (claro 0,62) e lê o papel folha → acaba o cinzento do Playful a meio · rec. · DC1 · Unity PoiCard.uss
+- [x] DC-11 · Blocos: cada bloco = sobretítulo do tipo (CA-08) + conteúdo; pré-visualização até metade da altura do ecrã inteiro; faixas só na horizontal (nada rola na vertical dentro do cartão); o bloco inteiro abre a sua página (`_3.3` §8.4) · rec. (mantido) · DC1 · card/blocks.js
+- [x] DC-12 · Tempo no cartão: a linha de vida dentro dos Factos (built · lost · today; cada ponto leva a parede a esse ano); o bloco Linha do tempo só quando o lugar o tem · rec. (mantido) · DC1 · quick_facts.o.life
+- [x] DC-13 · Estados vazios: secção sem blocos não aparece; a barra de secções só com ≥ 2 secções com conteúdo e ≥ `min_blocks`; lugar pobre (texto + 1 foto) = herói + Sobre + prateleira de histórias (se houver) + pé, sem barra · rec. · DC1 · card/sections.js barAfterHero
+- [x] DC-14 · Fim do cartão = o pé «Learn more» (ligações do lugar, 3.3.6 › Learn more) + «Suggest a correction» · «Add something»; sai o «You have reached the end» (vinha do Next Up) · rec. · DC1 · feedback foot
 
 ### Comentários DC1 (09 dez) — o domínio passa a «Visitar um lugar»: cartão + Média + Guia no lugar
 - [ ] DC-15 · «Listen» sai do herói e deixa de ser secção de 1.º nível; o áudio vai para dentro da Média (ver DC-17); capítulos em lista como hoje · Dev 09 dez (comentários DC1) · card/hero.js, card/blocks
@@ -44,20 +44,20 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. Página: `design_r
 - [ ] DC-35 · Arquiteto (prints DC2-M): na Sub-row as palavras «Gallery» e «Then & now» tocam-se → espaço mínimo entre palavras; a palavra «Guide» do botão aceso corta-se no fundo da barra; o bloco 360 aparece vazio (cinzento) na maqueta → corrigir na maqueta integrada · Arq. 09 dez · DC2
 
 - [ ] DC-40 · «Start the guide» sai do herói: a linha de cima do painel do guia é a entrada única da visita (▶ aceso + «Tap and I'll show you <lugar>» + minutos); a cabeça do painel sobe por cima do pé do herói e vê-se a meio ecrã; substitui a ação de DC-01 e WP-134 · rec. (🔔 mexe em decisões tomadas) · DC2-G · guide/place-panel.js
-- [ ] DC-41 · Painel do guia no cartão (depois do herói): superfície do painel do guia + estado novo da tab App «Panel › CTA (aceso)» (aro + halo AT-43); cabeça, «Try asking» (até 3), «…or ask me anything», campo + micro; estados a escrever (acima do teclado), a ouvir, resposta no painel com 3 seguimentos, visita a correr (⏸ + tira WP-123); substitui o bloco Guia (DC-07) · rec. · DC2-G
-- [ ] DC-42 · A faixa «Ask Azu» no fim de Sobre (DC-09) sai: as perguntas vivem no painel do guia e nas ofertas · rec. · DC2-G
+- [x] DC-41 · Painel do guia no cartão (depois do herói): superfície do painel do guia + estado novo da tab App «Panel › CTA (aceso)» (aro + halo AT-43); cabeça, «Try asking» (até 3), «…or ask me anything», campo + micro; estados a escrever (acima do teclado), a ouvir, resposta no painel com 3 seguimentos, visita a correr (⏸ + tira WP-123); substitui o bloco Guia (DC-07) · rec. · DC2-G
+- [x] DC-42 · A faixa «Ask Azu» no fim de Sobre (DC-09) sai: as perguntas vivem no painel do guia e nas ofertas · rec. · DC2-G
 - [ ] DC-43 · Botão Guia = 1.º item da barra do cartão, aceso (NB-18), sem deformar; abre o painel do guia a crescer do botão com o cartão parado (AR-11/14); com o painel do cartão à vista só foca o campo; substitui o ✦ flutuante da NB-07 no cartão · rec. · DC2-G
 - [ ] DC-44 · Meio ecrã: a cara do Azu (CTA, 52 pt) flutua em baixo à esquerda, simétrica ao pino, só quando a cabeça do painel sai de vista; toque abre o painel por cima · rec. · DC2-G
 - [ ] DC-45 · Mini (só Mini e tablet + Mini) sem visita: a cara do Azu acesa no lugar da cápsula (WP-20); toque abre o painel por cima do Mini com as perguntas do lugar e «Start the tour · N min»; com visita volta a cápsula · rec. · DC2-G
 - [ ] DC-46 · Contexto ao agente `{screen, stop, place, section, block{id,kind,title}, media{id,kind,caption,year}, tour{on,step}, audience, lens, language}`; o painel mostra «You're looking at / You're reading …»; perguntas: bloco à vista → secção → lugar → 2 genéricas da app · rec. · DC2-G · agent/agent.js
-- [ ] DC-47 · Perguntas por bloco `places/<id>.json › card.blocks[i].asks[]` (Editor 3.3.6 «Questions about it»); do lugar `tour.asks[]` (3.3.7); genéricas `guide.json › ask.generic_asks` · rec. · DC2-G
-- [ ] DC-48 · Ofertas leves: bolha do botão Guia (pergunta-chip + «Not now») sobre o que está à vista, no gestor de ofertas e ritmo 7.4 (1.ª após 3 min, depois 4-8 min, máx. 3 por visita, 3 «Not now» param); nunca com o guia a falar, painel aberto ou duas vezes na mesma secção; some em 8 s · rec. · DC2-G
-- [ ] DC-49 · Lugar pobre: a mesma cabeça com os minutos da visita feita do cartão e as 2 perguntas genéricas · rec. · DC2-G
-- [ ] DC-50 · Editor: 4.3 › The guide on a card: «The guide's panel» (Over the hero's foot · After the hero · Hidden), «Its look» (lit · Ink), «Questions shown» (0-3), «Or ask field»; saem «Guide block» e as linhas da DC-09; 4.6 «The Guide button» + «on a Half card»; 4.1 «Mini › The guide's button with no tour»; 7.5 › App context ganha «onde no cartão» · rec. · DC2-G
+- [x] DC-47 · Perguntas por bloco `places/<id>.json › card.blocks[i].asks[]` (Editor 3.3.6 «Questions about it»); do lugar `tour.asks[]` (3.3.7); genéricas `guide.json › ask.generic_asks` · rec. · DC2-G
+- [x] DC-48 · Ofertas leves: bolha do botão Guia (pergunta-chip + «Not now») sobre o que está à vista, no gestor de ofertas e ritmo 7.4 (1.ª após 3 min, depois 4-8 min, máx. 3 por visita, 3 «Not now» param); nunca com o guia a falar, painel aberto ou duas vezes na mesma secção; some em 8 s · rec. · DC2-G
+- [x] DC-49 · Lugar pobre: a mesma cabeça com os minutos da visita feita do cartão e as 2 perguntas genéricas · rec. · DC2-G
+- [x] DC-50 · Editor: 4.3 › The guide on a card: «The guide's panel» (Over the hero's foot · After the hero · Hidden), «Its look» (lit · Ink), «Questions shown» (0-3), «Or ask field»; saem «Guide block» e as linhas da DC-09; 4.6 «The Guide button» + «on a Half card»; 4.1 «Mini › The guide's button with no tour»; 7.5 › App context ganha «onde no cartão» · rec. · DC2-G
 - [ ] DC-51 · Arquiteto: na página única a barra é a mesma nas duas partes (Games com o ícone estrela da DC2-M; Guia da DC2-G), e a Média segue a DC2-M (mosaico), não o carrossel das maquetas DC2-G · Arq. 09 dez · DC2
 
 - [ ] DC-52 · Barra: no item aceso com disco elevado a palavra fica na linha das outras, dentro da barra · rec. · DC2 (página BqKkzHZhJdzX746DvSdADD)
-- [ ] DC-53 · Sub-row: espaço mínimo de 12 px entre tipos; o disco escolhido não se corta · rec. · DC2
+- [x] DC-53 · Sub-row: espaço mínimo de 12 px entre tipos; o disco escolhido não se corta · rec. · DC2
 
 ## Rejeitado / substituído
 - [ ] DC-54 · «Start the guide» sai do herói e passa a ser a cabeça do painel do guia (uma só entrada); muda DC-01 / WP-134 · Dev 09 dez ✅ · DC2 🔔1 · card/hero.js, guide
@@ -71,14 +71,14 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. Página: `design_r
 - [ ] DC-62 · Nenhuma imagem da mascote fixa no código: botões, caras e painéis leem a mascote escolhida no domínio Guia IA (mudar a mascote muda em todo o lado) · Dev 09 dez · comentário DC2 #16 · guide/mascot
 - [ ] DC-63 · Média sai deste domínio para um domínio próprio «Média» (MD): estudo fundo (visualizador por tipo em vidro mais transparente que o normal, Timeline, 3D ↔ 360 por divisões, mapa na parede, grafo de fluxos) · Dev 09 dez · comentários DC2 #7-#10, geral · decisions/media.md
 - [ ] DC-64 · Tab App 1.2.4 «Botão avatar» (novo; Unity `TsAvatarButton` a partir do `GuideCapsule`): cara da mascote escolhida + aro (tempo do tour) + selo (ação/estado); S 44 · M 52 · L 64; estados CTA · a falar · pausa · a ouvir · a pensar + Selecionado · rec. · DC2-R
-- [ ] DC-65 · Toque: na cabeça do painel o botão age (começar · pausa · retomar); noutros sítios sem tour abre o painel do guia a crescer do botão (DC-43/44/45); com tour pausa/retoma · rec. · DC2-R
-- [ ] DC-66 · Avatar Selecionado = acento por trás da mascote (AT-25); painel aberto = Selecionado; CTA+Selecionado = os dois · rec. · DC2-R
-- [ ] DC-67 · Uma só cabeça do painel do guia em todo o lado: avatar + linha + minutos; flutuante = M + ⌄ no recuo da linha de cima; «You're looking at» passa à 1.ª linha do corpo; sai «Or let me show you» · rec. · DC2-R
+- [x] DC-65 · Toque: na cabeça do painel o botão age (começar · pausa · retomar); noutros sítios sem tour abre o painel do guia a crescer do botão (DC-43/44/45); com tour pausa/retoma · rec. · DC2-R
+- [x] DC-66 · Avatar Selecionado = acento por trás da mascote (AT-25); painel aberto = Selecionado; CTA+Selecionado = os dois · rec. · DC2-R
+- [x] DC-67 · Uma só cabeça do painel do guia em todo o lado: avatar + linha + minutos; flutuante = M + ⌄ no recuo da linha de cima; «You're looking at» passa à 1.ª linha do corpo; sai «Or let me show you» · rec. · DC2-R
 - [ ] DC-68 · Barra de perguntar = caixa de pesquisa da tab App, palavra `ask_bar_ph` (EN · PT) em 7.5; micro dentro, ↑ ao escrever; saem a linha solta e o micro grande · rec. · DC2-R
 - [ ] DC-69 · 1.2.7 Painel › «Recuo da linha de cima» = alvos 48 pt a 0 do topo e `--ts-space-2` dos lados (discos a 6 / 14) em todos os painéis; o Mini fica centrado · rec. · DC2-R
 - [ ] DC-70 · Sub-row subida: linha = rebordo de cima da placa (`--ts-chosen-border`), ⌄ no fim, placa 16 pt acima do botão Guia levantado · rec. · DC2-R
 - [ ] DC-71 · Barra de navegação › Realce = CTA AT-25 (face normal + luz dourada) em toda a app; Lab `nav.css .ts-hi` hoje pintado com o acento (Unity `ts-navbar__hi-face`: ver o halo) · rec. · DC2-R
-- [ ] DC-72 · Assinatura do balão de oferta em tinta com ✦ dourada; botão de texto ganha tipo CTA com a mesma luz · rec. · DC2-R
+- [x] DC-72 · Assinatura do balão de oferta em tinta com ✦ dourada; botão de texto ganha tipo CTA com a mesma luz · rec. · DC2-R
 - [ ] DC-73 · `MascotProfile` = o leitor único no Unity (id, nome, imagem, modelo; por público; o visitante pode mudar); o `url()` sai de `Mascot.uss`; teste guarda; Lab nome via `mascotName()` · rec. · DC2-R
 - [x] DC-74 · (Dev 09 dez ✅ mover painel do guia + ação para o Guia) Estrutura: `ActionDef.Opens` (chave do painel); `OverlayDef` + apresentação por formato + estado CTA; o painel do guia e a ação `"menu"` passam do AppShell para `GuideRegistrations`; item fixo no `CardNavModel` (Guia na barra) · por confirmar (limpeza entre domínios) · DC2-R
 - [x] DC-75 · Botão avatar: o brilho CTA dourado fica também quando Selecionado e a falar · Dev 09 dez · comentário DC2-R · tab App
@@ -101,16 +101,17 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. Página: `design_r
 - [x] DC-92 · Gravador de voz sem vermelhos: gravar = dourado CTA (ponto, onda, ❚❚, micro a pulsar; tempo em tinta); vermelho só no lixo e em «Let go to cancel» · pedido dele, rec. dourado · DC2-S
 - [x] DC-93 · Ícone «Enviar» global = avião de papel (tipo Telegram), um só ícone na tab App (Icons) para tudo o que se envia ao agente ou à pesquisa: barra de perguntar, gravador, pesquisa · pedido dele · DC2-S
 - [x] DC-94 · Sub-row da DC2-S (r11) aprovada como está; guardar o print `dc2s_guia/` p/ atualizar a Sub-row da tab App; o ⌄ passa para a direita, no canto de cima da linha, com a mesma suavidade e transparência (substitui o «centrado» do DC-89) · aprovado · DC2-S
-- [ ] DC-95 · Token da tab App «Gold ink» (dourado 62 % + tinta) para marcas finas sobre painel claro (onda, aro do ponto de gravação); o brilho CTA fica dourado puro · rec. · DC3
-- [ ] DC-96 · Linha de cima do cartão (✕ · ecrã|parede · ⌄): faixa de proteção do topo do painel até logo à base dos botões, sem margem extra; de ~50 % opaca em cima a 0 % em baixo; o agente afina para a mais leve e minimalista (a do r02 está de mais: topo todo opaco e desce muito abaixo dos botões) · pedido dele · DC3
+- [x] DC-95 · Token da tab App «Gold ink» (dourado 62 % + tinta) para marcas finas sobre painel claro (onda, aro do ponto de gravação); o brilho CTA fica dourado puro · rec. · DC3
+- [x] DC-96 · Linha de cima do cartão (✕ · ecrã|parede · ⌄): faixa de proteção do topo do painel até logo à base dos botões, sem margem extra; de ~50 % opaca em cima a 0 % em baixo; o agente afina para a mais leve e minimalista (a do r02 está de mais: topo todo opaco e desce muito abaixo dos botões) · pedido dele · DC3
 - [x] DC-97 · Barra de navegação: o agente não a refaz; a do Lab (já formatada) é melhor do que a maqueta e é a referência · pedido dele · DC3
 - [x] DC-98 · Neste domínio não se trabalha Média, Jogos nem Visitar/«Learn more»: só os botões na barra; o resto revê-se nos domínios próprios · pedido dele · DC3
-- [ ] DC-99 · Gravador sobre o véu escuro «Listening»: as placas claras ganham vidro, volume e brilho (Panel glass + luz, não branco chapado) · pedido dele · DC3
-- [ ] DC-100 · Barra de perguntar no painel do guia: fundo branco ou quase, para se destacar do bege do painel, com volume e brilho (ou ar de cavado); o agente escolhe a melhor · pedido dele · DC3
-- [ ] DC-101 · «Gold ink» só nos estilos claros; no escuro as marcas finas usam o dourado puro (9,6:1 Premium, 8,4:1 Playful) · rec. · DC3b
-- [ ] DC-102 · Barra de perguntar levantada e com brilho (DC-100 a) só na Premium; a Playful mantém o seu campo de contorno grosso · rec. · DC3b
-- [ ] DC-103 · Ecrã inteiro: a linha de cima fica por baixo da zona segura, com a margem de todos os painéis (DC-56) · rec. · DC3b
-- [ ] DC-104 · Quando a frase da barra não cabe (Playful), mostrar a curta «Ask me anything», nunca cortada a meio · rec. · DC3b
+- [x] DC-99 · Gravador sobre o véu escuro «Listening»: as placas claras ganham vidro, volume e brilho (Panel glass + luz, não branco chapado) · pedido dele · DC3
+- [x] DC-100 · Barra de perguntar no painel do guia: fundo branco ou quase, para se destacar do bege do painel, com volume e brilho (ou ar de cavado); o agente escolhe a melhor · pedido dele · DC3
+- [x] DC-101 · «Gold ink» só nos estilos claros; no escuro as marcas finas usam o dourado puro (9,6:1 Premium, 8,4:1 Playful) · rec. · DC3b
+- [x] DC-102 · Barra de perguntar levantada e com brilho (DC-100 a) só na Premium; a Playful mantém o seu campo de contorno grosso · rec. · DC3b
+- [x] DC-103 · Ecrã inteiro: a linha de cima fica por baixo da zona segura, com a margem de todos os painéis (DC-56) · rec. · DC3b
+- [x] DC-104 · Quando a frase da barra não cabe (Playful), mostrar a curta «Ask me anything», nunca cortada a meio · rec. · DC3b
+- [x] DC-105 · Doc final DC3 aprovado («podes avançar com a implementação», Dev 09 dez): todas as recomendações do doc, DC-96..104, as 20 «rec.» antigas e as limpezas entre domínios DC-74/DC-88 → plano `U-DC_visitar_um_lugar_plano.md` U-DC4..11 · aprovado · chat
 
 ## Conflitos / por confirmar
 - [ ] DC-C3 · A faixa do pé do cartão sobe até ao pino Locate e deixa ~80 px vazios por cima da barra (I6 / WP) · rec.: pino ao lado da barra ou faixa só atrás da barra · DC2

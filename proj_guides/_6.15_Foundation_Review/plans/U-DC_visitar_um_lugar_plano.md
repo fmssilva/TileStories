@@ -1,5 +1,5 @@
 # Plano Unity · U-DC4..U-DC11 · Visitar um lugar (cartão + Guia no lugar)
-Lei: `design_review/decisions/detail-card.md` DC-01..100 (+ DC-101..104 propostos na DC3b, por confirmar). Desenho: `design_review/dc3_visitar_lugar.html` (doc vivo, prints `dc3/`). Telemóvel ao alto primeiro.
+Lei: `design_review/decisions/detail-card.md` DC-01..100 (+ DC-101..104); **aprovado por ele a 09 dez (DC-105)**, incluindo DC-74 e DC-88. Desenho: `design_review/dc3_visitar_lugar.html` (doc vivo, prints `dc3/`). Telemóvel ao alto primeiro.
 - Numeração: U-DC0..3 já existem (U-DC1 = fluxo do cartão, `U-DC1_card_flow.md`); este plano usa U-DC4..U-DC11.
 - **Fora deste plano (DC-98):** Média (secção por dentro, visualizadores, Sub-row da Média → domínio MD), Jogos e Visitar/«Learn more» (domínios próprios). Daqui só os botões na barra.
 - **Barra de navegação (DC-97):** não se refaz; usa-se o `TsNavBar` como está. Só entra o item Guia (U-DC7).
