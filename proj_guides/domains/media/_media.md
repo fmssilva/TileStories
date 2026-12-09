@@ -209,3 +209,176 @@ Cada peça: **Design · Editor · Código · Dados**. Camadas de dados: framewor
 - [ ] MD-17 · Dados novos: registo `spot`, `transcript`; `model_3d.rooms[]`, `phases[]`; `panorama_360.room`, `north`, `links[]` · rec.
 - [ ] MD-18 · Código: casa própria `Framework/Media/Runtime/` (MediaViewer, Timeline, Rooms, Area); blocos ficam em Card, registos em Services, regras do tempo em WallTime · por confirmar (limpeza entre domínios)
 - [ ] MD-19 · Lugar pobre: sem Timeline com < 3 datados; sem Rooms sem divisões; sem See the area sem georreferência · rec.
+
+## 8. O padrão do world container, aplicado à Média
+- **Como o world container foi feito** (`domains/world-container/_world-container.md` §1-§6):
+  - **Tab App define:** um nó próprio (1.2.11 In the world) com regras gerais + tabela de classes + «Who uses it» (só leitura, uma vez).
+  - **Parede só altera:** o nó 2.5 tem os mesmos campos; vazio = o da tab App.
+  - **Cliente muda o seu nó:** uma célula no ficheiro do dono.
+  - **Peças da tab App:** Balão completo, Indicador de borda, Efeitos. Nenhum cliente desenha a sua.
+  - **Código:** regras puras em `Wall/Runtime/Rules/World/`, vistas em `Services/Runtime/Ui/Components/`, um adaptador de conteúdo (`IWallPanelContent`).
+  - **Dados:** framework (código) → `app/world.json` → `world.json` da parede → célula do cliente → visitante (sessão).
+- **A Média com o mesmo padrão:**
+  - tab App 1.2.12 **Media kit** define;
+  - a parede só altera (3.1.8);
+  - o **sujeito** (lugar, percurso, zona, parede) entrega um **conjunto de média**;
+  - o **anfitrião** (cartão, Mini, tablet, parede, On tap) só diz de onde abre e com que apresentação;
+  - o kit faz vistas, visualizadores, Timeline, palcos, efeitos, lugar pobre e contexto do guia.
+
+## 9. Esqueleto: Media kit, serviço, contrato do cliente
+### 9.1 Media kit (tab App)
+- **Tokens (1.2.1):**
+  - `--ts-glass-media`: 40 / 48 %, Bright light 70 % (MD-02);
+  - placas = Panel glass 82 % (MD-20);
+  - moldura da média: raio 22 + volume do estilo;
+  - realce na parede: brilho dourado (`--ts-glow-*`, AT-43);
+  - cone de vista: acento a 42 %.
+- **Elementos (1.2.3):** **Timeline** (um só: bloco Stories, Carousel By date, Média; MD-06).
+- **Componentes (1.2.4), novos salvo onde diz:**
+  - Media plate: a placa de cima, com ✕, título e «n of N»; e a de baixo, com legenda e ações;
+  - Thumbnail strip;
+  - Media pin (disco de 44 com a foto + número);
+  - Chapter scrubber: o Slider com marcas, sem componente novo;
+  - Hotspot;
+  - Room label;
+  - Mini-plan com cone;
+  - You are here;
+  - Lit region (a parte da parede acesa);
+  - Small player: o MediaPopOut, que já existe.
+- **Vistas e palcos do kit:** Mosaico · Timeline · Visualizador (foto, vídeo, áudio, antes e agora) · 3D · Rooms · 360 em janela · Zona.
+- **1.2.12 Media kit [novo]:**
+  - **Regras gerais:** Views (Mosaic + Timeline · Mosaic only) · Filters (Kind · When · Off) · Shown from (2 tipos para a Sub-row, 3 datados para a Timeline; MD-19) · Close returns to its origin (fixo) · Opening effect (papel 1.2.9).
+  - **Apresentações** (tabela, uma linha cada):
+    | Apresentação | Vidro | Vistas permitidas |
+    |---|---|---|
+    | Na folha | Sheet glass | Mosaico, blocos |
+    | Sobre a câmara | Media glass; palcos sem vidro (MD-22) | todas |
+    | No mundo (classe «3D object» / «Wall panel» do world container) | — | 3D de pé, Then & now na parede, Lay it on the wall, zona |
+    | Pequena | Small player (MD-23) | vídeo, áudio |
+  - **Visualizador:** Transcript · Lay it on the wall · Captions at start · Speed · Video tap. Vêm de 5.2 › The presentation e de 4.6 › Media viewer (uma casa).
+  - **Palcos:** Turn with the phone · Little planet intro · Tour pace · Show the area.
+  - **Who uses it** (só leitura, › para cada anfitrião e sujeito).
+### 9.2 O serviço da Média (um fluxo)
+- `MediaService`:
+  - `Open(set, entry, origin, presentation)`: abre a vista certa, crescendo da peça de origem (OpenFromOrigin);
+  - `Go(next | prev | view | stage)`: deslizar, Mosaic ‖ Timeline, escada de escala 360 ← 3D → zona;
+  - `Back()`: uma pilha;
+  - `Close()`: volta à origem pelo mesmo caminho.
+- **Uma só reprodução** (vídeo ou áudio) por app: fechar a tocar passa-a ao Small player ou ao Mini (DC-29, MD-10).
+- **Relógio:** a Timeline e as três vidas escrevem `TimeState` com `by:"visitor"` (MD-07); nenhum relógio próprio.
+- **Eventos:** `MediaOpened`, `MediaChanged`, `MediaClosed {set, item, view, stage}` → o contexto do guia (DC-46) e as métricas.
+### 9.3 O contrato do cliente
+- **O sujeito entrega um `MediaSet`:**
+  - `subject {kind: place | route | zone | wall, id}`;
+  - `items[]`, por ordem: registo + `part` (região da parede) + `stop` (percurso) + `spot` (vem do registo);
+  - `stages`: `model` (chave do bloco 3D), `rooms[]`, `panos[]`, `area` on/off;
+  - `axis`: o eixo da Timeline (`years`).
+- **O anfitrião entrega:** a caixa de origem (para abrir e fechar), as apresentações permitidas e a faixa livre (`ScreenBandRule`, do world container).
+- **O kit faz o resto:** vistas, filtros, lugar pobre, efeitos, Reduzir movimento, contraste das placas, contexto do guia. Nenhum anfitrião desenha uma peça da Média.
+### 9.4 Editor (desde a raiz)
+```
+▾ 1 App
+  ▾ 1.2 Styles
+    ▸ 1.2.1 Tokens        + Media glass
+    ▸ 1.2.3 Elements      + Timeline (um só)
+    ▸ 1.2.4 Components    + Media plate · Thumbnail strip · Media pin · Hotspot · Room label · Mini-plan · You are here · Lit region
+    ▾ 1.2.12 Media kit [novo]
+        General rules · Presentations (table) · Viewer · Stages · Who uses it (ro)
+▾ 3 Places
+  ▾ 3.1 The wall
+      + 3.1.8 The wall's media    o conjunto da parede inteira + «This wall changes» (os campos da 1.2.12, vazio = tab App)
+  ▾ 3.2 A zone › Its media        (era «later · M14») o conjunto da zona
+  ▾ 3.3 A POI
+      ~ 3.3.4 Media               passa de vista a casa do conjunto do lugar (ordem, parte, paragem); os blocos do cartão leem-no
+      ~ 3.3.6 Card                3D Model › Media inside · Tour · Rooms · Through time · Show the area; 360 › Room · North · Links
+▾ 4 Detail Card
+  ~ 4.6 Card Controls             fica a Media Sub-row; «Media viewer» passa para 1.2.12
+▾ 5 Library
+  ~ 5.1 All media                 registo › Depicts · Chapters · Transcript · Spot taken
+  ~ 5.2 Media looks               fica «Looks by kind» e «Map layer looks»; «The presentation» passa para 1.2.12
+▾ 6 Experiences
+  ~ 6.1 Routes › a route          + Its media (o conjunto do percurso: média das paragens por ordem + a sua)
+```
+- **Cliques:**
+  - mudar o vidro de Média para todas as paredes: 1.2.1 › Media glass (2);
+  - pôr uma média num percurso: 6.1 › o percurso › Its media › + (3).
+### 9.5 Dados («conjunto de média» por sujeito)
+| Camada | Ficheiro › chave | Escreve |
+|---|---|---|
+| framework | código `MediaKitDefaults` (Lab `D.app.media` por omissão) | ninguém |
+| app | `Apps/<App>/Data/app/media.json` (**novo**, família «media», âmbito App) › `views`, `filters`, `shown_from`, `presentations`, `viewer`, `stages`; tokens no tema › `glass.media` | 1.2.12, 1.2.1 |
+| parede | `Data/media.json` (só o que muda; sem ficheiro = app) + o conjunto da parede › `set[]` | 3.1.8 |
+| sujeito | lugar `places/<id>.json › media[]` (DC-34) + `card.blocks` 3D/360 · zona `zones/<id>.json › media[]` · percurso `routes/<id>.json › media[]` (+ as paragens herdam a dos lugares) · registos `Data/media/<home>.json` (`depicts`, `chapters`, `transcript`, `spot`) | 3.3.4/3.3.6 · 3.2 · 6.1 · 5.1 |
+| visitante | sessão `MediaState {set, item, view, stage, pos}` + perfil (legendas, transcrição) | o visitante |
+- **Regra:** um item do conjunto é sempre `media:<id>` (nunca um ficheiro); o percurso não copia a média dos lugares: lê-a.
+- **Migração:**
+  - o Audio Guide e o vídeo da história passam a registos (DC-34);
+  - `5.2 › The presentation` e `4.6 › Media viewer` passam para `app/media.json`, num passo único.
+
+## 10. Matriz anfitriões × sujeitos
+- Cada célula: **o que se vê · entrada · apresentação**.
+- ★ = piloto; ○ = planeado; — = não se aplica.
+- A apresentação é sempre uma de quatro: **folha**, **sobre a câmara**, **no mundo**, **pequena**.
+
+| Anfitrião \ Sujeito | Um lugar | Um percurso | Uma zona / área | A parede inteira |
+|---|---|---|---|---|
+| **Cartão inteiro** | ★ secção Média (mosaico, Then & now, 3D, 360) · barra + Sub-row, bloco · folha → visualizador sobre a câmara | ○ cartão do percurso › «Along the route»: média das paragens por ordem + Timeline · secção do percurso · folha → sobre a câmara | — (a zona não tem cartão) | ○ página da parede (Explore › The wall): Timeline de todos os lugares · Explore · sobre a câmara |
+| **Meio cartão** | ★ faixa da Galeria + Sub-row compacta · rolar · folha; toque → sobre a câmara | ○ faixa «Along the route» · folha | — | ○ faixa «The wall's media» · folha |
+| **Mini** | ★ o áudio ou vídeo a tocar (Small player, capítulo atual) · ▶ da Galeria / fechar a tocar · pequena | ○ a média da paragem atual (1 toque abre) · passo do tour · pequena | ○ o som da secção (3.2 › Its sound) · ao entrar na secção · pequena | — |
+| **Tablet na parede** | ★ o cartão inteiro na parede com a secção Média; o visualizador abre como painel central (60 % da largura) com Media glass à volta · como no telemóvel · sobre a câmara | ○ como no cartão inteiro | — | ○ como no cartão inteiro |
+| **Parede (no mundo)** | ★ 3D de pé, Then & now, Lay it on the wall, parte acesa pelo áudio · ações do visualizador / bloco · no mundo | ○ a linha do percurso com pinos de média nas paragens · Explore › percurso · no mundo | ○ a zona aberta: média da secção nos seus azulejos + Its sound · tocar a secção · no mundo | ★ a zona da cidade em 3D, planta de 1650, You are here (já existe: geo-rise, geo-oldmap, geo-way) + pinos de média · Today's city / See the area · no mundo |
+| **On tap** | ★ Sub-row Média (Then & now · Gallery · 3D · 360°, OT-15) · Média no On tap · sobre a câmara ou no mundo (Then & now) | ○ On tap de uma paragem: «Media on this route» · tocar a paragem · sobre a câmara | ○ On tap de uma secção ou achado: a sua média · tocar a zona · sobre a câmara | — |
+- **Piloto:** a coluna «um lugar» inteira + «parede inteira × parede». O resto fica planeado, no Editor e nos dados, sem Lab.
+
+## 11. Código: 3 ONDE × 3 COMO, fronteiras, migração
+### 11.1 ONDE
+| Opção | Prós | Contras |
+|---|---|---|
+| **A · `Framework/Media/Runtime/` (assembly `TileStories.Media`)** → Services, Services.Ui, Data, Wall, WallTime, Geo; Card → Media | dono mais baixo que serve todos os anfitriões; setas para baixo (Services < Wall < WallTime < Geo < Media < Card) | um assembly a mais |
+| B · `Card/Runtime/Media/` | sem assembly novo | o On tap (Wall), a parede e os percursos teriam de chegar ao Card: setas ao contrário |
+| C · `Services/Runtime/Media/` | o mais baixo | não vê WallTime nem Geo: a Timeline e a zona teriam de descer, partindo os domínios do Tempo e do Geo |
+- **Escolha: A** (aprovada por ele, MD-18).
+- **Fronteiras:**
+  - Services fica com os registos e as fontes (`CardMediaLibrary`, `IMediaSource`) e com os componentes visuais do kit (`Ui/Components/Media/`, como o Balão);
+  - WallTime fica com as datas (`DepictsRule`, `TimeState`);
+  - Geo com a georreferência;
+  - Wall com o world container (a Média entrega `Object3DContent` ou `UiDocumentContent`);
+  - Card só com os blocos (anfitriões finos).
+### 11.2 COMO
+| Opção | Prós | Contras |
+|---|---|---|
+| **A · Serviço + contrato:** `IMediaSetSource` por sujeito; anfitriões chamam `MediaService.Open`; os assemblies de baixo (On tap em Wall) chamam a porta `IMediaPort` (interface em Services, implementada por Media, ligada no AppShell) | rastreável, testável em EditMode, uma só porta | uma interface a mais |
+| B · Evento «MediaRequested» no bus | solto | difícil de seguir e testar; abrir/fechar fora de ordem |
+| C · Cada anfitrião compõe as vistas | — | duplica o fluxo 6 vezes; contra MD-24 |
+- **Escolha: A.**
+### 11.3 Migração (sai do Card / fica)
+- **Sai para `Media/Runtime/`:**
+  - `Elements/PictureViewer` → `Viewer/MediaViewer`;
+  - `Preview/` (CardPreviewStage, ICardPreview, IPreviewStage, DeviceAttitude, CardPreviewService) → `Stage/` (fundo transparente);
+  - `Video/` (CardVideoService, UnityVideoOutput, IVideoOutput, CardSoundCoordinator) e `Audio/` (CardAudioService, ClipLengthReader) → `Playback/` (uma reprodução);
+  - `Blocks/Guides/AudioScrubber` → componente Chapter scrubber;
+  - `ArPlacement/ArPlacementService` → `World/` (adaptador do world container);
+  - `WallTime/Rules/Gallery/GalleryOrderRule` → `Media/Runtime/Rules/` (ordena média; as datas ficam em WallTime).
+- **Novo:** `Service/MediaService` + `IMediaPort` (Services) · `Sets/` (MediaSet, sources por sujeito) · `Timeline/` · `Rooms/RoomsRule` · `Pano/PanoLinkRule` · `Area/` · `Editor/MediaKitRows` (1.2.12, 3.1.8).
+- **Fica no Card:**
+  - `Blocks/Media/*` (vistas de bloco, finas, leem o conjunto e chamam o serviço);
+  - `Audio/Screen/` (CardAudioPlayer, CardMiniFace, CardAudioCoordinator: UI do Mini e voz do guia);
+  - `Elements/MediaFrame`, `PictureElement`, `PicturePairElement` (elementos do cartão e das histórias);
+  - `Time/Screen/CardTimeChip`.
+- **Lab:**
+  - `media/` ganha `flow.js` (o serviço), `set.js` (`mediaSetOf(subject)`), `viewer.js`, `timeline.js`, `rooms.js`, `area.js`;
+  - os blocos de `card/blocks.js` passam a ler o conjunto.
+- **Ordem:** (1) serviço + contrato + conjunto do lugar; (2) mudar o Card para anfitrião fino (testes de bloco verdes); (3) visualizador + Timeline; (4) palcos; (5) sujeitos planeados.
+### 11.4 Maquetas para a MD4 (≤ 12, a matriz em prints-chave)
+1. Lugar × meio cartão: faixa + Sub-row.
+2. Lugar × Mini: áudio a tocar com o capítulo atual.
+3. Lugar × tablet: o cartão na parede; o visualizador abre como painel central.
+4. Lugar × parede: o 3D de pé com os pinos de média nos azulejos.
+5. Lugar × On tap: a Sub-row abre o 360 em janela a partir do balão.
+6. Percurso × cartão: «Along the route» com média por paragem + Timeline.
+7. Percurso × parede: a linha do percurso com pinos de média.
+8. Zona × On tap: secção tocada → a sua média sobre a câmara.
+9. Zona × parede: a média da secção nos seus azulejos.
+10. Parede inteira × sobre a câmara: a Timeline de todos os lugares a mexer o relógio da parede.
+11. Parede inteira × parede: a zona da cidade com todos os pinos de média.
+12. Editor: 1.2.12 Media kit (a tab inteira, nível 1 colapsado).
