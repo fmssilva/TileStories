@@ -152,6 +152,18 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. Página: `design_r
 - [x] DC-141 · Com o Mini do guia à vista, a barra do cartão sai com o seu item Guia aceso · aplicado U-DC10
 - [x] DC-142 · As palavras congeladas do cartão seguem o U-DC7 (Play → Games / Jogos) · aplicado U-DC10
 - [x] DC-143 · «Not now» da oferta = botão de texto simples, sem luz CTA · aplicado U-DC10
+- [ ] DC-150 · Painel vivo: estado «Live» da tab App por cima do CTA, declarado pelos painéis do guia (cartão, chat a flutuar, Mini, oferta): cometa no contorno + luzes a respirar + brilho que segue a voz · rec. · DC4
+- [ ] DC-151 · Contorno = um cometa dourado (cabeça viva, cauda a esvair), 1 volta / 9 s; o anel CTA fica fino em Live; o multicolor Gemini rejeitado (choca com DC-61) · rec. · DC4
+- [ ] DC-152 · Luzes a respirar: 3 formas (dourado, um toque do acento, creme), ciclo de 24 s; Aurora (1.2.10) também no claro, só em painéis Live; a Playful com formas de papel e ✦ na cabeça do cometa · rec. · DC4
+- [ ] DC-153 · Estados: repouso 1 cometa lento · a ouvir o véu vivo · a pensar 2 cometas (2,4 s) · a falar brilho e largura seguem a voz · a mostrar o cometa para do lado da coisa · oferta 1 volta e para · rec. · DC4
+- [ ] DC-154 · Reduzir movimento = o painel CTA de hoje, luzes paradas; poupança/Calmo = cometa só em estados ativos · rec. · DC4
+- [ ] DC-155 · Véu vivo: vidro do modo (claro fosco B nos estilos claros, vidro escuro 70 % A nos escuros), painel por baixo desfocado, luz dourada a respirar atrás do Azu com a voz; placas nítidas (DC-99); substitui o véu opaco .98 (DC-112) · rec. · DC4
+- [ ] DC-156 · Um só modo de mostrar (visita e chat): bloco = barra dourada à esquerda (a da visita) · frase = leitura acesa no texto · parte de imagem = anel (DC-130) · item de galeria = rolar + aro CTA · ponto 3D = o modelo vira + farol (→ Média) · ponto na parede = farol + borda e seta (AT-24) · rec. · DC4
+- [ ] DC-157 · O Azu não sai a andar por cima do cartão (tapava ~90×120 pt); no Mini olha para a coisa e o cometa para desse lado; a figura a apontar fica para a parede RA e a visita com figura · rec. · DC4
+- [ ] DC-158 · Escurecer o resto fica fora do mostrar (ele tirou-o na ronda 22); continua opção da visita · rec. · DC4
+- [ ] DC-159 · A mão só para gestos; a linha do Mini até à coisa fica fora no cartão (cruza texto), só na parede · rec. · DC4
+- [ ] DC-160 · Unity: reusar os materiais UI Shader Graph `RimSweep` e `SectionGlass` (hoje do `CardLight`, Card); o dono passa à tab App (`TsLight`) — limpeza entre domínios, precisa do OK dele; véu com `filter: blur`; primeiro um spike de custo no tablet · rec. · DC4
+- [ ] DC-161 · Editor: 1.2.7 Panel estados Normal · CTA · Live; 1.2.10 Aurora nos dois modos + linha «Live light» (Comet · Still · Off); 7.2 Focus também no mostrar do chat, barra dourada; «a mascote aponta» no Mini → «olha» · rec. · DC4
 
 ## Conflitos / por confirmar
 - [ ] DC-118 · 🔔 Ecrã inteiro com secção escolhida: o Unity mostra dois discos levantados lado a lado (Guia + secção); o Lab (b01) marca a secção com um disco dentro da barra · rec.: com o item Guia na barra, o disco dentro da barra · U-DC7
