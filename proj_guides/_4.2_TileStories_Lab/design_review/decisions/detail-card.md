@@ -146,6 +146,12 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. Página: `design_r
 - [ ] DC-145 · Painéis do Guia IA vivos (chat, painel CTA, Mini, oferta): fundo com movimento/morfismo, brilho do contorno a rodar, fluido e «agente de verdade» (ref. Gemini, Stitch); efeitos wow mas baratos no telemóvel · pedido dele · 09 dez · estudo DC4
 - [ ] DC-146 · O véu do «Listening» com vida, nunca uma página opaca preta · pedido dele · 09 dez · DC4
 - [ ] DC-147 · Mostrar: o Azu pode ir lá e apontar/esticar o braço? Estudar as melhores formas de mostrar bloco, texto, parte de imagem, sem ruído nem tapar; rever o que a visita guiada já faz · pedido dele · 09 dez · DC4
+- [ ] DC-138 · A oferta fecha sozinha ao fim de 8 s sem resposta (conta como ignorada no ritmo) · rec. · aplicado U-DC10
+- [ ] DC-139 · A frase de abertura da oferta vem de 2 modelos quentes nas palavras do Guia (EN + PT-PT); uma frase própria por pergunta (dados + linha 4.x) fica para depois, se valer a pena · rec. · aplicado U-DC10
+- [x] DC-140 · Cartão sem secção à vista conta como uma secção (o lugar) para «nunca 2× na mesma secção» · aplicado U-DC10
+- [x] DC-141 · Com o Mini do guia à vista, a barra do cartão sai com o seu item Guia aceso · aplicado U-DC10
+- [x] DC-142 · As palavras congeladas do cartão seguem o U-DC7 (Play → Games / Jogos) · aplicado U-DC10
+- [x] DC-143 · «Not now» da oferta = botão de texto simples, sem luz CTA · aplicado U-DC10
 
 ## Conflitos / por confirmar
 - [ ] DC-118 · 🔔 Ecrã inteiro com secção escolhida: o Unity mostra dois discos levantados lado a lado (Guia + secção); o Lab (b01) marca a secção com um disco dentro da barra · rec.: com o item Guia na barra, o disco dentro da barra · U-DC7
