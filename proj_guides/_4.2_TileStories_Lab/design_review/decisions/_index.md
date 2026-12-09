@@ -15,6 +15,7 @@ Ecrã RA (feitos à mão, todas as fontes):
 - `ontap.md` · OT · On tap + Sub-row + linha até ao marcador + cacho/Balão
 - `wall-panel.md` · WP · tablet na parede + Mini + regras do world container
 - `ar-screen.md` · AR · linha de cima, painel do guia, Azu, botão RA e avisos RA
+- `layouts.md` · LY · formatos: tablet ao alto/deitado e telemóvel deitado, só os layouts que mudam (LY1)
 
 Resto (divisão mecânica do DECISIONS.md; dono Lab por preencher na ronda de cada domínio):
 - `process.md` · PR · processo e regras de design

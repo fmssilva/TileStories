@@ -1,0 +1,227 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><title>LY1 · Formatos: tablet ao alto, tablet deitado, telemóvel deitado — maquetas</title>
+<meta name="claude:search" content="Página de decisão em português com maquetas de uma app de histórias sobre azulejos em três formatos de ecrã: tablet ao alto, tablet deitado e telemóvel deitado. Mostra a entrada, o ecrã de realidade aumentada, o painel ao tocar num lugar, o cartão do lugar, o cartão na parede e o guia no cartão, com a versão recomendada e opções.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{font:15px/1.45 system-ui,Segoe UI,sans-serif;margin:0;background:#f4f1ea;color:#1d1a15}
+main{max-width:1240px;margin:0 auto;padding:24px}
+h1{font-size:26px;margin:0 0 4px}h2{margin:36px 0 10px;border-bottom:2px solid #d9cfbd;padding-bottom:4px}h3{margin:14px 0 8px}
+.lead{color:#5a5246}
+.pics{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start;margin:10px 0}
+.pics img{display:block;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.l img{width:560px}.p img{height:520px}.s img{width:380px}.sp img{height:400px}
+figure{margin:0}figcaption{font-size:12.5px;color:#5a5246;margin-top:6px;max-width:560px}
+.rec{background:#1f6f43;color:#fff;font-size:11px;padding:2px 6px;border-radius:6px;font-weight:700}
+.ex{background:#7a6a4f;color:#fff;font-size:11px;padding:2px 6px;border-radius:6px}
+.bad{color:#9b2c1a}.ok{color:#1f6f43}
+ul{margin:0;padding-left:18px}li{margin:3px 0}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:13px}td,th{border:1px solid #e3dccd;padding:6px 8px;vertical-align:top;text-align:left}
+.tree{font:12.5px/1.5 Consolas,monospace;background:#fff;border-radius:10px;padding:10px 14px;white-space:pre;overflow-x:auto}
+.new{color:#1f6f43;font-weight:600}.chg{color:#b5651d;font-weight:600}.del{color:#9b2c1a;text-decoration:line-through}
+.box{background:#fff;border-radius:14px;padding:12px 16px;margin:10px 0}
+.dec{background:#fff;border-left:4px solid #1f6f43;border-radius:8px;padding:10px 14px;margin:10px 0}
+</style></head><body><main>
+<h1>LY1 · Formatos: tablet ao alto, tablet deitado, telemóvel deitado — maquetas</h1>
+<p class="lead">Só os layouts que mudam com o formato, do arranque ao guia no cartão. O telemóvel ao alto é a referência (WP7, já decidido) e não volta aqui. Premium claro · EN · texto M · tablet ~800×1280 / 1280×800 dp, telemóvel deitado ~800×360 · peças reais do Lab injetadas numa cópia limpa (nada gravado no src). Prepara a sessão no tablet; Unity só depois dela. ~8 min.</p>
+
+<div class="dec"><b>Decisões desta página (todas com recomendação; IDs em <code>decisions/layouts.md</code>):</b>
+<ul>
+<li>Entrada: os layouts do Lab ficam; só centrar na vertical no tablet deitado → <b>Recomendado: como está</b> (LY-04)</li>
+<li>Painel do guia (✦): tablet à largura da barra (560); telemóvel deitado = coluna ao lado da barra, altura toda → <b>Recomendado: A</b> (LY-06)</li>
+<li>On tap: como está (peça larga deitado, 6 cm no tablet) → <b>Recomendado: como está</b> (LY-07)</li>
+<li>Cartão no tablet ao alto: coluna centrada de 640, herói até 40 % da altura → <b>Recomendado: A</b> (LY-08)</li>
+<li>Cartão deitado: folha lateral à direita, altura toda, uma só paragem; herói compacto no telemóvel → <b>Recomendado: A</b> (LY-09, LY-10)</li>
+<li>Tablet na parede + Mini, telemóvel deitado: o Mini é obstáculo, não chão; o tablet usa a altura toda → <b>Recomendado: A</b> (LY-11)</li>
+<li>Guia no cartão e opções do guia: dentro da caixa do cartão (folha lateral ou coluna) → <b>Recomendado: A</b> (LY-12)</li>
+</ul></div>
+
+<h2>0 · O que já existe (Lab e Unity, por ecrã)</h2>
+<table>
+<tr><th>Ecrã</th><th>Lab hoje (cópia de HEAD)</th><th>Unity hoje (leitura de código)</th><th>O que parte</th></tr>
+<tr><td>Regra dos formatos</td><td class="ok">lado curto ≥ 600 = tablet; largo = deitado; tokens por formato (<code>core/theme.js D.theme.formats</code>, <code>screen/formats.css</code>)</td><td class="ok">igual: <code>ScreenFormatRule</code>, <code>AppFormatHost</code> põe <code>ts-fmt-*</code> na raiz; dpi → escala do painel</td><td>—</td></tr>
+<tr><td>Letra no tablet (EN-13)</td><td class="ok">×1,25 títulos / ×1,2 corpo em toda a app</td><td class="bad">só na entrada (<code>GeneratedSheetSpec.FormatRules</code>); <code>--ts-fmt-title/-body</code> não são lidos no resto</td><td>Unity: cartão, Mini e barras ficam com letra de telemóvel</td></tr>
+<tr><td>Entrada</td><td class="ok">os 3 formatos desenhados (L2e/L2f)</td><td class="ok">o mais completo: <code>Entry.uss</code>, <code>Camera.uss</code>, <code>Choose.uss</code>, <code>EntryPageView.PadSafe</code></td><td>pouco: tablet deitado com o bloco em baixo; telemóvel deitado rola</td></tr>
+<tr><td>Linha de cima + barra</td><td class="ok">AR-07: coluna à direita no telemóvel deitado; 560 centrada no tablet</td><td class="bad">só o teto de 560 (<code>Main.uss</code>, <code>SearchUI.uss</code>); a barra fica sempre em baixo (sem coluna)</td><td>Unity: barra em baixo no telemóvel deitado come altura</td></tr>
+<tr><td>Painel do guia (✦)</td><td class="bad">largura toda em todos; no telemóvel deitado corta e passa por baixo da coluna</td><td>teto 560 no tablet (<code>main-chrome__panel</code>), 94 % no telemóvel deitado</td><td>telemóvel deitado (print 2)</td></tr>
+<tr><td>On tap</td><td class="ok">peça larga deitado (OT-33); 6 cm no tablet</td><td class="ok">tamanho pelo lado curto + teto da faixa (WP-63); <code>--ts-ontap-panel</code> não é lido</td><td>—</td></tr>
+<tr><td>Cartão (meio / inteiro)</td><td>folha lateral 360/440 deitado; coluna 640 no tablet ao alto; <span class="bad">herói 300 enche a folha do telemóvel deitado; herói de ~1000 no ecrã inteiro do tablet; nomes da parede aparecem através da folha lateral</span></td><td class="bad">só folha de baixo, largura toda (<code>PoiCardSheetView</code>, <code>SheetStopRule</code>); <code>--ts-fmt-side-sheet</code> existe mas não é lido</td><td>Unity: no telemóvel deitado o ecrã inteiro tapa tudo; no tablet o cartão estica a 800/1280</td></tr>
+<tr><td>Tablet na parede + Mini</td><td>Mini à largura da pesquisa; <span class="bad">no telemóvel deitado o Mini corta a faixa e o tablet fica minúsculo</span></td><td><code>CardOnWallView</code> 390×560 escalado; <span class="bad">Mini estica à largura toda no tablet</span>; <code>WallPanelView</code> encolhe à faixa (WP-63)</td><td>telemóvel deitado (print 5)</td></tr>
+<tr><td>Guia no cartão + opções (↑)</td><td class="bad">tira e opções de lado a lado, por cima da parede, fora da folha lateral</td><td class="bad"><code>GuideCardStrip</code>, <code>GuideOptionsSheet</code> sem formato (largura toda)</td><td>todos os deitados e o tablet</td></tr>
+</table>
+<p class="lead">Unity lido por código, sem correr. Os tokens de formato já existem no Unity (<code>ScreenFormats.Defaults()</code>) com os mesmos valores do Lab; faltam as vistas que os leem.</p>
+
+<h2>1 · Entrada · Versão recomendada (como está)</h2>
+<ul><li>O que ver: telemóvel deitado = palavras | botões em duas colunas; tablet ao alto = coluna de leitura; tablet deitado = formulário | botão.</li>
+<li>Bom: nada se corta; o Lab e o Unity já têm estes layouts.</li>
+<li>Ajuste único: tablet deitado, «A tua visita» centrada na vertical (hoje fica em baixo, com o topo vazio).</li>
+<li>Telemóvel deitado: «O teu estilo» rola (Light or dark abaixo do fim); a rampa do pé (EN-20) diz que há mais.</li></ul>
+<div class="pics l"><figure><img src="ly1/pl_e_style__hoje.jpg" alt=""><figcaption><span class="rec">RECOMENDADO</span> Telemóvel deitado · O teu estilo (hoje)</figcaption></figure>
+<figure><img src="ly1/pl_e_hello__hoje.jpg" alt=""><figcaption>Telemóvel deitado · Olá (hoje)</figcaption></figure></div>
+<div class="pics sp"><figure><img src="ly1/tp_e_style__hoje.jpg" alt=""><figcaption>Tablet ao alto · O teu estilo</figcaption></figure>
+<figure><img src="ly1/tp_e_camera__hoje.jpg" alt=""><figcaption>Tablet ao alto · parede com o painel da câmara</figcaption></figure></div>
+<div class="pics l"><figure><img src="ly1/tl_e_visit__hoje.jpg" alt=""><figcaption>Tablet deitado · A tua visita (o bloco a centrar na vertical)</figcaption></figure>
+<figure><img src="ly1/tl_e_hello__hoje.jpg" alt=""><figcaption>Tablet deitado · Olá</figcaption></figure></div>
+<div class="dec"><b>Decisões a confirmar</b><ul><li>Entrada nos três formatos → <b>Recomendado: como está + centrar na vertical no tablet deitado</b> (já construída nos dois lados)</li></ul></div>
+
+<h2>2 · Ecrã RA: barras e painel do guia · Versão recomendada</h2>
+<ul><li>Barras: AR-07 mantém-se (coluna à direita no telemóvel deitado; linha e barra centradas a 560 no tablet).</li>
+<li>Painel do guia no tablet: à largura da barra (560), centrado por cima dela; nunca de lado a lado.</li>
+<li>Telemóvel deitado: o painel é uma coluna de 360 ao lado da coluna da barra, de baixo da linha de cima até ao pé; nasce do ✦ (AR-14) e fica do lado do polegar.</li>
+<li>Hoje no telemóvel deitado o painel corta-se a meio e passa por baixo da coluna.</li></ul>
+<div class="pics l"><figure><img src="ly1/pl_gmenu__rec.jpg" alt=""><figcaption><span class="rec">RECOMENDADO</span> Opção A · Telemóvel deitado · painel em coluna ao lado da barra</figcaption></figure>
+<figure><img src="ly1/tl_gmenu__rec.jpg" alt=""><figcaption><span class="rec">RECOMENDADO</span> Opção A · Tablet deitado · painel a 560 por cima da barra</figcaption></figure></div>
+<div class="pics sp"><figure><img src="ly1/tp_gmenu__rec.jpg" alt=""><figcaption><span class="rec">RECOMENDADO</span> Opção A · Tablet ao alto · painel a 560</figcaption></figure>
+<figure><img src="ly1/tp_ar__hoje.jpg" alt=""><figcaption>Tablet ao alto · ecrã RA (barra e linha de cima como estão)</figcaption></figure></div>
+<h3>Opções também analisadas</h3>
+<div class="pics l"><figure><img src="ly1/pl_gmenu__hoje.jpg" alt=""><figcaption>Opção B · Hoje: painel de lado a lado — corta a lista e passa por baixo da barra</figcaption></figure>
+<figure><img src="ly1/tl_gmenu__hoje.jpg" alt=""><figcaption>Opção B · Hoje no tablet deitado: ~1000 px de largura, linhas compridas demais para ler</figcaption></figure></div>
+<div class="dec"><b>Decisões a confirmar</b><ul><li>Painel do guia por formato → <b>Recomendado: A</b> (lê-se, cabe e nasce do ✦)</li></ul></div>
+
+<h2>3 · On tap · Versão recomendada (como está)</h2>
+<ul><li>Telemóvel deitado: a peça larga (OT-33: imagem à esquerda das palavras) com o teto da faixa (WP-63).</li>
+<li>Tablet: a peça ao alto, a 6 cm no ecrã (WP-118); o mesmo cacho do telemóvel.</li>
+<li>Texto L/XL e o Guia largo no tablet ficam para depois da sessão (OT-132).</li></ul>
+<div class="pics l"><figure><img src="ly1/pl_ontap__hoje.jpg" alt=""><figcaption><span class="rec">RECOMENDADO</span> Telemóvel deitado · On tap (hoje)</figcaption></figure>
+<figure><img src="ly1/tl_ontap__hoje.jpg" alt=""><figcaption><span class="rec">RECOMENDADO</span> Tablet deitado · On tap (hoje)</figcaption></figure></div>
+<div class="pics sp"><figure><img src="ly1/tp_ontap__hoje.jpg" alt=""><figcaption><span class="rec">RECOMENDADO</span> Tablet ao alto · On tap (hoje)</figcaption></figure></div>
+<div class="dec"><b>Decisões a confirmar</b><ul><li>On tap nos três formatos → <b>Recomendado: como está</b>; tamanho e Guia largo medidos na sessão</li></ul></div>
+
+<h2>4 · Cartão: meio ecrã e ecrã inteiro · Versão recomendada</h2>
+<ul><li>Deitado (telemóvel e tablet): folha lateral à direita, altura toda (CA-07), 360 / 440 de largura; uma só paragem.</li>
+<li>Cabeçalho igual ao do telemóvel: ✕ · Ecrã|Wall (Ecrã escolhido) · ⌄; o ⌄ leva ao Mini; sem meio ecrã deitado.</li>
+<li>Herói compacto no telemóvel deitado (~55 % da altura, sem sobretítulo): título, linha, «Start the guide» e o início do bloco seguinte à vista (hoje o herói enche a folha).</li>
+<li>Tablet ao alto: coluna centrada de 640, meio ecrã e ecrã inteiro como no telemóvel; o herói nunca passa de 40 % da altura (hoje ~1000 px no ecrã inteiro).</li>
+<li>A corrigir no Lab: os nomes da parede aparecem através da folha lateral (WP-54 também vale para ela).</li></ul>
+<div class="pics l"><figure><img src="ly1/pl_half__rec.jpg" alt=""><figcaption><span class="rec">RECOMENDADO</span> Opção A · Telemóvel deitado · folha lateral, herói compacto</figcaption></figure>
+<figure><img src="ly1/tl_half__hoje.jpg" alt=""><figcaption><span class="rec">RECOMENDADO</span> Opção A · Tablet deitado · folha lateral de 440 (o Lab já está assim)</figcaption></figure></div>
+<div class="pics sp"><figure><img src="ly1/tp_half__rec.jpg" alt=""><figcaption><span class="rec">RECOMENDADO</span> Opção A · Tablet ao alto · meio ecrã na coluna de 640</figcaption></figure>
+<figure><img src="ly1/tp_full__rec.jpg" alt=""><figcaption><span class="rec">RECOMENDADO</span> Opção A · Tablet ao alto · ecrã inteiro, herói a 40 %</figcaption></figure></div>
+<h3>Opções também analisadas</h3>
+<div class="pics l"><figure><img src="ly1/pl_half__optB.jpg" alt=""><figcaption>Opção B · Telemóvel deitado · ecrã inteiro em duas colunas (herói | blocos) — tapa a parede toda; perde a ligação ao lugar</figcaption></figure>
+<figure><img src="ly1/pl_half__hoje.jpg" alt=""><figcaption>Hoje · Telemóvel deitado · herói de 300 enche a folha, nada do conteúdo à vista</figcaption></figure></div>
+<div class="pics sp"><figure><img src="ly1/tp_full__optB.jpg" alt=""><figcaption>Opção B · Tablet ao alto · cartão de borda a borda — linhas de 800 px, mais difícil de ler; a coluna mostra a parede dos lados</figcaption></figure>
+<figure><img src="ly1/tp_full__hoje.jpg" alt=""><figcaption>Hoje · Tablet ao alto · ecrã inteiro: o herói ocupa ~80 % da altura</figcaption></figure></div>
+<div class="dec"><b>Decisões a confirmar</b><ul>
+<li>Cartão deitado → <b>Recomendado: A · folha lateral, uma só paragem</b> (a parede fica à vista; um só sítio para o cartão)</li>
+<li>Herói da folha do telemóvel deitado → <b>Recomendado: ~55 % da altura, sem sobretítulo</b> (o sobretítulo batia no cabeçalho)</li>
+<li>Cartão no tablet ao alto → <b>Recomendado: A · coluna de 640, herói ≤ 40 %</b></li></ul></div>
+
+<h2>5 · Tablet na parede + Mini · Versão recomendada</h2>
+<ul><li>Tablet (ao alto e deitado): como está — Mini centrado à largura da pesquisa (480) no pé; o tablet a 6 cm.</li>
+<li>Telemóvel deitado: o Mini fica no pé à esquerda (360) mas conta como obstáculo (WP-64), não como chão da faixa.</li>
+<li>Resultado: o tablet usa a altura toda ao lado do Mini (≈2× maior que hoje), sem tocar no Mini nem na linha de cima.</li></ul>
+<div class="pics l"><figure><img src="ly1/pl_wall__rec.jpg" alt=""><figcaption><span class="rec">RECOMENDADO</span> Opção A · Telemóvel deitado · tablet ao lado do Mini, altura toda</figcaption></figure>
+<figure><img src="ly1/pl_gwall__rec.jpg" alt=""><figcaption><span class="rec">RECOMENDADO</span> Opção A · … com o guia a falar (legenda no Mini)</figcaption></figure></div>
+<div class="pics l"><figure><img src="ly1/tl_wall__hoje.jpg" alt=""><figcaption><span class="rec">RECOMENDADO</span> Tablet deitado · tablet + Mini (hoje)</figcaption></figure>
+<figure><img src="ly1/tl_gwall__hoje.jpg" alt=""><figcaption>Tablet deitado · com o guia (hoje)</figcaption></figure></div>
+<div class="pics sp"><figure><img src="ly1/tp_wall__hoje.jpg" alt=""><figcaption><span class="rec">RECOMENDADO</span> Tablet ao alto · tablet + Mini (hoje)</figcaption></figure>
+<figure><img src="ly1/tp_gwall__hoje.jpg" alt=""><figcaption>Tablet ao alto · com o guia (hoje)</figcaption></figure></div>
+<h3>Opções também analisadas</h3>
+<div class="pics l"><figure><img src="ly1/pl_wall__hoje.jpg" alt=""><figcaption>Opção B · Hoje · o Mini corta a faixa: o tablet fica com ~170 px de altura, letra ilegível</figcaption></figure></div>
+<div class="dec"><b>Decisões a confirmar</b><ul><li>Mini no telemóvel deitado → <b>Recomendado: A · obstáculo, não chão</b> (mesma regra WP-64 que já vale para o zoom e o ✦)</li></ul></div>
+
+<h2>6 · Guia no cartão e opções do guia · Versão recomendada</h2>
+<ul><li>A tira do guia (WP-123: legenda · ↺ 10 s · Azu + anel · voz · ⏸ · ↑) fica no pé da caixa do cartão, à largura dela, por cima da barra de secções.</li>
+<li>As opções do guia (↑, WP-125) abrem na mesma caixa: folha lateral deitado, coluna de 640 no tablet ao alto.</li>
+<li>Nunca de lado a lado por cima da parede (hoje no tablet e deitado).</li></ul>
+<div class="pics l"><figure><img src="ly1/pl_ghalf__rec.jpg" alt=""><figcaption><span class="rec">RECOMENDADO</span> Opção A · Telemóvel deitado · tira na folha lateral</figcaption></figure>
+<figure><img src="ly1/pl_gopen__rec.jpg" alt=""><figcaption><span class="rec">RECOMENDADO</span> Opção A · Telemóvel deitado · opções na folha lateral</figcaption></figure></div>
+<div class="pics l"><figure><img src="ly1/tl_gfull__rec.jpg" alt=""><figcaption><span class="rec">RECOMENDADO</span> Opção A · Tablet deitado · tira por cima da barra de secções</figcaption></figure>
+<figure><img src="ly1/tl_gopen__rec.jpg" alt=""><figcaption><span class="rec">RECOMENDADO</span> Opção A · Tablet deitado · opções na folha lateral</figcaption></figure></div>
+<div class="pics sp"><figure><img src="ly1/tp_gfull__rec.jpg" alt=""><figcaption><span class="rec">RECOMENDADO</span> Opção A · Tablet ao alto · tira na coluna</figcaption></figure>
+<figure><img src="ly1/tp_gopen__rec.jpg" alt=""><figcaption><span class="rec">RECOMENDADO</span> Opção A · Tablet ao alto · opções na coluna</figcaption></figure></div>
+<h3>Opções também analisadas</h3>
+<div class="pics l"><figure><img src="ly1/tl_gopen__hoje.jpg" alt=""><figcaption>Opção B · Hoje · opções de lado a lado, a tapar a parede e metade do cartão</figcaption></figure>
+<figure><img src="ly1/pl_gopen__hoje.jpg" alt=""><figcaption>Opção B · Hoje no telemóvel deitado · as opções tapam o ecrã inteiro</figcaption></figure></div>
+<div class="dec"><b>Decisões a confirmar</b><ul><li>Tira e opções do guia → <b>Recomendado: A · dentro da caixa do cartão</b> (uma caixa, um sítio; a parede fica livre)</li></ul></div>
+
+<h1 style="margin-top:44px">Maqueta final integrada</h1>
+<p class="lead">O mesmo percurso nos três formatos: ecrã RA com o painel do guia → On tap → cartão → tablet na parede + Mini → guia no cartão.</p>
+<h3>Telemóvel deitado</h3>
+<div class="pics s"><img src="ly1/pl_gmenu__rec.jpg" alt=""><img src="ly1/pl_ontap__hoje.jpg" alt=""><img src="ly1/pl_half__rec.jpg" alt=""><img src="ly1/pl_wall__rec.jpg" alt=""><img src="ly1/pl_ghalf__rec.jpg" alt=""><img src="ly1/pl_gopen__rec.jpg" alt=""></div>
+<h3>Tablet deitado</h3>
+<div class="pics s"><img src="ly1/tl_gmenu__rec.jpg" alt=""><img src="ly1/tl_ontap__hoje.jpg" alt=""><img src="ly1/tl_half__hoje.jpg" alt=""><img src="ly1/tl_wall__hoje.jpg" alt=""><img src="ly1/tl_gfull__rec.jpg" alt=""><img src="ly1/tl_gopen__rec.jpg" alt=""></div>
+<h3>Tablet ao alto</h3>
+<div class="pics sp"><img src="ly1/tp_gmenu__rec.jpg" alt=""><img src="ly1/tp_ontap__hoje.jpg" alt=""><img src="ly1/tp_full__rec.jpg" alt=""><img src="ly1/tp_wall__hoje.jpg" alt=""><img src="ly1/tp_gfull__rec.jpg" alt=""><img src="ly1/tp_gopen__rec.jpg" alt=""></div>
+
+<h2>Verificar na sessão do tablet</h2>
+<ul><li>Régua de 6 cm no painel Dev (WP-122); o tablet na parede a 1, 2 e 4 m.</li>
+<li>Barra e painel do guia ao centro em baixo: chegam os polegares com o tablet nas duas mãos (ao alto e deitado)?</li>
+<li>Folha lateral de 440 no tablet deitado: lê-se bem ao braço? largura certa?</li>
+<li>Letra ×1,25 / ×1,2 no tablet: grande demais ao alto?</li>
+<li>Rodar com o cartão, o Mini e o guia abertos: nada salta, nada se perde.</li>
+<li>On tap no tablet: tamanho e Guia compacto vs largo (OT-132).</li></ul>
+
+<h1 style="margin-top:44px">No Editor</h1>
+<h2>O que muda e detalhes importantes</h2>
+<ul><li>Nenhuma linha nova por formato: o formato vem do ecrã (0 cliques); as larguras são tokens de formato da tab App.</li>
+<li>Os tokens de formato continuam na linha só de leitura 1.2.1 › Formats; dois tokens novos lá: largura do painel do guia (= barra) e altura do herói deitado.</li>
+<li>Falta no índice a linha que o Lab já tem: 1.3.4 › «A phone held sideways» (Rail at the side · Bar at the foot, <code>D.app.main.landBar</code>).</li></ul>
+<h2>Estrutura recomendada da tab</h2>
+<div class="tree">Tab 1 · App
+▸ 1.1 Profiles
+▾ 1.2 Styles
+  ▾ 1.2.1 Tokens
+      … (palette, shape, space, type …)
+      Formats · the tablet layout (read only)   <span class="chg">+ --ts-fmt-guide-panel, --ts-fmt-hero-land</span>
+  ▸ 1.2.3 Elements  ▸ 1.2.4 Components  ▸ 1.2.7 Panels  ▸ 1.2.9 Effect defaults  ▸ 1.2.8 Page templates  ▸ 1.2.10 Materials  ▸ 1.2.5 Effects  ▸ 1.2.11 In the world
+▾ 1.3 Screens
+  ▸ 1.3.1 Actions  ▸ 1.3.2 Start and first run  ▸ 1.3.3 Settings and You
+  ▾ 1.3.4 Main AR screen
+      … Guide panel · Guide panel height
+      <span class="new">A phone held sideways</span>   (Rail at the side · Bar at the foot; já no Lab, falta no índice)
+  ▸ 1.3.6 Explore and Today's city  ▸ 1.3.7 Find
+▸ 1.4 Sound and haptics  ▸ 1.5 Policy  ▸ 1.6 On every wall  ▸ 1.7 Feedback  ▸ 1.8 Together  ▸ 1.9 After the visit
+Outras tabs: nada muda (4 Detail Card, 2.5 In the world e 7 Guide sem linhas por formato).</div>
+
+<h1 style="margin-top:44px">Na estrutura do código</h1>
+<h2>O que muda e detalhes importantes</h2>
+<ul><li>Um dono: as regras de layout por formato vivem nas folhas de cada vista, escolhidas pelas classes <code>ts-fmt-*</code> da raiz (Lab <code>screen/formats.css</code>; Unity cada USS); nunca media queries.</li>
+<li>O cartão sabe a sua caixa (folha lateral, coluna, largura toda); a tira e as opções do guia leem essa caixa.</li>
+<li>A faixa do mundo: um controlo baixo mais estreito que meio ecrã no telemóvel deitado passa a obstáculo do solver (não corta a faixa).</li>
+<li>Unity: liga tokens que já existem e não são lidos (<code>--ts-fmt-side-sheet</code>, <code>-col</code>, <code>--ts-ontap-panel</code>, <code>--ts-fmt-title/-body</code>) e constrói a coluna da barra.</li></ul>
+<h2>Estrutura de pastas</h2>
+<div class="tree">TileStories/Assets/Framework/
+▸ Album  ▸ DevTools  ▸ Feedback  ▸ Find  ▸ Games  ▸ Geo  ▸ PoiEditor  ▸ Routes  ▸ SharedPlay  ▸ Stories  ▸ TestKit  ▸ WallTime
+▾ AppShell/Runtime/
+    Format/AppFormatHost.cs
+    Main/Main.uss                              <span class="chg">(coluna da barra no telemóvel deitado; painel do guia por formato)</span>
+    Onboarding/Screen/Entry.uss, Choose.uss    <span class="chg">(tablet deitado: centrar na vertical)</span>
+▾ Card/Runtime/
+    Sheet/Screen/PoiCardSheetView.cs, PoiCard.uss   <span class="chg">(folha lateral deitado, coluna no tablet, herói por formato)</span>
+    Rules/Sheet/SheetStopRule.cs, HeroRule.cs       <span class="chg">(uma paragem deitado; teto do herói)</span>
+    OnWall/World/CardOnWallView.cs
+▾ Guide/Runtime/Tour/Screen/
+    GuideCardStrip.cs, GuideOptionsSheet.cs, GuideStrip.uss   <span class="chg">(na caixa do cartão)</span>
+▾ Services/Runtime/Ui/
+    Theme/Rules/ScreenFormatRule.cs, GeneratedSheetSpec.cs    <span class="chg">(title/body para todas as vistas; 2 tokens novos)</span>
+    Components/Mini/Mini.uss                                  <span class="chg">(largura da pesquisa no tablet)</span>
+    Shared/ScreenBandRule.cs                                  <span class="chg">(controlo estreito = obstáculo)</span>
+▾ Wall/Runtime/Panel/World/WorldLayer.cs, WallPanelView.cs
+
+lab_src/src/
+▾ screen/formats.css              <span class="chg">(painel do guia, cartão, tira)</span>
+▾ card/hero.js                    <span class="chg">(heroH por formato)</span>
+▾ world/world.js                  <span class="chg">(worldBand: controlo estreito = obstáculo)</span>
+▾ world/wall-panel.js             <span class="chg">(wpObstacles + Mini)</span>
+▾ world/guide-button.js           <span class="chg">(gbPanelPlace por formato)</span>
+▾ guide/card-strip.js, guide/dock.js   <span class="chg">(caixa do cartão)</span>
+▸ core  ▸ components  ▸ editor  ▸ … (sem mudança)</div>
+
+<h1 style="margin-top:44px">Nos dados</h1>
+<h2>O que muda e detalhes importantes</h2>
+<ul><li>Só o framework: os tokens de formato são omissões do framework (<code>Theme.default.asset › formats[]</code>; Lab <code>D.theme.formats</code>); nenhum ficheiro da app, da parede ou do visitante muda.</li>
+<li>O formato não se guarda: lê-se do ecrã a cada momento (rodar = mudar de formato).</li>
+<li>«A phone held sideways» = célula nova da app no Unity: <code>app/screens.json › main.land_bar</code> (o Lab já tem <code>D.app.main.landBar</code>), por omissão Rail; vazio = Rail do framework.</li></ul>
+<h2>Estrutura dos dados</h2>
+<div class="tree">Assets/
+▾ Framework/Services/Runtime/Resources/TileStories/Themes/Theme.default.asset
+    formats[phone-l|tablet-p|tablet-l].tokens   <span class="new">+ --ts-fmt-guide-panel, --ts-fmt-hero-land</span>
+▾ Framework/Services/Runtime/Ui/Theme/Generated/Theme.default.uss   (gerado, nunca editado)
+▾ Apps/LivingRoom/Data/app/screens.json › <span class="new">main.land_bar</span>   (Rail por omissão)
+▸ Apps/LivingRoom/Data/ (parede, lugares): sem mudança</div>
+
+<h1 style="margin-top:44px">O que construir (Lab) · Caminho Unity</h1>
+<ul><li>Lab (~50 %, só o necessário, depois do teu OK): painel do guia por formato · herói por formato · faixa com o Mini como obstáculo · tira e opções do guia na caixa do cartão · nomes escondidos debaixo da folha lateral · centrar a entrada no tablet deitado.</li>
+<li>Unity: depois da sessão no tablet, um bloco «Formatos»: folha lateral + coluna do cartão, coluna da barra, letra do tablet em todas as vistas, Mini/tira/opções na largura certa, faixa com obstáculo estreito.</li>
+<li><b>Depois da aprovação, atualizar</b> <code>EDITOR_INDEX.md</code> + <code>EditorIndex.json</code> (a linha «A phone held sideways», os 2 tokens), <code>PROTOTYPE_STRUCTURE.md</code> e o plano Unity (<code>_6.0</code> M2b / bloco Formatos).</li></ul>
+</main></body></html>
