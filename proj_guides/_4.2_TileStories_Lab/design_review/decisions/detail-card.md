@@ -101,6 +101,7 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. Página: `design_r
 - [ ] DC-92 · Gravador de voz sem vermelhos: gravar = dourado CTA (ponto, onda, ❚❚, micro a pulsar; tempo em tinta); vermelho só no lixo e em «Let go to cancel» · pedido dele, rec. dourado · DC2-S
 - [ ] DC-93 · Ícone «Enviar» global = avião de papel (tipo Telegram), um só ícone na tab App (Icons) para tudo o que se envia ao agente ou à pesquisa: barra de perguntar, gravador, pesquisa · pedido dele · DC2-S
 - [x] DC-94 · Sub-row da DC2-S (r11) aprovada como está; guardar o print `dc2s_guia/` p/ atualizar a Sub-row da tab App; o ⌄ passa para a direita, no canto de cima da linha, com a mesma suavidade e transparência (substitui o «centrado» do DC-89) · aprovado · DC2-S
+- [ ] DC-95 · Token da tab App «Gold ink» (dourado 62 % + tinta) para marcas finas sobre painel claro (onda, aro do ponto de gravação); o brilho CTA fica dourado puro · rec. · DC3
 
 ## Conflitos / por confirmar
 - [ ] DC-C3 · A faixa do pé do cartão sobe até ao pino Locate e deixa ~80 px vazios por cima da barra (I6 / WP) · rec.: pino ao lado da barra ou faixa só atrás da barra · DC2
