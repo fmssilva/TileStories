@@ -29,3 +29,11 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`.
 - [ ] MD-23 · O vídeo que fica pequeno flutua à direita por baixo da pesquisa (pausa, progresso, ✕), nunca sobre a barra · rec. · MD2
 - [ ] MD-24 · Média = domínio próprio com «esqueleto» pronto a usar, como o world container: tokens + componentes na tab App e o fluxo inteiro (vistas, visualizadores, Timeline, 3D/360/zona) dentro da Média; os clientes só o usam · Dev 09 dez · MD3
 - [ ] MD-25 · Matriz anfitriões × sujeitos: anfitriões = cartão (inteiro, meio, Mini), tablet, parede, On tap; sujeitos = um lugar, um percurso, uma zona/área da parede, a parede inteira · Dev 09 dez · MD3
+- [ ] MD-26 · Tab App 1.2.12 «Media kit»: regras gerais, Apresentações (Na folha · Sobre a câmara · No mundo · Pequeno), Visualizador, Palcos, Quem usa; a parede só muda em 3.1.8 · rec. · MD3
+- [ ] MD-27 · Um só `MediaService` (Open · Go · Back · Close de volta à origem), uma reprodução de cada vez, eventos para o contexto do guia · rec. · MD3
+- [ ] MD-28 · Contrato do cliente: o sujeito entrega um `MediaSet {subject, items[], stages, axis}`; o anfitrião entrega origem, apresentações e faixa; nenhum anfitrião desenha peças da Média · rec. · MD3
+- [ ] MD-29 · Matriz: piloto = coluna «um lugar» + parede inteira × parede; percurso, zona e página da parede planeados (Editor e dados) · rec. · MD3
+- [ ] MD-30 · Código: `Framework/Media/Runtime/` (assembly própria entre Geo e Card) + `IMediaPort` em Services (o On tap no Wall abre a Média); migração §11.3; componentes do kit em `Services/Runtime/Ui/Components/Media/` · rec. · MD3 (MD-18 ✅)
+- [ ] MD-31 · Editor: 3.3.4 = casa do conjunto do lugar; novos 3.2 › Its media e 6.1 › Its media; 4.6 Media viewer e 5.2 The presentation passam para 1.2.12 · rec., por confirmar (muda nós) · MD3
+- [ ] MD-32 · Dados: `app/media.json` (novo) + parede `Data/media.json` (só mudanças); conjuntos no ficheiro do sujeito; um percurso lê a média dos seus lugares, nunca copia · rec. · MD3
+- [ ] MD-33 · Tablet: o visualizador abre num painel central a 60 % de largura com Media glass à volta (ponto de quebra geral, sem esperar sessão) · rec. · MD3
